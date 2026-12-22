@@ -263,6 +263,16 @@ async fn a_computer_is_paired_and_asks() {
     let sent = seen.last("run");
     assert_eq!(sent["text"], "What is wrong?\n\n```\nerror 1\n```");
     assert_eq!(sent["new_topic"], true);
+    assert!(sent["private"].is_null());
+    for (option, how) in [("--private", "with_memory"), ("--private=blank", "blank")] {
+        let (code, _, err) = said(&home.run(&["ask", option, "A", "secret"], "").await);
+        assert_eq!(code, Some(0), "{err}");
+        let sent = seen.last("run");
+        assert_eq!(
+            (&sent["private"], &sent["text"]),
+            (&json!(how), &json!("A secret"))
+        );
+    }
 
     let (code, out, _) = said(&home.run(&["--json", "requests", "follow", RUN], "").await);
     let read: Value = serde_json::from_str(&out).unwrap();

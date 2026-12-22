@@ -9316,6 +9316,14 @@
         "value_propose": "Proposta: rimane con ciò che è sullo schermo e viene proposto l'altro argomento",
         "value_off": "Spento: rimane con ciò che è sullo schermo"
       },
+      "private_hours": {
+        "name": "Conversazioni private",
+        "about": "Per quanto tempo una conversazione privata rimane dopo l'ultimo messaggio, prima di essere eliminata completamente. Le persone ne avviano una dal menu accanto al pulsante di invio e possono eliminarla prima.",
+        "value_1": "Un'ora",
+        "value_24": "24 ore",
+        "value_168": "7 giorni",
+        "value_720": "30 giorni"
+      },
       "learning": {
         "name": "Apprendimento dalle richieste",
         "about": "Dopo una richiesta difficile, Bragnan può scrivere ciò che ha funzionato come skill di quella persona e correggere una skill che non ha funzionato. Ogni persona può scegliere se essere interpellata prima o non apprendere affatto.",
@@ -9889,5 +9897,29 @@
       "signal": "Immagini, suono e segnali: scikit-image, OpenCV, PyWavelets, librosa, SciPy e FFmpeg.",
       "writing": "Documenti e articoli in LaTeX con Tectonic e conversioni tra formati con Pandoc."
     }
+  },
+  "private": {
+    "send": {
+      "with_memory": "Invia privatamente, con ciò che Bragnan sa di te",
+      "blank": "Invia privatamente, senza nulla su di te"
+    },
+    "about": {
+      "with_memory": "Bragnan risponde con ciò che sa di te, non ricorda nulla di questa conversazione e non la mostra in alcun elenco.",
+      "blank": "Il modello non riceve nulla su di te: nessun nome, nessuna memoria, nessun file, nessun calendario. Bragnan non ricorda nulla di questa conversazione e non la mostra in alcun elenco."
+    },
+    "goes": "La conversazione viene eliminata {time} dopo l'ultimo messaggio.",
+    "limits": "Il fornitore del modello riceve comunque i tuoi messaggi. Ciò che Bragnan crea o invia su tua richiesta rimane, così come i file che alleghi.",
+    "chip": {
+      "with_memory": "Privata",
+      "blank": "Privata, senza memoria"
+    },
+    "leave": "Lascia questa conversazione privata",
+    "deleteNow": "Elimina ora",
+    "deleteAll": "Elimina tutte",
+    "deleteSure": "I messaggi, i passaggi e le risposte vengono eliminati definitivamente. Ciò che è ancora in funzione viene interrotto.",
+    "deleted": "La conversazione privata è stata eliminata.",
+    "left": "Conversazioni private non ancora eliminate",
+    "when": "Ultimo messaggio {last}, eliminato {gone}",
+    "open": "Apri di nuovo"
   }
 }

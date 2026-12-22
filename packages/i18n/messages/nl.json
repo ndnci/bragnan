@@ -9316,6 +9316,14 @@
         "value_propose": "Voorstellen: het blijft bij wat op het scherm staat, en het andere onderwerp wordt voorgesteld",
         "value_off": "Uit: het blijft bij wat op het scherm staat"
       },
+      "private_hours": {
+        "name": "Privégesprekken",
+        "about": "Hoe lang een privégesprek blijft bestaan na het laatste bericht, voordat het volledig wordt verwijderd. Mensen starten er een via het menu naast de verzendknop en kunnen het eerder verwijderen.",
+        "value_1": "Eén uur",
+        "value_24": "24 uur",
+        "value_168": "7 dagen",
+        "value_720": "30 dagen"
+      },
       "learning": {
         "name": "Leren van verzoeken",
         "about": "Na een moeilijk verzoek kan Bragnan schrijven wat werkte als een vaardigheid van die persoon, en een vaardigheid corrigeren die niet werkte. Elke persoon kan kiezen om eerst gevraagd te worden, of helemaal niet te leren.",
@@ -9889,5 +9897,29 @@
       "signal": "Beelden, geluid en signalen: scikit-image, OpenCV, PyWavelets, librosa, SciPy en FFmpeg.",
       "writing": "Documenten en artikelen in LaTeX met Tectonic, en conversies tussen formaten met Pandoc."
     }
+  },
+  "private": {
+    "send": {
+      "with_memory": "Privé verzenden, met wat Bragnan van je weet",
+      "blank": "Privé verzenden, zonder iets over jou"
+    },
+    "about": {
+      "with_memory": "Bragnan antwoordt met wat het van je weet, onthoudt niets van dit gesprek en toont het in geen enkele lijst.",
+      "blank": "Het model krijgt niets over jou: geen naam, geen geheugen, geen bestanden, geen agenda. Bragnan onthoudt niets van dit gesprek en toont het in geen enkele lijst."
+    },
+    "goes": "Het gesprek wordt {time} na het laatste bericht verwijderd.",
+    "limits": "De aanbieder van het model ontvangt nog steeds je berichten. Wat Bragnan maakt of verzendt op jouw verzoek blijft behouden, evenals de bestanden die je bijvoegt.",
+    "chip": {
+      "with_memory": "Privé",
+      "blank": "Privé, zonder geheugen"
+    },
+    "leave": "Verlaat dit privégesprek",
+    "deleteNow": "Nu verwijderen",
+    "deleteAll": "Verwijder ze allemaal",
+    "deleteSure": "De berichten, de stappen en de antwoorden worden definitief verwijderd. Wat nog actief is, wordt gestopt.",
+    "deleted": "Het privégesprek is verwijderd.",
+    "left": "Privégesprekken die nog niet zijn verwijderd",
+    "when": "Laatste bericht {last}, verwijderd {gone}",
+    "open": "Open het opnieuw"
   }
 }

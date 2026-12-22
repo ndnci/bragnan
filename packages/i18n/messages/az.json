@@ -9316,6 +9316,14 @@
         "value_propose": "Təklif: o, ekranda olanla qalır və digər mövzu təklif edilir",
         "value_off": "Söndür: o, ekranda olanla qalır"
       },
+      "private_hours": {
+        "name": "Şəxsi söhbətlər",
+        "about": "Şəxsi söhbətin son mesajından sonra tam silinməzdən əvvəl nə qədər qaldığı. İnsanlar göndər düyməsinin yanındakı menyudan birini başlaya bilər və daha tez silə bilər.",
+        "value_1": "Bir saat",
+        "value_24": "24 saat",
+        "value_168": "7 gün",
+        "value_720": "30 gün"
+      },
       "learning": {
         "name": "Sorğulardan öyrənmə",
         "about": "Çətin bir sorğudan sonra Bragnan işləyən bacarığı həmin şəxsin bacarığı kimi yaza və işləməyən bacarığı düzəldə bilər. Hər bir şəxs əvvəlcə soruşulmağı və ya ümumiyyətlə öyrənməməyi seçə bilər.",
@@ -9889,5 +9897,29 @@
       "signal": "Şəkillər, səs və siqnallar: scikit-image, OpenCV, PyWavelets, librosa, SciPy və FFmpeg.",
       "writing": "LaTeX-də Tectonic ilə sənədlər və məqalələr, Pandoc ilə formatlar arasında çevirmələr."
     }
+  },
+  "private": {
+    "send": {
+      "with_memory": "Bragnanın sizin haqqınızda bildikləri ilə şəxsi göndər",
+      "blank": "Sizin haqqınızda heç nə olmadan şəxsi göndər"
+    },
+    "about": {
+      "with_memory": "Bragnan sizin haqqınızda bildikləri ilə cavab verir, bu söhbətdən heç nə xatırlamır və onu heç bir siyahıda göstərmir.",
+      "blank": "Model sizin haqqınızda heç nə əldə etmir: ad, yaddaş, fayl, təqvim yoxdur. Bragnan bu söhbətdən heç nə xatırlamır və onu heç bir siyahıda göstərmir."
+    },
+    "goes": "Söhbət son mesajından {time} sonra silinir.",
+    "limits": "Modelin təminatçısı hələ də mesajlarınızı alır. Bragnanın sizin sözünüzlə yaratdığı və ya göndərdiyi şeylər qalır, əlavə etdiyiniz fayllar da.",
+    "chip": {
+      "with_memory": "Şəxsi",
+      "blank": "Şəxsi, yaddaşsız"
+    },
+    "leave": "Bu şəxsi söhbəti tərk et",
+    "deleteNow": "İndi sil",
+    "deleteAll": "Hamısını sil",
+    "deleteSure": "Mesajlar, addımlar və cavablar birdəfəlik silinir. Hələ işləyənlər dayandırılır.",
+    "deleted": "Şəxsi söhbət silindi.",
+    "left": "Hələ silinməmiş şəxsi söhbətlər",
+    "when": "Son mesaj {last}, silindi {gone}",
+    "open": "Yenidən aç"
   }
 }

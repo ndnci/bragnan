@@ -9316,6 +9316,14 @@
         "value_propose": "Proponer: se queda con lo que está en pantalla, y se propone el otro tema",
         "value_off": "Desactivado: se queda con lo que está en pantalla"
       },
+      "private_hours": {
+        "name": "Conversaciones privadas",
+        "about": "Cuánto tiempo permanece una conversación privada después de su último mensaje, antes de que se elimine por completo. Las personas inician una desde el menú junto al botón de enviar, y pueden eliminarla antes.",
+        "value_1": "Una hora",
+        "value_24": "24 horas",
+        "value_168": "7 días",
+        "value_720": "30 días"
+      },
       "learning": {
         "name": "Aprendizaje a partir de solicitudes",
         "about": "Después de una solicitud difícil, Bragnan puede escribir lo que funcionó como una skill de esa persona y corregir una skill que no funcionó. Cada persona puede elegir que se le pregunte primero o no aprender en absoluto.",
@@ -9889,5 +9897,29 @@
       "signal": "Imágenes, sonido y señales: scikit-image, OpenCV, PyWavelets, librosa, SciPy y FFmpeg.",
       "writing": "Documentos y artículos en LaTeX con Tectonic, y conversiones entre formatos con Pandoc."
     }
+  },
+  "private": {
+    "send": {
+      "with_memory": "Enviar de forma privada, con lo que Bragnan sabe de ti",
+      "blank": "Enviar de forma privada, sin nada sobre ti"
+    },
+    "about": {
+      "with_memory": "Bragnan responde con lo que sabe de ti, no recuerda nada de esta conversación y no la muestra en ninguna lista.",
+      "blank": "El modelo no obtiene nada sobre ti: ni nombre, ni memoria, ni archivos, ni calendario. Bragnan no recuerda nada de esta conversación y no la muestra en ninguna lista."
+    },
+    "goes": "La conversación se elimina {time} después de su último mensaje.",
+    "limits": "El proveedor del modelo aún recibe tus mensajes. Lo que Bragnan crea o envíe siguiendo tus instrucciones permanece, al igual que los archivos que adjuntes.",
+    "chip": {
+      "with_memory": "Privado",
+      "blank": "Privado, sin memoria"
+    },
+    "leave": "Abandonar esta conversación privada",
+    "deleteNow": "Eliminar ahora",
+    "deleteAll": "Eliminar todas",
+    "deleteSure": "Los mensajes, los pasos y las respuestas se eliminan de forma permanente. Lo que aún funciona se detiene.",
+    "deleted": "La conversación privada ha sido eliminada.",
+    "left": "Conversaciones privadas aún no eliminadas",
+    "when": "Último mensaje {last}, eliminado {gone}",
+    "open": "Abrir de nuevo"
   }
 }

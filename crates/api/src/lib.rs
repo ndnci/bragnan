@@ -685,6 +685,14 @@ pub fn router(state: AppState) -> Router {
         .route("/providers/{id}/models", post(routes::providers::refresh_models))
         .route("/providers/{id}/voices", get(routes::providers::voices))
         .route("/conversations", get(routes::runs::conversations))
+        .route(
+            "/private-requests",
+            get(routes::runs::private_requests).delete(routes::runs::delete_private_requests),
+        )
+        .route(
+            "/private-requests/{conversation_id}",
+            axum::routing::delete(routes::runs::delete_private_request),
+        )
         .route("/conversations/{id}/messages", get(routes::runs::messages))
         .route(
             "/tasks",

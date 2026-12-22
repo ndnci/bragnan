@@ -753,6 +753,17 @@ pub const UNITS: &[Unit] = &[
         )
         .or("auto")],
     ),
+    // How long a private conversation stays after its last message (ADR-0118).
+    alone(
+        "private_hours",
+        Group::Models,
+        &[field(
+            "value",
+            "BRAGNAN_PRIVATE_HOURS",
+            Kind::Choice(&["1", "24", "168", "720"]),
+        )
+        .or("24")],
+    ),
     // What one request may use before it waits for the person (ADR-0098).
     alone(
         "request_limits",

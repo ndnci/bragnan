@@ -9316,6 +9316,14 @@
         "value_propose": "Ehdota: se pysyy siinä, mitä on näytöllä, ja toista aihetta ehdotetaan",
         "value_off": "Pois: se pysyy siinä, mitä on näytöllä"
       },
+      "private_hours": {
+        "name": "Yksityiset keskustelut",
+        "about": "Kuinka pitkään yksityinen keskustelu säilyy viimeisen viestinsä jälkeen, ennen kuin se poistetaan kokonaan. Ihmiset aloittavat sen lähetysnapin vieressä olevasta valikosta ja voivat poistaa sen aiemmin.",
+        "value_1": "Yksi tunti",
+        "value_24": "24 tuntia",
+        "value_168": "7 päivää",
+        "value_720": "30 päivää"
+      },
       "learning": {
         "name": "Oppiminen pyynnöistä",
         "about": "Vaikean pyynnön jälkeen Bragnan voi kirjoittaa toimineen osan henkilön taitona ja korjata taidon, joka ei toiminut. Jokainen voi valita, kysytäänkö ensin vai ei opita lainkaan.",
@@ -9889,5 +9897,29 @@
       "signal": "Kuvat, ääni ja signaalit: scikit-image, OpenCV, PyWavelets, librosa, SciPy ja FFmpeg.",
       "writing": "Asiakirjat ja artikkelit LaTeXilla Tectonicin avulla, ja muunnokset formaattien välillä Pandocilla."
     }
+  },
+  "private": {
+    "send": {
+      "with_memory": "Lähetä yksityisesti, sen kanssa mitä Bragnan tietää sinusta",
+      "blank": "Lähetä yksityisesti, ilman mitään sinusta"
+    },
+    "about": {
+      "with_memory": "Bragnan vastaa sillä mitä se tietää sinusta, ei muista tästä keskustelusta mitään, eikä näytä sitä missään listassa.",
+      "blank": "Malli ei saa mitään tietoa sinusta: ei nimeä, ei muistia, ei tiedostoja, ei kalenteria. Bragnan ei muista tästä keskustelusta mitään, eikä näytä sitä missään listassa."
+    },
+    "goes": "Keskustelu poistetaan {time} viimeisen viestin jälkeen.",
+    "limits": "Mallin tarjoaja saa edelleen viestisi. Se mitä Bragnan luo tai lähettää käskystäsi säilyy, samoin kuin liittämäsi tiedostot.",
+    "chip": {
+      "with_memory": "Yksityinen",
+      "blank": "Yksityinen, ilman muistia"
+    },
+    "leave": "Poistu tästä yksityisestä keskustelusta",
+    "deleteNow": "Poista nyt",
+    "deleteAll": "Poista kaikki",
+    "deleteSure": "Viestit, vaiheet ja vastaukset poistetaan pysyvästi. Mikä vielä toimii, pysäytetään.",
+    "deleted": "Yksityinen keskustelu on poistettu.",
+    "left": "Yksityisiä keskusteluja ei ole vielä poistettu",
+    "when": "Viimeinen viesti {last}, poistettu {gone}",
+    "open": "Avaa se uudelleen"
   }
 }

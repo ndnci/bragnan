@@ -51,6 +51,17 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
         if let Err(e) = queue.enqueue(job).await {
             tracing::warn!(error = %e, "could not schedule maintenance");
         }
+        // Private conversations go within five minutes of their time.
+        let private = NewJob::new(
+            MAINTENANCE_QUEUE,
+            maintenance::PRIVATE_KIND,
+            serde_json::json!({}),
+        )
+        .idempotency_key(format!("private:{}", now.unix_timestamp() / 300))
+        .max_attempts(2);
+        if let Err(e) = queue.enqueue(private).await {
+            tracing::warn!(error = %e, "could not schedule the deletion of private conversations");
+        }
         // Connected password managers' items, listed again every hour (ADR-0048).
         let sources = NewJob::new(
             DEFAULT_QUEUE,

@@ -417,7 +417,7 @@ pub struct Uses {
 
 /// A request follows this skill. Nothing is written down in private mode.
 pub async fn used(tx: &mut Tx, scope: Scope, skill: &Skill, run_id: Uuid) -> Result<(), Error> {
-    if bragnan_memory::store::private_mode(tx).await? {
+    if bragnan_memory::store::forgets(tx, Some(run_id)).await? {
         return Ok(());
     }
     sqlx::query(
@@ -520,7 +520,8 @@ pub async fn after(
     outside_tools: &[String],
 ) -> Result<bool, Error> {
     let mut tx = db.scoped(scope).await?;
-    if mode(&mut tx, instance).await? == Learning::Off || bragnan_memory::store::private_mode(&mut tx).await?
+    if mode(&mut tx, instance).await? == Learning::Off
+        || bragnan_memory::store::forgets(&mut tx, Some(run_id)).await?
     {
         return Ok(false);
     }
@@ -744,7 +745,7 @@ impl Learner {
     ) -> Result<Option<String>, Error> {
         let mut tx = db.scoped(scope).await?;
         let mode = mode(&mut tx, self.learning).await?;
-        if mode == Learning::Off || bragnan_memory::store::private_mode(&mut tx).await? {
+        if mode == Learning::Off || bragnan_memory::store::forgets(&mut tx, Some(run_id)).await? {
             return Ok(None);
         }
         let Some((input, context_id)) = told(&mut tx, run_id).await? else {

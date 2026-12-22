@@ -324,5 +324,21 @@
     "keepApart": "Lui donner son propre sujet",
     "moveThere": "Déplacer là-bas",
     "makeNew": "Ouvrir un sujet pour cela"
+  },
+  "private": {
+    "start": "Privé",
+    "about": {
+      "with_memory": "Bragnan répond avec ce qu’il sait de vous, ne se souvient de rien de cette conversation et ne l’affiche dans aucune liste.",
+      "blank": "Le modèle ne reçoit rien sur vous : ni nom, ni mémoire, ni fichiers, ni calendrier. Bragnan ne se souvient de rien de cette conversation et ne l’affiche dans aucune liste."
+    },
+    "goes": "La conversation est supprimée {time} après son dernier message.",
+    "limits": "Le fournisseur du modèle reçoit toujours vos messages. Ce que Bragnan crée ou envoie sur votre ordre reste, ainsi que les fichiers que vous joignez.",
+    "chip": {
+      "with_memory": "Privé",
+      "blank": "Privé, sans mémoire"
+    },
+    "leave": "Quitter cette conversation privée",
+    "deleteNow": "Supprimer maintenant",
+    "deleteSure": "Les messages, les étapes et les réponses sont définitivement supprimés. Ce qui fonctionne encore est arrêté."
   }
 }

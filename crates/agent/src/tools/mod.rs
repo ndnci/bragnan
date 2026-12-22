@@ -380,6 +380,13 @@ impl Registry {
         r
     }
 
+    /// The tools of a private request (ADR-0118).
+    pub fn for_private(&self, private: crate::private::Private, attached: bool) -> Self {
+        let mut r = self.clone();
+        r.tools.retain(|name, _| private.offers(name, attached));
+        r
+    }
+
     /// This registry without the tools the person's role does not allow (ADR-0096).
     pub fn for_role(&self, has: Capabilities) -> Self {
         let mut r = self.clone();

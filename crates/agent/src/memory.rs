@@ -531,16 +531,16 @@ async fn try_recall(
     let embedder = embedders.for_search(db, scope).await;
     let emb = embedder.as_deref();
     let mut tx = db.scoped(scope).await?;
-    let (text, filed): (String, Option<Uuid>) =
-        sqlx::query_as("SELECT content, context_id FROM messages WHERE id = $1")
+    let (text, filed, private): (String, Option<Uuid>, bool) =
+        sqlx::query_as("SELECT content, context_id, ephemeral FROM messages WHERE id = $1")
             .bind(message_id)
             .fetch_one(&mut *tx)
             .await
             .map_err(db_err)?;
-    let private = store::private_mode(&mut tx).await?;
+    let private = private || store::private_mode(&mut tx).await?;
     let locale = store::user_locale(&mut tx).await?;
 
-    // In private mode the message is not filed under a topic (it is deleted after a day).
+    // A private message is not filed under a topic: it is deleted.
     // Nor is one that was filed before a pause or a restart: what was said of it stays on screen.
     let routed: Option<Routed> = if private || (filed.is_some() && filed == run.context_id) {
         None
@@ -783,7 +783,7 @@ pub async fn refile(tx: &mut Tx, scope: Scope, run_id: Uuid, to: Refile) -> Resu
     if ephemeral {
         return Err(Error::new(
             ErrorKind::Conflict,
-            "Messages written in private mode are not filed under a topic.",
+            "Private messages are not filed under a topic.",
         ));
     }
     let (context_id, created) = match to {

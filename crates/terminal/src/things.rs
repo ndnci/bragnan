@@ -71,7 +71,7 @@ pub fn tail(id: &str) -> String {
 }
 
 /// A day and an hour, as the instance wrote them.
-fn when(value: &Value, name: &str) -> String {
+pub fn when(value: &Value, name: &str) -> String {
     clean(text(value, name))
         .chars()
         .take(16)

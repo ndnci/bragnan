@@ -109,6 +109,7 @@ pub async fn list(tx: &mut Tx, q: &Query) -> Result<Vec<RunSummary>, Error> {
     });
     sqlx::query_as(sqlx::AssertSqlSafe(format!(
         "{SUMMARY} WHERE r.parent_run_id IS NULL
+           AND NOT EXISTS (SELECT 1 FROM conversations v WHERE v.id = r.conversation_id AND v.private IS NOT NULL)
            AND ($1::text[] IS NULL OR r.status::text = ANY ($1)
                 -- Waiting at a limit for the person to give it more (ADR-0098).
                 OR ($5 AND r.status = 'paused' AND r.stop_reason IS NOT NULL))

@@ -40,6 +40,7 @@ pub mod media_routes;
 pub mod memory;
 pub mod model_choice;
 pub mod policy;
+pub mod private;
 pub mod protocol;
 pub mod providers;
 pub mod purchases;

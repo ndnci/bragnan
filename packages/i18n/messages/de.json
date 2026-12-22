@@ -9316,6 +9316,14 @@
         "value_propose": "Vorschlagen: Die Anfrage bleibt auf dem Bildschirm, und das andere Thema wird vorgeschlagen",
         "value_off": "Aus: Die Anfrage bleibt auf dem Bildschirm"
       },
+      "private_hours": {
+        "name": "Private Unterhaltungen",
+        "about": "Wie lange eine private Unterhaltung nach ihrer letzten Nachricht bestehen bleibt, bevor sie vollständig gelöscht wird. Man startet eine über das Menü neben dem Senden-Button und kann sie früher löschen.",
+        "value_1": "Eine Stunde",
+        "value_24": "24 Stunden",
+        "value_168": "7 Tage",
+        "value_720": "30 Tage"
+      },
       "learning": {
         "name": "Lernen aus Anfragen",
         "about": "Nach einer schwierigen Anfrage kann Bragnan das, was funktioniert hat, als Skill dieser Person schreiben und einen Skill korrigieren, der nicht funktioniert hat. Jede Person kann wählen, ob sie zuerst gefragt werden möchte oder gar nicht lernen möchte.",
@@ -9889,5 +9897,29 @@
       "signal": "Bilder, Ton und Signale: scikit-image, OpenCV, PyWavelets, librosa, SciPy und FFmpeg.",
       "writing": "Dokumente und Artikel in LaTeX mit Tectonic, und Konvertierungen zwischen Formaten mit Pandoc."
     }
+  },
+  "private": {
+    "send": {
+      "with_memory": "Privat senden, mit dem, was Bragnan von dir weiß",
+      "blank": "Privat senden, ohne etwas über dich"
+    },
+    "about": {
+      "with_memory": "Bragnan antwortet mit dem, was es von dir weiß, erinnert sich an nichts von dieser Unterhaltung und zeigt sie in keiner Liste an.",
+      "blank": "Das Modell erhält nichts über dich: keinen Namen, keine Erinnerung, keine Dateien, keinen Kalender. Bragnan erinnert sich an nichts von dieser Unterhaltung und zeigt sie in keiner Liste an."
+    },
+    "goes": "Die Unterhaltung wird {time} nach ihrer letzten Nachricht gelöscht.",
+    "limits": "Der Anbieter des Modells erhält weiterhin deine Nachrichten. Was Bragnan auf dein Wort hin erstellt oder sendet, bleibt erhalten, ebenso wie die von dir angehängten Dateien.",
+    "chip": {
+      "with_memory": "Privat",
+      "blank": "Privat, ohne Erinnerung"
+    },
+    "leave": "Diese private Unterhaltung verlassen",
+    "deleteNow": "Jetzt löschen",
+    "deleteAll": "Alle löschen",
+    "deleteSure": "Die Nachrichten, die Schritte und die Antworten werden endgültig gelöscht. Was noch funktioniert, wird gestoppt.",
+    "deleted": "Die private Unterhaltung wurde gelöscht.",
+    "left": "Private Unterhaltungen, die noch nicht gelöscht wurden",
+    "when": "Letzte Nachricht {last}, gelöscht {gone}",
+    "open": "Erneut öffnen"
   }
 }

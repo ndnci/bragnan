@@ -133,6 +133,7 @@ pub async fn cards(tx: &mut Tx, keep_hours: i32) -> Result<Vec<Card>, Error> {
                   -- What came by a messaging app was read there.
                   coalesce(r.seen_at, CASE WHEN r.trigger = 'channel' THEN r.finished_at END) AS seen_at
            FROM runs r JOIN conversations v ON v.id = r.conversation_id AND v.archived_at IS NULL
+                  AND v.private IS NULL
            WHERE r.user_id = app_user() AND {ASKED} AND r.input_message_id IS NOT NULL
              AND ({LIVE} OR r.created_at > now() - make_interval(days => $1))
          ), shown AS (

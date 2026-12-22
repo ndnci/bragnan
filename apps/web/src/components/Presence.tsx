@@ -3,6 +3,7 @@
 import { Loader, Tooltip, useMantineColorScheme, useComputedColorScheme } from "@mantine/core";
 import { useElementSize, useMediaQuery } from "@mantine/hooks";
 import { ApiError } from "@bragnan/sdk";
+import { IconGhost2, IconSpy } from "@tabler/icons-react";
 import { useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
@@ -14,6 +15,7 @@ import {
   uploadFile,
   useAgentReady,
   useCancelRun,
+  useDeletePrivate,
   useInboxCount,
   useMe,
   requestQuery,
@@ -31,13 +33,14 @@ import { useGrowSmoothly } from "@/lib/growSmoothly";
 import { takeFragment } from "@/lib/fragment";
 import { takeNext } from "@/lib/nextPage";
 import { HOME, routeOf, signInPath } from "@/lib/routes";
-import { NO_OPTIONS, type RequestOptions } from "@/lib/requestLimits";
+import { NO_OPTIONS, type Private, type RequestOptions } from "@/lib/requestLimits";
 import { useUi, type ShownRequest } from "@/lib/store";
 import { useSpeaking } from "@/lib/speaker";
 import { shownPresence, speechTopics } from "@/lib/speech";
 import { OrbSpin } from "@/lib/orbSpin";
 import { signalUniverse } from "@/lib/universe";
 import { Composer, type OutgoingFile } from "./Composer";
+import { confirmAction } from "./Confirm";
 import { choicePlace } from "./composer/ModelPicker";
 import { useCurrentWorkspace } from "./WorkspaceIcon";
 import { Guide } from "./Guide";
@@ -98,6 +101,7 @@ export function Presence({ opening }: { opening?: string }) {
   const startRun = useStartRun();
   const cancelRun = useCancelRun();
   const steerRun = useSteerRun();
+  const forgetPrivate = useDeletePrivate();
   // The exchange on screen, the one of the address; the next message continues its conversation.
   // One sent or picked here is known already; one opened by its address alone is asked for.
   const requestId = useUi((s) => s.home.request);
@@ -111,6 +115,7 @@ export function Presence({ opening }: { opening?: string }) {
           id: asked.data.id,
           question: asked.data.question ?? "",
           conversationId: asked.data.conversation_id,
+          private: asked.data.private as Private | null | undefined,
         }
       : null;
   const setRun = useUi((s) => s.openRequest);
@@ -193,14 +198,17 @@ export function Presence({ opening }: { opening?: string }) {
     const left = new Promise<boolean>((resolve) => (sent = resolve));
     // A model chosen for this message only goes with it (ADR-0076); the open space's setting applies.
     const next = useUi.getState().nextModel;
+    // Private: a conversation of its own, unless the one on screen is private in the same way already.
+    const apart = newTopic || (options.private !== null && options.private !== run?.private);
     startRun.mutate(
       {
         text,
         new_topic: newTopic,
         attachments,
-        conversation_id: newTopic ? undefined : run?.conversationId,
+        conversation_id: apart ? undefined : run?.conversationId,
         // What is on screen is a hint, not an order: a request about something else leaves it (ADR-0116).
-        near_context_id: newTopic ? undefined : (held?.context_id ?? undefined),
+        near_context_id: apart ? undefined : (held?.context_id ?? undefined),
+        private: options.private ?? undefined,
         model: next ? { provider_id: next.provider_id, model: next.model } : undefined,
         workspace_id: place ?? undefined,
         research: options.research || undefined,
@@ -215,9 +223,11 @@ export function Presence({ opening }: { opening?: string }) {
             question: text,
             files: [...again.names, ...files.map((f) => f.label)],
             conversationId: created.run.conversation_id,
+            private: created.run.private as Private | null | undefined,
             fresh: true,
           });
           setRunning(true);
+          if (created.run.private) void qc.invalidateQueries({ queryKey: ["runs", "private"] });
           sent(true);
         },
         onError: (e) => {
@@ -230,6 +240,29 @@ export function Presence({ opening }: { opening?: string }) {
       },
     );
     return left;
+  };
+
+  /** Out of the private conversation on screen: what is written next is an ordinary request. */
+  const leavePrivate = () => useUi.getState().go(HOME);
+  const deletePrivate = async () => {
+    if (!run) return;
+    const sure = await confirmAction({
+      message: t("private.deleteSure"),
+      confirmLabel: t("private.deleteNow"),
+      danger: true,
+    });
+    if (!sure) return;
+    // Left first: nothing asks for a request that is gone.
+    leavePrivate();
+    forgetPrivate.mutate(run.conversationId, {
+      onError: fail,
+      onSuccess: () =>
+        notifications.show({
+          message: t("private.deleted"),
+          color: "accent",
+          closeButtonProps: { "aria-label": t("common.close") },
+        }),
+    });
   };
 
   /** Sends the request on screen again: its words as they were typed, with its files. */
@@ -440,6 +473,23 @@ export function Presence({ opening }: { opening?: string }) {
         >
           <div className="relative z-[2] grid aspect-square w-[61%] place-items-center">
             <Orb ref={orbButton} spin={spin} state={shown} theme={theme} />
+            {run?.private && !menuOpen && (
+              <Tooltip label={t(`private.about.${run.private}`)} multiline maw={280}>
+                <span
+                  data-testid="sphere-private"
+                  role="img"
+                  tabIndex={0}
+                  aria-label={t(`private.chip.${run.private}`)}
+                  className="absolute start-[8%] top-[8%] z-[3] grid h-7 w-7 place-items-center rounded-full border border-line bg-surface text-accent"
+                >
+                  {run.private === "blank" ? (
+                    <IconGhost2 size={16} aria-hidden="true" />
+                  ) : (
+                    <IconSpy size={16} aria-hidden="true" />
+                  )}
+                </span>
+              </Tooltip>
+            )}
             {waiting > 0 && !menuOpen && (
               // Actions waiting for an answer, from any run: opens the inbox where they can be answered.
               <Tooltip label={t("presence.approvals", { count: waiting })}>
@@ -513,6 +563,11 @@ export function Presence({ opening }: { opening?: string }) {
       <Composer
         above={!wide && <RequestPill current={card} />}
         onTopic={run !== null}
+        secret={
+          run?.private
+            ? { how: run.private, onLeave: leavePrivate, onDelete: () => void deletePrivate() }
+            : null
+        }
         topic={held && { title: held.title, onLeave: () => holdTopic(null) }}
         canSend={can(role, "ask") && (agent.ready || agent.loading)}
         onUnavailable={can(role, "ask") ? connectModel : undefined}

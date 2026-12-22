@@ -324,5 +324,21 @@
     "keepApart": "Ge det ett eget ämne",
     "moveThere": "Flytta det dit",
     "makeNew": "Öppna ett ämne för det"
+  },
+  "private": {
+    "start": "Privat",
+    "about": {
+      "with_memory": "Bragnan svarar med vad den vet om dig, minns inget av denna konversation och visar den inte i någon lista.",
+      "blank": "Modellen får inget om dig: inget namn, inget minne, inga filer, ingen kalender. Bragnan minns inget av denna konversation och visar den inte i någon lista."
+    },
+    "goes": "Konversationen raderas {time} efter dess senaste meddelande.",
+    "limits": "Modellens leverantör får fortfarande dina meddelanden. Vad Bragnan skapar eller skickar på din uppmaning finns kvar, och det gör även filerna du bifogar.",
+    "chip": {
+      "with_memory": "Privat",
+      "blank": "Privat, utan minne"
+    },
+    "leave": "Lämna denna privata konversation",
+    "deleteNow": "Radera nu",
+    "deleteSure": "Meddelandena, stegen och svaren raderas permanent. Det som fortfarande arbetar stoppas."
   }
 }

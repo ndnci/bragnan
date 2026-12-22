@@ -112,6 +112,7 @@ const LINES: &[(On, &str, Needs)] = &[
     (All, "/runs/{id}/limits", One(C::Ask)),
     (All, "/runs/{id}/seen", Nothing),
     (All, "/runs/board/{card}", Nothing),
+    (All, "/private-requests", Nothing),
     // ── Reading, whatever the method ──
     (All, "/memory/search", Nothing),
     (All, "/memory/export", Nothing),

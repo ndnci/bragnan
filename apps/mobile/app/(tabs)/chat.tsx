@@ -38,6 +38,7 @@ import { speak, startRecording, transcribe } from "@/native";
 import { useApi, useApp } from "@/state";
 import { AnswerCard } from "@/ui/AnswerCard";
 import { ApprovalCard } from "@/ui/ApprovalCard";
+import { PrivateChip, PrivateStart, type Private } from "@/ui/PrivateTalk";
 import { TopicNote } from "@/ui/TopicNote";
 import { Button, Note } from "@/ui/kit";
 import { RequestPill, TopicChip } from "@/ui/RequestCards";
@@ -70,6 +71,8 @@ export default function Chat() {
   const follows = useRef(new Map<string, AbortController>());
   /** The topic whose card was opened: the next message goes on with it. */
   const [held, setHeld] = useState<{ id: string; title: string } | null>(null);
+  /** What is written goes to a private conversation (ADR-0118). */
+  const [secret, setSecret] = useState<Private | null>(null);
   const qc = useQueryClient();
   const inFront = useInFront();
   const cards = useCards(inFront);
@@ -156,6 +159,7 @@ export default function Chat() {
     follows.current.clear();
     setConversation(null);
     setHeld(null);
+    setSecret(null);
     setTurns([]);
     setError(null);
   };
@@ -187,7 +191,12 @@ export default function Chat() {
     try {
       const created = await unwrap(
         api.POST("/api/v1/runs", {
-          body: { text: body, conversation_id: conversation ?? undefined, near_context_id: held?.id },
+          body: {
+            text: body,
+            conversation_id: conversation ?? undefined,
+            near_context_id: held?.id,
+            private: secret ?? undefined,
+          },
         }),
       );
       setConversation(created.run.conversation_id);
@@ -278,6 +287,7 @@ export default function Chat() {
 
         <RequestPill cards={cards} current={current} onOpen={(c) => void openCard(c)} onNew={leave} />
         <View style={[styles.composer, { borderColor: theme.line, backgroundColor: theme.surface }]}>
+          {secret && <PrivateChip how={secret} conversation={conversation} onLeave={leave} />}
           {held && <TopicChip title={held.title} onLeave={() => setHeld(null)} />}
           <TextInput
             accessibilityLabel={t("placeholder")}
@@ -313,6 +323,14 @@ export default function Chat() {
               </Pressable>
             )}
             <View style={styles.right}>
+              {!secret && (
+                <PrivateStart
+                  onStart={(how) => {
+                    leave();
+                    setSecret(how);
+                  }}
+                />
+              )}
               {turns.length > 0 && <Button kind="plain" label={t("newTopic")} onPress={leave} />}
               <Button
                 label={t("send")}

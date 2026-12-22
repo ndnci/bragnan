@@ -1019,6 +1019,62 @@ test("memory: remember, recall, documents, topics, graph, people and private mod
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("private requests: with or without what is known, in no list, and deleted now", async () => {
+  const chip = page.getByTestId("private-chip");
+  const free = () =>
+    expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+  const privately = async (how: string) => {
+    await page.getByRole("button", { name: "Other ways to send" }).click();
+    await page.getByRole("menuitem", { name: how }).click();
+  };
+
+  // Chosen before writing: it waits for the message. What is known is read.
+  await privately("Send privately, with what Bragnan knows of you");
+  await expect(chip).toContainText("Private");
+  await send("In which city do I live, privately?");
+  await expect(page.getByTestId("sphere-private")).toBeVisible();
+  await inDetails((d) => expect(d.getByTestId("run-memory")).toContainText("used", { timeout: 30_000 }));
+  await free();
+  // What follows is private too, without choosing it again.
+  await send("And the second private question?");
+  await expect(chip).toBeVisible();
+  await free();
+
+  // Blank, sent at once from the menu: another conversation, which knows nothing.
+  await page.getByLabel("Message Bragnan").fill("Which city, without memory?");
+  await privately("Send privately, without anything about you");
+  await expect(chip).toContainText("without memory");
+  await free();
+  await inDetails((d) => expect(d.getByTestId("run-memory")).toHaveCount(0));
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/private-request.png" });
+
+  // Deleted from where it is, and it cannot be opened again.
+  const gone = page.url();
+  await chip.getByRole("button", { name: "Delete now" }).click();
+  await confirmWith("Delete now");
+  await expect(page.getByText("The private conversation is deleted.")).toBeVisible();
+  await expect(chip).toHaveCount(0);
+  const id = /requests\/([0-9a-f-]+)/.exec(gone)?.[1];
+  expect(id).toBeTruthy();
+  expect((await page.request.get(`/api/v1/runs/${id}`)).status()).toBe(404);
+
+  // Neither is in Activity; the one that is left is in Memory, with its end.
+  await openMenuItem("Activity");
+  await expect(page.getByRole("dialog").getByText("privately?")).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await openMenuItem("Memory");
+  const left = page.getByTestId("private-left");
+  await expect(left.getByRole("listitem")).toHaveCount(1);
+  await expect(left).toContainText(/, deleted (in|tomorrow)/);
+  await left.getByRole("button", { name: "Delete now" }).click();
+  await confirmWith("Delete now");
+  await expect(left).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("memory search: install a model on this server with a button and follow it until search uses it", async () => {
   // The model host is apps/web/e2e/fake-models.mjs, named by the test catalog of scripts/e2e.sh.
   await openAccount("Administration");

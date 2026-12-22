@@ -1748,7 +1748,7 @@
     },
     "held": {
       "label": "Continues “{title}”",
-      "about": "Your next message goes on with this topic, whatever it says.",
+      "about": "Your next message goes on with this topic, unless it is clearly about something else.",
       "leave": "Let Bragnan choose the topic of your next message"
     },
     "keep": {
@@ -1888,8 +1888,8 @@
     },
     "private": {
       "label": "Private mode",
-      "on": "Nothing is remembered; messages are deleted after a day.",
-      "off": "Bragnan learns from your conversations."
+      "on": "For your whole account: nothing is remembered, and what is written meanwhile is deleted after a day. What Bragnan already knows of you is still used.",
+      "off": "Bragnan learns from your conversations. For one private conversation only, use the menu beside the send button."
     },
     "memories": {
       "title": "What Bragnan knows",
@@ -9316,6 +9316,14 @@
         "value_propose": "Propose: it stays with what is on screen, and the other topic is proposed",
         "value_off": "Off: it stays with what is on screen"
       },
+      "private_hours": {
+        "name": "Private conversations",
+        "about": "How long a private conversation stays after its last message, before it is deleted whole. People start one from the menu beside the send button, and can delete it sooner.",
+        "value_1": "One hour",
+        "value_24": "24 hours",
+        "value_168": "7 days",
+        "value_720": "30 days"
+      },
       "learning": {
         "name": "Learning from requests",
         "about": "After a difficult request, Bragnan can write what worked as a skill of that person, and correct a skill that did not work. Each person can choose to be asked first, or not to learn at all.",
@@ -9889,5 +9897,29 @@
       "signal": "Images, sound and signals: scikit-image, OpenCV, PyWavelets, librosa, SciPy and FFmpeg.",
       "writing": "Documents and articles in LaTeX with Tectonic, and conversions between formats with Pandoc."
     }
+  },
+  "private": {
+    "send": {
+      "with_memory": "Send privately, with what Bragnan knows of you",
+      "blank": "Send privately, without anything about you"
+    },
+    "about": {
+      "with_memory": "Bragnan answers with what it knows of you, remembers nothing of this conversation, and shows it in no list.",
+      "blank": "The model gets nothing about you: no name, no memory, no files, no calendar. Bragnan remembers nothing of this conversation, and shows it in no list."
+    },
+    "goes": "The conversation is deleted {time} after its last message.",
+    "limits": "The provider of the model still receives your messages. What Bragnan makes or sends at your word stays, and so do the files you attach.",
+    "chip": {
+      "with_memory": "Private",
+      "blank": "Private, without memory"
+    },
+    "leave": "Leave this private conversation",
+    "deleteNow": "Delete now",
+    "deleteAll": "Delete them all",
+    "deleteSure": "The messages, the steps and the answers are deleted for good. What still works is stopped.",
+    "deleted": "The private conversation is deleted.",
+    "left": "Private conversations not deleted yet",
+    "when": "Last message {last}, deleted {gone}",
+    "open": "Open it again"
   }
 }

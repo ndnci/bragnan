@@ -15,6 +15,15 @@ its Conventional Commits.
   chose nothing. In the terminal, `/move` undoes it or files the request elsewhere.
 - Merging or splitting topics now moves their cards on the home screen too.
 
+### Private requests
+- **Ask privately, like in a private window of a browser.** The menu beside the send button has two more ways to send: with what
+  Bragnan knows of you, or without anything about you. Nothing is remembered and no list shows it.
+- **The conversation deletes itself** 24 hours after its last message, whole. **Delete now** does it at once, and administrators choose
+  between an hour, a day, a week and 30 days in **Administration → AI models**.
+- The Memory screen lists those that are still there. On the phone, the button is under the message; in the terminal, `--private`,
+  `--private=blank` and `bragnan private`.
+- **Private mode**, for the whole account, now deletes the steps and the log of a request with its messages. The answer stayed in the log.
+
 ### Approvals
 - **Similar requests come together**: five pages to open make one card, to answer at once or one by one. They came one after the other,
   and Bragnan stopped at each.

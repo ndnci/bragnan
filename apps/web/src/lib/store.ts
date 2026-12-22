@@ -3,6 +3,7 @@
 import type { NextModel } from "./modelChoice";
 import type { RequestCard } from "@bragnan/client/cards";
 import { create } from "zustand";
+import type { Private } from "./requestLimits";
 import { leave, written, type Trail } from "./history";
 import {
   firstSection,
@@ -44,6 +45,8 @@ export interface ShownRequest {
   files?: string[];
   /** Sent from here just now: its answer may be read aloud. */
   fresh?: boolean;
+  /** Its conversation is private (ADR-0118): what follows is too. */
+  private?: Private | null;
 }
 
 interface UiState {

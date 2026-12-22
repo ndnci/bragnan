@@ -324,5 +324,21 @@
     "keepApart": "Anna sille oma aihe",
     "moveThere": "Siirrä se sinne",
     "makeNew": "Avaa sille aihe"
+  },
+  "private": {
+    "start": "Yksityinen",
+    "about": {
+      "with_memory": "Bragnan vastaa sillä, mitä se tietää sinusta, ei muista mitään tästä keskustelusta, eikä näytä sitä missään listassa.",
+      "blank": "Malli ei saa mitään tietoa sinusta: ei nimeä, ei muistia, ei tiedostoja, ei kalenteria. Bragnan ei muista mitään tästä keskustelusta, eikä näytä sitä missään listassa."
+    },
+    "goes": "Keskustelu poistetaan {time} viimeisen viestin jälkeen.",
+    "limits": "Mallin tarjoaja vastaanottaa edelleen viestisi. Se, mitä Bragnan tekee tai lähettää käskystäsi, säilyy, samoin kuin liittämäsi tiedostot.",
+    "chip": {
+      "with_memory": "Yksityinen",
+      "blank": "Yksityinen, ilman muistia"
+    },
+    "leave": "Poistu tästä yksityisestä keskustelusta",
+    "deleteNow": "Poista nyt",
+    "deleteSure": "Viestit, vaiheet ja vastaukset poistetaan pysyvästi. Se, mikä vielä toimii, pysäytetään."
   }
 }

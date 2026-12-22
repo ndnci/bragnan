@@ -324,5 +324,21 @@
     "keepApart": "Ona öz mövzusunu ver",
     "moveThere": "Onu ora köçür",
     "makeNew": "Bunun üçün mövzu aç"
+  },
+  "private": {
+    "start": "Şəxsi",
+    "about": {
+      "with_memory": "Bragnan sizin haqqınızda bildikləri ilə cavab verir, bu söhbətdən heç nəyi xatırlamır və onu heç bir siyahıda göstərmir.",
+      "blank": "Model sizin haqqınızda heç nə əldə etmir: ad, yaddaş, fayl, təqvim yoxdur. Bragnan bu söhbəti heç nəyi xatırlamır və onu heç bir siyahıda göstərmir."
+    },
+    "goes": "Söhbət son mesajından {time} sonra silinir.",
+    "limits": "Modelin təminatçısı hələ də mesajlarınızı alır. Bragnanın sizin sözünüzlə yaratdığı və ya göndərdiyi şeylər qalır, əlavə etdiyiniz fayllar da qalır.",
+    "chip": {
+      "with_memory": "Şəxsi",
+      "blank": "Şəxsi, yaddaşsız"
+    },
+    "leave": "Bu şəxsi söhbəti tərk edin",
+    "deleteNow": "İndi silin",
+    "deleteSure": "Mesajlar, addımlar və cavablar birdəfəlik silinir. Hələ də işləyən şeylər dayandırılır."
   }
 }

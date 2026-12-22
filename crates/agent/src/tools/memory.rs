@@ -449,7 +449,7 @@ impl Tool for Recall {
                 .filter(|h| h.kind == search::HitKind::Memory)
                 .map(|h| h.id)
                 .collect();
-            if !used.is_empty() && !store::private_mode(&mut tx).await? {
+            if !used.is_empty() && !store::forgets(&mut tx, Some(ctx.run_id)).await? {
                 store::mark_used(&mut tx, &used).await?;
             }
             tx.commit().await.map_err(db_err)?;
@@ -698,7 +698,7 @@ impl Tool for SavePerson {
                 ..Default::default()
             };
             let mut tx = ctx.db.scoped(ctx.scope).await?;
-            if store::private_mode(&mut tx).await? {
+            if store::forgets(&mut tx, Some(ctx.run_id)).await? {
                 return Ok(ToolOutput {
                     content: "Not saved: private mode is on.".into(),
                     summary: "Not saved: private mode.".into(),

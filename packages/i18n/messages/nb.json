@@ -9316,6 +9316,14 @@
         "value_propose": "Foreslå: det blir værende med det som er på skjermen, og det andre emnet foreslås",
         "value_off": "Av: det blir værende med det som er på skjermen"
       },
+      "private_hours": {
+        "name": "Private samtaler",
+        "about": "Hvor lenge en privat samtale blir værende etter sin siste melding, før den slettes helt. Du starter en fra menyen ved siden av send-knappen, og kan slette den tidligere.",
+        "value_1": "Én time",
+        "value_24": "24 timer",
+        "value_168": "7 dager",
+        "value_720": "30 dager"
+      },
       "learning": {
         "name": "Læring fra forespørsler",
         "about": "Etter en vanskelig forespørsel kan Bragnan skrive det som fungerte som en ferdighet for den personen, og korrigere en ferdighet som ikke fungerte. Hver person kan velge å bli spurt først, eller ikke lære i det hele tatt.",
@@ -9889,5 +9897,29 @@
       "signal": "Bilder, lyd og signaler: scikit-image, OpenCV, PyWavelets, librosa, SciPy og FFmpeg.",
       "writing": "Dokumenter og artikler i LaTeX med Tectonic, og konverteringer mellom formater med Pandoc."
     }
+  },
+  "private": {
+    "send": {
+      "with_memory": "Send privat, med det Bragnan vet om deg",
+      "blank": "Send privat, uten noe om deg"
+    },
+    "about": {
+      "with_memory": "Bragnan svarer med det den vet om deg, husker ingenting fra denne samtalen, og viser den ikke i noen liste.",
+      "blank": "Modellen får ingenting om deg: ikke navn, ikke minne, ikke filer, ikke kalender. Bragnan husker ingenting fra denne samtalen, og viser den ikke i noen liste."
+    },
+    "goes": "Samtalen slettes {time} etter sin siste melding.",
+    "limits": "Modellens leverandør mottar fortsatt meldingene dine. Det Bragnan lager eller sender på ditt ord blir værende, og det samme gjelder filene du legger ved.",
+    "chip": {
+      "with_memory": "Privat",
+      "blank": "Privat, uten minne"
+    },
+    "leave": "Forlat denne private samtalen",
+    "deleteNow": "Slett nå",
+    "deleteAll": "Slett alle",
+    "deleteSure": "Meldingene, trinnene og svarene slettes for godt. Det som fortsatt fungerer, stoppes.",
+    "deleted": "Den private samtalen er slettet.",
+    "left": "Private samtaler som ikke er slettet ennå",
+    "when": "Siste melding {last}, slettet {gone}",
+    "open": "Åpne den igjen"
   }
 }

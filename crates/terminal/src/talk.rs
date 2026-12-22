@@ -23,6 +23,71 @@ pub struct With {
     pub new: bool,
     pub deep: bool,
     pub model: Option<String>,
+    /// The conversation started with it is private.
+    pub private: Option<Private>,
+}
+
+/// What a private conversation may use of the person.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, clap::ValueEnum)]
+pub enum Private {
+    /// Answered with what Bragnan knows of you; nothing is remembered
+    Memory,
+    /// Nothing about you is given to the model
+    Blank,
+}
+
+impl Private {
+    /// As the API says it.
+    fn said(self) -> &'static str {
+        match self {
+            Self::Memory => "with_memory",
+            Self::Blank => "blank",
+        }
+    }
+}
+
+/// The private conversations that are still there, or deletes one or all of them.
+pub async fn private(client: &mut Client, delete: Option<&str>, all: bool, out: Out) -> Result<()> {
+    const PATH: &str = "/api/v1/private-requests";
+    if all {
+        client.call(Method::DELETE, PATH, None).await?;
+        out.done(&json!({ "deleted": "all" }), "Deleted, all of them.");
+        return Ok(());
+    }
+    let there = client.get(PATH).await?;
+    let list = rows(&there["conversations"]);
+    if let Some(said) = delete {
+        let one = pick(list, said, "conversation_id", "conversation_id")?;
+        let id = text(one, "conversation_id");
+        client
+            .call(Method::DELETE, &format!("{PATH}/{}", part(id)), None)
+            .await?;
+        out.done(&json!({ "deleted": id }), "Deleted.");
+        return Ok(());
+    }
+    let table = list
+        .iter()
+        .map(|c| {
+            let how = if text(c, "private") == "blank" {
+                "blank"
+            } else {
+                "memory"
+            };
+            vec![
+                things::tail(text(c, "conversation_id")),
+                things::when(c, "last_at"),
+                things::when(c, "deleted_at"),
+                how.to_owned(),
+            ]
+        })
+        .collect();
+    out.list(
+        &there,
+        &["ID", "LAST MESSAGE", "DELETED", "HOW"],
+        table,
+        "No private conversation is left.",
+    );
+    Ok(())
 }
 
 /// How `ask` ended, for a script.
@@ -82,7 +147,7 @@ async fn say(
     }
     let mut body = json!({
         "text": message, "attachments": attachments, "new_topic": with.new, "research": with.deep,
-        "conversation_id": conversation,
+        "conversation_id": conversation, "private": with.private.map(Private::said),
     });
     if let Some(said) = &with.topic {
         body["context_id"] = topic(client, said).await?.0.into();
@@ -196,6 +261,7 @@ const HELP: &str = "\
 /topic <name>   talk about this topic; without a name, let your assistant choose
 /move [topic]   file the last request under another topic; without a name, undo or accept what was said
 /attach <file>  send a file of this computer with the next message
+/private [blank]  a private conversation from the next message; blank: without anything about you
 /model <name>   the model of the next messages; without a name, your usual one
 /deep           the next message is a deep research
 /stop           stop the last request
@@ -249,8 +315,21 @@ impl Chat {
         match name {
             "quit" | "exit" | "q" => return Ok(false),
             "help" => said(HELP),
+            "private" => {
+                self.with.private = Some(match rest {
+                    "" | "memory" => Private::Memory,
+                    "blank" => Private::Blank,
+                    _ => bail!("/private, or /private blank"),
+                });
+                self.with.new = true;
+                self.with.topic = None;
+                said(
+                    "The next message starts a private conversation: it is deleted by itself. /new leaves it.",
+                );
+            }
             "new" => {
                 self.with.new = true;
+                self.with.private = None;
                 self.with.topic = None;
                 said("The next message starts a new topic.");
             }

@@ -9316,6 +9316,14 @@
         "value_propose": "Öner: ekranda ne varsa onunla kalır ve diğer konu önerilir",
         "value_off": "Kapalı: ekranda ne varsa onunla kalır"
       },
+      "private_hours": {
+        "name": "Özel sohbetler",
+        "about": "Özel bir sohbetin, son mesajından sonra tamamen silinene kadar ne kadar süre kaldığı. Kullanıcılar, gönder düğmesinin yanındaki menüden bir tane başlatabilir ve daha erken silebilir.",
+        "value_1": "Bir saat",
+        "value_24": "24 saat",
+        "value_168": "7 gün",
+        "value_720": "30 gün"
+      },
       "learning": {
         "name": "İsteklerden öğrenme",
         "about": "Zor bir istekten sonra, Bragnan işe yarayanı o kişinin bir becerisi olarak yazabilir ve işe yaramayan bir beceriyi düzeltebilir. Her kişi önce sorulmasını veya hiç öğrenmemeyi seçebilir.",
@@ -9889,5 +9897,29 @@
       "signal": "Görüntüler, ses ve sinyaller: scikit-image, OpenCV, PyWavelets, librosa, SciPy ve FFmpeg.",
       "writing": "Tectonic ile LaTeX'te belgeler ve makaleler ve Pandoc ile formatlar arası dönüşümler."
     }
+  },
+  "private": {
+    "send": {
+      "with_memory": "Bragnan'ın sizin hakkınızda bildikleriyle özel olarak gönderin",
+      "blank": "Sizinle ilgili hiçbir şey olmadan özel olarak gönderin"
+    },
+    "about": {
+      "with_memory": "Bragnan, sizin hakkınızda bildikleriyle yanıt verir, bu sohbetten hiçbir şey hatırlamaz ve hiçbir listede göstermez.",
+      "blank": "Model sizinle ilgili hiçbir şey almaz: ad, hafıza, dosya, takvim yok. Bragnan bu sohbetten hiçbir şey hatırlamaz ve hiçbir listede göstermez."
+    },
+    "goes": "Sohbet, son mesajından {time} sonra silinir.",
+    "limits": "Modelin sağlayıcısı mesajlarınızı hâlâ alır. Bragnan'ın sizin sözünüzle yaptığı veya gönderdiği şeyler kalır, eklediğiniz dosyalar da öyle.",
+    "chip": {
+      "with_memory": "Özel",
+      "blank": "Özel, hafızasız"
+    },
+    "leave": "Bu özel sohbetten ayrılın",
+    "deleteNow": "Şimdi silin",
+    "deleteAll": "Hepsini silin",
+    "deleteSure": "Mesajlar, adımlar ve yanıtlar kalıcı olarak silinir. Hâlâ çalışan şeyler durdurulur.",
+    "deleted": "Özel sohbet silindi.",
+    "left": "Henüz silinmemiş özel sohbetler",
+    "when": "Son mesaj {last}, silindi {gone}",
+    "open": "Tekrar açın"
   }
 }

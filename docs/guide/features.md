@@ -200,6 +200,13 @@ When the administrator has set it up, you also get addresses on your own domain 
 My addresses**: a main address, aliases and temporary addresses that stop receiving after a
 while. ([Addresses on your domain](../operations/own-addresses.md))
 
+## Private requests
+
+The menu beside the send button sends a request that leaves nothing behind: with what Bragnan knows of you, or
+without anything about you. Nothing is remembered, no list shows it, and the conversation is deleted 24 hours after
+its last message, or at once. ([Private requests](private-requests.md),
+[ADR-0118](../architecture/adr/0118-private-requests.md))
+
 ## Deep research and budgets
 
 Some requests need far more than a few steps: reading thirty sources, comparing them, checking a

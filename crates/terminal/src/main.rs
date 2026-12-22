@@ -51,6 +51,11 @@ struct WithArgs {
     /// The model that answers
     #[arg(long, short = 'm')]
     model: Option<String>,
+    /// A private conversation: nothing is remembered, and it deletes itself. `--private=blank`: without
+    /// anything about you
+    #[arg(long, value_name = "HOW", num_args = 0..=1, require_equals = true,
+          default_missing_value = "memory", conflicts_with = "topic")]
+    private: Option<talk::Private>,
 }
 
 #[derive(Subcommand)]
@@ -93,6 +98,15 @@ enum Cmd {
         search: Option<String>,
         #[arg(long, default_value_t = 20, value_parser = clap::value_parser!(u32).range(1..=100))]
         limit: u32,
+    },
+    /// Your private conversations that are still there
+    Private {
+        /// Delete this one now
+        #[arg(long, value_name = "ID", conflicts_with = "delete_all")]
+        delete: Option<String>,
+        /// Delete them all now
+        #[arg(long)]
+        delete_all: bool,
     },
     /// What waits for your answer, and what you did not read
     Inbox {
@@ -293,6 +307,7 @@ fn with(args: WithArgs) -> talk::With {
         new: args.new,
         deep: args.deep,
         model: args.model,
+        private: args.private,
     }
 }
 
@@ -374,6 +389,7 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(RequestCmd::Pause { request }) => act(c, &request, "pause", out).await?,
             Some(RequestCmd::Resume { request }) => act(c, &request, "resume", out).await?,
         },
+        Cmd::Private { delete, delete_all } => talk::private(c, delete.as_deref(), delete_all, out).await?,
         Cmd::Inbox { answer } => things::inbox(c, answer, out).await?,
         Cmd::Memory { action } => match action.unwrap_or(MemoryCmd::List { limit: 50 }) {
             MemoryCmd::Search { words } => things::memory_search(c, &some(&words)?, out).await?,

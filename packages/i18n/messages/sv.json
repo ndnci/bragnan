@@ -9316,6 +9316,14 @@
         "value_propose": "Föreslå: den stannar med det som är på skärmen, och det andra ämnet föreslås",
         "value_off": "Av: den stannar med det som är på skärmen"
       },
+      "private_hours": {
+        "name": "Privata konversationer",
+        "about": "Hur länge en privat konversation finns kvar efter sitt senaste meddelande, innan den raderas helt. Du startar en från menyn bredvid skicka-knappen och kan radera den tidigare.",
+        "value_1": "En timme",
+        "value_24": "24 timmar",
+        "value_168": "7 dagar",
+        "value_720": "30 dagar"
+      },
       "learning": {
         "name": "Lärande från förfrågningar",
         "about": "Efter en svår förfrågan kan Bragnan skriva vad som fungerade som en färdighet för den personen, och korrigera en färdighet som inte fungerade. Varje person kan välja att bli tillfrågad först, eller att inte lära sig alls.",
@@ -9889,5 +9897,29 @@
       "signal": "Bilder, ljud och signaler: scikit-image, OpenCV, PyWavelets, librosa, SciPy och FFmpeg.",
       "writing": "Dokument och artiklar i LaTeX med Tectonic, och konverteringar mellan format med Pandoc."
     }
+  },
+  "private": {
+    "send": {
+      "with_memory": "Skicka privat, med vad Bragnan vet om dig",
+      "blank": "Skicka privat, utan något om dig"
+    },
+    "about": {
+      "with_memory": "Bragnan svarar med vad den vet om dig, kommer inte ihåg något från denna konversation och visar den inte i någon lista.",
+      "blank": "Modellen får inget om dig: inget namn, inget minne, inga filer, ingen kalender. Bragnan kommer inte ihåg något från denna konversation och visar den inte i någon lista."
+    },
+    "goes": "Konversationen raderas {time} efter sitt senaste meddelande.",
+    "limits": "Modellens leverantör tar fortfarande emot dina meddelanden. Det Bragnan skapar eller skickar på din begäran finns kvar, liksom de filer du bifogar.",
+    "chip": {
+      "with_memory": "Privat",
+      "blank": "Privat, utan minne"
+    },
+    "leave": "Lämna denna privata konversation",
+    "deleteNow": "Radera nu",
+    "deleteAll": "Radera alla",
+    "deleteSure": "Meddelandena, stegen och svaren raderas för gott. Det som fortfarande fungerar stoppas.",
+    "deleted": "Den privata konversationen är raderad.",
+    "left": "Privata konversationer som inte raderats än",
+    "when": "Senaste meddelande {last}, raderas {gone}",
+    "open": "Öppna den igen"
   }
 }

@@ -85,7 +85,7 @@
     },
     "held": {
       "label": "Continues “{title}”",
-      "about": "Your next message goes on with this topic, whatever it says.",
+      "about": "Your next message goes on with this topic, unless it is clearly about something else.",
       "leave": "Let Bragnan choose the topic of your next message"
     }
   },
@@ -324,5 +324,21 @@
     "keepApart": "Give it a topic of its own",
     "moveThere": "Move it there",
     "makeNew": "Open a topic for it"
+  },
+  "private": {
+    "start": "Private",
+    "about": {
+      "with_memory": "Bragnan answers with what it knows of you, remembers nothing of this conversation, and shows it in no list.",
+      "blank": "The model gets nothing about you: no name, no memory, no files, no calendar. Bragnan remembers nothing of this conversation, and shows it in no list."
+    },
+    "goes": "The conversation is deleted {time} after its last message.",
+    "limits": "The provider of the model still receives your messages. What Bragnan makes or sends at your word stays, and so do the files you attach.",
+    "chip": {
+      "with_memory": "Private",
+      "blank": "Private, without memory"
+    },
+    "leave": "Leave this private conversation",
+    "deleteNow": "Delete now",
+    "deleteSure": "The messages, the steps and the answers are deleted for good. What still works is stopped."
   }
 }

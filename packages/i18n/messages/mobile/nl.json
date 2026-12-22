@@ -324,5 +324,21 @@
     "keepApart": "Geef het een eigen onderwerp",
     "moveThere": "Verplaats het daarheen",
     "makeNew": "Open er een onderwerp voor"
+  },
+  "private": {
+    "start": "Privé",
+    "about": {
+      "with_memory": "Bragnan antwoordt met wat het van je weet, herinnert zich niets van dit gesprek en toont het in geen enkele lijst.",
+      "blank": "Het model krijgt niets over je: geen naam, geen geheugen, geen bestanden, geen agenda. Bragnan herinnert zich niets van dit gesprek en toont het in geen enkele lijst."
+    },
+    "goes": "Het gesprek wordt {time} na het laatste bericht verwijderd.",
+    "limits": "De aanbieder van het model ontvangt nog steeds je berichten. Wat Bragnan maakt of verzendt op jouw verzoek blijft behouden, evenals de bestanden die je bijvoegt.",
+    "chip": {
+      "with_memory": "Privé",
+      "blank": "Privé, zonder geheugen"
+    },
+    "leave": "Verlaat dit privégesprek",
+    "deleteNow": "Nu verwijderen",
+    "deleteSure": "De berichten, de stappen en de antwoorden worden definitief verwijderd. Wat nog werkt, wordt gestopt."
   }
 }

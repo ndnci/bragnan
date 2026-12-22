@@ -60,6 +60,9 @@ journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
 bragnan ask --file contract.pdf --new "What do I sign?"
 ```
 
+`--private` asks without leaving anything behind, and `--private=blank` without giving the model anything
+about you ([private requests](private-requests.md)). In a conversation, `/private` and `/private blank`.
+
 Its answer goes to the standard output, everything else to the error output. It ends with 0 when it is
 answered, 1 when it failed, and 3 when it waits for you.
 
@@ -72,6 +75,7 @@ script nobody can answer: the approval waits, and `bragnan inbox --answer` asks 
 | Command | What it does |
 |---|---|
 | `bragnan requests` | your requests; `requests follow`, `pause`, `resume`, `cancel` |
+| `bragnan private` | your private conversations that are still there; `--delete <id>`, `--delete-all` |
 | `bragnan inbox` | what waits for your answer, and what you did not read; `--answer` answers it |
 | `bragnan memory` | what is remembered; `memory search`, `add`, `forget` |
 | `bragnan topics` | your topics |

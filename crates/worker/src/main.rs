@@ -316,6 +316,9 @@ impl Process {
             },
         )
         .with_lanes(self.lanes.clone())
+        .register(maintenance::PrivateRequests {
+            hours: cfg.private_hours,
+        })
         .register(maintenance::Purge {
             usage_detail_days: cfg.usage_detail_days,
         })

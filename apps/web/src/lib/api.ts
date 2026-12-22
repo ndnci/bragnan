@@ -23,6 +23,7 @@ import { finished } from "./testDelivery";
 import { pollEvery } from "./embeddingModels";
 import { pollLocalModels, type LocalModelUse } from "./localModels";
 import { modelsFor, thinks } from "./modelUses";
+import type { Private } from "./requestLimits";
 
 export { inboxKeys, keys, providerKeys };
 
@@ -295,8 +296,38 @@ export function useStartRun() {
       budget_micros?: number;
       /** The minutes it may work. */
       time_limit_min?: number;
+      /** A private request, in a conversation of its own (ADR-0118). */
+      private?: Private;
       // The agent may show where things are, over these screens (`show_in_app`).
     }) => unwrap(api.POST("/api/v1/runs", { body: { ...body, shows_guides: true } })),
+  });
+}
+
+const privateKey = ["runs", "private"] as const;
+
+/** The private conversations that are still there, and how long they stay (ADR-0118). */
+export function usePrivateRequests(enabled = true) {
+  return useQuery({
+    queryKey: privateKey,
+    enabled,
+    staleTime: 0,
+    queryFn: () => unwrap(api.GET("/api/v1/private-requests")),
+  });
+}
+
+/** Deletes a private conversation now, or all of them without an id. */
+export function useDeletePrivate() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string | null) =>
+      id === null
+        ? unwrap(api.DELETE("/api/v1/private-requests"))
+        : unwrap(
+            api.DELETE("/api/v1/private-requests/{conversation_id}", {
+              params: { path: { conversation_id: id } },
+            }),
+          ),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["runs"] }),
   });
 }
 
@@ -1109,8 +1140,7 @@ export function useSetToolPolicy() {
 export function useRevokeToolGrant() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (id: string) =>
-      unwrap(api.DELETE("/api/v1/tool-grants/{id}", { params: { path: { id } } })),
+    mutationFn: (id: string) => unwrap(api.DELETE("/api/v1/tool-grants/{id}", { params: { path: { id } } })),
     onSuccess: (data) => qc.setQueryData(toolKeys.list, data),
   });
 }

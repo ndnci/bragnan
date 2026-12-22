@@ -150,6 +150,10 @@ impl RequestLimits {
     }
 }
 
+/// How long private conversations may stay after their last message, in hours: an hour, a day, a week or
+/// thirty days.
+pub const PRIVATE_HOURS: [u32; 4] = [1, 24, 168, 720];
+
 /// Whether requests are filed under topics by themselves (ADR-0116).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, serde::Serialize)]
 #[serde(rename_all = "lowercase")]
@@ -327,6 +331,8 @@ pub struct Config {
     pub learning: LearningRule,
     /// Whether requests are filed under topics by themselves, for who chose nothing.
     pub topics: Filing,
+    /// Hours a private conversation stays after its last message (ADR-0118).
+    pub private_hours: u32,
     /// What one request may use (`BRAGNAN_REQUEST_*`), and a deep research (`BRAGNAN_RESEARCH_*`).
     pub requests: RequestLimits,
     /// Where to read the signed release manifest (`BRAGNAN_UPDATE_MANIFEST_URL`); `None`: update
@@ -1347,6 +1353,13 @@ impl Config {
                 reason: "must be auto, propose or off".into(),
             })?,
         };
+        let private_hours: u32 = parse_or(&get, "BRAGNAN_PRIVATE_HOURS", 24)?;
+        if !PRIVATE_HOURS.contains(&private_hours) {
+            return Err(ConfigError::Invalid {
+                key: "BRAGNAN_PRIVATE_HOURS",
+                reason: "must be 1, 24, 168 or 720".into(),
+            });
+        }
         let usage_detail_days: u32 = parse_or(&get, "BRAGNAN_USAGE_DETAIL_DAYS", 90)?;
         if usage_detail_days < 62 {
             return Err(ConfigError::Invalid {
@@ -1635,6 +1648,7 @@ impl Config {
             install_kits,
             learning,
             topics,
+            private_hours,
             requests: RequestLimits::from_env(&get)?,
             updates,
             trust_proxy_headers,

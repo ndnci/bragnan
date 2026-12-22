@@ -324,5 +324,21 @@
     "keepApart": "Kendine ait bir konu verin",
     "moveThere": "Oraya taşıyın",
     "makeNew": "Bunun için bir konu açın"
+  },
+  "private": {
+    "start": "Özel",
+    "about": {
+      "with_memory": "Bragnan, sizinle ilgili bildikleriyle yanıt verir, bu konuşmadan hiçbir şey hatırlamaz ve hiçbir listede göstermez.",
+      "blank": "Model sizinle ilgili hiçbir şey almaz: ad, hafıza, dosya, takvim yok. Bragnan bu konuşmadan hiçbir şey hatırlamaz ve bunu hiçbir listede göstermez."
+    },
+    "goes": "Konuşma, son mesajından {time} sonra silinir.",
+    "limits": "Modelin sağlayıcısı mesajlarınızı almaya devam eder. Bragnan'ın sözünüzle oluşturduğu veya gönderdiği şeyler kalır ve eklediğiniz dosyalar da öyle.",
+    "chip": {
+      "with_memory": "Özel",
+      "blank": "Özel, hafızasız"
+    },
+    "leave": "Bu özel konuşmadan ayrıl",
+    "deleteNow": "Şimdi sil",
+    "deleteSure": "Mesajlar, adımlar ve yanıtlar kalıcı olarak silinir. Hâlâ çalışan şeyler durdurulur."
   }
 }
