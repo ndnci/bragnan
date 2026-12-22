@@ -137,6 +137,7 @@ fn unmapped(ip: Ipv6Addr) -> IpAddr {
 }
 
 #[cfg(test)]
+#[allow(clippy::unwrap_used)]
 mod tests {
     use super::*;
 
