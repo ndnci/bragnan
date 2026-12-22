@@ -4327,6 +4327,7 @@
     "checking": "Ricerca di nuove versioni…",
     "found": "{count, plural, one {Una nuova versione è disponibile.} other {# nuove versioni sono disponibili.}}",
     "latest": "Ultima",
+    "latestInfo": "La versione pubblicata più di recente. Comprende le modifiche di tutte le precedenti.",
     "changelog": "Changelog",
     "changelogOf": "Changelog di {version}",
     "whatsNew": "Novità della {version}",

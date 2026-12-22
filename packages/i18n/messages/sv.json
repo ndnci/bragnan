@@ -4327,6 +4327,7 @@
     "checking": "Letar efter nya versioner…",
     "found": "{count, plural, one {En ny version är tillgänglig.} other {# nya versioner är tillgängliga.}}",
     "latest": "Senaste",
+    "latestInfo": "Den senast publicerade versionen. Den innehåller ändringarna från alla tidigare.",
     "changelog": "Ändringslogg",
     "changelogOf": "Ändringslogg för {version}",
     "whatsNew": "Vad är nytt i {version}",

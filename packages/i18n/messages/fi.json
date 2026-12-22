@@ -4327,6 +4327,7 @@
     "checking": "Etsitään uusia versioita…",
     "found": "{count, plural, one {Uusi versio on saatavilla.} other {# uutta versiota on saatavilla.}}",
     "latest": "Uusin",
+    "latestInfo": "Viimeksi julkaistu versio. Se sisältää kaikkien aiempien versioiden muutokset.",
     "changelog": "Muutosloki",
     "changelogOf": "Version {version} muutosloki",
     "whatsNew": "Mitä uutta versiossa {version}",
