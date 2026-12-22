@@ -362,6 +362,8 @@ test("agent run: Stop ends the answer being written, and keeps what was written"
     .fill("Tell me another long story [[words:2000]]");
   await page.getByRole("button", { name: "Send", exact: true }).click();
   const reply = page.getByTestId("agent-reply");
+  // The answer before this one has the same words: it leaves first.
+  await expect(reply).not.toContainText("word800", { timeout: 30_000 });
   await expect(reply).toContainText("word80 ", { timeout: 30_000 });
   await page.getByRole("button", { name: "Stop", exact: true }).click();
   // Neither Stop nor "Stopping…" stays.
