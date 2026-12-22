@@ -97,6 +97,11 @@ export const TOOL_GROUPS: Record<ToolGroup, readonly Name[]> = {
     "workshop_install",
     "workshop_files",
     "workshop_manage",
+    "train_model",
+    "ask_trained_model",
+    "trainings",
+    "train_robot",
+    "teach_model",
   ],
   github: [
     "github_repos",

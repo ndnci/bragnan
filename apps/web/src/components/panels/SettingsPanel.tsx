@@ -55,6 +55,7 @@ import { LearningSettings } from "./LearningSettings";
 import { LocalModelsSettings } from "./LocalModelsSettings";
 import { ApisSettings } from "./ApisSettings";
 import { McpSettings } from "./McpSettings";
+import { TrainingSettings } from "./TrainingSettings";
 import { WorkshopSettings } from "./WorkshopSettings";
 import { KitsSettings } from "./KitsSettings";
 import { AutonomySettings } from "./AutonomySettings";
@@ -91,6 +92,7 @@ export const sections: Record<string, React.ComponentType> = {
   connections: ConnectionsSettings,
   apis: ApisSettings,
   workshop: WorkshopSettings,
+  training: TrainingSettings,
   mcp: McpSettings,
   import: ImportSettings,
   people: PeopleSettings,

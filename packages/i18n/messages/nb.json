@@ -262,6 +262,7 @@
       "permissions": "Tillatelser",
       "budgets": "Bruk og budsjetter",
       "workshop": "Verksted",
+      "training": "Trening",
       "memory": "Minne-søk",
       "storage": "Lagring",
       "notifications": "Varsler",
@@ -1419,7 +1420,13 @@
       "provided": "Denne rollen følger med Bragnan og kan ikke endres. Dupliser den.",
       "in_use": "Noen har denne rollen, eller en åpen invitasjon gir den.",
       "at_once": "Så mange forespørsler som rollen din tillater er allerede i gang. Vent til en er ferdig.",
-      "changed": "Dette har endret seg siden du åpnet det."
+      "changed": "Dette har endret seg siden du åpnet det.",
+      "same_names": "To kolonner har samme navn. Gi en av dem et nytt navn.",
+      "unknown_column": "Denne kolonnen er ikke lenger i tabellen. Velg tabellen på nytt.",
+      "model_gone": "Modellens fil er ikke lenger i Filer: den kan ikke brukes mer. Rapporten blir værende.",
+      "no_known_column": "Denne tabellen har ingen av kolonnene modellen kjenner.",
+      "not_set_up": "Denne tjenesten er ikke satt opp på denne serveren.",
+      "too_few": "Det er ikke nok ennå."
     },
     "payload_too_large": "Dette er større enn tillatt.",
     "demo": "Ikke en del av demoen: på din egen Bragnan fungerer dette."
@@ -3242,7 +3249,8 @@
       "channel": "Chatte-app",
       "mcp": "En annen app (MCP)",
       "import": "Import",
-      "learning": "Læring fra en forespørsel"
+      "learning": "Læring fra en forespørsel",
+      "teaching": "Skriver eksempler"
     },
     "steps": "{count, plural, one {# trinn} other {# trinn}}",
     "helpers": "{count, plural, one {# hjelper} other {# hjelpere}}",
@@ -5713,6 +5721,535 @@
     "resetDo": "Tøm verkstedet",
     "from": "{source} · {when}"
   },
+  "training": {
+    "title": "Trening",
+    "intro": "Tren en liten modell på en av dine tabeller for å forutsi en av kolonnene: hvem som vil slutte, hva en leilighet koster, hvor lang tid en reparasjon tar.",
+    "honest": "En modell finner hva som vanligvis henger sammen i tabellen din. Den vet ikke hvorfor, og det den har lært kan slutte å være sant.",
+    "new": "Tren en modell",
+    "none": "Ingen modell ennå. Legg en tabell (CSV) i Filer, tren en her, eller spør assistenten din.",
+    "all": "Alle modeller",
+    "foresees": "Forutser «{target}» fra {file}",
+    "oneAtATime": "Én modell om gangen: vent på den som trenes, eller stopp den.",
+    "stop": "Stopp",
+    "step": "Trinn {part} av {parts}.",
+    "leave": "Du kan forlate denne siden: du får beskjed når den er ferdig.",
+    "openModel": "Åpne den i Filer",
+    "download": "Last ned",
+    "onnx": "En ONNX-fil: andre programmer kan også bruke den.",
+    "rename": "Navn",
+    "renameFirst": "Skriv et annet navn først.",
+    "status": {
+      "queued": "Venter",
+      "training": "Trener",
+      "ready": "Klar",
+      "failed": "Ikke fullført",
+      "stopped": "Stoppet"
+    },
+    "statusInfo": {
+      "queued": "Den starter så snart serveren kan.",
+      "training": "Serveren prøver flere metoder på tabellen din. Det tar noen minutter.",
+      "ready": "Modellen kan brukes.",
+      "failed": "Ingen modell kunne lages. Åpne den for å se hvorfor.",
+      "stopped": "Du stoppet den før slutten. Ingenting ble beholdt."
+    },
+    "better": {
+      "yes": {
+        "short": "Bedre enn gjetning",
+        "title": "Modellen gjør det bedre enn en gjetning",
+        "info": "På rader den aldri har sett, tar den oftere riktig, eller er nærmere, enn å alltid gi det vanlige svaret."
+      },
+      "unsure": {
+        "short": "Usikker",
+        "title": "Ingen kan si om den gjør det bedre enn en gjetning",
+        "info": "Forskjellen fra en gjetning er for liten for så mange rader. Flere rader eller andre kolonner kan avgjøre det."
+      },
+      "no": {
+        "short": "Ikke bedre enn en gjetning",
+        "title": "Modellen gjør det ikke bedre enn en gjetning",
+        "info": "Tabellen inneholder ikke det som trengs for å forutsi denne kolonnen. Stol ikke på svarene."
+      }
+    },
+    "missing": {
+      "workshop": {
+        "title": "Verkstedet er slått av",
+        "how": "Modeller trenes i verkstedet, adskilt fra resten av denne serveren."
+      },
+      "kit": {
+        "title": "Maskinlæringspakken er ikke installert",
+        "how": "Den inneholder programmene som trener modeller. En administrator installerer den én gang for alle."
+      },
+      "kitUpdate": {
+        "title": "Maskinlæringspakken trenger en oppdatering",
+        "how": "Versjonen installert her er eldre enn trening. En administrator oppdaterer den."
+      },
+      "open": "Åpne innstillingene",
+      "ask": "Spør administratorene",
+      "asked": "Dine administratorer har mottatt forespørselen din.",
+      "note": "Maskinlæringspakken, for å trene en modell på en tabell.",
+      "waiting": "En tidligere forespørsel fra deg, for et annet sett, venter på en administrator. Spør igjen når de har svart."
+    },
+    "form": {
+      "table": "Tabell",
+      "tableHelp": "En CSV-fil fra Filer, med kolonnenavn i første rad. Et regneark kan lagres som CSV.",
+      "tablePlaceholder": "Velg en fil",
+      "looking": "Søker i Filer…",
+      "noTable": "Ingen CSV-fil med dette navnet i Filer.",
+      "reading": "Leser kolonnene…",
+      "target": "Hva skal forutses",
+      "targetHelp": "Kolonne hvis verdi du vil vite for nye rader.",
+      "columnPlaceholder": "Velg en kolonne",
+      "goal": "Svaret er",
+      "goals": {
+        "category": "En av noen få verdier",
+        "number": "Et tall"
+      },
+      "goalHelp": {
+        "category": "For eksempel ja eller nei, eller en type kunde.",
+        "number": "For eksempel en pris, en varighet eller en mengde."
+      },
+      "order": "Dato for hver rad (valgfritt)",
+      "orderHelp": "For å forutsi hva som kommer senere: modellen lærer fra de eldste radene og vurderes på de nyeste.",
+      "orderNone": "Rekkefølgen på radene spiller ingen rolle",
+      "ignore": "Kolonne som skal utelates (valgfritt)",
+      "ignoreHelp": "Spesielt de du ikke ville vite ennå når du spør: de avslører svaret.",
+      "name": "Navn",
+      "people": "Hvis svaret handler om mennesker, må noen bestemme: en modell gjentar fortidens urettferdigheter.",
+      "start": "Tren",
+      "needsTarget": "Velg en tabell og hva som skal forutses.",
+      "needsName": "Gi den et navn."
+    },
+    "report": {
+      "title": "Hva den er verdt",
+      "intro": "Målt på {count, plural, one {# rad} other {# rader}} som modellen aldri så.",
+      "measure": "Mål",
+      "model": "Modell",
+      "guess": "En gjetning",
+      "guessIs": {
+        "category": "Gjetningen gir alltid den vanligste verdien.",
+        "number": "Gjetningen gir alltid midtverdien."
+      },
+      "byTime": "Radene som ble holdt til side er de nyeste etter “{column}”.",
+      "atRandom": "De ble trukket tilfeldig før alt annet; modellen lærte av {count, plural, one {# annen rad} other {# andre rader}}."
+    },
+    "measures": {
+      "balanced": {
+        "name": "Riktige svar, verdi for verdi",
+        "about": "Hver verdi teller like mye, selv en sjelden en."
+      },
+      "accuracy": {
+        "name": "Riktige svar",
+        "about": "Av alle radene. Misvisende når én verdi er mye vanligere."
+      },
+      "f1": {
+        "name": "F1-skår",
+        "about": "Balanserer verdiene som ble bommet og de som ble gitt feil."
+      },
+      "mean_error": {
+        "name": "Vanlig feil",
+        "about": "Hvor langt svaret er fra den sanne verdien, i gjennomsnitt."
+      },
+      "large_errors": {
+        "name": "Feil, store først",
+        "about": "Det samme, der en stor feil teller mer."
+      },
+      "explained": {
+        "name": "Forskjeller forklart",
+        "about": "Andelen av forskjellene mellom rader som modellen forklarer (R²)."
+      }
+    },
+    "notes": {
+      "few_rows": "{count, plural, one {Bare # rad} other {Bare # rader}} å lære av: disse målene er grove.",
+      "first_rows": "Tabellen er lang: de første {count, plural, one {# raden ble} other {# radene ble}} brukt.",
+      "rare_values": "Verdier for sjeldne til å læres ble utelatt: {values}.",
+      "too_good": "Dette er mistenkelig bra. “{values}” kan avsløre svaret, for eksempel hvis det fylles inn i etterkant. Tren på nytt uten den i så fall."
+    },
+    "matters": {
+      "title": "Hva teller mest",
+      "intro": "Hva modellen stoler på. Det er ikke en årsak: å endre det endrer ikke svaret i virkeligheten."
+    },
+    "confusion": {
+      "title": "Hvor den tar feil",
+      "intro": "Hver linje er en sann verdi, hver kolonne hva modellen sa. De riktige svarene er på diagonalen.",
+      "corner": "Sann verdi"
+    },
+    "pairs": {
+      "title": "Svar og sanne verdier",
+      "intro": "Hvert punkt er en rad som modellen aldri så. På linjen er svaret riktig.",
+      "label": "{count, plural, one {# rad} other {# rader}} mellom {low} og {high}: den sanne verdien fra venstre til høyre, svaret fra bunnen til toppen.",
+      "axis": "Sann verdi"
+    },
+    "how": {
+      "title": "Hvordan den ble laget",
+      "intro": "Bragnan prøvde disse metodene på radene for å lære av dem, og beholdt den beste.",
+      "kept": "beholdt",
+      "tooSlow": "for treg for denne serveren",
+      "columns": "Lært av: {names}.",
+      "leftOut": "Kolonner utelatt",
+      "left": "{name}: {why}"
+    },
+    "methods": {
+      "linear": "Lineær modell",
+      "forest": "Tilfeldig skog",
+      "boosting": "Gradientforsterkning"
+    },
+    "leftOut": {
+      "asked": "utelatt, som du ba om",
+      "empty": "tom",
+      "constant": "alltid samme verdi",
+      "identifier": "sier bare hvilken rad det er",
+      "text": "fritekst"
+    },
+    "kinds": {
+      "number": "Et tall",
+      "date": "År-måned-dag",
+      "category": "En verdi"
+    },
+    "use": {
+      "title": "Spør den",
+      "intro": "Gi det du vet: det du lar være tomt gjør svaret mindre sikkert.",
+      "ask": "Spør",
+      "needsValue": "Gi minst én verdi.",
+      "more": "{count, plural, one {Vis # kolonne til} other {Vis # kolonner til}}",
+      "table": "Eller for en hel tabell",
+      "tableHelp": "En CSV-fil med de samme kolonnene. En kopi med svarene lagres i Filer.",
+      "askTable": "Spør om tabellen",
+      "needsTable": "Velg en tabell.",
+      "answers": "Svar",
+      "typed": "Skrevet her",
+      "working": "Modellen svarer…",
+      "openResult": "Åpne tabellen",
+      "missing": "Ikke gitt: {names}.",
+      "rows": "{count, plural, one {# rad besvart} other {# rader besvart}} totalt."
+    },
+    "reasons": {
+      "unreadable": "Dette er ikke en tabell Bragnan kan lese: den tar en CSV-fil med kolonnenavnene i første rad.",
+      "same_names": "To kolonner har samme navn. Gi en av dem et nytt navn.",
+      "too_large": "Denne tabellen er for stor til å trene på her. Behold færre rader eller kolonner.",
+      "unknown_column": "Denne kolonnen er ikke lenger i tabellen. Velg tabellen på nytt.",
+      "no_target": "Kolonnen å forutsi er ikke lenger i tabellen.",
+      "target_not_a_number": "Kolonnen å forutsi består ikke av tall. Velg «En av noen få verdier».",
+      "too_few_rows": "For få rader har en verdi å lære fra. Noen hundre er en god start.",
+      "target_constant": "Kolonnen å forutsi har alltid samme verdi: det er ingenting å forutsi.",
+      "target_changes": "De nyeste radene har ikke de samme verdiene som de eldste. Tren uten datoen, eller grupper verdiene.",
+      "too_many_values": "Kolonnen å forutsi har for mange forskjellige verdier. Grupper dem, eller forutsi et tall.",
+      "too_many_columns": "Tabellen har for mange kolonner. Utelat noen.",
+      "no_column": "Ingen kolonne er igjen å lære fra: de andre er tomme, alltid de samme, eller bare navngir radene.",
+      "no_known_column": "Denne tabellen har ingen av kolonnene modellen kjenner.",
+      "too_slow": "Det tar mer tid eller minne enn denne serveren tillater. Behold færre rader eller kolonner.",
+      "file_gone": "Tabellen er ikke lenger i Filer.",
+      "model_gone": "Modellens fil er ikke lenger i Filer: den kan ikke brukes mer. Rapporten blir værende.",
+      "no_workshop": "Verkstedet eller maskinlæringspakken er ikke lenger der.",
+      "no_space": "Resultatet kunne ikke lagres i Filer. Lagringsplassen din kan være full.",
+      "unavailable": "Kodesandkassen svarte ikke. Prøv igjen senere.",
+      "empty": "Oppgi minst én verdi.",
+      "crashed": "Treningsprogrammet stoppet uventet. Prøv igjen, eller med færre kolonner."
+    },
+    "delete": {
+      "title": "Slett denne treningen",
+      "intro": "Rapporten og svarene forsvinner. Modellen og tabellene den laget blir værende i Filer.",
+      "confirm": "Slett “{name}” og rapporten? Modellens fil blir værende i Filer.",
+      "do": "Slett"
+    }
+  },
+  "teaching": {
+    "title": "Små modeller lært en oppgave",
+    "intro": "Lær en liten modell én presis oppgave, alltid gjort på samme måte: svar i din tone, sorter meldinger, gjør notater om til et fast format. En større modell skriver eksemplene, du leser dem, så trener en tjeneste den lille.",
+    "new": "Lær en modell en oppgave",
+    "none": "Ingen ennå. Ofte er en ferdighet nok, og koster ingenting: lær en liten modell når den samme oppgaven kommer tilbake tusenvis av ganger.",
+    "looking": "Ser på hva denne serveren kan gjøre…",
+    "oneAtATime": "Én om gangen: vent på den som pågår, eller stopp den.",
+    "noService": {
+      "title": "Ingen treningstjeneste er satt opp",
+      "admin": "Sett opp Together AI, eller en LocalAI du har med et grafikkort, i Tilkoblede tjenester. Inntil da kan eksempler skrives og lastes ned.",
+      "member": "En administrator setter opp en for alle, i Administrasjon. Inntil da kan eksempler skrives og lastes ned.",
+      "open": "Åpne Tilkoblede tjenester"
+    },
+    "status": {
+      "writing": "Blir skrevet",
+      "review": "Til lesing",
+      "sending": "Blir sendt",
+      "training": "Blir trent",
+      "ready": "Klar",
+      "failed": "Ikke fullført",
+      "stopped": "Stoppet"
+    },
+    "statusInfo": {
+      "writing": "Hovedmodellen din skriver eksemplene, noen få om gangen. Svarene teller i din bruk.",
+      "review": "Eksemplene venter på deg. Ingenting sendes før du bestemmer deg.",
+      "sending": "Tjenesten sjekker eksemplene og oppgir prisen. Treningen starter bare innenfor din grense.",
+      "training": "Tjenesten trener modellen. Det tar fra noen minutter til noen timer.",
+      "ready": "Modellen kan brukes hos tjenesten som trente den.",
+      "failed": "Det endte uten en modell. Åpne den for å se hvorfor.",
+      "stopped": "Du stoppet den. Eksemplene er fortsatt her."
+    },
+    "stop": "Stopp",
+    "task": "Hva den må gjøre",
+    "written": "{done} av {count} eksempler skrevet.",
+    "leave": "Du kan forlate denne siden: du får beskjed når den er ferdig.",
+    "said": "Tjenesten sa: {words}",
+    "price": "Pris oppgitt av tjenesten: {price}.",
+    "yourLimit": "Din grense: {limit}.",
+    "teacher": "Skrevet av {model}.",
+    "teacherTerms": "Vilkårene for noen modeller forbyr å trene en annen modell med det de skriver: les dem før du bruker resultatet for mer enn deg selv.",
+    "form": {
+      "task": "Hva må den gjøre?",
+      "taskHelp": "Som du ville fortalt en person: hva den mottar, hva den svarer, tonen, lengden, hva den må avvise. Ingen personopplysninger.",
+      "taskExample": "Du mottar en melding fra en kunde i en sykkelbutikk. Svar med to eller tre vennlige setninger. Når ordrenummeret mangler, spør etter det.",
+      "name": "Navn",
+      "nameExample": "Svar til kunder",
+      "examples": "Eksempler å skrive",
+      "examplesHelp": "Fra {$examplesMin} til {$examplesMax}. Omtrent femti viser en tone eller et format; flere dekker flere tilfeller.",
+      "next": "Hovedmodellen din skriver dem, noe som teller i din bruk. Du leser dem før noe sendes.",
+      "start": "Skriv eksemplene",
+      "needsTask": "Si hva den må gjøre.",
+      "needsName": "Gi den et navn."
+    },
+    "examples": {
+      "title": "Eksempler",
+      "intro": "Den lille modellen kopierer dem: tonen, lengden og feilene deres. Les dem, rett dem, utelat de dårlige.",
+      "count": "{count, plural, one {# eksempel} other {# eksempler}}",
+      "none": "Ingen eksempel ennå.",
+      "notFound": "Ingen eksempel har disse ordene.",
+      "search": "Søk i eksemplene",
+      "pages": "Sider med eksempler",
+      "add": "Legg til et eksempel",
+      "edit": "Rett eksemplet",
+      "correct": "Rett",
+      "more": "Få skrevet flere",
+      "moreCount": "Hvor mange flere",
+      "moreHelp": "Hovedmodellen din skriver dem, forskjellige fra de som finnes. Det teller i bruken din.",
+      "moreDo": "Skriv dem",
+      "needsCount": "Si hvor mange.",
+      "download": "Last ned",
+      "wait": "Vent til slutten, eller stopp den, for å endre eksemplene.",
+      "full": "Det er {$examplesMax} eksempler, det maksimale som kan være.",
+      "question": "Hva den mottar",
+      "questionHelp": "Slik den virkelig ville ankomme, feil inkludert.",
+      "answer": "Det riktige svaret",
+      "answerHelp": "Nøyaktig slik det skal gis.",
+      "needsBoth": "Skriv begge.",
+      "taken": "Et annet eksempel mottar det samme.",
+      "leaveOut": "Utelat",
+      "takeBack": "Ta tilbake",
+      "leftOut": "Utelatt",
+      "leftOutInfo": "Det blir her og sendes ikke.",
+      "yours": "Dine",
+      "yoursInfo": "Du skrev dette eksemplet."
+    },
+    "services": {
+      "together": {
+        "name": "Together AI",
+        "about": "Et selskap i USA: eksemplene forlater denne serveren. Treningen faktureres til den som kjører denne serveren, minst {$trainingMinUsd} dollar."
+      },
+      "localai": {
+        "name": "LocalAI",
+        "about": "En server administratorene dine valgte, med et grafikkort. Ingenting faktureres."
+      }
+    },
+    "send": {
+      "title": "Tren modellen",
+      "intro": "Eksemplene som er beholdt ovenfor, med hva modellen må gjøre, går til tjenesten du velger. Ingenting annet sendes.",
+      "none": "Ingen treningstjeneste er satt opp. Eksemplene kan lastes ned og brukes andre steder.",
+      "service": "Tjeneste",
+      "base": "Liten modell å starte fra",
+      "baseHelp": "De minste koster minst å trene og kjøre, og er ofte nok for én oppgave.",
+      "baseAny": "En av disse, eller navnet på en annen modell fra Hugging Face, skrevet eier/navn. En større trenger et større grafikkort.",
+      "limit": "Det meste det kan koste, i amerikanske dollar",
+      "limitHelp": "Tjenesten oppgir prisen først, og ingenting starter over grensen din. Alle her sammen kan fortsatt bruke {left} denne måneden. Å kjøre modellen etterpå faktureres separat.",
+      "untriedTitle": "Ikke bekreftet på en ekte konto ennå",
+      "untried": "Dette ble bygget fra dokumentasjonen til disse tjenestene og testet mot en erstatning. Hvis noe går galt med en ekte, vennligst fortell Bragnan-prosjektet.",
+      "do": "Send og tren",
+      "confirm": "Send {count, plural, one {# eksempel} other {# eksempler}} til {service} og tren modellen?",
+      "confirmBilled": "Send {count, plural, one {# eksempel} other {# eksempler}} til {service} og tren modellen for maksimalt {limit}?",
+      "needsExamples": "Minst {$examplesMin} eksempler er nødvendige. Beholdt nå: {count}.",
+      "needsBase": "Velg en liten modell.",
+      "needsLimit": "Gi en grense på minst {$trainingMinUsd} dollar."
+    },
+    "result": {
+      "title": "Bruk modellen",
+      "together": "Den er på Together AI-kontoen til den som kjører denne serveren. For å bruke den, starter de et dedikert endepunkt for den der, fakturert per minutt mens den kjører, og legger den til i Administrasjon, Modeller.",
+      "localai": "Den er på LocalAI-serveren som trente den. Den som kjører denne serveren legger til den serveren i Administrasjon, Modeller, og velger deretter modellen under dette navnet.",
+      "model": "Modellens navn",
+      "instructions": "Instruksjoner å gi den",
+      "instructionsHelp": "Den lærte med disse ordene: gi dem igjen hver gang, før det den må svare på."
+    },
+    "delete": {
+      "title": "Slett den",
+      "intro": "Med eksemplene sine. Modellen blir hos tjenesten som trente den.",
+      "confirm": "Slett “{name}” og eksemplene dens?",
+      "do": "Slett",
+      "wait": "Stopp den først."
+    },
+    "reasons": {
+      "no_model": "Ingen AI-modell er tilkoblet ennå. Legg til en leverandør i Min Bragnan, Modeller, og få deretter skrevet eksemplene.",
+      "no_tools": "Hovedmodellen din kan ikke bruke verktøy, så den kan ikke lagre eksempler. Velg en annen i Min Bragnan, Modeller.",
+      "halted": "Assistentene er stoppet på denne serveren. Få skrevet eksemplene når de er tilbake.",
+      "budget": "En utgiftsgrense stoppet skrivingen. Eksemplene som allerede er skrevet, er her.",
+      "few": "Modellen fant ingenting nytt å skrive. Si mer om oppgaven, eller legg til egne eksempler.",
+      "teacher_failed": "Hovedmodellen din svarte ikke som den skulle. Få resten skrevet senere, eller med en annen modell.",
+      "service_gone": "Trenings-tjenesten er ikke lenger satt opp på denne serveren.",
+      "unavailable": "Trenings-tjenesten svarte ikke for lenge. Hvis en trening var i gang, se på kontoen din der før du sender igjen.",
+      "key_refused": "Trenings-tjenesten avviste nøkkelen til denne serveren. En administrator sjekker den i Tilkoblede tjenester.",
+      "no_credit": "Kontoen til denne serveren har ingen kreditt igjen hos trenings-tjenesten. En administrator legger til noe der.",
+      "no_addons": "Denne LocalAI-en kan ikke trene modeller: tilleggene er av, eller den har ikke trenings-tillegget.",
+      "refused": "Trenings-tjenesten avviste.",
+      "odd_answer": "Trenings-tjenesten ga et svar Bragnan ikke forstår. Se på kontoen din der før du sender igjen.",
+      "examples_refused": "Trenings-tjenesten avviste eksemplene.",
+      "no_price": "Trenings-tjenesten kunne ikke oppgi prisen, så ingenting ble startet.",
+      "too_dear": "Prisen er over grensen din, så ingenting ble startet. Øk grensen, utelat eksempler eller velg en mindre modell.",
+      "month_full": "Med denne treningen ville alle her til sammen gå over den månedlige grensen for denne serveren. Ingenting ble startet. En administrator kan øke den i Tilkoblede tjenester.",
+      "training_failed": "Treningen mislyktes hos tjenesten.",
+      "not_cancelled": "Den ble stoppet her, men tjenesten bekreftet det ikke. Se på kontoen din der: treningen kan fortsatt pågå og bli fakturert."
+    }
+  },
+  "robots": {
+    "title": "Roboter i en simulering",
+    "intro": "En simulert robot lærer ved å prøve: den endrer litt på hvordan den beveger seg, beholder det som går lenger, og starter på nytt tusenvis av ganger. Alt skjer på denne serveren.",
+    "honest": "Det er for å oppdage og for å lære bort. En robot som fungerer i en simulering, fungerer kanskje ikke utenfor den, og Bragnan kjører ingen ekte robot.",
+    "new": "Tren en robot",
+    "none": "Ingen robot ennå. Å balansere en stang er en god start: det tar noen minutter.",
+    "looking": "Ser på hva denne serveren kan gjøre…",
+    "oneAtATime": "Én robot om gangen: vent på den som lærer, eller stopp den.",
+    "stop": "Stopp",
+    "step": "Trinn {part} av {parts}. {count, plural, one {Omtrent # minutt totalt.} other {Omtrent # minutter totalt.}}",
+    "leave": "Du kan forlate denne siden: du får beskjed når den er ferdig.",
+    "variedSaid": "Den lærer i verdener som varierer litt hver gang.",
+    "status": {
+      "queued": "Venter",
+      "training": "Lærer",
+      "ready": "Klar",
+      "failed": "Ikke ferdig",
+      "stopped": "Stoppet"
+    },
+    "statusInfo": {
+      "queued": "Den starter så snart serveren kan.",
+      "training": "Den prøver igjen og igjen, flere forsøk samtidig.",
+      "ready": "Den er ferdig med å lære. Åpne den for å se på den.",
+      "failed": "Den kunne ikke fullføre læringen. Åpne den for å se hvorfor.",
+      "stopped": "Du stoppet den før slutten. Ingenting ble beholdt."
+    },
+    "tasks": {
+      "balance": {
+        "name": "Balansere en stang",
+        "level": "Lett",
+        "about": "En vogn beveger seg til venstre og høyre for å holde en stang oppreist."
+      },
+      "swim": {
+        "name": "Svømme",
+        "level": "Lett",
+        "about": "Tre ledd på rad bøyer seg i de to leddene for å bevege seg fremover."
+      },
+      "run": {
+        "name": "Løpe på to ben",
+        "level": "Middels",
+        "about": "En lang kropp med et fremre ben og et bakre ben løper fremover. Den kan ikke falle over på siden."
+      },
+      "hop": {
+        "name": "Hoppe på ett ben",
+        "level": "Vanskelig",
+        "about": "Ett ben med en fot hopper fremover uten å falle. Den kan ikke falle over på siden."
+      },
+      "walk": {
+        "name": "Gå på to ben",
+        "level": "Vanskelig",
+        "about": "To ben går fremover uten å falle. Den kan ikke falle over på siden."
+      }
+    },
+    "form": {
+      "task": "Hva den må lære",
+      "minutes": "Hvor lenge den lærer",
+      "minutesHelp": "Den bruker prosessorene på denne serveren mens den lærer. De vanskelige trenger lengst tid.",
+      "count": "{count, plural, one {# minutt} other {# minutter}}",
+      "varied": "I verdener som er litt forskjellige",
+      "variedHelp": "Masser, friksjon og ledd endres med hvert forsøk. Den lærer saktere, og holder bedre når noe ikke er som forventet.",
+      "name": "Navn (valgfritt)",
+      "start": "Start læring"
+    },
+    "missing": {
+      "workshop": {
+        "title": "Verkstedet er slått av",
+        "how": "Roboter lærer i verkstedet, borte fra resten av denne serveren."
+      },
+      "kit": {
+        "title": "Fysikk- og robotsettet er ikke installert",
+        "how": "Det inneholder simulatoren. En administrator installerer det én gang for alle."
+      },
+      "note": "Fysikk- og robotsettet, for å la en robot lære i en simulering."
+    },
+    "better": {
+      "yes": {
+        "short": "Den lærte",
+        "title": "Den gjør det bedre enn en robot som ikke gjør noe",
+        "info": "I forsøk den aldri har gjort, gikk de fleste bedre enn hva den samme roboten gjør når den ikke beveger seg."
+      },
+      "unsure": {
+        "short": "Usikker",
+        "title": "Ingen kan si om den gjør det bedre enn en robot som ikke gjør noe",
+        "info": "Noen forsøk går bra og andre ikke. Mer tid kan avgjøre det."
+      },
+      "no": {
+        "short": "Den lærte ikke",
+        "title": "Den gjør det ikke bedre enn en robot som ikke gjør noe",
+        "info": "Gi den mer tid, eller start med en enklere oppgave."
+      }
+    },
+    "holds": {
+      "yes": {
+        "title": "Den holder i litt forskjellige verdener",
+        "info": "Med andre masser, friksjon og ledd, gjør den det omtrent like bra."
+      },
+      "partly": {
+        "title": "Den gjør det mindre bra i litt forskjellige verdener",
+        "info": "Med andre masser, friksjon og ledd, mister den en god del av hva den kan. Læring i verdener som er forskjellige kan hjelpe."
+      },
+      "no": {
+        "title": "Den mislykkes i litt forskjellige verdener",
+        "info": "Den lærte denne ene verdenen utenat. Utenfor en simulering er ingenting noen gang nøyaktig som forventet."
+      }
+    },
+    "watch": {
+      "title": "Se på den",
+      "intro": "De første sekundene av et vanlig forsøk, verken det beste eller det verste.",
+      "gone": "Scenen er ikke lenger i Filer.",
+      "open": "Åpne den i Filer",
+      "learned": "Last ned hva den lærte",
+      "learnedInfo": "En tabell med tall og hvordan du bruker den, som tekst. Den styrer denne roboten i den samme simulatoren, Gymnasium, og ingenting annet."
+    },
+    "worth": {
+      "title": "Hva det er verdt",
+      "intro": "{count, plural, one {Målt i # forsøk det aldri gjorde.} other {Målt i # forsøk det aldri gjorde. Det midterste er gitt.}}",
+      "robot": "Robot",
+      "metres": "Avstand",
+      "seconds": "Tid",
+      "fell": "Fall",
+      "nothing": "Gjør ingenting",
+      "trained": "Etter læring",
+      "changed": "Etter læring, i litt forskjellige verdener",
+      "of": "{count} av {all}",
+      "longest": "Et forsøk varer {time} på det meste.",
+      "tries": "{count, plural, one {Det lærte på # forsøk.} other {Det lærte på # forsøk.}}"
+    },
+    "curve": {
+      "title": "Hvordan det lærte",
+      "seconds": "Hvor lenge det holdt stangen oppreist, mens det lærte. Å gå ned innimellom er normalt.",
+      "metres": "Hvor langt det kom, mens det lærte. Å gå ned innimellom er normalt.",
+      "label": "Fra {low} til {high} på {time}",
+      "best": "Best: {value}"
+    },
+    "delete": {
+      "title": "Slett det",
+      "intro": "Med rapporten. Scenen og det den lærte blir værende i Filer.",
+      "confirm": "Slett “{name}” og rapporten dens?",
+      "do": "Slett"
+    },
+    "reasons": {
+      "crashed": "Programmet stoppet uten å si hvorfor. Prøv igjen, eller fortell administratorene dine.",
+      "too_slow": "Det brukte mer minne enn denne serveren tillater.",
+      "no_workshop": "Verkstedet eller fysikk- og robotsettet er ikke lenger der.",
+      "no_space": "Resultatet kunne ikke lagres i Filer: plassen din kan være full.",
+      "unavailable": "Sandkassen svarte ikke. Prøv igjen senere."
+    }
+  },
   "mcp": {
     "title": "MCP-servere",
     "intro": "Koble til verktøy fra andre apper som snakker Model Context Protocol. Assistenten din kan bruke dem som sine egne, under samme tillatelser.",
@@ -7768,13 +8305,18 @@
       "workshop_files": "Filer i verkstedet",
       "workshop_install": "Installer programvare i verkstedet",
       "workshop_manage": "Administrer verkstedet",
+      "train_model": "Tren en modell på en tabell",
+      "ask_trained_model": "Spør en trent modell",
+      "trainings": "Trente modeller",
       "workshop_run": "Arbeid i verkstedet",
       "workshop_run_online": "Arbeid i verkstedet med internettilgang",
       "workshop_batch": "Kjør en serie i verkstedet",
       "research_mode": "Dyp forskning",
       "share_progress": "Del fremdrift",
       "about_bragnan": "Slå opp hva Bragnan kan gjøre",
-      "change_instance_setting": "Endre en innstilling for instansen"
+      "change_instance_setting": "Endre en innstilling for instansen",
+      "teach_model": "Lær en liten modell en oppgave",
+      "train_robot": "Tren en robot i en simulering"
     },
     "about": {
       "addresses_create": "Lager et alias eller en midlertidig adresse som leverer til deg.",
@@ -7878,13 +8420,18 @@
       "workshop_files": "Kopierer filer mellom Dine filer og verkstedet ditt.",
       "workshop_install": "Installerer programvare i verkstedet ditt, der den blir værende.",
       "workshop_manage": "Viser hva som er installert i verkstedet ditt, avinstallerer, lagrer det eller setter det tilbake.",
+      "train_model": "Trener en liten modell på en av tabellene dine, for å forutsi en av kolonnene.",
+      "ask_trained_model": "Spør en modell du har trent, for noen få rader eller en hel tabell.",
+      "trainings": "Lister opp modellene du har trent, viser rapportene deres, gir nytt navn, stopper eller sletter dem.",
       "workshop_run": "Kjører kommandoer i verkstedet ditt, med programvaren installert der, uten nett.",
       "workshop_run_online": "Kjører kommandoer i verkstedet ditt som også kan nå internett.",
       "workshop_batch": "Kjører den samme kommandoen for mange verdier samtidig i verkstedet ditt, offline, og samler resultatene i en tabell.",
       "research_mode": "Slår dypdykk på eller av for forespørselen, med grunnen.",
       "share_progress": "Forteller deg hvordan en lang forespørsel går, mens den jobber.",
       "about_bragnan": "Vet hva Bragnan tilbyr her og gir deg veien til det.",
-      "change_instance_setting": "Endrer en innstilling for alle på denne Bragnan, når en administrator godkjenner."
+      "change_instance_setting": "Endrer en innstilling for alle på denne Bragnan, når en administrator godkjenner.",
+      "teach_model": "Har eksempler skrevet for å lære en liten modell én oppgave, og sier hvor hver enkelt står.",
+      "train_robot": "Har en simulert robot som lærer ved å prøve, og sier hvor godt den gjør det."
     },
     "details": {
       "addresses_create": "Oppretter en adresse på denne serverens domene som leverer til din hovedadresse: et alias med navnet du ønsker, eller en midlertidig adresse med et tilfeldig navn, for eksempel for en registrering. En midlertidig adresse slutter å motta etter den angitte tiden, fra én time til {$addressDays} dager. Du godkjenner hver adresse før den opprettes.",
@@ -7988,13 +8535,18 @@
       "workshop_files": "Kopierer én av filene dine inn i verkstedet ditt slik at programvaren der kan arbeide med den, lagrer et resultat fra verkstedet i Dine filer, eller viser hva som er i verkstedet. Dine filer blir aldri åpnet for verkstedet som helhet: hver fil kopieres ved navn, opptil {$workshopCopyMb} MB. Den spør deg ikke først.",
       "workshop_install": "Installerer verktøy og biblioteker fra PyPI (Python), npm (Node.js) eller conda-forge (programmer som ffmpeg eller pandoc) i verkstedet ditt, der de blir værende til neste gang. Den spør deg først, med de nøyaktige navnene: hvem som helst kan publisere en pakke på disse stedene. Ingenting installeres på selve serveren, ingenting kjøres som administrator, og installasjonen når bare disse stedene. Verkstedet lagres på forhånd, slik at du kan gå tilbake.",
       "workshop_manage": "Viser hva som er installert i verkstedet ditt og hvor mye plass det tar, avinstallerer programvare og lagrer verkstedet (de tre siste beholdes) uten å spørre. Å sette det tilbake som det var, spør deg først: det som er gjort der siden, går tapt. Å tømme det spør deg hver gang: alt i det slettes for godt, inkludert de lagrede kopiene.",
+      "train_model": "Leser en tabell (CSV) fra Filer og trener en modell som forutsier kolonnen du navngir, uten å spørre. Den kjører i verkstedet, borte fra denne serveren og uten internett, én modell om gangen, i noen minutter. Den holder av rader for å ærlig si hva modellen er verdt. Modellen lagres i Filer.",
+      "ask_trained_model": "Gir rader, eller en tabell fra Filer, til en modell du har trent, uten å spørre. Svarene for en tabell lagres i Filer som en kopi; selve tabellen endres ikke. Ingenting forlater denne serveren.",
+      "trainings": "Lister opp dine trente modeller, leser rapportene deres, gir nytt navn og stopper den som trenes, uten å spørre. Sletting av en trening spør deg først: rapporten og svarene slettes for godt. Modellens fil blir værende i Filer.",
       "workshop_run": "Kjører kommandoer i verkstedet ditt: et rom som består fra én forespørsel til den neste, med programvaren installert der. Det har ikke internett, ingen tilgang til filene dine bortsett fra de som er kopiert inn, og ingen tilgang til serveren eller hvelvet ditt. Ingenting fortsetter å kjøre når en kommando avsluttes. Den spør deg ikke først, siden ingenting den gjør kan forlate verkstedet.",
       "workshop_run_online": "Kjører kommandoer i verkstedet ditt som også kan nå internett, men bare nettstedene administratoren tillater: for å laste ned et prosjekt eller en fil, for eksempel. Den spør deg først, siden det som er i verkstedet da kan forlate det.",
       "workshop_batch": "Kjører én kommando én gang for hvert sett med verdier (et parameterutvalg, samme analyse på mange filer, varianter av en simulering), flere om gangen på serverens prosessorer, og viser deretter resultatene i en tabell. I likhet med selve verkstedet har det ikke internett og ingen tilgang til filene dine bortsett fra de som kopieres inn, serveren eller hvelvet ditt. En serie stopper etter maksimalt fem minutter. Den spør deg ikke først, siden ingenting den gjør kan forlate verkstedet.",
       "research_mode": "Gir forespørselen som jobber grensene for dypdykk, når den viser seg å være større enn den så ut, og sier hvorfor: grunnen står i forespørselens detaljer. Kun for en forespørsel du startet, hvis rollen din inkluderer dypdykk og instansen lar Bragnan starte den. Når du først har slått den av, kan ikke Bragnan slå den på igjen. Den påvirker ingenting annet.",
       "share_progress": "Under dypdykk sender den deg en kort melding om hva den har funnet så langt: i appen, og i chatte-appen forespørselen kom fra. Maks én per minutt. Den påvirker ingenting annet.",
       "about_bragnan": "Den leser listen over hva Bragnan gjør: hva som er klart, hva som er av eller ikke satt opp, hva du ikke har koblet til ennå, og hva rollen din ikke tillater. Den endrer ingenting, og ser ikke noe av innholdet i kontoene dine.",
-      "change_instance_setting": "For administratorer: filstørrelser, plass per person, oppbevaring, innloggingsvarigheter, forespørselsgrenser, modellforsøk og læring. Den spør hver gang, i alle moduser, med nåværende verdi og den nye. Det som ber om passordet ditt eller en nøkkel (innlogging, nettverk, tillit, tjenester, chatteapper) endres aldri fra en samtale: den gir deg lenken til skjermen. Hver endring er i revisjonsloggen."
+      "change_instance_setting": "For administratorer: filstørrelser, plass per person, oppbevaring, innloggingsvarigheter, forespørselsgrenser, modellforsøk og læring. Den spør hver gang, i alle moduser, med nåværende verdi og den nye. Det som ber om passordet ditt eller en nøkkel (innlogging, nettverk, tillit, tjenester, chatteapper) endres aldri fra en samtale: den gir deg lenken til skjermen. Hver endring er i revisjonsloggen.",
+      "teach_model": "Assistenten får hovedmodellen din til å skrive eksemplene, noe som teller i bruken din, og forteller deg når de kan leses. Den kan ikke lese dem for deg, velge tjenesten eller prisen, eller sende noe: det gjør bare du, på modellens side.",
+      "train_robot": "Roboten simuleres på denne serveren, i et verksted uten internett, i {$robotMinutes} til {$robotMostMinutes} minutter, én om gangen. Resultatet, en scene og en talltabell, går til Filer. Den kjører ingen ekte robot."
     }
   },
   "notFound": {
@@ -8683,6 +9235,32 @@
         "openalex_keyHint": "Gratis, fra din OpenAlex-konto.",
         "semantic_scholar_key": "Semantic Scholar API-nøkkel",
         "semantic_scholar_keyHint": "Gratis, fås på Semantic Scholars nettside; den er kun for denne instansen."
+      },
+      "together": {
+        "name": "Together AI, for å trene små modeller",
+        "about": "Trener små modeller på eksempler folk har skrevet eller lest. Eksemplene sendes til dette selskapet i USA, og hver trening faktureres kontoen din der.",
+        "open": "Åpne Together AI",
+        "steps": [
+          "På together.ai, opprett en konto, legg til kreditt og lag en API-nøkkel.",
+          "Oppgi nøkkelen her, med det meste alles treninger kan koste sammen over tretti dager. Hver person gir også en grense for hver trening, og ingenting starter over noen av dem.",
+          "Å kjøre en trent modell faktureres separat, per minutt, på et dedikert endepunkt du starter og stopper på Together AI."
+        ],
+        "api_key": "API-nøkkel",
+        "api_keyHint": "Den går bare til Together AI.",
+        "monthly_usd": "Det meste for alle over tretti dager, i amerikanske dollar",
+        "monthly_usdHint": "Priser annonsert for treningene på denne serveren, inkludert slettede."
+      },
+      "tuning_localai": {
+        "name": "En LocalAI som trener små modeller",
+        "about": "En LocalAI-server du har med et grafikkort. Den Bragnan installerer kan ikke trene: tilleggene forblir av for sikkerhet.",
+        "steps": [
+          "På en datamaskin med grafikkort, kjør LocalAI med tilleggene på og treningstillegget (trl) installert. Hold den på ditt eget nettverk.",
+          "Oppgi adressen her, og nøkkelen hvis den ber om en."
+        ],
+        "server_url": "Serveradresse",
+        "server_urlHint": "For eksempel http://gpu.home:8080. Den kan være på ditt eget nettverk.",
+        "api_key": "API-nøkkel",
+        "api_keyHint": "Bare hvis denne LocalAI ber om en."
       }
     },
     "amounts": {

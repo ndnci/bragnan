@@ -524,6 +524,45 @@ pub fn router(state: AppState) -> Router {
             "/feature-requests",
             get(routes::sandbox::list_requests).post(routes::sandbox::ask),
         )
+        .route(
+            "/trainings",
+            get(routes::training::list).post(routes::training::start),
+        )
+        .route(
+            "/teachings",
+            get(routes::teaching::list).post(routes::teaching::start),
+        )
+        .route(
+            "/teachings/{id}",
+            get(routes::teaching::get)
+                .patch(routes::teaching::rename)
+                .delete(routes::teaching::remove),
+        )
+        .route("/teachings/{id}/stop", post(routes::teaching::stop))
+        .route("/teachings/{id}/more", post(routes::teaching::more))
+        .route("/teachings/{id}/send", post(routes::teaching::send))
+        .route("/teachings/{id}/examples", post(routes::teaching::add))
+        .route(
+            "/teachings/{id}/examples/{example}",
+            axum::routing::patch(routes::teaching::change),
+        )
+        .route("/robots", get(routes::robots::list).post(routes::robots::start))
+        .route(
+            "/robots/{id}",
+            get(routes::robots::get)
+                .patch(routes::robots::rename)
+                .delete(routes::robots::remove),
+        )
+        .route("/robots/{id}/stop", post(routes::robots::stop))
+        .route("/trainings/table", get(routes::training::table))
+        .route(
+            "/trainings/{id}",
+            get(routes::training::get)
+                .patch(routes::training::rename)
+                .delete(routes::training::remove),
+        )
+        .route("/trainings/{id}/stop", post(routes::training::stop))
+        .route("/trainings/{id}/predictions", post(routes::training::ask))
         .route("/workshop", get(routes::workshop::get))
         .route("/workshop/space", get(routes::workshop::space))
         .route("/workshop/work", post(routes::workshop::work))

@@ -46,6 +46,7 @@ pub fn stake(def: &ToolDef, args: Option<&Value>) -> Option<Stake> {
         }
         "api_write" if arg("method") == Some("DELETE") => Some(Stake::Erase),
         "call_api" if arg("method") == Some("DELETE") => Some(Stake::Erase),
+        crate::tools::training::MANAGE if arg("action") == Some("delete") => Some(Stake::Erase),
         "workshop_manage" if matches!(arg("action"), Some("reset" | "restore")) => Some(Stake::Erase),
         // An app or an MCP server says that this action cannot be undone; so is anything new that
         // asks every time, until it is written here.

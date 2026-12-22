@@ -8,21 +8,18 @@
 use std::sync::{Arc, LazyLock};
 use std::time::Duration;
 
-use base64::Engine;
-use base64::engine::general_purpose::STANDARD;
 use bragnan_core::error::ErrorKind;
 use bragnan_db::db_err;
 use bragnan_files::{self as files, Limits, Stores, Upload};
 use bragnan_providers::BoxFuture;
 use bragnan_sandbox::client::SandboxClient;
 use bragnan_sandbox::workshop::{OpenRequest, Reach};
-use futures_util::{StreamExt, stream};
 use serde_json::{Value, json};
 use uuid::Uuid;
 
 use super::files::size_text;
 use super::{Effect, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
-use crate::workshops::{self, Bench, OFFLINE, Source, end_of};
+use crate::workshops::{self, Bench, MAX_COPY, OFFLINE, Opened, Source, end_of};
 
 pub const RUN: &str = "workshop_run";
 pub const RUN_ONLINE: &str = "workshop_run_online";
@@ -34,10 +31,6 @@ pub const BATCH: &str = "workshop_batch";
 /// Every tool of the workshop, taken away together when it is off.
 pub const ALL: [&str; 6] = [RUN, RUN_ONLINE, INSTALL, FILES, MANAGE, BATCH];
 
-/// Largest file copied in or out.
-const MAX_COPY: u64 = 512 * 1024 * 1024;
-/// Parts a file is copied in; the driver reads at most 2 MB at a time.
-const PART: usize = 2 * 1024 * 1024;
 const MAX_COMMAND: usize = 20_000;
 /// The longest command, then the time to open the workshop and to answer.
 const TIMEOUT: Duration = Duration::from_secs(290 + 150);
@@ -605,27 +598,16 @@ impl Copy {
             )));
         }
         let path = path.map_or_else(|| d.name.clone(), str::to_owned);
-        let unreadable = || ToolError::Failed("The file could not be read from Files.".into());
-        let mut body = files::open(&self.access.stores, ctx.db.system(), &d)
-            .await
-            .map_err(|_| unreadable())?;
-        let mut part = Vec::with_capacity(PART);
-        let mut append = false;
-        loop {
-            let chunk = body.next().await.transpose().map_err(|_| unreadable())?;
-            let last = chunk.is_none();
-            part.extend_from_slice(&chunk.unwrap_or_default());
-            while part.len() >= PART || (last && (!part.is_empty() || !append)) {
-                let now: Vec<u8> = part.drain(..part.len().min(PART)).collect();
-                let params =
-                    json!({ "path": path, "append": append, "content_base64": STANDARD.encode(now) });
-                or_cancelled(ctx, b.call(&OFFLINE, "write", &params)).await?;
-                append = true;
-            }
-            if last {
-                break;
-            }
-        }
+        or_cancelled(ctx, async {
+            let (id, open) = b.opened(&OFFLINE).await?;
+            let there = Opened {
+                client: b.client,
+                id,
+                open: &open,
+            };
+            there.bring(&ctx.db, &self.access.stores, &d, &path).await
+        })
+        .await?;
         Ok(ToolOutput {
             content: format!(
                 "Copied “{}” ({}) to {path} in the workshop.",
@@ -650,43 +632,16 @@ impl Copy {
             .or_else(|| path.rsplit('/').next())
             .unwrap_or(path)
             .to_owned();
-        let read = |offset: u64| async move {
-            b.call(&OFFLINE, "read", &json!({ "path": path, "offset": offset }))
-                .await
-        };
-        // The size first: a file too large is refused before it is copied.
-        let first = or_cancelled(ctx, read(0)).await?;
-        let size = first["size"].as_u64().unwrap_or_default();
-        if size > MAX_COPY {
-            return Err(ToolError::Invalid(format!(
-                "{path} is {}: files of at most 512 MB are copied.",
-                size_text(size as i64)
-            )));
-        }
-        let bytes = |r: &Value| {
-            STANDARD
-                .decode(r["content_base64"].as_str().unwrap_or_default())
-                .map_err(|e| std::io::Error::other(e.to_string()))
-        };
-        let parts = stream::try_unfold((Some(first), 0u64), |(next, at)| async move {
-            if at >= size && at > 0 {
-                return Ok(None);
-            }
-            let r = match next {
-                Some(r) => r,
-                None => read(at).await.map_err(|e| std::io::Error::other(e.message))?,
+        let staged = or_cancelled(ctx, async {
+            let (id, open) = b.opened(&OFFLINE).await?;
+            let there = Opened {
+                client: b.client,
+                id,
+                open: &open,
             };
-            let part = bytes(&r)?;
-            if part.is_empty() {
-                return Ok::<_, std::io::Error>(None);
-            }
-            let at = at + part.len() as u64;
-            Ok(Some((bytes::Bytes::from(part), (None, at))))
-        });
-        let staged =
-            bragnan_storage::stage::stage(&self.access.stores.staging_dir(), Box::pin(parts), MAX_COPY)
-                .await
-                .map_err(|_| ToolError::Failed("The file could not be copied.".into()))?;
+            there.take(&self.access.stores, path, MAX_COPY).await
+        })
+        .await?;
         let up = Upload {
             name,
             provenance: Some(

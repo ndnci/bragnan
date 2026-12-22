@@ -438,6 +438,35 @@ jobs:
         run: make docker-build-aio && scripts/test-aio.sh
 
   # Code, comments and documentation are written in English (cspell.json).
+  # The programs that train a model on a table and a robot in a simulation (ADR-0114), with the versions of
+  # the kits they run in.
+  training:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    name: Training programs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: The packages they use, in the versions of the machine learning and simulation kits
+        run: |
+          {
+            jq -r '.kits[] | select(.id == "ml") | .packages[]
+              | select(test("^(scikit-learn|pandas|skl2onnx|onnxruntime)=")) | sub("="; "==")' kits/kits.json
+            # PyPI has another name for the simulator.
+            jq -r '.kits[] | select(.id == "simulation") | .packages[]
+              | select(test("^(mujoco-python|gymnasium|imageio)=")) | sub("-python"; "") | sub("="; "==")' \
+              kits/kits.json
+          } > "$RUNNER_TEMP/kit.txt"
+          test "$(wc -l < "$RUNNER_TEMP/kit.txt")" = 7
+          python -m pip install --only-binary :all: -r "$RUNNER_TEMP/kit.txt"
+      - run: python -m unittest discover -v -s kits/training
+
   spelling:
     name: Spelling
     runs-on: ubuntu-latest
@@ -453,7 +482,8 @@ jobs:
   # The required check of the main ruleset: one stable name, whatever jobs run above.
   ok:
     name: CI ok
-    needs: [changes, rust-lint, rust-test, router, apps-sdk, js, demo, e2e, images, install, spelling]
+    needs:
+      [changes, rust-lint, rust-test, router, apps-sdk, js, demo, e2e, images, install, training, spelling]
     if: always()
     runs-on: ubuntu-latest
     permissions:

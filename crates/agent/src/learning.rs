@@ -423,7 +423,7 @@ pub async fn used(tx: &mut Tx, scope: Scope, skill: &Skill, run_id: Uuid) -> Res
     sqlx::query(
         // Reading it to correct it is not following it.
         "INSERT INTO skill_uses (skill_id, run_id, tenant_id, user_id, version)
-         SELECT $1, r.id, $3, $4, $5 FROM runs r WHERE r.id = $2 AND r.trigger <> 'learning'
+         SELECT $1, r.id, $3, $4, $5 FROM runs r WHERE r.id = $2 AND r.trigger NOT IN ('learning', 'teaching')
          ON CONFLICT DO NOTHING",
     )
     .bind(skill.id)

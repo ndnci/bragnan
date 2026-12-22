@@ -1,16 +1,15 @@
 ---
 name: train-a-model
 description: "Trains and evaluates a machine-learning model on a table, with a fair test and the features that matter."
-tools: [workshop_run, workshop_files, workshop_batch]
+tools: [train_model, ask_trained_model, trainings, workshop_run, workshop_files, workshop_batch]
 category: data
-version: "1.0.0"
+version: "1.1.0"
 author: Bragnan
 license: Apache-2.0
 kit: ml
 ---
 
-1. Work in the workshop: copy the person's files in with `workshop_files`, run with `workshop_run`, copy results back with `workshop_files`.
-2. Use `$KIT_ML/bin/python`. Split the data before anything else: a test set the model never sees, by time when rows follow time.
-3. Start with a simple baseline (the majority class, a linear model), then scikit-learn pipelines, then gradient boosting (XGBoost, LightGBM).
-4. Tune with cross-validation on the training set only; report the metric that matches the cost of errors (recall, F1, mean absolute error), with the baseline beside it.
-5. Show which features matter (permutation importance) and where the model fails. Save it with joblib in the workshop.
+1. For one column of a table (CSV of Files), use `train_model`: it splits, compares methods and measures by itself. Ask first what must be foreseen and when; put in `ignore` every column that would not be known at that moment, and give `order` when rows follow time.
+2. Say what the report says, its verdict first: better than a guess, not sure, or no better. Never present a model that is not better as useful. What counts most is not a cause.
+3. Use it with `ask_trained_model`, and give the measured error along with the answers. For decisions about people, say that a person must decide.
+4. For what it does not cover (text, pictures, several values per date, tuning), write a program in the workshop with `$KIT_ML/bin/python`: copy files with `workshop_files`, put a test set aside before anything else, compare with a simple baseline, tune on the training set only, and save the model as ONNX, never as a pickle.

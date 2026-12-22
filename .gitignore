@@ -67,3 +67,6 @@ sdk/rust/target/
 
 # Screenshots copied from the screenshots branch (scripts/screenshots/fetch.sh)
 docs/public/screenshots/
+
+# Python
+__pycache__/

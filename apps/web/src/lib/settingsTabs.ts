@@ -33,6 +33,7 @@ import {
   IconShieldCheck,
   IconShieldLock,
   IconSparkles,
+  IconTargetArrow,
   IconTool,
   IconTopologyStar3,
   IconUser,
@@ -134,6 +135,14 @@ export const settingsTabs: SettingsTab[] = [
     group: "assistant",
     icon: IconTool,
     search: ["workshop"],
+  },
+  {
+    id: "training",
+    panel: "account",
+    uses: "workshop",
+    group: "assistant",
+    icon: IconTargetArrow,
+    search: ["training"],
   },
 
   {

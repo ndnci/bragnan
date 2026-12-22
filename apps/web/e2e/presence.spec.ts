@@ -4788,6 +4788,240 @@ test("workshop: turned off, it says so, and why this server cannot offer it", as
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("training: what it needs, then a model with what it is worth, asked with values typed by hand", async () => {
+  // Without the workshop, the page says what is missing and leads there.
+  await page.goto("/account/training");
+  const tab = page.getByRole("tabpanel", { name: "Training" });
+  await expect(tab.getByText("The workshop is turned off")).toBeVisible();
+  await expect(tab.getByRole("button", { name: "Train a model" })).toBeDisabled();
+
+  // The kit weighs gigabytes: here its answers are written by hand, as the server gives them.
+  const id = "0197a000-0000-7000-8000-000000000001";
+  const share = { accuracy: 0.86, balanced: 0.81, f1: 0.8 };
+  const training = {
+    id,
+    name: "Who cancels",
+    status: "ready",
+    job: { goal: "category", target: "left", separator: ",", ignore: [] },
+    file_id: null,
+    file_name: "customers.csv",
+    part: 5,
+    parts: 5,
+    model_file_id: "0197a000-0000-7000-8000-000000000002",
+    created_at: new Date().toISOString(),
+    report: {
+      rows: { learned: 720, aside: 180, by_time: null },
+      columns: [
+        { name: "plan", kind: "category" },
+        { name: "late payments", kind: "number" },
+      ],
+      left_out: [{ name: "customer", why: "identifier" }],
+      notes: [{ code: "few_rows", count: 900, values: [] }],
+      baseline: { accuracy: 0.7, balanced: 0.5, f1: 0.41 },
+      tried: [
+        { method: "linear", score: 0.8 },
+        { method: "forest", score: null },
+      ],
+      method: "linear",
+      measures: share,
+      better: "yes",
+      matters: [{ name: "late payments", share: 0.9 }],
+      confusion: {
+        values: ["no", "yes"],
+        counts: [
+          [110, 16],
+          [9, 45],
+        ],
+      },
+    },
+  };
+  const predictions: object[] = [];
+  let asked: unknown;
+  await page.route(/\/api\/v1\/trainings(\/[^/]+(\/predictions)?)?$/, async (route) => {
+    const url = new URL(route.request().url());
+    if (url.pathname.endsWith("/trainings"))
+      return route.fulfill({ json: { missing: null, trainings: [training] } });
+    if (!url.pathname.endsWith("/predictions")) return route.fulfill({ json: { ...training, predictions } });
+    asked = route.request().postDataJSON();
+    const answer = {
+      id: "0197a000-0000-7000-8000-000000000003",
+      training_id: id,
+      status: "ready",
+      created_at: new Date().toISOString(),
+      result: {
+        rows: 1,
+        column: "left",
+        missing: ["plan"],
+        first: [{ "late payments": 9, left: "yes" }],
+      },
+    };
+    predictions.push(answer);
+    return route.fulfill({ status: 202, json: answer });
+  });
+  await page.reload();
+  await tab.getByRole("button", { name: /^Who cancels/ }).click();
+  await expect(page).toHaveURL(new RegExp(`/account/training/${id}$`));
+  await expect(tab.getByText("The model does better than a guess")).toBeVisible();
+  await expect(tab.getByText("too slow for this server")).toBeVisible();
+  await expect(tab.getByText("customer: only says which row it is")).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/training.png", fullPage: true });
+
+  // What counts most is asked first; what is left empty is not sent.
+  await tab.getByRole("textbox", { name: "late payments" }).fill("9");
+  await tab.getByRole("button", { name: "Ask", exact: true }).click();
+  const answers = tab.getByRole("list", { name: "Answers" });
+  await expect(answers.getByRole("cell", { name: "yes" })).toBeVisible();
+  await expect(answers.getByText("Not given: plan.")).toBeVisible();
+  expect(asked).toEqual({ rows: [{ "late payments": "9" }] });
+
+  await page.unroute(/\/api\/v1\/trainings(\/[^/]+(\/predictions)?)?$/);
+  await page.goto("/");
+});
+
+test("teaching: examples written by hand, one left out, and why they cannot be sent yet", async () => {
+  await page.goto("/account/training");
+  const tab = page.getByRole("tabpanel", { name: "Training" });
+  await expect(tab.getByText("No training service is set up")).toBeVisible();
+  await tab.getByRole("button", { name: "Teach a model a task" }).click();
+  const form = page.getByRole("dialog", { name: "Teach a model a task" });
+  await form
+    .getByRole("textbox", { name: /^What must it do/ })
+    .fill("Answer the customers of a bicycle shop.");
+  await form.getByRole("textbox", { name: /^Name/ }).fill("Shop answers");
+  await form.getByRole("button", { name: "Write the examples" }).click();
+  await expect(page).toHaveURL(/\/account\/training\/taught\/[0-9a-f-]+$/);
+
+  // The offline model writes none: the person goes on by hand.
+  const add = tab.getByRole("button", { name: "Add an example" });
+  await expect(add).toBeEnabled({ timeout: 30_000 });
+  await expect(tab.getByText("No example yet.")).toBeVisible();
+  const list = tab.getByRole("list", { name: "Examples" });
+  for (const [question, answer] of [
+    ["Where is my order?", "It left yesterday."],
+    ["Do you repair wheels?", "Yes, within two days."],
+  ] as const) {
+    await add.click();
+    const one = page.getByRole("dialog", { name: "Add an example" });
+    await one.getByRole("textbox", { name: /^What it receives/ }).fill(question);
+    await one.getByRole("textbox", { name: /^The right answer/ }).fill(answer);
+    await one.getByRole("button", { name: "Save" }).click();
+    await expect(one).toHaveCount(0);
+    await expect(list.getByText(answer)).toBeVisible();
+  }
+  await list
+    .getByRole("listitem")
+    .filter({ hasText: "wheels" })
+    .getByRole("button", { name: "Leave out" })
+    .click();
+  await expect(list.getByRole("button", { name: "Take back" })).toBeVisible();
+  await expect(
+    tab.getByText(/^No training service is set up\. The examples can be downloaded/),
+  ).toBeVisible();
+
+  // What is downloaded holds only what is kept.
+  const [file] = await Promise.all([
+    page.waitForEvent("download"),
+    tab.getByRole("button", { name: "Download", exact: true }).click(),
+  ]);
+  expect(file.suggestedFilename()).toBe("Shop answers.jsonl");
+  const lines = (await readFile(await file.path(), "utf8")).trim().split("\n");
+  expect(lines).toHaveLength(1);
+  expect(lines[0]).toContain("It left yesterday.");
+
+  await tab.getByRole("button", { name: "Delete", exact: true }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Delete", exact: true }).click();
+  await expect(page).toHaveURL(/\/account\/training$/);
+  await expect(tab.getByRole("button", { name: /^Shop answers/ })).toHaveCount(0);
+});
+
+test("robots: what one learned, against doing nothing, and one of its tries to watch", async () => {
+  // The simulator weighs gigabytes: here its answers are written by hand, as the server gives them.
+  const id = "0197a000-0000-7000-8000-00000000000a";
+  const scene = "0197a000-0000-7000-8000-00000000000b";
+  const robot = {
+    id,
+    name: "My pole",
+    task: "balance",
+    minutes: 5,
+    varied: true,
+    status: "ready",
+    part: 4,
+    parts: 4,
+    curve: [
+      [10, 1.2],
+      [60, 20],
+      [200, 40],
+    ],
+    report: {
+      score: "seconds",
+      tries: 4200,
+      learned_seconds: 280,
+      measured: 20,
+      longest: 40,
+      nothing: { metres: 0, seconds: 1, fell: 20 },
+      trained: { metres: 0, seconds: 40, fell: 0 },
+      changed: { metres: 0, seconds: 40, fell: 1 },
+      better: "yes",
+      holds: "yes",
+    },
+    scene_file_id: scene,
+    policy_file_id: null,
+    error: null,
+    created_at: new Date().toISOString(),
+    finished_at: new Date().toISOString(),
+  };
+  const robots = /\/api\/v1\/robots(\/[^/]+)?$/;
+  let asked: unknown;
+  await page.route(robots, async (route) => {
+    const url = new URL(route.request().url());
+    if (route.request().method() === "POST") {
+      asked = route.request().postDataJSON();
+      return route.fulfill({ status: 202, json: robot });
+    }
+    return route.fulfill({
+      json: url.pathname.endsWith("/robots") ? { missing: null, robots: [] } : robot,
+    });
+  });
+  const played = new RegExp(`/api/v1/files/${scene}/content`);
+  await page.route(played, (route) =>
+    route.fulfill({
+      json: {
+        bodies: [
+          { shape: "box", size: [6, 4, 0.1], at: [0, 0, -0.05] },
+          {
+            shape: "box",
+            size: [0.1, 0.1, 1],
+            path: [
+              [0, 0, 0.5, 1, 0, 0, 0],
+              [0.5, 0, 0.5, 1, 0, 0, 0],
+            ],
+          },
+        ],
+        fps: 1,
+      },
+    }),
+  );
+
+  await page.goto("/account/training");
+  const tab = page.getByRole("tabpanel", { name: "Training" });
+  await tab.getByRole("button", { name: "Train a robot" }).click();
+  const form = page.getByRole("dialog", { name: "Train a robot" });
+  await form.getByRole("checkbox", { name: "In worlds that differ a little" }).check();
+  await form.getByRole("button", { name: "Start learning" }).click();
+  await expect(page).toHaveURL(new RegExp(`/account/training/robots/${id}$`));
+  expect(asked).toMatchObject({ task: "balance", varied: true, name: "Balance a pole" });
+
+  await expect(tab.getByText("It holds in slightly different worlds")).toBeVisible();
+  await expect(tab.getByRole("row", { name: /^Doing nothing/ })).toContainText("20 of 20");
+  await expect(tab.getByRole("img", { name: /^From .* to .* in/ })).toBeVisible();
+  await expect(tab.getByTestId("scene")).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/robot.png", fullPage: true });
+
+  await page.unroute(robots);
+  await page.unroute(played);
+  await page.goto("/");
+});
+
 test("settings: sections, theme and language", async () => {
   await openAccount("My Bragnan");
   await page.screenshot({ path: "e2e/.results/settings-general.png" });

@@ -408,7 +408,7 @@ const MESSAGES: &str = "
            encode(sha256(convert_to(left(m.content, 4000), 'UTF8')), 'hex') AS content_hash, false AS shared
     FROM messages m JOIN conversations c ON c.id = m.conversation_id
     WHERE m.user_id = app_user() AND NOT m.ephemeral AND m.role IN ('user', 'agent') AND char_length(m.content) >= 20
-      AND NOT EXISTS (SELECT 1 FROM runs r WHERE r.id = m.run_id AND r.trigger IN ('import', 'learning'))
+      AND NOT EXISTS (SELECT 1 FROM runs r WHERE r.id = m.run_id AND r.trigger IN ('import', 'learning', 'teaching'))
       AND NOT EXISTS (SELECT 1 FROM embeddings e WHERE e.target_kind = 'message' AND e.target_id = m.id AND e.model = $1)
     ORDER BY m.created_at DESC LIMIT $2";
 
@@ -541,7 +541,7 @@ const MISSING: &str = "
 const MISSING_MESSAGES: &str = "
     SELECT m.tenant_id, m.user_id FROM messages m
      WHERE NOT m.ephemeral AND m.role IN ('user', 'agent') AND char_length(m.content) >= 20
-       AND NOT EXISTS (SELECT 1 FROM runs r WHERE r.id = m.run_id AND r.trigger IN ('import', 'learning'))
+       AND NOT EXISTS (SELECT 1 FROM runs r WHERE r.id = m.run_id AND r.trigger IN ('import', 'learning', 'teaching'))
        AND NOT EXISTS (SELECT 1 FROM embeddings e WHERE e.target_kind = 'message' AND e.target_id = m.id AND e.model = $1)";
 
 /// Users with texts that have no vector for `model` yet: (tenant, user).

@@ -194,6 +194,7 @@ impl Configured {
                     &cfg.research_sources,
                     bragnan_agent::tools::documents::Documents::listed_only(),
                 )
+                .with_teaching(&cfg.teaching)
                 .with_media(bragnan_agent::tools::media::MediaAccess::from_config(
                     cfg,
                     files.clone(),

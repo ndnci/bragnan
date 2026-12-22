@@ -121,6 +121,8 @@ const ICONS: Record<string, Icon> = {
   research: IconTelescope,
   web_search: IconWorldSearch,
   papers: IconBooks,
+  together: IconSchool,
+  tuning_localai: IconServer,
 };
 
 /** Administration → Connected services, Single sign-on, Chat apps…: what used to be variables (ADR-0083). */
