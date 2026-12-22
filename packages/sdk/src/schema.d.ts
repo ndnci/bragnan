@@ -14338,9 +14338,21 @@ export interface components {
         ServerStatus: {
             /** @description Backups are encrypted, with the vault key inside. */
             backups_encrypted: boolean;
+            /**
+             * Format: int32
+             * @description How many backups are kept (`BACKUP_KEEP`); unknown from managers older than this field.
+             */
+            backups_kept?: number | null;
             components: components["schemas"]["ServerComponentStatus"][];
             /** Format: int64 */
             disk_free_bytes: number;
+            /**
+             * @description Where the install is on the machine, for the commands to run there. Empty from managers
+             *     older than this field.
+             */
+            folder?: string;
+            /** @description That folder belongs to root: its commands need `sudo`. */
+            folder_of_root?: boolean;
             /** @description gVisor is on the machine, so the code sandbox can be installed. */
             gvisor: boolean;
             job?: components["schemas"]["ServerJob"] | null;

@@ -6,6 +6,18 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Administration
+- **Commands to run on the server can be copied**, and are complete. For the code sandbox, Server shows
+  the whole command, with the folder of the install and `sudo` when it is needed, instead of a
+  hint that went away with the pointer; it says where to run it.
+- **Backups** shows how many are kept on this server, instead of always "seven". The voice models screen opens
+  Server, which installs the voice service, instead of naming variables.
+- **The limits named in the texts are the ones applied**: 47 numbers were written by hand in every language,
+  and could go on saying an old one. They now come from one list, checked against the code, and are written
+  as each language writes numbers.
+- The name Bragnan is written the same in every language: Arabic, Hindi, Armenian, Japanese and Korean
+  spelled it several ways in their own letters.
+
 ### Talking to your assistant
 - A request's card opens wherever it is clicked. Clicking its title or its text did nothing: only the
   arrow worked.

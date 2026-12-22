@@ -3117,6 +3117,37 @@ test("server: add the antivirus through the manager, back up, and keep a ClamAV 
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("server: without gVisor, the sandbox shows the whole command to run, with a button to copy it", async () => {
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+  // The same server, without gVisor.
+  await page.route("**/api/v1/admin/server", async (route) => {
+    const response = await route.fetch();
+    const server = await response.json();
+    server.status.gvisor = false;
+    for (const part of server.status.components)
+      if (part.component === "sandbox") Object.assign(part, { installed: false, running: false });
+    await route.fulfill({ response, json: server });
+  });
+  // The page still holds the server it read before.
+  await page.reload();
+  await openAccount("Administration");
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("tab", { name: "Server" }).click();
+  const sandbox = dialog.getByTestId("part-sandbox");
+  const command = "sudo /opt/bragnan/install.sh component add sandbox --install-deps";
+  await expect(sandbox.getByText(command, { exact: true })).toBeVisible();
+  await expect(sandbox).toContainText("not inside a container");
+  await expect(sandbox.getByRole("button", { name: "Install" })).toBeDisabled();
+  await sandbox.getByRole("button", { name: "Copy" }).click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(command);
+  // How many backups are kept is this server's own number.
+  await expect(dialog.getByText("keeps the 5 latest ones")).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/server-no-gvisor.png" });
+  await page.unroute("**/api/v1/admin/server");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("local models: find one this server can run, download it, set it, use it, stop another and remove it", async () => {
   // The models' service is apps/web/e2e/fake-localai.mjs: nothing is downloaded, nothing runs.
   await openAccount("Administration");
@@ -4561,7 +4592,9 @@ test("voice: the browser by default, a provider on purpose, a recording becomes 
   await page.screenshot({ path: "e2e/.results/settings-voice.png" });
   // The models this server can run are for everyone: Administration.
   await page.getByRole("button", { name: "Voice models of this server" }).click();
-  await expect(page.getByRole("region", { name: "This server’s voice" })).toContainText("BRAGNAN_VOICE_URL");
+  await expect(page.getByRole("region", { name: "This server’s voice" })).toContainText(
+    "Install it in Administration, Server",
+  );
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 

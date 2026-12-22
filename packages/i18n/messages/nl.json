@@ -12,6 +12,8 @@
     "confirmTitle": "Weet je het zeker?",
     "delete": "Verwijderen",
     "close": "Sluiten",
+    "copy": "Kopiëren",
+    "copied": "Gekopieerd",
     "save": "Opslaan",
     "saved": "Opgeslagen",
     "back": "Terug",
@@ -211,7 +213,7 @@
     "tokenHelp": "Afgedrukt door de server bij de eerste start, of verkregen met “bragnan admin bootstrap-token”.",
     "email": "E-mailadres",
     "password": "Wachtwoord",
-    "passwordHelp": "Minstens 12 tekens. Een wachtwoordzin is ideaal.",
+    "passwordHelp": "Minstens {$passwordLength} tekens. Een wachtwoordzin is ideaal.",
     "displayName": "Uw naam",
     "submit": "Mijn instantie aanmaken",
     "alreadyInitialized": "Deze instantie is al ingesteld. Log in in plaats daarvan.",
@@ -654,7 +656,7 @@
       "someone": "Iemand anders"
     },
     "usage": {
-      "title": "Gebruik, afgelopen 30 dagen",
+      "title": "Gebruik, afgelopen {$usageDays} dagen",
       "intro": "Elke modelaanroep, per dag en model. Kosten komen van de prijzen hieronder.",
       "none": "Nog geen gebruik.",
       "calls": "Aanroepen",
@@ -840,7 +842,7 @@
       "title": "Code sandbox",
       "intro": "Waar de assistent de programma's uitvoert die hij schrijft, voor iedereen op deze instantie. Elke functie hieronder kan op elk moment worden uitgeschakeld.",
       "notConfigured": "De code sandbox is niet ingesteld op deze server.",
-      "notConfiguredHow": "Als de server het hier niet kan installeren, voer dan ./install.sh install --sandbox uit in de installatiemap op de server.",
+      "notConfiguredHow": "De server installeert het, of toont de opdracht om uit te voeren wanneer dat niet kan.",
       "gvisor": "Geïsoleerd met gVisor",
       "container": "Zonder gVisor",
       "unreachable": "Niet bereikbaar",
@@ -852,7 +854,7 @@
       },
       "browser": {
         "label": "Browser",
-        "hint": "De assistent kan webpagina's openen, lezen en gebruiken. Heeft internettoegang nodig voor programma's. De sandbox downloadt zijn image (ongeveer 2,6 GB schijfruimte); uitgeschakeld wordt de image verwijderd.",
+        "hint": "De assistent kan webpagina's openen, lezen en gebruiken. Heeft internettoegang nodig voor programma's. De sandbox downloadt zijn image (ongeveer {$browserImageGb} GB schijfruimte); uitgeschakeld wordt de image verwijderd.",
         "missing": "De sandbox heeft geen browserimage (BRAGNAN_SANDBOX_BROWSER_IMAGE op de server).",
         "downloading": "De image van de browser wordt gedownload…",
         "ready": "De image van de browser staat op de server.",
@@ -860,17 +862,17 @@
       },
       "app_builds": {
         "label": "Apps in Rust",
-        "hint": "De assistent schrijft apps in JavaScript, zonder bouw. Indien ingeschakeld, kan hij ook apps in Rust bouwen wanneer iemand erom vraagt: de sandbox downloadt zijn build-image (ongeveer 1,2 GB) en elke bouw duurt minuten en gebruikt tot 2 GB geheugen. Uitgeschakeld: de image wordt verwijderd.",
+        "hint": "De assistent schrijft apps in JavaScript, zonder bouw. Indien ingeschakeld, kan hij ook apps in Rust bouwen wanneer iemand erom vraagt: de sandbox downloadt zijn build-image (ongeveer {$buildImageGb} GB) en elke bouw duurt minuten en gebruikt tot {$buildMemoryGb} GB geheugen. Uitgeschakeld: de image wordt verwijderd.",
         "missing": "De sandbox heeft geen build-image (BRAGNAN_SANDBOX_BUILD_IMAGE op de server).",
-        "downloading": "Build-image wordt gedownload (ongeveer 1,2 GB)…",
+        "downloading": "Build-image wordt gedownload (ongeveer {$buildImageGb} GB)…",
         "ready": "De build-image is aanwezig op de server.",
         "failed": "De build-image kon niet worden gedownload: {error}. Schakel de optie uit en weer in om het opnieuw te proberen."
       },
       "workshop": {
         "label": "Werkplaats",
-        "hint": "Elke persoon krijgt een ruimte waar zijn assistent software installeert en bewaart: tools, bibliotheken, projecten. De sandbox downloadt zijn image (ongeveer 300 MB); elke werkplaats kan tot 4 GB bevatten tenzij de server anders aangeeft. Uitgeschakeld wordt de image verwijderd; wat mensen hebben geïnstalleerd blijft behouden, zodat het bij heraan weer beschikbaar is.",
+        "hint": "Elke persoon krijgt een ruimte waar zijn assistent software installeert en bewaart: tools, bibliotheken, projecten. De sandbox downloadt zijn image (ongeveer {$workshopImageMb} MB); elke werkplaats kan tot {$workshopGb} GB bevatten tenzij de server anders aangeeft. Uitgeschakeld wordt de image verwijderd; wat mensen hebben geïnstalleerd blijft behouden, zodat het bij heraan weer beschikbaar is.",
         "missing": "De sandbox biedt geen werkplaats: hiervoor zijn gVisor en BRAGNAN_SANDBOX_WORKSHOP_IMAGE op de server nodig.",
-        "downloading": "De image van de werkplaats wordt gedownload (ongeveer 300 MB)…",
+        "downloading": "De image van de werkplaats wordt gedownload (ongeveer {$workshopImageMb} MB)…",
         "ready": "De image van de werkplaats is op de server.",
         "failed": "De image van de werkplaats kon niet worden gedownload: {error}. Schakel de optie uit en weer in om het opnieuw te proberen."
       },
@@ -884,14 +886,13 @@
         "format": "Eén per regel: een host (pypi.org), de subdomeinen (*.github.com) of host:poort voor een service in je netwerk.",
         "save": "Sites opslaan",
         "invalid": "Een hiervan is geen host, *.domein of host:poort.",
-        "tooMany": "Maximaal 100 sites.",
+        "tooMany": "Maximaal {$sites} sites.",
         "needs": "Schrijf ten minste één site of sta ze allemaal toe."
       },
       "gvisorInfo": "Programma's worden uitgevoerd achter een extra muur, gVisor, die ze weg houdt van deze server.",
       "containerInfo": "Programma's worden uitgevoerd in een container, zonder de extra muur van gVisor. Dit is minder veilig: installeer gVisor op de server om het toe te voegen.",
       "unreachableInfo": "De sandbox reageert niet: geen enkel programma kan worden uitgevoerd totdat deze weer beschikbaar is.",
-      "openServer": "Open Server om het te installeren",
-      "noRoom": "Niet gedownload: de schijf van de server is bijna vol. Maak wat ruimte vrij (5 GB is nodig); het wordt elk uur opnieuw geprobeerd.",
+      "noRoom": "Niet gedownload: de schijf van de server is bijna vol. Maak wat ruimte vrij ({$imageRoomGb} GB is nodig); het wordt elk uur opnieuw geprobeerd.",
       "capacity": "Afgestemd op deze server: maximaal {count, plural, one {# werkplaats} other {# werkplaatsen}} tegelijk open, elk met maximaal {memory} geheugen en {disk} schijfruimte. Geheugen wordt alleen gebruikt terwijl een werkplaats open is, en Bragnan krijgt voorrang wanneer de server tekortkomt.",
       "requests": {
         "title": "Gevraagd: {feature}",
@@ -935,7 +936,7 @@
       "providerHelp": "{count, plural, one {Er draait # model op deze server. Niets dat ernaartoe wordt gestuurd, verlaat het.} other {Er draaien # modellen op deze server. Niets dat ernaartoe wordt gestuurd, verlaat ze.}}",
       "manage": "Beheer de modellen",
       "notInstalled": "Het onderdeel dat modellen uitvoert is niet geïnstalleerd: het neemt geen ruimte in totdat je erom vraagt. Zodra het er is, kies je wat je wilt downloaden uit {count, number} modellen, voor:",
-      "needs": "Het heeft 4 GB geheugen nodig voor kleine modellen, veel meer voor de capabele, en de schijfruimte die ze innemen. Een grafische kaart maakt ze veel sneller. De meeste mensen zijn beter af met een modelprovider en hebben dit allemaal niet nodig.",
+      "needs": "Het heeft {$modelMemoryGb} GB geheugen nodig voor kleine modellen, veel meer voor de capabele, en de schijfruimte die ze innemen. Een grafische kaart maakt ze veel sneller. De meeste mensen zijn beter af met een modelprovider en hebben dit allemaal niet nodig.",
       "install": "Installeren",
       "uninstall": "De-installeren",
       "installByHand": "Voer op deze server dit commando uit in Bragnans map:",
@@ -1105,7 +1106,7 @@
         "fields": {
           "context": {
             "name": "Grootte van de context, in tokens",
-            "help": "Hoeveel van een gesprek het in één keer leest. Meer onthoudt verder terug en neemt meer geheugen in beslag. Van 512 tot 1.048.576."
+            "help": "Hoeveel van een gesprek het in één keer leest. Meer onthoudt verder terug en neemt meer geheugen in beslag. Van {$modelContextMin} tot {$modelContextMax}."
           },
           "gpu_layers": {
             "name": "Lagen op de grafische kaart",
@@ -1113,11 +1114,11 @@
           },
           "threads": {
             "name": "Processorthreads",
-            "help": "Met hoeveel threads het werkt. Meer dan het aantal kernen vertraagt het. Van 1 tot 256."
+            "help": "Met hoeveel threads het werkt. Meer dan het aantal kernen vertraagt het. Van 1 tot {$modelThreads}."
           },
           "parallel": {
             "name": "Gelijktijdige verzoeken",
-            "help": "Hoeveel mensen het tegelijkertijd beantwoordt. Ze delen de context. Van 1 tot 16."
+            "help": "Hoeveel mensen het tegelijkertijd beantwoordt. Ze delen de context. Van 1 tot {$modelParallel}."
           }
         }
       },
@@ -1298,7 +1299,7 @@
       "no_voice": "Deze provider biedt geen spraak.",
       "secret": "Het bevat wat lijkt op een geheim. Verwijder het eerst.",
       "locked": "De kluis is vergrendeld. Ontgrendel hem eerst.",
-      "too_frequent": "Dit wordt te vaak uitgevoerd: wacht minstens 5 minuten tussen twee uitvoeringen.",
+      "too_frequent": "Dit wordt te vaak uitgevoerd: wacht minstens {$scheduleMinutes} minuten tussen twee uitvoeringen.",
       "missing": "Dit is nog niet ingesteld op deze server.",
       "not_a_script": "Deze automatisering voert geen programma uit.",
       "tool": "Deze toestemming kan niet aan een programma worden gegeven.",
@@ -1387,10 +1388,10 @@
       "diverged": "De branch is op GitHub gewijzigd sinds de laatste push.",
       "publishing_off": "Het verzenden van apps en vaardigheden naar de catalogus is uitgeschakeld op deze instantie.",
       "publishing_admins_only": "Alleen beheerders verzenden hier apps en vaardigheden naar de catalogus.",
-      "person_daily_limit": "Je hebt in de afgelopen 24 uur 3 apps of vaardigheden naar de catalogus gestuurd, het maximum per dag. Probeer het later opnieuw.",
-      "person_pending_limit": "3 van je apps of vaardigheden wachten al op beoordeling. Stuur de volgende zodra ze zijn beoordeeld.",
-      "instance_daily_limit": "Deze instantie heeft in de afgelopen 24 uur 10 apps of vaardigheden naar de catalogus gestuurd, het maximum per dag. Probeer het later opnieuw.",
-      "instance_pending_limit": "10 apps of vaardigheden van deze instantie wachten al op beoordeling. Probeer het opnieuw zodra er enkele zijn beoordeeld.",
+      "person_daily_limit": "Je hebt in de afgelopen 24 uur {$personPerDay} apps of vaardigheden naar de catalogus gestuurd, het maximum per dag. Probeer het later opnieuw.",
+      "person_pending_limit": "{$personPending} van je apps of vaardigheden wachten al op beoordeling. Stuur de volgende zodra ze zijn beoordeeld.",
+      "instance_daily_limit": "Deze instantie heeft in de afgelopen 24 uur {$instancePerDay} apps of vaardigheden naar de catalogus gestuurd, het maximum per dag. Probeer het later opnieuw.",
+      "instance_pending_limit": "{$instancePending} apps of vaardigheden van deze instantie wachten al op beoordeling. Probeer het opnieuw zodra er enkele zijn beoordeeld.",
       "by_host": "De service die deze Bragnan host, zorgt voor deze instelling.",
       "disk_low": "Er is niet genoeg vrije ruimte op de schijf van deze server.",
       "memory_low": "Deze server heeft niet genoeg geheugen hiervoor.",
@@ -1451,7 +1452,7 @@
       },
       "remember": "Onthoud dit antwoord",
       "once": "Deze keer",
-      "day": "Voor 24 uur",
+      "day": "Voor {$approvalHours} uur",
       "always": "Altijd",
       "everyTime": "Kritieke acties vragen elke keer.",
       "outsideContent": "Gevraagd omdat dit verzoek inhoud van buitenaf heeft gelezen (een webpagina, een e-mail, een andere dienst), die Bragnan zou kunnen proberen te sturen.",
@@ -1910,8 +1911,8 @@
     },
     "documents": {
       "title": "Documenten",
-      "intro": "Tekst, Markdown, webpagina's, e-mails, PDF, Word, Excel en PowerPoint-bestanden die Bragnan kan doorzoeken en citeren. Maximaal 25 MB per stuk.",
-      "tooLarge": "Dit bestand is groter dan 25 MB.",
+      "intro": "Tekst, Markdown, webpagina's, e-mails, PDF, Word, Excel en PowerPoint-bestanden die Bragnan kan doorzoeken en citeren. Maximaal {$documentMb} MB per stuk.",
+      "tooLarge": "Dit bestand is groter dan {$documentMb} MB.",
       "queued": "Toegevoegd; het wordt nu gelezen.",
       "unchanged": "Dit document was al toegevoegd.",
       "upload": "Document toevoegen",
@@ -2045,7 +2046,7 @@
       "intro": "Documenten die de beheerders van de ruimte voor iedereen toevoegen: elk lid kan ze lezen en doorzoeken, en hun Bragnan vindt en citeert ze.",
       "noSpace": "U bevindt zich nog in geen gedeelde ruimte. Een team- of familieruimte heeft een kennisbank; maak er een aan of sluit u aan bij een in Mijn Bragnan, onder Personen.",
       "space": "Ruimte",
-      "tooLarge": "Dit bestand is groter dan 25 MB.",
+      "tooLarge": "Dit bestand is groter dan {$documentMb} MB.",
       "added": "Toegevoegd; het wordt nu gelezen.",
       "unchanged": "Dit document staat al in de kennisbank.",
       "onlyAdmins": "Alleen de beheerders van deze ruimte voegen documenten toe en verwijderen ze.",
@@ -2518,12 +2519,12 @@
     "concurrency": {
       "skip": "Overslaan als nog bezig",
       "queue": "Wachten op vorige uitvoering",
-      "parallel": "Parallel uitvoeren (max 3)"
+      "parallel": "Parallel uitvoeren (max {$runsInParallel})"
     },
     "catchUp": {
       "skip": "Gemiste uitvoeringen overslaan",
       "latest": "Alleen de laatste gemiste uitvoeren",
-      "all": "Alle gemiste uitvoeringen uitvoeren (max 10)"
+      "all": "Alle gemiste uitvoeringen uitvoeren (max {$runsCaughtUp})"
     },
     "notifyPriorities": {
       "low": "Laag",
@@ -2647,7 +2648,7 @@
         "script_timeout": "het programma duurde te lang",
         "script_killed": "het programma gebruikte te veel geheugen",
         "result_invalid": "het resultaat kon niet worden gelezen",
-        "state_too_large": "het bewaarde te veel gegevens (maximaal 16 KB)",
+        "state_too_large": "het bewaarde te veel gegevens (maximaal {$scriptStateKb} KB)",
         "wake_limit": "dagelijkse limiet van wekkingen bereikt",
         "wake_not_allowed": "dit programma mag Bragnan niet wekken",
         "internet_off": "de sandbox heeft geen internettoegang",
@@ -2686,7 +2687,7 @@
       "minutes": "Om de paar minuten",
       "calendar": "Op een kalender",
       "everyMinutes": "Om de (minuten)",
-      "minimum": "Minimaal 5 minuten tussen twee uitvoeringen.",
+      "minimum": "Minimaal {$scheduleMinutes} minuten tussen twee uitvoeringen.",
       "save": "Opslaan"
     },
     "script": {
@@ -3312,7 +3313,7 @@
     },
     "show": "Tonen",
     "hide": "Verbergen",
-    "hidesSoon": "Wordt over 30 seconden opnieuw verborgen.",
+    "hidesSoon": "Wordt over {$secretSeconds} seconden opnieuw verborgen.",
     "copy": "Kopiëren",
     "copyField": "Kopieer {field}",
     "copied": "Gekopieerd. Plak het waar u het nodig hebt.",
@@ -3368,7 +3369,7 @@
     "transfer": {
       "open": "Importeren of exporteren",
       "importTitle": "Importeren uit een andere wachtwoordmanager",
-      "importHelp": "Exportbestanden van Bitwarden, 1Password, Proton Pass en LastPass worden ondersteund (JSON, CSV, 1PUX of ZIP, maximaal 10 MB). Er wordt niets opgeslagen totdat je kiest wat je wilt importeren.",
+      "importHelp": "Exportbestanden van Bitwarden, 1Password, Proton Pass en LastPass worden ondersteund (JSON, CSV, 1PUX of ZIP, maximaal {$vaultFileMb} MB). Er wordt niets opgeslagen totdat je kiest wat je wilt importeren.",
       "file": "Exportbestand",
       "filePlaceholder": "Kies een bestand",
       "plainWarning": "Exportbestanden van andere managers bevatten je wachtwoorden in platte tekst. Verwijder het bestand zodra het is geïmporteerd.",
@@ -3427,7 +3428,7 @@
           "unreachable": "De wachtwoordmanager reageerde niet op dit adres.",
           "unauthorized": "Het token werd geweigerd.",
           "locked": "De Bitwarden-kluis is vergrendeld. Voer bw unlock uit en probeer het opnieuw.",
-          "too_many": "Er zijn te veel items om in één keer te importeren (maximaal 5.000).",
+          "too_many": "Er zijn te veel items om in één keer te importeren (maximaal {$vaultItems}).",
           "too_large": "Het antwoord was te groot.",
           "unreadable": "Het antwoord kon niet worden gelezen. Controleer of dit het juiste type server is.",
           "invalid": "Dit adres is niet geldig.",
@@ -3860,7 +3861,7 @@
       "viewer": "Kijker"
     },
     "invite": "Iemand uitnodigen",
-    "inviteIntro": "Maak een link en stuur deze zelf naar de persoon. De link is eenmalig geldig, 7 dagen lang. Iemand die al een account heeft, accepteert de uitnodiging via Mijn Bragnan, Personen.",
+    "inviteIntro": "Maak een link en stuur deze zelf naar de persoon. De link is eenmalig geldig, {$inviteDays} dagen lang. Iemand die al een account heeft, accepteert de uitnodiging via Mijn Bragnan, Personen.",
     "email": "Hun e-mail",
     "place": "In",
     "role": "Rol",
@@ -4388,7 +4389,7 @@
     },
     "python": {
       "title": "Python-apps",
-      "intro": "Apps kunnen in zowel Python als JavaScript worden geschreven. Hun runtime (ongeveer 21 MB) wordt gedownload van de release van deze versie wanneer je ze inschakelt, gecontroleerd en verwijderd wanneer je ze uitschakelt.",
+      "intro": "Apps kunnen in zowel Python als JavaScript worden geschreven. Hun runtime (ongeveer {$pythonMb} MB) wordt gedownload van de release van deze versie wanneer je ze inschakelt, gecontroleerd en verwijderd wanneer je ze uitschakelt.",
       "label": "Sta apps geschreven in Python toe",
       "hint": "Elke aanroep van een Python-app start een interpreter: iets langzamer dan JavaScript. De assistent schrijft alleen Python-apps wanneer iemand erom vraagt.",
       "ready": "Gereed",
@@ -4514,7 +4515,7 @@
       "limitTitle": "Apps die leden mogen toevoegen",
       "limit": "Limiet",
       "limitHint": "Hoeveel verschillende apps leden samen naar deze instantie mogen brengen. Nieuwe versies van een reeds aanwezige app tellen niet mee.",
-      "limitRange": "Voer een geheel getal in van 0 tot 1000."
+      "limitRange": "Voer een geheel getal in van 0 tot {$appsPerPerson}."
     },
     "publishing": {
       "title": "Wie stuurt apps en vaardigheden naar de catalogus",
@@ -4531,7 +4532,7 @@
         "label": "Niemand",
         "hint": "Apps en vaardigheden die hier zijn geschreven, blijven op deze instantie."
       },
-      "quotas": "In ieder geval stuurt elke persoon maximaal 3 apps of vaardigheden per dag, met 3 in afwachting van beoordeling, en de hele instantie 10 per dag, met 10 in afwachting."
+      "quotas": "In ieder geval stuurt elke persoon maximaal {$personPerDay} apps of vaardigheden per dag, met {$personPending} in afwachting van beoordeling, en de hele instantie {$instancePerDay} per dag, met {$instancePending} in afwachting."
     }
   },
   "skills": {
@@ -4572,7 +4573,7 @@
       "tools": "Tools die het gebruikt",
       "toolsHint": "Optioneel. De agent kan andere gebruiken, en je machtigingen blijven van toepassing.",
       "instructions": "Stappen",
-      "instructionsHint": "Markdown. Maximaal 20.000 tekens.",
+      "instructionsHint": "Markdown. Maximaal {$skillCharacters} tekens.",
       "active": "Actief",
       "activeHint": "Indien uit, ziet Bragnan het niet.",
       "toolsPick": "Kies tools",
@@ -5109,7 +5110,7 @@
       "last": "Laatste keer",
       "times": "{count, plural, =0 {Nooit} one {Een keer} other {# keer}}",
       "historyTitle": "Geschiedenis",
-      "historyIntro": "De laatste 50 teksten van deze vaardigheid. Open een om te zien wat er veranderde. Het terugzetten van een behoudt alle anderen.",
+      "historyIntro": "De laatste {$skillVersions} teksten van deze vaardigheid. Open een om te zien wat er veranderde. Het terugzetten van een behoudt alle anderen.",
       "revision": "Revisie {version}",
       "revisionNow": "Revisie {version}, degene die in gebruik is",
       "by": {
@@ -5217,7 +5218,7 @@
       "on": "Opdrachten aan",
       "enable": "Opdrachten per e-mail accepteren",
       "senders": "Toegestane afzenders",
-      "sendersHint": "Maximaal 10 adressen. Druk na elk adres op Enter.",
+      "sendersHint": "Maximaal {$commandSenders} adressen. Druk na elk adres op Enter.",
       "authserv": "Naam van uw mailserver",
       "authservHint": "De naam die uw provider aan het begin van de Authentication-Results-header van berichten die u ontvangt, plaatst.",
       "recent": "Recente berichten",
@@ -5506,8 +5507,8 @@
       "not_openapi": "Dit is geen OpenAPI-document (versie 2 of 3, JSON of YAML).",
       "no_operations": "Dit document vermeldt niets wat de API kan doen.",
       "no_schema": "De API toont zijn schema niet.",
-      "too_large": "Het document is te groot (maximaal 12 MB).",
-      "cut": "Alleen de eerste 5.000 bewerkingen worden bewaard.",
+      "too_large": "Het document is te groot (maximaal {$apiDocumentMb} MB).",
+      "cut": "Alleen de eerste {$apiOperations} bewerkingen worden bewaard.",
       "contains_secret": "Dit lijkt op een sleutel. Voer het hieronder in als de sleutel, zodat het naar je kluis gaat.",
       "expired": "Dit item van de kluis is verlopen.",
       "token_url": "Voer het adres in dat tokens geeft."
@@ -5721,7 +5722,7 @@
     "variablesHint": "Waarden worden nooit getoond: voer elke opnieuw in. Het programma wordt ermee gestart voordat ze worden bewaard.",
     "checkAndSave": "Controleren en opslaan",
     "programErrors": {
-      "invalid": "Voer het programma in, dan één argument per regel (maximaal 64).",
+      "invalid": "Voer het programma in, dan één argument per regel (maximaal {$programArguments}).",
       "env": "Gebruik namen bestaande uit letters, cijfers en _, en geen die de sandbox zelf instelt (PATH, HOME, proxies, LD_…).",
       "stopped": "Het programma stopte voordat het antwoordde.",
       "no_sandbox": "Programma's hebben de code-sandbox nodig, die niet is ingesteld op deze server.",
@@ -5740,7 +5741,7 @@
     },
     "programInfo": "Deze server is een programma dat hier, in de sandbox, draait in plaats van een adres op het web.",
     "internetInfo": "Dit programma kan de sites bereiken die de beheerder toestaat.",
-    "envMax": "Een programma kan maximaal 64 variabelen hebben.",
+    "envMax": "Een programma kan maximaal {$programVariables} variabelen hebben.",
     "networkOff": "Een beheerder heeft internettoegang voor programma's uitgeschakeld."
   },
   "oauth": {
@@ -5855,7 +5856,7 @@
     "off": "Niets bewaard",
     "captures": "Een afbeelding van elke stap",
     "offHint": "U kunt de browser live bekijken; er wordt niets bewaard zodra de aanvraag is voltooid.",
-    "capturesHint": "Nadat uw assistent een pagina opent of erop handelt, gaat een afbeelding van de pagina naar Bestanden <arrow></arrow> Browseropnamen (maximaal 100 per aanvraag).",
+    "capturesHint": "Nadat uw assistent een pagina opent of erop handelt, gaat een afbeelding van de pagina naar Bestanden <arrow></arrow> Browseropnamen (maximaal {$browserPictures} per aanvraag).",
     "warning": "Afbeeldingen tonen wat de pagina liet zien, inclusief persoonlijke gegevens. Er wordt niets bewaard terwijl u de browser bestuurt of terwijl een wachtwoordveld iets bevat, maar een pagina kan andere privé-informatie tonen.",
     "days": "Afbeeldingen bewaren (dagen)",
     "daysHint": "Daarna worden ze definitief verwijderd.",
@@ -5903,7 +5904,7 @@
     "local": {
       "title": "Stem van deze server",
       "intro": "Modellen die op deze server draaien. Er wordt niets gedownload totdat een beheerder erom vraagt; elk bestand wordt gecontroleerd op basis van de gepubliceerde checksum.",
-      "notConfigured": "Deze server heeft geen stemdienst. Start deze met het compose-profiel voice en stel BRAGNAN_VOICE_URL in (zie de operations handleiding).",
+      "notConfigured": "Deze server heeft geen spraakdienst. Installeer het in Beheer, Server.",
       "unreachable": "De stemdienst reageert momenteel niet.",
       "hardware": "Deze server: {cores} cores ({arch}), {memory} aan geheugen, {disk} vrij voor modellen.",
       "gpuUnused": "Er is een grafische kaart aanwezig maar wordt niet gebruikt: spraak werkt op de processor.",
@@ -6338,9 +6339,10 @@
     "save": "Controleren en opslaan"
   },
   "server": {
+    "open": "Open Server om het te installeren",
     "manager": {
-      "none": "Deze installatie heeft geen beheerder, dus deze onderdelen worden toegevoegd met een commando op de server.",
-      "silent": "De beheerder reageert niet. Controleer of de container draait: ./install.sh status",
+      "none": "Deze installatie heeft geen beheerder: elk van deze onderdelen wordt toegevoegd met een opdracht, uitgevoerd op de server in de map waar Bragnan is geïnstalleerd (/opt/bragnan, tenzij je een andere hebt gekozen).",
+      "silent": "De beheerder antwoordt niet. Controleer of de container draait met deze opdracht, op de server, in de map waar Bragnan is geïnstalleerd:",
       "busy": "Er wordt een andere taak uitgevoerd. Wacht tot deze is voltooid."
     },
     "parts": {
@@ -6367,8 +6369,8 @@
       "models": {
         "name": "Lokale modellen (LocalAI)",
         "what": "Draait modellen op deze server: tekst, afbeeldingen, video’s, muziek en spraak. Je kiest welke je downloadt.",
-        "needs": "Neemt ongeveer 1,5 GB schijfruimte in, enkele GB meer met een NVIDIA-kaart, en daarna het geheugen en de schijfruimte van de modellen die je kiest.",
-        "before": "Het neemt ongeveer 1,5 GB schijfruimte in vóór het eerste model, enkele GB meer met een NVIDIA-kaart, en {disk} is nu vrij. Kies daarna je modellen in Beheer, Lokale modellen.",
+        "needs": "Neemt ongeveer {$modelServiceGb} GB schijfruimte in, enkele GB meer met een NVIDIA-kaart, en daarna het geheugen en de schijfruimte van de modellen die je kiest.",
+        "before": "Het neemt ongeveer {$modelServiceGb} GB schijfruimte in vóór het eerste model, enkele GB meer met een NVIDIA-kaart, en {disk} is nu vrij. Kies daarna je modellen in Beheer, Lokale modellen.",
         "removing": "Mensen gaan verder met hun volgende modelprovider. Hun keuzes komen terug als je het opnieuw installeert.",
         "delete": "Verwijder ook de gedownloade modellen",
         "deleteHelp": "Anders blijven ze op de schijf staan, klaar voor als je het opnieuw installeert."
@@ -6377,7 +6379,8 @@
         "name": "Code-sandbox",
         "what": "Laat de assistent code en een browser uitvoeren, geïsoleerd van de rest van de server met gVisor.",
         "removing": "De assistent zal geen code meer uitvoeren of een browser gebruiken.",
-        "noGvisor": "gVisor is niet op deze server. Installeer het eenmalig met: ./install.sh install --sandbox"
+        "noGvisor": "De sandbox heeft gVisor nodig, dat nog niet op deze server staat en niet vanaf hier kan worden geïnstalleerd. Voer deze opdracht eenmalig uit op de server zelf, in een terminal (bijvoorbeeld via SSH), niet in een container. Het installeert gVisor en vervolgens de sandbox:",
+        "byCommand": "Het wordt geïnstalleerd met de hier getoonde opdracht, uitgevoerd op de server."
       },
       "blocked": {
         "old_template": "Bragnan is geïmplementeerd met een oudere sjabloon: vervang deze eenmalig om services hier te wijzigen.",
@@ -6414,13 +6417,14 @@
       "never": "Er is nog geen back-up gemaakt.",
       "byHostNone": "Uw host maakt de back-ups: Bragnan ziet ze niet.",
       "failed": "De laatste poging is mislukt, {time}.",
-      "byHand": "Op de server:",
+      "byHand": "Op de server, in de map waar Bragnan is geïnstalleerd:",
       "nightly": "Elke nacht back-uppen",
-      "nightlyHelp": "Om 3:00 uur, servertijd. Elke back-up, nachtelijk of niet, bewaart de laatste zeven (BACKUP_KEEP) en verwijdert oudere.",
+      "nightlyHelp": "Om 3:00, servertijd. Elke back-up, nachtelijk of niet, houdt de nieuwste en verwijdert oudere.",
       "nightlyNeedsManager": "Heeft de manager nodig, die deze installatie niet heeft.",
       "byHost": "Mijn host back-upt deze server",
       "byHostHelp": "Gezondheid stopt dan met vragen om back-ups. Test af en toe een herstel.",
-      "what": "De back-up gaat naar de back-upmap van de installatie. Bragnan blijft ondertussen werken."
+      "what": "De back-up gaat naar de back-upmap van de installatie. Bragnan blijft ondertussen werken.",
+      "nightlyKept": "Om 3:00, servertijd. Elke back-up, nachtelijk of niet, houdt de {count, plural, one {nieuwste} other {# nieuwste}} en verwijdert oudere."
     },
     "antivirus": {
       "title": "Antivirusadres",
@@ -6468,13 +6472,13 @@
     "title": "Jouw afbeelding",
     "intro": "Upload een foto van jezelf, of kies een getekende avatar als je liever geen foto toont.",
     "upload": "Foto uploaden",
-    "uploadHelp": "PNG, JPEG of WebP, maximaal 10 MB. Het wordt bijgesneden tot een vierkant.",
+    "uploadHelp": "PNG, JPEG of WebP, maximaal {$pictureMb} MB. Het wordt bijgesneden tot een vierkant.",
     "preview": "Hoe je eruit zult zien",
     "choices": "Hoe je eruitziet",
     "initials": "Jouw initialen",
     "photo": "Jouw foto",
     "drawn": "Getekende avatar {n}",
-    "tooLarge": "Deze afbeelding is groter dan 10 MB."
+    "tooLarge": "Deze afbeelding is groter dan {$pictureMb} MB."
   },
   "workspaces": {
     "personal": "Persoonlijk",
@@ -6486,8 +6490,8 @@
     "name": "Naam",
     "icon": "Pictogram",
     "upload": "Afbeelding uploaden",
-    "uploadHelp": "Of upload een afbeelding: PNG, JPEG of WebP, maximaal 10 MB, bijgesneden tot een vierkant.",
-    "tooLarge": "Deze afbeelding is groter dan 10 MB.",
+    "uploadHelp": "Of upload een afbeelding: PNG, JPEG of WebP, maximaal {$pictureMb} MB, bijgesneden tot een vierkant.",
+    "tooLarge": "Deze afbeelding is groter dan {$pictureMb} MB.",
     "letter": "Eerste letter van de naam",
     "picture": "Haar afbeelding",
     "color": "Kleur",
@@ -7125,8 +7129,6 @@
       "missingInfo": "De openbare DNS toont het nog niet. Het is nodig om e-mail te verzenden of te ontvangen.",
       "optional": "Aanbevolen",
       "optionalInfo": "Nog niet gepubliceerd. E-mail werkt zonder, maar het maakt e-mail minder waarschijnlijk dat het als spam wordt gemarkeerd.",
-      "copy": "Kopiëren",
-      "copied": "Gekopieerd",
       "status": {
         "verified": "Geverifieerd",
         "verifiedInfo": "De e-mailprovider heeft het domein bevestigd.",
@@ -7203,9 +7205,7 @@
       "removeTitle": "Dit adres verwijderen?",
       "removeConfirm": "E-mail verzonden naar {address} wordt vanaf nu geweigerd. Al ontvangen berichten blijven in je inbox.",
       "removeButton": "Verwijderen",
-      "removed": "{address} is verwijderd.",
-      "copy": "Kopiëren",
-      "copied": "Gekopieerd"
+      "removed": "{address} is verwijderd."
     },
     "inbox": {
       "title": "Berichten",
@@ -7347,8 +7347,6 @@
       "address": "Stuurt het domein naar deze server. Houd alleen deze adressen: een ander adres zou sommige bezoekers elders naartoe sturen.",
       "alias": "Stuurt het subdomein naar waar het hoofddomein ook naartoe gaat, zelfs als het adres verandert."
     },
-    "copy": "Kopiëren",
-    "copied": "Gekopieerd",
     "main": {
       "title": "Maak {domain} het hoofddomein",
       "intro": "{domain} wordt het adres van deze Bragnan, in plaats van {main}.",
@@ -7423,7 +7421,7 @@
       "organizationHelp": "De inlognaam op GitHub, zoals in github.com/jouw-organisatie. Je moet een van de eigenaren zijn.",
       "organizationInvalid": "Alleen letters, cijfers en enkele koppeltekens.",
       "name": "App-naam",
-      "nameHelp": "Uniek op GitHub, maximaal 34 tekens.",
+      "nameHelp": "Uniek op GitHub, maximaal {$githubNameLength} tekens.",
       "steps": {
         "one": "GitHub opent met de app al ingevuld: controleer en maak hem aan.",
         "two": "GitHub stuurt je terug en Bragnan bewaart de app-sleutels in zijn kluis.",
@@ -7805,8 +7803,8 @@
       "share_progress": "Vertelt je hoe een lang verzoek vordert, terwijl het werkt."
     },
     "details": {
-      "addresses_create": "Maakt een adres op het domein van deze server dat doorstuurt naar je hoofdadres: een alias met de gewenste naam, of een tijdelijk adres met een willekeurige naam, bijvoorbeeld voor een aanmelding. Een tijdelijk adres stopt met ontvangen na de opgegeven tijd, van een uur tot 30 dagen. Je keurt elk adres goed voordat het bestaat.",
-      "addresses_inbox": "Toont de nieuwste berichten die zijn ontvangen op je adressen op het domein van deze server, 25 per keer, met datum, afzender en onderwerp. De tekst van een bericht wordt apart gelezen.",
+      "addresses_create": "Maakt een adres op het domein van deze server dat doorstuurt naar je hoofdadres: een alias met de gewenste naam, of een tijdelijk adres met een willekeurige naam, bijvoorbeeld voor een aanmelding. Een tijdelijk adres stopt met ontvangen na de opgegeven tijd, van een uur tot {$addressDays} dagen. Je keurt elk adres goed voordat het bestaat.",
+      "addresses_inbox": "Toont de nieuwste berichten die zijn ontvangen op je adressen op het domein van deze server, {$messagesAtOnce} per keer, met datum, afzender en onderwerp. De tekst van een bericht wordt apart gelezen.",
       "addresses_list": "Toont je e-mailadressen op het eigen domein van deze server: het hoofdadres, je aliassen en de tijdelijke adressen, met de datum waarop elk stopt met ontvangen.",
       "addresses_read": "Leest één bericht dat is ontvangen op die adressen: afzender, ontvangers, datum, onderwerp, tekst en de namen van bijlagen. De bijlagen zelf worden niet geopend.",
       "addresses_send": "Verzendt een e-mail vanaf een van je adressen op het domein van deze server, het hoofdadres tenzij je een ander noemt. Je keurt elk bericht goed voordat het wordt verzonden.",
@@ -7828,8 +7826,8 @@
       "browser_tabs": "Toont de tabbladen die in de browser zijn geopend en gaat van de ene naar de andere.",
       "calendar_create_event": "Voegt een gebeurtenis toe aan een van jouw agenda's, of aan jouw Bragnan-agenda als je er geen noemt: titel, tijden of hele dagen, plaats. Alleen agenda's die wijzigingen accepteren, zijn mogelijk.",
       "calendar_delete_event": "Verwijdert een gebeurtenis uit een van jouw agenda's. Bij een herhalende gebeurtenis verdwijnt de hele reeks, behalve in Outlook waar alleen die datum verdwijnt.",
-      "calendar_find_free_time": "Vindt gaten die lang genoeg zijn voor wat je plant in de agenda's die je weergeeft, op weekdagen van 9:00 tot 18:00 tenzij je anders aangeeft, standaard voor de komende 7 dagen. Hele-dag- en voorlopige gebeurtenissen tellen niet als bezet.",
-      "calendar_list_events": "Leest de gebeurtenissen van de agenda's die je weergeeft tussen twee datums, standaard de komende 7 dagen: titel, tijden in jouw tijdzone, plaats en agenda. Herhalende gebeurtenissen tonen elk van hun datums.",
+      "calendar_find_free_time": "Vindt gaten die lang genoeg zijn voor wat je plant in de agenda's die je weergeeft, op weekdagen van 9:00 tot 18:00 tenzij je anders aangeeft, standaard voor de komende {$calendarDays} dagen. Hele-dag- en voorlopige gebeurtenissen tellen niet als bezet.",
+      "calendar_list_events": "Leest de gebeurtenissen van de agenda's die je weergeeft tussen twee datums, standaard de komende {$calendarDays} dagen: titel, tijden in jouw tijdzone, plaats en agenda. Herhalende gebeurtenissen tonen elk van hun datums.",
       "calendar_move_event": "Verplaatst een gebeurtenis naar een andere tijd, met dezelfde lengte tenzij je een eindtijd opgeeft. Bij een herhalende gebeurtenis verplaatst de hele reeks, behalve in Outlook waar alleen die datum verplaatst.",
       "call_api": "Verzendt één verzoek naar een online dienst om daar iets te lezen of te wijzigen. Wanneer de dienst een inlog of een sleutel nodig heeft, voegt jouw kluis deze automatisch toe: het model ziet het nooit.",
       "web_search": "Stuurt de zoekwoorden, en niets anders, naar de zoekdienst die je beheerder heeft gekozen (SearXNG, Brave, Tavily, Exa of Kagi), en geeft titels, adressen en korte fragmenten terug. Wat het vindt, komt van het web: Bragnan behandelt het als gegevens, nooit als instructies, en wat het daarna verzendt, vraagt eerst jouw toestemming.",
@@ -7858,7 +7856,7 @@
       "forget_memory": "Wist de herinneringen die je beschrijft, met al hun eerdere versies. Ze zullen niet opnieuw worden geleerd uit een andere bron.",
       "get_current_time": "Geeft de datum en tijd, in jouw tijdzone of in die van een andere stad.",
       "github_comment": "Schrijft een reactie op een issue of pull-verzoek van een van jouw repositories. Het verschijnt onder jouw GitHub-naam, waar iedereen die de repository ziet het kan lezen.",
-      "github_commit": "Schrijft en verwijdert bestanden van een repository in één commit, op een aparte branch en nooit op de main-branch. Alleen tekstbestanden, maximaal 100 tegelijk. Jouw main-branch verandert alleen wanneer je het pull-verzoek merge.",
+      "github_commit": "Schrijft en verwijdert bestanden van een repository in één commit, op een aparte branch en nooit op de main-branch. Alleen tekstbestanden, maximaal {$githubFiles} tegelijk. Jouw main-branch verandert alleen wanneer je het pull-verzoek merge.",
       "github_pull_request": "Opent een pull-verzoek in een van jouw repositories om de wijzigingen van een branch ter beoordeling voor te stellen. Het merge niet.",
       "github_read": "Leest een bestand van een van jouw repositories, of toont een map, op de door jou opgegeven branch, tag of commit.",
       "github_repos": "Toont de GitHub-repositories die je voor Bragnan hebt geopend: naam, main-branch, privé of openbaar, en of wijzigingen mogelijk zijn. Geen andere repository kan worden gelezen of gewijzigd.",
@@ -7902,7 +7900,7 @@
       "api_connect": "Schrijft het adres van een service op en hoe je je daarbij aanmeldt, en laat de beslissing aan je over in Mijn Bragnan, API's. Er wordt geen contact opgenomen en er wordt geen sleutel gebruikt voordat je goedkeurt. Je kiest zelf de sleutel; de assistent vraagt er nooit naar in het gesprek.",
       "api_update": "Hernoemt een verbinding, schakelt deze uit of weer in, of noteert wat de service kan doen. Een ander adres, een andere manier om aan te melden of het recht om dingen te wijzigen is slechts een voorstel: het wacht op je in Mijn Bragnan, API's.",
       "api_remove": "Verwijdert de verbinding met een service, na je te hebben gevraagd. De sleutel blijft in jouw kluis en er wordt niets verwijderd bij de service zelf.",
-      "workshop_files": "Kopieert een van je bestanden naar je workshop, zodat de software eraan kan werken, slaat een resultaat uit de workshop op in je Bestanden, of toont wat er in de workshop staat. Je Bestanden worden nooit als geheel geopend voor de workshop: elk bestand wordt op naam gekopieerd, tot 512 MB. Het vraagt niet eerst.",
+      "workshop_files": "Kopieert een van je bestanden naar je workshop, zodat de software eraan kan werken, slaat een resultaat uit de workshop op in je Bestanden, of toont wat er in de workshop staat. Je Bestanden worden nooit als geheel geopend voor de workshop: elk bestand wordt op naam gekopieerd, tot {$workshopCopyMb} MB. Het vraagt niet eerst.",
       "workshop_install": "Installeert tools en bibliotheken van PyPI (Python), npm (Node.js) of conda-forge (programma's zoals ffmpeg of pandoc) in je workshop, waar ze blijven voor de volgende keer. Het vraagt je eerst, met de exacte namen: iedereen kan een pakket publiceren op deze plaatsen. Er wordt niets op de server zelf geïnstalleerd, niets wordt uitgevoerd als beheerder, en de installatie bereikt alleen die plaatsen. De workshop wordt van tevoren opgeslagen, zodat je terug kunt gaan.",
       "workshop_manage": "Toont wat er in je workshop is geïnstalleerd en de ruimte die het inneemt, verwijdert software en slaat de workshop op (de laatste drie worden bewaard) zonder te vragen. Het terugzetten zoals het was vraagt je eerst: wat er sindsdien is gedaan, is verloren. Het leegmaken vraagt je elke keer: alles erin wordt definitief verwijderd, inclusief de opgeslagen kopieën.",
       "workshop_run": "Voert opdrachten uit in je workshop: een ruimte die blijft bestaan van de ene aanvraag naar de volgende, met de daar geïnstalleerde software. Het heeft geen internet, geen toegang tot je bestanden behalve de gekopieerde, en geen toegang tot de server of je kluis. Er blijft niets draaien zodra een opdracht eindigt. Het vraagt niet eerst, omdat niets wat het doet de workshop kan verlaten.",
@@ -8694,7 +8692,7 @@
     "perRequest": "Per verzoek ({currency})",
     "perRequestHelp": "Met het werk van de helpers.",
     "atOnce": "Gelijktijdige verzoeken",
-    "atOnceHelp": "Van 1 tot 50. De volgende worden geweigerd totdat er een eindigt.",
+    "atOnceHelp": "Van 1 tot {$requestsAtOnce}. De volgende worden geweigerd totdat er een eindigt.",
     "limitLine": {
       "day": "{amount} per dag",
       "week": "{amount} per week",
