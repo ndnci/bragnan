@@ -449,7 +449,9 @@ async fn the_assistant_trains_and_asks() {
     };
     assert!(why.contains("size, town, rent"), "{why}");
 
-    // The worker's part, beside the calls that wait for it.
+    // The worker's part, beside the calls that wait for it. An answer is given before its workshop is
+    // deleted: what is begun is ended, or the workshop would stay on this computer.
+    let asked = std::cell::Cell::new(false);
     let working = async {
         loop {
             let next: Option<(Uuid, bool)> = sqlx::query_as(
@@ -462,6 +464,7 @@ async fn the_assistant_trains_and_asks() {
             match next {
                 Some((id, true)) => lab.desk().step(id).await.unwrap(),
                 Some((id, false)) => lab.desk().predict(id).await.unwrap(),
+                None if asked.get() => break,
                 None => tokio::time::sleep(Duration::from_millis(200)).await,
             }
         }
@@ -482,11 +485,9 @@ async fn the_assistant_trains_and_asks() {
             .unwrap();
         let gone = call(tools::MANAGE, json!({ "action": "look", "training_id": id })).await;
         assert!(matches!(gone, Err(ToolError::Invalid(_))));
+        asked.set(true);
     };
-    tokio::select! {
-        () = working => unreachable!(),
-        () = asking => {}
-    }
+    tokio::join!(working, asking);
 }
 
 /// Plays the part of the robots' program; its name says how it goes.
