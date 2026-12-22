@@ -5320,6 +5320,8 @@ export function useMakeDomainMain() {
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: domainsKey });
       void qc.invalidateQueries({ queryKey: serverKey });
+      // The email domain's form offers the instance's domains.
+      void qc.invalidateQueries({ queryKey: addressesAdminKey });
     },
   });
 }
@@ -5338,7 +5340,10 @@ export function useRemoveInstanceDomain() {
   return useMutation({
     mutationFn: (id: string) =>
       unwrap(api.DELETE("/api/v1/admin/domains/{id}", { params: { path: { id } } })),
-    onSuccess: () => qc.invalidateQueries({ queryKey: domainsKey }),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: domainsKey });
+      void qc.invalidateQueries({ queryKey: addressesAdminKey });
+    },
   });
 }
 
