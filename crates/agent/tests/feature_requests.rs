@@ -104,6 +104,13 @@ async fn an_administrator_approves_and_the_request_goes_on_with_the_new_tools() 
         (a.tool.as_str(), a.risk.as_str()),
         (REQUEST, Risk::Critical.as_str())
     );
+    // In words: what it is for, then what approving does. No code word, no JSON.
+    assert_eq!(
+        a.summary,
+        "Your assistant’s reason: “To read the timetable”\n\nInternet access for programs: if you \
+         approve, it is turned on for everyone on this Bragnan. You can turn it off at any time in \
+         Administration, Instance."
+    );
     assert!(!on(&db, admin).await.internet);
     let def = tools.get(REQUEST).unwrap().def();
     assert!(
@@ -138,6 +145,8 @@ async fn anyone_else_sends_the_administrators_a_request() {
     let job = run_job(&db, ada, ASK).await;
     run(&db, &tools, &job).await;
     let a = pending(&db, ada).await.unwrap();
+    assert!(a.summary.contains("To read the timetable"), "{}", a.summary);
+    assert!(a.summary.contains("only an administrator"), "{}", a.summary);
     approvals::decide(&db, ada, a.id, true, Remember::Once, None)
         .await
         .unwrap();

@@ -9,6 +9,7 @@ import { notifications, notificationsStore } from "@mantine/notifications";
 import { useQueryClient } from "@tanstack/react-query";
 import { install, isDemoData, type AccountName, type ApiDocument, type DemoData } from "@bragnan/demo";
 import { direction, isLocale, negotiateLocale, type Locale } from "@bragnan/i18n";
+import { withLimits } from "@bragnan/i18n/limits";
 import {
   NextIntlClientProvider,
   useMessages,
@@ -42,7 +43,8 @@ async function fictionOf(locale: Locale): Promise<Fiction> {
 type Loaded = { data: DemoData; account: AccountName };
 
 async function messagesOf(locale: Locale): Promise<AbstractIntlMessages> {
-  return (await import(`@bragnan/i18n/messages/${locale}.json`)).default as AbstractIntlMessages;
+  const { default: catalog } = await import(`@bragnan/i18n/messages/${locale}.json`);
+  return withLimits(catalog as AbstractIntlMessages, locale);
 }
 
 /** The API's contract, which the demo answers by. Loaded by the demo's build alone. */

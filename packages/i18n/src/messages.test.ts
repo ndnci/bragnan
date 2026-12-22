@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { locales } from "./index";
+import { withLimits } from "./limits";
 
 type Tree = { [k: string]: string | Tree };
 
@@ -16,7 +17,10 @@ function* messages(tree: Tree, prefix = ""): Generator<[string, string]> {
 const load = (app: string, locale: string) =>
   [
     ...messages(
-      JSON.parse(readFileSync(join(__dirname, "..", "messages", app, `${locale}.json`), "utf8")) as Tree,
+      withLimits(
+        JSON.parse(readFileSync(join(__dirname, "..", "messages", app, `${locale}.json`), "utf8")) as Tree,
+        locale,
+      ),
     ),
   ] as [string, string][];
 

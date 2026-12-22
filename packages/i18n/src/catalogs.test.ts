@@ -3,11 +3,13 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { direction, localeNames, locales, negotiateLocale } from "./index";
+import { withLimits } from "./limits";
 
 type Tree = { [k: string]: string | Tree };
 
 function load(locale: string, app = ""): Tree {
-  return JSON.parse(readFileSync(join(__dirname, "..", "messages", app, `${locale}.json`), "utf8")) as Tree;
+  const path = join(__dirname, "..", "messages", app, `${locale}.json`);
+  return withLimits(JSON.parse(readFileSync(path, "utf8")) as Tree, locale);
 }
 
 function flatten(tree: Tree, prefix = ""): Map<string, string> {
@@ -111,6 +113,21 @@ describe("translation catalogs", () => {
       }
     });
   }
+
+  it("writes the name the same everywhere: never spelled out in another alphabet", () => {
+    for (const app of ["", "mobile", "extension"]) {
+      const named = [...flatten(load("en", app))].filter(([, text]) => text.includes("Bragnan"));
+      for (const locale of locales) {
+        const cat = flatten(load(locale, app));
+        const without = named.map(([key]) => key).filter((key) => !cat.get(key)?.includes("Bragnan"));
+        // One sentence goes without it in French.
+        expect(
+          without.filter((key) => key !== "memory.topics.none"),
+          `${locale} ${app}`,
+        ).toEqual([]);
+      }
+    }
+  });
 
   it("keeps the exact tagline in every locale", () => {
     for (const locale of locales) {

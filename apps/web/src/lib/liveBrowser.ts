@@ -18,18 +18,6 @@ const NAMED = new Set([
 ]);
 
 /** The key the page should get for a keyboard event, `{text}` for a printable character, or null. */
-/** The reason the assistant gave when it handed the browser over, from the approval's summary. */
-export function handoverReason(summary: string): string {
-  const json = summary.slice(summary.indexOf(": ") + 2);
-  try {
-    const v = JSON.parse(json) as { reason?: unknown };
-    if (typeof v.reason === "string") return v.reason;
-  } catch {
-    // Not the expected shape: show it as is.
-  }
-  return summary;
-}
-
 export function keyFor(e: {
   key: string;
   ctrlKey: boolean;

@@ -22,7 +22,9 @@ stop (ADR-0039). The risk worth closing is the one of the code that does run.
   (gVisor when present) remains for development and tests.
 - **The installer sets it up.** `install.sh install --sandbox` (or yes to its question on a first
   install with a terminal) installs gVisor from gvisor.dev: its Debian package where apt is, which
-  registers itself with Docker; elsewhere its release archive, checked against its SHA-512, then
+  registers itself with Docker; elsewhere, and when the package cannot be downloaded (Google answers
+  403 to the IPv6 addresses of some hosting companies), its release archive, checked against its
+  SHA-512 and fetched over IPv4 if need be, then
   `runsc install`. It then creates the shared token, pins the runtime image to the release and
   turns the `sandbox` profile on. `--no-gvisor` is the explicit refusal.
 - **Existing installs keep working.** An update of an install that ran the sandbox without gVisor
@@ -37,5 +39,8 @@ stop (ADR-0039). The risk worth closing is the one of the code that does run.
   or set `BRAGNAN_SANDBOX_RUNTIME=runc`; the changelog and the error say so.
 - gVisor costs some start-up time and system-call speed per run, accepted for a tool call.
 - The installer gains a package source (gvisor.dev); the archive path checks its checksum.
-- Tested: the installer's dry run with `--sandbox` (`scripts/test-install.sh`); the controller's
+- A package source that does not work is removed, since it makes every `apt update` of the server fail.
+  For the same reason the package is not installed over IPv4 alone: its source would stay.
+- Tested: gVisor's package, archive and failures with stand-ins (`scripts/test-install-units.sh`); the
+  installer's dry run with `--sandbox` (`scripts/test-install.sh`); the controller's
   runtime choice is exercised by `make try` with `VM_SANDBOX=1`, where gVisor is installed.

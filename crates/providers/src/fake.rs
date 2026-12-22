@@ -2,7 +2,8 @@
 //! production mode, and its answers say plainly that no real model was used.
 //!
 //! Every capability is covered so the rest of the system can be exercised offline:
-//! - chat: echoes the last user message; a `[[tool:NAME {json}]]` directive in that message makes
+//! - chat: echoes the last user message, or writes N words for `[[words:N]]`, to be watched while it
+//!   writes; a `[[tool:NAME {json}]]` directive in that message makes
 //!   it call tool NAME (when offered) with the given arguments, several directives one after the
 //!   other; after the last tool results it reports them;
 //! - embeddings: hashed bag-of-words vectors ([`EMBEDDING_DIM`] dimensions, L2-normalized), so
@@ -179,7 +180,18 @@ fn plan(req: &ChatRequest) -> Plan {
     Plan::Text(reply)
 }
 
+/// `[[words:N]]`: an answer of N words, at most 5000.
+fn long_reply(text: &str) -> Option<String> {
+    let (_, rest) = text.split_once("[[words:")?;
+    let count: usize = rest.split_once("]]")?.0.parse().ok()?;
+    let words: Vec<String> = (1..=count.min(5000)).map(|i| format!("word{i}")).collect();
+    Some(words.join(" "))
+}
+
 fn reply_text(last: &str) -> String {
+    if let Some(long) = long_reply(last) {
+        return long;
+    }
     let excerpt: String = last.chars().take(200).collect();
     format!(
         "Offline test model (no AI provider is connected): I received your message “{excerpt}”. \
@@ -566,6 +578,8 @@ mod tests {
         );
         assert_eq!(tool_directive("[[tool:now]]").unwrap().1, json!({}));
         assert!(tool_directive("[[tool:now {broken").is_none());
+        assert_eq!(reply_text("please [[words:3]]"), "word1 word2 word3");
+        assert!(reply_text("[[words:many]]").contains("I received your message"));
     }
 
     #[test]

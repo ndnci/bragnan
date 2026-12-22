@@ -80,6 +80,20 @@ pub async fn touch(tx: &mut Tx, run_id: Uuid) -> Result<(), Error> {
     Ok(())
 }
 
+/// The same for a topic: its cards and what its requests show change with it.
+pub async fn touch_topic(tx: &mut Tx, topic: Uuid) -> Result<(), Error> {
+    let last: Option<Uuid> =
+        sqlx::query_scalar("SELECT id FROM runs WHERE context_id = $1 ORDER BY created_at DESC LIMIT 1")
+            .bind(topic)
+            .fetch_optional(&mut **tx)
+            .await
+            .map_err(db_err)?;
+    match last {
+        Some(run) => touch(tx, run).await,
+        None => Ok(()),
+    }
+}
+
 /// Publishes a piece of the answer being written, for those who follow the run now, and keeps it for
 /// those who come later, until the answer is a message ([`written`]). It says how many characters come
 /// before it (`at`). The payload must stay under PostgreSQL's 8000-byte NOTIFY limit, so long pieces are

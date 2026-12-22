@@ -13,12 +13,15 @@ import {
   type ViewName,
   type Views,
 } from "@bragnan/client/views";
-import messages from "@bragnan/i18n/messages/en.json";
+import { withLimits } from "@bragnan/i18n/limits";
+import catalog from "@bragnan/i18n/messages/en.json";
 import colors from "../../../../../../contracts/answer-colors.json";
 import { Markdown } from "../../Markdown";
 import { AnswerValues } from "../context";
 import { Chart } from "./Chart";
 import { Shown } from "./index";
+
+const messages = withLimits(catalog, "en");
 
 const html = (content: ReactNode, ask?: (text: string) => void) => {
   const answer = createElement(AnswerValues, { id: "r1", ask, asking: false } as never, content);

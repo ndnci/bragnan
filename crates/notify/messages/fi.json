@@ -40,6 +40,7 @@
   "feature_declined_body": "Ylläpitäjä hylkäsi pyyntösi.",
   "feature_note_admin": "{feature}: jos hyväksyt, se otetaan käyttöön kaikille tällä Bragnanilla. Voit poistaa sen käytöstä milloin tahansa kohdassa Hallinta, Instanssi.",
   "feature_note_member": "{feature}: vain ylläpitäjä voi ottaa sen käyttöön. Jos hyväksyt, he saavat pyyntösi yllä olevalla syyllä, ja sinulle kerrotaan heidän vastauksestaan.",
+  "assistant_reason": "Avustajasi syy: “{reason}”",
   "skill_learned_title": "Opin taidon: {skill}",
   "skill_improved_title": "Paransin taitoa: {skill}",
   "skill_review_title": "Taito tarkistettavaksi: {skill}",

@@ -14,13 +14,20 @@ import {
   useSetPlatformServices,
   type ServerAction,
   type ServerInfo,
+  type ServerStatus,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { Command } from "../Copy";
 import { memoryOf, ServerActionModal } from "./server/ServerActionModal";
 import { Card, PanelSkeleton, useNotify } from "./ui";
 
-function Command({ children }: { children: string }) {
-  return <code className="rounded-md bg-surface px-1.5 py-0.5 font-mono text-xs break-all">{children}</code>;
+/** The installer of this server as a command: from any folder, by who owns the install. */
+function installer(status: ServerStatus) {
+  const { folder, folder_of_root } = status;
+  if (!folder) return "./install.sh"; // An older manager does not say where it is.
+  const path = `${folder}/install.sh`;
+  const quoted = /^[\w./-]+$/.test(path) ? path : `'${path.replaceAll("'", "'\\''")}'`;
+  return folder_of_root ? `sudo ${quoted}` : quoted;
 }
 
 /** Administration → Server (ADR-0063): the optional parts, the backups and the antivirus. */
@@ -105,15 +112,14 @@ function Parts({
         title={t("parts.title")}
         intro={server.manager ? t("manager.silent") : t("manager.none")}
       >
+        {server.manager && <Command>./install.sh status</Command>}
         <ul className="m-0 flex list-none flex-col gap-2 p-0 text-sm">
           {(["antivirus", "voice", "models", "sandbox", "relaynest", "search", "signal"] as const).map(
             (part) => (
               <li key={part} className="flex flex-col gap-1">
                 <b>{t(`parts.${part}.name`)}</b>
                 <span className="text-muted">{t(`parts.${part}.what`)}</span>
-                <span>
-                  <Command>{`./install.sh component add ${part}`}</Command>
-                </span>
+                <Command>{`./install.sh component add ${part}`}</Command>
               </li>
             ),
           )}
@@ -165,9 +171,15 @@ function Parts({
                         })}
                   </span>
                 )}
+                {noGvisor && (
+                  <div className="mt-1 flex flex-col gap-1.5 text-xs">
+                    <span>{t("parts.sandbox.noGvisor")}</span>
+                    <Command>{`${installer(st)} component add sandbox --install-deps`}</Command>
+                  </div>
+                )}
               </div>
               <DisabledReason
-                reason={busy ? t("manager.busy") : noGvisor ? t("parts.sandbox.noGvisor") : null}
+                reason={busy ? t("manager.busy") : noGvisor ? t("parts.sandbox.byCommand") : null}
               >
                 {c.installed ? (
                   <Button
@@ -214,6 +226,7 @@ function Backups({
   const save = useSetBackups();
   const b = server.backups;
   const manager = Boolean(server.manager && server.status);
+  const kept = server.status?.backups_kept;
   const size = (n: number) =>
     n >= 2 ** 30
       ? format.number(n / 2 ** 30, { style: "unit", unit: "gigabyte", maximumFractionDigits: 1 })
@@ -262,16 +275,16 @@ function Backups({
           </p>
         )}
         {!manager && (
-          <p className="m-0 text-muted">
+          <div className="flex flex-wrap items-center gap-2 text-muted">
             {t("byHand")} <Command>./install.sh backup</Command>
-          </p>
+          </div>
         )}
       </div>
       <div className="flex flex-col gap-3">
         <DisabledReason reason={manager ? null : t("nightlyNeedsManager")} className="flex">
           <Switch
             label={t("nightly")}
-            description={t("nightlyHelp")}
+            description={kept ? t("nightlyKept", { count: kept }) : t("nightlyHelp")}
             checked={b.nightly}
             disabled={!manager || save.isPending}
             onChange={(e) => set({ nightly: e.currentTarget.checked })}

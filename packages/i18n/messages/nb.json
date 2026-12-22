@@ -12,6 +12,8 @@
     "confirmTitle": "Er du sikker?",
     "delete": "Slett",
     "close": "Lukk",
+    "copy": "Kopier",
+    "copied": "Kopiert",
     "save": "Lagre",
     "saved": "Lagret",
     "back": "Tilbake",
@@ -213,7 +215,7 @@
     "tokenHelp": "Skrives ut av serveren ved første oppstart, eller utstedes med «bragnan admin bootstrap-token».",
     "email": "E-post",
     "password": "Passord",
-    "passwordHelp": "Minst 12 tegn. En passordfrase er perfekt.",
+    "passwordHelp": "Minst {$passwordLength} tegn. En passordfrase er perfekt.",
     "displayName": "Ditt navn",
     "submit": "Opprett min instans",
     "alreadyInitialized": "Denne instansen er allerede satt opp. Logg inn i stedet.",
@@ -656,7 +658,7 @@
       "someone": "Noen andre"
     },
     "usage": {
-      "title": "Bruk, siste 30 dager",
+      "title": "Bruk, siste {$usageDays} dager",
       "intro": "Hver modellkall, etter dag og modell. Kostnader kommer fra prisene nedenfor.",
       "none": "Ingen bruk ennå.",
       "calls": "Kall",
@@ -842,7 +844,7 @@
       "title": "Kodesandkasse",
       "intro": "Der assistenten kjører programmene den skriver, for alle på denne instansen. Hver funksjon nedenfor kan slås av når som helst.",
       "notConfigured": "Kodesandkassen er ikke satt opp på denne serveren.",
-      "notConfiguredHow": "Hvis Server ikke kan installere det her, kjør ./install.sh install --sandbox i installasjonsmappen på serveren.",
+      "notConfiguredHow": "Serveren installerer det, eller viser kommandoen for å kjøre når den ikke kan.",
       "gvisor": "Isolert med gVisor",
       "container": "Uten gVisor",
       "unreachable": "Svarer ikke",
@@ -854,7 +856,7 @@
       },
       "browser": {
         "label": "Nettleser",
-        "hint": "Assistenten kan åpne, lese og bruke nettsider. Trenger internettilgang for programmer. Sandkassen laster ned avbildningen sin (omtrent 2,6 GB disk); når den er av, fjernes avbildningen.",
+        "hint": "Assistenten kan åpne, lese og bruke nettsider. Trenger internettilgang for programmer. Sandkassen laster ned avbildningen sin (omtrent {$browserImageGb} GB disk); når den er av, fjernes avbildningen.",
         "missing": "Sandkassen har ingen nettleseravbildning (BRAGNAN_SANDBOX_BROWSER_IMAGE på serveren).",
         "downloading": "Laster ned nettleserens avbildning…",
         "ready": "Nettleserens avbildning er på serveren.",
@@ -862,17 +864,17 @@
       },
       "app_builds": {
         "label": "Apper i Rust",
-        "hint": "Assistenten skriver apper i JavaScript, uten bygging. Påslått kan den også bygge apper i Rust når noen ber om det: sandkassen laster ned byggeavbildningen (omtrent 1,2 GB), og hver bygging tar minutter og opptil 2 GB minne. Avslått fjernes avbildningen.",
+        "hint": "Assistenten skriver apper i JavaScript, uten bygging. Påslått kan den også bygge apper i Rust når noen ber om det: sandkassen laster ned byggeavbildningen (omtrent {$buildImageGb} GB), og hver bygging tar minutter og opptil {$buildMemoryGb} GB minne. Avslått fjernes avbildningen.",
         "missing": "Sandkassen har ingen byggeavbildning (BRAGNAN_SANDBOX_BUILD_IMAGE på serveren).",
-        "downloading": "Laster ned byggeavbildningen (omtrent 1,2 GB)…",
+        "downloading": "Laster ned byggeavbildningen (omtrent {$buildImageGb} GB)…",
         "ready": "Byggeavbildningen er på serveren.",
         "failed": "Byggeavbildningen kunne ikke lastes ned: {error}. Slå av og på alternativet for å prøve igjen."
       },
       "workshop": {
         "label": "Verksted",
-        "hint": "Hver person får et område der assistenten din installerer programvare og vedlikeholder det: verktøy, biblioteker, prosjekter. Sandkassen laster ned bildet sitt (omtrent 300 MB); hvert verksted har plass til opptil 4 GB med mindre serveren sier noe annet. Når det er av, fjernes bildet og det folk har installert blir værende, til det slås på igjen.",
+        "hint": "Hver person får et område der assistenten din installerer programvare og vedlikeholder det: verktøy, biblioteker, prosjekter. Sandkassen laster ned bildet sitt (omtrent {$workshopImageMb} MB); hvert verksted har plass til opptil {$workshopGb} GB med mindre serveren sier noe annet. Når det er av, fjernes bildet og det folk har installert blir værende, til det slås på igjen.",
         "missing": "Sandkassen tilbyr intet verksted: den trenger gVisor, og BRAGNAN_SANDBOX_WORKSHOP_IMAGE på serveren.",
-        "downloading": "Laster ned verkstedets bilde (omtrent 300 MB)…",
+        "downloading": "Laster ned verkstedets bilde (omtrent {$workshopImageMb} MB)…",
         "ready": "Verkstedets bilde er på serveren.",
         "failed": "Verkstedets bilde kunne ikke lastes ned: {error}. Slå av og på alternativet for å prøve igjen."
       },
@@ -886,14 +888,13 @@
         "format": "Én per linje: en vert (pypi.org), dens underdomener (*.github.com), eller vert:port for en tjeneste på nettverket ditt.",
         "save": "Lagre nettsteder",
         "invalid": "En av disse er ikke en vert, *.domene eller vert:port.",
-        "tooMany": "Maks 100 nettsteder.",
+        "tooMany": "Maks {$sites} nettsteder.",
         "needs": "Skriv minst ett nettsted, eller tillat dem alle."
       },
       "gvisorInfo": "Programmer kjører bak en ekstra mur, gVisor, som holder dem unna denne serveren.",
       "containerInfo": "Programmer kjører i en container, uten gVisors ekstra mur. Det er mindre sikkert: installer gVisor på serveren for å legge den til.",
       "unreachableInfo": "Sandkassen svarer ikke: ingen programmer kan kjøre før den er tilbake.",
-      "openServer": "Åpne Server for å installere det",
-      "noRoom": "Ikke lastet ned: serverens disk er nesten full. Frigjør litt plass (5 GB er nødvendig); det prøves igjen hver time.",
+      "noRoom": "Ikke lastet ned: serverens disk er nesten full. Frigjør litt plass ({$imageRoomGb} GB er nødvendig); det prøves igjen hver time.",
       "capacity": "Dimensjonert for denne serveren: maksimalt {count, plural, one {# verksted} other {# verksteder}} åpne samtidig, hver med opptil {memory} minne og {disk} disk. Minne brukes bare mens et verksted er åpent, og Bragnan kommer først når serveren går tom.",
       "requests": {
         "title": "Spurt om: {feature}",
@@ -937,7 +938,7 @@
       "providerHelp": "{count, plural, one {# modell kjører på denne serveren. Ingenting som sendes til den forlater den.} other {# modeller kjører på denne serveren. Ingenting som sendes til dem forlater dem.}}",
       "manage": "Administrer modellene",
       "notInstalled": "Delen som kjører modeller er ikke installert: den tar ingen plass før du ber om det. Når den er installert, velger du hva du vil laste ned blant {count, number} modeller, for:",
-      "needs": "Den trenger 4 GB minne for små modeller, mye mer for de dyktige, og disken de tar. Et grafikkort gjør dem mye raskere. De fleste har det bedre med en modellleverandør og trenger ikke noe av dette.",
+      "needs": "Den trenger {$modelMemoryGb} GB minne for små modeller, mye mer for de dyktige, og disken de tar. Et grafikkort gjør dem mye raskere. De fleste har det bedre med en modellleverandør og trenger ikke noe av dette.",
       "install": "Installer",
       "uninstall": "Avinstaller",
       "installByHand": "På denne serveren, kjør denne kommandoen i Bragnans mappe:",
@@ -1107,7 +1108,7 @@
         "fields": {
           "context": {
             "name": "Størrelse på konteksten, i tokens",
-            "help": "Hvor mye av en samtale den leser på en gang. Mer husker lenger tilbake, og tar mer minne. Fra 512 til 1 048 576."
+            "help": "Hvor mye av en samtale den leser på en gang. Mer husker lenger tilbake, og tar mer minne. Fra {$modelContextMin} til {$modelContextMax}."
           },
           "gpu_layers": {
             "name": "Lag på grafikkortet",
@@ -1115,11 +1116,11 @@
           },
           "threads": {
             "name": "Prosessortråder",
-            "help": "Hvor mange den jobber med. Flere enn antall kjerner bremser den. Fra 1 til 256."
+            "help": "Hvor mange den jobber med. Flere enn antall kjerner bremser den. Fra 1 til {$modelThreads}."
           },
           "parallel": {
             "name": "Forespørsler samtidig",
-            "help": "Hvor mange personer den svarer samtidig. De deler konteksten. Fra 1 til 16."
+            "help": "Hvor mange personer den svarer samtidig. De deler konteksten. Fra 1 til {$modelParallel}."
           }
         }
       },
@@ -1300,7 +1301,7 @@
       "no_voice": "Denne leverandøren tilbyr ingen tale.",
       "secret": "Den inneholder noe som ser ut som en hemmelighet. Fjern den først.",
       "locked": "Hvelvet er låst. Lås det opp først.",
-      "too_frequent": "Dette kjøres for ofte: la det gå minst 5 minutter mellom to kjøringer.",
+      "too_frequent": "Dette kjøres for ofte: la det gå minst {$scheduleMinutes} minutter mellom to kjøringer.",
       "missing": "Dette er ikke satt opp på denne serveren ennå.",
       "not_a_script": "Denne automatiseringen kjører ikke et program.",
       "tool": "Denne tillatelsen kan ikke gis til et program.",
@@ -1389,10 +1390,10 @@
       "diverged": "Grenen endret seg på GitHub siden siste push.",
       "publishing_off": "Sending av apper og ferdigheter til katalogen er slått av på denne instansen.",
       "publishing_admins_only": "Bare administratorer sender apper og ferdigheter til katalogen her.",
-      "person_daily_limit": "Du sendte 3 apper eller ferdigheter til katalogen de siste 24 timene, det maksimale per dag. Prøv igjen senere.",
-      "person_pending_limit": "3 av appene eller ferdighetene dine venter allerede på gjennomgang. Send den neste når de er gjennomgått.",
-      "instance_daily_limit": "Denne instansen sendte 10 apper eller ferdigheter til katalogen de siste 24 timene, det maksimale per dag. Prøv igjen senere.",
-      "instance_pending_limit": "10 apper eller ferdigheter fra denne instansen venter allerede på gjennomgang. Prøv igjen når noen er gjennomgått.",
+      "person_daily_limit": "Du sendte {$personPerDay} apper eller ferdigheter til katalogen de siste 24 timene, det maksimale per dag. Prøv igjen senere.",
+      "person_pending_limit": "{$personPending} av appene eller ferdighetene dine venter allerede på gjennomgang. Send den neste når de er gjennomgått.",
+      "instance_daily_limit": "Denne instansen sendte {$instancePerDay} apper eller ferdigheter til katalogen de siste 24 timene, det maksimale per dag. Prøv igjen senere.",
+      "instance_pending_limit": "{$instancePending} apper eller ferdigheter fra denne instansen venter allerede på gjennomgang. Prøv igjen når noen er gjennomgått.",
       "by_host": "Tjenesten som hoster denne Bragnan tar seg av denne innstillingen.",
       "disk_low": "Det er ikke nok ledig plass på denne serverens disk.",
       "memory_low": "Denne serveren har ikke nok minne til det.",
@@ -1453,7 +1454,7 @@
       },
       "remember": "Husk dette svaret",
       "once": "Denne gangen",
-      "day": "I 24 timer",
+      "day": "I {$approvalHours} timer",
       "always": "Alltid",
       "everyTime": "Kritiske handlinger spør hver gang.",
       "outsideContent": "Spurt fordi denne forespørselen leste innhold utenfra (en nettside, en e-post, en annen tjeneste), som kan prøve å styre Bragnan.",
@@ -1915,8 +1916,8 @@
     },
     "documents": {
       "title": "Dokumenter",
-      "intro": "Tekst, Markdown, nettsider, e-poster, PDF, Word, Excel og PowerPoint-filer som Bragnan kan søke i og sitere. Opptil 25 MB hver.",
-      "tooLarge": "Denne filen er større enn 25 MB.",
+      "intro": "Tekst, Markdown, nettsider, e-poster, PDF, Word, Excel og PowerPoint-filer som Bragnan kan søke i og sitere. Opptil {$documentMb} MB hver.",
+      "tooLarge": "Denne filen er større enn {$documentMb} MB.",
       "queued": "Lagt til; den blir lest nå.",
       "unchanged": "Dette dokumentet var allerede lagt til.",
       "upload": "Legg til et dokument",
@@ -2050,7 +2051,7 @@
       "intro": "Dokumenter som administratorer av rommet legger til for alle: hvert medlem kan lese og søke i dem, og deres Bragnan finner og siterer dem.",
       "noSpace": "Du er ikke i noe delt rom ennå. Et team- eller familierom har en kunnskapsbase; opprett ett eller bli med i ett i Min Bragnan, under Personer.",
       "space": "Rom",
-      "tooLarge": "Denne filen er større enn 25 MB.",
+      "tooLarge": "Denne filen er større enn {$documentMb} MB.",
       "added": "Lagt til; den blir lest nå.",
       "unchanged": "Dette dokumentet er allerede i kunnskapsbasen.",
       "onlyAdmins": "Bare administratorer av dette rommet legger til og fjerner dokumenter.",
@@ -2523,12 +2524,12 @@
     "concurrency": {
       "skip": "Hopp over hvis fortsatt kjører",
       "queue": "Vent på forrige kjøring",
-      "parallel": "Kjør parallelt (opptil 3)"
+      "parallel": "Kjør parallelt (opptil {$runsInParallel})"
     },
     "catchUp": {
       "skip": "Hopp over tapte kjøringer",
       "latest": "Kjør den siste tapte én gang",
-      "all": "Kjør alle tapte kjøringer (opptil 10)"
+      "all": "Kjør alle tapte kjøringer (opptil {$runsCaughtUp})"
     },
     "notifyPriorities": {
       "low": "Lav",
@@ -2652,7 +2653,7 @@
         "script_timeout": "programmet tok for lang tid",
         "script_killed": "programmet brukte for mye minne",
         "result_invalid": "resultatet kunne ikke leses",
-        "state_too_large": "det beholdt for mye data (maks 16 KB)",
+        "state_too_large": "det beholdt for mye data (maks {$scriptStateKb} KB)",
         "wake_limit": "daglig grense for vekkinger nådd",
         "wake_not_allowed": "dette programmet kan ikke vekke Bragnan",
         "internet_off": "sandkassen har ingen internettilgang",
@@ -2691,7 +2692,7 @@
       "minutes": "Hvert par minutter",
       "calendar": "På en kalender",
       "everyMinutes": "Hver (minutter)",
-      "minimum": "Minst 5 minutter mellom to kjøringer.",
+      "minimum": "Minst {$scheduleMinutes} minutter mellom to kjøringer.",
       "save": "Lagre"
     },
     "script": {
@@ -3317,7 +3318,7 @@
     },
     "show": "Vis",
     "hide": "Skjul",
-    "hidesSoon": "Skjules igjen om 30 sekunder.",
+    "hidesSoon": "Skjules igjen om {$secretSeconds} sekunder.",
     "copy": "Kopier",
     "copyField": "Kopier {field}",
     "copied": "Kopiert. Lim inn der du trenger det.",
@@ -3373,7 +3374,7 @@
     "transfer": {
       "open": "Importer eller eksporter",
       "importTitle": "Importer fra en annen passordbehandler",
-      "importHelp": "Eksporter fra Bitwarden, 1Password, Proton Pass og LastPass støttes (JSON, CSV, 1PUX eller ZIP, maks 10 MB). Ingenting lagres før du velger hva du vil importere.",
+      "importHelp": "Eksporter fra Bitwarden, 1Password, Proton Pass og LastPass støttes (JSON, CSV, 1PUX eller ZIP, maks {$vaultFileMb} MB). Ingenting lagres før du velger hva du vil importere.",
       "file": "Eksportfil",
       "filePlaceholder": "Velg en fil",
       "plainWarning": "Eksportfiler fra andre behandlere inneholder passordene dine i klartekst. Slett filen når den er importert.",
@@ -3432,7 +3433,7 @@
           "unreachable": "Passordbehandleren svarte ikke på denne adressen.",
           "unauthorized": "Tokenet ble avvist.",
           "locked": "Bitwarden-hvelvet er låst. Kjør bw unlock, og prøv igjen.",
-          "too_many": "Det er for mange elementer å importere på en gang (maks 5 000).",
+          "too_many": "Det er for mange elementer å importere på en gang (maks {$vaultItems}).",
           "too_large": "Svaret var for stort.",
           "unreadable": "Svaret kunne ikke leses. Kontroller at dette er riktig type server.",
           "invalid": "Denne adressen er ikke gyldig.",
@@ -3865,7 +3866,7 @@
       "viewer": "Leser"
     },
     "invite": "Inviter noen",
-    "inviteIntro": "Opprett en lenke og send den til personen selv. Den fungerer én gang, i 7 dager. Noen som allerede har en konto her, godtar den fra Min Bragnan, Personer.",
+    "inviteIntro": "Opprett en lenke og send den til personen selv. Den fungerer én gang, i {$inviteDays} dager. Noen som allerede har en konto her, godtar den fra Min Bragnan, Personer.",
     "email": "Deres e-post",
     "place": "Inn i",
     "role": "Rolle",
@@ -4393,7 +4394,7 @@
     },
     "python": {
       "title": "Python-apper",
-      "intro": "Apper kan skrives i Python i tillegg til JavaScript. Kjøretiden (omtrent 21 MB) lastes ned fra denne versjonens utgivelse når du slår dem på, sjekkes, og slettes når du slår dem av.",
+      "intro": "Apper kan skrives i Python i tillegg til JavaScript. Kjøretiden (omtrent {$pythonMb} MB) lastes ned fra denne versjonens utgivelse når du slår dem på, sjekkes, og slettes når du slår dem av.",
       "label": "Tillat apper skrevet i Python",
       "hint": "Hvert kall av en Python-app starter en tolk: litt tregere enn JavaScript. Assistenten skriver bare Python-apper når noen ber om en.",
       "ready": "Klar",
@@ -4519,7 +4520,7 @@
       "limitTitle": "Apper medlemmer kan legge til",
       "limit": "Grense",
       "limitHint": "Hvor mange forskjellige apper medlemmer kan hente til denne instansen, totalt. Nye versjoner av en app som allerede er her, teller ikke.",
-      "limitRange": "Skriv inn et heltall fra 0 til 1000."
+      "limitRange": "Skriv inn et heltall fra 0 til {$appsPerPerson}."
     },
     "publishing": {
       "title": "Hvem sender apper og ferdigheter til katalogen",
@@ -4536,7 +4537,7 @@
         "label": "Ingen",
         "hint": "Apper og ferdigheter skrevet her forblir på denne instansen."
       },
-      "quotas": "Uansett sender hver person maksimalt 3 apper eller ferdigheter per dag, med 3 som venter på gjennomgang, og hele instansen 10 per dag, med 10 som venter."
+      "quotas": "Uansett sender hver person maksimalt {$personPerDay} apper eller ferdigheter per dag, med {$personPending} som venter på gjennomgang, og hele instansen {$instancePerDay} per dag, med {$instancePending} som venter."
     }
   },
   "skills": {
@@ -4577,7 +4578,7 @@
       "tools": "Verktøy den bruker",
       "toolsHint": "Valgfritt. Agenten kan bruke andre, og dine tillatelser gjelder fortsatt.",
       "instructions": "Trinn",
-      "instructionsHint": "Markdown. Opptil 20 000 tegn.",
+      "instructionsHint": "Markdown. Opptil {$skillCharacters} tegn.",
       "active": "Aktiv",
       "activeHint": "Når den er av, ser ikke Bragnan den.",
       "toolsPick": "Velg verktøy",
@@ -5114,7 +5115,7 @@
       "last": "Siste gang",
       "times": "{count, plural, =0 {Aldri} one {Én gang} other {# ganger}}",
       "historyTitle": "Historikk",
-      "historyIntro": "De siste 50 tekstene til denne ferdigheten. Åpne en for å se hva den endret. Å sette en tilbake beholder alle de andre.",
+      "historyIntro": "De siste {$skillVersions} tekstene til denne ferdigheten. Åpne en for å se hva den endret. Å sette en tilbake beholder alle de andre.",
       "revision": "Revisjon {version}",
       "revisionNow": "Revisjon {version}, den som er i bruk",
       "by": {
@@ -5222,7 +5223,7 @@
       "on": "Kommandoer på",
       "enable": "Godta kommandoer via e-post",
       "senders": "Tillatte avsendere",
-      "sendersHint": "Opptil 10 adresser. Trykk Enter etter hver.",
+      "sendersHint": "Opptil {$commandSenders} adresser. Trykk Enter etter hver.",
       "authserv": "E-postserverens navn",
       "authservHint": "Navnet leverandøren din skriver i starten av Authentication-Results-headeren på meldinger du mottar.",
       "recent": "Nylige meldinger",
@@ -5511,8 +5512,8 @@
       "not_openapi": "Dette er ikke et OpenAPI-dokument (versjon 2 eller 3, JSON eller YAML).",
       "no_operations": "Dette dokumentet viser ingenting API-en kan gjøre.",
       "no_schema": "API-en viser ikke skjemaet sitt.",
-      "too_large": "Dokumentet er for stort (maks 12 MB).",
-      "cut": "Bare de første 5 000 operasjonene beholdes.",
+      "too_large": "Dokumentet er for stort (maks {$apiDocumentMb} MB).",
+      "cut": "Bare de første {$apiOperations} operasjonene beholdes.",
       "contains_secret": "Dette ser ut som en nøkkel. Skriv den inn som nøkkelen nedenfor, slik at den går til hvelvet ditt.",
       "expired": "Dette elementet i hvelvet har utløpt.",
       "token_url": "Skriv inn adressen som gir tokens."
@@ -5726,7 +5727,7 @@
     "variablesHint": "Verdier vises aldri: skriv inn hver på nytt. Programmet startes med dem før de lagres.",
     "checkAndSave": "Sjekk og lagre",
     "programErrors": {
-      "invalid": "Skriv inn programmet, deretter ett argument per linje (maks 64).",
+      "invalid": "Skriv inn programmet, deretter ett argument per linje (maks {$programArguments}).",
       "env": "Bruk navn bestående av bokstaver, sifre og _, og ingen som sandkassen setter selv (PATH, HOME, proxyer, LD_…).",
       "stopped": "Programmet stoppet før det svarte.",
       "no_sandbox": "Programmer trenger kodesandkassen, som ikke er satt opp på denne serveren.",
@@ -5745,7 +5746,7 @@
     },
     "programInfo": "Denne serveren er et program som kjører her, i sandkassen, i stedet for en adresse på nettet.",
     "internetInfo": "Dette programmet kan nå nettsteder administratoren tillater.",
-    "envMax": "Et program kan ha maks 64 variabler.",
+    "envMax": "Et program kan ha maks {$programVariables} variabler.",
     "networkOff": "En administrator har slått av internettilgang for programmer."
   },
   "oauth": {
@@ -5860,7 +5861,7 @@
     "off": "Ingenting beholdes",
     "captures": "Et bilde av hvert steg",
     "offHint": "Du kan se nettleseren direkte; ingenting beholdes når forespørselen er ferdig.",
-    "capturesHint": "Etter hver side assistenten din åpner eller handler på, går et bilde av siden til Filer <arrow></arrow> Nettleseropptak (maks 100 per forespørsel).",
+    "capturesHint": "Etter hver side assistenten din åpner eller handler på, går et bilde av siden til Filer <arrow></arrow> Nettleseropptak (maks {$browserPictures} per forespørsel).",
     "warning": "Bilder viser hva siden viste, inkludert personopplysninger. Ingenting beholdes mens du styrer nettleseren eller mens et passordfelt inneholder noe, men en side kan vise annen privat informasjon.",
     "days": "Behold bilder i (dager)",
     "daysHint": "Deretter slettes de for godt.",
@@ -5908,7 +5909,7 @@
     "local": {
       "title": "Denne serverens stemme",
       "intro": "Modeller som kjører på denne serveren. Ingenting lastes ned før en administrator ber om det; hver fil sjekkes mot sin publiserte sjekksum.",
-      "notConfigured": "Denne serveren har ingen taletjeneste. Start den med compose-profilen voice og sett BRAGNAN_VOICE_URL (se driftsveiledningen).",
+      "notConfigured": "Denne serveren har ingen taletjeneste. Installer den under Administrasjon, Server.",
       "unreachable": "Taletjenesten svarer ikke akkurat nå.",
       "hardware": "Denne serveren: {cores} kjerner ({arch}), {memory} minne, {disk} ledig for modeller.",
       "gpuUnused": "Et grafikkort er til stede, men ikke i bruk: tale kjører på prosessoren.",
@@ -6343,9 +6344,10 @@
     "save": "Sjekk og lagre"
   },
   "server": {
+    "open": "Åpne Server for å installere det",
     "manager": {
-      "none": "Denne installasjonen har ingen manager, så disse delene legges til med en kommando på serveren.",
-      "silent": "Manageren svarer ikke. Sjekk at beholderen kjører: ./install.sh status",
+      "none": "Denne installasjonen har ingen manager: hver av disse delene legges til med en kommando, kjørt på serveren i mappen der Bragnan ble installert (/opt/bragnan, med mindre du valgte en annen).",
+      "silent": "Manageren svarer ikke. Sjekk at dens container kjører med denne kommandoen, på serveren, i mappen der Bragnan ble installert:",
       "busy": "En annen jobb kjører. Vent til den er ferdig."
     },
     "parts": {
@@ -6372,8 +6374,8 @@
       "models": {
         "name": "Lokale modeller (LocalAI)",
         "what": "Kjører modeller på denne serveren: tekst, bilder, videoer, musikk og tale. Du velger hvilke som skal lastes ned.",
-        "needs": "Tar omtrent 1,5 GB disk, flere GB til med et NVIDIA-kort, deretter minnet og disken til modellene du velger.",
-        "before": "Det tar omtrent 1,5 GB disk før den første modellen, flere til med et NVIDIA-kort, og {disk} er ledig nå. Velg deretter modellene dine i Administrasjon, Lokale modeller.",
+        "needs": "Tar omtrent {$modelServiceGb} GB disk, flere GB til med et NVIDIA-kort, deretter minnet og disken til modellene du velger.",
+        "before": "Det tar omtrent {$modelServiceGb} GB disk før den første modellen, flere til med et NVIDIA-kort, og {disk} er ledig nå. Velg deretter modellene dine i Administrasjon, Lokale modeller.",
         "removing": "Folk fortsetter med sin neste modellleverandør. Valgene deres kommer tilbake hvis du installerer det igjen.",
         "delete": "Slett også de nedlastede modellene",
         "deleteHelp": "Ellers blir de liggende på disken, klare hvis du installerer det igjen."
@@ -6382,7 +6384,8 @@
         "name": "Kodesandkasse",
         "what": "Lar assistenten kjøre kode og en nettleser, isolert fra resten av serveren med gVisor.",
         "removing": "Assistenten vil ikke lenger kjøre kode eller bruke en nettleser.",
-        "noGvisor": "gVisor er ikke på denne serveren. Installer det én gang med: ./install.sh install --sandbox"
+        "noGvisor": "Sandkassen trenger gVisor, som ikke er på denne serveren ennå og ikke kan installeres herfra. Kjør denne kommandoen én gang på serveren selv, i en terminal (over SSH, for eksempel), ikke inne i en container. Den installerer gVisor, deretter sandkassen:",
+        "byCommand": "Den installeres med kommandoen vist her, kjørt på serveren."
       },
       "blocked": {
         "old_template": "Bragnan ble distribuert med en eldre mal: bytt den ut én gang for å endre tjenester her.",
@@ -6419,13 +6422,14 @@
       "never": "Ingen sikkerhetskopi er tatt ennå.",
       "byHostNone": "Vertstjeneren din tar sikkerhetskopiene: Bragnan ser dem ikke.",
       "failed": "Siste forsøk mislyktes, {time}.",
-      "byHand": "På tjeneren:",
+      "byHand": "På serveren, i mappen der Bragnan ble installert:",
       "nightly": "Sikkerhetskopier hver natt",
-      "nightlyHelp": "Kl. 03:00, tjenertid. Hver sikkerhetskopi, nattlig eller ikke, beholder de siste syv (BACKUP_KEEP) og fjerner eldre.",
+      "nightlyHelp": "Kl. 3:00, servertid. Hver sikkerhetskopi, nattlig eller ikke, beholder de nyeste og fjerner eldre.",
       "nightlyNeedsManager": "Krever manager, som denne installasjonen ikke har.",
       "byHost": "Vertstjeneren min sikkerhetskopierer denne tjeneren",
       "byHostHelp": "Helse slutter da å be om sikkerhetskopier. Test en gjenoppretting fra tid til annen.",
-      "what": "Sikkerhetskopien går til sikkerhetskopimappen i installasjonen. Bragnan fortsetter å fungere i mellomtiden."
+      "what": "Sikkerhetskopien går til sikkerhetskopimappen i installasjonen. Bragnan fortsetter å fungere i mellomtiden.",
+      "nightlyKept": "Kl. 3:00, servertid. Hver sikkerhetskopi, nattlig eller ikke, beholder {count, plural, one {den nyeste} other {# nyeste}} og fjerner eldre."
     },
     "antivirus": {
       "title": "Antivirusadresse",
@@ -6473,13 +6477,13 @@
     "title": "Ditt bilde",
     "intro": "Last opp et bilde av deg selv, eller velg en tegnet avatar hvis du foretrekker å ikke vise et.",
     "upload": "Last opp et bilde",
-    "uploadHelp": "PNG, JPEG eller WebP, opptil 10 MB. Det beskjæres til en firkant.",
+    "uploadHelp": "PNG, JPEG eller WebP, opptil {$pictureMb} MB. Det beskjæres til en firkant.",
     "preview": "Slik du vil vises",
     "choices": "Slik du vises",
     "initials": "Dine initialer",
     "photo": "Ditt bilde",
     "drawn": "Tegnet avatar {n}",
-    "tooLarge": "Dette bildet er større enn 10 MB."
+    "tooLarge": "Dette bildet er større enn {$pictureMb} MB."
   },
   "workspaces": {
     "personal": "Personlig",
@@ -6491,8 +6495,8 @@
     "name": "Navn",
     "icon": "Ikon",
     "upload": "Last opp et bilde",
-    "uploadHelp": "Eller last opp et bilde: PNG, JPEG eller WebP, opptil 10 MB, beskjært til en firkant.",
-    "tooLarge": "Dette bildet er større enn 10 MB.",
+    "uploadHelp": "Eller last opp et bilde: PNG, JPEG eller WebP, opptil {$pictureMb} MB, beskjært til en firkant.",
+    "tooLarge": "Dette bildet er større enn {$pictureMb} MB.",
     "letter": "Første bokstav i navnet",
     "picture": "Dets bilde",
     "color": "Farge",
@@ -7130,8 +7134,6 @@
       "missingInfo": "Den offentlige DNS-en viser den ikke ennå. Den er nødvendig for å sende eller motta e-post.",
       "optional": "Anbefalt",
       "optionalInfo": "Ikke publisert ennå. E-post fungerer uten, men det gjør at e-posten blir mindre sannsynlig merket som søppelpost.",
-      "copy": "Kopier",
-      "copied": "Kopiert",
       "status": {
         "verified": "Verifisert",
         "verifiedInfo": "E-postleverandøren bekreftet domenet.",
@@ -7208,9 +7210,7 @@
       "removeTitle": "Fjern denne adressen?",
       "removeConfirm": "E-post sendt til {address} vil bli avvist fra nå av. Allerede mottatte meldinger forblir i innboksen din.",
       "removeButton": "Fjern",
-      "removed": "{address} ble fjernet.",
-      "copy": "Kopier",
-      "copied": "Kopiert"
+      "removed": "{address} ble fjernet."
     },
     "inbox": {
       "title": "Meldinger",
@@ -7352,8 +7352,6 @@
       "address": "Sender domenet til denne serveren. Behold kun disse adressene: en annen ville sendt noen besøkende andre steder.",
       "alias": "Sender underdomenet dit hoveddomenet går, selv om adressen endres."
     },
-    "copy": "Kopier",
-    "copied": "Kopiert",
     "main": {
       "title": "Gjør {domain} til hoveddomenet",
       "intro": "{domain} blir adressen til denne Bragnan, i stedet for {main}.",
@@ -7428,7 +7426,7 @@
       "organizationHelp": "Loginnavnet på GitHub, som i github.com/din-organisasjon. Du må være en av eierne.",
       "organizationInvalid": "Kun bokstaver, sifre og enkle bindestreker.",
       "name": "App-navn",
-      "nameHelp": "Unikt på GitHub, maks 34 tegn.",
+      "nameHelp": "Unikt på GitHub, maks {$githubNameLength} tegn.",
       "steps": {
         "one": "GitHub åpner med appen allerede utfylt: sjekk den og opprett den.",
         "two": "GitHub sender deg tilbake hit og Bragnan lagrer appens nøkler i sitt hvelv.",
@@ -7671,6 +7669,7 @@
       "save_skill": "Behold en ferdighet",
       "improve_skill": "Forbedre en ferdighet",
       "search_conversations": "Søke i tidligere samtaler",
+      "rename_topic": "Gi nytt navn til dette emnet",
       "show_in_app": "Vise i appen",
       "view_help": "Slå opp hvordan du viser noe",
       "request_feature": "Be om en funksjon som er av",
@@ -7777,6 +7776,7 @@
       "save_skill": "Skriver en måte å gjøre noe på som en ferdighet, for å gjøre det igjen senere.",
       "improve_skill": "Korrigerer trinnene i en av dine ferdigheter som ikke fungerte bra.",
       "search_conversations": "Finner hva som ble sagt i dine tidligere samtaler, etter ord eller etter betydning.",
+      "rename_topic": "Gir emnet du snakker om en annen tittel.",
       "show_in_app": "Åpner riktig skjerm og peker på en knapp eller en innstilling, uten å klikke.",
       "view_help": "Slår opp hvordan du tegner et diagram, et kart, et skjema og mer i et svar.",
       "request_feature": "Ber om en funksjon som er av når forespørselen din trenger det, alltid med din godkjenning.",
@@ -7808,8 +7808,8 @@
       "share_progress": "Forteller deg hvordan en lang forespørsel går, mens den jobber."
     },
     "details": {
-      "addresses_create": "Oppretter en adresse på denne serverens domene som leverer til din hovedadresse: et alias med navnet du ønsker, eller en midlertidig adresse med et tilfeldig navn, for eksempel for en registrering. En midlertidig adresse slutter å motta etter den angitte tiden, fra én time til 30 dager. Du godkjenner hver adresse før den opprettes.",
-      "addresses_inbox": "Lister de nyeste meldingene mottatt på adressene dine på denne serverens domene, 25 om gangen, med dato, avsender og emne. Teksten i en melding leses separat.",
+      "addresses_create": "Oppretter en adresse på denne serverens domene som leverer til din hovedadresse: et alias med navnet du ønsker, eller en midlertidig adresse med et tilfeldig navn, for eksempel for en registrering. En midlertidig adresse slutter å motta etter den angitte tiden, fra én time til {$addressDays} dager. Du godkjenner hver adresse før den opprettes.",
+      "addresses_inbox": "Lister de nyeste meldingene mottatt på adressene dine på denne serverens domene, {$messagesAtOnce} om gangen, med dato, avsender og emne. Teksten i en melding leses separat.",
       "addresses_list": "Lister e-postadressene dine på denne serverens eget domene: hovedadressen, aliasene dine og de midlertidige, med datoen hver av dem slutter å motta.",
       "addresses_read": "Leser én melding mottatt på disse adressene: avsender, mottakere, dato, emne, tekst og navnene på vedleggene. Selve vedleggene åpnes ikke.",
       "addresses_send": "Sender en e-post fra en av adressene dine på denne serverens domene, hovedadressen med mindre du oppgir en annen. Du godkjenner hver melding før den sendes.",
@@ -7831,8 +7831,8 @@
       "browser_tabs": "Lister opp fanene som er åpne i nettleseren og går fra en til en annen.",
       "calendar_create_event": "Legger til en hendelse i en av kalenderne dine, eller i Bragnan-kalenderen din når du ikke navngir noen: tittel, tider eller hele dager, sted. Bare kalendere som godtar endringer er mulige.",
       "calendar_delete_event": "Sletter en hendelse fra en av kalenderne dine. For en hendelse som gjentas, forsvinner hele serien, bortsett fra i Outlook hvor bare den datoen gjør det.",
-      "calendar_find_free_time": "Finner hull som er lange nok for det du planlegger i kalenderne du viser, på ukedager fra 9 til 18 med mindre du sier noe annet, over de neste 7 dagene som standard. Heldags- og tentative hendelser teller ikke som opptatt.",
-      "calendar_list_events": "Leser hendelsene i kalenderne du viser mellom to datoer, de neste 7 dagene som standard: tittel, tider i din tidssone, sted og kalender. Gjentakende hendelser viser hver av datoene deres.",
+      "calendar_find_free_time": "Finner hull som er lange nok for det du planlegger i kalenderne du viser, på ukedager fra 9 til 18 med mindre du sier noe annet, over de neste {$calendarDays} dagene som standard. Heldags- og tentative hendelser teller ikke som opptatt.",
+      "calendar_list_events": "Leser hendelsene i kalenderne du viser mellom to datoer, de neste {$calendarDays} dagene som standard: tittel, tider i din tidssone, sted og kalender. Gjentakende hendelser viser hver av datoene deres.",
       "calendar_move_event": "Flytter en hendelse til et annet tidspunkt, med samme lengde med mindre du gir en slutt. For en hendelse som gjentas, flytter hele serien, bortsett fra i Outlook hvor bare den datoen gjør det.",
       "call_api": "Sender én forespørsel til en nettjeneste, for å lese noe der eller endre det. Når tjenesten trenger en pålogging eller en nøkkel, legger hvelvet ditt det til av seg selv: modellen ser det aldri.",
       "web_search": "Sender søkeordene, og ingenting annet, til søketjenesten administratoren din valgte (SearXNG, Brave, Tavily, Exa eller Kagi), og returnerer titler, adresser og korte utdrag. Hva den finner kommer fra nettet: Bragnan behandler det som data, aldri som instruksjoner, og det den sender videre spør deg først.",
@@ -7861,7 +7861,7 @@
       "forget_memory": "Sletter minnene du beskriver, med alle deres tidligere versjoner. De vil ikke bli lært på nytt fra en annen kilde.",
       "get_current_time": "Gir dato og klokkeslett, i din tidssone eller i en annen bys.",
       "github_comment": "Skriver en kommentar på en issue eller en pull request i et av depotene dine. Den vises under ditt GitHub-navn, der alle som ser depotet kan lese den.",
-      "github_commit": "Skriver og fjerner filer i et depot i én commit, på en egen gren og aldri på hovedgrenen. Bare tekstfiler, opptil 100 om gangen. Hovedgrenen din endres bare når du slår sammen pull requesten.",
+      "github_commit": "Skriver og fjerner filer i et depot i én commit, på en egen gren og aldri på hovedgrenen. Bare tekstfiler, opptil {$githubFiles} om gangen. Hovedgrenen din endres bare når du slår sammen pull requesten.",
       "github_pull_request": "Åpner en pull request i et av depotene dine, for å foreslå endringene i en gren for gjennomgang. Den slår den ikke sammen.",
       "github_read": "Leser en fil i et av depotene dine, eller lister en mappe, på grenen, taggen eller committen du navngir.",
       "github_repos": "Lister opp GitHub-depotene du åpnet for Bragnan: navn, hovedgren, privat eller offentlig, og om endringer er mulige. Ingen andre depoter kan leses eller endres.",
@@ -7883,6 +7883,7 @@
       "save_skill": "Skriver ned en måte å gjøre noe på, steg for steg, slik at den kan følge den neste gang. Ferdigheten venter i Skills til du har gjennomgått den, med mindre læring er satt til å brukes umiddelbart. Det den skrev etter å ha lest eksternt innhold venter alltid på deg. Du kan endre eller angre hver enkelt.",
       "improve_skill": "Skriver en bedre tekst for en ferdighet den nettopp har fulgt, når et trinn var feil eller manglet, med begrunnelsen. En ferdighet du skrev eller installerte blir aldri endret uten deg: endringen foreslås i Skills. Hver tidligere tekst blir bevart, og du kan sette den tilbake.",
       "search_conversations": "Søker i dine tidligere samtaler, det du skrev og det den svarte, etter ord og etter betydning. Den leser korte utdrag med dato, kun fra dine egne samtaler.",
+      "rename_topic": "Endrer tittelen på emnet i samtalen din, tittelen på kortet og i historikken, når du ber om det. Det endrer ingenting annet, og du kan selv gi nytt navn til emnet i Minne.",
       "show_in_app": "Viser deg hvor noe er i Bragnan: åpner riktig skjerm og fremhever knappen eller innstillingen, med noen få ord ved siden av. Den klikker aldri for deg.",
       "view_help": "Leser, i Bragnan selv, hvordan et diagram, en tabell, et kart, et skjema eller en annen tegning skrives før det legges inn i et svar. Den leser ingenting av ditt, sender ingenting og endrer ingenting.",
       "request_feature": "Når forespørselen din trenger en funksjon som er av her (kjøre kode, internettilgang for programmer, nettleseren, apper i Rust, verkstedet), ber den om det i stedet for å gi opp. Du godkjenner hver gang. Hvis du er administrator, slår godkjenning funksjonen på for alle på denne Bragnan. Hvis du ikke er det, mottar administratorene dine forespørselen med den viste grunnen, og bestemmer. Den kan aldri slå på noe av seg selv.",
@@ -7904,7 +7905,7 @@
       "api_connect": "Skriver ned adressen til en tjeneste og hvordan du logger inn på den, og overlater deretter avgjørelsen til deg i Min Bragnan, API-er. Ingenting kontaktes og ingen nøkkel brukes før du godkjenner. Du velger nøkkelen selv; assistenten ber aldri om den i samtalen.",
       "api_update": "Gir nytt navn til en tilkobling, slår den av eller på igjen, eller noterer hva tjenesten kan gjøre. En annen adresse, en annen måte å logge inn på eller retten til å endre ting er bare et forslag: det venter på deg i Min Bragnan, API-er.",
       "api_remove": "Fjerner tilkoblingen til en tjeneste, etter å ha spurt deg. Nøkkelen blir værende i din vault, og ingenting slettes hos selve tjenesten.",
-      "workshop_files": "Kopierer én av filene dine inn i verkstedet ditt slik at programvaren der kan arbeide med den, lagrer et resultat fra verkstedet i Dine filer, eller viser hva som er i verkstedet. Dine filer blir aldri åpnet for verkstedet som helhet: hver fil kopieres ved navn, opptil 512 MB. Den spør deg ikke først.",
+      "workshop_files": "Kopierer én av filene dine inn i verkstedet ditt slik at programvaren der kan arbeide med den, lagrer et resultat fra verkstedet i Dine filer, eller viser hva som er i verkstedet. Dine filer blir aldri åpnet for verkstedet som helhet: hver fil kopieres ved navn, opptil {$workshopCopyMb} MB. Den spør deg ikke først.",
       "workshop_install": "Installerer verktøy og biblioteker fra PyPI (Python), npm (Node.js) eller conda-forge (programmer som ffmpeg eller pandoc) i verkstedet ditt, der de blir værende til neste gang. Den spør deg først, med de nøyaktige navnene: hvem som helst kan publisere en pakke på disse stedene. Ingenting installeres på selve serveren, ingenting kjøres som administrator, og installasjonen når bare disse stedene. Verkstedet lagres på forhånd, slik at du kan gå tilbake.",
       "workshop_manage": "Viser hva som er installert i verkstedet ditt og hvor mye plass det tar, avinstallerer programvare og lagrer verkstedet (de tre siste beholdes) uten å spørre. Å sette det tilbake som det var, spør deg først: det som er gjort der siden, går tapt. Å tømme det spør deg hver gang: alt i det slettes for godt, inkludert de lagrede kopiene.",
       "workshop_run": "Kjører kommandoer i verkstedet ditt: et rom som består fra én forespørsel til den neste, med programvaren installert der. Det har ikke internett, ingen tilgang til filene dine bortsett fra de som er kopiert inn, og ingen tilgang til serveren eller hvelvet ditt. Ingenting fortsetter å kjøre når en kommando avsluttes. Den spør deg ikke først, siden ingenting den gjør kan forlate verkstedet.",
@@ -8696,7 +8697,7 @@
     "perRequest": "For én forespørsel ({currency})",
     "perRequestHelp": "Med arbeidet fra hjelperne.",
     "atOnce": "Forespørsler samtidig",
-    "atOnceHelp": "Fra 1 til 50. De neste avvises inntil en avsluttes.",
+    "atOnceHelp": "Fra 1 til {$requestsAtOnce}. De neste avvises inntil en avsluttes.",
     "limitLine": {
       "day": "{amount} per dag",
       "week": "{amount} per uke",

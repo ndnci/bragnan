@@ -1234,6 +1234,18 @@ pub async fn set_worked(db: &Db, scope: Scope, id: Uuid, worked_ms: i64) -> Resu
     tx.commit().await.map_err(db_err)
 }
 
+/// Whether the request answered, or waits for the person, without a limit that stopped it.
+pub async fn went_well(db: &Db, scope: Scope, id: Uuid) -> Result<bool, Error> {
+    let mut tx = db.scoped(scope).await?;
+    sqlx::query_scalar(
+        "SELECT status IN ('succeeded', 'waiting_user') AND stop_reason IS NULL FROM runs WHERE id = $1",
+    )
+    .bind(id)
+    .fetch_one(&mut *tx)
+    .await
+    .map_err(db_err)
+}
+
 /// Worker: the request reached a limit and waits for the person, with all it did: paused, its
 /// reason said, its helpers paused with it. The person is told.
 pub async fn park_at_limit(db: &Db, scope: Scope, id: Uuid, reason: &str) -> Result<(), Error> {
