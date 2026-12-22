@@ -10854,7 +10854,10 @@ export interface components {
         };
         /** @description An administrator's answer to everyone who asked for a feature. */
         FeatureAnswer: {
-            /** @description Turn it on for everyone, or leave it off. */
+            /**
+             * @description Turn it on for everyone, or leave it off. For what is set up on a screen (the web search, a chat
+             *     app…), says that it is there now.
+             */
             accept: boolean;
         };
         /** @description A request to the administrators. */
@@ -14180,10 +14183,10 @@ export interface components {
             workshops: number;
         };
         /**
-         * @description What may be off on an instance.
+         * @description What may be off, or not set up, on an instance.
          * @enum {string}
          */
-        SandboxFeature: "code" | "internet" | "browser" | "app_builds" | "workshop";
+        SandboxFeature: "code" | "internet" | "browser" | "app_builds" | "workshop" | "search" | "voice" | "chat_app" | "kit";
         /** @description Which optional features of the code sandbox are on. */
         SandboxFeatures: {
             /**
@@ -24623,6 +24626,11 @@ export interface operations {
                 folder_id?: string | null;
                 /** @description Upload a new version of this file. */
                 replace?: string | null;
+                /**
+                 * @description With `replace`: the version the new one was written from. When the file has another one by
+                 *     now, nothing is saved and the answer is 409, with the code `changed`.
+                 */
+                base?: number | null;
             };
             header?: never;
             path?: never;
@@ -24640,6 +24648,14 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["FileEntry"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
                 };
             };
             413: {

@@ -324,6 +324,7 @@ impl Service {
             folder_id,
             name: dl.entry.name.clone(),
             replace: None,
+            base: None,
             provenance: Some(json!({ "source": "drive", "drive_id": id, "name": dl.entry.name })),
         };
         let r = files::store_upload(db, stores, scope, &up, &staged, limits).await;

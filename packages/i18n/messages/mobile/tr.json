@@ -239,7 +239,19 @@
     "empty": "Burada dosya yok.",
     "root": "Dosyalar",
     "open": "{name} dosyasını aç",
-    "size": "{size} · {date}"
+    "size": "{size} · {date}",
+    "edit": "Düzenleyin",
+    "editNamed": "{name} dosyasını düzenleyin",
+    "textOf": "{name} metni",
+    "saved": "{version} sürümü olarak kaydedildi.",
+    "notUtf8": "Bu dosya UTF-8 ile yazılmamış: burada düzenlemek dosyaya zarar verir.",
+    "leaveTitle": "Kaydetmeden çıkmak istiyor musunuz?",
+    "leaveBody": "Son kayıttan beri yazdıklarınız kaybolacak.",
+    "leave": "Çıkın",
+    "changedTitle": "Bu dosya değişti",
+    "changedBody": "Siz dosyayı açtıktan sonra yeni bir sürüm kaydedildi. Sizinki henüz kaydedilmedi: yenisini alın veya kendinizinkini en yeni olarak kaydedin. Her ikisi de dosyanın sürümlerinde kalır.",
+    "takeTheirs": "Yenisini alın",
+    "saveMine": "Kendiminkini kaydedin"
   },
   "memory": {
     "title": "Hafıza",

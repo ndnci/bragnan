@@ -1591,6 +1591,81 @@ test("files: folders, uploads with versions, tags, share links, the trash and st
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("files: a text file is written, edited as code, and never covers a newer version", async () => {
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await openMenuItem("Files");
+  const dialog = page.getByRole("dialog");
+
+  // A new file opens in the editor, with the colours and the line numbers of its kind.
+  await dialog.getByRole("button", { name: "New text file" }).click();
+  await dialog.getByRole("textbox", { name: "Name", exact: true }).fill(".env.demo");
+  await dialog.getByRole("button", { name: "Create", exact: true }).click();
+  const text = dialog.getByRole("textbox", { name: "Text of .env.demo" });
+  await expect(text).toBeFocused();
+  await expect(page).toHaveURL(/\/files\/[0-9a-f-]{36}\/edit$/);
+  const id = /files\/([0-9a-f-]{36})/.exec(page.url())?.[1] ?? "";
+  await page.keyboard.type("# Ports\nWEB_PORT=8080\n");
+  await expect(dialog.locator(".edit-paint [data-scope]").first()).toBeVisible();
+  await expect(dialog.locator(".edit-numbers")).toHaveText("1\n2\n3");
+  await expect(dialog.getByRole("status").filter({ hasText: "Not saved yet" })).toBeVisible();
+
+  // The letters people see are the ones of the field, at the same place.
+  const [ink, paint] = await Promise.all([
+    dialog.locator(".edit-ink").boundingBox(),
+    dialog.locator(".edit-paint").boundingBox(),
+  ]);
+  expect(Math.abs((ink?.x ?? 0) - (paint?.x ?? 9))).toBeLessThan(1);
+  expect(Math.abs((ink?.width ?? 0) - (paint?.width ?? 9))).toBeLessThan(1);
+  expect(Math.abs((ink?.height ?? 0) - (paint?.height ?? 9))).toBeLessThan(1);
+
+  // A reload loses nothing; saving makes a version, and what is saved is what was typed.
+  await page.reload();
+  await expect(text).toHaveValue("# Ports\nWEB_PORT=8080\n");
+  await expect(dialog.getByText("What you had not saved here is back.")).toBeVisible();
+  await page.mouse.move(0, 0);
+  await page.screenshot({ path: "e2e/.results/files-editor.png", fullPage: true });
+  await text.press("ControlOrMeta+s");
+  await expect(page.getByText("Saved as version 2")).toBeVisible();
+  const content = () => page.request.get(`/api/v1/files/${id}/content`).then((r) => r.text());
+  expect(await content()).toBe("# Ports\nWEB_PORT=8080\n");
+
+  // Tab indents, the browser's own undo takes it back, and Escape gives Tab to the page.
+  await text.press("ControlOrMeta+Home");
+  await text.press("Tab");
+  await expect(text).toHaveValue("  # Ports\nWEB_PORT=8080\n");
+  await text.press("ControlOrMeta+z");
+  await expect(text).toHaveValue("# Ports\nWEB_PORT=8080\n");
+  await text.press("Escape");
+  await expect(dialog).toBeVisible();
+  await text.press("Tab");
+  await expect(text).not.toBeFocused();
+
+  // Someone else saves meanwhile: nothing is covered, and both versions stay.
+  const csrf = (await page.context().cookies()).find((c) => c.name === "bragnan_csrf")?.value ?? "";
+  const other = await page.request.post(`/api/v1/files/upload?name=.env.demo&replace=${id}`, {
+    headers: { "content-type": "application/octet-stream", "x-csrf-token": csrf },
+    data: Buffer.from("WEB_PORT=9090\n"),
+  });
+  expect(other.status()).toBe(201);
+  await text.fill("WEB_PORT=8081\n");
+  await dialog.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(dialog.getByText("This file has changed since you opened it")).toBeVisible();
+  expect(await content()).toBe("WEB_PORT=9090\n");
+  await dialog.getByRole("button", { name: "Save mine anyway" }).click();
+  await expect(page.getByText("Saved as version 4")).toBeVisible();
+  expect(await content()).toBe("WEB_PORT=8081\n");
+  await dialog.getByRole("button", { name: "Back to the file" }).click();
+  await expect(dialog.getByRole("list", { name: "Versions" }).getByRole("listitem")).toHaveCount(4);
+  await expect(dialog.getByRole("region", { name: "Preview" })).toContainText("WEB_PORT=8081");
+
+  // The next stories count the files: this one leaves none.
+  const headers = { "x-csrf-token": csrf };
+  expect((await page.request.delete(`/api/v1/files/${id}`, { headers })).ok()).toBe(true);
+  expect((await page.request.delete(`/api/v1/files/${id}/forever`, { headers })).status()).toBe(204);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 /**
  * A minimal S3-compatible bucket in memory (signatures are verified by the storage crate's own
  * tests). The API reaches it on 127.0.0.1: the test browser shares the host network.

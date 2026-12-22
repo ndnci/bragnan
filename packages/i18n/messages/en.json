@@ -899,7 +899,15 @@
       "requests": {
         "title": "Asked for: {feature}",
         "someone": "Someone",
-        "installFirst": "The code sandbox is installed from Administration, Server. The people who asked are told once it is there.",
+        "names": {
+          "search": "Web search",
+          "voice": "Voice on this server",
+          "chat_app": "A chat app",
+          "kit": "A science kit"
+        },
+        "setUpFirst": "Its screen in Administration sets it up. Then say that it is there: the people who asked are told.",
+        "open": "Open its screen",
+        "there": "It is there",
         "accept": "Turn it on for everyone",
         "decline": "Decline",
         "accepted": "Turned on: {feature}. The people who asked are told.",
@@ -1410,7 +1418,8 @@
       "role_above_yours": "This role allows more than yours.",
       "provided": "This role comes with Bragnan and cannot change. Duplicate it.",
       "in_use": "Someone has this role, or an open invitation gives it.",
-      "at_once": "As many requests as your role allows are already in progress. Wait for one to end."
+      "at_once": "As many requests as your role allows are already in progress. Wait for one to end.",
+      "changed": "This has changed since you opened it."
     },
     "payload_too_large": "This is larger than allowed.",
     "demo": "Not part of the demo: on your own Bragnan, this works."
@@ -2810,6 +2819,41 @@
     "dismiss": "Dismiss",
     "progress": "Uploading {name}",
     "dropHint": "Drop files here to upload them to this folder.",
+    "editor": {
+      "edit": "Edit",
+      "newFile": "New text file",
+      "nameHint": "Its ending says how it is edited: .txt or .md for a text, .env, .json, .py… for code. Without one, it is a .txt.",
+      "title": "Text of {name}",
+      "close": "Back to the file",
+      "save": "Save",
+      "saved": "Saved as version {version}",
+      "discard": "Undo my changes",
+      "discardConfirm": "Undo everything written here since the last save? This cannot be undone.",
+      "restored": "What you had not saved here is back.",
+      "changedTitle": "This file has changed since you opened it",
+      "changedText": "Someone else, your assistant or another device saved a new version. Nothing of yours was saved or lost: take their version, or save yours as the newest. Both stay in the versions of the file.",
+      "takeTheirs": "Take their version",
+      "saveMine": "Save mine anyway",
+      "show": {
+        "label": "What is shown",
+        "write": "Text",
+        "both": "Side by side",
+        "result": "Result"
+      },
+      "nothingYet": "What you write appears here.",
+      "status": {
+        "upToDate": "Everything is saved",
+        "unsaved": "Not saved yet",
+        "saving": "Saving…"
+      },
+      "hint": "Ctrl or ⌘ + S saves. Tab indents: press Escape first to move on with Tab.",
+      "hintText": "Ctrl or ⌘ + S saves.",
+      "place": "Line {line}, column {column}",
+      "tooLarge": "Files over {size} are edited on a computer, then uploaded again as a new version.",
+      "notUtf8": "This file is not written in UTF-8. Editing it here would damage it: download it, then upload the new version.",
+      "notEditable": "This file cannot be edited here.",
+      "failed": "The file could not be opened. Go back and try again."
+    },
     "emptyTrashAction": "Empty the trash",
     "emptyTrashConfirm": "Delete everything in the trash for good? This cannot be undone.",
     "trashEmptied": "Trash emptied",
@@ -7667,6 +7711,7 @@
       "mail_search": "Search email",
       "mail_send": "Send an email",
       "read_file": "Read a file in Files",
+      "write_file": "Write a text file in Files",
       "recall": "Search memory",
       "remember": "Remember something",
       "run_code": "Run code",
@@ -7705,7 +7750,9 @@
       "workshop_run_online": "Work in the workshop with internet access",
       "workshop_batch": "Run a series in the workshop",
       "research_mode": "Deep research",
-      "share_progress": "Share progress"
+      "share_progress": "Share progress",
+      "about_bragnan": "Look up what Bragnan can do",
+      "change_instance_setting": "Change a setting of the instance"
     },
     "about": {
       "addresses_create": "Makes an alias or a temporary address that delivers to you.",
@@ -7774,6 +7821,7 @@
       "mail_search": "Finds emails in your mailbox, by sender, words or date.",
       "mail_send": "Sends an email from your account, after you approve it.",
       "read_file": "Reads the text of one of your files.",
+      "write_file": "Writes a text file in your Files, or changes one.",
       "recall": "Searches what it remembers and your documents.",
       "remember": "Keeps a fact, a preference or a decision about you or people you know.",
       "run_code": "Runs a short program to calculate or convert, isolated and offline.",
@@ -7786,7 +7834,7 @@
       "rename_topic": "Gives the topic you are talking about another title.",
       "show_in_app": "Opens the right screen and points at a button or a setting, without clicking.",
       "view_help": "Looks up how to draw a chart, a map, a form and more in an answer.",
-      "request_feature": "Asks for a feature that is off when your request needs it, always with your approval.",
+      "request_feature": "Asks for a feature that is off or not set up when your request needs it, always with your approval.",
       "test_automation_script": "Tries an automation’s program once, without notifying anyone.",
       "update_automation_script": "Writes a new version of an automation’s program, to approve again.",
       "update_plan": "Writes the steps of a longer task and ticks them off as it goes.",
@@ -7812,7 +7860,9 @@
       "workshop_run_online": "Runs commands in your workshop that can also reach the internet.",
       "workshop_batch": "Runs the same command for many values at once in your workshop, offline, and gathers the results in a table.",
       "research_mode": "Turns deep research on or off for the request, with its reason.",
-      "share_progress": "Tells you how a long request is going, while it works."
+      "share_progress": "Tells you how a long request is going, while it works.",
+      "about_bragnan": "Knows what Bragnan offers here and gives you the way to it.",
+      "change_instance_setting": "Changes a setting for everyone on this Bragnan, once an administrator agrees."
     },
     "details": {
       "addresses_create": "Makes an address on this server’s domain that delivers to your main one: an alias with the name you want, or a temporary address with a random name, for a sign-up for example. A temporary one stops receiving after the time given, from one hour to {$addressDays} days. You approve each address before it exists.",
@@ -7881,6 +7931,7 @@
       "mail_search": "Searches your inbox or another folder of your mailbox, by sender, words or dates, newest first. Gives the date, sender and subject of each email; nothing is marked as read.",
       "mail_send": "Sends a new email or a reply from one of your email accounts. You see every message and approve it before it leaves.",
       "read_file": "Reads the text of a file attached to your message or kept in your Files, in several parts when it is long: text files, and the text of PDF, Word, Excel and PowerPoint files and emails, extracted on this server in a process of its own. Not images, nor the pictures of scanned pages.",
+      "write_file": "Writes a text file in your Files (notes, Markdown, code, CSV, settings), or changes one that is there, whole or a few passages. Each change is a new version: the one before is kept, and you can go back to it in Files. It never changes a file you shared by a link, one in the trash, or one that changed since it was read. Not for PDF, office documents or pictures.",
       "recall": "Searches what it remembers about you and the documents you gave it, to answer with what you already told it. Each result comes with its source.",
       "remember": "Keeps a lasting fact, preference, decision or way of doing things, about you or people you know. A new value replaces the old one, such as a new city. Passwords, card numbers and other secrets are never kept here, and you can correct or erase everything in Memory.",
       "run_code": "Runs a short program (Python, Node.js or Bash) to calculate, convert or analyse data. It is isolated: no internet, no access to your files except those handed to it, and nothing kept afterwards.",
@@ -7893,7 +7944,7 @@
       "rename_topic": "Changes the title of the topic of your conversation, the one on its card and in the history, when you ask for it. It changes nothing else, and you can rename the topic yourself in Memory.",
       "show_in_app": "Shows you where something is in Bragnan: opens the right screen and highlights the button or the setting, with a few words beside it. It never clicks for you.",
       "view_help": "Reads, in Bragnan itself, how a chart, a table, a diagram, a map, a form or another drawing is written before putting it in an answer. It reads nothing of yours, sends nothing and changes nothing.",
-      "request_feature": "When your request needs a feature that is off here (running code, internet access for programs, the browser, apps in Rust, the workshop), it asks for it instead of giving up. You approve every time. If you are an administrator, approving turns the feature on for everyone on this Bragnan. If you are not, your administrators receive the request with the reason shown, and decide. It can never turn anything on by itself.",
+      "request_feature": "When your request needs something that is off or not set up here (running code, internet access for programs, the browser, apps in Rust, the workshop, web search, voice, a chat app, a science kit), it asks for it instead of giving up. You approve every time. If you are an administrator, approving turns a feature of the code sandbox on for everyone on this Bragnan; for the others, it gives you the link to their screen. If you are not, your administrators receive the request with the reason shown, and decide. It can never turn anything on by itself.",
       "test_automation_script": "Tries the program of an automation once, in isolation and reaching only its own sites, to see what it would do. Nobody is notified and nothing is kept.",
       "update_automation_script": "Writes a new version of the program of an automation. It waits for your approval, and the version you approved before keeps running until then.",
       "update_plan": "Writes the steps of a longer task, which you follow on screen, and ticks them off or changes them as the work goes on. It acts on nothing else.",
@@ -7919,7 +7970,9 @@
       "workshop_run_online": "Runs commands in your workshop that can also reach the internet, but only the sites the administrator allows: to download a project or a file, for example. It asks you first, as what is in the workshop could then leave it.",
       "workshop_batch": "Runs one command once for each set of values (a sweep of parameters, the same analysis on many files, variants of a simulation), several at a time on the server’s processors, then shows the results in a table. Like the workshop itself, it has no internet and no access to your files except those copied in, the server or your vault. A series stops after five minutes at most. It does not ask you first, since nothing it does can leave the workshop.",
       "research_mode": "Gives the request at work the limits of deep research, when it turns out bigger than it looked, and says why: the reason is in the request's details. Only for a request you started, if your role includes deep research and the instance lets Bragnan start it. Once you turn it off, Bragnan cannot turn it back on. It acts on nothing else.",
-      "share_progress": "During deep research, sends you a short note of what it found so far: in the app, and in the chat app the request came from. At most one a minute. It acts on nothing else."
+      "share_progress": "During deep research, sends you a short note of what it found so far: in the app, and in the chat app the request came from. At most one a minute. It acts on nothing else.",
+      "about_bragnan": "It reads the list of what Bragnan does: what is ready, what is off or not set up, what you have not connected yet, and what your role does not allow. It changes nothing, and sees none of the content of your accounts.",
+      "change_instance_setting": "For administrators: file sizes, space per person, retention, sign-in durations, limits of requests, model retries and learning. It asks every time, in every mode, with the value now and the new one. What asks for your password or a key (sign-in, network, trust, services, chat apps) is never changed from a conversation: it gives you the link to the screen. Every change is in the audit log."
     }
   },
   "notFound": {

@@ -239,7 +239,19 @@
     "empty": "Ingen filer her.",
     "root": "Filer",
     "open": "Åpne {name}",
-    "size": "{size} · {date}"
+    "size": "{size} · {date}",
+    "edit": "Rediger",
+    "editNamed": "Rediger {name}",
+    "textOf": "Tekst for {name}",
+    "saved": "Lagret som versjon {version}.",
+    "notUtf8": "Denne filen er ikke skrevet i UTF-8: redigering her vil skade den.",
+    "leaveTitle": "Forlate uten å lagre?",
+    "leaveBody": "Det du skrev siden siste lagring går tapt.",
+    "leave": "Forlat",
+    "changedTitle": "Denne filen har endret seg",
+    "changedBody": "En ny versjon ble lagret siden du åpnet den. Din er ikke lagret ennå: ta den nye, eller lagre din som den nyeste. Begge forblir i filens versjoner.",
+    "takeTheirs": "Ta den nye",
+    "saveMine": "Lagre min"
   },
   "memory": {
     "title": "Minne",

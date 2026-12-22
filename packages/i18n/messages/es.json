@@ -899,7 +899,15 @@
       "requests": {
         "title": "Solicitado: {feature}",
         "someone": "Alguien",
-        "installFirst": "El sandbox de código se instala desde Administración, Servidor. Las personas que lo solicitaron son notificadas una vez que esté instalado.",
+        "names": {
+          "search": "Búsqueda web",
+          "voice": "Voz en este servidor",
+          "chat_app": "Una aplicación de chat",
+          "kit": "Un kit de ciencia"
+        },
+        "setUpFirst": "Su pantalla en Administración lo configura. Luego di que está ahí: se les informa a quienes lo pidieron.",
+        "open": "Abrir su pantalla",
+        "there": "Está ahí",
         "accept": "Activar para todos",
         "decline": "Rechazar",
         "accepted": "Activado: {feature}. Las personas que lo solicitaron son notificadas.",
@@ -1410,7 +1418,8 @@
       "role_above_yours": "Este rol permite más que el tuyo.",
       "provided": "Este rol viene con Bragnan y no se puede cambiar. Duplícalo.",
       "in_use": "Alguien tiene este rol, o una invitación abierta lo otorga.",
-      "at_once": "Ya hay tantas solicitudes en curso como tu rol permite. Espera a que termine una."
+      "at_once": "Ya hay tantas solicitudes en curso como tu rol permite. Espera a que termine una.",
+      "changed": "Esto ha cambiado desde que lo abriste."
     },
     "payload_too_large": "Supera el tamaño permitido.",
     "demo": "No forma parte de la demo: en tu propio Bragnan, funciona."
@@ -2810,6 +2819,41 @@
     "dismiss": "Descartar",
     "progress": "Subiendo {name}",
     "dropHint": "Suelta archivos aquí para subirlos a esta carpeta.",
+    "editor": {
+      "edit": "Editar",
+      "newFile": "Nuevo archivo de texto",
+      "nameHint": "Su extensión indica cómo se edita: .txt o .md para texto, .env, .json, .py… para código. Sin una, es un .txt.",
+      "title": "Texto de {name}",
+      "close": "Volver al archivo",
+      "save": "Guardar",
+      "saved": "Guardado como versión {version}",
+      "discard": "Deshacer mis cambios",
+      "discardConfirm": "¿Deshacer todo lo escrito aquí desde el último guardado? Esto no se puede deshacer.",
+      "restored": "Lo que no habías guardado aquí ha vuelto.",
+      "changedTitle": "Este archivo ha cambiado desde que lo abriste",
+      "changedText": "Alguien más, tu asistente u otro dispositivo guardó una nueva versión. Nada de lo tuyo se guardó ni se perdió: toma su versión o guarda la tuya como la más reciente. Ambas permanecen en las versiones del archivo.",
+      "takeTheirs": "Tomar su versión",
+      "saveMine": "Guardar la mía de todos modos",
+      "show": {
+        "label": "Lo que se muestra",
+        "write": "Texto",
+        "both": "Lado a lado",
+        "result": "Resultado"
+      },
+      "nothingYet": "Lo que escribes aparece aquí.",
+      "status": {
+        "upToDate": "Todo está guardado",
+        "unsaved": "Aún no guardado",
+        "saving": "Guardando…"
+      },
+      "hint": "Ctrl o ⌘ + S guarda. Tabulador sangra: presiona Escape primero para avanzar con Tabulador.",
+      "hintText": "Ctrl o ⌘ + S guarda.",
+      "place": "Línea {line}, columna {column}",
+      "tooLarge": "Los archivos de más de {size} se editan en una computadora y luego se suben nuevamente como una nueva versión.",
+      "notUtf8": "Este archivo no está escrito en UTF-8. Editarlo aquí lo dañaría: descárgalo y luego sube la nueva versión.",
+      "notEditable": "Este archivo no se puede editar aquí.",
+      "failed": "No se pudo abrir el archivo. Vuelve atrás e inténtalo de nuevo."
+    },
     "emptyTrashAction": "Vaciar la papelera",
     "emptyTrashConfirm": "¿Eliminar definitivamente todo lo que hay en la papelera? No se puede deshacer.",
     "trashEmptied": "Papelera vaciada",
@@ -7667,6 +7711,7 @@
       "mail_search": "Buscar en el correo",
       "mail_send": "Enviar un correo",
       "read_file": "Leer un archivo en Archivos",
+      "write_file": "Escribir un archivo de texto en Archivos",
       "recall": "Buscar en la memoria",
       "remember": "Recordar algo",
       "run_code": "Ejecutar código",
@@ -7705,7 +7750,9 @@
       "workshop_run_online": "Trabajar en el taller con acceso a internet",
       "workshop_batch": "Ejecutar una serie en el taller",
       "research_mode": "Investigación profunda",
-      "share_progress": "Compartir progreso"
+      "share_progress": "Compartir progreso",
+      "about_bragnan": "Consultar qué puede hacer Bragnan",
+      "change_instance_setting": "Cambiar una configuración de la instancia"
     },
     "about": {
       "addresses_create": "Crea un alias o una dirección temporal que te llega a ti.",
@@ -7774,6 +7821,7 @@
       "mail_search": "Encuentra correos en tu buzón, por remitente, palabras o fecha.",
       "mail_send": "Envía un correo desde tu cuenta, con tu aprobación.",
       "read_file": "Lee el texto de uno de tus archivos.",
+      "write_file": "Escribe un archivo de texto en tus Archivos, o modifica uno.",
       "recall": "Busca en lo que recuerda y en tus documentos.",
       "remember": "Guarda un dato, una preferencia o una decisión sobre ti o tus conocidos.",
       "run_code": "Ejecuta un programa corto para calcular o convertir, aislado y sin conexión.",
@@ -7786,7 +7834,7 @@
       "rename_topic": "Le da otro título al tema del que estás hablando.",
       "show_in_app": "Abre la pantalla adecuada y señala un botón o un ajuste, sin pulsar.",
       "view_help": "Busca cómo dibujar un gráfico, un mapa, un formulario y más en una respuesta.",
-      "request_feature": "Solicita una función que está desactivada cuando tu solicitud la necesita, siempre con tu aprobación.",
+      "request_feature": "Solicita una función que está desactivada o no configurada cuando tu petición la necesita, siempre con tu aprobación.",
       "test_automation_script": "Prueba una vez el programa de una automatización, sin avisar a nadie.",
       "update_automation_script": "Escribe una nueva versión del programa, que vuelves a aprobar.",
       "update_plan": "Escribe los pasos de una tarea larga y los va marcando.",
@@ -7812,7 +7860,9 @@
       "workshop_run_online": "Ejecuta comandos en tu taller que también pueden acceder a internet.",
       "workshop_batch": "Ejecuta el mismo comando para muchos valores a la vez en tu taller, sin conexión, y recopila los resultados en una tabla.",
       "research_mode": "Activa o desactiva la investigación profunda para la solicitud, con su motivo.",
-      "share_progress": "Te informa cómo va una solicitud larga, mientras trabaja."
+      "share_progress": "Te informa cómo va una solicitud larga, mientras trabaja.",
+      "about_bragnan": "Sabe lo que Bragnan ofrece aquí y te da el camino hacia ello.",
+      "change_instance_setting": "Cambia una configuración para todos en este Bragnan, una vez que un administrador esté de acuerdo."
     },
     "details": {
       "addresses_create": "Crea una dirección en el dominio de este servidor que llega a tu dirección principal: un alias con el nombre que quieras o una dirección temporal con un nombre aleatorio, para un registro por ejemplo. Una dirección temporal deja de recibir tras el tiempo indicado, de una hora a {$addressDays} días. Apruebas cada dirección antes de que exista.",
@@ -7881,6 +7931,7 @@
       "mail_search": "Busca en tu bandeja de entrada o en otra carpeta de tu buzón, por remitente, palabras o fechas, primero lo más reciente. Da la fecha, el remitente y el asunto de cada correo; nada se marca como leído.",
       "mail_send": "Envía un correo nuevo o una respuesta desde una de tus cuentas de correo. Ves cada mensaje y lo apruebas antes de que salga.",
       "read_file": "Lee el texto de un archivo adjunto a tu mensaje o guardado en tus Archivos, en varias partes cuando es largo: archivos de texto, y el texto de archivos PDF, Word, Excel y PowerPoint y correos electrónicos, extraídos en este servidor en un proceso propio. No imágenes, ni las imágenes de páginas escaneadas.",
+      "write_file": "Escribe un archivo de texto en tus Archivos (notas, Markdown, código, CSV, configuraciones), o modifica uno que ya esté allí, completo o algunos pasajes. Cada cambio es una nueva versión: la anterior se conserva y puedes volver a ella en Archivos. Nunca modifica un archivo que hayas compartido mediante un enlace, uno en la papelera o uno que haya cambiado desde que se leyó. No para PDF, documentos de oficina o imágenes.",
       "recall": "Busca en lo que recuerda de ti y en los documentos que le has dado, para responder con lo que ya le contaste. Cada resultado viene con su fuente.",
       "remember": "Guarda un hecho duradero, una preferencia, una decisión o una forma de hacer las cosas, sobre ti o sobre personas que conoces. Un valor nuevo reemplaza al anterior, como una nueva ciudad. Las contraseñas, los números de tarjeta y otros secretos nunca se guardan aquí, y puedes corregir o borrar todo en Memoria.",
       "run_code": "Ejecuta un programa corto (Python, Node.js o Bash) para calcular, convertir o analizar datos. Está aislado: sin internet, sin acceso a tus archivos salvo los que se le entregan, y después no se guarda nada.",
@@ -7893,7 +7944,7 @@
       "rename_topic": "Cambia el título del tema de tu conversación, el de su tarjeta y en el historial, cuando lo solicitas. No cambia nada más, y puedes renombrar el tema tú mismo en Memoria.",
       "show_in_app": "Te muestra dónde está algo en Bragnan: abre la pantalla correcta y resalta el botón o el ajuste, con unas palabras al lado. Nunca hace clic por ti.",
       "view_help": "Lee, en el propio Bragnan, cómo se escribe un gráfico, una tabla, un diagrama, un mapa, un formulario u otro dibujo antes de ponerlo en una respuesta. No lee nada tuyo, no envía nada y no cambia nada.",
-      "request_feature": "Cuando tu solicitud necesita una función que está desactivada aquí (ejecutar código, acceso a internet para programas, el navegador, aplicaciones en Rust, el taller), la solicita en lugar de rendirse. Tú apruebas cada vez. Si eres administrador, al aprobar se activa la función para todos en este Bragnan. Si no lo eres, tus administradores reciben la solicitud con el motivo mostrado y deciden. Nunca puede activar nada por sí mismo.",
+      "request_feature": "Cuando tu petición necesita algo que está desactivado o no configurado aquí (ejecución de código, acceso a internet para programas, el navegador, aplicaciones en Rust, el taller, búsqueda web, voz, una aplicación de chat, un kit de ciencia), lo solicita en lugar de rendirse. Tú apruebas cada vez. Si eres administrador, aprobar activa una función del sandbox de código para todos en este Bragnan; para los demás, te da el enlace a su pantalla. Si no lo eres, tus administradores reciben la solicitud con el motivo mostrado y deciden. Nunca puede activar nada por sí mismo.",
       "test_automation_script": "Prueba una vez el programa de una automatización, aislado y con acceso solo a sus propios sitios, para ver qué haría. No se avisa a nadie y no se guarda nada.",
       "update_automation_script": "Escribe una nueva versión del programa de una automatización. Espera tu aprobación y, hasta entonces, sigue funcionando la versión que aprobaste antes.",
       "update_plan": "Escribe los pasos de un trabajo más largo, que sigues en pantalla, y los marca o los cambia a medida que avanza. No actúa sobre nada más.",
@@ -7919,7 +7970,9 @@
       "workshop_run_online": "Ejecuta comandos en tu taller que también pueden acceder a internet, pero solo a los sitios que el administrador permite: para descargar un proyecto o un archivo, por ejemplo. Te pregunta primero, ya que lo que está en el taller podría entonces salir de él.",
       "workshop_batch": "Ejecuta un comando una vez para cada conjunto de valores (un barrido de parámetros, el mismo análisis en muchos archivos, variantes de una simulación), varios a la vez en los procesadores del servidor, y luego muestra los resultados en una tabla. Como el propio taller, no tiene internet ni acceso a tus archivos excepto los copiados, el servidor o tu bóveda. Una serie se detiene después de cinco minutos como máximo. No te pregunta primero, ya que nada de lo que hace puede salir del taller.",
       "research_mode": "Le da a la solicitud en curso los límites de investigación profunda, cuando resulta ser más grande de lo que parecía, y dice por qué: el motivo está en los detalles de la solicitud. Solo para una solicitud que iniciaste, si tu rol incluye investigación profunda y la instancia permite que Bragnan la inicie. Una vez que la desactivas, Bragnan no puede volver a activarla. No actúa sobre nada más.",
-      "share_progress": "Durante la investigación profunda, te envía una nota breve de lo que encontró hasta ahora: en la aplicación y en la aplicación de chat de donde provino la solicitud. Como máximo una por minuto. No actúa sobre nada más."
+      "share_progress": "Durante la investigación profunda, te envía una nota breve de lo que encontró hasta ahora: en la aplicación y en la aplicación de chat de donde provino la solicitud. Como máximo una por minuto. No actúa sobre nada más.",
+      "about_bragnan": "Lee la lista de lo que Bragnan hace: qué está listo, qué está desactivado o no configurado, qué no has conectado aún, y qué tu rol no permite. No cambia nada y no ve ningún contenido de tus cuentas.",
+      "change_instance_setting": "Para administradores: tamaños de archivo, espacio por persona, retención, duraciones de inicio de sesión, límites de peticiones, reintentos de modelo y aprendizaje. Pregunta cada vez, en cada modo, con el valor actual y el nuevo. Lo que solicita tu contraseña o una clave (inicio de sesión, red, confianza, servicios, aplicaciones de chat) nunca se cambia desde una conversación: te da el enlace a la pantalla. Cada cambio queda en el registro de auditoría."
     }
   },
   "notFound": {

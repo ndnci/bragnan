@@ -14,6 +14,7 @@ import {
 import { useDebouncedValue } from "@mantine/hooks";
 import {
   IconCloudPlus,
+  IconFilePlus,
   IconFolder,
   IconFolderPlus,
   IconRestore,
@@ -22,7 +23,7 @@ import {
   IconUpload,
   IconX,
 } from "@tabler/icons-react";
-import { useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useState, useSyncExternalStore } from "react";
 import { confirmAction } from "@/components/Confirm";
@@ -39,6 +40,7 @@ import {
   type Drive,
   type FileQuery,
 } from "@/lib/api";
+import { fieldErrors } from "@/lib/errors";
 import { usePanelPage } from "@/lib/scrollMemory";
 import { useUi, usePanelRoute } from "@/lib/store";
 import { type RouteOf } from "@/lib/routes";
@@ -81,7 +83,7 @@ function Files({ workspace, rootName }: { workspace?: string; rootName?: string 
   const t = useTranslations("files");
   const at = usePanelRoute("files");
   const go = useUi((s) => s.go);
-  const focus = at.file;
+  const { file: focus, edit } = at;
   // An open file takes the place of the folder or the view it was opened from.
   const [from, setFrom] = useState<RouteOf<"files">>({ panel: "files" });
   if (!focus && from !== at) setFrom(at);
@@ -117,6 +119,8 @@ function Files({ workspace, rootName }: { workspace?: string; rootName?: string 
     return (
       <FileDetails
         id={focus}
+        editing={!!edit}
+        onEdit={(on) => go({ panel: "files", file: focus, edit: on || undefined })}
         onClose={() => go(from)}
         onOpenFolder={(id) => {
           setSearch("");
@@ -321,6 +325,7 @@ function Sources({ drives }: { drives: Drive[] }) {
 function Actions({ folder, workspace }: { folder?: string; workspace?: string }) {
   const t = useTranslations("files");
   const [naming, setNaming] = useState(false);
+  const [writing, setWriting] = useState(false);
   const uploads = useUploads();
 
   return (
@@ -332,6 +337,14 @@ function Actions({ folder, workspace }: { folder?: string; workspace?: string })
         onClick={() => setNaming(true)}
       >
         {t("newFolder")}
+      </Button>
+      <Button
+        size="compact-sm"
+        variant="default"
+        leftSection={<IconFilePlus size={14} aria-hidden="true" />}
+        onClick={() => setWriting(true)}
+      >
+        {t("editor.newFile")}
       </Button>
       <FileButton multiple onChange={(files) => uploads.start(files, { folder, workspace })}>
         {(props) => (
@@ -347,6 +360,9 @@ function Actions({ folder, workspace }: { folder?: string; workspace?: string })
       </FileButton>
       <FormModal opened={naming} onClose={() => setNaming(false)} title={t("newFolder")} size="md">
         <NewFolder folder={folder} workspace={workspace} onDone={() => setNaming(false)} />
+      </FormModal>
+      <FormModal opened={writing} onClose={() => setWriting(false)} title={t("editor.newFile")} size="md">
+        <NewFile folder={folder} workspace={workspace} onCancel={() => setWriting(false)} />
       </FormModal>
     </>
   );
@@ -391,6 +407,67 @@ function NewFolder({
         onChange={(e) => setName(e.currentTarget.value)}
       />
       <FormActions onCancel={onDone}>
+        <SubmitButton disabled={!name.trim()} loading={create.isPending}>
+          {t("create")}
+        </SubmitButton>
+      </FormActions>
+    </form>
+  );
+}
+
+/** An empty text file, open to be written at once. Its name says how it is edited. */
+function NewFile({
+  folder,
+  workspace,
+  onCancel,
+}: {
+  folder?: string;
+  workspace?: string;
+  onCancel: () => void;
+}) {
+  const t = useTranslations("files");
+  const tc = useTranslations();
+  const notify = useNotify();
+  const qc = useQueryClient();
+  const go = useUi((s) => s.go);
+  const [name, setName] = useState("");
+  const create = useMutation({
+    mutationFn: () => {
+      const typed = name.trim();
+      return uploadFile(new Blob([]), {
+        // A name without an extension is a note.
+        name: typed.includes(".") ? typed : `${typed}.txt`,
+        folder_id: folder,
+        workspace_id: workspace,
+      });
+    },
+    onSuccess: async (file) => {
+      await qc.invalidateQueries({ queryKey: fileKeys.all });
+      go({ panel: "files", file: file.id, edit: true });
+    },
+    onError: (e) => {
+      if (!fieldErrors(e, tc).name) notify.error(e);
+    },
+  });
+  return (
+    <form
+      className="flex flex-col gap-3"
+      aria-label={t("editor.newFile")}
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (name.trim()) create.mutate();
+      }}
+    >
+      <TextInput
+        data-autofocus
+        label={t("fields.name")}
+        description={t("editor.nameHint")}
+        placeholder="notes.md"
+        value={name}
+        onChange={(e) => setName(e.currentTarget.value)}
+        error={fieldErrors(create.error, tc).name}
+      />
+      <FormActions onCancel={onCancel}>
         <SubmitButton disabled={!name.trim()} loading={create.isPending}>
           {t("create")}
         </SubmitButton>

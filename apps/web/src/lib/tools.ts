@@ -13,8 +13,10 @@ export const TOOL_GROUPS: Record<ToolGroup, readonly Name[]> = {
     "research_mode",
     "share_progress",
     "find_tools",
+    "about_bragnan",
     "find_settings",
     "change_setting",
+    "change_instance_setting",
     "show_in_app",
     "view_help",
     "request_feature",
@@ -56,6 +58,7 @@ export const TOOL_GROUPS: Record<ToolGroup, readonly Name[]> = {
   files: [
     "find_files",
     "read_file",
+    "write_file",
     "drive_list",
     "drive_search",
     "drive_read",

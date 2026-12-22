@@ -7,7 +7,7 @@ use axum::{
     extract::{Path, State},
     http::StatusCode,
 };
-use bragnan_agent::feature_requests::{self as requests, Feature, Request};
+use bragnan_agent::feature_requests::{self as requests, Feature, Here, Request, Setup};
 use bragnan_agent::sandbox_features::{self as features, Features};
 use bragnan_core::Error;
 use bragnan_core::error::ErrorKind;
@@ -32,6 +32,15 @@ pub(crate) async fn features_on(state: &AppState, scope: Scope) -> Result<Featur
     } else {
         Features::default()
     })
+}
+
+/// What is on for this instance, the sandbox and the rest.
+fn here(state: &AppState, features: Features) -> Here {
+    Here {
+        features,
+        sandbox: state.sandbox.is_some(),
+        setup: Setup::new(&state.cfg, &state.chats),
+    }
 }
 
 /// What the sandbox's controller can do, as it says.
@@ -209,7 +218,7 @@ pub(super) async fn apply(state: &AppState, scope: Scope, req: Features) -> Resu
         workshop = req.workshop,
         "code sandbox features changed"
     );
-    requests::settle(&state.db, Some(scope), req, state.sandbox.is_some()).await?;
+    requests::settle(&state.db, Some(scope), &here(state, req)).await?;
     follow_images(state, req).await?;
     Ok(())
 }
@@ -263,7 +272,7 @@ pub async fn ask(
         return Err(Error::field("note", "too_long").into());
     }
     let on = features_on(&state, ctx.scope()).await?;
-    if req.feature.is_on(on, state.sandbox.is_some()) {
+    if req.feature.is_on(&here(&state, on)) {
         return Err(Error::new(ErrorKind::Conflict, "This feature is already on.").into());
     }
     requests::ask(&state.db, ctx.scope(), req.feature, &req.note).await?;
@@ -275,7 +284,8 @@ pub async fn ask(
 #[derive(Deserialize, ToSchema)]
 #[schema(as = FeatureAnswer)]
 pub struct AnswerBody {
-    /// Turn it on for everyone, or leave it off.
+    /// Turn it on for everyone, or leave it off. For what is set up on a screen (the web search, a chat
+    /// app…), says that it is there now.
     pub accept: bool,
 }
 
@@ -292,7 +302,17 @@ pub async fn answer(
         requests::decline(&state.db, ctx.scope(), feature).await?;
         return Ok(Json(view(&state, ctx.scope()).await?));
     }
-    let Some(sandbox) = state.sandbox.as_ref().filter(|_| feature != Feature::Code) else {
+    if feature.set_up_in().is_some() {
+        let on = features_on(&state, ctx.scope()).await?;
+        // Those that can be seen to work have to; a chat app or a kit is one among many.
+        if !matches!(feature, Feature::ChatApp | Feature::Kit) && !feature.is_on(&here(&state, on)) {
+            let why = "Set it up on its screen first.";
+            return Err(Error::new(ErrorKind::Conflict, why).into());
+        }
+        requests::done(&state.db, ctx.scope(), feature).await?;
+        return Ok(Json(view(&state, ctx.scope()).await?));
+    }
+    let Some(sandbox) = state.sandbox.as_ref() else {
         let why = "The code sandbox is installed in Administration, Server.";
         return Err(Error::new(ErrorKind::Conflict, why).into());
     };

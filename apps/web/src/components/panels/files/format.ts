@@ -1,3 +1,5 @@
+import { isEditable } from "@bragnan/client/edit";
+
 /** Human-readable size with binary units (what file managers show). */
 export function formatBytes(n: number): string {
   if (n < 1024) return `${n} B`;
@@ -13,12 +15,12 @@ export function formatBytes(n: number): string {
 
 /** How a file can be previewed inside the app. */
 export function previewKind(mime: string): "image" | "video" | "audio" | "pdf" | "text" | null {
-  if (mime === "image/svg+xml") return null;
+  // A drawing in SVG can hold a program: its text is shown, never the drawing.
+  if (isEditable(mime)) return "text";
   if (mime.startsWith("image/")) return "image";
   if (mime.startsWith("video/")) return "video";
   if (mime.startsWith("audio/")) return "audio";
   if (mime === "application/pdf") return "pdf";
-  if (mime === "text/plain" || mime === "text/markdown" || mime === "text/csv") return "text";
   return null;
 }
 

@@ -10,7 +10,7 @@ export { useAnswer, useWrite } from "../context";
 
 /** One line of text: its marks, and its formulas with the values of now. */
 export function Line({ children }: { children: string }) {
-  return <Words content={parseInline(children)} />;
+  return <Words content={parseInline(children, { app: true })} />;
 }
 
 /** Several lines: Markdown, where other views may be. */
