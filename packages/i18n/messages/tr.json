@@ -1797,7 +1797,10 @@
       "gone": "Bu dosya artık Dosyalar'da değil.",
       "broken": "Bu dosya 3D olarak gösterilemiyor.",
       "tooLarge": "Bu dosya burada gösterilemeyecek kadar büyük. 3D programında açmak için indirin.",
-      "noWebGL": "Bu tarayıcı bu sahneyi 3D olarak çizemiyor. Grafik hızlandırmasını açın veya Bragnan'ı başka bir tarayıcıda açın."
+      "noWebGL": "Bu tarayıcı bu sahneyi 3D olarak çizemiyor. Grafik hızlandırmasını açın veya Bragnan'ı başka bir tarayıcıda açın.",
+      "onAnother": "Bu model, telefonun kendi görünümü için çok ayrıntılı. Başka bir uygulamayla veya bilgisayarda Bragnan'da açın.",
+      "open": "Başka bir uygulamayla açın",
+      "turn": "Çevirmek için bir parmağınızı kaydırın."
     }
   },
   "memory": {

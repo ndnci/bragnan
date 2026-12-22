@@ -172,8 +172,13 @@
       "play": "Riproduci",
       "pause": "Pausa",
       "moment": "Momento della scena",
+      "nearer": "Più vicino",
+      "farther": "Più lontano",
       "firstView": "Torna alla prima vista",
       "gone": "Questo file non è più in File.",
+      "broken": "Questo file non può essere mostrato in 3D.",
+      "tooLarge": "Questo file è troppo grande per essere mostrato qui. Scaricalo per aprirlo in un programma 3D.",
+      "noWebGL": "Questo browser non può disegnare questa scena in 3D. Attiva l'accelerazione grafica o apri Bragnan in un altro browser.",
       "onAnother": "Questo modello è troppo dettagliato per la visualizzazione del telefono. Aprilo con un'altra app o con Bragnan su un computer.",
       "open": "Apri con un'altra app",
       "turn": "Scorri un dito per ruotarlo."

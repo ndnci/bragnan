@@ -1797,7 +1797,10 @@
       "gone": "Denne fil er ikke længere i Filer.",
       "broken": "Denne fil kan ikke vises i 3D.",
       "tooLarge": "Denne fil er for stor til at blive vist her. Download den for at åbne den i et 3D-program.",
-      "noWebGL": "Denne browser kan ikke tegne denne scene i 3D. Slå dens grafikacceleration til, eller åbn Bragnan i en anden browser."
+      "noWebGL": "Denne browser kan ikke tegne denne scene i 3D. Slå dens grafikacceleration til, eller åbn Bragnan i en anden browser.",
+      "onAnother": "Denne model er for detaljeret til telefonens egen visning. Åbn den med en anden app, eller i Bragnan på en computer.",
+      "open": "Åbn med en anden app",
+      "turn": "Stryg med fingeren for at dreje den rundt."
     }
   },
   "memory": {

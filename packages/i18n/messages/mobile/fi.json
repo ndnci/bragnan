@@ -172,8 +172,13 @@
       "play": "Toista",
       "pause": "Tauko",
       "moment": "Kohtauksen hetki",
+      "nearer": "Lähemmäs",
+      "farther": "Kauemmas",
       "firstView": "Takaisin ensimmäiseen näkymään",
       "gone": "Tämä tiedosto ei ole enää Tiedostot-kansiossa.",
+      "broken": "Tätä tiedostoa ei voida näyttää 3D-muodossa.",
+      "tooLarge": "Tämä tiedosto on liian suuri näytettäväksi täällä. Lataa se avataksesi sen 3D-ohjelmassa.",
+      "noWebGL": "Tämä selain ei pysty piirtämään tätä kohtausta 3D-muodossa. Ota käyttöön sen grafiikkakiihdytys tai avaa Bragnan toisessa selaimessa.",
       "onAnother": "Tämä malli on liian yksityiskohtainen puhelimen omaan näkymään. Avaa se toisella sovelluksella tai Bragnanissa tietokoneella.",
       "open": "Avaa toisella sovelluksella",
       "turn": "Liu'uta sormea kääntääksesi sitä."

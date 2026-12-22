@@ -172,8 +172,13 @@
       "play": "Oynat",
       "pause": "Dayandır",
       "moment": "Səhnənin anı",
+      "nearer": "Yaxınlaş",
+      "farther": "Uzaqlaş",
       "firstView": "İlk görünüşə qayıt",
       "gone": "Bu fayl artıq Fayllar bölməsində deyil.",
+      "broken": "Bu fayl 3D-də göstərilə bilməz.",
+      "tooLarge": "Bu fayl burada göstərilmək üçün çox böyükdür. 3D proqramında açmaq üçün yükləyin.",
+      "noWebGL": "Bu brauzer bu səhnəni 3D-də çəkə bilmir. Qrafik sürətləndirməni aktiv edin və ya Bragnan-ı başqa brauzerdə açın.",
       "onAnother": "Bu model telefonun öz görünüşü üçün çox detallıdır. Onu başqa bir tətbiq və ya kompüterdə Bragnan ilə açın.",
       "open": "Başqa tətbiq ilə aç",
       "turn": "Barmağınızı sürüşdürərək onu çevirin."

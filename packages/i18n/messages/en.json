@@ -1797,7 +1797,10 @@
       "gone": "This file is no longer in Files.",
       "broken": "This file cannot be shown in 3D.",
       "tooLarge": "This file is too large to be shown here. Download it to open it in a 3D program.",
-      "noWebGL": "This browser cannot draw this scene in 3D. Turn on its graphics acceleration, or open Bragnan in another browser."
+      "noWebGL": "This browser cannot draw this scene in 3D. Turn on its graphics acceleration, or open Bragnan in another browser.",
+      "onAnother": "This model is too detailed for the phone’s own view. Open it with another app, or in Bragnan on a computer.",
+      "open": "Open with another app",
+      "turn": "Slide a finger to turn it around."
     }
   },
   "memory": {
@@ -6539,8 +6542,7 @@
         "going_back": "It did not start: going back to the previous version"
       },
       "mainDomain": "Make {domain} the main domain"
-    },
-    "open": "Open Server to install it"
+    }
   },
   "avatar": {
     "change": "Change picture",

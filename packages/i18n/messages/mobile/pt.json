@@ -172,8 +172,13 @@
       "play": "Reproduzir",
       "pause": "Pausar",
       "moment": "Momento da cena",
+      "nearer": "Aproximar",
+      "farther": "Afastar",
       "firstView": "Voltar à primeira vista",
       "gone": "Este ficheiro já não está em Ficheiros.",
+      "broken": "Este ficheiro não pode ser exibido em 3D.",
+      "tooLarge": "Este ficheiro é muito grande para ser exibido aqui. Transfira-o para abri-lo num programa 3D.",
+      "noWebGL": "Este navegador não consegue desenhar esta cena em 3D. Ative a aceleração gráfica ou abra o Bragnan em outro navegador.",
       "onAnother": "Este modelo é demasiado detalhado para a visualização do próprio telemóvel. Abra-o com outra aplicação, ou no Bragnan num computador.",
       "open": "Abrir com outra aplicação",
       "turn": "Deslize um dedo para o rodar."

@@ -1797,7 +1797,10 @@
       "gone": "Ce fichier n'est plus dans Fichiers.",
       "broken": "Ce fichier ne peut pas être affiché en 3D.",
       "tooLarge": "Ce fichier est trop volumineux pour être affiché ici. Téléchargez-le pour l’ouvrir dans un programme 3D.",
-      "noWebGL": "Ce navigateur ne peut pas afficher cette scène en 3D. Activez son accélération graphique, ou ouvrez Bragnan dans un autre navigateur."
+      "noWebGL": "Ce navigateur ne peut pas afficher cette scène en 3D. Activez son accélération graphique, ou ouvrez Bragnan dans un autre navigateur.",
+      "onAnother": "Ce modèle est trop détaillé pour la vue du téléphone. Ouvrez-le avec une autre application, ou dans Bragnan sur un ordinateur.",
+      "open": "Ouvrir avec une autre application",
+      "turn": "Faites glisser un doigt pour le faire pivoter."
     }
   },
   "memory": {

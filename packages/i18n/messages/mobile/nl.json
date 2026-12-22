@@ -172,8 +172,13 @@
       "play": "Afspelen",
       "pause": "Pauze",
       "moment": "Moment van de scène",
+      "nearer": "Dichterbij",
+      "farther": "Verder",
       "firstView": "Terug naar het eerste aanzicht",
       "gone": "Dit bestand staat niet meer in Bestanden.",
+      "broken": "Dit bestand kan niet in 3D worden weergegeven.",
+      "tooLarge": "Dit bestand is te groot om hier te worden weergegeven. Download het om het in een 3D-programma te openen.",
+      "noWebGL": "Deze browser kan deze scène niet in 3D tekenen. Schakel de grafische versnelling in, of open Bragnan in een andere browser.",
       "onAnother": "Dit model is te gedetailleerd voor de eigen weergave van de telefoon. Open het met een andere app, of in Bragnan op een computer.",
       "open": "Openen met een andere app",
       "turn": "Veeg met een vinger om het te draaien."
