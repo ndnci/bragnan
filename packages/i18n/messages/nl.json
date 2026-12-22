@@ -6954,7 +6954,6 @@
     "save": "Controleren en opslaan"
   },
   "server": {
-    "open": "Open Server om het te installeren",
     "manager": {
       "none": "Deze installatie heeft geen beheerder: elk van deze onderdelen wordt toegevoegd met een opdracht, uitgevoerd op de server in de map waar Bragnan is geïnstalleerd (/opt/bragnan, tenzij je een andere hebt gekozen).",
       "silent": "De beheerder antwoordt niet. Controleer of de container draait met deze opdracht, op de server, in de map waar Bragnan is geïnstalleerd:",

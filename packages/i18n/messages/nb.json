@@ -6954,7 +6954,6 @@
     "save": "Sjekk og lagre"
   },
   "server": {
-    "open": "Åpne Server for å installere det",
     "manager": {
       "none": "Denne installasjonen har ingen manager: hver av disse delene legges til med en kommando, kjørt på serveren i mappen der Bragnan ble installert (/opt/bragnan, med mindre du valgte en annen).",
       "silent": "Manageren svarer ikke. Sjekk at dens container kjører med denne kommandoen, på serveren, i mappen der Bragnan ble installert:",
