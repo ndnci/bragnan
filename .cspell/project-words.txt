@@ -90,6 +90,7 @@ clamdcheck
 clientsecret
 cmark
 codegen
+codesign
 composertools
 composerwrap
 contenv
