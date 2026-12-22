@@ -320,7 +320,7 @@ function Backups({
       </div>
       {st && kept != null && (
         <p className="m-0 text-xs text-muted">
-          {t("kept", { count: kept, days: st.backups_kept_days, gb: st.backups_kept_gb })}
+          {t("kept", { count: kept, days: st.backups_kept_days ?? 0, gb: st.backups_kept_gb ?? 0 })}
         </p>
       )}
       {manager && <OptionRows id="backups" />}

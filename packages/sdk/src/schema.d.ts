@@ -4015,6 +4015,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/instance/state": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The version that answers, and whether the server is about to restart. */
+        get: operations["getInstanceState"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/invitations": {
         parameters: {
             query?: never;
@@ -4077,6 +4094,23 @@ export interface paths {
         post?: never;
         /** Revoke an invitation you sent or administer, or decline one addressed to you. */
         delete: operations["revokeInvitation"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invitations/{id}/link": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Another link for an invitation that waits. The link before it stops working. */
+        post: operations["renewInvitation"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -8309,7 +8343,11 @@ export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
         AcceptInvitation: {
-            display_name: string;
+            /** @description The whole name, from a client that does not know the two others: its first word is the first name. */
+            display_name?: string | null;
+            /** @description Required, unless `display_name` is sent. */
+            first_name?: string | null;
+            last_name?: string | null;
             locale: string;
             password: string;
             timezone: string;
@@ -9550,6 +9588,19 @@ export interface components {
             target_name?: string | null;
             target_type?: string | null;
         };
+        /** @description What installs itself. */
+        AutomaticUpdates: {
+            /** Format: date-time */
+            at?: string | null;
+            /** @description What would install a version: `manager`, `platform` (connected), or nothing here. */
+            by?: string | null;
+            /** @description The one that did not work here, and is not tried again by itself. */
+            failed?: string | null;
+            /** @description The clock the hour is read on (IANA name): the first administrator's. */
+            time_zone: string;
+            /** @description The version that installs itself at `at`, among those found. */
+            version?: string | null;
+        };
         Automation: {
             action: components["schemas"]["AutomationAction"];
             action_config: Record<string, never>;
@@ -9891,8 +9942,12 @@ export interface components {
             signer?: string | null;
         };
         BootstrapRequest: {
-            display_name: string;
+            /** @description The whole name, from a client that does not know the two others: its first word is the first name. */
+            display_name?: string | null;
             email: string;
+            /** @description Required, unless `display_name` is sent. */
+            first_name?: string | null;
+            last_name?: string | null;
             locale?: string;
             mode?: components["schemas"]["AutonomyMode"] | null;
             password: string;
@@ -10734,6 +10789,8 @@ export interface components {
             email: string;
             /** @description `admin`, `member` (default) or `viewer`. */
             role?: string | null;
+            /** @description Also send the link to the person, from the instance's outgoing email. */
+            send_email?: boolean;
             /**
              * Format: uuid
              * @description A shared workspace to join; without it, the role of who invites needs `people`.
@@ -11900,6 +11957,13 @@ export interface components {
              */
             sign_in_paths: string[];
         };
+        /** @description The server is about to stop: what is under way finishes, and nothing else starts. */
+        InstanceMaintenance: {
+            /** @description `update`, `restart` (Bragnan) or `reboot` (the server itself). */
+            kind: string;
+            /** @description The version that comes, for an update. */
+            version?: string | null;
+        };
         /** @description What is set together: a service, or one limit. */
         InstanceSetting: {
             fields: components["schemas"]["InstanceSettingField"][];
@@ -11985,6 +12049,11 @@ export interface components {
          * @enum {string}
          */
         InstanceSettingsGroupId: "services" | "sign_in" | "messaging" | "limits" | "network" | "models";
+        /** @description What every screen follows: the version that answers, and what is about to stop it. */
+        InstanceState: {
+            maintenance?: components["schemas"]["InstanceMaintenance"] | null;
+            version: string;
+        };
         Invitation: {
             /**
              * Format: uuid
@@ -11994,6 +12063,11 @@ export interface components {
             /** Format: date-time */
             created_at: string;
             email: string;
+            /**
+             * Format: date-time
+             * @description When its link was last sent by email.
+             */
+            emailed_at?: string | null;
             /** Format: date-time */
             expires_at: string;
             /** Format: uuid */
@@ -12004,6 +12078,15 @@ export interface components {
             /** Format: uuid */
             workspace_id?: string | null;
             workspace_name?: string | null;
+        };
+        InvitationEmail: {
+            /**
+             * @description Why not: `unavailable` (the instance cannot send email), `auth_failed`, `unreachable`,
+             *     `tls`, `rejected`, `not_allowed`…
+             */
+            reason?: string | null;
+            /** @description The mail server took the message. */
+            sent: boolean;
         };
         InvitationPreview: {
             /** @description Sign in to accept instead of creating an account. */
@@ -13136,6 +13219,7 @@ export interface components {
             domain: string;
         };
         NewInvitation: {
+            email?: components["schemas"]["InvitationEmail"] | null;
             invitation: components["schemas"]["Invitation"];
             /** @description Send this link to the person. It works once, for 7 days. */
             link: string;
@@ -14436,6 +14520,10 @@ export interface components {
         RenameTraining: {
             name: string;
         };
+        RenewInvitation: {
+            /** @description Also send the new link to the person, from the instance's outgoing email. */
+            send_email?: boolean;
+        };
         /** @description A topic with a request worth keeping in sight. */
         RequestCard: {
             /**
@@ -15090,6 +15178,12 @@ export interface components {
             domain: string;
             /** @enum {string} */
             kind: "main_domain";
+        } | {
+            /** @enum {string} */
+            kind: "restart";
+        } | {
+            /** @enum {string} */
+            kind: "reboot";
         };
         /**
          * @description Optional parts of an install, turned on and off with a click.
@@ -15141,7 +15235,7 @@ export interface components {
          * @description What a job is doing, or was doing when it stopped.
          * @enum {string}
          */
-        ServerJobStep: "preparing" | "verifying" | "backing_up" | "downloading" | "starting" | "going_back";
+        ServerJobStep: "preparing" | "verifying" | "finishing" | "backing_up" | "downloading" | "starting" | "going_back";
         /** @description What the manager sees of the machine and the install. */
         ServerStatus: {
             /** @description Backups are encrypted, with the vault key inside. */
@@ -15151,6 +15245,18 @@ export interface components {
              * @description How many backups are kept (`BACKUP_KEEP`); unknown from managers older than this field.
              */
             backups_kept?: number | null;
+            /**
+             * Format: int32
+             * @description The oldest backups kept, in days, and their total size, in GB; 0 for no limit.
+             */
+            backups_kept_days?: number;
+            /** Format: int32 */
+            backups_kept_gb?: number;
+            /**
+             * @description The manager can restart the machine: not where Docker runs without root. Older managers
+             *     cannot either.
+             */
+            can_reboot?: boolean;
             components: components["schemas"]["ServerComponentStatus"][];
             /** Format: int64 */
             disk_free_bytes: number;
@@ -16299,7 +16405,11 @@ export interface components {
             valid_to?: string | null;
         };
         UpdateMeRequest: {
+            /** @description The whole name, from a client that does not know the two others: its first word is the first name. */
             display_name?: string | null;
+            first_name?: string | null;
+            /** @description Empty for none. */
+            last_name?: string | null;
             locale?: string | null;
             onboarding_done?: boolean | null;
             preferences?: components["schemas"]["UpdatePreferencesRequest"] | null;
@@ -16361,6 +16471,7 @@ export interface components {
             name: string;
         };
         UpdatesDto: {
+            auto: components["schemas"]["AutomaticUpdates"];
             channel?: string | null;
             /** Format: date-time */
             checked_at?: string | null;
@@ -16460,8 +16571,10 @@ export interface components {
         };
         UserDto: {
             avatar: components["schemas"]["Avatar"];
+            /** @description The whole name: the first one, then the last one. */
             display_name: string;
             email: string;
+            first_name: string;
             /**
              * @description `false` for an account made by the sign-in provider that has not chosen a password yet:
              *     the changes that ask for the password need one first (`PUT /me/password`).
@@ -16469,6 +16582,8 @@ export interface components {
             has_password: boolean;
             /** Format: uuid */
             id: string;
+            /** @description Empty when they gave none. */
+            last_name: string;
             locale: string;
             mfa_enabled: boolean;
             onboarding_done: boolean;
@@ -27240,6 +27355,25 @@ export interface operations {
             };
         };
     };
+    getInstanceState: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstanceState"];
+                };
+            };
+        };
+    };
     listSentInvitations: {
         parameters: {
             query?: never;
@@ -27416,6 +27550,63 @@ export interface operations {
                 content?: never;
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    renewInvitation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RenewInvitation"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NewInvitation"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };
