@@ -32,6 +32,10 @@ its Conventional Commits.
   `--private=blank` and `bragnan private`.
 - **Private mode**, for the whole account, now deletes the steps and the log of a request with its messages. The answer stayed in the log.
 
+### Your name
+- **First name and last name are apart.** Bragnan calls you by the first. Existing names are split at the first space, without losing
+  anything: correct yours in **My Bragnan → Profile** if needed. The last name is optional.
+
 ### Approvals
 - **Similar requests come together**: five pages to open make one card, to answer at once or one by one. They came one after the other,
   and Bragnan stopped at each.

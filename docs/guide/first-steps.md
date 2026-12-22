@@ -4,7 +4,7 @@
 
 Open the one-time link the installer printed (`https://…/setup#token=…`). The token is in the
 part after `#`, which browsers never send to a server, so it does not end up in access logs. Give
-your email, a passphrase of at least 12 characters, your name and your language. The link then
+your email, a passphrase of at least 12 characters, your first name, your last name if you wish, and your language. The link then
 stops working.
 
 Lost it, or it expired? `./install.sh setup-link` (or `bragnan admin bootstrap-token` in the API

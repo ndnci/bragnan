@@ -148,7 +148,8 @@ test("a fresh instance with fictional data", async () => {
   const token = process.env.SETUP_TOKEN;
   expect(token, "SETUP_TOKEN").toBeTruthy();
   await page.goto(`/setup#token=${token}`);
-  await page.getByRole("textbox", { name: "Your name", exact: true }).fill("Alex Demo");
+  await page.getByRole("textbox", { name: "First name" }).fill("Alex");
+  await page.getByRole("textbox", { name: "Last name" }).fill("Demo");
   await page.getByRole("textbox", { name: "Email", exact: true }).fill(email);
   await page.getByRole("textbox", { name: "Password", exact: true }).fill(password);
   await page.getByRole("button", { name: "Create my instance" }).click();

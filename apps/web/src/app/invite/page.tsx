@@ -6,6 +6,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore, type FormEvent } from "react";
+import { NameFields } from "@/components/NameFields";
 import { AuthShell } from "@/components/AuthShell";
 import { api, keys, useAcceptMyInvitation, useMe } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
@@ -120,7 +121,7 @@ function NewAccount({ token, email }: { token: string; email: string }) {
   const t = useTranslations();
   const router = useRouter();
   const qc = useQueryClient();
-  const [displayName, setDisplayName] = useState("");
+  const [name, setName] = useState({ first: "", last: "" });
   const [password, setPassword] = useState("");
   const locale = useLocale();
   const [error, setError] = useState<unknown>(null);
@@ -136,7 +137,8 @@ function NewAccount({ token, email }: { token: string; email: string }) {
         api.POST("/api/v1/invitations/accept", {
           body: {
             token,
-            display_name: displayName,
+            first_name: name.first,
+            last_name: name.last,
             password,
             locale,
             timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC",
@@ -163,14 +165,7 @@ function NewAccount({ token, email }: { token: string; email: string }) {
         </Alert>
       )}
       <TextInput label={t("setup.email")} value={email} readOnly autoComplete="email" />
-      <TextInput
-        label={t("setup.displayName")}
-        value={displayName}
-        onChange={(e) => setDisplayName(e.currentTarget.value)}
-        error={errs.display_name}
-        required
-        autoComplete="name"
-      />
+      <NameFields name={name} onChange={setName} errors={errs} />
       <PasswordInput
         label={t("setup.password")}
         description={t("setup.passwordHelp")}

@@ -20,7 +20,7 @@ const account: DemoAccount = {
   responses: {
     // The real shape of `/me` (crates/api/src/routes/me.rs): the person in `user`.
     "GET /api/v1/me": recorded({
-      user: { id: "u1", display_name: "Alex Demo", locale: "en" },
+      user: { id: "u1", display_name: "Alex Demo", first_name: "Alex", last_name: "Demo", locale: "en" },
       agent: { name: "Bragnan" },
       workspaces: [],
       instance_halted: false,

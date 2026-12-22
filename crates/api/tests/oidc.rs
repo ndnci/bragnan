@@ -622,6 +622,7 @@ async fn the_expected_subject_becomes_the_first_administrator() {
     let me_ = me(&app, &session.0).await;
     assert_eq!(me_["user"]["email"], "grace@example.test");
     assert_eq!(me_["user"]["display_name"], "Grace Hopper");
+    assert_eq!(me_["user"]["last_name"], "Hopper");
     assert_eq!(me_["user"]["locale"], "fr");
     assert_eq!(me_["role"]["key"], "owner");
     assert_eq!(me_["user"]["has_password"], false);
@@ -702,8 +703,8 @@ async fn two_first_sign_ins_at_once_create_one_instance() {
 #[tokio::test]
 async fn the_provider_creates_accounts_only_when_the_operator_allows_it() {
     let idp = idp().await;
-    let bob =
-        json!({ "sub": "bob-at-idp", "email": "bob@example.test", "email_verified": true, "name": "Bob" });
+    let bob = json!({ "sub": "bob-at-idp", "email": "bob@example.test", "email_verified": true, "name": "Bob",
+            "given_name": "Bob Lee", "family_name": "Swagger" });
 
     // Off by default: a person the instance does not know stays out.
     let (app, db) = app(&idp, false).await;
@@ -736,7 +737,10 @@ async fn the_provider_creates_accounts_only_when_the_operator_allows_it() {
     let session = session_of(&h);
     let me_ = me(&app, &session.0).await;
     assert_eq!(me_["user"]["email"], "bob@example.test");
-    assert_eq!(me_["user"]["display_name"], "Bob");
+    // Its first and last names are taken as they are, not from the whole one.
+    assert_eq!(me_["user"]["first_name"], "Bob Lee");
+    assert_eq!(me_["user"]["last_name"], "Swagger");
+    assert_eq!(me_["user"]["display_name"], "Bob Lee Swagger");
     assert_eq!(me_["role"]["key"], "member");
     assert_eq!(me_["user"]["has_password"], false);
     assert_eq!(me_["workspaces"].as_array().unwrap().len(), 1);

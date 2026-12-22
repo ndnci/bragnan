@@ -31,7 +31,11 @@ pub struct MeDto {
 pub struct UserDto {
     pub id: Uuid,
     pub email: String,
+    /// The whole name: the first one, then the last one.
     pub display_name: String,
+    pub first_name: String,
+    /// Empty when they gave none.
+    pub last_name: String,
     pub locale: String,
     pub theme: String,
     pub timezone: String,
@@ -125,6 +129,8 @@ impl From<Me> for MeDto {
                 id: m.user.id,
                 email: m.user.email,
                 display_name: m.user.display_name,
+                first_name: m.user.first_name,
+                last_name: m.user.last_name,
                 locale: m.user.locale,
                 theme: m.user.theme,
                 timezone: m.user.timezone,
@@ -192,6 +198,10 @@ pub async fn get_me(State(state): State<AppState>, Authed(ctx): Authed) -> ApiRe
 
 #[derive(Deserialize, ToSchema, Default)]
 pub struct UpdateMeRequest {
+    pub first_name: Option<String>,
+    /// Empty for none.
+    pub last_name: Option<String>,
+    /// The whole name, from a client that does not know the two others: its first word is the first name.
     pub display_name: Option<String>,
     pub locale: Option<String>,
     pub theme: Option<String>,
@@ -223,6 +233,8 @@ pub async fn update_me(
         &state.db,
         ctx.scope(),
         ProfileUpdate {
+            first_name: req.first_name,
+            last_name: req.last_name,
             display_name: req.display_name,
             locale: req.locale,
             theme: req.theme,

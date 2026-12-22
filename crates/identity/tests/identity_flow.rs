@@ -17,7 +17,7 @@ fn input(token: &str) -> BootstrapInput {
         token: token.into(),
         email: "Admin@Example.test".into(),
         password: PW.into(),
-        display_name: "Ada".into(),
+        name: bragnan_identity::PersonName::split("Ada").unwrap(),
         locale: "fr".into(),
         timezone: "Europe/Paris".into(),
     }
@@ -197,7 +197,7 @@ fn first_admin(password: &str) -> bootstrap::FirstAdmin {
     bootstrap::FirstAdmin {
         email: "Owner@Example.test".into(),
         password: password.into(),
-        display_name: "Grace".into(),
+        name: bragnan_identity::PersonName::split("Grace").unwrap(),
         locale: "en".into(),
         timezone: "UTC".into(),
     }

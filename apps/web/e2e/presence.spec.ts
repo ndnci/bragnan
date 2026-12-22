@@ -86,7 +86,8 @@ test("first run: setup link creates the administrator", async () => {
   await expect(page.getByRole("heading", { name: "Welcome to Bragnan" })).toBeVisible();
   await expect(page.getByText("Open your setup link")).toBeVisible();
   const fillIn = async () => {
-    await page.getByRole("textbox", { name: "Your name", exact: true }).fill("Ada Lovelace");
+    await page.getByRole("textbox", { name: "First name" }).fill("Ada");
+    await page.getByRole("textbox", { name: "Last name" }).fill("Lovelace");
     await page.getByRole("textbox", { name: "Email", exact: true }).fill(email);
     await page.getByRole("textbox", { name: "Password", exact: true }).fill(password);
   };
@@ -2762,7 +2763,8 @@ test("people: a shared space, an invitation link, a new account and roles", asyn
   await expect(other.getByText("Ada Lovelace invites you to join Lovelace family as Member.")).toBeVisible();
   await expect(other).not.toHaveURL(/token=/);
   await expect(other.getByRole("textbox", { name: "Email" })).toHaveValue("byron@example.test");
-  await other.getByRole("textbox", { name: "Your name", exact: true }).fill("Lord Byron");
+  await other.getByRole("textbox", { name: "First name" }).fill("Lord");
+  await other.getByRole("textbox", { name: "Last name" }).fill("Byron");
   await other.getByRole("textbox", { name: "Password", exact: true }).fill("a long passphrase for the poet");
   await other.screenshot({ path: "e2e/.results/invite.png" });
   await other.getByRole("button", { name: "Create my account" }).click();

@@ -15,6 +15,7 @@ use serde::Serialize;
 use time::{Duration, OffsetDateTime};
 use uuid::Uuid;
 
+use crate::name::PersonName;
 use crate::session::{self, IssuedSession, SessionKind, SessionMeta};
 use crate::{bootstrap, password, validate};
 
@@ -394,7 +395,7 @@ async fn join(
 
 pub struct NewAccount {
     pub token: String,
-    pub display_name: String,
+    pub name: PersonName,
     pub password: String,
     pub locale: String,
     pub timezone: String,
@@ -408,7 +409,6 @@ pub async fn accept_new(
     session_ttl: Duration,
     meta: &SessionMeta,
 ) -> Result<IssuedSession, Error> {
-    let display_name = validate::display_name(&input.display_name)?;
     let locale = validate::locale(&input.locale)?;
     let timezone = validate::timezone(&input.timezone)?;
     let mut tx = db.system().begin().await.map_err(db_err)?;
@@ -428,13 +428,14 @@ pub async fn accept_new(
     let password_hash = password::hash(input.password).await?;
     let user = bragnan_core::ids::new_id();
     sqlx::query(
-        "INSERT INTO users (id, tenant_id, email, display_name, locale, timezone, password_hash, role_id)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, (SELECT role_id FROM invitations WHERE id = $8))",
+        "INSERT INTO users (id, tenant_id, email, first_name, last_name, locale, timezone, password_hash, role_id)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, (SELECT role_id FROM invitations WHERE id = $9))",
     )
     .bind(user)
     .bind(tenant)
     .bind(&email)
-    .bind(&display_name)
+    .bind(input.name.first())
+    .bind(input.name.last())
     .bind(&locale)
     .bind(&timezone)
     .bind(&password_hash)

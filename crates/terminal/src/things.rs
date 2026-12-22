@@ -227,7 +227,11 @@ pub async fn search_requests(client: &mut Client, words: &str, limit: u32, out: 
 /// Asks the assistant to look for a request; its own answer is the list.
 pub async fn find_requests(client: &mut Client, said: &str) -> Result<String> {
     let made = client
-        .call(Method::POST, "/api/v1/runs/find", Some(&json!({ "question": said })))
+        .call(
+            Method::POST,
+            "/api/v1/runs/find",
+            Some(&json!({ "question": said })),
+        )
         .await?;
     Ok(text(&made["run"], "id").to_owned())
 }

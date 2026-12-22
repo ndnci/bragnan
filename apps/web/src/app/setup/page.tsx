@@ -5,6 +5,7 @@ import { ApiError, unwrap } from "@bragnan/sdk";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState, useSyncExternalStore, type FormEvent } from "react";
+import { NameFields } from "@/components/NameFields";
 import { AuthShell } from "@/components/AuthShell";
 import { ModePicker } from "@/components/ModePicker";
 import { api, useOidcStatus, useSetupStatus } from "@/lib/api";
@@ -27,7 +28,7 @@ export default function SetupPage() {
   const [missing, setMissing] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [displayName, setDisplayName] = useState("");
+  const [name, setName] = useState({ first: "", last: "" });
   const [picked, setPicked] = useState<AutonomyMode | null>(null);
   const locale = useLocale();
   const [error, setError] = useState<unknown>(null);
@@ -82,7 +83,8 @@ export default function SetupPage() {
             token: token.trim(),
             email,
             password,
-            display_name: displayName,
+            first_name: name.first,
+            last_name: name.last,
             locale,
             timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC",
             mode,
@@ -132,14 +134,7 @@ export default function SetupPage() {
           required
           autoComplete="off"
         />
-        <TextInput
-          label={t("setup.displayName")}
-          value={displayName}
-          onChange={(e) => setDisplayName(e.currentTarget.value)}
-          error={errs.display_name}
-          required
-          autoComplete="name"
-        />
+        <NameFields name={name} onChange={setName} errors={errs} />
         <TextInput
           label={t("setup.email")}
           type="email"

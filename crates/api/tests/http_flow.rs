@@ -160,6 +160,63 @@ async fn full_web_and_mobile_flow() {
         json!({ "steps_open": false, "cards_open": true, "cards_hours": 0, "learning": "instance", "topics": "instance" })
     );
 
+    // The two names, and the whole one from a client that does not know them (ADR-0120).
+    for (patch, whole, first, last) in [
+        (
+            json!({ "last_name": "Lovelace" }),
+            "Ada Lovelace",
+            "Ada",
+            "Lovelace",
+        ),
+        (
+            json!({ "first_name": "Ada Augusta" }),
+            "Ada Augusta Lovelace",
+            "Ada Augusta",
+            "Lovelace",
+        ),
+        (
+            json!({ "theme": "dark" }),
+            "Ada Augusta Lovelace",
+            "Ada Augusta",
+            "Lovelace",
+        ),
+        (
+            json!({ "display_name": "Grace van Hopper" }),
+            "Grace van Hopper",
+            "Grace",
+            "van Hopper",
+        ),
+        (json!({ "first_name": "Ada", "last_name": "" }), "Ada", "Ada", ""),
+    ] {
+        let (s, _, b) = call(
+            &app,
+            json_req("PATCH", "/api/v1/me", patch.clone())
+                .header(header::COOKIE, &cookie)
+                .header("x-csrf-token", &csrf)
+                .body(Body::from(patch.to_string()))
+                .unwrap(),
+        )
+        .await;
+        assert_eq!(s, StatusCode::OK, "{patch}");
+        let u = &b["user"];
+        assert_eq!(
+            (&u["display_name"], &u["first_name"], &u["last_name"]),
+            (&json!(whole), &json!(first), &json!(last))
+        );
+    }
+    let nameless = json!({ "first_name": " " });
+    let (s, _, b) = call(
+        &app,
+        json_req("PATCH", "/api/v1/me", nameless.clone())
+            .header(header::COOKIE, &cookie)
+            .header("x-csrf-token", &csrf)
+            .body(Body::from(nameless.to_string()))
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+    assert!(b.to_string().contains("first_name"), "{b}");
+
     // How answers are shown is kept with the account, and other changes leave it alone.
     for (patch, open) in [
         (json!({ "preferences": { "steps_open": true } }), true),
