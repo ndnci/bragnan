@@ -12,6 +12,9 @@ its Conventional Commits.
   hint that went away with the pointer; it says where to run it.
 - **Backups** shows how many are kept on this server, instead of always "seven". The voice models screen opens
   Server, which installs the voice service, instead of naming variables.
+- **The limits named in the texts are the ones applied**: 47 numbers were written by hand in every language,
+  and could go on saying an old one. They now come from one list, checked against the code, and are written
+  as each language writes numbers.
 
 ### Security
 - **Addresses the outbound guard missed**: requests to a few special-use ranges (deprecated IPv6

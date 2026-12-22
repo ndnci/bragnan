@@ -188,6 +188,11 @@ its whole desktop session went down with them. These rules are not optional eith
   is meant to be in another language (sample translations in tests or examples) gets a
   `cspell:ignore` comment at the top of its file listing those words, never an entry in the
   project words.
+- **A text never repeats a number of the code** (a limit, a delay, a size): it writes `{$documentMb}`,
+  and the number is in `contracts/limits.json`, which says where the code has it. The catalog gets
+  it when it is loaded, written as its language writes numbers; `packages/i18n/src/limits.test.ts`
+  compares both. What changes from one instance or one moment to another stays an ordinary value,
+  `{count}`, given by the screen.
 - Commit messages and pull request titles follow Conventional Commits:
   `type(scope): summary`, with type one of feat, fix, docs, style, refactor, perf, test, build,
   ci, chore or revert. The **PR title** check enforces it on the title, which becomes the squash

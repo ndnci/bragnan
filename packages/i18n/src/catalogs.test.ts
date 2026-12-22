@@ -3,11 +3,13 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { direction, localeNames, locales, negotiateLocale } from "./index";
+import { withLimits } from "./limits";
 
 type Tree = { [k: string]: string | Tree };
 
 function load(locale: string, app = ""): Tree {
-  return JSON.parse(readFileSync(join(__dirname, "..", "messages", app, `${locale}.json`), "utf8")) as Tree;
+  const path = join(__dirname, "..", "messages", app, `${locale}.json`);
+  return withLimits(JSON.parse(readFileSync(path, "utf8")) as Tree, locale);
 }
 
 function flatten(tree: Tree, prefix = ""): Map<string, string> {

@@ -95,7 +95,7 @@ function put(value, path, text) {
 }
 
 /** The values a text fills in and its tags: a corrected text must keep exactly the same ones. */
-const marks = (text) => JSON.stringify((text.match(/\{\s*\w+|<\/?\w+>/g) ?? []).sort());
+const marks = (text) => JSON.stringify((text.match(/\{\s*\$?\w+|<\/?\w+>/g) ?? []).sort());
 
 /** Gives the new texts the register and the words the rest of the interface has. */
 async function reread(code, english, before, translated) {
