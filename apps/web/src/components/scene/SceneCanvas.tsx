@@ -30,7 +30,7 @@ export interface SceneCanvasProps {
   look: Look;
   dark: boolean;
   /** The moment shown, in seconds; moved on here while it plays. */
-  time: RefObject<number>;
+  timeRef: RefObject<number>;
   playing: boolean;
   /** Said from time to time while it plays, and when it reaches the end. */
   onTime: (seconds: number) => void;
@@ -153,16 +153,17 @@ function free(object: THREE.Object3D) {
 function Stage({
   drawn,
   look,
-  time,
+  timeRef,
   playing,
   onTime,
-}: Pick<SceneCanvasProps, "look" | "time" | "playing" | "onTime"> & { drawn: Drawn }) {
-  const { camera, size, invalidate } = useThree();
+}: Pick<SceneCanvasProps, "look" | "timeRef" | "playing" | "onTime"> & { drawn: Drawn }) {
+  const { get, size, invalidate } = useThree();
   const said = useRef(0);
 
   useLayoutEffect(() => {
     const { center, radius } = drawn.bounds;
     const eye = eyeOf(look, drawn.bounds, size.width / Math.max(1, size.height));
+    const { camera } = get();
     camera.up.set(0, 0, 1);
     camera.position.set(...eye);
     camera.lookAt(...center);
@@ -173,22 +174,22 @@ function Stage({
     lens.far = far + radius * 60;
     lens.updateProjectionMatrix();
     invalidate();
-  }, [camera, drawn, look, size, invalidate]);
+  }, [get, drawn, look, size, invalidate]);
 
   useEffect(() => invalidate(), [playing, invalidate]);
 
   useFrame((_, passed) => {
     if (playing) {
       // A tab that slept does not jump to the end.
-      time.current = Math.min(drawn.seconds, time.current + Math.min(passed, 0.1));
+      timeRef.current = Math.min(drawn.seconds, timeRef.current + Math.min(passed, 0.1));
       said.current += passed;
-      if (said.current > 0.1 || time.current >= drawn.seconds) {
+      if (said.current > 0.1 || timeRef.current >= drawn.seconds) {
         said.current = 0;
-        onTime(time.current);
+        onTime(timeRef.current);
       }
-      if (time.current < drawn.seconds) invalidate();
+      if (timeRef.current < drawn.seconds) invalidate();
     }
-    drawn.show(time.current);
+    drawn.show(timeRef.current);
   });
   return <primitive object={drawn.object} />;
 }

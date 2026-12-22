@@ -123,7 +123,7 @@ export function SceneView({
   const onBroken = useCallback(() => setBroken(true), []);
 
   const [look, setLook] = useState<Look>(FIRST_LOOK);
-  const time = useRef(0);
+  const timeRef = useRef(0);
   const [moment, setMoment] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [modelLasts, setModelLasts] = useState(0);
@@ -136,11 +136,11 @@ export function SceneView({
     [lasts],
   );
   const pick = (seconds: number) => {
-    time.current = seconds;
+    timeRef.current = seconds;
     setMoment(seconds);
   };
   const play = () => {
-    if (!playing && time.current >= lasts) pick(0);
+    if (!playing && timeRef.current >= lasts) pick(0);
     setPlaying(!playing);
   };
 
@@ -151,9 +151,9 @@ export function SceneView({
     let last = performance.now();
     const timer = setInterval(() => {
       const now = performance.now();
-      time.current = Math.min(lasts, time.current + (now - last) / 1000);
+      timeRef.current = Math.min(lasts, timeRef.current + (now - last) / 1000);
       last = now;
-      onTime(time.current);
+      onTime(timeRef.current);
     }, 50);
     return () => clearInterval(timer);
   }, [drawnByHand, playing, lasts, onTime]);
@@ -213,7 +213,7 @@ export function SceneView({
               model={model}
               look={look}
               dark={dark}
-              time={time}
+              timeRef={timeRef}
               moment={moment}
               playing={playing}
               onTime={onTime}
