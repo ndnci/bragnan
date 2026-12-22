@@ -3217,7 +3217,7 @@ test("server: add the antivirus through the manager, back up, and keep a ClamAV 
 test("server: without gVisor, the sandbox shows the whole command to run, with a button to copy it", async () => {
   await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
   // The same server, without gVisor.
-  await page.route("**/api/v1/server", async (route) => {
+  await page.route("**/api/v1/admin/server", async (route) => {
     const response = await route.fetch();
     const server = await response.json();
     server.status.gvisor = false;
@@ -3225,7 +3225,7 @@ test("server: without gVisor, the sandbox shows the whole command to run, with a
       if (part.component === "sandbox") Object.assign(part, { installed: false, running: false });
     await route.fulfill({ response, json: server });
   });
-  // Loaded again: what the story before read of this server is kept for a few seconds.
+  // The page still holds the server it read before.
   await page.reload();
   await openAccount("Administration");
   const dialog = page.getByRole("dialog");
@@ -3240,7 +3240,7 @@ test("server: without gVisor, the sandbox shows the whole command to run, with a
   // How many backups are kept is this server's own number.
   await expect(dialog.getByText("keeps the 5 latest ones")).toBeVisible();
   await page.screenshot({ path: "e2e/.results/server-no-gvisor.png" });
-  await page.unroute("**/api/v1/server");
+  await page.unroute("**/api/v1/admin/server");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
