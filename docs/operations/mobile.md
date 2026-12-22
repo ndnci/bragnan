@@ -3,7 +3,9 @@
 [`apps/mobile`](../../apps/mobile) is the Bragnan app for iOS and Android, built with Expo. It connects straight to
 your instance: no account elsewhere, no relay for content. It has these screens:
 
-- **Assistant.** Type or talk; the reply streams in, with its steps and the approvals it asks for.
+- **Assistant.** Type or talk to the sphere; the reply streams in, with its steps and the approvals it asks for, and a
+  hologram shows what it is doing. The message box takes photos, pictures from the camera, files and long pastes, a deep
+  research, a model and limits for the request, a dictation or a whole conversation by voice, as on the web.
   Several requests go on at once: a pill above the message box opens their cards, one per topic.
 - **Inbox.** Approvals waiting for an answer, and notifications.
 - **Tasks.** Add, tick off and reopen tasks.
@@ -86,7 +88,8 @@ the code, but it cannot open `localhost`. Set `BRAGNAN_PUBLIC_URL=http://<your c
 in `.env` and start `make dev` again: `make mobile` tells you the address, and whether the instance
 announces it. The phone and the computer must be on the same network, with ports 3000 and 8081 open.
 
-**What Expo Go cannot show.** Notifications need a build of the app ([Building the app](#building-the-app)).
+**What Expo Go cannot show.** Notifications and the phone's own speech recognition need a build of the app
+([Building the app](#building-the-app)). In Expo Go, choose the instance's voice to talk, or dictate with the keyboard.
 Expo Go also lays the screens out by the phone's own language: to see Arabic from right to left, set
 the phone to Arabic, not only the account.
 
@@ -129,11 +132,13 @@ publish an official build from this repository.
 
 The app follows the person's voice setting:
 
-- **This phone's speech.** The keyboard's microphone dictates, and the phone's own voice reads the
-  answers.
-- **Your instance's voice, or a provider.** The app records while the person holds the button. It
-  sends the recording (`audio/mp4`) to the instance to be transcribed, and plays the speech the
-  instance returns.
+- **This phone's speech.** The phone's speech recognition writes what is said, and its own voice reads
+  the answers. Recognition may send the voice to Apple or Google: the app says so before the first use.
+- **Your instance's voice, or a provider.** The app records, sends the recording (`audio/mp4`) to the
+  instance to be transcribed, and plays the speech the instance returns.
+
+The microphone of the message box dictates. **Talk with Bragnan**, or a touch on the sphere, starts a conversation:
+a silence sends what was said, and the answer is read aloud.
 
 Recordings are deleted from the phone after sending. The instance does not store them
 ([voice.md](voice.md)).

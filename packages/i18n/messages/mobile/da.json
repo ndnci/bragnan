@@ -53,16 +53,18 @@
     "waiting": "Venter på dit svar",
     "failed": "Det virkede ikke: {error}",
     "cancelled": "Stoppet.",
-    "talk": "Hold for at tale",
-    "listening": "Lytter… slip for at sende",
-    "transcribing": "Konverterer din stemme til tekst…",
     "dictate": "Brug dit tastaturs mikrofon til at diktere.",
     "micDenied": "Tillad mikrofonen for at tale med din assistent.",
     "codeOmitted": "(kode vist på skærmen)",
-    "atLimit": "Pauseret ved en grænse, med alt hvad den har fundet indtil videre.",
-    "atLimitOwn": "Pauseret ved budgettet eller den tid, den fik, med alt hvad den har fundet indtil videre. Forhøj dem i Bragnan på nettet, eller spørg efter hvad den har.",
-    "more": "Giv den mere",
-    "conclude": "Giv mig hvad du har"
+    "touch": "Tryk for at tale, træk for at dreje.",
+    "add": "Føj til denne besked",
+    "photos": "Billeder",
+    "camera": "Kamera",
+    "voiceMode": "Tal med Bragnan",
+    "mic": "Dikter",
+    "voicePrivacy": "Telefonens talegenkendelse kan sende det, du siger, til Apple eller Google. Vil du beholde din stemme derhjemme, så vælg din instans’ stemme i indstillingerne.",
+    "voiceFailed": "Talegenkendelsen svarede ikke. Prøv igen, eller vælg en anden stemme i indstillingerne.",
+    "cameraDenied": "Tillad kameraet for at tage et billede."
   },
   "cards": {
     "title": "Anmodninger",
@@ -309,6 +311,9 @@
     "add": "Par en anden instans",
     "forget": "Glem på denne telefon",
     "forgetBody": "Denne telefons session på {host} er afsluttet, og dens tokens er slettet her.",
+    "display": "Visning",
+    "tabNames": "Navne under ikonerne",
+    "guideAgain": "Vis rundturen igen",
     "notifications": "Notifikationer",
     "notify": "Giv mig besked på denne telefon",
     "pushPrivacy": "Notifikationer siger kun, at der er sket noget. Du læser dem i appen, direkte fra din instans.",
@@ -375,5 +380,12 @@
     "stop": "Stop",
     "stopOf": "Stop hjælper {number}",
     "shown": "{shown} af {total}, de i arbejde først"
+  },
+  "guide": {
+    "skip": "Spring over",
+    "sphere": "Dens farve og bevægelse viser, hvad den laver. Tryk på kuglen for at tale, eller drej den med fingeren.",
+    "composer": "Bed om hvad som helst her. Knappen + tilføjer billeder, filer eller dybdegående research, og mikrofonen skriver det, du siger. Mens den arbejder, vises det, den laver, over kuglen.",
+    "tabsTitle": "Og alt det andet",
+    "tabs": "Din indbakke, dine opgaver og dine filer. Det sidste ikon åbner hukommelsen og indstillingerne, hvor du kan vise navnene på ikonerne."
   }
 }

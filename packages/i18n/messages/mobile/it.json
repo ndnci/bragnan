@@ -53,16 +53,18 @@
     "waiting": "In attesa della tua risposta",
     "failed": "Non ha funzionato: {error}",
     "cancelled": "Fermato.",
-    "talk": "Tieni premuto per parlare",
-    "listening": "Ti ascolto… rilascia per inviare",
-    "transcribing": "Trasformo la tua voce in testo…",
     "dictate": "Usa il microfono della tastiera per dettare.",
     "micDenied": "Consenti il microfono per parlare con il tuo assistente.",
     "codeOmitted": "(codice mostrato a schermo)",
-    "atLimit": "In pausa a un limite, con tutto ciò che ha trovato finora.",
-    "atLimitOwn": "In pausa per il budget o il tempo assegnato, con tutto ciò che ha trovato finora. Aumentali su Bragnan sul web, o chiedi cosa ha.",
-    "more": "Dagli di più",
-    "conclude": "Dammi quello che hai"
+    "touch": "Toccala per parlare, trascinala per farla girare.",
+    "add": "Aggiungi a questo messaggio",
+    "photos": "Foto",
+    "camera": "Fotocamera",
+    "voiceMode": "Parla con Bragnan",
+    "mic": "Detta",
+    "voicePrivacy": "Il riconoscimento vocale di questo telefono può inviare ciò che dici ad Apple o a Google. Per tenere la tua voce a casa, scegli la voce della tua istanza nelle impostazioni.",
+    "voiceFailed": "Il riconoscimento vocale non ha risposto. Riprova o scegli un’altra voce nelle impostazioni.",
+    "cameraDenied": "Consenti la fotocamera per scattare una foto."
   },
   "cards": {
     "title": "Richieste",
@@ -309,6 +311,9 @@
     "add": "Abbina un’altra istanza",
     "forget": "Dimentica su questo telefono",
     "forgetBody": "La sessione di questo telefono su {host} viene chiusa e i suoi token vengono eliminati qui.",
+    "display": "Schermo",
+    "tabNames": "Nomi sotto le icone",
+    "guideAgain": "Rivedi la guida",
     "notifications": "Notifiche",
     "notify": "Avvisami su questo telefono",
     "pushPrivacy": "Le notifiche dicono solo che è successo qualcosa. Le leggi nell’app, direttamente dalla tua istanza.",
@@ -375,5 +380,12 @@
     "stop": "Ferma",
     "stopOf": "Ferma aiutante {number}",
     "shown": "{shown} di {total}, prima quelli al lavoro"
+  },
+  "guide": {
+    "skip": "Salta",
+    "sphere": "Il colore e i movimenti mostrano che cosa sta facendo. Toccala per parlare, o girala con il dito.",
+    "composer": "Chiedi quello che vuoi qui. Il + aggiunge foto, file o una ricerca approfondita, e il microfono scrive quello che dici. Mentre lavora, quello che fa appare sopra la sfera.",
+    "tabsTitle": "E tutto il resto",
+    "tabs": "La posta in arrivo, le attività e i file. L’ultima icona apre la memoria e le impostazioni, dove puoi mostrare i nomi di queste icone."
   }
 }

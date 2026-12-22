@@ -53,16 +53,18 @@
     "waiting": "Cavabınızı gözləyir",
     "failed": "İşləmədi: {error}",
     "cancelled": "Dayandırıldı.",
-    "talk": "Danışmaq üçün basılı saxlayın",
-    "listening": "Dinlənir… göndərmək üçün buraxın",
-    "transcribing": "Səsiniz mətnə çevrilir…",
     "dictate": "Diktə etmək üçün klaviaturanızın mikrofonundan istifadə edin.",
     "micDenied": "Köməkçinizlə danışmaq üçün mikrofonuna icazə verin.",
     "codeOmitted": "(ekranda göstərilən kod)",
-    "atLimit": "Məhdudiyyətə çatdı, indiyə qədər tapdığı hər şeylə dayandırıldı.",
-    "atLimitOwn": "Büdcəyə və ya verilən vaxta çatdı, indiyə qədər tapdığı hər şeylə dayandırıldı. Onları vebdə Bragnan'da artırın və ya onun nəyə sahib olduğunu soruşun.",
-    "more": "Ona daha çox verin",
-    "conclude": "Nəyiniz varsa verin"
+    "touch": "Danışmaq üçün toxunun, çevirmək üçün sürükləyin.",
+    "add": "Bu mesaja əlavə et",
+    "photos": "Fotolar",
+    "camera": "Kamera",
+    "voiceMode": "Bragnan ilə danış",
+    "mic": "Diktə et",
+    "voicePrivacy": "Bu telefonun nitq tanıması dediklərinizi Apple və ya Google-a göndərə bilər. Səsinizin sizdə qalması üçün parametrlərdə nüsxənizin səsini seçin.",
+    "voiceFailed": "Nitq tanıma cavab vermədi. Yenidən cəhd edin və ya parametrlərdə başqa səs seçin.",
+    "cameraDenied": "Şəkil çəkmək üçün kameraya icazə verin."
   },
   "cards": {
     "title": "Sorğular",
@@ -309,6 +311,9 @@
     "add": "Başqa bir nüsxəni qoşun",
     "forget": "Bu telefonda unut",
     "forgetBody": "{host} üzərindəki bu telefon sessiyası sonlandırıldı və tokenləri buradan silindi.",
+    "display": "Görünüş",
+    "tabNames": "İkonların altında adlar",
+    "guideAgain": "Bələdçini yenidən göstər",
     "notifications": "Bildirişlər",
     "notify": "Bu telefonda mənə bildir",
     "pushPrivacy": "Bildirişlər yalnız bir şeyin baş verdiyini deyir. Onları tətbiqdə, birbaşa nüsxənizdən oxuyursunuz.",
@@ -375,5 +380,12 @@
     "stop": "Dayandırın",
     "stopOf": "Köməkçi {number}-i dayandırın",
     "shown": "{shown} / {total}, işdə olanlar birinci"
+  },
+  "guide": {
+    "skip": "Keç",
+    "sphere": "Onun rəngi və hərəkəti nə etdiyini göstərir. Danışmaq üçün kürəyə toxunun və ya onu barmağınızla çevirin.",
+    "composer": "Burada istədiyinizi soruşun. + düyməsi foto, fayl və ya dərin araşdırma əlavə edir, mikrofon isə dediklərinizi yazır. İşləyərkən nə etdiyi kürənin üstündə görünür.",
+    "tabsTitle": "Və qalan hər şey",
+    "tabs": "Gələn qutunuz, tapşırıqlarınız və fayllarınız. Sonuncu ikon yaddaşı və parametrləri açır, orada bu ikonların adlarını göstərə bilərsiniz."
   }
 }

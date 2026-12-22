@@ -14,7 +14,8 @@ import { ApiError, unwrap } from "@bragnan/sdk";
 import { readText, saveText } from "@/native";
 import { useApi, useApp } from "@/state";
 import { MONO } from "@/ui/fonts";
-import { AboveKeyboard, Button, Loading, Note } from "@/ui/kit";
+import { AboveKeyboard, Button, Note } from "@/ui/kit";
+import { SkeletonText } from "@/ui/Skeleton";
 import { useTheme } from "@/ui/theme";
 
 export default function FileScreen() {
@@ -56,7 +57,7 @@ export default function FileScreen() {
           ) : content === null ? (
             <Note tone="warn">{t("notUtf8")}</Note>
           ) : (
-            <Loading />
+            <SkeletonText />
           )}
         </View>
       )}

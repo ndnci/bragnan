@@ -17,6 +17,7 @@
   "dependencies": {
     "@bragnan/client": "workspace:*",
     "@bragnan/i18n": "workspace:*",
+    "@bragnan/presence": "workspace:*",
     "@bragnan/sdk": "workspace:*",
     "@formatjs/intl-locale": "5.5.3",
     "@formatjs/intl-pluralrules": "7.2.1",
@@ -31,6 +32,9 @@
     "expo-device": "58.0.5",
     "expo-document-picker": "58.0.5",
     "expo-file-system": "58.0.18",
+    "expo-gl": "58.0.4",
+    "expo-haptics": "58.0.8",
+    "expo-image-picker": "58.0.10",
     "expo-linking": "58.0.17",
     "expo-localization": "58.0.5",
     "expo-notifications": "58.1.12",
@@ -38,6 +42,7 @@
     "expo-secure-store": "58.0.4",
     "expo-sharing": "58.0.24",
     "expo-speech": "58.0.4",
+    "expo-speech-recognition": "58.2.0",
     "expo-splash-screen": "58.0.15",
     "expo-status-bar": "58.0.6",
     "react": "19.3.0",
@@ -46,11 +51,13 @@
     "react-native-safe-area-context": "5.11.1",
     "react-native-screens": "4.31.0",
     "react-native-svg": "15.16.0",
+    "three": "0.187.0",
     "use-intl": "4.16.2"
   },
   "devDependencies": {
     "@react-native/metro-config": "0.88.2",
     "@types/react": "19.3.3",
+    "@types/three": "0.187.0",
     "typescript": "6.0.3"
   }
 }

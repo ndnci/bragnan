@@ -16,31 +16,32 @@ export interface Theme {
   chart: readonly string[];
 }
 
+/** The colours of the web app (apps/web/src/app/globals.css); its lines, made solid. */
 const light: Theme = {
-  bg: "#f7f6f3",
+  bg: "#f4f3f9",
   surface: "#ffffff",
-  text: "#1c1b19",
-  muted: "#6b6862",
-  line: "#e4e1db",
-  accent: "#4b3fc4",
+  text: "#25223a",
+  muted: "#6b6880",
+  line: "#dfdde9",
+  accent: "#5b4bbd",
   accentText: "#ffffff",
-  danger: "#b3261e",
-  warn: "#8a5a00",
-  ok: "#3f7d58",
+  danger: "#b4303c",
+  warn: "#8a5920",
+  ok: "#1f7a60",
   chart: chartColors.light,
 };
 
 const dark: Theme = {
-  bg: "#14121f",
-  surface: "#1f1c2e",
-  text: "#ecebe7",
-  muted: "#a29f98",
-  line: "#34314a",
+  bg: "#0b0d13",
+  surface: "#141722",
+  text: "#f1f0f7",
+  muted: "#9194a7",
+  line: "#262936",
   accent: "#b9b1ff",
-  accentText: "#14121f",
-  danger: "#ffb4ab",
-  warn: "#f0c36b",
-  ok: "#6fbf8b",
+  accentText: "#0b0d13",
+  danger: "#f2a0a7",
+  warn: "#e5b97f",
+  ok: "#87d5ba",
   chart: chartColors.dark,
 };
 

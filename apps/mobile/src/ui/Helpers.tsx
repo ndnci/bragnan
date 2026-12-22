@@ -24,7 +24,9 @@ export function Helpers({ runId, busy }: { runId: string; busy: boolean }) {
   const { data } = useQuery({
     queryKey,
     queryFn: () =>
-      unwrap(api.GET("/api/v1/runs/{id}/helpers", { params: { path: { id: runId }, query: { limit: 100 } } })),
+      unwrap(
+        api.GET("/api/v1/runs/{id}/helpers", { params: { path: { id: runId }, query: { limit: 100 } } }),
+      ),
     refetchInterval: busy ? 3000 : false,
   });
   if (!data || data.totals.all === 0) return null;
@@ -52,9 +54,13 @@ export function Helpers({ runId, busy }: { runId: string; busy: boolean }) {
             <View key={h.id} style={[styles.row, { borderColor: theme.line }]}>
               <View style={styles.said}>
                 <Text style={[styles.name, { color: theme.text }]}>
-                  {h.goal ? t("named", { number: h.number, goal: h.goal }) : t("nameless", { number: h.number })}
+                  {h.goal
+                    ? t("named", { number: h.number, goal: h.goal })
+                    : t("nameless", { number: h.number })}
                 </Text>
-                <Note>{t(`state.${h.cancel_requested && LIVE.includes(h.status) ? "stopping" : h.status}`)}</Note>
+                <Note>
+                  {t(`state.${h.cancel_requested && LIVE.includes(h.status) ? "stopping" : h.status}`)}
+                </Note>
               </View>
               {LIVE.includes(h.status) && !h.cancel_requested && (
                 <Button

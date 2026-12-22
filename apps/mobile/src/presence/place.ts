@@ -1,0 +1,56 @@
+/** Where the sphere, its hologram and the words go on the home screen, in points from its corner. */
+import type { Box } from "@bragnan/presence/projection";
+
+export interface Screen {
+  width: number;
+  height: number;
+  /** What the phone keeps at the top (the clock, the camera). */
+  top: number;
+  /** The composer, at the bottom. */
+  composer: number;
+}
+
+export interface Places {
+  orb: Box;
+  /** Null where there is no room for it, as above an open keyboard. */
+  hologram: Box | null;
+  /** Where the greeting, or the conversation, starts. */
+  words: number;
+}
+
+/** The hologram is drawn on a sheet of these proportions (packages/presence, pen.ts). */
+const SHEET = 640 / 400;
+/** Less room than this between the top and the composer: only the sphere stays. */
+const TIGHT = 380;
+
+const square = (middle: number, top: number, size: number): Box => ({
+  left: middle - size / 2,
+  top,
+  width: size,
+  height: size,
+});
+
+export function placesOf(s: Screen, talking: boolean, projecting: boolean): Places {
+  const middle = s.width / 2;
+  const room = Math.max(0, s.height - s.top - s.composer);
+  if (!talking) {
+    const size = Math.max(72, Math.min(s.width * 0.62, room * 0.48, 340));
+    // A little above the middle: the greeting is under it.
+    const top = s.top + Math.max(8, (room - size) * 0.42);
+    return { orb: square(middle, top, size), hologram: null, words: top + size + Math.min(32, room * 0.05) };
+  }
+  if (!projecting || room < TIGHT) {
+    const size = room < TIGHT ? 52 : 92;
+    return { orb: square(middle, s.top + 8, size), hologram: null, words: s.top + size + 18 };
+  }
+  const height = Math.min(room * 0.27, (s.width - 40) / SHEET, 210);
+  const hologram = {
+    left: middle - (height * SHEET) / 2,
+    top: s.top + 4,
+    width: height * SHEET,
+    height,
+  };
+  const size = 68;
+  const top = hologram.top + height + 6;
+  return { orb: square(middle, top, size), hologram, words: top + size + 10 };
+}

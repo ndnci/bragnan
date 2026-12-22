@@ -53,16 +53,18 @@
     "waiting": "Waiting for your answer",
     "failed": "It did not work: {error}",
     "cancelled": "Stopped.",
-    "talk": "Hold to talk",
-    "listening": "Listening… release to send",
-    "transcribing": "Turning your voice into text…",
     "dictate": "Use your keyboard’s microphone to dictate.",
     "micDenied": "Allow the microphone to talk to your assistant.",
     "codeOmitted": "(code shown on screen)",
-    "atLimit": "Paused at a limit, with everything it found so far.",
-    "atLimitOwn": "Paused at the budget or the time it was given, with everything it found so far. Raise them in Bragnan on the web, or ask for what it has.",
-    "more": "Give it more",
-    "conclude": "Give me what you have"
+    "touch": "Touch it to talk, drag it to turn it.",
+    "add": "Add to this message",
+    "photos": "Photos",
+    "camera": "Camera",
+    "voiceMode": "Talk with Bragnan",
+    "mic": "Dictate",
+    "voicePrivacy": "This phone’s speech recognition may send what you say to Apple or Google. To keep your voice at home, choose your instance’s voice in Settings.",
+    "voiceFailed": "Speech recognition did not answer. Try again, or choose another voice in Settings.",
+    "cameraDenied": "Allow the camera to take a picture."
   },
   "cards": {
     "title": "Requests",
@@ -309,6 +311,9 @@
     "add": "Pair another instance",
     "forget": "Forget on this phone",
     "forgetBody": "This phone’s session on {host} is ended and its tokens are deleted here.",
+    "display": "Display",
+    "tabNames": "Names under the icons",
+    "guideAgain": "Show me around again",
     "notifications": "Notifications",
     "notify": "Notify me on this phone",
     "pushPrivacy": "Notifications only say that something happened. You read them in the app, straight from your instance.",
@@ -375,5 +380,12 @@
     "stop": "Stop",
     "stopOf": "Stop helper {number}",
     "shown": "{shown} of {total}, those at work first"
+  },
+  "guide": {
+    "skip": "Skip",
+    "sphere": "Its colour and its movement show what it is doing. Touch it to talk, or turn it with your finger.",
+    "composer": "Ask for anything here. The + adds photos, files or deep research, and the microphone writes what you say. While it works, what it is doing appears above the sphere.",
+    "tabsTitle": "And everything else",
+    "tabs": "Your inbox, your tasks and your files. The last icon opens the memory and the settings, where you can show the names of these icons."
   }
 }

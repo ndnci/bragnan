@@ -1,0 +1,131 @@
+/** What the message goes with besides its words: the model it is for, its budget and its time. */
+import { Pressable, StyleSheet, Text, View } from "react-native";
+import { useFormatter, useTranslations } from "use-intl";
+import { formatMoney } from "@bragnan/client/money";
+import { formatMinutes } from "@bragnan/client/requestLimits";
+import { Icon, type IconName } from "../icons";
+import { useTheme } from "../theme";
+import { useCurrency, useModels, type Change, type Message } from "./message";
+import type { Pane } from "./More";
+
+export function MessageChips({
+  message,
+  onChange,
+  onOpen,
+}: {
+  message: Message;
+  onChange: Change;
+  onOpen: (pane: Pane) => void;
+}) {
+  const t = useTranslations("shared.limits.chip");
+  const tm = useTranslations("shared.models");
+  const format = useFormatter();
+  const currency = useCurrency();
+  const { active, clear } = useModels(message.model);
+  const { budgetMicros, minutes } = message.options;
+  const amount = budgetMicros !== null && currency ? formatMoney(format, budgetMicros, currency) : null;
+  const time = minutes !== null ? formatMinutes(format, minutes) : null;
+  const budget =
+    amount && time
+      ? t("both", { amount, time })
+      : amount
+        ? t("amount", { amount })
+        : time
+          ? t("time", { time })
+          : null;
+  if (!active && !budget) return null;
+  const refused = active?.kind === "kept" ? active.refused : null;
+  const about =
+    active?.kind === "next"
+      ? tm("chip.next")
+      : refused
+        ? tm(active?.kind === "kept" && active.hereOnly ? "chip.notHere" : "chip.refused")
+        : tm("chip.kept");
+  return (
+    <View style={styles.chips}>
+      {active && (
+        <Chip
+          icon="model"
+          label={active.model}
+          name={tm("chip.label", { model: active.model, about })}
+          crossed={!!refused}
+          remove={tm("useSettings")}
+          onOpen={() => onOpen("model")}
+          onRemove={() =>
+            active.kind === "next" ? onChange((m) => ({ ...m, model: null })) : clear.mutate()
+          }
+        />
+      )}
+      {budget && (
+        <Chip
+          icon="budget"
+          label={budget}
+          name={`${budget}: ${t("budgetAbout")}`}
+          remove={t("budgetRemove")}
+          onOpen={() => onOpen("budget")}
+          onRemove={() =>
+            onChange((m) => ({ ...m, options: { ...m.options, budgetMicros: null, minutes: null } }))
+          }
+        />
+      )}
+    </View>
+  );
+}
+
+function Chip({
+  icon,
+  label,
+  name,
+  crossed,
+  remove,
+  onOpen,
+  onRemove,
+}: {
+  icon: IconName;
+  label: string;
+  /** The same with what it means, for a screen reader. */
+  name: string;
+  crossed?: boolean;
+  remove: string;
+  onOpen: () => void;
+  onRemove: () => void;
+}) {
+  const theme = useTheme();
+  const color = crossed ? theme.warn : theme.accent;
+  return (
+    <View style={[styles.chip, { borderColor: color }]}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={name}
+        hitSlop={6}
+        onPress={onOpen}
+        style={styles.open}
+      >
+        <Icon name={icon} size={16} color={color} />
+        <Text numberOfLines={1} style={[styles.label, { color }, crossed && styles.crossed]}>
+          {label}
+        </Text>
+      </Pressable>
+      <Pressable accessibilityRole="button" accessibilityLabel={remove} hitSlop={8} onPress={onRemove}>
+        <Icon name="close" size={14} color={color} />
+      </Pressable>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  chips: { flexDirection: "row", flexWrap: "wrap", gap: 6, paddingHorizontal: 5, paddingBottom: 2 },
+  chip: {
+    maxWidth: "100%",
+    minHeight: 32,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    borderWidth: 1,
+    borderRadius: 16,
+    paddingHorizontal: 11,
+  },
+  open: { flexShrink: 1, flexDirection: "row", alignItems: "center", gap: 6 },
+  label: { flexShrink: 1, fontSize: 13, fontWeight: "600" },
+  crossed: { textDecorationLine: "line-through" },
+});

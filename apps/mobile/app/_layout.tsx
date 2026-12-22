@@ -1,5 +1,6 @@
 import "@/intl"; // first: the texts need it
 import { useEffect, useState, type ReactNode } from "react";
+import { View } from "react-native";
 import { Stack, useRouter } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import * as Notifications from "expo-notifications";
@@ -8,7 +9,6 @@ import { useTranslations } from "use-intl";
 import { unwrap } from "@bragnan/sdk";
 import { AppProvider, useApp } from "@/state";
 import { I18n } from "@/i18n";
-import { Loading, Screen } from "@/ui/kit";
 import { useTheme } from "@/ui/theme";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -73,18 +73,15 @@ function Navigation() {
 
   // A link can open any screen: none is shown before the phone knows its instances.
   if (!ready) {
-    return (
-      <Screen>
-        <Loading />
-      </Screen>
-    );
+    return <View style={{ flex: 1, backgroundColor: theme.bg }} />;
   }
   return (
     <>
       <StatusBar style="auto" />
       <Stack
         screenOptions={{
-          headerStyle: { backgroundColor: theme.surface },
+          headerStyle: { backgroundColor: theme.bg },
+          headerShadowVisible: false,
           headerTintColor: theme.text,
           contentStyle: { backgroundColor: theme.bg },
         }}

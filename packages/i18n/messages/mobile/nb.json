@@ -53,16 +53,18 @@
     "waiting": "Venter på svaret ditt",
     "failed": "Det fungerte ikke: {error}",
     "cancelled": "Stoppet.",
-    "talk": "Hold for å snakke",
-    "listening": "Lytter… slipp for å sende",
-    "transcribing": "Gjør stemmen din om til tekst…",
     "dictate": "Bruk tastaturets mikrofon for å diktere.",
     "micDenied": "Tillat mikrofonen for å snakke med assistenten din.",
     "codeOmitted": "(kode vist på skjermen)",
-    "atLimit": "Pausert ved en grense, med alt den har funnet så langt.",
-    "atLimitOwn": "Pausert ved budsjettet eller tiden den fikk, med alt den har funnet så langt. Øk dem i Bragnan på nettet, eller spør om hva den har.",
-    "more": "Gi den mer",
-    "conclude": "Gi meg det du har"
+    "touch": "Trykk for å snakke, dra for å snu.",
+    "add": "Legg til i denne meldingen",
+    "photos": "Bilder",
+    "camera": "Kamera",
+    "voiceMode": "Snakk med Bragnan",
+    "mic": "Dikter",
+    "voicePrivacy": "Talegjenkjenningen på denne telefonen kan sende det du sier, til Apple eller Google. Vil du at stemmen din skal bli hjemme, velg stemmen til instansen din i innstillingene.",
+    "voiceFailed": "Talegjenkjenningen svarte ikke. Prøv igjen, eller velg en annen stemme i innstillingene.",
+    "cameraDenied": "Tillat kameraet for å ta et bilde."
   },
   "cards": {
     "title": "Forespørsler",
@@ -309,6 +311,9 @@
     "add": "Koble til en annen instans",
     "forget": "Glem på denne telefonen",
     "forgetBody": "Telefonens økt på {host} avsluttes og tokenene slettes her.",
+    "display": "Visning",
+    "tabNames": "Navn under ikonene",
+    "guideAgain": "Vis omvisningen igjen",
     "notifications": "Varsler",
     "notify": "Varsle meg på denne telefonen",
     "pushPrivacy": "Varsler sier bare at noe har skjedd. Du leser dem i appen, direkte fra instansen din.",
@@ -375,5 +380,12 @@
     "stop": "Stopp",
     "stopOf": "Stopp hjelper {number}",
     "shown": "{shown} av {total}, de i arbeid først"
+  },
+  "guide": {
+    "skip": "Hopp over",
+    "sphere": "Fargen og bevegelsen viser hva den gjør. Trykk på kulen for å snakke, eller snu den med fingeren.",
+    "composer": "Be om hva som helst her. Knappen + legger til bilder, filer eller dyp forskning, og mikrofonen skriver det du sier. Mens den arbeider, vises det den gjør over kulen.",
+    "tabsTitle": "Og alt det andre",
+    "tabs": "Innboksen, oppgavene og filene dine. Det siste ikonet åpner minnet og innstillingene, der du kan vise navnene på ikonene."
   }
 }

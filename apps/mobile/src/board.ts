@@ -20,6 +20,16 @@ export function useInFront(): boolean {
   return focused && active;
 }
 
+/** What waits in the inbox: actions to answer, and what was not read. */
+export function useInboxCount() {
+  const api = useApi();
+  const { instance } = useApp();
+  return useQuery({
+    queryKey: ["inbox", "count", instance?.id],
+    queryFn: () => unwrap(api.GET("/api/v1/notifications/count")),
+  });
+}
+
 /** The cards, the topic asked about last first, kept up to date while the screen is in front. */
 export function useCards(inFront: boolean): RequestCard[] {
   const api = useApi();

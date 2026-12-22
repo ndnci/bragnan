@@ -119,6 +119,144 @@
     "approval": {
       "outsideContent": "Asked because this request read content from outside (a web page, an email, another service), which could try to steer Bragnan.",
       "unknownAddress": "Asked because this request read content from outside, and nobody gave it this address: neither you, nor what it read. An address can carry data out."
+    },
+    "presence": {
+      "state": {
+        "idle": "Ready",
+        "listening": "Listening",
+        "transcribing": "Transcribing",
+        "thinking": "Thinking",
+        "working": "Working",
+        "speaking": "Speaking",
+        "waitingConfirmation": "Waiting for your confirmation",
+        "humanControl": "You’re in control",
+        "offline": "Offline — reconnecting",
+        "error": "Something went wrong",
+        "success": "Done",
+        "unconfigured": "No model connected"
+      },
+      "approvals": "{count, plural, one {An action is waiting for your answer.} other {# actions are waiting for your answer.}}"
+    },
+    "hologram": "What Bragnan is doing: {action}",
+    "steered": "Instruction added. Bragnan will take it into account.",
+    "atLimit": {
+      "why": {
+        "max_steps": "I paused at the limit of steps of one request, with everything I found so far.",
+        "max_tool_calls": "I paused at the limit of actions of one request, with everything I found so far.",
+        "budget_exceeded": "I paused at the limit of tokens of one request, with everything I found so far.",
+        "time_limit": "I paused at the time this request may work, with everything I found so far.",
+        "request_budget": "I paused at the budget of this request, with everything I found so far.",
+        "cost_unknown": "I paused: this request has a budget, but what its model costs is not known, so nothing would stop it at that amount."
+      },
+      "more": "Give it more",
+      "change": "Change the budget or the time",
+      "conclude": "Give me what you have",
+      "hint": "Give it more: as much again as the instance allows one request. Give me what you have: it writes its conclusion from what it found, without starting anything new.",
+      "hintOwn": "It goes on once you raise what you gave it. Give me what you have: it writes its conclusion from what it found, without starting anything new.",
+      "hintCost": "It goes on once you take its budget away; a time still limits it. An administrator can enter the price of this model in Administration, Models, so that budgets count it. Give me what you have: it writes its conclusion from what it found, without starting anything new."
+    },
+    "composer": {
+      "attach": "Attach files",
+      "remove": "Remove {name}",
+      "stopping": "Stopping…",
+      "steer": "Add to the current request",
+      "steerPlaceholder": "Add an instruction while Bragnan works…",
+      "uploading": "Uploading attachments…",
+      "stopReading": "Stop reading aloud",
+      "tooLong": "A message takes {max, number} characters at most: shorten it by {over, number}.",
+      "model": "Choose a model",
+      "modelOffInstance": "An administrator turned off choosing a model.",
+      "modelOffHere": "The owners of this space turned off choosing a model for work here.",
+      "modelLoading": "Loading the models you can choose…",
+      "research": "Deep research",
+      "researchHint": "Much more room: more steps, more sources, helpers side by side.",
+      "researchOff": "Your role does not include deep research.",
+      "budget": "Budget of this request…",
+      "attachments": {
+        "list": "Attachments",
+        "viewNamed": "View {name}",
+        "remove": "Remove",
+        "removeTitle": "Remove this attachment?",
+        "removeBody": "“{name}” won’t be sent with your message.",
+        "insert": "Insert",
+        "insertNamed": "Insert {name} in the message",
+        "insertTooLong": "The message would go over {max, number} characters. This text stays an attachment.",
+        "pastedText": "Pasted text {n}",
+        "see": "See attachment “{name}”.",
+        "characters": "{count, plural, one {# character} other {# characters}}",
+        "cut": "Only the beginning is shown here. The whole file will be sent.",
+        "tooMany": "A message takes {max, number} files at most: remove {over, number}."
+      },
+      "voice": {
+        "label": "Voice input",
+        "starting": "Waiting for the microphone…",
+        "transcribing": "Writing down what you said…",
+        "finish": "Finish",
+        "cancel": "Cancel voice input",
+        "elapsed": "Time spent listening",
+        "nothing": "Nothing was heard. Check the microphone and try again."
+      }
+    },
+    "limits": {
+      "title": "Budget of this request",
+      "help": "What this request may spend, and how long it may work. It pauses at either limit with what it found, and you can give it more. It never goes beyond the limits of your role and of the instance.",
+      "amount": "Most it may spend",
+      "amountIn": "Most it may spend ({currency})",
+      "amountHelp": "Counted with its helpers. Leave empty for no budget of its own.",
+      "noBudget": "No budget of its own",
+      "invalidAmount": "Enter an amount above zero, such as 2.50.",
+      "time": "How long it may work",
+      "timeHelp": "Only the time it works counts, not the time it waits for you.",
+      "noTime": "As long as the instance allows",
+      "save": "Save",
+      "chip": {
+        "research": "Deep research",
+        "researchAbout": "This request starts in deep research: it may work much longer, with helpers side by side.",
+        "researchRemove": "Without deep research",
+        "amount": "Up to {amount}",
+        "time": "For {time}",
+        "both": "Up to {amount}, for {time}",
+        "budgetAbout": "What this request may spend and how long it may work. Press to change it.",
+        "budgetRemove": "Without a budget of its own"
+      }
+    },
+    "models": {
+      "title": "Choose a model",
+      "intro": "The model you pick answers as it is: no lighter model first, no other model if it fails.",
+      "introFailover": "The model you pick answers as it is: no lighter model first. If it does not answer, another one takes over and you are told.",
+      "none": "No model can be chosen here yet. Models come from your providers and the shared ones (My Bragnan, Models).",
+      "currentInfo": "The model that answers your next message.",
+      "pickFirst": "Pick a model first.",
+      "forNext": "For the next message only",
+      "forAll": "For every message from now on",
+      "useSettings": "Use my settings",
+      "chip": {
+        "next": "For the next message only",
+        "kept": "For every message, until you change it",
+        "notHere": "Not used in this space, whose setting does not allow it. It still applies elsewhere.",
+        "refused": "This model can no longer be chosen: your next message removes it. × goes back to your settings now.",
+        "label": "Chosen model: {model} ({about}). Change it"
+      }
+    },
+    "voice": {
+      "conversation": "Keep the conversation going",
+      "conversationHint": "After an answer is read, the microphone opens again and what you say is sent. Say nothing to stop.",
+      "conversationNeeds": "Turn on Read answers aloud first.",
+      "provider": "Provider",
+      "localHint": "Your voice stays on this server: nothing is sent anywhere else. Speed depends on the server’s hardware.",
+      "providerHint": "Your recordings and the answers to read go to the provider you choose, which bills them.",
+      "providerMissing": "Not available: none of your model providers offers speech. Add one in Models."
+    },
+    "guide": {
+      "next": "Next",
+      "back": "Back",
+      "done": "Got it",
+      "leave": "Leave the guide",
+      "progress": "{at} of {count}",
+      "sphereTitle": "This is Bragnan",
+      "composerTitle": "Your turn",
+      "inboxTitle": "When it needs you",
+      "inbox": "Before anything sensitive, Bragnan asks first. Its questions and its news arrive here."
     }
   },
   "fr": {
@@ -241,6 +379,144 @@
     "approval": {
       "outsideContent": "Demandé parce que cette demande a lu un contenu extérieur (page web, e-mail, autre service), qui pourrait essayer de détourner Bragnan.",
       "unknownAddress": "Demandé parce que cette requête a lu du contenu provenant de l'extérieur, et personne ne lui a donné cette adresse : ni vous, ni ce qu'elle a lu. Une adresse peut transporter des données vers l'extérieur."
+    },
+    "presence": {
+      "state": {
+        "idle": "Prêt",
+        "listening": "J’écoute",
+        "transcribing": "Transcription",
+        "thinking": "Réflexion",
+        "working": "Au travail",
+        "speaking": "Je parle",
+        "waitingConfirmation": "En attente de votre confirmation",
+        "humanControl": "Vous avez la main",
+        "offline": "Hors ligne — reconnexion",
+        "error": "Un problème est survenu",
+        "success": "Terminé",
+        "unconfigured": "Aucun modèle connecté"
+      },
+      "approvals": "{count, plural, one {Une action attend votre réponse.} other {# actions attendent votre réponse.}}"
+    },
+    "hologram": "Ce que fait Bragnan : {action}",
+    "steered": "Instruction ajoutée. Bragnan va en tenir compte.",
+    "atLimit": {
+      "why": {
+        "max_steps": "Je me suis mis en pause à la limite d’étapes d’une demande, avec tout ce que j’ai trouvé jusqu’ici.",
+        "max_tool_calls": "Je me suis mis en pause à la limite d’actions d’une demande, avec tout ce que j’ai trouvé jusqu’ici.",
+        "budget_exceeded": "Je me suis mis en pause à la limite de jetons d’une demande, avec tout ce que j’ai trouvé jusqu’ici.",
+        "time_limit": "Je me suis mis en pause au temps donné à cette demande, avec tout ce que j’ai trouvé jusqu’ici.",
+        "request_budget": "Je me suis mis en pause au budget de cette demande, avec tout ce que j’ai trouvé jusqu’ici.",
+        "cost_unknown": "J’ai mis en pause : cette demande a un budget, mais le coût de son modèle n’est pas connu, donc rien ne l’arrêterait à ce montant."
+      },
+      "more": "Lui donner plus",
+      "change": "Modifier le budget ou le temps",
+      "conclude": "Voir ce qui a été trouvé",
+      "hint": "Lui donner plus : encore autant que l’instance permet à une demande. Voir ce qui a été trouvé : elle écrit sa conclusion à partir de ce qu’elle a trouvé, sans rien commencer de nouveau.",
+      "hintOwn": "Elle reprend dès que vous augmentez ce que vous lui avez donné. Voir ce qui a été trouvé : elle écrit sa conclusion à partir de ce qu’elle a trouvé, sans rien commencer de nouveau.",
+      "hintCost": "Cela continue une fois que vous enlevez son budget ; un temps le limite encore. Un administrateur peut entrer le prix de ce modèle dans Administration, Modèles, pour que les budgets le prennent en compte. Donnez-moi ce que vous avez : il écrit sa conclusion à partir de ce qu’il a trouvé, sans rien démarrer de nouveau."
+    },
+    "composer": {
+      "attach": "Joindre des fichiers",
+      "remove": "Retirer {name}",
+      "stopping": "Arrêt en cours…",
+      "steer": "Ajouter à la demande en cours",
+      "steerPlaceholder": "Ajoutez une instruction pendant que Bragnan travaille…",
+      "uploading": "Envoi des pièces jointes…",
+      "stopReading": "Arrêter la lecture",
+      "tooLong": "Un message contient au plus {max, number} caractères : raccourcissez-le de {over, number}.",
+      "model": "Choisir un modèle",
+      "modelOffInstance": "Un administrateur a désactivé le choix du modèle.",
+      "modelOffHere": "Les propriétaires de cet espace ont désactivé le choix du modèle pour le travail ici.",
+      "modelLoading": "Chargement des modèles que vous pouvez choisir…",
+      "research": "Recherche approfondie",
+      "researchHint": "Beaucoup plus de place : plus d’étapes, plus de sources, des assistants côte à côte.",
+      "researchOff": "Votre rôle n’inclut pas la recherche approfondie.",
+      "budget": "Budget de cette demande…",
+      "attachments": {
+        "list": "Pièces jointes",
+        "viewNamed": "Voir {name}",
+        "remove": "Retirer",
+        "removeTitle": "Retirer cette pièce jointe ?",
+        "removeBody": "« {name} » ne sera pas envoyé avec votre message.",
+        "insert": "Insérer",
+        "insertNamed": "Insérer {name} dans le message",
+        "insertTooLong": "Le message dépasserait {max, number} caractères. Ce texte reste une pièce jointe.",
+        "pastedText": "Texte collé {n}",
+        "see": "Voir la pièce jointe « {name} ».",
+        "characters": "{count, plural, one {# caractère} other {# caractères}}",
+        "cut": "Seul le début est affiché ici. Le fichier entier sera envoyé.",
+        "tooMany": "Un message contient au plus {max, number} fichiers : retirez-en {over, number}."
+      },
+      "voice": {
+        "label": "Saisie vocale",
+        "starting": "En attente du micro…",
+        "transcribing": "Transcription de vos paroles…",
+        "finish": "Terminer",
+        "cancel": "Annuler la saisie vocale",
+        "elapsed": "Durée d’écoute",
+        "nothing": "Rien n’a été entendu. Vérifiez le micro et réessayez."
+      }
+    },
+    "limits": {
+      "title": "Budget de cette demande",
+      "help": "Ce que cette demande peut dépenser, et combien de temps elle peut travailler. Elle se met en pause à l’une ou l’autre limite avec ce qu’elle a trouvé, et vous pouvez lui donner plus. Elle ne dépasse jamais les limites de votre rôle et de l’instance.",
+      "amount": "Maximum à dépenser",
+      "amountIn": "Maximum à dépenser ({currency})",
+      "amountHelp": "Compté avec ses assistants. Laissez vide pour ne pas lui donner de budget propre.",
+      "noBudget": "Aucun budget propre",
+      "invalidAmount": "Entrez un montant supérieur à zéro, par exemple 2,50.",
+      "time": "Durée de travail",
+      "timeHelp": "Seul le temps où elle travaille compte, pas celui où elle vous attend.",
+      "noTime": "Aussi longtemps que l’instance le permet",
+      "save": "Enregistrer",
+      "chip": {
+        "research": "Recherche approfondie",
+        "researchAbout": "Cette demande commence en recherche approfondie : elle peut travailler bien plus longtemps, avec des assistants côte à côte.",
+        "researchRemove": "Sans recherche approfondie",
+        "amount": "Jusqu’à {amount}",
+        "time": "Pendant {time}",
+        "both": "Jusqu’à {amount}, pendant {time}",
+        "budgetAbout": "Ce que cette demande peut dépenser, et combien de temps elle peut travailler. Appuyez pour le changer.",
+        "budgetRemove": "Sans budget propre"
+      }
+    },
+    "models": {
+      "title": "Choisir un modèle",
+      "intro": "Le modèle choisi répond tel quel : pas de modèle léger d’abord, pas d’autre modèle s’il échoue.",
+      "introFailover": "Le modèle choisi répond tel quel : pas de modèle léger d’abord. S’il ne répond pas, un autre prend le relais et vous êtes prévenu.",
+      "none": "Aucun modèle ne peut encore être choisi ici. Les modèles viennent de vos fournisseurs et de ceux partagés (Mon Bragnan, Modèles).",
+      "currentInfo": "Le modèle qui répondra à votre prochain message.",
+      "pickFirst": "Choisissez d’abord un modèle.",
+      "forNext": "Pour le prochain message seulement",
+      "forAll": "Pour tous les messages à partir de maintenant",
+      "useSettings": "Utiliser mes réglages",
+      "chip": {
+        "next": "Pour le prochain message seulement",
+        "kept": "Pour chaque message, jusqu’à ce que vous changiez",
+        "notHere": "Pas utilisé dans cet espace, dont le réglage ne le permet pas. Il s’applique toujours ailleurs.",
+        "refused": "Ce modèle ne peut plus être choisi : votre prochain message le retire. × revient tout de suite à vos réglages.",
+        "label": "Modèle choisi : {model} ({about}). Le changer"
+      }
+    },
+    "voice": {
+      "conversation": "Poursuivre la conversation",
+      "conversationHint": "Après la lecture d’une réponse, le micro se rouvre et ce que vous dites est envoyé. Ne dites rien pour arrêter.",
+      "conversationNeeds": "Activez d’abord la lecture des réponses à voix haute.",
+      "provider": "Fournisseur",
+      "localHint": "Votre voix reste sur ce serveur : rien n’est envoyé ailleurs. La rapidité dépend du matériel du serveur.",
+      "providerHint": "Vos enregistrements et les réponses à lire partent chez le fournisseur choisi, qui les facture.",
+      "providerMissing": "Indisponible : aucun de vos fournisseurs de modèles ne gère la voix. Ajoutez-en un dans Modèles."
+    },
+    "guide": {
+      "next": "Suivant",
+      "back": "Retour",
+      "done": "C’est compris",
+      "leave": "Quitter le guide",
+      "progress": "{at} sur {count}",
+      "sphereTitle": "Voici Bragnan",
+      "composerTitle": "À vous",
+      "inboxTitle": "Quand il a besoin de vous",
+      "inbox": "Avant toute action sensible, Bragnan demande votre accord. Ses questions et ses nouvelles arrivent ici."
     }
   },
   "es": {
@@ -363,6 +639,144 @@
     "approval": {
       "outsideContent": "Se pregunta porque esta solicitud ha leído contenido externo (una página web, un correo, otro servicio) que podría intentar desviar a Bragnan.",
       "unknownAddress": "Se pregunta porque esta solicitud leyó contenido externo y nadie le dio esta dirección: ni tú ni lo que leyó. Una dirección puede sacar datos."
+    },
+    "presence": {
+      "state": {
+        "idle": "Listo",
+        "listening": "Escuchando",
+        "transcribing": "Transcribiendo",
+        "thinking": "Pensando",
+        "working": "Trabajando",
+        "speaking": "Hablando",
+        "waitingConfirmation": "Esperando tu confirmación",
+        "humanControl": "Tienes el control",
+        "offline": "Sin conexión — reconectando",
+        "error": "Algo salió mal",
+        "success": "Hecho",
+        "unconfigured": "Ningún modelo conectado"
+      },
+      "approvals": "{count, plural, one {Una acción espera tu respuesta.} other {# acciones esperan tu respuesta.}}"
+    },
+    "hologram": "Lo que Bragnan está haciendo: {action}",
+    "steered": "Instrucción añadida. Bragnan la tendrá en cuenta.",
+    "atLimit": {
+      "why": {
+        "max_steps": "Pausé en el límite de pasos de una solicitud, con todo lo que encontré hasta ahora.",
+        "max_tool_calls": "Pausé en el límite de acciones de una solicitud, con todo lo que encontré hasta ahora.",
+        "budget_exceeded": "Pausé en el límite de tokens de una solicitud, con todo lo que encontré hasta ahora.",
+        "time_limit": "Pausé en el tiempo que esta solicitud puede trabajar, con todo lo que encontré hasta ahora.",
+        "request_budget": "Pausé en el presupuesto de esta solicitud, con todo lo que encontré hasta ahora.",
+        "cost_unknown": "Pausé: esta solicitud tiene un presupuesto, pero no se sabe cuánto cuesta su modelo, por lo que nada lo detendría con esa cantidad."
+      },
+      "more": "Dale más",
+      "change": "Cambia el presupuesto o el tiempo",
+      "conclude": "Dame lo que tienes",
+      "hint": "Dale más: tanto de nuevo como la instancia permita a una solicitud. Dame lo que tienes: escribe su conclusión a partir de lo que encontró, sin iniciar nada nuevo.",
+      "hintOwn": "Continúa una vez que aumentes lo que le diste. Dame lo que tienes: escribe su conclusión a partir de lo que encontró, sin iniciar nada nuevo.",
+      "hintCost": "Continúa una vez que le quitas el presupuesto; un tiempo aún lo limita. Un administrador puede ingresar el precio de este modelo en Administración, Modelos, para que los presupuestos lo tengan en cuenta. Dame lo que tienes: escribe su conclusión a partir de lo que encontró, sin empezar nada nuevo."
+    },
+    "composer": {
+      "attach": "Adjuntar archivos",
+      "remove": "Quitar {name}",
+      "stopping": "Deteniendo…",
+      "steer": "Añadir a la solicitud en curso",
+      "steerPlaceholder": "Añade una instrucción mientras Bragnan trabaja…",
+      "uploading": "Subiendo adjuntos…",
+      "stopReading": "Dejar de leer en voz alta",
+      "tooLong": "Un mensaje admite como máximo {max, number} caracteres: acórtalo en {over, number}.",
+      "model": "Elegir un modelo",
+      "modelOffInstance": "Un administrador desactivó la elección del modelo.",
+      "modelOffHere": "Los propietarios de este espacio desactivaron la elección del modelo para el trabajo aquí.",
+      "modelLoading": "Cargando los modelos que puedes elegir…",
+      "research": "Investigación profunda",
+      "researchHint": "Mucho más espacio: más pasos, más fuentes, ayudantes lado a lado.",
+      "researchOff": "Tu rol no incluye investigación profunda.",
+      "budget": "Presupuesto de esta solicitud…",
+      "attachments": {
+        "list": "Archivos adjuntos",
+        "viewNamed": "Ver {name}",
+        "remove": "Quitar",
+        "removeTitle": "¿Quitar este archivo adjunto?",
+        "removeBody": "«{name}» no se enviará con tu mensaje.",
+        "insert": "Insertar",
+        "insertNamed": "Insertar {name} en el mensaje",
+        "insertTooLong": "El mensaje superaría los {max, number} caracteres. Este texto sigue como archivo adjunto.",
+        "pastedText": "Texto pegado {n}",
+        "see": "Ver el archivo adjunto «{name}».",
+        "characters": "{count, plural, one {# carácter} other {# caracteres}}",
+        "cut": "Aquí solo se muestra el principio. Se enviará el archivo completo.",
+        "tooMany": "Un mensaje admite como máximo {max, number} archivos: quita {over, number}."
+      },
+      "voice": {
+        "label": "Entrada de voz",
+        "starting": "Esperando el micrófono…",
+        "transcribing": "Transcribiendo lo que has dicho…",
+        "finish": "Terminar",
+        "cancel": "Cancelar la entrada de voz",
+        "elapsed": "Tiempo de escucha",
+        "nothing": "No se ha oído nada. Comprueba el micrófono e inténtalo de nuevo."
+      }
+    },
+    "limits": {
+      "title": "Presupuesto de esta solicitud",
+      "help": "Lo que esta solicitud puede gastar y cuánto tiempo puede trabajar. Se detiene en cualquiera de los límites con lo que encontró, y puedes darle más. Nunca supera los límites de tu rol y de la instancia.",
+      "amount": "Máximo que puede gastar",
+      "amountIn": "Máximo que puede gastar ({currency})",
+      "amountHelp": "Contado con sus ayudantes. Déjalo vacío si no tiene presupuesto propio.",
+      "noBudget": "Sin presupuesto propio",
+      "invalidAmount": "Ingresa un monto superior a cero, por ejemplo 2,50.",
+      "time": "Cuánto tiempo puede trabajar",
+      "timeHelp": "Solo cuenta el tiempo que trabaja, no el tiempo que te espera.",
+      "noTime": "Mientras la instancia lo permita",
+      "save": "Guardar",
+      "chip": {
+        "research": "Investigación profunda",
+        "researchAbout": "Esta solicitud comienza en investigación profunda: puede trabajar mucho más tiempo, con ayudantes en paralelo.",
+        "researchRemove": "Sin investigación profunda",
+        "amount": "Hasta {amount}",
+        "time": "Durante {time}",
+        "both": "Hasta {amount}, durante {time}",
+        "budgetAbout": "Lo que esta solicitud puede gastar y cuánto tiempo puede trabajar. Presiona para cambiarlo.",
+        "budgetRemove": "Sin presupuesto propio"
+      }
+    },
+    "models": {
+      "title": "Elegir un modelo",
+      "intro": "El modelo elegido responde tal cual: sin un modelo ligero antes, sin otro modelo si falla.",
+      "introFailover": "El modelo elegido responde tal cual: sin un modelo ligero antes. Si no responde, otro lo releva y se te avisa.",
+      "none": "Todavía no se puede elegir ningún modelo aquí. Los modelos vienen de tus proveedores y de los compartidos (Mi Bragnan, Modelos).",
+      "currentInfo": "El modelo que responderá a tu próximo mensaje.",
+      "pickFirst": "Elige primero un modelo.",
+      "forNext": "Solo para el próximo mensaje",
+      "forAll": "Para todos los mensajes a partir de ahora",
+      "useSettings": "Usar mis ajustes",
+      "chip": {
+        "next": "Solo para el próximo mensaje",
+        "kept": "Para cada mensaje, hasta que lo cambies",
+        "notHere": "No se usa en este espacio, cuyo ajuste no lo permite. Sigue valiendo en otros lugares.",
+        "refused": "Este modelo ya no se puede elegir: tu próximo mensaje lo quita. × vuelve ahora a tus ajustes.",
+        "label": "Modelo elegido: {model} ({about}). Cambiarlo"
+      }
+    },
+    "voice": {
+      "conversation": "Seguir la conversación",
+      "conversationHint": "Después de leer una respuesta, el micrófono se vuelve a abrir y lo que digas se envía. No digas nada para parar.",
+      "conversationNeeds": "Activa primero la lectura de las respuestas en voz alta.",
+      "provider": "Proveedor",
+      "localHint": "Tu voz se queda en este servidor: no se envía a ningún otro sitio. La velocidad depende del hardware del servidor.",
+      "providerHint": "Tus grabaciones y las respuestas que se leen van al proveedor que elijas, que las cobra.",
+      "providerMissing": "No disponible: ninguno de tus proveedores de modelos ofrece voz. Añade uno en Modelos."
+    },
+    "guide": {
+      "next": "Siguiente",
+      "back": "Atrás",
+      "done": "Entendido",
+      "leave": "Salir de la guía",
+      "progress": "{at} de {count}",
+      "sphereTitle": "Este es Bragnan",
+      "composerTitle": "Tu turno",
+      "inboxTitle": "Cuando te necesita",
+      "inbox": "Antes de cualquier acción delicada, Bragnan te pide permiso. Sus preguntas y novedades llegan aquí."
     }
   },
   "it": {
@@ -485,6 +899,144 @@
     "approval": {
       "outsideContent": "Richiesto perché questa richiesta ha letto contenuti esterni (una pagina web, un'email, un altro servizio) che potrebbero cercare di sviare Bragnan.",
       "unknownAddress": "Richiesta perché questa richiesta ha letto contenuti dall'esterno e nessuno le ha fornito questo indirizzo: né tu, né ciò che ha letto. Un indirizzo può trasportare dati all'esterno."
+    },
+    "presence": {
+      "state": {
+        "idle": "Pronto",
+        "listening": "In ascolto",
+        "transcribing": "Trascrizione",
+        "thinking": "Sto riflettendo",
+        "working": "Al lavoro",
+        "speaking": "Sto parlando",
+        "waitingConfirmation": "In attesa della tua conferma",
+        "humanControl": "Hai il controllo",
+        "offline": "Offline — riconnessione",
+        "error": "Qualcosa è andato storto",
+        "success": "Fatto",
+        "unconfigured": "Nessun modello collegato"
+      },
+      "approvals": "{count, plural, one {Un’azione attende la tua risposta.} other {# azioni attendono la tua risposta.}}"
+    },
+    "hologram": "Cosa sta facendo Bragnan: {action}",
+    "steered": "Istruzione aggiunta. Bragnan ne terrà conto.",
+    "atLimit": {
+      "why": {
+        "max_steps": "Mi sono messo in pausa al limite dei passaggi di una richiesta, con tutto ciò che ho trovato finora.",
+        "max_tool_calls": "Mi sono messo in pausa al limite delle azioni di una richiesta, con tutto ciò che ho trovato finora.",
+        "budget_exceeded": "Mi sono messo in pausa al limite dei token di una richiesta, con tutto ciò che ho trovato finora.",
+        "time_limit": "Mi sono messo in pausa al tempo in cui questa richiesta può funzionare, con tutto ciò che ho trovato finora.",
+        "request_budget": "Mi sono messo in pausa al budget di questa richiesta, con tutto ciò che ho trovato finora.",
+        "cost_unknown": "Ho messo in pausa: questa richiesta ha un budget, ma il costo del suo modello non è noto, quindi niente lo fermerebbe a quell'importo."
+      },
+      "more": "Dagli di più",
+      "change": "Modifica il budget o il tempo",
+      "conclude": "Dammi ciò che hai",
+      "hint": "Dagli di più: tanto quanto l'istanza consente a una richiesta. Dammi ciò che hai: scrive la sua conclusione da ciò che ha trovato, senza iniziare nulla di nuovo.",
+      "hintOwn": "Continua una volta che aumenti ciò che gli hai dato. Dammi ciò che hai: scrive la sua conclusione da ciò che ha trovato, senza iniziare nulla di nuovo.",
+      "hintCost": "Continua una volta che rimuovi il suo budget; un tempo lo limita ancora. Un amministratore può inserire il prezzo di questo modello in Amministrazione, Modelli, così i budget lo considerano. Dammi quello che hai: scrive la sua conclusione da ciò che ha trovato, senza iniziare nulla di nuovo."
+    },
+    "composer": {
+      "attach": "Allega file",
+      "remove": "Rimuovi {name}",
+      "stopping": "Mi sto fermando…",
+      "steer": "Aggiungi alla richiesta in corso",
+      "steerPlaceholder": "Aggiungi un’istruzione mentre Bragnan lavora…",
+      "uploading": "Caricamento degli allegati…",
+      "stopReading": "Interrompi la lettura",
+      "tooLong": "Un messaggio può contenere al massimo {max, number} caratteri: accorcialo di {over, number}.",
+      "model": "Scegli un modello",
+      "modelOffInstance": "Un amministratore ha disattivato la scelta del modello.",
+      "modelOffHere": "I proprietari di questo spazio hanno disattivato la scelta del modello per il lavoro qui.",
+      "modelLoading": "Caricamento dei modelli che puoi scegliere…",
+      "research": "Ricerca approfondita",
+      "researchHint": "Molto più spazio: più passaggi, più fonti, assistenti affiancati.",
+      "researchOff": "Il tuo ruolo non include la ricerca approfondita.",
+      "budget": "Budget di questa richiesta…",
+      "attachments": {
+        "list": "Allegati",
+        "viewNamed": "Visualizza {name}",
+        "remove": "Rimuovi",
+        "removeTitle": "Rimuovere questo allegato?",
+        "removeBody": "“{name}” non verrà inviato con il tuo messaggio.",
+        "insert": "Inserisci",
+        "insertNamed": "Inserisci {name} nel messaggio",
+        "insertTooLong": "Il messaggio supererebbe i {max, number} caratteri. Questo testo resta un allegato.",
+        "pastedText": "Testo incollato {n}",
+        "see": "Vedi l’allegato “{name}”.",
+        "characters": "{count, plural, one {# carattere} other {# caratteri}}",
+        "cut": "Qui è mostrato solo l’inizio. Verrà inviato il file intero.",
+        "tooMany": "Un messaggio può contenere al massimo {max, number} file: rimuovine {over, number}."
+      },
+      "voice": {
+        "label": "Input vocale",
+        "starting": "In attesa del microfono…",
+        "transcribing": "Trascrizione di quello che hai detto…",
+        "finish": "Fine",
+        "cancel": "Annulla l’input vocale",
+        "elapsed": "Tempo di ascolto",
+        "nothing": "Non si è sentito nulla. Controlla il microfono e riprova."
+      }
+    },
+    "limits": {
+      "title": "Budget di questa richiesta",
+      "help": "Quanto questa richiesta può spendere e per quanto tempo può lavorare. Si ferma al raggiungimento di uno dei limiti con ciò che ha trovato e puoi fornirle altro. Non supera mai i limiti del tuo ruolo e dell'istanza.",
+      "amount": "Massimo che può spendere",
+      "amountIn": "Massimo che può spendere ({currency})",
+      "amountHelp": "Calcolato insieme ai suoi aiutanti. Lascia vuoto per nessun budget proprio.",
+      "noBudget": "Nessun budget proprio",
+      "invalidAmount": "Inserisci un importo maggiore di zero, ad esempio 2.50.",
+      "time": "Per quanto tempo può lavorare",
+      "timeHelp": "Conta solo il tempo in cui lavora, non quello in cui aspetta te.",
+      "noTime": "Finché l'istanza lo consente",
+      "save": "Salva",
+      "chip": {
+        "research": "Ricerca approfondita",
+        "researchAbout": "Questa richiesta inizia in modalità ricerca approfondita: può lavorare molto più a lungo, con aiutanti fianco a fianco.",
+        "researchRemove": "Senza ricerca approfondita",
+        "amount": "Fino a {amount}",
+        "time": "Per {time}",
+        "both": "Fino a {amount}, per {time}",
+        "budgetAbout": "Quanto questa richiesta può spendere e per quanto tempo può lavorare. Premi per modificarlo.",
+        "budgetRemove": "Senza un budget proprio"
+      }
+    },
+    "models": {
+      "title": "Scegli un modello",
+      "intro": "Il modello scelto risponde così com'è: nessun modello leggero prima, nessun altro modello se non riesce.",
+      "introFailover": "Il modello scelto risponde così com'è: nessun modello leggero prima. Se non risponde, subentra un altro e vieni avvisato.",
+      "none": "Nessun modello può ancora essere scelto qui. I modelli vengono dai tuoi fornitori e da quelli condivisi (Il mio Bragnan, Modelli).",
+      "currentInfo": "Il modello che risponderà al tuo prossimo messaggio.",
+      "pickFirst": "Scegli prima un modello.",
+      "forNext": "Solo per il prossimo messaggio",
+      "forAll": "Per tutti i messaggi da ora in poi",
+      "useSettings": "Usa le mie impostazioni",
+      "chip": {
+        "next": "Solo per il prossimo messaggio",
+        "kept": "Per ogni messaggio, finché non lo cambi",
+        "notHere": "Non usato in questo spazio, la cui impostazione non lo consente. Vale ancora altrove.",
+        "refused": "Questo modello non può più essere scelto: il tuo prossimo messaggio lo rimuove. × torna subito alle tue impostazioni.",
+        "label": "Modello scelto: {model} ({about}). Cambialo"
+      }
+    },
+    "voice": {
+      "conversation": "Continua la conversazione",
+      "conversationHint": "Dopo la lettura di una risposta il microfono si riapre e ciò che dici viene inviato. Non dire nulla per fermarti.",
+      "conversationNeeds": "Attiva prima la lettura ad alta voce delle risposte.",
+      "provider": "Fornitore",
+      "localHint": "La tua voce resta su questo server: non viene inviata altrove. La velocità dipende dall’hardware del server.",
+      "providerHint": "Le tue registrazioni e le risposte da leggere vanno al fornitore che scegli, che le fattura.",
+      "providerMissing": "Non disponibile: nessuno dei tuoi fornitori di modelli gestisce la voce. Aggiungine uno in Modelli."
+    },
+    "guide": {
+      "next": "Avanti",
+      "back": "Indietro",
+      "done": "Ho capito",
+      "leave": "Esci dalla guida",
+      "progress": "{at} di {count}",
+      "sphereTitle": "Ecco Bragnan",
+      "composerTitle": "Tocca a te",
+      "inboxTitle": "Quando ha bisogno di te",
+      "inbox": "Prima di ogni azione delicata, Bragnan chiede il tuo consenso. Le sue domande e le novità arrivano qui."
     }
   },
   "de": {
@@ -607,6 +1159,144 @@
     "approval": {
       "outsideContent": "Nachgefragt, weil diese Anfrage Inhalte von außen gelesen hat (eine Webseite, eine E-Mail, einen anderen Dienst), die versuchen könnten, Bragnan zu lenken.",
       "unknownAddress": "Gefragt, weil diese Anfrage Inhalte von außen gelesen hat und niemand ihr diese Adresse gegeben hat: weder du noch das, was sie gelesen hat. Eine Adresse kann Daten nach außen tragen."
+    },
+    "presence": {
+      "state": {
+        "idle": "Bereit",
+        "listening": "Ich höre zu",
+        "transcribing": "Transkription",
+        "thinking": "Ich denke nach",
+        "working": "Bei der Arbeit",
+        "speaking": "Ich spreche",
+        "waitingConfirmation": "Warte auf deine Bestätigung",
+        "humanControl": "Du hast die Kontrolle",
+        "offline": "Offline — verbinde neu",
+        "error": "Etwas ist schiefgelaufen",
+        "success": "Erledigt",
+        "unconfigured": "Kein Modell verbunden"
+      },
+      "approvals": "{count, plural, one {Eine Aktion wartet auf deine Antwort.} other {# Aktionen warten auf deine Antwort.}}"
+    },
+    "hologram": "Was Bragnan tut: {action}",
+    "steered": "Anweisung hinzugefügt. Bragnan berücksichtigt sie.",
+    "atLimit": {
+      "why": {
+        "max_steps": "Ich habe an der Grenze der Schritte einer Anfrage pausiert, mit allem, was ich bisher gefunden habe.",
+        "max_tool_calls": "Ich habe an der Grenze der Aktionen einer Anfrage pausiert, mit allem, was ich bisher gefunden habe.",
+        "budget_exceeded": "Ich habe an der Grenze der Token einer Anfrage pausiert, mit allem, was ich bisher gefunden habe.",
+        "time_limit": "Ich habe zu dem Zeitpunkt pausiert, zu dem diese Anfrage arbeiten darf, mit allem, was ich bisher gefunden habe.",
+        "request_budget": "Ich habe beim Budget dieser Anfrage pausiert, mit allem, was ich bisher gefunden habe.",
+        "cost_unknown": "Ich habe pausiert: Diese Anfrage hat ein Budget, aber die Kosten des Modells sind nicht bekannt, daher würde nichts sie bei diesem Betrag stoppen."
+      },
+      "more": "Mehr geben",
+      "change": "Ändere das Budget oder die Zeit",
+      "conclude": "Gib mir, was du hast",
+      "hint": "Mehr geben: noch einmal so viel, wie die Instanz einer Anfrage erlaubt. Gib mir, was du hast: Es schreibt seine Schlussfolgerung aus dem, was es gefunden hat, ohne etwas Neues zu beginnen.",
+      "hintOwn": "Es geht weiter, sobald du erhöhst, was du ihm gegeben hast. Gib mir, was du hast: Es schreibt seine Schlussfolgerung aus dem, was es gefunden hat, ohne etwas Neues zu beginnen.",
+      "hintCost": "Sie wird fortgesetzt, sobald du das Budget entfernst; eine zeitliche Begrenzung bleibt bestehen. Ein Administrator kann den Preis dieses Modells in Administration, Modelle eingeben, damit Budgets ihn berücksichtigen. Gib mir, was du hast: Er schreibt seine Schlussfolgerung aus dem, was er gefunden hat, ohne etwas Neues zu beginnen."
+    },
+    "composer": {
+      "attach": "Dateien anhängen",
+      "remove": "{name} entfernen",
+      "stopping": "Stoppen…",
+      "steer": "Zur laufenden Anfrage hinzufügen",
+      "steerPlaceholder": "Füge eine Anweisung hinzu, während Bragnan arbeitet…",
+      "uploading": "Anhänge werden hochgeladen…",
+      "stopReading": "Vorlesen beenden",
+      "tooLong": "Eine Nachricht fasst höchstens {max, number} Zeichen: Kürze sie um {over, number}.",
+      "model": "Modell wählen",
+      "modelOffInstance": "Ein Administrator hat die Modellwahl ausgeschaltet.",
+      "modelOffHere": "Die Eigentümer dieses Bereichs haben die Modellwahl für die Arbeit hier ausgeschaltet.",
+      "modelLoading": "Die wählbaren Modelle werden geladen…",
+      "research": "Deep Research",
+      "researchHint": "Viel mehr Spielraum: mehr Schritte, mehr Quellen, Helfer nebeneinander.",
+      "researchOff": "Deine Rolle beinhaltet kein Deep Research.",
+      "budget": "Budget dieser Anfrage…",
+      "attachments": {
+        "list": "Anhänge",
+        "viewNamed": "{name} ansehen",
+        "remove": "Entfernen",
+        "removeTitle": "Diesen Anhang entfernen?",
+        "removeBody": "„{name}“ wird nicht mit deiner Nachricht gesendet.",
+        "insert": "Einfügen",
+        "insertNamed": "{name} in die Nachricht einfügen",
+        "insertTooLong": "Die Nachricht hätte mehr als {max, number} Zeichen. Dieser Text bleibt ein Anhang.",
+        "pastedText": "Eingefügter Text {n}",
+        "see": "Siehe Anhang „{name}“.",
+        "characters": "{count, plural, one {# Zeichen} other {# Zeichen}}",
+        "cut": "Hier wird nur der Anfang angezeigt. Die ganze Datei wird gesendet.",
+        "tooMany": "Eine Nachricht fasst höchstens {max, number} Dateien: Entferne {over, number}."
+      },
+      "voice": {
+        "label": "Spracheingabe",
+        "starting": "Warten auf das Mikrofon…",
+        "transcribing": "Deine Worte werden aufgeschrieben…",
+        "finish": "Fertig",
+        "cancel": "Spracheingabe abbrechen",
+        "elapsed": "Dauer des Zuhörens",
+        "nothing": "Es wurde nichts gehört. Prüfe das Mikrofon und versuche es noch einmal."
+      }
+    },
+    "limits": {
+      "title": "Budget dieser Anfrage",
+      "help": "Was diese Anfrage ausgeben darf und wie lange sie arbeiten darf. Sie pausiert bei Erreichen einer Grenze mit dem, was sie gefunden hat, und du kannst ihr mehr geben. Sie überschreitet niemals die Grenzen deiner Rolle und der Instanz.",
+      "amount": "Höchstbetrag, den es ausgeben darf",
+      "amountIn": "Höchstbetrag, den es ausgeben darf ({currency})",
+      "amountHelp": "Zusammen mit seinen Helfern gezählt. Leer lassen für kein eigenes Budget.",
+      "noBudget": "Kein eigenes Budget",
+      "invalidAmount": "Gib einen Betrag über Null ein, z. B. 2,50.",
+      "time": "Wie lange es arbeiten darf",
+      "timeHelp": "Nur die Zeit, in der es arbeitet, zählt, nicht die Zeit, in der es auf dich wartet.",
+      "noTime": "So lange die Instanz es erlaubt",
+      "save": "Speichern",
+      "chip": {
+        "research": "Tiefenrecherche",
+        "researchAbout": "Diese Anfrage startet in der Tiefenrecherche: Sie kann viel länger arbeiten, mit Helfern nebeneinander.",
+        "researchRemove": "Ohne Tiefenrecherche",
+        "amount": "Bis zu {amount}",
+        "time": "Für {time}",
+        "both": "Bis zu {amount}, für {time}",
+        "budgetAbout": "Was diese Anfrage ausgeben darf und wie lange sie arbeiten darf. Drücke, um es zu ändern.",
+        "budgetRemove": "Ohne ein eigenes Budget"
+      }
+    },
+    "models": {
+      "title": "Modell wählen",
+      "intro": "Das gewählte Modell antwortet so, wie es ist: kein leichtes Modell vorher, kein anderes Modell, wenn es scheitert.",
+      "introFailover": "Das gewählte Modell antwortet so, wie es ist: kein leichtes Modell vorher. Antwortet es nicht, übernimmt ein anderes, und du wirst informiert.",
+      "none": "Hier kann noch kein Modell gewählt werden. Modelle kommen von deinen Anbietern und den geteilten (Mein Bragnan, Modelle).",
+      "currentInfo": "Das Modell, das deine nächste Nachricht beantwortet.",
+      "pickFirst": "Wähle zuerst ein Modell.",
+      "forNext": "Nur für die nächste Nachricht",
+      "forAll": "Für alle Nachrichten ab jetzt",
+      "useSettings": "Meine Einstellungen verwenden",
+      "chip": {
+        "next": "Nur für die nächste Nachricht",
+        "kept": "Für jede Nachricht, bis du es änderst",
+        "notHere": "In diesem Bereich nicht verwendet, dessen Einstellung es nicht erlaubt. Anderswo gilt es weiter.",
+        "refused": "Dieses Modell kann nicht mehr gewählt werden: deine nächste Nachricht entfernt es. × kehrt sofort zu deinen Einstellungen zurück.",
+        "label": "Gewähltes Modell: {model} ({about}). Ändern"
+      }
+    },
+    "voice": {
+      "conversation": "Gespräch fortsetzen",
+      "conversationHint": "Nach dem Vorlesen einer Antwort öffnet sich das Mikrofon wieder und das Gesagte wird gesendet. Sag nichts, um aufzuhören.",
+      "conversationNeeds": "Schalte zuerst das Vorlesen der Antworten ein.",
+      "provider": "Anbieter",
+      "localHint": "Deine Stimme bleibt auf diesem Server: Nichts wird anderswohin gesendet. Die Geschwindigkeit hängt von der Hardware des Servers ab.",
+      "providerHint": "Deine Aufnahmen und die vorzulesenden Antworten gehen an den gewählten Anbieter, der sie abrechnet.",
+      "providerMissing": "Nicht verfügbar: Keiner deiner Modellanbieter bietet Sprache an. Füge unter Modelle einen hinzu."
+    },
+    "guide": {
+      "next": "Weiter",
+      "back": "Zurück",
+      "done": "Verstanden",
+      "leave": "Anleitung verlassen",
+      "progress": "{at} von {count}",
+      "sphereTitle": "Das ist Bragnan",
+      "composerTitle": "Jetzt du",
+      "inboxTitle": "Wenn er dich braucht",
+      "inbox": "Vor jeder heiklen Aktion fragt Bragnan zuerst. Seine Fragen und Neuigkeiten kommen hier an."
     }
   },
   "nl": {
@@ -729,6 +1419,144 @@
     "approval": {
       "outsideContent": "Gevraagd omdat dit verzoek inhoud van buitenaf heeft gelezen (een webpagina, een e-mail, een andere dienst), die Bragnan zou kunnen proberen te sturen.",
       "unknownAddress": "Gevraagd omdat dit verzoek inhoud van buitenaf heeft gelezen, en niemand het dit adres heeft gegeven: noch jij, noch wat het las. Een adres kan gegevens naar buiten brengen."
+    },
+    "presence": {
+      "state": {
+        "idle": "Gereed",
+        "listening": "Luisteren",
+        "transcribing": "Transcriberen",
+        "thinking": "Denken",
+        "working": "Bezig",
+        "speaking": "Spreken",
+        "waitingConfirmation": "Wachten op je bevestiging",
+        "humanControl": "Je hebt de controle.",
+        "offline": "Offline — opnieuw verbinden",
+        "error": "Er is iets misgegaan",
+        "success": "Gereed",
+        "unconfigured": "Geen model verbonden"
+      },
+      "approvals": "{count, plural, one {Er wacht een actie op je antwoord.} other {# acties wachten op je antwoord.}}"
+    },
+    "hologram": "Wat Bragnan doet: {action}",
+    "steered": "Instructie toegevoegd. Bragnan zal er rekening mee houden.",
+    "atLimit": {
+      "why": {
+        "max_steps": "Ik pauzeerde bij de limiet van stappen van één verzoek, met alles wat ik tot nu toe heb gevonden.",
+        "max_tool_calls": "Ik pauzeerde bij de limiet van acties van één verzoek, met alles wat ik tot nu toe heb gevonden.",
+        "budget_exceeded": "Ik pauzeerde bij de limiet van tokens van één verzoek, met alles wat ik tot nu toe heb gevonden.",
+        "time_limit": "Ik pauzeerde bij de tijd die dit verzoek mag werken, met alles wat ik tot nu toe heb gevonden.",
+        "request_budget": "Ik pauzeerde bij het budget van dit verzoek, met alles wat ik tot nu toe heb gevonden.",
+        "cost_unknown": "Ik ben gepauzeerd: dit verzoek heeft een budget, maar wat het model kost is niet bekend, dus niets zou het stoppen bij dat bedrag."
+      },
+      "more": "Geef het meer",
+      "change": "Wijzig het budget of de tijd",
+      "conclude": "Geef me wat je hebt",
+      "hint": "Geef het meer: nogmaals zoveel als de instantie één verzoek toestaat. Geef me wat je hebt: het schrijft zijn conclusie uit wat het vond, zonder iets nieuws te starten.",
+      "hintOwn": "Het gaat verder zodra je verhoogt wat je het gaf. Geef me wat je hebt: het schrijft zijn conclusie uit wat het vond, zonder iets nieuws te starten.",
+      "hintCost": "Het gaat verder zodra je het budget verwijdert; een tijdslimiet beperkt het nog steeds. Een beheerder kan de prijs van dit model invoeren in Beheer, Modellen, zodat budgetten het meetellen. Geef me wat je hebt: het schrijft zijn conclusie op basis van wat het heeft gevonden, zonder iets nieuws te starten."
+    },
+    "composer": {
+      "attach": "Bestanden bijvoegen",
+      "remove": "{name} verwijderen",
+      "stopping": "Bezig met stoppen…",
+      "steer": "Toevoegen aan het huidige verzoek",
+      "steerPlaceholder": "Voeg een instructie toe terwijl Bragnan werkt…",
+      "uploading": "Bijlagen uploaden…",
+      "stopReading": "Stoppen met voorlezen",
+      "tooLong": "Een bericht mag maximaal {max, number} tekens bevatten: verkort het met {over, number}.",
+      "model": "Kies een model",
+      "modelOffInstance": "Een beheerder heeft het kiezen van een model uitgeschakeld.",
+      "modelOffHere": "De eigenaren van deze ruimte hebben het kiezen van een model voor werk hier uitgeschakeld.",
+      "modelLoading": "De beschikbare modellen worden geladen…",
+      "research": "Diepgaand onderzoek",
+      "researchHint": "Veel meer ruimte: meer stappen, meer bronnen, helpers naast elkaar.",
+      "researchOff": "Jouw rol omvat geen diepgaand onderzoek.",
+      "budget": "Budget van dit verzoek…",
+      "attachments": {
+        "list": "Bijlagen",
+        "viewNamed": "{name} bekijken",
+        "remove": "Verwijderen",
+        "removeTitle": "Deze bijlage verwijderen?",
+        "removeBody": "“{name}” wordt niet met uw bericht meegestuurd.",
+        "insert": "Invoegen",
+        "insertNamed": "{name} in het bericht invoegen",
+        "insertTooLong": "Het bericht zou meer dan {max, number} tekens bevatten. Deze tekst blijft een bijlage.",
+        "pastedText": "Geplakte tekst {n}",
+        "see": "Bijlage “{name}” bekijken.",
+        "characters": "{count, plural, one {# teken} other {# tekens}}",
+        "cut": "Alleen het begin wordt hier weergegeven. Het volledige bestand wordt verzonden.",
+        "tooMany": "Een bericht mag maximaal {max, number} bestanden bevatten: verwijder {over, number}."
+      },
+      "voice": {
+        "label": "Spraakinvoer",
+        "starting": "Wachten op de microfoon…",
+        "transcribing": "Uw gesproken tekst wordt uitgeschreven…",
+        "finish": "Voltooien",
+        "cancel": "Spraakinvoer annuleren",
+        "elapsed": "Luistertijd",
+        "nothing": "Er is niets gehoord. Controleer de microfoon en probeer het opnieuw."
+      }
+    },
+    "limits": {
+      "title": "Budget van dit verzoek",
+      "help": "Wat dit verzoek mag uitgeven en hoe lang het mag werken. Het pauzeert bij een van beide limieten met wat het heeft gevonden, en je kunt het meer geven. Het gaat nooit verder dan de limieten van jouw rol en van de instantie.",
+      "amount": "Maximaal uit te geven",
+      "amountIn": "Maximaal uit te geven ({currency})",
+      "amountHelp": "Geteld met zijn helpers. Laat leeg voor geen eigen budget.",
+      "noBudget": "Geen eigen budget",
+      "invalidAmount": "Voer een bedrag in boven nul, zoals 2,50.",
+      "time": "Hoe lang het mag werken",
+      "timeHelp": "Alleen de tijd dat het werkt telt, niet de tijd dat het op je wacht.",
+      "noTime": "Zolang de instantie het toestaat",
+      "save": "Opslaan",
+      "chip": {
+        "research": "Diepgaand onderzoek",
+        "researchAbout": "Dit verzoek start in diepgaand onderzoek: het mag veel langer werken, met helpers naast elkaar.",
+        "researchRemove": "Zonder diepgaand onderzoek",
+        "amount": "Tot {amount}",
+        "time": "Voor {time}",
+        "both": "Tot {amount}, voor {time}",
+        "budgetAbout": "Wat dit verzoek mag uitgeven en hoe lang het mag werken. Druk om te wijzigen.",
+        "budgetRemove": "Zonder eigen budget"
+      }
+    },
+    "models": {
+      "title": "Kies een model",
+      "intro": "Het model dat je kiest, antwoordt zoals het is: geen lichter model eerst, geen ander model als het faalt.",
+      "introFailover": "Het model dat je kiest, antwoordt zoals het is: geen lichter model eerst. Als het niet antwoordt, neemt een ander het over en krijg je dat te zien.",
+      "none": "Er kan hier nog geen model worden gekozen. Modellen komen van je providers en de gedeelde (Mijn Bragnan, Modellen).",
+      "currentInfo": "Het model dat je volgende bericht beantwoordt.",
+      "pickFirst": "Kies eerst een model.",
+      "forNext": "Alleen voor het volgende bericht",
+      "forAll": "Voor elk bericht vanaf nu",
+      "useSettings": "Mijn instellingen gebruiken",
+      "chip": {
+        "next": "Alleen voor het volgende bericht",
+        "kept": "Voor elk bericht, totdat je het wijzigt",
+        "notHere": "Niet gebruikt in deze ruimte, waarvan de instelling dit niet toestaat. Het is elders nog van toepassing.",
+        "refused": "Dit model kan niet meer worden gekozen: uw volgende bericht verwijdert het. × gaat nu terug naar uw instellingen.",
+        "label": "Gekozen model: {model} ({about}). Wijzig het"
+      }
+    },
+    "voice": {
+      "conversation": "Het gesprek gaande houden",
+      "conversationHint": "Nadat een antwoord is voorgelezen, gaat de microfoon weer open en wordt wat u zegt verzonden. Zeg niets om te stoppen.",
+      "conversationNeeds": "Schakel eerst 'Antwoorden hardop voorlezen' in.",
+      "provider": "Provider",
+      "localHint": "Uw stem blijft op deze server: er wordt niets elders naartoe gestuurd. Snelheid hangt af van de hardware van de server.",
+      "providerHint": "Uw opnames en de voor te lezen antwoorden gaan naar de door u gekozen provider, die deze factureert.",
+      "providerMissing": "Niet beschikbaar: geen van uw modelproviders biedt spraak aan. Voeg er een toe in Modellen."
+    },
+    "guide": {
+      "next": "Volgende",
+      "back": "Terug",
+      "done": "Begrepen",
+      "leave": "Handleiding verlaten",
+      "progress": "{at} van {count}",
+      "sphereTitle": "Dit is Bragnan",
+      "composerTitle": "Jouw beurt",
+      "inboxTitle": "Wanneer het je nodig heeft",
+      "inbox": "Voordat er iets gevoeligs gebeurt, vraagt Bragnan eerst. Zijn vragen en nieuws komen hier binnen."
     }
   },
   "pt": {
@@ -851,6 +1679,144 @@
     "approval": {
       "outsideContent": "Pergunta feita porque este pedido leu conteúdo externo (uma página web, um e-mail, outro serviço), o que poderia tentar orientar o Bragnan.",
       "unknownAddress": "Perguntou-se porque esta solicitação leu conteúdo de fora, e ninguém deu a ela este endereço: nem o utilizador, nem o que ela leu. Um endereço pode transportar dados para fora."
+    },
+    "presence": {
+      "state": {
+        "idle": "Pronto",
+        "listening": "A ouvir",
+        "transcribing": "A transcrever",
+        "thinking": "A pensar",
+        "working": "A trabalhar",
+        "speaking": "A falar",
+        "waitingConfirmation": "A aguardar a sua confirmação",
+        "humanControl": "Está no controlo",
+        "offline": "Offline — a reconectar",
+        "error": "Algo correu mal",
+        "success": "Concluído",
+        "unconfigured": "Nenhum modelo ligado"
+      },
+      "approvals": "{count, plural, one {Uma ação está a aguardar a sua resposta.} other {# ações estão a aguardar a sua resposta.}}"
+    },
+    "hologram": "O que Bragnan está a fazer: {action}",
+    "steered": "Instrução adicionada. O Bragnan terá em conta.",
+    "atLimit": {
+      "why": {
+        "max_steps": "Pausei no limite de etapas de uma solicitação, com tudo o que encontrei até agora.",
+        "max_tool_calls": "Pausei no limite de ações de uma solicitação, com tudo o que encontrei até agora.",
+        "budget_exceeded": "Pausei no limite de tokens de uma solicitação, com tudo o que encontrei até agora.",
+        "time_limit": "Pausei no tempo que esta solicitação pode funcionar, com tudo o que encontrei até agora.",
+        "request_budget": "Pausei no orçamento desta solicitação, com tudo o que encontrei até agora.",
+        "cost_unknown": "Pausei: este pedido tem um orçamento, mas o custo do seu modelo não é conhecido, por isso nada o pararia nesse montante."
+      },
+      "more": "Dar mais",
+      "change": "Alterar o orçamento ou o tempo",
+      "conclude": "Dê-me o que tem",
+      "hint": "Dar mais: tanto quanto a instância permite para uma solicitação. Dê-me o que tem: escreve a sua conclusão a partir do que encontrou, sem iniciar nada novo.",
+      "hintOwn": "Continua assim que aumentar o que lhe deu. Dê-me o que tem: escreve a sua conclusão a partir do que encontrou, sem iniciar nada novo.",
+      "hintCost": "Continua assim que retirar o seu orçamento; um tempo ainda o limita. Um administrador pode inserir o preço deste modelo em Administração, Modelos, para que os orçamentos o contabilizem. Dê-me o que tem: escreve a sua conclusão a partir do que encontrou, sem iniciar nada de novo."
+    },
+    "composer": {
+      "attach": "Anexar ficheiros",
+      "remove": "Remover {name}",
+      "stopping": "A parar…",
+      "steer": "Adicionar ao pedido atual",
+      "steerPlaceholder": "Adicione uma instrução enquanto Bragnan trabalha…",
+      "uploading": "A enviar anexos…",
+      "stopReading": "Parar leitura em voz alta",
+      "tooLong": "Uma mensagem tem no máximo {max, number} caracteres: encurte-a em {over, number}.",
+      "model": "Escolher um modelo",
+      "modelOffInstance": "Um administrador desativou a escolha de modelo.",
+      "modelOffHere": "Os proprietários deste espaço desativaram a escolha de modelo para trabalhar aqui.",
+      "modelLoading": "A carregar os modelos que pode escolher…",
+      "research": "Pesquisa aprofundada",
+      "researchHint": "Muito mais espaço: mais etapas, mais fontes, ajudantes lado a lado.",
+      "researchOff": "O seu perfil não inclui pesquisa aprofundada.",
+      "budget": "Orçamento desta solicitação…",
+      "attachments": {
+        "list": "Anexos",
+        "viewNamed": "Visualizar {name}",
+        "remove": "Remover",
+        "removeTitle": "Remover este anexo?",
+        "removeBody": "“{name}” não será enviado com a sua mensagem.",
+        "insert": "Inserir",
+        "insertNamed": "Inserir {name} na mensagem",
+        "insertTooLong": "A mensagem excederia {max, number} caracteres. Este texto permanece como anexo.",
+        "pastedText": "Texto colado {n}",
+        "see": "Ver anexo “{name}”.",
+        "characters": "{count, plural, one {# caractere} other {# caracteres}}",
+        "cut": "Apenas o início é mostrado aqui. O ficheiro inteiro será enviado.",
+        "tooMany": "Uma mensagem aceita no máximo {max, number} ficheiros: remova {over, number}."
+      },
+      "voice": {
+        "label": "Entrada de voz",
+        "starting": "A aguardar o microfone…",
+        "transcribing": "A escrever o que disse…",
+        "finish": "Concluir",
+        "cancel": "Cancelar entrada de voz",
+        "elapsed": "Tempo gasto a ouvir",
+        "nothing": "Nada foi ouvido. Verifique o microfone e tente novamente."
+      }
+    },
+    "limits": {
+      "title": "Orçamento desta solicitação",
+      "help": "O que esta solicitação pode gastar e quanto tempo pode trabalhar. Pausa em qualquer limite com o que encontrou, e pode dar-lhe mais. Nunca ultrapassa os limites da sua função e da instância.",
+      "amount": "Máximo que pode gastar",
+      "amountIn": "Máximo que pode gastar ({currency})",
+      "amountHelp": "Contado com os seus ajudantes. Deixar vazio para nenhum orçamento próprio.",
+      "noBudget": "Nenhum orçamento próprio",
+      "invalidAmount": "Inserir um valor acima de zero, como 2,50.",
+      "time": "Quanto tempo pode trabalhar",
+      "timeHelp": "Apenas o tempo que trabalha conta, não o tempo que espera por si.",
+      "noTime": "Tanto quanto a instância permitir",
+      "save": "Salvar",
+      "chip": {
+        "research": "Pesquisa aprofundada",
+        "researchAbout": "Esta requisição começa em pesquisa aprofundada: pode trabalhar por muito mais tempo, com ajudantes lado a lado.",
+        "researchRemove": "Sem pesquisa aprofundada",
+        "amount": "Até {amount}",
+        "time": "Por {time}",
+        "both": "Até {amount}, por {time}",
+        "budgetAbout": "O que esta requisição pode gastar e quanto tempo pode trabalhar. Pressione para alterar.",
+        "budgetRemove": "Sem orçamento próprio"
+      }
+    },
+    "models": {
+      "title": "Escolher um modelo",
+      "intro": "O modelo que escolher responde como é: nenhum modelo mais leve primeiro, nenhum outro modelo se falhar.",
+      "introFailover": "O modelo que escolher responde como é: nenhum modelo mais leve primeiro. Se não responder, outro assume e é informado.",
+      "none": "Ainda não é possível escolher nenhum modelo aqui. Os modelos vêm dos seus fornecedores e dos partilhados (O meu Bragnan, Modelos).",
+      "currentInfo": "O modelo que responderá à sua próxima mensagem.",
+      "pickFirst": "Escolha um modelo primeiro.",
+      "forNext": "Apenas para a próxima mensagem",
+      "forAll": "Para todas as mensagens a partir de agora",
+      "useSettings": "Usar as minhas definições",
+      "chip": {
+        "next": "Apenas para a próxima mensagem",
+        "kept": "Para todas as mensagens, até o alterar",
+        "notHere": "Não utilizado neste espaço, cuja configuração o não permite. Ainda se aplica noutros locais.",
+        "refused": "Este modelo já não pode ser escolhido: a sua próxima mensagem remove-o. × volta para as suas definições agora.",
+        "label": "Modelo escolhido: {model} ({about}). Alterar"
+      }
+    },
+    "voice": {
+      "conversation": "Manter a conversa em andamento",
+      "conversationHint": "Após uma resposta ser lida, o microfone abre novamente e o que diz é enviado. Não diga nada para parar.",
+      "conversationNeeds": "Ative 'Ler respostas em voz alta' primeiro.",
+      "provider": "Provedor",
+      "localHint": "A sua voz permanece neste servidor: nada é enviado para outro lugar. A velocidade depende do hardware do servidor.",
+      "providerHint": "As suas gravações e as respostas para leitura vão para o provedor que escolher, que as cobra.",
+      "providerMissing": "Indisponível: nenhum dos seus provedores de modelo oferece fala. Adicione um em Modelos."
+    },
+    "guide": {
+      "next": "Próximo",
+      "back": "Voltar",
+      "done": "Entendi",
+      "leave": "Sair do guia",
+      "progress": "{at} de {count}",
+      "sphereTitle": "Este é o Bragnan",
+      "composerTitle": "A sua vez",
+      "inboxTitle": "Quando precisa do senhor",
+      "inbox": "Antes de algo sensível, o Bragnan pergunta primeiro. Suas perguntas e novidades chegam aqui."
     }
   },
   "sv": {
@@ -973,6 +1939,144 @@
     "approval": {
       "outsideContent": "Frågade eftersom denna begäran läste innehåll utifrån (en webbsida, ett e-postmeddelande, en annan tjänst), vilket kan försöka styra Bragnan.",
       "unknownAddress": "Frågade eftersom denna begäran läste innehåll utifrån, och ingen gav den denna adress: varken du eller det den läste. En adress kan föra ut data."
+    },
+    "presence": {
+      "state": {
+        "idle": "Redo",
+        "listening": "Lyssnar",
+        "transcribing": "Transkriberar",
+        "thinking": "Tänker",
+        "working": "Arbetar",
+        "speaking": "Talar",
+        "waitingConfirmation": "Väntar på din bekräftelse",
+        "humanControl": "Du har kontroll",
+        "offline": "Offline — återansluter",
+        "error": "Något gick fel",
+        "success": "Klar",
+        "unconfigured": "Ingen modell ansluten"
+      },
+      "approvals": "{count, plural, one {En åtgärd väntar på ditt svar.} other {# åtgärder väntar på ditt svar.}}"
+    },
+    "hologram": "Vad Bragnan gör: {action}",
+    "steered": "Instruktion tillagd. Bragnan kommer att ta hänsyn till den.",
+    "atLimit": {
+      "why": {
+        "max_steps": "Jag pausade vid gränsen för steg i en förfrågan, med allt jag hittat hittills.",
+        "max_tool_calls": "Jag pausade vid gränsen för åtgärder i en förfrågan, med allt jag hittat hittills.",
+        "budget_exceeded": "Jag pausade vid gränsen för tokens i en förfrågan, med allt jag hittat hittills.",
+        "time_limit": "Jag pausade vid den tid som denna förfrågan får arbeta, med allt jag hittat hittills.",
+        "request_budget": "Jag pausade vid budgeten för denna förfrågan, med allt jag hittat hittills.",
+        "cost_unknown": "Jag pausade: denna begäran har en budget, men vad dess modell kostar är inte känt, så ingenting skulle stoppa den vid det beloppet."
+      },
+      "more": "Ge den mer",
+      "change": "Ändra budgeten eller tiden",
+      "conclude": "Ge mig vad du har",
+      "hint": "Ge den mer: lika mycket igen som instansen tillåter en förfrågan. Ge mig vad du har: den skriver sin slutsats från vad den hittade, utan att starta något nytt.",
+      "hintOwn": "Den fortsätter när du höjer vad du gav den. Ge mig vad du har: den skriver sin slutsats från vad den hittade, utan att starta något nytt.",
+      "hintCost": "Det fortsätter när du tar bort dess budget; en tid begränsar det fortfarande. En administratör kan ange priset för denna modell i Administration, Modeller, så att budgetar räknar med det. Ge mig vad du har: det skriver sin slutsats från vad det hittade, utan att starta något nytt."
+    },
+    "composer": {
+      "attach": "Bifoga filer",
+      "remove": "Ta bort {name}",
+      "stopping": "Stoppar…",
+      "steer": "Lägg till i den aktuella begäran",
+      "steerPlaceholder": "Lägg till en instruktion medan Bragnan arbetar…",
+      "uploading": "Laddar upp bilagor…",
+      "stopReading": "Sluta läsa högt",
+      "tooLong": "Ett meddelande kan ha högst {max, number} tecken: förkorta det med {over, number}.",
+      "model": "Välj en modell",
+      "modelOffInstance": "En administratör har stängt av möjligheten att välja modell.",
+      "modelOffHere": "Ägarna av denna plats har stängt av möjligheten att välja modell för arbete här.",
+      "modelLoading": "Laddar modellerna du kan välja…",
+      "research": "Djup forskning",
+      "researchHint": "Mycket mer utrymme: fler steg, fler källor, hjälpare sida vid sida.",
+      "researchOff": "Din roll inkluderar inte djup forskning.",
+      "budget": "Budget för denna förfrågan…",
+      "attachments": {
+        "list": "Bilagor",
+        "viewNamed": "Visa {name}",
+        "remove": "Ta bort",
+        "removeTitle": "Ta bort den här bilagan?",
+        "removeBody": "“{name}” kommer inte att skickas med ditt meddelande.",
+        "insert": "Infoga",
+        "insertNamed": "Infoga {name} i meddelandet",
+        "insertTooLong": "Meddelandet skulle bli över {max, number} tecken. Den här texten förblir en bilaga.",
+        "pastedText": "Inklistrad text {n}",
+        "see": "Se bilaga “{name}”.",
+        "characters": "{count, plural, one {# tecken} other {# tecken}}",
+        "cut": "Endast början visas här. Hela filen kommer att skickas.",
+        "tooMany": "Ett meddelande kan ha högst {max, number} filer: ta bort {over, number}."
+      },
+      "voice": {
+        "label": "Röstinmatning",
+        "starting": "Väntar på mikrofonen…",
+        "transcribing": "Skriver ner vad du sa…",
+        "finish": "Avsluta",
+        "cancel": "Avbryt röstinmatning",
+        "elapsed": "Tid som spenderats på att lyssna",
+        "nothing": "Inget hördes. Kontrollera mikrofonen och försök igen."
+      }
+    },
+    "limits": {
+      "title": "Budget för denna begäran",
+      "help": "Vad denna begäran får spendera och hur länge den får arbeta. Den pausar vid endera gränsen med vad den hittat, och du kan ge den mer. Den går aldrig utöver gränserna för din roll och instansen.",
+      "amount": "Mest den får spendera",
+      "amountIn": "Mest den får spendera ({currency})",
+      "amountHelp": "Räknat med dess hjälpare. Lämna tomt för ingen egen budget.",
+      "noBudget": "Ingen egen budget",
+      "invalidAmount": "Ange ett belopp över noll, till exempel 2,50.",
+      "time": "Hur länge den får arbeta",
+      "timeHelp": "Endast tiden den arbetar räknas, inte tiden den väntar på dig.",
+      "noTime": "Så länge instansen tillåter",
+      "save": "Spara",
+      "chip": {
+        "research": "Djupforskning",
+        "researchAbout": "Denna begäran startar i djupforskning: den får arbeta mycket längre, med hjälpare sida vid sida.",
+        "researchRemove": "Utan djupforskning",
+        "amount": "Upp till {amount}",
+        "time": "I {time}",
+        "both": "Upp till {amount}, i {time}",
+        "budgetAbout": "Vad denna begäran får spendera och hur länge den får arbeta. Tryck för att ändra det.",
+        "budgetRemove": "Utan en egen budget"
+      }
+    },
+    "models": {
+      "title": "Välj en modell",
+      "intro": "Modellen du väljer svarar som den är: ingen lättare modell först, ingen annan modell om den misslyckas.",
+      "introFailover": "Modellen du väljer svarar som den är: ingen lättare modell först. Om den inte svarar tar en annan över och du får veta det.",
+      "none": "Ingen modell kan väljas här än. Modeller kommer från dina leverantörer och de delade (Min Bragnan, Modeller).",
+      "currentInfo": "Modellen som svarar på ditt nästa meddelande.",
+      "pickFirst": "Välj en modell först.",
+      "forNext": "Endast för nästa meddelande",
+      "forAll": "För varje meddelande från och med nu",
+      "useSettings": "Använd mina inställningar",
+      "chip": {
+        "next": "Endast för nästa meddelande",
+        "kept": "För varje meddelande, tills du ändrar det",
+        "notHere": "Används inte i detta utrymme, vars inställning inte tillåter det. Det gäller fortfarande på andra ställen.",
+        "refused": "Denna modell kan inte längre väljas: ditt nästa meddelande tar bort den. × går tillbaka till dina inställningar nu.",
+        "label": "Vald modell: {model} ({about}). Ändra"
+      }
+    },
+    "voice": {
+      "conversation": "Fortsätt konversationen",
+      "conversationHint": "Efter att ett svar har lästs upp öppnas mikrofonen igen och det du säger skickas. Säg inget för att stoppa.",
+      "conversationNeeds": "Slå på Läs svar högt först.",
+      "provider": "Leverantör",
+      "localHint": "Din röst stannar på denna server: inget skickas någon annanstans. Hastigheten beror på serverns hårdvara.",
+      "providerHint": "Dina inspelningar och svaren som ska läsas upp går till den leverantör du väljer, som fakturerar dem.",
+      "providerMissing": "Inte tillgänglig: ingen av dina modellleverantörer erbjuder tal. Lägg till en i Modeller."
+    },
+    "guide": {
+      "next": "Nästa",
+      "back": "Tillbaka",
+      "done": "Förstått",
+      "leave": "Lämna guiden",
+      "progress": "{at} av {count}",
+      "sphereTitle": "Detta är Bragnan",
+      "composerTitle": "Din tur",
+      "inboxTitle": "När den behöver dig",
+      "inbox": "Innan något känsligt frågar Bragnan först. Dess frågor och nyheter anländer här."
     }
   },
   "da": {
@@ -1095,6 +2199,144 @@
     "approval": {
       "outsideContent": "Spurgt fordi denne anmodning læste indhold fra ekstern kilde (en webside, en e-mail, en anden tjeneste), som kunne forsøge at styre Bragnan.",
       "unknownAddress": "Spurgt, fordi denne anmodning læste indhold udefra, og ingen gav den denne adresse: hverken dig eller det, den læste. En adresse kan bære data ud."
+    },
+    "presence": {
+      "state": {
+        "idle": "Klar",
+        "listening": "Lytter",
+        "transcribing": "Transskriberer",
+        "thinking": "Tænker",
+        "working": "Arbejder",
+        "speaking": "Taler",
+        "waitingConfirmation": "Venter på din bekræftelse",
+        "humanControl": "Du har kontrol",
+        "offline": "Offline — genopretter forbindelse",
+        "error": "Noget gik galt",
+        "success": "Færdig",
+        "unconfigured": "Ingen model tilsluttet"
+      },
+      "approvals": "{count, plural, one {En handling venter på dit svar.} other {# handlinger venter på dit svar.}}"
+    },
+    "hologram": "Hvad Bragnan laver: {action}",
+    "steered": "Instruktion tilføjet. Bragnan tager det i betragtning.",
+    "atLimit": {
+      "why": {
+        "max_steps": "Jeg paused ved grænsen for trin i én anmodning, med alt hvad jeg har fundet indtil videre.",
+        "max_tool_calls": "Jeg paused ved grænsen for handlinger i én anmodning, med alt hvad jeg har fundet indtil videre.",
+        "budget_exceeded": "Jeg paused ved grænsen for tokens i én anmodning, med alt hvad jeg har fundet indtil videre.",
+        "time_limit": "Jeg paused på det tidspunkt, denne anmodning må arbejde, med alt hvad jeg har fundet indtil videre.",
+        "request_budget": "Jeg paused på budgettet for denne anmodning, med alt hvad jeg har fundet indtil videre.",
+        "cost_unknown": "Jeg pauserede: denne anmodning har et budget, men hvad dens model koster er ikke kendt, så intet ville stoppe den ved det beløb."
+      },
+      "more": "Giv den mere",
+      "change": "Ændr budgettet eller tiden",
+      "conclude": "Giv mig hvad du har",
+      "hint": "Giv den mere: lige så meget igen som instansen tillader én anmodning. Giv mig hvad du har: den skriver sin konklusion ud fra hvad den fandt, uden at starte noget nyt.",
+      "hintOwn": "Den fortsætter, når du hæver hvad du gav den. Giv mig hvad du har: den skriver sin konklusion ud fra hvad den fandt, uden at starte noget nyt.",
+      "hintCost": "Det fortsætter, når du fjerner dets budget; en tid begrænser det stadig. En administrator kan indtaste prisen for denne model under Administration, Modeller, så budgetter tæller det. Giv mig hvad du har: det skriver sin konklusion ud fra hvad det fandt, uden at starte noget nyt."
+    },
+    "composer": {
+      "attach": "Vedhæft filer",
+      "remove": "Fjern {name}",
+      "stopping": "Stopper…",
+      "steer": "Tilføj til den aktuelle anmodning",
+      "steerPlaceholder": "Tilføj en instruktion mens Bragnan arbejder…",
+      "uploading": "Uploader vedhæftede filer…",
+      "stopReading": "Stop oplæsning",
+      "tooLong": "En besked kan højst være på {max, number} tegn: forkort den med {over, number}.",
+      "model": "Vælg en model",
+      "modelOffInstance": "En administrator har slået valg af model fra.",
+      "modelOffHere": "Ejerne af dette rum har slået valg af model fra for arbejde her.",
+      "modelLoading": "Indlæser de modeller, du kan vælge…",
+      "research": "Dybdegående research",
+      "researchHint": "Meget mere plads: flere trin, flere kilder, hjælpere side om side.",
+      "researchOff": "Din rolle inkluderer ikke dybdegående research.",
+      "budget": "Budget for denne anmodning…",
+      "attachments": {
+        "list": "Vedhæftede filer",
+        "viewNamed": "Vis {name}",
+        "remove": "Fjern",
+        "removeTitle": "Fjern denne vedhæftede fil?",
+        "removeBody": "“{name}” sendes ikke med din besked.",
+        "insert": "Indsæt",
+        "insertNamed": "Indsæt {name} i beskeden",
+        "insertTooLong": "Beskeden ville overstige {max, number} tegn. Denne tekst forbliver en vedhæftet fil.",
+        "pastedText": "Indsat tekst {n}",
+        "see": "Se vedhæftet fil “{name}”.",
+        "characters": "{count, plural, one {# tegn} other {# tegn}}",
+        "cut": "Kun begyndelsen vises her. Hele filen sendes.",
+        "tooMany": "En besked kan højst indeholde {max, number} filer: fjern {over, number}."
+      },
+      "voice": {
+        "label": "Taleinput",
+        "starting": "Venter på mikrofonen…",
+        "transcribing": "Skriver, hvad du sagde…",
+        "finish": "Afslut",
+        "cancel": "Annuller taleinput",
+        "elapsed": "Tid brugt på at lytte",
+        "nothing": "Intet blev hørt. Kontrollér mikrofonen, og prøv igen."
+      }
+    },
+    "limits": {
+      "title": "Budget for denne forespørgsel",
+      "help": "Hvad denne forespørgsel må bruge, og hvor længe den må arbejde. Den pauserer ved begge grænser med det, den har fundet, og du kan give den mere. Den går aldrig ud over grænserne for din rolle og instansen.",
+      "amount": "Maksimalt forbrug",
+      "amountIn": "Maksimalt forbrug ({currency})",
+      "amountHelp": "Tælles med dens hjælpere. Lad være tomt for intet eget budget.",
+      "noBudget": "Intet eget budget",
+      "invalidAmount": "Indtast et beløb over nul, f.eks. 2,50.",
+      "time": "Hvor længe den må arbejde",
+      "timeHelp": "Kun den tid, den arbejder, tæller, ikke den tid, den venter på dig.",
+      "noTime": "Så længe instansen tillader",
+      "save": "Gem",
+      "chip": {
+        "research": "Dyb research",
+        "researchAbout": "Denne forespørgsel starter i dyb research: den må arbejde meget længere med hjælpere side om side.",
+        "researchRemove": "Uden dyb research",
+        "amount": "Op til {amount}",
+        "time": "I {time}",
+        "both": "Op til {amount}, i {time}",
+        "budgetAbout": "Hvad denne forespørgsel må bruge, og hvor længe den må arbejde. Tryk for at ændre det.",
+        "budgetRemove": "Uden eget budget"
+      }
+    },
+    "models": {
+      "title": "Vælg en model",
+      "intro": "Modellen du vælger svarer som den er: ingen lettere model først, ingen anden model hvis den fejler.",
+      "introFailover": "Den model, du vælger, svarer som den er: ingen lettere model først. Hvis den ikke svarer, overtager en anden, og du får besked.",
+      "none": "Ingen model kan vælges her endnu. Modeller kommer fra dine udbydere og de delte (Min Bragnan, Modeller).",
+      "currentInfo": "Modellen der svarer på din næste besked.",
+      "pickFirst": "Vælg en model først.",
+      "forNext": "Kun til næste besked",
+      "forAll": "Til alle beskeder fremover",
+      "useSettings": "Brug mine indstillinger",
+      "chip": {
+        "next": "Kun til næste besked",
+        "kept": "Til alle beskeder, indtil du ændrer det",
+        "notHere": "Bruges ikke i dette rum, hvis indstilling ikke tillader det. Det gælder stadig andre steder.",
+        "refused": "Denne model kan ikke længere vælges: din næste besked fjerner den. × går tilbage til dine indstillinger nu.",
+        "label": "Valgt model: {model} ({about}). Skift den"
+      }
+    },
+    "voice": {
+      "conversation": "Fortsæt samtalen",
+      "conversationHint": "Efter et svar er læst, åbnes mikrofonen igen, og hvad du siger, sendes. Sig intet for at stoppe.",
+      "conversationNeeds": "Slå Læs svar højt til først.",
+      "provider": "Udbyder",
+      "localHint": "Din stemme forbliver på denne server: intet sendes andre steder hen. Hastighed afhænger af serverens hardware.",
+      "providerHint": "Dine optagelser og de svar, der skal læses op, sendes til den udbyder, du vælger, som fakturerer dem.",
+      "providerMissing": "Ikke tilgængelig: ingen af dine modeludbydere tilbyder tale. Tilføj en i Modeller."
+    },
+    "guide": {
+      "next": "Næste",
+      "back": "Tilbage",
+      "done": "Forstået",
+      "leave": "Forlad guiden",
+      "progress": "{at} af {count}",
+      "sphereTitle": "Dette er Bragnan",
+      "composerTitle": "Din tur",
+      "inboxTitle": "Når den har brug for dig",
+      "inbox": "Før noget følsomt spørger Bragnan først. Dens spørgsmål og nyheder ankommer her."
     }
   },
   "nb": {
@@ -1217,6 +2459,144 @@
     "approval": {
       "outsideContent": "Spurt fordi denne forespørselen leste innhold utenfra (en nettside, en e-post, en annen tjeneste), som kan prøve å styre Bragnan.",
       "unknownAddress": "Spurt fordi denne forespørselen leste innhold utenfra, og ingen ga den denne adressen: verken du eller det den leste. En adresse kan bære data ut."
+    },
+    "presence": {
+      "state": {
+        "idle": "Klar",
+        "listening": "Lytter",
+        "transcribing": "Transkriberer",
+        "thinking": "Tenker",
+        "working": "Jobber",
+        "speaking": "Snakker",
+        "waitingConfirmation": "Venter på din bekreftelse",
+        "humanControl": "Du har kontroll",
+        "offline": "Frakoblet — kobler til igjen",
+        "error": "Noe gikk galt",
+        "success": "Ferdig",
+        "unconfigured": "Ingen modell tilkoblet"
+      },
+      "approvals": "{count, plural, one {En handling venter på ditt svar.} other {# handlinger venter på ditt svar.}}"
+    },
+    "hologram": "Hva Bragnan gjør: {action}",
+    "steered": "Instruksjon lagt til. Bragnan vil ta hensyn til den.",
+    "atLimit": {
+      "why": {
+        "max_steps": "Jeg stoppet ved grensen for steg i én forespørsel, med alt jeg har funnet så langt.",
+        "max_tool_calls": "Jeg stoppet ved grensen for handlinger i én forespørsel, med alt jeg har funnet så langt.",
+        "budget_exceeded": "Jeg stoppet ved grensen for tokens i én forespørsel, med alt jeg har funnet så langt.",
+        "time_limit": "Jeg stoppet ved tiden denne forespørselen kan jobbe, med alt jeg har funnet så langt.",
+        "request_budget": "Jeg stoppet ved budsjettet for denne forespørselen, med alt jeg har funnet så langt.",
+        "cost_unknown": "Jeg satte på pause: denne forespørselen har et budsjett, men hva modellen koster er ikke kjent, så ingenting ville stoppe den på det beløpet."
+      },
+      "more": "Gi den mer",
+      "change": "Endre budsjettet eller tiden",
+      "conclude": "Gi meg det du har",
+      "hint": "Gi den mer: like mye til som instansen tillater én forespørsel. Gi meg det du har: den skriver konklusjonen sin fra det den fant, uten å starte noe nytt.",
+      "hintOwn": "Den fortsetter når du øker det du ga den. Gi meg det du har: den skriver konklusjonen sin fra det den fant, uten å starte noe nytt.",
+      "hintCost": "Den fortsetter når du fjerner budsjettet; en tidsbegrensning gjelder fortsatt. En administrator kan angi prisen for denne modellen i Administrasjon, Modeller, slik at budsjetter teller den. Gi meg det du har: den skriver konklusjonen sin fra det den fant, uten å starte noe nytt."
+    },
+    "composer": {
+      "attach": "Vedlegg filer",
+      "remove": "Fjern {name}",
+      "stopping": "Stopper…",
+      "steer": "Legg til i gjeldende forespørsel",
+      "steerPlaceholder": "Legg til en instruksjon mens Bragnan jobber…",
+      "uploading": "Laster opp vedlegg…",
+      "stopReading": "Stopp høytlesing",
+      "tooLong": "En melding kan ha maks {max, number} tegn: forkort den med {over, number}.",
+      "model": "Velg en modell",
+      "modelOffInstance": "En administrator har deaktivert valg av modell.",
+      "modelOffHere": "Eierne av dette rommet har deaktivert valg av modell for arbeid her.",
+      "modelLoading": "Laster inn modellene du kan velge…",
+      "research": "Dyp forskning",
+      "researchHint": "Mye mer rom: flere steg, flere kilder, hjelpere side om side.",
+      "researchOff": "Rollen din inkluderer ikke dyp forskning.",
+      "budget": "Budsjett for denne forespørselen…",
+      "attachments": {
+        "list": "Vedlegg",
+        "viewNamed": "Vis {name}",
+        "remove": "Fjern",
+        "removeTitle": "Fjern dette vedlegget?",
+        "removeBody": "“{name}” vil ikke bli sendt med meldingen din.",
+        "insert": "Sett inn",
+        "insertNamed": "Sett inn {name} i meldingen",
+        "insertTooLong": "Meldingen ville overskride {max, number} tegn. Denne teksten blir værende som vedlegg.",
+        "pastedText": "Limt inn tekst {n}",
+        "see": "Se vedlegg “{name}”.",
+        "characters": "{count, plural, one {# tegn} other {# tegn}}",
+        "cut": "Kun begynnelsen vises her. Hele filen blir sendt.",
+        "tooMany": "En melding kan ha maks {max, number} filer: fjern {over, number}."
+      },
+      "voice": {
+        "label": "Taleinntasting",
+        "starting": "Venter på mikrofonen…",
+        "transcribing": "Skriver ned det du sa…",
+        "finish": "Fullfør",
+        "cancel": "Avbryt taleinntasting",
+        "elapsed": "Tid brukt på lytting",
+        "nothing": "Ingenting ble hørt. Sjekk mikrofonen og prøv igjen."
+      }
+    },
+    "limits": {
+      "title": "Budsjett for denne forespørselen",
+      "help": "Hva denne forespørselen kan bruke, og hvor lenge den kan jobbe. Den stopper ved en av grensene med hva den fant, og du kan gi den mer. Den går aldri utover grensene for din rolle og for instansen.",
+      "amount": "Mest den kan bruke",
+      "amountIn": "Mest den kan bruke ({currency})",
+      "amountHelp": "Talt med hjelperne. La stå tomt for å ikke ha eget budsjett.",
+      "noBudget": "Ingen eget budsjett",
+      "invalidAmount": "Angi et beløp over null, som 2.50.",
+      "time": "Hvor lenge den kan jobbe",
+      "timeHelp": "Bare tiden den jobber teller, ikke tiden den venter på deg.",
+      "noTime": "Så lenge instansen tillater",
+      "save": "Lagre",
+      "chip": {
+        "research": "Dypdykk",
+        "researchAbout": "Denne forespørselen starter i dypdykk: den kan jobbe mye lenger, med hjelpere side om side.",
+        "researchRemove": "Uten dypdykk",
+        "amount": "Opptil {amount}",
+        "time": "I {time}",
+        "both": "Opptil {amount}, i {time}",
+        "budgetAbout": "Hva denne forespørselen kan bruke og hvor lenge den kan jobbe. Trykk for å endre.",
+        "budgetRemove": "Uten eget budsjett"
+      }
+    },
+    "models": {
+      "title": "Velg en modell",
+      "intro": "Modellen du velger svarer som den er: ingen lettere modell først, ingen annen modell hvis den mislykkes.",
+      "introFailover": "Modellen du velger svarer som den er: ingen lettere modell først. Hvis den ikke svarer, tar en annen over og du blir informert.",
+      "none": "Ingen modell kan velges her ennå. Modeller kommer fra dine leverandører og de delte (Min Bragnan, Modeller).",
+      "currentInfo": "Modellen som svarer på din neste melding.",
+      "pickFirst": "Velg en modell først.",
+      "forNext": "Kun for neste melding",
+      "forAll": "For hver melding fra nå av",
+      "useSettings": "Bruk innstillingene mine",
+      "chip": {
+        "next": "Kun for neste melding",
+        "kept": "For hver melding, til du endrer det",
+        "notHere": "Ikke brukt i dette rommet, hvis innstilling ikke tillater det. Det gjelder fortsatt andre steder.",
+        "refused": "Denne modellen kan ikke lenger velges: din neste melding fjerner den. × går tilbake til innstillingene dine nå.",
+        "label": "Valgt modell: {model} ({about}). Endre den"
+      }
+    },
+    "voice": {
+      "conversation": "Fortsett samtalen",
+      "conversationHint": "Etter at et svar er lest, åpnes mikrofonen igjen og det du sier sendes. Si ingenting for å stoppe.",
+      "conversationNeeds": "Slå på Les svar høyt først.",
+      "provider": "Leverandør",
+      "localHint": "Stemmen din forblir på denne serveren: ingenting sendes noe annet sted. Hastigheten avhenger av serverens maskinvare.",
+      "providerHint": "Opptakene dine og svarene som skal leses sendes til leverandøren du velger, som fakturerer dem.",
+      "providerMissing": "Ikke tilgjengelig: ingen av modellleverandørene dine tilbyr tale. Legg til en i Modeller."
+    },
+    "guide": {
+      "next": "Neste",
+      "back": "Tilbake",
+      "done": "Forstått",
+      "leave": "Forlat guiden",
+      "progress": "{at} av {count}",
+      "sphereTitle": "Dette er Bragnan",
+      "composerTitle": "Din tur",
+      "inboxTitle": "Når den trenger deg",
+      "inbox": "Før noe sensitivt, spør Bragnan først. Spørsmålene og nyhetene kommer hit."
     }
   },
   "fi": {
@@ -1339,6 +2719,144 @@
     "approval": {
       "outsideContent": "Kysytty, koska tämä pyyntö luki sisältöä ulkopuolelta (verkkosivulta, sähköpostista, toisesta palvelusta), mikä saattaa yrittää ohjata Bragnania.",
       "unknownAddress": "Kysytty, koska tämä pyyntö luki sisältöä ulkopuolelta, eikä kukaan antanut sille tätä osoitetta: et sinä eikä se, mitä se luki. Osoite voi viedä tietoja ulos."
+    },
+    "presence": {
+      "state": {
+        "idle": "Valmiina",
+        "listening": "Kuuntelee",
+        "transcribing": "Kirjoittaa puhetta",
+        "thinking": "Ajattelee",
+        "working": "Työskentelee",
+        "speaking": "Puhuu",
+        "waitingConfirmation": "Odottaa vahvistustasi",
+        "humanControl": "Olet hallinnassa",
+        "offline": "Offline — yhdistetään uudelleen",
+        "error": "Jokin meni pieleen",
+        "success": "Valmis",
+        "unconfigured": "Ei mallia kytkettynä"
+      },
+      "approvals": "{count, plural, one {Toiminto odottaa vastaustasi.} other {# toimintoa odottavat vastaustasi.}}"
+    },
+    "hologram": "Mitä Bragnan tekee: {action}",
+    "steered": "Ohje lisätty. Bragnan ottaa sen huomioon.",
+    "atLimit": {
+      "why": {
+        "max_steps": "Pysähdyin yhden pyynnön vaiheiden rajaan, kaiken tähän mennessä löytämäni kanssa.",
+        "max_tool_calls": "Pysähdyin yhden pyynnön toimintojen rajaan, kaiken tähän mennessä löytämäni kanssa.",
+        "budget_exceeded": "Pysähdyin yhden pyynnön tokenien rajaan, kaiken tähän mennessä löytämäni kanssa.",
+        "time_limit": "Pysähdyin aikaan, jonka tämä pyyntö saa toimia, kaiken tähän mennessä löytämäni kanssa.",
+        "request_budget": "Pysähdyin tämän pyynnön budjettiin, kaiken tähän mennessä löytämäni kanssa.",
+        "cost_unknown": "Keskeytin: tällä pyynnöllä on budjetti, mutta sen mallin hintaa ei tiedetä, joten mikään ei pysäyttäisi sitä tuolla summalla."
+      },
+      "more": "Anna sille lisää",
+      "change": "Muuta budjettia tai aikaa",
+      "conclude": "Anna minulle, mitä sinulla on",
+      "hint": "Anna sille lisää: yhtä paljon uudelleen kuin instanssi sallii yhdelle pyynnölle. Anna minulle, mitä sinulla on: se kirjoittaa johtopäätöksensä löytämästään, aloittamatta mitään uutta.",
+      "hintOwn": "Se jatkaa, kun nostat sille antamaasi. Anna minulle, mitä sinulla on: se kirjoittaa johtopäätöksensä löytämästään, aloittamatta mitään uutta.",
+      "hintCost": "Se jatkuu, kun poistat sen budjetin; aika rajoittaa sitä edelleen. Ylläpitäjä voi syöttää tämän mallin hinnan Hallinta, Mallit -osiossa, jotta budjetit huomioivat sen. Anna minulle mitä sinulla on: se kirjoittaa johtopäätöksensä löytämästään, aloittamatta mitään uutta."
+    },
+    "composer": {
+      "attach": "Liitä tiedostoja",
+      "remove": "Poista {name}",
+      "stopping": "Pysäytetään…",
+      "steer": "Lisää nykyiseen pyyntöön",
+      "steerPlaceholder": "Lisää ohje Bragnanin työskennellessä…",
+      "uploading": "Ladataan liitteitä…",
+      "stopReading": "Lopeta ääneen lukeminen",
+      "tooLong": "Viesti voi olla enintään {max, number} merkkiä: lyhennä sitä {over, number} merkillä.",
+      "model": "Valitse malli",
+      "modelOffInstance": "Ylläpitäjä on poistanut mallin valinnan käytöstä.",
+      "modelOffHere": "Tämän tilan omistajat ovat poistaneet mallin valinnan käytöstä täällä työskentelyä varten.",
+      "modelLoading": "Ladataan valittavissa olevia malleja…",
+      "research": "Syvätutkimus",
+      "researchHint": "Paljon enemmän tilaa: enemmän vaiheita, enemmän lähteitä, avustajat rinnakkain.",
+      "researchOff": "Roolisi ei sisällä syvätutkimusta.",
+      "budget": "Tämän pyynnön budjetti…",
+      "attachments": {
+        "list": "Liitteet",
+        "viewNamed": "Näytä {name}",
+        "remove": "Poista",
+        "removeTitle": "Poista tämä liite?",
+        "removeBody": "“{name}” ei lähetetä viestisi mukana.",
+        "insert": "Lisää",
+        "insertNamed": "Lisää {name} viestiin",
+        "insertTooLong": "Viestin pituus ylittäisi {max, number} merkkiä. Tämä teksti jää liitteeksi.",
+        "pastedText": "Liitetty teksti {n}",
+        "see": "Katso liitettä “{name}”.",
+        "characters": "{count, plural, one {# merkki} other {# merkkiä}}",
+        "cut": "Tässä näkyy vain alkuosa. Koko tiedosto lähetetään.",
+        "tooMany": "Viesti voi sisältää enintään {max, number} tiedostoa: poista {over, number}."
+      },
+      "voice": {
+        "label": "Äänisyöte",
+        "starting": "Odotetaan mikrofonia…",
+        "transcribing": "Kirjoitetaan puhetta…",
+        "finish": "Valmis",
+        "cancel": "Peruuta äänisyöte",
+        "elapsed": "Kuunteluaika",
+        "nothing": "Mitään ei kuultu. Tarkista mikrofoni ja yritä uudelleen."
+      }
+    },
+    "limits": {
+      "title": "Tämän pyynnön budjetti",
+      "help": "Mitä tämä pyyntö saa kuluttaa ja kuinka kauan se saa työskennellä. Se pysähtyy jompaankumpaan rajaan löytämällään, ja voit antaa sille lisää. Se ei koskaan ylitä roolisi ja instanssin rajoja.",
+      "amount": "Enintään se saa kuluttaa",
+      "amountIn": "Enintään se saa kuluttaa ({currency})",
+      "amountHelp": "Lasketaan apuolioiden kanssa. Jätä tyhjäksi, jos ei omaa budjettia.",
+      "noBudget": "Ei omaa budjettia",
+      "invalidAmount": "Anna summa, joka on suurempi kuin nolla, esim. 2.50.",
+      "time": "Kuinka kauan se saa työskennellä",
+      "timeHelp": "Vain työskentelyaika lasketaan, ei odotusaikaa sinua varten.",
+      "noTime": "Niin kauan kuin instanssi sallii",
+      "save": "Tallenna",
+      "chip": {
+        "research": "Syvätutkimus",
+        "researchAbout": "Tämä pyyntö alkaa syvätutkimuksena: se voi työskennellä paljon pidempään, apulaiset rinnakkain.",
+        "researchRemove": "Ilman syvätutkimusta",
+        "amount": "Enintään {amount}",
+        "time": "{time} ajaksi",
+        "both": "Enintään {amount}, {time} ajaksi",
+        "budgetAbout": "Mitä tämä pyyntö saa kuluttaa ja kuinka kauan se saa työskennellä. Paina vaihtaaksesi sitä.",
+        "budgetRemove": "Ilman omaa budjettia"
+      }
+    },
+    "models": {
+      "title": "Valitse malli",
+      "intro": "Valitsemasi malli vastaa sellaisenaan: ei kevyempää mallia ensin, ei toista mallia, jos se epäonnistuu.",
+      "introFailover": "Valitsemasi malli vastaa sellaisenaan: ei kevyempää mallia ensin. Jos se ei vastaa, toinen malli ottaa ohjat ja sinulle kerrotaan siitä.",
+      "none": "Täällä ei voi vielä valita yhtään mallia. Mallit tulevat palveluntarjoajiltasi ja jaetuista (Oma Bragnan, Mallit).",
+      "currentInfo": "Malli, joka vastaa seuraavaan viestiisi.",
+      "pickFirst": "Valitse ensin malli.",
+      "forNext": "Vain seuraavaa viestiä varten",
+      "forAll": "Jokaista viestiä varten tästä eteenpäin",
+      "useSettings": "Käytä asetuksiani",
+      "chip": {
+        "next": "Vain seuraavaa viestiä varten",
+        "kept": "Jokaista viestiä varten, kunnes vaihdat sitä",
+        "notHere": "Ei käytössä tässä tilassa, jonka asetus ei salli sitä. Se koskee silti muualla.",
+        "refused": "Tätä mallia ei voi enää valita: seuraava viestisi poistaa sen. × palaa takaisin asetuksiisi nyt.",
+        "label": "Valittu malli: {model} ({about}). Vaihda"
+      }
+    },
+    "voice": {
+      "conversation": "Jatka keskustelua",
+      "conversationHint": "Kun vastaus on luettu, mikrofoni avautuu uudelleen ja sanomasi lähetetään. Älä sano mitään lopettaaksesi.",
+      "conversationNeeds": "Ota ensin käyttöön Lue vastaukset ääneen.",
+      "provider": "Palveluntarjoaja",
+      "localHint": "Äänesi pysyy tällä palvelimella: mitään ei lähetetä muualle. Nopeus riippuu palvelimen laitteistosta.",
+      "providerHint": "Tallenteesi ja luettavat vastaukset menevät valitsemallesi palveluntarjoajalle, joka laskuttaa niistä.",
+      "providerMissing": "Ei saatavilla: mikään mallipalveluntarjoajistasi ei tarjoa puhetta. Lisää yksi kohdassa Mallit."
+    },
+    "guide": {
+      "next": "Seuraava",
+      "back": "Takaisin",
+      "done": "Selvä",
+      "leave": "Poistu oppaasta",
+      "progress": "{at} / {count}",
+      "sphereTitle": "Tämä on Bragnan",
+      "composerTitle": "Sinun vuorosi",
+      "inboxTitle": "Kun se tarvitsee sinua",
+      "inbox": "Ennen mitään arkaluontoista Bragnan kysyy ensin. Sen kysymykset ja uutiset saapuvat tänne."
     }
   },
   "zh": {
@@ -1461,6 +2979,144 @@
     "approval": {
       "outsideContent": "由于此请求读取了外部内容（网页、电子邮件或其他服务），可能试图引导 Bragnan，因此需要询问。",
       "unknownAddress": "询问原因：此请求读取了外部内容，且无人提供此地址：既不是您，也不是它所读取的内容。地址可以携带数据出去。"
+    },
+    "presence": {
+      "state": {
+        "idle": "就绪",
+        "listening": "正在聆听",
+        "transcribing": "正在转录",
+        "thinking": "正在思考",
+        "working": "工作中",
+        "speaking": "正在说话",
+        "waitingConfirmation": "等待你的确认",
+        "humanControl": "你已掌控",
+        "offline": "离线 — 正在重新连接",
+        "error": "出了点问题",
+        "success": "完成",
+        "unconfigured": "未连接模型"
+      },
+      "approvals": "{count, plural, one {有一个操作等待你的回答。} other {有 # 个操作等待你的回答。}}"
+    },
+    "hologram": "Bragnan正在做什么：{action}",
+    "steered": "已添加指令。Bragnan 将予以考虑。",
+    "atLimit": {
+      "why": {
+        "max_steps": "我在单个请求的步骤限制处暂停，并保留了到目前为止的所有发现。",
+        "max_tool_calls": "我在单个请求的操作限制处暂停，并保留了到目前为止的所有发现。",
+        "budget_exceeded": "我在单个请求的令牌限制处暂停，并保留了到目前为止的所有发现。",
+        "time_limit": "我在此请求可工作的时间限制处暂停，并保留了到目前为止的所有发现。",
+        "request_budget": "我在此请求的预算处暂停，并保留了到目前为止的所有发现。",
+        "cost_unknown": "我暂停了：此请求有预算，但其模型成本未知，因此该预算金额不会使其停止。"
+      },
+      "more": "给予更多",
+      "change": "更改预算或时间",
+      "conclude": "给我您已有的内容",
+      "hint": "给予更多：在实例允许单个请求的范围内再次增加。给我您已有的内容：它会根据已有发现写出结论，而不开始任何新内容。",
+      "hintOwn": "一旦您提高给予的内容，它就会继续。给我您已有的内容：它会根据已有发现写出结论，而不开始任何新内容。",
+      "hintCost": "一旦您移除其预算，它就会继续运行；但仍有时间限制。管理员可以在“管理”、“模型”中输入此模型的价格，以便预算能对其生效。把您已有的给我：它会根据已发现的内容写出结论，而不会启动任何新内容。"
+    },
+    "composer": {
+      "attach": "附加文件",
+      "remove": "移除 {name}",
+      "stopping": "正在停止…",
+      "steer": "添加到当前请求",
+      "steerPlaceholder": "在Bragnan工作时添加指令……",
+      "uploading": "正在上传附件……",
+      "stopReading": "停止朗读",
+      "tooLong": "消息最多只能有 {max, number} 个字符：请缩短 {over, number} 个字符。",
+      "model": "选择模型",
+      "modelOffInstance": "管理员已关闭选择模型的功能。",
+      "modelOffHere": "此空间的所有者已关闭在此处选择模型的功能。",
+      "modelLoading": "正在加载可供选择的模型…",
+      "research": "深度研究",
+      "researchHint": "更多空间：更多步骤、更多来源、助手并排工作。",
+      "researchOff": "您的角色不包括深度研究。",
+      "budget": "此请求的预算……",
+      "attachments": {
+        "list": "附件",
+        "viewNamed": "查看 {name}",
+        "remove": "移除",
+        "removeTitle": "移除此附件？",
+        "removeBody": "“{name}” 将不会随您的消息一起发送。",
+        "insert": "插入",
+        "insertNamed": "在消息中插入 {name}",
+        "insertTooLong": "消息将超过 {max, number} 个字符。此文本仍作为附件保留。",
+        "pastedText": "粘贴的文本 {n}",
+        "see": "查看附件“{name}”。",
+        "characters": "{count, plural, other {# 个字符}}",
+        "cut": "此处仅显示开头部分。整个文件将被发送。",
+        "tooMany": "消息最多只能有 {max, number} 个文件：请移除 {over, number} 个。"
+      },
+      "voice": {
+        "label": "语音输入",
+        "starting": "正在等待麦克风…",
+        "transcribing": "正在转录您所说的内容…",
+        "finish": "完成",
+        "cancel": "取消语音输入",
+        "elapsed": "已聆听时间",
+        "nothing": "未听到任何内容。请检查麦克风并重试。"
+      }
+    },
+    "limits": {
+      "title": "此请求的预算",
+      "help": "此请求可以花费的金额和工作时长。达到任一限制时会暂停并显示已找到的结果，您可以继续增加。它不会超出您的角色和实例的限制。",
+      "amount": "最大花费",
+      "amountIn": "最大花费（{currency}）",
+      "amountHelp": "包括其助手的花费。留空表示没有自己的预算。",
+      "noBudget": "无自有预算",
+      "invalidAmount": "请输入大于零的金额，例如2.50。",
+      "time": "工作时长",
+      "timeHelp": "仅计算其工作时间，不计算等待您的时间。",
+      "noTime": "只要实例允许",
+      "save": "保存",
+      "chip": {
+        "research": "深度研究",
+        "researchAbout": "此请求以深度研究模式启动：可以工作更长时间，助手同时工作。",
+        "researchRemove": "不使用深度研究",
+        "amount": "最多{amount}",
+        "time": "时长{time}",
+        "both": "最多{amount}，时长{time}",
+        "budgetAbout": "此请求可以花费的金额和工作时长。点击更改。",
+        "budgetRemove": "无自有预算"
+      }
+    },
+    "models": {
+      "title": "选择模型",
+      "intro": "您选择的模型会直接回答：不会先使用更轻量的模型，也不会在失败时使用其他模型。",
+      "introFailover": "您选择的模型会直接回答：不会先使用更轻量的模型。如果它没有响应，将由另一个模型接替，并会通知您。",
+      "none": "此处尚无可选择的模型。模型来自您的提供商和共享模型（我的 Bragnan，模型）。",
+      "currentInfo": "将回答您下一条消息的模型。",
+      "pickFirst": "请先选择一个模型。",
+      "forNext": "仅用于下一条消息",
+      "forAll": "从现在起用于每条消息",
+      "useSettings": "使用我的设置",
+      "chip": {
+        "next": "仅用于下一条消息",
+        "kept": "用于每条消息，直到您更改它",
+        "notHere": "不在此空间使用，其设置不允许。它仍然适用于其他地方。",
+        "refused": "此模型无法再选择：您的下一条消息将移除它。× 现在返回您的设置。",
+        "label": "已选模型：{model}（{about}）。更改"
+      }
+    },
+    "voice": {
+      "conversation": "保持对话进行",
+      "conversationHint": "答案朗读后，麦克风会再次打开，您所说的内容会被发送。不说话即可停止。",
+      "conversationNeeds": "请先开启朗读回答。",
+      "provider": "提供商",
+      "localHint": "您的语音保留在此服务器上：不会发送到其他地方。速度取决于服务器的硬件。",
+      "providerHint": "您的录音和要朗读的答案会发送到您选择的提供商，该提供商会对此收费。",
+      "providerMissing": "不可用：您的模型提供商均未提供语音服务。请在“模型”中添加一个。"
+    },
+    "guide": {
+      "next": "下一步",
+      "back": "返回",
+      "done": "知道了",
+      "leave": "离开指南",
+      "progress": "{at} / {count}",
+      "sphereTitle": "这是 Bragnan",
+      "composerTitle": "轮到您了",
+      "inboxTitle": "当它需要您时",
+      "inbox": "在处理任何敏感事项之前，Bragnan 会先询问。它的提问和消息会到达这里。"
     }
   },
   "ja": {
@@ -1583,6 +3239,144 @@
     "approval": {
       "outsideContent": "このリクエストが外部（Webページ、メール、他のサービス）のコンテンツを読み取ったため確認しています。外部コンテンツは Bragnan を誘導しようとする可能性があります。",
       "unknownAddress": "このリクエストが外部からコンテンツを読み取ったため、誰もこのアドレスを与えなかったので尋ねられました。あなたも、読み取ったものも与えていません。アドレスはデータを運び出すことができます。"
+    },
+    "presence": {
+      "state": {
+        "idle": "準備完了",
+        "listening": "聴取中",
+        "transcribing": "文字起こし中",
+        "thinking": "思考中",
+        "working": "作業中",
+        "speaking": "発話中",
+        "waitingConfirmation": "確認待ち",
+        "humanControl": "あなたが操作中",
+        "offline": "オフライン — 再接続中",
+        "error": "エラーが発生しました",
+        "success": "完了",
+        "unconfigured": "モデルが接続されていません"
+      },
+      "approvals": "{count, plural, one {#件のアクションがあなたの回答を待っています。} other {#件のアクションがあなたの回答を待っています。}}"
+    },
+    "hologram": "Bragnanが行っていること: {action}",
+    "steered": "指示が追加されました。Bragnan が考慮します。",
+    "atLimit": {
+      "why": {
+        "max_steps": "1つのリクエストのステップ数の制限に達したため、ここまでに見つけた内容で一時停止しました。",
+        "max_tool_calls": "1つのリクエストのアクション数の制限に達したため、ここまでに見つけた内容で一時停止しました。",
+        "budget_exceeded": "1つのリクエストのトークン数の制限に達したため、ここまでに見つけた内容で一時停止しました。",
+        "time_limit": "このリクエストが動作可能な時間の制限に達したため、ここまでに見つけた内容で一時停止しました。",
+        "request_budget": "このリクエストの予算の制限に達したため、ここまでに見つけた内容で一時停止しました。",
+        "cost_unknown": "一時停止しました：このリクエストには予算がありますが、そのモデルのコストが不明なため、その金額では制限がかかりません。"
+      },
+      "more": "さらに与える",
+      "change": "予算または時間を変更する",
+      "conclude": "今あるものを教えて",
+      "hint": "さらに与える：インスタンスが1つのリクエストに許可するのと同じだけ追加します。今あるものを教えて：見つけた内容から結論を書き、新しいことは始めません。",
+      "hintOwn": "与えたものを増やすと続行します。今あるものを教えて：見つけた内容から結論を書き、新しいことは始めません。",
+      "hintCost": "予算を取り除けば続行します。時間制限は依然としてあります。管理者は管理、モデルでこのモデルの価格を入力できるため、予算がそれを考慮します。お持ちのものを提供してください：見つけたものから結論を書き出し、新しいことは何も開始しません。"
+    },
+    "composer": {
+      "attach": "ファイルを添付",
+      "remove": "{name}を削除",
+      "stopping": "停止中…",
+      "steer": "現在のリクエストに追加",
+      "steerPlaceholder": "Bragnanが作業中に指示を追加…",
+      "uploading": "添付ファイルをアップロード中…",
+      "stopReading": "読み上げを停止",
+      "tooLong": "メッセージは最大{max, number}文字までです。{over, number}文字短くしてください。",
+      "model": "モデルを選択",
+      "modelOffInstance": "管理者がモデル選択を無効にしました。",
+      "modelOffHere": "このスペースの所有者が、ここでの作業のためのモデル選択を無効にしました。",
+      "modelLoading": "選択可能なモデルを読み込み中…",
+      "research": "ディープリサーチ",
+      "researchHint": "より多くの余地：より多くのステップ、より多くの情報源、ヘルパーを並べて表示。",
+      "researchOff": "あなたのロールにはディープリサーチは含まれていません。",
+      "budget": "このリクエストの予算…",
+      "attachments": {
+        "list": "添付ファイル",
+        "viewNamed": "{name} を表示",
+        "remove": "削除",
+        "removeTitle": "この添付ファイルを削除しますか？",
+        "removeBody": "「{name}」はメッセージと一緒に送信されません。",
+        "insert": "挿入",
+        "insertNamed": "{name} をメッセージに挿入",
+        "insertTooLong": "メッセージが{max, number}文字を超えます。このテキストは添付ファイルのままです。",
+        "pastedText": "貼り付けたテキスト {n}",
+        "see": "添付ファイル「{name}」を表示",
+        "characters": "{count, plural, one {#文字} other {#文字}}",
+        "cut": "ここには最初の部分だけが表示されています。ファイル全体が送信されます。",
+        "tooMany": "メッセージには最大{max, number}個のファイルを添付できます。{over, number}個削除してください。"
+      },
+      "voice": {
+        "label": "音声入力",
+        "starting": "マイクを待機中…",
+        "transcribing": "音声を文字起こし中…",
+        "finish": "完了",
+        "cancel": "音声入力をキャンセル",
+        "elapsed": "録音時間",
+        "nothing": "何も聞き取れませんでした。マイクを確認してもう一度お試しください。"
+      }
+    },
+    "limits": {
+      "title": "このリクエストの予算",
+      "help": "このリクエストが使用できる金額と作業時間。どちらかの制限に達すると、見つけた内容で一時停止し、さらに追加できます。あなたのロールとインスタンスの制限を超えることはありません。",
+      "amount": "使用できる最大額",
+      "amountIn": "使用できる最大額（{currency}）",
+      "amountHelp": "ヘルパーを含めて計算されます。独自の予算がない場合は空欄にします。",
+      "noBudget": "独自の予算なし",
+      "invalidAmount": "0より大きい金額を入力してください（例：2.50）。",
+      "time": "作業時間",
+      "timeHelp": "作業している時間のみカウントされ、あなたを待っている時間はカウントされません。",
+      "noTime": "インスタンスが許可する限り",
+      "save": "保存",
+      "chip": {
+        "research": "ディープリサーチ",
+        "researchAbout": "このリクエストはディープリサーチで開始されます。はるかに長く作業でき、ヘルパーが並んで作業します。",
+        "researchRemove": "ディープリサーチなし",
+        "amount": "最大{amount}",
+        "time": "{time}の間",
+        "both": "最大{amount}、{time}の間",
+        "budgetAbout": "このリクエストが使用できる金額と作業時間。押しますと変更できます。",
+        "budgetRemove": "独自の予算なし"
+      }
+    },
+    "models": {
+      "title": "モデルを選択",
+      "intro": "選択したモデルがそのまま応答します。軽量モデルが先に使われることはなく、失敗しても別のモデルに切り替わりません。",
+      "introFailover": "選択したモデルがそのまま応答します。軽量モデルを先に試すことはありません。応答しない場合、別のモデルが代わりに応答し、その旨が通知されます。",
+      "none": "ここで選択できるモデルはまだありません。モデルはプロバイダーと共有モデル（マイBragnan、モデル）から提供されます。",
+      "currentInfo": "次のメッセージに応答するモデル。",
+      "pickFirst": "最初にモデルを選択してください。",
+      "forNext": "次のメッセージのみ",
+      "forAll": "今後すべてのメッセージ",
+      "useSettings": "設定を使用",
+      "chip": {
+        "next": "次のメッセージのみ",
+        "kept": "変更するまで全てのメッセージ",
+        "notHere": "このスペースでは使用されていません。設定で許可されていませんが、他の場所では適用されます。",
+        "refused": "このモデルはもう選択できません。次のメッセージで削除されます。× を押すと設定に戻ります。",
+        "label": "選択中のモデル: {model} ({about})。変更する"
+      }
+    },
+    "voice": {
+      "conversation": "会話を続ける",
+      "conversationHint": "回答が読み上げられた後、マイクが再び開き、あなたの発言が送信されます。何も言わないと停止します。",
+      "conversationNeeds": "最初に「回答を読み上げる」をオンにしてください。",
+      "provider": "プロバイダー",
+      "localHint": "あなたの音声はこのサーバーに留まり、他の場所には送信されません。速度はサーバーのハードウェアに依存します。",
+      "providerHint": "あなたの録音と読み上げられる回答は、選択したプロバイダーに送信され、そのプロバイダーが課金します。",
+      "providerMissing": "利用不可：モデルプロバイダーのいずれも音声を提供していません。モデルで追加してください。"
+    },
+    "guide": {
+      "next": "次へ",
+      "back": "戻る",
+      "done": "わかりました",
+      "leave": "ガイドを終了",
+      "progress": "{at} / {count}",
+      "sphereTitle": "これがBragnanです",
+      "composerTitle": "あなたの番",
+      "inboxTitle": "Bragnanが必要なとき",
+      "inbox": "重要なことの前に、Bragnanがまず尋ねます。その質問やお知らせはここに届きます。"
     }
   },
   "ko": {
@@ -1705,6 +3499,144 @@
     "approval": {
       "outsideContent": "이 요청이 외부(웹 페이지, 이메일, 다른 서비스)의 콘텐츠를 읽었기 때문에 물었습니다. 이는 Bragnan을 조종하려 할 수 있습니다.",
       "unknownAddress": "이 요청이 외부에서 콘텐츠를 읽었고, 아무도 이 주소를 제공하지 않았기 때문에 승인을 요청했습니다: 사용자도, 읽은 내용도 제공하지 않았습니다. 주소는 데이터를 외부로 전달할 수 있습니다."
+    },
+    "presence": {
+      "state": {
+        "idle": "대기 중",
+        "listening": "듣는 중",
+        "transcribing": "변환 중",
+        "thinking": "생각 중",
+        "working": "작업 중",
+        "speaking": "말하는 중",
+        "waitingConfirmation": "확인을 기다리는 중",
+        "humanControl": "당신이 제어하고 있습니다.",
+        "offline": "오프라인 — 재연결 중",
+        "error": "문제가 발생했습니다",
+        "success": "완료",
+        "unconfigured": "연결된 모델이 없음"
+      },
+      "approvals": "{count, plural, one {#개 작업이 답변을 기다리고 있습니다.} other {#개 작업이 답변을 기다리고 있습니다.}}"
+    },
+    "hologram": "Bragnan이 수행 중인 작업: {action}",
+    "steered": "지시가 추가되었습니다. Bragnan이 이를 고려할 것입니다.",
+    "atLimit": {
+      "why": {
+        "max_steps": "지금까지 찾은 모든 내용과 함께 한 요청의 단계 한계에서 일시 중지되었습니다.",
+        "max_tool_calls": "지금까지 찾은 모든 내용과 함께 한 요청의 작업 한계에서 일시 중지되었습니다.",
+        "budget_exceeded": "지금까지 찾은 모든 내용과 함께 한 요청의 토큰 한계에서 일시 중지되었습니다.",
+        "time_limit": "지금까지 찾은 모든 내용과 함께 이 요청이 작동할 수 있는 시간에서 일시 중지되었습니다.",
+        "request_budget": "지금까지 찾은 모든 내용과 함께 이 요청의 예산에서 일시 중지되었습니다.",
+        "cost_unknown": "일시 중지되었습니다: 이 요청에는 예산이 있지만, 해당 모델의 비용을 알 수 없으므로, 그 금액으로는 중지되지 않습니다."
+      },
+      "more": "더 주기",
+      "change": "예산 또는 시간 변경",
+      "conclude": "찾은 내용을 알려주세요",
+      "hint": "더 주기: 인스턴스가 한 요청에 허용하는 만큼 다시. 찾은 내용을 알려주세요: 새로 시작하지 않고 찾은 내용에서 결론을 작성합니다.",
+      "hintOwn": "당신이 준 것을 늘리면 계속 진행됩니다. 찾은 내용을 알려주세요: 새로 시작하지 않고 찾은 내용에서 결론을 작성합니다.",
+      "hintCost": "예산을 제거하면 계속 진행됩니다. 시간 제한은 여전히 적용됩니다. 관리자가 관리, 모델에서 이 모델의 가격을 입력하면 예산이 적용됩니다. 가지고 있는 것을 주세요: 새로운 것을 시작하지 않고 찾은 내용을 바탕으로 결론을 작성합니다."
+    },
+    "composer": {
+      "attach": "파일 첨부",
+      "remove": "{name} 제거",
+      "stopping": "중지 중…",
+      "steer": "현재 요청에 추가",
+      "steerPlaceholder": "Bragnan이 작업하는 동안 지침 추가...",
+      "uploading": "첨부 파일 업로드 중...",
+      "stopReading": "소리내어 읽기 중지",
+      "tooLong": "메시지는 최대 {max, number}자까지 입력 가능합니다. {over, number}자를 줄이세요.",
+      "model": "모델 선택",
+      "modelOffInstance": "관리자가 모델 선택을 비활성화했습니다.",
+      "modelOffHere": "이 공간의 소유자가 여기서 작업할 때 모델 선택을 비활성화했습니다.",
+      "modelLoading": "선택 가능한 모델을 불러오는 중…",
+      "research": "심층 연구",
+      "researchHint": "더 넓은 공간: 더 많은 단계, 더 많은 출처, 도우미가 함께 작업합니다.",
+      "researchOff": "귀하의 역할에는 심층 연구가 포함되지 않습니다.",
+      "budget": "이 요청의 예산…",
+      "attachments": {
+        "list": "첨부 파일",
+        "viewNamed": "{name} 보기",
+        "remove": "제거",
+        "removeTitle": "이 첨부 파일을 제거하시겠습니까?",
+        "removeBody": "“{name}”이(가) 메시지와 함께 전송되지 않습니다.",
+        "insert": "삽입",
+        "insertNamed": "메시지에 {name} 삽입",
+        "insertTooLong": "메시지가 {max, number}자를 초과하게 됩니다. 이 텍스트는 첨부 파일로 유지됩니다.",
+        "pastedText": "붙여넣은 텍스트 {n}",
+        "see": "첨부 파일 “{name}”을(를) 확인하세요.",
+        "characters": "{count, plural, one {#자} other {#자}}",
+        "cut": "여기에는 시작 부분만 표시됩니다. 전체 파일이 전송됩니다.",
+        "tooMany": "메시지에는 최대 {max, number}개의 파일만 첨부할 수 있습니다. {over, number}개를 제거하세요."
+      },
+      "voice": {
+        "label": "음성 입력",
+        "starting": "마이크를 기다리는 중…",
+        "transcribing": "말한 내용을 기록하는 중…",
+        "finish": "완료",
+        "cancel": "음성 입력 취소",
+        "elapsed": "듣는 데 소요된 시간",
+        "nothing": "아무 소리도 들리지 않았습니다. 마이크를 확인하고 다시 시도하세요."
+      }
+    },
+    "limits": {
+      "title": "이 요청의 예산",
+      "help": "이 요청이 사용할 수 있는 금액과 작업 시간. 어느 한도에 도달하면 찾은 내용으로 일시 중지되며, 더 늘릴 수 있습니다. 역할 및 인스턴스의 한도를 초과하지 않습니다.",
+      "amount": "최대 사용 가능 금액",
+      "amountIn": "최대 사용 가능 금액 ({currency})",
+      "amountHelp": "도우미와 함께 계산됩니다. 빈 칸으로 두면 자체 예산 없음.",
+      "noBudget": "자체 예산 없음",
+      "invalidAmount": "0보다 큰 금액을 입력하세요(예: 2.50).",
+      "time": "작업 시간",
+      "timeHelp": "작업하는 시간만 계산되며, 사용자를 기다리는 시간은 제외됩니다.",
+      "noTime": "인스턴스가 허용하는 한",
+      "save": "저장",
+      "chip": {
+        "research": "심층 조사",
+        "researchAbout": "이 요청은 심층 조사로 시작됩니다: 훨씬 더 오래 작업할 수 있으며, 도우미와 함께합니다.",
+        "researchRemove": "심층 조사 없이",
+        "amount": "최대 {amount}",
+        "time": "{time} 동안",
+        "both": "최대 {amount}, {time} 동안",
+        "budgetAbout": "이 요청이 사용할 수 있는 금액과 작업 시간입니다. 누르면 변경할 수 있습니다.",
+        "budgetRemove": "자체 예산 없이"
+      }
+    },
+    "models": {
+      "title": "모델 선택",
+      "intro": "선택한 모델이 그대로 응답합니다: 먼저 더 가벼운 모델을 사용하지 않으며, 실패해도 다른 모델로 대체되지 않습니다.",
+      "introFailover": "선택한 모델이 그대로 응답합니다. 가벼운 모델을 먼저 시도하지 않습니다. 응답하지 않으면 다른 모델이 대체하며 알림을 받습니다.",
+      "none": "아직 여기서 선택할 수 있는 모델이 없습니다. 모델은 제공자와 공유된 모델(내 Bragnan, 모델)에서 제공됩니다.",
+      "currentInfo": "다음 메시지에 응답할 모델입니다.",
+      "pickFirst": "먼저 모델을 선택하세요.",
+      "forNext": "다음 메시지에만",
+      "forAll": "지금부터 모든 메시지에",
+      "useSettings": "내 설정 사용",
+      "chip": {
+        "next": "다음 메시지에만",
+        "kept": "변경하기 전까지 모든 메시지에",
+        "notHere": "이 공간에서는 사용되지 않습니다(설정에서 허용하지 않음). 다른 곳에서는 여전히 적용됩니다.",
+        "refused": "이 모델은 더 이상 선택할 수 없습니다: 다음 메시지에서 제거됩니다. ×를 누르면 지금 설정으로 돌아갑니다.",
+        "label": "선택한 모델: {model} ({about}). 변경하기"
+      }
+    },
+    "voice": {
+      "conversation": "대화 유지",
+      "conversationHint": "답변이 읽힌 후 마이크가 다시 열리고 사용자가 말한 내용이 전송됩니다. 중지하려면 아무 말도 하지 마세요.",
+      "conversationNeeds": "먼저 '답변을 소리내어 읽기'를 켜세요.",
+      "provider": "제공업체",
+      "localHint": "음성 데이터는 이 서버에만 저장되며 외부로 전송되지 않습니다. 속도는 서버 하드웨어에 따라 다릅니다.",
+      "providerHint": "녹음 내용과 읽어 줄 답변은 선택한 제공업체로 전송되며, 해당 제공업체에서 요금을 청구합니다.",
+      "providerMissing": "사용 불가: 설정된 모델 제공업체 중 음성 기능을 제공하는 업체가 없습니다. 모델에서 추가하세요."
+    },
+    "guide": {
+      "next": "다음",
+      "back": "뒤로",
+      "done": "알겠습니다",
+      "leave": "가이드 나가기",
+      "progress": "{at} / {count}",
+      "sphereTitle": "Bragnan입니다",
+      "composerTitle": "이제 당신 차례입니다",
+      "inboxTitle": "Bragnan이 필요할 때",
+      "inbox": "민감한 작업 전에 Bragnan이 먼저 묻습니다. 질문과 알림이 여기에 도착합니다."
     }
   },
   "ar": {
@@ -1827,6 +3759,144 @@
     "approval": {
       "outsideContent": "تم الطلب لأن هذا الطلب قرأ محتوى من خارج (صفحة ويب، بريد إلكتروني، خدمة أخرى)، مما قد يحاول توجيه Bragnan.",
       "unknownAddress": "تم السؤال لأن هذا الطلب قرأ محتوى من الخارج، ولم يعطه أحد هذا العنوان: لا أنت ولا ما قرأه. يمكن للعنوان أن يحمل البيانات إلى الخارج."
+    },
+    "presence": {
+      "state": {
+        "idle": "جاهز",
+        "listening": "يستمع",
+        "transcribing": "يكتب",
+        "thinking": "يفكر",
+        "working": "يعمل",
+        "speaking": "يتحدث",
+        "waitingConfirmation": "بانتظار تأكيدك",
+        "humanControl": "أنت المسيطر",
+        "offline": "غير متصل — إعادة الاتصال",
+        "error": "حدث خطأ ما",
+        "success": "تم",
+        "unconfigured": "لا يوجد نموذج متصل"
+      },
+      "approvals": "{count, plural, zero {# إجراءات تنتظر إجابتك.} one {إجراء ينتظر إجابتك.} two {# إجراءان ينتظران إجابتك.} few {# إجراءات تنتظر إجابتك.} many {# إجراءات تنتظر إجابتك.} other {# إجراءات تنتظر إجابتك.}}"
+    },
+    "hologram": "ما يفعله Bragnan: {action}",
+    "steered": "تمت إضافة التعليمات. سيراعيها Bragnan.",
+    "atLimit": {
+      "why": {
+        "max_steps": "توقفت مؤقتًا عند الحد الأقصى لخطوات طلب واحد، مع كل ما وجدته حتى الآن.",
+        "max_tool_calls": "توقفت مؤقتًا عند الحد الأقصى لإجراءات طلب واحد، مع كل ما وجدته حتى الآن.",
+        "budget_exceeded": "توقفت مؤقتًا عند الحد الأقصى لرموز طلب واحد، مع كل ما وجدته حتى الآن.",
+        "time_limit": "توقفت مؤقتًا عند الوقت المسموح به لهذا الطلب، مع كل ما وجدته حتى الآن.",
+        "request_budget": "توقفت مؤقتًا عند ميزانية هذا الطلب، مع كل ما وجدته حتى الآن.",
+        "cost_unknown": "توقفت مؤقتًا: هذا الطلب له ميزانية، لكن تكلفة نموذجه غير معروفة، لذلك لا شيء سيوقفه عند هذا المبلغ."
+      },
+      "more": "أعطه المزيد",
+      "change": "تغيير الميزانية أو الوقت",
+      "conclude": "أعطني ما لديك",
+      "hint": "أعطه المزيد: بقدر ما تسمح النسخة لطلب واحد. أعطني ما لديك: يكتب استنتاجه من ما وجده، دون بدء شيء جديد.",
+      "hintOwn": "يستمر بمجرد أن ترفع ما أعطيته. أعطني ما لديك: يكتب استنتاجه من ما وجده، دون بدء شيء جديد.",
+      "hintCost": "يستمر بمجرد إزالة ميزانيته؛ لا يزال الوقت يحدده. يمكن للمسؤول إدخال سعر هذا النموذج في الإدارة، النماذج، بحيث تحسبه الميزانيات. أعطني ما لديك: يكتب استنتاجه مما وجد، دون بدء أي شيء جديد."
+    },
+    "composer": {
+      "attach": "إرفاق ملفات",
+      "remove": "إزالة {name}",
+      "stopping": "جارٍ الإيقاف…",
+      "steer": "أضف إلى الطلب الحالي",
+      "steerPlaceholder": "أضف تعليمات أثناء عمل Bragnan…",
+      "uploading": "جارٍ رفع المرفقات…",
+      "stopReading": "إيقاف القراءة بصوت عالٍ",
+      "tooLong": "الرسالة تأخذ {max, number} حرفًا كحد أقصى: قم بتقصيرها بمقدار {over, number}.",
+      "model": "اختر نموذجًا",
+      "modelOffInstance": "قام مسؤول بإيقاف تشغيل اختيار النموذج.",
+      "modelOffHere": "قام مالكو هذه المساحة بإيقاف تشغيل اختيار النموذج للعمل هنا.",
+      "modelLoading": "جارٍ تحميل النماذج التي يمكنك اختيارها…",
+      "research": "بحث عميق",
+      "researchHint": "مساحة أكبر بكثير: خطوات أكثر، مصادر أكثر، مساعدين جنبًا إلى جنب.",
+      "researchOff": "دورك لا يتضمن البحث العميق.",
+      "budget": "ميزانية هذا الطلب…",
+      "attachments": {
+        "list": "المرفقات",
+        "viewNamed": "عرض {name}",
+        "remove": "إزالة",
+        "removeTitle": "إزالة هذا المرفق؟",
+        "removeBody": "لن يتم إرسال \"{name}\" مع رسالتك.",
+        "insert": "إدراج",
+        "insertNamed": "إدراج {name} في الرسالة",
+        "insertTooLong": "ستتجاوز الرسالة {max, number} حرفًا. يبقى هذا النص كمرفق.",
+        "pastedText": "نص ملصق {n}",
+        "see": "انظر المرفق \"{name}\".",
+        "characters": "{count, plural, zero {# حرف} one {# حرف} two {# حرفان} few {# أحرف} many {# حرفاً} other {# حرف}}",
+        "cut": "يتم عرض البداية فقط هنا. سيتم إرسال الملف بأكمله.",
+        "tooMany": "الرسالة تأخذ {max, number} ملفًا كحد أقصى: قم بإزالة {over, number}."
+      },
+      "voice": {
+        "label": "إدخال صوتي",
+        "starting": "في انتظار الميكروفون…",
+        "transcribing": "كتابة ما قلته…",
+        "finish": "إنهاء",
+        "cancel": "إلغاء الإدخال الصوتي",
+        "elapsed": "الوقت المستغرق في الاستماع",
+        "nothing": "لم يتم سماع شيء. تحقق من الميكروفون وحاول مرة أخرى."
+      }
+    },
+    "limits": {
+      "title": "ميزانية هذا الطلب",
+      "help": "ما يمكن أن ينفقه هذا الطلب، ومدة عمله. يتوقف عند أي حد مع ما وجده، ويمكنك إعطاؤه المزيد. لا يتجاوز أبدًا حدود دورك وحدود المثيل.",
+      "amount": "أقصى ما يمكنه إنفاقه",
+      "amountIn": "أقصى ما يمكنه إنفاقه ({currency})",
+      "amountHelp": "يُحتسب مع مساعديه. اتركه فارغًا لعدم وجود ميزانية خاصة به.",
+      "noBudget": "لا ميزانية خاصة به",
+      "invalidAmount": "أدخل مبلغًا أكبر من الصفر، مثل 2.50.",
+      "time": "مدة عمله",
+      "timeHelp": "فقط الوقت الذي يعمل فيه يُحتسب، وليس الوقت الذي ينتظرك فيه.",
+      "noTime": "طالما يسمح المثيل بذلك",
+      "save": "حفظ",
+      "chip": {
+        "research": "بحث عميق",
+        "researchAbout": "يبدأ هذا الطلب في البحث العميق: يمكنه العمل لفترة أطول بكثير، مع مساعدين جنبًا إلى جنب.",
+        "researchRemove": "بدون بحث عميق",
+        "amount": "حتى {amount}",
+        "time": "لمدة {time}",
+        "both": "حتى {amount}، لمدة {time}",
+        "budgetAbout": "ما يمكن أن ينفقه هذا الطلب ومدة عمله. اضغط لتغييره.",
+        "budgetRemove": "بدون ميزانية خاصة به"
+      }
+    },
+    "models": {
+      "title": "اختر نموذجًا",
+      "intro": "النموذج الذي تختاره يجيب كما هو: لا نموذج أخف أولاً، ولا نموذج آخر إذا فشل.",
+      "introFailover": "النموذج الذي تختاره يجيب كما هو: لا نموذج أخف أولاً. إذا لم يستجب، يتولى نموذج آخر المهمة ويتم إعلامك.",
+      "none": "لا يمكن اختيار أي نموذج هنا حتى الآن. النماذج تأتي من مزودي الخدمة الخاصين بك والنماذج المشتركة (Bragnan الخاص بي، النماذج).",
+      "currentInfo": "النموذج الذي سيجيب على رسالتك التالية.",
+      "pickFirst": "اختر نموذجًا أولاً.",
+      "forNext": "للرسالة التالية فقط",
+      "forAll": "لكل رسالة من الآن فصاعدًا",
+      "useSettings": "استخدام إعداداتي",
+      "chip": {
+        "next": "للرسالة التالية فقط",
+        "kept": "لكل رسالة، حتى تقوم بتغييره",
+        "notHere": "لا يُستخدم في هذه المساحة، التي لا يسمح إعدادها بذلك. لا يزال ينطبق في مكان آخر.",
+        "refused": "لا يمكن اختيار هذا النموذج بعد الآن: رسالتك التالية ستزيله. × يعيدك إلى إعداداتك الآن.",
+        "label": "النموذج المختار: {model} ({about}). تغييره"
+      }
+    },
+    "voice": {
+      "conversation": "استمرار المحادثة",
+      "conversationHint": "بعد قراءة الإجابة، يفتح الميكروفون مرة أخرى ويتم إرسال ما تقوله. لا تقل شيئًا للتوقف.",
+      "conversationNeeds": "قم بتشغيل قراءة الإجابات بصوت عالٍ أولاً.",
+      "provider": "المزود",
+      "localHint": "يبقى صوتك على هذا الخادم: لا يتم إرسال أي شيء إلى أي مكان آخر. تعتمد السرعة على أجهزة الخادم.",
+      "providerHint": "تذهب تسجيلاتك والإجابات المقروءة إلى المزود الذي تختاره، والذي يقوم بفوترتها.",
+      "providerMissing": "غير متاح: لا يقدم أي من مزودي النماذج لديك الكلام. أضف واحدًا في النماذج."
+    },
+    "guide": {
+      "next": "التالي",
+      "back": "رجوع",
+      "done": "فهمت",
+      "leave": "مغادرة الدليل",
+      "progress": "{at} من {count}",
+      "sphereTitle": "هذا هو Bragnan",
+      "composerTitle": "دورك",
+      "inboxTitle": "عندما يحتاجك",
+      "inbox": "قبل أي شيء حساس، يسأل Bragnan أولاً. أسئلته وأخباره تصل هنا."
     }
   },
   "hi": {
@@ -1949,6 +4019,144 @@
     "approval": {
       "outsideContent": "पूछा गया क्योंकि इस अनुरोध ने बाहर से सामग्री पढ़ी (एक वेब पेज, एक ईमेल, कोई अन्य सेवा), जो Bragnan को प्रभावित करने का प्रयास कर सकती है।",
       "unknownAddress": "पूछा गया क्योंकि इस अनुरोध ने बाहर से सामग्री पढ़ी, और किसी ने इसे यह पता नहीं दिया: न आपने, न ही उसने जो पढ़ा। एक पता डेटा बाहर ले जा सकता है।"
+    },
+    "presence": {
+      "state": {
+        "idle": "तैयार",
+        "listening": "सुन रहा है",
+        "transcribing": "लिप्यंतरण कर रहा है",
+        "thinking": "सोच रहा है",
+        "working": "काम कर रहा है",
+        "speaking": "बोल रहा है",
+        "waitingConfirmation": "आपकी पुष्टि की प्रतीक्षा में",
+        "humanControl": "आप नियंत्रण में हैं",
+        "offline": "ऑफ़लाइन — पुनः कनेक्ट हो रहा है",
+        "error": "कुछ गलत हो गया",
+        "success": "हो गया",
+        "unconfigured": "कोई मॉडल कनेक्ट नहीं है"
+      },
+      "approvals": "{count, plural, one {एक कार्रवाई आपके उत्तर की प्रतीक्षा कर रही है।} other {# कार्रवाइयां आपके उत्तर की प्रतीक्षा कर रही हैं।}}"
+    },
+    "hologram": "Bragnan क्या कर रहा है: {action}",
+    "steered": "निर्देश जोड़ा गया। Bragnan इसे ध्यान में रखेगा।",
+    "atLimit": {
+      "why": {
+        "max_steps": "मैं एक अनुरोध के चरणों की सीमा पर रुका, अब तक जो कुछ मिला उसके साथ।",
+        "max_tool_calls": "मैं एक अनुरोध की क्रियाओं की सीमा पर रुका, अब तक जो कुछ मिला उसके साथ।",
+        "budget_exceeded": "मैं एक अनुरोध के टोकन की सीमा पर रुका, अब तक जो कुछ मिला उसके साथ।",
+        "time_limit": "मैं उस समय पर रुका जब यह अनुरोध काम कर सकता है, अब तक जो कुछ मिला उसके साथ।",
+        "request_budget": "मैं इस अनुरोध के बजट पर रुका, अब तक जो कुछ मिला उसके साथ।",
+        "cost_unknown": "मैंने रोका: इस अनुरोध का एक बजट है, लेकिन इसके मॉडल की लागत ज्ञात नहीं है, इसलिए उस राशि पर इसे कुछ भी नहीं रोकेगा।"
+      },
+      "more": "इसे और दें",
+      "change": "बजट या समय बदलें",
+      "conclude": "जो आपके पास है वह दें",
+      "hint": "इसे और दें: जितना इंस्टेंस एक अनुरोध की अनुमति देता है उतना ही फिर से। जो आपके पास है वह दें: यह जो पाया उससे अपना निष्कर्ष लिखता है, बिना कुछ नया शुरू किए।",
+      "hintOwn": "एक बार जब आप इसे जो दिया उसे बढ़ा देते हैं तो यह जारी रहता है। जो आपके पास है वह दें: यह जो पाया उससे अपना निष्कर्ष लिखता है, बिना कुछ नया शुरू किए।",
+      "hintCost": "एक बार जब आप इसका बजट हटा देते हैं तो यह चलता रहता है; एक समय सीमा अभी भी इसे सीमित करती है। एक व्यवस्थापक इस मॉडल की कीमत प्रशासन, मॉडल में दर्ज कर सकता है, ताकि बजट इसे गिनें। जो आपके पास है वह मुझे दें: यह जो कुछ मिला है उससे अपना निष्कर्ष लिखता है, बिना कुछ नया शुरू किए।"
+    },
+    "composer": {
+      "attach": "फ़ाइलें संलग्न करें",
+      "remove": "{name} हटाएँ",
+      "stopping": "रुक रहा है…",
+      "steer": "वर्तमान अनुरोध में जोड़ें",
+      "steerPlaceholder": "Bragnan के काम करते समय एक निर्देश जोड़ें…",
+      "uploading": "अटैचमेंट अपलोड हो रहे हैं…",
+      "stopReading": "ज़ोर से पढ़ना बंद करें",
+      "tooLong": "एक संदेश अधिकतम {max, number} अक्षर ले सकता है: इसे {over, number} अक्षरों से छोटा करें।",
+      "model": "एक मॉडल चुनें",
+      "modelOffInstance": "एक प्रशासक ने मॉडल चुनने की सुविधा बंद कर दी है।",
+      "modelOffHere": "इस स्थान के मालिकों ने यहाँ काम करने के लिए मॉडल चुनने की सुविधा बंद कर दी है।",
+      "modelLoading": "आपके द्वारा चुने जा सकने वाले मॉडल लोड हो रहे हैं…",
+      "research": "गहन शोध",
+      "researchHint": "बहुत अधिक जगह: अधिक चरण, अधिक स्रोत, सहायक एक साथ।",
+      "researchOff": "आपकी भूमिका में गहन शोध शामिल नहीं है।",
+      "budget": "इस अनुरोध का बजट…",
+      "attachments": {
+        "list": "संलग्नक",
+        "viewNamed": "{name} देखें",
+        "remove": "हटाएँ",
+        "removeTitle": "यह संलग्नक हटाएँ?",
+        "removeBody": "“{name}” आपके संदेश के साथ नहीं भेजा जाएगा।",
+        "insert": "सम्मिलित करें",
+        "insertNamed": "संदेश में {name} सम्मिलित करें",
+        "insertTooLong": "संदेश {max, number} अक्षरों से अधिक हो जाएगा। यह पाठ संलग्नक के रूप में रहेगा।",
+        "pastedText": "चिपकाया गया पाठ {n}",
+        "see": "संलग्नक “{name}” देखें।",
+        "characters": "{count, plural, one {# अक्षर} other {# अक्षर}}",
+        "cut": "यहाँ केवल शुरुआत दिखाई गई है। पूरी फ़ाइल भेजी जाएगी।",
+        "tooMany": "एक संदेश अधिकतम {max, number} फ़ाइलें ले सकता है: {over, number} हटाएँ।"
+      },
+      "voice": {
+        "label": "ध्वनि इनपुट",
+        "starting": "माइक्रोफोन की प्रतीक्षा…",
+        "transcribing": "आपने जो कहा उसे लिख रहा है…",
+        "finish": "समाप्त करें",
+        "cancel": "ध्वनि इनपुट रद्द करें",
+        "elapsed": "सुनने में बिताया गया समय",
+        "nothing": "कुछ नहीं सुना गया। माइक्रोफोन जाँचें और पुनः प्रयास करें।"
+      }
+    },
+    "limits": {
+      "title": "इस अनुरोध का बजट",
+      "help": "यह अनुरोध कितना खर्च कर सकता है, और कितनी देर काम कर सकता है। यह किसी भी सीमा पर अपने निष्कर्षों के साथ रुक जाता है, और आप इसे और दे सकते हैं। यह आपकी भूमिका और इंस्टेंस की सीमाओं से कभी आगे नहीं जाता।",
+      "amount": "अधिकतम खर्च",
+      "amountIn": "अधिकतम खर्च ({currency})",
+      "amountHelp": "इसके सहायकों के साथ गिना जाता है। अपना कोई बजट न होने पर खाली छोड़ें।",
+      "noBudget": "अपना कोई बजट नहीं",
+      "invalidAmount": "शून्य से ऊपर की राशि दर्ज करें, जैसे 2.50।",
+      "time": "कितनी देर काम कर सकता है",
+      "timeHelp": "केवल वह समय गिना जाता है जब यह काम करता है, न कि वह समय जब यह आपकी प्रतीक्षा करता है।",
+      "noTime": "जब तक इंस्टेंस अनुमति देता है",
+      "save": "सहेजें",
+      "chip": {
+        "research": "गहन शोध",
+        "researchAbout": "यह अनुरोध गहन शोध में शुरू होता है: यह एक साथ सहायकों के साथ अधिक देर तक काम कर सकता है।",
+        "researchRemove": "गहन शोध के बिना",
+        "amount": "{amount} तक",
+        "time": "{time} के लिए",
+        "both": "{amount} तक, {time} के लिए",
+        "budgetAbout": "यह अनुरोध कितना खर्च कर सकता है और कितनी देर काम कर सकता है। इसे बदलने के लिए दबाएँ।",
+        "budgetRemove": "अपने बजट के बिना"
+      }
+    },
+    "models": {
+      "title": "एक मॉडल चुनें",
+      "intro": "आपके द्वारा चुना गया मॉडल वैसे ही उत्तर देता है जैसा वह है: पहले कोई हल्का मॉडल नहीं, विफल होने पर कोई अन्य मॉडल नहीं।",
+      "introFailover": "आपके द्वारा चुना गया मॉडल वैसे ही उत्तर देता है: पहले कोई हल्का मॉडल नहीं। यदि वह उत्तर नहीं देता, तो दूसरा मॉडल संभाल लेता है और आपको बताया जाता है।",
+      "none": "यहाँ अभी तक कोई मॉडल नहीं चुना जा सकता। मॉडल आपके प्रदाताओं और साझा किए गए (मेरे Bragnan, मॉडल) से आते हैं।",
+      "currentInfo": "वह मॉडल जो आपके अगले संदेश का उत्तर देगा।",
+      "pickFirst": "पहले एक मॉडल चुनें।",
+      "forNext": "केवल अगले संदेश के लिए",
+      "forAll": "अब से हर संदेश के लिए",
+      "useSettings": "मेरी सेटिंग का उपयोग करें",
+      "chip": {
+        "next": "केवल अगले संदेश के लिए",
+        "kept": "हर संदेश के लिए, जब तक आप इसे नहीं बदलते",
+        "notHere": "इस स्थान में उपयोग नहीं किया गया, जिसकी सेटिंग इसकी अनुमति नहीं देती। यह अन्यत्र लागू होता है।",
+        "refused": "यह मॉडल अब चुना नहीं जा सकता: आपका अगला संदेश इसे हटा देगा। × अब आपकी सेटिंग्स पर वापस जाता है।",
+        "label": "चुना गया मॉडल: {model} ({about})। इसे बदलें"
+      }
+    },
+    "voice": {
+      "conversation": "बातचीत जारी रखें",
+      "conversationHint": "उत्तर पढ़े जाने के बाद, माइक्रोफ़ोन फिर से खुलता है और आप जो कहते हैं वह भेजा जाता है। रोकने के लिए कुछ न कहें।",
+      "conversationNeeds": "पहले उत्तर जोर से पढ़ें चालू करें।",
+      "provider": "प्रदाता",
+      "localHint": "आपकी आवाज़ इस सर्वर पर रहती है: कहीं और नहीं भेजी जाती। गति सर्वर के हार्डवेयर पर निर्भर करती है।",
+      "providerHint": "आपकी रिकॉर्डिंग और पढ़ने के उत्तर आपके द्वारा चुने गए प्रदाता के पास जाते हैं, जो उन्हें बिल करता है।",
+      "providerMissing": "उपलब्ध नहीं: आपका कोई भी मॉडल प्रदाता भाषण प्रदान नहीं करता है। मॉडल में एक जोड़ें।"
+    },
+    "guide": {
+      "next": "अगला",
+      "back": "पीछे",
+      "done": "समझ गया",
+      "leave": "गाइड छोड़ें",
+      "progress": "{at} का {count}",
+      "sphereTitle": "यह Bragnan है",
+      "composerTitle": "आपकी बारी",
+      "inboxTitle": "जब इसे आपकी आवश्यकता हो",
+      "inbox": "किसी भी संवेदनशील चीज़ से पहले, Bragnan पहले पूछता है। इसके प्रश्न और इसकी खबरें यहाँ आती हैं।"
     }
   },
   "az": {
@@ -2071,6 +4279,144 @@
     "approval": {
       "outsideContent": "Bu sorğu xaricdən (veb səhifə, e-poçt, başqa xidmət) məzmun oxuduğu üçün soruşuldu; bu, Bragnanı istiqamətləndirməyə cəhd edə bilər.",
       "unknownAddress": "Sorğu kənardan məzmun oxuduğu üçün soruşuldu və heç kim ona bu ünvanı vermədi: nə siz, nə də oxuduğu şey. Ünvan məlumatı xaricə daşıya bilər."
+    },
+    "presence": {
+      "state": {
+        "idle": "Hazır",
+        "listening": "Dinləyir",
+        "transcribing": "Transkripsiya edir",
+        "thinking": "Düşünür",
+        "working": "İşləyir",
+        "speaking": "Danışır",
+        "waitingConfirmation": "Təsdiqinizi gözləyir",
+        "humanControl": "Siz nəzarətdəsiniz",
+        "offline": "Oflayn — yenidən qoşulur",
+        "error": "Nəsə səhv getdi",
+        "success": "Hazırdır",
+        "unconfigured": "Heç bir model qoşulmayıb"
+      },
+      "approvals": "{count, plural, one {Bir hərəkət cavabınızı gözləyir.} other {# hərəkət cavabınızı gözləyir.}}"
+    },
+    "hologram": "Bragnan nə edir: {action}",
+    "steered": "Təlimat əlavə edildi. Bragnan bunu nəzərə alacaq.",
+    "atLimit": {
+      "why": {
+        "max_steps": "Bir sorğunun addım limitində dayandım, indiyə qədər tapdıqlarımla.",
+        "max_tool_calls": "Bir sorğunun hərəkət limitində dayandım, indiyə qədər tapdıqlarımla.",
+        "budget_exceeded": "Bir sorğunun token limitində dayandım, indiyə qədər tapdıqlarımla.",
+        "time_limit": "Bu sorğunun işləyə biləcəyi vaxt limitində dayandım, indiyə qədər tapdıqlarımla.",
+        "request_budget": "Bu sorğunun büdcə limitində dayandım, indiyə qədər tapdıqlarımla.",
+        "cost_unknown": "Fasilə verdim: bu sorğunun büdcəsi var, lakin modelinin dəyəri məlum deyil, ona görə də heç nə onu həmin məbləğdə dayandırmaz."
+      },
+      "more": "Daha çox ver",
+      "change": "Büdcəni və ya vaxtı dəyiş",
+      "conclude": "Nəyin varsa ver",
+      "hint": "Daha çox ver: instansiyanın bir sorğuya icazə verdiyi qədər. Nəyin varsa ver: tapdıqlarından nəticə çıxarır, yeni bir şeyə başlamadan.",
+      "hintOwn": "Ona verdiyinizi artırdıqdan sonra davam edir. Nəyin varsa ver: tapdıqlarından nəticə çıxarır, yeni bir şeyə başlamadan.",
+      "hintCost": "Büdcəni götürdükdən sonra davam edir; vaxt hələ də onu məhdudlaşdırır. Administrator bu modelin qiymətini Administrasiya, Modellər bölməsində daxil edə bilər ki, büdcələr onu nəzərə alsın. Mənə əlinizdə olanı verin: o, tapdıqlarından nəticə çıxarır, yeni bir şeyə başlamadan."
+    },
+    "composer": {
+      "attach": "Faylları əlavə et",
+      "remove": "{name} sil",
+      "stopping": "Dayandırılır…",
+      "steer": "Cari sorğuya əlavə edin",
+      "steerPlaceholder": "Bragnan işləyərkən təlimat əlavə edin…",
+      "uploading": "Əlavələr yüklənir…",
+      "stopReading": "Səslə oxumağı dayandır",
+      "tooLong": "Mesaj ən çox {max, number} simvol ola bilər: onu {over, number} simvol qısaldın.",
+      "model": "Model seçin",
+      "modelOffInstance": "Administrator model seçimini söndürdü.",
+      "modelOffHere": "Bu məkanın sahibləri burada iş üçün model seçimini söndürdülər.",
+      "modelLoading": "Seçə biləcəyiniz modellər yüklənir…",
+      "research": "Dərin araşdırma",
+      "researchHint": "Daha çox yer: daha çox addım, daha çox mənbə, köməkçilər yan-yana.",
+      "researchOff": "Rolunuz dərin araşdırmanı əhatə etmir.",
+      "budget": "Bu sorğunun büdcəsi…",
+      "attachments": {
+        "list": "Əlavələr",
+        "viewNamed": "{name} faylına bax",
+        "remove": "Sil",
+        "removeTitle": "Bu əlavəni silək?",
+        "removeBody": "“{name}” mesajınızla birlikdə göndərilməyəcək.",
+        "insert": "Daxil et",
+        "insertNamed": "{name} faylını mesaja daxil et",
+        "insertTooLong": "Mesaj {max, number} simvoldan çox olacaq. Bu mətn əlavə olaraq qalır.",
+        "pastedText": "Yapışdırılmış mətn {n}",
+        "see": "“{name}” əlavəsinə bax.",
+        "characters": "{count, plural, one {# simvol} other {# simvol}}",
+        "cut": "Burada yalnız başlanğıc göstərilir. Bütün fayl göndəriləcək.",
+        "tooMany": "Mesaj ən çox {max, number} fayl ola bilər: {over, number} faylı silin."
+      },
+      "voice": {
+        "label": "Səs girişi",
+        "starting": "Mikrofon gözlənilir…",
+        "transcribing": "Dedikləriniz yazılır…",
+        "finish": "Bitir",
+        "cancel": "Səs girişini ləğv et",
+        "elapsed": "Dinləməyə sərf olunan vaxt",
+        "nothing": "Heç nə eşidilmədi. Mikrofonu yoxlayın və yenidən cəhd edin."
+      }
+    },
+    "limits": {
+      "title": "Bu sorğunun büdcəsi",
+      "help": "Bu sorğunun nə qədər xərcləyə biləcəyi və nə qədər işləyə biləcəyi. Tapdıqları ilə hər iki limitdə dayanır və siz daha çox verə bilərsiniz. Rolunuzun və instansiyanın limitlərindən heç vaxt kənara çıxmaz.",
+      "amount": "Xərcləyə biləcəyi maksimum",
+      "amountIn": "Xərcləyə biləcəyi maksimum ({currency})",
+      "amountHelp": "Köməkçiləri ilə birlikdə hesablanır. Öz büdcəsi olmaması üçün boş buraxın.",
+      "noBudget": "Öz büdcəsi yoxdur",
+      "invalidAmount": "2.50 kimi sıfırdan yuxarı bir məbləğ daxil edin.",
+      "time": "Nə qədər işləyə biləcəyi",
+      "timeHelp": "Yalnız işlədiyi vaxt sayılır, sizi gözlədiyi vaxt deyil.",
+      "noTime": "İnstansiyanın icazə verdiyi qədər",
+      "save": "Yadda saxlayın",
+      "chip": {
+        "research": "Dərin araşdırma",
+        "researchAbout": "Bu sorğu dərin araşdırma ilə başlayır: yan-yana işləyən köməkçilərlə xeyli uzun işləyə bilər.",
+        "researchRemove": "Dərin araşdırma olmadan",
+        "amount": "{amount}-ə qədər",
+        "time": "{time} müddətinə",
+        "both": "{amount}-ə qədər, {time} müddətinə",
+        "budgetAbout": "Bu sorğunun nə qədər xərcləyə biləcəyi və nə qədər işləyə biləcəyi. Dəyişdirmək üçün basın.",
+        "budgetRemove": "Öz büdcəsi olmadan"
+      }
+    },
+    "models": {
+      "title": "Model seçin",
+      "intro": "Seçdiyiniz model olduğu kimi cavab verir: əvvəlcə daha yüngül model yox, uğursuz olarsa başqa model yox.",
+      "introFailover": "Seçdiyiniz model olduğu kimi cavab verir: əvvəlcə daha yüngül model yox. Cavab verməzsə, başqası onu əvəz edir və sizə xəbər verilir.",
+      "none": "Hələ burada heç bir model seçilə bilməz. Modellər provayderlərinizdən və paylaşılanlardan (Mənim Bragnan, Modellər) gəlir.",
+      "currentInfo": "Növbəti mesajınıza cavab verən model.",
+      "pickFirst": "Əvvəlcə bir model seçin.",
+      "forNext": "Yalnız növbəti mesaj üçün",
+      "forAll": "Bundan sonra hər mesaj üçün",
+      "useSettings": "Parametrlərimi istifadə et",
+      "chip": {
+        "next": "Yalnız növbəti mesaj üçün",
+        "kept": "Hər mesaj üçün, siz onu dəyişənə qədər",
+        "notHere": "Bu məkanda istifadə edilmir, çünki onun parametri buna icazə vermir. Yenə də başqa yerlərdə tətbiq olunur.",
+        "refused": "Bu model artıq seçilə bilməz: növbəti mesajınız onu silir. × indi parametrlərinizə qayıdır.",
+        "label": "Seçilmiş model: {model} ({about}). Dəyişdir"
+      }
+    },
+    "voice": {
+      "conversation": "Söhbəti davam etdir",
+      "conversationHint": "Cavab oxunduqdan sonra mikrofon yenidən açılır və dedikləriniz göndərilir. Dayandırmaq üçün heç nə deməyin.",
+      "conversationNeeds": "Əvvəlcə Cavabları səslə oxu funksiyasını yandırın.",
+      "provider": "Təminatçı",
+      "localHint": "Səsiniz bu serverdə qalır: başqa heç yerə göndərilmir. Sürət serverin aparatından asılıdır.",
+      "providerHint": "Yazılarınız və oxunacaq cavablar seçdiyiniz təminatçıya gedir, o da onları hesablayır.",
+      "providerMissing": "Mövcud deyil: model təminatçılarınızın heç biri nitq təklif etmir. Modellərə birini əlavə edin."
+    },
+    "guide": {
+      "next": "Növbəti",
+      "back": "Geri",
+      "done": "Anladım",
+      "leave": "Bələdçini tərk et",
+      "progress": "{at} / {count}",
+      "sphereTitle": "Bu Bragnandır",
+      "composerTitle": "Sizin növbəniz",
+      "inboxTitle": "Sizə ehtiyacı olanda",
+      "inbox": "Hər hansı həssas şeydən əvvəl Bragnan əvvəlcə soruşur. Onun sualları və xəbərləri buraya gəlir."
     }
   },
   "hy": {
@@ -2193,6 +4539,144 @@
     "approval": {
       "outsideContent": "Հարցումն արվել է, քանի որ այս հարցումը կարդացել է արտաքին բովանդակություն (վեբ էջ, էլ. նամակ, այլ ծառայություն), որը կարող էր փորձել ուղղորդել Bragnan-ին:",
       "unknownAddress": "Հարցվել է, քանի որ այս հարցումը կարդացել է բովանդակություն դրսից, և ոչ ոք նրան չի տվել այս հասցեն՝ ո՛չ դուք, ո՛չ էլ այն, ինչ կարդացել է: Հասցեն կարող է տվյալներ դուրս տանել:"
+    },
+    "presence": {
+      "state": {
+        "idle": "Պատրաստ է",
+        "listening": "Լսում է",
+        "transcribing": "Տառադարձում է",
+        "thinking": "Մտածում է",
+        "working": "Աշխատում է",
+        "speaking": "Խոսում է",
+        "waitingConfirmation": "Սպասում է ձեր հաստատմանը",
+        "humanControl": "Դուք եք վերահսկում",
+        "offline": "Անցանց — վերամիանում է",
+        "error": "Ինչ-որ բան սխալ է տեղի ունեցել",
+        "success": "Ավարտված է",
+        "unconfigured": "Մոդել միացված չէ"
+      },
+      "approvals": "{count, plural, one {Գործողություն սպասում է ձեր պատասխանին:} other {# գործողություն սպասում են ձեր պատասխանին:}}"
+    },
+    "hologram": "Ինչ է անում Bragnan-ը՝ {action}",
+    "steered": "Հրահանգն ավելացված է: Bragnan-ը հաշվի կառնի այն:",
+    "atLimit": {
+      "why": {
+        "max_steps": "Ես դադարեցի մեկ հարցման քայլերի սահմանին, այն ամենով, ինչ գտել եմ մինչ այժմ:",
+        "max_tool_calls": "Ես դադարեցի մեկ հարցման գործողությունների սահմանին, այն ամենով, ինչ գտել եմ մինչ այժմ:",
+        "budget_exceeded": "Ես դադարեցի մեկ հարցման տոկենների սահմանին, այն ամենով, ինչ գտել եմ մինչ այժմ:",
+        "time_limit": "Ես դադարեցի այն ժամանակի սահմանին, երբ այս հարցումը կարող է աշխատել, այն ամենով, ինչ գտել եմ մինչ այժմ:",
+        "request_budget": "Ես դադարեցի այս հարցման բյուջեի սահմանին, այն ամենով, ինչ գտել եմ մինչ այժմ:",
+        "cost_unknown": "Ես դադարեցի. այս հարցումն ունի բյուջե, բայց դրա մոդելի արժեքը հայտնի չէ, այնպես որ ոչինչ չէր կանգնեցնի այն այդ չափով:"
+      },
+      "more": "Տվեք ավելին",
+      "change": "Փոխեք բյուջեն կամ ժամանակը",
+      "conclude": "Տվեք ինձ այն, ինչ ունեք",
+      "hint": "Տվեք ավելին՝ նորից նույնքան, որքան օրինակը թույլ է տալիս մեկ հարցման: Տվեք ինձ այն, ինչ ունեք՝ այն գրում է իր եզրակացությունը գտածից՝ առանց նոր բան սկսելու:",
+      "hintOwn": "Այն շարունակվում է, երբ դուք ավելացնեք տրվածը: Տվեք ինձ այն, ինչ ունեք՝ այն գրում է իր եզրակացությունը գտածից՝ առանց նոր բան սկսելու:",
+      "hintCost": "Այն շարունակվում է, երբ դուք հանեք նրա բյուջեն. ժամանակը դեռ սահմանափակում է այն: Ադմինիստրատորը կարող է մուտքագրել այս մոդելի գինը Վարչություն, Մոդելներ, որպեսզի բյուջեները հաշվեն այն: Տվեք ինձ այն, ինչ ունեք. այն գրում է իր եզրակացությունը գտածից, առանց որևէ նոր բան սկսելու:"
+    },
+    "composer": {
+      "attach": "Կցել ֆայլեր",
+      "remove": "Հեռացնել {name}",
+      "stopping": "Կանգնում է…",
+      "steer": "Ավելացնել ընթացիկ հարցմանը",
+      "steerPlaceholder": "Ավելացրեք հրահանգ, մինչ Bragnan-ը աշխատում է…",
+      "uploading": "Կցվող ֆայլերի վերբեռնում…",
+      "stopReading": "Դադարեցնել բարձրաձայն ընթերցումը",
+      "tooLong": "Հաղորդագրությունը կարող է լինել առավելագույնը {max, number} նիշ: կրճատեք այն {over, number}-ով:",
+      "model": "Ընտրել մոդել",
+      "modelOffInstance": "Ադմինիստրատորն անջատել է մոդելի ընտրությունը:",
+      "modelOffHere": "Այս տարածքի սեփականատերերն անջատել են մոդելի ընտրությունն այստեղ աշխատելու համար:",
+      "modelLoading": "Բեռնում ենք ձեր ընտրության հասանելի մոդելները…",
+      "research": "Խորը հետազոտություն",
+      "researchHint": "Շատ ավելի տարածք՝ ավելի շատ քայլեր, ավելի շատ աղբյուրներ, օգնականներ կողք կողքի:",
+      "researchOff": "Ձեր դերը չի ներառում խորը հետազոտություն:",
+      "budget": "Այս հարցման բյուջեն…",
+      "attachments": {
+        "list": "Կցումներ",
+        "viewNamed": "Դիտել {name}",
+        "remove": "Հեռացնել",
+        "removeTitle": "Հեռացնել այս կցումը?",
+        "removeBody": "“{name}” չի ուղարկվի ձեր հաղորդագրության հետ:",
+        "insert": "Տեղադրել",
+        "insertNamed": "Տեղադրել {name} հաղորդագրության մեջ",
+        "insertTooLong": "Հաղորդագրությունը կգերազանցի {max, number} նիշը: Այս տեքստը մնում է կցում:",
+        "pastedText": "Տեղադրված տեքստ {n}",
+        "see": "Տեսնել կցում “{name}”:",
+        "characters": "{count, plural, one {# նիշ} other {# նիշ}}",
+        "cut": "Այստեղ ցուցադրվում է միայն սկիզբը: Ամբողջ ֆայլը կուղարկվի:",
+        "tooMany": "Հաղորդագրությունը կարող է պարունակել առավելագույնը {max, number} ֆայլ: հեռացրեք {over, number}:"
+      },
+      "voice": {
+        "label": "Ձայնային մուտքագրում",
+        "starting": "Սպասում ենք խոսափողին…",
+        "transcribing": "Գրում ենք ձեր ասածը…",
+        "finish": "Ավարտել",
+        "cancel": "Չեղարկել ձայնային մուտքագրումը",
+        "elapsed": "Լսելու վրա ծախսված ժամանակ",
+        "nothing": "Ոչինչ չի լսվել: Ստուգեք խոսափողը և փորձեք կրկին:"
+      }
+    },
+    "limits": {
+      "title": "Այս հարցման բյուջեն",
+      "help": "Ինչ կարող է ծախսել այս հարցումը, և որքան ժամանակ կարող է աշխատել: Այն կանգ է առնում ցանկացած սահմանաչափի դեպքում՝ գտածով, և դուք կարող եք ավելին տալ: Այն երբեք չի անցնում ձեր դերի և ինստանսի սահմաններից:",
+      "amount": "Առավելագույնը, որը կարող է ծախսել",
+      "amountIn": "Առավելագույնը, որը կարող է ծախսել ({currency})",
+      "amountHelp": "Հաշվվում է իր օգնականների հետ: Թողեք դատարկ, եթե սեփական բյուջե չունի:",
+      "noBudget": "Սեփական բյուջե չունի",
+      "invalidAmount": "Մուտքագրեք զրոյից բարձր գումար, օրինակ՝ 2.50:",
+      "time": "Որքան ժամանակ կարող է աշխատել",
+      "timeHelp": "Հաշվվում է միայն այն ժամանակը, երբ այն աշխատում է, ոչ թե այն ժամանակը, երբ սպասում է ձեզ:",
+      "noTime": "Որքան թույլ է տալիս ինստանսը",
+      "save": "Պահպանել",
+      "chip": {
+        "research": "Խորը հետազոտություն",
+        "researchAbout": "Այս հարցումը սկսվում է խորը հետազոտությամբ. այն կարող է աշխատել շատ ավելի երկար, օգնականներով կողք կողքի:",
+        "researchRemove": "Առանց խորը հետազոտության",
+        "amount": "Մինչև {amount}",
+        "time": "{time} տևողությամբ",
+        "both": "Մինչև {amount}, {time} տևողությամբ",
+        "budgetAbout": "Ինչ կարող է ծախսել այս հարցումը և որքան ժամանակ կարող է աշխատել: Սեղմեք՝ այն փոխելու համար:",
+        "budgetRemove": "Առանց սեփական բյուջեի"
+      }
+    },
+    "models": {
+      "title": "Ընտրել մոդել",
+      "intro": "Ձեր ընտրած մոդելը պատասխանում է այնպես, ինչպես կա. ոչ ավելի թեթև մոդել առաջինը, ոչ այլ մոդել, եթե այն ձախողվի:",
+      "introFailover": "Ձեր ընտրած մոդելը պատասխանում է այնպես, ինչպես կա. սկզբում ավելի թեթև մոդել չի օգտագործվում: Եթե այն չպատասխանի, մեկ ուրիշը կփոխարինի, և դուք կտեսնեք դա:",
+      "none": "Այստեղ դեռ ոչ մի մոդել հնարավոր չէ ընտրել: Մոդելները գալիս են ձեր մատակարարներից և համատեղ օգտագործվողներից (Իմ Bragnan, Մոդելներ):",
+      "currentInfo": "Մոդել, որը պատասխանում է ձեր հաջորդ հաղորդագրությանը:",
+      "pickFirst": "Նախ ընտրեք մոդել:",
+      "forNext": "Միայն հաջորդ հաղորդագրության համար",
+      "forAll": "Բոլոր հաղորդագրությունների համար այսուհետ",
+      "useSettings": "Օգտագործել իմ կարգավորումները",
+      "chip": {
+        "next": "Միայն հաջորդ հաղորդագրության համար",
+        "kept": "Ամեն հաղորդագրության համար, մինչև դուք փոխեք այն",
+        "notHere": "Չի օգտագործվում այս տարածքում, որի կարգավորումը թույլ չի տալիս այն: Այն դեռևս կիրառվում է այլ տեղերում:",
+        "refused": "Այս մոդելն այլևս չի կարող ընտրվել. ձեր հաջորդ հաղորդագրությունը հեռացնում է այն: ×-ը վերադառնում է ձեր կարգավորումներին:",
+        "label": "Ընտրված մոդել՝ {model} ({about}): Փոխել այն"
+      }
+    },
+    "voice": {
+      "conversation": "Շարունակել զրույցը",
+      "conversationHint": "Պատասխանը կարդալուց հետո միկրոֆոնը նորից բացվում է, և ձեր ասածն ուղարկվում է: Ոչինչ մի ասեք՝ կանգ առնելու համար:",
+      "conversationNeeds": "Նախ միացրեք «Կարդալ պատասխանները բարձրաձայն» տարբերակը:",
+      "provider": "Մատակարար",
+      "localHint": "Ձեր ձայնը մնում է այս սերվերում. ոչինչ չի ուղարկվում այլ տեղ: Արագությունը կախված է սերվերի ապարատային ապահովումից:",
+      "providerHint": "Ձեր ձայնագրությունները և կարդալու պատասխանները գնում են ձեր ընտրած մատակարարին, որը դրանք հաշվարկում է:",
+      "providerMissing": "Հասանելի չէ. ձեր մոդելի մատակարարներից ոչ մեկը խոսք չի առաջարկում: Ավելացրեք մեկը Մոդելներ բաժնում:"
+    },
+    "guide": {
+      "next": "Հաջորդ",
+      "back": "Հետ",
+      "done": "Հասկացա",
+      "leave": "Դուրս գալ ուղեցույցից",
+      "progress": "{at}-ը {count}-ից",
+      "sphereTitle": "Սա Bragnan-ն է",
+      "composerTitle": "Ձեր հերթն է",
+      "inboxTitle": "Երբ նա ձեր կարիքն ունի",
+      "inbox": "Ցանկացած զգայուն բանից առաջ Bragnan-ը նախ հարցնում է: Նրա հարցերն ու նորությունները գալիս են այստեղ:"
     }
   },
   "ka": {
@@ -2315,6 +4799,144 @@
     "approval": {
       "outsideContent": "იკითხა, რადგან ამ მოთხოვნამ წაიკითხა კონტენტი გარედან (ვებ-გვერდი, ელ.ფოსტა, სხვა სერვისი), რომელიც შეიძლება ცდილობდეს Bragnan-ის მართვას.",
       "unknownAddress": "იკითხა, რადგან ამ მოთხოვნამ წაიკითხა შინაარსი გარედან და არავინ მისცა მას ეს მისამართი: არც თქვენ, არც ის, რაც მან წაიკითხა. მისამართს შეუძლია მონაცემების გატანა."
+    },
+    "presence": {
+      "state": {
+        "idle": "მზადაა",
+        "listening": "უსმენს",
+        "transcribing": "ტრანსკრიბირებს",
+        "thinking": "ფიქრობს",
+        "working": "მუშაობს",
+        "speaking": "ლაპარაკობს",
+        "waitingConfirmation": "ელოდება შენს დადასტურებას",
+        "humanControl": "შენ ხარ მართვაში",
+        "offline": "ხაზგარეშე — ხელახლა უკავშირდება",
+        "error": "რაღაც შეფერხდა",
+        "success": "მზადაა",
+        "unconfigured": "მოდელი არ არის დაკავშირებული"
+      },
+      "approvals": "{count, plural, one {ერთი მოქმედება ელოდება შენს პასუხს.} other {# მოქმედებები ელოდებიან შენს პასუხს.}}"
+    },
+    "hologram": "რას აკეთებს Bragnan: {action}",
+    "steered": "ინსტრუქცია დამატებულია. Bragnan გაითვალისწინებს.",
+    "atLimit": {
+      "why": {
+        "max_steps": "შევჩერდი ერთი მოთხოვნის ნაბიჯების ლიმიტზე, ყველაფრით, რაც აქამდე ვიპოვე.",
+        "max_tool_calls": "შევჩერდი ერთი მოთხოვნის მოქმედებების ლიმიტზე, ყველაფრით, რაც აქამდე ვიპოვე.",
+        "budget_exceeded": "შევჩერდი ერთი მოთხოვნის ტოკენების ლიმიტზე, ყველაფრით, რაც აქამდე ვიპოვე.",
+        "time_limit": "შევჩერდი იმ დროზე, რომელიც ამ მოთხოვნას შეიძლება ემუშავა, ყველაფრით, რაც აქამდე ვიპოვე.",
+        "request_budget": "შევჩერდი ამ მოთხოვნის ბიუჯეტზე, ყველაფრით, რაც აქამდე ვიპოვე.",
+        "cost_unknown": "შევაჩერე: ამ მოთხოვნას აქვს ბიუჯეტი, მაგრამ მისი მოდელის ღირებულება უცნობია, ამიტომ ვერაფერი შეაჩერებს მას ამ თანხაზე."
+      },
+      "more": "მიეცი მეტი",
+      "change": "შეცვალე ბიუჯეტი ან დრო",
+      "conclude": "მომეცი, რაც გაქვს",
+      "hint": "მიეცი მეტი: იმდენი, რამდენსაც ინსტანცია უშვებს ერთი მოთხოვნისთვის. მომეცი, რაც გაქვს: ის წერს თავის დასკვნას იმის მიხედვით, რაც იპოვა, ახლის დაწყების გარეშე.",
+      "hintOwn": "ის გრძელდება, როგორც კი გაზრდი იმას, რაც მიეცი. მომეცი, რაც გაქვს: ის წერს თავის დასკვნას იმის მიხედვით, რაც იპოვა, ახლის დაწყების გარეშე.",
+      "hintCost": "ის გაგრძელდება, როგორც კი ბიუჯეტს მოხსნით; დრო მაინც ზღუდავს მას. ადმინისტრატორს შეუძლია შეიყვანოს ამ მოდელის ფასი ადმინისტრირება, მოდელები, რათა ბიუჯეტებმა გაითვალისწინონ იგი. მომეცით ის, რაც გაქვთ: ის წერს თავის დასკვნას ნაპოვნიდან, ახლის დაწყების გარეშე."
+    },
+    "composer": {
+      "attach": "ფაილების მიმაგრება",
+      "remove": "{name}-ის წაშლა",
+      "stopping": "ჩერდება…",
+      "steer": "დაამატეთ მიმდინარე მოთხოვნას",
+      "steerPlaceholder": "დაამატეთ ინსტრუქცია, სანამ Bragnan მუშაობს…",
+      "uploading": "მიმაგრებული ფაილების ატვირთვა…",
+      "stopReading": "შეწყვიტე ხმამაღლა კითხვა",
+      "tooLong": "შეტყობინება იღებს მაქსიმუმ {max, number} სიმბოლოს: შეამოკლეთ {over, number}-ით.",
+      "model": "აირჩიეთ მოდელი",
+      "modelOffInstance": "ადმინისტრატორმა გამორთო მოდელის არჩევა.",
+      "modelOffHere": "ამ სივრცის მფლობელებმა გამორთეს მოდელის არჩევა აქ მუშაობისთვის.",
+      "modelLoading": "იტვირთება მოდელები, რომლებიც შეგიძლიათ აირჩიოთ…",
+      "research": "ღრმა კვლევა",
+      "researchHint": "გაცილებით მეტი სივრცე: მეტი ნაბიჯი, მეტი წყარო, დამხმარეები გვერდიგვერდ.",
+      "researchOff": "თქვენი როლი არ მოიცავს ღრმა კვლევას.",
+      "budget": "ამ მოთხოვნის ბიუჯეტი…",
+      "attachments": {
+        "list": "დანართები",
+        "viewNamed": "{name}-ის ნახვა",
+        "remove": "წაშლა",
+        "removeTitle": "წავშალოთ ეს დანართი?",
+        "removeBody": "“{name}” არ გაიგზავნება თქვენს შეტყობინებასთან ერთად.",
+        "insert": "ჩასმა",
+        "insertNamed": "{name}-ის ჩასმა შეტყობინებაში",
+        "insertTooLong": "შეტყობინება გადააჭარბებს {max, number} სიმბოლოს. ეს ტექსტი რჩება დანართად.",
+        "pastedText": "ჩასმული ტექსტი {n}",
+        "see": "იხილეთ დანართი “{name}”.",
+        "characters": "{count, plural, one {# character} other {# characters}}",
+        "cut": "აქ ნაჩვენებია მხოლოდ დასაწყისი. მთელი ფაილი გაიგზავნება.",
+        "tooMany": "შეტყობინება იღებს მაქსიმუმ {max, number} ფაილს: წაშალეთ {over, number}."
+      },
+      "voice": {
+        "label": "ხმოვანი შეყვანა",
+        "starting": "მიკროფონის მოლოდინი…",
+        "transcribing": "თქვენი ნათქვამის ჩაწერა…",
+        "finish": "დასრულება",
+        "cancel": "ხმოვანი შეყვანის გაუქმება",
+        "elapsed": "მოსმენაზე დახარჯული დრო",
+        "nothing": "არაფერი ისმოდა. შეამოწმეთ მიკროფონი და სცადეთ ხელახლა."
+      }
+    },
+    "limits": {
+      "title": "ამ მოთხოვნის ბიუჯეტი",
+      "help": "რისი დახარჯვა შეუძლია ამ მოთხოვნას, და რამდენ ხანს შეუძლია იმუშაოს. ის ჩერდება ნებისმიერ ლიმიტზე ნაპოვნი შედეგებით, და თქვენ შეგიძლიათ მეტი მისცეთ. ის არასოდეს სცილდება თქვენი როლისა და ინსტანციის ლიმიტებს.",
+      "amount": "მაქსიმუმი, რისი დახარჯვაც შეუძლია",
+      "amountIn": "მაქსიმუმი, რისი დახარჯვაც შეუძლია ({currency})",
+      "amountHelp": "დათვლილია მის დამხმარეებთან ერთად. დატოვეთ ცარიელი, თუ არ აქვს საკუთარი ბიუჯეტი.",
+      "noBudget": "არ აქვს საკუთარი ბიუჯეტი",
+      "invalidAmount": "შეიყვანეთ ნულზე მეტი თანხა, მაგალითად 2.50.",
+      "time": "რამდენ ხანს შეუძლია იმუშაოს",
+      "timeHelp": "მხოლოდ მუშაობის დრო ითვლება, არა თქვენთვის ლოდინის დრო.",
+      "noTime": "იმდენ ხანს, რამდენსაც ინსტანცია იძლევა",
+      "save": "შენახვა",
+      "chip": {
+        "research": "ღრმა კვლევა",
+        "researchAbout": "ეს მოთხოვნა იწყება ღრმა კვლევის რეჟიმში: მას შეუძლია იმუშაოს გაცილებით მეტხანს, გვერდიგვერდ მომუშავე დამხმარეებით.",
+        "researchRemove": "ღრმა კვლევის გარეშე",
+        "amount": "{amount}-მდე",
+        "time": "{time}-ის განმავლობაში",
+        "both": "{amount}-მდე, {time}-ის განმავლობაში",
+        "budgetAbout": "რისი დახარჯვა შეუძლია ამ მოთხოვნას და რამდენ ხანს შეუძლია იმუშაოს. დააჭირეთ შესაცვლელად.",
+        "budgetRemove": "საკუთარი ბიუჯეტის გარეშე"
+      }
+    },
+    "models": {
+      "title": "აირჩიეთ მოდელი",
+      "intro": "თქვენ მიერ არჩეული მოდელი პასუხობს ისე, როგორც არის: ჯერ არ არის მსუბუქი მოდელი, არ არის სხვა მოდელი, თუ ის ჩაიშლება.",
+      "introFailover": "თქვენ მიერ არჩეული მოდელი პასუხობს ისე, როგორც არის: ჯერ მსუბუქი მოდელი არ გამოიყენება. თუ ის არ უპასუხებს, სხვა ჩაანაცვლებს და ამას დაინახავთ.",
+      "none": "აქ ჯერ ვერც ერთი მოდელის არჩევა არ შეიძლება. მოდელები მოდის თქვენი პროვაიდერებისგან და საერთოებიდან (ჩემი Bragnan, მოდელები).",
+      "currentInfo": "მოდელი, რომელიც პასუხობს თქვენს შემდეგ შეტყობინებას.",
+      "pickFirst": "ჯერ აირჩიეთ მოდელი.",
+      "forNext": "მხოლოდ შემდეგი შეტყობინებისთვის",
+      "forAll": "ყველა შეტყობინებისთვის ამიერიდან",
+      "useSettings": "გამოიყენე ჩემი პარამეტრები",
+      "chip": {
+        "next": "მხოლოდ შემდეგი შეტყობინებისთვის",
+        "kept": "ყველა შეტყობინებისთვის, სანამ არ შეცვლით",
+        "notHere": "არ გამოიყენება ამ სივრცეში, რომლის პარამეტრი ამის საშუალებას არ იძლევა. ის მაინც ვრცელდება სხვაგან.",
+        "refused": "ამ მოდელის არჩევა აღარ შეიძლება: თქვენი შემდეგი შეტყობინება მას წაშლის. × ახლა ბრუნდება თქვენს პარამეტრებში.",
+        "label": "არჩეული მოდელი: {model} ({about}). შეცვლა"
+      }
+    },
+    "voice": {
+      "conversation": "საუბრის გაგრძელება",
+      "conversationHint": "პასუხის წაკითხვის შემდეგ, მიკროფონი ისევ იხსნება და ის, რასაც ამბობთ, იგზავნება. გაჩუმდით, რომ შეჩერდეთ.",
+      "conversationNeeds": "ჯერ ჩართეთ პასუხების ხმამაღლა წაკითხვა.",
+      "provider": "პროვაიდერი",
+      "localHint": "თქვენი ხმა რჩება ამ სერვერზე: არაფერი იგზავნება სხვაგან. სიჩქარე დამოკიდებულია სერვერის აპარატურაზე.",
+      "providerHint": "თქვენი ჩანაწერები და წასაკითხი პასუხები მიდიან თქვენს მიერ არჩეულ პროვაიდერთან, რომელიც მათ ბილინგს უწევს.",
+      "providerMissing": "მიუწვდომელია: თქვენი მოდელის არცერთი პროვაიდერი არ გვთავაზობს მეტყველებას. დაამატეთ ერთი მოდელებში."
+    },
+    "guide": {
+      "next": "შემდეგი",
+      "back": "უკან",
+      "done": "გასაგებია",
+      "leave": "გზამკვლევის დატოვება",
+      "progress": "{at} {count}-დან",
+      "sphereTitle": "ეს არის Bragnan",
+      "composerTitle": "თქვენი ჯერი",
+      "inboxTitle": "როცა მას სჭირდებით",
+      "inbox": "ნებისმიერი მგრძნობიარე რამის წინ, Bragnan ჯერ იკითხავს. მისი კითხვები და სიახლეები აქ მოდის."
     }
   },
   "tr": {
@@ -2437,6 +5059,144 @@
     "approval": {
       "outsideContent": "Bu istek dışarıdan içerik okuduğu için soruldu (bir web sayfası, e-posta, başka bir servis), Bragnan'ı yönlendirmeye çalışabilir.",
       "unknownAddress": "Bu istek dışarıdan içerik okuduğu için soruldu ve kimse bu adresi vermedi: ne siz, ne de okuduğu şey. Bir adres veri taşıyabilir."
+    },
+    "presence": {
+      "state": {
+        "idle": "Hazır",
+        "listening": "Dinliyor",
+        "transcribing": "Yazıya döküyor",
+        "thinking": "Düşünüyor",
+        "working": "Çalışıyor",
+        "speaking": "Konuşuyor",
+        "waitingConfirmation": "Onayınızı bekliyor",
+        "humanControl": "Kontrol sizde",
+        "offline": "Çevrimdışı — yeniden bağlanıyor",
+        "error": "Bir şeyler ters gitti",
+        "success": "Tamam",
+        "unconfigured": "Bağlı model yok"
+      },
+      "approvals": "{count, plural, one {Bir eylem cevabınızı bekliyor.} other {# eylem cevabınızı bekliyor.}}"
+    },
+    "hologram": "Bragnan'ın yaptığı: {action}",
+    "steered": "Talimat eklendi. Bragnan bunu dikkate alacak.",
+    "atLimit": {
+      "why": {
+        "max_steps": "Bir isteğin adım sınırında, şu ana kadar bulduklarımla durakladım.",
+        "max_tool_calls": "Bir isteğin eylem sınırında, şu ana kadar bulduklarımla durakladım.",
+        "budget_exceeded": "Bir isteğin token sınırında, şu ana kadar bulduklarımla durakladım.",
+        "time_limit": "Bu isteğin çalışabileceği sürede, şu ana kadar bulduklarımla durakladım.",
+        "request_budget": "Bu isteğin bütçesinde, şu ana kadar bulduklarımla durakladım.",
+        "cost_unknown": "Duraklattım: bu isteğin bir bütçesi var, ancak modelinin maliyeti bilinmiyor, bu nedenle bu miktarda hiçbir şey onu durdurmaz."
+      },
+      "more": "Daha fazla ver",
+      "change": "Bütçeyi veya süreyi değiştir",
+      "conclude": "Sahip olduklarını ver",
+      "hint": "Daha fazla ver: sistemin bir isteğe izin verdiği kadar bir kez daha. Sahip olduklarını ver: bulduklarından sonucunu yazar, yeni bir şey başlatmadan.",
+      "hintOwn": "Verdiğini artırdığında devam eder. Sahip olduklarını ver: bulduklarından sonucunu yazar, yeni bir şey başlatmadan.",
+      "hintCost": "Bütçesini kaldırdığınızda devam eder; bir süre sınırı hala geçerlidir. Bir yönetici, bu modelin fiyatını Yönetim, Modeller bölümüne girerek bütçelerin bunu hesaba katmasını sağlayabilir. Elinizde olanı bana verin: yeni bir şey başlatmadan, bulduklarından sonucunu yazar."
+    },
+    "composer": {
+      "attach": "Dosya ekle",
+      "remove": "{name} kaldır",
+      "stopping": "Durduruluyor…",
+      "steer": "Mevcut isteğe ekle",
+      "steerPlaceholder": "Bragnan çalışırken bir talimat ekleyin…",
+      "uploading": "Ekler yükleniyor…",
+      "stopReading": "Sesli okumayı durdur",
+      "tooLong": "Bir mesaj en fazla {max, number} karakter alabilir: {over, number} karakter kısaltın.",
+      "model": "Bir model seçin",
+      "modelOffInstance": "Bir yönetici model seçimini kapattı.",
+      "modelOffHere": "Bu alanın sahipleri burada çalışmak için model seçimini kapattı.",
+      "modelLoading": "Seçebileceğiniz modeller yükleniyor…",
+      "research": "Derin araştırma",
+      "researchHint": "Çok daha fazla alan: daha fazla adım, daha fazla kaynak, yardımcılar yan yana.",
+      "researchOff": "Rolünüz derin araştırma içermiyor.",
+      "budget": "Bu isteğin bütçesi…",
+      "attachments": {
+        "list": "Ekler",
+        "viewNamed": "{name} dosyasını görüntüle",
+        "remove": "Kaldır",
+        "removeTitle": "Bu eki kaldırmak istiyor musunuz?",
+        "removeBody": "“{name}” mesajınızla birlikte gönderilmeyecek.",
+        "insert": "Ekle",
+        "insertNamed": "{name} dosyasını mesaja ekle",
+        "insertTooLong": "Mesaj {max, number} karakteri aşacak. Bu metin ek olarak kalacak.",
+        "pastedText": "Yapıştırılan metin {n}",
+        "see": "“{name}” ekini görüntüle.",
+        "characters": "{count, plural, one {# karakter} other {# karakter}}",
+        "cut": "Burada yalnızca başlangıç gösteriliyor. Dosyanın tamamı gönderilecek.",
+        "tooMany": "Bir mesaj en fazla {max, number} dosya alabilir: {over, number} dosyayı kaldırın."
+      },
+      "voice": {
+        "label": "Sesli giriş",
+        "starting": "Mikrofon bekleniyor…",
+        "transcribing": "Söyledikleriniz yazılıyor…",
+        "finish": "Bitir",
+        "cancel": "Sesli girişi iptal et",
+        "elapsed": "Dinleme süresi",
+        "nothing": "Hiçbir şey duyulmadı. Mikrofonu kontrol edin ve tekrar deneyin."
+      }
+    },
+    "limits": {
+      "title": "Bu isteğin bütçesi",
+      "help": "Bu isteğin ne harcayabileceği ve ne kadar süre çalışabileceği. Bulduklarıyla birlikte her iki sınırda da durur ve siz daha fazlasını verebilirsiniz. Rolünüzün ve örneğin sınırlarının asla ötesine geçmez.",
+      "amount": "Harcayabileceği en fazla miktar",
+      "amountIn": "Harcayabileceği en fazla miktar ({currency})",
+      "amountHelp": "Yardımcılarıyla birlikte sayılır. Kendi bütçesi yoksa boş bırakın.",
+      "noBudget": "Kendi bütçesi yok",
+      "invalidAmount": "2.50 gibi sıfırın üzerinde bir miktar girin.",
+      "time": "Ne kadar süre çalışabileceği",
+      "timeHelp": "Yalnızca çalıştığı süre sayılır, sizi beklediği süre sayılmaz.",
+      "noTime": "Örneğin izin verdiği sürece",
+      "save": "Kaydet",
+      "chip": {
+        "research": "Derin araştırma",
+        "researchAbout": "Bu istek derin araştırma ile başlar: yan yana yardımcılarla çok daha uzun süre çalışabilir.",
+        "researchRemove": "Derin araştırma olmadan",
+        "amount": "{amount}'a kadar",
+        "time": "{time} boyunca",
+        "both": "{amount}'a kadar, {time} boyunca",
+        "budgetAbout": "Bu isteğin ne harcayabileceği ve ne kadar süre çalışabileceği. Değiştirmek için basın.",
+        "budgetRemove": "Kendi bütçesi olmadan"
+      }
+    },
+    "models": {
+      "title": "Bir model seçin",
+      "intro": "Seçtiğiniz model olduğu gibi yanıt verir: önce daha hafif bir model yok, başarısız olursa başka bir model yok.",
+      "introFailover": "Seçtiğiniz model olduğu gibi yanıt verir: önce daha hafif bir model yok. Yanıt vermezse başka biri devralır ve size bildirilir.",
+      "none": "Henüz burada seçilebilecek model yok. Modeller sağlayıcılarınızdan ve paylaşılanlardan (Bragnan'ım, Modeller) gelir.",
+      "currentInfo": "Bir sonraki mesajınıza yanıt veren model.",
+      "pickFirst": "Önce bir model seçin.",
+      "forNext": "Yalnızca bir sonraki mesaj için",
+      "forAll": "Bundan sonraki her mesaj için",
+      "useSettings": "Ayarlarımı kullan",
+      "chip": {
+        "next": "Yalnızca bir sonraki mesaj için",
+        "kept": "Siz değiştirene kadar her mesaj için",
+        "notHere": "Bu alanda kullanılmaz, ayarı buna izin vermez. Yine de başka yerlerde geçerlidir.",
+        "refused": "Bu model artık seçilemez: bir sonraki mesajınız onu kaldırır. × şimdi ayarlarınıza geri döner.",
+        "label": "Seçilen model: {model} ({about}). Değiştir"
+      }
+    },
+    "voice": {
+      "conversation": "Sohbete devam et",
+      "conversationHint": "Bir yanıt okunduktan sonra mikrofon tekrar açılır ve söyledikleriniz gönderilir. Durdurmak için hiçbir şey söylemeyin.",
+      "conversationNeeds": "Önce Cevapları sesli oku seçeneğini açın.",
+      "provider": "Sağlayıcı",
+      "localHint": "Sesiniz bu sunucuda kalır: başka hiçbir yere gönderilmez. Hız, sunucunun donanımına bağlıdır.",
+      "providerHint": "Kayıtlarınız ve okunacak yanıtlar, seçtiğiniz sağlayıcıya gider ve sağlayıcı bunları faturalandırır.",
+      "providerMissing": "Kullanılamıyor: model sağlayıcılarınızdan hiçbiri konuşma sunmuyor. Modeller'den bir tane ekleyin."
+    },
+    "guide": {
+      "next": "İleri",
+      "back": "Geri",
+      "done": "Anladım",
+      "leave": "Kılavuzdan çık",
+      "progress": "{at} / {count}",
+      "sphereTitle": "Bu Bragnan",
+      "composerTitle": "Sıra sizde",
+      "inboxTitle": "Size ihtiyacı olduğunda",
+      "inbox": "Hassas bir şeyden önce Bragnan önce sorar. Soruları ve haberleri buraya gelir."
     }
   },
   "ru": {
@@ -2559,6 +5319,144 @@
     "approval": {
       "outsideContent": "Запрос вызван тем, что этот запрос читает содержимое извне (веб-страница, электронное письмо, другой сервис), что может попытаться повлиять на Bragnan.",
       "unknownAddress": "Запрошено, потому что этот запрос прочитал содержимое извне, и никто не дал ему этот адрес: ни вы, ни то, что он прочитал. Адрес может выносить данные."
+    },
+    "presence": {
+      "state": {
+        "idle": "Готов",
+        "listening": "Слушаю",
+        "transcribing": "Расшифровываю",
+        "thinking": "Думаю",
+        "working": "Работаю",
+        "speaking": "Говорю",
+        "waitingConfirmation": "Ожидаю вашего подтверждения",
+        "humanControl": "Вы управляете",
+        "offline": "Офлайн — переподключение",
+        "error": "Что-то пошло не так",
+        "success": "Готово",
+        "unconfigured": "Модель не подключена"
+      },
+      "approvals": "{count, plural, one {Одно действие ожидает вашего ответа.} few {# действия ожидают вашего ответа.} many {# действий ожидают вашего ответа.} other {# действий ожидают вашего ответа.}}"
+    },
+    "hologram": "Что делает Bragnan: {action}",
+    "steered": "Инструкция добавлена. Bragnan учтет ее.",
+    "atLimit": {
+      "why": {
+        "max_steps": "Я приостановился на лимите шагов одного запроса, со всем, что нашёл на данный момент.",
+        "max_tool_calls": "Я приостановился на лимите действий одного запроса, со всем, что нашёл на данный момент.",
+        "budget_exceeded": "Я приостановился на лимите токенов одного запроса, со всем, что нашёл на данный момент.",
+        "time_limit": "Я приостановился на времени, отведённом для этого запроса, со всем, что нашёл на данный момент.",
+        "request_budget": "Я приостановился на бюджете этого запроса, со всем, что нашёл на данный момент.",
+        "cost_unknown": "Я приостановился: у этого запроса есть бюджет, но стоимость его модели неизвестна, поэтому ничто не остановит его на этой сумме."
+      },
+      "more": "Дать больше",
+      "change": "Изменить бюджет или время",
+      "conclude": "Дайте мне то, что есть",
+      "hint": "Дать больше: столько же, сколько экземпляр позволяет одному запросу. Дайте мне то, что есть: он пишет своё заключение на основе найденного, не начиная ничего нового.",
+      "hintOwn": "Он продолжит, как только вы увеличите то, что дали. Дайте мне то, что есть: он пишет своё заключение на основе найденного, не начиная ничего нового.",
+      "hintCost": "Он продолжается, как только вы уберете его бюджет; время все еще ограничивает его. Администратор может ввести цену этой модели в разделе Администрация, Модели, чтобы бюджеты учитывали ее. Дайте мне то, что у вас есть: он пишет свое заключение на основе того, что нашел, не начиная ничего нового."
+    },
+    "composer": {
+      "attach": "Прикрепить файлы",
+      "remove": "Удалить {name}",
+      "stopping": "Остановка…",
+      "steer": "Добавить к текущему запросу",
+      "steerPlaceholder": "Добавьте инструкцию, пока Bragnan работает…",
+      "uploading": "Загрузка вложений…",
+      "stopReading": "Остановить чтение вслух",
+      "tooLong": "Сообщение может содержать не более {max, number} символов: сократите его на {over, number}.",
+      "model": "Выберите модель",
+      "modelOffInstance": "Администратор отключил возможность выбора модели.",
+      "modelOffHere": "Владельцы этого пространства отключили возможность выбора модели для работы здесь.",
+      "modelLoading": "Загрузка доступных моделей…",
+      "research": "Глубокое исследование",
+      "researchHint": "Гораздо больше возможностей: больше шагов, больше источников, помощники рядом.",
+      "researchOff": "ваша роль не включает глубокое исследование.",
+      "budget": "Бюджет этого запроса…",
+      "attachments": {
+        "list": "Вложения",
+        "viewNamed": "Просмотреть {name}",
+        "remove": "Удалить",
+        "removeTitle": "Удалить это вложение?",
+        "removeBody": "«{name}» не будет отправлено с вашим сообщением.",
+        "insert": "Вставить",
+        "insertNamed": "Вставить {name} в сообщение",
+        "insertTooLong": "Сообщение превысит лимит в {max, number} символов. Этот текст останется вложением.",
+        "pastedText": "Вставленный текст {n}",
+        "see": "Посмотреть вложение «{name}».",
+        "characters": "{count, plural, one {# символ} few {# символа} many {# символов} other {# символов}}",
+        "cut": "Здесь показано только начало. Весь файл будет отправлен.",
+        "tooMany": "Сообщение может содержать не более {max, number} файлов: удалите {over, number}."
+      },
+      "voice": {
+        "label": "Голосовой ввод",
+        "starting": "Ожидание микрофона…",
+        "transcribing": "Расшифровываю…",
+        "finish": "Завершить",
+        "cancel": "Отменить голосовой ввод",
+        "elapsed": "Время прослушивания",
+        "nothing": "Ничего не услышано. Проверьте микрофон и попробуйте снова."
+      }
+    },
+    "limits": {
+      "title": "Бюджет этого запроса",
+      "help": "Что может потратить этот запрос и как долго он может работать. Он приостанавливается при достижении любого лимита с найденным результатом, и вы можете добавить ещё. Он никогда не выходит за пределы лимитов вашей роли и инстанса.",
+      "amount": "Максимум, что может потратить",
+      "amountIn": "Максимум, что может потратить ({currency})",
+      "amountHelp": "Учитывается вместе с его помощниками. Оставьте пустым, если нет собственного бюджета.",
+      "noBudget": "Нет собственного бюджета",
+      "invalidAmount": "Введите сумму больше нуля, например 2.50.",
+      "time": "Как долго он может работать",
+      "timeHelp": "Учитывается только время работы, а не время ожидания вас.",
+      "noTime": "Столько, сколько позволяет инстанс",
+      "save": "Сохранить",
+      "chip": {
+        "research": "Глубокое исследование",
+        "researchAbout": "Этот запрос начинается в режиме глубокого исследования: он может работать гораздо дольше, с помощниками параллельно.",
+        "researchRemove": "Без глубокого исследования",
+        "amount": "До {amount}",
+        "time": "На {time}",
+        "both": "До {amount}, на {time}",
+        "budgetAbout": "Что может потратить этот запрос и как долго он может работать. Нажмите, чтобы изменить.",
+        "budgetRemove": "Без собственного бюджета"
+      }
+    },
+    "models": {
+      "title": "Выберите модель",
+      "intro": "Выбранная модель отвечает как есть: сначала не используется более лёгкая модель, другая модель не используется, если она не работает.",
+      "introFailover": "Выбранная модель отвечает как есть: сначала не используется более лёгкая модель. Если она не ответит, её заменит другая, и вы это увидите.",
+      "none": "Здесь пока нельзя выбрать модель. Модели поступают от ваших провайдеров и общих (Мой Bragnan, Модели).",
+      "currentInfo": "Модель, которая ответит на ваше следующее сообщение.",
+      "pickFirst": "Сначала выберите модель.",
+      "forNext": "Только для следующего сообщения",
+      "forAll": "Для всех последующих сообщений",
+      "useSettings": "Использовать мои настройки",
+      "chip": {
+        "next": "Только для следующего сообщения",
+        "kept": "Для каждого сообщения, пока вы не измените её",
+        "notHere": "Не используется в этом пространстве, чьи настройки это не разрешают. Это всё ещё применяется в других местах.",
+        "refused": "Эту модель больше нельзя выбрать: ваше следующее сообщение удаляет её. × возвращает к вашим настройкам сейчас.",
+        "label": "Выбранная модель: {model} ({about}). Изменить"
+      }
+    },
+    "voice": {
+      "conversation": "Продолжать разговор",
+      "conversationHint": "После озвучивания ответа микрофон снова открывается, и сказанное вами отправляется. Чтобы остановить, ничего не говорите.",
+      "conversationNeeds": "Сначала включите «Читать ответы вслух».",
+      "provider": "Поставщик",
+      "localHint": "Ваш голос остаётся на этом сервере: ничего не отправляется вовне. Скорость зависит от аппаратного обеспечения сервера.",
+      "providerHint": "Ваши записи и ответы для озвучивания отправляются выбранному поставщику, который выставляет счёт за них.",
+      "providerMissing": "Недоступно: ни один из ваших поставщиков моделей не предлагает речь. Добавьте поставщика в разделе Модели."
+    },
+    "guide": {
+      "next": "Далее",
+      "back": "Назад",
+      "done": "Понятно",
+      "leave": "Выйти из руководства",
+      "progress": "{at} из {count}",
+      "sphereTitle": "Это Bragnan",
+      "composerTitle": "Ваша очередь",
+      "inboxTitle": "Когда вы ему нужны",
+      "inbox": "Прежде чем сделать что-то важное, Bragnan сначала спрашивает. Его вопросы и новости приходят сюда."
     }
   },
   "uk": {
@@ -2681,6 +5579,144 @@
     "approval": {
       "outsideContent": "Запитано, тому що цей запит прочитав вміст ззовні (веб-сторінку, електронний лист, інший сервіс), який може спробувати вплинути на Bragnan.",
       "unknownAddress": "Запитано, оскільки цей запит читав вміст ззовні, і ніхто не надав йому цю адресу: ні ви, ні те, що він прочитав. Адреса може виносити дані назовні."
+    },
+    "presence": {
+      "state": {
+        "idle": "Готовий",
+        "listening": "Слухаю",
+        "transcribing": "Розпізнаю",
+        "thinking": "Думаю",
+        "working": "Працюю",
+        "speaking": "Говорю",
+        "waitingConfirmation": "Очікую на ваше підтвердження",
+        "humanControl": "Ви контролюєте",
+        "offline": "Офлайн — перепідключення",
+        "error": "Щось пішло не так",
+        "success": "Готово",
+        "unconfigured": "Модель не підключена"
+      },
+      "approvals": "{count, plural, one {Одна дія очікує вашої відповіді.} few {{count} дії очікують вашої відповіді.} many {{count} дій очікують вашої відповіді.} other {{count} дій очікують вашої відповіді.}}"
+    },
+    "hologram": "Що робить Bragnan: {action}",
+    "steered": "Інструкцію додано. Bragnan врахує її.",
+    "atLimit": {
+      "why": {
+        "max_steps": "Я призупинився через обмеження кількості кроків одного запиту, з усім, що знайшов на цей час.",
+        "max_tool_calls": "Я призупинився через обмеження кількості дій одного запиту, з усім, що знайшов на цей час.",
+        "budget_exceeded": "Я призупинився через обмеження токенів одного запиту, з усім, що знайшов на цей час.",
+        "time_limit": "Я призупинився через обмеження часу, виділеного для цього запиту, з усім, що знайшов на цей час.",
+        "request_budget": "Я призупинився через обмеження бюджету цього запиту, з усім, що знайшов на цей час.",
+        "cost_unknown": "Я призупинився: цей запит має бюджет, але вартість його моделі невідома, тому ніщо не зупинить його на цій сумі."
+      },
+      "more": "Дати більше",
+      "change": "Змінити бюджет або час",
+      "conclude": "Дай мені те, що маєш",
+      "hint": "Дати більше: стільки ж, скільки екземпляр дозволяє для одного запиту. Дай мені те, що маєш: він пише свій висновок з того, що знайшов, не починаючи нічого нового.",
+      "hintOwn": "Він продовжує, щойно ви збільшите те, що дали. Дай мені те, що маєш: він пише свій висновок з того, що знайшов, не починаючи нічого нового.",
+      "hintCost": "Він продовжиться, коли ви знімете бюджет; час все ще обмежує його. Адміністратор може ввести ціну цієї моделі в Адміністрування, Моделі, щоб бюджети її враховували. Дайте мені те, що маєте: він напише висновок на основі знайденого, не починаючи нічого нового."
+    },
+    "composer": {
+      "attach": "Прикріпити файли",
+      "remove": "Видалити {name}",
+      "stopping": "Зупиняюся…",
+      "steer": "Додати до поточного запиту",
+      "steerPlaceholder": "Додайте інструкцію, поки Bragnan працює…",
+      "uploading": "Завантаження вкладень…",
+      "stopReading": "Зупинити читання вголос",
+      "tooLong": "Повідомлення може містити не більше {max, number} символів: скоротите його на {over, number}.",
+      "model": "Вибрати модель",
+      "modelOffInstance": "Адміністратор вимкнув можливість вибору моделі.",
+      "modelOffHere": "Власники цього простору вимкнули можливість вибору моделі для роботи тут.",
+      "modelLoading": "Завантаження доступних моделей…",
+      "research": "Глибоке дослідження",
+      "researchHint": "Набагато більше місця: більше кроків, більше джерел, помічники поруч.",
+      "researchOff": "Ваша роль не включає глибоке дослідження.",
+      "budget": "Бюджет цього запиту…",
+      "attachments": {
+        "list": "Вкладення",
+        "viewNamed": "Переглянути {name}",
+        "remove": "Видалити",
+        "removeTitle": "Видалити це вкладення?",
+        "removeBody": "«{name}» не буде надіслано з вашим повідомленням.",
+        "insert": "Вставити",
+        "insertNamed": "Вставити {name} у повідомлення",
+        "insertTooLong": "Повідомлення перевищить {max, number} символів. Цей текст залишиться вкладенням.",
+        "pastedText": "Вставлений текст {n}",
+        "see": "Переглянути вкладення «{name}».",
+        "characters": "{count, plural, one {# символ} few {# символи} many {# символів} other {# символів}}",
+        "cut": "Тут показано лише початок. Весь файл буде надіслано.",
+        "tooMany": "Повідомлення може містити не більше {max, number} файлів: видаліть {over, number}."
+      },
+      "voice": {
+        "label": "Голосове введення",
+        "starting": "Очікування мікрофона…",
+        "transcribing": "Записую те, що ви сказали…",
+        "finish": "Завершити",
+        "cancel": "Скасувати голосове введення",
+        "elapsed": "Час прослуховування",
+        "nothing": "Нічого не почуто. Перевірте мікрофон і спробуйте ще раз."
+      }
+    },
+    "limits": {
+      "title": "Бюджет цього запиту",
+      "help": "Скільки цей запит може витратити та як довго працювати. Він зупиняється при досягненні будь-якого ліміту з тим, що знайшов, і ви можете дати йому більше. Він ніколи не перевищує ліміти вашої ролі та інстансу.",
+      "amount": "Максимум витрат",
+      "amountIn": "Максимум витрат ({currency})",
+      "amountHelp": "Враховується разом із помічниками. Залиште порожнім, якщо власного бюджету немає.",
+      "noBudget": "Без власного бюджету",
+      "invalidAmount": "Введіть суму більше нуля, наприклад 2.50.",
+      "time": "Час роботи",
+      "timeHelp": "Враховується лише час його роботи, а не час очікування вас.",
+      "noTime": "Стільки, скільки дозволяє інстанс",
+      "save": "Зберегти",
+      "chip": {
+        "research": "Глибоке дослідження",
+        "researchAbout": "Цей запит починається в режимі глибокого дослідження: він може працювати набагато довше, з помічниками паралельно.",
+        "researchRemove": "Без глибокого дослідження",
+        "amount": "До {amount}",
+        "time": "Протягом {time}",
+        "both": "До {amount}, протягом {time}",
+        "budgetAbout": "Скільки цей запит може витратити та як довго може працювати. Натисніть, щоб змінити.",
+        "budgetRemove": "Без власного бюджету"
+      }
+    },
+    "models": {
+      "title": "Виберіть модель",
+      "intro": "Модель, яку ви оберете, відповідає як є: спершу не використовується легша модель, а якщо вона не справляється, не використовується інша.",
+      "introFailover": "Модель, яку ви оберете, відповідає як є: спершу не використовується легша модель. Якщо вона не відповість, її замінить інша, і ви це побачите.",
+      "none": "Тут ще не можна обрати модель. Моделі надходять від ваших постачальників і спільних (Мій Bragnan, Моделі).",
+      "currentInfo": "Модель, яка відповідає на ваше наступне повідомлення.",
+      "pickFirst": "Спочатку оберіть модель.",
+      "forNext": "Тільки для наступного повідомлення",
+      "forAll": "Для всіх подальших повідомлень",
+      "useSettings": "Використовувати мої налаштування",
+      "chip": {
+        "next": "Тільки для наступного повідомлення",
+        "kept": "Для кожного повідомлення, доки ви не зміните",
+        "notHere": "Не використовується в цьому просторі, чиє налаштування це не дозволяє. Воно все ще застосовується в інших місцях.",
+        "refused": "Цю модель більше не можна вибрати: ваше наступне повідомлення її видаляє. × повертає до ваших налаштувань.",
+        "label": "Вибрана модель: {model} ({about}). Змінити"
+      }
+    },
+    "voice": {
+      "conversation": "Продовжувати розмову",
+      "conversationHint": "Після прочитання відповіді мікрофон знову відкривається, і те, що ви скажете, надсилається. Нічого не кажіть, щоб зупинитися.",
+      "conversationNeeds": "Спочатку увімкніть «Читати відповіді вголос».",
+      "provider": "Постачальник",
+      "localHint": "Ваш голос залишається на цьому сервері: нікуди більше не надсилається. Швидкість залежить від апаратного забезпечення сервера.",
+      "providerHint": "Ваші записи та відповіді для читання надсилаються обраному постачальнику, який їх тарифікує.",
+      "providerMissing": "Недоступно: жоден із ваших постачальників моделей не пропонує мовлення. Додайте його в Моделях."
+    },
+    "guide": {
+      "next": "Далі",
+      "back": "Назад",
+      "done": "Зрозуміло",
+      "leave": "Вийти з путівника",
+      "progress": "{at} з {count}",
+      "sphereTitle": "Це Bragnan",
+      "composerTitle": "Ваша черга",
+      "inboxTitle": "Коли ви йому потрібні",
+      "inbox": "Перш ніж робити щось чутливе, Bragnan спочатку запитує. Його запитання та новини надходять сюди."
     }
   }
 }

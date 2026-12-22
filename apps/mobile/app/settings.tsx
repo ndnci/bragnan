@@ -3,15 +3,16 @@ import { useState } from "react";
 import { Alert, Text, View } from "react-native";
 import Constants from "expo-constants";
 import { Stack, useRouter } from "expo-router";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
 import { unwrap } from "@bragnan/sdk";
 import { disablePush, enablePush, type PushState } from "@/native";
+import { choose, useChoices } from "@/phone";
 import { useApi, useApp } from "@/state";
+import { goGuide } from "@/ui/guideSteps";
 import { Button, Card, Label, Note, Row, Screen, Title, Toggle } from "@/ui/kit";
 import { useTheme } from "@/ui/theme";
-
-const MODES = ["system", "local", "provider"] as const;
+import { VoiceSettings } from "@/ui/VoiceSettings";
 
 export default function Settings() {
   const t = useTranslations("settings");
@@ -20,24 +21,13 @@ export default function Settings() {
   const router = useRouter();
   const api = useApi();
   const app = useApp();
+  const choices = useChoices();
   const { instance, instances, session } = app;
-  const qc = useQueryClient();
   const [push, setPush] = useState<PushState>();
 
   const channels = useQuery({
     queryKey: ["settings", instance?.id, "notifications"],
     queryFn: () => unwrap(api.GET("/api/v1/notifications/settings")),
-  });
-  const voice = useQuery({
-    queryKey: ["settings", instance?.id, "voice"],
-    queryFn: () => unwrap(api.GET("/api/v1/voice/settings")),
-  });
-  const saveVoice = useMutation({
-    mutationFn: (change: { mode?: (typeof MODES)[number]; speak_replies?: boolean }) => {
-      const { local_available: _, ...current } = voice.data!;
-      return unwrap(api.PUT("/api/v1/voice/settings", { body: { ...current, ...change } }));
-    },
-    onSuccess: () => void qc.invalidateQueries({ queryKey: ["settings", instance?.id, "voice"] }),
   });
   const togglePush = useMutation({
     mutationFn: async (on: boolean): Promise<PushState> => {
@@ -66,7 +56,6 @@ export default function Settings() {
     ]);
 
   const mobilePush = channels.data?.available.mobile_push ?? false;
-  const v = voice.data;
 
   return (
     <Screen>
@@ -86,6 +75,28 @@ export default function Settings() {
         </Card>
       ))}
       <Button kind="plain" label={t("add")} onPress={() => router.push("/connect")} />
+
+      <Title>{t("display")}</Title>
+      <Row>
+        <View style={{ flex: 1 }}>
+          <Text style={{ color: theme.text, fontSize: 16 }}>{t("tabNames")}</Text>
+        </View>
+        <Toggle
+          label={t("tabNames")}
+          value={choices?.tabNames ?? false}
+          disabled={!choices}
+          onChange={(tabNames) => void choose({ tabNames })}
+        />
+      </Row>
+      <Button
+        kind="plain"
+        label={t("guideAgain")}
+        onPress={() => {
+          router.dismissTo("/chat");
+          // Once the home screen is back in front.
+          setTimeout(() => goGuide(0), 600);
+        }}
+      />
 
       <Title>{t("notifications")}</Title>
       {channels.data && !mobilePush ? (
@@ -107,34 +118,7 @@ export default function Settings() {
         </>
       )}
 
-      {v && (
-        <>
-          <Title>{t("voice")}</Title>
-          <View accessibilityRole="radiogroup">
-            {MODES.filter((m) => m !== "local" || v.local_available).map((m) => (
-              <Row
-                key={m}
-                onPress={() => saveVoice.mutate({ mode: m })}
-                accessibilityLabel={t(`voiceMode.${m}`)}
-              >
-                <Text style={{ flex: 1, color: theme.text, fontSize: 16 }}>{t(`voiceMode.${m}`)}</Text>
-                <Text accessibilityElementsHidden style={{ color: theme.accent, fontSize: 18 }}>
-                  {v.mode === m ? "●" : "○"}
-                </Text>
-              </Row>
-            ))}
-          </View>
-          <Row>
-            <Text style={{ flex: 1, color: theme.text, fontSize: 16 }}>{t("speakReplies")}</Text>
-            <Toggle
-              label={t("speakReplies")}
-              value={v.speak_replies}
-              disabled={saveVoice.isPending}
-              onChange={(on) => saveVoice.mutate({ speak_replies: on })}
-            />
-          </Row>
-        </>
-      )}
+      <VoiceSettings />
 
       <Note>{t("about", { version: Constants.expoConfig?.version ?? "" })}</Note>
     </Screen>

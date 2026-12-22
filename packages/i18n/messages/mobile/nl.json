@@ -53,16 +53,18 @@
     "waiting": "Wachten op je antwoord",
     "failed": "Het is niet gelukt: {error}",
     "cancelled": "Gestopt.",
-    "talk": "Ingedrukt houden om te praten",
-    "listening": "Luisteren… loslaten om te verzenden",
-    "transcribing": "Je stem wordt omgezet in tekst…",
     "dictate": "Gebruik de microfoon van je toetsenbord om te dicteren.",
     "micDenied": "Sta de microfoon toe om met je assistent te praten.",
     "codeOmitted": "(code weergegeven op scherm)",
-    "atLimit": "Gepauzeerd bij een limiet, met alles wat het tot nu toe heeft gevonden.",
-    "atLimitOwn": "Gepauzeerd bij het budget of de tijd die het kreeg, met alles wat het tot nu toe heeft gevonden. Verhoog ze in Bragnan op het web, of vraag wat het heeft.",
-    "more": "Geef het meer",
-    "conclude": "Geef me wat je hebt"
+    "touch": "Raak aan om te praten, sleep om te draaien.",
+    "add": "Aan dit bericht toevoegen",
+    "photos": "Foto’s",
+    "camera": "Camera",
+    "voiceMode": "Met Bragnan praten",
+    "mic": "Dicteren",
+    "voicePrivacy": "De spraakherkenning van deze telefoon kan wat je zegt naar Apple of Google sturen. Wil je je stem thuis houden, kies dan de stem van je instantie in de instellingen.",
+    "voiceFailed": "De spraakherkenning antwoordde niet. Probeer het opnieuw of kies een andere stem in de instellingen.",
+    "cameraDenied": "Sta de camera toe om een foto te maken."
   },
   "cards": {
     "title": "Verzoeken",
@@ -309,6 +311,9 @@
     "add": "Nog een instantie koppelen",
     "forget": "Vergeten op deze telefoon",
     "forgetBody": "De sessie van deze telefoon op {host} is beëindigd en de tokens worden hier verwijderd.",
+    "display": "Weergave",
+    "tabNames": "Namen onder de pictogrammen",
+    "guideAgain": "Rondleiding opnieuw tonen",
     "notifications": "Meldingen",
     "notify": "Mij op deze telefoon melden",
     "pushPrivacy": "Meldingen zeggen alleen dat er iets is gebeurd. Je leest ze in de app, rechtstreeks van je instantie.",
@@ -375,5 +380,12 @@
     "stop": "Stop",
     "stopOf": "Stop helper {number}",
     "shown": "{shown} van {total}, degenen die aan het werk zijn eerst"
+  },
+  "guide": {
+    "skip": "Overslaan",
+    "sphere": "De kleur en beweging laten zien wat het doet. Raak de bol aan om te praten, of draai hem met je vinger.",
+    "composer": "Vraag hier wat je wilt. Met + voeg je foto’s, bestanden of diepgaand onderzoek toe, en de microfoon schrijft wat je zegt. Terwijl het werkt, verschijnt boven de bol wat het doet.",
+    "tabsTitle": "En al het andere",
+    "tabs": "Je Postvak IN, je taken en je bestanden. Het laatste pictogram opent het geheugen en de instellingen, waar je de namen van deze pictogrammen kunt tonen."
   }
 }

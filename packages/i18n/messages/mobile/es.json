@@ -53,16 +53,18 @@
     "waiting": "Esperando tu respuesta",
     "failed": "No ha funcionado: {error}",
     "cancelled": "Detenido.",
-    "talk": "Mantén pulsado para hablar",
-    "listening": "Escuchando… suelta para enviar",
-    "transcribing": "Pasando tu voz a texto…",
     "dictate": "Usa el micrófono de tu teclado para dictar.",
     "micDenied": "Permite el micrófono para hablar con tu asistente.",
     "codeOmitted": "(código mostrado en pantalla)",
-    "atLimit": "Pausado en un límite, con todo lo que ha encontrado hasta ahora.",
-    "atLimitOwn": "Pausado por el presupuesto o el tiempo asignado, con todo lo que ha encontrado hasta ahora. Auméntalos en Bragnan en la web, o pide lo que tiene.",
-    "more": "Dale más",
-    "conclude": "Dame lo que tienes"
+    "touch": "Tócala para hablar, arrástrala para girarla.",
+    "add": "Añadir a este mensaje",
+    "photos": "Fotos",
+    "camera": "Cámara",
+    "voiceMode": "Hablar con Bragnan",
+    "mic": "Dictar",
+    "voicePrivacy": "El reconocimiento de voz de este teléfono puede enviar lo que dices a Apple o a Google. Para que tu voz se quede en casa, elige la voz de tu instancia en los ajustes.",
+    "voiceFailed": "El reconocimiento de voz no respondió. Inténtalo de nuevo o elige otra voz en los ajustes.",
+    "cameraDenied": "Permite la cámara para hacer una foto."
   },
   "cards": {
     "title": "Solicitudes",
@@ -309,6 +311,9 @@
     "add": "Vincular otra instancia",
     "forget": "Olvidar en este teléfono",
     "forgetBody": "La sesión de este teléfono en {host} se cierra y sus tokens se eliminan aquí.",
+    "display": "Pantalla",
+    "tabNames": "Nombres bajo los iconos",
+    "guideAgain": "Volver a ver la guía",
     "notifications": "Notificaciones",
     "notify": "Avisarme en este teléfono",
     "pushPrivacy": "Las notificaciones solo dicen que ha pasado algo. Las lees en la app, directamente desde tu instancia.",
@@ -375,5 +380,12 @@
     "stop": "Detener",
     "stopOf": "Detener ayudante {number}",
     "shown": "{shown} de {total}, los que trabajan primero"
+  },
+  "guide": {
+    "skip": "Omitir",
+    "sphere": "Su color y sus movimientos muestran lo que está haciendo. Tócala para hablar o gírala con el dedo.",
+    "composer": "Pide lo que quieras aquí. El + añade fotos, archivos o una investigación profunda, y el micrófono escribe lo que dices. Mientras trabaja, lo que hace aparece encima de la esfera.",
+    "tabsTitle": "Y todo lo demás",
+    "tabs": "Tu bandeja, tus tareas y tus archivos. El último icono abre la memoria y los ajustes, donde puedes mostrar los nombres de estos iconos."
   }
 }

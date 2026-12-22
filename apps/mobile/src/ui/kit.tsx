@@ -91,6 +91,7 @@ export function Button({
   label,
   onPress,
   kind = "primary",
+  small,
   busy,
   disabled,
   expanded,
@@ -99,6 +100,8 @@ export function Button({
   label: string;
   onPress: () => void;
   kind?: "primary" | "plain" | "danger";
+  /** Beside others that go with what is written. */
+  small?: boolean;
   busy?: boolean;
   disabled?: boolean;
   /** Whether what it shows or puts away is in sight. */
@@ -116,8 +119,10 @@ export function Button({
       accessibilityState={{ disabled: !!off, busy: !!busy, expanded }}
       disabled={off}
       onPress={onPress}
+      hitSlop={small ? 5 : undefined}
       style={({ pressed }) => [
         styles.button,
+        small && styles.small,
         {
           backgroundColor: bg,
           borderColor: kind === "primary" ? bg : t.line,
@@ -128,7 +133,7 @@ export function Button({
       {busy ? (
         <ActivityIndicator color={fg} />
       ) : (
-        <Text style={[styles.buttonText, { color: fg }]}>{label}</Text>
+        <Text style={[styles.buttonText, small && styles.smallText, { color: fg }]}>{label}</Text>
       )}
     </Pressable>
   );
@@ -199,11 +204,6 @@ export function Toggle({
   );
 }
 
-export function Loading() {
-  const t = useTheme();
-  return <ActivityIndicator style={styles.loading} color={t.accent} />;
-}
-
 const styles = StyleSheet.create({
   fill: { flex: 1 },
   body: { padding: 16, gap: 12 },
@@ -220,6 +220,8 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   buttonText: { fontSize: 16, fontWeight: "600" },
+  small: { minHeight: 34, borderRadius: 17, paddingHorizontal: 13 },
+  smallText: { fontSize: 13 },
   field: { gap: 4 },
   input: { minHeight: 44, borderWidth: 1, borderRadius: 12, paddingHorizontal: 12, fontSize: 16 },
   row: {
@@ -230,5 +232,4 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     borderBottomWidth: StyleSheet.hairlineWidth,
   },
-  loading: { marginTop: 24 },
 });
