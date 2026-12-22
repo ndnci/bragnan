@@ -137,7 +137,13 @@ pub struct Said {
 
 impl Said {
     pub async fn by(tool: &dyn Tool, ctx: &ToolCtx, args: &Value) -> Self {
-        let words = tool.approval_words(ctx, args).await;
+        let words = match tool.approval_words(ctx, args).await {
+            Some(words) => Some(words),
+            // Opening an address: the card has the action's name already, the address is what to read.
+            None => tool
+                .opens(&bragnan_core::redact::redact_json(args))
+                .map(str::to_owned),
+        };
         let note = match words {
             Some(_) => None,
             None => tool.approval_note(ctx, args).await,
