@@ -169,7 +169,6 @@ export function UpdatesSettings() {
         />
       ))}
       {latest && !s.manager && !p && <HowTo release={latest} current={s.current_version} />}
-      {s.enabled && <OptionCard id="updates" />}
     </div>
   );
 }
