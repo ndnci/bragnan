@@ -28,7 +28,8 @@ It asks what it needs on the terminal, even when piped:
 
 1. **The domain name** for Bragnan. Leave it empty to try Bragnan on this machine only. With a
    domain, Caddy serves it over HTTPS; if ports 80 and 443 are already taken, it asks whether
-   that is your own reverse proxy and installs behind it.
+   that is your own reverse proxy and installs behind it. When the domain does not point to the
+   server yet, it shows the [records to create](#dns-records) and offers to look again.
 2. **What is missing.** Without Docker, it offers to install Docker Engine and Compose with
    Docker's official script ([get.docker.com](https://get.docker.com)), to start Docker when it
    is stopped, and later to install `age` for encrypted backups. Nothing is installed without a
@@ -88,6 +89,43 @@ images built with `make docker-build` (`--version dev`).
   (ports 80 and 443 free) or for a reverse proxy you already run.
 - `age` to encrypt backups: offered when a backup needs it.
 
+## DNS records
+
+With a domain, create these where you manage it (your registrar, Cloudflare…). The installer prints
+them with the values of your server:
+
+| Type | Name | Value |
+|---|---|---|
+| `A` | `bragnan.example.org` | the server's public IPv4 address |
+| `AAAA` | `bragnan.example.org` | its public IPv6 address, only if it has one |
+
+- **An old `AAAA` record that points elsewhere** makes the certificate fail even when the `A` record
+  is right: remove it.
+- You may answer "go on" and create the records later. Caddy tries again by itself, less and less
+  often: until it succeeds the browser shows an error such as `ERR_SSL_PROTOCOL_ERROR`. To ask for the
+  certificate at once, run `docker compose restart caddy` in the install directory.
+- Behind NAT, as on many cloud servers, the machine does not know its public address. When the domain
+  does not match, the installer asks `checkip.amazonaws.com`, then `ipv4.icanhazip.com`. When you ask
+  it to look again, it also asks the public resolvers of Cloudflare and Google for the domain, whose
+  answers are fresher than the server's own. `--yes` and runs without a terminal never wait.
+
+### Behind Cloudflare
+
+Bragnan works with Cloudflare's proxy (the orange cloud), with a few things to know:
+
+1. Create the record as **DNS only** (grey cloud) until Bragnan opens with its certificate, then turn
+   the proxy on.
+2. In SSL/TLS, choose **Full (strict)**. With "Flexible", Cloudflare calls the server over HTTP and
+   Caddy sends it back to HTTPS, without end.
+3. Cloudflare refuses uploads over 100 MB on its free and Pro plans, whatever Bragnan accepts. Bragnan
+   then says that the file is larger than allowed.
+4. There is nothing to set for the visitors' addresses (the list of sessions, the limits on sign-in
+   attempts): Bragnan recognises [Cloudflare's servers](https://www.cloudflare.com/ips/) and takes the
+   address they pass along. **Administration → Network and trust → Proxies** turns that off, and adds other proxies
+   or load balancers with a public address. With a reverse proxy of your own instead of the Caddy that Bragnan
+   installs, make it add to `X-Forwarded-For` rather than replace it (nginx:
+   `$proxy_add_x_forwarded_for`; Traefik: `forwardedHeaders.trustedIPs`).
+
 ## What it looks at first
 
 `./install.sh check`, and every install or update, starts with the same checks and stops before
@@ -102,7 +140,7 @@ changing anything if one fails:
 | Other services | | containers or web servers (nginx, Apache, Caddy, Traefik, HAProxy) run |
 | Compose project | `--project` names one that exists | `bragnan` exists: another name is chosen |
 | Web port | `--http-port` is in use | 3000 is in use: the next free port is chosen |
-| HTTPS with Caddy | 80 or 443 is used by another program | the domain does not resolve, or not to this machine |
+| HTTPS with Caddy | 80 or 443 is used by another program | the domain does not resolve, points elsewhere (also in part), or goes through Cloudflare's proxy |
 
 ### On a machine that already runs things
 
@@ -249,6 +287,11 @@ backups stay, and it prints the commands that would delete them; it never runs t
 `./install.sh install` again brings the same instance back.
 
 ## Testing the installer
+
+[`scripts/test-install-units.sh`](../../scripts/test-install-units.sh) (`make test-install-units`) takes
+a few seconds: it checks what the installer says and does when gVisor cannot be downloaded, when the
+domain does not point to the server, and when it is piped from curl, in throwaway containers with
+stand-ins for Docker, apt, curl and the DNS.
 
 [`scripts/test-install.sh`](../../scripts/test-install.sh) runs the whole cycle on the local Docker with the images of
 `make docker-build`: a piped copy that is not from a release (refused), dry run, install, install

@@ -9025,7 +9025,10 @@ export interface components {
         ApprovalDto: {
             /** @description Arguments of the call (secrets redacted). */
             arguments: unknown;
-            /** @description False for critical tools: the answer counts for this call only. */
+            /**
+             * @description False when the answer counts for this call only: critical tools, and what is asked because of
+             *     what the request read.
+             */
             can_remember: boolean;
             /** Format: date-time */
             created_at: string;
@@ -9038,15 +9041,21 @@ export interface components {
             /**
              * @description `outside_content` when asked because the request had read outside content (a web page, an
              *     email, another service's answer) before this outgoing action, though the person's rules
-             *     would have let it run; absent when the tool's own rule asked.
+             *     would have let it run; `unknown_address` when, after such content, it wants to open an address
+             *     that nobody gave it; absent when the tool's own rule asked.
              */
             reason?: string | null;
-            /** @description `once`, `day` or `always` once answered. */
+            /** @description `once`, `site`, `day` or `always` once answered. */
             remember?: string | null;
             /** @description `low`, `sensitive` or `critical`. */
             risk: string;
             /** Format: uuid */
             run_id: string;
+            /**
+             * @description The site of that address, for `unknown_address`: `remember: "site"` accepts it for the rest of the
+             *     request.
+             */
+            site?: string | null;
             /** @description `pending`, `approved`, `denied`, `expired` or `cancelled`. */
             status: string;
             /** @description Readable description of the call (secrets redacted). */
@@ -9368,6 +9377,11 @@ export interface components {
             admins: components["schemas"]["AutonomyLevel"];
             /** @description … before deleting for good. */
             ask_erase: boolean;
+            /**
+             * @description … before opening, in such a request, an address that nobody gave it: neither the person nor what
+             *     it read.
+             */
+            ask_open: boolean;
             /**
              * @description … before sending something out, or installing something, in a request that has read a web
              *     page, an email or a file from outside.
@@ -10426,7 +10440,10 @@ export interface components {
         };
         DecideApprovalRequest: {
             approve: boolean;
-            /** @description `once` (default), `day` or `always`. Only `once` is accepted for critical tools. */
+            /**
+             * @description `once` (default), `day` or `always`; `site` for an approval with a site. Only `once` is accepted
+             *     for critical tools.
+             */
             remember?: string | null;
         };
         DeletedRecordings: {
@@ -14338,9 +14355,21 @@ export interface components {
         ServerStatus: {
             /** @description Backups are encrypted, with the vault key inside. */
             backups_encrypted: boolean;
+            /**
+             * Format: int32
+             * @description How many backups are kept (`BACKUP_KEEP`); unknown from managers older than this field.
+             */
+            backups_kept?: number | null;
             components: components["schemas"]["ServerComponentStatus"][];
             /** Format: int64 */
             disk_free_bytes: number;
+            /**
+             * @description Where the install is on the machine, for the commands to run there. Empty from managers
+             *     older than this field.
+             */
+            folder?: string;
+            /** @description That folder belongs to root: its commands need `sudo`. */
+            folder_of_root?: boolean;
             /** @description gVisor is on the machine, so the code sandbox can be installed. */
             gvisor: boolean;
             job?: components["schemas"]["ServerJob"] | null;

@@ -62,6 +62,12 @@ describe("field errors", () => {
     expect(fieldErrors(error, t)).toEqual({ a: "errors.fields.required", b: "errors.fields.invalid" });
   });
 
+  it("a file refused by a proxy in front, with a page of its own, is still too large", () => {
+    const t = Object.assign((key: string) => key, { has: () => true });
+    expect(errorMessage(new ApiError(413, undefined), t)).toBe("errors.payload_too_large");
+    expect(errorMessage(new ApiError(502, undefined), t)).toBe("errors.generic");
+  });
+
   it("a refused model choice says why, and that a kept one was removed", () => {
     const t = Object.assign((key: string) => key, { has: () => true });
     const refused = (field: string, code: string) =>

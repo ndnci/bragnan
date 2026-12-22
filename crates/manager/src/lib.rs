@@ -183,6 +183,16 @@ pub struct Status {
     /// itself (ADR-0075). Absent from managers older than this field.
     #[serde(default)]
     pub tls: bool,
+    /// Where the install is on the machine, for the commands to run there. Empty from managers
+    /// older than this field.
+    #[serde(default)]
+    pub folder: String,
+    /// That folder belongs to root: its commands need `sudo`.
+    #[serde(default)]
+    pub folder_of_root: bool,
+    /// How many backups are kept (`BACKUP_KEEP`); unknown from managers older than this field.
+    #[serde(default)]
+    pub backups_kept: Option<u32>,
     /// The job that runs, or the last one.
     pub job: Option<Job>,
 }

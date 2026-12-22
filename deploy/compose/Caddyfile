@@ -15,7 +15,10 @@
 {$BRAGNAN_DOMAIN} {
 	encode zstd gzip
 	header Strict-Transport-Security "max-age=31536000"
-	reverse_proxy web:3000
+	reverse_proxy web:3000 {
+		# The whole chain: Bragnan decides which proxies it believes (Administration, Network and trust).
+		header_up X-Forwarded-For "{header.X-Forwarded-For}, {remote_host}"
+	}
 }
 
 # Every other name: a certificate only for a verified domain, then a permanent redirect (301) to

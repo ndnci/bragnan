@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { DisabledReason } from "@/components/Explain";
 import { usePlatform, useServer, useSetPlatformServices, type ServerAction } from "@/lib/api";
+import { Command } from "../../Copy";
 import { useNotify } from "../ui";
 import { ServerActionModal } from "./ServerActionModal";
 
@@ -28,12 +29,14 @@ export function ModelsPart({ installed }: { installed: boolean }) {
   const onPlatform = !server.data.manager && Boolean(p.platform);
   if (!managed && !onPlatform)
     return (
-      <p className="m-0 flex flex-col gap-1.5 text-xs text-muted">
+      <div className="flex flex-col gap-1.5 text-xs text-muted">
         {server.data.manager ? t("manager.silent") : tl(installed ? "uninstallByHand" : "installByHand")}
-        <code className="self-start rounded-md bg-surface px-1.5 py-0.5 font-mono text-xs break-all">
-          {`./install.sh component ${installed ? "remove" : "add"} models`}
-        </code>
-      </p>
+        <Command>
+          {server.data.manager
+            ? "./install.sh status"
+            : `./install.sh component ${installed ? "remove" : "add"} models`}
+        </Command>
+      </div>
     );
 
   const changing = p.change?.state === "running";

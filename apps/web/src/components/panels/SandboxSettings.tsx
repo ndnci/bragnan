@@ -33,6 +33,7 @@ const FEATURES: { id: Feature; needs: "network" | "browser_image" | "build_image
 /** Administration → Instance: the code sandbox's optional features, for everyone (ADR-0045). */
 export function SandboxSettings() {
   const t = useTranslations("settings.sandbox");
+  const ts = useTranslations("server");
   const settings = useSandboxSettings();
   const save = useSetSandboxFeatures();
   const openSettings = useUi((x) => x.openSettings);
@@ -44,7 +45,7 @@ export function SandboxSettings() {
       <Card id="sandbox-title" title={t("title")} intro={t("notConfigured")}>
         <Requests />
         <Button size="compact-sm" className="self-start" onClick={() => openSettings("server")}>
-          {t("openServer")}
+          {ts("open")}
         </Button>
         <p className="m-0 text-xs text-muted">{t("notConfiguredHow")}</p>
         <GuideLink page="docs/operations/sandbox" />

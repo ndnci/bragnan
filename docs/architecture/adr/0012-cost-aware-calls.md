@@ -29,7 +29,7 @@ right**, with no hidden trade-off and no untested magic thresholds.
   reports exactly what the provider reported.
 
 ### A bounded, relevant tool list with controlled discovery
-- When the registry holds more than 12 tools, a run is offered the core tools, the tools most
+- When the registry holds more than 13 tools, a run is offered the core tools, the tools most
   relevant to the request, and `find_tools`. Relevance is the request's word overlap with each
   tool's name and description, plus vector similarity when the instance has an embedder, so that
   it also works across languages. Tool vectors are computed once per process.
@@ -37,7 +37,8 @@ right**, with no hidden trade-off and no untested magic thresholds.
   rest of the run. The offered set is rebuilt from the transcript, so a resumed run sees the same
   tools. Discovery grants nothing: every call still goes through the permission policy
   (ADR-0009). Helpers get at most their parent's current tools, and never `find_tools`.
-- With 12 tools or fewer, all of them are offered and `find_tools` is not.
+- With 13 tools or fewer, all of them are offered and `find_tools` is not. (It was 12 until
+  `rename_topic` became a core tool: the room left for the tools of the request stays the same.)
 
 ### An optional light model that never acts
 - A profile may name one light model next to its ordered models (`model_routes.light`). It needs
@@ -93,7 +94,7 @@ was cached.
   request, and the tools are not chosen per request. A cache write costs more than plain input, so
   it must have a chance to be read. A first message still pays for no write on its messages.
 
-What still limits reuse between two messages: with more than 12 tools, the offered set follows
+What still limits reuse between two messages: with more than 13 tools, the offered set follows
 each request, and the tools come first in the prefix. Calls of the same run share their prefix;
 the next message shares it only when it gets the same tools. Keeping the set steady within a
 conversation would trade tool relevance for cache reads and is left for a measured decision.

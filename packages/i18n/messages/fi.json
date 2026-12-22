@@ -12,6 +12,8 @@
     "confirmTitle": "Oletko varma?",
     "delete": "Poista",
     "close": "Sulje",
+    "copy": "Kopioi",
+    "copied": "Kopioitu",
     "save": "Tallenna",
     "saved": "Tallennettu",
     "back": "Takaisin",
@@ -211,7 +213,7 @@
     "tokenHelp": "Palvelin tulostaa sen ensimmäisellä käynnistyksellä, tai se annetaan komennolla “bragnan admin bootstrap-token”.",
     "email": "Sähköposti",
     "password": "Salasana",
-    "passwordHelp": "Vähintään 12 merkkiä. Salalause on täydellinen.",
+    "passwordHelp": "Vähintään {$passwordLength} merkkiä. Salalause on täydellinen.",
     "displayName": "Nimesi",
     "submit": "Luo instanssini",
     "alreadyInitialized": "Tämä instanssi on jo määritetty. Kirjaudu sisään sen sijaan.",
@@ -654,7 +656,7 @@
       "someone": "Joku muu"
     },
     "usage": {
-      "title": "Käyttö, viimeiset 30 päivää",
+      "title": "Käyttö, viimeiset {$usageDays} päivää",
       "intro": "Kaikki mallikutsut päivittäin ja mallin mukaan. Kustannukset tulevat alla olevista hinnoista.",
       "none": "Ei vielä käyttöä.",
       "calls": "Kutsut",
@@ -840,7 +842,7 @@
       "title": "Koodihiekkalaatikko",
       "intro": "Missä avustaja suorittaa kirjoittamiaan ohjelmia kaikille tässä instanssissa. Jokainen alla oleva ominaisuus voidaan kytkeä pois päältä milloin tahansa.",
       "notConfigured": "Koodihiekkalaatikkoa ei ole määritetty tällä palvelimella.",
-      "notConfiguredHow": "Jos palvelin ei voi asentaa sitä täällä, suorita ./install.sh install --sandbox asennuskansiossa palvelimella.",
+      "notConfiguredHow": "Palvelin asentaa sen tai näyttää komennon, jota käytetään, kun se ei onnistu.",
       "gvisor": "Eristetty gVisorilla",
       "container": "Ilman gVisoria",
       "unreachable": "Ei vastaa",
@@ -852,7 +854,7 @@
       },
       "browser": {
         "label": "Selain",
-        "hint": "Avustaja voi avata, lukea ja käyttää verkkosivuja. Tarvitsee internet-yhteyden ohjelmia varten. Hiekkalaatikko lataa kuvansa (noin 2,6 Gt levyä); kun asetus on pois päältä, kuva poistetaan.",
+        "hint": "Avustaja voi avata, lukea ja käyttää verkkosivuja. Tarvitsee internet-yhteyden ohjelmia varten. Hiekkalaatikko lataa kuvansa (noin {$browserImageGb} Gt levyä); kun asetus on pois päältä, kuva poistetaan.",
         "missing": "Hiekkalaatikolla ei ole selainkuvaa (BRAGNAN_SANDBOX_BROWSER_IMAGE palvelimella).",
         "downloading": "Ladataan selaimen kuvaa…",
         "ready": "Selaimen kuva on palvelimella.",
@@ -860,17 +862,17 @@
       },
       "app_builds": {
         "label": "Sovellukset Rustissa",
-        "hint": "Avustaja kirjoittaa sovelluksia JavaScriptillä ilman kokoamista. Päällä ollessaan se voi myös koota sovelluksia Rustissa, kun joku pyytää: hiekkalaatikko lataa sen kokoamiskuvan (noin 1,2 Gt), ja jokainen kokoaminen kestää minuutteja ja jopa 2 Gt muistia. Pois päältä ollessaan kuva poistetaan.",
+        "hint": "Avustaja kirjoittaa sovelluksia JavaScriptillä ilman kokoamista. Päällä ollessaan se voi myös koota sovelluksia Rustissa, kun joku pyytää: hiekkalaatikko lataa sen kokoamiskuvan (noin {$buildImageGb} Gt), ja jokainen kokoaminen kestää minuutteja ja jopa {$buildMemoryGb} Gt muistia. Pois päältä ollessaan kuva poistetaan.",
         "missing": "Hiekkalaatikolla ei ole kokoamiskuvaa (BRAGNAN_SANDBOX_BUILD_IMAGE palvelimella).",
-        "downloading": "Ladataan kokoamiskuvaa (noin 1,2 Gt)…",
+        "downloading": "Ladataan kokoamiskuvaa (noin {$buildImageGb} Gt)…",
         "ready": "Kokoamiskuva on palvelimella.",
         "failed": "Kokoamiskuvaa ei voitu ladata: {error}. Kytke asetus pois päältä ja takaisin päälle yrittääksesi uudelleen."
       },
       "workshop": {
         "label": "Verstas",
-        "hint": "Jokainen henkilö saa tilan, jossa hänen avustajansa asentaa ohjelmistoja ja pitää ne: työkalut, kirjastot, projektit. Hiekkalaatikko lataa kuvansa (noin 300 Mt); jokainen verstas mahtuu enintään 4 Gt, ellei palvelin toisin määrää. Pois päältä kuva poistetaan ja ihmisten asentamat jäävät, kun se on taas päällä.",
+        "hint": "Jokainen henkilö saa tilan, jossa hänen avustajansa asentaa ohjelmistoja ja pitää ne: työkalut, kirjastot, projektit. Hiekkalaatikko lataa kuvansa (noin {$workshopImageMb} Mt); jokainen verstas mahtuu enintään {$workshopGb} Gt, ellei palvelin toisin määrää. Pois päältä kuva poistetaan ja ihmisten asentamat jäävät, kun se on taas päällä.",
         "missing": "Hiekkalaatikko ei tarjoa verstasta: se tarvitsee gVisorin ja BRAGNAN_SANDBOX_WORKSHOP_IMAGE -kuvan palvelimella.",
-        "downloading": "Ladataan verstaan kuvaa (noin 300 Mt)…",
+        "downloading": "Ladataan verstaan kuvaa (noin {$workshopImageMb} Mt)…",
         "ready": "Verstaan kuva on palvelimella.",
         "failed": "Verstaan kuvaa ei voitu ladata: {error}. Kytke asetus pois päältä ja takaisin päälle yrittääksesi uudelleen."
       },
@@ -884,14 +886,13 @@
         "format": "Yksi per rivi: isäntä (pypi.org), sen aliverkkotunnukset (*.github.com) tai isäntä:portti verkkosi palvelulle.",
         "save": "Tallenna sivustot",
         "invalid": "Yksi näistä ei ole isäntä, *.domain tai isäntä:portti.",
-        "tooMany": "Enintään 100 sivustoa.",
+        "tooMany": "Enintään {$sites} sivustoa.",
         "needs": "Kirjoita vähintään yksi sivusto tai salli ne kaikki."
       },
       "gvisorInfo": "Ohjelmat toimivat ylimääräisen seinän, gVisorin, takana, joka pitää ne erillään tästä palvelimesta.",
       "containerInfo": "Ohjelmat toimivat kontissa ilman gVisorin ylimääräistä seinää. Se on vähemmän turvallinen: asenna gVisor palvelimelle lisätäksesi sen.",
       "unreachableInfo": "Hiekkalaatikko ei vastaa: mikään ohjelma ei voi toimia ennen kuin se on palannut.",
-      "openServer": "Avaa Palvelin asentaaksesi sen",
-      "noRoom": "Ei ladattu: palvelimen levy on lähes täynnä. Vapauta tilaa (tarvitaan 5 Gt); sitä yritetään uudelleen joka tunti.",
+      "noRoom": "Ei ladattu: palvelimen levy on lähes täynnä. Vapauta tilaa (tarvitaan {$imageRoomGb} Gt); sitä yritetään uudelleen joka tunti.",
       "capacity": "Mitoitettu tälle palvelimelle: enintään {count, plural, one {# verstas} other {# verstasta}} auki kerrallaan, kukin enintään {memory} muistia ja {disk} levyä. Muistia käytetään vain verstaan ollessa auki, ja Bragnan on etusijalla, kun palvelimen resurssit loppuvat.",
       "requests": {
         "title": "Pyydetty: {feature}",
@@ -935,7 +936,7 @@
       "providerHelp": "{count, plural, one {# malli toimii tällä palvelimella. Sille lähetetty ei poistu siltä.} other {# mallia toimii tällä palvelimella. Niille lähetetty ei poistu siltä.}}",
       "manage": "Hallinnoi malleja",
       "notInstalled": "Malleja suorittavaa osaa ei ole asennettu: se ei vie tilaa ennen kuin pyydät sitä. Kun se on asennettu, voit valita, mitä ladata {count, number} mallin joukosta, seuraavia varten:",
-      "needs": "Pienet mallit tarvitsevat 4 Gt muistia, tehokkaat paljon enemmän, ja lisäksi viemänsä levytilan. Näytönohjain tekee niistä paljon nopeampia. Useimmille mallipalveluntarjoaja on parempi vaihtoehto, eikä mitään tästä tarvita.",
+      "needs": "Pienet mallit tarvitsevat {$modelMemoryGb} Gt muistia, tehokkaat paljon enemmän, ja lisäksi viemänsä levytilan. Näytönohjain tekee niistä paljon nopeampia. Useimmille mallipalveluntarjoaja on parempi vaihtoehto, eikä mitään tästä tarvita.",
       "install": "Asenna",
       "uninstall": "Poista asennus",
       "installByHand": "Suorita tämä komento Bragnanin kansiossa tällä palvelimella:",
@@ -1105,7 +1106,7 @@
         "fields": {
           "context": {
             "name": "Kontekstin koko tokeneina",
-            "help": "Kuinka paljon keskustelua se lukee kerralla. Mitä suurempi, sitä kauemmas se muistaa ja sitä enemmän muistia se vie. Välillä 512–1 048 576."
+            "help": "Kuinka paljon keskustelua se lukee kerralla. Mitä suurempi, sitä kauemmas se muistaa ja sitä enemmän muistia se vie. Välillä {$modelContextMin}–{$modelContextMax}."
           },
           "gpu_layers": {
             "name": "Kerrokset näytönohjaimella",
@@ -1113,11 +1114,11 @@
           },
           "threads": {
             "name": "Suorittimen säikeet",
-            "help": "Kuinka monta säiettä se käyttää. Ytimien määrää suurempi arvo hidastaa sitä. Välillä 1–256."
+            "help": "Kuinka monta säiettä se käyttää. Ytimien määrää suurempi arvo hidastaa sitä. Välillä 1–{$modelThreads}."
           },
           "parallel": {
             "name": "Pyynnöt kerralla",
-            "help": "Kuinka monelle henkilölle se vastaa samanaikaisesti. He jakavat sen kontekstin. Välillä 1–16."
+            "help": "Kuinka monelle henkilölle se vastaa samanaikaisesti. He jakavat sen kontekstin. Välillä 1–{$modelParallel}."
           }
         }
       },
@@ -1298,7 +1299,7 @@
       "no_voice": "Tämä palveluntarjoaja ei tarjoa puhetta.",
       "secret": "Se sisältää jotain, joka näyttää salaisuudelta. Poista se ensin.",
       "locked": "Holvi on lukittu. Avaa se ensin.",
-      "too_frequent": "Tämä suoritetaan liian usein: jätä vähintään 5 minuuttia kahden suorituksen väliin.",
+      "too_frequent": "Tämä suoritetaan liian usein: jätä vähintään {$scheduleMinutes} minuuttia kahden suorituksen väliin.",
       "missing": "Tätä ei ole vielä määritetty tällä palvelimella.",
       "not_a_script": "Tämä automaatio ei suorita ohjelmaa.",
       "tool": "Tätä oikeutta ei voi antaa ohjelmalle.",
@@ -1387,10 +1388,10 @@
       "diverged": "Haara on muuttunut GitHubissa viimeisen työnnytyksen jälkeen.",
       "publishing_off": "Sovellusten ja taitojen lähettäminen luetteloon on poistettu käytöstä tässä instanssissa.",
       "publishing_admins_only": "Vain ylläpitäjät lähettävät sovelluksia ja taitoja luetteloon täällä.",
-      "person_daily_limit": "Lähetit 3 sovellusta tai taitoa luetteloon viimeisen 24 tunnin aikana, mikä on enimmäismäärä päivässä. Yritä myöhemmin uudelleen.",
-      "person_pending_limit": "3 sovellustasi tai taitoasi odottaa jo arviointia. Lähetä seuraava, kun ne on arvioitu.",
-      "instance_daily_limit": "Tämä instanssi lähetti 10 sovellusta tai taitoa luetteloon viimeisen 24 tunnin aikana, mikä on enimmäismäärä päivässä. Yritä myöhemmin uudelleen.",
-      "instance_pending_limit": "10 sovellusta tai taitoa tästä instanssista odottaa jo arviointia. Yritä uudelleen, kun osa on arvioitu.",
+      "person_daily_limit": "Lähetit {$personPerDay} sovellusta tai taitoa luetteloon viimeisen 24 tunnin aikana, mikä on enimmäismäärä päivässä. Yritä myöhemmin uudelleen.",
+      "person_pending_limit": "{$personPending} sovellustasi tai taitoasi odottaa jo arviointia. Lähetä seuraava, kun ne on arvioitu.",
+      "instance_daily_limit": "Tämä instanssi lähetti {$instancePerDay} sovellusta tai taitoa luetteloon viimeisen 24 tunnin aikana, mikä on enimmäismäärä päivässä. Yritä myöhemmin uudelleen.",
+      "instance_pending_limit": "{$instancePending} sovellusta tai taitoa tästä instanssista odottaa jo arviointia. Yritä uudelleen, kun osa on arvioitu.",
       "by_host": "Tätä Bragnania isännöivä palvelu hoitaa tämän asetuksen.",
       "disk_low": "Tämän palvelimen levyllä ei ole tarpeeksi vapaata tilaa.",
       "memory_low": "Tällä palvelimella ei ole tarpeeksi muistia sille.",
@@ -1452,7 +1453,7 @@
       "remember": "Muista tämä vastaus",
       "once": "Tällä kertaa",
       "site": "{site}, tätä pyyntöä varten",
-      "day": "24 tunniksi",
+      "day": "{$approvalHours} tunniksi",
       "always": "Aina",
       "everyTime": "Kriittiset toimet kysyvät joka kerta.",
       "outsideContent": "Kysytty, koska tämä pyyntö luki sisältöä ulkopuolelta (verkkosivulta, sähköpostista, toisesta palvelusta), mikä saattaa yrittää ohjata Bragnania.",
@@ -1755,6 +1756,10 @@
     "readOnly": "Voit vastata vain itse keskustelussa.",
     "choose": "Valitse",
     "chooseOne": "Valitse ensin yksi tai useampi vastaus.",
+    "writeOne": "Kirjoita vastauksesi ensin.",
+    "recommended": "Suositeltu",
+    "other": "Toinen vastaus…",
+    "otherAnswer": "Vastauksesi",
     "score": "{right} / {total}",
     "again": "Aloita alusta",
     "right": "Oikea vastaus",
@@ -1912,8 +1917,8 @@
     },
     "documents": {
       "title": "Asiakirjat",
-      "intro": "Teksti-, Markdown-, verkkosivu-, sähköposti-, PDF-, Word-, Excel- ja PowerPoint-tiedostot, joita Bragnan voi hakea ja lainata. Kukin enintään 25 Mt.",
-      "tooLarge": "Tämä tiedosto on suurempi kuin 25 Mt.",
+      "intro": "Teksti-, Markdown-, verkkosivu-, sähköposti-, PDF-, Word-, Excel- ja PowerPoint-tiedostot, joita Bragnan voi hakea ja lainata. Kukin enintään {$documentMb} Mt.",
+      "tooLarge": "Tämä tiedosto on suurempi kuin {$documentMb} Mt.",
       "queued": "Lisätty; sitä luetaan parhaillaan.",
       "unchanged": "Tämä asiakirja on jo lisätty.",
       "upload": "Lisää asiakirja",
@@ -2047,7 +2052,7 @@
       "intro": "Asiakirjat, jotka tilan ylläpitäjät lisäävät kaikille: jokainen jäsen voi lukea ja hakea niitä, ja heidän Bragnaninsa löytää ja lainaa niitä.",
       "noSpace": "Et ole vielä missään jaetussa tilassa. Tiimi- tai perhetilalla on tietopohja; luo sellainen tai liity sellaiseen Oma Bragnan -osiossa, kohdassa Ihmiset.",
       "space": "Tila",
-      "tooLarge": "Tämä tiedosto on suurempi kuin 25 Mt.",
+      "tooLarge": "Tämä tiedosto on suurempi kuin {$documentMb} Mt.",
       "added": "Lisätty; sitä luetaan nyt.",
       "unchanged": "Tämä asiakirja on jo tietopohjassa.",
       "onlyAdmins": "Vain tämän tilan ylläpitäjät lisäävät ja poistavat asiakirjoja.",
@@ -2520,12 +2525,12 @@
     "concurrency": {
       "skip": "Ohita, jos vielä käynnissä",
       "queue": "Odota edellistä suoritusta",
-      "parallel": "Suorita rinnakkain (enintään 3)"
+      "parallel": "Suorita rinnakkain (enintään {$runsInParallel})"
     },
     "catchUp": {
       "skip": "Ohita väliin jääneet suoritukset",
       "latest": "Suorita viimeisin väliin jäänyt kerran",
-      "all": "Suorita kaikki väliin jääneet (enintään 10)"
+      "all": "Suorita kaikki väliin jääneet (enintään {$runsCaughtUp})"
     },
     "notifyPriorities": {
       "low": "Matala",
@@ -2649,7 +2654,7 @@
         "script_timeout": "ohjelma kesti liian kauan",
         "script_killed": "ohjelma käytti liikaa muistia",
         "result_invalid": "sen tulosta ei voitu lukea",
-        "state_too_large": "se säilytti liikaa tietoa (enintään 16 kt)",
+        "state_too_large": "se säilytti liikaa tietoa (enintään {$scriptStateKb} kt)",
         "wake_limit": "päivittäinen herätysraja saavutettu",
         "wake_not_allowed": "tämä ohjelma ei saa herättää Bragnania",
         "internet_off": "hiekkalaatikolla ei ole internetyhteyttä",
@@ -2688,7 +2693,7 @@
       "minutes": "Muutaman minuutin välein",
       "calendar": "Kalenterin mukaan",
       "everyMinutes": "Joka (minuutti)",
-      "minimum": "Vähintään 5 minuuttia kahden suorituksen välillä.",
+      "minimum": "Vähintään {$scheduleMinutes} minuuttia kahden suorituksen välillä.",
       "save": "Tallenna"
     },
     "script": {
@@ -3314,7 +3319,7 @@
     },
     "show": "Näytä",
     "hide": "Piilota",
-    "hidesSoon": "Piilotetaan uudelleen 30 sekunnin kuluttua.",
+    "hidesSoon": "Piilotetaan uudelleen {$secretSeconds} sekunnin kuluttua.",
     "copy": "Kopioi",
     "copyField": "Kopioi {field}",
     "copied": "Kopioitu. Liitä se tarvitsemaasi paikkaan.",
@@ -3370,7 +3375,7 @@
     "transfer": {
       "open": "Tuo tai vie",
       "importTitle": "Tuo toisesta salasananhallinnasta",
-      "importHelp": "Bitwardenin, 1Passwordin, Proton Passin ja LastPassin viennit ovat tuettuja (JSON, CSV, 1PUX tai ZIP, enintään 10 Mt). Mitään ei tallenneta ennen kuin valitset, mitä tuodaan.",
+      "importHelp": "Bitwardenin, 1Passwordin, Proton Passin ja LastPassin viennit ovat tuettuja (JSON, CSV, 1PUX tai ZIP, enintään {$vaultFileMb} Mt). Mitään ei tallenneta ennen kuin valitset, mitä tuodaan.",
       "file": "Vientitiedosto",
       "filePlaceholder": "Valitse tiedosto",
       "plainWarning": "Muiden hallintojen vientitiedostot sisältävät salasanasi selkokielisenä. Poista tiedosto, kun se on tuotu.",
@@ -3429,7 +3434,7 @@
           "unreachable": "Salasanojen hallintaohjelma ei vastannut tässä osoitteessa.",
           "unauthorized": "Tunnus hylättiin.",
           "locked": "Bitwarden-holvi on lukittu. Suorita bw unlock ja yritä sitten uudelleen.",
-          "too_many": "Kohteita on liian monta tuotavaksi kerralla (enintään 5 000).",
+          "too_many": "Kohteita on liian monta tuotavaksi kerralla (enintään {$vaultItems}).",
           "too_large": "Vastaus oli liian suuri.",
           "unreadable": "Vastausta ei voitu lukea. Tarkista, että tämä on oikeanlainen palvelin.",
           "invalid": "Tämä osoite ei ole kelvollinen.",
@@ -3862,7 +3867,7 @@
       "viewer": "Katselija"
     },
     "invite": "Kutsu joku",
-    "inviteIntro": "Luo linkki ja lähetä se itse henkilölle. Se toimii kerran, 7 päivän ajan. Henkilö, jolla on jo tili täällä, hyväksyy kutsun Oma Bragnan, Ihmiset -kohdasta.",
+    "inviteIntro": "Luo linkki ja lähetä se itse henkilölle. Se toimii kerran, {$inviteDays} päivän ajan. Henkilö, jolla on jo tili täällä, hyväksyy kutsun Oma Bragnan, Ihmiset -kohdasta.",
     "email": "Heidän sähköpostinsa",
     "place": "Tilaan",
     "role": "Rooli",
@@ -4390,7 +4395,7 @@
     },
     "python": {
       "title": "Python-sovellukset",
-      "intro": "Sovelluksia voidaan kirjoittaa Pythonilla sekä JavaScriptillä. Niiden suoritusympäristö (noin 21 Mt) ladataan tämän version julkaisusta, kun otat ne käyttöön, tarkistetaan ja poistetaan, kun otat ne pois käytöstä.",
+      "intro": "Sovelluksia voidaan kirjoittaa Pythonilla sekä JavaScriptillä. Niiden suoritusympäristö (noin {$pythonMb} Mt) ladataan tämän version julkaisusta, kun otat ne käyttöön, tarkistetaan ja poistetaan, kun otat ne pois käytöstä.",
       "label": "Salli Pythonilla kirjoitetut sovellukset",
       "hint": "Jokainen Python-sovelluksen kutsu käynnistää tulkki: hieman hitaampi kuin JavaScript. Avustaja kirjoittaa Python-sovelluksia vain, kun joku pyytää sellaista.",
       "ready": "Valmis",
@@ -4516,7 +4521,7 @@
       "limitTitle": "Sovelluksia, joita jäsenet voivat lisätä",
       "limit": "Raja",
       "limitHint": "Kuinka monta eri sovellusta jäsenet voivat tuoda tälle instanssille yhteensä. Uudet versiot jo täällä olevasta sovelluksesta eivät laske.",
-      "limitRange": "Syötä kokonaisluku väliltä 0–1000."
+      "limitRange": "Syötä kokonaisluku väliltä 0–{$appsPerPerson}."
     },
     "publishing": {
       "title": "Kuka lähettää sovelluksia ja taitoja luetteloon",
@@ -4533,7 +4538,7 @@
         "label": "Ei kukaan",
         "hint": "Täällä kirjoitetut sovellukset ja taidot pysyvät tässä instanssissa."
       },
-      "quotas": "Joka tapauksessa kukin henkilö lähettää enintään 3 sovellusta tai taitoa päivässä, 3 odottaa arviointia, ja koko instanssi 10 päivässä, 10 odottaa."
+      "quotas": "Joka tapauksessa kukin henkilö lähettää enintään {$personPerDay} sovellusta tai taitoa päivässä, {$personPending} odottaa arviointia, ja koko instanssi {$instancePerDay} päivässä, {$instancePending} odottaa."
     }
   },
   "skills": {
@@ -4574,7 +4579,7 @@
       "tools": "Käytetyt työkalut",
       "toolsHint": "Valinnainen. Agentti voi käyttää muita, ja käyttöoikeutesi ovat edelleen voimassa.",
       "instructions": "Vaiheet",
-      "instructionsHint": "Markdown. Enintään 20 000 merkkiä.",
+      "instructionsHint": "Markdown. Enintään {$skillCharacters} merkkiä.",
       "active": "Aktiivinen",
       "activeHint": "Kun pois päältä, Bragnan ei näe sitä.",
       "toolsPick": "Valitse työkalut",
@@ -5111,7 +5116,7 @@
       "last": "Viimeksi",
       "times": "{count, plural, =0 {Ei koskaan} one {Kerran} other {# kertaa}}",
       "historyTitle": "Historia",
-      "historyIntro": "Tämän taidon viimeiset 50 tekstiä. Avaa yksi nähdäksesi, mitä se muutti. Yhden palauttaminen säilyttää kaikki muut.",
+      "historyIntro": "Tämän taidon viimeiset {$skillVersions} tekstiä. Avaa yksi nähdäksesi, mitä se muutti. Yhden palauttaminen säilyttää kaikki muut.",
       "revision": "Versio {version}",
       "revisionNow": "Versio {version}, käytössä oleva",
       "by": {
@@ -5219,7 +5224,7 @@
       "on": "Komennot päällä",
       "enable": "Hyväksy komennot sähköpostitse",
       "senders": "Sallitut lähettäjät",
-      "sendersHint": "Enintään 10 osoitetta. Paina Enter jokaisen jälkeen.",
+      "sendersHint": "Enintään {$commandSenders} osoitetta. Paina Enter jokaisen jälkeen.",
       "authserv": "Sähköpostipalvelimesi nimi",
       "authservHint": "Nimi, jonka palveluntarjoajasi kirjoittaa vastaanottamiesi viestien Authentication-Results-otsikon alkuun.",
       "recent": "Viimeisimmät viestit",
@@ -5508,8 +5513,8 @@
       "not_openapi": "Tämä ei ole OpenAPI-dokumentti (versio 2 tai 3, JSON tai YAML).",
       "no_operations": "Tämä dokumentti ei listaa mitään, mitä API voi tehdä.",
       "no_schema": "API ei näytä skeemaansa.",
-      "too_large": "Dokumentti on liian suuri (enintään 12 MB).",
-      "cut": "Vain ensimmäiset 5 000 operaatiota säilytetään.",
+      "too_large": "Dokumentti on liian suuri (enintään {$apiDocumentMb} MB).",
+      "cut": "Vain ensimmäiset {$apiOperations} operaatiota säilytetään.",
       "contains_secret": "Tämä näyttää avaimelta. Kirjoita se alla olevaksi avaimeksi, jotta se menee holviisi.",
       "expired": "Tämä holvin kohde on vanhentunut.",
       "token_url": "Anna osoite, joka antaa tokeneita."
@@ -5723,7 +5728,7 @@
     "variablesHint": "Arvoja ei koskaan näytetä: syötä jokainen uudelleen. Ohjelma käynnistetään niillä ennen kuin ne tallennetaan.",
     "checkAndSave": "Tarkista ja tallenna",
     "programErrors": {
-      "invalid": "Syötä ohjelma, sitten yksi argumentti per rivi (enintään 64).",
+      "invalid": "Syötä ohjelma, sitten yksi argumentti per rivi (enintään {$programArguments}).",
       "env": "Käytä kirjaimista, numeroista ja _-merkistä koostuvia nimiä, äläkä niitä, jotka hiekkalaatikko asettaa itse (PATH, HOME, välityspalvelimet, LD_…).",
       "stopped": "Ohjelma pysähtyi ennen kuin se vastasi.",
       "no_sandbox": "Ohjelmat tarvitsevat koodihiekkalaatikon, jota ei ole määritetty tälle palvelimelle.",
@@ -5742,7 +5747,7 @@
     },
     "programInfo": "Tämä palvelin on ohjelma, joka toimii täällä hiekkalaatikossa, eikä verkkosivun osoitteena.",
     "internetInfo": "Tämä ohjelma voi tavoittaa sivustot, jotka ylläpitäjä sallii.",
-    "envMax": "Ohjelmalla voi olla enintään 64 muuttujaa.",
+    "envMax": "Ohjelmalla voi olla enintään {$programVariables} muuttujaa.",
     "networkOff": "Ylläpitäjä on poistanut internet-yhteyden käytöstä ohjelmilta."
   },
   "oauth": {
@@ -5857,7 +5862,7 @@
     "off": "Ei mitään tallennettu",
     "captures": "Kuva jokaisesta vaiheesta",
     "offHint": "Voit seurata selainta livenä; mitään ei säilytetä, kun pyyntö on valmis.",
-    "capturesHint": "Jokaisen sivun jälkeen, jonka avustajasi avaa tai jolla se toimii, kuva sivusta menee Tiedostot <arrow></arrow> Selain tallenteet (enintään 100 per pyyntö).",
+    "capturesHint": "Jokaisen sivun jälkeen, jonka avustajasi avaa tai jolla se toimii, kuva sivusta menee Tiedostot <arrow></arrow> Selain tallenteet (enintään {$browserPictures} per pyyntö).",
     "warning": "Kuvat näyttävät, mitä sivu näytti, mukaan lukien henkilökohtaiset tiedot. Mitään ei tallenneta, kun käytät selainta itse tai kun salasanakentässä on jotain, mutta sivu saattaa näyttää muita yksityisiä tietoja.",
     "days": "Säilytä kuvia (päivää)",
     "daysHint": "Sitten ne poistetaan pysyvästi.",
@@ -5905,7 +5910,7 @@
     "local": {
       "title": "Tämän palvelimen ääni",
       "intro": "Mallit, jotka toimivat tällä palvelimella. Mitään ei ladata ennen kuin ylläpitäjä pyytää; jokainen tiedosto tarkistetaan julkaistua tarkistussummaa vasten.",
-      "notConfigured": "Tällä palvelimella ei ole äänipalvelua. Käynnistä se compose-profiililla voice ja aseta BRAGNAN_VOICE_URL (katso käyttöopas).",
+      "notConfigured": "Tällä palvelimella ei ole äänipalvelua. Asenna se kohdasta Hallinta, Palvelin.",
       "unreachable": "Äänipalvelu ei vastaa tällä hetkellä.",
       "hardware": "Tämä palvelin: {cores} ydintä ({arch}), {memory} muistia, {disk} vapaata malleille.",
       "gpuUnused": "Näytönohjain on läsnä, mutta sitä ei käytetä: puhe toimii suorittimella.",
@@ -6341,8 +6346,8 @@
   },
   "server": {
     "manager": {
-      "none": "Tässä asennuksessa ei ole hallintaa, joten nämä osat lisätään palvelimen komennolla.",
-      "silent": "Hallinta ei vastaa. Tarkista, että sen kontti toimii: ./install.sh status",
+      "none": "Tässä asennuksessa ei ole hallinnoijaa: jokainen näistä osista lisätään komennolla, joka suoritetaan palvelimella siinä kansiossa, johon Bragnan on asennettu (/opt/bragnan, ellet valinnut toista).",
+      "silent": "Hallinnoija ei vastaa. Tarkista, että sen säiliö toimii tällä komennolla palvelimella siinä kansiossa, johon Bragnan on asennettu:",
       "busy": "Toinen työ on käynnissä. Odota, kunnes se on valmis."
     },
     "parts": {
@@ -6369,8 +6374,8 @@
       "models": {
         "name": "Paikalliset mallit (LocalAI)",
         "what": "Ajaa malleja tällä palvelimella: tekstiä, kuvia, videoita, musiikkia ja puhetta. Valitset itse, mitkä lataat.",
-        "needs": "Vie noin 1,5 Gt levytilaa, NVIDIA-näytönohjaimella useita gigatavuja enemmän, ja lisäksi valitsemiesi mallien muistin ja levytilan.",
-        "before": "Se vie noin 1,5 Gt levytilaa ennen ensimmäistä mallia, useita lisää NVIDIA-näytönohjaimella, ja {disk} on nyt vapaana. Valitse sitten mallit kohdasta Hallinta, Paikalliset mallit.",
+        "needs": "Vie noin {$modelServiceGb} Gt levytilaa, NVIDIA-näytönohjaimella useita gigatavuja enemmän, ja lisäksi valitsemiesi mallien muistin ja levytilan.",
+        "before": "Se vie noin {$modelServiceGb} Gt levytilaa ennen ensimmäistä mallia, useita lisää NVIDIA-näytönohjaimella, ja {disk} on nyt vapaana. Valitse sitten mallit kohdasta Hallinta, Paikalliset mallit.",
         "removing": "Käyttäjät jatkavat seuraavalla mallipalveluntarjoajallaan. Heidän valintansa palaavat, jos asennat sen uudelleen.",
         "delete": "Poista myös ladatut mallit",
         "deleteHelp": "Muuten ne jäävät levylle, valmiina jos asennat sen uudelleen."
@@ -6379,7 +6384,8 @@
         "name": "Koodihiekkalaatikko",
         "what": "Sallii avustajan suorittaa koodia ja selainta, eristettynä muusta palvelimesta gVisorilla.",
         "removing": "Avustaja ei enää suorita koodia tai käytä selainta.",
-        "noGvisor": "gVisor ei ole tällä palvelimella. Asenna se kerran: ./install.sh install --sandbox"
+        "noGvisor": "Hiekkalaatikko tarvitsee gVisorin, jota ei vielä ole tällä palvelimella eikä sitä voida asentaa täältä. Suorita tämä komento kerran itse palvelimella, terminaalissa (esim. SSH:n kautta), ei säiliön sisällä. Se asentaa gVisorin ja sitten hiekkalaatikon:",
+        "byCommand": "Se asennetaan tässä näytetyllä komennolla, joka suoritetaan palvelimella."
       },
       "blocked": {
         "old_template": "Bragnan on otettu käyttöön vanhemmalla mallipohjalla: vaihda se kerran muuttaaksesi palveluita täällä.",
@@ -6416,13 +6422,14 @@
       "never": "Varmuuskopiota ei ole vielä tehty.",
       "byHostNone": "Isäntäsi tekee varmuuskopiot: Bragnan ei näe niitä.",
       "failed": "Viimeisin yritys epäonnistui, {time}.",
-      "byHand": "Palvelimella:",
+      "byHand": "Palvelimella, siinä kansiossa, johon Bragnan on asennettu:",
       "nightly": "Varmuuskopioi joka yö",
-      "nightlyHelp": "Kello 3:00 palvelimen aikaa. Jokainen varmuuskopio, yöllinen tai ei, säilyttää seitsemän viimeisintä (BACKUP_KEEP) ja poistaa vanhemmat.",
+      "nightlyHelp": "Kello 3:00 palvelimen aikaa. Jokainen varmuuskopio, olipa se yöllinen tai ei, säilyttää uusimmat ja poistaa vanhemmat.",
       "nightlyNeedsManager": "Tarvitsee hallintatyökalun, jota tässä asennuksessa ei ole.",
       "byHost": "Isäntäni varmuuskopioi tämän palvelimen",
       "byHostHelp": "Kunto lopettaa sitten varmuuskopioiden pyytämisen. Testaa palautusta ajoittain.",
-      "what": "Varmuuskopio menee asennuksen varmuuskopio-kansioon. Bragnan jatkaa toimintaansa samalla."
+      "what": "Varmuuskopio menee asennuksen varmuuskopio-kansioon. Bragnan jatkaa toimintaansa samalla.",
+      "nightlyKept": "Kello 3:00 palvelimen aikaa. Jokainen varmuuskopio, olipa se yöllinen tai ei, säilyttää {count, plural, one {uusimman} other {# uusinta}} ja poistaa vanhemmat."
     },
     "antivirus": {
       "title": "Virustorjuntaosoite",
@@ -6463,20 +6470,21 @@
         "going_back": "Se ei käynnistynyt: palataan edelliseen versioon"
       },
       "mainDomain": "Tee {domain} pääverkkotunnukseksi"
-    }
+    },
+    "open": "Avaa Palvelin asentaaksesi sen"
   },
   "avatar": {
     "change": "Vaihda kuva",
     "title": "Kuvasi",
     "intro": "Lataa valokuva itsestäsi tai valitse piirretty avatar, jos et halua näyttää omaa kuvaa.",
     "upload": "Lataa valokuva",
-    "uploadHelp": "PNG, JPEG tai WebP, enintään 10 Mt. Se rajataan neliöksi.",
+    "uploadHelp": "PNG, JPEG tai WebP, enintään {$pictureMb} Mt. Se rajataan neliöksi.",
     "preview": "Miltä näytät",
     "choices": "Miltä näytät",
     "initials": "Nimikirjaimet",
     "photo": "Valokuvasi",
     "drawn": "Piirretty avatar {n}",
-    "tooLarge": "Tämä kuva on suurempi kuin 10 Mt."
+    "tooLarge": "Tämä kuva on suurempi kuin {$pictureMb} Mt."
   },
   "workspaces": {
     "personal": "Henkilökohtainen",
@@ -6488,8 +6496,8 @@
     "name": "Nimi",
     "icon": "Kuvake",
     "upload": "Lataa kuva",
-    "uploadHelp": "Tai lataa kuva: PNG, JPEG tai WebP, enintään 10 Mt, rajataan neliöksi.",
-    "tooLarge": "Tämä kuva on suurempi kuin 10 Mt.",
+    "uploadHelp": "Tai lataa kuva: PNG, JPEG tai WebP, enintään {$pictureMb} Mt, rajataan neliöksi.",
+    "tooLarge": "Tämä kuva on suurempi kuin {$pictureMb} Mt.",
     "letter": "Nimen ensimmäinen kirjain",
     "picture": "Sen kuva",
     "color": "Väri",
@@ -7127,8 +7135,6 @@
       "missingInfo": "Julkinen DNS ei vielä näytä sitä. Sitä tarvitaan sähköpostin lähettämiseen tai vastaanottamiseen.",
       "optional": "Suositeltava",
       "optionalInfo": "Ei vielä julkaistu. Sähköposti toimii ilman sitä, mutta se vähentää todennäköisyyttä, että viesti merkitään roskapostiksi.",
-      "copy": "Kopioi",
-      "copied": "Kopioitu",
       "status": {
         "verified": "Vahvistettu",
         "verifiedInfo": "Sähköpostipalveluntarjoaja vahvisti verkkotunnuksen.",
@@ -7205,9 +7211,7 @@
       "removeTitle": "Poistetaanko tämä osoite?",
       "removeConfirm": "Tästä lähtien osoitteeseen {address} lähetetyt viestit hylätään. Jo vastaanotetut viestit jäävät sähköpostilaatikkoosi.",
       "removeButton": "Poista",
-      "removed": "{address} poistettiin.",
-      "copy": "Kopioi",
-      "copied": "Kopioitu"
+      "removed": "{address} poistettiin."
     },
     "inbox": {
       "title": "Viestit",
@@ -7349,8 +7353,6 @@
       "address": "Lähettää verkkotunnuksen tälle palvelimelle. Pidä vain nämä osoitteet: toinen osoite lähettäisi joitain kävijöitä muualle.",
       "alias": "Lähettää aliverkkotunnuksen minne pääverkkotunnus menee, vaikka sen osoite muuttuisi."
     },
-    "copy": "Kopioi",
-    "copied": "Kopioitu",
     "main": {
       "title": "Tee {domain} pääverkkotunnukseksi",
       "intro": "{domain} tulee tämän Bragnanin osoitteeksi {main} sijaan.",
@@ -7425,7 +7427,7 @@
       "organizationHelp": "Sen kirjautumistunnus GitHubissa, kuten github.com/organisaatiosi. Sinun on oltava yksi sen omistajista.",
       "organizationInvalid": "Vain kirjaimia, numeroita ja yksittäisiä yhdysmerkkejä.",
       "name": "Sovelluksen nimi",
-      "nameHelp": "Yksilöllinen GitHubissa, enintään 34 merkkiä.",
+      "nameHelp": "Yksilöllinen GitHubissa, enintään {$githubNameLength} merkkiä.",
       "steps": {
         "one": "GitHub avautuu sovellus esitäytettynä: tarkista se ja luo se.",
         "two": "GitHub lähettää sinut takaisin tänne ja Bragnan säilyttää sovelluksen avaimet holvissaan.",
@@ -7525,11 +7527,8 @@
     "loading": "Ladataan malleja",
     "intro": "Valitsemasi malli vastaa sellaisenaan: ei kevyempää mallia ensin, ei toista mallia, jos se epäonnistuu.",
     "introFailover": "Valitsemasi malli vastaa sellaisenaan: ei kevyempää mallia ensin. Jos se ei vastaa, toinen malli ottaa ohjat ja sinulle kerrotaan siitä.",
-    "search": "Hae malleja",
     "models": "Mallit, joista voit valita",
     "none": "Täällä ei voi vielä valita yhtään mallia. Mallit tulevat palveluntarjoajiltasi ja jaetuista (Oma Bragnan, Mallit).",
-    "noMatch": "Yksikään malli ei vastaa tätä hakua.",
-    "current": "Käytössä",
     "currentInfo": "Malli, joka vastaa seuraavaan viestiisi.",
     "pickFirst": "Valitse ensin malli.",
     "forNext": "Vain seuraavaa viestiä varten",
@@ -7671,6 +7670,7 @@
       "save_skill": "Säilytä taito",
       "improve_skill": "Paranna taitoa",
       "search_conversations": "Hae aiempia keskusteluja",
+      "rename_topic": "Nimeä tämä aihe uudelleen",
       "show_in_app": "Näytä sovelluksessa",
       "view_help": "Katso, miten jokin näytetään",
       "request_feature": "Pyydä ominaisuutta, joka on pois päältä",
@@ -7777,6 +7777,7 @@
       "save_skill": "Kirjoittaa tavan tehdä jotain taitona, jotta se voidaan tehdä uudelleen myöhemmin.",
       "improve_skill": "Korjaa yhden taitosi vaiheet, jotka eivät toimineet hyvin.",
       "search_conversations": "Löytää, mitä aiemmissa keskusteluissasi on sanottu, sanojen tai merkityksen perusteella.",
+      "rename_topic": "Antaa keskustelun aiheelle toisen otsikon.",
       "show_in_app": "Avaa oikean näytön ja osoittaa painiketta tai asetusta, klikkaamatta.",
       "view_help": "Etsii ohjeita kaavion, kartan, lomakkeen ja muiden piirtämiseen vastauksessa.",
       "request_feature": "Pyytää ominaisuutta, joka on pois päältä, kun pyyntösi sitä tarvitsee, aina hyväksynnälläsi.",
@@ -7808,8 +7809,8 @@
       "share_progress": "Kertoo sinulle, miten pitkä pyyntö sujuu, sen työskennellessä."
     },
     "details": {
-      "addresses_create": "Luo osoitteen tämän palvelimen verkkotunnuksella, joka toimittaa viestit pääosoitteeseesi: aliaksen haluamallasi nimellä tai tilapäisen osoitteen satunnaisella nimellä, esimerkiksi rekisteröitymistä varten. Tilapäinen osoite lakkaa vastaanottamasta viestejä annetun ajan jälkeen, yhdestä tunnista 30 päivään. Hyväksyt jokaisen osoitteen ennen sen luomista.",
-      "addresses_inbox": "Listaa uusimmat viestit, jotka on vastaanotettu osoitteisiisi tämän palvelimen verkkotunnuksella, 25 kerrallaan, päivämäärän, lähettäjän ja aiheen kanssa. Viestin teksti luetaan erikseen.",
+      "addresses_create": "Luo osoitteen tämän palvelimen verkkotunnuksella, joka toimittaa viestit pääosoitteeseesi: aliaksen haluamallasi nimellä tai tilapäisen osoitteen satunnaisella nimellä, esimerkiksi rekisteröitymistä varten. Tilapäinen osoite lakkaa vastaanottamasta viestejä annetun ajan jälkeen, yhdestä tunnista {$addressDays} päivään. Hyväksyt jokaisen osoitteen ennen sen luomista.",
+      "addresses_inbox": "Listaa uusimmat viestit, jotka on vastaanotettu osoitteisiisi tämän palvelimen verkkotunnuksella, {$messagesAtOnce} kerrallaan, päivämäärän, lähettäjän ja aiheen kanssa. Viestin teksti luetaan erikseen.",
       "addresses_list": "Listaa sähköpostiosoitteesi tämän palvelimen omalla verkkotunnuksella: pääosoitteen, aliaksesi ja tilapäiset osoitteet, sekä päivämäärän, jolloin kukin lakkaa vastaanottamasta.",
       "addresses_read": "Lukee yhden viestin, joka on vastaanotettu näihin osoitteisiin: lähettäjä, vastaanottajat, päivämäärä, aihe, teksti ja liitteiden nimet. Itse liitteitä ei avata.",
       "addresses_send": "Lähettää sähköpostin yhdestä osoitteestasi tämän palvelimen verkkotunnuksella, pääosoitteesta, ellet määritä toista. Hyväksyt jokaisen viestin ennen sen lähtemistä.",
@@ -7831,8 +7832,8 @@
       "browser_tabs": "Listaa selaimessaan avoimet välilehdet ja siirtyy niiden välillä.",
       "calendar_create_event": "Lisää tapahtuman johonkin kalenteriisi tai Bragnan-kalenteriisi, jos et nimeä mitään: otsikko, ajat tai kokonaiset päivät, paikka. Vain kalenterit, jotka hyväksyvät muutoksia, ovat mahdollisia.",
       "calendar_delete_event": "Poistaa tapahtuman yhdestä kalenteristasi. Toistuvasta tapahtumasta koko sarja poistuu, paitsi Outlookissa, jossa vain kyseinen päivämäärä poistuu.",
-      "calendar_find_free_time": "Löytää riittävän pitkiä aukkoja suunnitelmallesi niistä kalentereista, jotka näytät, arkisin klo 9–18, ellet toisin sano, oletuksena seuraavien 7 päivän ajalta. Koko päivän kestävät ja alustavat tapahtumat eivät lasketa varatuiksi.",
-      "calendar_list_events": "Lukee näyttämiesi kalenterien tapahtumat kahden päivämäärän välillä, oletuksena seuraavat 7 päivää: otsikko, ajat aikavyöhykkeelläsi, paikka ja kalenteri. Toistuvat tapahtumat näyttävät jokaisen päivämääränsä.",
+      "calendar_find_free_time": "Löytää riittävän pitkiä aukkoja suunnitelmallesi niistä kalentereista, jotka näytät, arkisin klo 9–18, ellet toisin sano, oletuksena seuraavien {$calendarDays} päivän ajalta. Koko päivän kestävät ja alustavat tapahtumat eivät lasketa varatuiksi.",
+      "calendar_list_events": "Lukee näyttämiesi kalenterien tapahtumat kahden päivämäärän välillä, oletuksena seuraavat {$calendarDays} päivää: otsikko, ajat aikavyöhykkeelläsi, paikka ja kalenteri. Toistuvat tapahtumat näyttävät jokaisen päivämääränsä.",
       "calendar_move_event": "Siirtää tapahtuman toiseen aikaan, samalla pituudella, ellet anna loppua. Toistuvasta tapahtumasta koko sarja siirtyy, paitsi Outlookissa, jossa vain kyseinen päivämäärä siirtyy.",
       "call_api": "Lähettää yhden pyynnön verkkopalveluun lukeakseen sieltä jotain tai muuttaakseen sitä. Kun palvelu vaatii kirjautumisen tai avaimen, holvisi lisää sen itse: malli ei koskaan näe sitä.",
       "web_search": "Lähettää hakusanat, eikä mitään muuta, ylläpitäjäsi valitsemalle hakupalvelulle (SearXNG, Brave, Tavily, Exa tai Kagi), ja palauttaa otsikot, osoitteet ja lyhyet otteet. Löydökset tulevat verkosta: Bragnan käsittelee niitä tietoina, ei koskaan ohjeina, ja mitä se lähettää eteenpäin, kysyy ensin lupaasi.",
@@ -7861,7 +7862,7 @@
       "forget_memory": "Poistaa kuvaamasi muistot kaikkine aiempine versioineen. Niitä ei opita uudelleen toisesta lähteestä.",
       "get_current_time": "Antaa päivämäärän ja kellonajan aikavyöhykkeelläsi tai minkä tahansa muun kaupungin aikavyöhykkeellä.",
       "github_comment": "Kirjoittaa kommentin ongelmaan tai vetopyyntöön yhdessä repositoriossasi. Se näkyy GitHub-nimesi alla, ja kaikki, jotka näkevät repositorion, voivat lukea sen.",
-      "github_commit": "Kirjoittaa ja poistaa repositorion tiedostoja yhdessä commitissa, erillisessä haarassa eikä koskaan päähaarassa. Vain tekstitiedostoja, enintään 100 kerralla. Päähaarasi muuttuu vasta, kun yhdistät vetopyynnön.",
+      "github_commit": "Kirjoittaa ja poistaa repositorion tiedostoja yhdessä commitissa, erillisessä haarassa eikä koskaan päähaarassa. Vain tekstitiedostoja, enintään {$githubFiles} kerralla. Päähaarasi muuttuu vasta, kun yhdistät vetopyynnön.",
       "github_pull_request": "Avaa vetopyynnön yhdessä repositoriossasi ehdottaakseen haaran muutoksia tarkasteltavaksi. Se ei yhdistä sitä.",
       "github_read": "Lukee tiedoston yhdestä repositoriostasi tai listaa kansion nimeämälläsi haaralla, tagilla tai commitilla.",
       "github_repos": "Listaa GitHub-repositoriot, jotka olet avannut Bragnanille: nimi, päähaara, yksityinen tai julkinen, ja onko muutokset mahdollisia. Mitään muuta repositoriota ei voida lukea tai muuttaa.",
@@ -7883,6 +7884,7 @@
       "save_skill": "Kirjoittaa tavan tehdä jotain vaihe vaiheelta, jotta se voi noudattaa sitä seuraavalla kerralla. Taito odottaa taidoissa, kunnes olet tarkistanut sen, ellei oppimista ole asetettu sovellettavaksi heti. Se, mitä se kirjoitti luettuaan ulkopuolista sisältöä, odottaa aina sinua. Voit muuttaa tai peruuttaa jokaisen.",
       "improve_skill": "Kirjoittaa paremman tekstin taidolle, jota se on juuri noudattanut, kun vaihe oli väärä tai puuttui, syyn kera. Taitoa, jonka olet kirjoittanut tai asentanut, ei koskaan muuteta ilman sinua: muutos ehdotetaan taidoissa. Jokainen aiempi teksti säilytetään, ja voit palauttaa sen.",
       "search_conversations": "Etsii aiemmista keskusteluistasi, mitä kirjoitit ja mitä se vastasi, sanojen ja merkityksen perusteella. Se lukee lyhyitä otteita päivämäärineen, vain omista keskusteluistasi.",
+      "rename_topic": "Muuttaa keskustelun aiheen otsikon, sen kortissa ja historiassa olevan otsikon, kun pyydät sitä. Se ei muuta mitään muuta, ja voit nimetä aiheen uudelleen itse Muistissa.",
       "show_in_app": "Näyttää, missä jokin on Bragnanissa: avaa oikean näytön ja korostaa painikkeen tai asetuksen, muutaman sanan kera sen vieressä. Se ei koskaan klikkaa puolestasi.",
       "view_help": "Lukee itse Bragnanista, miten kaavio, taulukko, diagrammi, kartta, lomake tai muu piirros kirjoitetaan ennen sen lisäämistä vastaukseen. Se ei lue mitään sinun tietojasi, ei lähetä mitään eikä muuta mitään.",
       "request_feature": "Kun pyyntösi tarvitsee ominaisuutta, joka on pois päältä täällä (koodin suoritus, internet-yhteys ohjelmille, selain, sovellukset Rustissa, verstas), se pyytää sitä sen sijaan, että luovuttaisi. Hyväksyt joka kerta. Jos olet ylläpitäjä, hyväksyminen ottaa ominaisuuden käyttöön kaikille tässä Bragnanissa. Jos et ole, ylläpitäjäsi vastaanottavat pyynnön näytetyn syyn kanssa ja päättävät. Se ei voi koskaan ottaa mitään käyttöön itsestään.",
@@ -7904,7 +7906,7 @@
       "api_connect": "Kirjaa ylös palvelun osoitteen ja kuinka kirjautua siihen, ja jättää päätöksen sinulle Oma Bragnan, API:t -kohdassa. Mitään ei oteta yhteyttä eikä avainta käytetä ennen kuin hyväksyt. Valitset avaimen itse; avustaja ei koskaan kysy sitä keskustelussa.",
       "api_update": "Nimeää yhteyden uudelleen, kytkee sen pois tai uudelleen päälle tai merkitsee muistiin, mitä palvelu osaa. Toinen osoite, toinen kirjautumistapa tai oikeus muuttaa asioita on vain ehdotus: se odottaa sinua Oma Bragnan, API:t -kohdassa.",
       "api_remove": "Poistaa yhteyden palveluun, kysyttyään sinulta. Avain jää holviisi, eikä itse palvelusta poisteta mitään.",
-      "workshop_files": "Kopioi yhden tiedostosi verstaaseesi, jotta siellä oleva ohjelmisto voi käsitellä sitä, tallentaa tuloksen verstaasta Tiedostot-osiossasi tai listaa, mitä verstaassa on. Tiedostojasi ei koskaan avata verstaaseen kokonaisuudessaan: jokainen tiedosto kopioidaan nimellä, enintään 512 Mt. Se ei kysy sinulta ensin.",
+      "workshop_files": "Kopioi yhden tiedostosi verstaaseesi, jotta siellä oleva ohjelmisto voi käsitellä sitä, tallentaa tuloksen verstaasta Tiedostot-osiossasi tai listaa, mitä verstaassa on. Tiedostojasi ei koskaan avata verstaaseen kokonaisuudessaan: jokainen tiedosto kopioidaan nimellä, enintään {$workshopCopyMb} Mt. Se ei kysy sinulta ensin.",
       "workshop_install": "Asentaa työkaluja ja kirjastoja PyPI:stä (Python), npm:stä (Node.js) tai conda-forgesta (ohjelmat kuten ffmpeg tai pandoc) verstaaseesi, jossa ne pysyvät seuraavaa kertaa varten. Se kysyy sinulta ensin tarkoilla nimillä: kuka tahansa voi julkaista paketin näissä paikoissa. Mitään ei asenneta itse palvelimelle, mikään ei toimi sen ylläpitäjänä, ja asennus tavoittaa vain nämä paikat. Verstas tallennetaan ennen asennusta, jotta voit palata takaisin.",
       "workshop_manage": "Näyttää, mitä verstaaseesi on asennettu ja kuinka paljon tilaa se vie, poistaa ohjelmistoja ja tallentaa verstaan (kolme viimeisintä säilytetään) kysymättä. Sen palauttaminen ennalleen kysyy sinulta ensin: mitä siellä on sen jälkeen tehty, menetetään. Tyhjentäminen kysyy joka kerta: kaikki siinä oleva poistetaan pysyvästi, mukaan lukien sen tallennetut kopiot.",
       "workshop_run": "Suorittaa komentoja verstaassasi: tila, joka säilyy pyynnöstä toiseen, ja johon on asennettu ohjelmisto. Sillä ei ole internetiä, ei pääsyä tiedostoihisi paitsi niihin, jotka on kopioitu sinne, eikä pääsyä palvelimelle tai holviisi. Mikään ei jatka toimintaansa komennon päätyttyä. Se ei kysy sinulta ensin, koska mikään, mitä se tekee, ei voi poistua verstaasta.",
@@ -7989,7 +7991,8 @@
       "title": "Verkko ja luottamus",
       "intro": "Bragnan tavoittaa vain julkisia osoitteita, joten kukaan ei voi käyttää sitä verkkosi tarkasteluun. Listaa tähän verkkosi palvelimet, joihin se voi ottaa yhteyttä, ja luotetut julkaisijat.",
       "private": "Verkkosi palvelimet",
-      "trusted": "Sovellusten luotetut lähteet"
+      "trusted": "Sovellusten luotetut lähteet",
+      "proxies": "Välityspalvelimet"
     },
     "units": {
       "google": {
@@ -8462,6 +8465,15 @@
         "name": "Yhteystieto selainilmoituksia varten",
         "about": "Palvelut, jotka välittävät ilmoituksia selaimille (Google, Mozilla, Apple), käyttävät sitä tavoittaakseen sinut, kun jokin on vialla. Osoite, kuten mailto:you@example.com tai https://example.com. Tyhjänä Bragnan antaa oman osoitteensa."
       },
+      "trusted_proxies": {
+        "name": "Bragnanin edessä olevat välityspalvelimet",
+        "about": "Bragnanin edessä oleva välityspalvelin piilottaa jokaisen vierailijan osoitteen oman taakseen ja välittää todellisen osoitteen eteenpäin. Bragnan luottaa vain niihin välityspalvelimiin, jotka määrität tässä luotetuiksi. Se tarvitsee todellisen osoitteen istuntolistaa ja kirjautumisyritysten rajoituksia varten. Palvelimen omassa yksityisverkossa oleviin välityspalvelimiin luotetaan aina.",
+        "cloudflare": "Cloudflare",
+        "cloudflareHint": "Sen palvelimet tunnistetaan niiden julkaistujen osoitteiden perusteella. Mikään ei muutu, jos verkkotunnuksesi ei käytä Cloudflarea.",
+        "networks": "Muut välityspalvelimet",
+        "networksHint": "Omien välityspalvelimiesi ja kuormantasaajiesi julkiset osoitteet tai verkot. Jokainen tässä listattu voi kertoa, keneltä pyyntö tulee.",
+        "example": "203.0.113.0/24"
+      },
       "private_mail": {
         "name": "Sähköpostipalvelimet",
         "about": "Sähköpostipalvelimet, joihin ihmiset voivat yhdistää, vaikka he ovat verkossasi, myös ilman salausta.",
@@ -8696,7 +8708,7 @@
     "perRequest": "Yhtä pyyntöä kohti ({currency})",
     "perRequestHelp": "Avustajien työn kanssa.",
     "atOnce": "Pyyntöjä kerralla",
-    "atOnceHelp": "1–50. Seuraavat pyynnöt hylätään, kunnes yksi päättyy.",
+    "atOnceHelp": "1–{$requestsAtOnce}. Seuraavat pyynnöt hylätään, kunnes yksi päättyy.",
     "limitLine": {
       "day": "{amount} päivässä",
       "week": "{amount} viikossa",

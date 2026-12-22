@@ -421,8 +421,10 @@ allows without approval.
 
 **Residual:** limits are per process and per address. Behind a reverse proxy the real address is
 only known with `BRAGNAN_TRUST_PROXY_HEADERS=true` (the Compose deployment sets it); without it,
-all clients share one limit. The client address is the rightmost public entry of
-`X-Forwarded-For`, so entries a client adds itself are ignored; on a LAN where every address is
+all clients share one limit. The client address is the rightmost entry of
+`X-Forwarded-For` that is neither on a private network nor a trusted proxy (Cloudflare's published networks,
+and those an administrator lists), so entries a client adds itself are ignored. Whoever runs a listed proxy can
+choose the address it reports: a network under 8 bits is refused; on a LAN where every address is
 private, a local client can still choose its own.
 
 ### Spoofed email commands

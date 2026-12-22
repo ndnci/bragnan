@@ -151,7 +151,9 @@ async fn offline_model_in_test_mode_and_honest_failure_in_production() {
             "usage",
             "step.updated",
             "message.created",
-            "run.status"
+            "run.status",
+            // The title of the new topic, asked once the answer is there.
+            "usage"
         ]
     );
 

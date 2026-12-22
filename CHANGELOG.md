@@ -6,6 +6,30 @@ its Conventional Commits.
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.6.1 — 2026-12-22
+
+### Administration
+- **Commands to run on the server can be copied**, and are complete. For the code sandbox, Server shows
+  the whole command, with the folder of the install and `sudo` when it is needed, instead of a
+  hint that went away with the pointer; it says where to run it.
+- **Backups** shows how many are kept on this server, instead of always "seven". The voice models screen opens
+  Server, which installs the voice service, instead of naming variables.
+- **The limits named in the texts are the ones applied**: 47 numbers were written by hand in every language,
+  and could go on saying an old one. They now come from one list, checked against the code, and are written
+  as each language writes numbers.
+- The name Bragnan is written the same in every language: Arabic, Hindi, Armenian, Japanese and Korean
+  spelled it several ways in their own letters.
+
+### Talking to your assistant
+- A request's card opens wherever it is clicked. Clicking its title or its text did nothing: only the
+  arrow worked.
+- **Choose a model** is one list, by provider, with its own search, like every other list.
+- Two quick clicks on **Next steps** go two pages further, instead of one.
+- A file dropped on a folder of **Files** goes there only, and no longer to the message box as well. A
+  text can be dragged into the message box.
+
 ### Security
 - **Addresses the outbound guard missed**: requests to a few special-use ranges (deprecated IPv6
   site-local, IPv4-translated, Teredo, ORCHID, segment routing, and `192.88.99.0/24`) are now refused
@@ -13,17 +37,27 @@ its Conventional Commits.
   Cloud metadata addresses are refused in every IPv6 form too, also where private addresses are
   allowed. Reported by Rein.
 
+### Topics
+- **A new topic always gets a short title**: without a light model, or when you choose the model of a
+  message, the model that answered gives it. It kept the first words of the message before.
+- **Your assistant can rename the topic** you are talking about: ask it for a title, or a better one. The
+  card, the history and the details of the request follow at once.
+
+### Installer
+- **gVisor installs again on Debian and Ubuntu.** apt could not read its signing key and called the
+  repository "not signed", so the code sandbox stayed off. Where Google refuses the server's IPv6 address
+  (403), the archive is taken over IPv4. A source that does not work is no longer left in `/etc/apt`,
+  where it broke every `apt update`; running this installer removes the one left by an earlier try.
+  To turn the sandbox on: `sudo /opt/bragnan/install.sh component add sandbox --install-deps`.
+- **The DNS records to create** are shown with the server's own values when the domain does not point to
+  it yet, with the choice to look again or go on. An old `AAAA` record and Cloudflare's proxy are
+  recognised.
+- The warnings are listed again at the end, and `curl: (23)` no longer appears after an install.
+
 ### Approvals
 - **What an approval asks is written in words.** When your assistant asks for a feature that is off,
   the card gives its reason and says what approving does, instead of showing the call as code. The
   Inbox names the action in your language.
-- **Fewer questions about addresses.** Once a request has read something from outside, an address you wrote
-  yourself opens without asking. For one that your assistant makes up, you can accept the whole site for the
-  request.
-- **Opening an address has its own line** in Administration, Autonomy, apart from sending something out. It
-  starts as your instance had set both.
-- An answer to an action asked because of outside content no longer offers "Always" or "For 24 hours", which had
-  no effect there.
 
 ## 0.6.0 — 2026-12-21
 

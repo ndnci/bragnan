@@ -16,6 +16,7 @@ import { useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
 import type { ActivityStep } from "@/lib/activityGraph";
 import { useContexts, useMoveRunToTopic } from "@/lib/api";
+import { useTopic } from "@/lib/board";
 import { PROFILE_ICONS } from "@/lib/profiles";
 import type { RunView } from "@/lib/runStream";
 import { openSubject } from "@/lib/store";
@@ -256,7 +257,10 @@ function MemoryLine({ view, runId }: { view: RunView; runId: string }) {
   const t = useTranslations("run");
   // A correction made here wins over what the router decided.
   const [moved, setMoved] = useState<{ id: string; title: string; created: boolean } | null>(null);
-  const context = moved ?? view.context;
+  // Its title may have changed since the message was filed: renamed by hand, or by the assistant.
+  const topic = useTopic(runId).data;
+  const filed = moved ?? view.context;
+  const context = filed && topic?.context_id === filed.id ? { ...filed, title: topic.title } : filed;
   const summary = [
     context &&
       (context.created ? t("topicNew", { title: context.title }) : t("topic", { title: context.title })),

@@ -37,7 +37,8 @@ release's `SHA256SUMS` either way.
 
 The installer asks for the domain name (empty: this machine only), checks the machine, and offers
 to install Docker and Compose when they are missing. With a domain, Caddy gets a certificate for
-it: it needs ports 80 and 443 and a DNS record pointing at the server. If another web server
+it: it needs ports 80 and 443 and a DNS record pointing at the server, which it shows you how to
+create when it is missing. If another web server
 holds those ports, it offers to install behind it. On a machine that already runs other things,
 it installs beside them without touching them.
 

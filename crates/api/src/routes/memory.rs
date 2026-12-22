@@ -536,8 +536,10 @@ pub async fn update_context(
             archived: req.archived,
             summary: req.summary,
         },
+        "user",
     )
     .await?;
+    bragnan_agent::events::touch_topic(&mut tx, id).await?;
     commit(tx).await?;
     Ok(Json(c))
 }

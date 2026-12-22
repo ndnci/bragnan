@@ -850,15 +850,8 @@ pub async fn execute_with_files(
         Err((code, message)) => return fail(db, scope, run.id, &code, &message).await,
     };
     // The light model, when the run has one, settles a topic the router's scores leave open.
-    let light = (models.main_from == 1).then(|| &models.candidates[0]);
-    let arbiter = light.map(|c| crate::arbiter::LightArbiter {
-        db,
-        scope,
-        run: &run,
-        provider: c.provider.as_ref(),
-        model: &c.model,
-        provider_id: c.provider_id,
-    });
+    let aside = |c| crate::arbiter::LightArbiter::new(db, scope, &run, c);
+    let arbiter = (models.main_from == 1).then(|| aside(&models.candidates[0]));
     let recall = memory::recall(
         db,
         embedders,
@@ -1022,15 +1015,23 @@ pub async fn execute_with_files(
             LoopEnd::Failed { code, message } => fail(db, scope, run.id, &code, &message).await,
         }
     };
-    // A new topic gets its title from the light model meanwhile; the request ends without waiting
-    // for it.
+    // A new topic gets its title from the light model meanwhile. Without one, the model that answered
+    // gives it once it is done: it must not take the end of a budget from the answer, nor be asked when
+    // it just failed or when a limit stopped the request.
     let naming = async {
         if let (Some(light), Some((topic, title))) = (&arbiter, &opened) {
             light.name_topic(*topic, title, &request).await;
         }
     };
     let (ended, ()) = tokio::join!(answering, naming);
-    ended
+    ended?;
+    if let (None, Some((topic, title))) = (&arbiter, &opened)
+        && runs::went_well(db, scope, run.id).await.map_err(retry)?
+    {
+        let answered = &models.candidates[active.load(Ordering::Relaxed)];
+        aside(answered).name_topic(*topic, title, &request).await;
+    }
+    Ok(())
 }
 
 /// What a reading run (ADR-0056) is given: its instructions, the text it reads and its tools.

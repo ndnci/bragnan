@@ -105,6 +105,11 @@
 .request-card .mantine-ActionIcon-root.request-open {
   position: static;
 }
+/* Mantine moves a pressed button by a pixel. A moved element is the frame of what is placed inside it:
+   the area above would shrink from the card to the arrow under the finger, and the click would miss. */
+.request-card .mantine-ActionIcon-root.request-open:active {
+  transform: none;
+}
 .request-open:focus-visible {
   outline: none;
 }

@@ -260,6 +260,8 @@ nothing of the platform):
 curl -fsSL @REPOSITORY@/releases/latest/download/install.sh | sudo bash -s -- host --sandbox
 ```
 
+If gVisor cannot be downloaded, it says why; see [the code sandbox](sandbox.md#gvisor-required).
+
 To read it first, download it as the [installer page](install.md) shows, then run
 `sudo ./install.sh host --sandbox`.
 

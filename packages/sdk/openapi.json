@@ -7,7 +7,7 @@
       "name": "Apache-2.0",
       "identifier": "Apache-2.0"
     },
-    "version": "0.6.0"
+    "version": "0.6.1"
   },
   "paths": {
     "/.well-known/bragnan": {
@@ -29653,7 +29653,7 @@
           },
           "can_remember": {
             "type": "boolean",
-            "description": "False for critical tools: the answer counts for this call only."
+            "description": "False when the answer counts for this call only: critical tools, and what is asked because of\nwhat the request read."
           },
           "created_at": {
             "type": "string",
@@ -29679,14 +29679,14 @@
               "string",
               "null"
             ],
-            "description": "`outside_content` when asked because the request had read outside content (a web page, an\nemail, another service's answer) before this outgoing action, though the person's rules\nwould have let it run; absent when the tool's own rule asked."
+            "description": "`outside_content` when asked because the request had read outside content (a web page, an\nemail, another service's answer) before this outgoing action, though the person's rules\nwould have let it run; `unknown_address` when, after such content, it wants to open an address\nthat nobody gave it; absent when the tool's own rule asked."
           },
           "remember": {
             "type": [
               "string",
               "null"
             ],
-            "description": "`once`, `day` or `always` once answered."
+            "description": "`once`, `site`, `day` or `always` once answered."
           },
           "risk": {
             "type": "string",
@@ -29695,6 +29695,13 @@
           "run_id": {
             "type": "string",
             "format": "uuid"
+          },
+          "site": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The site of that address, for `unknown_address`: `remember: \"site\"` accepts it for the rest of the\nrequest."
           },
           "status": {
             "type": "string",
@@ -30646,7 +30653,8 @@
           "ask_pay",
           "ask_reveal",
           "ask_erase",
-          "ask_outside"
+          "ask_outside",
+          "ask_open"
         ],
         "properties": {
           "admins": {
@@ -30656,6 +30664,10 @@
           "ask_erase": {
             "type": "boolean",
             "description": "… before deleting for good."
+          },
+          "ask_open": {
+            "type": "boolean",
+            "description": "… before opening, in such a request, an address that nobody gave it: neither the person nor what\nit read."
           },
           "ask_outside": {
             "type": "boolean",
@@ -33602,7 +33614,7 @@
               "string",
               "null"
             ],
-            "description": "`once` (default), `day` or `always`. Only `once` is accepted for critical tools."
+            "description": "`once` (default), `day` or `always`; `site` for an approval with a site. Only `once` is accepted\nfor critical tools."
           }
         }
       },
@@ -45223,6 +45235,15 @@
             "type": "boolean",
             "description": "Backups are encrypted, with the vault key inside."
           },
+          "backups_kept": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "How many backups are kept (`BACKUP_KEEP`); unknown from managers older than this field.",
+            "minimum": 0
+          },
           "components": {
             "type": "array",
             "items": {
@@ -45233,6 +45254,14 @@
             "type": "integer",
             "format": "int64",
             "minimum": 0
+          },
+          "folder": {
+            "type": "string",
+            "description": "Where the install is on the machine, for the commands to run there. Empty from managers\nolder than this field."
+          },
+          "folder_of_root": {
+            "type": "boolean",
+            "description": "That folder belongs to root: its commands need `sudo`."
           },
           "gvisor": {
             "type": "boolean",

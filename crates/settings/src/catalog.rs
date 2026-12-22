@@ -793,6 +793,14 @@ pub const UNITS: &[Unit] = &[
         ],
     },
     alone(
+        "trusted_proxies",
+        Group::Network,
+        &[
+            field("cloudflare", "BRAGNAN_TRUST_CLOUDFLARE", Kind::Toggle).or("true"),
+            field("networks", "BRAGNAN_TRUSTED_PROXIES", Kind::List),
+        ],
+    ),
+    alone(
         "private_mail",
         Group::Network,
         &[field("value", "BRAGNAN_MAIL_PRIVATE_HOSTS", Kind::List)],

@@ -34,8 +34,11 @@ DOCS_URL="@DOCS_URL@"
 
 # Piped into a shell (curl … | bash), this script has no file of its own: it downloads the same
 # installer of its release with SHA256SUMS, checks it, and runs that file, so that it can copy
-# itself into the install and so that a download cut short never runs half a script (this block
-# is parsed whole before it runs). Its questions are read from the terminal either way.
+# itself into the install and so that a download cut short never runs half a script. Its questions
+# are read from the terminal either way.
+#
+# Everything from here to the last line is one block: the shell reads all of it before it runs any of
+# it. curl has then written the whole script, and an update may replace this file while it runs.
 {
   if [ ! -f "${BASH_SOURCE[0]:-}" ] && [ -z "${BRAGNAN_INSTALLER_REEXEC:-}" ]; then
     case "$INSTALLER_VERSION$RELEASE_BASE_DEFAULT" in
@@ -58,7 +61,6 @@ DOCS_URL="@DOCS_URL@"
       BRAGNAN_INSTALLER_REEXEC=1 exec bash "$self_dir/install.sh" "$@" </dev/null
     fi
   fi
-}
 
 MIN_COMPOSE="2.20.0"
 MASTER_KEY_UID="10001"
@@ -79,7 +81,7 @@ ok() { printf '  %s✓%s %s\n' "$G" "$N" "$*"; }
 info() { printf '  %s·%s %s\n' "$D" "$N" "$*"; }
 warn() {
   printf '  %s!%s %s\n' "$Y" "$N" "$*" >&2
-  WARNINGS=$((WARNINGS + 1))
+  WARNINGS+=("$*")
 }
 fail() {
   printf '  %s✗%s %s\n' "$R" "$N" "$*" >&2
@@ -92,7 +94,7 @@ die() {
 have() { command -v "$1" >/dev/null 2>&1; }
 placeholder() { case "$1" in @*@) return 0 ;; esac; return 1; }
 
-WARNINGS=0
+WARNINGS=() # said again by summary()
 PROBLEMS=0
 
 usage() {
@@ -358,6 +360,7 @@ DIR="${DIR%/}"
 ENV_FILE="$DIR/.env"
 TMP=""
 BACKING_UP=0
+# shellcheck disable=SC2329 # called by the trap
 cleanup() {
   # A backup that stopped halfway is recorded too: Health tells the administrators.
   if [ "$BACKING_UP" = 1 ]; then
@@ -690,24 +693,179 @@ preflight() { # sets the port, the project and the TLS choice
   DOMAIN_CHOSEN="$domain"
 }
 
-check_dns() {
-  local d="$1" addrs mine a match=0
-  if ! have getent; then
-    info "cannot check DNS here (no getent)"
-    return
+# --- The domain name ---
+#
+# Caddy gets a certificate only once the name points here, so the installer says which records to
+# create, looks again when asked, and never stops for it.
+
+DNS_STATE=""  # ok, missing, elsewhere, mixed (an old address beside the right one), cloudflare, unknown
+DNS_FOUND=""  # what the name points to
+DNS_WRONG=""  # those that are not this machine
+DNS_WARNING="" # what check_dns warned about
+DNS_PUBLIC=0  # 1: ask public resolvers too, whose answer is not the "no such name" kept here
+OUTSIDE_V4="" # what the internet sees, when no address of this machine is a public one
+
+is_v4() { [[ "$1" =~ ^([0-9]{1,3}\.){3}[0-9]{1,3}$ ]]; }
+v4_number() { local IFS=. a b c d; read -r a b c d <<<"$1"; echo $(((10#$a << 24) + (10#$b << 16) + (10#$c << 8) + 10#$d)); }
+v4_in() { # address range/bits
+  local bits="${2#*/}"
+  [ $(($(v4_number "$1") >> (32 - bits))) = $(($(v4_number "${2%/*}") >> (32 - bits))) ]
+}
+public_address() { # one people on the internet can reach
+  local r
+  if is_v4 "$1"; then
+    for r in 0.0.0.0/8 10.0.0.0/8 100.64.0.0/10 127.0.0.0/8 169.254.0.0/16 172.16.0.0/12 192.0.0.0/24 \
+      192.168.0.0/16 198.18.0.0/15 224.0.0.0/3; do
+      ! v4_in "$1" "$r" || return 1
+    done
+    return 0
   fi
-  addrs="$(getent ahosts "$d" 2>/dev/null | awk '{ print $1 }' | sort -u | tr '\n' ' ' || true)"
-  if [ -z "$addrs" ]; then
-    warn "$d does not resolve yet: Caddy gets a certificate once it points to this machine"
-    return
+  case "$1" in 2001:db8:* | 2002:*) return 1 ;; 2*:* | 3*:*) return 0 ;; esac
+  return 1
+}
+# https://www.cloudflare.com/ips/
+CLOUDFLARE_V4="173.245.48.0/20 103.21.244.0/22 103.22.200.0/22 103.31.4.0/22 141.101.64.0/18 108.162.192.0/18
+  190.93.240.0/20 188.114.96.0/20 197.234.240.0/22 198.41.128.0/17 162.158.0.0/15 104.16.0.0/13 104.24.0.0/14
+  172.64.0.0/13 131.0.72.0/22"
+cloudflare_address() {
+  local r
+  if is_v4 "$1"; then
+    for r in $CLOUDFLARE_V4; do ! v4_in "$1" "$r" || return 0; done
+    return 1
   fi
-  mine="$( (hostname -I 2>/dev/null || ip -o addr show 2>/dev/null | awk '{ sub("/.*", "", $4); print $4 }') | tr '\n' ' ')"
-  for a in $addrs; do case " $mine " in *" $a "*) match=1 ;; esac; done
-  if [ "$match" = 1 ]; then
-    ok "$d points to this machine"
-  else
-    warn "$d points to $addrs, not to an address of this machine (fine behind NAT or a load balancer)"
+  case "$1" in 2400:cb00:* | 2606:4700:* | 2803:f800:* | 2405:b500:* | 2405:8100:* | 2a06:98c[0-7]:* | 2c0f:f248:*) return 0 ;; esac
+  return 1
+}
+local_addresses() { # of this machine's network cards, without the short-lived IPv6 ones
+  {
+    ip -o addr show scope global 2>/dev/null | grep -vE ' (temporary|deprecated|tentative)' |
+      awk '{ sub("/.*", "", $4); print $4 }' || true
+  } | grep . || hostname -I 2>/dev/null | tr ' ' '\n' | grep . || true
+}
+public_v4() { # this server's, or nothing
+  local a
+  for a in $(local_addresses); do
+    if is_v4 "$a" && public_address "$a"; then echo "$a"; return; fi
+  done
+  echo "$OUTSIDE_V4"
+}
+public_v6() {
+  local a
+  for a in $(local_addresses); do
+    if ! is_v4 "$a" && public_address "$a"; then echo "$a"; return; fi
+  done
+}
+# Behind NAT (most cloud servers) only the outside knows the address: it is asked once, and told
+# nothing but the request itself.
+ask_outside_v4() {
+  [ -z "$(public_v4)" ] && have curl || return 0
+  local from a
+  for from in https://checkip.amazonaws.com https://ipv4.icanhazip.com; do
+    a="$(curl -4 -fsS --proto '=https' --tlsv1.2 --max-time 5 "$from" 2>/dev/null | tr -d '[:space:]' || true)"
+    if is_v4 "$a" && public_address "$a"; then OUTSIDE_V4="$a"; return 0; fi
+  done
+}
+resolve() { # name -> its addresses, one per line
+  local found from kind
+  found="$(getent ahosts "$1" 2>/dev/null | awk '{ print $1 }' | sort -u || true)"
+  if [ -z "$found" ] && [ "$DNS_PUBLIC" = 1 ] && have curl; then
+    for from in https://cloudflare-dns.com/dns-query https://dns.google/resolve; do
+      found="$(for kind in A AAAA; do
+        curl -fsS --proto '=https' --tlsv1.2 --max-time 5 -H 'accept: application/dns-json' \
+          "$from?name=$1&type=$kind" 2>/dev/null | grep -oE '"data": ?"[0-9a-fA-F.:]+"' | cut -d'"' -f4 || true
+      done | grep -E '^([0-9]+\.){3}[0-9]+$|:' | sort -u || true)"
+      [ -z "$found" ] || break
+    done
   fi
+  [ -z "$found" ] || printf '%s\n' "$found"
+}
+look_up() { # name: sets DNS_STATE, DNS_FOUND and DNS_WRONG, says nothing
+  local a here right=0
+  DNS_STATE=unknown DNS_FOUND="" DNS_WRONG=""
+  have getent || return 0
+  DNS_FOUND="$(resolve "$1" | tr '\n' ' ')"
+  DNS_FOUND="${DNS_FOUND% }"
+  if [ -z "$DNS_FOUND" ]; then DNS_STATE=missing; return 0; fi
+  for a in $DNS_FOUND; do
+    if cloudflare_address "$a"; then DNS_STATE=cloudflare; return 0; fi
+  done
+  here=" $(local_addresses | tr '\n' ' ')$OUTSIDE_V4 "
+  for a in $DNS_FOUND; do
+    case "$here" in *" $a "*) right=1 ;; *) DNS_WRONG="${DNS_WRONG:+$DNS_WRONG }$a" ;; esac
+  done
+  if [ -z "$DNS_WRONG" ]; then DNS_STATE=ok
+  elif [ "$right" = 1 ]; then DNS_STATE=mixed
+  else DNS_STATE=elsewhere; fi
+}
+dns_records() { # name: what to create where the domain is managed
+  local v4 v6
+  v4="$(public_v4)"
+  v6="$(public_v6)"
+  say "    Where you manage the domain (your registrar, Cloudflare…), create:"
+  say ""
+  printf '      %-6s %-32s %s\n' "Type" "Name" "Value"
+  if [ -n "$v4" ] || [ -z "$v6" ]; then
+    printf '      %-6s %-32s %s\n' A "$1" "${v4:-the public IPv4 address of this server}"
+  fi
+  [ -z "$v6" ] || printf '      %-6s %-32s %s\n' AAAA "$1" "$v6"
+  say ""
+  say "    On Cloudflare, choose \"DNS only\" (grey cloud) until Bragnan has its certificate."
+}
+check_dns() { # name: looks and says
+  look_up "$1"
+  if [ "$DNS_STATE" = missing ] || [ "$DNS_STATE" = elsewhere ]; then
+    ask_outside_v4
+    [ -z "$OUTSIDE_V4" ] || look_up "$1"
+  fi
+  DNS_WARNING=""
+  case "$DNS_STATE" in
+    ok) ok "$1 points to this machine" ;;
+    unknown) info "cannot check DNS here (no getent)" ;;
+    missing) DNS_WARNING="$1 does not point anywhere yet: Caddy gets a certificate once it points to this machine" ;;
+    elsewhere) DNS_WARNING="$1 points to $DNS_FOUND, not to an address of this machine (fine behind a load balancer)" ;;
+    mixed) DNS_WARNING="$1 also points to $DNS_WRONG, which is not this machine: remove that record, or the certificate may fail" ;;
+    cloudflare) DNS_WARNING="$1 goes through Cloudflare's proxy: use its SSL mode \"Full (strict)\", and \"DNS only\" until Bragnan has its certificate. It refuses uploads over 100 MB" ;;
+  esac
+  [ -z "$DNS_WARNING" ] || warn "$DNS_WARNING"
+  case "$DNS_STATE" in missing | elsewhere) dns_records "$1" ;; esac
+}
+forget_warning() { # text: it no longer applies
+  local w
+  local -a kept=()
+  for w in "${WARNINGS[@]}"; do [ "$w" = "$1" ] || kept+=("$w"); done
+  WARNINGS=("${kept[@]}")
+}
+wait_for_dns() { # name: on a terminal, looks again as many times as asked; never compulsory
+  can_ask && [ "$DRY" = 0 ] || return 0
+  while :; do
+    case "$DNS_STATE" in missing | elsewhere | mixed) ;; *) return 0 ;; esac
+    say ""
+    say "  1. Look again (a new record takes from a few seconds to an hour to be seen)"
+    say "  2. Go on: Bragnan is installed now, and gets its certificate once the name points here"
+    ask "  Your choice (1 or 2)" 1
+    case "$REPLY" in
+      1) ;;
+      2) return 0 ;;
+      *) continue ;;
+    esac
+    [ -z "$DNS_WARNING" ] || forget_warning "$DNS_WARNING"
+    DNS_PUBLIC=1
+    check_dns "$1"
+  done
+}
+dns_reminder() { # at the very end, when the name still does not point here
+  local d
+  d="$(env_get BRAGNAN_DOMAIN)"
+  [ -n "$d" ] && has_profile tls || return 0
+  case "$DNS_STATE" in missing | elsewhere) ;; *) return 0 ;; esac
+  DNS_PUBLIC=1
+  look_up "$d"
+  case "$DNS_STATE" in missing | elsewhere) ;; *) return 0 ;; esac
+  say ""
+  say "  ${B}Before https://$d opens${N}"
+  dns_records "$d"
+  say "    The certificate then comes by itself within a few minutes. To ask for it at once:"
+  say "      cd $DIR && docker compose restart caddy"
 }
 
 preflight_result() {
@@ -959,43 +1117,105 @@ drop_profile() {
 }
 gvisor_ready() { grep -q '"runsc"' <<<"$(docker info --format '{{json .Runtimes}}' 2>/dev/null || true)"; }
 
-# gVisor from gvisor.dev: its Debian package where apt is (it registers itself with Docker), its
-# release archive checked against its SHA-512 elsewhere. Yes when Docker has it afterwards.
-install_gvisor() {
+# gVisor from gvisor.dev: its Debian package where apt is (it is then updated with the system), its
+# release archive checked against its SHA-512 elsewhere, and where the package cannot be had: Google,
+# which hosts both, answers 403 to the IPv6 addresses of some hosting companies.
+GVISOR_LIST=/etc/apt/sources.list.d/gvisor.list
+GVISOR_KEY=/usr/share/keyrings/gvisor-archive-keyring.gpg
+GVISOR_RELEASES=https://storage.googleapis.com/gvisor/releases
+GVISOR_DOCS=https://gvisor.dev/docs/user_guide/install/
+GVISOR_WHY="" # why it is not there, for the messages
+
+gvisor_packaged() {
+  have dpkg-query && [[ "$(dpkg-query -W -f '${Status}' runsc 2>/dev/null || true)" == *" installed" ]]
+}
+# A source that does not work makes every later `apt update` of the server fail: ours goes, unless the
+# package came from it. A file somebody else wrote stays.
+gvisor_source_off() {
+  gvisor_packaged && return 0
+  [ -f "$GVISOR_LIST" ] || return 0
+  [ -z "$(grep -vE "^deb \[arch=[a-z0-9]+ signed-by=$GVISOR_KEY\] $GVISOR_RELEASES release main\$" "$GVISOR_LIST" || true)" ] || return 0
+  as_root rm -f "$GVISOR_LIST" "$GVISOR_KEY"
+}
+gvisor_fetch() { # url file: over IPv4 when the usual way fails
+  fetch "$1" "$2" 2>/dev/null && return 0
+  if have curl; then curl -4 -fsSL --proto '=https' --tlsv1.2 -o "$2" "$1"
+  else wget -4 -q --https-only -O "$2" "$1"; fi
+}
+gvisor_apt() {
+  local log="$TMP/gvisor.log"
+  gvisor_packaged && return 0
+  gvisor_source_off || true
+  have gpg || pkg_install gnupg >/dev/null 2>&1 || { GVISOR_WHY="the gnupg package could not be installed"; return 1; }
+  gvisor_fetch https://gvisor.dev/archive.key "$TMP/gvisor.key" || { GVISOR_WHY="gvisor.dev could not be reached"; return 1; }
+  if [ ! -f "$GVISOR_LIST" ]; then # still there: somebody else's, used as it is
+    as_root gpg --dearmor --yes -o "$GVISOR_KEY" "$TMP/gvisor.key" || return 1
+    echo "deb [arch=$(dpkg --print-architecture) signed-by=$GVISOR_KEY] $GVISOR_RELEASES release main" |
+      as_root tee "$GVISOR_LIST" >/dev/null || return 1
+    # apt reads both as a user of its own, whatever the umask of this script.
+    as_root chmod 644 "$GVISOR_KEY" "$GVISOR_LIST" || return 1
+  fi
+  if as_root apt-get update -qq -o "Dir::Etc::sourcelist=$GVISOR_LIST" -o Dir::Etc::sourceparts=- \
+    -o APT::Get::List-Cleanup=0 >"$log" 2>&1 &&
+    as_root env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq runsc >>"$log" 2>&1; then
+    return 0
+  fi
+  if grep -qE '403 +Forbidden.*\[IP: [0-9a-f]*:' "$log"; then
+    GVISOR_WHY="Google, which hosts gVisor, refuses this server's IPv6 address (403 Forbidden)"
+  else
+    GVISOR_WHY="apt said: $(grep -m 1 '^E: ' "$log" | cut -c4-240 || true)"
+  fi
+  gvisor_source_off || true
+  return 1
+}
+gvisor_archive() {
+  local url ext=tar.bz2 opt=-j
+  url="$GVISOR_RELEASES/release/latest/$(uname -m)"
+  if have zstd; then
+    ext=tar.zstd opt=--zstd
+  elif ! have bzip2 && ! pkg_install bzip2 >/dev/null 2>&1; then
+    GVISOR_WHY="bzip2 is needed to unpack gVisor and could not be installed"
+    return 1
+  fi
+  if ! gvisor_fetch "$url/gvisor.$ext" "$TMP/gvisor.$ext" || ! gvisor_fetch "$url/gvisor.$ext.sha512" "$TMP/gvisor.$ext.sha512"; then
+    GVISOR_WHY="${GVISOR_WHY:+$GVISOR_WHY; }its archive could not be downloaded either, over IPv6 or IPv4"
+    return 1
+  fi
+  if ! (cd "$TMP" && sha512sum -c "gvisor.$ext.sha512" >/dev/null 2>&1); then
+    GVISOR_WHY="the download does not match its checksum, so it was not installed"
+    return 1
+  fi
+  as_root tar "$opt" -xf "$TMP/gvisor.$ext" -C /usr/local/bin || { GVISOR_WHY="its archive could not be unpacked"; return 1; }
+}
+install_gvisor() { # yes when Docker has it afterwards
   gvisor_ready && return 0
-  [ "$(uname -s)" = Linux ] || return 1
+  [ "$(uname -s)" = Linux ] || { GVISOR_WHY="it needs Linux"; return 1; }
   if [ "$DRY" = 1 ]; then
     info "would install gVisor (runsc) from gvisor.dev and register it with Docker"
     return 1
   fi
-  may_install "Install gVisor (runsc) from gvisor.dev now? It gives each program its own kernel." || return 1
-  [ "$(id -u)" = 0 ] || have sudo || return 1
+  may_install "Install gVisor (runsc) from gvisor.dev now? It gives each program its own kernel." ||
+    { GVISOR_WHY="nobody said yes to installing it (--install-deps does)"; return 1; }
+  [ "$(id -u)" = 0 ] || have sudo || { GVISOR_WHY="installing it needs root"; return 1; }
   tmpdir
-  if have apt-get && have dpkg; then
-    have gpg || pkg_install gnupg >/dev/null || return 1
-    fetch https://gvisor.dev/archive.key "$TMP/gvisor.key" || return 1
-    as_root gpg --dearmor --yes -o /usr/share/keyrings/gvisor-archive-keyring.gpg "$TMP/gvisor.key" || return 1
-    echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/gvisor-archive-keyring.gpg] https://storage.googleapis.com/gvisor/releases release main" |
-      as_root tee /etc/apt/sources.list.d/gvisor.list >/dev/null || return 1
-    pkg_install runsc >/dev/null || return 1
+  if have apt-get && have dpkg && gvisor_apt; then
+    :
   else
-    local url ext=tar.bz2 opt=-j
-    url="https://storage.googleapis.com/gvisor/releases/release/latest/$(uname -m)"
-    if have zstd; then ext=tar.zstd opt=--zstd; fi
-    fetch "$url/gvisor.$ext" "$TMP/gvisor.$ext" || return 1
-    fetch "$url/gvisor.$ext.sha512" "$TMP/gvisor.$ext.sha512" || return 1
-    if ! (cd "$TMP" && sha512sum -c "gvisor.$ext.sha512" >/dev/null 2>&1); then
-      warn "the gVisor download does not match its checksum: not installed"
-      return 1
-    fi
-    as_root tar "$opt" -xf "$TMP/gvisor.$ext" -C /usr/local/bin || return 1
+    [ -z "$GVISOR_WHY" ] || info "gVisor's package could not be installed ($GVISOR_WHY): trying its archive"
+    gvisor_archive || return 1
+    info "gVisor comes from its archive, which the system's updates do not renew"
   fi
   if ! gvisor_ready; then
-    as_root /usr/local/bin/runsc install >/dev/null 2>&1 || as_root runsc install >/dev/null 2>&1 || return 1
+    as_root /usr/local/bin/runsc install >/dev/null 2>&1 || as_root runsc install >/dev/null 2>&1 ||
+      { GVISOR_WHY="it is installed, but could not be registered with Docker (runsc install)"; return 1; }
     if have systemctl; then as_root systemctl reload docker >/dev/null 2>&1 || true; fi
     for _ in 1 2 3 4 5 6 7 8 9 10; do gvisor_ready && break; sleep 1; done
   fi
-  gvisor_ready
+  gvisor_ready || { GVISOR_WHY="it is installed, but Docker does not list it: restart Docker, then run this again"; return 1; }
+}
+gvisor_by_hand() { # what to do when the installer could not
+  say "    To install it by hand: $GVISOR_DOCS"
+  say "    then run: sudo $1"
 }
 
 service_token() { # name: secrets/NAME.token, random, readable by the server only
@@ -1042,7 +1262,8 @@ sandbox() { # fresh: 1 on a first install, which may ask
     runtime=runc
     warn "gVisor is not installed, so programs keep sharing this server's kernel. Install it: $DIR/install.sh install --sandbox"
   else
-    warn "the code sandbox stays off: gVisor could not be installed (run this again with --install-deps, see https://gvisor.dev/docs/user_guide/install/, or add --no-gvisor)"
+    warn "the code sandbox stays off, because gVisor is not installed: $GVISOR_WHY"
+    gvisor_by_hand "$DIR/install.sh component add sandbox --install-deps"
     return 0
   fi
   prefix="$(image_prefix)"
@@ -1299,7 +1520,7 @@ cmd_component() {
       sandbox)
         SANDBOX=1
         sandbox 0
-        has_profile sandbox || [ "$DRY" = 1 ] || { rm -f "$ENV_FILE.before-$STAMP"; die "the code sandbox needs gVisor on this machine: $DIR/install.sh component add sandbox --install-deps"; }
+        has_profile sandbox || [ "$DRY" = 1 ] || { rm -f "$ENV_FILE.before-$STAMP"; die "the code sandbox needs gVisor on this machine; Bragnan runs as before"; }
         ;;
     esac
     [ "$DRY" = 1 ] && return
@@ -1381,9 +1602,18 @@ wait_healthy() { # seconds [service...]
   done
 }
 
+# Compose does not see that the text of a mounted file changed, and a running container keeps the copy it
+# was created with: a new Caddyfile needs a new container.
+reload_caddy() {
+  has_profile tls || return 0
+  dc exec -T caddy cat /etc/caddy/Caddyfile 2>/dev/null | cmp -s - "$DIR/Caddyfile" && return 0
+  dc up -d --no-deps --force-recreate caddy >/dev/null 2>&1 || warn "Caddy did not take its new Caddyfile: cd $DIR && docker compose up -d --force-recreate caddy"
+}
+
 bring_up() { # pull policy, seconds: yes when every service runs, and still does a moment later
   step "Starting Bragnan"
   dc up -d --quiet-pull --pull "$1" --remove-orphans || return 1
+  reload_caddy
   wait_healthy "$2" || { dc ps -a >&2 || true; return 1; }
   # A service without a health check (the worker) counts as running the instant it starts.
   sleep 5
@@ -1842,7 +2072,7 @@ first_admin() {
 }
 
 summary() {
-  local url bar
+  local url bar w
   url="$(env_get BRAGNAN_PUBLIC_URL)"
   bar="$(printf '─%.0s' $(seq 1 60))"
   say ""
@@ -1864,7 +2094,12 @@ summary() {
       say "  ${D}From another computer: ssh -L $(env_get BRAGNAN_HTTP_PORT):127.0.0.1:$(env_get BRAGNAN_HTTP_PORT) <you>@<this server>, then open $url${N}"
       ;;
   esac
-  [ "$WARNINGS" -eq 0 ] || say "  ${Y}$WARNINGS warning(s) above.${N}"
+  if [ "${#WARNINGS[@]}" -gt 0 ]; then
+    say ""
+    say "  ${Y}To look at (${#WARNINGS[@]}):${N}"
+    for w in "${WARNINGS[@]}"; do printf '    %s!%s %s\n' "$Y" "$N" "$w"; done
+  fi
+  dns_reminder
 }
 
 # ---------------------------------------------------------------------------------------------
@@ -1890,6 +2125,7 @@ cmd_install() {
   wizard
   preflight
   preflight_result
+  if [ "$fresh" = 1 ] && [ "$TLS_CHOSEN" = caddy ]; then wait_for_dns "$DOMAIN_CHOSEN"; fi
   if [ "${COEXIST:-0}" = 1 ] && ! installed && [ "$DRY" = 0 ]; then
     confirm "Install Bragnan beside what already runs here?" || die "nothing was changed"
   fi
@@ -2058,7 +2294,9 @@ cmd_host() {
   elif [ "$DRY" = 1 ]; then
     :
   else
-    die "gVisor could not be installed: run this again with --install-deps, see https://gvisor.dev/docs/user_guide/install/, or add --no-gvisor"
+    warn "gVisor is not installed: $GVISOR_WHY"
+    gvisor_by_hand "$SCRIPT_PATH host --sandbox --install-deps"
+    die "the code sandbox needs gVisor (or --no-gvisor, which is weaker)"
   fi
   say ""
   say "  On the platform, in Bragnan's environment variables:"
@@ -2081,3 +2319,5 @@ case "$CMD" in
   setup-link) need_installed; setup_link ;;
   uninstall) cmd_uninstall ;;
 esac
+exit 0
+}
