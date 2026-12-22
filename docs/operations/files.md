@@ -18,6 +18,7 @@ and retention**. The variables below do the same on the server, and win over the
 
 A reverse proxy in front of Bragnan must accept request bodies up to the largest file allowed and
 should not buffer them (for nginx: `client_max_body_size` and `proxy_request_buffering off`).
+Cloudflare's proxy refuses more than 100 MB on its free and Pro plans.
 Uploads have a one-hour timeout; other requests keep the 60-second one.
 
 ## S3-compatible storage

@@ -535,12 +535,13 @@ test("model choice: a model for the next message, for every message, and the adm
   // For the next message only: the chip says so, the answer names the chosen model, then it goes.
   await more.click();
   await page.getByRole("menuitem", { name: /^Choose a model/ }).click();
-  await expect(picker.getByRole("radio", { name: /bragnan-offline-echo/ })).toBeVisible();
-  await picker.getByRole("textbox", { name: "Search models" }).fill("nothing like this");
-  await expect(picker.getByText("No model matches this search.")).toBeVisible();
-  await picker.getByRole("textbox", { name: "Search models" }).fill("echo");
+  const models = picker.getByRole("combobox", { name: "Models you can choose" });
   await expect(picker.getByRole("button", { name: "For the next message only" })).toBeDisabled();
-  await picker.getByRole("radio", { name: /bragnan-offline-echo/ }).check();
+  await models.click();
+  // One list, each model under the provider that offers it.
+  await expect(page.getByRole("listbox").getByText("Offline test model")).toBeVisible();
+  await page.getByRole("option", { name: "bragnan-offline-echo" }).click();
+  await expect(models).toContainText("bragnan-offline-echo");
   const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
@@ -564,7 +565,8 @@ test("model choice: a model for the next message, for every message, and the adm
   // For every message: kept on the server, still there after a reload, × goes back to the settings.
   await more.click();
   await page.getByRole("menuitem", { name: /^Choose a model/ }).click();
-  await picker.getByRole("radio", { name: /bragnan-offline-echo/ }).check();
+  await models.click();
+  await page.getByRole("option", { name: "bragnan-offline-echo" }).click();
   await picker.getByRole("button", { name: "For every message from now on" }).click();
   await expect(
     page.getByText("bragnan-offline-echo answers every message until you change it."),
@@ -1481,6 +1483,11 @@ test("files: folders, uploads with versions, tags, share links, the trash and st
   await expect(page.getByText("2 files uploaded")).toBeVisible();
   await expect(list.getByRole("button", { name: /^q3-notes\.txt/ })).toBeVisible();
 
+  // Dropped on the list, a file goes into the folder, and not to the message box behind as well.
+  await drop(list, { file: "dropped-here.txt" });
+  await expect(list.getByRole("button", { name: /^dropped-here\.txt/ })).toBeVisible();
+  await expect(page.locator('ul[aria-label="Attachments"]')).toHaveCount(0);
+
   // Details: a text preview, a rename with tags, then a new version.
   await list.getByRole("button", { name: /^q3-notes\.txt/ }).click();
   await expect(dialog.getByRole("region", { name: "Preview" })).toContainText(
@@ -1656,6 +1663,34 @@ test("composer: pasted images become thumbnails, seen large and removed after a 
   await expect(list).toHaveCount(0);
 });
 
+/** What the browser sends when something is dragged over an element and dropped there; whether the page took it. */
+async function drop(on: Locator, what: { file?: string; text?: string }) {
+  return on.evaluate((el, w) => {
+    const data = new DataTransfer();
+    if (w.text) data.setData("text/plain", w.text);
+    if (w.file) data.items.add(new File(["Dropped"], w.file, { type: "text/plain" }));
+    const send = (type: string) =>
+      !el.dispatchEvent(new DragEvent(type, { dataTransfer: data, bubbles: true, cancelable: true }));
+    send("dragenter");
+    send("dragover");
+    return send("drop");
+  }, what);
+}
+
+test("composer: a file dropped anywhere is attached, a dropped text is left to the browser", async () => {
+  const list = page.getByRole("list", { name: "Attachments" });
+  expect(await drop(page.locator("body"), { file: "dropped.txt" })).toBe(true);
+  await expect(list.getByRole("listitem")).toHaveCount(1);
+  await expect(list).toContainText("dropped.txt");
+  const composer = page.getByRole("textbox", { name: "Message Bragnan" });
+  expect(await drop(composer, { text: "A few words" })).toBe(false);
+  await expect(list.getByRole("listitem")).toHaveCount(1);
+  await page.getByRole("button", { name: "Remove dropped.txt" }).click();
+  const confirm = page.getByRole("dialog", { name: "Remove this attachment?" });
+  await confirm.getByRole("button", { name: "Remove", exact: true }).click();
+  await expect(list).toHaveCount(0);
+});
+
 test("composer: a long pasted text is an attachment, goes back in the message, or is sent and referred to", async () => {
   const composer = page.getByRole("textbox", { name: "Message Bragnan" });
   const long = "The harbour opens at dawn. ".repeat(200).trim();
@@ -1776,12 +1811,16 @@ test("storage: add a bucket, then move every file there with checks, a switch an
   await wizard.getByRole("combobox", { name: "To" }).click();
   await page.getByRole("option", { name: "Office bucket" }).click();
   await wizard.getByRole("button", { name: "Check" }).click();
-  await expect(wizard.getByRole("status")).toContainText("6 file versions");
+  // As many as the stories before this one left.
+  const status = wizard.getByRole("status");
+  await expect(status).toContainText("file versions");
+  const versions = Number(/\d+/.exec((await status.textContent()) ?? "")?.[0]);
+  expect(versions).toBeGreaterThan(0);
   await wizard.getByRole("button", { name: "Start copying" }).click();
   await confirmWith("Start copying");
   await expect(wizard.getByText("Ready to switch")).toBeVisible({ timeout: 120_000 });
-  await expect(wizard).toContainText("6 of 6 copied");
-  expect(bucket.objects.size).toBe(6);
+  await expect(wizard).toContainText(`${versions} of ${versions} copied`);
+  expect(bucket.objects.size).toBe(versions);
   await page.screenshot({ path: "e2e/.results/storage-migration.png", fullPage: true });
   await wizard.getByRole("button", { name: "Switch now" }).click();
   await confirmWith("Switch now");
@@ -3074,6 +3113,37 @@ test("server: add the antivirus through the manager, back up, and keep a ClamAV 
   const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("server: without gVisor, the sandbox shows the whole command to run, with a button to copy it", async () => {
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+  // The same server, without gVisor.
+  await page.route("**/api/v1/admin/server", async (route) => {
+    const response = await route.fetch();
+    const server = await response.json();
+    server.status.gvisor = false;
+    for (const part of server.status.components)
+      if (part.component === "sandbox") Object.assign(part, { installed: false, running: false });
+    await route.fulfill({ response, json: server });
+  });
+  // The page still holds the server it read before.
+  await page.reload();
+  await openAccount("Administration");
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("tab", { name: "Server" }).click();
+  const sandbox = dialog.getByTestId("part-sandbox");
+  const command = "sudo /opt/bragnan/install.sh component add sandbox --install-deps";
+  await expect(sandbox.getByText(command, { exact: true })).toBeVisible();
+  await expect(sandbox).toContainText("not inside a container");
+  await expect(sandbox.getByRole("button", { name: "Install" })).toBeDisabled();
+  await sandbox.getByRole("button", { name: "Copy" }).click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(command);
+  // How many backups are kept is this server's own number.
+  await expect(dialog.getByText("keeps the 5 latest ones")).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/server-no-gvisor.png" });
+  await page.unroute("**/api/v1/admin/server");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
@@ -4522,7 +4592,9 @@ test("voice: the browser by default, a provider on purpose, a recording becomes 
   await page.screenshot({ path: "e2e/.results/settings-voice.png" });
   // The models this server can run are for everyone: Administration.
   await page.getByRole("button", { name: "Voice models of this server" }).click();
-  await expect(page.getByRole("region", { name: "This server’s voice" })).toContainText("BRAGNAN_VOICE_URL");
+  await expect(page.getByRole("region", { name: "This server’s voice" })).toContainText(
+    "Install it in Administration, Server",
+  );
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 

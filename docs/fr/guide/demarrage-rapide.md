@@ -40,7 +40,8 @@ vérifie avec le `SHA256SUMS` de la version.
 
 L’installateur demande le nom de domaine (vide : cette machine seulement), vérifie la machine et
 propose d’installer Docker et Compose s’ils manquent. Avec un domaine, Caddy obtient un
-certificat : il lui faut les ports 80 et 443 et un enregistrement DNS qui pointe vers le serveur.
+certificat : il lui faut les ports 80 et 443 et un enregistrement DNS qui pointe vers le serveur ;
+s’il manque, l’installateur affiche ce qu’il faut créer.
 Si un autre serveur web occupe ces ports, il propose de s’installer derrière lui. Sur une machine
 qui fait déjà tourner d’autres services, il s’installe à côté sans y toucher.
 
