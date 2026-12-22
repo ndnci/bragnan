@@ -9,6 +9,7 @@ import { Chart } from "./Chart";
 import { Colors, Diagram, Gallery, MapOf } from "./drawn";
 import { Facts, ProgressOf, Stats } from "./figures";
 import { Frame } from "./parts";
+import { Scene } from "./Scene";
 import { Table } from "./Table";
 import {
   AccordionOf,
@@ -47,6 +48,7 @@ const components: { [N in ViewName]: ComponentType<Views[N]> } = {
   map: MapOf,
   diff: Diff,
   gallery: Gallery,
+  scene: Scene,
   sources: Sources,
   colors: Colors,
   controls: Controls,

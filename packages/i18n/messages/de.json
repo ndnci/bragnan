@@ -899,6 +899,15 @@
       "requests": {
         "title": "Angefragt: {feature}",
         "someone": "Jemand",
+        "names": {
+          "search": "Websuche",
+          "voice": "Sprache auf diesem Server",
+          "chat_app": "Eine Chat-App",
+          "kit": "Ein Wissenschaftskit"
+        },
+        "setUpFirst": "Sein Bildschirm in der Administration richtet es ein. Dann sag, dass es da ist: Die Personen, die gefragt haben, werden informiert.",
+        "open": "Öffne seinen Bildschirm",
+        "there": "Es ist da",
         "accept": "Für alle aktivieren",
         "decline": "Ablehnen",
         "accepted": "Aktiviert: {feature}. Die Personen, die angefragt haben, werden benachrichtigt.",
@@ -1410,7 +1419,7 @@
       "provided": "Diese Rolle gehört zu Bragnan und kann nicht geändert werden. Dupliziere sie.",
       "in_use": "Jemand hat diese Rolle, oder eine offene Einladung vergibt sie.",
       "at_once": "Es sind bereits so viele Anfragen in Bearbeitung, wie deine Rolle erlaubt. Warte, bis eine endet.",
-      "changed": "Dies hat sich geändert, seit du es geöffnet hast."
+      "changed": "Dies hat sich geändert, seitdem du es geöffnet hast."
     },
     "payload_too_large": "Das ist größer als erlaubt.",
     "demo": "In der Demo nicht dabei: auf deinem eigenen Bragnan funktioniert es."
@@ -1529,7 +1538,8 @@
     },
     "created": {
       "title": "Was erstellt wurde",
-      "gone": "Diese Datei ist nicht mehr in Dateien."
+      "gone": "Diese Datei ist nicht mehr in Dateien.",
+      "video": "Video"
     },
     "live": {
       "open": "Browser ansehen"
@@ -1775,6 +1785,22 @@
       "warning": "Vorsicht",
       "danger": "Gefahr",
       "neutral": "Tipp"
+    },
+    "scene": {
+      "title": "3D-Szene",
+      "play": "Abspielen",
+      "pause": "Pause",
+      "moment": "Moment der Szene",
+      "nearer": "Näher",
+      "farther": "Weiter weg",
+      "firstView": "Zurück zur ersten Ansicht",
+      "gone": "Diese Datei ist nicht mehr in der Dateiübersicht.",
+      "broken": "Diese Datei kann nicht in 3D angezeigt werden.",
+      "tooLarge": "Diese Datei ist zu groß, um hier angezeigt zu werden. Lade sie herunter, um sie in einem 3D-Programm zu öffnen.",
+      "noWebGL": "Dieser Browser kann diese Szene nicht in 3D darstellen. Aktiviere die Grafikbeschleunigung oder öffne Bragnan in einem anderen Browser.",
+      "onAnother": "Dieses Modell ist zu detailliert für die eigene Ansicht des Telefons. Öffne es mit einer anderen App oder in Bragnan auf einem Computer.",
+      "open": "Mit einer anderen App öffnen",
+      "turn": "Mit einem Finger wischen, um es zu drehen."
     }
   },
   "memory": {
@@ -2813,16 +2839,16 @@
     "editor": {
       "edit": "Bearbeiten",
       "newFile": "Neue Textdatei",
-      "nameHint": "Die Endung gibt an, wie es bearbeitet wird: .txt oder .md für Text, .env, .json, .py… für Code. Ohne Endung wird es als .txt behandelt.",
+      "nameHint": "Seine Endung sagt, wie es bearbeitet wird: .txt oder .md für einen Text, .env, .json, .py… für Code. Ohne eine ist es eine .txt.",
       "title": "Text von {name}",
       "close": "Zurück zur Datei",
       "save": "Speichern",
-      "saved": "Als Version {version} gespeichert",
+      "saved": "Gespeichert als Version {version}",
       "discard": "Meine Änderungen rückgängig machen",
       "discardConfirm": "Alles rückgängig machen, was seit dem letzten Speichern hier geschrieben wurde? Dies kann nicht rückgängig gemacht werden.",
-      "restored": "Was du hier nicht gespeichert hattest, ist wieder da.",
-      "changedTitle": "Diese Datei wurde geändert, seit du sie geöffnet hast.",
-      "changedText": "Jemand anderes, dein Assistent oder ein anderes Gerät hat eine neue Version gespeichert. Nichts von dir wurde gespeichert oder verloren: Übernimm deren Version oder speichere deine als neueste. Beide bleiben in den Versionen der Datei erhalten.",
+      "restored": "Was du hier nicht gespeichert hattest, ist zurück.",
+      "changedTitle": "Diese Datei hat sich geändert, seitdem du sie geöffnet hast",
+      "changedText": "Jemand anderes, dein Assistent oder ein anderes Gerät hat eine neue Version gespeichert. Nichts von dir wurde gespeichert oder verloren: Übernimm deren Version oder speichere deine als neueste. Beide bleiben in den Versionen der Datei.",
       "takeTheirs": "Deren Version übernehmen",
       "saveMine": "Trotzdem meine speichern",
       "show": {
@@ -3849,16 +3875,19 @@
     "kind": "Gerät",
     "kinds": {
       "mobile": "Telefon",
-      "extension": "Browser-Erweiterung"
+      "extension": "Browser-Erweiterung",
+      "cli": "Terminal"
     },
     "label": "Name (optional)",
     "labelHelp": "Wird in deinen Geräten angezeigt, bis sich das Gerät selbst benennt.",
     "create": "Kopplungscode erstellen",
     "steps": {
       "mobile": "Wähle in der Bragnan-App „Code scannen“ und scanne diesen QR-Code. Prüfe dann, ob die App denselben Instanzschlüssel anzeigt.",
-      "extension": "Gib in der Bragnan-Erweiterung diese Adresse und den Code ein und prüfe dann, ob sie denselben Instanzschlüssel anzeigt."
+      "extension": "Gib in der Bragnan-Erweiterung diese Adresse und den Code ein und prüfe dann, ob sie denselben Instanzschlüssel anzeigt.",
+      "cli": "Führe auf deinem Computer diesen Befehl aus. Er überprüft den Schlüssel dieses Servers, bevor er den Code sendet."
     },
     "qrAlt": "QR-Code, um ein Gerät mit diesem Bragnan zu koppeln",
+    "install": "Das bragnan-Programm ist noch nicht auf diesem Computer? Die Anleitung erklärt, wie man es unter Linux und macOS installiert.",
     "server": "Server",
     "code": "Einmalcode",
     "copyCode": "Code kopieren",
@@ -4984,6 +5013,10 @@
       "parametric-part": {
         "title": "Ein 3D-Teil entwerfen",
         "description": "Entwirft ein parametrisches 3D-Teil mit CadQuery und exportiert STEP- und STL-Dateien zum Drucken oder Bearbeiten."
+      },
+      "physics-simulation": {
+        "title": "Physik simulieren",
+        "description": "Simuliert Objekte und Maschinen, die sich bewegen, fallen und berühren, mit MuJoCo, und zeigt das Ergebnis als 3D-Szene zur Wiedergabe an."
       },
       "picture-maker": {
         "title": "Bild erstellen",
@@ -7739,7 +7772,9 @@
       "workshop_run_online": "In der Werkstatt mit Internetzugang arbeiten",
       "workshop_batch": "Eine Serie in der Werkstatt ausführen",
       "research_mode": "Deep Research",
-      "share_progress": "Fortschritt teilen"
+      "share_progress": "Fortschritt teilen",
+      "about_bragnan": "Nachschlagen, was Bragnan kann",
+      "change_instance_setting": "Eine Einstellung der Instanz ändern"
     },
     "about": {
       "addresses_create": "Legt einen Alias oder eine temporäre Adresse an, die bei dir ankommt.",
@@ -7821,6 +7856,7 @@
       "rename_topic": "Gibt dem Thema, über das du sprichst, einen anderen Titel.",
       "show_in_app": "Öffnet die richtige Ansicht und zeigt auf eine Schaltfläche oder Einstellung, ohne zu klicken.",
       "view_help": "Schlägt nach, wie man ein Diagramm, eine Karte, ein Formular und mehr in einer Antwort zeichnet.",
+      "request_feature": "Fordert eine Funktion an, die deaktiviert oder nicht eingerichtet ist, wenn deine Anfrage sie benötigt, immer mit deiner Zustimmung.",
       "test_automation_script": "Probiert das Programm einer Automatisierung einmal aus, ohne jemanden zu benachrichtigen.",
       "update_automation_script": "Schreibt eine neue Version des Programms, die du erneut freigibst.",
       "update_plan": "Schreibt die Schritte einer längeren Aufgabe auf und hakt sie nach und nach ab.",
@@ -7846,7 +7882,9 @@
       "workshop_run_online": "Führt Befehle in deiner Werkstatt aus, die auch das Internet erreichen können.",
       "workshop_batch": "Führt denselben Befehl für viele Werte gleichzeitig in deiner Werkstatt aus, offline, und sammelt die Ergebnisse in einer Tabelle.",
       "research_mode": "Schaltet Deep Research für die Anfrage ein oder aus, mit Angabe des Grundes.",
-      "share_progress": "Informiert dich über den Fortschritt einer langen Anfrage, während sie arbeitet."
+      "share_progress": "Informiert dich über den Fortschritt einer langen Anfrage, während sie arbeitet.",
+      "about_bragnan": "Weiß, was Bragnan hier bietet, und zeigt dir den Weg dorthin.",
+      "change_instance_setting": "Ändert eine Einstellung für alle auf diesem Bragnan, sobald ein Administrator zustimmt."
     },
     "details": {
       "addresses_create": "Legt eine Adresse auf der Domain dieses Servers an, die bei deiner Hauptadresse ankommt: einen Alias mit einem Namen deiner Wahl oder eine temporäre Adresse mit zufälligem Namen, etwa für eine Anmeldung. Eine temporäre Adresse empfängt nur für die angegebene Zeit, von einer Stunde bis zu {$addressDays} Tagen. Du genehmigst jede Adresse, bevor es sie gibt.",
@@ -7915,7 +7953,7 @@
       "mail_search": "Durchsucht deinen Posteingang oder einen anderen Ordner deines Postfachs nach Absender, Wörtern oder Daten, die neuesten zuerst. Nennt Datum, Absender und Betreff jeder E-Mail; nichts wird als gelesen markiert.",
       "mail_send": "Sendet eine neue E-Mail oder eine Antwort von einem deiner E-Mail-Konten. Du siehst jede Nachricht und genehmigst sie, bevor sie hinausgeht.",
       "read_file": "Liest den Text einer an deine Nachricht angehängten oder in deinen Dateien gespeicherten Datei, bei langen Dateien in mehreren Teilen: Textdateien sowie den Text von PDF-, Word-, Excel- und PowerPoint-Dateien und E-Mails, extrahiert auf diesem Server in einem eigenen Prozess. Keine Bilder, auch nicht die Bilder von gescannten Seiten.",
-      "write_file": "Schreibt eine Textdatei in deinen Dateien (Notizen, Markdown, Code, CSV, Einstellungen) oder ändert eine vorhandene, ganz oder in einigen Passagen. Jede Änderung ist eine neue Version: Die vorherige bleibt erhalten und du kannst in Dateien darauf zurückgreifen. Es ändert niemals eine Datei, die du über einen Link geteilt hast, eine im Papierkorb oder eine, die sich seit dem Lesen geändert hat. Nicht für PDFs, Office-Dokumente oder Bilder.",
+      "write_file": "Schreibt eine Textdatei in deinen Dateien (Notizen, Markdown, Code, CSV, Einstellungen) oder ändert eine vorhandene, ganz oder in wenigen Passagen. Jede Änderung ist eine neue Version: Die vorherige bleibt erhalten und du kannst in Dateien darauf zurückgehen. Es ändert niemals eine Datei, die du über einen Link geteilt hast, eine im Papierkorb oder eine, die sich seit dem Lesen geändert hat. Nicht für PDF, Office-Dokumente oder Bilder.",
       "recall": "Durchsucht, was Bragnan über dich weiß, und die Dokumente, die du ihm gegeben hast, um mit dem zu antworten, was du schon gesagt hast. Jedes Ergebnis nennt seine Quelle.",
       "remember": "Merkt sich eine bleibende Tatsache, Vorliebe, Entscheidung oder Vorgehensweise, zu dir oder zu Menschen, die du kennst. Ein neuer Wert ersetzt den alten, etwa eine neue Stadt. Passwörter, Kartennummern und andere Geheimnisse werden hier nie behalten, und unter Gedächtnis kannst du alles berichtigen oder löschen.",
       "run_code": "Führt ein kurzes Programm aus (Python, Node.js oder Bash), um zu rechnen, umzuwandeln oder Daten auszuwerten. Es ist isoliert: kein Internet, kein Zugriff auf deine Dateien außer den übergebenen, und danach bleibt nichts erhalten.",
@@ -7928,6 +7966,7 @@
       "rename_topic": "Ändert den Titel des Themas deines Gesprächs, den auf der Karte und im Verlauf, wenn du danach fragst. Es ändert nichts anderes, und du kannst das Thema selbst im Speicher umbenennen.",
       "show_in_app": "Zeigt dir, wo etwas in Bragnan ist: öffnet die richtige Ansicht und hebt die Schaltfläche oder Einstellung mit ein paar Worten daneben hervor. Klickt nie für dich.",
       "view_help": "Liest in Bragnan selbst, wie ein Diagramm, eine Tabelle, ein Schaubild, eine Karte, ein Formular oder eine andere Zeichnung geschrieben wird, bevor es in eine Antwort eingefügt wird. Es liest nichts von dir, sendet nichts und ändert nichts.",
+      "request_feature": "Wenn deine Anfrage etwas benötigt, das hier deaktiviert oder nicht eingerichtet ist (Code ausführen, Internetzugriff für Programme, der Browser, Apps in Rust, die Werkstatt, Websuche, Sprache, eine Chat-App, ein Wissenschaftskit), fragt es danach, anstatt aufzugeben. Du stimmst jedes Mal zu. Wenn du Administrator bist, aktiviert die Zustimmung eine Funktion der Code-Sandbox für alle auf diesem Bragnan; für die anderen erhältst du den Link zu deren Bildschirm. Wenn du keiner bist, erhalten deine Administratoren die Anfrage mit dem angezeigten Grund und entscheiden. Es kann niemals von selbst etwas aktivieren.",
       "test_automation_script": "Probiert das Programm einer Automatisierung einmal aus, isoliert und nur mit Zugriff auf seine eigenen Websites, um zu sehen, was es täte. Niemand wird benachrichtigt, und nichts bleibt erhalten.",
       "update_automation_script": "Schreibt eine neue Fassung des Programms einer Automatisierung. Sie wartet auf deine Genehmigung, und bis dahin läuft die zuvor genehmigte weiter.",
       "update_plan": "Schreibt die Schritte einer längeren Aufgabe auf, denen du auf dem Bildschirm folgst, und hakt sie ab oder ändert sie im Verlauf. Wirkt auf nichts anderes.",
@@ -7953,7 +7992,9 @@
       "workshop_run_online": "Führt Befehle in deiner Werkstatt aus, die auch das Internet erreichen können, aber nur die vom Administrator erlaubten Seiten: um beispielsweise ein Projekt oder eine Datei herunterzuladen. Es fragt vorher, da das, was in der Werkstatt ist, sie dann verlassen könnte.",
       "workshop_batch": "Führt einen Befehl einmal für jeden Wertesatz aus (eine Parameterabtastung, dieselbe Analyse für viele Dateien, Varianten einer Simulation), mehrere gleichzeitig auf den Prozessoren des Servers, und zeigt dann die Ergebnisse in einer Tabelle. Wie die Werkstatt selbst hat es kein Internet und keinen Zugriff auf deine Dateien außer denen, die hineinkopiert wurden, dem Server oder deinem Tresor. Eine Serie stoppt nach maximal fünf Minuten. Es fragt dich nicht vorher, da nichts, was es tut, die Werkstatt verlassen kann.",
       "research_mode": "Gibt der laufenden Anfrage die Grenzen von Deep Research, wenn sie sich als größer herausstellt als erwartet, und sagt warum: der Grund steht in den Details der Anfrage. Nur für eine von dir gestartete Anfrage, wenn deine Rolle Deep Research beinhaltet und die Instanz Bragnan erlaubt, es zu starten. Sobald du es ausschaltest, kann Bragnan es nicht wieder einschalten. Es wirkt sich auf nichts anderes aus.",
-      "share_progress": "Sendet dir während des Deep Research eine kurze Notiz über das, was es bisher gefunden hat: in der App und in der Chat-App, von der die Anfrage stammt. Höchstens eine pro Minute. Es wirkt sich auf nichts anderes aus."
+      "share_progress": "Sendet dir während des Deep Research eine kurze Notiz über das, was es bisher gefunden hat: in der App und in der Chat-App, von der die Anfrage stammt. Höchstens eine pro Minute. Es wirkt sich auf nichts anderes aus.",
+      "about_bragnan": "Es liest die Liste dessen, was Bragnan tut: was bereit ist, was deaktiviert oder nicht eingerichtet ist, was du noch nicht verbunden hast und was deine Rolle nicht erlaubt. Es ändert nichts und sieht keine der Inhalte deiner Konten.",
+      "change_instance_setting": "Für Administratoren: Dateigrößen, Speicherplatz pro Person, Aufbewahrung, Anmeldedauern, Anfragenlimits, Modellwiederholungen und Lernen. Es fragt jedes Mal, in jedem Modus, mit dem aktuellen und dem neuen Wert. Was nach deinem Passwort oder einem Schlüssel fragt (Anmeldung, Netzwerk, Vertrauen, Dienste, Chat-Apps), wird niemals über eine Konversation geändert: Es gibt dir den Link zum Bildschirm. Jede Änderung ist im Prüfprotokoll."
     }
   },
   "notFound": {
@@ -9087,6 +9128,7 @@
       "r": "R",
       "ml": "Maschinelles Lernen",
       "cad": "3D und CAD",
+      "simulation": "Physik und Roboter",
       "cfd": "Strömungssimulation",
       "chemistry": "Chemie und Materialien",
       "biology": "Biologie",
@@ -9104,6 +9146,7 @@
       "r": "Die Sprache R mit tidyverse, data.table, R Markdown, gemischten Modellen (lme4) und Überlebenszeitanalyse.",
       "ml": "Trainieren und Bewerten von Modellen: scikit-learn, XGBoost, LightGBM und PyTorch, auf dem Prozessor.",
       "cad": "Parametrische Teile gespeichert als STEP und STL mit CadQuery, und Netze mit Gmsh, trimesh und meshio.",
+      "simulation": "Simulationen von Objekten, Maschinen und Robotern, die sich bewegen und berühren, mit MuJoCo, und was ein Roboter darin lernt, mit Gymnasium und PyTorch auf dem Prozessor.",
       "cfd": "Strömungssimulation mit OpenFOAM, Netze mit Gmsh, Ergebnisse gelesen mit PyVista. Nur für x86-Prozessoren.",
       "chemistry": "Moleküle und Materialien: RDKit, Open Babel, ASE und pymatgen.",
       "biology": "Sequenzen, Alignments und Varianten: Biopython, scikit-bio, pysam, samtools, bcftools und minimap2.",

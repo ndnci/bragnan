@@ -281,7 +281,12 @@ jobs:
           sources=()
           for digest in *; do sources+=("$IMAGE@sha256:$digest"); done
           docker buildx imagetools create "${args[@]}" "${sources[@]}"
-          docker buildx imagetools inspect "$IMAGE:$VERSION"
+          # The registry may need a moment before it finds the tag it has just accepted.
+          for wait in 2 5 10 20 40 0; do
+            docker buildx imagetools inspect "$IMAGE:$VERSION" && break
+            [ "$wait" != 0 ] || { echo "::error::$IMAGE:$VERSION was pushed, and the registry does not find it"; exit 1; }
+            sleep "$wait"
+          done
           digest="$(docker buildx imagetools inspect "$IMAGE:$VERSION" --format '{{json .Manifest}}' | jq -r .digest)"
           echo "DIGEST=$digest" >> "$GITHUB_ENV"
       - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4

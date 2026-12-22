@@ -168,7 +168,11 @@ export function Words({ content }: { content: Inline[] }) {
             key={i}
             accessibilityRole="link"
             style={{ color: theme.accent, textDecorationLine: "underline" }}
-            onPress={() => void Linking.openURL(c.href.startsWith("/") ? `${site}${c.href}` : c.href).catch(() => undefined)}
+            onPress={() =>
+              void Linking.openURL(c.href.startsWith("/") ? `${site}${c.href}` : c.href).catch(
+                () => undefined,
+              )
+            }
           >
             <Words content={c.content} />
           </Text>

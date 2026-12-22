@@ -100,6 +100,7 @@ createapp
 creds
 CRET
 ctap
+dataid
 datelike
 dateutil
 datname
@@ -138,6 +139,9 @@ efgh
 Efmt
 EICAR
 Emby
+endfacet
+endloop
+endsolid
 ERRCODE
 etik
 evals
@@ -149,6 +153,8 @@ exdate
 exdates
 exposable
 extversion
+faceadr
+facenum
 Fapi
 fastembed
 fastmail
@@ -175,6 +181,7 @@ ftyp
 ftypisom
 gapless
 geminicli
+geoms
 getcontentlength
 getcontenttype
 getctag
@@ -191,6 +198,8 @@ Ghij
 gitc
 glpat
 glsl
+GLTF
+gltf
 gnupg
 googlemail
 googleusercontent
@@ -292,11 +301,13 @@ maxpagesize
 MAXTIME
 memsize
 messageformat
+metalness
 Meteo
 micromamba
 MILTERD
 miniflux
 minilm
+MJCF
 MKCOL
 mmin
 MMYY
@@ -311,6 +322,7 @@ mrelease
 msword
 MTOK
 mudler
+mujoco
 multiarch
 multiget
 multistatus
@@ -328,6 +340,7 @@ networkidle
 newbot
 newerct
 nextest
+ngeom
 nistp
 NOARCH
 NOBYPASSRLS
@@ -507,6 +520,7 @@ timedatectl
 timelike
 tini
 tmpfs
+tolist
 tolower
 toolu
 totp
@@ -537,6 +551,8 @@ valarm
 vaultimport
 vcalendar
 vcard
+vertadr
+vertnum
 vevent
 vevents
 vikunja
@@ -568,6 +584,7 @@ xact
 xcdn
 xclippy
 xinfo
+xmat
 xoauth
 xoxb
 xoxp

@@ -6339,7 +6339,9 @@ export interface paths {
         };
         /**
          * Server-Sent Events: persisted events (`id` = seq, resumable with `Last-Event-ID` or `?after=`)
-         *     interleaved with ephemeral `message.delta` events. The stream ends after the terminal status.
+         *     interleaved with `message.delta` events, the answer being written: a piece of it (`text`) to add,
+         *     or all of it so far when `whole` is true, for a reader who comes in the middle of it. The stream ends
+         *     after the terminal status.
          */
         get: operations["streamRunEvents"];
         put?: never;
@@ -9025,7 +9027,10 @@ export interface components {
         ApprovalDto: {
             /** @description Arguments of the call (secrets redacted). */
             arguments: unknown;
-            /** @description False for critical tools: the answer counts for this call only. */
+            /**
+             * @description False when the answer counts for this call only: critical tools, and what is asked because of
+             *     what the request read.
+             */
             can_remember: boolean;
             /** Format: date-time */
             created_at: string;
@@ -9038,15 +9043,21 @@ export interface components {
             /**
              * @description `outside_content` when asked because the request had read outside content (a web page, an
              *     email, another service's answer) before this outgoing action, though the person's rules
-             *     would have let it run; absent when the tool's own rule asked.
+             *     would have let it run; `unknown_address` when, after such content, it wants to open an address
+             *     that nobody gave it; absent when the tool's own rule asked.
              */
             reason?: string | null;
-            /** @description `once`, `day` or `always` once answered. */
+            /** @description `once`, `site`, `day` or `always` once answered. */
             remember?: string | null;
             /** @description `low`, `sensitive` or `critical`. */
             risk: string;
             /** Format: uuid */
             run_id: string;
+            /**
+             * @description The site of that address, for `unknown_address`: `remember: "site"` accepts it for the rest of the
+             *     request.
+             */
+            site?: string | null;
             /** @description `pending`, `approved`, `denied`, `expired` or `cancelled`. */
             status: string;
             /** @description Readable description of the call (secrets redacted). */
@@ -9355,7 +9366,7 @@ export interface components {
         };
         /** @description What a mode sets. */
         AutonomyPreset: {
-            /** @description What the assistant does with what it learns: `propose` or `apply`. */
+            /** @description What the assistant does with what it learns: `mode`, as free with it as with the rest. */
             learning: string;
             mode: components["schemas"]["AutonomyMode"];
             /** @description It opens internet access, the browser and the workshop, where there is a code sandbox. */
@@ -9368,6 +9379,11 @@ export interface components {
             admins: components["schemas"]["AutonomyLevel"];
             /** @description … before deleting for good. */
             ask_erase: boolean;
+            /**
+             * @description … before opening, in such a request, an address that nobody gave it: neither the person nor what
+             *     it read.
+             */
+            ask_open: boolean;
             /**
              * @description … before sending something out, or installing something, in a request that has read a web
              *     page, an email or a file from outside.
@@ -10426,7 +10442,10 @@ export interface components {
         };
         DecideApprovalRequest: {
             approve: boolean;
-            /** @description `once` (default), `day` or `always`. Only `once` is accepted for critical tools. */
+            /**
+             * @description `once` (default), `day` or `always`; `site` for an approval with a site. Only `once` is accepted
+             *     for critical tools.
+             */
             remember?: string | null;
         };
         DeletedRecordings: {
@@ -10835,7 +10854,10 @@ export interface components {
         };
         /** @description An administrator's answer to everyone who asked for a feature. */
         FeatureAnswer: {
-            /** @description Turn it on for everyone, or leave it off. */
+            /**
+             * @description Turn it on for everyone, or leave it off. For what is set up on a screen (the web search, a chat
+             *     app…), says that it is there now.
+             */
             accept: boolean;
         };
         /** @description A request to the administrators. */
@@ -11314,7 +11336,10 @@ export interface components {
         };
         InstanceAutonomy: {
             features?: components["schemas"]["SandboxFeatures"] | null;
-            /** @description What the assistant does with what it learns now: `off`, `propose` or `apply`. */
+            /**
+             * @description What the assistant does with what it learns now: `mode`, or the same for everyone: `off`,
+             *     `propose`, `apply` or `all`.
+             */
             learning: string;
             /**
              * @description Choosing a mode changes it too: the role of the person covers it, and the server does not
@@ -14158,10 +14183,10 @@ export interface components {
             workshops: number;
         };
         /**
-         * @description What may be off on an instance.
+         * @description What may be off, or not set up, on an instance.
          * @enum {string}
          */
-        SandboxFeature: "code" | "internet" | "browser" | "app_builds" | "workshop";
+        SandboxFeature: "code" | "internet" | "browser" | "app_builds" | "workshop" | "search" | "voice" | "chat_app" | "kit";
         /** @description Which optional features of the code sandbox are on. */
         SandboxFeatures: {
             /**
@@ -14590,7 +14615,10 @@ export interface components {
         };
         /** @description How the assistant learns here, for this person. */
         SkillLearning: {
-            /** @description What the instance does with what is learned: `off`, `propose` or `apply`. */
+            /**
+             * @description What the instance does with what is learned from this person: `off`, `propose`, `apply` or
+             *     `all`.
+             */
             instance: string;
             /** @description What happens for this person, who may want it more careful. */
             mode: string;
@@ -24598,6 +24626,11 @@ export interface operations {
                 folder_id?: string | null;
                 /** @description Upload a new version of this file. */
                 replace?: string | null;
+                /**
+                 * @description With `replace`: the version the new one was written from. When the file has another one by
+                 *     now, nothing is saved and the answer is 409, with the code `changed`.
+                 */
+                base?: number | null;
             };
             header?: never;
             path?: never;
@@ -24615,6 +24648,14 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["FileEntry"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
                 };
             };
             413: {

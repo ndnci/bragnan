@@ -899,6 +899,15 @@
       "requests": {
         "title": "İstenen: {feature}",
         "someone": "Birisi",
+        "names": {
+          "search": "Web araması",
+          "voice": "Bu sunucuda ses",
+          "chat_app": "Bir sohbet uygulaması",
+          "kit": "Bir bilim seti"
+        },
+        "setUpFirst": "Yönetimdeki ekranı kurar. Sonra orada olduğunu söyleyin: isteyen kişilere bildirilir.",
+        "open": "Ekranını açın",
+        "there": "Orada",
         "accept": "Herkese aç",
         "decline": "Reddet",
         "accepted": "Açıldı: {feature}. İsteyen kişilere haber verildi.",
@@ -1529,7 +1538,8 @@
     },
     "created": {
       "title": "Oluşturulanlar",
-      "gone": "Bu dosya artık Dosyalar'da değil."
+      "gone": "Bu dosya artık Dosyalar'da değil.",
+      "video": "Video"
     },
     "live": {
       "open": "Tarayıcıyı izle"
@@ -1775,6 +1785,22 @@
       "warning": "Dikkat",
       "danger": "Tehlike",
       "neutral": "İpucu"
+    },
+    "scene": {
+      "title": "3D sahne",
+      "play": "Oynat",
+      "pause": "Duraklat",
+      "moment": "Sahnenin anı",
+      "nearer": "Yakınlaştır",
+      "farther": "Uzaklaştır",
+      "firstView": "İlk görünüme dön",
+      "gone": "Bu dosya artık Dosyalar'da değil.",
+      "broken": "Bu dosya 3D olarak gösterilemiyor.",
+      "tooLarge": "Bu dosya burada gösterilemeyecek kadar büyük. 3D programında açmak için indirin.",
+      "noWebGL": "Bu tarayıcı bu sahneyi 3D olarak çizemiyor. Grafik hızlandırmasını açın veya Bragnan'ı başka bir tarayıcıda açın.",
+      "onAnother": "Bu model, telefonun kendi görünümü için çok ayrıntılı. Başka bir uygulamayla veya bilgisayarda Bragnan'da açın.",
+      "open": "Başka bir uygulamayla açın",
+      "turn": "Çevirmek için bir parmağınızı kaydırın."
     }
   },
   "memory": {
@@ -2811,20 +2837,20 @@
     "progress": "{name} yükleniyor",
     "dropHint": "Dosyaları bu klasöre yüklemek için buraya sürükleyin.",
     "editor": {
-      "edit": "Düzenle",
+      "edit": "Düzenleyin",
       "newFile": "Yeni metin dosyası",
-      "nameHint": "Uzantısı, nasıl düzenleneceğini belirtir: metin için .txt veya .md, kod için .env, .json, .py… Uzantı yoksa .txt olarak kabul edilir.",
+      "nameHint": "Uzantısı nasıl düzenleneceğini belirtir: metin için .txt veya .md, kod için .env, .json, .py… Uzantı yoksa .txt olarak kabul edilir.",
       "title": "{name} metni",
-      "close": "Dosyaya geri dön",
-      "save": "Kaydet",
+      "close": "Dosyaya geri dönün",
+      "save": "Kaydedin",
       "saved": "{version} sürümü olarak kaydedildi",
-      "discard": "Değişikliklerimi geri al",
-      "discardConfirm": "Son kayıttan beri buraya yazılan her şey geri alınsın mı? Bu işlem geri alınamaz.",
+      "discard": "Değişikliklerimi geri alın",
+      "discardConfirm": "Son kayıttan bu yana buraya yazılan her şeyi geri alın? Bu işlem geri alınamaz.",
       "restored": "Burada kaydetmediğiniz şeyler geri geldi.",
-      "changedTitle": "Bu dosya, siz açtığınızdan beri değişti",
-      "changedText": "Başka biri, asistanınız veya başka bir cihaz yeni bir sürüm kaydetti. Sizin hiçbir şeyiniz kaydedilmedi veya kaybolmadı: onların sürümünü alın veya kendininkini en yeni olarak kaydedin. Her ikisi de dosyanın sürümlerinde kalır.",
-      "takeTheirs": "Onların sürümünü al",
-      "saveMine": "Yine de benimkini kaydet",
+      "changedTitle": "Bu dosya siz açtığınızdan beri değişti",
+      "changedText": "Başka biri, asistanınız veya başka bir cihaz yeni bir sürüm kaydetti. Sizin hiçbir şeyiniz kaydedilmedi veya kaybolmadı: onların sürümünü alın veya kendinizinkini en yeni olarak kaydedin. Her ikisi de dosyanın sürümlerinde kalır.",
+      "takeTheirs": "Onların sürümünü alın",
+      "saveMine": "Yine de benimkini kaydedin",
       "show": {
         "label": "Gösterilen",
         "write": "Metin",
@@ -2837,7 +2863,7 @@
         "unsaved": "Henüz kaydedilmedi",
         "saving": "Kaydediliyor…"
       },
-      "hint": "Ctrl veya ⌘ + S kaydeder. Sekme girinti yapar: önce Escape'e basın, ardından Tab ile ilerleyin.",
+      "hint": "Ctrl veya ⌘ + S kaydeder. Sekme girintiler: önce Escape'e basarak Sekme ile devam edin.",
       "hintText": "Ctrl veya ⌘ + S kaydeder.",
       "place": "Satır {line}, sütun {column}",
       "tooLarge": "{size} üzerindeki dosyalar bir bilgisayarda düzenlenir, ardından yeni bir sürüm olarak tekrar yüklenir.",
@@ -3849,16 +3875,19 @@
     "kind": "Cihaz",
     "kinds": {
       "mobile": "Telefon",
-      "extension": "Tarayıcı eklentisi"
+      "extension": "Tarayıcı eklentisi",
+      "cli": "Terminal"
     },
     "label": "Ad (isteğe bağlı)",
     "labelHelp": "Cihaz kendini adlandırana kadar cihazlarınızda gösterilir.",
     "create": "Eşleme kodu oluştur",
     "steps": {
       "mobile": "Bragnan uygulamasında 'Kodu tara' seçeneğini seçin ve bu QR kodunu tarayın, ardından uygulamanın aynı örnek anahtarını gösterdiğini kontrol edin.",
-      "extension": "Bragnan eklentisinde bu adresi ve kodu girin, ardından aynı örnek anahtarını gösterdiğini kontrol edin."
+      "extension": "Bragnan eklentisinde bu adresi ve kodu girin, ardından aynı örnek anahtarını gösterdiğini kontrol edin.",
+      "cli": "Bilgisayarınızda şu komutu çalıştırın. Kod göndermeden önce bu sunucunun anahtarını kontrol eder."
     },
     "qrAlt": "Bu Bragnan ile bir cihaz eşleştirmek için QR kodu",
+    "install": "Bragnan programı o bilgisayarda henüz yok mu? Kılavuz, Linux ve macOS'ta nasıl kurulacağını anlatıyor.",
     "server": "Sunucu",
     "code": "Tek kullanımlık kod",
     "copyCode": "Kodu kopyala",
@@ -4984,6 +5013,10 @@
       "parametric-part": {
         "title": "Bir 3B parça tasarlayın",
         "description": "CadQuery ile parametrik bir 3B parça tasarlar ve baskı veya işleme için STEP ve STL dosyalarını dışa aktarır."
+      },
+      "physics-simulation": {
+        "title": "Fizik simülasyonu",
+        "description": "MuJoCo ile hareket eden, düşen ve dokunan nesneleri ve makineleri simüle eder ve sonucu oynatılabilir bir 3D sahne olarak gösterir."
       },
       "picture-maker": {
         "title": "Bir Resim Oluştur",
@@ -7700,7 +7733,7 @@
       "mail_search": "E-posta ara",
       "mail_send": "Bir e-posta gönder",
       "read_file": "Dosyalar'da bir dosya oku",
-      "write_file": "Files'a bir metin dosyası yaz",
+      "write_file": "Dosyalar'da bir metin dosyası yazın",
       "recall": "Bellekte ara",
       "remember": "Bir şeyi hatırla",
       "run_code": "Kodu çalıştır",
@@ -7739,7 +7772,9 @@
       "workshop_run_online": "İnternet erişimiyle atölyede çalış",
       "workshop_batch": "Atölyede bir dizi çalıştırın",
       "research_mode": "Derin araştırma",
-      "share_progress": "İlerlemeyi paylaş"
+      "share_progress": "İlerlemeyi paylaş",
+      "about_bragnan": "Bragnan'ın neler yapabileceğine bakın",
+      "change_instance_setting": "Örnek ayarını değiştirin"
     },
     "about": {
       "addresses_create": "Size ulaşan bir takma ad veya geçici adres oluşturur.",
@@ -7808,7 +7843,7 @@
       "mail_search": "Posta kutunuzda gönderen, kelimeler veya tarihe göre e-posta arar.",
       "mail_send": "Hesabınızdan, onayınızdan sonra bir e-posta gönderir.",
       "read_file": "Dosyalarınızdan birinin metnini okur.",
-      "write_file": "Files'ınıza bir metin dosyası yazar veya bir dosyayı değiştirir.",
+      "write_file": "Dosyalarınıza bir metin dosyası yazar veya birini değiştirir.",
       "recall": "Hatırladıklarında ve belgelerinizde arama yapar.",
       "remember": "Sizin veya tanıdığınız kişiler hakkında bir bilgiyi, tercihi veya kararı saklar.",
       "run_code": "Hesaplama veya dönüştürme için kısa bir program çalıştırır, izole ve çevrimdışı.",
@@ -7821,6 +7856,7 @@
       "rename_topic": "Konuştuğunuz konuya başka bir başlık verir.",
       "show_in_app": "Doğru ekranı açar ve bir düğmeye veya ayara işaret eder, tıklamadan.",
       "view_help": "Bir cevapta grafik, harita, form ve daha fazlasının nasıl çizileceğini araştırır.",
+      "request_feature": "İsteğiniz gerektirdiğinde kapalı veya ayarlanmamış bir özellik ister, her zaman onayınızla.",
       "test_automation_script": "Bir otomasyonun programını bir kez dener, kimseye haber vermeden.",
       "update_automation_script": "Bir otomasyonun programının yeni bir sürümünü yazar, tekrar onaylanmak üzere.",
       "update_plan": "Daha uzun bir görevin adımlarını yazar ve ilerledikçe işaretler.",
@@ -7846,7 +7882,9 @@
       "workshop_run_online": "Atölyenizde internete de erişebilen komutları çalıştırır.",
       "workshop_batch": "Atölyenizde aynı komutu birçok değer için aynı anda, çevrimdışı olarak çalıştırır ve sonuçları bir tabloda toplar.",
       "research_mode": "İstek için derin araştırmayı nedeniyle birlikte açar veya kapatır.",
-      "share_progress": "Uzun bir isteğin nasıl gittiğini, çalışırken size bildirir."
+      "share_progress": "Uzun bir isteğin nasıl gittiğini, çalışırken size bildirir.",
+      "about_bragnan": "Bragnan'ın burada sunduklarını bilir ve size yolunu gösterir.",
+      "change_instance_setting": "Bir yönetici onayladığında bu Bragnan'daki herkes için bir ayarı değiştirir."
     },
     "details": {
       "addresses_create": "Bu sunucunun alan adında, ana adresinize ileten bir adres oluşturur: istediğiniz isimde bir takma ad veya örneğin bir kayıt için rastgele isimli geçici bir adres. Geçici olan, verilen süreden sonra (bir saatten {$addressDays} güne kadar) almayı durdurur. Her adresi var olmadan önce onaylarsınız.",
@@ -7915,7 +7953,7 @@
       "mail_search": "Gelen kutunuzda veya posta kutunuzun başka bir klasöründe, gönderen, kelimeler veya tarihlere göre, en yeniden en eskiye doğru arama yapar. Her e-postanın tarihini, gönderenini ve konusunu verir; hiçbir şey okunmuş olarak işaretlenmez.",
       "mail_send": "E-posta hesaplarınızdan birinden yeni bir e-posta veya yanıt gönderir. Her mesajı görür ve çıkmadan önce onaylarsınız.",
       "read_file": "Mesajınıza eklenmiş veya Dosyalarınızda saklanan bir dosyanın metnini, uzunsa birkaç bölüm halinde okur: metin dosyaları ve PDF, Word, Excel ve PowerPoint dosyaları ile e-postaların metni, bu sunucuda kendi işleminde çıkarılır. Görüntüler veya taranmış sayfaların resimleri değil.",
-      "write_file": "Files'ınıza bir metin dosyası (notlar, Markdown, kod, CSV, ayarlar) yazar veya oradaki bir dosyayı tamamen veya birkaç pasaj halinde değiştirir. Her değişiklik yeni bir sürümdür: önceki sürüm korunur ve Files'da ona geri dönebilirsiniz. Bir bağlantıyla paylaştığınız, çöp kutusundaki veya okunduğundan beri değişen bir dosyayı asla değiştirmez. PDF, ofis belgeleri veya resimler için uygun değildir.",
+      "write_file": "Dosyalarınıza bir metin dosyası (notlar, Markdown, kod, CSV, ayarlar) yazar veya orada olanı tamamen veya birkaç pasaj halinde değiştirir. Her değişiklik yeni bir sürümdür: önceki korunur ve Dosyalar'da ona geri dönebilirsiniz. Bir bağlantıyla paylaştığınız, çöp kutusundaki veya okunduğundan beri değişen bir dosyayı asla değiştirmez. PDF, ofis belgeleri veya resimler için değildir.",
       "recall": "Sizinle ilgili hatırladıklarını ve ona verdiğiniz belgeleri arayarak, daha önce söylediklerinizle yanıt verir. Her sonuç kaynağıyla birlikte gelir.",
       "remember": "Sizin veya tanıdığınız kişilerin kalıcı bir gerçeğini, tercihini, kararını veya yapma şeklini saklar. Yeni bir değer eskisinin yerini alır, örneğin yeni bir şehir. Parolalar, kart numaraları ve diğer sırlar asla burada saklanmaz ve Bellek'teki her şeyi düzeltebilir veya silebilirsiniz.",
       "run_code": "Verileri hesaplamak, dönüştürmek veya analiz etmek için kısa bir program (Python, Node.js veya Bash) çalıştırır. İzole edilmiştir: internet yok, kendisine verilenler dışında dosyalarınıza erişimi yok ve sonrasında hiçbir şey saklanmaz.",
@@ -7928,6 +7966,7 @@
       "rename_topic": "İstediğinizde, konuşmanızın konusunun başlığını, kartındaki ve geçmişteki başlığı değiştirir. Başka hiçbir şeyi değiştirmez ve konuyu Memory'de kendiniz yeniden adlandırabilirsiniz.",
       "show_in_app": "Size Bragnan'da bir şeyin nerede olduğunu gösterir: doğru ekranı açar ve düğmeyi veya ayarı, yanında birkaç kelimeyle vurgular. Sizin için asla tıklamaz.",
       "view_help": "Bragnan'da, bir cevaba eklemeden önce bir grafik, tablo, diyagram, harita, form veya başka bir çizimin nasıl yazıldığını okur. Sizin hiçbir şeyinizi okumaz, hiçbir şey göndermez ve hiçbir şeyi değiştirmez.",
+      "request_feature": "İsteğiniz burada kapalı veya ayarlanmamış bir şey gerektirdiğinde (kod çalıştırma, programlar için internet erişimi, tarayıcı, Rust uygulamaları, atölye, web araması, ses, sohbet uygulaması, bilim seti), vazgeçmek yerine onu ister. Her seferinde onaylarsınız. Bir yöneticiyseniz, onaylamak kod sanal alanının bir özelliğini bu Bragnan'daki herkes için açar; diğerleri için, size ekranlarının bağlantısını verir. Değilseniz, yöneticileriniz isteği gösterilen nedenle alır ve karar verir. Kendi kendine asla bir şeyi açamaz.",
       "test_automation_script": "Bir otomasyonun programını bir kez, izole bir şekilde ve yalnızca kendi sitelerine erişerek, ne yapacağını görmek için dener. Kimse bilgilendirilmez ve hiçbir şey saklanmaz.",
       "update_automation_script": "Bir otomasyonun programının yeni bir sürümünü yazar. Onayınızı bekler ve daha önce onayladığınız sürüm o zamana kadar çalışmaya devam eder.",
       "update_plan": "Daha uzun bir görevin adımlarını yazar, ekranda takip edersiniz ve çalışma ilerledikçe bunları işaretler veya değiştirirsiniz. Başka hiçbir şeye etki etmez.",
@@ -7953,7 +7992,9 @@
       "workshop_run_online": "Atölyenizde internete de erişebilen komutları çalıştırır, ancak yalnızca yöneticinin izin verdiği sitelere: örneğin bir proje veya dosya indirmek için. Önce sizi sorar, çünkü atölyedekiler daha sonra dışarı çıkabilir.",
       "workshop_batch": "Her bir değer kümesi için (parametre taraması, birçok dosyada aynı analiz, bir simülasyonun varyantları) bir komutu bir kez çalıştırır, sunucunun işlemcilerinde aynı anda birkaçını işler ve sonuçları bir tabloda gösterir. Atölyenin kendisi gibi, internet bağlantısı yoktur ve kopyalananlar, sunucu veya kasanız dışındaki dosyalarınıza erişimi yoktur. Bir dizi en fazla beş dakika sürer. Önceden sormaz, çünkü yaptığı hiçbir şey atölyeden çıkamaz.",
       "research_mode": "Çalışan isteğe, göründüğünden daha büyük olduğunda derin araştırma sınırlarını verir ve nedenini söyler: neden isteğin ayrıntılarındadır. Yalnızca sizin başlattığınız bir istek için, rolünüz derin araştırma içeriyorsa ve sistem Bragnan'ın başlatmasına izin veriyorsa. Bir kez kapattığınızda, Bragnan tekrar açamaz. Başka hiçbir şey üzerinde etkili olmaz.",
-      "share_progress": "Derin araştırma sırasında, şu ana kadar bulduklarının kısa bir notunu size gönderir: uygulamada ve isteğin geldiği sohbet uygulamasında. En fazla dakikada bir. Başka hiçbir şey üzerinde etkili olmaz."
+      "share_progress": "Derin araştırma sırasında, şu ana kadar bulduklarının kısa bir notunu size gönderir: uygulamada ve isteğin geldiği sohbet uygulamasında. En fazla dakikada bir. Başka hiçbir şey üzerinde etkili olmaz.",
+      "about_bragnan": "Bragnan'ın yaptıklarının listesini okur: hazır olanlar, kapalı veya ayarlanmamış olanlar, henüz bağlamadıklarınız ve rolünüzün izin vermedikleri. Hiçbir şeyi değiştirmez ve hesaplarınızın içeriğini görmez.",
+      "change_instance_setting": "Yöneticiler için: dosya boyutları, kişi başına alan, saklama süresi, oturum açma süreleri, istek limitleri, model yeniden denemeleri ve öğrenme. Her seferinde, her modda, şimdiki ve yeni değerle sorar. Şifrenizi veya anahtarınızı (oturum açma, ağ, güven, hizmetler, sohbet uygulamaları) isteyen şeyler asla bir konuşmadan değiştirilmez: size ekranın bağlantısını verir. Her değişiklik denetim günlüğündedir."
     }
   },
   "notFound": {
@@ -9087,6 +9128,7 @@
       "r": "R",
       "ml": "Makine öğrenmesi",
       "cad": "3B ve CAD",
+      "simulation": "Fizik ve robotlar",
       "cfd": "Akışkan simülasyonu",
       "chemistry": "Kimya ve malzemeler",
       "biology": "Biyoloji",
@@ -9104,6 +9146,7 @@
       "r": "R dili, tidyverse, data.table, R Markdown, karma modeller (lme4) ve sağkalım analizi ile birlikte.",
       "ml": "Modelleri eğitme ve değerlendirme: scikit-learn, XGBoost, LightGBM ve PyTorch, işlemci üzerinde.",
       "cad": "CadQuery ile STEP ve STL olarak kaydedilen parametrik parçalar ve Gmsh, trimesh ve meshio ile ağlar.",
+      "simulation": "MuJoCo ile hareket eden ve dokunan nesnelerin, makinelerin ve robotların simülasyonları ve bir robotun bunlarda işlemci üzerinde Gymnasium ve PyTorch ile öğrendikleri.",
       "cfd": "OpenFOAM ile akış simülasyonu, Gmsh ile ağlar, PyVista ile sonuçların okunması. Yalnızca x86 işlemciler için.",
       "chemistry": "Moleküller ve malzemeler: RDKit, Open Babel, ASE ve pymatgen.",
       "biology": "Diziler, hizalamalar ve varyantlar: Biopython, scikit-bio, pysam, samtools, bcftools ve minimap2.",

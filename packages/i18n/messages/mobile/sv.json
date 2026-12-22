@@ -166,6 +166,22 @@
       "warning": "Försiktig",
       "danger": "Fara",
       "neutral": "Tips"
+    },
+    "scene": {
+      "title": "3D-scen",
+      "play": "Spela",
+      "pause": "Pausa",
+      "moment": "Ögonblick i scenen",
+      "nearer": "Närmare",
+      "farther": "Längre bort",
+      "firstView": "Tillbaka till första vyn",
+      "gone": "Denna fil finns inte längre i Filer.",
+      "broken": "Denna fil kan inte visas i 3D.",
+      "tooLarge": "Denna fil är för stor för att visas här. Ladda ner den för att öppna i ett 3D-program.",
+      "noWebGL": "Denna webbläsare kan inte rita denna scen i 3D. Aktivera grafikaccelerationen eller öppna Bragnan i en annan webbläsare.",
+      "onAnother": "Denna modell är för detaljerad för telefonens egen vy. Öppna den med en annan app, eller i Bragnan på en dator.",
+      "open": "Öppna med en annan app",
+      "turn": "Dra ett finger för att vända på den."
     }
   },
   "pick": {
@@ -249,7 +265,7 @@
     "leaveBody": "Det du skrev sedan senaste sparandet går förlorat.",
     "leave": "Lämna",
     "changedTitle": "Denna fil har ändrats",
-    "changedBody": "En ny version har sparats sedan du öppnade den. Din är inte sparad än: ta den nya, eller spara din som den senaste. Båda finns kvar i filens versioner.",
+    "changedBody": "En ny version har sparats sedan du öppnade den. Din version är ännu inte sparad: ta den nya, eller spara din som den senaste. Båda finns kvar i filens versioner.",
     "takeTheirs": "Ta den nya",
     "saveMine": "Spara min"
   },

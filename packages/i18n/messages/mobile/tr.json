@@ -166,6 +166,22 @@
       "warning": "Dikkat",
       "danger": "Tehlike",
       "neutral": "İpucu"
+    },
+    "scene": {
+      "title": "3D sahne",
+      "play": "Oynat",
+      "pause": "Duraklat",
+      "moment": "Sahnenin anı",
+      "nearer": "Yakınlaştır",
+      "farther": "Uzaklaştır",
+      "firstView": "İlk görünüme dön",
+      "gone": "Bu dosya artık Dosyalar'da değil.",
+      "broken": "Bu dosya 3D olarak gösterilemiyor.",
+      "tooLarge": "Bu dosya burada gösterilemeyecek kadar büyük. 3D programında açmak için indirin.",
+      "noWebGL": "Bu tarayıcı bu sahneyi 3D olarak çizemiyor. Grafik hızlandırmasını açın veya Bragnan'ı başka bir tarayıcıda açın.",
+      "onAnother": "Bu model, telefonun kendi görünümü için çok ayrıntılı. Başka bir uygulamayla veya bilgisayarda Bragnan'da açın.",
+      "open": "Başka bir uygulamayla açın",
+      "turn": "Çevirmek için bir parmağınızı kaydırın."
     }
   },
   "pick": {
@@ -240,18 +256,18 @@
     "root": "Dosyalar",
     "open": "{name} dosyasını aç",
     "size": "{size} · {date}",
-    "edit": "Düzenle",
-    "editNamed": "Düzenle {name}",
+    "edit": "Düzenleyin",
+    "editNamed": "{name} dosyasını düzenleyin",
     "textOf": "{name} metni",
     "saved": "{version} sürümü olarak kaydedildi.",
     "notUtf8": "Bu dosya UTF-8 ile yazılmamış: burada düzenlemek dosyaya zarar verir.",
-    "leaveTitle": "Kaydetmeden çıkılsın mı?",
-    "leaveBody": "Son kaydettiğinizden beri yazdıklarınız kaybolacak.",
-    "leave": "Çık",
+    "leaveTitle": "Kaydetmeden çıkmak istiyor musunuz?",
+    "leaveBody": "Son kayıttan beri yazdıklarınız kaybolacak.",
+    "leave": "Çıkın",
     "changedTitle": "Bu dosya değişti",
     "changedBody": "Siz dosyayı açtıktan sonra yeni bir sürüm kaydedildi. Sizinki henüz kaydedilmedi: yenisini alın veya kendinizinkini en yeni olarak kaydedin. Her ikisi de dosyanın sürümlerinde kalır.",
-    "takeTheirs": "Yenisini al",
-    "saveMine": "Benimkini kaydet"
+    "takeTheirs": "Yenisini alın",
+    "saveMine": "Kendiminkini kaydedin"
   },
   "memory": {
     "title": "Hafıza",

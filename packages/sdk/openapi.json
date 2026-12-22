@@ -7,7 +7,7 @@
       "name": "Apache-2.0",
       "identifier": "Apache-2.0"
     },
-    "version": "0.6.0"
+    "version": "0.6.1"
   },
   "paths": {
     "/.well-known/bragnan": {
@@ -11415,6 +11415,19 @@
               ],
               "format": "uuid"
             }
+          },
+          {
+            "name": "base",
+            "in": "query",
+            "description": "With `replace`: the version the new one was written from. When the file has another one by\nnow, nothing is saved and the answer is 409, with the code `changed`.",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32"
+            }
           }
         ],
         "requestBody": {
@@ -11438,6 +11451,15 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/FileEntry"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -20666,7 +20688,7 @@
         "tags": [
           "runs"
         ],
-        "summary": "Server-Sent Events: persisted events (`id` = seq, resumable with `Last-Event-ID` or `?after=`)\ninterleaved with ephemeral `message.delta` events. The stream ends after the terminal status.",
+        "summary": "Server-Sent Events: persisted events (`id` = seq, resumable with `Last-Event-ID` or `?after=`)\ninterleaved with `message.delta` events, the answer being written: a piece of it (`text`) to add,\nor all of it so far when `whole` is true, for a reader who comes in the middle of it. The stream ends\nafter the terminal status.",
         "operationId": "streamRunEvents",
         "parameters": [
           {
@@ -29653,7 +29675,7 @@
           },
           "can_remember": {
             "type": "boolean",
-            "description": "False for critical tools: the answer counts for this call only."
+            "description": "False when the answer counts for this call only: critical tools, and what is asked because of\nwhat the request read."
           },
           "created_at": {
             "type": "string",
@@ -29679,14 +29701,14 @@
               "string",
               "null"
             ],
-            "description": "`outside_content` when asked because the request had read outside content (a web page, an\nemail, another service's answer) before this outgoing action, though the person's rules\nwould have let it run; absent when the tool's own rule asked."
+            "description": "`outside_content` when asked because the request had read outside content (a web page, an\nemail, another service's answer) before this outgoing action, though the person's rules\nwould have let it run; `unknown_address` when, after such content, it wants to open an address\nthat nobody gave it; absent when the tool's own rule asked."
           },
           "remember": {
             "type": [
               "string",
               "null"
             ],
-            "description": "`once`, `day` or `always` once answered."
+            "description": "`once`, `site`, `day` or `always` once answered."
           },
           "risk": {
             "type": "string",
@@ -29695,6 +29717,13 @@
           "run_id": {
             "type": "string",
             "format": "uuid"
+          },
+          "site": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The site of that address, for `unknown_address`: `remember: \"site\"` accepts it for the rest of the\nrequest."
           },
           "status": {
             "type": "string",
@@ -30623,7 +30652,7 @@
         "properties": {
           "learning": {
             "type": "string",
-            "description": "What the assistant does with what it learns: `propose` or `apply`."
+            "description": "What the assistant does with what it learns: `mode`, as free with it as with the rest."
           },
           "mode": {
             "$ref": "#/components/schemas/AutonomyMode"
@@ -30646,7 +30675,8 @@
           "ask_pay",
           "ask_reveal",
           "ask_erase",
-          "ask_outside"
+          "ask_outside",
+          "ask_open"
         ],
         "properties": {
           "admins": {
@@ -30656,6 +30686,10 @@
           "ask_erase": {
             "type": "boolean",
             "description": "… before deleting for good."
+          },
+          "ask_open": {
+            "type": "boolean",
+            "description": "… before opening, in such a request, an address that nobody gave it: neither the person nor what\nit read."
           },
           "ask_outside": {
             "type": "boolean",
@@ -33602,7 +33636,7 @@
               "string",
               "null"
             ],
-            "description": "`once` (default), `day` or `always`. Only `once` is accepted for critical tools."
+            "description": "`once` (default), `day` or `always`; `site` for an approval with a site. Only `once` is accepted\nfor critical tools."
           }
         }
       },
@@ -34835,7 +34869,7 @@
         "properties": {
           "accept": {
             "type": "boolean",
-            "description": "Turn it on for everyone, or leave it off."
+            "description": "Turn it on for everyone, or leave it off. For what is set up on a screen (the web search, a chat\napp…), says that it is there now."
           }
         }
       },
@@ -36381,7 +36415,7 @@
           },
           "learning": {
             "type": "string",
-            "description": "What the assistant does with what it learns now: `off`, `propose` or `apply`."
+            "description": "What the assistant does with what it learns now: `mode`, or the same for everyone: `off`,\n`propose`, `apply` or `all`."
           },
           "learning_changeable": {
             "type": "boolean",
@@ -44668,13 +44702,17 @@
       },
       "SandboxFeature": {
         "type": "string",
-        "description": "What may be off on an instance.",
+        "description": "What may be off, or not set up, on an instance.",
         "enum": [
           "code",
           "internet",
           "browser",
           "app_builds",
-          "workshop"
+          "workshop",
+          "search",
+          "voice",
+          "chat_app",
+          "kit"
         ]
       },
       "SandboxFeatures": {
@@ -45961,7 +45999,7 @@
         "properties": {
           "instance": {
             "type": "string",
-            "description": "What the instance does with what is learned: `off`, `propose` or `apply`."
+            "description": "What the instance does with what is learned from this person: `off`, `propose`, `apply` or\n`all`."
           },
           "mode": {
             "type": "string",

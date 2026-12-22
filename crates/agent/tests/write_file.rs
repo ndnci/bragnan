@@ -137,7 +137,7 @@ async fn text_files_are_written_and_changed_as_versions() {
         .await;
     for (args, expected) in [
         (
-            json!({ "file_id": id_text, "changes": [{ "find": "one", "replace": "" }] }),
+            json!({ "file_id": id_text, "changes": [{ "find": "nowhere", "replace": "" }] }),
             "not in the file",
         ),
         (

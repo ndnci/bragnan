@@ -40,9 +40,9 @@ use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use zeroize::Zeroizing;
 
-use crate::given::site;
 use crate::browser_recording as recording;
 use crate::browser_sessions::{self as sessions, Control, DriverError};
+use crate::given::site;
 use crate::purchases;
 
 use super::{Effect, Refusal, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};

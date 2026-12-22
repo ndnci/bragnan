@@ -169,9 +169,9 @@ async fn requests_are_sent_seen_and_answered() {
     assert_eq!(s, StatusCode::OK);
     assert_eq!(list().await.1.as_array().unwrap().len(), 1);
 
-    // The sandbox itself is installed in Administration, Server.
+    // The sandbox itself is installed in Administration, Server: here it is there already.
     let (s, _) = i.ask("POST", "/admin/sandbox/requests/code", answer(true)).await;
-    assert_eq!(s, StatusCode::CONFLICT);
+    assert_eq!(s, StatusCode::OK);
 }
 
 #[tokio::test]

@@ -166,6 +166,22 @@
       "warning": "Careful",
       "danger": "Danger",
       "neutral": "Tip"
+    },
+    "scene": {
+      "title": "3D scene",
+      "play": "Play",
+      "pause": "Pause",
+      "moment": "Moment of the scene",
+      "nearer": "Closer",
+      "farther": "Farther",
+      "firstView": "Back to the first view",
+      "gone": "This file is no longer in Files.",
+      "broken": "This file cannot be shown in 3D.",
+      "tooLarge": "This file is too large to be shown here. Download it to open it in a 3D program.",
+      "noWebGL": "This browser cannot draw this scene in 3D. Turn on its graphics acceleration, or open Bragnan in another browser.",
+      "onAnother": "This model is too detailed for the phone’s own view. Open it with another app, or in Bragnan on a computer.",
+      "open": "Open with another app",
+      "turn": "Slide a finger to turn it around."
     }
   },
   "pick": {

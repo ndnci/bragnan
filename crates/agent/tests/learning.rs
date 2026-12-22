@@ -340,7 +340,7 @@ async fn one_text_for_two_skills_is_always_the_persons_decision() {
 #[tokio::test]
 async fn applying_everything_changes_the_skills_of_the_person_too() {
     let db = fresh_db().await;
-    let me = common::seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let me = common::seed(&db, Uuid::now_v7(), "ada@example.test", true).await;
     let mine = write(&db, me, "my-review", "user", "1. List tasks.").await;
     let run = ask(&db, me, "Do my weekly review").await;
     let origin = Origin {

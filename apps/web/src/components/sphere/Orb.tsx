@@ -5,7 +5,7 @@ import { useReducedMotion } from "@mantine/hooks";
 import { useId, useRef, type KeyboardEvent, type PointerEvent, type Ref, type RefObject } from "react";
 import type { OrbSpin } from "@/lib/orbSpin";
 import { useUi, type PresenceState } from "@/lib/store";
-import { useWebGL } from "../universe/Universe";
+import { useWebGL } from "@/lib/webgl";
 import { sphereTargets, stateColors, type SphereTheme } from "./states";
 
 /** Further than this, the hand turns the sphere; nearer, it was a click (pixels). */
