@@ -286,12 +286,10 @@ pub async fn renew(
     let (workspace_id, may_give_role) = row.ok_or_else(Error::not_found)?;
     match workspace_id {
         None if !manages_people => return Err(Capability::People.refusal()),
-        None => {}
-        Some(ws) => {
-            if !matches!(my_role(tx, scope, ws).await?.0, Role::Owner | Role::Admin) {
-                return Err(Error::forbidden());
-            }
+        Some(ws) if !matches!(my_role(tx, scope, ws).await?.0, Role::Owner | Role::Admin) => {
+            return Err(Error::forbidden());
         }
+        _ => {}
     }
     if !may_give_role {
         return Err(Error::field("account_role_id", "role_above_yours"));
