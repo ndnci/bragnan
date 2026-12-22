@@ -119,7 +119,12 @@ fn find(units: &[&'static Unit], query: &str) -> Vec<&'static Unit> {
         .iter()
         .map(|u| {
             let name = format!("{} {}", u.id.replace('_', " "), texts::name("en", u)).to_lowercase();
-            let about = texts::about(u).to_lowercase();
+            let fields = u.fields.iter().filter_map(|f| texts::field("en", u, f));
+            let about = std::iter::once(texts::about(u))
+                .chain(fields)
+                .collect::<Vec<_>>()
+                .join(" ")
+                .to_lowercase();
             let score = words
                 .iter()
                 .map(|w| w.strip_suffix('s').unwrap_or(w))

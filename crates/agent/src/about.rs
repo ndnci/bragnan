@@ -137,6 +137,7 @@ pub const THINGS: &[Thing] = &[
     thing("Science kits", "/admin/kits", "Software for everyone's workshop: data, R, CAD and 3D parts, simulation (OpenFOAM), chemistry, biology, maps, LaTeX. Administrators install each one; ask for one with request_feature `kit`.").needs(Needs::Feature(Feature::Workshop)).role(Capability::Workshop),
     // What is kept.
     thing("Files", "/files", "Folders, versions, trash, favourites, automatic sorting, links to share a file. Text files (notes, Markdown, code, .env) are edited in place."),
+    thing("Storage", "/account/storage", "How much space the person's files take, and where new ones are stored: this server's disk or an S3-compatible storage."),
     thing("Memory", "/memory", "What Bragnan remembers, topics, people, documents and the graph of knowledge. All of it can be read, corrected and deleted."),
     thing("Vault", "/vault", "Passwords, keys and cards, encrypted. Bragnan uses them without seeing them. Import from other password managers."),
     thing("Payments and virtual cards", "/vault/payments", "Purchase rules and spending limits, and virtual cards made for one purchase with a card issuer.").needs(Needs::Account(Account::CardIssuer)).role(Capability::Payments),
