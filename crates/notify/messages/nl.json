@@ -30,7 +30,11 @@
     "Internettoegang voor programma's",
     "De browser",
     "Apps in Rust",
-    "De werkplaats"
+    "De werkplaats",
+    "Zoeken op het web",
+    "Spraak op deze server",
+    "Een chatapp",
+    "Een wetenschapskit"
   ],
   "feature_request_title": "{name} vraagt om een functie: {feature}",
   "feature_request_body": "Zet het aan of wijs af in Beheer, Instantie: het verzoek staat bovenaan in Code sandbox.",

@@ -899,7 +899,6 @@
       "requests": {
         "title": "İstənilən: {feature}",
         "someone": "Kimsə",
-        "installFirst": "Kod qum qutusu İdarəetmə, Server bölməsindən quraşdırılır. İstəyən şəxslərə quraşdırıldıqdan sonra bildirilir.",
         "accept": "Hamı üçün yandırın",
         "decline": "Rədd et",
         "accepted": "Yandırıldı: {feature}. İstəyən şəxslərə bildirilir.",
@@ -7786,7 +7785,6 @@
       "rename_topic": "Söhbət etdiyiniz mövzuya başqa bir başlıq verir.",
       "show_in_app": "Düzgün ekranı açır və düyməyə və ya tənzimləməyə işarə edir, klikləmədən.",
       "view_help": "Cavabda diaqram, xəritə, forma və daha çox şeyin necə çəkiləcəyini öyrənir.",
-      "request_feature": "Sorğunuz tələb etdikdə söndürülmüş bir funksiya istəyir, həmişə sizin razılığınızla.",
       "test_automation_script": "Avtomatlaşdırmanın proqramını bir dəfə sınayır, heç kimi xəbərdar etmədən.",
       "update_automation_script": "Avtomatlaşdırmanın proqramının yeni versiyasını yazır, yenidən təsdiq edilməsi üçün.",
       "update_plan": "Daha uzun bir tapşırığın addımlarını yazır və irəlilədikcə onları işarələyir.",
@@ -7893,7 +7891,6 @@
       "rename_topic": "Söhbətinizin mövzusunun başlığını, onun kartındakı və tarixçədəki başlığı, siz istədikdə dəyişdirir. Başqa heç nəyi dəyişmir və mövzunu Yaddaşda özünüz də yenidən adlandıra bilərsiniz.",
       "show_in_app": "Bragnan'da bir şeyin harada olduğunu göstərir: düzgün ekranı açır və düyməni və ya parametri, yanında bir neçə sözlə vurğulayır. Heç vaxt sizin üçün klik etmir.",
       "view_help": "Bragnan daxilində, cavaba yerləşdirməzdən əvvəl diaqram, cədvəl, sxem, xəritə, forma və ya digər rəsmin necə yazıldığını oxuyur. Sizin heç bir məlumatınızı oxumur, heç nə göndərmir və heç nəyi dəyişmir.",
-      "request_feature": "Sorğunuz burada söndürülmüş bir funksiya tələb etdikdə (kod işlətmə, proqramlar üçün internetə giriş, brauzer, Rust proqramları, emalatxana), o, təslim olmaq əvəzinə onu istəyir. Hər dəfə siz təsdiq edirsiniz. Əgər siz idarəçisinizsə, təsdiq funksiyanı bu Bragnandakı hamı üçün yandırır. Əgər siz idarəçi deyilsinizsə, idarəçiləriniz səbəb göstərilməklə sorğunu alır və qərar verir. Heç vaxt öz-özünə bir şeyi yandıra bilməz.",
       "test_automation_script": "Avtomatlaşdırmanın proqramını bir dəfə, təcrid olunmuş şəkildə və yalnız öz saytlarına çataraq, nə edəcəyini görmək üçün sınayır. Heç kimə xəbər verilmir və heç nə saxlanmır.",
       "update_automation_script": "Avtomatlaşdırmanın proqramının yeni versiyasını yazır. Təsdiqinizi gözləyir və əvvəl təsdiq etdiyiniz versiya o vaxta qədər işləməyə davam edir.",
       "update_plan": "Daha uzun bir tapşırığın addımlarını yazır, siz onu ekranda izləyir və iş davam etdikcə onları işarələyir və ya dəyişirsiniz. Başqa heç nəyə təsir etmir.",

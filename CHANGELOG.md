@@ -11,6 +11,17 @@ its Conventional Commits.
   chat apps. **Another answer…** lets you write your own.
 - In a form, a few options are all in view, as radio buttons or boxes to tick, instead of in a list to open.
 
+### Your assistant knows Bragnan
+- **Ask it what Bragnan can do**: it knows every feature, whether it is ready, off or not set up for you, and how to
+  get it. It no longer says that something is not possible when it only has to be turned on.
+- **Its answers link to the screens of the app**, which open in place. From a chat app, the link opens your
+  Bragnan.
+- **Administrators change settings of the instance by asking**: file sizes, retention, limits of requests and
+  others. The assistant asks each time, with the value now and the new one. What needs a key or a password
+  stays on its screen.
+- When web search, voice, a chat app or a science kit is missing, it offers to ask your administrators, as it did
+  for the code sandbox.
+
 ### Talking to your assistant
 - **Refresh the page or close the browser whenever you like**: the request goes on, as before, and what was
   already written of the answer is now there when you come back.

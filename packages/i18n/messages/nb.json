@@ -899,7 +899,6 @@
       "requests": {
         "title": "Spurt om: {feature}",
         "someone": "Noen",
-        "installFirst": "Kodesandkassen installeres fra Administrasjon, Server. De som spurte blir informert når den er på plass.",
         "accept": "Slå på for alle",
         "decline": "Avslå",
         "accepted": "Slått på: {feature}. De som spurte blir informert.",
@@ -7824,7 +7823,6 @@
       "rename_topic": "Gir emnet du snakker om en annen tittel.",
       "show_in_app": "Åpner riktig skjerm og peker på en knapp eller en innstilling, uten å klikke.",
       "view_help": "Slår opp hvordan du tegner et diagram, et kart, et skjema og mer i et svar.",
-      "request_feature": "Ber om en funksjon som er av når forespørselen din trenger det, alltid med din godkjenning.",
       "test_automation_script": "Prøver en automatiserings program én gang, uten å varsle noen.",
       "update_automation_script": "Skriver en ny versjon av en automatiserings program, for å godkjenne på nytt.",
       "update_plan": "Skriver trinnene i en lengre oppgave og krysser dem av etter hvert.",
@@ -7932,7 +7930,6 @@
       "rename_topic": "Endrer tittelen på emnet i samtalen din, tittelen på kortet og i historikken, når du ber om det. Det endrer ingenting annet, og du kan selv gi nytt navn til emnet i Minne.",
       "show_in_app": "Viser deg hvor noe er i Bragnan: åpner riktig skjerm og fremhever knappen eller innstillingen, med noen få ord ved siden av. Den klikker aldri for deg.",
       "view_help": "Leser, i Bragnan selv, hvordan et diagram, en tabell, et kart, et skjema eller en annen tegning skrives før det legges inn i et svar. Den leser ingenting av ditt, sender ingenting og endrer ingenting.",
-      "request_feature": "Når forespørselen din trenger en funksjon som er av her (kjøre kode, internettilgang for programmer, nettleseren, apper i Rust, verkstedet), ber den om det i stedet for å gi opp. Du godkjenner hver gang. Hvis du er administrator, slår godkjenning funksjonen på for alle på denne Bragnan. Hvis du ikke er det, mottar administratorene dine forespørselen med den viste grunnen, og bestemmer. Den kan aldri slå på noe av seg selv.",
       "test_automation_script": "Prøver programmet til en automatisering én gang, isolert og når bare sine egne nettsteder, for å se hva det ville gjøre. Ingen blir varslet og ingenting lagres.",
       "update_automation_script": "Skriver en ny versjon av programmet til en automatisering. Den venter på godkjenningen din, og versjonen du godkjente før fortsetter å kjøre inntil da.",
       "update_plan": "Skriver stegene til en lengre oppgave, som du følger på skjermen, og haker dem av eller endrer dem mens arbeidet pågår. Den påvirker ingenting annet.",

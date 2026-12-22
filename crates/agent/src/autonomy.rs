@@ -25,8 +25,8 @@ pub enum Stake {
     Reveal,
     /// It deletes for good.
     Erase,
-    /// The answer has to be the person's: it changes what the assistant may do (ADR-0091), or asking
-    /// them is all it does. No setting answers for them.
+    /// The answer has to be the person's: it changes what the assistant may do (ADR-0091) or a setting
+    /// for everyone (ADR-0111), or asking them is all it does. No setting answers for them.
     Person,
 }
 
@@ -34,7 +34,9 @@ pub enum Stake {
 pub fn stake(def: &ToolDef, args: Option<&Value>) -> Option<Stake> {
     let arg = |name: &str| args.and_then(|a| a[name].as_str());
     match def.name {
-        "request_feature" | crate::tools::browser::HANDOVER => Some(Stake::Person),
+        "request_feature" | crate::tools::instance_settings::CHANGE | crate::tools::browser::HANDOVER => {
+            Some(Stake::Person)
+        }
         "card_issue" => Some(Stake::Pay),
         "browser_act" if arg("action") == Some("pay") => Some(Stake::Pay),
         "find_credentials" if arg("for") == Some("payment") => Some(Stake::Pay),

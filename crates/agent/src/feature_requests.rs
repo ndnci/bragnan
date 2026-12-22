@@ -3,8 +3,14 @@
 //! an administrator turns it on from the conversation, anyone else sends the administrators a
 //! request, which they accept or decline in one click. Nothing here turns a feature on without an
 //! administrator: the database refuses it (`set_sandbox_features`).
+//!
+//! A few features are not switched on but set up, on a screen of Administration (ADR-0111): the sandbox
+//! itself, a web search service, the voice service, a chat app, a science kit. Administrators are sent
+//! there, and the others ask them the same way.
 
 use bragnan_core::access::Capability;
+use bragnan_core::app_links;
+use bragnan_core::config::Config;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err, sqlx};
 use bragnan_notify::{New, Priority, notify_system, text};
@@ -20,7 +26,7 @@ use crate::sandbox_features::{self as features, Features};
 /// The longest note kept with a request.
 pub const MAX_NOTE: usize = 500;
 
-/// What may be off on an instance.
+/// What may be off, or not set up, on an instance.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, utoipa::ToSchema)]
 #[serde(rename_all = "snake_case")]
 #[schema(as = SandboxFeature)]
@@ -31,15 +37,27 @@ pub enum Feature {
     Browser,
     AppBuilds,
     Workshop,
+    /// A service that searches the web.
+    Search,
+    /// Speech, on this server.
+    Voice,
+    /// A chat app to talk to Bragnan from.
+    ChatApp,
+    /// A science kit in everyone's workshop.
+    Kit,
 }
 
 impl Feature {
-    pub const ALL: [Self; 5] = [
+    pub const ALL: [Self; 9] = [
         Self::Code,
         Self::Internet,
         Self::Browser,
         Self::AppBuilds,
         Self::Workshop,
+        Self::Search,
+        Self::Voice,
+        Self::ChatApp,
+        Self::Kit,
     ];
 
     pub fn as_str(self) -> &'static str {
@@ -49,6 +67,10 @@ impl Feature {
             Self::Browser => "browser",
             Self::AppBuilds => "app_builds",
             Self::Workshop => "workshop",
+            Self::Search => "search",
+            Self::Voice => "voice",
+            Self::ChatApp => "chat_app",
+            Self::Kit => "kit",
         }
     }
 
@@ -64,6 +86,10 @@ impl Feature {
             Self::Browser => "a browser to read and use web pages",
             Self::AppBuilds => "building apps in Rust",
             Self::Workshop => "the workshop, where software is installed and kept",
+            Self::Search => "searching the web",
+            Self::Voice => "speech on this server",
+            Self::ChatApp => "talking to you from a chat app",
+            Self::Kit => "a science kit in the workshop",
         }
     }
 
@@ -73,22 +99,53 @@ impl Feature {
         text::texts(locale).features[at]
     }
 
-    /// Whether it is on. `installed`: the instance has a code sandbox.
-    pub fn is_on(self, on: Features, installed: bool) -> bool {
-        installed
-            && match self {
-                Self::Code => true,
-                Self::Internet => on.internet,
-                Self::Browser => on.browser,
-                Self::AppBuilds => on.app_builds,
-                Self::Workshop => on.workshop,
-            }
+    /// A feature of the code sandbox, turned on from a conversation once the sandbox is there.
+    pub fn in_sandbox(self) -> bool {
+        matches!(
+            self,
+            Self::Internet | Self::Browser | Self::AppBuilds | Self::Workshop
+        )
+    }
+
+    /// Where an administrator sets it up, for what no approval turns on: the section and its address.
+    pub fn set_up_in(self) -> Option<(&'static str, &'static str)> {
+        let section = match self {
+            Self::Code | Self::Voice => "server",
+            Self::Search => "services",
+            Self::ChatApp => "chatApps",
+            Self::Kit => "kits",
+            _ => return None,
+        };
+        app_links::section(section).map(|path| (section, path))
+    }
+
+    /// What the role of an administrator must cover to set it up or turn it on.
+    pub fn capability(self) -> Capability {
+        self.set_up_in()
+            .and_then(|(section, _)| crate::settings_catalog::needs(section))
+            .unwrap_or(Capability::Features)
+    }
+
+    /// Whether it is on. A chat app and a kit are one among many: an administrator says when the one
+    /// asked for is there.
+    pub fn is_on(self, here: &Here) -> bool {
+        let on = here.features;
+        match self {
+            Self::Code => here.sandbox,
+            Self::Internet => here.sandbox && on.internet,
+            Self::Browser => here.sandbox && on.browser,
+            Self::AppBuilds => here.sandbox && on.app_builds,
+            Self::Workshop => here.sandbox && on.workshop,
+            Self::Search => here.setup.search,
+            Self::Voice => here.setup.voice,
+            Self::ChatApp | Self::Kit => false,
+        }
     }
 
     /// `on` with this one too, and what it needs.
     pub fn added_to(self, on: Features) -> Features {
         match self {
-            Self::Code => on,
+            Self::Code | Self::Search | Self::Voice | Self::ChatApp | Self::Kit => on,
             Self::Internet => Features { internet: true, ..on },
             // The browser reaches pages through the sandbox's internet access.
             Self::Browser => Features {
@@ -106,7 +163,7 @@ impl Feature {
 
     fn image(self) -> Option<Image> {
         match self {
-            Self::Code | Self::Internet => None,
+            Self::Code | Self::Internet | Self::Search | Self::Voice | Self::ChatApp | Self::Kit => None,
             Self::Browser => Some(Image::Browser),
             Self::AppBuilds => Some(Image::Build),
             Self::Workshop => Some(Image::Workshop),
@@ -136,14 +193,60 @@ impl Feature {
     }
 }
 
-/// The features that are off, the sandbox itself first: without it, no other matters.
-pub fn off(on: Features, installed: bool) -> Vec<Feature> {
-    if !installed {
-        return vec![Feature::Code];
+/// What the instance has besides the features of the sandbox.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Setup {
+    /// A web search service.
+    pub search: bool,
+    /// The voice service.
+    pub voice: bool,
+    /// The chat apps people can talk to their assistant from, by name.
+    pub chat_apps: Vec<&'static str>,
+}
+
+impl Setup {
+    pub fn new(cfg: &Config, chats: &bragnan_channels::Clients) -> Self {
+        Self {
+            search: cfg.research_sources.web.is_some(),
+            voice: cfg.voice.is_some(),
+            chat_apps: chats
+                .all()
+                .map(|c| c.channel().about())
+                .filter(|a| a.two_way)
+                .map(|a| a.title)
+                .collect(),
+        }
     }
-    Feature::ALL
-        .into_iter()
-        .filter(|f| !f.is_on(on, installed))
+}
+
+/// What is on for the instance.
+#[derive(Debug, Clone, Default)]
+pub struct Here {
+    pub features: Features,
+    /// It has a code sandbox.
+    pub sandbox: bool,
+    pub setup: Setup,
+}
+
+/// The features whose absence changes how a request is answered, for the instructions: those of the
+/// sandbox (the sandbox itself first: without it, no other matters) and the web search. What else is
+/// not set up is told by `about_bragnan` when it is asked.
+pub fn off(here: &Here) -> Vec<Feature> {
+    let sandbox: &[Feature] = if here.sandbox {
+        &[
+            Feature::Internet,
+            Feature::Browser,
+            Feature::AppBuilds,
+            Feature::Workshop,
+        ]
+    } else {
+        &[Feature::Code]
+    };
+    sandbox
+        .iter()
+        .copied()
+        .chain([Feature::Search])
+        .filter(|f| !f.is_on(here))
         .collect()
 }
 
@@ -248,6 +351,15 @@ pub async fn ask(db: &Db, scope: Scope, feature: Feature, note: &str) -> Result<
 /// Declines the open requests for `feature` and tells who asked. Administrators only: the
 /// database lets nobody else see or change them.
 pub async fn decline(db: &Db, scope: Scope, feature: Feature) -> Result<(), Error> {
+    answer(db, scope, feature, false).await
+}
+
+/// Says that what was asked for is there, once an administrator set it up.
+pub async fn done(db: &Db, scope: Scope, feature: Feature) -> Result<(), Error> {
+    answer(db, scope, feature, true).await
+}
+
+async fn answer(db: &Db, scope: Scope, feature: Feature, on: bool) -> Result<(), Error> {
     let mut tx = db.scoped(scope).await?;
     if !bragnan_db::can(&mut tx, Capability::Features).await? {
         return Err(Error::new(
@@ -256,11 +368,12 @@ pub async fn decline(db: &Db, scope: Scope, feature: Feature) -> Result<(), Erro
         ));
     }
     let asked: Vec<(Uuid, Uuid)> = sqlx::query_as(
-        "UPDATE feature_requests SET status = 'declined', decided_by = $2, decided_at = now()
+        "UPDATE feature_requests SET status = $3, decided_by = $2, decided_at = now()
           WHERE feature = $1 AND status = 'pending' RETURNING id, user_id",
     )
     .bind(feature.as_str())
     .bind(scope.user_id)
+    .bind(if on { "accepted" } else { "declined" })
     .fetch_all(&mut *tx)
     .await
     .map_err(db_err)?;
@@ -274,24 +387,31 @@ pub async fn decline(db: &Db, scope: Scope, feature: Feature) -> Result<(), Erro
                 target_type: Some("feature"),
                 target_id: Some(feature.as_str().to_owned()),
                 metadata: json!({ "requests": asked.len() }),
-                ..AuditEntry::new("admin.sandbox.requests_declined", "success")
+                ..AuditEntry::new(
+                    if on {
+                        "admin.sandbox.requests_accepted"
+                    } else {
+                        "admin.sandbox.requests_declined"
+                    },
+                    "success",
+                )
             },
         )
         .await?;
     }
     tx.commit().await.map_err(db_err)?;
     for (id, user) in asked {
-        tell(db, id, user, feature, false).await?;
+        tell(db, id, user, feature, on).await?;
     }
     Ok(())
 }
 
 /// Closes the open requests for features that are on now, whoever turned them on and wherever, and
 /// tells who asked. `by`: the administrator, when one did it just now.
-pub async fn settle(db: &Db, by: Option<Scope>, on: Features, installed: bool) -> Result<(), Error> {
+pub async fn settle(db: &Db, by: Option<Scope>, here: &Here) -> Result<(), Error> {
     let now_on: Vec<&str> = Feature::ALL
         .into_iter()
-        .filter(|f| f.is_on(on, installed))
+        .filter(|f| f.is_on(here))
         .map(Feature::as_str)
         .collect();
     let asked: Vec<(Uuid, Uuid, String)> = sqlx::query_as(
@@ -361,7 +481,13 @@ pub async fn turn_on(
     if let Some(image) = feature.image() {
         sandbox.want_image(image, true).await?;
     }
-    settle(db, Some(scope), on, true).await?;
+    // Nothing else changed: the rest is settled when it does.
+    let here = Here {
+        features: on,
+        sandbox: true,
+        setup: Setup::default(),
+    };
+    settle(db, Some(scope), &here).await?;
     Ok(on)
 }
 
@@ -372,14 +498,27 @@ mod tests {
     #[test]
     fn what_is_off_and_what_turning_on_brings() {
         let none = Features::default();
-        assert_eq!(off(none, false), [Feature::Code]);
-        assert_eq!(off(none, true).len(), 4);
+        let here = |features, sandbox, search| Here {
+            features,
+            sandbox,
+            setup: Setup {
+                search,
+                ..Setup::default()
+            },
+        };
+        assert_eq!(off(&here(none, false, true)), [Feature::Code]);
+        assert_eq!(off(&here(none, false, false)), [Feature::Code, Feature::Search]);
+        assert_eq!(off(&here(none, true, true)).len(), 4);
         let on = Feature::Browser.added_to(none);
         assert!(on.browser && on.internet && !on.workshop);
-        assert_eq!(off(on, true), [Feature::AppBuilds, Feature::Workshop]);
+        assert_eq!(
+            off(&here(on, true, true)),
+            [Feature::AppBuilds, Feature::Workshop]
+        );
         for f in Feature::ALL {
             assert_eq!(Feature::parse(f.as_str()), Some(f));
-            assert!(f == Feature::Code || f.is_on(f.added_to(none), true));
+            assert_eq!(f.in_sandbox(), f.set_up_in().is_none(), "{f:?}");
+            assert!(!f.in_sandbox() || f.is_on(&here(f.added_to(none), true, false)));
         }
     }
 }

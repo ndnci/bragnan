@@ -30,7 +30,11 @@
     "Internettilgang for programmer",
     "Nettleseren",
     "Apper i Rust",
-    "Verkstedet"
+    "Verkstedet",
+    "Søk på nettet",
+    "Stemme på denne serveren",
+    "En chatteapp",
+    "En vitenskapspakke"
   ],
   "feature_request_title": "{name} ber om en funksjon: {feature}",
   "feature_request_body": "Slå den på eller avslå i Administrasjon, Instans: forespørselen er øverst i Kodesandkasse.",

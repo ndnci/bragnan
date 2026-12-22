@@ -899,7 +899,6 @@
       "requests": {
         "title": "Gevraagd: {feature}",
         "someone": "Iemand",
-        "installFirst": "De code-sandbox wordt geïnstalleerd via Beheer, Server. De mensen die het hebben gevraagd, worden op de hoogte gesteld zodra deze er is.",
         "accept": "Zet het aan voor iedereen",
         "decline": "Afwijzen",
         "accepted": "Aangezet: {feature}. De mensen die het hebben gevraagd, worden op de hoogte gesteld.",
@@ -7824,7 +7823,6 @@
       "rename_topic": "Geeft het onderwerp waarover je praat een andere titel.",
       "show_in_app": "Opent het juiste scherm en wijst naar een knop of instelling, zonder te klikken.",
       "view_help": "Zoekt op hoe je een grafiek, een kaart, een formulier en meer in een antwoord tekent.",
-      "request_feature": "Vraagt om een functie die is uitgeschakeld wanneer jouw verzoek deze nodig heeft, altijd met jouw goedkeuring.",
       "test_automation_script": "Probeert een automatisering eenmalig uit, zonder iemand op de hoogte te stellen.",
       "update_automation_script": "Schrijft een nieuwe versie van een automatisering, die opnieuw moet worden goedgekeurd.",
       "update_plan": "Schrijft de stappen van een langere taak en vinkt ze af naarmate het vordert.",
@@ -7932,7 +7930,6 @@
       "rename_topic": "Wijzigt de titel van het onderwerp van je gesprek, die op de kaart en in de geschiedenis staat, wanneer je erom vraagt. Het verandert verder niets, en je kunt het onderwerp zelf hernoemen in Geheugen.",
       "show_in_app": "Laat u zien waar iets in Bragnan is: opent het juiste scherm en markeert de knop of de instelling, met een paar woorden erbij. Het klikt nooit voor u.",
       "view_help": "Leest, in Bragnan zelf, hoe een grafiek, een tabel, een diagram, een kaart, een formulier of een andere tekening wordt geschreven voordat het in een antwoord wordt geplaatst. Het leest niets van jou, stuurt niets en verandert niets.",
-      "request_feature": "Wanneer jouw verzoek een functie nodig heeft die hier is uitgeschakeld (code uitvoeren, internettoegang voor programma's, de browser, apps in Rust, de werkplaats), vraagt het erom in plaats van op te geven. Je keurt elke keer goed. Als je een beheerder bent, schakelt goedkeuren de functie in voor iedereen op deze Bragnan. Als je dat niet bent, ontvangen jouw beheerders het verzoek met de getoonde reden en beslissen ze. Het kan nooit zelf iets inschakelen.",
       "test_automation_script": "Probeert het programma van een automatisering eenmalig uit, geïsoleerd en alleen de eigen sites bereikend, om te zien wat het zou doen. Niemand wordt op de hoogte gesteld en er wordt niets bewaard.",
       "update_automation_script": "Schrijft een nieuwe versie van het programma van een automatisering. Het wacht op uw goedkeuring, en de versie die u eerder goedkeurde blijft draaien tot die tijd.",
       "update_plan": "Schrijft de stappen van een langere taak, die u op het scherm volgt, en vinkt ze af of verandert ze naarmate het werk vordert. Het doet niets anders.",

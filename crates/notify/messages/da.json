@@ -25,7 +25,17 @@
   "app_ready_title": "{app} er klar på Bragnan",
   "app_ready_body": "Åbn Apps og slå det til for dig selv.",
   "app_declined_title": "{app} vil ikke blive installeret foreløbig",
-  "features": ["Kodesandkassen", "Internetadgang til programmer", "Browseren", "Apps i Rust", "Værkstedet"],
+  "features": [
+    "Kodesandkassen",
+    "Internetadgang til programmer",
+    "Browseren",
+    "Apps i Rust",
+    "Værkstedet",
+    "Søg på nettet",
+    "Stemme på denne server",
+    "En chatapp",
+    "En videnskabspakke"
+  ],
   "feature_request_title": "{name} beder om en funktion: {feature}",
   "feature_request_body": "Slå det til eller afvis i Administration, Instans: anmodningen er øverst i Kodesandkasse.",
   "feature_on_title": "Slået til: {feature}",

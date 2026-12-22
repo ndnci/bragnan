@@ -899,7 +899,6 @@
       "requests": {
         "title": "Solicitado: {feature}",
         "someone": "Alguém",
-        "installFirst": "A sandbox de código é instalada a partir de Administração, Servidor. As pessoas que solicitaram são avisadas assim que estiver lá.",
         "accept": "Ativar para todos",
         "decline": "Recusar",
         "accepted": "Ativado: {feature}. As pessoas que solicitaram são avisadas.",
@@ -7824,7 +7823,6 @@
       "rename_topic": "Dá ao tópico sobre o qual está a falar outro título.",
       "show_in_app": "Abre o ecrã certo e aponta para um botão ou definição, sem clicar.",
       "view_help": "Consulta como desenhar um gráfico, um mapa, um formulário e mais numa resposta.",
-      "request_feature": "Solicita um recurso que está desativado quando o seu pedido precisa dele, sempre com a sua aprovação.",
       "test_automation_script": "Testa o programa de uma automação uma vez, sem notificar ninguém.",
       "update_automation_script": "Escreve uma nova versão do programa de uma automação, para aprovação novamente.",
       "update_plan": "Escreve os passos de uma tarefa mais longa e marca-os como concluídos à medida que avança.",
@@ -7932,7 +7930,6 @@
       "rename_topic": "Altera o título do tópico da sua conversa, o que está no seu cartão e no histórico, quando o solicita. Não altera mais nada, e pode renomear o tópico por si próprio em Memória.",
       "show_in_app": "Mostra-lhe onde algo está no Bragnan: abre o ecrã certo e realça o botão ou a definição, com algumas palavras ao lado. Nunca clica por si.",
       "view_help": "Lê, no próprio Bragnan, como um gráfico, uma tabela, um diagrama, um mapa, um formulário ou outro desenho é escrito antes de o colocar numa resposta. Não lê nada seu, não envia nada e não altera nada.",
-      "request_feature": "Quando o seu pedido precisa de um recurso que está desativado aqui (executar código, acesso à internet para programas, o navegador, aplicações em Rust, a oficina), o assistente solicita-o em vez de desistir. Aprova todas as vezes. Se for um administrador, aprovar ativa o recurso para todos neste Bragnan. Se não for, os seus administradores recebem a solicitação com o motivo mostrado e decidem. Nunca pode ativar nada por conta própria.",
       "test_automation_script": "Testa o programa de uma automação uma vez, em isolamento e acedendo apenas aos seus próprios sites, para ver o que faria. Ninguém é notificado e nada é guardado.",
       "update_automation_script": "Escreve uma nova versão do programa de uma automação. Aguarda pela sua aprovação, e a versão que aprovou anteriormente continua a ser executada até lá.",
       "update_plan": "Escreve os passos de uma tarefa mais longa, que segue no ecrã, e marca-os como concluídos ou altera-os à medida que o trabalho avança. Não age sobre mais nada.",

@@ -30,7 +30,11 @@
     "Acesso à internet para programas",
     "O navegador",
     "Aplicações em Rust",
-    "A oficina"
+    "A oficina",
+    "Pesquisar na web",
+    "Voz neste servidor",
+    "Um app de conversa",
+    "Um kit científico"
   ],
   "feature_request_title": "{name} solicita uma funcionalidade: {feature}",
   "feature_request_body": "Ative ou recuse em Administração, Instância: a solicitação está no topo de Sandbox de código.",
