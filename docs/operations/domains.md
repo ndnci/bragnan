@@ -123,6 +123,9 @@ recorded (`admin.domains.*`), with who did it.
 - **The address record is *Wrong value*.** The DNS shows another address than the main domain's.
   With a CDN in front of the main domain (Cloudflare's proxy), point the new domain through the
   same CDN, or use a CNAME for a subdomain.
+  See [Behind Cloudflare](install.md#behind-cloudflare).
+- **`ERR_SSL_PROTOCOL_ERROR` right after creating a record.** Caddy has no certificate yet: it tries
+  again by itself, or at once with `docker compose restart caddy` in the install directory.
 - **The main domain shows *No address*.** The main domain has no public DNS record: give the
   instance a public domain first.
 - **A verified domain shows a certificate error with Caddy.** Caddy asks Bragnan at the first visit;

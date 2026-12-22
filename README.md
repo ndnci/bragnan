@@ -201,6 +201,9 @@ background jobs, key rotation. See [The API](docs/reference/api.md) and
 - The **Health** panel of the app lists each check with what to do about it.
 - `docker compose logs api worker` in the install directory shows what the services say; secrets
   never appear in logs.
+- `ERR_SSL_PROTOCOL_ERROR` just after installing: the domain did not point to the server yet. Once it
+  does, `docker compose restart caddy` in the install directory gets the certificate at once
+  ([DNS records](https://docs.bragnan.com/operations/install#dns-records)).
 - Lost the setup link? `/opt/bragnan/install.sh setup-link` issues a new one, as long as no administrator
   exists yet.
 
