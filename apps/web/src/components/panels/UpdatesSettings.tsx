@@ -1,6 +1,6 @@
 "use client";
 
-import { Alert, Badge, Button, Loader, PasswordInput, Switch, TextInput } from "@mantine/core";
+import { Alert, Button, Loader, PasswordInput, Switch, TextInput } from "@mantine/core";
 import {
   IconAlertTriangle,
   IconCircleCheck,
@@ -13,7 +13,7 @@ import {
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Command } from "@/components/Copy";
-import { DisabledReason, GuideLink, SubmitButton } from "@/components/Explain";
+import { DisabledReason, GuideLink, InfoBadge, SubmitButton } from "@/components/Explain";
 import { FormActions, FormModal } from "@/components/FormModal";
 import {
   useCheckUpdates,
@@ -189,9 +189,9 @@ function VersionCard({
       title: t("updateTitle", { version: release.version }),
       intro: format.dateTime(new Date(`${release.date}T12:00:00Z`), { dateStyle: "long" }),
       badge: newest && (
-        <Badge size="sm" variant="light">
+        <InfoBadge info={t("latestInfo")} size="sm" variant="light">
           {t("latest")}
-        </Badge>
+        </InfoBadge>
       ),
     },
     changelog: <Changelog release={release} />,

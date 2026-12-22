@@ -130,13 +130,7 @@ export function PermissionsSettings() {
 }
 
 /** What the person allowed by answering for longer than one request: each can be taken back. */
-function Grants({
-  grants,
-  onError,
-}: {
-  grants: readonly ToolGrant[];
-  onError: (e: unknown) => void;
-}) {
+function Grants({ grants, onError }: { grants: readonly ToolGrant[]; onError: (e: unknown) => void }) {
   const t = useTranslations("settings.permissions.grants");
   const format = useFormatter();
   const title = useToolTitle();
@@ -155,7 +149,10 @@ function Grants({
                 <p className="m-0 text-[11px] text-muted">
                   {g.expires_at
                     ? t("until", {
-                        date: format.dateTime(new Date(g.expires_at), { dateStyle: "medium", timeStyle: "short" }),
+                        date: format.dateTime(new Date(g.expires_at), {
+                          dateStyle: "medium",
+                          timeStyle: "short",
+                        }),
                       })
                     : t("always")}
                 </p>

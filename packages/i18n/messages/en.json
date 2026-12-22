@@ -4386,6 +4386,7 @@
     "checking": "Looking for new versions…",
     "found": "{count, plural, one {A new version is available.} other {# new versions are available.}}",
     "latest": "Latest",
+    "latestInfo": "The newest version published. It includes the changes of all those before it.",
     "changelog": "Changelog",
     "changelogOf": "Changelog of {version}",
     "whatsNew": "What's new in {version}",

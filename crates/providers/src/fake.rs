@@ -5,7 +5,7 @@
 //! - chat: echoes the last user message, or writes N words for `[[words:N]]`, to be watched while it
 //!   writes; a `[[tool:NAME {json}]]` directive in that message makes
 //!   it call tool NAME (when offered) with the given arguments, several directives one after the
-//!   other; after the last tool results it reports them;
+//!   other, those that follow `[[together]]` in one turn; after the last tool results it reports them;
 //! - embeddings: hashed bag-of-words vectors ([`EMBEDDING_DIM`] dimensions, L2-normalized), so
 //!   texts sharing words are closer;
 //! - transcription: a fixed sentence describing the audio received;
@@ -61,12 +61,7 @@ fn last_user(req: &ChatRequest) -> Option<&crate::ChatMessage> {
     req.messages.iter().rev().find(|m| m.role == Role::User)
 }
 
-/// Parses `[[tool:NAME {json}]]` from the text (the JSON may itself contain `]]`).
-fn tool_directive(text: &str) -> Option<(String, Value)> {
-    directive_at(text).map(|(name, args, _)| (name, args))
-}
-
-/// The first directive in the text and where it ends.
+/// The first `[[tool:NAME {json}]]` of the text (the JSON may itself contain `]]`) and where it ends.
 fn directive_at(text: &str) -> Option<(String, Value, usize)> {
     let start = text.find("[[tool:")? + "[[tool:".len();
     let rest = &text[start..];
@@ -97,12 +92,29 @@ fn tool_directives(text: &str) -> Vec<(String, Value)> {
     out
 }
 
+/// How many directives come before `[[together]]`: those after it are called in one turn.
+fn before_together(text: &str) -> usize {
+    text.split_once("[[together]]")
+        .map_or(usize::MAX, |(before, _)| tool_directives(before).len())
+}
+
+/// The calls of this turn, once `done` of them were made: the next one, or all that go together.
+fn next_calls(req: &ChatRequest, text: &str, done: usize) -> Option<Plan> {
+    let together = done >= before_together(text);
+    let calls: Vec<(String, Value)> = tool_directives(text)
+        .into_iter()
+        .skip(done)
+        .take(if together { usize::MAX } else { 1 })
+        .take_while(|(name, _)| req.tools.iter().any(|t| t.name == *name))
+        .collect();
+    (!calls.is_empty()).then_some(Plan::Calls { calls, index: done })
+}
+
 enum Plan {
     Text(String),
-    /// The `index`-th call of the request (distinct call IDs).
-    Call {
-        name: String,
-        arguments: Value,
+    /// Calls of the request, the first of them the `index`-th (distinct call IDs).
+    Calls {
+        calls: Vec<(String, Value)>,
         index: usize,
     },
 }
@@ -147,26 +159,15 @@ fn plan(req: &ChatRequest) -> Plan {
     if !results.is_empty() {
         // The next directive of the request, if any.
         if let Some((text, done)) = asked(req)
-            && let Some((name, arguments)) = tool_directives(&text).into_iter().nth(done)
-            && req.tools.iter().any(|t| t.name == name)
+            && let Some(calls) = next_calls(req, &text, done)
         {
-            return Plan::Call {
-                name,
-                arguments,
-                index: done,
-            };
+            return calls;
         }
         return Plan::Text(format!("Offline test model: {}", results.join("; ")));
     }
     let text = last.text_content();
-    if let Some((name, arguments)) = tool_directive(&text)
-        && req.tools.iter().any(|t| t.name == name)
-    {
-        return Plan::Call {
-            name,
-            arguments,
-            index: 0,
-        };
+    if let Some(calls) = next_calls(req, &text, 0) {
+        return calls;
     }
     let images = last
         .parts
@@ -203,7 +204,10 @@ fn reply_text(last: &str) -> String {
 pub fn reply_for(req: &ChatRequest) -> String {
     match plan(req) {
         Plan::Text(t) => t,
-        Plan::Call { name, .. } => format!("(tool call: {name})"),
+        Plan::Calls { calls, .. } => {
+            let names: Vec<&str> = calls.iter().map(|(name, _)| name.as_str()).collect();
+            format!("(tool call: {})", names.join(", "))
+        }
     }
 }
 
@@ -352,8 +356,10 @@ impl ChatProvider for Fake {
                         yield Ok(ChatEvent::Usage(Usage { input_tokens: input, output_tokens: output, cached_input_tokens: 0, cache_write_input_tokens: 0, reasoning_tokens: 0 }));
                         yield Ok(ChatEvent::Done { finish_reason: Some("stop".into()) });
                     }
-                    Plan::Call { name, arguments, index } => {
-                        yield Ok(ChatEvent::ToolCall { id: format!("fake_call_{index}"), name, arguments, signature: None });
+                    Plan::Calls { calls, index } => {
+                        for (i, (name, arguments)) in calls.into_iter().enumerate() {
+                            yield Ok(ChatEvent::ToolCall { id: format!("fake_call_{}", index + i), name, arguments, signature: None });
+                        }
                         yield Ok(ChatEvent::Usage(Usage { input_tokens: input, output_tokens: 1, cached_input_tokens: 0, cache_write_input_tokens: 0, reasoning_tokens: 0 }));
                         yield Ok(ChatEvent::Done { finish_reason: Some("tool_calls".into()) });
                     }
@@ -513,9 +519,8 @@ mod tests {
             parameters: json!({"type": "object"}),
         });
         match plan(&req) {
-            Plan::Call { name, arguments, .. } => {
-                assert_eq!(name, "get_time");
-                assert_eq!(arguments, json!({"tz": "Europe/Paris"}));
+            Plan::Calls { calls, .. } => {
+                assert_eq!(calls, [("get_time".to_owned(), json!({"tz": "Europe/Paris"}))]);
             }
             Plan::Text(_) => panic!("expected a tool call"),
         }
@@ -560,24 +565,38 @@ mod tests {
             temperature: None,
             tools: vec![tool("a"), tool("b")],
         };
-        assert!(matches!(plan(&req), Plan::Call { ref name, index: 0, .. } if name == "a"));
+        let names = |req: &ChatRequest| match plan(req) {
+            Plan::Calls { calls, index } => (index, calls.into_iter().map(|c| c.0).collect::<Vec<_>>()),
+            Plan::Text(t) => panic!("{t}"),
+        };
+        assert_eq!(names(&req), (0, vec!["a".into()]));
         req.messages.push(call("fake_call_0", "a"));
         req.messages.push(result("fake_call_0", "a"));
-        assert!(matches!(plan(&req), Plan::Call { ref name, index: 1, .. } if name == "b"));
+        assert_eq!(names(&req), (1, vec!["b".into()]));
         req.messages.push(call("fake_call_1", "b"));
         req.messages.push(result("fake_call_1", "b"));
         assert!(matches!(plan(&req), Plan::Text(ref t) if t.contains("b returned: ok")));
+
+        // Those after the mark, in one turn.
+        req.messages = vec![ChatMessage::text(
+            Role::User,
+            "[[tool:a]] [[together]] [[tool:b]] [[tool:a]]",
+        )];
+        assert_eq!(names(&req), (0, vec!["a".into()]));
+        req.messages.push(call("fake_call_0", "a"));
+        req.messages.push(result("fake_call_0", "a"));
+        assert_eq!(names(&req), (1, vec!["b".into(), "a".into()]));
     }
 
     #[test]
     fn directives_may_nest() {
-        let (name, args) = tool_directive(r#"x [[tool:delegate {"task":"do [[tool:t {}]]"}]] y"#).unwrap();
+        let (name, args, _) = directive_at(r#"x [[tool:delegate {"task":"do [[tool:t {}]]"}]] y"#).unwrap();
         assert_eq!(
             (name.as_str(), args["task"].as_str()),
             ("delegate", Some("do [[tool:t {}]]"))
         );
-        assert_eq!(tool_directive("[[tool:now]]").unwrap().1, json!({}));
-        assert!(tool_directive("[[tool:now {broken").is_none());
+        assert_eq!(directive_at("[[tool:now]]").unwrap().1, json!({}));
+        assert!(directive_at("[[tool:now {broken").is_none());
         assert_eq!(reply_text("please [[words:3]]"), "word1 word2 word3");
         assert!(reply_text("[[words:many]]").contains("I received your message"));
     }

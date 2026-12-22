@@ -780,7 +780,7 @@ async fn status_for_update(tx: &mut Tx, id: Uuid) -> Result<RunStatus, Error> {
     Ok(RunStatus::parse(&status).unwrap_or(RunStatus::Failed))
 }
 
-async fn set_status(
+pub(crate) async fn set_status(
     tx: &mut Tx,
     scope: Scope,
     id: Uuid,

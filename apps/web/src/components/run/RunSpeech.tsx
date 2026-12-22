@@ -2,27 +2,16 @@
 
 import { ActionIcon, Button, Tooltip } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
-import {
-  IconBrowser,
-  IconPlayerPause,
-  IconPlayerPlay,
-  IconRefresh,
-  IconRoute,
-} from "@tabler/icons-react";
+import { IconBrowser, IconPlayerPause, IconPlayerPlay, IconRefresh, IconRoute } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
-import {
-  useClearModelChoice,
-  useModelChoice,
-  usePauseRun,
-  useResumeRun,
-  useRunBrowser,
-} from "@/lib/api";
+import { useClearModelChoice, useModelChoice, usePauseRun, useResumeRun, useRunBrowser } from "@/lib/api";
 import { useGuide } from "@/lib/guide";
 import { CHOICE_RUN_ERRORS } from "@/lib/modelChoice";
 import { currentStage, doing, type Stage } from "@/lib/runSteps";
 import { isTerminal, type ModelTrouble, type RunView } from "@/lib/runStream";
 import { useUi } from "@/lib/store";
+import { useToolTitle } from "@/lib/tools";
 import { choicePlace } from "../composer/ModelPicker";
 import { useNotify } from "../panels/ui";
 import { useCurrentWorkspace } from "../WorkspaceIcon";

@@ -145,9 +145,11 @@ export function ApprovalCard({
             <Longer
               several={several}
               about={
-                first.reason === "unknown_address" ? t("longer.anyAddress") : t("longer.sameAction", { action })
+                first.reason === "unknown_address"
+                  ? t("longer.anyAddress")
+                  : t("longer.sameAction", { action })
               }
-              disabled={decide.isPending}
+              busy={decide.isPending}
               onPick={(remember) => answer(true, remember)}
             />
           </Button.Group>
@@ -172,13 +174,14 @@ const LONGER = [
 function Longer({
   several,
   about,
-  disabled,
+  busy,
   onPick,
 }: {
   several: boolean;
   /** What a longer answer covers. */
   about: string;
-  disabled: boolean;
+  /** An answer is on its way. */
+  busy: boolean;
   onPick: (remember: Remember) => void;
 }) {
   const t = useTranslations("run.approval.longer");
@@ -191,9 +194,11 @@ function Longer({
             size="compact-sm"
             radius="xl"
             px={6}
-            disabled={disabled}
+            disabled={busy}
             aria-label={t("label")}
-            style={{ borderInlineStart: "1px solid color-mix(in srgb, var(--mantine-color-white) 45%, transparent)" }}
+            style={{
+              borderInlineStart: "1px solid color-mix(in srgb, var(--mantine-color-white) 45%, transparent)",
+            }}
           >
             <IconChevronDown size={14} stroke={2} aria-hidden="true" />
           </Button>
@@ -209,7 +214,11 @@ function Longer({
             <span className="flex flex-col">
               <span>{t(value === "once" && several ? "these" : value)}</span>
               <span className="text-[11px] text-muted">
-                {value === "once" ? t("onceAbout") : value === "always" ? `${about} ${t("alwaysAbout")}` : about}
+                {value === "once"
+                  ? t("onceAbout")
+                  : value === "always"
+                    ? `${about} ${t("alwaysAbout")}`
+                    : about}
               </span>
             </span>
           </Menu.Item>

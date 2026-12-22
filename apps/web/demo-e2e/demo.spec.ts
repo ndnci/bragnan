@@ -427,7 +427,7 @@ test("each page keeps its own scroll, and a new one starts at the top", async ({
   await page.setViewportSize({ width: 1440, height: 620 });
   await visit(page);
   await openPlace(page, "account");
-  const box = page.locator(".panel-modal .mantine-Modal-body");
+  const box = page.locator(".panel-modal .panel-column:visible");
   const top = () => box.evaluate((el) => el.scrollTop);
   const section = (id: string) => page.locator(`[data-guide="section.${id}"]`).click();
   await section("notifications");

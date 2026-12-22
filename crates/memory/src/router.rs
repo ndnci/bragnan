@@ -581,6 +581,10 @@ pub async fn route(
                     let th = thresholds(tx, judged_by(method, embedder)).await?;
                     let named: Vec<Uuid> = mentioned(&input.text, &titles).iter().map(|t| t.0).collect();
                     let (mut c, mut d, mut conf, mut ask) = decide(&scored, th, prev, input.consequential);
+                    // The person wants a new one: a few words in common are not enough to join another.
+                    if input.asked_new {
+                        (c, d, ask) = (None, Decision::New, false);
+                    }
                     if let [only] = named[..] {
                         (c, d, conf, ask) = (Some(only), Decision::Mention, 1.0, false);
                     }

@@ -4860,6 +4860,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/memory/filing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["topicFiling"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/memory/forget-all": {
         parameters: {
             query?: never;
@@ -7299,6 +7315,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/tool-grants/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["revokeToolGrant"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/tools": {
         parameters: {
             query?: never;
@@ -9329,9 +9361,11 @@ export interface components {
             /** @description Arguments of the call (secrets redacted). */
             arguments: unknown;
             /**
-             * @description False when the answer counts for this call only: critical tools, and what is asked because of
-             *     what the request read.
+             * Format: uuid
+             * @description Those asked at the same time share it: one answer with `all` settles them.
              */
+            batch_id: string;
+            /** @description False when the answer counts for this call only: critical tools. */
             can_remember: boolean;
             /** Format: date-time */
             created_at: string;
@@ -9348,12 +9382,14 @@ export interface components {
              *     that nobody gave it; absent when the tool's own rule asked.
              */
             reason?: string | null;
-            /** @description `once`, `site`, `day` or `always` once answered. */
+            /** @description `once`, `site`, `request`, `hour`, `day` or `always` once answered. */
             remember?: string | null;
             /** @description `low`, `sensitive` or `critical`. */
             risk: string;
             /** Format: uuid */
             run_id: string;
+            /** @description The request keeps asking for addresses, and nothing lets it search the web here. */
+            search_missing: boolean;
             /**
              * @description The site of that address, for `unknown_address`: `remember: "site"` accepts it for the rest of the
              *     request.
@@ -10670,11 +10706,21 @@ export interface components {
             context_id?: string | null;
             /**
              * Format: uuid
-             * @description Continue this conversation (defaults to the most recent one).
+             * @description Continue this conversation. Without it the request stands alone, and the agent finds the topic it
+             *     is about.
              */
             conversation_id?: string | null;
             model?: components["schemas"]["ChosenModelRequest"] | null;
-            /** @description Start a new conversation ("new topic"). */
+            /**
+             * Format: uuid
+             * @description The topic of the request on screen: the message stays in it unless it is about something else
+             *     (ADR-0116).
+             */
+            near_context_id?: string | null;
+            /**
+             * @description The person asked for a new topic. One that exists is used only when it is the very same subject,
+             *     and the `context.routed` event says so.
+             */
             new_topic?: boolean;
             /**
              * @description A deep research (ADR-0098): the larger limits the instance sets for one, and its way of
@@ -10755,9 +10801,13 @@ export interface components {
             provider_id: string;
         };
         DecideApprovalRequest: {
+            /** @description The same answer for those asked at the same time (`batch_id`). */
+            all?: boolean;
             approve: boolean;
             /**
-             * @description `once` (default), `day` or `always`; `site` for an approval with a site. Only `once` is accepted
+             * @description How far it counts, for everything of the same kind (the tool; or, for `unknown_address`, any
+             *     address): `once` (default), `request` (until this request ends), `hour`, `day` or `always`.
+             *     `site`, for an approval with a site: that site, until this request ends. Only `once` is accepted
              *     for critical tools.
              */
             remember?: string | null;
@@ -13678,6 +13728,11 @@ export interface components {
             learning: string;
             /** @description The steps of a finished request are shown at the top of its answer. */
             steps_open: boolean;
+            /**
+             * @description Whether requests are filed under topics by themselves: `instance` (as the instance does), `auto`,
+             *     `propose` or `off`.
+             */
+            topics: string;
         };
         PriceDto: {
             /**
@@ -15711,17 +15766,43 @@ export interface components {
             rule_origin?: string | null;
             title: string;
         };
+        /** @description Something allowed by an answer, for longer than its request (ADR-0117). */
+        ToolGrantDto: {
+            /**
+             * Format: date-time
+             * @description Absent: until it is taken back.
+             */
+            expires_at?: string | null;
+            /** Format: uuid */
+            id: string;
+            /** @description `addresses` (opening an address nobody gave) or `tool`. */
+            kind: string;
+            title?: string | null;
+            /** @description The tool, and its title, for `tool`. */
+            tool?: string | null;
+        };
         ToolsDto: {
             /**
              * @description The assistant of this person acts without asking, except for what stays on the list of the
              *     instance and for their own rules (ADR-0097).
              */
             free: boolean;
+            /** @description What the person's answers allowed beyond one request, besides the rules of the tools. */
+            grants: components["schemas"]["ToolGrantDto"][];
             /** @description The user's kill switch is on: the agent does nothing until it is turned off. */
             halted: boolean;
             /** @description An administrator paused every agent on this instance. */
             instance_halted: boolean;
             tools: components["schemas"]["ToolDto"][];
+        };
+        TopicFiling: {
+            /**
+             * @description Whether requests are filed under topics by themselves for who chose nothing: `auto`, `propose` or
+             *     `off`.
+             */
+            instance: string;
+            /** @description What happens for this person. */
+            mode: string;
         };
         TopicRequest: {
             /** Format: uuid */
@@ -16010,6 +16091,7 @@ export interface components {
             /** @description `instance`, `propose` or `off`. */
             learning?: string | null;
             steps_open?: boolean | null;
+            topics?: string | null;
         };
         UpdateProviderRequest: {
             /** @description Write-only; replaces the stored key. */
@@ -29173,6 +29255,33 @@ export interface operations {
             };
         };
     };
+    topicFiling: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TopicFiling"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     forgetEverything: {
         parameters: {
             query?: never;
@@ -35049,6 +35158,35 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Teaching"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    revokeToolGrant: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ToolsDto"];
                 };
             };
             404: {

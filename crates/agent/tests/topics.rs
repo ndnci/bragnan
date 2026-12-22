@@ -71,7 +71,7 @@ async fn a_request_sent_alone_has_what_was_said_in_the_topic_it_joins() {
     );
 
     // Words read in from another assistant are never given as the person's.
-    sqlx::query("UPDATE conversations SET imported_from = 'chatgpt' WHERE id = $1")
+    sqlx::query("UPDATE conversations SET imported_from = 'chatgpt', import_key = 'k' WHERE id = $1")
         .bind(first.conversation_id)
         .execute(db.system())
         .await
