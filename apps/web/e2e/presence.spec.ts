@@ -374,6 +374,136 @@ test("agent run: Stop ends the answer being written, and keeps what was written"
   await expect(reply).not.toContainText("word2000");
 });
 
+/** The request on screen, as its stream would tell it while these tools are under way. */
+async function underWay(id: string, tools: string[]) {
+  const event = (name: string, payload: object) => `event: ${name}\ndata: ${JSON.stringify({ payload })}\n\n`;
+  await page.route(`**/api/v1/runs/${id}/events/stream**`, (route) =>
+    route.fulfill({
+      contentType: "text/event-stream",
+      // No second try: it would tell the same again.
+      body: [
+        "retry: 600000\n\n",
+        event("run.status", { status: "running" }),
+        ...tools.map((tool, i) =>
+          event("step.created", {
+            step_id: `00000000-0000-7000-8000-00000000000${i}`,
+            kind: "tool",
+            tool,
+            title: tool,
+            status: "running",
+          }),
+        ),
+      ].join(""),
+    }),
+  );
+}
+
+test("home: the sphere projects what it is doing, which opens the real place, and one switch turns it off", async () => {
+  await send("Which trains leave at night?");
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+  const id = new URL(page.url()).pathname.split("/").pop()!;
+  const hologram = page.getByTestId("hologram");
+  // Over, there is nothing to project.
+  await page.reload();
+  await expect(page.getByTestId("agent-reply")).toBeVisible();
+  await expect(hologram).toHaveCount(0);
+
+  await underWay(id, ["web_search", "recall"]);
+  await page.reload();
+  // The newest in front, named for who cannot see it, and nothing over the sphere.
+  await expect(hologram).toHaveAttribute("data-scene", "memory");
+  await expect(hologram).toHaveAccessibleName(/^What Bragnan is doing: .+\. Open Memory$/);
+  const sphere = page.getByRole("button", { name: "Open menu" });
+  await expect
+    .poll(async () => {
+      const [light, ball] = [await hologram.boundingBox(), await sphere.boundingBox()];
+      return light && ball ? ball.y - (light.y + light.height) : -1;
+    })
+    .toBeGreaterThan(0);
+  await page.screenshot({ path: "e2e/.results/hologram.png" });
+  await hologram.click();
+  await expect(page).toHaveURL(/\/memory$/);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  await page.goto("/account/general");
+  const wanted = page.getByRole("switch", { name: "Hologram above the sphere" });
+  await wanted.click({ force: true });
+  await expect(wanted).not.toBeChecked();
+  await page.goto(`/requests/${id}`);
+  await expect(page.getByTestId("run-now")).toBeVisible();
+  await expect(hologram).toHaveCount(0);
+  await page.goto("/account/general");
+  await wanted.click({ force: true });
+  await expect(wanted).toBeChecked();
+  await page.unrouteAll({ behavior: "ignoreErrors" });
+  await page.goto("/");
+});
+
+test("helpers: around the sphere, in a window as a network or a table, and one stopped alone", async () => {
+  await send("Compare three hotels");
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+  const id = new URL(page.url()).pathname.split("/").pop()!;
+  await underWay(id, ["delegate"]);
+  const goals = ["Prices", "Reviews", "The way there"];
+  const helpers = goals.map((goal, i) => ({
+    id: `00000000-0000-7000-8000-0000000001${i}0`,
+    number: i + 1,
+    goal,
+    status: i === 2 ? "succeeded" : "running",
+    cancel_requested: false,
+    actions: 4 + i,
+    tokens: 5200,
+    cost_micros: 0,
+    context_tokens: 9000,
+    elapsed_ms: 42_000,
+    created_at: new Date().toISOString(),
+    tool: "web_read",
+    doing: "Read a page",
+  }));
+  const totals = { all: 3, working: 2, waiting: 0, done: 1, failed: 0, tokens: 15_600, cost_micros: 0 };
+  await page.route(`**/api/v1/runs/${id}/helpers**`, (route) =>
+    route.fulfill({ json: { totals, found: 3, helpers } }),
+  );
+  const stopped: string[] = [];
+  await page.route(`**/api/v1/runs/${helpers[0]!.id}/cancel`, (route) => {
+    stopped.push(route.request().method());
+    helpers[0]!.cancel_requested = true;
+    return route.fulfill({ status: 204 });
+  });
+  await page.reload();
+  const corona = page.getByTestId("helper-corona");
+  await expect(corona.getByRole("button", { name: /^Prices/ })).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/helpers.png" });
+
+  await page.goto(`/requests/${id}/helpers`);
+  const window = page.getByTestId("helpers-window");
+  await expect(window.getByTestId("helpers-totals")).toBeVisible();
+  await window.getByText("Table", { exact: true }).click();
+  const table = window.getByTestId("helpers-table");
+  await expect(table).toContainText("Reviews");
+  await table.getByRole("button", { name: "Stop: Prices" }).click();
+  await confirmWith("Stop this helper");
+  await expect.poll(() => stopped).toEqual(["POST"]);
+  await expect(table.getByRole("button", { name: "Stop: Prices" })).toBeDisabled();
+  await page.screenshot({ path: "e2e/.results/helpers-table.png" });
+  await page.unrouteAll({ behavior: "ignoreErrors" });
+  await page.goto("/");
+});
+
+test("server activity: what the machine uses, what it works on, and nothing of what is in it", async () => {
+  await send("A very private question about my health");
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+  await page.goto("/admin/work");
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("heading", { name: "Work in progress" })).toBeVisible();
+  // Something is always planned: the work that comes back by itself.
+  await expect(dialog.getByTestId("server-work-table").getByRole("row").nth(1)).toBeVisible();
+  await expect(dialog).not.toContainText("very private question");
+  await page.screenshot({ path: "e2e/.results/server-work.png" });
+  await page.goto("/");
+});
+
 test("answers: quantities of cards change the total and the page, and nothing moves", async () => {
   const cards = {
     title: "Shopping",
