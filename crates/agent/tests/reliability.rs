@@ -26,13 +26,17 @@ use common::{env, run_job, seed};
 
 enum Reply {
     Say(&'static str),
+    /// The same, cut by the longest length of one reply.
+    Cut(&'static str),
+    /// A call cut in the middle of its arguments.
+    CutCall(&'static str, &'static str),
     Call(&'static str, Value),
     /// Several calls in one turn.
     Calls(Vec<(&'static str, Value)>),
     /// A status, and the seconds in its `Retry-After`.
     Fail(u16, Option<u32>),
 }
-use Reply::{Call, Calls, Fail, Say};
+use Reply::{Call, Calls, Cut, CutCall, Fail, Say};
 
 /// What a model answers to its n-th request (from 0), given the request.
 type Script = Box<dyn Fn(usize, &Value) -> Reply + Send + Sync>;
@@ -66,7 +70,13 @@ async fn answer(State(models): State<Models>, Path(name): Path<String>, body: St
         of.push(request.clone());
         of.len() - 1
     };
-    let delta = match models.scripts[name.as_str()](n, &request) {
+    let reply = models.scripts[name.as_str()](n, &request);
+    let why = if matches!(reply, Cut(_) | CutCall(..)) {
+        "length"
+    } else {
+        "stop"
+    };
+    let delta = match reply {
         Fail(status, wait) => {
             let mut r = Response::builder().status(StatusCode::from_u16(status).unwrap());
             if let Some(s) = wait {
@@ -74,14 +84,16 @@ async fn answer(State(models): State<Models>, Path(name): Path<String>, body: St
             }
             return r.body(Body::from(r#"{"error":{"message":"not now"}}"#)).unwrap();
         }
-        Say(text) => json!({ "content": text }),
+        Say(text) | Cut(text) => json!({ "content": text }),
+        CutCall(tool, args) => json!({ "tool_calls": [{ "index": 0, "id": format!("call_{n}"),
+            "function": { "name": tool, "arguments": args } }] }),
         Call(tool, args) => json!({ "tool_calls": [{ "index": 0, "id": format!("call_{n}"),
             "function": { "name": tool, "arguments": args.to_string() } }] }),
         Calls(calls) => json!({ "tool_calls": calls.into_iter().enumerate().map(|(i, (tool, args))| json!({
             "index": i, "id": format!("call_{n}_{i}"),
             "function": { "name": tool, "arguments": args.to_string() } })).collect::<Vec<_>>() }),
     };
-    let chunk = json!({ "choices": [{ "delta": delta, "finish_reason": "stop" }] });
+    let chunk = json!({ "choices": [{ "delta": delta, "finish_reason": why }] });
     let usage = json!({ "choices": [], "usage": { "prompt_tokens": 100, "completion_tokens": 10 } });
     Response::builder()
         .header("content-type", "text/event-stream")
@@ -1111,4 +1123,73 @@ async fn a_view_that_cannot_be_drawn_is_written_again_once() {
     assert_eq!(r.status, "succeeded");
     assert_eq!(w.answer(&r).await, WRONG);
     assert_eq!(w.models.hits("main"), 4);
+}
+
+#[tokio::test]
+async fn an_answer_cut_by_its_length_is_gone_on_with() {
+    let w = world(vec![(
+        "main",
+        Box::new(|n, _| match n {
+            0 => Cut("One, two, th"),
+            1 => Cut("ree, "),
+            2 => Say("four."),
+            // The next request: going on fails, and what was written is kept.
+            3 => Cut("Half of it"),
+            _ => Fail(400, None),
+        }),
+    )])
+    .await;
+    w.provider("main").await;
+    let r = w.run("count to four", Reliability::NONE).await;
+    assert_eq!(r.status, "succeeded", "{:?}", r.error_message);
+    assert_eq!(w.answer(&r).await, "One, two, three, four.");
+    assert_eq!(w.models.hits("main"), 3);
+    let last = w.models.request("main", 2);
+    assert!(
+        last.contains("One, two, th") && last.contains("Go on exactly"),
+        "{last}"
+    );
+
+    let r = w.run("again", Reliability::NONE).await;
+    assert_eq!(r.status, "succeeded", "{:?}", r.error_message);
+    assert_eq!(w.answer(&r).await, "Half of it");
+}
+
+#[tokio::test]
+async fn a_model_that_thought_too_long_to_answer_gets_more_room_once() {
+    let room = |w: &World, n| {
+        let asked: Value = serde_json::from_str(&w.models.request("main", n)).unwrap();
+        asked["max_tokens"].as_u64().unwrap()
+    };
+    let w = world(vec![(
+        "main",
+        Box::new(|n, _| match n {
+            0 => Cut(""),
+            1 => Say("Thought through."),
+            2 => CutCall("get_current_time", "{\"timezone\": \"Eur"),
+            3 => Call("get_current_time", json!({})),
+            4 => Say("It is late."),
+            _ => Cut(""),
+        }),
+    )])
+    .await;
+    w.provider("main").await;
+    let r = w.run("think", FIVE).await;
+    assert_eq!(w.answer(&r).await, "Thought through.");
+    assert!(room(&w, 1) > room(&w, 0));
+
+    // An action cut in its middle is never made: it is asked again whole.
+    let r = w.run("what time is it?", FIVE).await;
+    assert_eq!(w.answer(&r).await, "It is late.");
+    assert!(room(&w, 3) > room(&w, 2));
+    assert!(
+        !w.models.request("main", 4).contains("Eur\\"),
+        "only the whole call was kept"
+    );
+
+    // Still nothing with more room: it is said, and not asked forever.
+    let r = w.run("think again", FIVE).await;
+    assert_eq!(r.status, "failed");
+    assert_eq!(r.error_code.as_deref(), Some("empty_response"));
+    assert_eq!(w.models.hits("main"), 7);
 }
