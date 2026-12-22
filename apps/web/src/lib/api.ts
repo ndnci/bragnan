@@ -1109,8 +1109,7 @@ export function useSetToolPolicy() {
 export function useRevokeToolGrant() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (id: string) =>
-      unwrap(api.DELETE("/api/v1/tool-grants/{id}", { params: { path: { id } } })),
+    mutationFn: (id: string) => unwrap(api.DELETE("/api/v1/tool-grants/{id}", { params: { path: { id } } })),
     onSuccess: (data) => qc.setQueryData(toolKeys.list, data),
   });
 }

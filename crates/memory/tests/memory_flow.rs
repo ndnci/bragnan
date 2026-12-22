@@ -825,9 +825,9 @@ struct Scripted {
 impl router::Arbiter for Scripted {
     fn arbitrate<'a>(
         &'a self,
-        _message: &'a str,
-        contenders: &'a [router::Contender],
+        question: &'a router::Question,
     ) -> bragnan_providers::BoxFuture<'a, Option<router::Verdict>> {
+        let contenders = &question.contenders;
         self.shown
             .lock()
             .unwrap()

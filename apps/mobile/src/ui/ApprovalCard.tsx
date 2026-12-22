@@ -63,7 +63,9 @@ export function ApprovalCard({ asked }: { asked: readonly [ApprovalLike, ...Appr
   return (
     <Card>
       <Label>
-        {several ? t("titleSeveral", { title: a.title, count: asked.length }) : t("title", { title: a.title })}
+        {several
+          ? t("titleSeveral", { title: a.title, count: asked.length })
+          : t("title", { title: a.title })}
       </Label>
       {asked.map((one) => (one.summary ? <Note key={one.id}>{one.summary}</Note> : null))}
       {a.risk === "critical" && <Note tone="warn">{t("critical")}</Note>}

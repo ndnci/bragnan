@@ -145,7 +145,9 @@ export function ApprovalCard({
             <Longer
               several={several}
               about={
-                first.reason === "unknown_address" ? t("longer.anyAddress") : t("longer.sameAction", { action })
+                first.reason === "unknown_address"
+                  ? t("longer.anyAddress")
+                  : t("longer.sameAction", { action })
               }
               disabled={decide.isPending}
               onPick={(remember) => answer(true, remember)}
@@ -193,7 +195,9 @@ function Longer({
             px={6}
             disabled={disabled}
             aria-label={t("label")}
-            style={{ borderInlineStart: "1px solid color-mix(in srgb, var(--mantine-color-white) 45%, transparent)" }}
+            style={{
+              borderInlineStart: "1px solid color-mix(in srgb, var(--mantine-color-white) 45%, transparent)",
+            }}
           >
             <IconChevronDown size={14} stroke={2} aria-hidden="true" />
           </Button>
@@ -209,7 +213,11 @@ function Longer({
             <span className="flex flex-col">
               <span>{t(value === "once" && several ? "these" : value)}</span>
               <span className="text-[11px] text-muted">
-                {value === "once" ? t("onceAbout") : value === "always" ? `${about} ${t("alwaysAbout")}` : about}
+                {value === "once"
+                  ? t("onceAbout")
+                  : value === "always"
+                    ? `${about} ${t("alwaysAbout")}`
+                    : about}
               </span>
             </span>
           </Menu.Item>
