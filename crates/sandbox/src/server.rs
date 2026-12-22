@@ -101,6 +101,7 @@ pub fn router(c: Arc<Controller>) -> Router {
         .route("/v1/workshops/{id}/snapshots", post(snapshot_workshop))
         .route("/v1/workshops/{id}/restore", post(restore_workshop))
         .route("/v1/kits", get(kits_state).post(install_kit))
+        .route("/v1/kits/space", get(kits_space))
         .route("/v1/kits/{folder}", axum::routing::delete(remove_kit))
         .route("/v1/sessions", post(open_session))
         .route("/v1/sessions/{id}/messages", post(session_message))
@@ -138,6 +139,7 @@ async fn health(State(c): State<Arc<Controller>>) -> Response {
         status,
         Json(json!({
             "engine": engine,
+            "starts": c.docker.starts(),
             "isolation": c.settings.isolation(),
             "free_slots": c.slots.available_permits(),
             "network": c.settings.egress.is_some(),
@@ -295,6 +297,16 @@ async fn kits_state(State(c): State<Arc<Controller>>, headers: HeaderMap) -> Res
     }
 }
 
+async fn kits_space(State(c): State<Arc<Controller>>, headers: HeaderMap) -> Response {
+    if !authorized(&c, &headers) {
+        return problem(StatusCode::UNAUTHORIZED, "unauthorized");
+    }
+    match c.kits.free(&c.docker, &c.settings).await {
+        Ok(space) => Json(space).into_response(),
+        Err(e) => run_error(&e),
+    }
+}
+
 /// Starts installing a kit: answers at once, and the state says when it ends.
 async fn install_kit(
     State(c): State<Arc<Controller>>,
@@ -378,7 +390,7 @@ fn run_error(e: &RunError) -> Response {
     match e {
         RunError::Invalid(_) => problem(StatusCode::UNPROCESSABLE_ENTITY, &e.to_string()),
         RunError::Busy => problem(StatusCode::TOO_MANY_REQUESTS, &e.to_string()),
-        RunError::Failed => problem(StatusCode::BAD_GATEWAY, &e.to_string()),
+        RunError::Failed | RunError::NotStarted => problem(StatusCode::BAD_GATEWAY, &e.to_string()),
     }
 }
 

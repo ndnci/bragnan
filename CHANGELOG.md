@@ -8,6 +8,117 @@ its Conventional Commits.
 
 Nothing yet.
 
+## 0.7.0 — 2026-12-22
+
+### Files
+- **Edit a text file in Bragnan**, or write a new one, without downloading it. The editor suits the file: a
+  plain page for a note, Markdown with its result on the side, code with its colours and numbered lines.
+  Each save is a new version, what is not saved is kept if you leave, and Bragnan asks which one to keep when
+  someone else changed the file meanwhile.
+- **Your assistant writes text files too**: ask it to correct a note, complete a list or write a new file. The
+  version before is kept. It never changes a file you shared by a link.
+- **On the phone**, text files open in a plain editor.
+- The text of code files (JSON, HTML, scripts…) is shown in their preview.
+
+### Talking to your assistant
+- **Refresh the page or close the browser whenever you like**: the request goes on, as before, and what was
+  already written of the answer is now there when you come back.
+- **The end of an answer stays in view while it is written**, until you point at it, select some of it or scroll
+  away. Two arrows at its corner go to its start and to its end.
+- **Send as a new topic**: with a request on screen, the send button has an arrow with this choice. "New topic"
+  left the **+** menu.
+- **One full screen button**: the one beside the sphere's words opened the details of the request. It is now in
+  the bar of the answer, with a mark of its own.
+- **Several requests at once no longer mix.** A request could read the message of another one asked after it, answer
+  that one too, or lose its tools after an approval. One you stopped is not taken up by the next.
+- **A long answer is written to its end.** It stopped in its middle, without a word, at the longest a model
+  writes in one go; it goes on now. A model that thought so long that nothing was left for its answer is asked
+  again with more room, instead of ending with "an empty answer".
+- The sphere speaks in a softer bubble, without an edge or a tail.
+
+### Questions
+- **Your assistant can recommend an answer**: it comes first, with that word, on the web, on the phone and in
+  chat apps. **Another answer…** lets you write your own.
+- In a form, a few options are all in view, as radio buttons or boxes to tick, instead of in a list to open.
+
+### Your assistant knows Bragnan
+- **Ask it what Bragnan can do**: it knows every feature, whether it is ready, off or not set up for you, and how to
+  get it. It no longer says that something is not possible when it only has to be turned on.
+- **Its answers link to the screens of the app**, which open in place. From a chat app, the link opens your
+  Bragnan.
+- **Administrators change settings of the instance by asking**: file sizes, retention, limits of requests and
+  others. The assistant asks each time, with the value now and the new one. What needs a key or a password
+  stays on its screen.
+- When web search, voice, a chat app or a science kit is missing, it offers to ask your administrators, as it did
+  for the code sandbox.
+
+### Bragnan in a terminal
+- **`bragnan` on your computer** (Linux and macOS): a conversation, `bragnan ask` with what a pipe gives it, the
+  actions as they happen, approvals answered where you write, your requests, inbox, memory, files, tasks and
+  settings, and the settings of the instance for administrators. Pair it in My Bragnan, Devices.
+- `bragnan files edit` opens a file of Bragnan in your own editor, and never saves over a newer version.
+- `bragnan api` finds and calls anything else the app does, and `bragnan places` says what does the same as each
+  screen.
+
+### 3D and physics
+- **An answer can show a 3D scene**: a part, a robot or a simulation that you turn around, bring closer and play back,
+  on the web and on the phone. Chat apps get a picture of it, with the way each thing went.
+- **Files opens 3D models**: `.glb`, `.stl`, and the scenes your assistant makes.
+- **A new kit, Physics and robots**: MuJoCo simulates objects and machines that move, fall and touch. Its skill shows the
+  result as a scene, and says what the simulation assumes.
+- A video of your Files plays inside an answer, where only pictures were shown.
+
+### Training
+- **Train a small model on one of your tables**, in My Bragnan, Training, or by asking: who will leave, a price, a
+  duration. It runs on your server, without internet, in a workshop of its own.
+- **Its report says first whether it does better than a guess**, measured on rows it never saw, then where it is
+  wrong and what it relies on. It warns when a column gives the answer away.
+- Ask it for a few values or a whole table. The model is an ONNX file in your Files, for other programs too.
+- **Teach a small language model one task**: your main model writes examples, you read and correct them, then a
+  service trains it. Administrators set up Together AI, or a LocalAI of theirs with a graphics card, in Administration,
+  Connected services. Nothing is sent before you confirm, nor started above your limit and the monthly one. Not
+  confirmed on a real account yet.
+- **Have a robot learn in a simulation**: balance a pole, swim, run, hop or walk, by trying thousands of times on your
+  server. Watch how it progresses, then one of its tries in 3D, and see whether it holds when the world changes a little.
+- The Machine learning kit has a new version, which training needs: update it in Administration, Science kits.
+- **Science kits** opens while a kit is being installed. It could answer an error until the end.
+
+### Learning
+- **What your assistant learns is used without waiting for your approval.** Where it is careful, two things
+  still wait for you: what it learned after reading a web page, an email or a document, and changes to a skill you
+  wrote. Where it is free, nothing does (new level **Apply everything**). Each change is in your inbox
+  and in Skills, Learned, where you can undo it. **Propose** and **Off** remain, for the instance and for each
+  person. An instance that saved a level keeps it: choose the mode again to follow it.
+
+### Approvals
+- **Fewer questions about addresses.** Once a request has read something from outside, an address you wrote
+  yourself opens without asking. For one that your assistant makes up, you can accept the whole site for the
+  request.
+- **What your assistant does on a web page is asked in a sentence**, in your language, with the site: "Your
+  assistant wants to click “Submit order”", instead of the call as code. Opening a page shows its address.
+- **Opening an address has its own line** in Administration, Autonomy, apart from sending something out. It
+  starts as your instance had set both.
+- An answer to an action asked because of outside content no longer offers "Always" or "For 24 hours", which had
+  no effect there.
+
+### Web search and the sandbox
+- **The installer offers a search engine**, SearXNG, which needs no account, and your assistant uses it at once. Before,
+  it also had to be chosen in Connected services: an update turns on the one that was installed and never chosen.
+- **Your assistant always has its web tools at hand**, in whatever language you ask, and no longer has to look
+  for them first.
+- **A sandbox that starts nothing is said**: in Administration, Health, before anyone needs it, and in the answer
+  of a request, which no longer takes it for a problem of the website or of the program.
+
+### Installer
+- **Behind Cloudflare, Bragnan sees the visitors' own addresses** in the list of sessions and for the
+  limits on sign-in attempts, not Cloudflare's. Administration, Network and trust has a new setting for it, and for
+  other proxies with a public address. A file Cloudflare refuses is said to be too large.
+- An update reloads Caddy when its `Caddyfile` changed.
+
+### README
+- **The README is in every language of the app**, from a menu at its top, and its pictures show more of Bragnan: a
+  visual answer, the steps of a request, 3D, training, skills and autonomy.
+
 ## 0.6.1 — 2026-12-22
 
 ### Administration

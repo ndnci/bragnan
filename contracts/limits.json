@@ -44,7 +44,7 @@
   "workshopCopyMb": {
     "value": 512,
     "per": 1048576,
-    "file": "crates/agent/src/tools/workshop.rs",
+    "file": "crates/agent/src/workshops.rs",
     "find": "MAX_COPY: u64 = "
   },
   "pythonMb": { "value": 21, "measured": "the Python runtime of apps, as downloaded" },
@@ -172,5 +172,18 @@
     "value": 30,
     "file": "apps/web/src/components/panels/BudgetsSettings.tsx",
     "find": "useUsage("
+  },
+  "examplesMin": { "value": 10, "file": "crates/agent/src/teaching/mod.rs", "find": "MIN_EXAMPLES: i64 = " },
+  "examplesMax": { "value": 500, "file": "crates/agent/src/teaching/mod.rs", "find": "MAX_EXAMPLES: i64 = " },
+  "trainingMinUsd": {
+    "value": 4,
+    "file": "crates/agent/src/teaching/mod.rs",
+    "find": "LIMIT_USD: std::ops::RangeInclusive<u32> = "
+  },
+  "robotMinutes": { "value": 5, "file": "crates/agent/src/robots.rs", "find": "MINUTES: [i32; 3] = [" },
+  "robotMostMinutes": {
+    "value": 45,
+    "file": "crates/agent/src/robots.rs",
+    "find": "MINUTES: [i32; 3] = [5, 15, "
   }
 }

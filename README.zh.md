@@ -1,0 +1,247 @@
+<!-- from b6e8d801cbc9 -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
+    <img src="docs/assets/brand/wordmark-light.png" alt="Bragnan — 您自己的智能" width="520">
+  </picture>
+</p>
+
+<p align="center">
+  <strong>不是又一个聊天机器人。这是您自己的智能。</strong><br>
+  一个拥有记忆、文件、任务、邮件、语音和应用的私人助理，运行在您的服务器上，
+  使用您选择的语言模型。
+</p>
+
+<!-- languages -->
+<p align="center">
+  <a href="README.md">English</a> ·
+  <a href="README.fr.md">Français</a> ·
+  <a href="README.es.md">Español</a> ·
+  <a href="README.it.md">Italiano</a> ·
+  <a href="README.de.md">Deutsch</a> ·
+  <a href="README.nl.md">Nederlands</a> ·
+  <a href="README.pt.md">Português</a> ·
+  <a href="README.sv.md">Svenska</a> ·
+  <a href="README.da.md">Dansk</a> ·
+  <a href="README.nb.md">Norsk bokmål</a> ·
+  <a href="README.fi.md">Suomi</a> ·
+  <strong>中文</strong> ·
+  <a href="README.ja.md">日本語</a> ·
+  <a href="README.ko.md">한국어</a> ·
+  <a href="README.ar.md">العربية</a> ·
+  <a href="README.hi.md">हिन्दी</a> ·
+  <a href="README.az.md">Azərbaycan</a> ·
+  <a href="README.hy.md">Հայերեն</a> ·
+  <a href="README.ka.md">ქართული</a> ·
+  <a href="README.tr.md">Türkçe</a> ·
+  <a href="README.ru.md">Русский</a> ·
+  <a href="README.uk.md">Українська</a>
+</p>
+<!-- /languages -->
+
+<p align="center">
+  <a href="https://github.com/ndnci/bragnan/actions/workflows/ci.yml"><img src="https://github.com/ndnci/bragnan/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/ndnci/bragnan/releases"><img src="https://img.shields.io/github/v/release/ndnci/bragnan?include_prereleases&color=6d4fd8" alt="发布"></a>
+  <a href="https://github.com/ndnci/bragnan/pkgs/container/bragnan-server"><img src="https://img.shields.io/badge/ghcr.io-ndnci%2Fbragnan--server-6d4fd8" alt="容器镜像"></a>
+  <a href="https://docs.bragnan.com"><img src="https://img.shields.io/badge/docs-docs.bragnan.com-6d4fd8" alt="文档"></a>
+  <a href="https://docs.bragnan.com/demo/"><img src="https://img.shields.io/badge/demo-try%20it-6d4fd8" alt="尝试演示"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-6d4fd8" alt="Apache-2.0 许可证"></a>
+</p>
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-light.png" alt="Bragnan 主屏幕" width="100%"></picture></a>
+</p>
+
+---
+
+Bragnan 是一个您自行托管的助理。它会记住对您重要的事情，处理您的文件、任务、日历和邮件，并且在采取任何会影响外部的操作之前都会征求您的意见。它运行在一台配备 Docker 的 Linux 服务器上，将您的数据保存在您的 PostgreSQL 和卷中，并与您连接的模型服务商通信——无论是使用您自己的密钥连接托管模型，还是使用您自己硬件上的 Ollama。它不会将关于您或您的实例的任何信息发送给它的开发者。
+
+<!-- from a87c3da18d78 -->
+## 快速开始
+
+**[尝试演示](https://docs.bragnan.com/demo/)** 首先，在您的浏览器中：真实的界面，虚构的数据，无需安装任何东西。
+
+**不想运行服务器？** [Bragnan Cloud](https://www.bragnan.com) 是此开源软件的托管服务：为您安装、更新和备份。自托管保持免费且完整；此仓库中的任何内容都不依赖于托管服务。
+
+**用一条命令尝试**，在任何机器上使用 Docker：PostgreSQL、API、工作进程和 Web 应用都在一个容器中，所有内容都在一个卷中。
+
+```sh
+docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
+```
+
+然后打开 `http://localhost:3000`。请参阅[一体化容器](docs/operations/all-in-one.md)。
+
+**在服务器上，使用您的域名和 HTTPS：**
+
+```sh
+curl -fsSL https://get.bragnan.com | sudo bash
+```
+
+<details><summary>get.bragnan.com 无响应？</summary>
+
+相同的安装程序，直接来自 GitHub 上的最新版本：
+
+```sh
+curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
+```
+
+get.bragnan.com 仅重定向到该文件，并且安装程序无论如何都会根据版本的 `SHA256SUMS` 自行检查。
+</details>
+
+安装程序会询问域名，检查机器，如果缺少 Docker 则提供安装，与已运行的程序并行安装，获取证书，创建第一个管理员，最后显示要打开的地址。想在运行前检查？[安装指南](https://docs.bragnan.com/operations/install)展示了如何先验证脚本及其签名，以及每个选项（`check` 仅查看；`--dry-run` 显示将要执行的操作）。
+
+| | 单个容器 | 安装程序 |
+|---|---|---|
+| 需要 | 任意容器引擎 | Linux，Docker 与 Compose（提供） |
+| HTTPS | 您的代理或平台 | Caddy，或您的代理 |
+| 代码沙箱、浏览器、语音 | 否 | 是 |
+| 服务逐一加固 | 否 | 是 |
+
+**Coolify**、**Dokploy** 和 **OpenShip** 的模板位于 [`deploy/platforms`](deploy/platforms)：请参阅[平台指南](docs/operations/platforms.md)。
+
+空闲时，四个服务总共使用约 150 MiB 内存；请参阅[资源使用](docs/operations/resources.md)了解空闲和负载下的测量数据。
+
+<!-- from 1f497189a5c1 -->
+## 功能概览
+
+- **看得见的记忆。** 所学内容按主题和项目归档，并标注来源。您可以修正、导出或让它遗忘；私密模式可阻止其学习。
+- **需审批的工作。** 包含看板和日历的任务管理，支持定时、事件触发或签名 Webhook 的自动化流程，邮件账户，带版本管理的文件，分享链接，以及文本和代码编辑器。任何对外部产生实际影响的操作（发送、删除、消费）都会等待您的决策。
+- **任意模型，真实预算。** 支持 OpenAI、Anthropic、Gemini、Mistral、DeepSeek、Grok，以及 OpenRouter 和 Vercel AI Gateway 等网关，十余个开源模型托管平台，任何兼容 OpenAI 的服务器，或 Ollama。模型间可设置备用方案，您可自定义价格，每次调用前都会在数据库中检查消费限额。
+- **自行训练的模型。** 在您的数据表上训练小型模型，首先判断其是否优于随机猜测；通过您修正的示例训练语言模型完成特定任务；在模拟环境中训练机器人行走。三种训练均可通过界面或语音指令完成。
+- **本地硬件运行模型。** 管理员一键下载可在服务器上运行的模型：文本、图像、视频、音乐、语音。系统会提示您的设备是否支持运行。此功能为可选，按需启用。
+- **全程可视化。** 每个请求都是一个运行流程，步骤实时流式显示并保留在活动记录中，以流程图或时间线形式呈现，包含模型、令牌和每次调用的成本。
+- **安全保险库。** 登录凭据、API 密钥、笔记和一次性验证码，使用实例密钥加密，通过代理供助手使用，代理永远不会向助手泄露秘密。
+- **沙箱与浏览器。** 代码在隔离容器中运行；浏览器也在其中运行，您可通过实时视图接管操作进行登录。
+- **应用与 MCP。** 经过权限审查和注册的签名 WebAssembly 应用，Rust SDK，助手为您编写和测试的应用，以及基于 HTTP 或 stdio 的 MCP 服务器。
+- **可视可用的答案。** 以卡片形式呈现，包含图表、表格、地图和示意图，以及滑块、表单和选项，一键即可响应。部件、机器人或模拟运动可 3D 展示，支持旋转和回放。同时提问多个问题：每个主题的卡片并列显示在球体旁。
+- **自我认知。** 询问 Bragnan 能做什么：它会说明已就绪的功能、未启用的功能及启用方法，其回答会链接到应用界面。管理员可通过语音指令更改设置。
+- **从工作中学习。** 处理复杂请求后，它会将有效方法保存为技能，并修正导致错误的技能。变更可自动应用或等待您确认，任何历史文本均可恢复。
+- **预算内的深度研究。** 搜索网页和科学论文，读取 PDF 和办公文档，并行派遣辅助工具并实时报告；每个请求可设置独立预算和时间，运行中可随时调整。科学工具包（数据、R 语言、CAD、化学、生物学等）为其工坊提供专业领域工具。
+- **角色与自主权。** 角色定义每位用户的权限和消费额度；从谨慎到自由三种模式，设定助手无需请示即可执行的操作范围，所有设置均可调整。
+- **无处不在。** Web 应用、手机应用、浏览器扩展和终端命令，直接与您的实例配对；支持 22 种聊天应用，包括 Telegram、WhatsApp、Signal、Slack、Teams、Matrix、IRC、XMPP、LINE、Zalo、飞书和钉钉；通过 ntfy、Gotify、Pushover 或您的签名 Webhook 发送通知；支持浏览器端或服务器端语音。提供 22 种语言界面，从英语到阿拉伯语、中文和乌克兰语。
+- **为运行而生。** 健康中心、统计信息、Prometheus 指标、签名更新通知、加密备份和安全恢复。
+
+<!-- from c365463f67ce -->
+## 截图
+
+以下为全新演示实例的真实截图，使用虚构数据生成，每个版本发布时重新截取（本地运行 `make screenshots`）。截图会跟随您的 GitHub 主题；点击任意一张可查看完整尺寸。
+
+<table>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png" alt="看板上的任务"></picture></a><p align="center"><sub><b>任务</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-dark.png">深色</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png" alt="智能体所知信息"></picture></a><p align="center"><sub><b>记忆</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-dark.png">深色</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png" alt="活动记录：过去运行及其步骤"></picture></a><p align="center"><sub><b>活动</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-dark.png">深色</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png" alt="统计信息：令牌、运行次数与费用"></picture></a><p align="center"><sub><b>统计</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-dark.png">深色</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png" alt="包含滑块、图表和表格的回答"></picture></a><p align="center"><sub><b>实用回答</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-dark.png">深色</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png" alt="3D 回答：地球与月球围绕太阳"></picture></a><p align="center"><sub><b>3D 回答</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-dark.png">深色</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png" alt="请求的详细步骤：计划与动作"></picture></a><p align="center"><sub><b>请求的每一步</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-dark.png">深色</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png" alt="记忆地图"></picture></a><p align="center"><sub><b>记忆地图</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-dark.png">深色</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png" alt="智能体学会的技能"></picture></a><p align="center"><sub><b>所学技能</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-dark.png">深色</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png" alt="在仿真中学会走路的机器人"></picture></a><p align="center"><sub><b>可训练模型</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-dark.png">深色</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png" alt="编辑中的文件"></picture></a><p align="center"><sub><b>可编辑文件</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png">深色</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png" alt="三种自主模式"></picture></a><p align="center"><sub><b>自由掌控</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png">浅色</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png">深色</a></sub></p></td>
+  </tr>
+</table>
+
+<!-- from f75a4fbba842 -->
+## 整体架构
+
+```mermaid
+flowchart LR
+  subgraph clients[Clients]
+    web[Web app]
+    phone[Phone app]
+    ext[Browser extension]
+    cli[Terminal and scripts]
+  end
+  web -->|/api| api
+  phone -->|paired, bragnan/1| api
+  ext -->|paired, bragnan/1| api
+  cli -->|API token| api
+  api[bragnan-api<br/>REST, SSE, discovery] <--> db[(PostgreSQL<br/>row-level security, pgvector)]
+  worker[bragnan-worker<br/>runs, jobs, automations] <--> db
+  worker -->|egress guard| out[Model providers, mail,<br/>push, object storage]
+  worker --> sandbox[bragnan-sandbox<br/>one container per run]
+  worker --> voice[bragnan-voice<br/>speech, no route out]
+```
+
+基于单一 Rust 代码库构建，围绕 PostgreSQL（唯一数据库）运行多个进程：API 服务、持久化任务工作进程，以及可选的沙箱和语音服务。租户与工作区通过数据库的行级安全策略实现隔离；所有对外请求均经由统一的出口网关。请参阅[架构概览](docs/architecture/overview.md)和[设计决策](docs/architecture/adr/README.md)。
+
+<!-- from 0afe5135f019 -->
+## 配置
+
+安装程序会在 `compose.yml` 旁写入 `.env` 文件，其中包含随机生成的密钥和您提供的地址。其余配置均为可选，可后续添加：用于单点登录的 OpenID Connect、代码沙箱、语音功能、ClamAV、Telegram。每项设置均在 [`.env.example`](.env.example) 中有详细说明；密钥也可通过文件形式提供（`*_FILE`）。模型提供商、外发邮件、预算、存储、人员及权限，需由管理员在应用内进行设置。
+
+<!-- from 844b96714c27 -->
+## API 与命令行
+
+应用的所有功能都通过 `/api/v1` 下文档完善的 HTTP API 实现；每个实例都提供
+其 OpenAPI 文档，位于 `/api/openapi.json`。个人 API 令牌可让脚本以您的身份操作：
+
+```sh
+curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
+```
+
+在您的计算机终端中，`bragnan` 与您的助手通信，将管道输出发送给助手，回答助手的问题，并访问您的文件、任务和设置：
+
+```sh
+journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
+```
+
+参见 [终端中的 Bragnan](docs/guide/terminal.md)。
+
+类型化的 TypeScript 客户端位于 [`packages/sdk`](packages/sdk)。API 容器中的 `bragnan` 命令是另一个，
+它涵盖了操作员所需的功能：`doctor`、迁移、设置链接、账户、
+后台作业、密钥轮换。参见 [API](docs/reference/api.md) 和
+[bragnan 命令](docs/operations/cli.md)。
+
+<!-- from a399e0c7781b -->
+## 故障排除
+
+- `/opt/bragnan/install.sh status` 显示服务及其健康状态，以及 `bragnan doctor` 的发现。
+- 应用的 **健康** 面板列出每项检查及其应对措施。
+- 在安装目录中运行 `docker compose logs api worker` 可查看服务的输出；日志中不会出现机密信息。
+- 安装后立即出现 `ERR_SSL_PROTOCOL_ERROR`：域名尚未指向服务器。一旦指向后，在安装目录中运行 `docker compose restart caddy` 可立即获取证书（[DNS 记录](https://docs.bragnan.com/operations/install#dns-records)）。
+- 丢失了设置链接？只要还没有管理员，运行 `/opt/bragnan/install.sh setup-link` 可生成一个新的。
+
+更多信息请参阅[健康](docs/operations/health.md)和[安装](docs/operations/install.md)。
+
+<!-- from 86e12a0cd37b -->
+## 安全与隐私
+
+Bragnan 掌握着您的邮件、文件和资金的密钥，因此其设计遵循防御优先原则：默认拒绝的工具、对外部产生影响的任何操作均需审批（除非管理员[解除助手限制](docs/guide/autonomy.md)）、行级安全机制、针对SSRF的出站防护、机密信封加密、API及工作进程不挂载Docker套接字，以及已发布的[威胁模型](docs/security/threat-model.md)。请按[SECURITY.md](SECURITY.md)所述方式私下报告漏洞。
+
+<!-- from e56f05a5f7cd -->
+## 文档
+
+**<https://docs.bragnan.com>**：安装指南、设置助手、各功能详解、模型与成本、备份与恢复、设备配对、应用开发、API 接口、安全机制及架构说明。文档源码位于 [`docs/`](docs) 目录；运行 `make docs-dev` 可在本地启动文档服务。
+
+<!-- from 0d743703ccfd -->
+## 贡献
+
+欢迎您提交错误报告、修复、翻译、文档和应用程序。请从 [CONTRIBUTING.md](CONTRIBUTING.md) 开始；人员和编码代理的工作规则在 [AGENTS.md](AGENTS.md) 中。
+
+```sh
+make setup   # prerequisites, .env with random secrets, JS dependencies
+make dev     # PostgreSQL, then the API, the worker and the web app in watch mode (offline model)
+make dev-vm  # the same in a disposable VM, where real models are allowed
+make test    # Rust and JS tests
+```
+
+真实模型仅在虚拟机内进行开发运行，因此测试中的代理绝不会在您自己的计算机上执行操作：请参阅 [贡献指南](docs/contributing.md#real-models-the-dev-vm)。
+
+<!-- from 71d533edd1da -->
+## 许可证
+
+Apache-2.0：详见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。名称及标识受[商标政策](TRADEMARKS.md)保护。

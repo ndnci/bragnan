@@ -4,12 +4,17 @@
 
 use std::collections::HashMap;
 
+use base64::Engine;
+use base64::engine::general_purpose::STANDARD;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::ids::new_id;
 use bragnan_db::{Db, Scope, Tx, db_err, sqlx};
+use bragnan_files::{Download, Stores};
 use bragnan_queue::{NewJob, Queue};
 use bragnan_sandbox::client::SandboxClient;
 use bragnan_sandbox::workshop::{OpenRequest, Reach, SNAPSHOTS};
+use bragnan_storage::stage::{Staged, stage};
+use futures_util::{StreamExt, stream};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use time::{Duration, OffsetDateTime};
@@ -261,12 +266,15 @@ impl Bench<'_> {
     /// One request to the driver of the workshop.
     /// The instance's kits are always there, read-only (ADR-0100).
     pub async fn call(&self, open: &OpenRequest, method: &str, params: &Value) -> Result<Value, Error> {
+        let (id, open) = self.opened(open).await?;
+        self.client.workshop_call(id, &open, method, params).await
+    }
+
+    /// The person's workshop, and how it is opened with the instance's kits.
+    pub async fn opened(&self, open: &OpenRequest) -> Result<(Uuid, OpenRequest), Error> {
         let w = self.workshop().await?;
-        let open = OpenRequest {
-            kits: crate::kits::folders(self.db).await?,
-            ..open.clone()
-        };
-        self.client.workshop_call(w.id, &open, method, params).await
+        let kits = crate::kits::folders(self.db).await?;
+        Ok((w.id, OpenRequest { kits, ..open.clone() }))
     }
 
     /// Archives the home. `before`: what is about to be installed.
@@ -579,6 +587,103 @@ pub async fn ask(tx: &mut Tx, scope: Scope, work: &Work) -> Result<(), Error> {
     .max_attempts(1);
     Queue::enqueue_in(tx, job).await?;
     Ok(())
+}
+
+/// Largest file copied in or out.
+pub const MAX_COPY: u64 = 512 * 1024 * 1024;
+/// Parts a file is copied in; the driver reads at most 2 MB at a time.
+const PART: usize = 2 * 1024 * 1024;
+
+/// A workshop opened one way, for the files copied in and out.
+pub struct Opened<'a> {
+    pub client: &'a SandboxClient,
+    pub id: Uuid,
+    pub open: &'a OpenRequest,
+}
+
+impl Opened<'_> {
+    pub async fn call(&self, method: &str, params: &Value) -> Result<Value, Error> {
+        self.client
+            .workshop_call(self.id, self.open, method, params)
+            .await
+    }
+
+    /// Writes a small file.
+    pub async fn write(&self, path: &str, bytes: &[u8]) -> Result<(), Error> {
+        self.part(path, false, bytes).await
+    }
+
+    async fn part(&self, path: &str, append: bool, bytes: &[u8]) -> Result<(), Error> {
+        let params = json!({ "path": path, "append": append, "content_base64": STANDARD.encode(bytes) });
+        self.call("write", &params).await.map(drop)
+    }
+
+    /// Copies a file of Files to `path`.
+    pub async fn bring(&self, db: &Db, stores: &Stores, d: &Download, path: &str) -> Result<(), Error> {
+        let unreadable = || Error::new(ErrorKind::Unavailable, "The file could not be read from Files.");
+        let mut body = bragnan_files::open(stores, db.system(), d)
+            .await
+            .map_err(|_| unreadable())?;
+        let mut part = Vec::with_capacity(PART);
+        let mut append = false;
+        loop {
+            let chunk = body.next().await.transpose().map_err(|_| unreadable())?;
+            let last = chunk.is_none();
+            part.extend_from_slice(&chunk.unwrap_or_default());
+            while part.len() >= PART || (last && (!part.is_empty() || !append)) {
+                let now: Vec<u8> = part.drain(..part.len().min(PART)).collect();
+                self.part(path, append, &now).await?;
+                append = true;
+            }
+            if last {
+                return Ok(());
+            }
+        }
+    }
+
+    /// Copies the file `path` out, to be stored; the caller discards it.
+    pub async fn take(&self, stores: &Stores, path: &str, max: u64) -> Result<Staged, Error> {
+        let read = |offset: u64| async move {
+            self.call("read", &json!({ "path": path, "offset": offset }))
+                .await
+        };
+        // The size first: a file too large is refused before it is copied.
+        let first = read(0).await?;
+        let size = first["size"].as_u64().unwrap_or_default();
+        if size > max {
+            return Err(Error::new(
+                ErrorKind::Validation,
+                format!(
+                    "{path} is {}: files of at most {} are copied.",
+                    crate::tools::files::size_text(size as i64),
+                    crate::tools::files::size_text(max as i64)
+                ),
+            ));
+        }
+        let bytes = |r: &Value| {
+            STANDARD
+                .decode(r["content_base64"].as_str().unwrap_or_default())
+                .map_err(|e| std::io::Error::other(e.to_string()))
+        };
+        let parts = stream::try_unfold((Some(first), 0u64), |(next, at)| async move {
+            if at >= size && at > 0 {
+                return Ok(None);
+            }
+            let r = match next {
+                Some(r) => r,
+                None => read(at).await.map_err(|e| std::io::Error::other(e.message))?,
+            };
+            let part = bytes(&r)?;
+            if part.is_empty() {
+                return Ok::<_, std::io::Error>(None);
+            }
+            let at = at + part.len() as u64;
+            Ok(Some((bytes::Bytes::from(part), (None, at))))
+        });
+        stage(&stores.staging_dir(), Box::pin(parts), max)
+            .await
+            .map_err(|_| Error::new(ErrorKind::Unavailable, "The file could not be copied."))
+    }
 }
 
 /// Deletes, at the controller, the homes of workshops that are gone: started over, or of people

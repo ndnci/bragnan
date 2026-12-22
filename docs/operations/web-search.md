@@ -17,8 +17,9 @@ since an address the model wrote itself could carry data out in its words.
 
 ## Search on the web
 
-Choose the service in **Administration → Connected services → Search on the web**. Until one is chosen,
-the assistant has no web search (it can still read pages and search papers).
+A first install offers SearXNG, which needs no key, and the assistant then uses it at once. Choose another
+service in **Administration → Connected services → Search on the web**. Without one, the assistant has no web
+search (it can still read pages and search papers), and says so when it would need it.
 
 | Service | Key | Notes |
 |---|---|---|
@@ -32,15 +33,16 @@ A key is stored encrypted, like every secret of the settings.
 
 ### SearXNG on this server
 
-SearXNG is an optional part of the install:
+SearXNG is an optional part of the install. The installer asks for it the first time (`--search` says yes without
+the question, `--no-search` skips it), and it can be added at any time:
 
 ```sh
 ./install.sh component add search
 ```
 
 or **Administration → Server → Optional parts → Search engine (SearXNG) → Install** when the manager runs.
-Then choose **SearXNG** in Connected services and leave its address empty: the one of this server is
-used.
+The assistant uses it from then on, unless another service, or none, is chosen in Connected services. Where it was added
+before version 0.7 and never chosen there, the update turns it on.
 
 How it runs:
 - a pinned image of SearXNG, read-only, as an unprivileged user, without capabilities, up to 512 MB of

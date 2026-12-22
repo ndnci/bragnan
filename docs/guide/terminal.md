@@ -1,0 +1,106 @@
+# Bragnan in a terminal
+
+`bragnan` on your computer is your assistant without a browser: talk to it, give it the output of a
+command, answer what it asks, edit your files with your own editor, and change your settings. It is one
+small program that talks to your Bragnan over HTTPS, like the phone app
+([ADR-0113](../architecture/adr/0113-bragnan-in-a-terminal.md)).
+
+The `bragnan` command inside the server's container is another program, for whoever runs the instance: see
+[Command line of the server](../operations/cli.md).
+
+## Install it
+
+On Linux and macOS:
+
+```sh
+mkdir -p ~/.local/bin
+curl -fsSL "@REPOSITORY@/releases/latest/download/bragnan-terminal-$(uname -s)-$(uname -m).tar.gz" | tar -xz -C ~/.local/bin
+```
+
+`~/.local/bin` must be in your `PATH`; any other folder of it does. To check that a file comes from the
+project's releases, download it first, then
+`gh attestation verify bragnan-terminal-*.tar.gz --repo OWNER/REPO`. The same command updates it.
+
+There is no file for Windows yet; in WSL, install the one for Linux.
+
+## Pair this computer
+
+1. In the app, open **My Bragnan → Devices → Pair a device** and choose **Terminal**.
+2. Copy the command it shows, and run it: `bragnan pair 'bragnan://pair?…'`.
+
+The code in the link works once, for ten minutes. The program checks the key of your server before it sends
+it. Without the link, run `bragnan pair`, write the address of your Bragnan, and compare the key it shows with
+the one in the app.
+
+The computer then has a session of its own. You see it in **Devices**, where you can end it;
+`bragnan logout` ends it from here. Its keys are in `~/.config/bragnan`, in a file only you can read.
+
+## Talk
+
+`bragnan` alone opens a conversation. The actions show as they happen, and the answer as it is written.
+
+| Write | To |
+|---|---|
+| `/new` | start a new topic with the next message |
+| `/topic The trip` | talk about this topic |
+| `/attach report.pdf` | send a file with the next message |
+| `/model <name>` | choose the model of the next messages |
+| `/deep` | make the next message a deep research |
+| `/stop` | stop the last request |
+| `/open files` | open a screen of the app |
+| a number | choose one of the answers proposed |
+
+Ctrl+C leaves a request to work alone, Ctrl+D leaves the conversation.
+
+`bragnan ask` asks once, and takes what a pipe gives:
+
+```sh
+bragnan ask "What is on today?"
+journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
+bragnan ask --file contract.pdf --new "What do I sign?"
+```
+
+Its answer goes to the standard output, everything else to the error output. It ends with 0 when it is
+answered, 1 when it failed, and 3 when it waits for you.
+
+When your assistant needs your approval, it asks where you write, with the same choices as in the app. In a
+script nobody can answer: the approval waits, and `bragnan inbox --answer` asks you later.
+
+## The rest
+
+| Command | What it does |
+|---|---|
+| `bragnan requests` | your requests; `requests follow`, `pause`, `resume`, `cancel` |
+| `bragnan inbox` | what waits for your answer, and what you did not read; `--answer` answers it |
+| `bragnan memory` | what is remembered; `memory search`, `add`, `forget` |
+| `bragnan topics` | your topics |
+| `bragnan files` | your files; `files get`, `put`, `edit`, `trash` |
+| `bragnan tasks` | your tasks; `tasks add`, `start`, `done`, `reopen` |
+| `bragnan settings` | your settings; `settings set language fr` |
+| `bragnan admin settings` | the settings of the instance, for its administrators; `admin set`, `admin reset` |
+| `bragnan open` | opens the app, or one of its screens: `bragnan open local models` |
+| `bragnan places` | every screen of the app, with what does the same here |
+
+One is named by the end of its id, which the lists show, by its name, or by a part of its name that no
+other has. `bragnan files edit notes.md` opens the file in `$EDITOR` and saves a new version. When the file
+changed meanwhile, nothing is saved over it, and your text is kept.
+
+A key of the instance never has to be in the history of your shell: `bragnan admin set mail password=?` asks for
+it, hidden. A sensitive setting asks for your password when you did not sign in recently.
+
+With `--json`, a command prints what the server answered, for scripts.
+
+## Anything else
+
+Everything the app does goes through its API, and `bragnan api` reaches all of it. Words find an operation; when
+only one has them, it says what it takes:
+
+```sh
+bragnan api calendar events
+bragnan api startRun
+bragnan api GET /tasks?limit=5
+bragnan api POST /tasks -d '{"title": "Call Sam"}'
+```
+
+It does what you can do in the app and nothing more, without asking again: read what an operation does
+before you call it.

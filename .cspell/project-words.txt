@@ -182,6 +182,7 @@ ftypisom
 gapless
 geminicli
 geoms
+getaffinity
 getcontentlength
 getcontenttype
 getctag
@@ -251,6 +252,7 @@ iurl
 Jalr
 JBSWY
 jellyfin
+journalctl
 jsqr
 Jxpf
 kdevelop
@@ -306,12 +308,16 @@ micromamba
 MILTERD
 miniflux
 minilm
+mistralai
+Mixtral
 MJCF
 MKCOL
 mmin
 MMYY
 modalhead
+modelmeta
 Monzo
+moonshotai
 mountinfo
 mpim
 MPLBACKEND
@@ -330,10 +336,12 @@ mynotion
 MZXW
 navicon
 navitem
+nbody
 nbragnan
 ncpu
 ndcg
 ndnci
+Nemotron
 nent
 networkidle
 newbot
@@ -372,12 +380,14 @@ oneshot
 onhold
 onmicrosoft
 oomd
+OPENBLAS
 openclaw
 opendocument
 openrouter
 openship
 openxmlformats
 operatorname
+opset
 orbglow
 otpauth
 pacman
@@ -411,6 +421,7 @@ PYTHONDONTWRITEBYTECODE
 pythonhosted
 PYTHONSTARTUP
 Qonto
+qpos
 qquad
 quicktime
 QUJD
@@ -422,6 +433,7 @@ rdates
 readwise
 readyz
 REALBASE
+Recht
 recordset
 redir
 REEXEC
@@ -443,6 +455,7 @@ riccardo
 RIFFAUDIO
 rlib
 rlimit
+RMSE
 Rnbzlw
 rocketmail
 rolname
@@ -461,7 +474,9 @@ RUSTSEC
 rustix
 rustls
 rustpython
+rustyline
 SAMEORIGIN
+savez
 Scaleway
 scancode
 sccache
@@ -512,6 +527,7 @@ targz
 taskset
 teamnotes
 temml
+tensordot
 thiserror
 threeds
 timedatectl
@@ -539,6 +555,7 @@ unionpay
 Unlicense
 unlogged
 unrun
+unspend
 unstar
 unstub
 upserts
@@ -591,6 +608,7 @@ xyflow
 ymail
 YTBOI
 YYYYMMDDTHHMMSSZ
+zipmap
 zohomail
 zoomable
 zstd

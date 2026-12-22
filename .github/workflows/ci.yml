@@ -29,6 +29,7 @@ jobs:
       pull-requests: read
     outputs:
       code: ${{ steps.files.outputs.code }}
+      kits: ${{ steps.files.outputs.kits }}
     steps:
       - id: files
         env:
@@ -36,7 +37,7 @@ jobs:
           PR: ${{ github.event.pull_request.number }}
         run: |
           if [ -z "$PR" ]; then
-            echo "code=true" >> "$GITHUB_OUTPUT"
+            printf 'code=true\nkits=true\n' >> "$GITHUB_OUTPUT"
             exit 0
           fi
           gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --jq '.[].filename' > files.txt
@@ -45,6 +46,9 @@ jobs:
           else
             echo "Only documentation and screenshot files changed."
             echo "code=false" >> "$GITHUB_OUTPUT"
+          fi
+          if grep -E '^(kits/kits\.json|scripts/check-kits\.mjs|deploy/docker/sandbox-workshop\.Dockerfile)$' files.txt; then
+            echo "kits=true" >> "$GITHUB_OUTPUT"
           fi
 
   # Caches of the Rust jobs: saved by main only (save-if), read by pull requests. A cache saved by a
@@ -250,6 +254,8 @@ jobs:
         run: scripts/check-requirements-matrix.sh
       - name: No dead links to the app's screens or to the documentation
         run: node scripts/check-app-links.mjs
+      - name: Translations of the README that are behind (a warning, never a failure)
+        run: node scripts/translate-readme.mjs --check
       - run: pnpm -r typecheck
       - run: pnpm -r test
       - name: The generated SDK types match the OpenAPI document
@@ -438,6 +444,52 @@ jobs:
         run: make docker-build-aio && scripts/test-aio.sh
 
   # Code, comments and documentation are written in English (cspell.json).
+  # The programs that train a model on a table and a robot in a simulation (ADR-0114), with the versions of
+  # the kits they run in.
+  training:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    name: Training programs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: The packages they use, in the versions of the machine learning and simulation kits
+        run: |
+          {
+            jq -r '.kits[] | select(.id == "ml") | .packages[]
+              | select(test("^(scikit-learn|pandas|skl2onnx|onnxruntime)=")) | sub("="; "==")' kits/kits.json
+            # PyPI has another name for the simulator.
+            jq -r '.kits[] | select(.id == "simulation") | .packages[]
+              | select(test("^(mujoco-python|gymnasium|imageio)=")) | sub("-python"; "") | sub("="; "==")' \
+              kits/kits.json
+          } > "$RUNNER_TEMP/kit.txt"
+          test "$(wc -l < "$RUNNER_TEMP/kit.txt")" = 7
+          python -m pip install --only-binary :all: -r "$RUNNER_TEMP/kit.txt"
+      - run: python -m unittest discover -v -s kits/training
+
+  # A kit fixes its packages, not the ones they depend on: the solver says whether they still go
+  # together. For the pull requests that touch the kits, and on main.
+  kits:
+    needs: changes
+    if: needs.changes.outputs.kits == 'true'
+    name: Science kits
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node scripts/check-kits.mjs
+
   spelling:
     name: Spelling
     runs-on: ubuntu-latest
@@ -453,7 +505,22 @@ jobs:
   # The required check of the main ruleset: one stable name, whatever jobs run above.
   ok:
     name: CI ok
-    needs: [changes, rust-lint, rust-test, router, apps-sdk, js, demo, e2e, images, install, spelling]
+    needs:
+      [
+        changes,
+        rust-lint,
+        rust-test,
+        router,
+        apps-sdk,
+        js,
+        demo,
+        e2e,
+        images,
+        install,
+        training,
+        kits,
+        spelling,
+      ]
     if: always()
     runs-on: ubuntu-latest
     permissions:

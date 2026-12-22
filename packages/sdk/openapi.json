@@ -7,7 +7,7 @@
       "name": "Apache-2.0",
       "identifier": "Apache-2.0"
     },
-    "version": "0.6.1"
+    "version": "0.7.0"
   },
   "paths": {
     "/.well-known/bragnan": {
@@ -20099,6 +20099,244 @@
         }
       }
     },
+    "/api/v1/robots": {
+      "get": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "listRobots",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Robots"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "Has a robot learn. The answer comes at once: `status` says when it is finished.",
+        "operationId": "startRobot",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewRobot"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Robot"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/robots/{id}": {
+      "get": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "getRobot",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Robot"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "Deletes it with its report. What it left in Files stays there.",
+        "operationId": "deleteRobot",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "renameRobot",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RenameRobot"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Robot"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/robots/{id}/stop": {
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "stopRobot",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Robot"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/runs": {
       "get": {
         "tags": [
@@ -23564,6 +23802,553 @@
         }
       }
     },
+    "/api/v1/teachings": {
+      "get": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "listTeachings",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Teachings"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "Has examples written by the person's main model. The answer comes at once: `status` says where it is.",
+        "operationId": "startTeaching",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewTeaching"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Teaching"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/teachings/{id}": {
+      "get": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "getTeaching",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeachingDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "Deletes it with its examples. What the service made stays at the service.",
+        "operationId": "deleteTeaching",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "renameTeaching",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RenameTeaching"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Teaching"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/teachings/{id}/examples": {
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "Adds an example the person writes.",
+        "operationId": "addTeachingExample",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewTeachingExample"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeachingExample"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/teachings/{id}/examples/{example}": {
+      "patch": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "Corrects an example, leaves it out, or takes it back.",
+        "operationId": "changeTeachingExample",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "example",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TeachingExampleChange"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeachingExample"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/teachings/{id}/more": {
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "Has more examples written.",
+        "operationId": "writeMoreExamples",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MoreExamples"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Teaching"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/teachings/{id}/send": {
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "Sends the kept examples to a training service, which starts only when its price is under both limits.",
+        "operationId": "sendTeaching",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendTeaching"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Teaching"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/teachings/{id}/stop": {
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "Stops the writing, whose examples stay, or the training, here and at its service.",
+        "operationId": "stopTeaching",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Teaching"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/tools": {
       "get": {
         "tags": [
@@ -23669,6 +24454,389 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ToolsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/trainings": {
+      "get": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "listTrainings",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Trainings"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "Trains a model. The answer comes at once: `status` says when it is finished.",
+        "operationId": "startTraining",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewTraining"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Training"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/trainings/table": {
+      "get": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "The columns of a table of Files, to choose what to foresee.",
+        "operationId": "readTrainingTable",
+        "parameters": [
+          {
+            "name": "file_id",
+            "in": "query",
+            "description": "A file of Files.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TableColumns"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/trainings/{id}": {
+      "get": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "getTraining",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrainingDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "Deletes a training and its report. The model stays in Files.",
+        "operationId": "deleteTraining",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "renameTraining",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RenameTraining"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Training"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/trainings/{id}/predictions": {
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "Asks the model: for a table of Files, or a few rows typed by hand.",
+        "operationId": "askTrainedModel",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewPrediction"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrainingPrediction"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/trainings/{id}/stop": {
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "stopTraining",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Training"
                 }
               }
             }
@@ -30883,6 +32051,23 @@
             ],
             "description": "Where their picture is read (PNG or JPEG, 256 × 256 at most); it changes with every new picture."
           }
+        }
+      },
+      "BTreeMap": {
+        "type": "object",
+        "additionalProperties": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "format": "double"
+            }
+          ]
+        },
+        "propertyNames": {
+          "type": "string"
         }
       },
       "BackupSettings": {
@@ -40024,6 +41209,19 @@
           }
         }
       },
+      "MoreExamples": {
+        "type": "object",
+        "required": [
+          "examples"
+        ],
+        "properties": {
+          "examples": {
+            "type": "integer",
+            "format": "int32",
+            "description": "How many to add."
+          }
+        }
+      },
       "MyRole": {
         "allOf": [
           {
@@ -40432,6 +41630,35 @@
           }
         }
       },
+      "NewPrediction": {
+        "type": "object",
+        "description": "What a model is asked: a table of Files, or rows typed by hand.",
+        "properties": {
+          "file_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "rows": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              },
+              "propertyNames": {
+                "type": "string"
+              }
+            },
+            "description": "Values by column, at most 20 rows."
+          }
+        }
+      },
       "NewPriceRequest": {
         "type": "object",
         "required": [
@@ -40547,6 +41774,32 @@
           }
         }
       },
+      "NewRobot": {
+        "type": "object",
+        "required": [
+          "name",
+          "task"
+        ],
+        "properties": {
+          "minutes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "5, 15 (the usual) or 45."
+          },
+          "name": {
+            "type": "string"
+          },
+          "task": {
+            "$ref": "#/components/schemas/RobotTask"
+          },
+          "varied": {
+            "type": "boolean"
+          }
+        }
+      },
       "NewS3Backend": {
         "type": "object",
         "required": [
@@ -40629,6 +41882,86 @@
           },
           "secret_key": {
             "type": "string"
+          }
+        }
+      },
+      "NewTeaching": {
+        "type": "object",
+        "description": "What is asked of a new one.",
+        "required": [
+          "name",
+          "task"
+        ],
+        "properties": {
+          "examples": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "Examples to write; 50 when absent."
+          },
+          "name": {
+            "type": "string"
+          },
+          "task": {
+            "type": "string",
+            "description": "What the model must do, as one would tell a person."
+          }
+        }
+      },
+      "NewTeachingExample": {
+        "type": "object",
+        "required": [
+          "question",
+          "answer"
+        ],
+        "properties": {
+          "answer": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          }
+        }
+      },
+      "NewTraining": {
+        "type": "object",
+        "description": "What is asked of a new training.",
+        "required": [
+          "name",
+          "file_id",
+          "goal",
+          "target"
+        ],
+        "properties": {
+          "file_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "goal": {
+            "$ref": "#/components/schemas/TrainingGoal"
+          },
+          "ignore": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Columns the model must not use."
+          },
+          "name": {
+            "type": "string"
+          },
+          "order": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A column of dates, when what comes later is to be foreseen."
+          },
+          "target": {
+            "type": "string",
+            "description": "The column to foresee."
           }
         }
       },
@@ -42288,6 +43621,14 @@
             "description": "One of the releases of `getUpdates`."
           }
         }
+      },
+      "PredictionStatus": {
+        "type": "string",
+        "enum": [
+          "queued",
+          "ready",
+          "failed"
+        ]
       },
       "Preferences": {
         "type": "object",
@@ -43994,6 +45335,39 @@
           }
         }
       },
+      "RenameRobot": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "RenameTeaching": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "RenameTraining": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        }
+      },
       "RequestCard": {
         "type": "object",
         "description": "A topic with a request worth keeping in sight.",
@@ -44114,6 +45488,250 @@
           "keep_new": {
             "type": "boolean",
             "description": "Keep this (newer) statement and drop the one it contradicts; `false` drops this one."
+          }
+        }
+      },
+      "Robot": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "task",
+          "minutes",
+          "varied",
+          "status",
+          "part",
+          "parts",
+          "curve",
+          "created_at"
+        ],
+        "properties": {
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "curve": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "format": "double"
+              }
+            },
+            "description": "Seconds of learning, and how well it did then."
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why it failed (a code)."
+          },
+          "finished_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "minutes": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "name": {
+            "type": "string"
+          },
+          "part": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Steps done, of how many."
+          },
+          "parts": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "policy_file_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "What it learned, a table of numbers in Files."
+          },
+          "report": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/RobotReport"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scene_file_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "One of its tries, a scene in Files."
+          },
+          "status": {
+            "$ref": "#/components/schemas/TrainingStatus"
+          },
+          "task": {
+            "$ref": "#/components/schemas/RobotTask"
+          },
+          "varied": {
+            "type": "boolean",
+            "description": "It also learns in worlds that are a little different."
+          }
+        }
+      },
+      "RobotHolds": {
+        "type": "string",
+        "description": "Whether it does as well in worlds that are a little different.",
+        "enum": [
+          "yes",
+          "partly",
+          "no"
+        ]
+      },
+      "RobotReport": {
+        "type": "object",
+        "description": "What was measured, in tries the robot never made. Read from the program's file: anything else in it is\ndropped.",
+        "required": [
+          "score",
+          "tries",
+          "learned_seconds",
+          "measured",
+          "longest",
+          "nothing",
+          "trained",
+          "changed",
+          "better",
+          "holds"
+        ],
+        "properties": {
+          "better": {
+            "$ref": "#/components/schemas/TrainingBetter",
+            "description": "Better than doing nothing."
+          },
+          "changed": {
+            "$ref": "#/components/schemas/RobotTries",
+            "description": "In worlds with other masses, friction and joints."
+          },
+          "holds": {
+            "$ref": "#/components/schemas/RobotHolds"
+          },
+          "learned_seconds": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "longest": {
+            "type": "number",
+            "format": "double",
+            "description": "The longest a try may last, in seconds."
+          },
+          "measured": {
+            "type": "integer",
+            "format": "int32",
+            "description": "How many tries each measure is made of.",
+            "minimum": 0
+          },
+          "nothing": {
+            "$ref": "#/components/schemas/RobotTries",
+            "description": "The same robot doing nothing."
+          },
+          "score": {
+            "$ref": "#/components/schemas/RobotScore"
+          },
+          "trained": {
+            "$ref": "#/components/schemas/RobotTries"
+          },
+          "tries": {
+            "type": "integer",
+            "format": "int64",
+            "description": "How many times it tried, to learn.",
+            "minimum": 0
+          }
+        }
+      },
+      "RobotScore": {
+        "type": "string",
+        "description": "What counts for this task.",
+        "enum": [
+          "metres",
+          "seconds"
+        ]
+      },
+      "RobotTask": {
+        "type": "string",
+        "description": "What a robot learns to do: each one is a world of Gymnasium.",
+        "enum": [
+          "balance",
+          "swim",
+          "run",
+          "hop",
+          "walk"
+        ]
+      },
+      "RobotTries": {
+        "type": "object",
+        "description": "The middle one of several tries.",
+        "required": [
+          "metres",
+          "seconds",
+          "fell"
+        ],
+        "properties": {
+          "fell": {
+            "type": "integer",
+            "format": "int32",
+            "description": "How many ended with a fall.",
+            "minimum": 0
+          },
+          "metres": {
+            "type": "number",
+            "format": "double",
+            "description": "How far it went."
+          },
+          "seconds": {
+            "type": "number",
+            "format": "double",
+            "description": "How long it lasted."
+          }
+        }
+      },
+      "Robots": {
+        "type": "object",
+        "required": [
+          "robots"
+        ],
+        "properties": {
+          "missing": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TrainingMissing",
+                "description": "What keeps a robot from learning here now."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "robots": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Robot"
+            },
+            "description": "Latest first."
           }
         }
       },
@@ -45146,6 +46764,32 @@
           "login",
           "note"
         ]
+      },
+      "SendTeaching": {
+        "type": "object",
+        "description": "Where the examples go, asked by the person from the screen.",
+        "required": [
+          "service",
+          "base_model"
+        ],
+        "properties": {
+          "base_model": {
+            "type": "string",
+            "description": "The small model to start from."
+          },
+          "limit_usd": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "The most this training may cost, in US dollars. Required where it is billed.",
+            "minimum": 0
+          },
+          "service": {
+            "$ref": "#/components/schemas/TeachingServiceName"
+          }
+        }
       },
       "ServerAction": {
         "oneOf": [
@@ -47101,6 +48745,54 @@
           }
         }
       },
+      "TableColumn": {
+        "type": "object",
+        "description": "A column of a table, from its first rows.",
+        "required": [
+          "name",
+          "examples",
+          "number",
+          "date"
+        ],
+        "properties": {
+          "date": {
+            "type": "boolean",
+            "description": "Those are all dates."
+          },
+          "examples": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Some of its values."
+          },
+          "name": {
+            "type": "string"
+          },
+          "number": {
+            "type": "boolean",
+            "description": "Those are all numbers."
+          }
+        }
+      },
+      "TableColumns": {
+        "type": "object",
+        "required": [
+          "separator",
+          "columns"
+        ],
+        "properties": {
+          "columns": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TableColumn"
+            }
+          },
+          "separator": {
+            "type": "string"
+          }
+        }
+      },
       "TaskDetail": {
         "allOf": [
           {
@@ -47561,6 +49253,305 @@
           }
         }
       },
+      "Teaching": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "task",
+          "status",
+          "wanted",
+          "examples",
+          "kept",
+          "created_at"
+        ],
+        "properties": {
+          "base_model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why it failed, or stopped early (a code)."
+          },
+          "error_detail": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What the service said, in its own words."
+          },
+          "examples": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Examples there are, and those that will be sent."
+          },
+          "finished_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kept": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "limit_micros": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Millionths of a US dollar."
+          },
+          "model": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The name of the result at the service."
+          },
+          "name": {
+            "type": "string"
+          },
+          "price_micros": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "What the service said it would cost."
+          },
+          "progress": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          },
+          "sent_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "service": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TeachingServiceName"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "$ref": "#/components/schemas/TeachingStatus"
+          },
+          "task": {
+            "type": "string",
+            "description": "What the model must do: the instructions it is trained with, to give it again when it is used."
+          },
+          "teacher": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The model that wrote them. Its terms may forbid training another one with what it writes."
+          },
+          "wanted": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "TeachingBase": {
+        "type": "object",
+        "description": "A small model a service can start from.",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "TeachingDetail": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Teaching"
+          },
+          {
+            "type": "object",
+            "required": [
+              "list"
+            ],
+            "properties": {
+              "list": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/TeachingExample"
+                },
+                "description": "Oldest first."
+              }
+            }
+          }
+        ],
+        "description": "One, with its examples."
+      },
+      "TeachingExample": {
+        "type": "object",
+        "required": [
+          "id",
+          "question",
+          "answer",
+          "kept",
+          "source"
+        ],
+        "properties": {
+          "answer": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kept": {
+            "type": "boolean",
+            "description": "False: it stays here and is not sent."
+          },
+          "question": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/components/schemas/TeachingExampleSource"
+          }
+        }
+      },
+      "TeachingExampleChange": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kept": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "question": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "TeachingExampleSource": {
+        "type": "string",
+        "enum": [
+          "model",
+          "person"
+        ]
+      },
+      "TeachingService": {
+        "type": "object",
+        "description": "A service an administrator set up.",
+        "required": [
+          "id",
+          "bases",
+          "any_base"
+        ],
+        "properties": {
+          "any_base": {
+            "type": "boolean",
+            "description": "Any other model of Hugging Face can be named."
+          },
+          "bases": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TeachingBase"
+            }
+          },
+          "id": {
+            "$ref": "#/components/schemas/TeachingServiceName"
+          },
+          "left_micros": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "What everyone's trainings may still cost there these thirty days, in millionths of a US dollar;\nnone where nothing is billed."
+          }
+        }
+      },
+      "TeachingServiceName": {
+        "type": "string",
+        "enum": [
+          "together",
+          "localai"
+        ]
+      },
+      "TeachingStatus": {
+        "type": "string",
+        "enum": [
+          "writing",
+          "review",
+          "sending",
+          "training",
+          "ready",
+          "failed",
+          "stopped"
+        ]
+      },
+      "Teachings": {
+        "type": "object",
+        "required": [
+          "services",
+          "teachings"
+        ],
+        "properties": {
+          "services": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TeachingService"
+            },
+            "description": "Where a small model can be trained; none until an administrator sets one up."
+          },
+          "teachings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Teaching"
+            },
+            "description": "Latest first."
+          }
+        }
+      },
       "TestSent": {
         "type": "object",
         "required": [
@@ -47725,6 +49716,551 @@
           },
           "title": {
             "type": "string"
+          }
+        }
+      },
+      "Training": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "status",
+          "job",
+          "file_name",
+          "part",
+          "parts",
+          "created_at"
+        ],
+        "properties": {
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why it failed (a code)."
+          },
+          "file_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The table; none once it is deleted from Files."
+          },
+          "file_name": {
+            "type": "string"
+          },
+          "finished_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "job": {
+            "$ref": "#/components/schemas/TrainingJob"
+          },
+          "model_file_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The ONNX file in Files."
+          },
+          "name": {
+            "type": "string"
+          },
+          "part": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Steps done, of how many."
+          },
+          "parts": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "report": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TrainingReport"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "$ref": "#/components/schemas/TrainingStatus"
+          }
+        }
+      },
+      "TrainingAnswer": {
+        "type": "object",
+        "description": "What a model said.",
+        "required": [
+          "rows",
+          "column",
+          "missing",
+          "first"
+        ],
+        "properties": {
+          "column": {
+            "type": "string",
+            "description": "The column that was added."
+          },
+          "first": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": {},
+              "propertyNames": {
+                "type": "string"
+              }
+            },
+            "description": "The first rows, with what the model said."
+          },
+          "missing": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Columns the model knows and the table does not have."
+          },
+          "rows": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        }
+      },
+      "TrainingBetter": {
+        "type": "string",
+        "enum": [
+          "yes",
+          "unsure",
+          "no"
+        ]
+      },
+      "TrainingColumnLeftOut": {
+        "type": "object",
+        "required": [
+          "name",
+          "why"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string",
+            "description": "`asked`, `empty`, `constant`, `identifier` or `text`."
+          }
+        }
+      },
+      "TrainingColumnUsed": {
+        "type": "object",
+        "required": [
+          "name",
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "description": "`number`, `date` or `category`."
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "TrainingConfusion": {
+        "type": "object",
+        "required": [
+          "values",
+          "counts"
+        ],
+        "properties": {
+          "counts": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "format": "int64",
+                "minimum": 0
+              }
+            },
+            "description": "For each true value, how many times the model said each one."
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "TrainingDetail": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Training"
+          },
+          {
+            "type": "object",
+            "required": [
+              "predictions"
+            ],
+            "properties": {
+              "predictions": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/TrainingPrediction"
+                }
+              }
+            }
+          }
+        ],
+        "description": "A training, with the latest uses of its model."
+      },
+      "TrainingGoal": {
+        "type": "string",
+        "description": "What is foreseen.",
+        "enum": [
+          "number",
+          "category"
+        ]
+      },
+      "TrainingJob": {
+        "type": "object",
+        "description": "What the program is asked, as it reads it.",
+        "required": [
+          "goal",
+          "target",
+          "separator"
+        ],
+        "properties": {
+          "goal": {
+            "$ref": "#/components/schemas/TrainingGoal"
+          },
+          "ignore": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Columns left out at the person's request."
+          },
+          "order": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A column of dates: the model is judged on the last rows."
+          },
+          "separator": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string",
+            "description": "The column to foresee."
+          }
+        }
+      },
+      "TrainingMatter": {
+        "type": "object",
+        "required": [
+          "name",
+          "share"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "share": {
+            "type": "number",
+            "format": "double",
+            "description": "From 0 to 1, of what all the columns count for."
+          }
+        }
+      },
+      "TrainingMissing": {
+        "type": "string",
+        "description": "Why nothing can be trained here now.",
+        "enum": [
+          "workshop",
+          "kit",
+          "kit_update"
+        ]
+      },
+      "TrainingNote": {
+        "type": "object",
+        "description": "Something to know when reading the report.",
+        "required": [
+          "code"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "`first_rows`, `few_rows`, `rare_values` or `too_good`."
+          },
+          "count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "minimum": 0
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "TrainingPrediction": {
+        "type": "object",
+        "description": "One use of a model: a table, or rows typed by hand.",
+        "required": [
+          "id",
+          "training_id",
+          "status",
+          "created_at"
+        ],
+        "properties": {
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "file_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "file_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "None for rows typed by hand."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "result": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TrainingAnswer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "result_file_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The table with the answers, in Files."
+          },
+          "status": {
+            "$ref": "#/components/schemas/PredictionStatus"
+          },
+          "training_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "TrainingReport": {
+        "type": "object",
+        "description": "What was measured, on rows the model never saw. Read from the program's file: anything else in it is\ndropped.",
+        "required": [
+          "rows",
+          "columns",
+          "left_out",
+          "notes",
+          "baseline",
+          "tried",
+          "method",
+          "measures",
+          "better",
+          "matters"
+        ],
+        "properties": {
+          "baseline": {
+            "$ref": "#/components/schemas/BTreeMap",
+            "description": "The same measures for a guess: the usual value, or the middle one."
+          },
+          "better": {
+            "$ref": "#/components/schemas/TrainingBetter",
+            "description": "Better than the guess."
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrainingColumnUsed"
+            }
+          },
+          "confusion": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TrainingConfusion"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "left_out": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrainingColumnLeftOut"
+            }
+          },
+          "matters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrainingMatter"
+            }
+          },
+          "measures": {
+            "$ref": "#/components/schemas/BTreeMap"
+          },
+          "method": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrainingNote"
+            }
+          },
+          "pairs": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "format": "double"
+              }
+            },
+            "description": "For a number: some true values, each with what the model said."
+          },
+          "rows": {
+            "$ref": "#/components/schemas/TrainingRows"
+          },
+          "tried": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrainingTried"
+            }
+          }
+        }
+      },
+      "TrainingRows": {
+        "type": "object",
+        "required": [
+          "learned",
+          "aside"
+        ],
+        "properties": {
+          "aside": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Never seen by the model: what it is measured on.",
+            "minimum": 0
+          },
+          "by_time": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The column of dates the rows were ordered by."
+          },
+          "learned": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          }
+        }
+      },
+      "TrainingStatus": {
+        "type": "string",
+        "enum": [
+          "queued",
+          "training",
+          "ready",
+          "failed",
+          "stopped"
+        ]
+      },
+      "TrainingTried": {
+        "type": "object",
+        "required": [
+          "method"
+        ],
+        "properties": {
+          "method": {
+            "type": "string",
+            "description": "`linear`, `forest` or `boosting`."
+          },
+          "score": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "None when it was too slow for this server."
+          }
+        }
+      },
+      "Trainings": {
+        "type": "object",
+        "required": [
+          "trainings"
+        ],
+        "properties": {
+          "missing": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TrainingMissing",
+                "description": "What keeps a model from being trained here now."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "trainings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Training"
+            },
+            "description": "Latest first."
           }
         }
       },

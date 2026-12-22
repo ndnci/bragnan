@@ -52,6 +52,7 @@ const sidebar: DefaultTheme.Sidebar = {
         { text: "GitHub", link: "/guide/github" },
         { text: "Connect an API", link: "/guide/apis" },
         { text: "The workshop", link: "/guide/workshop" },
+        { text: "Training a model", link: "/guide/training" },
         { text: "Bragnan for a team", link: "/guide/team" },
         { text: "Roles", link: "/guide/roles" },
         { text: "Autonomy", link: "/guide/autonomy" },
@@ -73,7 +74,7 @@ const sidebar: DefaultTheme.Sidebar = {
         { text: "Resource use", link: "/operations/resources" },
         { text: "Statistics and costs", link: "/operations/statistics" },
         { text: "Files and storage", link: "/operations/files" },
-        { text: "Command line", link: "/operations/cli" },
+        { text: "Command line of the server", link: "/operations/cli" },
       ],
     },
     {
@@ -91,6 +92,7 @@ const sidebar: DefaultTheme.Sidebar = {
         { text: "Code sandbox and browser", link: "/operations/sandbox" },
         { text: "Web search and papers", link: "/operations/web-search" },
         { text: "Science kits", link: "/operations/kits" },
+        { text: "Training services", link: "/operations/training" },
         { text: "Voice", link: "/operations/voice" },
         { text: "Models on your server", link: "/operations/local-models" },
         { text: "Addresses on your domain", link: "/operations/own-addresses" },
@@ -103,6 +105,7 @@ const sidebar: DefaultTheme.Sidebar = {
       collapsed: true,
       items: [
         { text: "Phone app", link: "/operations/mobile" },
+        { text: "Terminal", link: "/guide/terminal" },
         { text: "Browser extension", link: "/operations/extension" },
       ],
     },

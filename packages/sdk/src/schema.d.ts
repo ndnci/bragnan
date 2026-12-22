@@ -6117,6 +6117,56 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/robots": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listRobots"];
+        put?: never;
+        /** Has a robot learn. The answer comes at once: `status` says when it is finished. */
+        post: operations["startRobot"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/robots/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getRobot"];
+        put?: never;
+        post?: never;
+        /** Deletes it with its report. What it left in Files stays there. */
+        delete: operations["deleteRobot"];
+        options?: never;
+        head?: never;
+        patch: operations["renameRobot"];
+        trace?: never;
+    };
+    "/api/v1/robots/{id}/stop": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["stopRobot"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/runs": {
         parameters: {
             query?: never;
@@ -7130,6 +7180,125 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/teachings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listTeachings"];
+        put?: never;
+        /** Has examples written by the person's main model. The answer comes at once: `status` says where it is. */
+        post: operations["startTeaching"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/teachings/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getTeaching"];
+        put?: never;
+        post?: never;
+        /** Deletes it with its examples. What the service made stays at the service. */
+        delete: operations["deleteTeaching"];
+        options?: never;
+        head?: never;
+        patch: operations["renameTeaching"];
+        trace?: never;
+    };
+    "/api/v1/teachings/{id}/examples": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Adds an example the person writes. */
+        post: operations["addTeachingExample"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/teachings/{id}/examples/{example}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Corrects an example, leaves it out, or takes it back. */
+        patch: operations["changeTeachingExample"];
+        trace?: never;
+    };
+    "/api/v1/teachings/{id}/more": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Has more examples written. */
+        post: operations["writeMoreExamples"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/teachings/{id}/send": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sends the kept examples to a training service, which starts only when its price is under both limits. */
+        post: operations["sendTeaching"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/teachings/{id}/stop": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Stops the writing, whose examples stay, or the training, here and at its service. */
+        post: operations["stopTeaching"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/tools": {
         parameters: {
             query?: never;
@@ -7157,6 +7326,90 @@ export interface paths {
         put: operations["setToolPolicy"];
         post?: never;
         delete: operations["resetToolPolicy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/trainings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listTrainings"];
+        put?: never;
+        /** Trains a model. The answer comes at once: `status` says when it is finished. */
+        post: operations["startTraining"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/trainings/table": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The columns of a table of Files, to choose what to foresee. */
+        get: operations["readTrainingTable"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/trainings/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getTraining"];
+        put?: never;
+        post?: never;
+        /** Deletes a training and its report. The model stays in Files. */
+        delete: operations["deleteTraining"];
+        options?: never;
+        head?: never;
+        patch: operations["renameTraining"];
+        trace?: never;
+    };
+    "/api/v1/trainings/{id}/predictions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Asks the model: for a table of Files, or a few rows typed by hand. */
+        post: operations["askTrainedModel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/trainings/{id}/stop": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["stopTraining"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -9450,6 +9703,9 @@ export interface components {
             drawn?: string | null;
             /** @description Where their picture is read (PNG or JPEG, 256 × 256 at most); it changes with every new picture. */
             picture_url?: string | null;
+        };
+        BTreeMap: {
+            [key: string]: null | number;
         };
         BackupSettings: {
             by_host: boolean;
@@ -12568,6 +12824,13 @@ export interface components {
             /** @description `image`, `video`, `music`, `sound` or `speech`. */
             use: string;
         };
+        MoreExamples: {
+            /**
+             * Format: int32
+             * @description How many to add.
+             */
+            examples: number;
+        };
         /** @description The role of the person of the transaction. */
         MyRole: components["schemas"]["RoleLimits"] & {
             capabilities: string[];
@@ -12720,6 +12983,15 @@ export interface components {
             /** @description IANA zone of the repeat; defaults to the profile's. */
             timezone?: string | null;
         };
+        /** @description What a model is asked: a table of Files, or rows typed by hand. */
+        NewPrediction: {
+            /** Format: uuid */
+            file_id?: string | null;
+            /** @description Values by column, at most 20 rows. */
+            rows?: {
+                [key: string]: string;
+            }[] | null;
+        };
         NewPriceRequest: {
             /**
              * Format: int64
@@ -12770,6 +13042,16 @@ export interface components {
             /** @description Words the checkout page or its address must show; any product when absent. */
             product?: string | null;
         };
+        NewRobot: {
+            /**
+             * Format: int32
+             * @description 5, 15 (the usual) or 45.
+             */
+            minutes?: number | null;
+            name: string;
+            task: components["schemas"]["RobotTask"];
+            varied?: boolean;
+        };
         NewS3Backend: {
             access_key: string;
             /** @description Allow a private-network endpoint (e.g. MinIO on the LAN). */
@@ -12796,6 +13078,34 @@ export interface components {
             prefix?: string;
             region: string;
             secret_key: string;
+        };
+        /** @description What is asked of a new one. */
+        NewTeaching: {
+            /**
+             * Format: int32
+             * @description Examples to write; 50 when absent.
+             */
+            examples?: number | null;
+            name: string;
+            /** @description What the model must do, as one would tell a person. */
+            task: string;
+        };
+        NewTeachingExample: {
+            answer: string;
+            question: string;
+        };
+        /** @description What is asked of a new training. */
+        NewTraining: {
+            /** Format: uuid */
+            file_id: string;
+            goal: components["schemas"]["TrainingGoal"];
+            /** @description Columns the model must not use. */
+            ignore?: string[];
+            name: string;
+            /** @description A column of dates, when what comes later is to be foreseen. */
+            order?: string | null;
+            /** @description The column to foresee. */
+            target: string;
         };
         NewWebDavDrive: {
             /** @description A private-network address (instance administrators only). */
@@ -13334,6 +13644,8 @@ export interface components {
             /** @description One of the releases of `getUpdates`. */
             version: string;
         };
+        /** @enum {string} */
+        PredictionStatus: "queued" | "ready" | "failed";
         /** @description How the person likes the app to show things, on every device. */
         Preferences: {
             /**
@@ -13877,6 +14189,15 @@ export interface components {
             /** @description RFC 3339. */
             remind_at: string;
         };
+        RenameRobot: {
+            name: string;
+        };
+        RenameTeaching: {
+            name: string;
+        };
+        RenameTraining: {
+            name: string;
+        };
         /** @description A topic with a request worth keeping in sight. */
         RequestCard: {
             /** Format: uuid */
@@ -13931,6 +14252,113 @@ export interface components {
         ResolveRequest: {
             /** @description Keep this (newer) statement and drop the one it contradicts; `false` drops this one. */
             keep_new: boolean;
+        };
+        Robot: {
+            /** Format: date-time */
+            created_at: string;
+            /** @description Seconds of learning, and how well it did then. */
+            curve: number[][];
+            /** @description Why it failed (a code). */
+            error?: string | null;
+            /** Format: date-time */
+            finished_at?: string | null;
+            /** Format: uuid */
+            id: string;
+            /** Format: int32 */
+            minutes: number;
+            name: string;
+            /**
+             * Format: int32
+             * @description Steps done, of how many.
+             */
+            part: number;
+            /** Format: int32 */
+            parts: number;
+            /**
+             * Format: uuid
+             * @description What it learned, a table of numbers in Files.
+             */
+            policy_file_id?: string | null;
+            report?: components["schemas"]["RobotReport"] | null;
+            /**
+             * Format: uuid
+             * @description One of its tries, a scene in Files.
+             */
+            scene_file_id?: string | null;
+            status: components["schemas"]["TrainingStatus"];
+            task: components["schemas"]["RobotTask"];
+            /** @description It also learns in worlds that are a little different. */
+            varied: boolean;
+        };
+        /**
+         * @description Whether it does as well in worlds that are a little different.
+         * @enum {string}
+         */
+        RobotHolds: "yes" | "partly" | "no";
+        /**
+         * @description What was measured, in tries the robot never made. Read from the program's file: anything else in it is
+         *     dropped.
+         */
+        RobotReport: {
+            /** @description Better than doing nothing. */
+            better: components["schemas"]["TrainingBetter"];
+            /** @description In worlds with other masses, friction and joints. */
+            changed: components["schemas"]["RobotTries"];
+            holds: components["schemas"]["RobotHolds"];
+            /** Format: int64 */
+            learned_seconds: number;
+            /**
+             * Format: double
+             * @description The longest a try may last, in seconds.
+             */
+            longest: number;
+            /**
+             * Format: int32
+             * @description How many tries each measure is made of.
+             */
+            measured: number;
+            /** @description The same robot doing nothing. */
+            nothing: components["schemas"]["RobotTries"];
+            score: components["schemas"]["RobotScore"];
+            trained: components["schemas"]["RobotTries"];
+            /**
+             * Format: int64
+             * @description How many times it tried, to learn.
+             */
+            tries: number;
+        };
+        /**
+         * @description What counts for this task.
+         * @enum {string}
+         */
+        RobotScore: "metres" | "seconds";
+        /**
+         * @description What a robot learns to do: each one is a world of Gymnasium.
+         * @enum {string}
+         */
+        RobotTask: "balance" | "swim" | "run" | "hop" | "walk";
+        /** @description The middle one of several tries. */
+        RobotTries: {
+            /**
+             * Format: int32
+             * @description How many ended with a fall.
+             */
+            fell: number;
+            /**
+             * Format: double
+             * @description How far it went.
+             */
+            metres: number;
+            /**
+             * Format: double
+             * @description How long it lasted.
+             */
+            seconds: number;
+        };
+        Robots: {
+            missing?: components["schemas"]["TrainingMissing"] | null;
+            /** @description Latest first. */
+            robots: components["schemas"]["Robot"][];
         };
         Role: components["schemas"]["RoleLimits"] & {
             /**
@@ -14333,6 +14761,17 @@ export interface components {
         };
         /** @enum {string} */
         SecretKind: "api_key" | "login" | "note";
+        /** @description Where the examples go, asked by the person from the screen. */
+        SendTeaching: {
+            /** @description The small model to start from. */
+            base_model: string;
+            /**
+             * Format: int32
+             * @description The most this training may cost, in US dollars. Required where it is billed.
+             */
+            limit_usd?: number | null;
+            service: components["schemas"]["TeachingServiceName"];
+        };
         /** @description Everything the manager can do. */
         ServerAction: {
             /** @enum {string} */
@@ -14989,6 +15428,20 @@ export interface components {
             chatgpt: components["schemas"]["ChatgptPlanInfo"];
             openrouter: components["schemas"]["OpenRouterConnectInfo"];
         };
+        /** @description A column of a table, from its first rows. */
+        TableColumn: {
+            /** @description Those are all dates. */
+            date: boolean;
+            /** @description Some of its values. */
+            examples: string[];
+            name: string;
+            /** @description Those are all numbers. */
+            number: boolean;
+        };
+        TableColumns: {
+            columns: components["schemas"]["TableColumn"][];
+            separator: string;
+        };
         TaskDetail: components["schemas"]["TaskRow"] & {
             /** @description Tasks waiting for this one. */
             blocking: components["schemas"]["TaskRef"][];
@@ -15123,6 +15576,100 @@ export interface components {
             /** Format: uuid */
             workspace_id: string;
         };
+        Teaching: {
+            base_model?: string | null;
+            /** Format: date-time */
+            created_at: string;
+            /** @description Why it failed, or stopped early (a code). */
+            error?: string | null;
+            /** @description What the service said, in its own words. */
+            error_detail?: string | null;
+            /**
+             * Format: int64
+             * @description Examples there are, and those that will be sent.
+             */
+            examples: number;
+            /** Format: date-time */
+            finished_at?: string | null;
+            /** Format: uuid */
+            id: string;
+            /** Format: int64 */
+            kept: number;
+            /**
+             * Format: int64
+             * @description Millionths of a US dollar.
+             */
+            limit_micros?: number | null;
+            /** @description The name of the result at the service. */
+            model?: string | null;
+            name: string;
+            /**
+             * Format: int64
+             * @description What the service said it would cost.
+             */
+            price_micros?: number | null;
+            /** Format: int32 */
+            progress?: number | null;
+            /** Format: date-time */
+            sent_at?: string | null;
+            service?: components["schemas"]["TeachingServiceName"] | null;
+            status: components["schemas"]["TeachingStatus"];
+            /** @description What the model must do: the instructions it is trained with, to give it again when it is used. */
+            task: string;
+            /** @description The model that wrote them. Its terms may forbid training another one with what it writes. */
+            teacher?: string | null;
+            /** Format: int32 */
+            wanted: number;
+        };
+        /** @description A small model a service can start from. */
+        TeachingBase: {
+            id: string;
+            name: string;
+        };
+        /** @description One, with its examples. */
+        TeachingDetail: components["schemas"]["Teaching"] & {
+            /** @description Oldest first. */
+            list: components["schemas"]["TeachingExample"][];
+        };
+        TeachingExample: {
+            answer: string;
+            /** Format: uuid */
+            id: string;
+            /** @description False: it stays here and is not sent. */
+            kept: boolean;
+            question: string;
+            source: components["schemas"]["TeachingExampleSource"];
+        };
+        TeachingExampleChange: {
+            answer?: string | null;
+            kept?: boolean | null;
+            question?: string | null;
+        };
+        /** @enum {string} */
+        TeachingExampleSource: "model" | "person";
+        /** @description A service an administrator set up. */
+        TeachingService: {
+            /** @description Any other model of Hugging Face can be named. */
+            any_base: boolean;
+            bases: components["schemas"]["TeachingBase"][];
+            id: components["schemas"]["TeachingServiceName"];
+            /**
+             * Format: int64
+             * @description What everyone's trainings may still cost there these thirty days, in millionths of a US dollar;
+             *     none where nothing is billed.
+             */
+            left_micros?: number | null;
+        };
+        /** @enum {string} */
+        TeachingServiceName: "together" | "localai";
+        /** @enum {string} */
+        TeachingStatus: "writing" | "review" | "sending" | "training" | "ready" | "failed" | "stopped";
+        Teachings: {
+            /** @description Where a small model can be trained; none until an administrator sets one up. */
+            services: components["schemas"]["TeachingService"][];
+            /** @description Latest first. */
+            teachings: components["schemas"]["Teaching"][];
+        };
         TestSent: {
             /** @description The channels it goes through, waiting for the worker. */
             deliveries: components["schemas"]["NotificationDelivery"][];
@@ -15180,6 +15727,178 @@ export interface components {
             /** @description The last 200, oldest first. */
             requests: components["schemas"]["TopicRequest"][];
             title: string;
+        };
+        Training: {
+            /** Format: date-time */
+            created_at: string;
+            /** @description Why it failed (a code). */
+            error?: string | null;
+            /**
+             * Format: uuid
+             * @description The table; none once it is deleted from Files.
+             */
+            file_id?: string | null;
+            file_name: string;
+            /** Format: date-time */
+            finished_at?: string | null;
+            /** Format: uuid */
+            id: string;
+            job: components["schemas"]["TrainingJob"];
+            /**
+             * Format: uuid
+             * @description The ONNX file in Files.
+             */
+            model_file_id?: string | null;
+            name: string;
+            /**
+             * Format: int32
+             * @description Steps done, of how many.
+             */
+            part: number;
+            /** Format: int32 */
+            parts: number;
+            report?: components["schemas"]["TrainingReport"] | null;
+            status: components["schemas"]["TrainingStatus"];
+        };
+        /** @description What a model said. */
+        TrainingAnswer: {
+            /** @description The column that was added. */
+            column: string;
+            /** @description The first rows, with what the model said. */
+            first: {
+                [key: string]: unknown;
+            }[];
+            /** @description Columns the model knows and the table does not have. */
+            missing: string[];
+            /** Format: int64 */
+            rows: number;
+        };
+        /** @enum {string} */
+        TrainingBetter: "yes" | "unsure" | "no";
+        TrainingColumnLeftOut: {
+            name: string;
+            /** @description `asked`, `empty`, `constant`, `identifier` or `text`. */
+            why: string;
+        };
+        TrainingColumnUsed: {
+            /** @description `number`, `date` or `category`. */
+            kind: string;
+            name: string;
+        };
+        TrainingConfusion: {
+            /** @description For each true value, how many times the model said each one. */
+            counts: number[][];
+            values: string[];
+        };
+        /** @description A training, with the latest uses of its model. */
+        TrainingDetail: components["schemas"]["Training"] & {
+            predictions: components["schemas"]["TrainingPrediction"][];
+        };
+        /**
+         * @description What is foreseen.
+         * @enum {string}
+         */
+        TrainingGoal: "number" | "category";
+        /** @description What the program is asked, as it reads it. */
+        TrainingJob: {
+            goal: components["schemas"]["TrainingGoal"];
+            /** @description Columns left out at the person's request. */
+            ignore?: string[];
+            /** @description A column of dates: the model is judged on the last rows. */
+            order?: string | null;
+            separator: string;
+            /** @description The column to foresee. */
+            target: string;
+        };
+        TrainingMatter: {
+            name: string;
+            /**
+             * Format: double
+             * @description From 0 to 1, of what all the columns count for.
+             */
+            share: number;
+        };
+        /**
+         * @description Why nothing can be trained here now.
+         * @enum {string}
+         */
+        TrainingMissing: "workshop" | "kit" | "kit_update";
+        /** @description Something to know when reading the report. */
+        TrainingNote: {
+            /** @description `first_rows`, `few_rows`, `rare_values` or `too_good`. */
+            code: string;
+            /** Format: int64 */
+            count?: number | null;
+            values?: string[];
+        };
+        /** @description One use of a model: a table, or rows typed by hand. */
+        TrainingPrediction: {
+            /** Format: date-time */
+            created_at: string;
+            error?: string | null;
+            /** Format: uuid */
+            file_id?: string | null;
+            /** @description None for rows typed by hand. */
+            file_name?: string | null;
+            /** Format: uuid */
+            id: string;
+            result?: components["schemas"]["TrainingAnswer"] | null;
+            /**
+             * Format: uuid
+             * @description The table with the answers, in Files.
+             */
+            result_file_id?: string | null;
+            status: components["schemas"]["PredictionStatus"];
+            /** Format: uuid */
+            training_id: string;
+        };
+        /**
+         * @description What was measured, on rows the model never saw. Read from the program's file: anything else in it is
+         *     dropped.
+         */
+        TrainingReport: {
+            /** @description The same measures for a guess: the usual value, or the middle one. */
+            baseline: components["schemas"]["BTreeMap"];
+            /** @description Better than the guess. */
+            better: components["schemas"]["TrainingBetter"];
+            columns: components["schemas"]["TrainingColumnUsed"][];
+            confusion?: components["schemas"]["TrainingConfusion"] | null;
+            left_out: components["schemas"]["TrainingColumnLeftOut"][];
+            matters: components["schemas"]["TrainingMatter"][];
+            measures: components["schemas"]["BTreeMap"];
+            method: string;
+            notes: components["schemas"]["TrainingNote"][];
+            /** @description For a number: some true values, each with what the model said. */
+            pairs?: (number | null)[][];
+            rows: components["schemas"]["TrainingRows"];
+            tried: components["schemas"]["TrainingTried"][];
+        };
+        TrainingRows: {
+            /**
+             * Format: int64
+             * @description Never seen by the model: what it is measured on.
+             */
+            aside: number;
+            /** @description The column of dates the rows were ordered by. */
+            by_time?: string | null;
+            /** Format: int64 */
+            learned: number;
+        };
+        /** @enum {string} */
+        TrainingStatus: "queued" | "training" | "ready" | "failed" | "stopped";
+        TrainingTried: {
+            /** @description `linear`, `forest` or `boosting`. */
+            method: string;
+            /**
+             * Format: double
+             * @description None when it was too slow for this server.
+             */
+            score?: number | null;
+        };
+        Trainings: {
+            missing?: components["schemas"]["TrainingMissing"] | null;
+            /** @description Latest first. */
+            trainings: components["schemas"]["Training"][];
         };
         TranscriptDto: {
             text: string;
@@ -31229,6 +31948,198 @@ export interface operations {
             };
         };
     };
+    listRobots: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Robots"];
+                };
+            };
+        };
+    };
+    startRobot: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewRobot"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Robot"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getRobot: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Robot"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteRobot: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    renameRobot: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RenameRobot"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Robot"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    stopRobot: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Robot"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listRuns: {
         parameters: {
             query?: {
@@ -33713,6 +34624,419 @@ export interface operations {
             };
         };
     };
+    listTeachings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Teachings"];
+                };
+            };
+        };
+    };
+    startTeaching: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewTeaching"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Teaching"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getTeaching: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TeachingDetail"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteTeaching: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    renameTeaching: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RenameTeaching"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Teaching"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    addTeachingExample: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewTeachingExample"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TeachingExample"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    changeTeachingExample: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                example: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TeachingExampleChange"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TeachingExample"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    writeMoreExamples: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MoreExamples"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Teaching"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    sendTeaching: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SendTeaching"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Teaching"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    stopTeaching: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Teaching"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listTools: {
         parameters: {
             query?: never;
@@ -33798,6 +35122,309 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ToolsDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listTrainings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Trainings"];
+                };
+            };
+        };
+    };
+    startTraining: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewTraining"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Training"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    readTrainingTable: {
+        parameters: {
+            query: {
+                /** @description A file of Files. */
+                file_id: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TableColumns"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getTraining: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrainingDetail"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteTraining: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    renameTraining: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RenameTraining"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Training"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    askTrainedModel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewPrediction"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrainingPrediction"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    stopTraining: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Training"];
                 };
             };
             404: {

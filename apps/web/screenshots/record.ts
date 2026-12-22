@@ -336,9 +336,12 @@ export function withLearned(account: DemoAccount, recordedAt: string): DemoAccou
   };
 }
 
-/** What the offline model is told to do is not part of the request: taken out of every text. */
+/** What the offline model is told to do is not part of a request. */
+export const withoutOrder = (text: string) => text.replace(/\s*\[\[tool:[\s\S]*$/, "");
+
+/** The same, taken out of every text. */
 function withoutOrders(value: unknown): unknown {
-  if (typeof value === "string") return value.replace(/\s*\[\[tool:[\s\S]*$/, "");
+  if (typeof value === "string") return withoutOrder(value);
   if (Array.isArray(value)) return value.map(withoutOrders);
   if (value && typeof value === "object")
     return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, withoutOrders(v)]));

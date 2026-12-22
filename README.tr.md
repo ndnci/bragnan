@@ -1,0 +1,221 @@
+<!-- from b6e8d801cbc9 -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
+    <img src="docs/assets/brand/wordmark-light.png" alt="Bragnan — Kendi zekânız" width="520">
+  </picture>
+</p>
+
+<p align="center">
+  <strong>Bir sohbet robotundan fazlası. Kendi zekânız.</strong><br>
+  Hafızası olan, dosyalar, görevler, e-posta, ses ve uygulamalarla çalışan, sizin seçtiğiniz dil modelleriyle kendi sunucunuzda çalışan özel bir asistan.
+</p>
+
+<!-- diller -->
+
+<p align="center">
+  <a href="https://github.com/ndnci/bragnan/actions/workflows/ci.yml"><img src="https://github.com/ndnci/bragnan/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/ndnci/bragnan/releases"><img src="https://img.shields.io/github/v/release/ndnci/bragnan?include_prereleases&color=6d4fd8" alt="Sürüm"></a>
+  <a href="https://github.com/ndnci/bragnan/pkgs/container/bragnan-server"><img src="https://img.shields.io/badge/ghcr.io-ndnci%2Fbragnan--server-6d4fd8" alt="Kapsayıcı imajları"></a>
+  <a href="https://docs.bragnan.com"><img src="https://img.shields.io/badge/docs-docs.bragnan.com-6d4fd8" alt="Belgeler"></a>
+  <a href="https://docs.bragnan.com/demo/"><img src="https://img.shields.io/badge/demo-try%20it-6d4fd8" alt="Demoyu deneyin"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-6d4fd8" alt="Apache-2.0 lisansı"></a>
+</p>
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-light.png" alt="Bragnan ana ekranı" width="100%"></picture></a>
+</p>
+
+---
+
+Bragnan, kendi kendinize barındırdığınız bir asistandır. Sizin için önemli olan şeyleri hatırlar, dosyalarınız, görevleriniz, takviminiz ve e-postalarınızla çalışır ve dışarıda bir etkisi olacak herhangi bir işlem yapmadan önce size sorar. Docker ile bir Linux sunucusunda çalışır, verilerinizi PostgreSQL'inizde ve hacimlerinizde (volumes) tutar ve bağladığınız model sağlayıcılarıyla konuşur: kendi anahtarlarınızla barındırılanlar veya kendi donanımınızdaki Ollama. Sizinle veya örneğinizle ilgili hiçbir şeyi onu yapan kişilere göndermez.
+
+<!-- from a87c3da18d78 -->
+## Hızlı başlangıç
+
+Önce **[demoyu deneyin](https://docs.bragnan.com/demo/)** tarayıcınızda: gerçek arayüz, kurgusal verilerle; kurulum gerektirmez.
+
+**Sunucu çalıştırmak istemiyor musunuz?** [Bragnan Cloud](https://www.bragnan.com), bu açık kaynaklı yazılımın yönetilen barındırma hizmetidir: sizin için kurulur, güncellenir ve yedeklenir. Kendi kendine barındırma ücretsiz ve eksiksiz kalır; bu depodaki hiçbir şey barındırılan hizmete bağımlı değildir.
+
+**Tek komutla deneyin**, Docker ile herhangi bir makinede: PostgreSQL, API, işçi ve web uygulaması tek bir kapsayıcıda, her şey tek bir birimde.
+
+```sh
+docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
+```
+
+Ardından `http://localhost:3000` adresini açın. [Tek kapsayıcıda her şey](docs/operations/all-in-one.md) bölümüne bakın.
+
+**Bir sunucuda, kendi alan adınız ve HTTPS ile:**
+
+```sh
+curl -fsSL https://get.bragnan.com | sudo bash
+```
+
+<details><summary>get.bragnan.com yanıt vermiyor mu?</summary>
+
+GitHub'daki en son sürümden doğrudan indirilen aynı kurulum programı:
+
+```sh
+curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
+```
+
+get.bragnan.com yalnızca o dosyaya yönlendirir ve kurulum programı, sürümün `SHA256SUMS` dosyasına karşı kendini her iki durumda da doğrular.
+</details>
+
+Kurulum programı alan adını sorar, makineyi kontrol eder, eksikse Docker kurulumunu önerir, zaten çalışan her şeyin yanına kurulum yapar, sertifika alır, ilk yöneticiyi oluşturur ve açılacak adresle sonlanır. Çalıştırmadan önce kontrol etmek mi istersiniz? [Kurulum rehberi](https://docs.bragnan.com/operations/install), betiği ve imzasını önceden nasıl doğrulayacağınızı ve her seçeneği (`check` yalnızca bakar; `--dry-run` ne yapacağını gösterir) nasıl kullanacağınızı açıklar.
+
+| | Tek kapsayıcı | Kurulum programı |
+|---|---|---|
+| Gereksinim | herhangi bir kapsayıcı motoru | Linux, Docker ile Compose (önerilir) |
+| HTTPS | kendi proxy'niz veya platformunuz | Caddy veya kendi proxy'niz |
+| Kod korumalı alanı, tarayıcı, ses | hayır | evet |
+| Hizmetler tek tek sıkılaştırılmış | hayır | evet |
+
+**Coolify**, **Dokploy** ve **OpenShip** şablonları [`deploy/platforms`](deploy/platforms) klasöründedir: [platformlar rehberine](docs/operations/platforms.md) bakın.
+
+Dinlenme hâlinde dört hizmet birlikte yaklaşık 150 MiB bellek kullanır; dinlenme ve yük altındaki ölçümler için [Kaynak kullanımı](docs/operations/resources.md) bölümüne bakın.
+
+<!-- from 1f497189a5c1 -->
+## Ne İşe Yarar
+
+- **Gözle görülür hafıza.** Öğrendikleri, nereden geldiğiyle birlikte konular ve projeler altında dosyalanır. Siz düzeltirsiniz, dışa aktarırsınız veya unutturursunuz; gizli mod öğrenmeyi durdurur.
+- **Onaylı çalışma.** Panosu ve takvimi olan görevler, zamanlanmış otomasyonlar, etkinliklere veya imzalı webhook'lara bağlı tetikleyiciler, posta hesapları, sürümlü dosyalar, paylaşım bağlantıları ve metin/kod düzenleyicisi. Dışarıda bir etkisi olan her şey (gönderme, silme, harcama) sizin kararınızı bekler.
+- **Her model, gerçek bütçeler.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok; OpenRouter ve Vercel AI Gateway gibi ağ geçitleri; düzinelerce açık model barındırıcısı, OpenAI uyumlu herhangi bir sunucu veya Ollama. Modeller arasında yedekleme, sizin belirlediğiniz fiyatlar ve her çağrı öncesinde veritabanında kontrol edilen harcama limitleri.
+- **Kendiniz eğittiğiniz modeller.** Tablolarınızdan birindeki küçük bir model, önce tahminden daha iyi olup olmadığını söyler; sizin düzelttiğiniz örneklerden tek bir görevi öğrenen bir dil modeli; bir simülasyonda yürümeyi öğrenen bir robot. Üçü de bir ekrandan veya sorarak yapılır.
+- **Veya kendi donanımınızda çalışan modeller.** Bir düğmeyle yönetici, sunucuda çalışan modelleri indirir: metin, görsel, video, müzik, konuşma. Her biri makinenizin çalıştırıp çalıştıramayacağını söyler. İsteğe bağlıdır ve siz isteyene kadar görünmez.
+- **Her adım görünür.** Her istek, canlı olarak akan ve Etkinlik'te kalan bir çalıştırmadır; harita veya zaman çizelgesi olarak, model, token ve her birinin maliyetiyle birlikte.
+- **Bir kasa.** Giriş bilgileri, API anahtarları, notlar ve tek kullanımlık kodlar; instance anahtarıyla şifrelenir ve asistan tarafından, sırrı asla göstermeyen bir aracı üzerinden kullanılır.
+- **Bir kum havuzu ve bir tarayıcı.** Kod, kilitli konteynırlarda çalışır; tarayıcı da orada çalışır ve canlı görünümden devralarak oturum açabilirsiniz.
+- **Uygulamalar ve MCP.** İmzalı WebAssembly uygulamaları, incelenmiş izinler ve kayıtlarla birlikte; bir Rust SDK; asistanın sizin için yazıp test ettiği uygulamalar; HTTP veya stdio üzerinden MCP sunucuları.
+- **Görebileceğiniz ve kullanabileceğiniz yanıtlar.** Grafikler, tablolar, haritalar ve diyagramlarla bir kartta düzenlenir; kaydırıcılar, formlar ve seçenekler bir dokunuşla yanıt verir. Bir parça, bir robot veya simüle edilmiş bir hareket 3D olarak gösterilir, döndürülebilir ve tekrar oynatılabilir. Aynı anda birkaç şey sorun: her konunun kürenin yanında kendi kartı vardır.
+- **Kendini bilir.** Bragnan'ın ne yapabileceğini sorun: neyin hazır olduğunu, neyin kapalı olduğunu ve nasıl alınacağını söyler; yanıtları uygulamanın ekranlarına bağlanır. Yöneticiler sorarak ayarları değiştirir.
+- **İşinden öğrenir.** Zorlu bir istekten sonra işe yarayanı beceri olarak saklar ve onu yanlış yönlendiren beceriyi düzeltir. Değişiklikler sizin seçiminize göre kendiliğinden uygulanır veya sizi bekler; daha önceki herhangi bir metin geri getirilebilir.
+- **Bütçe dahilinde derin araştırma.** Web ve bilimsel makaleleri arar, PDF ve ofis belgelerini okur, yardımcıları yan yana gönderir ve yol boyunca rapor verir; her isteğin kendi bütçesi ve süresi olabilir, çalışırken değiştirilebilir. Bilim kitleri (veri, R, CAD, kimya, biyoloji…) atölyesine bir alanın araçlarını verir.
+- **Roller ve özerklik.** Roller, her kişinin ne yapabileceğini ve ne kadar harcayabileceğini belirler; dikkatliden özgüre üç mod, asistanın sormadan ne kadar yapabileceğini ayarlar ve her şey ayarlanabilir kalır.
+- **Nerede olursanız olun.** Web uygulaması, telefon uygulaması, tarayıcı eklentisi ve terminaliniz için bir komut; doğrudan instance'ınıza bağlanır; Telegram, WhatsApp, Signal, Slack, Teams ve Matrix'ten IRC, XMPP, LINE, Zalo, Feishu ve DingTalk'a 22 sohbet uygulaması; ntfy, Gotify, Pushover veya kendi imzalı webhook'unuzda bildirimler; tarayıcıda veya sunucuda ses. İngilizceden Arapça, Çince ve Ukraynacaya 22 dilde.
+- **Çalıştırılmak üzere inşa edildi.** Bir sağlık merkezi, istatistikler, Prometheus metrikleri, imzalı güncelleme bildirimleri, şifrelenmiş yedeklemeler ve güvenli geri yüklemeler.
+
+<!-- from c365463f67ce -->
+## Ekran Görüntüleri
+
+Her sürümde (`make screenshots` komutu ile yerelde) yeniden çekilen, kurgusal verilerle doldurulmuş yeni bir demo örneğinin gerçek ekran görüntüleri. GitHub temanızı takip eder; tam boyutlu görmek için birine tıklayın.
+
+<table>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png" alt="Bir panoda görevler"></picture></a><p align="center"><sub><b>Görevler</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png">açık</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-dark.png">koyu</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png" alt="Ajanın bildikleri"></picture></a><p align="center"><sub><b>Bellek</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png">açık</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-dark.png">koyu</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png" alt="Etkinlik: geçmiş çalıştırmalar ve adımları"></picture></a><p align="center"><sub><b>Etkinlik</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png">açık</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-dark.png">koyu</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png" alt="İstatistikler: token'lar, çalıştırmalar ve maliyetler"></picture></a><p align="center"><sub><b>İstatistikler</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png">açık</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-dark.png">koyu</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png" alt="Kaydırma çubukları, grafik ve tablo içeren bir cevap"></picture></a><p align="center"><sub><b>Kullanışlı cevaplar</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png">açık</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-dark.png">koyu</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png" alt="3B'de bir cevap: Güneş'in etrafında Dünya ve Ay"></picture></a><p align="center"><sub><b>3B cevaplar</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png">açık</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-dark.png">koyu</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png" alt="Bir isteğin detayları: planı ve eylemleri"></picture></a><p align="center"><sub><b>Bir isteğin her adımı</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png">açık</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-dark.png">koyu</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png" alt="Bellek haritası"></picture></a><p align="center"><sub><b>Bellek haritası</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png">açık</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-dark.png">koyu</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png" alt="Asistanın öğrendiği beceriler"></picture></a><p align="center"><sub><b>Öğrendikleri</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png">açık</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-dark.png">koyu</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png" alt="Bir simülasyonda yürümeyi öğrenen bir robot"></picture></a><p align="center"><sub><b>Eğittiğiniz modeller</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png">açık</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-dark.png">koyu</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png" alt="Düzenlenen bir dosya"></picture></a><p align="center"><sub><b>Düzenlenecek dosyalar</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png">açık</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png">koyu</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png" alt="Üç özerklik modu"></picture></a><p align="center"><sub><b>Karar verdiğiniz kadar özgür</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png">açık</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png">koyu</a></sub></p></td>
+  </tr>
+</table>
+
+<!-- from f75a4fbba842 -->
+## Nasıl bir araya geldiği
+
+```mermaid
+flowchart LR
+  subgraph clients[Clients]
+    web[Web app]
+    phone[Phone app]
+    ext[Browser extension]
+    cli[Terminal and scripts]
+  end
+  web -->|/api| api
+  phone -->|paired, bragnan/1| api
+  ext -->|paired, bragnan/1| api
+  cli -->|API token| api
+  api[bragnan-api<br/>REST, SSE, discovery] <--> db[(PostgreSQL<br/>row-level security, pgvector)]
+  worker[bragnan-worker<br/>runs, jobs, automations] <--> db
+  worker -->|egress guard| out[Model providers, mail,<br/>push, object storage]
+  worker --> sandbox[bragnan-sandbox<br/>one container per run]
+  worker --> voice[bragnan-voice<br/>speech, no route out]
+```
+
+Tek bir Rust kod tabanı, tek veritabanı olan PostgreSQL etrafında birkaç süreç olarak inşa edilmiştir: API, kalıcı işler için bir worker ve isteğe bağlı sandbox ve ses hizmetleri. Kiracılar ve çalışma alanları, veritabanında satır düzeyinde güvenlik ile ayrı tutulur; her giden istek tek bir egress guard'dan geçer. [Mimari genel bakışı](docs/architecture/overview.md) ve [kararları](docs/architecture/adr/README.md) okuyun.
+
+<!-- from 0afe5135f019 -->
+## Yapılandırma
+
+Yükleyici, `compose.yml` dosyasının yanına, rastgele sırlar ve verdiğiniz adresle birlikte `.env` dosyasını yazar. Diğer her şey isteğe bağlıdır ve daha sonra oraya eklenebilir: Tek oturum açma için OpenID Connect, kod atölyesi, ses, ClamAV, Telegram. Her ayar [`.env.example`](.env.example) dosyasında açıklanmıştır; sırlar ayrıca dosya olarak da verilebilir (`*_FILE`). Model sağlayıcıları, giden e-posta, bütçeler, depolama, kişiler ve izinler uygulama içinde bir yönetici tarafından ayarlanır.
+
+<!-- from 844b96714c27 -->
+## API ve komut satırı
+
+Uygulamanın yaptığı her şey, `/api/v1` altında belgelenmiş bir HTTP API üzerinden gerçekleşir; her örnek, OpenAPI belgesini `/api/openapi.json` adresinde sunar. Kişisel API belirteçleri, betiklerin sizin adınıza hareket etmesini sağlar:
+
+```sh
+curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
+```
+
+Bilgisayarınızın bir terminalinden `bragnan`, asistanınızla konuşur, bir pipe'ın çıktısını ona gönderir, asistanınızın sorularını yanıtlar ve dosyalarınıza, görevlerinize ve ayarlarınıza erişir:
+
+```sh
+journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
+```
+
+Bkz. [Bir terminalde Bragnan](docs/guide/terminal.md).
+
+Tür belirtilmiş TypeScript istemcisi [`packages/sdk`](packages/sdk) içindedir. API konteyneri içindeki `bragnan` komutu ise başka bir komuttur ve bir operatörün ihtiyaç duyduğu şeyleri kapsar: `doctor`, migrasyonlar, kurulum bağlantıları, hesaplar, arka plan işleri, anahtar döndürme. Bkz. [API](docs/reference/api.md) ve [bragnan komutu](docs/operations/cli.md).
+
+<!-- from a399e0c7781b -->
+## Sorun Giderme
+
+- `/opt/bragnan/install.sh status` hizmetleri, sağlık durumlarını ve `bragnan doctor`'un bulduklarını gösterir.
+- Uygulamanın **Sağlık** paneli, her kontrolü ve bununla ilgili yapılması gerekenleri listeler.
+- Kurulum dizinindeki `docker compose logs api worker` komutu, hizmetlerin ne söylediğini gösterir; sırlar asla günlüklerde görünmez.
+- Kurulumdan hemen sonra `ERR_SSL_PROTOCOL_ERROR` hatası alınırsa: alan adı henüz sunucuya yönlendirilmemiştir. Yönlendirildiğinde, kurulum dizinindeki `docker compose restart caddy` komutu sertifikayı hemen alır ([DNS kayıtları](https://docs.bragnan.com/operations/install#dns-records)).
+- Kurulum bağlantısını mı kaybettiniz? Henüz bir yönetici yoksa, `/opt/bragnan/install.sh setup-link` komutu yeni bir tane oluşturur.
+
+Daha fazlası için [Sağlık](docs/operations/health.md) ve [Kurulum](docs/operations/install.md) bölümlerine bakın.
+
+<!-- from 86e12a0cd37b -->
+## Güvenlik ve gizlilik
+
+Bragnan, e-postanızın, dosyalarınızın ve paranızın anahtarlarını elinde tutar, bu nedenle savunmacı bir şekilde inşa edilmiştir: varsayılan olarak reddetmeye dayalı araçlar, dışarıda bir etkisi olan her şey için onay gereklidir (bir yönetici [asistanı özgür bırakmadığı sürece](docs/guide/autonomy.md)), satır düzeyinde güvenlik, SSRF'ye karşı bir çıkış koruması, sırlar için zarf şifrelemesi, API veya çalışan için Docker soketi yok ve yayınlanmış bir [tehdit modeli](docs/security/threat-model.md). Lütfen güvenlik açıklarını [SECURITY.md](SECURITY.md) dosyasında açıklandığı gibi özel olarak bildirin.
+
+<!-- from e56f05a5f7cd -->
+## Dokümantasyon
+
+**<https://docs.bragnan.com>**: kurulum, kurulum asistanı, her bir özellik için kılavuzlar, modeller ve maliyetler, yedekleme ve geri yükleme, cihaz eşleme, uygulama yazma, API, güvenlik ve mimari. Kaynaklar [`docs/`](docs) dizininde yer alır; `make docs-dev` komutu bunları yerel olarak sunar.
+
+<!-- from 0d743703ccfd -->
+## Katkıda Bulunma
+
+Hata raporları, düzeltmeler, çeviriler, dokümantasyon ve uygulamalar kabul edilir. Başlamak için
+[CONTRIBUTING.md](CONTRIBUTING.md); insanlar ve kodlama ajanları için çalışma kuralları
+[AGENTS.md](AGENTS.md) dosyasında yer alır.
+
+```sh
+make setup   # prerequisites, .env with random secrets, JS dependencies
+make dev     # PostgreSQL, then the API, the worker and the web app in watch mode (offline model)
+make dev-vm  # the same in a disposable VM, where real models are allowed
+make test    # Rust and JS tests
+```
+
+Gerçek modeller yalnızca VM içinde geliştirme aşamasında çalışır, bu nedenle test edilen bir ajan asla kendi
+bilgisayarınızda işlem yapmaz: bkz. [Contributing](docs/contributing.md#real-models-the-dev-vm).
+
+<!-- from 71d533edd1da -->
+## Lisans
+
+Apache-2.0: [LİSANS](LICENSE) ve [BİLDİRİM](NOTICE) belgelerine bakın. İsim ve logo,
+[marka politikası](TRADEMARKS.md) kapsamındadır.

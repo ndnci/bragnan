@@ -1,0 +1,256 @@
+<!-- from b6e8d801cbc9 -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
+    <img src="docs/assets/brand/wordmark-light.png" alt="Bragnan — 당신만의 지능" width="520">
+  </picture>
+</p>
+
+<p align="center">
+  <strong>또 다른 챗봇이 아닙니다. 당신만의 지능입니다.</strong><br>
+  기억, 파일, 작업, 메일, 음성, 앱을 갖춘 개인 비서로, 당신이 선택한 언어 모델과 함께
+  당신의 서버에서 실행됩니다.
+</p>
+
+<!-- languages -->
+<p align="center">
+  <a href="README.md">English</a> ·
+  <a href="README.fr.md">Français</a> ·
+  <a href="README.es.md">Español</a> ·
+  <a href="README.it.md">Italiano</a> ·
+  <a href="README.de.md">Deutsch</a> ·
+  <a href="README.nl.md">Nederlands</a> ·
+  <a href="README.pt.md">Português</a> ·
+  <a href="README.sv.md">Svenska</a> ·
+  <a href="README.da.md">Dansk</a> ·
+  <a href="README.nb.md">Norsk bokmål</a> ·
+  <a href="README.fi.md">Suomi</a> ·
+  <a href="README.zh.md">中文</a> ·
+  <a href="README.ja.md">日本語</a> ·
+  <strong>한국어</strong> ·
+  <a href="README.ar.md">العربية</a> ·
+  <a href="README.hi.md">हिन्दी</a> ·
+  <a href="README.az.md">Azərbaycan</a> ·
+  <a href="README.hy.md">Հայերեն</a> ·
+  <a href="README.ka.md">ქართული</a> ·
+  <a href="README.tr.md">Türkçe</a> ·
+  <a href="README.ru.md">Русский</a> ·
+  <a href="README.uk.md">Українська</a>
+</p>
+<!-- /languages -->
+
+<p align="center">
+  <a href="https://github.com/ndnci/bragnan/actions/workflows/ci.yml"><img src="https://github.com/ndnci/bragnan/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/ndnci/bragnan/releases"><img src="https://img.shields.io/github/v/release/ndnci/bragnan?include_prereleases&color=6d4fd8" alt="릴리스"></a>
+  <a href="https://github.com/ndnci/bragnan/pkgs/container/bragnan-server"><img src="https://img.shields.io/badge/ghcr.io-ndnci%2Fbragnan--server-6d4fd8" alt="컨테이너 이미지"></a>
+  <a href="https://docs.bragnan.com"><img src="https://img.shields.io/badge/docs-docs.bragnan.com-6d4fd8" alt="문서"></a>
+  <a href="https://docs.bragnan.com/demo/"><img src="https://img.shields.io/badge/demo-try%20it-6d4fd8" alt="데모 사용해보기"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-6d4fd8" alt="Apache-2.0 라이선스"></a>
+</p>
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-light.png" alt="Bragnan 홈 화면" width="100%"></picture></a>
+</p>
+
+---
+
+Bragnan은 직접 호스팅하는 비서입니다. 당신에게 중요한 것을 기억하고, 파일, 작업, 캘린더, 메일과 함께 작동하며, 외부에 영향을 미치는 작업을 수행하기 전에 먼저 묻습니다. Docker가 설치된 Linux 서버 하나에서 실행되며, 데이터는 PostgreSQL과 볼륨에 안전하게 보관하고, 연결한 모델 제공자(자신의 키를 사용하는 호스팅 모델 또는 자체 하드웨어의 Ollama)와 대화합니다. 사용자나 인스턴스에 관한 어떤 정보도 제작자에게 보내지 않습니다.
+
+<!-- from a87c3da18d78 -->
+## 빠른 시작
+
+**[데모 사용해보기](https://docs.bragnan.com/demo/)**를 먼저 브라우저에서 실행해 보세요. 실제 인터페이스에 가상 데이터가 있으며, 설치할 필요가 없습니다.
+
+**서버를 직접 운영하지 않으시겠어요?** [Bragnan Cloud](https://www.bragnan.com)는 동일한 오픈소스 소프트웨어의 관리형 호스팅입니다. 설치, 업데이트, 백업이 모두 처리됩니다. 자체 호스팅은 무료이며 완전한 기능을 제공합니다. 이 저장소의 어떤 것도 호스팅 서비스에 의존하지 않습니다.
+
+**한 줄 명령어로 시도해 보세요**. Docker가 있는 모든 머신에서 PostgreSQL, API, 워커, 웹 앱이 하나의 컨테이너에, 모든 것이 하나의 볼륨에 포함됩니다.
+
+```sh
+docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
+```
+
+그런 다음 `http://localhost:3000`을 열어 보세요. [올인원 컨테이너](docs/operations/all-in-one.md)를 참고하세요.
+
+**서버에서 도메인과 HTTPS 사용하기:**
+
+```sh
+curl -fsSL https://get.bragnan.com | sudo bash
+```
+
+<details><summary>get.bragnan.com이 응답하지 않나요?</summary>
+
+GitHub 최신 릴리스에서 바로 받을 수 있는 동일한 설치 프로그램입니다:
+
+```sh
+curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
+```
+
+get.bragnan.com은 해당 파일로 리디렉션만 하며, 설치 프로그램은 어느 쪽이든 릴리스의 `SHA256SUMS`와 대조하여 자체 검증을 수행합니다.
+</details>
+
+설치 프로그램은 도메인을 물어보고, 머신을 확인하며, Docker가 없으면 설치를 제안하고, 기존에 실행 중인 것과 함께 설치되며, 인증서를 발급받고, 첫 번째 관리자를 생성한 후 열어야 할 주소를 알려줍니다. 실행 전에 확인하고 싶으신가요? [설치 가이드](https://docs.bragnan.com/operations/install)에서 스크립트와 서명을 먼저 확인하는 방법과 모든 옵션(`check`는 확인만, `--dry-run`은 예상 동작 표시)을 볼 수 있습니다.
+
+| | One container | Installer |
+|---|---|---|
+| 필요 사항 | 모든 컨테이너 엔진 | Linux, Docker + Compose (제공됨) |
+| HTTPS | 자체 프록시 또는 플랫폼 | Caddy 또는 자체 프록시 |
+| 코드 샌드박스, 브라우저, 음성 | 아니요 | 예 |
+| 서비스별 개별 강화 | 아니요 | 예 |
+
+**Coolify**, **Dokploy**, **OpenShip**용 템플릿은 [`deploy/platforms`](deploy/platforms)에 있습니다. [플랫폼 가이드](docs/operations/platforms.md)를 참고하세요.
+
+대기 상태에서 네 서비스가 함께 약 150MiB의 메모리를 사용합니다. 대기 및 부하 상태의 측정값은 [리소스 사용량](docs/operations/resources.md)을 참고하세요.
+
+<!-- from 1f497189a5c1 -->
+## 기능
+
+- **눈으로 보는 기억.** 배운 내용은 주제와 프로젝트별로 정리되며, 출처도 함께 표시됩니다. 직접 수정하거나 내보내거나 잊게 할 수 있으며, 비공개 모드를 켜면 학습을 중단합니다.
+- **승인을 받는 작업.** 보드와 캘린더가 있는 작업, 일정, 이벤트 또는 서명된 웹훅 기반 자동화, 메일 계정, 버전 관리 파일, 공유 링크, 텍스트 및 코드 편집기가 포함됩니다. 외부에 영향을 미치는 작업(보내기, 삭제하기, 지출하기)은 사용자의 결정을 기다립니다.
+- **모든 모델, 실제 예산.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, OpenRouter 및 Vercel AI Gateway 같은 게이트웨이, 열두 개의 오픈 모델 호스트, OpenAI 호환 서버 또는 Ollama를 지원합니다. 모델 간 폴백(fallback), 사용자가 설정한 가격, 그리고 매 호출 전 데이터베이스에서 확인하는 지출 한도를 제공합니다.
+- **직접 훈련하는 모델.** 테이블 중 하나에 있는 작은 모델로, 추측보다 나은지 먼저 판단합니다; 사용자가 수정한 예시로 하나의 작업을 학습한 언어 모델; 시뮬레이션에서 걷는 법을 배우는 로봇. 이 모든 것을 화면에서 또는 질문을 통해 수행할 수 있습니다.
+- **또는 자체 하드웨어의 모델.** 버튼 하나로 관리자가 서버에서 실행할 모델(텍스트, 이미지, 비디오, 음악, 음성)을 다운로드합니다. 각 모델은 사용자의 기기에서 실행 가능한지 알려줍니다. 선택 사항이며, 요청하기 전까지는 표시되지 않습니다.
+- **모든 단계를 확인.** 각 요청은 실행(run)이 되어 단계가 실시간으로 스트리밍되고 활동(Activity)에 지도 또는 타임라인 형태로 남으며, 모델, 토큰, 비용이 각각 표시됩니다.
+- **금고.** 로그인 정보, API 키, 메모, 일회용 코드를 인스턴스 키로 암호화하여 보관하며, 비밀을 절대 노출하지 않는 중개자를 통해 어시스턴트가 사용합니다.
+- **샌드박스와 브라우저.** 코드는 폐쇄된 컨테이너에서 실행되며, 브라우저도 그 안에서 실행됩니다. 라이브 뷰를 통해 직접 제어하여 로그인할 수도 있습니다.
+- **앱과 MCP.** 검토된 권한과 레지스트리를 가진 서명된 WebAssembly 앱, Rust SDK, 어시스턴트가 사용자를 위해 작성하고 테스트하는 앱, HTTP 또는 stdio를 통한 MCP 서버를 지원합니다.
+- **보고 사용하는 답변.** 카드 형태로 배치되며, 차트, 표, 지도, 다이어그램, 슬라이더, 양식, 선택지가 포함되어 눌러서 답변할 수 있습니다. 부품, 로봇 또는 시뮬레이션된 움직임은 3D로 표시되어 회전하거나 재생할 수 있습니다. 여러 가지를 동시에 질문하면 각 주제가 구 옆에 있는 카드로 표시됩니다.
+- **자기 자신을 아는 시스템.** Bragnan이 무엇을 할 수 있는지 물어보면, 준비된 기능, 꺼진 기능, 활성화 방법을 알려주고, 답변은 앱 화면으로 연결됩니다. 관리자는 질문을 통해 설정을 변경할 수 있습니다.
+- **작업에서 배우기.** 어려운 요청 후에는 효과가 있었던 것을 스킬로 저장하고, 잘못 이끈 스킬을 수정합니다. 변경 사항은 사용자 선택에 따라 자동으로 적용되거나 사용자의 승인을 기다리며, 이전 텍스트는 언제든지 복원할 수 있습니다.
+- **예산 내 심층 연구.** 웹과 과학 논문을 검색하고, PDF 및 오피스 문서를 읽으며, 여러 도우미를 동시에 보내고 진행 상황을 보고합니다. 각 요청은 자체 예산과 시간을 가질 수 있으며, 실행 중에도 변경 가능합니다. 과학 키트(데이터, R, CAD, 화학, 생물학 등)는 작업실에 해당 분야의 도구를 제공합니다.
+- **역할과 자율성.** 역할은 각 사용자가 할 수 있는 작업과 지출 한도를 정의합니다. 신중 모드부터 자유 모드까지 세 가지 모드로 어시스턴트가 묻지 않고 수행할 수 있는 범위를 설정하며, 모든 것은 조정 가능합니다.
+- **어디서나 사용.** 웹 앱, 휴대폰 앱, 브라우저 확장 프로그램, 터미널 명령어를 인스턴스에 직접 연결하여 사용할 수 있습니다. Telegram, WhatsApp, Signal, Slack, Teams, Matrix부터 IRC, XMPP, LINE, Zalo, Feishu, DingTalk까지 22개의 채팅 앱을 지원합니다. ntfy, Gotify, Pushover 또는 사용자의 서명된 웹훅으로 알림을 받을 수 있으며, 브라우저나 서버에서 음성을 사용할 수 있습니다. 영어, 아랍어, 중국어, 우크라이나어를 포함한 22개 언어를 지원합니다.
+- **운영에 최적화.** 상태 센터, 통계, Prometheus 메트릭, 서명된 업데이트 알림, 암호화된 백업 및 안전한 복원 기능을 제공합니다.
+
+<!-- from c365463f67ce -->
+## 스크린샷
+
+가상 데이터로 구성된 새로운 데모 인스턴스의 실제 스크린샷이며, 각 릴리스마다 다시 촬영됩니다(`make screenshots` 로컬에서 실행). GitHub 테마를 따르며, 하나를 클릭하면 전체 크기로 열립니다.
+
+<table>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png" alt="보드 위의 작업"></picture></a><p align="center"><sub><b>작업</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png">라이트</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-dark.png">다크</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png" alt="에이전트가 알고 있는 정보"></picture></a><p align="center"><sub><b>메모리</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png">라이트</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-dark.png">다크</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png" alt="활동: 과거 실행과 그 단계"></picture></a><p align="center"><sub><b>활동</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png">라이트</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-dark.png">다크</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png" alt="통계: 토큰, 실행 및 비용"></picture></a><p align="center"><sub><b>통계</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png">라이트</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-dark.png">다크</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png" alt="슬라이더, 차트 및 표가 포함된 답변"></picture></a><p align="center"><sub><b>활용 답변</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png">라이트</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-dark.png">다크</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png" alt="3D 답변: 태양 주위의 지구와 달"></picture></a><p align="center"><sub><b>3D 답변</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png">라이트</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-dark.png">다크</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png" alt="요청의 세부 정보: 계획과 실행"></picture></a><p align="center"><sub><b>요청의 모든 단계</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png">라이트</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-dark.png">다크</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png" alt="메모리 맵"></picture></a><p align="center"><sub><b>메모리 맵</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png">라이트</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-dark.png">다크</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png" alt="어시스턴트가 학습한 스킬"></picture></a><p align="center"><sub><b>학습한 내용</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png">라이트</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-dark.png">다크</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png" alt="시뮬레이션에서 걷기를 학습한 로봇"></picture></a><p align="center"><sub><b>훈련하는 모델</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png">라이트</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-dark.png">다크</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png" alt="편집 중인 파일"></picture></a><p align="center"><sub><b>편집할 파일</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png">라이트</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png">다크</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png" alt="세 가지 자율성 모드"></picture></a><p align="center"><sub><b>자유로운 선택</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png">라이트</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png">다크</a></sub></p></td>
+  </tr>
+</table>
+
+<!-- from f75a4fbba842 -->
+## 어떻게 결합되는가
+
+```mermaid
+flowchart LR
+  subgraph clients[Clients]
+    web[Web app]
+    phone[Phone app]
+    ext[Browser extension]
+    cli[Terminal and scripts]
+  end
+  web -->|/api| api
+  phone -->|paired, bragnan/1| api
+  ext -->|paired, bragnan/1| api
+  cli -->|API token| api
+  api[bragnan-api<br/>REST, SSE, discovery] <--> db[(PostgreSQL<br/>row-level security, pgvector)]
+  worker[bragnan-worker<br/>runs, jobs, automations] <--> db
+  worker -->|egress guard| out[Model providers, mail,<br/>push, object storage]
+  worker --> sandbox[bragnan-sandbox<br/>one container per run]
+  worker --> voice[bragnan-voice<br/>speech, no route out]
+```
+
+하나의 Rust 코드 베이스가 PostgreSQL을 중심으로 몇 개의 프로세스로 구축되어 있습니다. 유일한 데이터베이스인 PostgreSQL을 기반으로 API,
+지속성 작업을 위한 워커, 선택적 샌드박스 및 음성 서비스가 실행됩니다. 테넌트와 작업 공간은 데이터베이스의 행 수준 보안으로
+분리되며, 모든 외부 요청은 하나의 이그레스 가드를 통과합니다. [아키텍처 개요](docs/architecture/overview.md)와
+[결정 사항](docs/architecture/adr/README.md)을 읽어보십시오.
+
+<!-- from 0afe5135f019 -->
+## 설정
+
+설치 프로그램은 사용자가 제공한 주소와 무작위 비밀값을 포함하여 `compose.yml` 옆에 `.env`를 작성합니다.
+그 외 모든 것은 선택 사항이며 나중에 추가할 수 있습니다: 싱글 사인온을 위한 OpenID Connect, 코드 샌드박스, 음성, ClamAV, 텔레그램. 각 설정은
+[`.env.example`](.env.example)에 설명되어 있습니다; 비밀값은 파일(`*_FILE`)로도 제공할 수 있습니다. 모델
+제공자, 발신 이메일, 예산, 저장소, 사용자 및 권한은 앱 내에서 관리자가 설정합니다.
+
+<!-- from 844b96714c27 -->
+## API 및 명령줄
+
+앱이 수행하는 모든 작업은 `/api/v1` 아래에 문서화된 HTTP API를 통해 이루어집니다. 모든 인스턴스는 `/api/openapi.json`에서 OpenAPI 문서를 제공합니다. 개인 API 토큰을 사용하면 스크립트가 사용자 대신 작업을 수행할 수 있습니다:
+
+```sh
+curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
+```
+
+컴퓨터의 터미널에서 `bragnan`은 어시스턴트와 대화하고, 파이프로 전달된 내용을 보내며, 질문에 답하고, 파일, 작업 및 설정에 접근합니다:
+
+```sh
+journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
+```
+
+[터미널에서 Bragnan 사용하기](docs/guide/terminal.md)를 참조하세요.
+
+타입이 지정된 TypeScript 클라이언트는 [`packages/sdk`](packages/sdk)에 있습니다. API 컨테이너 내부의 `bragnan` 명령은 또 다른 것으로, 운영자에게 필요한 기능을 제공합니다: `doctor`, 마이그레이션, 설정 링크, 계정, 백그라운드 작업, 키 순환 등이 포함됩니다. [API](docs/reference/api.md) 및 [bragnan 명령](docs/operations/cli.md)을 참조하세요.
+
+<!-- from a399e0c7781b -->
+## 문제 해결
+
+- `/opt/bragnan/install.sh status` 명령어로 서비스 상태, 건강 상태, 그리고 `bragnan doctor`가 발견한 내용을 확인할 수 있습니다.
+- 앱의 **건강** 패널에는 각 검사 항목과 그에 대한 조치 방법이 나열되어 있습니다.
+- 설치 디렉터리에서 `docker compose logs api worker` 명령어로 서비스 로그를 확인할 수 있으며, 시크릿은 로그에 절대 표시되지 않습니다.
+- 설치 직후 `ERR_SSL_PROTOCOL_ERROR` 오류가 발생한다면 도메인이 아직 서버를 가리키지 않았기 때문입니다. 도메인이 연결되면 설치 디렉터리에서 `docker compose restart caddy` 명령어로 즉시 인증서를 받을 수 있습니다 ([DNS 레코드](https://docs.bragnan.com/operations/install#dns-records)).
+- 설정 링크를 분실하셨나요? 아직 관리자가 없는 경우 `/opt/bragnan/install.sh setup-link` 명령어로 새 링크를 발급받을 수 있습니다.
+
+자세한 내용은 [건강](docs/operations/health.md) 및 [설치](docs/operations/install.md) 문서를 참조하세요.
+
+<!-- from 86e12a0cd37b -->
+## 보안 및 개인정보 보호
+
+Bragnan은 사용자의 메일, 파일, 돈의 키를 보유하고 있으므로 방어적으로 구축되었습니다:
+기본 거부 도구, 외부에 영향을 미치는 모든 것에 대한 승인 (관리자가
+[어시스턴트를 자유롭게 두지](docs/guide/autonomy.md) 않는 한), 행 수준 보안,
+SSRF에 대한 이그레스 가드, 비밀에 대한 봉투 암호화, API 또는 작업자에 대한 Docker 소켓 없음,
+그리고 공개된 [위협 모델](docs/security/threat-model.md). 취약점은
+[SECURITY.md](SECURITY.md)에 설명된 대로 비공개로 보고해 주시기 바랍니다.
+
+<!-- from e56f05a5f7cd -->
+## 문서
+
+**<https://docs.bragnan.com>**: 설치, 설정 도우미, 각 기능별 가이드, 모델 및 비용, 백업 및 복원, 기기 페어링, 앱 작성, API, 보안 및 아키텍처에 대한 내용을 다룹니다. 소스는 [`docs/`](docs)에 있으며, `make docs-dev` 명령어로 로컬에서 문서를 제공할 수 있습니다.
+
+<!-- from 0d743703ccfd -->
+## 기여하기
+
+버그 리포트, 수정, 번역, 문서 및 앱 기여를 환영합니다. 
+[CONTRIBUTING.md](CONTRIBUTING.md)부터 시작하세요; 사람과 코딩 에이전트를 위한 작업 규칙은 
+[AGENTS.md](AGENTS.md)에 있습니다.
+
+```sh
+make setup   # prerequisites, .env with random secrets, JS dependencies
+make dev     # PostgreSQL, then the API, the worker and the web app in watch mode (offline model)
+make dev-vm  # the same in a disposable VM, where real models are allowed
+make test    # Rust and JS tests
+```
+
+실제 모델은 VM 내에서만 개발 모드로 실행되므로, 테스트 중인 에이전트가 사용자 컴퓨터에서 직접 작동하지 않습니다: [기여하기](docs/contributing.md#real-models-the-dev-vm)를 참조하세요.
+
+<!-- from 71d533edd1da -->
+## 라이선스
+
+Apache-2.0: [LICENSE](LICENSE) 및 [NOTICE](NOTICE)를 참조하세요. 이름과 로고는 [상표 정책](TRADEMARKS.md)의 적용을 받습니다.

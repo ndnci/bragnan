@@ -28,7 +28,9 @@ use std::time::Duration;
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD;
 use bragnan_core::error::ErrorKind;
+use bragnan_db::sqlx;
 use bragnan_files::{Limits, Stores, Upload};
+use bragnan_notify::text;
 use bragnan_providers::BoxFuture;
 use bragnan_sandbox::client::{SandboxClient, SandboxSession};
 use bragnan_sandbox::session::SessionRequest;
@@ -473,6 +475,36 @@ impl Shared {
             _ => "into a page (none is open now)".to_owned(),
         };
         Some(format!("{file} {page}"))
+    }
+
+    /// What an action does, for the person to accept, in their language.
+    async fn act_words(&self, ctx: &ToolCtx, args: &Value) -> Option<String> {
+        let mut tx = ctx.db.scoped(ctx.scope).await.ok()?;
+        let locale: String = sqlx::query_scalar("SELECT locale FROM users WHERE id = app_user()")
+            .fetch_one(&mut *tx)
+            .await
+            .ok()?;
+        tx.commit().await.ok()?;
+        let t = text::texts(&locale);
+        let what = match args["action"].as_str()? {
+            "pay" => {
+                let (a, _) = self.payment(ctx, args).await.ok()?;
+                let amount = format!("{} {}", purchases::format_amount(a.amount), a.currency);
+                text::fill(
+                    t.page_pay,
+                    &[("amount", &amount), ("product", &one_line(&a.product))],
+                )
+            }
+            "upload" => {
+                let (id, _) = upload_request(args).ok()?;
+                let file = self.file(ctx, id).await.ok()?;
+                let size = size_text(file.size);
+                text::fill(t.page_upload, &[("file", &one_line(&file.name)), ("size", &size)])
+            }
+            _ => action_words(t, args)?,
+        };
+        let site = self.current_site(ctx).await.ok()??;
+        Some(format!("{what}\n{site}"))
     }
 
     /// Remembers the site the page is on, and with `opened` that the request opened it.
@@ -928,6 +960,64 @@ pub fn fill_value(item: &Resolved, field: &str) -> Result<Zeroizing<String>, Too
     }
 }
 
+/// Names from a page, on one line: they cannot pass for a line of the approval.
+fn one_line(text: &str) -> String {
+    text.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+/// A click, something written, a choice or a key, in words; `None` for the others and for what says
+/// too little to be done.
+fn action_words(t: &text::Texts, args: &Value) -> Option<String> {
+    let shown = |text: &str| {
+        let text = one_line(text);
+        let short: String = text.chars().take(600).collect();
+        if short.len() < text.len() {
+            short + "…"
+        } else {
+            short
+        }
+    };
+    let target = || {
+        ["name", "text", "role"]
+            .iter()
+            .find_map(|k| args[*k].as_str())
+            .map(shown)
+    };
+    let value = || args["value"].as_str().map(shown);
+    let send = args["submit"].as_bool() == Some(true);
+    Some(match args["action"].as_str()? {
+        "click" => text::fill(t.page_click, &[("target", &target()?)]),
+        "type" if args.get("secret").is_some() => {
+            let words = if send { t.page_secret_send } else { t.page_secret };
+            text::fill(words, &[("target", &target()?)])
+        }
+        "type" => {
+            let words = if send { t.page_write_send } else { t.page_write };
+            text::fill(words, &[("value", &value()?), ("target", &target()?)])
+        }
+        "select" => text::fill(t.page_choose, &[("value", &value()?), ("target", &target()?)]),
+        "press" => text::fill(t.page_press, &[("key", &shown(args["key"].as_str()?))]),
+        "back" => t.page_back.to_owned(),
+        _ => return None,
+    })
+}
+
+/// What an action on the page lacks to be done at all: nobody is asked about it.
+fn incomplete(args: &Value) -> Option<String> {
+    let read = match args["action"].as_str() {
+        Some("upload") => upload_request(args).map(drop),
+        Some("pay") => pay_request(args).map(drop),
+        // They need the login the handle stands for: read when they are done.
+        Some("save_two_factor") => Ok(()),
+        _ if args.get("secret").is_some() => Ok(()),
+        _ => act(args).map(drop),
+    };
+    match read {
+        Err(ToolError::Invalid(why)) => Some(why),
+        _ => None,
+    }
+}
+
 fn act(args: &Value) -> Result<(&'static str, Value, String), ToolError> {
     let action = args["action"].as_str().unwrap_or_default();
     if args.get("file_id").is_some() {
@@ -1170,20 +1260,32 @@ impl Tool for BrowserTool {
         })
     }
 
-    /// Handing the browser over is asked with what the person should do there.
-    fn approval_words<'a>(&'a self, _ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, Option<String>> {
+    /// Handing the browser over is asked with what the person should do there, an action on the page
+    /// with what it does and the site.
+    fn approval_words<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, Option<String>> {
         Box::pin(async move {
             match self.kind {
                 Kind::Handover => args["reason"].as_str().map(str::to_owned),
+                Kind::Act => self.shared.act_words(ctx, args).await,
                 _ => None,
             }
         })
     }
 
-    /// A payment over a limit of its card is refused (ADR-0054).
+    /// An action that cannot be done as it is written is refused before anyone is asked, and a payment
+    /// over a limit of its card too (ADR-0054).
     fn refusal<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, Option<Refusal>> {
         Box::pin(async move {
-            if !matches!(self.kind, Kind::Act) || args["action"].as_str() != Some("pay") {
+            if !matches!(self.kind, Kind::Act) {
+                return None;
+            }
+            if let Some(told) = incomplete(args) {
+                return Some(Refusal {
+                    summary: "The action was not complete.",
+                    told,
+                });
+            }
+            if args["action"].as_str() != Some("pay") {
                 return None;
             }
             let told = self.shared.pay_refusal(ctx, args).await.ok().flatten()?;
@@ -1480,6 +1582,67 @@ impl Tool for BrowserTool {
 mod tests {
     #![allow(clippy::unwrap_used)]
     use super::*;
+
+    #[test]
+    fn an_action_is_asked_in_words() {
+        let t = text::texts("en");
+        for (args, words) in [
+            (
+                json!({ "action": "click", "role": "button", "name": "Submit\norder" }),
+                "Your assistant wants to click “Submit order”",
+            ),
+            (
+                json!({ "action": "click", "text": "More" }),
+                "Your assistant wants to click “More”",
+            ),
+            (
+                json!({ "action": "type", "role": "textbox", "name": "City", "value": "Annecy" }),
+                "Your assistant wants to write “Annecy” in “City”",
+            ),
+            (
+                json!({ "action": "type", "role": "searchbox", "value": "x", "submit": true }),
+                "Your assistant wants to write “x” in “searchbox”, then send the form",
+            ),
+            (
+                json!({ "action": "type", "role": "textbox", "name": "Password", "secret": { "handle": "vh_1" } }),
+                "Your assistant wants to fill “Password” from your vault",
+            ),
+            (
+                json!({ "action": "press", "key": "Enter" }),
+                "Your assistant wants to press the key Enter",
+            ),
+        ] {
+            assert_eq!(action_words(t, &args).as_deref(), Some(words));
+        }
+        // Nothing to name: the call is shown as it is.
+        assert_eq!(
+            action_words(t, &json!({ "action": "press", "name": "Submit" })),
+            None
+        );
+    }
+
+    #[test]
+    fn an_action_that_cannot_be_done_is_not_asked() {
+        for bad in [
+            json!({ "action": "press", "name": "Submit" }),
+            json!({ "action": "click", "name": "Submit" }),
+            json!({ "action": "type", "role": "textbox", "name": "City" }),
+            json!({ "action": "upload", "role": "button" }),
+            json!({ "action": "pay", "text": "Pay" }),
+            json!({ "action": "dance" }),
+        ] {
+            assert!(incomplete(&bad).is_some(), "{bad}");
+        }
+        for good in [
+            json!({ "action": "press", "key": "Enter" }),
+            json!({ "action": "click", "role": "button", "name": "Submit" }),
+            json!({ "action": "back" }),
+            json!({ "action": "type", "role": "textbox", "name": "Password", "secret": { "handle": "vh_1" } }),
+            json!({ "action": "save_two_factor", "secret": { "handle": "vh_1" } }),
+        ] {
+            assert_eq!(incomplete(&good), None, "{good}");
+        }
+    }
 
     #[test]
     fn actions_become_driver_commands_without_echoing_values() {

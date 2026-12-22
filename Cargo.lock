@@ -463,7 +463,7 @@ checksum = "dc0b364ead1874514c8c2855ab558056ebfeb775653e7ae45ff72f28f8f3166c"
 
 [[package]]
 name = "bragnan-addresses"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "axum",
  "bragnan-core",
@@ -481,7 +481,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-agent"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "axum",
  "base64 0.23.1",
@@ -514,6 +514,7 @@ dependencies = [
  "bragnan-vault",
  "bragnan-views",
  "bytes",
+ "csv",
  "flate2",
  "futures-util",
  "getrandom 0.4.4",
@@ -542,7 +543,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-api"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "anyhow",
  "async-stream",
@@ -614,7 +615,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-apis"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "axum",
  "base64 0.23.1",
@@ -636,7 +637,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-apps"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "anyhow",
  "aws-lc-rs",
@@ -670,7 +671,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-automations"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "aws-lc-rs",
  "base64 0.23.1",
@@ -697,7 +698,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-calendar"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "axum",
  "base64 0.23.1",
@@ -724,7 +725,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-cards"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "aws-lc-rs",
  "axum",
@@ -744,7 +745,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-channels"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "aws-lc-rs",
  "axum",
@@ -770,7 +771,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-cli"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "anyhow",
  "aws-lc-rs",
@@ -801,7 +802,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-core"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "base64 0.23.1",
  "getrandom 0.4.4",
@@ -820,7 +821,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-db"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "bragnan-core",
  "serde_json",
@@ -832,7 +833,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-domains"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "bragnan-addresses",
  "bragnan-core",
@@ -849,7 +850,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-drives"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "axum",
  "base64 0.23.1",
@@ -882,7 +883,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-evals"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "anyhow",
  "bragnan-agent",
@@ -900,7 +901,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-files"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "aws-lc-rs",
  "axum",
@@ -928,7 +929,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-github"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "aws-lc-rs",
  "axum",
@@ -956,7 +957,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-identity"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "argon2",
  "aws-lc-rs",
@@ -981,7 +982,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-local-models"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "axum",
  "bragnan-core",
@@ -998,7 +999,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-mail"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "base64 0.23.1",
  "bragnan-core",
@@ -1025,7 +1026,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-manager"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "aws-lc-rs",
  "axum",
@@ -1050,7 +1051,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-mcp"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "axum",
  "bragnan-core",
@@ -1074,7 +1075,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-memory"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "axum",
  "bragnan-core",
@@ -1105,7 +1106,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-net"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "reqwest",
  "rustls-platform-verifier",
@@ -1118,7 +1119,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-notify"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "aws-lc-rs",
  "axum",
@@ -1146,7 +1147,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-oauth"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "aws-lc-rs",
  "axum",
@@ -1172,7 +1173,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-platforms"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "axum",
  "bragnan-core",
@@ -1195,7 +1196,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-providers"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "async-stream",
  "axum",
@@ -1216,7 +1217,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-queue"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "bragnan-core",
  "bragnan-db",
@@ -1233,7 +1234,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-releases"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "aws-lc-rs",
  "base64 0.23.1",
@@ -1246,7 +1247,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-sandbox"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "axum",
  "base64 0.23.1",
@@ -1271,7 +1272,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-settings"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "base64 0.23.1",
  "bragnan-core",
@@ -1291,7 +1292,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-storage"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "aws-lc-rs",
  "axum",
@@ -1312,7 +1313,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-tasks"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "bragnan-core",
  "bragnan-db",
@@ -1328,8 +1329,30 @@ dependencies = [
 ]
 
 [[package]]
+name = "bragnan-terminal"
+version = "0.7.0"
+dependencies = [
+ "anyhow",
+ "aws-lc-rs",
+ "axum",
+ "base64 0.23.1",
+ "bragnan-core",
+ "bragnan-views",
+ "clap",
+ "futures-util",
+ "pulldown-cmark",
+ "reqwest",
+ "rustyline",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+ "url",
+]
+
+[[package]]
 name = "bragnan-vault"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "aws-lc-rs",
  "base64 0.23.1",
@@ -1358,7 +1381,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-views"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "pulldown-cmark",
  "resvg",
@@ -1369,7 +1392,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-worker"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "anyhow",
  "aws-lc-rs",
@@ -1627,6 +1650,15 @@ name = "clap_lex"
 version = "1.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e0921b3876b3a1df8a1c9f912e7f94342458022c2e84288015893d83c4d62a79"
+
+[[package]]
+name = "clipboard-win"
+version = "5.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9b76efc7832e7f5d7c01ab24ca5cd8041a47dd58e2f6054bfb53a815a2b4bf6f"
+dependencies = [
+ "error-code",
+]
 
 [[package]]
 name = "cmake"
@@ -2415,6 +2447,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "endian-type"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "869b0adbda23651a9c5c0c3d270aac9fcb52e8622a8f2b17e57802d7791962f2"
+
+[[package]]
 name = "enum_dispatch"
 version = "0.3.13"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2441,6 +2479,12 @@ dependencies = [
  "libc",
  "windows-sys 0.61.2",
 ]
+
+[[package]]
+name = "error-code"
+version = "3.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0b5343afd4a8365a643ac588dab4cf234a190c7f6c88c9f6dd6ffe00837661b7"
 
 [[package]]
 name = "esaxx-rs"
@@ -3051,6 +3095,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6303bc9732ae41b04cb554b844a762b4115a61bfaa81e3e83050991eeb56863f"
 dependencies = [
  "digest 0.11.3",
+]
+
+[[package]]
+name = "home"
+version = "0.5.12"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cc627f471c528ff0c4a49e1d5e60450c8f6461dd6d10ba9dcd3a61d3dff7728d"
+dependencies = [
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -4029,6 +4082,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "650eef8c711430f1a879fdd01d4745a7deea475becfb90269c06775983bbf086"
 
 [[package]]
+name = "nibble_vec"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "77a5d83df9f36fe23f0c3648c6bbb8b0298bb5f1939c8f2704431371f4b84d43"
+dependencies = [
+ "smallvec",
+]
+
+[[package]]
 name = "nix"
 version = "0.31.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4727,6 +4789,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "985ede7b27e96936c369ba18787c9178af0ef38d130792fc88e936242a7071c4"
 
 [[package]]
+name = "radix_trie"
+version = "0.3.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "939e849e30184f1d64b4a650b907c04fe25af8ca0f7aaf6b37952d8f7c21aa70"
+dependencies = [
+ "endian-type",
+ "nibble_vec",
+]
+
+[[package]]
 name = "rand"
 version = "0.9.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5256,6 +5328,26 @@ name = "rustversion"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
+
+[[package]]
+name = "rustyline"
+version = "19.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "56e1d6bd81c2d5feafd2419138df9183c45a10a492c4e873b8b0acb8eb2b549e"
+dependencies = [
+ "bitflags",
+ "clipboard-win",
+ "home",
+ "libc",
+ "log",
+ "memchr",
+ "nix 0.31.4",
+ "radix_trie",
+ "unicode-segmentation",
+ "unicode-width",
+ "utf8parse",
+ "windows-sys 0.61.2",
+]
 
 [[package]]
 name = "ryu"

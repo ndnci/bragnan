@@ -80,6 +80,12 @@ check "files added before are listed too (the browser extension)" bash -c "
   mkdir -p '$tmp/more' && echo zip >'$tmp/more/bragnan-extension-$version-chrome.zip' &&
   scripts/release-assets.sh '$version' --repository '$repo' --out '$tmp/more' >/dev/null &&
   grep -q ' bragnan-extension-$version-chrome.zip\$' '$tmp/more/SHA256SUMS'"
+# One command installs the client anywhere: the names are what `uname` says (docs/guide/terminal.md).
+check "the terminal client has the names the guide downloads" bash -c "
+  for c in Linux-x86_64 Linux-aarch64 Darwin-x86_64 Darwin-arm64; do
+    grep -q \"computer=\$c ;;\" scripts/terminal-binary.sh || exit 1
+  done
+  grep -qF 'bragnan-terminal-\$(uname -s)-\$(uname -m).tar.gz' docs/guide/terminal.md"
 check "a version other than the code's is refused" fails scripts/release-assets.sh 9.9.9 --repository "$repo" --out "$tmp/x"
 check "a version that is not semver is refused" fails scripts/release-assets.sh 1.2 --repository "$repo" --out "$tmp/x"
 

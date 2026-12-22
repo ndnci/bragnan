@@ -16,7 +16,9 @@
 # VM_CPUS, VM_MEMORY (GiB) and VM_DISK (GiB) override the sizes chosen at creation;
 # BRAGNAN_VM_DEV_PORT (3100) and BRAGNAN_VM_TRY_PORT (3180) the ports on this computer;
 # VM_SANDBOX=0 leaves the code sandbox (gVisor) out of `try` and `dev`, where it is on by default;
-# VM_WORKSHOP=1 builds the workshop's image there too (ADR-0090), to turn on in Administration.
+# VM_WORKSHOP=1 builds the workshop's image there too (ADR-0090); `try` turns the workshop on;
+# VM_BROWSER=1 the browser's (ADR-0028), the same way; VM_SEARCH=1 adds web search to `try` (SearXNG).
+# With both, scripts/live-check.mjs tries a real model on that instance.
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 cd "$BRAGNAN_ROOT"
@@ -238,18 +240,30 @@ cmd_try() {
   c_info "the first build takes 10 to 20 minutes; later ones reuse what did not change"
   guest "docker build -f deploy/docker/server.Dockerfile -t bragnan-server:dev . && docker build -f deploy/docker/web.Dockerfile -t bragnan-web:dev . && docker build -f deploy/docker/manager.Dockerfile -t bragnan-manager:dev ."
   c_ok "bragnan-server:dev, bragnan-web:dev and bragnan-manager:dev"
-  local sandbox=--no-sandbox
+  local sandbox=--no-sandbox features="" setting
   if [ "${VM_SANDBOX:-1}" = 1 ]; then
     # The installer turns the sandbox on with gVisor, and takes this image for version dev.
     guest "docker build -q -f deploy/docker/sandbox-runtime.Dockerfile -t bragnan-sandbox-runtime:dev . >/dev/null"
     if [ "${VM_WORKSHOP:-0}" = 1 ]; then
       guest "docker build -q -f deploy/docker/sandbox-workshop.Dockerfile -t bragnan-sandbox-workshop:dev . >/dev/null"
+      features="BRAGNAN_SANDBOX_WORKSHOP=true"
+    fi
+    if [ "${VM_BROWSER:-0}" = 1 ]; then
+      guest "docker build -q -f deploy/docker/sandbox-browser.Dockerfile -t bragnan-sandbox-browser:dev . >/dev/null"
+      features="$features BRAGNAN_SANDBOX_INTERNET=true BRAGNAN_SANDBOX_BROWSER=true"
     fi
     sandbox=--sandbox
   fi
   step "Installing, as on a server"
-  guest "deploy/install/install.sh install --dir ~/bragnan-try --project bragnan-try --http-port 3080 --url http://localhost:$TRY_PORT --server-image bragnan-server --web-image bragnan-web --version dev $sandbox"
+  # On from the start: the image of a feature that is off is removed, and these are in no registry.
+  guest "$features deploy/install/install.sh install --dir ~/bragnan-try --project bragnan-try --http-port 3080 --url http://localhost:$TRY_PORT --server-image bragnan-server --web-image bragnan-web --version dev $sandbox"
+  for setting in $features; do
+    guest "grep -qx '$setting' ~/bragnan-try/.env || { sed -i '/^${setting%%=*}=/d' ~/bragnan-try/.env && echo '$setting' >>~/bragnan-try/.env; }"
+  done
   [ "$sandbox" = --no-sandbox ] || c_ok "sandbox on (gVisor)"
+  if [ "${VM_SEARCH:-0}" = 1 ]; then
+    guest "deploy/install/install.sh component add search --dir ~/bragnan-try"
+  fi
   echo
   c_ok "running in the dev VM: http://localhost:$TRY_PORT"
   c_info "make try again applies your changes and keeps the data; make vm-destroy starts over"

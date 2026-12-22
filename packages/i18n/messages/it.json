@@ -262,6 +262,7 @@
       "permissions": "Permessi",
       "budgets": "Uso e budget",
       "workshop": "Officina",
+      "training": "Formazione",
       "memory": "Ricerca nella memoria",
       "storage": "Archiviazione",
       "notifications": "Notifiche",
@@ -1424,7 +1425,13 @@
       "provided": "Questo ruolo è fornito con Bragnan e non può essere modificato. Duplicalo.",
       "in_use": "Qualcuno ha questo ruolo, o un invito aperto lo assegna.",
       "at_once": "Il numero massimo di richieste consentite dal tuo ruolo è già in corso. Aspetta che una finisca.",
-      "changed": "Questo è cambiato da quando lo hai aperto."
+      "changed": "Questo è cambiato da quando lo hai aperto.",
+      "same_names": "Due colonne hanno lo stesso nome. Rinomina una di esse.",
+      "unknown_column": "Questa colonna non è più nella tabella. Scegli di nuovo la tabella.",
+      "model_gone": "Il file del modello non è più in File: non può più essere utilizzato. Il suo rapporto rimane.",
+      "no_known_column": "Questa tabella non ha nessuna delle colonne che il modello conosce.",
+      "not_set_up": "Questo servizio non è configurato su questo server.",
+      "too_few": "Non ce ne sono ancora abbastanza."
     },
     "payload_too_large": "Supera la dimensione consentita.",
     "demo": "Non fa parte della demo: sul tuo Bragnan funziona."
@@ -3247,7 +3254,8 @@
       "channel": "App di chat",
       "mcp": "Altra app (MCP)",
       "import": "Importa",
-      "learning": "Apprendimento da una richiesta"
+      "learning": "Apprendimento da una richiesta",
+      "teaching": "Scrittura di esempi"
     },
     "steps": "{count, plural, one {# passo} other {# passi}}",
     "helpers": "{count, plural, one {# assistente} other {# assistenti}}",
@@ -3881,7 +3889,7 @@
     "kinds": {
       "mobile": "Telefono",
       "extension": "Estensione del browser",
-      "cli": "Riga di comando"
+      "cli": "Terminale"
     },
     "label": "Nome (facoltativo)",
     "labelHelp": "Mostrato tra i tuoi dispositivi finché il dispositivo non si dà un nome.",
@@ -3889,9 +3897,10 @@
     "steps": {
       "mobile": "Nell'app Bragnan scegli «Scansiona il codice» e scansiona questo codice QR, poi controlla che l'app mostri la stessa chiave dell'istanza.",
       "extension": "Nell'estensione Bragnan inserisci questo indirizzo e il codice, poi controlla che mostri la stessa chiave dell'istanza.",
-      "cli": "Dal tuo script o strumento, invia il codice a POST /api/v1/auth/pair (vedi il riferimento dell'API). Riceve i propri token."
+      "cli": "Sul tuo computer, esegui questo comando. Controlla la chiave di questo server prima di inviare il codice."
     },
     "qrAlt": "Codice QR per associare un dispositivo a questo Bragnan",
+    "install": "Il programma bragnan non è ancora su quel computer? La guida spiega come installarlo su Linux e macOS.",
     "server": "Server",
     "code": "Codice monouso",
     "copyCode": "Copia il codice",
@@ -4178,6 +4187,7 @@
         "ok": "Il codice viene eseguito in una sandbox gVisor, senza rete.",
         "container": "Il codice viene eseguito in container standard senza gVisor, perché BRAGNAN_SANDBOX_RUNTIME=runc lo indica. Condividono il kernel dell'host: installa gVisor (install.sh install --sandbox) e rimuovi quella riga.",
         "engine": "Il controller della sandbox risponde, ma il suo motore di container no. Nessun codice può essere eseguito finché non risponde.",
+        "stuck": "Il controller della sandbox risponde, ma al suo interno non parte nulla: l'assistente non può eseguire codice né aprire pagine nel browser. Il log del servizio sandbox spiega il motivo; spesso è gVisor o memoria insufficiente. Bragnan riprova automaticamente ogni pochi minuti.",
         "unreachable": "Il controller della sandbox non risponde al suo indirizzo. Nessun codice può essere eseguito finché non risponde.",
         "off": "Nessuna sandbox del codice è configurata; l’assistente non può eseguire codice.",
         "browser": "Gli strumenti del browser sono attivi, ma il controller della sandbox non ha un browser: imposta BRAGNAN_SANDBOX_BROWSER_IMAGE nel servizio sandbox.",
@@ -5717,6 +5727,535 @@
     "resetDo": "Svuota l'officina",
     "from": "{source} · {when}"
   },
+  "training": {
+    "title": "Formazione",
+    "intro": "Addestra un piccolo modello su una delle tue tabelle per prevedere una delle sue colonne: chi se ne andrà, quanto affitta un appartamento, quanto tempo richiede una riparazione.",
+    "honest": "Un modello trova ciò che di solito va insieme nella tua tabella. Non sa perché, e ciò che ha imparato potrebbe smettere di essere vero.",
+    "new": "Addestra un modello",
+    "none": "Ancora nessun modello. Metti una tabella (CSV) in File, poi addestrane uno qui o chiedi al tuo assistente.",
+    "all": "Tutti i modelli",
+    "foresees": "Prevede “{target}” da {file}",
+    "oneAtATime": "Un modello alla volta: attendi che quello in addestramento finisca o interrompilo.",
+    "stop": "Interrompi",
+    "step": "Passo {part} di {parts}.",
+    "leave": "Puoi lasciare questa pagina: verrai avvisato quando sarà finito.",
+    "openModel": "Apri in File",
+    "download": "Scarica",
+    "onnx": "Un file ONNX: anche altri programmi possono usarlo.",
+    "rename": "Nome",
+    "renameFirst": "Scrivi prima un altro nome.",
+    "status": {
+      "queued": "In attesa",
+      "training": "In addestramento",
+      "ready": "Pronto",
+      "failed": "Non completato",
+      "stopped": "Interrotto"
+    },
+    "statusInfo": {
+      "queued": "Inizia non appena il server può.",
+      "training": "Il server prova diversi metodi sulla tua tabella. Richiede alcuni minuti.",
+      "ready": "Il modello può essere utilizzato.",
+      "failed": "Non è stato possibile creare un modello. Aprilo per vedere il motivo.",
+      "stopped": "L'hai interrotto prima della fine. Non è stato conservato nulla."
+    },
+    "better": {
+      "yes": {
+        "short": "Meglio di un'ipotesi",
+        "title": "Il modello fa meglio di un'ipotesi",
+        "info": "Su righe mai viste, ha ragione più spesso, o è più vicino, rispetto a dare sempre la risposta usuale."
+      },
+      "unsure": {
+        "short": "Non sicuro",
+        "title": "Nessuno può dire se fa meglio di un'ipotesi",
+        "info": "La differenza con un'ipotesi è troppo piccola per questo numero di righe. Più righe o altre colonne potrebbero chiarirlo."
+      },
+      "no": {
+        "short": "Non meglio di un'ipotesi",
+        "title": "Il modello non fa meglio di un'ipotesi",
+        "info": "La tabella non contiene ciò che serve per prevedere questa colonna. Non fare affidamento sulle sue risposte."
+      }
+    },
+    "missing": {
+      "workshop": {
+        "title": "L'officina è disattivata",
+        "how": "I modelli vengono addestrati nell'officina, separata dal resto di questo server."
+      },
+      "kit": {
+        "title": "Il kit di machine learning non è installato",
+        "how": "Contiene i programmi che addestrano i modelli. Un amministratore lo installa una volta per tutti."
+      },
+      "kitUpdate": {
+        "title": "Il kit di machine learning necessita di un aggiornamento",
+        "how": "La versione installata qui è più vecchia di quella per l'addestramento. Un amministratore lo aggiorna."
+      },
+      "open": "Apri le sue impostazioni",
+      "ask": "Chiedi agli amministratori",
+      "asked": "I tuoi amministratori hanno ricevuto la tua richiesta.",
+      "note": "Il kit di machine learning, per addestrare un modello su una tabella.",
+      "waiting": "Una tua richiesta precedente, per un altro kit, attende un amministratore. Riprova dopo che avrà risposto."
+    },
+    "form": {
+      "table": "Tabella",
+      "tableHelp": "Un file CSV di File, con i nomi delle colonne nella prima riga. Un foglio di calcolo può essere salvato come CSV.",
+      "tablePlaceholder": "Scegli un file",
+      "looking": "Ricerca in File…",
+      "noTable": "Nessun file CSV con questo nome in File.",
+      "reading": "Lettura delle colonne…",
+      "target": "Cosa prevedere",
+      "targetHelp": "La colonna di cui vuoi conoscere il valore per nuove righe.",
+      "columnPlaceholder": "Scegli una colonna",
+      "goal": "La risposta è",
+      "goals": {
+        "category": "Uno di pochi valori",
+        "number": "Un numero"
+      },
+      "goalHelp": {
+        "category": "Ad esempio sì o no, o un tipo di cliente.",
+        "number": "Ad esempio un prezzo, una durata o una quantità."
+      },
+      "order": "Data di ogni riga (opzionale)",
+      "orderHelp": "Per prevedere ciò che viene dopo: il modello apprende dalle righe più vecchie e viene giudicato sulle più recenti.",
+      "orderNone": "L'ordine delle righe non è importante",
+      "ignore": "Colonne da escludere (opzionale)",
+      "ignoreHelp": "Soprattutto quelle che non conosceresti ancora al momento della richiesta: rivelano la risposta.",
+      "name": "Nome",
+      "people": "Se la risposta riguarda persone, qualcuno deve decidere: un modello ripete le ingiustizie del passato.",
+      "start": "Addestra",
+      "needsTarget": "Scegli una tabella e cosa prevedere.",
+      "needsName": "Dagli un nome."
+    },
+    "report": {
+      "title": "Quanto vale",
+      "intro": "Misurato su {count, plural, one {# riga} other {# righe}} che il modello non ha mai visto.",
+      "measure": "Misura",
+      "model": "Modello",
+      "guess": "Un'ipotesi",
+      "guessIs": {
+        "category": "L'ipotesi dà sempre il valore più comune.",
+        "number": "L'ipotesi dà sempre il valore medio."
+      },
+      "byTime": "Le righe tenute da parte sono le più recenti per “{column}”.",
+      "atRandom": "Sono state estratte a caso prima di ogni altra cosa; il modello ha imparato da {count, plural, one {# altra riga} other {# altre righe}}."
+    },
+    "measures": {
+      "balanced": {
+        "name": "Risposte corrette, valore per valore",
+        "about": "Ogni valore conta allo stesso modo, anche uno raro."
+      },
+      "accuracy": {
+        "name": "Risposte corrette",
+        "about": "Di tutte le righe. Fuorviante quando un valore è molto più comune."
+      },
+      "f1": {
+        "name": "F1 score",
+        "about": "Bilancia i valori mancati e quelli dati erroneamente."
+      },
+      "mean_error": {
+        "name": "Errore usuale",
+        "about": "Quanto dista la risposta dal valore reale, in media."
+      },
+      "large_errors": {
+        "name": "Errore, prima quelli grandi",
+        "about": "Lo stesso, dove un errore grande conta di più."
+      },
+      "explained": {
+        "name": "Differenze spiegate",
+        "about": "La quota delle differenze tra righe che il modello spiega (R²)."
+      }
+    },
+    "notes": {
+      "few_rows": "{count, plural, one {Solo # riga} other {Solo # righe}} da cui imparare: queste misure sono approssimative.",
+      "first_rows": "La tabella è lunga: {count, plural, one {la prima # riga è stata utilizzata} other {le prime # righe sono state utilizzate}}.",
+      "rare_values": "Valori troppo rari per essere appresi sono stati esclusi: {values}.",
+      "too_good": "Questo è sospettosamente buono. “{values}” potrebbe rivelare la risposta, ad esempio se viene compilata successivamente. In tal caso, addestra di nuovo senza di essa."
+    },
+    "matters": {
+      "title": "Cosa conta di più",
+      "intro": "Ciò su cui il modello si basa. Non è una causa: modificarlo non cambia la risposta nella vita reale."
+    },
+    "confusion": {
+      "title": "Dove si sbaglia",
+      "intro": "Ogni riga è un valore reale, ogni colonna ciò che il modello ha detto. Le risposte corrette sono sulla diagonale.",
+      "corner": "Valore reale"
+    },
+    "pairs": {
+      "title": "Risposte e valori reali",
+      "intro": "Ogni punto è una riga che il modello non ha mai visto. Sulla linea, la risposta è corretta.",
+      "label": "{count, plural, one {# riga} other {# righe}} tra {low} e {high}: il valore reale da sinistra a destra, la risposta dal basso verso l'alto.",
+      "axis": "Valore reale"
+    },
+    "how": {
+      "title": "Come è stato creato",
+      "intro": "Bragnan ha provato questi metodi sulle righe da cui imparare e ha tenuto il migliore.",
+      "kept": "tenuto",
+      "tooSlow": "troppo lento per questo server",
+      "columns": "Appreso da: {names}.",
+      "leftOut": "Colonne escluse",
+      "left": "{name}: {why}"
+    },
+    "methods": {
+      "linear": "Modello lineare",
+      "forest": "Foresta casuale",
+      "boosting": "Gradient boosting"
+    },
+    "leftOut": {
+      "asked": "esclusa, come hai chiesto",
+      "empty": "vuota",
+      "constant": "sempre lo stesso valore",
+      "identifier": "indica solo quale riga è",
+      "text": "testo libero"
+    },
+    "kinds": {
+      "number": "Un numero",
+      "date": "Anno-mese-giorno",
+      "category": "Un valore"
+    },
+    "use": {
+      "title": "Chiedi",
+      "intro": "Fornisci ciò che sai: ciò che lasci vuoto rende la risposta meno certa.",
+      "ask": "Chiedi",
+      "needsValue": "Fornisci almeno un valore.",
+      "more": "{count, plural, one {Mostra # altra colonna} other {Mostra # altre colonne}}",
+      "table": "Oppure per un'intera tabella",
+      "tableHelp": "Un file CSV con le stesse colonne. Una copia con le risposte viene salvata in File.",
+      "askTable": "Chiedi la tabella",
+      "needsTable": "Scegli una tabella.",
+      "answers": "Risposte",
+      "typed": "Digitato qui",
+      "working": "Il modello sta rispondendo…",
+      "openResult": "Apri la tabella",
+      "missing": "Non forniti: {names}.",
+      "rows": "{count, plural, one {# riga con risposta} other {# righe con risposta}} in totale."
+    },
+    "reasons": {
+      "unreadable": "Questa non è una tabella che Bragnan può leggere: accetta un file CSV con i nomi delle colonne nella prima riga.",
+      "same_names": "Due colonne hanno lo stesso nome. Rinomina una di esse.",
+      "too_large": "Questa tabella è troppo grande per essere addestrata qui. Tieni meno righe o colonne.",
+      "unknown_column": "Questa colonna non è più nella tabella. Scegli di nuovo la tabella.",
+      "no_target": "La colonna da prevedere non è più nella tabella.",
+      "target_not_a_number": "La colonna da prevedere non è composta da numeri. Scegli \"Uno di pochi valori\".",
+      "too_few_rows": "Troppe poche righe hanno un valore da cui imparare. Qualche centinaio è un buon inizio.",
+      "target_constant": "La colonna da prevedere ha sempre lo stesso valore: non c'è nulla da prevedere.",
+      "target_changes": "Le ultime righe non hanno gli stessi valori delle più vecchie. Addestra senza la data o raggruppa i valori.",
+      "too_many_values": "La colonna da prevedere ha troppi valori diversi. Raggruppali o prevedi un numero.",
+      "too_many_columns": "La tabella ha troppe colonne. Escludine alcune.",
+      "no_column": "Non è rimasta alcuna colonna da cui imparare: le altre sono vuote, sempre uguali o nominano solo le righe.",
+      "no_known_column": "Questa tabella non ha nessuna delle colonne che il modello conosce.",
+      "too_slow": "Richiede più tempo o memoria di quanto questo server consenta. Mantieni meno righe o colonne.",
+      "file_gone": "La tabella non è più in File.",
+      "model_gone": "Il file del modello non è più in File: non può più essere utilizzato. Il suo rapporto rimane.",
+      "no_workshop": "L'officina o il suo kit di machine learning non sono più presenti.",
+      "no_space": "Il risultato non può essere salvato in File. Il tuo spazio potrebbe essere pieno.",
+      "unavailable": "Il sandbox del codice non ha risposto. Riprova più tardi.",
+      "empty": "Fornisci almeno un valore.",
+      "crashed": "Il programma di addestramento si è interrotto inaspettatamente. Riprova, o con meno colonne."
+    },
+    "delete": {
+      "title": "Elimina questo addestramento",
+      "intro": "Il suo rapporto e le sue risposte vengono rimossi. Il modello e le tabelle create rimangono in File.",
+      "confirm": "Eliminare “{name}” e il suo rapporto? Il file del modello rimane in File.",
+      "do": "Elimina"
+    }
+  },
+  "teaching": {
+    "title": "Piccoli modelli addestrati per un compito",
+    "intro": "Insegna a un piccolo modello un compito preciso, sempre eseguito allo stesso modo: rispondere con il tuo tono, ordinare messaggi, trasformare note in un formato fisso. Un modello più grande scrive gli esempi, tu li leggi, poi un servizio addestra il modello piccolo.",
+    "new": "Insegna un compito a un modello",
+    "none": "Ancora nessuno. Spesso una skill è sufficiente e non costa nulla: addestra un piccolo modello quando lo stesso compito si ripresenta migliaia di volte.",
+    "looking": "Esplorando cosa può fare questo server…",
+    "oneAtATime": "Uno alla volta: attendi che quello in corso finisca, oppure fermalo.",
+    "noService": {
+      "title": "Nessun servizio di addestramento configurato",
+      "admin": "Configura Together AI, o un tuo LocalAI con scheda grafica, in Servizi connessi. Fino ad allora, gli esempi possono essere scritti e scaricati.",
+      "member": "Un amministratore lo configura per tutti, in Amministrazione. Fino ad allora, gli esempi possono essere scritti e scaricati.",
+      "open": "Apri Servizi connessi"
+    },
+    "status": {
+      "writing": "In scrittura",
+      "review": "Da leggere",
+      "sending": "In invio",
+      "training": "In addestramento",
+      "ready": "Pronto",
+      "failed": "Non completato",
+      "stopped": "Fermato"
+    },
+    "statusInfo": {
+      "writing": "Il tuo modello principale scrive gli esempi, pochi alla volta. Le sue risposte contano nel tuo utilizzo.",
+      "review": "Gli esempi ti aspettano. Nulla viene inviato prima della tua decisione.",
+      "sending": "Il servizio controlla gli esempi e comunica il prezzo. L'addestramento inizia solo entro il tuo limite.",
+      "training": "Il servizio addestra il modello. Richiede da pochi minuti a poche ore.",
+      "ready": "Il modello può essere utilizzato presso il servizio che lo ha addestrato.",
+      "failed": "Si è concluso senza un modello. Aprilo per vedere il motivo.",
+      "stopped": "Lo hai fermato. Gli esempi sono ancora qui."
+    },
+    "stop": "Ferma",
+    "task": "Cosa deve fare",
+    "written": "{done} di {count} esempi scritti.",
+    "leave": "Puoi lasciare questa pagina: verrai avvisato quando sarà finito.",
+    "said": "Il servizio ha detto: {words}",
+    "price": "Prezzo annunciato dal servizio: {price}.",
+    "yourLimit": "Il tuo limite: {limit}.",
+    "teacher": "Scritto da {model}.",
+    "teacherTerms": "I termini di alcuni modelli vietano di addestrare un altro modello con ciò che scrivono: leggili prima di usare il risultato per più di te stesso.",
+    "form": {
+      "task": "Cosa deve fare?",
+      "taskHelp": "Come lo diresti a una persona: cosa riceve, cosa risponde, il tono, la lunghezza, cosa deve rifiutare. Nessun dato personale.",
+      "taskExample": "Ricevi un messaggio da un cliente di un negozio di biciclette. Rispondi con due o tre frasi amichevoli. Quando manca il numero d'ordine, chiedilo.",
+      "name": "Nome",
+      "nameExample": "Risposte ai clienti",
+      "examples": "Esempi da scrivere",
+      "examplesHelp": "Da {$examplesMin} a {$examplesMax}. Circa cinquanta mostrano un tono o un formato; di più coprono più casi.",
+      "next": "Il tuo modello principale li scrive, e questo conta nel tuo utilizzo. Li leggi prima che venga inviato qualcosa.",
+      "start": "Scrivi gli esempi",
+      "needsTask": "Indica cosa deve fare.",
+      "needsName": "Dagli un nome."
+    },
+    "examples": {
+      "title": "Esempi",
+      "intro": "Il piccolo modello li copia: il loro tono, la loro lunghezza e i loro errori. Leggili, correggili, tralascia quelli cattivi.",
+      "count": "{count, plural, one {# esempio} other {# esempi}}",
+      "none": "Nessun esempio ancora.",
+      "notFound": "Nessun esempio contiene queste parole.",
+      "search": "Cerca negli esempi",
+      "pages": "Pagine di esempi",
+      "add": "Aggiungi un esempio",
+      "edit": "Correggi l'esempio",
+      "correct": "Correggi",
+      "more": "Fai scrivere di più",
+      "moreCount": "Quanti altri",
+      "moreHelp": "Il tuo modello principale li scrive, diversi da quelli esistenti. Conta nel tuo utilizzo.",
+      "moreDo": "Scrivili",
+      "needsCount": "Indica quanti.",
+      "download": "Scarica",
+      "wait": "Aspetta la fine, o fermalo, per cambiare gli esempi.",
+      "full": "Ci sono {$examplesMax} esempi, il massimo possibile.",
+      "question": "Cosa riceve",
+      "questionHelp": "Come arriverebbe realmente, errori inclusi.",
+      "answer": "La risposta corretta",
+      "answerHelp": "Esattamente come dovrebbe essere data.",
+      "needsBoth": "Scrivi entrambi.",
+      "taken": "Un altro esempio riceve la stessa cosa.",
+      "leaveOut": "Tralascia",
+      "takeBack": "Riprendi",
+      "leftOut": "Tralasciato",
+      "leftOutInfo": "Rimane qui e non viene inviato.",
+      "yours": "Tuo",
+      "yoursInfo": "Hai scritto questo esempio."
+    },
+    "services": {
+      "together": {
+        "name": "Together AI",
+        "about": "Un'azienda negli Stati Uniti: gli esempi lasciano questo server. La formazione viene fatturata a chi gestisce questo server, almeno {$trainingMinUsd} dollari."
+      },
+      "localai": {
+        "name": "LocalAI",
+        "about": "Un server scelto dai tuoi amministratori, con una scheda grafica. Non viene fatturato nulla."
+      }
+    },
+    "send": {
+      "title": "Addestra il modello",
+      "intro": "Gli esempi conservati sopra, con ciò che il modello deve fare, vanno al servizio che scegli. Nient'altro viene inviato.",
+      "none": "Nessun servizio di formazione è configurato. Gli esempi possono essere scaricati e utilizzati altrove.",
+      "service": "Servizio",
+      "base": "Modello piccolo da cui partire",
+      "baseHelp": "I più piccoli costano meno da addestrare e da eseguire, e spesso sono sufficienti per un compito.",
+      "baseAny": "Uno di questi, o il nome di qualsiasi altro modello di Hugging Face, scritto proprietario/nome. Uno più grande necessita di una scheda grafica più grande.",
+      "limit": "Il massimo che può costare, in dollari USA",
+      "limitHelp": "Il servizio dice prima il suo prezzo, e nulla inizia al di sopra del tuo limite. Tutti qui insieme possono ancora spendere {left} questo mese. L'esecuzione del modello successivamente viene fatturata a parte.",
+      "untriedTitle": "Non ancora confermato su un account reale",
+      "untried": "Questo è stato costruito dalla documentazione di questi servizi e testato contro un sostituto. Se qualcosa va storto con uno reale, per favore informa il progetto Bragnan.",
+      "do": "Invia e addestra",
+      "confirm": "Inviare {count, plural, one {# esempio} other {# esempi}} a {service} e addestrare il modello?",
+      "confirmBilled": "Invia {count, plural, one {# esempio} other {# esempi}} a {service} e addestra il modello per al massimo {limit}?",
+      "needsExamples": "Sono necessari almeno {$examplesMin} esempi. Conservati ora: {count}.",
+      "needsBase": "Scegli un modello piccolo.",
+      "needsLimit": "Fornisci un limite di almeno {$trainingMinUsd} dollari."
+    },
+    "result": {
+      "title": "Usa il modello",
+      "together": "Si trova sull'account Together AI di chi gestisce questo server. Per usarlo, si avvia un endpoint dedicato lì, fatturato al minuto mentre è in esecuzione, poi lo si aggiunge in Amministrazione, Modelli.",
+      "localai": "Si trova sul server LocalAI che lo ha addestrato. Chi gestisce questo server aggiunge quel server in Amministrazione, Modelli, poi sceglie il modello con questo nome.",
+      "model": "Nome del modello",
+      "instructions": "Istruzioni da fornire",
+      "instructionsHelp": "Ha imparato con queste parole: forniscele di nuovo ogni volta, prima di ciò a cui deve rispondere."
+    },
+    "delete": {
+      "title": "Eliminalo",
+      "intro": "Con i suoi esempi. Il modello rimane presso il servizio che lo ha addestrato.",
+      "confirm": "Elimina “{name}” e i suoi esempi?",
+      "do": "Elimina",
+      "wait": "Prima fermalo."
+    },
+    "reasons": {
+      "no_model": "Nessun modello AI è ancora collegato. Aggiungi un fornitore in Il mio Bragnan, Modelli, poi fai scrivere gli esempi.",
+      "no_tools": "Il tuo modello principale non può usare strumenti, quindi non può salvare esempi. Scegline un altro in Il mio Bragnan, Modelli.",
+      "halted": "Gli assistenti sono fermati su questo server. Fai scrivere gli esempi una volta che sono tornati.",
+      "budget": "Un limite di spesa ha fermato la scrittura. Gli esempi già scritti sono qui.",
+      "few": "Il modello non ha trovato nulla di nuovo da scrivere. Spiega meglio il compito o aggiungi esempi tuoi.",
+      "teacher_failed": "Il tuo modello principale non ha risposto come avrebbe dovuto. Fai scrivere il resto più tardi o con un altro modello.",
+      "service_gone": "Il servizio di addestramento non è più configurato su questo server.",
+      "unavailable": "Il servizio di addestramento non ha risposto per troppo tempo. Se era in corso un addestramento, controlla il tuo account lì prima di inviare di nuovo.",
+      "key_refused": "Il servizio di addestramento ha rifiutato la chiave di questo server. Un amministratore la controlla in Servizi collegati.",
+      "no_credit": "L'account di questo server non ha più credito presso il servizio di addestramento. Un amministratore ne aggiunge lì.",
+      "no_addons": "Questo LocalAI non può addestrare modelli: i suoi componenti aggiuntivi sono disattivati o non ha quello per l'addestramento.",
+      "refused": "Il servizio di addestramento ha rifiutato.",
+      "odd_answer": "Il servizio di addestramento ha dato una risposta che Bragnan non capisce. Controlla il tuo account lì prima di inviare di nuovo.",
+      "examples_refused": "Il servizio di addestramento ha rifiutato gli esempi.",
+      "no_price": "Il servizio di addestramento non ha potuto comunicare il suo prezzo, quindi non è stato avviato nulla.",
+      "too_dear": "Il prezzo supera il tuo limite, quindi non è stato avviato nulla. Aumenta il limite, elimina esempi o scegli un modello più piccolo.",
+      "month_full": "Con questo addestramento, tutti insieme qui supereremmo il limite mensile di questo server. Non è stato avviato nulla. Un amministratore può aumentarlo in Servizi collegati.",
+      "training_failed": "L'addestramento è fallito presso il servizio.",
+      "not_cancelled": "È stato fermato qui, ma il servizio non lo ha confermato. Controlla il tuo account lì: l'addestramento potrebbe ancora continuare e essere fatturato."
+    }
+  },
+  "robots": {
+    "title": "Robot in una simulazione",
+    "intro": "Un robot simulato impara provando: modifica leggermente come si muove, conserva ciò che va avanti e ricomincia migliaia di volte. Tutto avviene su questo server.",
+    "honest": "Serve per scoprire e per insegnare. Un robot che funziona in una simulazione potrebbe non funzionare al di fuori di essa, e Bragnan non guida nessun robot reale.",
+    "new": "Addestra un robot",
+    "none": "Ancora nessun robot. Bilanciare un'asta è un buon inizio: richiede pochi minuti.",
+    "looking": "Controllando cosa può fare questo server…",
+    "oneAtATime": "Un robot alla volta: aspetta quello che impara o fermalo.",
+    "stop": "Ferma",
+    "step": "Passo {part} di {parts}. {count, plural, one {Circa # minuto in totale.} other {Circa # minuti in totale.}}",
+    "leave": "Puoi lasciare questa pagina: verrai avvisato quando è finito.",
+    "variedSaid": "Impara in mondi che differiscono leggermente ogni volta.",
+    "status": {
+      "queued": "In attesa",
+      "training": "In apprendimento",
+      "ready": "Pronto",
+      "failed": "Non completato",
+      "stopped": "Fermato"
+    },
+    "statusInfo": {
+      "queued": "Inizia non appena il server può.",
+      "training": "Prova e riprova, più tentativi alla volta.",
+      "ready": "Ha finito di imparare. Aprilo per guardarlo.",
+      "failed": "Non ha potuto finire di imparare. Aprilo per vedere perché.",
+      "stopped": "L'hai fermato prima della fine. Non è stato conservato nulla."
+    },
+    "tasks": {
+      "balance": {
+        "name": "Bilanciare un'asta",
+        "level": "Facile",
+        "about": "Un carrello si muove a sinistra e a destra per mantenere un'asta in posizione verticale."
+      },
+      "swim": {
+        "name": "Nuotare",
+        "level": "Facile",
+        "about": "Tre collegamenti in fila si piegano alle loro due giunture per avanzare."
+      },
+      "run": {
+        "name": "Correre su due gambe",
+        "level": "Medio",
+        "about": "Un corpo lungo con una gamba anteriore e una posteriore corre in avanti. Non può cadere lateralmente."
+      },
+      "hop": {
+        "name": "Saltellare su una gamba",
+        "level": "Difficile",
+        "about": "Una gamba con un piede salta in avanti senza cadere. Non può cadere lateralmente."
+      },
+      "walk": {
+        "name": "Camminare su due gambe",
+        "level": "Difficile",
+        "about": "Due gambe camminano in avanti senza cadere. Non può cadere lateralmente."
+      }
+    },
+    "form": {
+      "task": "Cosa deve imparare",
+      "minutes": "Per quanto tempo impara",
+      "minutesHelp": "Nel frattempo utilizza i processori di questo server. Quelli difficili richiedono più tempo.",
+      "count": "{count, plural, one {# minuto} other {# minuti}}",
+      "varied": "In mondi leggermente diversi",
+      "variedHelp": "Masse, attrito e giunture cambiano ad ogni tentativo. Impara più lentamente, ma si comporta meglio quando qualcosa non è come previsto.",
+      "name": "Nome (opzionale)",
+      "start": "Inizia l'apprendimento"
+    },
+    "missing": {
+      "workshop": {
+        "title": "L'officina è spenta",
+        "how": "I robot imparano nell'officina, lontano dal resto di questo server."
+      },
+      "kit": {
+        "title": "Il kit di fisica e robot non è installato",
+        "how": "Contiene il simulatore. Un amministratore lo installa una volta per tutti."
+      },
+      "note": "Il kit di fisica e robot, per far imparare un robot in una simulazione."
+    },
+    "better": {
+      "yes": {
+        "short": "Ha imparato",
+        "title": "Fa meglio di un robot che non fa nulla",
+        "info": "Nei tentativi mai fatti, la maggior parte ha superato ciò che lo stesso robot fa quando non si muove."
+      },
+      "unsure": {
+        "short": "Non sicuro",
+        "title": "Nessuno può dire se fa meglio di un robot che non fa nulla",
+        "info": "Alcuni tentativi vanno bene, altri no. Più tempo potrebbe risolvere la questione."
+      },
+      "no": {
+        "short": "Non ha imparato",
+        "title": "Non fa meglio di un robot che non fa nulla",
+        "info": "Dagli più tempo, o inizia con un compito più facile."
+      }
+    },
+    "holds": {
+      "yes": {
+        "title": "Regge in mondi leggermente diversi",
+        "info": "Con altre masse, attrito e giunture, funziona più o meno altrettanto bene."
+      },
+      "partly": {
+        "title": "Funziona meno bene in mondi leggermente diversi",
+        "info": "Con altre masse, attrito e giunture, perde gran parte di ciò che sa fare. Imparare in mondi diversi potrebbe aiutare."
+      },
+      "no": {
+        "title": "Fallisce in mondi leggermente diversi",
+        "info": "Ha imparato a memoria questo singolo mondo. Al di fuori di una simulazione, nulla è mai esattamente come previsto."
+      }
+    },
+    "watch": {
+      "title": "Guardalo",
+      "intro": "I primi secondi di un tentativo normale, né il migliore né il peggiore.",
+      "gone": "La scena non è più in File.",
+      "open": "Aprilo in File",
+      "learned": "Scarica ciò che ha imparato",
+      "learnedInfo": "Una tabella di numeri e come usarla, in formato testo. Guida questo robot nello stesso simulatore, Gymnasium, e nient'altro."
+    },
+    "worth": {
+      "title": "Quanto vale",
+      "intro": "{count, plural, one {Misurato in # tentativo che non ha mai fatto.} other {Misurato in # tentativi che non ha mai fatto. Quello di mezzo è dato.}}",
+      "robot": "Robot",
+      "metres": "Distanza",
+      "seconds": "Tempo",
+      "fell": "Cadute",
+      "nothing": "Non fare nulla",
+      "trained": "Dopo l'apprendimento",
+      "changed": "Dopo l'apprendimento, in mondi leggermente diversi",
+      "of": "{count} di {all}",
+      "longest": "Un tentativo dura al massimo {time}.",
+      "tries": "{count, plural, one {Ha imparato in # tentativo.} other {Ha imparato in # tentativi.}}"
+    },
+    "curve": {
+      "title": "Come ha imparato",
+      "seconds": "Per quanto tempo ha tenuto il palo in posizione verticale, mentre imparava. Scendere ogni tanto è normale.",
+      "metres": "Quanto lontano è andato, mentre imparava. Scendere ogni tanto è normale.",
+      "label": "Da {low} a {high} in {time}",
+      "best": "Migliore: {value}"
+    },
+    "delete": {
+      "title": "Eliminalo",
+      "intro": "Con il suo rapporto. La sua scena e ciò che ha imparato rimangono in Files.",
+      "confirm": "Eliminare “{name}” e il suo rapporto?",
+      "do": "Elimina"
+    },
+    "reasons": {
+      "crashed": "Il programma si è fermato senza dire perché. Riprova o informa i tuoi amministratori.",
+      "too_slow": "Ha utilizzato più memoria di quanto questo server consenta.",
+      "no_workshop": "L'officina o il kit di fisica e robot non è più presente.",
+      "no_space": "Il risultato non può essere salvato in Files: il tuo spazio potrebbe essere pieno.",
+      "unavailable": "La sandbox non ha risposto. Riprova più tardi."
+    }
+  },
   "mcp": {
     "title": "Server MCP",
     "intro": "Collega gli strumenti di altre app che parlano il Model Context Protocol. Il tuo assistente può usarli come i propri, con gli stessi permessi.",
@@ -6162,7 +6701,8 @@
       "trip": "Cosa devo preparare prima del viaggio a Lisbona?",
       "garden": "Riassumi a che punto è il progetto del giardino.",
       "week": "Quali attività scadono questa settimana?",
-      "budget": "Quanto costerà il viaggio a Lisbona, a seconda di chi viene?"
+      "budget": "Quanto costerà il viaggio a Lisbona, a seconda di chi viene?",
+      "orbits": "Mostrami come la Terra e la Luna si muovono attorno al Sole."
     },
     "plan": {
       "recall": {
@@ -6200,6 +6740,14 @@
       "chart": "Dove vanno i soldi",
       "sharing": "Quanto paga ciascuno, per dimensione del gruppo",
       "question": "Quale hotel devo tenere a mente?"
+    },
+    "orbits": {
+      "intro": "Ecco un intero anno, accelerato: premi play e trascina la scena per vederla da un'altra angolazione.",
+      "title": "Un anno intorno al Sole",
+      "sun": "Sole",
+      "earth": "Terra",
+      "moon": "Luna",
+      "scale": "Le dimensioni e le distanze <b>non sono in scala</b>: con quelle reali, la Terra sarebbe troppo piccola per essere vista."
     },
     "offlineReply": "Modello di prova offline (nessun fornitore di IA collegato): ho ricevuto il tuo messaggio “{request}”. Collega un fornitore in Il mio Bragnan <arrow></arrow> Modelli per avere risposte vere.",
     "install": "Installa Bragnan",
@@ -7827,13 +8375,18 @@
       "workshop_files": "File dell'officina",
       "workshop_install": "Installa software nell'officina",
       "workshop_manage": "Gestisci l'officina",
+      "train_model": "Addestra un modello su una tabella",
+      "ask_trained_model": "Chiedi a un modello addestrato",
+      "trainings": "Modelli addestrati",
       "workshop_run": "Lavora nell'officina",
       "workshop_run_online": "Lavora nell'officina con accesso a Internet",
       "workshop_batch": "Esegui una serie nell'officina",
       "research_mode": "Ricerca approfondita",
       "share_progress": "Condividi progressi",
       "about_bragnan": "Scopri cosa può fare Bragnan",
-      "change_instance_setting": "Modifica un'impostazione dell'istanza"
+      "change_instance_setting": "Modifica un'impostazione dell'istanza",
+      "teach_model": "Insegna un compito a un piccolo modello",
+      "train_robot": "Addestra un robot in una simulazione"
     },
     "about": {
       "addresses_create": "Crea un alias o un indirizzo temporaneo che arriva a te.",
@@ -7937,13 +8490,18 @@
       "workshop_files": "Copia file tra i tuoi File e la tua officina.",
       "workshop_install": "Installa software nella tua officina, dove rimane.",
       "workshop_manage": "Mostra cosa è installato nella tua officina, disinstalla, la salva o la ripristina.",
+      "train_model": "Addestra un piccolo modello su una delle tue tabelle, per prevedere una delle sue colonne.",
+      "ask_trained_model": "Chiede a un modello che hai addestrato, per poche righe o un'intera tabella.",
+      "trainings": "Elenca i modelli che hai addestrato, mostra i loro rapporti, li rinomina, li ferma o li elimina.",
       "workshop_run": "Esegue comandi nella tua officina, con il software installato, offline.",
       "workshop_run_online": "Esegue comandi nella tua officina che possono anche raggiungere Internet.",
       "workshop_batch": "Esegue lo stesso comando per molti valori contemporaneamente nella tua officina, offline, e raccoglie i risultati in una tabella.",
       "research_mode": "Attiva o disattiva la ricerca approfondita per la richiesta, con la sua motivazione.",
       "share_progress": "Ti dice come sta procedendo una richiesta lunga, mentre lavora.",
       "about_bragnan": "Sa cosa offre Bragnan qui e ti indica la strada per raggiungerlo.",
-      "change_instance_setting": "Modifica un'impostazione per tutti su questo Bragnan, una volta che un amministratore è d'accordo."
+      "change_instance_setting": "Modifica un'impostazione per tutti su questo Bragnan, una volta che un amministratore è d'accordo.",
+      "teach_model": "Ha esempi scritti per insegnare un compito a un piccolo modello e dice dove si trova ciascuno.",
+      "train_robot": "Fa imparare un robot simulato provando e dice quanto bene si comporta."
     },
     "details": {
       "addresses_create": "Crea un indirizzo sul dominio di questo server che arriva al tuo indirizzo principale: un alias con il nome che vuoi o un indirizzo temporaneo con un nome casuale, per esempio per un’iscrizione. Un indirizzo temporaneo smette di ricevere dopo il tempo indicato, da un’ora a {$addressDays} giorni. Approvi ogni indirizzo prima che esista.",
@@ -8047,13 +8605,18 @@
       "workshop_files": "Copia uno dei tuoi file nella tua officina in modo che il software lì possa lavorarci, salva un risultato dall'officina nei tuoi File, o elenca cosa c'è nell'officina. I tuoi File non vengono mai aperti all'officina nel suo insieme: ogni file viene copiato per nome, fino a {$workshopCopyMb} MB. Non ti chiede prima.",
       "workshop_install": "Installa strumenti e librerie da PyPI (Python), npm (Node.js) o conda-forge (programmi come ffmpeg o pandoc) nella tua officina, dove rimangono per la prossima volta. Ti chiede prima, con i nomi esatti: chiunque può pubblicare un pacchetto in questi posti. Niente viene installato sul server stesso, niente viene eseguito come amministratore, e l'installazione raggiunge solo quei posti. L'officina viene salvata prima, così puoi tornare indietro.",
       "workshop_manage": "Mostra cosa è installato nella tua officina e lo spazio che occupa, disinstalla software e salva l'officina (gli ultimi tre vengono conservati) senza chiedere. Ripristinarla come era ti chiede prima: ciò che è stato fatto da allora viene perso. Svuotarla ti chiede ogni volta: tutto ciò che contiene viene cancellato definitivamente, incluse le sue copie salvate.",
+      "train_model": "Legge una tabella (CSV) dai tuoi File e addestra un modello che prevede la colonna che nomini, senza chiedere. Viene eseguito nell'officina, lontano da questo server e senza internet, un modello alla volta, per alcuni minuti. Tiene da parte delle righe per dire onestamente quanto vale il modello. Il modello viene salvato nei tuoi File.",
+      "ask_trained_model": "Fornisce righe, o una tabella dai tuoi File, a un modello che hai addestrato, senza chiedere. Le risposte per una tabella vengono salvate nei tuoi File come copia; la tabella stessa non viene modificata. Niente lascia questo server.",
+      "trainings": "Elenca i tuoi modelli addestrati, legge i loro rapporti, li rinomina e ferma quello in fase di addestramento, senza chiedere. L'eliminazione di un addestramento ti chiede prima conferma: il suo rapporto e le sue risposte vengono cancellati definitivamente. Il file del modello rimane in File.",
       "workshop_run": "Esegue comandi nella tua officina: uno spazio che rimane da una richiesta all'altra, con il software installato. Non ha Internet, nessun accesso ai tuoi file tranne quelli copiati, e nessuno al server o al tuo vault. Niente continua a funzionare una volta che un comando termina. Non ti chiede prima, poiché nulla di ciò che fa può lasciare l'officina.",
       "workshop_run_online": "Esegue comandi nella tua officina che possono anche raggiungere Internet, ma solo i siti che l'amministratore consente: per scaricare un progetto o un file, per esempio. Ti chiede prima, poiché ciò che è nell'officina potrebbe poi uscire.",
       "workshop_batch": "Esegue un comando una volta per ogni insieme di valori (una scansione di parametri, la stessa analisi su molti file, varianti di una simulazione), più alla volta sui processori del server, poi mostra i risultati in una tabella. Come l'officina stessa, non ha internet né accesso ai tuoi file tranne quelli copiati, il server o il tuo vault. Una serie si ferma dopo al massimo cinque minuti. Non ti chiede prima, poiché nulla di ciò che fa può lasciare l'officina.",
       "research_mode": "Dà alla richiesta in corso i limiti della ricerca approfondita, quando risulta più grande di quanto sembrava, e spiega perché: la motivazione è nei dettagli della richiesta. Solo per una richiesta che hai avviato, se il tuo ruolo include la ricerca approfondita e l'istanza consente a Bragnan di avviarla. Una volta disattivata, Bragnan non può riattivarla. Non agisce su nient'altro.",
       "share_progress": "Durante la ricerca approfondita, ti invia una breve nota di ciò che ha trovato finora: nell'app e nell'app di chat da cui proviene la richiesta. Al massimo una al minuto. Non agisce su nient'altro.",
       "about_bragnan": "Legge l'elenco di ciò che fa Bragnan: cosa è pronto, cosa è disattivato o non configurato, cosa non hai ancora collegato e cosa il tuo ruolo non consente. Non cambia nulla e non vede alcun contenuto dei tuoi account.",
-      "change_instance_setting": "Per amministratori: dimensioni dei file, spazio per persona, conservazione, durate di accesso, limiti delle richieste, tentativi del modello e apprendimento. Chiede ogni volta, in ogni modalità, con il valore attuale e quello nuovo. Ciò che richiede la tua password o una chiave (accesso, rete, fiducia, servizi, app di chat) non viene mai modificato da una conversazione: ti fornisce il collegamento alla schermata. Ogni modifica è nel registro di controllo."
+      "change_instance_setting": "Per amministratori: dimensioni dei file, spazio per persona, conservazione, durate di accesso, limiti delle richieste, tentativi del modello e apprendimento. Chiede ogni volta, in ogni modalità, con il valore attuale e quello nuovo. Ciò che richiede la tua password o una chiave (accesso, rete, fiducia, servizi, app di chat) non viene mai modificato da una conversazione: ti fornisce il collegamento alla schermata. Ogni modifica è nel registro di controllo.",
+      "teach_model": "L'assistente fa scrivere gli esempi al tuo modello principale, che conta nel tuo utilizzo, e ti dice quando possono essere letti. Non può leggerli per te, scegliere il servizio o il suo prezzo, né inviare nulla: solo tu lo fai, nella pagina del modello.",
+      "train_robot": "Il robot è simulato su questo server, in un'officina senza internet, per {$robotMinutes} a {$robotMostMinutes} minuti, uno alla volta. Il risultato, una scena e una tabella di numeri, va nei tuoi File. Non guida un robot reale."
     }
   },
   "notFound": {
@@ -8742,6 +9305,32 @@
         "openalex_keyHint": "Gratuita, dal tuo account OpenAlex.",
         "semantic_scholar_key": "Chiave API Semantic Scholar",
         "semantic_scholar_keyHint": "Gratuita, richiesta sul sito web di Semantic Scholar; è solo per questa istanza."
+      },
+      "together": {
+        "name": "Together AI, per addestrare piccoli modelli",
+        "about": "Addestra piccoli modelli su esempi che le persone hanno scritto o letto. Gli esempi vengono inviati a questa azienda negli Stati Uniti e ogni addestramento viene addebitato sul tuo account lì.",
+        "open": "Apri Together AI",
+        "steps": [
+          "Su together.ai, crea un account, aggiungi credito e crea una chiave API.",
+          "Inserisci qui la chiave, con il massimo che tutti gli addestramenti possono costare insieme in trenta giorni. Ogni persona imposta anche un limite per ogni addestramento, e nulla inizia al di sopra di entrambi.",
+          "Eseguire un modello addestrato viene fatturato a parte, al minuto, su un endpoint dedicato che avvii e arresti su Together AI."
+        ],
+        "api_key": "Chiave API",
+        "api_keyHint": "Va solo a Together AI.",
+        "monthly_usd": "Il massimo per tutti in trenta giorni, in dollari USA",
+        "monthly_usdHint": "Prezzi annunciati per gli addestramenti di questo server, inclusi quelli eliminati."
+      },
+      "tuning_localai": {
+        "name": "Un LocalAI che addestra piccoli modelli",
+        "about": "Un server LocalAI di tua proprietà con una scheda grafica. Quello installato da Bragnan non può addestrare: i suoi componenti aggiuntivi rimangono spenti per sicurezza.",
+        "steps": [
+          "Su un computer con una scheda grafica, esegui LocalAI con i suoi componenti aggiuntivi attivi e quello di addestramento (trl) installato. Tienilo sulla tua rete.",
+          "Inserisci qui il suo indirizzo e la sua chiave se ne richiede una."
+        ],
+        "server_url": "Indirizzo del server",
+        "server_urlHint": "Ad esempio http://gpu.home:8080. Potrebbe essere sulla tua rete.",
+        "api_key": "Chiave API",
+        "api_keyHint": "Solo se questo LocalAI ne richiede una."
       }
     },
     "amounts": {

@@ -273,6 +273,15 @@ impl Process {
             reliability: bragnan_agent::reliability::Reliability::from_config(cfg),
             learning: cfg.learning,
         };
+        let training = bragnan_worker::training_jobs::Training {
+            sandbox: bragnan_sandbox::client::SandboxClient::from_config(cfg),
+            stores: stores.clone(),
+            limits: bragnan_files::Limits {
+                default_quota: cfg.files.default_quota_bytes,
+                scanning: cfg.files.clamav_addr.is_some(),
+            },
+            initial: bragnan_agent::sandbox_features::Features::from_config(cfg),
+        };
         let worker = Worker::new(
             self.queue.clone(),
             WorkerConfig {
@@ -302,6 +311,9 @@ impl Process {
         .register(bragnan_worker::workshop_jobs::WorkOn {
             sandbox: bragnan_sandbox::client::SandboxClient::from_config(cfg),
         })
+        .register(bragnan_worker::training_jobs::Step(training.clone()))
+        .register(bragnan_worker::training_jobs::Predict(training.clone()))
+        .register(bragnan_worker::training_jobs::Robot(training))
         .register(bragnan_worker::workshop_jobs::Removals {
             sandbox: bragnan_sandbox::client::SandboxClient::from_config(cfg),
         })
@@ -369,6 +381,19 @@ impl Process {
         })
         .register(bragnan_agent::learning::Reflect(learner.clone()))
         .register(bragnan_agent::learning::Review)
+        .register(bragnan_agent::teaching::writing::Write(
+            bragnan_agent::teaching::writing::Teacher {
+                envelope: envelope.clone(),
+                mode: cfg.mode,
+                embedders: embedders.clone(),
+                reliability: bragnan_agent::reliability::Reliability::from_config(cfg),
+            },
+        ))
+        .register(bragnan_agent::teaching::training::Follow(
+            bragnan_agent::teaching::training::Follower {
+                config: cfg.teaching.clone(),
+            },
+        ))
         .register(bragnan_agent::learning::ReviewOne(learner))
         // The security review of an app draft before it is published (ADR-0115).
         .register(bragnan_agent::app_review::ReviewDraft(
@@ -393,6 +418,7 @@ impl Process {
                     },
                 )
                 .with_web(&cfg.research_sources, documents.clone())
+                .with_teaching(&cfg.teaching)
                 .with_media(bragnan_agent::tools::media::MediaAccess::from_config(
                     cfg,
                     stores.clone(),

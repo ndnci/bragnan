@@ -59,7 +59,7 @@ use crate::policy::{self, Decision};
 use crate::protocol::{EventType, RunStatus, StepKind, StepStatus};
 use crate::providers::ProviderRow;
 use crate::reliability::{self, Reliability, Verdict};
-use crate::runs::{self, Outcome, Run, RunJob};
+use crate::runs::{self, Outcome, Run, RunJob, Unanswered};
 use crate::sandbox_features as features;
 use crate::script_grants;
 use crate::sign_ins;
@@ -77,6 +77,13 @@ use bragnan_memory::embed::SharedEmbedder;
 const HISTORY_CHAR_BUDGET: usize = 48_000;
 const HISTORY_MESSAGES: i64 = 40;
 const MAX_OUTPUT_TOKENS: u32 = 4096;
+/// The same, asked again after a call that used all of it up before saying anything (a model that
+/// thinks at length) or in the middle of an action (a long file).
+const MORE_OUTPUT_TOKENS: u32 = 16_384;
+/// How many times an answer cut by that limit is gone on with.
+const MAX_CONTINUATIONS: usize = 6;
+const CONTINUE: &str = "[System notice] Your answer was cut by the length limit of one reply. Go on exactly \
+where it stopped, in the middle of a word if need be: repeat nothing, announce nothing.";
 const MAX_REPLY_CHARS: usize = 100_000;
 const DELTA_FLUSH: Duration = Duration::from_millis(80);
 const CONTROL_CHECK: Duration = Duration::from_secs(1);
@@ -254,16 +261,24 @@ async fn load_context(
             .fetch_one(&mut *tx)
             .await
             .map_err(db_err)?;
-    let messages = runs::messages(&mut tx, run.conversation_id, HISTORY_MESSAGES).await?;
+    let messages = runs::history(&mut tx, run, HISTORY_MESSAGES).await?;
+    let others = runs::unanswered(&mut tx, run).await?;
     let skills = crate::skills::index(&mut tx).await?;
     tx.commit().await.map_err(db_err)?;
     let mut whole = (messages.len() as i64) < HISTORY_MESSAGES;
 
-    // Messages written during this run (instructions sent while it works) reach the model through
-    // the run transcript; only the run's own input comes from the conversation.
+    // Requests work side by side: what another one is doing is not to be done here as well. Only one
+    // about the same topic is shown, for what it says.
+    let theirs = |m: &runs::Message| {
+        let of = m.run_id.filter(|_| m.role == "user")?;
+        others.get(&of).copied()
+    };
     let messages: Vec<_> = messages
         .into_iter()
-        .filter(|m| m.run_id != Some(run.id) || Some(m.id) == run.input_message_id)
+        .filter(|m| {
+            theirs(m) != Some(Unanswered::Working)
+                || (m.context_id.is_some() && m.context_id == recall.context_id)
+        })
         .collect();
     // Earlier messages about another topic stay out of the prompt (the context's memory brings
     // back what matters); the last few are always kept.
@@ -295,7 +310,20 @@ async fn load_context(
             break;
         }
         used += m.content.len();
-        let mut msg = ChatMessage::text(role, m.content.clone());
+        let said = match theirs(m) {
+            Some(Unanswered::Working) => format!(
+                "[Asked in another request, which is working on it: do not do it here.]\n{}\n[End of what the \
+                 other request was asked.]",
+                m.content
+            ),
+            Some(Unanswered::Stopped) => format!(
+                "[Asked before; the user stopped it: do not take it up unless they ask.]\n{}\n[End of what was \
+                 stopped.]",
+                m.content
+            ),
+            None => m.content.clone(),
+        };
+        let mut msg = ChatMessage::text(role, said);
         if !m.attachments.is_empty() {
             // Contents only for the message this run answers; earlier ones are named.
             let current = Some(m.id) == run.input_message_id;
@@ -1269,10 +1297,19 @@ struct Again {
     step: Option<uuid::Uuid>,
 }
 
+#[derive(Default)]
 struct ModelTurn {
     text: String,
     calls: Vec<Part>,
     cancelled: bool,
+}
+
+/// The provider stopped because the reply reached its longest, in the words of each one.
+fn is_cut(finish_reason: Option<&str>) -> bool {
+    matches!(
+        finish_reason,
+        Some("length" | "max_tokens" | "max_output_tokens" | "model_length")
+    )
 }
 
 enum CallsOutcome {
@@ -1689,7 +1726,11 @@ impl AgentLoop<'_> {
         };
         let transcript = turns::load(self.db, self.scope, run.id).await.map_err(retry)?;
         let (micros, tokens) = self
-            .worst_case(&self.candidates[perf], &self.full_messages(transcript))
+            .worst_case(
+                &self.candidates[perf],
+                &self.full_messages(transcript),
+                MAX_OUTPUT_TOKENS,
+            )
             .await?;
         if let Hold::Granted(id) = usage::reserve(self.db, self.scope, run.id, micros, tokens)
             .await
@@ -2018,12 +2059,17 @@ impl AgentLoop<'_> {
     }
 
     /// Worst-case cost and tokens of a call, held against the budgets before making it.
-    async fn worst_case(&self, cand: &Candidate, messages: &[ChatMessage]) -> Result<(i64, i64), JobError> {
+    async fn worst_case(
+        &self,
+        cand: &Candidate,
+        messages: &[ChatMessage],
+        room: u32,
+    ) -> Result<(i64, i64), JobError> {
         let chars =
             self.system.len() + self.context.len() + messages.iter().map(message_chars).sum::<usize>();
         let estimate = CallUsage {
             tokens_in: usage::estimate_tokens(chars),
-            tokens_out: u64::from(MAX_OUTPUT_TOKENS),
+            tokens_out: u64::from(room),
             ..CallUsage::default()
         };
         let micros = match cand.provider_id {
@@ -2165,6 +2211,7 @@ impl AgentLoop<'_> {
         &self,
         run: &Run,
         step: uuid::Uuid,
+        text: String,
     ) -> Result<Result<ModelTurn, LoopEnd>, JobError> {
         steps::finish(
             self.db,
@@ -2178,21 +2225,28 @@ impl AgentLoop<'_> {
         .await
         .map_err(retry)?;
         Ok(Ok(ModelTurn {
-            text: String::new(),
+            text,
             calls: Vec::new(),
             cancelled: true,
         }))
     }
 
     /// One streamed model call. `Ok(Err(end))` ends the loop (provider failure, spending limit).
+    /// A reply cut by its longest length is gone on with, or asked again with more room when it had
+    /// said nothing yet: nobody gets half an answer without knowing.
     async fn call_model(
         &self,
         run: &Run,
-        messages: Vec<ChatMessage>,
+        mut messages: Vec<ChatMessage>,
         tools: Vec<ToolSpec>,
         title: &str,
     ) -> Result<Result<ModelTurn, LoopEnd>, JobError> {
         let mut again = Again::default();
+        let mut room = MAX_OUTPUT_TOKENS;
+        // What was written before the reply was cut, and what there is if going on fails.
+        let mut before = String::new();
+        let mut continued = 0;
+        let mut kept: Option<ModelTurn> = None;
         loop {
             // A model that just kept failing is left alone while another one can answer.
             if again.step.is_none()
@@ -2205,7 +2259,7 @@ impl AgentLoop<'_> {
                     .await?;
             }
             let cand = self.current();
-            let (micros, tokens) = self.worst_case(cand, &messages).await?;
+            let (micros, tokens) = self.worst_case(cand, &messages, room).await?;
             let reservation = match usage::reserve(self.db, self.scope, run.id, micros, tokens)
                 .await
                 .map_err(retry)?
@@ -2239,7 +2293,7 @@ impl AgentLoop<'_> {
                 reuse_history: self.reuse_history,
                 session: Some(run.context_id.unwrap_or(run.conversation_id).to_string()),
                 messages: messages.clone(),
-                max_tokens: MAX_OUTPUT_TOKENS,
+                max_tokens: room,
                 temperature: None,
                 tools: tools.clone(),
             };
@@ -2254,7 +2308,7 @@ impl AgentLoop<'_> {
                         .await?
                     {
                         AfterFailure::Again => continue,
-                        AfterFailure::Cancelled => return self.stopped_waiting(run, step).await,
+                        AfterFailure::Cancelled => return self.stopped_waiting(run, step, before).await,
                         AfterFailure::Over => {}
                     }
                     steps::finish(
@@ -2268,6 +2322,9 @@ impl AgentLoop<'_> {
                     )
                     .await
                     .map_err(retry)?;
+                    if let Some(turn) = kept {
+                        return Ok(Ok(turn));
+                    }
                     return Ok(Err(LoopEnd::Failed {
                         code: e.kind.code().into(),
                         message: format!("The model provider returned an error: {}", e.message),
@@ -2282,6 +2339,7 @@ impl AgentLoop<'_> {
             let (mut last_flush, mut last_check) = (Instant::now(), Instant::now());
             let mut provider_error = None;
             let mut cancelled = false;
+            let mut finish_reason = None;
             loop {
                 tokio::select! {
                     _ = self.cancel.cancelled() => {
@@ -2293,7 +2351,7 @@ impl AgentLoop<'_> {
                         Some(Ok(ChatEvent::Delta(t))) => {
                             text.push_str(&t);
                             pending.push_str(&t);
-                            if text.len() > MAX_REPLY_CHARS { break; }
+                            if before.len() + text.len() > MAX_REPLY_CHARS { break; }
                         }
                         Some(Ok(ChatEvent::ToolCall { id, name, arguments, signature })) => {
                             calls.push(Part::ToolCall { id, name, arguments, signature });
@@ -2306,7 +2364,7 @@ impl AgentLoop<'_> {
                             reported.cache_write += u.cache_write_input_tokens;
                             reported.reasoning += u.reasoning_tokens;
                         }
-                        Some(Ok(ChatEvent::Done { .. })) => {}
+                        Some(Ok(ChatEvent::Done { finish_reason: why })) => finish_reason = why.or(finish_reason),
                         Some(Err(e)) => { provider_error = Some(e); break; }
                     }
                 }
@@ -2348,7 +2406,7 @@ impl AgentLoop<'_> {
                     .await?
                 {
                     AfterFailure::Again => continue,
-                    AfterFailure::Cancelled => return self.stopped_waiting(run, step).await,
+                    AfterFailure::Cancelled => return self.stopped_waiting(run, step, before).await,
                     AfterFailure::Over => {}
                 }
             }
@@ -2395,6 +2453,10 @@ impl AgentLoop<'_> {
             )
             .await
             .map_err(retry)?;
+            let cut = !cancelled
+                && provider_error.is_none()
+                && (is_cut(finish_reason.as_deref())
+                    || (!produced && any_usage && reported.tokens_out >= u64::from(room)));
             let step_usage = StepUsage {
                 tokens_in: call_usage.tokens_in as i64,
                 tokens_out: call_usage.tokens_out as i64,
@@ -2405,6 +2467,11 @@ impl AgentLoop<'_> {
                 (StepStatus::Cancelled, "Stopped at your request.".to_string())
             } else if let Some(e) = &provider_error {
                 (StepStatus::Failed, e.message.clone())
+            } else if cut {
+                (
+                    StepStatus::Succeeded,
+                    format!("{} reached the longest length of one reply.", cand.model),
+                )
             } else if calls.is_empty() {
                 (StepStatus::Succeeded, format!("Answered with {}.", cand.model))
             } else {
@@ -2424,14 +2491,40 @@ impl AgentLoop<'_> {
             )
             .await
             .map_err(retry)?;
+            if cut {
+                let said = !text.trim().is_empty() && calls.is_empty();
+                if said && continued < MAX_CONTINUATIONS {
+                    continued += 1;
+                    messages.push(ChatMessage::text(Role::Assistant, text.clone()));
+                    messages.push(ChatMessage::text(Role::User, CONTINUE));
+                    before.push_str(&text);
+                    kept = Some(ModelTurn {
+                        text: before.clone(),
+                        ..ModelTurn::default()
+                    });
+                    continue;
+                }
+                if !said && room < MORE_OUTPUT_TOKENS {
+                    room = MORE_OUTPUT_TOKENS;
+                    kept = Some(ModelTurn {
+                        text: format!("{before}{text}"),
+                        calls,
+                        cancelled: false,
+                    });
+                    continue;
+                }
+            }
             if let Some(e) = provider_error {
+                if let Some(turn) = kept {
+                    return Ok(Ok(turn));
+                }
                 return Ok(Err(LoopEnd::Failed {
                     code: e.kind.code().into(),
                     message: format!("The model provider returned an error: {}", e.message),
                 }));
             }
             return Ok(Ok(ModelTurn {
-                text,
+                text: before + &text,
                 calls: if cancelled { vec![] } else { calls },
                 cancelled,
             }));
@@ -2684,12 +2777,15 @@ impl AgentLoop<'_> {
         args: Value,
     ) -> Result<CallResult, JobError> {
         let registered = self.registry.get(name).cloned();
-        // A new call may only use a tool offered in this turn.
-        let tool = registered.clone().filter(|_| offered.contains(name));
         let title = registered.as_ref().map_or("Unknown action", |t| t.def().title);
         let step = steps::tool_step(self.db, self.scope, run.id, call_id, title, name)
             .await
             .map_err(retry)?;
+        // A new call may only use a tool offered in this turn. One made before the request waited (for
+        // an approval) was offered then: this turn may offer others.
+        let tool = registered
+            .clone()
+            .filter(|_| offered.contains(name) || step.status == StepStatus::WaitingUser);
         // Already finished in an earlier attempt: replay the stored result.
         if step.status.is_terminal() {
             return Ok(CallResult::Done(step.result.unwrap_or_else(|| {
