@@ -461,7 +461,9 @@ test("tools: similar actions ask on one card, answered one by one or at once, fo
   const drafts = [];
   for (const title of titles) drafts.push(await newTask(title));
   const deletions = drafts.map((id) => `[[tool:delete_task {"id":"${id}"}]]`).join(" ");
-  await page.getByRole("textbox", { name: "Message Bragnan" }).fill(`Delete my drafts [[together]] ${deletions}`);
+  await page
+    .getByRole("textbox", { name: "Message Bragnan" })
+    .fill(`Delete my drafts [[together]] ${deletions}`);
   await page.getByRole("button", { name: "Send", exact: true }).click();
   const card = page.getByTestId("approval-card");
   await expect(card).toContainText("Allow: Delete a task? (×3)", { timeout: 30_000 });
