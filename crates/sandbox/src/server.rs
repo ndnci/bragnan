@@ -101,6 +101,7 @@ pub fn router(c: Arc<Controller>) -> Router {
         .route("/v1/workshops/{id}/snapshots", post(snapshot_workshop))
         .route("/v1/workshops/{id}/restore", post(restore_workshop))
         .route("/v1/kits", get(kits_state).post(install_kit))
+        .route("/v1/kits/space", get(kits_space))
         .route("/v1/kits/{folder}", axum::routing::delete(remove_kit))
         .route("/v1/sessions", post(open_session))
         .route("/v1/sessions/{id}/messages", post(session_message))
@@ -292,6 +293,16 @@ async fn kits_state(State(c): State<Arc<Controller>>, headers: HeaderMap) -> Res
     }
     match c.kits.state(&c.docker, &c.settings).await {
         Ok(state) => Json(state).into_response(),
+        Err(e) => run_error(&e),
+    }
+}
+
+async fn kits_space(State(c): State<Arc<Controller>>, headers: HeaderMap) -> Response {
+    if !authorized(&c, &headers) {
+        return problem(StatusCode::UNAUTHORIZED, "unauthorized");
+    }
+    match c.kits.free(&c.docker, &c.settings).await {
+        Ok(space) => Json(space).into_response(),
         Err(e) => run_error(&e),
     }
 }

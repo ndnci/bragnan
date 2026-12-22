@@ -193,7 +193,7 @@ async fn a_controller_slow_to_measure_the_disk_does_not_hold_the_screen() {
                          "workshop_image": { "state": "ready" } });
     let controller = Router::new()
         .route("/healthz", get(move || async move { Json(health) }))
-        .route("/v1/kits", get(std::future::pending::<StatusCode>));
+        .route("/v1/kits/space", get(std::future::pending::<StatusCode>));
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
     let address = listener.local_addr().unwrap();
     tokio::spawn(async move { axum::serve(listener, controller).await.unwrap() });

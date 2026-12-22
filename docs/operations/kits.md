@@ -17,7 +17,7 @@ No kit is installed unless an administrator chooses one. Kits need the code sand
 | Data and statistics (`data`) | Tables, statistics and charts: pandas, Polars, DuckDB, SciPy, statsmodels, matplotlib, seaborn | 0.4 GB | 2.1 GB | x86_64, aarch64 | `data-analysis`, `statistical-test` |
 | Mathematics (`maths`) | Symbolic and numerical mathematics and graphs: NumPy, SciPy, SymPy, mpmath, NetworkX, GNU Octave | 0.5 GB | 2.4 GB | x86_64, aarch64 | `symbolic-maths`, `numerical-model` |
 | R (`r`) | R with the tidyverse, data.table, R Markdown, lme4 and survival | 0.4 GB | 2.1 GB | x86_64, aarch64 | `r-analysis`, `r-mixed-models` |
-| Machine learning (`ml`) | scikit-learn, XGBoost, LightGBM and PyTorch on the processor | 0.6 GB | 2.8 GB | x86_64, aarch64 | `train-a-model`, `neural-network` |
+| Machine learning (`ml`) | scikit-learn, XGBoost, LightGBM and PyTorch on the processor | 0.6 GB | 3.0 GB | x86_64, aarch64 | `train-a-model`, `neural-network` |
 | 3D and CAD (`cad`) | Parametric parts in STEP and STL with CadQuery; meshes with Gmsh, trimesh and meshio | 0.7 GB | 3.3 GB | x86_64, aarch64 | `parametric-part`, `mesh-a-geometry` |
 | Physics and robots (`simulation`) | Objects, machines and robots that move and touch, with MuJoCo; what a robot learns in simulation, with Gymnasium, Stable-Baselines3 and PyTorch on the processor | 0.6 GB | 2.9 GB | x86_64, aarch64 | `physics-simulation` |
 | Fluid simulation (`cfd`) | OpenFOAM, Gmsh, meshio and PyVista | 0.6 GB | 3.1 GB | x86_64 | `openfoam-case`, `parameter-sweep` |

@@ -118,6 +118,12 @@ pub struct KitsState {
     pub free_bytes: u64,
 }
 
+/// The disk that holds the kits.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Space {
+    pub free_bytes: u64,
+}
+
 /// The installations of one controller: one at a time.
 #[derive(Default)]
 pub struct Kits {
@@ -201,6 +207,21 @@ impl Kits {
             failed: lock(&self.failed).clone(),
             free_bytes: free_kb.saturating_mul(1024),
         })
+    }
+
+    /// The free space on the disk that holds the kits, without the size of each: with several kits,
+    /// measuring every folder takes many seconds.
+    pub async fn free(&self, docker: &Docker, settings: &Settings) -> Result<Space, RunError> {
+        let w = workshop::ready(settings)?;
+        volume(docker).await?;
+        let mut spec = settings.kit_keeper_spec(w, &["kits"]);
+        spec["Entrypoint"] = json!(["/usr/bin/df"]);
+        spec["Cmd"] = json!(["-B1", "--output=avail", MOUNT]);
+        let out = keep(docker, &spec).await?;
+        let free_bytes = out.lines().last().and_then(|l| l.trim().parse().ok());
+        free_bytes
+            .map(|free_bytes| Space { free_bytes })
+            .ok_or(RunError::Failed)
     }
 
     /// Starts installing a kit, and returns: [`Kits::state`] says when it ends.

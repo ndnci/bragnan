@@ -27,8 +27,9 @@ use crate::{
 /// The free space under which the controller stops workshops, by default.
 const KEEP_FREE: u64 = 5 << 30;
 
-/// How long the screen waits for the free space: the controller measures every kit's folder, which
-/// takes minutes on a busy disk, and the web app's proxy gives up after 30 seconds.
+/// How long the screen waits for the free space: the controller measures it in a container, which can
+/// take minutes to start while an installation keeps the disk busy, and the web app's proxy gives up
+/// after 30 seconds.
 const DISK_WAIT: Duration = Duration::from_secs(4);
 
 /// A kit of the catalog, and where it stands here.
@@ -123,7 +124,7 @@ async fn view(state: &AppState, ctx: &AuthContext) -> Result<KitsView, Error> {
         .map(|c| c.workshop_memory_mb)
         .filter(|m| *m > 0);
     let free_bytes = match (&state.sandbox, ready) {
-        (Some(c), true) => tokio::time::timeout(DISK_WAIT, c.kits())
+        (Some(c), true) => tokio::time::timeout(DISK_WAIT, c.kits_space())
             .await
             .ok()
             .and_then(Result::ok)
