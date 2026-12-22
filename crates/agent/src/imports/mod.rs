@@ -1042,6 +1042,7 @@ async fn copy_files(
             folder_id: Some(folder),
             name: bragnan_files::names::clean(name).unwrap_or_else(|| "file".into()),
             replace: None,
+            base: None,
             provenance: Some(json!({ "source": "import", "platform": platform.as_str(), "path": path })),
         };
         match bragnan_files::store_upload(&x.db, &x.stores, scope, &up, &staged, x.limits).await {

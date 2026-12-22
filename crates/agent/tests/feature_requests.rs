@@ -7,7 +7,7 @@ mod common;
 
 use bragnan_agent::approvals::{self, Approval, Remember};
 use bragnan_agent::executor::execute;
-use bragnan_agent::feature_requests::{self as requests, Feature};
+use bragnan_agent::feature_requests::{self as requests, Feature, Here, Setup};
 use bragnan_agent::runs::RunJob;
 use bragnan_agent::sandbox_features::{self as features, Features};
 use bragnan_agent::tools::features::REQUEST;
@@ -214,7 +214,7 @@ async fn nothing_is_asked_when_refused_already_on_or_impossible() {
     assert!(!on(&db, admin).await.internet);
     assert!(open_requests(&db, admin).await.is_empty());
 
-    // Everything on: the tool is not offered any more.
+    // Everything on: nothing to ask, whatever the model tries.
     let mut tx = db.scoped(admin).await.unwrap();
     let all = Features {
         internet: true,
@@ -226,7 +226,7 @@ async fn nothing_is_asked_when_refused_already_on_or_impossible() {
     tx.commit().await.unwrap();
     let job = run_job(&db, ada, ASK).await;
     run(&db, &tools, &job).await;
-    assert!(steps(&db, &job).await.is_empty());
+    assert!(pending(&db, ada).await.is_none());
 
     // Without a sandbox, an administrator installs it in Administration: nothing to approve here.
     let tools = registry(None);
@@ -276,7 +276,59 @@ async fn turning_on_brings_what_the_feature_needs() {
     };
     features::set(&mut tx, admin, on).await.unwrap();
     tx.commit().await.unwrap();
-    requests::settle(&db, None, on, true).await.unwrap();
+    let here = Here {
+        features: on,
+        sandbox: true,
+        setup: Setup::default(),
+    };
+    requests::settle(&db, None, &here).await.unwrap();
+    assert!(open_requests(&db, admin).await.is_empty());
+    assert_eq!(told(&db, ada, "instance.feature_settled").await, 2);
+}
+
+/// What is set up on a screen (ADR-0111): an administrator gets the way, anyone else asks them, and who
+/// asked is told once it is there.
+#[tokio::test]
+async fn what_an_administrator_sets_up_is_asked_for_too() {
+    let db = fresh_db().await;
+    let (admin, ada) = people(&db).await;
+    let sandbox = stand_in(ImageState::Ready).await;
+    let tools = registry(Some(&sandbox.client));
+    let ask =
+        |f: &str| format!(r#"[[tool:request_feature {{"feature":"{f}","reason":"To look things up"}}]]"#);
+
+    let job = run_job(&db, admin, &ask("search")).await;
+    run(&db, &tools, &job).await;
+    assert!(pending(&db, admin).await.is_none());
+
+    for f in ["search", "kit"] {
+        let job = run_job(&db, ada, &ask(f)).await;
+        run(&db, &tools, &job).await;
+        let a = pending(&db, ada).await.unwrap();
+        approvals::decide(&db, ada, a.id, true, Remember::Once, None)
+            .await
+            .unwrap();
+        run(&db, &tools, &job).await;
+    }
+    let open: Vec<String> = open_requests(&db, admin)
+        .await
+        .into_iter()
+        .map(|r| r.feature)
+        .collect();
+    assert_eq!(open, ["search", "kit"]);
+
+    // The search works: its request is answered by itself. A kit is one of many: an administrator says so.
+    let here = Here {
+        setup: Setup {
+            search: true,
+            ..Setup::default()
+        },
+        ..Here::default()
+    };
+    requests::settle(&db, None, &here).await.unwrap();
+    assert_eq!(open_requests(&db, admin).await.len(), 1);
+    assert!(requests::done(&db, ada, Feature::Kit).await.is_err());
+    requests::done(&db, admin, Feature::Kit).await.unwrap();
     assert!(open_requests(&db, admin).await.is_empty());
     assert_eq!(told(&db, ada, "instance.feature_settled").await, 2);
 }

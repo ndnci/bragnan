@@ -130,6 +130,15 @@ function Capacity({ workshops, memory, disk }: { workshops: number; memory: numb
   );
 }
 
+/** The section that sets up what no switch turns on (`Feature::set_up_in` on the server). */
+const SET_UP_IN: Partial<Record<SandboxFeature, "server" | "services" | "chatApps" | "kits">> = {
+  code: "server",
+  search: "services",
+  voice: "server",
+  chat_app: "chatApps",
+  kit: "kits",
+};
+
 /** Who asked for a feature that is off, and what to answer (ADR-0091). */
 function Requests() {
   const requests = useFeatureRequests();
@@ -150,7 +159,15 @@ function Asked({ feature, asked }: { feature: SandboxFeature; asked: FeatureRequ
   const format = useFormatter();
   const notify = useNotify();
   const answer = useAnswerFeatureRequests();
-  const name = feature === "code" ? t("title") : t(`${feature}.label`);
+  const openSettings = useUi((s) => s.openSettings);
+  // What is set up on a screen of its own, where the service is chosen, and is not a switch here.
+  const screen = SET_UP_IN[feature];
+  const name =
+    feature === "code"
+      ? t("title")
+      : feature === "search" || feature === "voice" || feature === "chat_app" || feature === "kit"
+        ? r(`names.${feature}`)
+        : t(`${feature}.label`);
   const reply = (accept: boolean) =>
     answer.mutate(
       { feature, accept },
@@ -176,13 +193,21 @@ function Asked({ feature, asked }: { feature: SandboxFeature; asked: FeatureRequ
           </li>
         ))}
       </ul>
-      {feature === "code" && <p className="m-0 text-xs text-muted">{r("installFirst")}</p>}
+      {screen && <p className="m-0 text-xs text-muted">{r("setUpFirst")}</p>}
       <div className="flex flex-wrap gap-2">
-        {feature !== "code" && (
-          <Button size="compact-sm" loading={answer.isPending} onClick={() => reply(true)}>
-            {r("accept")}
+        {screen && (
+          <Button size="compact-sm" onClick={() => openSettings(screen)}>
+            {r("open")}
           </Button>
         )}
+        <Button
+          size="compact-sm"
+          variant={screen ? "default" : "filled"}
+          loading={answer.isPending}
+          onClick={() => reply(true)}
+        >
+          {r(screen ? "there" : "accept")}
+        </Button>
         <Button size="compact-sm" variant="default" loading={answer.isPending} onClick={() => reply(false)}>
           {r("decline")}
         </Button>

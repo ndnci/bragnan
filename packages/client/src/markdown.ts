@@ -7,6 +7,8 @@
  * web is a link, since fetching it would tell its owner who reads what. Only pictures of Files,
  * written `![name](file:<id>)`, are pictures.
  */
+import { isAppAddress } from "./addresses";
+
 export type Align = "start" | "center" | "end" | null;
 
 export type Inline =
@@ -41,6 +43,8 @@ export interface MarkdownOptions {
    * (files whose lines were wrapped by hand).
    */
   breaks?: boolean;
+  /** An answer of the assistant: `[Files](/files)` opens a screen of the app (ADR-0111). */
+  app?: boolean;
 }
 
 /** Lists and quotes inside each other, at most: past it, the rest is words. */
@@ -363,7 +367,7 @@ export function parseInline(source: string, options: MarkdownOptions = {}): Inli
         const length = link.end - i;
         const file = FILE.exec(link.href)?.[1]?.toLowerCase();
         if (picture && file) add({ kind: "image", file, alt: link.label }, length);
-        else if (safe(link.href)) {
+        else if (safe(link.href) || (options.app && isAppAddress(link.href))) {
           const content = inside(link.label);
           add(
             {

@@ -899,7 +899,15 @@
       "requests": {
         "title": "Efterfrågat: {feature}",
         "someone": "Någon",
-        "installFirst": "Kodsandlådan installeras från Administration, Server. De som frågat meddelas när den är på plats.",
+        "names": {
+          "search": "Webbsökning",
+          "voice": "Röst på denna server",
+          "chat_app": "En chattapp",
+          "kit": "Ett vetenskapsset"
+        },
+        "setUpFirst": "Dess skärm i Administration ställer in det. Säg sedan att det finns där: de som frågade får veta.",
+        "open": "Öppna dess skärm",
+        "there": "Det finns där",
         "accept": "Slå på det för alla",
         "decline": "Avböj",
         "accepted": "Påslaget: {feature}. De som frågat meddelas.",
@@ -1415,7 +1423,8 @@
       "role_above_yours": "Denna roll tillåter mer än din.",
       "provided": "Denna roll följer med Bragnan och kan inte ändras. Duplicera den.",
       "in_use": "Någon har denna roll, eller en öppen inbjudan ger den.",
-      "at_once": "Så många förfrågningar som din roll tillåter pågår redan. Vänta tills en avslutas."
+      "at_once": "Så många förfrågningar som din roll tillåter pågår redan. Vänta tills en avslutas.",
+      "changed": "Detta har ändrats sedan du öppnade det."
     },
     "payload_too_large": "Detta är större än tillåtet.",
     "demo": "Ingår inte i demon: på din egen Bragnan fungerar detta."
@@ -2815,6 +2824,41 @@
     "dismiss": "Avfärda",
     "progress": "Laddar upp {name}",
     "dropHint": "Släpp filer här för att ladda upp dem till denna mapp.",
+    "editor": {
+      "edit": "Redigera",
+      "newFile": "Ny textfil",
+      "nameHint": "Dess ändelse anger hur den redigeras: .txt eller .md för en text, .env, .json, .py… för kod. Utan en är det en .txt.",
+      "title": "Text för {name}",
+      "close": "Tillbaka till filen",
+      "save": "Spara",
+      "saved": "Sparad som version {version}",
+      "discard": "Ångra mina ändringar",
+      "discardConfirm": "Ångra allt som skrivits här sedan senaste sparandet? Detta kan inte ångras.",
+      "restored": "Det du inte hade sparat här är tillbaka.",
+      "changedTitle": "Denna fil har ändrats sedan du öppnade den",
+      "changedText": "Någon annan, din assistent eller en annan enhet sparade en ny version. Inget av ditt sparades eller förlorades: ta deras version, eller spara din som den nyaste. Båda finns kvar i filens versioner.",
+      "takeTheirs": "Ta deras version",
+      "saveMine": "Spara min ändå",
+      "show": {
+        "label": "Vad som visas",
+        "write": "Text",
+        "both": "Sida vid sida",
+        "result": "Resultat"
+      },
+      "nothingYet": "Det du skriver visas här.",
+      "status": {
+        "upToDate": "Allt är sparat",
+        "unsaved": "Inte sparat än",
+        "saving": "Sparar…"
+      },
+      "hint": "Ctrl eller ⌘ + S sparar. Tab indrag: tryck Escape först för att gå vidare med Tab.",
+      "hintText": "Ctrl eller ⌘ + S sparar.",
+      "place": "Rad {line}, kolumn {column}",
+      "tooLarge": "Filer över {size} redigeras på en dator och laddas sedan upp igen som en ny version.",
+      "notUtf8": "Denna fil är inte skriven i UTF-8. Att redigera den här skulle skada den: ladda ner den och ladda sedan upp den nya versionen.",
+      "notEditable": "Denna fil kan inte redigeras här.",
+      "failed": "Filen kunde inte öppnas. Gå tillbaka och försök igen."
+    },
     "emptyTrashAction": "Töm papperskorgen",
     "emptyTrashConfirm": "Ta bort allt i papperskorgen för gott? Detta kan inte ångras.",
     "trashEmptied": "Papperskorgen tömd",
@@ -7727,6 +7771,7 @@
       "mail_search": "Sök e-post",
       "mail_send": "Skicka ett e-postmeddelande",
       "read_file": "Läs en fil i Filer",
+      "write_file": "Skriv en textfil i Filer",
       "recall": "Sök i minnet",
       "remember": "Kom ihåg något",
       "run_code": "Kör kod",
@@ -7765,7 +7810,9 @@
       "workshop_run_online": "Arbeta i verkstaden med internetåtkomst",
       "workshop_batch": "Kör en serie i verkstaden",
       "research_mode": "Djup forskning",
-      "share_progress": "Dela framsteg"
+      "share_progress": "Dela framsteg",
+      "about_bragnan": "Slå upp vad Bragnan kan göra",
+      "change_instance_setting": "Ändra en inställning för instansen"
     },
     "about": {
       "addresses_create": "Skapar ett alias eller en tillfällig adress som levererar till dig.",
@@ -7834,6 +7881,7 @@
       "mail_search": "Hittar e-postmeddelanden i din brevlåda, efter avsändare, ord eller datum.",
       "mail_send": "Skickar ett e-postmeddelande från ditt konto, efter att du godkänt det.",
       "read_file": "Läser texten i en av dina filer.",
+      "write_file": "Skriver en textfil i dina Filer, eller ändrar en.",
       "recall": "Söker i det den kommer ihåg och dina dokument.",
       "remember": "Behåller ett faktum, en preferens eller ett beslut om dig eller personer du känner.",
       "run_code": "Kör ett kort program för att beräkna eller konvertera, isolerat och offline.",
@@ -7846,7 +7894,7 @@
       "rename_topic": "Ger det ämne du pratar om en annan titel.",
       "show_in_app": "Öppnar rätt skärm och pekar på en knapp eller en inställning, utan att klicka.",
       "view_help": "Slår upp hur du ritar ett diagram, en karta, ett formulär och mer i ett svar.",
-      "request_feature": "Begär en funktion som är avstängd när din begäran behöver den, alltid med ditt godkännande.",
+      "request_feature": "Ber om en funktion som är avstängd eller inte inställd när din begäran behöver den, alltid med ditt godkännande.",
       "test_automation_script": "Provar ett automatiseringsprogram en gång, utan att meddela någon.",
       "update_automation_script": "Skriver en ny version av ett automatiseringsprogram, för att godkännas igen.",
       "update_plan": "Skriver stegen för en längre uppgift och bockar av dem allt eftersom.",
@@ -7872,7 +7920,9 @@
       "workshop_run_online": "Kör kommandon i din verkstad som också kan nå internet.",
       "workshop_batch": "Kör samma kommando för många värden samtidigt i din verkstad, offline, och samlar resultaten i en tabell.",
       "research_mode": "Slår på eller stänger av djupforskning för förfrågan, med dess anledning.",
-      "share_progress": "Berättar hur en lång förfrågan går, medan den arbetar."
+      "share_progress": "Berättar hur en lång förfrågan går, medan den arbetar.",
+      "about_bragnan": "Vet vad Bragnan erbjuder här och ger dig vägen till det.",
+      "change_instance_setting": "Ändrar en inställning för alla på denna Bragnan, när en administratör godkänner."
     },
     "details": {
       "addresses_create": "Skapar en adress på denna servers domän som levererar till din huvudadress: ett alias med det namn du vill ha, eller en tillfällig adress med ett slumpmässigt namn, till exempel för en registrering. En tillfällig adress slutar ta emot efter angiven tid, från en timme till {$addressDays} dagar. Du godkänner varje adress innan den skapas.",
@@ -7941,6 +7991,7 @@
       "mail_search": "Söker i din inkorg eller en annan mapp i din brevlåda, efter avsändare, ord eller datum, nyast först. Ger datum, avsändare och ämne för varje e-post; inget markeras som läst.",
       "mail_send": "Skickar ett nytt e-postmeddelande eller ett svar från ett av dina e-postkonton. Du ser varje meddelande och godkänner det innan det skickas.",
       "read_file": "Läser texten i en fil som är bifogad till ditt meddelande eller sparad i dina Filer, i flera delar när den är lång: textfiler, och texten i PDF-, Word-, Excel- och PowerPoint-filer samt e-postmeddelanden, extraherad på denna server i en egen process. Inte bilder, inte heller bilder från skannade sidor.",
+      "write_file": "Skriver en textfil i dina Filer (anteckningar, Markdown, kod, CSV, inställningar), eller ändrar en som finns där, helt eller några avsnitt. Varje ändring är en ny version: den föregående behålls och du kan gå tillbaka till den i Filer. Den ändrar aldrig en fil som du delat via en länk, en i papperskorgen eller en som ändrats sedan den lästes. Inte för PDF, kontorsdokument eller bilder.",
       "recall": "Söker i det den kommer ihåg om dig och de dokument du har gett den, för att svara med vad du redan har berättat. Varje resultat kommer med sin källa.",
       "remember": "Behåller en bestående uppgift, preferens, beslut eller arbetssätt, om dig eller personer du känner. Ett nytt värde ersätter det gamla, till exempel en ny stad. Lösenord, kortnummer och andra hemligheter sparas aldrig här, och du kan rätta eller radera allt i Minne.",
       "run_code": "Kör ett kort program (Python, Node.js eller Bash) för att beräkna, konvertera eller analysera data. Det är isolerat: inget internet, ingen åtkomst till dina filer förutom de som ges till det, och inget sparas efteråt.",
@@ -7953,7 +8004,7 @@
       "rename_topic": "Ändrar titeln på ämnet för din konversation, den på dess kort och i historiken, när du ber om det. Det ändrar inget annat, och du kan själv byta namn på ämnet i Memory.",
       "show_in_app": "Visar var något finns i Bragnan: öppnar rätt skärm och markerar knappen eller inställningen, med några ord bredvid. Den klickar aldrig åt dig.",
       "view_help": "Läser, i Bragnan själv, hur ett diagram, en tabell, ett schema, en karta, ett formulär eller en annan ritning skrivs innan den läggs in i ett svar. Den läser inget av ditt, skickar inget och ändrar inget.",
-      "request_feature": "När din begäran behöver en funktion som är avstängd här (köra kod, internetåtkomst för program, webbläsaren, appar i Rust, verkstaden), begär den istället för att ge upp. Du godkänner varje gång. Om du är administratör, aktiverar godkännandet funktionen för alla på denna Bragnan. Om du inte är det, får dina administratörer begäran med den visade anledningen och bestämmer. Den kan aldrig slå på något av sig själv.",
+      "request_feature": "När din begäran behöver något som är avstängt eller inte inställt här (köra kod, internetåtkomst för program, webbläsaren, appar i Rust, verkstaden, webbsökning, röst, en chattapp, ett vetenskapsset), ber den om det istället för att ge upp. Du godkänner varje gång. Om du är administratör, aktiverar godkännandet en funktion i kodsandlådan för alla på denna Bragnan; för de andra ger den dig länken till deras skärm. Om du inte är det, får dina administratörer begäran med den visade anledningen och bestämmer. Den kan aldrig slå på något av sig själv.",
       "test_automation_script": "Provar programmet för en automatisering en gång, i isolering och når endast sina egna webbplatser, för att se vad det skulle göra. Ingen meddelas och inget sparas.",
       "update_automation_script": "Skriver en ny version av programmet för en automatisering. Den väntar på ditt godkännande, och den version du godkände tidigare fortsätter att köras tills dess.",
       "update_plan": "Skriver stegen för en längre uppgift, som du följer på skärmen, och bockar av eller ändrar dem allt eftersom arbetet fortskrider. Den påverkar inget annat.",
@@ -7979,7 +8030,9 @@
       "workshop_run_online": "Kör kommandon i din verkstad som också kan nå internet, men endast de webbplatser som administratören tillåter: för att till exempel ladda ner ett projekt eller en fil. Den frågar dig först, eftersom det som finns i verkstaden då skulle kunna lämna den.",
       "workshop_batch": "Kör ett kommando en gång för varje uppsättning värden (en svepning av parametrar, samma analys på många filer, varianter av en simulering), flera åt gången på serverns processorer, och visar sedan resultaten i en tabell. Precis som verkstaden själv har den ingen internetåtkomst och ingen åtkomst till dina filer förutom de som kopierats in, servern eller ditt valv. En serie stoppas efter högst fem minuter. Den frågar inte dig först, eftersom inget den gör kan lämna verkstaden.",
       "research_mode": "Ger den arbetande förfrågan gränserna för djupforskning, när den visar sig vara större än den såg ut, och säger varför: anledningen finns i förfrågans detaljer. Endast för en förfrågan du startade, om din roll inkluderar djupforskning och instansen låter Bragnan starta den. När du väl stänger av den kan Bragnan inte slå på den igen. Den påverkar inget annat.",
-      "share_progress": "Under djupforskning skickar den en kort anteckning om vad den hittat hittills: i appen och i chattappen som förfrågan kom från. Högst en per minut. Den påverkar inget annat."
+      "share_progress": "Under djupforskning skickar den en kort anteckning om vad den hittat hittills: i appen och i chattappen som förfrågan kom från. Högst en per minut. Den påverkar inget annat.",
+      "about_bragnan": "Den läser listan över vad Bragnan gör: vad som är redo, vad som är avstängt eller inte inställt, vad du inte har anslutit än och vad din roll inte tillåter. Den ändrar inget och ser inget av innehållet i dina konton.",
+      "change_instance_setting": "För administratörer: filstorlekar, utrymme per person, lagringstid, inloggningstider, begränsningar av förfrågningar, modellförsök och inlärning. Den frågar varje gång, i varje läge, med nuvarande värde och det nya. Det som ber om ditt lösenord eller en nyckel (inloggning, nätverk, förtroende, tjänster, chattappar) ändras aldrig från en konversation: den ger dig länken till skärmen. Varje ändring finns i granskningsloggen."
     }
   },
   "notFound": {

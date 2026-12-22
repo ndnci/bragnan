@@ -204,29 +204,8 @@ pub async fn get_all(
 pub(super) fn editable(state: &AppState, ctx: &AuthContext, id: &str) -> Result<&'static Unit, Error> {
     let unit = bragnan_settings::catalog::unit(id).ok_or_else(Error::not_found)?;
     ctx.require(unit.capability())?;
-    if state.environment.locks(unit.group) {
-        return Err(Error::field("setting", "by_host"));
-    }
-    if !state.environment.sets(unit).is_empty() {
-        return Err(Error::field("setting", "managed"));
-    }
+    state.environment.editable(unit)?;
     Ok(unit)
-}
-
-/// The configuration with a change, or which of its fields is not right.
-fn checked(state: &AppState, next: &Stored, unit: &Unit) -> Result<Config, Error> {
-    state.environment.config(next).map_err(|e| {
-        let variable = bragnan_settings::variable_of(&e);
-        match unit
-            .fields
-            .iter()
-            .find(|f| f.variable == variable || f.file == Some(variable))
-        {
-            Some(f) => Error::field(f.name, "invalid"),
-            // Another saved setting is broken: this one cannot be judged, and it is not its fault.
-            None => Error::internal(e),
-        }
-    })
 }
 
 /// Settings whose service is asked before they are saved (`answers`).
@@ -351,7 +330,9 @@ pub async fn put_unit(
     let unit = editable(&state, &ctx, &unit)?;
     let stored = stored(&state).await?;
     let values = bragnan_settings::read(unit, &body.values, &stored)?;
-    let cfg = checked(&state, &stored.with(unit, Some(values.clone())), unit)?;
+    let cfg = state
+        .environment
+        .checked(&stored.with(unit, Some(values.clone())), unit)?;
     if unit.sensitive {
         super::server::confirm(&state, &ctx, body.password).await?;
     }

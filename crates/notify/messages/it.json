@@ -30,7 +30,11 @@
     "Accesso a Internet per i programmi",
     "Il browser",
     "App in Rust",
-    "L'officina"
+    "L'officina",
+    "Cerca sul web",
+    "La voce su questo server",
+    "Un’app di chat",
+    "Un kit scientifico"
   ],
   "feature_request_title": "{name} richiede una funzionalità: {feature}",
   "feature_request_body": "Attivala o rifiutala in Amministrazione, Istanza: la richiesta è in cima a Sandbox del codice.",
@@ -41,6 +45,7 @@
   "feature_note_admin": "{feature}: se approvi, viene attivata per tutti su questo Bragnan. Puoi disattivarla in qualsiasi momento in Amministrazione, Istanza.",
   "feature_note_member": "{feature}: solo un amministratore può attivarla. Se approvi, riceverà la tua richiesta con il motivo sopra e sarai informato della sua risposta.",
   "assistant_reason": "Motivo del tuo assistente: “{reason}”",
+  "instance_setting": "Il tuo assistente cambierebbe questo per tutti su questo Bragnan, immediatamente:",
   "skill_learned_title": "Ho imparato una skill: {skill}",
   "skill_improved_title": "Ho migliorato una skill: {skill}",
   "skill_review_title": "Una skill da rivedere: {skill}",

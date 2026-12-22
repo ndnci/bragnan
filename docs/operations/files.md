@@ -21,6 +21,13 @@ should not buffer them (for nginx: `client_max_body_size` and `proxy_request_buf
 Cloudflare's proxy refuses more than 100 MB on its free and Pro plans.
 Uploads have a one-hour timeout; other requests keep the 60-second one.
 
+## Editing text files
+
+Texts are edited in Files up to 1 MB, when they are written in UTF-8 (ADR-0110). Each save stores a
+whole new version: it counts in the person's space and is scanned like an upload. An API client that
+changes a file says which version it started from, with `base`, and gets a 409 (`changed`) when
+there is a newer one: `POST /api/v1/files/upload?name=…&replace=<id>&base=<version>`.
+
 ## S3-compatible storage
 
 In **Administration → File storage** (account menu), an administrator adds a bucket:

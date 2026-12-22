@@ -155,9 +155,23 @@ async fn requests_are_sent_seen_and_answered() {
     let (s, _) = i.ask("POST", "/feature-requests", ask).await;
     assert_eq!(s, StatusCode::CONFLICT);
 
-    // The sandbox itself is installed in Administration, Server.
-    let (s, _) = i.ask("POST", "/admin/sandbox/requests/code", answer(true)).await;
+    // What a screen sets up: the search has to work first, a kit is there when the administrator says so.
+    for f in ["search", "kit"] {
+        let ask = json!({ "feature": f, "note": "" });
+        let (s, _) = i.ask("POST", "/feature-requests", ask).await;
+        assert_eq!(s, StatusCode::CREATED);
+    }
+    let (s, _) = i
+        .ask("POST", "/admin/sandbox/requests/search", answer(true))
+        .await;
     assert_eq!(s, StatusCode::CONFLICT);
+    let (s, _) = i.ask("POST", "/admin/sandbox/requests/kit", answer(true)).await;
+    assert_eq!(s, StatusCode::OK);
+    assert_eq!(list().await.1.as_array().unwrap().len(), 1);
+
+    // The sandbox itself is installed in Administration, Server: here it is there already.
+    let (s, _) = i.ask("POST", "/admin/sandbox/requests/code", answer(true)).await;
+    assert_eq!(s, StatusCode::OK);
 }
 
 #[tokio::test]

@@ -239,7 +239,19 @@
     "empty": "Aucun fichier ici.",
     "root": "Fichiers",
     "open": "Ouvrir {name}",
-    "size": "{size} · {date}"
+    "size": "{size} · {date}",
+    "edit": "Modifier",
+    "editNamed": "Modifier {name}",
+    "textOf": "Texte de {name}",
+    "saved": "Sauvegardé en version {version}.",
+    "notUtf8": "Ce fichier n'est pas encodé en UTF-8 : l’éditer ici l’endommagerait.",
+    "leaveTitle": "Quitter sans sauvegarder ?",
+    "leaveBody": "Ce que vous avez écrit depuis la dernière sauvegarde est perdu.",
+    "leave": "Quitter",
+    "changedTitle": "Ce fichier a changé",
+    "changedBody": "Une nouvelle version a été sauvegardée depuis que vous l’avez ouvert. La vôtre n'est pas encore sauvegardée : prenez la nouvelle, ou sauvegardez la vôtre comme la plus récente. Les deux restent dans les versions du fichier.",
+    "takeTheirs": "Prendre la nouvelle",
+    "saveMine": "Sauvegarder la mienne"
   },
   "memory": {
     "title": "Mémoire",

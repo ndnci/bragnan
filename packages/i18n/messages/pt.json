@@ -899,7 +899,15 @@
       "requests": {
         "title": "Solicitado: {feature}",
         "someone": "Alguém",
-        "installFirst": "A sandbox de código é instalada a partir de Administração, Servidor. As pessoas que solicitaram são avisadas assim que estiver lá.",
+        "names": {
+          "search": "Pesquisa na web",
+          "voice": "Voz neste servidor",
+          "chat_app": "Uma aplicação de chat",
+          "kit": "Um kit de ciências"
+        },
+        "setUpFirst": "A sua tela em Administração o configura. Depois diga que está lá: as pessoas que pediram são informadas.",
+        "open": "Abrir a sua tela",
+        "there": "Está lá",
         "accept": "Ativar para todos",
         "decline": "Recusar",
         "accepted": "Ativado: {feature}. As pessoas que solicitaram são avisadas.",
@@ -1415,7 +1423,8 @@
       "role_above_yours": "Este cargo permite mais do que o seu.",
       "provided": "Este cargo vem com o Bragnan e não pode ser alterado. Duplique-o.",
       "in_use": "Alguém tem este cargo, ou um convite em aberto o concede.",
-      "at_once": "Já está em andamento o número máximo de solicitações permitido pelo seu cargo. Aguarde uma delas terminar."
+      "at_once": "Já está em andamento o número máximo de solicitações permitido pelo seu cargo. Aguarde uma delas terminar.",
+      "changed": "Isso mudou desde que abriu."
     },
     "payload_too_large": "Isto é maior do que o permitido.",
     "demo": "Não faz parte da demonstração: no seu próprio Bragnan, isto funciona."
@@ -2815,6 +2824,41 @@
     "dismiss": "Dispensar",
     "progress": "A carregar {name}",
     "dropHint": "Solte os ficheiros aqui para os carregar para esta pasta.",
+    "editor": {
+      "edit": "Editar",
+      "newFile": "Novo ficheiro de texto",
+      "nameHint": "A sua extensão diz como é editado: .txt ou .md para texto, .env, .json, .py… para código. Sem uma, é .txt.",
+      "title": "Texto de {name}",
+      "close": "Voltar ao ficheiro",
+      "save": "Salvar",
+      "saved": "Salvo como versão {version}",
+      "discard": "Desfazer as minhas alterações",
+      "discardConfirm": "Desfazer tudo escrito aqui desde o último salvamento? Isso não pode ser desfeito.",
+      "restored": "O que não salvou aqui está de volta.",
+      "changedTitle": "Este ficheiro mudou desde que o abriu",
+      "changedText": "Outra pessoa, o seu assistente ou outro dispositivo salvou uma nova versão. Nada seu foi salvo ou perdido: pegue a versão deles ou salve a sua como a mais recente. Ambas permanecem nas versões do ficheiro.",
+      "takeTheirs": "Pegar a versão deles",
+      "saveMine": "Salvar a minha mesmo assim",
+      "show": {
+        "label": "O que é mostrado",
+        "write": "Texto",
+        "both": "Lado a lado",
+        "result": "Resultado"
+      },
+      "nothingYet": "O que escreve aparece aqui.",
+      "status": {
+        "upToDate": "Tudo está salvo",
+        "unsaved": "Ainda não salvo",
+        "saving": "Salvando…"
+      },
+      "hint": "Ctrl ou ⌘ + S salva. Tab recua: pressione Escape primeiro para avançar com Tab.",
+      "hintText": "Ctrl ou ⌘ + S salva.",
+      "place": "Linha {line}, coluna {column}",
+      "tooLarge": "Ficheiros acima de {size} são editados num computador e depois enviados novamente como uma nova versão.",
+      "notUtf8": "Este ficheiro não está escrito em UTF-8. Editá-lo aqui o danificaria: transfira-o e depois envie a nova versão.",
+      "notEditable": "Este ficheiro não pode ser editado aqui.",
+      "failed": "O ficheiro não pôde ser aberto. Volte e tente novamente."
+    },
     "emptyTrashAction": "Esvaziar a lixeira",
     "emptyTrashConfirm": "Eliminar tudo na lixeira permanentemente? Isto não pode ser desfeito.",
     "trashEmptied": "Lixeira esvaziada",
@@ -7727,6 +7771,7 @@
       "mail_search": "Pesquisar e-mail",
       "mail_send": "Enviar um e-mail",
       "read_file": "Ler um ficheiro em Ficheiros",
+      "write_file": "Escrever um ficheiro de texto em Ficheiros",
       "recall": "Pesquisar memória",
       "remember": "Lembrar algo",
       "run_code": "Executar código",
@@ -7765,7 +7810,9 @@
       "workshop_run_online": "Trabalhar na oficina com acesso à internet",
       "workshop_batch": "Executar uma série na oficina",
       "research_mode": "Pesquisa aprofundada",
-      "share_progress": "Partilhar progresso"
+      "share_progress": "Partilhar progresso",
+      "about_bragnan": "Consultar o que o Bragnan pode fazer",
+      "change_instance_setting": "Alterar uma configuração da instância"
     },
     "about": {
       "addresses_create": "Cria um alias ou um endereço temporário que lhe entrega.",
@@ -7834,6 +7881,7 @@
       "mail_search": "Encontra emails na sua caixa de correio, por remetente, palavras ou data.",
       "mail_send": "Envia um email da sua conta, após a sua aprovação.",
       "read_file": "Lê o texto de um dos seus ficheiros.",
+      "write_file": "Escreve um ficheiro de texto nos seus Ficheiros ou altera um.",
       "recall": "Pesquisa o que se lembra e os seus documentos.",
       "remember": "Guarda um facto, uma preferência ou uma decisão sobre si ou pessoas que conhece.",
       "run_code": "Executa um pequeno programa para calcular ou converter, isolado e offline.",
@@ -7846,7 +7894,7 @@
       "rename_topic": "Dá ao tópico sobre o qual está a falar outro título.",
       "show_in_app": "Abre o ecrã certo e aponta para um botão ou definição, sem clicar.",
       "view_help": "Consulta como desenhar um gráfico, um mapa, um formulário e mais numa resposta.",
-      "request_feature": "Solicita um recurso que está desativado quando o seu pedido precisa dele, sempre com a sua aprovação.",
+      "request_feature": "Solicita uma funcionalidade que está desligada ou não configurada quando a sua solicitação precisa dela, sempre com a sua aprovação.",
       "test_automation_script": "Testa o programa de uma automação uma vez, sem notificar ninguém.",
       "update_automation_script": "Escreve uma nova versão do programa de uma automação, para aprovação novamente.",
       "update_plan": "Escreve os passos de uma tarefa mais longa e marca-os como concluídos à medida que avança.",
@@ -7872,7 +7920,9 @@
       "workshop_run_online": "Executa comandos na sua oficina que também podem aceder à internet.",
       "workshop_batch": "Executa o mesmo comando para muitos valores de uma vez na sua oficina, offline, e reúne os resultados numa tabela.",
       "research_mode": "Ativa ou desativa a pesquisa aprofundada para a solicitação, com sua justificativa.",
-      "share_progress": "Informa como está o andamento de uma solicitação longa, enquanto ela trabalha."
+      "share_progress": "Informa como está o andamento de uma solicitação longa, enquanto ela trabalha.",
+      "about_bragnan": "Sabe o que o Bragnan oferece aqui e mostra-lhe o caminho para isso.",
+      "change_instance_setting": "Altera uma configuração para todos neste Bragnan, uma vez que um administrador concorde."
     },
     "details": {
       "addresses_create": "Cria um endereço no domínio deste servidor que entrega no seu principal: um alias com o nome que quiser, ou um endereço temporário com um nome aleatório, para um registo, por exemplo. Um temporário deixa de receber após o tempo definido, de uma hora a {$addressDays} dias. Aprova cada endereço antes de existir.",
@@ -7941,6 +7991,7 @@
       "mail_search": "Pesquisa na sua caixa de entrada ou noutra pasta da sua caixa de correio, por remetente, palavras ou datas, do mais recente para o mais antigo. Mostra a data, o remetente e o assunto de cada e-mail; nada é marcado como lido.",
       "mail_send": "Envia um novo e-mail ou uma resposta a partir de uma das suas contas de e-mail. Vê cada mensagem e aprova-a antes de ser enviada.",
       "read_file": "Lê o texto de um ficheiro anexado à sua mensagem ou guardado nos seus Ficheiros, em várias partes quando é longo: ficheiros de texto e o texto de ficheiros PDF, Word, Excel e PowerPoint e e-mails, extraídos neste servidor num processo próprio. Não imagens, nem as imagens de páginas digitalizadas.",
+      "write_file": "Escreve um ficheiro de texto nos seus Ficheiros (notas, Markdown, código, CSV, configurações) ou altera um existente, inteiro ou algumas passagens. Cada alteração é uma nova versão: a anterior é mantida e pode voltar a ela em Ficheiros. Nunca altera um ficheiro que tenha partilhado por um link, um na lixeira ou um que mudou desde que foi lido. Não para PDF, documentos do Office ou imagens.",
       "recall": "Pesquisa o que se lembra sobre si e os documentos que lhe deu, para responder com o que já lhe disse. Cada resultado vem com a sua fonte.",
       "remember": "Guarda um facto duradouro, preferência, decisão ou modo de fazer as coisas, sobre si ou pessoas que conhece. Um novo valor substitui o antigo, como uma nova cidade. Palavras-passe, números de cartão e outros segredos nunca são guardados aqui, e pode corrigir ou apagar tudo em Memória.",
       "run_code": "Executa um pequeno programa (Python, Node.js ou Bash) para calcular, converter ou analisar dados. Está isolado: sem internet, sem acesso aos seus ficheiros exceto os que lhe são fornecidos, e nada é guardado depois.",
@@ -7953,7 +8004,7 @@
       "rename_topic": "Altera o título do tópico da sua conversa, o que está no seu cartão e no histórico, quando o solicita. Não altera mais nada, e pode renomear o tópico por si próprio em Memória.",
       "show_in_app": "Mostra-lhe onde algo está no Bragnan: abre o ecrã certo e realça o botão ou a definição, com algumas palavras ao lado. Nunca clica por si.",
       "view_help": "Lê, no próprio Bragnan, como um gráfico, uma tabela, um diagrama, um mapa, um formulário ou outro desenho é escrito antes de o colocar numa resposta. Não lê nada seu, não envia nada e não altera nada.",
-      "request_feature": "Quando o seu pedido precisa de um recurso que está desativado aqui (executar código, acesso à internet para programas, o navegador, aplicações em Rust, a oficina), o assistente solicita-o em vez de desistir. Aprova todas as vezes. Se for um administrador, aprovar ativa o recurso para todos neste Bragnan. Se não for, os seus administradores recebem a solicitação com o motivo mostrado e decidem. Nunca pode ativar nada por conta própria.",
+      "request_feature": "Quando a sua solicitação precisa de algo que está desligado ou não configurado aqui (executar código, acesso à internet para programas, o navegador, aplicações em Rust, a oficina, pesquisa na web, voz, uma aplicação de chat, um kit de ciências), ele solicita em vez de desistir. Aprova toda vez. Se é administrador, aprovar ativa um recurso da sandbox de código para todos neste Bragnan; para os outros, fornece o link para o ecrã deles. Se não é, os seus administradores recebem a solicitação com o motivo mostrado e decidem. Nunca pode ativar nada por conta própria.",
       "test_automation_script": "Testa o programa de uma automação uma vez, em isolamento e acedendo apenas aos seus próprios sites, para ver o que faria. Ninguém é notificado e nada é guardado.",
       "update_automation_script": "Escreve uma nova versão do programa de uma automação. Aguarda pela sua aprovação, e a versão que aprovou anteriormente continua a ser executada até lá.",
       "update_plan": "Escreve os passos de uma tarefa mais longa, que segue no ecrã, e marca-os como concluídos ou altera-os à medida que o trabalho avança. Não age sobre mais nada.",
@@ -7979,7 +8030,9 @@
       "workshop_run_online": "Executa comandos na sua oficina que também podem aceder à internet, mas apenas os sites que o administrador permite: para transferir um projeto ou um ficheiro, por exemplo. Ele pergunta primeiro, pois o que está na oficina poderia então sair dela.",
       "workshop_batch": "Executa um comando uma vez para cada conjunto de valores (uma varredura de parâmetros, a mesma análise em muitos ficheiros, variantes de uma simulação), vários de cada vez nos processadores do servidor, e mostra os resultados numa tabela. Como a própria oficina, não tem internet nem acesso aos seus ficheiros, exceto aqueles copiados, o servidor ou o seu cofre. Uma série pára após no máximo cinco minutos. Não pergunta primeiro, já que nada que faz pode sair da oficina.",
       "research_mode": "Atribui à solicitação em andamento os limites da pesquisa aprofundada, quando ela se mostra maior do que parecia, e informa o motivo: a razão está nos detalhes da solicitação. Apenas para uma solicitação que tenha iniciado, se o seu perfil incluir pesquisa aprofundada e a instância permitir que Bragnan a inicie. Depois de desativá-la, Bragnan não pode reativá-la. Não age em mais nada.",
-      "share_progress": "Durante a pesquisa aprofundada, envia uma breve nota do que encontrou até agora: na aplicação e na aplicação de chat de onde veio a solicitação. No máximo uma por minuto. Não age em mais nada."
+      "share_progress": "Durante a pesquisa aprofundada, envia uma breve nota do que encontrou até agora: na aplicação e na aplicação de chat de onde veio a solicitação. No máximo uma por minuto. Não age em mais nada.",
+      "about_bragnan": "Lê a lista do que o Bragnan faz: o que está pronto, o que está desligado ou não configurado, o que ainda não conectou e o que o seu papel não permite. Não altera nada e não vê nenhum conteúdo das suas contas.",
+      "change_instance_setting": "Para administradores: tamanhos de ficheiro, espaço por pessoa, retenção, durações de início de sessão, limites de solicitações, repetições de modelo e aprendizagem. Pergunta toda vez, em todos os modos, com o valor atual e o novo. O que pede a sua senha ou uma chave (início de sessão, rede, confiança, serviços, aplicações de chat) nunca é alterado a partir de uma conversa: fornece o link para o ecrã. Cada alteração está no registo de auditoria."
     }
   },
   "notFound": {

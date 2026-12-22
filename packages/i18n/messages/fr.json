@@ -899,7 +899,15 @@
       "requests": {
         "title": "Demandé : {feature}",
         "someone": "Quelqu'un",
-        "installFirst": "Le bac à sable de code s'installe depuis Administration, Serveur. Les personnes qui l'ont demandé sont prévenues dès qu'il est là.",
+        "names": {
+          "search": "Recherche Web",
+          "voice": "Voix sur ce serveur",
+          "chat_app": "Une application de chat",
+          "kit": "Un kit scientifique"
+        },
+        "setUpFirst": "Son écran dans l'Administration le configure. Dites ensuite qu'il est là : les personnes qui ont demandé sont informées.",
+        "open": "Ouvrir son écran",
+        "there": "Il est là",
         "accept": "Activer pour tout le monde",
         "decline": "Refuser",
         "accepted": "Activé : {feature}. Les personnes qui l'ont demandé sont prévenues.",
@@ -1415,7 +1423,8 @@
       "role_above_yours": "Ce rôle permet plus que le vôtre.",
       "provided": "Ce rôle est fourni avec Bragnan et ne peut pas être modifié. Dupliquez-le.",
       "in_use": "Quelqu'un a ce rôle, ou une invitation ouverte le donne.",
-      "at_once": "Vous avez déjà autant de demandes en cours que votre rôle le permet. Attendez que l’une d’elles se termine."
+      "at_once": "Vous avez déjà autant de demandes en cours que votre rôle le permet. Attendez que l’une d’elles se termine.",
+      "changed": "Cela a changé depuis que vous l’avez ouvert."
     },
     "payload_too_large": "C’est plus volumineux que la limite autorisée.",
     "demo": "Pas disponible dans la démo : sur votre propre Bragnan, ça marche."
@@ -2815,6 +2824,41 @@
     "dismiss": "Masquer",
     "progress": "Import de {name}",
     "dropHint": "Déposez des fichiers ici pour les importer dans ce dossier.",
+    "editor": {
+      "edit": "Modifier",
+      "newFile": "Nouveau fichier texte",
+      "nameHint": "Son extension indique comment il est édité : .txt ou .md pour un texte, .env, .json, .py… pour du code. Sans extension, c’est un .txt.",
+      "title": "Texte de {name}",
+      "close": "Retour au fichier",
+      "save": "Enregistrer",
+      "saved": "Enregistré comme version {version}",
+      "discard": "Annuler mes modifications",
+      "discardConfirm": "Annuler tout ce qui a été écrit ici depuis la dernière sauvegarde ? Cette action est irréversible.",
+      "restored": "Ce que vous n’aviez pas enregistré ici est de retour.",
+      "changedTitle": "Ce fichier a changé depuis que vous l’avez ouvert",
+      "changedText": "Quelqu’un d’autre, votre assistant ou un autre appareil a enregistré une nouvelle version. Rien de ce qui vous appartient n’a été enregistré ni perdu : prenez leur version, ou enregistrez la vôtre comme la plus récente. Les deux restent dans les versions du fichier.",
+      "takeTheirs": "Prendre leur version",
+      "saveMine": "Enregistrer la mienne quand même",
+      "show": {
+        "label": "Ce qui est affiché",
+        "write": "Texte",
+        "both": "Côte à côte",
+        "result": "Résultat"
+      },
+      "nothingYet": "Ce que vous écrivez apparaît ici.",
+      "status": {
+        "upToDate": "Tout est enregistré",
+        "unsaved": "Pas encore enregistré",
+        "saving": "Enregistrement…"
+      },
+      "hint": "Ctrl ou ⌘ + S enregistre. Tab indente : appuyez d’abord sur Échap pour passer à la suite avec Tab.",
+      "hintText": "Ctrl ou ⌘ + S enregistre.",
+      "place": "Ligne {line}, colonne {column}",
+      "tooLarge": "Les fichiers de plus de {size} sont modifiés sur un ordinateur, puis téléversés à nouveau comme nouvelle version.",
+      "notUtf8": "Ce fichier n’est pas écrit en UTF-8. Le modifier ici l’endommagerait : téléchargez-le, puis téléversez la nouvelle version.",
+      "notEditable": "Ce fichier ne peut pas être modifié ici.",
+      "failed": "Le fichier n’a pas pu être ouvert. Revenez en arrière et réessayez."
+    },
     "emptyTrashAction": "Vider la corbeille",
     "emptyTrashConfirm": "Supprimer définitivement tout le contenu de la corbeille ? Cette action est irréversible.",
     "trashEmptied": "Corbeille vidée",
@@ -7727,6 +7771,7 @@
       "mail_search": "Chercher dans les e-mails",
       "mail_send": "Envoyer un e-mail",
       "read_file": "Lire un fichier dans Fichiers",
+      "write_file": "Écrire un fichier texte dans Fichiers",
       "recall": "Chercher dans la mémoire",
       "remember": "Retenir quelque chose",
       "run_code": "Exécuter du code",
@@ -7765,7 +7810,9 @@
       "workshop_run_online": "Travailler dans l’atelier avec accès Internet",
       "workshop_batch": "Exécuter une série dans l’atelier",
       "research_mode": "Recherche approfondie",
-      "share_progress": "Partager la progression"
+      "share_progress": "Partager la progression",
+      "about_bragnan": "Rechercher ce que Bragnan peut faire",
+      "change_instance_setting": "Modifier un paramètre de l'instance"
     },
     "about": {
       "addresses_create": "Crée un alias ou une adresse temporaire qui arrive chez vous.",
@@ -7834,6 +7881,7 @@
       "mail_search": "Trouve des emails dans votre boîte, par expéditeur, mots ou date.",
       "mail_send": "Envoie un email depuis votre compte, après votre accord.",
       "read_file": "Lit le texte d’un de vos fichiers.",
+      "write_file": "Écrit un fichier texte dans vos Fichiers, ou en modifie un.",
       "recall": "Cherche dans ses souvenirs et dans vos documents.",
       "remember": "Retient un fait, une préférence ou une décision sur vous ou vos proches.",
       "run_code": "Exécute un petit programme pour calculer ou convertir, isolé et hors ligne.",
@@ -7846,7 +7894,7 @@
       "rename_topic": "Donne un autre titre au sujet dont vous parlez.",
       "show_in_app": "Ouvre le bon écran et montre un bouton ou un réglage, sans cliquer.",
       "view_help": "Recherche comment dessiner un graphique, une carte, un formulaire et plus encore dans une réponse.",
-      "request_feature": "Demande une fonctionnalité désactivée lorsque votre demande en a besoin, toujours avec votre approbation.",
+      "request_feature": "Demande une fonctionnalité désactivée ou non configurée lorsque votre requête en a besoin, toujours avec votre approbation.",
       "test_automation_script": "Essaie une fois le programme d’une automatisation, sans prévenir personne.",
       "update_automation_script": "Écrit une nouvelle version du programme d’une automatisation, à réapprouver.",
       "update_plan": "Écrit les étapes d’une longue tâche et les coche au fur et à mesure.",
@@ -7872,7 +7920,9 @@
       "workshop_run_online": "Exécute des commandes dans votre atelier qui peuvent également accéder à Internet.",
       "workshop_batch": "Exécute la même commande pour plusieurs valeurs à la fois dans votre atelier, hors ligne, et rassemble les résultats dans un tableau.",
       "research_mode": "Active ou désactive la recherche approfondie pour la demande, avec sa raison.",
-      "share_progress": "Vous dit où en est une longue demande, pendant qu’elle travaille."
+      "share_progress": "Vous dit où en est une longue demande, pendant qu’elle travaille.",
+      "about_bragnan": "Sait ce que Bragnan propose ici et vous donne le moyen d'y accéder.",
+      "change_instance_setting": "Modifie un paramètre pour tous les utilisateurs de ce Bragnan, une fois qu'un administrateur est d'accord."
     },
     "details": {
       "addresses_create": "Crée une adresse sur le domaine de ce serveur, qui arrive dans votre adresse principale : un alias au nom de votre choix, ou une adresse temporaire au nom aléatoire, pour une inscription par exemple. Une adresse temporaire cesse de recevoir après la durée donnée, d’une heure à {$addressDays} jours. Vous approuvez chaque adresse avant sa création.",
@@ -7941,6 +7991,7 @@
       "mail_search": "Cherche dans votre boîte de réception ou un autre dossier de votre messagerie, par expéditeur, mots ou dates, du plus récent au plus ancien. Donne la date, l’expéditeur et l’objet de chaque email ; rien n’est marqué comme lu.",
       "mail_send": "Envoie un nouvel email ou une réponse depuis un de vos comptes de messagerie. Vous voyez chaque message et l’approuvez avant son envoi.",
       "read_file": "Lit le texte d’un fichier joint à votre message ou conservé dans vos Fichiers, en plusieurs parties lorsqu’il est long : fichiers texte, et le texte des fichiers PDF, Word, Excel et PowerPoint et e-mails, extrait sur ce serveur dans un processus dédié. Pas d’images, ni les images de pages scannées.",
+      "write_file": "Écrit un fichier texte dans vos Fichiers (notes, Markdown, code, CSV, paramètres), ou en modifie un qui s’y trouve, en entier ou par passages. Chaque modification est une nouvelle version : la précédente est conservée et vous pouvez y revenir dans Fichiers. Il ne modifie jamais un fichier que vous avez partagé par un lien, un fichier dans la corbeille, ou un fichier qui a changé depuis sa lecture. Pas pour les PDF, documents bureautiques ou images.",
       "recall": "Cherche dans ce que Bragnan a retenu de vous et dans les documents que vous lui avez confiés, pour répondre avec ce que vous avez déjà dit. Chaque résultat vient avec sa source.",
       "remember": "Retient un fait durable, une préférence, une décision ou une façon de faire, à propos de vous ou de personnes que vous connaissez. Une nouvelle valeur remplace l’ancienne, comme une nouvelle ville. Les mots de passe, numéros de carte et autres secrets n’y sont jamais gardés, et vous pouvez tout corriger ou effacer dans Mémoire.",
       "run_code": "Exécute un petit programme (Python, Node.js ou Bash) pour calculer, convertir ou analyser des données. Il est isolé : pas d’internet, aucun accès à vos fichiers sauf ceux qui lui sont confiés, et rien n’est gardé ensuite.",
@@ -7953,7 +8004,7 @@
       "rename_topic": "Modifie le titre du sujet de votre conversation, celui sur sa carte et dans l’historique, lorsque vous le demandez. Cela ne change rien d’autre, et vous pouvez renommer le sujet vous-même dans la Mémoire.",
       "show_in_app": "Vous montre où se trouve quelque chose dans Bragnan : ouvre le bon écran et met en évidence le bouton ou le réglage, avec quelques mots à côté. Ne clique jamais à votre place.",
       "view_help": "Lit, dans Bragnan lui-même, comment un graphique, un tableau, un diagramme, une carte, un formulaire ou un autre dessin est écrit avant de le placer dans une réponse. Il ne lit rien de vôtre, n'envoie rien et ne change rien.",
-      "request_feature": "Lorsque votre demande a besoin d'une fonctionnalité désactivée ici (l'exécution de code, l'accès Internet pour les programmes, le navigateur, les applications en Rust, l'atelier), l'assistant la demande au lieu d'abandonner. Vous approuvez à chaque fois. Si vous êtes administrateur, approuver active la fonctionnalité pour tout le monde sur ce Bragnan. Si vous ne l'êtes pas, vos administrateurs reçoivent la demande avec la raison affichée et décident. Il ne peut jamais rien activer de lui-même.",
+      "request_feature": "Lorsque votre requête nécessite quelque chose qui est désactivé ou non configuré ici (exécution de code, accès Internet pour les programmes, le navigateur, les applications en Rust, l'atelier, la recherche Web, la voix, une application de chat, un kit scientifique), elle le demande au lieu d'abandonner. Vous approuvez à chaque fois. Si vous êtes administrateur, l'approbation active une fonctionnalité du bac à sable de code pour tous les utilisateurs de ce Bragnan ; pour les autres, elle vous donne le lien vers leur écran. Si vous ne l'êtes pas, vos administrateurs reçoivent la demande avec la raison affichée et décident. Elle ne peut jamais activer quoi que ce soit par elle-même.",
       "test_automation_script": "Essaie une fois le programme d’une automatisation, de façon isolée et avec accès à ses seuls sites, pour voir ce qu’il ferait. Personne n’est prévenu et rien n’est gardé.",
       "update_automation_script": "Écrit une nouvelle version du programme d’une automatisation. Elle attend votre accord, et la version approuvée auparavant continue de tourner jusque-là.",
       "update_plan": "Écrit les étapes d’un travail plus long, que vous suivez à l’écran, et les coche ou les change au fil de l’avancement. N’agit sur rien d’autre.",
@@ -7979,7 +8030,9 @@
       "workshop_run_online": "Exécute des commandes dans votre atelier qui peuvent également accéder à Internet, mais uniquement aux sites autorisés par l’administrateur : pour télécharger un projet ou un fichier, par exemple. Il demande votre accord au préalable, car ce qui se trouve dans l’atelier pourrait alors en sortir.",
       "workshop_batch": "Exécute une commande une fois pour chaque ensemble de valeurs (un balayage de paramètres, la même analyse sur plusieurs fichiers, des variantes d’une simulation), plusieurs à la fois sur les processeurs du serveur, puis affiche les résultats dans un tableau. Comme l’atelier lui-même, il n’a pas accès à Internet, ni à vos fichiers sauf ceux copiés, ni au serveur ou à votre coffre. Une série s’arrête après cinq minutes au plus. Il ne demande pas votre accord au préalable, car rien de ce qu’il fait ne peut quitter l’atelier.",
       "research_mode": "Donne à la demande en cours les limites de la recherche approfondie, quand elle se révèle plus grande qu’elle n’en avait l’air, et dit pourquoi : la raison est dans les détails de la demande. Seulement pour une demande que vous avez lancée, si votre rôle inclut la recherche approfondie et si l’instance permet à Bragnan de la lancer. Une fois que vous l’avez désactivée, Bragnan ne peut plus la réactiver. N’agit sur rien d’autre.",
-      "share_progress": "Pendant une recherche approfondie, vous envoie une courte note de ce qu’elle a trouvé jusqu’ici : dans l’application, et dans la messagerie d’où vient la demande. Au plus une par minute. N’agit sur rien d’autre."
+      "share_progress": "Pendant une recherche approfondie, vous envoie une courte note de ce qu’elle a trouvé jusqu’ici : dans l’application, et dans la messagerie d’où vient la demande. Au plus une par minute. N’agit sur rien d’autre.",
+      "about_bragnan": "Il lit la liste de ce que Bragnan fait : ce qui est prêt, ce qui est désactivé ou non configuré, ce que vous n'avez pas encore connecté, et ce que votre rôle ne permet pas. Il ne change rien et ne voit aucun contenu de vos comptes.",
+      "change_instance_setting": "Pour les administrateurs : tailles de fichiers, espace par personne, rétention, durées de connexion, limites de requêtes, tentatives de modèle et apprentissage. Il demande à chaque fois, dans tous les modes, avec la valeur actuelle et la nouvelle. Ce qui nécessite votre mot de passe ou une clé (connexion, réseau, confiance, services, applications de chat) n'est jamais modifié depuis une conversation : il vous donne le lien vers l'écran. Chaque modification est consignée dans le journal d'audit."
     }
   },
   "notFound": {

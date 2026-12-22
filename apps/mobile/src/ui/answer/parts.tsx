@@ -18,7 +18,7 @@ export function Line({ children, style }: { children: string; style?: StyleProp<
   const theme = useTheme();
   return (
     <Text style={[styles.line, { color: theme.text }, style]}>
-      <Words content={parseInline(children)} />
+      <Words content={parseInline(children, { app: true })} />
     </Text>
   );
 }

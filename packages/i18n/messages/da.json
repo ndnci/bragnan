@@ -899,7 +899,15 @@
       "requests": {
         "title": "Anmodet om: {feature}",
         "someone": "Nogen",
-        "installFirst": "Kodesandkassen installeres fra Administration, Server. De, der spurgte, får besked, når den er der.",
+        "names": {
+          "search": "Websøgning",
+          "voice": "Stemme på denne server",
+          "chat_app": "En chat-app",
+          "kit": "Et videnskabssæt"
+        },
+        "setUpFirst": "Dets skærm i Administration opsætter det. Sig så, at det er der: de, der spurgte, får besked.",
+        "open": "Åbn dets skærm",
+        "there": "Det er der",
         "accept": "Slå det til for alle",
         "decline": "Afvis",
         "accepted": "Slået til: {feature}. De, der spurgte, får besked.",
@@ -1415,7 +1423,8 @@
       "role_above_yours": "Denne rolle tillader mere end din.",
       "provided": "Denne rolle følger med Bragnan og kan ikke ændres. Dupliker den.",
       "in_use": "Nogen har denne rolle, eller en åben invitation giver den.",
-      "at_once": "Så mange anmodninger som din rolle tillader er allerede i gang. Vent på, at en afsluttes."
+      "at_once": "Så mange anmodninger som din rolle tillader er allerede i gang. Vent på, at en afsluttes.",
+      "changed": "Dette er ændret, siden du åbnede det."
     },
     "payload_too_large": "Dette er større end tilladt.",
     "demo": "Ikke en del af demoen: på din egen Bragnan virker dette."
@@ -2815,6 +2824,41 @@
     "dismiss": "Afvis",
     "progress": "Uploader {name}",
     "dropHint": "Træk filer hertil for at uploade dem til denne mappe.",
+    "editor": {
+      "edit": "Rediger",
+      "newFile": "Ny tekstfil",
+      "nameHint": "Dets endelse angiver, hvordan det redigeres: .txt eller .md til tekst, .env, .json, .py… til kode. Uden en er det en .txt.",
+      "title": "Tekst til {name}",
+      "close": "Tilbage til filen",
+      "save": "Gem",
+      "saved": "Gemt som version {version}",
+      "discard": "Fortryd mine ændringer",
+      "discardConfirm": "Fortryd alt, der er skrevet her siden sidste gem? Dette kan ikke fortrydes.",
+      "restored": "Det, du ikke havde gemt her, er tilbage.",
+      "changedTitle": "Denne fil er ændret, siden du åbnede den",
+      "changedText": "En anden, din assistent eller en anden enhed, har gemt en ny version. Intet af dit blev gemt eller mistet: tag deres version, eller gem din som den nyeste. Begge forbliver i filens versioner.",
+      "takeTheirs": "Tag deres version",
+      "saveMine": "Gem alligevel min",
+      "show": {
+        "label": "Hvad der vises",
+        "write": "Tekst",
+        "both": "Side om side",
+        "result": "Resultat"
+      },
+      "nothingYet": "Det, du skriver, vises her.",
+      "status": {
+        "upToDate": "Alt er gemt",
+        "unsaved": "Ikke gemt endnu",
+        "saving": "Gemmer…"
+      },
+      "hint": "Ctrl eller ⌘ + S gemmer. Tab indrykker: tryk Escape først for at gå videre med Tab.",
+      "hintText": "Ctrl eller ⌘ + S gemmer.",
+      "place": "Linje {line}, kolonne {column}",
+      "tooLarge": "Filer over {size} redigeres på en computer og uploades derefter igen som en ny version.",
+      "notUtf8": "Denne fil er ikke skrevet i UTF-8. Redigering her ville beskadige den: download den, og upload derefter den nye version.",
+      "notEditable": "Denne fil kan ikke redigeres her.",
+      "failed": "Filen kunne ikke åbnes. Gå tilbage og prøv igen."
+    },
     "emptyTrashAction": "Tøm papirkurv",
     "emptyTrashConfirm": "Slet alt i papirkurven permanent? Dette kan ikke fortrydes.",
     "trashEmptied": "Papirkurv tømt",
@@ -7727,6 +7771,7 @@
       "mail_search": "Søg i e-mail",
       "mail_send": "Send en e-mail",
       "read_file": "Læs en fil i Filer",
+      "write_file": "Skriv en tekstfil i Filer",
       "recall": "Søg i hukommelsen",
       "remember": "Husk noget",
       "run_code": "Kør kode",
@@ -7765,7 +7810,9 @@
       "workshop_run_online": "Arbejd i værkstedet med internetadgang",
       "workshop_batch": "Kør en serie i værkstedet",
       "research_mode": "Dybdegående research",
-      "share_progress": "Del fremskridt"
+      "share_progress": "Del fremskridt",
+      "about_bragnan": "Slå op, hvad Bragnan kan gøre",
+      "change_instance_setting": "Ændre en indstilling for instansen"
     },
     "about": {
       "addresses_create": "Opretter et alias eller en midlertidig adresse, der leverer til dig.",
@@ -7834,6 +7881,7 @@
       "mail_search": "Finder e-mails i din postkasse efter afsender, ord eller dato.",
       "mail_send": "Sender en e-mail fra din konto, efter du har godkendt den.",
       "read_file": "Læser teksten i en af dine filer.",
+      "write_file": "Skriver en tekstfil i dine Filer eller ændrer en.",
       "recall": "Søger i hvad den husker og dine dokumenter.",
       "remember": "Gemmer en kendsgerning, en præference eller en beslutning om dig eller personer, du kender.",
       "run_code": "Kører et kort program for at beregne eller konvertere, isoleret og offline.",
@@ -7846,7 +7894,7 @@
       "rename_topic": "Giver det emne, du taler om, en anden titel.",
       "show_in_app": "Åbner den rigtige skærm og peger på en knap eller en indstilling, uden at klikke.",
       "view_help": "Slår op, hvordan du tegner et diagram, et kort, en formular og mere i et svar.",
-      "request_feature": "Anmoder om en funktion, der er slået fra, når din anmodning har brug for det, altid med din godkendelse.",
+      "request_feature": "Spørger efter en funktion, der er slået fra eller ikke opsat, når din anmodning har brug for det, altid med din godkendelse.",
       "test_automation_script": "Prøver en automatiseringsprogram én gang, uden at underrette nogen.",
       "update_automation_script": "Skriver en ny version af en automatiseringsprogram, til at godkende igen.",
       "update_plan": "Skriver trinene for en længere opgave og krydser dem af undervejs.",
@@ -7872,7 +7920,9 @@
       "workshop_run_online": "Kører kommandoer i dit værksted, som også kan nå internettet.",
       "workshop_batch": "Kører den samme kommando for mange værdier på én gang i dit værksted, offline, og samler resultaterne i en tabel.",
       "research_mode": "Slår dybdegående research til eller fra for anmodningen, med dens begrundelse.",
-      "share_progress": "Fortæller dig, hvordan en lang anmodning går, mens den arbejder."
+      "share_progress": "Fortæller dig, hvordan en lang anmodning går, mens den arbejder.",
+      "about_bragnan": "Ved, hvad Bragnan tilbyder her, og giver dig vejen dertil.",
+      "change_instance_setting": "Ændrer en indstilling for alle på denne Bragnan, når en administrator accepterer."
     },
     "details": {
       "addresses_create": "Opretter en adresse på denne servers domæne, der leverer til din hovedadresse: et alias med det navn, du ønsker, eller en midlertidig adresse med et tilfældigt navn, f.eks. til en tilmelding. En midlertidig adresse stopper med at modtage efter den angivne tid, fra en time til {$addressDays} dage. Du godkender hver adresse, før den oprettes.",
@@ -7941,6 +7991,7 @@
       "mail_search": "Søger i din indbakke eller en anden mappe i din postkasse, efter afsender, ord eller datoer, nyeste først. Giver dato, afsender og emne for hver e-mail; intet markeres som læst.",
       "mail_send": "Sender en ny e-mail eller et svar fra en af dine e-mail-konti. Du ser hver besked og godkender den, før den sendes.",
       "read_file": "Læser teksten i en fil, der er vedhæftet din besked eller gemt i dine Filer, i flere dele, når den er lang: tekstfiler og teksten i PDF-, Word-, Excel- og PowerPoint-filer og e-mails, udtrukket på denne server i en separat proces. Ikke billeder eller billeder af scannede sider.",
+      "write_file": "Skriver en tekstfil i dine Filer (noter, Markdown, kode, CSV, indstillinger) eller ændrer en, der er der, helt eller i nogle passager. Hver ændring er en ny version: den forrige bevares, og du kan gå tilbage til den i Filer. Den ændrer aldrig en fil, du har delt via et link, en i papirkurven eller en, der er ændret, siden den blev læst. Ikke til PDF, kontordokumenter eller billeder.",
       "recall": "Søger i det, den husker om dig og de dokumenter, du har givet den, for at svare med det, du allerede har fortalt den. Hvert resultat kommer med sin kilde.",
       "remember": "Gemmer en varig kendsgerning, præference, beslutning eller måde at gøre ting på, om dig eller personer du kender. En ny værdi erstatter den gamle, f.eks. en ny by. Adgangskoder, kortnumre og andre hemmeligheder gemmes aldrig her, og du kan rette eller slette alt i Hukommelse.",
       "run_code": "Kører et kort program (Python, Node.js eller Bash) for at beregne, konvertere eller analysere data. Det er isoleret: intet internet, ingen adgang til dine filer undtagen dem, der gives til det, og intet gemmes bagefter.",
@@ -7953,7 +8004,7 @@
       "rename_topic": "Ændrer titlen på emnet i din samtale, den på dets kort og i historikken, når du beder om det. Det ændrer ikke andet, og du kan selv omdøbe emnet i Hukommelse.",
       "show_in_app": "Viser dig, hvor noget er i Bragnan: åbner den rigtige skærm og fremhæver knappen eller indstillingen med et par ord ved siden af. Den klikker aldrig for dig.",
       "view_help": "Læser i Bragnan selv, hvordan et diagram, en tabel, et diagram, et kort, en formular eller en anden tegning skrives, før det sættes ind i et svar. Det læser intet af dit, sender intet og ændrer intet.",
-      "request_feature": "Når din anmodning har brug for en funktion, der er slået fra her (kørsel af kode, internetadgang for programmer, browseren, apps i Rust, værkstedet), anmoder den om det i stedet for at give op. Du godkender hver gang. Hvis du er administrator, slår godkendelse funktionen til for alle på denne Bragnan. Hvis du ikke er det, modtager dine administratorer anmodningen med den viste begrundelse og beslutter. Den kan aldrig slå noget til af sig selv.",
+      "request_feature": "Når din anmodning har brug for noget, der er slået fra eller ikke opsat her (kørsel af kode, internetadgang til programmer, browseren, apps i Rust, værkstedet, websøgning, stemme, en chat-app, et videnskabssæt), spørger den efter det i stedet for at give op. Du godkender hver gang. Hvis du er administrator, aktiverer godkendelse en funktion i kodesandkassen for alle på denne Bragnan; for de andre giver den dig linket til deres skærm. Hvis du ikke er, modtager dine administratorer anmodningen med den viste begrundelse og beslutter. Den kan aldrig slå noget til af sig selv.",
       "test_automation_script": "Prøver programmet for en automatisering én gang, isoleret og kun med adgang til sine egne sider, for at se hvad det ville gøre. Ingen underrettes, og intet gemmes.",
       "update_automation_script": "Skriver en ny version af programmet for en automatisering. Den venter på din godkendelse, og den version du godkendte før, fortsætter med at køre indtil da.",
       "update_plan": "Skriver trinene for en længere opgave, som du følger på skærmen, og markerer dem eller ændrer dem efterhånden som arbejdet skrider frem. Den handler ikke på noget andet.",
@@ -7979,7 +8030,9 @@
       "workshop_run_online": "Kører kommandoer i dit værksted, som også kan nå internettet, men kun de websteder, administratoren tillader: for eksempel for at downloade et projekt eller en fil. Den spørger dig først, da det, der er i værkstedet, derefter kunne forlade det.",
       "workshop_batch": "Kører én kommando én gang for hvert sæt værdier (en sweep af parametre, den samme analyse på mange filer, varianter af en simulering), flere ad gangen på serverens processorer, og viser derefter resultaterne i en tabel. Ligesom selve værkstedet har det ingen internetadgang og ingen adgang til dine filer undtagen dem, der kopieres ind, serveren eller dit vault. En serie stopper efter højst fem minutter. Den spørger dig ikke først, da intet, den gør, kan forlade værkstedet.",
       "research_mode": "Giver den arbejdende anmodning grænserne for dybdegående research, når den viser sig at være større end den så ud, og siger hvorfor: begrundelsen er i anmodningens detaljer. Kun for en anmodning, du startede, hvis din rolle inkluderer dybdegående research og instansen lader Bragnan starte den. Når du slår den fra, kan Bragnan ikke slå den til igen. Den påvirker intet andet.",
-      "share_progress": "Under dybdegående research sender den dig en kort note om hvad den har fundet indtil videre: i appen og i chat-appen, som anmodningen kom fra. Højst én i minuttet. Den påvirker intet andet."
+      "share_progress": "Under dybdegående research sender den dig en kort note om hvad den har fundet indtil videre: i appen og i chat-appen, som anmodningen kom fra. Højst én i minuttet. Den påvirker intet andet.",
+      "about_bragnan": "Den læser listen over, hvad Bragnan gør: hvad der er klar, hvad der er slået fra eller ikke opsat, hvad du endnu ikke har tilsluttet, og hvad din rolle ikke tillader. Den ændrer intet og ser intet af indholdet i dine konti.",
+      "change_instance_setting": "For administratorer: filstørrelser, plads pr. person, opbevaring, login-varigheder, anmodningsgrænser, modelgenforsøg og læring. Den spørger hver gang, i alle tilstande, med den nuværende værdi og den nye. Det, der spørger efter din adgangskode eller en nøgle (login, netværk, tillid, tjenester, chat-apps), ændres aldrig fra en samtale: den giver dig linket til skærmen. Hver ændring er i revisionsloggen."
     }
   },
   "notFound": {

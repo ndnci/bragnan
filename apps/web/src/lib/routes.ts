@@ -47,7 +47,16 @@ export interface HomeRoute {
 
 export type PanelRoute =
   | { panel: "activity"; run?: string }
-  | { panel: "files"; view?: FilesView; folder?: string; file?: string; drive?: string; trail?: string[] }
+  /** `edit`: the text of the open file is being changed (ADR-0110). */
+  | {
+      panel: "files";
+      view?: FilesView;
+      folder?: string;
+      file?: string;
+      edit?: true;
+      drive?: string;
+      trail?: string[];
+    }
   /** `id`: the topic, the shared space (knowledge) or the person that is open. */
   | { panel: "memory"; tab?: MemoryTab; id?: string }
   | { panel: "vault"; view?: VaultView; item?: string }
@@ -125,6 +134,7 @@ const ENTRIES: Entry[] = [
     read: ({ id, trail }) => ({ panel: "files", drive: id, trail }),
   },
   { path: "/files/{id}", read: ({ id }) => ({ panel: "files", file: id }) },
+  { path: "/files/{id}/edit", read: ({ id }) => ({ panel: "files", file: id, edit: true }) },
 
   { path: "/memory", read: () => ({ panel: "memory" }) },
   ...(["topics", "documents", "knowledge", "graph", "people"] as const).map((tab): Entry => ({
@@ -267,7 +277,7 @@ export function pathOf(route: Route): string {
     case "activity":
       return join("activity", route.run);
     case "files":
-      if (route.file) return join("files", route.file);
+      if (route.file) return join("files", route.file, route.edit && "edit");
       if (route.drive) return join("files", "drives", route.drive, ...(route.trail ?? []).map(encodePart));
       if (route.folder) return join("files", "folders", route.folder);
       return join("files", route.view === "all" ? undefined : route.view);

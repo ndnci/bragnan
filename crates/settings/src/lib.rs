@@ -16,6 +16,7 @@
 pub mod catalog;
 mod input;
 mod store;
+pub mod texts;
 
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
@@ -111,6 +112,47 @@ impl Environment {
         } else {
             Source::Default
         }
+    }
+
+    /// Whether an administrator may change a setting here: not one the host answers for, nor one the
+    /// environment sets. The error's field is `setting`, its code `by_host` or `managed`.
+    pub fn editable(&self, unit: &Unit) -> Result<(), Error> {
+        if self.locks(unit.group) {
+            return Err(Error::field("setting", "by_host"));
+        }
+        if !self.sets(unit).is_empty() {
+            return Err(Error::field("setting", "managed"));
+        }
+        Ok(())
+    }
+
+    /// The configuration with a change to `unit`, or which of its fields is not right.
+    pub fn checked(&self, changed: &Stored, unit: &Unit) -> Result<Config, Error> {
+        self.config(changed).map_err(|e| {
+            let variable = variable_of(&e);
+            match unit
+                .fields
+                .iter()
+                .find(|f| f.variable == variable || f.file == Some(variable))
+            {
+                Some(f) => Error::field(f.name, "invalid"),
+                // Another saved setting is broken: this one cannot be judged, and it is not its fault.
+                None => Error::internal(e),
+            }
+        })
+    }
+
+    /// The value in use of a field, or its default. Never a secret.
+    pub fn value(&self, unit: &Unit, field: &Field, stored: &Stored) -> Option<String> {
+        if field.kind == Kind::Secret {
+            return None;
+        }
+        match self.source(unit, stored) {
+            Source::Environment => self.get(field.variable),
+            Source::App => stored.value(unit.id, field.name).map(str::to_owned),
+            Source::Default => None,
+        }
+        .or_else(|| field.default.map(str::to_owned))
     }
 
     /// The configuration the environment and the saved settings make together, checked like any

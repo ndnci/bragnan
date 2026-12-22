@@ -25,6 +25,17 @@ Secrets are sealed with the vault's key and never shown again, not even to admin
 that decide who can sign in or what Bragnan can reach ask for your password again, unless you have
 just signed in. Every change is in the audit log, without the values.
 
+## From a conversation
+
+An administrator can also ask their assistant: "what is the largest file people can upload?", "keep the
+trash for 60 days". It finds the setting, shows its value and gives the link to its screen. It changes
+sizes, durations, the limits of requests, what happens when a model does not answer and
+learning, and **asks every time**, with the value now and the new one, however free it is.
+
+What asks for a key or for your password on its screen is never changed from a conversation: connected
+services, single sign-on, chat apps, network and trust. The assistant gives the link instead. Design:
+[ADR-0111](../architecture/adr/0111-the-assistant-knows-bragnan.md).
+
 ## Setting them on the server instead
 
 Each of these settings can also be a variable of the environment, for an install that is described

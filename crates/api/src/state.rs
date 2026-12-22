@@ -176,13 +176,20 @@ impl Configured {
         bragnan_agent::providers::set_sign_in_clients(oauth.clone());
         let drives = bragnan_drives::Service::from_config(cfg, envelope.clone());
         let calendar = bragnan_calendar::Settings::from_config(cfg);
+        let chats = bragnan_channels::Clients::from_config(cfg).unwrap_or_else(|e| {
+            tracing::error!(error = %e, "chat apps unavailable");
+            bragnan_channels::Clients::default()
+        });
         Self {
-            chats: bragnan_channels::Clients::from_config(cfg).unwrap_or_else(|e| {
-                tracing::error!(error = %e, "chat apps unavailable");
-                bragnan_channels::Clients::default()
-            }),
             tools: Registry::builtin()
                 .with_files(files.clone(), None)
+                .with_file_writing(
+                    files.clone(),
+                    bragnan_files::Limits {
+                        default_quota: cfg.files.default_quota_bytes,
+                        scanning: cfg.files.clamav_addr.is_some(),
+                    },
+                )
                 .with_web(
                     &cfg.research_sources,
                     bragnan_agent::tools::documents::Documents::listed_only(),
@@ -209,7 +216,10 @@ impl Configured {
                     cfg,
                     files.clone(),
                 ))
-                .with_feature_requests(),
+                .with_instance_settings(bragnan_settings::Environment::default())
+                .with_feature_requests()
+                .with_setup(bragnan_agent::feature_requests::Setup::new(cfg, &chats)),
+            chats,
             outgoing: bragnan_notify::outgoing::Outgoing::from_config(cfg).unwrap_or_else(|e| {
                 tracing::error!(error = %e.message, "outgoing email is unavailable");
                 bragnan_notify::outgoing::Outgoing::default()
