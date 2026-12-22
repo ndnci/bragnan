@@ -6,6 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.6.1 — 2026-12-22
+
 ### Administration
 - **Commands to run on the server can be copied**, and are complete. For the code sandbox, Server shows
   the whole command, with the folder of the install and `sudo` when it is needed, instead of a
