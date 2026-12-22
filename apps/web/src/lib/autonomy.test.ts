@@ -29,7 +29,7 @@ const now = (over: Partial<Autonomy> = {}): Autonomy => ({
       opens_features: true,
     },
   ],
-  learning: "propose",
+  learning: "mode",
   learning_changeable: true,
   features: { internet: true, browser: false, app_builds: false, workshop: false },
   ...over,
@@ -42,7 +42,7 @@ describe("what a mode would change", () => {
   });
 
   it("names each setting, and what would ask again", () => {
-    expect(modeChanges(now(), "free")).toEqual([
+    expect(modeChanges(now({ learning: "propose" }), "free")).toEqual([
       { what: "admins", from: "careful", to: "free" },
       { what: "others", from: "careful", to: "free" },
       { what: "learning", from: "propose", to: "mode" },
