@@ -6,6 +6,14 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Bragnan in a terminal
+- **`bragnan` on your computer** (Linux and macOS): a conversation, `bragnan ask` with what a pipe gives it, the
+  actions as they happen, approvals answered where you write, your requests, inbox, memory, files, tasks and
+  settings, and the settings of the instance for administrators. Pair it in My Bragnan, Sessions.
+- `bragnan files edit` opens a file of Bragnan in your own editor, and never saves over a newer version.
+- `bragnan api` finds and calls anything else the app does, and `bragnan places` says what does the same as each
+  screen.
+
 ### Questions
 - **Your assistant can recommend an answer**: it comes first, with that word, on the web, on the phone and in
   chat apps. **Another answer…** lets you write your own.

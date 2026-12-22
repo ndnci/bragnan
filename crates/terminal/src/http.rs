@@ -1,0 +1,308 @@
+//! Asking the instance: with this device's token, renewed when it is about to end.
+
+use std::time::Duration;
+
+use anyhow::{Context as _, Result, anyhow, bail};
+use futures_util::StreamExt as _;
+use reqwest::{Method, RequestBuilder, Response, StatusCode};
+use serde_json::{Value, json};
+use time::{OffsetDateTime, format_description::well_known::Rfc3339};
+
+use crate::show::clean;
+use crate::store::{Session, Store};
+
+/// What the instance refused, in its words.
+#[derive(Debug)]
+pub struct Refused {
+    pub status: u16,
+    /// `field: code`, for what does not fit.
+    fields: Vec<(String, String)>,
+    title: String,
+}
+
+impl std::fmt::Display for Refused {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", clean(&self.title))?;
+        for (field, code) in &self.fields {
+            write!(f, "\n  {}: {}", clean(field), clean(code))?;
+        }
+        Ok(())
+    }
+}
+
+impl std::error::Error for Refused {}
+
+pub fn plain_client() -> Result<reqwest::Client> {
+    Ok(reqwest::Client::builder()
+        .user_agent(concat!("bragnan-terminal/", env!("CARGO_PKG_VERSION")))
+        .connect_timeout(Duration::from_secs(15))
+        // The token goes to the paired instance and nowhere else.
+        .redirect(reqwest::redirect::Policy::none())
+        .build()?)
+}
+
+pub struct Client {
+    http: reqwest::Client,
+    store: Store,
+    session: Session,
+    gone: bool,
+}
+
+fn about_to_end(session: &Session) -> bool {
+    OffsetDateTime::parse(&session.expires_at, &Rfc3339).map_or(true, |end| {
+        end - OffsetDateTime::now_utc() < time::Duration::minutes(1)
+    })
+}
+
+impl Client {
+    pub fn open(store: Store) -> Result<Self> {
+        Ok(Self {
+            http: plain_client()?,
+            session: store.load()?,
+            store,
+            gone: false,
+        })
+    }
+
+    pub fn site(&self) -> &str {
+        &self.session.url
+    }
+
+    pub fn session(&self) -> &Session {
+        &self.session
+    }
+
+    /// The instance closed this computer's session.
+    pub fn gone(&self) -> bool {
+        self.gone
+    }
+
+    /// Another terminal may have renewed the tokens meanwhile: they are read again under the lock.
+    async fn fresh(&mut self) -> Result<()> {
+        if !about_to_end(&self.session) {
+            return Ok(());
+        }
+        let store = self.store.clone();
+        let _held = tokio::task::spawn_blocking(move || store.lock()).await??;
+        self.session = self.store.load()?;
+        if !about_to_end(&self.session) {
+            return Ok(());
+        }
+        let answer = self
+            .http
+            .post(format!("{}/api/v1/auth/refresh", self.session.url))
+            .json(&json!({ "refresh_token": self.session.refresh_token }))
+            .send()
+            .await
+            .with_context(|| format!("{} does not answer", self.session.url))?;
+        if matches!(answer.status(), StatusCode::UNAUTHORIZED | StatusCode::FORBIDDEN) {
+            self.gone = true;
+            bail!("this computer was signed out: pair it again with `bragnan pair`");
+        }
+        let got: Value = checked(answer).await?.json().await?;
+        let part = |name: &str| {
+            got[name]
+                .as_str()
+                .map(str::to_owned)
+                .context("the server's answer cannot be read")
+        };
+        self.session.token = part("token")?;
+        self.session.expires_at = part("expires_at")?;
+        self.session.refresh_token = part("refresh_token")?;
+        self.store.save(&self.session)
+    }
+
+    pub async fn request(&mut self, method: Method, path: &str) -> Result<RequestBuilder> {
+        self.fresh().await?;
+        Ok(self
+            .http
+            .request(method, format!("{}{path}", self.session.url))
+            .bearer_auth(&self.session.token))
+    }
+
+    async fn send(&mut self, method: Method, path: &str, body: Option<&Value>) -> Result<Response> {
+        let mut request = self.request(method, path).await?;
+        if let Some(body) = body {
+            request = request.json(body);
+        }
+        let answer = request
+            .timeout(Duration::from_secs(120))
+            .send()
+            .await
+            .with_context(|| format!("{} does not answer", self.session.url))?;
+        self.gone = answer.status() == StatusCode::UNAUTHORIZED;
+        checked(answer).await
+    }
+
+    /// The answer as JSON; null when there is none.
+    pub async fn call(&mut self, method: Method, path: &str, body: Option<&Value>) -> Result<Value> {
+        let bytes = self.send(method, path, body).await?.bytes().await?;
+        if bytes.is_empty() {
+            return Ok(Value::Null);
+        }
+        serde_json::from_slice(&bytes).context("the server's answer cannot be read")
+    }
+
+    pub async fn get(&mut self, path: &str) -> Result<Value> {
+        self.call(Method::GET, path, None).await
+    }
+
+    pub async fn post(&mut self, path: &str, body: &Value) -> Result<Value> {
+        self.call(Method::POST, path, Some(body)).await
+    }
+
+    /// Follows the events of a request from `after`, and gives each one to `each`, until it says to stop.
+    /// A connection that breaks is opened again from the last event.
+    pub async fn follow(
+        &mut self,
+        path: &str,
+        after: &mut Option<String>,
+        mut each: impl FnMut(&str, &Value) -> bool,
+    ) -> Result<()> {
+        let mut pause = Duration::from_millis(500);
+        loop {
+            let mut request = self.request(Method::GET, path).await?;
+            if let Some(last) = after.as_deref() {
+                request = request.header("last-event-id", last);
+            }
+            match request.header("accept", "text/event-stream").send().await {
+                Ok(answer) if answer.status().is_client_error() => {
+                    checked(answer).await?;
+                }
+                Ok(answer) if answer.status().is_success() => {
+                    let mut events = Events::default();
+                    let mut body = answer.bytes_stream();
+                    while let Some(Ok(piece)) = body.next().await {
+                        pause = Duration::from_millis(500);
+                        for event in events.feed(&piece) {
+                            if event.id.is_some() {
+                                after.clone_from(&event.id);
+                            }
+                            let data = serde_json::from_str(&event.data).unwrap_or(Value::Null);
+                            if each(&event.name, &data) {
+                                return Ok(());
+                            }
+                        }
+                    }
+                }
+                _ => {}
+            }
+            tokio::time::sleep(pause).await;
+            pause = (pause * 2).min(Duration::from_secs(15));
+        }
+    }
+}
+
+/// What the instance answered, or why it refused.
+pub async fn checked(answer: Response) -> Result<Response> {
+    let status = answer.status();
+    if status.is_success() {
+        return Ok(answer);
+    }
+    let problem: Value = answer.json().await.unwrap_or(Value::Null);
+    let text = |v: &Value| v.as_str().unwrap_or_default().to_owned();
+    if status == StatusCode::UNAUTHORIZED && text(&problem["code"]) == "unauthorized" {
+        return Err(anyhow!(
+            "this computer was signed out: pair it again with `bragnan pair`"
+        ));
+    }
+    Err(Refused {
+        status: status.as_u16(),
+        fields: problem["fields"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .map(|f| (text(&f["field"]), text(&f["code"])))
+            .collect(),
+        title: problem["title"]
+            .as_str()
+            .map_or_else(|| format!("the server answered {status}"), str::to_owned),
+    }
+    .into())
+}
+
+#[derive(Debug, Default, PartialEq, Eq)]
+pub struct Event {
+    pub name: String,
+    pub data: String,
+    pub id: Option<String>,
+}
+
+/// `text/event-stream`, piece by piece as it comes.
+#[derive(Default)]
+struct Events {
+    line: Vec<u8>,
+    event: Event,
+}
+
+impl Events {
+    fn feed(&mut self, piece: &[u8]) -> Vec<Event> {
+        let mut out = Vec::new();
+        for &byte in piece {
+            if byte != b'\n' {
+                self.line.push(byte);
+                continue;
+            }
+            let line = String::from_utf8_lossy(&std::mem::take(&mut self.line)).into_owned();
+            let line = line.trim_end_matches('\r');
+            if line.is_empty() {
+                let event = std::mem::take(&mut self.event);
+                if !event.data.is_empty() {
+                    out.push(event);
+                }
+                continue;
+            }
+            let (field, value) = line.split_once(':').unwrap_or((line, ""));
+            let value = value.strip_prefix(' ').unwrap_or(value);
+            match field {
+                "event" => value.clone_into(&mut self.event.name),
+                "id" => self.event.id = Some(value.to_owned()),
+                "data" => {
+                    if !self.event.data.is_empty() {
+                        self.event.data.push('\n');
+                    }
+                    self.event.data.push_str(value);
+                }
+                _ => {}
+            }
+        }
+        out
+    }
+}
+
+/// One part of an address or of a query, written so that it stays one.
+pub fn part(text: &str) -> String {
+    url::form_urlencoded::byte_serialize(text.as_bytes())
+        .collect::<String>()
+        .replace('+', "%20")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn events_are_read_however_they_are_cut() {
+        let text = ": hello\nid: 7\nevent: message.delta\r\ndata: {\"text\":\r\ndata: \"é\"}\n\nevent: empty\n\ndata: x\n\n";
+        for size in [1, 5, 500] {
+            let mut events = Events::default();
+            let read: Vec<Event> = text
+                .as_bytes()
+                .chunks(size)
+                .flat_map(|c| events.feed(c))
+                .collect();
+            assert_eq!(read.len(), 2, "{size}");
+            assert_eq!(
+                (read[0].name.as_str(), read[0].id.as_deref()),
+                ("message.delta", Some("7"))
+            );
+            assert_eq!(read[0].data, "{\"text\":\n\"é\"}");
+            assert_eq!(read[1].data, "x");
+        }
+    }
+
+    #[test]
+    fn a_part_of_an_address_stays_one() {
+        assert_eq!(part("a/b c&d?é"), "a%2Fb%20c%26d%3F%C3%A9");
+    }
+}
