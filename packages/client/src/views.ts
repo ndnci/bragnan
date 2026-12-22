@@ -169,8 +169,12 @@ export interface ControlsView extends Titled {
 }
 export interface FormField {
   label: string;
-  type: "text" | "long" | "number" | "select" | "many" | "switch" | "date" | "rating";
+  type: "text" | "long" | "number" | "select" | "radio" | "many" | "switch" | "date" | "rating";
   options?: string[];
+  /** The option the assistant advises. */
+  recommended?: string;
+  /** An answer in the person's own words is offered beside the options. */
+  other?: boolean;
   required?: boolean;
   hint?: string;
 }
@@ -182,7 +186,9 @@ export interface FormView extends Titled {
 export interface ChoicesView {
   question: string;
   many?: boolean;
-  options: { label: string; about?: string }[];
+  options: { label: string; about?: string; recommended?: boolean }[];
+  /** An answer in the person's own words is offered beside the options. */
+  other?: boolean;
 }
 export interface QuizView extends Titled {
   questions: { question: string; options: string[]; answer: number; why?: string }[];
@@ -367,6 +373,21 @@ export function chartPoints(chart: ChartView, series: ChartSeries, scope: Scope)
 /** What a person gave to a field of a form. */
 export type FormValue = string | number | boolean | string[];
 
+/** Up to this many options, they are all in view; a longer list opens when pressed. */
+export const IN_VIEW = 6;
+
+/** What the assistant advises comes first; the rest keeps its order. */
+export const advisedFirst = <T extends { recommended?: boolean }>(options: readonly T[]): T[] => [
+  ...options.filter((o) => o.recommended),
+  ...options.filter((o) => !o.recommended),
+];
+
+/** The options of a field, once each, the advised one first. */
+export const fieldOptions = (field: FormField): { label: string; recommended: boolean }[] =>
+  advisedFirst(
+    [...new Set(field.options ?? [])].map((label) => ({ label, recommended: label === field.recommended })),
+  );
+
 /** The answers of a form as the next message: what was asked, then what was said, a line each. */
 export function answersAsMessage(
   title: string | undefined,
@@ -415,7 +436,7 @@ export function spokenView(view: View): string[] {
     case "proscons":
       return [...title, ...view.data.pros, ...view.data.cons];
     case "choices":
-      return [view.data.question, ...view.data.options.map((o) => o.label)];
+      return [view.data.question, ...advisedFirst(view.data.options).map((o) => o.label)];
     case "form":
       return [...title, ...(view.data.text ? [view.data.text] : []), ...view.data.fields.map((f) => f.label)];
     case "quiz":

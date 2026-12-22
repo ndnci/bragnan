@@ -6,6 +6,11 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Questions
+- **Your assistant can recommend an answer**: it comes first, with that word, on the web, on the phone and in
+  chat apps. **Another answer…** lets you write your own.
+- In a form, a few options are all in view, as radio buttons or boxes to tick, instead of in a list to open.
+
 ### Talking to your assistant
 - A request's card opens wherever it is clicked. Clicking its title or its text did nothing: only the
   arrow worked.

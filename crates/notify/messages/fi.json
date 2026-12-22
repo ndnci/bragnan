@@ -69,6 +69,7 @@
     "answer_form": "Vastaa tähän, yhdellä viestillä.",
     "answer_choice": "Vastaa numerolla tai omin sanoin.",
     "answer_choices": "Vastaa yhdellä tai useammalla numerolla, tai omin sanoin.",
+    "recommended": "suositeltu",
     "more_rows": "Lisää rivejä Bragnan-sovelluksessa: {n}.",
     "choose": "Valitse"
   },

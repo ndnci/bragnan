@@ -4,14 +4,17 @@ import Slider from "@react-native-community/slider";
 import { useTranslations } from "use-intl";
 import { mix, niceStep } from "@bragnan/client/chart";
 import {
+  advisedFirst,
   answersAsMessage,
   type ChecklistView,
   type ChoicesView,
   type ControlInput,
   type ControlsView,
+  fieldOptions,
   type FormField,
   type FormValue,
   type FormView,
+  IN_VIEW,
   type QuizView,
 } from "@bragnan/client/views";
 import { Button } from "../kit";
@@ -249,6 +252,85 @@ export function Form({ title, text, submit, fields }: FormView) {
   );
 }
 
+/** What the assistant advises says so. */
+function Advised() {
+  const t = useTranslations("views");
+  const theme = useTheme();
+  return <Text style={[styles.label, { color: theme.accent }]}>{t("recommended")}</Text>;
+}
+
+/** The options of a question, all in view or in a list to open, and one's own words when they are welcome. */
+function Options({
+  field,
+  value,
+  onChange,
+}: {
+  field: FormField;
+  value: FormValue | undefined;
+  onChange: (value: FormValue) => void;
+}) {
+  const t = useTranslations("views");
+  const options = fieldOptions(field);
+  const many = field.type === "many";
+  const known = (v: string) => options.some((o) => o.label === v);
+  const picked = (Array.isArray(value) ? value : typeof value === "string" && value ? [value] : []).filter(
+    known,
+  );
+  const [own, setOwn] = useState<string | null>(null);
+  const give = (from: readonly string[], words: string | null) => {
+    setOwn(words);
+    const all = [...from, ...(words?.trim() ? [words.trim()] : [])];
+    onChange(many ? all : (all[0] ?? ""));
+  };
+  return (
+    <>
+      {field.type !== "select" && options.length <= IN_VIEW ? (
+        options.map(({ label, recommended }) => {
+          const on = picked.includes(label);
+          return (
+            <Choice
+              key={label}
+              on={on}
+              many={many}
+              onPress={() =>
+                many
+                  ? give(on ? picked.filter((p) => p !== label) : [...picked, label], own)
+                  : give([label], null)
+              }
+            >
+              <Line style={styles.strong}>{label}</Line>
+              {recommended && <Advised />}
+            </Choice>
+          );
+        })
+      ) : (
+        <Pick
+          many={many}
+          label={field.label}
+          options={options.map((o) => ({
+            value: o.label,
+            label: o.recommended ? `${o.label} (${t("recommended")})` : o.label,
+          }))}
+          chosen={picked}
+          onChange={(v) => (many ? give(v, own) : give(v, null))}
+        />
+      )}
+      {field.other && (
+        <Choice
+          on={own !== null}
+          many={many}
+          onPress={() => give(many ? picked : [], own === null ? "" : many ? null : own)}
+        >
+          <Line style={styles.strong}>{t("other")}</Line>
+        </Choice>
+      )}
+      {own !== null && (
+        <Typed label={t("otherAnswer")} value={own} onChange={(words) => give(many ? picked : [], words)} />
+      )}
+    </>
+  );
+}
+
 function Field({
   field,
   value,
@@ -261,26 +343,12 @@ function Field({
   const theme = useTheme();
   const { label, hint, required } = field;
   const text = typeof value === "string" ? value : "";
-  const options = (field.options ?? []).map((o) => ({ value: o, label: o }));
   if (field.type === "switch")
     return <Toggle label={label} hint={hint} on={value === true} onChange={onChange} />;
   return (
     <Asked label={label} hint={hint} required={required}>
-      {field.type === "select" ? (
-        <Pick
-          label={label}
-          options={options}
-          chosen={text ? [text] : []}
-          onChange={([v]) => onChange(v ?? "")}
-        />
-      ) : field.type === "many" ? (
-        <Pick
-          many
-          label={label}
-          options={options}
-          chosen={Array.isArray(value) ? value : []}
-          onChange={onChange}
-        />
+      {field.type === "select" || field.type === "radio" || field.type === "many" ? (
+        <Options field={field} value={value} onChange={onChange} />
       ) : field.type === "date" ? (
         <PickDate label={label} value={text} onChange={onChange} />
       ) : field.type === "rating" ? (
@@ -317,10 +385,13 @@ function Field({
 }
 
 /** One question with answers to press. */
-export function Choices({ question, many = false, options }: ChoicesView) {
+export function Choices({ question, many = false, options, other = false }: ChoicesView) {
   const t = useTranslations("views");
   const { ask, asking } = useAnswer();
   const [picked, setPicked] = useState<readonly string[]>([]);
+  /** An answer in the person's own words; null while it is not asked for. */
+  const [own, setOwn] = useState<string | null>(null);
+  const all = [...picked, ...(own?.trim() ? [own.trim()] : [])];
   const [sent, setSent] = useState(false);
   const send = (labels: readonly string[]) => {
     if (asking || sent || labels.length === 0) return;
@@ -330,7 +401,7 @@ export function Choices({ question, many = false, options }: ChoicesView) {
   };
   return (
     <Frame title={question}>
-      {options.map(({ label, about }, i) => {
+      {advisedFirst(options).map(({ label, about, recommended }, i) => {
         const on = picked.includes(label);
         return (
           <Choice
@@ -345,17 +416,29 @@ export function Choices({ question, many = false, options }: ChoicesView) {
             }
           >
             <Line style={styles.strong}>{label}</Line>
+            {recommended && <Advised />}
             {about && <Small>{about}</Small>}
           </Choice>
         );
       })}
+      {other && (
+        <Choice
+          on={own !== null}
+          many={many}
+          pale={sent && own === null}
+          onPress={() => !sent && setOwn(own === null ? "" : null)}
+        >
+          <Line style={styles.strong}>{t("other")}</Line>
+        </Choice>
+      )}
+      {own !== null && !sent && <Typed label={t("otherAnswer")} value={own} onChange={setOwn} />}
       {sent ? (
         <Small>{t("sent")}</Small>
       ) : (
-        many && (
+        (many || own !== null) && (
           <>
-            {picked.length === 0 && <Small>{t("chooseOne")}</Small>}
-            <Button label={t("send")} disabled={picked.length === 0 || asking} onPress={() => send(picked)} />
+            {all.length === 0 && <Small>{t(many ? "chooseOne" : "writeOne")}</Small>}
+            <Button label={t("send")} disabled={all.length === 0 || asking} onPress={() => send(all)} />
           </>
         )
       )}

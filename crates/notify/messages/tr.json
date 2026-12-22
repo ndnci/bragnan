@@ -69,6 +69,7 @@
     "answer_form": "Buraya tek bir mesajla cevap verin.",
     "answer_choice": "Bir sayıyla veya kendi kelimelerinizle cevap verin.",
     "answer_choices": "Bir veya daha fazla sayıyla veya kendi kelimelerinizle cevap verin.",
+    "recommended": "önerilen",
     "more_rows": "Bragnan uygulamasında daha fazla satır: {n}.",
     "choose": "Seç"
   },

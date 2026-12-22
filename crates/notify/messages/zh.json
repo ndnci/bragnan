@@ -63,6 +63,7 @@
     "answer_form": "在此处用一条消息回答。",
     "answer_choice": "用数字或自己的话回答。",
     "answer_choices": "用一个或多个数字，或用自己的话回答。",
+    "recommended": "推荐",
     "more_rows": "在 Bragnan 应用中增加更多行：{n}。",
     "choose": "选择"
   },
