@@ -43,6 +43,9 @@ export function LiveBrowser({
   const control = useBrowserControl(runId);
   const [frame, setFrame] = useState<Frame | null>(null);
   const [ended, setEnded] = useState(false);
+  // One stream of pictures per try: the browser may still be starting, or be opened again.
+  const [attempt, setAttempt] = useState(0);
+  const open = state.data?.open;
   const [typed, setTyped] = useState("");
   const surface = useRef<HTMLDivElement>(null);
   const wheel = useRef(0);
@@ -80,16 +83,27 @@ export function LiveBrowser({
       });
     });
     source.addEventListener("control", () => void state.refetch());
-    source.addEventListener("end", () => {
-      setEnded(true);
+    const over = () => {
       source.close();
-    });
+      setEnded(true);
+      void state.refetch();
+    };
+    source.addEventListener("end", over);
     source.onerror = () => {
-      if (source.readyState === EventSource.CLOSED) setEnded(true);
+      if (source.readyState === EventSource.CLOSED) over();
     };
     return () => source.close();
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- one stream per opening
-  }, [opened, runId]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- one stream per try
+  }, [opened, runId, attempt]);
+  // Its pictures stopped while the request has a browser: they are asked for again.
+  useEffect(() => {
+    if (!opened || !ended || !open) return;
+    const again = setTimeout(() => {
+      setEnded(false);
+      setAttempt((n) => n + 1);
+    }, 1_500);
+    return () => clearTimeout(again);
+  }, [opened, ended, open]);
 
   const onError = (e: unknown) =>
     notifications.show({
@@ -164,7 +178,7 @@ export function LiveBrowser({
             <span className="font-medium text-ink">{frame?.title || t("untitled")}</span>
             {frame?.url && <span className="ms-2 break-all">{frame.url}</span>}
           </p>
-          {state.data?.open && !ended && (
+          {open && (
             <Button
               size="compact-sm"
               variant={mine ? "default" : "filled"}
@@ -177,7 +191,7 @@ export function LiveBrowser({
           )}
         </div>
         <p className="m-0 text-xs text-muted" aria-live="polite" data-testid="live-status">
-          {ended || state.data?.open === false
+          {open === false
             ? t("ended")
             : mine
               ? t("yours", { time: until ? format.dateTime(until, { timeStyle: "short" }) : "" })
@@ -206,7 +220,7 @@ export function LiveBrowser({
             />
           ) : (
             <p className="m-0 grid aspect-[16/10] place-items-center text-sm text-muted">
-              {ended ? t("ended") : t("waiting")}
+              {open === false ? t("ended") : t("waiting")}
             </p>
           )}
         </div>

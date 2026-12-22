@@ -133,6 +133,7 @@
     "sendMore": "Otras formas de enviar",
     "sendApart": "Enviar como un nuevo tema",
     "stop": "Detener",
+    "stopping": "Deteniendo…",
     "sendHint": "Ctrl+Intro para enviar",
     "newTopicActive": "El próximo mensaje inicia un tema nuevo",
     "newTopicLeave": "Continuar con la solicitud en pantalla en lugar de eso",
@@ -1554,8 +1555,10 @@
       "video": "Vídeo"
     },
     "live": {
-      "open": "Ver el navegador"
+      "open": "Ver el navegador",
+      "pictures": "{count, plural, one {Ver la imagen del navegador} other {Ver las # imágenes del navegador}}"
     },
+    "stopping": "Me estoy deteniendo…",
     "codeOmitted": "(código mostrado en pantalla)",
     "showMe": "Mostrármelo otra vez",
     "pauseRequested": "Se detiene en cuanto termine el paso actual.",
@@ -1567,6 +1570,7 @@
     "writesCode": "Pasó al modelo de alto rendimiento {model} para escribir código",
     "codeHelper": "Un ayudante escribió código en el modelo de alto rendimiento {model}",
     "errors": {
+      "worker_lost": "El servidor se detuvo varias veces mientras trabajaba en esto. No se está haciendo nada más al respecto: vuelve a preguntar cuando quieras.",
       "chosen_model_unusable": "El modelo elegido no se puede usar: su proveedor ya no está o está desactivado, ya no se ofrece, o ya no está permitido. Vuelve a enviar tu mensaje para usar tus ajustes, o elige otro modelo.",
       "kept_model_cleared": "El modelo elegido para cada mensaje ya no se puede usar, así que esa elección se quitó. Vuelve a enviar tu mensaje: tus ajustes eligen el modelo."
     },
@@ -1617,7 +1621,8 @@
       "loop_detected": "Daba vueltas en círculos, así que me detuve.",
       "no_progress": "Fallaron varias acciones seguidas, así que me detuve.",
       "time_limit": "Me detuve en el momento en que se dio esta solicitud.",
-      "request_budget": "Me detuve en el presupuesto que se le dio a esta solicitud."
+      "request_budget": "Me detuve en el presupuesto que se le dio a esta solicitud.",
+      "cost_unknown": "Me detuve: esta solicitud tiene un presupuesto, y no se sabe cuánto cuesta su modelo."
     },
     "goOn": "Continuar",
     "goOnLabel": "Formas de continuar",
@@ -1629,12 +1634,14 @@
         "max_tool_calls": "Pausé en el límite de acciones de una solicitud, con todo lo que encontré hasta ahora.",
         "budget_exceeded": "Pausé en el límite de tokens de una solicitud, con todo lo que encontré hasta ahora.",
         "time_limit": "Pausé en el tiempo que esta solicitud puede trabajar, con todo lo que encontré hasta ahora.",
-        "request_budget": "Pausé en el presupuesto de esta solicitud, con todo lo que encontré hasta ahora."
+        "request_budget": "Pausé en el presupuesto de esta solicitud, con todo lo que encontré hasta ahora.",
+        "cost_unknown": "Pausé: esta solicitud tiene un presupuesto, pero no se sabe cuánto cuesta su modelo, por lo que nada lo detendría con esa cantidad."
       },
       "more": "Dale más",
       "change": "Cambia el presupuesto o el tiempo",
       "conclude": "Dame lo que tienes",
       "hint": "Dale más: tanto de nuevo como la instancia permita a una solicitud. Dame lo que tienes: escribe su conclusión a partir de lo que encontró, sin iniciar nada nuevo.",
+      "hintCost": "Continúa una vez que le quitas el presupuesto; un tiempo aún lo limita. Un administrador puede ingresar el precio de este modelo en Administración → Modelos, para que los presupuestos lo tengan en cuenta. Dame lo que tienes: escribe su conclusión a partir de lo que encontró, sin empezar nada nuevo.",
       "hintOwn": "Continúa una vez que aumentes lo que le diste. Dame lo que tienes: escribe su conclusión a partir de lo que encontró, sin iniciar nada nuevo."
     },
     "reports": {

@@ -133,6 +133,7 @@
     "sendMore": "Digər göndərmə üsulları",
     "sendApart": "Yeni mövzu kimi göndər",
     "stop": "Dayandır",
+    "stopping": "Dayandırılır…",
     "sendHint": "Göndərmək üçün Ctrl+Enter",
     "newTopicActive": "Növbəti mesaj yeni mövzuya başlayır",
     "newTopicLeave": "Bunun əvəzinə ekrandakı sorğu ilə davam edin",
@@ -1554,8 +1555,10 @@
       "video": "Video"
     },
     "live": {
-      "open": "Brauzeri izlə"
+      "open": "Brauzeri izlə",
+      "pictures": "{count, plural, one {Brauzerin şəklinə baxın} other {Brauzerin # şəklinə baxın}}"
     },
+    "stopping": "Dayandırıram…",
     "codeOmitted": "(kod ekranda göstərilir)",
     "showMe": "Yenidən göstər",
     "pauseRequested": "Cari addım bitdikdən sonra dayanır.",
@@ -1567,6 +1570,7 @@
     "writesCode": "Kod yazmaq üçün performans modeli {model}-ə keçdi",
     "codeHelper": "Köməkçi performans modeli {model}-də kod yazdı",
     "errors": {
+      "worker_lost": "Server mən bunun üzərində işləyərkən bir neçə dəfə dayandı. Bunun üçün daha heç nə edilmir: istədiyiniz zaman yenidən soruşun.",
       "chosen_model_unusable": "Seçdiyiniz model istifadə edilə bilməz: təminatçı yoxdur və ya söndürülmüşdür, artıq təklif edilmir və ya icazə verilmir. Ayarlarınızı istifadə etmək üçün mesajınızı yenidən göndərin və ya başqa bir model seçin.",
       "kept_model_cleared": "Hər mesaj üçün seçdiyiniz model artıq istifadə edilə bilməz, buna görə seçim silindi. Mesajınızı yenidən göndərin: ayarlarınız modeli seçir."
     },
@@ -1617,7 +1621,8 @@
       "loop_detected": "Eyni yerdə fırlanırdım, ona görə dayandım.",
       "no_progress": "Ardıcıl bir neçə hərəkət uğursuz oldu, ona görə dayandım.",
       "time_limit": "Bu sorğunun verildiyi vaxtda dayandım.",
-      "request_budget": "Bu sorğuya ayrılan büdcədə dayandım."
+      "request_budget": "Bu sorğuya ayrılan büdcədə dayandım.",
+      "cost_unknown": "Dayandırdım: bu sorğunun büdcəsi var, lakin modelinin dəyəri məlum deyil."
     },
     "goOn": "Davam et",
     "goOnLabel": "Davam etmə yolları",
@@ -1629,12 +1634,14 @@
         "max_tool_calls": "Bir sorğunun hərəkət limitində dayandım, indiyə qədər tapdıqlarımla.",
         "budget_exceeded": "Bir sorğunun token limitində dayandım, indiyə qədər tapdıqlarımla.",
         "time_limit": "Bu sorğunun işləyə biləcəyi vaxt limitində dayandım, indiyə qədər tapdıqlarımla.",
-        "request_budget": "Bu sorğunun büdcə limitində dayandım, indiyə qədər tapdıqlarımla."
+        "request_budget": "Bu sorğunun büdcə limitində dayandım, indiyə qədər tapdıqlarımla.",
+        "cost_unknown": "Fasilə verdim: bu sorğunun büdcəsi var, lakin modelinin dəyəri məlum deyil, ona görə də heç nə onu həmin məbləğdə dayandırmaz."
       },
       "more": "Daha çox ver",
       "change": "Büdcəni və ya vaxtı dəyiş",
       "conclude": "Nəyin varsa ver",
       "hint": "Daha çox ver: instansiyanın bir sorğuya icazə verdiyi qədər. Nəyin varsa ver: tapdıqlarından nəticə çıxarır, yeni bir şeyə başlamadan.",
+      "hintCost": "Büdcəni götürdükdən sonra davam edir; vaxt hələ də onu məhdudlaşdırır. Administrator bu modelin qiymətini Administrasiya → Modellər bölməsində daxil edə bilər ki, büdcələr onu nəzərə alsın. Mənə əlinizdə olanı verin: o, tapdıqlarından nəticə çıxarır, yeni bir şeyə başlamadan.",
       "hintOwn": "Ona verdiyinizi artırdıqdan sonra davam edir. Nəyin varsa ver: tapdıqlarından nəticə çıxarır, yeni bir şeyə başlamadan."
     },
     "reports": {

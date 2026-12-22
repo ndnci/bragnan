@@ -133,6 +133,7 @@
     "sendMore": "Altri modi per inviare",
     "sendApart": "Invia come nuovo argomento",
     "stop": "Ferma",
+    "stopping": "Mi sto fermando…",
     "sendHint": "Ctrl+Invio per inviare",
     "newTopicActive": "Il prossimo messaggio avvia un nuovo argomento",
     "newTopicLeave": "Prosegui invece con la richiesta a schermo",
@@ -1554,8 +1555,10 @@
       "video": "Video"
     },
     "live": {
-      "open": "Guarda il browser"
+      "open": "Guarda il browser",
+      "pictures": "{count, plural, one {Guarda l'immagine del browser} other {Guarda le # immagini del browser}}"
     },
+    "stopping": "Mi sto fermando…",
     "codeOmitted": "(codice mostrato sullo schermo)",
     "showMe": "Mostrami di nuovo",
     "pauseRequested": "Si ferma appena termina il passaggio in corso.",
@@ -1567,6 +1570,7 @@
     "writesCode": "Passato al modello performante {model} per scrivere codice",
     "codeHelper": "Un aiutante ha scritto codice sul modello performante {model}",
     "errors": {
+      "worker_lost": "Il server si è fermato diverse volte mentre lavoravo su questo. Non viene fatto più niente: chiedi di nuovo quando vuoi.",
       "chosen_model_unusable": "Il modello scelto non può essere usato: il suo fornitore non c'è più o è disattivato, non è più offerto, o non è più consentito. Invia di nuovo il messaggio per usare le tue impostazioni, o scegli un altro modello.",
       "kept_model_cleared": "Il modello scelto per ogni messaggio non può più essere usato, quindi la scelta è stata rimossa. Invia di nuovo il messaggio: le tue impostazioni scelgono il modello."
     },
@@ -1617,7 +1621,8 @@
       "loop_detected": "Giravo a vuoto, quindi mi sono fermato.",
       "no_progress": "Diverse azioni di seguito non sono riuscite, quindi mi sono fermato.",
       "time_limit": "Mi sono fermato al momento in cui è stata data questa richiesta.",
-      "request_budget": "Mi sono fermato al budget con cui è stata data questa richiesta."
+      "request_budget": "Mi sono fermato al budget con cui è stata data questa richiesta.",
+      "cost_unknown": "Mi sono fermato: questa richiesta ha un budget, e il costo del suo modello non è noto."
     },
     "goOn": "Continua",
     "goOnLabel": "Modi per continuare",
@@ -1629,12 +1634,14 @@
         "max_tool_calls": "Mi sono messo in pausa al limite delle azioni di una richiesta, con tutto ciò che ho trovato finora.",
         "budget_exceeded": "Mi sono messo in pausa al limite dei token di una richiesta, con tutto ciò che ho trovato finora.",
         "time_limit": "Mi sono messo in pausa al tempo in cui questa richiesta può funzionare, con tutto ciò che ho trovato finora.",
-        "request_budget": "Mi sono messo in pausa al budget di questa richiesta, con tutto ciò che ho trovato finora."
+        "request_budget": "Mi sono messo in pausa al budget di questa richiesta, con tutto ciò che ho trovato finora.",
+        "cost_unknown": "Ho messo in pausa: questa richiesta ha un budget, ma il costo del suo modello non è noto, quindi niente lo fermerebbe a quell'importo."
       },
       "more": "Dagli di più",
       "change": "Modifica il budget o il tempo",
       "conclude": "Dammi ciò che hai",
       "hint": "Dagli di più: tanto quanto l'istanza consente a una richiesta. Dammi ciò che hai: scrive la sua conclusione da ciò che ha trovato, senza iniziare nulla di nuovo.",
+      "hintCost": "Continua una volta che rimuovi il suo budget; un tempo lo limita ancora. Un amministratore può inserire il prezzo di questo modello in Amministrazione → Modelli, così i budget lo considerano. Dammi quello che hai: scrive la sua conclusione da ciò che ha trovato, senza iniziare nulla di nuovo.",
       "hintOwn": "Continua una volta che aumenti ciò che gli hai dato. Dammi ciò che hai: scrive la sua conclusione da ciò che ha trovato, senza iniziare nulla di nuovo."
     },
     "reports": {

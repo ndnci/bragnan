@@ -133,6 +133,7 @@
     "sendMore": "Other ways to send",
     "sendApart": "Send as a new topic",
     "stop": "Stop",
+    "stopping": "Stopping…",
     "sendHint": "Ctrl+Enter to send",
     "newTopicActive": "Next message starts a new topic",
     "newTopicLeave": "Go on with the request on screen instead",
@@ -1554,8 +1555,10 @@
       "video": "Video"
     },
     "live": {
-      "open": "Watch the browser"
+      "open": "Watch the browser",
+      "pictures": "{count, plural, one {See the picture of the browser} other {See the # pictures of the browser}}"
     },
+    "stopping": "I’m stopping…",
     "codeOmitted": "(code shown on screen)",
     "showMe": "Show me again",
     "pauseRequested": "It pauses as soon as the current step ends.",
@@ -1567,6 +1570,7 @@
     "writesCode": "Moved to the performance model {model} to write code",
     "codeHelper": "A helper wrote code on the performance model {model}",
     "errors": {
+      "worker_lost": "The server stopped several times while I worked on this. Nothing more is being done for it: ask again when you like.",
       "chosen_model_unusable": "The model you chose cannot be used: its provider is gone or off, it is no longer offered, or it is no longer allowed. Send your message again to use your settings, or choose another model.",
       "kept_model_cleared": "The model you chose for every message can no longer be used, so that choice was removed. Send your message again: your settings choose the model."
     },
@@ -1617,7 +1621,8 @@
       "loop_detected": "I was going round in circles, so I stopped.",
       "no_progress": "Several actions in a row failed, so I stopped.",
       "time_limit": "I stopped at the time this request was given.",
-      "request_budget": "I stopped at the budget this request was given."
+      "request_budget": "I stopped at the budget this request was given.",
+      "cost_unknown": "I stopped: this request has a budget, and what its model costs is not known."
     },
     "goOn": "Continue",
     "goOnLabel": "Ways to go on",
@@ -1629,12 +1634,14 @@
         "max_tool_calls": "I paused at the limit of actions of one request, with everything I found so far.",
         "budget_exceeded": "I paused at the limit of tokens of one request, with everything I found so far.",
         "time_limit": "I paused at the time this request may work, with everything I found so far.",
-        "request_budget": "I paused at the budget of this request, with everything I found so far."
+        "request_budget": "I paused at the budget of this request, with everything I found so far.",
+        "cost_unknown": "I paused: this request has a budget, but what its model costs is not known, so nothing would stop it at that amount."
       },
       "more": "Give it more",
       "change": "Change the budget or the time",
       "conclude": "Give me what you have",
       "hint": "Give it more: as much again as the instance allows one request. Give me what you have: it writes its conclusion from what it found, without starting anything new.",
+      "hintCost": "It goes on once you take its budget away; a time still limits it. An administrator can enter the price of this model in Administration → Models, so that budgets count it. Give me what you have: it writes its conclusion from what it found, without starting anything new.",
       "hintOwn": "It goes on once you raise what you gave it. Give me what you have: it writes its conclusion from what it found, without starting anything new."
     },
     "reports": {

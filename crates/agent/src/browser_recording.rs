@@ -115,6 +115,19 @@ pub async fn count_for_run(tx: &mut Tx, run_id: Uuid) -> Result<i64, Error> {
     .map_err(db_err)
 }
 
+/// How many pictures are kept of a request, and the first one still there.
+pub async fn of_run(tx: &mut Tx, run_id: Uuid) -> Result<(i64, Option<Uuid>), Error> {
+    sqlx::query_as(
+        "SELECT count(*), (array_agg(id ORDER BY created_at, id))[1] FROM files
+          WHERE created_by = app_user() AND deleted_at IS NULL
+            AND provenance->>'source' = 'browser_recording' AND provenance->>'run_id' = $1",
+    )
+    .bind(run_id.to_string())
+    .fetch_one(&mut **tx)
+    .await
+    .map_err(db_err)
+}
+
 /// Deletes all the caller's pictures for good (their stored objects follow); returns how many.
 pub async fn delete_all(tx: &mut Tx) -> Result<u64, Error> {
     Ok(sqlx::query(

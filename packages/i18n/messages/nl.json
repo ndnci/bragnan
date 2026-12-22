@@ -133,6 +133,7 @@
     "sendMore": "Andere manieren om te verzenden",
     "sendApart": "Verzenden als nieuw onderwerp",
     "stop": "Stoppen",
+    "stopping": "Bezig met stoppen…",
     "sendHint": "Ctrl+Enter om te verzenden",
     "newTopicActive": "Volgend bericht start een nieuw onderwerp",
     "newTopicLeave": "Ga in plaats daarvan verder met het verzoek op het scherm",
@@ -1554,8 +1555,10 @@
       "video": "Video"
     },
     "live": {
-      "open": "Bekijk de browser"
+      "open": "Bekijk de browser",
+      "pictures": "{count, plural, one {Bekijk de afbeelding van de browser} other {Bekijk de # afbeeldingen van de browser}}"
     },
+    "stopping": "Ik ben aan het stoppen…",
     "codeOmitted": "(code op het scherm)",
     "showMe": "Laat het me opnieuw zien",
     "pauseRequested": "Het pauzeert zodra de huidige stap eindigt.",
@@ -1567,6 +1570,7 @@
     "writesCode": "Overgeschakeld naar het prestatiesmodel {model} om code te schrijven",
     "codeHelper": "Een helper heeft code geschreven op het prestatiesmodel {model}",
     "errors": {
+      "worker_lost": "De server is meerdere keren gestopt terwijl ik hieraan werkte. Er wordt niets meer voor gedaan: vraag het opnieuw wanneer je wilt.",
       "chosen_model_unusable": "Het door jou gekozen model kan niet worden gebruikt: de provider is weg of uit, het wordt niet meer aangeboden, of het is niet langer toegestaan. Stuur je bericht opnieuw om je instellingen te gebruiken, of kies een ander model.",
       "kept_model_cleared": "Het model dat je voor elk bericht had gekozen, kan niet meer worden gebruikt, dus die keuze is verwijderd. Stuur je bericht opnieuw: je instellingen kiezen het model."
     },
@@ -1617,7 +1621,8 @@
       "loop_detected": "Ik draaide in een kringetje rond en ben daarom gestopt.",
       "no_progress": "Meerdere acties op rij zijn mislukt, daarom ben ik gestopt.",
       "time_limit": "Ik stopte op de tijd die dit verzoek kreeg.",
-      "request_budget": "Ik stopte op het budget dat dit verzoek kreeg."
+      "request_budget": "Ik stopte op het budget dat dit verzoek kreeg.",
+      "cost_unknown": "Ik ben gestopt: dit verzoek heeft een budget, maar wat het model kost is niet bekend."
     },
     "goOn": "Doorgaan",
     "goOnLabel": "Manieren om door te gaan",
@@ -1629,12 +1634,14 @@
         "max_tool_calls": "Ik pauzeerde bij de limiet van acties van één verzoek, met alles wat ik tot nu toe heb gevonden.",
         "budget_exceeded": "Ik pauzeerde bij de limiet van tokens van één verzoek, met alles wat ik tot nu toe heb gevonden.",
         "time_limit": "Ik pauzeerde bij de tijd die dit verzoek mag werken, met alles wat ik tot nu toe heb gevonden.",
-        "request_budget": "Ik pauzeerde bij het budget van dit verzoek, met alles wat ik tot nu toe heb gevonden."
+        "request_budget": "Ik pauzeerde bij het budget van dit verzoek, met alles wat ik tot nu toe heb gevonden.",
+        "cost_unknown": "Ik ben gepauzeerd: dit verzoek heeft een budget, maar wat het model kost is niet bekend, dus niets zou het stoppen bij dat bedrag."
       },
       "more": "Geef het meer",
       "change": "Wijzig het budget of de tijd",
       "conclude": "Geef me wat je hebt",
       "hint": "Geef het meer: nogmaals zoveel als de instantie één verzoek toestaat. Geef me wat je hebt: het schrijft zijn conclusie uit wat het vond, zonder iets nieuws te starten.",
+      "hintCost": "Het gaat verder zodra je het budget verwijdert; een tijdslimiet beperkt het nog steeds. Een beheerder kan de prijs van dit model invoeren in Beheer → Modellen, zodat budgetten het meetellen. Geef me wat je hebt: het schrijft zijn conclusie op basis van wat het heeft gevonden, zonder iets nieuws te starten.",
       "hintOwn": "Het gaat verder zodra je verhoogt wat je het gaf. Geef me wat je hebt: het schrijft zijn conclusie uit wat het vond, zonder iets nieuws te starten."
     },
     "reports": {

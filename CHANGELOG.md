@@ -6,7 +6,24 @@ its Conventional Commits.
 
 ## Unreleased
 
-Nothing yet.
+### Requests
+- **Stop stops at once**, even in the middle of an action, and the button says that it is stopping. It was only heard
+  between two steps, so a request reading slow pages went on for minutes, and one whose server had restarted meanwhile
+  went on being shown as in progress for good.
+- **Pause, and "give me what you have", no longer wait for a whole list of actions**: they take effect after the one in
+  progress.
+- **One person's long requests no longer hold up everybody else's.** The server worked on four things at a time, whoever
+  asked; it now works on twelve requests, four per person at most, apart from its own upkeep.
+- **A budget is followed, or the request says that it cannot be.** With a model whose price is not known, nothing counted
+  against the budget, and the request went on spending. It now pauses and tells you. What OpenRouter says a call cost is
+  counted.
+
+### Web pages
+- **A request's browser closes as soon as the request ends.** It stayed open for five minutes: after two requests on the web,
+  a third was refused, and on a small server programs were answered "the sandbox is busy" meanwhile. One you are
+  driving yourself stays open.
+- **"Watch the browser" is only there while there is a browser to watch.** While it starts, the window waits for it
+  instead of saying that it is closed. Afterwards, the request shows the pictures kept of it, when you keep them.
 
 ## 0.8.0 — 2026-12-22
 

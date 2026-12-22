@@ -49,8 +49,12 @@ const WATCH_TOUCH: Duration = Duration::from_secs(60);
 
 #[derive(Serialize, ToSchema)]
 pub struct BrowserStateDto {
-    /// Whether the run has a browser open.
+    /// Whether the run has a browser open, that can be watched.
     pub open: bool,
+    /// Pictures kept of this run's browser steps, when the person records them (BR-003).
+    pub pictures: i64,
+    /// The first of them, a file of Files.
+    pub first_picture: Option<Uuid>,
     /// `agent` or `person` (who drives the page); absent without a browser.
     pub control: Option<String>,
     /// When the person's control lapses unless they act (RFC 3339).
@@ -58,11 +62,14 @@ pub struct BrowserStateDto {
     pub control_until: Option<String>,
 }
 
-fn state_of(row: Option<&BrowserSession>) -> BrowserStateDto {
+fn state_of(row: Option<&BrowserSession>, (pictures, first_picture): (i64, Option<Uuid>)) -> BrowserStateDto {
     let now = OffsetDateTime::now_utc();
-    match row {
+    // The controller closes an idle or old browser without telling the database.
+    match row.filter(|r| r.may_run(now)) {
         None => BrowserStateDto {
             open: false,
+            pictures,
+            first_picture,
             control: None,
             control_until: None,
         },
@@ -70,6 +77,8 @@ fn state_of(row: Option<&BrowserSession>) -> BrowserStateDto {
             let control = r.control(now);
             BrowserStateDto {
                 open: true,
+                pictures,
+                first_picture,
                 control: Some(control.as_str().into()),
                 control_until: (control == Control::Person)
                     .then(|| r.control_until.and_then(|t| t.format(&Rfc3339).ok()))
@@ -115,7 +124,9 @@ pub async fn get(
     Path(id): Path<Uuid>,
 ) -> ApiResult<Json<BrowserStateDto>> {
     let r = row(&state, ctx.scope(), id).await?;
-    Ok(Json(state_of(r.as_ref())))
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let pictures = bragnan_agent::browser_recording::of_run(&mut tx, id).await?;
+    Ok(Json(state_of(r.as_ref(), pictures)))
 }
 
 #[derive(Serialize)]
@@ -151,7 +162,7 @@ pub async fn frames(
         let mut current = first;
         let mut last_state = tokio::time::Instant::now();
         let mut last_touch = tokio::time::Instant::now();
-        if let Ok(ev) = Event::default().event("control").json_data(state_of(Some(&current))) {
+        if let Ok(ev) = Event::default().event("control").json_data(state_of(Some(&current), (0, None))) {
             yield Ok::<Event, Infallible>(ev);
         }
         loop {
@@ -171,7 +182,7 @@ pub async fn frames(
                             || r.control(OffsetDateTime::now_utc()) != current.control(OffsetDateTime::now_utc())
                             || r.control_until != current.control_until;
                         current = r;
-                        if changed && let Ok(ev) = Event::default().event("control").json_data(state_of(Some(&current))) {
+                        if changed && let Ok(ev) = Event::default().event("control").json_data(state_of(Some(&current), (0, None))) {
                             yield Ok(ev);
                         }
                     }
@@ -278,7 +289,7 @@ pub async fn control(
         },
     )
     .await?;
-    Ok(Json(state_of(Some(&updated))))
+    Ok(Json(state_of(Some(&updated), (0, None))))
 }
 
 /// What the person does on the page: a click, a wheel turn, a key or text, at the coordinates of

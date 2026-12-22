@@ -133,6 +133,7 @@
     "sendMore": "Andre måder at sende på",
     "sendApart": "Send som et nyt emne",
     "stop": "Stop",
+    "stopping": "Stopper…",
     "sendHint": "Ctrl+Enter for at sende",
     "newTopicActive": "Næste besked starter et nyt emne",
     "newTopicLeave": "Fortsæt i stedet med anmodningen på skærmen",
@@ -1554,8 +1555,10 @@
       "video": "Video"
     },
     "live": {
-      "open": "Se browseren"
+      "open": "Se browseren",
+      "pictures": "{count, plural, one {Se billedet af browseren} other {Se de # billeder af browseren}}"
     },
+    "stopping": "Jeg stopper…",
     "codeOmitted": "(kode vist på skærmen)",
     "showMe": "Vis mig igen",
     "pauseRequested": "Den sætter på pause, så snart det aktuelle trin er slut.",
@@ -1567,6 +1570,7 @@
     "writesCode": "Flyttet til ydelsesmodellen {model} for at skrive kode",
     "codeHelper": "En hjælper skrev kode på ydelsesmodellen {model}",
     "errors": {
+      "worker_lost": "Serveren stoppede flere gange, mens jeg arbejdede på dette. Der gøres ikke mere ved det: spørg igen, når du vil.",
       "chosen_model_unusable": "Modellen du valgte kan ikke bruges: dens udbyder er væk eller slukket, den tilbydes ikke længere, eller den er ikke længere tilladt. Send din besked igen for at bruge dine indstillinger, eller vælg en anden model.",
       "kept_model_cleared": "Modellen du valgte til hver besked kan ikke længere bruges, så det valg blev fjernet. Send din besked igen: dine indstillinger vælger modellen."
     },
@@ -1617,7 +1621,8 @@
       "loop_detected": "Jeg kørte i ring, så jeg stoppede.",
       "no_progress": "Flere handlinger i træk mislykkedes, så jeg stoppede.",
       "time_limit": "Jeg stoppede på det tidspunkt, denne anmodning blev givet.",
-      "request_budget": "Jeg stoppede på budgettet, denne anmodning blev givet."
+      "request_budget": "Jeg stoppede på budgettet, denne anmodning blev givet.",
+      "cost_unknown": "Jeg stoppede: denne anmodning har et budget, og hvad dens model koster er ikke kendt."
     },
     "goOn": "Fortsæt",
     "goOnLabel": "Måder at fortsætte på",
@@ -1629,12 +1634,14 @@
         "max_tool_calls": "Jeg paused ved grænsen for handlinger i én anmodning, med alt hvad jeg har fundet indtil videre.",
         "budget_exceeded": "Jeg paused ved grænsen for tokens i én anmodning, med alt hvad jeg har fundet indtil videre.",
         "time_limit": "Jeg paused på det tidspunkt, denne anmodning må arbejde, med alt hvad jeg har fundet indtil videre.",
-        "request_budget": "Jeg paused på budgettet for denne anmodning, med alt hvad jeg har fundet indtil videre."
+        "request_budget": "Jeg paused på budgettet for denne anmodning, med alt hvad jeg har fundet indtil videre.",
+        "cost_unknown": "Jeg pauserede: denne anmodning har et budget, men hvad dens model koster er ikke kendt, så intet ville stoppe den ved det beløb."
       },
       "more": "Giv den mere",
       "change": "Ændr budgettet eller tiden",
       "conclude": "Giv mig hvad du har",
       "hint": "Giv den mere: lige så meget igen som instansen tillader én anmodning. Giv mig hvad du har: den skriver sin konklusion ud fra hvad den fandt, uden at starte noget nyt.",
+      "hintCost": "Det fortsætter, når du fjerner dets budget; en tid begrænser det stadig. En administrator kan indtaste prisen for denne model under Administration → Modeller, så budgetter tæller det. Giv mig hvad du har: det skriver sin konklusion ud fra hvad det fandt, uden at starte noget nyt.",
       "hintOwn": "Den fortsætter, når du hæver hvad du gav den. Giv mig hvad du har: den skriver sin konklusion ud fra hvad den fandt, uden at starte noget nyt."
     },
     "reports": {

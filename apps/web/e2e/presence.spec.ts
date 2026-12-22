@@ -356,6 +356,21 @@ test("agent run: leaving the page in the middle of an answer changes nothing", a
   expect((await reply.innerText()).match(/word80\b/g)).toHaveLength(1);
 });
 
+test("agent run: Stop ends the answer being written, and keeps what was written", async () => {
+  await page
+    .getByRole("textbox", { name: "Message Bragnan" })
+    .fill("Tell me another long story [[words:2000]]");
+  await page.getByRole("button", { name: "Send", exact: true }).click();
+  const reply = page.getByTestId("agent-reply");
+  await expect(reply).toContainText("word80 ", { timeout: 30_000 });
+  await page.getByRole("button", { name: "Stop", exact: true }).click();
+  // Neither Stop nor "Stopping…" stays.
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 8_000 });
+  await expect(page.getByRole("button", { name: /^Stop/ })).toHaveCount(0);
+  await expect(reply).toContainText("word80 ");
+  await expect(reply).not.toContainText("word2000");
+});
+
 test("models: add a provider, test it and pick its model", async () => {
   await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Models" }).click();
@@ -4660,11 +4675,9 @@ test("browser: the assistant opens a page and hands it over; the person signs in
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 60_000 });
   await expect(page.getByText(/Welcome back/).first()).toBeVisible();
   await inDetails(async (details) => {
-    // The live view stays at hand while the browser is open.
-    await details.getByRole("button", { name: "Watch the browser" }).click();
-    await expect(live.getByTestId("live-status")).toContainText("Your assistant is driving");
-    await page.keyboard.press("Escape");
-    await expect(live).toHaveCount(0);
+    // The browser closed with the request: there is nothing to watch any more, only its pictures.
+    await expect(details.getByRole("button", { name: "See the picture of the browser" })).toBeVisible();
+    await expect(details.getByRole("button", { name: "Watch the browser" })).toHaveCount(0);
     // The opening step kept a picture of the page; it can be deleted for good from the settings.
     await expect(details.getByRole("button", { name: "Open the file: Open a web page" })).toBeVisible();
   });

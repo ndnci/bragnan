@@ -133,6 +133,7 @@
     "sendMore": "Andre måter å sende på",
     "sendApart": "Send som et nytt emne",
     "stop": "Stopp",
+    "stopping": "Stopper…",
     "sendHint": "Ctrl+Enter for å sende",
     "newTopicActive": "Neste melding starter et nytt emne",
     "newTopicLeave": "Fortsett med forespørselen på skjermen i stedet",
@@ -1554,8 +1555,10 @@
       "video": "Video"
     },
     "live": {
-      "open": "Se nettleseren"
+      "open": "Se nettleseren",
+      "pictures": "{count, plural, one {Se bildet av nettleseren} other {Se de # bildene av nettleseren}}"
     },
+    "stopping": "Jeg stopper…",
     "codeOmitted": "(kode vist på skjermen)",
     "showMe": "Vis meg igjen",
     "pauseRequested": "Den setter på pause så snart gjeldende trinn er ferdig.",
@@ -1567,6 +1570,7 @@
     "writesCode": "Flyttet til ytelsesmodellen {model} for å skrive kode",
     "codeHelper": "En hjelper skrev kode på ytelsesmodellen {model}",
     "errors": {
+      "worker_lost": "Serveren stoppet flere ganger mens jeg jobbet med dette. Ingenting mer blir gjort for det: spør igjen når du vil.",
       "chosen_model_unusable": "Modellen du valgte kan ikke brukes: leverandøren er borte eller utilgjengelig, den tilbys ikke lenger, eller den er ikke lenger tillatt. Send meldingen på nytt for å bruke innstillingene dine, eller velg en annen modell.",
       "kept_model_cleared": "Modellen du valgte for hver melding kan ikke lenger brukes, så valget ble fjernet. Send meldingen på nytt: innstillingene dine velger modellen."
     },
@@ -1617,7 +1621,8 @@
       "loop_detected": "Jeg gikk i ring, så jeg stoppet.",
       "no_progress": "Flere handlinger på rad mislyktes, så jeg stoppet.",
       "time_limit": "Jeg stoppet ved tiden for denne forespørselen.",
-      "request_budget": "Jeg stoppet ved budsjettet for denne forespørselen."
+      "request_budget": "Jeg stoppet ved budsjettet for denne forespørselen.",
+      "cost_unknown": "Jeg stoppet: denne forespørselen har et budsjett, og hva modellen koster er ikke kjent."
     },
     "goOn": "Fortsett",
     "goOnLabel": "Måter å fortsette på",
@@ -1629,12 +1634,14 @@
         "max_tool_calls": "Jeg stoppet ved grensen for handlinger i én forespørsel, med alt jeg har funnet så langt.",
         "budget_exceeded": "Jeg stoppet ved grensen for tokens i én forespørsel, med alt jeg har funnet så langt.",
         "time_limit": "Jeg stoppet ved tiden denne forespørselen kan jobbe, med alt jeg har funnet så langt.",
-        "request_budget": "Jeg stoppet ved budsjettet for denne forespørselen, med alt jeg har funnet så langt."
+        "request_budget": "Jeg stoppet ved budsjettet for denne forespørselen, med alt jeg har funnet så langt.",
+        "cost_unknown": "Jeg satte på pause: denne forespørselen har et budsjett, men hva modellen koster er ikke kjent, så ingenting ville stoppe den på det beløpet."
       },
       "more": "Gi den mer",
       "change": "Endre budsjettet eller tiden",
       "conclude": "Gi meg det du har",
       "hint": "Gi den mer: like mye til som instansen tillater én forespørsel. Gi meg det du har: den skriver konklusjonen sin fra det den fant, uten å starte noe nytt.",
+      "hintCost": "Den fortsetter når du fjerner budsjettet; en tidsbegrensning gjelder fortsatt. En administrator kan angi prisen for denne modellen i Administrasjon → Modeller, slik at budsjetter teller den. Gi meg det du har: den skriver konklusjonen sin fra det den fant, uten å starte noe nytt.",
       "hintOwn": "Den fortsetter når du øker det du ga den. Gi meg det du har: den skriver konklusjonen sin fra det den fant, uten å starte noe nytt."
     },
     "reports": {

@@ -9,17 +9,18 @@ import {
   IconCoins,
   IconCpu,
   IconFeather,
+  IconPhoto,
   IconShieldQuestion,
   IconX,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
 import type { ActivityStep } from "@/lib/activityGraph";
-import { useContexts, useMoveRunToTopic } from "@/lib/api";
+import { useContexts, useMoveRunToTopic, useRunBrowser } from "@/lib/api";
 import { useTopic } from "@/lib/board";
 import { PROFILE_ICONS } from "@/lib/profiles";
 import type { RunView } from "@/lib/runStream";
-import { openSubject } from "@/lib/store";
+import { openSubject, useUi } from "@/lib/store";
 import { useToolTitle } from "@/lib/tools";
 import { DisabledReason, SubmitButton } from "../Explain";
 import { useFormOpen } from "../FormModal";
@@ -56,7 +57,10 @@ export function RunDetails({
   const tc = useTranslations("common");
   // The live view opens over this window: Escape closes it first, then this one.
   const formOpen = useFormOpen();
+  const openFile = useUi((s) => s.openFile);
   const browsed = view.steps.some((s) => s.tool?.startsWith("browser_"));
+  const { data: browser } = useRunBrowser(runId, opened && browsed);
+  const picture = browser?.first_picture;
   return (
     <Modal
       opened={opened}
@@ -77,7 +81,18 @@ export function RunDetails({
           {(view.context || view.memory.length > 0) && <MemoryLine view={view} runId={runId} />}
           <Notices view={view} />
           <LimitsSection runId={runId} view={view} />
-          {browsed && (
+          {picture && (
+            <Button
+              size="compact-sm"
+              variant="light"
+              className="self-start"
+              leftSection={<IconPhoto size={16} aria-hidden="true" />}
+              onClick={() => openFile(picture)}
+            >
+              {t("live.pictures", { count: browser.pictures })}
+            </Button>
+          )}
+          {browsed && browser?.open && (
             <Button
               size="compact-sm"
               variant="light"

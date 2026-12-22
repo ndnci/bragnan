@@ -320,6 +320,8 @@ pub struct Registry {
     sandbox_initial: crate::sandbox_features::Features,
     /// The code sandbox, when the instance has one.
     sandbox: Option<bragnan_sandbox::client::SandboxClient>,
+    /// Where the browsers of requests run, when there is a browser (ADR-0028).
+    browsers: Option<bragnan_sandbox::client::SandboxClient>,
     /// What the instance does with what is learned (ADR-0095).
     learning: Option<LearningRule>,
     /// What the instance has besides the sandbox (ADR-0111).
@@ -512,12 +514,18 @@ impl Registry {
         self
     }
 
+    /// Where the browsers of requests run, when there is a browser.
+    pub fn browsers(&self) -> Option<&bragnan_sandbox::client::SandboxClient> {
+        self.browsers.as_ref()
+    }
+
     /// Adds the browser tools, when the sandbox is set up (BR-001). Whether they are offered is
     /// the instance's choice (ADR-0045), initially the client's.
     pub fn with_browser(mut self, access: Option<browser::BrowserAccess>) -> Self {
         if let Some(a) = &access {
             // The browser goes out through the sandbox's internet access.
             self.sandbox_initial.browser = a.client.browser();
+            self.browsers = Some(a.client.clone());
             self.sandbox_initial.internet |= a.client.internet();
         }
         for t in access.into_iter().flat_map(browser::all) {

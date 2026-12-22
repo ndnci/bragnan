@@ -3,7 +3,7 @@
 use anyhow::Context;
 use bragnan_core::config::Config;
 use bragnan_db::Db;
-use bragnan_queue::{Queue, Worker, WorkerConfig};
+use bragnan_queue::{Lane, Queue, Worker, WorkerConfig};
 use bragnan_worker::{DEFAULT_QUEUE, MAINTENANCE_QUEUE, maintenance, memory_jobs, run_maintenance_schedule};
 use tokio_util::sync::CancellationToken;
 
@@ -28,7 +28,7 @@ async fn serve() -> anyhow::Result<()> {
     let _log_guard = bragnan_core::telemetry::init_for(&cfg, "bragnan-worker");
     let db = Db::connect_patiently(
         cfg.database_url.expose(),
-        cfg.db_max_connections,
+        cfg.db_max_connections.max(DB_CONNECTIONS),
         bragnan_db::STARTUP_PATIENCE,
     )
     .await
@@ -73,7 +73,7 @@ async fn serve() -> anyhow::Result<()> {
     let process = Process {
         worker_id: format!("{host}-{}", std::process::id()),
         stores: bragnan_files::Stores::new(envelope.clone(), cfg.storage_dir.clone()),
-        slots: std::sync::Arc::new(tokio::sync::Semaphore::new(CONCURRENCY)),
+        lanes: lanes(),
         queue: queue.clone(),
         envelope: envelope.clone(),
         embedders: embedders.clone(),
@@ -98,6 +98,11 @@ async fn serve() -> anyhow::Result<()> {
         shutdown.clone(),
     ));
     let schedule = tokio::spawn(run_maintenance_schedule(queue, shutdown.clone()));
+    // Outside the queue: it settles what the queue lost, even when every place is taken.
+    let settling = tokio::spawn(bragnan_agent::runs::settle_lost_often(
+        db.clone(),
+        shutdown.clone(),
+    ));
     let signal = {
         let shutdown = shutdown.clone();
         tokio::spawn(async move {
@@ -150,6 +155,7 @@ async fn serve() -> anyhow::Result<()> {
     }
     while workers.join_next().await.is_some() {}
     let _ = schedule.await;
+    let _ = settling.await;
     let _ = questions.await;
     let _ = watching.await;
     let _ = local_models.await;
@@ -185,8 +191,28 @@ async fn next_settings(
     }
 }
 
-/// Jobs running at the same time.
-const CONCURRENCY: usize = 4;
+/// Requests and what the agent does aside, at the same time: they mostly wait for models and sites.
+const AGENT_PLACES: usize = 12;
+/// How many of them one person takes at most: their long researches never hold up the others.
+const AGENT_PLACES_PER_PERSON: i64 = 4;
+/// Everything else at the same time.
+const OTHER_PLACES: usize = 4;
+/// Each request asks the database for a connection now and then, so the worker keeps enough.
+const DB_CONNECTIONS: u32 = 20;
+
+fn lanes() -> Vec<Lane> {
+    vec![
+        Lane::new(vec![bragnan_agent::RUN_QUEUE.into()], AGENT_PLACES).per_person(AGENT_PLACES_PER_PERSON),
+        Lane::new(
+            vec![
+                DEFAULT_QUEUE.into(),
+                MAINTENANCE_QUEUE.into(),
+                bragnan_agent::memory::MEMORY_QUEUE.into(),
+            ],
+            OTHER_PLACES,
+        ),
+    ]
+}
 
 /// What stays for as long as the process runs.
 struct Process {
@@ -196,7 +222,7 @@ struct Process {
     stores: std::sync::Arc<bragnan_files::Stores>,
     embedders: bragnan_agent::memory::Embedders,
     app_runtime: std::sync::Arc<bragnan_apps::runtime::Runtime>,
-    slots: std::sync::Arc<tokio::sync::Semaphore>,
+    lanes: Vec<Lane>,
 }
 
 /// What is made from the configuration.
@@ -285,20 +311,11 @@ impl Process {
         let worker = Worker::new(
             self.queue.clone(),
             WorkerConfig {
-                concurrency: CONCURRENCY,
                 machine: bragnan_agent::embedding_models::machine_report(embedders.store()),
-                ..WorkerConfig::new(
-                    self.worker_id.clone(),
-                    vec![
-                        bragnan_agent::RUN_QUEUE.into(),
-                        DEFAULT_QUEUE.into(),
-                        MAINTENANCE_QUEUE.into(),
-                        bragnan_agent::memory::MEMORY_QUEUE.into(),
-                    ],
-                )
+                ..WorkerConfig::new(self.worker_id.clone(), Vec::new())
             },
         )
-        .with_slots(self.slots.clone())
+        .with_lanes(self.lanes.clone())
         .register(maintenance::Purge {
             usage_detail_days: cfg.usage_detail_days,
         })

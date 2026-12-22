@@ -22,7 +22,7 @@ export function formatMinutes(format: ReturnType<typeof useFormatter>, minutes: 
  * lets it go on, not the instance's limits once again.
  */
 export function ownLimit(stopped: RunStopped | null, limits: RunLimits | null): boolean {
-  if (stopped?.reason === "request_budget") return true;
+  if (stopped?.reason === "request_budget" || stopped?.reason === "cost_unknown") return true;
   return stopped?.reason === "time_limit" && limits?.minutes != null;
 }
 

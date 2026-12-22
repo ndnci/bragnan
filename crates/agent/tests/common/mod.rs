@@ -64,6 +64,17 @@ pub fn env() -> Envelope {
     Envelope::new(Arc::new(Keyring::from_key(1, [3u8; 32])))
 }
 
+/// A worker took the jobs of the requests, as when they really run.
+pub async fn claimed(db: &Db) {
+    sqlx::query(
+        "UPDATE jobs SET status = 'running', locked_by = 'test', lease_expires_at = now() + interval '5 minutes'
+         WHERE kind = 'agent.run' AND status = 'queued'",
+    )
+    .execute(db.system())
+    .await
+    .unwrap();
+}
+
 pub async fn run_job(db: &Db, scope: Scope, text: &str) -> RunJob {
     let (run, _) = runs::start(
         db,

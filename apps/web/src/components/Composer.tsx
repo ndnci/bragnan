@@ -85,6 +85,8 @@ export interface ComposerProps {
     options: RequestOptions,
   ) => Promise<boolean>;
   onStop?: () => void;
+  /** The request on screen was asked to stop, and ends in a moment. */
+  stopping?: boolean;
   /** While busy, sending adds an instruction to the request in progress. */
   onSteer?: (text: string) => void;
   /** Reopens a past request (the history button is shown when given). */
@@ -112,6 +114,7 @@ export function Composer({
   uploading = null,
   onSend,
   onStop,
+  stopping = false,
   onSteer,
   onOpenRecent,
   onUnavailable,
@@ -414,7 +417,7 @@ export function Composer({
               onFinish={voice.finish}
               onCancel={voice.cancel}
             />
-            {busy && <StopButton onStop={onStop} />}
+            {busy && <StopButton onStop={onStop} stopping={stopping} />}
           </div>
           {voice.note && (
             <p className="m-0 max-w-[480px] text-center text-[11px] text-muted" role="status">
@@ -636,7 +639,7 @@ export function Composer({
                   </DisabledReason>
                 </SendParts>
               )}
-              <StopButton onStop={onStop} />
+              <StopButton onStop={onStop} stopping={stopping} />
             </>
           ) : (
             <SendParts onNewTopic={sendApart}>
@@ -721,11 +724,17 @@ function SendParts({
   );
 }
 
-function StopButton({ onStop }: { onStop?: () => void }) {
+function StopButton({ onStop, stopping }: { onStop?: () => void; stopping: boolean }) {
   const t = useTranslations("composer");
   return (
-    <Tooltip label={t("stop")}>
-      <ActionIcon size={38} radius={13} aria-label={t("stop")} onClick={onStop}>
+    <Tooltip label={t(stopping ? "stopping" : "stop")}>
+      <ActionIcon
+        size={38}
+        radius={13}
+        aria-label={t(stopping ? "stopping" : "stop")}
+        loading={stopping}
+        onClick={onStop}
+      >
         <IconPlayerStopFilled size={18} />
       </ActionIcon>
     </Tooltip>

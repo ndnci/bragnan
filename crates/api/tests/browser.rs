@@ -236,6 +236,23 @@ async fn the_owner_watches_and_takes_over_the_runs_browser() {
         (Some(true), Some("agent"))
     );
 
+    // Left alone for longer than the sandbox keeps one, it is closed there: nothing to watch.
+    let used = async |ago: &str| {
+        sqlx::query("UPDATE browser_sessions SET used_at = now() - $2::interval WHERE run_id = $1")
+            .bind(run)
+            .bind(ago)
+            .execute(i.db.system())
+            .await
+            .unwrap();
+        call(&i.app, i.web("GET", &base, Value::Null)).await.1
+    };
+    let v = used("1 hour").await;
+    assert_eq!(
+        (v["open"].as_bool(), v["pictures"].as_i64()),
+        (Some(false), Some(0))
+    );
+    assert_eq!(used("0 seconds").await["open"].as_bool(), Some(true));
+
     // Pictures of the page, with its title.
     let (s, seen) = read_stream(
         &i.app,

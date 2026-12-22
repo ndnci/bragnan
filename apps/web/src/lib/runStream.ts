@@ -69,6 +69,7 @@ export const STOP_REASONS = [
   "no_progress",
   "time_limit",
   "request_budget",
+  "cost_unknown",
 ] as const;
 
 /** The limits a request the person waits for pauses at, with what it found (ADR-0098). */
@@ -78,6 +79,7 @@ export const LIMIT_REASONS = [
   "budget_exceeded",
   "time_limit",
   "request_budget",
+  "cost_unknown",
 ] as const;
 
 /** A request that stopped before its end, and the answers to choose from to go on (or none). */

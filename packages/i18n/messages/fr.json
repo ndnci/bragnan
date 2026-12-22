@@ -133,6 +133,7 @@
     "sendMore": "Autres façons d’envoyer",
     "sendApart": "Envoyez comme nouveau sujet",
     "stop": "Arrêter",
+    "stopping": "Arrêt en cours…",
     "sendHint": "Ctrl+Entrée pour envoyer",
     "newTopicActive": "Le prochain message démarre un nouveau sujet",
     "newTopicLeave": "Continuez plutôt avec la demande à l’écran",
@@ -1554,8 +1555,10 @@
       "video": "Vidéo"
     },
     "live": {
-      "open": "Voir le navigateur"
+      "open": "Voir le navigateur",
+      "pictures": "{count, plural, one {Voir la photo du navigateur} other {Voir les # photos du navigateur}}"
     },
+    "stopping": "Je m’arrête…",
     "codeOmitted": "(code affiché à l’écran)",
     "showMe": "Me remontrer",
     "pauseRequested": "La pause commence dès la fin de l’étape en cours.",
@@ -1567,6 +1570,7 @@
     "writesCode": "Passé au modèle performant {model} pour écrire du code",
     "codeHelper": "Un assistant a écrit du code sur le modèle performant {model}",
     "errors": {
+      "worker_lost": "Le serveur s’est arrêté plusieurs fois pendant que je travaillais dessus. Rien de plus n’est fait pour cela : demandez à nouveau quand vous le souhaitez.",
       "chosen_model_unusable": "Le modèle choisi ne peut pas être utilisé : son fournisseur a disparu ou est désactivé, il n’est plus proposé, ou il n’est plus autorisé. Renvoyez votre message pour utiliser vos réglages, ou choisissez un autre modèle.",
       "kept_model_cleared": "Le modèle choisi pour chaque message ne peut plus être utilisé : ce choix a été retiré. Renvoyez votre message : vos réglages choisissent le modèle."
     },
@@ -1617,7 +1621,8 @@
       "loop_detected": "Je tournais en rond, je me suis donc arrêté.",
       "no_progress": "Plusieurs actions de suite ont échoué, je me suis donc arrêté.",
       "time_limit": "Je me suis arrêté au temps donné à cette demande.",
-      "request_budget": "Je me suis arrêté au budget donné à cette demande."
+      "request_budget": "Je me suis arrêté au budget donné à cette demande.",
+      "cost_unknown": "Je me suis arrêté : cette demande a un budget, mais le coût de son modèle n’est pas connu."
     },
     "goOn": "Continuer",
     "goOnLabel": "Façons de continuer",
@@ -1629,12 +1634,14 @@
         "max_tool_calls": "Je me suis mis en pause à la limite d’actions d’une demande, avec tout ce que j’ai trouvé jusqu’ici.",
         "budget_exceeded": "Je me suis mis en pause à la limite de jetons d’une demande, avec tout ce que j’ai trouvé jusqu’ici.",
         "time_limit": "Je me suis mis en pause au temps donné à cette demande, avec tout ce que j’ai trouvé jusqu’ici.",
-        "request_budget": "Je me suis mis en pause au budget de cette demande, avec tout ce que j’ai trouvé jusqu’ici."
+        "request_budget": "Je me suis mis en pause au budget de cette demande, avec tout ce que j’ai trouvé jusqu’ici.",
+        "cost_unknown": "J’ai mis en pause : cette demande a un budget, mais le coût de son modèle n’est pas connu, donc rien ne l’arrêterait à ce montant."
       },
       "more": "Lui donner plus",
       "change": "Modifier le budget ou le temps",
       "conclude": "Voir ce qui a été trouvé",
       "hint": "Lui donner plus : encore autant que l’instance permet à une demande. Voir ce qui a été trouvé : elle écrit sa conclusion à partir de ce qu’elle a trouvé, sans rien commencer de nouveau.",
+      "hintCost": "Cela continue une fois que vous enlevez son budget ; un temps le limite encore. Un administrateur peut entrer le prix de ce modèle dans Administration → Modèles, pour que les budgets le prennent en compte. Donnez-moi ce que vous avez : il écrit sa conclusion à partir de ce qu’il a trouvé, sans rien démarrer de nouveau.",
       "hintOwn": "Elle reprend dès que vous augmentez ce que vous lui avez donné. Voir ce qui a été trouvé : elle écrit sa conclusion à partir de ce qu’elle a trouvé, sans rien commencer de nouveau."
     },
     "reports": {

@@ -561,3 +561,144 @@ async fn a_file_from_files_goes_into_a_file_field() {
     call(browser::CLOSE, json!({})).await.unwrap();
     let _ = std::fs::remove_dir_all(storage);
 }
+
+/// A browser gives its place back as soon as its request ends, unless the person is driving it; one
+/// that waits for the person keeps its page.
+#[tokio::test]
+async fn a_browser_closes_with_its_request() {
+    let _one = ONE_AT_A_TIME.lock().await;
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let port = origin().await;
+    let rules = bragnan_net::proxy::Rules::parse("", &format!("localhost:{port}")).unwrap();
+    let (client, _, _docker) = bragnan_sandbox::testing::controller_with(
+        128,
+        Some(Egress {
+            rules: Arc::new(rules),
+            container: None,
+            subnets: Default::default(),
+        }),
+        true,
+    )
+    .await;
+    let client = client.with_internet(true).with_browser(true);
+    let storage = std::env::temp_dir().join(format!("bragnan-browser-{}", Uuid::now_v7()));
+    let registry = Registry::builtin().with_browser(Some(BrowserAccess {
+        client: client.clone(),
+        stores: Stores::new(env(), storage.clone()),
+        limits: Limits {
+            default_quota: None,
+            scanning: false,
+        },
+    }));
+    let url = format!("http://localhost:{port}/");
+    let open = |run: Uuid| {
+        let tool = registry.get(browser::OPEN).unwrap().clone();
+        let (c, args) = (ctx(&db, ada, run), json!({ "url": url }));
+        async move { tool.call(c, args).await }
+    };
+    let work = |job: RunJob| {
+        let (db, registry) = (&db, &registry);
+        async move {
+            execute(
+                db,
+                &env(),
+                Mode::Test,
+                registry,
+                &bragnan_agent::memory::Embedders::new(
+                    env(),
+                    Mode::Test,
+                    std::env::temp_dir().join("bragnan-no-models"),
+                ),
+                &job,
+                &CancellationToken::new(),
+            )
+            .await
+            .unwrap();
+            let mut tx = db.scoped(ada).await.unwrap();
+            runs::get(&mut tx, job.run_id).await.unwrap().status
+        }
+    };
+    let session = |run: Uuid| {
+        let db = &db;
+        async move {
+            let mut tx = db.scoped(ada).await.unwrap();
+            sessions::get(&mut tx, run).await.unwrap()
+        }
+    };
+
+    // One the person drives stays open when its request ends.
+    let driven = run_job(&db, ada, "Hello").await;
+    let driven_id = driven.run_id;
+    open(driven_id).await.unwrap();
+    let mut tx = db.scoped(ada).await.unwrap();
+    sessions::set_control(&mut tx, driven_id, Control::Person)
+        .await
+        .unwrap()
+        .unwrap();
+    tx.commit().await.unwrap();
+    assert_eq!(work(driven).await, "succeeded");
+    assert!(session(driven_id).await.is_some(), "the person is driving it");
+
+    // One whose request waits for an answer stays open too.
+    let waiting = run_job(
+        &db,
+        ada,
+        &format!(r#"Look [[tool:browser_open {{"url":"{url}"}}]]"#),
+    )
+    .await;
+    let waiting_id = waiting.run_id;
+    open(waiting_id).await.unwrap();
+    assert_eq!(work(waiting).await, "waiting_user");
+    assert!(session(waiting_id).await.is_some(), "its request is not over");
+
+    // Two are open: a third request has to wait, until one of them is over.
+    // In a conversation of its own: what the other one asked is not asked again.
+    let (run, _) = runs::start(
+        &db,
+        ada,
+        runs::StartRun {
+            text: "Hello".into(),
+            new_topic: true,
+            ..Default::default()
+        },
+    )
+    .await
+    .unwrap();
+    let (third, third_id) = (
+        RunJob {
+            run_id: run.id,
+            tenant_id: ada.tenant_id,
+            user_id: ada.user_id,
+        },
+        run.id,
+    );
+    assert!(open(third_id).await.is_err(), "two browsers at most");
+    runs::cancel(&db, ada, waiting_id).await.unwrap();
+    open(third_id).await.unwrap();
+    assert!(session(waiting_id).await.is_none(), "its request was stopped");
+
+    // Its own request ends: the browser is gone, at the controller as well.
+    let row = session(third_id).await.unwrap();
+    assert_eq!(work(third).await, "succeeded");
+    assert!(session(third_id).await.is_none(), "its request is over");
+    let gone = client.session(&row.session_id).unwrap();
+    let wait = std::time::Duration::from_secs(5);
+    assert!(
+        matches!(
+            sessions::command(&gone, "frame", json!({ "after": -1 }), wait).await,
+            Err(sessions::DriverError::Gone)
+        ),
+        "the container is stopped"
+    );
+
+    // The person gives the first one back: nothing keeps it open any more.
+    let mut tx = db.scoped(ada).await.unwrap();
+    sessions::set_control(&mut tx, driven_id, Control::Agent)
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    sessions::close_ended(&db, ada, &client).await;
+    assert!(session(driven_id).await.is_none());
+    let _ = std::fs::remove_dir_all(storage);
+}

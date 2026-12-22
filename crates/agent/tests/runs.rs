@@ -194,6 +194,10 @@ async fn cancellation_paths() {
     // Running → flagged; the executor observes the flag and finishes as cancelled.
     let (run, _) = runs::start(&db, alice, ask("two")).await.unwrap();
     runs::begin(&db, alice, run.id).await.unwrap().unwrap();
+    sqlx::query("UPDATE jobs SET status = 'running', lease_expires_at = now() + interval '1 minute' WHERE status = 'queued'")
+        .execute(db.system())
+        .await
+        .unwrap();
     let flagged = runs::cancel(&db, alice, run.id).await.unwrap();
     assert_eq!(
         (flagged.status.as_str(), flagged.cancel_requested),

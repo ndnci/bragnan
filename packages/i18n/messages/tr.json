@@ -133,6 +133,7 @@
     "sendMore": "Diğer gönderme yolları",
     "sendApart": "Yeni bir konu olarak gönder",
     "stop": "Durdur",
+    "stopping": "Durduruluyor…",
     "sendHint": "Göndermek için Ctrl+Enter",
     "newTopicActive": "Sonraki mesaj yeni bir konu başlatır",
     "newTopicLeave": "Bunun yerine ekrandaki isteğe devam et",
@@ -1554,8 +1555,10 @@
       "video": "Video"
     },
     "live": {
-      "open": "Tarayıcıyı izle"
+      "open": "Tarayıcıyı izle",
+      "pictures": "{count, plural, one {Tarayıcının resmini gör} other {Tarayıcının # resmini gör}}"
     },
+    "stopping": "Durduruyorum…",
     "codeOmitted": "(ekranda gösterilen kod)",
     "showMe": "Bana tekrar göster",
     "pauseRequested": "Mevcut adım biter bitmez duraklatılır.",
@@ -1567,6 +1570,7 @@
     "writesCode": "Kod yazmak için performans modeli {model}’e geçildi",
     "codeHelper": "Bir yardımcı, performans modeli {model} üzerinde kod yazdı",
     "errors": {
+      "worker_lost": "Sunucu, bunun üzerinde çalışırken birkaç kez durdu. Bunun için başka bir şey yapılmıyor: istediğiniz zaman tekrar sorun.",
       "chosen_model_unusable": "Seçtiğiniz model kullanılamıyor: sağlayıcısı gitmiş veya kapalı, artık sunulmuyor veya artık izin verilmiyor. Ayarlarınızı kullanmak için mesajınızı tekrar gönderin veya başka bir model seçin.",
       "kept_model_cleared": "Her mesaj için seçtiğiniz model artık kullanılamıyor, bu nedenle bu seçim kaldırıldı. Mesajınızı tekrar gönderin: ayarlarınız modeli seçer."
     },
@@ -1617,7 +1621,8 @@
       "loop_detected": "Aynı yerde dönüp duruyordum, bu yüzden durdum.",
       "no_progress": "Art arda birkaç işlem başarısız oldu, bu yüzden durdum.",
       "time_limit": "Bu isteğin verildiği sürede durdum.",
-      "request_budget": "Bu isteğin verildiği bütçede durdum."
+      "request_budget": "Bu isteğin verildiği bütçede durdum.",
+      "cost_unknown": "Durdurdum: bu isteğin bir bütçesi var ve modelinin maliyeti bilinmiyor."
     },
     "goOn": "Devam",
     "goOnLabel": "Devam etme yolları",
@@ -1629,12 +1634,14 @@
         "max_tool_calls": "Bir isteğin eylem sınırında, şu ana kadar bulduklarımla durakladım.",
         "budget_exceeded": "Bir isteğin token sınırında, şu ana kadar bulduklarımla durakladım.",
         "time_limit": "Bu isteğin çalışabileceği sürede, şu ana kadar bulduklarımla durakladım.",
-        "request_budget": "Bu isteğin bütçesinde, şu ana kadar bulduklarımla durakladım."
+        "request_budget": "Bu isteğin bütçesinde, şu ana kadar bulduklarımla durakladım.",
+        "cost_unknown": "Duraklattım: bu isteğin bir bütçesi var, ancak modelinin maliyeti bilinmiyor, bu nedenle bu miktarda hiçbir şey onu durdurmaz."
       },
       "more": "Daha fazla ver",
       "change": "Bütçeyi veya süreyi değiştir",
       "conclude": "Sahip olduklarını ver",
       "hint": "Daha fazla ver: sistemin bir isteğe izin verdiği kadar bir kez daha. Sahip olduklarını ver: bulduklarından sonucunu yazar, yeni bir şey başlatmadan.",
+      "hintCost": "Bütçesini kaldırdığınızda devam eder; bir süre sınırı hala geçerlidir. Bir yönetici, bu modelin fiyatını Yönetim → Modeller bölümüne girerek bütçelerin bunu hesaba katmasını sağlayabilir. Elinizde olanı bana verin: yeni bir şey başlatmadan, bulduklarından sonucunu yazar.",
       "hintOwn": "Verdiğini artırdığında devam eder. Sahip olduklarını ver: bulduklarından sonucunu yazar, yeni bir şey başlatmadan."
     },
     "reports": {

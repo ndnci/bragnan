@@ -18,7 +18,7 @@ use uuid::Uuid;
 use zeroize::Zeroizing;
 
 mod common;
-use common::{env, run_job, seed};
+use common::{claimed, env, run_job, seed};
 
 const KEY: &str = "sk-local-test-key-42";
 
@@ -265,6 +265,7 @@ async fn cancellation_mid_stream_keeps_partial_answer() {
     tx.commit().await.unwrap();
 
     let job = run_job(&db, ada, "Write a long text").await;
+    claimed(&db).await;
     let (db2, job2) = (db.clone(), job.clone());
     let task = tokio::spawn(async move {
         execute(
@@ -1577,4 +1578,158 @@ async fn a_standing_approval_covers_a_call_that_would_ask_but_never_a_blocked_on
         last_agent_message(&db, ada, &run).await.contains("Not allowed"),
         "blocked by rule"
     );
+}
+
+// ── Stopping (whatever the request waits for) ────────────────────────────────
+
+/// A tool that takes a minute. With `stuck`, the wait is where nothing listens to the stop.
+struct Slow(ToolDef);
+
+impl Tool for Slow {
+    fn def(&self) -> &ToolDef {
+        &self.0
+    }
+
+    fn refusal<'a>(
+        &'a self,
+        _: &'a ToolCtx,
+        args: &'a serde_json::Value,
+    ) -> BoxFuture<'a, Option<bragnan_agent::tools::Refusal>> {
+        Box::pin(async {
+            if args["stuck"] == true {
+                std::future::pending::<()>().await;
+            }
+            None
+        })
+    }
+
+    fn call(&self, _: ToolCtx, _: serde_json::Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
+        Box::pin(async {
+            tokio::time::sleep(Duration::from_secs(60)).await;
+            Err(ToolError::Failed("Nobody stopped it.".into()))
+        })
+    }
+}
+
+fn slow(name: &'static str, effect: Effect) -> Arc<dyn Tool> {
+    Arc::new(Slow(ToolDef {
+        name,
+        description: "A test tool.",
+        title: name,
+        parameters: serde_json::json!({"type": "object"}),
+        effect,
+        risk: Risk::Low,
+        timeout: Duration::from_secs(120),
+        internal: false,
+        core: true,
+    }))
+}
+
+/// Starts `text`, stops it once its tool works, and gives its state and its steps.
+async fn stopped_at_work(db: &Db, scope: Scope, text: &str) -> (String, Vec<(String, String)>) {
+    let mut tools = Registry::builtin();
+    tools.register(slow("look", Effect::Read)).unwrap();
+    tools.register(slow("post", Effect::Write)).unwrap();
+    let job = run_job(db, scope, text).await;
+    claimed(db).await;
+    let working = run_with(db, &tools, &job);
+    let stopping = async {
+        for _ in 0..200 {
+            if tool_steps(db, job.run_id)
+                .await
+                .iter()
+                .any(|(_, s)| s == "running")
+            {
+                break;
+            }
+            tokio::time::sleep(Duration::from_millis(50)).await;
+        }
+        let run = runs::cancel(db, scope, job.run_id).await.unwrap();
+        assert!(run.cancel_requested);
+    };
+    tokio::time::timeout(Duration::from_secs(30), async { tokio::join!(working, stopping) })
+        .await
+        .expect("a stopped request ends, whatever it waits for");
+    (
+        run_state(db, scope, job.run_id).await.status,
+        tool_steps(db, job.run_id).await,
+    )
+}
+
+#[tokio::test]
+async fn stop_interrupts_the_action_at_work() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let look = (
+        "cancelled".to_string(),
+        vec![("look".to_string(), "cancelled".to_string())],
+    );
+    assert_eq!(stopped_at_work(&db, ada, "[[tool:look {}]]").await, look);
+    // One that changes something may have done it.
+    let post = (
+        "cancelled".to_string(),
+        vec![("post".to_string(), "uncertain".to_string())],
+    );
+    assert_eq!(stopped_at_work(&db, ada, "[[tool:post {}]]").await, post);
+}
+
+#[tokio::test]
+async fn a_stopped_request_that_does_not_answer_is_given_up() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let (status, steps) = stopped_at_work(&db, ada, r#"[[tool:look {"stuck":true}]]"#).await;
+    assert_eq!(status, "cancelled");
+    assert_eq!(steps, [("look".to_string(), "uncertain".to_string())]);
+}
+
+#[tokio::test]
+async fn a_request_nothing_works_on_ends() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let state = async |job: &RunJob| {
+        let r = run_state(&db, ada, job.run_id).await;
+        (r.status, r.error_code)
+    };
+    let set = async |job: &RunJob, run: &str, jobs: &str| {
+        for (sql, id) in [(run, job.run_id.to_string()), (jobs, job.run_id.to_string())] {
+            sqlx::query(sqlx::AssertSqlSafe(sql.to_string()))
+                .bind(id)
+                .execute(db.system())
+                .await
+                .unwrap();
+        }
+    };
+    const WORKING: &str = "UPDATE runs SET status = 'running' WHERE id::text = $1";
+    const STOPPED: &str = "UPDATE runs SET status = 'running', cancel_requested = true WHERE id::text = $1";
+    const DEAD: &str = "UPDATE jobs SET status = 'dead', finished_at = now() WHERE payload->>'run_id' = $1";
+    const WAITS: &str = "UPDATE jobs SET status = 'queued' WHERE payload->>'run_id' = $1";
+
+    // Its worker is gone: Stop ends it at once.
+    let job = run_job(&db, ada, "Hello").await;
+    set(&job, WORKING, DEAD).await;
+    assert_eq!(
+        runs::cancel(&db, ada, job.run_id).await.unwrap().status,
+        "cancelled"
+    );
+
+    // Stopped while its worker was away: it ends when another one takes it up.
+    let job = run_job(&db, ada, "Hello").await;
+    set(&job, STOPPED, WAITS).await;
+    run_once(&db, &job).await;
+    assert_eq!(state(&job).await, ("cancelled".into(), None));
+
+    // Nobody will take them up again: ended by themselves, and one that still can be is left alone.
+    let (lost, stopped, waiting) = (
+        run_job(&db, ada, "Hello").await,
+        run_job(&db, ada, "Hello").await,
+        run_job(&db, ada, "Hello").await,
+    );
+    set(&lost, WORKING, DEAD).await;
+    set(&stopped, STOPPED, DEAD).await;
+    set(&waiting, WORKING, WAITS).await;
+    assert_eq!(runs::settle_lost(&db).await.unwrap(), 2);
+    assert_eq!(state(&lost).await, ("failed".into(), Some("worker_lost".into())));
+    assert_eq!(state(&stopped).await, ("cancelled".into(), None));
+    assert_eq!(state(&waiting).await, ("running".into(), None));
+    assert_eq!(runs::settle_lost(&db).await.unwrap(), 0);
 }

@@ -133,6 +133,7 @@
     "sendMore": "Weitere Möglichkeiten zum Senden",
     "sendApart": "Als neues Thema senden",
     "stop": "Stoppen",
+    "stopping": "Stoppen…",
     "sendHint": "Strg+Enter zum Senden",
     "newTopicActive": "Die nächste Nachricht beginnt ein neues Thema",
     "newTopicLeave": "Stattdessen mit der Anfrage auf dem Bildschirm fortfahren",
@@ -1554,8 +1555,10 @@
       "video": "Video"
     },
     "live": {
-      "open": "Browser ansehen"
+      "open": "Browser ansehen",
+      "pictures": "{count, plural, one {Sehen Sie das Bild des Browsers} other {Sehen Sie die # Bilder des Browsers}}"
     },
+    "stopping": "Ich stoppe…",
     "codeOmitted": "(Code auf dem Bildschirm)",
     "showMe": "Noch einmal zeigen",
     "pauseRequested": "Pausiert, sobald der aktuelle Schritt fertig ist.",
@@ -1567,6 +1570,7 @@
     "writesCode": "Zum Leistungsmodell {model} gewechselt, um Code zu schreiben",
     "codeHelper": "Ein Helfer hat Code auf dem Leistungsmodell {model} geschrieben",
     "errors": {
+      "worker_lost": "Der Server stoppte mehrmals, während ich daran gearbeitet habe. Es wird nichts mehr dafür getan: Frage erneut, wann immer du möchtest.",
       "chosen_model_unusable": "Das gewählte Modell kann nicht verwendet werden: sein Anbieter ist weg oder ausgeschaltet, es wird nicht mehr angeboten oder ist nicht mehr erlaubt. Sende deine Nachricht erneut, um deine Einstellungen zu verwenden, oder wähle ein anderes Modell.",
       "kept_model_cleared": "Das für jede Nachricht gewählte Modell kann nicht mehr verwendet werden, deshalb wurde diese Wahl entfernt. Sende deine Nachricht erneut: deine Einstellungen wählen das Modell."
     },
@@ -1617,7 +1621,8 @@
       "loop_detected": "Ich habe mich im Kreis gedreht und deshalb aufgehört.",
       "no_progress": "Mehrere Aktionen hintereinander sind fehlgeschlagen, deshalb habe ich aufgehört.",
       "time_limit": "Ich habe zu dem Zeitpunkt gestoppt, zu dem diese Anfrage erteilt wurde.",
-      "request_budget": "Ich habe beim Budget dieser Anfrage gestoppt."
+      "request_budget": "Ich habe beim Budget dieser Anfrage gestoppt.",
+      "cost_unknown": "Ich habe gestoppt: Diese Anfrage hat ein Budget, und die Kosten des Modells sind nicht bekannt."
     },
     "goOn": "Weiter",
     "goOnLabel": "Möglichkeiten, weiterzumachen",
@@ -1629,12 +1634,14 @@
         "max_tool_calls": "Ich habe an der Grenze der Aktionen einer Anfrage pausiert, mit allem, was ich bisher gefunden habe.",
         "budget_exceeded": "Ich habe an der Grenze der Token einer Anfrage pausiert, mit allem, was ich bisher gefunden habe.",
         "time_limit": "Ich habe zu dem Zeitpunkt pausiert, zu dem diese Anfrage arbeiten darf, mit allem, was ich bisher gefunden habe.",
-        "request_budget": "Ich habe beim Budget dieser Anfrage pausiert, mit allem, was ich bisher gefunden habe."
+        "request_budget": "Ich habe beim Budget dieser Anfrage pausiert, mit allem, was ich bisher gefunden habe.",
+        "cost_unknown": "Ich habe pausiert: Diese Anfrage hat ein Budget, aber die Kosten des Modells sind nicht bekannt, daher würde nichts sie bei diesem Betrag stoppen."
       },
       "more": "Mehr geben",
       "change": "Ändere das Budget oder die Zeit",
       "conclude": "Gib mir, was du hast",
       "hint": "Mehr geben: noch einmal so viel, wie die Instanz einer Anfrage erlaubt. Gib mir, was du hast: Es schreibt seine Schlussfolgerung aus dem, was es gefunden hat, ohne etwas Neues zu beginnen.",
+      "hintCost": "Sie wird fortgesetzt, sobald du das Budget entfernst; eine zeitliche Begrenzung bleibt bestehen. Ein Administrator kann den Preis dieses Modells in Administration → Modelle eingeben, damit Budgets ihn berücksichtigen. Gib mir, was du hast: Er schreibt seine Schlussfolgerung aus dem, was er gefunden hat, ohne etwas Neues zu beginnen.",
       "hintOwn": "Es geht weiter, sobald du erhöhst, was du ihm gegeben hast. Gib mir, was du hast: Es schreibt seine Schlussfolgerung aus dem, was es gefunden hat, ohne etwas Neues zu beginnen."
     },
     "reports": {

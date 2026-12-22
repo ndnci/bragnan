@@ -167,6 +167,10 @@ pub struct Usage {
 #[derive(Debug, Clone, PartialEq)]
 pub enum ChatEvent {
     Delta(String),
+    /// What the service says the call cost, in millionths of a US dollar, where it does.
+    Cost {
+        usd_micros: i64,
+    },
     /// A complete tool call (streamed fragments are assembled by the adapter). `arguments` is the
     /// parsed JSON, or the raw string when the model produced invalid JSON (validation rejects it).
     ToolCall {

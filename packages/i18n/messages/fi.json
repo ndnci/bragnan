@@ -133,6 +133,7 @@
     "sendMore": "Muita tapoja lähettää",
     "sendApart": "Lähetä uutena aiheena",
     "stop": "Pysäytä",
+    "stopping": "Pysäytetään…",
     "sendHint": "Ctrl+Enter lähettää",
     "newTopicActive": "Seuraava viesti aloittaa uuden aiheen",
     "newTopicLeave": "Jatka sen sijaan näytöllä olevan pyynnön kanssa",
@@ -1554,8 +1555,10 @@
       "video": "Video"
     },
     "live": {
-      "open": "Katso selainta"
+      "open": "Katso selainta",
+      "pictures": "{count, plural, one {Katso selaimen kuva} other {Katso selaimen # kuvaa}}"
     },
+    "stopping": "Pysähdyn…",
     "codeOmitted": "(koodi näkyy ruudulla)",
     "showMe": "Näytä minulle uudelleen",
     "pauseRequested": "Se keskeyttää heti, kun nykyinen vaihe päättyy.",
@@ -1567,6 +1570,7 @@
     "writesCode": "Siirretty suorituskykymalliin {model} kirjoittamaan koodia",
     "codeHelper": "Avustaja kirjoitti koodia suorituskykymallissa {model}",
     "errors": {
+      "worker_lost": "Palvelin pysähtyi useita kertoja työskennellessäni tämän parissa. Sille ei tehdä enempää: kysy uudelleen, kun haluat.",
       "chosen_model_unusable": "Valitsemaasi mallia ei voi käyttää: sen tarjoaja on poistunut tai pois päältä, sitä ei enää tarjota tai se ei ole enää sallittu. Lähetä viestisi uudelleen käyttääksesi asetuksiasi tai valitse toinen malli.",
       "kept_model_cleared": "Joka viestille valitsemaasi mallia ei voi enää käyttää, joten valinta poistettiin. Lähetä viestisi uudelleen: asetuksesi valitsevat mallin."
     },
@@ -1617,7 +1621,8 @@
       "loop_detected": "Kiersin kehää, joten pysähdyin.",
       "no_progress": "Useat peräkkäiset toiminnot epäonnistuivat, joten pysähdyin.",
       "time_limit": "Pysähdyin tälle pyynnölle annettuun aikaan.",
-      "request_budget": "Pysähdyin tälle pyynnölle annettuun budjettiin."
+      "request_budget": "Pysähdyin tälle pyynnölle annettuun budjettiin.",
+      "cost_unknown": "Pysähdyin: tällä pyynnöllä on budjetti, eikä sen mallin hintaa tiedetä."
     },
     "goOn": "Jatka",
     "goOnLabel": "Tapoja jatkaa",
@@ -1629,12 +1634,14 @@
         "max_tool_calls": "Pysähdyin yhden pyynnön toimintojen rajaan, kaiken tähän mennessä löytämäni kanssa.",
         "budget_exceeded": "Pysähdyin yhden pyynnön tokenien rajaan, kaiken tähän mennessä löytämäni kanssa.",
         "time_limit": "Pysähdyin aikaan, jonka tämä pyyntö saa toimia, kaiken tähän mennessä löytämäni kanssa.",
-        "request_budget": "Pysähdyin tämän pyynnön budjettiin, kaiken tähän mennessä löytämäni kanssa."
+        "request_budget": "Pysähdyin tämän pyynnön budjettiin, kaiken tähän mennessä löytämäni kanssa.",
+        "cost_unknown": "Keskeytin: tällä pyynnöllä on budjetti, mutta sen mallin hintaa ei tiedetä, joten mikään ei pysäyttäisi sitä tuolla summalla."
       },
       "more": "Anna sille lisää",
       "change": "Muuta budjettia tai aikaa",
       "conclude": "Anna minulle, mitä sinulla on",
       "hint": "Anna sille lisää: yhtä paljon uudelleen kuin instanssi sallii yhdelle pyynnölle. Anna minulle, mitä sinulla on: se kirjoittaa johtopäätöksensä löytämästään, aloittamatta mitään uutta.",
+      "hintCost": "Se jatkuu, kun poistat sen budjetin; aika rajoittaa sitä edelleen. Ylläpitäjä voi syöttää tämän mallin hinnan Hallinta → Mallit -osiossa, jotta budjetit huomioivat sen. Anna minulle mitä sinulla on: se kirjoittaa johtopäätöksensä löytämästään, aloittamatta mitään uutta.",
       "hintOwn": "Se jatkaa, kun nostat sille antamaasi. Anna minulle, mitä sinulla on: se kirjoittaa johtopäätöksensä löytämästään, aloittamatta mitään uutta."
     },
     "reports": {

@@ -31,8 +31,9 @@ export interface RunView {
   approvals: Approval[];
   error: string | null;
   /**
-   * The limit it waits at with what it found, while paused there (ADR-0098): `request_budget` and
-   * `time_limit` may be the person's own, the others are the instance's.
+   * The limit it waits at with what it found, while paused there (ADR-0098): `request_budget`,
+   * `cost_unknown` (a budget that cannot be followed) and `time_limit` may be the person's own, the
+   * others are the instance's.
    */
   limit: string | null;
 }

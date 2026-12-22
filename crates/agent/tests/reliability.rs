@@ -94,7 +94,10 @@ async fn answer(State(models): State<Models>, Path(name): Path<String>, body: St
             "function": { "name": tool, "arguments": args.to_string() } })).collect::<Vec<_>>() }),
     };
     let chunk = json!({ "choices": [{ "delta": delta, "finish_reason": why }] });
-    let usage = json!({ "choices": [], "usage": { "prompt_tokens": 100, "completion_tokens": 10 } });
+    let mut usage = json!({ "choices": [], "usage": { "prompt_tokens": 100, "completion_tokens": 10 } });
+    if name == "says_cost" {
+        usage["usage"]["cost"] = json!(0.002);
+    }
     Response::builder()
         .header("content-type", "text/event-stream")
         .body(Body::from(format!(
@@ -1238,4 +1241,56 @@ async fn a_request_the_person_stopped_is_not_taken_up_by_the_next() {
         !asked.contains("pizza") || asked.contains("the user stopped it"),
         "{asked}"
     );
+}
+
+/// Without a price, nothing would count against the budget: the request waits instead of spending on.
+#[tokio::test]
+async fn a_budget_that_cannot_be_followed_stops_the_request() {
+    let script = || -> Script {
+        Box::new(|n, _| match n {
+            0 => Call("get_current_time", json!({})),
+            _ => Say("Done."),
+        })
+    };
+    for (name, code) in [("unpriced", "cost_unknown"), ("says_cost", "request_budget")] {
+        let w = world(vec![(name, script())]).await;
+        w.provider(name).await;
+        let (run, _) = runs::start(
+            &w.db,
+            w.me,
+            runs::StartRun {
+                text: "a short question".into(),
+                budget_micros: Some(1_000),
+                ..Default::default()
+            },
+        )
+        .await
+        .unwrap();
+        let r = w.again(&run, FIVE).await;
+        assert_eq!(
+            (r.status.as_str(), r.stop_reason.as_deref()),
+            ("paused", Some(code))
+        );
+        assert_eq!(w.models.hits(name), 1);
+        // What the service said it cost is what was spent.
+        assert_eq!(r.spent_micros, if name == "says_cost" { 2_000 } else { 0 });
+        let give = async |budget: Option<i64>| {
+            let change = runs::LimitsChange {
+                budget_micros: Some(budget),
+                ..Default::default()
+            };
+            runs::set_limits(&w.db, w.me, r.id, change).await.unwrap().status
+        };
+        if name == "unpriced" {
+            assert_eq!(
+                give(Some(5_000)).await,
+                "paused",
+                "another amount changes nothing"
+            );
+        }
+        assert_eq!(give(None).await, "queued");
+        let r = w.again(&r, FIVE).await;
+        assert_eq!(r.status, "succeeded", "{:?}", r.error_message);
+        assert_eq!(w.answer(&r).await, "Done.");
+    }
 }
