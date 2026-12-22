@@ -70,6 +70,24 @@ pub struct Texts {
     pub assistant_reason: &'static str,
     /// Before the settings of the instance the assistant would change, one per line.
     pub instance_setting: &'static str,
+    /// What the assistant would do on a web page, the site on the next line. `{target}`: a button, a
+    /// link or a field, as the page calls it.
+    pub page_click: &'static str,
+    /// `{value}`, `{target}`: and the same with the form sent at once.
+    pub page_write: &'static str,
+    pub page_write_send: &'static str,
+    /// `{target}`: filled with something of the vault, never shown.
+    pub page_secret: &'static str,
+    pub page_secret_send: &'static str,
+    /// `{value}`, `{target}`: an option of a list.
+    pub page_choose: &'static str,
+    /// `{key}`: a key of the keyboard.
+    pub page_press: &'static str,
+    pub page_back: &'static str,
+    /// `{amount}`, `{product}`.
+    pub page_pay: &'static str,
+    /// `{file}`, `{size}`.
+    pub page_upload: &'static str,
     /// `{skill}`: what the assistant learned from a request (ADR-0095), in use already or not.
     pub skill_learned_title: &'static str,
     pub skill_improved_title: &'static str,
