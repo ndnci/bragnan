@@ -19,6 +19,7 @@ import { usePutAway } from "@/board";
 import { Button, Note } from "./kit";
 import { Sheet } from "./Sheet";
 import { useTheme, type Theme } from "./theme";
+import { useToolName } from "./toolName";
 
 /** Points shown on the pill; the number beside them counts every card. */
 const POINTS = 5;
@@ -104,13 +105,14 @@ function Item({
 }) {
   const t = useTranslations("cards");
   const theme = useTheme();
+  const toolName = useToolName();
   const color = colorOf(toneOf(card), theme);
   // Actions of one tool that follow each other are one step.
   const stages = stagesOf(progressOf(card), (s) => s.tool ?? s.kind);
   const { at, count } = stepOf(stages);
   const from = stages[at - 1]?.from;
-  const doing =
-    from?.kind === "plan" ? from.title : from?.kind === "actions" ? from.steps.at(-1)?.title : null;
+  const last = from?.kind === "actions" ? from.steps.at(-1) : undefined;
+  const doing = from?.kind === "plan" ? from.title : last ? toolName(last.tool, last.title) : null;
   const state = t(`state.${stateOf(card)}`);
   const said = [
     state,

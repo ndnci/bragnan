@@ -13,6 +13,7 @@ import { AnswerValues } from "./answer/context";
 import { Button, Card } from "./kit";
 import { Markdown } from "./Markdown";
 import { useTheme } from "./theme";
+import { useToolName } from "./toolName";
 
 export function AnswerCard({
   text,
@@ -60,9 +61,10 @@ export function AnswerCard({
 
 function Steps({ steps }: { steps: RunStep[] }) {
   const theme = useTheme();
+  const toolName = useToolName();
   return steps.map((s) => (
     <Text key={s.id} style={[styles.step, { color: theme.muted }]}>
-      {s.title}
+      {toolName(s.tool, s.title)}
       {s.summary ? ` · ${s.summary}` : ""}
     </Text>
   ));

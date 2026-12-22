@@ -60,10 +60,13 @@ export default function Inbox() {
               key={a.id}
               a={{
                 id: a.id,
+                tool: a.tool,
                 title: a.title,
                 summary: a.summary,
                 risk: a.risk,
                 canRemember: a.can_remember,
+                site: a.site,
+                reason: a.reason,
                 status: a.status,
               }}
             />
@@ -87,7 +90,7 @@ export default function Inbox() {
                   {s.last_title ? (
                     <Note>
                       {subjectPreview(s, name)}
-                      {s.last_at ? ` · ${format.relativeTime(new Date(s.last_at))}` : ""}
+                      {s.last_at ? ` · ${format.relativeTime(new Date(s.last_at), Date.now())}` : ""}
                     </Note>
                   ) : null}
                   {s.delivery !== "immediate" ? (

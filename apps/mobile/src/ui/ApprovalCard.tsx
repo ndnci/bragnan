@@ -6,20 +6,26 @@ import { useTranslations } from "use-intl";
 import { unwrap } from "@bragnan/sdk";
 import { useApi } from "@/state";
 import { Button, Card, Label, Note } from "./kit";
+import { useToolName } from "./toolName";
 
 export interface ApprovalLike {
   id: string;
+  tool?: string | null;
   title: string;
   summary: string;
   risk: string;
   canRemember: boolean;
   site?: string | null;
+  /** `outside_content` or `unknown_address`: what the request read could be steering it. */
+  reason?: string | null;
   status: string;
 }
 
 export function ApprovalCard({ a }: { a: ApprovalLike }) {
   const t = useTranslations("approval");
   const tc = useTranslations("common");
+  const ts = useTranslations("shared.approval");
+  const toolName = useToolName();
   const api = useApi();
   const qc = useQueryClient();
   const [busy, setBusy] = useState<string | null>(null);
@@ -46,8 +52,9 @@ export function ApprovalCard({ a }: { a: ApprovalLike }) {
   const pending = status === "pending";
   return (
     <Card>
-      <Label>{t("title", { title: a.title })}</Label>
+      <Label>{t("title", { title: toolName(a.tool, a.title) })}</Label>
       {a.summary ? <Note>{a.summary}</Note> : null}
+      {a.reason && <Note>{ts(a.reason === "unknown_address" ? "unknownAddress" : "outsideContent")}</Note>}
       {a.risk === "critical" && <Note tone="warn">{t("critical")}</Note>}
       {error && <Note tone="danger">{tc("error")}</Note>}
       {pending ? (
