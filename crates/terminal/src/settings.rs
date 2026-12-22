@@ -1,0 +1,301 @@
+//! The person's own settings, and those of the instance for its administrators.
+
+use anyhow::{Context as _, Result, bail, ensure};
+use reqwest::Method;
+use serde_json::{Map, Value, json};
+
+use crate::ask;
+use crate::http::{Client, part};
+use crate::show::clean;
+use crate::things::{Out, rows, text};
+
+/// The person's settings: how it is called here, where it is in `/api/v1/me`, what it is.
+const MINE: &[(&str, &str, &str)] = &[
+    ("name", "display_name", "how your assistant calls you"),
+    ("language", "locale", "a language code, such as fr"),
+    ("timezone", "timezone", "such as Europe/Paris"),
+    ("theme", "theme", "system, light or dark"),
+    (
+        "learning",
+        "preferences.learning",
+        "what is learned from your requests",
+    ),
+    (
+        "cards-hours",
+        "preferences.cards_hours",
+        "hours the card of a finished request stays",
+    ),
+    (
+        "cards-open",
+        "preferences.cards_open",
+        "cards unfolded: true or false",
+    ),
+    (
+        "steps-open",
+        "preferences.steps_open",
+        "steps shown above an answer: true or false",
+    ),
+];
+
+pub async fn mine(client: &mut Client, out: Out) -> Result<()> {
+    let user = client.get("/api/v1/me").await?["user"].take();
+    let table = MINE
+        .iter()
+        .map(|(name, at, about)| {
+            let value = at.split('.').fold(&user, |v, key| &v[key]);
+            let value = value.as_str().map_or_else(|| value.to_string(), str::to_owned);
+            vec![(*name).to_owned(), clean(&value), (*about).to_owned()]
+        })
+        .collect();
+    out.list(&user, &["SETTING", "VALUE", "WHAT"], table, "");
+    if !out.json {
+        eprintln!(
+            "{}",
+            out.ink.quiet(
+                "To change one: bragnan settings set language fr. Every other one: bragnan open settings"
+            )
+        );
+    }
+    Ok(())
+}
+
+/// What is sent to change one: a number and a yes or no as such.
+fn change(name: &str, value: &str) -> Result<Value> {
+    let Some((_, at, _)) = MINE.iter().find(|(n, ..)| *n == name) else {
+        let names: Vec<&str> = MINE.iter().map(|m| m.0).collect();
+        bail!("no setting “{}”: {}", clean(name), names.join(", "));
+    };
+    let value = match value {
+        "true" => json!(true),
+        "false" => json!(false),
+        v => v.parse::<i64>().map_or_else(|_| json!(v), |n| json!(n)),
+    };
+    Ok(match at.split_once('.') {
+        Some((group, key)) => json!({ group: { key: value } }),
+        // A name can be a number.
+        None => json!({ *at: value.as_str().map_or_else(|| value.to_string(), str::to_owned) }),
+    })
+}
+
+pub async fn set_mine(client: &mut Client, name: &str, value: &str, out: Out) -> Result<()> {
+    let me = client
+        .call(Method::PATCH, "/api/v1/me", Some(&change(name, value)?))
+        .await?;
+    out.done(&me["user"], "Changed.");
+    Ok(())
+}
+
+// ── The instance ────────────────────────────────────────────────────────────
+
+fn settings(all: &Value) -> impl Iterator<Item = (&Value, &Value)> {
+    rows(&all["groups"])
+        .iter()
+        .flat_map(|g| rows(&g["settings"]).iter().map(move |s| (g, s)))
+}
+
+fn one<'a>(all: &'a Value, id: &str) -> Result<&'a Value> {
+    settings(all)
+        .map(|(_, s)| s)
+        .find(|s| text(s, "id") == id)
+        .with_context(|| format!("no setting “{}”: bragnan admin settings lists them", clean(id)))
+}
+
+fn shown(field: &Value) -> String {
+    match (text(field, "kind"), field["value"].as_str()) {
+        ("secret", _) if field["set"] == true => "(set)".into(),
+        (_, Some(value)) => clean(value),
+        _ => "-".into(),
+    }
+}
+
+pub async fn instance(client: &mut Client, words: Option<&str>, out: Out) -> Result<()> {
+    let all = client.get("/api/v1/admin/settings").await?;
+    let words = words.unwrap_or_default().to_lowercase();
+    let mut table = Vec::new();
+    for (group, setting) in settings(&all) {
+        for field in rows(&setting["fields"]) {
+            let row = vec![
+                clean(text(setting, "id")),
+                clean(text(field, "name")),
+                shown(field),
+                clean(text(setting, "source")),
+                clean(text(group, "id")).replace('_', " "),
+                accepts(field),
+            ];
+            if row.join(" ").to_lowercase().contains(&words) {
+                table.push(row);
+            }
+        }
+    }
+    out.list(
+        &all,
+        &["SETTING", "FIELD", "VALUE", "SET BY", "SCREEN", "ACCEPTS"],
+        table,
+        "No such setting.",
+    );
+    Ok(())
+}
+
+fn accepts(field: &Value) -> String {
+    match text(field, "kind") {
+        "toggle" => "true, false".into(),
+        "choice" => {
+            let all: Vec<String> = rows(&field["choices"])
+                .iter()
+                .filter_map(|c| c.as_str().map(clean))
+                .collect();
+            all.join(", ")
+        }
+        "number" => {
+            let bound = |name: &str| field[name].as_i64().map(|n| n.to_string()).unwrap_or_default();
+            let zero = if field["zero"] == true {
+                ", 0: no limit"
+            } else {
+                ""
+            };
+            format!("{} to {}{zero}", bound("min"), bound("max"))
+        }
+        kind => clean(kind),
+    }
+}
+
+/// All the values of a setting, with the ones changed: a field left out would go back to its default.
+fn values(setting: &Value, changes: &[(String, String)]) -> Result<Map<String, Value>> {
+    let fields = rows(&setting["fields"]);
+    let mut values = Map::new();
+    for field in fields {
+        if text(field, "kind") != "secret" && field["value"] != field["default"] && !field["value"].is_null()
+        {
+            values.insert(text(field, "name").to_owned(), field["value"].clone());
+        }
+    }
+    for (name, value) in changes {
+        let known = fields.iter().any(|f| text(f, "name") == name);
+        let names: Vec<&str> = fields.iter().map(|f| text(f, "name")).collect();
+        ensure!(
+            known,
+            "“{}” has no field “{}”: {}",
+            clean(text(setting, "id")),
+            clean(name),
+            names.join(", ")
+        );
+        values.insert(name.clone(), json!(value));
+    }
+    Ok(values)
+}
+
+/// A sensitive setting asks for the password when the sign-in is not recent.
+fn confirm(all: &Value, setting: &Value) -> Result<Option<String>> {
+    if setting["sensitive"] != true || all["needs_password"] != true {
+        return Ok(None);
+    }
+    ensure!(
+        all["has_password"] == true,
+        "this setting needs a recent sign-in: pair this computer again, or change it in the app"
+    );
+    ask::password("Your password: ").map(Some)
+}
+
+pub async fn set(client: &mut Client, id: &str, pairs: &[String], out: Out) -> Result<()> {
+    let all = client.get("/api/v1/admin/settings").await?;
+    let setting = one(&all, id)?;
+    ensure!(
+        text(setting, "source") != "environment",
+        "this one is set by the environment of the server, which wins over the app"
+    );
+    let mut changes = Vec::new();
+    for pair in pairs {
+        let (name, value) = pair.split_once('=').context("write each change as field=value")?;
+        // A key never has to be written in the history of the shell.
+        let value = if value == "?" {
+            ask::password(&format!("{}: ", clean(name)))?
+        } else {
+            value.to_owned()
+        };
+        changes.push((name.trim().to_owned(), value));
+    }
+    ensure!(
+        !changes.is_empty(),
+        "write what to change as field=value (field=? asks for it, hidden)"
+    );
+    let values = values(setting, &changes)?;
+    let body = json!({ "values": values, "password": confirm(&all, setting)? });
+    let now = client
+        .call(
+            Method::PUT,
+            &format!("/api/v1/admin/settings/{}", part(id)),
+            Some(&body),
+        )
+        .await?;
+    out.done(one(&now, id)?, "Changed. It applies now.");
+    Ok(())
+}
+
+pub async fn reset(client: &mut Client, id: &str, yes: bool, out: Out) -> Result<()> {
+    let all = client.get("/api/v1/admin/settings").await?;
+    let setting = one(&all, id)?;
+    if !yes
+        && !ask::sure(&format!(
+            "Put “{}” back to its default, its keys included?",
+            clean(id)
+        ))?
+    {
+        return Ok(());
+    }
+    let body = json!({ "password": confirm(&all, setting)? });
+    let now = client
+        .call(
+            Method::DELETE,
+            &format!("/api/v1/admin/settings/{}", part(id)),
+            Some(&body),
+        )
+        .await?;
+    out.done(one(&now, id)?, "Back to its default.");
+    Ok(())
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_change_keeps_the_other_fields() {
+        let setting = json!({ "id": "mail", "fields": [
+            { "name": "host", "kind": "text", "value": "a.example", "default": null },
+            { "name": "port", "kind": "number", "value": "587", "default": "587" },
+            { "name": "password", "kind": "secret", "set": true },
+        ] });
+        let to = |name: &str, value: &str| values(&setting, &[(name.into(), value.into())]);
+        assert_eq!(
+            Value::from(to("port", "25").unwrap()),
+            json!({ "host": "a.example", "port": "25" })
+        );
+        // A secret is not sent back: the instance keeps it.
+        assert_eq!(
+            Value::from(to("host", "b.example").unwrap()),
+            json!({ "host": "b.example" })
+        );
+        assert!(
+            to("prot", "1")
+                .unwrap_err()
+                .to_string()
+                .contains("host, port, password")
+        );
+    }
+
+    #[test]
+    fn my_settings_are_sent_as_what_they_are() {
+        assert_eq!(change("language", "fr").unwrap(), json!({ "locale": "fr" }));
+        assert_eq!(change("name", "42").unwrap(), json!({ "display_name": "42" }));
+        assert_eq!(
+            change("cards-hours", "24").unwrap(),
+            json!({ "preferences": { "cards_hours": 24 } })
+        );
+        assert_eq!(
+            change("steps-open", "false").unwrap(),
+            json!({ "preferences": { "steps_open": false } })
+        );
+        assert!(change("colour", "red").is_err());
+    }
+}

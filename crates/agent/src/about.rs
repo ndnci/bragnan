@@ -159,7 +159,8 @@ pub const THINGS: &[Thing] = &[
     // Other ways in.
     thing("Phone app and browser extension", "/account/sessions", "Paired with a code: the phone for messages, files and approvals, the extension for the page being read."),
     thing("Voice", "/account/voice", "Speak instead of typing, answers read aloud, a hands-free conversation. The voice service runs on this server.").needs(Needs::Feature(Feature::Voice)),
-    thing("Terminal and API", "/account/security", "API tokens let a program use Bragnan as the person; `bragnan` on the server administers it."),
+    thing("Terminal", "/account/sessions", "`bragnan` on the person's own computer (Linux, macOS), paired with a code: talk, `bragnan ask` with what a pipe gives, approvals, files (`bragnan files edit` opens their editor), tasks, memory, their settings and, for administrators, those of the instance (`bragnan admin set`). `bragnan places` says what does the same as each screen, `bragnan api` reaches all the rest. Guide: Bragnan in a terminal."),
+    thing("API and server commands", "/account/security", "API tokens let a program use Bragnan as the person; another `bragnan`, inside the server's container, administers the server."),
     thing("Notifications", "/account/notifications", "On browsers and phones, by email or in a chat app, with quiet hours and a daily digest."),
     // Everyone.
     thing("Shared spaces", "/account/people", "Workspaces shared with other people of this Bragnan: files, tasks, knowledge."),

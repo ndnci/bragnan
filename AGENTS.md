@@ -33,7 +33,8 @@ crates/
   identity/        users, sessions, bootstrap, passwords (Argon2id), TOTP, tokens, workspaces
   api/             Axum HTTP server, OpenAPI, SSE, middleware
   worker/          job runner + scheduler binary
-  cli/             `bragnan` admin CLI
+  cli/             `bragnan` admin CLI, inside the server image
+  terminal/        `bragnan` for people's computers: a client of the HTTP API (ADR-0113)
   storage/         object stores: local disk and S3-compatible (SigV4), staging, probes
   views/           what an answer shows besides text (contracts/answer-views.json), as text and pictures
   files/           folders, files, versions, trash, quotas, scans, share links, backends
@@ -128,8 +129,8 @@ Toolchain: Rust stable pinned by `rust-toolchain.toml`; Node 24 LTS + pnpm 10 (s
     the other way round, and the assistant knows that it exists, where it is, and can change it or give
     the link to its screen. A new screen or section has its line in `crates/agent/src/about.rs` or
     `crates/agent/src/settings_catalog.rs`, a new instance setting is found by `find_settings` by itself, and
-    what asks for a password or a key on its screen is never changed from a conversation. Tests compare the
-    lists; do not add an exception to them, add the missing side.
+    what asks for a password or a key on its screen is never changed from a conversation. A new screen says
+    how the terminal does the same in `crates/terminal/src/places.rs`. Tests compare the lists; do not add an exception to them, add the missing side.
 
 ## Disk space
 

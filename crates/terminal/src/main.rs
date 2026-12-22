@@ -1,0 +1,501 @@
+//! `bragnan` on a person's computer (ADR-0113): their assistant in a terminal, over the HTTP API.
+
+mod api;
+mod ask;
+mod http;
+mod pair;
+mod places;
+mod run;
+mod settings;
+mod show;
+mod store;
+mod talk;
+mod things;
+
+use std::path::PathBuf;
+use std::process::ExitCode;
+
+use anyhow::{Context as _, Result, bail};
+use clap::{Args, Parser, Subcommand};
+
+use crate::http::Client;
+use crate::show::{Ink, clean};
+use crate::store::Store;
+use crate::things::Out;
+
+/// Your Bragnan, in a terminal. Without a command, a conversation.
+#[derive(Parser)]
+#[command(name = "bragnan", version, propagate_version = true)]
+pub struct Cli {
+    /// What the server answered, as JSON, for scripts
+    #[arg(long, global = true)]
+    json: bool,
+    #[command(subcommand)]
+    command: Option<Cmd>,
+}
+
+#[derive(Args, Default)]
+struct WithArgs {
+    /// Send this file of the computer too (can be repeated)
+    #[arg(long = "file", short = 'f', value_name = "PATH")]
+    files: Vec<PathBuf>,
+    /// Talk about this topic
+    #[arg(long, short = 't', conflicts_with = "new")]
+    topic: Option<String>,
+    /// Start a new topic
+    #[arg(long, short = 'n')]
+    new: bool,
+    /// A deep research: more time, many sources
+    #[arg(long)]
+    deep: bool,
+    /// The model that answers
+    #[arg(long, short = 'm')]
+    model: Option<String>,
+}
+
+#[derive(Subcommand)]
+enum Cmd {
+    /// Pair this computer: in the app, My Bragnan, Sessions, Pair a device, Terminal
+    Pair {
+        /// The link the app shows, or the address of your Bragnan; asked when left out
+        link: Option<String>,
+        /// The name this computer has in your sessions
+        #[arg(long)]
+        name: Option<String>,
+    },
+    /// Sign this computer out
+    Logout,
+    /// Which Bragnan this computer is paired with, and who you are there
+    Status,
+    /// Ask once; what a pipe gives goes with it. Ends with 0 answered, 1 failed, 3 waits for you
+    Ask {
+        /// What you want
+        words: Vec<String>,
+        #[command(flatten)]
+        with: WithArgs,
+        /// Do not wait for the answer
+        #[arg(long)]
+        detach: bool,
+    },
+    /// Talk with your assistant
+    Chat {
+        #[command(flatten)]
+        with: WithArgs,
+    },
+    /// Your topics
+    Topics,
+    /// Your requests: see them, follow them, stop them
+    #[command(args_conflicts_with_subcommands = true)]
+    Requests {
+        #[command(subcommand)]
+        action: Option<RequestCmd>,
+        /// Only those with these words
+        search: Option<String>,
+        #[arg(long, default_value_t = 20, value_parser = clap::value_parser!(u32).range(1..=100))]
+        limit: u32,
+    },
+    /// What waits for your answer, and what you did not read
+    Inbox {
+        /// Answer what waits, one by one
+        #[arg(long)]
+        answer: bool,
+    },
+    /// What your assistant remembers
+    Memory {
+        #[command(subcommand)]
+        action: Option<MemoryCmd>,
+    },
+    /// Your files
+    #[command(args_conflicts_with_subcommands = true)]
+    Files {
+        #[command(subcommand)]
+        action: Option<FileCmd>,
+        /// Only those with these words in their name, wherever they are
+        search: Option<String>,
+        /// A folder, such as Work/2027
+        #[arg(long = "in", value_name = "FOLDER")]
+        folder: Option<String>,
+        /// What is in the trash
+        #[arg(long)]
+        trash: bool,
+    },
+    /// Your tasks
+    #[command(args_conflicts_with_subcommands = true)]
+    Tasks {
+        #[command(subcommand)]
+        action: Option<TaskCmd>,
+        /// Only those with these words
+        search: Option<String>,
+        /// Those done too
+        #[arg(long)]
+        all: bool,
+    },
+    /// Your settings
+    Settings {
+        #[command(subcommand)]
+        action: Option<SettingsCmd>,
+    },
+    /// The instance, for its administrators
+    Admin {
+        #[command(subcommand)]
+        action: AdminCmd,
+    },
+    /// Anything else the app does: words find an operation, GET, POST, PUT, PATCH or DELETE and a path call it
+    Api {
+        /// Words to find an operation, or a method and a path such as `GET /tasks`
+        #[arg(required = true)]
+        words: Vec<String>,
+        /// The JSON to send: written here, `-` for the standard input, or `@file`
+        #[arg(long, short = 'd')]
+        data: Option<String>,
+    },
+    /// Open a screen of the app in the browser
+    Open {
+        /// Its name, such as `files` or `local models`, or its address
+        screen: Vec<String>,
+    },
+    /// Each screen of the app, and what does the same here
+    Places,
+}
+
+#[derive(Subcommand)]
+enum RequestCmd {
+    /// See it work, then its answer; the last one without an id
+    Follow { request: Option<String> },
+    /// Stop it for good
+    Cancel { request: String },
+    /// Make it wait
+    Pause { request: String },
+    /// Let it go on
+    Resume { request: String },
+}
+
+#[derive(Subcommand)]
+enum MemoryCmd {
+    /// Find what it knows about something
+    Search { words: Vec<String> },
+    /// Everything, the latest first
+    List {
+        #[arg(long, default_value_t = 50, value_parser = clap::value_parser!(u32).range(1..=200))]
+        limit: u32,
+    },
+    /// Give it something to remember
+    Add { words: Vec<String> },
+    /// Make it forget something, for good
+    Forget {
+        memory: String,
+        /// Without asking
+        #[arg(long)]
+        yes: bool,
+    },
+}
+
+#[derive(Subcommand)]
+enum FileCmd {
+    /// Bring one to this computer
+    Get {
+        file: String,
+        /// Where: a folder, a name, or `-` for the standard output
+        #[arg(long, short = 'o', value_name = "PATH")]
+        to: Option<PathBuf>,
+        /// Write over what is there
+        #[arg(long)]
+        force: bool,
+    },
+    /// Send some from this computer
+    Put {
+        #[arg(required = true)]
+        files: Vec<PathBuf>,
+        /// The folder they go to, such as Work/2027
+        #[arg(long = "in", value_name = "FOLDER")]
+        folder: Option<String>,
+    },
+    /// Edit a text file in your own editor ($EDITOR), and keep the earlier version
+    Edit { file: String },
+    /// Put one in the trash
+    Trash { file: String },
+}
+
+#[derive(Subcommand)]
+enum TaskCmd {
+    /// Add one
+    Add {
+        #[arg(required = true)]
+        title: Vec<String>,
+        /// A day such as 2027-03-31, or an instant such as 2027-03-31T18:00:00+02:00
+        #[arg(long)]
+        due: Option<String>,
+        #[arg(long)]
+        notes: Option<String>,
+    },
+    /// It is done
+    Done { task: String },
+    /// It is being done
+    Start { task: String },
+    /// It is to do again
+    Reopen { task: String },
+}
+
+#[derive(Subcommand)]
+enum SettingsCmd {
+    /// Change one
+    Set { name: String, value: String },
+}
+
+#[derive(Subcommand)]
+enum AdminCmd {
+    /// The settings of the instance, or those with a word
+    Settings { words: Vec<String> },
+    /// Change one: `bragnan admin set <setting> field=value`; `field=?` asks for it, hidden
+    Set {
+        setting: String,
+        #[arg(required = true)]
+        changes: Vec<String>,
+    },
+    /// Put one back to its default
+    Reset {
+        setting: String,
+        /// Without asking
+        #[arg(long)]
+        yes: bool,
+    },
+}
+
+fn main() -> ExitCode {
+    let cli = Cli::parse();
+    // `bragnan files | head` ends like any other program, instead of a panic when the pipe closes.
+    let hook = std::panic::take_hook();
+    std::panic::set_hook(Box::new(move |info| {
+        let said = info.payload_as_str().unwrap_or_default();
+        if said.starts_with("failed printing to std") {
+            std::process::exit(0);
+        }
+        hook(info);
+    }));
+    let ended = tokio::runtime::Builder::new_multi_thread()
+        .enable_all()
+        .build()
+        .context("this computer refused to start it")
+        .and_then(|runtime| runtime.block_on(run(cli)));
+    match ended {
+        Ok(code) => ExitCode::from(code),
+        Err(e) => {
+            eprintln!("bragnan: {}", clean(&format!("{e:#}")));
+            ExitCode::FAILURE
+        }
+    }
+}
+
+fn with(args: WithArgs) -> talk::With {
+    talk::With {
+        files: args.files,
+        topic: args.topic,
+        new: args.new,
+        deep: args.deep,
+        model: args.model,
+    }
+}
+
+async fn run(cli: Cli) -> Result<u8> {
+    let store = Store::of_this_person()?;
+    let out = Out {
+        json: cli.json,
+        ink: Ink::here(),
+    };
+    let command = cli.command.unwrap_or(Cmd::Chat {
+        with: WithArgs::default(),
+    });
+    // What needs no pairing.
+    match &command {
+        Cmd::Pair { link, name } => {
+            pair_here(&store, link.as_deref(), name.as_deref(), out).await?;
+            return Ok(0);
+        }
+        Cmd::Places => {
+            for (screen, way) in places::PLACES {
+                println!("{screen:<28} {}", places::said(*way));
+            }
+            return Ok(0);
+        }
+        _ => {}
+    }
+    let c = &mut Client::open(store.clone())?;
+    match command {
+        Cmd::Pair { .. } | Cmd::Places => {}
+        Cmd::Logout => {
+            // Signed out here whatever the server says; it is told when it answers.
+            let told = c.call(reqwest::Method::POST, "/api/v1/auth/logout", None).await;
+            store.forget()?;
+            eprintln!("This computer is signed out.");
+            if told.is_err() {
+                eprintln!("Your Bragnan could not be told: close this session in My Bragnan, Sessions.");
+            }
+        }
+        Cmd::Status => {
+            let me = c.get("/api/v1/me").await?;
+            let session = c.session();
+            let said = format!(
+                "{}\n{}\nKey {}",
+                clean(things::text(&me["user"], "display_name")),
+                session.url,
+                session.fingerprint
+            );
+            if out.json {
+                println!(
+                    "{}",
+                    things::json_text(&serde_json::json!({
+                        "url": session.url, "fingerprint": session.fingerprint, "user": me["user"],
+                    }))
+                );
+            } else {
+                println!("{said}");
+            }
+        }
+        Cmd::Ask {
+            words,
+            with: args,
+            detach,
+        } => {
+            return talk::once(c, &words.join(" "), &with(args), detach, out).await;
+        }
+        Cmd::Chat { with: args } => talk::chat(c, &store, with(args), out.ink).await?,
+        Cmd::Topics => talk::topics(c, out).await?,
+        Cmd::Requests {
+            action,
+            search,
+            limit,
+        } => match action {
+            None => things::requests(c, search.as_deref(), limit, out).await?,
+            Some(RequestCmd::Follow { request }) => {
+                let id = things::request(c, request.as_deref()).await?;
+                return talk::watch(c, &id, true, out).await;
+            }
+            Some(RequestCmd::Cancel { request }) => act(c, &request, "cancel", out).await?,
+            Some(RequestCmd::Pause { request }) => act(c, &request, "pause", out).await?,
+            Some(RequestCmd::Resume { request }) => act(c, &request, "resume", out).await?,
+        },
+        Cmd::Inbox { answer } => things::inbox(c, answer, out).await?,
+        Cmd::Memory { action } => match action.unwrap_or(MemoryCmd::List { limit: 50 }) {
+            MemoryCmd::Search { words } => things::memory_search(c, &some(&words)?, out).await?,
+            MemoryCmd::List { limit } => things::memory_list(c, limit, out).await?,
+            MemoryCmd::Add { words } => things::remember(c, &some(&words)?, out).await?,
+            MemoryCmd::Forget { memory, yes } => things::forget(c, &memory, yes, out).await?,
+        },
+        Cmd::Files {
+            action,
+            search,
+            folder,
+            trash,
+        } => match action {
+            None => things::files(c, folder.as_deref(), search.as_deref(), trash, out).await?,
+            Some(FileCmd::Get { file, to, force }) => {
+                things::get(c, &file, to.as_deref(), force, out).await?
+            }
+            Some(FileCmd::Put { files, folder }) => things::put(c, &files, folder.as_deref(), out).await?,
+            Some(FileCmd::Edit { file }) => things::edit(c, &file, out).await?,
+            Some(FileCmd::Trash { file }) => things::trash(c, &file, out).await?,
+        },
+        Cmd::Tasks { action, search, all } => match action {
+            None => things::tasks(c, search.as_deref(), all, out).await?,
+            Some(TaskCmd::Add { title, due, notes }) => {
+                things::task_add(c, &title.join(" "), due.as_deref(), notes.as_deref(), out).await?;
+            }
+            Some(TaskCmd::Done { task }) => things::task_state(c, &task, "done", out).await?,
+            Some(TaskCmd::Start { task }) => things::task_state(c, &task, "in_progress", out).await?,
+            Some(TaskCmd::Reopen { task }) => things::task_state(c, &task, "todo", out).await?,
+        },
+        Cmd::Settings { action } => match action {
+            None => settings::mine(c, out).await?,
+            Some(SettingsCmd::Set { name, value }) => settings::set_mine(c, &name, &value, out).await?,
+        },
+        Cmd::Admin { action } => match action {
+            AdminCmd::Settings { words } => settings::instance(c, Some(&words.join(" ")), out).await?,
+            AdminCmd::Set { setting, changes } => settings::set(c, &setting, &changes, out).await?,
+            AdminCmd::Reset { setting, yes } => settings::reset(c, &setting, yes, out).await?,
+        },
+        Cmd::Api { words, data } => match (api::method(&words[0]), words.as_slice()) {
+            (Some(method), [_, path]) if path.starts_with('/') => {
+                api::call(c, method, path, data.as_deref()).await?;
+            }
+            _ if data.is_some() => {
+                bail!("to send something, write the method and the path, such as POST /tasks")
+            }
+            _ => api::find(c, &words, out).await?,
+        },
+        Cmd::Open { screen } => {
+            let url = format!("{}{}", c.site(), places::address(&screen.join(" "))?);
+            if !places::open(&url)? {
+                println!("{url}");
+            }
+        }
+    }
+    Ok(0)
+}
+
+fn some(words: &[String]) -> Result<String> {
+    let said = words.join(" ");
+    if said.trim().is_empty() {
+        bail!("write some words");
+    }
+    Ok(said)
+}
+
+async fn act(c: &mut Client, request: &str, what: &str, out: Out) -> Result<()> {
+    let id = things::request(c, Some(request)).await?;
+    things::act(c, &id, what, out).await
+}
+
+async fn pair_here(store: &Store, link: Option<&str>, name: Option<&str>, out: Out) -> Result<()> {
+    let said = match link {
+        Some(link) => link.to_owned(),
+        None => {
+            eprintln!("In the app: My Bragnan, Sessions, Pair a device, Terminal.");
+            ask::line("The link it shows, or the address of your Bragnan: ")?
+                .context("nothing was written")?
+        }
+    };
+    let read = pair::read_link(&said);
+    let url = pair::address(read.as_ref().map_or(said.as_str(), |l| &l.url))?;
+    let http = http::plain_client()?;
+    let who = pair::inspect(&http, &url, read.as_ref().and_then(|l| l.fingerprint.as_deref())).await?;
+    let code = match read {
+        Some(link) => link.code,
+        None => {
+            eprintln!("{url} has the key\n  {}", clean(&who.fingerprint));
+            if !ask::sure("Is it the one the app shows?")? {
+                bail!("not paired: this may be another server");
+            }
+            ask::line("The code: ")?.context("nothing was written")?
+        }
+    };
+    let here = std::env::var("HOSTNAME")
+        .ok()
+        .or_else(|| std::fs::read_to_string("/etc/hostname").ok());
+    let device = name.map(str::to_owned).unwrap_or_else(|| {
+        let here = here.as_deref().map(str::trim).filter(|h| !h.is_empty());
+        here.map_or_else(|| "Terminal".to_owned(), |h| format!("Terminal, {h}"))
+    });
+    let session = pair::redeem(&http, &url, &code, &device, &who).await?;
+    // The session it had is not left open behind.
+    if let Ok(mut old) = Client::open(store.clone()) {
+        old.call(reqwest::Method::POST, "/api/v1/auth/logout", None)
+            .await
+            .ok();
+    }
+    store.save(&session)?;
+    out.done(
+        &serde_json::json!({ "url": session.url }),
+        "Paired. Say something: bragnan",
+    );
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_commands_are_well_made() {
+        <Cli as clap::CommandFactory>::command().debug_assert();
+    }
+}

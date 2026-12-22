@@ -11,6 +11,9 @@ docker compose exec api bragnan doctor
 From a source checkout, `cargo run -p bragnan-cli -- <command>` does the same with your `.env`.
 Every command has `--help`.
 
+To talk to your assistant from your own computer, see [Bragnan in a terminal](../guide/terminal.md): another
+program, that needs no access to the server.
+
 Nothing it prints contains a secret, except the one-time setup link and an API token you have
 just asked for. Commands that read the database refuse to run while migrations are pending.
 

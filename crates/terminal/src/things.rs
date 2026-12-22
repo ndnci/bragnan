@@ -1,0 +1,641 @@
+//! What the assistant works with, one command each: requests, the inbox, memory, files, tasks.
+
+use std::io::Write as _;
+use std::path::{Path, PathBuf};
+use std::process::Command;
+
+use anyhow::{Context as _, Result, bail, ensure};
+use futures_util::StreamExt as _;
+use reqwest::Method;
+use serde_json::{Value, json};
+
+use crate::http::{Client, Refused, checked, part};
+use crate::run::{Approval, decide};
+use crate::show::{Ink, clean, columns, short, size};
+use crate::{ask, store};
+
+/// How commands print.
+#[derive(Clone, Copy)]
+pub struct Out {
+    pub json: bool,
+    pub ink: Ink,
+}
+
+/// JSON for a script, safe to read on a terminal too: what drives one is written as an escape.
+pub fn json_text(value: &Value) -> String {
+    let mut out = String::new();
+    for c in serde_json::to_string_pretty(value).unwrap_or_default().chars() {
+        if c != '\n' && clean(&c.to_string()).is_empty() {
+            out.push_str(&format!("\\u{:04x}", u32::from(c)));
+        } else {
+            out.push(c);
+        }
+    }
+    out
+}
+
+impl Out {
+    /// Rows under their titles, or all that the instance answered.
+    pub fn list(self, all: &Value, titles: &[&str], rows: Vec<Vec<String>>, none: &str) {
+        if self.json {
+            println!("{}", json_text(all));
+        } else if rows.is_empty() {
+            eprintln!("{none}");
+        } else {
+            let mut table = vec![titles.iter().map(|&t| t.to_owned()).collect()];
+            table.extend(rows);
+            print!("{}", columns(&table, self.ink));
+        }
+    }
+
+    pub fn done(self, all: &Value, said: &str) {
+        if self.json {
+            println!("{}", json_text(all));
+        } else {
+            eprintln!("{said}");
+        }
+    }
+}
+
+pub fn rows(value: &Value) -> &[Value] {
+    value.as_array().map_or(&[], Vec::as_slice)
+}
+
+pub fn text<'a>(value: &'a Value, name: &str) -> &'a str {
+    value[name].as_str().unwrap_or_default()
+}
+
+/// The end of an id, which is what differs between two made the same day.
+pub fn tail(id: &str) -> String {
+    clean(id.get(id.len().saturating_sub(8)..).unwrap_or(id))
+}
+
+/// A day and an hour, as the instance wrote them.
+fn when(value: &Value, name: &str) -> String {
+    clean(text(value, name))
+        .chars()
+        .take(16)
+        .collect::<String>()
+        .replace('T', " ")
+}
+
+/// The one a person means: its id, the end of its id, its name, or a part of its name only one has.
+pub fn pick<'a>(among: &'a [Value], said: &str, id: &str, name: &str) -> Result<&'a Value> {
+    let said = said.trim();
+    ensure!(!said.is_empty(), "say which one");
+    let low = said.to_lowercase();
+    let tests: [&dyn Fn(&Value) -> bool; 4] = [
+        &|v| text(v, id) == low,
+        &|v| low.len() == 8 && text(v, id).ends_with(&low),
+        &|v| text(v, name) == said,
+        &|v| text(v, name).to_lowercase().contains(&low),
+    ];
+    for test in tests {
+        let found: Vec<&Value> = among.iter().filter(|v| test(v)).collect();
+        match found.as_slice() {
+            [] => {}
+            [one] => return Ok(one),
+            several => {
+                let list: String = several
+                    .iter()
+                    .take(10)
+                    .map(|v| format!("\n  {}  {}", clean(text(v, id)), short(text(v, name), 80)))
+                    .collect();
+                bail!(
+                    "{} match “{}”: give the id of one{list}",
+                    several.len(),
+                    clean(said)
+                );
+            }
+        }
+    }
+    bail!("nothing here is “{}”", clean(said))
+}
+
+// ── Requests ────────────────────────────────────────────────────────────────
+
+pub async fn requests(client: &mut Client, search: Option<&str>, limit: u32, out: Out) -> Result<()> {
+    let search = search.map(|q| format!("&q={}", part(q))).unwrap_or_default();
+    let all = client
+        .get(&format!("/api/v1/runs/recent?limit={limit}{search}"))
+        .await?;
+    let table = rows(&all)
+        .iter()
+        .map(|r| {
+            vec![
+                tail(text(r, "run_id")),
+                when(r, "created_at"),
+                clean(text(r, "status")).replace('_', " "),
+                short(text(r, "question"), 60),
+                short(text(r, "context_title"), 30),
+            ]
+        })
+        .collect();
+    out.list(
+        &all,
+        &["ID", "WHEN", "STATE", "REQUEST", "TOPIC"],
+        table,
+        "No request yet.",
+    );
+    Ok(())
+}
+
+/// The id of a request someone names; the last one when they name none.
+pub async fn request(client: &mut Client, said: Option<&str>) -> Result<String> {
+    if let Some(id) = said.filter(|s| s.len() == 36) {
+        return Ok(id.to_owned());
+    }
+    let recent = client.get("/api/v1/runs/recent?limit=100").await?;
+    let one = match said {
+        Some(said) => pick(rows(&recent), said, "run_id", "question")?,
+        None => rows(&recent).first().context("no request yet")?,
+    };
+    Ok(text(one, "run_id").to_owned())
+}
+
+pub async fn act(client: &mut Client, id: &str, what: &str, out: Out) -> Result<()> {
+    let run = client
+        .call(Method::POST, &format!("/api/v1/runs/{}/{what}", part(id)), None)
+        .await?;
+    let state = clean(text(&run, "status")).replace('_', " ");
+    let state = match what {
+        "cancel" if run["cancel_requested"] == true && state != "cancelled" => {
+            "it stops at its next step".into()
+        }
+        "pause" if state != "paused" => "it pauses at its next step".into(),
+        _ => state,
+    };
+    out.done(&run, &format!("Request {}: {state}", tail(id)));
+    Ok(())
+}
+
+// ── Inbox ───────────────────────────────────────────────────────────────────
+
+pub async fn inbox(client: &mut Client, answer: bool, out: Out) -> Result<()> {
+    let waiting = client.get("/api/v1/approvals").await?;
+    if answer {
+        for approval in rows(&waiting).iter().filter_map(Approval::listed) {
+            if !decide(client, &approval, out.ink).await? {
+                break;
+            }
+        }
+        return Ok(());
+    }
+    let news = client.get("/api/v1/notifications?unread=true&limit=50").await?;
+    if out.json {
+        println!(
+            "{}",
+            json_text(&json!({ "approvals": waiting, "notifications": news["items"] }))
+        );
+        return Ok(());
+    }
+    let table = |rows: Vec<Vec<String>>, none| out.list(&Value::Null, &["ID", "WHEN", "WHAT"], rows, none);
+    let row = |r: &Value| {
+        vec![
+            tail(text(r, "id")),
+            when(r, "created_at"),
+            short(text(r, "title"), 90),
+        ]
+    };
+    println!("{}", out.ink.bold("Waiting for your answer"));
+    table(rows(&waiting).iter().map(row).collect(), "Nothing.");
+    if !rows(&waiting).is_empty() && ask::someone() {
+        eprintln!("{}", out.ink.quiet("To answer them: bragnan inbox --answer"));
+    }
+    println!("\n{}", out.ink.bold("Not read yet"));
+    table(rows(&news["items"]).iter().map(row).collect(), "Nothing.");
+    Ok(())
+}
+
+// ── Memory ──────────────────────────────────────────────────────────────────
+
+pub async fn memory_search(client: &mut Client, query: &str, out: Out) -> Result<()> {
+    let found = client
+        .post("/api/v1/memory/search", &json!({ "query": query }))
+        .await?;
+    let table = rows(&found["hits"])
+        .iter()
+        .map(|h| {
+            vec![
+                tail(text(h, "id")),
+                clean(text(h, "kind")),
+                short(text(h, "content"), 110),
+            ]
+        })
+        .collect();
+    out.list(&found, &["ID", "KIND", "WHAT"], table, "Nothing about this.");
+    Ok(())
+}
+
+pub async fn memory_list(client: &mut Client, limit: u32, out: Out) -> Result<()> {
+    let all = client.get(&format!("/api/v1/memory/items?limit={limit}")).await?;
+    let table = rows(&all)
+        .iter()
+        .map(|m| {
+            vec![
+                tail(text(m, "id")),
+                clean(text(m, "layer")),
+                short(text(m, "content"), 110),
+            ]
+        })
+        .collect();
+    out.list(&all, &["ID", "KIND", "WHAT"], table, "Nothing is remembered yet.");
+    Ok(())
+}
+
+pub async fn remember(client: &mut Client, content: &str, out: Out) -> Result<()> {
+    let kept = client
+        .post("/api/v1/memory/items", &json!({ "content": content }))
+        .await?;
+    out.done(&kept, "Remembered.");
+    Ok(())
+}
+
+pub async fn forget(client: &mut Client, said: &str, yes: bool, out: Out) -> Result<()> {
+    let all = client.get("/api/v1/memory/items?limit=200").await?;
+    let one = pick(rows(&all), said, "id", "content")?;
+    let what = short(text(one, "content"), 100);
+    if !yes && !ask::sure(&format!("Forget “{what}” for good?"))? {
+        return Ok(());
+    }
+    let gone = client
+        .call(
+            Method::DELETE,
+            &format!("/api/v1/memory/items/{}", part(text(one, "id"))),
+            None,
+        )
+        .await?;
+    out.done(&gone, "Forgotten.");
+    Ok(())
+}
+
+// ── Files ───────────────────────────────────────────────────────────────────
+
+/// The folder a path such as `Work/2027` names; none for the top.
+async fn folder(client: &mut Client, path: Option<&str>) -> Result<Option<String>> {
+    let mut at: Option<String> = None;
+    for name in path
+        .unwrap_or_default()
+        .split('/')
+        .map(str::trim)
+        .filter(|n| !n.is_empty())
+    {
+        let query = at
+            .as_deref()
+            .map(|id| format!("?folder_id={}", part(id)))
+            .unwrap_or_default();
+        let here = client.get(&format!("/api/v1/files{query}")).await?;
+        let next = pick(rows(&here["folders"]), name, "id", "name").context("no such folder")?;
+        at = Some(text(next, "id").to_owned());
+    }
+    Ok(at)
+}
+
+pub async fn files(
+    client: &mut Client,
+    path: Option<&str>,
+    search: Option<&str>,
+    trash: bool,
+    out: Out,
+) -> Result<()> {
+    let mut query = vec![format!("trash={trash}")];
+    if let Some(q) = search {
+        query.push(format!("q={}", part(q)));
+    }
+    if let Some(id) = folder(client, path).await? {
+        query.push(format!("folder_id={}", part(&id)));
+    }
+    let all = client.get(&format!("/api/v1/files?{}", query.join("&"))).await?;
+    let mut table: Vec<Vec<String>> = rows(&all["folders"])
+        .iter()
+        .map(|f| {
+            vec![
+                tail(text(f, "id")),
+                String::new(),
+                when(f, "created_at"),
+                short(text(f, "name"), 90) + "/",
+            ]
+        })
+        .collect();
+    table.extend(rows(&all["files"]).iter().map(|f| {
+        vec![
+            tail(text(f, "id")),
+            size(f["size"].as_i64().unwrap_or(0)),
+            when(f, "updated_at"),
+            short(text(f, "name"), 90),
+        ]
+    }));
+    out.list(&all, &["ID", "SIZE", "CHANGED", "NAME"], table, "No file here.");
+    Ok(())
+}
+
+/// A file by its id, the end of its id in the top folder, or its name anywhere.
+async fn file(client: &mut Client, said: &str) -> Result<Value> {
+    if said.len() == 36 && said.bytes().filter(|&b| b == b'-').count() == 4 {
+        return client.get(&format!("/api/v1/files/{}", part(said))).await;
+    }
+    let named = client.get(&format!("/api/v1/files?q={}", part(said))).await?;
+    if let Ok(one) = pick(rows(&named["files"]), said, "id", "name") {
+        return Ok(one.clone());
+    }
+    let mut among = rows(&named["files"]).to_vec();
+    among.extend_from_slice(rows(&client.get("/api/v1/files").await?["files"]));
+    pick(&among, said, "id", "name").cloned()
+}
+
+/// Sends a file of this computer.
+pub async fn send(client: &mut Client, from: &Path, name: Option<&str>, query: &str) -> Result<Value> {
+    let name = match name {
+        Some(name) => name,
+        None => from
+            .file_name()
+            .and_then(|n| n.to_str())
+            .context("this file has no name")?,
+    };
+    let bytes = tokio::fs::File::open(from)
+        .await
+        .with_context(|| from.display().to_string())?;
+    ensure!(
+        !bytes.metadata().await?.is_dir(),
+        "{} is a folder",
+        from.display()
+    );
+    let path = format!("/api/v1/files/upload?name={}{query}", part(name));
+    let answer = client
+        .request(Method::POST, &path)
+        .await?
+        .header("content-type", "application/octet-stream")
+        .body(bytes)
+        .send()
+        .await
+        .context("the file could not be sent")?;
+    Ok(checked(answer).await?.json().await?)
+}
+
+pub async fn put(client: &mut Client, from: &[PathBuf], to: Option<&str>, out: Out) -> Result<()> {
+    let folder = folder(client, to).await?;
+    let query = folder
+        .map(|id| format!("&folder_id={}", part(&id)))
+        .unwrap_or_default();
+    for path in from {
+        let kept = send(client, path, None, &query).await?;
+        out.done(
+            &kept,
+            &format!("{}  {}", tail(text(&kept, "id")), clean(text(&kept, "name"))),
+        );
+    }
+    Ok(())
+}
+
+/// Writes a file of the instance here, piece by piece.
+async fn fetch(client: &mut Client, file: &Value, to: &mut dyn std::io::Write) -> Result<()> {
+    let path = format!("/api/v1/files/{}/content?download=true", part(text(file, "id")));
+    let answer = checked(client.request(Method::GET, &path).await?.send().await?).await?;
+    let mut body = answer.bytes_stream();
+    while let Some(piece) = body.next().await {
+        to.write_all(&piece.context("the file stopped coming")?)?;
+    }
+    Ok(to.flush()?)
+}
+
+/// Its name, without what would write it elsewhere than in the folder given.
+fn name_here(file: &Value) -> String {
+    let name = clean(text(file, "name")).replace(['/', '\\', '\n', '\t'], "_");
+    match name.trim() {
+        "" | "." | ".." => "file".to_owned(),
+        name => name.to_owned(),
+    }
+}
+
+pub async fn get(client: &mut Client, said: &str, to: Option<&Path>, force: bool, out: Out) -> Result<()> {
+    let file = file(client, said).await?;
+    if to == Some(Path::new("-")) {
+        return fetch(client, &file, &mut std::io::stdout().lock()).await;
+    }
+    let to = match to {
+        Some(folder) if folder.is_dir() => folder.join(name_here(&file)),
+        Some(path) => path.to_owned(),
+        None => PathBuf::from(name_here(&file)),
+    };
+    ensure!(
+        force || !to.exists(),
+        "{} is already here: --force writes over it",
+        to.display()
+    );
+    // Under its name only once it is whole.
+    let mut beside = to.clone().into_os_string();
+    beside.push(".part");
+    let beside = PathBuf::from(beside);
+    let mut local = std::fs::File::create(&beside).with_context(|| to.display().to_string())?;
+    if let Err(e) = fetch(client, &file, &mut local).await {
+        std::fs::remove_file(&beside).ok();
+        return Err(e);
+    }
+    std::fs::rename(&beside, &to)?;
+    out.done(&file, &format!("Saved as {}", to.display()));
+    Ok(())
+}
+
+/// The largest text the editor of the app opens too (`bragnan_files::MAX_EDIT_BYTES`).
+const MAX_EDIT_BYTES: i64 = 1024 * 1024;
+
+/// Opens a text file in the person's own editor, and saves what they changed as a new version.
+pub async fn edit(client: &mut Client, said: &str, out: Out) -> Result<()> {
+    let file = file(client, said).await?;
+    ensure!(
+        file["size"].as_i64().unwrap_or(0) <= MAX_EDIT_BYTES,
+        "this file is too large to edit here: use `files get` and `files put`"
+    );
+    let folder = std::env::temp_dir().join(format!(
+        "bragnan-edit-{}-{}",
+        std::process::id(),
+        time::OffsetDateTime::now_utc().unix_timestamp_nanos()
+    ));
+    let mut maker = std::fs::DirBuilder::new();
+    #[cfg(unix)]
+    std::os::unix::fs::DirBuilderExt::mode(&mut maker, 0o700);
+    maker.create(&folder)?;
+    let here = folder.join(name_here(&file));
+    let saved = edited(client, &file, &here).await;
+    match saved {
+        Ok(None) => eprintln!("Nothing changed."),
+        Ok(Some(new)) => out.done(&new, &format!("Saved: version {}.", new["current_version"])),
+        Err(e) => {
+            // What was written is never lost.
+            if here.exists() {
+                eprintln!("Your text is kept in {}", here.display());
+            }
+            if e.downcast_ref::<Refused>().is_some_and(|r| r.status == 409) {
+                bail!("the file changed while you were editing it: nothing was saved over it");
+            }
+            return Err(e);
+        }
+    }
+    std::fs::remove_dir_all(&folder).ok();
+    Ok(())
+}
+
+async fn edited(client: &mut Client, file: &Value, here: &Path) -> Result<Option<Value>> {
+    let mut before = Vec::new();
+    fetch(client, file, &mut before).await?;
+    ensure!(
+        std::str::from_utf8(&before).is_ok_and(|t| !t.contains('\0')),
+        "this is not a text file: `files get` takes it to this computer"
+    );
+    store::private().open(here)?.write_all(&before)?;
+    let name = |v: &str| std::env::var(v).ok().filter(|e| !e.trim().is_empty());
+    let editor = name("VISUAL")
+        .or_else(|| name("EDITOR"))
+        .unwrap_or_else(|| "vi".into());
+    let mut words = editor.split_whitespace();
+    let program = words.next().unwrap_or("vi");
+    let ended = Command::new(program)
+        .args(words)
+        .arg(here)
+        .status()
+        .with_context(|| format!("{program} could not be opened: set EDITOR to your editor"))?;
+    ensure!(
+        ended.success(),
+        "the editor ended with an error: nothing was saved"
+    );
+    if std::fs::read(here)? == before {
+        return Ok(None);
+    }
+    let query = format!(
+        "&replace={}&base={}",
+        part(text(file, "id")),
+        file["current_version"]
+    );
+    // The name stays the one of the instance, whatever this computer could write.
+    let sent = send(client, here, Some(text(file, "name")), &query).await?;
+    Ok(Some(sent))
+}
+
+pub async fn trash(client: &mut Client, said: &str, out: Out) -> Result<()> {
+    let file = file(client, said).await?;
+    let gone = client
+        .call(
+            Method::DELETE,
+            &format!("/api/v1/files/{}", part(text(&file, "id"))),
+            None,
+        )
+        .await?;
+    out.done(&gone, &format!("In the trash: {}", clean(text(&file, "name"))));
+    Ok(())
+}
+
+// ── Tasks ───────────────────────────────────────────────────────────────────
+
+pub async fn tasks(client: &mut Client, search: Option<&str>, all: bool, out: Out) -> Result<()> {
+    let search = search.map(|q| format!("&q={}", part(q))).unwrap_or_default();
+    let mut tasks = client
+        .get(&format!("/api/v1/tasks?sort=due&limit=200{search}"))
+        .await?;
+    if !all && let Some(list) = tasks.as_array_mut() {
+        list.retain(|t| !matches!(text(t, "status"), "done" | "cancelled"));
+    }
+    let table = rows(&tasks)
+        .iter()
+        .map(|t| {
+            let due = when(t, "due_at");
+            let due = if t["due_has_time"] == true {
+                due
+            } else {
+                due.chars().take(10).collect()
+            };
+            vec![
+                tail(text(t, "id")),
+                clean(text(t, "status")).replace('_', " "),
+                due,
+                short(text(t, "title"), 90),
+            ]
+        })
+        .collect();
+    out.list(&tasks, &["ID", "STATE", "DUE", "TASK"], table, "No task here.");
+    Ok(())
+}
+
+pub async fn task_add(
+    client: &mut Client,
+    title: &str,
+    due: Option<&str>,
+    notes: Option<&str>,
+    out: Out,
+) -> Result<()> {
+    let mut body = json!({ "title": title });
+    if let Some(due) = due {
+        body["due"] = due.into();
+    }
+    if let Some(notes) = notes {
+        body["notes"] = notes.into();
+    }
+    let task = client.post("/api/v1/tasks", &body).await?;
+    out.done(&task, &format!("Added: {}", tail(text(&task, "id"))));
+    Ok(())
+}
+
+pub async fn task_state(client: &mut Client, said: &str, state: &str, out: Out) -> Result<()> {
+    let all = client.get("/api/v1/tasks?limit=200&sort=updated").await?;
+    let one = pick(rows(&all), said, "id", "title")?;
+    let path = format!("/api/v1/tasks/{}", part(text(one, "id")));
+    let task = client
+        .call(Method::PATCH, &path, Some(&json!({ "status": state })))
+        .await?;
+    out.done(
+        &task,
+        &format!("{}: {}", short(text(&task, "title"), 80), state.replace('_', " ")),
+    );
+    Ok(())
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn one_is_found_by_what_people_say() {
+        let all = json!([
+            { "id": "01900000-0000-7000-8000-0000aaaa1111", "name": "Report" },
+            { "id": "01900000-0000-7000-8000-0000aaaa2222", "name": "Report 2027" },
+            { "id": "01900000-0000-7000-8000-0000aaaa3333", "name": "Trip to Rome" },
+        ]);
+        let found = |said: &str| pick(rows(&all), said, "id", "name").map(|v| text(v, "name").to_owned());
+        assert_eq!(found("Report").unwrap(), "Report");
+        assert_eq!(found("aaaa2222").unwrap(), "Report 2027");
+        assert_eq!(found("rome").unwrap(), "Trip to Rome");
+        assert_eq!(
+            found("01900000-0000-7000-8000-0000aaaa3333").unwrap(),
+            "Trip to Rome"
+        );
+        let several = found("rep").unwrap_err().to_string();
+        assert!(
+            several.contains("2 match") && several.contains("aaaa1111"),
+            "{several}"
+        );
+        assert!(found("paris").is_err() && found(" ").is_err());
+    }
+
+    #[test]
+    fn a_file_is_written_where_it_was_asked() {
+        for (name, here) in [
+            ("../../.bashrc", ".._.._.bashrc"),
+            ("..", "file"),
+            ("a\x1b[2J.txt", "a[2J.txt"),
+            ("", "file"),
+        ] {
+            assert_eq!(name_here(&json!({ "name": name })), here);
+        }
+    }
+
+    #[test]
+    fn json_stays_json_and_drives_nothing() {
+        let value = json!({ "a": "x\u{9b}2J\u{202e}\x1b[1m\n" });
+        let out = json_text(&value);
+        assert!(
+            !out.contains('\u{9b}') && !out.contains('\u{202e}') && !out.contains('\x1b'),
+            "{out}"
+        );
+        assert_eq!(serde_json::from_str::<Value>(&out).unwrap(), value);
+    }
+}
