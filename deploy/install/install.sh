@@ -1602,9 +1602,18 @@ wait_healthy() { # seconds [service...]
   done
 }
 
+# Compose does not see that the text of a mounted file changed, and a running container keeps the copy it
+# was created with: a new Caddyfile needs a new container.
+reload_caddy() {
+  has_profile tls || return 0
+  dc exec -T caddy cat /etc/caddy/Caddyfile 2>/dev/null | cmp -s - "$DIR/Caddyfile" && return 0
+  dc up -d --no-deps --force-recreate caddy >/dev/null 2>&1 || warn "Caddy did not take its new Caddyfile: cd $DIR && docker compose up -d --force-recreate caddy"
+}
+
 bring_up() { # pull policy, seconds: yes when every service runs, and still does a moment later
   step "Starting Bragnan"
   dc up -d --quiet-pull --pull "$1" --remove-orphans || return 1
+  reload_caddy
   wait_healthy "$2" || { dc ps -a >&2 || true; return 1; }
   # A service without a health check (the worker) counts as running the instant it starts.
   sleep 5

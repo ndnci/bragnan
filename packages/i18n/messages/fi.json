@@ -7985,7 +7985,8 @@
       "title": "Verkko ja luottamus",
       "intro": "Bragnan tavoittaa vain julkisia osoitteita, joten kukaan ei voi käyttää sitä verkkosi tarkasteluun. Listaa tähän verkkosi palvelimet, joihin se voi ottaa yhteyttä, ja luotetut julkaisijat.",
       "private": "Verkkosi palvelimet",
-      "trusted": "Sovellusten luotetut lähteet"
+      "trusted": "Sovellusten luotetut lähteet",
+      "proxies": "Välityspalvelimet"
     },
     "units": {
       "google": {
@@ -8457,6 +8458,15 @@
       "push_contact": {
         "name": "Yhteystieto selainilmoituksia varten",
         "about": "Palvelut, jotka välittävät ilmoituksia selaimille (Google, Mozilla, Apple), käyttävät sitä tavoittaakseen sinut, kun jokin on vialla. Osoite, kuten mailto:you@example.com tai https://example.com. Tyhjänä Bragnan antaa oman osoitteensa."
+      },
+      "trusted_proxies": {
+        "name": "Bragnanin edessä olevat välityspalvelimet",
+        "about": "Bragnanin edessä oleva välityspalvelin piilottaa jokaisen vierailijan osoitteen oman taakseen ja välittää todellisen osoitteen eteenpäin. Bragnan luottaa vain niihin välityspalvelimiin, jotka määrität tässä luotetuiksi. Se tarvitsee todellisen osoitteen istuntolistaa ja kirjautumisyritysten rajoituksia varten. Palvelimen omassa yksityisverkossa oleviin välityspalvelimiin luotetaan aina.",
+        "cloudflare": "Cloudflare",
+        "cloudflareHint": "Sen palvelimet tunnistetaan niiden julkaistujen osoitteiden perusteella. Mikään ei muutu, jos verkkotunnuksesi ei käytä Cloudflarea.",
+        "networks": "Muut välityspalvelimet",
+        "networksHint": "Omien välityspalvelimiesi ja kuormantasaajiesi julkiset osoitteet tai verkot. Jokainen tässä listattu voi kertoa, keneltä pyyntö tulee.",
+        "example": "203.0.113.0/24"
       },
       "private_mail": {
         "name": "Sähköpostipalvelimet",

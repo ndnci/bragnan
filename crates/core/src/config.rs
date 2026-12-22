@@ -6,6 +6,7 @@
 use std::{fmt, net::SocketAddr, path::PathBuf, str::FromStr};
 
 use crate::platform::{CLAMAV_ADDR, LOCAL_MODELS_URL, SANDBOX_URL, Service, VOICE_URL};
+use crate::proxies::{Network, TrustedProxies};
 use crate::redact::Secret;
 
 /// Runtime mode. Fake providers and demo seeding are only allowed in `Demo` and `Test` (ADR-0007).
@@ -253,6 +254,9 @@ pub struct Config {
     pub updates: Option<UpdateConfig>,
     /// Trust `X-Forwarded-For` (only when the API sits behind a reverse proxy you control).
     pub trust_proxy_headers: bool,
+    /// The proxies believed in that header, besides those on the private network: Cloudflare's
+    /// (`BRAGNAN_TRUST_CLOUDFLARE`) and one's own (`BRAGNAN_TRUSTED_PROXIES`, comma-separated).
+    pub trusted_proxies: TrustedProxies,
     /// Requests per minute that one client address may make to the API; 0 turns the limit off.
     pub api_rate_limit: u32,
     /// Lifetime of web sessions.
@@ -1235,6 +1239,10 @@ impl Config {
             updates(&get)?
         };
         let trust_proxy_headers = parse_or(&get, "BRAGNAN_TRUST_PROXY_HEADERS", false)?;
+        let trusted_proxies = TrustedProxies {
+            cloudflare: parse_or(&get, "BRAGNAN_TRUST_CLOUDFLARE", true)?,
+            networks: networks_from(&get, "BRAGNAN_TRUSTED_PROXIES")?,
+        };
         let api_rate_limit: u32 = parse_or(&get, "BRAGNAN_API_RATE_LIMIT", 1200)?;
         let session_hours: i64 = parse_or(&get, "BRAGNAN_SESSION_TTL_HOURS", 24 * 14)?;
         let device_days: i64 = parse_or(&get, "BRAGNAN_DEVICE_TTL_DAYS", 90)?;
@@ -1506,6 +1514,7 @@ impl Config {
             requests: RequestLimits::from_env(&get)?,
             updates,
             trust_proxy_headers,
+            trusted_proxies,
             api_rate_limit,
             session_ttl: time::Duration::hours(session_hours),
             device_ttl: time::Duration::days(device_days),
@@ -3322,6 +3331,24 @@ fn origins_from(
 }
 
 /// A comma-separated list of `host:port` pairs, lowercased (IPv6 hosts in brackets).
+fn networks_from(
+    get: &impl Fn(&str) -> Option<String>,
+    key: &'static str,
+) -> Result<Vec<Network>, ConfigError> {
+    get(key)
+        .unwrap_or_default()
+        .split(',')
+        .map(str::trim)
+        .filter(|raw| !raw.is_empty())
+        .map(|raw| {
+            raw.parse().map_err(|()| ConfigError::Invalid {
+                key,
+                reason: format!("'{raw}': expected an address or a network such as 203.0.113.0/24"),
+            })
+        })
+        .collect()
+}
+
 fn host_ports_from(
     get: &impl Fn(&str) -> Option<String>,
     key: &'static str,
@@ -3566,6 +3593,24 @@ mod tests {
         for bad in ["old-box.lan", "old-box.lan:0", "a b:22"] {
             assert!(cfg(bad).is_err(), "{bad}");
         }
+    }
+
+    #[test]
+    fn trusted_proxies_are_checked() {
+        let cfg = |cloudflare: &str, networks: &str| {
+            Config::from_lookup(|k| match k {
+                "BRAGNAN_PUBLIC_URL" => Some("https://b.example.test".into()),
+                "DATABASE_URL" => Some("postgres://localhost/x".into()),
+                "BRAGNAN_TRUST_CLOUDFLARE" => Some(cloudflare.into()),
+                "BRAGNAN_TRUSTED_PROXIES" => Some(networks.into()),
+                _ => None,
+            })
+        };
+        let c = cfg("false", "198.51.100.7, 2001:db8::/32").unwrap_or_else(|e| panic!("{e}"));
+        assert!(!c.trusted_proxies.cloudflare);
+        assert_eq!(c.trusted_proxies.networks.len(), 2);
+        assert!(cfg("", "").is_ok_and(|c| c.trusted_proxies.cloudflare));
+        assert!(cfg("true", "0.0.0.0/0").is_err());
     }
 
     #[test]

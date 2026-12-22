@@ -7985,7 +7985,8 @@
       "title": "Rede e confiança",
       "intro": "O Bragnan só alcança endereços públicos, para que ninguém o possa usar para explorar a sua rede. Liste aqui os servidores da sua rede que ele pode alcançar e os editores em que confia.",
       "private": "Servidores na sua rede",
-      "trusted": "Fontes fidedignas de aplicações"
+      "trusted": "Fontes fidedignas de aplicações",
+      "proxies": "Proxies"
     },
     "units": {
       "google": {
@@ -8457,6 +8458,15 @@
       "push_contact": {
         "name": "Contacto para notificações do navegador",
         "about": "Os serviços que transportam notificações para navegadores (Google, Mozilla, Apple) utilizam-no para o contactar quando algo está errado. Um endereço como mailto:you@example.com ou https://example.com. Quando vazio, o Bragnan fornece o seu próprio endereço."
+      },
+      "trusted_proxies": {
+        "name": "Proxies à frente do Bragnan",
+        "about": "Um proxy à frente do Bragnan oculta o endereço de cada visitante por trás do seu próprio e transmite o real adiante. O Bragnan acredita apenas nos proxies em que confia. Precisa do endereço real para a lista de sessões e para os limites de tentativas de início de sessão. Proxies na rede privada do servidor são sempre confiáveis.",
+        "cloudflare": "Cloudflare",
+        "cloudflareHint": "Os seus servidores são reconhecidos pelos seus endereços publicados. Nada muda quando o seu domínio não usa Cloudflare.",
+        "networks": "Outros proxies",
+        "networksHint": "Endereços públicos, ou redes, dos seus próprios proxies e balanceadores de carga. Quem estiver listado aqui pode dizer de quem é o pedido.",
+        "example": "203.0.113.0/24"
       },
       "private_mail": {
         "name": "Servidores de correio eletrónico",

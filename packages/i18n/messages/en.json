@@ -7985,7 +7985,8 @@
       "title": "Network and trust",
       "intro": "Bragnan only reaches public addresses, so that nobody can use it to look around your network. List here the servers of your network it may reach, and the publishers you trust.",
       "private": "Servers on your network",
-      "trusted": "Trusted sources of apps"
+      "trusted": "Trusted sources of apps",
+      "proxies": "Proxies"
     },
     "units": {
       "google": {
@@ -8457,6 +8458,15 @@
       "push_contact": {
         "name": "Contact for browser notifications",
         "about": "The services that carry notifications to browsers (Google, Mozilla, Apple) use it to reach you when something is wrong. An address such as mailto:you@example.com or https://example.com. When empty, Bragnan gives its own address."
+      },
+      "trusted_proxies": {
+        "name": "Proxies in front of Bragnan",
+        "about": "A proxy in front of Bragnan hides the address of each visitor behind its own, and passes the real one along. Bragnan believes only the proxies you trust here. It needs the real address for the list of sessions and for the limits on sign-in attempts. Proxies on the server’s own private network are always trusted.",
+        "cloudflare": "Cloudflare",
+        "cloudflareHint": "Its servers are recognised by their published addresses. Nothing changes when your domain does not use Cloudflare.",
+        "networks": "Other proxies",
+        "networksHint": "Public addresses, or networks, of your own proxies and load balancers. Whoever is listed here can say who a request comes from.",
+        "example": "203.0.113.0/24"
       },
       "private_mail": {
         "name": "Mail servers",
