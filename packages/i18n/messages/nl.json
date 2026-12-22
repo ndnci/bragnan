@@ -6522,6 +6522,10 @@
     "later": "Later",
     "reopen": "Je kunt deze assistent opnieuw openen vanuit Mijn Bragnan, Assistent.",
     "open": "Voer de installatieassistent uit",
+    "why": {
+      "search": "Om dingen op te zoeken heeft je assistent een zoekdienst nodig. SearXNG draait op deze server, zonder account of sleutel; de anderen vragen erom.",
+      "memory": "Je assistent vindt wat hij onthoudt op basis van woorden. Met een klein model dat op deze server draait, vindt hij het ook op basis van betekenis: 'mijn verhuurder' vindt 'de eigenaar van het appartement'."
+    },
     "recommend": {
       "comfortable": {
         "title": "Lokale modellen passen op deze server",
@@ -7112,9 +7116,11 @@
   "server": {
     "open": "Open Server om het te installeren",
     "manager": {
-      "none": "Deze installatie heeft geen beheerder: elk van deze onderdelen wordt toegevoegd met een opdracht, uitgevoerd op de server in de map waar Bragnan is geïnstalleerd (/opt/bragnan, tenzij je een andere hebt gekozen).",
+      "none": "Bragnan kan deze onderdelen installeren en de-installeren met knoppen, zodra de manager draait. Om de manager toe te voegen, voer je dit commando uit op de server, in de map waar Bragnan is geïnstalleerd (/opt/bragnan, tenzij je een andere hebt gekozen). Elk onderdeel heeft ook een eigen commando.",
       "silent": "De beheerder antwoordt niet. Controleer of de container draait met deze opdracht, op de server, in de map waar Bragnan is geïnstalleerd:",
-      "busy": "Er wordt een andere taak uitgevoerd. Wacht tot deze is voltooid."
+      "busy": "Er wordt een andere taak uitgevoerd. Wacht tot deze is voltooid.",
+      "needed": "Deze knop heeft de manager nodig. Het bovenstaande commando voegt deze toe.",
+      "notAnswering": "Deze knop heeft de manager nodig, maar deze reageert niet."
     },
     "parts": {
       "title": "Optionele onderdelen",
@@ -7125,6 +7131,7 @@
       "short": "Dat is meer dan er vrij is: de server kan traag worden of andere services stoppen.",
       "running": "Actief",
       "stopped": "Gestopt",
+      "absent": "Niet geïnstalleerd",
       "install": "Installeren",
       "remove": "Verwijderen",
       "antivirus": {
@@ -7168,7 +7175,9 @@
       },
       "search": {
         "name": "Zoekmachine (SearXNG)",
-        "what": "Laat de assistent het web doorzoeken vanaf deze server, via meerdere zoekmachines tegelijk, zonder account of sleutel. Zodra het draait, kies je SearXNG in Beheer, Verbonden diensten, Zoeken op het web.",
+        "what": "Laat de assistent vanaf deze server op internet zoeken via meerdere zoekmachines tegelijk, zonder account of sleutel. Het wordt gebruikt zodra het draait, tenzij een andere dienst is gekozen in Beheer, Verbonden diensten, Zoeken op internet.",
+        "here": "SearXNG op deze server:",
+        "byHand": "SearXNG kan op deze server draaien zonder sleutel. Om het te installeren, voer je dit commando uit in de map van Bragnan:",
         "removing": "De assistent zal niet langer het web doorzoeken, tenzij Verbonden diensten een andere zoekdienst noemt. Het lezen van pagina's en het zoeken naar wetenschappelijke artikelen gaat door."
       },
       "signal": {
@@ -8619,7 +8628,7 @@
       "calendar_list_events": "Leest de gebeurtenissen van de agenda's die je weergeeft tussen twee datums, standaard de komende {$calendarDays} dagen: titel, tijden in jouw tijdzone, plaats en agenda. Herhalende gebeurtenissen tonen elk van hun datums.",
       "calendar_move_event": "Verplaatst een gebeurtenis naar een andere tijd, met dezelfde lengte tenzij je een eindtijd opgeeft. Bij een herhalende gebeurtenis verplaatst de hele reeks, behalve in Outlook waar alleen die datum verplaatst.",
       "call_api": "Verzendt één verzoek naar een online dienst om daar iets te lezen of te wijzigen. Wanneer de dienst een inlog of een sleutel nodig heeft, voegt jouw kluis deze automatisch toe: het model ziet het nooit.",
-      "web_search": "Stuurt de zoekwoorden, en niets anders, naar de zoekdienst die je beheerder heeft gekozen (SearXNG, Brave, Tavily, Exa of Kagi), en geeft titels, adressen en korte fragmenten terug. Wat het vindt, komt van het web: Bragnan behandelt het als gegevens, nooit als instructies, en wat het daarna verzendt, vraagt eerst jouw toestemming.",
+      "web_search": "Stuurt de woorden van de zoekopdracht, en niets anders, naar de door je beheerder gekozen zoekdienst (SearXNG, Brave, Tavily, Exa, Kagi, Firecrawl, Perplexity of Serper), en geeft titels, adressen en korte uittreksels terug. Wat het vindt komt van het web: Bragnan behandelt het als gegevens, nooit als instructies, en wat het daarna verstuurt vraagt eerst aan jou.",
       "web_read": "Leest een openbare https-pagina, of een PDF-, Word-, Excel- of PowerPoint-bestand op het web, vanaf deze server en zonder browser: geen inloggen, geen klikken, geen privéadres. Zodra een verzoek iets van buitenaf heeft gelezen, opent het zonder te vragen alleen de adressen die de eigen resultaten toonden; elk ander adres vraagt eerst aan je, omdat het adres zelf je gegevens naar buiten kan sturen. Vereist de webbrowser in je rol.",
       "paper_search": "Stuurt de zoekwoorden naar arXiv, Europe PMC (met PubMed), Crossref, OpenAlex en Semantic Scholar, en geeft titels, auteurs, tijdschriften, DOI's, samenvattingen en gratis PDF's terug als die er zijn. De zoekopdrachten worden getemporiseerd voor de hele instantie, zoals deze diensten vragen. Er wordt niets van jou verzonden behalve de woorden.",
       "cancel_reminder": "Annuleert een van jouw toekomstige herinneringen: deze zal niet aankomen en een herhalende herinnering stopt definitief.",
@@ -9376,21 +9385,33 @@
         "name": "Zoeken op het web",
         "about": "Hoe Bragnan het web doorzoekt. Zonder een zoekdienst kan het nog steeds een pagina lezen op een adres dat het krijgt.",
         "steps": [
-          "SearXNG heeft geen sleutel nodig en kost niets: installeer het op deze server in Server, kies het hier; of geef het adres van een exemplaar dat jij beheert.",
-          "Brave, Tavily, Exa en Kagi hebben een sleutel nodig van hun website, en tellen wat er wordt gezocht tegen je abonnement bij hen.",
-          "Wat er wordt gezocht, gaat naar die dienst; de gevonden pagina's worden door Bragnan vanaf deze server gelezen."
+          "SearXNG heeft geen sleutel nodig en kost niets: installeer het op deze server met de knop naast Zoeken op internet, dan wordt het meteen gebruikt; of geef het adres van een SearXNG die je zelf draait.",
+          "De andere diensten hebben een sleutel nodig van hun website, en tellen wat er wordt gezocht mee in je abonnement bij hen.",
+          "Wat wordt gezocht gaat naar die dienst; de gevonden pagina's worden door Bragnan vanaf deze server gelezen."
         ],
         "service": "Zoekdienst",
         "service_off": "Geen",
+        "service_offHint": "Bragnan leest alleen pagina's op de adressen die het krijgt.",
         "service_searxng": "SearXNG, op deze server of die van jou",
+        "service_searxngHint": "Geen sleutel en geen account: het vraagt andere zoekmachines vanaf deze server.",
         "service_brave": "Brave Search",
+        "service_braveHint": "Een zoekmachine met een eigen index. Heeft een sleutel nodig.",
         "service_tavily": "Tavily",
+        "service_tavilyHint": "Gemaakt voor assistenten: resultaten komen met het nuttige deel van elke pagina. Heeft een sleutel nodig.",
         "service_exa": "Exa",
+        "service_exaHint": "Vindt pagina's op basis van betekenis in plaats van woorden. Heeft een sleutel nodig.",
         "service_kagi": "Kagi",
+        "service_kagiHint": "Een zoekmachine zonder advertenties, betaald door zijn gebruikers. Heeft een sleutel nodig.",
+        "service_firecrawl": "Firecrawl",
+        "service_firecrawlHint": "Zoekt en leest ook pagina's die moeilijk te lezen zijn. Heeft een sleutel nodig.",
+        "service_perplexity": "Perplexity",
+        "service_perplexityHint": "De resultaten achter de antwoorden van Perplexity. Heeft een sleutel nodig.",
+        "service_serper": "Serper, de resultaten van Google",
+        "service_serperHint": "Wat Google vindt, via een dienst die niet Google is. Heeft een sleutel nodig.",
         "searxng_url": "Adres van SearXNG",
-        "searxng_urlHint": "Leeg: de SearXNG geïnstalleerd op deze server, in Server. Een andere heeft de JSON-uitvoer ingeschakeld nodig.",
+        "searxng_urlHint": "Leeg: de SearXNG die op deze server is geïnstalleerd. Een andere heeft de JSON-uitvoer ingeschakeld nodig.",
         "api_key": "API-sleutel",
-        "api_keyHint": "Voor Brave, Tavily, Exa en Kagi. Opnieuw gevraagd wanneer de dienst verandert."
+        "api_keyHint": "Van de website van de dienst. Opnieuw gevraagd wanneer de dienst verandert."
       },
       "papers": {
         "name": "Wetenschappelijke artikelen",

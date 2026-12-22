@@ -35,7 +35,8 @@ It asks what it needs on the terminal, even when piped:
    is stopped, and later to install `age` for encrypted backups. Nothing is installed without a
    yes, or `--install-deps`.
 3. **The optional parts**: the [code sandbox](sandbox.md), the [search engine](web-search.md) of the
-   assistant, [models that run on this server](local-models.md), how much the assistant does
+   assistant, the [model that searches memories by meaning](local-embeddings.md), [models that run on this
+   server](local-models.md), how much the assistant does
    [without asking](../guide/autonomy.md) and the [science kits](kits.md). Each can be added or changed later.
 4. **The first administrator**, by default: email, name and a password typed without echo.
    Answer no to get a one-time setup link and create the account in the browser instead.
@@ -51,6 +52,9 @@ curl -fsSL @INSTALL_URL@ |
   sudo bash -s -- --domain bragnan.example.org --install-deps --yes \
     --admin-email you@example.org --admin-name "Your name" --admin-password-file /root/bragnan-password
 ```
+
+With `--yes`, a first install takes the search engine, which needs no account; `--no-search` leaves it out. The model of
+memory search is a download of about 118 MB: it only comes with `--memory-search`.
 
 ::: details Check before you run (recommended for a production server)
 Each release publishes `install.sh`, the deployment files `bragnan-deploy-<version>.tar.gz` and

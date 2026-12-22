@@ -63,6 +63,11 @@ async fn instance() -> Instance {
 }
 
 async fn instance_with(sandbox: String) -> Instance {
+    instance_told(sandbox, &[]).await
+}
+
+/// The same, with what the installer wrote for it.
+async fn instance_told(sandbox: String, told: &'static [(&'static str, &'static str)]) -> Instance {
     let db = fresh_db().await;
     let storage = std::env::temp_dir().join(format!("bragnan-kits-{}", Uuid::now_v7()));
     let cfg = Config::from_lookup(move |k| match k {
@@ -72,7 +77,10 @@ async fn instance_with(sandbox: String) -> Instance {
         "BRAGNAN_STORAGE_DIR" => Some(storage.to_string_lossy().into_owned()),
         "BRAGNAN_SANDBOX_URL" => Some(sandbox.clone()),
         "BRAGNAN_SANDBOX_TOKEN" => Some(bragnan_sandbox::testing::TOKEN.to_owned()),
-        _ => None,
+        _ => told
+            .iter()
+            .find(|(name, _)| *name == k)
+            .map(|(_, v)| (*v).to_owned()),
     })
     .expect("config");
     let envelope = bragnan_vault::Envelope::new(Arc::new(bragnan_vault::Keyring::from_key(1, [8u8; 32])));
@@ -207,4 +215,32 @@ async fn a_controller_slow_to_measure_the_disk_does_not_hold_the_screen() {
     assert_eq!(v["workshop"]["ready"], json!(true));
     assert_eq!(v["free_bytes"], Value::Null);
     assert!(!v["kits"].as_array().unwrap().is_empty());
+}
+
+async fn model_downloads(db: &Db) -> i64 {
+    sqlx::query_scalar("SELECT count(*) FROM jobs WHERE kind = $1")
+        .bind(bragnan_agent::embedding_models::INSTALL_KIND)
+        .fetch_one(db.system())
+        .await
+        .unwrap()
+}
+
+/// What was chosen in the installer reaches an instance whose first account is made in the browser.
+#[tokio::test]
+async fn the_first_account_brings_what_the_installer_was_told() {
+    let sandbox = || "http://127.0.0.1:9".to_owned();
+    let told = instance_told(
+        sandbox(),
+        &[
+            ("BRAGNAN_INSTALL_KITS", "data"),
+            ("BRAGNAN_INSTALL_MEMORY_SEARCH", "on"),
+        ],
+    )
+    .await;
+    assert_eq!(told.row("data").await.as_deref(), Some("waiting"));
+    assert_eq!(model_downloads(&told.db).await, 1);
+
+    let nothing = instance_with(sandbox()).await;
+    assert_eq!(nothing.row("data").await, None);
+    assert_eq!(model_downloads(&nothing.db).await, 0);
 }

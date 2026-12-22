@@ -1,7 +1,7 @@
 "use client";
 
 import { Alert, Button, NumberInput, PasswordInput, Switch, Textarea, TextInput } from "@mantine/core";
-import { IconExternalLink } from "@tabler/icons-react";
+import { IconExternalLink, IconWorldOff } from "@tabler/icons-react";
 import { ApiError } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
@@ -13,7 +13,9 @@ import {
   type InstanceSettingField,
   type InstanceSettings,
 } from "@/lib/api";
+import { ServiceMark } from "../../BrandLogo";
 import { CopyIcon } from "../../Copy";
+import { searchBrands } from "@/lib/brands";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import {
   draftOf,
@@ -266,6 +268,16 @@ function Steps({ setting: { id } }: { setting: InstanceSetting }) {
   );
 }
 
+/** The logo of a service among the choices. */
+function choiceIcon(unit: string, choice: string, name: string) {
+  if (unit !== "web_search") return undefined;
+  return choice in searchBrands ? (
+    <ServiceMark brand={searchBrands[choice]} name={name} />
+  ) : (
+    <IconWorldOff size={18} stroke={1.6} className="shrink-0" aria-hidden="true" />
+  );
+}
+
 function Field({
   setting: { id },
   field: f,
@@ -328,7 +340,12 @@ function Field({
           {...common}
           description={hint}
           allowDeselect={false}
-          data={f.choices.map((c) => ({ value: c, label: text(`${f.name}_${c}`) ?? c }))}
+          data={f.choices.map((c) => ({
+            value: c,
+            label: text(`${f.name}_${c}`) ?? c,
+            hint: text(`${f.name}_${c}Hint`),
+            icon: choiceIcon(id, c, text(`${f.name}_${c}`) ?? c),
+          }))}
           value={value}
           onChange={(v) => v && onChange(v)}
         />

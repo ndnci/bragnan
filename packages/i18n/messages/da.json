@@ -6522,6 +6522,10 @@
     "later": "Senere",
     "reopen": "Du kan åbne denne assistent igen fra Min Bragnan, Assistent.",
     "open": "Kør opsætningsassistenten",
+    "why": {
+      "search": "For at slå ting op, har din assistent brug for en søgetjeneste. SearXNG kører på denne server uden konto eller nøgle; de andre kræver en.",
+      "memory": "Din assistent finder, hvad den husker, via ord. Med en lille model, der kører på denne server, finder den det også via betydning: 'min udlejer' finder 'ejeren af lejligheden'."
+    },
     "recommend": {
       "comfortable": {
         "title": "Lokale modeller passer på denne server",
@@ -7112,9 +7116,11 @@
   "server": {
     "open": "Åbn Server for at installere det",
     "manager": {
-      "none": "Denne installation har ingen manager: hver af disse dele tilføjes med en kommando, der køres på serveren i den mappe, hvor Bragnan blev installeret (/opt/bragnan, medmindre du valgte en anden).",
+      "none": "Bragnan kan installere og afinstallere disse dele med knapper, når dens manager kører. For at tilføje manageren skal du køre denne kommando på serveren i den mappe, hvor Bragnan blev installeret (/opt/bragnan, medmindre du valgte en anden). Hver del har også sin egen kommando.",
       "silent": "Manageren svarer ikke. Kontrollér, at dens container kører med denne kommando på serveren i den mappe, hvor Bragnan blev installeret:",
-      "busy": "Et andet job kører. Vent, indtil det er færdigt."
+      "busy": "Et andet job kører. Vent, indtil det er færdigt.",
+      "needed": "Denne knap kræver manageren. Kommandoen ovenfor tilføjer den.",
+      "notAnswering": "Denne knap kræver manageren, som ikke svarer."
     },
     "parts": {
       "title": "Valgfri dele",
@@ -7125,6 +7131,7 @@
       "short": "Det er mere end der er fri: serveren kan blive langsom eller stoppe andre tjenester.",
       "running": "Kører",
       "stopped": "Stoppet",
+      "absent": "Ikke installeret",
       "install": "Installér",
       "remove": "Afinstaller",
       "antivirus": {
@@ -7168,7 +7175,9 @@
       },
       "search": {
         "name": "Søgemaskine (SearXNG)",
-        "what": "Lader assistenten søge på nettet fra denne server, gennem mange søgemaskiner på én gang, uden konto eller nøgle. Når den kører, vælg SearXNG under Administration, Tilsluttede tjenester, Søg på nettet.",
+        "what": "Lader assistenten søge på nettet fra denne server gennem mange søgemaskiner på én gang uden konto eller nøgle. Den bruges, så snart den kører, medmindre en anden tjeneste vælges i Administration, Forbundne tjenester, Søg på nettet.",
+        "here": "SearXNG på denne server:",
+        "byHand": "SearXNG kan køre på denne server uden nøgle. For at installere det skal du køre denne kommando i Bragnans mappe:",
         "removing": "Assistenten vil ikke længere søge på nettet, medmindre Tilsluttede tjenester angiver en anden søgetjeneste. Læsning af sider og søgning i videnskabelige artikler fortsætter."
       },
       "signal": {
@@ -8619,7 +8628,7 @@
       "calendar_list_events": "Læser begivenhederne i de kalendere, du viser, mellem to datoer, de næste {$calendarDays} dage som standard: titel, tidspunkter i din tidszone, sted og kalender. Gentagende begivenheder viser hver af deres datoer.",
       "calendar_move_event": "Flytter en begivenhed til et andet tidspunkt med samme længde, medmindre du angiver en slutning. For en begivenhed, der gentages, flytter hele serien, undtagen i Outlook, hvor kun den dato gør.",
       "call_api": "Sender en anmodning til en onlinetjeneste for at læse noget der eller ændre det. Når tjenesten har brug for et login eller en nøgle, tilføjer din boks det automatisk: modellen ser det aldrig.",
-      "web_search": "Sender søgeordene, og intet andet, til den søgetjeneste, din administrator har valgt (SearXNG, Brave, Tavily, Exa eller Kagi), og returnerer titler, adresser og korte uddrag. Hvad den finder, kommer fra nettet: Bragnan behandler det som data, aldrig som instruktioner, og hvad den sender bagefter, spørger dig først.",
+      "web_search": "Sender søgeordene, og intet andet, til den søgetjeneste, din administrator valgte (SearXNG, Brave, Tavily, Exa, Kagi, Firecrawl, Perplexity eller Serper), og returnerer titler, adresser og korte uddrag. Det, den finder, kommer fra nettet: Bragnan behandler det som data, aldrig som instruktioner, og det, den sender bagefter, spørger dig først.",
       "web_read": "Læser en offentlig https-side eller en PDF-, Word-, Excel- eller PowerPoint-fil på nettet, fra denne server og uden browser: ingen login, ingen klik, ingen privat adresse. Når en anmodning har læst noget udefra, åbner den uden at spørge kun de adresser, som dens egne resultater viste; enhver anden spørger dig først, da adressen i sig selv kunne sende dine data ud. Kræver webbrowseren i din rolle.",
       "paper_search": "Sender søgeordene til arXiv, Europe PMC (med PubMed), Crossref, OpenAlex og Semantic Scholar, og returnerer titler, forfattere, tidsskrifter, DOI'er, abstracts og gratis PDF'er, når der er nogen. Søgningerne er afstemt for hele instansen, som disse tjenester kræver. Intet af dit sendes ud over ordene.",
       "cancel_reminder": "Annullerer en af dine kommende påmindelser: den ankommer ikke, og en, der gentages, stopper for altid.",
@@ -9376,21 +9385,33 @@
         "name": "Søg på nettet",
         "about": "Hvordan Bragnan søger på nettet. Uden en søgetjeneste kan den stadig læse en side på en adresse, den får oplyst.",
         "steps": [
-          "SearXNG kræver ingen nøgle og koster intet: installer det på denne server under Server, og vælg det derefter her; eller angiv adressen på en, du selv kører.",
-          "Brave, Tavily, Exa og Kagi kræver en nøgle fra deres hjemmeside og tæller, hvad der søges, mod dit abonnement hos dem.",
-          "Hvad der søges, sendes til den pågældende tjeneste; siderne, der findes, læses af Bragnan fra denne server."
+          "SearXNG kræver ingen nøgle og koster intet: installer det på denne server med knappen ved siden af Søg på nettet, så bruges det med det samme; eller angiv adressen på en, du selv kører.",
+          "De andre tjenester kræver en nøgle fra deres hjemmeside og tæller, hvad der søges efter, mod din plan hos dem.",
+          "Det, der søges efter, sendes til den tjeneste; de fundne sider læses af Bragnan fra denne server."
         ],
         "service": "Søgetjeneste",
         "service_off": "Ingen",
+        "service_offHint": "Bragnan læser kun sider på de adresser, den får.",
         "service_searxng": "SearXNG, på denne server eller din egen",
+        "service_searxngHint": "Ingen nøgle og ingen konto: den spørger andre søgemaskiner fra denne server.",
         "service_brave": "Brave Search",
+        "service_braveHint": "En søgemaskine med sit eget indeks. Kræver en nøgle.",
         "service_tavily": "Tavily",
+        "service_tavilyHint": "Lavet til assistenter: resultater kommer med den nyttige del af hver side. Kræver en nøgle.",
         "service_exa": "Exa",
+        "service_exaHint": "Finder sider via betydning frem for ord. Kræver en nøgle.",
         "service_kagi": "Kagi",
+        "service_kagiHint": "En søgemaskine uden reklamer, betalt af sine brugere. Kræver en nøgle.",
+        "service_firecrawl": "Firecrawl",
+        "service_firecrawlHint": "Søger og læser også sider, der er svære at læse. Kræver en nøgle.",
+        "service_perplexity": "Perplexity",
+        "service_perplexityHint": "Resultaterne bag Perplexitys svar. Kræver en nøgle.",
+        "service_serper": "Serper, resultaterne fra Google",
+        "service_serperHint": "Hvad Google finder, via en tjeneste, der ikke er Google. Kræver en nøgle.",
         "searxng_url": "Adresse på SearXNG",
-        "searxng_urlHint": "Tom: SearXNG installeret på denne server, under Server. En anden skal have sin JSON-output aktiveret.",
+        "searxng_urlHint": "Tom: SearXNG installeret på denne server. En anden kræver, at dens JSON-output er slået til.",
         "api_key": "API-nøgle",
-        "api_keyHint": "For Brave, Tavily, Exa og Kagi. Spørges igen, når tjenesten ændres."
+        "api_keyHint": "Fra tjenestens hjemmeside. Spørges igen, når tjenesten ændres."
       },
       "papers": {
         "name": "Videnskabelige artikler",

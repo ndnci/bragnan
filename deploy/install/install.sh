@@ -154,8 +154,14 @@ Models that run on this server (docs/operations/local-models.md)
 
 Search on the web (docs/operations/web-search.md)
   --search              install SearXNG, a search engine for the assistant that needs no account
-                        (about 100 MB of memory); with a terminal a first install asks
-  --no-search           do not ask
+                        (about 100 MB of memory); a first install does it by default, and asks
+                        when there is a terminal
+  --no-search           leave it out
+
+Search in memories and files (docs/operations/local-embeddings.md)
+  --memory-search       on a first install, download the model that finds texts by meaning and not
+                        only by their words (about 118 MB, from huggingface.co); with a terminal it asks
+  --no-memory-search    do not ask: search uses words only until a model is installed in Bragnan
 
 Buttons in Bragnan (updates, backups, antivirus…)
   --no-manager          leave out the manager, the small service that runs this script when an
@@ -206,7 +212,7 @@ DIR="" URL="" DOMAIN="" TLS="" HTTP_PORT="" BIND="" PROJECT="" VERSION=""
 IMAGE_PREFIX="" SERVER_IMAGE="" WEB_IMAGE="" BUNDLE="" BUNDLE_SHA="" RELEASE_BASE="" PULL=""
 AGE_RECIPIENT="" IDENTITY="" KEEP="" PRUNE=0 NO_BACKUP=0 YES=0 DRY=0 RESTORE_FILE=""
 SANDBOX=0 SANDBOX_ON=0 NO_GVISOR=0 MANAGER=0 COMPONENT_ACTION="" COMPONENT="" MAIN_DOMAIN=""
-LOCAL_MODELS=0 SEARCH=0 DELETE_MODELS=0 INSTALL_MODE="" INSTALL_KITS="-"
+LOCAL_MODELS=0 SEARCH=0 MEMORY_SEARCH=0 DELETE_MODELS=0 INSTALL_MODE="" INSTALL_KITS="-"
 # The science kits of kits/kits.json, in its order (ADR-0100; a test of the agent checks the list).
 KITS="data maths r ml cad simulation cfd chemistry biology medicine maps finance optimisation astronomy signal writing"
 
@@ -266,6 +272,8 @@ while [ $# -gt 0 ]; do
     --no-local-models) LOCAL_MODELS=-1 ;;
     --search) SEARCH=1 ;;
     --no-search) SEARCH=-1 ;;
+    --memory-search) MEMORY_SEARCH=1 ;;
+    --no-memory-search) MEMORY_SEARCH=-1 ;;
     --delete-models) DELETE_MODELS=1 ;;
     --mode) need_value "$@"; INSTALL_MODE="${2//-/_}"; shift ;;
     --kits) need_value "$@"; INSTALL_KITS="${2//,/ }"; shift ;;
@@ -1485,6 +1493,8 @@ search_off() {
 search() { # fresh: 1 on a first install, which may ask
   local on=0
   if [ "$SEARCH" = 1 ] || has_profile search; then on=1; fi
+  # Nobody to ask, on a first install: it needs no account and keeps the assistant from being blind.
+  if [ "$on" = 0 ] && [ "$1" = 1 ] && [ "$SEARCH" = 0 ] && [ "$YES" = 1 ]; then on=1; fi
   if [ "$on" = 0 ] && [ "$1" = 1 ] && [ "$SEARCH" = 0 ] && can_ask; then
     step "Search on the web"
     say "  To look things up, the assistant needs a search engine. SearXNG is one that runs here, without"
@@ -1501,6 +1511,27 @@ search() { # fresh: 1 on a first install, which may ask
   else
     ok "SearXNG is on; the assistant searches with another service, chosen in .env"
   fi
+}
+
+# The model that finds memories, topics and documents by meaning (ADR-0062). Only the first account
+# reads this, and the worker downloads the model then; afterwards it is in Administration, Memory search.
+memory_search() { # fresh: 1 on a first install, which may ask
+  if [ "$1" = 0 ]; then
+    [ "$MEMORY_SEARCH" != 1 ] ||
+      warn "--memory-search is for a first install: install a model in Administration, Memory search"
+    return 0
+  fi
+  if [ "$MEMORY_SEARCH" = 0 ] && can_ask; then
+    step "Search in memories and files"
+    say "  The assistant finds what it remembers by its words. With a small model that runs here, it also"
+    say "  finds it by meaning: \"my landlord\" finds \"the owner of the flat\". It is a download of about"
+    say "  118 MB from huggingface.co and needs about 820 MB of memory while in use; nothing leaves this"
+    say "  server. It can be installed or removed later in Administration, Memory search."
+    ! confirm_yes "  Install it?" || MEMORY_SEARCH=1
+  fi
+  [ "$MEMORY_SEARCH" = 1 ] || return 0
+  env_put BRAGNAN_INSTALL_MEMORY_SEARCH on
+  info "the model of memory search is downloaded in the background after the first account"
 }
 
 # signal-cli, the Signal account the assistant speaks as (ADR-0104). Its API has no password and
@@ -2211,6 +2242,7 @@ cmd_install() {
   manager
   sandbox "$fresh"
   search "$fresh"
+  memory_search "$fresh"
   models "$fresh"
   autonomy "$fresh"
   kits "$fresh"

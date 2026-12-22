@@ -6522,6 +6522,10 @@
     "later": "Myöhemmin",
     "reopen": "Voit avata tämän avustajan uudelleen Oma Bragnan, Avustaja -osiosta.",
     "open": "Suorita asetusavustaja",
+    "why": {
+      "search": "Avustimesi tarvitsee hakupalvelun asioiden etsimiseen. SearXNG toimii tällä palvelimella ilman tiliä tai avainta; muut vaativat sellaisen.",
+      "memory": "Avustimesi löytää muistamansa asiat sanojensa perusteella. Pienellä tällä palvelimella toimivalla mallilla se löytää ne myös merkityksen perusteella: ”vuokranantajani” löytää ”asunnon omistajan”."
+    },
     "recommend": {
       "comfortable": {
         "title": "Paikalliset mallit mahtuvat tälle palvelimelle",
@@ -7112,9 +7116,11 @@
   "server": {
     "open": "Avaa Palvelin asentaaksesi sen",
     "manager": {
-      "none": "Tässä asennuksessa ei ole hallinnoijaa: jokainen näistä osista lisätään komennolla, joka suoritetaan palvelimella siinä kansiossa, johon Bragnan on asennettu (/opt/bragnan, ellet valinnut toista).",
+      "none": "Bragnan voi asentaa ja poistaa nämä osat painikkeilla, kun sen hallintaohjelma toimii. Lisätäksesi hallintaohjelman, suorita tämä komento palvelimella siinä kansiossa, johon Bragnan asennettiin (/opt/bragnan, ellet valinnut toista). Jokaisella osalla on myös oma komentonsa.",
       "silent": "Hallinnoija ei vastaa. Tarkista, että sen säiliö toimii tällä komennolla palvelimella siinä kansiossa, johon Bragnan on asennettu:",
-      "busy": "Toinen työ on käynnissä. Odota, kunnes se on valmis."
+      "busy": "Toinen työ on käynnissä. Odota, kunnes se on valmis.",
+      "needed": "Tämä painike tarvitsee hallintaohjelman. Yllä oleva komento lisää sen.",
+      "notAnswering": "Tämä painike tarvitsee hallintaohjelman, joka ei vastaa."
     },
     "parts": {
       "title": "Valinnaiset osat",
@@ -7125,6 +7131,7 @@
       "short": "Se on enemmän kuin on vapaana: palvelin voi hidastua tai pysäyttää muita palveluita.",
       "running": "Käynnissä",
       "stopped": "Pysäytetty",
+      "absent": "Ei asennettu",
       "install": "Asenna",
       "remove": "Poista asennus",
       "antivirus": {
@@ -7168,7 +7175,9 @@
       },
       "search": {
         "name": "Hakukone (SearXNG)",
-        "what": "Antaa avustajan hakea verkosta tältä palvelimelta, useiden hakukoneiden kautta kerralla, ilman tiliä tai avainta. Kun se on käynnissä, valitse SearXNG kohdasta Hallinta, Yhdistetyt palvelut, Verkkohaku.",
+        "what": "Antaa avustimen hakea verkosta tältä palvelimelta useiden hakukoneiden kautta kerralla ilman tiliä tai avainta. Sitä käytetään heti kun se toimii, ellei toista palvelua ole valittu kohdassa Hallinta, Yhdistetyt palvelut, Verkkohaku.",
+        "here": "SearXNG tällä palvelimella:",
+        "byHand": "SearXNG voi toimia tällä palvelimella ilman avainta. Asentaaksesi sen, suorita tämä komento Bragnanin kansiossa:",
         "removing": "Avustaja ei enää hae verkosta, ellei Yhdistetyt palvelut nimeä toista hakupalvelua. Sivujen lukeminen ja tieteellisten artikkelien haku jatkuvat."
       },
       "signal": {
@@ -8619,7 +8628,7 @@
       "calendar_list_events": "Lukee näyttämiesi kalenterien tapahtumat kahden päivämäärän välillä, oletuksena seuraavat {$calendarDays} päivää: otsikko, ajat aikavyöhykkeelläsi, paikka ja kalenteri. Toistuvat tapahtumat näyttävät jokaisen päivämääränsä.",
       "calendar_move_event": "Siirtää tapahtuman toiseen aikaan, samalla pituudella, ellet anna loppua. Toistuvasta tapahtumasta koko sarja siirtyy, paitsi Outlookissa, jossa vain kyseinen päivämäärä siirtyy.",
       "call_api": "Lähettää yhden pyynnön verkkopalveluun lukeakseen sieltä jotain tai muuttaakseen sitä. Kun palvelu vaatii kirjautumisen tai avaimen, holvisi lisää sen itse: malli ei koskaan näe sitä.",
-      "web_search": "Lähettää hakusanat, eikä mitään muuta, ylläpitäjäsi valitsemalle hakupalvelulle (SearXNG, Brave, Tavily, Exa tai Kagi), ja palauttaa otsikot, osoitteet ja lyhyet otteet. Löydökset tulevat verkosta: Bragnan käsittelee niitä tietoina, ei koskaan ohjeina, ja mitä se lähettää eteenpäin, kysyy ensin lupaasi.",
+      "web_search": "Lähettää haun sanat, eikä mitään muuta, järjestelmänvalvojasi valitsemaan hakupalveluun (SearXNG, Brave, Tavily, Exa, Kagi, Firecrawl, Perplexity tai Serper), ja palauttaa otsikot, osoitteet ja lyhyet otteet. Löydetyt tiedot tulevat verkosta: Bragnan käsittelee niitä tietoina, ei koskaan ohjeina, ja mitä se lähettää sen jälkeen kysyy ensin sinulta.",
       "web_read": "Lukee julkisen https-sivun tai PDF-, Word-, Excel- tai PowerPoint-tiedoston verkossa tältä palvelimelta ja ilman selainta: ei kirjautumista, ei napsautuksia, ei yksityistä osoitetta. Kun pyyntö on lukenut jotain ulkopuolelta, se avaa kysymättä vain osoitteet, jotka sen omat tulokset näyttivät; mikä tahansa muu osoite kysyy sinulta ensin, koska osoite itse voisi lähettää tietosi ulos. Tarvitsee roolissasi olevaa verkkoselainta.",
       "paper_search": "Lähettää hakusanat arXiviin, Europe PMC:hen (johon kuuluu PubMed), Crossrefiin, OpenAlexiin ja Semantic Scholariin, ja palauttaa otsikot, tekijät, lehdet, DOI-tunnukset, tiivistelmät ja ilmaiset PDF-tiedostot, kun niitä on. Hakuja hidastetaan koko instanssin osalta, kuten nämä palvelut pyytävät. Mitään sinun tietojasi ei lähetetä hakusanojen lisäksi.",
       "cancel_reminder": "Peruuttaa yhden tulevista muistutuksistasi: se ei saavu, ja toistuva muistutus lakkaa pysyvästi.",
@@ -9376,21 +9385,33 @@
         "name": "Verkkohaku",
         "about": "Kuinka Bragnan hakee tietoa verkosta. Ilman hakupalvelua se voi silti lukea sivun, kun sille annetaan osoite.",
         "steps": [
-          "SearXNG ei tarvitse avainta eikä maksa mitään: asenna se tälle palvelimelle kohtaan Palvelin, valitse se sitten täältä; tai anna jonkin itse ylläpitämäsi SearXNG:n osoite.",
-          "Brave, Tavily, Exa ja Kagi tarvitsevat avaimen verkkosivustoltaan, ja ne laskevat hakusi suunnitelmasi mukaan.",
-          "Hakusanat menevät kyseiselle palvelulle; löydetyt sivut lukee Bragnan tältä palvelimelta."
+          "SearXNG ei tarvitse avainta eikä maksa mitään: asenna se tälle palvelimelle Verkkohaku-painikkeen vieressä olevalla painikkeella, niin sitä käytetään heti; tai anna jonkin itse ylläpitämäsi SearXNG:n osoite.",
+          "Muut palvelut tarvitsevat avaimen verkkosivustoltaan, ja hakuja lasketaan suunnitelmasi mukaan.",
+          "Haku lähetetään kyseiselle palvelulle; löydetyt sivut luetaan Bragnanilla tältä palvelimelta."
         ],
         "service": "Hakupalvelu",
         "service_off": "Ei mitään",
+        "service_offHint": "Bragnan lukee vain sivuja niistä osoitteista, jotka sille annetaan.",
         "service_searxng": "SearXNG, tällä tai omalla palvelimellasi",
+        "service_searxngHint": "Ei avainta eikä tiliä: se kysyy muita hakukoneita tältä palvelimelta.",
         "service_brave": "Brave Search",
+        "service_braveHint": "Hakukone, jolla on oma hakemisto. Tarvitsee avaimen.",
         "service_tavily": "Tavily",
+        "service_tavilyHint": "Suunniteltu avustimille: tulokset sisältävät kunkin sivun hyödyllisen osan. Tarvitsee avaimen.",
         "service_exa": "Exa",
+        "service_exaHint": "Löytää sivuja merkityksen eikä sanojen perusteella. Tarvitsee avaimen.",
         "service_kagi": "Kagi",
+        "service_kagiHint": "Hakukone ilman mainoksia, käyttäjiensä maksama. Tarvitsee avaimen.",
+        "service_firecrawl": "Firecrawl",
+        "service_firecrawlHint": "Hakee ja lukee myös vaikeasti luettavia sivuja. Tarvitsee avaimen.",
+        "service_perplexity": "Perplexity",
+        "service_perplexityHint": "Perplexityn vastausten taustalla olevat tulokset. Tarvitsee avaimen.",
+        "service_serper": "Serper, Googlen tulokset",
+        "service_serperHint": "Mitä Google löytää, palvelun kautta, joka ei ole Google. Tarvitsee avaimen.",
         "searxng_url": "SearXNG:n osoite",
-        "searxng_urlHint": "Tyhjä: tälle palvelimelle asennettu SearXNG, kohdassa Palvelin. Toinen tarvitsee JSON-tulostuksen päälle.",
+        "searxng_urlHint": "Tyhjä: tälle palvelimelle asennettu SearXNG. Toinen tarvitsee JSON-tulostuksen päälle kytkettynä.",
         "api_key": "API-avain",
-        "api_keyHint": "Bravelle, Tavilylle, Exalle ja Kagille. Kysytään uudelleen, kun palvelu vaihtuu."
+        "api_keyHint": "Palvelun verkkosivustolta. Kysytään uudelleen, kun palvelu vaihtuu."
       },
       "papers": {
         "name": "Tieteelliset artikkelit",

@@ -4,24 +4,42 @@ import { Button, Modal, Progress, SegmentedControl } from "@mantine/core";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { opens } from "@/lib/access";
-import { useHardware, useMe, useUpdateMe } from "@/lib/api";
+import {
+  useEmbeddingSettings,
+  useHardware,
+  useInstanceSettings,
+  useMe,
+  useUpdateMe,
+  type InstanceSettings,
+} from "@/lib/api";
 import { tour, tourDone, useGuide } from "@/lib/guide";
+import { isBusy } from "@/lib/embeddingModels";
 import { useUi } from "@/lib/store";
 import { useFormOpen } from "./FormModal";
+import { OptionCard } from "./panels/OptionsSettings";
 import { sections } from "./panels/SettingsPanel";
 
 type Mode = "simple" | "advanced";
+
+type Step = {
+  /** A settings section. */
+  id: string;
+  advanced?: boolean;
+  /** Also in the simple mode as long as nobody chose, neither the installer nor in Administration. */
+  open?: "search" | "memory";
+};
 
 /**
  * Steps are settings sections: whatever is chosen here stays editable in Settings. Those of
  * Administration are for the roles that allow them.
  */
-const STEPS: { id: string; advanced?: boolean }[] = [
+const STEPS: Step[] = [
   { id: "general" },
   { id: "autonomy" },
   { id: "models" },
+  { id: "services", advanced: true, open: "search" },
+  { id: "memory", advanced: true, open: "memory" },
   { id: "voice", advanced: true },
-  { id: "memory", advanced: true },
   { id: "budgets", advanced: true },
   { id: "permissions", advanced: true },
   { id: "connections", advanced: true },
@@ -36,10 +54,30 @@ const STEPS: { id: string; advanced?: boolean }[] = [
   { id: "security" },
 ];
 
+const searchChosen = (s: InstanceSettings) =>
+  s.groups.some((g) => g.settings.some((u) => u.id === "web_search" && u.source !== "default"));
+
+/**
+ * What nobody has chosen yet on this server. Decided once, when the assistant has what it needs: a step
+ * does not go away under the person who has just answered it.
+ */
+function useUnanswered(shown: boolean): Record<NonNullable<Step["open"]>, boolean> {
+  const role = useMe().data?.role;
+  const settings = useInstanceSettings(shown && opens(role, "services")).data;
+  const memory = useEmbeddingSettings(shown && opens(role, "memory")).data;
+  const [found, setFound] = useState<{ search?: boolean; memory?: boolean }>({});
+  if (settings && found.search === undefined) setFound({ ...found, search: !searchChosen(settings) });
+  else if (memory && found.memory === undefined)
+    // A model on its way (the installer asked for it) is an answer too.
+    setFound({ ...found, memory: !memory.state.model && !memory.local.models.some(isBusy) });
+  return { search: found.search ?? false, memory: found.memory ?? false };
+}
+
 /** The setup assistant (first visit, reopened from My Bragnan → Assistant): simple or advanced. */
 export default function Onboarding() {
   const t = useTranslations("onboarding");
   const tSettings = useTranslations("settings");
+  const tOptions = useTranslations("options");
   const tCommon = useTranslations("common");
   const open = useUi((s) => s.onboardingOpen);
   const setOpen = useUi((s) => s.setOnboardingOpen);
@@ -49,7 +87,11 @@ export default function Onboarding() {
   const formOpen = useFormOpen();
   const [mode, setMode] = useState<Mode>("simple");
   const [current, setCurrent] = useState("general");
-  const steps = STEPS.filter((s) => (mode === "advanced" || !s.advanced) && opens(me.data?.role, s.id));
+  const unanswered = useUnanswered(open);
+  const steps = STEPS.filter(
+    (s) =>
+      (mode === "advanced" || !s.advanced || (s.open && unanswered[s.open])) && opens(me.data?.role, s.id),
+  );
   // Switching modes keeps the section on screen when the new mode has it.
   const at = Math.max(
     0,
@@ -97,12 +139,13 @@ export default function Onboarding() {
           aria-label={t("progress", { at: at + 1, total: steps.length })}
         />
         <h3 className="m-0 text-base font-semibold" aria-live="polite">
-          {t("progress", { at: at + 1, total: steps.length })} · {tSettings(`tabs.${step.id}`)}
+          {t("progress", { at: at + 1, total: steps.length })} · {step.open === "search" ? tOptions("units.web_search.name") : tSettings(`tabs.${step.id}`)}
         </h3>
         {at === 0 && <p className="m-0 text-sm text-muted">{t("intro")}</p>}
         {step.id === "models" && <Recommendation />}
+        {step.open && <p className="m-0 text-sm">{t(`why.${step.open}`)}</p>}
         <div className="min-h-[200px]">
-          <Section />
+          {step.open === "search" ? <OptionCard id="services" only="web_search" /> : <Section />}
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
           <Button variant="subtle" onClick={close}>

@@ -297,7 +297,13 @@ export const settingsTabs: SettingsTab[] = [
     needs: "connections",
     group: "integrations",
     icon: IconTopologyStar3,
-    search: ["options.services", "options.units.google", "options.units.microsoft", "options.units.dropbox"],
+    search: [
+      "options.services",
+      "options.units.google",
+      "options.units.microsoft",
+      "options.units.dropbox",
+      "options.units.web_search",
+    ],
   },
   {
     id: "chatApps",

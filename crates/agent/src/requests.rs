@@ -197,7 +197,8 @@ pub struct Found {
     pub created_at: OffsetDateTime,
 }
 
-const FOUND: &str = "r.id AS run_id, r.conversation_id, r.context_id, c.title, left(m.content, 300) AS question";
+const FOUND: &str =
+    "r.id AS run_id, r.conversation_id, r.context_id, c.title, left(m.content, 300) AS question";
 const FROM: &str = "runs r JOIN conversations v ON v.id = r.conversation_id
       JOIN messages m ON m.id = r.input_message_id LEFT JOIN contexts c ON c.id = r.context_id
       LEFT JOIN LATERAL (SELECT left(a.content, 50000) AS content FROM messages a
@@ -205,7 +206,12 @@ const FROM: &str = "runs r JOIN conversations v ON v.id = r.conversation_id
 
 /// The requests that hold every word, the last asked first.
 pub async fn search(tx: &mut Tx, s: &Search) -> Result<Vec<Found>, Error> {
-    let words: Vec<String> = s.words.split_whitespace().take(MAX_WORDS).map(str::to_owned).collect();
+    let words: Vec<String> = s
+        .words
+        .split_whitespace()
+        .take(MAX_WORDS)
+        .map(str::to_owned)
+        .collect();
     if words.is_empty() {
         return Ok(Vec::new());
     }
@@ -349,7 +355,11 @@ impl Tool for FindRequests {
                 .unwrap_or_default()
                 .trim()
                 .to_owned();
-            let limit = args.get("limit").and_then(Value::as_i64).unwrap_or(12).clamp(1, 30);
+            let limit = args
+                .get("limit")
+                .and_then(Value::as_i64)
+                .unwrap_or(12)
+                .clamp(1, 30);
             let since = day(&args, "since")?;
             let before = day(&args, "until")?.map(|d| d + time::Duration::days(1));
             let mut tx = ctx.db.scoped(ctx.scope).await?;
@@ -364,9 +374,14 @@ impl Tool for FindRequests {
             )
             .await?;
             // Then what says the same with other words.
-            let near =
-                bragnan_memory::search::messages(&mut tx, ctx.embedder.as_deref(), &words, Some(ctx.run_id), 40)
-                    .await?;
+            let near = bragnan_memory::search::messages(
+                &mut tx,
+                ctx.embedder.as_deref(),
+                &words,
+                Some(ctx.run_id),
+                40,
+            )
+            .await?;
             let ids: Vec<Uuid> = near.iter().map(|m| m.id).collect();
             for f in of_messages(&mut tx, &ids, since, before).await? {
                 if found.len() < limit as usize && !found.iter().any(|g| g.run_id == f.run_id) {
@@ -411,7 +426,11 @@ mod tests {
 
     #[test]
     fn an_excerpt_is_cut_around_the_word_found() {
-        let long = format!("{} The Tyres\nof the car {}", "word ".repeat(60), "more ".repeat(60));
+        let long = format!(
+            "{} The Tyres\nof the car {}",
+            "word ".repeat(60),
+            "more ".repeat(60)
+        );
         let cut = around(&long, &["tyres".into()]);
         assert!(cut.contains("The Tyres of the car"), "{cut}");
         assert!(cut.starts_with('…') && cut.ends_with('…'));

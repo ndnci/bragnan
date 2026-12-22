@@ -6522,6 +6522,10 @@
     "later": "Más tarde",
     "reopen": "Puedes volver a abrir este asistente desde Mi Bragnan, Asistente.",
     "open": "Abrir el asistente de configuración",
+    "why": {
+      "search": "Para buscar cosas, tu asistente necesita un servicio de búsqueda. SearXNG se ejecuta en este servidor, sin cuenta ni clave; los demás piden una.",
+      "memory": "Tu asistente encuentra lo que recuerda por sus palabras. Con un modelo pequeño que se ejecuta en este servidor, también lo encuentra por significado: «mi casero» encuentra «el dueño del piso»."
+    },
     "recommend": {
       "comfortable": {
         "title": "Los modelos locales caben en este servidor",
@@ -7112,9 +7116,11 @@
   "server": {
     "open": "Abrir Servidor para instalarlo",
     "manager": {
-      "none": "Esta instalación no tiene administrador: cada una de estas partes se agrega con un comando, ejecutado en el servidor en la carpeta donde se instaló Bragnan (/opt/bragnan, a menos que hayas elegido otra).",
+      "none": "Bragnan puede instalar y desinstalar estas partes con botones, una vez que su gestor se ejecute. Para añadir el gestor, ejecuta este comando en el servidor, en la carpeta donde se instaló Bragnan (/opt/bragnan, a menos que elijas otra). Cada parte también tiene su propio comando.",
       "silent": "El administrador no responde. Verifica que su contenedor se ejecute con este comando, en el servidor, en la carpeta donde se instaló Bragnan:",
-      "busy": "Hay otra tarea en curso. Espera a que termine."
+      "busy": "Hay otra tarea en curso. Espera a que termine.",
+      "needed": "Este botón necesita el gestor. El comando anterior lo añade.",
+      "notAnswering": "Este botón necesita el gestor, que no responde."
     },
     "parts": {
       "title": "Partes opcionales",
@@ -7125,6 +7131,7 @@
       "short": "Es más de lo que está libre: el servidor puede volverse lento o detener otros servicios.",
       "running": "En marcha",
       "stopped": "Detenido",
+      "absent": "No instalado",
       "install": "Instalar",
       "remove": "Desinstalar",
       "antivirus": {
@@ -7168,7 +7175,9 @@
       },
       "search": {
         "name": "Motor de búsqueda (SearXNG)",
-        "what": "Permite que el asistente busque en la web desde este servidor, a través de muchos motores de búsqueda a la vez, sin cuenta ni clave. Una vez que se ejecute, elige SearXNG en Administración, Servicios conectados, Buscar en la web.",
+        "what": "Permite al asistente buscar en la web desde este servidor, a través de muchos motores de búsqueda a la vez, sin cuenta ni clave. Se usa en cuanto se ejecuta, a menos que se elija otro servicio en Administración, Servicios conectados, Búsqueda en la web.",
+        "here": "SearXNG en este servidor:",
+        "byHand": "SearXNG puede ejecutarse en este servidor, sin clave. Para instalarlo, ejecuta este comando en la carpeta de Bragnan:",
         "removing": "El asistente ya no buscará en la web, a menos que Servicios conectados nombre otro servicio de búsqueda. La lectura de páginas y la búsqueda de artículos científicos continúan."
       },
       "signal": {
@@ -8619,7 +8628,7 @@
       "calendar_list_events": "Lee los eventos de los calendarios que muestras entre dos fechas, los próximos {$calendarDays} días por defecto: título, horas en tu zona horaria, lugar y calendario. Los eventos que se repiten muestran cada una de sus fechas.",
       "calendar_move_event": "Mueve un evento a otro momento, con la misma duración salvo que indiques un final. Si el evento se repite, se mueve toda la serie, salvo en Outlook, donde solo se mueve esa fecha.",
       "call_api": "Envía una petición a un servicio en línea, para leer o cambiar algo allí. Si el servicio pide un acceso o una clave, tu bóveda los añade por sí misma: el modelo nunca los ve.",
-      "web_search": "Envía las palabras de la búsqueda, y nada más, al servicio de búsqueda que eligió tu administrador (SearXNG, Brave, Tavily, Exa o Kagi), y devuelve títulos, direcciones y extractos cortos. Lo que encuentra proviene de la web: Bragnan lo trata como datos, nunca como instrucciones, y lo que envía después te pregunta primero.",
+      "web_search": "Envía las palabras de la búsqueda, y nada más, al servicio de búsqueda que tu administrador eligió (SearXNG, Brave, Tavily, Exa, Kagi, Firecrawl, Perplexity o Serper), y devuelve títulos, direcciones y extractos cortos. Lo que encuentra proviene de la web: Bragnan lo trata como datos, nunca como instrucciones, y lo que envía después te pregunta primero.",
       "web_read": "Lee una página https pública, o un archivo PDF, Word, Excel o PowerPoint en la web, desde este servidor y sin navegador: sin inicio de sesión, sin clics, sin dirección privada. Una vez que una solicitud ha leído algo desde fuera, abre sin preguntar solo las direcciones que mostraron sus propios resultados; cualquier otra te pregunta primero, ya que la dirección misma podría enviar tus datos fuera. Necesita el navegador web en tu rol.",
       "paper_search": "Envía las palabras de la búsqueda a arXiv, Europe PMC (con PubMed), Crossref, OpenAlex y Semantic Scholar, y devuelve títulos, autores, revistas, DOIs, resúmenes y PDF gratuitos cuando los hay. Las búsquedas se espacian para toda la instancia, como lo solicitan estos servicios. No se envía nada tuyo además de las palabras.",
       "cancel_reminder": "Cancela uno de tus próximos recordatorios: no llegará, y uno que se repite termina del todo.",
@@ -9376,21 +9385,33 @@
         "name": "Buscar en la web",
         "about": "Cómo Bragnan busca en la web. Sin un servicio de búsqueda, aún puede leer una página en una dirección que se le proporcione.",
         "steps": [
-          "SearXNG no necesita clave y no cuesta nada: instálalo en este servidor en Servidor, luego elígelo aquí; o proporciona la dirección de uno que tú administres.",
-          "Brave, Tavily, Exa y Kagi necesitan una clave de su sitio web, y cuentan lo que se busca según tu plan con ellos.",
+          "SearXNG no necesita clave y no cuesta nada: instálalo en este servidor con el botón junto a Búsqueda en la web, y se usará de inmediato; o da la dirección de uno que tú ejecutes.",
+          "Los demás servicios necesitan una clave de su sitio web, y cuentan lo que se busca contra tu plan con ellos.",
           "Lo que se busca va a ese servicio; las páginas encontradas son leídas por Bragnan desde este servidor."
         ],
         "service": "Servicio de búsqueda",
         "service_off": "Ninguno",
+        "service_offHint": "Bragnan solo lee páginas en las direcciones que se le dan.",
         "service_searxng": "SearXNG, en este servidor o en el tuyo",
+        "service_searxngHint": "Sin clave y sin cuenta: pregunta a otros motores de búsqueda desde este servidor.",
         "service_brave": "Brave Search",
+        "service_braveHint": "Un motor de búsqueda con su propio índice. Necesita una clave.",
         "service_tavily": "Tavily",
+        "service_tavilyHint": "Hecho para asistentes: los resultados vienen con la parte útil de cada página. Necesita una clave.",
         "service_exa": "Exa",
+        "service_exaHint": "Encuentra páginas por significado más que por sus palabras. Necesita una clave.",
         "service_kagi": "Kagi",
+        "service_kagiHint": "Un motor de búsqueda sin anuncios, pagado por sus usuarios. Necesita una clave.",
+        "service_firecrawl": "Firecrawl",
+        "service_firecrawlHint": "Busca, y también lee páginas que son difíciles de leer. Necesita una clave.",
+        "service_perplexity": "Perplexity",
+        "service_perplexityHint": "Los resultados detrás de las respuestas de Perplexity. Necesita una clave.",
+        "service_serper": "Serper, los resultados de Google",
+        "service_serperHint": "Lo que Google encuentra, a través de un servicio que no es Google. Necesita una clave.",
         "searxng_url": "Dirección de SearXNG",
-        "searxng_urlHint": "Vacío: el SearXNG instalado en este servidor, en Servidor. Otro necesita su salida JSON activada.",
+        "searxng_urlHint": "Vacío: el SearXNG instalado en este servidor. Otro necesita su salida JSON activada.",
         "api_key": "Clave API",
-        "api_keyHint": "Para Brave, Tavily, Exa y Kagi. Se solicita de nuevo cuando cambia el servicio."
+        "api_keyHint": "Del sitio web del servicio. Se pide de nuevo cuando el servicio cambia."
       },
       "papers": {
         "name": "Artículos científicos",

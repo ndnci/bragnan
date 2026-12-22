@@ -6522,6 +6522,10 @@
     "later": "Daha sonra",
     "reopen": "Bu köməkçini yenidən Mənim Bragnan, Köməkçi bölməsindən aça bilərsiniz.",
     "open": "Quraşdırma köməkçisini işə salın",
+    "why": {
+      "search": "Bir şey axtarmaq üçün köməkçinizə axtarış xidməti lazımdır. SearXNG bu serverdə hesab və ya açar olmadan işləyir; digərləri isə birini tələb edir.",
+      "memory": "Köməkçiniz xatırladıqlarını sözlərinə görə tapır. Bu serverdə işləyən kiçik bir modellə, o, həm də mənaya görə tapır: “mənim ev sahibim” “mənzilin sahibini” tapır."
+    },
     "recommend": {
       "comfortable": {
         "title": "Yerli modellər bu serverə uyğundur",
@@ -7112,9 +7116,11 @@
   "server": {
     "open": "Quraşdırmaq üçün Serveri açın",
     "manager": {
-      "none": "Bu quraşdırmada menecer yoxdur: bu hissələrin hər biri Bragnan-ın quraşdırıldığı qovluqda (/opt/bragnan, başqa birini seçməmisinizsə) serverdə işlədilən bir əmr ilə əlavə olunur.",
+      "none": "Bragnan meneceri işə düşdükdən sonra bu hissələri düymələrlə quraşdıra və silə bilər. Meneceri əlavə etmək üçün bu əmri serverdə, Bragnanın quraşdırıldığı qovluqda işə salın (/opt/bragnan, başqa birini seçməmisinizsə). Hər bir hissənin də öz əmri var.",
       "silent": "Menecer cavab vermir. Onun konteynerinin bu əmrlə, serverdə, Bragnan-ın quraşdırıldığı qovluqda işlədiyini yoxlayın:",
-      "busy": "Başqa bir iş işləyir. Bitənə qədər gözləyin."
+      "busy": "Başqa bir iş işləyir. Bitənə qədər gözləyin.",
+      "needed": "Bu düymə meneceri tələb edir. Yuxarıdakı əmr onu əlavə edir.",
+      "notAnswering": "Bu düymə meneceri tələb edir, lakin o cavab vermir."
     },
     "parts": {
       "title": "İstəyə bağlı hissələr",
@@ -7125,6 +7131,7 @@
       "short": "Bu, boş olandan çoxdur: server yavaşlaya və ya digər xidmətləri dayandıra bilər.",
       "running": "İşləyir",
       "stopped": "Dayandırılıb",
+      "absent": "Quraşdırılmayıb",
       "install": "Quraşdır",
       "remove": "Sil",
       "antivirus": {
@@ -7168,7 +7175,9 @@
       },
       "search": {
         "name": "Axtarış mühərriki (SearXNG)",
-        "what": "Köməkçiyə bu serverdən vebi axtarmağa imkan verir, bir çox axtarış mühərriki vasitəsilə eyni anda, hesab və ya açar olmadan. İşə düşdükdən sonra, İdarəetmə, Qoşulmuş xidmətlər, Vebdə axtarış bölməsində SearXNG seçin.",
+        "what": "Köməkçiyə bu serverdən, eyni anda bir çox axtarış mühərriki vasitəsilə, hesab və ya açar olmadan internetdə axtarış etməyə imkan verir. İşə düşən kimi istifadə olunur, əgər Administrasiya, Qoşulmuş xidmətlər, İnternetdə axtarış bölməsində başqa bir xidmət seçilməyibsə.",
+        "here": "Bu serverdə SearXNG:",
+        "byHand": "SearXNG bu serverdə açar olmadan işləyə bilər. Onu quraşdırmaq üçün bu əmri Bragnan qovluğunda işə salın:",
         "removing": "Köməkçi artıq vebi axtarmayacaq, əgər Qoşulmuş xidmətlər başqa bir axtarış xidməti göstərməyibsə. Səhifələri oxumaq və elmi məqalələri axtarmaq davam edir."
       },
       "signal": {
@@ -8619,7 +8628,7 @@
       "calendar_list_events": "Göstərdiyiniz təqvimlərin tədbirlərini iki tarix arasında oxuyur, standart olaraq növbəti {$calendarDays} gün: başlıq, saat qurşağınızdakı vaxtlar, yer və təqvim. Təkrarlanan tədbirlər hər tarixini göstərir.",
       "calendar_move_event": "Tədbiri başqa vaxta köçürür, son verməsəniz eyni uzunluqla. Təkrarlanan tədbir üçün bütün seriya köçür, Outlook-da yalnız həmin tarix köçür.",
       "call_api": "Onlayn xidmətə bir sorğu göndərir, orada bir şey oxumaq və ya dəyişmək üçün. Xidmət giriş və ya açar tələb edərsə, anbarınız onu özü əlavə edir: model onu heç vaxt görmür.",
-      "web_search": "Axtarış sözlərini və başqa heç nəyi administratorunuzun seçdiyi axtarış xidmətinə (SearXNG, Brave, Tavily, Exa və ya Kagi) göndərir və başlıqları, ünvanları və qısa çıxarışları qaytarır. Tapdıqları vebdən gəlir: Bragnan onu məlumat kimi qəbul edir, heç vaxt təlimat kimi deyil, və sonra göndərdikləri əvvəlcə sizdən soruşur.",
+      "web_search": "Axtarış sözlərini və başqa heç nəyi administratorunuzun seçdiyi axtarış xidmətinə (SearXNG, Brave, Tavily, Exa, Kagi, Firecrawl, Perplexity və ya Serper) göndərir və başlıqlar, ünvanlar və qısa çıxarışlar qaytarır. Tapdıqları internetdən gəlir: Bragnan onu məlumat kimi qəbul edir, heç vaxt təlimat kimi deyil və sonra göndərdikləri əvvəlcə sizdən soruşur.",
       "web_read": "İctimai https səhifəsini və ya vebdə olan PDF, Word, Excel və ya PowerPoint faylını, bu serverdən və brauzer olmadan oxuyur: daxil olma, klik və ya şəxsi ünvan tələb olunmur. Sorğu kənardan bir şey oxuduqdan sonra, öz nəticələrində göstərdiyi ünvanları soruşmadan açır; hər hansı digər ünvanı əvvəlcə sizdən soruşur, çünki ünvanın özü məlumatlarınızı kənara göndərə bilər. Rolunuzda veb brauzer tələb olunur.",
       "paper_search": "Axtarış sözlərini arXiv, Europe PMC (PubMed ilə), Crossref, OpenAlex və Semantic Scholar-a göndərir və başlıqları, müəllifləri, jurnalları, DOI-ları, xülasələri və mövcud olduqda pulsuz PDF-ləri qaytarır. Axtarışlar bütün instansiya üçün tənzimlənir, bu xidmətlərin tələb etdiyi kimi. Sözlərdən başqa heç bir məlumatınız göndərilmir.",
       "cancel_reminder": "Gələcək xatırlatmalarınızdan birini ləğv edir: gəlməyəcək və təkrarlanan birdəfəlik dayanır.",
@@ -9376,21 +9385,33 @@
         "name": "Vebdə axtarış",
         "about": "Bragnan-ın interneti necə axtardığı. Axtarış xidməti olmadan, ona verilən ünvandakı səhifəni yenə də oxuya bilər.",
         "steps": [
-          "SearXNG açar tələb etmir və heç bir xərc tələb etmir: onu bu serverdə Server bölməsində quraşdırın, sonra burada seçin; və ya işlətdiyiniz birinin ünvanını verin.",
-          "Brave, Tavily, Exa və Kagi öz vebsaytlarından açar tələb edir və axtarılanları onlarla planınıza qarşı sayır.",
+          "SearXNG açar tələb etmir və heç bir xərc tələb etmir: onu bu serverdə İnternetdə axtarışın yanındakı düymə ilə quraşdırın, sonra dərhal istifadə olunur; və ya işlətdiyiniz birinin ünvanını verin.",
+          "Digər xidmətlər öz veb saytlarından açar tələb edir və axtarılanları onlarla olan planınıza qarşı sayır.",
           "Axtarılanlar həmin xidmətə gedir; tapılan səhifələr Bragnan tərəfindən bu serverdən oxunur."
         ],
         "service": "Axtarış xidməti",
         "service_off": "Heç biri",
+        "service_offHint": "Bragnan yalnız ona verilən ünvanlardakı səhifələri oxuyur.",
         "service_searxng": "SearXNG, bu serverdə və ya sizdə",
+        "service_searxngHint": "Açar və hesab yoxdur: bu serverdən digər axtarış mühərriklərini soruşur.",
         "service_brave": "Brave Search",
+        "service_braveHint": "Öz indeksi olan axtarış mühərriki. Açar tələb edir.",
         "service_tavily": "Tavily",
+        "service_tavilyHint": "Köməkçilər üçün hazırlanmışdır: nəticələr hər səhifənin faydalı hissəsi ilə gəlir. Açar tələb edir.",
         "service_exa": "Exa",
+        "service_exaHint": "Səhifələri sözlərinə görə deyil, mənaya görə tapır. Açar tələb edir.",
         "service_kagi": "Kagi",
+        "service_kagiHint": "Reklamsız axtarış mühərriki, istifadəçiləri tərəfindən ödənilir. Açar tələb edir.",
+        "service_firecrawl": "Firecrawl",
+        "service_firecrawlHint": "Axtarır, həmçinin oxunması çətin olan səhifələri oxuyur. Açar tələb edir.",
+        "service_perplexity": "Perplexity",
+        "service_perplexityHint": "Perplexity cavablarının arxasındakı nəticələr. Açar tələb edir.",
+        "service_serper": "Serper, Google nəticələri",
+        "service_serperHint": "Google-ın tapdıqları, Google olmayan bir xidmət vasitəsilə. Açar tələb edir.",
         "searxng_url": "SearXNG ünvanı",
-        "searxng_urlHint": "Boş: bu serverdə quraşdırılmış SearXNG, Server bölməsində. Başqa birinin JSON çıxışı aktiv edilməlidir.",
+        "searxng_urlHint": "Boş: bu serverdə quraşdırılmış SearXNG. Başqa biri üçün onun JSON çıxışı aktiv edilməlidir.",
         "api_key": "API açarı",
-        "api_keyHint": "Brave, Tavily, Exa və Kagi üçün. Xidmət dəyişdikdə yenidən soruşulur."
+        "api_keyHint": "Xidmətin veb saytından. Xidmət dəyişdikdə yenidən soruşulur."
       },
       "papers": {
         "name": "Elmi məqalələr",

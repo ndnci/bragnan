@@ -4386,6 +4386,7 @@
     "checking": "正在查找新版本…",
     "found": "{count, plural, one {发现一个新版本。} other {发现 # 个新版本。}}",
     "latest": "最新",
+    "latestInfo": "已发布最新版本。它包含了之前所有版本的更改。",
     "changelog": "更新日志",
     "changelogOf": "{version} 的更新日志",
     "whatsNew": "{version} 的新功能",
@@ -6521,6 +6522,10 @@
     "later": "稍后",
     "reopen": "你可以从 “我的 Bragnan” 中的 Assistant 再次打开此助手。",
     "open": "运行设置助手",
+    "why": {
+      "search": "为了查找信息，您的助手需要一个搜索服务。SearXNG 在此服务器上运行，无需账户或密钥；其他服务则需要提供。",
+      "memory": "您的助手通过词语来回忆所记内容。借助在此服务器上运行的小型模型，它还能通过含义来查找：“我的房东”会找到“公寓的主人”。"
+    },
     "recommend": {
       "comfortable": {
         "title": "本地模型适合此服务器",
@@ -7111,9 +7116,11 @@
   "server": {
     "open": "打开服务器以安装",
     "manager": {
-      "none": "此安装没有管理器：每个部分都通过命令添加，在服务器上安装Bragnan的文件夹中（/opt/bragnan，除非您选择了其他位置）运行。",
+      "none": "一旦管理器运行，Bragnan 即可通过按钮安装和卸载这些组件。要添加管理器，请在服务器上 Bragnan 的安装目录（默认为 /opt/bragnan，除非您选择了其他目录）中运行以下命令。每个组件也有自己的命令。",
       "silent": "管理器没有响应。请检查其容器是否在服务器上安装Bragnan的文件夹中通过以下命令运行：",
-      "busy": "另一个任务正在运行。请等待其完成。"
+      "busy": "另一个任务正在运行。请等待其完成。",
+      "needed": "此按钮需要管理器。上述命令可添加它。",
+      "notAnswering": "此按钮需要管理器，但管理器无响应。"
     },
     "parts": {
       "title": "可选组件",
@@ -7124,6 +7131,7 @@
       "short": "这超过了空闲量：服务器可能会变慢，或停止其他服务。",
       "running": "运行中",
       "stopped": "已停止",
+      "absent": "未安装",
       "install": "安装",
       "remove": "卸载",
       "antivirus": {
@@ -7167,7 +7175,9 @@
       },
       "search": {
         "name": "搜索引擎 (SearXNG)",
-        "what": "让助手通过此服务器，一次性使用多个搜索引擎搜索网络，无需账户或密钥。运行后，在管理、连接服务、网络搜索中选择SearXNG。",
+        "what": "让助手通过此服务器同时使用多个搜索引擎搜索网络，无需账户或密钥。一旦运行即被使用，除非在“管理”、“已连接服务”、“网络搜索”中选择了其他服务。",
+        "here": "此服务器上的 SearXNG：",
+        "byHand": "SearXNG 可在此服务器上运行，无需密钥。要安装它，请在 Bragnan 的目录中运行此命令：",
         "removing": "助手将不再搜索网络，除非连接服务指定了其他搜索服务。阅读网页和搜索科学论文将继续进行。"
       },
       "signal": {
@@ -8618,7 +8628,7 @@
       "calendar_list_events": "读取您显示的日历在两个日期之间的事件，默认未来{$calendarDays}天：标题、您时区的时间、地点和日历。重复事件会显示每个日期。",
       "calendar_move_event": "将事件移动到另一个时间，除非您指定结束时间，否则保持相同长度。对于重复事件，整个系列都会移动，但在 Outlook 中仅移动该日期。",
       "call_api": "向在线服务发送一个请求，以读取或更改其中的内容。当服务需要登录或密钥时，您的保管库会自动添加：模型永远不会看到它。",
-      "web_search": "将搜索词（仅此而已）发送到管理员选择的服务（SearXNG、Brave、Tavily、Exa或Kagi），并返回标题、地址和简短摘要。找到的内容来自网络：Bragnan将其视为数据，而非指令，之后发送的内容会先询问您。",
+      "web_search": "将搜索词（仅此而已）发送给您管理员选择的搜索服务（SearXNG、Brave、Tavily、Exa、Kagi、Firecrawl、Perplexity 或 Serper），并返回标题、地址和简短摘要。搜索结果来自网络：Bragnan 将其视为数据，而非指令，后续发送的内容会先征求您的意见。",
       "web_read": "从本服务器读取公共https页面，或网络上的PDF、Word、Excel或PowerPoint文件，无需浏览器：无需登录、无需点击、无需私有地址。一旦请求从外部读取了内容，它只会自动打开其自身结果中显示的地址；任何其他地址都会先询问您，因为该地址本身可能会将您的数据发送出去。需要在您的角色中启用网络浏览器。",
       "paper_search": "将搜索词发送到arXiv、Europe PMC（含PubMed）、Crossref、OpenAlex和Semantic Scholar，并返回标题、作者、期刊、DOI、摘要以及可用的免费PDF。搜索会按整个实例的节奏进行，以符合这些服务的要求。除搜索词外，不会发送您的任何信息。",
       "cancel_reminder": "取消您即将到来的一个提醒：它将不会出现，重复的提醒将永久停止。",
@@ -9375,21 +9385,33 @@
         "name": "网络搜索",
         "about": "Bragnan如何搜索网络。如果没有搜索服务，它仍然可以读取给定地址的页面。",
         "steps": [
-          "SearXNG无需密钥且免费：在服务器中将其安装在此服务器上，然后在此处选择；或提供您运行的SearXNG地址。",
-          "Brave、Tavily、Exa和Kagi需要从其网站获取密钥，并根据您的计划计算搜索量。",
-          "搜索内容会发送到该服务；找到的页面由Bragnan从该服务器读取。"
+          "SearXNG 无需密钥且免费：通过“网络搜索”旁的按钮将其安装在此服务器上，即可立即使用；或提供您运行的 SearXNG 地址。",
+          "其他服务需要从其网站获取密钥，搜索次数将计入您与该服务的套餐。",
+          "搜索内容会发送至该服务；找到的页面由 Bragnan 从本服务器读取。"
         ],
         "service": "搜索服务",
         "service_off": "无",
+        "service_offHint": "Bragnan 仅读取提供的地址处的页面。",
         "service_searxng": "SearXNG，在此服务器或您的服务器上",
+        "service_searxngHint": "无需密钥和账户：它从本服务器向其他搜索引擎发起请求。",
         "service_brave": "Brave搜索",
+        "service_braveHint": "拥有自有索引的搜索引擎。需要密钥。",
         "service_tavily": "Tavily",
+        "service_tavilyHint": "专为助手设计：结果附带每个页面的有用部分。需要密钥。",
         "service_exa": "Exa",
+        "service_exaHint": "根据含义而非词语查找页面。需要密钥。",
         "service_kagi": "Kagi",
+        "service_kagiHint": "无广告的搜索引擎，由用户付费。需要密钥。",
+        "service_firecrawl": "Firecrawl",
+        "service_firecrawlHint": "搜索并读取难以解析的页面。需要密钥。",
+        "service_perplexity": "Perplexity",
+        "service_perplexityHint": "Perplexity 回答背后的结果。需要密钥。",
+        "service_serper": "Serper，Google 的结果",
+        "service_serperHint": "通过非 Google 服务获取 Google 的搜索结果。需要密钥。",
         "searxng_url": "SearXNG地址",
-        "searxng_urlHint": "留空：使用此服务器上安装的SearXNG（在服务器中）。其他地址需要启用其JSON输出。",
+        "searxng_urlHint": "留空：使用本服务器上安装的 SearXNG。其他 SearXNG 需开启 JSON 输出。",
         "api_key": "API密钥",
-        "api_keyHint": "用于Brave、Tavily、Exa和Kagi。服务更改时需重新输入。"
+        "api_keyHint": "来自服务网站。当服务更改时需重新输入。"
       },
       "papers": {
         "name": "科学论文",

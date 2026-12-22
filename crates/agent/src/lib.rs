@@ -27,6 +27,7 @@ pub mod embedding_models;
 pub mod events;
 pub mod executor;
 pub mod feature_requests;
+pub mod first_install;
 pub mod given;
 pub mod grants;
 pub mod hub;

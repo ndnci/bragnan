@@ -66,6 +66,7 @@ import { useRelativeTime } from "@/lib/time";
 import { InfoBadge } from "../Explain";
 import { OptionForm, OptionRemoval } from "./options/OptionForm";
 import { SignalLink } from "./options/SignalLink";
+import { SearchPart } from "./server/SearchPart";
 import { Card, PanelSkeleton } from "./ui";
 
 const ICONS: Record<string, Icon> = {
@@ -141,7 +142,14 @@ export const NetworkSettings = () => (
 );
 
 /** A card of settings of the instance, each with what it is now and who decided it. */
-export function OptionCard({ id }: { id: OptionCardId }) {
+export function OptionCard({
+  id,
+  only,
+}: {
+  id: OptionCardId;
+  /** One of its settings alone, under its own name: a step of the setup assistant. */
+  only?: string;
+}) {
   const t = useTranslations("options");
   const tc = useTranslations();
   const { data, error, refetch } = useInstanceSettings();
@@ -156,7 +164,8 @@ export function OptionCard({ id }: { id: OptionCardId }) {
         </Button>
       </div>
     );
-  if (!data) return <PanelSkeleton rows={OPTION_CARDS[id].length} />;
+  const units = only ? [only] : OPTION_CARDS[id];
+  if (!data) return <PanelSkeleton rows={units.length} />;
 
   const find = (unit: string) => {
     for (const g of data.groups) {
@@ -165,7 +174,7 @@ export function OptionCard({ id }: { id: OptionCardId }) {
     }
     return null;
   };
-  const shown = OPTION_CARDS[id].flatMap((unit) => find(unit) ?? []);
+  const shown = units.flatMap((unit) => find(unit) ?? []);
   // A server older than the app, or a recording of the demo, may know none of them.
   if (shown.length === 0) return null;
   const byHost = shown.some((s) => s.byHost);
@@ -181,14 +190,15 @@ export function OptionCard({ id }: { id: OptionCardId }) {
     updates: { title: t("units.update_channel.name") },
     models: { title: t("models.title"), intro: t("models.intro") },
   };
+  const said = only ? { title: t(`units.${only}.name`) } : titles[id];
   return (
-    <Card id={`options-${id}`} {...titles[id]}>
+    <Card id={`options-${only ?? id}`} {...said}>
       {byHost && (
         <Alert color="gray" variant="light">
           {t("byHost")}
         </Alert>
       )}
-      <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={titles[id].title}>
+      <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={said.title}>
         {shown.map(({ setting }) => (
           <OptionRow
             key={setting.id}
@@ -249,6 +259,7 @@ function OptionRow({
           {s.id === "oidc" ? t("units.oidc.about", { provider: providerName(s) }) : t(`units.${s.id}.about`)}
         </small>
         <Now setting={s} />
+        {s.id === "web_search" && !locked && <SearchPart />}
         {s.source === "app" && s.updated_at && (
           <small className="block text-[11px] text-muted">{t("changed", { when: ago(s.updated_at) })}</small>
         )}

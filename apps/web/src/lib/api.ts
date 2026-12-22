@@ -2557,9 +2557,10 @@ export type InstanceSettingField = Schemas["InstanceSettingField"];
 
 const instanceSettingsKey = ["instance-settings"] as const;
 
-export function useInstanceSettings() {
+export function useInstanceSettings(enabled = true) {
   return useQuery({
     queryKey: instanceSettingsKey,
+    enabled,
     queryFn: () => unwrap(api.GET("/api/v1/admin/settings")),
   });
 }

@@ -107,6 +107,10 @@ pub async fn bootstrap(
         tracing::error!(error = %e.message, "the managed model provider could not be set up");
     }
     autonomy::at_setup(&state, out.session.token.expose(), req.mode).await;
+    let store = state.embedders.store();
+    for missed in bragnan_agent::first_install::ask(&state.cfg, &state.db, store, out.user_id).await {
+        tracing::error!("{missed}");
+    }
     Ok((StatusCode::CREATED, jar, Json(me.into())))
 }
 

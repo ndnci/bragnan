@@ -75,5 +75,5 @@ The manager holds the engine's socket, so whoever controls it controls the machi
 - it checks every version against the signed list itself, so a compromised API cannot make it
   install something else.
 
-To turn it off: `./install.sh --no-manager` then `./install.sh install`. The buttons then show the
-commands instead.
+To turn it off: `./install.sh --no-manager` then `./install.sh install`. The buttons are
+then off, with the command of each part beside them.

@@ -804,7 +804,17 @@ pub const UNITS: &[Unit] = &[
             field(
                 "service",
                 "BRAGNAN_WEB_SEARCH",
-                Kind::Choice(&["off", "searxng", "brave", "tavily", "exa", "kagi"]),
+                Kind::Choice(&[
+                    "off",
+                    "searxng",
+                    "brave",
+                    "tavily",
+                    "exa",
+                    "kagi",
+                    "firecrawl",
+                    "perplexity",
+                    "serper",
+                ]),
             )
             .or("off")
             .required(),
@@ -814,7 +824,18 @@ pub const UNITS: &[Unit] = &[
                 "BRAGNAN_WEB_SEARCH_API_KEY",
                 "BRAGNAN_WEB_SEARCH_API_KEY_FILE",
             )
-            .when("service", &["brave", "tavily", "exa", "kagi"])
+            .when(
+                "service",
+                &[
+                    "brave",
+                    "tavily",
+                    "exa",
+                    "kagi",
+                    "firecrawl",
+                    "perplexity",
+                    "serper",
+                ],
+            )
             .required(),
         ],
     },

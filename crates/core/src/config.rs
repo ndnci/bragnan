@@ -327,6 +327,9 @@ pub struct Config {
     /// The science kits the installer was told (`BRAGNAN_INSTALL_KITS`, comma separated; ADR-0100):
     /// asked for once, when the first account is made. The agent knows which exist.
     pub install_kits: Vec<String>,
+    /// The installer was told to give memory search its model (`BRAGNAN_INSTALL_MEMORY_SEARCH`, `on` or
+    /// `off`): downloaded once, when the first account is made (ADR-0062).
+    pub install_memory_search: bool,
     /// What the assistant does with what it learns (`BRAGNAN_LEARNING`: `mode`, `off`, `propose`, `apply` or `all`).
     pub learning: LearningRule,
     /// Whether requests are filed under topics by themselves, for who chose nothing.
@@ -528,9 +531,24 @@ pub enum SearchService {
     Tavily,
     Exa,
     Kagi,
+    Firecrawl,
+    Perplexity,
+    /// The results of Google.
+    Serper,
 }
 
 impl SearchService {
+    pub const ALL: [Self; 8] = [
+        Self::Searxng,
+        Self::Brave,
+        Self::Tavily,
+        Self::Exa,
+        Self::Kagi,
+        Self::Firecrawl,
+        Self::Perplexity,
+        Self::Serper,
+    ];
+
     pub fn name(self) -> &'static str {
         match self {
             Self::Searxng => "searxng",
@@ -538,10 +556,13 @@ impl SearchService {
             Self::Tavily => "tavily",
             Self::Exa => "exa",
             Self::Kagi => "kagi",
+            Self::Firecrawl => "firecrawl",
+            Self::Perplexity => "perplexity",
+            Self::Serper => "serper",
         }
     }
 
-    /// Its address, from its documentation (checked 2026-12-20).
+    /// Its address, from its documentation (checked 2026-12-20, the last three 2026-12-22).
     pub fn endpoint(self) -> &'static str {
         match self {
             Self::Searxng => "",
@@ -549,6 +570,9 @@ impl SearchService {
             Self::Tavily => "https://api.tavily.com/search",
             Self::Exa => "https://api.exa.ai/search",
             Self::Kagi => "https://kagi.com/api/v1/search",
+            Self::Firecrawl => "https://api.firecrawl.dev/v2/search",
+            Self::Perplexity => "https://api.perplexity.ai/search",
+            Self::Serper => "https://google.serper.dev/search",
         }
     }
 }
@@ -1339,6 +1363,16 @@ impl Config {
                 install_kits.push(kit.to_owned());
             }
         }
+        let install_memory_search = match get("BRAGNAN_INSTALL_MEMORY_SEARCH").as_deref().map(str::trim) {
+            None | Some("" | "off") => false,
+            Some("on") => true,
+            Some(_) => {
+                return Err(ConfigError::Invalid {
+                    key: "BRAGNAN_INSTALL_MEMORY_SEARCH",
+                    reason: "must be on or off".into(),
+                });
+            }
+        };
         let learning = match get("BRAGNAN_LEARNING").as_deref().map(str::trim) {
             None | Some("") => LearningRule::ByMode,
             Some(value) => LearningRule::parse(value).ok_or_else(|| ConfigError::Invalid {
@@ -1646,6 +1680,7 @@ impl Config {
             model_failover,
             install_mode,
             install_kits,
+            install_memory_search,
             learning,
             topics,
             private_hours,
@@ -2277,17 +2312,18 @@ fn research_sources_from(
             .filter(|v| !v.trim().is_empty())
             .map(|_| SearchService::Searxng),
         Some("off") => None,
-        Some("searxng") => Some(SearchService::Searxng),
-        Some("brave") => Some(SearchService::Brave),
-        Some("tavily") => Some(SearchService::Tavily),
-        Some("exa") => Some(SearchService::Exa),
-        Some("kagi") => Some(SearchService::Kagi),
-        Some(_) => {
-            return Err(ConfigError::Invalid {
-                key: "BRAGNAN_WEB_SEARCH",
-                reason: "must be off, searxng, brave, tavily, exa or kagi".into(),
-            });
-        }
+        Some(name) => match SearchService::ALL.into_iter().find(|s| s.name() == name) {
+            Some(service) => Some(service),
+            None => {
+                return Err(ConfigError::Invalid {
+                    key: "BRAGNAN_WEB_SEARCH",
+                    reason: format!(
+                        "must be off, or one of {}",
+                        SearchService::ALL.map(SearchService::name).join(", ")
+                    ),
+                });
+            }
+        },
     };
     let api_key = secret_from(
         get,
@@ -3624,6 +3660,22 @@ mod tests {
         );
         assert!(kits("data;rm").is_err());
         assert!(kits("Data").is_err());
+    }
+
+    #[test]
+    fn the_installer_says_whether_memory_search_gets_its_model() {
+        let chosen = |value: &str| {
+            cfg(&[
+                ("BRAGNAN_PUBLIC_URL", "https://b.example.test"),
+                ("DATABASE_URL", "postgres://localhost/x"),
+                ("BRAGNAN_INSTALL_MEMORY_SEARCH", value),
+            ])
+            .map(|c| c.install_memory_search)
+        };
+        assert!(!chosen("").unwrap_or_else(|e| panic!("{e}")));
+        assert!(!chosen("off").unwrap_or_else(|e| panic!("{e}")));
+        assert!(chosen(" on ").unwrap_or_else(|e| panic!("{e}")));
+        assert!(chosen("yes please").is_err());
     }
 
     #[test]

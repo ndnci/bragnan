@@ -82,3 +82,15 @@ export function browserBrand(name: string | null | undefined): Brand | null {
   if (/\bSafari\b/.test(name) && !/Android/.test(name)) return "safari";
   return null;
 }
+
+/** By the name of the search service (`SearchService` in `crates/core/src/config.rs`). */
+export const searchBrands: Record<string, Brand | null> = {
+  searxng: "searxng",
+  brave: "brave",
+  tavily: null,
+  exa: null,
+  kagi: "kagi",
+  firecrawl: null,
+  perplexity: "perplexity",
+  serper: null,
+};

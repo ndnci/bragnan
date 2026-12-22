@@ -6522,6 +6522,10 @@
     "later": "Sonra",
     "reopen": "Bu asistanı Bragnan'ım, Asistan'dan tekrar açabilirsiniz.",
     "open": "Kurulum asistanını çalıştır",
+    "why": {
+      "search": "Bir şey aramak için asistanınızın bir arama hizmetine ihtiyacı vardır. SearXNG bu sunucuda hesap veya anahtar gerektirmeden çalışır; diğerleri bir anahtar ister.",
+      "memory": "Asistanınız hatırladıklarını kelimeleriyle bulur. Bu sunucuda çalışan küçük bir modelle anlam yoluyla da bulur: 'ev sahibim' ifadesi 'evin sahibi'ni bulur."
+    },
     "recommend": {
       "comfortable": {
         "title": "Yerel modeller bu sunucuya sığar",
@@ -7112,9 +7116,11 @@
   "server": {
     "open": "Yüklemek için Sunucuyu Aç",
     "manager": {
-      "none": "Bu kurulumda yönetici yok: bu parçaların her biri, sunucuda Bragnan'ın kurulduğu klasörde (/opt/bragnan, başka birini seçmediyseniz) çalıştırılan bir komutla eklenir.",
+      "none": "Bragnan, yöneticisi çalıştığında bu parçaları düğmelerle yükleyip kaldırabilir. Yöneticiyi eklemek için sunucuda, Bragnan'ın yüklendiği klasörde (/opt/bragnan, başka bir klasör seçmediyseniz) bu komutu çalıştırın. Her parçanın kendine ait bir komutu da vardır.",
       "silent": "Yönetici cevap vermiyor. Sunucuda, Bragnan'ın kurulduğu klasörde bu komutla konteynerinin çalıştığını kontrol edin:",
-      "busy": "Başka bir iş çalışıyor. Bitene kadar bekleyin."
+      "busy": "Başka bir iş çalışıyor. Bitene kadar bekleyin.",
+      "needed": "Bu düğme yönetici gerektirir. Yukarıdaki komut onu ekler.",
+      "notAnswering": "Bu düğme yönetici gerektirir, ancak yönetici cevap vermiyor."
     },
     "parts": {
       "title": "İsteğe bağlı parçalar",
@@ -7125,6 +7131,7 @@
       "short": "Bu, boş olandan daha fazla: sunucu yavaşlayabilir veya diğer hizmetleri durdurabilir.",
       "running": "Çalışıyor",
       "stopped": "Durduruldu",
+      "absent": "Yüklü değil",
       "install": "Yükle",
       "remove": "Kaldır",
       "antivirus": {
@@ -7168,7 +7175,9 @@
       },
       "search": {
         "name": "Arama motoru (SearXNG)",
-        "what": "Asistanın bu sunucudan, bir hesap veya anahtar olmadan, aynı anda birçok arama motoru üzerinden web'de arama yapmasını sağlar. Çalıştırdıktan sonra, Yönetim, Bağlı hizmetler, Web'de Ara bölümünde SearXNG'yi seçin.",
+        "what": "Asistanın bu sunucudan, birçok arama motorunu aynı anda kullanarak, hesap veya anahtar gerektirmeden web'de arama yapmasını sağlar. Çalıştığı anda kullanılır, ancak Yönetim, Bağlı hizmetler, Web'de Arama bölümünde başka bir hizmet seçilmişse kullanılmaz.",
+        "here": "Bu sunucudaki SearXNG:",
+        "byHand": "SearXNG bu sunucuda anahtar gerektirmeden çalışabilir. Yüklemek için Bragnan klasöründe şu komutu çalıştırın:",
         "removing": "Asistan artık web'de arama yapmayacak, ancak Bağlı hizmetler başka bir arama hizmeti belirtirse arama yapabilir. Sayfaları okuma ve bilimsel makaleleri arama devam eder."
       },
       "signal": {
@@ -8619,7 +8628,7 @@
       "calendar_list_events": "Görüntülediğiniz takvimlerin iki tarih arasındaki etkinliklerini, varsayılan olarak önümüzdeki {$calendarDays} günü okur: başlık, saat diliminizdeki saatler, yer ve takvim. Tekrarlanan etkinlikler tarihlerinin her birini gösterir.",
       "calendar_move_event": "Bir etkinliği, bir bitiş vermediğiniz sürece aynı uzunlukta olacak şekilde başka bir zamana taşır. Tekrarlanan bir etkinlik için, Outlook dışında tüm seri taşınır; Outlook'ta yalnızca o tarih taşınır.",
       "call_api": "Çevrimiçi bir hizmete, orada bir şey okumak veya değiştirmek için bir istek gönderir. Hizmet bir giriş veya anahtar gerektirdiğinde, kasanız bunu kendi kendine ekler: model asla görmez.",
-      "web_search": "Arama sözcüklerini ve başka hiçbir şeyi, yöneticinizin seçtiği arama hizmetine (SearXNG, Brave, Tavily, Exa veya Kagi) gönderir ve başlıkları, adresleri ve kısa alıntıları geri verir. Buldukları web'den gelir: Bragnan bunu veri olarak ele alır, asla talimat olarak değil ve daha sonra gönderdiği şey önce size sorar.",
+      "web_search": "Arama sözcüklerini, başka hiçbir şeyi, yöneticinizin seçtiği arama hizmetine (SearXNG, Brave, Tavily, Exa, Kagi, Firecrawl, Perplexity veya Serper) gönderir ve başlıklar, adresler ve kısa alıntılar döndürür. Bulduğu şeyler web'den gelir: Bragnan bunları veri olarak işler, hiçbir zaman talimat olarak değil ve sonrasında gönderdiği şeyler için önce size sorar.",
       "web_read": "Bu sunucudan ve tarayıcı olmadan, herkese açık bir https sayfasını veya web'deki bir PDF, Word, Excel ya da PowerPoint dosyasını okur: oturum açma yok, tıklama yok, özel adres yok. Bir istek dışarıdan bir şey okuduğunda, yalnızca kendi sonuçlarının gösterdiği adresleri sormadan açar; diğer herhangi bir adres için önce size sorar, çünkü adresin kendisi verilerinizi dışarı gönderebilir. Rolünüzdeki web tarayıcısını gerektirir.",
       "paper_search": "Arama sözcüklerini arXiv, Europe PMC (PubMed ile birlikte), Crossref, OpenAlex ve Semantic Scholar'a gönderir; başlıkları, yazarları, dergileri, DOI'ları, özetleri ve varsa ücretsiz PDF'leri geri verir. Aramalar, bu hizmetlerin istediği gibi tüm sunucu için hız sınırlandırılmıştır. Sözcükler dışında hiçbir şeyiniz gönderilmez.",
       "cancel_reminder": "Gelecek hatırlatıcılarınızdan birini iptal eder: gelmez ve tekrarlanan bir hatırlatıcı kalıcı olarak durur.",
@@ -9376,21 +9385,33 @@
         "name": "Web'de ara",
         "about": "Bragnan'ın web'de nasıl arama yaptığı. Bir arama hizmeti olmadan, kendisine verilen bir adresteki sayfayı yine de okuyabilir.",
         "steps": [
-          "SearXNG anahtar gerektirmez ve ücretsizdir: bu sunucuya Sunucu bölümünde kurun, ardından burada seçin; veya çalıştırdığınız birinin adresini verin.",
-          "Brave, Tavily, Exa ve Kagi, web sitelerinden bir anahtar gerektirir ve arananları onlarla olan planınıza göre sayar.",
-          "Arananlar o hizmete gider; bulunan sayfalar Bragnan tarafından bu sunucudan okunur."
+          "SearXNG anahtar gerektirmez ve ücretsizdir: Web'de Arama'nın yanındaki düğmeyle bu sunucuya yükleyin, ardından hemen kullanılır; ya da çalıştırdığınız bir SearXNG'nin adresini verin.",
+          "Diğer hizmetler web sitelerinden bir anahtar gerektirir ve aramalarınızı onlarla olan planınıza göre sayar.",
+          "Aranan şeyler o hizmete gider; bulunan sayfalar Bragnan tarafından bu sunucudan okunur."
         ],
         "service": "Arama hizmeti",
         "service_off": "Hiçbiri",
+        "service_offHint": "Bragnan yalnızca kendisine verilen adreslerdeki sayfaları okur.",
         "service_searxng": "SearXNG, bu sunucuda veya sizinkinde",
+        "service_searxngHint": "Anahtar ve hesap yok: bu sunucudan diğer arama motorlarına sorar.",
         "service_brave": "Brave Search",
+        "service_braveHint": "Kendi dizini olan bir arama motoru. Anahtar gerektirir.",
         "service_tavily": "Tavily",
+        "service_tavilyHint": "Asistanlar için yapılmıştır: sonuçlar her sayfanın yararlı kısmıyla gelir. Anahtar gerektirir.",
         "service_exa": "Exa",
+        "service_exaHint": "Sayfaları sözcüklerinden değil anlamlarıyla bulur. Anahtar gerektirir.",
         "service_kagi": "Kagi",
+        "service_kagiHint": "Reklamsız, kullanıcıları tarafından ödenen bir arama motoru. Anahtar gerektirir.",
+        "service_firecrawl": "Firecrawl",
+        "service_firecrawlHint": "Arama yapar ve ayrıca okunması zor sayfaları okur. Anahtar gerektirir.",
+        "service_perplexity": "Perplexity",
+        "service_perplexityHint": "Perplexity'nin cevaplarının ardındaki sonuçlar. Anahtar gerektirir.",
+        "service_serper": "Serper, Google'ın sonuçları",
+        "service_serperHint": "Google'ın buldukları, Google olmayan bir hizmet aracılığıyla. Anahtar gerektirir.",
         "searxng_url": "SearXNG adresi",
-        "searxng_urlHint": "Boş: bu sunucuya Sunucu bölümünde kurulu SearXNG. Başka birinin JSON çıktısının açık olması gerekir.",
+        "searxng_urlHint": "Boş: bu sunucuya yüklenmiş SearXNG. Başka bir SearXNG için JSON çıktısının açık olması gerekir.",
         "api_key": "API anahtarı",
-        "api_keyHint": "Brave, Tavily, Exa ve Kagi için. Hizmet değiştiğinde tekrar sorulur."
+        "api_keyHint": "Hizmetin web sitesinden alınır. Hizmet değiştiğinde yeniden sorulur."
       },
       "papers": {
         "name": "Bilimsel makaleler",
