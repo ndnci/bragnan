@@ -132,7 +132,10 @@ function Stage({
   else if (scene === "helpers") [opens, open] = [t("open.helpers"), () => openHelpers(runId)];
   else if (subject) [opens, open] = [t("open.made"), () => openSubject(subject) || showDetails(true)];
   else if (place && place in PLACES)
-    [opens, open] = [t("open.place", { place: menu(PLACES[place]!) }), () => openPanel(place)];
+    [opens, open] = [
+      t("open.place", { place: menu(PLACES[place as keyof typeof PLACES]) }),
+      () => openPanel(place),
+    ];
   else [opens, open] = [t("open.details"), () => showDetails(true)];
 
   return (
@@ -176,7 +179,7 @@ const PLACES = {
   vault: "vault.label",
   apps: "apps.label",
   automations: "automations.label",
-} as Partial<Record<PanelId, "files.label">>;
+} as const satisfies Partial<Record<PanelId, string>>;
 
 /** The moment of each scene that says the most, where nothing moves. */
 function Still({ acts, seen }: { acts: readonly Act[]; seen: Seen }) {

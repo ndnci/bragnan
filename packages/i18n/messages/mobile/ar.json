@@ -358,8 +358,8 @@
   },
   "helpers": {
     "title": "المساعدون في العمل",
-    "count": "{count, plural, one {# مساعد} other {# مساعدين}}",
-    "working": "{count, plural, one {# مساعد} other {# مساعدين}}, {working} في العمل",
+    "count": "{count, plural, zero {لا مساعدين} one {مساعد واحد} two {مساعدان} few {# مساعدين} many {# مساعدًا} other {# مساعد}}",
+    "working": "{count, plural, zero {لا مساعدين} one {مساعد واحد} two {مساعدان} few {# مساعدين} many {# مساعدًا} other {# مساعد}}، {working} في العمل",
     "named": "مساعد {number} · {goal}",
     "nameless": "مساعد {number}",
     "state": {

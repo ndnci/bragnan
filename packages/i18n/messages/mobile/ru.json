@@ -358,8 +358,8 @@
   },
   "helpers": {
     "title": "Помощники на работе",
-    "count": "{count, plural, one {# помощник} other {# помощников}}",
-    "working": "{count, plural, one {# помощник} other {# помощников}}, {working} на работе",
+    "count": "{count, plural, one {# помощник} few {# помощника} many {# помощников} other {# помощников}}",
+    "working": "{count, plural, one {# помощник} few {# помощника} many {# помощников} other {# помощников}}, {working} за работой",
     "named": "Помощник {number} · {goal}",
     "nameless": "Помощник {number}",
     "state": {

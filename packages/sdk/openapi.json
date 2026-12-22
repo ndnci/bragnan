@@ -1920,6 +1920,34 @@
         }
       }
     },
+    "/api/v1/admin/install-count": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "operationId": "getInstallCount",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstallCount"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/kits": {
       "get": {
         "tags": [
@@ -3691,6 +3719,34 @@
         }
       }
     },
+    "/api/v1/admin/server/use": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "operationId": "getServerUse",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServerUse"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/settings": {
       "get": {
         "tags": [
@@ -4663,6 +4719,99 @@
             }
           },
           "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/work": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "operationId": "listServerWork",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServerWorkList"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/work/{source}/{id}/stop": {
+      "post": {
+        "tags": [
+          "health"
+        ],
+        "operationId": "stopServerWork",
+        "parameters": [
+          {
+            "name": "source",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/WorkSource"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServerWorkList"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
             "content": {
               "application/json": {
                 "schema": {
@@ -21186,6 +21335,15 @@
               "type": "string",
               "format": "uuid"
             }
+          },
+          {
+            "name": "glance",
+            "in": "query",
+            "description": "A picture every two seconds at most, and the browser is not kept open for it.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -21855,6 +22013,46 @@
         "responses": {
           "204": {},
           "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/runs/{id}/slow": {
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "operationId": "reportSlowRun",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
             "content": {
               "application/json": {
                 "schema": {
@@ -38575,6 +38773,63 @@
           }
         }
       },
+      "InstallCount": {
+        "type": "object",
+        "required": [
+          "sends"
+        ],
+        "properties": {
+          "address": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Where it goes. Null when this instance cannot be counted: a build of one's own, a demo, or one\nthat a hosting service runs."
+          },
+          "failed": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the last try did not arrive: `unreachable` or `refused`."
+          },
+          "on": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "What an administrator answered; null as long as nobody did, and nothing is sent then."
+          },
+          "sends": {
+            "$ref": "#/components/schemas/InstallCountSent"
+          },
+          "sent_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "InstallCountSent": {
+        "type": "object",
+        "description": "What leaves, and nothing else.",
+        "required": [
+          "id",
+          "version"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Drawn at random for this only; another one is drawn when an administrator says no."
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      },
       "InstallLocalModel": {
         "type": "object",
         "description": "One of the two.",
@@ -40715,6 +40970,65 @@
               "null"
             ],
             "description": "Bearer token, only for non-web clients. Web clients receive HttpOnly cookies instead."
+          }
+        }
+      },
+      "MachineUse": {
+        "type": "object",
+        "required": [
+          "cpu_percent",
+          "processors",
+          "memory_bytes",
+          "memory_total_bytes",
+          "disk_bytes",
+          "disk_total_bytes",
+          "gpus",
+          "parts"
+        ],
+        "properties": {
+          "cpu_percent": {
+            "type": "number",
+            "format": "float",
+            "description": "Of all the processors, 0 to 100."
+          },
+          "disk_bytes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "disk_total_bytes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "gpus": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServerGpuUse"
+            },
+            "description": "The graphics cards a container of the install was given; empty without one."
+          },
+          "memory_bytes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "memory_total_bytes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServerPartUse"
+            },
+            "description": "The containers, the busiest first; empty when nobody reads them."
+          },
+          "processors": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
           }
         }
       },
@@ -44646,6 +44960,7 @@
           "cards_open",
           "cards_hours",
           "cards_private",
+          "hologram",
           "learning",
           "topics"
         ],
@@ -44662,6 +44977,10 @@
           "cards_private": {
             "type": "boolean",
             "description": "Private conversations have a card too, until they are deleted. Administrators can hide them for\neverybody (`GET /private-requests` says so)."
+          },
+          "hologram": {
+            "type": "boolean",
+            "description": "The sphere projects what the assistant is doing, above it."
           },
           "learning": {
             "type": "string",
@@ -48318,6 +48637,34 @@
           }
         }
       },
+      "ServerGpuUse": {
+        "type": "object",
+        "required": [
+          "name",
+          "percent",
+          "memory_bytes",
+          "memory_total_bytes"
+        ],
+        "properties": {
+          "memory_bytes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "memory_total_bytes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "name": {
+            "type": "string"
+          },
+          "percent": {
+            "type": "number",
+            "format": "float"
+          }
+        }
+      },
       "ServerInfo": {
         "type": "object",
         "required": [
@@ -48441,6 +48788,44 @@
           "going_back"
         ]
       },
+      "ServerPartOf": {
+        "type": "string",
+        "enum": [
+          "bragnan",
+          "sandbox",
+          "other"
+        ]
+      },
+      "ServerPartUse": {
+        "type": "object",
+        "description": "One container.",
+        "required": [
+          "name",
+          "of",
+          "cpu_percent",
+          "memory_bytes"
+        ],
+        "properties": {
+          "cpu_percent": {
+            "type": "number",
+            "format": "float",
+            "description": "Of the whole machine, 0 to 100."
+          },
+          "memory_bytes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "name": {
+            "type": "string",
+            "description": "The service of the install (`api`, `worker`…), else the container's name."
+          },
+          "of": {
+            "$ref": "#/components/schemas/ServerPartOf",
+            "description": "`bragnan`, `sandbox` (a program or a browser of the assistant) or `other` (not Bragnan's)."
+          }
+        }
+      },
       "ServerStatus": {
         "type": "object",
         "description": "What the manager sees of the machine and the install.",
@@ -48529,6 +48914,135 @@
           "tls": {
             "type": "boolean",
             "description": "Caddy is in front (the `tls` profile): it gets certificates for the verified domains by\nitself (ADR-0075). Absent from managers older than this field."
+          }
+        }
+      },
+      "ServerUse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/MachineUse"
+          },
+          {
+            "type": "object",
+            "required": [
+              "by_manager"
+            ],
+            "properties": {
+              "by_manager": {
+                "type": "boolean",
+                "description": "Read by the manager, which also sees each container; else only the machine is known."
+              }
+            }
+          }
+        ],
+        "description": "What the machine uses now."
+      },
+      "ServerWork": {
+        "type": "object",
+        "required": [
+          "source",
+          "id",
+          "kind",
+          "state",
+          "stopping",
+          "since",
+          "late",
+          "attempts",
+          "max_attempts",
+          "can_stop"
+        ],
+        "properties": {
+          "attempts": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "can_stop": {
+            "type": "boolean"
+          },
+          "expected_secs": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "How long it usually takes at most, in seconds.",
+            "minimum": 0
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "description": "What kind of work (`contracts/server-work.json`)."
+          },
+          "late": {
+            "type": "boolean",
+            "description": "Longer than expected: twice the usual, or ready for ten minutes without a place to run."
+          },
+          "max_attempts": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "person": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "person_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Whose, when it is somebody's."
+          },
+          "since": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Since it is in that state; for what is planned, when it starts."
+          },
+          "source": {
+            "$ref": "#/components/schemas/WorkSource"
+          },
+          "state": {
+            "$ref": "#/components/schemas/WorkState"
+          },
+          "stopping": {
+            "type": "boolean",
+            "description": "Asked to stop, and ending."
+          }
+        }
+      },
+      "ServerWorkList": {
+        "type": "object",
+        "required": [
+          "work",
+          "total",
+          "running",
+          "late"
+        ],
+        "properties": {
+          "late": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "running": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64",
+            "description": "How many there are, listed or not."
+          },
+          "work": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServerWork"
+            },
+            "description": "What runs first, then what waits, the longest on top."
           }
         }
       },
@@ -52106,6 +52620,12 @@
               "null"
             ]
           },
+          "hologram": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
           "learning": {
             "type": [
               "string",
@@ -53326,6 +53846,25 @@
             "description": "Where to POST, signed with the secret."
           }
         }
+      },
+      "WorkSource": {
+        "type": "string",
+        "description": "Where something the server works on comes from: what stops it depends on that.",
+        "enum": [
+          "request",
+          "job",
+          "browser",
+          "manager"
+        ]
+      },
+      "WorkState": {
+        "type": "string",
+        "enum": [
+          "running",
+          "waiting",
+          "planned",
+          "failed"
+        ]
       },
       "Workshop": {
         "type": "object",

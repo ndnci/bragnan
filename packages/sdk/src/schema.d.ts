@@ -598,6 +598,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/install-count": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getInstallCount"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/kits": {
         parameters: {
             query?: never;
@@ -1100,6 +1116,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/server/use": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getServerUse"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/settings": {
         parameters: {
             query?: never;
@@ -1427,6 +1459,38 @@ export interface paths {
          *     The health center shows it running; asking again meanwhile changes nothing.
          */
         post: operations["rotateVaultKeys"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/work": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listServerWork"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/work/{source}/{id}/stop": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["stopServerWork"];
         delete?: never;
         options?: never;
         head?: never;
@@ -6663,6 +6727,22 @@ export interface paths {
         put?: never;
         /** The person read the answer of this request. Nothing changes while it has none. */
         post: operations["markRunSeen"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/runs/{id}/slow": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["reportSlowRun"];
         delete?: never;
         options?: never;
         head?: never;
@@ -11909,6 +11989,29 @@ export interface components {
             accepted_permissions: string[];
             checksum: string;
         };
+        InstallCount: {
+            /**
+             * @description Where it goes. Null when this instance cannot be counted: a build of one's own, a demo, or one
+             *     that a hosting service runs.
+             */
+            address?: string | null;
+            /** @description Why the last try did not arrive: `unreachable` or `refused`. */
+            failed?: string | null;
+            /** @description What an administrator answered; null as long as nobody did, and nothing is sent then. */
+            on?: boolean | null;
+            sends: components["schemas"]["InstallCountSent"];
+            /** Format: date-time */
+            sent_at?: string | null;
+        };
+        /** @description What leaves, and nothing else. */
+        InstallCountSent: {
+            /**
+             * Format: uuid
+             * @description Drawn at random for this only; another one is drawn when an administrator says no.
+             */
+            id: string;
+            version: string;
+        };
         /** @description One of the two. */
         InstallLocalModel: {
             /** @description Another model, by its address on Hugging Face (`owner/model`, its page or one of its files). */
@@ -12671,6 +12774,27 @@ export interface components {
             status: string;
             /** @description Bearer token, only for non-web clients. Web clients receive HttpOnly cookies instead. */
             token?: string | null;
+        };
+        MachineUse: {
+            /**
+             * Format: float
+             * @description Of all the processors, 0 to 100.
+             */
+            cpu_percent: number;
+            /** Format: int64 */
+            disk_bytes: number;
+            /** Format: int64 */
+            disk_total_bytes: number;
+            /** @description The graphics cards a container of the install was given; empty without one. */
+            gpus: components["schemas"]["ServerGpuUse"][];
+            /** Format: int64 */
+            memory_bytes: number;
+            /** Format: int64 */
+            memory_total_bytes: number;
+            /** @description The containers, the busiest first; empty when nobody reads them. */
+            parts: components["schemas"]["ServerPartUse"][];
+            /** Format: int32 */
+            processors: number;
         };
         MailAccount: {
             address: string;
@@ -13986,6 +14110,8 @@ export interface components {
              *     everybody (`GET /private-requests` says so).
              */
             cards_private: boolean;
+            /** @description The sphere projects what the assistant is doing, above it. */
+            hologram: boolean;
             /**
              * @description What the assistant does with what it learns from their requests: `instance` (as the instance
              *     does), `propose` or `off`.
@@ -15312,6 +15438,15 @@ export interface components {
             /** @description Its container runs (and is healthy, when it says so). */
             running: boolean;
         };
+        ServerGpuUse: {
+            /** Format: int64 */
+            memory_bytes: number;
+            /** Format: int64 */
+            memory_total_bytes: number;
+            name: string;
+            /** Format: float */
+            percent: number;
+        };
         ServerInfo: {
             antivirus: components["schemas"]["AntivirusInfo"];
             backups: components["schemas"]["BackupsInfo"];
@@ -15351,6 +15486,22 @@ export interface components {
          * @enum {string}
          */
         ServerJobStep: "preparing" | "verifying" | "finishing" | "backing_up" | "downloading" | "starting" | "going_back";
+        /** @enum {string} */
+        ServerPartOf: "bragnan" | "sandbox" | "other";
+        /** @description One container. */
+        ServerPartUse: {
+            /**
+             * Format: float
+             * @description Of the whole machine, 0 to 100.
+             */
+            cpu_percent: number;
+            /** Format: int64 */
+            memory_bytes: number;
+            /** @description The service of the install (`api`, `worker`…), else the container's name. */
+            name: string;
+            /** @description `bragnan`, `sandbox` (a program or a browser of the assistant) or `other` (not Bragnan's). */
+            of: components["schemas"]["ServerPartOf"];
+        };
         /** @description What the manager sees of the machine and the install. */
         ServerStatus: {
             /** @description Backups are encrypted, with the vault key inside. */
@@ -15397,6 +15548,57 @@ export interface components {
              *     itself (ADR-0075). Absent from managers older than this field.
              */
             tls?: boolean;
+        };
+        /** @description What the machine uses now. */
+        ServerUse: components["schemas"]["MachineUse"] & {
+            /** @description Read by the manager, which also sees each container; else only the machine is known. */
+            by_manager: boolean;
+        };
+        ServerWork: {
+            /** Format: int32 */
+            attempts: number;
+            can_stop: boolean;
+            /**
+             * Format: int32
+             * @description How long it usually takes at most, in seconds.
+             */
+            expected_secs?: number | null;
+            /** Format: uuid */
+            id: string;
+            /** @description What kind of work (`contracts/server-work.json`). */
+            kind: string;
+            /** @description Longer than expected: twice the usual, or ready for ten minutes without a place to run. */
+            late: boolean;
+            /** Format: int32 */
+            max_attempts: number;
+            person?: string | null;
+            /**
+             * Format: uuid
+             * @description Whose, when it is somebody's.
+             */
+            person_id?: string | null;
+            /**
+             * Format: date-time
+             * @description Since it is in that state; for what is planned, when it starts.
+             */
+            since: string;
+            source: components["schemas"]["WorkSource"];
+            state: components["schemas"]["WorkState"];
+            /** @description Asked to stop, and ending. */
+            stopping: boolean;
+        };
+        ServerWorkList: {
+            /** Format: int64 */
+            late: number;
+            /** Format: int64 */
+            running: number;
+            /**
+             * Format: int64
+             * @description How many there are, listed or not.
+             */
+            total: number;
+            /** @description What runs first, then what waits, the longest on top. */
+            work: components["schemas"]["ServerWork"][];
         };
         SessionDto: {
             /** Format: date-time */
@@ -16544,6 +16746,7 @@ export interface components {
             cards_hours?: number | null;
             cards_open?: boolean | null;
             cards_private?: boolean | null;
+            hologram?: boolean | null;
             /** @description `instance`, `propose` or `off`. */
             learning?: string | null;
             steps_open?: boolean | null;
@@ -16981,6 +17184,13 @@ export interface components {
             /** @description Where to POST, signed with the secret. */
             url: string;
         };
+        /**
+         * @description Where something the server works on comes from: what stops it depends on that.
+         * @enum {string}
+         */
+        WorkSource: "request" | "job" | "browser" | "manager";
+        /** @enum {string} */
+        WorkState: "running" | "waiting" | "planned" | "failed";
         /** @description The person's workshop, as Bragnan knows it. */
         Workshop: {
             /** @description An administrator turned the workshop on (Administration, Assistant). */
@@ -18636,6 +18846,33 @@ export interface operations {
             };
         };
     };
+    getInstallCount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstallCount"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     getScienceKits: {
         parameters: {
             query?: never;
@@ -20100,6 +20337,33 @@ export interface operations {
             };
         };
     };
+    getServerUse: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ServerUse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     getInstanceSettings: {
         parameters: {
             query?: never;
@@ -20890,6 +21154,79 @@ export interface operations {
                 };
             };
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listServerWork: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ServerWorkList"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    stopServerWork: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                source: components["schemas"]["WorkSource"];
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ServerWorkList"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -33277,7 +33614,10 @@ export interface operations {
     };
     streamRunBrowser: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description A picture every two seconds at most, and the browser is not kept open for it. */
+                glance?: boolean;
+            };
             header?: never;
             path: {
                 id: string;
@@ -33716,6 +34056,41 @@ export interface operations {
                 content?: never;
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    reportSlowRun: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
