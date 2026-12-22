@@ -6395,7 +6395,6 @@
     "save": "Verificar e guardar"
   },
   "server": {
-    "open": "Abrir Servidor para instalá-lo",
     "manager": {
       "none": "Esta instalação não tem gestor: cada uma destas partes é adicionada com um comando, executado no servidor na pasta onde o Bragnan foi instalado (/opt/bragnan, a menos que tenha escolhido outra).",
       "silent": "O gestor não responde. Verifique se o seu contentor está a executar este comando, no servidor, na pasta onde o Bragnan foi instalado:",
@@ -6521,7 +6520,8 @@
         "going_back": "Não iniciou: a voltar para a versão anterior"
       },
       "mainDomain": "Tornar {domain} o domínio principal"
-    }
+    },
+    "open": "Abrir Servidor para instalá-lo"
   },
   "avatar": {
     "change": "Alterar fotografia",

@@ -6395,7 +6395,6 @@
     "save": "Tarkista ja tallenna"
   },
   "server": {
-    "open": "Avaa Palvelin asentaaksesi sen",
     "manager": {
       "none": "Tässä asennuksessa ei ole hallinnoijaa: jokainen näistä osista lisätään komennolla, joka suoritetaan palvelimella siinä kansiossa, johon Bragnan on asennettu (/opt/bragnan, ellet valinnut toista).",
       "silent": "Hallinnoija ei vastaa. Tarkista, että sen säiliö toimii tällä komennolla palvelimella siinä kansiossa, johon Bragnan on asennettu:",
@@ -6521,7 +6520,8 @@
         "going_back": "Se ei käynnistynyt: palataan edelliseen versioon"
       },
       "mainDomain": "Tee {domain} pääverkkotunnukseksi"
-    }
+    },
+    "open": "Avaa Palvelin asentaaksesi sen"
   },
   "avatar": {
     "change": "Vaihda kuva",

@@ -6395,7 +6395,6 @@
     "save": "Prüfen und speichern"
   },
   "server": {
-    "open": "„Server“ öffnen, um sie zu installieren",
     "manager": {
       "none": "Diese Installation hat keinen Manager: Jeder dieser Teile wird mit einem Befehl hinzugefügt, der auf dem Server in dem Ordner ausgeführt wird, in dem Bragnan installiert wurde (/opt/bragnan, sofern du keinen anderen gewählt hast).",
       "silent": "Der Manager antwortet nicht. Überprüfe, ob sein Container mit diesem Befehl auf dem Server in dem Ordner läuft, in dem Bragnan installiert wurde:",
@@ -6521,7 +6520,8 @@
         "going_back": "Sie ist nicht gestartet: zurück zur vorherigen Version"
       },
       "mainDomain": "{domain} zur Hauptdomain machen"
-    }
+    },
+    "open": "„Server“ öffnen, um sie zu installieren"
   },
   "avatar": {
     "change": "Bild ändern",

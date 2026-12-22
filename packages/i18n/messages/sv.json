@@ -6395,7 +6395,6 @@
     "save": "Kontrollera och spara"
   },
   "server": {
-    "open": "Öppna Server för att installera det",
     "manager": {
       "none": "Denna installation har ingen hanterare: var och en av dessa delar läggs till med ett kommando, som körs på servern i mappen där Bragnan installerades (/opt/bragnan, om du inte valde en annan).",
       "silent": "Hanteraren svarar inte. Kontrollera att dess container körs med detta kommando, på servern, i mappen där Bragnan installerades:",
@@ -6521,7 +6520,8 @@
         "going_back": "Det startade inte: går tillbaka till den tidigare versionen"
       },
       "mainDomain": "Gör {domain} till huvuddomän"
-    }
+    },
+    "open": "Öppna Server för att installera det"
   },
   "avatar": {
     "change": "Ändra bild",

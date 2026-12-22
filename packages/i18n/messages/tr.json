@@ -6395,7 +6395,6 @@
     "save": "Kontrol et ve kaydet"
   },
   "server": {
-    "open": "Yüklemek için Sunucuyu Aç",
     "manager": {
       "none": "Bu kurulumda yönetici yok: bu parçaların her biri, sunucuda Bragnan'ın kurulduğu klasörde (/opt/bragnan, başka birini seçmediyseniz) çalıştırılan bir komutla eklenir.",
       "silent": "Yönetici cevap vermiyor. Sunucuda, Bragnan'ın kurulduğu klasörde bu komutla konteynerinin çalıştığını kontrol edin:",
@@ -6521,7 +6520,8 @@
         "going_back": "Başlatılamadı: önceki sürüme geri dönülüyor"
       },
       "mainDomain": "{domain} ana alan adı yap"
-    }
+    },
+    "open": "Yüklemek için Sunucuyu Aç"
   },
   "avatar": {
     "change": "Resmi değiştir",

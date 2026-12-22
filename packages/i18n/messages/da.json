@@ -6395,7 +6395,6 @@
     "save": "Kontroller og gem"
   },
   "server": {
-    "open": "Åbn Server for at installere det",
     "manager": {
       "none": "Denne installation har ingen manager: hver af disse dele tilføjes med en kommando, der køres på serveren i den mappe, hvor Bragnan blev installeret (/opt/bragnan, medmindre du valgte en anden).",
       "silent": "Manageren svarer ikke. Kontrollér, at dens container kører med denne kommando på serveren i den mappe, hvor Bragnan blev installeret:",
@@ -6521,7 +6520,8 @@
         "going_back": "Det startede ikke: går tilbage til den forrige version"
       },
       "mainDomain": "Gør {domain} til hoveddomænet"
-    }
+    },
+    "open": "Åbn Server for at installere det"
   },
   "avatar": {
     "change": "Skift billede",
