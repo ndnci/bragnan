@@ -24598,6 +24598,11 @@ export interface operations {
                 folder_id?: string | null;
                 /** @description Upload a new version of this file. */
                 replace?: string | null;
+                /**
+                 * @description With `replace`: the version the new one was written from. When the file has another one by
+                 *     now, nothing is saved and the answer is 409, with the code `changed`.
+                 */
+                base?: number | null;
             };
             header?: never;
             path?: never;
@@ -24615,6 +24620,14 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["FileEntry"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
                 };
             };
             413: {

@@ -11415,6 +11415,19 @@
               ],
               "format": "uuid"
             }
+          },
+          {
+            "name": "base",
+            "in": "query",
+            "description": "With `replace`: the version the new one was written from. When the file has another one by\nnow, nothing is saved and the answer is 409, with the code `changed`.",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int32"
+            }
           }
         ],
         "requestBody": {
@@ -11438,6 +11451,15 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/FileEntry"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
