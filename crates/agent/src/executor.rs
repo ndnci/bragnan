@@ -68,7 +68,7 @@ use crate::tiering::{self, Tier};
 use crate::tools::builtin::{DELEGATE, FIND_TOOLS, UPDATE_PLAN};
 use crate::tools::files::READ_FILE;
 use crate::tools::research::{RESEARCH_MODE, SHARE_PROGRESS};
-use crate::tools::{Effect, Registry, ToolCtx, ToolDef, ToolError};
+use crate::tools::{Effect, Registry, Risk, ToolCtx, ToolDef, ToolError};
 use crate::usage::{self, CallRecord, CallUsage, Hold};
 use crate::{RUN_JOB_KIND, events, providers, routing, toolset, turns};
 use bragnan_memory::embed::SharedEmbedder;
