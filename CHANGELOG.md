@@ -6,6 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.7.0 — 2026-12-22
+
 ### Files
 - **Edit a text file in Bragnan**, or write a new one, without downloading it. The editor suits the file: a
   plain page for a note, Markdown with its result on the side, code with its colours and numbered lines.
