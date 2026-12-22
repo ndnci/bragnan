@@ -4377,6 +4377,7 @@
     "checking": "Yeni sürümler aranıyor…",
     "found": "{count, plural, one {Yeni bir sürüm mevcut.} other {# yeni sürüm mevcut.}}",
     "latest": "En son",
+    "latestInfo": "En son yayımlanan sürüm. Önceki sürümlerin tüm değişikliklerini içerir.",
     "changelog": "Değişiklik günlüğü",
     "changelogOf": "{version} sürümünün değişiklik günlüğü",
     "whatsNew": "{version} sürümünde yeni olanlar",

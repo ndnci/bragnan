@@ -1882,7 +1882,9 @@ async fn stop_interrupts_the_action_at_work() {
         "cancelled".to_string(),
         vec![("post".to_string(), "uncertain".to_string())],
     );
-    assert_eq!(stopped_at_work(&db, ada, "[[tool:post {}]]").await, post);
+    // Someone else, or the request stopped before would be shown to the model with this one.
+    let ben = seed(&db, Uuid::now_v7(), "ben@example.test", false).await;
+    assert_eq!(stopped_at_work(&db, ben, "[[tool:post {}]]").await, post);
 }
 
 #[tokio::test]

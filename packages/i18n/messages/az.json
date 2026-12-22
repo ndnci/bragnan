@@ -4377,6 +4377,7 @@
     "checking": "Yeni versiyalar axtarılır…",
     "found": "{count, plural, one {Yeni bir versiya mövcuddur.} other {# yeni versiya mövcuddur.}}",
     "latest": "Ən son",
+    "latestInfo": "Ən son yayımlanan versiya. Əvvəlki versiyaların bütün dəyişikliklərini əhatə edir.",
     "changelog": "Dəyişiklik jurnalı",
     "changelogOf": "{version} dəyişiklik jurnalı",
     "whatsNew": "{version} versiyasında nə yenilik var",

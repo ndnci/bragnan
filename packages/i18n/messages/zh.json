@@ -4377,6 +4377,7 @@
     "checking": "正在查找新版本…",
     "found": "{count, plural, one {发现一个新版本。} other {发现 # 个新版本。}}",
     "latest": "最新",
+    "latestInfo": "最新发布的版本，包含之前所有版本的更改。",
     "changelog": "更新日志",
     "changelogOf": "{version} 的更新日志",
     "whatsNew": "{version} 的新功能",
