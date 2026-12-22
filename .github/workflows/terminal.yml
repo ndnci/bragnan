@@ -31,7 +31,8 @@ jobs:
           - { target: x86_64-unknown-linux-musl, runner: ubuntu-24.04 }
           - { target: aarch64-unknown-linux-musl, runner: ubuntu-24.04-arm }
           - { target: aarch64-apple-darwin, runner: macos-15 }
-          - { target: x86_64-apple-darwin, runner: macos-15 }
+          # On a Mac with that processor: those with ARM are at times all taken, for both programs at once.
+          - { target: x86_64-apple-darwin, runner: macos-15-intel }
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
     env:
@@ -49,7 +50,6 @@ jobs:
       - name: Build
         run: scripts/terminal-binary.sh "$TARGET" --out out
       - name: It starts
-        # The program for Intel runs on these Macs too, through Rosetta.
         run: |
           tar -xzf out/*.tar.gz
           ./bragnan --version
