@@ -234,7 +234,19 @@
     "empty": "Inga filer här.",
     "root": "Filer",
     "open": "Öppna {name}",
-    "size": "{size} · {date}"
+    "size": "{size} · {date}",
+    "edit": "Redigera",
+    "editNamed": "Redigera {name}",
+    "textOf": "Text av {name}",
+    "saved": "Sparad som version {version}.",
+    "notUtf8": "Denna fil är inte skriven i UTF-8: att redigera den här skulle skada den.",
+    "leaveTitle": "Lämna utan att spara?",
+    "leaveBody": "Det du skrev sedan senaste sparandet går förlorat.",
+    "leave": "Lämna",
+    "changedTitle": "Denna fil har ändrats",
+    "changedBody": "En ny version har sparats sedan du öppnade den. Din är inte sparad än: ta den nya, eller spara din som den senaste. Båda finns kvar i filens versioner.",
+    "takeTheirs": "Ta den nya",
+    "saveMine": "Spara min"
   },
   "memory": {
     "title": "Minne",

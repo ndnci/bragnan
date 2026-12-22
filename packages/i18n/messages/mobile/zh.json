@@ -234,7 +234,19 @@
     "empty": "此处没有文件。",
     "root": "文件",
     "open": "打开 {name}",
-    "size": "{size} · {date}"
+    "size": "{size} · {date}",
+    "edit": "编辑",
+    "editNamed": "编辑 {name}",
+    "textOf": "{name} 的文本",
+    "saved": "已保存为版本 {version}。",
+    "notUtf8": "此文件不是 UTF-8 编码：在此编辑会损坏它。",
+    "leaveTitle": "不保存就离开？",
+    "leaveBody": "自上次保存后所写的内容将丢失。",
+    "leave": "离开",
+    "changedTitle": "此文件已更改",
+    "changedBody": "自您打开后，已有新版本保存。您的版本尚未保存：请选择接受新版本，或将您的版本保存为最新版本。两者都将保留在文件版本中。",
+    "takeTheirs": "接受新版本",
+    "saveMine": "保存我的版本"
   },
   "memory": {
     "title": "记忆",

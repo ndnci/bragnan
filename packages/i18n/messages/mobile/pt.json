@@ -234,7 +234,19 @@
     "empty": "Nenhum ficheiro aqui.",
     "root": "Ficheiros",
     "open": "Abrir {name}",
-    "size": "{size} · {date}"
+    "size": "{size} · {date}",
+    "edit": "Editar",
+    "editNamed": "Editar {name}",
+    "textOf": "Texto de {name}",
+    "saved": "Salvo como versão {version}.",
+    "notUtf8": "Este ficheiro não está escrito em UTF-8: editá-lo aqui danificá-lo-ia.",
+    "leaveTitle": "Sair sem guardar?",
+    "leaveBody": "O que escreveu desde o último salvamento será perdido.",
+    "leave": "Sair",
+    "changedTitle": "Este ficheiro foi alterado",
+    "changedBody": "Uma nova versão foi guardada desde que o abriu. A sua ainda não foi guardada: pegue na nova ou guarde a sua como a mais recente. Ambas permanecem nas versões do ficheiro.",
+    "takeTheirs": "Pegar na nova",
+    "saveMine": "Guardar a minha"
   },
   "memory": {
     "title": "Memória",

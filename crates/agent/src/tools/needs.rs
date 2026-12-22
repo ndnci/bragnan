@@ -12,6 +12,7 @@ use Capability::{
 pub fn needs(tool: &str) -> &'static [Capability] {
     match tool {
         "remember"
+        | "write_file"
         | "forget_memory"
         | "save_person"
         | "create_task"

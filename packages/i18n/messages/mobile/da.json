@@ -234,7 +234,19 @@
     "empty": "Ingen filer her.",
     "root": "Filer",
     "open": "Åbn {name}",
-    "size": "{size} · {date}"
+    "size": "{size} · {date}",
+    "edit": "Rediger",
+    "editNamed": "Rediger {name}",
+    "textOf": "Tekst i {name}",
+    "saved": "Gemt som version {version}.",
+    "notUtf8": "Denne fil er ikke skrevet i UTF-8: redigering her vil beskadige den.",
+    "leaveTitle": "Forlad uden at gemme?",
+    "leaveBody": "Det, du skrev siden sidste gem, går tabt.",
+    "leave": "Forlad",
+    "changedTitle": "Denne fil er ændret",
+    "changedBody": "En ny version blev gemt, siden du åbnede den. Din er endnu ikke gemt: tag den nye, eller gem din som den nyeste. Begge forbliver i filens versioner.",
+    "takeTheirs": "Tag den nye",
+    "saveMine": "Gem min"
   },
   "memory": {
     "title": "Hukommelse",

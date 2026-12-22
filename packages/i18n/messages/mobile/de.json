@@ -234,7 +234,19 @@
     "empty": "Hier sind keine Dateien.",
     "root": "Dateien",
     "open": "{name} öffnen",
-    "size": "{size} · {date}"
+    "size": "{size} · {date}",
+    "edit": "Bearbeiten",
+    "editNamed": "{name} bearbeiten",
+    "textOf": "Text von {name}",
+    "saved": "Als Version {version} gespeichert.",
+    "notUtf8": "Diese Datei ist nicht in UTF-8 kodiert: Eine Bearbeitung hier würde sie beschädigen.",
+    "leaveTitle": "Ohne Speichern verlassen?",
+    "leaveBody": "Deine seit dem letzten Speichern vorgenommenen Änderungen gehen verloren.",
+    "leave": "Verlassen",
+    "changedTitle": "Diese Datei wurde geändert",
+    "changedBody": "Seitdem du die Datei geöffnet hast, wurde eine neue Version gespeichert. Deine Version ist noch nicht gespeichert: Übernimm die neue Version oder speichere deine als neueste. Beide bleiben in den Dateiversionen erhalten.",
+    "takeTheirs": "Neue Version übernehmen",
+    "saveMine": "Meine speichern"
   },
   "memory": {
     "title": "Gedächtnis",

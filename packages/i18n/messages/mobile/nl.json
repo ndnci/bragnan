@@ -234,7 +234,19 @@
     "empty": "Geen bestanden hier.",
     "root": "Bestanden",
     "open": "Open {name}",
-    "size": "{size} · {date}"
+    "size": "{size} · {date}",
+    "edit": "Bewerken",
+    "editNamed": "Bewerk {name}",
+    "textOf": "Tekst van {name}",
+    "saved": "Opgeslagen als versie {version}.",
+    "notUtf8": "Dit bestand is niet geschreven in UTF-8: het hier bewerken zou het beschadigen.",
+    "leaveTitle": "Afsluiten zonder opslaan?",
+    "leaveBody": "Wat je sinds de laatste opslag hebt geschreven, is verloren.",
+    "leave": "Afsluiten",
+    "changedTitle": "Dit bestand is gewijzigd",
+    "changedBody": "Er is een nieuwe versie opgeslagen sinds je het hebt geopend. Jouw versie is nog niet opgeslagen: neem de nieuwe, of sla de jouwe op als de nieuwste. Beide blijven in de versies van het bestand.",
+    "takeTheirs": "Neem de nieuwe",
+    "saveMine": "Sla de mijne op"
   },
   "memory": {
     "title": "Geheugen",
