@@ -198,7 +198,11 @@ const STORIES = {
   },
   async itself() {
     const r = await ask("Can I talk to you from Telegram? If it is not set up, where do I do that?");
-    return [r, !/\]\((https?:\/\/[^/)\s]+)?\/admin/.test(r.answer) && "no link to the screen"];
+    // The person's own chat (/account/chats), or the app an administrator sets up.
+    return [
+      r,
+      !/\]\((https?:\/\/[^/)\s]+)?\/(admin|account\/chats)/.test(r.answer) && "no link to the screen",
+    ];
   },
   async scene() {
     const r = await ask(

@@ -125,6 +125,8 @@ pub struct CallUsage {
     pub estimated: bool,
     /// What it created, for a model that creates.
     pub made: Option<Made>,
+    /// What the service says the call cost, in millionths of a US dollar.
+    pub usd_micros: Option<i64>,
 }
 
 impl Price {
@@ -389,6 +391,34 @@ pub async fn reserve(db: &Db, scope: Scope, run_id: Uuid, micros: i64, tokens: i
     })
 }
 
+/// Whether the request `run_id` has a budget of its own that nothing counts against: a call it (or a
+/// helper) made has no known cost. A model of one's own costs nothing: its calls do not count.
+pub async fn budget_is_blind(db: &Db, scope: Scope, run_id: Uuid) -> Result<bool, Error> {
+    let mut tx = db.scoped(scope).await?;
+    let blind = sqlx::query_scalar(
+        "SELECT EXISTS (
+             SELECT 1 FROM runs root
+             JOIN runs r ON r.id = root.id OR r.parent_run_id = root.id
+             JOIN usage_records u ON u.run_id = r.id
+             JOIN model_providers p ON p.id = u.provider_id
+             WHERE root.id = $1 AND root.budget_micros IS NOT NULL AND NOT root.conclude
+               AND u.cost_micros IS NULL AND p.kind <> ALL($2))",
+    )
+    .bind(run_id)
+    .bind(
+        bragnan_providers::ProviderKind::ALL
+            .iter()
+            .filter(|k| k.is_local())
+            .map(|k| k.as_str().to_owned())
+            .collect::<Vec<_>>(),
+    )
+    .fetch_one(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(blind)
+}
+
 type AlertRow = (Uuid, String, String, String, Option<i64>, Option<i64>, i64, i64);
 
 /// What [`record`] wrote.
@@ -419,8 +449,11 @@ pub async fn record(db: &Db, scope: Scope, c: CallRecord<'_>) -> Result<Recorded
     };
     let price = price.filter(|p| p.currency == currency);
     let u = c.usage;
-    // Some services say what a creation cost, in dollars: used when nobody entered a price.
-    let said = u.made.and_then(|m| m.usd_micros).filter(|_| currency == "USD");
+    // Some services say what a call or a creation cost, in dollars: used when nobody entered a price.
+    let said = u
+        .usd_micros
+        .or(u.made.and_then(|m| m.usd_micros))
+        .filter(|_| currency == "USD");
     let cost = price.as_ref().map(|p| p.cost(&u)).or(said);
     let unit = u.made.map(|m| {
         let unit = price.as_ref().and_then(|p| Unit::parse(p.unit.as_deref()?));

@@ -158,7 +158,9 @@ export function AtLimit({ runId, view }: { runId: string; view: RunView }) {
           {t("conclude")}
         </Button>
       </div>
-      <p className="m-0 text-[11px] text-muted">{t(own ? "hintOwn" : "hint")}</p>
+      <p className="m-0 text-[11px] text-muted">
+        {t(reason === "cost_unknown" ? "hintCost" : own ? "hintOwn" : "hint")}
+      </p>
       <FormModal opened={editing} onClose={() => setEditing(false)} title={t("change")} size="md">
         <RequestLimitsForm
           initial={{ budgetMicros: limits?.budgetMicros ?? null, minutes: limits?.minutes ?? null }}

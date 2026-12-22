@@ -421,15 +421,80 @@ pub mod testing {
             let _ =
                 tokio::task::spawn_blocking(|| drop_stale_files(&std::env::temp_dir(), TEST_MAX_AGE)).await;
         }
-        // `name` is generated above, never taken from external input.
-        sqlx::query(sqlx::AssertSqlSafe(format!("CREATE DATABASE {name}")))
-            .execute(&mut admin)
-            .await
-            .unwrap_or_else(|e| panic!("create test db: {e}"));
+        let template = template(&mut admin, &base).await;
+        // Both names are generated here, never taken from external input.
+        run(&mut admin, format!("CREATE DATABASE {name} TEMPLATE {template}")).await;
         let _ = admin.close().await;
-        let url = replace_db_name(&base, &name);
+        Db::connect(&replace_db_name(&base, &name), 5)
+            .await
+            .unwrap_or_else(|e| panic!("pool: {e}"))
+    }
+
+    /// How long a template is copied from: it is dropped with the databases of its age, later on.
+    const TEMPLATE_MAX_AGE: Duration = Duration::from_secs(30 * 60);
+
+    /// The end of the name of a template of these very migrations.
+    fn template_mark() -> String {
+        // FNV-1a over the checksums: the same in every test program, and nothing to protect here.
+        let hash = MIGRATOR
+            .iter()
+            .flat_map(|m| m.checksum.iter())
+            .fold(0xcbf2_9ce4_8422_2325_u64, |h, b| {
+                (h ^ u64::from(*b)).wrapping_mul(0x0100_0000_01b3)
+            });
+        format!("_template{hash:016x}")
+    }
+
+    /// The database every test starts from a copy of: running all the migrations takes seconds,
+    /// copying their result a fraction of one. The first test that needs it makes it.
+    async fn template(admin: &mut PgConnection, base: &str) -> String {
+        let mark = template_mark();
+        // One at a time, whatever the test program; released at the latest with the connection.
+        sqlx::query("SELECT pg_advisory_lock(hashtext($1))")
+            .bind(&mark)
+            .execute(&mut *admin)
+            .await
+            .unwrap_or_else(|e| panic!("lock the template: {e}"));
+        let known: Vec<String> =
+            sqlx::query_scalar("SELECT datname::text FROM pg_database WHERE datname LIKE $1 ORDER BY 1 DESC")
+                .bind(format!("{}%{}", TEST_PREFIX, mark).replace('_', "\\_"))
+                .fetch_all(&mut *admin)
+                .await
+                .unwrap_or_else(|e| panic!("look for a template: {e}"));
+        let ready = known
+            .into_iter()
+            .find(|n| leftover(n, TEST_PREFIX, TEMPLATE_MAX_AGE, now()) == Leftover::Keep);
+        let name = match ready {
+            Some(name) => name,
+            None => {
+                // Made under another name: one that carries the mark is always complete.
+                let making = throwaway_name(TEST_PREFIX);
+                run(admin, format!("CREATE DATABASE {making}")).await;
+                migrated(&replace_db_name(base, &making)).await;
+                let name = format!("{TEST_PREFIX}{}{mark}", now());
+                run(admin, format!("ALTER DATABASE {making} RENAME TO {name}")).await;
+                name
+            }
+        };
+        sqlx::query("SELECT pg_advisory_unlock(hashtext($1))")
+            .bind(&mark)
+            .execute(&mut *admin)
+            .await
+            .unwrap_or_else(|e| panic!("release the template: {e}"));
+        name
+    }
+
+    async fn run(admin: &mut PgConnection, statement: String) {
+        sqlx::query(sqlx::AssertSqlSafe(statement.clone()))
+            .execute(admin)
+            .await
+            .unwrap_or_else(|e| panic!("{statement}: {e}"));
+    }
+
+    /// Prepares an empty database, and leaves no connection open: a template cannot have any.
+    async fn migrated(url: &str) {
         {
-            let mut c = PgConnection::connect(&url)
+            let mut c = PgConnection::connect(url)
                 .await
                 .unwrap_or_else(|e| panic!("connect test db: {e}"));
             for stmt in [
@@ -442,10 +507,11 @@ pub mod testing {
                     .await
                     .unwrap_or_else(|e| panic!("{stmt}: {e}"));
             }
+            c.close().await.unwrap_or_else(|e| panic!("close: {e}"));
         }
-        let db = Db::connect(&url, 5).await.unwrap_or_else(|e| panic!("pool: {e}"));
+        let db = Db::connect(url, 1).await.unwrap_or_else(|e| panic!("pool: {e}"));
         db.migrate().await.unwrap_or_else(|e| panic!("migrate: {e}"));
-        db
+        db.pool.close().await;
     }
 
     fn replace_db_name(url: &str, name: &str) -> String {
@@ -470,6 +536,14 @@ pub mod testing {
         #[test]
         fn new_names_carry_their_creation_time() {
             let name = throwaway_name(TEST_PREFIX);
+            assert_eq!(leftover(&name, TEST_PREFIX, HOUR, now()), Leftover::Keep);
+            assert_eq!(leftover(&name, TEST_PREFIX, HOUR, now() + 3601), Leftover::Stale);
+            assert!(name.len() < 64, "PostgreSQL cuts names at 63 bytes: {name}");
+        }
+
+        #[test]
+        fn a_template_is_cleaned_up_like_the_other_databases() {
+            let name = format!("{TEST_PREFIX}{}{}", now(), template_mark());
             assert_eq!(leftover(&name, TEST_PREFIX, HOUR, now()), Leftover::Keep);
             assert_eq!(leftover(&name, TEST_PREFIX, HOUR, now() + 3601), Leftover::Stale);
             assert!(name.len() < 64, "PostgreSQL cuts names at 63 bytes: {name}");

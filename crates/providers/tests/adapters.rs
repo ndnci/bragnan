@@ -250,6 +250,7 @@ async fn collect_all(
                 assert!(!done, "tool calls must come before Done");
                 calls.push((id, name, arguments));
             }
+            ChatEvent::Cost { .. } => {}
             ChatEvent::Done { .. } => {
                 assert!(!done, "exactly one Done");
                 done = true;

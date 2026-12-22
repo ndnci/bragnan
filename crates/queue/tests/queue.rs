@@ -11,8 +11,8 @@ use std::{
 
 use bragnan_db::{sqlx, testing::fresh_db};
 use bragnan_queue::{
-    Backoff, ClaimedJob, FailOutcome, Handler, HandlerFuture, JobContext, JobError, NewJob, Queue, Worker,
-    WorkerConfig,
+    Backoff, ClaimedJob, FailOutcome, Handler, HandlerFuture, JobContext, JobError, Lane, NewJob, Queue,
+    Worker, WorkerConfig,
 };
 use serde_json::json;
 use tokio_util::sync::CancellationToken;
@@ -285,7 +285,7 @@ async fn until(what: &str, done: impl AsyncFn() -> bool) {
 #[tokio::test]
 async fn a_replaced_worker_finishes_its_job_while_the_next_one_takes_the_others() {
     let queue = Queue::new(fresh_db().await);
-    let slots = Arc::new(tokio::sync::Semaphore::new(2));
+    let lanes = vec![Lane::new(q("w"), 2)];
     let shutdown = CancellationToken::new();
     let start = |finish: &CancellationToken, replaced: &CancellationToken| {
         let mut cfg = WorkerConfig::new("worker-test", q("w"));
@@ -294,7 +294,7 @@ async fn a_replaced_worker_finishes_its_job_while_the_next_one_takes_the_others(
         cfg.shutdown_grace = Duration::ZERO;
         let started = Arc::new(AtomicUsize::new(0));
         let worker = Worker::new(queue.clone(), cfg)
-            .with_slots(slots.clone())
+            .with_lanes(lanes.clone())
             .register(Waiting {
                 started: started.clone(),
                 finish: finish.clone(),
@@ -333,4 +333,60 @@ async fn a_replaced_worker_finishes_its_job_while_the_next_one_takes_the_others(
     .await;
     shutdown.cancel();
     new.await.expect("new worker");
+}
+
+/// Long work of one person, or of another lane, leaves the places the others need.
+#[tokio::test]
+async fn one_person_never_takes_every_place() {
+    let queue = Queue::new(fresh_db().await);
+    let finish = CancellationToken::new();
+    let started = Arc::new(AtomicUsize::new(0));
+    let mut cfg = WorkerConfig::new("worker-test", q("w"));
+    cfg.poll_interval = Duration::from_millis(50);
+    let worker = Worker::new(queue.clone(), cfg)
+        .with_lanes(vec![Lane::new(q("w"), 3).per_person(2), Lane::new(q("other"), 1)])
+        .register(Waiting {
+            started: started.clone(),
+            finish: finish.clone(),
+        });
+    let job = async |queue_name: &str, person: Uuid| {
+        let job = NewJob::new(queue_name, "wait", json!({ "user_id": person }));
+        queue.enqueue(job).await.expect("enqueue").id
+    };
+    let (busy, other) = (Uuid::now_v7(), Uuid::now_v7());
+    let mut theirs = Vec::new();
+    for _ in 0..4 {
+        theirs.push(job("w", busy).await);
+    }
+    let shutdown = CancellationToken::new();
+    let run = tokio::spawn(worker.run(shutdown.clone()));
+    until("their share", async || started.load(Ordering::SeqCst) == 2).await;
+    tokio::time::sleep(Duration::from_millis(300)).await;
+    assert_eq!(
+        started.load(Ordering::SeqCst),
+        2,
+        "two places at most for one person"
+    );
+
+    let late = job("w", other).await;
+    let aside = job("other", busy).await;
+    until("the others", async || started.load(Ordering::SeqCst) == 4).await;
+    assert_eq!(status(&queue, late).await.0, "running");
+    assert_eq!(
+        status(&queue, aside).await.0,
+        "running",
+        "another lane has its own places"
+    );
+
+    finish.cancel();
+    until("the end", async || {
+        let mut done = true;
+        for id in &theirs {
+            done &= status(&queue, *id).await.0 == "succeeded";
+        }
+        done
+    })
+    .await;
+    shutdown.cancel();
+    run.await.expect("worker");
 }

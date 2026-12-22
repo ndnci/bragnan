@@ -198,6 +198,10 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
         if let Err(e) = queue.enqueue(purge).await {
             tracing::warn!(error = %e, "could not schedule the file purge");
         }
+        // A version that has just been installed looks at the list for itself, once.
+        if started && let Err(e) = updates::check_new_version(&queue).await {
+            tracing::warn!(error = %e, "could not schedule the update check of this version");
+        }
         // Release manifest, every six hours (a no-op unless update checks are set up).
         let updates = NewJob::new(MAINTENANCE_QUEUE, updates::CHECK_KIND, serde_json::json!({}))
             .idempotency_key(format!("updates.check:{}", now.unix_timestamp() / 21_600))

@@ -126,13 +126,14 @@
     "attach": "Attach files",
     "remove": "Remove {name}",
     "drop": "Drop files to attach them",
-    "mic": "Voice input",
+    "mic": "Voice input: click, or hold while you speak",
     "micUnsupported": "Voice input is not supported by this browser.",
     "micPrivacy": "Browser speech recognition may send audio to your browser vendor’s service. Use local voice in My Bragnan for full privacy.",
     "send": "Send",
     "sendMore": "Other ways to send",
     "sendApart": "Send as a new topic",
     "stop": "Stop",
+    "stopping": "Stopping…",
     "sendHint": "Ctrl+Enter to send",
     "newTopicActive": "Next message starts a new topic",
     "newTopicLeave": "Go on with the request on screen instead",
@@ -182,7 +183,7 @@
     "voice": {
       "label": "Voice input",
       "starting": "Waiting for the microphone…",
-      "hint": "Listening. Press Escape to cancel.",
+      "hint": "Listening until you finish, even if you pause. Press Escape to cancel.",
       "transcribing": "Writing down what you said…",
       "finish": "Finish",
       "cancel": "Cancel voice input",
@@ -783,7 +784,6 @@
       "cancel": "Cancel",
       "remove": "Remove",
       "removeBlocked": {
-        "in_use": "Memory search uses this model. Choose another model or words only first.",
         "installing": "Wait for the installation to end, or cancel it."
       },
       "downloadProgress": "Download of {name}",
@@ -820,6 +820,8 @@
       "useConfirm": "Use this model",
       "removeTitle": "Remove {name}?",
       "removeWhat": "Its files are deleted from this server. You can install it again later.",
+      "removeInUse": "Search uses this model now. Without it, search finds only the words you type, until you choose another model.",
+      "removeAndWords": "Remove and search words only",
       "removeWhatByHand": "Its files are deleted from this server. It is not in Bragnan’s list, so it cannot be installed again from here.",
       "providerIntro": "A provider shared on this server turns your texts into numbers. A provider outside your network receives your texts.",
       "noShared": "No provider is shared yet. Share one in Administration, under Shared models.",
@@ -881,10 +883,14 @@
       },
       "sites": {
         "title": "Sites programs may reach",
-        "help": "Programs, MCP servers and the browser reach only the sites allowed here and by the sandbox.",
-        "ceiling": "The sandbox allows: {sites}. The list here can only narrow it.",
+        "help": "Programs the assistant writes, MCP servers and its browser go through a filter of this server. They reach only the sites allowed here and by the sandbox.",
+        "ceiling": "The sandbox allows: {sites}. That limit is set where Bragnan is installed; the list here can only narrow it.",
         "all": "Everything the sandbox allows",
+        "allHelp": "No list of your own: the limit is the one set for the sandbox where Bragnan is installed.",
+        "every": "All sites",
+        "everyHelp": "Any public site: the sandbox sets no limit on this server. Your own network stays closed, except for the services opened to it where Bragnan is installed.",
         "only": "Only these sites",
+        "onlyHelp": "The sites you write below and no other. A program that needs another one, to install a package for example, is refused.",
         "label": "Sites",
         "format": "One per line: a host (pypi.org), its subdomains (*.github.com), or host:port for a service on your network.",
         "save": "Save sites",
@@ -1554,8 +1560,10 @@
       "video": "Video"
     },
     "live": {
-      "open": "Watch the browser"
+      "open": "Watch the browser",
+      "pictures": "{count, plural, one {See the picture of the browser} other {See the # pictures of the browser}}"
     },
+    "stopping": "I’m stopping…",
     "codeOmitted": "(code shown on screen)",
     "showMe": "Show me again",
     "pauseRequested": "It pauses as soon as the current step ends.",
@@ -1567,6 +1575,7 @@
     "writesCode": "Moved to the performance model {model} to write code",
     "codeHelper": "A helper wrote code on the performance model {model}",
     "errors": {
+      "worker_lost": "The server stopped several times while I worked on this. Nothing more is being done for it: ask again when you like.",
       "chosen_model_unusable": "The model you chose cannot be used: its provider is gone or off, it is no longer offered, or it is no longer allowed. Send your message again to use your settings, or choose another model.",
       "kept_model_cleared": "The model you chose for every message can no longer be used, so that choice was removed. Send your message again: your settings choose the model."
     },
@@ -1617,7 +1626,8 @@
       "loop_detected": "I was going round in circles, so I stopped.",
       "no_progress": "Several actions in a row failed, so I stopped.",
       "time_limit": "I stopped at the time this request was given.",
-      "request_budget": "I stopped at the budget this request was given."
+      "request_budget": "I stopped at the budget this request was given.",
+      "cost_unknown": "I stopped: this request has a budget, and what its model costs is not known."
     },
     "goOn": "Continue",
     "goOnLabel": "Ways to go on",
@@ -1629,12 +1639,14 @@
         "max_tool_calls": "I paused at the limit of actions of one request, with everything I found so far.",
         "budget_exceeded": "I paused at the limit of tokens of one request, with everything I found so far.",
         "time_limit": "I paused at the time this request may work, with everything I found so far.",
-        "request_budget": "I paused at the budget of this request, with everything I found so far."
+        "request_budget": "I paused at the budget of this request, with everything I found so far.",
+        "cost_unknown": "I paused: this request has a budget, but what its model costs is not known, so nothing would stop it at that amount."
       },
       "more": "Give it more",
       "change": "Change the budget or the time",
       "conclude": "Give me what you have",
       "hint": "Give it more: as much again as the instance allows one request. Give me what you have: it writes its conclusion from what it found, without starting anything new.",
+      "hintCost": "It goes on once you take its budget away; a time still limits it. An administrator can enter the price of this model in Administration, Models, so that budgets count it. Give me what you have: it writes its conclusion from what it found, without starting anything new.",
       "hintOwn": "It goes on once you raise what you gave it. Give me what you have: it writes its conclusion from what it found, without starting anything new."
     },
     "reports": {
@@ -4299,10 +4311,25 @@
     "channel": "Channel: {channel}",
     "checkedAt": "last checked {time}",
     "errors": {
-      "unreachable": "The last check could not reach the release list. The versions below come from the last successful check.",
+      "unreachable": "The last check could not reach the release list, after three tries. The versions below come from the last successful check. It is tried again within six hours, or with Check now.",
+      "not_published": "It is being published, and its list comes last: Bragnan looks again in a quarter of an hour. The versions below come from the last successful check.",
+      "no_answer": "The check waits for the server’s worker, which has not taken it yet. If this stays, look at Health.",
       "bad_signature": "The release list was refused: its signature does not match the release key. Nothing from it is shown.",
       "invalid_manifest": "The release list could not be read. Nothing from it is shown."
     },
+    "errorTitles": {
+      "unreachable": "The list of versions could not be reached",
+      "not_published": "A new version is on its way",
+      "no_answer": "No answer yet",
+      "bad_signature": "The list of versions was refused",
+      "invalid_manifest": "The list of versions could not be read"
+    },
+    "checking": "Looking for new versions…",
+    "found": "{count, plural, one {A new version is available.} other {# new versions are available.}}",
+    "latest": "Latest",
+    "latestInfo": "The newest version published. It includes the changes of all those before it.",
+    "changelog": "Changelog",
+    "changelogOf": "Changelog of {version}",
     "whatsNew": "What's new in {version}",
     "fullNotes": "Full notes",
     "noNotes": "No notes for this version.",
@@ -4318,7 +4345,7 @@
     "checkNowOff": "Turn the checks on first.",
     "checksLabel": "Look for new versions",
     "checksHelp": "Every six hours, Bragnan reads the signed list of releases. Nothing is installed without you.",
-    "availableMany": "Bragnan {version} is available, {count} versions after yours. What each one changes is below.",
+    "availableMany": "Bragnan {version} is available, {count} versions after yours. The Changelog of each one says what it changes.",
     "noBundle": "This version does not list its deployment files: update it by hand.",
     "managerSilent": "The manager does not answer. Check that its container runs.",
     "managerBusy": "Another job is running. Wait until it is finished.",
@@ -9290,7 +9317,7 @@
       },
       "papers": {
         "name": "Scientific papers",
-        "about": "Bragnan searches arXiv, Europe PMC (which includes PubMed), Crossref, OpenAlex and Semantic Scholar, which need no key.",
+        "about": "Bragnan searches arXiv, Europe PMC (which includes PubMed), Crossref, OpenAlex and Semantic Scholar. It is on from the start, because these need no key; it does not depend on Search on the web.",
         "steps": [
           "It works as it is. A contact address lets Crossref reach whoever sends many searches before limiting them.",
           "Without a key, OpenAlex allows about a hundred searches a day from this server, and Semantic Scholar often refuses: ask each of them for a free key of your own.",

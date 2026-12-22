@@ -9,11 +9,11 @@
 //! downloads go to Files, downloads through the malware scan like any upload; nothing downloaded
 //! is opened or read here.
 //!
-//! A browser lives while its run uses it: it is closed by `browser_close`, by the controller after
-//! five idle minutes or at thirty minutes. Each person has at most two at once. The database knows
-//! which session is the run's (any worker may carry on the request) and who drives it: the person
-//! can watch it live and take over (BR-002, ADR-0029); `browser_handover` asks them to, for what
-//! only they should do (signing in, a CAPTCHA, a bank's confirmation of a payment). When the
+//! A browser lives while its run uses it: it is closed by `browser_close`, when the run ends, or by
+//! the controller after five idle minutes or at thirty minutes. Each person has at most two at once.
+//! The database knows which session is the run's (any worker may carry on the request) and who drives
+//! it: the person can watch it live and take over (BR-002, ADR-0029); `browser_handover` asks them to,
+//! for what only they should do (signing in, a CAPTCHA, a bank's confirmation of a payment). When the
 //! person records their browser steps (BR-003), a picture of the page is kept in Files after each
 //! opening, action and tab switch of the assistant.
 //!
@@ -124,6 +124,10 @@ impl Shared {
                     .into(),
             ));
         }
+        drop(tx);
+        // Those of requests that ended without a worker (stopped while they waited) first.
+        sessions::close_ended(&ctx.db, ctx.scope, &self.access.client).await;
+        let mut tx = ctx.db.scoped(ctx.scope).await.map_err(failed)?;
         if sessions::others_open(&mut tx, ctx.run_id).await.map_err(failed)? >= sessions::PER_PERSON {
             return Err(ToolError::Failed(
                 "Two browsers are already open for you; close one or wait for its request to finish.".into(),
@@ -909,8 +913,8 @@ static CLOSE_DEF: LazyLock<ToolDef> = LazyLock::new(|| {
     def(
         CLOSE,
         "Close the browser",
-        "Closes this request's browser when you are done with it (it closes itself after five idle \
-         minutes otherwise). Nothing of it is kept.",
+        "Closes this request's browser when you are done with it (it closes itself when the request \
+         ends, or after five idle minutes). Nothing of it is kept.",
         json!({ "type": "object", "properties": {}, "additionalProperties": false }),
         Effect::Read,
         Risk::Low,

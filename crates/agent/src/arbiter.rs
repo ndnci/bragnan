@@ -132,11 +132,8 @@ impl LightArbiter<'_> {
         let worst = CallUsage {
             tokens_in: aside.tokens_in(),
             tokens_out: u64::from(aside.max_tokens),
-            cached: 0,
-            cache_write: 0,
-            reasoning: 0,
             estimated: true,
-            made: None,
+            ..CallUsage::default()
         };
         let micros = match self.provider_id {
             Some(id) => {
@@ -159,8 +156,8 @@ impl LightArbiter<'_> {
         }
     }
 
-    /// Asks the model; its answer text and usage, or `None` when it failed.
-    async fn ask(&self, aside: &Aside) -> Option<(String, Option<bragnan_providers::Usage>)> {
+    /// Asks the model; its answer text, usage and cost as it says them, or `None` when it failed.
+    async fn ask(&self, aside: &Aside) -> Option<(String, Option<bragnan_providers::Usage>, Option<i64>)> {
         let request = ChatRequest {
             model: self.model.to_string(),
             system: Some(aside.instructions.into()),
@@ -173,16 +170,18 @@ impl LightArbiter<'_> {
             tools: Vec::new(),
         };
         let mut stream = self.provider.chat(request).await.ok()?;
-        let (mut text, mut reported) = (String::new(), None);
+        let (mut text, mut reported, mut cost) = (String::new(), None, None);
         while let Some(event) = stream.next().await {
             match event.ok()? {
                 ChatEvent::Delta(d) => text.push_str(&d),
                 ChatEvent::Usage(u) => reported = Some(u),
-                ChatEvent::Done { .. } => break,
+                ChatEvent::Cost { usd_micros } => cost = Some(usd_micros),
+                // The usage may follow: the stream ends by itself.
+                ChatEvent::Done { .. } => {}
                 ChatEvent::ToolCall { .. } => return None,
             }
         }
-        Some((text, reported))
+        Some((text, reported, cost))
     }
 
     /// Asks within its time and the budgets, and records what it used; `None` when it gave nothing.
@@ -192,7 +191,7 @@ impl LightArbiter<'_> {
             .await
             .ok()
             .flatten();
-        let Some((text, reported)) = answered else {
+        let Some((text, reported, usd_micros)) = answered else {
             if let Err(e) = usage::release(self.db, self.scope, self.run.id, reservation).await {
                 tracing::warn!(error = %e.message, "light model: releasing the budget hold failed");
             }
@@ -205,17 +204,15 @@ impl LightArbiter<'_> {
                 cached: u.cached_input_tokens,
                 cache_write: u.cache_write_input_tokens,
                 reasoning: u.reasoning_tokens,
-                estimated: false,
-                made: None,
+                usd_micros,
+                ..CallUsage::default()
             },
             None => CallUsage {
                 tokens_in: aside.tokens_in(),
                 tokens_out: usage::estimate_tokens(text.chars().count()),
-                cached: 0,
-                cache_write: 0,
-                reasoning: 0,
                 estimated: true,
-                made: None,
+                usd_micros,
+                ..CallUsage::default()
             },
         };
         let record = CallRecord {

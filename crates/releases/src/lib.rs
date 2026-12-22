@@ -69,6 +69,8 @@ fn restore() -> String {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum CheckError {
     Unreachable,
+    /// The site answers, without a list: a new version is being published, and its list comes last.
+    NotPublished,
     BadSignature,
     InvalidManifest,
 }
@@ -77,6 +79,7 @@ impl CheckError {
     pub fn code(&self) -> &'static str {
         match self {
             Self::Unreachable => "unreachable",
+            Self::NotPublished => "not_published",
             Self::BadSignature => "bad_signature",
             Self::InvalidManifest => "invalid_manifest",
         }
@@ -150,6 +153,19 @@ pub fn verify_and_select(
     Ok(newer.into_iter().map(|(_, r)| r).collect())
 }
 
+/// Whether `version` comes after `current`. What was found by an earlier check may be what runs now.
+pub fn is_newer(version: &str, current: &str) -> bool {
+    match (semver::Version::parse(version), semver::Version::parse(current)) {
+        (Ok(v), Ok(c)) => v > c,
+        _ => false,
+    }
+}
+
+/// How long to wait before asking for the list again: a site may be away for a moment.
+const AGAIN: [Duration; 2] = [Duration::from_secs(2), Duration::from_secs(8)];
+/// The same on a test instance, whose list is on the same computer.
+const AGAIN_LOCAL: [Duration; 2] = [Duration::from_millis(20), Duration::from_millis(80)];
+
 /// Downloads the list and its signature, and returns the releases newer than `current`.
 pub async fn newer(cfg: &UpdateConfig, production: bool, current: &str) -> Result<Vec<Release>, CheckError> {
     // Production only reaches public HTTPS hosts; a test instance may read a local list.
@@ -161,14 +177,30 @@ pub async fn newer(cfg: &UpdateConfig, production: bool, current: &str) -> Resul
     let get = async |url: &str| {
         bragnan_net::download(url, policy, TIMEOUT, MAX_BYTES)
             .await
-            .map_err(|e| match e {
-                bragnan_net::DownloadError::TooLarge => CheckError::InvalidManifest,
-                _ => CheckError::Unreachable,
+            .map_err(|e| {
+                tracing::warn!(error = %e, url, "the release list could not be read");
+                match e {
+                    bragnan_net::DownloadError::TooLarge => CheckError::InvalidManifest,
+                    bragnan_net::DownloadError::Status(s) if s.as_u16() == 404 => CheckError::NotPublished,
+                    _ => CheckError::Unreachable,
+                }
             })
     };
-    let manifest = get(&cfg.manifest_url).await?;
-    let signature = get(&format!("{}.sig", cfg.manifest_url)).await?;
-    verify_and_select(&manifest, &signature, &cfg.public_key, current, &cfg.channel)
+    let once = async || {
+        let manifest = get(&cfg.manifest_url).await?;
+        let signature = get(&format!("{}.sig", cfg.manifest_url)).await?;
+        verify_and_select(&manifest, &signature, &cfg.public_key, current, &cfg.channel)
+    };
+    let mut found = once().await;
+    for wait in if production { AGAIN } else { AGAIN_LOCAL } {
+        // The list and its signature are two files: between them, a new release may come out.
+        if !matches!(found, Err(CheckError::Unreachable | CheckError::BadSignature)) {
+            break;
+        }
+        tokio::time::sleep(wait).await;
+        found = once().await;
+    }
+    found
 }
 
 #[cfg(test)]
@@ -229,6 +261,14 @@ mod tests {
         assert_eq!(beta[0].version, "0.3.0-beta.1");
         let none = verify_and_select(list.as_bytes(), &sig, &pk, "0.2.0", "stable").unwrap();
         assert!(none.is_empty());
+    }
+
+    #[test]
+    fn what_runs_is_not_newer_than_itself() {
+        assert!(
+            is_newer("0.8.1", "0.8.0") && is_newer("0.10.0", "0.9.9") && is_newer("1.0.0", "1.0.0-beta.2")
+        );
+        assert!(!is_newer("0.8.0", "0.8.0") && !is_newer("0.7.0", "0.8.0") && !is_newer("latest", "0.8.0"));
     }
 
     #[test]

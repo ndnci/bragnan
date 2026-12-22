@@ -3194,6 +3194,8 @@ export function useUpdates() {
   return useQuery({
     queryKey: ["updates"],
     queryFn: () => unwrap(api.GET("/api/v1/admin/updates")),
+    // Followed until the check under way is over.
+    refetchInterval: (q) => (q.state.data?.checking ? 1_000 : false),
   });
 }
 
@@ -3201,11 +3203,8 @@ export function useCheckUpdates() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: () => unwrap(api.POST("/api/v1/admin/updates/check")),
-    // The worker checks within a few seconds: read the result again shortly after.
-    onSuccess: () => {
-      for (const ms of [3000, 8000, 20000])
-        setTimeout(() => void qc.invalidateQueries({ queryKey: ["updates"] }), ms);
-    },
+    // It says that a check is under way; `useUpdates` then follows it to its end.
+    onSuccess: (now) => qc.setQueryData(["updates"], now),
   });
 }
 
@@ -3216,9 +3215,6 @@ export function useSetUpdateChecks() {
     onSuccess: (now) => {
       qc.setQueryData(["updates"], now);
       qc.invalidateQueries({ queryKey: ["health"] });
-      if (now.checks_on)
-        for (const ms of [3000, 8000, 20000])
-          setTimeout(() => void qc.invalidateQueries({ queryKey: ["updates"] }), ms);
     },
   });
 }

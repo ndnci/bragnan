@@ -399,7 +399,12 @@ pub async fn update(cfg: &Config, db: &Db, action: UpdateAction) -> anyhow::Resu
             if let Some(e) = error {
                 println!("last check failed: {e}");
             }
-            let list = releases.as_array().cloned().unwrap_or_default();
+            let mut list = releases.as_array().cloned().unwrap_or_default();
+            // Found before an update, a version may be the one that runs now.
+            list.retain(|r| {
+                let version = r.get("version").and_then(|v| v.as_str()).unwrap_or_default();
+                bragnan_releases::is_newer(version, env!("CARGO_PKG_VERSION"))
+            });
             if list.is_empty() {
                 println!("no newer release");
             }
@@ -418,9 +423,7 @@ pub async fn update(cfg: &Config, db: &Db, action: UpdateAction) -> anyhow::Resu
             if cfg.updates.is_none() {
                 bail!("update checks are off (set BRAGNAN_UPDATE_MANIFEST_URL)");
             }
-            let minute = OffsetDateTime::now_utc().unix_timestamp() / 60;
             let job = bragnan_queue::NewJob::new("maintenance", "updates.check", serde_json::json!({}))
-                .idempotency_key(format!("updates.check:manual:{minute}"))
                 .priority(5)
                 .max_attempts(1);
             bragnan_queue::Queue::new(db.clone()).enqueue(job).await?;

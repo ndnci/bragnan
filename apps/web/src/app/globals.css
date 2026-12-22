@@ -193,6 +193,45 @@ html:root[data-mantine-color-scheme] {
   overflow-y: auto;
   scrollbar-gutter: stable;
 }
+/*
+ * Sections beside what they show (My Bragnan, Administration): each scrolls by itself, so the list
+ * stays where it is when a section opens at its top.
+ */
+.panel-modal .mantine-Modal-body:has(> .panel-columns) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+.panel-columns {
+  flex: 1;
+  min-height: 0;
+}
+.panel-column {
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+/* Its scrollbar is not shown: the list fades on the side where it goes on. */
+.panel-sections {
+  --above: 0px;
+  --below: 0px;
+  flex-wrap: nowrap;
+  height: 100%;
+  overflow-y: auto;
+  scroll-padding-block: 36px;
+  scrollbar-width: none;
+  mask-image: linear-gradient(transparent, #000 var(--above), #000 calc(100% - var(--below)), transparent);
+}
+.panel-sections::-webkit-scrollbar {
+  display: none;
+}
+.panel-sections[data-above] {
+  --above: 28px;
+}
+.panel-sections[data-below] {
+  --below: 28px;
+}
 
 /* Code, commands and addresses read from left to right in every language. */
 code,
@@ -352,6 +391,20 @@ textarea {
   transform-origin: left center;
   animation: speech-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
+/*
+ * Its arrow, towards the sphere. Cut out of a box that touches the card and never covers it: the
+ * background lets the page through, and would be darker where both overlap.
+ */
+.speech::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 9px);
+  right: 100%;
+  width: 9px;
+  height: 18px;
+  background: inherit;
+  clip-path: polygon(100% 0, 0 50%, 100% 100%);
+}
 .speech[data-tone="danger"] {
   --tone: var(--danger);
 }
@@ -378,6 +431,15 @@ textarea {
     transform-origin: center top;
     text-align: center;
   }
+  .speech::before {
+    top: auto;
+    right: auto;
+    bottom: 100%;
+    left: calc(50% - 9px);
+    width: 18px;
+    height: 9px;
+    clip-path: polygon(0 100%, 50% 0, 100% 100%);
+  }
   .speech > div {
     justify-content: center;
   }
@@ -398,6 +460,9 @@ textarea {
   .speech {
     border: 1px solid;
   }
+  .speech::before {
+    display: none;
+  }
 }
 
 /* What it says of a request with a question in it is tall: it grows upwards, off the steps below. */
@@ -409,6 +474,11 @@ textarea {
   transform: none;
   animation-name: speech-in-place;
 }
+/* Its middle may be far above the sphere: the arrow stays at the height of the sphere. */
+.speech[data-tall]:not([data-inline])::before {
+  top: auto;
+  bottom: min(calc(100% - 40px), 110px);
+}
 /* In the page, under the sphere, where it covers nothing. */
 .speech[data-inline] {
   position: relative;
@@ -416,9 +486,18 @@ textarea {
   flex-shrink: 0;
   width: auto;
   max-width: min(440px, 100%);
-  margin-top: 6px;
+  margin-top: 12px;
   transform: none;
   animation-name: speech-in-place;
+}
+.speech[data-inline]::before {
+  top: auto;
+  right: auto;
+  bottom: 100%;
+  left: calc(50% - 9px);
+  width: 18px;
+  height: 9px;
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
 }
 @keyframes speech-in-place {
   from {

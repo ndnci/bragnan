@@ -356,6 +356,23 @@ test("agent run: leaving the page in the middle of an answer changes nothing", a
   expect((await reply.innerText()).match(/word80\b/g)).toHaveLength(1);
 });
 
+test("agent run: Stop ends the answer being written, and keeps what was written", async () => {
+  await page
+    .getByRole("textbox", { name: "Message Bragnan" })
+    .fill("Tell me another long story [[words:2000]]");
+  await page.getByRole("button", { name: "Send", exact: true }).click();
+  const reply = page.getByTestId("agent-reply");
+  // The answer before this one has the same words: it leaves first.
+  await expect(reply).not.toContainText("word800", { timeout: 30_000 });
+  await expect(reply).toContainText("word80 ", { timeout: 30_000 });
+  await page.getByRole("button", { name: "Stop", exact: true }).click();
+  // Neither Stop nor "Stopping…" stays.
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 8_000 });
+  await expect(page.getByRole("button", { name: /^Stop/ })).toHaveCount(0);
+  await expect(reply).toContainText("word80 ");
+  await expect(reply).not.toContainText("word2000");
+});
+
 test("models: add a provider, test it and pick its model", async () => {
   await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Models" }).click();
@@ -980,10 +997,13 @@ test("memory search: install a model on this server with a button and follow it 
   await expect(row.getByRole("button", { name: "Cancel" })).toBeVisible();
   await page.screenshot({ path: "e2e/.results/memory-search-downloading.png" });
   await expect(row.getByText("In use", { exact: true })).toBeVisible({ timeout: 60_000 });
-  // A model in use stays, and says why.
-  await expect(row.getByRole("button", { name: "Remove" })).toBeDisabled();
-  await row.locator("[data-disabled-reason]").hover();
-  await expect(page.getByRole("tooltip")).toContainText("Memory search uses this model.");
+  // The model in use can go too: its window says what search does without it.
+  await row.getByRole("button", { name: "Remove" }).click();
+  const removal = page.getByRole("dialog", { name: /Test mini model/ });
+  await expect(removal).toContainText("Search uses this model now.");
+  await expect(removal.getByRole("button", { name: "Remove and search words only" })).toBeEnabled();
+  await removal.getByRole("button", { name: "Cancel" }).click();
+  await expect(removal).toHaveCount(0);
   await page.screenshot({ path: "e2e/.results/memory-search-installed.png" });
   // Words only stays one click away. The model is left in use: in test mode it gives the same
   // vectors as before the story, so the stories after this one search as they did.
@@ -3006,6 +3026,73 @@ test("addresses: a link opens its screen, also after signing in; a reload keeps 
   await page.goto("/");
 });
 
+test("scrolling: a menu stays where it is, what it opens starts at its top, and a reload shows the choice", async () => {
+  const size = page.viewportSize()!;
+  // Short enough for every list to be longer than its room.
+  await page.setViewportSize({ width: 1280, height: 560 });
+  const dialog = page.getByRole("dialog");
+  // What a menu and the content under it look like now, from the tab that is chosen.
+  const seen = () =>
+    dialog.evaluate((root) => {
+      const tab = root.querySelector('[role="tablist"] [role="tab"][aria-selected="true"]')!;
+      const scrolls = (el: Element | null): Element | null =>
+        !el || el === root
+          ? null
+          : /auto|scroll/.test(getComputedStyle(el).overflowY) && el.scrollHeight > el.clientHeight
+            ? el
+            : scrolls(el.parentElement);
+      const at = tab.getBoundingClientRect();
+      const room = (scrolls(tab) ?? root).getBoundingClientRect();
+      const panel = root.querySelector('[role="tabpanel"]');
+      return {
+        tab: Math.round(at.top),
+        inSight: at.top >= room.top - 1 && at.bottom <= room.bottom + 1,
+        content: Math.round(scrolls(panel?.firstElementChild ?? null)?.scrollTop ?? 0),
+      };
+    });
+  const trouble: string[] = [];
+  for (const screen of [
+    "account",
+    "admin",
+    "memory",
+    "files",
+    "calendar",
+    "vault",
+    "apps",
+    "skills",
+    "activity",
+  ]) {
+    await page.goto(`/${screen}`);
+    await expect(dialog).toBeVisible();
+    const tabs = dialog.getByRole("tablist").first().getByRole("tab");
+    if ((await tabs.count().catch(() => 0)) === 0) {
+      await page.waitForTimeout(500);
+      if ((await tabs.count()) === 0) continue;
+    }
+    const count = await tabs.count();
+    // From one end to the other, then in the middle.
+    for (const i of [count - 1, Math.floor(count / 2)]) {
+      const tab = tabs.nth(i);
+      await tab.scrollIntoViewIfNeeded();
+      const before = Math.round((await tab.boundingBox())!.y);
+      await tab.click();
+      await expect(tab).toHaveAttribute("aria-selected", "true");
+      const name = `${screen}, ${(await tab.innerText()).trim()}`;
+      await expect(dialog.getByRole("tabpanel").first()).toBeVisible();
+      const now = await seen();
+      if (Math.abs(now.tab - before) > 2)
+        trouble.push(`${name}: the menu moved from ${before} to ${now.tab}`);
+      if (now.content > 1) trouble.push(`${name}: opened ${now.content} px down`);
+      await page.reload();
+      await expect(tab).toHaveAttribute("aria-selected", "true");
+      if (!(await seen()).inSight) trouble.push(`${name}: out of sight after a reload`);
+    }
+  }
+  expect(trouble).toEqual([]);
+  await page.setViewportSize(size);
+  await page.goto("/");
+});
+
 test("stats: totals, day by day with a table view, breakdowns, everyone and a CSV export", async () => {
   await openMenuItem("Statistics");
   const dialog = page.getByRole("dialog");
@@ -4660,11 +4747,9 @@ test("browser: the assistant opens a page and hands it over; the person signs in
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 60_000 });
   await expect(page.getByText(/Welcome back/).first()).toBeVisible();
   await inDetails(async (details) => {
-    // The live view stays at hand while the browser is open.
-    await details.getByRole("button", { name: "Watch the browser" }).click();
-    await expect(live.getByTestId("live-status")).toContainText("Your assistant is driving");
-    await page.keyboard.press("Escape");
-    await expect(live).toHaveCount(0);
+    // The browser closed with the request: there is nothing to watch any more, only its pictures.
+    await expect(details.getByRole("button", { name: "See the picture of the browser" })).toBeVisible();
+    await expect(details.getByRole("button", { name: "Watch the browser" })).toHaveCount(0);
     // The opening step kept a picture of the page; it can be deleted for good from the settings.
     await expect(details.getByRole("button", { name: "Open the file: Open a web page" })).toBeVisible();
   });
@@ -4728,6 +4813,17 @@ test("voice: the browser by default, a provider on purpose, a recording becomes 
   await expect(pill).toHaveAttribute("data-phase", "listening");
   await page.waitForTimeout(1200);
   await page.getByRole("button", { name: "Finish", exact: true }).click();
+  await expect(composer).toHaveValue(/Offline test transcript: \d+ bytes of audio\/(webm|ogg) received\./, {
+    timeout: 15_000,
+  });
+  // Held, the button listens until it is let go, wherever the pointer is by then.
+  await composer.fill("");
+  await page.getByRole("button", { name: "Voice input" }).hover();
+  await page.mouse.down();
+  await expect(pill).toHaveAttribute("data-phase", "listening");
+  await page.waitForTimeout(1200);
+  await expect(pill).toHaveAttribute("data-phase", "listening");
+  await page.mouse.up();
   await expect(composer).toHaveValue(/Offline test transcript: \d+ bytes of audio\/(webm|ogg) received\./, {
     timeout: 15_000,
   });

@@ -399,6 +399,7 @@ async fn go_on(client: &mut Client, id: &str, run: &Run, look: &Look<'_>) -> Res
     let which = match limit.as_str() {
         "time_limit" => "the time it may work",
         "request_budget" => "its budget",
+        "cost_unknown" => "its budget, which cannot be followed since this model's cost is not known",
         "budget_exceeded" => "its tokens",
         "max_steps" => "its steps",
         _ => "its actions",

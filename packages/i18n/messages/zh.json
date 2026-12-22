@@ -126,13 +126,14 @@
     "attach": "附加文件",
     "remove": "移除 {name}",
     "drop": "拖放文件以附加",
-    "mic": "语音输入",
+    "mic": "语音输入：点击，或按住时说话",
     "micUnsupported": "此浏览器不支持语音输入。",
     "micPrivacy": "浏览器语音识别可能会将音频发送到浏览器供应商的服务。在“我的 Bragnan”中使用本地语音以获得完全隐私。",
     "send": "发送",
     "sendMore": "其他发送方式",
     "sendApart": "作为新话题发送",
     "stop": "停止",
+    "stopping": "正在停止…",
     "sendHint": "Ctrl+Enter 发送",
     "newTopicActive": "下一条消息将开始一个新话题",
     "newTopicLeave": "改为继续处理屏幕上的请求",
@@ -182,7 +183,7 @@
     "voice": {
       "label": "语音输入",
       "starting": "正在等待麦克风…",
-      "hint": "正在聆听。按 Escape 取消。",
+      "hint": "持续聆听直到您说完，即使有停顿。按 Escape 取消。",
       "transcribing": "正在转录您所说的内容…",
       "finish": "完成",
       "cancel": "取消语音输入",
@@ -783,7 +784,6 @@
       "cancel": "取消",
       "remove": "移除",
       "removeBlocked": {
-        "in_use": "记忆搜索正在使用此模型。请先选择其他模型或仅使用文字。",
         "installing": "请等待安装结束，或取消安装。"
       },
       "downloadProgress": "正在下载 {name}",
@@ -820,6 +820,8 @@
       "useConfirm": "使用此模型",
       "removeTitle": "移除 {name}？",
       "removeWhat": "其文件将从该服务器中删除。您可以稍后重新安装。",
+      "removeInUse": "搜索当前正在使用此模型。没有它，搜索只能找到您输入的词语，直到您选择另一个模型。",
+      "removeAndWords": "移除并仅搜索词语",
       "removeWhatByHand": "其文件将从该服务器中删除。它不在 Bragnan 的列表中，因此无法从此处重新安装。",
       "providerIntro": "在此服务器上共享的提供者会将您的文本转换为数字。网络外部的提供者会接收您的文本。",
       "noShared": "尚未共享任何提供者。请在“管理”下的“共享模型”中共享一个。",
@@ -881,10 +883,14 @@
       },
       "sites": {
         "title": "程序可访问的站点",
-        "help": "程序、MCP 服务器和浏览器只能访问此处和沙箱允许的站点。",
-        "ceiling": "沙箱允许：{sites}。此处的列表只能缩小范围。",
+        "help": "助手编写的程序、MCP 服务器及其浏览器会经过此服务器的过滤器。它们只能访问此处和沙盒允许的站点。",
+        "ceiling": "沙盒允许：{sites}。该限制在 Bragnan 安装时设定；此处的列表只能缩小它。",
         "all": "沙箱允许的所有内容",
+        "allHelp": "没有您自己的列表：限制由 Bragnan 安装处的沙盒设定。",
+        "every": "所有站点",
+        "everyHelp": "任何公共站点：沙盒在此服务器上不设限制。您的自有网络保持封闭，除非在 Bragnan 安装处开放了服务。",
         "only": "仅这些站点",
+        "onlyHelp": "仅限您下面填写的站点，无其他。需要其他站点的程序（例如安装包）将被拒绝。",
         "label": "站点",
         "format": "每行一个：主机（pypi.org）、其子域名（*.github.com）或您网络上服务的主机:端口。",
         "save": "保存站点",
@@ -1554,8 +1560,10 @@
       "video": "视频"
     },
     "live": {
-      "open": "观看浏览器"
+      "open": "观看浏览器",
+      "pictures": "{count, plural, one {查看浏览器的图片} other {查看浏览器的 # 张图片}}"
     },
+    "stopping": "我正在停止…",
     "codeOmitted": "（代码显示在屏幕上）",
     "showMe": "再次显示",
     "pauseRequested": "当前步骤结束后立即暂停。",
@@ -1567,6 +1575,7 @@
     "writesCode": "已切换到性能模型 {model} 来编写代码",
     "codeHelper": "助手在性能模型 {model} 上编写了代码",
     "errors": {
+      "worker_lost": "在我处理此任务时，服务器多次停止。不再为其执行任何操作：请随时再次询问。",
       "chosen_model_unusable": "您选择的模型无法使用：其提供商已消失或关闭，该模型不再提供，或不再允许使用。请重新发送消息以使用您的设置，或选择其他模型。",
       "kept_model_cleared": "您为每条消息选择的模型已无法使用，因此该选择已被移除。请重新发送消息：您的设置将选择模型。"
     },
@@ -1617,7 +1626,8 @@
       "loop_detected": "我一直在原地打转，因此停止了。",
       "no_progress": "连续多个操作失败，因此我停止了。",
       "time_limit": "我在给定此请求的时间点停止了。",
-      "request_budget": "我在给定此请求的预算处停止了。"
+      "request_budget": "我在给定此请求的预算处停止了。",
+      "cost_unknown": "我停止了：此请求有预算，但其模型成本未知。"
     },
     "goOn": "继续",
     "goOnLabel": "继续的方式",
@@ -1629,12 +1639,14 @@
         "max_tool_calls": "我在单个请求的操作限制处暂停，并保留了到目前为止的所有发现。",
         "budget_exceeded": "我在单个请求的令牌限制处暂停，并保留了到目前为止的所有发现。",
         "time_limit": "我在此请求可工作的时间限制处暂停，并保留了到目前为止的所有发现。",
-        "request_budget": "我在此请求的预算处暂停，并保留了到目前为止的所有发现。"
+        "request_budget": "我在此请求的预算处暂停，并保留了到目前为止的所有发现。",
+        "cost_unknown": "我暂停了：此请求有预算，但其模型成本未知，因此该预算金额不会使其停止。"
       },
       "more": "给予更多",
       "change": "更改预算或时间",
       "conclude": "给我您已有的内容",
       "hint": "给予更多：在实例允许单个请求的范围内再次增加。给我您已有的内容：它会根据已有发现写出结论，而不开始任何新内容。",
+      "hintCost": "一旦您移除其预算，它就会继续运行；但仍有时间限制。管理员可以在“管理”、“模型”中输入此模型的价格，以便预算能对其生效。把您已有的给我：它会根据已发现的内容写出结论，而不会启动任何新内容。",
       "hintOwn": "一旦您提高给予的内容，它就会继续。给我您已有的内容：它会根据已有发现写出结论，而不开始任何新内容。"
     },
     "reports": {
@@ -4299,10 +4311,25 @@
     "channel": "频道：{channel}",
     "checkedAt": "上次检查时间 {time}",
     "errors": {
-      "unreachable": "上次检查无法访问发布列表。以下版本来自上次成功检查。",
+      "unreachable": "上次检查无法访问发布列表，经过三次尝试。以下版本来自上次成功检查。将在六小时内或通过“立即检查”再次尝试。",
+      "not_published": "正在发布中，其列表排在最后：Bragnan 会在一刻钟后再次查看。以下版本来自上次成功检查。",
+      "no_answer": "检查正在等待服务器的工作进程，但尚未被处理。如果持续如此，请查看“健康”状态。",
       "bad_signature": "发布列表被拒绝：其签名与发布密钥不匹配。不显示任何内容。",
       "invalid_manifest": "无法读取发布列表。不显示任何内容。"
     },
+    "errorTitles": {
+      "unreachable": "无法访问版本列表",
+      "not_published": "新版本正在路上",
+      "no_answer": "暂无响应",
+      "bad_signature": "版本列表被拒绝",
+      "invalid_manifest": "无法读取版本列表"
+    },
+    "checking": "正在查找新版本…",
+    "found": "{count, plural, one {发现一个新版本。} other {发现 # 个新版本。}}",
+    "latest": "最新",
+    "latestInfo": "最新发布的版本，包含之前所有版本的更改。",
+    "changelog": "更新日志",
+    "changelogOf": "{version} 的更新日志",
     "whatsNew": "{version} 的新功能",
     "fullNotes": "完整说明",
     "noNotes": "此版本没有说明。",
@@ -4318,7 +4345,7 @@
     "checkNowOff": "请先开启检查。",
     "checksLabel": "查找新版本",
     "checksHelp": "每六小时，Bragnan 会读取签名的发布列表。未经您同意，不会安装任何内容。",
-    "availableMany": "Bragnan {version} 可用，比您的版本晚 {count} 个版本。每个版本的更改如下。",
+    "availableMany": "Bragnan {version} 可用，比您的版本晚 {count} 个版本。每个版本的更新日志说明了更改内容。",
     "noBundle": "此版本未列出其部署文件：请手动更新。",
     "managerSilent": "管理器无响应。请检查其容器是否正在运行。",
     "managerBusy": "另一个任务正在运行。请等待其完成。",
@@ -9290,7 +9317,7 @@
       },
       "papers": {
         "name": "科学论文",
-        "about": "Bragnan搜索arXiv、Europe PMC（含PubMed）、Crossref、OpenAlex和Semantic Scholar，这些服务无需密钥。",
+        "about": "Bragnan 搜索 arXiv、Europe PMC（包含 PubMed）、Crossref、OpenAlex 和 Semantic Scholar。它默认开启，因为这些无需密钥；它不依赖于“网页搜索”。",
         "steps": [
           "按原样工作。联系地址让Crossref在限制前联系发送大量搜索的用户。",
           "无密钥时，OpenAlex允许此服务器每天约一百次搜索，Semantic Scholar经常拒绝：请分别向它们申请免费密钥。",

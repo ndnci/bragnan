@@ -281,12 +281,14 @@ test("statistics", async () => {
 });
 
 /**
- * Back to the top of the screen: clicking a tab at the bottom of a long list scrolls the window
- * just enough to reach it, sometimes before the new tab puts it back, sometimes after.
+ * Back to the top of what the tab shows: clicking one at the bottom of a long list can scroll the window
+ * just enough to reach it, sometimes before the new tab puts it back, sometimes after. A list of
+ * sections that scrolls by itself stays where it is, as people see it.
  */
 async function fromTheTop(dialog: Locator) {
   await dialog.evaluate((el) => {
-    let at = el.querySelector('[role="tab"], [data-views]')?.parentElement;
+    let at = (el.querySelector('[role="tabpanel"]') ?? el.querySelector('[role="tab"], [data-views]'))
+      ?.firstElementChild?.parentElement;
     while (at && !/auto|scroll/.test(getComputedStyle(at).overflowY)) at = at.parentElement;
     if (at) at.scrollTop = 0;
   });

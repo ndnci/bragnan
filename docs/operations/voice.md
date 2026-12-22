@@ -10,6 +10,10 @@ ADR-0031.
   OpenAI-compatible server, Gemini, Mistral). The provider bills it, and voice use is not
   counted in budgets.
 
+The microphone of the message field works in two ways. **Click it** and it listens until you click **Finish**, however
+long you pause (five minutes at most with this server or a provider). **Hold it** and it listens while you hold. In
+conversation mode, where nobody presses anything, a pause ends what you say.
+
 The voice service is optional. Without it, the "This server" choice is simply not offered.
 
 ## What the service is

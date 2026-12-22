@@ -60,7 +60,11 @@ pub struct UpdatesDto {
     pub channel: Option<String>,
     #[schema(value_type = Option<String>, format = DateTime)]
     pub checked_at: Option<String>,
-    /// Why the last check failed: `unreachable`, `bad_signature` or `invalid_manifest`.
+    /// A check is under way: its result is here once this is false.
+    pub checking: bool,
+    /// What the last check could not do: `unreachable`, `not_published` (a new version is being
+    /// published, its list comes last), `bad_signature`, `invalid_manifest`; or `no_answer`, when a
+    /// check asked for is still waiting for the worker.
     pub error: Option<String>,
     /// Releases newer than this one, newest first, from the last verified manifest.
     pub releases: Vec<ReleaseDto>,
@@ -85,8 +89,44 @@ pub(crate) async fn offered(state: &AppState) -> Result<Vec<ReleaseDto>, Error> 
     let beta = updates.channel == "beta";
     Ok(releases
         .into_iter()
+        // Found before an update, a version may be the one that runs now.
+        .filter(|r| bragnan_releases::is_newer(&r.version, CURRENT))
         .filter(|r| beta || (r.channel == "stable" && !r.version.contains('-')))
         .collect())
+}
+
+/// The version of this server.
+pub(crate) const CURRENT: &str = env!("CARGO_PKG_VERSION");
+
+/// A check asked for that no worker took after this long is said to be without an answer.
+const NO_ANSWER_AFTER: &str = "1 minute";
+
+/// Whether a check is under way, and whether one has waited for a worker for too long.
+async fn under_way(state: &AppState) -> Result<(bool, bool), Error> {
+    sqlx::query_as(
+        "SELECT coalesce(bool_or(fresh), false), coalesce(bool_or(NOT fresh), false) FROM (
+           SELECT status = 'running' OR run_at > now() - $3::interval AS fresh FROM jobs
+            WHERE queue = $1 AND kind = $2 AND status IN ('queued', 'running') AND run_at < now() + interval '10 seconds'
+         ) checks",
+    )
+    .bind(QUEUE)
+    .bind(KIND)
+    .bind(NO_ANSWER_AFTER)
+    .fetch_one(state.db.system())
+    .await
+    .map_err(db_err)
+}
+
+/// Asks the worker to look at the list now, unless it is about to.
+async fn check(state: &AppState) -> Result<(), Error> {
+    if under_way(state).await?.0 {
+        return Ok(());
+    }
+    let job = bragnan_queue::NewJob::new(QUEUE, KIND, serde_json::json!({}))
+        .priority(5)
+        .max_attempts(1);
+    state.queue.enqueue(job).await?;
+    Ok(())
 }
 
 /// Looks at the list again after the channel changed, once the workers have heard of the change.
@@ -116,11 +156,18 @@ async fn view(state: &AppState) -> Result<UpdatesDto, Error> {
             .await
             .map_err(db_err)?;
     let enabled = state.cfg.updates.is_some();
+    let (checking, waiting) = under_way(state).await?;
+    let error = if waiting && !checking {
+        Some("no_answer".into())
+    } else {
+        error
+    };
     Ok(UpdatesDto {
         enabled,
         checks_on,
+        checking: enabled && checks_on && checking,
         manager: state.manager.is_some(),
-        current_version: env!("CARGO_PKG_VERSION"),
+        current_version: CURRENT,
         channel: state.cfg.updates.as_ref().map(|u| u.channel.clone()),
         checked_at: checked_at.and_then(|t| t.format(&time::format_description::well_known::Rfc3339).ok()),
         error,
@@ -160,22 +207,19 @@ pub async fn set_checks(
     tx.commit().await.map_err(db_err)?;
     if req.on && state.cfg.updates.is_some() {
         // Look at once instead of in up to six hours.
-        let job = bragnan_queue::NewJob::new(QUEUE, KIND, serde_json::json!({}))
-            .idempotency_key(format!(
-                "updates.check:switch:{}",
-                OffsetDateTime::now_utc().unix_timestamp() / 60
-            ))
-            .priority(5)
-            .max_attempts(1);
-        state.queue.enqueue(job).await?;
+        check(&state).await?;
     }
     Ok(Json(view(&state).await?))
 }
 
 #[utoipa::path(post, operation_id = "checkUpdates", path = "/api/v1/admin/updates/check", tag = "health",
-    responses((status = 202, description = "A check is queued; read the result with getUpdates"),
+    responses((status = 202, body = UpdatesDto,
+               description = "A check is under way; getUpdates has its result once `checking` is false"),
               (status = 403, body = Problem), (status = 409, body = Problem)))]
-pub async fn check_now(State(state): State<AppState>, _: Authed) -> ApiResult<StatusCode> {
+pub async fn check_now(
+    State(state): State<AppState>,
+    _: Authed,
+) -> ApiResult<(StatusCode, Json<UpdatesDto>)> {
     if state.cfg.updates.is_none() {
         return Err(Error::new(bragnan_core::ErrorKind::Conflict, "Update checks are not set up.").into());
     }
@@ -186,11 +230,6 @@ pub async fn check_now(State(state): State<AppState>, _: Authed) -> ApiResult<St
     if !on {
         return Err(Error::new(bragnan_core::ErrorKind::Conflict, "Update checks are turned off.").into());
     }
-    let minute = OffsetDateTime::now_utc().unix_timestamp() / 60;
-    let job = bragnan_queue::NewJob::new(QUEUE, KIND, serde_json::json!({}))
-        .idempotency_key(format!("updates.check:manual:{minute}"))
-        .priority(5)
-        .max_attempts(1);
-    state.queue.enqueue(job).await?;
-    Ok(StatusCode::ACCEPTED)
+    check(&state).await?;
+    Ok((StatusCode::ACCEPTED, Json(view(&state).await?)))
 }

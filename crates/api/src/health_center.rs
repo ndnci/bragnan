@@ -603,26 +603,32 @@ async fn updates(state: &AppState) -> Check {
             json!({ "switched_off": true }),
         );
     }
-    let row: Option<(Option<String>, Option<String>, bool)> =
-        sqlx::query_as("SELECT error, releases->0->>'version', checked_at IS NOT NULL FROM update_status")
+    let row: Option<(Option<String>, bool)> =
+        sqlx::query_as("SELECT error, checked_at IS NOT NULL FROM update_status")
             .fetch_optional(state.db.system())
             .await
             .ok()
             .flatten();
+    let newest = crate::routes::updates::offered(state)
+        .await
+        .ok()
+        .and_then(|r| r.into_iter().next());
+    // While a version is being published its list is away for a while: nothing is wrong here.
+    let row = row.map(|(error, checked)| (error.filter(|e| e != "not_published"), checked));
     match row {
-        Some((None, Some(latest), _)) => check(
+        Some((None, _)) if let Some(latest) = newest => check(
             "updates",
             Category::Optional,
             Status::Warning,
-            json!({ "latest": latest, "current": env!("CARGO_PKG_VERSION") }),
+            json!({ "latest": latest.version, "current": env!("CARGO_PKG_VERSION") }),
         ),
-        Some((None, None, true)) => check(
+        Some((None, true)) => check(
             "updates",
             Category::Optional,
             Status::Ok,
             json!({ "current": env!("CARGO_PKG_VERSION") }),
         ),
-        Some((Some(error), _, _)) => check(
+        Some((Some(error), _)) => check(
             "updates",
             Category::Optional,
             Status::Unknown,

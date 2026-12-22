@@ -12,7 +12,7 @@ mod backoff;
 mod worker;
 
 pub use backoff::Backoff;
-pub use worker::{Handler, HandlerFuture, JobContext, JobError, Worker, WorkerConfig};
+pub use worker::{Handler, HandlerFuture, JobContext, JobError, Lane, Worker, WorkerConfig};
 
 use bragnan_core::Error;
 use bragnan_db::{Db, Tx, db_err};
@@ -181,6 +181,20 @@ impl Queue {
         limit: i64,
         lease_ms: i64,
     ) -> Result<Vec<ClaimedJob>, Error> {
+        self.claim_shared(worker_id, queues, limit, lease_ms, None).await
+    }
+
+    /// Like [`Queue::claim`], leaving the jobs of someone who already has `per_person` running in
+    /// their queue (`user_id` of the payload) for later: one person never takes every place. Claim
+    /// one at a time then, since jobs claimed together do not see each other.
+    pub async fn claim_shared(
+        &self,
+        worker_id: &str,
+        queues: &[String],
+        limit: i64,
+        lease_ms: i64,
+        per_person: Option<i64>,
+    ) -> Result<Vec<ClaimedJob>, Error> {
         sqlx::query_as::<_, ClaimedJob>(
             // UPDATE ... RETURNING does not preserve the subquery order, so re-sort in the outer query.
             "WITH claimed AS (
@@ -189,6 +203,10 @@ impl Queue {
                  WHERE id IN (
                      SELECT id FROM jobs
                      WHERE status = 'queued' AND run_at <= now() AND queue = ANY($2)
+                       AND ($5::bigint IS NULL OR $5 > (
+                           SELECT count(*) FROM jobs r
+                           WHERE r.status = 'running' AND r.queue = jobs.queue
+                             AND r.payload->>'user_id' = jobs.payload->>'user_id'))
                      ORDER BY priority DESC, run_at, id
                      LIMIT $3
                      FOR UPDATE SKIP LOCKED)
@@ -200,6 +218,7 @@ impl Queue {
         .bind(queues)
         .bind(limit)
         .bind(lease_ms)
+        .bind(per_person)
         .fetch_all(self.db.system())
         .await
         .map_err(db_err)

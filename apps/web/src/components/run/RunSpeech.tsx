@@ -12,7 +12,14 @@ import {
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useState, type ReactNode } from "react";
-import { useClearModelChoice, useDecideApproval, useModelChoice, usePauseRun, useResumeRun } from "@/lib/api";
+import {
+  useClearModelChoice,
+  useDecideApproval,
+  useModelChoice,
+  usePauseRun,
+  useResumeRun,
+  useRunBrowser,
+} from "@/lib/api";
 import { useGuide } from "@/lib/guide";
 import { CHOICE_RUN_ERRORS } from "@/lib/modelChoice";
 import { currentStage, doing, type Stage } from "@/lib/runSteps";
@@ -148,6 +155,7 @@ function Now({
     });
   else if (done && view.stopped?.reason) text = t(`stoppedAt.${view.stopped.reason}`);
   else if (done) text = actions > 0 ? t("say.done", { count: actions }) : t("success");
+  else if (view.cancelRequested) text = t("stopping");
   else if (view.concluding) text = t("say.concluding");
   else if (view.pauseRequested) text = t("pauseRequested");
   else if (trouble) text = trouble;
@@ -157,9 +165,12 @@ function Now({
   else if (at?.kind === "plan") text = t("say.doing", { what: at.title });
   else text = t("thinking");
 
-  const canPause = (phase === "running" || phase === "queued") && !view.pauseRequested;
-  // Its browser can be watched while it works; afterwards, from the details.
-  const browsing = !done && view.steps.some((s) => s.tool?.startsWith("browser_"));
+  const canPause =
+    (phase === "running" || phase === "queued") && !view.pauseRequested && !view.cancelRequested;
+  // Its browser can be watched while it is open: starting, or closed again, there is nothing to see.
+  const browsed = !done && view.steps.some((s) => s.tool?.startsWith("browser_"));
+  const browser = useRunBrowser(runId, browsed);
+  const browsing = browsed && browser.data?.open === true;
   const buttons = (
     <>
       {/* At a limit, the panel under the steps says how to go on. */}
@@ -262,7 +273,11 @@ function Failure({
   return (
     <div role="alert" className="mt-1 text-start">
       <p className="m-0 text-xs text-muted [overflow-wrap:anywhere]">
-        {choiceFailed ? t(`errors.${error.code}`) : error.message}
+        {choiceFailed
+          ? t(`errors.${error.code}`)
+          : error.code === "worker_lost"
+            ? t("errors.worker_lost")
+            : error.message}
       </p>
       <div className="mt-2.5 flex flex-wrap gap-2">
         {needsModels ? (

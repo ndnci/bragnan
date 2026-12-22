@@ -101,14 +101,15 @@ impl Run {
     }
 }
 
-/// Why a request that reached a limit stopped: its steps, its actions, its tokens, its time or the
-/// budget the person gave it.
-pub const LIMIT_REASONS: [&str; 5] = [
+/// Why a request that reached a limit stopped: its steps, its actions, its tokens, its time, the
+/// budget the person gave it, or that budget while nobody knows what the model costs.
+pub const LIMIT_REASONS: [&str; 6] = [
     "max_steps",
     "max_tool_calls",
     "budget_exceeded",
     "time_limit",
     "request_budget",
+    "cost_unknown",
 ];
 
 pub fn is_limit(reason: &str) -> bool {
@@ -807,7 +808,7 @@ pub async fn resume(db: &Db, scope: Scope, id: Uuid) -> Result<Run, Error> {
     let run = get(&mut tx, id).await?;
     if run.at_a_limit() {
         let own = match run.stop_reason.as_deref() {
-            Some("request_budget") => true,
+            Some("request_budget" | "cost_unknown") => true,
             Some("time_limit") => run.time_limit_min.is_some(),
             _ => false,
         };
@@ -919,6 +920,8 @@ pub async fn set_limits(db: &Db, scope: Scope, id: Uuid, change: LimitsChange) -
     if run.at_a_limit() {
         let lifted = match run.stop_reason.as_deref() {
             Some("request_budget") => change.budget_micros.is_some(),
+            // Another amount would not be followed either: only no budget lets it go on.
+            Some("cost_unknown") => change.budget_micros == Some(None),
             Some("time_limit") => {
                 change.time_limit_min.is_some() || change.more || change.research == Some(true)
             }
@@ -1451,7 +1454,101 @@ pub async fn cancel(db: &Db, scope: Scope, id: Uuid) -> Result<Run, Error> {
         bragnan_vault::broker::revoke_run(&mut tx, id).await?;
     }
     tx.commit().await.map_err(db_err)?;
+    // No worker is there to notice (it stopped, or lost the request): it ends here.
+    if run.status() == RunStatus::Running
+        && RUN_BY_JOB.contains(&run.trigger.as_str())
+        && !worked_on(db, id).await?
+    {
+        stop_now(db, scope, id).await?;
+        let mut tx = db.scoped(scope).await?;
+        return get(&mut tx, id).await;
+    }
     Ok(run)
+}
+
+/// The requests that `agent.run` jobs work on; the others end with the job or the call that made them.
+const RUN_BY_JOB: [&str; 3] = ["user", "channel", "automation"];
+
+/// Whether a worker is working on the run at this moment.
+async fn worked_on(db: &Db, id: Uuid) -> Result<bool, Error> {
+    sqlx::query_scalar(
+        "SELECT EXISTS (SELECT 1 FROM jobs WHERE status = 'running' AND lease_expires_at > now()
+                          AND kind = $1 AND payload->>'run_id' = $2::text)",
+    )
+    .bind(RUN_JOB_KIND)
+    .bind(id.to_string())
+    .fetch_one(db.system())
+    .await
+    .map_err(db_err)
+}
+
+/// Ends a run the person stopped, with whatever it left open.
+pub async fn stop_now(db: &Db, scope: Scope, id: Uuid) -> Result<(), Error> {
+    let mut tx = db.scoped(scope).await?;
+    crate::steps::close_stopped(&mut tx, scope, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    finish(db, scope, id, Outcome::Cancelled).await
+}
+
+/// Worker: a run that did not begin because the person stopped it, while nobody worked on it.
+pub async fn end_if_stopped(db: &Db, scope: Scope, id: Uuid) -> Result<(), Error> {
+    let mut tx = db.scoped(scope).await?;
+    let run = get(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    if run.cancel_requested && !run.status().is_terminal() {
+        stop_now(db, scope, id).await?;
+    }
+    Ok(())
+}
+
+/// How often the requests that no job works on any more are looked for.
+const SETTLE_EVERY: std::time::Duration = std::time::Duration::from_secs(30);
+
+/// Ends the requests shown as in progress that no job will work on again: their worker stopped too
+/// many times, or they were stopped while it was away. Returns how many.
+pub async fn settle_lost(db: &Db) -> Result<usize, Error> {
+    let lost: Vec<(Uuid, Uuid, Uuid, bool)> = sqlx::query_as(
+        "SELECT r.id, r.tenant_id, r.user_id, r.cancel_requested FROM runs r
+         WHERE r.status IN ('queued', 'running') AND r.parent_run_id IS NULL AND r.trigger = ANY($2)
+           AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.status IN ('queued', 'running') AND j.kind = $1
+                             AND j.payload->>'run_id' = r.id::text)
+         ORDER BY r.created_at LIMIT 200",
+    )
+    .bind(RUN_JOB_KIND)
+    .bind(RUN_BY_JOB.map(str::to_owned).to_vec())
+    .fetch_all(db.system())
+    .await
+    .map_err(db_err)?;
+    for &(id, tenant_id, user_id, stopped) in &lost {
+        let scope = Scope { tenant_id, user_id };
+        tracing::warn!(run_id = %id, stopped, "a request nothing works on any more is ended");
+        if stopped {
+            stop_now(db, scope, id).await?;
+        } else {
+            let mut tx = db.scoped(scope).await?;
+            crate::steps::close_stopped(&mut tx, scope, id).await?;
+            tx.commit().await.map_err(db_err)?;
+            let outcome = Outcome::Failed {
+                code: "worker_lost".into(),
+                message: "The server stopped several times while it worked on this request.".into(),
+            };
+            finish(db, scope, id, outcome).await?;
+        }
+    }
+    Ok(lost.len())
+}
+
+/// Worker: [`settle_lost`], at the start and then regularly.
+pub async fn settle_lost_often(db: Db, shutdown: tokio_util::sync::CancellationToken) {
+    loop {
+        if let Err(e) = settle_lost(&db).await {
+            tracing::error!(error = %e, "lost requests could not be ended");
+        }
+        tokio::select! {
+            () = shutdown.cancelled() => return,
+            () = tokio::time::sleep(SETTLE_EVERY) => {}
+        }
+    }
 }
 
 /// Worker: moves a queued run to running. Returns `None` when the run must not execute (already

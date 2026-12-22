@@ -21,8 +21,13 @@ follow another list, or none, set:
 | `BRAGNAN_UPDATE_PUBLIC_KEY` | The Ed25519 public key that signs that list (32 bytes, base64). |
 | `BRAGNAN_UPDATE_CHANNEL` | `stable` (default) or `beta`, which also offers pre-releases. Also chosen in **Administration → Updates**, unless it is set here. |
 
-The worker reads the list every six hours, and when an administrator clicks **Check now**. In
+The worker reads the list every six hours, when a version starts for the first time, and when an
+administrator clicks **Check now**. A list that does not answer is asked for three times. In
 production the list must be on a public HTTPS address.
+
+A new version is published in steps, and its list comes last: for twenty to forty minutes, the
+address may answer without a list. Bragnan then says that a version is on its way, and looks again
+a quarter of an hour later.
 
 The list is trusted only if its signature matches the key. A tampered or unsigned list is
 refused and nothing from it is shown. When a check fails, Bragnan keeps what the last good

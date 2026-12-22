@@ -126,13 +126,14 @@
     "attach": "Bifoga filer",
     "remove": "Ta bort {name}",
     "drop": "Släpp filer för att bifoga dem",
-    "mic": "Röstinmatning",
+    "mic": "Röstinmatning: klicka eller håll ned medan du talar",
     "micUnsupported": "Röstinmatning stöds inte av denna webbläsare.",
     "micPrivacy": "Webbläsarens taligenkänning kan skicka ljud till din webbläsarleverantörs tjänst. Använd lokal röst i Min Bragnan för full integritet.",
     "send": "Skicka",
     "sendMore": "Andra sätt att skicka",
     "sendApart": "Skicka som ett nytt ämne",
     "stop": "Stopp",
+    "stopping": "Stoppar…",
     "sendHint": "Ctrl+Enter för att skicka",
     "newTopicActive": "Nästa meddelande startar ett nytt ämne",
     "newTopicLeave": "Fortsätt med förfrågan på skärmen istället",
@@ -182,7 +183,7 @@
     "voice": {
       "label": "Röstinmatning",
       "starting": "Väntar på mikrofonen…",
-      "hint": "Lyssnar. Tryck på Escape för att avbryta.",
+      "hint": "Lyssnar tills du är klar, även om du pausar. Tryck på Escape för att avbryta.",
       "transcribing": "Skriver ner vad du sa…",
       "finish": "Avsluta",
       "cancel": "Avbryt röstinmatning",
@@ -783,7 +784,6 @@
       "cancel": "Avbryt",
       "remove": "Ta bort",
       "removeBlocked": {
-        "in_use": "Minnessökning använder denna modell. Välj först en annan modell eller endast ord.",
         "installing": "Vänta tills installationen är klar, eller avbryt den."
       },
       "downloadProgress": "Nedladdning av {name}",
@@ -820,6 +820,8 @@
       "useConfirm": "Använd denna modell",
       "removeTitle": "Ta bort {name}?",
       "removeWhat": "Dess filer tas bort från denna server. Du kan installera den igen senare.",
+      "removeInUse": "Sökningen använder denna modell nu. Utan den hittar sökningen bara orden du skriver, tills du väljer en annan modell.",
+      "removeAndWords": "Ta bort och sök endast ord",
       "removeWhatByHand": "Dess filer tas bort från denna server. Den finns inte i Bragnans lista, så den kan inte installeras igen härifrån.",
       "providerIntro": "En leverantör som delas på denna server omvandlar dina texter till siffror. En leverantör utanför ditt nätverk tar emot dina texter.",
       "noShared": "Ingen leverantör delas ännu. Dela en i Administration, under Delade modeller.",
@@ -881,10 +883,14 @@
       },
       "sites": {
         "title": "Webbplatser program får nå",
-        "help": "Program, MCP-servrar och webbläsaren når endast de webbplatser som tillåts här och av sandlådan.",
-        "ceiling": "Sandlådan tillåter: {sites}. Listan här kan bara begränsa den.",
+        "help": "Program som assistenten skriver, MCP-servrar och dess webbläsare går genom ett filter på denna server. De når endast webbplatser som tillåts här och av sandlådan.",
+        "ceiling": "Sandlådan tillåter: {sites}. Den gränsen är satt där Bragnan är installerad; listan här kan bara begränsa den.",
         "all": "Allt sandlådan tillåter",
+        "allHelp": "Ingen egen lista: gränsen är den som är satt för sandlådan där Bragnan är installerad.",
+        "every": "Alla webbplatser",
+        "everyHelp": "Alla offentliga webbplatser: sandlådan sätter ingen gräns på denna server. Ditt eget nätverk förblir stängt, förutom de tjänster som öppnas för det där Bragnan är installerad.",
         "only": "Endast dessa webbplatser",
+        "onlyHelp": "Webbplatserna du skriver nedan och inga andra. Ett program som behöver en annan, för att installera ett paket till exempel, nekas.",
         "label": "Webbplatser",
         "format": "En per rad: en värd (pypi.org), dess underdomäner (*.github.com), eller värd:port för en tjänst i ditt nätverk.",
         "save": "Spara webbplatser",
@@ -1554,8 +1560,10 @@
       "video": "Video"
     },
     "live": {
-      "open": "Titta på webbläsaren"
+      "open": "Titta på webbläsaren",
+      "pictures": "{count, plural, one {Se bilden av webbläsaren} other {Se de # bilderna av webbläsaren}}"
     },
+    "stopping": "Jag stoppar…",
     "codeOmitted": "(kod visas på skärmen)",
     "showMe": "Visa mig igen",
     "pauseRequested": "Den pausar så snart det aktuella steget är klart.",
@@ -1567,6 +1575,7 @@
     "writesCode": "Flyttad till prestandamodellen {model} för att skriva kod",
     "codeHelper": "En hjälpare skrev kod på prestandamodellen {model}",
     "errors": {
+      "worker_lost": "Servern stoppade flera gånger medan jag arbetade med detta. Inget mer görs för det: fråga igen när du vill.",
       "chosen_model_unusable": "Modellen du valde kan inte användas: dess leverantör är borta eller avstängd, den erbjuds inte längre, eller så är den inte längre tillåten. Skicka ditt meddelande igen för att använda dina inställningar, eller välj en annan modell.",
       "kept_model_cleared": "Modellen du valde för varje meddelande kan inte längre användas, så det valet togs bort. Skicka ditt meddelande igen: dina inställningar väljer modell."
     },
@@ -1617,7 +1626,8 @@
       "loop_detected": "Jag gick runt i cirklar, så jag stannade.",
       "no_progress": "Flera åtgärder i rad misslyckades, så jag stannade.",
       "time_limit": "Jag stannade vid den tid som denna förfrågan gavs.",
-      "request_budget": "Jag stannade vid budgeten som denna förfrågan gavs."
+      "request_budget": "Jag stannade vid budgeten som denna förfrågan gavs.",
+      "cost_unknown": "Jag stoppade: denna begäran har en budget, och vad dess modell kostar är inte känt."
     },
     "goOn": "Fortsätt",
     "goOnLabel": "Sätt att fortsätta",
@@ -1629,12 +1639,14 @@
         "max_tool_calls": "Jag pausade vid gränsen för åtgärder i en förfrågan, med allt jag hittat hittills.",
         "budget_exceeded": "Jag pausade vid gränsen för tokens i en förfrågan, med allt jag hittat hittills.",
         "time_limit": "Jag pausade vid den tid som denna förfrågan får arbeta, med allt jag hittat hittills.",
-        "request_budget": "Jag pausade vid budgeten för denna förfrågan, med allt jag hittat hittills."
+        "request_budget": "Jag pausade vid budgeten för denna förfrågan, med allt jag hittat hittills.",
+        "cost_unknown": "Jag pausade: denna begäran har en budget, men vad dess modell kostar är inte känt, så ingenting skulle stoppa den vid det beloppet."
       },
       "more": "Ge den mer",
       "change": "Ändra budgeten eller tiden",
       "conclude": "Ge mig vad du har",
       "hint": "Ge den mer: lika mycket igen som instansen tillåter en förfrågan. Ge mig vad du har: den skriver sin slutsats från vad den hittade, utan att starta något nytt.",
+      "hintCost": "Det fortsätter när du tar bort dess budget; en tid begränsar det fortfarande. En administratör kan ange priset för denna modell i Administration, Modeller, så att budgetar räknar med det. Ge mig vad du har: det skriver sin slutsats från vad det hittade, utan att starta något nytt.",
       "hintOwn": "Den fortsätter när du höjer vad du gav den. Ge mig vad du har: den skriver sin slutsats från vad den hittade, utan att starta något nytt."
     },
     "reports": {
@@ -4299,10 +4311,25 @@
     "channel": "Kanal: {channel}",
     "checkedAt": "senast kontrollerad {time}",
     "errors": {
-      "unreachable": "Den senaste kontrollen kunde inte nå versionslistan. Versionerna nedan kommer från den senaste lyckade kontrollen.",
+      "unreachable": "Den senaste kontrollen kunde inte nå versionslistan efter tre försök. Versionerna nedan kommer från den senaste lyckade kontrollen. Ett nytt försök görs inom sex timmar, eller med Kontrollera nu.",
+      "not_published": "Den publiceras och dess lista kommer sist: Bragnan tittar igen om en kvart. Versionerna nedan kommer från den senaste lyckade kontrollen.",
+      "no_answer": "Kontrollen väntar på serverns arbetare, som inte har tagit den än. Om detta består, titta på Hälsa.",
       "bad_signature": "Versionslistan avvisades: dess signatur matchar inte versionsnyckeln. Ingenting från den visas.",
       "invalid_manifest": "Versionslistan kunde inte läsas. Ingenting från den visas."
     },
+    "errorTitles": {
+      "unreachable": "Listan över versioner kunde inte nås",
+      "not_published": "En ny version är på väg",
+      "no_answer": "Inget svar ännu",
+      "bad_signature": "Listan över versioner avvisades",
+      "invalid_manifest": "Listan över versioner kunde inte läsas"
+    },
+    "checking": "Letar efter nya versioner…",
+    "found": "{count, plural, one {En ny version är tillgänglig.} other {# nya versioner är tillgängliga.}}",
+    "latest": "Senaste",
+    "latestInfo": "Den senast publicerade versionen. Den innehåller ändringarna från alla tidigare.",
+    "changelog": "Ändringslogg",
+    "changelogOf": "Ändringslogg för {version}",
     "whatsNew": "Vad är nytt i {version}",
     "fullNotes": "Fullständiga anteckningar",
     "noNotes": "Inga anteckningar för denna version.",
@@ -4318,7 +4345,7 @@
     "checkNowOff": "Sätt på kontrollerna först.",
     "checksLabel": "Letar efter nya versioner",
     "checksHelp": "Var sjätte timme läser Bragnan den signerade listan över versioner. Inget installeras utan dig.",
-    "availableMany": "Bragnan {version} är tillgänglig, {count} versioner efter din. Vad var och en ändrar finns nedan.",
+    "availableMany": "Bragnan {version} är tillgänglig, {count} versioner efter din. Ändringsloggen för varje version anger vad den ändrar.",
     "noBundle": "Denna version listar inte sina distributionsfiler: uppdatera manuellt.",
     "managerSilent": "Hanteraren svarar inte. Kontrollera att dess container kör.",
     "managerBusy": "Ett annat jobb körs. Vänta tills det är klart.",
@@ -9290,7 +9317,7 @@
       },
       "papers": {
         "name": "Vetenskapliga artiklar",
-        "about": "Bragnan söker i arXiv, Europe PMC (som inkluderar PubMed), Crossref, OpenAlex och Semantic Scholar, som inte kräver någon nyckel.",
+        "about": "Bragnan söker i arXiv, Europe PMC (som inkluderar PubMed), Crossref, OpenAlex och Semantic Scholar. Den är på från början, eftersom dessa inte kräver någon nyckel; den är inte beroende av Sök på webben.",
         "steps": [
           "Det fungerar som det är. En kontaktadress låter Crossref nå den som skickar många sökningar innan de begränsas.",
           "Utan nyckel tillåter OpenAlex ungefär hundra sökningar om dagen från denna server, och Semantic Scholar vägrar ofta: be var och en om en egen gratis nyckel.",

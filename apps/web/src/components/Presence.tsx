@@ -526,7 +526,18 @@ export function Presence({ opening }: { opening?: string }) {
           holdTopic(null);
           setRun({ id: r.run_id, question: r.question, conversationId: r.conversation_id });
         }}
-        onStop={() => run && cancelRun.mutate(run.id)}
+        onStop={() =>
+          run &&
+          cancelRun.mutate(run.id, {
+            onError: (e) =>
+              notifications.show({
+                message: errorMessage(e, t),
+                color: "red",
+                closeButtonProps: { "aria-label": t("common.close") },
+              }),
+          })
+        }
+        stopping={running && run !== null && cancelRun.variables === run.id && !cancelRun.isError}
         onSteer={(text) =>
           run &&
           steerRun.mutate(

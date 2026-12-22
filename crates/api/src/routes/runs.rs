@@ -88,9 +88,10 @@ pub struct RunDto {
     /// The agent's plan for multi-step work: `[{title, status}]`, status `pending`, `in_progress` or `done`.
     pub plan: Option<serde_json::Value>,
     /// Why the run stopped early: `max_steps`, `max_tool_calls`, `budget_exceeded` (tokens),
-    /// `time_limit`, `request_budget` (the budget the person gave it), `spending_limit`,
+    /// `time_limit`, `request_budget` (the budget the person gave it), `cost_unknown` (it has a budget, and
+    /// the cost of its model is not known), `spending_limit`,
     /// `loop_detected` or `no_progress`. A request the person asked in the app waits for them
-    /// (`paused`) at the first five: they give it more (`PATCH /runs/{id}/limits`) or ask for
+    /// (`paused`) at the first six: they give it more (`PATCH /runs/{id}/limits`) or ask for
     /// what it has (`POST /runs/{id}/conclude`).
     pub stop_reason: Option<String>,
     /// The context (topic) the run works in.
@@ -352,7 +353,12 @@ pub async fn cancel(
     Authed(ctx): Authed,
     Path(id): Path<Uuid>,
 ) -> ApiResult<Json<RunDto>> {
-    Ok(Json(runs::cancel(&state.db, ctx.scope(), id).await?.into()))
+    let run = runs::cancel(&state.db, ctx.scope(), id).await?;
+    // One that was waiting is over at once, with no worker to close its browser.
+    if let Some(client) = &state.sandbox {
+        bragnan_agent::browser_sessions::close_ended(&state.db, ctx.scope(), client).await;
+    }
+    Ok(Json(run.into()))
 }
 
 #[utoipa::path(post, operation_id = "pauseRun", path = "/api/v1/runs/{id}/pause", tag = "runs", params(("id" = Uuid, Path)),

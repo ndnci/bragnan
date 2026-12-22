@@ -2,7 +2,7 @@
 
 use bragnan_core::error::Error;
 use bragnan_core::ids::new_id;
-use bragnan_db::{Db, Scope, db_err, sqlx};
+use bragnan_db::{Db, Scope, Tx, db_err, sqlx};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 use uuid::Uuid;
@@ -125,6 +125,38 @@ pub async fn close_interrupted(db: &Db, scope: Scope, run_id: Uuid) -> Result<u6
     }
     tx.commit().await.map_err(db_err)?;
     Ok(rows.len() as u64)
+}
+
+/// Closes what a stopped request and its helpers left open: a tool may have had its effect, so its
+/// outcome is said to be unknown unless it had not started.
+pub async fn close_stopped(tx: &mut Tx, scope: Scope, run_id: Uuid) -> Result<(), Error> {
+    const SUMMARY: &str = "Stopped at your request.";
+    let rows: Vec<(Uuid, Uuid, String)> = sqlx::query_as(
+        "UPDATE run_steps s SET status = CASE WHEN s.kind = 'tool' AND s.status = 'running'
+                 THEN 'uncertain'::step_status ELSE 'cancelled'::step_status END,
+             public_summary = coalesce(s.public_summary, $2), finished_at = now()
+         FROM runs r
+         WHERE r.id = s.run_id AND (r.id = $1 OR r.parent_run_id = $1)
+           AND s.status IN ('pending', 'running', 'waiting_user')
+         RETURNING s.id, s.run_id, s.status::text",
+    )
+    .bind(run_id)
+    .bind(SUMMARY)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    for (id, run, status) in &rows {
+        events::append(
+            tx,
+            scope.tenant_id,
+            *run,
+            Some(*id),
+            EventType::StepUpdated,
+            json!({ "step_id": id, "status": status, "summary": SUMMARY }),
+        )
+        .await?;
+    }
+    Ok(())
 }
 
 /// What a tool call produced, as given back to the model (kept for replay after a crash).

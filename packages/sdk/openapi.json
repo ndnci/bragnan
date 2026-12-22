@@ -4370,7 +4370,14 @@
         "operationId": "checkUpdates",
         "responses": {
           "202": {
-            "description": "A check is queued; read the result with getUpdates"
+            "description": "A check is under way; getUpdates has its result once `checking` is false",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UpdatesDto"
+                }
+              }
+            }
           },
           "403": {
             "content": {
@@ -32423,7 +32430,8 @@
       "BrowserStateDto": {
         "type": "object",
         "required": [
-          "open"
+          "open",
+          "pictures"
         ],
         "properties": {
           "control": {
@@ -32441,9 +32449,22 @@
             "format": "date-time",
             "description": "When the person's control lapses unless they act (RFC 3339)."
           },
+          "first_picture": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The first of them, a file of Files."
+          },
           "open": {
             "type": "boolean",
-            "description": "Whether the run has a browser open."
+            "description": "Whether the run has a browser open, that can be watched."
+          },
+          "pictures": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Pictures kept of this run's browser steps, when the person records them (BR-003)."
           }
         }
       },
@@ -38084,6 +38105,17 @@
             ],
             "description": "The value in use, or its default. Never for a secret. A list has one entry per comma."
           },
+          "when": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/InstanceSettingWhen",
+                "description": "It is only about these values of another field: with any other, it is neither asked for nor kept."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "zero": {
             "type": "boolean",
             "description": "Zero is accepted too, and means \"no limit\"."
@@ -38136,6 +38168,24 @@
           "app",
           "default"
         ]
+      },
+      "InstanceSettingWhen": {
+        "type": "object",
+        "required": [
+          "field",
+          "is"
+        ],
+        "properties": {
+          "field": {
+            "type": "string"
+          },
+          "is": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
       },
       "InstanceSettings": {
         "type": "object",
@@ -46190,7 +46240,7 @@
               "string",
               "null"
             ],
-            "description": "Why the run stopped early: `max_steps`, `max_tool_calls`, `budget_exceeded` (tokens),\n`time_limit`, `request_budget` (the budget the person gave it), `spending_limit`,\n`loop_detected` or `no_progress`. A request the person asked in the app waits for them\n(`paused`) at the first five: they give it more (`PATCH /runs/{id}/limits`) or ask for\nwhat it has (`POST /runs/{id}/conclude`)."
+            "description": "Why the run stopped early: `max_steps`, `max_tool_calls`, `budget_exceeded` (tokens),\n`time_limit`, `request_budget` (the budget the person gave it), `cost_unknown` (it has a budget, and\nthe cost of its model is not known), `spending_limit`,\n`loop_detected` or `no_progress`. A request the person asked in the app waits for them\n(`paused`) at the first six: they give it more (`PATCH /runs/{id}/limits`) or ask for\nwhat it has (`POST /runs/{id}/conclude`)."
           },
           "time_limit_min": {
             "type": [
@@ -50738,6 +50788,7 @@
           "checks_on",
           "manager",
           "current_version",
+          "checking",
           "releases"
         ],
         "properties": {
@@ -50753,6 +50804,10 @@
               "null"
             ],
             "format": "date-time"
+          },
+          "checking": {
+            "type": "boolean",
+            "description": "A check is under way: its result is here once this is false."
           },
           "checks_on": {
             "type": "boolean",
@@ -50770,7 +50825,7 @@
               "string",
               "null"
             ],
-            "description": "Why the last check failed: `unreachable`, `bad_signature` or `invalid_manifest`."
+            "description": "What the last check could not do: `unreachable`, `not_published` (a new version is being\npublished, its list comes last), `bad_signature`, `invalid_manifest`; or `no_answer`, when a\ncheck asked for is still waiting for the worker."
           },
           "manager": {
             "type": "boolean",

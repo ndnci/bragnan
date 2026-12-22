@@ -355,8 +355,11 @@ jobs:
           # BRAGNAN_UPDATE_PUBLIC_KEY, which the build above compiles in.
           SIGNING_KEY: ${{ secrets.BRAGNAN_UPDATE_SIGNING_KEY }}
         run: |
+          # The files, the images and the list are all there: `releases/latest` can give them.
+          latest() { case "$TAG" in *-*) ;; *) gh release edit "$TAG" --latest ;; esac; }
           if [ -z "$SIGNING_KEY" ]; then
             echo "::warning::BRAGNAN_UPDATE_SIGNING_KEY is not set: no release list, so instances will not offer $TAG"
+            latest
             exit 0
           fi
           umask 077
@@ -365,3 +368,4 @@ jobs:
             "$RUNNER_TEMP/releases.json" --key "$RUNNER_TEMP/release.key"
           rm -f "$RUNNER_TEMP/release.key"
           gh release upload "$TAG" "$RUNNER_TEMP/releases.json" "$RUNNER_TEMP/releases.json.sig" --clobber
+          latest

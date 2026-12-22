@@ -126,13 +126,14 @@
     "attach": "Dateien anhängen",
     "remove": "{name} entfernen",
     "drop": "Dateien hier ablegen, um sie anzuhängen",
-    "mic": "Spracheingabe",
+    "mic": "Spracheingabe: klicken oder gedrückt halten, während du sprichst",
     "micUnsupported": "Dieser Browser unterstützt keine Spracheingabe.",
     "micPrivacy": "Die Spracherkennung des Browsers kann Audio an den Dienst des Browserherstellers senden. Nutze die lokale Stimme unter Mein Bragnan für volle Privatsphäre.",
     "send": "Senden",
     "sendMore": "Weitere Möglichkeiten zum Senden",
     "sendApart": "Als neues Thema senden",
     "stop": "Stoppen",
+    "stopping": "Stoppen…",
     "sendHint": "Strg+Enter zum Senden",
     "newTopicActive": "Die nächste Nachricht beginnt ein neues Thema",
     "newTopicLeave": "Stattdessen mit der Anfrage auf dem Bildschirm fortfahren",
@@ -182,7 +183,7 @@
     "voice": {
       "label": "Spracheingabe",
       "starting": "Warten auf das Mikrofon…",
-      "hint": "Ich höre zu. Drücke Esc, um abzubrechen.",
+      "hint": "Hört zu, bis du fertig bist, auch wenn du eine Pause machst. Drücke Escape, um abzubrechen.",
       "transcribing": "Deine Worte werden aufgeschrieben…",
       "finish": "Fertig",
       "cancel": "Spracheingabe abbrechen",
@@ -783,7 +784,6 @@
       "cancel": "Abbrechen",
       "remove": "Entfernen",
       "removeBlocked": {
-        "in_use": "Die Gedächtnissuche nutzt dieses Modell. Wähle zuerst ein anderes Modell oder nur Wörter.",
         "installing": "Warte, bis die Installation fertig ist, oder brich sie ab."
       },
       "downloadProgress": "Download von {name}",
@@ -820,6 +820,8 @@
       "useConfirm": "Dieses Modell verwenden",
       "removeTitle": "{name} entfernen?",
       "removeWhat": "Seine Dateien werden von diesem Server gelöscht. Du kannst es später erneut installieren.",
+      "removeInUse": "Die Suche verwendet dieses Modell jetzt. Ohne es findet die Suche nur die Wörter, die du eingibst, bis du ein anderes Modell wählst.",
+      "removeAndWords": "Entfernen und nur Wörter suchen",
       "removeWhatByHand": "Seine Dateien werden von diesem Server gelöscht. Es steht nicht in Bragnans Liste und kann daher nicht von hier aus neu installiert werden.",
       "providerIntro": "Ein auf diesem Server geteilter Anbieter wandelt deine Texte in Zahlen um. Ein Anbieter außerhalb deines Netzwerks erhält deine Texte.",
       "noShared": "Noch ist kein Anbieter geteilt. Teile einen unter Verwaltung, bei Geteilte Modelle.",
@@ -881,10 +883,14 @@
       },
       "sites": {
         "title": "Erreichbare Websites für Programme",
-        "help": "Programme, MCP-Server und der Browser erreichen nur die hier und von der Sandbox erlaubten Websites.",
-        "ceiling": "Die Sandbox erlaubt: {sites}. Die Liste hier kann sie nur einschränken.",
+        "help": "Programme, die der Assistent schreibt, MCP-Server und sein Browser durchlaufen einen Filter dieses Servers. Sie erreichen nur die hier und von der Sandbox erlaubten Seiten.",
+        "ceiling": "Die Sandbox erlaubt: {sites}. Diese Grenze wird dort festgelegt, wo Bragnan installiert ist; die Liste hier kann sie nur eingrenzen.",
         "all": "Alles, was die Sandbox erlaubt",
+        "allHelp": "Keine eigene Liste: die Grenze ist die für die Sandbox festgelegte, wo Bragnan installiert ist.",
+        "every": "Alle Seiten",
+        "everyHelp": "Jede öffentliche Seite: die Sandbox setzt auf diesem Server keine Grenze. Dein eigenes Netzwerk bleibt geschlossen, außer für die Dienste, die dort geöffnet sind, wo Bragnan installiert ist.",
         "only": "Nur diese Websites",
+        "onlyHelp": "Die Seiten, die du unten schreibst, und keine anderen. Ein Programm, das ein anderes benötigt, um beispielsweise ein Paket zu installieren, wird abgelehnt.",
         "label": "Websites",
         "format": "Eine pro Zeile: ein Host (pypi.org), seine Subdomains (*.github.com) oder Host:Port für einen Dienst in deinem Netzwerk.",
         "save": "Websites speichern",
@@ -1554,8 +1560,10 @@
       "video": "Video"
     },
     "live": {
-      "open": "Browser ansehen"
+      "open": "Browser ansehen",
+      "pictures": "{count, plural, one {Sehen Sie das Bild des Browsers} other {Sehen Sie die # Bilder des Browsers}}"
     },
+    "stopping": "Ich stoppe…",
     "codeOmitted": "(Code auf dem Bildschirm)",
     "showMe": "Noch einmal zeigen",
     "pauseRequested": "Pausiert, sobald der aktuelle Schritt fertig ist.",
@@ -1567,6 +1575,7 @@
     "writesCode": "Zum Leistungsmodell {model} gewechselt, um Code zu schreiben",
     "codeHelper": "Ein Helfer hat Code auf dem Leistungsmodell {model} geschrieben",
     "errors": {
+      "worker_lost": "Der Server stoppte mehrmals, während ich daran gearbeitet habe. Es wird nichts mehr dafür getan: Frage erneut, wann immer du möchtest.",
       "chosen_model_unusable": "Das gewählte Modell kann nicht verwendet werden: sein Anbieter ist weg oder ausgeschaltet, es wird nicht mehr angeboten oder ist nicht mehr erlaubt. Sende deine Nachricht erneut, um deine Einstellungen zu verwenden, oder wähle ein anderes Modell.",
       "kept_model_cleared": "Das für jede Nachricht gewählte Modell kann nicht mehr verwendet werden, deshalb wurde diese Wahl entfernt. Sende deine Nachricht erneut: deine Einstellungen wählen das Modell."
     },
@@ -1617,7 +1626,8 @@
       "loop_detected": "Ich habe mich im Kreis gedreht und deshalb aufgehört.",
       "no_progress": "Mehrere Aktionen hintereinander sind fehlgeschlagen, deshalb habe ich aufgehört.",
       "time_limit": "Ich habe zu dem Zeitpunkt gestoppt, zu dem diese Anfrage erteilt wurde.",
-      "request_budget": "Ich habe beim Budget dieser Anfrage gestoppt."
+      "request_budget": "Ich habe beim Budget dieser Anfrage gestoppt.",
+      "cost_unknown": "Ich habe gestoppt: Diese Anfrage hat ein Budget, und die Kosten des Modells sind nicht bekannt."
     },
     "goOn": "Weiter",
     "goOnLabel": "Möglichkeiten, weiterzumachen",
@@ -1629,12 +1639,14 @@
         "max_tool_calls": "Ich habe an der Grenze der Aktionen einer Anfrage pausiert, mit allem, was ich bisher gefunden habe.",
         "budget_exceeded": "Ich habe an der Grenze der Token einer Anfrage pausiert, mit allem, was ich bisher gefunden habe.",
         "time_limit": "Ich habe zu dem Zeitpunkt pausiert, zu dem diese Anfrage arbeiten darf, mit allem, was ich bisher gefunden habe.",
-        "request_budget": "Ich habe beim Budget dieser Anfrage pausiert, mit allem, was ich bisher gefunden habe."
+        "request_budget": "Ich habe beim Budget dieser Anfrage pausiert, mit allem, was ich bisher gefunden habe.",
+        "cost_unknown": "Ich habe pausiert: Diese Anfrage hat ein Budget, aber die Kosten des Modells sind nicht bekannt, daher würde nichts sie bei diesem Betrag stoppen."
       },
       "more": "Mehr geben",
       "change": "Ändere das Budget oder die Zeit",
       "conclude": "Gib mir, was du hast",
       "hint": "Mehr geben: noch einmal so viel, wie die Instanz einer Anfrage erlaubt. Gib mir, was du hast: Es schreibt seine Schlussfolgerung aus dem, was es gefunden hat, ohne etwas Neues zu beginnen.",
+      "hintCost": "Sie wird fortgesetzt, sobald du das Budget entfernst; eine zeitliche Begrenzung bleibt bestehen. Ein Administrator kann den Preis dieses Modells in Administration, Modelle eingeben, damit Budgets ihn berücksichtigen. Gib mir, was du hast: Er schreibt seine Schlussfolgerung aus dem, was er gefunden hat, ohne etwas Neues zu beginnen.",
       "hintOwn": "Es geht weiter, sobald du erhöhst, was du ihm gegeben hast. Gib mir, was du hast: Es schreibt seine Schlussfolgerung aus dem, was es gefunden hat, ohne etwas Neues zu beginnen."
     },
     "reports": {
@@ -4299,10 +4311,25 @@
     "channel": "Kanal: {channel}",
     "checkedAt": "zuletzt geprüft {time}",
     "errors": {
-      "unreachable": "Die letzte Prüfung konnte die Versionsliste nicht erreichen. Die Versionen unten stammen aus der letzten erfolgreichen Prüfung.",
+      "unreachable": "Der letzte Prüfvorgang konnte die Veröffentlichungsliste nach drei Versuchen nicht erreichen. Die unten stehenden Versionen stammen von der letzten erfolgreichen Prüfung. Es wird innerhalb von sechs Stunden oder mit „Jetzt prüfen“ erneut versucht.",
+      "not_published": "Es wird veröffentlicht, und seine Liste kommt zuletzt: Bragnan schaut in einer Viertelstunde wieder nach. Die folgenden Versionen stammen von der letzten erfolgreichen Prüfung.",
+      "no_answer": "Die Prüfung wartet auf den Server-Worker, der sie noch nicht übernommen hat. Wenn dies bestehen bleibt, prüf Health.",
       "bad_signature": "Die Versionsliste wurde abgelehnt: Ihre Signatur passt nicht zum Schlüssel. Nichts daraus wird angezeigt.",
       "invalid_manifest": "Die Versionsliste ist nicht lesbar. Nichts daraus wird angezeigt."
     },
+    "errorTitles": {
+      "unreachable": "Die Liste der Versionen konnte nicht erreicht werden",
+      "not_published": "Eine neue Version ist unterwegs",
+      "no_answer": "Noch keine Antwort",
+      "bad_signature": "Die Liste der Versionen wurde abgelehnt",
+      "invalid_manifest": "Die Liste der Versionen konnte nicht gelesen werden"
+    },
+    "checking": "Suche nach neuen Versionen…",
+    "found": "{count, plural, one {Eine neue Version ist verfügbar.} other {# neue Versionen sind verfügbar.}}",
+    "latest": "Neueste",
+    "latestInfo": "Die zuletzt veröffentlichte Version. Sie enthält die Änderungen aller vorherigen.",
+    "changelog": "Änderungsprotokoll",
+    "changelogOf": "Änderungsprotokoll von {version}",
     "whatsNew": "Neu in {version}",
     "fullNotes": "Vollständige Hinweise",
     "noNotes": "Keine Hinweise zu dieser Version.",
@@ -4318,7 +4345,7 @@
     "checkNowOff": "Schalte zuerst die Prüfung ein.",
     "checksLabel": "Nach neuen Versionen suchen",
     "checksHelp": "Alle sechs Stunden liest Bragnan die signierte Versionsliste. Nichts wird ohne dich installiert.",
-    "availableMany": "Bragnan {version} ist verfügbar, {count} Versionen nach deiner. Was jede ändert, steht unten.",
+    "availableMany": "Bragnan {version} ist verfügbar, {count} Versionen nach deiner. Das Änderungsprotokoll jeder Version gibt an, was sich ändert.",
     "noBundle": "Diese Version nennt ihre Bereitstellungsdateien nicht: Aktualisiere von Hand.",
     "managerSilent": "Der Manager antwortet nicht. Prüfe, ob sein Container läuft.",
     "managerBusy": "Ein anderer Auftrag läuft. Warte, bis er fertig ist.",
@@ -9290,7 +9317,7 @@
       },
       "papers": {
         "name": "Wissenschaftliche Artikel",
-        "about": "Bragnan durchsucht arXiv, Europe PMC (einschließlich PubMed), Crossref, OpenAlex und Semantic Scholar, die keinen Schlüssel benötigen.",
+        "about": "Bragnan durchsucht arXiv, Europe PMC (einschließlich PubMed), Crossref, OpenAlex und Semantic Scholar. Es ist von Anfang an aktiv, da diese keinen Schlüssel benötigen; es ist nicht von der Internetsuche abhängig.",
         "steps": [
           "Es funktioniert so, wie es ist. Eine Kontaktadresse ermöglicht es Crossref, denjenigen zu erreichen, der viele Suchanfragen sendet, bevor diese eingeschränkt werden.",
           "Ohne Schlüssel erlaubt OpenAlex etwa hundert Suchanfragen pro Tag von diesem Server, und Semantic Scholar lehnt oft ab: Fordere bei jedem einen eigenen kostenlosen Schlüssel an.",

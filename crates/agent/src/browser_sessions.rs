@@ -10,8 +10,8 @@
 use std::time::Duration;
 
 use bragnan_core::error::Error;
-use bragnan_db::{Scope, Tx, db_err};
-use bragnan_sandbox::client::SandboxSession;
+use bragnan_db::{Db, Scope, Tx, db_err};
+use bragnan_sandbox::client::{SandboxClient, SandboxSession};
 use serde_json::{Value, json};
 use time::OffsetDateTime;
 use uuid::Uuid;
@@ -47,6 +47,8 @@ pub struct BrowserSession {
     control: String,
     pub control_until: Option<OffsetDateTime>,
     pub created_at: OffsetDateTime,
+    /// Last used by the assistant, or watched by the person.
+    pub used_at: OffsetDateTime,
     /// The sites the request opened with `browser_open` (ADR-0039).
     pub opened_hosts: Vec<String>,
     /// The site of the page the browser is on, as of the agent's last command.
@@ -54,6 +56,11 @@ pub struct BrowserSession {
 }
 
 impl BrowserSession {
+    /// Whether the controller still keeps it: used recently, and younger than the longest life.
+    pub fn may_run(&self, now: OffsetDateTime) -> bool {
+        self.used_at + IDLE > now && self.created_at + MAX_LIFE > now
+    }
+
     /// Who drives the page now (a lapsed lock is the agent's again).
     pub fn control(&self, now: OffsetDateTime) -> Control {
         match self.control_until {
@@ -63,7 +70,8 @@ impl BrowserSession {
     }
 }
 
-const COLUMNS: &str = "run_id, session_id, control, control_until, created_at, opened_hosts, current_host";
+const COLUMNS: &str =
+    "run_id, session_id, control, control_until, created_at, used_at, opened_hosts, current_host";
 
 pub async fn get(tx: &mut Tx, run_id: Uuid) -> Result<Option<BrowserSession>, Error> {
     sqlx::query_as::<_, BrowserSession>(sqlx::AssertSqlSafe(format!(
@@ -142,6 +150,41 @@ pub async fn remove(tx: &mut Tx, run_id: Uuid) -> Result<(), Error> {
         .await
         .map_err(db_err)?;
     Ok(())
+}
+
+/// Closes the browsers of the caller's requests that are over: nothing uses them any more, and each
+/// holds one of the sandbox's places and counts among the person's own. One the person is driving
+/// stays open: it closes when they leave it idle. A failure is only logged, since the controller
+/// closes an idle browser by itself.
+pub async fn close_ended(db: &Db, scope: Scope, client: &SandboxClient) {
+    let ended = match take_ended(db, scope).await {
+        Ok(ids) => ids,
+        Err(e) => {
+            tracing::warn!(error = %e, "browsers of finished requests not closed");
+            return;
+        }
+    };
+    for id in ended {
+        if let Some(session) = client.session(&id) {
+            session.close().await;
+        }
+    }
+}
+
+async fn take_ended(db: &Db, scope: Scope) -> Result<Vec<String>, Error> {
+    let mut tx = db.scoped(scope).await?;
+    let ids = sqlx::query_scalar(
+        "DELETE FROM browser_sessions b USING runs r
+          WHERE r.id = b.run_id AND b.user_id = app_user()
+            AND r.status IN ('succeeded', 'failed', 'cancelled')
+            AND NOT (b.control = 'person' AND b.control_until > now())
+      RETURNING b.session_id",
+    )
+    .fetch_all(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(ids)
 }
 
 /// Gives control to the person (or extends their lock) or back to the agent; `None` when the run
@@ -240,6 +283,7 @@ mod tests {
             control: "person".into(),
             control_until: Some(now + time::Duration::minutes(1)),
             created_at: now,
+            used_at: now,
             opened_hosts: Vec::new(),
             current_host: None,
         };

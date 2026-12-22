@@ -126,13 +126,14 @@
     "attach": "Faylları əlavə et",
     "remove": "{name} sil",
     "drop": "Faylları əlavə etmək üçün buraxın",
-    "mic": "Səs girişi",
+    "mic": "Səs girişi: klikləyin və ya danışarkən saxlayın",
     "micUnsupported": "Səs girişi bu brauzer tərəfindən dəstəklənmir.",
     "micPrivacy": "Brauzerin nitq tanıma funksiyası audionu brauzer təchizatçınızın xidmətinə göndərə bilər. Tam məxfilik üçün Mənim Bragnan-da yerli səsdən istifadə edin.",
     "send": "Göndər",
     "sendMore": "Digər göndərmə üsulları",
     "sendApart": "Yeni mövzu kimi göndər",
     "stop": "Dayandır",
+    "stopping": "Dayandırılır…",
     "sendHint": "Göndərmək üçün Ctrl+Enter",
     "newTopicActive": "Növbəti mesaj yeni mövzuya başlayır",
     "newTopicLeave": "Bunun əvəzinə ekrandakı sorğu ilə davam edin",
@@ -182,7 +183,7 @@
     "voice": {
       "label": "Səs girişi",
       "starting": "Mikrofon gözlənilir…",
-      "hint": "Dinlənir. Ləğv etmək üçün Escape düyməsini basın.",
+      "hint": "Siz bitirənə qədər dinləyir, hətta pauza versəniz belə. Ləğv etmək üçün Escape düyməsini basın.",
       "transcribing": "Dedikləriniz yazılır…",
       "finish": "Bitir",
       "cancel": "Səs girişini ləğv et",
@@ -783,7 +784,6 @@
       "cancel": "Ləğv et",
       "remove": "Sil",
       "removeBlocked": {
-        "in_use": "Yaddaş axtarışı bu modeldən istifadə edir. Əvvəlcə başqa bir model və ya yalnız sözlər seçin.",
         "installing": "Quraşdırmanın bitməsini gözləyin və ya onu ləğv edin."
       },
       "downloadProgress": "{name} yüklənir",
@@ -820,6 +820,8 @@
       "useConfirm": "Bu modeli istifadə et",
       "removeTitle": "{name} silinsin?",
       "removeWhat": "Onun faylları bu serverdən silinir. Daha sonra onu yenidən quraşdıra bilərsiniz.",
+      "removeInUse": "Axtarış hazırda bu modeldən istifadə edir. Onsuz, başqa model seçməyincə, axtarış yalnız yazdığınız sözləri tapır.",
+      "removeAndWords": "Sil və yalnız sözləri axtar",
       "removeWhatByHand": "Onun faylları bu serverdən silinir. Bragnanın siyahısında deyil, ona görə də buradan yenidən quraşdırıla bilməz.",
       "providerIntro": "Bu serverdə paylaşılan provayder mətnlərinizi rəqəmlərə çevirir. Şəbəkənizdən kənar bir provayder mətnlərinizi qəbul edir.",
       "noShared": "Hələ heç bir provayder paylaşılmayıb. Administrasiya bölməsində, Paylaşılan modellər altında birini paylaşın.",
@@ -881,10 +883,14 @@
       },
       "sites": {
         "title": "Proqramların çata biləcəyi saytlar",
-        "help": "Proqramlar, MCP serverləri və brauzer yalnız burada və qum qutusu tərəfindən icazə verilən saytlara çatır.",
-        "ceiling": "Qum qutusu icazə verir: {sites}. Buradakı siyahı yalnız onu məhdudlaşdıra bilər.",
+        "help": "Köməkçinin yazdığı proqramlar, MCP serverləri və brauzeri bu serverin filtrindən keçir. Onlar yalnız burada və sandbox tərəfindən icazə verilən saytlara çatır.",
+        "ceiling": "Sandbox icazə verir: {sites}. Bu limit Bragnanın quraşdırıldığı yerdə müəyyən edilir; buradakı siyahı onu yalnız daralda bilər.",
         "all": "Qum qutusunun icazə verdiyi hər şey",
+        "allHelp": "Öz siyahınız yoxdur: limit Bragnanın quraşdırıldığı sandbox üçün müəyyən edilmişdir.",
+        "every": "Bütün saytlar",
+        "everyHelp": "İstənilən ictimai sayt: sandbox bu serverdə heç bir limit təyin etmir. Öz şəbəkəniz bağlı qalır, Bragnanın quraşdırıldığı yerdə ona açılan xidmətlər istisna olmaqla.",
         "only": "Yalnız bu saytlar",
+        "onlyHelp": "Aşağıda yazdığınız saytlar və başqa heç biri. Başqa birinə ehtiyacı olan proqram, məsələn, paket quraşdırmaq üçün, rədd edilir.",
         "label": "Saytlar",
         "format": "Hər sətirdə bir: host (pypi.org), onun alt domenləri (*.github.com) və ya şəbəkənizdəki xidmət üçün host:port.",
         "save": "Saytları yadda saxla",
@@ -1554,8 +1560,10 @@
       "video": "Video"
     },
     "live": {
-      "open": "Brauzeri izlə"
+      "open": "Brauzeri izlə",
+      "pictures": "{count, plural, one {Brauzerin şəklinə baxın} other {Brauzerin # şəklinə baxın}}"
     },
+    "stopping": "Dayandırıram…",
     "codeOmitted": "(kod ekranda göstərilir)",
     "showMe": "Yenidən göstər",
     "pauseRequested": "Cari addım bitdikdən sonra dayanır.",
@@ -1567,6 +1575,7 @@
     "writesCode": "Kod yazmaq üçün performans modeli {model}-ə keçdi",
     "codeHelper": "Köməkçi performans modeli {model}-də kod yazdı",
     "errors": {
+      "worker_lost": "Server mən bunun üzərində işləyərkən bir neçə dəfə dayandı. Bunun üçün daha heç nə edilmir: istədiyiniz zaman yenidən soruşun.",
       "chosen_model_unusable": "Seçdiyiniz model istifadə edilə bilməz: təminatçı yoxdur və ya söndürülmüşdür, artıq təklif edilmir və ya icazə verilmir. Ayarlarınızı istifadə etmək üçün mesajınızı yenidən göndərin və ya başqa bir model seçin.",
       "kept_model_cleared": "Hər mesaj üçün seçdiyiniz model artıq istifadə edilə bilməz, buna görə seçim silindi. Mesajınızı yenidən göndərin: ayarlarınız modeli seçir."
     },
@@ -1617,7 +1626,8 @@
       "loop_detected": "Eyni yerdə fırlanırdım, ona görə dayandım.",
       "no_progress": "Ardıcıl bir neçə hərəkət uğursuz oldu, ona görə dayandım.",
       "time_limit": "Bu sorğunun verildiyi vaxtda dayandım.",
-      "request_budget": "Bu sorğuya ayrılan büdcədə dayandım."
+      "request_budget": "Bu sorğuya ayrılan büdcədə dayandım.",
+      "cost_unknown": "Dayandırdım: bu sorğunun büdcəsi var, lakin modelinin dəyəri məlum deyil."
     },
     "goOn": "Davam et",
     "goOnLabel": "Davam etmə yolları",
@@ -1629,12 +1639,14 @@
         "max_tool_calls": "Bir sorğunun hərəkət limitində dayandım, indiyə qədər tapdıqlarımla.",
         "budget_exceeded": "Bir sorğunun token limitində dayandım, indiyə qədər tapdıqlarımla.",
         "time_limit": "Bu sorğunun işləyə biləcəyi vaxt limitində dayandım, indiyə qədər tapdıqlarımla.",
-        "request_budget": "Bu sorğunun büdcə limitində dayandım, indiyə qədər tapdıqlarımla."
+        "request_budget": "Bu sorğunun büdcə limitində dayandım, indiyə qədər tapdıqlarımla.",
+        "cost_unknown": "Fasilə verdim: bu sorğunun büdcəsi var, lakin modelinin dəyəri məlum deyil, ona görə də heç nə onu həmin məbləğdə dayandırmaz."
       },
       "more": "Daha çox ver",
       "change": "Büdcəni və ya vaxtı dəyiş",
       "conclude": "Nəyin varsa ver",
       "hint": "Daha çox ver: instansiyanın bir sorğuya icazə verdiyi qədər. Nəyin varsa ver: tapdıqlarından nəticə çıxarır, yeni bir şeyə başlamadan.",
+      "hintCost": "Büdcəni götürdükdən sonra davam edir; vaxt hələ də onu məhdudlaşdırır. Administrator bu modelin qiymətini Administrasiya, Modellər bölməsində daxil edə bilər ki, büdcələr onu nəzərə alsın. Mənə əlinizdə olanı verin: o, tapdıqlarından nəticə çıxarır, yeni bir şeyə başlamadan.",
       "hintOwn": "Ona verdiyinizi artırdıqdan sonra davam edir. Nəyin varsa ver: tapdıqlarından nəticə çıxarır, yeni bir şeyə başlamadan."
     },
     "reports": {
@@ -4299,10 +4311,25 @@
     "channel": "Kanal: {channel}",
     "checkedAt": "son yoxlama {time}",
     "errors": {
-      "unreachable": "Son yoxlama buraxılış siyahısına çata bilmədi. Aşağıdakı versiyalar son uğurlu yoxlamadan gəlir.",
+      "unreachable": "Son yoxlama üç cəhddən sonra buraxılış siyahısına çata bilmədi. Aşağıdakı versiyalar son uğurlu yoxlamadan gəlir. Altı saat ərzində və ya 'İndi yoxla' ilə yenidən cəhd edilir.",
+      "not_published": "O nəşr olunur və siyahısı sonuncu gəlir: Bragnan bir saatın dörddə birində yenidən baxır. Aşağıdakı versiyalar son uğurlu yoxlamadan gəlir.",
+      "no_answer": "Yoxlama server işçisini gözləyir, o hələ bunu qəbul etməmişdir. Bu qalırsa, Sağlamlığa baxın.",
       "bad_signature": "Buraxılış siyahısı rədd edildi: imzası buraxılış açarı ilə uyğun gəlmir. Ondan heç nə göstərilmir.",
       "invalid_manifest": "Buraxılış siyahısı oxuna bilmədi. Ondan heç nə göstərilmir."
     },
+    "errorTitles": {
+      "unreachable": "Versiyaların siyahısına çatmaq mümkün olmadı",
+      "not_published": "Yeni versiya yoldadır",
+      "no_answer": "Hələ cavab yoxdur",
+      "bad_signature": "Versiyaların siyahısı rədd edildi",
+      "invalid_manifest": "Versiyaların siyahısı oxuna bilmədi"
+    },
+    "checking": "Yeni versiyalar axtarılır…",
+    "found": "{count, plural, one {Yeni bir versiya mövcuddur.} other {# yeni versiya mövcuddur.}}",
+    "latest": "Ən son",
+    "latestInfo": "Ən son yayımlanan versiya. Əvvəlki versiyaların bütün dəyişikliklərini əhatə edir.",
+    "changelog": "Dəyişiklik jurnalı",
+    "changelogOf": "{version} dəyişiklik jurnalı",
     "whatsNew": "{version} versiyasında nə yenilik var",
     "fullNotes": "Tam qeydlər",
     "noNotes": "Bu versiya üçün qeyd yoxdur.",
@@ -4318,7 +4345,7 @@
     "checkNowOff": "Əvvəlcə yoxlamaları aktiv edin.",
     "checksLabel": "Yeni versiyaları axtar",
     "checksHelp": "Hər altı saatdan bir Bragnan imzalanmış buraxılış siyahısını oxuyur. Siz olmadan heç nə quraşdırılmır.",
-    "availableMany": "Bragnan {version} mövcuddur, sizinkindən {count} versiya sonra. Hər birinin nə dəyişdirdiyi aşağıdadır.",
+    "availableMany": "Bragnan {version} mövcuddur, sizinkindən {count} versiya sonra. Hər birinin Dəyişiklik jurnalı nəyi dəyişdiyini deyir.",
     "noBundle": "Bu versiya yerləşdirmə fayllarını siyahıya almır: onu əl ilə yeniləyin.",
     "managerSilent": "Menecer cavab vermir. Onun konteynerinin işlədiyini yoxlayın.",
     "managerBusy": "Başqa bir iş işləyir. Bitənə qədər gözləyin.",
@@ -9290,7 +9317,7 @@
       },
       "papers": {
         "name": "Elmi məqalələr",
-        "about": "Bragnan arXiv, Europe PMC (PubMed daxil olmaqla), Crossref, OpenAlex və Semantic Scholar-da axtarır, bunlar açar tələb etmir.",
+        "about": "Bragnan arXiv, Europe PMC (PubMed daxildir), Crossref, OpenAlex və Semantic Scholar-da axtarış edir. Başlanğıcdan aktivdir, çünki bunlar üçün açar tələb olunmur; İnternetdə Axtarışa bağlı deyil.",
         "steps": [
           "Olduğu kimi işləyir. Əlaqə ünvanı Crossref-ə çox sayda axtarış göndərənlərə məhdudiyyət qoymadan əvvəl çatmağa imkan verir.",
           "Açar olmadan, OpenAlex bu serverdən gündə təxminən yüz axtarışa icazə verir, Semantic Scholar isə tez-tez rədd edir: hər birindən öz pulsuz açarınızı istəyin.",

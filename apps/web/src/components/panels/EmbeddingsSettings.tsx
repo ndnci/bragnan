@@ -391,13 +391,21 @@ function ModelRow({ s, model }: { s: Settings; model: Model }) {
       <FormModal opened={ask === "remove"} onClose={close} title={t("removeTitle", { name: model.name })}>
         <div className="flex flex-col gap-3 text-sm">
           <p className="m-0">{model.tier ? t("removeWhat") : t("removeWhatByHand")}</p>
+          {model.in_use && <p className="m-0 font-medium">{t("removeInUse")}</p>}
           <FormActions onCancel={close}>
             <Button
               color="red"
-              loading={remove.isPending}
-              onClick={() => remove.mutate(model.id, { onError: fail, onSuccess: close })}
+              loading={remove.isPending || save.isPending}
+              onClick={() => {
+                const go = () => remove.mutate(model.id, { onError: fail, onSuccess: close });
+                if (!model.in_use) return go();
+                save.mutate(
+                  { mode: "off", provider_id: null, model: null, allow_remote: s.allow_remote },
+                  { onError: fail, onSuccess: go },
+                );
+              }}
             >
-              {t("remove")}
+              {t(model.in_use ? "removeAndWords" : "remove")}
             </Button>
           </FormActions>
         </div>

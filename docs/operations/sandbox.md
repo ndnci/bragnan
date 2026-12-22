@@ -270,8 +270,8 @@ BRAGNAN_SANDBOX_EGRESS_ALLOW=*
 
 - The image is large (about 2.5 GB), and is downloaded only once the browser, or apps in Rust (for
   their screenshots), are on. Build it yourself with `docker build -f deploy/docker/sandbox-browser.Dockerfile -t bragnan-sandbox-browser .`.
-- A browser lasts while a request uses it: it closes after five idle minutes, at thirty minutes,
-  or when the assistant is done. Each person has at most two at once, and each takes one of the
+- A browser lasts while a request uses it: it closes when the request ends (unless you are driving
+  it), after five idle minutes, or at thirty minutes. Each person has at most two at once, and each takes one of the
   controller's run slots (`BRAGNAN_SANDBOX_MAX_RUNS`).
 - Opening a page and clicking or typing ask for your approval, like other tools that send data
   out, unless you allowed them in My Bragnan → Permissions. Reading the page, screenshots and

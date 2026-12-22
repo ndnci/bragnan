@@ -49,8 +49,7 @@ export function firstTab(v: EmbeddingsView): "local" | "provider" | "off" {
 }
 
 /** Why a model cannot be removed now, or null when it can. */
-export function removeBlocked(m: LocalModelView): "in_use" | "installing" | null {
-  if (m.in_use) return "in_use";
+export function removeBlocked(m: LocalModelView): "installing" | null {
   if (isBusy(m)) return "installing";
   return null;
 }

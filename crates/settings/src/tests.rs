@@ -24,7 +24,7 @@ fn typed(of: &[(&str, &str)]) -> HashMap<String, Option<String>> {
 
 fn saved(id: &str, of: &[(&str, &str)]) -> Stored {
     let unit = catalog::unit(id).unwrap();
-    let values = read(unit, &typed(of), &Stored::default()).unwrap();
+    let values = read(&env(&[]), unit, &typed(of), &Stored::default()).unwrap();
     Stored::default().with(unit, Some(values))
 }
 
@@ -121,7 +121,14 @@ fn what_is_not_valid_is_refused_and_never_stops_a_start() {
 
 #[test]
 fn what_is_typed_is_checked() {
-    let of = |id: &str, t: &[(&str, &str)]| read(catalog::unit(id).unwrap(), &typed(t), &Stored::default());
+    let of = |id: &str, t: &[(&str, &str)]| {
+        read(
+            &env(&[]),
+            catalog::unit(id).unwrap(),
+            &typed(t),
+            &Stored::default(),
+        )
+    };
     assert_eq!(
         code(of("trash", &[("value", "0")]).unwrap_err()).1,
         "out_of_range"
@@ -163,17 +170,17 @@ fn a_secret_is_kept_for_the_same_service_only() {
         ("client_secret", "s3cret"),
     ];
     let stored = saved("oidc", &first);
-    let kept = read(oidc, &typed(&first[..2]), &stored).unwrap();
+    let kept = read(&env(&[]), oidc, &typed(&first[..2]), &stored).unwrap();
     assert_eq!(kept["client_secret"].as_str(), "s3cret");
     let moved = [("issuer", "https://elsewhere.example.org"), first[1]];
     assert!(
-        !read(oidc, &typed(&moved), &stored)
+        !read(&env(&[]), oidc, &typed(&moved), &stored)
             .unwrap()
             .contains_key("client_secret")
     );
     let removed = [first[0], first[1], ("client_secret", "")];
     assert!(
-        !read(oidc, &typed(&removed), &stored)
+        !read(&env(&[]), oidc, &typed(&removed), &stored)
             .unwrap()
             .contains_key("client_secret")
     );
@@ -200,4 +207,71 @@ fn every_setting_has_its_words_in_every_language() {
             }
         }
     }
+}
+
+#[test]
+fn the_search_of_this_server_is_a_start_not_a_lock() {
+    let unit = catalog::unit("web_search").unwrap();
+    // As the installer leaves it, and as it is when nothing names a service.
+    for extra in [
+        &[
+            ("BRAGNAN_SEARCH_URL", "http://search:8080"),
+            ("BRAGNAN_WEB_SEARCH", "searxng"),
+        ][..],
+        &[("BRAGNAN_SEARCH_URL", "http://search:8080")][..],
+    ] {
+        let env = env(extra);
+        let none = Stored::default();
+        env.editable(unit).unwrap();
+        assert_eq!(env.source(unit, &none), Source::Default);
+        assert_eq!(
+            env.value(unit, &unit.fields[0], &none).as_deref(),
+            Some("searxng")
+        );
+        assert!(env.config(&none).unwrap().research_sources.web.is_some());
+        // Turned off in the app, it stays off.
+        let off = read(&env, unit, &typed(&[("service", "off")]), &none).unwrap();
+        let off = none.with(unit, Some(off));
+        assert_eq!(env.source(unit, &off), Source::App);
+        assert!(env.checked(&off, unit).unwrap().research_sources.web.is_none());
+    }
+    // Another service chosen by whoever runs the server is theirs to change.
+    let set = env(&[
+        ("BRAGNAN_SEARCH_URL", "http://search:8080"),
+        ("BRAGNAN_WEB_SEARCH", "brave"),
+    ]);
+    assert!(set.editable(unit).is_err());
+}
+
+#[test]
+fn a_search_service_asks_for_what_it_needs_and_nothing_else() {
+    let unit = catalog::unit("web_search").unwrap();
+    let env = env(&[]);
+    let none = Stored::default();
+    let choose = |of: &[(&str, &str)], stored: &Stored| read(&env, unit, &typed(of), stored);
+    assert_eq!(
+        code(choose(&[("service", "brave")], &none).unwrap_err()),
+        ("api_key".into(), "required".into())
+    );
+    let brave = choose(
+        &[
+            ("service", "brave"),
+            ("api_key", "k"),
+            ("searxng_url", "https://searx.example.org"),
+        ],
+        &none,
+    )
+    .unwrap();
+    assert!(!brave.contains_key("searxng_url"));
+    let brave = none.with(unit, Some(brave));
+    // The key of Brave neither goes to another service nor stays behind.
+    assert!(choose(&[("service", "exa")], &brave).is_err());
+    let own = choose(&[("service", "searxng")], &brave).unwrap();
+    assert!(!own.contains_key("api_key"));
+    // No SearXNG here: its address is needed.
+    let own = none.with(unit, Some(own));
+    assert_eq!(
+        code(env.checked(&own, unit).unwrap_err()),
+        ("searxng_url".into(), "required".into())
+    );
 }

@@ -126,13 +126,14 @@
     "attach": "Dosya ekle",
     "remove": "{name} kaldır",
     "drop": "Eklemek için dosyaları sürükleyin",
-    "mic": "Ses girişi",
+    "mic": "Ses girişi: konuşurken tıklayın veya basılı tutun",
     "micUnsupported": "Ses girişi bu tarayıcı tarafından desteklenmiyor.",
     "micPrivacy": "Tarayıcı konuşma tanıma, sesi tarayıcı sağlayıcınızın hizmetine gönderebilir. Tam gizlilik için Bragnan'ımda yerel ses kullanın.",
     "send": "Gönder",
     "sendMore": "Diğer gönderme yolları",
     "sendApart": "Yeni bir konu olarak gönder",
     "stop": "Durdur",
+    "stopping": "Durduruluyor…",
     "sendHint": "Göndermek için Ctrl+Enter",
     "newTopicActive": "Sonraki mesaj yeni bir konu başlatır",
     "newTopicLeave": "Bunun yerine ekrandaki isteğe devam et",
@@ -182,7 +183,7 @@
     "voice": {
       "label": "Sesli giriş",
       "starting": "Mikrofon bekleniyor…",
-      "hint": "Dinleniyor. İptal etmek için Escape tuşuna basın.",
+      "hint": "Duraklasanız bile bitirene kadar dinler. İptal etmek için Escape tuşuna basın.",
       "transcribing": "Söyledikleriniz yazılıyor…",
       "finish": "Bitir",
       "cancel": "Sesli girişi iptal et",
@@ -783,7 +784,6 @@
       "cancel": "İptal",
       "remove": "Kaldır",
       "removeBlocked": {
-        "in_use": "Bellek araması bu modeli kullanıyor. Önce başka bir model veya yalnızca kelimeler seçin.",
         "installing": "Yüklemenin bitmesini bekleyin veya iptal edin."
       },
       "downloadProgress": "{name} indiriliyor",
@@ -820,6 +820,8 @@
       "useConfirm": "Bu modeli kullan",
       "removeTitle": "{name} kaldırılsın mı?",
       "removeWhat": "Dosyaları bu sunucudan silinir. Daha sonra tekrar yükleyebilirsiniz.",
+      "removeInUse": "Arama şu anda bu modeli kullanıyor. Onsuz, başka bir model seçene kadar arama yalnızca yazdığınız kelimeleri bulur.",
+      "removeAndWords": "Kaldır ve yalnızca kelimelerle ara",
       "removeWhatByHand": "Dosyaları bu sunucudan silinir. Bragnan'ın listesinde olmadığı için buradan tekrar yüklenemez.",
       "providerIntro": "Bu sunucuda paylaşılan bir sağlayıcı, metinlerinizi sayılara dönüştürür. Ağınız dışındaki bir sağlayıcı, metinlerinizi alır.",
       "noShared": "Henüz hiçbir sağlayıcı paylaşılmadı. Yönetim altında, Paylaşılan modeller bölümünde bir tane paylaşın.",
@@ -881,10 +883,14 @@
       },
       "sites": {
         "title": "Programların erişebileceği siteler",
-        "help": "Programlar, MCP sunucuları ve tarayıcı yalnızca burada ve kum havuzu tarafından izin verilen sitelere erişir.",
-        "ceiling": "Kum havuzu şunlara izin veriyor: {sites}. Buradaki liste yalnızca daraltabilir.",
+        "help": "Asistanın yazdığı programlar, MCP sunucuları ve tarayıcısı bu sunucunun filtresinden geçer. Yalnızca burada ve korumalı alan tarafından izin verilen sitelere erişirler.",
+        "ceiling": "Korumalı alan şunlara izin verir: {sites}. Bu sınır, Bragnan'ın kurulu olduğu yerde belirlenir; buradaki liste yalnızca onu daraltabilir.",
         "all": "Kum havuzunun izin verdiği her şey",
+        "allHelp": "Kendi listeniz yok: sınır, Bragnan'ın kurulu olduğu korumalı alan için belirlenmiş olandır.",
+        "every": "Tüm siteler",
+        "everyHelp": "Herhangi bir genel site: korumalı alan bu sunucuda herhangi bir sınırlama getirmez. Kendi ağınız, Bragnan'ın kurulu olduğu yerde ona açılan hizmetler dışında kapalı kalır.",
         "only": "Yalnızca bu siteler",
+        "onlyHelp": "Aşağıya yazdığınız siteler ve başka hiçbiri. Örneğin bir paket kurmak için başka bir siteye ihtiyaç duyan bir program reddedilir.",
         "label": "Siteler",
         "format": "Her satıra bir tane: bir ana bilgisayar (pypi.org), alt alan adları (*.github.com) veya ağınızdaki bir hizmet için host:port.",
         "save": "Siteleri kaydet",
@@ -1554,8 +1560,10 @@
       "video": "Video"
     },
     "live": {
-      "open": "Tarayıcıyı izle"
+      "open": "Tarayıcıyı izle",
+      "pictures": "{count, plural, one {Tarayıcının resmini gör} other {Tarayıcının # resmini gör}}"
     },
+    "stopping": "Durduruyorum…",
     "codeOmitted": "(ekranda gösterilen kod)",
     "showMe": "Bana tekrar göster",
     "pauseRequested": "Mevcut adım biter bitmez duraklatılır.",
@@ -1567,6 +1575,7 @@
     "writesCode": "Kod yazmak için performans modeli {model}’e geçildi",
     "codeHelper": "Bir yardımcı, performans modeli {model} üzerinde kod yazdı",
     "errors": {
+      "worker_lost": "Sunucu, bunun üzerinde çalışırken birkaç kez durdu. Bunun için başka bir şey yapılmıyor: istediğiniz zaman tekrar sorun.",
       "chosen_model_unusable": "Seçtiğiniz model kullanılamıyor: sağlayıcısı gitmiş veya kapalı, artık sunulmuyor veya artık izin verilmiyor. Ayarlarınızı kullanmak için mesajınızı tekrar gönderin veya başka bir model seçin.",
       "kept_model_cleared": "Her mesaj için seçtiğiniz model artık kullanılamıyor, bu nedenle bu seçim kaldırıldı. Mesajınızı tekrar gönderin: ayarlarınız modeli seçer."
     },
@@ -1617,7 +1626,8 @@
       "loop_detected": "Aynı yerde dönüp duruyordum, bu yüzden durdum.",
       "no_progress": "Art arda birkaç işlem başarısız oldu, bu yüzden durdum.",
       "time_limit": "Bu isteğin verildiği sürede durdum.",
-      "request_budget": "Bu isteğin verildiği bütçede durdum."
+      "request_budget": "Bu isteğin verildiği bütçede durdum.",
+      "cost_unknown": "Durdurdum: bu isteğin bir bütçesi var ve modelinin maliyeti bilinmiyor."
     },
     "goOn": "Devam",
     "goOnLabel": "Devam etme yolları",
@@ -1629,12 +1639,14 @@
         "max_tool_calls": "Bir isteğin eylem sınırında, şu ana kadar bulduklarımla durakladım.",
         "budget_exceeded": "Bir isteğin token sınırında, şu ana kadar bulduklarımla durakladım.",
         "time_limit": "Bu isteğin çalışabileceği sürede, şu ana kadar bulduklarımla durakladım.",
-        "request_budget": "Bu isteğin bütçesinde, şu ana kadar bulduklarımla durakladım."
+        "request_budget": "Bu isteğin bütçesinde, şu ana kadar bulduklarımla durakladım.",
+        "cost_unknown": "Duraklattım: bu isteğin bir bütçesi var, ancak modelinin maliyeti bilinmiyor, bu nedenle bu miktarda hiçbir şey onu durdurmaz."
       },
       "more": "Daha fazla ver",
       "change": "Bütçeyi veya süreyi değiştir",
       "conclude": "Sahip olduklarını ver",
       "hint": "Daha fazla ver: sistemin bir isteğe izin verdiği kadar bir kez daha. Sahip olduklarını ver: bulduklarından sonucunu yazar, yeni bir şey başlatmadan.",
+      "hintCost": "Bütçesini kaldırdığınızda devam eder; bir süre sınırı hala geçerlidir. Bir yönetici, bu modelin fiyatını Yönetim, Modeller bölümüne girerek bütçelerin bunu hesaba katmasını sağlayabilir. Elinizde olanı bana verin: yeni bir şey başlatmadan, bulduklarından sonucunu yazar.",
       "hintOwn": "Verdiğini artırdığında devam eder. Sahip olduklarını ver: bulduklarından sonucunu yazar, yeni bir şey başlatmadan."
     },
     "reports": {
@@ -4299,10 +4311,25 @@
     "channel": "Kanal: {channel}",
     "checkedAt": "En son {time} kontrol edildi",
     "errors": {
-      "unreachable": "Son kontrol, sürüm listesine ulaşamadı. Aşağıdaki sürümler, son başarılı kontrolden gelmektedir.",
+      "unreachable": "Son kontrol, üç denemeden sonra sürüm listesine ulaşamadı. Aşağıdaki sürümler, son başarılı kontrolden alınmıştır. Altı saat içinde veya \"Şimdi kontrol et\" ile tekrar denenir.",
+      "not_published": "Yayınlanıyor ve listesi en sonda geliyor: Bragnan çeyrek saat sonra tekrar bakar. Aşağıdaki sürümler son başarılı kontrolden gelmektedir.",
+      "no_answer": "Kontrol, sunucunun işçisini bekliyor, henüz almadı. Bu durum devam ederse, Sağlık'a bakın.",
       "bad_signature": "Sürüm listesi reddedildi: imzası, sürüm anahtarıyla eşleşmiyor. Ondan hiçbir şey gösterilmiyor.",
       "invalid_manifest": "Sürüm listesi okunamadı. Ondan hiçbir şey gösterilmiyor."
     },
+    "errorTitles": {
+      "unreachable": "Sürüm listesine ulaşılamadı",
+      "not_published": "Yeni bir sürüm yolda",
+      "no_answer": "Henüz yanıt yok",
+      "bad_signature": "Sürüm listesi reddedildi",
+      "invalid_manifest": "Sürüm listesi okunamadı"
+    },
+    "checking": "Yeni sürümler aranıyor…",
+    "found": "{count, plural, one {Yeni bir sürüm mevcut.} other {# yeni sürüm mevcut.}}",
+    "latest": "En son",
+    "latestInfo": "En son yayımlanan sürüm. Önceki sürümlerin tüm değişikliklerini içerir.",
+    "changelog": "Değişiklik günlüğü",
+    "changelogOf": "{version} sürümünün değişiklik günlüğü",
     "whatsNew": "{version} sürümünde yeni olanlar",
     "fullNotes": "Tam notlar",
     "noNotes": "Bu sürüm için not yok.",
@@ -4318,7 +4345,7 @@
     "checkNowOff": "Önce kontrolleri açın.",
     "checksLabel": "Yeni sürümleri ara",
     "checksHelp": "Her altı saatte bir, Bragnan imzalı sürüm listesini okur. Siz olmadan hiçbir şey yüklenmez.",
-    "availableMany": "Bragnan {version} mevcut, sizinkinden {count} sürüm sonra. Her birinin ne değiştirdiği aşağıda.",
+    "availableMany": "Bragnan {version} mevcut, sizinkinden {count} sürüm sonra. Her birinin Değişiklik Günlüğü, neyi değiştirdiğini söyler.",
     "noBundle": "Bu sürüm, dağıtım dosyalarını listelemiyor: elle güncelleyin.",
     "managerSilent": "Yönetici yanıt vermiyor. Kabının çalıştığını kontrol edin.",
     "managerBusy": "Başka bir iş çalışıyor. Bitene kadar bekleyin.",
@@ -9290,7 +9317,7 @@
       },
       "papers": {
         "name": "Bilimsel makaleler",
-        "about": "Bragnan, anahtar gerektirmeyen arXiv, Europe PMC (PubMed'i içerir), Crossref, OpenAlex ve Semantic Scholar'da arama yapar.",
+        "about": "Bragnan, arXiv, Europe PMC (PubMed'i içerir), Crossref, OpenAlex ve Semantic Scholar'da arama yapar. Baştan itibaren açıktır, çünkü bunlar anahtar gerektirmez; Web'de Ara'ya bağlı değildir.",
         "steps": [
           "Olduğu gibi çalışır. Bir iletişim adresi, Crossref'in çok sayıda arama gönderen kişiye sınırlamadan önce ulaşmasını sağlar.",
           "Anahtar olmadan OpenAlex bu sunucudan günde yaklaşık yüz aramaya izin verir ve Semantic Scholar sık sık reddeder: her birinden kendinize ait ücretsiz bir anahtar isteyin.",

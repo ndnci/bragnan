@@ -30,7 +30,7 @@ use std::borrow::Cow;
 use std::collections::BTreeSet;
 use std::fmt::Write as _;
 use std::sync::LazyLock;
-use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::time::{Duration, Instant};
 
 use bragnan_core::access::Capability;
@@ -832,12 +832,92 @@ pub async fn execute_with_files(
     job: &RunJob,
     cancel: &CancellationToken,
 ) -> Result<(), JobError> {
+    let asked = Scope {
+        tenant_id: job.tenant_id,
+        user_id: job.user_id,
+    };
+    let stop = Stop::new(cancel);
+    let done = tokio::select! {
+        done = work(db, env, mode, tools, embedders, files, reliability, job, cancel, &stop) => done,
+        // Whatever it waits for, a request the person stopped ends: what it was doing is given up.
+        () = stop.watch(db, asked, job.run_id) => {
+            tracing::warn!(run_id = %job.run_id, "a stopped request did not end by itself: given up");
+            runs::stop_now(db, asked, job.run_id).await.map_err(retry)
+        }
+    };
+    // However it ended, its browser (and its helpers') gives its place back. A request that waits
+    // for the person, or is tried again, keeps its own.
+    if let Some(client) = tools.browsers() {
+        crate::browser_sessions::close_ended(db, asked, client).await;
+    }
+    done
+}
+
+/// How long a stopped request has to end by itself (keep what it wrote, close its steps) before what
+/// it does is given up.
+const STOP_GRACE: Duration = Duration::from_secs(10);
+
+/// Interrupts what a run waits for (a tool, a model), when the person stops it or the worker does.
+struct Stop {
+    /// The person asked: set before `heard` fires.
+    asked: AtomicBool,
+    heard: CancellationToken,
+}
+
+impl Stop {
+    fn new(worker: &CancellationToken) -> Self {
+        Self {
+            asked: AtomicBool::new(false),
+            heard: worker.child_token(),
+        }
+    }
+
+    /// What to do once `heard` fired: `Ok` when the person stopped the run, else the worker stops
+    /// and another one takes the run up.
+    fn by_person(&self) -> Result<(), JobError> {
+        if self.asked.load(Ordering::SeqCst) {
+            return Ok(());
+        }
+        Err(JobError::Retryable(
+            "worker shutting down; the run resumes on another worker".into(),
+        ))
+    }
+
+    /// Looks for the person's stop, passes it on, and returns once the time to end by itself is over.
+    async fn watch(&self, db: &Db, scope: Scope, run: uuid::Uuid) {
+        loop {
+            tokio::time::sleep(CONTROL_CHECK).await;
+            // The database may be away for a moment: asked again.
+            if runs::cancel_requested(db, scope, run).await.unwrap_or(false) {
+                break;
+            }
+        }
+        self.asked.store(true, Ordering::SeqCst);
+        self.heard.cancel();
+        tokio::time::sleep(STOP_GRACE).await;
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
+async fn work(
+    db: &Db,
+    env: &Envelope,
+    mode: Mode,
+    tools: &Registry,
+    embedders: &Embedders,
+    files: Option<&bragnan_files::Stores>,
+    reliability: Reliability,
+    job: &RunJob,
+    cancel: &CancellationToken,
+    stop: &Stop,
+) -> Result<(), JobError> {
     let scope = Scope {
         tenant_id: job.tenant_id,
         user_id: job.user_id,
     };
     let Some(run) = runs::begin(db, scope, job.run_id).await.map_err(retry)? else {
-        return Ok(()); // cancelled, paused or already finished
+        // Paused or already finished; or stopped while its worker was away, and it ends here.
+        return runs::end_if_stopped(db, scope, job.run_id).await.map_err(retry);
     };
     let clock = Clock::from(&run);
     steps::close_interrupted(db, scope, run.id).await.map_err(retry)?;
@@ -1004,6 +1084,7 @@ pub async fn execute_with_files(
         notes: None,
         embedder,
         cancel,
+        stop,
         control_run: run.id,
         can_ask: true,
         waits,
@@ -1134,6 +1215,7 @@ pub async fn read(
         return Ok(failed("model_without_tools", message));
     }
     let active = AtomicUsize::new(main_from);
+    let stop = Stop::new(cancel);
     let mut agent = AgentLoop {
         db,
         envelope: env,
@@ -1153,6 +1235,7 @@ pub async fn read(
         notes: None,
         embedder: embedders.for_search(db, scope).await,
         cancel,
+        stop: &stop,
         control_run: run.id,
         can_ask: false,
         waits: false,
@@ -1163,7 +1246,11 @@ pub async fn read(
         max_turns: Some(reading.max_turns),
         reliability,
     };
-    match agent.run(run).await? {
+    let end = tokio::select! {
+        end = agent.run(run) => end?,
+        () = stop.watch(db, scope, run.id) => LoopEnd::Cancelled(String::new()),
+    };
+    match end {
         LoopEnd::Answered(text) => {
             runs::add_agent_message(db, scope, run, &text)
                 .await
@@ -1230,6 +1317,8 @@ enum StopRule {
     Time,
     /// The budget the person gave the request.
     OwnBudget,
+    /// It has a budget, and what it costs is not known: nothing would ever stop it.
+    UnknownCost,
     /// The person asked for what it found so far.
     Asked,
     Loop,
@@ -1244,6 +1333,7 @@ impl StopRule {
             StopRule::Budget => "budget_exceeded",
             StopRule::Time => "time_limit",
             StopRule::OwnBudget => "request_budget",
+            StopRule::UnknownCost => "cost_unknown",
             StopRule::Asked => "concluded",
             StopRule::Loop => "loop_detected",
             StopRule::NoProgress => "no_progress",
@@ -1257,6 +1347,9 @@ impl StopRule {
             StopRule::Budget => "the token budget for one request was used up",
             StopRule::Time => "the time given to this request was used up",
             StopRule::OwnBudget => "the budget the user gave this request was used up",
+            StopRule::UnknownCost => {
+                "it was given a budget, and what this model costs is not known, so the budget cannot be followed"
+            }
             StopRule::Asked => "the user asked for what you found so far",
             StopRule::Loop => "the same action was being repeated without progress",
             StopRule::NoProgress => "several actions failed in a row",
@@ -1265,7 +1358,10 @@ impl StopRule {
 
     /// Shared by the request and its helpers: a helper that reaches it stops the request.
     fn shared(self) -> bool {
-        matches!(self, StopRule::Budget | StopRule::Time | StopRule::OwnBudget)
+        matches!(
+            self,
+            StopRule::Budget | StopRule::Time | StopRule::OwnBudget | StopRule::UnknownCost
+        )
     }
 }
 
@@ -1316,6 +1412,8 @@ enum CallsOutcome {
     /// Results to give back to the model, and the stop rule that fired, if any.
     Results(ChatMessage, Option<StopRule>),
     Parked,
+    /// The person stopped the request.
+    Cancelled,
     /// The request stops where it is: at a limit (the rule) or paused by the person (`None`). The
     /// calls without a result are made when it goes on.
     Held(Option<StopRule>),
@@ -1362,6 +1460,8 @@ struct AgentLoop<'a> {
     /// For memory tools (search vectors); `None`: words only.
     embedder: Option<SharedEmbedder>,
     cancel: &'a CancellationToken,
+    /// The worker's `cancel`, or the person's stop: what is being waited for is given up.
+    stop: &'a Stop,
     /// The top-level run whose cancel/pause requests apply (helpers obey their parent).
     control_run: uuid::Uuid,
     /// Helpers cannot park for approval: "ask" becomes a refusal they report.
@@ -1789,6 +1889,7 @@ impl AgentLoop<'_> {
                         continue;
                     }
                     CallsOutcome::Parked => return Ok(LoopEnd::Parked),
+                    CallsOutcome::Cancelled => return Ok(LoopEnd::Cancelled(String::new())),
                     CallsOutcome::Held(None) => return self.pause_here(run).await,
                     CallsOutcome::Held(Some(rule)) => return self.wait_at_limit(run, rule).await,
                 }
@@ -2098,6 +2199,22 @@ impl AgentLoop<'_> {
         self.budget_stop(run, hit).await
     }
 
+    /// The request has a budget that nothing counts against. It waits for the person when they are
+    /// there, else it ends: going on would spend without an end.
+    async fn cost_unknown(&self, run: &Run) -> Result<LoopEnd, JobError> {
+        let rule = StopRule::UnknownCost;
+        if self.waits {
+            return self.wait_at_limit(run, rule).await;
+        }
+        runs::set_stop_reason(self.db, self.scope, run.id, rule.code())
+            .await
+            .map_err(retry)?;
+        Ok(LoopEnd::Answered(format!(
+            "I stopped working on this request because {}.",
+            rule.explanation()
+        )))
+    }
+
     /// A limit is reached. A request someone can raise it for waits for them, and so does one
     /// whose helper reached a limit they share; anything else ends with what it has.
     async fn limit(&self, run: &Run, rule: StopRule) -> Result<LoopEnd, JobError> {
@@ -2258,6 +2375,13 @@ impl AgentLoop<'_> {
                 self.move_on(run, None, "it failed a moment ago", !tools.is_empty())
                     .await?;
             }
+            // A budget nothing counts against would never be reached.
+            if usage::budget_is_blind(self.db, self.scope, self.control_run)
+                .await
+                .map_err(retry)?
+            {
+                return Ok(Err(self.cost_unknown(run).await?));
+            }
             let cand = self.current();
             let (micros, tokens) = self.worst_case(cand, &messages, room).await?;
             let reservation = match usage::reserve(self.db, self.scope, run.id, micros, tokens)
@@ -2297,7 +2421,18 @@ impl AgentLoop<'_> {
                 temperature: None,
                 tools: tools.clone(),
             };
-            let mut stream = match cand.provider.chat(request).await {
+            let opened = tokio::select! {
+                () = self.stop.heard.cancelled() => None,
+                r = cand.provider.chat(request) => Some(r),
+            };
+            let Some(opened) = opened else {
+                usage::release(self.db, self.scope, run.id, reservation)
+                    .await
+                    .map_err(retry)?;
+                self.stop.by_person()?;
+                return self.stopped_waiting(run, step, before).await;
+            };
+            let mut stream = match opened {
                 Ok(s) => s,
                 Err(e) => {
                     usage::release(self.db, self.scope, run.id, reservation)
@@ -2336,15 +2471,19 @@ impl AgentLoop<'_> {
             let mut calls = Vec::new();
             let mut reported = CallUsage::default();
             let mut any_usage = false;
-            let (mut last_flush, mut last_check) = (Instant::now(), Instant::now());
+            let mut last_flush = Instant::now();
             let mut provider_error = None;
             let mut cancelled = false;
             let mut finish_reason = None;
             loop {
                 tokio::select! {
-                    _ = self.cancel.cancelled() => {
-                        if self.publish_deltas { flush(self.db, run.id, &mut pending).await; }
-                        return Err(JobError::Retryable("worker shutting down; the run resumes on another worker".into()));
+                    () = self.stop.heard.cancelled() => {
+                        if let Err(e) = self.stop.by_person() {
+                            if self.publish_deltas { flush(self.db, run.id, &mut pending).await; }
+                            return Err(e);
+                        }
+                        cancelled = true;
+                        break;
                     }
                     item = stream.next() => match item {
                         None => break,
@@ -2364,6 +2503,9 @@ impl AgentLoop<'_> {
                             reported.cache_write += u.cache_write_input_tokens;
                             reported.reasoning += u.reasoning_tokens;
                         }
+                        Some(Ok(ChatEvent::Cost { usd_micros })) => {
+                            reported.usd_micros = Some(reported.usd_micros.unwrap_or(0) + usd_micros);
+                        }
                         Some(Ok(ChatEvent::Done { finish_reason: why })) => finish_reason = why.or(finish_reason),
                         Some(Err(e)) => { provider_error = Some(e); break; }
                     }
@@ -2374,17 +2516,6 @@ impl AgentLoop<'_> {
                 {
                     flush(self.db, run.id, &mut pending).await;
                     last_flush = Instant::now();
-                }
-                if last_check.elapsed() >= CONTROL_CHECK {
-                    last_check = Instant::now();
-                    if runs::controls(self.db, self.scope, self.control_run)
-                        .await
-                        .map_err(retry)?
-                        .cancel
-                    {
-                        cancelled = true;
-                        break;
-                    }
                 }
             }
             if self.publish_deltas {
@@ -2577,6 +2708,31 @@ impl AgentLoop<'_> {
         let slots = tokio::sync::Semaphore::new(limits.helpers_at_once.max(1) as usize);
         let mut at = 0;
         while at < calls.len() {
+            // One turn may hold many long actions: the person and the limits are heard between them.
+            // What is already done is kept in its steps, and given back when the request goes on.
+            if at > 0 && stop.is_none() {
+                let controls = runs::controls(self.db, self.scope, self.control_run)
+                    .await
+                    .map_err(retry)?;
+                if controls.cancel {
+                    return Ok(CallsOutcome::Cancelled);
+                }
+                if controls.pause && (self.can_ask || self.holds) {
+                    return Ok(CallsOutcome::Held(None));
+                }
+                let late = self
+                    .limits(&controls)
+                    .minutes
+                    .is_some_and(|m| self.clock.worked_ms() >= i64::from(m) * 60_000);
+                if controls.conclude {
+                    stop = Some(StopRule::Asked);
+                } else if late {
+                    if self.waits {
+                        return Ok(CallsOutcome::Held(Some(StopRule::Time)));
+                    }
+                    stop = Some(StopRule::Time);
+                }
+            }
             let group = if calls[at].1 == DELEGATE {
                 calls[at..].iter().take_while(|c| c.1 == DELEGATE).count()
             } else {
@@ -2805,7 +2961,7 @@ impl AgentLoop<'_> {
                 run_id: run.id,
                 step_id: step.id,
                 idempotency_key: format!("{}:{call_id}", run.id),
-                cancel: self.cancel.clone(),
+                cancel: self.stop.heard.clone(),
                 embedder: self.embedder.clone(),
                 envelope: self.envelope.clone(),
                 outside: false,
@@ -2868,7 +3024,7 @@ impl AgentLoop<'_> {
             run_id: run.id,
             step_id: step.id,
             idempotency_key: format!("{}:{call_id}", run.id),
-            cancel: self.cancel.clone(),
+            cancel: self.stop.heard.clone(),
             embedder: self.embedder.clone(),
             envelope: self.envelope.clone(),
             outside,
@@ -3097,9 +3253,19 @@ impl AgentLoop<'_> {
         }
 
         let outcome = tokio::select! {
-            _ = self.cancel.cancelled() => {
+            () = self.stop.heard.cancelled() => {
                 // Worker shutdown: the step stays `running`; the next attempt replays or reconciles it.
-                return Err(JobError::Retryable("worker shutting down; the run resumes on another worker".into()));
+                self.stop.by_person()?;
+                let (status, summary, told) = if def.effect == Effect::Read {
+                    (StepStatus::Cancelled, "Stopped at your request.", "The user stopped this action.")
+                } else {
+                    (
+                        StepStatus::Uncertain,
+                        "Stopped at your request: whether this action took effect is unknown.",
+                        "The user stopped this action; whether it took effect is uncertain.",
+                    )
+                };
+                return self.finish_call(run, step.id, status, summary, error_record(told)).await;
             }
             r = tokio::time::timeout(def.timeout, tool.call(ctx, args)) => r,
         };
@@ -3265,6 +3431,7 @@ impl AgentLoop<'_> {
             embedder: self.embedder.clone(),
             envelope: self.envelope,
             cancel: self.cancel,
+            stop: self.stop,
             control_run: self.control_run,
             can_ask: false,
             waits: self.waits,
@@ -3413,9 +3580,8 @@ impl AgentLoop<'_> {
         push_merged(&mut messages, ChatMessage::text(Role::User, notice));
         // Without tool definitions some providers reject tool history: flatten it to text.
         match self.call_model(run, flatten(messages), vec![], title).await? {
-            Ok(turn) if !turn.cancelled && !turn.text.trim().is_empty() => {
-                Ok(LoopEnd::Answered(turn.text.trim().to_string()))
-            }
+            Ok(turn) if turn.cancelled => Ok(LoopEnd::Cancelled(turn.text)),
+            Ok(turn) if !turn.text.trim().is_empty() => Ok(LoopEnd::Answered(turn.text.trim().to_string())),
             _ => Ok(LoopEnd::Answered(fallback)),
         }
     }

@@ -786,6 +786,7 @@ dependencies = [
  "bragnan-memory",
  "bragnan-net",
  "bragnan-queue",
+ "bragnan-releases",
  "bragnan-settings",
  "bragnan-vault",
  "clap",
@@ -1243,6 +1244,8 @@ dependencies = [
  "semver",
  "serde",
  "serde_json",
+ "tokio",
+ "tracing",
 ]
 
 [[package]]

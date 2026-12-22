@@ -27,7 +27,7 @@ describe("formatMinutes", () => {
 });
 
 describe("ownLimit", () => {
-  const stopped = (reason: "request_budget" | "time_limit" | "max_steps") => ({
+  const stopped = (reason: "request_budget" | "cost_unknown" | "time_limit" | "max_steps") => ({
     reason,
     choices: [],
     limit: true,
@@ -42,6 +42,7 @@ describe("ownLimit", () => {
 
   it("is the person's when it is the budget or the time they gave", () => {
     expect(ownLimit(stopped("request_budget"), null)).toBe(true);
+    expect(ownLimit(stopped("cost_unknown"), null)).toBe(true);
     expect(ownLimit(stopped("time_limit"), limits(30))).toBe(true);
   });
 

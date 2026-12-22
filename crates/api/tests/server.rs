@@ -130,6 +130,9 @@ async fn instance(manager: Option<&str>) -> (bragnan_db::Db, Router, (String, St
         "BRAGNAN_STORAGE_DIR" => Some(storage.to_string_lossy().into_owned()),
         "BRAGNAN_MANAGER_URL" => manager.clone(),
         "BRAGNAN_MANAGER_TOKEN" if manager.is_some() => Some(MANAGER_TOKEN.into()),
+        // Without them, no version is offered.
+        "BRAGNAN_UPDATE_MANIFEST_URL" => Some("https://releases.example.test/bragnan.json".into()),
+        "BRAGNAN_UPDATE_PUBLIC_KEY" => Some("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=".into()),
         _ => None,
     })
     .expect("config");

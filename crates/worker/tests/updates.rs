@@ -10,7 +10,7 @@ use aws_lc_rs::{
     rand::SystemRandom,
     signature::{Ed25519KeyPair, KeyPair},
 };
-use axum::{Router, extract::State, routing::get};
+use axum::{Router, extract::State, http::StatusCode, routing::get};
 use base64::Engine as _;
 use bragnan_core::config::UpdateConfig;
 use bragnan_db::{Db, sqlx, testing::fresh_db};
@@ -27,7 +27,15 @@ async fn serve(files: Files) -> String {
     let app = Router::new()
         .route(
             "/releases.json",
-            get(|State(f): State<Files>| async move { f.manifest.lock().unwrap().0.clone() }),
+            get(|State(f): State<Files>| async move {
+                let list = f.manifest.lock().unwrap().0.clone();
+                // An empty list stands for a release whose list is not there yet.
+                if list.is_empty() {
+                    Err(StatusCode::NOT_FOUND)
+                } else {
+                    Ok(list)
+                }
+            }),
         )
         .route(
             "/releases.json.sig",
@@ -111,6 +119,19 @@ async fn verified_releases_are_recorded_and_announced_once() {
             .unwrap();
     assert_eq!(error.as_deref(), Some("bad_signature"));
     assert_eq!(releases[0]["version"], "99.0.0");
+
+    // While a version is being published there is no list: the last good one stays, and the list is
+    // looked at again soon.
+    files.manifest.lock().unwrap().0.clear();
+    assert_eq!(updates::check(&db, &cfg, false).await.unwrap(), None);
+    let (error, again): (Option<String>, i64) = sqlx::query_as(
+        "SELECT error, (SELECT count(*) FROM jobs WHERE kind = 'updates.check' AND run_at < now() + interval '20 minutes')
+         FROM update_status",
+    )
+    .fetch_one(db.system())
+    .await
+    .unwrap();
+    assert_eq!((error.as_deref(), again), (Some("not_published"), 1));
 
     // Production refuses plain HTTP and local addresses.
     assert_eq!(updates::check(&db, &cfg, true).await.unwrap(), None);

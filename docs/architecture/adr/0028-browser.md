@@ -53,7 +53,9 @@ guard to every connection (ADR-0026).
   the person allowed them. `browser_read`, `browser_tabs`, `browser_screenshot`,
   `browser_downloads` and `browser_close` are low risk.
 - A run has one browser, started by its first `browser_open`; a person has at most two at once.
-  The controller closes idle browsers after five minutes; the database knows which session is the
+  It is closed when the run ends, unless the person is driving it (it used to keep its place for
+  five minutes, so that two finished requests left a small server without a place to run code). The
+  controller closes idle browsers after five minutes; the database knows which session is the
   run's, so any worker carries on (ADR-0029).
 - What is read reaches the model framed as data from the web, not instructions. Public summaries
   (Activity) name the host only: paths and queries may hold private data. The tool tells the model

@@ -364,7 +364,7 @@ function AtLimit({ runId, limit }: { runId: string; limit: string }) {
   const api = useApi();
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
-  const own = limit === "request_budget" || limit === "time_limit";
+  const own = ["request_budget", "cost_unknown", "time_limit"].includes(limit);
   const act = (call: () => Promise<unknown>) => {
     setBusy(true);
     setFailed(false);

@@ -126,13 +126,14 @@
     "attach": "Adjuntar archivos",
     "remove": "Quitar {name}",
     "drop": "Suelta archivos para adjuntarlos",
-    "mic": "Entrada de voz",
+    "mic": "Entrada de voz: haz clic o mantén presionado mientras hablas",
     "micUnsupported": "Este navegador no admite la entrada de voz.",
     "micPrivacy": "El reconocimiento de voz del navegador puede enviar el audio al servicio del fabricante del navegador. Usa la voz local en Mi Bragnan para una privacidad total.",
     "send": "Enviar",
     "sendMore": "Otras formas de enviar",
     "sendApart": "Enviar como un nuevo tema",
     "stop": "Detener",
+    "stopping": "Deteniendo…",
     "sendHint": "Ctrl+Intro para enviar",
     "newTopicActive": "El próximo mensaje inicia un tema nuevo",
     "newTopicLeave": "Continuar con la solicitud en pantalla en lugar de eso",
@@ -182,7 +183,7 @@
     "voice": {
       "label": "Entrada de voz",
       "starting": "Esperando el micrófono…",
-      "hint": "Escuchando. Pulsa Esc para cancelar.",
+      "hint": "Escuchando hasta que termines, incluso si haces una pausa. Presiona Escape para cancelar.",
       "transcribing": "Transcribiendo lo que has dicho…",
       "finish": "Terminar",
       "cancel": "Cancelar la entrada de voz",
@@ -783,7 +784,6 @@
       "cancel": "Cancelar",
       "remove": "Eliminar",
       "removeBlocked": {
-        "in_use": "La búsqueda en la memoria usa este modelo. Elige antes otro modelo o solo palabras.",
         "installing": "Espera a que termine la instalación, o cancélala."
       },
       "downloadProgress": "Descarga de {name}",
@@ -820,6 +820,8 @@
       "useConfirm": "Usar este modelo",
       "removeTitle": "¿Eliminar {name}?",
       "removeWhat": "Sus archivos se eliminan de este servidor. Podrás volver a instalarlo más tarde.",
+      "removeInUse": "La búsqueda usa este modelo ahora. Sin él, la búsqueda solo encuentra las palabras que escribes, hasta que elijas otro modelo.",
+      "removeAndWords": "Eliminar y buscar solo palabras",
       "removeWhatByHand": "Sus archivos se eliminan de este servidor. No está en la lista de Bragnan, así que no podrá reinstalarse desde aquí.",
       "providerIntro": "Un proveedor compartido en este servidor convierte tus textos en números. Un proveedor fuera de tu red recibe tus textos.",
       "noShared": "Todavía no hay ningún proveedor compartido. Comparte uno en Administración, en Modelos compartidos.",
@@ -881,10 +883,14 @@
       },
       "sites": {
         "title": "Sitios a los que llegan los programas",
-        "help": "Los programas, los servidores MCP y el navegador solo llegan a los sitios permitidos aquí y por el entorno aislado.",
-        "ceiling": "El entorno aislado permite: {sites}. La lista de aquí solo puede restringirla.",
+        "help": "Los programas que escribe el asistente, los servidores MCP y su navegador pasan por un filtro de este servidor. Solo llegan a los sitios permitidos aquí y por el taller.",
+        "ceiling": "El taller permite: {sites}. Ese límite se establece donde está instalado Bragnan; la lista aquí solo puede reducirlo.",
         "all": "Todo lo que permite el entorno aislado",
+        "allHelp": "Sin lista propia: el límite es el establecido para el taller donde está instalado Bragnan.",
+        "every": "Todos los sitios",
+        "everyHelp": "Cualquier sitio público: el taller no establece límites en este servidor. Tu propia red permanece cerrada, excepto los servicios abiertos a ella donde está instalado Bragnan.",
         "only": "Solo estos sitios",
+        "onlyHelp": "Los sitios que escribes a continuación y ningún otro. Un programa que necesite otro, por ejemplo para instalar un paquete, será rechazado.",
         "label": "Sitios",
         "format": "Uno por línea: un host (pypi.org), sus subdominios (*.github.com) o host:puerto para un servicio de tu red.",
         "save": "Guardar sitios",
@@ -1554,8 +1560,10 @@
       "video": "Vídeo"
     },
     "live": {
-      "open": "Ver el navegador"
+      "open": "Ver el navegador",
+      "pictures": "{count, plural, one {Ver la imagen del navegador} other {Ver las # imágenes del navegador}}"
     },
+    "stopping": "Me estoy deteniendo…",
     "codeOmitted": "(código mostrado en pantalla)",
     "showMe": "Mostrármelo otra vez",
     "pauseRequested": "Se detiene en cuanto termine el paso actual.",
@@ -1567,6 +1575,7 @@
     "writesCode": "Pasó al modelo de alto rendimiento {model} para escribir código",
     "codeHelper": "Un ayudante escribió código en el modelo de alto rendimiento {model}",
     "errors": {
+      "worker_lost": "El servidor se detuvo varias veces mientras trabajaba en esto. No se está haciendo nada más al respecto: vuelve a preguntar cuando quieras.",
       "chosen_model_unusable": "El modelo elegido no se puede usar: su proveedor ya no está o está desactivado, ya no se ofrece, o ya no está permitido. Vuelve a enviar tu mensaje para usar tus ajustes, o elige otro modelo.",
       "kept_model_cleared": "El modelo elegido para cada mensaje ya no se puede usar, así que esa elección se quitó. Vuelve a enviar tu mensaje: tus ajustes eligen el modelo."
     },
@@ -1617,7 +1626,8 @@
       "loop_detected": "Daba vueltas en círculos, así que me detuve.",
       "no_progress": "Fallaron varias acciones seguidas, así que me detuve.",
       "time_limit": "Me detuve en el momento en que se dio esta solicitud.",
-      "request_budget": "Me detuve en el presupuesto que se le dio a esta solicitud."
+      "request_budget": "Me detuve en el presupuesto que se le dio a esta solicitud.",
+      "cost_unknown": "Me detuve: esta solicitud tiene un presupuesto, y no se sabe cuánto cuesta su modelo."
     },
     "goOn": "Continuar",
     "goOnLabel": "Formas de continuar",
@@ -1629,12 +1639,14 @@
         "max_tool_calls": "Pausé en el límite de acciones de una solicitud, con todo lo que encontré hasta ahora.",
         "budget_exceeded": "Pausé en el límite de tokens de una solicitud, con todo lo que encontré hasta ahora.",
         "time_limit": "Pausé en el tiempo que esta solicitud puede trabajar, con todo lo que encontré hasta ahora.",
-        "request_budget": "Pausé en el presupuesto de esta solicitud, con todo lo que encontré hasta ahora."
+        "request_budget": "Pausé en el presupuesto de esta solicitud, con todo lo que encontré hasta ahora.",
+        "cost_unknown": "Pausé: esta solicitud tiene un presupuesto, pero no se sabe cuánto cuesta su modelo, por lo que nada lo detendría con esa cantidad."
       },
       "more": "Dale más",
       "change": "Cambia el presupuesto o el tiempo",
       "conclude": "Dame lo que tienes",
       "hint": "Dale más: tanto de nuevo como la instancia permita a una solicitud. Dame lo que tienes: escribe su conclusión a partir de lo que encontró, sin iniciar nada nuevo.",
+      "hintCost": "Continúa una vez que le quitas el presupuesto; un tiempo aún lo limita. Un administrador puede ingresar el precio de este modelo en Administración, Modelos, para que los presupuestos lo tengan en cuenta. Dame lo que tienes: escribe su conclusión a partir de lo que encontró, sin empezar nada nuevo.",
       "hintOwn": "Continúa una vez que aumentes lo que le diste. Dame lo que tienes: escribe su conclusión a partir de lo que encontró, sin iniciar nada nuevo."
     },
     "reports": {
@@ -4299,10 +4311,25 @@
     "channel": "Canal: {channel}",
     "checkedAt": "última comprobación {time}",
     "errors": {
-      "unreachable": "La última comprobación no pudo llegar a la lista de versiones. Las versiones de abajo vienen de la última comprobación correcta.",
+      "unreachable": "La última comprobación no pudo alcanzar la lista de versiones, después de tres intentos. Las versiones a continuación provienen de la última comprobación exitosa. Se intentará de nuevo dentro de seis horas, o con 'Comprobar ahora'.",
+      "not_published": "Se está publicando y su lista aparece al final: Bragnan vuelve a mirar en un cuarto de hora. Las versiones siguientes provienen de la última comprobación exitosa.",
+      "no_answer": "La comprobación espera al trabajador del servidor, que aún no la ha tomado. Si esto persiste, consulta Salud.",
       "bad_signature": "La lista de versiones se rechazó: su firma no coincide con la clave. No se muestra nada de ella.",
       "invalid_manifest": "No se pudo leer la lista de versiones. No se muestra nada de ella."
     },
+    "errorTitles": {
+      "unreachable": "No se pudo acceder a la lista de versiones",
+      "not_published": "Una nueva versión está en camino",
+      "no_answer": "Aún no hay respuesta",
+      "bad_signature": "La lista de versiones fue rechazada",
+      "invalid_manifest": "No se pudo leer la lista de versiones"
+    },
+    "checking": "Buscando nuevas versiones…",
+    "found": "{count, plural, one {Hay una nueva versión disponible.} other {Hay # nuevas versiones disponibles.}}",
+    "latest": "Última",
+    "latestInfo": "La versión publicada más recientemente. Incluye los cambios de todas las anteriores.",
+    "changelog": "Registro de cambios",
+    "changelogOf": "Registro de cambios de {version}",
     "whatsNew": "Novedades de {version}",
     "fullNotes": "Notas completas",
     "noNotes": "No hay notas para esta versión.",
@@ -4318,7 +4345,7 @@
     "checkNowOff": "Activa primero la comprobación.",
     "checksLabel": "Buscar nuevas versiones",
     "checksHelp": "Cada seis horas, Bragnan lee la lista firmada de versiones. No se instala nada sin ti.",
-    "availableMany": "Bragnan {version} está disponible, {count} versiones después de la tuya. Lo que cambia cada una está abajo.",
+    "availableMany": "Bragnan {version} está disponible, {count} versiones después de la tuya. El registro de cambios de cada una indica qué modifica.",
     "noBundle": "Esta versión no indica sus archivos de despliegue: actualízala a mano.",
     "managerSilent": "El gestor no responde. Comprueba que su contenedor está en marcha.",
     "managerBusy": "Hay otra tarea en curso. Espera a que termine.",
@@ -9290,7 +9317,7 @@
       },
       "papers": {
         "name": "Artículos científicos",
-        "about": "Bragnan busca en arXiv, Europe PMC (que incluye PubMed), Crossref, OpenAlex y Semantic Scholar, que no necesitan clave.",
+        "about": "Bragnan busca en arXiv, Europe PMC (que incluye PubMed), Crossref, OpenAlex y Semantic Scholar. Está activado desde el inicio, porque estos no requieren clave; no depende de Buscar en la web.",
         "steps": [
           "Funciona tal cual. Una dirección de contacto permite que Crossref contacte a quien envía muchas búsquedas antes de limitarlas.",
           "Sin clave, OpenAlex permite alrededor de cien búsquedas al día desde este servidor, y Semantic Scholar a menudo rechaza: solicita a cada uno una clave gratuita propia.",

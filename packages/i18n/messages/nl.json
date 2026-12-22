@@ -126,13 +126,14 @@
     "attach": "Bestanden bijvoegen",
     "remove": "{name} verwijderen",
     "drop": "Sleep bestanden om ze bij te voegen",
-    "mic": "Spraakinvoer",
+    "mic": "Spraakinvoer: klik of houd ingedrukt terwijl je spreekt",
     "micUnsupported": "Spraakinvoer wordt niet ondersteund door deze browser.",
     "micPrivacy": "Spraakherkenning in de browser kan audio naar de service van je browserleverancier sturen. Gebruik lokale spraak in Mijn Bragnan voor volledige privacy.",
     "send": "Verzenden",
     "sendMore": "Andere manieren om te verzenden",
     "sendApart": "Verzenden als nieuw onderwerp",
     "stop": "Stoppen",
+    "stopping": "Bezig met stoppen…",
     "sendHint": "Ctrl+Enter om te verzenden",
     "newTopicActive": "Volgend bericht start een nieuw onderwerp",
     "newTopicLeave": "Ga in plaats daarvan verder met het verzoek op het scherm",
@@ -182,7 +183,7 @@
     "voice": {
       "label": "Spraakinvoer",
       "starting": "Wachten op de microfoon…",
-      "hint": "Luisteren. Druk op Escape om te annuleren.",
+      "hint": "Luisteren tot je klaar bent, zelfs als je pauzeert. Druk op Escape om te annuleren.",
       "transcribing": "Uw gesproken tekst wordt uitgeschreven…",
       "finish": "Voltooien",
       "cancel": "Spraakinvoer annuleren",
@@ -783,7 +784,6 @@
       "cancel": "Annuleren",
       "remove": "Verwijderen",
       "removeBlocked": {
-        "in_use": "Geheugenzoekopdracht gebruikt dit model. Kies eerst een ander model of alleen woorden.",
         "installing": "Wacht tot de installatie is voltooid of annuleer deze."
       },
       "downloadProgress": "Download van {name}",
@@ -820,6 +820,8 @@
       "useConfirm": "Dit model gebruiken",
       "removeTitle": "{name} verwijderen?",
       "removeWhat": "De bestanden worden van deze server verwijderd. U kunt het later opnieuw installeren.",
+      "removeInUse": "Zoeken gebruikt dit model nu. Zonder dit model vindt zoeken alleen de woorden die je typt, totdat je een ander model kiest.",
+      "removeAndWords": "Verwijderen en alleen woorden zoeken",
       "removeWhatByHand": "De bestanden worden van deze server verwijderd. Het staat niet in de lijst van Bragnan, dus het kan niet opnieuw vanaf hier worden geïnstalleerd.",
       "providerIntro": "Een provider die op deze server wordt gedeeld, zet uw teksten om in getallen. Een provider buiten uw netwerk ontvangt uw teksten.",
       "noShared": "Er is nog geen provider gedeeld. Deel er een in Beheer, onder Gedeelde modellen.",
@@ -881,10 +883,14 @@
       },
       "sites": {
         "title": "Sites die programma's mogen bereiken",
-        "help": "Programma's, MCP-servers en de browser bereiken alleen de sites die hier en door de sandbox zijn toegestaan.",
-        "ceiling": "De sandbox staat toe: {sites}. De lijst hier kan dit alleen beperken.",
+        "help": "Programma's die de assistent schrijft, MCP-servers en de browser gaan door een filter van deze server. Ze bereiken alleen de sites die hier en door de sandbox zijn toegestaan.",
+        "ceiling": "De sandbox staat toe: {sites}. Die limiet is ingesteld waar Bragnan is geïnstalleerd; de lijst hier kan deze alleen beperken.",
         "all": "Alles wat de sandbox toestaat",
+        "allHelp": "Geen eigen lijst: de limiet is die ingesteld voor de sandbox waar Bragnan is geïnstalleerd.",
+        "every": "Alle sites",
+        "everyHelp": "Elke openbare site: de sandbox stelt geen limiet op deze server. Je eigen netwerk blijft gesloten, behalve voor de diensten die ervoor zijn geopend waar Bragnan is geïnstalleerd.",
         "only": "Alleen deze sites",
+        "onlyHelp": "De sites die je hieronder schrijft en geen andere. Een programma dat een ander nodig heeft, bijvoorbeeld om een pakket te installeren, wordt geweigerd.",
         "label": "Sites",
         "format": "Eén per regel: een host (pypi.org), de subdomeinen (*.github.com) of host:poort voor een service in je netwerk.",
         "save": "Sites opslaan",
@@ -1554,8 +1560,10 @@
       "video": "Video"
     },
     "live": {
-      "open": "Bekijk de browser"
+      "open": "Bekijk de browser",
+      "pictures": "{count, plural, one {Bekijk de afbeelding van de browser} other {Bekijk de # afbeeldingen van de browser}}"
     },
+    "stopping": "Ik ben aan het stoppen…",
     "codeOmitted": "(code op het scherm)",
     "showMe": "Laat het me opnieuw zien",
     "pauseRequested": "Het pauzeert zodra de huidige stap eindigt.",
@@ -1567,6 +1575,7 @@
     "writesCode": "Overgeschakeld naar het prestatiesmodel {model} om code te schrijven",
     "codeHelper": "Een helper heeft code geschreven op het prestatiesmodel {model}",
     "errors": {
+      "worker_lost": "De server is meerdere keren gestopt terwijl ik hieraan werkte. Er wordt niets meer voor gedaan: vraag het opnieuw wanneer je wilt.",
       "chosen_model_unusable": "Het door jou gekozen model kan niet worden gebruikt: de provider is weg of uit, het wordt niet meer aangeboden, of het is niet langer toegestaan. Stuur je bericht opnieuw om je instellingen te gebruiken, of kies een ander model.",
       "kept_model_cleared": "Het model dat je voor elk bericht had gekozen, kan niet meer worden gebruikt, dus die keuze is verwijderd. Stuur je bericht opnieuw: je instellingen kiezen het model."
     },
@@ -1617,7 +1626,8 @@
       "loop_detected": "Ik draaide in een kringetje rond en ben daarom gestopt.",
       "no_progress": "Meerdere acties op rij zijn mislukt, daarom ben ik gestopt.",
       "time_limit": "Ik stopte op de tijd die dit verzoek kreeg.",
-      "request_budget": "Ik stopte op het budget dat dit verzoek kreeg."
+      "request_budget": "Ik stopte op het budget dat dit verzoek kreeg.",
+      "cost_unknown": "Ik ben gestopt: dit verzoek heeft een budget, maar wat het model kost is niet bekend."
     },
     "goOn": "Doorgaan",
     "goOnLabel": "Manieren om door te gaan",
@@ -1629,12 +1639,14 @@
         "max_tool_calls": "Ik pauzeerde bij de limiet van acties van één verzoek, met alles wat ik tot nu toe heb gevonden.",
         "budget_exceeded": "Ik pauzeerde bij de limiet van tokens van één verzoek, met alles wat ik tot nu toe heb gevonden.",
         "time_limit": "Ik pauzeerde bij de tijd die dit verzoek mag werken, met alles wat ik tot nu toe heb gevonden.",
-        "request_budget": "Ik pauzeerde bij het budget van dit verzoek, met alles wat ik tot nu toe heb gevonden."
+        "request_budget": "Ik pauzeerde bij het budget van dit verzoek, met alles wat ik tot nu toe heb gevonden.",
+        "cost_unknown": "Ik ben gepauzeerd: dit verzoek heeft een budget, maar wat het model kost is niet bekend, dus niets zou het stoppen bij dat bedrag."
       },
       "more": "Geef het meer",
       "change": "Wijzig het budget of de tijd",
       "conclude": "Geef me wat je hebt",
       "hint": "Geef het meer: nogmaals zoveel als de instantie één verzoek toestaat. Geef me wat je hebt: het schrijft zijn conclusie uit wat het vond, zonder iets nieuws te starten.",
+      "hintCost": "Het gaat verder zodra je het budget verwijdert; een tijdslimiet beperkt het nog steeds. Een beheerder kan de prijs van dit model invoeren in Beheer, Modellen, zodat budgetten het meetellen. Geef me wat je hebt: het schrijft zijn conclusie op basis van wat het heeft gevonden, zonder iets nieuws te starten.",
       "hintOwn": "Het gaat verder zodra je verhoogt wat je het gaf. Geef me wat je hebt: het schrijft zijn conclusie uit wat het vond, zonder iets nieuws te starten."
     },
     "reports": {
@@ -4299,10 +4311,25 @@
     "channel": "Kanaal: {channel}",
     "checkedAt": "laatst gecontroleerd {time}",
     "errors": {
-      "unreachable": "De laatste controle kon de releaselijst niet bereiken. De onderstaande versies komen van de laatste succesvolle controle.",
+      "unreachable": "De laatste controle kon de releaselijst niet bereiken, na drie pogingen. De onderstaande versies zijn afkomstig van de laatste succesvolle controle. Het wordt opnieuw geprobeerd binnen zes uur, of met Nu controleren.",
+      "not_published": "Het wordt gepubliceerd en de lijst komt als laatste: Bragnan kijkt over een kwartier opnieuw. De onderstaande versies zijn afkomstig van de laatste succesvolle controle.",
+      "no_answer": "De controle wacht op de werker van de server, die deze nog niet heeft opgepakt. Als dit zo blijft, kijk dan naar Health.",
       "bad_signature": "De releaselijst is geweigerd: de handtekening komt niet overeen met de releasesleutel. Er wordt niets van getoond.",
       "invalid_manifest": "De releaselijst kon niet worden gelezen. Er wordt niets van getoond."
     },
+    "errorTitles": {
+      "unreachable": "De lijst met versies kon niet worden bereikt",
+      "not_published": "Er is een nieuwe versie onderweg",
+      "no_answer": "Nog geen antwoord",
+      "bad_signature": "De lijst met versies is geweigerd",
+      "invalid_manifest": "De lijst met versies kon niet worden gelezen"
+    },
+    "checking": "Zoeken naar nieuwe versies…",
+    "found": "{count, plural, one {Er is een nieuwe versie beschikbaar.} other {Er zijn # nieuwe versies beschikbaar.}}",
+    "latest": "Nieuwste",
+    "latestInfo": "De laatst gepubliceerde versie. Ze bevat de wijzigingen van alle vorige versies.",
+    "changelog": "Wijzigingslogboek",
+    "changelogOf": "Wijzigingslogboek van {version}",
     "whatsNew": "Wat is er nieuw in {version}",
     "fullNotes": "Volledige notities",
     "noNotes": "Geen notities voor deze versie.",
@@ -4318,7 +4345,7 @@
     "checkNowOff": "Zet eerst de controles aan.",
     "checksLabel": "Zoek naar nieuwe versies",
     "checksHelp": "Elke zes uur leest Bragnan de ondertekende lijst van releases. Er wordt niets geïnstalleerd zonder u.",
-    "availableMany": "Bragnan {version} is beschikbaar, {count} versies na de uwe. Wat elke versie verandert, staat hieronder.",
+    "availableMany": "Bragnan {version} is beschikbaar, {count} versies na de jouwe. Het wijzigingslogboek van elke versie vertelt wat er verandert.",
     "noBundle": "Deze versie vermeldt de implementatiebestanden niet: werk deze handmatig bij.",
     "managerSilent": "De manager reageert niet. Controleer of de container draait.",
     "managerBusy": "Er draait een andere taak. Wacht tot deze is voltooid.",
@@ -9290,7 +9317,7 @@
       },
       "papers": {
         "name": "Wetenschappelijke artikelen",
-        "about": "Bragnan doorzoekt arXiv, Europe PMC (inclusief PubMed), Crossref, OpenAlex en Semantic Scholar, die geen sleutel nodig hebben.",
+        "about": "Bragnan doorzoekt arXiv, Europe PMC (waaronder PubMed), Crossref, OpenAlex en Semantic Scholar. Het staat vanaf het begin aan, omdat deze geen sleutel nodig hebben; het is niet afhankelijk van Zoeken op het web.",
         "steps": [
           "Het werkt zoals het is. Een contactadres stelt Crossref in staat om degenen die veel zoekopdrachten sturen te bereiken voordat Crossref ze beperkt.",
           "Zonder sleutel staat OpenAlex ongeveer honderd zoekopdrachten per dag vanaf deze server toe, en Semantic Scholar weigert vaak: vraag elk van hen om een gratis eigen sleutel.",

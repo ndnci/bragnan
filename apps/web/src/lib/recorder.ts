@@ -1,6 +1,6 @@
 /**
- * Records the microphone for the server-side voice modes (VO-001). Recording stops when asked,
- * after a pause once speech was heard, or at the time limit; the microphone is released straight
+ * Records the microphone for the server-side voice modes (VO-001). Recording stops when asked, at
+ * the time limit, or, in a conversation, after a pause once speech was heard; the microphone is released straight
  * after, so the browser's indicator goes off. Nothing is kept here.
  */
 
@@ -11,7 +11,8 @@ import { SILENCE_LEVEL } from "./waveform";
 const SPEECH_LEVEL = 0.04;
 const PAUSE_MS = 1500;
 const NOTHING_HEARD_MS = 8000;
-const MAX_MS = 120_000;
+/** Five minutes: a server without a graphics card still turns them into text in time. */
+const MAX_MS = 300_000;
 
 export interface Recording {
   /** Stops and hands over what was recorded. */
@@ -25,9 +26,13 @@ export interface Recording {
 /**
  * Starts recording. `onDone` receives the audio, or `null` when it was cancelled or stopped by
  * itself without hearing anything (a recording stopped by the person is always handed over:
- * a quiet voice may stay under the speech level).
+ * a quiet voice may stay under the speech level). With `pauses`, a silence ends it: nobody has to
+ * press anything in a conversation. Without, a silence is only a silence.
  */
-export async function record(onDone: (audio: Blob | null) => void): Promise<Recording> {
+export async function record(
+  onDone: (audio: Blob | null) => void,
+  { pauses }: { pauses: boolean },
+): Promise<Recording> {
   if (typeof MediaRecorder === "undefined" || !navigator.mediaDevices?.getUserMedia) {
     throw new MicrophoneError("unsupported");
   }
@@ -64,10 +69,10 @@ export async function record(onDone: (audio: Blob | null) => void): Promise<Reco
     if (l > SILENCE_LEVEL) lastSound = now;
     if (
       now - started > MAX_MS ||
-      (heard && now - lastSound > PAUSE_MS) ||
-      (!heard && now - started > NOTHING_HEARD_MS)
+      (pauses && heard && now - lastSound > PAUSE_MS) ||
+      (pauses && !heard && now - started > NOTHING_HEARD_MS)
     ) {
-      end(false, false);
+      end(false, !pauses);
     }
   }, 100);
 

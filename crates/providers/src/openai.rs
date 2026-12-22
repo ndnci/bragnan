@@ -380,6 +380,7 @@ impl Decoder for ChunkDecoder {
                     .and_then(Value::as_u64)
                     .unwrap_or(0),
             }));
+            out.extend(said_cost(u).map(|usd_micros| ChatEvent::Cost { usd_micros }));
         }
         Ok(out)
     }
@@ -387,6 +388,19 @@ impl Decoder for ChunkDecoder {
     fn finish(&mut self) -> Vec<ChatEvent> {
         self.flush()
     }
+}
+
+/// What OpenRouter says a call cost, in dollars (`usage.cost`); with a key of one's own at the model's
+/// provider, that is OpenRouter's fee only, and the provider's part is beside it. Rounded up.
+/// openrouter.ai/docs/guides/guides/usage-accounting
+fn said_cost(usage: &Value) -> Option<i64> {
+    let mut usd = usage.get("cost").and_then(Value::as_f64)?;
+    if usage.get("is_byok").and_then(Value::as_bool) == Some(true) {
+        usd += usage
+            .pointer("/cost_details/upstream_inference_cost")
+            .and_then(Value::as_f64)?;
+    }
+    (usd.is_finite() && (0.0..=1e6).contains(&usd)).then(|| (usd * 1e6).ceil() as i64)
 }
 
 impl ChatProvider for OpenAiCompatible {
@@ -864,5 +878,22 @@ mod tests {
         let e = parse_embeddings(&v).unwrap();
         assert_eq!(e.vectors, vec![vec![0.25, 0.0], vec![0.5, 1.0]]);
         assert_eq!(e.usage.input_tokens, 6);
+    }
+
+    #[test]
+    fn the_cost_openrouter_says_is_read() {
+        assert_eq!(
+            said_cost(&json!({ "cost": 0.0012341 })),
+            Some(1_235),
+            "rounded up"
+        );
+        assert_eq!(said_cost(&json!({ "cost": 0 })), Some(0));
+        // With one's own key at the model's provider: the fee, and what that provider takes.
+        let own =
+            json!({ "cost": 0.001, "is_byok": true, "cost_details": { "upstream_inference_cost": 0.02 } });
+        assert_eq!(said_cost(&own), Some(21_000));
+        assert_eq!(said_cost(&json!({ "cost": 0.001, "is_byok": true })), None);
+        assert_eq!(said_cost(&json!({ "prompt_tokens": 5 })), None);
+        assert_eq!(said_cost(&json!({ "cost": -1 })), None);
     }
 }

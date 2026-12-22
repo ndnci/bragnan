@@ -71,10 +71,34 @@ impl WorkerConfig {
     }
 }
 
+/// Places for running jobs, kept for some queues: long work in one lane never holds up another.
+#[derive(Debug, Clone)]
+pub struct Lane {
+    pub queues: Vec<String>,
+    pub slots: Arc<Semaphore>,
+    /// How many of them one person's jobs may take at once (`None`: all of them).
+    pub per_person: Option<i64>,
+}
+
+impl Lane {
+    pub fn new(queues: Vec<String>, places: usize) -> Self {
+        Self {
+            queues,
+            slots: Arc::new(Semaphore::new(places)),
+            per_person: None,
+        }
+    }
+
+    pub fn per_person(mut self, places: i64) -> Self {
+        self.per_person = Some(places);
+        self
+    }
+}
+
 pub struct Worker {
     queue: Queue,
     cfg: WorkerConfig,
-    slots: Arc<Semaphore>,
+    lanes: Vec<Lane>,
     handlers: HashMap<&'static str, Arc<dyn Handler>>,
 }
 
@@ -82,16 +106,19 @@ impl Worker {
     pub fn new(queue: Queue, cfg: WorkerConfig) -> Self {
         Self {
             queue,
-            slots: Arc::new(Semaphore::new(cfg.concurrency)),
+            lanes: vec![Lane::new(cfg.queues.clone(), cfg.concurrency)],
             cfg,
             handlers: HashMap::new(),
         }
     }
 
-    /// Shares the places for running jobs with another worker of this process: the one it replaces
-    /// may still be finishing its own.
-    pub fn with_slots(mut self, slots: Arc<Semaphore>) -> Self {
-        self.slots = slots;
+    /// The places for running jobs, instead of one lane for every queue. They are shared with the
+    /// other workers of this process given the same ones: the one it replaces may still be
+    /// finishing its own jobs.
+    pub fn with_lanes(mut self, lanes: Vec<Lane>) -> Self {
+        self.cfg.queues = lanes.iter().flat_map(|l| l.queues.clone()).collect();
+        self.cfg.concurrency = lanes.iter().map(|l| l.slots.available_permits()).sum();
+        self.lanes = lanes;
         self
     }
 
@@ -111,7 +138,7 @@ impl Worker {
         let cfg = self.cfg.clone();
         let handlers = Arc::new(self.handlers);
         let queue = self.queue;
-        let semaphore = self.slots;
+        let lanes = self.lanes;
         let jobs_cancel = CancellationToken::new();
         let mut tasks = JoinSet::new();
 
@@ -153,40 +180,62 @@ impl Worker {
                 last_reap = Instant::now();
             }
 
-            let available = semaphore.available_permits();
-            let mut claimed_count = 0;
-            if available > 0 {
-                match queue
-                    .claim(&cfg.worker_id, &cfg.queues, available as i64, cfg.lease_ms)
-                    .await
-                {
-                    Ok(jobs) => {
-                        claimed_count = jobs.len();
-                        for job in jobs {
-                            let Ok(permit) = semaphore.clone().acquire_owned().await else {
-                                break;
-                            };
-                            let queue = queue.clone();
-                            let handlers = handlers.clone();
-                            let cfg = cfg.clone();
-                            let cancel = jobs_cancel.child_token();
-                            let span =
-                                info_span!("job", id = %job.id, kind = %job.kind, attempt = job.attempts);
-                            tasks.spawn(
-                                async move {
-                                    run_one(queue, handlers, cfg, job, cancel).await;
-                                    drop(permit);
-                                }
-                                .instrument(span),
-                            );
-                        }
+            let mut saturated = false;
+            for lane in &lanes {
+                loop {
+                    let available = lane.slots.available_permits();
+                    if available == 0 {
+                        break;
                     }
-                    Err(e) => error!(error = %e, "claim failed"),
+                    // One at a time when a person's share counts: each claim sees the one before.
+                    let wanted = if lane.per_person.is_some() { 1 } else { available };
+                    let jobs = match queue
+                        .claim_shared(
+                            &cfg.worker_id,
+                            &lane.queues,
+                            wanted as i64,
+                            cfg.lease_ms,
+                            lane.per_person,
+                        )
+                        .await
+                    {
+                        Ok(jobs) => jobs,
+                        Err(e) => {
+                            error!(error = %e, "claim failed");
+                            break;
+                        }
+                    };
+                    let claimed = jobs.len();
+                    for job in jobs {
+                        let Ok(permit) = lane.slots.clone().acquire_owned().await else {
+                            break;
+                        };
+                        let queue = queue.clone();
+                        let handlers = handlers.clone();
+                        let cfg = cfg.clone();
+                        let cancel = jobs_cancel.child_token();
+                        let span = info_span!("job", id = %job.id, kind = %job.kind, attempt = job.attempts);
+                        tasks.spawn(
+                            async move {
+                                run_one(queue, handlers, cfg, job, cancel).await;
+                                drop(permit);
+                            }
+                            .instrument(span),
+                        );
+                    }
+                    if claimed < wanted {
+                        break;
+                    }
+                    if claimed == available {
+                        saturated = true;
+                        break;
+                    }
                 }
             }
 
-            // Saturated claim: there may be more work, loop immediately once a slot frees up.
-            if claimed_count > 0 && claimed_count == available {
+            // Every place of a lane was just taken: there may be more work, so look again as soon as
+            // one frees up.
+            if saturated {
                 tokio::select! {
                     _ = shutdown.cancelled() => break,
                     _ = replaced.cancelled() => break,
@@ -201,6 +250,8 @@ impl Worker {
                 _ = shutdown.cancelled() => break,
                 _ = replaced.cancelled() => break,
                 _ = tokio::time::sleep(cfg.poll_interval) => {}
+                // The next job of someone who had their share running may start.
+                _ = tasks.join_next(), if !tasks.is_empty() => {}
                 n = async {
                     match listener.as_mut() {
                         Some(l) => l.recv().await.map(|_| ()),
