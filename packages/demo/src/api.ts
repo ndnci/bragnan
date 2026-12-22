@@ -140,6 +140,11 @@ export class DemoApi {
       const key = isItem(me.user) && me.user.is_instance_admin === true ? "owner" : "member";
       me.role = this.state.make("MyRole", { key, capabilities: [...options.roles[key]] });
     }
+    // What the API gained since the recording, once the above has seen what it lacked.
+    for (const [k, entry] of this.entries) {
+      const promised = this.contract.find("GET", k.split(" ")[1]?.split("?")[0] ?? "")?.answer;
+      if (promised && entry.status < 300) entry.body = this.contract.completed(promised, entry.body);
+    }
     for (const run of runs) {
       const created = parse(run.created) as { run?: Item };
       if (typeof created.run?.id !== "string") continue;
@@ -216,7 +221,13 @@ export class DemoApi {
     if (!this.signedIn && path === "/api/v1/me") return problem(401, "Signed out.", "unauthenticated");
     if (path === BOARD) return json(200, this.cards());
     const shown = this.options.shown ?? ((text: string) => text);
-    if (path === TOPICS) return json(200, this.inWords(this.board.topics(url.searchParams, shown)));
+    if (path === TOPICS) {
+      const used = (run: string) => {
+        const said = this.state.named(run).find((r) => typeof r.tokens === "number");
+        return { tokens: Number(said?.tokens ?? 0), cost_micros: Number(said?.cost_micros ?? 0) };
+      };
+      return json(200, this.inWords(this.board.topics(url.searchParams, shown, used)));
+    }
     if (path === SEARCH) {
       // One page has them all.
       const found = url.searchParams.has("before") ? [] : this.board.search(url.searchParams.get("q"), shown);
@@ -473,7 +484,9 @@ export class DemoApi {
 
   /** A request sent here has its card, or joins the one of the topic it goes on with. */
   private ask(run: Item, text: string, events: string, input: unknown) {
-    const topic = isItem(input) && typeof input.context_id === "string" ? input.context_id : undefined;
+    const sent = isItem(input) ? input : {};
+    // The topic it was asked for, or the one it was sent from.
+    const topic = [sent.context_id, sent.near_context_id].find((x) => typeof x === "string");
     this.board.add(run, text, events, { startedAt: this.now(), pace: PACE, topic, sent: true });
   }
 

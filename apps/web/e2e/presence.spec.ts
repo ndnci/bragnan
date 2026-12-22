@@ -405,7 +405,9 @@ test("tools: a sensitive action waits for approval, then runs; rules live in Per
   const card = page.getByTestId("approval-card");
   await expect(card).toBeVisible({ timeout: 30_000 });
   await expect(card).toContainText("Allow: Delete a task?");
-  await expect(card).toContainText(`"id":"${draft}"`);
+  // What it is about in plain words, not its raw id.
+  await expect(card).toContainText("Old draft");
+  await expect(card).not.toContainText(draft);
   await expect(page.getByText("Waiting for your confirmation")).toBeVisible();
   // The bell counts what waits for an answer, and opens the inbox, where it can be answered too.
   const badge = page.getByRole("button", { name: /^Notifications/ });

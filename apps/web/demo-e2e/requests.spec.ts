@@ -361,14 +361,19 @@ test("with a request on screen, the message can leave as a new topic", async ({ 
   const box = page.getByRole("textbox", { name: "Message Bragnan" });
   await box.fill("Something else");
   await expect(send).toBeEnabled();
-  // Nothing on screen to go on with: one way to send.
-  await expect(others).toHaveCount(0);
+  // Nothing on screen to go on with: no topic to leave, only the private ways to send.
+  const apart = page.getByRole("menuitem", { name: "Send as a new topic" });
+  await others.click();
+  await expect(page.getByRole("menuitem")).toHaveCount(2);
+  await expect(apart).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("menuitem")).toHaveCount(0);
   await ask(page, [...started, answer("All set."), succeeded]);
   await expect(says(page)).toContainText("Done.");
   await expect(others).toHaveCount(0);
   await box.fill("Something else");
   await others.click();
-  await page.getByRole("menuitem", { name: "Send as a new topic" }).click();
+  await apart.click();
   await expect.poll(sent).toHaveLength(2);
   expect((await sent())[1]).toMatchObject({ text: "Something else", new_topic: true });
 });
