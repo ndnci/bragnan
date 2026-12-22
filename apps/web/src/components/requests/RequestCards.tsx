@@ -3,14 +3,17 @@
 import "./requests.css";
 import { ActionIcon, Button, Tooltip } from "@mantine/core";
 import { useReducedMotion } from "@mantine/hooks";
-import { isOver, stateOf, stepOf, toneOf, type RequestCard } from "@bragnan/client/cards";
-import { IconArrowRight, IconChevronDown, IconChevronUp, IconX } from "@tabler/icons-react";
+import { isOver, stateOf, stepOf, timeLeft, toneOf, type RequestCard } from "@bragnan/client/cards";
+import { IconArrowRight, IconChevronDown, IconChevronUp, IconTrash, IconX } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { cardStages, usePutAway } from "@/lib/board";
+import type { Private } from "@/lib/requestLimits";
 import { useUi } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
 import { useNotify } from "../panels/ui";
+import { PrivateIcon } from "../PrivateIcon";
+import { useForgetPrivate } from "../useForgetPrivate";
 import { useStageWords } from "../run/RunSteps";
 
 /** The point that says where a request is at; its colour alone says nothing, its words do. */
@@ -27,26 +30,43 @@ export function StateDot({ card, label }: { card: Pick<RequestCard, "state">; la
 /** One topic: where its request is at, its title, the way to it, and its steps in miniature. */
 function Card({ card, current, onOpen }: { card: RequestCard; current: boolean; onOpen: () => void }) {
   const t = useTranslations("cards");
+  const secretly = useTranslations("private");
   const ago = useRelativeTime();
   const notify = useNotify();
   const words = useStageWords();
   const away = usePutAway();
+  const forget = useForgetPrivate();
   const stages = useMemo(() => cardStages(card), [card]);
   const { at, count } = stepOf(stages);
   const step = stages[at - 1] && words(stages[at - 1]!).title;
   const state = t(`state.${stateOf(card)}`);
   const over = isOver(card);
-  const about = over ? ago(card.finished_at ?? card.created_at) : t("step", { at, count, title: step ?? "" });
+  const secret = card.private;
+  const how = secret && (secret.how as Private);
+  const about = !over
+    ? t("step", { at, count, title: step ?? "" })
+    : secret
+      ? t("private.gone", { time: ago(secret.deleted_at) })
+      : ago(card.finished_at ?? card.created_at);
   return (
     <li
       className="request-card"
       data-testid="request-card"
       data-tone={toneOf(card)}
       data-state={stateOf(card)}
+      data-private={how ?? undefined}
+      style={secret ? ({ "--left": timeLeft(secret) } as CSSProperties) : undefined}
       aria-current={current || undefined}
     >
       <div className="flex items-center gap-2">
         <StateDot card={card} />
+        {how && (
+          <Tooltip label={secretly(`chip.${how}`)}>
+            <span className="request-private" role="img" aria-label={secretly(`chip.${how}`)}>
+              <PrivateIcon how={how} size={15} />
+            </span>
+          </Tooltip>
+        )}
         <span className="min-w-0 flex-1 truncate text-[13px] font-medium" dir="auto">
           {card.title}
         </span>
@@ -70,7 +90,22 @@ function Card({ card, current, onOpen }: { card: RequestCard; current: boolean; 
           {about}
           {card.requests > 1 && ` · ${t("count", { count: card.requests })}`}
         </p>
-        {over && (
+        {over && secret && (
+          <Tooltip label={secretly("deleteNow")}>
+            <ActionIcon
+              className="request-away"
+              variant="subtle"
+              color="red"
+              size={20}
+              radius="xl"
+              aria-label={`${secretly("deleteNow")}: ${card.title}`}
+              onClick={() => void forget(card.conversation_id)}
+            >
+              <IconTrash size={13} aria-hidden="true" />
+            </ActionIcon>
+          </Tooltip>
+        )}
+        {over && !secret && (
           <Tooltip label={t("putAwayAbout")} multiline maw={240}>
             <ActionIcon
               className="request-away"

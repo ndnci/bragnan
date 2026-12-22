@@ -546,6 +546,22 @@
         "until": "Until {date}.",
         "takeBack": "Take back",
         "takeBackOf": "Take back: {action}"
+      },
+      "find": {
+        "words": "Find an action",
+        "example": "e.g. email, delete, calendar",
+        "subject": "Subject",
+        "risk": "Risk",
+        "now": "What happens now",
+        "any": "All",
+        "allow": "Runs on its own",
+        "ask": "Asks you first",
+        "deny": "Blocked",
+        "yours": "Only the rules you changed",
+        "count": "{count, plural, one {# action} other {# actions}}",
+        "yoursCount": "{count, plural, one {# rule of yours} other {# rules of yours}}",
+        "clear": "Show everything",
+        "none": "No action matches."
       }
     },
     "profiles": {
@@ -1771,7 +1787,12 @@
       }
     },
     "search": "Find a request",
-    "all": "See every request"
+    "all": "See every request",
+    "private": {
+      "gone": "Will be deleted {time}",
+      "show": "Show the private conversations here",
+      "hide": "Hide the private conversations here"
+    }
   },
   "answer": {
     "title": "Answer",
@@ -1897,9 +1918,9 @@
       "lexical": "Search by words"
     },
     "private": {
-      "label": "Private mode",
+      "label": "Remember nothing for now",
       "on": "For your whole account: nothing is remembered, and what is written meanwhile is deleted after a day. What Bragnan already knows of you is still used.",
-      "off": "Bragnan learns from your conversations. For one private conversation only, use the menu beside the send button."
+      "off": "Bragnan learns from your conversations. Turn this on to pause that for all of them. For one conversation only, send it privately: the menu beside the send button."
     },
     "memories": {
       "title": "What Bragnan knows",
@@ -1974,7 +1995,7 @@
       "superseded": "Updated; the previous version is kept as history.",
       "conflict": "Saved; it contradicts something else, see “To review”.",
       "forgotten": "You asked to forget this earlier, so it was not learned again.",
-      "private": "Private mode is on: nothing new is remembered."
+      "private": "Bragnan is set to remember nothing for now, in Memory."
     },
     "export": "Export",
     "import": "Import",
@@ -1993,7 +2014,7 @@
       "title": "Requests filed by themselves",
       "about": "You write; Bragnan finds what it is about. After a question on your holidays, one about your car goes to the topic of your car, even with the card of your holidays open. The bubble says where a request went, with a button to undo it. A pinned topic keeps what you write in it.",
       "label": "When a request is about something else",
-      "value_instance": "As this Bragnan does",
+      "value_instance": "What your administrators chose",
       "value_auto": "Move it and tell me",
       "value_propose": "Propose it first",
       "value_off": "Never move it",
@@ -5300,7 +5321,7 @@
       "accepted": "Done.",
       "refused": "The skill stays as it is.",
       "usesTitle": "How it goes",
-      "usesIntro": "The requests that used this skill. Requests made in private mode are not counted.",
+      "usesIntro": "The requests that used this skill. Private requests are not counted.",
       "notUsed": "No request used it yet.",
       "followed": "Used",
       "worked": "Requests that went well",
@@ -7006,7 +7027,7 @@
       },
       "reasons": {
         "person": "You paused the reading.",
-        "private_mode": "Private mode is on: nothing is learned until you turn it off, then resume.",
+        "private_mode": "Bragnan is set to remember nothing for now: turn that off in Memory, then resume.",
         "budget": "A spending limit was reached. Raise it in My Bragnan, Budgets, or resume later.",
         "no_model": "No model can read right now. Check My Bragnan, Models, then resume.",
         "failing": "Several parts in a row could not be read. Check your model provider, then resume."
@@ -9367,6 +9388,12 @@
         "value_168": "7 days",
         "value_720": "30 days"
       },
+      "private_listed": {
+        "name": "Private conversations in the list",
+        "about": "Whether a private conversation is in the list of requests beside the sphere until it is deleted, with the time it has left. Each person can hide theirs.",
+        "value_on": "Shown, unless the person hides them",
+        "value_off": "Hidden for everyone; they stay in Memory until they are deleted"
+      },
       "learning": {
         "name": "Learning from requests",
         "about": "After a difficult request, Bragnan can write what worked as a skill of that person, and correct a skill that did not work. Each person can choose to be asked first, or not to learn at all.",
@@ -9959,8 +9986,8 @@
       "blank": "Send privately, without anything about you"
     },
     "about": {
-      "with_memory": "Bragnan answers with what it knows of you, remembers nothing of this conversation, and shows it in no list.",
-      "blank": "The model gets nothing about you: no name, no memory, no files, no calendar. Bragnan remembers nothing of this conversation, and shows it in no list."
+      "with_memory": "Bragnan answers with what it knows of you, and remembers nothing of this conversation.",
+      "blank": "The model gets nothing about you: no name, no memory, no files, no calendar. Bragnan remembers nothing of this conversation."
     },
     "goes": "The conversation is deleted {time} after its last message.",
     "limits": "The provider of the model still receives your messages. What Bragnan makes or sends at your word stays, and so do the files you attach.",
@@ -9998,12 +10025,16 @@
       "last_asked": "Last request",
       "first_asked": "First request",
       "title": "Name",
-      "requests": "Number of requests"
+      "requests": "Number of requests",
+      "tokens": "Tokens",
+      "cost": "Cost"
     },
     "columns": {
       "title": "Topic",
       "state": "State",
       "requests": "Requests",
+      "tokens": "Tokens",
+      "cost": "Cost",
       "first_asked": "First request",
       "last_asked": "Last request"
     },
@@ -10027,6 +10058,8 @@
     "stopping": "Stopping…",
     "stop": "Stop",
     "stopped": "You stopped this search.",
-    "findFailed": "The search could not finish"
+    "findFailed": "The search could not finish",
+    "tokens": "{count, plural, one {# token} other {# tokens}} read and written, helpers included",
+    "noCost": "No cost is known: the model is free, or has no price in Bragnan."
   }
 }

@@ -72,6 +72,7 @@
     "openLabel": "Open “{title}”: {state}",
     "new": "Nieuw verzoek",
     "putAway": "Berg “{title}” op",
+    "gone": "Wordt {time} verwijderd",
     "step": "Stap {at} van {count}: {title}",
     "state": {
       "queued": "Wacht op zijn beurt",
@@ -331,8 +332,8 @@
   "private": {
     "start": "Privé",
     "about": {
-      "with_memory": "Bragnan antwoordt met wat het van je weet, herinnert zich niets van dit gesprek en toont het in geen enkele lijst.",
-      "blank": "Het model krijgt niets over je: geen naam, geen geheugen, geen bestanden, geen agenda. Bragnan herinnert zich niets van dit gesprek en toont het in geen enkele lijst."
+      "with_memory": "Bragnan antwoordt met wat het van je weet en onthoudt niets van dit gesprek.",
+      "blank": "Het model krijgt niets over je te weten: geen naam, geen geheugen, geen bestanden, geen agenda. Bragnan onthoudt niets van dit gesprek."
     },
     "goes": "Het gesprek wordt {time} na het laatste bericht verwijderd.",
     "limits": "De aanbieder van het model ontvangt nog steeds je berichten. Wat Bragnan maakt of verzendt op jouw verzoek blijft behouden, evenals de bestanden die je bijvoegt.",

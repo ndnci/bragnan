@@ -1,7 +1,7 @@
 /** Private conversations (ADR-0118): starting one, and knowing that one is on. */
 import { useState } from "react";
 import { Alert, Pressable, StyleSheet, Text, View } from "react-native";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "use-intl";
 import { unwrap } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
@@ -58,6 +58,37 @@ export function PrivateStart({ onStart }: { onStart: (how: Private) => void }) {
   );
 }
 
+/** Deletes a private conversation before its time, once the person is sure. */
+export function useForgetPrivate(): (conversation: string, then?: () => void) => void {
+  const t = useTranslations("private");
+  const tc = useTranslations("common");
+  const api = useApi();
+  const { instance } = useApp();
+  const qc = useQueryClient();
+  const remove = (id: string) =>
+    unwrap(
+      api.DELETE("/api/v1/private-requests/{conversation_id}", {
+        params: { path: { conversation_id: id } },
+      }),
+    );
+  return (id, then) =>
+    Alert.alert(t("deleteNow"), t("deleteSure"), [
+      { text: tc("cancel"), style: "cancel" },
+      {
+        text: t("deleteNow"),
+        style: "destructive",
+        onPress: () =>
+          void remove(id).then(
+            () => {
+              void qc.invalidateQueries({ queryKey: ["board", instance?.id] });
+              then?.();
+            },
+            () => Alert.alert(tc("error")),
+          ),
+      },
+    ]);
+}
+
 /** What is written goes to a private conversation; the way out, and its end at once when it has begun. */
 export function PrivateChip({
   how,
@@ -69,23 +100,8 @@ export function PrivateChip({
   onLeave: () => void;
 }) {
   const t = useTranslations("private");
-  const tc = useTranslations("common");
   const theme = useTheme();
-  const api = useApi();
-  const remove = (id: string) =>
-    Alert.alert(t("deleteNow"), t("deleteSure"), [
-      { text: tc("cancel"), style: "cancel" },
-      {
-        text: t("deleteNow"),
-        style: "destructive",
-        onPress: () =>
-          void unwrap(
-            api.DELETE("/api/v1/private-requests/{conversation_id}", {
-              params: { path: { conversation_id: id } },
-            }),
-          ).then(onLeave, () => Alert.alert(tc("error"))),
-      },
-    ]);
+  const forget = useForgetPrivate();
   return (
     <View style={styles.row}>
       <Text
@@ -94,7 +110,9 @@ export function PrivateChip({
       >
         {t(`chip.${how}`)}
       </Text>
-      {conversation && <Button kind="danger" label={t("deleteNow")} onPress={() => remove(conversation)} />}
+      {conversation && (
+        <Button kind="danger" label={t("deleteNow")} onPress={() => forget(conversation, onLeave)} />
+      )}
       <Button kind="plain" label={t("leave")} onPress={onLeave} />
     </View>
   );

@@ -5,9 +5,12 @@ import { useElementSize } from "@mantine/hooks";
 import { stateOf, toneOf } from "@bragnan/client/cards";
 import { useTranslations } from "next-intl";
 import { useMemo } from "react";
-import { packed, radiusOf } from "@/lib/bubbles";
-import type { RequestTopic } from "@/lib/requests";
+import { lettersOf, packed, radiusOf } from "@/lib/bubbles";
+import { sameWords, type RequestTopic } from "@/lib/requests";
 import { useRelativeTime } from "@/lib/time";
+
+/** The canvas of a wide window and of a phone, before there are too many bubbles for it. */
+const ROOM = { wide: 460, narrow: 420 };
 
 /** The topics as bubbles: the more requests one holds, the bigger; its colour says where it is at. */
 export function TopicsCanvas({
@@ -28,6 +31,7 @@ export function TopicsCanvas({
         ? packed(
             sizes.split(",").map((n) => radiusOf(Number(n))),
             width,
+            width < 600 ? ROOM.narrow : ROOM.wide,
           )
         : { places: [], height: 0 },
     [sizes, width],
@@ -35,7 +39,7 @@ export function TopicsCanvas({
   return (
     <>
       <p className="m-0 text-xs text-muted">{all("bubbles")}</p>
-      <ul ref={ref} className="request-bubbles" style={{ height: Math.max(height, 240) }}>
+      <ul ref={ref} className="request-bubbles" style={{ height: height || ROOM.narrow }}>
         {topics.map((topic, i) => {
           const at = places[i];
           if (!at) return null;
@@ -56,7 +60,9 @@ export function TopicsCanvas({
                 label={
                   <span className="flex flex-col gap-0.5">
                     <strong>{topic.title}</strong>
-                    <span className="line-clamp-3">{topic.question}</span>
+                    {!sameWords(topic.question, topic.title) && (
+                      <span className="line-clamp-3">{topic.question}</span>
+                    )}
                     <span>{`${state} · ${ago(topic.asked_at)} · ${t("count", { count: topic.requests })}`}</span>
                   </span>
                 }
@@ -68,9 +74,18 @@ export function TopicsCanvas({
                   aria-label={t("openLabel", { title: topic.title, state })}
                   onClick={() => onOpen(topic)}
                 >
-                  <span className="line-clamp-3" dir="auto">
+                  <span
+                    className="line-clamp-3"
+                    dir="auto"
+                    style={{ fontSize: lettersOf(topic.title, at.r) }}
+                  >
                     {topic.title}
                   </span>
+                  {topic.requests > 1 && at.r >= 48 && (
+                    <span className="request-bubble-count" aria-hidden="true">
+                      {t("count", { count: topic.requests })}
+                    </span>
+                  )}
                 </button>
               </Tooltip>
             </li>

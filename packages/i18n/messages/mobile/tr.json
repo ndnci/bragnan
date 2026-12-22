@@ -72,6 +72,7 @@
     "openLabel": "“{title}” açın: {state}",
     "new": "Yeni istek",
     "putAway": "“{title}” kaldırın",
+    "gone": "{time} silinecek",
     "step": "Adım {at} / {count}: {title}",
     "state": {
       "queued": "Sırasını bekliyor",
@@ -331,8 +332,8 @@
   "private": {
     "start": "Özel",
     "about": {
-      "with_memory": "Bragnan, sizinle ilgili bildikleriyle yanıt verir, bu konuşmadan hiçbir şey hatırlamaz ve hiçbir listede göstermez.",
-      "blank": "Model sizinle ilgili hiçbir şey almaz: ad, hafıza, dosya, takvim yok. Bragnan bu konuşmadan hiçbir şey hatırlamaz ve bunu hiçbir listede göstermez."
+      "with_memory": "Bragnan, sizin hakkınızda bildikleriyle yanıt verir ve bu konuşmadan hiçbir şey hatırlamaz.",
+      "blank": "Model sizin hakkınızda hiçbir şey bilmez: adınız, hafızanız, dosyalarınız, takviminiz hakkında hiçbir bilgisi yoktur. Bragnan bu konuşmadan hiçbir şey hatırlamaz."
     },
     "goes": "Konuşma, son mesajından {time} sonra silinir.",
     "limits": "Modelin sağlayıcısı mesajlarınızı almaya devam eder. Bragnan'ın sözünüzle oluşturduğu veya gönderdiği şeyler kalır ve eklediğiniz dosyalar da öyle.",

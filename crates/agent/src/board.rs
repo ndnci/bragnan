@@ -11,6 +11,7 @@ use time::OffsetDateTime;
 use uuid::Uuid;
 
 use crate::events;
+use crate::private::Private;
 
 /// Cards given at once: those at work first, then the latest.
 pub const PAGE: i64 = 40;
@@ -124,6 +125,8 @@ pub struct Card {
     pub finished_at: Option<OffsetDateTime>,
     /// When the topic was last asked about: the cards are in this order.
     pub asked_at: OffsetDateTime,
+    /// A private conversation (ADR-0118): how it is private, and when its last message was sent.
+    pub private: Option<(Private, OffsetDateTime)>,
 }
 
 #[derive(sqlx::FromRow)]
@@ -142,6 +145,8 @@ struct Row {
     created_at: OffsetDateTime,
     finished_at: Option<OffsetDateTime>,
     asked_at: OffsetDateTime,
+    private: Option<String>,
+    last_at: OffsetDateTime,
 }
 
 /// Which cards of the list: those after a moment, once the first ones were given.
@@ -150,12 +155,15 @@ pub struct Part {
     /// Only topics last asked about before this, and not at work: those come first, whenever they were asked.
     pub before: Option<OffsetDateTime>,
     pub limit: i64,
+    /// The private conversations that are still there too.
+    pub private: bool,
 }
 
 impl Part {
     pub const FIRST: Part = Part {
         before: None,
         limit: PAGE,
+        private: false,
     };
 }
 
@@ -170,7 +178,8 @@ pub async fn cards(tx: &mut Tx, keep_hours: i32, part: Part) -> Result<Vec<Card>
                   -- What came by a messaging app was read there.
                   coalesce(r.seen_at, CASE WHEN r.trigger = 'channel' THEN r.finished_at END) AS seen_at
            FROM runs r JOIN conversations v ON v.id = r.conversation_id AND v.archived_at IS NULL
-                  AND v.private IS NULL
+                  -- Looking for a request leaves nothing to come back to (ADR-0119).
+                  AND (v.private IS NULL OR ($5 AND v.forget_at IS NULL AND r.purpose IS NULL))
            WHERE r.user_id = app_user() AND {ASKED} AND r.input_message_id IS NOT NULL
              AND ({LIVE} OR $2 = {FOREVER}
                   OR r.created_at > now() - greatest(make_interval(days => $1), make_interval(hours => $2)))
@@ -192,8 +201,9 @@ pub async fn cards(tx: &mut Tx, keep_hours: i32, part: Part) -> Result<Vec<Card>
                           AND r.context_id IS NULL AND {ASKED})
                   ELSE (SELECT count(*) FROM runs r WHERE r.context_id = l.card AND {ASKED})
                 END AS requests,
-                r.created_at, r.finished_at, l.asked_at
-         FROM lead l JOIN runs r ON r.id = l.id JOIN messages m ON m.id = r.input_message_id
+                r.created_at, r.finished_at, l.asked_at, v.private, v.updated_at AS last_at
+         FROM lead l JOIN runs r ON r.id = l.id JOIN conversations v ON v.id = r.conversation_id
+         JOIN messages m ON m.id = r.input_message_id
          LEFT JOIN contexts c ON c.id = r.context_id
          ORDER BY l.asked_at DESC"
     )))
@@ -201,6 +211,7 @@ pub async fn cards(tx: &mut Tx, keep_hours: i32, part: Part) -> Result<Vec<Card>
     .bind(keep_hours)
     .bind(part.limit.clamp(1, MAX_CARDS))
     .bind(part.before)
+    .bind(part.private)
     .fetch_all(&mut **tx)
     .await
     .map_err(db_err)?;
@@ -235,6 +246,11 @@ pub async fn cards(tx: &mut Tx, keep_hours: i32, part: Part) -> Result<Vec<Card>
                 created_at: r.created_at,
                 finished_at: r.finished_at,
                 asked_at: r.asked_at,
+                private: r
+                    .private
+                    .as_deref()
+                    .and_then(Private::parse)
+                    .map(|how| (how, r.last_at)),
             }
         })
         .collect())

@@ -1,5 +1,6 @@
 //! Private requests (ADR-0118): conversations that leave nothing behind. Nothing is learned from them, they
-//! are in no list and no search, and they are deleted whole some time after their last message.
+//! are in no search and no list but the cards beside the sphere, and they are deleted whole some time after
+//! their last message.
 
 use bragnan_core::Error;
 use bragnan_core::error::ErrorKind;

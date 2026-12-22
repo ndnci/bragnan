@@ -32,6 +32,11 @@ const MINE: &[(&str, &str, &str)] = &[
         "hours the card of a finished request stays; 0: for good",
     ),
     (
+        "cards-private",
+        "preferences.cards_private",
+        "private conversations among the cards: true or false",
+    ),
+    (
         "cards-open",
         "preferences.cards_open",
         "cards unfolded: true or false",

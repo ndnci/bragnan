@@ -4,8 +4,10 @@ import { useTranslations } from "next-intl";
 import { useReducedMotion } from "@mantine/hooks";
 import { useId, useRef, type KeyboardEvent, type PointerEvent, type Ref, type RefObject } from "react";
 import type { OrbSpin } from "@/lib/orbSpin";
+import type { Private } from "@/lib/requestLimits";
 import { useUi, type PresenceState } from "@/lib/store";
 import { useWebGL } from "@/lib/webgl";
+import { PrivateIcon } from "../PrivateIcon";
 import { sphereTargets, stateColors, type SphereTheme } from "./states";
 
 /** Further than this, the hand turns the sphere; nearer, it was a click (pixels). */
@@ -27,11 +29,14 @@ export function Orb({
   spin,
   state,
   theme,
+  mark,
 }: {
   ref: Ref<HTMLButtonElement>;
   spin: RefObject<OrbSpin>;
   state: PresenceState;
   theme: SphereTheme;
+  /** The request on screen is private, and how. */
+  mark: Private | null;
 }) {
   const t = useTranslations("menu");
   const menuOpen = useUi((s) => s.menuOpen);
@@ -85,6 +90,7 @@ export function Orb({
       aria-describedby={hint}
       data-guide="sphere"
       data-state={state}
+      data-private={mark ?? undefined}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={(e) => letGo(e, false)}
@@ -100,24 +106,36 @@ export function Orb({
       <span id={hint} className="sr-only">
         {t("turn")}
       </span>
-      {webgl === false && <OrbFallback state={state} theme={theme} />}
+      {webgl === false && <OrbFallback state={state} theme={theme} mark={mark} />}
     </button>
   );
 }
 
 /** Without WebGL: a layered gradient orb that still shows the state by its colour and its light. */
-function OrbFallback({ state, theme }: { state: PresenceState; theme: SphereTheme }) {
+function OrbFallback({
+  state,
+  theme,
+  mark,
+}: {
+  state: PresenceState;
+  theme: SphereTheme;
+  mark: Private | null;
+}) {
   const t = sphereTargets[state];
   const color = stateColors[theme][t.state];
   return (
     <span
       aria-hidden="true"
-      className="absolute inset-0 rounded-full transition-[background,box-shadow] duration-500"
+      className="absolute inset-0 grid place-items-center rounded-full text-white transition-[background,box-shadow] duration-500"
       style={{
-        background: `radial-gradient(circle at 32% 30%, color-mix(in srgb, ${color} 55%, white) 0%, color-mix(in srgb, ${color} 45%, var(--bg)) 38%, color-mix(in srgb, ${color} 16%, var(--bg)) 78%)`,
+        background: mark
+          ? `radial-gradient(circle at 50% 45%, color-mix(in srgb, ${color} 30%, #15142a) 0%, #15142a 70%)`
+          : `radial-gradient(circle at 32% 30%, color-mix(in srgb, ${color} 55%, white) 0%, color-mix(in srgb, ${color} 45%, var(--bg)) 38%, color-mix(in srgb, ${color} 16%, var(--bg)) 78%)`,
         boxShadow: `inset 0 0 60px color-mix(in srgb, ${color} 45%, transparent), 0 0 90px 10px color-mix(in srgb, ${color} 38%, transparent)`,
         filter: t.dim > 0 ? "grayscale(0.8) brightness(0.8)" : undefined,
       }}
-    />
+    >
+      {mark && <PrivateIcon how={mark} size="52%" />}
+    </span>
   );
 }

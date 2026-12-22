@@ -546,6 +546,22 @@
         "until": "Bis {date}.",
         "takeBack": "Zurücknehmen",
         "takeBackOf": "Zurücknehmen: {action}"
+      },
+      "find": {
+        "words": "Aktion suchen",
+        "example": "z.B. E-Mail, löschen, Kalender",
+        "subject": "Thema",
+        "risk": "Risiko",
+        "now": "Was passiert jetzt?",
+        "any": "Alle",
+        "allow": "Läuft automatisch",
+        "ask": "Fragt zuerst",
+        "deny": "Blockiert",
+        "yours": "Nur die von dir geänderten Regeln",
+        "count": "{count, plural, one {# Aktion} other {# Aktionen}}",
+        "yoursCount": "{count, plural, one {# Regel von dir} other {# Regeln von dir}}",
+        "clear": "Alles anzeigen",
+        "none": "Keine Aktion gefunden."
       }
     },
     "profiles": {
@@ -1771,7 +1787,12 @@
       }
     },
     "search": "Eine Anfrage finden",
-    "all": "Alle Anfragen anzeigen"
+    "all": "Alle Anfragen anzeigen",
+    "private": {
+      "gone": "Wird {time} gelöscht",
+      "show": "Private Unterhaltungen hier anzeigen",
+      "hide": "Private Unterhaltungen hier ausblenden"
+    }
   },
   "answer": {
     "title": "Antwort",
@@ -1897,9 +1918,9 @@
       "lexical": "Suche nach Wörtern"
     },
     "private": {
-      "label": "Privatmodus",
+      "label": "Vorerst nichts merken",
       "on": "Für Ihr gesamtes Konto: Es wird nichts gespeichert, und das, was in der Zwischenzeit geschrieben wird, wird nach einem Tag gelöscht. Was Bragnan bereits über Sie weiß, wird weiterhin verwendet.",
-      "off": "Bragnan lernt aus euren Gesprächen."
+      "off": "Bragnan lernt aus deinen Unterhaltungen. Schalte dies ein, um das für alle zu pausieren. Für nur eine Unterhaltung sende es privat: das Menü neben dem Senden-Button."
     },
     "memories": {
       "title": "Was Bragnan weiß",
@@ -1974,7 +1995,7 @@
       "superseded": "Aktualisiert; die vorherige Version bleibt im Verlauf.",
       "conflict": "Gespeichert; es widerspricht etwas anderem, siehe „Zu prüfen“.",
       "forgotten": "Du hattest gebeten, das zu vergessen, daher wurde es nicht erneut gelernt.",
-      "private": "Der Privatmodus ist an: Es wird nichts Neues gemerkt."
+      "private": "Bragnan ist so eingestellt, dass es sich vorerst an nichts erinnert, im Speicher."
     },
     "export": "Exportieren",
     "import": "Importieren",
@@ -1993,7 +2014,7 @@
       "title": "Anfragen werden automatisch eingeordnet",
       "about": "Du schreibst; Bragnan erkennt, worum es geht. Nach einer Frage zu deinem Urlaub wird eine Frage zu deinem Auto dem Thema deines Autos zugeordnet, selbst wenn die Karte zu deinem Urlaub geöffnet ist. Die Sprechblase zeigt an, wohin eine Anfrage verschoben wurde, mit einem Button zum Rückgängigmachen. Ein angeheftetes Thema behält, was du darin schreibst.",
       "label": "Wenn eine Anfrage etwas anderes betrifft",
-      "value_instance": "So, wie Bragnan es macht",
+      "value_instance": "Was deine Administratoren gewählt haben",
       "value_auto": "Verschieben und mir mitteilen",
       "value_propose": "Zuerst vorschlagen",
       "value_off": "Nie verschieben",
@@ -5300,7 +5321,7 @@
       "accepted": "Erledigt.",
       "refused": "Der Skill bleibt, wie er ist.",
       "usesTitle": "Wie es läuft",
-      "usesIntro": "Die Anfragen, die diesen Skill verwendet haben. Anfragen im privaten Modus werden nicht gezählt.",
+      "usesIntro": "Die Anfragen, die diesen Skill verwendet haben. Private Anfragen werden nicht gezählt.",
       "notUsed": "Noch hat keine Anfrage ihn verwendet.",
       "followed": "Verwendet",
       "worked": "Anfragen, die gut verliefen",
@@ -7006,7 +7027,7 @@
       },
       "reasons": {
         "person": "Du hast das Lesen pausiert.",
-        "private_mode": "Der private Modus ist an: Nichts wird gelernt, bis du ihn ausschaltest und fortsetzt.",
+        "private_mode": "Bragnan ist so eingestellt, dass es sich vorerst an nichts erinnert: schalte das im Speicher aus und setze dann fort.",
         "budget": "Ein Ausgabenlimit ist erreicht. Erhöhe es unter Mein Bragnan, Budgets, oder setze später fort.",
         "no_model": "Gerade kann kein Modell lesen. Prüfe Mein Bragnan, Modelle, und setze dann fort.",
         "failing": "Mehrere Teile hintereinander konnten nicht gelesen werden. Prüfe deinen Modellanbieter und setze dann fort."
@@ -9367,6 +9388,12 @@
         "value_168": "7 Tage",
         "value_720": "30 Tage"
       },
+      "private_listed": {
+        "name": "Private Unterhaltungen in der Liste",
+        "about": "Ob eine private Unterhaltung in der Liste der Anfragen neben der Sphäre angezeigt wird, bis sie gelöscht wird, mit der verbleibenden Zeit. Jede Person kann ihre eigenen ausblenden.",
+        "value_on": "Angezeigt, es sei denn, die Person blendet sie aus",
+        "value_off": "Für alle ausgeblendet; sie bleiben im Speicher, bis sie gelöscht werden"
+      },
       "learning": {
         "name": "Lernen aus Anfragen",
         "about": "Nach einer schwierigen Anfrage kann Bragnan das, was funktioniert hat, als Skill dieser Person schreiben und einen Skill korrigieren, der nicht funktioniert hat. Jede Person kann wählen, ob sie zuerst gefragt werden möchte oder gar nicht lernen möchte.",
@@ -9959,8 +9986,8 @@
       "blank": "Privat senden, ohne etwas über dich"
     },
     "about": {
-      "with_memory": "Bragnan antwortet mit dem, was es von dir weiß, erinnert sich an nichts von dieser Unterhaltung und zeigt sie in keiner Liste an.",
-      "blank": "Das Modell erhält nichts über dich: keinen Namen, keine Erinnerung, keine Dateien, keinen Kalender. Bragnan erinnert sich an nichts von dieser Unterhaltung und zeigt sie in keiner Liste an."
+      "with_memory": "Bragnan antwortet mit dem, was es von dir weiß, und merkt sich nichts von dieser Unterhaltung.",
+      "blank": "Das Modell erhält nichts über dich: keinen Namen, keine Erinnerungen, keine Dateien, keinen Kalender. Bragnan erinnert sich an nichts von dieser Unterhaltung."
     },
     "goes": "Die Unterhaltung wird {time} nach ihrer letzten Nachricht gelöscht.",
     "limits": "Der Anbieter des Modells erhält weiterhin deine Nachrichten. Was Bragnan auf dein Wort hin erstellt oder sendet, bleibt erhalten, ebenso wie die von dir angehängten Dateien.",
@@ -9998,12 +10025,16 @@
       "last_asked": "Letzte Anfrage",
       "first_asked": "Erste Anfrage",
       "title": "Name",
-      "requests": "Anzahl der Anfragen"
+      "requests": "Anzahl der Anfragen",
+      "tokens": "Tokens",
+      "cost": "Kosten"
     },
     "columns": {
       "title": "Thema",
       "state": "Status",
       "requests": "Anfragen",
+      "tokens": "Tokens",
+      "cost": "Kosten",
       "first_asked": "Erste Anfrage",
       "last_asked": "Letzte Anfrage"
     },
@@ -10027,6 +10058,8 @@
     "stopping": "Wird gestoppt…",
     "stop": "Stopp",
     "stopped": "Du hast diese Suche gestoppt.",
-    "findFailed": "Die Suche konnte nicht abgeschlossen werden."
+    "findFailed": "Die Suche konnte nicht abgeschlossen werden.",
+    "tokens": "{count, plural, one {# Token} other {# Token}} gelesen und geschrieben, Helfer eingeschlossen",
+    "noCost": "Keine Kosten bekannt: Das Modell ist kostenlos oder hat keinen Preis in Bragnan."
   }
 }

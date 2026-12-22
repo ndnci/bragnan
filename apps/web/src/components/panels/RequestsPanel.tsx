@@ -2,7 +2,7 @@
 
 import "../requests/requests.css";
 import { Button, SegmentedControl, TextInput } from "@mantine/core";
-import { useDebouncedValue } from "@mantine/hooks";
+import { useDebouncedValue, useMediaQuery } from "@mantine/hooks";
 import { CARD_STATES, type CardState } from "@bragnan/client/cards";
 import {
   IconCards,
@@ -50,7 +50,14 @@ type Way = (typeof WAYS)[number]["value"];
 
 /** Which way first when a sort is chosen: the most and the latest, but names from A. */
 const ascendingFirst = (sort: TopicSort) => sort === "title";
-const SORTS = ["last_asked", "first_asked", "title", "requests"] as const satisfies readonly TopicSort[];
+const SORTS = [
+  "last_asked",
+  "first_asked",
+  "title",
+  "requests",
+  "tokens",
+  "cost",
+] as const satisfies readonly TopicSort[];
 
 /** Every request (ADR-0119): all the topics, and looking for one request by its words or with the assistant. */
 export default function RequestsPanel() {
@@ -66,6 +73,7 @@ export default function RequestsPanel() {
     <div className="flex min-h-[520px] flex-col gap-4">
       <SegmentedControl
         data-views
+        data-guide="requests.find"
         size="xs"
         className="self-start max-sm:self-stretch"
         value={way}
@@ -106,6 +114,7 @@ function Labelled({ icon: Icon, children }: { icon: TablerIcon; children: string
 function Topics({ view, onView }: { view: RequestsView; onView: (view: RequestsView) => void }) {
   const t = useTranslations("allRequests");
   const states = useTranslations("cards.state");
+  const narrow = useMediaQuery("(max-width: 639px)");
   const [q, setQ] = useState("");
   const [words] = useDebouncedValue(q.trim(), 250);
   const [only, setOnly] = useState<CardState[]>([]);
@@ -123,7 +132,7 @@ function Topics({ view, onView }: { view: RequestsView; onView: (view: RequestsV
     <>
       <div className="flex flex-wrap items-end gap-3">
         <TextInput
-          className="min-w-[180px] flex-1"
+          className="min-w-[180px] flex-1 max-sm:basis-full"
           size="xs"
           label={t("filter")}
           leftSection={<IconSearch size={14} aria-hidden="true" />}
@@ -132,7 +141,7 @@ function Topics({ view, onView }: { view: RequestsView; onView: (view: RequestsV
           onChange={(e) => setQ(e.currentTarget.value)}
         />
         <MultiSelect
-          className="min-w-[180px] max-w-full"
+          className="max-w-full max-sm:min-w-0 max-sm:flex-1 max-sm:basis-[45%] sm:min-w-[180px]"
           size="xs"
           label={t("states")}
           placeholder={t("anyState")}
@@ -140,10 +149,10 @@ function Topics({ view, onView }: { view: RequestsView; onView: (view: RequestsV
           value={only}
           onChange={(v) => setOnly(CARD_STATES.filter((s) => v.includes(s)))}
         />
-        {/* The table is sorted by its own headers. */}
-        {view !== "table" && (
+        {/* The table is sorted by its own headers, where it has them. */}
+        {(view !== "table" || narrow) && (
           <Select
-            className="min-w-[170px]"
+            className="max-sm:min-w-0 max-sm:flex-1 max-sm:basis-[45%] sm:min-w-[170px]"
             size="xs"
             label={t("sort")}
             allowDeselect={false}
@@ -158,6 +167,7 @@ function Topics({ view, onView }: { view: RequestsView; onView: (view: RequestsV
         <SegmentedControl
           data-views
           size="xs"
+          className="max-sm:w-full"
           value={view}
           onChange={(v) => onView(v as RequestsView)}
           aria-label={t("view")}

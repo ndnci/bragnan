@@ -89,6 +89,7 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | Deep research: started by the assistant (`on` or `off`), model turns, actions, thousands of tokens, minutes, helpers, helpers at once | `BRAGNAN_RESEARCH_BY_AGENT`, `BRAGNAN_RESEARCH_TURNS`, `BRAGNAN_RESEARCH_ACTIONS`, `BRAGNAN_RESEARCH_KTOKENS`, `BRAGNAN_RESEARCH_MINUTES`, `BRAGNAN_RESEARCH_HELPERS`, `BRAGNAN_RESEARCH_HELPERS_AT_ONCE` |
 | Whether requests are filed under topics by themselves (`auto`, `propose` or `off`), for who chose nothing | `BRAGNAN_TOPICS` |
 | Hours a private conversation stays after its last message (`1`, `24`, `168` or `720`; `24` by default) | `BRAGNAN_PRIVATE_HOURS` |
+| Private conversations in the list beside the sphere until they are deleted (`on` or `off`; `on` by default) | `BRAGNAN_PRIVATE_LISTED` |
 | What the assistant does with what it learns (`mode`, `off`, `propose`, `apply` or `all`) | `BRAGNAN_LEARNING` |
 | Search on the web (`off`, `searxng`, `brave`, `tavily`, `exa`, `kagi`, `firecrawl`, `perplexity` or `serper`), the address of SearXNG, the key of the service | `BRAGNAN_WEB_SEARCH`, `BRAGNAN_SEARXNG_URL`, `BRAGNAN_WEB_SEARCH_API_KEY_FILE` |
 | Scientific papers (`on` or `off`), the contact address, the keys of OpenAlex and Semantic Scholar | `BRAGNAN_PAPERS`, `BRAGNAN_PAPERS_CONTACT`, `BRAGNAN_OPENALEX_API_KEY_FILE`, `BRAGNAN_SEMANTIC_SCHOLAR_API_KEY_FILE` |

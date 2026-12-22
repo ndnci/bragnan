@@ -72,6 +72,7 @@
     "openLabel": "Open “{title}”: {state}",
     "new": "New request",
     "putAway": "Put “{title}” away",
+    "gone": "Will be deleted {time}",
     "step": "Step {at} of {count}: {title}",
     "state": {
       "queued": "Waiting its turn",
@@ -331,8 +332,8 @@
   "private": {
     "start": "Private",
     "about": {
-      "with_memory": "Bragnan answers with what it knows of you, remembers nothing of this conversation, and shows it in no list.",
-      "blank": "The model gets nothing about you: no name, no memory, no files, no calendar. Bragnan remembers nothing of this conversation, and shows it in no list."
+      "with_memory": "Bragnan answers with what it knows of you, and remembers nothing of this conversation.",
+      "blank": "The model gets nothing about you: no name, no memory, no files, no calendar. Bragnan remembers nothing of this conversation."
     },
     "goes": "The conversation is deleted {time} after its last message.",
     "limits": "The provider of the model still receives your messages. What Bragnan makes or sends at your word stays, and so do the files you attach.",

@@ -212,13 +212,14 @@ async fn the_assistant_reads_and_changes_its_persons_drive_only() {
         "never replaced"
     );
     assert_eq!(w.server.tree.read("Notes/summary.md").unwrap(), b"Done.");
-    w.call(
-        w.ada,
-        drives::DRIVE_DELETE,
-        json!({ "drive_id": id, "item": "Notes/summary.md" }),
-    )
-    .await
-    .unwrap();
+    // The person who is asked reads the file and the drive.
+    let args = json!({ "drive_id": id, "item": "Notes/summary.md" });
+    let said = w
+        .tool(drives::DRIVE_DELETE)
+        .approval_about(&ctx(&w.db, w.ada), &args)
+        .await;
+    assert_eq!(said.as_deref(), Some("Notes/summary.md (Nextcloud)"));
+    w.call(w.ada, drives::DRIVE_DELETE, args).await.unwrap();
     assert!(!w.server.tree.exists("Notes/summary.md"));
 
     // Bob's assistant gets nothing from Ada's drive.

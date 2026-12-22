@@ -457,6 +457,15 @@ impl Tool for DeleteTask {
         &DELETE
     }
 
+    fn approval_about<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, Option<String>> {
+        Box::pin(async move {
+            let mut tx = ctx.db.scoped(ctx.scope).await.ok()?;
+            let task = tasks::get(&mut tx, id_arg(args).ok()?).await.ok()?;
+            tx.commit().await.ok()?;
+            Some(task.title)
+        })
+    }
+
     fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
         Box::pin(async move {
             let id = id_arg(&args)?;

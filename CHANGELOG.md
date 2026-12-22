@@ -25,12 +25,15 @@ its Conventional Commits.
 
 ### Private requests
 - **Ask privately, like in a private window of a browser.** The menu beside the send button has two more ways to send: with what
-  Bragnan knows of you, or without anything about you. Nothing is remembered and no list shows it.
+  Bragnan knows of you, or without anything about you. Nothing is remembered.
+- **It stays beside the sphere until it is deleted**, on a darker card that fades as its time runs out and says how long is left. The
+  button above the list hides these cards, and administrators can hide them for everyone. The sphere closes around the icon of a
+  private conversation while it is on screen.
 - **The conversation deletes itself** 24 hours after its last message, whole. **Delete now** does it at once, and administrators choose
   between an hour, a day, a week and 30 days in **Administration → AI models**.
 - The Memory screen lists those that are still there. On the phone, the button is under the message; in the terminal, `--private`,
   `--private=blank` and `bragnan private`.
-- **Private mode**, for the whole account, now deletes the steps and the log of a request with its messages. The answer stayed in the log.
+- **Private mode**, in Memory, is now called **Remember nothing for now**: that is what it does, for the whole account. It now deletes the steps and the log of a request with its messages. The answer stayed in the log.
 
 ### Your name
 - **First name and last name are apart.** Bragnan calls you by the first. Existing names are split at the first space, without losing
@@ -49,8 +52,12 @@ its Conventional Commits.
 - **"Allow" has an arrow**: this time, until this request ends, for an hour, or always, for everything of the same kind: any address, not
   only the site on the card. In the app, on the phone and in the terminal.
 - **Permissions lists what your answers allowed**, with a button to take each one back.
+- **Permissions can be searched**: every action is under its subject, and a search or a filter (subject, risk, what happens now, your own
+  rules) finds the one you want. It was one long list.
 - **When Bragnan keeps asking for addresses because nothing lets it search the web, the card says so** and takes you to the setting.
 - An answer for a limited time no longer erases your own "Ask" rule for that action when it ends.
+
+## 0.8.1 — 2026-12-22
 
 ### Requests
 - **Stop stops at once**, even in the middle of an action, and the button says that it is stopping. It was only heard

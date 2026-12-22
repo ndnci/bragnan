@@ -546,6 +546,22 @@
         "until": "Frem til {date}.",
         "takeBack": "Trekk tilbake",
         "takeBackOf": "Trekk tilbake: {action}"
+      },
+      "find": {
+        "words": "Finn en handling",
+        "example": "f.eks. e-post, slett, kalender",
+        "subject": "Emne",
+        "risk": "Risiko",
+        "now": "Hva skjer nå",
+        "any": "Alle",
+        "allow": "Kjører av seg selv",
+        "ask": "Spør deg først",
+        "deny": "Blokkert",
+        "yours": "Bare reglene du endret",
+        "count": "{count, plural, one {# handling} other {# handlinger}}",
+        "yoursCount": "{count, plural, one {# din regel} other {# dine regler}}",
+        "clear": "Vis alt",
+        "none": "Ingen handling samsvarer."
       }
     },
     "profiles": {
@@ -1771,7 +1787,12 @@
       }
     },
     "search": "Finn en forespørsel",
-    "all": "Se alle forespørsler"
+    "all": "Se alle forespørsler",
+    "private": {
+      "gone": "Slettes {time}",
+      "show": "Vis de private samtalene her",
+      "hide": "Skjul de private samtalene her"
+    }
   },
   "answer": {
     "title": "Svar",
@@ -1897,9 +1918,9 @@
       "lexical": "Søk etter ord"
     },
     "private": {
-      "label": "Privat modus",
+      "label": "Husk ingenting foreløpig",
       "on": "For hele kontoen din: ingenting huskes, og det som skrives i mellomtiden slettes etter en dag. Det Bragnan allerede vet om deg, brukes fortsatt.",
-      "off": "Bragnan lærer av samtalene dine."
+      "off": "Bragnan lærer av samtalene dine. Slå på dette for å sette det på pause for alle. For kun én samtale, send den privat: menyen ved siden av send-knappen."
     },
     "memories": {
       "title": "Hva Bragnan vet",
@@ -1974,7 +1995,7 @@
       "superseded": "Oppdatert; forrige versjon beholdes som historikk.",
       "conflict": "Lagret; det motsier noe annet, se “Til gjennomgang”.",
       "forgotten": "Du ba om å glemme dette tidligere, så det ble ikke lært på nytt.",
-      "private": "Privat modus er på: ingenting nytt blir husket."
+      "private": "Bragnan er satt til å huske ingenting foreløpig, i Minne."
     },
     "export": "Eksporter",
     "import": "Importer",
@@ -1993,7 +2014,7 @@
       "title": "Forespørsler arkivert av seg selv",
       "about": "Du skriver; Bragnan finner ut hva det handler om. Etter et spørsmål om ferien din, går et om bilen din til emnet for bilen din, selv om kortet for ferien din er åpent. Boblen sier hvor en forespørsel havnet, med en knapp for å angre. Et festet emne beholder det du skriver i det.",
       "label": "Når en forespørsel handler om noe annet",
-      "value_instance": "Slik denne Bragnan gjør",
+      "value_instance": "Det administratorene dine valgte",
       "value_auto": "Flytt det og fortell meg",
       "value_propose": "Foreslå det først",
       "value_off": "Flytt det aldri",
@@ -5300,7 +5321,7 @@
       "accepted": "Ferdig.",
       "refused": "Ferdigheten forblir som den er.",
       "usesTitle": "Hvordan det går",
-      "usesIntro": "Forespørslene som brukte denne ferdigheten. Forespørsler gjort i privat modus telles ikke.",
+      "usesIntro": "Forespørslene som brukte denne ferdigheten. Private forespørsler telles ikke.",
       "notUsed": "Ingen forespørsel har brukt den ennå.",
       "followed": "Brukt",
       "worked": "Forespørsler som gikk bra",
@@ -7006,7 +7027,7 @@
       },
       "reasons": {
         "person": "Du satte lesingen på pause.",
-        "private_mode": "Privatmodus er på: ingenting læres før du slår den av og fortsetter.",
+        "private_mode": "Bragnan er satt til å huske ingenting foreløpig: slå det av i Minne, og fortsett deretter.",
         "budget": "En utgiftsgrense ble nådd. Øk den i Min Bragnan, Budsjett, eller fortsett senere.",
         "no_model": "Ingen modell kan lese akkurat nå. Sjekk Min Bragnan, Modeller, og fortsett deretter.",
         "failing": "Flere deler på rad kunne ikke leses. Sjekk modellleverandøren din, og fortsett deretter."
@@ -9367,6 +9388,12 @@
         "value_168": "7 dager",
         "value_720": "30 dager"
       },
+      "private_listed": {
+        "name": "Private samtaler i listen",
+        "about": "Om en privat samtale er i listen over forespørsler ved siden av sfæren inntil den blir slettet, med tiden den har igjen. Hver person kan skjule sin.",
+        "value_on": "Vist, med mindre personen skjuler dem",
+        "value_off": "Skjult for alle; de blir i Minnet inntil de blir slettet"
+      },
       "learning": {
         "name": "Læring fra forespørsler",
         "about": "Etter en vanskelig forespørsel kan Bragnan skrive det som fungerte som en ferdighet for den personen, og korrigere en ferdighet som ikke fungerte. Hver person kan velge å bli spurt først, eller ikke lære i det hele tatt.",
@@ -9959,8 +9986,8 @@
       "blank": "Send privat, uten noe om deg"
     },
     "about": {
-      "with_memory": "Bragnan svarer med det den vet om deg, husker ingenting fra denne samtalen, og viser den ikke i noen liste.",
-      "blank": "Modellen får ingenting om deg: ikke navn, ikke minne, ikke filer, ikke kalender. Bragnan husker ingenting fra denne samtalen, og viser den ikke i noen liste."
+      "with_memory": "Bragnan svarer med det den vet om deg, og husker ingenting fra denne samtalen.",
+      "blank": "Modellen får ingenting om deg: ikke navn, ikke minne, ikke filer, ikke kalender. Bragnan husker ingenting fra denne samtalen."
     },
     "goes": "Samtalen slettes {time} etter sin siste melding.",
     "limits": "Modellens leverandør mottar fortsatt meldingene dine. Det Bragnan lager eller sender på ditt ord blir værende, og det samme gjelder filene du legger ved.",
@@ -9998,12 +10025,16 @@
       "last_asked": "Siste forespørsel",
       "first_asked": "Første forespørsel",
       "title": "Navn",
-      "requests": "Antall forespørsler"
+      "requests": "Antall forespørsler",
+      "tokens": "Tokens",
+      "cost": "Kostnad"
     },
     "columns": {
       "title": "Emne",
       "state": "Status",
       "requests": "Forespørsler",
+      "tokens": "Tokens",
+      "cost": "Kostnad",
       "first_asked": "Første forespørsel",
       "last_asked": "Siste forespørsel"
     },
@@ -10027,6 +10058,8 @@
     "stopping": "Stopper…",
     "stop": "Stopp",
     "stopped": "Du stoppet dette søket.",
-    "findFailed": "Søket kunne ikke fullføres"
+    "findFailed": "Søket kunne ikke fullføres",
+    "tokens": "{count, plural, one {# token} other {# tokens}} lest og skrevet, hjelpere inkludert",
+    "noCost": "Ingen kostnad er kjent: modellen er gratis, eller har ingen pris i Bragnan."
   }
 }

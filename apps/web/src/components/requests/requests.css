@@ -96,6 +96,39 @@
 .request-card[aria-current] {
   border-color: var(--accent);
 }
+/*
+ * A private conversation (ADR-0118): darker than the others and dashed, and it fades towards the page as the
+ * end of its time comes near (`--left`, from 1 to 0). Its words keep their colour: they stay readable.
+ */
+.request-card[data-private] {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--accent) calc(18% + 30% * var(--left, 1)), var(--line));
+  background: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--accent) 7%, var(--private-card)) calc(12% + 80% * var(--left, 1)),
+    transparent
+  );
+}
+.request-card[data-private]:hover {
+  background: color-mix(in srgb, var(--accent) 10%, var(--private-card));
+}
+.request-card {
+  --private-card: #07080d;
+}
+:root[data-mantine-color-scheme="light"] .request-card {
+  --private-card: #dcd8ee;
+}
+.request-private {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex: none;
+  color: var(--accent);
+}
+.request-dot[data-private] {
+  outline: 1px dashed var(--accent);
+  outline-offset: 2px;
+}
 /* The arrow is the button; the whole card is where to click. */
 .request-open::after {
   content: "";
@@ -251,11 +284,14 @@
   left: 0;
 }
 .request-bubble {
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
   width: 100%;
   height: 100%;
-  padding: 10%;
+  padding: 8%;
   border: 1px solid color-mix(in srgb, var(--tone) 55%, var(--line));
   border-radius: 50%;
   background: radial-gradient(
@@ -265,14 +301,20 @@
   );
   color: var(--ink);
   font: inherit;
-  font-size: 11px;
   line-height: 1.25;
   text-align: center;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   cursor: pointer;
   transition:
     scale 160ms,
     border-color 160ms;
+}
+.request-bubble > span {
+  max-width: 100%;
+}
+.request-bubble-count {
+  color: var(--muted);
+  font-size: 10px;
 }
 .request-bubble:hover {
   border-color: var(--tone);

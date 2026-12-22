@@ -145,7 +145,7 @@ impl Handler for RunExecutor {
                 user_id: payload.user_id,
             };
             // MCP programs reach the network only while internet access is on (ADR-0045).
-            let initial = every_tool.sandbox_initial();
+            let initial = tools.sandbox_initial();
             let on = features::read(ctx.db(), scope, initial).await.map_err(retry)?;
             let mcp = mcp.map(|a| crate::tools::mcp::McpAccess {
                 sandbox: a.sandbox.map(|c| c.with_internet(on.internet)),

@@ -141,3 +141,27 @@ async fn verified_releases_are_recorded_and_announced_once() {
         .unwrap();
     assert_eq!(error.as_deref(), Some("unreachable"));
 }
+
+#[tokio::test]
+async fn a_version_that_starts_looks_at_the_list_for_itself() {
+    let db = fresh_db().await;
+    let queue = bragnan_queue::Queue::new(db.clone());
+    let stop = tokio_util::sync::CancellationToken::new();
+    let schedule = tokio::spawn(bragnan_worker::run_maintenance_schedule(queue, stop.clone()));
+    let key = format!("updates.check:version:{}", env!("CARGO_PKG_VERSION"));
+    let mut asked = false;
+    for _ in 0..100 {
+        asked = sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM jobs WHERE idempotency_key = $1)")
+            .bind(&key)
+            .fetch_one(db.system())
+            .await
+            .unwrap();
+        if asked {
+            break;
+        }
+        tokio::time::sleep(std::time::Duration::from_millis(50)).await;
+    }
+    stop.cancel();
+    schedule.await.unwrap();
+    assert!(asked, "no check was asked for at the start");
+}

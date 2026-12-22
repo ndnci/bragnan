@@ -6,6 +6,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { memoryKeys, useUniverse } from "@/lib/api";
 import type { OrbSpin } from "@/lib/orbSpin";
+import type { Private } from "@/lib/requestLimits";
 import { useUi, type PresenceState } from "@/lib/store";
 import { onUniverseSignal, universe, type Planet } from "@/lib/universe";
 import { useWebGL } from "@/lib/webgl";
@@ -22,11 +23,14 @@ const UniverseCanvas = dynamic(() => import("./UniverseCanvas"), { ssr: false })
 export function Universe({
   state,
   theme,
+  mark,
   orb,
   spin,
 }: {
   state: PresenceState;
   theme: SphereTheme;
+  /** The request on screen is private, and how. */
+  mark: Private | null;
   orb: RefObject<HTMLElement | null>;
   spin: RefObject<OrbSpin>;
 }) {
@@ -56,6 +60,7 @@ export function Universe({
         <UniverseCanvas
           state={state}
           theme={theme}
+          mark={mark}
           reducedMotion={reducedMotion}
           paused={paused}
           orb={orb}

@@ -948,7 +948,7 @@ impl Tool for RemoveTool {
         &REMOVE_DEF
     }
 
-    fn approval_note<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, Option<String>> {
+    fn approval_about<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, Option<String>> {
         Box::pin(async move { named(ctx, args).await.ok().map(|c| c.name) })
     }
 

@@ -5,9 +5,10 @@ import { toneOf } from "@bragnan/client/cards";
 import { IconChevronUp } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { usePrivateRequests } from "@/lib/api";
 import { useCardsDown } from "@/lib/board";
 import { CardStack, useOpenCard } from "./RequestCards";
-import { AllRequests, NewRequest } from "./RequestRail";
+import { AllRequests, NewRequest, PrivateAmongCards } from "./RequestRail";
 
 /** Points shown on the pill; the number beside them counts every card. */
 const POINTS = 5;
@@ -21,7 +22,8 @@ export function RequestPill({ current }: { current: string | null }) {
   const { cards, more, next } = useCardsDown();
   const [open, setOpen] = useState(false);
   const show = useOpenCard();
-  if (cards.length === 0) return null;
+  const kept = usePrivateRequests().data;
+  if (cards.length === 0 && !(kept?.listed && kept.conversations.length > 0)) return null;
   return (
     <>
       <button
@@ -50,6 +52,7 @@ export function RequestPill({ current }: { current: string | null }) {
         title={
           <span className="flex items-center gap-2 text-[15px] font-semibold">
             {t("title")}
+            <PrivateAmongCards />
             <AllRequests onDone={() => setOpen(false)} />
             <NewRequest onDone={() => setOpen(false)} />
           </span>

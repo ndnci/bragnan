@@ -78,6 +78,7 @@ uniform vec4 uRim;    // rgb + alpha
 uniform vec3 uDotHsl; // saturation, base lightness, lightness range
 uniform vec3 uState;
 uniform float uFlash;  // a message has just arrived
+uniform float uVeil;   // a private request: smoked glass around its icon
 varying vec3 vNormalW;
 varying vec3 vPosO;
 varying vec3 vViewDir;
@@ -136,6 +137,12 @@ void main() {
   float shadeOfState = max(dot(uState, vec3(0.299, 0.587, 0.114)), 0.05);
   col = mix(col, uState * shadeOfBody / shadeOfState, uStateMix * 0.72);
 
+  // Private: the body closes, dark and even, and only its edge keeps the light of the state.
+  vec3 smoke = uBase2 * (0.34 + 0.3 * facing) + uState * 0.2 * exp(-3.2 * dot(n.xy, n.xy));
+  smoke += uState * 0.55 * pow(1.0 - facing, 2.6);
+  col = mix(col, smoke, uVeil * 0.94);
+  float open = 1.0 - 0.8 * uVeil;
+
   // Stipple: brightness follows two crossing travelling waves.
   vec3 seed;
   float dd = stipple(q, seed);
@@ -147,7 +154,7 @@ void main() {
   float hue = (250.0 + 18.0 * sin(seed.y * 3.0 + t) + 18.0 * cos(seed.x * 3.0)) / 360.0;
   vec3 dotCol = hsl2rgb(vec3(hue, uDotHsl.x, uDotHsl.y + uDotHsl.z * min(shade, 1.0)));
   dotCol = mix(dotCol, uState, uStateMix * 0.6);
-  col = mix(col, dotCol, dotCov * clamp(0.15 + 0.62 * shade, 0.0, 1.0));
+  col = mix(col, dotCol, dotCov * clamp(0.15 + 0.62 * shade, 0.0, 1.0) * open);
 
   // Contour lines: latitudes bent by slow longitudinal waves; energy adds turbulence.
   float lat = asin(clamp(q.y, -1.0, 1.0));
@@ -163,12 +170,12 @@ void main() {
     float cov = 1.0 - smoothstep(halfW - 0.5, halfW + 0.5, dist);
     vec4 lc = major ? uMajor : uLine;
     vec3 lineCol = mix(lc.rgb, uState, uStateMix * 0.7);
-    col = mix(col, lineCol, cov * lc.a * (1.0 + 0.8 * uEnergy));
+    col = mix(col, lineCol, cov * lc.a * (1.0 + 0.8 * uEnergy) * open);
   }
 
   // Specular-like sheen and a thin rim.
   float hs = clamp(length(n.xy - vec2(-0.3, 0.33)) / 0.85, 0.0, 1.0);
-  col = mix(col, uHigh.rgb, uHigh.a * (1.0 - hs));
+  col = mix(col, uHigh.rgb, uHigh.a * (1.0 - hs) * (1.0 - 0.45 * uVeil));
   float rim = 1.0 - smoothstep(0.0, max(fwidth(facing) * 1.6, 0.02), facing);
   col = mix(col, uRim.rgb, rim * uRim.a);
 
@@ -177,5 +184,34 @@ void main() {
   float gray = dot(col, vec3(0.3333));
   col = mix(col, vec3(gray) * 0.7, uDim);
   gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+}
+`;
+
+/** The icon of a private request, in relief inside the sphere (`mark.ts`). */
+export const markVertexShader = /* glsl */ `
+varying vec3 vNormalV;
+varying vec3 vAtV;
+void main() {
+  vec4 at = modelViewMatrix * vec4(position, 1.0);
+  vNormalV = normalize(normalMatrix * normal);
+  vAtV = -at.xyz;
+  gl_Position = projectionMatrix * at;
+}
+`;
+
+export const markFragmentShader = /* glsl */ `
+uniform vec3 uState;
+uniform float uVeil;
+varying vec3 vNormalV;
+varying vec3 vAtV;
+void main() {
+  vec3 n = normalize(vNormalV);
+  float facing = max(dot(n, normalize(vAtV)), 0.0);
+  // The same key light as the body, from the upper left.
+  float light = max(dot(n, normalize(vec3(-0.5, 0.7, 0.75))), 0.0);
+  vec3 pale = mix(vec3(1.0), uState, 0.22);
+  vec3 col = pale * (0.42 + 0.58 * light) + vec3(0.35) * pow(light, 14.0);
+  col = mix(col, uState, 0.5 * pow(1.0 - facing, 2.0));
+  gl_FragColor = vec4(clamp(col, 0.0, 1.0), smoothstep(0.35, 1.0, uVeil));
 }
 `;
