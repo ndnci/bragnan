@@ -7,6 +7,8 @@
 import { settingsTabs, type SectionsPanelId } from "./settingsTabs";
 
 export const PANELS = [
+  // Every request (ADR-0119), opened from the cards beside the sphere.
+  "requests",
   "activity",
   "files",
   "memory",
@@ -26,6 +28,9 @@ export const PANELS = [
 export type PanelId = (typeof PANELS)[number];
 
 export type MemoryTab = "memories" | "topics" | "documents" | "knowledge" | "graph" | "people";
+/** The topics as a table (or as last chosen), cards or bubbles; looking for a request by its words, or with
+ * the assistant. */
+export type RequestsPage = "table" | "cards" | "canvas" | "search" | "find";
 export type FilesView = "all" | "favorites" | "trash" | "sorting";
 export type TasksView = "list" | "board" | "calendar";
 export type CalendarView = "day" | "week" | "month";
@@ -46,6 +51,7 @@ export interface HomeRoute {
 }
 
 export type PanelRoute =
+  | { panel: "requests"; view?: RequestsPage }
   | { panel: "activity"; run?: string }
   /** `edit`: the text of the open file is being changed (ADR-0110). */
   | {
@@ -117,6 +123,11 @@ const ENTRIES: Entry[] = [
   { path: "/requests/{id}", read: ({ id }) => ({ panel: null, request: id }) },
   { path: "/requests/{id}/details", read: ({ id }) => ({ panel: null, request: id, details: true }) },
   { path: "/requests/{id}/answer", read: ({ id }) => ({ panel: null, request: id, answer: true }) },
+  { path: "/requests", read: () => ({ panel: "requests" }) },
+  ...(["table", "cards", "canvas", "search", "find"] as const).map((view): Entry => ({
+    path: `/requests/${view}`,
+    read: () => ({ panel: "requests", view }),
+  })),
   { path: "/inbox", read: () => ({ panel: null, inbox: true }) },
   { path: "/inbox/{id}", read: ({ id }) => ({ panel: null, inbox: id }) },
 
@@ -287,6 +298,8 @@ export function pathOf(route: Route): string {
       return route.request
         ? join("requests", route.request, route.details ? "details" : route.answer && "answer")
         : "/";
+    case "requests":
+      return join("requests", route.view);
     case "activity":
       return join("activity", route.run);
     case "files":

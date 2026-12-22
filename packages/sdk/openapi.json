@@ -16279,6 +16279,34 @@
         }
       }
     },
+    "/api/v1/memory/filing": {
+      "get": {
+        "tags": [
+          "memory"
+        ],
+        "operationId": "topicFiling",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TopicFiling"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/memory/forget-all": {
       "post": {
         "tags": [
@@ -18789,6 +18817,66 @@
         }
       }
     },
+    "/api/v1/private-requests": {
+      "get": {
+        "tags": [
+          "runs"
+        ],
+        "operationId": "listPrivateRequests",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PrivateRequests"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "runs"
+        ],
+        "operationId": "deletePrivateRequests",
+        "responses": {
+          "204": {}
+        }
+      }
+    },
+    "/api/v1/private-requests/{conversation_id}": {
+      "delete": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Deletes one now. What still works in it is stopped first, and it goes right after.",
+        "operationId": "deletePrivateRequest",
+        "parameters": [
+          {
+            "name": "conversation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/providers": {
       "get": {
         "tags": [
@@ -20463,6 +20551,34 @@
         ],
         "summary": "The cards, the topic asked about last first.",
         "operationId": "listRequestCards",
+        "parameters": [
+          {
+            "name": "before",
+            "in": "query",
+            "description": "Only the topics last asked about before this, to go further down the list: the `asked_at` of its last\ncard that is not at work. Those at work are always in the first ones.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "1–400, default 40.",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int64"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "content": {
@@ -20472,6 +20588,15 @@
                   "items": {
                     "$ref": "#/components/schemas/RequestCard"
                   }
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -20538,6 +20663,63 @@
         }
       }
     },
+    "/api/v1/runs/find": {
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Looks for past requests with the assistant: a request of its own, private, that can only search and whose\nanswer is a list, one line per request: `- [title](/requests/ID): why it fits`. Follow it, stop it and\npay for it as for any other; it is in no list, and deleted like private requests are.",
+        "operationId": "findRequests",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FindRequestsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatedRun"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/runs/recent": {
       "get": {
         "tags": [
@@ -20580,6 +20762,181 @@
                   "items": {
                     "$ref": "#/components/schemas/RecentRequest"
                   }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/runs/search": {
+      "get": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "The requests that hold every word, in what was asked, the answer or the title of the topic; the last asked\nfirst.",
+        "operationId": "searchRequests",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "description": "Words that are all in the question, the answer or the title of the topic.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "before",
+            "in": "query",
+            "description": "Only requests asked before this: the `created_at` of the last one of the page before.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "1–100, default 20.",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FoundRequest"
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/runs/topics": {
+      "get": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Every topic the person asked about, whatever the cards beside the sphere show.",
+        "operationId": "listRequestTopics",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "description": "Only topics whose title or questions contain these words.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "states",
+            "in": "query",
+            "description": "Only topics at one of these states (those of a card), separated by commas.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/TopicSort"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          {
+            "name": "ascending",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int64"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "1–200, default 50.",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestTopics"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
@@ -24340,6 +24697,45 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Teaching"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tool-grants/{id}": {
+      "delete": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "revokeToolGrant",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolsDto"
                 }
               }
             }
@@ -30997,6 +31393,8 @@
           "arguments",
           "status",
           "can_remember",
+          "batch_id",
+          "search_missing",
           "expires_at",
           "created_at"
         ],
@@ -31004,9 +31402,14 @@
           "arguments": {
             "description": "Arguments of the call (secrets redacted)."
           },
+          "batch_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Those asked at the same time share it: one answer with `all` settles them."
+          },
           "can_remember": {
             "type": "boolean",
-            "description": "False when the answer counts for this call only: critical tools, and what is asked because of\nwhat the request read."
+            "description": "False when the answer counts for this call only: critical tools."
           },
           "created_at": {
             "type": "string",
@@ -31039,7 +31442,7 @@
               "string",
               "null"
             ],
-            "description": "`once`, `site`, `day` or `always` once answered."
+            "description": "`once`, `site`, `request`, `hour`, `day` or `always` once answered."
           },
           "risk": {
             "type": "string",
@@ -31048,6 +31451,10 @@
           "run_id": {
             "type": "string",
             "format": "uuid"
+          },
+          "search_missing": {
+            "type": "boolean",
+            "description": "The request keeps asking for addresses, and nothing lets it search the web here."
           },
           "site": {
             "type": [
@@ -34770,7 +35177,7 @@
               "null"
             ],
             "format": "uuid",
-            "description": "Continue this conversation (defaults to the most recent one)."
+            "description": "Continue this conversation. Without it the request stands alone, and the agent finds the topic it\nis about."
           },
           "model": {
             "oneOf": [
@@ -34783,9 +35190,28 @@
               }
             ]
           },
+          "near_context_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The topic of the request on screen: the message stays in it unless it is about something else\n(ADR-0116)."
+          },
           "new_topic": {
             "type": "boolean",
-            "description": "Start a new conversation (\"new topic\")."
+            "description": "The person asked for a new topic. One that exists is used only when it is the very same subject,\nand the `context.routed` event says so."
+          },
+          "private": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Private",
+                "description": "A private request (ADR-0118): nothing is learned from it, no list shows it, and its conversation\nis deleted some time after its last message. `with_memory`: answered with what is known of the\nperson; `blank`: the model gets nothing about them. What follows in that conversation is private\ntoo, without saying it again."
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "research": {
             "type": "boolean",
@@ -34990,6 +35416,10 @@
           "approve"
         ],
         "properties": {
+          "all": {
+            "type": "boolean",
+            "description": "The same answer for those asked at the same time (`batch_id`)."
+          },
           "approve": {
             "type": "boolean"
           },
@@ -34998,7 +35428,7 @@
               "string",
               "null"
             ],
-            "description": "`once` (default), `day` or `always`; `site` for an approval with a site. Only `once` is accepted\nfor critical tools."
+            "description": "How far it counts, for everything of the same kind (the tool; or, for `unknown_address`, any\naddress): `once` (default), `request` (until this request ends), `hour`, `day` or `always`.\n`site`, for an approval with a site: that site, until this request ends. Only `once` is accepted\nfor critical tools."
           }
         }
       },
@@ -36870,6 +37300,19 @@
           }
         }
       },
+      "FindRequestsRequest": {
+        "type": "object",
+        "required": [
+          "question"
+        ],
+        "properties": {
+          "question": {
+            "type": "string",
+            "description": "What the person remembers of the request, in their own words.",
+            "maxLength": 2000
+          }
+        }
+      },
       "Folder": {
         "type": "object",
         "required": [
@@ -37019,6 +37462,57 @@
             "type": "integer",
             "format": "int64",
             "minimum": 0
+          }
+        }
+      },
+      "FoundRequest": {
+        "type": "object",
+        "required": [
+          "run_id",
+          "conversation_id",
+          "question",
+          "state",
+          "excerpt",
+          "created_at"
+        ],
+        "properties": {
+          "context_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "conversation_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "excerpt": {
+            "type": "string",
+            "description": "The part of the answer, or of the question, around the first word found."
+          },
+          "question": {
+            "type": "string",
+            "description": "What was asked (at most 300 characters)."
+          },
+          "run_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "state": {
+            "type": "string",
+            "description": "As the `state` of a card."
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The title of its topic."
           }
         }
       },
@@ -43687,7 +44181,9 @@
           "steps_open",
           "cards_open",
           "cards_hours",
-          "learning"
+          "cards_private",
+          "learning",
+          "topics"
         ],
         "properties": {
           "cards_hours": {
@@ -43699,6 +44195,10 @@
             "type": "boolean",
             "description": "The cards of the requests are unfolded beside the sphere."
           },
+          "cards_private": {
+            "type": "boolean",
+            "description": "Private conversations have a card too, until they are deleted. Administrators can hide them for\neverybody (`GET /private-requests` says so)."
+          },
           "learning": {
             "type": "string",
             "description": "What the assistant does with what it learns from their requests: `instance` (as the instance\ndoes), `propose` or `off`."
@@ -43706,6 +44206,10 @@
           "steps_open": {
             "type": "boolean",
             "description": "The steps of a finished request are shown at the top of its answer."
+          },
+          "topics": {
+            "type": "string",
+            "description": "Whether requests are filed under topics by themselves: `instance` (as the instance does), `auto`,\n`propose` or `off`."
           }
         }
       },
@@ -43794,6 +44298,50 @@
           "high"
         ]
       },
+      "Private": {
+        "type": "string",
+        "description": "What a private request may use of the person.",
+        "enum": [
+          "with_memory",
+          "blank"
+        ]
+      },
+      "PrivateConversation": {
+        "type": "object",
+        "required": [
+          "conversation_id",
+          "private",
+          "last_at",
+          "deleted_at"
+        ],
+        "properties": {
+          "conversation_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "deleted_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When it is deleted, unless something is written in it before."
+          },
+          "last_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "private": {
+            "type": "string",
+            "description": "`with_memory` or `blank`."
+          },
+          "run_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Its last request, to open it again."
+          }
+        }
+      },
       "PrivateModeRequest": {
         "type": "object",
         "required": [
@@ -43802,6 +44350,58 @@
         "properties": {
           "on": {
             "type": "boolean"
+          }
+        }
+      },
+      "PrivateRequestCard": {
+        "type": "object",
+        "description": "How a conversation is private, and the time it has left.",
+        "required": [
+          "how",
+          "last_at",
+          "deleted_at"
+        ],
+        "properties": {
+          "deleted_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When it is deleted, unless something is written in it before."
+          },
+          "how": {
+            "type": "string",
+            "description": "`with_memory` or `blank`."
+          },
+          "last_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When its last message was sent: its time counts from there."
+          }
+        }
+      },
+      "PrivateRequests": {
+        "type": "object",
+        "description": "Private conversations (ADR-0118) that are still there.",
+        "required": [
+          "hours",
+          "listed",
+          "conversations"
+        ],
+        "properties": {
+          "conversations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PrivateConversation"
+            }
+          },
+          "hours": {
+            "type": "integer",
+            "format": "int32",
+            "description": "How long they stay after their last message.",
+            "minimum": 0
+          },
+          "listed": {
+            "type": "boolean",
+            "description": "Whether they may have a card among the others: administrators can hide them."
           }
         }
       },
@@ -45431,9 +46031,15 @@
           "status",
           "steps",
           "requests",
-          "created_at"
+          "created_at",
+          "asked_at"
         ],
         "properties": {
+          "asked_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the topic was last asked about: the cards are in this order, the last first."
+          },
           "context_id": {
             "type": [
               "string",
@@ -45463,6 +46069,17 @@
           },
           "plan": {
             "description": "The agent's plan, as in `GET /runs/{id}`."
+          },
+          "private": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PrivateRequestCard",
+                "description": "Set for a private conversation."
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "question": {
             "type": "string",
@@ -45526,6 +46143,99 @@
               "string",
               "null"
             ]
+          }
+        }
+      },
+      "RequestTopic": {
+        "type": "object",
+        "description": "A topic, with the request that matters now: the one that waits for the person, else the one at work,\nelse the last.",
+        "required": [
+          "id",
+          "title",
+          "run_id",
+          "conversation_id",
+          "question",
+          "state",
+          "requests",
+          "tokens",
+          "cost_micros",
+          "first_at",
+          "asked_at"
+        ],
+        "properties": {
+          "asked_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "context_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "conversation_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "cost_micros": {
+            "type": "integer",
+            "format": "int64",
+            "description": "What that cost, in millionths of the instance currency unit; 0 also when no price is known."
+          },
+          "first_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The topic, or the conversation of a request that is in none."
+          },
+          "question": {
+            "type": "string",
+            "description": "What was asked (at most 300 characters)."
+          },
+          "requests": {
+            "type": "integer",
+            "format": "int64",
+            "description": "How many requests the topic holds."
+          },
+          "run_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "state": {
+            "type": "string",
+            "description": "As the `state` of a card."
+          },
+          "title": {
+            "type": "string"
+          },
+          "tokens": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Tokens the models read and wrote for all of them, helpers included."
+          }
+        }
+      },
+      "RequestTopics": {
+        "type": "object",
+        "required": [
+          "total",
+          "topics"
+        ],
+        "properties": {
+          "topics": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RequestTopic"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64",
+            "description": "How many topics fit, on every page."
           }
         }
       },
@@ -46192,6 +46902,13 @@
           },
           "plan": {
             "description": "The agent's plan for multi-step work: `[{title, status}]`, status `pending`, `in_progress` or `done`."
+          },
+          "private": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Its conversation is private: `with_memory` or `blank` (ADR-0118)."
           },
           "question": {
             "type": [
@@ -49682,10 +50399,50 @@
           }
         }
       },
+      "ToolGrantDto": {
+        "type": "object",
+        "description": "Something allowed by an answer, for longer than its request (ADR-0117).",
+        "required": [
+          "id",
+          "kind"
+        ],
+        "properties": {
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "Absent: until it is taken back."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "description": "`addresses` (opening an address nobody gave) or `tool`."
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tool": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The tool, and its title, for `tool`."
+          }
+        }
+      },
       "ToolsDto": {
         "type": "object",
         "required": [
           "tools",
+          "grants",
           "halted",
           "instance_halted",
           "free"
@@ -49694,6 +50451,13 @@
           "free": {
             "type": "boolean",
             "description": "The assistant of this person acts without asking, except for what stays on the list of the\ninstance and for their own rules (ADR-0097)."
+          },
+          "grants": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ToolGrantDto"
+            },
+            "description": "What the person's answers allowed beyond one request, besides the rules of the tools."
           },
           "halted": {
             "type": "boolean",
@@ -49708,6 +50472,23 @@
             "items": {
               "$ref": "#/components/schemas/ToolDto"
             }
+          }
+        }
+      },
+      "TopicFiling": {
+        "type": "object",
+        "required": [
+          "instance",
+          "mode"
+        ],
+        "properties": {
+          "instance": {
+            "type": "string",
+            "description": "Whether requests are filed under topics by themselves for who chose nothing: `auto`, `propose` or\n`off`."
+          },
+          "mode": {
+            "type": "string",
+            "description": "What happens for this person."
           }
         }
       },
@@ -49768,6 +50549,18 @@
             "type": "string"
           }
         }
+      },
+      "TopicSort": {
+        "type": "string",
+        "description": "How the topics are sorted.",
+        "enum": [
+          "last_asked",
+          "first_asked",
+          "title",
+          "requests",
+          "tokens",
+          "cost"
+        ]
       },
       "Training": {
         "type": "object",
@@ -50649,6 +51442,12 @@
               "null"
             ]
           },
+          "cards_private": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
           "learning": {
             "type": [
               "string",
@@ -50659,6 +51458,12 @@
           "steps_open": {
             "type": [
               "boolean",
+              "null"
+            ]
+          },
+          "topics": {
+            "type": [
+              "string",
               "null"
             ]
           }

@@ -72,6 +72,7 @@
     "openLabel": "“{title}” açın: {state}",
     "new": "Yeni istek",
     "putAway": "“{title}” kaldırın",
+    "gone": "{time} silinecek",
     "step": "Adım {at} / {count}: {title}",
     "state": {
       "queued": "Sırasını bekliyor",
@@ -87,7 +88,10 @@
       "label": "“{title}” devam ediyor",
       "about": "Bir sonraki mesajınız, ne söylerse söylesin, bu konuyla devam eder.",
       "leave": "Bragnan'ın bir sonraki mesajınızın konusunu seçmesine izin verin."
-    }
+    },
+    "search": "Bir talebi kelimeleriyle bulun",
+    "noneFound": "Uygun talep bulunamadı.",
+    "more": "Daha eski talepleri gösterin"
   },
   "answer": {
     "title": "Cevap",
@@ -196,16 +200,23 @@
   "approval": {
     "title": "İzin ver: {title}?",
     "allow": "İzin Ver",
-    "site": "Bu istek için {site}'e izin ver",
     "deny": "Reddet",
-    "always": "Her zaman izin ver",
     "critical": "Kritik işlemler her seferinde sorar.",
     "status": {
       "approved": "İzin Verildi",
       "denied": "Reddedildi",
       "expired": "Süresi Doldu",
       "pending": "Bekliyor"
-    }
+    },
+    "titleSeveral": "İzin verin: {title}? (×{count})",
+    "allowAll": "Bunlara izin verin",
+    "request": "Bu istek sonlanana kadar",
+    "hour": "Bir saatliğine",
+    "always": "Her zaman",
+    "anyAddress": "Diğer seçenekler, site ne olursa olsun herhangi bir adresle ilgilidir.",
+    "sameAction": "Diğer seçenekler, bunu yapmak istediği her seferle ilgilidir.",
+    "oneByOne": "Tek tek",
+    "denyAll": "Bunları reddedin"
   },
   "inbox": {
     "approvals": "Cevabınızı bekliyor",
@@ -305,5 +316,33 @@
     "useAddress": "Yeni adresi kullan",
     "untrusted": "{host} adresindeki sunucu, sizin örneğiniz olduğunu kanıtlayamıyor. Kanıtlayana kadar ona hiçbir şey gönderilmez.",
     "signedOut": "Bu telefon {host} üzerinden çıkış yaptı. Devam etmek için tekrar eşleştirin."
+  },
+  "filed": {
+    "moved": "Bu başka bir şeyle ilgili, bu yüzden Bragnan bunu “{title}” başlıklı konunuzun altına ekledi.",
+    "openedNew": "Bu başka bir şeyle ilgili, bu yüzden Bragnan bunun için bir konu açtı: “{title}”.",
+    "joined": "“{title}” başlıklı konunuzun altına eklendi.",
+    "exists": "Bununla ilgili zaten bir konunuz var, “{title}”: talebiniz orada.",
+    "looksLike": "Bu, diğer konularınızdan birine benziyor: “{title}”.",
+    "looksNew": "Bu yeni bir konu gibi görünüyor.",
+    "putBack": "“{title}” altına geri koyun",
+    "keepApart": "Kendine ait bir konu verin",
+    "moveThere": "Oraya taşıyın",
+    "makeNew": "Bunun için bir konu açın"
+  },
+  "private": {
+    "start": "Özel",
+    "about": {
+      "with_memory": "Bragnan, sizin hakkınızda bildikleriyle yanıt verir ve bu konuşmadan hiçbir şey hatırlamaz.",
+      "blank": "Model sizin hakkınızda hiçbir şey bilmez: adınız, hafızanız, dosyalarınız, takviminiz hakkında hiçbir bilgisi yoktur. Bragnan bu konuşmadan hiçbir şey hatırlamaz."
+    },
+    "goes": "Konuşma, son mesajından {time} sonra silinir.",
+    "limits": "Modelin sağlayıcısı mesajlarınızı almaya devam eder. Bragnan'ın sözünüzle oluşturduğu veya gönderdiği şeyler kalır ve eklediğiniz dosyalar da öyle.",
+    "chip": {
+      "with_memory": "Özel",
+      "blank": "Özel, hafızasız"
+    },
+    "leave": "Bu özel konuşmadan ayrıl",
+    "deleteNow": "Şimdi sil",
+    "deleteSure": "Mesajlar, adımlar ve yanıtlar kalıcı olarak silinir. Hâlâ çalışan şeyler durdurulur."
   }
 }

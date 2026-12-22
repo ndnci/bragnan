@@ -9,7 +9,7 @@ use rustyline::error::ReadlineError;
 use serde_json::{Value, json};
 
 use crate::http::{Client, Refused, part};
-use crate::run::{End, Look, Run, follow};
+use crate::run::{End, Filed, Look, Run, follow};
 use crate::show::{Ink, choices, clean, short};
 use crate::store::{Store, private};
 use crate::things::{self, Out, json_text, pick, rows, text};
@@ -23,6 +23,71 @@ pub struct With {
     pub new: bool,
     pub deep: bool,
     pub model: Option<String>,
+    /// The conversation started with it is private.
+    pub private: Option<Private>,
+}
+
+/// What a private conversation may use of the person.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, clap::ValueEnum)]
+pub enum Private {
+    /// Answered with what Bragnan knows of you; nothing is remembered
+    Memory,
+    /// Nothing about you is given to the model
+    Blank,
+}
+
+impl Private {
+    /// As the API says it.
+    fn said(self) -> &'static str {
+        match self {
+            Self::Memory => "with_memory",
+            Self::Blank => "blank",
+        }
+    }
+}
+
+/// The private conversations that are still there, or deletes one or all of them.
+pub async fn private_talks(client: &mut Client, delete: Option<&str>, all: bool, out: Out) -> Result<()> {
+    const PATH: &str = "/api/v1/private-requests";
+    if all {
+        client.call(Method::DELETE, PATH, None).await?;
+        out.done(&json!({ "deleted": "all" }), "Deleted, all of them.");
+        return Ok(());
+    }
+    let there = client.get(PATH).await?;
+    let list = rows(&there["conversations"]);
+    if let Some(said) = delete {
+        let one = pick(list, said, "conversation_id", "conversation_id")?;
+        let id = text(one, "conversation_id");
+        client
+            .call(Method::DELETE, &format!("{PATH}/{}", part(id)), None)
+            .await?;
+        out.done(&json!({ "deleted": id }), "Deleted.");
+        return Ok(());
+    }
+    let table = list
+        .iter()
+        .map(|c| {
+            let how = if text(c, "private") == "blank" {
+                "blank"
+            } else {
+                "memory"
+            };
+            vec![
+                things::tail(text(c, "conversation_id")),
+                things::when(c, "last_at"),
+                things::when(c, "deleted_at"),
+                how.to_owned(),
+            ]
+        })
+        .collect();
+    out.list(
+        &there,
+        &["ID", "LAST MESSAGE", "DELETED", "HOW"],
+        table,
+        "No private conversation is left.",
+    );
+    Ok(())
 }
 
 /// How `ask` ended, for a script.
@@ -82,7 +147,7 @@ async fn say(
     }
     let mut body = json!({
         "text": message, "attachments": attachments, "new_topic": with.new, "research": with.deep,
-        "conversation_id": conversation,
+        "conversation_id": conversation, "private": with.private.map(Private::said),
     });
     if let Some(said) = &with.topic {
         body["context_id"] = topic(client, said).await?.0.into();
@@ -194,7 +259,9 @@ pub async fn once(client: &mut Client, said: &str, with: &With, detach: bool, ou
 const HELP: &str = "\
 /new            the next message starts a new topic
 /topic <name>   talk about this topic; without a name, let your assistant choose
+/move [topic]   file the last request under another topic; without a name, undo or accept what was said
 /attach <file>  send a file of this computer with the next message
+/private [blank]  a private conversation from the next message; blank: without anything about you
 /model <name>   the model of the next messages; without a name, your usual one
 /deep           the next message is a deep research
 /stop           stop the last request
@@ -237,6 +304,8 @@ struct Chat {
     conversation: Option<String>,
     last: Option<String>,
     proposed: Vec<String>,
+    /// Where the last message was filed by itself, or could be.
+    filed: Option<Filed>,
 }
 
 impl Chat {
@@ -246,8 +315,21 @@ impl Chat {
         match name {
             "quit" | "exit" | "q" => return Ok(false),
             "help" => said(HELP),
+            "private" => {
+                self.with.private = Some(match rest {
+                    "" | "memory" => Private::Memory,
+                    "blank" => Private::Blank,
+                    _ => bail!("/private, or /private blank"),
+                });
+                self.with.new = true;
+                self.with.topic = None;
+                said(
+                    "The next message starts a private conversation: it is deleted by itself. /new leaves it.",
+                );
+            }
             "new" => {
                 self.with.new = true;
+                self.with.private = None;
                 self.with.topic = None;
                 said("The next message starts a new topic.");
             }
@@ -260,6 +342,23 @@ impl Chat {
                 self.with.topic = Some(id);
                 self.with.new = false;
                 said(&format!("About “{title}”."));
+            }
+            "move" => {
+                let id = self.last.as_deref().context("nothing was asked here yet")?;
+                let to = match (rest.is_empty(), &self.filed) {
+                    (false, _) => match topic(client, rest).await {
+                        Ok((topic, _)) => json!({ "context_id": topic }),
+                        // Not one of theirs: a new one.
+                        Err(_) => json!({ "title": rest }),
+                    },
+                    (true, Some(filed)) => filed.back(),
+                    (true, None) => bail!("say where: /move TOPIC"),
+                };
+                let moved = client
+                    .post(&format!("/api/v1/runs/{}/topic", part(id)), &to)
+                    .await?;
+                self.filed = None;
+                said(&format!("Now under “{}”.", clean(text(&moved, "title"))));
             }
             "attach" => {
                 let path = Path::new(rest);
@@ -316,6 +415,10 @@ impl Chat {
         };
         let (run, end): (Run, End) = follow(client, &id, &look).await?;
         self.proposed = choices(&run.text, &self.locale);
+        if let Some(filed) = &run.filed {
+            eprintln!("{}", ink.quiet(&filed.said()));
+        }
+        self.filed.clone_from(&run.filed);
         match end {
             End::Left => eprintln!("\n{}", ink.quiet("It goes on. /stop stops it.")),
             End::Waits => eprintln!("{}", ink.quiet("It waits for you: bragnan inbox --answer")),
@@ -336,6 +439,7 @@ pub async fn chat(client: &mut Client, store: &Store, with: With, ink: Ink) -> R
         conversation: None,
         last: None,
         proposed: Vec::new(),
+        filed: None,
     };
     if let Some(said) = chat.with.topic.take() {
         chat.with.topic = Some(topic(client, &said).await?.0);

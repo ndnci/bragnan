@@ -19,7 +19,7 @@ use bragnan_notify::text::{ChatTexts, fill, texts};
 use bragnan_views::Shows;
 use uuid::Uuid;
 
-use crate::approvals::{self, Remember};
+use crate::approvals::{self, Answer, Remember};
 use crate::runs::{self, StartRun};
 
 fn words(locale: &str) -> &'static ChatTexts {
@@ -204,7 +204,8 @@ fn explicit_code(text: &str) -> bool {
 
 /// Starts a run for a message from a linked chat, like a message typed in the app.
 ///
-/// `follows`: the run whose question it answers; it goes on in the same conversation and subject.
+/// `follows`: the run whose question it answers; it goes on in the same conversation and subject. Any
+/// other message goes on with the chat's own conversation: nobody opens a request there.
 async fn start(
     db: &Db,
     clients: &Clients,
@@ -213,7 +214,23 @@ async fn start(
     follows: Option<Place>,
 ) -> Result<(), Error> {
     let scope = link.scope();
-    let (conversation_id, context_id) = follows.map_or((None, None), |(c, x)| (Some(c), x));
+    let (conversation_id, context_id) = match follows {
+        Some((conversation, topic)) => (Some(conversation), topic),
+        None => {
+            let mut tx = db.scoped(scope).await?;
+            let last: Option<Uuid> = sqlx::query_scalar(
+                "SELECT r.conversation_id FROM chat_runs c JOIN runs r ON r.id = c.run_id
+                   JOIN conversations v ON v.id = r.conversation_id AND v.archived_at IS NULL
+                 WHERE c.link_id = $1 ORDER BY r.created_at DESC LIMIT 1",
+            )
+            .bind(link.id)
+            .fetch_optional(&mut *tx)
+            .await
+            .map_err(db_err)?;
+            tx.commit().await.map_err(db_err)?;
+            (last, None)
+        }
+    };
     let run = match runs::start(
         db,
         scope,
@@ -365,8 +382,14 @@ async fn answer_approval(
     if !link.approvals {
         return Ok(w.approvals_off.into());
     }
-    // Scoped to the chat's owner: an approval of anyone else is not found.
-    match approvals::decide(db, link.scope(), id, approve, Remember::Once, None).await {
+    // Scoped to the chat's owner: an approval of anyone else is not found. The message listed those asked
+    // at the same time: the answer is for all of them.
+    let answer = Answer {
+        approve,
+        remember: Remember::Once,
+        all: true,
+    };
+    match approvals::answer(db, link.scope(), id, answer, None).await {
         Ok(a) => {
             let line = if approve { w.allowed_line } else { w.denied_line };
             let text = fill(line, &[("summary", &a.summary)]);
@@ -475,10 +498,18 @@ pub async fn relay(db: &Db, clients: &Clients) -> Result<u64, Error> {
     }
 
     let waiting: Vec<Waiting> = sqlx::query_as(
-        "SELECT a.id, c.link_id, a.summary, u.locale
+        // Those asked at the same time make one message, of the first that still waits.
+        "SELECT a.id, c.link_id,
+                (SELECT string_agg(b.summary, E'\n' ORDER BY b.created_at, b.id) FROM approvals b
+                  WHERE coalesce(b.batch_id, b.id) = coalesce(a.batch_id, a.id) AND b.status = 'pending'),
+                u.locale
          FROM approvals a JOIN chat_runs c ON c.run_id = a.run_id JOIN users u ON u.id = c.user_id
          WHERE a.status = 'pending' AND a.expires_at > now()
-           AND NOT EXISTS (SELECT 1 FROM chat_prompts p WHERE p.approval_id = a.id)
+           AND NOT EXISTS (SELECT 1 FROM chat_prompts p JOIN approvals b ON b.id = p.approval_id
+                            WHERE coalesce(b.batch_id, b.id) = coalesce(a.batch_id, a.id))
+           AND NOT EXISTS (SELECT 1 FROM approvals b
+                            WHERE b.batch_id = a.batch_id AND b.status = 'pending'
+                              AND (b.created_at, b.id) < (a.created_at, a.id))
          ORDER BY a.created_at LIMIT 50",
     )
     .fetch_all(db.system())

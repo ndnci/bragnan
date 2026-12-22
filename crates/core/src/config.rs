@@ -150,6 +150,42 @@ impl RequestLimits {
     }
 }
 
+/// How long private conversations may stay after their last message, in hours: an hour, a day, a week or
+/// thirty days.
+pub const PRIVATE_HOURS: [u32; 4] = [1, 24, 168, 720];
+
+/// Whether requests are filed under topics by themselves (ADR-0116).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, serde::Serialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Filing {
+    /// Each request joins the topic it is about, or opens one; the person is told and can undo it.
+    #[default]
+    Auto,
+    /// It stays with what is on screen, and the other topic is proposed.
+    Propose,
+    /// It stays with what is on screen.
+    Off,
+}
+
+impl Filing {
+    pub fn parse(s: &str) -> Option<Self> {
+        match s.trim() {
+            "auto" => Some(Self::Auto),
+            "propose" => Some(Self::Propose),
+            "off" => Some(Self::Off),
+            _ => None,
+        }
+    }
+
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Auto => "auto",
+            Self::Propose => "propose",
+            Self::Off => "off",
+        }
+    }
+}
+
 /// What the assistant does with what it learns from a request (ADR-0095, ADR-0108), from the most
 /// careful to the freest.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
@@ -293,6 +329,13 @@ pub struct Config {
     pub install_kits: Vec<String>,
     /// What the assistant does with what it learns (`BRAGNAN_LEARNING`: `mode`, `off`, `propose`, `apply` or `all`).
     pub learning: LearningRule,
+    /// Whether requests are filed under topics by themselves, for who chose nothing.
+    pub topics: Filing,
+    /// Hours a private conversation stays after its last message (ADR-0118).
+    pub private_hours: u32,
+    /// Whether private conversations have a card among the others (`BRAGNAN_PRIVATE_LISTED`, `on` or `off`):
+    /// each person can still hide theirs.
+    pub private_listed: bool,
     /// What one request may use (`BRAGNAN_REQUEST_*`), and a deep research (`BRAGNAN_RESEARCH_*`).
     pub requests: RequestLimits,
     /// Where to read the signed release manifest (`BRAGNAN_UPDATE_MANIFEST_URL`); `None`: update
@@ -1306,6 +1349,30 @@ impl Config {
                 reason: "must be mode, off, propose, apply or all".into(),
             })?,
         };
+        let topics = match get("BRAGNAN_TOPICS").as_deref().map(str::trim) {
+            None | Some("") => Filing::default(),
+            Some(value) => Filing::parse(value).ok_or_else(|| ConfigError::Invalid {
+                key: "BRAGNAN_TOPICS",
+                reason: "must be auto, propose or off".into(),
+            })?,
+        };
+        let private_hours: u32 = parse_or(&get, "BRAGNAN_PRIVATE_HOURS", 24)?;
+        if !PRIVATE_HOURS.contains(&private_hours) {
+            return Err(ConfigError::Invalid {
+                key: "BRAGNAN_PRIVATE_HOURS",
+                reason: "must be 1, 24, 168 or 720".into(),
+            });
+        }
+        let private_listed = match get("BRAGNAN_PRIVATE_LISTED").as_deref().map(str::trim) {
+            None | Some("" | "on") => true,
+            Some("off") => false,
+            Some(_) => {
+                return Err(ConfigError::Invalid {
+                    key: "BRAGNAN_PRIVATE_LISTED",
+                    reason: "must be on or off".into(),
+                });
+            }
+        };
         let usage_detail_days: u32 = parse_or(&get, "BRAGNAN_USAGE_DETAIL_DAYS", 90)?;
         if usage_detail_days < 62 {
             return Err(ConfigError::Invalid {
@@ -1593,6 +1660,9 @@ impl Config {
             install_mode,
             install_kits,
             learning,
+            topics,
+            private_hours,
+            private_listed,
             requests: RequestLimits::from_env(&get)?,
             updates,
             trust_proxy_headers,

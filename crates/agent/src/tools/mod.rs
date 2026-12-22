@@ -57,7 +57,7 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use bragnan_core::access::Capabilities;
-use bragnan_core::config::{Learning, LearningRule};
+use bragnan_core::config::{Filing, Learning, LearningRule};
 use bragnan_core::error::Error;
 use bragnan_db::{Db, Scope};
 use bragnan_providers::{BoxFuture, ToolSpec};
@@ -254,6 +254,12 @@ pub trait Tool: Send + Sync {
         Box::pin(async { None })
     }
 
+    /// What the call is about, by the name the person knows it by, for a tool whose arguments are
+    /// identifiers (the title of the task to delete): shown instead of them. Default: none.
+    fn approval_about<'a>(&'a self, _ctx: &'a ToolCtx, _args: &'a Value) -> BoxFuture<'a, Option<String>> {
+        Box::pin(async { None })
+    }
+
     /// The whole request in the person's language, for a tool whose arguments are code words and
     /// not something to read: shown instead of its title, its arguments and its note. It says
     /// everything the arguments do. Default: none, the arguments are shown as they are.
@@ -324,6 +330,7 @@ pub struct Registry {
     browsers: Option<bragnan_sandbox::client::SandboxClient>,
     /// What the instance does with what is learned (ADR-0095).
     learning: Option<LearningRule>,
+    filing: Filing,
     /// What the instance has besides the sandbox (ADR-0111).
     setup: crate::feature_requests::Setup,
 }
@@ -376,6 +383,21 @@ impl Registry {
     pub fn without(&self, names: &[&str]) -> Self {
         let mut r = self.clone();
         r.tools.retain(|name, _| !names.contains(name));
+        r
+    }
+
+    /// The tools of a private request (ADR-0118).
+    pub fn for_private(&self, private: crate::private::Private, attached: bool) -> Self {
+        let mut r = self.clone();
+        r.tools.retain(|name, _| private.offers(name, attached));
+        r
+    }
+
+    /// The only tools of a request that looks for the person's past ones (ADR-0119).
+    pub fn for_finding(&self) -> Self {
+        let mut r = self.clone();
+        r.tools
+            .retain(|name, _| crate::requests::FINDING_TOOLS.contains(name));
         r
     }
 
@@ -624,6 +646,16 @@ impl Registry {
     }
 
     /// What the instance does with what is learned; `Off` for a registry never told.
+    /// Whether requests are filed under topics by themselves, for who chose nothing (ADR-0116).
+    pub fn with_filing(mut self, filing: Filing) -> Self {
+        self.filing = filing;
+        self
+    }
+
+    pub fn filing(&self) -> Filing {
+        self.filing
+    }
+
     pub fn learning(&self) -> LearningRule {
         self.learning.unwrap_or(Learning::Off.into())
     }
@@ -708,6 +740,7 @@ impl Registry {
         let mut r = Self::default();
         for t in builtin::all()
             .into_iter()
+            .chain(crate::requests::all())
             .chain(memory::all())
             .chain(tasks::all())
             .chain(automations::all())
@@ -787,6 +820,7 @@ mod tests {
         assert_eq!(
             r.defs().count(),
             builtin::all().len()
+                + crate::requests::all().len()
                 + memory::all().len()
                 + tasks::all().len()
                 + automations::all().len()

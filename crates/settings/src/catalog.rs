@@ -743,6 +743,33 @@ pub const UNITS: &[Unit] = &[
         )
         .or("mode")],
     ),
+    alone(
+        "topics",
+        Group::Models,
+        &[field(
+            "value",
+            "BRAGNAN_TOPICS",
+            Kind::Choice(&["auto", "propose", "off"]),
+        )
+        .or("auto")],
+    ),
+    // How long a private conversation stays after its last message (ADR-0118).
+    alone(
+        "private_hours",
+        Group::Models,
+        &[field(
+            "value",
+            "BRAGNAN_PRIVATE_HOURS",
+            Kind::Choice(&["1", "24", "168", "720"]),
+        )
+        .or("24")],
+    ),
+    // Whether private conversations have a card among the others until then.
+    alone(
+        "private_listed",
+        Group::Models,
+        &[field("value", "BRAGNAN_PRIVATE_LISTED", Kind::Choice(&["on", "off"])).or("on")],
+    ),
     // What one request may use before it waits for the person (ADR-0098).
     alone(
         "request_limits",

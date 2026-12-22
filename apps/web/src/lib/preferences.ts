@@ -15,7 +15,7 @@ type Preferences = Me["user"]["preferences"];
 function usePreference<K extends keyof Preferences>(
   name: K,
   otherwise: Preferences[K],
-): [Preferences[K], (value: Preferences[K]) => void] {
+): [Preferences[K], (value: Preferences[K], options?: { onSuccess?: () => void }) => void] {
   const qc = useQueryClient();
   const notify = useNotify();
   const value = useMe().data?.user.preferences?.[name] ?? otherwise;
@@ -47,10 +47,24 @@ export const useStepsOpen = () => usePreference("steps_open", false);
 /** Whether the cards of the requests are unfolded beside the sphere. */
 export const useCardsOpen = () => usePreference("cards_open", true);
 
-/** How long the card of a request that ended stays once read, in hours: what the server takes. */
-export const CARD_HOURS = [1, 6, 24, 72, 168] as const;
-export const useCardHours = () => usePreference("cards_hours", 24);
+/** Whether private conversations have a card among the others: the server gives the cards accordingly. */
+export function useCardsPrivate(): [boolean, (shown: boolean) => void] {
+  const qc = useQueryClient();
+  const [shown, set] = usePreference("cards_private", true);
+  return [
+    shown,
+    (value) => set(value, { onSuccess: () => void qc.invalidateQueries({ queryKey: ["runs", "board"] }) }),
+  ];
+}
+
+/** How long the card of a request that ended stays once read, in hours: what the server takes. 0: for good. */
+export const CARD_HOURS = [1, 6, 24, 72, 168, 720, 2160, 0] as const;
+export const useCardHours = () => usePreference("cards_hours", 0);
 
 /** What Bragnan does with what it learns: as the instance decides, or more careful. */
 export const LEARNING = ["instance", "propose", "off"] as const;
 export const useLearning = () => usePreference("learning", "instance");
+
+/** Whether requests are filed under topics by themselves (ADR-0116). */
+export const TOPIC_FILING = ["instance", "auto", "propose", "off"] as const;
+export const useTopicFiling = () => usePreference("topics", "instance");

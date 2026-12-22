@@ -16,6 +16,7 @@ use uuid::Uuid;
 
 use crate::events;
 use crate::model_choice::{self, ChosenBy, Refusal};
+use crate::private::Private;
 use crate::protocol::{EventType, RunStatus};
 use crate::{RUN_JOB_KIND, RUN_QUEUE};
 
@@ -77,6 +78,10 @@ pub struct Run {
     pub conclude: bool,
     /// The step of the main agent a helper works for.
     pub parent_step_id: Option<Uuid>,
+    /// How its conversation is private (`with_memory`, `blank`), if it is.
+    pub private: Option<String>,
+    /// `find`: it looks for past requests of the person (ADR-0119).
+    pub purpose: Option<String>,
     #[serde(with = "time::serde::rfc3339")]
     pub created_at: OffsetDateTime,
     #[serde(with = "time::serde::rfc3339::option")]
@@ -127,7 +132,8 @@ const RUN_COLUMNS: &str = "id, workspace_id, agent_id, conversation_id, input_me
      (SELECT coalesce(sum(x.cost_micros), 0)::bigint FROM runs x WHERE x.id = runs.id OR x.parent_run_id = runs.id)
          AS spent_micros,
      time_limit_min, research, research_reason, rounds, worked_ms, conclude, parent_step_id,
-     created_at, started_at, finished_at";
+     (SELECT v.private FROM conversations v WHERE v.id = runs.conversation_id) AS private,
+     purpose, created_at, started_at, finished_at";
 
 #[derive(Debug, Clone, Serialize, sqlx::FromRow)]
 pub struct Message {
@@ -168,12 +174,15 @@ pub struct Conversation {
 #[derive(Debug, Clone, Default)]
 pub struct StartRun {
     pub text: String,
-    /// Continue this conversation. When absent the most recent one is continued.
+    /// Continue this conversation. When absent, the request stands alone: the router finds what it
+    /// is about.
     pub conversation_id: Option<Uuid>,
-    /// Force a new conversation (the composer's "new topic").
+    /// The composer's "new topic": a topic of its own, unless there is one about the very same thing.
     pub new_topic: bool,
     /// Work in this context (the user picked a topic); otherwise the router decides.
     pub context_id: Option<Uuid>,
+    /// The topic of the request on screen: it stays there unless it is about something else.
+    pub near_context_id: Option<Uuid>,
     /// Started by an automation: (automation, automation run). At most one agent run per
     /// automation run: a second start returns `Conflict`.
     pub automation: Option<(Uuid, Uuid)>,
@@ -192,6 +201,10 @@ pub struct StartRun {
     pub budget_micros: Option<i64>,
     /// How long it may work, in minutes.
     pub time_limit_min: Option<i32>,
+    /// A private request (ADR-0118). What follows in its conversation is private too.
+    pub private: Option<Private>,
+    /// It only looks for the person's past requests, with [`crate::requests::FINDING_TOOLS`] (ADR-0119).
+    pub finding: bool,
 }
 
 /// Checks the budget and the time a person gives a request.
@@ -301,8 +314,9 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     let existing = match (input.conversation_id, input.new_topic) {
         (_, true) => None,
         (Some(id), false) => {
-            let (id, imported): (Uuid, bool) = sqlx::query_as(
-                "SELECT id, imported_from IS NOT NULL FROM conversations WHERE id = $1 AND archived_at IS NULL",
+            let (id, imported, private): (Uuid, bool, Option<String>) = sqlx::query_as(
+                "SELECT id, imported_from IS NOT NULL, private FROM conversations
+                 WHERE id = $1 AND archived_at IS NULL AND forget_at IS NULL",
             )
             .bind(id)
             .fetch_optional(&mut *tx)
@@ -316,19 +330,15 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
                     "An imported conversation is read only: start a new one.",
                 ));
             }
-            Some(id)
+            let private = private.as_deref().and_then(Private::parse);
+            // Private in another way than the conversation on screen: one of its own.
+            (input.private.is_none() || input.private == private).then_some((id, private))
         }
-        (None, false) => sqlx::query_scalar::<_, Uuid>(
-            "SELECT id FROM conversations WHERE user_id = $1 AND archived_at IS NULL AND imported_from IS NULL
-             ORDER BY updated_at DESC LIMIT 1",
-        )
-        .bind(scope.user_id)
-        .fetch_optional(&mut *tx)
-        .await
-        .map_err(db_err)?,
+        (None, false) => None,
     };
+    let private = existing.map_or(input.private, |(_, private)| private);
     let conversation_id = match existing {
-        Some(id) => {
+        Some((id, _)) => {
             sqlx::query("UPDATE conversations SET updated_at = now() WHERE id = $1")
                 .bind(id)
                 .execute(&mut *tx)
@@ -339,7 +349,8 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
         None => {
             let id = new_id();
             sqlx::query(
-                "INSERT INTO conversations (id, tenant_id, workspace_id, user_id, agent_id, title) VALUES ($1, $2, $3, $4, $5, $6)",
+                "INSERT INTO conversations (id, tenant_id, workspace_id, user_id, agent_id, title, private)
+                 VALUES ($1, $2, $3, $4, $5, $6, $7)",
             )
             .bind(id)
             .bind(scope.tenant_id)
@@ -347,6 +358,7 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
             .bind(scope.user_id)
             .bind(agent_id)
             .bind(title_from(text))
+            .bind(private.map(Private::as_str))
             .execute(&mut *tx)
             .await
             .map_err(db_err)?;
@@ -356,7 +368,13 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
 
     let message_id = new_id();
     let run_id = new_id();
-    if let Some(c) = input.context_id {
+    // A private request belongs to no topic.
+    let (topic, near) = match private {
+        Some(_) => (None, None),
+        None => (input.context_id, input.near_context_id),
+    };
+    for (field, c) in [("context_id", topic), ("near_context_id", near)] {
+        let Some(c) = c else { continue };
         let ok: bool = sqlx::query_scalar(
             "SELECT EXISTS (SELECT 1 FROM contexts WHERE id = $1 AND user_id = $2 AND merged_into IS NULL)",
         )
@@ -366,19 +384,20 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
         .await
         .map_err(db_err)?;
         if !ok {
-            return Err(Error::field("context_id", "invalid"));
+            return Err(Error::field(field, "invalid"));
         }
     }
-    // In private mode the message is ephemeral: never remembered, deleted after a day.
+    // A private request, or one of a person in private mode: never remembered, and deleted.
     sqlx::query(
         "INSERT INTO messages (id, tenant_id, conversation_id, user_id, role, content, ephemeral)
-         VALUES ($1, $2, $3, $4, 'user', $5, (SELECT private_mode FROM users WHERE id = $4))",
+         VALUES ($1, $2, $3, $4, 'user', $5, $6 OR (SELECT private_mode FROM users WHERE id = $4))",
     )
     .bind(message_id)
     .bind(scope.tenant_id)
     .bind(conversation_id)
     .bind(scope.user_id)
     .bind(text)
+    .bind(private.is_some())
     .execute(&mut *tx)
     .await
     .map_err(db_err)?;
@@ -386,8 +405,8 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
         "INSERT INTO runs (id, tenant_id, workspace_id, user_id, agent_id, conversation_id, input_message_id, context_id,
                            trigger, automation_id, automation_run_id, shows_guides,
                            chosen_provider_id, chosen_model, model_chosen_by, choice_workspace_id,
-                           research, budget_micros, time_limit_min)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19)
+                           research, budget_micros, time_limit_min, near_context_id, new_topic, purpose)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22)
          RETURNING {RUN_COLUMNS}"
     )))
     .bind(run_id)
@@ -397,7 +416,7 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     .bind(agent_id)
     .bind(conversation_id)
     .bind(message_id)
-    .bind(input.context_id)
+    .bind(topic)
     .bind(if input.automation.is_some() { "automation" } else { "user" })
     .bind(input.automation.map(|a| a.0))
     .bind(input.automation.map(|a| a.1))
@@ -409,6 +428,9 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     .bind(input.research.then_some("person"))
     .bind(input.budget_micros)
     .bind(input.time_limit_min)
+    .bind(near)
+    .bind(input.new_topic)
+    .bind(input.finding.then_some(crate::requests::FIND))
     .fetch_one(&mut *tx)
     .await
     .map_err(db_err)?;
@@ -563,7 +585,11 @@ pub async fn get(tx: &mut Tx, id: Uuid) -> Result<Run, Error> {
 
 pub async fn list(tx: &mut Tx, conversation_id: Option<Uuid>, limit: i64) -> Result<Vec<Run>, Error> {
     sqlx::query_as::<_, Run>(sqlx::AssertSqlSafe(format!(
-        "SELECT {RUN_COLUMNS} FROM runs WHERE ($1::uuid IS NULL OR conversation_id = $1)
+        "SELECT {RUN_COLUMNS} FROM runs
+         WHERE CASE WHEN $1::uuid IS NULL
+                    THEN NOT EXISTS (SELECT 1 FROM conversations v
+                                      WHERE v.id = runs.conversation_id AND v.private IS NOT NULL)
+                    ELSE conversation_id = $1 END
          ORDER BY created_at DESC LIMIT $2"
     )))
     .bind(conversation_id)
@@ -599,7 +625,7 @@ pub async fn recent(tx: &mut Tx, search: Option<&str>, limit: i64) -> Result<Vec
                 r.context_id, c.title AS context_title, r.created_at
          FROM runs r
          JOIN messages m ON m.id = r.input_message_id
-         JOIN conversations cv ON cv.id = r.conversation_id AND cv.archived_at IS NULL
+         JOIN conversations cv ON cv.id = r.conversation_id AND cv.archived_at IS NULL AND cv.private IS NULL
          LEFT JOIN contexts c ON c.id = r.context_id
          WHERE r.parent_run_id IS NULL AND r.trigger IN ('user', 'channel')
            AND ($1::text IS NULL OR m.content ILIKE $1 ESCAPE '\\')
@@ -608,6 +634,18 @@ pub async fn recent(tx: &mut Tx, search: Option<&str>, limit: i64) -> Result<Vec
     .bind(pattern)
     .bind(limit.clamp(1, 100))
     .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)
+}
+
+/// Whether files came with a message of the conversation.
+pub async fn has_attachments(tx: &mut Tx, conversation_id: Uuid) -> Result<bool, Error> {
+    sqlx::query_scalar(
+        "SELECT EXISTS (SELECT 1 FROM message_attachments a JOIN messages m ON m.id = a.message_id
+                         WHERE m.conversation_id = $1)",
+    )
+    .bind(conversation_id)
+    .fetch_one(&mut **tx)
     .await
     .map_err(db_err)
 }
@@ -628,8 +666,8 @@ pub async fn question(tx: &mut Tx, run: &Run) -> Result<Option<Message>, Error> 
 
 pub async fn conversations(tx: &mut Tx, limit: i64) -> Result<Vec<Conversation>, Error> {
     sqlx::query_as::<_, Conversation>(
-        "SELECT id, title, imported_from, created_at, updated_at FROM conversations WHERE archived_at IS NULL
-         ORDER BY updated_at DESC LIMIT $1",
+        "SELECT id, title, imported_from, created_at, updated_at FROM conversations
+         WHERE archived_at IS NULL AND private IS NULL ORDER BY updated_at DESC LIMIT $1",
     )
     .bind(limit.clamp(1, 200))
     .fetch_all(&mut **tx)
@@ -654,10 +692,12 @@ pub async fn messages(tx: &mut Tx, conversation_id: Uuid, limit: i64) -> Result<
 /// What was said in a run's conversation up to its own request, oldest first. Later messages are other
 /// requests', even when this run starts or goes on after them; instructions given while it works reach
 /// the model through its transcript.
-pub async fn history(tx: &mut Tx, run: &Run, limit: i64) -> Result<Vec<Message>, Error> {
+pub async fn history(tx: &mut Tx, run: &Run, topic: Option<Uuid>, limit: i64) -> Result<Vec<Message>, Error> {
     let mut rows = sqlx::query_as::<_, Message>(sqlx::AssertSqlSafe(format!(
         "SELECT {MESSAGE_COLUMNS} FROM messages
-         WHERE conversation_id = $1 AND (run_id IS DISTINCT FROM $2 OR id = $3)
+         WHERE (conversation_id = $1 OR (context_id = $5 AND NOT EXISTS (
+                  SELECT 1 FROM conversations v WHERE v.id = messages.conversation_id AND v.imported_from IS NOT NULL)))
+           AND (run_id IS DISTINCT FROM $2 OR id = $3)
            AND created_at <= coalesce((SELECT i.created_at FROM messages i WHERE i.id = $3), 'infinity')
          ORDER BY created_at DESC, id DESC LIMIT $4"
     )))
@@ -665,6 +705,7 @@ pub async fn history(tx: &mut Tx, run: &Run, limit: i64) -> Result<Vec<Message>,
     .bind(run.id)
     .bind(run.input_message_id)
     .bind(limit)
+    .bind(topic)
     .fetch_all(&mut **tx)
     .await
     .map_err(db_err)?;
@@ -682,13 +723,18 @@ pub enum Unanswered {
 }
 
 /// The other requests of a run's conversation that have no answer: neither is this one's to do.
-pub async fn unanswered(tx: &mut Tx, run: &Run) -> Result<HashMap<Uuid, Unanswered>, Error> {
+pub async fn unanswered(
+    tx: &mut Tx,
+    run: &Run,
+    topic: Option<Uuid>,
+) -> Result<HashMap<Uuid, Unanswered>, Error> {
     let rows: Vec<(Uuid, bool)> = sqlx::query_as(
         "SELECT id, status = 'cancelled' FROM runs
-         WHERE conversation_id = $1 AND id <> $2 AND status NOT IN ('succeeded', 'failed')",
+         WHERE (conversation_id = $1 OR context_id = $3) AND id <> $2 AND status NOT IN ('succeeded', 'failed')",
     )
     .bind(run.conversation_id)
     .bind(run.id)
+    .bind(topic)
     .fetch_all(&mut **tx)
     .await
     .map_err(db_err)?;
@@ -734,7 +780,7 @@ async fn status_for_update(tx: &mut Tx, id: Uuid) -> Result<RunStatus, Error> {
     Ok(RunStatus::parse(&status).unwrap_or(RunStatus::Failed))
 }
 
-async fn set_status(
+pub(crate) async fn set_status(
     tx: &mut Tx,
     scope: Scope,
     id: Uuid,

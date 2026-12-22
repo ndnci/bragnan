@@ -18,6 +18,12 @@ use Way::{Api, Command, Screen};
 pub const PLACES: &[(&str, Way)] = &[
     ("/", Command("chat")),
     ("/requests/{id}", Command("requests follow <request>")),
+    ("/requests", Command("requests topics")),
+    ("/requests/table", Command("requests topics")),
+    ("/requests/cards", Command("requests topics")),
+    ("/requests/canvas", Command("requests topics --sort requests")),
+    ("/requests/search", Command("requests search <words>")),
+    ("/requests/find", Command("requests find <what you remember>")),
     ("/requests/{id}/details", Api("GET /runs/{id}/events")),
     ("/requests/{id}/answer", Command("requests follow <request>")),
     ("/inbox", Command("inbox")),

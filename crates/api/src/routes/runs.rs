@@ -15,6 +15,7 @@ use axum::{
 use bragnan_agent::{
     events::{self, RunEvent},
     hub::HubMessage,
+    private::{self, Private},
     protocol::DELTA_EVENT,
     runs::{self, Conversation, Message, Run, StartRun},
 };
@@ -35,13 +36,18 @@ use crate::{
 pub struct CreateRunRequest {
     /// What the user asked, as typed in the composer.
     pub text: String,
-    /// Continue this conversation (defaults to the most recent one).
+    /// Continue this conversation. Without it the request stands alone, and the agent finds the topic it
+    /// is about.
     pub conversation_id: Option<Uuid>,
-    /// Start a new conversation ("new topic").
+    /// The person asked for a new topic. One that exists is used only when it is the very same subject,
+    /// and the `context.routed` event says so.
     #[serde(default)]
     pub new_topic: bool,
     /// Work in this context (topic); without it the agent files the message itself.
     pub context_id: Option<Uuid>,
+    /// The topic of the request on screen: the message stays in it unless it is about something else
+    /// (ADR-0116).
+    pub near_context_id: Option<Uuid>,
     /// Files to attach (upload them to Files first). At most 10.
     #[serde(default)]
     pub attachments: Vec<Uuid>,
@@ -66,6 +72,11 @@ pub struct CreateRunRequest {
     pub budget_micros: Option<i64>,
     /// How long it may work, in minutes (1 to 10080), time paused or waiting not counted.
     pub time_limit_min: Option<i32>,
+    /// A private request (ADR-0118): nothing is learned from it, no list shows it, and its conversation
+    /// is deleted some time after its last message. `with_memory`: answered with what is known of the
+    /// person; `blank`: the model gets nothing about them. What follows in that conversation is private
+    /// too, without saying it again.
+    pub private: Option<Private>,
 }
 
 #[derive(Deserialize, ToSchema)]
@@ -133,6 +144,8 @@ pub struct RunDto {
     pub started_at: Option<String>,
     #[schema(format = DateTime)]
     pub finished_at: Option<String>,
+    /// Its conversation is private: `with_memory` or `blank` (ADR-0118).
+    pub private: Option<String>,
     /// What was asked, in the answer to `GET /runs/{id}` only (opening a request by its address).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub question: Option<String>,
@@ -178,6 +191,7 @@ impl From<Run> for RunDto {
             created_at: rfc3339(r.created_at),
             started_at: r.started_at.map(rfc3339),
             finished_at: r.finished_at.map(rfc3339),
+            private: r.private,
             question: None,
             attachments: None,
         }
@@ -287,6 +301,7 @@ pub async fn create(
         StartRun {
             text: req.text,
             conversation_id: req.conversation_id,
+            near_context_id: req.near_context_id,
             new_topic: req.new_topic,
             context_id: req.context_id,
             automation: None,
@@ -297,6 +312,8 @@ pub async fn create(
             research: req.research,
             budget_micros: req.budget_micros,
             time_limit_min: req.time_limit_min,
+            private: req.private,
+            finding: false,
         },
     )
     .await?;
@@ -740,6 +757,77 @@ pub async fn conversations(
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let rows = runs::conversations(&mut tx, q.limit.unwrap_or(50)).await?;
     Ok(Json(rows.into_iter().map(Into::into).collect()))
+}
+
+/// Private conversations (ADR-0118) that are still there.
+#[derive(Serialize, ToSchema)]
+pub struct PrivateRequests {
+    /// How long they stay after their last message.
+    pub hours: u32,
+    /// Whether they may have a card among the others: administrators can hide them.
+    pub listed: bool,
+    pub conversations: Vec<PrivateConversation>,
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct PrivateConversation {
+    pub conversation_id: Uuid,
+    /// `with_memory` or `blank`.
+    pub private: String,
+    /// Its last request, to open it again.
+    pub run_id: Option<Uuid>,
+    #[schema(format = DateTime)]
+    pub last_at: String,
+    /// When it is deleted, unless something is written in it before.
+    #[schema(format = DateTime)]
+    pub deleted_at: String,
+}
+
+#[utoipa::path(get, operation_id = "listPrivateRequests", path = "/api/v1/private-requests", tag = "runs",
+    responses((status = 200, body = PrivateRequests)))]
+pub async fn private_requests(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+) -> ApiResult<Json<PrivateRequests>> {
+    let hours = state.cfg.private_hours;
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let kept = private::kept(&mut tx).await?;
+    Ok(Json(PrivateRequests {
+        hours,
+        listed: state.cfg.private_listed,
+        conversations: kept
+            .into_iter()
+            .map(|k| PrivateConversation {
+                conversation_id: k.conversation_id,
+                private: k.private,
+                run_id: k.run_id,
+                last_at: rfc3339(k.last_at),
+                deleted_at: rfc3339(k.last_at + time::Duration::hours(i64::from(hours))),
+            })
+            .collect(),
+    }))
+}
+
+#[utoipa::path(delete, operation_id = "deletePrivateRequests", path = "/api/v1/private-requests", tag = "runs",
+    responses((status = 204)))]
+pub async fn delete_private_requests(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+) -> ApiResult<StatusCode> {
+    private::forget(&state.db, ctx.scope(), None).await?;
+    Ok(StatusCode::NO_CONTENT)
+}
+
+/// Deletes one now. What still works in it is stopped first, and it goes right after.
+#[utoipa::path(delete, operation_id = "deletePrivateRequest", path = "/api/v1/private-requests/{conversation_id}", tag = "runs",
+    params(("conversation_id" = Uuid, Path)), responses((status = 204), (status = 404, body = Problem)))]
+pub async fn delete_private_request(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<StatusCode> {
+    private::forget(&state.db, ctx.scope(), Some(id)).await?;
+    Ok(StatusCode::NO_CONTENT)
 }
 
 #[utoipa::path(get, operation_id = "listConversationMessages", path = "/api/v1/conversations/{id}/messages", tag = "runs", params(("id" = Uuid, Path), LimitQuery),

@@ -116,6 +116,10 @@
       "skills": {
         "label": "Vaardigheden",
         "description": "Werkwijzen die je Bragnan leert"
+      },
+      "requests": {
+        "label": "Verzoeken",
+        "description": "Alles wat je hebt gevraagd, per onderwerp, en waar je het terugvindt"
       }
     },
     "turn": "Sleep het of gebruik de pijltjestoetsen om het te draaien"
@@ -532,7 +536,32 @@
         "external": "Het handelt buiten Bragnan: het verzendt, boekt of betaalt bijvoorbeeld."
       },
       "toolsHelpFree": "Hier handelt Bragnan zelfstandig en vraagt alleen om wat een beheerder op de lijst van altijd vragen heeft gezet. Een regel die je hieronder kiest, telt eerst en Bragnan kan deze nooit wijzigen.",
-      "freeNote": "Het zou eerst vragen als Bragnan voorzichtig was. Hier werkt het zelfstandig: kies 'Vragen' om gevraagd te worden."
+      "freeNote": "Het zou eerst vragen als Bragnan voorzichtig was. Hier werkt het zelfstandig: kies 'Vragen' om gevraagd te worden.",
+      "grants": {
+        "title": "Toegestaan door jouw antwoorden",
+        "help": "Wat jij voor langer dan één verzoek hebt toegestaan toen Bragnan het vroeg. Trek het in, en het vraagt opnieuw.",
+        "addresses": "Open elk adres, zelfs na het lezen van inhoud van buitenaf",
+        "always": "Totdat jij het intrekt.",
+        "until": "Tot {date}.",
+        "takeBack": "Intrekken",
+        "takeBackOf": "Intrekken: {action}"
+      },
+      "find": {
+        "words": "Zoek een actie",
+        "example": "bijv. e-mail, verwijderen, agenda",
+        "subject": "Onderwerp",
+        "risk": "Risico",
+        "now": "Wat gebeurt er nu",
+        "any": "Alles",
+        "allow": "Loopt vanzelf",
+        "ask": "Vraagt jou eerst",
+        "deny": "Geblokkeerd",
+        "yours": "Alleen de regels die je hebt gewijzigd",
+        "count": "{count, plural, one {# actie} other {# acties}}",
+        "yoursCount": "{count, plural, one {# regel van jou} other {# regels van jou}}",
+        "clear": "Toon alles",
+        "none": "Geen actie komt overeen."
+      }
     },
     "profiles": {
       "title": "Modelprofiel",
@@ -1479,11 +1508,6 @@
         "sensitive": "Gevoelig",
         "critical": "Kritiek"
       },
-      "remember": "Onthoud dit antwoord",
-      "once": "Deze keer",
-      "site": "{site}, voor dit verzoek",
-      "day": "Voor {$approvalHours} uur",
-      "always": "Altijd",
       "everyTime": "Kritieke acties vragen elke keer.",
       "outsideContent": "Gevraagd omdat dit verzoek inhoud van buitenaf heeft gelezen (een webpagina, een e-mail, een andere dienst), die Bragnan zou kunnen proberen te sturen.",
       "unknownAddress": "Gevraagd omdat dit verzoek inhoud van buitenaf heeft gelezen, en niemand het dit adres heeft gegeven: noch jij, noch wat het las. Een adres kan gegevens naar buiten brengen.",
@@ -1498,8 +1522,29 @@
       },
       "riskInfo": {
         "low": "Onschadelijk: het wordt uitgevoerd zonder het je te vragen, tenzij je anders hebt besloten.",
-        "sensitive": "Het vraagt het eerst aan jou. Je kunt het ook voor een dag of voor altijd toestaan.",
+        "sensitive": "Het vraagt jou eerst. Je kunt het ook voor een tijdje of voor altijd toestaan.",
         "critical": "Het vraagt het elke keer: het kan niet voor altijd worden toegestaan."
+      },
+      "titleSeveral": "Toestaan: {action}? (×{count})",
+      "what": "Wat het wil doen",
+      "oneByOne": "Beantwoord één voor één",
+      "together": "Beantwoord allemaal tegelijk ({count})",
+      "longer": {
+        "label": "Langer toestaan",
+        "once": "Deze keer",
+        "these": "Deze",
+        "onceAbout": "Het vraagt de volgende keer opnieuw.",
+        "request": "Tot dit verzoek eindigt",
+        "hour": "Voor een uur",
+        "always": "Altijd",
+        "anyAddress": "Elk adres, ongeacht de site.",
+        "sameAction": "Elke keer dat het dit wil doen: {action}.",
+        "alwaysAbout": "Je kunt het intrekken in Mijn Bragnan, onder Machtigingen."
+      },
+      "search": {
+        "why": "Er is hier geen zoekdienst ingesteld, dus Bragnan raadt adressen en vraagt voor elk adres. Met een zoekdienst zou het zelf pagina's vinden en veel minder vragen.",
+        "askAdmin": "Een beheerder kan er een kiezen in Verbonden diensten.",
+        "choose": "Kies een zoekdienst"
       }
     },
     "fallback": "{from} heeft niet geantwoord; overgeschakeld naar {to} ({provider}).",
@@ -1532,6 +1577,19 @@
       "hypothesis": "gok"
     },
     "attached": "Bijgevoegde bestanden",
+    "filed": {
+      "moved": "Dit gaat over iets anders, dus Bragnan heeft het onder jouw onderwerp “{title}” geplaatst.",
+      "openedNew": "Dit gaat over iets anders, dus Bragnan heeft er een onderwerp voor geopend: “{title}”.",
+      "joined": "Geplaatst onder jouw onderwerp “{title}”.",
+      "exists": "Je hebt al een onderwerp hierover, “{title}”: jouw verzoek staat daar.",
+      "looksLike": "Dit lijkt op een ander onderwerp van jou: “{title}”.",
+      "looksNew": "Dit lijkt een nieuw onderwerp.",
+      "putBack": "Zet het terug onder “{title}”",
+      "keepApart": "Geef het een eigen onderwerp",
+      "moveThere": "Verplaats het daarheen",
+      "makeNew": "Open er een onderwerp voor",
+      "other": "Een ander onderwerp"
+    },
     "changeTopic": {
       "open": "Onderwerp wijzigen",
       "title": "Onderwerp wijzigen",
@@ -1721,8 +1779,18 @@
         "h6": "6 uur",
         "h24": "1 dag",
         "h72": "3 dagen",
-        "h168": "1 week"
+        "h168": "1 week",
+        "h720": "1 maand",
+        "h2160": "3 maanden",
+        "h0": "Altijd"
       }
+    },
+    "search": "Zoek een verzoek",
+    "all": "Bekijk alle verzoeken",
+    "private": {
+      "gone": "Wordt {time} verwijderd",
+      "show": "Toon de privégesprekken hier",
+      "hide": "Verberg de privégesprekken hier"
     }
   },
   "answer": {
@@ -1849,9 +1917,9 @@
       "lexical": "Zoeken op woorden"
     },
     "private": {
-      "label": "Privémodus",
-      "on": "Er wordt niets onthouden; berichten worden na een dag verwijderd.",
-      "off": "Bragnan leert van uw gesprekken."
+      "label": "Onthoud voorlopig niets",
+      "on": "Voor je hele account: er wordt niets onthouden en wat er tussentijds wordt geschreven, wordt na een dag verwijderd. Wat Bragnan al van je weet, wordt nog steeds gebruikt.",
+      "off": "Bragnan leert van je gesprekken. Zet dit aan om dat voor alle gesprekken te pauzeren. Voor slechts één gesprek, stuur het privé: het menu naast de verzendknop."
     },
     "memories": {
       "title": "Wat Bragnan weet",
@@ -1926,7 +1994,7 @@
       "superseded": "Bijgewerkt; de vorige versie blijft bewaard als geschiedenis.",
       "conflict": "Opgeslagen; het spreekt iets anders tegen, zie 'Te controleren'.",
       "forgotten": "Je hebt eerder gevraagd dit te vergeten, dus het is niet opnieuw geleerd.",
-      "private": "Privémodus is aan: er wordt niets nieuws onthouden."
+      "private": "Bragnan is ingesteld om voorlopig niets te onthouden, in Herinneringen."
     },
     "export": "Exporteren",
     "import": "Importeren",
@@ -1940,6 +2008,18 @@
       "button": "Alles vergeten",
       "done": "Alles is vergeten.",
       "needs": "Typ eerst “{phrase}” in het veld hierboven."
+    },
+    "filing": {
+      "title": "Verzoeken die vanzelf worden ingedeeld",
+      "about": "Je schrijft; Bragnan ontdekt waar het over gaat. Na een vraag over jouw vakantie, gaat een vraag over jouw auto naar het onderwerp van jouw auto, zelfs als de kaart van jouw vakantie open is. De ballon geeft aan waar een verzoek naartoe is gegaan, met een knop om het ongedaan te maken. Een vastgezet onderwerp bewaart wat je erin schrijft.",
+      "label": "Wanneer een verzoek over iets anders gaat",
+      "value_instance": "Wat jouw beheerders hebben gekozen",
+      "value_auto": "Verplaats het en vertel het mij",
+      "value_propose": "Stel het eerst voor",
+      "value_off": "Nooit verplaatsen",
+      "hint_auto": "Het gaat naar het onderwerp waar het over gaat, of opent er een, en Bragnan vertelt het je.",
+      "hint_propose": "Het blijft bij wat je op het scherm hebt, en Bragnan stelt het andere onderwerp voor.",
+      "hint_off": "Het blijft bij wat je op het scherm hebt. Je verplaatst het zelf, vanuit de details."
     },
     "topics": {
       "title": "Onderwerpen",
@@ -5221,7 +5301,7 @@
       "accepted": "Klaar.",
       "refused": "De vaardigheid blijft zoals hij is.",
       "usesTitle": "Hoe het gaat",
-      "usesIntro": "De verzoeken die deze vaardigheid hebben gebruikt. Verzoeken in de privémodus worden niet meegeteld.",
+      "usesIntro": "De verzoeken die deze vaardigheid gebruikten. Privéverzoeken worden niet meegeteld.",
       "notUsed": "Nog geen verzoek heeft het gebruikt.",
       "followed": "Gebruikt",
       "worked": "Verzoeken die goed gingen",
@@ -6923,7 +7003,7 @@
       },
       "reasons": {
         "person": "Je hebt het lezen gepauzeerd.",
-        "private_mode": "Privémodus staat aan: er wordt niets geleerd tot je het uitzet en dan hervat.",
+        "private_mode": "Bragnan is ingesteld om voorlopig niets te onthouden: schakel dat uit in Herinneringen en ga dan verder.",
         "budget": "Een uitgavenlimiet is bereikt. Verhoog het in Mijn Bragnan, Budgetten, of hervat later.",
         "no_model": "Er kan nu geen model lezen. Controleer Mijn Bragnan, Modellen, en hervat dan.",
         "failing": "Meerdere delen achter elkaar konden niet worden gelezen. Controleer je modelprovider en hervat dan."
@@ -8377,6 +8457,7 @@
       "save_skill": "Een vaardigheid bewaren",
       "improve_skill": "Een vaardigheid verbeteren",
       "search_conversations": "Eerdere gesprekken doorzoeken",
+      "find_requests": "Vind eerdere verzoeken",
       "rename_topic": "Hernoem dit onderwerp",
       "show_in_app": "In de app tonen",
       "view_help": "Zoek op hoe je iets kunt weergeven",
@@ -8492,6 +8573,7 @@
       "save_skill": "Schrijft een manier van iets doen als een vaardigheid, om het later opnieuw te doen.",
       "improve_skill": "Corrigeert de stappen van een van jouw vaardigheden die niet goed werkte.",
       "search_conversations": "Vindt wat er is gezegd in jouw eerdere gesprekken, op woorden of op betekenis.",
+      "find_requests": "Vindt welke van je eerdere verzoeken passen bij wat je beschrijft.",
       "rename_topic": "Geeft het onderwerp waarover je praat een andere titel.",
       "show_in_app": "Opent het juiste scherm en wijst naar een knop of instelling, zonder te klikken.",
       "view_help": "Zoekt op hoe je een grafiek, een kaart, een formulier en meer in een antwoord tekent.",
@@ -8607,6 +8689,7 @@
       "save_skill": "Schrijft een manier van iets doen stap voor stap op, zodat het deze de volgende keer kan volgen. De vaardigheid wacht in Vaardigheden totdat je deze hebt beoordeeld, tenzij het leren is ingesteld om direct toe te passen. Wat het schreef na het lezen van externe inhoud wacht altijd op je. Je kunt elke vaardigheid wijzigen of ongedaan maken.",
       "improve_skill": "Schrijft een betere tekst voor een vaardigheid die het zojuist heeft gevolgd, wanneer een stap fout of ontbrekend was, met de reden. Een vaardigheid die je hebt geschreven of geïnstalleerd wordt nooit zonder jou gewijzigd: de wijziging wordt voorgesteld in Vaardigheden. Elke eerdere tekst wordt bewaard en je kunt deze terugzetten.",
       "search_conversations": "Doorzoekt jouw eerdere gesprekken, wat je schreef en wat het antwoordde, op woorden en op betekenis. Het leest korte fragmenten met hun datum, alleen uit jouw eigen gesprekken.",
+      "find_requests": "Doorzoekt je eerdere verzoeken op basis van de woorden die je schreef, die van de antwoorden en hun betekenis, en geeft hun titel, datum en een kort fragment. Het leest alleen je eigen verzoeken, nooit privéverzoeken of die van anderen, en verandert niets.",
       "rename_topic": "Wijzigt de titel van het onderwerp van je gesprek, die op de kaart en in de geschiedenis staat, wanneer je erom vraagt. Het verandert verder niets, en je kunt het onderwerp zelf hernoemen in Geheugen.",
       "show_in_app": "Laat u zien waar iets in Bragnan is: opent het juiste scherm en markeert de knop of de instelling, met een paar woorden erbij. Het klikt nooit voor u.",
       "view_help": "Leest, in Bragnan zelf, hoe een grafiek, een tabel, een diagram, een kaart, een formulier of een andere tekening wordt geschreven voordat het in een antwoord wordt geplaatst. Het leest niets van jou, stuurt niets en verandert niets.",
@@ -9260,6 +9343,27 @@
         "value_on": "Aan",
         "value_off": "Uit: alleen de modellen die elke persoon heeft ingesteld"
       },
+      "topics": {
+        "name": "Verzoeken die vanzelf worden ingedeeld",
+        "about": "Bragnan vindt het onderwerp waar elk verzoek over gaat, met een korte vraag aan het lichte model, of aan het hoofdmodel als er geen is. Elke persoon kan anders kiezen in Mijn Bragnan; dit is voor degenen die niets hebben gekozen.",
+        "value_auto": "Automatisch: het gaat naar het onderwerp waar het over gaat, en de persoon kan het ongedaan maken",
+        "value_propose": "Voorstellen: het blijft bij wat op het scherm staat, en het andere onderwerp wordt voorgesteld",
+        "value_off": "Uit: het blijft bij wat op het scherm staat"
+      },
+      "private_hours": {
+        "name": "Privégesprekken",
+        "about": "Hoe lang een privégesprek blijft bestaan na het laatste bericht, voordat het volledig wordt verwijderd. Mensen starten er een via het menu naast de verzendknop en kunnen het eerder verwijderen.",
+        "value_1": "Eén uur",
+        "value_24": "24 uur",
+        "value_168": "7 dagen",
+        "value_720": "30 dagen"
+      },
+      "private_listed": {
+        "name": "Privégesprekken in de lijst",
+        "about": "Of een privégesprek in de lijst met verzoeken naast de bol staat totdat het wordt verwijderd, met de resterende tijd. Elke persoon kan zijn eigen verbergen.",
+        "value_on": "Getoond, tenzij de persoon ze verbergt",
+        "value_off": "Verborgen voor iedereen; ze blijven in het geheugen totdat ze worden verwijderd"
+      },
       "learning": {
         "name": "Leren van verzoeken",
         "about": "Na een moeilijk verzoek kan Bragnan schrijven wat werkte als een vaardigheid van die persoon, en een vaardigheid corrigeren die niet werkte. Elke persoon kan kiezen om eerst gevraagd te worden, of helemaal niet te leren.",
@@ -9833,5 +9937,87 @@
       "signal": "Beelden, geluid en signalen: scikit-image, OpenCV, PyWavelets, librosa, SciPy en FFmpeg.",
       "writing": "Documenten en artikelen in LaTeX met Tectonic, en conversies tussen formaten met Pandoc."
     }
+  },
+  "private": {
+    "send": {
+      "with_memory": "Privé verzenden, met wat Bragnan van je weet",
+      "blank": "Privé verzenden, zonder iets over jou"
+    },
+    "about": {
+      "with_memory": "Bragnan antwoordt met wat het van je weet, en onthoudt niets van dit gesprek.",
+      "blank": "Het model krijgt niets over je: geen naam, geen herinneringen, geen bestanden, geen agenda. Bragnan onthoudt niets van dit gesprek."
+    },
+    "goes": "Het gesprek wordt {time} na het laatste bericht verwijderd.",
+    "limits": "De aanbieder van het model ontvangt nog steeds je berichten. Wat Bragnan maakt of verzendt op jouw verzoek blijft behouden, evenals de bestanden die je bijvoegt.",
+    "chip": {
+      "with_memory": "Privé",
+      "blank": "Privé, zonder geheugen"
+    },
+    "leave": "Verlaat dit privégesprek",
+    "deleteNow": "Nu verwijderen",
+    "deleteAll": "Verwijder ze allemaal",
+    "deleteSure": "De berichten, de stappen en de antwoorden worden definitief verwijderd. Wat nog actief is, wordt gestopt.",
+    "deleted": "Het privégesprek is verwijderd.",
+    "left": "Privégesprekken die nog niet zijn verwijderd",
+    "when": "Laatste bericht {last}, verwijderd {gone}",
+    "open": "Open het opnieuw"
+  },
+  "allRequests": {
+    "way": "Hoe een verzoek te vinden",
+    "ways": {
+      "topics": "Alle onderwerpen",
+      "search": "Zoeken",
+      "find": "Vraag Bragnan"
+    },
+    "view": "Toon de onderwerpen als",
+    "views": {
+      "table": "Tabel",
+      "cards": "Kaarten",
+      "canvas": "Bellen"
+    },
+    "filter": "Alleen onderwerpen met deze woorden",
+    "states": "Alleen op dit punt",
+    "anyState": "Elke",
+    "sort": "Sorteer op",
+    "sorts": {
+      "last_asked": "Laatste verzoek",
+      "first_asked": "Eerste verzoek",
+      "title": "Naam",
+      "requests": "Aantal verzoeken",
+      "tokens": "Tokens",
+      "cost": "Kosten"
+    },
+    "columns": {
+      "title": "Onderwerp",
+      "state": "Status",
+      "requests": "Verzoeken",
+      "tokens": "Tokens",
+      "cost": "Kosten",
+      "first_asked": "Eerste verzoek",
+      "last_asked": "Laatste verzoek"
+    },
+    "bubbles": "Hoe meer verzoeken een onderwerp heeft, hoe groter de bel. De kleur geeft aan waar het laatste verzoek zich bevindt.",
+    "shown": "{shown} van {total, plural, one {# onderwerp} other {# onderwerpen}}",
+    "more": "Toon meer onderwerpen",
+    "empty": "Nog niets. Wat je aan Bragnan vraagt, wordt hier weergegeven, één regel per onderwerp.",
+    "noMatch": "Geen onderwerp past. Probeer minder woorden of een andere status.",
+    "failed": "De verzoeken konden niet worden gelezen. Probeer het over een moment opnieuw.",
+    "searchLabel": "Woorden van het verzoek",
+    "searchAbout": "Vindt de verzoeken die elk woord bevatten, in wat je hebt gevraagd, in het antwoord of in de naam van het onderwerp.",
+    "found": "Verzoeken gevonden",
+    "noneFound": "Geen verzoek past.",
+    "moreFound": "Toon meer verzoeken",
+    "findLabel": "Wat herinner je je ervan?",
+    "findAbout": "Beschrijf het verzoek in je eigen woorden: Bragnan doorzoekt je verzoeken en vertelt waarom elk past. Het gebruikt je model, net als elk ander verzoek.",
+    "findExample": "De keer dat ik treinen vergeleek met de kust, ergens vorig voorjaar",
+    "findAsk": "Vind het",
+    "findOff": "Er is nog geen model verbonden. Het zoeken op woorden werkt zonder.",
+    "finding": "Bragnan doorzoekt je verzoeken…",
+    "stopping": "Stoppen…",
+    "stop": "Stop",
+    "stopped": "Je hebt deze zoekopdracht gestopt.",
+    "findFailed": "De zoekopdracht kon niet worden voltooid",
+    "tokens": "{count, plural, one {# token} other {# tokens}} gelezen en geschreven, helpers inbegrepen",
+    "noCost": "Geen kosten bekend: het model is gratis, of heeft geen prijs in Bragnan."
   }
 }

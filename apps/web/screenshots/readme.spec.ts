@@ -1,5 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { expect, test, type Browser, type Locator, type Page } from "@playwright/test";
+import type { Schemas } from "@bragnan/sdk";
 import { documentText, replyTo, type DemoTexts } from "../src/components/demo/requests";
 import type { DemoAccount, RecordedRun } from "../../../packages/demo/src/types";
 import { ABOUT_ME, CARD, LEARNED, PEOPLE, TASKS, TOPICS } from "./history";
@@ -104,7 +105,12 @@ async function closeDialogs() {
     await page.keyboard.press("Escape");
   // Escape belongs to the text in an editor: its window closes with the cross.
   const cross = page.getByRole("dialog").getByRole("button", { name: "Close", exact: true });
-  if (await cross.count()) await cross.first().click();
+  // One that is closing already can be gone before the click.
+  if (await cross.count())
+    await cross
+      .first()
+      .click({ timeout: 5_000 })
+      .catch(() => undefined);
   await expect(page.getByRole("dialog")).toHaveCount(0);
 }
 
@@ -313,6 +319,28 @@ function viewName(path: ViewPath, taken: Set<string>) {
 // including a screen or a tab that did not exist before.
 test("every screen and tab", async () => {
   test.setTimeout(15 * 60_000);
+  // An install has the manager, whose buttons install and uninstall the optional parts; this one, made for
+  // the pictures, has none.
+  const server = "**/api/v1/admin/server";
+  await page.route(server, async (route) => {
+    const response = await route.fetch();
+    const here = (await response.json()) as Schemas["ServerInfo"];
+    const on = ["antivirus", "sandbox", "search"];
+    const components = (
+      ["antivirus", "voice", "models", "sandbox", "relaynest", "search", "signal"] as const
+    ).map((component) => ({ component, installed: on.includes(component), running: on.includes(component) }));
+    const status: Schemas["ServerStatus"] = {
+      backups_encrypted: true,
+      backups_kept: 7,
+      components,
+      disk_free_bytes: 90e9,
+      folder: "/opt/bragnan",
+      gvisor: true,
+      memory_available_bytes: 9e9,
+      memory_bytes: 16e9,
+    };
+    await route.fulfill({ response, json: { ...here, manager: true, status } });
+  });
   for (const theme of ["light", "dark"] as const) {
     await api("PATCH", "/me", { theme });
     const taken = new Set<string>();
@@ -325,6 +353,7 @@ test("every screen and tab", async () => {
       await page.screenshot({ path: `${OUT}/${name}-${theme}.png`, animations: "disabled", caret: "hide" });
     });
   }
+  await page.unroute(server);
 });
 
 /** A new browser signed in as the given account, with the real dates (no fixed time). */

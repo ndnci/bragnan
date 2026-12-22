@@ -278,8 +278,8 @@ fn describe(r: &Remembered) -> (String, String) {
             "Not saved: the user asked to forget it.".into(),
         ),
         Remembered::Private => (
-            "Not saved: private mode is on, nothing from this conversation is remembered.".into(),
-            "Not saved: private mode.".into(),
+            "Not saved: nothing from this conversation is remembered (it is private, or “Remember nothing for now” is on in Memory).".into(),
+            "Not saved: nothing is remembered for now.".into(),
         ),
     }
 }
@@ -449,7 +449,7 @@ impl Tool for Recall {
                 .filter(|h| h.kind == search::HitKind::Memory)
                 .map(|h| h.id)
                 .collect();
-            if !used.is_empty() && !store::private_mode(&mut tx).await? {
+            if !used.is_empty() && !store::forgets(&mut tx, Some(ctx.run_id)).await? {
                 store::mark_used(&mut tx, &used).await?;
             }
             tx.commit().await.map_err(db_err)?;
@@ -497,6 +497,28 @@ static FORGET_MEMORY: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
 impl Tool for ForgetMemory {
     fn def(&self) -> &ToolDef {
         &FORGET_MEMORY
+    }
+
+    fn approval_about<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, Option<String>> {
+        Box::pin(async move {
+            let ids: Vec<Uuid> = args
+                .get("memory_ids")?
+                .as_array()?
+                .iter()
+                .filter_map(|v| v.as_str()?.parse().ok())
+                .collect();
+            let mut tx = ctx.db.scoped(ctx.scope).await.ok()?;
+            let said: Vec<String> = sqlx::query_scalar(
+                "SELECT content FROM memory_items WHERE id = ANY($1) AND user_id = app_user()
+                 ORDER BY array_position($1, id)",
+            )
+            .bind(&ids)
+            .fetch_all(&mut *tx)
+            .await
+            .ok()?;
+            tx.commit().await.ok()?;
+            (!said.is_empty()).then(|| said.join("\n"))
+        })
     }
 
     fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
@@ -698,10 +720,10 @@ impl Tool for SavePerson {
                 ..Default::default()
             };
             let mut tx = ctx.db.scoped(ctx.scope).await?;
-            if store::private_mode(&mut tx).await? {
+            if store::forgets(&mut tx, Some(ctx.run_id)).await? {
                 return Ok(ToolOutput {
-                    content: "Not saved: private mode is on.".into(),
-                    summary: "Not saved: private mode.".into(),
+                    content: "Not saved: nothing is remembered now (a private conversation, or “Remember nothing for now” in Memory).".into(),
+                    summary: "Not saved: nothing is remembered for now.".into(),
                     subject: None,
                 });
             }

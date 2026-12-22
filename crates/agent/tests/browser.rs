@@ -95,6 +95,8 @@ async fn a_run_browses_through_the_sandbox_and_keeps_files() {
         true,
     )
     .await;
+    // Left by a test run that was cut short: not ours to count.
+    let others = docker.labeled(LABEL).await.unwrap();
     let storage = std::env::temp_dir().join(format!("bragnan-browser-{}", Uuid::now_v7()));
     let stores = Stores::new(env(), storage.clone());
     let client = client.with_internet(true).with_browser(true);
@@ -383,12 +385,19 @@ async fn a_run_browses_through_the_sandbox_and_keeps_files() {
     assert_eq!(closed.content, "The browser is closed.");
     assert!(call(browser::READ, json!({})).await.is_err());
     for _ in 0..20 {
-        if docker.labeled(LABEL).await.unwrap().is_empty() {
+        if docker
+            .labeled(LABEL)
+            .await
+            .unwrap()
+            .iter()
+            .all(|c| others.contains(c))
+        {
             break;
         }
         tokio::time::sleep(std::time::Duration::from_millis(250)).await;
     }
-    assert!(docker.labeled(LABEL).await.unwrap().is_empty());
+    let left = docker.labeled(LABEL).await.unwrap();
+    assert!(left.iter().all(|c| others.contains(c)), "{left:?}");
 
     // In a run, opening a page waits for the person's answer first.
     let job: RunJob = run_job(

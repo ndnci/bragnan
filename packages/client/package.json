@@ -20,6 +20,7 @@
     "./scene": "./src/scene.ts",
     "./table": "./src/table.ts",
     "./stages": "./src/stages.ts",
+    "./asked": "./src/asked.ts",
     "./cards": "./src/cards.ts",
     "./map": "./src/map.ts",
     "./world.json": "./src/world.json"

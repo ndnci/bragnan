@@ -116,6 +116,10 @@
       "skills": {
         "label": "Beceriler",
         "description": "Bragnan'a öğrettiğiniz çalışma yöntemleri"
+      },
+      "requests": {
+        "label": "İstekler",
+        "description": "Sorduğunuz her şey, konularına göre ve nerede tekrar bulacağınız"
       }
     },
     "turn": "Sürükleyin veya döndürmek için ok tuşlarına basın"
@@ -532,7 +536,32 @@
         "external": "Bragnan dışında hareket eder: örneğin gönderir, rezervasyon yapar veya ödeme yapar."
       },
       "toolsHelpFree": "Burada Bragnan kendi başına hareket eder ve yalnızca bir yöneticinin sürekli sorulanlar listesine eklediği şeyler için sorar. Aşağıda seçtiğiniz bir kural önceliklidir ve Bragnan bunu asla değiştiremez.",
-      "freeNote": "Bragnan dikkatli olsaydı önce sorardı. Burada kendi başına çalışır: sorulmasını istiyorsanız 'Sor'u seçin."
+      "freeNote": "Bragnan dikkatli olsaydı önce sorardı. Burada kendi başına çalışır: sorulmasını istiyorsanız 'Sor'u seçin.",
+      "grants": {
+        "title": "Cevaplarınızla izin verilenler",
+        "help": "Bragnan size sorduğunda bir talepten daha uzun süre için izin verdikleriniz. Geri alırsanız, tekrar sorar.",
+        "addresses": "Dışarıdan içerik okuduktan sonra bile herhangi bir adresi aç",
+        "always": "Geri alana kadar.",
+        "until": "{date} tarihine kadar.",
+        "takeBack": "Geri al",
+        "takeBackOf": "Geri al: {action}"
+      },
+      "find": {
+        "words": "Bir eylem bul",
+        "example": "ör. e-posta, sil, takvim",
+        "subject": "Konu",
+        "risk": "Risk",
+        "now": "Şimdi ne oluyor",
+        "any": "Tümü",
+        "allow": "Kendi kendine çalışır",
+        "ask": "Önce size sorar",
+        "deny": "Engellendi",
+        "yours": "Yalnızca sizin değiştirdiğiniz kurallar",
+        "count": "{count, plural, one {# eylem} other {# eylem}}",
+        "yoursCount": "{count, plural, one {# kuralınız} other {# kuralınız}}",
+        "clear": "Her şeyi göster",
+        "none": "Eşleşen eylem yok."
+      }
     },
     "profiles": {
       "title": "Model profili",
@@ -1479,11 +1508,6 @@
         "sensitive": "Hassas",
         "critical": "Kritik"
       },
-      "remember": "Bu cevabı hatırla",
-      "once": "Bu seferlik",
-      "site": "{site}, bu istek için",
-      "day": "{$approvalHours} saat boyunca",
-      "always": "Her zaman",
       "everyTime": "Kritik işlemler her seferinde sorar.",
       "outsideContent": "Bu istek dışarıdan içerik okuduğu için soruldu (bir web sayfası, e-posta, başka bir servis), Bragnan'ı yönlendirmeye çalışabilir.",
       "unknownAddress": "Bu istek dışarıdan içerik okuduğu için soruldu ve kimse bu adresi vermedi: ne siz, ne de okuduğu şey. Bir adres veri taşıyabilir.",
@@ -1498,8 +1522,29 @@
       },
       "riskInfo": {
         "low": "Zararsız: aksi karar vermediğiniz sürece size sormadan çalışır.",
-        "sensitive": "Önce size sorar. Bir günlük veya kalıcı olarak da izin verebilirsiniz.",
+        "sensitive": "Önce size sorar. Bir süreliğine veya kalıcı olarak da izin verebilirsiniz.",
         "critical": "Her seferinde sorar: kalıcı olarak izin verilemez."
+      },
+      "titleSeveral": "İzin ver: {action}? (×{count})",
+      "what": "Ne yapmak istiyor",
+      "oneByOne": "Tek tek yanıtla",
+      "together": "Hepsini bir kerede yanıtla ({count})",
+      "longer": {
+        "label": "Daha uzun süre izin ver",
+        "once": "Bu sefer",
+        "these": "Bunlar",
+        "onceAbout": "Bir dahaki sefere tekrar sorar.",
+        "request": "Bu talep bitene kadar",
+        "hour": "Bir saatliğine",
+        "always": "Her zaman",
+        "anyAddress": "Site ne olursa olsun, herhangi bir adres.",
+        "sameAction": "Bunu yapmak istediği her seferinde: {action}.",
+        "alwaysAbout": "Bunu, Bragnan'ım altındaki İzinler bölümünden geri alabilirsiniz."
+      },
+      "search": {
+        "why": "Burada bir arama hizmeti kurulu değil, bu yüzden Bragnan adresleri tahmin eder ve her biri için sorar. Bir arama hizmetiyle sayfaları kendi başına bulur ve çok daha az sorar.",
+        "askAdmin": "Bir yönetici, Bağlı hizmetler altında birini seçebilir.",
+        "choose": "Bir arama hizmeti seçin"
       }
     },
     "fallback": "{from} cevap vermedi; {to} ({provider}) geçildi.",
@@ -1532,6 +1577,19 @@
       "hypothesis": "tahmin"
     },
     "attached": "Ekli dosyalar",
+    "filed": {
+      "moved": "Bu başka bir şeyle ilgili, bu yüzden Bragnan bunu “{title}” başlıklı konunuzun altına ekledi.",
+      "openedNew": "Bu başka bir şeyle ilgili, bu yüzden Bragnan bunun için bir konu açtı: “{title}”.",
+      "joined": "“{title}” başlıklı konunuzun altına eklendi.",
+      "exists": "Bununla ilgili zaten bir konunuz var, “{title}”: talebiniz orada.",
+      "looksLike": "Bu, diğer konularınızdan birine benziyor: “{title}”.",
+      "looksNew": "Bu yeni bir konu gibi görünüyor.",
+      "putBack": "“{title}” altına geri koyun",
+      "keepApart": "Kendine ait bir konu verin",
+      "moveThere": "Oraya taşıyın",
+      "makeNew": "Bunun için bir konu açın",
+      "other": "Başka bir konu"
+    },
     "changeTopic": {
       "open": "Konuyu değiştir",
       "title": "Konuyu değiştir",
@@ -1721,8 +1779,18 @@
         "h6": "6 saat",
         "h24": "1 gün",
         "h72": "3 gün",
-        "h168": "1 hafta"
+        "h168": "1 hafta",
+        "h720": "1 ay",
+        "h2160": "3 ay",
+        "h0": "Sonsuza kadar"
       }
+    },
+    "search": "İstek bulun",
+    "all": "Tüm istekleri görün",
+    "private": {
+      "gone": "{time} silinecek",
+      "show": "Özel konuşmaları burada göster",
+      "hide": "Özel konuşmaları burada gizle"
     }
   },
   "answer": {
@@ -1849,9 +1917,9 @@
       "lexical": "Kelimelere göre ara"
     },
     "private": {
-      "label": "Gizli mod",
-      "on": "Hiçbir şey hatırlanmaz; mesajlar bir gün sonra silinir.",
-      "off": "Bragnan sohbetlerinizden öğrenir."
+      "label": "Şimdilik hiçbir şey hatırlamayın",
+      "on": "Tüm hesabınız için: hiçbir şey hatırlanmaz ve bu arada yazılanlar bir gün sonra silinir. Bragnan'ın sizin hakkınızda zaten bildikleri hâlâ kullanılır.",
+      "off": "Bragnan, konuşmalarınızdan öğrenir. Bunu açarak tüm konuşmalar için öğrenmeyi duraklatabilirsiniz. Yalnızca bir konuşma için özel olarak gönderin: gönder düğmesinin yanındaki menü."
     },
     "memories": {
       "title": "Bragnan'ın bildikleri",
@@ -1926,7 +1994,7 @@
       "superseded": "Güncellendi; önceki sürüm geçmiş olarak saklanır.",
       "conflict": "Kaydedildi; başka bir şeyle çelişiyor, “İncelenecek” bölümüne bakın.",
       "forgotten": "Daha önce bunu unutmayı istemiştiniz, bu yüzden tekrar öğrenilmedi.",
-      "private": "Gizli mod açık: hiçbir yeni şey hatırlanmıyor."
+      "private": "Bragnan, Bellek'te şimdilik hiçbir şey hatırlamamak üzere ayarlandı."
     },
     "export": "Dışa aktar",
     "import": "İçe aktar",
@@ -1940,6 +2008,18 @@
       "button": "Her şeyi unut",
       "done": "Her şey unutuldu.",
       "needs": "Önce yukarıdaki alana “{phrase}” yazın."
+    },
+    "filing": {
+      "title": "Kendiliğinden eklenen talepler",
+      "about": "Siz yazarsınız; Bragnan ne hakkında olduğunu bulur. Tatilinizle ilgili bir sorudan sonra, arabanızla ilgili bir soru, tatil kartınız açık olsa bile araba konunuza gider. Balon, bir talebin nereye gittiğini söyler ve geri almak için bir düğme bulunur. Sabitlenmiş bir konu, içine yazdıklarınızı saklar.",
+      "label": "Bir talep başka bir şeyle ilgili olduğunda",
+      "value_instance": "Yöneticilerinizin seçtiği",
+      "value_auto": "Taşıyın ve bana söyleyin",
+      "value_propose": "Önce önerin",
+      "value_off": "Asla taşımayın",
+      "hint_auto": "İlgili olduğu konuya gider veya bir konu açar ve Bragnan size söyler.",
+      "hint_propose": "Ekranda ne varsa onunla kalır ve Bragnan diğer konuyu önerir.",
+      "hint_off": "Ekranda ne varsa onunla kalır. Siz kendiniz, ayrıntılarından taşırsınız."
     },
     "topics": {
       "title": "Konular",
@@ -5221,7 +5301,7 @@
       "accepted": "Tamam.",
       "refused": "Beceri olduğu gibi kalır.",
       "usesTitle": "Nasıl gidiyor",
-      "usesIntro": "Bu beceriyi kullanan istekler. Gizli modda yapılan istekler sayılmaz.",
+      "usesIntro": "Bu beceriyi kullanan istekler. Özel istekler sayılmaz.",
       "notUsed": "Henüz hiçbir istek kullanmadı.",
       "followed": "Kullanıldı",
       "worked": "Başarılı istekler",
@@ -6923,7 +7003,7 @@
       },
       "reasons": {
         "person": "Okumayı duraklattınız.",
-        "private_mode": "Gizli mod açık: kapatıp devam edene kadar hiçbir şey öğrenilmez.",
+        "private_mode": "Bragnan şimdilik hiçbir şey hatırlamayacak şekilde ayarlandı: bunu Bellek'te kapatın, ardından devam edin.",
         "budget": "Bir harcama limitine ulaşıldı. Bragnan'ım, Bütçeler'den yükseltin veya daha sonra devam edin.",
         "no_model": "Şu anda okuma yapabilecek bir model yok. Bragnan'ım, Modeller'i kontrol edin, ardından devam edin.",
         "failing": "Birkaç bölüm art arda okunamadı. Model sağlayıcınızı kontrol edin, ardından devam edin."
@@ -8377,6 +8457,7 @@
       "save_skill": "Bir beceriyi saklayın",
       "improve_skill": "Bir beceriyi geliştirin",
       "search_conversations": "Geçmiş konuşmaları ara",
+      "find_requests": "Geçmiş istekleri bulun",
       "rename_topic": "Bu konuyu yeniden adlandır",
       "show_in_app": "Uygulamada göster",
       "view_help": "Bir şeyin nasıl gösterileceğine bakın",
@@ -8492,6 +8573,7 @@
       "save_skill": "Bir şeyi yapmanın bir yolunu, daha sonra tekrar yapmak üzere bir beceri olarak yazar.",
       "improve_skill": "İyi çalışmayan becerilerinizden birinin adımlarını düzeltir.",
       "search_conversations": "Geçmiş konuşmalarınızda söylenenleri, kelimelere veya anlama göre bulur.",
+      "find_requests": "Geçmiş isteklerinizden hangilerinin tarif ettiğinize uyduğunu bulur.",
       "rename_topic": "Konuştuğunuz konuya başka bir başlık verir.",
       "show_in_app": "Doğru ekranı açar ve bir düğmeye veya ayara işaret eder, tıklamadan.",
       "view_help": "Bir cevapta grafik, harita, form ve daha fazlasının nasıl çizileceğini araştırır.",
@@ -8607,6 +8689,7 @@
       "save_skill": "Bir şeyi yapmanın bir yolunu adım adım yazar, böylece bir dahaki sefere onu takip edebilir. Beceri, öğrenme hemen uygulanacak şekilde ayarlanmadıysa, siz inceleyene kadar Beceriler'de bekler. Dış içerik okuduktan sonra yazdıkları her zaman sizi bekler. Her birini değiştirebilir veya geri alabilirsiniz.",
       "improve_skill": "Az önce takip ettiği bir beceri için, bir adım yanlış veya eksik olduğunda, nedeniyle birlikte daha iyi bir metin yazar. Sizin yazdığınız veya yüklediğiniz bir beceri siz olmadan asla değiştirilmez: değişiklik Beceriler'de önerilir. Önceki her metin saklanır ve onu geri getirebilirsiniz.",
       "search_conversations": "Geçmiş konuşmalarınızı, sizin yazdıklarınızı ve onun yanıtlarını, kelimelere ve anlama göre arar. Yalnızca kendi konuşmalarınızdan, tarihleriyle birlikte kısa alıntılar okur.",
+      "find_requests": "Geçmiş isteklerinizi, yazdığınız kelimelere, yanıtlarına ve anlamlarına göre tarar; başlık, tarih ve kısa bir alıntı verir. Yalnızca kendi isteklerinizi okur, asla özel olanları veya başkalarınınkini okumaz ve hiçbir şeyi değiştirmez.",
       "rename_topic": "İstediğinizde, konuşmanızın konusunun başlığını, kartındaki ve geçmişteki başlığı değiştirir. Başka hiçbir şeyi değiştirmez ve konuyu Memory'de kendiniz yeniden adlandırabilirsiniz.",
       "show_in_app": "Size Bragnan'da bir şeyin nerede olduğunu gösterir: doğru ekranı açar ve düğmeyi veya ayarı, yanında birkaç kelimeyle vurgular. Sizin için asla tıklamaz.",
       "view_help": "Bragnan'da, bir cevaba eklemeden önce bir grafik, tablo, diyagram, harita, form veya başka bir çizimin nasıl yazıldığını okur. Sizin hiçbir şeyinizi okumaz, hiçbir şey göndermez ve hiçbir şeyi değiştirmez.",
@@ -9260,6 +9343,27 @@
         "value_on": "Açık",
         "value_off": "Kapalı: yalnızca her kişinin ayarladığı modeller"
       },
+      "topics": {
+        "name": "Kendiliğinden eklenen talepler",
+        "about": "Bragnan, her talebin hangi konuyla ilgili olduğunu, hafif modele kısa bir soru sorarak veya hafif model yoksa ana modele sorarak bulur. Her kişi Benim Bragnan'ımda farklı bir seçim yapabilir; bu, hiçbir şey seçmeyenler içindir.",
+        "value_auto": "Otomatik: ilgili olduğu konuya gider ve kişi geri alabilir",
+        "value_propose": "Öner: ekranda ne varsa onunla kalır ve diğer konu önerilir",
+        "value_off": "Kapalı: ekranda ne varsa onunla kalır"
+      },
+      "private_hours": {
+        "name": "Özel sohbetler",
+        "about": "Özel bir sohbetin, son mesajından sonra tamamen silinene kadar ne kadar süre kaldığı. Kullanıcılar, gönder düğmesinin yanındaki menüden bir tane başlatabilir ve daha erken silebilir.",
+        "value_1": "Bir saat",
+        "value_24": "24 saat",
+        "value_168": "7 gün",
+        "value_720": "30 gün"
+      },
+      "private_listed": {
+        "name": "Listedeki özel konuşmalar",
+        "about": "Özel bir konuşmanın, silinene kadar kürenin yanındaki istek listesinde kalan süresiyle birlikte yer alıp almadığı. Her kişi kendininkini gizleyebilir.",
+        "value_on": "Kişi gizlemediği sürece gösterilir",
+        "value_off": "Herkes için gizli; silinene kadar Bellekte kalırlar"
+      },
       "learning": {
         "name": "İsteklerden öğrenme",
         "about": "Zor bir istekten sonra, Bragnan işe yarayanı o kişinin bir becerisi olarak yazabilir ve işe yaramayan bir beceriyi düzeltebilir. Her kişi önce sorulmasını veya hiç öğrenmemeyi seçebilir.",
@@ -9833,5 +9937,87 @@
       "signal": "Görüntüler, ses ve sinyaller: scikit-image, OpenCV, PyWavelets, librosa, SciPy ve FFmpeg.",
       "writing": "Tectonic ile LaTeX'te belgeler ve makaleler ve Pandoc ile formatlar arası dönüşümler."
     }
+  },
+  "private": {
+    "send": {
+      "with_memory": "Bragnan'ın sizin hakkınızda bildikleriyle özel olarak gönderin",
+      "blank": "Sizinle ilgili hiçbir şey olmadan özel olarak gönderin"
+    },
+    "about": {
+      "with_memory": "Bragnan sizin hakkınızda bildikleriyle yanıt verir ve bu konuşmadan hiçbir şey hatırlamaz.",
+      "blank": "Model sizin hakkınızda hiçbir şey almaz: adınız, hafızanız, dosyalarınız, takviminiz yok. Bragnan bu konuşmadan hiçbir şey hatırlamaz."
+    },
+    "goes": "Sohbet, son mesajından {time} sonra silinir.",
+    "limits": "Modelin sağlayıcısı mesajlarınızı hâlâ alır. Bragnan'ın sizin sözünüzle yaptığı veya gönderdiği şeyler kalır, eklediğiniz dosyalar da öyle.",
+    "chip": {
+      "with_memory": "Özel",
+      "blank": "Özel, hafızasız"
+    },
+    "leave": "Bu özel sohbetten ayrılın",
+    "deleteNow": "Şimdi silin",
+    "deleteAll": "Hepsini silin",
+    "deleteSure": "Mesajlar, adımlar ve yanıtlar kalıcı olarak silinir. Hâlâ çalışan şeyler durdurulur.",
+    "deleted": "Özel sohbet silindi.",
+    "left": "Henüz silinmemiş özel sohbetler",
+    "when": "Son mesaj {last}, silindi {gone}",
+    "open": "Tekrar açın"
+  },
+  "allRequests": {
+    "way": "İstek bulma yöntemi",
+    "ways": {
+      "topics": "Tüm konular",
+      "search": "Arayın",
+      "find": "Bragnan'a sorun"
+    },
+    "view": "Konuları şu şekilde gösterin",
+    "views": {
+      "table": "Tablo",
+      "cards": "Kartlar",
+      "canvas": "Baloncuklar"
+    },
+    "filter": "Yalnızca şu kelimeleri içeren konular",
+    "states": "Yalnızca bu aşamada",
+    "anyState": "Herhangi biri",
+    "sort": "Sıralayın",
+    "sorts": {
+      "last_asked": "Son istek",
+      "first_asked": "İlk istek",
+      "title": "Ad",
+      "requests": "İstek sayısı",
+      "tokens": "Tokenler",
+      "cost": "Maliyet"
+    },
+    "columns": {
+      "title": "Konu",
+      "state": "Durum",
+      "requests": "İstekler",
+      "tokens": "Tokenler",
+      "cost": "Maliyet",
+      "first_asked": "İlk istek",
+      "last_asked": "Son istek"
+    },
+    "bubbles": "Bir konu ne kadar çok istek içeriyorsa baloncuğu o kadar büyük olur. Renk, son isteğin hangi aşamada olduğunu gösterir.",
+    "shown": "{shown} / {total, plural, one {# konu} other {# konu}}",
+    "more": "Daha fazla konu gösterin",
+    "empty": "Henüz bir şey yok. Bragnan'a sorduklarınız burada, her konu için bir satır halinde listelenir.",
+    "noMatch": "Uyan konu yok. Daha az kelime deneyin veya başka bir durum seçin.",
+    "failed": "İstekler okunamadı. Biraz sonra tekrar deneyin.",
+    "searchLabel": "İsteğin kelimeleri",
+    "searchAbout": "Sorduğunuzda, yanıtta veya konu adında her kelimeyi içeren istekleri bulur.",
+    "found": "Bulunan istekler",
+    "noneFound": "Uygun istek yok.",
+    "moreFound": "Daha fazla istek gösterin",
+    "findLabel": "Ne hatırlıyorsunuz?",
+    "findAbout": "İsteği kendi kelimelerinizle tanımlayın: Bragnan isteklerinizi tarar ve her birinin neden uyduğunu söyler. Diğer istekler gibi modelinizi kullanır.",
+    "findExample": "Geçen bahar trenleri deniz kenarıyla karşılaştırdığım zaman",
+    "findAsk": "Bulun",
+    "findOff": "Henüz bir model bağlı değil. Kelimelerle arama onsuz çalışır.",
+    "finding": "Bragnan isteklerinizi tarıyor…",
+    "stopping": "Durduruluyor…",
+    "stop": "Durdurun",
+    "stopped": "Bu aramayı durdurdunuz.",
+    "findFailed": "Arama tamamlanamadı",
+    "tokens": "{count, plural, one {# token} other {# token}} okundu ve yazıldı, yardımcılar dahil",
+    "noCost": "Maliyet bilinmiyor: model ücretsiz veya Bragnan'da fiyatı yok."
   }
 }

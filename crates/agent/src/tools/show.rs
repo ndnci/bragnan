@@ -49,6 +49,7 @@ pub const PLACES: &[(&str, &str)] = &[
     ("menu.health", "state of the server"),
     ("menu.account", "My Bragnan, the person's own settings"),
     ("menu.admin", "Administration, for administrators"),
+    ("requests.find", "every topic and request of the person, and finding one again"),
     ("files.upload", "adds files"),
     ("memory.add", "writes something to remember"),
     ("tasks.add", "adds a task"),
@@ -265,7 +266,10 @@ mod tests {
                     .map(|(k, _)| k.trim_matches('"').to_owned())
             })
             .collect();
-        expected.extend(ids(&read("menu.ts"), "menu."));
+        // The places the menus do not have are single controls.
+        let menu = read("menu.ts");
+        let menu = menu.split("export const placesApart").next().unwrap_or_default();
+        expected.extend(ids(menu, "menu."));
         expected.extend(ids(&read("settingsTabs.ts"), "section."));
         expected.sort();
         let mut offered: Vec<String> = PLACES.iter().map(|(id, _)| (*id).to_owned()).collect();

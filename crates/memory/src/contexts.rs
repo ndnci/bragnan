@@ -277,6 +277,28 @@ pub async fn name(tx: &mut Tx, scope: Scope, id: Uuid, from: &str, to: &str) -> 
     Ok(changed)
 }
 
+/// Removes a topic the assistant opened by itself, once the only request it was opened for left it:
+/// nobody chose it, and nothing is in it.
+pub async fn drop_if_empty(tx: &mut Tx, id: Uuid) -> Result<bool, Error> {
+    let gone = sqlx::query(
+        "DELETE FROM contexts c WHERE c.id = $1 AND NOT c.pinned AND c.merged_into IS NULL
+           AND EXISTS (SELECT 1 FROM context_events e WHERE e.context_id = c.id AND e.kind = 'created' AND e.actor = 'system')
+           AND NOT EXISTS (SELECT 1 FROM context_events e WHERE e.context_id = c.id AND e.kind = 'renamed' AND e.actor <> 'system')
+           AND NOT EXISTS (SELECT 1 FROM contexts x WHERE x.merged_into = c.id)
+           AND NOT EXISTS (SELECT 1 FROM messages x WHERE x.context_id = c.id)
+           AND NOT EXISTS (SELECT 1 FROM runs x WHERE x.context_id = c.id)
+           AND NOT EXISTS (SELECT 1 FROM memory_items x WHERE x.context_id = c.id)
+           AND NOT EXISTS (SELECT 1 FROM sources x WHERE x.context_id = c.id)
+           AND NOT EXISTS (SELECT 1 FROM entities x WHERE x.context_id = c.id)",
+    )
+    .bind(id)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?
+    .rows_affected();
+    Ok(gone > 0)
+}
+
 /// Appends `text` to the context's routing words, keeping the most recent ones.
 pub fn append_words(existing: &str, text: &str) -> String {
     let mut s = format!("{existing} {text}");
@@ -418,6 +440,8 @@ pub async fn merge(tx: &mut Tx, scope: Scope, from: Uuid, into: Uuid) -> Result<
         "UPDATE sources SET context_id = $2 WHERE context_id = $1",
         "UPDATE entities SET context_id = $2 WHERE context_id = $1",
         "UPDATE conversations SET context_id = $2 WHERE context_id = $1",
+        // The cards of the home screen follow the requests.
+        "UPDATE runs SET context_id = $2 WHERE context_id = $1",
     ] {
         sqlx::query(sql)
             .bind(from)
@@ -500,13 +524,18 @@ pub async fn split(
         .execute(&mut **tx)
         .await
         .map_err(db_err)?;
-    sqlx::query("UPDATE memory_items SET context_id = $2 WHERE message_id = ANY($1) AND context_id = $3")
-        .bind(message_ids)
-        .bind(new.id)
-        .bind(from)
-        .execute(&mut **tx)
-        .await
-        .map_err(db_err)?;
+    for sql in [
+        "UPDATE memory_items SET context_id = $2 WHERE message_id = ANY($1) AND context_id = $3",
+        "UPDATE runs SET context_id = $2 WHERE input_message_id = ANY($1) AND context_id = $3",
+    ] {
+        sqlx::query(sql)
+            .bind(message_ids)
+            .bind(new.id)
+            .bind(from)
+            .execute(&mut **tx)
+            .await
+            .map_err(db_err)?;
+    }
     rebuild_keywords(tx, from).await?;
     rebuild_keywords(tx, new.id).await?;
     sqlx::query("UPDATE contexts SET summary_stale = true, last_active_at = $2 WHERE id = $1")

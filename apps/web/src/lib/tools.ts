@@ -27,7 +27,15 @@ export const TOOL_GROUPS: Record<ToolGroup, readonly Name[]> = {
     "skill_catalog_install",
     "skill_publish",
   ],
-  memory: ["remember", "recall", "forget_memory", "save_person", "search_conversations", "rename_topic"],
+  memory: [
+    "remember",
+    "recall",
+    "forget_memory",
+    "save_person",
+    "search_conversations",
+    "find_requests",
+    "rename_topic",
+  ],
   tasks: [
     "list_tasks",
     "create_task",
@@ -149,6 +157,21 @@ export function useToolTitle(): (tool: string | null | undefined, title: string)
 export function useToolText(length: "about" | "details"): (tool: string, description: string) => string {
   const t = useTranslations(`tools.${length}`);
   return (tool, description) => (groupOf.has(tool) ? t(tool as Name) : description);
+}
+
+/** The subjects tools are listed by; `installed` holds what apps and MCP servers bring. */
+export const TOOL_SUBJECTS = [...(Object.keys(TOOL_GROUPS) as ToolGroup[]), "installed"] as const;
+export type ToolSubject = (typeof TOOL_SUBJECTS)[number];
+
+/** `tools` by subject, in the order of the lists; a subject without any is left out. */
+export function bySubject<T extends { name: string }>(tools: readonly T[]) {
+  return TOOL_SUBJECTS.map((subject) => ({
+    subject,
+    tools:
+      subject === "installed"
+        ? tools.filter((x) => !groupOf.has(x.name))
+        : TOOL_GROUPS[subject].flatMap((n) => tools.filter((x) => x.name === n)),
+  })).filter((g) => g.tools.length > 0);
 }
 
 type Listed = { name: string; title: string; description: string };

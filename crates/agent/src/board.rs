@@ -11,21 +11,26 @@ use time::OffsetDateTime;
 use uuid::Uuid;
 
 use crate::events;
+use crate::private::Private;
 
-/// Cards shown at most: those at work first, then the latest.
-const MAX_CARDS: i64 = 40;
+/// Cards given at once: those at work first, then the latest.
+pub const PAGE: i64 = 40;
+/// Cards given at most, to who goes down the list.
+const MAX_CARDS: i64 = 400;
+/// A time to keep the cards that never ends (`cards_hours`).
+pub const FOREVER: i32 = 0;
 /// Steps a card tells, the last ones.
 const MAX_STEPS: usize = 40;
-/// An answer nobody read leaves the board after this many days.
+/// An answer nobody read leaves the board after this many days, unless cards are kept longer.
 const UNREAD_DAYS: i32 = 30;
 /// Requests of a topic listed at most, the latest ones.
 const MAX_REQUESTS: i64 = 200;
 
 /// The topic of a request, or its conversation until it is filed (always, in private mode).
-const CARD: &str = "coalesce(r.context_id, r.conversation_id)";
+pub(crate) const CARD: &str = "coalesce(r.context_id, r.conversation_id)";
 /// What the person asked themselves: not helpers, automations or other apps.
-const ASKED: &str = "r.parent_run_id IS NULL AND r.trigger IN ('user', 'channel')";
-const LIVE: &str = "r.status IN ('queued', 'running', 'waiting_user', 'paused')";
+pub(crate) const ASKED: &str = "r.parent_run_id IS NULL AND r.trigger IN ('user', 'channel')";
+pub(crate) const LIVE: &str = "r.status IN ('queued', 'running', 'waiting_user', 'paused')";
 
 /// Where a card is at.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
@@ -46,6 +51,21 @@ pub enum CardState {
 }
 
 impl CardState {
+    pub const ALL: [CardState; 8] = [
+        CardState::Queued,
+        CardState::Running,
+        CardState::Waiting,
+        CardState::Paused,
+        CardState::Blocked,
+        CardState::Stopped,
+        CardState::Unread,
+        CardState::Done,
+    ];
+
+    pub fn parse(s: &str) -> Option<Self> {
+        Self::ALL.into_iter().find(|state| state.as_str() == s)
+    }
+
     pub fn as_str(self) -> &'static str {
         match self {
             CardState::Queued => "queued",
@@ -103,6 +123,10 @@ pub struct Card {
     pub requests: i64,
     pub created_at: OffsetDateTime,
     pub finished_at: Option<OffsetDateTime>,
+    /// When the topic was last asked about: the cards are in this order.
+    pub asked_at: OffsetDateTime,
+    /// A private conversation (ADR-0118): how it is private, and when its last message was sent.
+    pub private: Option<(Private, OffsetDateTime)>,
 }
 
 #[derive(sqlx::FromRow)]
@@ -120,12 +144,33 @@ struct Row {
     requests: i64,
     created_at: OffsetDateTime,
     finished_at: Option<OffsetDateTime>,
+    asked_at: OffsetDateTime,
+    private: Option<String>,
+    last_at: OffsetDateTime,
+}
+
+/// Which cards of the list: those after a moment, once the first ones were given.
+#[derive(Debug, Clone, Copy)]
+pub struct Part {
+    /// Only topics last asked about before this, and not at work: those come first, whenever they were asked.
+    pub before: Option<OffsetDateTime>,
+    pub limit: i64,
+    /// The private conversations that are still there too.
+    pub private: bool,
+}
+
+impl Part {
+    pub const FIRST: Part = Part {
+        before: None,
+        limit: PAGE,
+        private: false,
+    };
 }
 
 /// The cards of the signed-in person, the topic asked about last first. A card shows the request of
 /// its topic that matters now: the one that waits for them, else the one at work, else the last.
-/// `keep_hours`: how long one that ended stays once read.
-pub async fn cards(tx: &mut Tx, keep_hours: i32) -> Result<Vec<Card>, Error> {
+/// `keep_hours`: how long one that ended stays once read, [`FOREVER`] until it is put away.
+pub async fn cards(tx: &mut Tx, keep_hours: i32, part: Part) -> Result<Vec<Card>, Error> {
     let rows = sqlx::query_as::<_, Row>(sqlx::AssertSqlSafe(format!(
         "WITH mine AS (
            SELECT {CARD} AS card, r.id, r.created_at, {LIVE} AS live, r.put_away_at, r.finished_at,
@@ -133,12 +178,16 @@ pub async fn cards(tx: &mut Tx, keep_hours: i32) -> Result<Vec<Card>, Error> {
                   -- What came by a messaging app was read there.
                   coalesce(r.seen_at, CASE WHEN r.trigger = 'channel' THEN r.finished_at END) AS seen_at
            FROM runs r JOIN conversations v ON v.id = r.conversation_id AND v.archived_at IS NULL
+                  -- Looking for a request leaves nothing to come back to (ADR-0119).
+                  AND (v.private IS NULL OR ($5 AND v.forget_at IS NULL AND r.purpose IS NULL))
            WHERE r.user_id = app_user() AND {ASKED} AND r.input_message_id IS NOT NULL
-             AND ({LIVE} OR r.created_at > now() - make_interval(days => $1))
+             AND ({LIVE} OR $2 = {FOREVER}
+                  OR r.created_at > now() - greatest(make_interval(days => $1), make_interval(hours => $2)))
          ), shown AS (
            SELECT card, max(created_at) AS asked_at FROM mine GROUP BY card
-           HAVING bool_or(live OR (put_away_at IS NULL AND (seen_at IS NULL
+           HAVING bool_or(live OR (put_away_at IS NULL AND (seen_at IS NULL OR $2 = {FOREVER}
                     OR greatest(seen_at, finished_at) > now() - make_interval(hours => $2))))
+              AND ($4::timestamptz IS NULL OR (NOT bool_or(live) AND max(created_at) < $4))
            ORDER BY bool_or(live) DESC, max(created_at) DESC LIMIT $3
          ), lead AS (
            SELECT DISTINCT ON (card) card, id, asked_at, seen_at IS NOT NULL AS seen
@@ -152,14 +201,17 @@ pub async fn cards(tx: &mut Tx, keep_hours: i32) -> Result<Vec<Card>, Error> {
                           AND r.context_id IS NULL AND {ASKED})
                   ELSE (SELECT count(*) FROM runs r WHERE r.context_id = l.card AND {ASKED})
                 END AS requests,
-                r.created_at, r.finished_at
-         FROM lead l JOIN runs r ON r.id = l.id JOIN messages m ON m.id = r.input_message_id
+                r.created_at, r.finished_at, l.asked_at, v.private, v.updated_at AS last_at
+         FROM lead l JOIN runs r ON r.id = l.id JOIN conversations v ON v.id = r.conversation_id
+         JOIN messages m ON m.id = r.input_message_id
          LEFT JOIN contexts c ON c.id = r.context_id
          ORDER BY l.asked_at DESC"
     )))
     .bind(UNREAD_DAYS)
     .bind(keep_hours)
-    .bind(MAX_CARDS)
+    .bind(part.limit.clamp(1, MAX_CARDS))
+    .bind(part.before)
+    .bind(part.private)
     .fetch_all(&mut **tx)
     .await
     .map_err(db_err)?;
@@ -193,6 +245,12 @@ pub async fn cards(tx: &mut Tx, keep_hours: i32) -> Result<Vec<Card>, Error> {
                 requests: r.requests,
                 created_at: r.created_at,
                 finished_at: r.finished_at,
+                asked_at: r.asked_at,
+                private: r
+                    .private
+                    .as_deref()
+                    .and_then(Private::parse)
+                    .map(|how| (how, r.last_at)),
             }
         })
         .collect())

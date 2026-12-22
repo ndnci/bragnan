@@ -6,7 +6,45 @@ its Conventional Commits.
 
 ## Unreleased
 
-Nothing yet.
+### Topics
+- **Each request finds its topic by itself.** Ask about your car after your holidays, and it goes to the topic of your car, or
+  opens one, even with the card of your holidays open. The bubble says where it went, with a button to put it back.
+- **"New topic" recognizes one you have**: the request joins it, and you can give it a topic of its own.
+- **A request sent from an empty screen stands alone.** It used to go on with the last conversation.
+- In **My Bragnan → Your assistant**, choose between moving, proposing first and never; administrators choose for those who
+  chose nothing. In the terminal, `/move` undoes it or files the request elsewhere.
+- Merging or splitting topics now moves their cards on the home screen too.
+
+### Every request
+- **See every request**: a new window, above the cards, with all your topics as a table, cards or bubbles, whatever their age.
+- **Find a request again**, by its words in the question and the answer, or by telling Bragnan what you remember of it: it looks and
+  says why each one fits.
+- **Finished requests stay beside the sphere** until you put them away. They left after a day; in **My Bragnan → Profile**, choose a
+  time, now up to three months. Older ones load as you go down.
+- On the phone, a search and the older requests are in the list. In the terminal: `bragnan requests topics`, `search` and `find`.
+
+### Private requests
+- **Ask privately, like in a private window of a browser.** The menu beside the send button has two more ways to send: with what
+  Bragnan knows of you, or without anything about you. Nothing is remembered.
+- **It stays beside the sphere until it is deleted**, on a darker card that fades as its time runs out and says how long is left. The
+  button above the list hides these cards, and administrators can hide them for everyone. The sphere closes around the icon of a
+  private conversation while it is on screen.
+- **The conversation deletes itself** 24 hours after its last message, whole. **Delete now** does it at once, and administrators choose
+  between an hour, a day, a week and 30 days in **Administration → AI models**.
+- The Memory screen lists those that are still there. On the phone, the button is under the message; in the terminal, `--private`,
+  `--private=blank` and `bragnan private`.
+- **Private mode**, in Memory, is now called **Remember nothing for now**: that is what it does, for the whole account. It now deletes the steps and the log of a request with its messages. The answer stayed in the log.
+
+### Approvals
+- **Similar requests come together**: five pages to open make one card, to answer at once or one by one. They came one after the other,
+  and Bragnan stopped at each.
+- **"Allow" has an arrow**: this time, until this request ends, for an hour, or always, for everything of the same kind: any address, not
+  only the site on the card. In the app, on the phone and in the terminal.
+- **Permissions lists what your answers allowed**, with a button to take each one back.
+- **Permissions can be searched**: every action is under its subject, and a search or a filter (subject, risk, what happens now, your own
+  rules) finds the one you want. It was one long list.
+- **When Bragnan keeps asking for addresses because nothing lets it search the web, the card says so** and takes you to the setting.
+- An answer for a limited time no longer erases your own "Ask" rule for that action when it ends.
 
 ## 0.8.1 — 2026-12-22
 

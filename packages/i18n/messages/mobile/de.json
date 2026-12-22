@@ -72,6 +72,7 @@
     "openLabel": "„{title}“ öffnen: {state}",
     "new": "Neue Anfrage",
     "putAway": "„{title}“ weglegen",
+    "gone": "Wird {time} gelöscht",
     "step": "Schritt {at} von {count}: {title}",
     "state": {
       "queued": "Wartet auf ihre Reihe",
@@ -87,7 +88,10 @@
       "label": "Setzt „{title}“ fort",
       "about": "Deine nächste Nachricht wird mit diesem Thema fortgesetzt, egal was sie sagt.",
       "leave": "Lass Bragnan das Thema deiner nächsten Nachricht wählen"
-    }
+    },
+    "search": "Finde eine Anfrage anhand ihrer Wörter",
+    "noneFound": "Keine Anfrage passt.",
+    "more": "Ältere Anfragen anzeigen"
   },
   "answer": {
     "title": "Antwort",
@@ -196,16 +200,23 @@
   "approval": {
     "title": "Erlauben: {title}?",
     "allow": "Erlauben",
-    "site": "{site} für diese Anfrage freigeben",
     "deny": "Ablehnen",
-    "always": "Immer erlauben",
     "critical": "Kritische Aktionen fragen jedes Mal.",
     "status": {
       "approved": "Erlaubt",
       "denied": "Abgelehnt",
       "expired": "Abgelaufen",
       "pending": "Wartet"
-    }
+    },
+    "titleSeveral": "Erlauben: {title}? (×{count})",
+    "allowAll": "Diese erlauben",
+    "request": "Bis diese Anfrage endet",
+    "hour": "Für eine Stunde",
+    "always": "Immer",
+    "anyAddress": "Die anderen Optionen beziehen sich auf jede Adresse, unabhängig von der Website.",
+    "sameAction": "Die anderen Optionen beziehen sich auf jedes Mal, wenn dies ausgeführt werden soll.",
+    "oneByOne": "Eins nach dem anderen",
+    "denyAll": "Diese ablehnen"
   },
   "inbox": {
     "approvals": "Wartet auf deine Antwort",
@@ -305,5 +316,33 @@
     "useAddress": "Neue Adresse verwenden",
     "untrusted": "Der Server unter {host} kann nicht beweisen, dass er deine Instanz ist. Ihm wird nichts gesendet, bis er es kann.",
     "signedOut": "Dieses Telefon wurde von {host} abgemeldet. Kopple es erneut, um fortzufahren."
+  },
+  "filed": {
+    "moved": "Dies betrifft etwas anderes, daher hat Bragnan es unter dein Thema „{title}“ eingeordnet.",
+    "openedNew": "Dies betrifft etwas anderes, daher hat Bragnan ein neues Thema dafür eröffnet: „{title}“.",
+    "joined": "Unter dein Thema „{title}“ eingeordnet.",
+    "exists": "Du hast bereits ein Thema dazu, „{title}“: deine Anfrage ist dort.",
+    "looksLike": "Dies ähnelt einem deiner anderen Themen: „{title}“.",
+    "looksNew": "Dies scheint ein neues Thema zu sein.",
+    "putBack": "Zurück unter „{title}“ legen",
+    "keepApart": "Ein eigenes Thema dafür vergeben",
+    "moveThere": "Dorthin verschieben",
+    "makeNew": "Ein Thema dafür eröffnen"
+  },
+  "private": {
+    "start": "Privat",
+    "about": {
+      "with_memory": "Bragnan antwortet mit dem, was es über dich weiß, und erinnert sich an nichts von diesem Gespräch.",
+      "blank": "Das Modell erhält nichts über dich: keinen Namen, keine Erinnerung, keine Dateien, keinen Kalender. Bragnan erinnert sich an nichts von diesem Gespräch."
+    },
+    "goes": "Die Unterhaltung wird {time} nach ihrer letzten Nachricht gelöscht.",
+    "limits": "Der Anbieter des Modells erhält weiterhin deine Nachrichten. Was Bragnan auf dein Wort hin erstellt oder sendet, bleibt erhalten, ebenso wie die von dir angehängten Dateien.",
+    "chip": {
+      "with_memory": "Privat",
+      "blank": "Privat, ohne Erinnerung"
+    },
+    "leave": "Diese private Unterhaltung verlassen",
+    "deleteNow": "Jetzt löschen",
+    "deleteSure": "Die Nachrichten, die Schritte und die Antworten werden endgültig gelöscht. Was noch funktioniert, wird gestoppt."
   }
 }

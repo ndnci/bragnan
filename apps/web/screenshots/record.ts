@@ -170,10 +170,10 @@ export type ViewPath = string[];
  * The views of the part of a screen shown now: one per choice of a control marked `data-views`
  * (a control that switches between views, as opposed to a setting the tour must not change).
  * The control is a segmented one (a label per view), or a group of buttons that each open a view
- * (`aria-pressed`), visited after the screen as it opens.
+ * (`aria-pressed`), visited after the screen as it opens. A view may have views of its own, further down.
  */
-async function eachView(page: Page, dialog: Locator, path: ViewPath, view: Visit) {
-  const control = dialog.locator("[data-views]").first();
+async function eachView(page: Page, dialog: Locator, path: ViewPath, view: Visit, at = 0) {
+  const control = dialog.locator("[data-views]").nth(at);
   if (!(await control.isVisible().catch(() => false))) return view(path, dialog);
   const choices = control.locator("label");
   if ((await choices.count()) === 0) {
@@ -193,7 +193,7 @@ async function eachView(page: Page, dialog: Locator, path: ViewPath, view: Visit
     const name = (await choice.innerText()).trim();
     await choice.click({ timeout: CLICK });
     await settle(page);
-    await view([...path, name], dialog);
+    await eachView(page, dialog, [...path, name], view, at + 1);
   }
   // Back to the first view, as the screen opens.
   await choices.first().click({ timeout: CLICK });
@@ -202,7 +202,7 @@ async function eachView(page: Page, dialog: Locator, path: ViewPath, view: Visit
 type Visit = (path: ViewPath, dialog: Locator) => Promise<void>;
 
 /**
- * Opens every screen of the menus and every tab in it, calling `view` on each view: a screen
+ * Opens every screen of the menus, every window of the home screen (`data-tour="window"`) and every tab in it, calling `view` on each view: a screen
  * without tabs once, a screen with tabs once per tab, and once per choice of a view switch. All
  * of it is read from the page, so a new screen, tab or view is visited without changing this
  * file. A view that does not open is reported and skipped. `start` is the home page (the static
@@ -212,10 +212,24 @@ export async function tour(page: Page, view: Visit, start = "/") {
   await page.goto(start);
   await settle(page);
   await leaveFirstVisit(page);
-  for (const { menu, name: screen } of await menuScreens(page)) {
-    try {
+  const items = (await menuScreens(page)).map(({ menu, name }) => ({
+    screen: name,
+    open: async () => {
       await openMenu(page, menu);
-      await page.getByRole("menuitem", { name: screen, exact: true }).first().click({ timeout: CLICK });
+      await page.getByRole("menuitem", { name, exact: true }).first().click({ timeout: CLICK });
+    },
+  }));
+  // The windows a button of the home screen opens, which no menu has.
+  const openers = page.locator('[data-tour="window"]');
+  const windows = (
+    await openers.evaluateAll((all) => all.map((b) => b.getAttribute("aria-label") ?? ""))
+  ).map((name) => ({
+    screen: name,
+    open: () => openers.and(page.getByRole("button", { name, exact: true })).click({ timeout: CLICK }),
+  }));
+  for (const { screen, open } of [...items, ...windows]) {
+    try {
+      await open();
       const dialog = page.getByRole("dialog").last();
       await expect(dialog).toBeVisible();
       await settle(page);

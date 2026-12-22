@@ -45,6 +45,41 @@ function make() {
   return { api, cards, wait: (ms: number) => (options.now += ms) };
 }
 
+describe("every request of the demo", () => {
+  it("lists the topics as the API describes them, filtered and sorted", async () => {
+    const { api } = make();
+    const read = async (q: string) =>
+      (await api.handle("GET", at(`/api/v1/runs/topics${q}`), null).json()) as {
+        total: number;
+        topics: Item[];
+      };
+    const all = await read("?sort=last_asked&limit=50");
+    expect(contract.problem(contract.find("GET", "/api/v1/runs/topics")!.answer!, all)).toBeNull();
+    expect(all.total).toBe(3);
+    expect((await read("?sort=title&ascending=true")).topics.map((t) => t.title)).toEqual([
+      "Trip to Lisbon",
+      "Where does the garden stand",
+      "Which tasks are due",
+    ]);
+    expect((await read("?q=garden")).topics.map((t) => t.run_id)).toEqual(["r2"]);
+    expect((await read("?states=unread")).topics.map((t) => t.run_id)).toEqual(["r3"]);
+  });
+
+  it("finds a request by its words, and by what is remembered of it", async () => {
+    const { api, cards } = make();
+    const found = (await api.handle("GET", at("/api/v1/runs/search?q=garden+stand"), null).json()) as Item[];
+    expect(contract.problem(contract.find("GET", "/api/v1/runs/search")!.answer!, found)).toBeNull();
+    expect(found.map((r) => r.run_id)).toEqual(["r2"]);
+    const body = JSON.stringify({ question: "that thing about the garden" });
+    const made = (await api.handle("POST", at("/api/v1/runs/find"), body).json()) as { run: Item };
+    const said = api.stream(at(`/api/v1/runs/${String(made.run.id)}/events/stream`));
+    expect(said).toContain("](/requests/r2)");
+    expect(said).not.toContain("](/requests/r3)");
+    // It is no topic of its own.
+    expect(cards()).toHaveLength(3);
+  });
+});
+
 describe("the cards of the demo", () => {
   it("has requests at work side by side, as the API describes cards", async () => {
     const { api, cards, wait } = make();

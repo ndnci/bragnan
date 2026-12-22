@@ -5,7 +5,7 @@ import { IconArrowLeft, IconTools } from "@tabler/icons-react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { useGuide } from "@/lib/guide";
-import { menuItems } from "@/lib/menu";
+import { placeOf } from "@/lib/menu";
 import { usePanelPlace, useScrollMemoryAround } from "@/lib/scrollMemory";
 import { routeOf } from "@/lib/routes";
 import { useUi, type PanelId } from "@/lib/store";
@@ -26,6 +26,7 @@ const AdminPanel = dynamic(() => import("./AdminPanel"));
 const HealthPanel = dynamic(() => import("./HealthPanel"));
 const StatsPanel = dynamic(() => import("./StatsPanel"));
 const AppsPanel = dynamic(() => import("./AppsPanel"));
+const RequestsPanel = dynamic(() => import("./RequestsPanel"));
 const SkillsPanel = dynamic(() => import("./SkillsPanel"));
 
 const implemented: Partial<Record<PanelId, React.ComponentType>> = {
@@ -42,6 +43,7 @@ const implemented: Partial<Record<PanelId, React.ComponentType>> = {
   stats: StatsPanel,
   apps: AppsPanel,
   skills: SkillsPanel,
+  requests: RequestsPanel,
 };
 
 export function PanelHost() {
@@ -53,7 +55,7 @@ export function PanelHost() {
   // The guide shows places inside panels: the keyboard is its own meanwhile.
   const guided = useGuide((s) => s.steps.length > 0);
   const Body = panel ? implemented[panel] : undefined;
-  const item = menuItems.find((m) => m.id === panel);
+  const item = placeOf(panel);
   const Icon = item?.icon;
 
   return (

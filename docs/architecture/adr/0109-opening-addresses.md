@@ -1,6 +1,6 @@
 # ADR-0109: Opening an address asks apart from sending something out
 
-Status: Accepted · Date: 2026-12-22 · Amends [ADR-0039](0039-outside-content-raises-the-bar.md),
+Status: Accepted, amended by [ADR-0117](0117-approvals-in-one-go.md) · Date: 2026-12-22 · Amends [ADR-0039](0039-outside-content-raises-the-bar.md),
 [ADR-0097](0097-modes.md), [ADR-0099](0099-research-tools.md)
 
 ## Context

@@ -121,7 +121,9 @@ impl Thing {
 pub const THINGS: &[Thing] = &[
     // Conversations.
     thing("Requests and topics", "/", "The sphere: write or speak to Bragnan, attach files, go on with a topic or send as a new one. A request goes on when the page is closed."),
-    thing("Private mode", "/", "In the + menu of the message box: nothing of the conversation is remembered, and only models of the person's own network are used."),
+    thing("Every request", "/requests", "All the topics the person asked about, as a table, cards or bubbles, however old; and two ways to find a request: by its words, or by describing it to you. Opened from the cards beside the sphere. You can search them yourself with find_requests."),
+    thing("Private requests", "/", "In the menu beside the send button, like a private window of a browser: nothing is remembered, and the conversation deletes itself (a day after its last message, unless administrators chose another time), or at once with Delete now. Until then it has a card of its own look in the list beside the sphere, with the time it has left; a button above the list hides those cards, and administrators can hide them for everyone. It is in no other list and no search. Two ways: with what Bragnan knows of the person, or blank, without anything about them. The person starts one, not you. The provider of the model still receives the messages; what is made or sent at their word stays."),
+    thing("Remember nothing for now", "/memory", "A switch in Memory for the whole account: nothing is remembered from any request, and what is written meanwhile is deleted after a day. What is already known is still used."),
     thing("Choice of the model", "/", "In the + menu of the message box: the model for one message or for all of them, when administrators allow it."),
     thing("Deep research", "/", "A long search over many sources with a written report and its sources. In the + menu of the message box, or started by you.").role(Capability::DeepResearch),
     thing("Answers with charts, tables, maps and forms", "/", "Answers show interactive views, ask questions with choices and forms; they can be read in full screen."),
@@ -149,6 +151,7 @@ pub const THINGS: &[Thing] = &[
     thing("Calendar", "/calendar", "The events of connected calendars (Google, Outlook, CalDAV, an ICS link) with the tasks due.").needs(Needs::Account(Account::Calendar)),
     thing("Automations", "/automations", "Work done on a schedule or on an event (an email, a file, a webhook): a watch on a price, a weekly report. Some run a small program and wake you only when needed.").role(Capability::Automations),
     thing("Skills", "/skills", "Procedures you follow, written by the person, learned from requests, or taken from the catalog."),
+    thing("Requests filed by themselves", "/account/agent", "Each request joins the topic it is about, or opens one, and the bubble says so with a button to undo it. The person can prefer to be asked first, or to file everything themselves."),
     thing("Learning from requests", "/skills/learned", "What worked in a difficult request becomes a skill, which the person can undo."),
     thing("Apps", "/apps", "Apps inside Bragnan: from the catalog, or written by you on request, then published."),
     thing("Images, videos, music and speech", "/account/models", "Creates images, videos, music, sounds and speech with the services connected in Models.").role(Capability::Media),

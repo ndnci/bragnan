@@ -59,7 +59,7 @@ impl Models {
 }
 
 async fn answer(State(models): State<Models>, Path(name): Path<String>, body: String) -> Response<Body> {
-    if common::asks_a_title(&body) {
+    if common::asks_a_title(&body) || common::asks_a_topic(&body) {
         let refused = Response::builder().status(StatusCode::BAD_REQUEST);
         return refused.body(Body::empty()).unwrap();
     }
@@ -173,6 +173,21 @@ impl World {
         let job = run_job(&self.db, self.me, text).await;
         self.execute(&job, reliability, &CancellationToken::new()).await;
         self.get(job.run_id).await
+    }
+
+    /// A request that goes on with a conversation, as from the screen of the one before.
+    async fn follow(&self, conversation: Uuid, text: &str) -> runs::RunJob {
+        let start = runs::StartRun {
+            text: text.into(),
+            conversation_id: Some(conversation),
+            ..Default::default()
+        };
+        let (run, _) = runs::start(&self.db, self.me, start).await.unwrap();
+        runs::RunJob {
+            run_id: run.id,
+            tenant_id: self.me.tenant_id,
+            user_id: self.me.user_id,
+        }
     }
 
     async fn get(&self, id: Uuid) -> runs::Run {
@@ -1202,7 +1217,8 @@ async fn a_request_leaves_to_the_others_what_they_were_asked() {
     let w = world(vec![("main", Box::new(|_, _| Say("Done.")))]).await;
     w.provider("main").await;
     let pizza = run_job(&w.db, w.me, "Order a pizza with bacon").await;
-    let hike = run_job(&w.db, w.me, "Three ideas for a hike near Annecy").await;
+    let conversation = w.get(pizza.run_id).await.conversation_id;
+    let hike = w.follow(conversation, "Three ideas for a hike near Annecy").await;
     let none = CancellationToken::new();
     // The one asked first starts last, as after an approval: the newer message is not its own.
     w.execute(&hike, FIVE, &none).await;
@@ -1220,7 +1236,9 @@ async fn a_request_leaves_to_the_others_what_they_were_asked() {
     );
 
     // Answered, it is part of the conversation again.
-    let r = w.run("And what else?", FIVE).await;
+    let next = w.follow(conversation, "And what else?").await;
+    w.execute(&next, FIVE, &none).await;
+    let r = w.get(next.run_id).await;
     assert_eq!(r.status, "succeeded", "{:?}", r.error_message);
     let third = w.models.request("main", 2);
     assert!(
@@ -1235,7 +1253,9 @@ async fn a_request_the_person_stopped_is_not_taken_up_by_the_next() {
     w.provider("main").await;
     let pizza = run_job(&w.db, w.me, "Order a pizza with bacon").await;
     runs::cancel(&w.db, w.me, pizza.run_id).await.unwrap();
-    w.run("What time is it?", FIVE).await;
+    let conversation = w.get(pizza.run_id).await.conversation_id;
+    let next = w.follow(conversation, "What time is it?").await;
+    w.execute(&next, FIVE, &CancellationToken::new()).await;
     let asked = w.models.request("main", 0);
     assert!(
         !asked.contains("pizza") || asked.contains("the user stopped it"),

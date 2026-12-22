@@ -72,6 +72,7 @@
     "openLabel": "Åpne “{title}”: {state}",
     "new": "Ny forespørsel",
     "putAway": "Legg bort “{title}”",
+    "gone": "Slettes {time}",
     "step": "Trinn {at} av {count}: {title}",
     "state": {
       "queued": "Venter på tur",
@@ -87,7 +88,10 @@
       "label": "Fortsetter “{title}”",
       "about": "Din neste melding fortsetter med dette emnet, uansett hva den sier.",
       "leave": "La Bragnan velge emnet for din neste melding"
-    }
+    },
+    "search": "Søk etter en forespørsel med ord",
+    "noneFound": "Ingen forespørsel passer.",
+    "more": "Vis eldre forespørsler"
   },
   "answer": {
     "title": "Svar",
@@ -196,16 +200,23 @@
   "approval": {
     "title": "Tillat: {title}?",
     "allow": "Tillat",
-    "site": "Tillat {site} for denne forespørselen",
     "deny": "Avslå",
-    "always": "Tillat alltid",
     "critical": "Kritiske handlinger spør hver gang.",
     "status": {
       "approved": "Tillatt",
       "denied": "Avslått",
       "expired": "Utløpt",
       "pending": "Venter"
-    }
+    },
+    "titleSeveral": "Tillat: {title}? (×{count})",
+    "allowAll": "Tillat disse",
+    "request": "Inntil denne forespørselen avsluttes",
+    "hour": "I en time",
+    "always": "Alltid",
+    "anyAddress": "De andre valgene gjelder enhver adresse, uansett nettsted.",
+    "sameAction": "De andre valgene gjelder hver gang den ønsker å gjøre dette.",
+    "oneByOne": "Én etter én",
+    "denyAll": "Avvis disse"
   },
   "inbox": {
     "approvals": "Venter på svar",
@@ -305,5 +316,33 @@
     "useAddress": "Bruk den nye adressen",
     "untrusted": "Serveren på {host} kan ikke bevise at det er instansen din. Ingenting sendes til den før den kan.",
     "signedOut": "Denne telefonen ble logget ut av {host}. Koble til på nytt for å fortsette."
+  },
+  "filed": {
+    "moved": "Dette handler om noe annet, så Bragnan arkiverte det under emnet ditt “{title}”.",
+    "openedNew": "Dette handler om noe annet, så Bragnan åpnet et emne for det: “{title}”.",
+    "joined": "Arkivert under emnet ditt “{title}”.",
+    "exists": "Du har allerede et emne om dette, “{title}”: forespørselen din er der.",
+    "looksLike": "Dette ser ut som et annet av emnene dine: “{title}”.",
+    "looksNew": "Dette ser ut som et nytt emne.",
+    "putBack": "Sett det tilbake under “{title}”",
+    "keepApart": "Gi det et eget emne",
+    "moveThere": "Flytt det dit",
+    "makeNew": "Åpne et emne for det"
+  },
+  "private": {
+    "start": "Privat",
+    "about": {
+      "with_memory": "Bragnan svarer med det den vet om deg, og husker ingenting av denne samtalen.",
+      "blank": "Modellen får ingenting om deg: ikke noe navn, ikke noe minne, ikke noen filer, ikke noen kalender. Bragnan husker ingenting av denne samtalen."
+    },
+    "goes": "Samtalen slettes {time} etter den siste meldingen.",
+    "limits": "Modellens leverandør mottar fortsatt meldingene dine. Det Bragnan lager eller sender på ditt ord blir værende, og det samme gjør filene du legger ved.",
+    "chip": {
+      "with_memory": "Privat",
+      "blank": "Privat, uten minne"
+    },
+    "leave": "Forlat denne private samtalen",
+    "deleteNow": "Slett nå",
+    "deleteSure": "Meldingene, trinnene og svarene slettes for godt. Det som fortsatt fungerer, stoppes."
   }
 }

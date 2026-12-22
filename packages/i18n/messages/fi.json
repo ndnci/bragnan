@@ -116,6 +116,10 @@
       "skills": {
         "label": "Taidot",
         "description": "Työtapoja, joita opetat Bragnanille"
+      },
+      "requests": {
+        "label": "Pyynnöt",
+        "description": "Kaikki mitä olet kysynyt, aiheittain, ja mistä ne löytyvät uudelleen"
       }
     },
     "turn": "Vedä tai paina nuolinäppäimiä kääntääksesi"
@@ -532,7 +536,32 @@
         "external": "Se toimii Bragnanin ulkopuolella: esimerkiksi lähettää, varaa tai maksaa."
       },
       "toolsHelpFree": "Täällä Bragnan toimii omillaan ja kysyy vain niitä asioita, jotka ylläpitäjä on pitänyt aina kysyttävien listalla. Alla valitsemasi sääntö on ensisijainen, eikä Bragnan voi koskaan muuttaa sitä.",
-      "freeNote": "Se kysyisi ensin, jos Bragnan olisi varovainen. Täällä se toimii itsenäisesti: valitse “Kysy” tullaksesi kysytyksi."
+      "freeNote": "Se kysyisi ensin, jos Bragnan olisi varovainen. Täällä se toimii itsenäisesti: valitse “Kysy” tullaksesi kysytyksi.",
+      "grants": {
+        "title": "Sallittu vastaustesi perusteella",
+        "help": "Mitä sallit pidemmäksi aikaa kuin yhden pyynnön, kun Bragnan kysyi sinulta. Peru se, niin se kysyy uudelleen.",
+        "addresses": "Avaa mikä tahansa osoite, vaikka luettuaan sisältöä ulkopuolelta",
+        "always": "Kunnes perut sen.",
+        "until": "Asti {date}.",
+        "takeBack": "Peru",
+        "takeBackOf": "Peru: {action}"
+      },
+      "find": {
+        "words": "Etsi toimintoa",
+        "example": "esim. sähköposti, poista, kalenteri",
+        "subject": "Aihe",
+        "risk": "Riski",
+        "now": "Mitä tapahtuu nyt",
+        "any": "Kaikki",
+        "allow": "Toimii itsestään",
+        "ask": "Kysyy sinulta ensin",
+        "deny": "Estetty",
+        "yours": "Vain muuttamasi säännöt",
+        "count": "{count, plural, one {# toiminto} other {# toimintoa}}",
+        "yoursCount": "{count, plural, one {# sääntösi} other {# sääntöäsi}}",
+        "clear": "Näytä kaikki",
+        "none": "Yksikään toiminto ei täsmää."
+      }
     },
     "profiles": {
       "title": "Malliprofiili",
@@ -1479,11 +1508,6 @@
         "sensitive": "Arkaluonteinen",
         "critical": "Kriittinen"
       },
-      "remember": "Muista tämä vastaus",
-      "once": "Tällä kertaa",
-      "site": "{site}, tätä pyyntöä varten",
-      "day": "{$approvalHours} tunniksi",
-      "always": "Aina",
       "everyTime": "Kriittiset toimet kysyvät joka kerta.",
       "outsideContent": "Kysytty, koska tämä pyyntö luki sisältöä ulkopuolelta (verkkosivulta, sähköpostista, toisesta palvelusta), mikä saattaa yrittää ohjata Bragnania.",
       "unknownAddress": "Kysytty, koska tämä pyyntö luki sisältöä ulkopuolelta, eikä kukaan antanut sille tätä osoitetta: et sinä eikä se, mitä se luki. Osoite voi viedä tietoja ulos.",
@@ -1498,8 +1522,29 @@
       },
       "riskInfo": {
         "low": "Vaaraton: se toimii ilman kysymistä, ellei toisin ole päätetty.",
-        "sensitive": "Se kysyy ensin lupaasi. Voit myös sallia sen päiväksi tai pysyvästi.",
+        "sensitive": "Se kysyy sinulta ensin. Voit myös sallia sen hetkeksi tai pysyvästi.",
         "critical": "Se kysyy aina lupaasi: sitä ei voi sallia pysyvästi."
+      },
+      "titleSeveral": "Salli: {action}? (×{count})",
+      "what": "Mitä se haluaa tehdä",
+      "oneByOne": "Vastaa yksi kerrallaan",
+      "together": "Vastaa kaikki kerralla ({count})",
+      "longer": {
+        "label": "Salli pidemmäksi aikaa",
+        "once": "Tällä kertaa",
+        "these": "Nämä",
+        "onceAbout": "Se kysyy uudelleen ensi kerralla.",
+        "request": "Kunnes tämä pyyntö päättyy",
+        "hour": "Tunniksi",
+        "always": "Aina",
+        "anyAddress": "Mikä tahansa osoite, sivustosta riippumatta.",
+        "sameAction": "Aina kun se haluaa tehdä tämän: {action}.",
+        "alwaysAbout": "Voit perua sen kohdassa Oma Bragnan, kohdassa Käyttöoikeudet."
+      },
+      "search": {
+        "why": "Täällä ei ole määritetty hakupalvelua, joten Bragnan arvaa osoitteita ja kysyy jokaista. Hakupalvelun avulla se löytäisi sivut itse ja kysyisi paljon vähemmän.",
+        "askAdmin": "Ylläpitäjä voi valita sellaisen kohdassa Yhdistetyt palvelut.",
+        "choose": "Valitse hakupalvelu"
       }
     },
     "fallback": "{from} ei vastannut; vaihdettiin kohteeseen {to} ({provider}).",
@@ -1532,6 +1577,19 @@
       "hypothesis": "arvaus"
     },
     "attached": "Liitetyt tiedostot",
+    "filed": {
+      "moved": "Tämä koskee jotain muuta, joten Bragnan arkistoi sen aiheesi “{title}” alle.",
+      "openedNew": "Tämä koskee jotain muuta, joten Bragnan avasi sille aiheen: “{title}”.",
+      "joined": "Arkistoitu aiheesi “{title}” alle.",
+      "exists": "Sinulla on jo aihe tästä, “{title}”: pyyntösi on siellä.",
+      "looksLike": "Tämä näyttää toiselta aiheeltasi: “{title}”.",
+      "looksNew": "Tämä näyttää uudelta aiheelta.",
+      "putBack": "Palauta se “{title}” alle",
+      "keepApart": "Anna sille oma aihe",
+      "moveThere": "Siirrä se sinne",
+      "makeNew": "Avaa sille aihe",
+      "other": "Toinen aihe"
+    },
     "changeTopic": {
       "open": "Vaihda aihe",
       "title": "Vaihda aihetta",
@@ -1721,8 +1779,18 @@
         "h6": "6 tuntia",
         "h24": "1 päivä",
         "h72": "3 päivää",
-        "h168": "1 viikko"
+        "h168": "1 viikko",
+        "h720": "1 kuukausi",
+        "h2160": "3 kuukautta",
+        "h0": "Ikuisesti"
       }
+    },
+    "search": "Etsi pyyntöä",
+    "all": "Näytä kaikki pyynnöt",
+    "private": {
+      "gone": "Poistetaan {time}",
+      "show": "Näytä yksityiset keskustelut tässä",
+      "hide": "Piilota yksityiset keskustelut tässä"
     }
   },
   "answer": {
@@ -1849,9 +1917,9 @@
       "lexical": "Haku sanojen perusteella"
     },
     "private": {
-      "label": "Yksityinen tila",
-      "on": "Mitään ei muisteta; viestit poistetaan päivän kuluttua.",
-      "off": "Bragnan oppii keskusteluistasi."
+      "label": "Ei muisteta mitään toistaiseksi",
+      "on": "Koko tilillesi: mitään ei muisteta, ja sillä välin kirjoitettu poistetaan päivän kuluttua. Se, mitä Bragnan jo tietää sinusta, käytetään edelleen.",
+      "off": "Bragnan oppii keskusteluistasi. Ota tämä käyttöön keskeyttääksesi sen kaikissa keskusteluissa. Vain yhden keskustelun osalta lähetä se yksityisesti: valikko lähetä-painikkeen vieressä."
     },
     "memories": {
       "title": "Mitä Bragnan tietää",
@@ -1926,7 +1994,7 @@
       "superseded": "Päivitetty; edellinen versio säilyy historiana.",
       "conflict": "Tallennettu; se on ristiriidassa jonkin muun kanssa, katso “Tarkistettava”.",
       "forgotten": "Pyysit unohtamaan tämän aiemmin, joten sitä ei opittu uudelleen.",
-      "private": "Yksityinen tila on päällä: mitään uutta ei muisteta."
+      "private": "Bragnan on asetettu olemaan muistamatta mitään toistaiseksi Muistissa."
     },
     "export": "Vie",
     "import": "Tuo",
@@ -1940,6 +2008,18 @@
       "button": "Unohda kaikki",
       "done": "Kaikki unohdettiin.",
       "needs": "Kirjoita “{phrase}” yllä olevaan kenttään ensin."
+    },
+    "filing": {
+      "title": "Pyynnöt arkistoituvat itsestään",
+      "about": "Kirjoitat; Bragnan löytää, mistä se kertoo. Kun kysyt lomastasi, autoasi koskeva kysymys menee autosi aiheeseen, vaikka lomasi kortti olisi auki. Kupla kertoo, minne pyyntö meni, ja siinä on peruutuspainike. Kiinnitetty aihe säilyttää siihen kirjoittamasi.",
+      "label": "Kun pyyntö koskee jotain muuta",
+      "value_instance": "Mitä ylläpitäjät valitsivat",
+      "value_auto": "Siirrä se ja kerro minulle",
+      "value_propose": "Ehdota sitä ensin",
+      "value_off": "Älä koskaan siirrä sitä",
+      "hint_auto": "Se menee aiheeseen, jota se koskee, tai avaa uuden, ja Bragnan kertoo sinulle.",
+      "hint_propose": "Se pysyy siinä, mitä sinulla on näytöllä, ja Bragnan ehdottaa toista aihetta.",
+      "hint_off": "Se pysyy siinä, mitä sinulla on näytöllä. Siirrät sen itse sen tiedoista."
     },
     "topics": {
       "title": "Aiheet",
@@ -5221,7 +5301,7 @@
       "accepted": "Valmis.",
       "refused": "Taito pysyy ennallaan.",
       "usesTitle": "Kulku",
-      "usesIntro": "Pyynnöt, jotka käyttivät tätä taitoa. Yksityisessä tilassa tehtyjä pyyntöjä ei lasketa.",
+      "usesIntro": "Pyynnöt, jotka käyttivät tätä taitoa. Yksityisiä pyyntöjä ei lasketa.",
       "notUsed": "Yksikään pyyntö ei ole vielä käyttänyt sitä.",
       "followed": "Käytetty",
       "worked": "Pyynnöt, jotka menivät hyvin",
@@ -6923,7 +7003,7 @@
       },
       "reasons": {
         "person": "Keskeytit lukemisen.",
-        "private_mode": "Yksityinen tila on päällä: mitään ei opita ennen kuin poistat sen käytöstä ja jatkat.",
+        "private_mode": "Bragnan on asetettu olemaan muistamatta mitään toistaiseksi: poista se käytöstä Muistissa ja jatka sitten.",
         "budget": "Kulutusraja saavutettiin. Nosta sitä kohdassa Oma Bragnan, Budjetit, tai jatka myöhemmin.",
         "no_model": "Mikään malli ei pysty lukemaan juuri nyt. Tarkista kohta Oma Bragnan, Mallit, ja jatka sitten.",
         "failing": "Useita osia peräkkäin ei voitu lukea. Tarkista mallipalveluntarjoajasi ja jatka sitten."
@@ -8377,6 +8457,7 @@
       "save_skill": "Säilytä taito",
       "improve_skill": "Paranna taitoa",
       "search_conversations": "Hae aiempia keskusteluja",
+      "find_requests": "Etsi menneitä pyyntöjä",
       "rename_topic": "Nimeä tämä aihe uudelleen",
       "show_in_app": "Näytä sovelluksessa",
       "view_help": "Katso, miten jokin näytetään",
@@ -8492,6 +8573,7 @@
       "save_skill": "Kirjoittaa tavan tehdä jotain taitona, jotta se voidaan tehdä uudelleen myöhemmin.",
       "improve_skill": "Korjaa yhden taitosi vaiheet, jotka eivät toimineet hyvin.",
       "search_conversations": "Löytää, mitä aiemmissa keskusteluissasi on sanottu, sanojen tai merkityksen perusteella.",
+      "find_requests": "Löytää mitkä menneistä pyynnöistäsi sille sopivat kuvaamaasi.",
       "rename_topic": "Antaa keskustelun aiheelle toisen otsikon.",
       "show_in_app": "Avaa oikean näytön ja osoittaa painiketta tai asetusta, klikkaamatta.",
       "view_help": "Etsii ohjeita kaavion, kartan, lomakkeen ja muiden piirtämiseen vastauksessa.",
@@ -8607,6 +8689,7 @@
       "save_skill": "Kirjoittaa tavan tehdä jotain vaihe vaiheelta, jotta se voi noudattaa sitä seuraavalla kerralla. Taito odottaa taidoissa, kunnes olet tarkistanut sen, ellei oppimista ole asetettu sovellettavaksi heti. Se, mitä se kirjoitti luettuaan ulkopuolista sisältöä, odottaa aina sinua. Voit muuttaa tai peruuttaa jokaisen.",
       "improve_skill": "Kirjoittaa paremman tekstin taidolle, jota se on juuri noudattanut, kun vaihe oli väärä tai puuttui, syyn kera. Taitoa, jonka olet kirjoittanut tai asentanut, ei koskaan muuteta ilman sinua: muutos ehdotetaan taidoissa. Jokainen aiempi teksti säilytetään, ja voit palauttaa sen.",
       "search_conversations": "Etsii aiemmista keskusteluistasi, mitä kirjoitit ja mitä se vastasi, sanojen ja merkityksen perusteella. Se lukee lyhyitä otteita päivämäärineen, vain omista keskusteluistasi.",
+      "find_requests": "Tutkii menneitä pyyntöjäsi sanojesi, vastausten ja niiden merkityksen perusteella, ja antaa niiden otsikon, päivämäärän ja lyhyen otteen. Se lukee vain omia pyyntöjäsi, ei koskaan yksityisiä eikä muiden ihmisten, eikä muuta mitään.",
       "rename_topic": "Muuttaa keskustelun aiheen otsikon, sen kortissa ja historiassa olevan otsikon, kun pyydät sitä. Se ei muuta mitään muuta, ja voit nimetä aiheen uudelleen itse Muistissa.",
       "show_in_app": "Näyttää, missä jokin on Bragnanissa: avaa oikean näytön ja korostaa painikkeen tai asetuksen, muutaman sanan kera sen vieressä. Se ei koskaan klikkaa puolestasi.",
       "view_help": "Lukee itse Bragnanista, miten kaavio, taulukko, diagrammi, kartta, lomake tai muu piirros kirjoitetaan ennen sen lisäämistä vastaukseen. Se ei lue mitään sinun tietojasi, ei lähetä mitään eikä muuta mitään.",
@@ -9260,6 +9343,27 @@
         "value_on": "Päällä",
         "value_off": "Pois: vain kunkin henkilön asettamat mallit"
       },
+      "topics": {
+        "name": "Pyynnöt arkistoituvat itsestään",
+        "about": "Bragnan löytää aiheen, jota kukin pyyntö koskee, esittämällä lyhyen kysymyksen kevyelle mallille tai päämallille, jos kevyttä mallia ei ole. Jokainen voi valita toisin omassa Bragnanissaan; tämä on niille, jotka eivät valinneet mitään.",
+        "value_auto": "Automaattinen: se menee aiheeseen, jota se koskee, ja henkilö voi peruuttaa sen",
+        "value_propose": "Ehdota: se pysyy siinä, mitä on näytöllä, ja toista aihetta ehdotetaan",
+        "value_off": "Pois: se pysyy siinä, mitä on näytöllä"
+      },
+      "private_hours": {
+        "name": "Yksityiset keskustelut",
+        "about": "Kuinka pitkään yksityinen keskustelu säilyy viimeisen viestinsä jälkeen, ennen kuin se poistetaan kokonaan. Ihmiset aloittavat sen lähetysnapin vieressä olevasta valikosta ja voivat poistaa sen aiemmin.",
+        "value_1": "Yksi tunti",
+        "value_24": "24 tuntia",
+        "value_168": "7 päivää",
+        "value_720": "30 päivää"
+      },
+      "private_listed": {
+        "name": "Yksityiset keskustelut listassa",
+        "about": "Näkyykö yksityinen keskustelu pyyntöjen listalla pallon vieressä, kunnes se poistetaan, ja jäljellä oleva aika. Jokainen voi piilottaa omansa.",
+        "value_on": "Näkyvissä, ellei henkilö piilota niitä",
+        "value_off": "Piilotettu kaikilta; ne pysyvät muistissa, kunnes ne poistetaan"
+      },
       "learning": {
         "name": "Oppiminen pyynnöistä",
         "about": "Vaikean pyynnön jälkeen Bragnan voi kirjoittaa toimineen osan henkilön taitona ja korjata taidon, joka ei toiminut. Jokainen voi valita, kysytäänkö ensin vai ei opita lainkaan.",
@@ -9833,5 +9937,87 @@
       "signal": "Kuvat, ääni ja signaalit: scikit-image, OpenCV, PyWavelets, librosa, SciPy ja FFmpeg.",
       "writing": "Asiakirjat ja artikkelit LaTeXilla Tectonicin avulla, ja muunnokset formaattien välillä Pandocilla."
     }
+  },
+  "private": {
+    "send": {
+      "with_memory": "Lähetä yksityisesti, sen kanssa mitä Bragnan tietää sinusta",
+      "blank": "Lähetä yksityisesti, ilman mitään sinusta"
+    },
+    "about": {
+      "with_memory": "Bragnan vastaa tietämiensä perusteella sinusta, eikä muista mitään tästä keskustelusta.",
+      "blank": "Malli ei saa mitään tietoa sinusta: ei nimeä, ei muistia, ei tiedostoja, ei kalenteria. Bragnan ei muista mitään tästä keskustelusta."
+    },
+    "goes": "Keskustelu poistetaan {time} viimeisen viestin jälkeen.",
+    "limits": "Mallin tarjoaja saa edelleen viestisi. Se mitä Bragnan luo tai lähettää käskystäsi säilyy, samoin kuin liittämäsi tiedostot.",
+    "chip": {
+      "with_memory": "Yksityinen",
+      "blank": "Yksityinen, ilman muistia"
+    },
+    "leave": "Poistu tästä yksityisestä keskustelusta",
+    "deleteNow": "Poista nyt",
+    "deleteAll": "Poista kaikki",
+    "deleteSure": "Viestit, vaiheet ja vastaukset poistetaan pysyvästi. Mikä vielä toimii, pysäytetään.",
+    "deleted": "Yksityinen keskustelu on poistettu.",
+    "left": "Yksityisiä keskusteluja ei ole vielä poistettu",
+    "when": "Viimeinen viesti {last}, poistettu {gone}",
+    "open": "Avaa se uudelleen"
+  },
+  "allRequests": {
+    "way": "Kuinka löytää pyyntö",
+    "ways": {
+      "topics": "Kaikki aiheet",
+      "search": "Haku",
+      "find": "Kysy Bragnanilta"
+    },
+    "view": "Näytä aiheet",
+    "views": {
+      "table": "Taulukkona",
+      "cards": "Kortteina",
+      "canvas": "Kuplina"
+    },
+    "filter": "Vain aiheet, joissa on nämä sanat",
+    "states": "Vain tässä vaiheessa",
+    "anyState": "Mikä tahansa",
+    "sort": "Järjestä",
+    "sorts": {
+      "last_asked": "Viimeisin pyyntö",
+      "first_asked": "Ensimmäinen pyyntö",
+      "title": "Nimi",
+      "requests": "Pyyntöjen määrä",
+      "tokens": "Tokenit",
+      "cost": "Kustannus"
+    },
+    "columns": {
+      "title": "Aihe",
+      "state": "Tila",
+      "requests": "Pyynnöt",
+      "tokens": "Tokenit",
+      "cost": "Kustannus",
+      "first_asked": "Ensimmäinen pyyntö",
+      "last_asked": "Viimeisin pyyntö"
+    },
+    "bubbles": "Mitä enemmän pyyntöjä aiheella on, sitä suurempi sen kupla on. Väri kertoo, missä vaiheessa sen viimeisin pyyntö on.",
+    "shown": "{shown} / {total, plural, one {# aihe} other {# aihetta}}",
+    "more": "Näytä lisää aiheita",
+    "empty": "Ei vielä mitään. Kaikki mitä kysyt Bragnanilta, listataan tänne, yksi rivi aihetta kohden.",
+    "noMatch": "Mikään aihe ei sovi. Kokeile vähemmän sanoja tai toista tilaa.",
+    "failed": "Pyyntöjä ei voitu lukea. Yritä hetken kuluttua uudelleen.",
+    "searchLabel": "Pyynnön sanat",
+    "searchAbout": "Löytää pyynnöt, jotka sisältävät kaikki sanat joko kysymyksessäsi, vastauksessa tai aiheen nimessä.",
+    "found": "Pyynnöt löydetty",
+    "noneFound": "Mikään pyyntö ei sovi.",
+    "moreFound": "Näytä lisää pyyntöjä",
+    "findLabel": "Mitä muistat siitä?",
+    "findAbout": "Kuvaile pyyntöä omin sanoin: Bragnan tutkii pyyntöjäsi ja kertoo, miksi kukin sopii. Se käyttää malliasi, kuten mitä tahansa muuta pyyntöä.",
+    "findExample": "Kerta kun vertailin junia merenrantaan, joskus viime keväänä",
+    "findAsk": "Etsi se",
+    "findOff": "Mallia ei ole vielä yhdistetty. Sanoilla hakeminen toimii ilman sitä.",
+    "finding": "Bragnan tutkii pyyntöjäsi…",
+    "stopping": "Pysäytetään…",
+    "stop": "Pysäytä",
+    "stopped": "Pysäytit tämän haun.",
+    "findFailed": "Haku ei voinut päättyä",
+    "tokens": "{count, plural, one {# tokeni} other {# tokenia}} luettu ja kirjoitettu, avustajat mukaan lukien",
+    "noCost": "Kustannusta ei tunneta: malli on ilmainen tai sillä ei ole hintaa Bragnanissa."
   }
 }

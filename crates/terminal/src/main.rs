@@ -51,6 +51,11 @@ struct WithArgs {
     /// The model that answers
     #[arg(long, short = 'm')]
     model: Option<String>,
+    /// A private conversation: nothing is remembered, and it deletes itself. `--private=blank`: without
+    /// anything about you
+    #[arg(long, value_name = "HOW", num_args = 0..=1, require_equals = true,
+          default_missing_value = "memory", conflicts_with = "topic")]
+    private: Option<talk::Private>,
 }
 
 #[derive(Subcommand)]
@@ -93,6 +98,15 @@ enum Cmd {
         search: Option<String>,
         #[arg(long, default_value_t = 20, value_parser = clap::value_parser!(u32).range(1..=100))]
         limit: u32,
+    },
+    /// Your private conversations that are still there
+    Private {
+        /// Delete this one now
+        #[arg(long, value_name = "ID", conflicts_with = "delete_all")]
+        delete: Option<String>,
+        /// Delete them all now
+        #[arg(long)]
+        delete_all: bool,
     },
     /// What waits for your answer, and what you did not read
     Inbox {
@@ -160,6 +174,26 @@ enum Cmd {
 
 #[derive(Subcommand)]
 enum RequestCmd {
+    /// Every topic you asked about, one line each
+    Topics {
+        /// Only those with these words
+        words: Vec<String>,
+        #[arg(long, value_enum, default_value_t = things::TopicSort::LastAsked)]
+        sort: things::TopicSort,
+        /// The other way round
+        #[arg(long)]
+        reverse: bool,
+        #[arg(long, default_value_t = 50, value_parser = clap::value_parser!(u32).range(1..=200))]
+        limit: u32,
+    },
+    /// Those with all these words, in the question, the answer or the topic
+    Search {
+        words: Vec<String>,
+        #[arg(long, default_value_t = 20, value_parser = clap::value_parser!(u32).range(1..=100))]
+        limit: u32,
+    },
+    /// Let your assistant look for one, from what you remember of it
+    Find { words: Vec<String> },
     /// See it work, then its answer; the last one without an id
     Follow { request: Option<String> },
     /// Stop it for good
@@ -293,6 +327,7 @@ fn with(args: WithArgs) -> talk::With {
         new: args.new,
         deep: args.deep,
         model: args.model,
+        private: args.private,
     }
 }
 
@@ -366,6 +401,19 @@ async fn run(cli: Cli) -> Result<u8> {
             limit,
         } => match action {
             None => things::requests(c, search.as_deref(), limit, out).await?,
+            Some(RequestCmd::Topics {
+                words,
+                sort,
+                reverse,
+                limit,
+            }) => things::topics_asked(c, &words.join(" "), sort, reverse, limit, out).await?,
+            Some(RequestCmd::Search { words, limit }) => {
+                things::search_requests(c, &some(&words)?, limit, out).await?;
+            }
+            Some(RequestCmd::Find { words }) => {
+                let id = things::find_requests(c, &some(&words)?).await?;
+                return talk::watch(c, &id, false, out).await;
+            }
             Some(RequestCmd::Follow { request }) => {
                 let id = things::request(c, request.as_deref()).await?;
                 return talk::watch(c, &id, true, out).await;
@@ -374,6 +422,9 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(RequestCmd::Pause { request }) => act(c, &request, "pause", out).await?,
             Some(RequestCmd::Resume { request }) => act(c, &request, "resume", out).await?,
         },
+        Cmd::Private { delete, delete_all } => {
+            talk::private_talks(c, delete.as_deref(), delete_all, out).await?
+        }
         Cmd::Inbox { answer } => things::inbox(c, answer, out).await?,
         Cmd::Memory { action } => match action.unwrap_or(MemoryCmd::List { limit: 50 }) {
             MemoryCmd::Search { words } => things::memory_search(c, &some(&words)?, out).await?,

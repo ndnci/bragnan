@@ -478,6 +478,9 @@ pub fn router(state: AppState) -> Router {
         .route("/activity/runs/{id}", get(routes::activity::graph))
         .route("/runs/recent", get(routes::runs::recent))
         .route("/runs/{id}", get(routes::runs::get))
+        .route("/runs/topics", get(routes::requests::topics))
+        .route("/runs/search", get(routes::requests::search))
+        .route("/runs/find", post(routes::requests::find))
         .route("/runs/board", get(routes::board::cards))
         .route("/runs/board/stream", get(routes::board::stream))
         .route("/runs/board/{card}", delete(routes::board::put_away))
@@ -496,6 +499,10 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/runs/{id}/steer", post(routes::runs::steer))
         .route("/tools", get(routes::agent::list_tools))
+        .route(
+            "/tool-grants/{id}",
+            axum::routing::delete(routes::agent::revoke_grant),
+        )
         .route(
             "/tools/{name}/policy",
             axum::routing::put(routes::agent::set_policy).delete(routes::agent::reset_policy),
@@ -681,6 +688,14 @@ pub fn router(state: AppState) -> Router {
         .route("/providers/{id}/models", post(routes::providers::refresh_models))
         .route("/providers/{id}/voices", get(routes::providers::voices))
         .route("/conversations", get(routes::runs::conversations))
+        .route(
+            "/private-requests",
+            get(routes::runs::private_requests).delete(routes::runs::delete_private_requests),
+        )
+        .route(
+            "/private-requests/{conversation_id}",
+            axum::routing::delete(routes::runs::delete_private_request),
+        )
         .route("/conversations/{id}/messages", get(routes::runs::messages))
         .route(
             "/tasks",
@@ -962,6 +977,7 @@ pub fn router(state: AppState) -> Router {
             "/memory/contexts/{id}",
             axum::routing::patch(routes::memory::update_context).delete(routes::memory::forget_context),
         )
+        .route("/memory/filing", get(routes::memory::filing))
         .route("/memory/contexts/{id}/merge", post(routes::memory::merge_context))
         .route("/memory/contexts/{id}/split", post(routes::memory::split_context))
         .route(

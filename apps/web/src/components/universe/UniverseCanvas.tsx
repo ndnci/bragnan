@@ -14,7 +14,9 @@ import * as THREE from "three";
 import type { OrbSpin } from "@/lib/orbSpin";
 import type { PresenceState } from "@/lib/store";
 import { fit, onUniverseSignal, randoms, type Planet, type Thread } from "@/lib/universe";
-import { fragmentShader, vertexShader } from "../sphere/shaders";
+import type { Private } from "@/lib/requestLimits";
+import { markGeometry } from "../sphere/mark";
+import { fragmentShader, markFragmentShader, markVertexShader, vertexShader } from "../sphere/shaders";
 import {
   hex,
   palettes,
@@ -39,6 +41,8 @@ export interface UniverseProps {
   state: PresenceState;
   theme: SphereTheme;
   reducedMotion: boolean;
+  /** The request on screen is private: the sphere closes around the icon that says how. */
+  mark: Private | null;
   /** Nothing is drawn while something covers the screen. */
   paused: boolean;
   /** The sphere's button. */
@@ -84,6 +88,7 @@ function makeUniforms() {
     uEnergy: { value: 0.15 },
     uPulse: { value: 0 },
     uDim: { value: 0 },
+    uVeil: { value: 0 },
     uStateMix: { value: 0 },
     uBase0: { value: new THREE.Color() },
     uBase1: { value: new THREE.Color() },
@@ -250,7 +255,7 @@ function dustGeometry() {
 }
 
 function Scene(props: UniverseProps & { motion: Motion }) {
-  const { state, theme, reducedMotion, orb, spin, planets, threads, ready, motion, projectRef } = props;
+  const { state, theme, reducedMotion, mark, orb, spin, planets, threads, ready, motion, projectRef } = props;
   const { size, gl } = useThree();
   const uniforms = useMemo(() => makeUniforms(), []);
   const materials = useMemo(() => makeMaterials(uniforms), [uniforms]);
@@ -262,6 +267,12 @@ function Scene(props: UniverseProps & { motion: Motion }) {
   const ball = useRef<THREE.Mesh>(null);
   const halo = useRef<THREE.Mesh>(null);
   const comet = useRef<THREE.Mesh>(null);
+  const icon = useRef<THREE.Mesh>(null);
+  // The last one stays while the sphere opens again.
+  const [drawn, setDrawn] = useState(mark);
+  if (mark && mark !== drawn) setDrawn(mark);
+  const iconGeometry = useMemo(() => (drawn ? markGeometry(drawn) : null), [drawn]);
+  useEffect(() => () => iconGeometry?.dispose(), [iconGeometry]);
   useEffect(() => () => planetsGeometry.dispose(), [planetsGeometry]);
   useEffect(() => () => threadsGeometry.dispose(), [threadsGeometry]);
   useEffect(() => () => dust.dispose(), [dust]);
@@ -314,6 +325,7 @@ function Scene(props: UniverseProps & { motion: Motion }) {
       planets,
       target,
       stateColor,
+      veiled: mark !== null,
       still: reducedMotion,
       aspect: size.width / size.height,
       gl,
@@ -323,6 +335,7 @@ function Scene(props: UniverseProps & { motion: Motion }) {
       ball: ball.current,
       halo: halo.current,
       comet: comet.current,
+      icon: icon.current,
     });
   });
 
@@ -345,7 +358,10 @@ function Scene(props: UniverseProps & { motion: Motion }) {
           <icosahedronGeometry args={[1, 48]} />
         </mesh>
       </group>
-      <mesh ref={comet} material={materials.comet} visible={false} renderOrder={6} scale={[0.05, 0.11, 1]}>
+      {iconGeometry && (
+        <mesh ref={icon} geometry={iconGeometry} material={materials.icon} visible={false} renderOrder={6} />
+      )}
+      <mesh ref={comet} material={materials.comet} visible={false} renderOrder={7} scale={[0.05, 0.11, 1]}>
         <planeGeometry args={[2, 2]} />
       </mesh>
     </>
@@ -373,6 +389,15 @@ function makeMaterials(uniforms: Uniforms) {
     halo: layer(shaders.haloVertex, shaders.haloFragment),
     comet: layer(shaders.cometVertex, shaders.glowFragment),
     ball: new THREE.ShaderMaterial({ uniforms, vertexShader, fragmentShader }),
+    // Inside the ball, which hides nothing of it.
+    icon: new THREE.ShaderMaterial({
+      uniforms,
+      vertexShader: markVertexShader,
+      fragmentShader: markFragmentShader,
+      transparent: true,
+      depthTest: false,
+      depthWrite: false,
+    }),
   };
 }
 
@@ -398,6 +423,8 @@ interface Frame {
   planets: Planet[];
   target: SphereTarget;
   stateColor: [number, number, number];
+  /** The request on screen is private. */
+  veiled: boolean;
   still: boolean;
   aspect: number;
   gl: THREE.WebGLRenderer;
@@ -407,6 +434,7 @@ interface Frame {
   ball: THREE.Object3D | null;
   halo: THREE.Object3D | null;
   comet: THREE.Object3D | null;
+  icon: THREE.Object3D | null;
 }
 
 /** One frame: three.js objects are moved in place, never through React state. */
@@ -428,6 +456,8 @@ function advance(dt: number, frame: Frame) {
     frame.turned?.scale.setScalar(radius);
     frame.halo?.position.set(u.uOrb.value.x, u.uOrb.value.y, -0.02);
     frame.halo?.scale.setScalar(radius * 3.2);
+    frame.icon?.position.copy(u.uOrb.value);
+    frame.icon?.scale.setScalar(radius);
   }
   u.uAspect.value = aspect;
   u.uFit.value = fit(aspect);
@@ -446,6 +476,13 @@ function advance(dt: number, frame: Frame) {
     still || !target.breathe ? 1 : 1 - target.breathe * 0.5 * (1 + Math.sin(performance.now() * 0.0018));
   u.uStateMix.value += (target.stateMix * swell - u.uStateMix.value) * ease;
   u.uStrength.value += ((target.dim > 0 ? 0.25 : 0.85 + 0.35 * target.stateMix) - u.uStrength.value) * ease;
+  u.uVeil.value += ((frame.veiled ? 1 : 0) - u.uVeil.value) * ease;
+  if (frame.icon) {
+    frame.icon.visible = u.uVeil.value > 0.02;
+    // It turns its head a little, and stays readable.
+    const t = still ? 0 : u.uTime.value;
+    frame.icon.rotation.set(0.07 * Math.sin(t * 0.7), 0.3 * Math.sin(t * 0.5), 0.03 * Math.sin(t * 0.9));
+  }
   u.uFlash.value = still ? 0 : motion.flash;
   const c = u.uState.value;
   c.r += (stateColor[0] - c.r) * ease;

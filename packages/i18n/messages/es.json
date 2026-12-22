@@ -116,6 +116,10 @@
       "skills": {
         "label": "Skills",
         "description": "Las formas de trabajar que enseñas a Bragnan"
+      },
+      "requests": {
+        "label": "Solicitudes",
+        "description": "Todo lo que preguntaste, por tema, y dónde encontrarlo de nuevo"
       }
     },
     "turn": "Arrástrala o usa las flechas para girarla"
@@ -532,7 +536,32 @@
         "external": "Actúa fuera de Bragnan: por ejemplo, envía, reserva o paga."
       },
       "toolsHelpFree": "Aquí Bragnan actúa por su cuenta, y solo pregunta por lo que un administrador mantuvo en la lista de lo que siempre pregunta. Una regla que elijas a continuación cuenta primero, y Bragnan nunca puede cambiarla.",
-      "freeNote": "Preguntaría primero si Bragnan fuera cuidadoso. Aquí funciona por su cuenta: elige 'Preguntar' para que te pregunten."
+      "freeNote": "Preguntaría primero si Bragnan fuera cuidadoso. Aquí funciona por su cuenta: elige 'Preguntar' para que te pregunten.",
+      "grants": {
+        "title": "Permitido por tus respuestas",
+        "help": "Lo que permitiste por más de una solicitud cuando Bragnan te lo pidió. Revócalo y volverá a preguntar.",
+        "addresses": "Abrir cualquier dirección, incluso después de leer contenido externo",
+        "always": "Hasta que lo revoques.",
+        "until": "Hasta el {date}.",
+        "takeBack": "Revoca",
+        "takeBackOf": "Revoca: {action}"
+      },
+      "find": {
+        "words": "Buscar una acción",
+        "example": "p. ej. correo electrónico, eliminar, calendario",
+        "subject": "Asunto",
+        "risk": "Riesgo",
+        "now": "Qué sucede ahora",
+        "any": "Todos",
+        "allow": "Se ejecuta solo",
+        "ask": "Te pregunta primero",
+        "deny": "Bloqueado",
+        "yours": "Solo las reglas que cambiaste",
+        "count": "{count, plural, one {# acción} other {# acciones}}",
+        "yoursCount": "{count, plural, one {# regla tuya} other {# reglas tuyas}}",
+        "clear": "Mostrar todo",
+        "none": "Ninguna acción coincide."
+      }
     },
     "profiles": {
       "title": "Perfil de modelos",
@@ -1479,11 +1508,6 @@
         "sensitive": "Sensible",
         "critical": "Crítico"
       },
-      "remember": "Recordar esta respuesta",
-      "once": "Esta vez",
-      "site": "{site}, para esta solicitud",
-      "day": "Durante {$approvalHours} horas",
-      "always": "Siempre",
       "everyTime": "Las acciones críticas preguntan cada vez.",
       "outsideContent": "Se pregunta porque esta solicitud ha leído contenido externo (una página web, un correo, otro servicio) que podría intentar desviar a Bragnan.",
       "unknownAddress": "Se pregunta porque esta solicitud leyó contenido externo y nadie le dio esta dirección: ni tú ni lo que leyó. Una dirección puede sacar datos.",
@@ -1498,8 +1522,29 @@
       },
       "riskInfo": {
         "low": "Inofensivo: se ejecuta sin preguntarte, salvo que hayas decidido otra cosa.",
-        "sensitive": "Primero te pregunta. También puedes permitirlo por un día o para siempre.",
+        "sensitive": "Primero te pregunta. También puedes permitirlo por un tiempo o de forma permanente.",
         "critical": "Te pregunta cada vez: no se puede permitir para siempre."
+      },
+      "titleSeveral": "¿Permites: {action}? (×{count})",
+      "what": "Lo que quiere hacer",
+      "oneByOne": "Responde una por una",
+      "together": "Responde todas a la vez ({count})",
+      "longer": {
+        "label": "Permite por más tiempo",
+        "once": "Esta vez",
+        "these": "Estas",
+        "onceAbout": "Volverá a preguntar la próxima vez.",
+        "request": "Hasta que termine esta solicitud",
+        "hour": "Por una hora",
+        "always": "Siempre",
+        "anyAddress": "Cualquier dirección, sea cual sea el sitio.",
+        "sameAction": "Cada vez que quiera hacer esto: {action}.",
+        "alwaysAbout": "Puedes revocarlo en Mi Bragnan, en Permisos."
+      },
+      "search": {
+        "why": "No hay ningún servicio de búsqueda configurado aquí, por lo que Bragnan adivina direcciones y pregunta por cada una. Con un servicio de búsqueda, encontraría páginas por sí mismo y preguntaría mucho menos.",
+        "askAdmin": "Un administrador puede elegir uno en Servicios conectados.",
+        "choose": "Elige un servicio de búsqueda"
       }
     },
     "fallback": "{from} no respondió; se cambió a {to} ({provider}).",
@@ -1532,6 +1577,19 @@
       "hypothesis": "suposición"
     },
     "attached": "Archivos adjuntos",
+    "filed": {
+      "moved": "Esto trata sobre otra cosa, así que Bragnan lo archivó en tu tema “{title}”.",
+      "openedNew": "Esto trata sobre otra cosa, así que Bragnan abrió un tema para ello: “{title}”.",
+      "joined": "Archivado en tu tema “{title}”.",
+      "exists": "Ya tienes un tema sobre esto, “{title}”: tu solicitud está allí.",
+      "looksLike": "Esto se parece a otro de tus temas: “{title}”.",
+      "looksNew": "Esto parece un asunto nuevo.",
+      "putBack": "Volver a ponerlo en “{title}”",
+      "keepApart": "Darle su propio tema",
+      "moveThere": "Moverlo allí",
+      "makeNew": "Abrir un tema para ello",
+      "other": "Otro tema"
+    },
     "changeTopic": {
       "open": "Cambiar de tema",
       "title": "Cambiar de tema",
@@ -1721,8 +1779,18 @@
         "h6": "6 horas",
         "h24": "1 día",
         "h72": "3 días",
-        "h168": "1 semana"
+        "h168": "1 semana",
+        "h720": "1 mes",
+        "h2160": "3 meses",
+        "h0": "Siempre"
       }
+    },
+    "search": "Buscar una solicitud",
+    "all": "Ver todas las solicitudes",
+    "private": {
+      "gone": "Se eliminará {time}",
+      "show": "Mostrar las conversaciones privadas aquí",
+      "hide": "Ocultar las conversaciones privadas aquí"
     }
   },
   "answer": {
@@ -1849,9 +1917,9 @@
       "lexical": "Búsqueda por palabras"
     },
     "private": {
-      "label": "Modo privado",
-      "on": "No se recuerda nada; los mensajes se borran al cabo de un día.",
-      "off": "Bragnan aprende de tus conversaciones."
+      "label": "No recordar nada por ahora",
+      "on": "Para toda tu cuenta: no se recuerda nada, y lo que se escribe mientras tanto se elimina después de un día. Lo que Bragnan ya sabe de ti todavía se utiliza.",
+      "off": "Bragnan aprende de tus conversaciones. Activa esto para pausar eso en todas ellas. Para una sola conversación, envíala de forma privada: el menú junto al botón de enviar."
     },
     "memories": {
       "title": "Lo que sabe Bragnan",
@@ -1926,7 +1994,7 @@
       "superseded": "Actualizado; la versión anterior queda en el historial.",
       "conflict": "Guardado; contradice otro, mira «Por revisar».",
       "forgotten": "Pediste olvidarlo, así que no se volvió a aprender.",
-      "private": "El modo privado está activado: no se recuerda nada nuevo."
+      "private": "Bragnan está configurado para no recordar nada por ahora, en Memoria."
     },
     "export": "Exportar",
     "import": "Importar",
@@ -1940,6 +2008,18 @@
       "button": "Olvidarlo todo",
       "done": "Se ha olvidado todo.",
       "needs": "Escribe primero «{phrase}» en el campo de arriba."
+    },
+    "filing": {
+      "title": "Solicitudes archivadas por sí mismas",
+      "about": "Tú escribes; Bragnan encuentra de qué se trata. Después de una pregunta sobre tus vacaciones, una sobre tu coche va al tema de tu coche, incluso con la tarjeta de tus vacaciones abierta. La burbuja indica dónde fue una solicitud, con un botón para deshacerlo. Un tema fijado guarda lo que escribes en él.",
+      "label": "Cuando una solicitud trata sobre otra cosa",
+      "value_instance": "Lo que eligieron tus administradores",
+      "value_auto": "Moverlo y decírmelo",
+      "value_propose": "Proponerlo primero",
+      "value_off": "Nunca moverlo",
+      "hint_auto": "Va al tema del que trata, o abre uno, y Bragnan te lo dice.",
+      "hint_propose": "Se queda con lo que tienes en pantalla, y Bragnan propone el otro tema.",
+      "hint_off": "Se queda con lo que tienes en pantalla. Lo mueves tú mismo, desde sus detalles."
     },
     "topics": {
       "title": "Temas",
@@ -5221,7 +5301,7 @@
       "accepted": "Hecho.",
       "refused": "La skill se queda como está.",
       "usesTitle": "Cómo va",
-      "usesIntro": "Las solicitudes que usaron esta skill. Las solicitudes realizadas en modo privado no se cuentan.",
+      "usesIntro": "Las solicitudes que usaron esta skill. Las solicitudes privadas no se cuentan.",
       "notUsed": "Ninguna solicitud la ha usado aún.",
       "followed": "Usada",
       "worked": "Solicitudes que funcionaron bien",
@@ -6923,7 +7003,7 @@
       },
       "reasons": {
         "person": "Pausaste la lectura.",
-        "private_mode": "El modo privado está activado: no se aprende nada hasta que lo desactives y reanudes.",
+        "private_mode": "Bragnan está configurado para no recordar nada por ahora: desactiva eso en Memoria, luego reanuda.",
         "budget": "Se alcanzó un límite de gasto. Súbelo en Mi Bragnan, Presupuestos, o reanuda más tarde.",
         "no_model": "Ahora mismo ningún modelo puede leer. Revisa Mi Bragnan, Modelos y reanuda.",
         "failing": "Varias partes seguidas no se pudieron leer. Revisa tu proveedor de modelos y reanuda."
@@ -8377,6 +8457,7 @@
       "save_skill": "Guardar una skill",
       "improve_skill": "Mejorar una skill",
       "search_conversations": "Buscar en conversaciones pasadas",
+      "find_requests": "Buscar solicitudes anteriores",
       "rename_topic": "Renombrar este tema",
       "show_in_app": "Mostrar en la app",
       "view_help": "Consultar cómo mostrar algo",
@@ -8492,6 +8573,7 @@
       "save_skill": "Escribe una forma de hacer algo como una skill, para repetirla más tarde.",
       "improve_skill": "Corrige los pasos de una de tus skills que no funcionó bien.",
       "search_conversations": "Encuentra lo que se dijo en tus conversaciones pasadas, por palabras o por significado.",
+      "find_requests": "Encuentra cuáles de tus solicitudes anteriores se ajustan a lo que describes.",
       "rename_topic": "Le da otro título al tema del que estás hablando.",
       "show_in_app": "Abre la pantalla adecuada y señala un botón o un ajuste, sin pulsar.",
       "view_help": "Busca cómo dibujar un gráfico, un mapa, un formulario y más en una respuesta.",
@@ -8607,6 +8689,7 @@
       "save_skill": "Escribe una forma de hacer algo, paso a paso, para que pueda seguirla la próxima vez. La skill queda en Skills hasta que la revises, a menos que el aprendizaje esté configurado para aplicarse de inmediato. Lo que escribió después de leer contenido externo siempre espera tu revisión. Puedes cambiar o deshacer cada una.",
       "improve_skill": "Escribe un texto mejor para una skill que acaba de seguir, cuando un paso fue incorrecto o faltaba, con la razón. Una skill que escribiste o instalaste nunca se modifica sin tu consentimiento: el cambio se propone en Skills. Cada texto anterior se conserva y puedes restaurarlo.",
       "search_conversations": "Busca en tus conversaciones pasadas, lo que escribiste y lo que respondió, por palabras y por significado. Lee extractos breves con su fecha, solo de tus propias conversaciones.",
+      "find_requests": "Revisa tus solicitudes anteriores, por las palabras que escribiste, las de sus respuestas y su significado, y da su título, fecha y un breve extracto. Solo lee tus propias solicitudes, nunca las privadas ni las de otras personas, y no cambia nada.",
       "rename_topic": "Cambia el título del tema de tu conversación, el de su tarjeta y en el historial, cuando lo solicitas. No cambia nada más, y puedes renombrar el tema tú mismo en Memoria.",
       "show_in_app": "Te muestra dónde está algo en Bragnan: abre la pantalla correcta y resalta el botón o el ajuste, con unas palabras al lado. Nunca hace clic por ti.",
       "view_help": "Lee, en el propio Bragnan, cómo se escribe un gráfico, una tabla, un diagrama, un mapa, un formulario u otro dibujo antes de ponerlo en una respuesta. No lee nada tuyo, no envía nada y no cambia nada.",
@@ -9260,6 +9343,27 @@
         "value_on": "Activado",
         "value_off": "Desactivado: solo los modelos que cada persona configuró"
       },
+      "topics": {
+        "name": "Solicitudes archivadas por sí mismas",
+        "about": "Bragnan encuentra el tema del que trata cada solicitud, con una breve pregunta al modelo ligero, o al principal cuando no hay ninguno. Cada persona puede elegir otra cosa en Mi Bragnan; esto es para quienes no eligieron nada.",
+        "value_auto": "Automático: va al tema del que trata, y la persona puede deshacerlo",
+        "value_propose": "Proponer: se queda con lo que está en pantalla, y se propone el otro tema",
+        "value_off": "Desactivado: se queda con lo que está en pantalla"
+      },
+      "private_hours": {
+        "name": "Conversaciones privadas",
+        "about": "Cuánto tiempo permanece una conversación privada después de su último mensaje, antes de que se elimine por completo. Las personas inician una desde el menú junto al botón de enviar, y pueden eliminarla antes.",
+        "value_1": "Una hora",
+        "value_24": "24 horas",
+        "value_168": "7 días",
+        "value_720": "30 días"
+      },
+      "private_listed": {
+        "name": "Conversaciones privadas en la lista",
+        "about": "Si una conversación privada está en la lista de solicitudes junto a la esfera hasta que se elimine, con el tiempo que le queda. Cada persona puede ocultar la suya.",
+        "value_on": "Mostrada, a menos que la persona la oculte",
+        "value_off": "Oculta para todos; permanecen en la Memoria hasta que se eliminen"
+      },
       "learning": {
         "name": "Aprendizaje a partir de solicitudes",
         "about": "Después de una solicitud difícil, Bragnan puede escribir lo que funcionó como una skill de esa persona y corregir una skill que no funcionó. Cada persona puede elegir que se le pregunte primero o no aprender en absoluto.",
@@ -9833,5 +9937,87 @@
       "signal": "Imágenes, sonido y señales: scikit-image, OpenCV, PyWavelets, librosa, SciPy y FFmpeg.",
       "writing": "Documentos y artículos en LaTeX con Tectonic, y conversiones entre formatos con Pandoc."
     }
+  },
+  "private": {
+    "send": {
+      "with_memory": "Enviar de forma privada, con lo que Bragnan sabe de ti",
+      "blank": "Enviar de forma privada, sin nada sobre ti"
+    },
+    "about": {
+      "with_memory": "Bragnan responde con lo que sabe de ti, y no recuerda nada de esta conversación.",
+      "blank": "El modelo no obtiene nada sobre ti: ni nombre, ni memoria, ni archivos, ni calendario. Bragnan no recuerda nada de esta conversación."
+    },
+    "goes": "La conversación se elimina {time} después de su último mensaje.",
+    "limits": "El proveedor del modelo aún recibe tus mensajes. Lo que Bragnan crea o envíe siguiendo tus instrucciones permanece, al igual que los archivos que adjuntes.",
+    "chip": {
+      "with_memory": "Privado",
+      "blank": "Privado, sin memoria"
+    },
+    "leave": "Abandonar esta conversación privada",
+    "deleteNow": "Eliminar ahora",
+    "deleteAll": "Eliminar todas",
+    "deleteSure": "Los mensajes, los pasos y las respuestas se eliminan de forma permanente. Lo que aún funciona se detiene.",
+    "deleted": "La conversación privada ha sido eliminada.",
+    "left": "Conversaciones privadas aún no eliminadas",
+    "when": "Último mensaje {last}, eliminado {gone}",
+    "open": "Abrir de nuevo"
+  },
+  "allRequests": {
+    "way": "Cómo encontrar una solicitud",
+    "ways": {
+      "topics": "Todos los temas",
+      "search": "Buscar",
+      "find": "Preguntar a Bragnan"
+    },
+    "view": "Mostrar los temas como",
+    "views": {
+      "table": "Tabla",
+      "cards": "Tarjetas",
+      "canvas": "Burbujas"
+    },
+    "filter": "Solo temas con estas palabras",
+    "states": "Solo en este punto",
+    "anyState": "Cualquiera",
+    "sort": "Ordenar por",
+    "sorts": {
+      "last_asked": "Última solicitud",
+      "first_asked": "Primera solicitud",
+      "title": "Nombre",
+      "requests": "Número de solicitudes",
+      "tokens": "Tokens",
+      "cost": "Costo"
+    },
+    "columns": {
+      "title": "Tema",
+      "state": "Estado",
+      "requests": "Solicitudes",
+      "tokens": "Tokens",
+      "cost": "Costo",
+      "first_asked": "Primera solicitud",
+      "last_asked": "Última solicitud"
+    },
+    "bubbles": "Cuantas más solicitudes tenga un tema, más grande será su burbuja. El color indica en qué punto está su última solicitud.",
+    "shown": "{shown} de {total, plural, one {# tema} other {# temas}}",
+    "more": "Mostrar más temas",
+    "empty": "Todavía nada. Lo que le preguntes a Bragnan se lista aquí, una línea por tema.",
+    "noMatch": "Ningún tema coincide. Prueba con menos palabras u otro estado.",
+    "failed": "No se pudieron leer las solicitudes. Inténtalo de nuevo en un momento.",
+    "searchLabel": "Palabras de la solicitud",
+    "searchAbout": "Encuentra las solicitudes que contienen cada palabra, en lo que preguntaste, en la respuesta o en el nombre del tema.",
+    "found": "Solicitudes encontradas",
+    "noneFound": "Ninguna solicitud coincide.",
+    "moreFound": "Mostrar más solicitudes",
+    "findLabel": "¿Qué recuerdas de ello?",
+    "findAbout": "Describe la solicitud con tus propias palabras: Bragnan revisa tus solicitudes y dice por qué cada una coincide. Usa tu modelo, como cualquier otra solicitud.",
+    "findExample": "La vez que comparé trenes con la costa, hace algo de tiempo la primavera pasada",
+    "findAsk": "Encontrarlo",
+    "findOff": "Todavía no hay ningún modelo conectado. La búsqueda por palabras funciona sin uno.",
+    "finding": "Bragnan está revisando tus solicitudes…",
+    "stopping": "Deteniendo…",
+    "stop": "Detener",
+    "stopped": "Has detenido esta búsqueda.",
+    "findFailed": "La búsqueda no pudo finalizar",
+    "tokens": "{count, plural, one {# token} other {# tokens}} leídos y escritos, ayudantes incluidos",
+    "noCost": "No se conoce ningún costo: el modelo es gratuito o no tiene precio en Bragnan."
   }
 }

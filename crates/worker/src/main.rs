@@ -316,6 +316,9 @@ impl Process {
             },
         )
         .with_lanes(self.lanes.clone())
+        .register(maintenance::PrivateRequests {
+            hours: cfg.private_hours,
+        })
         .register(maintenance::Purge {
             usage_detail_days: cfg.usage_detail_days,
         })
@@ -457,6 +460,7 @@ impl Process {
                 ))
                 .with_app_authoring(app_authoring)
                 .with_learning(cfg.learning)
+                .with_filing(cfg.topics)
                 .with_instance_settings(bragnan_settings::Environment::default())
                 .with_feature_requests()
                 .with_setup(bragnan_agent::feature_requests::Setup::new(cfg, &chats)),

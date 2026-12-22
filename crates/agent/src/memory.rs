@@ -7,12 +7,12 @@ use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use bragnan_core::config::Mode;
+use bragnan_core::config::{Filing, Mode};
 use bragnan_core::error::Error;
 use bragnan_db::{Db, Scope, Tx, db_err, sqlx};
 use bragnan_memory::embed::{HashEmbedder, ProviderEmbedder, SharedEmbedder};
 use bragnan_memory::local_models::{self, Catalog, Store};
-use bragnan_memory::router::{self, RouteInput, Routed};
+use bragnan_memory::router::{self, Decision, RouteInput, Routed};
 use bragnan_memory::search::{self, Hit, Query};
 use bragnan_memory::store;
 use bragnan_providers::ProviderKind;
@@ -475,17 +475,16 @@ fn hit_payload(h: &Hit) -> serde_json::Value {
 
 /// Routes the run's input message and retrieves relevant memory. Failures are logged and the run
 /// continues without memory: remembering is a help, never a reason for a run to fail.
-/// `arbiter` settles the topic of the message when the router's scores leave it open (the run's
-/// light model; none without one).
+/// `arbiter` says which topic the message is about (none offline: the router's scores decide).
 pub async fn recall(
     db: &Db,
     embedders: &Embedders,
     scope: Scope,
     run: &Run,
-    helper_tools: bool,
+    instance: Filing,
     arbiter: Option<&dyn router::Arbiter>,
 ) -> Recall {
-    match try_recall(db, embedders, scope, run, helper_tools, arbiter).await {
+    match try_recall(db, embedders, scope, run, instance, arbiter).await {
         Ok(r) => r,
         Err(e) => {
             tracing::warn!(run_id = %run.id, error = %e.message, "memory step failed");
@@ -520,7 +519,7 @@ async fn try_recall(
     embedders: &Embedders,
     scope: Scope,
     run: &Run,
-    _tools: bool,
+    instance: Filing,
     arbiter: Option<&dyn router::Arbiter>,
 ) -> Result<Recall, Error> {
     let Some(message_id) = run.input_message_id else {
@@ -532,18 +531,32 @@ async fn try_recall(
     let embedder = embedders.for_search(db, scope).await;
     let emb = embedder.as_deref();
     let mut tx = db.scoped(scope).await?;
-    let text: String = sqlx::query_scalar("SELECT content FROM messages WHERE id = $1")
-        .bind(message_id)
-        .fetch_one(&mut *tx)
-        .await
-        .map_err(db_err)?;
-    let private = store::private_mode(&mut tx).await?;
+    let (text, filed, private): (String, Option<Uuid>, bool) =
+        sqlx::query_as("SELECT content, context_id, ephemeral FROM messages WHERE id = $1")
+            .bind(message_id)
+            .fetch_one(&mut *tx)
+            .await
+            .map_err(db_err)?;
+    let private = private || store::private_mode(&mut tx).await?;
     let locale = store::user_locale(&mut tx).await?;
 
-    // In private mode the message is not filed under a topic (it is deleted after a day).
-    let routed: Option<Routed> = if private {
+    // A private message is not filed under a topic: it is deleted.
+    // Nor is one that was filed before a pause or a restart: what was said of it stays on screen.
+    let routed: Option<Routed> = if private || (filed.is_some() && filed == run.context_id) {
         None
     } else {
+        let (near, asked_new): (Option<Uuid>, bool) =
+            sqlx::query_as("SELECT near_context_id, new_topic FROM runs WHERE id = $1")
+                .bind(run.id)
+                .fetch_one(&mut *tx)
+                .await
+                .map_err(db_err)?;
+        let person = matches!(run.trigger.as_str(), "user" | "channel");
+        let filing = if person {
+            filing(&mut tx, instance).await?
+        } else {
+            Filing::Auto
+        };
         let r = router::route(
             &mut tx,
             scope,
@@ -554,6 +567,10 @@ async fn try_recall(
                 conversation_id: run.conversation_id,
                 text: text.clone(),
                 explicit_context: run.context_id,
+                near,
+                asked_new: asked_new && person,
+                person,
+                filing,
                 consequential: consequential(&text),
             },
         )
@@ -570,6 +587,10 @@ async fn try_recall(
             .execute(&mut *tx)
             .await
             .map_err(db_err)?;
+        if r.created {
+            // The next request may be about it: found by meaning at once.
+            request_embedding(&mut tx, scope).await?;
+        }
         events::append(
             &mut tx,
             scope.tenant_id,
@@ -584,6 +605,13 @@ async fn try_recall(
                 "created": r.created,
                 "ask": r.ask,
                 "candidates": r.candidates,
+                "from": r.from,
+                "proposed": r.proposed,
+                // It joined a topic by itself: this is the title of one of its own, if that was wrong.
+                "apart": (person && !r.created && r.from.is_none()
+                    && !matches!(r.decision, Decision::Explicit | Decision::Pinned | Decision::Continuation | Decision::Recent))
+                    .then(|| bragnan_memory::contexts::title_from(&text)),
+                "asked_new": asked_new && person,
             }),
         )
         .await?;
@@ -710,6 +738,12 @@ pub async fn request_ingest(tx: &mut Tx, scope: Scope, source_id: Uuid) -> Resul
     Ok(())
 }
 
+/// Whether this person's requests are filed by themselves: as they prefer, else as the instance does.
+pub async fn filing(tx: &mut Tx, instance: Filing) -> Result<Filing, Error> {
+    let wish = bragnan_identity::profile::preferences(tx).await?.topics;
+    Ok(Filing::parse(&wish).unwrap_or(instance))
+}
+
 /// Where the person moves an exchange the router filed under the wrong topic.
 pub enum Refile {
     /// One of the person's topics.
@@ -749,7 +783,7 @@ pub async fn refile(tx: &mut Tx, scope: Scope, run_id: Uuid, to: Refile) -> Resu
     if ephemeral {
         return Err(Error::new(
             ErrorKind::Conflict,
-            "Messages written in private mode are not filed under a topic.",
+            "Private messages are not filed under a topic.",
         ));
     }
     let (context_id, created) = match to {
@@ -780,6 +814,17 @@ pub async fn refile(tx: &mut Tx, scope: Scope, run_id: Uuid, to: Refile) -> Resu
         )
         .await?;
     }
+    // What was learned from it goes with it.
+    sqlx::query(
+        "UPDATE memory_items SET context_id = $2
+         WHERE message_id IN (SELECT id FROM messages WHERE id = $1 OR run_id = $3)",
+    )
+    .bind(message_id)
+    .bind(context_id)
+    .bind(run_id)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
     sqlx::query("UPDATE runs SET context_id = $2 WHERE id = $1")
         .bind(run_id)
         .bind(context_id)
@@ -792,6 +837,10 @@ pub async fn refile(tx: &mut Tx, scope: Scope, run_id: Uuid, to: Refile) -> Resu
         .execute(&mut **tx)
         .await
         .map_err(db_err)?;
+    // The topic opened for it alone goes too.
+    if let Some(left) = run.context_id.filter(|c| *c != context_id) {
+        contexts::drop_if_empty(tx, left).await?;
+    }
     let title: String = sqlx::query_scalar("SELECT title FROM contexts WHERE id = $1")
         .bind(context_id)
         .fetch_one(&mut **tx)

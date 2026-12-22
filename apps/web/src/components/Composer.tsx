@@ -44,7 +44,7 @@ import {
   type Draft,
   type DraftItem,
 } from "@/lib/draft";
-import { NO_OPTIONS, type RequestOptions } from "@/lib/requestLimits";
+import { NO_OPTIONS, type Private, type RequestOptions } from "@/lib/requestLimits";
 import { speaker, useSpeaking } from "@/lib/speaker";
 import { useUi } from "@/lib/store";
 import { Attachments } from "./composer/Attachments";
@@ -52,9 +52,11 @@ import { useHold } from "./composer/useHold";
 import { useVoice } from "./composer/useVoice";
 import { VoicePill } from "./composer/VoicePill";
 import { ModelChip } from "./composer/ModelChip";
+import { PrivateChip } from "./composer/PrivateChip";
 import { RequestChips } from "./composer/RequestChips";
 import { NewTopicChip, TopicChip } from "./composer/TopicChip";
 import { ModelPicker, choicePlace } from "./composer/ModelPicker";
+import { PrivateIcon } from "./PrivateIcon";
 import { useCurrentWorkspace } from "./WorkspaceIcon";
 import { AutomationTemplates, BLANK } from "./AutomationTemplates";
 import { DisabledReason } from "./Explain";
@@ -103,6 +105,8 @@ export interface ComposerProps {
   onTopic?: boolean;
   /** The topic the message goes on with (its card was opened), and the way out of it. */
   topic?: { title: string; onLeave: () => void } | null;
+  /** The conversation on screen is private: what follows is too, until the person leaves it. */
+  secret?: { how: Private; onLeave: () => void; onDelete: () => void } | null;
   /** Above the box, in the bar that stays at the bottom. */
   above?: ReactNode;
 }
@@ -122,6 +126,7 @@ export function Composer({
   unavailable,
   onTopic = false,
   topic = null,
+  secret = null,
   above,
 }: ComposerProps) {
   const t = useTranslations("composer");
@@ -277,12 +282,13 @@ export function Composer({
    * when it cannot leave as it is: nothing is cut or dropped without saying so.
    */
   const submitText = useCallback(
-    (value: string, asNewTopic = false): boolean => {
+    (value: string, asNewTopic = false, privately: Private | null = null): boolean => {
       const l = latest.current;
       const text = value.trim();
       if (uploading !== null) return false;
       // As a new topic, it leaves the request in progress to go on by itself.
-      if (l.busy && !asNewTopic) {
+      const options = privately ? { ...l.options, private: privately } : l.options;
+      if (l.busy && !asNewTopic && !options.private) {
         if (!onSteer || !text || excess(text, []).characters > 0) return false;
         onSteer(text);
         setText("");
@@ -301,22 +307,20 @@ export function Composer({
       setDraft(emptyDraft);
       setNewTopic(false);
       setOptions(NO_OPTIONS);
-      void onSend(withReferences(text, items, see), files, l.newTopic || asNewTopic, l.options).then(
-        (sent) => {
-          if (sent) return;
-          // It did not leave: everything comes back, before what was written since.
-          const since = latest.current;
-          setText([text, since.text].filter(Boolean).join("\n\n"));
-          setNewTopic(l.newTopic);
-          setOptions(l.options);
-          setDraft({
-            keys: l.draft.keys + since.draft.keys,
-            texts: l.draft.texts + since.draft.texts,
-            images: l.draft.images + since.draft.images,
-            items: [...items, ...since.draft.items.map((i) => ({ ...i, key: i.key + l.draft.keys }))],
-          });
-        },
-      );
+      void onSend(withReferences(text, items, see), files, l.newTopic || asNewTopic, options).then((sent) => {
+        if (sent) return;
+        // It did not leave: everything comes back, before what was written since.
+        const since = latest.current;
+        setText([text, since.text].filter(Boolean).join("\n\n"));
+        setNewTopic(l.newTopic);
+        setOptions(l.options);
+        setDraft({
+          keys: l.draft.keys + since.draft.keys,
+          texts: l.draft.texts + since.draft.texts,
+          images: l.draft.images + since.draft.images,
+          items: [...items, ...since.draft.items.map((i) => ({ ...i, key: i.key + l.draft.keys }))],
+        });
+      });
       return true;
     },
     [onSend, onSteer, onUnavailable, overOf, see, uploading],
@@ -365,6 +369,15 @@ export function Composer({
   // Sent apart from what is on screen: only when something is, or the two would do the same.
   const sendApart =
     onTopic && !newTopic && !blocked && !empty ? () => void submitText(text, true) : undefined;
+  // Privately, at once when something is written; else the next message will be.
+  const sendPrivately = blocked
+    ? undefined
+    : (how: Private) => {
+        if (empty || problem) {
+          setOptions((o) => ({ ...o, private: how }));
+          input.current?.focus();
+        } else submitText(text, false, how);
+      };
   const problem =
     over.files > 0
       ? t("attachments.tooMany", { max: MAX_ATTACHMENTS, over: over.files })
@@ -449,8 +462,16 @@ export function Composer({
             onClose={() => setTemplates(false)}
           />
         )}
-        {(chosen || (topic && !busy) || (newTopic && onTopic) || given) && (
+        {(chosen || (topic && !busy) || (newTopic && onTopic) || given || options.private || secret) && (
           <div className="flex flex-wrap gap-1.5 px-2 pb-1.5">
+            {options.private ? (
+              <PrivateChip
+                how={options.private}
+                onLeave={() => setOptions((o) => ({ ...o, private: null }))}
+              />
+            ) : (
+              secret && !newTopic && <PrivateChip {...secret} />
+            )}
             {topic && !newTopic && !busy && <TopicChip title={topic.title} onLeave={topic.onLeave} />}
             {newTopic && onTopic && <NewTopicChip onLeave={() => setNewTopic(false)} />}
             {chosen && <ModelChip active={chosen} />}
@@ -583,7 +604,7 @@ export function Composer({
                 data-reason-shown
                 onClick={() => setOptions((o) => ({ ...o, research: !o.research }))}
               >
-                <span className="flex flex-col">
+                <span className="flex flex-col" data-explained>
                   <span>{t("research")}</span>
                   <span className="max-w-[240px] text-[11px] text-muted">
                     {mayResearch ? t("researchHint") : t("researchOff")}
@@ -608,7 +629,7 @@ export function Composer({
                 data-reason-shown
                 onClick={() => setModelPicker(true)}
               >
-                <span className="flex flex-col">
+                <span className="flex flex-col" data-explained={choiceOff ? "" : undefined}>
                   <span>{t("model")}</span>
                   {choiceOff && <span className="max-w-[240px] text-[11px] text-muted">{choiceOff}</span>}
                 </span>
@@ -622,7 +643,7 @@ export function Composer({
           {busy ? (
             <>
               {onSteer && text.trim() && (
-                <SendParts variant="light" onNewTopic={sendApart}>
+                <SendParts variant="light" onNewTopic={sendApart} onPrivate={sendPrivately}>
                   <DisabledReason reason={problem}>
                     <Tooltip label={t("steer")} disabled={problem !== null}>
                       <ActionIcon
@@ -642,7 +663,7 @@ export function Composer({
               <StopButton onStop={onStop} stopping={stopping} />
             </>
           ) : (
-            <SendParts onNewTopic={sendApart}>
+            <SendParts onNewTopic={sendApart} onPrivate={sendPrivately}>
               <DisabledReason
                 reason={blocked ? (unavailable ?? t("unavailable")) : empty ? t("empty") : problem}
               >
@@ -690,23 +711,26 @@ export function Composer({
   );
 }
 
-/** The send button, and beside it the other way to send, when there is one. */
+/** The send button, and beside it the other ways to send, when there are some. */
 function SendParts({
   variant = "filled",
   onNewTopic,
+  onPrivate,
   children,
 }: {
   variant?: "filled" | "light";
   onNewTopic?: () => void;
+  onPrivate?: (how: Private) => void;
   children: ReactNode;
 }) {
   const t = useTranslations("composer");
   const [open, setOpen] = useState(false);
-  if (!onNewTopic) return children;
+  const tp = useTranslations("private");
+  if (!onNewTopic && !onPrivate) return children;
   return (
     <div className="send-parts" data-variant={variant}>
       {children}
-      <Menu position="top-end" withinPortal opened={open} onChange={setOpen}>
+      <Menu position="top-end" withinPortal width="max-content" opened={open} onChange={setOpen}>
         <Tooltip label={t("sendMore")} disabled={open}>
           <Menu.Target>
             <ActionIcon variant={variant} size={38} radius={13} aria-label={t("sendMore")}>
@@ -715,9 +739,24 @@ function SendParts({
           </Menu.Target>
         </Tooltip>
         <Menu.Dropdown>
-          <Menu.Item leftSection={<IconMessagePlus size={16} aria-hidden="true" />} onClick={onNewTopic}>
-            {t("sendApart")}
-          </Menu.Item>
+          {onNewTopic && (
+            <Menu.Item leftSection={<IconMessagePlus size={16} aria-hidden="true" />} onClick={onNewTopic}>
+              {t("sendApart")}
+            </Menu.Item>
+          )}
+          {onPrivate &&
+            (["with_memory", "blank"] as const).map((how) => (
+              <Menu.Item key={how} leftSection={<PrivateIcon how={how} />} onClick={() => onPrivate(how)}>
+                {/* The longest title makes the width, on its one line; what it means goes under it, no wider. */}
+                <span
+                  className="flex max-w-[calc(100vw-90px)] flex-col gap-0.5 sm:w-max sm:min-w-[340px]"
+                  data-explained
+                >
+                  <span className="sm:whitespace-nowrap">{tp(`send.${how}`)}</span>
+                  <span className="text-[11px] text-muted sm:w-0 sm:min-w-full">{tp(`about.${how}`)}</span>
+                </span>
+              </Menu.Item>
+            ))}
         </Menu.Dropdown>
       </Menu>
     </div>

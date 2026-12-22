@@ -280,7 +280,8 @@ async fn a_chosen_model_answers_alone_without_light_model_or_fallback() {
     assert_eq!(r.status, "succeeded", "{:?}", r.error_message);
     assert_eq!(answer(&db, ada, &r).await, "From the chosen model.");
     assert_eq!(r.model_chosen_by.as_deref(), Some("message"));
-    assert_eq!(called(&db, r.id).await, [picked]);
+    // It is also the one asked which topic this is about: no other model reads the message.
+    assert_eq!(called(&db, r.id).await, [picked, picked]);
     let routed = events_of(&db, ada, r.id, "model.routed").await;
     assert_eq!(routed.len(), 1);
     assert_eq!(routed[0]["reason"], "chosen");

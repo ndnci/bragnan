@@ -72,6 +72,7 @@
     "openLabel": "“{title}” açın: {state}",
     "new": "Yeni sorğu",
     "putAway": "“{title}” kənara qoyun",
+    "gone": "Silinəcək: {time}",
     "step": "Addım {at} / {count}: {title}",
     "state": {
       "queued": "Öz növbəsini gözləyir",
@@ -87,7 +88,10 @@
       "label": "“{title}” davam edir",
       "about": "Növbəti mesajınız bu mövzu ilə davam edir, nə desə də.",
       "leave": "Qoyun Bragnan növbəti mesajınızın mövzusunu seçsin"
-    }
+    },
+    "search": "Sözləri ilə sorğu tapın",
+    "noneFound": "Uyğun sorğu tapılmadı.",
+    "more": "Daha köhnə sorğuları göstər"
   },
   "answer": {
     "title": "Cavab",
@@ -196,16 +200,23 @@
   "approval": {
     "title": "İcazə ver: {title}?",
     "allow": "İcazə ver",
-    "site": "Bu sorğu üçün {site}-ə icazə verin",
     "deny": "Rədd et",
-    "always": "Həmişə icazə ver",
     "critical": "Kritik əməliyyatlar hər dəfə soruşur.",
     "status": {
       "approved": "İcazə verildi",
       "denied": "Rədd edildi",
       "expired": "Müddəti bitdi",
       "pending": "Gözləyir"
-    }
+    },
+    "titleSeveral": "İcazə ver: {title}? (×{count})",
+    "allowAll": "Bunlara icazə ver",
+    "request": "Bu sorğu bitənə qədər",
+    "hour": "Bir saatlığa",
+    "always": "Həmişə",
+    "anyAddress": "Digər seçimlər istənilən ünvana aiddir, saytdan asılı olmayaraq.",
+    "sameAction": "Digər seçimlər bunu etmək istədiyi hər dəfəyə aiddir.",
+    "oneByOne": "Bir-bir",
+    "denyAll": "Bunları rədd et"
   },
   "inbox": {
     "approvals": "Cavabınızı gözləyir",
@@ -305,5 +316,33 @@
     "useAddress": "Yeni ünvandan istifadə et",
     "untrusted": "{host} serveri sizin nüsxəniz olduğunu sübut edə bilmir. Sübut edənə qədər heç nə göndərilmir.",
     "signedOut": "Bu telefon {host} hesabından çıxarıldı. Davam etmək üçün yenidən qoşun."
+  },
+  "filed": {
+    "moved": "Bu başqa bir şey haqqındadır, ona görə də Bragnan onu sizin “{title}” mövzusu altında faylladı.",
+    "openedNew": "Bu başqa bir şey haqqındadır, ona görə də Bragnan bunun üçün bir mövzu açdı: “{title}”.",
+    "joined": "Sizin “{title}” mövzusu altında fayllandı.",
+    "exists": "Sizin artıq bu barədə bir mövzunuz var, “{title}”: sorğunuz oradadır.",
+    "looksLike": "Bu, sizin digər mövzularınızdan birinə bənzəyir: “{title}”.",
+    "looksNew": "Bu, yeni bir mövzu kimi görünür.",
+    "putBack": "Onu “{title}” altına geri qoy",
+    "keepApart": "Ona öz mövzusunu ver",
+    "moveThere": "Onu ora köçür",
+    "makeNew": "Bunun üçün mövzu aç"
+  },
+  "private": {
+    "start": "Şəxsi",
+    "about": {
+      "with_memory": "Bragnan sizin haqqınızda bildikləri ilə cavab verir və bu söhbətdən heç nə xatırlamır.",
+      "blank": "Model sizin haqqınızda heç nə bilmir: nə ad, nə yaddaş, nə fayllar, nə təqvim. Bragnan bu söhbətdən heç nə xatırlamır."
+    },
+    "goes": "Söhbət son mesajından {time} sonra silinir.",
+    "limits": "Modelin təminatçısı hələ də mesajlarınızı alır. Bragnanın sizin sözünüzlə yaratdığı və ya göndərdiyi şeylər qalır, əlavə etdiyiniz fayllar da qalır.",
+    "chip": {
+      "with_memory": "Şəxsi",
+      "blank": "Şəxsi, yaddaşsız"
+    },
+    "leave": "Bu şəxsi söhbəti tərk edin",
+    "deleteNow": "İndi silin",
+    "deleteSure": "Mesajlar, addımlar və cavablar birdəfəlik silinir. Hələ də işləyən şeylər dayandırılır."
   }
 }

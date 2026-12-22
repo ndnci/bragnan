@@ -456,6 +456,29 @@ pub struct ListContextsQuery {
     pub limit: Option<i64>,
 }
 
+#[derive(Serialize, ToSchema)]
+pub struct TopicFiling {
+    /// Whether requests are filed under topics by themselves for who chose nothing: `auto`, `propose` or
+    /// `off`.
+    #[schema(value_type = String)]
+    pub instance: bragnan_core::config::Filing,
+    /// What happens for this person.
+    #[schema(value_type = String)]
+    pub mode: bragnan_core::config::Filing,
+}
+
+#[utoipa::path(get, operation_id = "topicFiling", path = "/api/v1/memory/filing", tag = "memory",
+    responses((status = 200, body = TopicFiling), (status = 401, body = Problem)))]
+pub async fn filing(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<TopicFiling>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let mode = bragnan_agent::memory::filing(&mut tx, state.cfg.topics).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(TopicFiling {
+        instance: state.cfg.topics,
+        mode,
+    }))
+}
+
 #[utoipa::path(get, operation_id = "listContexts", path = "/api/v1/memory/contexts", tag = "memory",
     params(ListContextsQuery), responses((status = 200, body = Vec<Context>)))]
 pub async fn list_contexts(

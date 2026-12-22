@@ -116,6 +116,10 @@
       "skills": {
         "label": "Färdigheter",
         "description": "Arbetssätt du lär Bragnan"
+      },
+      "requests": {
+        "label": "Förfrågningar",
+        "description": "Allt du har frågat, efter ämne, och var du hittar det igen"
       }
     },
     "turn": "Dra den eller tryck på piltangenterna för att vända den"
@@ -532,7 +536,32 @@
         "external": "Den agerar utanför Bragnan: den skickar, bokar eller betalar till exempel."
       },
       "toolsHelpFree": "Här agerar Bragnan på egen hand och frågar bara om det som en administratör har lagt till i listan över vad som alltid frågas. En regel du väljer nedan räknas först, och Bragnan kan aldrig ändra den.",
-      "freeNote": "Det skulle fråga först om Bragnan var försiktig. Här kör den på egen hand: välj ”Fråga” för att bli tillfrågad."
+      "freeNote": "Det skulle fråga först om Bragnan var försiktig. Här kör den på egen hand: välj ”Fråga” för att bli tillfrågad.",
+      "grants": {
+        "title": "Tillåtet av dina svar",
+        "help": "Vad du tillät för längre än en begäran när Bragnan frågade dig. Ta tillbaka det, så frågar den igen.",
+        "addresses": "Öppna valfri adress, även efter att ha läst innehåll utifrån",
+        "always": "Tills du tar tillbaka det.",
+        "until": "Till {date}.",
+        "takeBack": "Ta tillbaka",
+        "takeBackOf": "Ta tillbaka: {action}"
+      },
+      "find": {
+        "words": "Hitta en åtgärd",
+        "example": "t.ex. e-post, ta bort, kalender",
+        "subject": "Ämne",
+        "risk": "Risk",
+        "now": "Vad händer nu",
+        "any": "Alla",
+        "allow": "Körs automatiskt",
+        "ask": "Frågar dig först",
+        "deny": "Blockerad",
+        "yours": "Endast reglerna du ändrade",
+        "count": "{count, plural, one {# åtgärd} other {# åtgärder}}",
+        "yoursCount": "{count, plural, one {# av dina regler} other {# av dina regler}}",
+        "clear": "Visa allt",
+        "none": "Ingen åtgärd matchar."
+      }
     },
     "profiles": {
       "title": "Modellprofil",
@@ -1479,11 +1508,6 @@
         "sensitive": "Känslig",
         "critical": "Kritisk"
       },
-      "remember": "Kom ihåg detta svar",
-      "once": "Denna gång",
-      "site": "{site}, för denna begäran",
-      "day": "I {$approvalHours} timmar",
-      "always": "Alltid",
       "everyTime": "Kritiska åtgärder frågar varje gång.",
       "outsideContent": "Frågade eftersom denna begäran läste innehåll utifrån (en webbsida, ett e-postmeddelande, en annan tjänst), vilket kan försöka styra Bragnan.",
       "unknownAddress": "Frågade eftersom denna begäran läste innehåll utifrån, och ingen gav den denna adress: varken du eller det den läste. En adress kan föra ut data.",
@@ -1498,8 +1522,29 @@
       },
       "riskInfo": {
         "low": "Ofarlig: den körs utan att fråga dig, om du inte bestämt annat.",
-        "sensitive": "Den frågar dig först. Du kan också tillåta den för en dag eller för gott.",
+        "sensitive": "Den frågar dig först. Du kan också tillåta det ett tag eller för gott.",
         "critical": "Den frågar dig varje gång: den kan inte tillåtas för gott."
+      },
+      "titleSeveral": "Tillåt: {action}? (×{count})",
+      "what": "Vad den vill göra",
+      "oneByOne": "Svara en i taget",
+      "together": "Svara alla på en gång ({count})",
+      "longer": {
+        "label": "Tillåt under längre tid",
+        "once": "Den här gången",
+        "these": "Dessa",
+        "onceAbout": "Den frågar igen nästa gång.",
+        "request": "Tills denna begäran avslutas",
+        "hour": "I en timme",
+        "always": "Alltid",
+        "anyAddress": "Valfri adress, oavsett webbplats.",
+        "sameAction": "Varje gång den vill göra detta: {action}.",
+        "alwaysAbout": "Du kan ta tillbaka det i Mitt Bragnan, under Behörigheter."
+      },
+      "search": {
+        "why": "Ingen söktjänst är inställd här, så Bragnan gissar adresser och frågar för varje. Med en söktjänst skulle den hitta sidor själv och fråga mycket mindre.",
+        "askAdmin": "En administratör kan välja en i Anslutna tjänster.",
+        "choose": "Välj en söktjänst"
       }
     },
     "fallback": "{from} svarade inte; bytte till {to} ({provider}).",
@@ -1532,6 +1577,19 @@
       "hypothesis": "gissning"
     },
     "attached": "Bifogade filer",
+    "filed": {
+      "moved": "Det här handlar om något annat, så Bragnan arkiverade det under ditt ämne “{title}”.",
+      "openedNew": "Det här handlar om något annat, så Bragnan öppnade ett ämne för det: “{title}”.",
+      "joined": "Arkiverat under ditt ämne “{title}”.",
+      "exists": "Du har redan ett ämne om detta, “{title}”: din förfrågan finns där.",
+      "looksLike": "Det här ser ut som ett annat av dina ämnen: “{title}”.",
+      "looksNew": "Det här ser ut som ett nytt ämne.",
+      "putBack": "Lägg tillbaka det under “{title}”",
+      "keepApart": "Ge det ett eget ämne",
+      "moveThere": "Flytta det dit",
+      "makeNew": "Öppna ett ämne för det",
+      "other": "Ett annat ämne"
+    },
     "changeTopic": {
       "open": "Byt ämne",
       "title": "Ändra ämne",
@@ -1721,8 +1779,18 @@
         "h6": "6 timmar",
         "h24": "1 dag",
         "h72": "3 dagar",
-        "h168": "1 vecka"
+        "h168": "1 vecka",
+        "h720": "1 månad",
+        "h2160": "3 månader",
+        "h0": "För alltid"
       }
+    },
+    "search": "Hitta en förfrågan",
+    "all": "Se alla förfrågningar",
+    "private": {
+      "gone": "Raderas {time}",
+      "show": "Visa de privata konversationerna här",
+      "hide": "Dölj de privata konversationerna här"
     }
   },
   "answer": {
@@ -1849,9 +1917,9 @@
       "lexical": "Sök efter ord"
     },
     "private": {
-      "label": "Privat läge",
-      "on": "Inget sparas; meddelanden raderas efter en dag.",
-      "off": "Bragnan lär sig av dina samtal."
+      "label": "Minns inget för nu",
+      "on": "För hela ditt konto: ingenting sparas, och det som skrivs under tiden raderas efter en dag. Det som Bragnan redan vet om dig används fortfarande.",
+      "off": "Bragnan lär sig av dina konversationer. Slå på detta för att pausa det för alla konversationer. För endast en konversation, skicka det privat: menyn bredvid skicka-knappen."
     },
     "memories": {
       "title": "Vad Bragnan vet",
@@ -1926,7 +1994,7 @@
       "superseded": "Uppdaterad; den tidigare versionen sparas som historik.",
       "conflict": "Sparad; den motsäger något annat, se “Att granska”.",
       "forgotten": "Du bad att få glömma detta tidigare, så det lärdes inte in igen.",
-      "private": "Privat läge är på: inget nytt kommer ihåg."
+      "private": "Bragnan är inställd på att inte minnas något för nu, i Minne."
     },
     "export": "Exportera",
     "import": "Importera",
@@ -1940,6 +2008,18 @@
       "button": "Glöm allt",
       "done": "Allt glömdes bort.",
       "needs": "Skriv “{phrase}” i fältet ovan först."
+    },
+    "filing": {
+      "title": "Förfrågningar arkiverade av sig själva",
+      "about": "Du skriver; Bragnan hittar vad det handlar om. Efter en fråga om din semester går en om din bil till ämnet för din bil, även med semesterkortet öppet. Bubblan säger vart en förfrågan gick, med en knapp för att ångra det. Ett fäst ämne behåller det du skriver i det.",
+      "label": "När en förfrågan handlar om något annat",
+      "value_instance": "Vad dina administratörer valde",
+      "value_auto": "Flytta den och berätta för mig",
+      "value_propose": "Föreslå den först",
+      "value_off": "Flytta den aldrig",
+      "hint_auto": "Den går till ämnet den handlar om, eller öppnar ett, och Bragnan berättar för dig.",
+      "hint_propose": "Den stannar med det du har på skärmen, och Bragnan föreslår det andra ämnet.",
+      "hint_off": "Den stannar med det du har på skärmen. Du flyttar den själv, från dess detaljer."
     },
     "topics": {
       "title": "Ämnen",
@@ -5221,7 +5301,7 @@
       "accepted": "Klart.",
       "refused": "Färdigheten behålls som den är.",
       "usesTitle": "Hur det går",
-      "usesIntro": "Förfrågningarna som använde denna färdighet. Förfrågningar som gjorts i privat läge räknas inte.",
+      "usesIntro": "Förfrågningarna som använde denna färdighet. Privata förfrågningar räknas inte.",
       "notUsed": "Ingen förfrågan har använt den än.",
       "followed": "Använd",
       "worked": "Förfrågningar som gick bra",
@@ -6923,7 +7003,7 @@
       },
       "reasons": {
         "person": "Du pausade läsningen.",
-        "private_mode": "Privat läge är på: inget lärs in förrän du stänger av det och återupptar.",
+        "private_mode": "Bragnan är inställd på att inte minnas något för nu: stäng av det i Minne, och fortsätt sedan.",
         "budget": "En utgiftsgräns nåddes. Höj den i Min Bragnan, Budgetar, eller återuppta senare.",
         "no_model": "Ingen modell kan läsa just nu. Kontrollera Min Bragnan, Modeller, och återuppta sedan.",
         "failing": "Flera delar i rad kunde inte läsas. Kontrollera din modellleverantör och återuppta sedan."
@@ -8377,6 +8457,7 @@
       "save_skill": "Behåll en färdighet",
       "improve_skill": "Förbättra en färdighet",
       "search_conversations": "Sök i tidigare konversationer",
+      "find_requests": "Hitta tidigare förfrågningar",
       "rename_topic": "Byt namn på detta ämne",
       "show_in_app": "Visa i appen",
       "view_help": "Slå upp hur du visar något",
@@ -8492,6 +8573,7 @@
       "save_skill": "Skriver ett sätt att göra något som en färdighet, för att göra det igen senare.",
       "improve_skill": "Korrigerar stegen i en av dina färdigheter som inte fungerade bra.",
       "search_conversations": "Hittar vad som sades i dina tidigare konversationer, efter ord eller efter mening.",
+      "find_requests": "Hittar vilka av dina tidigare förfrågningar som passar det du beskriver.",
       "rename_topic": "Ger det ämne du pratar om en annan titel.",
       "show_in_app": "Öppnar rätt skärm och pekar på en knapp eller en inställning, utan att klicka.",
       "view_help": "Slår upp hur du ritar ett diagram, en karta, ett formulär och mer i ett svar.",
@@ -8607,6 +8689,7 @@
       "save_skill": "Skriver ner ett sätt att göra något, steg för steg, så att det kan följa det nästa gång. Färdigheten väntar i Färdigheter tills du har granskat den, om inte lärande är inställt på att appliceras direkt. Vad det skrev efter att ha läst externt innehåll väntar alltid på dig. Du kan ändra eller ångra varje enskild.",
       "improve_skill": "Skriver en bättre text för en färdighet som det just har följt, när ett steg var fel eller saknades, med anledningen. En färdighet som du skrev eller installerade ändras aldrig utan dig: ändringen föreslås i Färdigheter. Varje tidigare text behålls, och du kan sätta tillbaka den.",
       "search_conversations": "Söker i dina tidigare konversationer, vad du skrev och vad det svarade, efter ord och efter mening. Den läser korta utdrag med datum, endast från dina egna konversationer.",
+      "find_requests": "Söker igenom dina tidigare förfrågningar, efter orden du skrev, dess svar och deras innebörd, och ger deras titel, datum och ett kort utdrag. Den läser bara dina egna förfrågningar, aldrig privata eller andras, och ändrar ingenting.",
       "rename_topic": "Ändrar titeln på ämnet för din konversation, den på dess kort och i historiken, när du ber om det. Det ändrar inget annat, och du kan själv byta namn på ämnet i Memory.",
       "show_in_app": "Visar var något finns i Bragnan: öppnar rätt skärm och markerar knappen eller inställningen, med några ord bredvid. Den klickar aldrig åt dig.",
       "view_help": "Läser, i Bragnan själv, hur ett diagram, en tabell, ett schema, en karta, ett formulär eller en annan ritning skrivs innan den läggs in i ett svar. Den läser inget av ditt, skickar inget och ändrar inget.",
@@ -9260,6 +9343,27 @@
         "value_on": "På",
         "value_off": "Av: endast modellerna varje person ställt in"
       },
+      "topics": {
+        "name": "Förfrågningar arkiverade av sig själva",
+        "about": "Bragnan hittar ämnet varje förfrågan handlar om, med en kort fråga till lättmodellen, eller till huvudmodellen när det inte finns någon. Varje person kan välja annorlunda i Min Bragnan; detta är för dem som inte valde något.",
+        "value_auto": "Automatiskt: den går till ämnet den handlar om, och personen kan ångra det",
+        "value_propose": "Föreslå: den stannar med det som är på skärmen, och det andra ämnet föreslås",
+        "value_off": "Av: den stannar med det som är på skärmen"
+      },
+      "private_hours": {
+        "name": "Privata konversationer",
+        "about": "Hur länge en privat konversation finns kvar efter sitt senaste meddelande, innan den raderas helt. Du startar en från menyn bredvid skicka-knappen och kan radera den tidigare.",
+        "value_1": "En timme",
+        "value_24": "24 timmar",
+        "value_168": "7 dagar",
+        "value_720": "30 dagar"
+      },
+      "private_listed": {
+        "name": "Privata konversationer i listan",
+        "about": "Om en privat konversation finns i listan över förfrågningar bredvid sfären tills den raderas, med den tid som återstår. Varje person kan dölja sin.",
+        "value_on": "Visas, om inte personen döljer dem",
+        "value_off": "Dold för alla; de finns kvar i minnet tills de raderas"
+      },
       "learning": {
         "name": "Lärande från förfrågningar",
         "about": "Efter en svår förfrågan kan Bragnan skriva vad som fungerade som en färdighet för den personen, och korrigera en färdighet som inte fungerade. Varje person kan välja att bli tillfrågad först, eller att inte lära sig alls.",
@@ -9833,5 +9937,87 @@
       "signal": "Bilder, ljud och signaler: scikit-image, OpenCV, PyWavelets, librosa, SciPy och FFmpeg.",
       "writing": "Dokument och artiklar i LaTeX med Tectonic, och konverteringar mellan format med Pandoc."
     }
+  },
+  "private": {
+    "send": {
+      "with_memory": "Skicka privat, med vad Bragnan vet om dig",
+      "blank": "Skicka privat, utan något om dig"
+    },
+    "about": {
+      "with_memory": "Bragnan svarar med vad den vet om dig, och minns inget av denna konversation.",
+      "blank": "Modellen får inget om dig: inget namn, inget minne, inga filer, ingen kalender. Bragnan minns inget av denna konversation."
+    },
+    "goes": "Konversationen raderas {time} efter sitt senaste meddelande.",
+    "limits": "Modellens leverantör tar fortfarande emot dina meddelanden. Det Bragnan skapar eller skickar på din begäran finns kvar, liksom de filer du bifogar.",
+    "chip": {
+      "with_memory": "Privat",
+      "blank": "Privat, utan minne"
+    },
+    "leave": "Lämna denna privata konversation",
+    "deleteNow": "Radera nu",
+    "deleteAll": "Radera alla",
+    "deleteSure": "Meddelandena, stegen och svaren raderas för gott. Det som fortfarande fungerar stoppas.",
+    "deleted": "Den privata konversationen är raderad.",
+    "left": "Privata konversationer som inte raderats än",
+    "when": "Senaste meddelande {last}, raderas {gone}",
+    "open": "Öppna den igen"
+  },
+  "allRequests": {
+    "way": "Hur du hittar en förfrågan",
+    "ways": {
+      "topics": "Alla ämnen",
+      "search": "Sök",
+      "find": "Fråga Bragnan"
+    },
+    "view": "Visa ämnena som",
+    "views": {
+      "table": "Tabell",
+      "cards": "Kort",
+      "canvas": "Bubblor"
+    },
+    "filter": "Endast ämnen med dessa ord",
+    "states": "Endast i detta skede",
+    "anyState": "Valfri",
+    "sort": "Sortera efter",
+    "sorts": {
+      "last_asked": "Senaste förfrågan",
+      "first_asked": "Första förfrågan",
+      "title": "Namn",
+      "requests": "Antal förfrågningar",
+      "tokens": "Tokens",
+      "cost": "Kostnad"
+    },
+    "columns": {
+      "title": "Ämne",
+      "state": "Status",
+      "requests": "Förfrågningar",
+      "tokens": "Tokens",
+      "cost": "Kostnad",
+      "first_asked": "Första förfrågan",
+      "last_asked": "Senaste förfrågan"
+    },
+    "bubbles": "Ju fler förfrågningar ett ämne har, desto större är dess bubbla. Färgen anger var den senaste förfrågan befinner sig.",
+    "shown": "{shown} av {total, plural, one {# ämne} other {# ämnen}}",
+    "more": "Visa fler ämnen",
+    "empty": "Inget än. Vad du frågar Bragnan listas här, en rad per ämne.",
+    "noMatch": "Inget ämne passar. Prova färre ord, eller ett annat skede.",
+    "failed": "Förfrågningarna kunde inte läsas. Försök igen om en stund.",
+    "searchLabel": "Ord i förfrågan",
+    "searchAbout": "Hittar förfrågningar som innehåller varje ord, i det du frågade, i svaret eller i ämnets namn.",
+    "found": "Förfrågningar hittades",
+    "noneFound": "Ingen förfrågan passar.",
+    "moreFound": "Visa fler förfrågningar",
+    "findLabel": "Vad minns du av den?",
+    "findAbout": "Beskriv förfrågan med egna ord: Bragnan söker igenom dina förfrågningar och förklarar varför varje passar. Den använder din modell, precis som alla andra förfrågningar.",
+    "findExample": "Gången jag jämförde tåg med havet, någon gång förra våren",
+    "findAsk": "Hitta den",
+    "findOff": "Ingen modell är ansluten än. Sökning med ord fungerar utan en.",
+    "finding": "Bragnan söker igenom dina förfrågningar…",
+    "stopping": "Stoppar…",
+    "stop": "Stopp",
+    "stopped": "Du stoppade denna sökning.",
+    "findFailed": "Sökningen kunde inte slutföras.",
+    "tokens": "{count, plural, one {# token läst och skrivet, hjälpare inkluderade} other {# tokens lästa och skrivna, hjälpare inkluderade}}",
+    "noCost": "Ingen kostnad är känd: modellen är gratis, eller har inget pris i Bragnan."
   }
 }

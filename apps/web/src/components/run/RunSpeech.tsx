@@ -1,35 +1,22 @@
 "use client";
 
-import { ActionIcon, Button, SegmentedControl, Tooltip } from "@mantine/core";
+import { ActionIcon, Button, Tooltip } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
-import {
-  IconBrowser,
-  IconPlayerPause,
-  IconPlayerPlay,
-  IconRefresh,
-  IconRoute,
-  IconShieldQuestion,
-} from "@tabler/icons-react";
+import { IconBrowser, IconPlayerPause, IconPlayerPlay, IconRefresh, IconRoute } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useState, type ReactNode } from "react";
-import {
-  useClearModelChoice,
-  useDecideApproval,
-  useModelChoice,
-  usePauseRun,
-  useResumeRun,
-  useRunBrowser,
-} from "@/lib/api";
+import { useEffect, useState } from "react";
+import { useClearModelChoice, useModelChoice, usePauseRun, useResumeRun, useRunBrowser } from "@/lib/api";
 import { useGuide } from "@/lib/guide";
 import { CHOICE_RUN_ERRORS } from "@/lib/modelChoice";
 import { currentStage, doing, type Stage } from "@/lib/runSteps";
-import { isTerminal, type ModelTrouble, type PendingApproval, type RunView } from "@/lib/runStream";
+import { isTerminal, type ModelTrouble, type RunView } from "@/lib/runStream";
 import { useUi } from "@/lib/store";
 import { useToolTitle } from "@/lib/tools";
 import { choicePlace } from "../composer/ModelPicker";
-import { InfoBadge } from "../Explain";
 import { useNotify } from "../panels/ui";
 import { useCurrentWorkspace } from "../WorkspaceIcon";
+import { ApprovalCard } from "./ApprovalCard";
+import { TopicNote } from "./TopicNote";
 
 /**
  * What the sphere says of the request on screen, in a few words: what it is doing now, what it
@@ -60,6 +47,9 @@ export function RunSpeech({
   const label = useTranslations("presence.speech")("label");
   const pending = view.approvals.filter((a) => a.status === "pending");
   const approval = pending[0];
+  // Those asked at the same time make one question.
+  const others = pending.slice(1).filter((a) => a.batchId === approval?.batchId);
+  const later = pending.length - 1 - others.length;
   const tone =
     view.phase === "failed"
       ? "danger"
@@ -78,17 +68,20 @@ export function RunSpeech({
       data-testid="run-speech"
     >
       {approval ? (
-        <Approval
-          key={approval.id}
-          approval={approval}
+        <ApprovalCard
+          key={approval.batchId}
+          asked={[approval, ...others]}
           onLive={approval.tool === "browser_handover" ? () => onLive(approval.summary) : undefined}
         >
-          {pending.length > 1 && (
-            <span className="text-[11px] text-muted">{t("say.more", { count: pending.length - 1 })}</span>
-          )}
-        </Approval>
+          {later > 0 && <span className="text-[11px] text-muted">{t("say.more", { count: later })}</span>}
+        </ApprovalCard>
       ) : (
-        <Now view={view} stages={stages} runId={runId} onLive={onLive} onRetry={onRetry} asking={asking} />
+        <>
+          <Now view={view} stages={stages} runId={runId} onLive={onLive} onRetry={onRetry} asking={asking} />
+          {view.context && (
+            <TopicNote key={`${runId}-${view.context.id}`} filed={view.context} runId={runId} />
+          )}
+        </>
       )}
     </div>
   );
@@ -319,111 +312,6 @@ function Failure({
             {t("useSettings")}
           </Button>
         )}
-      </div>
-    </div>
-  );
-}
-
-/** An action that waits for the person: what it is, how risky, and the answer. */
-function Approval({
-  approval,
-  onLive,
-  children,
-}: {
-  approval: PendingApproval;
-  onLive?: () => void;
-  children: ReactNode;
-}) {
-  const t = useTranslations("run.approval");
-  // The assistant handed the browser over: the answer is "done" or "stop".
-  const handover = onLive !== undefined;
-  const notify = useNotify();
-  const decide = useDecideApproval();
-  const title = useToolTitle();
-  const [remember, setRemember] = useState<"once" | "site" | "day" | "always">("once");
-  const answer = (approve: boolean) =>
-    decide.mutate(
-      { id: approval.id, approve, remember: approve ? remember : "once" },
-      { onError: notify.error },
-    );
-  return (
-    <div
-      role="group"
-      aria-labelledby={`approval-${approval.id}`}
-      className="flex flex-col gap-2.5 text-start"
-      data-testid="approval-card"
-    >
-      <div className="flex items-center gap-2">
-        <IconShieldQuestion size={18} className="shrink-0 text-warn" aria-hidden="true" />
-        <p id={`approval-${approval.id}`} className="m-0 flex-1 text-sm font-medium">
-          {handover ? t("handover.title") : t("title", { action: title(approval.tool, approval.title) })}
-        </p>
-        <InfoBadge
-          info={t(`riskInfo.${approval.risk}`)}
-          size="xs"
-          variant="light"
-          color={approval.risk === "critical" ? "red" : "yellow"}
-        >
-          {t(`risk.${approval.risk}`)}
-        </InfoBadge>
-      </div>
-      <p
-        // Scrolls when it is long: with the keyboard too.
-        tabIndex={0}
-        className="m-0 max-h-[84px] overflow-y-auto whitespace-pre-wrap break-words text-xs text-muted"
-      >
-        {approval.summary}
-      </p>
-      {approval.reason && (
-        <p className="m-0 text-[11px] text-muted" data-testid="approval-outside-content">
-          {t(approval.reason === "unknown_address" ? "unknownAddress" : "outsideContent")}
-        </p>
-      )}
-      {handover && (
-        <div className="flex flex-wrap items-center gap-2">
-          <Button size="compact-sm" leftSection={<IconBrowser size={16} />} onClick={onLive}>
-            {t("handover.open")}
-          </Button>
-          <p className="m-0 text-[11px] text-muted">{t("handover.hint")}</p>
-        </div>
-      )}
-      {approval.canRemember || approval.site ? (
-        <SegmentedControl
-          size="xs"
-          value={remember}
-          onChange={(v) => setRemember(v as typeof remember)}
-          aria-label={t("remember")}
-          data={
-            approval.site
-              ? [
-                  { value: "once", label: t("once") },
-                  { value: "site", label: t("site", { site: approval.site }) },
-                ]
-              : [
-                  { value: "once", label: t("once") },
-                  { value: "day", label: t("day") },
-                  { value: "always", label: t("always") },
-                ]
-          }
-        />
-      ) : (
-        approval.risk === "critical" && <p className="m-0 text-[11px] text-muted">{t("everyTime")}</p>
-      )}
-      <div className="flex items-center gap-2">
-        {children}
-        <span className="flex-1" />
-        <Button
-          size="compact-sm"
-          radius="xl"
-          variant="default"
-          disabled={decide.isPending}
-          onClick={() => answer(false)}
-        >
-          {handover ? t("handover.stop") : t("deny")}
-        </Button>
-        <Button size="compact-sm" radius="xl" loading={decide.isPending} onClick={() => answer(true)}>
-          {handover ? t("handover.done") : t("approve")}
-        </Button>
       </div>
     </div>
   );
