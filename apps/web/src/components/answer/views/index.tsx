@@ -7,6 +7,8 @@ import { useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import { Component, type ComponentType, type ReactNode } from "react";
 import { Checklist, Choices, Controls, Form, Quiz } from "./asks";
+import { Cards } from "./Cards";
+import { DocumentOf } from "./DocumentOf";
 import { Colors, Diagram, Gallery, MapOf } from "./drawn";
 import { Facts, ProgressOf, Stats } from "./figures";
 import { Scene } from "./Scene";
@@ -16,7 +18,6 @@ import {
   Board,
   CalendarOf,
   Callout,
-  Cards,
   Diff,
   ProsCons,
   Sources,
@@ -54,6 +55,7 @@ const components: { [N in ViewName]: ComponentType<Views[N]> } = {
   accordion: AccordionOf,
   callout: Callout,
   cards: Cards,
+  document: DocumentOf,
   facts: Facts,
   checklist: Checklist,
   proscons: ProsCons,

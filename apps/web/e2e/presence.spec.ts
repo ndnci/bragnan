@@ -374,6 +374,52 @@ test("agent run: Stop ends the answer being written, and keeps what was written"
   await expect(reply).not.toContainText("word2000");
 });
 
+test("answers: quantities of cards change the total and the page, and nothing moves", async () => {
+  const cards = {
+    title: "Shopping",
+    layout: "list",
+    items: [
+      {
+        title: "Milk",
+        image: "https://shop.example/milk.jpg",
+        quantity: { name: "milk", value: 9, max: 12 },
+      },
+      { title: "Flour", quantity: { name: "flour", value: 1, step: 0.5, max: 9, unit: "kg" } },
+    ],
+    total: { value: "= milk * 1.2 + flour * 2", unit: "EUR" },
+  };
+  const sheet = {
+    title: "The list",
+    text: "| What | Price |\n| --- | ---: |\n| Milk | {= milk * 1.2 | EUR} |",
+  };
+  const block = (name: string, data: object) => "```view:" + name + "\n" + JSON.stringify(data) + "\n```";
+  await page.goto("/");
+  await page
+    .getByRole("textbox", { name: "Message Bragnan" })
+    .fill(`Here it is:\n\n${block("cards", cards)}\n\n${block("document", sheet)}\n`);
+  await page.getByRole("button", { name: "Send", exact: true }).click();
+  const reply = page.getByTestId("agent-reply").last();
+  await expect(reply.getByRole("group", { name: "How many: Milk" })).toBeVisible();
+  await expect(reply.getByText("€12.80")).toBeVisible();
+  // An address nobody gave the assistant is never fetched: a letter keeps the place of the picture.
+  await expect(reply.locator(".view-card-picture").first()).toHaveText("M");
+  const places = () =>
+    reply.evaluate((el) =>
+      [...el.querySelectorAll("button, .view-cards > li, .view-page, th")].map((e) => {
+        const { x, y, width, height } = e.getBoundingClientRect();
+        return [x, y, width, height].map((n) => Math.round(n));
+      }),
+    );
+  const before = await places();
+  await reply.getByRole("button", { name: "One more: Milk" }).click();
+  await reply.getByRole("button", { name: "One more: Flour" }).click();
+  await expect(reply.getByText("€15", { exact: true })).toBeVisible();
+  await expect(reply.locator(".view-page")).toContainText("€12");
+  expect(await places()).toEqual(before);
+  await reply.getByRole("button", { name: "Send my choice" }).click();
+  await expect(page.getByTestId("agent-reply").last()).toContainText("10 × Milk");
+});
+
 test("models: add a provider, test it and pick its model", async () => {
   await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Models" }).click();

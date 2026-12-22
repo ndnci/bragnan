@@ -11,6 +11,7 @@
 
 pub mod about;
 pub mod activity;
+pub mod answer_pictures;
 pub mod app_build;
 pub mod app_review;
 pub mod approvals;

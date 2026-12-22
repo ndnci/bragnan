@@ -6,6 +6,14 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Answers
+- **Cards you can use.** Things to choose, buy or compare come with a small or a large picture, buttons, and how many of
+  each with **- 2 +**; the total and the rest of the answer follow at once, and **Send my choice** sends it back.
+- **A page to keep.** An invoice, a quote or a list is shown as a page that follows what you change, to print or save as PDF.
+- **Shown when it helps, without asking**: the assistant is told which situation calls for cards, a chart, steps or a map,
+  and which for none.
+- Pictures of web pages are fetched once by your server, checked and kept with the request: your browser never calls the site.
+
 ### Topics
 - **Each request finds its topic by itself.** Ask about your car after your holidays, and it goes to the topic of your car, or
   opens one, even with the card of your holidays open. The bubble says where it went, with a button to put it back.

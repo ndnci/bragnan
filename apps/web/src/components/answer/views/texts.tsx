@@ -7,7 +7,6 @@ import type {
   Branch,
   CalendarView,
   CalloutView,
-  CardsView,
   DiffView,
   ProsConsView,
   SourcesView,
@@ -32,8 +31,6 @@ import {
 } from "@tabler/icons-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { addDays, utc, weeksOf } from "@bragnan/client/calendar";
-import { FilePicture } from "../FilePicture";
-import { FactList } from "./figures";
 import { Frame, Line, Prose, Tag, toneInk } from "./parts";
 
 /** A way to follow: what is done, where one is, what is left. */
@@ -171,42 +168,6 @@ export function Callout({ tone = "info", title, text }: CalloutView) {
     >
       <Prose>{text}</Prose>
     </Alert>
-  );
-}
-
-/** Options side by side. */
-export function Cards({ title, items }: CardsView) {
-  const t = useTranslations("views");
-  return (
-    <Frame title={title} bare>
-      <ul className="view-cards">
-        {items.map((item, i) => (
-          <li key={i}>
-            {item.picture && <FilePicture id={item.picture} alt="" />}
-            <div className="flex items-start justify-between gap-2">
-              <h5 className="m-0 min-w-0 text-sm font-semibold [overflow-wrap:anywhere]">
-                <Line>{item.title}</Line>
-              </h5>
-              {item.badge && <Tag tone={item.tone}>{item.badge}</Tag>}
-            </div>
-            {item.text && <Prose muted>{item.text}</Prose>}
-            {item.facts && <FactList items={item.facts} />}
-            {item.link && (
-              <a
-                href={item.link}
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                className="mt-auto inline-flex items-center gap-1 text-sm"
-                aria-label={t("openTitle", { title: item.title })}
-              >
-                {siteOf(item.link)}
-                <IconExternalLink size={14} aria-hidden="true" />
-              </a>
-            )}
-          </li>
-        ))}
-      </ul>
-    </Frame>
   );
 }
 

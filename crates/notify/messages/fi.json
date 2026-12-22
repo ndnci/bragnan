@@ -113,6 +113,7 @@
     "answer_form": "Vastaa tähän, yhdellä viestillä.",
     "answer_choice": "Vastaa numerolla tai omin sanoin.",
     "answer_choices": "Vastaa yhdellä tai useammalla numerolla, tai omin sanoin.",
+    "answer_quantities": "Voit muuttaa määriä sanomalla tässä tai käyttämällä Bragnan-sovellusta.",
     "recommended": "suositeltu",
     "more_rows": "Lisää rivejä Bragnan-sovelluksessa: {n}.",
     "choose": "Valitse"

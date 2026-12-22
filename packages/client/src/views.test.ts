@@ -5,7 +5,10 @@ import {
   chartPoints,
   misfit,
   readView,
+  quantitiesAsMessage,
+  quantityAfter,
   startingScope,
+  type CardsView,
   viewContract,
   viewNames,
   type ChartView,
@@ -78,6 +81,30 @@ describe("what an answer shows besides text", () => {
       ],
     };
     expect(startingScope([block("controls", controls)])).toEqual({ people: 2, back: 1 });
+  });
+
+  it("moves a quantity within its bounds, and says what was chosen", () => {
+    const flour = { name: "flour", value: 1, step: 0.1, unit: "kg", max: 1.2 };
+    const view: CardsView = {
+      title: "Shopping",
+      items: [
+        { title: "Milk", quantity: { name: "milk", value: 2 } },
+        { title: "Flour", quantity: flour },
+        { title: "Eggs", quantity: { name: "eggs", value: 0 } },
+        { title: "A bag" },
+      ],
+      total: { value: "= milk * 1.2", unit: "EUR" },
+    };
+    expect(quantityAfter(flour, 1.1, 1)).toBe(1.2);
+    expect(quantityAfter(flour, 1.2, 1)).toBe(1.2);
+    expect(quantityAfter({ name: "eggs", value: 0 }, 0, -1)).toBe(0);
+    const scope = startingScope([block("cards", view)]);
+    expect(scope).toEqual({ milk: 2, flour: 1, eggs: 0 });
+    const write = (n: number, m: { unit?: string }) => writeNumber(n, m, "en");
+    expect(quantitiesAsMessage(view, scope, write, "Total")).toBe(
+      "Shopping\n- 2 × Milk\n- Flour: 1\u00a0kg\nTotal: €2.40",
+    );
+    expect(quantitiesAsMessage(view, { milk: 0, flour: 0 }, write, "Total")).toBeNull();
   });
 
   it("writes numbers as people do", () => {

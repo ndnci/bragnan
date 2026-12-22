@@ -107,6 +107,27 @@ describe("views of an answer", () => {
     expect(words(out)).toContain("Each –");
   });
 
+  it("adds up the quantities of cards, and keeps the place of a picture that is missing", () => {
+    const out = view("cards", {
+      items: [
+        { title: "Milk", quantity: { name: "milk", value: 2 }, image: "https://i.example/m.jpg?a=1&b=2" },
+        { title: "Flour", quantity: { name: "flour", value: 1.5, unit: "kg" } },
+      ],
+      total: { value: "= 2 * 1.2 + 3", unit: "EUR" },
+    });
+    expect(out).toContain('data-layout="list"');
+    expect(out).toContain("/api/v1/runs/r1/picture?url=https%3A%2F%2Fi.example%2Fm.jpg%3Fa%3D1%26b%3D2");
+    expect(out.match(/view-card-picture/g)).toHaveLength(2);
+    expect(words(out)).toContain("1.5 kg");
+    expect(words(out)).toContain("Total €5.40");
+    expect(words(out)).toContain("Send my choice");
+  });
+
+  it("writes the formulas of a table in a page, unit and all", () => {
+    const text = "| What | Price |\n| --- | ---: |\n| Milk | {= 2 * 1.2 | EUR} |";
+    expect(words(view("document", { title: "List", text }))).toContain("Milk €2.40");
+  });
+
   it("offers nothing to send where an answer is only read", () => {
     const out = html(
       createElement(Shown<"choices">, {

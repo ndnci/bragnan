@@ -113,6 +113,7 @@
     "answer_form": "ここに1つのメッセージで回答してください。",
     "answer_choice": "数字または自分の言葉で回答してください。",
     "answer_choices": "1つ以上の数字、または自分の言葉で回答してください。",
+    "answer_quantities": "数量を変更するには、ここでその旨を伝えるか、Bragnanアプリを使用してください。",
     "recommended": "おすすめ",
     "more_rows": "Bragnanアプリでさらに{n}行。",
     "choose": "選択"
