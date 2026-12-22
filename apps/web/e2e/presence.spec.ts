@@ -1811,12 +1811,16 @@ test("storage: add a bucket, then move every file there with checks, a switch an
   await wizard.getByRole("combobox", { name: "To" }).click();
   await page.getByRole("option", { name: "Office bucket" }).click();
   await wizard.getByRole("button", { name: "Check" }).click();
-  await expect(wizard.getByRole("status")).toContainText("6 file versions");
+  // As many as the stories before this one left.
+  const status = wizard.getByRole("status");
+  await expect(status).toContainText("file versions");
+  const versions = Number(/\d+/.exec((await status.textContent()) ?? "")?.[0]);
+  expect(versions).toBeGreaterThan(0);
   await wizard.getByRole("button", { name: "Start copying" }).click();
   await confirmWith("Start copying");
   await expect(wizard.getByText("Ready to switch")).toBeVisible({ timeout: 120_000 });
-  await expect(wizard).toContainText("6 of 6 copied");
-  expect(bucket.objects.size).toBe(6);
+  await expect(wizard).toContainText(`${versions} of ${versions} copied`);
+  expect(bucket.objects.size).toBe(versions);
   await page.screenshot({ path: "e2e/.results/storage-migration.png", fullPage: true });
   await wizard.getByRole("button", { name: "Switch now" }).click();
   await confirmWith("Switch now");
@@ -3109,6 +3113,37 @@ test("server: add the antivirus through the manager, back up, and keep a ClamAV 
   const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("server: without gVisor, the sandbox shows the whole command to run, with a button to copy it", async () => {
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+  // The same server, without gVisor.
+  await page.route("**/api/v1/admin/server", async (route) => {
+    const response = await route.fetch();
+    const server = await response.json();
+    server.status.gvisor = false;
+    for (const part of server.status.components)
+      if (part.component === "sandbox") Object.assign(part, { installed: false, running: false });
+    await route.fulfill({ response, json: server });
+  });
+  // The page still holds the server it read before.
+  await page.reload();
+  await openAccount("Administration");
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("tab", { name: "Server" }).click();
+  const sandbox = dialog.getByTestId("part-sandbox");
+  const command = "sudo /opt/bragnan/install.sh component add sandbox --install-deps";
+  await expect(sandbox.getByText(command, { exact: true })).toBeVisible();
+  await expect(sandbox).toContainText("not inside a container");
+  await expect(sandbox.getByRole("button", { name: "Install" })).toBeDisabled();
+  await sandbox.getByRole("button", { name: "Copy" }).click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(command);
+  // How many backups are kept is this server's own number.
+  await expect(dialog.getByText("keeps the 5 latest ones")).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/server-no-gvisor.png" });
+  await page.unroute("**/api/v1/admin/server");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
@@ -4557,7 +4592,9 @@ test("voice: the browser by default, a provider on purpose, a recording becomes 
   await page.screenshot({ path: "e2e/.results/settings-voice.png" });
   // The models this server can run are for everyone: Administration.
   await page.getByRole("button", { name: "Voice models of this server" }).click();
-  await expect(page.getByRole("region", { name: "This server’s voice" })).toContainText("BRAGNAN_VOICE_URL");
+  await expect(page.getByRole("region", { name: "This server’s voice" })).toContainText(
+    "Install it in Administration, Server",
+  );
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 

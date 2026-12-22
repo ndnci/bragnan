@@ -1,11 +1,12 @@
 {
   "name": "@bragnan/i18n",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "private": true,
   "license": "Apache-2.0",
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./limits": "./src/limits.ts",
     "./messages/*": "./messages/*"
   },
   "scripts": {

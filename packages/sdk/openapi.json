@@ -7,7 +7,7 @@
       "name": "Apache-2.0",
       "identifier": "Apache-2.0"
     },
-    "version": "0.6.0"
+    "version": "0.6.1"
   },
   "paths": {
     "/.well-known/bragnan": {
@@ -45223,6 +45223,15 @@
             "type": "boolean",
             "description": "Backups are encrypted, with the vault key inside."
           },
+          "backups_kept": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "How many backups are kept (`BACKUP_KEEP`); unknown from managers older than this field.",
+            "minimum": 0
+          },
           "components": {
             "type": "array",
             "items": {
@@ -45233,6 +45242,14 @@
             "type": "integer",
             "format": "int64",
             "minimum": 0
+          },
+          "folder": {
+            "type": "string",
+            "description": "Where the install is on the machine, for the commands to run there. Empty from managers\nolder than this field."
+          },
+          "folder_of_root": {
+            "type": "boolean",
+            "description": "That folder belongs to root: its commands need `sudo`."
           },
           "gvisor": {
             "type": "boolean",

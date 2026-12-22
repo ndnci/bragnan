@@ -30,7 +30,10 @@ once, and want to see at a glance where each one is.
   choice back to the assistant. From the home screen nothing changes: the assistant files each message by
   itself.
 - **Short titles.** A new topic is named by the light model while the answer starts, so it delays
-  nothing. Without a light model, or if it fails, the first words of the question serve.
+  nothing. Without a light model, or when the person chose the model, the one that answered names it once
+  its answer is there: before that, the call could take the end of a budget from the answer, or ask a
+  provider that is failing. If naming fails, the first words of the question serve. The assistant renames the topic when asked
+  (`rename_topic`): the card, the history and the details of the request follow at once.
 - **One stream for all the cards** (`GET /runs/board/stream`): the whole list, sent again when it
   changed. It holds forty cards at most, so there are no differences to merge and nothing to catch up on
   after a break. It is open only while the page is in front, and ends after ten minutes: the client

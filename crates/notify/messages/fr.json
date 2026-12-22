@@ -40,6 +40,7 @@
   "feature_declined_body": "Un administrateur a refusé votre demande.",
   "feature_note_admin": "{feature} : si vous approuvez, elle est activée pour tout le monde sur ce Bragnan. Vous pouvez la désactiver à tout moment dans Administration, Instance.",
   "feature_note_member": "{feature} : seul un administrateur peut l’activer. Si vous approuvez, les administrateurs reçoivent votre demande avec la raison ci-dessus, et vous êtes informé de leur réponse.",
+  "assistant_reason": "Raison de votre assistant : « {reason} »",
   "skill_learned_title": "J’ai appris un skill : {skill}",
   "skill_improved_title": "J’ai amélioré un skill : {skill}",
   "skill_review_title": "Un skill à revoir : {skill}",

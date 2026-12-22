@@ -40,6 +40,7 @@
   "feature_declined_body": "Administrator sorğunuzu rədd etdi.",
   "feature_note_admin": "{feature}: təsdiqləsəniz, bu Bragnandakı hər kəs üçün yandırılır. İstənilən vaxt İdarəetmə, Nüsxə bölməsində onu söndürə bilərsiniz.",
   "feature_note_member": "{feature}: yalnız bir administrator onu yandıra bilər. Təsdiqləsəniz, onlar yuxarıdakı səbəblə sorğunuzu alır və sizə cavabları bildirilir.",
+  "assistant_reason": "Köməkçinizin səbəbi: “{reason}”",
   "skill_learned_title": "Mən bir bacarıq öyrəndim: {skill}",
   "skill_improved_title": "Mən bir bacarığı təkmilləşdirdim: {skill}",
   "skill_review_title": "Nəzərdən keçiriləcək bir bacarıq: {skill}",

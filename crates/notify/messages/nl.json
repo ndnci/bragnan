@@ -40,6 +40,7 @@
   "feature_declined_body": "Een beheerder heeft je verzoek afgewezen.",
   "feature_note_admin": "{feature}: als je goedkeurt, wordt het ingeschakeld voor iedereen op deze Bragnan. Je kunt het op elk moment uitschakelen in Beheer, Instantie.",
   "feature_note_member": "{feature}: alleen een beheerder kan het inschakelen. Als je goedkeurt, ontvangen zij je verzoek met de bovenstaande reden, en krijg je hun antwoord te horen.",
+  "assistant_reason": "De reden van je assistent: “{reason}”",
   "skill_learned_title": "Ik heb een vaardigheid geleerd: {skill}",
   "skill_improved_title": "Ik heb een vaardigheid verbeterd: {skill}",
   "skill_review_title": "Een vaardigheid om te herzien: {skill}",

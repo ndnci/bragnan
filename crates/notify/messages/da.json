@@ -34,6 +34,7 @@
   "feature_declined_body": "En administrator har afvist din anmodning.",
   "feature_note_admin": "{feature}: hvis du godkender, bliver det slået til for alle på denne Bragnan. Du kan slå det fra når som helst i Administration, Instans.",
   "feature_note_member": "{feature}: kun en administrator kan slå det til. Hvis du godkender, modtager de din anmodning med ovenstående begrundelse, og du får besked om deres svar.",
+  "assistant_reason": "Din assistents begrundelse: “{reason}”",
   "skill_learned_title": "Jeg lærte en færdighed: {skill}",
   "skill_improved_title": "Jeg forbedrede en færdighed: {skill}",
   "skill_review_title": "En færdighed at gennemgå: {skill}",

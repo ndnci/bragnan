@@ -75,6 +75,9 @@ createServer((req, res) => {
       backups_encrypted: true,
       // Caddy is in front: verified domains get their certificates by themselves.
       tls: true,
+      folder: "/opt/bragnan",
+      folder_of_root: true,
+      backups_kept: 5,
       job,
     });
   if (req.method === "GET" && url.pathname === "/v1/jobs/log")

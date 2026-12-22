@@ -3,8 +3,11 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MantineProvider } from "@mantine/core";
 import { describe, expect, it } from "vitest";
-import messages from "@bragnan/i18n/messages/en.json";
+import { withLimits } from "@bragnan/i18n/limits";
+import catalog from "@bragnan/i18n/messages/en.json";
 import { Markdown } from "./Markdown";
+
+const messages = withLimits(catalog, "en");
 
 const html = (source: string, wrapped = false) => {
   const text = createElement(Markdown, { source, className: "m", wrapped });
