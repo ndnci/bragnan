@@ -1002,6 +1002,22 @@ fn action_words(t: &text::Texts, args: &Value) -> Option<String> {
     })
 }
 
+/// What an action on the page lacks to be done at all: nobody is asked about it.
+fn incomplete(args: &Value) -> Option<String> {
+    let read = match args["action"].as_str() {
+        Some("upload") => upload_request(args).map(drop),
+        Some("pay") => pay_request(args).map(drop),
+        // They need the login the handle stands for: read when they are done.
+        Some("save_two_factor") => Ok(()),
+        _ if args.get("secret").is_some() => Ok(()),
+        _ => act(args).map(drop),
+    };
+    match read {
+        Err(ToolError::Invalid(why)) => Some(why),
+        _ => None,
+    }
+}
+
 fn act(args: &Value) -> Result<(&'static str, Value, String), ToolError> {
     let action = args["action"].as_str().unwrap_or_default();
     if args.get("file_id").is_some() {
@@ -1256,10 +1272,20 @@ impl Tool for BrowserTool {
         })
     }
 
-    /// A payment over a limit of its card is refused (ADR-0054).
+    /// An action that cannot be done as it is written is refused before anyone is asked, and a payment
+    /// over a limit of its card too (ADR-0054).
     fn refusal<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, Option<Refusal>> {
         Box::pin(async move {
-            if !matches!(self.kind, Kind::Act) || args["action"].as_str() != Some("pay") {
+            if !matches!(self.kind, Kind::Act) {
+                return None;
+            }
+            if let Some(told) = incomplete(args) {
+                return Some(Refusal {
+                    summary: "The action was not complete.",
+                    told,
+                });
+            }
+            if args["action"].as_str() != Some("pay") {
                 return None;
             }
             let told = self.shared.pay_refusal(ctx, args).await.ok().flatten()?;
@@ -1593,6 +1619,29 @@ mod tests {
             action_words(t, &json!({ "action": "press", "name": "Submit" })),
             None
         );
+    }
+
+    #[test]
+    fn an_action_that_cannot_be_done_is_not_asked() {
+        for bad in [
+            json!({ "action": "press", "name": "Submit" }),
+            json!({ "action": "click", "name": "Submit" }),
+            json!({ "action": "type", "role": "textbox", "name": "City" }),
+            json!({ "action": "upload", "role": "button" }),
+            json!({ "action": "pay", "text": "Pay" }),
+            json!({ "action": "dance" }),
+        ] {
+            assert!(incomplete(&bad).is_some(), "{bad}");
+        }
+        for good in [
+            json!({ "action": "press", "key": "Enter" }),
+            json!({ "action": "click", "role": "button", "name": "Submit" }),
+            json!({ "action": "back" }),
+            json!({ "action": "type", "role": "textbox", "name": "Password", "secret": { "handle": "vh_1" } }),
+            json!({ "action": "save_two_factor", "secret": { "handle": "vh_1" } }),
+        ] {
+            assert_eq!(incomplete(&good), None, "{good}");
+        }
     }
 
     #[test]
