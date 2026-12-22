@@ -34,6 +34,8 @@ GRANT EXECUTE ON FUNCTION set_instance_autonomy(text, text, boolean, boolean, bo
 
 -- The site of the address an approval is about; `site` accepts it for the rest of the request.
 ALTER TABLE approvals ADD COLUMN site text,
+    DROP CONSTRAINT approvals_reason_check,
+    ADD CONSTRAINT approvals_reason_check CHECK (reason IN ('outside_content', 'unknown_address')),
     DROP CONSTRAINT approvals_remember_check,
     ADD CONSTRAINT approvals_remember_check
         CHECK (remember IS NULL OR remember IN ('once', 'day', 'always') OR (remember = 'site' AND site IS NOT NULL));
