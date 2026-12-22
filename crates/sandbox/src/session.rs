@@ -24,7 +24,7 @@ use tokio::sync::{Mutex, OwnedSemaphorePermit, Semaphore, mpsc};
 use tokio::task::JoinHandle;
 
 use crate::RunError;
-use crate::docker::Docker;
+use crate::docker::{Docker, DockerError};
 use crate::runner::{self, RunNet, Settings};
 
 /// Arguments of the command, how many and how long each.
@@ -317,7 +317,9 @@ impl Sessions {
         let (container, stream) = match started {
             Ok(s) => s,
             Err((container, e)) => {
-                tracing::error!(error = %e, "sandbox session not started");
+                if !matches!(e, DockerError::Off(_)) {
+                    tracing::error!(error = %e, "sandbox session not started");
+                }
                 if let Some(c) = container {
                     let _ = docker.remove(&c).await;
                 }
@@ -476,11 +478,7 @@ async fn shut(docker: &Docker, entry: &Entry) {
 
 type Started = (String, tokio::net::UnixStream);
 
-async fn start(
-    docker: &Docker,
-    name: &str,
-    spec: &Value,
-) -> Result<Started, (Option<String>, crate::docker::DockerError)> {
+async fn start(docker: &Docker, name: &str, spec: &Value) -> Result<Started, (Option<String>, DockerError)> {
     let id = docker.create(name, spec).await.map_err(|e| (None, e))?;
     let stream = docker.attach(&id).await.map_err(|e| (Some(id.clone()), e))?;
     docker.start(&id).await.map_err(|e| (Some(id.clone()), e))?;
