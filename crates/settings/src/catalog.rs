@@ -714,9 +714,9 @@ pub const UNITS: &[Unit] = &[
         &[field(
             "value",
             "BRAGNAN_LEARNING",
-            Kind::Choice(&["off", "propose", "apply"]),
+            Kind::Choice(&["mode", "off", "propose", "apply", "all"]),
         )
-        .or("propose")],
+        .or("mode")],
     ),
     // What one request may use before it waits for the person (ADR-0098).
     alone(

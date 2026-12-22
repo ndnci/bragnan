@@ -67,7 +67,9 @@ export function LearnedSkills({ views, onOpen }: { views: ReactNode; onOpen: (id
           </Button>
         }
       >
-        <p className="m-0 text-sm">{t(`mode.${learning.data.mode as "off" | "propose" | "apply"}`)}</p>
+        <p className="m-0 text-sm">
+          {t(`mode.${learning.data.mode as "off" | "propose" | "apply" | "all"}`)}
+        </p>
         {mine.length === 0 && <Empty>{t("empty")}</Empty>}
       </Card>
       {groups.map(

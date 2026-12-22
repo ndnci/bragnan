@@ -43,12 +43,20 @@ Your administrators choose how far it goes (Administration → Shared models →
 | | What Bragnan learned | A skill you wrote, imported or installed |
 |---|---|---|
 | **Off** | Nothing is learned by itself | Never changed |
-| **Propose** (default) | Waits for your approval | The change is proposed to you |
-| **Apply at once** | Used at once, and told in your inbox | The change is proposed to you |
+| **Propose** | Waits for your approval | The change is proposed to you |
+| **Automatic** | Used at once, and told in your inbox | The change is proposed to you |
+| **Apply everything** | Used at once, and told in your inbox | Changed at once; the earlier text is kept |
 
-You can choose to be asked first, or not to learn at all, in My Bragnan → Assistant. Even with **Apply at
-once**, what Bragnan learned from a request that read a web page, an email or a document waits for you:
-a page must not teach it a habit. Requests made in private mode are never looked back at.
+By default it follows the [mode](../guide/autonomy.md) of the instance: **Automatic** where Bragnan is
+careful, **Apply everything** where it is free with you.
+
+With **Automatic**, what Bragnan learned from a request that read a web page, an email or a document also
+waits for you: a page must not teach it a habit. **Apply everything** drops that protection: a trapped page
+could make Bragnan write a skill that steers later requests. Turning a skill off or merging two is
+always proposed.
+
+You can choose to be asked first, or not to learn at all, in My Bragnan → Assistant. Requests made in private
+mode are never looked back at.
 
 ## The catalog
 

@@ -5082,7 +5082,8 @@
       "mode": {
         "off": "Bragnan özbaşına heç nə saxlamır. Siz hələ də ondan bacarıq yazmasını istəyə bilərsiniz.",
         "propose": "Bragnan öyrəndiklərini təklif edir və siz təsdiq edənə qədər heç nə dəyişmir.",
-        "apply": "Bragnan öyrəndiklərini dərhal tətbiq edir və sizə gələn qutusunda bildirir. Xarici məzmunu oxuduqdan sonra öyrəndikləri və sizin yazdığınız bacarıqlara edilən dəyişikliklər hələ də sizi gözləyir."
+        "apply": "Bragnan öyrəndiklərini dərhal tətbiq edir və sizə gələn qutusunda bildirir. Xarici məzmunu oxuduqdan sonra öyrəndikləri və sizin yazdığınız bacarıqlara edilən dəyişikliklər hələ də sizi gözləyir.",
+        "all": "Bragnan öyrəndiyi hər şeyi soruşmadan dərhal istifadə edir və sizə gələn qutusunda bildirir. Buraya xarici məzmunu oxuduqdan sonra öyrəndikləri və yazdığınız bacarıqlara edilən dəyişikliklər daxildir. Hər dəyişikliyi burada geri ala bilərsiniz."
       },
       "empty": "Hələ heç nə öyrənilməyib. Bacarıqlar burada çox addım tələb edən və ya sizin düzəltdiyiniz sorğulardan sonra görünür.",
       "decideTitle": "Qərar vermək",
@@ -8526,9 +8527,11 @@
       "learning": {
         "name": "Sorğulardan öyrənmə",
         "about": "Çətin bir sorğudan sonra Bragnan işləyən bacarığı həmin şəxsin bacarığı kimi yaza və işləməyən bacarığı düzəldə bilər. Hər bir şəxs əvvəlcə soruşulmağı və ya ümumiyyətlə öyrənməməyi seçə bilər.",
+        "value_mode": "Rejimin dediyi kimi: Bragnanın diqqətli olduğu yerdə avtomatik, sərbəst olduğu yerdə hər şey",
         "value_off": "Söndürülmüş: heç nə öyrənilmir",
         "value_propose": "Təklif: hər bir şəxs öyrəniləni təsdiqləyir",
-        "value_apply": "Dərhal tətbiq: yalnız xarici məzmundan gələnlər və şəxsin yazdığı bacarıqdakı dəyişikliklər təklif olunur"
+        "value_apply": "Avtomatik: dərhal istifadə olunur, lakin xarici məzmundan gələnlər və şəxsin yazdığı bacarıqdakı dəyişikliklər onu gözləyir",
+        "value_all": "Hər şeyi tətbiq et: heç nə soruşulmur. Tələyə düşmüş səhifə və ya e-poçt daha sonra Bragnana sonrakı sorğuları istiqamətləndirən bir vərdiş öyrədə bilər"
       },
       "request_limits": {
         "name": "Bir sorğunun nə qədər irəli getdiyi",
@@ -8875,16 +8878,16 @@
     "modes": {
       "careful": {
         "name": "Diqqətli",
-        "about": "Bragnan hər həssas hərəkətdən əvvəl soruşur, məsələn, e-poçt göndərmək, təqvimi dəyişdirmək və ya skript işə salmaq. Öyrəndikləri təsdiqinizi gözləyir."
+        "about": "Bragnan həssas hərəkətdən əvvəl soruşur, məsələn, e-poçt göndərmək, təqvimi dəyişdirmək və ya skript işə salmaq. Öyrəndikləri dərhal istifadə olunur, xarici məzmundan gələnlər və yazdığınız bacarıqlardakı dəyişikliklər istisna olmaqla, onlar sizi gözləyir."
       },
       "free_for_admins": {
         "name": "Administratorlar üçün sərbəst",
-        "about": "Bu nümunəni idarə edənlər üçün Bragnan soruşmadan hərəkət edir. Qalan hər kəs üçün diqqətli qalır.",
+        "about": "Bu nüsxəni idarə edən insanlar üçün Bragnan soruşmadan hərəkət edir və öyrəndiyi hər şeyi istifadə edir. Qalan hər kəs üçün diqqətli qalır.",
         "warning": "Köməkçi səhv edə bilər və ya oxuduqları ilə yanılda bilər və administratorlar başqalarından daha çoxuna çata bilər."
       },
       "free": {
         "name": "Sərbəst",
-        "about": "Buradakı hər kəs üçün Bragnan soruşmadan hərəkət edir və öyrəndiklərini dərhal istifadə edir.",
+        "about": "Buradakı hər kəs üçün Bragnan soruşmadan hərəkət edir və öyrəndiyi hər şeyi soruşmadan istifadə edir.",
         "warning": "Köməkçi səhv edə bilər və ya oxuduqları ilə yanılda bilər. Bu rejimi yalnız buradakı hər kəs Bragnanın baxmadan hərəkət etməsini qəbul edərsə seçin."
       }
     },

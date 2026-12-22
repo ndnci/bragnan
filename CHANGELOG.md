@@ -40,6 +40,13 @@ its Conventional Commits.
 - The name Bragnan is written the same in every language: Arabic, Hindi, Armenian, Japanese and Korean
   spelled it several ways in their own letters.
 
+### Learning
+- **What your assistant learns is used without waiting for your approval.** Where it is careful, two things
+  still wait for you: what it learned after reading a web page, an email or a document, and changes to a skill you
+  wrote. Where it is free, nothing does (new level **Apply everything**). Each change is in your inbox
+  and in Skills, Learned, where you can undo it. **Propose** and **Off** remain, for the instance and for each
+  person. An instance that saved a level keeps it: choose the mode again to follow it.
+
 ### Security
 - **Addresses the outbound guard missed**: requests to a few special-use ranges (deprecated IPv6
   site-local, IPv4-translated, Teredo, ORCHID, segment routing, and `192.88.99.0/24`) are now refused

@@ -9,6 +9,7 @@
 
 use bragnan_core::Error;
 use bragnan_core::access::Capability;
+use bragnan_core::config::LearningRule;
 use bragnan_db::{AuditEntry, Scope, Tx, audit, db_err, sqlx};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
@@ -216,12 +217,10 @@ impl Mode {
         self != Mode::Careful
     }
 
-    /// What the assistant does with what it learns (ADR-0095): the mode sets it too.
-    pub fn learning(self) -> &'static str {
-        match self {
-            Mode::Careful | Mode::FreeForAdmins => "propose",
-            Mode::Free => "apply",
-        }
+    /// What the assistant does with what it learns (ADR-0108): a mode puts it back on following how
+    /// free the assistant is with each person.
+    pub fn learning(self) -> LearningRule {
+        LearningRule::ByMode
     }
 }
 
