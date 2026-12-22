@@ -84,7 +84,8 @@ images built with `make docker-build` (`--version dev`).
 - Docker Engine with the Compose plugin, 2.20 or newer: offered when missing (Docker's script
   supports Debian, Ubuntu, Fedora, CentOS, RHEL and Raspberry Pi OS; elsewhere see
   [docs.docker.com/engine/install](https://docs.docker.com/engine/install/)). Rootless Docker
-  works. When only root can use Docker, the installer goes on through `sudo`.
+  works: the installer finds its socket and the group owning it; for the code sandbox, see
+  [Docker without root](sandbox.md#docker-without-root). When only root can use Docker, the installer goes on through `sudo`.
 - To reach Bragnan from elsewhere: a domain name pointing at the machine, either for Caddy
   (ports 80 and 443 free) or for a reverse proxy you already run.
 - `age` to encrypt backups: offered when a backup needs it.

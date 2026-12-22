@@ -604,7 +604,7 @@ preflight() { # sets the port, the project and the TLS choice
   elif ! version_ge "$cv" "$MIN_COMPOSE"; then
     fail "Docker Compose $cv is too old: $MIN_COMPOSE or newer is needed"
   else ok "Docker Compose $cv"; fi
-  if grep -q rootless <<<"$(docker info --format '{{.SecurityOptions}}' 2>/dev/null)"; then
+  if rootless; then
     info "Docker runs rootless"
   fi
 
@@ -1205,6 +1205,10 @@ install_gvisor() { # yes when Docker has it afterwards
     gvisor_archive || return 1
     info "gVisor comes from its archive, which the system's updates do not renew"
   fi
+  if ! gvisor_ready && rootless; then
+    GVISOR_WHY="it is installed; a Docker without root needs it registered by hand: docs/operations/sandbox.md, Docker without root"
+    return 1
+  fi
   if ! gvisor_ready; then
     as_root /usr/local/bin/runsc install >/dev/null 2>&1 || as_root runsc install >/dev/null 2>&1 ||
       { GVISOR_WHY="it is installed, but could not be registered with Docker (runsc install)"; return 1; }
@@ -1225,7 +1229,40 @@ service_token() { # name: secrets/NAME.token, random, readable by the server onl
   chmod 600 "$DIR/secrets/$1.token"
   helper -v "$DIR/secrets:/s" --entrypoint chown "$PG_IMAGE" "$MASTER_KEY_UID:$MASTER_KEY_UID" "/s/$1.token"
 }
-docker_gid() { stat -c %g /var/run/docker.sock 2>/dev/null || echo 999; }
+rootless() { grep -q rootless <<<"$(docker info --format '{{json .SecurityOptions}}' 2>/dev/null || true)"; }
+# The engine's socket on this machine: each person who runs a rootless Docker has their own.
+docker_socket() {
+  local host="${DOCKER_HOST:-}"
+  [ -n "$host" ] || host="$(docker context inspect --format '{{.Endpoints.docker.Host}}' 2>/dev/null || true)"
+  case "$host" in unix:///*) printf '%s' "${host#unix://}" ;; *) printf /var/run/docker.sock ;; esac
+}
+# The group that owns it, as a container sees it. Inside a rootless Docker groups have other numbers:
+# its person's own group is 0 there, and the group "docker", when the machine has one, keeps its number.
+docker_gid() {
+  local socket gid map
+  if ! rootless; then stat -c %g /var/run/docker.sock 2>/dev/null || echo 999; return 0; fi
+  socket="$(docker_socket)"
+  gid="$(stat -Lc %g "$socket" 2>/dev/null || echo 0)"
+  # Read from inside already (the manager, a shell of its namespace): this is the number.
+  if awk '$1 == 0 && $2 == 0 && $3 == 4294967295 { whole = 1 } END { exit whole }' /proc/self/gid_map; then
+    echo "$gid"
+    return 0
+  fi
+  map="/proc/$(cat "$(dirname "$socket")/docker.pid" 2>/dev/null || echo none)/gid_map"
+  gid="$(awk -v gid="$gid" 'gid >= $2 && gid < $2 + $3 { print gid - $2 + $1; exit }' "$map" 2>/dev/null || true)"
+  echo "${gid:-0}"
+}
+engine_socket() { # what the services that reach the engine need of it
+  local socket
+  if rootless; then
+    env_put BRAGNAN_DOCKER_GID "$(docker_gid)"
+    socket="$(docker_socket)"
+    # From the manager, whose copy of the socket has the usual name, the path is not known.
+    [ "$socket" = /var/run/docker.sock ] || env_put BRAGNAN_DOCKER_SOCKET "$socket"
+  else
+    env_default BRAGNAN_DOCKER_GID "$(docker_gid)"
+  fi
+}
 image_prefix() { # what comes before bragnan-… in the images' names
   local server="${SERVER_CHOSEN:-$(env_get BRAGNAN_SERVER_IMAGE)}"
   case "$server" in */*) printf '%s/' "${server%/*}" ;; esac
@@ -1290,7 +1327,7 @@ sandbox() { # fresh: 1 on a first install, which may ask
   env_put BRAGNAN_SANDBOX_RUNTIME "$runtime"
   env_put BRAGNAN_SANDBOX_URL http://sandbox:8095
   env_put BRAGNAN_SANDBOX_TOKEN_FILE /run/secrets/bragnan/sandbox.token
-  env_default BRAGNAN_DOCKER_GID "$(docker_gid)"
+  engine_socket
   add_profile sandbox
   if [ "$DRY" = 1 ]; then
     info "would create secrets/sandbox.token: random, readable by the server only"
@@ -1320,7 +1357,7 @@ manager() {
   step "The manager (buttons for updates, backups and optional parts)"
   # It works as the person who owns this folder, so the files it writes stay theirs. Rootless
   # Docker maps that person to root inside the container.
-  if grep -q rootless <<<"$(docker info --format '{{json .SecurityOptions}}' 2>/dev/null || true)"; then
+  if rootless; then
     user=0:0
   elif [ -d "$DIR" ]; then
     user="$(stat -c %u:%g "$DIR")"
@@ -1331,7 +1368,7 @@ manager() {
   env_put BRAGNAN_INSTALL_DIR "$DIR"
   env_put BRAGNAN_MANAGER_USER "$user"
   env_default BRAGNAN_MANAGER_IMAGE "$(image_prefix)bragnan-manager"
-  env_default BRAGNAN_DOCKER_GID "$(docker_gid)"
+  engine_socket
   env_put BRAGNAN_MANAGER_URL http://manager:8097
   env_put BRAGNAN_MANAGER_TOKEN_FILE /run/secrets/bragnan/manager.token
   add_profile manager

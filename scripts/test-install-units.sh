@@ -36,6 +36,8 @@ stand_in docker <<'EOF'
 #!/bin/bash
 case "$*" in
   *Runtimes*) if [ -e /run/runsc-registered ]; then echo '{"runc":{},"runsc":{}}'; else echo '{"runc":{}}'; fi ;;
+  *SecurityOptions*) [ -z "${FAKE_ROOTLESS:-}" ] || echo '["name=seccomp","name=rootless"]' ;;
+  "context inspect "*) echo "unix://${FAKE_ROOTLESS:-/var/run/docker.sock}" ;;
   "compose version --short") echo 2.40.0 ;;
   "version "*) echo 29.0.0 ;;
 esac
@@ -142,6 +144,27 @@ in_container FAKE_APT_403=1 -- "$host"
 check "an archive that does not match its checksum is refused" says "does not match its checksum"
 check "and not installed" quiet_about "runsc:"
 mv "$tmp/www/good" "$tmp/www/gvisor.tar.bz2"
+
+echo "Docker without root"
+tar -C deploy/compose -czf "$tmp/www/bragnan-deploy-9.9.9.tar.gz" compose.yml Caddyfile initdb
+(cd "$tmp/www" && sha256sum bragnan-deploy-9.9.9.tar.gz >SHA256SUMS)
+dry="/fake/install.sh install --dry-run --yes --sandbox </dev/null; echo exit=\$?"
+in_container FAKE_ROOTLESS=/run/user/1007/docker.sock -- "$dry"
+check "the services that reach the engine get the person's own socket" \
+  says "BRAGNAN_DOCKER_SOCKET=/run/user/1007/docker.sock"
+check "in the group its owner has inside a container" says "BRAGNAN_DOCKER_GID=0"
+in_container FAKE_ROOTLESS=/run/user/1007/docker.sock -- \
+  "mkdir -p /run/user/1007; cd /run/user/1007; : >docker.sock; chown :989 docker.sock; echo \$\$ >docker.pid; $dry"
+check "or in the group docker, when the machine has one" says "BRAGNAN_DOCKER_GID=989"
+in_container FAKE_ROOTLESS=/run/user/1007/docker.sock DOCKER_HOST=unix:///run/user/1008/docker.sock -- "$dry"
+check "DOCKER_HOST wins over the context, as it does for docker" \
+  says "BRAGNAN_DOCKER_SOCKET=/run/user/1008/docker.sock"
+in_container FAKE_ROOTLESS=/var/run/docker.sock -- "$dry"
+check "run by the manager, where the socket has its usual name, the path stays as it is" \
+  quiet_about "BRAGNAN_DOCKER_SOCKET"
+in_container -- "$dry"
+check "with the Docker of the machine, nothing changes" quiet_about "BRAGNAN_DOCKER_SOCKET"
+rm "$tmp/www/bragnan-deploy-9.9.9.tar.gz" "$tmp/www/SHA256SUMS"
 
 echo "The domain"
 look="/fake/install.sh check --domain ai.example.org </dev/null; cat /tmp/calls 2>/dev/null; true"
