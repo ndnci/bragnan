@@ -69,6 +69,7 @@ Always use the Makefile (`make help` lists everything). Key targets:
 | `make doctor` | environment diagnostics |
 | `make guard-status` | what a heavy command would get on this computer now, and the one that is running |
 | `make test-guard` | tests of the guard of heavy commands |
+| `node scripts/check-kits.mjs` | the packages of the science kits still go together, on both processors (nothing is installed) |
 | `make prune-build` | dry-run cleanup of old build artifacts (`APPLY=1` to execute) |
 
 Toolchain: Rust stable pinned by `rust-toolchain.toml`; Node 24 LTS + pnpm 10 (see `.nvmrc`, `packageManager`).

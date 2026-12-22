@@ -29,6 +29,7 @@ jobs:
       pull-requests: read
     outputs:
       code: ${{ steps.files.outputs.code }}
+      kits: ${{ steps.files.outputs.kits }}
     steps:
       - id: files
         env:
@@ -36,7 +37,7 @@ jobs:
           PR: ${{ github.event.pull_request.number }}
         run: |
           if [ -z "$PR" ]; then
-            echo "code=true" >> "$GITHUB_OUTPUT"
+            printf 'code=true\nkits=true\n' >> "$GITHUB_OUTPUT"
             exit 0
           fi
           gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --jq '.[].filename' > files.txt
@@ -45,6 +46,9 @@ jobs:
           else
             echo "Only documentation and screenshot files changed."
             echo "code=false" >> "$GITHUB_OUTPUT"
+          fi
+          if grep -E '^(kits/kits\.json|scripts/check-kits\.mjs|deploy/docker/sandbox-workshop\.Dockerfile)$' files.txt; then
+            echo "kits=true" >> "$GITHUB_OUTPUT"
           fi
 
   # Caches of the Rust jobs: saved by main only (save-if), read by pull requests. A cache saved by a
@@ -469,6 +473,23 @@ jobs:
           python -m pip install --only-binary :all: -r "$RUNNER_TEMP/kit.txt"
       - run: python -m unittest discover -v -s kits/training
 
+  # A kit fixes its packages, not the ones they depend on: the solver says whether they still go
+  # together. For the pull requests that touch the kits, and on main.
+  kits:
+    needs: changes
+    if: needs.changes.outputs.kits == 'true'
+    name: Science kits
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node scripts/check-kits.mjs
+
   spelling:
     name: Spelling
     runs-on: ubuntu-latest
@@ -485,7 +506,21 @@ jobs:
   ok:
     name: CI ok
     needs:
-      [changes, rust-lint, rust-test, router, apps-sdk, js, demo, e2e, images, install, training, spelling]
+      [
+        changes,
+        rust-lint,
+        rust-test,
+        router,
+        apps-sdk,
+        js,
+        demo,
+        e2e,
+        images,
+        install,
+        training,
+        kits,
+        spelling,
+      ]
     if: always()
     runs-on: ubuntu-latest
     permissions:

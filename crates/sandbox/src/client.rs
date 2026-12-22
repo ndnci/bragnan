@@ -366,6 +366,12 @@ impl SandboxClient {
             .await
     }
 
+    /// The free space on the disk that holds the kits, without measuring them.
+    pub async fn kits_space(&self) -> Result<crate::kits::Space, Error> {
+        self.send(reqwest::Method::GET, "v1/kits/space", None::<&Value>, KEEP_WAIT)
+            .await
+    }
+
     /// Starts installing a kit; [`SandboxClient::kits`] says when it ends. Refused (rate limited)
     /// while another one is being installed.
     pub async fn install_kit(&self, recipe: &crate::kits::Recipe) -> Result<(), Error> {

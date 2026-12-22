@@ -280,6 +280,7 @@ async fn kits_are_read_only_and_series_run_side_by_side() {
     let mine = state.folders.iter().find(|f| f.folder == folder).unwrap();
     assert!(mine.ready && mine.bytes > 0);
     assert!(state.free_bytes > 0);
+    assert!(c.kits_space().await.unwrap().free_bytes > 0);
 
     // A workshop opened with it runs its programs, gets its variables (but none that would change
     // every program, nor any outside its folder), and cannot write there.

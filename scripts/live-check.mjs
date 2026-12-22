@@ -99,7 +99,8 @@ async function prepare() {
   await call("PUT", "/admin/sandbox", { app_builds: false, browser: true, internet: true });
 }
 
-const OVER = ["succeeded", "failed", "cancelled"];
+// Paused: at a limit, where only a person can let it go on.
+const OVER = ["succeeded", "failed", "cancelled", "paused"];
 const step = (s) => ({
   status: s?.status ?? "?",
   summary: (s?.summary ?? "").replaceAll("\n", " ").slice(0, 160),
