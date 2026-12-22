@@ -6,11 +6,6 @@ its Conventional Commits.
 
 ## Unreleased
 
-### Approvals
-- **What an approval asks is written in words.** When your assistant asks for a feature that is off,
-  the card gives its reason and says what approving does, instead of showing the call as code. The
-  Inbox names the action in your language.
-
 ### Security
 - **Addresses the outbound guard missed**: requests to a few special-use ranges (deprecated IPv6
   site-local, IPv4-translated, Teredo, ORCHID, segment routing, and `192.88.99.0/24`) are now refused
@@ -28,6 +23,11 @@ its Conventional Commits.
   it yet, with the choice to look again or go on. An old `AAAA` record and Cloudflare's proxy are
   recognised.
 - The warnings are listed again at the end, and `curl: (23)` no longer appears after an install.
+
+### Approvals
+- **What an approval asks is written in words.** When your assistant asks for a feature that is off,
+  the card gives its reason and says what approving does, instead of showing the call as code. The
+  Inbox names the action in your language.
 
 ## 0.6.0 — 2026-12-21
 
