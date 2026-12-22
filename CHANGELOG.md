@@ -6,6 +6,11 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Questions
+- **Your assistant can recommend an answer**: it comes first, with that word, on the web, on the phone and in
+  chat apps. **Another answer…** lets you write your own.
+- In a form, a few options are all in view, as radio buttons or boxes to tick, instead of in a list to open.
+
 ### Talking to your assistant
 - **Refresh the page or close the browser whenever you like**: the request goes on, as before, and what was
   already written of the answer is now there when you come back.

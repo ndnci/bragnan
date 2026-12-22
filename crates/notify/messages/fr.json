@@ -70,6 +70,7 @@
     "answer_form": "Répondez ici, en un seul message.",
     "answer_choice": "Répondez par un numéro ou avec vos propres mots.",
     "answer_choices": "Répondez par un ou plusieurs numéros, ou avec vos propres mots.",
+    "recommended": "recommandé",
     "more_rows": "Plus de lignes dans l'application Bragnan : {n}.",
     "choose": "Choisir"
   },
