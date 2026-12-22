@@ -27,6 +27,12 @@ allow = [
   "Unicode-3.0",
   "CDLA-Permissive-2.0",
 ]
+# rustyline (the terminal client) asks for them on Windows only, which Bragnan does not ship for.
+# The Boost license is permissive, and compatible with ours.
+exceptions = [
+  { name = "clipboard-win", allow = ["BSL-1.0"] },
+  { name = "error-code", allow = ["BSL-1.0"] },
+]
 
 [licenses.private]
 # The workspace's own crates are not published.
