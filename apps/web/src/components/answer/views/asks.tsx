@@ -7,6 +7,7 @@ import {
   Input,
   NumberInput,
   Progress,
+  Radio,
   Rating,
   Slider,
   Switch,
@@ -25,7 +26,7 @@ import type {
   QuizView,
 } from "@bragnan/client/views";
 import { niceStep } from "@bragnan/client/chart";
-import { answersAsMessage, type FormValue } from "@bragnan/client/views";
+import { advisedFirst, answersAsMessage, fieldOptions, type FormValue, IN_VIEW } from "@bragnan/client/views";
 import { IconCheck, IconRestore, IconSend, IconX } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useLayoutEffect, useState } from "react";
@@ -187,6 +188,90 @@ export function Form({ title, text, submit, fields }: FormView) {
   );
 }
 
+/** Beside what the assistant advises. */
+function Advised() {
+  const t = useTranslations("views");
+  return <span className="ms-2 text-xs font-semibold text-accent">{t("recommended")}</span>;
+}
+
+/**
+ * The options of a question, all in view: radio buttons, or boxes when several can be chosen. "Another
+ * answer" is one's own words.
+ */
+function InView({
+  field,
+  value,
+  onChange,
+}: {
+  field: FormField;
+  value: FormValue | undefined;
+  onChange: (value: FormValue) => void;
+}) {
+  const t = useTranslations("views");
+  const options = fieldOptions(field);
+  const many = field.type === "many";
+  const known = (v: string) => options.some((o) => o.label === v);
+  const picked = Array.isArray(value) ? value : typeof value === "string" && value ? [value] : [];
+  const [own, setOwn] = useState<string | null>(null);
+  const give = (from: readonly string[], words: string | null) => {
+    const all = [...from.filter(known), ...(words?.trim() ? [words.trim()] : [])];
+    onChange(many ? all : (all[0] ?? ""));
+  };
+  const Box = many ? Checkbox : Radio;
+  return (
+    <Input.Wrapper label={field.label} description={field.hint} required={field.required} labelElement="div">
+      <div role={many ? "group" : "radiogroup"} aria-label={field.label} className="mt-2 flex flex-col gap-2">
+        {options.map(({ label, recommended }) => {
+          const on = picked.includes(label);
+          return (
+            <Box
+              key={label}
+              checked={on && (many || own === null)}
+              onChange={() => {
+                if (many) give(on ? picked.filter((p) => p !== label) : [...picked, label], own);
+                else {
+                  setOwn(null);
+                  give([label], null);
+                }
+              }}
+              label={
+                <>
+                  <Line>{label}</Line>
+                  {recommended && <Advised />}
+                </>
+              }
+            />
+          );
+        })}
+        {field.other && (
+          <Box
+            checked={own !== null}
+            onChange={() => {
+              const words = many && own !== null ? null : (own ?? "");
+              setOwn(words);
+              give(many ? picked : [], words);
+            }}
+            label={t("other")}
+          />
+        )}
+        {own !== null && (
+          <TextInput
+            aria-label={t("otherAnswer")}
+            placeholder={t("otherAnswer")}
+            autoFocus
+            maxLength={500}
+            value={own}
+            onChange={(e) => {
+              setOwn(e.currentTarget.value);
+              give(many ? picked : [], e.currentTarget.value);
+            }}
+          />
+        )}
+      </div>
+    </Input.Wrapper>
+  );
+}
+
 function Field({
   field,
   value,
@@ -198,8 +283,15 @@ function Field({
 }) {
   const t = useTranslations("views");
   const common = { label: field.label, description: field.hint, required: field.required };
-  const options = (field.options ?? []).map((o) => ({ value: o, label: o }));
+  const options = fieldOptions(field).map((o) => ({
+    value: o.label,
+    label: o.label,
+    hint: o.recommended ? t("recommended") : undefined,
+  }));
   const text = typeof value === "string" ? value : "";
+  // A few are quicker to read in view than in a list to open; a long list is searched.
+  if ((field.type === "radio" || field.type === "many") && options.length <= IN_VIEW)
+    return <InView field={field} value={value} onChange={onChange} />;
   switch (field.type) {
     case "long":
       return (
@@ -221,10 +313,12 @@ function Field({
         />
       );
     case "select":
+    case "radio":
       return (
         <Select
           {...common}
           data={options}
+          creatable={field.other}
           value={text || null}
           onChange={(v) => onChange(v ?? "")}
           placeholder={t("choose")}
@@ -235,6 +329,7 @@ function Field({
         <MultiSelect
           {...common}
           data={options}
+          creatable={field.other}
           value={Array.isArray(value) ? value : []}
           onChange={onChange}
           placeholder={t("choose")}
@@ -274,10 +369,13 @@ function Field({
 }
 
 /** One question with answers to press. */
-export function Choices({ question, many = false, options }: ChoicesView) {
+export function Choices({ question, many = false, options, other = false }: ChoicesView) {
   const t = useTranslations("views");
   const { ask, asking } = useAnswer();
   const [picked, setPicked] = useState<readonly string[]>([]);
+  /** An answer in the person's own words; null while it is not asked for. */
+  const [own, setOwn] = useState<string | null>(null);
+  const all = [...picked, ...(own?.trim() ? [own.trim()] : [])];
   const [sent, setSent] = useState(false);
   const send = (labels: readonly string[]) => {
     if (!ask || asking || sent || labels.length === 0) return;
@@ -288,7 +386,7 @@ export function Choices({ question, many = false, options }: ChoicesView) {
   return (
     <Frame title={question}>
       <div role="group" aria-label={question} className="view-choices">
-        {options.map(({ label, about }, i) => {
+        {advisedFirst(options).map(({ label, about, recommended }, i) => {
           const on = picked.includes(label);
           return (
             <UnstyledButton
@@ -306,6 +404,7 @@ export function Choices({ question, many = false, options }: ChoicesView) {
               <span className="min-w-0">
                 <span className="block text-sm font-medium">
                   <Line>{label}</Line>
+                  {recommended && <Advised />}
                 </span>
                 {about && (
                   <span className="block text-xs text-muted">
@@ -316,13 +415,50 @@ export function Choices({ question, many = false, options }: ChoicesView) {
             </UnstyledButton>
           );
         })}
+        {other && (
+          <UnstyledButton
+            aria-pressed={own !== null}
+            data-on={own !== null || undefined}
+            data-off={(sent && own === null) || !ask || undefined}
+            onClick={() => ask && !sent && setOwn(own === null ? "" : null)}
+          >
+            {many && <span className="markdown-box" data-on={own !== null || undefined} aria-hidden="true" />}
+            <span className="block text-sm font-medium">{t("other")}</span>
+          </UnstyledButton>
+        )}
       </div>
-      {many && (
+      {own !== null && (
+        <TextInput
+          className="mt-3"
+          aria-label={t("otherAnswer")}
+          placeholder={t("otherAnswer")}
+          autoFocus
+          maxLength={500}
+          disabled={sent}
+          data-reason-shown
+          value={own}
+          onChange={(e) => setOwn(e.currentTarget.value)}
+          onKeyDown={(e) => {
+            if (e.key !== "Enter" || e.nativeEvent.isComposing) return;
+            e.preventDefault();
+            send(all);
+          }}
+        />
+      )}
+      {(many || own !== null) && (
         <DisabledReason
           className="mt-3 inline-flex"
-          reason={sent ? t("sent") : !ask ? t("readOnly") : picked.length === 0 ? t("chooseOne") : null}
+          reason={
+            sent
+              ? t("sent")
+              : !ask
+                ? t("readOnly")
+                : all.length > 0
+                  ? null
+                  : t(many ? "chooseOne" : "writeOne")
+          }
         >
-          <Button size="sm" disabled={sent || !ask || picked.length === 0} onClick={() => send(picked)}>
+          <Button size="sm" disabled={sent || !ask || all.length === 0} onClick={() => send(all)}>
             {sent ? t("sentShort") : t("send")}
           </Button>
         </DisabledReason>

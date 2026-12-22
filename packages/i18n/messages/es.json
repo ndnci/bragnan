@@ -1755,6 +1755,10 @@
     "readOnly": "Solo puedes responder en la propia conversación.",
     "choose": "Elegir",
     "chooseOne": "Elige una o más respuestas primero.",
+    "writeOne": "Escribe tu respuesta primero.",
+    "recommended": "Recomendado",
+    "other": "Otra respuesta…",
+    "otherAnswer": "Tu respuesta",
     "score": "{right} de {total}",
     "again": "Empezar de nuevo",
     "right": "Respuesta correcta",
@@ -5109,7 +5113,8 @@
       "mode": {
         "off": "Bragnan no guarda nada por sí mismo. Aún puedes pedirle que escriba una skill.",
         "propose": "Bragnan propone lo que aprendió, y nada cambia hasta que lo apruebes.",
-        "apply": "Bragnan usa lo que aprendió de inmediato y te lo comunica en la bandeja de entrada. Lo que aprendió después de leer contenido externo, y los cambios a las skills que escribiste, aún esperan tu aprobación."
+        "apply": "Bragnan usa lo que aprendió de inmediato y te lo comunica en la bandeja de entrada. Lo que aprendió después de leer contenido externo, y los cambios a las skills que escribiste, aún esperan tu aprobación.",
+        "all": "Bragnan usa todo lo que aprendió de una vez, sin preguntar, y te lo comunica en la bandeja de entrada. Eso incluye lo que aprendió después de leer contenido externo y cambios en las skills que escribiste. Puedes deshacer cada cambio aquí."
       },
       "empty": "Aún no se ha aprendido nada. Las skills aparecen aquí después de solicitudes que requirieron muchos pasos o que corregiste.",
       "decideTitle": "Por decidir",
@@ -8024,7 +8029,8 @@
       "title": "Red y confianza",
       "intro": "Bragnan solo accede a direcciones públicas, para que nadie lo use para explorar su red. Indique aquí los servidores de su red a los que puede acceder y los editores en los que confía.",
       "private": "Servidores de su red",
-      "trusted": "Fuentes de aplicaciones de confianza"
+      "trusted": "Fuentes de aplicaciones de confianza",
+      "proxies": "Proxies"
     },
     "units": {
       "google": {
@@ -8497,6 +8503,15 @@
         "name": "Contacto para los avisos del navegador",
         "about": "Los servicios que llevan los avisos a los navegadores (Google, Mozilla, Apple) lo usan para contactar con usted si algo va mal. Una dirección como mailto:usted@example.com o https://example.com. Vacío, Bragnan da su propia dirección."
       },
+      "trusted_proxies": {
+        "name": "Proxies frente a Bragnan",
+        "about": "Un proxy frente a Bragnan oculta la dirección de cada visitante detrás de la suya propia y transmite la real. Bragnan solo confía en los proxies que usted indique aquí. Necesita la dirección real para la lista de sesiones y para los límites de intentos de inicio de sesión. Los proxies en la red privada del servidor siempre son de confianza.",
+        "cloudflare": "Cloudflare",
+        "cloudflareHint": "Sus servidores se reconocen por sus direcciones publicadas. No cambia nada si su dominio no usa Cloudflare.",
+        "networks": "Otros proxies",
+        "networksHint": "Direcciones públicas o redes de sus propios proxies y balanceadores de carga. Quien figure aquí puede indicar de quién proviene una solicitud.",
+        "example": "203.0.113.0/24"
+      },
       "private_mail": {
         "name": "Servidores de correo",
         "about": "Servidores de correo de su red que se pueden conectar, incluso sin cifrado.",
@@ -8556,9 +8571,11 @@
       "learning": {
         "name": "Aprendizaje a partir de solicitudes",
         "about": "Después de una solicitud difícil, Bragnan puede escribir lo que funcionó como una skill de esa persona y corregir una skill que no funcionó. Cada persona puede elegir que se le pregunte primero o no aprender en absoluto.",
+        "value_mode": "Como dice el modo: automático donde Bragnan es cuidadoso, todo donde es libre",
         "value_off": "Desactivado: no se aprende nada",
         "value_propose": "Proponer: cada persona aprueba lo que se aprende",
-        "value_apply": "Aplicar de inmediato: solo se proponen los cambios provenientes de contenido externo y las modificaciones a una skill que la persona escribió"
+        "value_apply": "Automático: se usa de inmediato, pero lo que proviene de contenido externo y cambios en una skill que la persona escribió esperan por ella.",
+        "value_all": "Aplicar todo: no se pregunta nada. Una página atrapada o un correo electrónico podrían entonces enseñarle a Bragnan un hábito que dirija solicitudes posteriores."
       },
       "request_limits": {
         "name": "Hasta dónde llega una solicitud",
@@ -8905,16 +8922,16 @@
     "modes": {
       "careful": {
         "name": "Cuidadoso",
-        "about": "Bragnan pregunta antes de cada acción sensible, como enviar un correo electrónico, cambiar un calendario o ejecutar un script. Lo que aprende espera tu aprobación."
+        "about": "Bragnan pregunta antes de cada acción sensible, como enviar un correo electrónico, cambiar un calendario o ejecutar un script. Lo que aprende se usa de inmediato, excepto lo que proviene de contenido externo y cambios en las skills que escribiste, que esperan por ti."
       },
       "free_for_admins": {
         "name": "Libre para administradores",
-        "about": "Para las personas que administran esta instancia, Bragnan actúa sin preguntar. Para los demás, se mantiene cuidadoso.",
+        "about": "Para las personas que administran esta instancia, Bragnan actúa sin preguntar y usa todo lo que aprende. Para los demás, se mantiene cuidadoso.",
         "warning": "Un asistente puede equivocarse o ser engañado por lo que lee, y los administradores pueden acceder a más que los demás."
       },
       "free": {
         "name": "Libre",
-        "about": "Para todos aquí, Bragnan actúa sin preguntar y usa lo que aprende de inmediato.",
+        "about": "Para todos aquí, Bragnan actúa sin preguntar y usa todo lo que aprende sin preguntar.",
         "warning": "Un asistente puede equivocarse o ser engañado por lo que lee. Elige este modo si todos aquí aceptan que Bragnan actúe antes de que ellos hayan revisado."
       }
     },

@@ -1755,6 +1755,10 @@
     "readOnly": "Yalnız söhbətin özündə cavab verə bilərsiniz.",
     "choose": "Seçin",
     "chooseOne": "Əvvəlcə bir və ya daha çox cavab seçin.",
+    "writeOne": "Cavabınızı əvvəlcə yazın.",
+    "recommended": "Tövsiyə olunan",
+    "other": "Başqa cavab…",
+    "otherAnswer": "Cavabınız",
     "score": "{right} / {total}",
     "again": "Yenidən başlayın",
     "right": "Düzgün cavab",
@@ -5109,7 +5113,8 @@
       "mode": {
         "off": "Bragnan özbaşına heç nə saxlamır. Siz hələ də ondan bacarıq yazmasını istəyə bilərsiniz.",
         "propose": "Bragnan öyrəndiklərini təklif edir və siz təsdiq edənə qədər heç nə dəyişmir.",
-        "apply": "Bragnan öyrəndiklərini dərhal tətbiq edir və sizə gələn qutusunda bildirir. Xarici məzmunu oxuduqdan sonra öyrəndikləri və sizin yazdığınız bacarıqlara edilən dəyişikliklər hələ də sizi gözləyir."
+        "apply": "Bragnan öyrəndiklərini dərhal tətbiq edir və sizə gələn qutusunda bildirir. Xarici məzmunu oxuduqdan sonra öyrəndikləri və sizin yazdığınız bacarıqlara edilən dəyişikliklər hələ də sizi gözləyir.",
+        "all": "Bragnan öyrəndiyi hər şeyi soruşmadan dərhal istifadə edir və sizə gələn qutusunda bildirir. Buraya xarici məzmunu oxuduqdan sonra öyrəndikləri və yazdığınız bacarıqlara edilən dəyişikliklər daxildir. Hər dəyişikliyi burada geri ala bilərsiniz."
       },
       "empty": "Hələ heç nə öyrənilməyib. Bacarıqlar burada çox addım tələb edən və ya sizin düzəltdiyiniz sorğulardan sonra görünür.",
       "decideTitle": "Qərar vermək",
@@ -8024,7 +8029,8 @@
       "title": "Şəbəkə və etibar",
       "intro": "Bragnan yalnız ictimai ünvanlara çatır ki, heç kim ondan şəbəkənizi araşdırmaq üçün istifadə edə bilməsin. Burada onun çata biləcəyi şəbəkənizin serverlərini və etibar etdiyiniz nəşriyyatçıları sadalayın.",
       "private": "Şəbəkənizdəki serverlər",
-      "trusted": "Etibarlı tətbiq mənbələri"
+      "trusted": "Etibarlı tətbiq mənbələri",
+      "proxies": "Proksilər"
     },
     "units": {
       "google": {
@@ -8497,6 +8503,15 @@
         "name": "Brauzer bildirişləri üçün əlaqə",
         "about": "Bildirişləri brauzerlərə çatdıran xidmətlər (Google, Mozilla, Apple) bir şey səhv olduqda sizə çatmaq üçün bundan istifadə edir. mailto:siz@example.com və ya https://example.com kimi ünvan. Boş olduqda, Bragnan öz ünvanını verir."
       },
+      "trusted_proxies": {
+        "name": "Bragnan qarşısındakı proksilər",
+        "about": "Bragnan qarşısındakı proksi hər bir ziyarətçinin ünvanını öz ünvanı ilə gizlədir və həqiqi ünvanı ötürür. Bragnan yalnız burada etibar etdiyiniz proksilərə inanır. Sessiyalar siyahısı və daxil olma cəhdləri üçün məhdudiyyətlər üçün həqiqi ünvana ehtiyacı var. Serverin öz şəxsi şəbəkəsindəki proksilər həmişə etibarlıdır.",
+        "cloudflare": "Cloudflare",
+        "cloudflareHint": "Onun serverləri dərc edilmiş ünvanları ilə tanınır. Domeniniz Cloudflare istifadə etmədikdə heç nə dəyişmir.",
+        "networks": "Digər proksilər",
+        "networksHint": "Öz proksilərinizin və yük balanslayıcılarınızın ictimai ünvanları və ya şəbəkələri. Burada siyahıya alınan hər kəs sorğunun kimdən gəldiyini deyə bilər.",
+        "example": "203.0.113.0/24"
+      },
       "private_mail": {
         "name": "Poçt serverləri",
         "about": "İnsanların şəbəkənizdə olsalar belə qoşula biləcəyi poçt serverləri, həmçinin şifrələmə olmadan.",
@@ -8556,9 +8571,11 @@
       "learning": {
         "name": "Sorğulardan öyrənmə",
         "about": "Çətin bir sorğudan sonra Bragnan işləyən bacarığı həmin şəxsin bacarığı kimi yaza və işləməyən bacarığı düzəldə bilər. Hər bir şəxs əvvəlcə soruşulmağı və ya ümumiyyətlə öyrənməməyi seçə bilər.",
+        "value_mode": "Rejimin dediyi kimi: Bragnanın diqqətli olduğu yerdə avtomatik, sərbəst olduğu yerdə hər şey",
         "value_off": "Söndürülmüş: heç nə öyrənilmir",
         "value_propose": "Təklif: hər bir şəxs öyrəniləni təsdiqləyir",
-        "value_apply": "Dərhal tətbiq: yalnız xarici məzmundan gələnlər və şəxsin yazdığı bacarıqdakı dəyişikliklər təklif olunur"
+        "value_apply": "Avtomatik: dərhal istifadə olunur, lakin xarici məzmundan gələnlər və şəxsin yazdığı bacarıqdakı dəyişikliklər onu gözləyir",
+        "value_all": "Hər şeyi tətbiq et: heç nə soruşulmur. Tələyə düşmüş səhifə və ya e-poçt daha sonra Bragnana sonrakı sorğuları istiqamətləndirən bir vərdiş öyrədə bilər"
       },
       "request_limits": {
         "name": "Bir sorğunun nə qədər irəli getdiyi",
@@ -8905,16 +8922,16 @@
     "modes": {
       "careful": {
         "name": "Diqqətli",
-        "about": "Bragnan hər həssas hərəkətdən əvvəl soruşur, məsələn, e-poçt göndərmək, təqvimi dəyişdirmək və ya skript işə salmaq. Öyrəndikləri təsdiqinizi gözləyir."
+        "about": "Bragnan həssas hərəkətdən əvvəl soruşur, məsələn, e-poçt göndərmək, təqvimi dəyişdirmək və ya skript işə salmaq. Öyrəndikləri dərhal istifadə olunur, xarici məzmundan gələnlər və yazdığınız bacarıqlardakı dəyişikliklər istisna olmaqla, onlar sizi gözləyir."
       },
       "free_for_admins": {
         "name": "Administratorlar üçün sərbəst",
-        "about": "Bu nümunəni idarə edənlər üçün Bragnan soruşmadan hərəkət edir. Qalan hər kəs üçün diqqətli qalır.",
+        "about": "Bu nüsxəni idarə edən insanlar üçün Bragnan soruşmadan hərəkət edir və öyrəndiyi hər şeyi istifadə edir. Qalan hər kəs üçün diqqətli qalır.",
         "warning": "Köməkçi səhv edə bilər və ya oxuduqları ilə yanılda bilər və administratorlar başqalarından daha çoxuna çata bilər."
       },
       "free": {
         "name": "Sərbəst",
-        "about": "Buradakı hər kəs üçün Bragnan soruşmadan hərəkət edir və öyrəndiklərini dərhal istifadə edir.",
+        "about": "Buradakı hər kəs üçün Bragnan soruşmadan hərəkət edir və öyrəndiyi hər şeyi soruşmadan istifadə edir.",
         "warning": "Köməkçi səhv edə bilər və ya oxuduqları ilə yanılda bilər. Bu rejimi yalnız buradakı hər kəs Bragnanın baxmadan hərəkət etməsini qəbul edərsə seçin."
       }
     },

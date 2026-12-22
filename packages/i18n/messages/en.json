@@ -1755,6 +1755,10 @@
     "readOnly": "You can only answer in the conversation itself.",
     "choose": "Choose",
     "chooseOne": "Choose one answer or more first.",
+    "writeOne": "Write your answer first.",
+    "recommended": "Recommended",
+    "other": "Another answer…",
+    "otherAnswer": "Your answer",
     "score": "{right} of {total}",
     "again": "Start again",
     "right": "Right answer",
@@ -5109,7 +5113,8 @@
       "mode": {
         "off": "Bragnan keeps nothing by itself. You can still ask it to write a skill.",
         "propose": "Bragnan proposes what it learned, and nothing changes until you approve it.",
-        "apply": "Bragnan uses what it learned at once and tells you in the inbox. What it learned after reading outside content, and changes to skills you wrote, still wait for you."
+        "apply": "Bragnan uses what it learned at once and tells you in the inbox. What it learned after reading outside content, and changes to skills you wrote, still wait for you.",
+        "all": "Bragnan uses everything it learned at once, without asking, and tells you in the inbox. That includes what it learned after reading outside content and changes to skills you wrote. You can undo each change here."
       },
       "empty": "Nothing learned yet. Skills appear here after requests that took many steps or that you corrected.",
       "decideTitle": "To decide",
@@ -8024,7 +8029,8 @@
       "title": "Network and trust",
       "intro": "Bragnan only reaches public addresses, so that nobody can use it to look around your network. List here the servers of your network it may reach, and the publishers you trust.",
       "private": "Servers on your network",
-      "trusted": "Trusted sources of apps"
+      "trusted": "Trusted sources of apps",
+      "proxies": "Proxies"
     },
     "units": {
       "google": {
@@ -8497,6 +8503,15 @@
         "name": "Contact for browser notifications",
         "about": "The services that carry notifications to browsers (Google, Mozilla, Apple) use it to reach you when something is wrong. An address such as mailto:you@example.com or https://example.com. When empty, Bragnan gives its own address."
       },
+      "trusted_proxies": {
+        "name": "Proxies in front of Bragnan",
+        "about": "A proxy in front of Bragnan hides the address of each visitor behind its own, and passes the real one along. Bragnan believes only the proxies you trust here. It needs the real address for the list of sessions and for the limits on sign-in attempts. Proxies on the server’s own private network are always trusted.",
+        "cloudflare": "Cloudflare",
+        "cloudflareHint": "Its servers are recognised by their published addresses. Nothing changes when your domain does not use Cloudflare.",
+        "networks": "Other proxies",
+        "networksHint": "Public addresses, or networks, of your own proxies and load balancers. Whoever is listed here can say who a request comes from.",
+        "example": "203.0.113.0/24"
+      },
       "private_mail": {
         "name": "Mail servers",
         "about": "Mail servers people can connect to although they are on your network, also without encryption.",
@@ -8556,9 +8571,11 @@
       "learning": {
         "name": "Learning from requests",
         "about": "After a difficult request, Bragnan can write what worked as a skill of that person, and correct a skill that did not work. Each person can choose to be asked first, or not to learn at all.",
+        "value_mode": "As the mode says: automatic where Bragnan is careful, everything where it is free",
         "value_off": "Off: nothing is learned",
         "value_propose": "Propose: each person approves what is learned",
-        "value_apply": "Apply at once: only what came from outside content, and changes to a skill the person wrote, are proposed"
+        "value_apply": "Automatic: used at once, but what came from outside content and changes to a skill the person wrote wait for them",
+        "value_all": "Apply everything: nothing is asked. A trapped page or email could then teach Bragnan a habit that steers later requests"
       },
       "request_limits": {
         "name": "How far a request goes",
@@ -8905,16 +8922,16 @@
     "modes": {
       "careful": {
         "name": "Careful",
-        "about": "Bragnan asks before every sensitive action, such as sending an email, changing a calendar or running a script. What it learns waits for your approval."
+        "about": "Bragnan asks before every sensitive action, such as sending an email, changing a calendar or running a script. What it learns is used at once, except what came from outside content and changes to skills you wrote, which wait for you."
       },
       "free_for_admins": {
         "name": "Free for administrators",
-        "about": "For the people who run this instance, Bragnan acts without asking. For everyone else, it stays careful.",
+        "about": "For the people who run this instance, Bragnan acts without asking and uses everything it learns. For everyone else, it stays careful.",
         "warning": "An assistant can be wrong, or be misled by what it reads, and administrators can reach more than the others."
       },
       "free": {
         "name": "Free",
-        "about": "For everyone here, Bragnan acts without asking, and uses what it learns at once.",
+        "about": "For everyone here, Bragnan acts without asking, and uses everything it learns without asking.",
         "warning": "An assistant can be wrong, or be misled by what it reads. Choose this mode if everyone here accepts that Bragnan acts before they have looked."
       }
     },

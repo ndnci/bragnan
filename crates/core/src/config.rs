@@ -6,6 +6,7 @@
 use std::{fmt, net::SocketAddr, path::PathBuf, str::FromStr};
 
 use crate::platform::{CLAMAV_ADDR, LOCAL_MODELS_URL, SANDBOX_URL, Service, VOICE_URL};
+use crate::proxies::{Network, TrustedProxies};
 use crate::redact::Secret;
 
 /// Runtime mode. Fake providers and demo seeding are only allowed in `Demo` and `Test` (ADR-0007).
@@ -149,8 +150,8 @@ impl RequestLimits {
     }
 }
 
-/// What the assistant does with what it learns from a request (`BRAGNAN_LEARNING`, ADR-0095), from the
-/// most careful to the freest.
+/// What the assistant does with what it learns from a request (ADR-0095, ADR-0108), from the most
+/// careful to the freest.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Learning {
@@ -158,8 +159,11 @@ pub enum Learning {
     Off,
     /// It looks back at the hard ones, and proposes.
     Propose,
-    /// What it learned by itself is used at once.
+    /// What it learned by itself is used at once. What it learned after reading outside content, and
+    /// changes to a skill the person wrote, wait for them.
     Apply,
+    /// All of it is used at once.
+    All,
 }
 
 impl Learning {
@@ -168,6 +172,7 @@ impl Learning {
             "off" => Some(Self::Off),
             "propose" => Some(Self::Propose),
             "apply" => Some(Self::Apply),
+            "all" => Some(Self::All),
             _ => None,
         }
     }
@@ -177,7 +182,49 @@ impl Learning {
             Self::Off => "off",
             Self::Propose => "propose",
             Self::Apply => "apply",
+            Self::All => "all",
         }
+    }
+}
+
+/// What the instance says about it (`BRAGNAN_LEARNING`): the same for everyone, or as free with each
+/// person as the assistant is.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum LearningRule {
+    /// Applied at once where the assistant asks before acting, everything where it is free.
+    #[default]
+    ByMode,
+    Always(Learning),
+}
+
+impl LearningRule {
+    pub fn parse(s: &str) -> Option<Self> {
+        match s.trim() {
+            "mode" => Some(Self::ByMode),
+            other => Learning::parse(other).map(Self::Always),
+        }
+    }
+
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::ByMode => "mode",
+            Self::Always(learning) => learning.as_str(),
+        }
+    }
+
+    /// What it gives someone the assistant is free with, or not.
+    pub fn with(self, free: bool) -> Learning {
+        match self {
+            Self::ByMode if free => Learning::All,
+            Self::ByMode => Learning::Apply,
+            Self::Always(learning) => learning,
+        }
+    }
+}
+
+impl From<Learning> for LearningRule {
+    fn from(learning: Learning) -> Self {
+        Self::Always(learning)
     }
 }
 
@@ -244,8 +291,8 @@ pub struct Config {
     /// The science kits the installer was told (`BRAGNAN_INSTALL_KITS`, comma separated; ADR-0100):
     /// asked for once, when the first account is made. The agent knows which exist.
     pub install_kits: Vec<String>,
-    /// What the assistant does with what it learns (`BRAGNAN_LEARNING`: `off`, `propose` or `apply`).
-    pub learning: Learning,
+    /// What the assistant does with what it learns (`BRAGNAN_LEARNING`: `mode`, `off`, `propose`, `apply` or `all`).
+    pub learning: LearningRule,
     /// What one request may use (`BRAGNAN_REQUEST_*`), and a deep research (`BRAGNAN_RESEARCH_*`).
     pub requests: RequestLimits,
     /// Where to read the signed release manifest (`BRAGNAN_UPDATE_MANIFEST_URL`); `None`: update
@@ -253,6 +300,9 @@ pub struct Config {
     pub updates: Option<UpdateConfig>,
     /// Trust `X-Forwarded-For` (only when the API sits behind a reverse proxy you control).
     pub trust_proxy_headers: bool,
+    /// The proxies believed in that header, besides those on the private network: Cloudflare's
+    /// (`BRAGNAN_TRUST_CLOUDFLARE`) and one's own (`BRAGNAN_TRUSTED_PROXIES`, comma-separated).
+    pub trusted_proxies: TrustedProxies,
     /// Requests per minute that one client address may make to the API; 0 turns the limit off.
     pub api_rate_limit: u32,
     /// Lifetime of web sessions.
@@ -1215,10 +1265,10 @@ impl Config {
             }
         }
         let learning = match get("BRAGNAN_LEARNING").as_deref().map(str::trim) {
-            None | Some("") => Learning::Propose,
-            Some(value) => Learning::parse(value).ok_or_else(|| ConfigError::Invalid {
+            None | Some("") => LearningRule::ByMode,
+            Some(value) => LearningRule::parse(value).ok_or_else(|| ConfigError::Invalid {
                 key: "BRAGNAN_LEARNING",
-                reason: "must be off, propose or apply".into(),
+                reason: "must be mode, off, propose, apply or all".into(),
             })?,
         };
         let usage_detail_days: u32 = parse_or(&get, "BRAGNAN_USAGE_DETAIL_DAYS", 90)?;
@@ -1235,6 +1285,10 @@ impl Config {
             updates(&get)?
         };
         let trust_proxy_headers = parse_or(&get, "BRAGNAN_TRUST_PROXY_HEADERS", false)?;
+        let trusted_proxies = TrustedProxies {
+            cloudflare: parse_or(&get, "BRAGNAN_TRUST_CLOUDFLARE", true)?,
+            networks: networks_from(&get, "BRAGNAN_TRUSTED_PROXIES")?,
+        };
         let api_rate_limit: u32 = parse_or(&get, "BRAGNAN_API_RATE_LIMIT", 1200)?;
         let session_hours: i64 = parse_or(&get, "BRAGNAN_SESSION_TTL_HOURS", 24 * 14)?;
         let device_days: i64 = parse_or(&get, "BRAGNAN_DEVICE_TTL_DAYS", 90)?;
@@ -1506,6 +1560,7 @@ impl Config {
             requests: RequestLimits::from_env(&get)?,
             updates,
             trust_proxy_headers,
+            trusted_proxies,
             api_rate_limit,
             session_ttl: time::Duration::hours(session_hours),
             device_ttl: time::Duration::days(device_days),
@@ -3322,6 +3377,24 @@ fn origins_from(
 }
 
 /// A comma-separated list of `host:port` pairs, lowercased (IPv6 hosts in brackets).
+fn networks_from(
+    get: &impl Fn(&str) -> Option<String>,
+    key: &'static str,
+) -> Result<Vec<Network>, ConfigError> {
+    get(key)
+        .unwrap_or_default()
+        .split(',')
+        .map(str::trim)
+        .filter(|raw| !raw.is_empty())
+        .map(|raw| {
+            raw.parse().map_err(|()| ConfigError::Invalid {
+                key,
+                reason: format!("'{raw}': expected an address or a network such as 203.0.113.0/24"),
+            })
+        })
+        .collect()
+}
+
 fn host_ports_from(
     get: &impl Fn(&str) -> Option<String>,
     key: &'static str,
@@ -3566,6 +3639,24 @@ mod tests {
         for bad in ["old-box.lan", "old-box.lan:0", "a b:22"] {
             assert!(cfg(bad).is_err(), "{bad}");
         }
+    }
+
+    #[test]
+    fn trusted_proxies_are_checked() {
+        let cfg = |cloudflare: &str, networks: &str| {
+            Config::from_lookup(|k| match k {
+                "BRAGNAN_PUBLIC_URL" => Some("https://b.example.test".into()),
+                "DATABASE_URL" => Some("postgres://localhost/x".into()),
+                "BRAGNAN_TRUST_CLOUDFLARE" => Some(cloudflare.into()),
+                "BRAGNAN_TRUSTED_PROXIES" => Some(networks.into()),
+                _ => None,
+            })
+        };
+        let c = cfg("false", "198.51.100.7, 2001:db8::/32").unwrap_or_else(|e| panic!("{e}"));
+        assert!(!c.trusted_proxies.cloudflare);
+        assert_eq!(c.trusted_proxies.networks.len(), 2);
+        assert!(cfg("", "").is_ok_and(|c| c.trusted_proxies.cloudflare));
+        assert!(cfg("true", "0.0.0.0/0").is_err());
     }
 
     #[test]

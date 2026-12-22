@@ -1755,6 +1755,10 @@
     "readOnly": "Du kannst nur in der Unterhaltung selbst antworten.",
     "choose": "Wählen",
     "chooseOne": "Wähle zuerst eine oder mehrere Antworten aus.",
+    "writeOne": "Schreib zuerst deine Antwort.",
+    "recommended": "Empfohlen",
+    "other": "Eine andere Antwort…",
+    "otherAnswer": "Deine Antwort",
     "score": "{right} von {total}",
     "again": "Erneut starten",
     "right": "Richtige Antwort",
@@ -5109,7 +5113,8 @@
       "mode": {
         "off": "Bragnan behält nichts von selbst. Du kannst es trotzdem bitten, einen Skill zu schreiben.",
         "propose": "Bragnan schlägt vor, was es gelernt hat, und nichts ändert sich, bis du es freigibst.",
-        "apply": "Bragnan wendet das Gelernte sofort an und teilt es dir im Posteingang mit. Was es nach dem Lesen externer Inhalte gelernt hat, und Änderungen an von dir geschriebenen Skills warten weiterhin auf dich."
+        "apply": "Bragnan wendet das Gelernte sofort an und teilt es dir im Posteingang mit. Was es nach dem Lesen externer Inhalte gelernt hat, und Änderungen an von dir geschriebenen Skills warten weiterhin auf dich.",
+        "all": "Bragnan verwendet alles, was es gelernt hat, sofort, ohne zu fragen, und teilt es dir im Posteingang mit. Das schließt ein, was es nach dem Lesen externer Inhalte und Änderungen an von dir geschriebenen Skills gelernt hat. Du kannst jede Änderung hier rückgängig machen."
       },
       "empty": "Noch nichts gelernt. Skills erscheinen hier nach Anfragen, die viele Schritte erforderten oder die du korrigiert hast.",
       "decideTitle": "Zu entscheiden",
@@ -8024,7 +8029,8 @@
       "title": "Netzwerk und Vertrauen",
       "intro": "Bragnan erreicht nur öffentliche Adressen, damit niemand damit Ihr Netzwerk erkunden kann. Tragen Sie hier die Server Ihres Netzwerks ein, die es erreichen darf, und die Herausgeber, denen Sie vertrauen.",
       "private": "Server in Ihrem Netzwerk",
-      "trusted": "Vertrauenswürdige App-Quellen"
+      "trusted": "Vertrauenswürdige App-Quellen",
+      "proxies": "Proxys"
     },
     "units": {
       "google": {
@@ -8497,6 +8503,15 @@
         "name": "Kontakt für Browser-Benachrichtigungen",
         "about": "Die Dienste, die Benachrichtigungen an Browser übermitteln (Google, Mozilla, Apple), erreichen Sie darüber bei Problemen. Eine Adresse wie mailto:sie@example.com oder https://example.com. Leer gibt Bragnan seine eigene Adresse an."
       },
+      "trusted_proxies": {
+        "name": "Proxys vor Bragnan",
+        "about": "Ein Proxy vor Bragnan verbirgt die Adresse jedes Besuchers hinter seiner eigenen und gibt die echte weiter. Bragnan vertraut nur den Proxys, die du hier als vertrauenswürdig einstufst. Es benötigt die echte Adresse für die Liste der Sitzungen und für die Begrenzung der Anmeldeversuche. Proxys im eigenen privaten Netzwerk des Servers sind immer vertrauenswürdig.",
+        "cloudflare": "Cloudflare",
+        "cloudflareHint": "Seine Server werden anhand ihrer veröffentlichten Adressen erkannt. Es ändert sich nichts, wenn deine Domain Cloudflare nicht verwendet.",
+        "networks": "Andere Proxys",
+        "networksHint": "Öffentliche Adressen oder Netzwerke deiner eigenen Proxys und Lastverteiler. Wer hier aufgeführt ist, kann angeben, von wem eine Anfrage stammt.",
+        "example": "203.0.113.0/24"
+      },
       "private_mail": {
         "name": "E-Mail-Server",
         "about": "E-Mail-Server in Ihrem Netzwerk, die man verbinden darf, auch ohne Verschlüsselung.",
@@ -8556,9 +8571,11 @@
       "learning": {
         "name": "Lernen aus Anfragen",
         "about": "Nach einer schwierigen Anfrage kann Bragnan das, was funktioniert hat, als Skill dieser Person schreiben und einen Skill korrigieren, der nicht funktioniert hat. Jede Person kann wählen, ob sie zuerst gefragt werden möchte oder gar nicht lernen möchte.",
+        "value_mode": "Wie der Modus sagt: automatisch, wo Bragnan vorsichtig ist, alles, wo es frei ist",
         "value_off": "Aus: Es wird nichts gelernt",
         "value_propose": "Vorschlagen: Jede Person genehmigt, was gelernt wird",
-        "value_apply": "Sofort anwenden: Nur das, was aus externen Inhalten stammt, und Änderungen an einem von der Person geschriebenen Skill werden vorgeschlagen"
+        "value_apply": "Automatisch: sofort verwendet, aber was von externen Inhalten und Änderungen an einem von der Person geschriebenen Skill stammt, wartet auf sie",
+        "value_all": "Alles anwenden: es wird nichts gefragt. Eine eingeschlossene Seite oder E-Mail könnte Bragnan dann eine Gewohnheit beibringen, die spätere Anfragen lenkt"
       },
       "request_limits": {
         "name": "Wie weit eine Anfrage geht",
@@ -8905,16 +8922,16 @@
     "modes": {
       "careful": {
         "name": "Vorsichtig",
-        "about": "Bragnan fragt vor jeder sensiblen Aktion, wie dem Senden einer E-Mail, dem Ändern eines Kalenders oder dem Ausführen eines Skripts. Was es lernt, wartet auf deine Zustimmung."
+        "about": "Bragnan fragt vor jeder sensiblen Aktion, wie dem Senden einer E-Mail, dem Ändern eines Kalenders oder dem Ausführen eines Skripts. Was es lernt, wird sofort verwendet, außer was von externen Inhalten und Änderungen an von dir geschriebenen Skills stammt, die auf dich warten."
       },
       "free_for_admins": {
         "name": "Frei für Administratoren",
-        "about": "Für die Personen, die diese Instanz betreiben, handelt Bragnan ohne Nachfragen. Für alle anderen bleibt es vorsichtig.",
+        "about": "Für die Personen, die diese Instanz betreiben, handelt Bragnan ohne zu fragen und verwendet alles, was es lernt. Für alle anderen bleibt es vorsichtig.",
         "warning": "Ein Assistent kann falsch liegen oder durch das, was er liest, in die Irre geführt werden, und Administratoren können mehr erreichen als andere."
       },
       "free": {
         "name": "Frei",
-        "about": "Für alle hier handelt Bragnan ohne Nachfragen und nutzt das Gelernte sofort.",
+        "about": "Für alle hier handelt Bragnan ohne zu fragen und verwendet alles, was es lernt, ohne zu fragen.",
         "warning": "Ein Assistent kann falsch liegen oder durch das, was er liest, in die Irre geführt werden. Wähle diesen Modus, wenn alle hier akzeptieren, dass Bragnan handelt, bevor sie nachgesehen haben."
       }
     },

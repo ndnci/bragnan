@@ -1755,6 +1755,10 @@
     "readOnly": "Je kunt alleen antwoorden in het gesprek zelf.",
     "choose": "Kies",
     "chooseOne": "Kies eerst één of meer antwoorden.",
+    "writeOne": "Schrijf eerst je antwoord.",
+    "recommended": "Aanbevolen",
+    "other": "Een ander antwoord…",
+    "otherAnswer": "Je antwoord",
     "score": "{right} van {total}",
     "again": "Opnieuw beginnen",
     "right": "Juist antwoord",
@@ -5109,7 +5113,8 @@
       "mode": {
         "off": "Bragnan houdt zelf niets bij. Je kunt hem nog steeds vragen een vaardigheid te schrijven.",
         "propose": "Bragnan stelt voor wat hij heeft geleerd, en er verandert niets totdat je het goedkeurt.",
-        "apply": "Bragnan gebruikt wat hij heeft geleerd meteen en vertelt het je in de inbox. Wat hij leerde na het lezen van externe inhoud, en wijzigingen aan vaardigheden die jij schreef, wachten nog steeds op jou."
+        "apply": "Bragnan gebruikt wat hij heeft geleerd meteen en vertelt het je in de inbox. Wat hij leerde na het lezen van externe inhoud, en wijzigingen aan vaardigheden die jij schreef, wachten nog steeds op jou.",
+        "all": "Bragnan gebruikt alles wat het heeft geleerd in één keer, zonder te vragen, en vertelt het je in de inbox. Dat omvat wat het heeft geleerd na het lezen van externe inhoud en wijzigingen aan vaardigheden die je hebt geschreven. Je kunt elke wijziging hier ongedaan maken."
       },
       "empty": "Nog niets geleerd. Vaardigheden verschijnen hier na verzoeken die veel stappen duurden of die je hebt gecorrigeerd.",
       "decideTitle": "Te beslissen",
@@ -8024,7 +8029,8 @@
       "title": "Netwerk en vertrouwen",
       "intro": "Bragnan bereikt alleen openbare adressen, zodat niemand het kan gebruiken om in uw netwerk te snuffelen. Geef hier de servers van uw netwerk op die het mag bereiken, en de uitgevers die u vertrouwt.",
       "private": "Servers in uw netwerk",
-      "trusted": "Vertrouwde bronnen van apps"
+      "trusted": "Vertrouwde bronnen van apps",
+      "proxies": "Proxies"
     },
     "units": {
       "google": {
@@ -8497,6 +8503,15 @@
         "name": "Contact voor browsermeldingen",
         "about": "De diensten die meldingen naar browsers brengen (Google, Mozilla, Apple) gebruiken dit om u te bereiken wanneer er iets mis is. Een adres zoals mailto:u@voorbeeld.com of https://voorbeeld.com. Indien leeg, geeft Bragnan zijn eigen adres."
       },
+      "trusted_proxies": {
+        "name": "Proxies voor Bragnan",
+        "about": "Een proxy voor Bragnan verbergt het adres van elke bezoeker achter zijn eigen adres en geeft het echte adres door. Bragnan vertrouwt alleen de proxies die je hier vertrouwt. Het heeft het echte adres nodig voor de lijst met sessies en voor de limieten op inlogpogingen. Proxies op het eigen privénetwerk van de server worden altijd vertrouwd.",
+        "cloudflare": "Cloudflare",
+        "cloudflareHint": "De servers worden herkend aan hun gepubliceerde adressen. Er verandert niets als je domein geen Cloudflare gebruikt.",
+        "networks": "Andere proxies",
+        "networksHint": "Openbare adressen of netwerken van je eigen proxies en load balancers. Wie hier wordt vermeld, kan zeggen van wie een verzoek afkomstig is.",
+        "example": "203.0.113.0/24"
+      },
       "private_mail": {
         "name": "Mailservers",
         "about": "Mailservers waarmee mensen verbinding kunnen maken, ook al bevinden ze zich op uw netwerk, ook zonder encryptie.",
@@ -8556,9 +8571,11 @@
       "learning": {
         "name": "Leren van verzoeken",
         "about": "Na een moeilijk verzoek kan Bragnan schrijven wat werkte als een vaardigheid van die persoon, en een vaardigheid corrigeren die niet werkte. Elke persoon kan kiezen om eerst gevraagd te worden, of helemaal niet te leren.",
+        "value_mode": "Zoals de modus zegt: automatisch waar Bragnan voorzichtig is, alles waar het vrij is",
         "value_off": "Uit: er wordt niets geleerd",
         "value_propose": "Voorstellen: elke persoon keurt goed wat er wordt geleerd",
-        "value_apply": "Direct toepassen: alleen wat afkomstig is van externe inhoud, en wijzigingen aan een vaardigheid die de persoon schreef, worden voorgesteld"
+        "value_apply": "Automatisch: meteen gebruikt, maar wat afkomstig is van externe inhoud en wijzigingen aan een vaardigheid die de persoon heeft geschreven, wachten op hen",
+        "value_all": "Alles toepassen: er wordt niets gevraagd. Een gevangen pagina of e-mail kan Bragnan dan een gewoonte aanleren die latere verzoeken stuurt"
       },
       "request_limits": {
         "name": "Hoe ver een verzoek gaat",
@@ -8905,16 +8922,16 @@
     "modes": {
       "careful": {
         "name": "Voorzichtig",
-        "about": "Bragnan vraagt voor elke gevoelige actie, zoals het verzenden van een e-mail, het wijzigen van een agenda of het uitvoeren van een script. Wat het leert, wacht op jouw goedkeuring."
+        "about": "Bragnan vraagt voor elke gevoelige actie, zoals het verzenden van een e-mail, het wijzigen van een agenda of het uitvoeren van een script. Wat het leert, wordt meteen gebruikt, behalve wat afkomstig is van externe inhoud en wijzigingen aan vaardigheden die je hebt geschreven, die op jou wachten."
       },
       "free_for_admins": {
         "name": "Vrij voor beheerders",
-        "about": "Voor de mensen die deze instantie beheren, handelt Bragnan zonder te vragen. Voor alle anderen blijft het voorzichtig.",
+        "about": "Voor de mensen die deze instantie beheren, handelt Bragnan zonder te vragen en gebruikt alles wat het leert. Voor alle anderen blijft het voorzichtig.",
         "warning": "Een assistent kan fouten maken of misleid worden door wat hij leest, en beheerders kunnen meer bereiken dan anderen."
       },
       "free": {
         "name": "Vrij",
-        "about": "Voor iedereen hier handelt Bragnan zonder te vragen en gebruikt het wat het leert meteen.",
+        "about": "Voor iedereen hier handelt Bragnan zonder te vragen en gebruikt alles wat het leert zonder te vragen.",
         "warning": "Een assistent kan fouten maken of misleid worden door wat hij leest. Kies deze modus als iedereen hier accepteert dat Bragnan handelt voordat zij het hebben gezien."
       }
     },

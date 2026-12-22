@@ -30645,7 +30645,7 @@
         "properties": {
           "learning": {
             "type": "string",
-            "description": "What the assistant does with what it learns: `propose` or `apply`."
+            "description": "What the assistant does with what it learns: `mode`, as free with it as with the rest."
           },
           "mode": {
             "$ref": "#/components/schemas/AutonomyMode"
@@ -36403,7 +36403,7 @@
           },
           "learning": {
             "type": "string",
-            "description": "What the assistant does with what it learns now: `off`, `propose` or `apply`."
+            "description": "What the assistant does with what it learns now: `mode`, or the same for everyone: `off`,\n`propose`, `apply` or `all`."
           },
           "learning_changeable": {
             "type": "boolean",
@@ -45983,7 +45983,7 @@
         "properties": {
           "instance": {
             "type": "string",
-            "description": "What the instance does with what is learned: `off`, `propose` or `apply`."
+            "description": "What the instance does with what is learned from this person: `off`, `propose`, `apply` or\n`all`."
           },
           "mode": {
             "type": "string",

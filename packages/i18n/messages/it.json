@@ -1755,6 +1755,10 @@
     "readOnly": "Puoi rispondere solo nella conversazione stessa.",
     "choose": "Scegli",
     "chooseOne": "Scegli prima una o più risposte.",
+    "writeOne": "Scrivi prima la tua risposta.",
+    "recommended": "Consigliato",
+    "other": "Un'altra risposta…",
+    "otherAnswer": "La tua risposta",
     "score": "{right} di {total}",
     "again": "Ricomincia",
     "right": "Risposta corretta",
@@ -5109,7 +5113,8 @@
       "mode": {
         "off": "Bragnan non conserva nulla da solo. Puoi comunque chiedergli di scrivere una skill.",
         "propose": "Bragnan propone ciò che ha imparato e nulla cambia finché non lo approvi.",
-        "apply": "Bragnan usa subito ciò che ha imparato e te lo comunica nella posta in arrivo. Ciò che ha imparato leggendo contenuti esterni e le modifiche alle skill che hai scritto aspettano ancora te."
+        "apply": "Bragnan usa subito ciò che ha imparato e te lo comunica nella posta in arrivo. Ciò che ha imparato leggendo contenuti esterni e le modifiche alle skill che hai scritto aspettano ancora te.",
+        "all": "Bragnan usa tutto ciò che ha imparato in una volta, senza chiedere, e te lo comunica nella posta in arrivo. Questo include ciò che ha imparato dopo aver letto contenuti esterni e modifiche alle skill che hai scritto. Puoi annullare ogni modifica qui."
       },
       "empty": "Ancora nulla appreso. Le skill appaiono qui dopo richieste che hanno richiesto molti passaggi o che hai corretto.",
       "decideTitle": "Da decidere",
@@ -8024,7 +8029,8 @@
       "title": "Rete e fiducia",
       "intro": "Bragnan raggiunge solo indirizzi pubblici, così nessuno può usarlo per esplorare la tua rete. Indica qui i server della tua rete che può raggiungere e gli editori di cui ti fidi.",
       "private": "Server della tua rete",
-      "trusted": "Fonti di app affidabili"
+      "trusted": "Fonti di app affidabili",
+      "proxies": "Proxy"
     },
     "units": {
       "google": {
@@ -8497,6 +8503,15 @@
         "name": "Contatto per le notifiche del browser",
         "about": "I servizi che portano le notifiche ai browser (Google, Mozilla, Apple) lo usano per contattarti se qualcosa non va. Un indirizzo come mailto:tu@example.com o https://example.com. Vuoto, Bragnan dà il proprio indirizzo."
       },
+      "trusted_proxies": {
+        "name": "Proxy davanti a Bragnan",
+        "about": "Un proxy davanti a Bragnan nasconde l'indirizzo di ogni visitatore dietro il proprio e trasmette quello reale. Bragnan considera attendibili solo i proxy che hai indicato qui. Ha bisogno dell'indirizzo reale per l'elenco delle sessioni e per i limiti sui tentativi di accesso. I proxy sulla rete privata del server sono sempre considerati attendibili.",
+        "cloudflare": "Cloudflare",
+        "cloudflareHint": "I suoi server sono riconosciuti dai loro indirizzi pubblicati. Non cambia nulla se il tuo dominio non utilizza Cloudflare.",
+        "networks": "Altri proxy",
+        "networksHint": "Indirizzi pubblici o reti dei tuoi proxy e bilanciatori di carico. Chiunque sia elencato qui può dichiarare da chi proviene una richiesta.",
+        "example": "203.0.113.0/24"
+      },
       "private_mail": {
         "name": "Server di posta",
         "about": "Server di posta della tua rete che si possono collegare, anche senza cifratura.",
@@ -8556,9 +8571,11 @@
       "learning": {
         "name": "Apprendimento dalle richieste",
         "about": "Dopo una richiesta difficile, Bragnan può scrivere ciò che ha funzionato come skill di quella persona e correggere una skill che non ha funzionato. Ogni persona può scegliere se essere interpellata prima o non apprendere affatto.",
+        "value_mode": "Come dice la modalità: automatico dove Bragnan è attento, tutto dove è libero",
         "value_off": "Spento: non viene appreso nulla",
         "value_propose": "Proposta: ogni persona approva ciò che viene appreso",
-        "value_apply": "Applica subito: solo ciò che proviene da contenuti esterni e le modifiche a una skill scritta dalla persona vengono proposte."
+        "value_apply": "Automatico: usato subito, ma ciò che proviene da contenuti esterni e le modifiche a una skill scritta dalla persona aspettano la persona",
+        "value_all": "Applica tutto: non viene chiesto nulla. Una pagina trappola o un'email potrebbero quindi insegnare a Bragnan un'abitudine che orienta le richieste successive"
       },
       "request_limits": {
         "name": "Quanto può andare una richiesta",
@@ -8905,16 +8922,16 @@
     "modes": {
       "careful": {
         "name": "Prudente",
-        "about": "Bragnan chiede prima di ogni azione sensibile, come inviare un'email, modificare un calendario o eseguire uno script. Ciò che impara attende la tua approvazione."
+        "about": "Bragnan chiede prima di ogni azione sensibile, come inviare un'email, modificare un calendario o eseguire uno script. Ciò che impara viene usato subito, tranne ciò che proviene da contenuti esterni e modifiche alle skill che hai scritto, che aspettano te."
       },
       "free_for_admins": {
         "name": "Libero per gli amministratori",
-        "about": "Per le persone che gestiscono questa istanza, Bragnan agisce senza chiedere. Per tutti gli altri, rimane prudente.",
+        "about": "Per le persone che gestiscono questa istanza, Bragnan agisce senza chiedere e usa tutto ciò che impara. Per tutti gli altri, rimane attento.",
         "warning": "Un assistente può sbagliare o essere fuorviato da ciò che legge, e gli amministratori possono raggiungere più degli altri."
       },
       "free": {
         "name": "Libero",
-        "about": "Per tutti qui, Bragnan agisce senza chiedere e utilizza ciò che impara immediatamente.",
+        "about": "Per tutti qui, Bragnan agisce senza chiedere e usa tutto ciò che impara senza chiedere.",
         "warning": "Un assistente può sbagliare o essere fuorviato da ciò che legge. Scegli questa modalità se tutti qui accettano che Bragnan agisca prima che abbiano guardato."
       }
     },
