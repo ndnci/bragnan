@@ -1,34 +1,51 @@
 //! Settings from the chat (ADR-0040): `find_settings` says which settings exist, their current
 //! values and where they are in the app; `change_setting` changes a comfort setting through the
 //! same functions as the Settings screens. Settings that guard the account or the permissions are
-//! found but never changed here (see [`crate::settings_catalog`]).
+//! found but never changed here (see [`crate::settings_catalog`]). An administrator also finds those of
+//! the instance ([`super::instance_settings`], ADR-0111).
 
 use std::sync::{Arc, LazyLock};
 use std::time::Duration;
 
+use bragnan_core::app_links;
 use bragnan_core::error::ErrorKind;
+use bragnan_db::db_err;
 use bragnan_providers::BoxFuture;
+use bragnan_settings::Environment;
 use serde_json::{Value, json};
 
-use super::{Effect, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
+use super::{Effect, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput, instance_settings};
 use crate::settings_catalog::{self as catalog, Kind, Setting};
 
 pub const FIND_SETTINGS: &str = "find_settings";
 pub const CHANGE_SETTING: &str = "change_setting";
 
 pub fn all() -> Vec<Arc<dyn Tool>> {
-    vec![Arc::new(FindSettings), Arc::new(ChangeSetting)]
+    vec![Arc::new(FindSettings { instance: None }), Arc::new(ChangeSetting)]
 }
 
-struct FindSettings;
+/// The tools that know the settings of the instance too.
+pub fn of_the_instance(environment: Environment) -> Vec<Arc<dyn Tool>> {
+    vec![
+        Arc::new(FindSettings {
+            instance: Some(environment.clone()),
+        }),
+        instance_settings::tool(environment),
+    ]
+}
+
+struct FindSettings {
+    instance: Option<Environment>,
+}
 
 static FIND: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     name: FIND_SETTINGS,
     title: "Find settings",
     description: "Lists the person's settings and preferences (appearance, language, time zone, voice, \
-                  notifications, quiet hours, browser recording, permissions, sign-in...): what each \
-                  does, its current value and where it is in the app. Use it when they ask whether an \
-                  option exists or want something changed. Search with English words.",
+                  notifications, quiet hours, browser recording, permissions, sign-in...) and, for an \
+                  administrator, those of the instance (file sizes, limits, retention, proxies, \
+                  services...): what each does, its current value and a link to it. Use it when they ask \
+                  whether an option exists or want something changed. Search with English words.",
     parameters: json!({
         "type": "object",
         "properties": {
@@ -45,7 +62,10 @@ static FIND: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
 
 fn describe(s: &Setting, now: Option<&Value>) -> String {
     let (id, about, section) = (s.id, s.about, s.section);
-    let space = catalog::space(section);
+    let place = match app_links::section(section) {
+        Some(path) => format!("[{}, {section}]({path})", catalog::space(section)),
+        None => format!("{} ({section})", catalog::space(section)),
+    };
     let accepts = match s.kind {
         Kind::Text { max } => format!("text up to {max} characters"),
         Kind::Choice { values } => values.join(", "),
@@ -54,11 +74,11 @@ fn describe(s: &Setting, now: Option<&Value>) -> String {
         Kind::TimeZone => "an IANA time zone such as Europe/Paris".into(),
         Kind::Hours => "HH:MM-HH:MM, or off".into(),
         Kind::ScreenOnly => {
-            return format!("- {id}: {about} Changed only by the person, in {space} ({section}).");
+            return format!("- {id}: {about} Changed only by the person, in {place}.");
         }
     };
     let now = now.map_or_else(|| "unknown".to_owned(), Value::to_string);
-    format!("- {id}: {about} Now: {now}. Accepts: {accepts}. In {space} ({section}).")
+    format!("- {id}: {about} Now: {now}. Accepts: {accepts}. In {place}.")
 }
 
 impl Tool for FindSettings {
@@ -80,8 +100,21 @@ impl Tool for FindSettings {
                 _ => None,
             };
             let list = lines.join("\n");
+            let mut content = format!(
+                "Settings (change_setting changes those that accept a value; link to a screen in your answer \
+                 as written here):\n{list}"
+            );
+            if let Some(environment) = &self.instance {
+                let mut tx = ctx.db.scoped(ctx.scope).await?;
+                let has = bragnan_db::capabilities(&mut tx).await?;
+                tx.commit().await.map_err(db_err)?;
+                let more = instance_settings::describe(environment, &ctx, has, query).await?;
+                if !more.is_empty() {
+                    content = format!("{content}\n{more}");
+                }
+            }
             Ok(ToolOutput {
-                content: format!("Settings (change_setting changes those that accept a value):\n{list}"),
+                content,
                 summary: format!("Looked up {} settings.", found.len()),
                 subject,
             })

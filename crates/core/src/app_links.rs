@@ -3,6 +3,8 @@
 //! `contracts/app-routes.json`, written from the app's own table; a test here checks that every
 //! link made below is one of them.
 
+use std::sync::LazyLock;
+
 use uuid::Uuid;
 
 /// A task.
@@ -100,8 +102,68 @@ pub fn section(id: &str) -> Option<&'static str> {
     SECTIONS.iter().find(|(s, _)| *s == id).map(|(_, path)| *path)
 }
 
+/// Every section, by its id, with its address.
+pub fn sections() -> impl Iterator<Item = (&'static str, &'static str)> {
+    SECTIONS.iter().copied()
+}
+
 /// The payments of the vault (ADR-0079).
 pub const PAYMENTS: &str = "/vault/payments";
+
+/// The addresses of the app, as the app lists them.
+static PATHS: LazyLock<Vec<String>> = LazyLock::new(|| {
+    #[derive(serde::Deserialize)]
+    struct Contract {
+        paths: Vec<String>,
+    }
+    serde_json::from_str::<Contract>(include_str!("../../../contracts/app-routes.json"))
+        .map(|c| c.paths)
+        .unwrap_or_default()
+});
+
+/// Whether `link` is an address of the app: `/files`, `/tasks/{id}`… Without a query or a fragment.
+pub fn known(link: &str) -> bool {
+    if !link.starts_with('/') {
+        return false;
+    }
+    let parts: Vec<&str> = link.split('/').collect();
+    PATHS.iter().any(|p| {
+        let pattern: Vec<&str> = p.split('/').collect();
+        let trail = pattern.last() == Some(&"{trail...}");
+        let same = if trail {
+            parts.len() >= pattern.len()
+        } else {
+            parts.len() == pattern.len()
+        };
+        same && pattern.iter().zip(&parts).all(|(want, part)| match *want {
+            "{id}" => Uuid::parse_str(part).is_ok(),
+            "{app}" => valid_app_id(part),
+            "{date}" => part.len() == 10 && part.bytes().all(|b| b.is_ascii_digit() || b == b'-'),
+            "{trail...}" => !part.is_empty(),
+            want => want == *part,
+        })
+    })
+}
+
+/// `markdown` with its links to screens of the app (`[Files](/files)`) made into whole addresses, for
+/// where the reader is not on the instance's site: a chat app. Anything else is left as it is.
+pub fn absolute(markdown: &str, base: &str) -> String {
+    let base = base.trim_end_matches('/');
+    let mut out = String::with_capacity(markdown.len());
+    let mut rest = markdown;
+    while let Some(at) = rest.find("](/") {
+        let (before, link) = rest.split_at(at + 2);
+        out.push_str(before);
+        let end = link.find([')', ' ', '\n']).unwrap_or(link.len());
+        if link[end..].starts_with(')') && known(&link[..end]) {
+            out.push_str(base);
+        }
+        out.push_str(&link[..end]);
+        rest = &link[end..];
+    }
+    out.push_str(rest);
+    out
+}
 
 fn valid_app_id(id: &str) -> bool {
     let labels: Vec<&str> = id.split('.').collect();
@@ -119,20 +181,41 @@ fn valid_app_id(id: &str) -> bool {
 mod tests {
     use super::*;
 
-    /// Whether `link` is one of the app's addresses, as the app lists them.
-    fn known(link: &str) -> bool {
-        let contract: serde_json::Value =
-            serde_json::from_str(include_str!("../../../contracts/app-routes.json")).unwrap();
-        let parts: Vec<&str> = link.split('/').collect();
-        contract["paths"].as_array().unwrap().iter().any(|p| {
-            let pattern: Vec<&str> = p.as_str().unwrap().split('/').collect();
-            pattern.len() == parts.len()
-                && pattern.iter().zip(&parts).all(|(want, part)| match *want {
-                    "{id}" => Uuid::parse_str(part).is_ok(),
-                    "{app}" => part.contains('.'),
-                    want => want == *part,
-                })
-        })
+    #[test]
+    fn only_the_addresses_of_the_app_are_links_to_it() {
+        let id = Uuid::now_v7();
+        for yes in [
+            "/files".to_owned(),
+            format!("/files/{id}/edit"),
+            format!("/files/drives/{id}/a/b"),
+            "/calendar/day/2026-12-22".into(),
+            "/admin/network".into(),
+        ] {
+            assert!(known(&yes), "{yes}");
+        }
+        for no in [
+            "",
+            "files",
+            "//evil.example",
+            "/nowhere",
+            "/files/one",
+            "/files/",
+            "/files?x=1",
+            "/files/../x",
+        ] {
+            assert!(!known(no), "{no}");
+        }
+    }
+
+    #[test]
+    fn a_chat_app_gets_the_whole_address() {
+        let text = "Look in [Files](/files), [here](/nowhere), [there](https://x.example/files) or [é](/account/email).";
+        assert_eq!(
+            absolute(text, "https://ai.example/"),
+            "Look in [Files](https://ai.example/files), [here](/nowhere), [there](https://x.example/files) or \
+             [é](https://ai.example/account/email)."
+        );
+        assert_eq!(absolute("[a](/files", "https://ai.example"), "[a](/files");
     }
 
     #[test]

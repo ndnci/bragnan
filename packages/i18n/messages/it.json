@@ -899,7 +899,6 @@
       "requests": {
         "title": "Richiesto: {feature}",
         "someone": "Qualcuno",
-        "installFirst": "La sandbox del codice si installa da Amministrazione, Server. Chi l’ha chiesta viene avvisato appena è disponibile.",
         "accept": "Attivala per tutti",
         "decline": "Rifiuta",
         "accepted": "Attivato: {feature}. Le persone che hanno chiesto vengono informate.",
@@ -7824,7 +7823,6 @@
       "rename_topic": "Assegna un altro titolo all'argomento di cui stai parlando.",
       "show_in_app": "Apre la schermata giusta e indica un pulsante o un’impostazione, senza premere.",
       "view_help": "Cerca come disegnare un grafico, una mappa, un modulo e altro in una risposta.",
-      "request_feature": "Richiede una funzionalità disattivata quando la tua richiesta ne ha bisogno, sempre con la tua approvazione.",
       "test_automation_script": "Prova una volta il programma di un’automazione, senza avvisare nessuno.",
       "update_automation_script": "Scrive una nuova versione del programma, da approvare di nuovo.",
       "update_plan": "Scrive i passaggi di un’attività lunga e li spunta man mano.",
@@ -7932,7 +7930,6 @@
       "rename_topic": "Cambia il titolo dell'argomento della conversazione, quello sulla sua scheda e nella cronologia, quando lo richiedi. Non cambia nient'altro e puoi rinominare l'argomento tu stesso in Memoria.",
       "show_in_app": "Ti mostra dove si trova qualcosa in Bragnan: apre la schermata giusta ed evidenzia il pulsante o l’impostazione, con qualche parola accanto. Non fa mai clic al posto tuo.",
       "view_help": "Legge, in Bragnan stesso, come si scrive un grafico, una tabella, un diagramma, una mappa, un modulo o un altro disegno prima di inserirlo in una risposta. Non legge nulla di tuo, non invia nulla e non modifica nulla.",
-      "request_feature": "Quando la tua richiesta necessita di una funzionalità che qui è disattivata (esecuzione di codice, accesso a Internet per programmi, browser, app in Rust, l'officina), la richiede invece di arrendersi. Approvi ogni volta. Se sei un amministratore, approvando attivi la funzionalità per tutti su questo Bragnan. Se non lo sei, i tuoi amministratori ricevono la richiesta con il motivo mostrato e decidono. Non può mai attivare nulla da sola.",
       "test_automation_script": "Prova una volta il programma di un’automazione, in isolamento e con accesso solo ai suoi siti, per vedere che cosa farebbe. Nessuno viene avvisato e non resta nulla.",
       "update_automation_script": "Scrive una nuova versione del programma di un’automazione. Aspetta la tua approvazione e, fino ad allora, continua a girare quella approvata prima.",
       "update_plan": "Scrive i passaggi di un lavoro più lungo, che segui sullo schermo, e li spunta o li cambia man mano. Non agisce su nient’altro.",

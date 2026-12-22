@@ -306,8 +306,8 @@ pub async fn improve(
     reason: &str,
 ) -> Result<Improved, Error> {
     let draft = draft.checked()?;
-    let alone = mode == Learning::All
-        || (learned(skill) && (skill.status == Status::Review || at_once(mode, from)));
+    let alone =
+        mode == Learning::All || (learned(skill) && (skill.status == Status::Review || at_once(mode, from)));
     if alone {
         let skill = skills::revise(tx, skill, draft, Some(reason), from.run_id).await?;
         return Ok(Improved::Applied(Box::new(skill)));

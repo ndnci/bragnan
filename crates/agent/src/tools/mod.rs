@@ -10,6 +10,7 @@
 //! crash whether an interrupted call took effect. When it cannot tell, the call is `uncertain` and
 //! is never retried automatically.
 
+pub mod about;
 pub mod addresses;
 pub mod apis;
 pub mod app_catalog;
@@ -27,6 +28,7 @@ pub mod drives;
 pub mod features;
 pub mod files;
 pub mod github;
+pub mod instance_settings;
 pub mod mail;
 pub mod mcp;
 pub mod media;
@@ -317,6 +319,8 @@ pub struct Registry {
     sandbox: Option<bragnan_sandbox::client::SandboxClient>,
     /// What the instance does with what is learned (ADR-0095).
     learning: Option<LearningRule>,
+    /// What the instance has besides the sandbox (ADR-0111).
+    setup: crate::feature_requests::Setup,
 }
 
 impl Registry {
@@ -383,20 +387,38 @@ impl Registry {
         on: crate::sandbox_features::Features,
     ) -> Vec<crate::feature_requests::Feature> {
         if self.tools.contains_key(features::REQUEST) {
-            crate::feature_requests::off(on, self.sandbox.is_some())
+            crate::feature_requests::off(&self.here(on))
         } else {
             Vec::new()
         }
     }
 
-    /// A request's tools while the features `on` are on: those of the others are taken away
-    /// (ADR-0045), and nothing is asked for when nothing is off.
-    pub fn for_features(&self, on: crate::sandbox_features::Features) -> Self {
-        let mut away = on.off_tools();
-        if self.off_features(on).is_empty() {
-            away.push(features::REQUEST);
+    /// What is on for the instance while the features `on` of its sandbox are.
+    pub fn here(&self, on: crate::sandbox_features::Features) -> crate::feature_requests::Here {
+        crate::feature_requests::Here {
+            features: on,
+            sandbox: self.sandbox.is_some(),
+            setup: self.setup.clone(),
         }
-        self.without(&away)
+    }
+
+    /// A request's tools while the features `on` are on: those of the others are taken away
+    /// (ADR-0045), and asking for one is offered at once only when something is off.
+    pub fn for_features(&self, on: crate::sandbox_features::Features) -> Self {
+        let mut r = self.without(&on.off_tools());
+        if self.tools.contains_key(features::REQUEST) && self.off_features(on).is_empty() {
+            r.tools.insert(features::REQUEST, r.asking(false));
+        }
+        r
+    }
+
+    fn asking(&self, needed: bool) -> Arc<dyn Tool> {
+        features::tool(
+            self.sandbox.clone(),
+            self.sandbox_initial,
+            self.setup.clone(),
+            needed,
+        )
     }
 
     /// The tools whose results are outside content (ADR-0039).
@@ -534,9 +556,32 @@ impl Registry {
     /// Adds the tool that asks for a feature of the sandbox that is off (ADR-0091): last, once the
     /// registry knows the sandbox and what the environment turns on.
     pub fn with_feature_requests(mut self) -> Self {
-        let tool = features::tool(self.sandbox.clone(), self.sandbox_initial);
-        if let Err(e) = self.register(tool) {
+        if let Err(e) = self.register(self.asking(true)) {
             tracing::error!(error = %e, "feature tool rejected");
+        }
+        self
+    }
+
+    /// What the instance has besides the sandbox, and the tool that says what Bragnan does and where
+    /// each thing stands (ADR-0111): last, once every other tool is there.
+    pub fn with_setup(mut self, setup: crate::feature_requests::Setup) -> Self {
+        self.setup = setup;
+        if self.tools.contains_key(features::REQUEST) {
+            self.tools.insert(features::REQUEST, self.asking(true));
+        }
+        let tools: Vec<&'static str> = self.tools.keys().copied().collect();
+        let about = about::tool(self.sandbox_initial, self.here(self.sandbox_initial), tools);
+        if let Err(e) = self.register(about) {
+            tracing::error!(error = %e, "tool about Bragnan rejected");
+        }
+        self
+    }
+
+    /// Adds the settings of the instance to those the assistant knows (ADR-0111). `environment`: what
+    /// whoever runs the server set.
+    pub fn with_instance_settings(mut self, environment: bragnan_settings::Environment) -> Self {
+        for t in settings::of_the_instance(environment) {
+            self.tools.insert(t.def().name, t);
         }
         self
     }

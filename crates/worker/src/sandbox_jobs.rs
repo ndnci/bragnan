@@ -13,6 +13,8 @@ pub use sandbox_features::BUILD_IMAGE_KIND;
 
 pub struct BuildImage {
     pub sandbox: Option<SandboxClient>,
+    /// What the instance has besides the sandbox: who asked for it is told.
+    pub setup: feature_requests::Setup,
     /// The environment's features, which apply until an administrator chooses.
     pub initial: Features,
 }
@@ -25,6 +27,7 @@ impl Handler for BuildImage {
     fn handle(&self, _job: ClaimedJob, ctx: JobContext) -> HandlerFuture {
         let sandbox = self.sandbox.clone();
         let initial = self.initial;
+        let setup = self.setup.clone();
         Box::pin(async move {
             sandbox_features::reconcile_images(ctx.db().system(), initial, sandbox.as_ref())
                 .await
@@ -32,7 +35,12 @@ impl Handler for BuildImage {
             let on = sandbox_features::for_instance(ctx.db().system(), initial)
                 .await
                 .map_err(|e| JobError::Retryable(e.message))?;
-            feature_requests::settle(ctx.db(), None, on, sandbox.is_some())
+            let here = feature_requests::Here {
+                features: on,
+                sandbox: sandbox.is_some(),
+                setup,
+            };
+            feature_requests::settle(ctx.db(), None, &here)
                 .await
                 .map_err(|e| JobError::Retryable(e.message))
         })

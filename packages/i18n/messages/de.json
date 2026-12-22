@@ -899,7 +899,6 @@
       "requests": {
         "title": "Angefragt: {feature}",
         "someone": "Jemand",
-        "installFirst": "Die Code-Sandbox wird über Administration, Server installiert. Die Personen, die angefragt haben, werden benachrichtigt, sobald sie verfügbar ist.",
         "accept": "Für alle aktivieren",
         "decline": "Ablehnen",
         "accepted": "Aktiviert: {feature}. Die Personen, die angefragt haben, werden benachrichtigt.",
@@ -7786,7 +7785,6 @@
       "rename_topic": "Gibt dem Thema, über das du sprichst, einen anderen Titel.",
       "show_in_app": "Öffnet die richtige Ansicht und zeigt auf eine Schaltfläche oder Einstellung, ohne zu klicken.",
       "view_help": "Schlägt nach, wie man ein Diagramm, eine Karte, ein Formular und mehr in einer Antwort zeichnet.",
-      "request_feature": "Fragt eine Funktion an, die deaktiviert ist, wenn deine Anfrage sie benötigt, stets mit deiner Zustimmung.",
       "test_automation_script": "Probiert das Programm einer Automatisierung einmal aus, ohne jemanden zu benachrichtigen.",
       "update_automation_script": "Schreibt eine neue Version des Programms, die du erneut freigibst.",
       "update_plan": "Schreibt die Schritte einer längeren Aufgabe auf und hakt sie nach und nach ab.",
@@ -7893,7 +7891,6 @@
       "rename_topic": "Ändert den Titel des Themas deines Gesprächs, den auf der Karte und im Verlauf, wenn du danach fragst. Es ändert nichts anderes, und du kannst das Thema selbst im Speicher umbenennen.",
       "show_in_app": "Zeigt dir, wo etwas in Bragnan ist: öffnet die richtige Ansicht und hebt die Schaltfläche oder Einstellung mit ein paar Worten daneben hervor. Klickt nie für dich.",
       "view_help": "Liest in Bragnan selbst, wie ein Diagramm, eine Tabelle, ein Schaubild, eine Karte, ein Formular oder eine andere Zeichnung geschrieben wird, bevor es in eine Antwort eingefügt wird. Es liest nichts von dir, sendet nichts und ändert nichts.",
-      "request_feature": "Wenn deine Anfrage eine Funktion benötigt, die hier deaktiviert ist (Code ausführen, Internetzugang für Programme, der Browser, Apps in Rust, die Werkstatt), wird danach gefragt, anstatt aufzugeben. Du stimmst jedes Mal zu. Wenn du Administrator bist, aktiviert die Zustimmung die Funktion für alle auf diesem Bragnan. Wenn du keiner bist, erhalten deine Administratoren die Anfrage mit dem angezeigten Grund und entscheiden. Es kann niemals von selbst etwas aktivieren.",
       "test_automation_script": "Probiert das Programm einer Automatisierung einmal aus, isoliert und nur mit Zugriff auf seine eigenen Websites, um zu sehen, was es täte. Niemand wird benachrichtigt, und nichts bleibt erhalten.",
       "update_automation_script": "Schreibt eine neue Fassung des Programms einer Automatisierung. Sie wartet auf deine Genehmigung, und bis dahin läuft die zuvor genehmigte weiter.",
       "update_plan": "Schreibt die Schritte einer längeren Aufgabe auf, denen du auf dem Bildschirm folgst, und hakt sie ab oder ändert sie im Verlauf. Wirkt auf nichts anderes.",

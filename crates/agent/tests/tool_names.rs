@@ -104,7 +104,9 @@ fn every_tool() -> Registry {
             }),
             production: true,
         }))
+        .with_instance_settings(bragnan_settings::Environment::new(|_| None))
         .with_feature_requests()
+        .with_setup(Default::default())
 }
 
 #[tokio::test]
@@ -173,6 +175,7 @@ async fn every_tool_that_acts_needs_a_capability() {
 /// Their own settings (those of the instance are checked one by one), asking for a feature, and the
 /// steps and progress of the request itself.
 const NEEDS_NOTHING: &[&str] = &[
+    "change_instance_setting",
     "change_setting",
     "request_feature",
     "share_progress",
@@ -188,6 +191,7 @@ async fn what_every_critical_tool_puts_at_stake_was_decided() {
         ("browser_handover", Stake::Person),
         ("calendar_delete_event", Stake::Erase),
         ("card_issue", Stake::Pay),
+        ("change_instance_setting", Stake::Person),
         ("drive_delete", Stake::Erase),
         ("request_feature", Stake::Person),
     ];

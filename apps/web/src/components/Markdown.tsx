@@ -6,6 +6,8 @@ import { CodeBlock } from "./answer/CodeBlock";
 import { Filled } from "./answer/context";
 import { FilePicture } from "./answer/FilePicture";
 import { Formula } from "./answer/Formula";
+import { routeOf } from "@/lib/routes";
+import { useUi } from "@/lib/store";
 
 const ViewBlock = dynamic(() => import("./answer/ViewBlock").then((m) => m.ViewBlock));
 
@@ -32,7 +34,7 @@ export function Markdown({
   views?: boolean;
 }) {
   const inside = useContext(Views);
-  const blocks = useMemo(() => parseMarkdown(source, { breaks: !wrapped }), [source, wrapped]);
+  const blocks = useMemo(() => parseMarkdown(source, { breaks: !wrapped, app: views }), [source, wrapped, views]);
   return (
     <Views.Provider value={views ? (inside ?? -1) + 1 : null}>
       <div dir="auto" className={className ? `markdown ${className}` : "markdown"}>
@@ -174,6 +176,12 @@ function words(content: Inline[]): ReactNode {
       case "image":
         return <FilePicture key={i} id={token.file} alt={token.alt} />;
       case "link":
+        if (token.href.startsWith("/"))
+          return (
+            <AppLink key={i} href={token.href}>
+              {words(token.content)}
+            </AppLink>
+          );
         return (
           <a key={i} href={token.href} target="_blank" rel="noopener noreferrer nofollow">
             {words(token.content)}
@@ -181,4 +189,22 @@ function words(content: Inline[]): ReactNode {
         );
     }
   });
+}
+
+/** A screen of the app named in an answer: it opens here, or in a tab of its own as any link does. */
+function AppLink({ href, children }: { href: string; children: ReactNode }) {
+  const go = useUi((s) => s.go);
+  return (
+    <a
+      href={href}
+      onClick={(e) => {
+        const route = routeOf(href);
+        if (!route || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        go(route);
+      }}
+    >
+      {children}
+    </a>
+  );
 }

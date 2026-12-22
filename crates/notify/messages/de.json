@@ -30,7 +30,11 @@
     "Internetzugang für Programme",
     "Der Browser",
     "Apps in Rust",
-    "Die Werkstatt"
+    "Die Werkstatt",
+    "Im Web suchen",
+    "Sprache auf diesem Server",
+    "Eine Chat-App",
+    "Ein Wissenschaftspaket"
   ],
   "feature_request_title": "{name} bittet um eine Funktion: {feature}",
   "feature_request_body": "Aktivieren oder ablehnen in Administration, Instanz: Die Anfrage steht oben in „Code-Sandbox“.",

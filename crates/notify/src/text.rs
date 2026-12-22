@@ -49,9 +49,9 @@ pub struct Texts {
     pub app_ready_body: &'static str,
     /// `{app}`: to the member who asked, an administrator declined.
     pub app_declined_title: &'static str,
-    /// The features of the code sandbox people can ask for, in the order of
+    /// The features people can ask for, in the order of
     /// `bragnan_agent::feature_requests::Feature::ALL` (ADR-0091).
-    pub features: [&'static str; 5],
+    pub features: [&'static str; 9],
     /// `{name}`, `{feature}`: to administrators, someone asks for a feature that is off; the body
     /// starts with what it is for.
     pub feature_request_title: &'static str,
@@ -68,6 +68,8 @@ pub struct Texts {
     pub feature_note_member: &'static str,
     /// `{reason}`: why the assistant asks, in its own words, before one of these notes.
     pub assistant_reason: &'static str,
+    /// Before the settings of the instance the assistant would change, one per line.
+    pub instance_setting: &'static str,
     /// `{skill}`: what the assistant learned from a request (ADR-0095), in use already or not.
     pub skill_learned_title: &'static str,
     pub skill_improved_title: &'static str,

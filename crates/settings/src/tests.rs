@@ -178,3 +178,21 @@ fn a_secret_is_kept_for_the_same_service_only() {
             .contains_key("client_secret")
     );
 }
+
+#[test]
+fn every_setting_has_its_words_in_every_language() {
+    use crate::texts;
+    for u in UNITS {
+        assert!(!texts::about(u).is_empty(), "{}", u.id);
+        for locale in bragnan_core::locale::codes() {
+            assert_ne!(texts::name(locale, u), u.id, "{} in {locale}", u.id);
+        }
+        for f in u.fields.iter().filter(|_| u.from_chat()) {
+            if let Kind::Choice(of) = f.kind {
+                for v in of {
+                    assert_ne!(texts::value("en", u, f, v), **v, "{}.{} {v}", u.id, f.name);
+                }
+            }
+        }
+    }
+}

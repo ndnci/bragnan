@@ -899,7 +899,6 @@
       "requests": {
         "title": "Demandé : {feature}",
         "someone": "Quelqu'un",
-        "installFirst": "Le bac à sable de code s'installe depuis Administration, Serveur. Les personnes qui l'ont demandé sont prévenues dès qu'il est là.",
         "accept": "Activer pour tout le monde",
         "decline": "Refuser",
         "accepted": "Activé : {feature}. Les personnes qui l'ont demandé sont prévenues.",
@@ -7824,7 +7823,6 @@
       "rename_topic": "Donne un autre titre au sujet dont vous parlez.",
       "show_in_app": "Ouvre le bon écran et montre un bouton ou un réglage, sans cliquer.",
       "view_help": "Recherche comment dessiner un graphique, une carte, un formulaire et plus encore dans une réponse.",
-      "request_feature": "Demande une fonctionnalité désactivée lorsque votre demande en a besoin, toujours avec votre approbation.",
       "test_automation_script": "Essaie une fois le programme d’une automatisation, sans prévenir personne.",
       "update_automation_script": "Écrit une nouvelle version du programme d’une automatisation, à réapprouver.",
       "update_plan": "Écrit les étapes d’une longue tâche et les coche au fur et à mesure.",
@@ -7932,7 +7930,6 @@
       "rename_topic": "Modifie le titre du sujet de votre conversation, celui sur sa carte et dans l’historique, lorsque vous le demandez. Cela ne change rien d’autre, et vous pouvez renommer le sujet vous-même dans la Mémoire.",
       "show_in_app": "Vous montre où se trouve quelque chose dans Bragnan : ouvre le bon écran et met en évidence le bouton ou le réglage, avec quelques mots à côté. Ne clique jamais à votre place.",
       "view_help": "Lit, dans Bragnan lui-même, comment un graphique, un tableau, un diagramme, une carte, un formulaire ou un autre dessin est écrit avant de le placer dans une réponse. Il ne lit rien de vôtre, n'envoie rien et ne change rien.",
-      "request_feature": "Lorsque votre demande a besoin d'une fonctionnalité désactivée ici (l'exécution de code, l'accès Internet pour les programmes, le navigateur, les applications en Rust, l'atelier), l'assistant la demande au lieu d'abandonner. Vous approuvez à chaque fois. Si vous êtes administrateur, approuver active la fonctionnalité pour tout le monde sur ce Bragnan. Si vous ne l'êtes pas, vos administrateurs reçoivent la demande avec la raison affichée et décident. Il ne peut jamais rien activer de lui-même.",
       "test_automation_script": "Essaie une fois le programme d’une automatisation, de façon isolée et avec accès à ses seuls sites, pour voir ce qu’il ferait. Personne n’est prévenu et rien n’est gardé.",
       "update_automation_script": "Écrit une nouvelle version du programme d’une automatisation. Elle attend votre accord, et la version approuvée auparavant continue de tourner jusque-là.",
       "update_plan": "Écrit les étapes d’un travail plus long, que vous suivez à l’écran, et les coche ou les change au fil de l’avancement. N’agit sur rien d’autre.",

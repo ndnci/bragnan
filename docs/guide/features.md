@@ -19,6 +19,17 @@ leave Bragnan free to act, with a short list of what always asks: see [Autonomy]
 instance at once, and each person can stop their own.
 ([ADR-0009](../architecture/adr/0009-tools-policy-and-agent-loop.md))
 
+### Your assistant knows Bragnan
+Ask it what Bragnan can do, whether something exists, or how to set it up. It knows every feature and
+where it stands for you: ready, off, not set up, not connected yet, or not allowed by your role. Its answers
+link to the right screen, which opens in the app, or on your Bragnan's site from the phone and chat apps. It
+also changes your own settings, and, for administrators,
+[many of the instance's](../operations/settings.md#from-a-conversation).
+
+When something is missing (web search, a science kit, a chat app, voice, a feature of the code
+sandbox), it offers to ask your administrators, with the reason. They see the request in
+Administration → Instance, and you are told of their answer.
+
 ## Your home screen
 
 The sphere shows what Bragnan is doing: each state has its own color and movement. Turn it with the

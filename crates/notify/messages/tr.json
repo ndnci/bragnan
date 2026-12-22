@@ -30,7 +30,11 @@
     "Programlar için internet erişimi",
     "Tarayıcı",
     "Rust uygulamaları",
-    "Atölye"
+    "Atölye",
+    "Web'de ara",
+    "Bu sunucuda ses",
+    "Bir sohbet uygulaması",
+    "Bir bilim kiti"
   ],
   "feature_request_title": "{name} bir özellik istiyor: {feature}",
   "feature_request_body": "Yönetim, Örnek'te açın veya reddedin: istek Kod kum havuzu'nun en üstündedir.",

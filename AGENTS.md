@@ -124,6 +124,12 @@ Toolchain: Rust stable pinned by `rust-toolchain.toml`; Node 24 LTS + pnpm 10 (s
     `docs/operations/settings.md`. Only what is needed before the database, or what decides what
     runs on the server, stays in the environment alone. No text in the app asks anyone to set a
     variable that has a screen.
+13. **Everything everywhere** (ADR-0111): what can be changed in the app can be changed in the terminal, and
+    the other way round, and the assistant knows that it exists, where it is, and can change it or give
+    the link to its screen. A new screen or section has its line in `crates/agent/src/about.rs` or
+    `crates/agent/src/settings_catalog.rs`, a new instance setting is found by `find_settings` by itself, and
+    what asks for a password or a key on its screen is never changed from a conversation. Tests compare the
+    lists; do not add an exception to them, add the missing side.
 
 ## Disk space
 

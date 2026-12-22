@@ -30,7 +30,11 @@
     "Proqramlar üçün internet girişi",
     "Brauzer",
     "Rust proqramları",
-    "Emalatxana"
+    "Emalatxana",
+    "Vebdə axtarış",
+    "Bu serverdə səs",
+    "Söhbət tətbiqi",
+    "Elmi dəst"
   ],
   "feature_request_title": "{name} bir xüsusiyyət istəyir: {feature}",
   "feature_request_body": "İdarəetmə, Nüsxə bölməsində onu yandırın və ya rədd edin: sorğu Kod qum qutusunun yuxarısındadır.",

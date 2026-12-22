@@ -899,7 +899,6 @@
       "requests": {
         "title": "Solicitado: {feature}",
         "someone": "Alguien",
-        "installFirst": "El sandbox de código se instala desde Administración, Servidor. Las personas que lo solicitaron son notificadas una vez que esté instalado.",
         "accept": "Activar para todos",
         "decline": "Rechazar",
         "accepted": "Activado: {feature}. Las personas que lo solicitaron son notificadas.",
@@ -7824,7 +7823,6 @@
       "rename_topic": "Le da otro título al tema del que estás hablando.",
       "show_in_app": "Abre la pantalla adecuada y señala un botón o un ajuste, sin pulsar.",
       "view_help": "Busca cómo dibujar un gráfico, un mapa, un formulario y más en una respuesta.",
-      "request_feature": "Solicita una función que está desactivada cuando tu solicitud la necesita, siempre con tu aprobación.",
       "test_automation_script": "Prueba una vez el programa de una automatización, sin avisar a nadie.",
       "update_automation_script": "Escribe una nueva versión del programa, que vuelves a aprobar.",
       "update_plan": "Escribe los pasos de una tarea larga y los va marcando.",
@@ -7932,7 +7930,6 @@
       "rename_topic": "Cambia el título del tema de tu conversación, el de su tarjeta y en el historial, cuando lo solicitas. No cambia nada más, y puedes renombrar el tema tú mismo en Memoria.",
       "show_in_app": "Te muestra dónde está algo en Bragnan: abre la pantalla correcta y resalta el botón o el ajuste, con unas palabras al lado. Nunca hace clic por ti.",
       "view_help": "Lee, en el propio Bragnan, cómo se escribe un gráfico, una tabla, un diagrama, un mapa, un formulario u otro dibujo antes de ponerlo en una respuesta. No lee nada tuyo, no envía nada y no cambia nada.",
-      "request_feature": "Cuando tu solicitud necesita una función que está desactivada aquí (ejecutar código, acceso a internet para programas, el navegador, aplicaciones en Rust, el taller), la solicita en lugar de rendirse. Tú apruebas cada vez. Si eres administrador, al aprobar se activa la función para todos en este Bragnan. Si no lo eres, tus administradores reciben la solicitud con el motivo mostrado y deciden. Nunca puede activar nada por sí mismo.",
       "test_automation_script": "Prueba una vez el programa de una automatización, aislado y con acceso solo a sus propios sitios, para ver qué haría. No se avisa a nadie y no se guarda nada.",
       "update_automation_script": "Escribe una nueva versión del programa de una automatización. Espera tu aprobación y, hasta entonces, sigue funcionando la versión que aprobaste antes.",
       "update_plan": "Escribe los pasos de un trabajo más largo, que sigues en pantalla, y los marca o los cambia a medida que avanza. No actúa sobre nada más.",

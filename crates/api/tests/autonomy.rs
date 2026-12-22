@@ -171,10 +171,7 @@ async fn the_first_visit_starts_from_what_the_installer_was_told() {
     let i = instance(None, None).await;
     assert_eq!(i.status_before["install_mode"], "careful");
     let v = i.owner("GET", "/admin/autonomy", Value::Null).await;
-    assert_eq!(
-        (&v["mode"], &v["learning"]),
-        (&json!("careful"), &json!("mode"))
-    );
+    assert_eq!((&v["mode"], &v["learning"]), (&json!("careful"), &json!("mode")));
     let (_, after) = ask(&i.app, None, "GET", "/setup/status", Value::Null).await;
     assert_eq!(after, json!({ "initialized": true, "install_mode": null }));
 
@@ -235,10 +232,7 @@ async fn a_mode_fills_in_settings_that_can_all_be_changed_afterwards() {
     let v = i
         .owner("PUT", "/admin/autonomy/mode", json!({ "mode": "careful" }))
         .await;
-    assert_eq!(
-        (&v["mode"], &v["learning"]),
-        (&json!("careful"), &json!("mode"))
-    );
+    assert_eq!((&v["mode"], &v["learning"]), (&json!("careful"), &json!("mode")));
     assert!(!i.free(ada).await);
 
     let changes: i64 =

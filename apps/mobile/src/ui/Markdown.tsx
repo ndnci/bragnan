@@ -11,6 +11,7 @@ import { highlight } from "@bragnan/client/highlight";
 import { Filled } from "./answer/context";
 import { ViewBlock } from "./answer/ViewBlock";
 import { FilePicture } from "./FilePicture";
+import { useApp } from "../state";
 import { MONO } from "./fonts";
 import { useTheme, type Theme } from "./theme";
 
@@ -22,7 +23,7 @@ const MAX_VIEWS = 3;
 /** An answer of the assistant, whose blocks named `view:…` are drawn (ADR-0093). */
 export function Markdown({ source, muted = false }: { source: string; muted?: boolean }) {
   const inside = useContext(Inside);
-  const blocks = useMemo(() => parseMarkdown(source), [source]);
+  const blocks = useMemo(() => parseMarkdown(source, { app: true }), [source]);
   return (
     <Inside.Provider value={inside + 1}>
       <Muted.Provider value={muted}>
@@ -139,6 +140,8 @@ function Paragraph({ content }: { content: Inline[] }) {
 /** The words of one line, with their marks and formulas, inside a `Text`. */
 export function Words({ content }: { content: Inline[] }) {
   const theme = useTheme();
+  // The screens of Bragnan an answer links to open on its site.
+  const site = useApp().session?.instance.url.replace(/\/$/, "") ?? "";
   return content.map((c, i) => {
     switch (c.kind) {
       case "text":
@@ -165,7 +168,7 @@ export function Words({ content }: { content: Inline[] }) {
             key={i}
             accessibilityRole="link"
             style={{ color: theme.accent, textDecorationLine: "underline" }}
-            onPress={() => void Linking.openURL(c.href).catch(() => undefined)}
+            onPress={() => void Linking.openURL(c.href.startsWith("/") ? `${site}${c.href}` : c.href).catch(() => undefined)}
           >
             <Words content={c.content} />
           </Text>

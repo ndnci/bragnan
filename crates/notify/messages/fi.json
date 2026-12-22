@@ -30,7 +30,11 @@
     "Internet-yhteys ohjelmille",
     "Selain",
     "Sovellukset Rustilla",
-    "Verstas"
+    "Verstas",
+    "Verkkohaku",
+    "Puhe tällä palvelimella",
+    "Keskustelusovellus",
+    "Tiedepaketti"
   ],
   "feature_request_title": "{name} pyytää ominaisuutta: {feature}",
   "feature_request_body": "Ota se käyttöön tai hylkää kohdassa Hallinta, Instanssi: pyyntö on Koodihiekkalaatikon yläosassa.",

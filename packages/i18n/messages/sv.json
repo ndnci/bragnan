@@ -899,7 +899,6 @@
       "requests": {
         "title": "Efterfrågat: {feature}",
         "someone": "Någon",
-        "installFirst": "Kodsandlådan installeras från Administration, Server. De som frågat meddelas när den är på plats.",
         "accept": "Slå på det för alla",
         "decline": "Avböj",
         "accepted": "Påslaget: {feature}. De som frågat meddelas.",
@@ -7786,7 +7785,6 @@
       "rename_topic": "Ger det ämne du pratar om en annan titel.",
       "show_in_app": "Öppnar rätt skärm och pekar på en knapp eller en inställning, utan att klicka.",
       "view_help": "Slår upp hur du ritar ett diagram, en karta, ett formulär och mer i ett svar.",
-      "request_feature": "Begär en funktion som är avstängd när din begäran behöver den, alltid med ditt godkännande.",
       "test_automation_script": "Provar ett automatiseringsprogram en gång, utan att meddela någon.",
       "update_automation_script": "Skriver en ny version av ett automatiseringsprogram, för att godkännas igen.",
       "update_plan": "Skriver stegen för en längre uppgift och bockar av dem allt eftersom.",
@@ -7893,7 +7891,6 @@
       "rename_topic": "Ändrar titeln på ämnet för din konversation, den på dess kort och i historiken, när du ber om det. Det ändrar inget annat, och du kan själv byta namn på ämnet i Memory.",
       "show_in_app": "Visar var något finns i Bragnan: öppnar rätt skärm och markerar knappen eller inställningen, med några ord bredvid. Den klickar aldrig åt dig.",
       "view_help": "Läser, i Bragnan själv, hur ett diagram, en tabell, ett schema, en karta, ett formulär eller en annan ritning skrivs innan den läggs in i ett svar. Den läser inget av ditt, skickar inget och ändrar inget.",
-      "request_feature": "När din begäran behöver en funktion som är avstängd här (köra kod, internetåtkomst för program, webbläsaren, appar i Rust, verkstaden), begär den istället för att ge upp. Du godkänner varje gång. Om du är administratör, aktiverar godkännandet funktionen för alla på denna Bragnan. Om du inte är det, får dina administratörer begäran med den visade anledningen och bestämmer. Den kan aldrig slå på något av sig själv.",
       "test_automation_script": "Provar programmet för en automatisering en gång, i isolering och når endast sina egna webbplatser, för att se vad det skulle göra. Ingen meddelas och inget sparas.",
       "update_automation_script": "Skriver en ny version av programmet för en automatisering. Den väntar på ditt godkännande, och den version du godkände tidigare fortsätter att köras tills dess.",
       "update_plan": "Skriver stegen för en längre uppgift, som du följer på skärmen, och bockar av eller ändrar dem allt eftersom arbetet fortskrider. Den påverkar inget annat.",

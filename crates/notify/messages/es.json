@@ -30,7 +30,11 @@
     "Acceso a Internet para programas",
     "El navegador",
     "Aplicaciones en Rust",
-    "El taller"
+    "El taller",
+    "Buscar en la web",
+    "Voz en este servidor",
+    "Una app de chat",
+    "Un kit científico"
   ],
   "feature_request_title": "{name} solicita una función: {feature}",
   "feature_request_body": "Actívala o recházala en Administración, Instancia: la solicitud está al inicio del sandbox de código.",
