@@ -764,6 +764,8 @@ pub async fn conversations(
 pub struct PrivateRequests {
     /// How long they stay after their last message.
     pub hours: u32,
+    /// Whether they may have a card among the others: administrators can hide them.
+    pub listed: bool,
     pub conversations: Vec<PrivateConversation>,
 }
 
@@ -792,6 +794,7 @@ pub async fn private_requests(
     let kept = private::kept(&mut tx).await?;
     Ok(Json(PrivateRequests {
         hours,
+        listed: state.cfg.private_listed,
         conversations: kept
             .into_iter()
             .map(|k| PrivateConversation {

@@ -406,8 +406,8 @@ test("tools: a sensitive action waits for approval, then runs; rules live in Per
   await expect(card).toContainText("Allow: Delete a task?");
   await expect(card).toContainText(`"id":"${draft}"`);
   await expect(page.getByText("Waiting for your confirmation")).toBeVisible();
-  // The sphere shows what waits for an answer; its badge opens the inbox, where it can be answered too.
-  const badge = page.getByRole("button", { name: "1 action waiting for your answer" });
+  // The bell counts what waits for an answer, and opens the inbox, where it can be answered too.
+  const badge = page.getByRole("button", { name: /^Notifications/ });
   await expect(badge).toBeVisible();
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/approval.png" });
@@ -427,7 +427,6 @@ test("tools: a sensitive action waits for approval, then runs; rules live in Per
   ]);
   await longer.getByRole("menuitem", { name: /^Always/ }).click();
   await expect(card).toHaveCount(0);
-  await expect(badge).toHaveCount(0);
   await did("Deleted the task “Old draft”.");
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
   await page.screenshot({ path: "e2e/.results/approval-done.png" });
@@ -435,6 +434,8 @@ test("tools: a sensitive action waits for approval, then runs; rules live in Per
   await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Permissions" }).click();
   const toolRow = page.getByTestId("tool-delete_task");
+  await expect(toolRow).toBeHidden();
+  await page.getByLabel("Find an action").fill("delete task");
   await expect(toolRow).toContainText("Now: runs on its own");
   await expect(toolRow).toContainText("Allowed from one of your answers.");
   await page.screenshot({ path: "e2e/.results/permissions.png" });
@@ -999,17 +1000,17 @@ test("memory: remember, recall, documents, topics, graph, people and private mod
   await page.screenshot({ path: "e2e/.results/memory-graph.png" });
 
   // Private mode: nothing new is remembered.
-  const privateMode = dialog.getByRole("switch", { name: "Private mode" });
+  const privateMode = dialog.getByRole("switch", { name: "Remember nothing for now" });
   await privateMode.click({ force: true });
   await expect(privateMode).toBeChecked();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await send('[[tool:remember {"content":"The user likes jazz","layer":"profile","user_stated":true}]]');
-  await did("Not saved: private mode.");
+  await did("Not saved: nothing is remembered for now.");
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
   await openMenuItem("Memory");
   await expect(page.getByRole("dialog").getByText("The user likes jazz")).toHaveCount(0);
-  const privateAgain = page.getByRole("dialog").getByRole("switch", { name: "Private mode" });
+  const privateAgain = page.getByRole("dialog").getByRole("switch", { name: "Remember nothing for now" });
   await expect(privateAgain).toBeChecked();
   await expect(privateAgain).toBeEnabled();
   await page.waitForTimeout(300); // let the panel finish opening
@@ -1019,7 +1020,7 @@ test("memory: remember, recall, documents, topics, graph, people and private mod
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
-test("private requests: with or without what is known, in no list, and deleted now", async () => {
+test("private requests: with or without what is known, among the cards, and deleted now", async () => {
   const chip = page.getByTestId("private-chip");
   const free = () =>
     expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
@@ -1032,13 +1033,22 @@ test("private requests: with or without what is known, in no list, and deleted n
   await privately("Send privately, with what Bragnan knows of you");
   await expect(chip).toContainText("Private");
   await send("In which city do I live, privately?");
-  await expect(page.getByTestId("sphere-private")).toBeVisible();
+  await expect(page.locator("[data-guide=sphere]")).toHaveAttribute("data-private", "with_memory");
   await inDetails((d) => expect(d.getByTestId("run-memory")).toContainText("used", { timeout: 30_000 }));
   await free();
   // What follows is private too, without choosing it again.
   await send("And the second private question?");
   await expect(chip).toBeVisible();
   await free();
+  // Its card is beside the others, with the time it has left; one button hides those cards.
+  const rail = page.getByTestId("request-rail");
+  const privateCards = rail.locator("[data-testid=request-card][data-private]");
+  await expect(privateCards).toHaveCount(1);
+  await expect(privateCards).toContainText(/Will be deleted in/);
+  await rail.getByRole("button", { name: "Hide the private conversations here" }).click();
+  await expect(privateCards).toHaveCount(0);
+  await rail.getByRole("button", { name: "Show the private conversations here" }).click();
+  await expect(privateCards).toHaveCount(1);
 
   // Blank, sent at once from the menu: another conversation, which knows nothing.
   await page.getByLabel("Message Bragnan").fill("Which city, without memory?");
@@ -3103,6 +3113,7 @@ test("autonomy: a mode says what it changes, then applies; what always asks is t
   // Permissions say it where each action is listed.
   await page.goto("/account/permissions");
   await expect(page.getByText("Here Bragnan acts on its own")).toBeVisible();
+  await page.getByTestId("tools-tasks").getByRole("button").first().click();
   await expect(page.getByTestId("tool-delete_task")).toContainText("Now: runs on its own");
 
   // Back to careful, as the stories after this one expect.

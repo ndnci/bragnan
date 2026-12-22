@@ -545,6 +545,22 @@
         "until": "Tot {date}.",
         "takeBack": "Intrekken",
         "takeBackOf": "Intrekken: {action}"
+      },
+      "find": {
+        "words": "Zoek een actie",
+        "example": "bijv. e-mail, verwijderen, agenda",
+        "subject": "Onderwerp",
+        "risk": "Risico",
+        "now": "Wat gebeurt er nu",
+        "any": "Alles",
+        "allow": "Loopt vanzelf",
+        "ask": "Vraagt jou eerst",
+        "deny": "Geblokkeerd",
+        "yours": "Alleen de regels die je hebt gewijzigd",
+        "count": "{count, plural, one {# actie} other {# acties}}",
+        "yoursCount": "{count, plural, one {# regel van jou} other {# regels van jou}}",
+        "clear": "Toon alles",
+        "none": "Geen actie komt overeen."
       }
     },
     "profiles": {
@@ -1770,7 +1786,12 @@
       }
     },
     "search": "Zoek een verzoek",
-    "all": "Bekijk alle verzoeken"
+    "all": "Bekijk alle verzoeken",
+    "private": {
+      "gone": "Wordt {time} verwijderd",
+      "show": "Toon de privégesprekken hier",
+      "hide": "Verberg de privégesprekken hier"
+    }
   },
   "answer": {
     "title": "Antwoord",
@@ -1896,9 +1917,9 @@
       "lexical": "Zoeken op woorden"
     },
     "private": {
-      "label": "Privémodus",
+      "label": "Onthoud voorlopig niets",
       "on": "Voor je hele account: er wordt niets onthouden en wat er tussentijds wordt geschreven, wordt na een dag verwijderd. Wat Bragnan al van je weet, wordt nog steeds gebruikt.",
-      "off": "Bragnan leert van uw gesprekken."
+      "off": "Bragnan leert van je gesprekken. Zet dit aan om dat voor alle gesprekken te pauzeren. Voor slechts één gesprek, stuur het privé: het menu naast de verzendknop."
     },
     "memories": {
       "title": "Wat Bragnan weet",
@@ -1973,7 +1994,7 @@
       "superseded": "Bijgewerkt; de vorige versie blijft bewaard als geschiedenis.",
       "conflict": "Opgeslagen; het spreekt iets anders tegen, zie 'Te controleren'.",
       "forgotten": "Je hebt eerder gevraagd dit te vergeten, dus het is niet opnieuw geleerd.",
-      "private": "Privémodus is aan: er wordt niets nieuws onthouden."
+      "private": "Bragnan is ingesteld om voorlopig niets te onthouden, in Herinneringen."
     },
     "export": "Exporteren",
     "import": "Importeren",
@@ -1992,7 +2013,7 @@
       "title": "Verzoeken die vanzelf worden ingedeeld",
       "about": "Je schrijft; Bragnan ontdekt waar het over gaat. Na een vraag over jouw vakantie, gaat een vraag over jouw auto naar het onderwerp van jouw auto, zelfs als de kaart van jouw vakantie open is. De ballon geeft aan waar een verzoek naartoe is gegaan, met een knop om het ongedaan te maken. Een vastgezet onderwerp bewaart wat je erin schrijft.",
       "label": "Wanneer een verzoek over iets anders gaat",
-      "value_instance": "Zoals deze Bragnan doet",
+      "value_instance": "Wat jouw beheerders hebben gekozen",
       "value_auto": "Verplaats het en vertel het mij",
       "value_propose": "Stel het eerst voor",
       "value_off": "Nooit verplaatsen",
@@ -5280,7 +5301,7 @@
       "accepted": "Klaar.",
       "refused": "De vaardigheid blijft zoals hij is.",
       "usesTitle": "Hoe het gaat",
-      "usesIntro": "De verzoeken die deze vaardigheid hebben gebruikt. Verzoeken in de privémodus worden niet meegeteld.",
+      "usesIntro": "De verzoeken die deze vaardigheid gebruikten. Privéverzoeken worden niet meegeteld.",
       "notUsed": "Nog geen verzoek heeft het gebruikt.",
       "followed": "Gebruikt",
       "worked": "Verzoeken die goed gingen",
@@ -6982,7 +7003,7 @@
       },
       "reasons": {
         "person": "Je hebt het lezen gepauzeerd.",
-        "private_mode": "Privémodus staat aan: er wordt niets geleerd tot je het uitzet en dan hervat.",
+        "private_mode": "Bragnan is ingesteld om voorlopig niets te onthouden: schakel dat uit in Herinneringen en ga dan verder.",
         "budget": "Een uitgavenlimiet is bereikt. Verhoog het in Mijn Bragnan, Budgetten, of hervat later.",
         "no_model": "Er kan nu geen model lezen. Controleer Mijn Bragnan, Modellen, en hervat dan.",
         "failing": "Meerdere delen achter elkaar konden niet worden gelezen. Controleer je modelprovider en hervat dan."
@@ -9337,6 +9358,12 @@
         "value_168": "7 dagen",
         "value_720": "30 dagen"
       },
+      "private_listed": {
+        "name": "Privégesprekken in de lijst",
+        "about": "Of een privégesprek in de lijst met verzoeken naast de bol staat totdat het wordt verwijderd, met de resterende tijd. Elke persoon kan zijn eigen verbergen.",
+        "value_on": "Getoond, tenzij de persoon ze verbergt",
+        "value_off": "Verborgen voor iedereen; ze blijven in het geheugen totdat ze worden verwijderd"
+      },
       "learning": {
         "name": "Leren van verzoeken",
         "about": "Na een moeilijk verzoek kan Bragnan schrijven wat werkte als een vaardigheid van die persoon, en een vaardigheid corrigeren die niet werkte. Elke persoon kan kiezen om eerst gevraagd te worden, of helemaal niet te leren.",
@@ -9917,8 +9944,8 @@
       "blank": "Privé verzenden, zonder iets over jou"
     },
     "about": {
-      "with_memory": "Bragnan antwoordt met wat het van je weet, onthoudt niets van dit gesprek en toont het in geen enkele lijst.",
-      "blank": "Het model krijgt niets over jou: geen naam, geen geheugen, geen bestanden, geen agenda. Bragnan onthoudt niets van dit gesprek en toont het in geen enkele lijst."
+      "with_memory": "Bragnan antwoordt met wat het van je weet, en onthoudt niets van dit gesprek.",
+      "blank": "Het model krijgt niets over je: geen naam, geen herinneringen, geen bestanden, geen agenda. Bragnan onthoudt niets van dit gesprek."
     },
     "goes": "Het gesprek wordt {time} na het laatste bericht verwijderd.",
     "limits": "De aanbieder van het model ontvangt nog steeds je berichten. Wat Bragnan maakt of verzendt op jouw verzoek blijft behouden, evenals de bestanden die je bijvoegt.",
@@ -9956,12 +9983,16 @@
       "last_asked": "Laatste verzoek",
       "first_asked": "Eerste verzoek",
       "title": "Naam",
-      "requests": "Aantal verzoeken"
+      "requests": "Aantal verzoeken",
+      "tokens": "Tokens",
+      "cost": "Kosten"
     },
     "columns": {
       "title": "Onderwerp",
       "state": "Status",
       "requests": "Verzoeken",
+      "tokens": "Tokens",
+      "cost": "Kosten",
       "first_asked": "Eerste verzoek",
       "last_asked": "Laatste verzoek"
     },
@@ -9985,6 +10016,8 @@
     "stopping": "Stoppen…",
     "stop": "Stop",
     "stopped": "Je hebt deze zoekopdracht gestopt.",
-    "findFailed": "De zoekopdracht kon niet worden voltooid"
+    "findFailed": "De zoekopdracht kon niet worden voltooid",
+    "tokens": "{count, plural, one {# token} other {# tokens}} gelezen en geschreven, helpers inbegrepen",
+    "noCost": "Geen kosten bekend: het model is gratis, of heeft geen prijs in Bragnan."
   }
 }

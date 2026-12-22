@@ -422,7 +422,9 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(RequestCmd::Pause { request }) => act(c, &request, "pause", out).await?,
             Some(RequestCmd::Resume { request }) => act(c, &request, "resume", out).await?,
         },
-        Cmd::Private { delete, delete_all } => talk::private(c, delete.as_deref(), delete_all, out).await?,
+        Cmd::Private { delete, delete_all } => {
+            talk::private_talks(c, delete.as_deref(), delete_all, out).await?
+        }
         Cmd::Inbox { answer } => things::inbox(c, answer, out).await?,
         Cmd::Memory { action } => match action.unwrap_or(MemoryCmd::List { limit: 50 }) {
             MemoryCmd::Search { words } => things::memory_search(c, &some(&words)?, out).await?,

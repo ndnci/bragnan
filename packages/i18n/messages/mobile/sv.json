@@ -72,6 +72,7 @@
     "openLabel": "Öppna “{title}”: {state}",
     "new": "Nytt ärende",
     "putAway": "Lägg undan “{title}”",
+    "gone": "Raderas {time}",
     "step": "Steg {at} av {count}: {title}",
     "state": {
       "queued": "Väntar på sin tur",
@@ -331,8 +332,8 @@
   "private": {
     "start": "Privat",
     "about": {
-      "with_memory": "Bragnan svarar med vad den vet om dig, minns inget av denna konversation och visar den inte i någon lista.",
-      "blank": "Modellen får inget om dig: inget namn, inget minne, inga filer, ingen kalender. Bragnan minns inget av denna konversation och visar den inte i någon lista."
+      "with_memory": "Bragnan svarar med vad den vet om dig, och kommer inte ihåg något från denna konversation.",
+      "blank": "Modellen får inget om dig: inget namn, inget minne, inga filer, ingen kalender. Bragnan kommer inte ihåg något från denna konversation."
     },
     "goes": "Konversationen raderas {time} efter dess senaste meddelande.",
     "limits": "Modellens leverantör får fortfarande dina meddelanden. Vad Bragnan skapar eller skickar på din uppmaning finns kvar, och det gör även filerna du bifogar.",

@@ -47,7 +47,7 @@ impl Private {
 }
 
 /// The private conversations that are still there, or deletes one or all of them.
-pub async fn private(client: &mut Client, delete: Option<&str>, all: bool, out: Out) -> Result<()> {
+pub async fn private_talks(client: &mut Client, delete: Option<&str>, all: bool, out: Out) -> Result<()> {
     const PATH: &str = "/api/v1/private-requests";
     if all {
         client.call(Method::DELETE, PATH, None).await?;

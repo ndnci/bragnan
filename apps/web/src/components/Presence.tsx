@@ -3,7 +3,6 @@
 import { Loader, Tooltip, useMantineColorScheme, useComputedColorScheme } from "@mantine/core";
 import { useElementSize, useMediaQuery } from "@mantine/hooks";
 import { ApiError } from "@bragnan/sdk";
-import { IconGhost2, IconSpy } from "@tabler/icons-react";
 import { useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
@@ -446,7 +445,7 @@ export function Presence({ opening }: { opening?: string }) {
     <>
       <Header />
       <SubscriptionReturn />
-      <Universe state={shown} theme={theme} orb={orbButton} spin={spin} />
+      <Universe state={shown} theme={theme} mark={run?.private ?? null} orb={orbButton} spin={spin} />
       <main
         data-sky
         className={`relative isolate z-[1] flex flex-col items-center px-5 max-sm:px-4 ${
@@ -472,41 +471,7 @@ export function Presence({ opening }: { opening?: string }) {
           }`}
         >
           <div className="relative z-[2] grid aspect-square w-[61%] place-items-center">
-            <Orb ref={orbButton} spin={spin} state={shown} theme={theme} />
-            {run?.private && !menuOpen && (
-              <Tooltip label={t(`private.about.${run.private}`)} multiline maw={280}>
-                <span
-                  data-testid="sphere-private"
-                  role="img"
-                  tabIndex={0}
-                  aria-label={t(`private.chip.${run.private}`)}
-                  className="absolute start-[8%] top-[8%] z-[3] grid h-7 w-7 place-items-center rounded-full border border-line bg-surface text-accent"
-                >
-                  {run.private === "blank" ? (
-                    <IconGhost2 size={16} aria-hidden="true" />
-                  ) : (
-                    <IconSpy size={16} aria-hidden="true" />
-                  )}
-                </span>
-              </Tooltip>
-            )}
-            {waiting > 0 && !menuOpen && (
-              // Actions waiting for an answer, from any run: opens the inbox where they can be answered.
-              <Tooltip label={t("presence.approvals", { count: waiting })}>
-                <button
-                  type="button"
-                  data-testid="sphere-approvals"
-                  aria-label={t("presence.approvals", { count: waiting })}
-                  onClick={() => {
-                    setMenuOpen(false);
-                    setInboxOpen(true);
-                  }}
-                  className="absolute end-[8%] top-[8%] z-[3] grid h-7 min-w-7 place-items-center rounded-full bg-[var(--warn)] px-2 text-[13px] font-semibold text-[var(--bg)] shadow-[0_0_14px_var(--warn)] transition-transform hover:scale-110"
-                >
-                  {waiting > 99 ? "99+" : waiting}
-                </button>
-              </Tooltip>
-            )}
+            <Orb ref={orbButton} spin={spin} state={shown} theme={theme} mark={run?.private ?? null} />
           </div>
           <SphereSpeech messages={speech} hidden={menuOpen || onboardingOpen || run !== null} />
           <div ref={setBeside} className="contents" />

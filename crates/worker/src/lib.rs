@@ -37,6 +37,8 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
             _ = shutdown.cancelled() => return,
             _ = tick.tick() => {}
         }
+        // Several things happen once, at the start of this process.
+        let first = std::mem::take(&mut started);
         let now = OffsetDateTime::now_utc();
         let hour_key = format!(
             "{}-{:02}-{:02}T{:02}",
@@ -99,7 +101,7 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
             serde_json::json!({}),
         )
         // Once at the start too: an update or an installation of the sandbox was perhaps just made.
-        .idempotency_key(if std::mem::take(&mut started) {
+        .idempotency_key(if first {
             format!("sandbox.build_image:start:{}", now.unix_timestamp() / 60)
         } else {
             format!("sandbox.build_image:{hour_key}")
@@ -210,7 +212,7 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
             tracing::warn!(error = %e, "could not schedule the file purge");
         }
         // A version that has just been installed looks at the list for itself, once.
-        if started && let Err(e) = updates::check_new_version(&queue).await {
+        if first && let Err(e) = updates::check_new_version(&queue).await {
             tracing::warn!(error = %e, "could not schedule the update check of this version");
         }
         // Release manifest, every six hours (a no-op unless update checks are set up).

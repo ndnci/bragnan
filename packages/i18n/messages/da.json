@@ -545,6 +545,22 @@
         "until": "Indtil {date}.",
         "takeBack": "Træk tilbage",
         "takeBackOf": "Træk tilbage: {action}"
+      },
+      "find": {
+        "words": "Find en handling",
+        "example": "f.eks. e-mail, slet, kalender",
+        "subject": "Emne",
+        "risk": "Risiko",
+        "now": "Hvad sker der nu",
+        "any": "Alle",
+        "allow": "Kører af sig selv",
+        "ask": "Spørger dig først",
+        "deny": "Blokeret",
+        "yours": "Kun de regler, du har ændret",
+        "count": "{count, plural, one {# handling} other {# handlinger}}",
+        "yoursCount": "{count, plural, one {# af dine regler} other {# af dine regler}}",
+        "clear": "Vis alt",
+        "none": "Ingen handling matcher."
       }
     },
     "profiles": {
@@ -1770,7 +1786,12 @@
       }
     },
     "search": "Find en anmodning",
-    "all": "Se alle anmodninger"
+    "all": "Se alle anmodninger",
+    "private": {
+      "gone": "Slettes {time}",
+      "show": "Vis de private samtaler her",
+      "hide": "Skjul de private samtaler her"
+    }
   },
   "answer": {
     "title": "Svar",
@@ -1896,9 +1917,9 @@
       "lexical": "Søg efter ord"
     },
     "private": {
-      "label": "Privat tilstand",
+      "label": "Husk intet for nu",
       "on": "For hele din konto: intet huskes, og det, der skrives i mellemtiden, slettes efter en dag. Det, Bragnan allerede ved om dig, bruges stadig.",
-      "off": "Bragnan lærer af dine samtaler."
+      "off": "Bragnan lærer af dine samtaler. Slå dette til for at sætte det på pause for alle. For kun én samtale, send den privat: menuen ved siden af send-knappen."
     },
     "memories": {
       "title": "Hvad Bragnan ved",
@@ -1973,7 +1994,7 @@
       "superseded": "Opdateret; den tidligere version er gemt som historik.",
       "conflict": "Gemt; det modsiger noget andet, se “Til gennemgang”.",
       "forgotten": "Du bad om at glemme dette tidligere, så det blev ikke lært igen.",
-      "private": "Privat tilstand er aktiv: intet nyt bliver husket."
+      "private": "Bragnan er indstillet til at huske intet for nu, i Hukommelse."
     },
     "export": "Eksport",
     "import": "Import",
@@ -1992,7 +2013,7 @@
       "title": "Anmodninger arkiveret af sig selv",
       "about": "Du skriver; Bragnan finder ud af, hvad det handler om. Efter et spørgsmål om din ferie går et om din bil til emnet for din bil, selv med feriekortet åbent. Boblen fortæller, hvor en anmodning endte, med en knap til at fortryde det. Et fastgjort emne beholder, hvad du skriver i det.",
       "label": "Når en anmodning handler om noget andet",
-      "value_instance": "Som denne Bragnan gør",
+      "value_instance": "Hvad dine administratorer valgte",
       "value_auto": "Flyt det og fortæl mig",
       "value_propose": "Foreslå det først",
       "value_off": "Flyt det aldrig",
@@ -5280,7 +5301,7 @@
       "accepted": "Færdig.",
       "refused": "Færdigheden forbliver som den er.",
       "usesTitle": "Hvordan det går",
-      "usesIntro": "De forespørgsler, der brugte denne færdighed. Forespørgsler foretaget i privat tilstand tælles ikke med.",
+      "usesIntro": "Anmodningerne, der brugte denne færdighed. Private anmodninger tælles ikke.",
       "notUsed": "Ingen forespørgsel har brugt den endnu.",
       "followed": "Brugt",
       "worked": "Forespørgsler, der gik godt",
@@ -6982,7 +7003,7 @@
       },
       "reasons": {
         "person": "Du satte læsningen på pause.",
-        "private_mode": "Privat tilstand er aktiveret: intet læres, før du slår den fra og genoptager.",
+        "private_mode": "Bragnan er indstillet til at huske intet for nu: slå det fra i Hukommelse, og fortsæt derefter.",
         "budget": "En forbrugsgrænse blev nået. Forhøj den i Min Bragnan, Budgetter, eller genoptag senere.",
         "no_model": "Ingen model kan læse lige nu. Tjek Min Bragnan, Modeller, og genoptag derefter.",
         "failing": "Flere dele i træk kunne ikke læses. Tjek din modeludbyder, og genoptag derefter."
@@ -9337,6 +9358,12 @@
         "value_168": "7 dage",
         "value_720": "30 dage"
       },
+      "private_listed": {
+        "name": "Private samtaler på listen",
+        "about": "Om en privat samtale er på listen over anmodninger ved siden af sfæren, indtil den slettes, med den tid, den har tilbage. Hver person kan skjule deres.",
+        "value_on": "Vist, medmindre personen skjuler dem",
+        "value_off": "Skjult for alle; de forbliver i hukommelsen, indtil de slettes"
+      },
       "learning": {
         "name": "Læring fra anmodninger",
         "about": "Efter en vanskelig anmodning kan Bragnan skrive, hvad der fungerede som en færdighed for den pågældende person, og rette en færdighed, der ikke fungerede. Hver person kan vælge at blive spurgt først eller slet ikke at lære.",
@@ -9917,8 +9944,8 @@
       "blank": "Send privat, uden noget om dig"
     },
     "about": {
-      "with_memory": "Bragnan svarer med hvad det ved om dig, husker intet fra denne samtale, og viser den ikke på nogen liste.",
-      "blank": "Modellen får intet om dig: intet navn, ingen hukommelse, ingen filer, ingen kalender. Bragnan husker intet fra denne samtale, og viser den ikke på nogen liste."
+      "with_memory": "Bragnan svarer med, hvad det ved om dig, og husker intet fra denne samtale.",
+      "blank": "Modellen får intet om dig: intet navn, ingen hukommelse, ingen filer, ingen kalender. Bragnan husker intet fra denne samtale."
     },
     "goes": "Samtalen slettes {time} efter dens sidste besked.",
     "limits": "Udbyderen af modellen modtager stadig dine beskeder. Hvad Bragnan laver eller sender på dit ord forbliver, og det samme gør de filer, du vedhæfter.",
@@ -9956,12 +9983,16 @@
       "last_asked": "Seneste anmodning",
       "first_asked": "Første anmodning",
       "title": "Navn",
-      "requests": "Antal anmodninger"
+      "requests": "Antal anmodninger",
+      "tokens": "Tokens",
+      "cost": "Omkostning"
     },
     "columns": {
       "title": "Emne",
       "state": "Status",
       "requests": "Anmodninger",
+      "tokens": "Tokens",
+      "cost": "Omkostning",
       "first_asked": "Første anmodning",
       "last_asked": "Seneste anmodning"
     },
@@ -9985,6 +10016,8 @@
     "stopping": "Stopper…",
     "stop": "Stop",
     "stopped": "Du stoppede denne søgning.",
-    "findFailed": "Søgningen kunne ikke afsluttes"
+    "findFailed": "Søgningen kunne ikke afsluttes",
+    "tokens": "{count, plural, one {# token} other {# tokens}} læst og skrevet, hjælpere inkluderet",
+    "noCost": "Ingen omkostning er kendt: modellen er gratis eller har ingen pris i Bragnan."
   }
 }

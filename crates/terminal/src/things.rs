@@ -147,6 +147,8 @@ pub enum TopicSort {
     FirstAsked,
     Title,
     Requests,
+    Tokens,
+    Cost,
 }
 
 pub async fn topics_asked(
@@ -162,6 +164,8 @@ pub async fn topics_asked(
         TopicSort::FirstAsked => "first_asked",
         TopicSort::Title => "title",
         TopicSort::Requests => "requests",
+        TopicSort::Tokens => "tokens",
+        TopicSort::Cost => "cost",
     };
     let ascending = (sort == TopicSort::Title) != reverse;
     let q = if words.is_empty() {
@@ -182,6 +186,8 @@ pub async fn topics_asked(
                 when(t, "asked_at"),
                 clean(text(t, "state")),
                 t["requests"].to_string(),
+                t["tokens"].to_string(),
+                format!("{:.4}", t["cost_micros"].as_f64().unwrap_or_default() / 1e6),
                 short(text(t, "title"), 40),
                 short(text(t, "question"), 50),
             ]
@@ -190,7 +196,16 @@ pub async fn topics_asked(
     let (shown, total) = (table.len(), all["total"].as_u64().unwrap_or_default());
     out.list(
         &all,
-        &["ID", "LAST", "STATE", "REQUESTS", "TOPIC", "LAST REQUEST"],
+        &[
+            "ID",
+            "LAST",
+            "STATE",
+            "REQUESTS",
+            "TOKENS",
+            "COST",
+            "TOPIC",
+            "LAST REQUEST",
+        ],
         table,
         "No topic.",
     );
@@ -227,7 +242,11 @@ pub async fn search_requests(client: &mut Client, words: &str, limit: u32, out: 
 /// Asks the assistant to look for a request; its own answer is the list.
 pub async fn find_requests(client: &mut Client, said: &str) -> Result<String> {
     let made = client
-        .call(Method::POST, "/api/v1/runs/find", Some(&json!({ "question": said })))
+        .call(
+            Method::POST,
+            "/api/v1/runs/find",
+            Some(&json!({ "question": said })),
+        )
         .await?;
     Ok(text(&made["run"], "id").to_owned())
 }

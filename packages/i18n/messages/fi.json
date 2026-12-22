@@ -545,6 +545,22 @@
         "until": "Asti {date}.",
         "takeBack": "Peru",
         "takeBackOf": "Peru: {action}"
+      },
+      "find": {
+        "words": "Etsi toimintoa",
+        "example": "esim. sähköposti, poista, kalenteri",
+        "subject": "Aihe",
+        "risk": "Riski",
+        "now": "Mitä tapahtuu nyt",
+        "any": "Kaikki",
+        "allow": "Toimii itsestään",
+        "ask": "Kysyy sinulta ensin",
+        "deny": "Estetty",
+        "yours": "Vain muuttamasi säännöt",
+        "count": "{count, plural, one {# toiminto} other {# toimintoa}}",
+        "yoursCount": "{count, plural, one {# sääntösi} other {# sääntöäsi}}",
+        "clear": "Näytä kaikki",
+        "none": "Yksikään toiminto ei täsmää."
       }
     },
     "profiles": {
@@ -1770,7 +1786,12 @@
       }
     },
     "search": "Etsi pyyntöä",
-    "all": "Näytä kaikki pyynnöt"
+    "all": "Näytä kaikki pyynnöt",
+    "private": {
+      "gone": "Poistetaan {time}",
+      "show": "Näytä yksityiset keskustelut tässä",
+      "hide": "Piilota yksityiset keskustelut tässä"
+    }
   },
   "answer": {
     "title": "Vastaus",
@@ -1896,9 +1917,9 @@
       "lexical": "Haku sanojen perusteella"
     },
     "private": {
-      "label": "Yksityinen tila",
+      "label": "Ei muisteta mitään toistaiseksi",
       "on": "Koko tilillesi: mitään ei muisteta, ja sillä välin kirjoitettu poistetaan päivän kuluttua. Se, mitä Bragnan jo tietää sinusta, käytetään edelleen.",
-      "off": "Bragnan oppii keskusteluistasi."
+      "off": "Bragnan oppii keskusteluistasi. Ota tämä käyttöön keskeyttääksesi sen kaikissa keskusteluissa. Vain yhden keskustelun osalta lähetä se yksityisesti: valikko lähetä-painikkeen vieressä."
     },
     "memories": {
       "title": "Mitä Bragnan tietää",
@@ -1973,7 +1994,7 @@
       "superseded": "Päivitetty; edellinen versio säilyy historiana.",
       "conflict": "Tallennettu; se on ristiriidassa jonkin muun kanssa, katso “Tarkistettava”.",
       "forgotten": "Pyysit unohtamaan tämän aiemmin, joten sitä ei opittu uudelleen.",
-      "private": "Yksityinen tila on päällä: mitään uutta ei muisteta."
+      "private": "Bragnan on asetettu olemaan muistamatta mitään toistaiseksi Muistissa."
     },
     "export": "Vie",
     "import": "Tuo",
@@ -1992,7 +2013,7 @@
       "title": "Pyynnöt arkistoituvat itsestään",
       "about": "Kirjoitat; Bragnan löytää, mistä se kertoo. Kun kysyt lomastasi, autoasi koskeva kysymys menee autosi aiheeseen, vaikka lomasi kortti olisi auki. Kupla kertoo, minne pyyntö meni, ja siinä on peruutuspainike. Kiinnitetty aihe säilyttää siihen kirjoittamasi.",
       "label": "Kun pyyntö koskee jotain muuta",
-      "value_instance": "Kuten tämä Bragnan tekee",
+      "value_instance": "Mitä ylläpitäjät valitsivat",
       "value_auto": "Siirrä se ja kerro minulle",
       "value_propose": "Ehdota sitä ensin",
       "value_off": "Älä koskaan siirrä sitä",
@@ -5280,7 +5301,7 @@
       "accepted": "Valmis.",
       "refused": "Taito pysyy ennallaan.",
       "usesTitle": "Kulku",
-      "usesIntro": "Pyynnöt, jotka käyttivät tätä taitoa. Yksityisessä tilassa tehtyjä pyyntöjä ei lasketa.",
+      "usesIntro": "Pyynnöt, jotka käyttivät tätä taitoa. Yksityisiä pyyntöjä ei lasketa.",
       "notUsed": "Yksikään pyyntö ei ole vielä käyttänyt sitä.",
       "followed": "Käytetty",
       "worked": "Pyynnöt, jotka menivät hyvin",
@@ -6982,7 +7003,7 @@
       },
       "reasons": {
         "person": "Keskeytit lukemisen.",
-        "private_mode": "Yksityinen tila on päällä: mitään ei opita ennen kuin poistat sen käytöstä ja jatkat.",
+        "private_mode": "Bragnan on asetettu olemaan muistamatta mitään toistaiseksi: poista se käytöstä Muistissa ja jatka sitten.",
         "budget": "Kulutusraja saavutettiin. Nosta sitä kohdassa Oma Bragnan, Budjetit, tai jatka myöhemmin.",
         "no_model": "Mikään malli ei pysty lukemaan juuri nyt. Tarkista kohta Oma Bragnan, Mallit, ja jatka sitten.",
         "failing": "Useita osia peräkkäin ei voitu lukea. Tarkista mallipalveluntarjoajasi ja jatka sitten."
@@ -9337,6 +9358,12 @@
         "value_168": "7 päivää",
         "value_720": "30 päivää"
       },
+      "private_listed": {
+        "name": "Yksityiset keskustelut listassa",
+        "about": "Näkyykö yksityinen keskustelu pyyntöjen listalla pallon vieressä, kunnes se poistetaan, ja jäljellä oleva aika. Jokainen voi piilottaa omansa.",
+        "value_on": "Näkyvissä, ellei henkilö piilota niitä",
+        "value_off": "Piilotettu kaikilta; ne pysyvät muistissa, kunnes ne poistetaan"
+      },
       "learning": {
         "name": "Oppiminen pyynnöistä",
         "about": "Vaikean pyynnön jälkeen Bragnan voi kirjoittaa toimineen osan henkilön taitona ja korjata taidon, joka ei toiminut. Jokainen voi valita, kysytäänkö ensin vai ei opita lainkaan.",
@@ -9917,8 +9944,8 @@
       "blank": "Lähetä yksityisesti, ilman mitään sinusta"
     },
     "about": {
-      "with_memory": "Bragnan vastaa sillä mitä se tietää sinusta, ei muista tästä keskustelusta mitään, eikä näytä sitä missään listassa.",
-      "blank": "Malli ei saa mitään tietoa sinusta: ei nimeä, ei muistia, ei tiedostoja, ei kalenteria. Bragnan ei muista tästä keskustelusta mitään, eikä näytä sitä missään listassa."
+      "with_memory": "Bragnan vastaa tietämiensä perusteella sinusta, eikä muista mitään tästä keskustelusta.",
+      "blank": "Malli ei saa mitään tietoa sinusta: ei nimeä, ei muistia, ei tiedostoja, ei kalenteria. Bragnan ei muista mitään tästä keskustelusta."
     },
     "goes": "Keskustelu poistetaan {time} viimeisen viestin jälkeen.",
     "limits": "Mallin tarjoaja saa edelleen viestisi. Se mitä Bragnan luo tai lähettää käskystäsi säilyy, samoin kuin liittämäsi tiedostot.",
@@ -9956,12 +9983,16 @@
       "last_asked": "Viimeisin pyyntö",
       "first_asked": "Ensimmäinen pyyntö",
       "title": "Nimi",
-      "requests": "Pyyntöjen määrä"
+      "requests": "Pyyntöjen määrä",
+      "tokens": "Tokenit",
+      "cost": "Kustannus"
     },
     "columns": {
       "title": "Aihe",
       "state": "Tila",
       "requests": "Pyynnöt",
+      "tokens": "Tokenit",
+      "cost": "Kustannus",
       "first_asked": "Ensimmäinen pyyntö",
       "last_asked": "Viimeisin pyyntö"
     },
@@ -9985,6 +10016,8 @@
     "stopping": "Pysäytetään…",
     "stop": "Pysäytä",
     "stopped": "Pysäytit tämän haun.",
-    "findFailed": "Haku ei voinut päättyä"
+    "findFailed": "Haku ei voinut päättyä",
+    "tokens": "{count, plural, one {# tokeni} other {# tokenia}} luettu ja kirjoitettu, avustajat mukaan lukien",
+    "noCost": "Kustannusta ei tunneta: malli on ilmainen tai sillä ei ole hintaa Bragnanissa."
   }
 }

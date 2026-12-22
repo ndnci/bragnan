@@ -72,6 +72,7 @@
     "openLabel": "“{title}” açın: {state}",
     "new": "Yeni sorğu",
     "putAway": "“{title}” kənara qoyun",
+    "gone": "Silinəcək: {time}",
     "step": "Addım {at} / {count}: {title}",
     "state": {
       "queued": "Öz növbəsini gözləyir",
@@ -331,8 +332,8 @@
   "private": {
     "start": "Şəxsi",
     "about": {
-      "with_memory": "Bragnan sizin haqqınızda bildikləri ilə cavab verir, bu söhbətdən heç nəyi xatırlamır və onu heç bir siyahıda göstərmir.",
-      "blank": "Model sizin haqqınızda heç nə əldə etmir: ad, yaddaş, fayl, təqvim yoxdur. Bragnan bu söhbəti heç nəyi xatırlamır və onu heç bir siyahıda göstərmir."
+      "with_memory": "Bragnan sizin haqqınızda bildikləri ilə cavab verir və bu söhbətdən heç nə xatırlamır.",
+      "blank": "Model sizin haqqınızda heç nə bilmir: nə ad, nə yaddaş, nə fayllar, nə təqvim. Bragnan bu söhbətdən heç nə xatırlamır."
     },
     "goes": "Söhbət son mesajından {time} sonra silinir.",
     "limits": "Modelin təminatçısı hələ də mesajlarınızı alır. Bragnanın sizin sözünüzlə yaratdığı və ya göndərdiyi şeylər qalır, əlavə etdiyiniz fayllar da qalır.",

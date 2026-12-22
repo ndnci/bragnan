@@ -545,6 +545,22 @@
         "until": "{date} tarixinə qədər.",
         "takeBack": "Geri götür",
         "takeBackOf": "Geri götür: {action}"
+      },
+      "find": {
+        "words": "Bir əməliyyat tap",
+        "example": "məsələn, e-poçt, sil, təqvim",
+        "subject": "Mövzu",
+        "risk": "Risk",
+        "now": "İndi nə baş verir",
+        "any": "Hamısı",
+        "allow": "Öz-özünə işləyir",
+        "ask": "Əvvəlcə sizdən soruşur",
+        "deny": "Bloklanıb",
+        "yours": "Yalnız dəyişdirdiyiniz qaydalar",
+        "count": "{count, plural, one {# əməliyyat} other {# əməliyyat}}",
+        "yoursCount": "{count, plural, one {# qaydanız} other {# qaydanız}}",
+        "clear": "Hər şeyi göstər",
+        "none": "Heç bir əməliyyat uyğun gəlmir."
       }
     },
     "profiles": {
@@ -1770,7 +1786,12 @@
       }
     },
     "search": "Sorğu tap",
-    "all": "Bütün sorğulara bax"
+    "all": "Bütün sorğulara bax",
+    "private": {
+      "gone": "Silinəcək: {time}",
+      "show": "Şəxsi söhbətləri burada göstər",
+      "hide": "Şəxsi söhbətləri burada gizlət"
+    }
   },
   "answer": {
     "title": "Cavab",
@@ -1896,9 +1917,9 @@
       "lexical": "Sözlərə görə axtar"
     },
     "private": {
-      "label": "Şəxsi rejim",
+      "label": "Hələlik heç nəyi xatırlamayın",
       "on": "Bütün hesabınız üçün: heç nə yadda saxlanılmır və bu müddətdə yazılanlar bir gündən sonra silinir. Bragnanın sizin haqqınızda artıq bildikləri hələ də istifadə olunur.",
-      "off": "Bragnan söhbətlərinizdən öyrənir."
+      "off": "Bragnan söhbətlərinizdən öyrənir. Bunu yandırmaqla, hamısı üçün öyrənməni dayandırın. Yalnız bir söhbət üçün, onu özəl olaraq göndərin: göndər düyməsinin yanındakı menyu."
     },
     "memories": {
       "title": "Bragnan nə bilir",
@@ -1973,7 +1994,7 @@
       "superseded": "Yeniləndi; əvvəlki versiya tarixçədə saxlanılır.",
       "conflict": "Saxlanıldı; başqa bir şeylə ziddiyyət təşkil edir, “Nəzərdən keçiriləcək” bölməsinə baxın.",
       "forgotten": "Bunu daha əvvəl unutmağı istədiniz, ona görə təkrar öyrənilmədi.",
-      "private": "Şəxsi rejim aktivdir: yeni heç nə yadda saxlanılmır."
+      "private": "Bragnan, Yaddaşda hələlik heç nəyi xatırlamamaq üçün təyin edilib."
     },
     "export": "İxrac et",
     "import": "İdxal et",
@@ -1992,7 +2013,7 @@
       "title": "Öz-özünə fayllanan sorğular",
       "about": "Siz yazırsınız; Bragnan bunun nə haqqında olduğunu tapır. Tətilləriniz haqqında sualdan sonra, avtomobiliniz haqqında olan sual avtomobiliniz mövzusuna gedir, hətta tətilləriniz kartı açıq olsa belə. Baloncuk sorğunun hara getdiyini göstərir, geri qaytarma düyməsi ilə. Sabitlənmiş mövzu içində yazdıqlarınızı saxlayır.",
       "label": "Bir sorğu başqa bir şey haqqında olduqda",
-      "value_instance": "Bu Bragnanın etdiyi kimi",
+      "value_instance": "Administratorlarınızın seçdiyi",
       "value_auto": "Onu köçür və mənə de",
       "value_propose": "Əvvəlcə təklif et",
       "value_off": "Heç vaxt köçürmə",
@@ -5280,7 +5301,7 @@
       "accepted": "Tamamlandı.",
       "refused": "Bacarıq olduğu kimi qalır.",
       "usesTitle": "Necə gedir",
-      "usesIntro": "Bu bacarıqdan istifadə edən sorğular. Şəxsi rejimdə edilən sorğular sayılmır.",
+      "usesIntro": "Bu bacarığı istifadə edən sorğular. Özəl sorğular sayılmır.",
       "notUsed": "Hələ heç bir sorğu ondan istifadə etməyib.",
       "followed": "İstifadə olunub",
       "worked": "Uğurlu sorğular",
@@ -6982,7 +7003,7 @@
       },
       "reasons": {
         "person": "Siz oxumanı dayandırdınız.",
-        "private_mode": "Şəxsi rejim aktivdir: onu söndürüb davam edənə qədər heç nə öyrənilmir.",
+        "private_mode": "Bragnan hələlik heç nəyi xatırlamamaq üçün təyin edilib: bunu Yaddaşda söndürün, sonra davam edin.",
         "budget": "Xərc limitinə çatıldı. Onu Mənim Bragnan, Büdcələr bölməsində artırın və ya daha sonra davam edin.",
         "no_model": "Hal-hazırda heç bir model oxuya bilmir. Mənim Bragnan, Modellər bölməsini yoxlayın, sonra davam edin.",
         "failing": "Ardıcıl bir neçə hissə oxuna bilmədi. Model provayderinizi yoxlayın, sonra davam edin."
@@ -9337,6 +9358,12 @@
         "value_168": "7 gün",
         "value_720": "30 gün"
       },
+      "private_listed": {
+        "name": "Siyahıdakı şəxsi söhbətlər",
+        "about": "Şəxsi söhbətin silinənə qədər sferanın yanındakı sorğu siyahısında olub-olmaması, qalan vaxtı ilə birlikdə. Hər kəs özününkünü gizlədə bilər.",
+        "value_on": "Göstərilir, şəxs onları gizlətməyibsə",
+        "value_off": "Hər kəs üçün gizlidir; silinənə qədər Yaddaşda qalırlar"
+      },
       "learning": {
         "name": "Sorğulardan öyrənmə",
         "about": "Çətin bir sorğudan sonra Bragnan işləyən bacarığı həmin şəxsin bacarığı kimi yaza və işləməyən bacarığı düzəldə bilər. Hər bir şəxs əvvəlcə soruşulmağı və ya ümumiyyətlə öyrənməməyi seçə bilər.",
@@ -9917,8 +9944,8 @@
       "blank": "Sizin haqqınızda heç nə olmadan şəxsi göndər"
     },
     "about": {
-      "with_memory": "Bragnan sizin haqqınızda bildikləri ilə cavab verir, bu söhbətdən heç nə xatırlamır və onu heç bir siyahıda göstərmir.",
-      "blank": "Model sizin haqqınızda heç nə əldə etmir: ad, yaddaş, fayl, təqvim yoxdur. Bragnan bu söhbətdən heç nə xatırlamır və onu heç bir siyahıda göstərmir."
+      "with_memory": "Bragnan sizin haqqınızda bildikləri ilə cavab verir və bu söhbətdən heç nəyi xatırlamır.",
+      "blank": "Model sizin haqqınızda heç nə əldə etmir: ad yox, yaddaş yox, fayl yox, təqvim yox. Bragnan bu söhbətdən heç nəyi xatırlamır."
     },
     "goes": "Söhbət son mesajından {time} sonra silinir.",
     "limits": "Modelin təminatçısı hələ də mesajlarınızı alır. Bragnanın sizin sözünüzlə yaratdığı və ya göndərdiyi şeylər qalır, əlavə etdiyiniz fayllar da.",
@@ -9956,12 +9983,16 @@
       "last_asked": "Son sorğu",
       "first_asked": "İlk sorğu",
       "title": "Ad",
-      "requests": "Sorğuların sayı"
+      "requests": "Sorğuların sayı",
+      "tokens": "Tokenlər",
+      "cost": "Xərc"
     },
     "columns": {
       "title": "Mövzu",
       "state": "Vəziyyət",
       "requests": "Sorğular",
+      "tokens": "Tokenlər",
+      "cost": "Xərc",
       "first_asked": "İlk sorğu",
       "last_asked": "Son sorğu"
     },
@@ -9985,6 +10016,8 @@
     "stopping": "Dayandırılır…",
     "stop": "Dayandır",
     "stopped": "Siz bu axtarışı dayandırdınız.",
-    "findFailed": "Axtarış tamamlana bilmədi."
+    "findFailed": "Axtarış tamamlana bilmədi.",
+    "tokens": "{count, plural, one {# token} other {# token}} oxunub yazıldı, köməkçilər daxil olmaqla",
+    "noCost": "Xərc məlum deyil: model pulsuzdur və ya Bragnanda qiyməti yoxdur."
   }
 }

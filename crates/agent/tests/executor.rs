@@ -727,7 +727,8 @@ async fn sensitive_tool_waits_for_approval_and_respects_the_answer() {
     assert!(exists(&db, rent).await);
     let a = pending_approval(&db, ada).await;
     assert_eq!((a.tool.as_str(), a.risk.as_str()), ("delete_task", "sensitive"));
-    assert!(a.summary.starts_with("Delete a task"));
+    // The card names the task, not its identifier.
+    assert_eq!(a.summary, "Delete a task: Pay the rent");
     assert!(
         event_types(&db, ada, run.id)
             .await

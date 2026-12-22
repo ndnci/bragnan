@@ -702,8 +702,8 @@ impl Tool for DeleteEvent {
         })
     }
 
-    fn approval_note<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, Option<String>> {
-        Box::pin(async move { note(ctx, args).await.map(|n| format!("Deletes {n}")) })
+    fn approval_about<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, Option<String>> {
+        Box::pin(note(ctx, args))
     }
 }
 

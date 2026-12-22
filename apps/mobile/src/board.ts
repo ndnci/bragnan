@@ -89,7 +89,8 @@ export function useFoundRequests(words: string) {
 }
 
 /** What opening a request needs to know: a card has it, and so has a request that was found. */
-export type Opened = Pick<RequestCard, "run_id" | "conversation_id" | "context_id"> & { title: string };
+export type Opened = Pick<RequestCard, "run_id" | "conversation_id" | "context_id"> &
+  Partial<Pick<RequestCard, "private">> & { title: string };
 
 /** Takes a card away at once; it comes back if the instance refuses. */
 export function usePutAway() {

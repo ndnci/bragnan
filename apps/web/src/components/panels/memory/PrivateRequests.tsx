@@ -1,33 +1,28 @@
 "use client";
 
 import { ActionIcon, Button, Tooltip } from "@mantine/core";
-import { IconArrowUpRight, IconSpy, IconTrash } from "@tabler/icons-react";
+import { IconArrowUpRight, IconTrash } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import { useDeletePrivate, usePrivateRequests } from "@/lib/api";
+import { usePrivateRequests } from "@/lib/api";
 import { useUi } from "@/lib/store";
+import type { Private } from "@/lib/requestLimits";
 import { useRelativeTime } from "@/lib/time";
-import { confirmAction } from "../../Confirm";
-import { useNotify } from "../ui";
+import { PrivateIcon } from "../../PrivateIcon";
+import { useForgetPrivate } from "../../useForgetPrivate";
 
 /** The private conversations that are still there: open one again, or delete them before their time. */
 export function PrivateRequests() {
   const t = useTranslations("private");
   const list = usePrivateRequests().data?.conversations ?? [];
-  const remove = useDeletePrivate();
+  const forget = useForgetPrivate();
   const go = useUi((s) => s.go);
   const ago = useRelativeTime();
-  const notify = useNotify();
   if (list.length === 0) return null;
-  const forget = async (id: string | null) => {
-    if (!(await confirmAction({ message: t("deleteSure"), confirmLabel: t("deleteNow"), danger: true })))
-      return;
-    remove.mutate(id, { onError: notify.error });
-  };
   return (
     <section
       aria-label={t("left")}
       data-testid="private-left"
-      className="flex flex-col gap-2 rounded-xl border border-line p-3"
+      className="flex flex-col gap-3 rounded-2xl border border-line bg-bg p-4"
     >
       <div className="flex flex-wrap items-center gap-2">
         <span className="min-w-0 flex-1 text-sm font-medium">{t("left")}</span>
@@ -46,9 +41,9 @@ export function PrivateRequests() {
       <ul className="m-0 flex max-h-60 list-none flex-col gap-1 overflow-y-auto p-0">
         {list.map((c) => (
           <li key={c.conversation_id} className="flex items-center gap-2 text-xs">
-            <IconSpy size={14} className="shrink-0 text-accent" aria-hidden="true" />
+            <PrivateIcon how={c.private as Private} size={16} className="shrink-0 text-accent" />
             <span className="min-w-0 flex-1">
-              {t(`chip.${c.private as "with_memory" | "blank"}`)}
+              {t(`chip.${c.private as Private}`)}
               <span className="block text-muted">
                 {t("when", { last: ago(c.last_at), gone: ago(c.deleted_at) })}
               </span>

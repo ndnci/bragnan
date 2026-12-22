@@ -72,6 +72,7 @@
     "openLabel": "Avaa “{title}”: {state}",
     "new": "Uusi pyyntö",
     "putAway": "Laita “{title}” pois",
+    "gone": "Poistetaan {time}",
     "step": "Vaihe {at}/{count}: {title}",
     "state": {
       "queued": "Odottaa vuoroaan",
@@ -331,8 +332,8 @@
   "private": {
     "start": "Yksityinen",
     "about": {
-      "with_memory": "Bragnan vastaa sillä, mitä se tietää sinusta, ei muista mitään tästä keskustelusta, eikä näytä sitä missään listassa.",
-      "blank": "Malli ei saa mitään tietoa sinusta: ei nimeä, ei muistia, ei tiedostoja, ei kalenteria. Bragnan ei muista mitään tästä keskustelusta, eikä näytä sitä missään listassa."
+      "with_memory": "Bragnan vastaa sillä, mitä se tietää sinusta, eikä muista mitään tästä keskustelusta.",
+      "blank": "Malli ei saa mitään tietoa sinusta: ei nimeä, ei muistia, ei tiedostoja, ei kalenteria. Bragnan ei muista mitään tästä keskustelusta."
     },
     "goes": "Keskustelu poistetaan {time} viimeisen viestin jälkeen.",
     "limits": "Mallin tarjoaja vastaanottaa edelleen viestisi. Se, mitä Bragnan tekee tai lähettää käskystäsi, säilyy, samoin kuin liittämäsi tiedostot.",

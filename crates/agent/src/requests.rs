@@ -50,12 +50,15 @@ const LISTED: &str = "v.archived_at IS NULL AND v.private IS NULL AND r.input_me
 /// How the topics are sorted.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize, utoipa::ToSchema)]
 #[serde(rename_all = "snake_case")]
+#[schema(as = TopicSort)]
 pub enum Sort {
     #[default]
     LastAsked,
     FirstAsked,
     Title,
     Requests,
+    Tokens,
+    Cost,
 }
 
 #[derive(Debug, Clone, Default)]
@@ -82,6 +85,10 @@ pub struct Topic {
     pub question: String,
     pub state: String,
     pub requests: i64,
+    /// Read and written by the models, helpers included.
+    pub tokens: i64,
+    /// What they cost, in millionths of the instance currency unit.
+    pub cost_micros: i64,
     pub first_at: OffsetDateTime,
     pub asked_at: OffsetDateTime,
 }
@@ -110,6 +117,8 @@ pub async fn topics(tx: &mut Tx, q: &TopicsQuery) -> Result<Topics, Error> {
         Sort::FirstAsked => "first_at",
         Sort::Title => "lower(title)",
         Sort::Requests => "requests",
+        Sort::Tokens => "tokens",
+        Sort::Cost => "cost_micros",
     };
     let way = if q.ascending { "ASC" } else { "DESC" };
     #[derive(sqlx::FromRow)]
@@ -122,12 +131,19 @@ pub async fn topics(tx: &mut Tx, q: &TopicsQuery) -> Result<Topics, Error> {
         sqlx::query_as::<_, Row>(sqlx::AssertSqlSafe(format!(
             "WITH mine AS (
                SELECT {CARD} AS id, r.context_id, r.id AS run_id, r.conversation_id, r.created_at, m.content,
-                      {LIVE} AS live, r.status = 'waiting_user' AS waits, {STATE} AS state
+                      {LIVE} AS live, r.status = 'waiting_user' AS waits, {STATE} AS state,
+                      r.tokens_in + r.tokens_out + coalesce(h.tokens, 0) AS tokens,
+                      r.cost_micros + coalesce(h.cost, 0) AS cost
                FROM runs r JOIN conversations v ON v.id = r.conversation_id
                     JOIN messages m ON m.id = r.input_message_id
+                    -- Its helpers worked for it.
+                    LEFT JOIN (SELECT parent_run_id, sum(tokens_in + tokens_out) AS tokens, sum(cost_micros) AS cost
+                               FROM runs WHERE user_id = app_user() AND parent_run_id IS NOT NULL
+                               GROUP BY parent_run_id) h ON h.parent_run_id = r.id
                WHERE r.user_id = app_user() AND {ASKED} AND {LISTED}
              ), told AS (
-               SELECT id, count(*) AS requests, min(created_at) AS first_at, max(created_at) AS asked_at
+               SELECT id, count(*) AS requests, min(created_at) AS first_at, max(created_at) AS asked_at,
+                      sum(tokens)::bigint AS tokens, sum(cost)::bigint AS cost_micros
                FROM mine GROUP BY id
              ), lead AS (
                SELECT DISTINCT ON (id) * FROM mine ORDER BY id, live DESC, waits DESC, created_at DESC
@@ -135,7 +151,7 @@ pub async fn topics(tx: &mut Tx, q: &TopicsQuery) -> Result<Topics, Error> {
                SELECT l.id, l.context_id,
                       coalesce(c.title, left(regexp_replace(l.content, '\\s+', ' ', 'g'), 80)) AS title,
                       l.run_id, l.conversation_id, left(l.content, 300) AS question, l.state,
-                      t.requests, t.first_at, t.asked_at
+                      t.requests, t.tokens, t.cost_micros, t.first_at, t.asked_at
                FROM lead l JOIN told t USING (id) LEFT JOIN contexts c ON c.id = l.context_id
              )
              SELECT *, count(*) OVER () AS total FROM topic t
@@ -197,7 +213,8 @@ pub struct Found {
     pub created_at: OffsetDateTime,
 }
 
-const FOUND: &str = "r.id AS run_id, r.conversation_id, r.context_id, c.title, left(m.content, 300) AS question";
+const FOUND: &str =
+    "r.id AS run_id, r.conversation_id, r.context_id, c.title, left(m.content, 300) AS question";
 const FROM: &str = "runs r JOIN conversations v ON v.id = r.conversation_id
       JOIN messages m ON m.id = r.input_message_id LEFT JOIN contexts c ON c.id = r.context_id
       LEFT JOIN LATERAL (SELECT left(a.content, 50000) AS content FROM messages a
@@ -205,7 +222,12 @@ const FROM: &str = "runs r JOIN conversations v ON v.id = r.conversation_id
 
 /// The requests that hold every word, the last asked first.
 pub async fn search(tx: &mut Tx, s: &Search) -> Result<Vec<Found>, Error> {
-    let words: Vec<String> = s.words.split_whitespace().take(MAX_WORDS).map(str::to_owned).collect();
+    let words: Vec<String> = s
+        .words
+        .split_whitespace()
+        .take(MAX_WORDS)
+        .map(str::to_owned)
+        .collect();
     if words.is_empty() {
         return Ok(Vec::new());
     }
@@ -283,7 +305,13 @@ fn around(text: &str, words: &[String]) -> String {
         })
         .min()
         .unwrap_or(0);
-    let start = at.saturating_sub(BEFORE);
+    // From the beginning of a word, when there is one near.
+    let from = at.saturating_sub(BEFORE);
+    let start = if from == 0 {
+        0
+    } else {
+        (from..at).find(|i| chars[i - 1] == ' ').unwrap_or(from)
+    };
     let end = (start + LENGTH).min(chars.len());
     let line: String = chars[start..end].iter().collect();
     format!(
@@ -349,7 +377,11 @@ impl Tool for FindRequests {
                 .unwrap_or_default()
                 .trim()
                 .to_owned();
-            let limit = args.get("limit").and_then(Value::as_i64).unwrap_or(12).clamp(1, 30);
+            let limit = args
+                .get("limit")
+                .and_then(Value::as_i64)
+                .unwrap_or(12)
+                .clamp(1, 30);
             let since = day(&args, "since")?;
             let before = day(&args, "until")?.map(|d| d + time::Duration::days(1));
             let mut tx = ctx.db.scoped(ctx.scope).await?;
@@ -364,9 +396,14 @@ impl Tool for FindRequests {
             )
             .await?;
             // Then what says the same with other words.
-            let near =
-                bragnan_memory::search::messages(&mut tx, ctx.embedder.as_deref(), &words, Some(ctx.run_id), 40)
-                    .await?;
+            let near = bragnan_memory::search::messages(
+                &mut tx,
+                ctx.embedder.as_deref(),
+                &words,
+                Some(ctx.run_id),
+                40,
+            )
+            .await?;
             let ids: Vec<Uuid> = near.iter().map(|m| m.id).collect();
             for f in of_messages(&mut tx, &ids, since, before).await? {
                 if found.len() < limit as usize && !found.iter().any(|g| g.run_id == f.run_id) {
@@ -411,12 +448,19 @@ mod tests {
 
     #[test]
     fn an_excerpt_is_cut_around_the_word_found() {
-        let long = format!("{} The Tyres\nof the car {}", "word ".repeat(60), "more ".repeat(60));
+        let long = format!(
+            "{} The Tyres\nof the car {}",
+            "word ".repeat(60),
+            "more ".repeat(60)
+        );
         let cut = around(&long, &["tyres".into()]);
         assert!(cut.contains("The Tyres of the car"), "{cut}");
         assert!(cut.starts_with('…') && cut.ends_with('…'));
         assert!(cut.chars().count() <= 242);
-        assert_eq!(around("Été à İzmir", &["été".into()]), "Été à İzmir");
+        // Never from the middle of a word.
+        let cut = around(&format!("{} tyres", "abcdefgh ".repeat(20)), &["tyres".into()]);
+        assert!(cut.starts_with("…abcdefgh "), "{cut}");
+        assert_eq!(around("İ, Été", &["été".into()]), "İ, Été");
         assert_eq!(around("short", &["absent".into()]), "short");
         assert_eq!(around("", &["a".into()]), "");
     }

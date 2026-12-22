@@ -67,7 +67,7 @@ export function TopicNote({ filed, runId }: { filed: RoutedContext; runId: strin
           </ActionIcon>
         </Tooltip>
       </div>
-      <div className="flex flex-wrap items-center gap-1">
+      <div className="flex flex-wrap items-center gap-1.5 ps-[22px]">
         <Button
           size="compact-xs"
           variant="light"
@@ -87,6 +87,7 @@ export function TopicNote({ filed, runId }: { filed: RoutedContext; runId: strin
           runId={runId}
           current={filed.id}
           label={t("other")}
+          light
           onMoved={(c) => moved(c.context_id)}
         />
       </div>

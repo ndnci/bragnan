@@ -74,7 +74,9 @@ async fn answered(db: &Db, run: &Run, answer: &str, days: i32) {
 async fn list(db: &Db, scope: Scope, q: TopicsQuery) -> (i64, Vec<String>) {
     let mut tx = db.scoped(scope).await.unwrap();
     let limit = if q.limit == 0 { 50 } else { q.limit };
-    let found = requests::topics(&mut tx, &TopicsQuery { limit, ..q }).await.unwrap();
+    let found = requests::topics(&mut tx, &TopicsQuery { limit, ..q })
+        .await
+        .unwrap();
     (found.total, found.topics.into_iter().map(|t| t.title).collect())
 }
 
@@ -94,7 +96,10 @@ async fn every_topic_is_in_one_list_sorted_and_searched() {
     let db = fresh_db().await;
     let ada = seed(&db, Uuid::now_v7(), "ada@example.test", true).await;
     let bob = seed(&db, Uuid::now_v7(), "bob@example.test", true).await;
-    let (trip, car) = (topic(&db, ada, "Trip to Lisbon").await, topic(&db, ada, "Car").await);
+    let (trip, car) = (
+        topic(&db, ada, "Trip to Lisbon").await,
+        topic(&db, ada, "Car").await,
+    );
     let old = ask(&db, ada, "Where do I sleep in Alfama?", about(trip)).await;
     answered(&db, &old, "In a guest house.", 400).await;
     let last = ask(&db, ada, "And 100% of the trams?", about(trip)).await;
@@ -114,15 +119,30 @@ async fn every_topic_is_in_one_list_sorted_and_searched() {
     ask(&db, bob, "Tyres of somebody else", StartRun::default()).await;
 
     let all = list(&db, ada, TopicsQuery::default()).await;
-    assert_eq!(all, (3, vec!["Compare two phones".into(), "Car".into(), "Trip to Lisbon".into()]));
+    assert_eq!(
+        all,
+        (
+            3,
+            vec!["Compare two phones".into(), "Car".into(), "Trip to Lisbon".into()]
+        )
+    );
     let by = |sort, ascending| TopicsQuery {
         sort,
         ascending,
         ..Default::default()
     };
-    assert_eq!(list(&db, ada, by(Sort::Title, true)).await.1, ["Car", "Compare two phones", "Trip to Lisbon"]);
-    assert_eq!(list(&db, ada, by(Sort::Requests, false)).await.1[0], "Trip to Lisbon");
-    assert_eq!(list(&db, ada, by(Sort::FirstAsked, true)).await.1[0], "Trip to Lisbon");
+    assert_eq!(
+        list(&db, ada, by(Sort::Title, true)).await.1,
+        ["Car", "Compare two phones", "Trip to Lisbon"]
+    );
+    assert_eq!(
+        list(&db, ada, by(Sort::Requests, false)).await.1[0],
+        "Trip to Lisbon"
+    );
+    assert_eq!(
+        list(&db, ada, by(Sort::FirstAsked, true)).await.1[0],
+        "Trip to Lisbon"
+    );
 
     // A page, and past the last one: how many there are is said each time.
     let page = |offset| TopicsQuery {
@@ -146,7 +166,10 @@ async fn every_topic_is_in_one_list_sorted_and_searched() {
         states: states.to_vec(),
         ..Default::default()
     };
-    assert_eq!(list(&db, ada, at(&[CardState::Queued])).await.1, ["Compare two phones"]);
+    assert_eq!(
+        list(&db, ada, at(&[CardState::Queued])).await.1,
+        ["Compare two phones"]
+    );
     assert_eq!(list(&db, ada, at(&[CardState::Done])).await.0, 2);
 
     // A request, by the words of its question, its answer and its topic.
@@ -226,11 +249,25 @@ async fn cards_kept_for_good_are_given_part_by_part() {
         .unwrap();
     let cards = async |keep, before, limit| {
         let mut tx = db.scoped(ada).await.unwrap();
-        board::cards(&mut tx, keep, Part { before, limit }).await.unwrap()
+        board::cards(
+            &mut tx,
+            keep,
+            Part {
+                before,
+                limit,
+                private: false,
+            },
+        )
+        .await
+        .unwrap()
     };
     let titles = |cards: &[board::Card]| cards.iter().map(|c| c.title.clone()).collect::<Vec<_>>();
     let first = cards(board::FOREVER, None, 3).await;
-    assert_eq!(titles(&first), ["Four", "Three", "Long"], "what is at work is always among the first");
+    assert_eq!(
+        titles(&first),
+        ["Four", "Three", "Long"],
+        "what is at work is always among the first"
+    );
     let rest = cards(board::FOREVER, Some(first[1].asked_at), 3).await;
     assert_eq!(titles(&rest), ["Two", "One"]);
     // Three months, and a day.
@@ -284,7 +321,7 @@ async fn the_assistant_looks_for_a_request_and_leaves_nothing() {
     .await
     .unwrap();
     let steps: Vec<(String, String, String)> = sqlx::query_as(
-        "SELECT tool, status::text, coalesce(result::text, '') FROM run_steps
+        "SELECT tool, status::text, coalesce(tool_result::text, '') FROM run_steps
          WHERE run_id = $1 AND kind = 'tool' ORDER BY created_at, id",
     )
     .bind(run.id)
@@ -293,11 +330,20 @@ async fn the_assistant_looks_for_a_request_and_leaves_nothing() {
     .unwrap();
     let looked = steps.iter().find(|s| s.0 == FIND_REQUESTS).expect("it looked");
     assert_eq!(looked.1, "succeeded", "{looked:?}");
-    assert!(looked.2.contains(&format!("/requests/{}", tyres.id)), "{looked:?}");
-    assert!(!steps.iter().any(|s| s.0 == "create_task" && s.1 == "succeeded"), "{steps:?}");
+    assert!(
+        looked.2.contains(&format!("/requests/{}", tyres.id)),
+        "{looked:?}"
+    );
+    assert!(
+        !steps.iter().any(|s| s.0 == "create_task" && s.1 == "succeeded"),
+        "{steps:?}"
+    );
 
     // In no list, not even that of the private conversations still there.
-    assert_eq!(list(&db, ada, TopicsQuery::default()).await, (1, vec!["Car".into()]));
+    assert_eq!(
+        list(&db, ada, TopicsQuery::default()).await,
+        (1, vec!["Car".into()])
+    );
     let mut tx = db.scoped(ada).await.unwrap();
     assert!(private::kept(&mut tx).await.unwrap().is_empty());
 }

@@ -113,17 +113,20 @@ export function UpdatesSettings() {
             />
             {on && (
               <div className="flex flex-col gap-2" role="status">
-                <p className="m-0">
-                  {s.checking
-                    ? t("checking")
-                    : latest
-                      ? s.releases.length > 1
-                        ? t("availableMany", { version: latest.version, count: s.releases.length })
-                        : t("available", { version: latest.version })
-                      : s.checked_at
-                        ? t("upToDate")
-                        : t("never")}
-                </p>
+                {/* A check that failed says nothing of being up to date: the reason is below. */}
+                {(s.checking || latest || !s.error) && (
+                  <p className="m-0">
+                    {s.checking
+                      ? t("checking")
+                      : latest
+                        ? s.releases.length > 1
+                          ? t("availableMany", { version: latest.version, count: s.releases.length })
+                          : t("available", { version: latest.version })
+                        : s.checked_at
+                          ? t("upToDate")
+                          : t("never")}
+                  </p>
+                )}
                 <p className="m-0 text-xs text-muted">
                   {t("channel", { channel: s.channel ?? "stable" })}
                   {s.checked_at &&
@@ -149,7 +152,6 @@ export function UpdatesSettings() {
           </div>
         )}
       </Card>
-      {s.enabled && <OptionCard id="updates" />}
       {p && <PlatformCard platform={p} />}
       {s.releases.map((r) => (
         <VersionCard
@@ -162,6 +164,7 @@ export function UpdatesSettings() {
         />
       ))}
       {latest && !s.manager && !p && <HowTo release={latest} current={s.current_version} />}
+      {s.enabled && <OptionCard id="updates" />}
     </div>
   );
 }

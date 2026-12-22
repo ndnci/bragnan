@@ -167,6 +167,8 @@ export default function Chat() {
     leave();
     const mine = opened.current;
     setConversation(card.conversation_id);
+    // It goes on as it began: private.
+    setSecret((card.private?.how as Private | undefined) ?? null);
     setHeld(card.context_id ? { id: card.context_id, title: card.title } : null);
     try {
       const topic = await unwrap(

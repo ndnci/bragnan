@@ -189,7 +189,9 @@ pub async fn for_call(tx: &mut Tx, run_id: Uuid, call_id: &str) -> Result<Option
 pub struct Said {
     /// The whole request in words, instead of the arguments.
     pub words: Option<String>,
-    /// Written after the arguments (ADR-0052).
+    /// What it is about, by its name, instead of arguments that are identifiers.
+    pub about: Option<String>,
+    /// Written before the arguments (ADR-0052).
     pub note: Option<String>,
 }
 
@@ -202,30 +204,84 @@ impl Said {
                 .opens(&bragnan_core::redact::redact_json(args))
                 .map(str::to_owned),
         };
-        let note = match words {
+        if words.is_some() {
+            return Self {
+                words,
+                ..Self::default()
+            };
+        }
+        let about = tool.approval_about(ctx, args).await;
+        let note = match about {
             Some(_) => None,
             None => tool.approval_note(ctx, args).await,
         };
-        Self { words, note }
+        Self { words, about, note }
+    }
+}
+
+/// Longest text of the arguments on a card.
+const SHOWN: usize = 600;
+
+/// The arguments as a person reads them: one on each line with its name, a single one alone.
+fn readable(args: &Value) -> String {
+    fn value(v: &Value) -> String {
+        match v {
+            Value::String(s) => s.clone(),
+            Value::Array(all) if all.iter().all(|v| !v.is_object() && !v.is_array()) => {
+                all.iter().map(value).collect::<Vec<_>>().join(", ")
+            }
+            other => other.to_string(),
+        }
+    }
+    let mut given: Vec<(&String, String)> = args
+        .as_object()
+        .into_iter()
+        .flatten()
+        .filter(|(_, v)| !v.is_null())
+        .map(|(name, v)| (name, value(v)))
+        .collect();
+    // A long text comes last: what is cut is never whom it goes to.
+    given.sort_by_key(|(_, v)| v.chars().count() > 120);
+    let text = match given.as_slice() {
+        [(_, one)] => one.clone(),
+        several => several
+            .iter()
+            .map(|(name, v)| format!("{}: {v}", name.replace('_', " ")))
+            .collect::<Vec<_>>()
+            .join("\n"),
+    };
+    bounded(text)
+}
+
+fn bounded(text: String) -> String {
+    if text.chars().count() > SHOWN {
+        text.chars().take(SHOWN).collect::<String>() + "…"
+    } else {
+        text
     }
 }
 
 /// Readable description of a call for the approval card: the tool's own words when it has some,
-/// else its title, the arguments (redacted and bounded) and its note.
+/// else its title, then what it is about, or the arguments (redacted and bounded) and its note. The
+/// clients that show the title themselves leave it out.
 pub fn describe(def: &ToolDef, args: &Value, said: &Said) -> (String, Value) {
     let redacted = bragnan_core::redact::redact_json(args);
+    let mask = |s: &str| bragnan_core::redact::mask_secret_lines(s).into_owned();
     if let Some(words) = &said.words {
-        return (
-            bragnan_core::redact::mask_secret_lines(words).into_owned(),
-            redacted,
-        );
+        return (mask(words), redacted);
     }
-    let mut shown = redacted.to_string();
-    if shown.chars().count() > 600 {
-        shown = shown.chars().take(600).collect::<String>() + "…";
+    if let Some(about) = &said.about {
+        return (format!("{}: {}", def.title, bounded(mask(about))), redacted);
     }
-    let note = said.note.as_ref().map(|n| format!(" — {n}")).unwrap_or_default();
-    (format!("{}: {shown}{note}", def.title), redacted)
+    let shown = readable(&redacted);
+    let apart = if shown.contains('\n') { "\n" } else { " " };
+    let what = match &said.note {
+        Some(note) if shown.is_empty() => format!(": {note}"),
+        Some(note) => format!(": {note}\n{shown}"),
+        None if shown.is_empty() => String::new(),
+        None => format!(":{apart}{shown}"),
+    };
+    (format!("{}{what}", def.title), redacted)
 }
 
 /// A call to ask about.
@@ -670,5 +726,58 @@ impl Handler for ExpireApprovals {
                 .map_err(|e| JobError::Retryable(e.to_string()))?;
             Ok(())
         })
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod tests {
+    use super::*;
+    use crate::tools::Effect;
+
+    fn def() -> ToolDef {
+        ToolDef {
+            name: "send_email",
+            title: "Send an email",
+            description: "",
+            parameters: json!({}),
+            effect: Effect::External,
+            risk: Risk::Critical,
+            timeout: std::time::Duration::from_secs(1),
+            internal: false,
+            core: false,
+        }
+    }
+
+    #[test]
+    fn a_card_is_written_for_a_person() {
+        let said = |said: Said, args: Value| describe(&def(), &args, &said).0;
+        let args =
+            json!({ "to": ["ada@example.test", "bob@example.test"], "reply_to": null, "send_at": "9:00" });
+        assert_eq!(
+            said(Said::default(), args.clone()),
+            "Send an email:\nsend at: 9:00\nto: ada@example.test, bob@example.test"
+        );
+        assert_eq!(
+            said(Said::default(), json!({ "to": "ada" })),
+            "Send an email: ada"
+        );
+        assert_eq!(said(Said::default(), json!({})), "Send an email");
+        let note = Said {
+            note: Some("From work".into()),
+            ..Said::default()
+        };
+        assert_eq!(
+            said(note, json!({ "to": "ada" })),
+            "Send an email: From work\nada"
+        );
+        let about = Said {
+            about: Some("The draft to Ada".into()),
+            ..Said::default()
+        };
+        assert_eq!(said(about, args), "Send an email: The draft to Ada");
+        let long = said(Said::default(), json!({ "body": "x".repeat(5000), "to": "ada" }));
+        assert!(long.starts_with("Send an email:\nto: ada\nbody: xxx"), "{long}");
+        assert!(long.chars().count() < SHOWN + 30 && long.ends_with('…'));
     }
 }

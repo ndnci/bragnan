@@ -211,6 +211,20 @@ impl Service {
         }
     }
 
+    /// An item by its name and its drive's, for someone who is asked about it.
+    pub async fn named(&self, db: &Db, scope: Scope, id: Uuid, item: &str) -> Result<String, Error> {
+        let d = self.open(db, scope, id, Need::Read).await?;
+        Self::item(d.kind, item)?;
+        let name = match d.remote.name(item).await {
+            Ok(name) => name,
+            Err(e) => return Err(self.failed(db, id, e).await),
+        };
+        let mut tx = db.scoped(scope).await?;
+        let drive = store::get(&mut tx, id).await?;
+        tx.commit().await.map_err(db_err)?;
+        Ok(format!("{name} ({})", drive.label))
+    }
+
     pub async fn download(&self, db: &Db, scope: Scope, id: Uuid, item: &str) -> Result<Download, Error> {
         let d = self.open(db, scope, id, Need::Read).await?;
         Self::item(d.kind, item)?;

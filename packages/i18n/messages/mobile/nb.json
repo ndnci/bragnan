@@ -72,6 +72,7 @@
     "openLabel": "Åpne “{title}”: {state}",
     "new": "Ny forespørsel",
     "putAway": "Legg bort “{title}”",
+    "gone": "Slettes {time}",
     "step": "Trinn {at} av {count}: {title}",
     "state": {
       "queued": "Venter på tur",
@@ -331,8 +332,8 @@
   "private": {
     "start": "Privat",
     "about": {
-      "with_memory": "Bragnan svarer med det den vet om deg, husker ingenting fra denne samtalen, og viser den ikke i noen liste.",
-      "blank": "Modellen får ingenting om deg: ikke navn, ikke minne, ikke filer, ikke kalender. Bragnan husker ingenting fra denne samtalen, og viser den ikke i noen liste."
+      "with_memory": "Bragnan svarer med det den vet om deg, og husker ingenting av denne samtalen.",
+      "blank": "Modellen får ingenting om deg: ikke noe navn, ikke noe minne, ikke noen filer, ikke noen kalender. Bragnan husker ingenting av denne samtalen."
     },
     "goes": "Samtalen slettes {time} etter den siste meldingen.",
     "limits": "Modellens leverandør mottar fortsatt meldingene dine. Det Bragnan lager eller sender på ditt ord blir værende, og det samme gjør filene du legger ved.",

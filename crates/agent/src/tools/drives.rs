@@ -497,6 +497,16 @@ impl Tool for Delete {
         &DELETE
     }
 
+    fn approval_about<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, Option<String>> {
+        Box::pin(async move {
+            self.0
+                .service
+                .named(&ctx.db, ctx.scope, drive_id(args).ok()?, str_arg(args, "item"))
+                .await
+                .ok()
+        })
+    }
+
     fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
         Box::pin(async move {
             let id = drive_id(&args)?;

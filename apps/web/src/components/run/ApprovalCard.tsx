@@ -11,6 +11,7 @@ import {
   IconSearch,
   IconShieldQuestion,
 } from "@tabler/icons-react";
+import { whatIsAsked } from "@bragnan/client/asked";
 import { useTranslations } from "next-intl";
 import { useId, useState, type ReactNode } from "react";
 import { useCan } from "@/lib/access";
@@ -97,12 +98,12 @@ export function ApprovalCard({
           <ul className="m-0 flex list-none flex-col gap-1 p-0">
             {shown.map((a) => (
               <li key={a.id} className="whitespace-pre-wrap break-words border-s-2 border-line ps-2">
-                {a.summary}
+                {whatIsAsked(a.title, a.summary)}
               </li>
             ))}
           </ul>
         ) : (
-          <p className="m-0 whitespace-pre-wrap break-words">{first.summary}</p>
+          <p className="m-0 whitespace-pre-wrap break-words">{whatIsAsked(first.title, first.summary)}</p>
         )}
       </div>
       {first.reason && (
@@ -211,7 +212,7 @@ function Longer({
             leftSection={<Icon size={16} aria-hidden="true" />}
             onClick={() => onPick(value)}
           >
-            <span className="flex flex-col">
+            <span className="flex flex-col" data-explained>
               <span>{t(value === "once" && several ? "these" : value)}</span>
               <span className="text-[11px] text-muted">
                 {value === "once"

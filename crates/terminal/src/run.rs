@@ -463,6 +463,15 @@ pub async fn decide_all(client: &mut Client, mut waiting: Vec<Approval>, ink: In
     Ok(true)
 }
 
+/// What it is about, without the name of the action, which is above it already.
+fn what(a: &Approval) -> &str {
+    match a.summary.strip_prefix(a.title.as_str()) {
+        Some("") => "",
+        Some(rest) => rest.strip_prefix(':').map_or(a.summary.as_str(), str::trim),
+        None => &a.summary,
+    }
+}
+
 /// Asks about those asked together, and sends the answer. `None` when nobody answered.
 async fn decide(client: &mut Client, asked: &[Approval], ink: Ink) -> Result<Option<Said>> {
     let Some(first) = asked.first() else {
@@ -475,7 +484,7 @@ async fn decide(client: &mut Client, asked: &[Approval], ink: Ink) -> Result<Opt
     };
     eprintln!("\n{} {}", ink.warning("?"), ink.bold(&title));
     for a in asked {
-        for line in clean(&a.summary).lines() {
+        for line in clean(what(a)).lines() {
             eprintln!("  {line}");
         }
     }

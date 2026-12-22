@@ -87,10 +87,26 @@ pub struct CardDto {
     /// When the topic was last asked about: the cards are in this order, the last first.
     #[schema(format = DateTime)]
     pub asked_at: String,
+    /// Set for a private conversation.
+    pub private: Option<PrivateCard>,
 }
 
-impl From<Card> for CardDto {
-    fn from(c: Card) -> Self {
+/// How a conversation is private, and the time it has left.
+#[derive(Serialize, ToSchema)]
+#[schema(as = PrivateRequestCard)]
+pub struct PrivateCard {
+    /// `with_memory` or `blank`.
+    pub how: String,
+    /// When its last message was sent: its time counts from there.
+    #[schema(format = DateTime)]
+    pub last_at: String,
+    /// When it is deleted, unless something is written in it before.
+    #[schema(format = DateTime)]
+    pub deleted_at: String,
+}
+
+impl CardDto {
+    fn new(c: Card, private_hours: u32) -> Self {
         CardDto {
             id: c.id,
             context_id: c.context_id,
@@ -116,15 +132,26 @@ impl From<Card> for CardDto {
             created_at: rfc3339(c.created_at),
             finished_at: c.finished_at.map(rfc3339),
             asked_at: rfc3339(c.asked_at),
+            private: c.private.map(|(how, last_at)| PrivateCard {
+                how: how.as_str().into(),
+                last_at: rfc3339(last_at),
+                deleted_at: rfc3339(last_at + time::Duration::hours(i64::from(private_hours))),
+            }),
         }
     }
 }
 
-async fn read(state: &AppState, scope: Scope, part: Part) -> Result<Vec<CardDto>, Error> {
+/// The cards as the person wants them: their private conversations are there unless they or the
+/// administrators hide them.
+async fn read(state: &AppState, scope: Scope, mut part: Part) -> Result<Vec<CardDto>, Error> {
     let mut tx = state.db.scoped(scope).await?;
-    let keep = profile::preferences(&mut tx).await?.cards_hours;
-    let cards = board::cards(&mut tx, keep, part).await?;
-    Ok(cards.into_iter().map(Into::into).collect())
+    let wants = profile::preferences(&mut tx).await?;
+    part.private = state.cfg.private_listed && wants.cards_private;
+    let cards = board::cards(&mut tx, wants.cards_hours, part).await?;
+    Ok(cards
+        .into_iter()
+        .map(|c| CardDto::new(c, state.cfg.private_hours))
+        .collect())
 }
 
 #[derive(Deserialize, IntoParams)]
@@ -148,6 +175,7 @@ pub async fn cards(
     let part = Part {
         before: moment("before", q.before.as_deref())?,
         limit: q.limit.unwrap_or(board::PAGE),
+        ..Part::FIRST
     };
     Ok(Json(read(&state, ctx.scope(), part).await?))
 }

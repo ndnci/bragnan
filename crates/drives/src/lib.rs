@@ -259,6 +259,11 @@ pub trait Remote: Send + Sync {
 
     fn rename<'a>(&'a self, item: &'a str, name: &'a str) -> BoxFuture<'a, Result<Entry, DriveError>>;
 
+    /// The name of an item, where its id is not its path already.
+    fn name<'a>(&'a self, item: &'a str) -> BoxFuture<'a, Result<String, DriveError>> {
+        Box::pin(async move { Ok(item.to_owned()) })
+    }
+
     /// Deletes an item (into the service's trash when it has one).
     fn delete<'a>(&'a self, item: &'a str) -> BoxFuture<'a, Result<(), DriveError>>;
 }

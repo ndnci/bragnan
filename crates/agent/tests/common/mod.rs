@@ -99,3 +99,10 @@ pub async fn run_job(db: &Db, scope: Scope, text: &str) -> RunJob {
 pub fn asks_a_title(request: &str) -> bool {
     request.contains("You name the subject of a person")
 }
+
+/// Whether a model is asked which topic a message is about, aside from the conversation too (ADR-0116;
+/// what that costs: `arbiter.rs`).
+#[allow(dead_code)]
+pub fn asks_a_topic(request: &str) -> bool {
+    request.contains("You file a person's new message under one of their conversation topics")
+}

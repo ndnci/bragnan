@@ -59,6 +59,7 @@ export const OPTION_CARDS = {
     "model_failover",
     "topics",
     "private_hours",
+    "private_listed",
     "learning",
     "request_limits",
     "research",

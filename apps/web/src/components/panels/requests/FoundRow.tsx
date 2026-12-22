@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { sameWords } from "@/lib/requests";
 import { useRelativeTime } from "@/lib/time";
 import { StateDot } from "../../requests/RequestCards";
 
@@ -42,7 +43,7 @@ export function FoundRow({
         <span className="line-clamp-2 text-xs text-muted" dir="auto">
           {children}
         </span>
-        {topic && (
+        {topic && !sameWords(topic, title) && (
           <span className="max-w-full truncate text-[11px] text-muted" dir="auto">
             {topic}
           </span>
