@@ -3159,3 +3159,92 @@ async fn the_cards_of_the_requests_follow_them() {
         assert_eq!(s, StatusCode::NOT_FOUND, "{uri}");
     }
 }
+
+/// A private conversation is listed for its person only, and nobody else can delete it.
+#[tokio::test]
+async fn private_requests_belong_to_their_person() {
+    let (app, db) = app().await;
+    let (cookie, csrf) = signed_in(&app, &db).await;
+    let as_user = |cookie: String, csrf: String| {
+        let app = app.clone();
+        move |method: &str, uri: &str, body: Value| {
+            let req = json_req(method, uri, body.clone())
+                .header(header::COOKIE, &cookie)
+                .header("x-csrf-token", &csrf)
+                .body(if body.is_null() {
+                    Body::empty()
+                } else {
+                    Body::from(body.to_string())
+                })
+                .unwrap();
+            let app = app.clone();
+            async move { call(&app, req).await }
+        }
+    };
+    let ada = as_user(cookie, csrf);
+    let list = "/api/v1/private-requests";
+    let (s, _, _) = call(&app, Request::get(list).body(Body::empty()).unwrap()).await;
+    assert_eq!(s, StatusCode::UNAUTHORIZED);
+
+    let mut kept = Vec::new();
+    for (text, how) in [
+        ("A surprise for Bob", "with_memory"),
+        ("Which clinic?", "blank"),
+        ("One more", "blank"),
+    ] {
+        let (s, _, made) = ada("POST", "/api/v1/runs", json!({ "text": text, "private": how })).await;
+        assert_eq!(s, StatusCode::CREATED, "{made}");
+        assert_eq!(made["run"]["private"], how);
+        kept.push(made["run"]["conversation_id"].as_str().unwrap().to_owned());
+    }
+    let (s, _, mine) = ada("GET", list, Value::Null).await;
+    assert_eq!(s, StatusCode::OK, "{mine}");
+    assert_eq!(mine["conversations"].as_array().unwrap().len(), 3, "{mine}");
+    assert_eq!(mine["hours"], 24);
+
+    let (_, _, ws) = ada(
+        "POST",
+        "/api/v1/workspaces",
+        json!({ "kind": "family", "name": "Home" }),
+    )
+    .await;
+    let (_, _, inv) = ada(
+        "POST",
+        "/api/v1/invitations",
+        json!({ "email": "bob@example.test", "workspace_id": ws["id"], "role": "member" }),
+    )
+    .await;
+    let token = inv["link"].as_str().unwrap().split("token=").nth(1).unwrap();
+    let accept = json!({
+        "token": token, "display_name": "Bob", "password": "another long passphrase",
+        "locale": "en", "timezone": "UTC"
+    });
+    let (s, h, body) = call(
+        &app,
+        json_req("POST", "/api/v1/invitations/accept", accept.clone())
+            .body(Body::from(accept.to_string()))
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(s, StatusCode::NO_CONTENT, "{body}");
+    let (session, csrf) = cookies(&h);
+    let bob = as_user(format!("bragnan_session={session}; bragnan_csrf={csrf}"), csrf);
+    let (_, _, theirs) = bob("GET", list, Value::Null).await;
+    assert_eq!(theirs["conversations"], json!([]));
+    let (s, _, _) = bob("DELETE", &format!("{list}/{}", kept[0]), Value::Null).await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+    // "Delete all" of somebody else reaches nothing of Ada's either.
+    let (s, _, _) = bob("DELETE", list, Value::Null).await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+    let (_, _, mine) = ada("GET", list, Value::Null).await;
+    assert_eq!(mine["conversations"].as_array().unwrap().len(), 3, "{mine}");
+
+    let (s, _, _) = ada("DELETE", &format!("{list}/{}", kept[0]), Value::Null).await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+    let (_, _, mine) = ada("GET", list, Value::Null).await;
+    assert_eq!(mine["conversations"].as_array().unwrap().len(), 2, "{mine}");
+    let (s, _, _) = ada("DELETE", list, Value::Null).await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+    let (_, _, mine) = ada("GET", list, Value::Null).await;
+    assert_eq!(mine["conversations"], json!([]));
+}
