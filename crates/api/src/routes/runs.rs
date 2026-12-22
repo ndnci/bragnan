@@ -6,7 +6,7 @@ use std::time::Duration;
 use axum::{
     Json,
     extract::{Path, Query, State},
-    http::{HeaderMap, HeaderName, HeaderValue, StatusCode, header},
+    http::{HeaderMap, HeaderName, StatusCode, header},
     response::{
         IntoResponse, Response,
         sse::{Event, KeepAlive, Sse},
@@ -863,14 +863,9 @@ pub async fn answer_picture(
     Query(q): Query<AnswerPictureQuery>,
 ) -> ApiResult<Response> {
     let p = bragnan_agent::answer_pictures::get(&state.db, ctx.scope(), id, &q.url).await?;
-    let mut res = super::avatars::serve(StoredPicture {
+    // Like the whole API, never kept by the browser: nothing of a private request outlives it there.
+    Ok(super::avatars::serve(StoredPicture {
         content_type: p.content_type.to_owned(),
         bytes: p.bytes,
-    })?;
-    // The same address gives the same picture for as long as the request is kept.
-    res.headers_mut().insert(
-        header::CACHE_CONTROL,
-        HeaderValue::from_static("private, max-age=86400"),
-    );
-    Ok(res)
+    })?)
 }

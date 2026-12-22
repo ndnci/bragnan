@@ -592,7 +592,7 @@ async fn a_picture_in_an_answer_is_read_from_the_request_by_the_person_who_asked
     let (s, headers, bytes) = ada.fetch(&at(given)).await;
     assert_eq!(s, StatusCode::OK);
     assert_eq!(headers[header::CONTENT_TYPE], "image/jpeg");
-    assert_eq!(headers[header::CACHE_CONTROL], "private, max-age=86400");
+    assert_eq!(headers[header::CACHE_CONTROL], "no-store, no-transform");
     assert_eq!(headers["x-content-type-options"], "nosniff");
     assert_eq!(bytes, lamp);
     for other in [&bob, &eve] {
