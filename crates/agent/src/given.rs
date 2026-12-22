@@ -100,6 +100,7 @@ pub async fn opens(tx: &mut Tx, root: Uuid, url: &str) -> Result<bool, Error> {
 }
 
 #[cfg(test)]
+#[allow(clippy::unwrap_used)]
 mod tests {
     use super::*;
 
