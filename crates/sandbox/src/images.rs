@@ -75,6 +75,30 @@ impl OnDemandImage {
         self.status().state == ImageState::Ready
     }
 
+    /// Why what needs this image cannot work now, or `None` when it can. `what` names it at the
+    /// start of a sentence, `turned_on` says what has it downloaded.
+    pub fn missing(&self, what: &str, turned_on: &str) -> Option<String> {
+        let why = match self.status().state {
+            ImageState::Ready => return None,
+            ImageState::Absent => format!(
+                "is not on this server yet: it is downloaded when an administrator turns {turned_on} on, \
+                 which takes a few minutes."
+            ),
+            ImageState::Downloading => {
+                "is being downloaded to this server, which takes a few minutes. Try again then.".into()
+            }
+            ImageState::Failed => format!(
+                "could not be downloaded to this server. An administrator can see why, and try again, where \
+                 {turned_on} is turned on."
+            ),
+            ImageState::NoRoom => {
+                "was not downloaded: this server's disk is nearly full. An administrator has to make room."
+                    .into()
+            }
+        };
+        Some(format!("{what} {why}"))
+    }
+
     fn set(&self, state: ImageState, error: Option<String>) {
         *self.status.lock().unwrap_or_else(PoisonError::into_inner) = ImageStatus { state, error };
     }
@@ -173,5 +197,30 @@ impl OnDemandImage {
                 }
             }
         });
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_missing_image_says_what_is_going_on() {
+        let said = |state| {
+            OnDemandImage::with_state("browser:1".into(), state).missing("The browser's image", "the browser")
+        };
+        assert_eq!(said(ImageState::Ready), None);
+        for (state, words) in [
+            (ImageState::Absent, "when an administrator turns the browser on"),
+            (ImageState::Downloading, "is being downloaded"),
+            (ImageState::Failed, "could not be downloaded"),
+            (ImageState::NoRoom, "disk is nearly full"),
+        ] {
+            let text = said(state).unwrap_or_default();
+            assert!(
+                text.starts_with("The browser's image ") && text.contains(words),
+                "{text}"
+            );
+        }
     }
 }
