@@ -8,7 +8,7 @@ use reqwest::{Method, RequestBuilder, Response, StatusCode};
 use serde_json::{Value, json};
 use time::{OffsetDateTime, format_description::well_known::Rfc3339};
 
-use crate::show::clean;
+use crate::show::{clean, short};
 use crate::store::{Session, Store};
 
 /// What the instance refused, in its words.
@@ -193,13 +193,27 @@ impl Client {
     }
 }
 
+/// A refusal that is not one of the instance's own: a body it cannot read says what is wrong with it,
+/// in plain text. The page of a proxy says nothing useful here.
+fn said(status: StatusCode, body: &str) -> String {
+    match short(body, 300) {
+        why if why.is_empty() || why.starts_with(['<', '{', '[']) => format!("the server answered {status}"),
+        why => format!("the server answered {status}: {why}"),
+    }
+}
+
 /// What the instance answered, or why it refused.
 pub async fn checked(answer: Response) -> Result<Response> {
     let status = answer.status();
     if status.is_success() {
         return Ok(answer);
     }
-    let problem: Value = answer.json().await.unwrap_or(Value::Null);
+    let html = answer
+        .headers()
+        .get("content-type")
+        .is_some_and(|t| t.as_bytes().starts_with(b"text/html"));
+    let body = answer.text().await.unwrap_or_default();
+    let problem: Value = serde_json::from_str(&body).unwrap_or(Value::Null);
     let text = |v: &Value| v.as_str().unwrap_or_default().to_owned();
     if status == StatusCode::UNAUTHORIZED && text(&problem["code"]) == "unauthorized" {
         return Err(anyhow!(
@@ -216,7 +230,7 @@ pub async fn checked(answer: Response) -> Result<Response> {
             .collect(),
         title: problem["title"]
             .as_str()
-            .map_or_else(|| format!("the server answered {status}"), str::to_owned),
+            .map_or_else(|| said(status, if html { "" } else { &body }), str::to_owned),
     }
     .into())
 }
@@ -298,6 +312,21 @@ mod tests {
             );
             assert_eq!(read[0].data, "{\"text\":\n\"é\"}");
             assert_eq!(read[1].data, "x");
+        }
+    }
+
+    #[test]
+    fn a_refusal_in_plain_text_says_why() {
+        let status = StatusCode::UNPROCESSABLE_ENTITY;
+        assert_eq!(
+            said(status, "missing field `values`\n at line 1"),
+            "the server answered 422 Unprocessable Entity: missing field `values` at line 1"
+        );
+        for nothing in ["", " \n", "<html><body>Bad gateway</body></html>"] {
+            assert_eq!(
+                said(status, nothing),
+                "the server answered 422 Unprocessable Entity"
+            );
         }
     }
 
