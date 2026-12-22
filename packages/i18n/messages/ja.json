@@ -1538,7 +1538,8 @@
     },
     "created": {
       "title": "作成されたもの",
-      "gone": "このファイルは「ファイル」にもうありません。"
+      "gone": "このファイルは「ファイル」にもうありません。",
+      "video": "動画"
     },
     "live": {
       "open": "ブラウザを監視"
@@ -1784,6 +1785,22 @@
       "warning": "注意",
       "danger": "危険",
       "neutral": "ヒント"
+    },
+    "scene": {
+      "title": "3Dシーン",
+      "play": "再生",
+      "pause": "一時停止",
+      "moment": "シーンの瞬間",
+      "nearer": "近づける",
+      "farther": "遠ざける",
+      "firstView": "最初のビューに戻る",
+      "gone": "このファイルはもうファイルにありません。",
+      "broken": "このファイルは3Dで表示できません。",
+      "tooLarge": "このファイルは大きすぎてここに表示できません。ダウンロードして3Dプログラムで開いてください。",
+      "noWebGL": "このブラウザはこのシーンを3Dで描画できません。グラフィックアクセラレーションを有効にするか、別のブラウザでBragnanを開いてください。",
+      "onAnother": "このモデルは詳細すぎて、この電話のビューでは表示できません。別のアプリで開くか、コンピュータ上のBragnanで開いてください。",
+      "open": "別のアプリで開く",
+      "turn": "指でスライドして回転させます。"
     }
   },
   "memory": {
@@ -4996,6 +5013,10 @@
         "title": "3Dパーツを設計する",
         "description": "CadQueryでパラメトリックな3Dパーツを設計し、印刷や加工用にSTEPおよびSTLファイルをエクスポートします。"
       },
+      "physics-simulation": {
+        "title": "物理シミュレーション",
+        "description": "MuJoCoで動き、落下、接触する物体や機械をシミュレートし、結果を再生可能な3Dシーンとして表示します。"
+      },
       "picture-maker": {
         "title": "画像を作成",
         "description": "あなたのイメージに合った画像を作成します。"
@@ -6395,6 +6416,7 @@
     "save": "確認して保存"
   },
   "server": {
+    "open": "サーバーを開いてインストールする",
     "manager": {
       "none": "このインストールにはマネージャーがありません。各パーツは、Bragnanがインストールされたフォルダ（/opt/bragnan、別の場所を選択した場合はそのフォルダ）でサーバー上で実行するコマンドで追加されます。",
       "silent": "マネージャーが応答しません。Bragnanがインストールされたフォルダで、サーバー上でこのコマンドを使用してコンテナが実行されていることを確認してください：",
@@ -6520,8 +6542,7 @@
         "going_back": "開始しませんでした：以前のバージョンに戻ります"
       },
       "mainDomain": "{domain} をメインドメインにする"
-    },
-    "open": "サーバーを開いてインストールする"
+    }
   },
   "avatar": {
     "change": "画像を変更",
@@ -9106,6 +9127,7 @@
       "r": "R",
       "ml": "機械学習",
       "cad": "3DとCAD",
+      "simulation": "物理とロボット",
       "cfd": "流体シミュレーション",
       "chemistry": "化学と材料",
       "biology": "生物学",
@@ -9123,6 +9145,7 @@
       "r": "R言語とtidyverse、data.table、R Markdown、混合モデル（lme4）、生存分析。",
       "ml": "モデルのトレーニングと評価：scikit-learn、XGBoost、LightGBM、PyTorch（プロセッサ上）。",
       "cad": "CadQueryによるパラメトリック部品（STEP、STL形式）、Gmsh、trimesh、meshioによるメッシュ。",
+      "simulation": "MuJoCoを使用した、動き、接触する物体、機械、ロボットのシミュレーション、そしてプロセッサ上でGymnasiumとPyTorchを使用してロボットがそれらの中で学習する内容。",
       "cfd": "OpenFOAMによる流れシミュレーション、Gmshによるメッシュ、PyVistaによる結果読み取り。x86プロセッサのみ。",
       "chemistry": "分子と材料：RDKit、Open Babel、ASE、pymatgen。",
       "biology": "配列、アラインメント、バリアント：Biopython、scikit-bio、pysam、samtools、bcftools、minimap2。",

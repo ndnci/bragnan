@@ -1,0 +1,37 @@
+.scene {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+.scene-stage {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: 460px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: linear-gradient(color-mix(in srgb, var(--accent) 7%, var(--surface)), var(--surface));
+  cursor: grab;
+  /* A finger that goes up or down still moves the page. */
+  touch-action: pan-y;
+}
+.scene-stage:active {
+  cursor: grabbing;
+}
+.scene-stage:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.scene-svg {
+  width: 100%;
+  height: 100%;
+}
+.scene-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}

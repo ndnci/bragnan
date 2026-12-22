@@ -118,6 +118,30 @@
       "medical": false
     },
     {
+      "id": "simulation",
+      "version": "2026.12",
+      "channels": ["conda-forge"],
+      "packages": [
+        "python=3.14.11",
+        "mujoco-python=3.17.0",
+        "gymnasium=1.4.0",
+        "stable-baselines3=2.9.2",
+        "pytorch=2.15.0",
+        "trimesh=5.2.5",
+        "scipy=1.18.1",
+        "matplotlib=3.11.2"
+      ],
+      "platforms": ["x86_64", "aarch64"],
+      "download_mb": 620,
+      "disk_mb": 3000,
+      "memory_mb": 4096,
+      "commands": "python",
+      "about": "Python with MuJoCo, Gymnasium, Stable-Baselines3 and PyTorch (processor only), trimesh and SciPy: rigid-body physics, robots and what they learn in simulation, saved as a 3D scene the answer plays back.",
+      "licenses": ["Apache-2.0", "MIT", "BSD-3-Clause"],
+      "skills": ["physics-simulation"],
+      "medical": false
+    },
+    {
       "id": "cfd",
       "version": "2026.12",
       "channels": ["conda-forge"],

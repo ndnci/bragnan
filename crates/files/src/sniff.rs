@@ -36,6 +36,13 @@ pub fn sniff(head: &[u8], name: &str) -> &'static str {
             _ => "video/mp4",
         };
     }
+    // 3D models: the binary form of glTF, and STL, which has a name but no signature (ADR-0112).
+    if starts(b"glTF") {
+        return "model/gltf-binary";
+    }
+    if ext == "stl" && (looks_like_stl(head) || head.trim_ascii_start().starts_with(b"solid")) {
+        return "model/stl";
+    }
     if starts(b"%PDF-") {
         return "application/pdf";
     }
@@ -107,6 +114,15 @@ pub fn sniff(head: &[u8], name: &str) -> &'static str {
     "application/octet-stream"
 }
 
+/// A binary STL: a free text of 80 bytes, how many triangles there are, then 50 bytes for each,
+/// the last two at zero.
+fn looks_like_stl(head: &[u8]) -> bool {
+    let Some(count) = head.get(80..84) else {
+        return false;
+    };
+    count != [0; 4] && head.get(132..134).is_none_or(|end| end == [0, 0])
+}
+
 /// UTF-8 (or empty) without control characters other than whitespace.
 fn looks_like_text(head: &[u8]) -> bool {
     // A multi-byte character may be cut at the end of the sample.
@@ -164,6 +180,12 @@ mod tests {
         assert_eq!(sniff("héllo".as_bytes(), "t"), "text/plain");
         assert_eq!(sniff(b"\x00\x01\x02", "t.txt"), "application/octet-stream");
         assert_eq!(sniff(b"", "empty.txt"), "text/plain");
+        assert_eq!(sniff(b"glTF\x02\x00\x00\x00", "chair.bin"), "model/gltf-binary");
+        assert_eq!(sniff(b"solid part\nfacet normal 0 0 1", "part.stl"), "model/stl");
+        let mut part = vec![0u8; 134];
+        part[80] = 1;
+        assert_eq!(sniff(&part, "part.STL"), "model/stl");
+        assert_eq!(sniff(b"a photo", "part.stl"), "text/plain");
         // A cut multi-byte character at the end of the sample is still text.
         assert_eq!(sniff(&"é".as_bytes()[..1], "t.txt"), "text/plain");
     }

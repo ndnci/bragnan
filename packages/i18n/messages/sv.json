@@ -1538,7 +1538,8 @@
     },
     "created": {
       "title": "Det som skapades",
-      "gone": "Den här filen finns inte längre i Filer."
+      "gone": "Den här filen finns inte längre i Filer.",
+      "video": "Video"
     },
     "live": {
       "open": "Titta på webbläsaren"
@@ -1784,6 +1785,22 @@
       "warning": "Försiktig",
       "danger": "Fara",
       "neutral": "Tips"
+    },
+    "scene": {
+      "title": "3D-scen",
+      "play": "Spela",
+      "pause": "Pausa",
+      "moment": "Ögonblick i scenen",
+      "nearer": "Närmare",
+      "farther": "Längre bort",
+      "firstView": "Tillbaka till första vyn",
+      "gone": "Denna fil finns inte längre i Filer.",
+      "broken": "Denna fil kan inte visas i 3D.",
+      "tooLarge": "Denna fil är för stor för att visas här. Ladda ner den för att öppna i ett 3D-program.",
+      "noWebGL": "Denna webbläsare kan inte rita denna scen i 3D. Aktivera grafikaccelerationen eller öppna Bragnan i en annan webbläsare.",
+      "onAnother": "Denna modell är för detaljerad för telefonens egen vy. Öppna den med en annan app, eller i Bragnan på en dator.",
+      "open": "Öppna med en annan app",
+      "turn": "Dra ett finger för att vända på den."
     }
   },
   "memory": {
@@ -4996,6 +5013,10 @@
         "title": "Designa en 3D-del",
         "description": "Designar en parametrisk 3D-del med CadQuery och exporterar STEP- och STL-filer för utskrift eller bearbetning."
       },
+      "physics-simulation": {
+        "title": "Simulera fysik",
+        "description": "Simulerar objekt och maskiner som rör sig, faller och vidrör med MuJoCo, och visar resultatet som en 3D-scen att spela upp."
+      },
       "picture-maker": {
         "title": "Skapa en bild",
         "description": "Skapar en bild som matchar vad du har i åtanke."
@@ -6395,6 +6416,7 @@
     "save": "Kontrollera och spara"
   },
   "server": {
+    "open": "Öppna Server för att installera det",
     "manager": {
       "none": "Denna installation har ingen hanterare: var och en av dessa delar läggs till med ett kommando, som körs på servern i mappen där Bragnan installerades (/opt/bragnan, om du inte valde en annan).",
       "silent": "Hanteraren svarar inte. Kontrollera att dess container körs med detta kommando, på servern, i mappen där Bragnan installerades:",
@@ -6520,8 +6542,7 @@
         "going_back": "Det startade inte: går tillbaka till den tidigare versionen"
       },
       "mainDomain": "Gör {domain} till huvuddomän"
-    },
-    "open": "Öppna Server för att installera det"
+    }
   },
   "avatar": {
     "change": "Ändra bild",
@@ -9106,6 +9127,7 @@
       "r": "R",
       "ml": "Maskininlärning",
       "cad": "3D och CAD",
+      "simulation": "Fysik och robotar",
       "cfd": "Flödessimulering",
       "chemistry": "Kemi och material",
       "biology": "Biologi",
@@ -9123,6 +9145,7 @@
       "r": "R-språket med tidyverse, data.table, R Markdown, blandade modeller (lme4) och överlevnadsanalys.",
       "ml": "Träning och utvärdering av modeller: scikit-learn, XGBoost, LightGBM och PyTorch, på processorn.",
       "cad": "Parametriska delar sparade som STEP och STL med CadQuery, och maskor med Gmsh, trimesh och meshio.",
+      "simulation": "Simuleringar av objekt, maskiner och robotar som rör sig och vidrör, med MuJoCo, och vad en robot lär sig i dem, med Gymnasium och PyTorch på processorn.",
       "cfd": "Flödessimulering med OpenFOAM, maskor med Gmsh, resultat lästa med PyVista. Endast för x86-processorer.",
       "chemistry": "Molekyler och material: RDKit, Open Babel, ASE och pymatgen.",
       "biology": "Sekvenser, anpassningar och varianter: Biopython, scikit-bio, pysam, samtools, bcftools och minimap2.",

@@ -203,7 +203,7 @@ AGE_RECIPIENT="" IDENTITY="" KEEP="" PRUNE=0 NO_BACKUP=0 YES=0 DRY=0 RESTORE_FIL
 SANDBOX=0 SANDBOX_ON=0 NO_GVISOR=0 MANAGER=0 COMPONENT_ACTION="" COMPONENT="" MAIN_DOMAIN=""
 LOCAL_MODELS=0 DELETE_MODELS=0 INSTALL_MODE="" INSTALL_KITS="-"
 # The science kits of kits/kits.json, in its order (ADR-0100; a test of the agent checks the list).
-KITS="data maths r ml cad cfd chemistry biology medicine maps finance optimisation astronomy signal writing"
+KITS="data maths r ml cad simulation cfd chemistry biology medicine maps finance optimisation astronomy signal writing"
 
 need_value() { [ $# -ge 2 ] && [ -n "$2" ] || die "$1 needs a value"; }
 while [ $# -gt 0 ]; do
@@ -1952,7 +1952,7 @@ kits() { # fresh: 1 on a first install, which may ask
       ask "  Numbers separated by spaces, or Enter for none" ""
       chosen=""
       for n in $REPLY; do
-        [[ "$n" =~ ^[0-9]+$ ]] && [ "$n" -ge 1 ] && [ "$n" -le 15 ] || { chosen=bad; break; }
+        [[ "$n" =~ ^[0-9]+$ ]] && [ "$n" -ge 1 ] && [ "$n" -le 16 ] || { chosen=bad; break; }
         chosen="$chosen $(echo "$KITS" | cut -d' ' -f"$n")"
       done
       [ "$chosen" = bad ] || break

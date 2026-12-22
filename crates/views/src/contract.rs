@@ -240,6 +240,14 @@ fn misfit(schema: &'static Value, value: &Value, path: &str, depth: usize) -> Op
             {
                 return Some(format!("{at} has no {key}"));
             }
+            // One of these is enough: `anyOf` holds nothing but lists of what must be there.
+            if let Some(ways) = schema["anyOf"].as_array() {
+                let there = |k: &str| given.get(k).is_some_and(|v| !v.is_null());
+                if !ways.iter().any(|w| list(&w["required"]).into_iter().all(there)) {
+                    let ways: Vec<_> = ways.iter().map(|w| list(&w["required"]).join(" and ")).collect();
+                    return Some(format!("{at} needs {}", ways.join(" or ")));
+                }
+            }
             schema["properties"].as_object()?.iter().find_map(|(key, inner)| {
                 let path = if path.is_empty() {
                     key.clone()
@@ -310,7 +318,7 @@ mod tests {
 
     #[test]
     fn every_example_fits_its_own_view() {
-        assert_eq!(names().count(), 26);
+        assert_eq!(names().count(), 27);
         for (name, about) in names() {
             assert!(!about.is_empty(), "{name}");
             let example = CONTRACT.views[name]["example"].to_string();
@@ -319,7 +327,7 @@ mod tests {
         }
         assert_eq!(help("teleport"), None);
         let index = index();
-        assert_eq!(index.lines().count(), 26);
+        assert_eq!(index.lines().count(), 27);
         assert!(
             index.contains("facts {items: [{label, value}], title?}: "),
             "{index}"
@@ -368,6 +376,7 @@ mod tests {
         assert!(wrong("teleport", "{}").contains("no view"));
         assert!(wrong("table", "{").contains("not valid JSON"));
         assert_eq!(wrong("table", "{}"), "the view has no columns");
+        assert_eq!(wrong("scene", r#"{"fps": 30}"#), "the view needs bodies or file");
         assert_eq!(
             wrong("map", r#"{"points": [{"lat": 120, "lng": 0, "label": "x"}]}"#),
             "points[0].lat is over 90"

@@ -17,6 +17,7 @@ fn words() -> Words {
         answers: "Answers",
         picture: "Picture",
         change_in_app: "Change these values in the app.",
+        play_in_app: "Turn it around and play it in the app.",
         answer_form: "Answer in one message.",
         answer_choice: "Answer with a number.",
         answer_choices: "Answer with one or more numbers.",
@@ -52,7 +53,11 @@ fn every_view_is_written_without_its_code() {
             "{name}: {}",
             out.markdown
         );
-        assert_eq!(out.pictures.len(), usize::from(name == "chart"), "{name}");
+        assert_eq!(
+            out.pictures.len(),
+            usize::from(matches!(name, "chart" | "scene")),
+            "{name}"
+        );
         assert!(problems(example).is_empty(), "{name}");
     }
 }
