@@ -55,6 +55,18 @@ describe("the demo's requests in the page's language", () => {
     expect(chartPoints(bars, bars.series[0]!, scope)[1]).toEqual([1, 376]);
   });
 
+  it.each(locales)("the answer that moves is a scene in %s", (locale) => {
+    const [view] = parseMarkdown(replyTo(texts(locale), "orbits")).flatMap((b) =>
+      b.kind === "code" ? [readView(b)] : [],
+    );
+    if (view?.state !== "ready" || view.view.name !== "scene") throw new Error("not a scene");
+    const { bodies } = view.view.data;
+    expect(bodies!.map((b) => b.label)).toEqual(["sun", "earth", "moon"].map((k) => texts(locale).orbits[k]));
+    // The year ends where it began.
+    const path = bodies![1]!.path!;
+    expect(path.at(-1)).toEqual(path[0]);
+  });
+
   it.each(locales.filter((code) => code !== "en"))("go to %s and back", (locale) => {
     const other = texts(locale);
     const say = translator(spoken("en"), spoken(locale));

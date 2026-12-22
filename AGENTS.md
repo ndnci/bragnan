@@ -17,7 +17,8 @@ its own memory, tools, files, vault, tasks and workspaces.
 **Everything in the repository is written in English**: code, identifiers, comments, commit messages,
 docs, ADRs, test names. User-facing UI strings live in translation catalogs, one per language of
 `crates/core/src/locale.rs` (22, ADR-0084); text in another language is only allowed inside those
-catalogs and the French quickstart doc.
+catalogs, the French quickstart doc and the translations of the README (`README.<language>.md`, made from
+`README.md` by `node scripts/translate-readme.mjs`: change the English, then run it).
 
 ## Architecture (summary)
 
@@ -190,7 +191,7 @@ its whole desktop session went down with them. These rules are not optional eith
 
 - Everything in the repository is written in English: code, identifiers, comments,
   documentation, commit messages and pull request titles. The **Spelling** job (CSpell,
-  `cspell.json`) enforces it; run `pnpm spellcheck` locally. Translation catalogs are the only
+  `cspell.json`) enforces it; run `pnpm spellcheck` locally. Translation catalogs and the README's translations are the only
   files in other languages (`ignorePaths` in `cspell.json`).
 - A technical term the dictionaries do not know goes into `.cspell/project-words.txt`. Text that
   is meant to be in another language (sample translations in tests or examples) gets a

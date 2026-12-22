@@ -6641,7 +6641,8 @@
       "trip": "Hva bør jeg forberede før turen til Lisboa?",
       "garden": "Oppsummer hvor hageprosjektet står.",
       "week": "Hvilke oppgaver forfaller denne uken?",
-      "budget": "Hva vil turen til Lisboa koste, avhengig av hvem som kommer?"
+      "budget": "Hva vil turen til Lisboa koste, avhengig av hvem som kommer?",
+      "orbits": "Vis meg hvordan jorden og månen beveger seg rundt solen."
     },
     "plan": {
       "recall": {
@@ -6679,6 +6680,14 @@
       "chart": "Hvor pengene går",
       "sharing": "Hva hver person betaler, etter gruppestørrelse",
       "question": "Hvilket hotell bør jeg ha i tankene?"
+    },
+    "orbits": {
+      "intro": "Her er et helt år, i hurtigspoling: trykk på play, og dra scenen for å se den fra en annen side.",
+      "title": "Ett år rundt solen",
+      "sun": "Solen",
+      "earth": "Jorden",
+      "moon": "Månen",
+      "scale": "Størrelsene og avstandene er <b>ikke i målestokk</b>: med de virkelige ville jorden være for liten til å bli sett."
     },
     "offlineReply": "Offline testmodell (ingen AI-leverandør er tilkoblet): Jeg mottok meldingen din “{request}”. Koble til en modellleverandør i Min Bragnan <arrow></arrow> Modeller for ekte svar.",
     "install": "Installer Bragnan",

@@ -9,6 +9,8 @@ export interface DemoTexts {
   plan: Record<string, { title: string; about: string }>;
   /** The words of the answer that shows what an answer can hold (ADR-0093). */
   budget: Record<string, string>;
+  /** The words of the answer that shows a 3D scene (ADR-0112). */
+  orbits: Record<string, string>;
   /** What the offline model replies (crates/providers/src/fake.rs), around `{request}`. */
   offlineReply: string;
 }
@@ -28,6 +30,8 @@ export function offlineReply(texts: DemoTexts, request: string): string {
 
 const view = (name: string, data: object) => `\`\`\`view:${name}\n${JSON.stringify(data, null, 1)}\n\`\`\``;
 
+const bold = (text: string) => text.replace(/<\/?b>/g, "**");
+
 /** An answer people can play with: what the fictional trip costs, for how many and how long. */
 function budgetAnswer({ budget: t }: DemoTexts): string {
   const unit = "EUR";
@@ -43,7 +47,7 @@ function budgetAnswer({ budget: t }: DemoTexts): string {
     { label: t.baixa!, value: 95 },
   ];
   return [
-    t.intro!.replace(/<\/?b>/g, "**").replace("{each}", `{= (${all}) / people | ${unit}}`),
+    bold(t.intro!).replace("{each}", `{= (${all}) / people | ${unit}}`),
     view("controls", {
       inputs: [
         { name: "people", label: t.people, type: "slider", value: 2, min: 1, max: 6, step: 1 },
@@ -81,9 +85,40 @@ function budgetAnswer({ budget: t }: DemoTexts): string {
   ].join("\n\n");
 }
 
+/** An answer that moves: a year of the Earth and the Moon around the Sun, in 3D. */
+function orbitsAnswer({ orbits: t }: DemoTexts): string {
+  const frames = 300;
+  const thousandth = (n: number) => Math.round(n * 1000) / 1000;
+  /** Where something is that goes round, `turns` times in the year, at `far` from the middle. */
+  const round = (i: number, turns: number, far: number) => {
+    const angle = (i / (frames - 1)) * turns * 2 * Math.PI;
+    return [Math.cos(angle) * far, Math.sin(angle) * far] as const;
+  };
+  const path = (place: (i: number) => readonly [number, number]) =>
+    Array.from({ length: frames }, (_, i) => [...place(i).map(thousandth), 0]);
+  const earth = (i: number) => round(i, 1, 4);
+  const moon = (i: number) => {
+    const [[x, y], [dx, dy]] = [earth(i), round(i, 12.4, 0.95)];
+    return [x + dx, y + dy] as const;
+  };
+  const scene = {
+    title: t.title,
+    fps: 25,
+    bodies: [
+      { shape: "sphere", size: [1.1], color: "#f5b32f", label: t.sun },
+      { shape: "sphere", size: [0.45], color: "#3f7fd6", label: t.earth, path: path(earth) },
+      { shape: "sphere", size: [0.16], color: "#b9b6c6", label: t.moon, path: path(moon) },
+    ],
+  };
+  // On one line: one number per line would make hundreds of them.
+  return [t.intro!, `\`\`\`view:scene\n${JSON.stringify(scene)}\n\`\`\``, bold(t.scale!)].join("\n\n");
+}
+
+const ANSWERS: Record<string, (texts: DemoTexts) => string> = { budget: budgetAnswer, orbits: orbitsAnswer };
+
 /** The demo's answer to one of its requests. */
 export const replyTo = (texts: DemoTexts, name: string): string =>
-  name === "budget" ? budgetAnswer(texts) : offlineReply(texts, texts.requests[name]!);
+  ANSWERS[name]?.(texts) ?? offlineReply(texts, texts.requests[name]!);
 
 /** The texts of the fictional account (packages/i18n/messages/demo), by what they are about. */
 export interface Fiction {

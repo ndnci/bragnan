@@ -1,0 +1,290 @@
+<!-- from b6e8d801cbc9 -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
+    <img src="docs/assets/brand/wordmark-light.png" alt="Bragnan — Oma älykkyytesi" width="520">
+  </picture>
+</p>
+
+<p align="center">
+  <strong>Ei enää toinen chatbot. Oma älykkyytesi.</strong><br>
+  Yksityinen avustaja, jolla on muisti, tiedostot, tehtävät, sähköposti, ääni ja sovellukset, ja joka toimii sinun palvelimellasi valitsemillasi kielimalleilla.
+</p>
+
+<!-- languages -->
+<p align="center">
+  <a href="README.md">English</a> ·
+  <a href="README.fr.md">Français</a> ·
+  <a href="README.es.md">Español</a> ·
+  <a href="README.it.md">Italiano</a> ·
+  <a href="README.de.md">Deutsch</a> ·
+  <a href="README.nl.md">Nederlands</a> ·
+  <a href="README.pt.md">Português</a> ·
+  <a href="README.sv.md">Svenska</a> ·
+  <a href="README.da.md">Dansk</a> ·
+  <a href="README.nb.md">Norsk bokmål</a> ·
+  <strong>Suomi</strong> ·
+  <a href="README.zh.md">中文</a> ·
+  <a href="README.ja.md">日本語</a> ·
+  <a href="README.ko.md">한국어</a> ·
+  <a href="README.ar.md">العربية</a> ·
+  <a href="README.hi.md">हिन्दी</a> ·
+  <a href="README.az.md">Azərbaycan</a> ·
+  <a href="README.hy.md">Հայերեն</a> ·
+  <a href="README.ka.md">ქართული</a> ·
+  <a href="README.tr.md">Türkçe</a> ·
+  <a href="README.ru.md">Русский</a> ·
+  <a href="README.uk.md">Українська</a>
+</p>
+<!-- /languages -->
+
+<p align="center">
+  <a href="https://github.com/ndnci/bragnan/actions/workflows/ci.yml"><img src="https://github.com/ndnci/bragnan/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/ndnci/bragnan/releases"><img src="https://img.shields.io/github/v/release/ndnci/bragnan?include_prereleases&color=6d4fd8" alt="Release"></a>
+  <a href="https://github.com/ndnci/bragnan/pkgs/container/bragnan-server"><img src="https://img.shields.io/badge/ghcr.io-ndnci%2Fbragnan--server-6d4fd8" alt="Container images"></a>
+  <a href="https://docs.bragnan.com"><img src="https://img.shields.io/badge/docs-docs.bragnan.com-6d4fd8" alt="Documentation"></a>
+  <a href="https://docs.bragnan.com/demo/"><img src="https://img.shields.io/badge/demo-try%20it-6d4fd8" alt="Try the demo"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-6d4fd8" alt="Apache-2.0 license"></a>
+</p>
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-light.png" alt="Bragnanin aloitusnäyttö" width="100%"></picture></a>
+</p>
+
+---
+
+Bragnan on avustaja, jonka isännöit itse. Se muistaa, mikä on sinulle tärkeää, toimii tiedostojesi, tehtäviesi, kalenterisi ja sähköpostisi kanssa, ja kysyy ennen kuin tekee mitään, millä on ulkoinen vaikutus. Se toimii yhdellä Linux-palvelimella Dockerin avulla, säilyttää tietosi sinun PostgreSQL:ssäsi ja volyymeissasi, ja keskustelee niiden mallitarjoajien kanssa, joihin yhdistät: isännöidyt omilla avaimillasi tai Ollama omalla laitteistollasi. Se ei lähetä mitään sinusta tai instanssistasi sen tekijöille.
+
+<!-- from a87c3da18d78 -->
+## Pika-aloitus
+
+**[Kokeile demoa](https://docs.bragnan.com/demo/)** ensin selaimessasi: oikea käyttöliittymä, jossa on kuvitteellista dataa, eikä mitään tarvitse asentaa.
+
+**Etkö halua pyörittää palvelinta?** [Bragnan Cloud](https://www.bragnan.com) on tämän saman avoimen lähdekoodin ohjelmiston hallinnoitu isännöinti: asennettu, päivitetty ja varmuuskopioitu puolestasi. Itseisännöinti on edelleen ilmaista ja täydellistä; mikään tässä repositoriossa ei riipu isännöidystä palvelusta.
+
+**Kokeile yhdellä komennolla** Dockerilla millä tahansa koneella: PostgreSQL, API, työntekijä ja verkkosovellus yhdessä kontissa, kaikki yhdessä taltiossa.
+
+```sh
+docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
+```
+
+Avaa sitten `http://localhost:3000`. Katso [Kaikki yhdessä kontissa](docs/operations/all-in-one.md).
+
+**Palvelimella, omalla verkkotunnuksella ja HTTPS:llä:**
+
+```sh
+curl -fsSL https://get.bragnan.com | sudo bash
+```
+
+<details><summary>get.bragnan.com ei vastaa?</summary>
+
+Sama asennusohjelma, suoraan GitHubin uusimmasta versiosta:
+
+```sh
+curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
+```
+
+get.bragnan.com ohjaa vain tuohon tiedostoon, ja asennusohjelma tarkistaa itsensä julkaisun `SHA256SUMS`-tiedostoa vastaan joka tapauksessa.
+</details>
+
+Asennusohjelma kysyy verkkotunnusta, tarkistaa koneen, tarjoaa Dockerin asennusta, jos se puuttuu, asentaa sen viereen, mitä siellä jo pyörii, hakea varmenteen, luo ensimmäisen ylläpitäjän ja päättyy osoitteeseen, joka avataan. Haluatko tarkistaa ensin? [Asennusohje](https://docs.bragnan.com/operations/install) näyttää, miten skripti ja sen allekirjoitus tarkistetaan ensin, ja jokainen vaihtoehto (`check` vain tarkistaa; `--dry-run` näyttää, mitä se tekisi).
+
+| | Yksi kontti | Asennusohjelma |
+|---|---|---|
+| Tarvitsee | minkä tahansa konttiohjelmiston | Linux, Docker Compose (tarjotaan) |
+| HTTPS | oma välityspalvelin tai alusta | Caddy tai oma välityspalvelin |
+| Koodihiekkalaatikko, selain, ääni | ei | kyllä |
+| Palvelut kovennettu yksitellen | ei | kyllä |
+
+**Coolify**-, **Dokploy**- ja **OpenShip**-mallit löytyvät [`deploy/platforms`](deploy/platforms)-kansiosta: katso [alustojen opas](docs/operations/platforms.md).
+
+Levossa neljä palvelua käyttävät yhteensä noin 150 MiB muistia; katso [Resurssien käyttö](docs/operations/resources.md) mittauksista levossa ja kuormituksen alla.
+
+<!-- from 1f497189a5c1 -->
+## Mitä se tekee
+
+- **Muisti, jonka näet.** Oppimansa se tallentaa aiheiden ja projektien alle, alkuperän kanssa.
+  Korjaat sitä, viet sen ulos tai saat sen unohtamaan; yksityistila estää oppimisen.
+- **Työtä hyväksynnällä.** Tehtävät taululla ja kalenterilla, automaatiot aikataululla,
+  tapahtumilla tai allekirjoitetuilla verkkokutsuilla, sähköpostitilit, tiedostot versioilla,
+  jakolinkit ja teksti- ja koodieditori. Kaikki, millä on vaikutus ulkopuolelle (lähettäminen,
+  poistaminen, kuluttaminen), odottaa päätöstäsi.
+- **Mikä tahansa malli, oikeat budjetit.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok,
+  yhdyskäytävät kuten OpenRouter ja Vercel AI Gateway, tusina avoimien mallien isäntää, mikä
+  tahansa OpenAI-yhteensopiva palvelin tai Ollama. Varajärjestelmät mallien välillä, itse
+  asettamasi hinnat ja kulutusrajat, jotka tarkistetaan tietokannasta ennen jokaista kutsua.
+- **Malleja, jotka koulutat itse.** Pieni malli yhdellä taulukollasi, joka kertoo ensin,
+  toimiiko se paremmin kuin arvaus; kielimalli, jolle on opetettu yksi tehtävä korjaamiesi
+  esimerkkien perusteella; robotti, joka oppii kävelemään simulaatiossa. Kaikki kolme ruudulta tai
+  kysymällä.
+- **Tai malleja omalla laitteistollasi.** Painikkeella ylläpitäjä lataa malleja, jotka toimivat
+  palvelimella: tekstiä, kuvia, videota, musiikkia, puhetta. Jokainen kertoo, pystyykö
+  koneesi ajamaan sen. Valinnainen ja poissa, kunnes pyydät.
+- **Jokainen askel näkyvissä.** Jokainen pyyntö on ajo, jonka askeleet virtaavat livenä ja
+  pysyvät Toiminnassa, karttana tai aikajanana, mallin, tokenien ja kustannusten kanssa.
+- **Holvi.** Kirjautumiset, API-avaimet, muistiinpanot ja kertakäyttökoodit, salattu
+  instanssin avaimella, joita assistentti käyttää välittäjän kautta, joka ei koskaan näytä
+  sille salaisuutta.
+- **Hiekkalaatikko ja selain.** Koodi toimii lukituissa säiliöissä; selain toimii siellä myös,
+  ja voit ottaa ohjat livenäkymästä kirjautuaksesi sisään.
+- **Sovellukset ja MCP.** Allekirjoitetut WebAssembly-sovellukset tarkistetuilla
+  käyttöoikeuksilla ja rekistereillä, Rust SDK, sovellukset, jotka assistentti kirjoittaa ja
+  testaa puolestasi, ja MCP-palvelimet HTTP:n tai stdio:n yli.
+- **Vastaukset, jotka näet ja joita käytät.** Aseteltu korttiin, kaavioilla, taulukoilla,
+  kartoilla ja diagrammeilla, ja liukusäätimillä, lomakkeilla ja valinnoilla, jotka vastaavat
+  painalluksella. Osa, robotti tai simuloitu liike näkyy 3D:ssä, kääntääksesi ja
+  toistaaksesi. Kysy useita asioita kerralla: jokaisella aiheella on oma korttinsa pallon
+  vieressä.
+- **Se tuntee itsensä.** Kysy, mitä Bragnan osaa: se kertoo, mikä on valmis, mikä on pois päältä
+  ja miten se saadaan, ja sen vastaukset linkittävät sovelluksen ruutuihin. Ylläpitäjät
+  muuttavat asetuksia kysymällä.
+- **Se oppii työstään.** Vaikean pyynnön jälkeen se säilyttää toimineen taitona ja korjaa
+  taidon, joka johti sen harhaan. Muutokset tulevat voimaan itsestään tai odottavat sinua,
+  kuten valitset, ja mikä tahansa aiempi teksti voidaan palauttaa.
+- **Syvätutkimus budjetin puitteissa.** Se etsii verkkoa ja tieteellisiä papereita, lukee PDF-
+  ja toimistoasiakirjoja, lähettää avustajia rinnakkain ja raportoi matkan varrella; jokaisella
+  pyynnöllä voi olla oma budjetti ja aika, muutettavissa sen ajon aikana. Tiedesetit (data, R,
+  CAD, kemia, biologia…) antavat sen verstaalle alan työkalut.
+- **Roolit ja autonomia.** Roolit kertovat, mitä kukin saa tehdä ja kuluttaa; kolme tilaa,
+  varovaisesta vapaaseen, asettavat, kuinka paljon assistentti saa tehdä kysymättä, ja kaikki
+  pysyy säädettävänä.
+- **Kaikkialla missä olet.** Verkkosovellus, puhelinsovellus, selainlaajennus ja komento
+  päätteellesi, yhdistetty suoraan instanssiisi; 22 chattisovellusta Telegramista, WhatsAppista,
+  Signalista, Slackista, Teamsista ja Matrixista IRC:hen, XMPP:hen, LINEen, Zaloon, Feishuun ja
+  DingTalkiin; ilmoitukset ntfy:ssä, Gotifyssa, Pushoverissa tai omassa allekirjoitetussa
+  verkkokutsussasi; ääni selaimessa tai palvelimella. 22 kielellä, englannista arabiaan,
+  kiinaan ja ukrainaan.
+- **Rakennettu ajettavaksi.** Terveyskeskus, tilastot, Prometheus-mittarit, allekirjoitetut
+  päivitysilmoitukset, salatut varmuuskopiot ja turvalliset palautukset.
+
+<!-- from c365463f67ce -->
+## Kuvakaappaukset
+
+Todellisia kuvakaappauksia tuoreesta demoympäristöstä, jossa on kuvitteellista dataa, otettu uudelleen jokaisen julkaisun yhteydessä
+(`make screenshots` paikallisesti). Ne noudattavat sinun GitHub-teemaasi; klikkaa yhtä avataksesi sen täysikokoisena.
+
+<table>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png" alt="Tehtäviä taululla"></picture></a><p align="center"><sub><b>Tehtävät</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png">vaalea</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-dark.png">tumma</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png" alt="Mitä agentti tietää"></picture></a><p align="center"><sub><b>Muisti</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png">vaalea</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-dark.png">tumma</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png" alt="Toiminta: menneet suoritukset ja niiden vaiheet"></picture></a><p align="center"><sub><b>Toiminta</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png">vaalea</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-dark.png">tumma</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png" alt="Tilastot: tokenit, suoritukset ja kustannukset"></picture></a><p align="center"><sub><b>Tilastot</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png">vaalea</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-dark.png">tumma</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png" alt="Vastaus liukusäätimillä, kaaviolla ja taulukolla"></picture></a><p align="center"><sub><b>Käytettävät vastaukset</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png">vaalea</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-dark.png">tumma</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png" alt="Vastaus 3D:ssä: Maa ja Kuu Auringon ympärillä"></picture></a><p align="center"><sub><b>Vastaukset 3D:ssä</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png">vaalea</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-dark.png">tumma</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png" alt="Pyynnön yksityiskohdat: sen suunnitelma ja toimenpiteet"></picture></a><p align="center"><sub><b>Pyynnön jokainen vaihe</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png">vaalea</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-dark.png">tumma</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png" alt="Muistikartta"></picture></a><p align="center"><sub><b>Muistikartta</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png">vaalea</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-dark.png">tumma</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png" alt="Taidot, jotka avustaja oppi"></picture></a><p align="center"><sub><b>Mitä se oppi</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png">vaalea</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-dark.png">tumma</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png" alt="Robotti, joka oppi kävelemään simulaatiossa"></picture></a><p align="center"><sub><b>Kouluttamasi mallit</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png">vaalea</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-dark.png">tumma</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png" alt="Tiedostoa muokataan"></picture></a><p align="center"><sub><b>Muokattavat tiedostot</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png">vaalea</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png">tumma</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png" alt="Kolme autonomian tilaa"></picture></a><p align="center"><sub><b>Niin vapaa kuin päätät</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png">vaalea</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png">tumma</a></sub></p></td>
+  </tr>
+</table>
+
+<!-- from f75a4fbba842 -->
+## Miten se sopii yhteen
+
+```mermaid
+flowchart LR
+  subgraph clients[Clients]
+    web[Web app]
+    phone[Phone app]
+    ext[Browser extension]
+    cli[Terminal and scripts]
+  end
+  web -->|/api| api
+  phone -->|paired, bragnan/1| api
+  ext -->|paired, bragnan/1| api
+  cli -->|API token| api
+  api[bragnan-api<br/>REST, SSE, discovery] <--> db[(PostgreSQL<br/>row-level security, pgvector)]
+  worker[bragnan-worker<br/>runs, jobs, automations] <--> db
+  worker -->|egress guard| out[Model providers, mail,<br/>push, object storage]
+  worker --> sandbox[bragnan-sandbox<br/>one container per run]
+  worker --> voice[bragnan-voice<br/>speech, no route out]
+```
+
+Yksi Rust-koodipohja rakennettuna muutamaksi prosessiksi PostgreSQL:n, ainoan tietokannan, ympärille: API, työntekijä pysyville töille, sekä valinnaiset hiekkalaatikko- ja äänipalvelut. Vuokralaiset ja työtilat pidetään erillään tietokannan rivitason suojauksella; jokainen lähtevä pyyntö kulkee yhden egress-vartijan läpi. Lue [arkkitehtuurin yleiskatsaus](docs/architecture/overview.md) ja [päätökset](docs/architecture/adr/README.md).
+
+<!-- from 0afe5135f019 -->
+## Asetukset
+
+Asennusohjelma kirjoittaa `.env`-tiedoston `compose.yml`:n viereen, sisältäen satunnaiset salaisuudet ja antamasi osoitteen.
+Kaikki muu on valinnaista ja voidaan lisätä sinne myöhemmin: OpenID Connect kertakirjautumiseen, koodin eristysympäristö, ääni, ClamAV, Telegram. Jokainen asetus on kuvattu tiedostossa [`.env.example`](.env.example); salaisuudet voidaan antaa myös tiedostoina (`*_FILE`). Mallintarjoajat, lähtevä sähköposti, budjetit, tallennustila, henkilöt ja käyttöoikeudet asetetaan sovelluksessa ylläpitäjän toimesta.
+
+<!-- from 844b96714c27 -->
+## API ja komentorivi
+
+Kaikki mitä sovellus tekee, tapahtuu dokumentoidun HTTP API:n kautta polussa `/api/v1`; jokainen instanssi tarjoilee OpenAPI-dokumenttinsa osoitteessa `/api/openapi.json`. Henkilökohtaiset API-tokenit antavat skriptien toimia sinuna:
+
+```sh
+curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
+```
+
+Tietokoneesi päätteestä `bragnan` keskustelee assistenttisi kanssa, lähettää sille putken antaman tiedon, vastaa sen kysymyksiin, ja pääsee käsiksi tiedostoihisi, tehtäviisi ja asetuksiisi:
+
+```sh
+journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
+```
+
+Katso [Bragnan päätteessä](docs/guide/terminal.md).
+
+Tyypitetty TypeScript-asiakasohjelma on [`packages/sdk`](packages/sdk). `bragnan`-komento API-kontin sisällä on eri asia, ja kattaa mitä operaattori tarvitsee: `doctor`, migraatiot, asennuslinkit, tilit, taustatyöt, avainten kierto. Katso [API](docs/reference/api.md) ja [bragnan-komento](docs/operations/cli.md).
+
+<!-- from a399e0c7781b -->
+## Vianmääritys
+
+- `/opt/bragnan/install.sh status` näyttää palvelut, niiden tilan ja mitä `bragnan doctor` löysi.
+- Sovelluksen **Health**-paneeli listaa jokaisen tarkistuksen ja mitä sille voi tehdä.
+- `docker compose logs api worker` asennushakemistossa näyttää palveluiden viestit; salaisuuksia
+  ei koskaan näy lokeissa.
+- `ERR_SSL_PROTOCOL_ERROR` heti asennuksen jälkeen: verkkotunnus ei vielä osoittanut palvelimelle. Kun se
+  osoittaa, `docker compose restart caddy` asennushakemistossa hakee varmenteen heti
+  ([DNS-tietueet](https://docs.bragnan.com/operations/install#dns-records)).
+- Hukkasitko asennuslinkin? `/opt/bragnan/install.sh setup-link` luo uuden, kunhan yhtäkään ylläpitäjää
+  ei vielä ole olemassa.
+
+Lisää [Health](docs/operations/health.md)- ja [Asennus](docs/operations/install.md)-sivuilla.
+
+<!-- from 86e12a0cd37b -->
+## Turvallisuus ja yksityisyys
+
+Bragnan hallitsee sähköpostisi, tiedostojesi ja rahojesi avaimia, joten se on rakennettu puolustavasti: oletuksena kieltävät työkalut, hyväksynnät kaikelle, millä on vaikutusta ulkopuolelle (ellei ylläpitäjä [jätä assistentin vapaaksi](docs/guide/autonomy.md)), rivitason suojaus, egress-suojaus SSRF:ää vastaan, envelope-salaus salaisuuksille, ei Docker-socketia API:lle tai työntekijälle, ja julkaistu [uhkamalli](docs/security/threat-model.md). Ilmoita haavoittuvuuksista yksityisesti, kuten [SECURITY.md](SECURITY.md):ssä kuvataan.
+
+<!-- from e56f05a5f7cd -->
+## Dokumentaatio
+
+**<https://docs.bragnan.com>**: asennus, asennusavustaja, oppaat jokaiselle
+ominaisuudelle, mallit ja kustannukset, varmuuskopiot ja palautukset, laitteiden yhdistäminen, sovellusten kirjoittaminen, API, turvallisuus
+ja arkkitehtuuri. Lähdetiedostot ovat kansiossa [`docs/`](docs); `make docs-dev` tarjoilee ne paikallisesti.
+
+<!-- from 0d743703ccfd -->
+## Osallistuminen
+
+Virheraportit, korjaukset, käännökset, dokumentaatio ja sovellukset ovat tervetulleita. Aloita lukemalla
+[CONTRIBUTING.md](CONTRIBUTING.md); työsäännöt ihmisille ja koodausagenteille löytyvät tiedostosta
+[AGENTS.md](AGENTS.md).
+
+```sh
+make setup   # prerequisites, .env with random secrets, JS dependencies
+make dev     # PostgreSQL, then the API, the worker and the web app in watch mode (offline model)
+make dev-vm  # the same in a disposable VM, where real models are allowed
+make test    # Rust and JS tests
+```
+
+Oikeat mallit toimivat kehityksessä vain virtuaalikoneen sisällä, joten testattava agentti ei koskaan toimi omalla tietokoneellasi: katso [Osallistuminen](docs/contributing.md#real-models-the-dev-vm).
+
+<!-- from 71d533edd1da -->
+## Lisenssi
+
+Apache-2.0: katso [LICENSE](LICENSE) ja [NOTICE](NOTICE). Nimi ja logo kuuluvat
+[tavaramerkkikäytännön](TRADEMARKS.md) piiriin.
