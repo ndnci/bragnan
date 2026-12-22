@@ -357,6 +357,83 @@ async fn signed_in(app: &Router, db: &bragnan_db::Db) -> (String, String) {
     (format!("bragnan_session={session}; bragnan_csrf={csrf}"), csrf)
 }
 
+/// Reads a stream of events until it says `until`.
+async fn read_until(body: &mut Body, until: &str) -> String {
+    let mut seen = String::new();
+    while !seen.contains(until) {
+        let frame = tokio::time::timeout(std::time::Duration::from_secs(10), body.frame())
+            .await
+            .unwrap_or_else(|_| panic!("{until} never came: {seen}"))
+            .unwrap_or_else(|| panic!("the stream ended before {until}: {seen}"))
+            .unwrap();
+        if let Some(data) = frame.data_ref() {
+            seen.push_str(&String::from_utf8_lossy(data));
+        }
+    }
+    seen
+}
+
+/// Somebody who opens a request in the middle of its answer, or comes back to it, gets what was written
+/// so far, then each piece once.
+#[tokio::test]
+async fn the_answer_being_written_is_there_for_who_comes_back() {
+    use bragnan_agent::events;
+    let (app, db) = app().await;
+    let (cookie, csrf) = signed_in(&app, &db).await;
+    let body = json!({ "text": "Summarize my week" });
+    let (_, _, created) = call(
+        &app,
+        json_req("POST", "/api/v1/runs", body.clone())
+            .header(header::COOKIE, &cookie)
+            .header("x-csrf-token", &csrf)
+            .body(Body::from(body.to_string()))
+            .unwrap(),
+    )
+    .await;
+    let run_id = created["run"]["id"].as_str().unwrap().to_string();
+    let id: uuid::Uuid = run_id.parse().unwrap();
+    let open = || async {
+        let req = Request::get(format!("/api/v1/runs/{run_id}/events/stream"))
+            .header(header::COOKIE, &cookie)
+            .body(Body::empty())
+            .unwrap();
+        app.clone().oneshot(req).await.unwrap().into_body()
+    };
+    for piece in ["Your wéek 🌍", " was"] {
+        events::publish_delta(db.system(), id, piece).await.unwrap();
+    }
+    let mut first = open().await;
+    let seen = read_until(&mut first, "whole").await;
+    assert!(
+        seen.contains(r#""text":"Your wéek 🌍 was""#) && seen.contains(r#""whole":true"#),
+        "{seen}"
+    );
+    events::publish_delta(db.system(), id, " calm.").await.unwrap();
+    let seen = read_until(&mut first, "calm").await;
+    assert!(!seen.contains("whole") && !seen.contains("wéek"), "{seen}");
+    // Another page, later.
+    let seen = read_until(&mut open().await, "whole").await;
+    assert!(seen.contains("Your wéek 🌍 was calm."), "{seen}");
+
+    // Nothing is kept once it ended.
+    let (s, _, _) = call(
+        &app,
+        Request::post(format!("/api/v1/runs/{run_id}/cancel"))
+            .header(header::COOKIE, &cookie)
+            .header("x-csrf-token", &csrf)
+            .body(Body::empty())
+            .unwrap(),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK);
+    read_until(&mut first, "cancelled").await;
+    let kept: i64 = bragnan_db::sqlx::query_scalar("SELECT count(*) FROM run_writing")
+        .fetch_one(db.system())
+        .await
+        .unwrap();
+    assert_eq!(kept, 0);
+}
+
 #[tokio::test]
 async fn runs_conversations_and_event_stream() {
     let (app, db) = app().await;

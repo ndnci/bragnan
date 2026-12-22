@@ -7,6 +7,15 @@ its Conventional Commits.
 ## Unreleased
 
 ### Talking to your assistant
+- **Refresh the page or close the browser whenever you like**: the request goes on, as before, and what was
+  already written of the answer is now there when you come back.
+- **The end of an answer stays in view while it is written**, until you point at it, select some of it or scroll
+  away. Two arrows at its corner go to its start and to its end.
+- **Send as a new topic**: with a request on screen, the send button has an arrow with this choice. "New topic"
+  left the **+** menu.
+- **One full screen button**: the one beside the sphere's words opened the details of the request. It is now in
+  the bar of the answer, with a mark of its own.
+- The sphere speaks in a softer bubble, without an edge or a tail.
 - A request's card opens wherever it is clicked. Clicking its title or its text did nothing: only the
   arrow worked.
 - **Choose a model** is one list, by provider, with its own search, like every other list.

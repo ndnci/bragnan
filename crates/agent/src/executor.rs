@@ -501,9 +501,9 @@ fn chunks(text: &str, max_bytes: usize) -> Vec<&str> {
 }
 
 async fn flush(db: &Db, run_id: uuid::Uuid, pending: &mut String) {
-    for piece in chunks(pending, 3000) {
-        // Best effort: deltas are ephemeral, the final message is persisted anyway.
-        let _ = events::publish_delta(db.system(), run_id, &json!({ "text": piece })).await;
+    for piece in chunks(pending, 1000) {
+        // Best effort: the final message is persisted anyway.
+        let _ = events::publish_delta(db.system(), run_id, piece).await;
     }
     pending.clear();
 }

@@ -112,7 +112,8 @@ export function useScrollMemory<T extends HTMLElement>(place: string): RefCallba
   return useCallback((box: T | null) => (box ? follow(box, place) : undefined), [place]);
 }
 
-function boxAround(el: HTMLElement): HTMLElement | null {
+/** The box that scrolls around an element. */
+export function boxAround(el: HTMLElement): HTMLElement | null {
   for (let at = el.parentElement; at; at = at.parentElement) {
     if (/auto|scroll/.test(getComputedStyle(at).overflowY)) return at;
   }

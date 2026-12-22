@@ -13,4 +13,7 @@ Status: Accepted · Date: 2026-12-04
   or human confirmation and is **never** blindly retried.
 - Clients subscribe via SSE `GET /api/v1/runs/{id}/events` with `Last-Event-ID` = seq for resume. Events are
   persisted first, then notified via `pg_notify`, so reconnection replays from the database.
-- Token streaming is a separate ephemeral channel; we never create one canvas node per token.
+- Token streaming is a separate ephemeral channel; we never create one canvas node per token. Since
+  2026-12-22 the pieces of the answer being written are kept until it is a message (`run_writing`, an unlogged
+  table), each with its place: who comes in the middle of it is given all of it so far, then each piece
+  once.
