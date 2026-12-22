@@ -53,7 +53,8 @@ on macOS nothing is needed; on Windows, run it in WSL 2.
   rebuilt.
 - **The code sandbox is on** in `make dev-vm` and `make try`, with gVisor, as on a server
   installed by `install.sh`; `VM_SANDBOX=0` leaves it out, and
-  `VM_WORKSHOP=1` also builds the workshop's image, to turn on in Administration.
+  `VM_WORKSHOP=1` also builds the workshop's image: `make try` turns the workshop on, and with
+  `make dev-vm` you turn it on in Administration.
 
 The server itself enforces this ([ADR-0037](architecture/adr/0037-dev-vm-and-real-model-guard.md)):
 in development and demo modes outside the VM, real providers are listed but disabled with the
