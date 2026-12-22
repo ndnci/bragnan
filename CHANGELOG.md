@@ -38,6 +38,11 @@ its Conventional Commits.
   recognised.
 - The warnings are listed again at the end, and `curl: (23)` no longer appears after an install.
 
+### Approvals
+- **What an approval asks is written in words.** When your assistant asks for a feature that is off,
+  the card gives its reason and says what approving does, instead of showing the call as code. The
+  Inbox names the action in your language.
+
 ## 0.6.0 — 2026-12-21
 
 ### Install on Coolify, Dokploy and OpenShip

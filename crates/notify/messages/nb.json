@@ -40,6 +40,7 @@
   "feature_declined_body": "En administrator avslo forespørselen din.",
   "feature_note_admin": "{feature}: hvis du godkjenner, blir den slått på for alle på denne Bragnan. Du kan slå den av når som helst i Administrasjon, Instans.",
   "feature_note_member": "{feature}: bare en administrator kan slå den på. Hvis du godkjenner, mottar de forespørselen din med grunnen ovenfor, og du får beskjed om svaret deres.",
+  "assistant_reason": "Din assistents begrunnelse: “{reason}”",
   "skill_learned_title": "Jeg lærte en ferdighet: {skill}",
   "skill_improved_title": "Jeg forbedret en ferdighet: {skill}",
   "skill_review_title": "En ferdighet å gjennomgå: {skill}",

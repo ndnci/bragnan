@@ -15,7 +15,6 @@ import { useTranslations } from "next-intl";
 import { useEffect, useState, type ReactNode } from "react";
 import { useClearModelChoice, useDecideApproval, useModelChoice, usePauseRun, useResumeRun } from "@/lib/api";
 import { useGuide } from "@/lib/guide";
-import { handoverReason } from "@/lib/liveBrowser";
 import { CHOICE_RUN_ERRORS } from "@/lib/modelChoice";
 import { currentStage, doing, type Stage } from "@/lib/runSteps";
 import { isTerminal, type ModelTrouble, type PendingApproval, type RunView } from "@/lib/runStream";
@@ -78,9 +77,7 @@ export function RunSpeech({
         <Approval
           key={approval.id}
           approval={approval}
-          onLive={
-            approval.tool === "browser_handover" ? () => onLive(handoverReason(approval.summary)) : undefined
-          }
+          onLive={approval.tool === "browser_handover" ? () => onLive(approval.summary) : undefined}
         >
           <SeeAll onOpen={onOpen} />
           {pending.length > 1 && (
@@ -380,7 +377,7 @@ function Approval({
         tabIndex={0}
         className="m-0 max-h-[84px] overflow-y-auto whitespace-pre-wrap break-words text-xs text-muted"
       >
-        {handover ? handoverReason(approval.summary) : approval.summary}
+        {approval.summary}
       </p>
       {approval.reason === "outside_content" && (
         <p className="m-0 text-[11px] text-muted" data-testid="approval-outside-content">
