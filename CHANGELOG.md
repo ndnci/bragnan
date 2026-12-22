@@ -21,6 +21,12 @@ its Conventional Commits.
   Cloud metadata addresses are refused in every IPv6 form too, also where private addresses are
   allowed. Reported by Rein.
 
+### Topics
+- **A new topic always gets a short title**: without a light model, or when you choose the model of a
+  message, the model that answered gives it. It kept the first words of the message before.
+- **Your assistant can rename the topic** you are talking about: ask it for a title, or a better one. The
+  card, the history and the details of the request follow at once.
+
 ### Installer
 - **gVisor installs again on Debian and Ubuntu.** apt could not read its signing key and called the
   repository "not signed", so the code sandbox stayed off. Where Google refuses the server's IPv6 address

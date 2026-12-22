@@ -53,7 +53,8 @@ first: a coloured point says where it is at (at work, waiting for you, blocked, 
 yet…), and its steps are at the bottom in miniature. The arrow brings the request back under the
 sphere, where you go from one question of the topic to the next. Your next message then goes on with
 that topic; the cross of the label above the message box lets Bragnan choose again. A question on the
-same topic joins its card instead of making another one.
+same topic joins its card instead of making another one. A topic gets a short title by itself; ask for
+another one ("give this conversation a better title") and Bragnan renames it.
 
 A finished card leaves a day after you read its answer, or when you put it away. You choose how
 long in **My Bragnan → Profile**, from one hour to one week. Its request stays in your recent requests and in
