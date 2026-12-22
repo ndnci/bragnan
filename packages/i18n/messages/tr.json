@@ -1871,6 +1871,8 @@
     "more": "Bir tane daha",
     "lessOf": "Bir tane az: {title}",
     "moreOf": "Bir tane daha: {title}",
+    "least": "En az: {n}",
+    "most": "En çok: {n}",
     "savePdf": "Yazdır veya PDF olarak kaydet",
     "share": "Paylaş",
     "sentShort": "Gönderildi",

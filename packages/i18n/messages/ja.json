@@ -1871,6 +1871,8 @@
     "more": "1つ増やします",
     "lessOf": "1つ減らします: {title}",
     "moreOf": "1つ増やします: {title}",
+    "least": "最小: {n}",
+    "most": "最大: {n}",
     "savePdf": "印刷またはPDFとして保存します",
     "share": "共有します",
     "sentShort": "送信済み",

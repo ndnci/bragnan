@@ -6559,6 +6559,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/runs/{id}/helpers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The helpers of a request: what each was asked, what it does now, and what it used. One of them is
+         *     stopped like a request (`cancelRun`); the request goes on without it.
+         */
+        get: operations["listHelpers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/runs/{id}/limits": {
         parameters: {
             query?: never;
@@ -6589,6 +6609,27 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["pauseRun"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/runs/{id}/picture": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A picture of a web page shown in the answer of a request: the server fetches it once and keeps it,
+         *     the caller's device never calls the site. Only an address a page or a search gave in the same
+         *     conversation is fetched; any other is not found.
+         */
+        get: operations["getAnswerPicture"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -11801,6 +11842,27 @@ export interface components {
         };
         /** @enum {string} */
         HealthStatus: "critical" | "warning" | "unknown" | "off" | "ok";
+        /**
+         * @description Where a helper stands, as people group them.
+         * @enum {string}
+         */
+        HelperState: "working" | "waiting" | "done" | "failed";
+        HelperTotals: {
+            /** Format: int64 */
+            all: number;
+            /** Format: int64 */
+            cost_micros: number;
+            /** Format: int64 */
+            done: number;
+            /** Format: int64 */
+            failed: number;
+            /** Format: int64 */
+            tokens: number;
+            /** Format: int64 */
+            waiting: number;
+            /** Format: int64 */
+            working: number;
+        };
         Hit: {
             citation: components["schemas"]["Citation"];
             content: string;
@@ -14580,6 +14642,59 @@ export interface components {
             status: string;
             title: string;
             tool?: string | null;
+        };
+        RequestHelper: {
+            /**
+             * Format: int64
+             * @description Actions so far: tools, not the turns of the model.
+             */
+            actions: number;
+            cancel_requested: boolean;
+            /**
+             * Format: int64
+             * @description What it read at its latest turn: how full its context is.
+             */
+            context_tokens: number;
+            /** Format: int64 */
+            cost_micros: number;
+            /** Format: date-time */
+            created_at: string;
+            /** @description Its latest action, redacted for display. */
+            doing?: string | null;
+            /**
+             * Format: int64
+             * @description Since it started, until it ended, in milliseconds.
+             */
+            elapsed_ms: number;
+            error_message?: string | null;
+            /** Format: date-time */
+            finished_at?: string | null;
+            /** @description What it was asked, in a few words; nothing for one started before this was kept. */
+            goal?: string | null;
+            /** Format: uuid */
+            id: string;
+            model?: string | null;
+            /**
+             * Format: int64
+             * @description From 1, in the order they were started.
+             */
+            number: number;
+            /** @description `queued`, `running`, `waiting_user`, `paused`, `succeeded`, `failed` or `cancelled`. */
+            status: string;
+            /** Format: int64 */
+            tokens: number;
+            /** @description The tool of its latest action, while it works. */
+            tool?: string | null;
+        };
+        RequestHelpers: {
+            /**
+             * Format: int64
+             * @description How many fit what is asked for.
+             */
+            found: number;
+            helpers: components["schemas"]["RequestHelper"][];
+            /** @description Of every helper of the request, whatever is asked for. */
+            totals: components["schemas"]["HelperTotals"];
         };
         /**
          * @description A topic, with the request that matters now: the one that waits for the person, else the one at work,
@@ -33382,6 +33497,44 @@ export interface operations {
             };
         };
     };
+    listHelpers: {
+        parameters: {
+            query?: {
+                state?: components["schemas"]["HelperState"] | null;
+                /** @description Words of what they were asked. */
+                q?: string | null;
+                /** @description `state` (those at work first, the default), `cost`, `time` or `tokens`. */
+                sort?: string | null;
+                offset?: number | null;
+                /** @description 1–200, default 60. */
+                limit?: number | null;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RequestHelpers"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     setRunLimits: {
         parameters: {
             query?: never;
@@ -33467,6 +33620,38 @@ export interface operations {
                 };
             };
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getAnswerPicture: {
+        parameters: {
+            query: {
+                /** @description The address of the picture, exactly as the answer has it. */
+                url: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/jpeg": number[];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

@@ -1871,6 +1871,8 @@
     "more": "Uno más",
     "lessOf": "Uno menos: {title}",
     "moreOf": "Uno más: {title}",
+    "least": "Mínimo: {n}",
+    "most": "Máximo: {n}",
     "savePdf": "Imprimir o guardar como PDF",
     "share": "Compartir",
     "sentShort": "Enviado",

@@ -862,7 +862,8 @@ mod tests {
                 title: "A".into(),
                 url: "https://a.test/x".into(),
                 extract: "about a".into(),
-                date: Some("2026-01-02T00:00:00".into())
+                date: Some("2026-01-02T00:00:00".into()),
+                picture: None,
             }]
         );
         let brave = json!({"web": {"results": [{"title": "B", "url": "https://b.test/", "description": "about b", "page_age": "2026-03-04"}]}});

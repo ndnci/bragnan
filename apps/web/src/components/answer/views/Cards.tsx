@@ -157,33 +157,37 @@ function Many({ of, quantity }: { of: string; quantity: Quantity }) {
   const move = (way: 1 | -1) => set(quantity.name, quantityAfter(quantity, now, way));
   return (
     <div className="view-many" role="group" aria-label={t("howMany", { title: of })}>
-      <Tooltip label={t("less")}>
-        <ActionIcon
-          variant="subtle"
-          color="gray"
-          radius="xl"
-          aria-label={t("lessOf", { title: of })}
-          disabled={now <= min}
-          onClick={() => move(-1)}
-        >
-          <IconMinus size={15} aria-hidden="true" />
-        </ActionIcon>
-      </Tooltip>
+      <DisabledReason reason={now <= min ? t("least", { n: say(min) }) : null}>
+        <Tooltip label={t("less")}>
+          <ActionIcon
+            variant="subtle"
+            color="gray"
+            radius="xl"
+            aria-label={t("lessOf", { title: of })}
+            disabled={now <= min}
+            onClick={() => move(-1)}
+          >
+            <IconMinus size={15} aria-hidden="true" />
+          </ActionIcon>
+        </Tooltip>
+      </DisabledReason>
       <output style={{ minWidth: `${room}ch` }} data-none={now === 0 || undefined}>
         {say(now)}
       </output>
-      <Tooltip label={t("more")}>
-        <ActionIcon
-          variant="subtle"
-          color="accent"
-          radius="xl"
-          aria-label={t("moreOf", { title: of })}
-          disabled={now >= max}
-          onClick={() => move(1)}
-        >
-          <IconPlus size={15} aria-hidden="true" />
-        </ActionIcon>
-      </Tooltip>
+      <DisabledReason reason={now >= max ? t("most", { n: say(max) }) : null}>
+        <Tooltip label={t("more")}>
+          <ActionIcon
+            variant="subtle"
+            color="accent"
+            radius="xl"
+            aria-label={t("moreOf", { title: of })}
+            disabled={now >= max}
+            onClick={() => move(1)}
+          >
+            <IconPlus size={15} aria-hidden="true" />
+          </ActionIcon>
+        </Tooltip>
+      </DisabledReason>
     </div>
   );
 }

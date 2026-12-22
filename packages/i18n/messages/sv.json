@@ -1871,6 +1871,8 @@
     "more": "En till",
     "lessOf": "En mindre: {title}",
     "moreOf": "En till: {title}",
+    "least": "Minst: {n}",
+    "most": "Högst: {n}",
     "savePdf": "Skriv ut eller spara som PDF",
     "share": "Dela",
     "sentShort": "Skickat",

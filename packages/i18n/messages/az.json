@@ -1871,6 +1871,8 @@
     "more": "Bir ədəd çox",
     "lessOf": "Bir ədəd az: {title}",
     "moreOf": "Bir ədəd çox: {title}",
+    "least": "Minimum: {n}",
+    "most": "Maksimum: {n}",
     "savePdf": "Çap edin və ya PDF kimi saxlayın",
     "share": "Paylaşın",
     "sentShort": "Göndərildi",

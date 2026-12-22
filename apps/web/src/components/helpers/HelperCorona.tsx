@@ -26,7 +26,10 @@ export function HelperCorona({ runId, busy }: { runId: string; busy: boolean }) 
       <svg viewBox="0 0 100 100" aria-hidden="true">
         {many ? <Crown count={all} working={working > 0} /> : <Flames helpers={inFront(data.helpers)} />}
       </svg>
-      {!many && inFront(data.helpers).map((h, i) => <Target key={h.id} helper={h} place={i} of={all} runId={runId} />)}
+      {!many &&
+        inFront(data.helpers).map((h, i) => (
+          <Target key={h.id} helper={h} place={i} of={all} runId={runId} />
+        ))}
       {/* On a phone the flames are too small for a finger: their number is the button. */}
       <UnstyledButton className="corona-count" onClick={() => open(runId)}>
         {working > 0 ? t("working", { count: all, working }) : t("count", { count: all })}
@@ -40,7 +43,11 @@ function Flames({ helpers }: { helpers: readonly RequestHelper[] }) {
     const helper = helpers[i]!;
     const { x, y, angle, length: l } = flame;
     return (
-      <g key={helper.id} data-mood={moodOf(helper.status)} style={{ "--late": `${-i * 0.7}s` } as CSSProperties}>
+      <g
+        key={helper.id}
+        data-mood={moodOf(helper.status)}
+        style={{ "--late": `${-i * 0.7}s` } as CSSProperties}
+      >
         <path className="corona-thread" d={flame.thread} pathLength={1} />
         <g transform={`translate(${x} ${y}) rotate(${angle})`}>
           <path className="corona-halo" d={drop(l * 1.25, l * 0.46)} />
@@ -72,7 +79,17 @@ function Crown({ count, working }: { count: number; working: boolean }) {
   );
 }
 
-function Target({ helper, place, of, runId }: { helper: RequestHelper; place: number; of: number; runId: string }) {
+function Target({
+  helper,
+  place,
+  of,
+  runId,
+}: {
+  helper: RequestHelper;
+  place: number;
+  of: number;
+  runId: string;
+}) {
   const name = useHelperName();
   const line = useHelperLine();
   const open = useUi((s) => s.openHelpers);

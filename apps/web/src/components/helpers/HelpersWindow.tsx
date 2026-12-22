@@ -228,6 +228,8 @@ function All({ runId, busy, onOpen }: { runId: string; busy: boolean; onOpen: (i
               size="compact-xs"
               variant="default"
               disabled={page === 0}
+              // “1 to 50 of 120” is written beside it.
+              data-reason-shown
               leftSection={<IconChevronLeft size={13} className="rtl:-scale-x-100" aria-hidden="true" />}
               onClick={() => setPage(page - 1)}
             >
@@ -237,6 +239,8 @@ function All({ runId, busy, onOpen }: { runId: string; busy: boolean; onOpen: (i
               size="compact-xs"
               variant="default"
               disabled={page >= last}
+              // “1 to 50 of 120” is written beside it.
+              data-reason-shown
               rightSection={<IconChevronRight size={13} className="rtl:-scale-x-100" aria-hidden="true" />}
               onClick={() => setPage(page + 1)}
             >
@@ -254,10 +258,7 @@ function Totals({ totals, currency }: { totals: RequestHelpers["totals"]; curren
   const format = useFormatter();
   const tiles: [string, string][] = [
     ...STATES.map((s): [string, string] => [t(`states.${s}`), format.number(totals[s])]),
-    [
-      t("columns.tokens"),
-      format.number(totals.tokens, { notation: "compact", maximumFractionDigits: 1 }),
-    ],
+    [t("columns.tokens"), format.number(totals.tokens, { notation: "compact", maximumFractionDigits: 1 })],
     ...(currency && totals.cost_micros > 0
       ? [[t("columns.cost"), formatMoney(format, totals.cost_micros, currency)] as [string, string]]
       : []),
