@@ -87,6 +87,8 @@ in `.env` and start `make dev` again: `make mobile` tells you the address, and w
 announces it. The phone and the computer must be on the same network, with ports 3000 and 8081 open.
 
 **What Expo Go cannot show.** Notifications need a build of the app ([Building the app](#building-the-app)).
+Expo Go also lays the screens out by the phone's own language: to see Arabic from right to left, set
+the phone to Arabic, not only the account.
 
 **Which systems.** The Android tools install themselves on Linux (x86_64) with virtualization (KVM).
 Elsewhere, install Android Studio and create an emulator named `bragnan-30`. The iPhone simulator

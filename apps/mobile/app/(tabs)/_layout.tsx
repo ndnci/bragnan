@@ -1,14 +1,17 @@
-import { Redirect, Tabs } from "expo-router";
+import { Text } from "react-native";
+import { Tabs } from "expo-router";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslations } from "use-intl";
 import { NoticeBanner } from "@/ui/NoticeBanner";
-import { useApp } from "@/state";
+import { Icon, type IconName } from "@/ui/icons";
 import { useTheme } from "@/ui/theme";
+
+const tabs: IconName[] = ["chat", "inbox", "tasks", "files", "more"];
 
 export default function TabsLayout() {
   const t = useTranslations("tabs");
   const theme = useTheme();
-  const { ready, instance } = useApp();
-  if (ready && !instance) return <Redirect href="/connect" />;
+  const { bottom } = useSafeAreaInsets();
   return (
     <>
       <NoticeBanner />
@@ -16,19 +19,37 @@ export default function TabsLayout() {
         screenOptions={{
           headerStyle: { backgroundColor: theme.surface },
           headerTintColor: theme.text,
-          tabBarStyle: { backgroundColor: theme.surface, borderTopColor: theme.line },
+          // High enough for a name on two lines: some languages have no short word for a tab.
+          tabBarStyle: {
+            backgroundColor: theme.surface,
+            borderTopColor: theme.line,
+            height: 68 + bottom,
+            paddingTop: 4,
+          },
           tabBarActiveTintColor: theme.accent,
           tabBarInactiveTintColor: theme.muted,
-          tabBarIconStyle: { display: "none" },
-          tabBarLabelStyle: { fontSize: 13, fontWeight: "600" },
           sceneStyle: { backgroundColor: theme.bg },
         }}
       >
-        <Tabs.Screen name="chat" options={{ title: t("chat") }} />
-        <Tabs.Screen name="inbox" options={{ title: t("inbox") }} />
-        <Tabs.Screen name="tasks" options={{ title: t("tasks") }} />
-        <Tabs.Screen name="files" options={{ title: t("files") }} />
-        <Tabs.Screen name="more" options={{ title: t("more") }} />
+        {tabs.map((name) => (
+          <Tabs.Screen
+            key={name}
+            name={name}
+            options={{
+              title: t(name),
+              tabBarIcon: ({ color }) => <Icon name={name} color={color} />,
+              tabBarLabel: ({ color }) => (
+                <Text
+                  numberOfLines={2}
+                  maxFontSizeMultiplier={1.2}
+                  style={{ color, fontSize: 11, lineHeight: 13, fontWeight: "600", textAlign: "center" }}
+                >
+                  {t(name)}
+                </Text>
+              ),
+            }}
+          />
+        ))}
       </Tabs>
     </>
   );

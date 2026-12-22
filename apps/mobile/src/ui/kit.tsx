@@ -1,13 +1,17 @@
 /** The few building blocks every screen uses, with accessible names and large touch targets. */
-import type { ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import {
   ActivityIndicator,
+  KeyboardAvoidingView,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
+  Switch,
   Text,
   TextInput,
   View,
+  type HostInstance,
   type TextInputProps,
   type ViewStyle,
 } from "react-native";
@@ -19,8 +23,36 @@ export function Screen({ children, scroll = true }: { children: ReactNode; scrol
   const body = <View style={styles.body}>{children}</View>;
   return (
     <SafeAreaView style={[styles.fill, { backgroundColor: t.bg }]} edges={["left", "right", "bottom"]}>
-      {scroll ? <ScrollView keyboardShouldPersistTaps="handled">{body}</ScrollView> : body}
+      {scroll ? (
+        <ScrollView keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
+          {body}
+        </ScrollView>
+      ) : (
+        body
+      )}
     </SafeAreaView>
+  );
+}
+
+/**
+ * Keeps what it holds above the keyboard, on an iPhone: how far down the screen it starts is measured,
+ * since what is above it (a header, a notice) is not in what the system says of the keyboard. Android
+ * counts the open keyboard in the safe area at the bottom, which the screens and the tabs leave free.
+ */
+export function AboveKeyboard({ children }: { children: ReactNode }) {
+  const box = useRef<HostInstance>(null);
+  const [top, setTop] = useState(0);
+  return (
+    <View ref={box} style={styles.fill} onLayout={() => box.current?.measureInWindow((_x, y) => setTop(y))}>
+      <KeyboardAvoidingView
+        style={styles.fill}
+        behavior="padding"
+        enabled={Platform.OS === "ios"}
+        keyboardVerticalOffset={top}
+      >
+        {children}
+      </KeyboardAvoidingView>
+    </View>
   );
 }
 
@@ -138,6 +170,32 @@ export function Row({
     >
       {children}
     </Pressable>
+  );
+}
+
+/** On or off. The system's own colours barely show on a dark background once it is off. */
+export function Toggle({
+  label,
+  value,
+  disabled,
+  onChange,
+}: {
+  label: string;
+  value: boolean;
+  disabled?: boolean;
+  onChange: (on: boolean) => void;
+}) {
+  const t = useTheme();
+  return (
+    <Switch
+      accessibilityLabel={label}
+      value={value}
+      disabled={disabled}
+      onValueChange={onChange}
+      trackColor={{ false: t.muted, true: t.accent }}
+      ios_backgroundColor={t.muted}
+      thumbColor={t.surface}
+    />
   );
 }
 

@@ -6,6 +6,7 @@ import { useFormatter, useTranslations } from "use-intl";
 import { useRouter } from "expo-router";
 import { refusedByRole } from "@bragnan/client";
 import { isEditable, MAX_EDIT_BYTES } from "@bragnan/client/edit";
+import { inUnit } from "@bragnan/client/measure";
 import { unwrap } from "@bragnan/sdk";
 import { openFile, upload } from "@/native";
 import { useApi, useApp } from "@/state";
@@ -78,36 +79,43 @@ export default function Files() {
           <Text style={[styles.name, { color: theme.text }]}>📁 {f.name}</Text>
         </Row>
       ))}
-      {files.map((f) => (
-        <View key={f.id} style={styles.line}>
-          <View style={styles.grow}>
-            <Row
-              onPress={() => open.mutate({ id: f.id, name: f.name })}
-              accessibilityLabel={t("open", { name: f.name })}
-            >
-              <View style={styles.grow}>
-                <Text style={[styles.name, { color: theme.text }]} numberOfLines={1}>
-                  {f.name}
-                </Text>
-                <Note>
-                  {t("size", {
-                    size: format.number(f.size / 1024, { maximumFractionDigits: 0 }) + " KB",
-                    date: format.dateTime(new Date(f.updated_at), { dateStyle: "medium" }),
-                  })}
-                </Note>
-              </View>
-            </Row>
+      {files.map((f) => {
+        const size = inUnit(f.size);
+        return (
+          <View key={f.id} style={styles.line}>
+            <View style={styles.grow}>
+              <Row
+                onPress={() => open.mutate({ id: f.id, name: f.name })}
+                accessibilityLabel={t("open", { name: f.name })}
+              >
+                <View style={styles.grow}>
+                  <Text style={[styles.name, { color: theme.text }]} numberOfLines={1}>
+                    {f.name}
+                  </Text>
+                  <Note>
+                    {t("size", {
+                      size: format.number(size.value, {
+                        style: "unit",
+                        unit: size.unit,
+                        maximumFractionDigits: 1,
+                      }),
+                      date: format.dateTime(new Date(f.updated_at), { dateStyle: "medium" }),
+                    })}
+                  </Note>
+                </View>
+              </Row>
+            </View>
+            {f.can_edit && f.scan_status !== "infected" && isEditable(f.mime) && f.size <= MAX_EDIT_BYTES && (
+              <Button
+                kind="plain"
+                label={t("edit")}
+                accessibilityLabel={t("editNamed", { name: f.name })}
+                onPress={() => router.push({ pathname: "/file/[id]", params: { id: f.id } })}
+              />
+            )}
           </View>
-          {f.can_edit && f.scan_status !== "infected" && isEditable(f.mime) && f.size <= MAX_EDIT_BYTES && (
-            <Button
-              kind="plain"
-              label={t("edit")}
-              accessibilityLabel={t("editNamed", { name: f.name })}
-              onPress={() => router.push({ pathname: "/file/[id]", params: { id: f.id } })}
-            />
-          )}
-        </View>
-      ))}
+        );
+      })}
       {!listing.isLoading && folders.length + files.length === 0 && <Note>{t("empty")}</Note>}
     </ScrollView>
   );

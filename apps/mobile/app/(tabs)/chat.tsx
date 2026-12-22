@@ -4,16 +4,7 @@
  * requests go on at once: their cards (ADR-0094) bring each one back here.
  */
 import { useCallback, useEffect, useRef, useState, type ComponentRef } from "react";
-import {
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { RecordingPresets, useAudioRecorder } from "expo-audio";
 import { fetch as streamingFetch } from "expo/fetch";
@@ -37,7 +28,7 @@ import { speak, startRecording, transcribe } from "@/native";
 import { useApi, useApp } from "@/state";
 import { AnswerCard } from "@/ui/AnswerCard";
 import { ApprovalCard } from "@/ui/ApprovalCard";
-import { Button, Note } from "@/ui/kit";
+import { AboveKeyboard, Button, Note } from "@/ui/kit";
 import { RequestPill, TopicChip } from "@/ui/RequestCards";
 import { useTheme } from "@/ui/theme";
 
@@ -232,7 +223,7 @@ export default function Chat() {
 
   return (
     <SafeAreaView edges={["left", "right"]} style={[styles.fill, { backgroundColor: theme.bg }]}>
-      <KeyboardAvoidingView style={styles.fill} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+      <AboveKeyboard>
         <ScrollView ref={scroll} contentContainerStyle={styles.list} keyboardShouldPersistTaps="handled">
           {turns.length === 0 && (
             <Text accessibilityRole="header" style={[styles.hello, { color: theme.text }]}>
@@ -320,7 +311,7 @@ export default function Chat() {
             </View>
           </View>
         </View>
-      </KeyboardAvoidingView>
+      </AboveKeyboard>
     </SafeAreaView>
   );
 }
@@ -341,9 +332,10 @@ const styles = StyleSheet.create({
   status: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   composer: { borderTopWidth: StyleSheet.hairlineWidth, padding: 10, gap: 8 },
   input: { minHeight: 44, maxHeight: 140, fontSize: 16 },
-  actions: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
-  hint: { flex: 1 },
-  right: { flexDirection: "row", gap: 8, flexShrink: 0 },
+  // What is beside the buttons goes above them where a narrow phone leaves it no room.
+  actions: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 },
+  hint: { flex: 1, minWidth: 150 },
+  right: { flexDirection: "row", gap: 8, flexShrink: 0, marginStart: "auto" },
   talk: {
     minHeight: 44,
     borderWidth: 1,

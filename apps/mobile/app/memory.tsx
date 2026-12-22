@@ -26,8 +26,7 @@ export default function Memory() {
   const [note, setNote] = useState<string>();
   const recent = useQuery({
     queryKey: ["memory", instance?.id, "recent"],
-    queryFn: () =>
-      unwrap(api.GET("/api/v1/memory/items", { params: { query: { limit: 30, status: "active" } } })),
+    queryFn: () => unwrap(api.GET("/api/v1/memory/items", { params: { query: { limit: 30 } } })),
     enabled: !asked,
   });
   const found = useQuery({

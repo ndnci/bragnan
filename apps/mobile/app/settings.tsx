@@ -1,6 +1,6 @@
 /** Paired instances, notifications on this phone, voice, and the app's version. */
 import { useState } from "react";
-import { Alert, Switch, Text, View } from "react-native";
+import { Alert, Text, View } from "react-native";
 import Constants from "expo-constants";
 import { Stack, useRouter } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -8,7 +8,7 @@ import { useTranslations } from "use-intl";
 import { unwrap } from "@bragnan/sdk";
 import { disablePush, enablePush, type PushState } from "@/native";
 import { useApi, useApp } from "@/state";
-import { Button, Card, Label, Note, Row, Screen, Title } from "@/ui/kit";
+import { Button, Card, Label, Note, Row, Screen, Title, Toggle } from "@/ui/kit";
 import { useTheme } from "@/ui/theme";
 
 const MODES = ["system", "local", "provider"] as const;
@@ -61,10 +61,7 @@ export default function Settings() {
       {
         text: t("forget"),
         style: "destructive",
-        onPress: () =>
-          void app.forget(id).then(() => {
-            if (instances.length <= 1) router.replace("/connect");
-          }),
+        onPress: () => void app.forget(id),
       },
     ]);
 
@@ -97,11 +94,11 @@ export default function Settings() {
         <>
           <Row>
             <Text style={{ flex: 1, color: theme.text, fontSize: 16 }}>{t("notify")}</Text>
-            <Switch
-              accessibilityLabel={t("notify")}
+            <Toggle
+              label={t("notify")}
               value={push ? push === "on" : !!instance?.push}
               disabled={!mobilePush || togglePush.isPending}
-              onValueChange={(on) => togglePush.mutate(on)}
+              onChange={(on) => togglePush.mutate(on)}
             />
           </Row>
           {push === "denied" && <Note tone="warn">{t("pushDenied")}</Note>}
@@ -129,11 +126,11 @@ export default function Settings() {
           </View>
           <Row>
             <Text style={{ flex: 1, color: theme.text, fontSize: 16 }}>{t("speakReplies")}</Text>
-            <Switch
-              accessibilityLabel={t("speakReplies")}
+            <Toggle
+              label={t("speakReplies")}
               value={v.speak_replies}
               disabled={saveVoice.isPending}
-              onValueChange={(on) => saveVoice.mutate({ speak_replies: on })}
+              onChange={(on) => saveVoice.mutate({ speak_replies: on })}
             />
           </Row>
         </>

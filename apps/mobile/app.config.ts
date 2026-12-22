@@ -31,7 +31,8 @@ const config: ExpoConfig = {
   plugins: [
     "expo-router",
     "expo-secure-store",
-    "expo-localization",
+    // Said, although it is the default: Expo Go reads it here to lay Arabic out from right to left.
+    ["expo-localization", { supportsRTL: true }],
     [
       "expo-splash-screen",
       {

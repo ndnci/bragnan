@@ -8,6 +8,7 @@ import { useTranslations } from "use-intl";
 import { unwrap } from "@bragnan/sdk";
 import { AppProvider, useApp } from "@/state";
 import { I18n } from "@/i18n";
+import { Loading, Screen } from "@/ui/kit";
 import { useTheme } from "@/ui/theme";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -52,7 +53,7 @@ function Navigation() {
   const t = useTranslations();
   const theme = useTheme();
   const router = useRouter();
-  const { instances, use } = useApp();
+  const { ready, instance, instances, use } = useApp();
 
   // Opening a notification: switch to its instance and show its subject (ADR-0068), or the inbox
   // when it names none (an older instance).
@@ -70,6 +71,14 @@ function Navigation() {
     return () => sub.remove();
   }, [instances, use, router]);
 
+  // A link can open any screen: none is shown before the phone knows its instances.
+  if (!ready) {
+    return (
+      <Screen>
+        <Loading />
+      </Screen>
+    );
+  }
   return (
     <>
       <StatusBar style="auto" />
@@ -81,12 +90,15 @@ function Navigation() {
         }}
       >
         <Stack.Screen name="index" options={{ headerShown: false }} />
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="connect" options={{ title: t("connect.title") }} />
-        <Stack.Screen name="memory" options={{ title: t("memory.title") }} />
-        <Stack.Screen name="settings" options={{ title: t("settings.title") }} />
-        <Stack.Screen name="file/[id]" options={{ title: "" }} />
-        <Stack.Screen name="subject/[id]" options={{ title: t("inbox.notifications") }} />
+        {/* These read an instance: without one, also right after the last is forgotten, pair first. */}
+        <Stack.Protected guard={!!instance} redirectTo="connect">
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen name="memory" options={{ title: t("memory.title") }} />
+          <Stack.Screen name="settings" options={{ title: t("settings.title") }} />
+          <Stack.Screen name="file/[id]" options={{ title: "" }} />
+          <Stack.Screen name="subject/[id]" options={{ title: t("inbox.notifications") }} />
+        </Stack.Protected>
       </Stack>
     </>
   );
