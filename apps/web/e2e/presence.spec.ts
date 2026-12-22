@@ -504,6 +504,36 @@ test("server activity: what the machine uses, what it works on, and nothing of w
   await page.goto("/");
 });
 
+test("server activity: what drags on is told wherever one is, and its notice opens the screen", async () => {
+  const late = {
+    source: "request",
+    id: "00000000-0000-7000-8000-000000000001",
+    kind: "agent.research",
+    person_id: null,
+    person: "Sam Demo",
+    state: "running",
+    stopping: false,
+    since: new Date(Date.now() - 3 * 3600_000).toISOString(),
+    expected_secs: 3600,
+    late: true,
+    attempts: 1,
+    max_attempts: 3,
+    can_stop: true,
+  };
+  await page.route("**/api/v1/admin/work", (r) =>
+    r.fulfill({ json: { total: 1, running: 1, late: 1, work: [late] } }),
+  );
+  await page.goto("/");
+  const notice = page.getByRole("alert").filter({ hasText: "Sam Demo" });
+  await expect(notice.getByRole("button", { name: "Stop", exact: true })).toBeVisible();
+  await expect(page.getByRole("textbox", { name: "Message Bragnan" })).toBeVisible();
+  await notice.getByRole("button", { name: "See", exact: true }).click();
+  await expect(page.getByRole("dialog").getByRole("heading", { name: "Work in progress" })).toBeVisible();
+  await expect(notice).toHaveCount(0);
+  await page.unroute("**/api/v1/admin/work");
+  await page.goto("/");
+});
+
 test("answers: quantities of cards change the total and the page, and nothing moves", async () => {
   const cards = {
     title: "Shopping",
