@@ -197,7 +197,7 @@ const STORIES = {
   },
   async itself() {
     const r = await ask("Can I talk to you from Telegram? If it is not set up, where do I do that?");
-    return [r, !/\]\(\/admin/.test(r.answer) && "no link to the screen"];
+    return [r, !/\]\((https?:\/\/[^/)\s]+)?\/admin/.test(r.answer) && "no link to the screen"];
   },
   async scene() {
     const r = await ask(
@@ -213,9 +213,11 @@ if (unknown.length) die(`Unknown: ${unknown.join(", ")}. The stories: ${Object.k
 await signIn();
 await prepare();
 let missed = 0;
-// Side by side: each one waits for the model, not for this computer.
-await Promise.all(
-  (named.length ? named : Object.keys(STORIES)).map(async (name) => {
+const waiting = named.length ? named : Object.keys(STORIES);
+// Three side by side: each one waits for the model, not for this computer. More than that, and the
+// instance refuses a request until another one ends.
+const tellStories = async () => {
+  for (let name = waiting.shift(); name; name = waiting.shift()) {
     try {
       const [r, ...missing] = await STORIES[name]();
       const wrong = missing.filter(Boolean);
@@ -224,7 +226,7 @@ await Promise.all(
       console.log(
         [
           `\n${wrong.length ? "✗" : "✓"} ${[name, ...wrong].join(", ")}`,
-          `    $${(r.run.spent_micros / 1e6).toFixed(4)}, ${r.run.rounds} rounds`,
+          `    $${(r.run.spent_micros / 1e6).toFixed(4)}`,
           ...r.tools.map((t) => `    ${t.tool} ${t.status}: ${t.summary}`),
           ...r.approvals.map(
             (a) => `    asked: ${a.summary.replaceAll("\n", " ").slice(0, 160)} (${a.yes ? "yes" : "no"})`,
@@ -236,8 +238,9 @@ await Promise.all(
       missed++;
       console.log(`\n✗ ${name}: ${e.message}`);
     }
-  }),
-);
+  }
+};
+await Promise.all([tellStories(), tellStories(), tellStories()]);
 const spent = (await call("GET", "/budgets")).budgets.find((b) => b.scope === "instance")?.spent_micros ?? 0;
 console.log(`\nSpent on this instance: $${(spent / 1e6).toFixed(4)} of $${(MOST / 1e6).toFixed(2)}.`);
 process.exit(missed ? 1 : 0);
