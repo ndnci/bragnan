@@ -1,0 +1,176 @@
+{
+  "$comment": "Numbers the texts of the apps give. A text writes {$documentMb}, and its catalog gets the value when it is loaded, written as its language writes numbers (packages/i18n/src/limits.ts). The value lives in the code: `file` and `find` say where, and a test compares them (packages/i18n/src/limits.test.ts). `per` divides what the code says (bytes in a megabyte). Those with `measured` come from no constant: a download, what a service needs. When one changes, read the sentences again in the languages whose words follow the number.",
+  "passwordLength": { "value": 12, "file": "crates/identity/src/password.rs", "find": "MIN_LEN: usize = " },
+  "inviteDays": {
+    "value": 7,
+    "file": "crates/identity/src/invitations.rs",
+    "find": "INVITE_TTL: Duration = Duration::days("
+  },
+  "requestsAtOnce": { "value": 50, "file": "crates/identity/src/roles.rs", "find": "|v| !(1..=" },
+  "approvalHours": {
+    "value": 24,
+    "file": "crates/agent/src/approvals.rs",
+    "find": "APPROVAL_TTL: Duration = Duration::hours("
+  },
+  "documentMb": {
+    "value": 25,
+    "per": 1048576,
+    "file": "crates/memory/src/extract.rs",
+    "find": "MAX_INPUT_BYTES: usize = "
+  },
+  "pictureMb": {
+    "value": 10,
+    "per": 1048576,
+    "file": "apps/web/src/lib/avatars.ts",
+    "find": "MAX_PICTURE_BYTES = "
+  },
+  "sites": { "value": 100, "file": "crates/net/src/proxy.rs", "find": "MAX_SITES: usize = " },
+  "imageRoomGb": {
+    "value": 5,
+    "per": 1073741824,
+    "file": "crates/sandbox/src/fit.rs",
+    "find": "ROOM_FOR_IMAGE: u64 = "
+  },
+  "browserImageGb": { "value": 2.6, "measured": "the browser's image on disk" },
+  "buildImageGb": { "value": 1.2, "measured": "the image that builds apps, on disk" },
+  "buildMemoryGb": { "value": 2, "measured": "the most a build takes (BRAGNAN_SANDBOX_BUILD_MEMORY_MB)" },
+  "workshopImageMb": { "value": 300, "measured": "the workshop's image on disk" },
+  "workshopGb": {
+    "value": 4,
+    "per": 1024,
+    "file": "crates/sandbox/src/main.rs",
+    "find": "\"BRAGNAN_SANDBOX_WORKSHOP_DISK_MB\", "
+  },
+  "workshopCopyMb": {
+    "value": 512,
+    "per": 1048576,
+    "file": "crates/agent/src/tools/workshop.rs",
+    "find": "MAX_COPY: u64 = "
+  },
+  "pythonMb": { "value": 21, "measured": "the Python runtime of apps, as downloaded" },
+  "modelServiceGb": {
+    "value": 1.5,
+    "measured": "the service of local models on disk, without a graphics card"
+  },
+  "modelMemoryGb": { "value": 4, "measured": "what a small local model needs" },
+  "modelContextMin": {
+    "value": 512,
+    "file": "crates/local-models/src/settings.rs",
+    "find": "CONTEXT: std::ops::RangeInclusive<u32> = "
+  },
+  "modelContextMax": {
+    "value": 1048576,
+    "file": "crates/local-models/src/settings.rs",
+    "find": "CONTEXT: std::ops::RangeInclusive<u32> = 512..="
+  },
+  "modelThreads": {
+    "value": 256,
+    "file": "crates/local-models/src/settings.rs",
+    "find": "THREADS: std::ops::RangeInclusive<u32> = 1..="
+  },
+  "modelParallel": {
+    "value": 16,
+    "file": "crates/local-models/src/settings.rs",
+    "find": "PARALLEL: std::ops::RangeInclusive<u32> = 1..="
+  },
+  "scheduleMinutes": {
+    "value": 5,
+    "file": "crates/automations/src/script.rs",
+    "find": "MIN_INTERVAL_MINUTES: i64 = "
+  },
+  "scriptStateKb": {
+    "value": 16,
+    "per": 1024,
+    "file": "crates/automations/src/script.rs",
+    "find": "MAX_STATE: usize = "
+  },
+  "runsInParallel": {
+    "value": 3,
+    "file": "crates/automations/src/engine.rs",
+    "find": "PARALLEL_LIMIT: i64 = "
+  },
+  "runsCaughtUp": {
+    "value": 10,
+    "file": "crates/automations/src/engine.rs",
+    "find": "MAX_CATCH_UP: usize = "
+  },
+  "personPerDay": { "value": 3, "file": "crates/apps/src/limits.rs", "find": "PERSON_PER_DAY: usize = " },
+  "personPending": { "value": 3, "file": "crates/apps/src/limits.rs", "find": "PERSON_PENDING: i32 = " },
+  "instancePerDay": {
+    "value": 10,
+    "file": "crates/apps/src/limits.rs",
+    "find": "INSTANCE_PER_DAY: usize = "
+  },
+  "instancePending": { "value": 10, "file": "crates/apps/src/limits.rs", "find": "INSTANCE_PENDING: i32 = " },
+  "skillCharacters": {
+    "value": 20000,
+    "file": "crates/agent/src/skills.rs",
+    "find": "MAX_INSTRUCTIONS: usize = "
+  },
+  "secretSeconds": {
+    "value": 30,
+    "per": 1000,
+    "file": "apps/web/src/components/panels/vault/ItemDetail.tsx",
+    "find": "SHOW_FOR_MS = "
+  },
+  "vaultFileMb": {
+    "value": 10,
+    "per": 1048576,
+    "file": "crates/vault/src/transfer.rs",
+    "find": "MAX_FILE: usize = "
+  },
+  "vaultItems": { "value": 5000, "file": "crates/vault/src/transfer.rs", "find": "MAX_ITEMS: usize = " },
+  "apiDocumentMb": {
+    "value": 12,
+    "per": 1048576,
+    "file": "crates/apis/src/lib.rs",
+    "find": "MAX_DOCUMENT: usize = "
+  },
+  "apiOperations": { "value": 5000, "file": "crates/apis/src/lib.rs", "find": "MAX_OPERATIONS: usize = " },
+  "browserPictures": {
+    "value": 100,
+    "file": "crates/agent/src/browser_recording.rs",
+    "find": "MAX_PER_RUN: i64 = "
+  },
+  "githubNameLength": { "value": 34, "file": "crates/github/src/app.rs", "find": "MAX_NAME: usize = " },
+  "githubFiles": { "value": 100, "file": "crates/github/src/repos.rs", "find": "MAX_FILES: usize = " },
+  "messagesAtOnce": { "value": 25, "file": "crates/addresses/src/relaynest.rs", "find": "&perPage=" },
+  "skillVersions": {
+    "value": 50,
+    "minus": 1,
+    "file": "crates/db/migrations/20270301000001_learning.sql",
+    "find": "v.version <= NEW.version - "
+  },
+  "commandSenders": {
+    "value": 10,
+    "file": "crates/db/migrations/20261230000001_mail.sql",
+    "find": "CHECK (cardinality(command_senders) <= "
+  },
+  "programVariables": {
+    "value": 64,
+    "file": "crates/db/migrations/20270103000001_mcp_stdio.sql",
+    "find": "CHECK (cardinality(env_names) <= "
+  },
+  "calendarDays": {
+    "value": 7,
+    "file": "crates/agent/src/tools/calendar.rs",
+    "find": "const DEFAULT_DAYS: i64 = "
+  },
+  "addressDays": {
+    "value": 30,
+    "per": 24,
+    "file": "crates/agent/src/tools/addresses.rs",
+    "find": "\"hours\": { \"type\": \"integer\", \"minimum\": 1, \"maximum\": "
+  },
+  "programArguments": {
+    "value": 64,
+    "file": "crates/db/migrations/20270103000001_mcp_stdio.sql",
+    "find": "CHECK (cardinality(command) BETWEEN 1 AND "
+  },
+  "appsPerPerson": { "value": 1000, "file": "crates/apps/src/market.rs", "find": "if !(0..=" },
+  "usageDays": {
+    "value": 30,
+    "file": "apps/web/src/components/panels/BudgetsSettings.tsx",
+    "find": "useUsage("
+  }
+}

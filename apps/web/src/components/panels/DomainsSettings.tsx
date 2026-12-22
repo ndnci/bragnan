@@ -1,19 +1,7 @@
 "use client";
 
+import { Alert, Anchor, Button, Loader, PasswordInput, TextInput } from "@mantine/core";
 import {
-  ActionIcon,
-  Alert,
-  Anchor,
-  Button,
-  CopyButton,
-  Loader,
-  PasswordInput,
-  TextInput,
-  Tooltip,
-} from "@mantine/core";
-import {
-  IconCheck,
-  IconCopy,
   IconExternalLink,
   IconMail,
   IconPlus,
@@ -24,6 +12,7 @@ import {
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { CopyIcon } from "../Copy";
 import { confirmAction } from "@/components/Confirm";
 import { InfoBadge, SubmitButton } from "@/components/Explain";
 import { FormActions, FormModal } from "@/components/FormModal";
@@ -490,14 +479,14 @@ function RecordCard({ record: r, check }: { record: DomainRecord; check?: Domain
         <dt className="text-muted">{t("recordName")}</dt>
         <dd className="m-0 flex min-w-0 items-center gap-1">
           <span className="font-mono break-all">{r.name}</span>
-          <Copy value={r.name} />
+          <CopyIcon value={r.name} />
         </dd>
         <dt className="text-muted">{t("value")}</dt>
         <dd className="m-0 flex min-w-0 items-center gap-1">
           {r.value ? (
             <>
               <span className="font-mono break-all">{r.value}</span>
-              <Copy value={r.value} />
+              <CopyIcon value={r.value} />
             </>
           ) : (
             <span className="text-muted">{t("serverAddress")}</span>
@@ -512,21 +501,6 @@ function RecordCard({ record: r, check }: { record: DomainRecord; check?: Domain
       </dl>
       <p className="m-0 text-xs text-muted">{t(`explain.${r.purpose}`)}</p>
     </div>
-  );
-}
-
-function Copy({ value }: { value: string }) {
-  const t = useTranslations("domains");
-  return (
-    <CopyButton value={value}>
-      {({ copied, copy }) => (
-        <Tooltip label={copied ? t("copied") : t("copy")}>
-          <ActionIcon size="sm" variant="subtle" onClick={copy} aria-label={t("copy")}>
-            {copied ? <IconCheck size={14} /> : <IconCopy size={14} />}
-          </ActionIcon>
-        </Tooltip>
-      )}
-    </CopyButton>
   );
 }
 

@@ -71,6 +71,9 @@ async fn status(State(m): State<Arc<Manager>>) -> Json<Status> {
             .install
             .setting("COMPOSE_PROFILES")
             .is_some_and(|p| p.split(',').any(|p| p.trim() == "tls")),
+        folder: m.install.dir.display().to_string(),
+        folder_of_root: m.install.of_root(),
+        backups_kept: m.install.backups_kept(),
         job: job::current(&m.install).await,
     })
 }

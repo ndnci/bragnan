@@ -14,6 +14,18 @@ its Conventional Commits.
 - A file dropped on a folder of **Files** goes there only, and no longer to the message box as well. A
   text can be dragged into the message box.
 
+### Administration
+- **Commands to run on the server can be copied**, and are complete. For the code sandbox, Server shows
+  the whole command, with the folder of the install and `sudo` when it is needed, instead of a
+  hint that went away with the pointer; it says where to run it.
+- **Backups** shows how many are kept on this server, instead of always "seven". The voice models screen opens
+  Server, which installs the voice service, instead of naming variables.
+- **The limits named in the texts are the ones applied**: 47 numbers were written by hand in every language,
+  and could go on saying an old one. They now come from one list, checked against the code, and are written
+  as each language writes numbers.
+- The name Bragnan is written the same in every language: Arabic, Hindi, Armenian, Japanese and Korean
+  spelled it several ways in their own letters.
+
 ### Security
 - **Addresses the outbound guard missed**: requests to a few special-use ranges (deprecated IPv6
   site-local, IPv4-translated, Teredo, ORCHID, segment routing, and `192.88.99.0/24`) are now refused

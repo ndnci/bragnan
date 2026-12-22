@@ -358,12 +358,17 @@ function VoiceForm({ initial }: { initial: VoiceSettingsDto }) {
 /** Administration → Voice models: the instance's voice service, its machine and what is installed. */
 export function VoiceModelsSettings() {
   const t = useTranslations("voice.local");
+  const ts = useTranslations("server");
+  const openSettings = useUi((s) => s.openSettings);
   const format = useFormatter();
   const { data } = useLocalVoice();
   if (!data) return <ListSkeleton rows={2} />;
   if (!data.configured) {
     return (
       <Card id="voice-local" title={t("title")} intro={t("notConfigured")}>
+        <Button size="compact-sm" className="self-start" onClick={() => openSettings("server")}>
+          {ts("open")}
+        </Button>
         <GuideLink page="docs/operations/voice#turn-it-on-docker-compose" />
       </Card>
     );
