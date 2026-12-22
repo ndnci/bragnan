@@ -8,7 +8,8 @@ export type RunPhase =
 
 export interface RunStep {
   id: string;
-  /** The tool it uses, whose name the app says in the person's language; `title` is in English. */
+  /** Its name in the program, as `web_search`, which the app says in the person's language;
+   *  `title` is in English. */
   tool: string | null;
   title: string;
   status: string;
@@ -22,11 +23,67 @@ export interface Approval {
   risk: "low" | "sensitive" | "critical";
   summary: string;
   canRemember: boolean;
-  /** The site it wants to open, which can be accepted for the rest of the request. */
-  site: string | null;
-  /** Why it asks although it may be allowed for good: what the request read could be steering it. */
+  /** Why it asks although it may be allowed for good: what the request read could be steering it
+   *  (`outside_content`), or it is about an address nobody gave (`unknown_address`). */
   reason: string | null;
+  /** Those asked at the same time share it: one answer settles them. */
+  batchId: string;
   status: string;
+}
+
+/** Those asked at the same time together, in the order they were asked; what is answered stays apart. */
+export function approvalBatches<A extends Pick<Approval, "id" | "batchId" | "status">>(
+  approvals: readonly A[],
+): [A, ...A[]][] {
+  const batches = new Map<string, [A, ...A[]]>();
+  for (const a of approvals) {
+    const key = a.status === "pending" ? a.batchId : `answered-${a.id}`;
+    const batch = batches.get(key);
+    if (batch) batch.push(a);
+    else batches.set(key, [a]);
+  }
+  return [...batches.values()];
+}
+
+/** A request that was filed by itself, or could be (ADR-0116). */
+export interface Filed {
+  title: string;
+  /** What happened, or what is proposed. */
+  what: "moved" | "openedNew" | "joined" | "exists" | "looksLike" | "looksNew";
+  /** What undoes it, or accepts it: a topic there is, or a title for a new one. */
+  action: {
+    kind: "putBack" | "keepApart" | "moveThere" | "makeNew";
+    to: string | { title: string };
+    /** The topic it was in, for `putBack`. */
+    title?: string;
+  };
+}
+
+/** What `context.routed` says, when there is something to undo or to accept. */
+function filed(p: Payload): Filed | null {
+  const title = str(p.title);
+  if (!title) return null;
+  const from = (p.from ?? {}) as Payload;
+  const proposed = (p.proposed ?? {}) as Payload;
+  const [there, name] = [str(proposed.context_id), str(proposed.title)];
+  if (name)
+    return there
+      ? { title: name, what: "looksLike", action: { kind: "moveThere", to: there } }
+      : { title: name, what: "looksNew", action: { kind: "makeNew", to: { title: name } } };
+  const before = str(from.id);
+  if (before)
+    return {
+      title,
+      what: p.created === true ? "openedNew" : "moved",
+      action: { kind: "putBack", to: before, title: str(from.title) ?? "" },
+    };
+  if (typeof p.apart === "string")
+    return {
+      title,
+      what: p.asked_new === true ? "exists" : "joined",
+      action: { kind: "keepApart", to: { title: p.apart || title } },
+    };
+  return null;
 }
 
 export interface RunView {
@@ -41,6 +98,7 @@ export interface RunView {
    * others are the instance's.
    */
   limit: string | null;
+  filed: Filed | null;
 }
 
 export const emptyRun: RunView = {
@@ -50,6 +108,7 @@ export const emptyRun: RunView = {
   approvals: [],
   error: null,
   limit: null,
+  filed: null,
 };
 
 const terminal = new Set<RunPhase>(["succeeded", "failed", "cancelled"]);
@@ -90,18 +149,19 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
       const content = str(p.content);
       return content ? { ...v, text: content } : v;
     }
+    case "context.routed":
+      return { ...v, filed: filed(p) };
     case "step.created": {
       const id = str(p.step_id);
       if (!id || p.kind === "model" || v.steps.some((s) => s.id === id)) return v;
       const title = str(p.title) ?? str(p.tool) ?? "";
-      const step = {
-        id,
-        tool: str(p.tool) ?? null,
-        title,
-        status: str(p.status) ?? "running",
-        summary: null,
+      return {
+        ...v,
+        steps: [
+          ...v.steps,
+          { id, tool: str(p.tool) ?? null, title, status: str(p.status) ?? "running", summary: null },
+        ],
       };
-      return { ...v, steps: [...v.steps, step] };
     }
     case "step.updated": {
       const id = str(p.step_id);
@@ -128,8 +188,8 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
             risk,
             summary: str(p.summary) ?? "",
             canRemember: p.can_remember === true,
-            site: str(p.site) ?? null,
             reason: str(p.reason) ?? null,
+            batchId: str(p.batch_id) ?? id,
             status: "pending",
           },
         ],

@@ -83,3 +83,58 @@ export function graphOf(run: Item, events: string, blank: { run: Item; step: Ite
     helpers: [],
   };
 }
+
+const HELPER_STATES = {
+  working: ["running"],
+  waiting: ["queued", "paused", "waiting_user"],
+  done: ["succeeded"],
+  failed: ["failed", "cancelled"],
+};
+
+/**
+ * The helpers of a request (`GET /runs/{id}/helpers`), from what Activity says of it: the requests it
+ * started, or its steps that gave work away when the recording has no more. `blank` is an empty helper.
+ */
+export function helpersOf(activity: Item, blank: Item): Item {
+  const started = Array.isArray(activity.helpers) ? activity.helpers.filter(isItem) : [];
+  const steps = Array.isArray(activity.steps) ? activity.steps.filter(isItem) : [];
+  const from = started.length > 0 ? started : steps.filter((s) => s.tool === "delegate");
+  const time = (value: unknown) => (typeof value === "string" ? Date.parse(value) : NaN);
+  const number = (value: unknown) => (typeof value === "number" ? value : 0);
+  const helpers = [...from]
+    .sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)))
+    .map((h, i) => {
+      const tokens = number(h.tokens) + number(h.tokens_in) + number(h.tokens_out);
+      const status = typeof h.status === "string" ? h.status : "succeeded";
+      return {
+        ...blank,
+        id: h.id,
+        number: i + 1,
+        goal: h.title ?? null,
+        status,
+        model: h.model ?? null,
+        actions: number(h.steps),
+        tokens,
+        cost_micros: number(h.cost_micros),
+        elapsed_ms: Math.max(0, time(h.finished_at) - time(h.created_at)) || 0,
+        error_message: h.error_message ?? null,
+        created_at: h.created_at,
+        finished_at: h.finished_at ?? null,
+      };
+    });
+  const sum = (of: (h: (typeof helpers)[number]) => number) => helpers.reduce((all, h) => all + of(h), 0);
+  const counts = Object.entries(HELPER_STATES).map(([state, statuses]) => [
+    state,
+    helpers.filter((h) => statuses.includes(h.status)).length,
+  ]);
+  return {
+    totals: {
+      all: helpers.length,
+      ...Object.fromEntries(counts),
+      tokens: sum((h) => h.tokens),
+      cost_micros: sum((h) => h.cost_micros),
+    },
+    found: helpers.length,
+    helpers,
+  };
+}

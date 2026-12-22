@@ -9,8 +9,9 @@ use axum::{
 };
 use bragnan_agent::tools::needs;
 use bragnan_agent::{
-    approvals::{self, Approval, Remember},
+    approvals::{self, Answer, Approval, Remember},
     autonomy::{self, Autonomy},
+    grants::{self, Kind, Lasting},
     policy::{self, Origin, Rule},
     tools::ToolDef,
 };
@@ -52,9 +53,45 @@ pub struct ToolDto {
     pub can_allow: bool,
 }
 
+/// Something allowed by an answer, for longer than its request (ADR-0117).
+#[derive(Serialize, ToSchema)]
+pub struct ToolGrantDto {
+    pub id: Uuid,
+    /// `addresses` (opening an address nobody gave) or `tool`.
+    pub kind: String,
+    /// The tool, and its title, for `tool`.
+    pub tool: Option<String>,
+    pub title: Option<String>,
+    /// Absent: until it is taken back.
+    #[schema(format = DateTime)]
+    pub expires_at: Option<String>,
+}
+
+fn grant_dto(g: Lasting, tools: &[ToolDto]) -> ToolGrantDto {
+    let (kind, tool) = match g.kind {
+        Kind::Addresses => ("addresses", None),
+        Kind::Tool(name) => ("tool", Some(name)),
+    };
+    ToolGrantDto {
+        id: g.id,
+        kind: kind.into(),
+        title: tool.as_ref().map(|n| {
+            tools
+                .iter()
+                .find(|t| t.name == *n)
+                .map_or(n, |t| &t.title)
+                .clone()
+        }),
+        tool,
+        expires_at: g.expires_at.map(rfc3339),
+    }
+}
+
 #[derive(Serialize, ToSchema)]
 pub struct ToolsDto {
     pub tools: Vec<ToolDto>,
+    /// What the person's answers allowed beyond one request, besides the rules of the tools.
+    pub grants: Vec<ToolGrantDto>,
     /// The user's kill switch is on: the agent does nothing until it is turned off.
     pub halted: bool,
     /// An administrator paused every agent on this instance.
@@ -95,6 +132,7 @@ async fn tools_view(
 ) -> Result<ToolsDto, Error> {
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let rules = policy::list(&mut tx).await?;
+    let grants = grants::lasting(&mut tx).await?;
     let halted = policy::agent_halted(&mut tx, ctx.scope()).await?;
     let instance_halted = policy::instance_halted(&mut tx).await?;
     let role = bragnan_db::capabilities(&mut tx).await?;
@@ -104,7 +142,7 @@ async fn tools_view(
     // Tools of sandbox features that are off (ADR-0045), or that the role of the person does not
     // allow (ADR-0096), are not listed.
     let off = super::sandbox::features_on(state, ctx.scope()).await?.off_tools();
-    let tools = state
+    let tools: Vec<ToolDto> = state
         .tools
         .defs()
         .filter(|d| !d.internal && !off.contains(&d.name) && needs::missing(d.name, role).is_none())
@@ -112,6 +150,7 @@ async fn tools_view(
         .map(|d| tool_dto(d, rules.iter().find(|r| r.tool == d.name), &autonomy))
         .collect();
     Ok(ToolsDto {
+        grants: grants.into_iter().map(|g| grant_dto(g, &tools)).collect(),
         tools,
         halted,
         instance_halted,
@@ -181,6 +220,20 @@ pub async fn reset_policy(
     Ok(Json(tools_view(&state, &ctx).await?))
 }
 
+#[utoipa::path(delete, operation_id = "revokeToolGrant", path = "/api/v1/tool-grants/{id}", tag = "agent",
+    params(("id" = Uuid, Path)),
+    responses((status = 200, body = ToolsDto), (status = 404, body = Problem)))]
+pub async fn revoke_grant(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<ToolsDto>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    grants::revoke(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(tools_view(&state, &ctx).await?))
+}
+
 #[derive(Deserialize, ToSchema)]
 pub struct HaltRequest {
     /// True stops the agent at once (and every active request); false turns it back on.
@@ -231,10 +284,9 @@ pub struct ApprovalDto {
     pub arguments: serde_json::Value,
     /// `pending`, `approved`, `denied`, `expired` or `cancelled`.
     pub status: String,
-    /// `once`, `site`, `day` or `always` once answered.
+    /// `once`, `site`, `request`, `hour`, `day` or `always` once answered.
     pub remember: Option<String>,
-    /// False when the answer counts for this call only: critical tools, and what is asked because of
-    /// what the request read.
+    /// False when the answer counts for this call only: critical tools.
     pub can_remember: bool,
     /// `outside_content` when asked because the request had read outside content (a web page, an
     /// email, another service's answer) before this outgoing action, though the person's rules
@@ -244,6 +296,10 @@ pub struct ApprovalDto {
     /// The site of that address, for `unknown_address`: `remember: "site"` accepts it for the rest of the
     /// request.
     pub site: Option<String>,
+    /// Those asked at the same time share it: one answer with `all` settles them.
+    pub batch_id: Uuid,
+    /// The request keeps asking for addresses, and nothing lets it search the web here.
+    pub search_missing: bool,
     #[schema(format = DateTime)]
     pub expires_at: String,
     #[schema(format = DateTime)]
@@ -271,6 +327,8 @@ fn approval_dto(state: &AppState, a: Approval) -> ApprovalDto {
         remember: a.remember,
         reason: a.reason,
         site: a.site,
+        batch_id: a.batch_id,
+        search_missing: a.search_missing,
         expires_at: rfc3339(a.expires_at),
         decided_at: a.decided_at.map(rfc3339),
         created_at: rfc3339(a.created_at),
@@ -292,9 +350,14 @@ pub async fn list_approvals(
 #[derive(Deserialize, ToSchema)]
 pub struct DecideApprovalRequest {
     pub approve: bool,
-    /// `once` (default), `day` or `always`; `site` for an approval with a site. Only `once` is accepted
+    /// How far it counts, for everything of the same kind (the tool; or, for `unknown_address`, any
+    /// address): `once` (default), `request` (until this request ends), `hour`, `day` or `always`.
+    /// `site`, for an approval with a site: that site, until this request ends. Only `once` is accepted
     /// for critical tools.
     pub remember: Option<String>,
+    /// The same answer for those asked at the same time (`batch_id`).
+    #[serde(default)]
+    pub all: bool,
 }
 
 #[utoipa::path(post, operation_id = "decideApproval", path = "/api/v1/approvals/{id}/decide", tag = "agent",
@@ -306,13 +369,8 @@ pub async fn decide_approval(
     Path(id): Path<Uuid>,
     Json(req): Json<DecideApprovalRequest>,
 ) -> ApiResult<Json<ApprovalDto>> {
-    let remember = match req.remember.as_deref().unwrap_or("once") {
-        "once" => Remember::Once,
-        "site" => Remember::Site,
-        "day" => Remember::Day,
-        "always" => Remember::Always,
-        _ => return Err(Error::field("remember", "invalid").into()),
-    };
+    let remember = Remember::parse(req.remember.as_deref().unwrap_or("once"))
+        .ok_or_else(|| Error::field("remember", "invalid"))?;
     // The tool definition is looked up from the approval itself, never from the request.
     let tool = {
         let mut tx = state.db.scoped(ctx.scope()).await?;
@@ -323,7 +381,17 @@ pub async fn decide_approval(
             .map_err(db_err)?;
         tool.ok_or_else(Error::not_found)?
     };
-    let def = state.tools.get(&tool).map(|t| t.def());
-    let a = approvals::decide(&state.db, ctx.scope(), id, req.approve, remember, def).await?;
+    // A tool that is gone, or an app that was removed, gets no lasting rule.
+    let def = match find_tool(&state, &ctx, &tool).await {
+        Ok(def) => Some(def),
+        Err(e) if e.kind == bragnan_core::error::ErrorKind::NotFound => None,
+        Err(e) => return Err(e.into()),
+    };
+    let answer = Answer {
+        approve: req.approve,
+        remember,
+        all: req.all,
+    };
+    let a = approvals::answer(&state.db, ctx.scope(), id, answer, def.as_ref()).await?;
     Ok(Json(approval_dto(&state, a)))
 }

@@ -102,6 +102,8 @@ down or take over the worker that reads it.
   policies.
 
 ### Forgetting and private mode
+
+> One conversation alone can be private since [ADR-0118](0118-private-requests.md).
 - Forgetting removes every version of an item, its vectors, the relations derived from it and entities
   that only it created, and marks the summaries that covered it as stale. All of this happens in one
   transaction. A tombstone (a hash only) prevents relearning the item from other material.

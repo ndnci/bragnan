@@ -72,6 +72,7 @@
     "openLabel": "Avaa “{title}”: {state}",
     "new": "Uusi pyyntö",
     "putAway": "Laita “{title}” pois",
+    "gone": "Poistetaan {time}",
     "step": "Vaihe {at}/{count}: {title}",
     "state": {
       "queued": "Odottaa vuoroaan",
@@ -87,7 +88,10 @@
       "label": "Jatkaa “{title}”",
       "about": "Seuraava viestisi jatkaa tätä aihetta, olipa se mitä tahansa.",
       "leave": "Anna Bragnanin valita seuraavan viestisi aihe"
-    }
+    },
+    "search": "Etsi pyyntöä sen sanoilla",
+    "noneFound": "Yksikään pyyntö ei sovi.",
+    "more": "Näytä vanhemmat pyynnöt"
   },
   "answer": {
     "title": "Vastaus",
@@ -147,6 +151,17 @@
     "tryValues": "Kokeile muita arvoja",
     "reset": "Takaisin alkuarvoihin",
     "send": "Lähetä",
+    "sendChoice": "Lähetä valintani",
+    "chooseMany": "Valitse ensin vähintään yhden lukumäärä.",
+    "howMany": "Kuinka monta: {title}",
+    "less": "Yksi vähemmän",
+    "more": "Yksi lisää",
+    "lessOf": "Yksi vähemmän: {title}",
+    "moreOf": "Yksi lisää: {title}",
+    "least": "Vähintään: {n}",
+    "most": "Enintään: {n}",
+    "savePdf": "Tulosta tai tallenna PDF:nä",
+    "share": "Jaa",
     "sentShort": "Lähetetty",
     "sent": "Vastauksesi on jo lähetetty.",
     "readOnly": "Voit vastata vain itse keskustelussa.",
@@ -196,16 +211,23 @@
   "approval": {
     "title": "Sallitaanko: {title}?",
     "allow": "Salli",
-    "site": "Salli {site} tälle pyynnölle",
     "deny": "Estä",
-    "always": "Salli aina",
     "critical": "Kriittiset toiminnot kysyvät aina.",
     "status": {
       "approved": "Sallittu",
       "denied": "Estetty",
       "expired": "Vanhentunut",
       "pending": "Odottaa"
-    }
+    },
+    "titleSeveral": "Salli: {title}? (×{count})",
+    "allowAll": "Salli nämä",
+    "request": "Kunnes tämä pyyntö päättyy",
+    "hour": "Tunniksi",
+    "always": "Aina",
+    "anyAddress": "Muut vaihtoehdot koskevat mitä tahansa osoitetta, riippumatta sivustosta.",
+    "sameAction": "Muut vaihtoehdot koskevat aina, kun se haluaa tehdä tämän.",
+    "oneByOne": "Yksi kerrallaan",
+    "denyAll": "Kieltäydy näistä"
   },
   "inbox": {
     "approvals": "Odottaa vastaustasi",
@@ -305,5 +327,53 @@
     "useAddress": "Käytä uutta osoitetta",
     "untrusted": "Palvelin osoitteessa {host} ei voi todistaa olevansa instanssisi. Sille ei lähetetä mitään, ennen kuin se voi.",
     "signedOut": "Tämä puhelin on kirjattu ulos {host}-palvelimelta. Yhdistä se uudelleen jatkaaksesi."
+  },
+  "filed": {
+    "moved": "Tämä koskee jotain muuta, joten Bragnan arkistoi sen aiheesi “{title}” alle.",
+    "openedNew": "Tämä koskee jotain muuta, joten Bragnan avasi sille aiheen: “{title}”.",
+    "joined": "Arkistoitu aiheesi “{title}” alle.",
+    "exists": "Sinulla on jo aihe tästä, “{title}”: pyyntösi on siellä.",
+    "looksLike": "Tämä näyttää toiselta aiheeltasi: “{title}”.",
+    "looksNew": "Tämä näyttää uudelta aiheelta.",
+    "putBack": "Palauta se “{title}” alle",
+    "keepApart": "Anna sille oma aihe",
+    "moveThere": "Siirrä se sinne",
+    "makeNew": "Avaa sille aihe"
+  },
+  "private": {
+    "start": "Yksityinen",
+    "about": {
+      "with_memory": "Bragnan vastaa sillä, mitä se tietää sinusta, eikä muista mitään tästä keskustelusta.",
+      "blank": "Malli ei saa mitään tietoa sinusta: ei nimeä, ei muistia, ei tiedostoja, ei kalenteria. Bragnan ei muista mitään tästä keskustelusta."
+    },
+    "goes": "Keskustelu poistetaan {time} viimeisen viestin jälkeen.",
+    "limits": "Mallin tarjoaja vastaanottaa edelleen viestisi. Se, mitä Bragnan tekee tai lähettää käskystäsi, säilyy, samoin kuin liittämäsi tiedostot.",
+    "chip": {
+      "with_memory": "Yksityinen",
+      "blank": "Yksityinen, ilman muistia"
+    },
+    "leave": "Poistu tästä yksityisestä keskustelusta",
+    "deleteNow": "Poista nyt",
+    "deleteSure": "Viestit, vaiheet ja vastaukset poistetaan pysyvästi. Se, mikä vielä toimii, pysäytetään."
+  },
+  "helpers": {
+    "title": "Auttajat työssä",
+    "count": "{count, plural, one {# auttaja} other {# auttajaa}}",
+    "working": "{count, plural, one {# auttaja} other {# auttajaa}}, {working} työssä",
+    "named": "Auttaja {number} · {goal}",
+    "nameless": "Auttaja {number}",
+    "state": {
+      "queued": "Odottaa vuoroaan",
+      "running": "Työssä",
+      "waiting_user": "Odottaa",
+      "paused": "Keskeytetty pyyntönsä kanssa",
+      "succeeded": "Valmis",
+      "failed": "Ei suorittanut osuuttaan",
+      "cancelled": "Pysäytetty",
+      "stopping": "Pysäytetään…"
+    },
+    "stop": "Pysäytä",
+    "stopOf": "Pysäytä auttaja {number}",
+    "shown": "{shown} / {total}, työssä olevat ensin"
   }
 }

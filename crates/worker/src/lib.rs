@@ -1,11 +1,13 @@
 //! Worker library: job handlers and the periodic maintenance scheduler.
 
 pub mod app_jobs;
+pub mod auto_updates;
 pub mod automation_jobs;
 pub mod calendar_jobs;
 pub mod chat_jobs;
 pub mod file_jobs;
 pub mod github_jobs;
+pub mod install_count;
 pub mod mail_jobs;
 pub mod maintenance;
 pub mod memory_jobs;
@@ -37,6 +39,8 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
             _ = shutdown.cancelled() => return,
             _ = tick.tick() => {}
         }
+        // Several things happen once, at the start of this process.
+        let first = std::mem::take(&mut started);
         let now = OffsetDateTime::now_utc();
         let hour_key = format!(
             "{}-{:02}-{:02}T{:02}",
@@ -50,6 +54,17 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
             .max_attempts(3);
         if let Err(e) = queue.enqueue(job).await {
             tracing::warn!(error = %e, "could not schedule maintenance");
+        }
+        // Private conversations go within five minutes of their time.
+        let private = NewJob::new(
+            MAINTENANCE_QUEUE,
+            maintenance::PRIVATE_KIND,
+            serde_json::json!({}),
+        )
+        .idempotency_key(format!("private:{}", now.unix_timestamp() / 300))
+        .max_attempts(2);
+        if let Err(e) = queue.enqueue(private).await {
+            tracing::warn!(error = %e, "could not schedule the deletion of private conversations");
         }
         // Connected password managers' items, listed again every hour (ADR-0048).
         let sources = NewJob::new(
@@ -88,7 +103,7 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
             serde_json::json!({}),
         )
         // Once at the start too: an update or an installation of the sandbox was perhaps just made.
-        .idempotency_key(if std::mem::take(&mut started) {
+        .idempotency_key(if first {
             format!("sandbox.build_image:start:{}", now.unix_timestamp() / 60)
         } else {
             format!("sandbox.build_image:{hour_key}")
@@ -199,7 +214,7 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
             tracing::warn!(error = %e, "could not schedule the file purge");
         }
         // A version that has just been installed looks at the list for itself, once.
-        if started && let Err(e) = updates::check_new_version(&queue).await {
+        if first && let Err(e) = updates::check_new_version(&queue).await {
             tracing::warn!(error = %e, "could not schedule the update check of this version");
         }
         // Release manifest, every six hours (a no-op unless update checks are set up).
@@ -208,6 +223,24 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
             .max_attempts(2);
         if let Err(e) = queue.enqueue(updates).await {
             tracing::warn!(error = %e, "could not schedule the update check");
+        }
+        // Updates that install themselves, at the hour chosen (ADR-0121).
+        let by_itself = NewJob::new(MAINTENANCE_QUEUE, auto_updates::AUTO_KIND, serde_json::json!({}))
+            .idempotency_key(format!("updates.auto:{}", now.unix_timestamp() / 600))
+            .max_attempts(1);
+        if let Err(e) = queue.enqueue(by_itself).await {
+            tracing::warn!(error = %e, "could not schedule the automatic update");
+        }
+        // The count of installations, once a week where an administrator said yes (ADR-0125).
+        let count = NewJob::new(
+            MAINTENANCE_QUEUE,
+            install_count::COUNT_KIND,
+            serde_json::json!({}),
+        )
+        .idempotency_key(format!("installs.count:{}", now.unix_timestamp() / 3_600))
+        .max_attempts(1);
+        if let Err(e) = queue.enqueue(count).await {
+            tracing::warn!(error = %e, "could not schedule the count of installations");
         }
         // The nightly backup, once a day (a no-op unless an administrator turned it on).
         if now.hour() == server_jobs::NIGHTLY_HOUR {

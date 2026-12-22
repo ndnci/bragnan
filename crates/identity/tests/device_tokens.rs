@@ -22,7 +22,7 @@ async fn setup() -> bragnan_db::Db {
             token: token.expose().clone(),
             email: "ada@example.test".into(),
             password: PW.into(),
-            display_name: "Ada".into(),
+            name: bragnan_identity::PersonName::split("Ada").unwrap(),
             locale: "en".into(),
             timezone: "UTC".into(),
         },

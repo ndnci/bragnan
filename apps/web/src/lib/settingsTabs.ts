@@ -29,6 +29,7 @@ import {
   IconRefresh,
   IconRobot,
   IconServer2,
+  IconActivityHeartbeat,
   IconServerCog,
   IconShieldCheck,
   IconShieldLock,
@@ -83,7 +84,8 @@ export const settingsTabs: SettingsTab[] = [
       "settings.themes",
       "settings.language",
       "settings.timezone",
-      "settings.displayName",
+      "settings.firstName",
+      "settings.lastName",
       "cards.keep",
       "avatar",
     ],
@@ -103,7 +105,7 @@ export const settingsTabs: SettingsTab[] = [
     panel: "account",
     group: "assistant",
     icon: IconSparkles,
-    search: ["settings.replayGuide", "onboarding.open", "skills.learning.setting"],
+    search: ["settings.replayGuide", "onboarding.open", "skills.learning.setting", "memory.filing"],
   },
   {
     id: "models",
@@ -246,6 +248,7 @@ export const settingsTabs: SettingsTab[] = [
       "options.units.model_retries",
       "options.units.model_failover",
       "options.units.learning",
+      "options.units.topics",
     ],
   },
   {
@@ -296,7 +299,13 @@ export const settingsTabs: SettingsTab[] = [
     needs: "connections",
     group: "integrations",
     icon: IconTopologyStar3,
-    search: ["options.services", "options.units.google", "options.units.microsoft", "options.units.dropbox"],
+    search: [
+      "options.services",
+      "options.units.google",
+      "options.units.microsoft",
+      "options.units.dropbox",
+      "options.units.web_search",
+    ],
   },
   {
     id: "chatApps",
@@ -346,6 +355,14 @@ export const settingsTabs: SettingsTab[] = [
   },
 
   { id: "server", panel: "admin", needs: "server", group: "server", icon: IconServerCog, search: ["server"] },
+  {
+    id: "work",
+    panel: "admin",
+    needs: "server",
+    group: "server",
+    icon: IconActivityHeartbeat,
+    search: ["work"],
+  },
   {
     id: "locations",
     panel: "admin",
@@ -397,7 +414,12 @@ export const settingsTabs: SettingsTab[] = [
     needs: "server",
     group: "server",
     icon: IconRefresh,
-    search: ["updates", "options.units.update_channel"],
+    search: [
+      "updates",
+      "options.units.update_channel",
+      "options.units.auto_updates",
+      "options.units.install_count",
+    ],
   },
 ];
 

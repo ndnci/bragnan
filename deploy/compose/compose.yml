@@ -37,6 +37,9 @@ x-server-env: &server-env
   BRAGNAN_MODEL_RETRIES: ${BRAGNAN_MODEL_RETRIES:-}
   BRAGNAN_MODEL_FAILOVER: ${BRAGNAN_MODEL_FAILOVER:-}
   BRAGNAN_LEARNING: ${BRAGNAN_LEARNING:-}
+  BRAGNAN_TOPICS: ${BRAGNAN_TOPICS:-}
+  BRAGNAN_PRIVATE_HOURS: ${BRAGNAN_PRIVATE_HOURS:-}
+  BRAGNAN_PRIVATE_LISTED: ${BRAGNAN_PRIVATE_LISTED:-}
   BRAGNAN_REQUEST_TURNS: ${BRAGNAN_REQUEST_TURNS:-}
   BRAGNAN_REQUEST_ACTIONS: ${BRAGNAN_REQUEST_ACTIONS:-}
   BRAGNAN_REQUEST_KTOKENS: ${BRAGNAN_REQUEST_KTOKENS:-}
@@ -63,11 +66,15 @@ x-server-env: &server-env
   BRAGNAN_SEMANTIC_SCHOLAR_API_KEY_FILE: ${BRAGNAN_SEMANTIC_SCHOLAR_API_KEY_FILE:-}
   BRAGNAN_INSTALL_MODE: ${BRAGNAN_INSTALL_MODE:-}
   BRAGNAN_INSTALL_KITS: ${BRAGNAN_INSTALL_KITS:-}
+  BRAGNAN_INSTALL_MEMORY_SEARCH: ${BRAGNAN_INSTALL_MEMORY_SEARCH:-}
   # Update checks read the signed release list of whoever built these images. Another list needs
   # both values; `off` as the address turns the checks off for good.
   BRAGNAN_UPDATE_MANIFEST_URL: ${BRAGNAN_UPDATE_MANIFEST_URL:-}
   BRAGNAN_UPDATE_PUBLIC_KEY: ${BRAGNAN_UPDATE_PUBLIC_KEY:-}
   BRAGNAN_UPDATE_CHANNEL: ${BRAGNAN_UPDATE_CHANNEL:-}
+  # Counted among the installations, or not: on or off; empty until someone answers, and nothing is
+  # sent then (docs/operations/install-count.md). Administration → Updates can change it.
+  BRAGNAN_INSTALL_COUNT: ${BRAGNAN_INSTALL_COUNT:-}
   BRAGNAN_APP_PUBLISHER_KEYS: ${BRAGNAN_APP_PUBLISHER_KEYS:-}
   BRAGNAN_APPS_ALLOW_UNSIGNED: ${BRAGNAN_APPS_ALLOW_UNSIGNED:-false}
   # App registries read by this instance, and the one it serves (key file under ./secrets).
@@ -319,6 +326,8 @@ services:
     image: ${BRAGNAN_SERVER_IMAGE:-ghcr.io/OWNER/bragnan-server}:${BRAGNAN_VERSION:-latest}
     command: ["bragnan-worker"]
     restart: unless-stopped
+    # It lets what is under way finish for half a minute, then puts the rest back in its queue.
+    stop_grace_period: 45s
     logging: *logging
     <<: *hardening
     environment: *server-env

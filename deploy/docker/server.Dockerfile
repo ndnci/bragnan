@@ -91,6 +91,9 @@ ARG BRAGNAN_DEFAULT_APP_REGISTRY_PUBLIC_KEY=""
 # compiled in, so update checks need no setting. Empty: no update checks unless configured.
 ARG BRAGNAN_DEFAULT_UPDATE_MANIFEST_URL=""
 ARG BRAGNAN_DEFAULT_UPDATE_PUBLIC_KEY=""
+# Where the installations of these images are counted, once an administrator said yes (ADR-0125). Empty:
+# never, as in any build of one's own.
+ARG BRAGNAN_DEFAULT_INSTALL_COUNT_URL=""
 COPY . .
 RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
     set -eu; \

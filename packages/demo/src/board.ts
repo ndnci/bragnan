@@ -36,6 +36,9 @@ function titleFrom(text: string): string {
   return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
+const wordsOf = (q: string | null) => (q ?? "").toLowerCase().split(/\s+/).filter(Boolean);
+const holds = (text: string, words: readonly string[]) => words.every((w) => text.includes(w));
+
 export class DemoBoard {
   private requests: Request[] = [];
   /** The requests of cards put away: over, all of them. */
@@ -142,7 +145,95 @@ export class DemoBoard {
           requests: all.length,
           created_at: this.iso(r.askedAt),
           finished_at: over ? this.iso(endedAt) : null,
+          asked_at: this.iso(all[0]!.askedAt),
         };
+      });
+  }
+
+  /** Every topic, as the server lists them: filtered, sorted, one page of them. */
+  topics(
+    asked: URLSearchParams,
+    shown: (text: string) => string,
+    /** What a request used, as Activity recorded it. */
+    used: (run: string) => { tokens: number; cost_micros: number } = () => ({ tokens: 0, cost_micros: 0 }),
+  ): Item {
+    const words = wordsOf(asked.get("q"));
+    const states = (asked.get("states") ?? "").split(",").filter(Boolean);
+    const all = this.cards()
+      .map((card) => {
+        const own = this.requests.filter((r) => r.card === card.id);
+        const { id, context_id, title, run_id, conversation_id, question, state, requests, asked_at } = card;
+        const first_at = this.iso(Math.min(...own.map((r) => r.askedAt)));
+        const spent = own.map((r) => used(String(r.run.id)));
+        const said = [String(title), ...own.map((r) => r.question)].map(shown).join(" ");
+        const topic = {
+          id,
+          context_id,
+          title,
+          run_id,
+          conversation_id,
+          question,
+          state,
+          requests,
+          tokens: spent.reduce((n, u) => n + u.tokens, 0),
+          cost_micros: spent.reduce((n, u) => n + u.cost_micros, 0),
+          first_at,
+          asked_at,
+        };
+        return { topic, said: said.toLowerCase() };
+      })
+      .filter(
+        ({ topic, said }) =>
+          holds(said, words) && (states.length === 0 || states.includes(String(topic.state))),
+      )
+      .map(({ topic }) => topic as Item);
+    const by =
+      {
+        first_asked: "first_at",
+        title: "title",
+        requests: "requests",
+        tokens: "tokens",
+        cost: "cost_micros",
+      }[asked.get("sort") ?? ""] ?? "asked_at";
+    const value = (t: Item) => (by === "title" ? shown(String(t.title)) : t[by]);
+    const way = asked.get("ascending") === "true" ? 1 : -1;
+    all.sort((a, b) => {
+      const [x, y] = [value(a), value(b)];
+      return (
+        way * (typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y)))
+      );
+    });
+    const from = Number(asked.get("offset") ?? 0);
+    return { total: all.length, topics: all.slice(from, from + Number(asked.get("limit") ?? 50)) };
+  }
+
+  /** The requests that hold every word, or one of them (`any`), the last asked first. */
+  search(q: string | null, shown: (text: string) => string, any = false): Item[] {
+    const words = wordsOf(q).filter((w) => !any || w.length > 3);
+    if (words.length === 0) return [];
+    return [...this.requests]
+      .sort((a, b) => b.askedAt - a.askedAt)
+      .flatMap((r) => {
+        const answer = r.events.findLast((e) => e.type === "message.created")?.payload.content;
+        const [question, title, said] = [r.question, r.title, typeof answer === "string" ? answer : ""].map(
+          shown,
+        );
+        const text = `${question} ${title} ${said}`.toLowerCase();
+        if (!(any ? words.some((w) => text.includes(w)) : holds(text, words))) return [];
+        const at = said!.toLowerCase().indexOf(words[0]!);
+        const excerpt = at < 0 ? question! : said!.slice(Math.max(0, at - 80), at + 160).trim();
+        return [
+          {
+            run_id: r.run.id,
+            conversation_id: r.run.conversation_id,
+            context_id: r.card,
+            title: r.title,
+            question: r.question,
+            state: this.told(r).state,
+            excerpt,
+            created_at: this.iso(r.askedAt),
+          },
+        ];
       });
   }
 

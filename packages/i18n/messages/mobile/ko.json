@@ -72,6 +72,7 @@
     "openLabel": "\"{title}\" 열으세요: {state}",
     "new": "새 요청",
     "putAway": "\"{title}\" 치우세요",
+    "gone": "{time} 삭제됨",
     "step": "{at}단계 / 총 {count}단계: {title}",
     "state": {
       "queued": "차례 대기 중",
@@ -87,7 +88,10 @@
       "label": "\"{title}\" 계속합니다",
       "about": "다음 메시지는 내용에 관계없이 이 주제로 계속됩니다.",
       "leave": "Bragnan이 다음 메시지의 주제를 선택하도록 하세요"
-    }
+    },
+    "search": "요청 내용으로 검색하세요",
+    "noneFound": "일치하는 요청이 없습니다.",
+    "more": "이전 요청 더 보기"
   },
   "answer": {
     "title": "답변",
@@ -147,6 +151,17 @@
     "tryValues": "다른 값을 시도하세요",
     "reset": "처음 값으로 돌아가세요",
     "send": "보내세요",
+    "sendChoice": "내 선택 보내기",
+    "chooseMany": "먼저 최소 하나의 수량을 선택하세요.",
+    "howMany": "수량: {title}",
+    "less": "하나 줄이기",
+    "more": "하나 늘리기",
+    "lessOf": "하나 줄이기: {title}",
+    "moreOf": "하나 늘리기: {title}",
+    "least": "최소: {n}",
+    "most": "최대: {n}",
+    "savePdf": "인쇄 또는 PDF로 저장",
+    "share": "공유",
     "sentShort": "전송되었습니다",
     "sent": "답변이 이미 전송되었습니다.",
     "readOnly": "대화 내에서만 답변할 수 있습니다.",
@@ -196,16 +211,23 @@
   "approval": {
     "title": "{title}을(를) 허용하시겠습니까?",
     "allow": "허용",
-    "site": "이 요청에 대해 {site}을(를) 허용합니다",
     "deny": "거부",
-    "always": "항상 허용",
     "critical": "중요 작업은 매번 확인합니다.",
     "status": {
       "approved": "허용됨",
       "denied": "거부됨",
       "expired": "만료됨",
       "pending": "대기 중"
-    }
+    },
+    "titleSeveral": "허용: {title}? (×{count})",
+    "allowAll": "이것들을 허용하세요",
+    "request": "이 요청이 끝날 때까지",
+    "hour": "1시간 동안",
+    "always": "항상",
+    "anyAddress": "다른 선택은 사이트에 상관없이 모든 주소에 관한 것입니다.",
+    "sameAction": "다른 선택은 이 작업을 수행하려는 모든 경우에 관한 것입니다.",
+    "oneByOne": "하나씩",
+    "denyAll": "이것들을 거부하세요"
   },
   "inbox": {
     "approvals": "답변 대기 중",
@@ -305,5 +327,53 @@
     "useAddress": "새 주소 사용",
     "untrusted": "{host}의 서버가 인스턴스임을 증명할 수 없습니다. 증명될 때까지 아무것도 전송되지 않습니다.",
     "signedOut": "이 휴대폰이 {host}에서 로그아웃되었습니다. 계속하려면 다시 연결하세요."
+  },
+  "filed": {
+    "moved": "이것은 다른 것에 관한 것이므로 Bragnan이 귀하의 주제 “{title}” 아래에 정리했습니다.",
+    "openedNew": "이것은 다른 것에 관한 것이므로 Bragnan이 이에 대한 주제를 열었습니다: “{title}”.",
+    "joined": "귀하의 주제 “{title}” 아래에 정리되었습니다.",
+    "exists": "이에 대한 주제가 이미 있습니다, “{title}”: 귀하의 요청이 거기에 있습니다.",
+    "looksLike": "이것은 귀하의 다른 주제처럼 보입니다: “{title}”.",
+    "looksNew": "이것은 새로운 주제처럼 보입니다.",
+    "putBack": "“{title}” 아래로 다시 이동",
+    "keepApart": "자체 주제를 부여",
+    "moveThere": "거기로 이동",
+    "makeNew": "이에 대한 주제 열기"
+  },
+  "private": {
+    "start": "비공개",
+    "about": {
+      "with_memory": "Bragnan은 사용자에 대해 알고 있는 정보를 바탕으로 답변하며, 이 대화 내용은 기억하지 않습니다.",
+      "blank": "모델은 사용자에 대해 아무것도 알지 못합니다: 이름, 기억, 파일, 달력이 없습니다. Bragnan은 이 대화 내용을 기억하지 않습니다."
+    },
+    "goes": "대화는 마지막 메시지가 전송된 후 {time} 후에 삭제됩니다.",
+    "limits": "모델 제공자는 여전히 사용자의 메시지를 수신합니다. Bragnan이 사용자의 요청에 따라 생성하거나 전송하는 내용은 유지되며, 사용자가 첨부한 파일도 유지됩니다.",
+    "chip": {
+      "with_memory": "비공개",
+      "blank": "비공개, 기억 없음"
+    },
+    "leave": "이 비공개 대화 나가기",
+    "deleteNow": "지금 삭제",
+    "deleteSure": "메시지, 단계 및 답변이 영구적으로 삭제됩니다. 아직 작동 중인 것은 중단됩니다."
+  },
+  "helpers": {
+    "title": "도우미 작업 중",
+    "count": "{count, plural, one {#명의 도우미} other {#명의 도우미}}",
+    "working": "{count, plural, one {#명의 도우미} other {#명의 도우미}}, {working} 작업 중",
+    "named": "도우미 {number} · {goal}",
+    "nameless": "도우미 {number}",
+    "state": {
+      "queued": "차례 대기 중",
+      "running": "작업 중",
+      "waiting_user": "대기 중",
+      "paused": "요청과 함께 일시 중지됨",
+      "succeeded": "완료",
+      "failed": "자기 역할을 완료하지 못함",
+      "cancelled": "중단됨",
+      "stopping": "중지 중…"
+    },
+    "stop": "중지",
+    "stopOf": "도우미 {number} 중지",
+    "shown": "총 {total}개 중 {shown}개 표시, 작업 중인 것 우선"
   }
 }

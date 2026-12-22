@@ -147,6 +147,13 @@ test("what a tool may do fits on a phone in every language", async ({ page }) =>
   for (const locale of ["de", "fi", "hy", "ru"]) {
     await visit(page, locale);
     await page.goto("./account/permissions/");
+    // The actions are folded by subject.
+    await page
+      .getByTestId(/^tools-/)
+      .first()
+      .getByRole("button")
+      .first()
+      .click();
     const rule = page
       .getByTestId(/^tool-/)
       .first()
@@ -359,6 +366,12 @@ test("a permission can be changed", async ({ page }) => {
   await visit(page);
   await openPlace(page, "account");
   await page.locator('[data-guide="section.permissions"]').click();
+  await page
+    .getByTestId(/^tools-/)
+    .first()
+    .getByRole("button")
+    .first()
+    .click();
   const rules = page.getByRole("dialog").getByRole("radiogroup").first();
   for (const choice of ["Allow", "Ask"]) {
     await rules.getByText(choice, { exact: true }).click();
@@ -380,6 +393,15 @@ for (const place of ["account", "admin"]) {
       const name = await section.getAttribute("data-guide");
       await section.click();
       await page.waitForTimeout(150);
+      // What is folded by subject is opened first.
+      if (name === "section.permissions") {
+        await page
+          .getByTestId(/^tools-/)
+          .first()
+          .getByRole("button")
+          .first()
+          .click();
+      }
       const controls = dialog.locator(
         '[role="tabpanel"] :is(input[type="checkbox"], input[type="radio"]):not([disabled])',
       );

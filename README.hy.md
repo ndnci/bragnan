@@ -1,14 +1,14 @@
-<!-- from b6e8d801cbc9 -->
+<!-- from ebd69c544405 -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
-    <img src="docs/assets/brand/wordmark-light.png" alt="Bragnan — Ձեր սեփական խելացիությունը" width="520">
+    <img src="docs/assets/brand/wordmark-light.png" alt="Bragnan — Ձեր սեփական բանականությունը" width="520">
   </picture>
 </p>
 
 <p align="center">
-  <strong>Ոչ մեկ այլ chatbot. Ձեր սեփական խելացիությունը:</strong><br>
-  Անձնական օգնական՝ հիշողությամբ, ֆայլերով, առաջադրանքներով, նամակով, ձայնով և հավելվածներով, որն աշխատում է ձեր սերվերում՝ ձեր ընտրած լեզվական մոդելներով:
+  <strong>Ոչ թե ևս մեկ չաթբոտ: Ձեր սեփական բանականությունը:</strong><br>
+  Անձնական օգնական՝ հիշողությամբ, ֆայլերով, առաջադրանքներով, փոստով, ձայնով և հավելվածներով, որն աշխատում է ձեր սերվերում՝ ձեր ընտրած լեզվական մոդելներով:
 </p>
 
 <!-- languages -->
@@ -39,11 +39,11 @@
 <!-- /languages -->
 
 <p align="center">
-  <a href="https://github.com/ndnci/bragnan/actions/workflows/ci.yml"><img src="https://github.com/ndnci/bragnan/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/ndnci/bragnan/actions/workflows/ci.yml"><img src="https://github.com/ndnci/bragnan/actions/workflows/ci.yml/badge.svg" alt="ՇԻ"></a>
   <a href="https://github.com/ndnci/bragnan/releases"><img src="https://img.shields.io/github/v/release/ndnci/bragnan?include_prereleases&color=6d4fd8" alt="Թողարկում"></a>
   <a href="https://github.com/ndnci/bragnan/pkgs/container/bragnan-server"><img src="https://img.shields.io/badge/ghcr.io-ndnci%2Fbragnan--server-6d4fd8" alt="Կոնտեյներային պատկերներ"></a>
   <a href="https://docs.bragnan.com"><img src="https://img.shields.io/badge/docs-docs.bragnan.com-6d4fd8" alt="Փաստաթղթեր"></a>
-  <a href="https://docs.bragnan.com/demo/"><img src="https://img.shields.io/badge/demo-try%20it-6d4fd8" alt="Փորձեք ցուցադրությունը"></a>
+  <a href="https://docs.bragnan.com/demo/"><img src="https://img.shields.io/badge/demo-try%20it-6d4fd8" alt="Փորձել ցուցադրությունը"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-6d4fd8" alt="Apache-2.0 լիցենզիա"></a>
 </p>
 
@@ -53,7 +53,7 @@
 
 ---
 
-Bragnan-ը օգնական է, որը դուք ինքներդ եք հոսթինգ անում: Այն հիշում է այն, ինչ կարևոր է ձեզ համար, աշխատում է ձեր ֆայլերի, առաջադրանքների, օրացույցի և նամակի հետ, և հարցնում է մինչև դրսում ազդեցություն ունեցող որևէ բան անելը: Այն աշխատում է մեկ Linux սերվերի վրա Docker-ով, պահում է ձեր տվյալները ձեր PostgreSQL-ում և ձեր ծավալներում, և խոսում է ձեր միացրած մոդել մատակարարների հետ՝ հոսթվածները ձեր սեփական բանալիներով, կամ Ollama-ն ձեր սեփական ապարատով: Այն չի ուղարկում ձեր կամ ձեր տեղադրության մասին որևէ բան իր ստեղծողներին:
+Bragnan-ը օգնական է, որը դուք ինքներդ եք հոսթինգ անում: Այն հիշում է, թե ինչն է կարևոր ձեզ համար, աշխատում է ձեր ֆայլերի, առաջադրանքների, օրացույցի և փոստի հետ, և հարցնում է նախքան որևէ բան անելը, որն արտաքին ազդեցություն ունի: Այն աշխատում է մեկ Linux սերվերի վրա Docker-ով, պահում է ձեր տվյալները ձեր PostgreSQL-ում և ձեր volumes-ներում, և խոսում է ձեր միացրած մոդելների մատակարարների հետ՝ հոսթինգ արվածները ձեր սեփական բանալիներով, կամ Ollama-ն ձեր սեփական սարքավորման վրա: Այն ոչինչ չի ուղարկում ձեր մասին կամ ձեր արածի մասին այն մարդկանց, ովքեր ստեղծել են այն: Եթե դուք համաձայնեք, երբ այն հարցնի, այն նրանց շաբաթը մեկ անգամ կասի, որ գոյություն ունի ևս մեկ տեղադրում՝ [պատահական թիվ և դրա տարբերակը](docs/operations/install-count.md), ուրիշ ոչինչ:
 
 <!-- from a87c3da18d78 -->
 ## Արագ մեկնարկ

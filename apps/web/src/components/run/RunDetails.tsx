@@ -9,6 +9,7 @@ import {
   IconCoins,
   IconCpu,
   IconFeather,
+  IconFolder,
   IconPhoto,
   IconShieldQuestion,
   IconX,
@@ -281,12 +282,19 @@ function StatusIcon({ status }: { status: string }) {
 /** Which topic the message was filed under and what memory was used, with the details on demand. */
 function MemoryLine({ view, runId }: { view: RunView; runId: string }) {
   const t = useTranslations("run");
-  // A correction made here wins over what the router decided.
   const [moved, setMoved] = useState<{ id: string; title: string; created: boolean } | null>(null);
-  // Its title may have changed since the message was filed: renamed by hand, or by the assistant.
+  // Where it is now, by its name of now: it may have been moved since it was filed, here, beside its
+  // answer or on another device, and its topic renamed.
   const topic = useTopic(runId).data;
   const filed = moved ?? view.context;
-  const context = filed && topic?.context_id === filed.id ? { ...filed, title: topic.title } : filed;
+  const context =
+    filed && topic?.context_id
+      ? {
+          id: topic.context_id,
+          title: topic.title ?? filed.title,
+          created: filed.created && filed.id === topic.context_id,
+        }
+      : filed;
   const summary = [
     context &&
       (context.created ? t("topicNew", { title: context.title }) : t("topic", { title: context.title })),
@@ -329,13 +337,18 @@ function MemoryLine({ view, runId }: { view: RunView; runId: string }) {
 }
 
 /** Moves the exchange to another topic, or a new one, when it was filed under the wrong one. */
-function ChangeTopic({
+export function ChangeTopic({
   runId,
   current,
+  label,
+  light = false,
   onMoved,
 }: {
   runId: string;
   current: string;
+  label?: string;
+  /** Beside another button, of the same kind. */
+  light?: boolean;
   onMoved: (c: { context_id: string; title: string; created: boolean }) => void;
 }) {
   const t = useTranslations("run.changeTopic");
@@ -365,8 +378,14 @@ function ChangeTopic({
   return (
     <Popover opened={opened} onChange={setOpened} position="bottom-end" width={300} shadow="md" trapFocus>
       <Popover.Target>
-        <Button size="compact-xs" variant="subtle" color="gray" onClick={() => setOpened((o) => !o)}>
-          {t("open")}
+        <Button
+          size="compact-xs"
+          variant={light ? "light" : "subtle"}
+          color="gray"
+          leftSection={light ? <IconFolder size={13} aria-hidden="true" /> : undefined}
+          onClick={() => setOpened((o) => !o)}
+        >
+          {label ?? t("open")}
         </Button>
       </Popover.Target>
       <Popover.Dropdown aria-label={t("title")}>

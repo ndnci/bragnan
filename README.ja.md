@@ -1,4 +1,4 @@
-<!-- from b6e8d801cbc9 -->
+<!-- from ebd69c544405 -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
@@ -7,8 +7,8 @@
 </p>
 
 <p align="center">
-  <strong>ただのチャットボットではありません。あなた自身の知性です。</strong><br>
-  記憶、ファイル、タスク、メール、音声、アプリに対応したプライベートアシスタント。あなたのサーバー上で動作し、お好みの言語モデルを利用できます。
+  <strong>また別のチャットボットではありません。あなた自身の知性です。</strong><br>
+  メモリ、ファイル、タスク、メール、音声、アプリを備えたプライベートアシスタントで、あなたのサーバー上で、あなたが選んだ言語モデルを使って動作します。
 </p>
 
 <!-- languages -->
@@ -44,16 +44,16 @@
   <a href="https://github.com/ndnci/bragnan/pkgs/container/bragnan-server"><img src="https://img.shields.io/badge/ghcr.io-ndnci%2Fbragnan--server-6d4fd8" alt="コンテナイメージ"></a>
   <a href="https://docs.bragnan.com"><img src="https://img.shields.io/badge/docs-docs.bragnan.com-6d4fd8" alt="ドキュメント"></a>
   <a href="https://docs.bragnan.com/demo/"><img src="https://img.shields.io/badge/demo-try%20it-6d4fd8" alt="デモを試す"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-6d4fd8" alt="Apache-2.0 ライセンス"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-6d4fd8" alt="Apache-2.0ライセンス"></a>
 </p>
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-light.png" alt="Bragnan のホーム画面" width="100%"></picture></a>
+  <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-light.png" alt="Bragnanのホーム画面" width="100%"></picture></a>
 </p>
 
 ---
 
-Bragnan は、ご自身でホストするアシスタントです。あなたにとって重要なことを記憶し、ファイル、タスク、カレンダー、メールを扱い、外部に影響を及ぼす操作を行う前には必ず確認を求めます。Docker を使用して 1 台の Linux サーバー上で動作し、データはお使いの PostgreSQL とボリュームに保存され、接続したモデルプロバイダー（ご自身のキーを使用するホスト型、またはご自身のハードウェア上の Ollama）と通信します。あなたやインスタンスに関する情報が開発者に送信されることは一切ありません。
+Bragnanは、あなたが自分でホストするアシスタントです。あなたにとって重要なことを覚え、あなたのファイル、タスク、カレンダー、メールを扱い、外部に影響を及ぼす何かを行う前には必ず確認を求めます。1台のLinuxサーバー上でDockerを使って動作し、あなたのデータはあなたのPostgreSQLとボリュームに保存し、あなたが接続するモデルプロバイダー（自分自身のキーを使うホスト型、または自分のハードウェア上のOllama）と通信します。Bragnanは、あなたやあなたの行動に関する情報を開発者に送信することは一切ありません。もしあなたが同意すれば、週に一度、新たなインストールが1つ存在することを開発者に通知します。その内容は、[ランダムな番号とそのバージョン](docs/operations/install-count.md)のみで、他には何も送信しません。
 
 <!-- from a87c3da18d78 -->
 ## クイックスタート

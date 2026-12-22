@@ -1,4 +1,4 @@
-<!-- from b6e8d801cbc9 -->
+<!-- from ebd69c544405 -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
@@ -7,18 +7,43 @@
 </p>
 
 <p align="center">
-  <strong>Sadəcə başqa bir söhbət robotu deyil. Sizin öz zəkanız.</strong><br>
-  Yaddaş, fayllar, tapşırıqlar, poçt, səs və tətbiqlərlə işləyən şəxsi köməkçi. Öz serverinizdə,
+  <strong>Başqa bir söhbət robotu deyil. Sizin öz zəkanız.</strong><br>
+  Yaddaş, fayllar, tapşırıqlar, poçt, səs və tətbiqlərə malik şəxsi köməkçi. Öz serverinizdə,
   seçdiyiniz dil modelləri ilə işləyir.
 </p>
 
-<!-- dillər -->
+<!-- languages -->
+<p align="center">
+  <a href="README.md">English</a> ·
+  <a href="README.fr.md">Français</a> ·
+  <a href="README.es.md">Español</a> ·
+  <a href="README.it.md">Italiano</a> ·
+  <a href="README.de.md">Deutsch</a> ·
+  <a href="README.nl.md">Nederlands</a> ·
+  <a href="README.pt.md">Português</a> ·
+  <a href="README.sv.md">Svenska</a> ·
+  <a href="README.da.md">Dansk</a> ·
+  <a href="README.nb.md">Norsk bokmål</a> ·
+  <a href="README.fi.md">Suomi</a> ·
+  <a href="README.zh.md">中文</a> ·
+  <a href="README.ja.md">日本語</a> ·
+  <a href="README.ko.md">한국어</a> ·
+  <a href="README.ar.md">العربية</a> ·
+  <a href="README.hi.md">हिन्दी</a> ·
+  <strong>Azərbaycan</strong> ·
+  <a href="README.hy.md">Հայերեն</a> ·
+  <a href="README.ka.md">ქართული</a> ·
+  <a href="README.tr.md">Türkçe</a> ·
+  <a href="README.ru.md">Русский</a> ·
+  <a href="README.uk.md">Українська</a>
+</p>
+<!-- /languages -->
 
 <p align="center">
   <a href="https://github.com/ndnci/bragnan/actions/workflows/ci.yml"><img src="https://github.com/ndnci/bragnan/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/ndnci/bragnan/releases"><img src="https://img.shields.io/github/v/release/ndnci/bragnan?include_prereleases&color=6d4fd8" alt="Buraxılış"></a>
   <a href="https://github.com/ndnci/bragnan/pkgs/container/bragnan-server"><img src="https://img.shields.io/badge/ghcr.io-ndnci%2Fbragnan--server-6d4fd8" alt="Konteyner təsvirləri"></a>
-  <a href="https://docs.bragnan.com"><img src="https://img.shields.io/badge/docs-docs.bragnan.com-6d4fd8" alt="Sənədləşmə"></a>
+  <a href="https://docs.bragnan.com"><img src="https://img.shields.io/badge/docs-docs.bragnan.com-6d4fd8" alt="Sənədlər"></a>
   <a href="https://docs.bragnan.com/demo/"><img src="https://img.shields.io/badge/demo-try%20it-6d4fd8" alt="Demo versiyasını sınayın"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-6d4fd8" alt="Apache-2.0 lisenziyası"></a>
 </p>
@@ -29,12 +54,14 @@
 
 ---
 
-Bragnan özünüzün idarə etdiyi bir köməkçidir. Sizin üçün vacib olanları xatırlayır, fayllarınız,
+Bragnan özünüzün ev sahibliyi etdiyi bir köməkçidir. Sizin üçün vacib olanları xatırlayır, fayllarınız,
 tapşırıqlarınız, təqviminiz və poçtunuzla işləyir və xaricdə hər hansı təsirə səbəb olacaq bir
-əməliyyat etməzdən əvvəl sizdən icazə alır. Docker ilə bir Linux serverində işləyir, məlumatlarınızı
+iş görməzdən əvvəl sizdən icazə istəyir. Docker ilə bir Linux serverində işləyir, məlumatlarınızı
 PostgreSQL verilənlər bazanızda və həcmlərinizdə saxlayır, qoşduğunuz model təminatçıları ilə
-əlaqə qurur: öz açarlarınızla istifadə etdiyiniz bulud modelləri və ya öz avadanlığınızda işləyən
-Ollama. Sizin və nüsxəniz haqqında heç bir məlumatı onu hazırlayanlara göndərmir.
+əlaqə qurur: öz açarlarınızla ev sahibliyi edilənlər və ya öz avadanlığınızda Ollama. Sizin
+və ya etdikləriniz haqqında heç nəyi onu hazırlayanlara göndərmir. Əgər soruşduqda razılaşsanız,
+həftədə bir dəfə onlara daha bir quraşdırmanın mövcud olduğunu bildirir: [təsadüfi bir nömrə və
+onun versiyası](docs/operations/install-count.md), başqa heç nə.
 
 <!-- from a87c3da18d78 -->
 ## Tez başlama

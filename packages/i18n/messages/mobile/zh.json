@@ -72,6 +72,7 @@
     "openLabel": "打开“{title}”: {state}",
     "new": "新请求",
     "putAway": "收起“{title}”",
+    "gone": "{time}删除",
     "step": "第 {at} 步，共 {count} 步: {title}",
     "state": {
       "queued": "排队等待中",
@@ -87,7 +88,10 @@
       "label": "继续“{title}”",
       "about": "您的下一条消息将继续此话题，无论内容如何。",
       "leave": "让 Bragnan 选择您下一条消息的话题"
-    }
+    },
+    "search": "通过关键词查找请求",
+    "noneFound": "没有符合条件的请求。",
+    "more": "显示更早的请求"
   },
   "answer": {
     "title": "答案",
@@ -147,6 +151,17 @@
     "tryValues": "尝试其他值",
     "reset": "恢复初始值",
     "send": "发送",
+    "sendChoice": "发送我的选择",
+    "chooseMany": "请您先选择至少一个的数量。",
+    "howMany": "数量：{title}",
+    "less": "减少一个",
+    "more": "增加一个",
+    "lessOf": "减少一个：{title}",
+    "moreOf": "增加一个：{title}",
+    "least": "最少：{n}",
+    "most": "最多：{n}",
+    "savePdf": "打印或保存为PDF",
+    "share": "分享",
     "sentShort": "已发送",
     "sent": "您的答案已发送。",
     "readOnly": "您只能在对话中回答。",
@@ -196,16 +211,23 @@
   "approval": {
     "title": "允许：{title}？",
     "allow": "允许",
-    "site": "允许 {site} 用于此请求",
     "deny": "拒绝",
-    "always": "始终允许",
     "critical": "关键操作每次询问。",
     "status": {
       "approved": "已允许",
       "denied": "已拒绝",
       "expired": "已过期",
       "pending": "等待中"
-    }
+    },
+    "titleSeveral": "允许: {title}? (×{count})",
+    "allowAll": "允许这些",
+    "request": "直到此请求结束",
+    "hour": "一小时",
+    "always": "始终",
+    "anyAddress": "其他选项适用于任何地址，无论站点如何。",
+    "sameAction": "其他选项适用于每次它想要执行此操作时。",
+    "oneByOne": "逐一",
+    "denyAll": "拒绝这些"
   },
   "inbox": {
     "approvals": "等待您的答复",
@@ -305,5 +327,53 @@
     "useAddress": "使用新地址",
     "untrusted": "{host} 上的服务器无法证明它是您的实例。在它能够证明之前，不会向其发送任何内容。",
     "signedOut": "此手机已从 {host} 注销。请重新配对以继续。"
+  },
+  "filed": {
+    "moved": "这涉及其他内容，因此 Bragnan 将其归入您的主题“{title}”下。",
+    "openedNew": "这涉及其他内容，因此 Bragnan 为其创建了一个主题：“{title}”。",
+    "joined": "已归入您的主题“{title}”下。",
+    "exists": "您已有关于此内容的主题“{title}”：您的请求已在那里。",
+    "looksLike": "这看起来像是您的另一个主题：“{title}”。",
+    "looksNew": "这看起来像是一个新主题。",
+    "putBack": "放回“{title}”下",
+    "keepApart": "为其单独创建一个主题",
+    "moveThere": "移至那里",
+    "makeNew": "为其创建一个主题"
+  },
+  "private": {
+    "start": "私密",
+    "about": {
+      "with_memory": "Bragnan 会根据它对您的了解来回答，并且不会记住本次对话的任何内容。",
+      "blank": "模型对您一无所知：没有姓名、没有记忆、没有文件、没有日历。Bragnan 不会记住本次对话的任何内容。"
+    },
+    "goes": "对话在其最后一条消息发送后 {time} 被删除。",
+    "limits": "模型提供商仍会收到您的消息。Bragnan 根据您的指令生成或发送的内容会保留，您附加的文件也会保留。",
+    "chip": {
+      "with_memory": "私密",
+      "blank": "私密，无记忆"
+    },
+    "leave": "离开此私密对话",
+    "deleteNow": "立即删除",
+    "deleteSure": "消息、步骤和答案将被永久删除。仍在运行的操作将被停止。"
+  },
+  "helpers": {
+    "title": "工作中的助手",
+    "count": "{count, plural, one {# 个助手} other {# 个助手}}",
+    "working": "{count, plural, one {# 个助手} other {# 个助手}}，{working} 正在工作",
+    "named": "助手 {number} · {goal}",
+    "nameless": "助手 {number}",
+    "state": {
+      "queued": "等待轮候",
+      "running": "工作中",
+      "waiting_user": "等待中",
+      "paused": "已暂停请求",
+      "succeeded": "已完成",
+      "failed": "未完成其部分",
+      "cancelled": "已停止",
+      "stopping": "正在停止…"
+    },
+    "stop": "停止",
+    "stopOf": "停止助手 {number}",
+    "shown": "显示 {shown} 个，共 {total} 个，工作中优先"
   }
 }

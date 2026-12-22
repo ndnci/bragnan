@@ -1,4 +1,4 @@
-<!-- from b6e8d801cbc9 -->
+<!-- from ebd69c544405 -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
@@ -8,8 +8,8 @@
 
 <p align="center">
   <strong>No es otro chatbot. Es tu propia inteligencia.</strong><br>
-  Un asistente privado con memoria, archivos, tareas, correo, voz y aplicaciones, que se ejecuta en tu servidor
-  con los modelos de lenguaje que elijas.
+  Un asistente privado con memoria, archivos, tareas, correo, voz y apps, que se ejecuta en tu servidor
+  con los modelos de lenguaje que tú elijas.
 </p>
 
 <!-- languages -->
@@ -55,10 +55,12 @@
 ---
 
 Bragnan es un asistente que te alojas tú mismo. Recuerda lo que te importa, trabaja con tus
-archivos, tareas, calendario y correo, y pregunta antes de hacer cualquier cosa que tenga efecto fuera. Se ejecuta
+archivos, tareas, calendario y correo, y pregunta antes de hacer algo que tenga efecto fuera. Se ejecuta
 en un servidor Linux con Docker, guarda tus datos en tu PostgreSQL y tus volúmenes, y se comunica
 con los proveedores de modelos que conectes: los alojados con tus propias claves, u Ollama en tu propio
-hardware. No envía nada sobre ti ni sobre tu instancia a quienes lo crean.
+hardware. No envía nada sobre ti ni sobre lo que haces a quienes lo crean. Si aceptas cuando te lo pide,
+les dice una vez a la semana que existe una instalación más: [un número aleatorio y su
+versión](docs/operations/install-count.md), nada más.
 
 <!-- from a87c3da18d78 -->
 ## Inicio rápido

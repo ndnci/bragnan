@@ -14,6 +14,7 @@ import {
   uploadFile,
   useAgentReady,
   useCancelRun,
+  useDeletePrivate,
   useInboxCount,
   useMe,
   requestQuery,
@@ -31,18 +32,21 @@ import { useGrowSmoothly } from "@/lib/growSmoothly";
 import { takeFragment } from "@/lib/fragment";
 import { takeNext } from "@/lib/nextPage";
 import { HOME, routeOf, signInPath } from "@/lib/routes";
-import { NO_OPTIONS, type RequestOptions } from "@/lib/requestLimits";
+import { NO_OPTIONS, type Private, type RequestOptions } from "@/lib/requestLimits";
 import { useUi, type ShownRequest } from "@/lib/store";
 import { useSpeaking } from "@/lib/speaker";
 import { shownPresence, speechTopics } from "@/lib/speech";
 import { OrbSpin } from "@/lib/orbSpin";
 import { signalUniverse } from "@/lib/universe";
 import { Composer, type OutgoingFile } from "./Composer";
+import { confirmAction } from "./Confirm";
 import { choicePlace } from "./composer/ModelPicker";
 import { useCurrentWorkspace } from "./WorkspaceIcon";
 import { Guide } from "./Guide";
 import { Header } from "./Header";
 import { PanelHost } from "./panels/PanelHost";
+import { LateWork } from "./LateWork";
+import { ServerState } from "./ServerState";
 import { SubscriptionReturn } from "./panels/Subscriptions";
 import { PointerLight } from "./PointerLight";
 import { RadialMenu } from "./RadialMenu";
@@ -51,6 +55,7 @@ import { RequestPill } from "./requests/RequestPill";
 import { RequestRail } from "./requests/RequestRail";
 import { TopicNav } from "./requests/TopicNav";
 import { RunResult } from "./RunResult";
+import { Projection } from "./hologram/projection";
 import { Orb } from "./sphere/Orb";
 import { SphereSpeech, type Speech } from "./sphere/SphereSpeech";
 import { sphereTargets, stateColors } from "./sphere/states";
@@ -91,6 +96,9 @@ export function Presence({ opening }: { opening?: string }) {
   useGrowSmoothly(area);
   const orbButton = useRef<HTMLButtonElement>(null);
   const spin = useRef(new OrbSpin());
+  // What the sphere projects above it while it works (ADR-0126), and where RunResult says it goes.
+  const [projection] = useState(() => new Projection());
+  const [overhead, setOverhead] = useState<HTMLDivElement | null>(null);
   const theme = scheme === "light" ? "light" : "dark";
   const agent = useAgentReady();
   // What the sphere says of the request on screen goes there (RunResult).
@@ -98,6 +106,7 @@ export function Presence({ opening }: { opening?: string }) {
   const startRun = useStartRun();
   const cancelRun = useCancelRun();
   const steerRun = useSteerRun();
+  const forgetPrivate = useDeletePrivate();
   // The exchange on screen, the one of the address; the next message continues its conversation.
   // One sent or picked here is known already; one opened by its address alone is asked for.
   const requestId = useUi((s) => s.home.request);
@@ -111,6 +120,7 @@ export function Presence({ opening }: { opening?: string }) {
           id: asked.data.id,
           question: asked.data.question ?? "",
           conversationId: asked.data.conversation_id,
+          private: asked.data.private as Private | null | undefined,
         }
       : null;
   const setRun = useUi((s) => s.openRequest);
@@ -193,13 +203,17 @@ export function Presence({ opening }: { opening?: string }) {
     const left = new Promise<boolean>((resolve) => (sent = resolve));
     // A model chosen for this message only goes with it (ADR-0076); the open space's setting applies.
     const next = useUi.getState().nextModel;
+    // Private: a conversation of its own, unless the one on screen is private in the same way already.
+    const apart = newTopic || (options.private !== null && options.private !== run?.private);
     startRun.mutate(
       {
         text,
         new_topic: newTopic,
         attachments,
-        conversation_id: newTopic ? undefined : run?.conversationId,
-        context_id: newTopic ? undefined : (held?.context_id ?? undefined),
+        conversation_id: apart ? undefined : run?.conversationId,
+        // What is on screen is a hint, not an order: a request about something else leaves it (ADR-0116).
+        near_context_id: apart ? undefined : (held?.context_id ?? undefined),
+        private: options.private ?? undefined,
         model: next ? { provider_id: next.provider_id, model: next.model } : undefined,
         workspace_id: place ?? undefined,
         research: options.research || undefined,
@@ -214,9 +228,11 @@ export function Presence({ opening }: { opening?: string }) {
             question: text,
             files: [...again.names, ...files.map((f) => f.label)],
             conversationId: created.run.conversation_id,
+            private: created.run.private as Private | null | undefined,
             fresh: true,
           });
           setRunning(true);
+          if (created.run.private) void qc.invalidateQueries({ queryKey: ["runs", "private"] });
           sent(true);
         },
         onError: (e) => {
@@ -229,6 +245,29 @@ export function Presence({ opening }: { opening?: string }) {
       },
     );
     return left;
+  };
+
+  /** Out of the private conversation on screen: what is written next is an ordinary request. */
+  const leavePrivate = () => useUi.getState().go(HOME);
+  const deletePrivate = async () => {
+    if (!run) return;
+    const sure = await confirmAction({
+      message: t("private.deleteSure"),
+      confirmLabel: t("private.deleteNow"),
+      danger: true,
+    });
+    if (!sure) return;
+    // Left first: nothing asks for a request that is gone.
+    leavePrivate();
+    forgetPrivate.mutate(run.conversationId, {
+      onError: fail,
+      onSuccess: () =>
+        notifications.show({
+          message: t("private.deleted"),
+          color: "accent",
+          closeButtonProps: { "aria-label": t("common.close") },
+        }),
+    });
   };
 
   /** Sends the request on screen again: its words as they were typed, with its files. */
@@ -379,7 +418,7 @@ export function Presence({ opening }: { opening?: string }) {
     );
   }
 
-  const name = me.data.user.display_name.split(" ")[0];
+  const name = me.data.user.first_name;
   // Without a model it cannot answer: said at rest, in red, never over what it is doing.
   const unconfigured = !agent.ready && !agent.loading;
   const shown = shownPresence(presence, unconfigured);
@@ -412,7 +451,14 @@ export function Presence({ opening }: { opening?: string }) {
     <>
       <Header />
       <SubscriptionReturn />
-      <Universe state={shown} theme={theme} orb={orbButton} spin={spin} />
+      <Universe
+        state={shown}
+        theme={theme}
+        mark={run?.private ?? null}
+        orb={orbButton}
+        spin={spin}
+        projection={projection}
+      />
       <main
         data-sky
         className={`relative isolate z-[1] flex flex-col items-center px-5 max-sm:px-4 ${
@@ -429,33 +475,19 @@ export function Presence({ opening }: { opening?: string }) {
           aria-hidden="true"
           className={`pointer-events-none invisible absolute ${OPEN_SIZE}`}
         />
+        <div ref={setOverhead} className="contents" />
         <div
           ref={area}
           data-sky
           className={`relative grid aspect-square shrink-0 place-items-center [container-type:inline-size] ${
             // The open menu needs the full circle: the reply makes room for it.
-            run && !menuOpen ? "w-[min(220px,40vw,26dvh)] max-sm:w-[min(150px,18dvh)]" : OPEN_SIZE
+            run && !menuOpen
+              ? "w-[min(220px,40vw,26dvh)] max-sm:w-[min(150px,18dvh)] max-sm:[:has(>.hologram)+&]:w-[min(116px,14dvh)]"
+              : OPEN_SIZE
           }`}
         >
           <div className="relative z-[2] grid aspect-square w-[61%] place-items-center">
-            <Orb ref={orbButton} spin={spin} state={shown} theme={theme} />
-            {waiting > 0 && !menuOpen && (
-              // Actions waiting for an answer, from any run: opens the inbox where they can be answered.
-              <Tooltip label={t("presence.approvals", { count: waiting })}>
-                <button
-                  type="button"
-                  data-testid="sphere-approvals"
-                  aria-label={t("presence.approvals", { count: waiting })}
-                  onClick={() => {
-                    setMenuOpen(false);
-                    setInboxOpen(true);
-                  }}
-                  className="absolute end-[8%] top-[8%] z-[3] grid h-7 min-w-7 place-items-center rounded-full bg-[var(--warn)] px-2 text-[13px] font-semibold text-[var(--bg)] shadow-[0_0_14px_var(--warn)] transition-transform hover:scale-110"
-                >
-                  {waiting > 99 ? "99+" : waiting}
-                </button>
-              </Tooltip>
-            )}
+            <Orb ref={orbButton} spin={spin} state={shown} theme={theme} mark={run?.private ?? null} />
           </div>
           <SphereSpeech messages={speech} hidden={menuOpen || onboardingOpen || run !== null} />
           <div ref={setBeside} className="contents" />
@@ -483,6 +515,9 @@ export function Presence({ opening }: { opening?: string }) {
             onPhase={onPhase}
             speak={run.fresh}
             beside={beside}
+            overhead={overhead}
+            projection={projection}
+            discreet={!!run.private}
             onAsk={(text) => void send(text, [], false)}
             onRetry={() => void askAgain()}
             asking={startRun.isPending}
@@ -512,6 +547,11 @@ export function Presence({ opening }: { opening?: string }) {
       <Composer
         above={!wide && <RequestPill current={card} />}
         onTopic={run !== null}
+        secret={
+          run?.private
+            ? { how: run.private, onLeave: leavePrivate, onDelete: () => void deletePrivate() }
+            : null
+        }
         topic={held && { title: held.title, onLeave: () => holdTopic(null) }}
         canSend={can(role, "ask") && (agent.ready || agent.loading)}
         onUnavailable={can(role, "ask") ? connectModel : undefined}
@@ -561,6 +601,8 @@ export function Presence({ opening }: { opening?: string }) {
       />
       <PointerLight color={stateColor} />
       <PanelHost />
+      <ServerState />
+      <LateWork />
       {onboardingOpen && <Onboarding />}
       <Guide />
     </>

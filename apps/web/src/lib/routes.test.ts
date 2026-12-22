@@ -7,6 +7,7 @@ const ID = "018f3a1e-7c2b-7a10-9c3e-5d1f0a2b3c4d";
 const sample = (path: string) =>
   path
     .replace("{id}", ID)
+    .replace("{helper}", ID)
     .replace("{app}", "org.example.weather")
     .replace("{date}", "2026-12-19")
     .replace("{trail...}", "Photos/2026");

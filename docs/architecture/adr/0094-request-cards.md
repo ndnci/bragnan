@@ -1,6 +1,7 @@
 # ADR-0094: A card per topic beside the sphere
 
-Status: Accepted · Date: 2026-12-20 · Follows [ADR-0082](0082-steps-of-a-request.md) and [ADR-0092](0092-answer-card.md)
+Status: Accepted · Date: 2026-12-20 · Follows [ADR-0082](0082-steps-of-a-request.md) and [ADR-0092](0092-answer-card.md) · Amended by
+[ADR-0119](0119-every-request.md) (how long the cards stay, and how many there are)
 
 ## Context
 The home screen shows one request. Asking for something else meant losing sight of the first: it went

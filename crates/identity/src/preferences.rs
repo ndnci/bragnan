@@ -13,25 +13,37 @@ pub struct Preferences {
     /// The cards of the requests are unfolded beside the sphere (ADR-0094).
     pub cards_open: bool,
     /// How long the card of a request that ended stays once its answer was read: one of
-    /// [`CARD_HOURS`].
+    /// [`CARD_HOURS`], 0 until it is put away.
     pub cards_hours: i32,
+    /// Private conversations have a card too, until they are deleted (ADR-0118).
+    pub cards_private: bool,
+    /// The sphere projects what the assistant is doing, above it (ADR-0126).
+    pub hologram: bool,
     /// What the assistant does with what it learns from this person's requests: one of [`LEARNING`].
     pub learning: String,
+    /// Whether this person's requests are filed under topics by themselves: one of [`TOPICS`].
+    pub topics: String,
 }
+
+/// As the instance does, or as this person prefers (ADR-0116).
+pub const TOPICS: [&str; 4] = ["instance", "auto", "propose", "off"];
 
 /// As the instance does, or more carefully than it: proposed first, or not at all (ADR-0095).
 pub const LEARNING: [&str; 3] = ["instance", "propose", "off"];
 
-/// An hour, six, a day, three days, a week.
-pub const CARD_HOURS: [i32; 5] = [1, 6, 24, 72, 168];
+/// An hour, six, a day, three days, a week, a month, three months, for good.
+pub const CARD_HOURS: [i32; 8] = [1, 6, 24, 72, 168, 720, 2160, 0];
 
 impl Default for Preferences {
     fn default() -> Self {
         Self {
             steps_open: false,
             cards_open: true,
-            cards_hours: 24,
+            cards_hours: 0,
+            cards_private: true,
+            hologram: true,
             learning: LEARNING[0].into(),
+            topics: TOPICS[0].into(),
         }
     }
 }
@@ -46,7 +58,13 @@ pub struct PreferencesUpdate {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cards_hours: Option<i32>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub cards_private: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hologram: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub learning: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub topics: Option<String>,
 }
 
 impl PreferencesUpdate {
@@ -60,6 +78,9 @@ impl PreferencesUpdate {
             .is_some_and(|how| !LEARNING.contains(&how))
         {
             return Err(Error::field("learning", "invalid"));
+        }
+        if self.topics.as_deref().is_some_and(|how| !TOPICS.contains(&how)) {
+            return Err(Error::field("topics", "invalid"));
         }
         Ok(())
     }
@@ -77,7 +98,7 @@ mod tests {
             Preferences::default()
         );
         let later: Preferences = serde_json::from_str(r#"{"steps_open":true,"later":1}"#).unwrap();
-        assert!(later.steps_open && later.cards_open);
+        assert!(later.steps_open && later.cards_open && later.cards_private && later.hologram);
         let nothing = serde_json::to_string(&PreferencesUpdate::default()).unwrap();
         assert_eq!(nothing, "{}", "a choice left out is not written");
     }

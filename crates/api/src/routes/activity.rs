@@ -5,6 +5,7 @@ use axum::{
     extract::{Path, Query, State},
 };
 use bragnan_agent::activity::{self, Graph, RunSummary};
+use bragnan_agent::helpers::{self, Helpers};
 use bragnan_db::db_err;
 use uuid::Uuid;
 
@@ -39,4 +40,21 @@ pub async fn graph(
     let g = activity::graph(&mut tx, id).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(Json(g))
+}
+
+/// The helpers of a request: what each was asked, what it does now, and what it used. One of them is
+/// stopped like a request (`cancelRun`); the request goes on without it.
+#[utoipa::path(get, operation_id = "listHelpers", path = "/api/v1/runs/{id}/helpers", tag = "runs",
+    params(("id" = Uuid, Path), helpers::Query),
+    responses((status = 200, body = Helpers), (status = 404, body = Problem)))]
+pub async fn helpers(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Query(q): Query<helpers::Query>,
+) -> ApiResult<Json<Helpers>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let found = helpers::of(&mut tx, id, &q).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(found))
 }

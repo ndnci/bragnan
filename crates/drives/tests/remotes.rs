@@ -60,6 +60,8 @@ async fn story(remote: &dyn Remote, server: &StandIn, docs: &str) {
     );
     assert!(!server.tree.exists("Docs/Rapport ß.pdf"));
 
+    // Whoever is asked about it reads its name, whatever the drive calls it.
+    assert!(remote.name(&renamed.id).await.unwrap().ends_with("Final.pdf"));
     remote.delete(&renamed.id).await.unwrap();
     assert!(!server.tree.exists("Docs/Final.pdf"));
     assert!(matches!(

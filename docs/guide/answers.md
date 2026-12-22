@@ -29,7 +29,8 @@ quiz".
 
 | | |
 | --- | --- |
-| **Cards** | Options side by side, with their facts, a picture, a link |
+| **Cards** | Things to choose, buy or compare: a small or a large picture, buttons, and how many of each with **- 2 +** |
+| **Document** | A page to keep (an invoice, a quote, a list) that follows what you change, to print or save as PDF |
 | **For and against** | Two lists |
 | **Facts** | What is known of one thing, a line each |
 | **Tabs** | Several versions, one at a time |
@@ -313,6 +314,44 @@ Options side by side, with their facts.
       ]
     }
   ]
+}
+```
+````
+
+With a quantity, a card has **- 2 +** at its end: the total, and every formula of the answer, follow at once.
+**Send my choice** sends what you chose as your next message. `layout` is `list` (one per line, small picture), `grid`
+(two per line) or `large` (the picture on top). `image` is a picture of a page the assistant read: your server
+fetches it once and keeps it with the request, so your browser never calls the site. A button (`actions`) opens a page
+(`url`), opens a file (`file`) or says a sentence for you (`say`).
+
+````text
+```view:cards
+{
+  "title": "Shopping",
+  "layout": "list",
+  "items": [
+    { "title": "Milk", "text": "1 litre, 1.20 €", "quantity": { "name": "milk", "value": 2, "max": 12 } },
+    {
+      "title": "Flour",
+      "text": "2 € a kilo",
+      "quantity": { "name": "flour", "value": 1, "step": 0.5, "unit": "kg" },
+      "actions": [{ "label": "Another brand", "say": "Suggest another brand of flour" }]
+    }
+  ],
+  "total": { "value": "= milk * 1.2 + flour * 2", "unit": "EUR" }
+}
+```
+````
+
+### `view:document`
+
+A page to keep, in Markdown. Its formulas follow the quantities and the values of the same answer.
+
+````text
+```view:document
+{
+  "title": "Shopping list",
+  "text": "| What | How many | Price |\n| --- | ---: | ---: |\n| Milk | {= milk} | {= milk * 1.2 | EUR} |"
 }
 ```
 ````

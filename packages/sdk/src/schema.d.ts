@@ -598,6 +598,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/install-count": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getInstallCount"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/kits": {
         parameters: {
             query?: never;
@@ -1100,6 +1116,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/server/use": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getServerUse"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/settings": {
         parameters: {
             query?: never;
@@ -1427,6 +1459,38 @@ export interface paths {
          *     The health center shows it running; asking again meanwhile changes nothing.
          */
         post: operations["rotateVaultKeys"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/work": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listServerWork"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/work/{source}/{id}/stop": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["stopServerWork"];
         delete?: never;
         options?: never;
         head?: never;
@@ -4015,6 +4079,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/instance/state": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The version that answers, and whether the server is about to restart. */
+        get: operations["getInstanceState"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/invitations": {
         parameters: {
             query?: never;
@@ -4077,6 +4158,23 @@ export interface paths {
         post?: never;
         /** Revoke an invitation you sent or administer, or decline one addressed to you. */
         delete: operations["revokeInvitation"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invitations/{id}/link": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Another link for an invitation that waits. The link before it stops working. */
+        post: operations["renewInvitation"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -4852,6 +4950,22 @@ export interface paths {
             cookie?: never;
         };
         get: operations["exportMemory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/filing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["topicFiling"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5683,6 +5797,39 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/private-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listPrivateRequests"];
+        put?: never;
+        post?: never;
+        delete: operations["deletePrivateRequests"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/private-requests/{conversation_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Deletes one now. What still works in it is stopped first, and it goes right after. */
+        delete: operations["deletePrivateRequest"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/providers": {
         parameters: {
             query?: never;
@@ -6240,6 +6387,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/runs/find": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Looks for past requests with the assistant: a request of its own, private, that can only search and whose
+         *     answer is a list, one line per request: `- [title](/requests/ID): why it fits`. Follow it, stop it and
+         *     pay for it as for any other; it is in no list, and deleted like private requests are.
+         */
+        post: operations["findRequests"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/runs/recent": {
         parameters: {
             query?: never;
@@ -6248,6 +6416,43 @@ export interface paths {
             cookie?: never;
         };
         get: operations["listRecentRequests"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/runs/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The requests that hold every word, in what was asked, the answer or the title of the topic; the last asked
+         *     first.
+         */
+        get: operations["searchRequests"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/runs/topics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every topic the person asked about, whatever the cards beside the sphere show. */
+        get: operations["listRequestTopics"];
         put?: never;
         post?: never;
         delete?: never;
@@ -6418,6 +6623,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/runs/{id}/helpers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The helpers of a request: what each was asked, what it does now, and what it used. One of them is
+         *     stopped like a request (`cancelRun`); the request goes on without it.
+         */
+        get: operations["listHelpers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/runs/{id}/limits": {
         parameters: {
             query?: never;
@@ -6454,6 +6679,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/runs/{id}/picture": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A picture of a web page shown in the answer of a request: the server fetches it once and keeps it,
+         *     the caller's device never calls the site. Only an address a page or a search gave in the same
+         *     conversation is fetched; any other is not found.
+         */
+        get: operations["getAnswerPicture"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/runs/{id}/resume": {
         parameters: {
             query?: never;
@@ -6481,6 +6727,22 @@ export interface paths {
         put?: never;
         /** The person read the answer of this request. Nothing changes while it has none. */
         post: operations["markRunSeen"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/runs/{id}/slow": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["reportSlowRun"];
         delete?: never;
         options?: never;
         head?: never;
@@ -7294,6 +7556,22 @@ export interface paths {
         /** Stops the writing, whose examples stay, or the training, here and at its service. */
         post: operations["stopTeaching"];
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/tool-grants/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["revokeToolGrant"];
         options?: never;
         head?: never;
         patch?: never;
@@ -8186,7 +8464,11 @@ export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
         AcceptInvitation: {
-            display_name: string;
+            /** @description The whole name, from a client that does not know the two others: its first word is the first name. */
+            display_name?: string | null;
+            /** @description Required, unless `display_name` is sent. */
+            first_name?: string | null;
+            last_name?: string | null;
             locale: string;
             password: string;
             timezone: string;
@@ -9329,9 +9611,11 @@ export interface components {
             /** @description Arguments of the call (secrets redacted). */
             arguments: unknown;
             /**
-             * @description False when the answer counts for this call only: critical tools, and what is asked because of
-             *     what the request read.
+             * Format: uuid
+             * @description Those asked at the same time share it: one answer with `all` settles them.
              */
+            batch_id: string;
+            /** @description False when the answer counts for this call only: critical tools. */
             can_remember: boolean;
             /** Format: date-time */
             created_at: string;
@@ -9348,12 +9632,14 @@ export interface components {
              *     that nobody gave it; absent when the tool's own rule asked.
              */
             reason?: string | null;
-            /** @description `once`, `site`, `day` or `always` once answered. */
+            /** @description `once`, `site`, `request`, `hour`, `day` or `always` once answered. */
             remember?: string | null;
             /** @description `low`, `sensitive` or `critical`. */
             risk: string;
             /** Format: uuid */
             run_id: string;
+            /** @description The request keeps asking for addresses, and nothing lets it search the web here. */
+            search_missing: boolean;
             /**
              * @description The site of that address, for `unknown_address`: `remember: "site"` accepts it for the rest of the
              *     request.
@@ -9422,6 +9708,19 @@ export interface components {
              */
             target_name?: string | null;
             target_type?: string | null;
+        };
+        /** @description What installs itself. */
+        AutomaticUpdates: {
+            /** Format: date-time */
+            at?: string | null;
+            /** @description What would install a version: `manager`, `platform` (connected), or nothing here. */
+            by?: string | null;
+            /** @description The one that did not work here, and is not tried again by itself. */
+            failed?: string | null;
+            /** @description The clock the hour is read on (IANA name): the first administrator's. */
+            time_zone: string;
+            /** @description The version that installs itself at `at`, among those found. */
+            version?: string | null;
         };
         Automation: {
             action: components["schemas"]["AutomationAction"];
@@ -9764,8 +10063,12 @@ export interface components {
             signer?: string | null;
         };
         BootstrapRequest: {
-            display_name: string;
+            /** @description The whole name, from a client that does not know the two others: its first word is the first name. */
+            display_name?: string | null;
             email: string;
+            /** @description Required, unless `display_name` is sent. */
+            first_name?: string | null;
+            last_name?: string | null;
             locale?: string;
             mode?: components["schemas"]["AutonomyMode"] | null;
             password: string;
@@ -10607,6 +10910,8 @@ export interface components {
             email: string;
             /** @description `admin`, `member` (default) or `viewer`. */
             role?: string | null;
+            /** @description Also send the link to the person, from the instance's outgoing email. */
+            send_email?: boolean;
             /**
              * Format: uuid
              * @description A shared workspace to join; without it, the role of who invites needs `people`.
@@ -10670,12 +10975,23 @@ export interface components {
             context_id?: string | null;
             /**
              * Format: uuid
-             * @description Continue this conversation (defaults to the most recent one).
+             * @description Continue this conversation. Without it the request stands alone, and the agent finds the topic it
+             *     is about.
              */
             conversation_id?: string | null;
             model?: components["schemas"]["ChosenModelRequest"] | null;
-            /** @description Start a new conversation ("new topic"). */
+            /**
+             * Format: uuid
+             * @description The topic of the request on screen: the message stays in it unless it is about something else
+             *     (ADR-0116).
+             */
+            near_context_id?: string | null;
+            /**
+             * @description The person asked for a new topic. One that exists is used only when it is the very same subject,
+             *     and the `context.routed` event says so.
+             */
             new_topic?: boolean;
+            private?: components["schemas"]["Private"] | null;
             /**
              * @description A deep research (ADR-0098): the larger limits the instance sets for one, and its way of
              *     working. Needs the `deep_research` capability.
@@ -10755,9 +11071,13 @@ export interface components {
             provider_id: string;
         };
         DecideApprovalRequest: {
+            /** @description The same answer for those asked at the same time (`batch_id`). */
+            all?: boolean;
             approve: boolean;
             /**
-             * @description `once` (default), `day` or `always`; `site` for an approval with a site. Only `once` is accepted
+             * @description How far it counts, for everything of the same kind (the tool; or, for `unknown_address`, any
+             *     address): `once` (default), `request` (until this request ends), `hour`, `day` or `always`.
+             *     `site`, for an approval with a site: that site, until this request ends. Only `once` is accepted
              *     for critical tools.
              */
             remember?: string | null;
@@ -11371,6 +11691,10 @@ export interface components {
             /** Format: int32 */
             version: number;
         };
+        FindRequestsRequest: {
+            /** @description What the person remembers of the request, in their own words. */
+            question: string;
+        };
         Folder: {
             /** Format: date-time */
             created_at: string;
@@ -11416,6 +11740,24 @@ export interface components {
             messages: number;
             /** Format: int64 */
             sources: number;
+        };
+        FoundRequest: {
+            /** Format: uuid */
+            context_id?: string | null;
+            /** Format: uuid */
+            conversation_id: string;
+            /** Format: date-time */
+            created_at: string;
+            /** @description The part of the answer, or of the question, around the first word found. */
+            excerpt: string;
+            /** @description What was asked (at most 300 characters). */
+            question: string;
+            /** Format: uuid */
+            run_id: string;
+            /** @description As the `state` of a card. */
+            state: string;
+            /** @description The title of its topic. */
+            title?: string | null;
         };
         /** @description The person's connection as they see it. */
         GithubAccount: {
@@ -11580,6 +11922,27 @@ export interface components {
         };
         /** @enum {string} */
         HealthStatus: "critical" | "warning" | "unknown" | "off" | "ok";
+        /**
+         * @description Where a helper stands, as people group them.
+         * @enum {string}
+         */
+        HelperState: "working" | "waiting" | "done" | "failed";
+        HelperTotals: {
+            /** Format: int64 */
+            all: number;
+            /** Format: int64 */
+            cost_micros: number;
+            /** Format: int64 */
+            done: number;
+            /** Format: int64 */
+            failed: number;
+            /** Format: int64 */
+            tokens: number;
+            /** Format: int64 */
+            waiting: number;
+            /** Format: int64 */
+            working: number;
+        };
         Hit: {
             citation: components["schemas"]["Citation"];
             content: string;
@@ -11625,6 +11988,29 @@ export interface components {
             /** @description The permission list the person saw and accepted. */
             accepted_permissions: string[];
             checksum: string;
+        };
+        InstallCount: {
+            /**
+             * @description Where it goes. Null when this instance cannot be counted: a build of one's own, a demo, or one
+             *     that a hosting service runs.
+             */
+            address?: string | null;
+            /** @description Why the last try did not arrive: `unreachable` or `refused`. */
+            failed?: string | null;
+            /** @description What an administrator answered; null as long as nobody did, and nothing is sent then. */
+            on?: boolean | null;
+            sends: components["schemas"]["InstallCountSent"];
+            /** Format: date-time */
+            sent_at?: string | null;
+        };
+        /** @description What leaves, and nothing else. */
+        InstallCountSent: {
+            /**
+             * Format: uuid
+             * @description Drawn at random for this only; another one is drawn when an administrator says no.
+             */
+            id: string;
+            version: string;
         };
         /** @description One of the two. */
         InstallLocalModel: {
@@ -11736,6 +12122,13 @@ export interface components {
              */
             sign_in_paths: string[];
         };
+        /** @description The server is about to stop: what is under way finishes, and nothing else starts. */
+        InstanceMaintenance: {
+            /** @description `update`, `restart` (Bragnan) or `reboot` (the server itself). */
+            kind: string;
+            /** @description The version that comes, for an update. */
+            version?: string | null;
+        };
         /** @description What is set together: a service, or one limit. */
         InstanceSetting: {
             fields: components["schemas"]["InstanceSettingField"][];
@@ -11821,6 +12214,11 @@ export interface components {
          * @enum {string}
          */
         InstanceSettingsGroupId: "services" | "sign_in" | "messaging" | "limits" | "network" | "models";
+        /** @description What every screen follows: the version that answers, and what is about to stop it. */
+        InstanceState: {
+            maintenance?: components["schemas"]["InstanceMaintenance"] | null;
+            version: string;
+        };
         Invitation: {
             /**
              * Format: uuid
@@ -11830,6 +12228,11 @@ export interface components {
             /** Format: date-time */
             created_at: string;
             email: string;
+            /**
+             * Format: date-time
+             * @description When its link was last sent by email.
+             */
+            emailed_at?: string | null;
             /** Format: date-time */
             expires_at: string;
             /** Format: uuid */
@@ -11840,6 +12243,15 @@ export interface components {
             /** Format: uuid */
             workspace_id?: string | null;
             workspace_name?: string | null;
+        };
+        InvitationEmail: {
+            /**
+             * @description Why not: `unavailable` (the instance cannot send email), `auth_failed`, `unreachable`,
+             *     `tls`, `rejected`, `not_allowed`…
+             */
+            reason?: string | null;
+            /** @description The mail server took the message. */
+            sent: boolean;
         };
         InvitationPreview: {
             /** @description Sign in to accept instead of creating an account. */
@@ -12362,6 +12774,27 @@ export interface components {
             status: string;
             /** @description Bearer token, only for non-web clients. Web clients receive HttpOnly cookies instead. */
             token?: string | null;
+        };
+        MachineUse: {
+            /**
+             * Format: float
+             * @description Of all the processors, 0 to 100.
+             */
+            cpu_percent: number;
+            /** Format: int64 */
+            disk_bytes: number;
+            /** Format: int64 */
+            disk_total_bytes: number;
+            /** @description The graphics cards a container of the install was given; empty without one. */
+            gpus: components["schemas"]["ServerGpuUse"][];
+            /** Format: int64 */
+            memory_bytes: number;
+            /** Format: int64 */
+            memory_total_bytes: number;
+            /** @description The containers, the busiest first; empty when nobody reads them. */
+            parts: components["schemas"]["ServerPartUse"][];
+            /** Format: int32 */
+            processors: number;
         };
         MailAccount: {
             address: string;
@@ -12972,6 +13405,7 @@ export interface components {
             domain: string;
         };
         NewInvitation: {
+            email?: components["schemas"]["InvitationEmail"] | null;
             invitation: components["schemas"]["Invitation"];
             /** @description Send this link to the person. It works once, for 7 days. */
             link: string;
@@ -13672,12 +14106,24 @@ export interface components {
             /** @description The cards of the requests are unfolded beside the sphere. */
             cards_open: boolean;
             /**
+             * @description Private conversations have a card too, until they are deleted. Administrators can hide them for
+             *     everybody (`GET /private-requests` says so).
+             */
+            cards_private: boolean;
+            /** @description The sphere projects what the assistant is doing, above it. */
+            hologram: boolean;
+            /**
              * @description What the assistant does with what it learns from their requests: `instance` (as the instance
              *     does), `propose` or `off`.
              */
             learning: string;
             /** @description The steps of a finished request are shown at the top of its answer. */
             steps_open: boolean;
+            /**
+             * @description Whether requests are filed under topics by themselves: `instance` (as the instance does), `auto`,
+             *     `propose` or `off`.
+             */
+            topics: string;
         };
         PriceDto: {
             /**
@@ -13716,8 +14162,57 @@ export interface components {
         };
         /** @enum {string} */
         Priority: "low" | "normal" | "high";
+        /**
+         * @description What a private request may use of the person.
+         * @enum {string}
+         */
+        Private: "with_memory" | "blank";
+        PrivateConversation: {
+            /** Format: uuid */
+            conversation_id: string;
+            /**
+             * Format: date-time
+             * @description When it is deleted, unless something is written in it before.
+             */
+            deleted_at: string;
+            /** Format: date-time */
+            last_at: string;
+            /** @description `with_memory` or `blank`. */
+            private: string;
+            /**
+             * Format: uuid
+             * @description Its last request, to open it again.
+             */
+            run_id?: string | null;
+        };
         PrivateModeRequest: {
             on: boolean;
+        };
+        /** @description How a conversation is private, and the time it has left. */
+        PrivateRequestCard: {
+            /**
+             * Format: date-time
+             * @description When it is deleted, unless something is written in it before.
+             */
+            deleted_at: string;
+            /** @description `with_memory` or `blank`. */
+            how: string;
+            /**
+             * Format: date-time
+             * @description When its last message was sent: its time counts from there.
+             */
+            last_at: string;
+        };
+        /** @description Private conversations (ADR-0118) that are still there. */
+        PrivateRequests: {
+            conversations: components["schemas"]["PrivateConversation"][];
+            /**
+             * Format: int32
+             * @description How long they stay after their last message.
+             */
+            hours: number;
+            /** @description Whether they may have a card among the others: administrators can hide them. */
+            listed: boolean;
         };
         Problem: {
             /** @description Stable machine-readable code (e.g. `validation_failed`). Clients translate it. */
@@ -14213,8 +14708,17 @@ export interface components {
         RenameTraining: {
             name: string;
         };
+        RenewInvitation: {
+            /** @description Also send the new link to the person, from the instance's outgoing email. */
+            send_email?: boolean;
+        };
         /** @description A topic with a request worth keeping in sight. */
         RequestCard: {
+            /**
+             * Format: date-time
+             * @description When the topic was last asked about: the cards are in this order, the last first.
+             */
+            asked_at: string;
             /** Format: uuid */
             context_id?: string | null;
             /** Format: uuid */
@@ -14230,6 +14734,7 @@ export interface components {
             id: string;
             /** @description The agent's plan, as in `GET /runs/{id}`. */
             plan?: unknown;
+            private?: components["schemas"]["PrivateRequestCard"] | null;
             /** @description What was asked (at most 300 characters). */
             question: string;
             /**
@@ -14263,6 +14768,108 @@ export interface components {
             status: string;
             title: string;
             tool?: string | null;
+        };
+        RequestHelper: {
+            /**
+             * Format: int64
+             * @description Actions so far: tools, not the turns of the model.
+             */
+            actions: number;
+            cancel_requested: boolean;
+            /**
+             * Format: int64
+             * @description What it read at its latest turn: how full its context is.
+             */
+            context_tokens: number;
+            /** Format: int64 */
+            cost_micros: number;
+            /** Format: date-time */
+            created_at: string;
+            /** @description Its latest action, redacted for display. */
+            doing?: string | null;
+            /**
+             * Format: int64
+             * @description Since it started, until it ended, in milliseconds.
+             */
+            elapsed_ms: number;
+            error_message?: string | null;
+            /** Format: date-time */
+            finished_at?: string | null;
+            /** @description What it was asked, in a few words; nothing for one started before this was kept. */
+            goal?: string | null;
+            /** Format: uuid */
+            id: string;
+            model?: string | null;
+            /**
+             * Format: int64
+             * @description From 1, in the order they were started.
+             */
+            number: number;
+            /** @description `queued`, `running`, `waiting_user`, `paused`, `succeeded`, `failed` or `cancelled`. */
+            status: string;
+            /** Format: int64 */
+            tokens: number;
+            /** @description The tool of its latest action, while it works. */
+            tool?: string | null;
+        };
+        RequestHelpers: {
+            /**
+             * Format: int64
+             * @description How many fit what is asked for.
+             */
+            found: number;
+            helpers: components["schemas"]["RequestHelper"][];
+            /** @description Of every helper of the request, whatever is asked for. */
+            totals: components["schemas"]["HelperTotals"];
+        };
+        /**
+         * @description A topic, with the request that matters now: the one that waits for the person, else the one at work,
+         *     else the last.
+         */
+        RequestTopic: {
+            /** Format: date-time */
+            asked_at: string;
+            /** Format: uuid */
+            context_id?: string | null;
+            /** Format: uuid */
+            conversation_id: string;
+            /**
+             * Format: int64
+             * @description What that cost, in millionths of the instance currency unit; 0 also when no price is known.
+             */
+            cost_micros: number;
+            /** Format: date-time */
+            first_at: string;
+            /**
+             * Format: uuid
+             * @description The topic, or the conversation of a request that is in none.
+             */
+            id: string;
+            /** @description What was asked (at most 300 characters). */
+            question: string;
+            /**
+             * Format: int64
+             * @description How many requests the topic holds.
+             */
+            requests: number;
+            /** Format: uuid */
+            run_id: string;
+            /** @description As the `state` of a card. */
+            state: string;
+            title: string;
+            /**
+             * Format: int64
+             * @description Tokens the models read and wrote for all of them, helpers included.
+             */
+            tokens: number;
+        };
+        RequestTopics: {
+            topics: components["schemas"]["RequestTopic"][];
+            /**
+             * Format: int64
+             * @description How many topics fit, on every page.
+             */
+            total: number;
         };
         ResolveRequest: {
             /** @description Keep this (newer) statement and drop the one it contradicts; `false` drops this one. */
@@ -14539,6 +15146,8 @@ export interface components {
             performance_reason?: string | null;
             /** @description The agent's plan for multi-step work: `[{title, status}]`, status `pending`, `in_progress` or `done`. */
             plan?: unknown;
+            /** @description Its conversation is private: `with_memory` or `blank` (ADR-0118). */
+            private?: string | null;
             /** @description What was asked, in the answer to `GET /runs/{id}` only (opening a request by its address). */
             question?: string | null;
             /** @description Who turned deep research on: `person` or `agent`; `never`: the person turned it off. */
@@ -14810,6 +15419,12 @@ export interface components {
             domain: string;
             /** @enum {string} */
             kind: "main_domain";
+        } | {
+            /** @enum {string} */
+            kind: "restart";
+        } | {
+            /** @enum {string} */
+            kind: "reboot";
         };
         /**
          * @description Optional parts of an install, turned on and off with a click.
@@ -14822,6 +15437,15 @@ export interface components {
             installed: boolean;
             /** @description Its container runs (and is healthy, when it says so). */
             running: boolean;
+        };
+        ServerGpuUse: {
+            /** Format: int64 */
+            memory_bytes: number;
+            /** Format: int64 */
+            memory_total_bytes: number;
+            name: string;
+            /** Format: float */
+            percent: number;
         };
         ServerInfo: {
             antivirus: components["schemas"]["AntivirusInfo"];
@@ -14861,7 +15485,23 @@ export interface components {
          * @description What a job is doing, or was doing when it stopped.
          * @enum {string}
          */
-        ServerJobStep: "preparing" | "verifying" | "backing_up" | "downloading" | "starting" | "going_back";
+        ServerJobStep: "preparing" | "verifying" | "finishing" | "backing_up" | "downloading" | "starting" | "going_back";
+        /** @enum {string} */
+        ServerPartOf: "bragnan" | "sandbox" | "other";
+        /** @description One container. */
+        ServerPartUse: {
+            /**
+             * Format: float
+             * @description Of the whole machine, 0 to 100.
+             */
+            cpu_percent: number;
+            /** Format: int64 */
+            memory_bytes: number;
+            /** @description The service of the install (`api`, `worker`…), else the container's name. */
+            name: string;
+            /** @description `bragnan`, `sandbox` (a program or a browser of the assistant) or `other` (not Bragnan's). */
+            of: components["schemas"]["ServerPartOf"];
+        };
         /** @description What the manager sees of the machine and the install. */
         ServerStatus: {
             /** @description Backups are encrypted, with the vault key inside. */
@@ -14871,6 +15511,18 @@ export interface components {
              * @description How many backups are kept (`BACKUP_KEEP`); unknown from managers older than this field.
              */
             backups_kept?: number | null;
+            /**
+             * Format: int32
+             * @description The oldest backups kept, in days, and their total size, in GB; 0 for no limit.
+             */
+            backups_kept_days?: number;
+            /** Format: int32 */
+            backups_kept_gb?: number;
+            /**
+             * @description The manager can restart the machine: not where Docker runs without root. Older managers
+             *     cannot either.
+             */
+            can_reboot?: boolean;
             components: components["schemas"]["ServerComponentStatus"][];
             /** Format: int64 */
             disk_free_bytes: number;
@@ -14896,6 +15548,57 @@ export interface components {
              *     itself (ADR-0075). Absent from managers older than this field.
              */
             tls?: boolean;
+        };
+        /** @description What the machine uses now. */
+        ServerUse: components["schemas"]["MachineUse"] & {
+            /** @description Read by the manager, which also sees each container; else only the machine is known. */
+            by_manager: boolean;
+        };
+        ServerWork: {
+            /** Format: int32 */
+            attempts: number;
+            can_stop: boolean;
+            /**
+             * Format: int32
+             * @description How long it usually takes at most, in seconds.
+             */
+            expected_secs?: number | null;
+            /** Format: uuid */
+            id: string;
+            /** @description What kind of work (`contracts/server-work.json`). */
+            kind: string;
+            /** @description Longer than expected: twice the usual, or ready for ten minutes without a place to run. */
+            late: boolean;
+            /** Format: int32 */
+            max_attempts: number;
+            person?: string | null;
+            /**
+             * Format: uuid
+             * @description Whose, when it is somebody's.
+             */
+            person_id?: string | null;
+            /**
+             * Format: date-time
+             * @description Since it is in that state; for what is planned, when it starts.
+             */
+            since: string;
+            source: components["schemas"]["WorkSource"];
+            state: components["schemas"]["WorkState"];
+            /** @description Asked to stop, and ending. */
+            stopping: boolean;
+        };
+        ServerWorkList: {
+            /** Format: int64 */
+            late: number;
+            /** Format: int64 */
+            running: number;
+            /**
+             * Format: int64
+             * @description How many there are, listed or not.
+             */
+            total: number;
+            /** @description What runs first, then what waits, the longest on top. */
+            work: components["schemas"]["ServerWork"][];
         };
         SessionDto: {
             /** Format: date-time */
@@ -15711,17 +16414,43 @@ export interface components {
             rule_origin?: string | null;
             title: string;
         };
+        /** @description Something allowed by an answer, for longer than its request (ADR-0117). */
+        ToolGrantDto: {
+            /**
+             * Format: date-time
+             * @description Absent: until it is taken back.
+             */
+            expires_at?: string | null;
+            /** Format: uuid */
+            id: string;
+            /** @description `addresses` (opening an address nobody gave) or `tool`. */
+            kind: string;
+            title?: string | null;
+            /** @description The tool, and its title, for `tool`. */
+            tool?: string | null;
+        };
         ToolsDto: {
             /**
              * @description The assistant of this person acts without asking, except for what stays on the list of the
              *     instance and for their own rules (ADR-0097).
              */
             free: boolean;
+            /** @description What the person's answers allowed beyond one request, besides the rules of the tools. */
+            grants: components["schemas"]["ToolGrantDto"][];
             /** @description The user's kill switch is on: the agent does nothing until it is turned off. */
             halted: boolean;
             /** @description An administrator paused every agent on this instance. */
             instance_halted: boolean;
             tools: components["schemas"]["ToolDto"][];
+        };
+        TopicFiling: {
+            /**
+             * @description Whether requests are filed under topics by themselves for who chose nothing: `auto`, `propose` or
+             *     `off`.
+             */
+            instance: string;
+            /** @description What happens for this person. */
+            mode: string;
         };
         TopicRequest: {
             /** Format: uuid */
@@ -15744,6 +16473,11 @@ export interface components {
             requests: components["schemas"]["TopicRequest"][];
             title: string;
         };
+        /**
+         * @description How the topics are sorted.
+         * @enum {string}
+         */
+        TopicSort: "last_asked" | "first_asked" | "title" | "requests" | "tokens" | "cost";
         Training: {
             /** Format: date-time */
             created_at: string;
@@ -15988,7 +16722,11 @@ export interface components {
             valid_to?: string | null;
         };
         UpdateMeRequest: {
+            /** @description The whole name, from a client that does not know the two others: its first word is the first name. */
             display_name?: string | null;
+            first_name?: string | null;
+            /** @description Empty for none. */
+            last_name?: string | null;
             locale?: string | null;
             onboarding_done?: boolean | null;
             preferences?: components["schemas"]["UpdatePreferencesRequest"] | null;
@@ -16007,9 +16745,12 @@ export interface components {
              */
             cards_hours?: number | null;
             cards_open?: boolean | null;
+            cards_private?: boolean | null;
+            hologram?: boolean | null;
             /** @description `instance`, `propose` or `off`. */
             learning?: string | null;
             steps_open?: boolean | null;
+            topics?: string | null;
         };
         UpdateProviderRequest: {
             /** @description Write-only; replaces the stored key. */
@@ -16048,6 +16789,7 @@ export interface components {
             name: string;
         };
         UpdatesDto: {
+            auto: components["schemas"]["AutomaticUpdates"];
             channel?: string | null;
             /** Format: date-time */
             checked_at?: string | null;
@@ -16147,8 +16889,10 @@ export interface components {
         };
         UserDto: {
             avatar: components["schemas"]["Avatar"];
+            /** @description The whole name: the first one, then the last one. */
             display_name: string;
             email: string;
+            first_name: string;
             /**
              * @description `false` for an account made by the sign-in provider that has not chosen a password yet:
              *     the changes that ask for the password need one first (`PUT /me/password`).
@@ -16156,6 +16900,8 @@ export interface components {
             has_password: boolean;
             /** Format: uuid */
             id: string;
+            /** @description Empty when they gave none. */
+            last_name: string;
             locale: string;
             mfa_enabled: boolean;
             onboarding_done: boolean;
@@ -16438,6 +17184,13 @@ export interface components {
             /** @description Where to POST, signed with the secret. */
             url: string;
         };
+        /**
+         * @description Where something the server works on comes from: what stops it depends on that.
+         * @enum {string}
+         */
+        WorkSource: "request" | "job" | "browser" | "manager";
+        /** @enum {string} */
+        WorkState: "running" | "waiting" | "planned" | "failed";
         /** @description The person's workshop, as Bragnan knows it. */
         Workshop: {
             /** @description An administrator turned the workshop on (Administration, Assistant). */
@@ -18093,6 +18846,33 @@ export interface operations {
             };
         };
     };
+    getInstallCount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstallCount"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     getScienceKits: {
         parameters: {
             query?: never;
@@ -19557,6 +20337,33 @@ export interface operations {
             };
         };
     };
+    getServerUse: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ServerUse"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     getInstanceSettings: {
         parameters: {
             query?: never;
@@ -20347,6 +21154,79 @@ export interface operations {
                 };
             };
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listServerWork: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ServerWorkList"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    stopServerWork: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                source: components["schemas"]["WorkSource"];
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ServerWorkList"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -26927,6 +27807,25 @@ export interface operations {
             };
         };
     };
+    getInstanceState: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstanceState"];
+                };
+            };
+        };
+    };
     listSentInvitations: {
         parameters: {
             query?: never;
@@ -27103,6 +28002,63 @@ export interface operations {
                 content?: never;
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    renewInvitation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RenewInvitation"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NewInvitation"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -29173,6 +30129,33 @@ export interface operations {
             };
         };
     };
+    topicFiling: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TopicFiling"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     forgetEverything: {
         parameters: {
             query?: never;
@@ -30984,6 +31967,69 @@ export interface operations {
             };
         };
     };
+    listPrivateRequests: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PrivateRequests"];
+                };
+            };
+        };
+    };
+    deletePrivateRequests: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    deletePrivateRequest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                conversation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listProviders: {
         parameters: {
             query?: never;
@@ -32244,7 +33290,15 @@ export interface operations {
     };
     listRequestCards: {
         parameters: {
-            query?: never;
+            query?: {
+                /**
+                 * @description Only the topics last asked about before this, to go further down the list: the `asked_at` of its last
+                 *     card that is not at work. Those at work are always in the first ones.
+                 */
+                before?: string | null;
+                /** @description 1–400, default 40. */
+                limit?: number | null;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -32257,6 +33311,14 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RequestCard"][];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
                 };
             };
         };
@@ -32317,6 +33379,53 @@ export interface operations {
             };
         };
     };
+    findRequests: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FindRequestsRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreatedRun"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     listRecentRequests: {
         parameters: {
             query?: {
@@ -32337,6 +33446,77 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RecentRequest"][];
+                };
+            };
+        };
+    };
+    searchRequests: {
+        parameters: {
+            query: {
+                /** @description Words that are all in the question, the answer or the title of the topic. */
+                q: string;
+                /** @description Only requests asked before this: the `created_at` of the last one of the page before. */
+                before?: string | null;
+                /** @description 1–100, default 20. */
+                limit?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FoundRequest"][];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listRequestTopics: {
+        parameters: {
+            query?: {
+                /** @description Only topics whose title or questions contain these words. */
+                q?: string | null;
+                /** @description Only topics at one of these states (those of a card), separated by commas. */
+                states?: string | null;
+                sort?: components["schemas"]["TopicSort"] | null;
+                ascending?: boolean | null;
+                offset?: number | null;
+                /** @description 1–200, default 50. */
+                limit?: number | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RequestTopics"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
                 };
             };
         };
@@ -32434,7 +33614,10 @@ export interface operations {
     };
     streamRunBrowser: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description A picture every two seconds at most, and the browser is not kept open for it. */
+                glance?: boolean;
+            };
             header?: never;
             path: {
                 id: string;
@@ -32654,6 +33837,44 @@ export interface operations {
             };
         };
     };
+    listHelpers: {
+        parameters: {
+            query?: {
+                state?: components["schemas"]["HelperState"] | null;
+                /** @description Words of what they were asked. */
+                q?: string | null;
+                /** @description `state` (those at work first, the default), `cost`, `time` or `tokens`. */
+                sort?: string | null;
+                offset?: number | null;
+                /** @description 1–200, default 60. */
+                limit?: number | null;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RequestHelpers"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     setRunLimits: {
         parameters: {
             query?: never;
@@ -32748,6 +33969,38 @@ export interface operations {
             };
         };
     };
+    getAnswerPicture: {
+        parameters: {
+            query: {
+                /** @description The address of the picture, exactly as the answer has it. */
+                url: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/jpeg": number[];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     resumeRun: {
         parameters: {
             query?: never;
@@ -32803,6 +34056,41 @@ export interface operations {
                 content?: never;
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    reportSlowRun: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -35049,6 +36337,35 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Teaching"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    revokeToolGrant: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ToolsDto"];
                 };
             };
             404: {

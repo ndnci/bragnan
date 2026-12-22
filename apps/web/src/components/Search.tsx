@@ -10,7 +10,7 @@ import { useMessages, useTranslations } from "next-intl";
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { can } from "@/lib/access";
 import { api, useMe } from "@/lib/api";
-import { menuFor } from "@/lib/menu";
+import { menuFor, placesApart } from "@/lib/menu";
 import { rich } from "@/lib/rich";
 import { matchesSearch, messageStrings } from "@/lib/search";
 import { settingsTabs } from "@/lib/settingsTabs";
@@ -86,7 +86,7 @@ export function Search() {
   const strong = (label: string) => query.trim() !== "" && matchesSearch(query, label);
 
   const places: Result[] = rank(
-    menuFor(role)
+    [...menuFor(role), ...placesApart]
       .map(({ id, icon: Icon }) => ({
         key: `panel-${id}`,
         label: tm(`${id}.label`),

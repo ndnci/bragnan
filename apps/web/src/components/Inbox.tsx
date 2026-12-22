@@ -25,12 +25,12 @@ import {
 import { useFormatter, useTranslations } from "next-intl";
 import { useState, type ComponentType } from "react";
 import { confirmAction } from "./Confirm";
+import { ApprovalCard, type Asked } from "./run/ApprovalCard";
 import { DisabledReason, InfoBadge, SubmitButton } from "./Explain";
 import { FormActions, FormModal, useFormOpen } from "./FormModal";
 import { ListSkeleton, useNotify } from "./panels/ui";
 import {
   useCreateReminder,
-  useDecideApproval,
   useDeleteNotification,
   useDeleteReminder,
   useInboxCount,
@@ -56,7 +56,6 @@ import {
   type Theme,
 } from "@/lib/subjects";
 import { useRelativeTime } from "@/lib/time";
-import { useToolTitle } from "@/lib/tools";
 import { useTimeZone, zonedParts, zonedToIso } from "@/lib/zoned";
 import { Select } from "./Select";
 
@@ -563,58 +562,33 @@ function NewReminderForm({ onDone }: { onDone: () => void }) {
   );
 }
 
-/**
- * Actions waiting for the user's answer; "always", "for a day" and "this site" are offered in the run
- * itself.
- */
+/** Actions waiting for the person's answer, those asked at the same time together. */
 function Approvals({ enabled }: { enabled: boolean }) {
   const t = useTranslations("inbox");
-  const tr = useTranslations("run.approval");
-  const title = useToolTitle();
   const approvals = usePendingApprovals(enabled);
-  const decide = useDecideApproval();
-  if (!approvals.data || approvals.data.length === 0) return null;
+  // The oldest first, as they were asked.
+  const batches = new Map<string, [Asked, ...Asked[]]>();
+  for (const a of [...(approvals.data ?? [])].reverse()) {
+    const asked: Asked = {
+      id: a.id,
+      tool: a.tool,
+      title: a.title,
+      risk: a.risk,
+      summary: a.summary,
+      canRemember: a.can_remember,
+      reason: a.reason ?? null,
+      searchMissing: a.search_missing,
+    };
+    const batch = batches.get(a.batch_id);
+    if (batch) batch.push(asked);
+    else batches.set(a.batch_id, [asked]);
+  }
+  if (batches.size === 0) return null;
   return (
     <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={t("approvalsTitle")}>
-      {approvals.data.map((a) => (
-        <li key={a.id} className="flex flex-col gap-2 rounded-xl border border-accent/40 bg-bg px-3 py-2">
-          <div className="flex items-center gap-2">
-            <IconShieldQuestion size={16} className="shrink-0 text-accent" aria-hidden="true" />
-            <span className="min-w-0 flex-1 text-sm font-medium">
-              {tr("title", { action: title(a.tool, a.title) })}
-            </span>
-            <InfoBadge
-              info={tr(`riskInfo.${a.risk}`)}
-              size="xs"
-              variant="light"
-              color={a.risk === "critical" ? "red" : "yellow"}
-            >
-              {tr(`risk.${a.risk}`)}
-            </InfoBadge>
-          </div>
-          <p className="m-0 whitespace-pre-wrap break-words text-xs text-muted">{a.summary}</p>
-          {a.reason && (
-            <p className="m-0 text-[11px] text-muted">
-              {tr(a.reason === "unknown_address" ? "unknownAddress" : "outsideContent")}
-            </p>
-          )}
-          <div className="flex justify-end gap-2">
-            <Button
-              size="compact-xs"
-              variant="default"
-              disabled={decide.isPending}
-              onClick={() => decide.mutate({ id: a.id, approve: false })}
-            >
-              {tr("deny")}
-            </Button>
-            <Button
-              size="compact-xs"
-              loading={decide.isPending}
-              onClick={() => decide.mutate({ id: a.id, approve: true, remember: "once" })}
-            >
-              {tr("approve")}
-            </Button>
-          </div>
+      {[...batches].map(([id, asked]) => (
+        <li key={id} className="rounded-xl border border-accent/40 bg-bg px-3 py-2">
+          <ApprovalCard asked={asked} />
         </li>
       ))}
     </ul>

@@ -59,7 +59,7 @@ impl Models {
 }
 
 async fn answer(State(models): State<Models>, Path(name): Path<String>, body: String) -> Response<Body> {
-    if common::asks_a_title(&body) {
+    if common::asks_a_title(&body) || common::asks_a_topic(&body) {
         let refused = Response::builder().status(StatusCode::BAD_REQUEST);
         return refused.body(Body::empty()).unwrap();
     }
@@ -173,6 +173,21 @@ impl World {
         let job = run_job(&self.db, self.me, text).await;
         self.execute(&job, reliability, &CancellationToken::new()).await;
         self.get(job.run_id).await
+    }
+
+    /// A request that goes on with a conversation, as from the screen of the one before.
+    async fn follow(&self, conversation: Uuid, text: &str) -> runs::RunJob {
+        let start = runs::StartRun {
+            text: text.into(),
+            conversation_id: Some(conversation),
+            ..Default::default()
+        };
+        let (run, _) = runs::start(&self.db, self.me, start).await.unwrap();
+        runs::RunJob {
+            run_id: run.id,
+            tenant_id: self.me.tenant_id,
+            user_id: self.me.user_id,
+        }
     }
 
     async fn get(&self, id: Uuid) -> runs::Run {
@@ -811,6 +826,93 @@ async fn delegations_of_one_turn_work_side_by_side() {
     assert!(first < last.find("call_0_1").unwrap());
 }
 
+/// Two helpers: the first waits a long time for its model, the second answers at once.
+fn one_slow_one_quick() -> Script {
+    Box::new(|_, request: &Value| match (helper(request), results(request)) {
+        (true, _) if request.to_string().contains("slow source") => Fail(429, Some(20)),
+        (true, _) => Say("The quick one is read."),
+        (false, 0) => Calls(vec![
+            (
+                "delegate",
+                json!({ "title": "Read the slow one", "task": "Read the slow source" }),
+            ),
+            (
+                "delegate",
+                json!({ "task": "Read the quick source\nand sum it up" }),
+            ),
+        ]),
+        (false, _) => Say("One of the two is missing."),
+    })
+}
+
+#[tokio::test]
+async fn a_helper_is_stopped_alone_and_its_request_goes_on() {
+    use bragnan_agent::helpers::{self, Query, State};
+    let w = world(vec![("m", one_slow_one_quick())]).await;
+    w.provider("m").await;
+    let job = run_job(&w.db, w.me, "compare two sources").await;
+    let see = async |q: Query| {
+        let mut tx = w.db.scoped(w.me).await.unwrap();
+        helpers::of(&mut tx, job.run_id, &q).await.unwrap()
+    };
+    let start = Instant::now();
+    let never = CancellationToken::new();
+    tokio::join!(w.execute(&job, FIVE, &never), async {
+        let slow = loop {
+            let there = see(Query::default()).await;
+            // The slow one is at work, on top, and the quick one is done.
+            if (there.totals.working, there.totals.done) == (1, 1) {
+                assert_eq!(there.helpers[1].goal.as_deref(), Some("Read the quick source"));
+                break there.helpers[0].clone();
+            }
+            tokio::time::sleep(Duration::from_millis(20)).await;
+        };
+        assert_eq!(
+            (slow.number, slow.goal.as_deref()),
+            (1, Some("Read the slow one"))
+        );
+        runs::cancel(&w.db, w.me, slow.id).await.unwrap();
+    });
+    assert!(start.elapsed() < Duration::from_secs(10));
+    let r = w.get(job.run_id).await;
+    assert_eq!(r.status, "succeeded", "{:?}", r.error_message);
+    assert_eq!(w.answer(&r).await, "One of the two is missing.");
+    let last = w.models.request("m", w.models.hits("m") - 1);
+    assert!(last.contains("The user stopped this sub-task"), "{last}");
+    let failed = see(Query {
+        state: Some(State::Failed),
+        ..Query::default()
+    })
+    .await;
+    assert_eq!((failed.totals.all, failed.found, failed.helpers.len()), (2, 1, 1));
+    assert_eq!(failed.helpers[0].status, "cancelled");
+}
+
+#[tokio::test]
+async fn a_request_that_is_stopped_stops_its_helpers() {
+    let w = world(vec![("m", one_slow_one_quick())]).await;
+    w.provider("m").await;
+    let job = run_job(&w.db, w.me, "compare two sources").await;
+    let start = Instant::now();
+    let never = CancellationToken::new();
+    tokio::join!(w.execute(&job, FIVE, &never), async {
+        while w.models.hits("m") < 3 {
+            tokio::time::sleep(Duration::from_millis(20)).await;
+        }
+        runs::cancel(&w.db, w.me, job.run_id).await.unwrap();
+    });
+    assert!(start.elapsed() < Duration::from_secs(10));
+    assert_eq!(w.get(job.run_id).await.status, "cancelled");
+    let open: i64 = bragnan_db::sqlx::query_scalar(
+        "SELECT count(*) FROM runs WHERE parent_run_id = $1 AND finished_at IS NULL",
+    )
+    .bind(job.run_id)
+    .fetch_one(w.db.system())
+    .await
+    .unwrap();
+    assert_eq!(open, 0);
+}
+
 #[tokio::test]
 async fn a_helper_stopped_by_a_shared_limit_is_taken_up_where_it_was() {
     let w = world(vec![(
@@ -1202,7 +1304,8 @@ async fn a_request_leaves_to_the_others_what_they_were_asked() {
     let w = world(vec![("main", Box::new(|_, _| Say("Done.")))]).await;
     w.provider("main").await;
     let pizza = run_job(&w.db, w.me, "Order a pizza with bacon").await;
-    let hike = run_job(&w.db, w.me, "Three ideas for a hike near Annecy").await;
+    let conversation = w.get(pizza.run_id).await.conversation_id;
+    let hike = w.follow(conversation, "Three ideas for a hike near Annecy").await;
     let none = CancellationToken::new();
     // The one asked first starts last, as after an approval: the newer message is not its own.
     w.execute(&hike, FIVE, &none).await;
@@ -1220,7 +1323,9 @@ async fn a_request_leaves_to_the_others_what_they_were_asked() {
     );
 
     // Answered, it is part of the conversation again.
-    let r = w.run("And what else?", FIVE).await;
+    let next = w.follow(conversation, "And what else?").await;
+    w.execute(&next, FIVE, &none).await;
+    let r = w.get(next.run_id).await;
     assert_eq!(r.status, "succeeded", "{:?}", r.error_message);
     let third = w.models.request("main", 2);
     assert!(
@@ -1235,7 +1340,9 @@ async fn a_request_the_person_stopped_is_not_taken_up_by_the_next() {
     w.provider("main").await;
     let pizza = run_job(&w.db, w.me, "Order a pizza with bacon").await;
     runs::cancel(&w.db, w.me, pizza.run_id).await.unwrap();
-    w.run("What time is it?", FIVE).await;
+    let conversation = w.get(pizza.run_id).await.conversation_id;
+    let next = w.follow(conversation, "What time is it?").await;
+    w.execute(&next, FIVE, &CancellationToken::new()).await;
     let asked = w.models.request("main", 0);
     assert!(
         !asked.contains("pizza") || asked.contains("the user stopped it"),

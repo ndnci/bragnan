@@ -1,4 +1,4 @@
-<!-- from b6e8d801cbc9 -->
+<!-- from ebd69c544405 -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
@@ -7,9 +7,9 @@
 </p>
 
 <p align="center">
-  <strong>Niet nog een chatbot. Jouw eigen intelligentie.</strong><br>
+  <strong>Nog een chatbot? Nee. Jouw eigen intelligentie.</strong><br>
   Een privé-assistent met geheugen, bestanden, taken, e-mail, spraak en apps, die draait op jouw server
-  met de taalmodellen die je kiest.
+  met de taalmodellen die jij kiest.
 </p>
 
 <!-- languages -->
@@ -54,11 +54,13 @@
 
 ---
 
-Bragnan is een assistent die je zelf host. Hij onthoudt wat voor je belangrijk is, werkt met jouw
-bestanden, taken, agenda en e-mail, en vraagt eerst toestemming voordat hij iets doet met gevolgen buiten zichzelf. Hij draait
+Bragnan is een assistent die je zelf host. Het onthoudt wat voor jou belangrijk is, werkt met jouw
+bestanden, taken, agenda en e-mail, en vraagt eerst voordat het iets doet met gevolgen daarbuiten. Het draait
 op één Linux-server met Docker, bewaart jouw gegevens in jouw PostgreSQL en jouw volumes, en praat
 met de modelproviders die je aansluit: gehoste met jouw eigen sleutels, of Ollama op jouw eigen
-hardware. Hij stuurt niets over je of jouw instantie naar de mensen die hem maken.
+hardware. Het stuurt niets over jou of wat je doet naar de mensen die het maken. Als je akkoord gaat wanneer het vraagt, vertelt
+het hen één keer per week dat er nog een installatie bestaat: [een willekeurig getal en de
+versie](docs/operations/install-count.md), niets anders.
 
 <!-- from a87c3da18d78 -->
 ## Snel aan de slag

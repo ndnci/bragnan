@@ -390,7 +390,7 @@ pub async fn run(
         if bragnan_memory::store::private_mode(&mut tx).await? {
             return Err(Error::new(
                 ErrorKind::Conflict,
-                "Private mode is on: nothing is remembered meanwhile. Turn it off to import.",
+                "“Remember nothing for now” is on in Memory. Turn it off to import.",
             ));
         }
         let (status, fresh): (String, bool) = sqlx::query_as(sqlx::AssertSqlSafe(format!(

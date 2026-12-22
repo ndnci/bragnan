@@ -3,6 +3,7 @@
 import type { NextModel } from "./modelChoice";
 import type { RequestCard } from "@bragnan/client/cards";
 import { create } from "zustand";
+import type { Private } from "./requestLimits";
 import { leave, written, type Trail } from "./history";
 import {
   firstSection,
@@ -44,6 +45,8 @@ export interface ShownRequest {
   files?: string[];
   /** Sent from here just now: its answer may be read aloud. */
   fresh?: boolean;
+  /** Its conversation is private (ADR-0118): what follows is too. */
+  private?: Private | null;
 }
 
 interface UiState {
@@ -86,12 +89,15 @@ interface UiState {
   request: ShownRequest | null;
   openRequest: (r: ShownRequest) => void;
   /** Shows the request of a card; the next messages go on with its topic. */
-  openCard: (card: RequestCard) => void;
+  openCard: (card: Pick<RequestCard, "run_id" | "question" | "conversation_id" | "context_id">) => void;
   /** The topic of the card that was opened, until the person leaves it. */
   heldTopic: string | null;
   holdTopic: (topic: string | null) => void;
   /** Opens the details of the request on screen, or closes them. */
   showDetails: (open: boolean) => void;
+  /** Opens the window of a request's helpers, on one of them when it is given (ADR-0123). */
+  openHelpers: (request: string, helper?: string) => void;
+  closeHelpers: () => void;
   /** Gives the whole window to the answer on screen, or puts it back in the page. */
   showAnswer: (full: boolean) => void;
   /** Words to search in Memory when it opens (from the search). */
@@ -223,6 +229,11 @@ export const useUi = create<UiState>((set, get) => ({
   showDetails: (open) => {
     const { home, go } = get();
     if (home.request) go({ panel: null, request: home.request, ...(open && { details: true }) });
+  },
+  openHelpers: (request, helper) => get().go({ panel: null, request, helpers: helper ?? true }),
+  closeHelpers: () => {
+    const { home, go } = get();
+    if (home.request) go({ panel: null, request: home.request });
   },
   showAnswer: (full) => {
     const { home, go } = get();

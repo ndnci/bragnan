@@ -5,6 +5,7 @@ use std::process::Stdio;
 
 use tokio::process::Command;
 
+use crate::usage::{self, Gpu, Part};
 use crate::{Component, ComponentStatus};
 
 /// The install's folder, at the same path inside this container as on the host: the bind mounts
@@ -56,6 +57,11 @@ impl Install {
     pub fn backups_kept(&self) -> Option<u32> {
         self.setting("BACKUP_KEEP")
             .map_or(Some(7), |n| n.trim().parse().ok())
+    }
+
+    /// A setting that is a number; 0 when there is none.
+    pub fn number(&self, key: &str) -> u32 {
+        self.setting(key).and_then(|n| n.trim().parse().ok()).unwrap_or(0)
     }
 
     pub fn project(&self) -> String {
@@ -126,6 +132,65 @@ async fn service_running(project: &str, service: &str) -> bool {
     .await;
     found
         .is_ok_and(|s| s.starts_with("Up") && !s.contains("(unhealthy)") && !s.contains("(health: starting)"))
+}
+
+/// What each container of the machine uses now, Bragnan's or not: what weighs on it may be a neighbour.
+pub async fn containers(project: &str, processors: u32) -> Vec<Part> {
+    let listed = docker(&[
+        "ps",
+        "--format",
+        "{{.ID}}\t{{.Names}}\t{{.Label \"com.docker.compose.project\"}}\t{{.Label \"com.docker.compose.service\"}}\t{{.Label \"bragnan.sandbox\"}}",
+    ]);
+    let stats = docker(&[
+        "stats",
+        "--no-stream",
+        "--format",
+        "{{.ID}}\t{{.CPUPerc}}\t{{.MemUsage}}",
+    ]);
+    match tokio::join!(listed, stats) {
+        (Ok(listed), Ok(stats)) => usage::parts(project, &listed, &stats, processors),
+        (Err(e), _) | (_, Err(e)) => {
+            tracing::warn!(error = %e, "the containers could not be measured");
+            Vec::new()
+        }
+    }
+}
+
+/// The graphics cards the models of this server were given: only their container can ask the driver.
+pub async fn graphics_cards(project: &str) -> Vec<Gpu> {
+    let service = Component::Models.service();
+    let Ok(id) = docker(&[
+        "ps",
+        "--quiet",
+        "--filter",
+        &format!("label=com.docker.compose.project={project}"),
+        "--filter",
+        &format!("label=com.docker.compose.service={service}"),
+    ])
+    .await
+    else {
+        return Vec::new();
+    };
+    let Some(id) = id.lines().next().filter(|i| !i.is_empty()) else {
+        return Vec::new();
+    };
+    docker(&[
+        "exec",
+        id,
+        "nvidia-smi",
+        "--query-gpu=name,utilization.gpu,memory.used,memory.total",
+        "--format=csv,noheader,nounits",
+    ])
+    .await
+    .map(|text| usage::gpus(&text))
+    .unwrap_or_default() // No card, or not one of NVIDIA.
+}
+
+/// Docker runs without root (unknown counts as such): what it starts has no hold on the machine.
+pub async fn rootless() -> bool {
+    docker(&["info", "--format", "{{json .SecurityOptions}}"])
+        .await
+        .map_or(true, |o| o.contains("rootless"))
 }
 
 pub async fn has_gvisor() -> bool {

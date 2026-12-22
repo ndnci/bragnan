@@ -31,11 +31,14 @@ import {
   IconCalendar,
   IconCertificate,
   IconChartBar,
+  IconClockCheck,
   IconDatabase,
+  IconDatabaseExport,
   IconDeviceMobile,
   IconDeviceMobileMessage,
   IconDevices,
   IconFileUpload,
+  IconFolders,
   IconGauge,
   IconId,
   IconLogin2,
@@ -53,18 +56,29 @@ import {
   IconWorldSearch,
   IconTelescope,
   type Icon,
+  IconUsersGroup,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { opens } from "@/lib/access";
 import { useInstanceSettings, useMe, type InstanceSetting } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
-import { AMOUNTS, asLines, isOn, isService, OPTION_CARDS, type OptionCardId } from "@/lib/instanceOptions";
+import { useHour } from "@/lib/hour";
+import {
+  AMOUNTS,
+  asLines,
+  isHour,
+  isOn,
+  isService,
+  OPTION_CARDS,
+  type OptionCardId,
+} from "@/lib/instanceOptions";
 import { useUi } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
 import { InfoBadge } from "../Explain";
 import { OptionForm, OptionRemoval } from "./options/OptionForm";
 import { SignalLink } from "./options/SignalLink";
+import { SearchPart } from "./server/SearchPart";
 import { Card, PanelSkeleton } from "./ui";
 
 const ICONS: Record<string, Icon> = {
@@ -114,9 +128,13 @@ const ICONS: Record<string, Icon> = {
   app_publishers: IconCertificate,
   trusted_proxies: IconRoute,
   update_channel: IconRefresh,
+  auto_updates: IconClockCheck,
+  install_count: IconUsersGroup,
+  backups: IconDatabaseExport,
   model_retries: IconRepeat,
   model_failover: IconArrowsExchange,
   learning: IconSchool,
+  topics: IconFolders,
   request_limits: IconGauge,
   research: IconTelescope,
   web_search: IconWorldSearch,
@@ -138,36 +156,15 @@ export const NetworkSettings = () => (
   </div>
 );
 
-/** A card of settings of the instance, each with what it is now and who decided it. */
-export function OptionCard({ id }: { id: OptionCardId }) {
-  const t = useTranslations("options");
-  const tc = useTranslations();
-  const { data, error, refetch } = useInstanceSettings();
-  const [editing, setEditing] = useState<string | null>(null);
-  const [removing, setRemoving] = useState<string | null>(null);
-  if (error)
-    return (
-      <div className="flex items-center gap-3 text-sm">
-        {errorMessage(error, tc)}
-        <Button size="xs" variant="default" onClick={() => refetch()}>
-          {tc("common.retry")}
-        </Button>
-      </div>
-    );
-  if (!data) return <PanelSkeleton rows={OPTION_CARDS[id].length} />;
+interface OptionsOf {
+  id: OptionCardId;
+  /** One of its settings alone, under its own name: a step of the setup assistant. */
+  only?: string;
+}
 
-  const find = (unit: string) => {
-    for (const g of data.groups) {
-      const setting = g.settings.find((s) => s.id === unit);
-      if (setting) return { setting, byHost: g.by_host };
-    }
-    return null;
-  };
-  const shown = OPTION_CARDS[id].flatMap((unit) => find(unit) ?? []);
-  // A server older than the app, or a recording of the demo, may know none of them.
-  if (shown.length === 0) return null;
-  const byHost = shown.some((s) => s.byHost);
-  const of = (unit: string | null) => (unit ? (find(unit)?.setting ?? null) : null);
+/** A card of settings of the instance, each with what it is now and who decided it. */
+export function OptionCard({ id, only }: OptionsOf) {
+  const t = useTranslations("options");
   const titles: Record<OptionCardId, { title: string; intro?: string }> = {
     services: { title: t("services.title"), intro: t("services.intro") },
     signOn: { title: t("signOn.title"), intro: t("signOn.intro") },
@@ -176,17 +173,72 @@ export function OptionCard({ id }: { id: OptionCardId }) {
     private: { title: t("network.private"), intro: t("network.intro") },
     proxies: { title: t("network.proxies") },
     trusted: { title: t("network.trusted") },
-    updates: { title: t("units.update_channel.name") },
+    updates: { title: t("updates.title") },
+    installCount: { title: t("units.install_count.name") },
+    backups: { title: t("units.backups.name") },
     models: { title: t("models.title"), intro: t("models.intro") },
   };
-  return (
-    <Card id={`options-${id}`} {...titles[id]}>
+  const said = only ? { title: t(`units.${only}.name`) } : titles[id];
+  const rows = useOptionRows({ id, only }, said.title);
+  return rows.state === "shown" ? (
+    <Card id={`options-${only ?? id}`} {...said}>
+      {rows.content}
+    </Card>
+  ) : (
+    rows.content
+  );
+}
+
+/** The same settings, inside the card of what they are about. */
+export function OptionRows({ id }: OptionsOf) {
+  const t = useTranslations("options");
+  return <>{useOptionRows({ id }, t("units.backups.name")).content}</>;
+}
+
+function useOptionRows(
+  { id, only }: OptionsOf,
+  title: string,
+): { state: "failed" | "loading" | "none" | "shown"; content: ReactNode } {
+  const t = useTranslations("options");
+  const tc = useTranslations();
+  const { data, error, refetch } = useInstanceSettings();
+  const [editing, setEditing] = useState<string | null>(null);
+  const [removing, setRemoving] = useState<string | null>(null);
+  if (error)
+    return {
+      state: "failed",
+      content: (
+        <div className="flex items-center gap-3 text-sm">
+          {errorMessage(error, tc)}
+          <Button size="xs" variant="default" onClick={() => refetch()}>
+            {tc("common.retry")}
+          </Button>
+        </div>
+      ),
+    };
+  const units = only ? [only] : OPTION_CARDS[id];
+  if (!data) return { state: "loading", content: <PanelSkeleton rows={units.length} /> };
+
+  const find = (unit: string) => {
+    for (const g of data.groups) {
+      const setting = g.settings.find((s) => s.id === unit);
+      if (setting) return { setting, byHost: g.by_host };
+    }
+    return null;
+  };
+  const shown = units.flatMap((unit) => find(unit) ?? []);
+  // A server older than the app, or a recording of the demo, may know none of them.
+  if (shown.length === 0) return { state: "none", content: null };
+  const byHost = shown.some((s) => s.byHost);
+  const of = (unit: string | null) => (unit ? (find(unit)?.setting ?? null) : null);
+  const content = (
+    <>
       {byHost && (
         <Alert color="gray" variant="light">
           {t("byHost")}
         </Alert>
       )}
-      <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={titles[id].title}>
+      <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={title}>
         {shown.map(({ setting }) => (
           <OptionRow
             key={setting.id}
@@ -200,8 +252,9 @@ export function OptionCard({ id }: { id: OptionCardId }) {
       {!byHost && <p className="m-0 text-xs text-muted">{t("live")}</p>}
       <OptionForm setting={of(editing)} onClose={() => setEditing(null)} />
       <OptionRemoval setting={of(removing)} onClose={() => setRemoving(null)} />
-    </Card>
+    </>
   );
+  return { state: "shown", content };
 }
 
 function OptionRow({
@@ -247,6 +300,7 @@ function OptionRow({
           {s.id === "oidc" ? t("units.oidc.about", { provider: providerName(s) }) : t(`units.${s.id}.about`)}
         </small>
         <Now setting={s} />
+        {s.id === "web_search" && !locked && <SearchPart />}
         {s.source === "app" && s.updated_at && (
           <small className="block text-[11px] text-muted">{t("changed", { when: ago(s.updated_at) })}</small>
         )}
@@ -292,6 +346,7 @@ const providerName = (s: InstanceSetting) => s.fields.find((f) => f.name === "na
 function Now({ setting: s }: { setting: InstanceSetting }) {
   const t = useTranslations("options");
   const tv = useTranslations("views");
+  const hourOf = useHour();
   if (isService(s))
     return (
       <small className={`mt-1 block text-xs ${isOn(s) ? "text-ok" : "text-muted"}`}>
@@ -310,7 +365,11 @@ function Now({ setting: s }: { setting: InstanceSetting }) {
               ? tv(value === "true" ? "yes" : "no")
               : f.kind === "list"
                 ? asLines(value).split("\n").filter(Boolean).join(", ")
-                : value;
+                : isHour(s.id, f.name)
+                  ? hourOf(Number(value))
+                  : f.zero && value === "0"
+                    ? t("unlimited")
+                    : value;
         return t.has(`units.${s.id}.${f.name}`) && shown ? `${t(`units.${s.id}.${f.name}`)}: ${shown}` : null;
       })
       .filter(Boolean);

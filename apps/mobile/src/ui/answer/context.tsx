@@ -10,6 +10,8 @@ interface Answer {
   /** Sends the next message of this conversation. */
   ask: (text: string) => void;
   asking: boolean;
+  /** The request it answers: the server keeps the pictures of its pages under it. */
+  id: string;
 }
 
 const AnswerContext = createContext<Answer>({
@@ -17,15 +19,18 @@ const AnswerContext = createContext<Answer>({
   set: () => undefined,
   ask: () => undefined,
   asking: false,
+  id: "",
 });
 export const useAnswer = () => useContext(AnswerContext);
 
 /** What the parts of one answer share: a slider changes the formulas of all of them. */
 export function AnswerValues({
+  id,
   ask,
   asking,
   children,
 }: {
+  id: string;
   ask: (text: string) => void;
   asking: boolean;
   children: ReactNode;
@@ -35,7 +40,7 @@ export function AnswerValues({
     (name: string, value: number) => setScope((s) => (s[name] === value ? s : { ...s, [name]: value })),
     [],
   );
-  const answer = useMemo(() => ({ scope, set, ask, asking }), [scope, set, ask, asking]);
+  const answer = useMemo(() => ({ scope, set, ask, asking, id }), [scope, set, ask, asking, id]);
   return <AnswerContext.Provider value={answer}>{children}</AnswerContext.Provider>;
 }
 

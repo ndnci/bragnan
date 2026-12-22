@@ -26,11 +26,20 @@ export function ownLimit(stopped: RunStopped | null, limits: RunLimits | null): 
   return stopped?.reason === "time_limit" && limits?.minutes != null;
 }
 
-/** What a request may be given before it is sent, in the composer's "+" (ADR-0098). */
+/** What a private request may use of the person: what Bragnan knows of them, or nothing (ADR-0118). */
+export type Private = "with_memory" | "blank";
+
+/** What a request may be given before it is sent, in the composer's "+" (ADR-0098) and send button. */
 export interface RequestOptions {
   research: boolean;
   budgetMicros: number | null;
   minutes: number | null;
+  private: Private | null;
 }
 
-export const NO_OPTIONS: RequestOptions = { research: false, budgetMicros: null, minutes: null };
+export const NO_OPTIONS: RequestOptions = {
+  research: false,
+  budgetMicros: null,
+  minutes: null,
+  private: null,
+};

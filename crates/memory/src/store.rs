@@ -171,6 +171,20 @@ pub async fn private_mode(tx: &mut Tx) -> Result<bool, Error> {
         .map_err(db_err)
 }
 
+/// Whether nothing may be written down for a run: the person is in private mode, or its request is
+/// private (ADR-0118).
+pub async fn forgets(tx: &mut Tx, run_id: Option<Uuid>) -> Result<bool, Error> {
+    sqlx::query_scalar(
+        "SELECT private_mode OR EXISTS (SELECT 1 FROM runs r JOIN conversations v ON v.id = r.conversation_id
+                                         WHERE r.id = $1 AND v.private IS NOT NULL)
+         FROM users WHERE id = app_user()",
+    )
+    .bind(run_id)
+    .fetch_one(&mut **tx)
+    .await
+    .map_err(db_err)
+}
+
 pub async fn set_private_mode(tx: &mut Tx, on: bool) -> Result<(), Error> {
     sqlx::query("UPDATE users SET private_mode = $1, updated_at = now() WHERE id = app_user()")
         .bind(on)
@@ -276,7 +290,7 @@ pub async fn remember(tx: &mut Tx, scope: Scope, m: NewMemory) -> Result<Remembe
     // run learned from an import (ADR-0056) is the agent's reading, not the person's act: private
     // mode and forgotten items apply to it like to anything else the agent learns.
     let explicit_user = m.author == "user" || (m.author == "import" && m.run_id.is_none());
-    if !explicit_user && private_mode(tx).await? {
+    if !explicit_user && forgets(tx, m.run_id).await? {
         return Ok(Remembered::Private);
     }
     let hash = content_hash(&content);

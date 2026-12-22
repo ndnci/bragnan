@@ -1,4 +1,4 @@
-<!-- from b6e8d801cbc9 -->
+<!-- from ebd69c544405 -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
@@ -9,7 +9,7 @@
 <p align="center">
   <strong>Ikke endnu en chatbot. Din egen intelligens.</strong><br>
   En privat assistent med hukommelse, filer, opgaver, mail, stemme og apps, der kører på din server
-  med de sprogmodeller, du selv vælger.
+  med de sprogmodeller, du vælger.
 </p>
 
 <!-- languages -->
@@ -45,7 +45,7 @@
   <a href="https://github.com/ndnci/bragnan/pkgs/container/bragnan-server"><img src="https://img.shields.io/badge/ghcr.io-ndnci%2Fbragnan--server-6d4fd8" alt="Containerbilleder"></a>
   <a href="https://docs.bragnan.com"><img src="https://img.shields.io/badge/docs-docs.bragnan.com-6d4fd8" alt="Dokumentation"></a>
   <a href="https://docs.bragnan.com/demo/"><img src="https://img.shields.io/badge/demo-try%20it-6d4fd8" alt="Prøv demoen"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-6d4fd8" alt="Apache-2.0 licens"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-6d4fd8" alt="Apache-2.0-licens"></a>
 </p>
 
 <p align="center">
@@ -54,11 +54,7 @@
 
 ---
 
-Bragnan er en assistent, du selv hoster. Den husker, hvad der betyder noget for dig, arbejder med dine
-filer, opgaver, kalender og mail, og spørger, før den gør noget, der har en effekt udenfor. Den kører
-på én Linux-server med Docker, gemmer dine data i din PostgreSQL og dine volumener, og taler
-med de modeludbydere, du tilslutter: hostede udbydere med dine egne nøgler, eller Ollama på din egen
-hardware. Den sender intet om dig eller din instans til dem, der laver den.
+Bragnan er en assistent, du selv hoster. Den husker, hvad der betyder noget for dig, arbejder med dine filer, opgaver, kalender og mail, og spørger, før den gør noget, der har en effekt udenfor. Den kører på én Linux-server med Docker, gemmer dine data i din PostgreSQL og dine volumes, og taler med de modeludbydere, du tilslutter: hostede med dine egne nøgler, eller Ollama på din egen hardware. Den sender intet om dig eller hvad du laver til dem, der har lavet den. Hvis du accepterer, når den spørger, fortæller den dem én gang om ugen, at der findes én installation mere: [et tilfældigt tal og dens version](docs/operations/install-count.md), intet andet.
 
 <!-- from a87c3da18d78 -->
 ## Hurtig start

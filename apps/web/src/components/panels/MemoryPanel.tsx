@@ -20,6 +20,7 @@ import { GraphView } from "./memory/GraphView";
 import { Knowledge } from "./memory/Knowledge";
 import { Memories } from "./memory/Memories";
 import { People } from "./memory/People";
+import { PrivateRequests } from "./memory/PrivateRequests";
 import { Topics } from "./memory/Topics";
 import { PanelSkeleton, useNotify } from "./ui";
 
@@ -28,6 +29,7 @@ export default function MemoryPanel() {
   return (
     <div className="flex flex-col gap-4">
       <StatusBar />
+      <PrivateRequests />
       <Sections />
     </div>
   );

@@ -60,10 +60,14 @@ journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
 bragnan ask --file contract.pdf --new "What do I sign?"
 ```
 
+`--private` asks without leaving anything behind, and `--private=blank` without giving the model anything
+about you ([private requests](private-requests.md)). In a conversation, `/private` and `/private blank`.
+
 Its answer goes to the standard output, everything else to the error output. It ends with 0 when it is
 answered, 1 when it failed, and 3 when it waits for you.
 
-When your assistant needs your approval, it asks where you write, with the same choices as in the app. In a
+When your assistant needs your approval, it asks where you write, with the same choices as in the app:
+similar requests together or one by one, for this time, this request, an hour or always. In a
 script nobody can answer: the approval waits, and `bragnan inbox --answer` asks you later.
 
 ## The rest
@@ -71,6 +75,10 @@ script nobody can answer: the approval waits, and `bragnan inbox --answer` asks 
 | Command | What it does |
 |---|---|
 | `bragnan requests` | your requests; `requests follow`, `pause`, `resume`, `cancel` |
+| `bragnan requests topics` | every topic you asked about; `--sort title`, `requests`…; words to look for |
+| `bragnan requests search` | those with all these words; `requests find` lets your assistant look, from what you remember |
+| `bragnan requests helpers` | the helpers of a request and what each does; `--stop 3` stops the third alone |
+| `bragnan private` | your private conversations that are still there; `--delete <id>`, `--delete-all` |
 | `bragnan inbox` | what waits for your answer, and what you did not read; `--answer` answers it |
 | `bragnan memory` | what is remembered; `memory search`, `add`, `forget` |
 | `bragnan topics` | your topics |

@@ -9,6 +9,12 @@ words. You choose where they are computed in **Administration → Memory search*
 | **A provider** | To the embedding endpoint of a shared provider | Choose it, and allow private text when the provider is not on your network |
 | **Words only** | Nowhere | Nothing: search uses PostgreSQL full-text search |
 
+## At the install
+
+The installer asks, on a first install, whether to download the recommended model (`--memory-search` says yes without
+asking, `--no-memory-search` no). The worker downloads it once the first account is made. If the question was not
+answered there, the first steps in the browser ask it.
+
 ## Install a model with the button
 
 1. Open **Administration → Memory search**, tab **On this server**.

@@ -72,6 +72,7 @@
     "openLabel": "Abrir “{title}”: {state}",
     "new": "Nova solicitação",
     "putAway": "Guardar “{title}”",
+    "gone": "Será eliminada {time}",
     "step": "Passo {at} de {count}: {title}",
     "state": {
       "queued": "A aguardar a sua vez",
@@ -87,7 +88,10 @@
       "label": "Continua “{title}”",
       "about": "A sua próxima mensagem continua com este tópico, independentemente do que disser.",
       "leave": "Deixe o Bragnan escolher o tópico da sua próxima mensagem"
-    }
+    },
+    "search": "Encontre um pedido por suas palavras",
+    "noneFound": "Nenhum pedido corresponde.",
+    "more": "Mostrar pedidos mais antigos"
   },
   "answer": {
     "title": "Resposta",
@@ -147,6 +151,17 @@
     "tryValues": "Tentar outros valores",
     "reset": "Voltar aos primeiros valores",
     "send": "Enviar",
+    "sendChoice": "Enviar a minha escolha",
+    "chooseMany": "Escolha primeiro a quantidade de pelo menos um.",
+    "howMany": "Quantos: {title}",
+    "less": "Menos um",
+    "more": "Mais um",
+    "lessOf": "Menos um: {title}",
+    "moreOf": "Mais um: {title}",
+    "least": "Mínimo: {n}",
+    "most": "Máximo: {n}",
+    "savePdf": "Imprimir ou guardar como PDF",
+    "share": "Partilhar",
     "sentShort": "Enviado",
     "sent": "A sua resposta já foi enviada.",
     "readOnly": "Só pode responder na própria conversa.",
@@ -196,16 +211,23 @@
   "approval": {
     "title": "Permitir: {title}?",
     "allow": "Permitir",
-    "site": "Permitir {site} para este pedido",
     "deny": "Negar",
-    "always": "Permitir sempre",
     "critical": "Ações críticas perguntam sempre.",
     "status": {
       "approved": "Permitido",
       "denied": "Negado",
       "expired": "Expirado",
       "pending": "A aguardar"
-    }
+    },
+    "titleSeveral": "Permitir: {title}? (×{count})",
+    "allowAll": "Permitir estes",
+    "request": "Até que este pedido termine",
+    "hour": "Por uma hora",
+    "always": "Sempre",
+    "anyAddress": "As outras opções são sobre qualquer endereço, independentemente do site.",
+    "sameAction": "As outras opções são sobre toda a vez que ele quiser fazer isto.",
+    "oneByOne": "Um por um",
+    "denyAll": "Recusar estes"
   },
   "inbox": {
     "approvals": "A aguardar a sua resposta",
@@ -305,5 +327,53 @@
     "useAddress": "Usar o novo endereço",
     "untrusted": "O servidor em {host} não pode provar que é a sua instância. Nada é enviado para ele até que o possa fazer.",
     "signedOut": "A sessão deste telemóvel foi terminada em {host}. Emparelhe-o novamente para continuar."
+  },
+  "filed": {
+    "moved": "Isso é sobre outra coisa, então Bragnan o arquivou no seu tópico “{title}”.",
+    "openedNew": "Isso é sobre outra coisa, então Bragnan abriu um tópico para isso: “{title}”.",
+    "joined": "Arquivado no seu tópico “{title}”.",
+    "exists": "Já tem um tópico sobre isso, “{title}”: o seu pedido está lá.",
+    "looksLike": "Isso parece outro dos seus tópicos: “{title}”.",
+    "looksNew": "Isso parece um novo assunto.",
+    "putBack": "Coloque de volta em “{title}”",
+    "keepApart": "Dê a ele um tópico próprio",
+    "moveThere": "Mova para lá",
+    "makeNew": "Abra um tópico para isso"
+  },
+  "private": {
+    "start": "Privado",
+    "about": {
+      "with_memory": "Bragnan responde com o que sabe de si, e não se lembra de nada desta conversa.",
+      "blank": "O modelo não obtém nada sobre si: nenhum nome, nenhuma memória, nenhum ficheiro, nenhum calendário. Bragnan não se lembra de nada desta conversa."
+    },
+    "goes": "A conversa é eliminada {time} após a sua última mensagem.",
+    "limits": "O provedor do modelo ainda recebe as suas mensagens. O que Bragnan cria ou envia a seu pedido permanece, assim como os ficheiros que anexa.",
+    "chip": {
+      "with_memory": "Privado",
+      "blank": "Privado, sem memória"
+    },
+    "leave": "Sair desta conversa privada",
+    "deleteNow": "Eliminar agora",
+    "deleteSure": "As mensagens, as etapas e as respostas são eliminadas permanentemente. O que ainda funciona é interrompido."
+  },
+  "helpers": {
+    "title": "Ajudantes a trabalhar",
+    "count": "{count, plural, one {# ajudante} other {# ajudantes}}",
+    "working": "{count, plural, one {# ajudante} other {# ajudantes}}, {working} a trabalhar",
+    "named": "Ajudante {number} · {goal}",
+    "nameless": "Ajudante {number}",
+    "state": {
+      "queued": "A aguardar a sua vez",
+      "running": "A trabalhar",
+      "waiting_user": "A aguardar",
+      "paused": "Pausado com a sua solicitação",
+      "succeeded": "Concluído",
+      "failed": "Não concluiu a sua parte",
+      "cancelled": "Parado",
+      "stopping": "A parar…"
+    },
+    "stop": "Parar",
+    "stopOf": "Parar ajudante {number}",
+    "shown": "{shown} de {total}, os que estão a trabalhar primeiro"
   }
 }

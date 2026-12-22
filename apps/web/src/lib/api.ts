@@ -23,6 +23,7 @@ import { finished } from "./testDelivery";
 import { pollEvery } from "./embeddingModels";
 import { pollLocalModels, type LocalModelUse } from "./localModels";
 import { modelsFor, thinks } from "./modelUses";
+import type { Private } from "./requestLimits";
 
 export { inboxKeys, keys, providerKeys };
 
@@ -46,7 +47,8 @@ export function useMe() {
 }
 
 export type MeUpdate = {
-  display_name?: string;
+  first_name?: string;
+  last_name?: string;
   locale?: string;
   theme?: string;
   timezone?: string;
@@ -280,6 +282,7 @@ export function useStartRun() {
     mutationFn: (body: {
       text: string;
       new_topic?: boolean;
+      near_context_id?: string;
       conversation_id?: string;
       /** The topic to go on with; without it the agent files the message itself. */
       context_id?: string;
@@ -294,8 +297,38 @@ export function useStartRun() {
       budget_micros?: number;
       /** The minutes it may work. */
       time_limit_min?: number;
+      /** A private request, in a conversation of its own (ADR-0118). */
+      private?: Private;
       // The agent may show where things are, over these screens (`show_in_app`).
     }) => unwrap(api.POST("/api/v1/runs", { body: { ...body, shows_guides: true } })),
+  });
+}
+
+const privateKey = ["runs", "private"] as const;
+
+/** The private conversations that are still there, and how long they stay (ADR-0118). */
+export function usePrivateRequests(enabled = true) {
+  return useQuery({
+    queryKey: privateKey,
+    enabled,
+    staleTime: 0,
+    queryFn: () => unwrap(api.GET("/api/v1/private-requests")),
+  });
+}
+
+/** Deletes a private conversation now, or all of them without an id. */
+export function useDeletePrivate() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string | null) =>
+      id === null
+        ? unwrap(api.DELETE("/api/v1/private-requests"))
+        : unwrap(
+            api.DELETE("/api/v1/private-requests/{conversation_id}", {
+              params: { path: { conversation_id: id } },
+            }),
+          ),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["runs"] }),
   });
 }
 
@@ -332,7 +365,7 @@ export function useMoveRunToTopic() {
       unwrap(api.POST("/api/v1/runs/{id}/topic", { params: { path: { id } }, body })),
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: memoryKeys.all });
-      for (const list of ["recent", "board", "topic"])
+      for (const list of ["recent", "board", "topic", "topics"])
         void qc.invalidateQueries({ queryKey: ["runs", list] });
     },
   });
@@ -444,6 +477,36 @@ export function useActivityGraph(id: string | null) {
     // Helpers report on their own streams: poll gently as well while the run is going.
     refetchInterval: (query) =>
       query.state.data && liveStatuses.has(query.state.data.run.status) ? 5000 : false,
+  });
+}
+
+/** The helpers of a request (ADR-0123): what each does, and what they used together. */
+export type RequestHelper = Schemas["RequestHelper"];
+export type RequestHelpers = Schemas["RequestHelpers"];
+export type HelperState = Schemas["HelperState"];
+export interface HelpersAsked {
+  state?: HelperState | null;
+  q?: string;
+  sort?: string;
+  offset?: number;
+  limit?: number;
+}
+
+/** Read again while the request works (`busy`): its helpers do not report on its stream. */
+export function useHelpers(id: string, { state, q, sort, offset, limit }: HelpersAsked, busy: boolean) {
+  return useQuery({
+    queryKey: ["runs", "helpers", id, state ?? null, q ?? "", sort ?? "", offset ?? 0, limit ?? 0],
+    queryFn: () =>
+      unwrap(
+        api.GET("/api/v1/runs/{id}/helpers", {
+          params: {
+            path: { id },
+            query: { state: state ?? undefined, q: q || undefined, sort, offset, limit },
+          },
+        }),
+      ),
+    placeholderData: (before, query) => (query?.queryKey[2] === id ? before : undefined),
+    refetchInterval: busy ? 2000 : false,
   });
 }
 
@@ -918,6 +981,16 @@ export function useCreateInvitation() {
   });
 }
 
+/** Another link for an invitation that waits, by email if asked; the one before stops working. */
+export function useRenewInvitation() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, ...body }: Schemas["RenewInvitation"] & { id: string }) =>
+      unwrap(api.POST("/api/v1/invitations/{id}/link", { params: { path: { id } }, body })),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: peopleKeys.sent }),
+  });
+}
+
 /** Revokes an invitation you sent, or declines one addressed to you. */
 export function useRevokeInvitation() {
   const qc = useQueryClient();
@@ -1085,6 +1158,8 @@ export function useDisableTwoFactor() {
 
 // ── Tools, permissions and approvals ─────────────────────────────────────────
 
+export type ToolGrant = Schemas["ToolGrantDto"];
+
 export const toolKeys = { list: ["tools"] as const };
 
 export function useTools() {
@@ -1098,6 +1173,15 @@ export function useSetToolPolicy() {
       decision
         ? unwrap(api.PUT("/api/v1/tools/{name}/policy", { params: { path: { name } }, body: { decision } }))
         : unwrap(api.DELETE("/api/v1/tools/{name}/policy", { params: { path: { name } } })),
+    onSuccess: (data) => qc.setQueryData(toolKeys.list, data),
+  });
+}
+
+/** Takes back what an answer allowed beyond its request. */
+export function useRevokeToolGrant() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => unwrap(api.DELETE("/api/v1/tool-grants/{id}", { params: { path: { id } } })),
     onSuccess: (data) => qc.setQueryData(toolKeys.list, data),
   });
 }
@@ -1268,6 +1352,9 @@ export function useSetPythonApps() {
   });
 }
 
+/** How long an answer counts, for everything of the same kind (ADR-0117). */
+export type Remember = "once" | "request" | "hour" | "always";
+
 export function useDecideApproval() {
   const qc = useQueryClient();
   return useMutation({
@@ -1275,13 +1362,19 @@ export function useDecideApproval() {
       id,
       approve,
       remember,
+      all,
     }: {
       id: string;
       approve: boolean;
-      remember?: "once" | "site" | "day" | "always";
+      remember?: Remember;
+      /** The same answer for those asked at the same time. */
+      all?: boolean;
     }) =>
       unwrap(
-        api.POST("/api/v1/approvals/{id}/decide", { params: { path: { id } }, body: { approve, remember } }),
+        api.POST("/api/v1/approvals/{id}/decide", {
+          params: { path: { id } },
+          body: { approve, remember, all: all ?? false },
+        }),
       ),
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: toolKeys.list });
@@ -2505,9 +2598,10 @@ export type InstanceSettingField = Schemas["InstanceSettingField"];
 
 const instanceSettingsKey = ["instance-settings"] as const;
 
-export function useInstanceSettings() {
+export function useInstanceSettings(enabled = true) {
   return useQuery({
     queryKey: instanceSettingsKey,
+    enabled,
     queryFn: () => unwrap(api.GET("/api/v1/admin/settings")),
   });
 }
@@ -3189,6 +3283,18 @@ export function useExportStats() {
 // ---- Updates (H-003)
 
 export type Release = Schemas["Release"];
+export type Updates = Schemas["UpdatesDto"];
+
+export type InstallCount = Schemas["InstallCount"];
+
+/** Whether this installation is counted, and what that sends (ADR-0125). */
+export function useInstallCount(enabled = true) {
+  return useQuery({
+    queryKey: ["install-count"],
+    enabled,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/install-count")),
+  });
+}
 
 export function useUpdates() {
   return useQuery({
@@ -3235,6 +3341,59 @@ export function useServer() {
     queryKey: serverKey,
     queryFn: () => unwrap(api.GET("/api/v1/admin/server")),
     refetchInterval: (q) => (q.state.data?.status?.job?.state === "running" ? 2000 : false),
+  });
+}
+
+export type ServerUse = Schemas["ServerUse"];
+export type ServerWork = Schemas["ServerWork"];
+export type ServerWorkState = Schemas["WorkState"];
+
+const workKey = ["server", "work"] as const;
+
+/** What the machine uses, read every two seconds while a screen shows it. */
+export function useServerUse() {
+  return useQuery({
+    queryKey: ["server", "use"],
+    queryFn: () => unwrap(api.GET("/api/v1/admin/server/use")),
+    refetchInterval: 2000,
+  });
+}
+
+/** Everything the server works on (ADR-0124). */
+export function useServerWork() {
+  return useQuery({
+    queryKey: workKey,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/work")),
+    refetchInterval: 3000,
+  });
+}
+
+/** What takes far longer than it should, looked for every minute wherever the person is in the app. */
+export function useLateWork() {
+  return useQuery({
+    queryKey: ["server", "late-work"],
+    queryFn: () => unwrap(api.GET("/api/v1/admin/work")),
+    select: (all) => all.work.filter((w) => w.late),
+    refetchInterval: 60_000,
+  });
+}
+
+export function useStopWork() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ source, id }: Pick<ServerWork, "source" | "id">) =>
+      unwrap(api.POST("/api/v1/admin/work/{source}/{id}/stop", { params: { path: { source, id } } })),
+    onSuccess: (now) => {
+      qc.setQueryData(workKey, now);
+      qc.setQueryData(["server", "late-work"], now);
+    },
+  });
+}
+
+/** Tells the people who run the server that this request is too slow. */
+export function useReportSlow() {
+  return useMutation({
+    mutationFn: (id: string) => unwrap(api.POST("/api/v1/runs/{id}/slow", { params: { path: { id } } })),
   });
 }
 
@@ -3924,6 +4083,14 @@ export type SkillChange = Schemas["SkillChange"];
 export type SkillVersion = Schemas["SkillVersion"];
 
 /** What happens with what Bragnan learns (ADR-0095): for the instance, and for this person. */
+/** Whether requests are filed by themselves on this instance, and for this person. */
+export function useFiling() {
+  return useQuery({
+    queryKey: [...memoryKeys.all, "filing"],
+    queryFn: () => unwrap(api.GET("/api/v1/memory/filing")),
+  });
+}
+
 export function useSkillLearning() {
   return useQuery({
     queryKey: [...skillsKey, "learning"],

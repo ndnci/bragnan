@@ -5,6 +5,7 @@ use axum_extra::extract::cookie::CookieJar;
 use bragnan_agent::autonomy::Mode;
 use bragnan_core::access::Capability;
 use bragnan_core::{Error, ErrorKind};
+use bragnan_identity::PersonName;
 use bragnan_identity::bootstrap::{self, BootstrapInput};
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
@@ -40,7 +41,14 @@ pub struct BootstrapRequest {
     pub token: String,
     pub email: String,
     pub password: String,
-    pub display_name: String,
+    /// Required, unless `display_name` is sent.
+    #[serde(default)]
+    pub first_name: Option<String>,
+    #[serde(default)]
+    pub last_name: Option<String>,
+    /// The whole name, from a client that does not know the two others: its first word is the first name.
+    #[serde(default)]
+    pub display_name: Option<String>,
     #[serde(default = "default_locale")]
     pub locale: String,
     #[serde(default = "default_tz")]
@@ -76,7 +84,11 @@ pub async fn bootstrap(
             token: req.token,
             email: req.email,
             password: req.password,
-            display_name: req.display_name,
+            name: PersonName::given(
+                req.first_name.as_deref(),
+                req.last_name.as_deref(),
+                req.display_name.as_deref(),
+            )?,
             locale: req.locale,
             timezone: req.timezone,
         },
@@ -107,6 +119,10 @@ pub async fn bootstrap(
         tracing::error!(error = %e.message, "the managed model provider could not be set up");
     }
     autonomy::at_setup(&state, out.session.token.expose(), req.mode).await;
+    let store = state.embedders.store();
+    for missed in bragnan_agent::first_install::ask(&state.cfg, &state.db, store, out.user_id).await {
+        tracing::error!("{missed}");
+    }
     Ok((StatusCode::CREATED, jar, Json(me.into())))
 }
 

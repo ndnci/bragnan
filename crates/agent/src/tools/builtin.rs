@@ -295,6 +295,12 @@ static DELEGATE_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
         "type": "object",
         "properties": {
             "task": { "type": "string", "minLength": 3, "maxLength": 4000 },
+            "title": {
+                "type": "string",
+                "maxLength": 80,
+                "description": "What this helper is for, in 2 to 6 words and in the user's language: they watch \
+                                their helpers work."
+            },
             "tools": {
                 "type": "array",
                 "items": { "type": "string", "maxLength": 64 },

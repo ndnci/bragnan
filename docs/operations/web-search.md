@@ -28,6 +28,12 @@ search (it can still read pages and search papers), and says so when it would ne
 | **Tavily** | yes | Made for assistants; gives longer extracts. [Plans](https://tavily.com/) |
 | **Exa** | yes | Search by meaning; gives the relevant sentences of each page. [Plans](https://exa.ai/) |
 | **Kagi** | yes | Paid accounts only. [API](https://help.kagi.com/kagi/api/search.html) |
+| **Firecrawl** | yes | Search made for assistants; gives no dates. [Plans](https://www.firecrawl.dev/pricing) |
+| **Perplexity** | yes | Its search alone, without its answers: long extracts, with dates. [API](https://docs.perplexity.ai/api-reference/search-post) |
+| **Serper** | yes | The results of Google. [Plans](https://serper.dev/) |
+
+DuckDuckGo is not in the list: it has no search service for programs, and refuses those that read its pages.
+SearXNG needs no key either, and asks several search engines.
 
 The form shows only what the chosen service needs, and a service that needs a key is not saved without one.
 A key is stored encrypted, like every secret of the settings.

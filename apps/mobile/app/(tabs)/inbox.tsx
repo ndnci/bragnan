@@ -6,6 +6,7 @@ import { RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native
 import { useRouter } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "use-intl";
+import { approvalBatches } from "@bragnan/client";
 import { unwrap } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
 import { ApprovalCard } from "@/ui/ApprovalCard";
@@ -37,7 +38,21 @@ export default function Inbox() {
     mutationFn: () => unwrap(api.POST("/api/v1/notifications/read", { body: {} })),
     onSuccess: () => void qc.invalidateQueries({ queryKey: ["inbox"] }),
   });
-  const pending = (approvals.data ?? []).filter((a) => a.status === "pending");
+  // The oldest first, as they were asked.
+  const pending = (approvals.data ?? [])
+    .filter((a) => a.status === "pending")
+    .reverse()
+    .map((a) => ({
+      id: a.id,
+      tool: a.tool,
+      title: a.title,
+      summary: a.summary,
+      risk: a.risk,
+      canRemember: a.can_remember,
+      reason: a.reason ?? null,
+      batchId: a.batch_id,
+      status: a.status,
+    }));
   const items = subjects.data ?? [];
   const refreshing = approvals.isFetching || subjects.isFetching;
 
@@ -55,21 +70,8 @@ export default function Inbox() {
       {pending.length > 0 && (
         <View style={styles.section}>
           <Title>{t("approvals")}</Title>
-          {pending.map((a) => (
-            <ApprovalCard
-              key={a.id}
-              a={{
-                id: a.id,
-                tool: a.tool,
-                title: a.title,
-                summary: a.summary,
-                risk: a.risk,
-                canRemember: a.can_remember,
-                site: a.site,
-                reason: a.reason,
-                status: a.status,
-              }}
-            />
+          {approvalBatches(pending).map((asked) => (
+            <ApprovalCard key={asked[0].id} asked={asked} />
           ))}
         </View>
       )}

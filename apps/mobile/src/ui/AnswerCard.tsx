@@ -16,12 +16,15 @@ import { useTheme } from "./theme";
 import { useToolName } from "./toolName";
 
 export function AnswerCard({
+  id,
   text,
   steps,
   done,
   ask,
   asking,
 }: {
+  /** The request it answers. */
+  id: string;
   text: string;
   steps: RunStep[];
   done: boolean;
@@ -50,7 +53,7 @@ export function AnswerCard({
             </View>
           )}
           {hasSteps && open && <Steps steps={steps} />}
-          <AnswerValues ask={ask} asking={asking}>
+          <AnswerValues id={id} ask={ask} asking={asking}>
             <Markdown source={text} />
           </AnswerValues>
         </Card>

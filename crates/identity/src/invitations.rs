@@ -5,6 +5,9 @@
 //! - The link carries a one-time token (`bgi_…`, 7 days, hashed). A new person opens it and creates
 //!   their account (the email is the invited one); an existing account accepts while signed in.
 //!   Nobody is added to a workspace without accepting.
+//! - Only the token's hash is kept, so a link cannot be shown twice: [`renew`] makes another one,
+//!   and the one before stops working. Sending it by email is up to the caller, which has the
+//!   instance's outgoing email.
 //! - Members are listed to every member; owners and admins change roles and remove people; anyone
 //!   can leave. A workspace always keeps an owner, and personal workspaces have no other members.
 
@@ -15,6 +18,7 @@ use serde::Serialize;
 use time::{Duration, OffsetDateTime};
 use uuid::Uuid;
 
+use crate::name::PersonName;
 use crate::session::{self, IssuedSession, SessionKind, SessionMeta};
 use crate::{bootstrap, password, validate};
 
@@ -99,13 +103,16 @@ pub struct Invitation {
     pub expires_at: OffsetDateTime,
     #[serde(with = "time::serde::rfc3339::option")]
     pub accepted_at: Option<OffsetDateTime>,
+    /// When its link was last sent by email.
+    #[serde(with = "time::serde::rfc3339::option")]
+    pub emailed_at: Option<OffsetDateTime>,
     #[serde(with = "time::serde::rfc3339")]
     pub created_at: OffsetDateTime,
 }
 
 const SELECT: &str =
     "SELECT i.id, i.email::text AS email, i.workspace_id, i.workspace_name, i.role::text AS role,
-        CASE WHEN app_can('people') THEN i.role_id END AS account_role_id, i.invited_by_name, i.expires_at, i.accepted_at, i.created_at
+        CASE WHEN app_can('people') THEN i.role_id END AS account_role_id, i.invited_by_name, i.expires_at, i.accepted_at, i.emailed_at, i.created_at
    FROM invitations i";
 
 pub struct NewInvitation {
@@ -238,16 +245,93 @@ pub async fn create(
         ),
     )
     .await?;
-    let invitation =
-        sqlx::query_as::<_, Invitation>(sqlx::AssertSqlSafe(format!("{SELECT} WHERE i.id = $1")))
-            .bind(id)
-            .fetch_one(&mut **tx)
-            .await
-            .map_err(db_err)?;
     Ok(NewInvitation {
-        invitation,
+        invitation: one(tx, id).await?,
         token: issued.plaintext,
     })
+}
+
+async fn one(tx: &mut Tx, id: Uuid) -> Result<Invitation, Error> {
+    sqlx::query_as(sqlx::AssertSqlSafe(format!("{SELECT} WHERE i.id = $1")))
+        .bind(id)
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)
+}
+
+/// Makes another link for an invitation that waits, good for as long as a new one; the link before
+/// it stops working. Whoever makes it becomes its sender, and must be allowed to send the same
+/// invitation: in the end they hold a link that opens an account with its role.
+pub async fn renew(
+    tx: &mut Tx,
+    scope: Scope,
+    manages_people: bool,
+    id: Uuid,
+) -> Result<NewInvitation, Error> {
+    // Never the person it is addressed to, who sees it too.
+    let row: Option<(Option<Uuid>, bool)> = sqlx::query_as(
+        "SELECT i.workspace_id,
+                i.role_id IS NULL OR i.role_id = app_default_role()
+                  OR (app_can('people') AND coalesce((SELECT app_holds(r) FROM roles r WHERE r.id = i.role_id), false))
+         FROM invitations i
+         WHERE i.id = $1 AND i.accepted_at IS NULL AND i.revoked_at IS NULL AND i.expires_at > now()
+           AND i.email <> (SELECT email FROM users WHERE id = $2)
+         FOR UPDATE OF i",
+    )
+    .bind(id)
+    .bind(scope.user_id)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    let (workspace_id, may_give_role) = row.ok_or_else(Error::not_found)?;
+    match workspace_id {
+        None if !manages_people => return Err(Capability::People.refusal()),
+        Some(ws) if !matches!(my_role(tx, scope, ws).await?.0, Role::Owner | Role::Admin) => {
+            return Err(Error::forbidden());
+        }
+        _ => {}
+    }
+    if !may_give_role {
+        return Err(Error::field("account_role_id", "role_above_yours"));
+    }
+    let issued = token::issue(PREFIX);
+    sqlx::query(
+        "UPDATE invitations SET token_hash = $2, expires_at = $3, emailed_at = NULL, invited_by = $4,
+                invited_by_name = (SELECT display_name FROM users WHERE id = $4)
+         WHERE id = $1",
+    )
+    .bind(id)
+    .bind(&issued.hash)
+    .bind(OffsetDateTime::now_utc() + INVITE_TTL)
+    .bind(scope.user_id)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    audit(
+        tx,
+        entry(
+            scope,
+            "invitation.renewed",
+            "invitation",
+            id,
+            serde_json::json!({ "workspace_id": workspace_id }),
+        ),
+    )
+    .await?;
+    Ok(NewInvitation {
+        invitation: one(tx, id).await?,
+        token: issued.plaintext,
+    })
+}
+
+/// Notes that the link of an invitation left by email.
+pub async fn emailed(tx: &mut Tx, id: Uuid) -> Result<Invitation, Error> {
+    sqlx::query("UPDATE invitations SET emailed_at = now() WHERE id = $1")
+        .bind(id)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    one(tx, id).await
 }
 
 /// Pending invitations the caller can see: sent by them, to workspaces they run (or all, for
@@ -394,7 +478,7 @@ async fn join(
 
 pub struct NewAccount {
     pub token: String,
-    pub display_name: String,
+    pub name: PersonName,
     pub password: String,
     pub locale: String,
     pub timezone: String,
@@ -408,7 +492,6 @@ pub async fn accept_new(
     session_ttl: Duration,
     meta: &SessionMeta,
 ) -> Result<IssuedSession, Error> {
-    let display_name = validate::display_name(&input.display_name)?;
     let locale = validate::locale(&input.locale)?;
     let timezone = validate::timezone(&input.timezone)?;
     let mut tx = db.system().begin().await.map_err(db_err)?;
@@ -428,13 +511,14 @@ pub async fn accept_new(
     let password_hash = password::hash(input.password).await?;
     let user = bragnan_core::ids::new_id();
     sqlx::query(
-        "INSERT INTO users (id, tenant_id, email, display_name, locale, timezone, password_hash, role_id)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, (SELECT role_id FROM invitations WHERE id = $8))",
+        "INSERT INTO users (id, tenant_id, email, first_name, last_name, locale, timezone, password_hash, role_id)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, (SELECT role_id FROM invitations WHERE id = $9))",
     )
     .bind(user)
     .bind(tenant)
     .bind(&email)
-    .bind(&display_name)
+    .bind(input.name.first())
+    .bind(input.name.last())
     .bind(&locale)
     .bind(&timezone)
     .bind(&password_hash)

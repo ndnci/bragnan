@@ -5,7 +5,7 @@
 use bragnan_core::error::{Error as CoreError, ErrorKind};
 use bragnan_core::platform::{Installation, Platform};
 use bragnan_core::redact::Secret;
-use bragnan_db::{AuditEntry, Scope, Tx, audit, db_err};
+use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err};
 use bragnan_vault::{Envelope, Sealed};
 use serde::Serialize;
 use time::{Duration, OffsetDateTime};
@@ -267,6 +267,65 @@ pub async fn record_test(tx: &mut Tx, outcome: Result<(), Error>) -> Result<(), 
     .await
     .map_err(db_err)?;
     Ok(())
+}
+
+/// Why a change did not leave.
+#[derive(Debug)]
+pub enum ChangeError {
+    NotConnected,
+    /// Another change is in progress on the platform.
+    Running,
+    /// The platform did not accept it; the variable is back to what it was.
+    Refused(Error),
+    Failed(CoreError),
+}
+
+impl From<CoreError> for ChangeError {
+    fn from(e: CoreError) -> Self {
+        Self::Failed(e)
+    }
+}
+
+/// Writes one variable on the platform and deploys. When the deployment is refused, the variable
+/// goes back to what runs now, so that a later deployment by hand changes nothing by surprise.
+pub async fn change(
+    db: &Db,
+    env: &Envelope,
+    scope: Scope,
+    installation: &Installation,
+    variable: Variable,
+    before: Variable,
+) -> Result<(), ChangeError> {
+    let mut tx = db.scoped(scope).await?;
+    let (c, token) = open(&mut tx, env)
+        .await?
+        .filter(|(c, _)| c.platform == installation.platform.as_str())
+        .ok_or(ChangeError::NotConnected)?;
+    let started = begin(&mut tx, scope, &variable).await?;
+    tx.commit().await.map_err(db_err)?;
+    if !started {
+        return Err(ChangeError::Running);
+    }
+    tracing::warn!(platform = installation.platform.as_str(), name = variable.name(),
+        value = %variable.value(), "change asked through the platform");
+    let outcome = async {
+        let client = crate::connect(installation.platform, &c.address, token, &c.resource_id)?;
+        client.set(vec![variable]).await?;
+        match client.deploy().await {
+            Ok(d) => Ok(d),
+            Err(e) => {
+                if let Err(undo) = client.set(vec![before]).await {
+                    tracing::warn!(error = undo.code(), "the platform kept the refused change");
+                }
+                Err(e)
+            }
+        }
+    }
+    .await;
+    let mut tx = db.scoped(scope).await?;
+    requested(&mut tx, scope, &outcome).await?;
+    tx.commit().await.map_err(db_err)?;
+    outcome.map(|_| ()).map_err(ChangeError::Refused)
 }
 
 /// Starts a change; `false` when one is already running.

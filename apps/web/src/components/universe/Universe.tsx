@@ -6,9 +6,11 @@ import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { memoryKeys, useUniverse } from "@/lib/api";
 import type { OrbSpin } from "@/lib/orbSpin";
+import type { Private } from "@/lib/requestLimits";
 import { useUi, type PresenceState } from "@/lib/store";
 import { onUniverseSignal, universe, type Planet } from "@/lib/universe";
 import { useWebGL } from "@/lib/webgl";
+import type { Projection } from "../hologram/projection";
 import type { SphereTheme } from "../sphere/states";
 import type { Projector } from "./UniverseCanvas";
 import { UniverseStill } from "./UniverseStill";
@@ -22,13 +24,19 @@ const UniverseCanvas = dynamic(() => import("./UniverseCanvas"), { ssr: false })
 export function Universe({
   state,
   theme,
+  mark,
   orb,
   spin,
+  projection,
 }: {
   state: PresenceState;
   theme: SphereTheme;
+  /** The request on screen is private, and how. */
+  mark: Private | null;
   orb: RefObject<HTMLElement | null>;
   spin: RefObject<OrbSpin>;
+  /** What the sphere projects above it. */
+  projection: Projection;
 }) {
   const webgl = useWebGL();
   const reducedMotion = useReducedMotion() ?? false;
@@ -56,10 +64,12 @@ export function Universe({
         <UniverseCanvas
           state={state}
           theme={theme}
+          mark={mark}
           reducedMotion={reducedMotion}
           paused={paused}
           orb={orb}
           spin={spin}
+          projection={projection}
           planets={planets}
           threads={threads}
           ready={!graph.isPending}

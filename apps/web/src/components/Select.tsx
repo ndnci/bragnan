@@ -293,15 +293,16 @@ function List(props: { list: ListState; chosen: string[]; nothing?: ReactNode; f
         // An option that is off stays readable: its hint says why.
         className={o.hint ? "data-[combobox-disabled]:opacity-100" : undefined}
       >
-        <span className="flex min-w-0 items-center gap-2">
-          {o.icon}
+        <span className={`flex min-w-0 gap-2 ${o.hint ? "items-start" : "items-center"}`}>
+          {/* With a line under the name, the icon stays at the height of the name. */}
+          {o.icon && <span className="inline-flex h-[1lh] shrink-0 items-center">{o.icon}</span>}
           <span className="min-w-0 flex-1">
             <span className={`block [overflow-wrap:anywhere] ${o.disabled ? "opacity-70" : ""}`}>
               {o.label}
             </span>
             {o.hint && <span className="block text-[11px] leading-4 opacity-70">{o.hint}</span>}
           </span>
-          {on && <CheckIcon size={11} className="shrink-0 opacity-60" />}
+          {on && <CheckIcon size={11} className="h-[1lh] shrink-0 opacity-60" />}
         </span>
       </Combobox.Option>
     );

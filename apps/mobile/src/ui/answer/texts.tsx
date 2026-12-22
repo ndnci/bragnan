@@ -11,7 +11,6 @@ import {
   type Branch,
   type CalendarView,
   type CalloutView,
-  type CardsView,
   type DiffView,
   type ProsConsView,
   type SourcesView,
@@ -20,10 +19,8 @@ import {
   type TimelineView,
   type TreeView,
 } from "@bragnan/client/views";
-import { FilePicture } from "../FilePicture";
 import { MONO } from "../fonts";
 import { useTheme } from "../theme";
-import { FactList } from "./figures";
 import { Frame, Line, Prose, Small, Tag, toneInk } from "./parts";
 
 const open = (url: string) => void Linking.openURL(url).catch(() => undefined);
@@ -201,32 +198,6 @@ export function Callout({ tone = "info", title, text }: CalloutView) {
         <Prose>{text}</Prose>
       </View>
     </View>
-  );
-}
-
-/** Options one under the other. */
-export function Cards({ title, items }: CardsView) {
-  const t = useTranslations("views");
-  const theme = useTheme();
-  return (
-    <Frame title={title} bare>
-      {items.map((item, i) => (
-        <View key={i} style={[styles.box, styles.card, { borderColor: theme.line }]}>
-          {item.picture && <FilePicture id={item.picture} alt="" />}
-          <View style={styles.wrap}>
-            <Line style={[styles.strong, styles.shrink]}>{item.title}</Line>
-            {item.badge && <Tag tone={item.tone}>{item.badge}</Tag>}
-          </View>
-          {item.text && <Prose muted>{item.text}</Prose>}
-          {item.facts && <FactList items={item.facts} />}
-          {item.link && (
-            <Link url={item.link} label={t("openTitle", { title: item.title })}>
-              {`${siteOf(item.link)} ↗`}
-            </Link>
-          )}
-        </View>
-      ))}
-    </Frame>
   );
 }
 

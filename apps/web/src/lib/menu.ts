@@ -10,6 +10,7 @@ import {
   IconFolder,
   IconHeartbeat,
   IconLock,
+  IconMessages,
   IconServerCog,
   IconUserCircle,
   type Icon,
@@ -45,6 +46,13 @@ export const menuItems: MenuItem[] = [
   { id: "account", icon: IconUserCircle },
   { id: "admin", icon: IconServerCog, admin: true },
 ];
+
+/** Places opened from where they belong on the screen, not from the menus. */
+export const placesApart: MenuItem[] = [{ id: "requests", icon: IconMessages }];
+
+/** How a place is shown, whatever opens it. */
+export const placeOf = (panel: PanelId | null | undefined): MenuItem | undefined =>
+  [...menuItems, ...placesApart].find((m) => m.id === panel);
 
 /** The places this person can open. */
 export function menuFor(role: Parameters<typeof administers>[0]): MenuItem[] {

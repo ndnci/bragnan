@@ -72,6 +72,7 @@
     "openLabel": "Ouvrir « {title} » : {state}",
     "new": "Nouvelle demande",
     "putAway": "Ranger « {title} »",
+    "gone": "Sera supprimée {time}",
     "step": "Étape {at} sur {count} : {title}",
     "state": {
       "queued": "Attend son tour",
@@ -87,7 +88,10 @@
       "label": "Suite de « {title} »",
       "about": "Votre prochain message continue ce sujet, quoi qu’il dise.",
       "leave": "Laisser Bragnan choisir le sujet de votre prochain message"
-    }
+    },
+    "search": "Trouver une demande par ses mots",
+    "noneFound": "Aucune demande ne correspond.",
+    "more": "Afficher les demandes plus anciennes"
   },
   "answer": {
     "title": "Réponse",
@@ -147,6 +151,17 @@
     "tryValues": "Essayer d'autres valeurs",
     "reset": "Revenir aux premières valeurs",
     "send": "Envoyer",
+    "sendChoice": "Envoyer mon choix",
+    "chooseMany": "Choisissez d’abord combien (au moins un).",
+    "howMany": "Combien : {title}",
+    "less": "Un de moins",
+    "more": "Un de plus",
+    "lessOf": "Un de moins : {title}",
+    "moreOf": "Un de plus : {title}",
+    "least": "Minimum : {n}",
+    "most": "Maximum : {n}",
+    "savePdf": "Imprimer ou enregistrer en PDF",
+    "share": "Partager",
     "sentShort": "Envoyé",
     "sent": "Votre réponse a déjà été envoyée.",
     "readOnly": "Vous ne pouvez répondre que dans la conversation elle-même.",
@@ -196,16 +211,23 @@
   "approval": {
     "title": "Autoriser : {title} ?",
     "allow": "Autoriser",
-    "site": "Autoriser {site} pour cette demande",
     "deny": "Refuser",
-    "always": "Toujours autoriser",
     "critical": "Les actions critiques demandent à chaque fois.",
     "status": {
       "approved": "Autorisé",
       "denied": "Refusé",
       "expired": "Expiré",
       "pending": "En attente"
-    }
+    },
+    "titleSeveral": "Autoriser : {title} ? (×{count})",
+    "allowAll": "Autoriser tout",
+    "request": "Jusqu’à la fin de cette requête",
+    "hour": "Pendant une heure",
+    "always": "Toujours",
+    "anyAddress": "Les autres choix concernent n’importe quelle adresse, quel que soit le site.",
+    "sameAction": "Les autres choix concernent chaque fois qu’il veut faire cela.",
+    "oneByOne": "Un par un",
+    "denyAll": "Refuser tout"
   },
   "inbox": {
     "approvals": "En attente de votre réponse",
@@ -305,5 +327,53 @@
     "useAddress": "Utiliser la nouvelle adresse",
     "untrusted": "Le serveur à {host} ne peut pas prouver qu’il est votre instance. Rien ne lui est envoyé tant qu’il ne le peut pas.",
     "signedOut": "Ce téléphone a été déconnecté de {host}. Appairez-le de nouveau pour continuer."
+  },
+  "filed": {
+    "moved": "Cela concerne autre chose, donc Bragnan l’a classé sous votre sujet « {title} ».",
+    "openedNew": "Cela concerne autre chose, donc Bragnan a ouvert un sujet pour cela : « {title} ».",
+    "joined": "Classé sous votre sujet « {title} ».",
+    "exists": "Vous avez déjà un sujet à ce propos, « {title} » : votre demande s’y trouve.",
+    "looksLike": "Cela ressemble à un autre de vos sujets : « {title} ».",
+    "looksNew": "Cela semble être un nouveau sujet.",
+    "putBack": "Remettre sous « {title} »",
+    "keepApart": "Lui donner son propre sujet",
+    "moveThere": "Déplacer là-bas",
+    "makeNew": "Ouvrir un sujet pour cela"
+  },
+  "private": {
+    "start": "Privé",
+    "about": {
+      "with_memory": "Bragnan répond avec ce qu’il sait de vous, et ne se souvient de rien de cette conversation.",
+      "blank": "Le modèle n’obtient rien à votre sujet : pas de nom, pas de mémoire, pas de fichiers, pas de calendrier. Bragnan ne se souvient de rien de cette conversation."
+    },
+    "goes": "La conversation est supprimée {time} après son dernier message.",
+    "limits": "Le fournisseur du modèle reçoit toujours vos messages. Ce que Bragnan crée ou envoie sur votre ordre reste, ainsi que les fichiers que vous joignez.",
+    "chip": {
+      "with_memory": "Privé",
+      "blank": "Privé, sans mémoire"
+    },
+    "leave": "Quitter cette conversation privée",
+    "deleteNow": "Supprimer maintenant",
+    "deleteSure": "Les messages, les étapes et les réponses sont définitivement supprimés. Ce qui fonctionne encore est arrêté."
+  },
+  "helpers": {
+    "title": "Aides au travail",
+    "count": "{count, plural, one {# aide} other {# aides}}",
+    "working": "{count, plural, one {# aide} other {# aides}}, {working} au travail",
+    "named": "Aide {number} · {goal}",
+    "nameless": "Aide {number}",
+    "state": {
+      "queued": "En attente de son tour",
+      "running": "Au travail",
+      "waiting_user": "En attente",
+      "paused": "En pause avec sa requête",
+      "succeeded": "Terminé",
+      "failed": "N’a pas terminé sa partie",
+      "cancelled": "Arrêté",
+      "stopping": "Arrêt…"
+    },
+    "stop": "Arrêter",
+    "stopOf": "Arrêter l’aide {number}",
+    "shown": "{shown} sur {total}, ceux au travail en premier"
   }
 }

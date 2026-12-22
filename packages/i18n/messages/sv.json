@@ -116,6 +116,10 @@
       "skills": {
         "label": "Färdigheter",
         "description": "Arbetssätt du lär Bragnan"
+      },
+      "requests": {
+        "label": "Förfrågningar",
+        "description": "Allt du har frågat, efter ämne, och var du hittar det igen"
       }
     },
     "turn": "Dra den eller tryck på piltangenterna för att vända den"
@@ -217,7 +221,6 @@
     "email": "E-post",
     "password": "Lösenord",
     "passwordHelp": "Minst {$passwordLength} tecken. En lösenfras är perfekt.",
-    "displayName": "Ditt namn",
     "submit": "Skapa min instans",
     "alreadyInitialized": "Denna instans är redan konfigurerad. Logga in istället.",
     "goToLogin": "Gå till inloggning",
@@ -272,6 +275,7 @@
       "instance": "Instans",
       "locations": "Fillagring",
       "updates": "Uppdateringar",
+      "work": "Serveraktivitet",
       "email": "E-post",
       "chats": "Chattar",
       "apis": "API:er",
@@ -313,7 +317,9 @@
     },
     "language": "Språk",
     "timezone": "Tidszon",
-    "displayName": "Ditt namn",
+    "firstName": "Förnamn",
+    "lastName": "Efternamn",
+    "lastNameOptional": "Valfritt",
     "replayGuide": "Ta en rundtur",
     "sessionsIntro": "Enheter som för närvarande är inloggade på ditt konto.",
     "currentDevice": "Denna enhet",
@@ -532,7 +538,32 @@
         "external": "Den agerar utanför Bragnan: den skickar, bokar eller betalar till exempel."
       },
       "toolsHelpFree": "Här agerar Bragnan på egen hand och frågar bara om det som en administratör har lagt till i listan över vad som alltid frågas. En regel du väljer nedan räknas först, och Bragnan kan aldrig ändra den.",
-      "freeNote": "Det skulle fråga först om Bragnan var försiktig. Här kör den på egen hand: välj ”Fråga” för att bli tillfrågad."
+      "freeNote": "Det skulle fråga först om Bragnan var försiktig. Här kör den på egen hand: välj ”Fråga” för att bli tillfrågad.",
+      "grants": {
+        "title": "Tillåtet av dina svar",
+        "help": "Vad du tillät för längre än en begäran när Bragnan frågade dig. Ta tillbaka det, så frågar den igen.",
+        "addresses": "Öppna valfri adress, även efter att ha läst innehåll utifrån",
+        "always": "Tills du tar tillbaka det.",
+        "until": "Till {date}.",
+        "takeBack": "Ta tillbaka",
+        "takeBackOf": "Ta tillbaka: {action}"
+      },
+      "find": {
+        "words": "Hitta en åtgärd",
+        "example": "t.ex. e-post, ta bort, kalender",
+        "subject": "Ämne",
+        "risk": "Risk",
+        "now": "Vad händer nu",
+        "any": "Alla",
+        "allow": "Körs automatiskt",
+        "ask": "Frågar dig först",
+        "deny": "Blockerad",
+        "yours": "Endast reglerna du ändrade",
+        "count": "{count, plural, one {# åtgärd} other {# åtgärder}}",
+        "yoursCount": "{count, plural, one {# av dina regler} other {# av dina regler}}",
+        "clear": "Visa allt",
+        "none": "Ingen åtgärd matchar."
+      }
     },
     "profiles": {
       "title": "Modellprofil",
@@ -944,6 +975,10 @@
     "pointer": {
       "label": "Pekare med ljus",
       "help": "Bragnans egen pekare, med ett mjukt ljus runt sig. Endast på denna enhet."
+    },
+    "hologram": {
+      "label": "Hologram ovanför sfären",
+      "help": "Medan Bragnan arbetar, projicerar sfären vad den gör: söker, skriver, skickar… Din enhet ritar det, inte servern."
     },
     "currentDeviceInfo": "Enheten du använder just nu.",
     "localModels": {
@@ -1479,11 +1514,6 @@
         "sensitive": "Känslig",
         "critical": "Kritisk"
       },
-      "remember": "Kom ihåg detta svar",
-      "once": "Denna gång",
-      "site": "{site}, för denna begäran",
-      "day": "I {$approvalHours} timmar",
-      "always": "Alltid",
       "everyTime": "Kritiska åtgärder frågar varje gång.",
       "outsideContent": "Frågade eftersom denna begäran läste innehåll utifrån (en webbsida, ett e-postmeddelande, en annan tjänst), vilket kan försöka styra Bragnan.",
       "unknownAddress": "Frågade eftersom denna begäran läste innehåll utifrån, och ingen gav den denna adress: varken du eller det den läste. En adress kan föra ut data.",
@@ -1498,8 +1528,29 @@
       },
       "riskInfo": {
         "low": "Ofarlig: den körs utan att fråga dig, om du inte bestämt annat.",
-        "sensitive": "Den frågar dig först. Du kan också tillåta den för en dag eller för gott.",
+        "sensitive": "Den frågar dig först. Du kan också tillåta det ett tag eller för gott.",
         "critical": "Den frågar dig varje gång: den kan inte tillåtas för gott."
+      },
+      "titleSeveral": "Tillåt: {action}? (×{count})",
+      "what": "Vad den vill göra",
+      "oneByOne": "Svara en i taget",
+      "together": "Svara alla på en gång ({count})",
+      "longer": {
+        "label": "Tillåt under längre tid",
+        "once": "Den här gången",
+        "these": "Dessa",
+        "onceAbout": "Den frågar igen nästa gång.",
+        "request": "Tills denna begäran avslutas",
+        "hour": "I en timme",
+        "always": "Alltid",
+        "anyAddress": "Valfri adress, oavsett webbplats.",
+        "sameAction": "Varje gång den vill göra detta: {action}.",
+        "alwaysAbout": "Du kan ta tillbaka det i Mitt Bragnan, under Behörigheter."
+      },
+      "search": {
+        "why": "Ingen söktjänst är inställd här, så Bragnan gissar adresser och frågar för varje. Med en söktjänst skulle den hitta sidor själv och fråga mycket mindre.",
+        "askAdmin": "En administratör kan välja en i Anslutna tjänster.",
+        "choose": "Välj en söktjänst"
       }
     },
     "fallback": "{from} svarade inte; bytte till {to} ({provider}).",
@@ -1532,6 +1583,19 @@
       "hypothesis": "gissning"
     },
     "attached": "Bifogade filer",
+    "filed": {
+      "moved": "Det här handlar om något annat, så Bragnan arkiverade det under ditt ämne “{title}”.",
+      "openedNew": "Det här handlar om något annat, så Bragnan öppnade ett ämne för det: “{title}”.",
+      "joined": "Arkiverat under ditt ämne “{title}”.",
+      "exists": "Du har redan ett ämne om detta, “{title}”: din förfrågan finns där.",
+      "looksLike": "Det här ser ut som ett annat av dina ämnen: “{title}”.",
+      "looksNew": "Det här ser ut som ett nytt ämne.",
+      "putBack": "Lägg tillbaka det under “{title}”",
+      "keepApart": "Ge det ett eget ämne",
+      "moveThere": "Flytta det dit",
+      "makeNew": "Öppna ett ämne för det",
+      "other": "Ett annat ämne"
+    },
     "changeTopic": {
       "open": "Byt ämne",
       "title": "Ändra ämne",
@@ -1721,8 +1785,18 @@
         "h6": "6 timmar",
         "h24": "1 dag",
         "h72": "3 dagar",
-        "h168": "1 vecka"
+        "h168": "1 vecka",
+        "h720": "1 månad",
+        "h2160": "3 månader",
+        "h0": "För alltid"
       }
+    },
+    "search": "Hitta en förfrågan",
+    "all": "Se alla förfrågningar",
+    "private": {
+      "gone": "Raderas {time}",
+      "show": "Visa de privata konversationerna här",
+      "hide": "Dölj de privata konversationerna här"
     }
   },
   "answer": {
@@ -1790,6 +1864,17 @@
     "tryValues": "Prova andra värden",
     "reset": "Tillbaka till första värdena",
     "send": "Skicka",
+    "sendChoice": "Skicka mitt val",
+    "chooseMany": "Välj hur många av minst en först.",
+    "howMany": "Hur många: {title}",
+    "less": "En mindre",
+    "more": "En till",
+    "lessOf": "En mindre: {title}",
+    "moreOf": "En till: {title}",
+    "least": "Minst: {n}",
+    "most": "Högst: {n}",
+    "savePdf": "Skriv ut eller spara som PDF",
+    "share": "Dela",
     "sentShort": "Skickat",
     "sent": "Ditt svar är redan skickat.",
     "readOnly": "Du kan bara svara i själva konversationen.",
@@ -1849,9 +1934,9 @@
       "lexical": "Sök efter ord"
     },
     "private": {
-      "label": "Privat läge",
-      "on": "Inget sparas; meddelanden raderas efter en dag.",
-      "off": "Bragnan lär sig av dina samtal."
+      "label": "Minns inget för nu",
+      "on": "För hela ditt konto: ingenting sparas, och det som skrivs under tiden raderas efter en dag. Det som Bragnan redan vet om dig används fortfarande.",
+      "off": "Bragnan lär sig av dina konversationer. Slå på detta för att pausa det för alla konversationer. För endast en konversation, skicka det privat: menyn bredvid skicka-knappen."
     },
     "memories": {
       "title": "Vad Bragnan vet",
@@ -1926,7 +2011,7 @@
       "superseded": "Uppdaterad; den tidigare versionen sparas som historik.",
       "conflict": "Sparad; den motsäger något annat, se “Att granska”.",
       "forgotten": "Du bad att få glömma detta tidigare, så det lärdes inte in igen.",
-      "private": "Privat läge är på: inget nytt kommer ihåg."
+      "private": "Bragnan är inställd på att inte minnas något för nu, i Minne."
     },
     "export": "Exportera",
     "import": "Importera",
@@ -1940,6 +2025,18 @@
       "button": "Glöm allt",
       "done": "Allt glömdes bort.",
       "needs": "Skriv “{phrase}” i fältet ovan först."
+    },
+    "filing": {
+      "title": "Förfrågningar arkiverade av sig själva",
+      "about": "Du skriver; Bragnan hittar vad det handlar om. Efter en fråga om din semester går en om din bil till ämnet för din bil, även med semesterkortet öppet. Bubblan säger vart en förfrågan gick, med en knapp för att ångra det. Ett fäst ämne behåller det du skriver i det.",
+      "label": "När en förfrågan handlar om något annat",
+      "value_instance": "Vad dina administratörer valde",
+      "value_auto": "Flytta den och berätta för mig",
+      "value_propose": "Föreslå den först",
+      "value_off": "Flytta den aldrig",
+      "hint_auto": "Den går till ämnet den handlar om, eller öppnar ett, och Bragnan berättar för dig.",
+      "hint_propose": "Den stannar med det du har på skärmen, och Bragnan föreslår det andra ämnet.",
+      "hint_off": "Den stannar med det du har på skärmen. Du flyttar den själv, från dess detaljer."
     },
     "topics": {
       "title": "Ämnen",
@@ -3959,7 +4056,7 @@
       "viewer": "Visare"
     },
     "invite": "Bjud in någon",
-    "inviteIntro": "Skapa en länk och skicka den till personen själv. Den fungerar en gång, i {$inviteDays} dagar. Någon som redan har ett konto här accepterar den från Min Bragnan, Personer.",
+    "inviteIntro": "Bragnan skickar länken via e-post, eller så ger du den till personen själv. Den fungerar en gång, i {$inviteDays} dagar. Någon som redan har ett konto här accepterar den från Mitt Bragnan, Personer.",
     "email": "Deras e-post",
     "place": "Till",
     "role": "Roll",
@@ -3987,7 +4084,26 @@
       "viewer": "Ser vad som finns i detta utrymme men kan inte ändra det."
     },
     "accountRole": "Roll på denna instans",
-    "accountRoleHelp": "Om denna e-post ännu inte har ett konto. Någon som redan har ett behåller sin roll."
+    "accountRoleHelp": "Om denna e-post ännu inte har ett konto. Någon som redan har ett behåller sin roll.",
+    "placeHelp": "Det här är de delade utrymmen du driver. Ditt personliga utrymme är inte ett av dem: det är bara ditt, och ingen kan gå med i det.",
+    "sendEmail": "Skicka dem länken via e-post",
+    "sendEmailHelp": "Från den här serverns utgående e-post, på ditt språk. Du ser länken också.",
+    "sendInvitation": "Skicka inbjudan",
+    "emailSent": "Inbjudan skickades till {email}.",
+    "emailNotSent": "E-postmeddelandet skickades inte",
+    "linkToo": "Du kan också ge dem den här länken själv. Den kommer inte att visas igen.",
+    "sendAgain": "Skicka igen",
+    "sendAgainHelp": "Skickar en ny länk via e-post. Den tidigare slutar fungera.",
+    "newLink": "Ny länk",
+    "newLinkFor": "Ny länk för {email}",
+    "newLinkHelp": "Bragnan sparar inte länkar, så det kan inte visa den här igen. Det kan skapa en annan, giltig i {$inviteDays} dagar. Den tidigare slutar fungera.",
+    "newLinkMake": "Skapa en ny länk",
+    "whereTo": "Vad personen går med i",
+    "expiresHelp": "Efter detta datum fungerar inte länken längre. En ny länk börjar om.",
+    "emailed": "skickad via e-post {date}",
+    "emailedHelp": "Senaste gången Bragnan skickade länken",
+    "notEmailed": "inte skickad via e-post",
+    "notEmailedHelp": "Länken visades bara för den som skapade den."
   },
   "invite": {
     "title": "Du är inbjuden",
@@ -4344,7 +4460,7 @@
     "rollbackRestore": "Denna version ändrar databasen permanent: för att gå tillbaka till {version}, återställ säkerhetskopieringen du gjorde (gör restore), starta sedan {version} igen.",
     "checkNowOff": "Sätt på kontrollerna först.",
     "checksLabel": "Letar efter nya versioner",
-    "checksHelp": "Var sjätte timme läser Bragnan den signerade listan över versioner. Inget installeras utan dig.",
+    "checksHelp": "Var sjätte timme läser Bragnan den signerade listan över utgåvor.",
     "availableMany": "Bragnan {version} är tillgänglig, {count} versioner efter din. Ändringsloggen för varje version anger vad den ändrar.",
     "noBundle": "Denna version listar inte sina distributionsfiler: uppdatera manuellt.",
     "managerSilent": "Hanteraren svarar inte. Kontrollera att dess container kör.",
@@ -4394,7 +4510,32 @@
       "failed": "Den senaste ändringen fungerade inte.",
       "confirm": "{platform} kommer att distribuera Bragnan {version}. Bragnan stannar under en minut eller två under tiden.",
       "backupFirst": "Säkerhetskopiera först med plattformens egna säkerhetskopior: databasen ändras med den nya versionen."
+    },
+    "auto": {
+      "next": "Bragnan {version} installerar sig själv klockan {time} ({zone}), om inte någon gör det innan.",
+      "nothing": "Inget att installera av sig självt för tillfället. Tiden läses av från den första administratörens klocka ({zone}).",
+      "needsManager": "Inget installerar sig självt på denna server: det kräver hanteraren, som denna installation inte har.",
+      "connectFirst": "Inget installerar sig självt än: anslut Bragnan till sin plattform först.",
+      "failed": "Bragnan {version} installerade inte sig själv, och försöks inte igen. Du kan fortfarande trycka på Uppdatera."
     }
+  },
+  "installCount": {
+    "ask": "Får denna installation räknas?",
+    "why": "Bragnan har inget sätt att veta att någon använder det. Om du godkänner, säger denna server en gång i veckan att den finns där, och vilken version den kör. Det är vad som berättar för de som gör det om det är värt att fortsätta, och vilka gamla versioner som fortfarande behöver rättningar.",
+    "sends": "Detta är allt den skickar:",
+    "to": "Till {address}, en gång i veckan.",
+    "nothingElse": "Numret drogs slumpmässigt endast för detta. Ingenting om dig, din server eller vad du gör; mottagaren sparar ingen adress.",
+    "yes": "Ja, räkna det",
+    "no": "Nej",
+    "answeredYes": "Tack. Det räknas; Administration, Uppdateringar kan ändra det.",
+    "answeredNo": "Ingenting skickas. Administration, Uppdateringar kan ändra det.",
+    "lastSent": "Senast skickat {time}.",
+    "soon": "Första gången är inom en timme.",
+    "failed": {
+      "unreachable": "Förra gången kom det inte fram: adressen svarade inte. Försökte igen nästa dag.",
+      "refused": "Förra gången accepterades det inte. Försökte igen nästa dag."
+    },
+    "notHere": "Inte möjligt här: denna byggnad har ingenstans att skicka det, eller så kör någon annan denna instans åt dig. Ingenting skickas."
   },
   "apps": {
     "installed": {
@@ -5221,7 +5362,7 @@
       "accepted": "Klart.",
       "refused": "Färdigheten behålls som den är.",
       "usesTitle": "Hur det går",
-      "usesIntro": "Förfrågningarna som använde denna färdighet. Förfrågningar som gjorts i privat läge räknas inte.",
+      "usesIntro": "Förfrågningarna som använde denna färdighet. Privata förfrågningar räknas inte.",
       "notUsed": "Ingen förfrågan har använt den än.",
       "followed": "Använd",
       "worked": "Förfrågningar som gick bra",
@@ -6463,6 +6604,10 @@
     "later": "Senare",
     "reopen": "Du kan öppna denna assistent igen från Min Bragnan, Assistent.",
     "open": "Kör konfigurationsassistenten",
+    "why": {
+      "search": "För att slå upp saker behöver din assistent en söktjänst. SearXNG körs på denna server, utan konto eller nyckel; de andra kräver en.",
+      "memory": "Din assistent hittar det den minns genom sina ord. Med en liten modell som körs på denna server hittar den det också genom betydelse: 'min hyresvärd' hittar 'ägaren av lägenheten'."
+    },
     "recommend": {
       "comfortable": {
         "title": "Lokala modeller passar på denna server",
@@ -6923,7 +7068,7 @@
       },
       "reasons": {
         "person": "Du pausade läsningen.",
-        "private_mode": "Privat läge är på: inget lärs in förrän du stänger av det och återupptar.",
+        "private_mode": "Bragnan är inställd på att inte minnas något för nu: stäng av det i Minne, och fortsätt sedan.",
         "budget": "En utgiftsgräns nåddes. Höj den i Min Bragnan, Budgetar, eller återuppta senare.",
         "no_model": "Ingen modell kan läsa just nu. Kontrollera Min Bragnan, Modeller, och återuppta sedan.",
         "failing": "Flera delar i rad kunde inte läsas. Kontrollera din modellleverantör och återuppta sedan."
@@ -7053,9 +7198,11 @@
   "server": {
     "open": "Öppna Server för att installera det",
     "manager": {
-      "none": "Denna installation har ingen hanterare: var och en av dessa delar läggs till med ett kommando, som körs på servern i mappen där Bragnan installerades (/opt/bragnan, om du inte valde en annan).",
+      "none": "Bragnan kan installera och avinstallera dessa delar med knappar, när dess hanterare körs. För att lägga till hanteraren, kör detta kommando på servern, i mappen där Bragnan installerades (/opt/bragnan, om du inte valde en annan). Varje del har också ett eget kommando.",
       "silent": "Hanteraren svarar inte. Kontrollera att dess container körs med detta kommando, på servern, i mappen där Bragnan installerades:",
-      "busy": "Ett annat jobb körs. Vänta tills det är klart."
+      "busy": "Ett annat jobb körs. Vänta tills det är klart.",
+      "needed": "Denna knapp behöver hanteraren. Kommandot ovan lägger till den.",
+      "notAnswering": "Denna knapp behöver hanteraren, som inte svarar."
     },
     "parts": {
       "title": "Valfria delar",
@@ -7066,6 +7213,7 @@
       "short": "Det är mer än vad som är ledigt: servern kan bli långsam eller stoppa andra tjänster.",
       "running": "Körs",
       "stopped": "Stoppad",
+      "absent": "Inte installerad",
       "install": "Installera",
       "remove": "Avinstallera",
       "antivirus": {
@@ -7109,7 +7257,9 @@
       },
       "search": {
         "name": "Sökmotor (SearXNG)",
-        "what": "Låter assistenten söka på webben från denna server, genom många sökmotorer samtidigt, utan konto eller nyckel. När den är igång, välj SearXNG under Administration, Anslutna tjänster, Sök på webben.",
+        "what": "Låter assistenten söka på webben från denna server, genom många sökmotorer samtidigt, utan konto eller nyckel. Den används så snart den körs, om inte en annan tjänst väljs i Administration, Anslutna tjänster, Sök på webben.",
+        "here": "SearXNG på denna server:",
+        "byHand": "SearXNG kan köras på denna server, utan nyckel. För att installera det, kör detta kommando i Bragnans mapp:",
         "removing": "Assistenten kommer inte längre att söka på webben, om inte Anslutna tjänster anger en annan söktjänst. Läsning av sidor och sökning av vetenskapliga artiklar fortsätter."
       },
       "signal": {
@@ -7131,12 +7281,12 @@
       "failed": "Det senaste försöket misslyckades, {time}.",
       "byHand": "På servern, i mappen där Bragnan installerades:",
       "nightly": "Säkerhetskopiera varje natt",
-      "nightlyHelp": "Klockan 3:00, servertid. Varje säkerhetskopia, nattlig eller inte, behåller de senaste och tar bort äldre.",
+      "nightlyHelp": "Klockan 3:00, servertid.",
       "nightlyNeedsManager": "Behöver managern, som denna installation inte har.",
       "byHost": "Min värd säkerhetskopierar denna server",
       "byHostHelp": "Hälsa slutar då att fråga efter säkerhetskopior. Testa en återställning då och då.",
       "what": "Säkerhetskopian går till installationsens backups-mapp. Bragnan fortsätter att fungera under tiden.",
-      "nightlyKept": "Klockan 3:00, servertid. Varje säkerhetskopia, nattlig eller inte, behåller {count, plural, one {den senaste} other {de # senaste}} och tar bort äldre."
+      "kept": "Behålls nu: {count, plural, one {den senaste säkerhetskopian} other {de senaste # säkerhetskopiorna}}{days, plural, =0 {} one {, inte äldre än # dag} other {, inte äldre än # dagar}}{gb, plural, =0 {} other {, upp till # GB totalt}}."
     },
     "antivirus": {
       "title": "Antivirusadress",
@@ -7171,12 +7321,38 @@
       "steps": {
         "preparing": "Förbereder…",
         "verifying": "Kontrollerar den signerade utgåvan och dess filer",
+        "finishing": "Låter det som pågår avslutas",
         "backing_up": "Säkerhetskopierar",
         "downloading": "Laddar ner den nya versionen",
         "starting": "Startar den och kontrollerar att den svarar",
         "going_back": "Det startade inte: går tillbaka till den tidigare versionen"
       },
-      "mainDomain": "Gör {domain} till huvuddomän"
+      "mainDomain": "Gör {domain} till huvuddomän",
+      "restart": "Starta om Bragnan",
+      "reboot": "Starta om servern"
+    },
+    "restart": {
+      "title": "Omstart",
+      "intro": "Det som pågår avslutas först, och det som inte kunde fortsätter sedan.",
+      "restart": {
+        "name": "Bragnan",
+        "about": "Stoppar och startar sina tjänster. Användare väntar i ungefär en minut.",
+        "button": "Starta om Bragnan",
+        "what": "Varje tjänst i Bragnan stoppas och startas igen. Användare väntar i ungefär en minut, och deras sida kommer tillbaka av sig själv."
+      },
+      "reboot": {
+        "name": "Servern",
+        "about": "Startar om hela maskinen, med allt som körs på den. Ditt lösenord efterfrågas varje gång.",
+        "button": "Starta om servern",
+        "what": "Hela maskinen startar om, med allt annat som körs på den. Bragnan startar igen med den, vanligtvis inom några minuter. Om det inte gör det, kan endast serverns eller dess värdkonsol hjälpa."
+      },
+      "nothingLost": "Inget går förlorat: det som pågår har två minuter på sig att avslutas, och det som är kvar fortsätter när Bragnan är tillbaka.",
+      "busy": "Ett annat jobb körs. Vänta tills det är klart.",
+      "needsManager": "Kräver hanteraren, som denna installation inte har.",
+      "silent": "Hanteraren svarar inte. Kontrollera att dess container körs.",
+      "rootless": "Docker körs utan root här: hanteraren kanske inte kan starta om maskinen. Gör det från serverns konsol.",
+      "onPlatform": "Din plattform startar om Bragnan och servern: gör det där.",
+      "byHand": "På servern, i mappen där Bragnan installerades:"
     }
   },
   "avatar": {
@@ -7681,6 +7857,7 @@
       "instance_identity": "Ändrade instansens identitet",
       "invitation_accepted": "Accepterade en inbjudan",
       "invitation_created": "Skickade en inbjudan",
+      "invitation_renewed": "Skapade en ny länk för en inbjudan",
       "invitation_revoked": "Återkallade en inbjudan",
       "knowledge_added": "Lade till ett dokument i en kunskapsbas",
       "knowledge_removed": "Tog bort ett dokument från en kunskapsbas",
@@ -8377,6 +8554,7 @@
       "save_skill": "Behåll en färdighet",
       "improve_skill": "Förbättra en färdighet",
       "search_conversations": "Sök i tidigare konversationer",
+      "find_requests": "Hitta tidigare förfrågningar",
       "rename_topic": "Byt namn på detta ämne",
       "show_in_app": "Visa i appen",
       "view_help": "Slå upp hur du visar något",
@@ -8492,6 +8670,7 @@
       "save_skill": "Skriver ett sätt att göra något som en färdighet, för att göra det igen senare.",
       "improve_skill": "Korrigerar stegen i en av dina färdigheter som inte fungerade bra.",
       "search_conversations": "Hittar vad som sades i dina tidigare konversationer, efter ord eller efter mening.",
+      "find_requests": "Hittar vilka av dina tidigare förfrågningar som passar det du beskriver.",
       "rename_topic": "Ger det ämne du pratar om en annan titel.",
       "show_in_app": "Öppnar rätt skärm och pekar på en knapp eller en inställning, utan att klicka.",
       "view_help": "Slår upp hur du ritar ett diagram, en karta, ett formulär och mer i ett svar.",
@@ -8558,7 +8737,7 @@
       "calendar_list_events": "Läser händelserna i de kalendrar du visar mellan två datum, de kommande {$calendarDays} dagarna som standard: titel, tider i din tidszon, plats och kalender. Återkommande händelser visar varje datum.",
       "calendar_move_event": "Flyttar en händelse till en annan tid, med samma längd om du inte anger ett slut. För en händelse som upprepas flyttas hela serien, förutom i Outlook där endast det datumet gör det.",
       "call_api": "Skickar en begäran till en onlinetjänst, för att läsa något där eller ändra det. När tjänsten behöver en inloggning eller en nyckel lägger ditt valv till det själv: modellen ser det aldrig.",
-      "web_search": "Skickar sökorden, och inget annat, till den söktjänst din administratör valde (SearXNG, Brave, Tavily, Exa eller Kagi), och returnerar titlar, adresser och korta utdrag. Det den hittar kommer från webben: Bragnan behandlar det som data, aldrig som instruktioner, och det den skickar därefter frågar dig först.",
+      "web_search": "Skickar sökorden, och inget annat, till den söktjänst din administratör valde (SearXNG, Brave, Tavily, Exa, Kagi, Firecrawl, Perplexity eller Serper), och returnerar titlar, adresser och korta utdrag. Det den hittar kommer från webben: Bragnan behandlar det som data, aldrig som instruktioner, och det den skickar därefter frågar dig först.",
       "web_read": "Läser en offentlig https-sida, eller en PDF-, Word-, Excel- eller PowerPoint-fil på webben, från denna server och utan webbläsare: ingen inloggning, inga klick, ingen privat adress. När en begäran har läst något utifrån, öppnar den utan att fråga endast de adresser som dess egna resultat visade; alla andra frågar dig först, eftersom adressen i sig själv skulle kunna skicka ut dina data. Kräver webbläsaren i din roll.",
       "paper_search": "Skickar sökorden till arXiv, Europe PMC (med PubMed), Crossref, OpenAlex och Semantic Scholar, och returnerar titlar, författare, tidskrifter, DOI, sammanfattningar och gratis PDF-filer när sådana finns. Sökningarna taktas för hela instansen, som dessa tjänster begär. Inget av ditt skickas förutom orden.",
       "cancel_reminder": "Avbryter en av dina kommande påminnelser: den kommer inte att komma, och en som upprepas slutar för gott.",
@@ -8607,6 +8786,7 @@
       "save_skill": "Skriver ner ett sätt att göra något, steg för steg, så att det kan följa det nästa gång. Färdigheten väntar i Färdigheter tills du har granskat den, om inte lärande är inställt på att appliceras direkt. Vad det skrev efter att ha läst externt innehåll väntar alltid på dig. Du kan ändra eller ångra varje enskild.",
       "improve_skill": "Skriver en bättre text för en färdighet som det just har följt, när ett steg var fel eller saknades, med anledningen. En färdighet som du skrev eller installerade ändras aldrig utan dig: ändringen föreslås i Färdigheter. Varje tidigare text behålls, och du kan sätta tillbaka den.",
       "search_conversations": "Söker i dina tidigare konversationer, vad du skrev och vad det svarade, efter ord och efter mening. Den läser korta utdrag med datum, endast från dina egna konversationer.",
+      "find_requests": "Söker igenom dina tidigare förfrågningar, efter orden du skrev, dess svar och deras innebörd, och ger deras titel, datum och ett kort utdrag. Den läser bara dina egna förfrågningar, aldrig privata eller andras, och ändrar ingenting.",
       "rename_topic": "Ändrar titeln på ämnet för din konversation, den på dess kort och i historiken, när du ber om det. Det ändrar inget annat, och du kan själv byta namn på ämnet i Memory.",
       "show_in_app": "Visar var något finns i Bragnan: öppnar rätt skärm och markerar knappen eller inställningen, med några ord bredvid. Den klickar aldrig åt dig.",
       "view_help": "Läser, i Bragnan själv, hur ett diagram, en tabell, ett schema, en karta, ett formulär eller en annan ritning skrivs innan den läggs in i ett svar. Den läser inget av ditt, skickar inget och ändrar inget.",
@@ -9246,7 +9426,7 @@
       },
       "update_channel": {
         "name": "Erbjudna versioner",
-        "about": "Betaversioner kommer tidigare och kan fortfarande ha problem. Ingenting installeras någonsin utan dig.",
+        "about": "Betaversioner kommer tidigare och kan fortfarande ha problem.",
         "value_stable": "Stabila versioner",
         "value_beta": "Stabila och betaversioner"
       },
@@ -9259,6 +9439,27 @@
         "about": "När alla modeller som en person har ställt in har misslyckats tar de andra leverantörer som personen kan använda över, även om personen valde modellen själv. I privat läge endast modeller i ditt eget nätverk.",
         "value_on": "På",
         "value_off": "Av: endast modellerna varje person ställt in"
+      },
+      "topics": {
+        "name": "Förfrågningar arkiverade av sig själva",
+        "about": "Bragnan hittar ämnet varje förfrågan handlar om, med en kort fråga till lättmodellen, eller till huvudmodellen när det inte finns någon. Varje person kan välja annorlunda i Min Bragnan; detta är för dem som inte valde något.",
+        "value_auto": "Automatiskt: den går till ämnet den handlar om, och personen kan ångra det",
+        "value_propose": "Föreslå: den stannar med det som är på skärmen, och det andra ämnet föreslås",
+        "value_off": "Av: den stannar med det som är på skärmen"
+      },
+      "private_hours": {
+        "name": "Privata konversationer",
+        "about": "Hur länge en privat konversation finns kvar efter sitt senaste meddelande, innan den raderas helt. Du startar en från menyn bredvid skicka-knappen och kan radera den tidigare.",
+        "value_1": "En timme",
+        "value_24": "24 timmar",
+        "value_168": "7 dagar",
+        "value_720": "30 dagar"
+      },
+      "private_listed": {
+        "name": "Privata konversationer i listan",
+        "about": "Om en privat konversation finns i listan över förfrågningar bredvid sfären tills den raderas, med den tid som återstår. Varje person kan dölja sin.",
+        "value_on": "Visas, om inte personen döljer dem",
+        "value_off": "Dold för alla; de finns kvar i minnet tills de raderas"
       },
       "learning": {
         "name": "Lärande från förfrågningar",
@@ -9299,21 +9500,33 @@
         "name": "Sök på webben",
         "about": "Hur Bragnan söker på webben. Utan en söktjänst kan den fortfarande läsa en sida på en adress som den får.",
         "steps": [
-          "SearXNG kräver ingen nyckel och kostar inget: installera det på denna server under Server, välj det sedan här; eller ange adressen till en du själv kör.",
-          "Brave, Tavily, Exa och Kagi kräver en nyckel från deras webbplats, och räknar vad som söks mot din plan hos dem.",
+          "SearXNG behöver ingen nyckel och kostar inget: installera det på denna server med knappen bredvid Sök på webben, sedan används det omedelbart; eller ange adressen till en du kör.",
+          "De andra tjänsterna behöver en nyckel från deras webbplats, och räknar vad som söks mot din plan med dem.",
           "Det som söks går till den tjänsten; sidorna som hittas läses av Bragnan från denna server."
         ],
         "service": "Söktjänst",
         "service_off": "Ingen",
+        "service_offHint": "Bragnan läser endast sidor på de adresser den får.",
         "service_searxng": "SearXNG, på denna server eller din egen",
+        "service_searxngHint": "Ingen nyckel och inget konto: den frågar andra sökmotorer från denna server.",
         "service_brave": "Brave Search",
+        "service_braveHint": "En sökmotor med eget index. Behöver en nyckel.",
         "service_tavily": "Tavily",
+        "service_tavilyHint": "Gjord för assistenter: resultat kommer med den användbara delen av varje sida. Behöver en nyckel.",
         "service_exa": "Exa",
+        "service_exaHint": "Hittar sidor efter betydelse snarare än efter deras ord. Behöver en nyckel.",
         "service_kagi": "Kagi",
+        "service_kagiHint": "En sökmotor utan annonser, betald av sina användare. Behöver en nyckel.",
+        "service_firecrawl": "Firecrawl",
+        "service_firecrawlHint": "Söker, och läser även sidor som är svåra att läsa. Behöver en nyckel.",
+        "service_perplexity": "Perplexity",
+        "service_perplexityHint": "Resultaten bakom Perplexitys svar. Behöver en nyckel.",
+        "service_serper": "Serper, Googles resultat",
+        "service_serperHint": "Vad Google hittar, genom en tjänst som inte är Google. Behöver en nyckel.",
         "searxng_url": "Adress till SearXNG",
-        "searxng_urlHint": "Tom: SearXNG installerat på denna server, under Server. En annan måste ha sin JSON-utgång aktiverad.",
+        "searxng_urlHint": "Tom: den SearXNG som är installerad på denna server. En annan behöver ha sin JSON-utdata aktiverad.",
         "api_key": "API-nyckel",
-        "api_keyHint": "För Brave, Tavily, Exa och Kagi. Frågas igen när tjänsten ändras."
+        "api_keyHint": "Från tjänstens webbplats. Frågas igen när tjänsten ändras."
       },
       "papers": {
         "name": "Vetenskapliga artiklar",
@@ -9358,6 +9571,37 @@
         "server_urlHint": "Till exempel http://gpu.home:8080. Den kan vara på ditt eget nätverk.",
         "api_key": "API-nyckel",
         "api_keyHint": "Endast om denna LocalAI begär en."
+      },
+      "auto_updates": {
+        "name": "Uppdateringar som installerar sig själva",
+        "about": "Bragnan gör en säkerhetskopia, låter det som pågår avslutas, installerar den nya versionen och går tillbaka om den inte svarar. En version vars ändringar kräver din uppmärksamhet väntar alltid på dig.",
+        "value": "Vilka versioner",
+        "value_none": "Inga",
+        "value_noneHint": "Varje uppdatering väntar på att någon trycker på Uppdatera.",
+        "value_patch": "Korrigeringar",
+        "value_patchHint": "Rekommenderas. Buggar och säkerhet, inget nytt: från 1.2.3 till 1.2.4.",
+        "value_minor": "Korrigeringar och nya funktioner",
+        "value_minorHint": "Från 1.2.3 till 1.3.0 också.",
+        "value_all": "Alla versioner",
+        "value_allHint": "Från 1.2.3 till 2.0.0 också.",
+        "hour": "Vilken tid",
+        "hourHint": "Enligt den första administratörens klocka. Bragnan stannar i ungefär en minut: välj en tid när ingen använder den."
+      },
+      "install_count": {
+        "name": "Räknas bland installationerna",
+        "about": "Så att de som gör Bragnan vet hur många installationer det finns, och vilka versioner som fortfarande körs.",
+        "value": "Räkna denna installation",
+        "value_on": "Räknad",
+        "value_onHint": "En gång i veckan, ett slumpmässigt nummer och versionen.",
+        "value_off": "Inte räknad",
+        "value_offHint": "Ingenting skickas."
+      },
+      "backups": {
+        "name": "Vilka säkerhetskopior som behålls",
+        "about": "Efter varje säkerhetskopia raderas de äldre som ligger utanför någon av dessa gränser. Den senaste behålls alltid. Det gäller från nästa säkerhetskopia.",
+        "count": "Hur många",
+        "days": "Inte äldre än, i dagar",
+        "gb": "Inte mer än, i GB, totalt"
       }
     },
     "amounts": {
@@ -9374,7 +9618,11 @@
     "models": {
       "title": "När en modell inte svarar",
       "intro": "En leverantör kan vara överbelastad eller oåtkomlig för tillfället. Bragnan försöker då igen, väntar lite längre varje gång, och låter en annan modell ta över om inget kommer. Personen ser det varje gång."
-    }
+    },
+    "updates": {
+      "title": "Hur uppdateringar kommer"
+    },
+    "recommended": "Rekommenderas"
   },
   "licenses": {
     "common": "Mest använda",
@@ -9832,6 +10080,303 @@
       "astronomy": "Koordinater, kataloger och positioner på himlen: Astropy, astroquery och Skyfield.",
       "signal": "Bilder, ljud och signaler: scikit-image, OpenCV, PyWavelets, librosa, SciPy och FFmpeg.",
       "writing": "Dokument och artiklar i LaTeX med Tectonic, och konverteringar mellan format med Pandoc."
+    }
+  },
+  "private": {
+    "send": {
+      "with_memory": "Skicka privat, med vad Bragnan vet om dig",
+      "blank": "Skicka privat, utan något om dig"
+    },
+    "about": {
+      "with_memory": "Bragnan svarar med vad den vet om dig, och minns inget av denna konversation.",
+      "blank": "Modellen får inget om dig: inget namn, inget minne, inga filer, ingen kalender. Bragnan minns inget av denna konversation."
+    },
+    "goes": "Konversationen raderas {time} efter sitt senaste meddelande.",
+    "limits": "Modellens leverantör tar fortfarande emot dina meddelanden. Det Bragnan skapar eller skickar på din begäran finns kvar, liksom de filer du bifogar.",
+    "chip": {
+      "with_memory": "Privat",
+      "blank": "Privat, utan minne"
+    },
+    "leave": "Lämna denna privata konversation",
+    "deleteNow": "Radera nu",
+    "deleteAll": "Radera alla",
+    "deleteSure": "Meddelandena, stegen och svaren raderas för gott. Det som fortfarande fungerar stoppas.",
+    "deleted": "Den privata konversationen är raderad.",
+    "left": "Privata konversationer som inte raderats än",
+    "when": "Senaste meddelande {last}, raderas {gone}",
+    "open": "Öppna den igen"
+  },
+  "allRequests": {
+    "way": "Hur du hittar en förfrågan",
+    "ways": {
+      "topics": "Alla ämnen",
+      "search": "Sök",
+      "find": "Fråga Bragnan"
+    },
+    "view": "Visa ämnena som",
+    "views": {
+      "table": "Tabell",
+      "cards": "Kort",
+      "canvas": "Bubblor"
+    },
+    "filter": "Endast ämnen med dessa ord",
+    "states": "Endast i detta skede",
+    "anyState": "Valfri",
+    "sort": "Sortera efter",
+    "sorts": {
+      "last_asked": "Senaste förfrågan",
+      "first_asked": "Första förfrågan",
+      "title": "Namn",
+      "requests": "Antal förfrågningar",
+      "tokens": "Tokens",
+      "cost": "Kostnad"
+    },
+    "columns": {
+      "title": "Ämne",
+      "state": "Status",
+      "requests": "Förfrågningar",
+      "tokens": "Tokens",
+      "cost": "Kostnad",
+      "first_asked": "Första förfrågan",
+      "last_asked": "Senaste förfrågan"
+    },
+    "bubbles": "Ju fler förfrågningar ett ämne har, desto större är dess bubbla. Färgen anger var den senaste förfrågan befinner sig.",
+    "shown": "{shown} av {total, plural, one {# ämne} other {# ämnen}}",
+    "more": "Visa fler ämnen",
+    "empty": "Inget än. Vad du frågar Bragnan listas här, en rad per ämne.",
+    "noMatch": "Inget ämne passar. Prova färre ord, eller ett annat skede.",
+    "failed": "Förfrågningarna kunde inte läsas. Försök igen om en stund.",
+    "searchLabel": "Ord i förfrågan",
+    "searchAbout": "Hittar förfrågningar som innehåller varje ord, i det du frågade, i svaret eller i ämnets namn.",
+    "found": "Förfrågningar hittades",
+    "noneFound": "Ingen förfrågan passar.",
+    "moreFound": "Visa fler förfrågningar",
+    "findLabel": "Vad minns du av den?",
+    "findAbout": "Beskriv förfrågan med egna ord: Bragnan söker igenom dina förfrågningar och förklarar varför varje passar. Den använder din modell, precis som alla andra förfrågningar.",
+    "findExample": "Gången jag jämförde tåg med havet, någon gång förra våren",
+    "findAsk": "Hitta den",
+    "findOff": "Ingen modell är ansluten än. Sökning med ord fungerar utan en.",
+    "finding": "Bragnan söker igenom dina förfrågningar…",
+    "stopping": "Stoppar…",
+    "stop": "Stopp",
+    "stopped": "Du stoppade denna sökning.",
+    "findFailed": "Sökningen kunde inte slutföras.",
+    "tokens": "{count, plural, one {# token läst och skrivet, hjälpare inkluderade} other {# tokens lästa och skrivna, hjälpare inkluderade}}",
+    "noCost": "Ingen kostnad är känd: modellen är gratis, eller har inget pris i Bragnan."
+  },
+  "maintenance": {
+    "update": {
+      "soon": "Bragnan är på väg att uppdatera. Det som pågår avslutas först; det du skickar nu startar direkt efter.",
+      "title": "Bragnan uppdateras",
+      "away": "Det tar vanligtvis en minut eller två. Den här sidan kommer tillbaka av sig själv, med den nya versionen."
+    },
+    "restart": {
+      "soon": "Bragnan är på väg att starta om. Det som är på gång avslutas först; det du skickar nu startar direkt efter.",
+      "title": "Bragnan startar om",
+      "away": "Det tar vanligtvis ungefär en minut. Den här sidan kommer tillbaka av sig själv."
+    },
+    "reboot": {
+      "soon": "Servern är på väg att starta om. Det som är på gång avslutas först; det du skickar nu startar direkt efter.",
+      "title": "Servern startar om",
+      "away": "Det tar vanligtvis några minuter. Den här sidan kommer tillbaka av sig själv."
+    },
+    "kept": "Ingenting går förlorat: dina förfrågningar fortsätter där de var, och meddelandet du skrev sparas.",
+    "silent": "Bragnan svarar inte. Den här sidan fortsätter att försöka, och meddelandet du skrev sparas.",
+    "renewed": "Bragnan är nu på version {version}. Avsluta det du skrev och ladda sedan om sidan.",
+    "reload": "Ladda om"
+  },
+  "helpers": {
+    "title": "Hjälpare på jobbet",
+    "all": "Alla hjälpare",
+    "named": "Hjälpare {number} · {goal}",
+    "nameless": "Hjälpare {number}",
+    "count": "{count, plural, one {# hjälpare} other {# hjälpare}}",
+    "working": "{count, plural, one {# hjälpare} other {# hjälpare}}, {working} på jobbet",
+    "line": {
+      "doing": "{action} · {time}",
+      "thinking": "Tänker · {time}",
+      "stopping": "Stoppar…",
+      "waiting": "Väntar på sin tur",
+      "paused": "Pausad med sin begäran",
+      "done": "Klar om {time}",
+      "stopped": "Stoppad",
+      "failed": "Slutförde inte sin del"
+    },
+    "search": "Sök efter vad de blev ombedda",
+    "state": "Status",
+    "anyState": "Valfri status",
+    "states": {
+      "working": "På jobbet",
+      "waiting": "Väntar",
+      "done": "Klar",
+      "failed": "Misslyckades eller stoppad"
+    },
+    "sort": "Sortera efter",
+    "sorts": {
+      "state": "På jobbet först",
+      "time": "Längst tid först",
+      "tokens": "Flest tokens först",
+      "cost": "Dyrast först"
+    },
+    "view": "Visa",
+    "views": {
+      "network": "Nätverk",
+      "table": "Tabell"
+    },
+    "columns": {
+      "helper": "Hjälpare",
+      "actions": "Åtgärder",
+      "context": "Kontext",
+      "tokens": "Tokens",
+      "cost": "Kostnad",
+      "time": "Tid"
+    },
+    "contextInfo": "Vad den läste vid sin senaste tur, i tokens: ju fullare den är, desto mer kostar varje tur.",
+    "stop": "Stoppa denna hjälpare",
+    "stopOf": "Stoppa: {name}",
+    "stopSure": "Stoppa “{name}”? Begäran fortsätter utan den, och dess svar säger vad som saknas.",
+    "shown": "{from} till {to} av {total}",
+    "before": "Föregående",
+    "after": "Nästa",
+    "none": "Ingen hjälpare behövdes för denna begäran.",
+    "noMatch": "Ingen hjälpare matchar.",
+    "missing": "Hjälparna för denna begäran kan inte visas."
+  },
+  "work": {
+    "title": "Pågående arbete",
+    "intro": "Allt som servern gör eller är på väg att göra, för alla. Du ser vilken typ av arbete det är och för vem, aldrig vad det innehåller.",
+    "search": "Sök efter typ eller person",
+    "anyState": "Valfritt tillstånd",
+    "anyone": "Vem som helst",
+    "lateOnly": "Längre än förväntat ({count})",
+    "none": "Servern har inget att göra.",
+    "nothingFits": "Inget matchar dessa filter.",
+    "partly": "De första {shown} av {total} visas.",
+    "theServer": "Servern",
+    "columns": {
+      "what": "Vad",
+      "person": "För",
+      "state": "Tillstånd",
+      "since": "Hur länge",
+      "expected": "Vanlig tid",
+      "attempts": "Försök"
+    },
+    "states": {
+      "running": "Körs",
+      "waiting": "Väntar på sin tur",
+      "planned": "Planerad",
+      "failed": "Avbruten"
+    },
+    "stopping": "Stoppar",
+    "attempts": "{attempts} av {max}",
+    "expectedInfo": "Hur lång tid denna typ av arbete tar som mest på en vanlig server.",
+    "in": "om {time}",
+    "late": "Den har körts i mer än dubbelt så lång tid som vanligt.",
+    "lateWaiting": "Den är klar, men har väntat på sin tur länge: servern är upptagen med något annat.",
+    "lateShort": "Längre än förväntat",
+    "stop": "Stoppa",
+    "stopOf": "Stoppa: {what}",
+    "stopped": "Stoppad.",
+    "managerFinishes": "Den kan inte avbrytas mitt i: det skulle lämna servern trasig.",
+    "stopSure": "Stoppa detta nu? {what} avslutas där det är.",
+    "stopSureOf": "Stoppa detta nu? {what}, för {person}, avslutas där det är. {person} meddelas.",
+    "stopSureFor": "Stoppa detta nu? {what}, för {person}, avslutas där det är.",
+    "stopSureServer": "Stoppa detta nu? {what} avslutas där det är. Det som servern gör regelbundet startar igen vid nästa tillfälle.",
+    "told": {
+      "title": "{what} tar lång tid",
+      "titleOf": "{what} för {person} tar lång tid",
+      "many": "{count, plural, one {# arbete tar} other {# arbeten tar}} mycket längre tid än förväntat",
+      "manyBody": "Servern kan ha ont om utrymme, eller så kan något ha fastnat.",
+      "see": "Se"
+    },
+    "slow": {
+      "waiting": "Din begäran har väntat på sin tur ett tag: servern är upptagen med något annat.",
+      "long": "Detta tar mycket längre tid än vanligt.",
+      "tell": "Meddela en administratör",
+      "told": "Personerna som driver denna server har meddelats.",
+      "look": "Se vad servern gör"
+    },
+    "use": {
+      "title": "Vad servern använder",
+      "intro": "Läses varannan sekund medan denna sida är öppen.",
+      "processor": "Processor",
+      "processors": "{count, plural, one {# kärna} other {# kärnor}}",
+      "memory": "Minne",
+      "disk": "Disk",
+      "of": "{used} av {total}",
+      "busiest": "Vad som använder mest",
+      "part": "Del",
+      "silent": "Serverns delar kunde inte läsas.",
+      "noManager": "Användningen av varje del är endast känd när hanteraren är installerad, under Administration, Server.",
+      "whose": {
+        "sandbox": "Program",
+        "sandboxInfo": "Ett program eller en webbläsare som din assistent kör för någon.",
+        "other": "Inte Bragnan",
+        "otherInfo": "Ett annat program på denna server. Bragnan kör det inte och kan inte stoppa det."
+      }
+    },
+    "kinds": {
+      "agent_approval_expire": "Stänger en fråga som ingen svarade på",
+      "agent_research": "Djup forskning",
+      "agent_run": "Begäran",
+      "agent_import_digest": "Läser en import",
+      "apps_python_runtime": "Förbereder Python för appar",
+      "apps_review": "Säkerhetsgranskning av en app",
+      "automations_tick": "Startar automatiseringar som är förfallna",
+      "browser": "Assistentens webbläsare",
+      "calendar_sync": "Kalendersynkronisering",
+      "domains_recheck": "Kontrollerar domäner",
+      "files_migrate": "Flyttar filer till en annan lagring",
+      "files_purge": "Tömmer papperskorgen",
+      "files_scan": "Viruskontroll av en fil",
+      "github_push_drafts": "Förbereder svar på GitHub",
+      "installs_count": "Antal installationer",
+      "learning_reflect": "Lär sig från en begäran",
+      "learning_review": "Väljer vad som ska granskas",
+      "learning_review_one": "Granskar vad som lärts",
+      "mail_commands": "Förfrågningar via e-post",
+      "maintenance_private": "Raderar privata konversationer",
+      "maintenance_purge": "Raderar det som är för gammalt",
+      "manager_backup": "Säkerhetskopiering",
+      "manager_install": "Installerar en del av servern",
+      "manager_main_domain": "Ändrar huvuddomänen",
+      "manager_reboot": "Startar om servern",
+      "manager_restart": "Startar om Bragnan",
+      "manager_uninstall": "Tar bort en del av servern",
+      "manager_update": "Uppdatering av Bragnan",
+      "memory_embed": "Förbereder minnessökning",
+      "memory_ingest": "Läser en fil för minnet",
+      "memory_install_model": "Installerar minnessökningsmodellen",
+      "memory_sweep": "Städar minnet",
+      "notify_deliver": "Skickar aviseringar",
+      "people_birthdays": "Letar efter födelsedagar",
+      "robot_step": "Tränar en robot",
+      "sandbox_build_image": "Förbereder ett kit",
+      "server_backup_nightly": "Startar nattens säkerhetskopiering",
+      "tasks_reminders": "Uppgiftspåminnelser",
+      "teaching_follow": "Följer en liten modell som lär sig",
+      "teaching_write": "Skriver exempel för en liten modell",
+      "training_predict": "Frågar en tränad modell",
+      "training_step": "Tränar en modell",
+      "updates_auto": "Startar en automatisk uppdatering",
+      "updates_check": "Letar efter en ny version",
+      "vault_cards_close": "Stänger använda virtuella kort",
+      "vault_rewrap": "Ändrar valvnyckeln",
+      "vault_sources_sync": "Synkroniserar en lösenordshanterare",
+      "voice_install": "Installerar en röst",
+      "workshop_removals": "Tar bort verkstadsprogram",
+      "workshop_work": "Arbete i verkstaden"
+    }
+  },
+  "hologram": {
+    "label": "Vad Bragnan gör: {action}",
+    "more": "{count, plural, one {Och # annan åtgärd} other {Och # andra åtgärder}}",
+    "open": {
+      "browser": "Titta på dess webbläsare",
+      "helpers": "Se dess hjälpare",
+      "made": "Öppna vad den skapade",
+      "place": "Öppna {place}",
+      "details": "Se allt den gjorde"
     }
   }
 }

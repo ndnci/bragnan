@@ -91,7 +91,9 @@ function cells(line: string): string[] {
     .trim()
     .replace(/^\|/, "")
     .replace(/(?<!\\)\|$/, "");
-  return inner.split(/(?<!\\)\|/).map((c) => c.trim().replace(/\\\|/g, "|"));
+  // The unit of a formula (`{= milk * 1.2 | EUR}`) is no other cell.
+  const whole = inner.replace(/\{=[^{}]*\}/g, (formula) => formula.replace(/(?<!\\)\|/g, "\\|"));
+  return whole.split(/(?<!\\)\|/).map((c) => c.trim().replace(/\\\|/g, "|"));
 }
 
 function blocksOf(lines: string[], options: MarkdownOptions, depth: number): Block[] {

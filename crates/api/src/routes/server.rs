@@ -6,7 +6,7 @@ use axum::{Json, extract::State};
 use bragnan_core::Error;
 use bragnan_core::error::ErrorKind;
 use bragnan_db::{AuditEntry, audit, db_err, sqlx};
-use bragnan_manager::{Action, Job, Status};
+use bragnan_manager::{Action, Job, Keep, Status};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 use time::OffsetDateTime;
@@ -123,6 +123,19 @@ pub(crate) async fn confirm(
     if recent {
         return Ok(());
     }
+    with_password(state, ctx, password).await
+}
+
+/// The password, however recent the sign-in. An account without one has to have just signed in.
+async fn with_password(
+    state: &AppState,
+    ctx: &bragnan_identity::session::AuthContext,
+    password: Option<String>,
+) -> Result<(), Error> {
+    let (recent, has_password) = sign_in(state, ctx).await?;
+    if recent && !has_password {
+        return Ok(());
+    }
     if !state.auth_limiter.check(&format!("reauth|{}", ctx.user_id)) {
         return Err(Error::new(
             ErrorKind::RateLimited,
@@ -197,8 +210,11 @@ pub async fn start_job(
         return Err(Error::field("action", "use_domains").into());
     }
     // A backup changes nothing that runs; everything else needs a recent sign-in or the password.
-    if req.action != Action::Backup {
-        confirm(&state, &ctx, req.password).await?;
+    match req.action {
+        Action::Backup => {}
+        // The machine may do more than run Bragnan: signing in ten minutes ago is not enough.
+        Action::Reboot => with_password(&state, &ctx, req.password).await?,
+        _ => confirm(&state, &ctx, req.password).await?,
     }
     if let Action::Update { version } = &req.action {
         let offered = super::updates::offered(&state).await?;
@@ -209,7 +225,7 @@ pub async fn start_job(
             return Err(Error::field("version", "not_offered").into());
         }
     }
-    let job = manager.start(&req.action).await?;
+    let job = manager.start(&req.action, Keep::from_config(&state.cfg)).await?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let entry = AuditEntry {
         tenant_id: Some(ctx.tenant_id),

@@ -72,6 +72,7 @@
     "openLabel": "Open “{title}”: {state}",
     "new": "New request",
     "putAway": "Put “{title}” away",
+    "gone": "Will be deleted {time}",
     "step": "Step {at} of {count}: {title}",
     "state": {
       "queued": "Waiting its turn",
@@ -85,9 +86,12 @@
     },
     "held": {
       "label": "Continues “{title}”",
-      "about": "Your next message goes on with this topic, whatever it says.",
+      "about": "Your next message goes on with this topic, unless it is clearly about something else.",
       "leave": "Let Bragnan choose the topic of your next message"
-    }
+    },
+    "search": "Find a request by its words",
+    "noneFound": "No request fits.",
+    "more": "Show older requests"
   },
   "answer": {
     "title": "Answer",
@@ -147,6 +151,17 @@
     "tryValues": "Try other values",
     "reset": "Back to the first values",
     "send": "Send",
+    "sendChoice": "Send my choice",
+    "chooseMany": "Choose how many of at least one first.",
+    "howMany": "How many: {title}",
+    "less": "One less",
+    "more": "One more",
+    "lessOf": "One less: {title}",
+    "moreOf": "One more: {title}",
+    "least": "Minimum: {n}",
+    "most": "Maximum: {n}",
+    "savePdf": "Print or save as PDF",
+    "share": "Share",
     "sentShort": "Sent",
     "sent": "Your answer is already sent.",
     "readOnly": "You can only answer in the conversation itself.",
@@ -196,16 +211,23 @@
   "approval": {
     "title": "Allow: {title}?",
     "allow": "Allow",
-    "site": "Allow {site} for this request",
     "deny": "Deny",
-    "always": "Always allow",
     "critical": "Critical actions ask every time.",
     "status": {
       "approved": "Allowed",
       "denied": "Denied",
       "expired": "Expired",
       "pending": "Waiting"
-    }
+    },
+    "titleSeveral": "Allow: {title}? (×{count})",
+    "allowAll": "Allow these",
+    "request": "Until this request ends",
+    "hour": "For an hour",
+    "always": "Always",
+    "anyAddress": "The other choices are about any address, whatever the site.",
+    "sameAction": "The other choices are about every time it wants to do this.",
+    "oneByOne": "One by one",
+    "denyAll": "Refuse these"
   },
   "inbox": {
     "approvals": "Waiting for your answer",
@@ -305,5 +327,53 @@
     "useAddress": "Use the new address",
     "untrusted": "The server at {host} cannot prove it is your instance. Nothing is sent to it until it can.",
     "signedOut": "This phone was signed out of {host}. Pair it again to continue."
+  },
+  "filed": {
+    "moved": "This is about something else, so Bragnan filed it under your topic “{title}”.",
+    "openedNew": "This is about something else, so Bragnan opened a topic for it: “{title}”.",
+    "joined": "Filed under your topic “{title}”.",
+    "exists": "You already have a topic about this, “{title}”: your request is there.",
+    "looksLike": "This looks like another of your topics: “{title}”.",
+    "looksNew": "This looks like a new subject.",
+    "putBack": "Put it back under “{title}”",
+    "keepApart": "Give it a topic of its own",
+    "moveThere": "Move it there",
+    "makeNew": "Open a topic for it"
+  },
+  "private": {
+    "start": "Private",
+    "about": {
+      "with_memory": "Bragnan answers with what it knows of you, and remembers nothing of this conversation.",
+      "blank": "The model gets nothing about you: no name, no memory, no files, no calendar. Bragnan remembers nothing of this conversation."
+    },
+    "goes": "The conversation is deleted {time} after its last message.",
+    "limits": "The provider of the model still receives your messages. What Bragnan makes or sends at your word stays, and so do the files you attach.",
+    "chip": {
+      "with_memory": "Private",
+      "blank": "Private, without memory"
+    },
+    "leave": "Leave this private conversation",
+    "deleteNow": "Delete now",
+    "deleteSure": "The messages, the steps and the answers are deleted for good. What still works is stopped."
+  },
+  "helpers": {
+    "title": "Helpers at work",
+    "count": "{count, plural, one {# helper} other {# helpers}}",
+    "working": "{count, plural, one {# helper} other {# helpers}}, {working} at work",
+    "named": "Helper {number} · {goal}",
+    "nameless": "Helper {number}",
+    "state": {
+      "queued": "Waiting for its turn",
+      "running": "At work",
+      "waiting_user": "Waiting",
+      "paused": "Paused with its request",
+      "succeeded": "Done",
+      "failed": "Did not complete its part",
+      "cancelled": "Stopped",
+      "stopping": "Stopping…"
+    },
+    "stop": "Stop",
+    "stopOf": "Stop helper {number}",
+    "shown": "{shown} of {total}, those at work first"
   }
 }

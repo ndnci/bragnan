@@ -14,8 +14,15 @@ time. Every tool has a policy per person:
 
 Tools with an effect outside ask first by default. Once a request has read a web page, an
 email or another service's answer, its actions outside ask you first even if you allowed them,
-because that content could try to steer it; the approval says so. An administrator can also
-leave Bragnan free to act, with a short list of what always asks: see [Autonomy](autonomy.md). An administrator can stop every agent of the
+because that content could try to steer it; the approval says so.
+
+Requests of the same kind come together, on one card: answer for all of them, or one by one. The arrow of **Allow** says how
+long it counts: this time, until this request ends, for an hour, or always. Longer than this time, it is about everything of the
+same kind, for example any address and not only the one shown. **My Bragnan → Permissions** lists what your answers allowed, to
+take back. Critical actions ask one by one, every time.
+([ADR-0117](../architecture/adr/0117-approvals-in-one-go.md))
+
+An administrator can also leave Bragnan free to act, with a short list of what always asks: see [Autonomy](autonomy.md). An administrator can stop every agent of the
 instance at once, and each person can stop their own.
 ([ADR-0009](../architecture/adr/0009-tools-policy-and-agent-loop.md))
 
@@ -37,6 +44,11 @@ mouse, a finger or the arrow keys, click it to open the menu. The planets around
 Bragnan knows: topics, people and documents, always at the same place. What it remembers for a
 request lights up, and a new topic appears when it learns one.
 ([ADR-0060](../architecture/adr/0060-living-home-and-two-spaces.md))
+
+While it works, a light rises from the sphere and shows what it is doing, as a small animated scene: a search, a page
+it reads, an email that leaves. Hover it for its name, click it to open the real place: its browser, the file it made, your
+calendar. When its browser is open, you see the page itself, and an image it creates appears there. The switch is in **My
+Bragnan → Profile**, and Bragnan turns it off if you ask.
 
 When you ask for something, its steps appear above the message box: understanding, what Bragnan
 does, the answer. They change as its plan changes. Beside the sphere, a sentence says what it is
@@ -69,13 +81,25 @@ yet…), and its steps are at the bottom in miniature. The arrow brings the requ
 sphere, where you go from one question of the topic to the next. Your next message then goes on with
 that topic; the cross of the label above the message box lets Bragnan choose again. With a request on
 screen, the arrow of the send button has **Send as a new topic**. A question on the same topic joins its
-card instead of making another one. A topic gets a short title by itself; ask for another one ("give this
+card instead of making another one.
+
+You do not have to sort anything: **each request finds its topic by itself**. With the card of your holidays open, a question
+about your car goes to the topic of your car, or opens one, and the bubble says so, with a button to put it back or to
+choose another topic. "New topic" joins a topic you already have when it is about the very same thing, and says so too.
+In **My Bragnan → Assistant**, choose to be asked first, or never to have a request moved. A pinned topic keeps what you
+write in it. ([ADR-0116](../architecture/adr/0116-topics-by-themselves.md))
+
+A topic gets a short title by itself; ask for another one ("give this
 conversation a better title") and Bragnan renames it.
 
-A finished card leaves a day after you read its answer, or when you put it away. You choose how
-long in **My Bragnan → Profile**, from one hour to one week. Its request stays in your recent requests and in
-Activity. The column folds down to its points. On a phone and in a narrow window, a pill above the
+A finished card stays until you put it away, or for the time you choose in **My Bragnan → Profile**, from one
+hour to three months. The request itself is never deleted: it stays in the window of every request and in Activity. The column folds down to its points. On a phone and in a narrow window, a pill above the
 message box opens the cards. ([ADR-0094](../architecture/adr/0094-request-cards.md))
+
+**See every request**, above the cards, opens a window with all your topics, however old: a table you can sort, cards,
+or bubbles that grow with the number of requests. To find one again, search its words, in what you asked and in the
+answers, or **ask Bragnan**: describe what you remember ("the time I compared trains to the seaside") and it says
+which requests fit and why. ([ADR-0119](../architecture/adr/0119-every-request.md))
 
 Everything that is yours is in **My Bragnan**; what applies to everyone on the instance is in
 **Administration**, where each section is for the [roles](roles.md) that open it.
@@ -184,6 +208,13 @@ sorts and drafts. Sending is a tool like any other: it asks first unless you dec
 When the administrator has set it up, you also get addresses on your own domain in **My Bragnan →
 My addresses**: a main address, aliases and temporary addresses that stop receiving after a
 while. ([Addresses on your domain](../operations/own-addresses.md))
+
+## Private requests
+
+The menu beside the send button sends a request that leaves nothing behind: with what Bragnan knows of you, or
+without anything about you. Nothing is remembered, and the conversation is deleted 24 hours after
+its last message, or at once. Until then it keeps a card of its own look beside the sphere, with the time it has left. ([Private requests](private-requests.md),
+[ADR-0118](../architecture/adr/0118-private-requests.md))
 
 ## Deep research and budgets
 

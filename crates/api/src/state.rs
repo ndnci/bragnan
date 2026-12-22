@@ -63,6 +63,8 @@ pub struct AppState {
     /// The manager the installer set up (ADR-0063): it updates, backs up and adds the optional
     /// parts. `None` on other installs.
     pub manager: Option<bragnan_manager::ManagerClient>,
+    /// What this machine uses, when no manager reads it (ADR-0124).
+    pub usage: Arc<bragnan_manager::usage::Usage>,
     /// Addresses on the instance's own domain, through Relaynest (ADR-0074).
     pub addresses: bragnan_addresses::Addresses,
     /// Where keys for the vendors' own APIs (OpenAI, Anthropic...) are tested instead: a stand-in
@@ -111,6 +113,7 @@ impl AppState {
             voice: bragnan_agent::voice_local::LocalVoice::from_config(&cfg),
             local_models: bragnan_agent::local_models::LocalModels::from_config(&cfg, envelope.clone()),
             manager: bragnan_manager::ManagerClient::from_config(&cfg),
+            usage: Arc::default(),
             addresses: bragnan_addresses::Addresses::from_config(&cfg),
             model_stand_in: None,
             embedders: bragnan_agent::memory::Embedders::from_config(&cfg, envelope.clone()).in_the_worker(),

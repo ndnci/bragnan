@@ -21,6 +21,7 @@ fn words() -> Words {
         answer_form: "Answer in one message.",
         answer_choice: "Answer with a number.",
         answer_choices: "Answer with one or more numbers.",
+        answer_quantities: "Say what to change.",
         recommended: "recommended",
         more_rows: "And {n} more.",
         choose: "Choose",
@@ -202,4 +203,38 @@ fn a_chart_we_cannot_write_in_is_a_table() {
         r#"{"type": "line", "x": {"from": 0, "to": 2, "steps": 2}, "series": [{"formula": "x ^ 2"}]}"#,
     );
     assert!(text(&curve).contains("| 2 | 4 |"), "{}", text(&curve));
+}
+
+#[test]
+fn cards_say_how_many_and_a_document_follows_them() {
+    let answer = r#"
+```view:cards
+{"title": "Shopping", "layout": "list", "items": [
+  {"title": "Milk", "quantity": {"name": "milk", "value": 2}, "image": "https://shop.example/milk.jpg",
+   "actions": [{"label": "See it", "url": "https://shop.example/milk"}, {"label": "Another", "say": "Another milk"}]},
+  {"title": "Flour", "quantity": {"name": "flour", "value": 1.5, "unit": "kg"}}
+], "total": {"value": "= milk * 1.2 + flour * 2", "unit": "EUR"}}
+```
+
+```view:document
+{"title": "The list", "text": "Milk: {= milk}\n\n**{= milk * 1.2 | EUR}**"}
+```
+"#;
+    let plain = plain(answer, &words(), "en", CHAT).markdown;
+    for said in [
+        "2 × **Milk**",
+        "1.5\u{a0}kg · **Flour**",
+        "See it: <https://shop.example/milk>",
+        "Total: **€5.40**",
+        "Say what to change.",
+        "Milk: 2",
+        "**€2.40**",
+    ] {
+        assert!(plain.contains(said), "{said} is not in {plain}");
+    }
+    // Nobody fetches a picture from a chat, and a sentence to press is no text to read.
+    assert!(
+        !plain.contains("milk.jpg") && !plain.contains("Another milk"),
+        "{plain}"
+    );
 }

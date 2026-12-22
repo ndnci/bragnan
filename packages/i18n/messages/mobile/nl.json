@@ -72,6 +72,7 @@
     "openLabel": "Open “{title}”: {state}",
     "new": "Nieuw verzoek",
     "putAway": "Berg “{title}” op",
+    "gone": "Wordt {time} verwijderd",
     "step": "Stap {at} van {count}: {title}",
     "state": {
       "queued": "Wacht op zijn beurt",
@@ -87,7 +88,10 @@
       "label": "Gaat verder met “{title}”",
       "about": "Je volgende bericht gaat verder met dit onderwerp, wat het ook zegt.",
       "leave": "Laat Bragnan het onderwerp van je volgende bericht kiezen"
-    }
+    },
+    "search": "Zoek een verzoek op trefwoord",
+    "noneFound": "Geen verzoek gevonden.",
+    "more": "Toon oudere verzoeken"
   },
   "answer": {
     "title": "Antwoord",
@@ -147,6 +151,17 @@
     "tryValues": "Probeer andere waarden",
     "reset": "Terug naar de eerste waarden",
     "send": "Verzenden",
+    "sendChoice": "Verzend mijn keuze",
+    "chooseMany": "Kies eerst hoeveel van minstens één.",
+    "howMany": "Hoeveel: {title}",
+    "less": "Eén minder",
+    "more": "Eén meer",
+    "lessOf": "Eén minder: {title}",
+    "moreOf": "Eén meer: {title}",
+    "least": "Minimum: {n}",
+    "most": "Maximum: {n}",
+    "savePdf": "Printen of opslaan als PDF",
+    "share": "Delen",
     "sentShort": "Verzonden",
     "sent": "Je antwoord is al verzonden.",
     "readOnly": "Je kunt alleen antwoorden in het gesprek zelf.",
@@ -196,16 +211,23 @@
   "approval": {
     "title": "Toestaan: {title}?",
     "allow": "Toestaan",
-    "site": "Sta {site} toe voor dit verzoek",
     "deny": "Weigeren",
-    "always": "Altijd toestaan",
     "critical": "Kritieke acties vragen elke keer.",
     "status": {
       "approved": "Toegestaan",
       "denied": "Geweigerd",
       "expired": "Verlopen",
       "pending": "Wachten"
-    }
+    },
+    "titleSeveral": "Toestaan: {title}? (×{count})",
+    "allowAll": "Deze toestaan",
+    "request": "Totdat dit verzoek eindigt",
+    "hour": "Voor een uur",
+    "always": "Altijd",
+    "anyAddress": "De andere keuzes gaan over elk adres, ongeacht de site.",
+    "sameAction": "De andere keuzes gaan over elke keer dat het dit wil doen.",
+    "oneByOne": "Een voor een",
+    "denyAll": "Weiger deze"
   },
   "inbox": {
     "approvals": "Wachten op uw antwoord",
@@ -305,5 +327,53 @@
     "useAddress": "Het nieuwe adres gebruiken",
     "untrusted": "De server op {host} kan niet bewijzen dat het jouw instantie is. Er wordt niets naar gestuurd totdat het dat kan.",
     "signedOut": "Deze telefoon is uitgelogd bij {host}. Koppel het opnieuw om verder te gaan."
+  },
+  "filed": {
+    "moved": "Dit gaat over iets anders, dus Bragnan heeft het onder jouw onderwerp “{title}” geplaatst.",
+    "openedNew": "Dit gaat over iets anders, dus Bragnan heeft er een onderwerp voor geopend: “{title}”.",
+    "joined": "Geplaatst onder jouw onderwerp “{title}”.",
+    "exists": "Je hebt al een onderwerp hierover, “{title}”: jouw verzoek staat daar.",
+    "looksLike": "Dit lijkt op een ander onderwerp van jou: “{title}”.",
+    "looksNew": "Dit lijkt een nieuw onderwerp.",
+    "putBack": "Zet het terug onder “{title}”",
+    "keepApart": "Geef het een eigen onderwerp",
+    "moveThere": "Verplaats het daarheen",
+    "makeNew": "Open er een onderwerp voor"
+  },
+  "private": {
+    "start": "Privé",
+    "about": {
+      "with_memory": "Bragnan antwoordt met wat het van je weet en onthoudt niets van dit gesprek.",
+      "blank": "Het model krijgt niets over je te weten: geen naam, geen geheugen, geen bestanden, geen agenda. Bragnan onthoudt niets van dit gesprek."
+    },
+    "goes": "Het gesprek wordt {time} na het laatste bericht verwijderd.",
+    "limits": "De aanbieder van het model ontvangt nog steeds je berichten. Wat Bragnan maakt of verzendt op jouw verzoek blijft behouden, evenals de bestanden die je bijvoegt.",
+    "chip": {
+      "with_memory": "Privé",
+      "blank": "Privé, zonder geheugen"
+    },
+    "leave": "Verlaat dit privégesprek",
+    "deleteNow": "Nu verwijderen",
+    "deleteSure": "De berichten, de stappen en de antwoorden worden definitief verwijderd. Wat nog werkt, wordt gestopt."
+  },
+  "helpers": {
+    "title": "Helpers aan het werk",
+    "count": "{count, plural, one {# helper} other {# helpers}}",
+    "working": "{count, plural, one {# helper} other {# helpers}}, {working} aan het werk",
+    "named": "Helper {number} · {goal}",
+    "nameless": "Helper {number}",
+    "state": {
+      "queued": "Wacht op zijn beurt",
+      "running": "Aan het werk",
+      "waiting_user": "Wachtend",
+      "paused": "Gepauzeerd met zijn verzoek",
+      "succeeded": "Klaar",
+      "failed": "Heeft zijn deel niet voltooid",
+      "cancelled": "Gestopt",
+      "stopping": "Stoppen…"
+    },
+    "stop": "Stop",
+    "stopOf": "Stop helper {number}",
+    "shown": "{shown} van {total}, degenen die aan het werk zijn eerst"
   }
 }

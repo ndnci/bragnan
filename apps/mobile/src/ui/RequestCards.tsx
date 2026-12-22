@@ -4,19 +4,22 @@
  */
 import { useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import { useTranslations } from "use-intl";
+import { useFormatter, useTranslations } from "use-intl";
 import {
   isOver,
   progressOf,
   stateOf,
   stepOf,
+  timeLeft,
   toneOf,
   type CardTone,
   type RequestCard,
 } from "@bragnan/client/cards";
+import type { Schemas } from "@bragnan/sdk";
 import { stagesOf, type StageState } from "@bragnan/client/stages";
-import { usePutAway } from "@/board";
-import { Button, Note } from "./kit";
+import { useCardsDown, useFoundRequests, usePutAway, type Opened } from "@/board";
+import { Button, Field, Note } from "./kit";
+import { useForgetPrivate, type Private } from "./PrivateTalk";
 import { Sheet } from "./Sheet";
 import { useTheme, type Theme } from "./theme";
 import { useToolName } from "./toolName";
@@ -36,7 +39,7 @@ export function RequestPill({
   cards: RequestCard[];
   /** The card of what is on screen. */
   current: string | null;
-  onOpen: (card: RequestCard) => void;
+  onOpen: (request: Opened) => void;
   onNew: () => void;
 }) {
   const t = useTranslations("cards");
@@ -44,8 +47,16 @@ export function RequestPill({
   const theme = useTheme();
   const [open, setOpen] = useState(false);
   const away = usePutAway();
+  const [words, setWords] = useState("");
+  const [asked, setAsked] = useState("");
+  const found = useFoundRequests(asked);
+  const down = useCardsDown(cards);
   if (cards.length === 0 && !open) return null;
   const close = () => setOpen(false);
+  const show = (request: Opened) => {
+    close();
+    onOpen(request);
+  };
   return (
     <>
       <Pressable
@@ -71,23 +82,69 @@ export function RequestPill({
             onNew();
           }}
         />
+        <Field
+          label={t("search")}
+          value={words}
+          maxLength={200}
+          onChangeText={(v) => {
+            setWords(v);
+            if (!v.trim()) setAsked("");
+          }}
+          returnKeyType="search"
+          onSubmitEditing={() => setAsked(words.trim())}
+        />
+        {asked && found.isError && <Note tone="danger">{found.error.message}</Note>}
+        {asked && found.data?.length === 0 && <Note>{t("noneFound")}</Note>}
         {away.isError && <Note tone="danger">{away.error.message}</Note>}
         <ScrollView style={styles.list} contentContainerStyle={styles.cards}>
-          {cards.map((card) => (
-            <Item
-              key={card.id}
-              card={card}
-              current={card.id === current}
-              onOpen={() => {
-                close();
-                onOpen(card);
-              }}
-              onAway={() => away.mutate(card.id)}
-            />
-          ))}
+          {asked
+            ? found.data?.map((r) => (
+                <Found
+                  key={r.run_id}
+                  request={r}
+                  onOpen={() => show({ ...r, title: r.title ?? r.question })}
+                />
+              ))
+            : down.cards.map((card) => (
+                <Item
+                  key={card.id}
+                  card={card}
+                  current={card.id === current}
+                  onOpen={() => show(card)}
+                  onAway={() => away.mutate(card.id)}
+                />
+              ))}
+          {!asked && down.more && (
+            <Button kind="plain" label={t("more")} busy={down.busy} onPress={down.next} />
+          )}
         </ScrollView>
       </Sheet>
     </>
+  );
+}
+
+/** A request that was found, with the words that made it so. */
+function Found({ request, onOpen }: { request: Schemas["FoundRequest"]; onOpen: () => void }) {
+  const t = useTranslations("cards");
+  const theme = useTheme();
+  const state = t(`state.${stateOf(request)}`);
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={t("openLabel", { title: request.question, state })}
+      onPress={onOpen}
+      style={[styles.card, styles.found, { borderColor: theme.line, backgroundColor: theme.bg }]}
+    >
+      <View style={styles.line}>
+        <View style={[styles.point, { backgroundColor: colorOf(toneOf(request), theme) }]} />
+        <Text numberOfLines={1} style={[styles.title, { color: theme.text }]}>
+          {request.question}
+        </Text>
+      </View>
+      <Text numberOfLines={3} style={[styles.small, { color: theme.muted }]}>
+        {request.excerpt}
+      </Text>
+    </Pressable>
   );
 }
 
@@ -104,8 +161,12 @@ function Item({
   onAway: () => void;
 }) {
   const t = useTranslations("cards");
+  const tp = useTranslations("private");
+  const format = useFormatter();
   const theme = useTheme();
   const toolName = useToolName();
+  const forget = useForgetPrivate();
+  const secret = card.private;
   const color = colorOf(toneOf(card), theme);
   // Actions of one tool that follow each other are one step.
   const stages = stagesOf(progressOf(card), (s) => s.tool ?? s.kind);
@@ -115,8 +176,12 @@ function Item({
   const doing = from?.kind === "plan" ? from.title : last ? toolName(last.tool, last.title) : null;
   const state = t(`state.${stateOf(card)}`);
   const said = [
+    secret && tp(`chip.${secret.how as Private}`),
     state,
     !isOver(card) && doing && t("step", { at, count, title: doing }),
+    secret &&
+      isOver(card) &&
+      t("gone", { time: format.relativeTime(new Date(secret.deleted_at), new Date()) }),
     card.requests > 1 && t("count", { count: card.requests }),
   ].filter(Boolean);
   const fill: Record<StageState, string> = {
@@ -130,7 +195,12 @@ function Item({
   };
   return (
     <View
-      style={[styles.card, { borderColor: current ? theme.accent : theme.line, backgroundColor: theme.bg }]}
+      style={[
+        styles.card,
+        { borderColor: current ? theme.accent : theme.line, backgroundColor: theme.bg },
+        // The less time it has left, the more it fades (ADR-0118); never so much that it cannot be read.
+        secret && [styles.secret, { opacity: 0.65 + 0.35 * timeLeft(secret) }],
+      ]}
     >
       <Pressable
         accessibilityRole="button"
@@ -157,8 +227,10 @@ function Item({
       {isOver(card) && (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={t("putAway", { title: card.title })}
-          onPress={onAway}
+          accessibilityLabel={
+            secret ? `${tp("deleteNow")}: ${card.title}` : t("putAway", { title: card.title })
+          }
+          onPress={() => (secret ? forget(card.conversation_id) : onAway())}
           style={styles.away}
         >
           <Text style={[styles.cross, { color: theme.muted }]}>×</Text>
@@ -207,7 +279,9 @@ const styles = StyleSheet.create({
   list: { flexGrow: 0 },
   cards: { gap: 10 },
   card: { flexDirection: "row", borderWidth: 1, borderRadius: 14 },
+  secret: { borderStyle: "dashed" },
   open: { flex: 1, padding: 12, gap: 6 },
+  found: { flexDirection: "column", padding: 12, gap: 6 },
   line: { flexDirection: "row", alignItems: "center", gap: 8 },
   title: { flex: 1, fontSize: 16, fontWeight: "600" },
   steps: { flexDirection: "row", gap: 3 },

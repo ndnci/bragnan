@@ -1,4 +1,4 @@
-<!-- from b6e8d801cbc9 -->
+<!-- from ebd69c544405 -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
@@ -54,11 +54,13 @@
 
 ---
 
-O Bragnan é um assistente que aloja por si. Lembra-se do que é importante para si, trabalha com os seus
-ficheiros, tarefas, calendário e correio, e pergunta antes de fazer algo que tenha efeito no exterior. Corre
-num servidor Linux com Docker, guarda os seus dados no seu PostgreSQL e nos seus volumes, e comunica
+O Bragnan é um assistente que aloja em sua casa. Lembra-se do que é importante para si, trabalha com os seus
+ficheiros, tarefas, calendário e correio, e pergunta antes de fazer algo que tenha efeito lá fora. Corre
+num servidor Linux com Docker, guarda os seus dados no seu PostgreSQL e nos seus volumes, e fala
 com os fornecedores de modelo que ligar: os alojados com as suas próprias chaves, ou o Ollama no seu próprio
-hardware. Não envia nada sobre si ou sobre a sua instância para quem o faz.
+hardware. Não envia nada sobre si ou sobre o que faz às pessoas que o criam. Se concordar quando pergunta, diz-lhes
+uma vez por semana que existe mais uma instalação: [um número aleatório e a sua
+versão](docs/operations/install-count.md), nada mais.
 
 <!-- from a87c3da18d78 -->
 ## Início rápido

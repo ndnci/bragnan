@@ -150,6 +150,42 @@ impl RequestLimits {
     }
 }
 
+/// How long private conversations may stay after their last message, in hours: an hour, a day, a week or
+/// thirty days.
+pub const PRIVATE_HOURS: [u32; 4] = [1, 24, 168, 720];
+
+/// Whether requests are filed under topics by themselves (ADR-0116).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, serde::Serialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Filing {
+    /// Each request joins the topic it is about, or opens one; the person is told and can undo it.
+    #[default]
+    Auto,
+    /// It stays with what is on screen, and the other topic is proposed.
+    Propose,
+    /// It stays with what is on screen.
+    Off,
+}
+
+impl Filing {
+    pub fn parse(s: &str) -> Option<Self> {
+        match s.trim() {
+            "auto" => Some(Self::Auto),
+            "propose" => Some(Self::Propose),
+            "off" => Some(Self::Off),
+            _ => None,
+        }
+    }
+
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Auto => "auto",
+            Self::Propose => "propose",
+            Self::Off => "off",
+        }
+    }
+}
+
 /// What the assistant does with what it learns from a request (ADR-0095, ADR-0108), from the most
 /// careful to the freest.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
@@ -291,13 +327,31 @@ pub struct Config {
     /// The science kits the installer was told (`BRAGNAN_INSTALL_KITS`, comma separated; ADR-0100):
     /// asked for once, when the first account is made. The agent knows which exist.
     pub install_kits: Vec<String>,
+    /// The installer was told to give memory search its model (`BRAGNAN_INSTALL_MEMORY_SEARCH`, `on` or
+    /// `off`): downloaded once, when the first account is made (ADR-0062).
+    pub install_memory_search: bool,
     /// What the assistant does with what it learns (`BRAGNAN_LEARNING`: `mode`, `off`, `propose`, `apply` or `all`).
     pub learning: LearningRule,
+    /// Whether requests are filed under topics by themselves, for who chose nothing.
+    pub topics: Filing,
+    /// Hours a private conversation stays after its last message (ADR-0118).
+    pub private_hours: u32,
+    /// Whether private conversations have a card among the others (`BRAGNAN_PRIVATE_LISTED`, `on` or `off`):
+    /// each person can still hide theirs.
+    pub private_listed: bool,
     /// What one request may use (`BRAGNAN_REQUEST_*`), and a deep research (`BRAGNAN_RESEARCH_*`).
     pub requests: RequestLimits,
     /// Where to read the signed release manifest (`BRAGNAN_UPDATE_MANIFEST_URL`); `None`: update
-    /// checks are off. Nothing is ever installed automatically.
+    /// checks are off.
     pub updates: Option<UpdateConfig>,
+    /// Which new versions install themselves, and when (`BRAGNAN_AUTO_UPDATES`,
+    /// `BRAGNAN_AUTO_UPDATE_HOUR`, ADR-0121).
+    pub auto_updates: AutoUpdates,
+    /// Whether this installation is counted, and where (`BRAGNAN_INSTALL_COUNT`, ADR-0125).
+    pub install_count: InstallCount,
+    /// Which backups the manager keeps (`BRAGNAN_BACKUP_KEEP`, `…_DAYS`, `…_GB`); `None`: those the
+    /// installer was given.
+    pub backup_limits: Option<BackupLimits>,
     /// Trust `X-Forwarded-For` (only when the API sits behind a reverse proxy you control).
     pub trust_proxy_headers: bool,
     /// The proxies believed in that header, besides those on the private network: Cloudflare's
@@ -488,9 +542,24 @@ pub enum SearchService {
     Tavily,
     Exa,
     Kagi,
+    Firecrawl,
+    Perplexity,
+    /// The results of Google.
+    Serper,
 }
 
 impl SearchService {
+    pub const ALL: [Self; 8] = [
+        Self::Searxng,
+        Self::Brave,
+        Self::Tavily,
+        Self::Exa,
+        Self::Kagi,
+        Self::Firecrawl,
+        Self::Perplexity,
+        Self::Serper,
+    ];
+
     pub fn name(self) -> &'static str {
         match self {
             Self::Searxng => "searxng",
@@ -498,10 +567,13 @@ impl SearchService {
             Self::Tavily => "tavily",
             Self::Exa => "exa",
             Self::Kagi => "kagi",
+            Self::Firecrawl => "firecrawl",
+            Self::Perplexity => "perplexity",
+            Self::Serper => "serper",
         }
     }
 
-    /// Its address, from its documentation (checked 2026-12-20).
+    /// Its address, from its documentation (checked 2026-12-20, the last three 2026-12-22).
     pub fn endpoint(self) -> &'static str {
         match self {
             Self::Searxng => "",
@@ -509,6 +581,9 @@ impl SearchService {
             Self::Tavily => "https://api.tavily.com/search",
             Self::Exa => "https://api.exa.ai/search",
             Self::Kagi => "https://kagi.com/api/v1/search",
+            Self::Firecrawl => "https://api.firecrawl.dev/v2/search",
+            Self::Perplexity => "https://api.perplexity.ai/search",
+            Self::Serper => "https://google.serper.dev/search",
         }
     }
 }
@@ -1299,12 +1374,46 @@ impl Config {
                 install_kits.push(kit.to_owned());
             }
         }
+        let install_memory_search = match get("BRAGNAN_INSTALL_MEMORY_SEARCH").as_deref().map(str::trim) {
+            None | Some("" | "off") => false,
+            Some("on") => true,
+            Some(_) => {
+                return Err(ConfigError::Invalid {
+                    key: "BRAGNAN_INSTALL_MEMORY_SEARCH",
+                    reason: "must be on or off".into(),
+                });
+            }
+        };
         let learning = match get("BRAGNAN_LEARNING").as_deref().map(str::trim) {
             None | Some("") => LearningRule::ByMode,
             Some(value) => LearningRule::parse(value).ok_or_else(|| ConfigError::Invalid {
                 key: "BRAGNAN_LEARNING",
                 reason: "must be mode, off, propose, apply or all".into(),
             })?,
+        };
+        let topics = match get("BRAGNAN_TOPICS").as_deref().map(str::trim) {
+            None | Some("") => Filing::default(),
+            Some(value) => Filing::parse(value).ok_or_else(|| ConfigError::Invalid {
+                key: "BRAGNAN_TOPICS",
+                reason: "must be auto, propose or off".into(),
+            })?,
+        };
+        let private_hours: u32 = parse_or(&get, "BRAGNAN_PRIVATE_HOURS", 24)?;
+        if !PRIVATE_HOURS.contains(&private_hours) {
+            return Err(ConfigError::Invalid {
+                key: "BRAGNAN_PRIVATE_HOURS",
+                reason: "must be 1, 24, 168 or 720".into(),
+            });
+        }
+        let private_listed = match get("BRAGNAN_PRIVATE_LISTED").as_deref().map(str::trim) {
+            None | Some("" | "on") => true,
+            Some("off") => false,
+            Some(_) => {
+                return Err(ConfigError::Invalid {
+                    key: "BRAGNAN_PRIVATE_LISTED",
+                    reason: "must be on or off".into(),
+                });
+            }
         };
         let usage_detail_days: u32 = parse_or(&get, "BRAGNAN_USAGE_DETAIL_DAYS", 90)?;
         if usage_detail_days < 62 {
@@ -1319,6 +1428,9 @@ impl Config {
         } else {
             updates(&get)?
         };
+        let auto_updates = auto_updates_from(&get)?;
+        let install_count = install_count_from(&get, mode, BUILT_IN_COUNT)?;
+        let backup_limits = backup_limits_from(&get)?;
         let trust_proxy_headers = parse_or(&get, "BRAGNAN_TRUST_PROXY_HEADERS", false)?;
         let trusted_proxies = TrustedProxies {
             cloudflare: parse_or(&get, "BRAGNAN_TRUST_CLOUDFLARE", true)?,
@@ -1592,9 +1704,16 @@ impl Config {
             model_failover,
             install_mode,
             install_kits,
+            install_memory_search,
             learning,
+            topics,
+            private_hours,
+            private_listed,
             requests: RequestLimits::from_env(&get)?,
             updates,
+            auto_updates,
+            install_count,
+            backup_limits,
             trust_proxy_headers,
             trusted_proxies,
             api_rate_limit,
@@ -1668,6 +1787,132 @@ impl Config {
     pub fn secure_cookies(&self) -> bool {
         self.public_url.starts_with("https://")
     }
+}
+
+/// Which new versions an instance installs by itself.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AutoMode {
+    None,
+    /// Corrections: 1.2.3 to 1.2.4.
+    Patch,
+    /// New features too: 1.2.3 to 1.3.0.
+    Minor,
+    All,
+}
+
+impl AutoMode {
+    pub const NAMES: &[&str] = &["none", "patch", "minor", "all"];
+
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::None => "none",
+            Self::Patch => "patch",
+            Self::Minor => "minor",
+            Self::All => "all",
+        }
+    }
+
+    fn parse(s: &str) -> Option<Self> {
+        [Self::None, Self::Patch, Self::Minor, Self::All]
+            .into_iter()
+            .find(|m| m.as_str() == s)
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct AutoUpdates {
+    pub mode: AutoMode,
+    /// The hour of the day, 0 to 23, on the clock of the first administrator.
+    pub hour: u8,
+}
+
+/// Which backups stay; 0 is no limit. The last one always stays.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct BackupLimits {
+    pub count: u32,
+    pub days: u32,
+    pub gb: u32,
+}
+
+fn auto_updates_from(get: &impl Fn(&str) -> Option<String>) -> Result<AutoUpdates, ConfigError> {
+    let mode = match get("BRAGNAN_AUTO_UPDATES").filter(|v| !v.trim().is_empty()) {
+        Some(v) => AutoMode::parse(v.trim()).ok_or_else(|| ConfigError::Invalid {
+            key: "BRAGNAN_AUTO_UPDATES",
+            reason: format!("'{}' (expected none, patch, minor or all)", v.trim()),
+        })?,
+        // The hosting service updates the instances it runs.
+        None if get("BRAGNAN_CLOUD_DOMAINS_URL").is_some_and(|v| !v.trim().is_empty()) => AutoMode::None,
+        None => AutoMode::Patch,
+    };
+    let hour: u8 = parse_or(get, "BRAGNAN_AUTO_UPDATE_HOUR", 3)?;
+    if hour > 23 {
+        return Err(ConfigError::Invalid {
+            key: "BRAGNAN_AUTO_UPDATE_HOUR",
+            reason: "expected an hour from 0 to 23".into(),
+        });
+    }
+    Ok(AutoUpdates { mode, hour })
+}
+
+/// The count of installations (ADR-0125).
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct InstallCount {
+    /// What an administrator, or whoever installed it, answered; `None`: nobody did, nothing is sent.
+    pub on: Option<bool>,
+    /// Where it is sent; `None` where an installation is never counted: a build of one's own, anything
+    /// but production, and an instance that a hosting service runs.
+    pub url: Option<String>,
+}
+
+/// Set when the published images are built, as the release list is.
+const BUILT_IN_COUNT: Option<&str> = option_env!("BRAGNAN_DEFAULT_INSTALL_COUNT_URL");
+
+fn install_count_from(
+    get: &impl Fn(&str) -> Option<String>,
+    mode: Mode,
+    built_in: Option<&str>,
+) -> Result<InstallCount, ConfigError> {
+    let set = |k: &str| get(k).map(|v| v.trim().to_owned()).filter(|v| !v.is_empty());
+    let on = match set("BRAGNAN_INSTALL_COUNT").as_deref() {
+        None => None,
+        Some("on") => Some(true),
+        Some("off") => Some(false),
+        Some(v) => {
+            return Err(ConfigError::Invalid {
+                key: "BRAGNAN_INSTALL_COUNT",
+                reason: format!("'{v}' (expected on or off)"),
+            });
+        }
+    };
+    let counted = mode == Mode::Production && set("BRAGNAN_CLOUD_DOMAINS_URL").is_none();
+    let url = built_in
+        .map(str::trim)
+        .filter(|u| counted && u.starts_with("https://"))
+        .map(str::to_owned);
+    Ok(InstallCount { on, url })
+}
+
+fn backup_limits_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<BackupLimits>, ConfigError> {
+    const KEYS: [&str; 3] = [
+        "BRAGNAN_BACKUP_KEEP",
+        "BRAGNAN_BACKUP_KEEP_DAYS",
+        "BRAGNAN_BACKUP_KEEP_GB",
+    ];
+    if KEYS.iter().all(|k| get(k).is_none_or(|v| v.trim().is_empty())) {
+        return Ok(None);
+    }
+    let count: u32 = parse_or(get, KEYS[0], 7)?;
+    if count == 0 {
+        return Err(ConfigError::Invalid {
+            key: KEYS[0],
+            reason: "at least one backup is kept".into(),
+        });
+    }
+    Ok(Some(BackupLimits {
+        count,
+        days: parse_or(get, KEYS[1], 0)?,
+        gb: parse_or(get, KEYS[2], 0)?,
+    }))
 }
 
 /// Update checks (H-003).
@@ -2221,17 +2466,18 @@ fn research_sources_from(
             .filter(|v| !v.trim().is_empty())
             .map(|_| SearchService::Searxng),
         Some("off") => None,
-        Some("searxng") => Some(SearchService::Searxng),
-        Some("brave") => Some(SearchService::Brave),
-        Some("tavily") => Some(SearchService::Tavily),
-        Some("exa") => Some(SearchService::Exa),
-        Some("kagi") => Some(SearchService::Kagi),
-        Some(_) => {
-            return Err(ConfigError::Invalid {
-                key: "BRAGNAN_WEB_SEARCH",
-                reason: "must be off, searxng, brave, tavily, exa or kagi".into(),
-            });
-        }
+        Some(name) => match SearchService::ALL.into_iter().find(|s| s.name() == name) {
+            Some(service) => Some(service),
+            None => {
+                return Err(ConfigError::Invalid {
+                    key: "BRAGNAN_WEB_SEARCH",
+                    reason: format!(
+                        "must be off, or one of {}",
+                        SearchService::ALL.map(SearchService::name).join(", ")
+                    ),
+                });
+            }
+        },
     };
     let api_key = secret_from(
         get,
@@ -3568,6 +3814,22 @@ mod tests {
         );
         assert!(kits("data;rm").is_err());
         assert!(kits("Data").is_err());
+    }
+
+    #[test]
+    fn the_installer_says_whether_memory_search_gets_its_model() {
+        let chosen = |value: &str| {
+            cfg(&[
+                ("BRAGNAN_PUBLIC_URL", "https://b.example.test"),
+                ("DATABASE_URL", "postgres://localhost/x"),
+                ("BRAGNAN_INSTALL_MEMORY_SEARCH", value),
+            ])
+            .map(|c| c.install_memory_search)
+        };
+        assert!(!chosen("").unwrap_or_else(|e| panic!("{e}")));
+        assert!(!chosen("off").unwrap_or_else(|e| panic!("{e}")));
+        assert!(chosen(" on ").unwrap_or_else(|e| panic!("{e}")));
+        assert!(chosen("yes please").is_err());
     }
 
     #[test]
@@ -5017,6 +5279,37 @@ mod tests {
         ])
         .expect("valid");
         assert!(!format!("{c:?}").contains("hunter2"));
+    }
+
+    #[test]
+    fn only_a_published_build_in_production_that_nobody_hosts_is_counted() {
+        let there = Some("https://count.example.test/v1/installs");
+        let read = |pairs: &[(&str, &str)], mode, built_in| {
+            let map: HashMap<String, String> = pairs
+                .iter()
+                .map(|(k, v)| (k.to_string(), v.to_string()))
+                .collect();
+            install_count_from(&|k: &str| map.get(k).cloned(), mode, built_in)
+        };
+        let yes = [("BRAGNAN_INSTALL_COUNT", "on")];
+        let counted = read(&yes, Mode::Production, there).unwrap_or_default();
+        assert_eq!((counted.on, counted.url.as_deref()), (Some(true), there));
+        let unanswered = read(&[("BRAGNAN_INSTALL_COUNT", "")], Mode::Production, there).unwrap_or_default();
+        assert_eq!(unanswered.on, None);
+        let hosted = [yes[0], ("BRAGNAN_CLOUD_DOMAINS_URL", "https://host.example.test")];
+        for (pairs, mode, built_in) in [
+            (&yes[..], Mode::Production, None),
+            (&yes[..], Mode::Production, Some("")),
+            (&yes[..], Mode::Test, there),
+            (&yes[..], Mode::Demo, there),
+            (&hosted[..], Mode::Production, there),
+        ] {
+            assert!(
+                read(pairs, mode, built_in).is_ok_and(|c| c.url.is_none()),
+                "{mode:?} {pairs:?}"
+            );
+        }
+        assert!(read(&[("BRAGNAN_INSTALL_COUNT", "maybe")], Mode::Production, there).is_err());
     }
 
     #[test]

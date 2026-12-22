@@ -16,6 +16,33 @@ pub const NOTIFICATION_RETENTION_DAYS: i32 = 365;
 /// Messages written in private mode.
 pub const EPHEMERAL_RETENTION_DAYS: i32 = 1;
 
+/// Private conversations whose time is over, or that the person wants gone (ADR-0118).
+pub const PRIVATE_KIND: &str = "maintenance.private";
+
+pub struct PrivateRequests {
+    /// Hours they stay after their last message (`BRAGNAN_PRIVATE_HOURS`).
+    pub hours: u32,
+}
+
+impl Handler for PrivateRequests {
+    fn kind(&self) -> &'static str {
+        PRIVATE_KIND
+    }
+
+    fn handle(&self, _job: ClaimedJob, ctx: JobContext) -> HandlerFuture {
+        let hours = self.hours;
+        Box::pin(async move {
+            let gone = bragnan_agent::private::sweep(ctx.db(), Some(hours))
+                .await
+                .map_err(|e| JobError::Retryable(e.message))?;
+            if gone > 0 {
+                tracing::info!(gone, "private conversations deleted");
+            }
+            Ok(())
+        })
+    }
+}
+
 pub struct Purge {
     /// Days model usage stays call by call before it is rolled up (`BRAGNAN_USAGE_DETAIL_DAYS`).
     pub usage_detail_days: u32,
@@ -72,15 +99,10 @@ impl Handler for Purge {
                 .await
                 .map_err(|e| JobError::Retryable(e.to_string()))?
                 .rows_affected();
-            // Private mode: messages are kept one day so the conversation stays readable, then deleted.
-            let ephemeral = sqlx::query(
-                "DELETE FROM messages WHERE ephemeral AND created_at < now() - make_interval(days => $1)",
-            )
-            .bind(EPHEMERAL_RETENTION_DAYS)
-            .execute(pool)
-            .await
-            .map_err(|e| JobError::Retryable(e.to_string()))?
-            .rows_affected();
+            // Private mode: kept one day so that the conversation stays readable, then deleted.
+            let ephemeral = bragnan_agent::private::sweep_mode(ctx.db(), EPHEMERAL_RETENTION_DAYS)
+                .await
+                .map_err(|e| JobError::Retryable(e.message))?;
             let notifications = sqlx::query(
                 "DELETE FROM notifications
                  WHERE (read_at IS NOT NULL AND read_at < now() - make_interval(days => $1))

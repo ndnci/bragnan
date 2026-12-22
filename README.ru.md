@@ -1,14 +1,14 @@
-<!-- from b6e8d801cbc9 -->
+<!-- from ebd69c544405 -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
-    <img src="docs/assets/brand/wordmark-light.png" alt="Bragnan — Ваш собственный интеллект" width="520">
+    <img src="docs/assets/brand/wordmark-light.png" alt="Bragnan — Your own intelligence" width="520">
   </picture>
 </p>
 
 <p align="center">
   <strong>Не очередной чат-бот. Ваш собственный интеллект.</strong><br>
-  Частный ассистент с памятью, файлами, задачами, почтой, голосом и приложениями, который работает на вашем сервере с выбранными вами языковыми моделями.
+  Личный ассистент с памятью, файлами, задачами, почтой, голосом и приложениями, который работает на вашем сервере с выбранными вами языковыми моделями.
 </p>
 
 <!-- languages -->
@@ -40,20 +40,20 @@
 
 <p align="center">
   <a href="https://github.com/ndnci/bragnan/actions/workflows/ci.yml"><img src="https://github.com/ndnci/bragnan/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/ndnci/bragnan/releases"><img src="https://img.shields.io/github/v/release/ndnci/bragnan?include_prereleases&color=6d4fd8" alt="Релиз"></a>
-  <a href="https://github.com/ndnci/bragnan/pkgs/container/bragnan-server"><img src="https://img.shields.io/badge/ghcr.io-ndnci%2Fbragnan--server-6d4fd8" alt="Образы контейнеров"></a>
-  <a href="https://docs.bragnan.com"><img src="https://img.shields.io/badge/docs-docs.bragnan.com-6d4fd8" alt="Документация"></a>
-  <a href="https://docs.bragnan.com/demo/"><img src="https://img.shields.io/badge/demo-try%20it-6d4fd8" alt="Попробуйте демо"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-6d4fd8" alt="Лицензия Apache-2.0"></a>
+  <a href="https://github.com/ndnci/bragnan/releases"><img src="https://img.shields.io/github/v/release/ndnci/bragnan?include_prereleases&color=6d4fd8" alt="Release"></a>
+  <a href="https://github.com/ndnci/bragnan/pkgs/container/bragnan-server"><img src="https://img.shields.io/badge/ghcr.io-ndnci%2Fbragnan--server-6d4fd8" alt="Container images"></a>
+  <a href="https://docs.bragnan.com"><img src="https://img.shields.io/badge/docs-docs.bragnan.com-6d4fd8" alt="Documentation"></a>
+  <a href="https://docs.bragnan.com/demo/"><img src="https://img.shields.io/badge/demo-try%20it-6d4fd8" alt="Try the demo"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-6d4fd8" alt="Apache-2.0 license"></a>
 </p>
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-light.png" alt="Главный экран Bragnan" width="100%"></picture></a>
+  <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-light.png" alt="The Bragnan home screen" width="100%"></picture></a>
 </p>
 
 ---
 
-Bragnan — это ассистент, которого вы размещаете у себя. Он запоминает всё, что для вас важно, работает с вашими файлами, задачами, календарем и почтой, и спрашивает разрешения перед любым действием, влияющим на внешние системы. Он работает на одном Linux-сервере с Docker, хранит ваши данные в вашей PostgreSQL и ваших томах, и общается с подключенными вами провайдерами моделей: облачными — с вашими ключами, или Ollama на вашем собственном оборудовании. Он не отправляет никакой информации о вас или вашем экземпляре разработчикам.
+Bragnan — это ассистент, которого вы размещаете самостоятельно. Он запоминает то, что для вас важно, работает с вашими файлами, задачами, календарём и почтой, и спрашивает разрешения, прежде чем сделать что-то, что повлияет на внешний мир. Он работает на одном Linux-сервере с Docker, хранит ваши данные в вашей PostgreSQL и ваших томах, и общается с провайдерами моделей, к которым вы подключаетесь: облачными с вашими собственными ключами, или Ollama на вашем собственном оборудовании. Он не отправляет ничего о вас или о том, что вы делаете, тем, кто его создал. Если вы соглашаетесь, когда он спрашивает, он сообщает им раз в неделю, что существует ещё одна установка: [случайное число и его версия](docs/operations/install-count.md), и ничего больше.
 
 <!-- from a87c3da18d78 -->
 ## Быстрый старт

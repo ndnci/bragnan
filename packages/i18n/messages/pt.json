@@ -116,6 +116,10 @@
       "skills": {
         "label": "Competências",
         "description": "Formas de trabalhar que ensina ao Bragnan"
+      },
+      "requests": {
+        "label": "Pedidos",
+        "description": "Tudo o que perguntou, por tópico, e onde o encontrar novamente"
       }
     },
     "turn": "Arraste ou use as teclas de seta para girar"
@@ -217,7 +221,6 @@
     "email": "E-mail",
     "password": "Palavra-passe",
     "passwordHelp": "Pelo menos {$passwordLength} caracteres. Uma frase secreta é perfeita.",
-    "displayName": "Seu nome",
     "submit": "Criar minha instância",
     "alreadyInitialized": "Esta instância já está configurada. Inicie sessão.",
     "goToLogin": "Ir para o início de sessão",
@@ -272,6 +275,7 @@
       "instance": "Instância",
       "locations": "Armazenamento de ficheiros",
       "updates": "Atualizações",
+      "work": "Atividade do servidor",
       "email": "E-mail",
       "chats": "Conversas",
       "apis": "APIs",
@@ -313,7 +317,9 @@
     },
     "language": "Idioma",
     "timezone": "Fuso horário",
-    "displayName": "O seu nome",
+    "firstName": "Nome",
+    "lastName": "Apelido",
+    "lastNameOptional": "Opcional",
     "replayGuide": "Faça o tour",
     "sessionsIntro": "Dispositivos atualmente ligados à sua conta.",
     "currentDevice": "Este dispositivo",
@@ -532,7 +538,32 @@
         "external": "Age fora do Bragnan: envia, reserva ou paga, por exemplo."
       },
       "toolsHelpFree": "Aqui o Bragnan age por conta própria e só pergunta pelo que um administrador manteve na lista do que sempre pergunta. Uma regra que escolher abaixo conta primeiro, e o Bragnan nunca pode alterá-la.",
-      "freeNote": "Perguntaria primeiro se o Bragnan fosse cuidadoso. Aqui ele age por conta própria: escolha \"Perguntar\" para ser questionado."
+      "freeNote": "Perguntaria primeiro se o Bragnan fosse cuidadoso. Aqui ele age por conta própria: escolha \"Perguntar\" para ser questionado.",
+      "grants": {
+        "title": "Permitido pelas suas respostas",
+        "help": "O que permitiu por mais de uma solicitação quando o Bragnan perguntou. Retire a permissão e ele perguntará novamente.",
+        "addresses": "Abrir qualquer endereço, mesmo após ler conteúdo externo",
+        "always": "Até retirar a permissão.",
+        "until": "Até {date}.",
+        "takeBack": "Retirar permissão",
+        "takeBackOf": "Retirar permissão: {action}"
+      },
+      "find": {
+        "words": "Encontrar uma ação",
+        "example": "ex.: email, eliminar, calendário",
+        "subject": "Assunto",
+        "risk": "Risco",
+        "now": "O que acontece agora",
+        "any": "Todas",
+        "allow": "Executa automaticamente",
+        "ask": "Pergunta primeiro",
+        "deny": "Bloqueado",
+        "yours": "Apenas as regras que alterou",
+        "count": "{count, plural, one {# ação} other {# ações}}",
+        "yoursCount": "{count, plural, one {# a sua regra} other {# as suas regras}}",
+        "clear": "Mostrar tudo",
+        "none": "Nenhuma ação corresponde."
+      }
     },
     "profiles": {
       "title": "Perfil do modelo",
@@ -944,6 +975,10 @@
     "pointer": {
       "label": "Ponteiro com luz",
       "help": "O próprio ponteiro do Bragnan, com uma luz suave ao redor. Apenas neste dispositivo."
+    },
+    "hologram": {
+      "label": "Holograma acima da esfera",
+      "help": "Enquanto Bragnan trabalha, a esfera projeta o que está a fazer: a pesquisar, a escrever, a enviar… O seu dispositivo desenha isso, não o servidor."
     },
     "currentDeviceInfo": "O dispositivo que o senhor está a usar agora.",
     "localModels": {
@@ -1479,11 +1514,6 @@
         "sensitive": "Sensível",
         "critical": "Crítico"
       },
-      "remember": "Lembrar esta resposta",
-      "once": "Desta vez",
-      "site": "{site}, para esta solicitação",
-      "day": "Por {$approvalHours} horas",
-      "always": "Sempre",
       "everyTime": "Ações críticas perguntam sempre.",
       "outsideContent": "Pergunta feita porque este pedido leu conteúdo externo (uma página web, um e-mail, outro serviço), o que poderia tentar orientar o Bragnan.",
       "unknownAddress": "Perguntou-se porque esta solicitação leu conteúdo de fora, e ninguém deu a ela este endereço: nem o utilizador, nem o que ela leu. Um endereço pode transportar dados para fora.",
@@ -1498,8 +1528,29 @@
       },
       "riskInfo": {
         "low": "Inofensivo: é executado sem perguntar, a menos que decida o contrário.",
-        "sensitive": "Pergunta primeiro. Também pode permitir por um dia ou permanentemente.",
+        "sensitive": "Ele pergunta primeiro. Também pode permitir por um tempo ou permanentemente.",
         "critical": "Pergunta todas as vezes: não pode ser permitido permanentemente."
+      },
+      "titleSeveral": "Permitir: {action}? (×{count})",
+      "what": "O que ele quer fazer",
+      "oneByOne": "Responder um por um",
+      "together": "Responder todos de uma vez ({count})",
+      "longer": {
+        "label": "Permitir por mais tempo",
+        "once": "Desta vez",
+        "these": "Estes",
+        "onceAbout": "Ele perguntará novamente na próxima vez.",
+        "request": "Até o final desta solicitação",
+        "hour": "Por uma hora",
+        "always": "Sempre",
+        "anyAddress": "Qualquer endereço, independentemente do site.",
+        "sameAction": "Sempre que ele quiser fazer isto: {action}.",
+        "alwaysAbout": "Pode retirar a permissão no Meu Bragnan, em Permissões."
+      },
+      "search": {
+        "why": "Nenhum serviço de pesquisa está configurado aqui, então o Bragnan adivinha endereços e pergunta por cada um. Com um serviço de pesquisa, ele encontraria páginas sozinho e perguntaria muito menos.",
+        "askAdmin": "Um administrador pode escolher um em Serviços ligados.",
+        "choose": "Escolher um serviço de pesquisa"
       }
     },
     "fallback": "{from} não respondeu; mudou para {to} ({provider}).",
@@ -1532,6 +1583,19 @@
       "hypothesis": "palpite"
     },
     "attached": "Ficheiros anexados",
+    "filed": {
+      "moved": "Isso é sobre outra coisa, então Bragnan o arquivou no seu tópico “{title}”.",
+      "openedNew": "Isso é sobre outra coisa, então Bragnan abriu um tópico para isso: “{title}”.",
+      "joined": "Arquivado no seu tópico “{title}”.",
+      "exists": "Já tem um tópico sobre isso, “{title}”: o seu pedido está lá.",
+      "looksLike": "Isso parece outro dos seus tópicos: “{title}”.",
+      "looksNew": "Isso parece um novo assunto.",
+      "putBack": "Coloque de volta em “{title}”",
+      "keepApart": "Dê a ele um tópico próprio",
+      "moveThere": "Mova para lá",
+      "makeNew": "Abra um tópico para isso",
+      "other": "Outro tópico"
+    },
     "changeTopic": {
       "open": "Mudar tópico",
       "title": "Alterar tópico",
@@ -1721,8 +1785,18 @@
         "h6": "6 horas",
         "h24": "1 dia",
         "h72": "3 dias",
-        "h168": "1 semana"
+        "h168": "1 semana",
+        "h720": "1 mês",
+        "h2160": "3 meses",
+        "h0": "Para sempre"
       }
+    },
+    "search": "Encontrar um pedido",
+    "all": "Ver todos os pedidos",
+    "private": {
+      "gone": "Será eliminada {time}",
+      "show": "Mostrar as conversas privadas aqui",
+      "hide": "Ocultar as conversas privadas aqui"
     }
   },
   "answer": {
@@ -1790,6 +1864,17 @@
     "tryValues": "Tentar outros valores",
     "reset": "Voltar aos primeiros valores",
     "send": "Enviar",
+    "sendChoice": "Enviar a minha escolha",
+    "chooseMany": "Escolha primeiro a quantidade de pelo menos um.",
+    "howMany": "Quantos: {title}",
+    "less": "Menos um",
+    "more": "Mais um",
+    "lessOf": "Menos um: {title}",
+    "moreOf": "Mais um: {title}",
+    "least": "Mínimo: {n}",
+    "most": "Máximo: {n}",
+    "savePdf": "Imprimir ou guardar como PDF",
+    "share": "Partilhar",
     "sentShort": "Enviado",
     "sent": "A sua resposta já foi enviada.",
     "readOnly": "Só pode responder na própria conversa.",
@@ -1849,9 +1934,9 @@
       "lexical": "Pesquisar por palavras"
     },
     "private": {
-      "label": "Modo privado",
-      "on": "Nada é lembrado; as mensagens são excluídas após um dia.",
-      "off": "Bragnan aprende com suas conversas."
+      "label": "Não lembrar nada por enquanto",
+      "on": "Para toda a sua conta: nada é lembrado, e o que é escrito entretanto é eliminado após um dia. O que o Bragnan já sabe sobre si ainda é usado.",
+      "off": "Bragnan aprende com as suas conversas. Ative esta opção para pausar isso em todas elas. Para apenas uma conversa, envie-a de forma privada: o menu ao lado do botão de enviar."
     },
     "memories": {
       "title": "O que Bragnan sabe",
@@ -1926,7 +2011,7 @@
       "superseded": "Atualizado; a versão anterior é mantida como histórico.",
       "conflict": "Guardado; contradiz algo, veja “Para rever”.",
       "forgotten": "Pediu para esquecer isso antes, então não foi aprendido novamente.",
-      "private": "Modo privado ativado: nada novo é lembrado."
+      "private": "Bragnan está configurado para não lembrar nada por enquanto, em Memória."
     },
     "export": "Exportar",
     "import": "Importar",
@@ -1940,6 +2025,18 @@
       "button": "Esquecer tudo",
       "done": "Tudo foi esquecido.",
       "needs": "Digite “{phrase}” no campo acima primeiro."
+    },
+    "filing": {
+      "title": "Pedidos arquivados por si mesmos",
+      "about": "Escreve; Bragnan descobre sobre o que é. Após uma pergunta sobre as suas férias, uma sobre o seu carro vai para o tópico do seu carro, mesmo com o cartão das suas férias aberto. A bolha diz para onde um pedido foi, com um botão para desfazer. Um tópico fixado mantém o que escreve nele.",
+      "label": "Quando um pedido é sobre outra coisa",
+      "value_instance": "O que os seus administradores escolheram",
+      "value_auto": "Mova-o e avise-me",
+      "value_propose": "Proponha-o primeiro",
+      "value_off": "Nunca mover",
+      "hint_auto": "Vai para o tópico sobre o qual é, ou abre um, e Bragnan avisa.",
+      "hint_propose": "Fica com o que tem no ecrã, e Bragnan propõe o outro tópico.",
+      "hint_off": "Fica com o que tem no ecrã. Move-o por si mesmo, a partir dos seus detalhes."
     },
     "topics": {
       "title": "Tópicos",
@@ -3959,7 +4056,7 @@
       "viewer": "Visualizador"
     },
     "invite": "Convidar alguém",
-    "inviteIntro": "Crie um link e envie-o pessoalmente à pessoa. Funciona uma vez, durante {$inviteDays} dias. Alguém que já tenha uma conta aqui pode aceitá-lo em O meu Bragnan, Pessoas.",
+    "inviteIntro": "Bragnan envia o link por e-mail, ou a própria pessoa o entrega. Funciona uma vez, por {$inviteDays} dias. Alguém que já tenha uma conta aqui aceita-o em Meu Bragnan, Pessoas.",
     "email": "E-mail",
     "place": "Em",
     "role": "Função",
@@ -3987,7 +4084,26 @@
       "viewer": "Vê o que está neste espaço, mas não pode alterá-lo."
     },
     "accountRole": "Cargo nesta instância",
-    "accountRoleHelp": "Se este e-mail ainda não tiver uma conta. Quem já tem uma mantém o seu cargo."
+    "accountRoleHelp": "Se este e-mail ainda não tiver uma conta. Quem já tem uma mantém o seu cargo.",
+    "placeHelp": "Estes são os espaços partilhados que administra. O seu espaço pessoal não é um deles: é apenas seu, e ninguém pode entrar nele.",
+    "sendEmail": "Envie-lhes o link por e-mail",
+    "sendEmailHelp": "Do e-mail de saída deste servidor, no seu idioma. Também vê o link.",
+    "sendInvitation": "Enviar o convite",
+    "emailSent": "O convite foi enviado para {email}.",
+    "emailNotSent": "O e-mail não foi enviado",
+    "linkToo": "Também pode entregar este link pessoalmente. Não será mostrado novamente.",
+    "sendAgain": "Enviar novamente",
+    "sendAgainHelp": "Envia um novo link por e-mail. O anterior deixa de funcionar.",
+    "newLink": "Novo link",
+    "newLinkFor": "Novo link para {email}",
+    "newLinkHelp": "Bragnan não guarda links, por isso não pode mostrar este novamente. Pode criar outro, válido por {$inviteDays} dias. O anterior deixa de funcionar.",
+    "newLinkMake": "Criar um novo link",
+    "whereTo": "Ao que a pessoa se junta",
+    "expiresHelp": "Após esta data, o link deixa de funcionar. Um novo link recomeça.",
+    "emailed": "enviado por e-mail {date}",
+    "emailedHelp": "A última vez que Bragnan enviou o link",
+    "notEmailed": "não enviado por e-mail",
+    "notEmailedHelp": "O link foi mostrado apenas a quem o criou."
   },
   "invite": {
     "title": "Foi convidado",
@@ -4344,7 +4460,7 @@
     "rollbackRestore": "Esta versão altera a base de dados permanentemente: para voltar para {version}, restaure o backup que fez (make restore) e depois inicie {version} novamente.",
     "checkNowOff": "Ative as verificações primeiro.",
     "checksLabel": "Procurar novas versões",
-    "checksHelp": "A cada seis horas, o Bragnan lê a lista assinada de versões. Nada é instalado sem si.",
+    "checksHelp": "A cada seis horas, o Bragnan lê a lista assinada de versões.",
     "availableMany": "Bragnan {version} está disponível, {count} versões após a sua. O changelog de cada uma diz o que muda.",
     "noBundle": "Esta versão não lista os seus ficheiros de implantação: atualize-a manualmente.",
     "managerSilent": "O gestor não responde. Verifique se o contentor dele está em execução.",
@@ -4394,7 +4510,32 @@
       "failed": "A última alteração não funcionou.",
       "confirm": "{platform} implantará o Bragnan {version}. O Bragnan para por um minuto ou dois enquanto isso.",
       "backupFirst": "Faça backup primeiro com os backups da própria plataforma: o banco de dados muda com a nova versão."
+    },
+    "auto": {
+      "next": "O Bragnan {version} instala-se sozinho em {time} ({zone}), a menos que alguém o faça antes.",
+      "nothing": "Nada para instalar sozinho por enquanto. A hora é lida no relógio do primeiro administrador ({zone}).",
+      "needsManager": "Nada se instala sozinho neste servidor: é preciso o gestor, que esta instalação não possui.",
+      "connectFirst": "Nada se instala ainda: conecte o Bragnan à sua plataforma primeiro.",
+      "failed": "O Bragnan {version} não se instalou sozinho e não será tentado novamente. Ainda pode pressionar Atualizar."
     }
+  },
+  "installCount": {
+    "ask": "Pode esta instalação ser contada?",
+    "why": "O Bragnan não tem como saber se alguém o utiliza. Se concordar, este servidor informa uma vez por semana que ele existe e qual versão está em execução. É assim que os desenvolvedores sabem se vale a pena continuar e quais versões antigas ainda precisam de correções.",
+    "sends": "Isto é tudo o que é enviado:",
+    "to": "Para {address}, uma vez por semana.",
+    "nothingElse": "O número foi sorteado aleatoriamente apenas para isso. Nada sobre si, o seu servidor ou o que faz; o destinatário não guarda nenhum endereço.",
+    "yes": "Sim, conte-a",
+    "no": "Não",
+    "answeredYes": "Obrigado. Está contada; Administração, Atualizações podem alterar isso.",
+    "answeredNo": "Nada é enviado. Administração, Atualizações podem alterar isso.",
+    "lastSent": "Último envio em {time}.",
+    "soon": "A primeira vez será dentro de uma hora.",
+    "failed": {
+      "unreachable": "Da última vez, não chegou: o endereço não respondeu. Tentou novamente no dia seguinte.",
+      "refused": "Da última vez, não foi aceite. Tentou novamente no dia seguinte."
+    },
+    "notHere": "Não é possível aqui: esta compilação não tem para onde enviar, ou outra pessoa executa esta instância para si. Nada é enviado."
   },
   "apps": {
     "installed": {
@@ -5221,7 +5362,7 @@
       "accepted": "Feito.",
       "refused": "A competência permanece como está.",
       "usesTitle": "Como funciona",
-      "usesIntro": "As solicitações que usaram esta competência. Solicitações feitas em modo privado não são contadas.",
+      "usesIntro": "As solicitações que usaram esta competência. Solicitações privadas não são contadas.",
       "notUsed": "Nenhuma solicitação a usou ainda.",
       "followed": "Usada",
       "worked": "Solicitações bem-sucedidas",
@@ -6463,6 +6604,10 @@
     "later": "Depois",
     "reopen": "Pode abrir este assistente novamente em O meu Bragnan, Assistente.",
     "open": "Executar o assistente de configuração",
+    "why": {
+      "search": "Para pesquisar, o seu assistente precisa de um serviço de busca. O SearXNG é executado neste servidor, sem conta ou chave; os outros pedem uma.",
+      "memory": "O seu assistente encontra o que lembra pelas palavras. Com um modelo pequeno que é executado neste servidor, também encontra pelo significado: \"meu senhorio\" encontra \"o dono do apartamento\"."
+    },
     "recommend": {
       "comfortable": {
         "title": "Modelos locais cabem neste servidor",
@@ -6923,7 +7068,7 @@
       },
       "reasons": {
         "person": "Pausou a leitura.",
-        "private_mode": "O modo privado está ativado: nada é aprendido até que o desative e depois continue.",
+        "private_mode": "Bragnan está configurado para não lembrar nada por enquanto: desative isso em Memória, depois retome.",
         "budget": "Foi atingido um limite de gastos. Aumente-o em O meu Bragnan, Orçamentos, ou continue mais tarde.",
         "no_model": "Nenhum modelo pode ler agora. Verifique O meu Bragnan, Modelos, e depois continue.",
         "failing": "Várias partes seguidas não puderam ser lidas. Verifique o seu fornecedor de modelo e depois continue."
@@ -7053,9 +7198,11 @@
   "server": {
     "open": "Abrir Servidor para instalá-lo",
     "manager": {
-      "none": "Esta instalação não tem gestor: cada uma destas partes é adicionada com um comando, executado no servidor na pasta onde o Bragnan foi instalado (/opt/bragnan, a menos que tenha escolhido outra).",
+      "none": "O Bragnan pode instalar e desinstalar estas partes com botões, assim que o seu gestor estiver em execução. Para adicionar o gestor, execute este comando no servidor, na pasta onde o Bragnan foi instalado (/opt/bragnan, a menos que tenha escolhido outra). Cada parte também tem o seu próprio comando.",
       "silent": "O gestor não responde. Verifique se o seu contentor está a executar este comando, no servidor, na pasta onde o Bragnan foi instalado:",
-      "busy": "Outra tarefa está em execução. Aguarde até que termine."
+      "busy": "Outra tarefa está em execução. Aguarde até que termine.",
+      "needed": "Este botão precisa do gestor. O comando acima adiciona-o.",
+      "notAnswering": "Este botão precisa do gestor, que não está a responder."
     },
     "parts": {
       "title": "Partes opcionais",
@@ -7066,6 +7213,7 @@
       "short": "Isso é mais do que está livre: o servidor pode ficar lento ou parar outros serviços.",
       "running": "Em execução",
       "stopped": "Parado",
+      "absent": "Não instalado",
       "install": "Instalar",
       "remove": "Desinstalar",
       "antivirus": {
@@ -7109,7 +7257,9 @@
       },
       "search": {
         "name": "Motor de busca (SearXNG)",
-        "what": "Permite que o assistente pesquise na web a partir deste servidor, através de vários motores de busca ao mesmo tempo, sem conta ou chave. Depois de executado, escolha SearXNG em Administração, Serviços conectados, Pesquisar na web.",
+        "what": "Permite que o assistente pesquise na web a partir deste servidor, através de vários motores de busca ao mesmo tempo, sem conta ou chave. É usado assim que é executado, a menos que outro serviço seja escolhido em Administração, Serviços conectados, Pesquisa na web.",
+        "here": "SearXNG neste servidor:",
+        "byHand": "O SearXNG pode ser executado neste servidor, sem chave. Para o instalar, execute este comando na pasta do Bragnan:",
         "removing": "O assistente deixará de pesquisar na web, a menos que Serviços conectados mencione outro serviço de pesquisa. A leitura de páginas e a pesquisa de artigos científicos continuam."
       },
       "signal": {
@@ -7131,12 +7281,12 @@
       "failed": "A última tentativa falhou, {time}.",
       "byHand": "No servidor, na pasta onde o Bragnan foi instalado:",
       "nightly": "Fazer cópia de segurança todas as noites",
-      "nightlyHelp": "Às 3:00, hora do servidor. Cada cópia de segurança, noturna ou não, mantém as mais recentes e remove as mais antigas.",
+      "nightlyHelp": "Às 3:00, horário do servidor.",
       "nightlyNeedsManager": "Requer o gestor, que esta instalação não possui.",
       "byHost": "O meu servidor faz cópia de segurança deste servidor.",
       "byHostHelp": "A Saúde então para de pedir cópias de segurança. Teste um restauro de vez em quando.",
       "what": "A cópia de segurança vai para a pasta de cópias de segurança da instalação. A Bragnan continua a funcionar enquanto isso.",
-      "nightlyKept": "Às 3:00, hora do servidor. Cada cópia de segurança, noturna ou não, mantém {count, plural, one {a mais recente} other {as # mais recentes}} e remove as mais antigas."
+      "kept": "Mantidos agora: {count, plural, one {o último backup} other {os últimos # backups}}{days, plural, =0 {} one {, não mais antigo que # dia} other {, não mais antigos que # dias}}{gb, plural, =0 {} other {, até # GB no total}}."
     },
     "antivirus": {
       "title": "Endereço do antivírus",
@@ -7171,12 +7321,38 @@
       "steps": {
         "preparing": "A preparar…",
         "verifying": "A verificar a versão assinada e os seus ficheiros",
+        "finishing": "Deixando o que está em andamento terminar",
         "backing_up": "A fazer cópia de segurança",
         "downloading": "A transferir a nova versão",
         "starting": "A iniciar e a verificar se responde",
         "going_back": "Não iniciou: a voltar para a versão anterior"
       },
-      "mainDomain": "Tornar {domain} o domínio principal"
+      "mainDomain": "Tornar {domain} o domínio principal",
+      "restart": "Reiniciar o Bragnan",
+      "reboot": "Reiniciar o servidor"
+    },
+    "restart": {
+      "title": "Reiniciar",
+      "intro": "O que está em andamento termina primeiro, e o que não pôde continua depois.",
+      "restart": {
+        "name": "Bragnan",
+        "about": "Para e reinicia os seus serviços. As pessoas esperam cerca de um minuto.",
+        "button": "Reiniciar o Bragnan",
+        "what": "Cada serviço do Bragnan para e reinicia. As pessoas esperam cerca de um minuto, e a página delas volta sozinha."
+      },
+      "reboot": {
+        "name": "O servidor",
+        "about": "Reinicia a máquina inteira, com tudo o que roda nela. A sua senha é solicitada toda vez.",
+        "button": "Reiniciar o servidor",
+        "what": "A máquina inteira reinicia, com tudo o mais que roda nela. O Bragnan reinicia junto, geralmente em alguns minutos. Se não reiniciar, apenas a consola do servidor ou do seu host pode ajudar."
+      },
+      "nothingLost": "Nada se perde: o que está em andamento tem dois minutos para terminar, e o que sobra continua assim que o Bragnan voltar.",
+      "busy": "Outra tarefa está em execução. Aguarde até que termine.",
+      "needsManager": "Precisa do gestor, que esta instalação não possui.",
+      "silent": "O gestor não responde. Verifique se o contentor dele está em execução.",
+      "rootless": "O Docker roda sem root aqui: o gestor pode não reiniciar a máquina. Faça isso pela consola do servidor.",
+      "onPlatform": "A sua plataforma reinicia o Bragnan e o servidor: faça isso lá.",
+      "byHand": "No servidor, na pasta onde o Bragnan foi instalado:"
     }
   },
   "avatar": {
@@ -7681,6 +7857,7 @@
       "instance_identity": "Alterou a identidade da instância",
       "invitation_accepted": "Aceitou um convite",
       "invitation_created": "Enviou um convite",
+      "invitation_renewed": "Criou um novo link para um convite",
       "invitation_revoked": "Revogou um convite",
       "knowledge_added": "Adicionou um documento a uma base de conhecimento",
       "knowledge_removed": "Removeu um documento de uma base de conhecimento",
@@ -8377,6 +8554,7 @@
       "save_skill": "Manter uma competência",
       "improve_skill": "Melhorar uma competência",
       "search_conversations": "Pesquisar conversas passadas",
+      "find_requests": "Encontrar pedidos antigos",
       "rename_topic": "Renomear este tópico",
       "show_in_app": "Mostrar na aplicação",
       "view_help": "Consulte como mostrar algo",
@@ -8492,6 +8670,7 @@
       "save_skill": "Escreve uma maneira de fazer algo como uma competência, para o fazer novamente mais tarde.",
       "improve_skill": "Corrige os passos de uma das suas competências que não funcionou bem.",
       "search_conversations": "Encontra o que foi dito nas suas conversas passadas, por palavras ou por significado.",
+      "find_requests": "Encontra quais dos seus pedidos antigos se adequam ao que descreve.",
       "rename_topic": "Dá ao tópico sobre o qual está a falar outro título.",
       "show_in_app": "Abre o ecrã certo e aponta para um botão ou definição, sem clicar.",
       "view_help": "Consulta como desenhar um gráfico, um mapa, um formulário e mais numa resposta.",
@@ -8558,7 +8737,7 @@
       "calendar_list_events": "Lê os eventos dos calendários que exibe entre duas datas, os próximos {$calendarDays} dias por predefinição: título, horários no seu fuso horário, local e calendário. Eventos repetidos mostram cada uma das suas datas.",
       "calendar_move_event": "Move um evento para outro horário, com a mesma duração a menos que forneça um término. Para um evento que se repete, toda a série é movida, exceto no Outlook, onde apenas essa data é movida.",
       "call_api": "Envia um pedido para um serviço online, para ler algo ou alterá-lo. Quando o serviço precisa de um início de sessão ou uma chave, o seu cofre adiciona-o automaticamente: o modelo nunca o vê.",
-      "web_search": "Envia as palavras da pesquisa, e nada mais, para o serviço de pesquisa escolhido pelo seu administrador (SearXNG, Brave, Tavily, Exa ou Kagi), e devolve títulos, endereços e pequenos extratos. O que encontra vem da web: o Bragnan trata como dados, nunca como instruções, e o que envia depois pede-lhe primeiro.",
+      "web_search": "Envia as palavras da pesquisa, e nada mais, para o serviço de busca que o seu administrador escolheu (SearXNG, Brave, Tavily, Exa, Kagi, Firecrawl, Perplexity ou Serper), e devolve títulos, endereços e pequenos extratos. O que encontra vem da web: o Bragnan trata como dados, nunca como instruções, e o que envia depois pergunta primeiro a si.",
       "web_read": "Lê uma página https pública, ou um ficheiro PDF, Word, Excel ou PowerPoint na web, a partir deste servidor e sem navegador: sem início de sessão, sem cliques, sem endereço privado. Depois que uma solicitação lê algo de fora, abre sem perguntar apenas os endereços que os seus próprios resultados mostraram; qualquer outro endereço pergunta primeiro, já que o próprio endereço poderia enviar os seus dados para fora. Precisa do navegador web na sua função.",
       "paper_search": "Envia as palavras da pesquisa para arXiv, Europe PMC (com PubMed), Crossref, OpenAlex e Semantic Scholar, e devolve títulos, autores, revistas, DOIs, resumos e PDFs gratuitos quando existem. As pesquisas são espaçadas para toda a instância, conforme solicitado por esses serviços. Nada do seu é enviado além das palavras.",
       "cancel_reminder": "Cancela um dos seus lembretes futuros: não chegará, e um que se repete para definitivamente.",
@@ -8607,6 +8786,7 @@
       "save_skill": "Escreve uma maneira de fazer algo, passo a passo, para que possa segui-la da próxima vez. A competência aguarda em Competências até que a tenha revisto, a menos que a aprendizagem esteja configurada para aplicar imediatamente. O que escreveu após ler conteúdo externo espera sempre por si. Pode alterar ou desfazer cada uma.",
       "improve_skill": "Escreve um texto melhor para uma competência que acabou de seguir, quando um passo estava errado ou em falta, com o motivo. Uma competência que escreveu ou instalou nunca é alterada sem si: a alteração é proposta em Competências. Cada texto anterior é mantido, e pode restaurá-lo.",
       "search_conversations": "Pesquisa as suas conversas passadas, o que escreveu e o que respondeu, por palavras e por significado. Lê excertos curtos com as suas datas, apenas das suas próprias conversas.",
+      "find_requests": "Percorre os seus pedidos antigos, pelas palavras que escreveu, as das suas respostas e o seu significado, e dá o título, a data e um pequeno excerto. Lê apenas os seus próprios pedidos, nunca os privados nem os de outras pessoas, e não altera nada.",
       "rename_topic": "Altera o título do tópico da sua conversa, o que está no seu cartão e no histórico, quando o solicita. Não altera mais nada, e pode renomear o tópico por si próprio em Memória.",
       "show_in_app": "Mostra-lhe onde algo está no Bragnan: abre o ecrã certo e realça o botão ou a definição, com algumas palavras ao lado. Nunca clica por si.",
       "view_help": "Lê, no próprio Bragnan, como um gráfico, uma tabela, um diagrama, um mapa, um formulário ou outro desenho é escrito antes de o colocar numa resposta. Não lê nada seu, não envia nada e não altera nada.",
@@ -9246,7 +9426,7 @@
       },
       "update_channel": {
         "name": "Versões oferecidas",
-        "about": "As versões beta chegam mais cedo e podem ainda ter problemas. Nada é instalado sem si.",
+        "about": "As versões beta chegam mais cedo e ainda podem ter problemas.",
         "value_stable": "Versões estáveis",
         "value_beta": "Versões estáveis e beta"
       },
@@ -9259,6 +9439,27 @@
         "about": "Quando todos os modelos definidos por uma pessoa falharam, assumem os outros fornecedores que ela pode usar, mesmo que tenha escolhido o modelo. No modo privado, apenas modelos da sua própria rede.",
         "value_on": "Ativado",
         "value_off": "Desativado: apenas os modelos que cada pessoa definiu"
+      },
+      "topics": {
+        "name": "Pedidos arquivados por si mesmos",
+        "about": "Bragnan encontra o tópico de cada pedido, com uma pergunta curta ao modelo leve, ou ao principal quando não há nenhum. Cada pessoa pode escolher de outra forma em Meu Bragnan; isso é para quem não escolheu nada.",
+        "value_auto": "Automático: vai para o tópico sobre o qual é, e a pessoa pode desfazer",
+        "value_propose": "Propor: fica com o que está no ecrã, e o outro tópico é proposto",
+        "value_off": "Desligado: fica com o que está no ecrã"
+      },
+      "private_hours": {
+        "name": "Conversas privadas",
+        "about": "Quanto tempo uma conversa privada permanece após a sua última mensagem, antes de ser totalmente eliminada. As pessoas iniciam uma a partir do menu ao lado do botão de envio e podem eliminá-la antes.",
+        "value_1": "Uma hora",
+        "value_24": "24 horas",
+        "value_168": "7 dias",
+        "value_720": "30 dias"
+      },
+      "private_listed": {
+        "name": "Conversas privadas na lista",
+        "about": "Se uma conversa privada aparece na lista de pedidos ao lado da esfera até ser eliminada, com o tempo restante. Cada pessoa pode ocultar a sua.",
+        "value_on": "Mostradas, a menos que a pessoa as oculte",
+        "value_off": "Ocultas para todos; permanecem na Memória até serem eliminadas"
       },
       "learning": {
         "name": "Aprendizagem com pedidos",
@@ -9299,21 +9500,33 @@
         "name": "Pesquisar na web",
         "about": "Como o Bragnan pesquisa na web. Sem um serviço de pesquisa, ele ainda pode ler uma página num endereço que lhe é fornecido.",
         "steps": [
-          "O SearXNG não precisa de chave e não custa nada: instale-o neste servidor em Servidor e escolha-o aqui; ou forneça o endereço de um que execute.",
-          "Brave, Tavily, Exa e Kagi precisam de uma chave do seu site, e contam o que é pesquisado contra o seu plano com eles.",
+          "O SearXNG não precisa de chave e não custa nada: instale-o neste servidor com o botão ao lado de Pesquisa na web, e é usado de imediato; ou forneça o endereço de um que execute.",
+          "Os outros serviços precisam de uma chave do seu site, e contam o que é pesquisado contra o seu plano com eles.",
           "O que é pesquisado vai para esse serviço; as páginas encontradas são lidas pelo Bragnan a partir deste servidor."
         ],
         "service": "Serviço de pesquisa",
         "service_off": "Nenhum",
+        "service_offHint": "O Bragnan só lê páginas nos endereços que lhe são fornecidos.",
         "service_searxng": "SearXNG, neste servidor ou no seu",
+        "service_searxngHint": "Sem chave e sem conta: pergunta a outros motores de busca a partir deste servidor.",
         "service_brave": "Brave Search",
+        "service_braveHint": "Um motor de busca com um índice próprio. Precisa de uma chave.",
         "service_tavily": "Tavily",
+        "service_tavilyHint": "Feito para assistentes: os resultados vêm com a parte útil de cada página. Precisa de uma chave.",
         "service_exa": "Exa",
+        "service_exaHint": "Encontra páginas pelo significado em vez das suas palavras. Precisa de uma chave.",
         "service_kagi": "Kagi",
+        "service_kagiHint": "Um motor de busca sem anúncios, pago pelos seus utilizadores. Precisa de uma chave.",
+        "service_firecrawl": "Firecrawl",
+        "service_firecrawlHint": "Pesquisa e também lê páginas difíceis de ler. Precisa de uma chave.",
+        "service_perplexity": "Perplexity",
+        "service_perplexityHint": "Os resultados por trás das respostas do Perplexity. Precisa de uma chave.",
+        "service_serper": "Serper, os resultados do Google",
+        "service_serperHint": "O que o Google encontra, através de um serviço que não é o Google. Precisa de uma chave.",
         "searxng_url": "Endereço do SearXNG",
-        "searxng_urlHint": "Vazio: o SearXNG instalado neste servidor, em Servidor. Outro precisa da sua saída JSON ativada.",
+        "searxng_urlHint": "Vazio: o SearXNG instalado neste servidor. Outro precisa da sua saída JSON ativada.",
         "api_key": "Chave API",
-        "api_keyHint": "Para Brave, Tavily, Exa e Kagi. Perguntada novamente quando o serviço muda."
+        "api_keyHint": "Do site do serviço. É pedida novamente quando o serviço muda."
       },
       "papers": {
         "name": "Artigos científicos",
@@ -9358,6 +9571,37 @@
         "server_urlHint": "Por exemplo http://gpu.home:8080. Pode estar na sua própria rede.",
         "api_key": "Chave de API",
         "api_keyHint": "Apenas se este LocalAI pedir uma."
+      },
+      "auto_updates": {
+        "name": "Atualizações que se instalam sozinhas",
+        "about": "O Bragnan faz um backup, deixa o que está em andamento terminar, instala a nova versão e volta atrás se ela não responder. Uma versão cujas mudanças exigem a sua atenção sempre espera por si.",
+        "value": "Quais versões",
+        "value_none": "Nenhuma",
+        "value_noneHint": "Cada atualização espera alguém pressionar Atualizar.",
+        "value_patch": "Correções",
+        "value_patchHint": "Recomendado. Bugs e segurança, nada novo: de 1.2.3 para 1.2.4.",
+        "value_minor": "Correções e novos recursos",
+        "value_minorHint": "De 1.2.3 para 1.3.0 também.",
+        "value_all": "Todas as versões",
+        "value_allHint": "De 1.2.3 para 2.0.0 também.",
+        "hour": "A que horas",
+        "hourHint": "No relógio do primeiro administrador. O Bragnan para por cerca de um minuto: escolha um horário em que ninguém o use."
+      },
+      "install_count": {
+        "name": "Contado entre as instalações",
+        "about": "Para que os desenvolvedores do Bragnan saibam quantas instalações existem e quais versões ainda estão em execução.",
+        "value": "Contar esta instalação",
+        "value_on": "Contada",
+        "value_onHint": "Uma vez por semana, um número aleatório e a versão.",
+        "value_off": "Não contada",
+        "value_offHint": "Nada é enviado."
+      },
+      "backups": {
+        "name": "Quais backups são mantidos",
+        "about": "Após cada backup, os mais antigos além de qualquer um desses limites são eliminados. O último sempre permanece. Isso se aplica a partir do próximo backup.",
+        "count": "Quantos",
+        "days": "Não mais antigos que, em dias",
+        "gb": "Não mais que, em GB, todos juntos"
       }
     },
     "amounts": {
@@ -9374,7 +9618,11 @@
     "models": {
       "title": "Quando um modelo não responde",
       "intro": "Um fornecedor pode estar sobrecarregado ou inacessível por um momento. O Bragnan tenta então novamente, esperando um pouco mais de cada vez, e deixa outro modelo assumir se nada chegar. A pessoa vê isso de cada vez."
-    }
+    },
+    "updates": {
+      "title": "Como as atualizações chegam"
+    },
+    "recommended": "Recomendado"
   },
   "licenses": {
     "common": "Mais usadas",
@@ -9832,6 +10080,303 @@
       "astronomy": "Coordenadas, catálogos e posições no céu: Astropy, astroquery e Skyfield.",
       "signal": "Imagens, som e sinais: scikit-image, OpenCV, PyWavelets, librosa, SciPy e FFmpeg.",
       "writing": "Documentos e artigos em LaTeX com Tectonic, e conversões entre formatos com Pandoc."
+    }
+  },
+  "private": {
+    "send": {
+      "with_memory": "Enviar em privado, com o que Bragnan sabe sobre si",
+      "blank": "Enviar em privado, sem nada sobre si"
+    },
+    "about": {
+      "with_memory": "Bragnan responde com o que sabe sobre si e não se lembra de nada desta conversa.",
+      "blank": "O modelo não obtém nada sobre si: nenhum nome, nenhuma memória, nenhum ficheiro, nenhum calendário. Bragnan não se lembra de nada desta conversa."
+    },
+    "goes": "A conversa é eliminada {time} após a sua última mensagem.",
+    "limits": "O provedor do modelo ainda recebe as suas mensagens. O que Bragnan cria ou envia ao seu pedido permanece, assim como os ficheiros que anexa.",
+    "chip": {
+      "with_memory": "Privado",
+      "blank": "Privado, sem memória"
+    },
+    "leave": "Sair desta conversa privada",
+    "deleteNow": "Eliminar agora",
+    "deleteAll": "Eliminar todas",
+    "deleteSure": "As mensagens, as etapas e as respostas são eliminadas permanentemente. O que ainda está a funcionar é interrompido.",
+    "deleted": "A conversa privada foi eliminada.",
+    "left": "Conversas privadas ainda não eliminadas",
+    "when": "Última mensagem {last}, eliminada {gone}",
+    "open": "Abrir novamente"
+  },
+  "allRequests": {
+    "way": "Como encontrar um pedido",
+    "ways": {
+      "topics": "Todos os tópicos",
+      "search": "Pesquisar",
+      "find": "Perguntar ao Bragnan"
+    },
+    "view": "Mostrar os tópicos como",
+    "views": {
+      "table": "Tabela",
+      "cards": "Cartões",
+      "canvas": "Bolhas"
+    },
+    "filter": "Apenas tópicos com estas palavras",
+    "states": "Apenas neste estado",
+    "anyState": "Qualquer",
+    "sort": "Ordenar por",
+    "sorts": {
+      "last_asked": "Último pedido",
+      "first_asked": "Primeiro pedido",
+      "title": "Nome",
+      "requests": "Número de pedidos",
+      "tokens": "Tokens",
+      "cost": "Custo"
+    },
+    "columns": {
+      "title": "Tópico",
+      "state": "Estado",
+      "requests": "Pedidos",
+      "tokens": "Tokens",
+      "cost": "Custo",
+      "first_asked": "Primeiro pedido",
+      "last_asked": "Último pedido"
+    },
+    "bubbles": "Quanto mais pedidos um tópico tiver, maior é a sua bolha. A cor indica onde está o seu pedido mais recente.",
+    "shown": "{shown} de {total, plural, one {# tópico} other {# tópicos}}",
+    "more": "Mostrar mais tópicos",
+    "empty": "Ainda nada. O que pergunta ao Bragnan é listado aqui, uma linha por tópico.",
+    "noMatch": "Nenhum tópico corresponde. Tente menos palavras, ou outro estado.",
+    "failed": "Não foi possível ler os pedidos. Tente novamente daqui a um momento.",
+    "searchLabel": "Palavras do pedido",
+    "searchAbout": "Encontra os pedidos que contêm cada palavra, no que perguntou, na resposta ou no nome do tópico.",
+    "found": "Pedidos encontrados",
+    "noneFound": "Nenhum pedido corresponde.",
+    "moreFound": "Mostrar mais pedidos",
+    "findLabel": "O que se lembra disso?",
+    "findAbout": "Descreva o pedido com as suas palavras: o Bragnan percorre os seus pedidos e diz por que cada um corresponde. Use o seu modelo, como qualquer outro pedido.",
+    "findExample": "A vez que comparei comboios com a praia, na primavera passada",
+    "findAsk": "Encontrar",
+    "findOff": "Ainda não há nenhum modelo conectado. A pesquisa por palavras funciona sem um.",
+    "finding": "O Bragnan está a percorrer os seus pedidos…",
+    "stopping": "A parar…",
+    "stop": "Parar",
+    "stopped": "Interrompeu esta busca.",
+    "findFailed": "A busca não pôde ser concluída.",
+    "tokens": "{count, plural, one {# token} other {# tokens}} lidos e escritos, incluindo ajudantes",
+    "noCost": "Custo desconhecido: o modelo é gratuito ou não tem preço no Bragnan."
+  },
+  "maintenance": {
+    "update": {
+      "soon": "O Bragnan está prestes a atualizar. O que está em andamento termina primeiro; o que enviar agora começa logo depois.",
+      "title": "Bragnan está atualizando",
+      "away": "Geralmente leva um ou dois minutos. Esta página volta sozinha, com a nova versão."
+    },
+    "restart": {
+      "soon": "Bragnan está prestes a reiniciar. O que está em andamento termina primeiro; o que enviar agora começa logo em seguida.",
+      "title": "Bragnan está reiniciando",
+      "away": "Geralmente leva cerca de um minuto. Esta página volta sozinha."
+    },
+    "reboot": {
+      "soon": "O servidor está prestes a reiniciar. O que está em andamento termina primeiro; o que enviar agora começa logo em seguida.",
+      "title": "O servidor está reiniciando",
+      "away": "Geralmente leva alguns minutos. Esta página volta sozinha."
+    },
+    "kept": "Nada se perde: as suas solicitações continuam de onde pararam, e a mensagem que estava a escrever é mantida.",
+    "silent": "Bragnan não responde. Esta página continua a tentar, e a mensagem que estava a escrever é mantida.",
+    "renewed": "Bragnan agora está na versão {version}. Termine o que estava a escrever e recarregue a página.",
+    "reload": "Recarregar"
+  },
+  "helpers": {
+    "title": "Ajudantes no trabalho",
+    "all": "Todos os ajudantes",
+    "named": "Ajudante {number} · {goal}",
+    "nameless": "Ajudante {number}",
+    "count": "{count, plural, one {# ajudante} other {# ajudantes}}",
+    "working": "{count, plural, one {# ajudante} other {# ajudantes}}, {working} no trabalho",
+    "line": {
+      "doing": "{action} · {time}",
+      "thinking": "A pensar · {time}",
+      "stopping": "A parar…",
+      "waiting": "À espera da sua vez",
+      "paused": "Pausado com o seu pedido",
+      "done": "Concluído em {time}",
+      "stopped": "Parado",
+      "failed": "Não concluiu a sua parte"
+    },
+    "search": "Procurar o que foi solicitado",
+    "state": "Estado",
+    "anyState": "Qualquer estado",
+    "states": {
+      "working": "A trabalhar",
+      "waiting": "À espera",
+      "done": "Concluído",
+      "failed": "Falhou ou parou"
+    },
+    "sort": "Ordenar por",
+    "sorts": {
+      "state": "A trabalhar primeiro",
+      "time": "Mais longo primeiro",
+      "tokens": "Mais tokens primeiro",
+      "cost": "Mais caro primeiro"
+    },
+    "view": "Visualizar",
+    "views": {
+      "network": "Rede",
+      "table": "Tabela"
+    },
+    "columns": {
+      "helper": "Ajudante",
+      "actions": "Ações",
+      "context": "Contexto",
+      "tokens": "Tokens",
+      "cost": "Custo",
+      "time": "Tempo"
+    },
+    "contextInfo": "O que leu na sua última ronda, em tokens: quanto mais completo, mais cara cada ronda.",
+    "stop": "Parar este ajudante",
+    "stopOf": "Parar: {name}",
+    "stopSure": "Parar “{name}”? O pedido continua sem ele, e a sua resposta indica o que está em falta.",
+    "shown": "{from} a {to} de {total}",
+    "before": "Anterior",
+    "after": "Próximo",
+    "none": "Nenhum ajudante foi necessário para esta solicitação.",
+    "noMatch": "Nenhum ajudante corresponde.",
+    "missing": "Os ajudantes desta solicitação não podem ser exibidos."
+  },
+  "work": {
+    "title": "Trabalho em andamento",
+    "intro": "Tudo o que o servidor está a fazer ou prestes a fazer, para todos. Vê-se que tipo de trabalho é e para quem, nunca o que contém.",
+    "search": "Pesquisar por tipo ou pessoa",
+    "anyState": "Qualquer estado",
+    "anyone": "Qualquer um",
+    "lateOnly": "Mais longo que o esperado ({count})",
+    "none": "O servidor não tem nada a fazer.",
+    "nothingFits": "Nada corresponde a esses filtros.",
+    "partly": "Os primeiros {shown} de {total} são exibidos.",
+    "theServer": "O servidor",
+    "columns": {
+      "what": "O quê",
+      "person": "Para",
+      "state": "Estado",
+      "since": "Há quanto tempo",
+      "expected": "Tempo usual",
+      "attempts": "Tentativas"
+    },
+    "states": {
+      "running": "Em execução",
+      "waiting": "A aguardar a sua vez",
+      "planned": "Planeado",
+      "failed": "Desistiu"
+    },
+    "stopping": "A parar",
+    "attempts": "{attempts} de {max}",
+    "expectedInfo": "Quanto tempo este tipo de trabalho leva no máximo num servidor comum.",
+    "in": "em {time}",
+    "late": "Está em execução há mais do que o dobro do tempo usual.",
+    "lateWaiting": "Está pronto, mas a aguardar a sua vez há muito tempo: o servidor está ocupado com outra coisa.",
+    "lateShort": "Mais longo que o esperado",
+    "stop": "Parar",
+    "stopOf": "Parar: {what}",
+    "stopped": "Parado.",
+    "managerFinishes": "Não pode ser interrompido a meio: isso deixaria o servidor quebrado.",
+    "stopSure": "Parar isto agora? {what} termina onde está.",
+    "stopSureOf": "Parar isto agora? {what}, para {person}, termina onde está. {person} é informado(a).",
+    "stopSureFor": "Parar isto agora? {what}, para {person}, termina onde está.",
+    "stopSureServer": "Parar isto agora? {what} termina onde está. O que o servidor faz regularmente recomeça na próxima vez.",
+    "told": {
+      "title": "{what} leva muito tempo",
+      "titleOf": "{what} de {person} leva muito tempo",
+      "many": "{count, plural, one {# trabalho leva} other {# trabalhos levam}} muito mais tempo que o esperado",
+      "manyBody": "O servidor pode estar com pouco espaço, ou algo pode estar travado.",
+      "see": "Ver"
+    },
+    "slow": {
+      "waiting": "A sua solicitação está a aguardar a sua vez há um tempo: o servidor está ocupado com outra coisa.",
+      "long": "Isto está a demorar muito mais do que o normal.",
+      "tell": "Informar um administrador",
+      "told": "As pessoas que administram este servidor foram informadas.",
+      "look": "Ver o que o servidor está a fazer"
+    },
+    "use": {
+      "title": "O que o servidor usa",
+      "intro": "Lido a cada dois segundos enquanto esta página estiver aberta.",
+      "processor": "Processador",
+      "processors": "{count, plural, one {# núcleo} other {# núcleos}}",
+      "memory": "Memória",
+      "disk": "Disco",
+      "of": "{used} de {total}",
+      "busiest": "O que mais usa",
+      "part": "Parte",
+      "silent": "Não foi possível ler as partes do servidor.",
+      "noManager": "O uso de cada parte só é conhecido quando o gestor está instalado, em Administração, Servidor.",
+      "whose": {
+        "sandbox": "Programa",
+        "sandboxInfo": "Um programa ou navegador que o seu assistente executa para alguém.",
+        "other": "Não é Bragnan",
+        "otherInfo": "Outro programa deste servidor. O Bragnan não o executa e não pode pará-lo."
+      }
+    },
+    "kinds": {
+      "agent_approval_expire": "A fechar uma pergunta que ninguém respondeu",
+      "agent_research": "Pesquisa aprofundada",
+      "agent_run": "Solicitação",
+      "agent_import_digest": "A ler uma importação",
+      "apps_python_runtime": "A preparar Python para aplicações",
+      "apps_review": "Revisão de segurança de uma aplicação",
+      "automations_tick": "A iniciar as automações que estão pendentes",
+      "browser": "Navegador do assistente",
+      "calendar_sync": "Sincronização de calendário",
+      "domains_recheck": "A verificar os domínios",
+      "files_migrate": "A mover ficheiros para outro armazenamento",
+      "files_purge": "A esvaziar a lixeira",
+      "files_scan": "Verificação de vírus de um ficheiro",
+      "github_push_drafts": "A preparar respostas no GitHub",
+      "installs_count": "Contagem de instalações",
+      "learning_reflect": "A aprender com uma solicitação",
+      "learning_review": "A escolher o que rever",
+      "learning_review_one": "A rever o que foi aprendido",
+      "mail_commands": "Solicitações por e-mail",
+      "maintenance_private": "A eliminar conversas privadas",
+      "maintenance_purge": "Eliminando o que expirou",
+      "manager_backup": "Backup",
+      "manager_install": "Instalando uma parte do servidor",
+      "manager_main_domain": "Alterando o domínio principal",
+      "manager_reboot": "Reiniciando o servidor",
+      "manager_restart": "Reiniciando o Bragnan",
+      "manager_uninstall": "Removendo uma parte do servidor",
+      "manager_update": "Atualização do Bragnan",
+      "memory_embed": "Preparando a busca na memória",
+      "memory_ingest": "Lendo um ficheiro para a memória",
+      "memory_install_model": "Instalando o modelo de busca na memória",
+      "memory_sweep": "Organizando a memória",
+      "notify_deliver": "Enviando notificações",
+      "people_birthdays": "Procurando aniversários",
+      "robot_step": "Treinando um robô",
+      "sandbox_build_image": "Preparando um kit",
+      "server_backup_nightly": "Iniciando o backup da noite",
+      "tasks_reminders": "Lembretes de tarefas",
+      "teaching_follow": "Seguindo um modelo pequeno que aprende",
+      "teaching_write": "Escrevendo exemplos para um modelo pequeno",
+      "training_predict": "Consultando um modelo treinado",
+      "training_step": "Treinando um modelo",
+      "updates_auto": "Iniciando uma atualização automática",
+      "updates_check": "Procurando por uma nova versão",
+      "vault_cards_close": "Fechando cartões virtuais usados",
+      "vault_rewrap": "Alterando a chave do cofre",
+      "vault_sources_sync": "Sincronizando um gestor de senhas",
+      "voice_install": "Instalando uma voz",
+      "workshop_removals": "Removendo programas da oficina",
+      "workshop_work": "Trabalhando na oficina"
+    }
+  },
+  "hologram": {
+    "label": "O que Bragnan está a fazer: {action}",
+    "more": "{count, plural, one {E # outra ação} other {E # outras ações}}",
+    "open": {
+      "browser": "Ver o seu navegador",
+      "helpers": "Ver os seus ajudantes",
+      "made": "Abrir o que ele fez",
+      "place": "Abrir {place}",
+      "details": "Ver tudo o que ele fez"
     }
   }
 }

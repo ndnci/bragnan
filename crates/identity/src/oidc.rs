@@ -28,6 +28,7 @@ use serde::{Deserialize, Serialize};
 use time::OffsetDateTime;
 use uuid::Uuid;
 
+use crate::name::PersonName;
 use crate::session::{self, IssuedSession, SessionKind, SessionMeta, SessionTtls};
 use crate::{bootstrap, validate};
 
@@ -130,6 +131,8 @@ struct Claims {
     #[serde(default, deserialize_with = "bool_or_string")]
     email_verified: Option<bool>,
     name: Option<String>,
+    given_name: Option<String>,
+    family_name: Option<String>,
     locale: Option<String>,
 }
 
@@ -705,6 +708,8 @@ pub async fn complete(
                 email: email.as_deref(),
                 email_verified: claims.email_verified == Some(true),
                 name: claims.name.as_deref(),
+                given_name: claims.given_name.as_deref(),
+                family_name: claims.family_name.as_deref(),
                 locale: claims.locale.as_deref(),
             };
             let Some(found) = admit(&mut tx, &provider.cfg, &who, meta_req).await? else {
@@ -790,6 +795,8 @@ struct Newcomer<'a> {
     email: Option<&'a str>,
     email_verified: bool,
     name: Option<&'a str>,
+    given_name: Option<&'a str>,
+    family_name: Option<&'a str>,
     locale: Option<&'a str>,
 }
 
@@ -849,7 +856,7 @@ async fn admit(
     if let Some((tenant, user)) = raced {
         return Ok(Some((tenant, user, false)));
     }
-    let display_name = display_name_of(who.name, &email);
+    let name = name_of(who, &email);
     let locale = who
         .locale
         .and_then(|l| l.split(['-', '_']).next())
@@ -876,7 +883,7 @@ async fn admit(
         .execute(&mut **tx)
         .await
         .map_err(db_err)?;
-        let ids = bootstrap::insert_first_admin(tx, &email, &display_name, &locale, "UTC", None).await?;
+        let ids = bootstrap::insert_first_admin(tx, &email, &name, &locale, "UTC", None).await?;
         insert_identity(
             tx,
             ids.tenant_id,
@@ -913,13 +920,14 @@ async fn admit(
     }
     let user = bragnan_core::ids::new_id();
     sqlx::query(
-        "INSERT INTO users (id, tenant_id, email, display_name, locale, timezone)
-         VALUES ($1, $2, $3, $4, $5, 'UTC')",
+        "INSERT INTO users (id, tenant_id, email, first_name, last_name, locale, timezone)
+         VALUES ($1, $2, $3, $4, $5, $6, 'UTC')",
     )
     .bind(user)
     .bind(tenant)
     .bind(&email)
-    .bind(&display_name)
+    .bind(name.first())
+    .bind(name.last())
     .bind(&locale)
     .execute(&mut **tx)
     .await
@@ -946,15 +954,20 @@ async fn admit(
     Ok(Some((tenant, user, false)))
 }
 
-/// The name shown for a new account: the provider's, else the part of the address before the @.
-fn display_name_of(name: Option<&str>, email: &str) -> String {
-    let fit = |raw: &str| {
-        let kept: String = raw.trim().chars().filter(|c| !c.is_control()).take(120).collect();
-        validate::display_name(&kept).ok()
+/// The name of a new account: the first and last names the provider gives, else the whole name it gives, else the
+/// part of the address before the @.
+fn name_of(who: &Newcomer<'_>, email: &str) -> PersonName {
+    let fit = |raw: &str| -> String {
+        let kept: String = raw.chars().filter(|c| !c.is_control()).collect();
+        kept.trim().chars().take(120).collect()
     };
-    name.and_then(fit)
-        .or_else(|| fit(email.split('@').next().unwrap_or_default()))
-        .unwrap_or_else(|| email.chars().take(120).collect())
+    let given = who.given_name.map(fit).filter(|n| !n.is_empty());
+    given
+        .and_then(|first| PersonName::new(&first, &fit(who.family_name.unwrap_or_default())).ok())
+        .or_else(|| PersonName::split(&fit(who.name?)).ok())
+        .or_else(|| PersonName::split(&fit(email.split('@').next()?)).ok())
+        .or_else(|| PersonName::split(&fit(email)).ok())
+        .expect("an address that was checked is not empty")
 }
 
 async fn insert_identity(

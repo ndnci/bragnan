@@ -1,5 +1,5 @@
 //! The manager's HTTP API, for Bragnan's API only: `GET /healthz`, and behind a bearer token
-//! `GET /v1/status`, `POST /v1/jobs` and `GET /v1/jobs/log`.
+//! `GET /v1/status`, `GET /v1/use`, `POST /v1/jobs` and `GET /v1/jobs/log`.
 
 use std::sync::Arc;
 
@@ -17,7 +17,8 @@ use zeroize::Zeroizing;
 
 use crate::install::{self, Install};
 use crate::job::{self, StartError};
-use crate::{Action, Status};
+use crate::usage::Usage;
+use crate::{Order, Status, Use};
 
 /// The end of the log is what explains a failure.
 const LOG_TAIL: usize = 64 * 1024;
@@ -27,11 +28,13 @@ pub struct Manager {
     pub token: Zeroizing<String>,
     /// One start at a time; the job's container is the real lock.
     pub starting: Mutex<()>,
+    pub usage: Usage,
 }
 
 pub fn router(m: Arc<Manager>) -> Router {
     Router::new()
         .route("/v1/status", get(status))
+        .route("/v1/use", get(used))
         .route("/v1/jobs", post(start))
         .route("/v1/jobs/log", get(log))
         .layer(axum::middleware::from_fn_with_state(m.clone(), with_token))
@@ -74,20 +77,34 @@ async fn status(State(m): State<Arc<Manager>>) -> Json<Status> {
         folder: m.install.dir.display().to_string(),
         folder_of_root: m.install.of_root(),
         backups_kept: m.install.backups_kept(),
+        backups_kept_days: m.install.number("BACKUP_KEEP_DAYS"),
+        backups_kept_gb: m.install.number("BACKUP_KEEP_GB"),
+        can_reboot: !install::rootless().await,
         job: job::current(&m.install).await,
     })
 }
 
+async fn used(State(m): State<Arc<Manager>>) -> Json<Use> {
+    let project = m.install.project();
+    let read = m.usage.read(&m.install.dir, async |processors| {
+        tokio::join!(
+            install::containers(&project, processors),
+            install::graphics_cards(&project)
+        )
+    });
+    Json(read.await)
+}
+
 async fn start(State(m): State<Arc<Manager>>, body: axum::body::Bytes) -> Response {
-    let Ok(action) = serde_json::from_slice::<Action>(&body) else {
+    let Some(order) = Order::read(&body) else {
         return problem(StatusCode::UNPROCESSABLE_ENTITY, "unknown action");
     };
-    if !action.is_well_formed() {
+    if !order.action.is_well_formed() {
         return problem(StatusCode::UNPROCESSABLE_ENTITY, "not a version or a host name");
     }
     let _one = m.starting.lock().await;
-    tracing::warn!(?action, "job asked for by an administrator");
-    match job::start(&m.install, action).await {
+    tracing::warn!(action = ?order.action, "job asked for");
+    match job::start(&m.install, order).await {
         Ok(job) => (StatusCode::ACCEPTED, Json(job)).into_response(),
         Err(StartError::Busy) => problem(StatusCode::CONFLICT, "another job is running"),
         Err(StartError::Failed(e)) => {

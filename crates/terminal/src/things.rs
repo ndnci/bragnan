@@ -10,7 +10,7 @@ use reqwest::Method;
 use serde_json::{Value, json};
 
 use crate::http::{Client, Refused, checked, part};
-use crate::run::{Approval, decide};
+use crate::run::{decide_all, listed};
 use crate::show::{Ink, clean, columns, short, size};
 use crate::{ask, store};
 
@@ -71,7 +71,7 @@ pub fn tail(id: &str) -> String {
 }
 
 /// A day and an hour, as the instance wrote them.
-fn when(value: &Value, name: &str) -> String {
+pub fn when(value: &Value, name: &str) -> String {
     clean(text(value, name))
         .chars()
         .take(16)
@@ -140,6 +140,117 @@ pub async fn requests(client: &mut Client, search: Option<&str>, limit: u32, out
     Ok(())
 }
 
+/// How every topic is sorted: the latest, the most, or by name.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, clap::ValueEnum)]
+pub enum TopicSort {
+    LastAsked,
+    FirstAsked,
+    Title,
+    Requests,
+    Tokens,
+    Cost,
+}
+
+pub async fn topics_asked(
+    client: &mut Client,
+    words: &str,
+    sort: TopicSort,
+    reverse: bool,
+    limit: u32,
+    out: Out,
+) -> Result<()> {
+    let by = match sort {
+        TopicSort::LastAsked => "last_asked",
+        TopicSort::FirstAsked => "first_asked",
+        TopicSort::Title => "title",
+        TopicSort::Requests => "requests",
+        TopicSort::Tokens => "tokens",
+        TopicSort::Cost => "cost",
+    };
+    let ascending = (sort == TopicSort::Title) != reverse;
+    let q = if words.is_empty() {
+        String::new()
+    } else {
+        format!("&q={}", part(words))
+    };
+    let all = client
+        .get(&format!(
+            "/api/v1/runs/topics?sort={by}&ascending={ascending}&limit={limit}{q}"
+        ))
+        .await?;
+    let table: Vec<_> = rows(&all["topics"])
+        .iter()
+        .map(|t| {
+            vec![
+                tail(text(t, "run_id")),
+                when(t, "asked_at"),
+                clean(text(t, "state")),
+                t["requests"].to_string(),
+                t["tokens"].to_string(),
+                format!("{:.4}", t["cost_micros"].as_f64().unwrap_or_default() / 1e6),
+                short(text(t, "title"), 40),
+                short(text(t, "question"), 50),
+            ]
+        })
+        .collect();
+    let (shown, total) = (table.len(), all["total"].as_u64().unwrap_or_default());
+    out.list(
+        &all,
+        &[
+            "ID",
+            "LAST",
+            "STATE",
+            "REQUESTS",
+            "TOKENS",
+            "COST",
+            "TOPIC",
+            "LAST REQUEST",
+        ],
+        table,
+        "No topic.",
+    );
+    if !out.json && (shown as u64) < total {
+        eprintln!("{shown} of {total}. More: --limit, or words to look for.");
+    }
+    Ok(())
+}
+
+pub async fn search_requests(client: &mut Client, words: &str, limit: u32, out: Out) -> Result<()> {
+    let found = client
+        .get(&format!("/api/v1/runs/search?q={}&limit={limit}", part(words)))
+        .await?;
+    let table = rows(&found)
+        .iter()
+        .map(|r| {
+            vec![
+                tail(text(r, "run_id")),
+                when(r, "created_at"),
+                short(text(r, "question"), 45),
+                short(text(r, "excerpt"), 60),
+            ]
+        })
+        .collect();
+    out.list(
+        &found,
+        &["ID", "WHEN", "REQUEST", "WHERE IT IS SAID"],
+        table,
+        "No request has all these words.",
+    );
+    Ok(())
+}
+
+/// Asks the assistant to look for a request; its own answer is the list.
+pub async fn find_requests(client: &mut Client, said: &str) -> Result<String> {
+    let made = client
+        .call(
+            Method::POST,
+            "/api/v1/runs/find",
+            Some(&json!({ "question": said })),
+        )
+        .await?;
+    Ok(text(&made["run"], "id").to_owned())
+}
+
 /// The id of a request someone names; the last one when they name none.
 pub async fn request(client: &mut Client, said: Option<&str>) -> Result<String> {
     if let Some(id) = said.filter(|s| s.len() == 36) {
@@ -151,6 +262,53 @@ pub async fn request(client: &mut Client, said: Option<&str>) -> Result<String> 
         None => rows(&recent).first().context("no request yet")?,
     };
     Ok(text(one, "run_id").to_owned())
+}
+
+/// Every helper of a request, those at work first, or a stop for one of them.
+pub async fn helpers(client: &mut Client, said: Option<&str>, stop: Option<u32>, out: Out) -> Result<()> {
+    let run = request(client, said).await?;
+    let path = format!("/api/v1/runs/{}/helpers", part(&run));
+    if let Some(number) = stop {
+        let mut offset = 0;
+        loop {
+            let page = client.get(&format!("{path}?limit=200&offset={offset}")).await?;
+            let there = rows(&page["helpers"]);
+            if let Some(one) = there.iter().find(|h| h["number"] == number) {
+                return act(client, text(one, "id"), "cancel", out).await;
+            }
+            ensure!(there.len() == 200, "this request has no helper {number}");
+            offset += 200;
+        }
+    }
+    let all = client.get(&format!("{path}?limit=200")).await?;
+    let table: Vec<_> = rows(&all["helpers"])
+        .iter()
+        .map(|h| {
+            vec![
+                h["number"].to_string(),
+                clean(text(h, "status")).replace('_', " "),
+                short(text(h, "goal"), 50),
+                clean(text(h, "tool")),
+                h["actions"].to_string(),
+                h["tokens"].to_string(),
+                format!("{:.4}", h["cost_micros"].as_f64().unwrap_or_default() / 1e6),
+                format!("{} s", h["elapsed_ms"].as_i64().unwrap_or_default() / 1000),
+            ]
+        })
+        .collect();
+    let (shown, total) = (table.len(), all["found"].as_u64().unwrap_or_default());
+    out.list(
+        &all,
+        &[
+            "NUMBER", "STATE", "ASKED", "DOING", "ACTIONS", "TOKENS", "COST", "TIME",
+        ],
+        table,
+        "No helper was needed for this request.",
+    );
+    if !out.json && (shown as u64) < total {
+        eprintln!("{shown} of {total}: those at work first.");
+    }
+    Ok(())
 }
 
 pub async fn act(client: &mut Client, id: &str, what: &str, out: Out) -> Result<()> {
@@ -169,16 +327,68 @@ pub async fn act(client: &mut Client, id: &str, what: &str, out: Out) -> Result<
     Ok(())
 }
 
+// ── The server ──────────────────────────────────────────────────────────────
+
+/// `1.5 GB`, as people say a memory.
+fn gigabytes(bytes: &Value) -> String {
+    format!(
+        "{:.1} GB",
+        bytes.as_f64().unwrap_or_default() / f64::from(1 << 30)
+    )
+}
+
+pub async fn server_work(client: &mut Client, stop: Option<&str>, late: bool, out: Out) -> Result<()> {
+    let all = client.get("/api/v1/admin/work").await?;
+    if let Some(said) = stop {
+        let one = pick(rows(&all["work"]), said, "id", "kind")?;
+        let (source, id, kind) = (text(one, "source"), text(one, "id"), clean(text(one, "kind")));
+        let path = format!("/api/v1/admin/work/{}/{}/stop", part(source), part(id));
+        let now = client.call(Method::POST, &path, None).await?;
+        out.done(&now, &format!("Stopped: {kind} {}", tail(id)));
+        return Ok(());
+    }
+    let used = client.get("/api/v1/admin/server/use").await?;
+    if out.json {
+        println!("{}", json_text(&json!({ "use": used, "work": all })));
+        return Ok(());
+    }
+    println!(
+        "Processor {:.0} %, memory {} of {}, disk {} of {}",
+        used["cpu_percent"].as_f64().unwrap_or_default(),
+        gigabytes(&used["memory_bytes"]),
+        gigabytes(&used["memory_total_bytes"]),
+        gigabytes(&used["disk_bytes"]),
+        gigabytes(&used["disk_total_bytes"]),
+    );
+    let table = rows(&all["work"])
+        .iter()
+        .filter(|w| !late || w["late"] == true)
+        .map(|w| {
+            vec![
+                tail(text(w, "id")),
+                clean(text(w, "kind")),
+                clean(w["person"].as_str().unwrap_or("the server")),
+                clean(text(w, "state")),
+                when(w, "since"),
+                if w["late"] == true { "late" } else { "" }.to_owned(),
+            ]
+        })
+        .collect();
+    out.list(
+        &all["work"],
+        &["ID", "WHAT", "FOR", "STATE", "SINCE", ""],
+        table,
+        "Nothing is under way.",
+    );
+    Ok(())
+}
+
 // ── Inbox ───────────────────────────────────────────────────────────────────
 
 pub async fn inbox(client: &mut Client, answer: bool, out: Out) -> Result<()> {
     let waiting = client.get("/api/v1/approvals").await?;
     if answer {
-        for approval in rows(&waiting).iter().filter_map(Approval::listed) {
-            if !decide(client, &approval, out.ink).await? {
-                break;
-            }
-        }
+        decide_all(client, listed(&waiting, None), out.ink).await?;
         return Ok(());
     }
     let news = client.get("/api/v1/notifications?unread=true&limit=50").await?;

@@ -9,9 +9,11 @@
 //! * enqueue inside a caller transaction = transactional outbox.
 
 mod backoff;
+mod expected;
 mod worker;
 
 pub use backoff::Backoff;
+pub use expected::{expected_secs, kinds, waiting_secs};
 pub use worker::{Handler, HandlerFuture, JobContext, JobError, Lane, Worker, WorkerConfig};
 
 use bragnan_core::Error;
@@ -83,6 +85,8 @@ pub struct ClaimedJob {
     pub payload: Value,
     pub attempts: i32,
     pub max_attempts: i32,
+    /// It ran before and did not finish: it failed, or its worker stopped (which counts no attempt).
+    pub resumed: bool,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -198,11 +202,13 @@ impl Queue {
         sqlx::query_as::<_, ClaimedJob>(
             // UPDATE ... RETURNING does not preserve the subquery order, so re-sort in the outer query.
             "WITH claimed AS (
-                 UPDATE jobs SET status = 'running', attempts = attempts + 1, locked_by = $1,
+                 UPDATE jobs SET status = 'running', attempts = attempts + 1, locked_by = $1, started_at = now(),
                         lease_expires_at = now() + ($4 * interval '1 millisecond'), updated_at = now()
                  WHERE id IN (
                      SELECT id FROM jobs
                      WHERE status = 'queued' AND run_at <= now() AND queue = ANY($2)
+                       -- The server is about to stop: what is under way ends, nothing else starts.
+                       AND NOT EXISTS (SELECT 1 FROM maintenance WHERE until > now())
                        AND ($5::bigint IS NULL OR $5 > (
                            SELECT count(*) FROM jobs r
                            WHERE r.status = 'running' AND r.queue = jobs.queue
@@ -210,8 +216,9 @@ impl Queue {
                      ORDER BY priority DESC, run_at, id
                      LIMIT $3
                      FOR UPDATE SKIP LOCKED)
-                 RETURNING id, tenant_id, queue, kind, payload, attempts, max_attempts, priority, run_at)
-             SELECT id, tenant_id, queue, kind, payload, attempts, max_attempts
+                 RETURNING id, tenant_id, queue, kind, payload, attempts, max_attempts, priority, run_at,
+                           last_error IS NOT NULL AS resumed)
+             SELECT id, tenant_id, queue, kind, payload, attempts, max_attempts, resumed
              FROM claimed ORDER BY priority DESC, run_at, id",
         )
         .bind(worker_id)
@@ -304,6 +311,22 @@ impl Queue {
         }
     }
 
+    /// Puts back a job this worker cannot finish because it stops: at once, and without counting the
+    /// attempt, so that a job with a single one is not lost to an update.
+    pub async fn release(&self, id: Uuid, worker_id: &str) -> Result<bool, Error> {
+        let res = sqlx::query(
+            "UPDATE jobs SET status = 'queued', attempts = greatest(attempts - 1, 0), locked_by = NULL,
+                    lease_expires_at = NULL, run_at = now(), last_error = 'the worker stopped', updated_at = now()
+             WHERE id = $1 AND locked_by = $2 AND status = 'running'",
+        )
+        .bind(id)
+        .bind(worker_id)
+        .execute(self.db.system())
+        .await
+        .map_err(db_err)?;
+        Ok(res.rows_affected() == 1)
+    }
+
     /// Records that a worker is alive (shown in the Health center), and what it runs on.
     pub async fn worker_alive(
         &self,
@@ -354,6 +377,23 @@ impl Queue {
         .await
         .map_err(db_err)?;
         Ok(res.rows_affected() == 1)
+    }
+
+    /// Stops a job wherever it stands, for good (operator action): one that waits never starts, and the
+    /// worker of one that runs hears it at once, else at its next heartbeat. Whether there was one.
+    pub async fn stop(&self, id: Uuid) -> Result<bool, Error> {
+        let res = sqlx::query(
+            "WITH stopped AS (
+                 UPDATE jobs SET status = 'cancelled', finished_at = now(), updated_at = now(),
+                        locked_by = NULL, lease_expires_at = NULL
+                 WHERE id = $1 AND status IN ('queued', 'running') RETURNING id)
+             SELECT pg_notify('bragnan_jobs_stopped', id::text) FROM stopped",
+        )
+        .bind(id)
+        .fetch_optional(self.db.system())
+        .await
+        .map_err(db_err)?;
+        Ok(res.is_some())
     }
 
     /// Re-queues a dead-lettered job for one more attempt (operator action).

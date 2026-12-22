@@ -1,0 +1,272 @@
+/* The helpers around the sphere (ADR-0123): over its square, whose corners would take the clicks, and
+   behind the bubble and the menu, never in their way. */
+.corona {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.corona > svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.corona [data-mood] {
+  --flame: var(--accent);
+}
+.corona [data-mood="waits"] {
+  --flame: var(--warn);
+}
+.corona [data-mood="done"] {
+  --flame: var(--ok);
+}
+.corona [data-mood="failed"] {
+  --flame: var(--danger);
+}
+.corona-thread {
+  fill: none;
+  stroke: var(--flame);
+  stroke-width: 0.35;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+.corona-halo {
+  fill: var(--flame);
+  opacity: 0.2;
+  filter: blur(0.9px);
+}
+.corona-flame {
+  fill: var(--flame);
+  opacity: 0.85;
+}
+.corona-heart {
+  fill: color-mix(in srgb, var(--flame) 25%, white);
+  opacity: 0.9;
+}
+/* Only what works moves; what is over is quieter. */
+.corona g[data-mood="done"],
+.corona g[data-mood="failed"] {
+  opacity: 0.62;
+}
+.corona-ray {
+  fill: var(--flame);
+  opacity: 0.16;
+}
+.corona-ray[data-strong] {
+  opacity: 0.5;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .corona g[data-mood="works"] :is(.corona-halo, .corona-flame, .corona-heart) {
+    animation: corona-breathe 2.6s ease-in-out var(--late, 0s) infinite alternate;
+  }
+  .corona g[data-mood="works"] .corona-thread {
+    stroke-dasharray: 0.16 0.09;
+    animation: corona-feed 1.8s linear infinite;
+  }
+  .corona g[data-mood="works"] .corona-ray[data-strong] {
+    animation: corona-glow 3.4s ease-in-out var(--late, 0s) infinite alternate;
+  }
+}
+@keyframes corona-breathe {
+  from {
+    transform: scale(0.86, 0.9) rotate(-4deg);
+  }
+  to {
+    transform: scale(1.12, 1.04) rotate(4deg);
+  }
+}
+@keyframes corona-feed {
+  to {
+    stroke-dashoffset: -0.5;
+  }
+}
+@keyframes corona-glow {
+  from {
+    opacity: 0.28;
+  }
+  to {
+    opacity: 0.72;
+  }
+}
+.corona-target {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+}
+.corona-count {
+  position: absolute;
+  top: 95%;
+  left: 50%;
+  display: none;
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+.corona[data-many] .corona-count {
+  display: block;
+}
+@media (hover: none), (max-width: 640px) {
+  .corona-target {
+    display: none;
+  }
+  .corona-count {
+    display: block;
+  }
+}
+
+/* The window of the helpers: the request in the middle, the helpers around it. */
+.helpers-network,
+.helpers-dot {
+  --flame: var(--accent);
+}
+.helpers-network {
+  position: relative;
+  height: 440px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 62%);
+  overflow: hidden;
+}
+.helpers-network [data-mood="waits"],
+.helpers-dot[data-mood="waits"] {
+  --flame: var(--warn);
+}
+.helpers-network [data-mood="done"],
+.helpers-dot[data-mood="done"] {
+  --flame: var(--ok);
+}
+.helpers-network [data-mood="failed"],
+.helpers-dot[data-mood="failed"] {
+  --flame: var(--danger);
+}
+.helpers-network > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.helpers-network path {
+  fill: none;
+  stroke: var(--flame);
+  stroke-width: 1.2;
+  opacity: 0.3;
+}
+.helpers-network path[data-mood="works"] {
+  stroke-dasharray: 5 6;
+  opacity: 0.75;
+}
+.helpers-middle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 34% 28%,
+    color-mix(in srgb, var(--accent) 35%, white),
+    var(--accent) 48%,
+    color-mix(in srgb, var(--accent) 55%, black)
+  );
+  box-shadow: 0 0 34px color-mix(in srgb, var(--accent) 50%, transparent);
+  transform: translate(-50%, -50%);
+}
+.helpers-network li {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.helpers-node {
+  position: absolute;
+  display: grid;
+  width: var(--node);
+  height: var(--node);
+  margin: calc(var(--node) / -2);
+  place-items: center;
+  border: 1.5px solid var(--flame);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--flame) 16%, var(--surface));
+  color: var(--ink);
+  font-size: calc(var(--node) * 0.34);
+  font-weight: 600;
+  cursor: pointer;
+}
+.helpers-network {
+  --node: 46px;
+}
+.helpers-network[data-rings="2"] {
+  --node: 38px;
+}
+.helpers-network[data-rings="3"] {
+  --node: 30px;
+}
+.helpers-node[data-mood="works"] {
+  box-shadow: 0 0 16px color-mix(in srgb, var(--flame) 45%, transparent);
+}
+.helpers-name {
+  position: absolute;
+  top: calc(var(--node) / 2 + 5px);
+  left: 0;
+  width: 132px;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.helpers-dot {
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--flame);
+}
+.helpers-dot[data-mood="works"] {
+  box-shadow: 0 0 8px var(--flame);
+}
+@media (max-width: 640px) {
+  .helpers-network {
+    --node: 38px;
+    height: 400px;
+  }
+  .helpers-network[data-rings="2"],
+  .helpers-network[data-rings="3"] {
+    --node: 27px;
+  }
+  /* No room between them: their tooltip and the table have it. */
+  .helpers-name {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .helpers-network path[data-mood="works"] {
+    animation: helpers-feed 1.1s linear infinite;
+  }
+  .helpers-node[data-mood="works"] {
+    animation: helpers-breathe 2.4s ease-in-out infinite alternate;
+  }
+}
+@keyframes helpers-feed {
+  to {
+    stroke-dashoffset: -11;
+  }
+}
+@keyframes helpers-breathe {
+  from {
+    box-shadow: 0 0 6px color-mix(in srgb, var(--flame) 30%, transparent);
+  }
+  to {
+    box-shadow: 0 0 22px color-mix(in srgb, var(--flame) 65%, transparent);
+  }
+}

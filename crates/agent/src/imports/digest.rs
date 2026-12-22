@@ -366,7 +366,7 @@ pub async fn resume(db: &Db, scope: Scope, import_id: Uuid) -> Result<(), Error>
     }
     if bragnan_memory::store::private_mode(&mut tx).await? {
         return Err(invalid_state(
-            "Private mode is on: nothing is learned until it is off.",
+            "“Remember nothing for now” is on in Memory: nothing is learned until it is off.",
         ));
     }
     let busy: bool = sqlx::query_scalar(sqlx::AssertSqlSafe(format!(
@@ -1206,6 +1206,7 @@ impl Digester {
                     text: format!("{title}\n{}", first.1.chars().take(4_000).collect::<String>()),
                     explicit_context: None,
                     consequential: false,
+                    ..Default::default()
                 },
             )
             .await?;
@@ -1262,7 +1263,7 @@ impl Handler for Digester {
             };
             let db = ctx.db();
             let next = this
-                .step(db, scope, p.import_id, job.attempts > 1, &ctx.cancel)
+                .step(db, scope, p.import_id, job.resumed, &ctx.cancel)
                 .await
                 .map_err(|e| JobError::Retryable(e.message))?;
             let delay = match next {

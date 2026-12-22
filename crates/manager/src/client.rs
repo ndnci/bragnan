@@ -6,7 +6,7 @@ use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::redact::Secret;
 use bragnan_net::{Policy, Url, reqwest};
 
-use crate::{Action, Job, Status};
+use crate::{Action, Job, Keep, Order, Status, Use};
 
 #[derive(Clone)]
 pub struct ManagerClient {
@@ -17,9 +17,13 @@ pub struct ManagerClient {
 impl ManagerClient {
     pub fn from_config(cfg: &bragnan_core::config::Config) -> Option<Self> {
         let m = cfg.manager.as_ref()?;
+        Self::new(&m.url, m.token.clone())
+    }
+
+    pub fn new(url: &str, token: Secret<String>) -> Option<Self> {
         Some(Self {
-            url: bragnan_net::validate_url(&m.url).ok()?,
-            token: m.token.clone(),
+            url: bragnan_net::validate_url(url).ok()?,
+            token,
         })
     }
 
@@ -34,7 +38,7 @@ impl ManagerClient {
         &self,
         method: reqwest::Method,
         path: &str,
-        body: Option<&Action>,
+        body: Option<&Order>,
     ) -> Result<reqwest::Response, Error> {
         let url = self.url.join(path).map_err(|_| Self::unavailable())?;
         // Set by the administrator and usually on the internal network, so it may be private.
@@ -56,8 +60,22 @@ impl ManagerClient {
         res.json().await.map_err(|_| Self::unavailable())
     }
 
-    pub async fn start(&self, action: &Action) -> Result<Job, Error> {
-        let res = self.send(reqwest::Method::POST, "/v1/jobs", Some(action)).await?;
+    /// What the machine and its containers use now. A manager older than this has no answer.
+    pub async fn usage(&self) -> Result<Use, Error> {
+        let res = self.send(reqwest::Method::GET, "/v1/use", None).await?;
+        if !res.status().is_success() {
+            return Err(Self::unavailable());
+        }
+        res.json().await.map_err(|_| Self::unavailable())
+    }
+
+    /// `keep`: which backups stay, for an action that makes one; `None` leaves the installer's.
+    pub async fn start(&self, action: &Action, keep: Option<Keep>) -> Result<Job, Error> {
+        let order = Order {
+            action: action.clone(),
+            keep,
+        };
+        let res = self.send(reqwest::Method::POST, "/v1/jobs", Some(&order)).await?;
         match res.status().as_u16() {
             202 => res.json().await.map_err(|_| Self::unavailable()),
             409 => Err(Error::new(
