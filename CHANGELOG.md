@@ -6,38 +6,9 @@ its Conventional Commits.
 
 ## Unreleased
 
-### Questions
-- **Your assistant can recommend an answer**: it comes first, with that word, on the web, on the phone and in
-  chat apps. **Another answer…** lets you write your own.
-- In a form, a few options are all in view, as radio buttons or boxes to tick, instead of in a list to open.
+Nothing yet.
 
-### Your assistant knows Bragnan
-- **Ask it what Bragnan can do**: it knows every feature, whether it is ready, off or not set up for you, and how to
-  get it. It no longer says that something is not possible when it only has to be turned on.
-- **Its answers link to the screens of the app**, which open in place. From a chat app, the link opens your
-  Bragnan.
-- **Administrators change settings of the instance by asking**: file sizes, retention, limits of requests and
-  others. The assistant asks each time, with the value now and the new one. What needs a key or a password
-  stays on its screen.
-- When web search, voice, a chat app or a science kit is missing, it offers to ask your administrators, as it did
-  for the code sandbox.
-
-### Talking to your assistant
-- **Refresh the page or close the browser whenever you like**: the request goes on, as before, and what was
-  already written of the answer is now there when you come back.
-- **The end of an answer stays in view while it is written**, until you point at it, select some of it or scroll
-  away. Two arrows at its corner go to its start and to its end.
-- **Send as a new topic**: with a request on screen, the send button has an arrow with this choice. "New topic"
-  left the **+** menu.
-- **One full screen button**: the one beside the sphere's words opened the details of the request. It is now in
-  the bar of the answer, with a mark of its own.
-- The sphere speaks in a softer bubble, without an edge or a tail.
-- A request's card opens wherever it is clicked. Clicking its title or its text did nothing: only the
-  arrow worked.
-- **Choose a model** is one list, by provider, with its own search, like every other list.
-- Two quick clicks on **Next steps** go two pages further, instead of one.
-- A file dropped on a folder of **Files** goes there only, and no longer to the message box as well. A
-  text can be dragged into the message box.
+## 0.6.1 — 2026-12-22
 
 ### Administration
 - **Commands to run on the server can be copied**, and are complete. For the code sandbox, Server shows
@@ -51,12 +22,13 @@ its Conventional Commits.
 - The name Bragnan is written the same in every language: Arabic, Hindi, Armenian, Japanese and Korean
   spelled it several ways in their own letters.
 
-### Learning
-- **What your assistant learns is used without waiting for your approval.** Where it is careful, two things
-  still wait for you: what it learned after reading a web page, an email or a document, and changes to a skill you
-  wrote. Where it is free, nothing does (new level **Apply everything**). Each change is in your inbox
-  and in Skills, Learned, where you can undo it. **Propose** and **Off** remain, for the instance and for each
-  person. An instance that saved a level keeps it: choose the mode again to follow it.
+### Talking to your assistant
+- A request's card opens wherever it is clicked. Clicking its title or its text did nothing: only the
+  arrow worked.
+- **Choose a model** is one list, by provider, with its own search, like every other list.
+- Two quick clicks on **Next steps** go two pages further, instead of one.
+- A file dropped on a folder of **Files** goes there only, and no longer to the message box as well. A
+  text can be dragged into the message box.
 
 ### Security
 - **Addresses the outbound guard missed**: requests to a few special-use ranges (deprecated IPv6
@@ -80,33 +52,12 @@ its Conventional Commits.
 - **The DNS records to create** are shown with the server's own values when the domain does not point to
   it yet, with the choice to look again or go on. An old `AAAA` record and Cloudflare's proxy are
   recognised.
-- **Behind Cloudflare, Bragnan sees the visitors' own addresses** in the list of sessions and for the
-  limits on sign-in attempts, not Cloudflare's. Administration, Network and trust has a new setting for it, and for
-  other proxies with a public address. A file Cloudflare refuses is said to be too large.
-- An update reloads Caddy when its `Caddyfile` changed.
 - The warnings are listed again at the end, and `curl: (23)` no longer appears after an install.
 
 ### Approvals
 - **What an approval asks is written in words.** When your assistant asks for a feature that is off,
   the card gives its reason and says what approving does, instead of showing the call as code. The
   Inbox names the action in your language.
-- **Fewer questions about addresses.** Once a request has read something from outside, an address you wrote
-  yourself opens without asking. For one that your assistant makes up, you can accept the whole site for the
-  request.
-- **Opening an address has its own line** in Administration, Autonomy, apart from sending something out. It
-  starts as your instance had set both.
-- An answer to an action asked because of outside content no longer offers "Always" or "For 24 hours", which had
-  no effect there.
-
-### Files
-- **Edit a text file in Bragnan**, or write a new one, without downloading it. The editor suits the file: a
-  plain page for a note, Markdown with its result on the side, code with its colours and numbered lines.
-  Each save is a new version, what is not saved is kept if you leave, and Bragnan asks which one to keep when
-  someone else changed the file meanwhile.
-- **Your assistant writes text files too**: ask it to correct a note, complete a list or write a new file. The
-  version before is kept. It never changes a file you shared by a link.
-- **On the phone**, text files open in a plain editor.
-- The text of code files (JSON, HTML, scripts…) is shown in their preview.
 
 ## 0.6.0 — 2026-12-21
 

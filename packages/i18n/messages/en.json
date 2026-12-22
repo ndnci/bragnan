@@ -6521,7 +6521,8 @@
         "going_back": "It did not start: going back to the previous version"
       },
       "mainDomain": "Make {domain} the main domain"
-    }
+    },
+    "open": "Open Server to install it"
   },
   "avatar": {
     "change": "Change picture",

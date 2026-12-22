@@ -51,12 +51,20 @@ fn written(text: &str) -> impl Iterator<Item = String> {
                 && end.chars().all(char::is_alphabetic);
             domain.then(|| format!("https://{word}"))
         })
-        // The end of the sentence may be of the address too: both are what they wrote.
+        // The end of the sentence may be of the address too, as in `(https://example.com/a_(b))`: each
+        // of its possible ends is what they wrote.
         .flat_map(|url| {
-            let short = url.trim_end_matches(ENDS).to_owned();
-            [compared(&url), compared(&short)]
+            let ends = url.chars().rev().take_while(|c| ENDS.contains(c));
+            let cuts: Vec<usize> = std::iter::once(0)
+                .chain(ends.scan(0, |cut, c| {
+                    *cut += c.len_utf8();
+                    Some(*cut)
+                }))
+                .collect();
+            cuts.into_iter()
+                .filter_map(move |cut| compared(&url[..url.len() - cut]))
+                .collect::<Vec<_>>()
         })
-        .flatten()
 }
 
 /// What ends a sentence or closes what an address was put in.
@@ -100,6 +108,7 @@ pub async fn opens(tx: &mut Tx, root: Uuid, url: &str) -> Result<bool, Error> {
 }
 
 #[cfg(test)]
+#[allow(clippy::unwrap_used)]
 mod tests {
     use super::*;
 
