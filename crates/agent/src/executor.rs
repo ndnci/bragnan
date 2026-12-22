@@ -3141,6 +3141,11 @@ impl AgentLoop<'_> {
             reason,
             granted,
         } = self.judge(run, tool.as_ref(), &def, &ctx, &args).await?;
+        // What was answered to this very call wins over what was allowed since for the others like it.
+        let decision = match decision {
+            Decision::Allow if self.was_refused(run, call_id).await? => Decision::Ask,
+            decision => decision,
+        };
         match decision {
             Decision::Deny(reason) => {
                 return self
@@ -3325,6 +3330,16 @@ impl AgentLoop<'_> {
                 .await
             }
         }
+    }
+
+    /// Whether this call was asked about, and refused or left without an answer.
+    async fn was_refused(&self, run: &Run, call_id: &str) -> Result<bool, JobError> {
+        let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
+        let asked = approvals::for_call(&mut tx, run.id, call_id)
+            .await
+            .map_err(retry)?;
+        tx.commit().await.map_err(retry_db)?;
+        Ok(asked.is_some_and(|a| !matches!(a.status.as_str(), "approved" | "pending")))
     }
 
     /// What the rules say of a call that is about to be made.

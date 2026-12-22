@@ -1522,6 +1522,30 @@ async fn similar_calls_ask_together_and_are_answered_at_once_or_one_by_one() {
     run_with(&db, &tools, &job).await;
     assert_eq!(run_state(&db, ada, job.run_id).await.status, "succeeded");
     assert!(!exists(&db, more[0]).await && !exists(&db, more[1]).await);
+
+    // One is refused, then the others are allowed for an hour: the refused one is still not done.
+    let last = [
+        task(&db, ada, "Six").await,
+        task(&db, ada, "Seven").await,
+        task(&db, ada, "Eight").await,
+    ];
+    let job = run_job(&db, ada, &format!("[[together]] {}", last.map(delete).join(" "))).await;
+    run_with(&db, &tools, &job).await;
+    let asked = waiting(&db, ada).await;
+    approvals::decide(&db, ada, asked[0].id, false, Remember::Once, None)
+        .await
+        .unwrap();
+    let hour = approvals::Answer {
+        approve: true,
+        remember: Remember::Hour,
+        all: true,
+    };
+    approvals::answer(&db, ada, asked[1].id, hour, None)
+        .await
+        .unwrap();
+    run_with(&db, &tools, &job).await;
+    assert_eq!(run_state(&db, ada, job.run_id).await.status, "succeeded");
+    assert!(exists(&db, last[0]).await && !exists(&db, last[1]).await && !exists(&db, last[2]).await);
 }
 
 /// An answer for longer is about everything of the same kind: any address, or the tool.
