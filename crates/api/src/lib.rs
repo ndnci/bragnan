@@ -476,6 +476,7 @@ pub fn router(state: AppState) -> Router {
             delete(routes::vault::unshare),
         )
         .route("/activity/runs/{id}", get(routes::activity::graph))
+        .route("/runs/{id}/helpers", get(routes::activity::helpers))
         .route("/runs/recent", get(routes::runs::recent))
         .route("/runs/{id}", get(routes::runs::get))
         .route("/runs/topics", get(routes::requests::topics))

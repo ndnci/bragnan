@@ -264,6 +264,53 @@ pub async fn request(client: &mut Client, said: Option<&str>) -> Result<String> 
     Ok(text(one, "run_id").to_owned())
 }
 
+/// Every helper of a request, those at work first, or a stop for one of them.
+pub async fn helpers(client: &mut Client, said: Option<&str>, stop: Option<u32>, out: Out) -> Result<()> {
+    let run = request(client, said).await?;
+    let path = format!("/api/v1/runs/{}/helpers", part(&run));
+    if let Some(number) = stop {
+        let mut offset = 0;
+        loop {
+            let page = client.get(&format!("{path}?limit=200&offset={offset}")).await?;
+            let there = rows(&page["helpers"]);
+            if let Some(one) = there.iter().find(|h| h["number"] == number) {
+                return act(client, text(one, "id"), "cancel", out).await;
+            }
+            ensure!(there.len() == 200, "this request has no helper {number}");
+            offset += 200;
+        }
+    }
+    let all = client.get(&format!("{path}?limit=200")).await?;
+    let table: Vec<_> = rows(&all["helpers"])
+        .iter()
+        .map(|h| {
+            vec![
+                h["number"].to_string(),
+                clean(text(h, "status")).replace('_', " "),
+                short(text(h, "goal"), 50),
+                clean(text(h, "tool")),
+                h["actions"].to_string(),
+                h["tokens"].to_string(),
+                format!("{:.4}", h["cost_micros"].as_f64().unwrap_or_default() / 1e6),
+                format!("{} s", h["elapsed_ms"].as_i64().unwrap_or_default() / 1000),
+            ]
+        })
+        .collect();
+    let (shown, total) = (table.len(), all["found"].as_u64().unwrap_or_default());
+    out.list(
+        &all,
+        &[
+            "NUMBER", "STATE", "ASKED", "DOING", "ACTIONS", "TOKENS", "COST", "TIME",
+        ],
+        table,
+        "No helper was needed for this request.",
+    );
+    if !out.json && (shown as u64) < total {
+        eprintln!("{shown} of {total}: those at work first.");
+    }
+    Ok(())
+}
+
 pub async fn act(client: &mut Client, id: &str, what: &str, out: Out) -> Result<()> {
     let run = client
         .call(Method::POST, &format!("/api/v1/runs/{}/{what}", part(id)), None)

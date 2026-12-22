@@ -1199,21 +1199,28 @@ pub async fn start_reading(
 }
 
 /// Worker: creates the run of a helper agent (`delegate`), already running, one level deeper, for
-/// the step `step` of its parent.
-pub async fn create_child(db: &Db, scope: Scope, parent: &Run, step: Uuid) -> Result<Run, Error> {
+/// the step `step` of its parent. `goal` is what it is asked, in a few words, for the person.
+pub async fn create_child(
+    db: &Db,
+    scope: Scope,
+    parent: &Run,
+    step: Uuid,
+    goal: Option<&str>,
+) -> Result<Run, Error> {
     let mut tx = db.scoped(scope).await?;
     let id = new_id();
     let run = sqlx::query_as::<_, Run>(sqlx::AssertSqlSafe(format!(
         "INSERT INTO runs (id, tenant_id, workspace_id, user_id, agent_id, conversation_id, trigger, status,
                            parent_run_id, depth, started_at, parent_step_id,
-                           chosen_provider_id, chosen_model, model_chosen_by, choice_workspace_id)
+                           chosen_provider_id, chosen_model, model_chosen_by, choice_workspace_id, goal)
          SELECT $1, tenant_id, workspace_id, user_id, agent_id, conversation_id, 'system', 'running', id, depth + 1, now(),
-                $3, chosen_provider_id, chosen_model, model_chosen_by, choice_workspace_id
+                $3, chosen_provider_id, chosen_model, model_chosen_by, choice_workspace_id, $4
          FROM runs WHERE id = $2 RETURNING {RUN_COLUMNS}"
     )))
     .bind(id)
     .bind(parent.id)
     .bind(step)
+    .bind(goal)
     .fetch_one(&mut *tx)
     .await
     .map_err(db_err)?;

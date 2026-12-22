@@ -344,5 +344,25 @@
     "leave": "Diese private Unterhaltung verlassen",
     "deleteNow": "Jetzt löschen",
     "deleteSure": "Die Nachrichten, die Schritte und die Antworten werden endgültig gelöscht. Was noch funktioniert, wird gestoppt."
+  },
+  "helpers": {
+    "title": "Helfer bei der Arbeit",
+    "count": "{count, plural, one {# Helfer} other {# Helfer}}",
+    "working": "{count, plural, one {# Helfer} other {# Helfer}}, {working} bei der Arbeit",
+    "named": "Helfer {number} · {goal}",
+    "nameless": "Helfer {number}",
+    "state": {
+      "queued": "Wartet auf seinen Einsatz",
+      "running": "Bei der Arbeit",
+      "waiting_user": "Wartet",
+      "paused": "Angehalten mit seiner Anfrage",
+      "succeeded": "Erledigt",
+      "failed": "Hat seinen Teil nicht abgeschlossen",
+      "cancelled": "Gestoppt",
+      "stopping": "Wird gestoppt…"
+    },
+    "stop": "Stopp",
+    "stopOf": "Helfer {number} stoppen",
+    "shown": "{shown} von {total}, zuerst die bei der Arbeit"
   }
 }

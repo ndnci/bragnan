@@ -344,5 +344,25 @@
     "leave": "مغادرة هذه المحادثة الخاصة",
     "deleteNow": "حذف الآن",
     "deleteSure": "يتم حذف الرسائل والخطوات والإجابات نهائيًا. ما لا يزال يعمل يتوقف."
+  },
+  "helpers": {
+    "title": "المساعدون في العمل",
+    "count": "{count, plural, one {# مساعد} other {# مساعدين}}",
+    "working": "{count, plural, one {# مساعد} other {# مساعدين}}, {working} في العمل",
+    "named": "مساعد {number} · {goal}",
+    "nameless": "مساعد {number}",
+    "state": {
+      "queued": "بانتظار دوره",
+      "running": "في العمل",
+      "waiting_user": "في الانتظار",
+      "paused": "متوقف مع طلبه",
+      "succeeded": "تم",
+      "failed": "لم يكمل دوره",
+      "cancelled": "متوقف",
+      "stopping": "جارٍ الإيقاف…"
+    },
+    "stop": "إيقاف",
+    "stopOf": "إيقاف المساعد {number}",
+    "shown": "{shown} من {total}، المساعدون في العمل أولاً"
   }
 }

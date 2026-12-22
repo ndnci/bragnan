@@ -284,6 +284,7 @@ use crate::{error, routes};
         routes::board::seen,
         routes::activity::list,
         routes::activity::graph,
+        routes::activity::helpers,
         routes::vault::list,
         routes::vault::create,
         routes::vault::get,
@@ -628,7 +629,7 @@ use crate::{error, routes};
         routes::subscriptions::openrouter_callback,
         routes::subscriptions::openrouter_finish,
     ),
-    components(schemas(error::Problem, error::ProblemField, bragnan_agent::activity::Filter, bragnan_agent::requests::Sort)),
+    components(schemas(error::Problem, error::ProblemField, bragnan_agent::activity::Filter, bragnan_agent::helpers::State, bragnan_agent::requests::Sort)),
     tags(
         (name = "addresses", description = "Addresses on the instance's own domain, through Relaynest (ADR-0074)"),
         (name = "domains", description = "The instance's own domains, proved through DNS (ADR-0075)"),

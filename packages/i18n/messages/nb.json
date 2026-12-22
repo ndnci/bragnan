@@ -10019,5 +10019,62 @@
     "findFailed": "Søket kunne ikke fullføres",
     "tokens": "{count, plural, one {# token} other {# tokens}} lest og skrevet, hjelpere inkludert",
     "noCost": "Ingen kostnad er kjent: modellen er gratis, eller har ingen pris i Bragnan."
+  },
+  "helpers": {
+    "title": "Hjelpere på jobb",
+    "all": "Alle hjelperne",
+    "named": "Hjelper {number} · {goal}",
+    "nameless": "Hjelper {number}",
+    "count": "{count, plural, one {# hjelper} other {# hjelpere}}",
+    "working": "{count, plural, one {# hjelper} other {# hjelpere}}, {working} på jobb",
+    "line": {
+      "doing": "{action} · {time}",
+      "thinking": "Tenker · {time}",
+      "stopping": "Stopper…",
+      "waiting": "Venter på tur",
+      "paused": "Pauset med sin forespørsel",
+      "done": "Ferdig om {time}",
+      "stopped": "Stoppet",
+      "failed": "Fullførte ikke sin del"
+    },
+    "search": "Søk etter hva de ble bedt om",
+    "state": "Status",
+    "anyState": "Alle statuser",
+    "states": {
+      "working": "På jobb",
+      "waiting": "Venter",
+      "done": "Ferdig",
+      "failed": "Feilet eller stoppet"
+    },
+    "sort": "Sorter etter",
+    "sorts": {
+      "state": "På jobb først",
+      "time": "Lengst tid først",
+      "tokens": "Flest tokens først",
+      "cost": "Høyest kostnad først"
+    },
+    "view": "Visning",
+    "views": {
+      "network": "Nettverk",
+      "table": "Tabell"
+    },
+    "columns": {
+      "helper": "Hjelper",
+      "actions": "Handlinger",
+      "context": "Kontekst",
+      "tokens": "Tokens",
+      "cost": "Kostnad",
+      "time": "Tid"
+    },
+    "contextInfo": "Hva den leste ved sin siste runde, i tokens: jo fyldigere den er, desto mer koster hver runde.",
+    "stop": "Stopp denne hjelperen",
+    "stopOf": "Stopp: {name}",
+    "stopSure": "Stopp “{name}”? Forespørselen fortsetter uten den, og svaret dens sier hva som mangler.",
+    "shown": "{from} til {to} av {total}",
+    "before": "Forrige",
+    "after": "Neste",
+    "none": "Ingen hjelper var nødvendig for denne forespørselen.",
+    "noMatch": "Ingen hjelper samsvarer.",
+    "missing": "Hjelperne for denne forespørselen kan ikke vises."
   }
 }

@@ -10019,5 +10019,62 @@
     "findFailed": "Arama tamamlanamadı",
     "tokens": "{count, plural, one {# token} other {# token}} okundu ve yazıldı, yardımcılar dahil",
     "noCost": "Maliyet bilinmiyor: model ücretsiz veya Bragnan'da fiyatı yok."
+  },
+  "helpers": {
+    "title": "Çalışan Yardımcılar",
+    "all": "Tüm yardımcılar",
+    "named": "Yardımcı {number} · {goal}",
+    "nameless": "Yardımcı {number}",
+    "count": "{count, plural, one {# yardımcı} other {# yardımcı}}",
+    "working": "{count, plural, one {# yardımcı} other {# yardımcı}}, {working} çalışıyor",
+    "line": {
+      "doing": "{action} · {time}",
+      "thinking": "Düşünüyor · {time}",
+      "stopping": "Durduruluyor…",
+      "waiting": "Sırasını bekliyor",
+      "paused": "İsteğiyle duraklatıldı",
+      "done": "{time} içinde tamamlandı",
+      "stopped": "Durduruldu",
+      "failed": "Görevini tamamlayamadı"
+    },
+    "search": "Kendilerine sorulanı ara",
+    "state": "Durum",
+    "anyState": "Herhangi bir durum",
+    "states": {
+      "working": "Çalışıyor",
+      "waiting": "Bekliyor",
+      "done": "Tamamlandı",
+      "failed": "Başarısız veya durduruldu"
+    },
+    "sort": "Sırala",
+    "sorts": {
+      "state": "Önce çalışanlar",
+      "time": "En uzun süreli ilk",
+      "tokens": "En çok token ilk",
+      "cost": "En pahalı ilk"
+    },
+    "view": "Görünüm",
+    "views": {
+      "network": "Ağ",
+      "table": "Tablo"
+    },
+    "columns": {
+      "helper": "Yardımcı",
+      "actions": "İşlemler",
+      "context": "Bağlam",
+      "tokens": "Token",
+      "cost": "Maliyet",
+      "time": "Süre"
+    },
+    "contextInfo": "Son turunda okuduğu şey (token cinsinden): ne kadar doluysa, her tur o kadar pahalı olur.",
+    "stop": "Bu yardımcıyı durdur",
+    "stopOf": "Durdur: {name}",
+    "stopSure": "“{name}” durdurulsun mu? İstek onsuz devam eder ve yanıtı eksik olanı belirtir.",
+    "shown": "{from} - {to} / {total}",
+    "before": "Önceki",
+    "after": "Sonraki",
+    "none": "Bu istek için yardımcı gerekmedi.",
+    "noMatch": "Eşleşen yardımcı yok.",
+    "missing": "Bu isteğin yardımcıları gösterilemiyor."
   }
 }

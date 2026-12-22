@@ -46,6 +46,8 @@ export interface HomeRoute {
   details?: true;
   /** Its answer takes the whole window. */
   answer?: true;
+  /** The window of its helpers is open: on all of them (true) or on one (its id). */
+  helpers?: true | string;
   /** The inbox is open: on its list (true) or on a subject (its id). */
   inbox?: true | string;
 }
@@ -123,6 +125,11 @@ const ENTRIES: Entry[] = [
   { path: "/requests/{id}", read: ({ id }) => ({ panel: null, request: id }) },
   { path: "/requests/{id}/details", read: ({ id }) => ({ panel: null, request: id, details: true }) },
   { path: "/requests/{id}/answer", read: ({ id }) => ({ panel: null, request: id, answer: true }) },
+  { path: "/requests/{id}/helpers", read: ({ id }) => ({ panel: null, request: id, helpers: true }) },
+  {
+    path: "/requests/{id}/helpers/{helper}",
+    read: ({ id, helper }) => ({ panel: null, request: id, helpers: helper }),
+  },
   { path: "/requests", read: () => ({ panel: "requests" }) },
   ...(["table", "cards", "canvas", "search", "find"] as const).map((view): Entry => ({
     path: `/requests/${view}`,
@@ -295,9 +302,10 @@ export function pathOf(route: Route): string {
   switch (route.panel) {
     case null:
       if (route.inbox) return join("inbox", route.inbox === true ? undefined : route.inbox);
-      return route.request
-        ? join("requests", route.request, route.details ? "details" : route.answer && "answer")
-        : "/";
+      if (!route.request) return "/";
+      if (route.helpers)
+        return join("requests", route.request, "helpers", route.helpers !== true && route.helpers);
+      return join("requests", route.request, route.details ? "details" : route.answer && "answer");
     case "requests":
       return join("requests", route.view);
     case "activity":

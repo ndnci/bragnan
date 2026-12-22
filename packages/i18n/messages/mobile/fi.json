@@ -344,5 +344,25 @@
     "leave": "Poistu tästä yksityisestä keskustelusta",
     "deleteNow": "Poista nyt",
     "deleteSure": "Viestit, vaiheet ja vastaukset poistetaan pysyvästi. Se, mikä vielä toimii, pysäytetään."
+  },
+  "helpers": {
+    "title": "Auttajat työssä",
+    "count": "{count, plural, one {# auttaja} other {# auttajaa}}",
+    "working": "{count, plural, one {# auttaja} other {# auttajaa}}, {working} työssä",
+    "named": "Auttaja {number} · {goal}",
+    "nameless": "Auttaja {number}",
+    "state": {
+      "queued": "Odottaa vuoroaan",
+      "running": "Työssä",
+      "waiting_user": "Odottaa",
+      "paused": "Keskeytetty pyyntönsä kanssa",
+      "succeeded": "Valmis",
+      "failed": "Ei suorittanut osuuttaan",
+      "cancelled": "Pysäytetty",
+      "stopping": "Pysäytetään…"
+    },
+    "stop": "Pysäytä",
+    "stopOf": "Pysäytä auttaja {number}",
+    "shown": "{shown} / {total}, työssä olevat ensin"
   }
 }

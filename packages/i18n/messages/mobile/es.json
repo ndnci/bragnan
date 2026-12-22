@@ -344,5 +344,25 @@
     "leave": "Abandonar esta conversación privada",
     "deleteNow": "Eliminar ahora",
     "deleteSure": "Los mensajes, los pasos y las respuestas se eliminan de forma permanente. Lo que aún funciona se detiene."
+  },
+  "helpers": {
+    "title": "Ayudantes trabajando",
+    "count": "{count, plural, one {# ayudante} other {# ayudantes}}",
+    "working": "{count, plural, one {# ayudante} other {# ayudantes}}, {working} trabajando",
+    "named": "Ayudante {number} · {goal}",
+    "nameless": "Ayudante {number}",
+    "state": {
+      "queued": "Esperando su turno",
+      "running": "Trabajando",
+      "waiting_user": "Esperando",
+      "paused": "Pausado con su solicitud",
+      "succeeded": "Completado",
+      "failed": "No completó su parte",
+      "cancelled": "Cancelado",
+      "stopping": "Deteniendo…"
+    },
+    "stop": "Detener",
+    "stopOf": "Detener ayudante {number}",
+    "shown": "{shown} de {total}, los que trabajan primero"
   }
 }

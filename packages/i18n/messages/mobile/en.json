@@ -344,5 +344,25 @@
     "leave": "Leave this private conversation",
     "deleteNow": "Delete now",
     "deleteSure": "The messages, the steps and the answers are deleted for good. What still works is stopped."
+  },
+  "helpers": {
+    "title": "Helpers at work",
+    "count": "{count, plural, one {# helper} other {# helpers}}",
+    "working": "{count, plural, one {# helper} other {# helpers}}, {working} at work",
+    "named": "Helper {number} · {goal}",
+    "nameless": "Helper {number}",
+    "state": {
+      "queued": "Waiting for its turn",
+      "running": "At work",
+      "waiting_user": "Waiting",
+      "paused": "Paused with its request",
+      "succeeded": "Done",
+      "failed": "Did not complete its part",
+      "cancelled": "Stopped",
+      "stopping": "Stopping…"
+    },
+    "stop": "Stop",
+    "stopOf": "Stop helper {number}",
+    "shown": "{shown} of {total}, those at work first"
   }
 }

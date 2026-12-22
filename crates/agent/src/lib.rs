@@ -29,6 +29,7 @@ pub mod executor;
 pub mod feature_requests;
 pub mod given;
 pub mod grants;
+pub mod helpers;
 pub mod hub;
 pub mod imports;
 pub mod kits;

@@ -95,6 +95,9 @@ interface UiState {
   holdTopic: (topic: string | null) => void;
   /** Opens the details of the request on screen, or closes them. */
   showDetails: (open: boolean) => void;
+  /** Opens the window of a request's helpers, on one of them when it is given (ADR-0123). */
+  openHelpers: (request: string, helper?: string) => void;
+  closeHelpers: () => void;
   /** Gives the whole window to the answer on screen, or puts it back in the page. */
   showAnswer: (full: boolean) => void;
   /** Words to search in Memory when it opens (from the search). */
@@ -226,6 +229,11 @@ export const useUi = create<UiState>((set, get) => ({
   showDetails: (open) => {
     const { home, go } = get();
     if (home.request) go({ panel: null, request: home.request, ...(open && { details: true }) });
+  },
+  openHelpers: (request, helper) => get().go({ panel: null, request, helpers: helper ?? true }),
+  closeHelpers: () => {
+    const { home, go } = get();
+    if (home.request) go({ panel: null, request: home.request });
   },
   showAnswer: (full) => {
     const { home, go } = get();

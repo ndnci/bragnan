@@ -10019,5 +10019,62 @@
     "findFailed": "搜索无法完成。",
     "tokens": "读取和写入的{count, plural, one {# 个令牌} other {# 个令牌}}，包括辅助工具",
     "noCost": "费用未知：模型免费，或在Bragnan中未定价。"
+  },
+  "helpers": {
+    "title": "工作中的助手",
+    "all": "所有助手",
+    "named": "助手 {number} · {goal}",
+    "nameless": "助手 {number}",
+    "count": "{count, plural, one {# 个助手} other {# 个助手}}",
+    "working": "{count, plural, one {# 个助手} other {# 个助手}}，{working} 正在工作",
+    "line": {
+      "doing": "{action} · {time}",
+      "thinking": "思考中 · {time}",
+      "stopping": "正在停止…",
+      "waiting": "等待轮到它",
+      "paused": "因请求而暂停",
+      "done": "在 {time} 内完成",
+      "stopped": "已停止",
+      "failed": "未完成其部分"
+    },
+    "search": "搜索他们被要求的内容",
+    "state": "状态",
+    "anyState": "任何状态",
+    "states": {
+      "working": "工作中",
+      "waiting": "等待中",
+      "done": "已完成",
+      "failed": "失败或已停止"
+    },
+    "sort": "排序方式",
+    "sorts": {
+      "state": "工作中优先",
+      "time": "最长优先",
+      "tokens": "最多令牌优先",
+      "cost": "最高成本优先"
+    },
+    "view": "视图",
+    "views": {
+      "network": "网络",
+      "table": "表格"
+    },
+    "columns": {
+      "helper": "助手",
+      "actions": "操作",
+      "context": "上下文",
+      "tokens": "令牌",
+      "cost": "成本",
+      "time": "时间"
+    },
+    "contextInfo": "它在上一次轮次中读取的令牌数：内容越完整，每次轮次成本越高。",
+    "stop": "停止此助手",
+    "stopOf": "停止：{name}",
+    "stopSure": "停止“{name}”？请求将继续进行，其答案将说明缺少的内容。",
+    "shown": "{from} 到 {to}，共 {total}",
+    "before": "上一个",
+    "after": "下一个",
+    "none": "此请求不需要任何助手。",
+    "noMatch": "没有匹配的助手。",
+    "missing": "此请求的助手无法显示。"
   }
 }

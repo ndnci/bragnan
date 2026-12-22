@@ -28,6 +28,22 @@ turn it back on for that request.
 Deep research needs the **Deep research** capability of your [role](roles.md). An administrator can also keep
 the assistant from turning it on by itself.
 
+## Watching its helpers
+
+When a request gives parts of its work to helpers, you see them around the sphere: a flame for each, tied
+to it by a thread. Those at work move, those that are done turn green, and one that failed or was stopped turns red. Point
+at a flame to read what its helper does. Past twelve, they become one crown with their number.
+
+Press a flame, or the number on a phone, to open **Helpers at work**:
+
+- **Network** shows the request in the middle and its helpers around it; **Table** lists what each one used: actions,
+  context, tokens, cost and time;
+- a search, a state and an order find one among hundreds;
+- a helper opens on its own steps;
+- **Stop this helper** stops it alone. The request goes on without it, and its answer says what is missing.
+
+In the terminal: `bragnan requests helpers`, and `--stop 3` for the third one.
+
 ## A budget and a time for one request
 
 **+** → **Budget of this request** sets how much the request may spend, in the currency of the instance, and,

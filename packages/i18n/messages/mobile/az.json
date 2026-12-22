@@ -344,5 +344,25 @@
     "leave": "Bu şəxsi söhbəti tərk edin",
     "deleteNow": "İndi silin",
     "deleteSure": "Mesajlar, addımlar və cavablar birdəfəlik silinir. Hələ də işləyən şeylər dayandırılır."
+  },
+  "helpers": {
+    "title": "Köməkçilər işdə",
+    "count": "{count, plural, one {# köməkçi} other {# köməkçilər}}",
+    "working": "{count, plural, one {# köməkçi} other {# köməkçilər}}, {working} işdə",
+    "named": "Köməkçi {number} · {goal}",
+    "nameless": "Köməkçi {number}",
+    "state": {
+      "queued": "Növbəsini gözləyir",
+      "running": "İşdə",
+      "waiting_user": "Gözləyir",
+      "paused": "Sorğusu ilə pauzada",
+      "succeeded": "Tamamlandı",
+      "failed": "Öz hissəsini tamamlamadı",
+      "cancelled": "Dayandırıldı",
+      "stopping": "Dayandırılır…"
+    },
+    "stop": "Dayandırın",
+    "stopOf": "Köməkçi {number}-i dayandırın",
+    "shown": "{shown} / {total}, işdə olanlar birinci"
   }
 }

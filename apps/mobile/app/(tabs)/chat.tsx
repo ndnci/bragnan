@@ -37,6 +37,7 @@ import { speak, startRecording, transcribe } from "@/native";
 import { useApi, useApp } from "@/state";
 import { AnswerCard } from "@/ui/AnswerCard";
 import { ApprovalCard } from "@/ui/ApprovalCard";
+import { Helpers } from "@/ui/Helpers";
 import { PrivateChip, PrivateStart, type Private } from "@/ui/PrivateTalk";
 import { TopicNote } from "@/ui/TopicNote";
 import { Button, Note } from "@/ui/kit";
@@ -263,6 +264,9 @@ export default function Chat() {
                 ask={(answer) => void send(answer)}
                 asking={sending || !!busy}
               />
+              {turn.view.steps.some((s) => s.tool === "delegate") && (
+                <Helpers runId={turn.runId} busy={!isTerminal(turn.view.phase)} />
+              )}
               {approvalBatches(turn.view.approvals).map((asked) => (
                 <ApprovalCard key={asked[0].id} asked={asked} />
               ))}

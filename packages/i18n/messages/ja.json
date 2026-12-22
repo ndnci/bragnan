@@ -10019,5 +10019,62 @@
     "findFailed": "検索を完了できませんでした。",
     "tokens": "{count, plural, one {# トークン} other {# トークン}}読み書き（ヘルパー含む）",
     "noCost": "コスト不明：モデルは無料か、Bragnanに価格が設定されていません。"
+  },
+  "helpers": {
+    "title": "作業中のヘルパー",
+    "all": "すべてのヘルパー",
+    "named": "ヘルパー {number} · {goal}",
+    "nameless": "ヘルパー {number}",
+    "count": "{count, plural, one {# ヘルパー} other {# ヘルパー}}",
+    "working": "{count, plural, one {# ヘルパー} other {# ヘルパー}}、{working} 作業中",
+    "line": {
+      "doing": "{action} · {time}",
+      "thinking": "考え中 · {time}",
+      "stopping": "停止中…",
+      "waiting": "順番待ち",
+      "paused": "リクエストで一時停止中",
+      "done": "{time} で完了",
+      "stopped": "停止",
+      "failed": "担当部分を完了できませんでした"
+    },
+    "search": "依頼内容を検索",
+    "state": "状態",
+    "anyState": "すべての状態",
+    "states": {
+      "working": "作業中",
+      "waiting": "待機中",
+      "done": "完了",
+      "failed": "失敗または停止"
+    },
+    "sort": "並び替え",
+    "sorts": {
+      "state": "作業中を先頭",
+      "time": "時間が長い順",
+      "tokens": "トークンが多い順",
+      "cost": "コストが高い順"
+    },
+    "view": "表示",
+    "views": {
+      "network": "ネットワーク",
+      "table": "テーブル"
+    },
+    "columns": {
+      "helper": "ヘルパー",
+      "actions": "アクション",
+      "context": "コンテキスト",
+      "tokens": "トークン",
+      "cost": "コスト",
+      "time": "時間"
+    },
+    "contextInfo": "最後のターンで読み取った内容（トークン単位）: 多いほど各ターンのコストが高くなります。",
+    "stop": "このヘルパーを停止",
+    "stopOf": "停止: {name}",
+    "stopSure": "“{name}” を停止しますか？リクエストはそのまま続行され、回答に不足内容が示されます。",
+    "shown": "{from}～{to} / {total}",
+    "before": "前へ",
+    "after": "次へ",
+    "none": "このリクエストにはヘルパーは不要でした。",
+    "noMatch": "一致するヘルパーがありません。",
+    "missing": "このリクエストのヘルパーは表示できません。"
   }
 }

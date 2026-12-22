@@ -10019,5 +10019,62 @@
     "findFailed": "Sökningen kunde inte slutföras.",
     "tokens": "{count, plural, one {# token läst och skrivet, hjälpare inkluderade} other {# tokens lästa och skrivna, hjälpare inkluderade}}",
     "noCost": "Ingen kostnad är känd: modellen är gratis, eller har inget pris i Bragnan."
+  },
+  "helpers": {
+    "title": "Hjälpare på jobbet",
+    "all": "Alla hjälpare",
+    "named": "Hjälpare {number} · {goal}",
+    "nameless": "Hjälpare {number}",
+    "count": "{count, plural, one {# hjälpare} other {# hjälpare}}",
+    "working": "{count, plural, one {# hjälpare} other {# hjälpare}}, {working} på jobbet",
+    "line": {
+      "doing": "{action} · {time}",
+      "thinking": "Tänker · {time}",
+      "stopping": "Stoppar…",
+      "waiting": "Väntar på sin tur",
+      "paused": "Pausad med sin begäran",
+      "done": "Klar om {time}",
+      "stopped": "Stoppad",
+      "failed": "Slutförde inte sin del"
+    },
+    "search": "Sök efter vad de blev ombedda",
+    "state": "Status",
+    "anyState": "Valfri status",
+    "states": {
+      "working": "På jobbet",
+      "waiting": "Väntar",
+      "done": "Klar",
+      "failed": "Misslyckades eller stoppad"
+    },
+    "sort": "Sortera efter",
+    "sorts": {
+      "state": "På jobbet först",
+      "time": "Längst tid först",
+      "tokens": "Flest tokens först",
+      "cost": "Dyrast först"
+    },
+    "view": "Visa",
+    "views": {
+      "network": "Nätverk",
+      "table": "Tabell"
+    },
+    "columns": {
+      "helper": "Hjälpare",
+      "actions": "Åtgärder",
+      "context": "Kontext",
+      "tokens": "Tokens",
+      "cost": "Kostnad",
+      "time": "Tid"
+    },
+    "contextInfo": "Vad den läste vid sin senaste tur, i tokens: ju fullare den är, desto mer kostar varje tur.",
+    "stop": "Stoppa denna hjälpare",
+    "stopOf": "Stoppa: {name}",
+    "stopSure": "Stoppa “{name}”? Begäran fortsätter utan den, och dess svar säger vad som saknas.",
+    "shown": "{from} till {to} av {total}",
+    "before": "Föregående",
+    "after": "Nästa",
+    "none": "Ingen hjälpare behövdes för denna begäran.",
+    "noMatch": "Ingen hjälpare matchar.",
+    "missing": "Hjälparna för denna begäran kan inte visas."
   }
 }

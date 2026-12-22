@@ -77,6 +77,7 @@ script nobody can answer: the approval waits, and `bragnan inbox --answer` asks 
 | `bragnan requests` | your requests; `requests follow`, `pause`, `resume`, `cancel` |
 | `bragnan requests topics` | every topic you asked about; `--sort title`, `requests`…; words to look for |
 | `bragnan requests search` | those with all these words; `requests find` lets your assistant look, from what you remember |
+| `bragnan requests helpers` | the helpers of a request and what each does; `--stop 3` stops the third alone |
 | `bragnan private` | your private conversations that are still there; `--delete <id>`, `--delete-all` |
 | `bragnan inbox` | what waits for your answer, and what you did not read; `--answer` answers it |
 | `bragnan memory` | what is remembered; `memory search`, `add`, `forget` |

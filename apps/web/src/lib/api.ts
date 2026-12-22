@@ -479,6 +479,33 @@ export function useActivityGraph(id: string | null) {
   });
 }
 
+/** The helpers of a request (ADR-0123): what each does, and what they used together. */
+export type RequestHelper = Schemas["RequestHelper"];
+export type RequestHelpers = Schemas["RequestHelpers"];
+export type HelperState = Schemas["HelperState"];
+export interface HelpersAsked {
+  state?: HelperState | null;
+  q?: string;
+  sort?: string;
+  offset?: number;
+  limit?: number;
+}
+
+/** Read again while the request works (`busy`): its helpers do not report on its stream. */
+export function useHelpers(id: string, { state, q, sort, offset, limit }: HelpersAsked, busy: boolean) {
+  return useQuery({
+    queryKey: ["runs", "helpers", id, state ?? null, q ?? "", sort ?? "", offset ?? 0, limit ?? 0],
+    queryFn: () =>
+      unwrap(
+        api.GET("/api/v1/runs/{id}/helpers", {
+          params: { path: { id }, query: { state: state ?? undefined, q: q || undefined, sort, offset, limit } },
+        }),
+      ),
+    placeholderData: (before, query) => (query?.queryKey[2] === id ? before : undefined),
+    refetchInterval: busy ? 2000 : false,
+  });
+}
+
 // ── Vault (W-009) ─────────────────────────────────────────────────────────────
 
 export type VaultItem = Schemas["VaultItem"];

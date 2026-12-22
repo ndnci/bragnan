@@ -24,9 +24,11 @@ import { RunSpeech } from "./run/RunSpeech";
 import { RunSteps } from "./run/RunSteps";
 import { AnswerCard } from "./answer/AnswerCard";
 import { AnswerValues } from "./answer/context";
+import { HelperCorona } from "./helpers/HelperCorona";
 import { Markdown } from "./Markdown";
 
 const LiveBrowser = dynamic(() => import("./LiveBrowser").then((m) => m.LiveBrowser));
+const HelpersWindow = dynamic(() => import("./helpers/HelpersWindow").then((m) => m.HelpersWindow));
 const RunDetails = dynamic(() => import("./run/RunDetails").then((m) => m.RunDetails));
 
 /**
@@ -157,6 +159,9 @@ export function RunResult({
   // Beside the sphere there is room on a wide screen; on a narrow one it is in the page, under it.
   const narrow = useMediaQuery("(max-width: 899px)", false, { getInitialValueInEffect: false });
   const quiet = useUi((s) => s.menuOpen || s.onboardingOpen);
+  // Its helpers, around the sphere and in their window (ADR-0123).
+  const helpers = useUi((s) => (s.route.panel === null && s.route.request === runId ? s.route.helpers : undefined));
+  const helped = steps.some((s) => s.tool === "delegate");
   const speech = !quiet && (
     <RunSpeech
       view={view}
@@ -175,6 +180,7 @@ export function RunResult({
   return (
     <>
       {narrow ? speech : beside && speech && createPortal(speech, beside)}
+      {helped && !quiet && beside && createPortal(<HelperCorona runId={runId} busy={!done} />, beside)}
       <section
         aria-label={t("request")}
         className="run-page mt-4 flex min-h-0 w-[min(680px,100%)] flex-col items-center gap-3 text-start"
@@ -220,6 +226,7 @@ export function RunResult({
         )}
       </section>
       {live && <LiveBrowser runId={runId} opened onClose={() => setLive(null)} reason={live.reason} />}
+      {helpers && <HelpersWindow runId={runId} helper={helpers === true ? null : helpers} busy={!done} />}
       {details && (
         <RunDetails
           opened

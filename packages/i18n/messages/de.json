@@ -10019,5 +10019,62 @@
     "findFailed": "Die Suche konnte nicht abgeschlossen werden.",
     "tokens": "{count, plural, one {# Token} other {# Token}} gelesen und geschrieben, Helfer eingeschlossen",
     "noCost": "Keine Kosten bekannt: Das Modell ist kostenlos oder hat keinen Preis in Bragnan."
+  },
+  "helpers": {
+    "title": "Helfer bei der Arbeit",
+    "all": "Alle Helfer",
+    "named": "Helfer {number} · {goal}",
+    "nameless": "Helfer {number}",
+    "count": "{count, plural, one {# Helfer} other {# Helfer}}",
+    "working": "{count, plural, one {# Helfer} other {# Helfer}}, {working} bei der Arbeit",
+    "line": {
+      "doing": "{action} · {time}",
+      "thinking": "Denkt nach · {time}",
+      "stopping": "Stoppen…",
+      "waiting": "Wartet auf seine Gelegenheit",
+      "paused": "Pausiert mit seiner Anfrage",
+      "done": "Fertig in {time}",
+      "stopped": "Gestoppt",
+      "failed": "Hat seinen Teil nicht abgeschlossen"
+    },
+    "search": "Suche nach dem, was sie gefragt wurden",
+    "state": "Status",
+    "anyState": "Jeder Status",
+    "states": {
+      "working": "Arbeitet",
+      "waiting": "Wartet",
+      "done": "Fertig",
+      "failed": "Fehlgeschlagen oder gestoppt"
+    },
+    "sort": "Sortieren nach",
+    "sorts": {
+      "state": "Arbeitende zuerst",
+      "time": "Längste zuerst",
+      "tokens": "Meiste Token zuerst",
+      "cost": "Teuerste zuerst"
+    },
+    "view": "Ansicht",
+    "views": {
+      "network": "Netzwerk",
+      "table": "Tabelle"
+    },
+    "columns": {
+      "helper": "Helfer",
+      "actions": "Aktionen",
+      "context": "Kontext",
+      "tokens": "Token",
+      "cost": "Kosten",
+      "time": "Zeit"
+    },
+    "contextInfo": "Was er bei seinem letzten Zug gelesen hat, in Token: je voller er ist, desto teurer ist jeder Zug.",
+    "stop": "Diesen Helfer stoppen",
+    "stopOf": "Stoppen: {name}",
+    "stopSure": "“{name}” stoppen? Die Anfrage läuft ohne ihn weiter, und seine Antwort sagt, was fehlt.",
+    "shown": "{from} bis {to} von {total}",
+    "before": "Vorherige",
+    "after": "Nächste",
+    "none": "Für diese Anfrage wurde kein Helfer benötigt.",
+    "noMatch": "Kein Helfer passt.",
+    "missing": "Die Helfer dieser Anfrage können nicht angezeigt werden."
   }
 }

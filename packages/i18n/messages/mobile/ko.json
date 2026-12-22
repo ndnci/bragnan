@@ -344,5 +344,25 @@
     "leave": "이 비공개 대화 나가기",
     "deleteNow": "지금 삭제",
     "deleteSure": "메시지, 단계 및 답변이 영구적으로 삭제됩니다. 아직 작동 중인 것은 중단됩니다."
+  },
+  "helpers": {
+    "title": "도우미 작업 중",
+    "count": "{count, plural, one {#명의 도우미} other {#명의 도우미}}",
+    "working": "{count, plural, one {#명의 도우미} other {#명의 도우미}}, {working} 작업 중",
+    "named": "도우미 {number} · {goal}",
+    "nameless": "도우미 {number}",
+    "state": {
+      "queued": "차례 대기 중",
+      "running": "작업 중",
+      "waiting_user": "대기 중",
+      "paused": "요청과 함께 일시 중지됨",
+      "succeeded": "완료",
+      "failed": "자기 역할을 완료하지 못함",
+      "cancelled": "중단됨",
+      "stopping": "중지 중…"
+    },
+    "stop": "중지",
+    "stopOf": "도우미 {number} 중지",
+    "shown": "총 {total}개 중 {shown}개 표시, 작업 중인 것 우선"
   }
 }

@@ -10019,5 +10019,62 @@
     "findFailed": "La recherche n’a pas pu aboutir",
     "tokens": "{count, plural, one {# jeton} other {# jetons}} lus et écrits, assistants inclus",
     "noCost": "Aucun coût n’est connu : le modèle est gratuit, ou n’a pas de prix dans Bragnan."
+  },
+  "helpers": {
+    "title": "Aides au travail",
+    "all": "Tous les aides",
+    "named": "Aide {number} · {goal}",
+    "nameless": "Aide {number}",
+    "count": "{count, plural, one {# aide} other {# aides}}",
+    "working": "{count, plural, one {# aide} other {# aides}}, {working} au travail",
+    "line": {
+      "doing": "{action} · {time}",
+      "thinking": "Réflexion · {time}",
+      "stopping": "Arrêt en cours…",
+      "waiting": "En attente de son tour",
+      "paused": "En pause avec sa demande",
+      "done": "Terminé en {time}",
+      "stopped": "Arrêté",
+      "failed": "N'a pas terminé sa partie"
+    },
+    "search": "Rechercher ce qui leur a été demandé",
+    "state": "État",
+    "anyState": "Tout état",
+    "states": {
+      "working": "Au travail",
+      "waiting": "En attente",
+      "done": "Terminé",
+      "failed": "Échoué ou arrêté"
+    },
+    "sort": "Trier par",
+    "sorts": {
+      "state": "Au travail d'abord",
+      "time": "Le plus long d'abord",
+      "tokens": "Le plus de jetons d'abord",
+      "cost": "Le plus cher d'abord"
+    },
+    "view": "Vue",
+    "views": {
+      "network": "Réseau",
+      "table": "Tableau"
+    },
+    "columns": {
+      "helper": "Aide",
+      "actions": "Actions",
+      "context": "Contexte",
+      "tokens": "Jetons",
+      "cost": "Coût",
+      "time": "Temps"
+    },
+    "contextInfo": "Ce qu'il a lu lors de son dernier tour, en jetons : plus c'est plein, plus chaque tour coûte.",
+    "stop": "Arrêter cet aide",
+    "stopOf": "Arrêter : {name}",
+    "stopSure": "Arrêter « {name} » ? La demande continue sans lui, et sa réponse indique ce qui manque.",
+    "shown": "{from} à {to} sur {total}",
+    "before": "Précédent",
+    "after": "Suivant",
+    "none": "Aucune aide n’était nécessaire pour cette demande.",
+    "noMatch": "Aucune aide ne correspond.",
+    "missing": "Les aides de cette demande ne peuvent pas être affichées."
   }
 }

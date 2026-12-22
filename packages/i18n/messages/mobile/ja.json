@@ -344,5 +344,25 @@
     "leave": "このプライベート会話を退出してください",
     "deleteNow": "今すぐ削除してください",
     "deleteSure": "メッセージ、手順、回答は完全に削除されます。まだ動作しているものは停止されます。"
+  },
+  "helpers": {
+    "title": "作業中のヘルパー",
+    "count": "{count, plural, one {# ヘルパー} other {# ヘルパー}}",
+    "working": "{count, plural, one {# ヘルパー} other {# ヘルパー}}、{working} が作業中",
+    "named": "ヘルパー {number} · {goal}",
+    "nameless": "ヘルパー {number}",
+    "state": {
+      "queued": "順番待ち",
+      "running": "作業中",
+      "waiting_user": "待機中",
+      "paused": "リクエストにより一時停止中",
+      "succeeded": "完了",
+      "failed": "担当部分を完了できませんでした",
+      "cancelled": "停止済み",
+      "stopping": "停止中…"
+    },
+    "stop": "停止",
+    "stopOf": "ヘルパー {number} を停止",
+    "shown": "{total} 中 {shown} 件、作業中のものを優先表示"
   }
 }

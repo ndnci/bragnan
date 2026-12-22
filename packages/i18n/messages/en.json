@@ -10019,5 +10019,62 @@
     "findFailed": "The search could not finish",
     "tokens": "{count, plural, one {# token} other {# tokens}} read and written, helpers included",
     "noCost": "No cost is known: the model is free, or has no price in Bragnan."
+  },
+  "helpers": {
+    "title": "Helpers at work",
+    "all": "All the helpers",
+    "named": "Helper {number} · {goal}",
+    "nameless": "Helper {number}",
+    "count": "{count, plural, one {# helper} other {# helpers}}",
+    "working": "{count, plural, one {# helper} other {# helpers}}, {working} at work",
+    "line": {
+      "doing": "{action} · {time}",
+      "thinking": "Thinking · {time}",
+      "stopping": "Stopping…",
+      "waiting": "Waiting for its turn",
+      "paused": "Paused with its request",
+      "done": "Done in {time}",
+      "stopped": "Stopped",
+      "failed": "Did not complete its part"
+    },
+    "search": "Search what they were asked",
+    "state": "State",
+    "anyState": "Any state",
+    "states": {
+      "working": "At work",
+      "waiting": "Waiting",
+      "done": "Done",
+      "failed": "Failed or stopped"
+    },
+    "sort": "Sort by",
+    "sorts": {
+      "state": "At work first",
+      "time": "Longest first",
+      "tokens": "Most tokens first",
+      "cost": "Most expensive first"
+    },
+    "view": "View",
+    "views": {
+      "network": "Network",
+      "table": "Table"
+    },
+    "columns": {
+      "helper": "Helper",
+      "actions": "Actions",
+      "context": "Context",
+      "tokens": "Tokens",
+      "cost": "Cost",
+      "time": "Time"
+    },
+    "contextInfo": "What it read at its last turn, in tokens: the fuller it is, the more each turn costs.",
+    "stop": "Stop this helper",
+    "stopOf": "Stop: {name}",
+    "stopSure": "Stop “{name}”? The request goes on without it, and its answer says what is missing.",
+    "shown": "{from} to {to} of {total}",
+    "before": "Previous",
+    "after": "Next",
+    "none": "No helper was needed for this request.",
+    "noMatch": "No helper matches.",
+    "missing": "The helpers of this request cannot be shown."
   }
 }

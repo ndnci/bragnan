@@ -10019,5 +10019,62 @@
     "findFailed": "검색을 완료하지 못했습니다.",
     "tokens": "{count, plural, one {#개 토큰} other {#개 토큰}} 읽고 씀, 도우미 포함",
     "noCost": "비용을 알 수 없음: 모델이 무료이거나 Bragnan에 가격이 없습니다."
+  },
+  "helpers": {
+    "title": "작업 중인 도우미",
+    "all": "모든 도우미",
+    "named": "도우미 {number} · {goal}",
+    "nameless": "도우미 {number}",
+    "count": "{count, plural, one {# 도우미} other {# 도우미}}",
+    "working": "{count, plural, one {# 도우미} other {# 도우미}}, {working} 작업 중",
+    "line": {
+      "doing": "{action} · {time}",
+      "thinking": "생각 중 · {time}",
+      "stopping": "중지 중…",
+      "waiting": "차례를 기다리는 중",
+      "paused": "요청과 함께 일시 중지됨",
+      "done": "{time} 만에 완료",
+      "stopped": "중지됨",
+      "failed": "자기 역할을 완료하지 못함"
+    },
+    "search": "요청받은 작업 검색",
+    "state": "상태",
+    "anyState": "모든 상태",
+    "states": {
+      "working": "작업 중",
+      "waiting": "대기 중",
+      "done": "완료",
+      "failed": "실패 또는 중지"
+    },
+    "sort": "정렬 기준",
+    "sorts": {
+      "state": "작업 중 먼저",
+      "time": "가장 오래 걸린 순",
+      "tokens": "토큰 많은 순",
+      "cost": "비용 높은 순"
+    },
+    "view": "보기",
+    "views": {
+      "network": "네트워크",
+      "table": "표"
+    },
+    "columns": {
+      "helper": "도우미",
+      "actions": "작업",
+      "context": "컨텍스트",
+      "tokens": "토큰",
+      "cost": "비용",
+      "time": "시간"
+    },
+    "contextInfo": "마지막 턴에서 읽은 내용(토큰): 내용이 많을수록 각 턴의 비용이 증가합니다.",
+    "stop": "이 도우미 중지",
+    "stopOf": "중지: {name}",
+    "stopSure": "“{name}”을(를) 중지할까요? 요청은 이 도우미 없이 진행되며, 도우미의 답변에 누락된 내용이 표시됩니다.",
+    "shown": "{from}–{to} / {total}",
+    "before": "이전",
+    "after": "다음",
+    "none": "이 요청에는 도우미가 필요하지 않았습니다.",
+    "noMatch": "일치하는 도우미가 없습니다.",
+    "missing": "이 요청의 도우미를 표시할 수 없습니다."
   }
 }

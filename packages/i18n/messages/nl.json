@@ -10019,5 +10019,62 @@
     "findFailed": "De zoekopdracht kon niet worden voltooid",
     "tokens": "{count, plural, one {# token} other {# tokens}} gelezen en geschreven, helpers inbegrepen",
     "noCost": "Geen kosten bekend: het model is gratis, of heeft geen prijs in Bragnan."
+  },
+  "helpers": {
+    "title": "Helpers aan het werk",
+    "all": "Alle helpers",
+    "named": "Helper {number} · {goal}",
+    "nameless": "Helper {number}",
+    "count": "{count, plural, one {# helper} other {# helpers}}",
+    "working": "{count, plural, one {# helper} other {# helpers}}, {working} aan het werk",
+    "line": {
+      "doing": "{action} · {time}",
+      "thinking": "Denken · {time}",
+      "stopping": "Stoppen…",
+      "waiting": "Wachten op zijn beurt",
+      "paused": "Gepauzeerd met zijn verzoek",
+      "done": "Klaar in {time}",
+      "stopped": "Gestopt",
+      "failed": "Heeft zijn deel niet voltooid"
+    },
+    "search": "Zoek wat hen is gevraagd",
+    "state": "Status",
+    "anyState": "Elke status",
+    "states": {
+      "working": "Aan het werk",
+      "waiting": "Wachten",
+      "done": "Klaar",
+      "failed": "Mislukt of gestopt"
+    },
+    "sort": "Sorteer op",
+    "sorts": {
+      "state": "Eerst aan het werk",
+      "time": "Langste eerst",
+      "tokens": "Meeste tokens eerst",
+      "cost": "Duurste eerst"
+    },
+    "view": "Weergave",
+    "views": {
+      "network": "Netwerk",
+      "table": "Tabel"
+    },
+    "columns": {
+      "helper": "Helper",
+      "actions": "Acties",
+      "context": "Context",
+      "tokens": "Tokens",
+      "cost": "Kosten",
+      "time": "Tijd"
+    },
+    "contextInfo": "Wat het bij zijn laatste beurt heeft gelezen, in tokens: hoe voller het is, hoe meer elke beurt kost.",
+    "stop": "Stop deze helper",
+    "stopOf": "Stop: {name}",
+    "stopSure": "Stop “{name}”? Het verzoek gaat door zonder hem, en zijn antwoord geeft aan wat er ontbreekt.",
+    "shown": "{from} tot {to} van {total}",
+    "before": "Vorige",
+    "after": "Volgende",
+    "none": "Er was geen helper nodig voor dit verzoek.",
+    "noMatch": "Geen helper komt overeen.",
+    "missing": "De helpers van dit verzoek kunnen niet worden getoond."
   }
 }

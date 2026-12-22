@@ -10019,5 +10019,62 @@
     "findFailed": "Haku ei voinut päättyä",
     "tokens": "{count, plural, one {# tokeni} other {# tokenia}} luettu ja kirjoitettu, avustajat mukaan lukien",
     "noCost": "Kustannusta ei tunneta: malli on ilmainen tai sillä ei ole hintaa Bragnanissa."
+  },
+  "helpers": {
+    "title": "Auttajat töissä",
+    "all": "Kaikki auttajat",
+    "named": "Auttaja {number} · {goal}",
+    "nameless": "Auttaja {number}",
+    "count": "{count, plural, one {# auttaja} other {# auttajaa}}",
+    "working": "{count, plural, one {# auttaja} other {# auttajaa}}, {working} töissä",
+    "line": {
+      "doing": "{action} · {time}",
+      "thinking": "Ajattelee · {time}",
+      "stopping": "Pysähtyy…",
+      "waiting": "Odottaa vuoroaan",
+      "paused": "Tauolla pyyntönsä kanssa",
+      "done": "Valmis ajassa {time}",
+      "stopped": "Pysäytetty",
+      "failed": "Ei suorittanut osaansa loppuun"
+    },
+    "search": "Hae mitä heiltä pyydettiin",
+    "state": "Tila",
+    "anyState": "Mikä tahansa tila",
+    "states": {
+      "working": "Töissä",
+      "waiting": "Odottaa",
+      "done": "Valmis",
+      "failed": "Epäonnistunut tai pysäytetty"
+    },
+    "sort": "Lajittele",
+    "sorts": {
+      "state": "Töissä ensin",
+      "time": "Pisin ensin",
+      "tokens": "Eniten tokeneita ensin",
+      "cost": "Kallein ensin"
+    },
+    "view": "Näkymä",
+    "views": {
+      "network": "Verkko",
+      "table": "Taulukko"
+    },
+    "columns": {
+      "helper": "Auttaja",
+      "actions": "Toiminnot",
+      "context": "Konteksti",
+      "tokens": "Tokenit",
+      "cost": "Kustannus",
+      "time": "Aika"
+    },
+    "contextInfo": "Mitä se luki viimeisellä vuorollaan tokeneina: mitä täydempi se on, sitä enemmän jokainen vuoro maksaa.",
+    "stop": "Pysäytä tämä auttaja",
+    "stopOf": "Pysäytä: {name}",
+    "stopSure": "Pysäytetäänkö “{name}”? Pyyntö jatkuu ilman sitä, ja sen vastaus kertoo, mitä puuttuu.",
+    "shown": "{from}–{to} / {total}",
+    "before": "Edellinen",
+    "after": "Seuraava",
+    "none": "Tälle pyynnölle ei tarvittu auttajaa.",
+    "noMatch": "Yksikään auttaja ei täsmää.",
+    "missing": "Tämän pyynnön auttajia ei voida näyttää."
   }
 }

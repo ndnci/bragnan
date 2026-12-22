@@ -344,5 +344,25 @@
     "leave": "Bu özel konuşmadan ayrıl",
     "deleteNow": "Şimdi sil",
     "deleteSure": "Mesajlar, adımlar ve yanıtlar kalıcı olarak silinir. Hâlâ çalışan şeyler durdurulur."
+  },
+  "helpers": {
+    "title": "Yardımcılar iş başında",
+    "count": "{count, plural, one {# yardımcı} other {# yardımcı}}",
+    "working": "{count, plural, one {# yardımcı} other {# yardımcı}}, {working} iş başında",
+    "named": "Yardımcı {number} · {goal}",
+    "nameless": "Yardımcı {number}",
+    "state": {
+      "queued": "Sırasını bekliyor",
+      "running": "İş başında",
+      "waiting_user": "Bekliyor",
+      "paused": "İsteğiyle duraklatıldı",
+      "succeeded": "Tamamlandı",
+      "failed": "Kısmını tamamlamadı",
+      "cancelled": "Durduruldu",
+      "stopping": "Durduruluyor…"
+    },
+    "stop": "Durdurun",
+    "stopOf": "Yardımcı {number}'yi durdurun",
+    "shown": "{shown} / {total}, iş başında olanlar önce"
   }
 }

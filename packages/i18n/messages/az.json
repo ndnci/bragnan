@@ -10019,5 +10019,62 @@
     "findFailed": "Axtarış tamamlana bilmədi.",
     "tokens": "{count, plural, one {# token} other {# token}} oxunub yazıldı, köməkçilər daxil olmaqla",
     "noCost": "Xərc məlum deyil: model pulsuzdur və ya Bragnanda qiyməti yoxdur."
+  },
+  "helpers": {
+    "title": "Köməkçilər iş başında",
+    "all": "Bütün köməkçilər",
+    "named": "Köməkçi {number} · {goal}",
+    "nameless": "Köməkçi {number}",
+    "count": "{count, plural, one {# köməkçi} other {# köməkçi}}",
+    "working": "{count, plural, one {# köməkçi} other {# köməkçi}}, {working} iş başında",
+    "line": {
+      "doing": "{action} · {time}",
+      "thinking": "Düşünür · {time}",
+      "stopping": "Dayandırılır…",
+      "waiting": "Növbəsini gözləyir",
+      "paused": "Sorğusu ilə dayandırılıb",
+      "done": "{time} ərzində tamamlandı",
+      "stopped": "Dayandırıldı",
+      "failed": "Öz hissəsini tamamlamadı"
+    },
+    "search": "Nə soruşulduğunu axtar",
+    "state": "Vəziyyət",
+    "anyState": "İstənilən vəziyyət",
+    "states": {
+      "working": "İş başında",
+      "waiting": "Gözləyir",
+      "done": "Tamamlandı",
+      "failed": "Uğursuz və ya dayandırıldı"
+    },
+    "sort": "Sırala",
+    "sorts": {
+      "state": "Əvvəlcə iş başında olanlar",
+      "time": "Əvvəlcə ən uzun",
+      "tokens": "Əvvəlcə ən çox token",
+      "cost": "Əvvəlcə ən bahalı"
+    },
+    "view": "Görünüş",
+    "views": {
+      "network": "Şəbəkə",
+      "table": "Cədvəl"
+    },
+    "columns": {
+      "helper": "Köməkçi",
+      "actions": "Əməliyyatlar",
+      "context": "Kontekst",
+      "tokens": "Tokenlər",
+      "cost": "Xərc",
+      "time": "Vaxt"
+    },
+    "contextInfo": "Son dövründə oxuduğu məlumat, tokenlərlə: nə qədər doludursa, hər dövr bir o qədər baha başa gəlir.",
+    "stop": "Bu köməkçini dayandır",
+    "stopOf": "Dayandır: {name}",
+    "stopSure": "“{name}” dayandırılsın? Sorğu onsuz davam edir və cavabı nəyin çatışmadığını göstərir.",
+    "shown": "{from} - {to} / {total}",
+    "before": "Əvvəlki",
+    "after": "Növbəti",
+    "none": "Bu sorğu üçün heç bir köməkçi tələb olunmadı.",
+    "noMatch": "Uyğun köməkçi tapılmadı.",
+    "missing": "Bu sorğunun köməkçiləri göstərilə bilmir."
   }
 }

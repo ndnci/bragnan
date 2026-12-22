@@ -196,6 +196,13 @@ enum RequestCmd {
     Find { words: Vec<String> },
     /// See it work, then its answer; the last one without an id
     Follow { request: Option<String> },
+    /// The helpers of a request, and what each does; the last request without an id
+    Helpers {
+        request: Option<String>,
+        /// Stop this one alone, by its number: the request goes on without it
+        #[arg(long, value_name = "NUMBER")]
+        stop: Option<u32>,
+    },
     /// Stop it for good
     Cancel { request: String },
     /// Make it wait
@@ -417,6 +424,9 @@ async fn run(cli: Cli) -> Result<u8> {
             Some(RequestCmd::Follow { request }) => {
                 let id = things::request(c, request.as_deref()).await?;
                 return talk::watch(c, &id, true, out).await;
+            }
+            Some(RequestCmd::Helpers { request, stop }) => {
+                things::helpers(c, request.as_deref(), stop, out).await?;
             }
             Some(RequestCmd::Cancel { request }) => act(c, &request, "cancel", out).await?,
             Some(RequestCmd::Pause { request }) => act(c, &request, "pause", out).await?,

@@ -344,5 +344,25 @@
     "leave": "Forlat denne private samtalen",
     "deleteNow": "Slett nå",
     "deleteSure": "Meldingene, trinnene og svarene slettes for godt. Det som fortsatt fungerer, stoppes."
+  },
+  "helpers": {
+    "title": "Hjelpere i arbeid",
+    "count": "{count, plural, one {# hjelper} other {# hjelpere}}",
+    "working": "{count, plural, one {# hjelper} other {# hjelpere}}, {working} i arbeid",
+    "named": "Hjelper {number} · {goal}",
+    "nameless": "Hjelper {number}",
+    "state": {
+      "queued": "Venter på tur",
+      "running": "I arbeid",
+      "waiting_user": "Venter",
+      "paused": "Pauset med sin forespørsel",
+      "succeeded": "Ferdig",
+      "failed": "Fullførte ikke sin del",
+      "cancelled": "Stoppet",
+      "stopping": "Stopper…"
+    },
+    "stop": "Stopp",
+    "stopOf": "Stopp hjelper {number}",
+    "shown": "{shown} av {total}, de i arbeid først"
   }
 }

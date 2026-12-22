@@ -344,5 +344,25 @@
     "leave": "इस निजी बातचीत को छोड़ें",
     "deleteNow": "अभी हटाएं",
     "deleteSure": "संदेश, चरण और उत्तर स्थायी रूप से हटा दिए जाते हैं। जो अभी भी काम कर रहा है, उसे रोक दिया जाता है।"
+  },
+  "helpers": {
+    "title": "सहायक काम पर",
+    "count": "{count, plural, one {# सहायक} other {# सहायक}}",
+    "working": "{count, plural, one {# सहायक} other {# सहायक}}, {working} काम पर",
+    "named": "सहायक {number} · {goal}",
+    "nameless": "सहायक {number}",
+    "state": {
+      "queued": "अपनी बारी की प्रतीक्षा कर रहा है",
+      "running": "काम पर",
+      "waiting_user": "प्रतीक्षा",
+      "paused": "अपने अनुरोध के साथ रोका गया",
+      "succeeded": "पूर्ण",
+      "failed": "अपना भाग पूरा नहीं किया",
+      "cancelled": "रोका गया",
+      "stopping": "रुक रहा है…"
+    },
+    "stop": "रोकें",
+    "stopOf": "सहायक {number} को रोकें",
+    "shown": "{shown} में से {total}, काम पर वाले पहले"
   }
 }

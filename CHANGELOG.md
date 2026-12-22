@@ -23,6 +23,13 @@ its Conventional Commits.
   time, now up to three months. Older ones load as you go down.
 - On the phone, a search and the older requests are in the list. In the terminal: `bragnan requests topics`, `search` and `find`.
 
+### Helpers
+- **See the helpers of a request around the sphere**: a flame for each, which moves while it works and says what it does when you point
+  at it. Past twelve, they become one crown with their number.
+- **A window for all of them**, as a network or a table: what each was asked, its actions, context, tokens, cost and time.
+- **Stop one helper alone.** The request goes on without it, and its answer says what is missing.
+- In the terminal: `bragnan requests helpers`, and `--stop 3` for the third one.
+
 ### Private requests
 - **Ask privately, like in a private window of a browser.** The menu beside the send button has two more ways to send: with what
   Bragnan knows of you, or without anything about you. Nothing is remembered.

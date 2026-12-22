@@ -10019,5 +10019,62 @@
     "findFailed": "A busca não pôde ser concluída.",
     "tokens": "{count, plural, one {# token} other {# tokens}} lidos e escritos, incluindo ajudantes",
     "noCost": "Custo desconhecido: o modelo é gratuito ou não tem preço no Bragnan."
+  },
+  "helpers": {
+    "title": "Ajudantes no trabalho",
+    "all": "Todos os ajudantes",
+    "named": "Ajudante {number} · {goal}",
+    "nameless": "Ajudante {number}",
+    "count": "{count, plural, one {# ajudante} other {# ajudantes}}",
+    "working": "{count, plural, one {# ajudante} other {# ajudantes}}, {working} no trabalho",
+    "line": {
+      "doing": "{action} · {time}",
+      "thinking": "A pensar · {time}",
+      "stopping": "A parar…",
+      "waiting": "À espera da sua vez",
+      "paused": "Pausado com o seu pedido",
+      "done": "Concluído em {time}",
+      "stopped": "Parado",
+      "failed": "Não concluiu a sua parte"
+    },
+    "search": "Procurar o que foi solicitado",
+    "state": "Estado",
+    "anyState": "Qualquer estado",
+    "states": {
+      "working": "A trabalhar",
+      "waiting": "À espera",
+      "done": "Concluído",
+      "failed": "Falhou ou parou"
+    },
+    "sort": "Ordenar por",
+    "sorts": {
+      "state": "A trabalhar primeiro",
+      "time": "Mais longo primeiro",
+      "tokens": "Mais tokens primeiro",
+      "cost": "Mais caro primeiro"
+    },
+    "view": "Visualizar",
+    "views": {
+      "network": "Rede",
+      "table": "Tabela"
+    },
+    "columns": {
+      "helper": "Ajudante",
+      "actions": "Ações",
+      "context": "Contexto",
+      "tokens": "Tokens",
+      "cost": "Custo",
+      "time": "Tempo"
+    },
+    "contextInfo": "O que leu na sua última ronda, em tokens: quanto mais completo, mais cara cada ronda.",
+    "stop": "Parar este ajudante",
+    "stopOf": "Parar: {name}",
+    "stopSure": "Parar “{name}”? O pedido continua sem ele, e a sua resposta indica o que está em falta.",
+    "shown": "{from} a {to} de {total}",
+    "before": "Anterior",
+    "after": "Próximo",
+    "none": "Nenhum ajudante foi necessário para esta solicitação.",
+    "noMatch": "Nenhum ajudante corresponde.",
+    "missing": "Os ajudantes desta solicitação não podem ser exibidos."
   }
 }

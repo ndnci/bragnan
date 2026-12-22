@@ -26,6 +26,8 @@ pub const PLACES: &[(&str, Way)] = &[
     ("/requests/find", Command("requests find <what you remember>")),
     ("/requests/{id}/details", Api("GET /runs/{id}/events")),
     ("/requests/{id}/answer", Command("requests follow <request>")),
+    ("/requests/{id}/helpers", Command("requests helpers <request>")),
+    ("/requests/{id}/helpers/{helper}", Command("requests helpers <request>")),
     ("/inbox", Command("inbox")),
     ("/inbox/{id}", Command("inbox --answer")),
     ("/activity", Command("requests")),

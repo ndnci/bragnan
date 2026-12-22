@@ -29,7 +29,7 @@
 use std::borrow::Cow;
 use std::collections::BTreeSet;
 use std::fmt::Write as _;
-use std::sync::LazyLock;
+use std::sync::{Arc, LazyLock};
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::time::{Duration, Instant};
 
@@ -885,6 +885,10 @@ pub async fn execute_with_files(
     done
 }
 
+/// What the main agent is told of a helper the person stopped.
+const HELPER_STOPPED: &str = "The user stopped this sub-task. Go on without it: do not start it again, and say in \
+                              your answer what is missing because of it.";
+
 /// How long a stopped request has to end by itself (keep what it wrote, close its steps) before what
 /// it does is given up.
 const STOP_GRACE: Duration = Duration::from_secs(10);
@@ -892,22 +896,39 @@ const STOP_GRACE: Duration = Duration::from_secs(10);
 /// Interrupts what a run waits for (a tool, a model), when the person stops it or the worker does.
 struct Stop {
     /// The person asked: set before `heard` fires.
-    asked: AtomicBool,
+    asked: Arc<AtomicBool>,
+    /// Of the request a helper works for: stopping it stops the helper.
+    above: Option<Arc<AtomicBool>>,
     heard: CancellationToken,
 }
 
 impl Stop {
     fn new(worker: &CancellationToken) -> Self {
         Self {
-            asked: AtomicBool::new(false),
+            asked: Arc::default(),
+            above: None,
             heard: worker.child_token(),
         }
+    }
+
+    /// For one helper: the person may stop it alone, and it stops with its request.
+    fn of_helper(&self) -> Self {
+        Self {
+            asked: Arc::default(),
+            above: Some(self.asked.clone()),
+            heard: self.heard.child_token(),
+        }
+    }
+
+    /// The person stopped this run, or the request it works for.
+    fn asked(&self) -> bool {
+        self.asked.load(Ordering::SeqCst) || self.above.as_ref().is_some_and(|a| a.load(Ordering::SeqCst))
     }
 
     /// What to do once `heard` fired: `Ok` when the person stopped the run, else the worker stops
     /// and another one takes the run up.
     fn by_person(&self) -> Result<(), JobError> {
-        if self.asked.load(Ordering::SeqCst) {
+        if self.asked() {
             return Ok(());
         }
         Err(JobError::Retryable(
@@ -1979,7 +2000,7 @@ impl AgentLoop<'_> {
             let controls = runs::controls(self.db, self.scope, self.control_run)
                 .await
                 .map_err(retry)?;
-            if controls.cancel {
+            if controls.cancel || self.stop.asked() {
                 return Ok(LoopEnd::Cancelled(String::new()));
             }
             if controls.pause && (self.can_ask || self.holds) {
@@ -2795,7 +2816,7 @@ impl AgentLoop<'_> {
                 let controls = runs::controls(self.db, self.scope, self.control_run)
                     .await
                     .map_err(retry)?;
-                if controls.cancel {
+                if controls.cancel || self.stop.asked() {
                     return Ok(CallsOutcome::Cancelled);
                 }
                 if controls.pause && (self.can_ask || self.holds) {
@@ -3580,6 +3601,7 @@ impl AgentLoop<'_> {
             .and_then(Value::as_str)
             .unwrap_or_default()
             .to_string();
+        let goal = crate::helpers::goal(args.get("title").and_then(Value::as_str), &task);
         let requested: BTreeSet<String> = args
             .get("tools")
             .and_then(Value::as_array)
@@ -3608,7 +3630,7 @@ impl AgentLoop<'_> {
                 (child, false)
             }
             None => (
-                runs::create_child(self.db, self.scope, run, step)
+                runs::create_child(self.db, self.scope, run, step, goal.as_deref())
                     .await
                     .map_err(retry)?,
                 true,
@@ -3630,6 +3652,7 @@ impl AgentLoop<'_> {
         } else {
             self.base_context.clone()
         };
+        let own_stop = self.stop.of_helper();
         let mut helper = AgentLoop {
             db: self.db,
             scope: self.scope,
@@ -3653,7 +3676,7 @@ impl AgentLoop<'_> {
             embedder: self.embedder.clone(),
             envelope: self.envelope,
             cancel: self.cancel,
-            stop: self.stop,
+            stop: &own_stop,
             control_run: self.control_run,
             can_ask: false,
             waits: self.waits,
@@ -3674,7 +3697,16 @@ impl AgentLoop<'_> {
         {
             own.store(p, Ordering::Relaxed);
         }
-        let end = Box::pin(helper.run(&child)).await?;
+        let end = tokio::select! {
+            end = Box::pin(helper.run(&child)) => end?,
+            // The person stopped this helper, and it did not end by itself in time.
+            () = own_stop.watch(self.db, self.scope, child.id) => {
+                let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
+                steps::close_stopped(&mut tx, self.scope, child.id).await.map_err(retry)?;
+                tx.commit().await.map_err(retry_db)?;
+                LoopEnd::Cancelled(String::new())
+            }
+        };
         let (status, outcome, record) = match end {
             LoopEnd::Held(rule) => return Ok(Err(rule)),
             LoopEnd::Answered(text) => (
@@ -3689,7 +3721,7 @@ impl AgentLoop<'_> {
             LoopEnd::Cancelled(_) => (
                 StepStatus::Cancelled,
                 Outcome::Cancelled,
-                error_record("The sub-task was stopped."),
+                error_record(HELPER_STOPPED),
             ),
             LoopEnd::Parked => (
                 StepStatus::Failed,
@@ -3744,7 +3776,7 @@ impl AgentLoop<'_> {
                 "The delegated sub-task did not complete.".into(),
                 error_record(match &child.error_message {
                     Some(m) => format!("The sub-task failed: {m}"),
-                    None => "The sub-task was stopped.".into(),
+                    None => HELPER_STOPPED.into(),
                 }),
             ),
         })
