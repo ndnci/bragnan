@@ -87,6 +87,16 @@ its Conventional Commits.
 - An answer to an action asked because of outside content no longer offers "Always" or "For 24 hours", which had
   no effect there.
 
+### Files
+- **Edit a text file in Bragnan**, or write a new one, without downloading it. The editor suits the file: a
+  plain page for a note, Markdown with its result on the side, code with its colours and numbered lines.
+  Each save is a new version, what is not saved is kept if you leave, and Bragnan asks which one to keep when
+  someone else changed the file meanwhile.
+- **Your assistant writes text files too**: ask it to correct a note, complete a list or write a new file. The
+  version before is kept. It never changes a file you shared by a link.
+- **On the phone**, text files open in a plain editor.
+- The text of code files (JSON, HTML, scripts…) is shown in their preview.
+
 ## 0.6.0 — 2026-12-21
 
 ### Install on Coolify, Dokploy and OpenShip

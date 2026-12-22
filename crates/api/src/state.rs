@@ -183,6 +183,13 @@ impl Configured {
             }),
             tools: Registry::builtin()
                 .with_files(files.clone(), None)
+                .with_file_writing(
+                    files.clone(),
+                    bragnan_files::Limits {
+                        default_quota: cfg.files.default_quota_bytes,
+                        scanning: cfg.files.clamav_addr.is_some(),
+                    },
+                )
                 .with_web(
                     &cfg.research_sources,
                     bragnan_agent::tools::documents::Documents::listed_only(),

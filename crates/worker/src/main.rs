@@ -375,6 +375,13 @@ impl Process {
             mode: cfg.mode,
             tools: bragnan_agent::tools::Registry::builtin()
                 .with_files(stores.clone(), Some(documents.clone()))
+                .with_file_writing(
+                    stores.clone(),
+                    bragnan_files::Limits {
+                        default_quota: cfg.files.default_quota_bytes,
+                        scanning: cfg.files.clamav_addr.is_some(),
+                    },
+                )
                 .with_web(&cfg.research_sources, documents.clone())
                 .with_media(bragnan_agent::tools::media::MediaAccess::from_config(
                     cfg,

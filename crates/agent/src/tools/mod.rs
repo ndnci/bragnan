@@ -45,6 +45,7 @@ pub mod views;
 pub mod virtual_cards;
 pub mod web;
 pub mod workshop;
+pub mod write_file;
 
 use std::collections::BTreeMap;
 use std::sync::Arc;
@@ -566,6 +567,18 @@ impl Registry {
             if let Err(e) = self.register(t) {
                 tracing::error!(error = %e, "file tool rejected");
             }
+        }
+        self
+    }
+
+    /// Adds the tool that writes text files in Files (ADR-0110).
+    pub fn with_file_writing(
+        mut self,
+        stores: Arc<bragnan_files::Stores>,
+        limits: bragnan_files::Limits,
+    ) -> Self {
+        if let Err(e) = self.register(Arc::new(write_file::WriteFile { stores, limits })) {
+            tracing::error!(error = %e, "file tool rejected");
         }
         self
     }

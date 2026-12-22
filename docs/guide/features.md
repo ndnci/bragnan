@@ -128,6 +128,13 @@ deletions for 30 days by default. Optional ClamAV scanning. Storage is local, or
 S3-compatible service; an administrator can move the files from one store to the other.
 ([Files and storage](../operations/files.md))
 
+**Edit a text file where it is**, with **Edit**, or start one with **New text file**. The editor suits the
+file: a plain page for a note, Markdown with its result on the side, code (`.env`, `.json`, `.py`,
+`.yml`…) with its colours and numbered lines. Each save is a new version, so you can always go back.
+If someone else changed the file meanwhile, Bragnan asks which one to keep. Your assistant can write
+and correct text files too, and the phone app edits them as plain text. Pictures, PDF and office
+documents are not edited here.
+
 Your own drives sit next to them: Google Drive, OneDrive, Dropbox, a Nextcloud or any WebDAV
 server, and S3 buckets. Connect them in My Bragnan → Drives, then pick one above the files to
 browse, search, open, upload, rename, delete, and copy files into Bragnan or back. Each drive is

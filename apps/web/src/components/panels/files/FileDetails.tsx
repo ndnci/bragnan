@@ -17,6 +17,7 @@ import {
   IconDownload,
   IconLink,
   IconLinkOff,
+  IconPencil,
   IconRestore,
   IconTrash,
   IconUpload,
@@ -42,9 +43,10 @@ import {
   type FileEntry,
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
-import { InfoBadge, SubmitButton } from "../../Explain";
+import { DisabledReason, InfoBadge, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, PanelSkeleton, useNotify, ListSkeleton } from "../ui";
+import { canEditText, FileEditor, useWhyNotEditable } from "./FileEditor";
 import { folderPaths, formatBytes, previewKind } from "./format";
 import { FileBadges, FileIcon } from "./Rows";
 import { Select } from "../../Select";
@@ -52,10 +54,15 @@ import { Select } from "../../Select";
 /** One file: preview, name, folder and tags, versions and share links. */
 export function FileDetails({
   id,
+  editing,
+  onEdit,
   onClose,
   onOpenFolder,
 }: {
   id: string;
+  /** Its text is open to be changed. */
+  editing: boolean;
+  onEdit: (on: boolean) => void;
   onClose: () => void;
   onOpenFolder: (folder: string | null) => void;
 }) {
@@ -71,11 +78,12 @@ export function FileDetails({
   }
   if (!file.data) return <PanelSkeleton />;
   const f = file.data;
+  if (editing) return <FileEditor file={f} onClose={() => onEdit(false)} />;
   return (
     <div className="flex flex-col gap-4">
       <Back onClose={onClose} />
       <Preview file={f} />
-      <Details key={f.updated_at} file={f} onOpenFolder={onOpenFolder} />
+      <Details key={f.updated_at} file={f} onOpenFolder={onOpenFolder} onEdit={() => onEdit(true)} />
       <Versions file={f} />
       {f.can_edit && f.scan_status !== "infected" && !f.deleted_at && <Links file={f} />}
     </div>
@@ -133,7 +141,10 @@ function Preview({ file: f }: { file: FileEntry }) {
       ) : kind === "pdf" ? (
         <iframe src={src} title={f.name} className="h-[480px] w-full border-0" />
       ) : kind === "text" ? (
-        <pre className="m-0 max-h-[420px] w-full overflow-auto p-4 text-xs whitespace-pre-wrap">
+        <pre
+          className="m-0 max-h-[420px] w-full self-start overflow-auto p-4 text-xs whitespace-pre-wrap"
+          dir="auto"
+        >
           {text ?? "…"}
         </pre>
       ) : (
@@ -149,9 +160,11 @@ function Preview({ file: f }: { file: FileEntry }) {
 function Details({
   file: f,
   onOpenFolder,
+  onEdit,
 }: {
   file: FileEntry;
   onOpenFolder: (folder: string | null) => void;
+  onEdit: () => void;
 }) {
   const t = useTranslations("files");
   const format = useFormatter();
@@ -159,6 +172,7 @@ function Details({
   const update = useUpdateFile();
   const toTrash = useTrashFile();
   const folders = useFolders(f.workspace_id);
+  const tooLarge = useWhyNotEditable(f);
   const [name, setName] = useState(f.name);
   const [tags, setTags] = useState<string[]>(f.tags);
   const [folder, setFolder] = useState<string>(f.folder_id ?? "");
@@ -185,6 +199,18 @@ function Details({
       actions={
         <>
           <FileBadges file={f} />
+          {canEditText(f) && (
+            <DisabledReason reason={tooLarge}>
+              <Button
+                size="compact-sm"
+                disabled={!!tooLarge}
+                leftSection={<IconPencil size={14} aria-hidden="true" />}
+                onClick={onEdit}
+              >
+                {t("editor.edit")}
+              </Button>
+            </DisabledReason>
+          )}
           {f.scan_status !== "infected" && (
             <Button
               component="a"

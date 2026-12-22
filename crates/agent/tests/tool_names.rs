@@ -29,6 +29,13 @@ fn every_tool() -> Registry {
     });
     Registry::builtin()
         .with_files(stores.clone(), None)
+        .with_file_writing(
+            stores.clone(),
+            bragnan_files::Limits {
+                default_quota: None,
+                scanning: false,
+            },
+        )
         .with_web(
             &bragnan_core::config::ResearchSourcesConfig {
                 web: Some(bragnan_core::config::WebSearchConfig {

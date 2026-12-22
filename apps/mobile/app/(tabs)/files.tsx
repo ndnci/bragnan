@@ -3,7 +3,9 @@ import { useState } from "react";
 import { RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "use-intl";
+import { useRouter } from "expo-router";
 import { refusedByRole } from "@bragnan/client";
+import { isEditable, MAX_EDIT_BYTES } from "@bragnan/client/edit";
 import { unwrap } from "@bragnan/sdk";
 import { openFile, upload } from "@/native";
 import { useApi, useApp } from "@/state";
@@ -23,6 +25,7 @@ export default function Files() {
   const api = useApi();
   const { instance, session } = useApp();
   const qc = useQueryClient();
+  const router = useRouter();
   const [trail, setTrail] = useState<Place[]>([]);
   const [note, setNote] = useState<{ text: string; tone?: "danger" | "ok" }>();
   const here = trail.at(-1)?.id ?? null;
@@ -76,23 +79,34 @@ export default function Files() {
         </Row>
       ))}
       {files.map((f) => (
-        <Row
-          key={f.id}
-          onPress={() => open.mutate({ id: f.id, name: f.name })}
-          accessibilityLabel={t("open", { name: f.name })}
-        >
+        <View key={f.id} style={styles.line}>
           <View style={styles.grow}>
-            <Text style={[styles.name, { color: theme.text }]} numberOfLines={1}>
-              {f.name}
-            </Text>
-            <Note>
-              {t("size", {
-                size: format.number(f.size / 1024, { maximumFractionDigits: 0 }) + " KB",
-                date: format.dateTime(new Date(f.updated_at), { dateStyle: "medium" }),
-              })}
-            </Note>
+            <Row
+              onPress={() => open.mutate({ id: f.id, name: f.name })}
+              accessibilityLabel={t("open", { name: f.name })}
+            >
+              <View style={styles.grow}>
+                <Text style={[styles.name, { color: theme.text }]} numberOfLines={1}>
+                  {f.name}
+                </Text>
+                <Note>
+                  {t("size", {
+                    size: format.number(f.size / 1024, { maximumFractionDigits: 0 }) + " KB",
+                    date: format.dateTime(new Date(f.updated_at), { dateStyle: "medium" }),
+                  })}
+                </Note>
+              </View>
+            </Row>
           </View>
-        </Row>
+          {f.can_edit && f.scan_status !== "infected" && isEditable(f.mime) && f.size <= MAX_EDIT_BYTES && (
+            <Button
+              kind="plain"
+              label={t("edit")}
+              accessibilityLabel={t("editNamed", { name: f.name })}
+              onPress={() => router.push({ pathname: "/file/[id]", params: { id: f.id } })}
+            />
+          )}
+        </View>
       ))}
       {!listing.isLoading && folders.length + files.length === 0 && <Note>{t("empty")}</Note>}
     </ScrollView>
@@ -101,6 +115,7 @@ export default function Files() {
 
 const styles = StyleSheet.create({
   body: { padding: 16, gap: 4 },
+  line: { flexDirection: "row", alignItems: "center", gap: 8 },
   bar: { flexDirection: "row", alignItems: "center", gap: 12, marginBottom: 8 },
   path: { flex: 1, fontSize: 17, fontWeight: "600" },
   name: { fontSize: 16 },

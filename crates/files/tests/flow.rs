@@ -143,6 +143,31 @@ async fn uploads_versions_folders_trash_and_purge() {
         .await
         .unwrap();
     assert_eq!((b2.current_version, b2.versions, b2.size), (2, 2, 20));
+    // Written from the first version: someone else saved the second one meanwhile, and nothing of
+    // theirs is covered without a word. Written from the second, it is saved.
+    let from = |version| Upload {
+        replace: Some(b.id),
+        base: Some(version),
+        name: "photo (2).txt".into(),
+        ..Default::default()
+    };
+    let e = upload(&db, &stores, me, from(1), b"another revision", NO_SCAN)
+        .await
+        .unwrap_err();
+    assert_eq!(
+        (e.kind, e.fields[0].code.as_str()),
+        (ErrorKind::Conflict, "changed")
+    );
+    // Two people saving at the same moment: one of them is told.
+    let (one, two) = tokio::join!(
+        upload(&db, &stores, me, from(2), b"plain words, by one", NO_SCAN),
+        upload(&db, &stores, me, from(2), b"plain words, by two", NO_SCAN)
+    );
+    assert!(one.is_ok() != two.is_ok(), "{one:?} {two:?}");
+    let mut tx = db.scoped(me).await.unwrap();
+    files::restore_version(&mut tx, b.id, 2).await.unwrap();
+    files::delete_version(&mut tx, b.id, 3).await.unwrap();
+    tx.commit().await.unwrap();
     let mut tx = db.scoped(me).await.unwrap();
     let d = files::download(&mut tx, b.id, None).await.unwrap();
     assert_eq!(bytes_of(&db, &stores, &d).await, b"plain words, revised");
