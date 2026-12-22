@@ -250,6 +250,8 @@ jobs:
         run: scripts/check-requirements-matrix.sh
       - name: No dead links to the app's screens or to the documentation
         run: node scripts/check-app-links.mjs
+      - name: Translations of the README that are behind (a warning, never a failure)
+        run: node scripts/translate-readme.mjs --check
       - run: pnpm -r typecheck
       - run: pnpm -r test
       - name: The generated SDK types match the OpenAPI document

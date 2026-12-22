@@ -1,0 +1,285 @@
+<!-- from b6e8d801cbc9 -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
+    <img src="docs/assets/brand/wordmark-light.png" alt="Bragnan — Din egen intelligens" width="520">
+  </picture>
+</p>
+
+<p align="center">
+  <strong>Ikke nok en chatbot. Din egen intelligens.</strong><br>
+  En privat assistent med minne, filer, oppgaver, e-post, tale og apper, som kjører på din egen server
+  med språkmodellene du velger.
+</p>
+
+<!-- languages -->
+<p align="center">
+  <a href="README.md">English</a> ·
+  <a href="README.fr.md">Français</a> ·
+  <a href="README.es.md">Español</a> ·
+  <a href="README.it.md">Italiano</a> ·
+  <a href="README.de.md">Deutsch</a> ·
+  <a href="README.nl.md">Nederlands</a> ·
+  <a href="README.pt.md">Português</a> ·
+  <a href="README.sv.md">Svenska</a> ·
+  <a href="README.da.md">Dansk</a> ·
+  <strong>Norsk bokmål</strong> ·
+  <a href="README.fi.md">Suomi</a> ·
+  <a href="README.zh.md">中文</a> ·
+  <a href="README.ja.md">日本語</a> ·
+  <a href="README.ko.md">한국어</a> ·
+  <a href="README.ar.md">العربية</a> ·
+  <a href="README.hi.md">हिन्दी</a> ·
+  <a href="README.az.md">Azərbaycan</a> ·
+  <a href="README.hy.md">Հայերեն</a> ·
+  <a href="README.ka.md">ქართული</a> ·
+  <a href="README.tr.md">Türkçe</a> ·
+  <a href="README.ru.md">Русский</a> ·
+  <a href="README.uk.md">Українська</a>
+</p>
+<!-- /languages -->
+
+<p align="center">
+  <a href="https://github.com/ndnci/bragnan/actions/workflows/ci.yml"><img src="https://github.com/ndnci/bragnan/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/ndnci/bragnan/releases"><img src="https://img.shields.io/github/v/release/ndnci/bragnan?include_prereleases&color=6d4fd8" alt="Utgivelse"></a>
+  <a href="https://github.com/ndnci/bragnan/pkgs/container/bragnan-server"><img src="https://img.shields.io/badge/ghcr.io-ndnci%2Fbragnan--server-6d4fd8" alt="Containerbilder"></a>
+  <a href="https://docs.bragnan.com"><img src="https://img.shields.io/badge/docs-docs.bragnan.com-6d4fd8" alt="Dokumentasjon"></a>
+  <a href="https://docs.bragnan.com/demo/"><img src="https://img.shields.io/badge/demo-try%20it-6d4fd8" alt="Prøv demoen"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-6d4fd8" alt="Apache-2.0-lisens"></a>
+</p>
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-light.png" alt="Bragnan-startskjermen" width="100%"></picture></a>
+</p>
+
+---
+
+Bragnan er en assistent du selv hoster. Den husker det som betyr noe for deg, arbeider med filene dine, oppgaver, kalender og e-post, og spør før den gjør noe som har effekt utenfor. Den kjører på én Linux-server med Docker, beholder dataene dine i din PostgreSQL og dine volumer, og snakker med modellleverandørene du kobler til: hostede med dine egne nøkler, eller Ollama på din egen maskinvare. Den sender ingenting om deg eller din instans til de som lager den.
+
+<!-- from a87c3da18d78 -->
+## Rask start
+
+**[Prøv demoen](https://docs.bragnan.com/demo/)** først, i nettleseren din: det virkelige grensesnittet med fiktive data, ingenting å installere.
+
+**Vil du helst ikke kjøre en server?** [Bragnan Cloud](https://www.bragnan.com) er den administrerte hostingen av denne samme åpen kildekode-programvaren: installert, oppdatert og sikkerhetskopiert for deg. Selvhosting forblir gratis og komplett; ingenting i dette repositoriet er avhengig av den hostede tjenesten.
+
+**Prøv det med én kommando**, med Docker på hvilken som helst maskin: PostgreSQL, API-en, workeren og webappen i én container, alt i ett volum.
+
+```sh
+docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
+```
+
+Åpne deretter `http://localhost:3000`. Se [Alt i én container](docs/operations/all-in-one.md).
+
+**På en server, med ditt domene og HTTPS:**
+
+```sh
+curl -fsSL https://get.bragnan.com | sudo bash
+```
+
+<details><summary>get.bragnan.com svarer ikke?</summary>
+
+Den samme installatøren, direkte fra den siste utgivelsen på GitHub:
+
+```sh
+curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
+```
+
+get.bragnan.com omdirigerer bare til den filen, og installatøren sjekker seg selv mot utgivelsens `SHA256SUMS` uansett.
+</details>
+
+Installatøren spør om domenet, sjekker maskinen, tilbyr å installere Docker hvis det mangler, installerer ved siden av det som allerede kjører der, henter et sertifikat, oppretter den første administratoren og avslutter med adressen du skal åpne. Foretrekker du å sjekke før du kjører? [Installasjonsguiden](https://docs.bragnan.com/operations/install) viser hvordan du verifiserer skriptet og signaturen først, og alle alternativer (`check` ser bare; `--dry-run` viser hva det ville gjort).
+
+| | Én container | Installatør |
+|---|---|---|
+| Behov | en hvilken som helst containermotor | Linux, Docker med Compose (tilbys) |
+| HTTPS | din proxy eller plattform | Caddy, eller din proxy |
+| Kodesandkasse, nettleser, tale | nei | ja |
+| Tjenester herdet én etter én | nei | ja |
+
+Maler for **Coolify**, **Dokploy** og **OpenShip** finnes i [`deploy/platforms`](deploy/platforms): se [plattformguiden](docs/operations/platforms.md).
+
+I hvile bruker de fire tjenestene omtrent 150 MiB minne til sammen; se [Ressursbruk](docs/operations/resources.md) for målinger i hvile og under belastning.
+
+<!-- from 1f497189a5c1 -->
+## Hva den gjør
+
+- **Minne du kan se.** Det den lærer, arkiveres under emner og prosjekter, med hvor det kom fra.
+  Du retter det, eksporterer det eller får det til å glemme; privatmodus hindrer den i å lære.
+- **Arbeid, med godkjenning.** Oppgaver med en tavle og en kalender, automatiseringer på en tidsplan, på
+  hendelser eller på signerte webhooks, e-postkontoer, filer med versjoner, delingslenker og en editor for tekst og kode. Alt
+  med en effekt utenfor (sende, slette, bruke penger) venter på din beslutning.
+- **Enhver modell, ekte budsjetter.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, gatewayer som
+  OpenRouter og Vercel AI Gateway, et dusin verter med åpne modeller, enhver OpenAI-kompatibel server, eller
+  Ollama. Reservemodeller mellom modeller, priser du setter, og forbruksgrenser
+  sjekkes i databasen før hvert kall.
+- **Modeller du trener selv.** En liten modell på en av dine tabeller, som først sier om den gjør det
+  bedre enn en gjetning; en språkmodell som har lært én oppgave fra eksempler du har rettet; en robot som
+  lærer å gå i en simulering. Alle tre fra en skjerm, eller ved å spørre.
+- **Eller modeller på din egen maskinvare.** Med en knapp laster en administrator ned modeller som kjører på
+  serveren: tekst, bilder, video, musikk, tale. Hver sier om maskinen din kan kjøre den. Valgfritt, og
+  fraværende til du spør.
+- **Hvert steg synlig.** Hver forespørsel er en kjøring hvis steg strømmes live og blir værende i Aktivitet, som
+  et kart eller en tidslinje, med modellen, tokens og kostnad for hvert.
+- **Et hvelv.** Innlogginger, API-nøkler, notater og engangskoder, kryptert med instansens nøkkel,
+  brukt av assistenten gjennom en megler som aldri viser den hemmeligheten.
+- **En sandkasse og en nettleser.** Kode kjører i låste containere; nettleseren kjører også der,
+  og du kan ta over fra en live-visning for å logge inn.
+- **Apper og MCP.** Signerte WebAssembly-apper med gjennomgåtte tillatelser og registre, et Rust SDK,
+  apper assistenten skriver og tester for deg, og MCP-servere over HTTP eller stdio.
+- **Svar du kan se og bruke.** Lagt ut i et kort, med diagrammer, tabeller, kart og illustrasjoner, og
+  glidere, skjemaer og valg som svarer med et trykk. En del, en robot eller en simulert bevegelse vises i
+  3D, for å snu på og spille av. Spør om flere ting samtidig: hvert emne har sitt kort ved siden av
+  sfæren.
+- **Den kjenner seg selv.** Spør hva Bragnan kan gjøre: den sier hva som er klart, hva som er av og hvordan du får det, og
+  svarene dens linker til appens skjermer. Administratorer endrer innstillinger ved å spørre.
+- **Den lærer av sitt arbeid.** Etter en vanskelig forespørsel beholder den det som fungerte som en ferdighet og retter
+  ferdigheten som førte den på villspor. Endringer trer i kraft av seg selv eller venter på deg, som du velger, og all
+  tidligere tekst kan settes tilbake.
+- **Dyp forskning, innenfor et budsjett.** Den søker på nettet og i vitenskapelige artikler, leser PDF- og
+  kontordokumenter, sender hjelpere side om side og rapporterer underveis; hver forespørsel kan ha sitt
+  eget budsjett og tid, endret mens den kjører. Vitenskapssett (data, R, CAD, kjemi, biologi…)
+  gir verkstedet dens verktøyene for et fagfelt.
+- **Roller og autonomi.** Roller sier hva hver person kan gjøre og forbruke; tre moduser, fra forsiktig
+  til fri, setter hvor mye assistenten kan gjøre uten å spørre, og alt forblir justerbart.
+- **Overalt du er.** Nettappen, en mobilapp, en nettleserutvidelse og en kommando for terminalen
+  din, paret direkte til instansen din; 22 chatteapper, fra Telegram, WhatsApp, Signal, Slack, Teams og Matrix til IRC,
+  XMPP, LINE, Zalo, Feishu og DingTalk; varsler i ntfy, Gotify, Pushover eller din signerte
+  webhook; tale i nettleseren eller på serveren. På 22 språk, fra engelsk til arabisk,
+  kinesisk og ukrainsk.
+- **Bygget for å kjøres.** Et helsesenter, statistikk, Prometheus-metrikker, signerte oppdateringsvarsler,
+  krypterte sikkerhetskopier og trygge gjenopprettinger.
+
+<!-- from c365463f67ce -->
+## Skjermbilder
+
+Ekte skjermbilder fra en fersk demoinstans med fiktive data, tatt på nytt for hver utgivelse
+(`make screenshots` lokalt). De følger GitHub-temaet ditt; klikk på et for å åpne det i full størrelse.
+
+<table>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png" alt="Oppgaver på en tavle"></picture></a><p align="center"><sub><b>Oppgaver</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png">lys</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-dark.png">mørk</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png" alt="Hva agenten vet"></picture></a><p align="center"><sub><b>Minne</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png">lys</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-dark.png">mørk</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png" alt="Aktivitet: tidligere kjøringer og trinnene deres"></picture></a><p align="center"><sub><b>Aktivitet</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png">lys</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-dark.png">mørk</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png" alt="Statistikk: tokens, kjøringer og kostnader"></picture></a><p align="center"><sub><b>Statistikk</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png">lys</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-dark.png">mørk</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png" alt="Et svar med glidere, et diagram og en tabell"></picture></a><p align="center"><sub><b>Svar å bruke</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png">lys</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-dark.png">mørk</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png" alt="Et svar i 3D: Jorden og Månen rundt Solen"></picture></a><p align="center"><sub><b>Svar i 3D</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png">lys</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-dark.png">mørk</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png" alt="Detaljene i en forespørsel: planen og handlingene"></picture></a><p align="center"><sub><b>Hvert trinn i en forespørsel</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png">lys</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-dark.png">mørk</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png" alt="Minnekartet"></picture></a><p align="center"><sub><b>Minnekartet</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png">lys</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-dark.png">mørk</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png" alt="Ferdigheter assistenten lærte"></picture></a><p align="center"><sub><b>Hva den lærte</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png">lys</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-dark.png">mørk</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png" alt="En robot som lærte å gå i en simulering"></picture></a><p align="center"><sub><b>Modeller du trener</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png">lys</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-dark.png">mørk</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png" alt="En fil som redigeres"></picture></a><p align="center"><sub><b>Filer å redigere</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png">lys</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png">mørk</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png" alt="Tre moduser for autonomi"></picture></a><p align="center"><sub><b>Så fritt som du bestemmer</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png">lys</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png">mørk</a></sub></p></td>
+  </tr>
+</table>
+
+<!-- from f75a4fbba842 -->
+## Hvordan det henger sammen
+
+```mermaid
+flowchart LR
+  subgraph clients[Clients]
+    web[Web app]
+    phone[Phone app]
+    ext[Browser extension]
+    cli[Terminal and scripts]
+  end
+  web -->|/api| api
+  phone -->|paired, bragnan/1| api
+  ext -->|paired, bragnan/1| api
+  cli -->|API token| api
+  api[bragnan-api<br/>REST, SSE, discovery] <--> db[(PostgreSQL<br/>row-level security, pgvector)]
+  worker[bragnan-worker<br/>runs, jobs, automations] <--> db
+  worker -->|egress guard| out[Model providers, mail,<br/>push, object storage]
+  worker --> sandbox[bragnan-sandbox<br/>one container per run]
+  worker --> voice[bragnan-voice<br/>speech, no route out]
+```
+
+Én Rust-kodebase bygget som noen få prosesser rundt PostgreSQL, den eneste databasen: API-et, en worker for varige jobber, og valgfrie sandkasse- og taletjenester. Leietakere og arbeidsområder holdes adskilt av radnivåsikkerhet i databasen; hver utgående forespørsel går gjennom én egress-vakt. Les [arkitekturoversikten](docs/architecture/overview.md) og [beslutningene](docs/architecture/adr/README.md).
+
+<!-- from 0afe5135f019 -->
+## Konfigurasjon
+
+Installasjonsprogrammet skriver `.env` ved siden av `compose.yml` med tilfeldige hemmeligheter og adressen du oppga.
+Alt annet er valgfritt og kan legges til der senere: OpenID Connect for enkel pålogging, kodesandkassen, tale, ClamAV, Telegram. Hver innstilling er beskrevet i [`.env.example`](.env.example); hemmeligheter kan også gis som filer (`*_FILE`). Modellleverandører, utgående e-post, budsjetter, lagring, personer og tillatelser settes i appen av en administrator.
+
+<!-- from 844b96714c27 -->
+## API og kommandolinje
+
+Alt appen gjør går gjennom et dokumentert HTTP API under `/api/v1`; hver instans serverer OpenAPI-dokumentet sitt på `/api/openapi.json`. Personlige API-tokens lar skript opptre som deg:
+
+```sh
+curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
+```
+
+Fra en terminal på datamaskinen din snakker `bragnan` med assistenten din, sender den det en pipe gir, svarer på spørsmålene dens, og får tilgang til filene, oppgavene og innstillingene dine:
+
+```sh
+journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
+```
+
+Se [Bragnan i en terminal](docs/guide/terminal.md).
+
+Den typede TypeScript-klienten er i [`packages/sdk`](packages/sdk). `bragnan`-kommandoen inne i API-containeren er en annen, og dekker det en operatør trenger: `doctor`, migreringer, oppsettslenker, kontoer, bakgrunnsjobber, nøkkelrotasjon. Se [API-et](docs/reference/api.md) og [bragnan-kommandoen](docs/operations/cli.md).
+
+<!-- from a399e0c7781b -->
+## Feilsøking
+
+- `/opt/bragnan/install.sh status` viser tjenestene, deres helsestatus og hva `bragnan doctor` har funnet.
+- **Helse**-panelet i appen lister opp hver kontroll med hva du bør gjøre med den.
+- `docker compose logs api worker` i installasjonsmappen viser hva tjenestene sier; hemmeligheter vises aldri i logger.
+- `ERR_SSL_PROTOCOL_ERROR` rett etter installasjon: domenet pekte ikke til serveren ennå. Når det gjør det, henter `docker compose restart caddy` i installasjonsmappen sertifikatet med en gang ([DNS-oppføringer](https://docs.bragnan.com/operations/install#dns-records)).
+- Mistet oppsettslenken? `/opt/bragnan/install.sh setup-link` lager en ny, så lenge det ikke finnes noen administrator ennå.
+
+Mer i [Helse](docs/operations/health.md) og [Installasjon](docs/operations/install.md).
+
+<!-- from 86e12a0cd37b -->
+## Sikkerhet og personvern
+
+Bragnan har nøkler til e-posten din, filene dine og pengene dine, så det er bygget defensivt:
+verktøy som som standard nekter tilgang, godkjenning for alt som har en effekt utenfor (med mindre en administrator
+[lar assistenten være fri](docs/guide/autonomy.md)), radnivåsikkerhet, en
+utgangsvakt mot SSRF, konvoluttkryptering for hemmeligheter, ingen Docker-socket for API-en eller
+arbeideren, og en publisert [trusselmodell](docs/security/threat-model.md). Vennligst rapporter
+sårbarheter privat, som beskrevet i [SECURITY.md](SECURITY.md).
+
+<!-- from e56f05a5f7cd -->
+## Dokumentasjon
+
+**<https://docs.bragnan.com>**: installasjon, oppsettsassistenten, veiledninger for hver
+funksjon, modeller og kostnader, sikkerhetskopiering og gjenoppretting, sammenkobling av enheter, skriving av apper, API-et, sikkerhet
+og arkitektur. Kildene ligger i [`docs/`](docs); `make docs-dev` viser dem lokalt.
+
+<!-- from 0d743703ccfd -->
+## Bidra
+
+Feilrapporter, rettelser, oversettelser, dokumentasjon og apper er velkomne. Start med
+[CONTRIBUTING.md](CONTRIBUTING.md); arbeidsreglene for mennesker og kodeagenter finnes i
+[AGENTS.md](AGENTS.md).
+
+```sh
+make setup   # prerequisites, .env with random secrets, JS dependencies
+make dev     # PostgreSQL, then the API, the worker and the web app in watch mode (offline model)
+make dev-vm  # the same in a disposable VM, where real models are allowed
+make test    # Rust and JS tests
+```
+
+Ekte modeller kjøres kun inne i VM-en under utvikling, så en agent som testes handler aldri på din egen
+datamaskin: se [Bidra](docs/contributing.md#real-models-the-dev-vm).
+
+<!-- from 71d533edd1da -->
+## Lisens
+
+Apache-2.0: se [LISENS](LICENSE) og [MERKNAD](NOTICE). Navnet og logoen er dekket av
+[varemerkeretningslinjene](TRADEMARKS.md).

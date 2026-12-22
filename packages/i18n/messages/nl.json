@@ -6641,7 +6641,8 @@
       "trip": "Wat moet ik voorbereiden voor de reis naar Lissabon?",
       "garden": "Vat samen waar het tuinproject staat.",
       "week": "Welke taken staan er deze week op de planning?",
-      "budget": "Wat kost de reis naar Lissabon, afhankelijk van wie er meegaat?"
+      "budget": "Wat kost de reis naar Lissabon, afhankelijk van wie er meegaat?",
+      "orbits": "Laat me zien hoe de aarde en de maan om de zon draaien."
     },
     "plan": {
       "recall": {
@@ -6679,6 +6680,14 @@
       "chart": "Waar het geld naartoe gaat",
       "sharing": "Wat elke persoon betaalt, per groepsgrootte",
       "question": "Welk hotel zal ik in gedachten houden?"
+    },
+    "orbits": {
+      "intro": "Hier is een heel jaar, versneld: druk op play en sleep het tafereel om het van een andere kant te bekijken.",
+      "title": "Een jaar rond de zon",
+      "sun": "Zon",
+      "earth": "Aarde",
+      "moon": "Maan",
+      "scale": "De afmetingen en de afstanden zijn <b>niet op schaal</b>: met de echte zou de aarde te klein zijn om te zien."
     },
     "offlineReply": "Offline testmodel (geen AI-provider verbonden): Ik heb je bericht “{request}” ontvangen. Verbind een modelprovider in Mijn Bragnan <arrow></arrow> Modellen voor echte antwoorden.",
     "install": "Installeer Bragnan",

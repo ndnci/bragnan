@@ -6641,7 +6641,8 @@
       "trip": "¿Qué debo preparar antes del viaje a Lisboa?",
       "garden": "Resume cómo va el proyecto del jardín.",
       "week": "¿Qué tareas vencen esta semana?",
-      "budget": "¿Cuánto costará el viaje a Lisboa, dependiendo de quién venga?"
+      "budget": "¿Cuánto costará el viaje a Lisboa, dependiendo de quién venga?",
+      "orbits": "Muéstrame cómo la Tierra y la Luna se mueven alrededor del Sol."
     },
     "plan": {
       "recall": {
@@ -6679,6 +6680,14 @@
       "chart": "A dónde va el dinero",
       "sharing": "Lo que paga cada persona, según el tamaño del grupo",
       "question": "¿Qué hotel debo tener en cuenta?"
+    },
+    "orbits": {
+      "intro": "Aquí tienes un año entero, acelerado: presiona play y arrastra la escena para verla desde otro lado.",
+      "title": "Un año alrededor del Sol",
+      "sun": "Sol",
+      "earth": "Tierra",
+      "moon": "Luna",
+      "scale": "Los tamaños y las distancias <b>no están a escala</b>: con los reales, la Tierra sería demasiado pequeña para ser vista."
     },
     "offlineReply": "Modelo de prueba sin conexión (no hay ningún proveedor de IA conectado): he recibido tu mensaje “{request}”. Conecta un proveedor en Mi Bragnan <arrow></arrow> Modelos para obtener respuestas reales.",
     "install": "Instalar Bragnan",

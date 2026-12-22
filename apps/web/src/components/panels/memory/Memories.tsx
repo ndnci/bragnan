@@ -402,7 +402,7 @@ function WhyModal({ id, onClose }: { id: string | null; onClose: () => void }) {
           {data.data && data.data.versions.length > 1 && (
             <div className="flex flex-col gap-2">
               <h4 className="m-0 text-xs font-semibold">{t("why.history")}</h4>
-              <ol className="m-0 flex flex-col gap-1 ps-5 text-xs">
+              <ol className="m-0 flex list-decimal flex-col gap-1 ps-5 text-xs">
                 {data.data.versions.map((v) => (
                   <li key={v.id} className={v.superseded_at ? "text-muted line-through" : ""}>
                     {v.content}

@@ -1,10 +1,19 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { expect, test, type Browser, type Locator, type Page } from "@playwright/test";
 import { documentText, replyTo, type DemoTexts } from "../src/components/demo/requests";
-import { ABOUT_ME, CARD, PEOPLE, TASKS, TOPICS } from "./history";
+import type { DemoAccount, RecordedRun } from "../../../packages/demo/src/types";
+import { ABOUT_ME, CARD, LEARNED, PEOPLE, TASKS, TOPICS } from "./history";
 import { fixedIds, type FixedIds } from "./ids";
-import { listen, recordRuns, tour, visitEverything, withLearned, type ViewPath } from "./record";
-import { fixedDates, showFixed } from "./time";
+import {
+  listen,
+  recordRuns,
+  tour,
+  visitEverything,
+  withLearned,
+  withoutOrder,
+  type ViewPath,
+} from "./record";
+import { BROWSER_NOW, fixedDates, showFixed } from "./time";
 
 // Screenshots of the real product, in light and dark, on a fresh demo instance with fictional
 // data. Run through scripts/screenshots.sh (the Screenshots workflow); the pictures go to docs/public/screenshots/.
@@ -22,6 +31,7 @@ const REQUESTS = [
   "Summarise where the garden project stands.",
   "Which tasks are due this week?",
   "What will the trip to Lisbon cost, depending on who comes?",
+  "Show me how the Earth and the Moon move around the Sun.",
 ];
 const { demo } = JSON.parse(readFileSync("../../packages/i18n/messages/en.json", "utf8")) as {
   demo: DemoTexts;
@@ -30,6 +40,9 @@ const { demo } = JSON.parse(readFileSync("../../packages/i18n/messages/en.json",
 const taskIds = new Map<string, string>();
 /** Ids that stay the same from one capture to the next, for what the universe shows (see ids.ts). */
 let ids: FixedIds;
+/** What the static demo keeps: its runs, and the answers of the account with history. */
+/** The account as it was recorded, without the skills it learned (`withLearned`). */
+let recorded: { runs: RecordedRun[]; account: DemoAccount } | undefined;
 
 /**
  * What the offline model does for each request, in order (crates/providers/src/fake.rs): the first
@@ -89,6 +102,9 @@ async function openMenuItem(name: string) {
 async function closeDialogs() {
   for (let i = 0; i < 3 && (await page.getByRole("dialog").count()) > 0; i++)
     await page.keyboard.press("Escape");
+  // Escape belongs to the text in an editor: its window closes with the cross.
+  const cross = page.getByRole("dialog").getByRole("button", { name: "Close", exact: true });
+  if (await cross.count()) await cross.first().click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
 }
 
@@ -103,6 +119,8 @@ async function shoot(name: string, open?: () => Promise<void>) {
     // Under reduced motion the sphere draws a few still frames and the panels open without
     // transitions: let them settle.
     await page.waitForTimeout(1500);
+    // What was opened keeps the keyboard, with a frame around it: right for a person, odd in a picture.
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
     await page.screenshot({ path: `${OUT}/${name}-${theme}.png`, animations: "disabled", caret: "hide" });
     await closeDialogs();
   }
@@ -220,11 +238,8 @@ test("a fresh instance with fictional data", async () => {
     nodes: { id: string; kind: string; label: string }[];
   };
   ids = fixedIds(nodes);
-  await showFixed(page, fixedDates(shown), ids);
-});
-
-test("presence", async () => {
-  await shoot("presence");
+  const dates = fixedDates(shown);
+  await showFixed(page, (s) => dates(withoutOrder(s)), ids);
 });
 
 test("tasks", async () => {
@@ -331,7 +346,8 @@ test("the static demo's recording", async ({ browser }) => {
   const lived = await signedIn(browser, { email, password });
   const stopLived = listen(lived.page);
   await visitEverything(lived.page);
-  const livedAccount = withLearned(await stopLived(), recordedAt);
+  const livedAsIs = await stopLived();
+  const livedAccount = withLearned(livedAsIs, recordedAt);
 
   // A person invited a moment ago: the first visit, with the setup assistant.
   const invitation = (await api("POST", "/invitations", { email: "sam@example.test" })) as { link: string };
@@ -365,4 +381,195 @@ test("the static demo's recording", async ({ browser }) => {
   const runs = await recordRuns(lived.page.request, lived.csrf, asked);
   const data = { version: 1, recordedAt, accounts: { fresh: freshAccount, lived: livedAccount }, runs };
   writeFileSync(out!, ids.shown(JSON.stringify(data)));
+  recorded = { runs, account: livedAsIs };
+});
+
+/**
+ * The address of a recorded request, whose answer is the one of the demo: the offline model answers
+ * nothing worth a picture. These pictures come last, so that Activity and the demo have each request once.
+ */
+async function answered(name: keyof typeof demo.requests, view = "") {
+  test.skip(!recorded, "DEMO_DATA is not set");
+  const { created, events } = recorded!.runs.find((r) => r.request === demo.requests[name])!;
+  const { id } = (JSON.parse(created) as { run: { id: string } }).run;
+  await page.route(`**/api/v1/runs/${id}/events/stream*`, (route) =>
+    route.fulfill({ contentType: "text/event-stream", body: events }),
+  );
+  return `/requests/${id}${view}`;
+}
+
+test("presence", async () => {
+  const address = await answered("budget");
+  await shoot("presence", async () => {
+    await page.goto(address);
+    await expect(page.getByTestId("answer-card").getByRole("slider").first()).toBeVisible();
+  });
+});
+
+test("a whole answer", async () => {
+  const address = await answered("budget", "/answer");
+  await shoot("answer", async () => {
+    await page.goto(address);
+    await expect(page.getByTestId("answer-full").getByRole("table").first()).toBeVisible();
+  });
+});
+
+test("the steps of a request", async () => {
+  const address = await answered("trip", "/details");
+  await shoot("steps", async () => {
+    await page.goto(address);
+    await expect(page.getByRole("dialog").getByText(demo.plan.recall!.title).first()).toBeVisible();
+    // The plan at the top, then the map of what was done.
+    const plan = page.getByRole("dialog").getByRole("region", { name: "Plan" });
+    await plan.evaluate((e) => {
+      // Below the title of the window, which stays in place.
+      e.style.scrollMarginTop = "72px";
+      e.scrollIntoView({ block: "start" });
+    });
+  });
+});
+
+/** Moves a scene on: it never starts by itself. */
+async function moveTo(part: number, scene: Locator) {
+  const moment = scene.getByRole("slider", { name: "Moment of the scene" });
+  await expect(moment).toBeVisible();
+  const track = (await moment.locator("xpath=ancestor::*[contains(@class,'Slider-root')]").boundingBox())!;
+  await page.mouse.click(track.x + track.width * part, track.y + track.height / 2);
+}
+
+test("an answer in 3D", async () => {
+  const address = await answered("orbits", "/answer");
+  await shoot("scene", async () => {
+    await page.goto(address);
+    // The Earth beside the Sun, neither before nor behind it.
+    await moveTo(0.13, page.getByTestId("answer-full"));
+  });
+});
+
+test("the memory map", async () => {
+  await shoot("graph", async () => {
+    await page.goto("/memory/graph");
+    await expect(page.getByRole("dialog")).toBeVisible();
+  });
+});
+
+test("skills it learned", async () => {
+  test.skip(!recorded, "DEMO_DATA is not set");
+  const path = "GET /api/v1/skills";
+  const { body } = withLearned(recorded!.account, new Date(BROWSER_NOW).toISOString()).responses[path]!;
+  await page.route("**/api/v1/skills", (route) =>
+    route.fulfill({ contentType: "application/json", body: ids.shown(body) }),
+  );
+  await shoot("skills", async () => {
+    await page.goto("/skills/learned");
+    await expect(page.getByRole("dialog").getByText(LEARNED.project.name).first()).toBeVisible();
+  });
+});
+
+test("what it may do alone, and the apps one writes to it from", async () => {
+  // No chat app is set up here: these are, for the picture.
+  const linked = [
+    { channel: "telegram", display_name: "@alex_demo", days: 40 },
+    { channel: "whatsapp", display_name: "Alex", days: 12 },
+    { channel: "signal", display_name: "Alex", days: 3 },
+  ];
+  await page.route("**/api/v1/chats/channels", async (route) => {
+    const response = await route.fetch();
+    const apps = (await response.json()) as { id: string; configured: boolean; address: string | null }[];
+    const on = apps.map((a) => (linked.some((l) => l.channel === a.id) ? { ...a, configured: true } : a));
+    await route.fulfill({ response, json: on });
+  });
+  await page.route("**/api/v1/chats", (route) =>
+    route.fulfill({
+      json: {
+        links: linked.map(({ days, ...link }, i) => ({
+          ...link,
+          id: `0197a000-0000-7000-8000-0000000000c${i}`,
+          approvals: true,
+          created_at: new Date(BROWSER_NOW - days * 86_400_000).toISOString(),
+        })),
+      },
+    }),
+  );
+  for (const [name, address] of [
+    ["autonomy", "/admin/autonomy"],
+    ["chats", "/account/chats"],
+  ] as const)
+    await shoot(name, async () => {
+      await page.goto(address);
+      await expect(page.getByRole("dialog").getByRole("tabpanel")).toBeVisible();
+    });
+});
+
+/** A file worth colours: what the trip costs, as in the answer. */
+const PROGRAM = `# What the trip to Lisbon costs, by number of people.
+from math import ceil
+
+TRAIN = 68
+MEALS = 32
+VISITS = 9
+
+
+def cost(people: int, nights: int, room: int = 72) -> int:
+    """Two people share a room."""
+    rooms = ceil(people / 2) * nights * room
+    days = people * nights * (MEALS + VISITS)
+    return people * TRAIN + rooms + days
+
+
+for people in range(1, 7):
+    total = cost(people, nights=4)
+    print(f"{people} people: {total} EUR, {total / people:.0f} each")
+`;
+
+test("a file being edited", async () => {
+  const csrf = (await page.context().cookies()).find((c) => c.name === "bragnan_csrf")?.value ?? "";
+  const res = await page.request.post("/api/v1/files/upload?name=lisbon-costs.py", {
+    data: Buffer.from(PROGRAM),
+    headers: { "x-csrf-token": csrf, "content-type": "application/octet-stream" },
+  });
+  expect(res.ok(), `upload: ${res.status()}`).toBeTruthy();
+  const { id } = (await res.json()) as { id: string };
+  await shoot("editor", async () => {
+    await page.goto(`/files/${id}/edit`);
+    await expect(page.getByRole("dialog").getByRole("textbox", { name: /lisbon-costs\.py/ })).toBeVisible();
+  });
+});
+
+// What a robot learned in fifteen minutes on four processors: the simulator is not installed here, so
+// walker.json keeps what a real training gave.
+test("a robot that learned to walk", async () => {
+  const { report, scene } = JSON.parse(readFileSync("screenshots/walker.json", "utf8")) as {
+    report: { curve: number[][] };
+    scene: unknown;
+  };
+  const { curve, ...measured } = report;
+  const [id, played] = ["0197a000-0000-7000-8000-00000000000a", "0197a000-0000-7000-8000-00000000000b"];
+  const robot = {
+    id,
+    name: "Two legs",
+    task: "walk",
+    minutes: 15,
+    varied: false,
+    status: "ready",
+    part: 4,
+    parts: 4,
+    curve,
+    report: measured,
+    scene_file_id: played,
+    policy_file_id: null,
+    error: null,
+    created_at: new Date(BROWSER_NOW - 20 * 60_000).toISOString(),
+    finished_at: new Date(BROWSER_NOW - 4 * 60_000).toISOString(),
+  };
+  await page.route(/\/api\/v1\/robots(\/[^/]+)?$/, (route) =>
+    route.fulfill({
+      json: route.request().url().endsWith("/robots") ? { missing: null, robots: [robot] } : robot,
+    }),
+  );
+  await page.route(`**/api/v1/files/${played}/content*`, (route) => route.fulfill({ json: scene }));
+  await shoot("training", async () => {
+    await page.goto(`/account/training/robots/${id}`);
+    await moveTo(0.4, page.getByRole("dialog"));
+  });
 });

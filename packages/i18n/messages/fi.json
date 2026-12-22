@@ -6641,7 +6641,8 @@
       "trip": "Mitä minun pitäisi valmistella ennen Lissabonin matkaa?",
       "garden": "Tee yhteenveto puutarhaprojektin tilanteesta.",
       "week": "Mitkä tehtävät erääntyvät tällä viikolla?",
-      "budget": "Paljonko Lissabonin matka maksaa riippuen siitä, kuka tulee?"
+      "budget": "Paljonko Lissabonin matka maksaa riippuen siitä, kuka tulee?",
+      "orbits": "Näytä minulle, miten Maa ja Kuu liikkuvat Auringon ympäri."
     },
     "plan": {
       "recall": {
@@ -6679,6 +6680,14 @@
       "chart": "Mihin rahat menevät",
       "sharing": "Mitä kukin maksaa ryhmäkoon mukaan",
       "question": "Mikä hotelli kannattaa pitää mielessä?"
+    },
+    "orbits": {
+      "intro": "Tässä on koko vuosi nopeutettuna: paina toistoa ja vedä kohtaus nähdäksesi sen toiselta puolelta.",
+      "title": "Yksi vuosi Auringon ympäri",
+      "sun": "Aurinko",
+      "earth": "Maa",
+      "moon": "Kuu",
+      "scale": "Koot ja etäisyydet <b>eivät ole mittakaavassa</b>: todellisilla mitoilla Maa olisi liian pieni nähtäväksi."
     },
     "offlineReply": "Offline-testimalli (yhtään tekoälypalvelua ei ole yhdistetty): Vastaanotettu viestisi “{request}”. Yhdistä mallipalvelu kohdassa Oma Bragnan <arrow></arrow> Mallit saadaksesi oikeita vastauksia.",
     "install": "Asenna Bragnan",

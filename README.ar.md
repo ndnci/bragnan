@@ -1,0 +1,261 @@
+<div dir="rtl">
+
+<!-- from b6e8d801cbc9 -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
+    <img src="docs/assets/brand/wordmark-light.png" alt="Bragnan — ذكاؤك الخاص" width="520">
+  </picture>
+</p>
+
+<p align="center">
+  <strong>ليس مجرد دردشة أخرى. بل ذكاؤك الخاص.</strong><br>
+  مساعد خاص بذاكرة وملفات ومهام وبريد وصوت وتطبيقات، يعمل على خادمك
+  مع نماذج اللغة التي تختارها.
+</p>
+
+<!-- languages -->
+<p align="center">
+  <a href="README.md">English</a> ·
+  <a href="README.fr.md">Français</a> ·
+  <a href="README.es.md">Español</a> ·
+  <a href="README.it.md">Italiano</a> ·
+  <a href="README.de.md">Deutsch</a> ·
+  <a href="README.nl.md">Nederlands</a> ·
+  <a href="README.pt.md">Português</a> ·
+  <a href="README.sv.md">Svenska</a> ·
+  <a href="README.da.md">Dansk</a> ·
+  <a href="README.nb.md">Norsk bokmål</a> ·
+  <a href="README.fi.md">Suomi</a> ·
+  <a href="README.zh.md">中文</a> ·
+  <a href="README.ja.md">日本語</a> ·
+  <a href="README.ko.md">한국어</a> ·
+  <strong>العربية</strong> ·
+  <a href="README.hi.md">हिन्दी</a> ·
+  <a href="README.az.md">Azərbaycan</a> ·
+  <a href="README.hy.md">Հայերեն</a> ·
+  <a href="README.ka.md">ქართული</a> ·
+  <a href="README.tr.md">Türkçe</a> ·
+  <a href="README.ru.md">Русский</a> ·
+  <a href="README.uk.md">Українська</a>
+</p>
+<!-- /languages -->
+
+<p align="center">
+  <a href="https://github.com/ndnci/bragnan/actions/workflows/ci.yml"><img src="https://github.com/ndnci/bragnan/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/ndnci/bragnan/releases"><img src="https://img.shields.io/github/v/release/ndnci/bragnan?include_prereleases&color=6d4fd8" alt="إصدار"></a>
+  <a href="https://github.com/ndnci/bragnan/pkgs/container/bragnan-server"><img src="https://img.shields.io/badge/ghcr.io-ndnci%2Fbragnan--server-6d4fd8" alt="صور الحاويات"></a>
+  <a href="https://docs.bragnan.com"><img src="https://img.shields.io/badge/docs-docs.bragnan.com-6d4fd8" alt="التوثيق"></a>
+  <a href="https://docs.bragnan.com/demo/"><img src="https://img.shields.io/badge/demo-try%20it-6d4fd8" alt="جرب العرض التوضيحي"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-6d4fd8" alt="رخصة Apache-2.0"></a>
+</p>
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-light.png" alt="الشاشة الرئيسية لـ Bragnan" width="100%"></picture></a>
+</p>
+
+---
+
+Bragnan هو مساعد تستضيفه بنفسك. يتذكر ما يهمك، ويعمل مع ملفاتك ومهامك وتقويمك وبريدك، ويستأذن قبل أن يفعل أي شيء له تأثير خارجي. يعمل على خادم Linux واحد باستخدام Docker، ويحتفظ ببياناتك في PostgreSQL والحجوم الخاصة بك، ويتواصل مع مزودي النماذج التي توصلها به: المستضافة بمفاتيحك الخاصة، أو Ollama على أجهزتك الخاصة. لا يرسل أي شيء عنك أو عن نسختك إلى من يصنعونه.
+
+<!-- from a87c3da18d78 -->
+## بدء سريع
+
+**[جرّب العرض التوضيحي](https://docs.bragnan.com/demo/)** أولاً في متصفحك: واجهة حقيقية ببيانات وهمية، لا حاجة لتثبيت أي شيء.
+
+**لا ترغب في تشغيل خادم؟** [Bragnan Cloud](https://www.bragnan.com) هو الاستضافة المُدارة لهذا البرنامج مفتوح المصدر نفسه: مُثبّت ومُحدّث ومدعوم بالنسخ الاحتياطي نيابة عنك. تبقى الاستضافة الذاتية مجانية وكاملة؛ لا يعتمد أي شيء في هذا المستودع على الخدمة المُدارة.
+
+**جرّبه بأمر واحد** باستخدام Docker على أي جهاز: PostgreSQL، واجهة API، العامل، وتطبيق الويب في حاوية واحدة، كل شيء في مجلد واحد.
+
+```sh
+docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
+```
+
+ثم افتح `http://localhost:3000`. اطلع على [كل شيء في حاوية واحدة](docs/operations/all-in-one.md).
+
+**على خادم، مع نطاقك الخاص وHTTPS:**
+
+```sh
+curl -fsSL https://get.bragnan.com | sudo bash
+```
+
+<details><summary>get.bragnan.com لا يستجيب؟</summary>
+
+نفس المُثبّت، مباشرة من أحدث إصدار على GitHub:
+
+```sh
+curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
+```
+
+get.bragnan.com يعيد التوجيه فقط إلى ذلك الملف، والمُثبّت يتحقق من نفسه مقابل ملف `SHA256SUMS` الخاص بالإصدار على أي حال.
+</details>
+
+يسأل المُثبّت عن النطاق، ويتحقق من الجهاز، ويعرض تثبيت Docker إذا كان مفقودًا، ويُثبّت بجانب أي شيء يعمل بالفعل هناك، ويحصل على شهادة، وينشئ أول مسؤول، وينتهي بالعنوان الذي يجب فتحه. هل تفضل التحقق قبل التشغيل؟ يوضح [دليل التثبيت](https://docs.bragnan.com/operations/install) كيفية التحقق من البرنامج النصي وتوقيعه أولاً، وكل خيار (`check` يفحص فقط؛ `--dry-run` يُظهر ما سيفعله).
+
+| | حاوية واحدة | المُثبّت |
+|---|---|---|
+| المتطلبات | أي محرك حاويات | Linux، Docker مع Compose (مُقدّم) |
+| HTTPS | وكيلك أو منصتك | Caddy، أو وكيلك |
+| صندوق الرمل للمتصفح، المتصفح، الصوت | لا | نعم |
+| الخدمات مُحصّنة واحدة تلو الأخرى | لا | نعم |
+
+قوالب لـ **Coolify** و **Dokploy** و **OpenShip** موجودة في
+[`deploy/platforms`](deploy/platforms): اطلع على [دليل المنصات](docs/operations/platforms.md).
+
+في حالة السكون، تستهلك الخدمات الأربع حوالي 150 ميجابايت من الذاكرة معًا؛ اطلع على [استخدام الموارد](docs/operations/resources.md) لقياسات في حالة السكون وتحت الحمل.
+
+<!-- from 1f497189a5c1 -->
+## ما يفعله
+
+- **ذاكرة تراها.** ما يتعلمه يُصنف تحت مواضيع ومشاريع، مع مصدر المعلومة. تصححه، تصدره أو تجعله ينسى؛ الوضع الخاص يمنعه من التعلم.
+- **عمل بموافقة.** مهام مع لوحة وتقويم، أتمتة بجدول زمني، عند أحداث أو عبر webhooks موقعة، حسابات بريد، ملفات بإصدارات، روابط مشاركة ومحرر للنصوص والكود. أي شيء له تأثير خارجي (إرسال، حذف، إنفاق) ينتظر قرارك.
+- **أي نموذج، ميزانيات حقيقية.** OpenAI، Anthropic، Gemini، Mistral، DeepSeek، Grok، بوابات مثل OpenRouter و Vercel AI Gateway، عشرات مستضيفي النماذج المفتوحة، أي خادم متوافق مع OpenAI، أو Ollama. نماذج احتياطية، أسعار تحددها أنت، وحدود إنفاق تُفحص في قاعدة البيانات قبل كل استدعاء.
+- **نماذج تدربها بنفسك.** نموذج صغير على أحد جداولك، يقرر أولاً إن كان أفضل من التخمين؛ نموذج لغوي يُدرّب على مهمة واحدة من أمثلة صححتها أنت؛ روبوت يتعلم المشي في محاكاة. الثلاثة من شاشة، أو بطلب.
+- **أو نماذج على أجهزتك الخاصة.** بزر واحد، يقوم المسؤول بتحميل نماذج تعمل على الخادم: نصوص، صور، فيديو، موسيقى، كلام. كل نموذج يخبرك إن كان جهازك قادراً على تشغيله. اختياري، وغائب حتى تطلبه.
+- **كل خطوة مرئية.** كل طلب هو تشغيلة تتدفق خطواتها مباشرة وتبقى في النشاط، كخريطة أو خط زمني، مع النموذج، الرموز والتكلفة لكل خطوة.
+- **خزنة.** تسجيلات الدخول، مفاتيح API، ملاحظات ورموز لمرة واحدة، مشفرة بمفتاح المثيل، يستخدمها المساعد عبر وسيط لا يُظهر له السر أبداً.
+- **صندوق رمل ومتصفح.** الكود يعمل في حاويات مقفلة؛ المتصفح يعمل هناك أيضاً، ويمكنك تولي التحكم من عرض مباشر لتسجيل الدخول.
+- **تطبيقات و MCP.** تطبيقات WebAssembly موقعة بأذونات وسجلات مراجعة، SDK بلغة Rust، تطبيقات يكتبها ويختبرها لك المساعد، وخوادم MCP عبر HTTP أو stdio.
+- **إجابات تراها وتستخدمها.** مرتبة في بطاقة، مع رسوم بيانية، جداول، خرائط ومخططات، وأشرطة تمرير، نماذج وخيارات تجيب بضغطة. جزء، روبوت أو حركة محاكاة تظهر في 3D، للتدوير وإعادة التشغيل. اسأل عدة أشياء في وقت واحد: كل موضوع له بطاقته بجانب الكرة.
+- **يعرف نفسه.** اسأل ما يمكن أن يفعله Bragnan: سيقول ما هو جاهز، ما هو معطل وكيفية الحصول عليه، وإجاباته ترتبط بشاشات التطبيق. المسؤولون يغيرون الإعدادات بالسؤال.
+- **يتعلم من عمله.** بعد طلب صعب يحتفظ بما نجح كمهارة ويصحح المهارة التي أخطأته. التغييرات تُطبق تلقائياً أو تنتظرك، كما تختار، وأي نص سابق يمكن استعادته.
+- **بحث عميق، ضمن ميزانية.** يبحث في الويب والأوراق العلمية، يقرأ PDF ومستندات المكتب، يرسل مساعدين جنباً إلى جنب ويقدم تقارير أثناء العمل؛ كل طلب يمكن أن يكون له ميزانيته ووقته الخاصان، يتغيران أثناء التشغيل. مجموعات العلوم (بيانات، R، CAD، كيمياء، أحياء…) تزود ورشته بأدوات المجال.
+- **أدوار واستقلالية.** الأدوار تحدد ما يمكن لكل شخص فعله وإنفاقه؛ ثلاثة أوضاع، من الحذر إلى الحر، تحدد مقدار ما يمكن للمساعد فعله دون سؤال، وكل شيء يبقى قابلاً للتعديل.
+- **في كل مكان أنت فيه.** تطبيق الويب، تطبيق هاتف، إضافة متصفح وأمر للطرفية، متصلة مباشرة بمثيلك؛ 22 تطبيق دردشة، من Telegram، WhatsApp، Signal، Slack، Teams و Matrix إلى IRC، XMPP، LINE، Zalo، Feishu و DingTalk؛ إشعارات في ntfy، Gotify، Pushover أو webhook موقع خاص بك؛ صوت في المتصفح أو على الخادم. بـ 22 لغة، من الإنجليزية إلى العربية، الصينية والأوكرانية.
+- **مبني للتشغيل.** مركز صحي، إحصائيات، مقاييس Prometheus، إشعارات تحديث موقعة، نسخ احتياطية مشفرة واستعادة آمنة.
+
+<!-- from c365463f67ce -->
+## لقطات الشاشة
+
+لقطات شاشة حقيقية من نسخة تجريبية جديدة ببيانات وهمية، تُلتقط مع كل إصدار جديد
+(باستخدام `make screenshots` محلياً). تتبع سمة GitHub الخاصة بك؛ اضغط على أي صورة لعرضها بالحجم الكامل.
+
+<table>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png" alt="مهام على لوحة"></picture></a><p align="center"><sub><b>المهام</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png">فاتح</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-dark.png">داكن</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png" alt="ما يعرفه الوكيل"></picture></a><p align="center"><sub><b>الذاكرة</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png">فاتح</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-dark.png">داكن</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png" alt="النشاط: عمليات سابقة وخطواتها"></picture></a><p align="center"><sub><b>النشاط</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png">فاتح</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-dark.png">داكن</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png" alt="الإحصائيات: الرموز والعمليات والتكاليف"></picture></a><p align="center"><sub><b>الإحصائيات</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png">فاتح</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-dark.png">داكن</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png" alt="إجابة تحتوي على أشرطة تمرير ورسم بياني وجدول"></picture></a><p align="center"><sub><b>إجابات قابلة للاستخدام</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png">فاتح</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-dark.png">داكن</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png" alt="إجابة ثلاثية الأبعاد: الأرض والقمر حول الشمس"></picture></a><p align="center"><sub><b>إجابات ثلاثية الأبعاد</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png">فاتح</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-dark.png">داكن</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png" alt="تفاصيل طلب: خطته وإجراءاته"></picture></a><p align="center"><sub><b>كل خطوة من الطلب</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png">فاتح</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-dark.png">داكن</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png" alt="خريطة الذاكرة"></picture></a><p align="center"><sub><b>خريطة الذاكرة</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png">فاتح</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-dark.png">داكن</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png" alt="المهارات التي تعلمها المساعد"></picture></a><p align="center"><sub><b>ما تعلمه</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png">فاتح</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-dark.png">داكن</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png" alt="روبوت تعلم المشي في محاكاة"></picture></a><p align="center"><sub><b>نماذج تدربها</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png">فاتح</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-dark.png">داكن</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png" alt="ملف يتم تحريره"></picture></a><p align="center"><sub><b>ملفات للتحرير</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png">فاتح</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png">داكن</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png" alt="ثلاثة أوضاع للاستقلالية"></picture></a><p align="center"><sub><b>بحرية تختارها</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png">فاتح</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png">داكن</a></sub></p></td>
+  </tr>
+</table>
+
+<!-- from f75a4fbba842 -->
+## كيف يتكامل
+
+```mermaid
+flowchart LR
+  subgraph clients[Clients]
+    web[Web app]
+    phone[Phone app]
+    ext[Browser extension]
+    cli[Terminal and scripts]
+  end
+  web -->|/api| api
+  phone -->|paired, bragnan/1| api
+  ext -->|paired, bragnan/1| api
+  cli -->|API token| api
+  api[bragnan-api<br/>REST, SSE, discovery] <--> db[(PostgreSQL<br/>row-level security, pgvector)]
+  worker[bragnan-worker<br/>runs, jobs, automations] <--> db
+  worker -->|egress guard| out[Model providers, mail,<br/>push, object storage]
+  worker --> sandbox[bragnan-sandbox<br/>one container per run]
+  worker --> voice[bragnan-voice<br/>speech, no route out]
+```
+
+قاعدة كود Rust واحدة مبنية كعدة عمليات حول PostgreSQL، قاعدة البيانات الوحيدة: API،
+وعامل للمهام الدائمة، وخدمات اختيارية للـ sandbox والـ voice. يتم فصل المستأجرين ومساحات العمل
+بواسطة أمان على مستوى الصف في قاعدة البيانات؛ كل طلب صادر يمر عبر حارس
+خروج واحد. اقرأ [نظرة عامة على الهندسة المعمارية](docs/architecture/overview.md) و
+[القرارات](docs/architecture/adr/README.md).
+
+<!-- from 0afe5135f019 -->
+## التهيئة
+
+يكتب المثبّت ملف `.env` بجانب `compose.yml` مع أسرار عشوائية والعنوان الذي أدخلته. كل شيء آخر اختياري ويمكن إضافته لاحقًا: OpenID Connect للدخول الموحّد، وصندوق الرمل للكود، والصوت، وClamAV، وتيليغرام. كل إعداد موصوف في [`.env.example`](.env.example); يمكن أيضًا تقديم الأسرار كملفات (`*_FILE`). مزوّدو النماذج، والبريد الإلكتروني الصادر، والميزانيات، والتخزين، والأشخاص، والأذونات يتم تعيينها في التطبيق بواسطة مسؤول.
+
+<!-- from 844b96714c27 -->
+## واجهة برمجة التطبيقات وسطر الأوامر
+
+كل ما يفعله التطبيق يتم عبر واجهة HTTP موثقة تحت `/api/v1`؛ كل خادم يقدم مستند OpenAPI الخاص به على `/api/openapi.json`. تسمح رموز API الشخصية للنصوص البرمجية بالعمل نيابة عنك:
+
+```sh
+curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
+```
+
+من خلال الطرفية في حاسوبك، يتحدث `bragnan` مع مساعدك، ويرسل له ما يمرره الأنبوب، ويجيب على أسئلته، ويصل إلى ملفاتك ومهامك وإعداداتك:
+
+```sh
+journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
+```
+
+انظر [Bragnan في الطرفية](docs/guide/terminal.md).
+
+عميل TypeScript ذو الأنواع موجود في [`packages/sdk`](packages/sdk). أمر `bragnan` داخل حاوية API هو أمر آخر، ويغطي ما يحتاجه المشغل: `doctor`، الترحيلات، روابط الإعداد، الحسابات، المهام الخلفية، تدوير المفاتيح. انظر [واجهة برمجة التطبيقات](docs/reference/api.md) و[أمر bragnan](docs/operations/cli.md).
+
+<!-- from a399e0c7781b -->
+## استكشاف الأخطاء وإصلاحها
+
+- يُظهر الأمر `/opt/bragnan/install.sh status` الخدمات وحالتها الصحية وما وجده `bragnan doctor`.
+- لوحة **Health** في التطبيق تسرد كل فحص مع ما يجب فعله حياله.
+- الأمر `docker compose logs api worker` في دليل التثبيت يعرض ما تقوله الخدمات؛ الأسرار لا تظهر أبدًا في السجلات.
+- ظهور خطأ `ERR_SSL_PROTOCOL_ERROR` بعد التثبيت مباشرة: يعني أن النطاق لم يُوجّه إلى الخادم بعد. بمجرد توجيهه، استخدم `docker compose restart caddy` في دليل التثبيت للحصول على الشهادة فورًا ([سجلات DNS](https://docs.bragnan.com/operations/install#dns-records)).
+- فقدت رابط الإعداد؟ استخدم `/opt/bragnan/install.sh setup-link` لإصدار رابط جديد، طالما لا يوجد مسؤول بعد.
+
+المزيد في [Health](docs/operations/health.md) و [Installing](docs/operations/install.md).
+
+<!-- from 86e12a0cd37b -->
+## الأمان والخصوصية
+
+يحتفظ Bragnan بمفاتيح بريدك الإلكتروني وملفاتك وأموالك، لذا فهو مبني على مبدأ الدفاع:
+أدوات تمنع الوصول افتراضيًا، موافقات لأي إجراء له تأثير خارجي (إلا إذا ترك المسؤول
+[المساعد حرًا](docs/guide/autonomy.md))، أمان على مستوى الصفوف،
+حارس خروج ضد هجمات SSRF، تشفير مغلف للأسرار، عدم وجود مقبس Docker لواجهة API أو
+العامل، ونموذج [تهديد منشور](docs/security/threat-model.md). يُرجى الإبلاغ عن الثغرات
+بشكل خاص، كما هو موضح في [SECURITY.md](SECURITY.md).
+
+<!-- from e56f05a5f7cd -->
+## التوثيق
+
+**<https://docs.bragnan.com>**: التثبيت، مساعد الإعداد، أدلة لكل ميزة، النماذج والتكاليف، النسخ الاحتياطي والاستعادة، إقران الأجهزة، كتابة التطبيقات، API، الأمان والبنية. المصادر موجودة في [`docs/`](docs)؛ `make docs-dev` يعرضها محليًا.
+
+<!-- from 0d743703ccfd -->
+## المساهمة
+
+نرحب بتقارير الأخطاء، والإصلاحات، والترجمات، والوثائق، والتطبيقات. ابدأ بـ
+[CONTRIBUTING.md](CONTRIBUTING.md)؛ قواعد العمل للأشخاص وعوامل البرمجة موجودة في
+[AGENTS.md](AGENTS.md).
+
+```sh
+make setup   # prerequisites, .env with random secrets, JS dependencies
+make dev     # PostgreSQL, then the API, the worker and the web app in watch mode (offline model)
+make dev-vm  # the same in a disposable VM, where real models are allowed
+make test    # Rust and JS tests
+```
+
+النماذج الحقيقية تعمل في بيئة التطوير فقط داخل الجهاز الافتراضي، لذا فإن العامل قيد الاختبار لا يتصرف أبدًا على جهازك الشخصي: راجع [المساهمة](docs/contributing.md#real-models-the-dev-vm).
+
+<!-- from 71d533edd1da -->
+## الترخيص
+
+Apache-2.0: انظر [LICENSE](LICENSE) و [NOTICE](NOTICE). الاسم والشعار يخضعان لـ
+[سياسة العلامات التجارية](TRADEMARKS.md).
+
+</div>

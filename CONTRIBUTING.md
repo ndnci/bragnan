@@ -74,8 +74,12 @@ Using AI tools is welcome. Say how you used them, so that reviewers know what to
 
 ## Translations
 
-Catalogs live in `packages/i18n/messages/{en,fr,it,es,de}.json`. Keep placeholders such as
+Catalogs live in `packages/i18n/messages`, one file per language. Keep placeholders such as
 `{name}` unchanged; the i18n tests check that every language has every key.
+
+The README is translated too (`README.fr.md` and the others), by a model: a correction by somebody who speaks
+the language is welcome, straight in the file. Write in `README.md` first; a line before each section says
+which English it was made from, and `node scripts/translate-readme.mjs` redoes only what is behind.
 
 ## License
 

@@ -547,7 +547,7 @@ export function AutomationEditor({
             {shown.next_runs.length === 0 ? (
               <p className="m-0 text-xs">{t("preview.none")}</p>
             ) : (
-              <ol className="m-0 flex flex-col gap-1 ps-4 text-xs">
+              <ol className="m-0 flex list-decimal flex-col gap-1 ps-4 text-xs">
                 {shown.next_runs.map((r) => (
                   <li key={r}>
                     {format.dateTime(new Date(r), {
