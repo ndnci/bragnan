@@ -36,6 +36,13 @@ its Conventional Commits.
 - **First name and last name are apart.** Bragnan calls you by the first. Existing names are split at the first space, without losing
   anything: correct yours in **My Bragnan → Profile** if needed. The last name is optional.
 
+### Invitations
+- **Bragnan sends the invitation by email**, when the server has an outgoing email. You still see the link, to give it yourself.
+- **Send again** and **New link**, beside each waiting invitation. A link could not be shown twice, so a lost one meant inviting the
+  person all over again.
+- Each waiting invitation says what the person joins, until when, and whether it was sent by email. The form says why your personal space is
+  not in the list, and takes you to a new shared space.
+
 ### Approvals
 - **Similar requests come together**: five pages to open make one card, to answer at once or one by one. They came one after the other,
   and Bragnan stopped at each.

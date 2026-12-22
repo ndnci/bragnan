@@ -25,6 +25,17 @@ pub struct Texts {
     /// The test email of Administration, Outgoing email.
     pub outgoing_title: &'static str,
     pub outgoing_body: &'static str,
+    /// The email of an invitation. `{name}`: who invites; `{space}`: the shared space it is for.
+    pub invitation_title: &'static str,
+    pub invitation_body: &'static str,
+    pub invitation_space_title: &'static str,
+    pub invitation_space_body: &'static str,
+    /// Before the link, on a line of its own.
+    pub invitation_link: &'static str,
+    /// `{days}`
+    pub invitation_days: &'static str,
+    /// `{name}`
+    pub invitation_footer: &'static str,
     /// `{version}`
     pub update_title: &'static str,
     pub update_body: &'static str,

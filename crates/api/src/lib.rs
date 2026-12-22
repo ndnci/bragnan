@@ -409,6 +409,7 @@ pub fn router(state: AppState) -> Router {
             get(routes::invitations::list_sent).post(routes::invitations::create),
         )
         .route("/invitations/{id}", delete(routes::invitations::revoke))
+        .route("/invitations/{id}/link", post(routes::invitations::renew))
         .route("/invitations/preview", post(routes::invitations::preview))
         .route("/invitations/accept", post(routes::invitations::accept_new))
         .route("/me/invitations", get(routes::invitations::list_mine))

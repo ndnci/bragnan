@@ -253,6 +253,7 @@ use crate::{error, routes};
         routes::invitations::list_sent,
         routes::invitations::list_mine,
         routes::invitations::revoke,
+        routes::invitations::renew,
         routes::invitations::accept_mine,
         routes::invitations::preview,
         routes::invitations::accept_new,

@@ -9,7 +9,9 @@ use axum_extra::extract::cookie::CookieJar;
 use bragnan_core::access::Capability;
 use bragnan_core::{Error, ErrorKind};
 use bragnan_identity::PersonName;
-use bragnan_identity::invitations::{self, NewAccount, Role};
+use bragnan_identity::invitations::{self, NewAccount, NewInvitation, Role};
+use bragnan_identity::session::AuthContext;
+use bragnan_notify::email::{Mailer, SmtpMailer};
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 use uuid::Uuid;
@@ -41,6 +43,9 @@ pub struct InvitationDto {
     pub expires_at: String,
     #[schema(value_type = String, format = DateTime)]
     pub created_at: String,
+    /// When its link was last sent by email.
+    #[schema(value_type = Option<String>, format = DateTime)]
+    pub emailed_at: Option<String>,
 }
 
 impl From<invitations::Invitation> for InvitationDto {
@@ -55,6 +60,7 @@ impl From<invitations::Invitation> for InvitationDto {
             invited_by_name: i.invited_by_name,
             expires_at: rfc3339(i.expires_at),
             created_at: rfc3339(i.created_at),
+            emailed_at: i.emailed_at.map(rfc3339),
         }
     }
 }
@@ -73,6 +79,9 @@ pub struct CreateRequest {
     /// By default: member, or the inviter's own role when it allows less.
     #[serde(default)]
     pub account_role_id: Option<Uuid>,
+    /// Also send the link to the person, from the instance's outgoing email.
+    #[serde(default)]
+    pub send_email: bool,
 }
 
 #[derive(Serialize, ToSchema)]
@@ -81,6 +90,108 @@ pub struct NewInvitationDto {
     pub invitation: InvitationDto,
     /// Send this link to the person. It works once, for 7 days.
     pub link: String,
+    /// What became of the email, when one was asked for. The link works whether it left or not.
+    pub email: Option<InvitationEmail>,
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct InvitationEmail {
+    /// The mail server took the message.
+    pub sent: bool,
+    /// Why not: `unavailable` (the instance cannot send email), `auth_failed`, `unreachable`,
+    /// `tls`, `rejected`, `not_allowed`…
+    pub reason: Option<String>,
+}
+
+#[derive(Deserialize, ToSchema)]
+#[schema(as = RenewInvitation)]
+pub struct RenewRequest {
+    /// Also send the new link to the person, from the instance's outgoing email.
+    #[serde(default)]
+    pub send_email: bool,
+}
+
+/// Emails leave to addresses someone typed: a few at a time for each person.
+fn check_emails(state: &AppState, ctx: &AuthContext) -> Result<(), Error> {
+    if state
+        .auth_limiter
+        .check(&format!("invite-email|{}", ctx.user_id))
+    {
+        Ok(())
+    } else {
+        Err(Error::new(
+            ErrorKind::RateLimited,
+            "Too many attempts. Try again in a few minutes.",
+        ))
+    }
+}
+
+/// The answer to whoever made a link, once it is saved: the link itself, and its email if asked.
+async fn hand_over(
+    state: &AppState,
+    ctx: &AuthContext,
+    new: NewInvitation,
+    send_email: bool,
+) -> Result<NewInvitationDto, Error> {
+    let link = format!(
+        "{}/invite#token={}",
+        state.cfg.public_url.trim_end_matches('/'),
+        new.token.expose()
+    );
+    let mut invitation = new.invitation;
+    let mut email = None;
+    if send_email {
+        let reason = send(state, ctx, &invitation, &link).await?;
+        if reason.is_none() {
+            let mut tx = state.db.scoped(ctx.scope()).await?;
+            invitation = invitations::emailed(&mut tx, invitation.id).await?;
+            tx.commit().await.map_err(bragnan_db::db_err)?;
+        }
+        email = Some(InvitationEmail {
+            sent: reason.is_none(),
+            reason: reason.map(str::to_owned),
+        });
+    }
+    Ok(NewInvitationDto {
+        invitation: invitation.into(),
+        link,
+        email,
+    })
+}
+
+/// Sends the link in the language of whoever invites, the only one known here. `None`: it left.
+async fn send(
+    state: &AppState,
+    ctx: &AuthContext,
+    invitation: &invitations::Invitation,
+    link: &str,
+) -> Result<Option<&'static str>, Error> {
+    let Some(account) = state
+        .outgoing
+        .load(state.db.system(), &state.envelope)
+        .await?
+    else {
+        return Ok(Some("unavailable"));
+    };
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let locale: String = bragnan_db::sqlx::query_scalar("SELECT locale FROM users WHERE id = app_user()")
+        .fetch_one(&mut *tx)
+        .await
+        .map_err(bragnan_db::db_err)?;
+    tx.commit().await.map_err(bragnan_db::db_err)?;
+    let email = bragnan_notify::invitation::email(
+        &locale,
+        &invitation.email,
+        invitation.invited_by_name.as_deref().unwrap_or("Bragnan"),
+        invitation.workspace_name.as_deref(),
+        link,
+        invitations::INVITE_TTL.whole_days(),
+    );
+    Ok(SmtpMailer::new(account)
+        .send(&email)
+        .await
+        .err()
+        .map(|e| e.code()))
 }
 
 #[utoipa::path(post, operation_id = "createInvitation", path = "/api/v1/invitations", tag = "workspaces", request_body = CreateRequest,
@@ -97,6 +208,9 @@ pub async fn create(
             .filter(|r| *r != Role::Owner)
             .ok_or_else(|| Error::field("role", "invalid"))?,
     };
+    if req.send_email {
+        check_emails(&state, &ctx)?;
+    }
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let new = invitations::create(
         &mut tx,
@@ -111,15 +225,28 @@ pub async fn create(
     tx.commit().await.map_err(bragnan_db::db_err)?;
     Ok((
         StatusCode::CREATED,
-        Json(NewInvitationDto {
-            invitation: new.invitation.into(),
-            link: format!(
-                "{}/invite#token={}",
-                state.cfg.public_url.trim_end_matches('/'),
-                new.token.expose()
-            ),
-        }),
+        Json(hand_over(&state, &ctx, new, req.send_email).await?),
     ))
+}
+
+/// Another link for an invitation that waits. The link before it stops working.
+#[utoipa::path(post, operation_id = "renewInvitation", path = "/api/v1/invitations/{id}/link", tag = "workspaces",
+    params(("id" = Uuid, Path)), request_body = RenewRequest,
+    responses((status = 200, body = NewInvitationDto), (status = 403, body = Problem),
+        (status = 404, body = Problem), (status = 422, body = Problem), (status = 429, body = Problem)))]
+pub async fn renew(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Json(req): Json<RenewRequest>,
+) -> ApiResult<Json<NewInvitationDto>> {
+    if req.send_email {
+        check_emails(&state, &ctx)?;
+    }
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let new = invitations::renew(&mut tx, ctx.scope(), ctx.can(Capability::People), id).await?;
+    tx.commit().await.map_err(bragnan_db::db_err)?;
+    Ok(Json(hand_over(&state, &ctx, new, req.send_email).await?))
 }
 
 #[utoipa::path(get, operation_id = "listSentInvitations", path = "/api/v1/invitations", tag = "workspaces",

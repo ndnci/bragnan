@@ -951,6 +951,16 @@ export function useCreateInvitation() {
   });
 }
 
+/** Another link for an invitation that waits, by email if asked; the one before stops working. */
+export function useRenewInvitation() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, ...body }: Schemas["RenewInvitation"] & { id: string }) =>
+      unwrap(api.POST("/api/v1/invitations/{id}/link", { params: { path: { id } }, body })),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: peopleKeys.sent }),
+  });
+}
+
 /** Revokes an invitation you sent, or declines one addressed to you. */
 export function useRevokeInvitation() {
   const qc = useQueryClient();

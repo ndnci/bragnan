@@ -2745,7 +2745,7 @@ test("people: a shared space, an invitation link, a new account and roles", asyn
   const invite = dialog.getByRole("form", { name: "Invite someone" });
   await invite.getByRole("textbox", { name: "Their email" }).fill("byron@example.test");
   await invite.getByRole("button", { name: "Create invitation link" }).click();
-  const link = (await dialog.getByTestId("invitation-link").textContent()) ?? "";
+  let link = (await dialog.getByTestId("invitation-link").textContent()) ?? "";
   expect(link).toContain("/invite#token=bgi_");
   await expect(dialog.getByRole("list").filter({ hasText: "byron@example.test" })).toBeVisible();
   await page.mouse.move(0, 0);
@@ -2754,6 +2754,17 @@ test("people: a shared space, an invitation link, a new account and roles", asyn
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
 
+  await dialog.getByRole("button", { name: "Done", exact: true }).click();
+
+  // This server sends no email: the button says so. Another link takes the place of the first one.
+  const waiting = dialog.getByRole("listitem").filter({ hasText: "byron@example.test" });
+  await expect(waiting).toContainText("Lovelace family, Member");
+  await expect(waiting).toContainText("not sent by email");
+  await expect(waiting.getByRole("button", { name: "Send again" })).toBeDisabled();
+  await waiting.getByRole("button", { name: "New link" }).click();
+  await dialog.getByRole("button", { name: "Make a new link" }).click();
+  await expect(dialog.getByTestId("invitation-link")).not.toHaveText(link);
+  link = (await dialog.getByTestId("invitation-link").textContent()) ?? "";
   await dialog.getByRole("button", { name: "Done", exact: true }).click();
 
   // The invited person opens the link in their own browser and creates an account.
