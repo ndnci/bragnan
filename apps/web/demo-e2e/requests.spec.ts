@@ -299,7 +299,8 @@ test("an answer being written keeps its last words in view, until the person rea
   page,
 }) => {
   await page.mouse.move(2, 2);
-  await ask(page, [...started, answer(long(150))]);
+  // Long enough to be still arriving at the end of this story on a slow computer.
+  await ask(page, [...started, answer(long(300))]);
   const card = page.getByTestId("answer-card");
   const start = card.getByRole("button", { name: "Go to the start" });
   await expect(start).toBeVisible();
