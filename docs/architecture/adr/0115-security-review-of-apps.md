@@ -1,6 +1,6 @@
 # ADR-0115: The assistant reviews an app before it is sent to the catalog
 
-Status: Accepted · Date: 2026-12-22 · Amends [ADR-0032](0032-apps-written-by-the-agent.md) and
+Status: Accepted · Date: 2026-12-22 · Amends [ADR-0032](0032-agent-authored-apps.md) and
 [ADR-0065](0065-apps-catalog-and-package-format-2.md)
 
 ## Context
