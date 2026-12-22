@@ -540,7 +540,7 @@ async fn a_picture_in_an_answer_is_read_from_the_request_by_the_person_who_asked
         .send("POST", "/runs", json!({ "text": "Find me a lamp" }))
         .await;
     assert!(s.is_success(), "{run}");
-    let run = run["id"].as_str().unwrap().to_owned();
+    let run = run["run"]["id"].as_str().unwrap().to_owned();
     let at = |url: &str| {
         format!(
             "/runs/{run}/picture?url={}",
