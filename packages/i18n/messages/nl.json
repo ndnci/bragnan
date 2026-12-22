@@ -7987,7 +7987,8 @@
       "title": "Netwerk en vertrouwen",
       "intro": "Bragnan bereikt alleen openbare adressen, zodat niemand het kan gebruiken om in uw netwerk te snuffelen. Geef hier de servers van uw netwerk op die het mag bereiken, en de uitgevers die u vertrouwt.",
       "private": "Servers in uw netwerk",
-      "trusted": "Vertrouwde bronnen van apps"
+      "trusted": "Vertrouwde bronnen van apps",
+      "proxies": "Proxies"
     },
     "units": {
       "google": {
@@ -8459,6 +8460,15 @@
       "push_contact": {
         "name": "Contact voor browsermeldingen",
         "about": "De diensten die meldingen naar browsers brengen (Google, Mozilla, Apple) gebruiken dit om u te bereiken wanneer er iets mis is. Een adres zoals mailto:u@voorbeeld.com of https://voorbeeld.com. Indien leeg, geeft Bragnan zijn eigen adres."
+      },
+      "trusted_proxies": {
+        "name": "Proxies voor Bragnan",
+        "about": "Een proxy voor Bragnan verbergt het adres van elke bezoeker achter zijn eigen adres en geeft het echte adres door. Bragnan vertrouwt alleen de proxies die je hier vertrouwt. Het heeft het echte adres nodig voor de lijst met sessies en voor de limieten op inlogpogingen. Proxies op het eigen privénetwerk van de server worden altijd vertrouwd.",
+        "cloudflare": "Cloudflare",
+        "cloudflareHint": "De servers worden herkend aan hun gepubliceerde adressen. Er verandert niets als je domein geen Cloudflare gebruikt.",
+        "networks": "Andere proxies",
+        "networksHint": "Openbare adressen of netwerken van je eigen proxies en load balancers. Wie hier wordt vermeld, kan zeggen van wie een verzoek afkomstig is.",
+        "example": "203.0.113.0/24"
       },
       "private_mail": {
         "name": "Mailservers",

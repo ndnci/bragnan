@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Tests what the installer (deploy/install/install.sh) says and does when a server is not as expected:
 # gVisor that cannot be had the usual way, a domain that does not point here yet, a copy piped from
-# curl. Also that the Caddyfile gives Bragnan the visitor's address. Everything runs in throwaway containers without network, where docker, apt-get, curl and the DNS
+# curl. Also that the Caddyfile passes the visitor's address on. Everything runs in throwaway containers without network, where docker, apt-get, curl and the DNS
 # are stand-ins: nothing on this machine is touched. The whole install is scripts/test-install.sh.
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
@@ -173,31 +173,28 @@ check "then the install goes on" says "bragnan-deploy-9.9.9.tar.gz"
 in_container FAKE_LOCAL=203.0.114.7 -- "${on_terminal/1\\n/2\\n}"
 check "going on without the record is always possible" says "bragnan-deploy-9.9.9.tar.gz"
 
-echo "The visitor's address, behind Cloudflare or not"
-ranges() { grep -oE '[0-9a-f:.]+/[0-9]+' | sort; }
-check "the proxy and the installer know the same Cloudflare networks" test \
+echo "The visitor's address"
+ranges() { grep -oE '[0-9.]+/[0-9]+' | sort; }
+check "Bragnan and the installer know the same Cloudflare networks" test \
   "$(sed -n '/^CLOUDFLARE_V4="/,/"$/p' deploy/install/install.sh | ranges)" = \
-  "$(grep trusted_proxies deploy/compose/Caddyfile | ranges | grep -v ::)"
+  "$(sed -n '/pub const CLOUDFLARE/,/^];/p' crates/core/src/proxies.rs | ranges)"
 # The published Caddyfile, over plain HTTP, in front of a stand-in for the web app that answers with the
-# X-Forwarded-For it got. In the second one this container counts as a Cloudflare server.
+# X-Forwarded-For it got: what a visitor wrote stays on the left, the address Caddy saw comes last
+# (crates/core/src/proxies.rs reads it from there).
 mkdir -p "$tmp/caddy"
-cp deploy/compose/Caddyfile "$tmp/caddy/direct"
-sed '/trusted_proxies/s|$| 127.0.0.1/32|' deploy/compose/Caddyfile >"$tmp/caddy/cloudflare"
-printf ':3000 {\n\trespond "seen={header.X-Forwarded-For}"\n}\n' >"$tmp/caddy/web"
+{
+  cat deploy/compose/Caddyfile
+  printf ':3000 {\n\trespond "seen={header.X-Forwarded-For}"\n}\n'
+} >"$tmp/caddy/Caddyfile"
 chmod -R a+rX "$tmp/caddy"
-seen_by_web() { # direct or cloudflare
-  docker run --rm --network none --add-host web:127.0.0.1 -e BRAGNAN_DOMAIN=http://ai.example.org \
-    -v "$tmp/caddy:/fake:ro" "$CADDY_IMAGE" sh -c '
-      cat "/fake/$1" /fake/web >/tmp/Caddyfile
-      caddy validate --config /tmp/Caddyfile --adapter caddyfile >/tmp/validate 2>&1 || { cat /tmp/validate; exit 1; }
-      caddy start --config /tmp/Caddyfile --adapter caddyfile >/dev/null 2>&1
-      wget -qO- --header "Host: ai.example.org" --header "CF-Connecting-IP: 203.0.113.9" \
-        --header "X-Forwarded-For: 198.51.100.66" http://127.0.0.1/' sh "$1" >"$log" 2>&1 || true
-}
-seen_by_web cloudflare
-check "from Cloudflare, the address it gives is the visitor's" grep -qx "seen=203.0.113.9" "$log"
-seen_by_web direct
-check "from anybody else, a forged address is not believed" grep -qx "seen=127.0.0.1" "$log"
+docker run --rm --network none --add-host web:127.0.0.1 -e BRAGNAN_DOMAIN=http://ai.example.org \
+  -v "$tmp/caddy:/etc/caddy:ro" "$CADDY_IMAGE" sh -c '
+    caddy validate --config /etc/caddy/Caddyfile >/tmp/validate 2>&1 || { cat /tmp/validate; exit 1; }
+    caddy start --config /etc/caddy/Caddyfile >/dev/null 2>&1
+    wget -qO- --header "Host: ai.example.org" --header "X-Forwarded-For: 198.51.100.66" http://127.0.0.1/
+    echo; wget -qO- --header "Host: ai.example.org" http://127.0.0.1/' >"$log" 2>&1 || true
+check "Caddy adds the address it saw after what the visitor wrote" grep -qx "seen=198.51.100.66, 127.0.0.1" "$log"
+check "and gives it alone when the visitor wrote none" grep -qxE "seen=,? ?127.0.0.1" "$log"
 
 echo "A copy piped from curl"
 cp "$tmp/install.sh" "$tmp/www/install.sh"

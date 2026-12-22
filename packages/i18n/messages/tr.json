@@ -7987,7 +7987,8 @@
       "title": "Ağ ve güven",
       "intro": "Bragnan yalnızca genel adreslere erişir, böylece kimse ağınızı incelemek için kullanamaz. Burada erişebileceği ağınızdaki sunucuları ve güvendiğiniz yayıncıları listeleyin.",
       "private": "Ağınızdaki sunucular",
-      "trusted": "Güvenilir uygulama kaynakları"
+      "trusted": "Güvenilir uygulama kaynakları",
+      "proxies": "Proxy'ler"
     },
     "units": {
       "google": {
@@ -8459,6 +8460,15 @@
       "push_contact": {
         "name": "Tarayıcı bildirimleri için iletişim",
         "about": "Bildirimleri tarayıcılara taşıyan hizmetler (Google, Mozilla, Apple), bir sorun olduğunda size ulaşmak için bunu kullanır. mailto:siz@ornek.com veya https://ornek.com gibi bir adres. Boş olduğunda, Bragnan kendi adresini verir."
+      },
+      "trusted_proxies": {
+        "name": "Bragnan'ın önündeki proxy'ler",
+        "about": "Bragnan'ın önündeki bir proxy, her ziyaretçinin adresini kendi adresinin arkasına gizler ve gerçek adresi iletir. Bragnan yalnızca burada güvendiğiniz proxy'lere inanır. Oturum listesi ve oturum açma denemelerindeki sınırlamalar için gerçek adrese ihtiyaç duyar. Sunucunun kendi özel ağındaki proxy'ler her zaman güvenilirdir.",
+        "cloudflare": "Cloudflare",
+        "cloudflareHint": "Sunucuları yayınlanan adresleriyle tanınır. Alan adınız Cloudflare kullanmıyorsa hiçbir şey değişmez.",
+        "networks": "Diğer proxy'ler",
+        "networksHint": "Kendi proxy'lerinizin ve yük dengeleyicilerinizin genel adresleri veya ağları. Burada listelenen herkes, bir isteğin kimden geldiğini söyleyebilir.",
+        "example": "203.0.113.0/24"
       },
       "private_mail": {
         "name": "Posta sunucuları",

@@ -23,7 +23,8 @@ its Conventional Commits.
   it yet, with the choice to look again or go on. An old `AAAA` record and Cloudflare's proxy are
   recognised.
 - **Behind Cloudflare, Bragnan sees the visitors' own addresses** in the list of sessions and for the
-  limits on sign-in attempts, not Cloudflare's. A file Cloudflare refuses is said to be too large.
+  limits on sign-in attempts, not Cloudflare's. Administration, Network and trust has a new setting for it, and for
+  other proxies with a public address. A file Cloudflare refuses is said to be too large.
 - An update reloads Caddy when its `Caddyfile` changed.
 - The warnings are listed again at the end, and `curl: (23)` no longer appears after an install.
 

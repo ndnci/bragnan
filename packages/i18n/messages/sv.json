@@ -7987,7 +7987,8 @@
       "title": "Nätverk och förtroende",
       "intro": "Bragnan når endast offentliga adresser, så att ingen kan använda den för att utforska ditt nätverk. Lista här servrarna i ditt nätverk som den får nå, samt de utgivare du litar på.",
       "private": "Servrar i ditt nätverk",
-      "trusted": "Betrodda källor för appar"
+      "trusted": "Betrodda källor för appar",
+      "proxies": "Proxyservrar"
     },
     "units": {
       "google": {
@@ -8459,6 +8460,15 @@
       "push_contact": {
         "name": "Kontakt för webbläsarnotiser",
         "about": "Tjänsterna som skickar notiser till webbläsare (Google, Mozilla, Apple) använder den för att nå dig när något är fel. En adress som mailto:you@example.com eller https://example.com. När den är tom ger Bragnan sin egen adress."
+      },
+      "trusted_proxies": {
+        "name": "Proxyservrar framför Bragnan",
+        "about": "En proxyserver framför Bragnan döljer varje besökares adress bakom sin egen och skickar vidare den verkliga. Bragnan litar endast på de proxyservrar du anger här. Den behöver den verkliga adressen för sessionslistan och för begränsningar av inloggningsförsök. Proxyservrar på serverns eget privata nätverk litas alltid på.",
+        "cloudflare": "Cloudflare",
+        "cloudflareHint": "Deras servrar känns igen via sina publicerade adresser. Ingenting ändras om din domän inte använder Cloudflare.",
+        "networks": "Andra proxyservrar",
+        "networksHint": "Offentliga adresser eller nätverk för dina egna proxyservrar och lastbalanserare. Den som listas här kan ange vem en förfrågan kommer från.",
+        "example": "203.0.113.0/24"
       },
       "private_mail": {
         "name": "E-postservrar",

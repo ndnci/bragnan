@@ -7987,7 +7987,8 @@
       "title": "网络和信任",
       "intro": "Bragnan只能访问公共地址，以免有人利用它窥探您的网络。在此列出它可以访问的您网络中的服务器，以及您信任的发布者。",
       "private": "您网络中的服务器",
-      "trusted": "受信任的应用来源"
+      "trusted": "受信任的应用来源",
+      "proxies": "代理"
     },
     "units": {
       "google": {
@@ -8459,6 +8460,15 @@
       "push_contact": {
         "name": "浏览器通知联系人",
         "about": "用于将通知传递到浏览器的服务（Google、Mozilla、Apple）在出现问题时通过此地址联系您。格式如 mailto:you@example.com 或 https://example.com。留空时，Bragnan 将使用自己的地址。"
+      },
+      "trusted_proxies": {
+        "name": "Bragnan 前面的代理",
+        "about": "Bragnan 前面的代理会隐藏每个访客的真实地址，用自己的地址代替，并将真实地址传递下去。Bragnan 只信任您在此处指定的代理。它需要真实地址来管理会话列表和登录尝试限制。服务器自身私有网络上的代理始终受信任。",
+        "cloudflare": "Cloudflare",
+        "cloudflareHint": "其服务器通过公布的地址识别。当您的域名未使用 Cloudflare 时，无需任何更改。",
+        "networks": "其他代理",
+        "networksHint": "您自己的代理和负载均衡器的公共地址或网络。此处列出的任何设备都可以声明请求的来源。",
+        "example": "203.0.113.0/24"
       },
       "private_mail": {
         "name": "邮件服务器",

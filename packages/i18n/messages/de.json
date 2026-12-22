@@ -7987,7 +7987,8 @@
       "title": "Netzwerk und Vertrauen",
       "intro": "Bragnan erreicht nur öffentliche Adressen, damit niemand damit Ihr Netzwerk erkunden kann. Tragen Sie hier die Server Ihres Netzwerks ein, die es erreichen darf, und die Herausgeber, denen Sie vertrauen.",
       "private": "Server in Ihrem Netzwerk",
-      "trusted": "Vertrauenswürdige App-Quellen"
+      "trusted": "Vertrauenswürdige App-Quellen",
+      "proxies": "Proxys"
     },
     "units": {
       "google": {
@@ -8459,6 +8460,15 @@
       "push_contact": {
         "name": "Kontakt für Browser-Benachrichtigungen",
         "about": "Die Dienste, die Benachrichtigungen an Browser übermitteln (Google, Mozilla, Apple), erreichen Sie darüber bei Problemen. Eine Adresse wie mailto:sie@example.com oder https://example.com. Leer gibt Bragnan seine eigene Adresse an."
+      },
+      "trusted_proxies": {
+        "name": "Proxys vor Bragnan",
+        "about": "Ein Proxy vor Bragnan verbirgt die Adresse jedes Besuchers hinter seiner eigenen und gibt die echte weiter. Bragnan vertraut nur den Proxys, die du hier als vertrauenswürdig einstufst. Es benötigt die echte Adresse für die Liste der Sitzungen und für die Begrenzung der Anmeldeversuche. Proxys im eigenen privaten Netzwerk des Servers sind immer vertrauenswürdig.",
+        "cloudflare": "Cloudflare",
+        "cloudflareHint": "Seine Server werden anhand ihrer veröffentlichten Adressen erkannt. Es ändert sich nichts, wenn deine Domain Cloudflare nicht verwendet.",
+        "networks": "Andere Proxys",
+        "networksHint": "Öffentliche Adressen oder Netzwerke deiner eigenen Proxys und Lastverteiler. Wer hier aufgeführt ist, kann angeben, von wem eine Anfrage stammt.",
+        "example": "203.0.113.0/24"
       },
       "private_mail": {
         "name": "E-Mail-Server",

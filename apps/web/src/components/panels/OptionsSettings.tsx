@@ -44,6 +44,7 @@ import {
   IconPlugConnected,
   IconRefresh,
   IconRepeat,
+  IconRoute,
   IconRocket,
   IconSchool,
   IconServer,
@@ -111,6 +112,7 @@ const ICONS: Record<string, Icon> = {
   private_ssh: IconServer,
   app_registries: IconApps,
   app_publishers: IconCertificate,
+  trusted_proxies: IconRoute,
   update_channel: IconRefresh,
   model_retries: IconRepeat,
   model_failover: IconArrowsExchange,
@@ -129,6 +131,7 @@ export const RetentionSettings = () => <OptionCard id="retention" />;
 export const NetworkSettings = () => (
   <div className="flex flex-col gap-4">
     <OptionCard id="private" />
+    <OptionCard id="proxies" />
     <OptionCard id="trusted" />
   </div>
 );
@@ -169,6 +172,7 @@ export function OptionCard({ id }: { id: OptionCardId }) {
     chatApps: { title: t("chatApps.title"), intro: t("chatApps.intro") },
     retention: { title: t("retention.title"), intro: t("retention.intro") },
     private: { title: t("network.private"), intro: t("network.intro") },
+    proxies: { title: t("network.proxies") },
     trusted: { title: t("network.trusted") },
     updates: { title: t("units.update_channel.name") },
     models: { title: t("models.title"), intro: t("models.intro") },
@@ -285,6 +289,7 @@ const providerName = (s: InstanceSetting) => s.fields.find((f) => f.name === "na
 /** What applies now. */
 function Now({ setting: s }: { setting: InstanceSetting }) {
   const t = useTranslations("options");
+  const tv = useTranslations("views");
   if (isService(s))
     return (
       <small className={`mt-1 block text-xs ${isOn(s) ? "text-ok" : "text-muted"}`}>
@@ -296,7 +301,14 @@ function Now({ setting: s }: { setting: InstanceSetting }) {
     const said = s.fields
       .map((f) => {
         const value = f.value ?? f.default ?? "";
-        const shown = f.kind === "choice" ? t(`units.${s.id}.${f.name}_${value}`) : value;
+        const shown =
+          f.kind === "choice"
+            ? t(`units.${s.id}.${f.name}_${value}`)
+            : f.kind === "toggle"
+              ? tv(value === "true" ? "yes" : "no")
+              : f.kind === "list"
+                ? asLines(value).split("\n").filter(Boolean).join(", ")
+                : value;
         return t.has(`units.${s.id}.${f.name}`) && shown ? `${t(`units.${s.id}.${f.name}`)}: ${shown}` : null;
       })
       .filter(Boolean);
