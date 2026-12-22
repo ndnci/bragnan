@@ -1,6 +1,6 @@
 "use client";
 
-import { Alert, Button, Checkbox, Modal, SegmentedControl, Textarea } from "@mantine/core";
+import { Alert, Button, Checkbox, Modal, Textarea } from "@mantine/core";
 import { IconArrowLeft, IconDownload, IconTrash } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -19,6 +19,7 @@ import { useRelativeTime } from "@/lib/time";
 import { fieldErrors } from "@/lib/errors";
 import { Card, Empty, PanelSkeleton, useNotify } from "../ui";
 import { LicenseSelect } from "../../LicenseSelect";
+import { Select } from "../../Select";
 import { DraftGithub } from "./DraftGithub";
 import { PermissionReview } from "./PermissionReview";
 
@@ -302,12 +303,12 @@ function FilesCard({ draft }: { draft: AppDraftDetail }) {
         <Empty>{t("files.empty")}</Empty>
       ) : (
         <>
-          <SegmentedControl
-            size="xs"
-            value={current?.path ?? ""}
+          <Select
+            value={current?.path ?? null}
             onChange={setPath}
+            allowDeselect={false}
             data={files.map((f) => ({ value: f.path, label: f.path }))}
-            className="self-start overflow-x-auto"
+            className="max-w-md"
             aria-label={t("files.title")}
           />
           {current && (

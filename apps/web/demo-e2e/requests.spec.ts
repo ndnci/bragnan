@@ -116,10 +116,28 @@ test("a long plan is a row that follows the current step and stops at its ends",
   await expect(step(page, "Understanding", "done")).toBeInViewport({ ratio: 0.9 });
   await expect(stages.getByRole("button", { name: "Previous steps" })).toHaveCount(0);
   await stages.getByRole("button", { name: "Next steps" }).click();
-  await expect(step(page, "Part 5", "done")).toBeInViewport({ ratio: 0.9 });
+  // A whole page further: six steps later, the ones before are out of sight.
+  await expect(step(page, "Part 6", "done")).toBeInViewport({ ratio: 0.9 });
+  await expect(step(page, "Part 11", "to do")).toBeInViewport({ ratio: 0.9 });
+  await expect(step(page, "Part 5", "done")).not.toBeInViewport();
   await stages.getByRole("button", { name: "Last step" }).click();
   await expect(step(page, "Answer", "to do")).toBeInViewport({ ratio: 0.9 });
   await expect(stages.getByRole("button", { name: "Next steps" })).toHaveCount(0);
+});
+
+test("two quick clicks on the steps' button go two pages further", async ({ page }) => {
+  await ask(page, [...started, plan(many(18), 0)]);
+  const stages = page.getByTestId("run-stages");
+  await expect(step(page, "Understanding", "done")).toBeInViewport({ ratio: 0.9 });
+  await expect.poll(() => inSight(page)).toBe(6);
+  // Both within the same moment: the row has not moved yet at the second one.
+  await stages.getByRole("button", { name: "Next steps" }).evaluate((b: HTMLButtonElement) => {
+    b.click();
+    b.click();
+  });
+  await expect(step(page, "Part 12", "to do")).toBeInViewport({ ratio: 0.9 });
+  await expect(step(page, "Part 17", "to do")).toBeInViewport({ ratio: 0.9 });
+  await expect(step(page, "Part 11", "to do")).not.toBeInViewport();
 });
 
 test("an action to approve is asked by the sphere, beside it, over nothing", async ({ page }) => {

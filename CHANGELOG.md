@@ -6,6 +6,14 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Talking to your assistant
+- A request's card opens wherever it is clicked. Clicking its title or its text did nothing: only the
+  arrow worked.
+- **Choose a model** is one list, by provider, with its own search, like every other list.
+- Two quick clicks on **Next steps** go two pages further, instead of one.
+- A file dropped on a folder of **Files** goes there only, and no longer to the message box as well. A
+  text can be dragged into the message box.
+
 ### Security
 - **Addresses the outbound guard missed**: requests to a few special-use ranges (deprecated IPv6
   site-local, IPv4-translated, Teredo, ORCHID, segment routing, and `192.88.99.0/24`) are now refused
