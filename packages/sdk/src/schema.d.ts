@@ -9848,8 +9848,18 @@ export interface components {
              * @description When the person's control lapses unless they act (RFC 3339).
              */
             control_until?: string | null;
-            /** @description Whether the run has a browser open. */
+            /**
+             * Format: uuid
+             * @description The first of them, a file of Files.
+             */
+            first_picture?: string | null;
+            /** @description Whether the run has a browser open, that can be watched. */
             open: boolean;
+            /**
+             * Format: int64
+             * @description Pictures kept of this run's browser steps, when the person records them (BR-003).
+             */
+            pictures: number;
         };
         BudgetDto: {
             /** Format: uuid */
@@ -14546,9 +14556,10 @@ export interface components {
             status: string;
             /**
              * @description Why the run stopped early: `max_steps`, `max_tool_calls`, `budget_exceeded` (tokens),
-             *     `time_limit`, `request_budget` (the budget the person gave it), `spending_limit`,
+             *     `time_limit`, `request_budget` (the budget the person gave it), `cost_unknown` (it has a budget, and
+             *     the cost of its model is not known), `spending_limit`,
              *     `loop_detected` or `no_progress`. A request the person asked in the app waits for them
-             *     (`paused`) at the first five: they give it more (`PATCH /runs/{id}/limits`) or ask for
+             *     (`paused`) at the first six: they give it more (`PATCH /runs/{id}/limits`) or ask for
              *     what it has (`POST /runs/{id}/conclude`).
              */
             stop_reason?: string | null;

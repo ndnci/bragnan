@@ -32423,7 +32423,8 @@
       "BrowserStateDto": {
         "type": "object",
         "required": [
-          "open"
+          "open",
+          "pictures"
         ],
         "properties": {
           "control": {
@@ -32441,9 +32442,22 @@
             "format": "date-time",
             "description": "When the person's control lapses unless they act (RFC 3339)."
           },
+          "first_picture": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The first of them, a file of Files."
+          },
           "open": {
             "type": "boolean",
-            "description": "Whether the run has a browser open."
+            "description": "Whether the run has a browser open, that can be watched."
+          },
+          "pictures": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Pictures kept of this run's browser steps, when the person records them (BR-003)."
           }
         }
       },
@@ -46190,7 +46204,7 @@
               "string",
               "null"
             ],
-            "description": "Why the run stopped early: `max_steps`, `max_tool_calls`, `budget_exceeded` (tokens),\n`time_limit`, `request_budget` (the budget the person gave it), `spending_limit`,\n`loop_detected` or `no_progress`. A request the person asked in the app waits for them\n(`paused`) at the first five: they give it more (`PATCH /runs/{id}/limits`) or ask for\nwhat it has (`POST /runs/{id}/conclude`)."
+            "description": "Why the run stopped early: `max_steps`, `max_tool_calls`, `budget_exceeded` (tokens),\n`time_limit`, `request_budget` (the budget the person gave it), `cost_unknown` (it has a budget, and\nthe cost of its model is not known), `spending_limit`,\n`loop_detected` or `no_progress`. A request the person asked in the app waits for them\n(`paused`) at the first six: they give it more (`PATCH /runs/{id}/limits`) or ask for\nwhat it has (`POST /runs/{id}/conclude`)."
           },
           "time_limit_min": {
             "type": [
