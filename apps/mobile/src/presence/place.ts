@@ -30,17 +30,21 @@ const square = (middle: number, top: number, size: number): Box => ({
   height: size,
 });
 
+const roomOf = (s: Screen) => Math.max(0, s.height - s.top - s.composer);
+/** Whether there is only room for the sphere, as above an open keyboard: nothing is projected. */
+export const isTight = (s: Screen) => roomOf(s) < TIGHT;
+
 export function placesOf(s: Screen, talking: boolean, projecting: boolean): Places {
   const middle = s.width / 2;
-  const room = Math.max(0, s.height - s.top - s.composer);
+  const room = roomOf(s);
   if (!talking) {
     const size = Math.max(72, Math.min(s.width * 0.62, room * 0.48, 340));
     // A little above the middle: the greeting is under it.
     const top = s.top + Math.max(8, (room - size) * 0.42);
     return { orb: square(middle, top, size), hologram: null, words: top + size + Math.min(32, room * 0.05) };
   }
-  if (!projecting || room < TIGHT) {
-    const size = room < TIGHT ? 52 : 92;
+  if (!projecting || isTight(s)) {
+    const size = isTight(s) ? 52 : 92;
     return { orb: square(middle, s.top + 8, size), hologram: null, words: s.top + size + 18 };
   }
   const height = Math.min(room * 0.27, (s.width - 40) / SHEET, 210);

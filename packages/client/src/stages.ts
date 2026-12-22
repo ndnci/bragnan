@@ -83,6 +83,7 @@ export interface Progress<A extends Action = Action> {
 
 /** Keeping a plan and looking for tools are how it works, not something it does for the person. */
 const INNER = new Set(["update_plan", "find_tools", "find_settings"]);
+export const isInner = (s: Pick<Action, "tool">) => s.tool !== null && INNER.has(s.tool);
 const RUNNING = (s: Action) => ["running", "pending", "waiting_user"].includes(s.status);
 
 function known(icon: string | null | undefined): PlanIcon | null {
@@ -96,7 +97,7 @@ function grouped<A extends Action, G extends string>(
 ): Stage<A, G>[] {
   const stages: Stage<A, G>[] = [];
   for (const step of steps) {
-    if (step.tool && INNER.has(step.tool)) continue;
+    if (isInner(step)) continue;
     const group = subject(step);
     const last = stages.at(-1)?.from;
     if (last?.kind === "actions" && last.group === group) last.steps.push(step);
@@ -139,7 +140,7 @@ export function stagesOf<A extends Action, G extends string>(
     return all;
   }
 
-  const acting = steps.some((s) => RUNNING(s) && !(s.tool && INNER.has(s.tool)));
+  const acting = steps.some((s) => RUNNING(s) && !isInner(s));
   let at: number;
   if (plan.length > 0) {
     const current = plan.findIndex((s) => s.status === "in_progress");
@@ -172,5 +173,5 @@ export function currentStage(stages: readonly Stage[]): number {
 
 /** What it is doing right now, for the sphere to say: the last action under way. */
 export function doing<A extends Action>(steps: readonly A[]): A | null {
-  return steps.findLast((s) => RUNNING(s) && !(s.tool && INNER.has(s.tool))) ?? null;
+  return steps.findLast((s) => RUNNING(s) && !isInner(s)) ?? null;
 }

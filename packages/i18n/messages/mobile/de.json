@@ -49,7 +49,6 @@
     "stop": "Stoppen",
     "newTopic": "Neues Thema",
     "hello": "Was beschäftigt dich, {name}?",
-    "working": "Wird bearbeitet…",
     "waiting": "Wartet auf deine Antwort",
     "failed": "Das hat nicht geklappt: {error}",
     "cancelled": "Gestoppt.",
@@ -57,7 +56,6 @@
     "micDenied": "Erlaube das Mikrofon, um mit deinem Assistenten zu sprechen.",
     "codeOmitted": "(Code auf dem Bildschirm angezeigt)",
     "touch": "Tippe zum Sprechen, ziehe zum Drehen.",
-    "add": "Zu dieser Nachricht hinzufügen",
     "photos": "Fotos",
     "camera": "Kamera",
     "voiceMode": "Mit Bragnan sprechen",
@@ -384,7 +382,7 @@
   "guide": {
     "skip": "Überspringen",
     "sphere": "Farbe und Bewegung zeigen, was er gerade tut. Tippe auf die Kugel, um zu sprechen, oder drehe sie mit dem Finger.",
-    "composer": "Frag hier, was du willst. Das + fügt Fotos, Dateien oder Deep Research hinzu, und das Mikrofon schreibt, was du sagst. Während er arbeitet, erscheint über der Kugel, was er tut.",
+    "composer": "Frag hier, was du willst. Die Büroklammer fügt Fotos und Dateien hinzu, das Mikrofon schreibt, was du sagst, und mit dem + wählst du Deep Research, das Modell oder das Budget. Während er arbeitet, erscheint über der Kugel, was er tut.",
     "tabsTitle": "Und alles andere",
     "tabs": "Dein Eingang, deine Aufgaben und deine Dateien. Das letzte Symbol öffnet das Gedächtnis und die Einstellungen, wo du die Namen dieser Symbole einblenden kannst."
   }

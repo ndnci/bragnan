@@ -49,7 +49,6 @@
     "stop": "Parar",
     "newTopic": "Novo tópico",
     "hello": "O que pensa, {name}?",
-    "working": "A trabalhar…",
     "waiting": "A aguardar a sua resposta",
     "failed": "Não funcionou: {error}",
     "cancelled": "Parado.",
@@ -57,7 +56,6 @@
     "micDenied": "Permita o acesso ao microfone para falar com o seu assistente.",
     "codeOmitted": "(código mostrado no ecrã)",
     "touch": "Toque para falar, arraste para girar.",
-    "add": "Adicionar a esta mensagem",
     "photos": "Fotos",
     "camera": "Câmara",
     "voiceMode": "Falar com o Bragnan",
@@ -384,7 +382,7 @@
   "guide": {
     "skip": "Saltar",
     "sphere": "A sua cor e movimento mostram o que está a fazer. Toque na esfera para falar ou gire-a com o dedo.",
-    "composer": "Peça o que quiser aqui. O + adiciona fotos, ficheiros ou uma pesquisa aprofundada, e o microfone escreve o que diz. Enquanto trabalha, o que está a fazer aparece por cima da esfera.",
+    "composer": "Peça o que quiser aqui. O clipe adiciona fotos e ficheiros, o microfone escreve o que diz, e com o + escolhe a pesquisa aprofundada, o modelo ou o orçamento. Enquanto trabalha, o que está a fazer aparece por cima da esfera.",
     "tabsTitle": "E tudo o resto",
     "tabs": "A sua caixa de entrada, as suas tarefas e os seus ficheiros. O último ícone abre a memória e as definições, onde pode mostrar os nomes destes ícones."
   }

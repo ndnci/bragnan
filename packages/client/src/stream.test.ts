@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyEvent, approvalBatches, emptyRun, isTerminal, presenceOf } from "./run";
+import { applyEvent, approvalBatches, emptyRun, isTerminal, presenceOf, type RunView } from "./run";
 import { follow, SseParser, type StreamingFetch } from "./sse";
 
 describe("server-sent events", () => {
@@ -101,7 +101,14 @@ describe("run view", () => {
       ev("", { step_id: "s1", status: "succeeded", summary: "Added “Milk”" }),
     );
     expect(v.steps).toEqual([
-      { id: "s1", tool: "create_task", title: "Add a task", status: "succeeded", summary: "Added “Milk”" },
+      {
+        id: "s1",
+        kind: "tool",
+        tool: "create_task",
+        title: "Add a task",
+        status: "succeeded",
+        summary: "Added “Milk”",
+      },
     ]);
     v = applyEvent(
       v,
@@ -136,6 +143,26 @@ describe("run view", () => {
     expect(v.text).toBe("Hello, done.");
     expect(isTerminal(v.phase)).toBe(true);
     expect(applyEvent(v, "run.status", "not json")).toBe(v);
+  });
+
+  it("follows the plan, and what the request was asked meanwhile", () => {
+    const at = (v: RunView, name: string, payload: unknown) =>
+      applyEvent(v, name, JSON.stringify({ payload }));
+    const plan = [{ title: "Look at the garden", status: "in_progress", icon: "search" }];
+    let v = at(emptyRun, "plan.updated", { steps: plan });
+    expect(v.plan).toEqual(plan);
+    expect(at(v, "plan.updated", {})).toBe(v);
+    v = at(v, "run.status", { status: "running", pause_requested: true });
+    expect(v).toMatchObject({ pausing: true, stopping: false });
+    // Another word on the same run does not forget it; the pause itself ends it.
+    expect(at(v, "run.status", { status: "running" }).pausing).toBe(true);
+    expect(at(v, "run.status", { status: "paused" }).pausing).toBe(false);
+    v = at(v, "run.status", { status: "running", conclude: true, cancel_requested: true });
+    expect(v).toMatchObject({ concluding: true, stopping: true });
+    expect(at(v, "run.status", { status: "cancelled" })).toMatchObject({
+      concluding: false,
+      stopping: false,
+    });
   });
 
   it("knows the limit a request waits at, until it goes on", () => {

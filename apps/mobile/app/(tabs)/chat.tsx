@@ -36,6 +36,8 @@ import {
   type StreamingFetch,
 } from "@bragnan/client";
 import { withReferences } from "@bragnan/client/draft";
+import { stagesOf } from "@bragnan/client/stages";
+import { subjectOf } from "@bragnan/client/tools";
 import { spokenCode } from "@bragnan/client/views";
 import { GlInk } from "@bragnan/presence/glInk";
 import { OrbSpin } from "@bragnan/presence/orbSpin";
@@ -46,7 +48,7 @@ import { forget } from "@/attach";
 import { useCards, useInboxCount, useInFront, type Opened } from "@/board";
 import { useChoices } from "@/phone";
 import { Orb } from "@/presence/Orb";
-import { placesOf } from "@/presence/place";
+import { isTight, placesOf } from "@/presence/place";
 import { Sky } from "@/presence/Sky";
 import { useStill } from "@/presence/still";
 import { useProjected } from "@/presence/useProjected";
@@ -63,6 +65,7 @@ import { PrivateChip, PrivateStart, type Private } from "@/ui/PrivateTalk";
 import { TopicNote } from "@/ui/TopicNote";
 import { AboveKeyboard, Button, Note } from "@/ui/kit";
 import { RequestPill, TopicChip } from "@/ui/RequestCards";
+import { RunNow } from "@/ui/run/RunNow";
 import { Sheet } from "@/ui/Sheet";
 import { Bone, Waiting } from "@/ui/Skeleton";
 import { useTheme } from "@/ui/theme";
@@ -95,6 +98,8 @@ function tellUniverse(event: string, data: string) {
 
 /** Requests of a topic shown when its card is opened; the others are in the web app. */
 const SHOWN = 10;
+/** What stays free under the last answer. */
+const BELOW = 14;
 
 export default function Chat() {
   const t = useTranslations("chat");
@@ -118,11 +123,21 @@ export default function Chat() {
   const [told, setTold] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
+  /** Where the last question starts; it stays at the top, its answer written under it, until the
+   *  person goes elsewhere in the conversation. */
+  const question = useRef({ y: 0, held: false });
+  /** The height the conversation is seen in: the last question has room to come to the top. */
+  const [seenIn, setSeenIn] = useState(0);
+  const land = () => {
+    if (question.current.held) scroll.current?.scrollTo({ y: question.current.y, animated: false });
+  };
   const input = useRef<ComponentRef<typeof TextInput>>(null);
   const spin = useRef(new OrbSpin());
   // What the sphere projects while it works (ADR-0126), and what that is drawn with.
   const [ink] = useState(() => new GlInk());
   const [projection] = useState(() => new Projection(ink));
+  // Once the room it was given is there.
+  useEffect(land, [seenIn]);
   const follows = useRef(new Map<string, AbortController>());
   /** The topic whose card was opened: the next message goes on with it. */
   const [held, setHeld] = useState<{ id: string; title: string } | null>(null);
@@ -230,9 +245,9 @@ export default function Chat() {
       );
       if (opened.current !== mine) return;
       const shown = topic.requests.slice(-SHOWN);
+      question.current = { y: 0, held: true };
       setTurns(shown.map((r) => ({ runId: r.run_id, text: r.question, view: emptyRun })));
       for (const r of shown) followRun(r.run_id, !isTerminal(r.status as RunView["phase"]));
-      setTimeout(() => scroll.current?.scrollToEnd({ animated: false }), 300);
     } catch (e) {
       if (opened.current === mine) setError(said(e));
     }
@@ -291,7 +306,7 @@ export default function Chat() {
       const turn = { runId: created.run.id, text, files: items.map((i) => i.label), view: emptyRun };
       setTurns((ts) => [...ts, turn].slice(-30));
       followRun(created.run.id);
-      setTimeout(() => scroll.current?.scrollToEnd({ animated: true }), 50);
+      question.current.held = true;
     } catch (e) {
       handsFree.current = false;
       setError(said(e));
@@ -364,17 +379,13 @@ export default function Chat() {
             ? "offline"
             : "idle";
   const wished = me.data?.user.preferences?.hologram ?? true;
-  const action = useProjected(last?.view, wished, projection);
-
   /** The room over the composer: what the sphere and the words share. */
   const [room, setRoom] = useState(0);
   const window = useWindowDimensions();
   const { top } = useSafeAreaInsets();
-  const places = placesOf(
-    { width: window.width, height: room || window.height * 0.8, top, composer: 0 },
-    turns.length > 0,
-    action !== undefined,
-  );
+  const screen = { width: window.width, height: room || window.height * 0.8, top, composer: 0 };
+  const action = useProjected(last?.view, wished && !isTight(screen), projection);
+  const places = placesOf(screen, turns.length > 0, action !== undefined);
   const words = useGlide(places.words);
   const waiting = useInboxCount().data?.pending_approvals ?? 0;
 
@@ -395,6 +406,20 @@ export default function Chat() {
     return () => clearTimeout(soon);
   }, [first]);
 
+  /** What a request is doing; one that waits at a limit says so itself, with the ways on. */
+  const now = ({ runId, view }: Turn) =>
+    !isTerminal(view.phase) &&
+    !(view.phase === "paused" && view.limit) && (
+      <RunNow
+        key={runId}
+        runId={runId}
+        view={view}
+        stages={stagesOf(view, subjectOf)}
+        stopping={stopping === runId}
+        onError={(e) => setError(said(e))}
+      />
+    );
+
   const name = me.data?.user.first_name ?? me.data?.user.display_name ?? "";
   return (
     <View style={[styles.fill, { backgroundColor: theme.bg }]}>
@@ -411,7 +436,19 @@ export default function Chat() {
       <AboveKeyboard>
         <View style={styles.fill} onLayout={(e) => setRoom(e.nativeEvent.layout.height)}>
           <Animated.View style={{ height: words }} />
-          <ScrollView ref={scroll} contentContainerStyle={styles.list} keyboardShouldPersistTaps="handled">
+          {/* Under the sphere, as it says it. */}
+          {last && busy && <View style={styles.now}>{now(last)}</View>}
+          <ScrollView
+            ref={scroll}
+            contentContainerStyle={styles.list}
+            keyboardShouldPersistTaps="handled"
+            onLayout={(e) => {
+              setSeenIn(e.nativeEvent.layout.height);
+              land();
+            }}
+            onContentSizeChange={land}
+            onScrollBeginDrag={() => (question.current.held = false)}
+          >
             {turns.length === 0 && (
               <View style={styles.rest}>
                 {me.data || me.isError ? (
@@ -441,7 +478,15 @@ export default function Chat() {
               </View>
             )}
             {turns.map((turn) => (
-              <View key={turn.runId} style={styles.turn}>
+              <View
+                key={turn.runId}
+                style={[styles.turn, turn === last && { minHeight: seenIn - BELOW }]}
+                onLayout={(e) => {
+                  if (turn !== last) return;
+                  question.current.y = e.nativeEvent.layout.y;
+                  land();
+                }}
+              >
                 <Text style={[styles.mine, { backgroundColor: theme.accent, color: theme.accentText }]}>
                   {turn.text || turn.files?.join(", ")}
                 </Text>
@@ -452,9 +497,8 @@ export default function Chat() {
                 )}
                 <AnswerCard
                   id={turn.runId}
-                  text={turn.view.text}
-                  steps={turn.view.steps}
-                  done={isTerminal(turn.view.phase)}
+                  view={turn.view}
+                  stages={stagesOf(turn.view, subjectOf)}
                   ask={(answer) => void send({ ...emptyMessage, text: answer }, true)}
                   asking={sending || busy}
                 />
@@ -464,18 +508,15 @@ export default function Chat() {
                 {approvalBatches(turn.view.approvals).map((asked) => (
                   <ApprovalCard key={asked[0].id} asked={asked} />
                 ))}
-                {turn.view.phase === "paused" && turn.view.limit ? (
+                {turn.view.phase === "paused" && turn.view.limit && (
                   <AtLimit runId={turn.runId} limit={turn.view.limit} />
-                ) : (
-                  !isTerminal(turn.view.phase) && (
-                    <View style={styles.status}>
-                      <Note>{turn.view.phase === "waiting_user" ? t("waiting") : t("working")}</Note>
-                      {/* The one on screen is stopped where the person writes. */}
-                      {turn !== last && (
-                        <Button small kind="plain" label={t("stop")} onPress={() => stop(turn.runId)} />
-                      )}
-                    </View>
-                  )
+                )}
+                {/* The last one is stopped where the person writes. */}
+                {turn !== last && !isTerminal(turn.view.phase) && (
+                  <View style={styles.status}>
+                    {now(turn)}
+                    <Button small kind="plain" label={t("stop")} onPress={() => stop(turn.runId)} />
+                  </View>
                 )}
                 {turn.view.filed && (
                   <TopicNote runId={turn.runId} filed={turn.view.filed} onMoved={setHeld} />
@@ -522,6 +563,7 @@ export default function Chat() {
             error={error}
             voice={voice}
             onTalk={talk}
+            onOpen={(r) => void openCard(r)}
           />
         </View>
       </AboveKeyboard>
@@ -573,7 +615,7 @@ function useGlide(to: number): Animated.Value {
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
-  list: { paddingHorizontal: 16, paddingBottom: 14, gap: 16 },
+  list: { paddingHorizontal: 16, paddingBottom: BELOW, gap: 16 },
   rest: { alignItems: "center", gap: 14 },
   hello: { fontSize: 27, lineHeight: 34, fontWeight: "600", letterSpacing: -0.6, textAlign: "center" },
   turn: { gap: 8 },
@@ -590,7 +632,8 @@ const styles = StyleSheet.create({
   },
   files: { alignSelf: "flex-end", maxWidth: "85%", fontSize: 13, lineHeight: 18 },
   answers: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  status: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+  now: { paddingHorizontal: 16, paddingBottom: 12 },
+  status: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 },
   foot: { paddingHorizontal: 12, paddingBottom: 10, paddingTop: 4, gap: 8 },
   // What goes with the next message, on as many lines as a narrow phone needs.
   ways: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: 8 },

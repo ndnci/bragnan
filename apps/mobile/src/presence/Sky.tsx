@@ -233,4 +233,7 @@ function run(gl: ExpoWebGLRenderingContext, r: Run): () => void {
 
 const NOWHERE: Box = { left: 0, top: 0, width: 0, height: 0 };
 
-const styles = StyleSheet.create({ sky: { overflow: "hidden" } });
+const styles = StyleSheet.create({
+  // Always from the left, as it is counted, also where lines are read from right to left.
+  sky: { overflow: "hidden", direction: "ltr" },
+});

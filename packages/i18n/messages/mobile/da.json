@@ -49,7 +49,6 @@
     "stop": "Stop",
     "newTopic": "Nyt emne",
     "hello": "Hvad har du på sinde, {name}?",
-    "working": "Arbejder…",
     "waiting": "Venter på dit svar",
     "failed": "Det virkede ikke: {error}",
     "cancelled": "Stoppet.",
@@ -57,7 +56,6 @@
     "micDenied": "Tillad mikrofonen for at tale med din assistent.",
     "codeOmitted": "(kode vist på skærmen)",
     "touch": "Tryk for at tale, træk for at dreje.",
-    "add": "Føj til denne besked",
     "photos": "Billeder",
     "camera": "Kamera",
     "voiceMode": "Tal med Bragnan",
@@ -384,7 +382,7 @@
   "guide": {
     "skip": "Spring over",
     "sphere": "Dens farve og bevægelse viser, hvad den laver. Tryk på kuglen for at tale, eller drej den med fingeren.",
-    "composer": "Bed om hvad som helst her. Knappen + tilføjer billeder, filer eller dybdegående research, og mikrofonen skriver det, du siger. Mens den arbejder, vises det, den laver, over kuglen.",
+    "composer": "Bed om hvad som helst her. Papirclipsen tilføjer billeder og filer, mikrofonen skriver det, du siger, og med + vælger du dybdegående research, model eller budget. Mens den arbejder, vises det, den laver, over kuglen.",
     "tabsTitle": "Og alt det andet",
     "tabs": "Din indbakke, dine opgaver og dine filer. Det sidste ikon åbner hukommelsen og indstillingerne, hvor du kan vise navnene på ikonerne."
   }

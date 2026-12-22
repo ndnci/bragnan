@@ -801,3 +801,5 @@ firecrawl
 btrim
 noheader
 nounits
+msaa
+ellipsize

@@ -49,7 +49,6 @@
     "stop": "Stoppen",
     "newTopic": "Nieuw onderwerp",
     "hello": "Waar denk je aan, {name}?",
-    "working": "Bezig…",
     "waiting": "Wachten op je antwoord",
     "failed": "Het is niet gelukt: {error}",
     "cancelled": "Gestopt.",
@@ -57,7 +56,6 @@
     "micDenied": "Sta de microfoon toe om met je assistent te praten.",
     "codeOmitted": "(code weergegeven op scherm)",
     "touch": "Raak aan om te praten, sleep om te draaien.",
-    "add": "Aan dit bericht toevoegen",
     "photos": "Foto’s",
     "camera": "Camera",
     "voiceMode": "Met Bragnan praten",
@@ -384,7 +382,7 @@
   "guide": {
     "skip": "Overslaan",
     "sphere": "De kleur en beweging laten zien wat het doet. Raak de bol aan om te praten, of draai hem met je vinger.",
-    "composer": "Vraag hier wat je wilt. Met + voeg je foto’s, bestanden of diepgaand onderzoek toe, en de microfoon schrijft wat je zegt. Terwijl het werkt, verschijnt boven de bol wat het doet.",
+    "composer": "Vraag hier wat je wilt. Met de paperclip voeg je foto’s en bestanden toe, de microfoon schrijft wat je zegt, en met + kies je diepgaand onderzoek, het model of het budget. Terwijl het werkt, verschijnt boven de bol wat het doet.",
     "tabsTitle": "En al het andere",
     "tabs": "Je Postvak IN, je taken en je bestanden. Het laatste pictogram opent het geheugen en de instellingen, waar je de namen van deze pictogrammen kunt tonen."
   }

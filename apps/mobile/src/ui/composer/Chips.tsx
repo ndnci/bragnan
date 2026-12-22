@@ -1,4 +1,4 @@
-/** What the message goes with besides its words: the model it is for, its budget and its time. */
+/** What the message goes with besides its words: its model, deep research, its budget and its time. */
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useFormatter, useTranslations } from "use-intl";
 import { formatMoney } from "@bragnan/client/money";
@@ -22,7 +22,7 @@ export function MessageChips({
   const format = useFormatter();
   const currency = useCurrency();
   const { active, clear } = useModels(message.model);
-  const { budgetMicros, minutes } = message.options;
+  const { budgetMicros, minutes, research } = message.options;
   const amount = budgetMicros !== null && currency ? formatMoney(format, budgetMicros, currency) : null;
   const time = minutes !== null ? formatMinutes(format, minutes) : null;
   const budget =
@@ -33,7 +33,7 @@ export function MessageChips({
         : time
           ? t("time", { time })
           : null;
-  if (!active && !budget) return null;
+  if (!active && !research && !budget) return null;
   const refused = active?.kind === "kept" ? active.refused : null;
   const about =
     active?.kind === "next"
@@ -54,6 +54,16 @@ export function MessageChips({
           onRemove={() =>
             active.kind === "next" ? onChange((m) => ({ ...m, model: null })) : clear.mutate()
           }
+        />
+      )}
+      {research && (
+        <Chip
+          icon="research"
+          label={t("research")}
+          name={`${t("research")}: ${t("researchAbout")}`}
+          remove={t("researchRemove")}
+          onOpen={() => onOpen("more")}
+          onRemove={() => onChange((m) => ({ ...m, options: { ...m.options, research: false } }))}
         />
       )}
       {budget && (

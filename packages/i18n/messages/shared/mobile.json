@@ -116,6 +116,24 @@
       "teach_model": "Teach a small model a task",
       "train_robot": "Train a robot in a simulation"
     },
+    "subjects": {
+      "memory": "Memory",
+      "tasks": "Tasks and reminders",
+      "automations": "Automations",
+      "calendar": "Calendar",
+      "mail": "Email",
+      "files": "Files and drives",
+      "web": "Web",
+      "apis": "Connected APIs",
+      "creation": "Images, videos and sounds",
+      "vault": "Vault and cards",
+      "github": "GitHub",
+      "code": "Code",
+      "workshop": "Workshop",
+      "apps": "Writing apps",
+      "general": "General",
+      "installed": "Installed apps"
+    },
     "approval": {
       "outsideContent": "Asked because this request read content from outside (a web page, an email, another service), which could try to steer Bragnan.",
       "unknownAddress": "Asked because this request read content from outside, and nobody gave it this address: neither you, nor what it read. An address can carry data out."
@@ -139,6 +157,35 @@
     },
     "hologram": "What Bragnan is doing: {action}",
     "steered": "Instruction added. Bragnan will take it into account.",
+    "run": {
+      "pause": "Pause",
+      "resume": "Resume",
+      "paused": "Paused. Resume when you’re ready.",
+      "pauseRequested": "It pauses as soon as the current step ends.",
+      "stopping": "I’m stopping…",
+      "thinking": "Thinking…",
+      "queued": "I’m reading your message.",
+      "doing": "{what}…",
+      "answering": "I’m writing the answer.",
+      "concluding": "I’m writing what I found.",
+      "stage": {
+        "label": "Steps of your request",
+        "understand": "Understanding",
+        "understandAbout": "Your message and what I remember",
+        "answer": "Answer",
+        "answerAbout": "What I found or did",
+        "helper": "Help from a colleague",
+        "state": {
+          "todo": "to do",
+          "now": "in progress",
+          "waiting": "waiting for you",
+          "paused": "paused",
+          "done": "done",
+          "failed": "failed",
+          "stopped": "stopped"
+        }
+      }
+    },
     "atLimit": {
       "why": {
         "max_steps": "I paused at the limit of steps of one request, with everything I found so far.",
@@ -157,6 +204,7 @@
     },
     "composer": {
       "attach": "Attach files",
+      "more": "Model, deep research, budget…",
       "remove": "Remove {name}",
       "stopping": "Stopping…",
       "steer": "Add to the current request",
@@ -186,6 +234,15 @@
         "characters": "{count, plural, one {# character} other {# characters}}",
         "cut": "Only the beginning is shown here. The whole file will be sent.",
         "tooMany": "A message takes {max, number} files at most: remove {over, number}."
+      },
+      "recent": {
+        "open": "Recent requests",
+        "title": "Recent requests",
+        "search": "Search your requests",
+        "empty": "No requests yet.",
+        "noMatch": "No request matches.",
+        "error": "Your requests could not be loaded.",
+        "topic": "topic {title}"
       },
       "voice": {
         "label": "Voice input",
@@ -376,6 +433,24 @@
       "teach_model": "Enseigner une tâche à un petit modèle",
       "train_robot": "Entraîner un robot dans une simulation"
     },
+    "subjects": {
+      "memory": "Mémoire",
+      "tasks": "Tâches et rappels",
+      "automations": "Automatisations",
+      "calendar": "Agenda",
+      "mail": "E-mail",
+      "files": "Fichiers et disques en ligne",
+      "web": "Web",
+      "apis": "API connectées",
+      "creation": "Images, vidéos et sons",
+      "vault": "Coffre et cartes",
+      "github": "GitHub",
+      "code": "Code",
+      "workshop": "Atelier",
+      "apps": "Écriture d’apps",
+      "general": "Général",
+      "installed": "Apps installées"
+    },
     "approval": {
       "outsideContent": "Demandé parce que cette demande a lu un contenu extérieur (page web, e-mail, autre service), qui pourrait essayer de détourner Bragnan.",
       "unknownAddress": "Demandé parce que cette requête a lu du contenu provenant de l'extérieur, et personne ne lui a donné cette adresse : ni vous, ni ce qu'elle a lu. Une adresse peut transporter des données vers l'extérieur."
@@ -399,6 +474,35 @@
     },
     "hologram": "Ce que fait Bragnan : {action}",
     "steered": "Instruction ajoutée. Bragnan va en tenir compte.",
+    "run": {
+      "pause": "Pause",
+      "resume": "Reprendre",
+      "paused": "En pause. Reprenez quand vous voulez.",
+      "pauseRequested": "La pause commence dès la fin de l’étape en cours.",
+      "stopping": "Je m’arrête…",
+      "thinking": "Réflexion…",
+      "queued": "Je lis votre message.",
+      "doing": "{what}…",
+      "answering": "J’écris la réponse.",
+      "concluding": "J’écris ce que j’ai trouvé.",
+      "stage": {
+        "label": "Étapes de votre demande",
+        "understand": "Compréhension",
+        "understandAbout": "Votre message et mes souvenirs",
+        "answer": "Réponse",
+        "answerAbout": "Ce que j’ai trouvé ou fait",
+        "helper": "Aide d’un collègue",
+        "state": {
+          "todo": "à faire",
+          "now": "en cours",
+          "waiting": "vous attend",
+          "paused": "en pause",
+          "done": "terminée",
+          "failed": "en échec",
+          "stopped": "arrêtée"
+        }
+      }
+    },
     "atLimit": {
       "why": {
         "max_steps": "Je me suis mis en pause à la limite d’étapes d’une demande, avec tout ce que j’ai trouvé jusqu’ici.",
@@ -417,6 +521,7 @@
     },
     "composer": {
       "attach": "Joindre des fichiers",
+      "more": "Modèle, recherche approfondie, budget…",
       "remove": "Retirer {name}",
       "stopping": "Arrêt en cours…",
       "steer": "Ajouter à la demande en cours",
@@ -446,6 +551,15 @@
         "characters": "{count, plural, one {# caractère} other {# caractères}}",
         "cut": "Seul le début est affiché ici. Le fichier entier sera envoyé.",
         "tooMany": "Un message contient au plus {max, number} fichiers : retirez-en {over, number}."
+      },
+      "recent": {
+        "open": "Demandes récentes",
+        "title": "Demandes récentes",
+        "search": "Rechercher dans vos demandes",
+        "empty": "Aucune demande pour l'instant.",
+        "noMatch": "Aucune demande ne correspond.",
+        "error": "Impossible de charger vos demandes.",
+        "topic": "sujet {title}"
       },
       "voice": {
         "label": "Saisie vocale",
@@ -636,6 +750,24 @@
       "teach_model": "Enseñar una tarea a un modelo pequeño",
       "train_robot": "Entrenar un robot en una simulación"
     },
+    "subjects": {
+      "memory": "Memoria",
+      "tasks": "Tareas y recordatorios",
+      "automations": "Automatizaciones",
+      "calendar": "Calendario",
+      "mail": "Correo",
+      "files": "Archivos y unidades",
+      "web": "Web",
+      "apis": "APIs conectadas",
+      "creation": "Imágenes, vídeos y sonidos",
+      "vault": "Bóveda y tarjetas",
+      "github": "GitHub",
+      "code": "Código",
+      "workshop": "Taller",
+      "apps": "Escribir apps",
+      "general": "General",
+      "installed": "Apps instaladas"
+    },
     "approval": {
       "outsideContent": "Se pregunta porque esta solicitud ha leído contenido externo (una página web, un correo, otro servicio) que podría intentar desviar a Bragnan.",
       "unknownAddress": "Se pregunta porque esta solicitud leyó contenido externo y nadie le dio esta dirección: ni tú ni lo que leyó. Una dirección puede sacar datos."
@@ -659,6 +791,35 @@
     },
     "hologram": "Lo que Bragnan está haciendo: {action}",
     "steered": "Instrucción añadida. Bragnan la tendrá en cuenta.",
+    "run": {
+      "pause": "Pausar",
+      "resume": "Reanudar",
+      "paused": "En pausa. Reanuda cuando quieras.",
+      "pauseRequested": "Se detiene en cuanto termine el paso actual.",
+      "stopping": "Me estoy deteniendo…",
+      "thinking": "Pensando…",
+      "queued": "Estoy leyendo tu mensaje.",
+      "doing": "{what}…",
+      "answering": "Estoy escribiendo la respuesta.",
+      "concluding": "Estoy escribiendo lo que encontré.",
+      "stage": {
+        "label": "Pasos de tu petición",
+        "understand": "Comprensión",
+        "understandAbout": "Tu mensaje y lo que recuerdo",
+        "answer": "Respuesta",
+        "answerAbout": "Lo que he encontrado o hecho",
+        "helper": "Ayuda de un compañero",
+        "state": {
+          "todo": "por hacer",
+          "now": "en curso",
+          "waiting": "te espera",
+          "paused": "en pausa",
+          "done": "hecho",
+          "failed": "con error",
+          "stopped": "detenido"
+        }
+      }
+    },
     "atLimit": {
       "why": {
         "max_steps": "Pausé en el límite de pasos de una solicitud, con todo lo que encontré hasta ahora.",
@@ -677,6 +838,7 @@
     },
     "composer": {
       "attach": "Adjuntar archivos",
+      "more": "Modelo, investigación profunda, presupuesto…",
       "remove": "Quitar {name}",
       "stopping": "Deteniendo…",
       "steer": "Añadir a la solicitud en curso",
@@ -706,6 +868,15 @@
         "characters": "{count, plural, one {# carácter} other {# caracteres}}",
         "cut": "Aquí solo se muestra el principio. Se enviará el archivo completo.",
         "tooMany": "Un mensaje admite como máximo {max, number} archivos: quita {over, number}."
+      },
+      "recent": {
+        "open": "Solicitudes recientes",
+        "title": "Solicitudes recientes",
+        "search": "Buscar en tus solicitudes",
+        "empty": "Aún no hay solicitudes.",
+        "noMatch": "Ninguna solicitud coincide.",
+        "error": "No se pudieron cargar tus solicitudes.",
+        "topic": "tema {title}"
       },
       "voice": {
         "label": "Entrada de voz",
@@ -896,6 +1067,24 @@
       "teach_model": "Insegna un compito a un piccolo modello",
       "train_robot": "Addestra un robot in una simulazione"
     },
+    "subjects": {
+      "memory": "Memoria",
+      "tasks": "Attività e promemoria",
+      "automations": "Automazioni",
+      "calendar": "Calendario",
+      "mail": "Email",
+      "files": "File e archivi cloud",
+      "web": "Web",
+      "apis": "API connesse",
+      "creation": "Immagini, video e suoni",
+      "vault": "Cassaforte e carte",
+      "github": "GitHub",
+      "code": "Codice",
+      "workshop": "Officina",
+      "apps": "Scrittura di app",
+      "general": "Generale",
+      "installed": "App installate"
+    },
     "approval": {
       "outsideContent": "Richiesto perché questa richiesta ha letto contenuti esterni (una pagina web, un'email, un altro servizio) che potrebbero cercare di sviare Bragnan.",
       "unknownAddress": "Richiesta perché questa richiesta ha letto contenuti dall'esterno e nessuno le ha fornito questo indirizzo: né tu, né ciò che ha letto. Un indirizzo può trasportare dati all'esterno."
@@ -919,6 +1108,35 @@
     },
     "hologram": "Cosa sta facendo Bragnan: {action}",
     "steered": "Istruzione aggiunta. Bragnan ne terrà conto.",
+    "run": {
+      "pause": "Pausa",
+      "resume": "Riprendi",
+      "paused": "In pausa. Riprendi quando vuoi.",
+      "pauseRequested": "Si ferma appena termina il passaggio in corso.",
+      "stopping": "Mi sto fermando…",
+      "thinking": "Sto pensando…",
+      "queued": "Sto leggendo il tuo messaggio.",
+      "doing": "{what}…",
+      "answering": "Sto scrivendo la risposta.",
+      "concluding": "Sto scrivendo ciò che ho trovato.",
+      "stage": {
+        "label": "Passaggi della tua richiesta",
+        "understand": "Comprensione",
+        "understandAbout": "Il tuo messaggio e i miei ricordi",
+        "answer": "Risposta",
+        "answerAbout": "Ciò che ho trovato o fatto",
+        "helper": "Aiuto di un collega",
+        "state": {
+          "todo": "da fare",
+          "now": "in corso",
+          "waiting": "ti aspetta",
+          "paused": "in pausa",
+          "done": "fatto",
+          "failed": "non riuscito",
+          "stopped": "interrotto"
+        }
+      }
+    },
     "atLimit": {
       "why": {
         "max_steps": "Mi sono messo in pausa al limite dei passaggi di una richiesta, con tutto ciò che ho trovato finora.",
@@ -937,6 +1155,7 @@
     },
     "composer": {
       "attach": "Allega file",
+      "more": "Modello, ricerca approfondita, budget…",
       "remove": "Rimuovi {name}",
       "stopping": "Mi sto fermando…",
       "steer": "Aggiungi alla richiesta in corso",
@@ -966,6 +1185,15 @@
         "characters": "{count, plural, one {# carattere} other {# caratteri}}",
         "cut": "Qui è mostrato solo l’inizio. Verrà inviato il file intero.",
         "tooMany": "Un messaggio può contenere al massimo {max, number} file: rimuovine {over, number}."
+      },
+      "recent": {
+        "open": "Richieste recenti",
+        "title": "Richieste recenti",
+        "search": "Cerca tra le tue richieste",
+        "empty": "Ancora nessuna richiesta.",
+        "noMatch": "Nessuna richiesta corrisponde.",
+        "error": "Impossibile caricare le tue richieste.",
+        "topic": "argomento {title}"
       },
       "voice": {
         "label": "Input vocale",
@@ -1156,6 +1384,24 @@
       "teach_model": "Einem kleinen Modell eine Aufgabe beibringen",
       "train_robot": "Einen Roboter in einer Simulation trainieren"
     },
+    "subjects": {
+      "memory": "Gedächtnis",
+      "tasks": "Aufgaben und Erinnerungen",
+      "automations": "Automationen",
+      "calendar": "Kalender",
+      "mail": "E-Mail",
+      "files": "Dateien und Cloud-Speicher",
+      "web": "Web",
+      "apis": "Verbundene APIs",
+      "creation": "Bilder, Videos und Töne",
+      "vault": "Tresor und Karten",
+      "github": "GitHub",
+      "code": "Code",
+      "workshop": "Werkstatt",
+      "apps": "Apps schreiben",
+      "general": "Allgemein",
+      "installed": "Installierte Apps"
+    },
     "approval": {
       "outsideContent": "Nachgefragt, weil diese Anfrage Inhalte von außen gelesen hat (eine Webseite, eine E-Mail, einen anderen Dienst), die versuchen könnten, Bragnan zu lenken.",
       "unknownAddress": "Gefragt, weil diese Anfrage Inhalte von außen gelesen hat und niemand ihr diese Adresse gegeben hat: weder du noch das, was sie gelesen hat. Eine Adresse kann Daten nach außen tragen."
@@ -1179,6 +1425,35 @@
     },
     "hologram": "Was Bragnan tut: {action}",
     "steered": "Anweisung hinzugefügt. Bragnan berücksichtigt sie.",
+    "run": {
+      "pause": "Pausieren",
+      "resume": "Fortsetzen",
+      "paused": "Pausiert. Setze fort, wann du willst.",
+      "pauseRequested": "Pausiert, sobald der aktuelle Schritt fertig ist.",
+      "stopping": "Ich stoppe…",
+      "thinking": "Denke nach…",
+      "queued": "Ich lese deine Nachricht.",
+      "doing": "{what}…",
+      "answering": "Ich schreibe die Antwort.",
+      "concluding": "Ich schreibe, was ich gefunden habe.",
+      "stage": {
+        "label": "Schritte deiner Anfrage",
+        "understand": "Verstehen",
+        "understandAbout": "Deine Nachricht und meine Erinnerungen",
+        "answer": "Antwort",
+        "answerAbout": "Was ich gefunden oder getan habe",
+        "helper": "Hilfe eines Kollegen",
+        "state": {
+          "todo": "offen",
+          "now": "läuft",
+          "waiting": "wartet auf dich",
+          "paused": "pausiert",
+          "done": "erledigt",
+          "failed": "fehlgeschlagen",
+          "stopped": "gestoppt"
+        }
+      }
+    },
     "atLimit": {
       "why": {
         "max_steps": "Ich habe an der Grenze der Schritte einer Anfrage pausiert, mit allem, was ich bisher gefunden habe.",
@@ -1197,6 +1472,7 @@
     },
     "composer": {
       "attach": "Dateien anhängen",
+      "more": "Modell, Deep Research, Budget…",
       "remove": "{name} entfernen",
       "stopping": "Stoppen…",
       "steer": "Zur laufenden Anfrage hinzufügen",
@@ -1226,6 +1502,15 @@
         "characters": "{count, plural, one {# Zeichen} other {# Zeichen}}",
         "cut": "Hier wird nur der Anfang angezeigt. Die ganze Datei wird gesendet.",
         "tooMany": "Eine Nachricht fasst höchstens {max, number} Dateien: Entferne {over, number}."
+      },
+      "recent": {
+        "open": "Letzte Anfragen",
+        "title": "Letzte Anfragen",
+        "search": "Deine Anfragen durchsuchen",
+        "empty": "Noch keine Anfragen.",
+        "noMatch": "Keine Anfrage passt.",
+        "error": "Deine Anfragen konnten nicht geladen werden.",
+        "topic": "Thema {title}"
       },
       "voice": {
         "label": "Spracheingabe",
@@ -1416,6 +1701,24 @@
       "teach_model": "Een klein model een taak leren",
       "train_robot": "Train een robot in een simulatie"
     },
+    "subjects": {
+      "memory": "Geheugen",
+      "tasks": "Taken en herinneringen",
+      "automations": "Automatiseringen",
+      "calendar": "Agenda",
+      "mail": "E-mail",
+      "files": "Bestanden en schijven",
+      "web": "Web",
+      "apis": "Aangesloten API's",
+      "creation": "Afbeeldingen, video's en geluiden",
+      "vault": "Kluis en kaarten",
+      "github": "GitHub",
+      "code": "Code",
+      "workshop": "Werkplaats",
+      "apps": "Apps schrijven",
+      "general": "Algemeen",
+      "installed": "Geïnstalleerde apps"
+    },
     "approval": {
       "outsideContent": "Gevraagd omdat dit verzoek inhoud van buitenaf heeft gelezen (een webpagina, een e-mail, een andere dienst), die Bragnan zou kunnen proberen te sturen.",
       "unknownAddress": "Gevraagd omdat dit verzoek inhoud van buitenaf heeft gelezen, en niemand het dit adres heeft gegeven: noch jij, noch wat het las. Een adres kan gegevens naar buiten brengen."
@@ -1439,6 +1742,35 @@
     },
     "hologram": "Wat Bragnan doet: {action}",
     "steered": "Instructie toegevoegd. Bragnan zal er rekening mee houden.",
+    "run": {
+      "pause": "Pauzeren",
+      "resume": "Hervatten",
+      "paused": "Gepauzeerd. Hervat wanneer je klaar bent.",
+      "pauseRequested": "Het pauzeert zodra de huidige stap eindigt.",
+      "stopping": "Ik ben aan het stoppen…",
+      "thinking": "Denkt…",
+      "queued": "Ik lees je bericht.",
+      "doing": "{what}…",
+      "answering": "Ik schrijf het antwoord.",
+      "concluding": "Ik schrijf wat ik heb gevonden.",
+      "stage": {
+        "label": "Stappen van jouw aanvraag",
+        "understand": "Begrijpen",
+        "understandAbout": "Jouw bericht en wat ik me herinner",
+        "answer": "Antwoord",
+        "answerAbout": "Wat ik heb gevonden of gedaan",
+        "helper": "Hulp van een collega",
+        "state": {
+          "todo": "te doen",
+          "now": "bezig",
+          "waiting": "wacht op jou",
+          "paused": "gepauzeerd",
+          "done": "voltooid",
+          "failed": "mislukt",
+          "stopped": "gestopt"
+        }
+      }
+    },
     "atLimit": {
       "why": {
         "max_steps": "Ik pauzeerde bij de limiet van stappen van één verzoek, met alles wat ik tot nu toe heb gevonden.",
@@ -1457,6 +1789,7 @@
     },
     "composer": {
       "attach": "Bestanden bijvoegen",
+      "more": "Model, diepgaand onderzoek, budget…",
       "remove": "{name} verwijderen",
       "stopping": "Bezig met stoppen…",
       "steer": "Toevoegen aan het huidige verzoek",
@@ -1486,6 +1819,15 @@
         "characters": "{count, plural, one {# teken} other {# tekens}}",
         "cut": "Alleen het begin wordt hier weergegeven. Het volledige bestand wordt verzonden.",
         "tooMany": "Een bericht mag maximaal {max, number} bestanden bevatten: verwijder {over, number}."
+      },
+      "recent": {
+        "open": "Recente verzoeken",
+        "title": "Recente verzoeken",
+        "search": "Zoek in je verzoeken",
+        "empty": "Nog geen verzoeken.",
+        "noMatch": "Geen overeenkomend verzoek.",
+        "error": "Je verzoeken konden niet worden geladen.",
+        "topic": "onderwerp {title}"
       },
       "voice": {
         "label": "Spraakinvoer",
@@ -1676,6 +2018,24 @@
       "teach_model": "Ensinar uma tarefa a um modelo pequeno",
       "train_robot": "Treinar um robô numa simulação"
     },
+    "subjects": {
+      "memory": "Memória",
+      "tasks": "Tarefas e lembretes",
+      "automations": "Automações",
+      "calendar": "Calendário",
+      "mail": "E-mail",
+      "files": "Ficheiros e unidades",
+      "web": "Web",
+      "apis": "APIs Conectadas",
+      "creation": "Imagens, vídeos e sons",
+      "vault": "Cofre e cartões",
+      "github": "GitHub",
+      "code": "Código",
+      "workshop": "Oficina",
+      "apps": "Escrever aplicações",
+      "general": "Geral",
+      "installed": "Aplicações instaladas"
+    },
     "approval": {
       "outsideContent": "Pergunta feita porque este pedido leu conteúdo externo (uma página web, um e-mail, outro serviço), o que poderia tentar orientar o Bragnan.",
       "unknownAddress": "Perguntou-se porque esta solicitação leu conteúdo de fora, e ninguém deu a ela este endereço: nem o utilizador, nem o que ela leu. Um endereço pode transportar dados para fora."
@@ -1699,6 +2059,35 @@
     },
     "hologram": "O que Bragnan está a fazer: {action}",
     "steered": "Instrução adicionada. O Bragnan terá em conta.",
+    "run": {
+      "pause": "Pausar",
+      "resume": "Retomar",
+      "paused": "Pausado. Retome quando estiver pronto.",
+      "pauseRequested": "Pausa assim que a etapa atual termina.",
+      "stopping": "Estou a parar…",
+      "thinking": "A pensar…",
+      "queued": "Estou a ler a sua mensagem.",
+      "doing": "{what}…",
+      "answering": "Estou a escrever a resposta.",
+      "concluding": "Estou a escrever o que encontrei.",
+      "stage": {
+        "label": "Etapas da sua solicitação",
+        "understand": "Entendimento",
+        "understandAbout": "A sua mensagem e o que me lembro",
+        "answer": "Resposta",
+        "answerAbout": "O que encontrei ou fiz",
+        "helper": "Ajuda de um colega",
+        "state": {
+          "todo": "a fazer",
+          "now": "em andamento",
+          "waiting": "à sua espera",
+          "paused": "pausado",
+          "done": "concluído",
+          "failed": "falhou",
+          "stopped": "parado"
+        }
+      }
+    },
     "atLimit": {
       "why": {
         "max_steps": "Pausei no limite de etapas de uma solicitação, com tudo o que encontrei até agora.",
@@ -1717,6 +2106,7 @@
     },
     "composer": {
       "attach": "Anexar ficheiros",
+      "more": "Modelo, pesquisa aprofundada, orçamento…",
       "remove": "Remover {name}",
       "stopping": "A parar…",
       "steer": "Adicionar ao pedido atual",
@@ -1746,6 +2136,15 @@
         "characters": "{count, plural, one {# caractere} other {# caracteres}}",
         "cut": "Apenas o início é mostrado aqui. O ficheiro inteiro será enviado.",
         "tooMany": "Uma mensagem aceita no máximo {max, number} ficheiros: remova {over, number}."
+      },
+      "recent": {
+        "open": "Pedidos recentes",
+        "title": "Pedidos recentes",
+        "search": "Pesquisar os seus pedidos",
+        "empty": "Nenhum pedido ainda.",
+        "noMatch": "Nenhum pedido corresponde.",
+        "error": "Os seus pedidos não puderam ser carregados.",
+        "topic": "tópico {title}"
       },
       "voice": {
         "label": "Entrada de voz",
@@ -1936,6 +2335,24 @@
       "teach_model": "Lär en liten modell en uppgift",
       "train_robot": "Träna en robot i en simulering"
     },
+    "subjects": {
+      "memory": "Minne",
+      "tasks": "Uppgifter och påminnelser",
+      "automations": "Automationer",
+      "calendar": "Kalender",
+      "mail": "E-post",
+      "files": "Filer och enheter",
+      "web": "Webb",
+      "apis": "Anslutna API:er",
+      "creation": "Bilder, videor och ljud",
+      "vault": "Valv och kort",
+      "github": "GitHub",
+      "code": "Kod",
+      "workshop": "Verkstad",
+      "apps": "Skriva appar",
+      "general": "Allmänt",
+      "installed": "Installerade appar"
+    },
     "approval": {
       "outsideContent": "Frågade eftersom denna begäran läste innehåll utifrån (en webbsida, ett e-postmeddelande, en annan tjänst), vilket kan försöka styra Bragnan.",
       "unknownAddress": "Frågade eftersom denna begäran läste innehåll utifrån, och ingen gav den denna adress: varken du eller det den läste. En adress kan föra ut data."
@@ -1959,6 +2376,35 @@
     },
     "hologram": "Vad Bragnan gör: {action}",
     "steered": "Instruktion tillagd. Bragnan kommer att ta hänsyn till den.",
+    "run": {
+      "pause": "Pausa",
+      "resume": "Återuppta",
+      "paused": "Pausad. Återuppta när du är redo.",
+      "pauseRequested": "Den pausar så snart det aktuella steget är klart.",
+      "stopping": "Jag stoppar…",
+      "thinking": "Tänker…",
+      "queued": "Jag läser ditt meddelande.",
+      "doing": "{what}…",
+      "answering": "Jag skriver svaret.",
+      "concluding": "Jag skriver vad jag hittade.",
+      "stage": {
+        "label": "Steg i din förfrågan",
+        "understand": "Förståelse",
+        "understandAbout": "Ditt meddelande och vad jag minns",
+        "answer": "Svar",
+        "answerAbout": "Vad jag hittade eller gjorde",
+        "helper": "Hjälp från en kollega",
+        "state": {
+          "todo": "att göra",
+          "now": "pågående",
+          "waiting": "väntar på dig",
+          "paused": "pausad",
+          "done": "klar",
+          "failed": "misslyckades",
+          "stopped": "stoppad"
+        }
+      }
+    },
     "atLimit": {
       "why": {
         "max_steps": "Jag pausade vid gränsen för steg i en förfrågan, med allt jag hittat hittills.",
@@ -1977,6 +2423,7 @@
     },
     "composer": {
       "attach": "Bifoga filer",
+      "more": "Modell, djup forskning, budget…",
       "remove": "Ta bort {name}",
       "stopping": "Stoppar…",
       "steer": "Lägg till i den aktuella begäran",
@@ -2006,6 +2453,15 @@
         "characters": "{count, plural, one {# tecken} other {# tecken}}",
         "cut": "Endast början visas här. Hela filen kommer att skickas.",
         "tooMany": "Ett meddelande kan ha högst {max, number} filer: ta bort {over, number}."
+      },
+      "recent": {
+        "open": "Senaste begäranden",
+        "title": "Senaste begäranden",
+        "search": "Sök dina begäranden",
+        "empty": "Inga begäranden än.",
+        "noMatch": "Ingen begäran matchar.",
+        "error": "Dina begäranden kunde inte laddas.",
+        "topic": "ämne {title}"
       },
       "voice": {
         "label": "Röstinmatning",
@@ -2196,6 +2652,24 @@
       "teach_model": "Lær en lille model en opgave",
       "train_robot": "Træn en robot i en simulering"
     },
+    "subjects": {
+      "memory": "Hukommelse",
+      "tasks": "Opgaver og påmindelser",
+      "automations": "Automatiseringer",
+      "calendar": "Kalender",
+      "mail": "E-mail",
+      "files": "Filer og drev",
+      "web": "Web",
+      "apis": "Tilsluttede API'er",
+      "creation": "Billeder, videoer og lyde",
+      "vault": "Boks og kort",
+      "github": "GitHub",
+      "code": "Kode",
+      "workshop": "Værksted",
+      "apps": "Skrive apps",
+      "general": "Generelt",
+      "installed": "Installerede apps"
+    },
     "approval": {
       "outsideContent": "Spurgt fordi denne anmodning læste indhold fra ekstern kilde (en webside, en e-mail, en anden tjeneste), som kunne forsøge at styre Bragnan.",
       "unknownAddress": "Spurgt, fordi denne anmodning læste indhold udefra, og ingen gav den denne adresse: hverken dig eller det, den læste. En adresse kan bære data ud."
@@ -2219,6 +2693,35 @@
     },
     "hologram": "Hvad Bragnan laver: {action}",
     "steered": "Instruktion tilføjet. Bragnan tager det i betragtning.",
+    "run": {
+      "pause": "Pause",
+      "resume": "Genoptag",
+      "paused": "Pauset. Genoptag når du er klar.",
+      "pauseRequested": "Den sætter på pause, så snart det aktuelle trin er slut.",
+      "stopping": "Jeg stopper…",
+      "thinking": "Tænker…",
+      "queued": "Jeg læser din besked.",
+      "doing": "{what}…",
+      "answering": "Jeg skriver svaret.",
+      "concluding": "Jeg skriver, hvad jeg fandt.",
+      "stage": {
+        "label": "Trin i din anmodning",
+        "understand": "Forståelse",
+        "understandAbout": "Din besked og hvad jeg husker",
+        "answer": "Svar",
+        "answerAbout": "Hvad jeg fandt eller gjorde",
+        "helper": "Hjælp fra en kollega",
+        "state": {
+          "todo": "skal gøres",
+          "now": "i gang",
+          "waiting": "venter på dig",
+          "paused": "sat på pause",
+          "done": "færdig",
+          "failed": "mislykkedes",
+          "stopped": "stoppet"
+        }
+      }
+    },
     "atLimit": {
       "why": {
         "max_steps": "Jeg paused ved grænsen for trin i én anmodning, med alt hvad jeg har fundet indtil videre.",
@@ -2237,6 +2740,7 @@
     },
     "composer": {
       "attach": "Vedhæft filer",
+      "more": "Model, dybdegående research, budget…",
       "remove": "Fjern {name}",
       "stopping": "Stopper…",
       "steer": "Tilføj til den aktuelle anmodning",
@@ -2266,6 +2770,15 @@
         "characters": "{count, plural, one {# tegn} other {# tegn}}",
         "cut": "Kun begyndelsen vises her. Hele filen sendes.",
         "tooMany": "En besked kan højst indeholde {max, number} filer: fjern {over, number}."
+      },
+      "recent": {
+        "open": "Seneste anmodninger",
+        "title": "Seneste anmodninger",
+        "search": "Søg i dine anmodninger",
+        "empty": "Ingen anmodninger endnu.",
+        "noMatch": "Ingen anmodning matcher.",
+        "error": "Dine anmodninger kunne ikke indlæses.",
+        "topic": "emne {title}"
       },
       "voice": {
         "label": "Taleinput",
@@ -2456,6 +2969,24 @@
       "teach_model": "Lær en liten modell en oppgave",
       "train_robot": "Tren en robot i en simulering"
     },
+    "subjects": {
+      "memory": "Minne",
+      "tasks": "Oppgaver og påminnelser",
+      "automations": "Automatiseringer",
+      "calendar": "Kalender",
+      "mail": "E-post",
+      "files": "Filer og disker",
+      "web": "Nett",
+      "apis": "Tilkoblede API-er",
+      "creation": "Bilder, videoer og lyder",
+      "vault": "Hvelv og kort",
+      "github": "GitHub",
+      "code": "Kode",
+      "workshop": "Verksted",
+      "apps": "Skriveapper",
+      "general": "Generelt",
+      "installed": "Installerte apper"
+    },
     "approval": {
       "outsideContent": "Spurt fordi denne forespørselen leste innhold utenfra (en nettside, en e-post, en annen tjeneste), som kan prøve å styre Bragnan.",
       "unknownAddress": "Spurt fordi denne forespørselen leste innhold utenfra, og ingen ga den denne adressen: verken du eller det den leste. En adresse kan bære data ut."
@@ -2479,6 +3010,35 @@
     },
     "hologram": "Hva Bragnan gjør: {action}",
     "steered": "Instruksjon lagt til. Bragnan vil ta hensyn til den.",
+    "run": {
+      "pause": "Pause",
+      "resume": "Gjenoppta",
+      "paused": "Pauset. Gjenoppta når du er klar.",
+      "pauseRequested": "Den setter på pause så snart gjeldende trinn er ferdig.",
+      "stopping": "Jeg stopper…",
+      "thinking": "Tenker…",
+      "queued": "Jeg leser meldingen din.",
+      "doing": "{what}…",
+      "answering": "Jeg skriver svaret.",
+      "concluding": "Jeg skriver det jeg fant.",
+      "stage": {
+        "label": "Trinn i forespørselen din",
+        "understand": "Forstår",
+        "understandAbout": "Meldingen din og det jeg husker",
+        "answer": "Svar",
+        "answerAbout": "Det jeg fant eller gjorde",
+        "helper": "Hjelp fra en kollega",
+        "state": {
+          "todo": "skal gjøres",
+          "now": "pågår",
+          "waiting": "venter på deg",
+          "paused": "satt på pause",
+          "done": "ferdig",
+          "failed": "mislyktes",
+          "stopped": "stoppet"
+        }
+      }
+    },
     "atLimit": {
       "why": {
         "max_steps": "Jeg stoppet ved grensen for steg i én forespørsel, med alt jeg har funnet så langt.",
@@ -2497,6 +3057,7 @@
     },
     "composer": {
       "attach": "Vedlegg filer",
+      "more": "Modell, dybdeforskning, budsjett…",
       "remove": "Fjern {name}",
       "stopping": "Stopper…",
       "steer": "Legg til i gjeldende forespørsel",
@@ -2526,6 +3087,15 @@
         "characters": "{count, plural, one {# tegn} other {# tegn}}",
         "cut": "Kun begynnelsen vises her. Hele filen blir sendt.",
         "tooMany": "En melding kan ha maks {max, number} filer: fjern {over, number}."
+      },
+      "recent": {
+        "open": "Nylige forespørsler",
+        "title": "Nylige forespørsler",
+        "search": "Søk i forespørslene dine",
+        "empty": "Ingen forespørsler ennå.",
+        "noMatch": "Ingen forespørsel samsvarer.",
+        "error": "Forespørslene dine kunne ikke lastes inn.",
+        "topic": "emne {title}"
       },
       "voice": {
         "label": "Taleinntasting",
@@ -2716,6 +3286,24 @@
       "teach_model": "Opeta pienelle mallille tehtävä",
       "train_robot": "Kouluta robottia simulaatiossa"
     },
+    "subjects": {
+      "memory": "Muisti",
+      "tasks": "Tehtävät ja muistutukset",
+      "automations": "Automaatiot",
+      "calendar": "Kalenteri",
+      "mail": "Sähköposti",
+      "files": "Tiedostot ja asemat",
+      "web": "Verkko",
+      "apis": "Yhdistetyt API:t",
+      "creation": "Kuvat, videot ja äänet",
+      "vault": "Holvi ja kortit",
+      "github": "GitHub",
+      "code": "Koodi",
+      "workshop": "Verstas",
+      "apps": "Sovellusten kirjoitus",
+      "general": "Yleinen",
+      "installed": "Asennetut sovellukset"
+    },
     "approval": {
       "outsideContent": "Kysytty, koska tämä pyyntö luki sisältöä ulkopuolelta (verkkosivulta, sähköpostista, toisesta palvelusta), mikä saattaa yrittää ohjata Bragnania.",
       "unknownAddress": "Kysytty, koska tämä pyyntö luki sisältöä ulkopuolelta, eikä kukaan antanut sille tätä osoitetta: et sinä eikä se, mitä se luki. Osoite voi viedä tietoja ulos."
@@ -2739,6 +3327,35 @@
     },
     "hologram": "Mitä Bragnan tekee: {action}",
     "steered": "Ohje lisätty. Bragnan ottaa sen huomioon.",
+    "run": {
+      "pause": "Keskeytä",
+      "resume": "Jatka",
+      "paused": "Keskeytetty. Jatka kun olet valmis.",
+      "pauseRequested": "Se keskeyttää heti, kun nykyinen vaihe päättyy.",
+      "stopping": "Pysähdyn…",
+      "thinking": "Ajattelee…",
+      "queued": "Luen viestiäsi.",
+      "doing": "{what}…",
+      "answering": "Kirjoitan vastausta.",
+      "concluding": "Kirjoitan, mitä löysin.",
+      "stage": {
+        "label": "Pyyntösi vaiheet",
+        "understand": "Ymmärtäminen",
+        "understandAbout": "Viestisi ja mitä muistan",
+        "answer": "Vastaus",
+        "answerAbout": "Mitä löysin tai tein",
+        "helper": "Apua kollegalta",
+        "state": {
+          "todo": "tekemättä",
+          "now": "käynnissä",
+          "waiting": "odottaa sinua",
+          "paused": "keskeytetty",
+          "done": "valmis",
+          "failed": "epäonnistui",
+          "stopped": "pysäytetty"
+        }
+      }
+    },
     "atLimit": {
       "why": {
         "max_steps": "Pysähdyin yhden pyynnön vaiheiden rajaan, kaiken tähän mennessä löytämäni kanssa.",
@@ -2757,6 +3374,7 @@
     },
     "composer": {
       "attach": "Liitä tiedostoja",
+      "more": "Malli, syvätutkimus, budjetti…",
       "remove": "Poista {name}",
       "stopping": "Pysäytetään…",
       "steer": "Lisää nykyiseen pyyntöön",
@@ -2786,6 +3404,15 @@
         "characters": "{count, plural, one {# merkki} other {# merkkiä}}",
         "cut": "Tässä näkyy vain alkuosa. Koko tiedosto lähetetään.",
         "tooMany": "Viesti voi sisältää enintään {max, number} tiedostoa: poista {over, number}."
+      },
+      "recent": {
+        "open": "Viimeaikaiset pyynnöt",
+        "title": "Viimeaikaiset pyynnöt",
+        "search": "Hae pyyntöjäsi",
+        "empty": "Ei vielä pyyntöjä.",
+        "noMatch": "Yksikään pyyntö ei vastaa.",
+        "error": "Pyyntöjäsi ei voitu ladata.",
+        "topic": "aihe {title}"
       },
       "voice": {
         "label": "Äänisyöte",
@@ -2976,6 +3603,24 @@
       "teach_model": "教小模型执行任务",
       "train_robot": "在模拟中训练机器人"
     },
+    "subjects": {
+      "memory": "记忆",
+      "tasks": "任务和提醒",
+      "automations": "自动化",
+      "calendar": "日历",
+      "mail": "电子邮件",
+      "files": "文件和驱动器",
+      "web": "网络",
+      "apis": "已连接的API",
+      "creation": "图像、视频和声音",
+      "vault": "保险库和卡片",
+      "github": "GitHub",
+      "code": "代码",
+      "workshop": "工坊",
+      "apps": "编写应用",
+      "general": "通用",
+      "installed": "已安装的应用"
+    },
     "approval": {
       "outsideContent": "由于此请求读取了外部内容（网页、电子邮件或其他服务），可能试图引导 Bragnan，因此需要询问。",
       "unknownAddress": "询问原因：此请求读取了外部内容，且无人提供此地址：既不是您，也不是它所读取的内容。地址可以携带数据出去。"
@@ -2999,6 +3644,35 @@
     },
     "hologram": "Bragnan正在做什么：{action}",
     "steered": "已添加指令。Bragnan 将予以考虑。",
+    "run": {
+      "pause": "暂停",
+      "resume": "继续",
+      "paused": "已暂停。准备好后请继续。",
+      "pauseRequested": "当前步骤结束后立即暂停。",
+      "stopping": "我正在停止…",
+      "thinking": "思考中…",
+      "queued": "我正在读取您的消息。",
+      "doing": "{what}…",
+      "answering": "我正在撰写回答。",
+      "concluding": "我正在写下我的发现。",
+      "stage": {
+        "label": "您的请求步骤",
+        "understand": "理解",
+        "understandAbout": "您的消息及我的记忆",
+        "answer": "回答",
+        "answerAbout": "我找到或完成的内容",
+        "helper": "同事的帮助",
+        "state": {
+          "todo": "待办",
+          "now": "进行中",
+          "waiting": "等待您",
+          "paused": "已暂停",
+          "done": "已完成",
+          "failed": "失败",
+          "stopped": "已停止"
+        }
+      }
+    },
     "atLimit": {
       "why": {
         "max_steps": "我在单个请求的步骤限制处暂停，并保留了到目前为止的所有发现。",
@@ -3017,6 +3691,7 @@
     },
     "composer": {
       "attach": "附加文件",
+      "more": "模型、深度研究、预算……",
       "remove": "移除 {name}",
       "stopping": "正在停止…",
       "steer": "添加到当前请求",
@@ -3046,6 +3721,15 @@
         "characters": "{count, plural, other {# 个字符}}",
         "cut": "此处仅显示开头部分。整个文件将被发送。",
         "tooMany": "消息最多只能有 {max, number} 个文件：请移除 {over, number} 个。"
+      },
+      "recent": {
+        "open": "最近的请求",
+        "title": "最近的请求",
+        "search": "搜索你的请求",
+        "empty": "暂无请求。",
+        "noMatch": "没有匹配的请求。",
+        "error": "无法加载你的请求。",
+        "topic": "话题 {title}"
       },
       "voice": {
         "label": "语音输入",
@@ -3236,6 +3920,24 @@
       "teach_model": "小さなモデルにタスクを教える",
       "train_robot": "シミュレーションでロボットを訓練する"
     },
+    "subjects": {
+      "memory": "メモリー",
+      "tasks": "タスクとリマインダー",
+      "automations": "自動化",
+      "calendar": "カレンダー",
+      "mail": "メール",
+      "files": "ファイルとドライブ",
+      "web": "ウェブ",
+      "apis": "接続済みAPI",
+      "creation": "画像、動画、音",
+      "vault": "ボールトとカード",
+      "github": "GitHub",
+      "code": "コード",
+      "workshop": "工房",
+      "apps": "アプリ作成",
+      "general": "一般",
+      "installed": "インストール済みアプリ"
+    },
     "approval": {
       "outsideContent": "このリクエストが外部（Webページ、メール、他のサービス）のコンテンツを読み取ったため確認しています。外部コンテンツは Bragnan を誘導しようとする可能性があります。",
       "unknownAddress": "このリクエストが外部からコンテンツを読み取ったため、誰もこのアドレスを与えなかったので尋ねられました。あなたも、読み取ったものも与えていません。アドレスはデータを運び出すことができます。"
@@ -3259,6 +3961,35 @@
     },
     "hologram": "Bragnanが行っていること: {action}",
     "steered": "指示が追加されました。Bragnan が考慮します。",
+    "run": {
+      "pause": "一時停止",
+      "resume": "再開",
+      "paused": "一時停止しました。準備ができたら再開してください。",
+      "pauseRequested": "現在のステップが終了次第、一時停止します。",
+      "stopping": "停止しています…",
+      "thinking": "考え中…",
+      "queued": "メッセージを読み込んでいます。",
+      "doing": "{what}…",
+      "answering": "回答を作成しています。",
+      "concluding": "見つけた内容をまとめています。",
+      "stage": {
+        "label": "リクエストのステップ",
+        "understand": "理解中",
+        "understandAbout": "あなたのメッセージと私の記憶",
+        "answer": "回答",
+        "answerAbout": "見つけたこと、行ったこと",
+        "helper": "同僚からのヘルプ",
+        "state": {
+          "todo": "未完了",
+          "now": "進行中",
+          "waiting": "あなたの応答待ち",
+          "paused": "一時停止中",
+          "done": "完了",
+          "failed": "失敗",
+          "stopped": "停止"
+        }
+      }
+    },
     "atLimit": {
       "why": {
         "max_steps": "1つのリクエストのステップ数の制限に達したため、ここまでに見つけた内容で一時停止しました。",
@@ -3277,6 +4008,7 @@
     },
     "composer": {
       "attach": "ファイルを添付",
+      "more": "モデル、詳細調査、予算…",
       "remove": "{name}を削除",
       "stopping": "停止中…",
       "steer": "現在のリクエストに追加",
@@ -3306,6 +4038,15 @@
         "characters": "{count, plural, one {#文字} other {#文字}}",
         "cut": "ここには最初の部分だけが表示されています。ファイル全体が送信されます。",
         "tooMany": "メッセージには最大{max, number}個のファイルを添付できます。{over, number}個削除してください。"
+      },
+      "recent": {
+        "open": "最近のリクエスト",
+        "title": "最近のリクエスト",
+        "search": "リクエストを検索",
+        "empty": "まだリクエストがありません。",
+        "noMatch": "一致するリクエストがありません。",
+        "error": "リクエストを読み込めませんでした。",
+        "topic": "トピック {title}"
       },
       "voice": {
         "label": "音声入力",
@@ -3496,6 +4237,24 @@
       "teach_model": "소형 모델에 작업 가르치기",
       "train_robot": "시뮬레이션에서 로봇 훈련"
     },
+    "subjects": {
+      "memory": "메모리",
+      "tasks": "작업 및 알림",
+      "automations": "자동화",
+      "calendar": "달력",
+      "mail": "이메일",
+      "files": "파일 및 드라이브",
+      "web": "웹",
+      "apis": "연결된 API",
+      "creation": "이미지, 동영상 및 소리",
+      "vault": "볼트 및 카드",
+      "github": "GitHub",
+      "code": "코드",
+      "workshop": "워크샵",
+      "apps": "앱 작성",
+      "general": "일반",
+      "installed": "설치된 앱"
+    },
     "approval": {
       "outsideContent": "이 요청이 외부(웹 페이지, 이메일, 다른 서비스)의 콘텐츠를 읽었기 때문에 물었습니다. 이는 Bragnan을 조종하려 할 수 있습니다.",
       "unknownAddress": "이 요청이 외부에서 콘텐츠를 읽었고, 아무도 이 주소를 제공하지 않았기 때문에 승인을 요청했습니다: 사용자도, 읽은 내용도 제공하지 않았습니다. 주소는 데이터를 외부로 전달할 수 있습니다."
@@ -3519,6 +4278,35 @@
     },
     "hologram": "Bragnan이 수행 중인 작업: {action}",
     "steered": "지시가 추가되었습니다. Bragnan이 이를 고려할 것입니다.",
+    "run": {
+      "pause": "일시 중지",
+      "resume": "재개",
+      "paused": "일시 중지됨. 준비가 되면 재개하세요.",
+      "pauseRequested": "현재 단계가 끝나는 즉시 일시 중지됩니다.",
+      "stopping": "중지 중입니다…",
+      "thinking": "생각 중…",
+      "queued": "메시지를 읽는 중입니다.",
+      "doing": "{what}…",
+      "answering": "답변을 작성하는 중입니다.",
+      "concluding": "찾은 내용을 작성 중입니다.",
+      "stage": {
+        "label": "요청 단계",
+        "understand": "이해 중",
+        "understandAbout": "메시지와 기억한 내용",
+        "answer": "답변",
+        "answerAbout": "찾거나 수행한 내용",
+        "helper": "동료의 도움",
+        "state": {
+          "todo": "할 일",
+          "now": "진행 중",
+          "waiting": "사용자 대기 중",
+          "paused": "일시 중지됨",
+          "done": "완료",
+          "failed": "실패",
+          "stopped": "중지됨"
+        }
+      }
+    },
     "atLimit": {
       "why": {
         "max_steps": "지금까지 찾은 모든 내용과 함께 한 요청의 단계 한계에서 일시 중지되었습니다.",
@@ -3537,6 +4325,7 @@
     },
     "composer": {
       "attach": "파일 첨부",
+      "more": "모델, 심층 연구, 예산…",
       "remove": "{name} 제거",
       "stopping": "중지 중…",
       "steer": "현재 요청에 추가",
@@ -3566,6 +4355,15 @@
         "characters": "{count, plural, one {#자} other {#자}}",
         "cut": "여기에는 시작 부분만 표시됩니다. 전체 파일이 전송됩니다.",
         "tooMany": "메시지에는 최대 {max, number}개의 파일만 첨부할 수 있습니다. {over, number}개를 제거하세요."
+      },
+      "recent": {
+        "open": "최근 요청",
+        "title": "최근 요청",
+        "search": "요청 검색",
+        "empty": "아직 요청이 없습니다.",
+        "noMatch": "일치하는 요청이 없습니다.",
+        "error": "요청을 불러올 수 없습니다.",
+        "topic": "주제 {title}"
       },
       "voice": {
         "label": "음성 입력",
@@ -3756,6 +4554,24 @@
       "teach_model": "تعليم نموذج صغير مهمة",
       "train_robot": "تدريب روبوت في محاكاة"
     },
+    "subjects": {
+      "memory": "الذاكرة",
+      "tasks": "المهام والتذكيرات",
+      "automations": "الأتمتة",
+      "calendar": "التقويم",
+      "mail": "البريد الإلكتروني",
+      "files": "الملفات ومحركات الأقراص",
+      "web": "الويب",
+      "apis": "APIs المتصلة",
+      "creation": "الصور والفيديو والأصوات",
+      "vault": "الخزنة والبطاقات",
+      "github": "GitHub",
+      "code": "الكود",
+      "workshop": "الورشة",
+      "apps": "تطبيقات الكتابة",
+      "general": "عام",
+      "installed": "التطبيقات المثبتة"
+    },
     "approval": {
       "outsideContent": "تم الطلب لأن هذا الطلب قرأ محتوى من خارج (صفحة ويب، بريد إلكتروني، خدمة أخرى)، مما قد يحاول توجيه Bragnan.",
       "unknownAddress": "تم السؤال لأن هذا الطلب قرأ محتوى من الخارج، ولم يعطه أحد هذا العنوان: لا أنت ولا ما قرأه. يمكن للعنوان أن يحمل البيانات إلى الخارج."
@@ -3779,6 +4595,35 @@
     },
     "hologram": "ما يفعله Bragnan: {action}",
     "steered": "تمت إضافة التعليمات. سيراعيها Bragnan.",
+    "run": {
+      "pause": "إيقاف مؤقت",
+      "resume": "استئناف",
+      "paused": "متوقف مؤقتًا. استأنف عندما تكون مستعدًا.",
+      "pauseRequested": "سيتم الإيقاف المؤقت فور انتهاء الخطوة الحالية.",
+      "stopping": "أنا أتوقف…",
+      "thinking": "جارٍ التفكير…",
+      "queued": "أقرأ رسالتك.",
+      "doing": "{what}…",
+      "answering": "أكتب الإجابة.",
+      "concluding": "أنا أكتب ما وجدته.",
+      "stage": {
+        "label": "خطوات طلبك",
+        "understand": "الفهم",
+        "understandAbout": "رسالتك وما أتذكره",
+        "answer": "الإجابة",
+        "answerAbout": "ما وجدته أو فعلته",
+        "helper": "مساعدة من زميل",
+        "state": {
+          "todo": "للتنفيذ",
+          "now": "قيد التنفيذ",
+          "waiting": "في انتظارك",
+          "paused": "متوقف مؤقتًا",
+          "done": "تم",
+          "failed": "فشل",
+          "stopped": "متوقف"
+        }
+      }
+    },
     "atLimit": {
       "why": {
         "max_steps": "توقفت مؤقتًا عند الحد الأقصى لخطوات طلب واحد، مع كل ما وجدته حتى الآن.",
@@ -3797,6 +4642,7 @@
     },
     "composer": {
       "attach": "إرفاق ملفات",
+      "more": "النموذج، البحث العميق، الميزانية…",
       "remove": "إزالة {name}",
       "stopping": "جارٍ الإيقاف…",
       "steer": "أضف إلى الطلب الحالي",
@@ -3826,6 +4672,15 @@
         "characters": "{count, plural, zero {# حرف} one {# حرف} two {# حرفان} few {# أحرف} many {# حرفاً} other {# حرف}}",
         "cut": "يتم عرض البداية فقط هنا. سيتم إرسال الملف بأكمله.",
         "tooMany": "الرسالة تأخذ {max, number} ملفًا كحد أقصى: قم بإزالة {over, number}."
+      },
+      "recent": {
+        "open": "الطلبات الأخيرة",
+        "title": "الطلبات الأخيرة",
+        "search": "ابحث في طلباتك",
+        "empty": "لا توجد طلبات بعد.",
+        "noMatch": "لا يوجد طلب مطابق.",
+        "error": "تعذر تحميل طلباتك.",
+        "topic": "موضوع {title}"
       },
       "voice": {
         "label": "إدخال صوتي",
@@ -4016,6 +4871,24 @@
       "teach_model": "एक छोटे मॉडल को कोई कार्य सिखाएं",
       "train_robot": "सिमुलेशन में एक रोबोट को प्रशिक्षित करें"
     },
+    "subjects": {
+      "memory": "मेमोरी",
+      "tasks": "कार्य और अनुस्मारक",
+      "automations": "ऑटोमेशन",
+      "calendar": "कैलेंडर",
+      "mail": "ईमेल",
+      "files": "फ़ाइलें और ड्राइव",
+      "web": "वेब",
+      "apis": "कनेक्टेड APIs",
+      "creation": "चित्र, वीडियो और ध्वनियाँ",
+      "vault": "वॉल्ट और कार्ड",
+      "github": "GitHub",
+      "code": "कोड",
+      "workshop": "कार्यशाला",
+      "apps": "ऐप लिखना",
+      "general": "सामान्य",
+      "installed": "इंस्टॉल किए गए ऐप"
+    },
     "approval": {
       "outsideContent": "पूछा गया क्योंकि इस अनुरोध ने बाहर से सामग्री पढ़ी (एक वेब पेज, एक ईमेल, कोई अन्य सेवा), जो Bragnan को प्रभावित करने का प्रयास कर सकती है।",
       "unknownAddress": "पूछा गया क्योंकि इस अनुरोध ने बाहर से सामग्री पढ़ी, और किसी ने इसे यह पता नहीं दिया: न आपने, न ही उसने जो पढ़ा। एक पता डेटा बाहर ले जा सकता है।"
@@ -4039,6 +4912,35 @@
     },
     "hologram": "Bragnan क्या कर रहा है: {action}",
     "steered": "निर्देश जोड़ा गया। Bragnan इसे ध्यान में रखेगा।",
+    "run": {
+      "pause": "रोकें",
+      "resume": "जारी रखें",
+      "paused": "रोका गया। जब तैयार हों तो जारी रखें।",
+      "pauseRequested": "जैसे ही वर्तमान चरण समाप्त होगा, यह रुक जाएगा।",
+      "stopping": "मैं रुक रहा हूँ…",
+      "thinking": "सोच रहा है…",
+      "queued": "मैं आपका संदेश पढ़ रहा हूँ।",
+      "doing": "{what}…",
+      "answering": "मैं उत्तर लिख रहा हूँ।",
+      "concluding": "मैं जो पाया वह लिख रहा हूँ।",
+      "stage": {
+        "label": "आपके अनुरोध के चरण",
+        "understand": "समझना",
+        "understandAbout": "आपका संदेश और मुझे जो याद है",
+        "answer": "उत्तर",
+        "answerAbout": "मैंने जो पाया या किया",
+        "helper": "किसी सहकर्मी से सहायता",
+        "state": {
+          "todo": "करने के लिए",
+          "now": "प्रगति पर है",
+          "waiting": "आपकी प्रतीक्षा में",
+          "paused": "रुका हुआ",
+          "done": "पूरा हुआ",
+          "failed": "विफल",
+          "stopped": "रोका गया"
+        }
+      }
+    },
     "atLimit": {
       "why": {
         "max_steps": "मैं एक अनुरोध के चरणों की सीमा पर रुका, अब तक जो कुछ मिला उसके साथ।",
@@ -4057,6 +4959,7 @@
     },
     "composer": {
       "attach": "फ़ाइलें संलग्न करें",
+      "more": "मॉडल, गहन शोध, बजट…",
       "remove": "{name} हटाएँ",
       "stopping": "रुक रहा है…",
       "steer": "वर्तमान अनुरोध में जोड़ें",
@@ -4086,6 +4989,15 @@
         "characters": "{count, plural, one {# अक्षर} other {# अक्षर}}",
         "cut": "यहाँ केवल शुरुआत दिखाई गई है। पूरी फ़ाइल भेजी जाएगी।",
         "tooMany": "एक संदेश अधिकतम {max, number} फ़ाइलें ले सकता है: {over, number} हटाएँ।"
+      },
+      "recent": {
+        "open": "हाल के अनुरोध",
+        "title": "हाल के अनुरोध",
+        "search": "अपने अनुरोध खोजें",
+        "empty": "अभी तक कोई अनुरोध नहीं।",
+        "noMatch": "कोई अनुरोध मेल नहीं खाता।",
+        "error": "आपके अनुरोध लोड नहीं हो सके।",
+        "topic": "विषय {title}"
       },
       "voice": {
         "label": "ध्वनि इनपुट",
@@ -4276,6 +5188,24 @@
       "teach_model": "Kiçik bir modelə tapşırıq öyrət",
       "train_robot": "Simulyasiyada robot öyrət"
     },
+    "subjects": {
+      "memory": "Yaddaş",
+      "tasks": "Tapşırıqlar və xatırlatmalar",
+      "automations": "Avtomatlaşdırmalar",
+      "calendar": "Təqvim",
+      "mail": "E-poçt",
+      "files": "Fayllar və disklər",
+      "web": "Veb",
+      "apis": "Qoşulmuş API-lər",
+      "creation": "Şəkillər, videolar və səslər",
+      "vault": "Anbar və kartlar",
+      "github": "GitHub",
+      "code": "Kod",
+      "workshop": "Emalatxana",
+      "apps": "Tətbiq yazma",
+      "general": "Ümumi",
+      "installed": "Quraşdırılmış tətbiqlər"
+    },
     "approval": {
       "outsideContent": "Bu sorğu xaricdən (veb səhifə, e-poçt, başqa xidmət) məzmun oxuduğu üçün soruşuldu; bu, Bragnanı istiqamətləndirməyə cəhd edə bilər.",
       "unknownAddress": "Sorğu kənardan məzmun oxuduğu üçün soruşuldu və heç kim ona bu ünvanı vermədi: nə siz, nə də oxuduğu şey. Ünvan məlumatı xaricə daşıya bilər."
@@ -4299,6 +5229,35 @@
     },
     "hologram": "Bragnan nə edir: {action}",
     "steered": "Təlimat əlavə edildi. Bragnan bunu nəzərə alacaq.",
+    "run": {
+      "pause": "Fasilə",
+      "resume": "Davam et",
+      "paused": "Fasilə verildi. Hazır olduqda davam edin.",
+      "pauseRequested": "Cari addım bitdikdən sonra dayanır.",
+      "stopping": "Dayandırıram…",
+      "thinking": "Düşünür…",
+      "queued": "Mesajınızı oxuyuram.",
+      "doing": "{what}…",
+      "answering": "Cavabı yazıram.",
+      "concluding": "Tapdıqlarımı yazıram.",
+      "stage": {
+        "label": "Sorğunuzun addımları",
+        "understand": "Anlama",
+        "understandAbout": "Sizin mesajınız və mənim xatırladıqlarım",
+        "answer": "Cavab",
+        "answerAbout": "Nə tapdım və ya etdim",
+        "helper": "Həmkarın köməyi",
+        "state": {
+          "todo": "edilməli",
+          "now": "davam edir",
+          "waiting": "sizi gözləyir",
+          "paused": "dayandırıldı",
+          "done": "tamamlandı",
+          "failed": "uğursuz",
+          "stopped": "dayandı"
+        }
+      }
+    },
     "atLimit": {
       "why": {
         "max_steps": "Bir sorğunun addım limitində dayandım, indiyə qədər tapdıqlarımla.",
@@ -4317,6 +5276,7 @@
     },
     "composer": {
       "attach": "Faylları əlavə et",
+      "more": "Model, dərin araşdırma, büdcə…",
       "remove": "{name} sil",
       "stopping": "Dayandırılır…",
       "steer": "Cari sorğuya əlavə edin",
@@ -4346,6 +5306,15 @@
         "characters": "{count, plural, one {# simvol} other {# simvol}}",
         "cut": "Burada yalnız başlanğıc göstərilir. Bütün fayl göndəriləcək.",
         "tooMany": "Mesaj ən çox {max, number} fayl ola bilər: {over, number} faylı silin."
+      },
+      "recent": {
+        "open": "Son sorğular",
+        "title": "Son sorğular",
+        "search": "Sorğularınızı axtarın",
+        "empty": "Hələ sorğu yoxdur.",
+        "noMatch": "Uyğun sorğu tapılmadı.",
+        "error": "Sorğularınız yüklənə bilmədi.",
+        "topic": "mövzu {title}"
       },
       "voice": {
         "label": "Səs girişi",
@@ -4536,6 +5505,24 @@
       "teach_model": "Սովորեցնել փոքր մոդելին մի առաջադրանք",
       "train_robot": "Վարժեցնել ռոբոտին սիմուլյացիայում"
     },
+    "subjects": {
+      "memory": "Հիշողություն",
+      "tasks": "Առաջադրանքներ և հիշեցումներ",
+      "automations": "Ավտոմատացումներ",
+      "calendar": "Օրացույց",
+      "mail": "Էլ. փոստ",
+      "files": "Ֆայլեր և սկավառակներ",
+      "web": "Վեբ",
+      "apis": "Միացված API-ներ",
+      "creation": "Պատկերներ, տեսանյութեր և ձայներ",
+      "vault": "Պահոց և քարտեր",
+      "github": "GitHub",
+      "code": "Կոդ",
+      "workshop": "Արհեստանոց",
+      "apps": "Գրել հավելվածներ",
+      "general": "Ընդհանուր",
+      "installed": "Տեղադրված հավելվածներ"
+    },
     "approval": {
       "outsideContent": "Հարցումն արվել է, քանի որ այս հարցումը կարդացել է արտաքին բովանդակություն (վեբ էջ, էլ. նամակ, այլ ծառայություն), որը կարող էր փորձել ուղղորդել Bragnan-ին:",
       "unknownAddress": "Հարցվել է, քանի որ այս հարցումը կարդացել է բովանդակություն դրսից, և ոչ ոք նրան չի տվել այս հասցեն՝ ո՛չ դուք, ո՛չ էլ այն, ինչ կարդացել է: Հասցեն կարող է տվյալներ դուրս տանել:"
@@ -4559,6 +5546,35 @@
     },
     "hologram": "Ինչ է անում Bragnan-ը՝ {action}",
     "steered": "Հրահանգն ավելացված է: Bragnan-ը հաշվի կառնի այն:",
+    "run": {
+      "pause": "Դադարեցնել",
+      "resume": "Շարունակել",
+      "paused": "Դադարեցված է. Շարունակեք, երբ պատրաստ լինեք:",
+      "pauseRequested": "Այն կդադարեցվի հենց որ ընթացիկ քայլն ավարտվի:",
+      "stopping": "Ես կանգնում եմ…",
+      "thinking": "Մտածում…",
+      "queued": "Ես կարդում եմ ձեր հաղորդագրությունը:",
+      "doing": "{what}…",
+      "answering": "Ես գրում եմ պատասխանը:",
+      "concluding": "Ես գրում եմ այն, ինչ գտա:",
+      "stage": {
+        "label": "Ձեր հարցման քայլերը",
+        "understand": "Ըմբռնում",
+        "understandAbout": "Ձեր հաղորդագրությունը և այն, ինչ ես հիշում եմ",
+        "answer": "Պատասխան",
+        "answerAbout": "Այն, ինչ ես գտա կամ արեցի",
+        "helper": "Օգնություն գործընկերոջից",
+        "state": {
+          "todo": "անել",
+          "now": "ընթացքի մեջ",
+          "waiting": "սպասում է ձեզ",
+          "paused": "դադարեցված",
+          "done": "կատարված",
+          "failed": "ձախողված",
+          "stopped": "կանգնեցված"
+        }
+      }
+    },
     "atLimit": {
       "why": {
         "max_steps": "Ես դադարեցի մեկ հարցման քայլերի սահմանին, այն ամենով, ինչ գտել եմ մինչ այժմ:",
@@ -4577,6 +5593,7 @@
     },
     "composer": {
       "attach": "Կցել ֆայլեր",
+      "more": "Մոդել, խորը հետազոտություն, բյուջե…",
       "remove": "Հեռացնել {name}",
       "stopping": "Կանգնում է…",
       "steer": "Ավելացնել ընթացիկ հարցմանը",
@@ -4606,6 +5623,15 @@
         "characters": "{count, plural, one {# նիշ} other {# նիշ}}",
         "cut": "Այստեղ ցուցադրվում է միայն սկիզբը: Ամբողջ ֆայլը կուղարկվի:",
         "tooMany": "Հաղորդագրությունը կարող է պարունակել առավելագույնը {max, number} ֆայլ: հեռացրեք {over, number}:"
+      },
+      "recent": {
+        "open": "Վերջին հարցումներ",
+        "title": "Վերջին հարցումներ",
+        "search": "Որոնել ձեր հարցումները",
+        "empty": "Դեռևս հարցումներ չկան:",
+        "noMatch": "Ոչ մի հարցում չի համապատասխանում:",
+        "error": "Ձեր հարցումները չեն կարող բեռնվել:",
+        "topic": "թեմա {title}"
       },
       "voice": {
         "label": "Ձայնային մուտքագրում",
@@ -4796,6 +5822,24 @@
       "teach_model": "ასწავლეთ პატარა მოდელს დავალება",
       "train_robot": "ავარჯიშეთ რობოტი სიმულაციაში"
     },
+    "subjects": {
+      "memory": "მეხსიერება",
+      "tasks": "ამოცანები და შეხსენებები",
+      "automations": "ავტომატიზაციები",
+      "calendar": "კალენდარი",
+      "mail": "ელ. ფოსტა",
+      "files": "ფაილები და დისკები",
+      "web": "ვებ",
+      "apis": "დაკავშირებული API-ები",
+      "creation": "სურათები, ვიდეოები და ხმები",
+      "vault": "სეიფი და ბარათები",
+      "github": "GitHub",
+      "code": "კოდი",
+      "workshop": "სახელოსნო",
+      "apps": "აპების წერა",
+      "general": "ზოგადი",
+      "installed": "დაყენებული აპები"
+    },
     "approval": {
       "outsideContent": "იკითხა, რადგან ამ მოთხოვნამ წაიკითხა კონტენტი გარედან (ვებ-გვერდი, ელ.ფოსტა, სხვა სერვისი), რომელიც შეიძლება ცდილობდეს Bragnan-ის მართვას.",
       "unknownAddress": "იკითხა, რადგან ამ მოთხოვნამ წაიკითხა შინაარსი გარედან და არავინ მისცა მას ეს მისამართი: არც თქვენ, არც ის, რაც მან წაიკითხა. მისამართს შეუძლია მონაცემების გატანა."
@@ -4819,6 +5863,35 @@
     },
     "hologram": "რას აკეთებს Bragnan: {action}",
     "steered": "ინსტრუქცია დამატებულია. Bragnan გაითვალისწინებს.",
+    "run": {
+      "pause": "პაუზა",
+      "resume": "განახლება",
+      "paused": "პაუზირებულია. განაახლეთ, როცა მზად იქნებით.",
+      "pauseRequested": "ის შეჩერდება, როგორც კი მიმდინარე ნაბიჯი დასრულდება.",
+      "stopping": "ვჩერდები…",
+      "thinking": "ფიქრობს…",
+      "queued": "ვკითხულობ თქვენს შეტყობინებას.",
+      "doing": "{what}…",
+      "answering": "ვწერ პასუხს.",
+      "concluding": "ვწერ, რაც ვიპოვე.",
+      "stage": {
+        "label": "თქვენი მოთხოვნის ნაბიჯები",
+        "understand": "გაგება",
+        "understandAbout": "თქვენი შეტყობინება და რაც მახსოვს",
+        "answer": "პასუხი",
+        "answerAbout": "რაც ვიპოვე ან გავაკეთე",
+        "helper": "დახმარება კოლეგისგან",
+        "state": {
+          "todo": "შესასრულებელი",
+          "now": "მიმდინარე",
+          "waiting": "გელოდებით",
+          "paused": "შეჩერებული",
+          "done": "დასრულებული",
+          "failed": "ჩავარდნილი",
+          "stopped": "შეწყვეტილი"
+        }
+      }
+    },
     "atLimit": {
       "why": {
         "max_steps": "შევჩერდი ერთი მოთხოვნის ნაბიჯების ლიმიტზე, ყველაფრით, რაც აქამდე ვიპოვე.",
@@ -4837,6 +5910,7 @@
     },
     "composer": {
       "attach": "ფაილების მიმაგრება",
+      "more": "მოდელი, ღრმა კვლევა, ბიუჯეტი…",
       "remove": "{name}-ის წაშლა",
       "stopping": "ჩერდება…",
       "steer": "დაამატეთ მიმდინარე მოთხოვნას",
@@ -4866,6 +5940,15 @@
         "characters": "{count, plural, one {# character} other {# characters}}",
         "cut": "აქ ნაჩვენებია მხოლოდ დასაწყისი. მთელი ფაილი გაიგზავნება.",
         "tooMany": "შეტყობინება იღებს მაქსიმუმ {max, number} ფაილს: წაშალეთ {over, number}."
+      },
+      "recent": {
+        "open": "ბოლო მოთხოვნები",
+        "title": "ბოლო მოთხოვნები",
+        "search": "მოძებნეთ თქვენი მოთხოვნები",
+        "empty": "ჯერ არ არის მოთხოვნები.",
+        "noMatch": "არც ერთი მოთხოვნა არ ემთხვევა.",
+        "error": "თქვენი მოთხოვნები ვერ ჩაიტვირთა.",
+        "topic": "თემა {title}"
       },
       "voice": {
         "label": "ხმოვანი შეყვანა",
@@ -5056,6 +6139,24 @@
       "teach_model": "Küçük bir modele bir görev öğret",
       "train_robot": "Bir simülasyonda robot eğit"
     },
+    "subjects": {
+      "memory": "Bellek",
+      "tasks": "Görevler ve hatırlatıcılar",
+      "automations": "Otomasyonlar",
+      "calendar": "Takvim",
+      "mail": "E-posta",
+      "files": "Dosyalar ve sürücüler",
+      "web": "Web",
+      "apis": "Bağlı API'ler",
+      "creation": "Görseller, videolar ve sesler",
+      "vault": "Kasa ve kartlar",
+      "github": "GitHub",
+      "code": "Kod",
+      "workshop": "Atölye",
+      "apps": "Uygulama yazma",
+      "general": "Genel",
+      "installed": "Yüklü uygulamalar"
+    },
     "approval": {
       "outsideContent": "Bu istek dışarıdan içerik okuduğu için soruldu (bir web sayfası, e-posta, başka bir servis), Bragnan'ı yönlendirmeye çalışabilir.",
       "unknownAddress": "Bu istek dışarıdan içerik okuduğu için soruldu ve kimse bu adresi vermedi: ne siz, ne de okuduğu şey. Bir adres veri taşıyabilir."
@@ -5079,6 +6180,35 @@
     },
     "hologram": "Bragnan'ın yaptığı: {action}",
     "steered": "Talimat eklendi. Bragnan bunu dikkate alacak.",
+    "run": {
+      "pause": "Duraklat",
+      "resume": "Devam et",
+      "paused": "Duraklatıldı. Hazır olduğunuzda devam edin.",
+      "pauseRequested": "Mevcut adım biter bitmez duraklatılır.",
+      "stopping": "Durduruyorum…",
+      "thinking": "Düşünüyor…",
+      "queued": "Mesajınızı okuyorum.",
+      "doing": "{what}…",
+      "answering": "Cevabı yazıyorum.",
+      "concluding": "Bulduklarımı yazıyorum.",
+      "stage": {
+        "label": "İsteğinizin adımları",
+        "understand": "Anlama",
+        "understandAbout": "Mesajınız ve hatırladıklarım",
+        "answer": "Cevap",
+        "answerAbout": "Bulduğum veya yaptığım şey",
+        "helper": "Bir meslektaştan yardım",
+        "state": {
+          "todo": "yapılacak",
+          "now": "devam ediyor",
+          "waiting": "sizi bekliyor",
+          "paused": "duraklatıldı",
+          "done": "tamamlandı",
+          "failed": "başarısız",
+          "stopped": "durduruldu"
+        }
+      }
+    },
     "atLimit": {
       "why": {
         "max_steps": "Bir isteğin adım sınırında, şu ana kadar bulduklarımla durakladım.",
@@ -5097,6 +6227,7 @@
     },
     "composer": {
       "attach": "Dosya ekle",
+      "more": "Model, derin araştırma, bütçe…",
       "remove": "{name} kaldır",
       "stopping": "Durduruluyor…",
       "steer": "Mevcut isteğe ekle",
@@ -5126,6 +6257,15 @@
         "characters": "{count, plural, one {# karakter} other {# karakter}}",
         "cut": "Burada yalnızca başlangıç gösteriliyor. Dosyanın tamamı gönderilecek.",
         "tooMany": "Bir mesaj en fazla {max, number} dosya alabilir: {over, number} dosyayı kaldırın."
+      },
+      "recent": {
+        "open": "Son istekler",
+        "title": "Son istekler",
+        "search": "İsteklerinizde ara",
+        "empty": "Henüz istek yok.",
+        "noMatch": "Eşleşen istek yok.",
+        "error": "İstekleriniz yüklenemedi.",
+        "topic": "konu {title}"
       },
       "voice": {
         "label": "Sesli giriş",
@@ -5316,6 +6456,24 @@
       "teach_model": "Обучить маленькую модель задаче",
       "train_robot": "Обучить робота в симуляции"
     },
+    "subjects": {
+      "memory": "Память",
+      "tasks": "Задачи и напоминания",
+      "automations": "Автоматизации",
+      "calendar": "Календарь",
+      "mail": "Электронная почта",
+      "files": "Файлы и диски",
+      "web": "Веб",
+      "apis": "Подключенные API",
+      "creation": "Изображения, видео и звуки",
+      "vault": "Хранилище и карточки",
+      "github": "GitHub",
+      "code": "Код",
+      "workshop": "Мастерская",
+      "apps": "Написание приложений",
+      "general": "Общее",
+      "installed": "Установленные приложения"
+    },
     "approval": {
       "outsideContent": "Запрос вызван тем, что этот запрос читает содержимое извне (веб-страница, электронное письмо, другой сервис), что может попытаться повлиять на Bragnan.",
       "unknownAddress": "Запрошено, потому что этот запрос прочитал содержимое извне, и никто не дал ему этот адрес: ни вы, ни то, что он прочитал. Адрес может выносить данные."
@@ -5339,6 +6497,35 @@
     },
     "hologram": "Что делает Bragnan: {action}",
     "steered": "Инструкция добавлена. Bragnan учтет ее.",
+    "run": {
+      "pause": "Пауза",
+      "resume": "Возобновить",
+      "paused": "Приостановлено. Возобновите, когда будете готовы.",
+      "pauseRequested": "Пауза наступит, как только закончится текущий шаг.",
+      "stopping": "Я останавливаюсь…",
+      "thinking": "Думает…",
+      "queued": "Я читаю ваше сообщение.",
+      "doing": "{what}…",
+      "answering": "Я пишу ответ.",
+      "concluding": "Я пишу то, что нашёл.",
+      "stage": {
+        "label": "Шаги вашего запроса",
+        "understand": "Понимание",
+        "understandAbout": "Ваше сообщение и то, что я помню",
+        "answer": "Ответ",
+        "answerAbout": "Что я нашёл или сделал",
+        "helper": "Помощь коллеги",
+        "state": {
+          "todo": "к выполнению",
+          "now": "в процессе",
+          "waiting": "ожидание вас",
+          "paused": "приостановлено",
+          "done": "выполнено",
+          "failed": "не удалось",
+          "stopped": "остановлено"
+        }
+      }
+    },
     "atLimit": {
       "why": {
         "max_steps": "Я приостановился на лимите шагов одного запроса, со всем, что нашёл на данный момент.",
@@ -5357,6 +6544,7 @@
     },
     "composer": {
       "attach": "Прикрепить файлы",
+      "more": "Модель, глубокое исследование, бюджет…",
       "remove": "Удалить {name}",
       "stopping": "Остановка…",
       "steer": "Добавить к текущему запросу",
@@ -5386,6 +6574,15 @@
         "characters": "{count, plural, one {# символ} few {# символа} many {# символов} other {# символов}}",
         "cut": "Здесь показано только начало. Весь файл будет отправлен.",
         "tooMany": "Сообщение может содержать не более {max, number} файлов: удалите {over, number}."
+      },
+      "recent": {
+        "open": "Недавние запросы",
+        "title": "Недавние запросы",
+        "search": "Поиск по вашим запросам",
+        "empty": "Запросов пока нет.",
+        "noMatch": "Нет подходящих запросов.",
+        "error": "Не удалось загрузить ваши запросы.",
+        "topic": "тема {title}"
       },
       "voice": {
         "label": "Голосовой ввод",
@@ -5576,6 +6773,24 @@
       "teach_model": "Навчити малу модель завданню",
       "train_robot": "Натренувати робота в симуляції"
     },
+    "subjects": {
+      "memory": "Пам'ять",
+      "tasks": "Завдання та нагадування",
+      "automations": "Автоматизації",
+      "calendar": "Календар",
+      "mail": "Електронна пошта",
+      "files": "Файли та диски",
+      "web": "Веб",
+      "apis": "Підключені API",
+      "creation": "Зображення, відео та звуки",
+      "vault": "Сховище та картки",
+      "github": "GitHub",
+      "code": "Код",
+      "workshop": "Майстерня",
+      "apps": "Написання застосунків",
+      "general": "Загальне",
+      "installed": "Встановлені застосунки"
+    },
     "approval": {
       "outsideContent": "Запитано, тому що цей запит прочитав вміст ззовні (веб-сторінку, електронний лист, інший сервіс), який може спробувати вплинути на Bragnan.",
       "unknownAddress": "Запитано, оскільки цей запит читав вміст ззовні, і ніхто не надав йому цю адресу: ні ви, ні те, що він прочитав. Адреса може виносити дані назовні."
@@ -5599,6 +6814,35 @@
     },
     "hologram": "Що робить Bragnan: {action}",
     "steered": "Інструкцію додано. Bragnan врахує її.",
+    "run": {
+      "pause": "Пауза",
+      "resume": "Продовжити",
+      "paused": "Призупинено. Продовжте, коли будете готові.",
+      "pauseRequested": "Пауза настане, щойно завершиться поточний крок.",
+      "stopping": "Я зупиняюся…",
+      "thinking": "Думаю…",
+      "queued": "Я читаю ваше повідомлення.",
+      "doing": "{what}…",
+      "answering": "Я пишу відповідь.",
+      "concluding": "Я пишу те, що знайшов.",
+      "stage": {
+        "label": "Кроки вашого запиту",
+        "understand": "Розуміння",
+        "understandAbout": "Ваше повідомлення та те, що я пам'ятаю",
+        "answer": "Відповідь",
+        "answerAbout": "Що я знайшов або зробив",
+        "helper": "Допомога колеги",
+        "state": {
+          "todo": "очікує",
+          "now": "виконується",
+          "waiting": "чекає на вас",
+          "paused": "призупинено",
+          "done": "виконано",
+          "failed": "помилка",
+          "stopped": "зупинено"
+        }
+      }
+    },
     "atLimit": {
       "why": {
         "max_steps": "Я призупинився через обмеження кількості кроків одного запиту, з усім, що знайшов на цей час.",
@@ -5617,6 +6861,7 @@
     },
     "composer": {
       "attach": "Прикріпити файли",
+      "more": "Модель, глибоке дослідження, бюджет…",
       "remove": "Видалити {name}",
       "stopping": "Зупиняюся…",
       "steer": "Додати до поточного запиту",
@@ -5646,6 +6891,15 @@
         "characters": "{count, plural, one {# символ} few {# символи} many {# символів} other {# символів}}",
         "cut": "Тут показано лише початок. Весь файл буде надіслано.",
         "tooMany": "Повідомлення може містити не більше {max, number} файлів: видаліть {over, number}."
+      },
+      "recent": {
+        "open": "Останні запити",
+        "title": "Останні запити",
+        "search": "Пошук ваших запитів",
+        "empty": "Ще немає запитів.",
+        "noMatch": "Не знайдено відповідних запитів.",
+        "error": "Не вдалося завантажити ваші запити.",
+        "topic": "тема {title}"
       },
       "voice": {
         "label": "Голосове введення",

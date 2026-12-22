@@ -49,7 +49,6 @@
     "stop": "Dayandır",
     "newTopic": "Yeni mövzu",
     "hello": "Nə düşünürsünüz, {name}?",
-    "working": "İşləyir…",
     "waiting": "Cavabınızı gözləyir",
     "failed": "İşləmədi: {error}",
     "cancelled": "Dayandırıldı.",
@@ -57,7 +56,6 @@
     "micDenied": "Köməkçinizlə danışmaq üçün mikrofonuna icazə verin.",
     "codeOmitted": "(ekranda göstərilən kod)",
     "touch": "Danışmaq üçün toxunun, çevirmək üçün sürükləyin.",
-    "add": "Bu mesaja əlavə et",
     "photos": "Fotolar",
     "camera": "Kamera",
     "voiceMode": "Bragnan ilə danış",
@@ -384,7 +382,7 @@
   "guide": {
     "skip": "Keç",
     "sphere": "Onun rəngi və hərəkəti nə etdiyini göstərir. Danışmaq üçün kürəyə toxunun və ya onu barmağınızla çevirin.",
-    "composer": "Burada istədiyinizi soruşun. + düyməsi foto, fayl və ya dərin araşdırma əlavə edir, mikrofon isə dediklərinizi yazır. İşləyərkən nə etdiyi kürənin üstündə görünür.",
+    "composer": "Burada istədiyinizi soruşun. Sancaq foto və fayl əlavə edir, mikrofon dediklərinizi yazır, + isə dərin araşdırmanı, modeli və ya büdcəni seçir. İşləyərkən nə etdiyi kürənin üstündə görünür.",
     "tabsTitle": "Və qalan hər şey",
     "tabs": "Gələn qutunuz, tapşırıqlarınız və fayllarınız. Sonuncu ikon yaddaşı və parametrləri açır, orada bu ikonların adlarını göstərə bilərsiniz."
   }

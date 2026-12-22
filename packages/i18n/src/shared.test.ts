@@ -9,9 +9,14 @@ const file = join(messages, "shared", "mobile.json");
 type Texts = Record<string, unknown>;
 
 interface Web {
-  tools: { names: Record<string, string> };
-  run: { steered: string; approval: { outsideContent: string; unknownAddress: string }; atLimit: Texts };
-  composer: Texts & { attachments: Texts; voice: Texts };
+  tools: { names: Record<string, string>; groups: Record<string, string> };
+  run: Texts & {
+    approval: { outsideContent: string; unknownAddress: string };
+    atLimit: Texts;
+    stage: Texts;
+    say: Texts;
+  };
+  composer: Texts & { attachments: Texts; voice: Texts; recent: Texts };
   requestLimits: Texts;
   modelChoice: Texts;
   voice: Texts & { modes: Texts };
@@ -26,9 +31,9 @@ interface Web {
 const only = (texts: Texts, keys: string) => Object.fromEntries(keys.split(" ").map((k) => [k, texts[k]]));
 
 /**
- * The texts of the web app that the phone app says too: the names of the tools, why an action asks,
- * what the sphere is doing, everything a message can be sent with, and the steps of the guide that are
- * the same.
+ * The texts of the web app that the phone app says too: the names of the tools and of their subjects,
+ * why an action asks, what the sphere is doing, the steps of a request, everything a message can be sent
+ * with, and the steps of the guide that are the same.
  * Their catalogs are too big for a phone, and a second translation could say something else.
  */
 function shared() {
@@ -41,20 +46,27 @@ function shared() {
         locale,
         {
           tools: web.tools.names,
+          subjects: web.tools.groups,
           approval: { outsideContent, unknownAddress },
           presence: { state: web.presence.state, approvals: web.presence.speech.approvals },
           hologram: web.hologram.label,
           steered: web.run.steered,
+          run: {
+            ...only(web.run, "pause resume paused pauseRequested stopping thinking"),
+            ...only(web.run.say, "queued doing answering concluding"),
+            stage: only(web.run.stage, "label understand understandAbout answer answerAbout helper state"),
+          },
           atLimit: only(web.run.atLimit, "why more change conclude hint hintOwn hintCost"),
           composer: {
             ...only(
               web.composer,
-              "attach remove stopping steer steerPlaceholder uploading stopReading tooLong model modelOffInstance modelOffHere modelLoading research researchHint researchOff budget",
+              "attach more remove stopping steer steerPlaceholder uploading stopReading tooLong model modelOffInstance modelOffHere modelLoading research researchHint researchOff budget",
             ),
             attachments: only(
               web.composer.attachments,
               "list viewNamed remove removeTitle removeBody insert insertNamed insertTooLong pastedText see characters cut tooMany",
             ),
+            recent: only(web.composer.recent, "open title search empty noMatch error topic"),
             voice: only(web.composer.voice, "label starting transcribing finish cancel elapsed nothing"),
           },
           limits: only(

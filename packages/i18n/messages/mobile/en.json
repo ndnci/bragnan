@@ -49,7 +49,6 @@
     "stop": "Stop",
     "newTopic": "New topic",
     "hello": "What’s on your mind, {name}?",
-    "working": "Working…",
     "waiting": "Waiting for your answer",
     "failed": "It did not work: {error}",
     "cancelled": "Stopped.",
@@ -57,7 +56,6 @@
     "micDenied": "Allow the microphone to talk to your assistant.",
     "codeOmitted": "(code shown on screen)",
     "touch": "Touch it to talk, drag it to turn it.",
-    "add": "Add to this message",
     "photos": "Photos",
     "camera": "Camera",
     "voiceMode": "Talk with Bragnan",
@@ -384,7 +382,7 @@
   "guide": {
     "skip": "Skip",
     "sphere": "Its colour and its movement show what it is doing. Touch it to talk, or turn it with your finger.",
-    "composer": "Ask for anything here. The + adds photos, files or deep research, and the microphone writes what you say. While it works, what it is doing appears above the sphere.",
+    "composer": "Ask for anything here. The paperclip adds photos and files, the microphone writes what you say, and the + chooses deep research, the model or the budget. While it works, what it is doing appears above the sphere.",
     "tabsTitle": "And everything else",
     "tabs": "Your inbox, your tasks and your files. The last icon opens the memory and the settings, where you can show the names of these icons."
   }

@@ -2,12 +2,15 @@
  * What a request looks like while the assistant works on it, built from the run's events (the same
  * events the web app follows): the streamed answer, the actions taken and the approvals asked.
  */
+import type { PlanStep } from "./stages";
 
 export type RunPhase =
   "queued" | "running" | "waiting_user" | "paused" | "succeeded" | "failed" | "cancelled";
 
 export interface RunStep {
   id: string;
+  /** `tool`, or what else it did, as asking a colleague. */
+  kind: string;
   /** Its name in the program, as `web_search`, which the app says in the person's language;
    *  `title` is in English. */
   tool: string | null;
@@ -90,6 +93,8 @@ export interface RunView {
   phase: RunPhase;
   text: string;
   steps: RunStep[];
+  /** What it means to do, when it made a plan. */
+  plan: PlanStep[];
   approvals: Approval[];
   error: string | null;
   /**
@@ -98,6 +103,12 @@ export interface RunView {
    * others are the instance's.
    */
   limit: string | null;
+  /** Asked to pause, which it does once its step ends. */
+  pausing: boolean;
+  /** Asked to stop, which it does in a moment. */
+  stopping: boolean;
+  /** Asked to answer with what it found. */
+  concluding: boolean;
   filed: Filed | null;
 }
 
@@ -105,9 +116,13 @@ export const emptyRun: RunView = {
   phase: "queued",
   text: "",
   steps: [],
+  plan: [],
   approvals: [],
   error: null,
   limit: null,
+  pausing: false,
+  stopping: false,
+  concluding: false,
   filed: null,
 };
 
@@ -172,10 +187,19 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
         ...v,
         steps: [
           ...v.steps,
-          { id, tool: str(p.tool) ?? null, title, status: str(p.status) ?? "running", summary: null },
+          {
+            id,
+            kind: str(p.kind) ?? "tool",
+            tool: str(p.tool) ?? null,
+            title,
+            status: str(p.status) ?? "running",
+            summary: null,
+          },
         ],
       };
     }
+    case "plan.updated":
+      return Array.isArray(p.steps) ? { ...v, plan: p.steps as PlanStep[] } : v;
     case "step.updated": {
       const id = str(p.step_id);
       if (!id) return v;
@@ -222,7 +246,17 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
       if (!phase) return v;
       const error = (p.error ?? null) as { message?: string } | null;
       // Going on again, or over: it no longer waits at a limit.
-      return { ...v, phase, error: error?.message ?? v.error, limit: phase === "paused" ? v.limit : null };
+      const works = phase === "queued" || phase === "running";
+      const told = (asked: unknown, before: boolean) => (typeof asked === "boolean" ? asked : before);
+      return {
+        ...v,
+        phase,
+        error: error?.message ?? v.error,
+        limit: phase === "paused" ? v.limit : null,
+        pausing: phase === "running" && told(p.pause_requested, v.pausing),
+        stopping: !isTerminal(phase) && told(p.cancel_requested, v.stopping),
+        concluding: told(p.conclude, works && v.concluding),
+      };
     }
     default:
       return v;

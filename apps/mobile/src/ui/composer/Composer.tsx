@@ -1,10 +1,11 @@
 /**
  * Where the person writes: the words, what goes with them, and under them the tools of the web's
- * composer (files, deep research, the model, the budget, the voice). The voice takes its place while
- * it listens.
+ * composer, each where it is there, so that the hand finds them on both: files, the microphone, the +
+ * (deep research, the budget, the model), the last requests, and at the end what comes next. The voice
+ * takes its place while it listens.
  */
 import { useState, type ComponentRef, type Ref, type RefObject } from "react";
-import { Alert, Pressable, StyleSheet, Text, TextInput, View, type HostInstance } from "react-native";
+import { Alert, Pressable, StyleSheet, TextInput, View, type HostInstance } from "react-native";
 import { useTranslations } from "use-intl";
 import {
   addFiles,
@@ -18,16 +19,18 @@ import {
   withReferences,
   type DraftItem,
 } from "@bragnan/client/draft";
+import type { Opened } from "@/board";
 import { forget, pickFiles, pickPhotos, takePicture, textFile, type PhoneFile } from "@/attach";
 import { stopSpeaking, useSpeaking } from "@/speaker";
 import type { Voice } from "@/voice";
 import { Icon, type IconName } from "../icons";
 import { Note } from "../kit";
-import { useTheme } from "../theme";
+import { mix, useTheme } from "../theme";
 import { Attachments } from "./Attachments";
 import { MessageChips } from "./Chips";
-import { useMayResearch, type Change, type Message } from "./message";
+import type { Change, Message } from "./message";
 import { More, type Pane } from "./More";
+import { Recent } from "./Recent";
 import { VoicePill } from "./VoicePill";
 
 export function Composer({
@@ -45,6 +48,7 @@ export function Composer({
   error,
   voice,
   onTalk,
+  onOpen,
 }: {
   ref?: Ref<HostInstance>;
   input: RefObject<ComponentRef<typeof TextInput> | null>;
@@ -64,18 +68,20 @@ export function Composer({
   voice: Voice;
   /** `conversation`: what is said is sent, the answer is read aloud, and it listens again. */
   onTalk: (conversation: boolean) => void;
+  /** One of the last requests, to see again. */
+  onOpen: (request: Opened) => void;
 }) {
   const t = useTranslations("chat");
   const tc = useTranslations("common");
   const ts = useTranslations("shared.composer");
   const theme = useTheme();
   const speaking = useSpeaking();
-  const mayResearch = useMayResearch();
   const [pane, setPane] = useState<Pane | null>(null);
+  const [recent, setRecent] = useState(false);
   const [cursor, setCursor] = useState({ start: 0, end: 0 });
   /** Something to tell the person, until they write again. */
   const [note, setNote] = useState<string | null>(null);
-  const { text, draft, options } = message;
+  const { text, draft } = message;
   const see = (name: string) => ts("attachments.see", { name });
 
   const add = async (pick: () => Promise<PhoneFile[] | null>) => {
@@ -133,12 +139,6 @@ export function Composer({
   const talking = voice.phase !== "idle";
   const wrong = problem ?? error;
   const said = wrong ?? voice.note ?? note ?? told;
-  const stop = {
-    icon: "stop" as const,
-    label: stopping ? ts("stopping") : t("stop"),
-    busy: stopping,
-    onPress: onStop,
-  };
 
   return (
     <View
@@ -196,18 +196,7 @@ export function Composer({
       )}
       {!talking && (
         <View style={styles.tools}>
-          <Tool icon="plus" label={t("add")} disabled={sending} onPress={() => setPane("more")} />
-          <Research
-            on={options.research}
-            onPress={() => {
-              // Off for their role: the list says so.
-              if (!mayResearch) return setPane("more");
-              onChange((m) => ({ ...m, options: { ...m.options, research: !m.options.research } }));
-            }}
-          />
-          {speaking && <Tool icon="quiet" label={ts("stopReading")} on onPress={stopSpeaking} />}
-          <View style={styles.fill} />
-          {busy && !empty && <Tool {...stop} disabled={stopping} />}
+          <Tool icon="attach" label={ts("attach")} disabled={sending} onPress={() => setPane("attach")} />
           <Tool
             icon="mic"
             label={t("mic")}
@@ -218,18 +207,26 @@ export function Composer({
               setNote(t("dictate"));
             }}
           />
-          {busy && empty ? (
-            <Main {...stop} />
+          {speaking && <Tool icon="quiet" label={ts("stopReading")} on onPress={stopSpeaking} />}
+          <Tool icon="plus" label={ts("more")} disabled={sending} onPress={() => setPane("more")} />
+          <Tool icon="history" label={ts("recent.open")} onPress={() => setRecent(true)} />
+          <View style={styles.fill} />
+          {busy ? (
+            <>
+              {!empty && (
+                <Main icon="send" label={ts("steer")} soft busy={sending} off={!!problem} onPress={onSend} />
+              )}
+              <Main
+                icon="stop"
+                label={stopping ? ts("stopping") : t("stop")}
+                busy={stopping}
+                onPress={onStop}
+              />
+            </>
           ) : empty && voice.able ? (
             <Main icon="talk" label={t("voiceMode")} onPress={() => onTalk(true)} />
           ) : (
-            <Main
-              icon="send"
-              label={busy ? ts("steer") : t("send")}
-              busy={sending}
-              off={empty || !!problem}
-              onPress={onSend}
-            />
+            <Main icon="send" label={t("send")} busy={sending} off={empty || !!problem} onPress={onSend} />
           )}
         </View>
       )}
@@ -242,30 +239,8 @@ export function Composer({
         onCamera={() => void add(takePicture)}
         onFiles={() => void add(pickFiles)}
       />
+      <Recent open={recent} onClose={() => setRecent(false)} onOpen={onOpen} />
     </View>
-  );
-}
-
-/** Deep research: an icon while it is off, and its name once it is on. */
-function Research({ on, onPress }: { on: boolean; onPress: () => void }) {
-  const label = useTranslations("shared.composer")("research");
-  const theme = useTheme();
-  if (!on) return <Tool icon="research" label={label} onPress={onPress} />;
-  return (
-    <Pressable
-      accessibilityRole="switch"
-      accessibilityState={{ checked: true }}
-      accessibilityLabel={label}
-      onPress={onPress}
-      hitSlop={4}
-      style={[styles.research, { borderColor: theme.accent }]}
-    >
-      <Icon name="research" size={18} color={theme.accent} />
-      <Text numberOfLines={1} style={[styles.name, { color: theme.accent }]}>
-        {label}
-      </Text>
-      <Icon name="close" size={14} color={theme.accent} />
-    </Pressable>
   );
 }
 
@@ -287,7 +262,8 @@ function Tool({ icon, label, on, busy, disabled, onPress }: Press & { on?: boole
       disabled={disabled}
       onPress={onPress}
       style={({ pressed }) => [
-        styles.round,
+        styles.key,
+        styles.tool,
         { backgroundColor: pressed ? theme.bg : "transparent", opacity: disabled ? 0.4 : 1 },
       ]}
     >
@@ -296,9 +272,11 @@ function Tool({ icon, label, on, busy, disabled, onPress }: Press & { on?: boole
   );
 }
 
-/** What comes to hand now: send, stop, or talk. */
-function Main({ icon, label, busy, off, onPress }: Press & { off?: boolean }) {
+/** What comes to hand now: send, stop, or talk; `soft` beside the one that matters more. */
+function Main({ icon, label, busy, off, soft, onPress }: Press & { off?: boolean; soft?: boolean }) {
   const theme = useTheme();
+  const back = off ? theme.bg : soft ? mix(theme.accent, theme.surface, 0.16) : theme.accent;
+  const front = off ? theme.muted : soft ? theme.accent : theme.accentText;
   return (
     <Pressable
       accessibilityRole="button"
@@ -307,15 +285,15 @@ function Main({ icon, label, busy, off, onPress }: Press & { off?: boolean }) {
       disabled={off || busy}
       onPress={onPress}
       style={({ pressed }) => [
-        styles.round,
+        styles.key,
         {
-          backgroundColor: off ? theme.bg : theme.accent,
+          backgroundColor: back,
           opacity: busy ? 0.5 : pressed ? 0.8 : 1,
           transform: [{ scale: pressed ? 0.94 : 1 }],
         },
       ]}
     >
-      <Icon name={icon} size={21} color={off ? theme.muted : theme.accentText} />
+      <Icon name={icon} size={21} color={front} />
     </Pressable>
   );
 }
@@ -348,18 +326,9 @@ const styles = StyleSheet.create({
   upload: { paddingHorizontal: 9, gap: 5 },
   track: { height: 4, borderRadius: 2, overflow: "hidden" },
   done: { height: 4, borderRadius: 2 },
-  tools: { flexDirection: "row", alignItems: "center", gap: 2 },
+  tools: { flexDirection: "row", alignItems: "center", gap: 3 },
   fill: { flex: 1 },
-  round: { width: 42, height: 42, borderRadius: 21, alignItems: "center", justifyContent: "center" },
-  research: {
-    flexShrink: 1,
-    minHeight: 34,
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 6,
-    borderWidth: 1,
-    borderRadius: 17,
-    paddingHorizontal: 11,
-  },
-  name: { flexShrink: 1, fontSize: 13, fontWeight: "600" },
+  key: { width: 42, height: 42, borderRadius: 14, alignItems: "center", justifyContent: "center" },
+  // On the narrowest phones, with everything there at once.
+  tool: { flexShrink: 1, minWidth: 32 },
 });

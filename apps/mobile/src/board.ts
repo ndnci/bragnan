@@ -98,6 +98,20 @@ export function useFoundRequests(words: string) {
   });
 }
 
+/** What the person asked last, or those of their requests that hold these words. */
+export function useRecentRequests(words: string, wanted: boolean) {
+  const api = useApi();
+  const { instance } = useApp();
+  return useQuery({
+    queryKey: ["recent", instance?.id, words],
+    queryFn: () =>
+      unwrap(api.GET("/api/v1/runs/recent", { params: { query: { q: words || undefined, limit: 20 } } })),
+    enabled: wanted,
+    staleTime: 0,
+    placeholderData: keepPreviousData,
+  });
+}
+
 /** What opening a request needs to know: a card has it, and so has a request that was found. */
 export type Opened = Pick<RequestCard, "run_id" | "conversation_id" | "context_id"> &
   Partial<Pick<RequestCard, "private">> & { title: string };

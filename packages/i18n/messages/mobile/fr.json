@@ -49,7 +49,6 @@
     "stop": "Arrêter",
     "newTopic": "Nouveau sujet",
     "hello": "À quoi pensez-vous, {name} ?",
-    "working": "En cours…",
     "waiting": "En attente de votre réponse",
     "failed": "Cela n’a pas fonctionné : {error}",
     "cancelled": "Arrêté.",
@@ -57,7 +56,6 @@
     "micDenied": "Autorisez le micro pour parler à votre assistant.",
     "codeOmitted": "(code affiché à l’écran)",
     "touch": "Touchez-la pour parler, faites-la glisser pour la tourner.",
-    "add": "Ajouter à ce message",
     "photos": "Photos",
     "camera": "Appareil photo",
     "voiceMode": "Parler avec Bragnan",
@@ -384,7 +382,7 @@
   "guide": {
     "skip": "Passer",
     "sphere": "Sa couleur et ses mouvements montrent ce qu’il fait. Touchez-la pour parler, ou tournez-la avec le doigt.",
-    "composer": "Demandez ce que vous voulez ici. Le + ajoute des photos, des fichiers ou une recherche approfondie, et le micro écrit ce que vous dites. Pendant qu’il travaille, ce qu’il fait apparaît au-dessus de la sphère.",
+    "composer": "Demandez ce que vous voulez ici. Le trombone ajoute des photos et des fichiers, le micro écrit ce que vous dites, et le + choisit la recherche approfondie, le modèle ou le budget. Pendant qu’il travaille, ce qu’il fait apparaît au-dessus de la sphère.",
     "tabsTitle": "Et tout le reste",
     "tabs": "Votre boîte de réception, vos tâches et vos fichiers. La dernière icône ouvre la mémoire et les réglages, où vous pouvez afficher les noms de ces icônes."
   }

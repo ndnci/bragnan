@@ -49,7 +49,6 @@
     "stop": "Durdur",
     "newTopic": "Yeni konu",
     "hello": "Aklında ne var, {name}?",
-    "working": "Çalışıyor…",
     "waiting": "Cevabınız bekleniyor",
     "failed": "İşe yaramadı: {error}",
     "cancelled": "Durduruldu.",
@@ -57,7 +56,6 @@
     "micDenied": "Asistanınızla konuşmak için mikrofona izin verin.",
     "codeOmitted": "(ekranda gösterilen kod)",
     "touch": "Konuşmak için dokunun, döndürmek için sürükleyin.",
-    "add": "Bu mesaja ekle",
     "photos": "Fotoğraflar",
     "camera": "Kamera",
     "voiceMode": "Bragnan ile konuş",
@@ -384,7 +382,7 @@
   "guide": {
     "skip": "Atla",
     "sphere": "Rengi ve hareketi ne yaptığını gösterir. Konuşmak için küreye dokunun veya parmağınızla döndürün.",
-    "composer": "Burada istediğinizi sorun. + ile fotoğraf, dosya veya derin araştırma ekleyin; mikrofon söylediklerinizi yazar. Çalışırken yaptığı şey kürenin üzerinde görünür.",
+    "composer": "Burada istediğinizi sorun. Ataşla fotoğraf ve dosya ekleyin, mikrofon söylediklerinizi yazar; + ile de derin araştırmayı, modeli veya bütçeyi seçin. Çalışırken yaptığı şey kürenin üzerinde görünür.",
     "tabsTitle": "Ve geri kalan her şey",
     "tabs": "Gelen kutunuz, görevleriniz ve dosyalarınız. Son simge hafızayı ve ayarları açar; ayarlarda bu simgelerin adlarını gösterebilirsiniz."
   }

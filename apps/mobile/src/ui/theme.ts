@@ -45,6 +45,13 @@ const dark: Theme = {
   chart: chartColors.dark,
 };
 
+/** This much of the first colour in the second, both as `#rrggbb`. */
+export function mix(color: string, into: string, much: number): string {
+  const part = (hex: string, at: number) => parseInt(hex.slice(at, at + 2), 16);
+  const one = (at: number) => Math.round(part(color, at) * much + part(into, at) * (1 - much));
+  return `#${[1, 3, 5].map((at) => one(at).toString(16).padStart(2, "0")).join("")}`;
+}
+
 export function useTheme(): Theme {
   return useColorScheme() === "dark" ? dark : light;
 }

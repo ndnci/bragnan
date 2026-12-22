@@ -3,9 +3,11 @@
 [`apps/mobile`](../../apps/mobile) is the Bragnan app for iOS and Android, built with Expo. It connects straight to
 your instance: no account elsewhere, no relay for content. It has these screens:
 
-- **Assistant.** Type or talk to the sphere; the reply streams in, with its steps and the approvals it asks for, and a
-  hologram shows what it is doing. The message box takes photos, pictures from the camera, files and long pastes, a deep
-  research, a model and limits for the request, a dictation or a whole conversation by voice, as on the web.
+- **Assistant.** Type or talk to the sphere; the reply streams in, with the approvals it asks for. A hologram and a few
+  words under the sphere say what it is doing, with a button to pause it and to go on; a row of steps shows what is done
+  and what it means to do next, and a touch on it opens them in full. The message box takes photos, pictures from the
+  camera, files and long pastes, a deep research, a model and limits for the request, a dictation or a whole
+  conversation by voice, and opens the recent requests again. Its buttons are where the web has them.
   Several requests go on at once: a pill above the message box opens their cards, one per topic.
 - **Inbox.** Approvals waiting for an answer, and notifications.
 - **Tasks.** Add, tick off and reopen tasks.

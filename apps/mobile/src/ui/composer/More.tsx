@@ -1,5 +1,6 @@
 /**
- * What the "+" opens: files to add, then what the request is given (deep research, a model, a budget).
+ * What the paperclip opens, the files to add, and what the "+" opens, what the request is given (deep
+ * research, a budget, a model), in the order of the web.
  * One sheet whose content changes: a phone does not open a second one over the first.
  */
 import { useRef, useState } from "react";
@@ -15,7 +16,7 @@ import { useTheme } from "../theme";
 import { LimitsForm } from "./LimitsForm";
 import { useMayResearch, useModels, type Change, type Message } from "./message";
 
-export type Pane = "more" | "model" | "budget";
+export type Pane = "attach" | "more" | "model" | "budget";
 
 export function More({
   pane,
@@ -57,7 +58,7 @@ export function More({
     : choice.allowed
       ? null
       : ts(choice.off_by === "workspace" ? "modelOffHere" : "modelOffInstance");
-  const title = { more: t("add"), model: ts("model"), budget: ts("budget") }[shown];
+  const title = { attach: ts("attach"), more: ts("more"), model: ts("model"), budget: ts("budget") }[shown];
   return (
     <Sheet
       open={pane !== null}
@@ -69,13 +70,15 @@ export function More({
         after.current = null;
       }}
     >
+      {shown === "attach" && (
+        <View style={styles.tiles}>
+          <Tile icon="photo" label={t("photos")} onPress={pick(onPhotos)} />
+          <Tile icon="camera" label={t("camera")} onPress={pick(onCamera)} />
+          <Tile icon="files" label={tf("root")} onPress={pick(onFiles)} />
+        </View>
+      )}
       {shown === "more" && (
         <>
-          <View style={styles.tiles}>
-            <Tile icon="photo" label={t("photos")} onPress={pick(onPhotos)} />
-            <Tile icon="camera" label={t("camera")} onPress={pick(onCamera)} />
-            <Tile icon="files" label={tf("root")} onPress={pick(onFiles)} />
-          </View>
           <Line
             icon="research"
             label={ts("research")}
@@ -88,18 +91,18 @@ export function More({
             }}
           />
           <Line
+            icon="budget"
+            label={ts("budget")}
+            on={options.budgetMicros !== null || options.minutes !== null}
+            onPress={() => onPane("budget")}
+          />
+          <Line
             icon="model"
             label={ts("model")}
             hint={choiceOff}
             off={choiceOff !== null}
             on={message.model !== null || !!choice?.kept}
             onPress={() => onPane("model")}
-          />
-          <Line
-            icon="budget"
-            label={ts("budget")}
-            on={options.budgetMicros !== null || options.minutes !== null}
-            onPress={() => onPane("budget")}
           />
         </>
       )}

@@ -25,6 +25,13 @@ models may be chosen, what a budget may be, when a silence ends a sentence, how 
 draws its own box and calls the same rules, with the same tests. Texts that both show are written once, in the web's
 catalogs, and `shared:write` copies them for the phone.
 
+**The buttons are in the same place on both**, in the same order: files, microphone, what the request is given (+), recent
+requests, and at the other end the main action (send, add to the request, stop). People go from one to the other, and the hand
+remembers where things are. A button added to one box is added to the other, at the same place.
+
+**The steps of a request are worked out once**, in `packages/client` (`stages.ts`), with the subjects of the tools (`tools.ts`):
+the phone and the web show the same steps, in the same state.
+
 **The phone hears by itself.** With the `system` voice, the app uses the speech recognition of iOS or Android
 (`expo-speech-recognition`), which may send what is said to Apple or Google: the app says so before the first use, as the web
 does for browsers. This amends the Voice section of ADR-0033, where only the keyboard's microphone dictated. Where the module is missing, as in Expo Go,

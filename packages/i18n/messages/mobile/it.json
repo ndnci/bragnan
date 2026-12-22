@@ -49,7 +49,6 @@
     "stop": "Ferma",
     "newTopic": "Nuovo argomento",
     "hello": "A cosa pensi, {name}?",
-    "working": "Al lavoro…",
     "waiting": "In attesa della tua risposta",
     "failed": "Non ha funzionato: {error}",
     "cancelled": "Fermato.",
@@ -57,7 +56,6 @@
     "micDenied": "Consenti il microfono per parlare con il tuo assistente.",
     "codeOmitted": "(codice mostrato a schermo)",
     "touch": "Toccala per parlare, trascinala per farla girare.",
-    "add": "Aggiungi a questo messaggio",
     "photos": "Foto",
     "camera": "Fotocamera",
     "voiceMode": "Parla con Bragnan",
@@ -384,7 +382,7 @@
   "guide": {
     "skip": "Salta",
     "sphere": "Il colore e i movimenti mostrano che cosa sta facendo. Toccala per parlare, o girala con il dito.",
-    "composer": "Chiedi quello che vuoi qui. Il + aggiunge foto, file o una ricerca approfondita, e il microfono scrive quello che dici. Mentre lavora, quello che fa appare sopra la sfera.",
+    "composer": "Chiedi quello che vuoi qui. La graffetta aggiunge foto e file, il microfono scrive quello che dici, e con il + scegli la ricerca approfondita, il modello o il budget. Mentre lavora, quello che fa appare sopra la sfera.",
     "tabsTitle": "E tutto il resto",
     "tabs": "La posta in arrivo, le attività e i file. L’ultima icona apre la memoria e le impostazioni, dove puoi mostrare i nomi di queste icone."
   }
