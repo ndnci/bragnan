@@ -4553,7 +4553,9 @@ test("voice: the browser by default, a provider on purpose, a recording becomes 
   await page.screenshot({ path: "e2e/.results/settings-voice.png" });
   // The models this server can run are for everyone: Administration.
   await page.getByRole("button", { name: "Voice models of this server" }).click();
-  await expect(page.getByRole("region", { name: "This server’s voice" })).toContainText("BRAGNAN_VOICE_URL");
+  await expect(page.getByRole("region", { name: "This server’s voice" })).toContainText(
+    "Install it in Administration, Server",
+  );
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 
