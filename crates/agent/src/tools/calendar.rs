@@ -206,6 +206,9 @@ static LIST_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     core: false,
 });
 
+/// How many days are read when the assistant says none.
+const DEFAULT_DAYS: i64 = 7;
+
 /// A range from the arguments: `[from, to)` in UTC.
 fn range_of(
     args: &Value,
@@ -249,7 +252,7 @@ impl Tool for ListEvents {
     fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
         Box::pin(async move {
             let (zone_name, zone) = person_zone(&ctx).await?;
-            let (from, to) = range_of(&args, &zone, 7)?;
+            let (from, to) = range_of(&args, &zone, DEFAULT_DAYS)?;
             let mut tx = ctx.db.scoped(ctx.scope).await?;
             store::ensure_local(&mut tx, ctx.scope).await?;
             let cals = store::list_calendars(&mut tx).await?;
@@ -393,7 +396,7 @@ impl Tool for FindFree {
                 .unwrap_or(30)
                 .clamp(5, 1440);
             let (zone_name, zone) = person_zone(&ctx).await?;
-            let (from, to) = range_of(&args, &zone, 7)?;
+            let (from, to) = range_of(&args, &zone, DEFAULT_DAYS)?;
             let (day_start, day_end) = (
                 clock(&args, "day_start", "09:00")?,
                 clock(&args, "day_end", "18:00")?,

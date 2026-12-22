@@ -213,7 +213,7 @@
     "tokenHelp": "Server tərəfindən ilk işə salınmada çap edilir və ya “bragnan admin bootstrap-token” ilə verilir.",
     "email": "E-poçt",
     "password": "Şifrə",
-    "passwordHelp": "Ən azı 12 simvol. Parol ifadəsi mükəmməldir.",
+    "passwordHelp": "Ən azı {$passwordLength} simvol. Parol ifadəsi mükəmməldir.",
     "displayName": "Adınız",
     "submit": "Nüsxəmi yarat",
     "alreadyInitialized": "Bu nüsxə artıq qurulub. Bunun əvəzinə daxil olun.",
@@ -656,7 +656,7 @@
       "someone": "Başqa biri"
     },
     "usage": {
-      "title": "Son 30 günün istifadəsi",
+      "title": "Son {$usageDays} günün istifadəsi",
       "intro": "Hər model çağırışı, gün və model üzrə. Xərclər aşağıdakı qiymətlərdən gəlir.",
       "none": "Hələ istifadə yoxdur.",
       "calls": "Çağırışlar",
@@ -854,7 +854,7 @@
       },
       "browser": {
         "label": "Brauzer",
-        "hint": "Köməkçi veb səhifələri aça, oxuya və istifadə edə bilər. Proqramlar üçün internetə giriş tələb olunur. Qum qutusu öz görüntüsünü (təxminən 2.6 GB disk) endirir; söndürüldükdə, görüntü silinir.",
+        "hint": "Köməkçi veb səhifələri aça, oxuya və istifadə edə bilər. Proqramlar üçün internetə giriş tələb olunur. Qum qutusu öz görüntüsünü (təxminən {$browserImageGb} GB disk) endirir; söndürüldükdə, görüntü silinir.",
         "missing": "Qum qutusunda brauzer təsviri yoxdur (serverdə BRAGNAN_SANDBOX_BROWSER_IMAGE).",
         "downloading": "Brauzerin görüntüsü endirilir…",
         "ready": "Brauzerin görüntüsü serverdədir.",
@@ -862,17 +862,17 @@
       },
       "app_builds": {
         "label": "Rust ilə tətbiqlər",
-        "hint": "Köməkçi tətbiqləri JavaScript-də yazır, qurma tələb olunmur. Aktiv olduqda, kimsə istədikdə Rust ilə də tətbiqlər qura bilər: qum qutusu qurma təsvirini (təxminən 1.2 GB) endirir və hər qurma dəqiqələr və 2 GB-a qədər yaddaş tələb edir. Söndürüldükdə təsvir silinir.",
+        "hint": "Köməkçi tətbiqləri JavaScript-də yazır, qurma tələb olunmur. Aktiv olduqda, kimsə istədikdə Rust ilə də tətbiqlər qura bilər: qum qutusu qurma təsvirini (təxminən {$buildImageGb} GB) endirir və hər qurma dəqiqələr və {$buildMemoryGb} GB-a qədər yaddaş tələb edir. Söndürüldükdə təsvir silinir.",
         "missing": "Qum qutusunda qurma təsviri yoxdur (serverdə BRAGNAN_SANDBOX_BUILD_IMAGE).",
-        "downloading": "Qurma təsviri endirilir (təxminən 1.2 GB)…",
+        "downloading": "Qurma təsviri endirilir (təxminən {$buildImageGb} GB)…",
         "ready": "Qurma təsviri serverdədir.",
         "failed": "Qurma təsviri endirilə bilmədi: {error}. Seçimi söndürüb açaraq yenidən cəhd edin."
       },
       "workshop": {
         "label": "Emalatxana",
-        "hint": "Hər kəs köməkçisinin proqram təminatı quraşdırdığı və saxladığı bir yer əldə edir: alətlər, kitabxanalar, layihələr. Sandbox öz görüntüsünü (təxminən 300 MB) yükləyir; server başqa cür demədiyi halda hər emalatxana 4 GB-a qədər yer tutur. Söndürüldükdə görüntü silinir və insanların quraşdırdıqları qalır, yenidən açıldıqda istifadə üçün.",
+        "hint": "Hər kəs köməkçisinin proqram təminatı quraşdırdığı və saxladığı bir yer əldə edir: alətlər, kitabxanalar, layihələr. Sandbox öz görüntüsünü (təxminən {$workshopImageMb} MB) yükləyir; server başqa cür demədiyi halda hər emalatxana {$workshopGb} GB-a qədər yer tutur. Söndürüldükdə görüntü silinir və insanların quraşdırdıqları qalır, yenidən açıldıqda istifadə üçün.",
         "missing": "Sandbox emalatxana təklif etmir: bunun üçün gVisor və serverdə BRAGNAN_SANDBOX_WORKSHOP_IMAGE tələb olunur.",
-        "downloading": "Emalatxananın görüntüsü yüklənir (təxminən 300 MB)…",
+        "downloading": "Emalatxananın görüntüsü yüklənir (təxminən {$workshopImageMb} MB)…",
         "ready": "Emalatxananın görüntüsü serverdədir.",
         "failed": "Emalatxananın görüntüsü yüklənə bilmədi: {error}. Yenidən cəhd etmək üçün seçimi söndürüb açın."
       },
@@ -886,13 +886,13 @@
         "format": "Hər sətirdə bir: host (pypi.org), onun alt domenləri (*.github.com) və ya şəbəkənizdəki xidmət üçün host:port.",
         "save": "Saytları yadda saxla",
         "invalid": "Bunlardan biri host, *.domain və ya host:port deyil.",
-        "tooMany": "Ən çoxu 100 sayt.",
+        "tooMany": "Ən çoxu {$sites} sayt.",
         "needs": "Heç olmasa bir sayt yazın və ya hamısına icazə verin."
       },
       "gvisorInfo": "Proqramlar əlavə divar olan gVisor arxasında işləyir və onları bu serverdən uzaq saxlayır.",
       "containerInfo": "Proqramlar gVisor-un əlavə divarı olmadan konteynerdə işləyir. Bu daha az təhlükəsizdir: əlavə etmək üçün serverdə gVisor quraşdırın.",
       "unreachableInfo": "Qum qutusu cavab vermir: geri qayıtmadıqca heç bir proqram işləyə bilməz.",
-      "noRoom": "Endirilmədi: serverin diski demək olar ki, doludur. Bir az yer boşaldın (5 GB tələb olunur); hər saat yenidən cəhd edilir.",
+      "noRoom": "Endirilmədi: serverin diski demək olar ki, doludur. Bir az yer boşaldın ({$imageRoomGb} GB tələb olunur); hər saat yenidən cəhd edilir.",
       "capacity": "Bu serverə uyğun ölçülüb: eyni vaxtda ən çox {count, plural, one {# emalatxana} other {# emalatxana}} açıq, hər biri {memory} yaddaş və {disk} diskə qədər. Yaddaş yalnız emalatxana açıq olduqda götürülür və serverin resursları çatmadıqda Bragnan üstünlük alır.",
       "requests": {
         "title": "İstənilən: {feature}",
@@ -936,7 +936,7 @@
       "providerHelp": "{count, plural, one {# model bu serverdə işləyir. Ona göndərilən heç nə onu tərk etmir.} other {# model bu serverdə işləyir. Onlara göndərilən heç nə onları tərk etmir.}}",
       "manage": "Modelləri idarə et",
       "notInstalled": "Modelləri işlədən hissə quraşdırılmayıb: siz istəyənə qədər yer tutmur. Quraşdırıldıqdan sonra {count, number} model arasından nəyi endirəcəyinizi seçirsiniz, bunlar üçün:",
-      "needs": "Kiçik modellər üçün 4 GB yaddaş, güclü olanlar üçün daha çox, üstəlik onların tutduğu disk yeri lazımdır. Qrafik kart onları xeyli sürətləndirir. Əksər insanlar üçün model provayderi daha uyğundur və bunların heç biri lazım deyil.",
+      "needs": "Kiçik modellər üçün {$modelMemoryGb} GB yaddaş, güclü olanlar üçün daha çox, üstəlik onların tutduğu disk yeri lazımdır. Qrafik kart onları xeyli sürətləndirir. Əksər insanlar üçün model provayderi daha uyğundur və bunların heç biri lazım deyil.",
       "install": "Quraşdır",
       "uninstall": "Sil",
       "installByHand": "Bu serverdə, Bragnan qovluğunda bu əmri işə salın:",
@@ -1106,7 +1106,7 @@
         "fields": {
           "context": {
             "name": "Kontekstin ölçüsü, tokenlərlə",
-            "help": "Söhbətin nə qədərini bir dəfəyə oxuyur. Nə qədər böyükdürsə, bir o qədər geriyə xatırlayır və çox yaddaş tutur. 512-dən 1 048 576-ya qədər."
+            "help": "Söhbətin nə qədərini bir dəfəyə oxuyur. Nə qədər böyükdürsə, bir o qədər geriyə xatırlayır və çox yaddaş tutur. {$modelContextMin}-dən {$modelContextMax}-ya qədər."
           },
           "gpu_layers": {
             "name": "Qrafik kartındakı təbəqələr",
@@ -1114,11 +1114,11 @@
           },
           "threads": {
             "name": "Prosessor ipləri",
-            "help": "Neçə axından istifadə edir. Nüvələrin sayından çoxu onu yavaşladır. 1-dən 256-ya qədər."
+            "help": "Neçə axından istifadə edir. Nüvələrin sayından çoxu onu yavaşladır. 1-dən {$modelThreads}-ya qədər."
           },
           "parallel": {
             "name": "Eyni anda sorğular",
-            "help": "Eyni anda neçə nəfərə cavab verir. Onlar onun kontekstini paylaşırlar. 1-dən 16-ya qədər."
+            "help": "Eyni anda neçə nəfərə cavab verir. Onlar onun kontekstini paylaşırlar. 1-dən {$modelParallel}-ya qədər."
           }
         }
       },
@@ -1299,7 +1299,7 @@
       "no_voice": "Bu provayder heç bir nitq təklif etmir.",
       "secret": "O, sirr kimi görünən bir şey saxlayır. Əvvəlcə onu çıxarın.",
       "locked": "Anbar qıfıllanıb. Əvvəlcə onu açın.",
-      "too_frequent": "Bu çox tez-tez işləyir: iki işləmə arasında ən azı 5 dəqiqə buraxın.",
+      "too_frequent": "Bu çox tez-tez işləyir: iki işləmə arasında ən azı {$scheduleMinutes} dəqiqə buraxın.",
       "missing": "Bu hələ bu serverdə quraşdırılmayıb.",
       "not_a_script": "Bu avtomatlaşdırma proqram işlətmir.",
       "tool": "Bu icazə proqrama verilə bilməz.",
@@ -1388,10 +1388,10 @@
       "diverged": "Son göndərmədən sonra GitHub-da budaq dəyişdi.",
       "publishing_off": "Bu nümunədə tətbiq və bacarıqların kataloqa göndərilməsi söndürülüb.",
       "publishing_admins_only": "Burada yalnız administratorlar tətbiq və bacarıqları kataloqa göndərə bilər.",
-      "person_daily_limit": "Son 24 saat ərzində kataloqa 3 tətbiq və ya bacarıq göndərdiniz, gündə maksimumdur. Daha sonra yenidən cəhd edin.",
-      "person_pending_limit": "3 tətbiq və ya bacarığınız artıq nəzərdən keçirilməyi gözləyir. Növbətisini onlar nəzərdən keçirildikdən sonra göndərin.",
-      "instance_daily_limit": "Bu nümunə son 24 saat ərzində kataloqa 10 tətbiq və ya bacarıq göndərdi, gündə maksimumdur. Daha sonra yenidən cəhd edin.",
-      "instance_pending_limit": "Bu nümunədən 10 tətbiq və ya bacarıq artıq nəzərdən keçirilməyi gözləyir. Bəziləri nəzərdən keçirildikdən sonra yenidən cəhd edin.",
+      "person_daily_limit": "Son 24 saat ərzində kataloqa {$personPerDay} tətbiq və ya bacarıq göndərdiniz, gündə maksimumdur. Daha sonra yenidən cəhd edin.",
+      "person_pending_limit": "{$personPending} tətbiq və ya bacarığınız artıq nəzərdən keçirilməyi gözləyir. Növbətisini onlar nəzərdən keçirildikdən sonra göndərin.",
+      "instance_daily_limit": "Bu nümunə son 24 saat ərzində kataloqa {$instancePerDay} tətbiq və ya bacarıq göndərdi, gündə maksimumdur. Daha sonra yenidən cəhd edin.",
+      "instance_pending_limit": "Bu nümunədən {$instancePending} tətbiq və ya bacarıq artıq nəzərdən keçirilməyi gözləyir. Bəziləri nəzərdən keçirildikdən sonra yenidən cəhd edin.",
       "by_host": "Bu Bragnan-ı yerləşdirən xidmət bu parametrlə məşğul olur.",
       "disk_low": "Bu serverin diskində kifayət qədər boş yer yoxdur.",
       "memory_low": "Bu serverin bunun üçün kifayət qədər yaddaşı yoxdur.",
@@ -1452,7 +1452,7 @@
       },
       "remember": "Bu cavabı xatırla",
       "once": "Bu dəfə",
-      "day": "24 saat üçün",
+      "day": "{$approvalHours} saat üçün",
       "always": "Həmişə",
       "everyTime": "Kritik əməliyyatlar hər dəfə soruşur.",
       "outsideContent": "Bu sorğu xaricdən (veb səhifə, e-poçt, başqa xidmət) məzmun oxuduğu üçün soruşuldu; bu, Bragnanı istiqamətləndirməyə cəhd edə bilər.",
@@ -1911,8 +1911,8 @@
     },
     "documents": {
       "title": "Sənədlər",
-      "intro": "Bragnanın axtarıb sitat gətirə biləcəyi mətn, Markdown, veb səhifələr, e-poçtlar, PDF, Word, Excel və PowerPoint faylları. Hər biri 25 MB-a qədər.",
-      "tooLarge": "Bu fayl 25 MB-dan böyükdür.",
+      "intro": "Bragnanın axtarıb sitat gətirə biləcəyi mətn, Markdown, veb səhifələr, e-poçtlar, PDF, Word, Excel və PowerPoint faylları. Hər biri {$documentMb} MB-a qədər.",
+      "tooLarge": "Bu fayl {$documentMb} MB-dan böyükdür.",
       "queued": "Əlavə edildi; indi oxunur.",
       "unchanged": "Bu sənəd artıq əlavə edilmişdi.",
       "upload": "Sənəd əlavə edin",
@@ -2046,7 +2046,7 @@
       "intro": "Məkanın administratorları tərəfindən hər kəs üçün əlavə edilən sənədlər: hər bir üzv onları oxuya və axtara bilər, Bragnan isə tapıb sitat gətirir.",
       "noSpace": "Hələ heç bir ortaq məkanda deyilsiniz. Komanda və ya ailə məkanının bilik bazası olur; Mənim Bragnan-da, İnsanlar bölməsində birini yaradın və ya qoşulun.",
       "space": "Məkan",
-      "tooLarge": "Bu fayl 25 MB-dan böyükdür.",
+      "tooLarge": "Bu fayl {$documentMb} MB-dan böyükdür.",
       "added": "Əlavə edildi; indi oxunur.",
       "unchanged": "Bu sənəd artıq bilik bazasındadır.",
       "onlyAdmins": "Bu məkanın yalnız administratorları sənəd əlavə edib silə bilər.",
@@ -2519,12 +2519,12 @@
     "concurrency": {
       "skip": "Hələ işləyirsə keç",
       "queue": "Əvvəlki icranı gözlə",
-      "parallel": "Paralel işlə (3-ə qədər)"
+      "parallel": "Paralel işlə ({$runsInParallel}-ə qədər)"
     },
     "catchUp": {
       "skip": "Buraxılmış icraları keç",
       "latest": "Ən son buraxılmışı bir dəfə icra et",
-      "all": "Hər buraxılmış icranı işə sal (10-a qədər)"
+      "all": "Hər buraxılmış icranı işə sal ({$runsCaughtUp}-a qədər)"
     },
     "notifyPriorities": {
       "low": "Aşağı",
@@ -2648,7 +2648,7 @@
         "script_timeout": "proqram çox uzun çəkdi",
         "script_killed": "proqram çox yaddaş istifadə etdi",
         "result_invalid": "nəticəsi oxuna bilmədi",
-        "state_too_large": "çox məlumat saxladı (ən çoxu 16 KB)",
+        "state_too_large": "çox məlumat saxladı (ən çoxu {$scriptStateKb} KB)",
         "wake_limit": "gündəlik oyanma limitinə çatıldı",
         "wake_not_allowed": "bu proqram Bragnanı oyada bilməz",
         "internet_off": "sandboxun internetə çıxışı yoxdur",
@@ -2687,7 +2687,7 @@
       "minutes": "Hər neçə dəqiqədən bir",
       "calendar": "Təqvim üzrə",
       "everyMinutes": "Hər (dəqiqə)",
-      "minimum": "İki işləmə arasında ən azı 5 dəqiqə.",
+      "minimum": "İki işləmə arasında ən azı {$scheduleMinutes} dəqiqə.",
       "save": "Yadda saxla"
     },
     "script": {
@@ -3313,7 +3313,7 @@
     },
     "show": "Göstər",
     "hide": "Gizlət",
-    "hidesSoon": "30 saniyə sonra yenidən gizlənəcək.",
+    "hidesSoon": "{$secretSeconds} saniyə sonra yenidən gizlənəcək.",
     "copy": "Kopyala",
     "copyField": "{field} kopyala",
     "copied": "Kopyalandı. Lazım olduğu yerə yapışdırın.",
@@ -3369,7 +3369,7 @@
     "transfer": {
       "open": "İdxal və ya ixrac",
       "importTitle": "Başqa parol menecerindən idxal",
-      "importHelp": "Bitwarden, 1Password, Proton Pass və LastPass ixracları dəstəklənir (JSON, CSV, 1PUX və ya ZIP, ən çoxu 10 MB). Nəyi idxal edəcəyinizi seçməyincə heç nə saxlanılmır.",
+      "importHelp": "Bitwarden, 1Password, Proton Pass və LastPass ixracları dəstəklənir (JSON, CSV, 1PUX və ya ZIP, ən çoxu {$vaultFileMb} MB). Nəyi idxal edəcəyinizi seçməyincə heç nə saxlanılmır.",
       "file": "İxrac faylı",
       "filePlaceholder": "Fayl seçin",
       "plainWarning": "Digər menecerlərin ixrac faylları parollarınızı açıq mətndə saxlayır. Fayl idxal edildikdən sonra onu silin.",
@@ -3428,7 +3428,7 @@
           "unreachable": "Parol meneceri bu ünvanda cavab vermədi.",
           "unauthorized": "Token rədd edildi.",
           "locked": "Bitwarden anbarı bağlıdır. bw unlock işlədin, sonra yenidən cəhd edin.",
-          "too_many": "Bir dəfəyə idxal etmək üçün çox sayda element var (ən çoxu 5,000).",
+          "too_many": "Bir dəfəyə idxal etmək üçün çox sayda element var (ən çoxu {$vaultItems}).",
           "too_large": "Cavab çox böyük idi.",
           "unreadable": "Cavab oxuna bilmədi. Bunun düzgün server növü olduğunu yoxlayın.",
           "invalid": "Bu ünvan etibarsızdır.",
@@ -3861,7 +3861,7 @@
       "viewer": "İzləyici"
     },
     "invite": "Birini dəvət et",
-    "inviteIntro": "Bir keçid yaradın və onu şəxsə özünüz göndərin. Bu keçid bir dəfə işləyir, 7 gün ərzində. Artıq burada hesabı olan biri onu Mənim Bragnan, İnsanlar bölməsindən qəbul edir.",
+    "inviteIntro": "Bir keçid yaradın və onu şəxsə özünüz göndərin. Bu keçid bir dəfə işləyir, {$inviteDays} gün ərzində. Artıq burada hesabı olan biri onu Mənim Bragnan, İnsanlar bölməsindən qəbul edir.",
     "email": "Onların e-poçtu",
     "place": "Məkan",
     "role": "Rol",
@@ -4389,7 +4389,7 @@
     },
     "python": {
       "title": "Python proqramları",
-      "intro": "Proqramlar JavaScript ilə yanaşı Python ilə də yazıla bilər. Onların işləmə mühiti (təxminən 21 MB) siz onları yandırdığınız zaman bu versiyanın buraxılışından endirilir, yoxlanılır və söndürdükdə silinir.",
+      "intro": "Proqramlar JavaScript ilə yanaşı Python ilə də yazıla bilər. Onların işləmə mühiti (təxminən {$pythonMb} MB) siz onları yandırdığınız zaman bu versiyanın buraxılışından endirilir, yoxlanılır və söndürdükdə silinir.",
       "label": "Python ilə yazılmış proqramlara icazə ver",
       "hint": "Python proqramının hər çağırışı bir interpretator işə salır: JavaScript-dən bir az yavaş. Köməkçi yalnız kimsə istədikdə Python proqramları yazır.",
       "ready": "Hazırdır",
@@ -4515,7 +4515,7 @@
       "limitTitle": "Üzvlərin əlavə edə biləcəyi tətbiqlər",
       "limit": "Limit",
       "limitHint": "Üzvlərin bu nüsxəyə ümumilikdə gətirə biləcəyi müxtəlif tətbiqlərin sayı. Artıq burada olan tətbiqin yeni versiyaları sayılmaz.",
-      "limitRange": "0-dan 1000-ə qədər tam ədəd daxil edin."
+      "limitRange": "0-dan {$appsPerPerson}-ə qədər tam ədəd daxil edin."
     },
     "publishing": {
       "title": "Kataloqa tətbiq və bacarıqları kim göndərir",
@@ -4532,7 +4532,7 @@
         "label": "Heç kim",
         "hint": "Burada yazılan tətbiq və bacarıqlar bu nümunədə qalır."
       },
-      "quotas": "Hər halda, hər bir şəxs gündə ən çox 3 tətbiq və ya bacarıq göndərə bilər, 3-ü nəzərdən keçirilməyi gözləyir və bütün nümunə gündə 10 göndərə bilər, 10-u nəzərdən keçirilməyi gözləyir."
+      "quotas": "Hər halda, hər bir şəxs gündə ən çox {$personPerDay} tətbiq və ya bacarıq göndərə bilər, {$personPending}-ü nəzərdən keçirilməyi gözləyir və bütün nümunə gündə {$instancePerDay} göndərə bilər, {$instancePending}-u nəzərdən keçirilməyi gözləyir."
     }
   },
   "skills": {
@@ -4573,7 +4573,7 @@
       "tools": "İstifadə etdiyi alətlər",
       "toolsHint": "İstəyə bağlı. Agent başqalarından da istifadə edə bilər və icazələriniz yenə də tətbiq olunur.",
       "instructions": "Addımlar",
-      "instructionsHint": "Markdown. 20.000 simvola qədər.",
+      "instructionsHint": "Markdown. {$skillCharacters} simvola qədər.",
       "active": "Aktiv",
       "activeHint": "Söndürüldükdə Bragnan görmür.",
       "toolsPick": "Alətləri seçin",
@@ -5110,7 +5110,7 @@
       "last": "Son dəfə",
       "times": "{count, plural, =0 {Heç vaxt} one {Bir dəfə} other {# dəfə}}",
       "historyTitle": "Tarixçə",
-      "historyIntro": "Bu bacarığın son 50 mətni. Nəyi dəyişdirdiyini görmək üçün birini açın. Birini geri qaytarmaq digərlərini saxlayır.",
+      "historyIntro": "Bu bacarığın son {$skillVersions} mətni. Nəyi dəyişdirdiyini görmək üçün birini açın. Birini geri qaytarmaq digərlərini saxlayır.",
       "revision": "Versiya {version}",
       "revisionNow": "Versiya {version}, istifadə olunan",
       "by": {
@@ -5218,7 +5218,7 @@
       "on": "Əmrlər aktivdir",
       "enable": "E-poçt vasitəsilə əmrləri qəbul et",
       "senders": "İcazə verilən göndərənlər",
-      "sendersHint": "10 ünvana qədər. Hər birindən sonra Enter düyməsini basın.",
+      "sendersHint": "{$commandSenders} ünvana qədər. Hər birindən sonra Enter düyməsini basın.",
       "authserv": "Poçt serverinizin adı",
       "authservHint": "Provayderinizin aldığınız mesajların Authentication-Results başlığının əvvəlində yazdığı ad.",
       "recent": "Son mesajlar",
@@ -5507,8 +5507,8 @@
       "not_openapi": "Bu OpenAPI sənədi deyil (versiya 2 və ya 3, JSON və ya YAML).",
       "no_operations": "Bu sənəd API-nin edə biləcəyi heç bir şeyi sadalamır.",
       "no_schema": "API öz sxemini göstərmir.",
-      "too_large": "Sənəd çox böyükdür (ən çoxu 12 MB).",
-      "cut": "Yalnız ilk 5,000 əməliyyat saxlanılır.",
+      "too_large": "Sənəd çox böyükdür (ən çoxu {$apiDocumentMb} MB).",
+      "cut": "Yalnız ilk {$apiOperations} əməliyyat saxlanılır.",
       "contains_secret": "Bu açar kimi görünür. Onu aşağıda açar kimi daxil edin ki, anbarınıza getsin.",
       "expired": "Anbarın bu elementi vaxtı keçib.",
       "token_url": "Token verən ünvanı daxil edin."
@@ -5722,7 +5722,7 @@
     "variablesHint": "Dəyərlər heç vaxt göstərilmir: hər birini yenidən daxil edin. Proqram onlarla başladılır, saxlanılmazdan əvvəl.",
     "checkAndSave": "Yoxla və saxla",
     "programErrors": {
-      "invalid": "Proqramı daxil edin, sonra hər sətirdə bir arqument (ən çoxu 64).",
+      "invalid": "Proqramı daxil edin, sonra hər sətirdə bir arqument (ən çoxu {$programArguments}).",
       "env": "Hərflər, rəqəmlər və _ ilə adlardan istifadə edin, sandboxun özünün təyin etdiyi adlardan (PATH, HOME, proksi, LD_…) istifadə etməyin.",
       "stopped": "Proqram cavab verməzdən əvvəl dayandı.",
       "no_sandbox": "Proqramlar kod sandboxuna ehtiyac duyur, bu serverdə quraşdırılmayıb.",
@@ -5741,7 +5741,7 @@
     },
     "programInfo": "Bu server veb ünvanı əvəzinə burada, sandboxda işləyən bir proqramdır.",
     "internetInfo": "Bu proqram administratorun icazə verdiyi saytlara çata bilər.",
-    "envMax": "Bir proqramın ən çoxu 64 dəyişəni ola bilər.",
+    "envMax": "Bir proqramın ən çoxu {$programVariables} dəyişəni ola bilər.",
     "networkOff": "Administrator proqramlar üçün internetə girişi söndürdü."
   },
   "oauth": {
@@ -5856,7 +5856,7 @@
     "off": "Heç nə saxlanılmır",
     "captures": "Hər addımın şəkli",
     "offHint": "Brauzeri canlı izləyə bilərsiniz; sorğu bitdikdən sonra heç nə saxlanılmır.",
-    "capturesHint": "Köməkçinizin açdığı və ya üzərində işlədiyi hər səhifədən sonra, səhifənin şəkli Fayllar <arrow></arrow> Brauzer yazılarına gedir (sorğu başına ən çoxu 100).",
+    "capturesHint": "Köməkçinizin açdığı və ya üzərində işlədiyi hər səhifədən sonra, səhifənin şəkli Fayllar <arrow></arrow> Brauzer yazılarına gedir (sorğu başına ən çoxu {$browserPictures}).",
     "warning": "Şəkillər səhifənin göstərdiyini, o cümlədən şəxsi məlumatları göstərir. Siz brauzeri idarə edərkən və ya şifrə sahəsində bir şey olduqda heç nə saxlanılmır, lakin səhifə digər şəxsi məlumatları göstərə bilər.",
     "days": "Şəkilləri saxla (gün)",
     "daysHint": "Sonra onlar tamamilə silinir.",
@@ -6369,8 +6369,8 @@
       "models": {
         "name": "Yerli modellər (LocalAI)",
         "what": "Bu serverdə modelləri işlədir: mətn, şəkillər, videolar, musiqi və nitq. Hansını yükləyəcəyinizi siz seçirsiniz.",
-        "needs": "Təxminən 1,5 GB disk tutur, NVIDIA kartı ilə daha bir neçə GB, sonra seçdiyiniz modellərin yaddaşı və diski.",
-        "before": "İlk modeldən əvvəl təxminən 1,5 GB disk tutur, NVIDIA kartı ilə daha bir neçə GB, hazırda isə {disk} boşdur. Sonra modellərinizi İdarəetmə, Yerli modellər bölməsində seçin.",
+        "needs": "Təxminən {$modelServiceGb} GB disk tutur, NVIDIA kartı ilə daha bir neçə GB, sonra seçdiyiniz modellərin yaddaşı və diski.",
+        "before": "İlk modeldən əvvəl təxminən {$modelServiceGb} GB disk tutur, NVIDIA kartı ilə daha bir neçə GB, hazırda isə {disk} boşdur. Sonra modellərinizi İdarəetmə, Yerli modellər bölməsində seçin.",
         "removing": "İnsanlar növbəti model provayderi ilə davam edir. Onu yenidən quraşdırsanız, seçimləri geri qayıdır.",
         "delete": "Yüklənmiş modelləri də silin",
         "deleteHelp": "Əks halda, diskdə qalır, yenidən quraşdırmağa hazır olur."
@@ -6472,13 +6472,13 @@
     "title": "Sizin şəkliniz",
     "intro": "Özünüzün şəklini yükləyin və ya göstərmək istəmirsinizsə, çəkilmiş avatar seçin.",
     "upload": "Şəkil yüklə",
-    "uploadHelp": "PNG, JPEG və ya WebP, 10 MB-a qədər. Kvadrata kəsilir.",
+    "uploadHelp": "PNG, JPEG və ya WebP, {$pictureMb} MB-a qədər. Kvadrata kəsilir.",
     "preview": "Necə görünəcəksiniz",
     "choices": "Necə görünürsünüz",
     "initials": "İlkin hərfləriniz",
     "photo": "Şəkliniz",
     "drawn": "Çəkilmiş avatar {n}",
-    "tooLarge": "Bu şəkil 10 MB-dan böyükdür."
+    "tooLarge": "Bu şəkil {$pictureMb} MB-dan böyükdür."
   },
   "workspaces": {
     "personal": "Şəxsi",
@@ -6490,8 +6490,8 @@
     "name": "Ad",
     "icon": "İkona",
     "upload": "Şəkil yüklə",
-    "uploadHelp": "Və ya şəkil yüklə: PNG, JPEG və ya WebP, 10 MB-a qədər, kvadrata kəsilir.",
-    "tooLarge": "Bu şəkil 10 MB-dan böyükdür.",
+    "uploadHelp": "Və ya şəkil yüklə: PNG, JPEG və ya WebP, {$pictureMb} MB-a qədər, kvadrata kəsilir.",
+    "tooLarge": "Bu şəkil {$pictureMb} MB-dan böyükdür.",
     "letter": "Adın ilk hərfi",
     "picture": "Onun şəkli",
     "color": "Rəng",
@@ -7421,7 +7421,7 @@
       "organizationHelp": "GitHub'dakı loqini, məsələn github.com/your-organization kimi. Onun sahiblərindən biri olmalısınız.",
       "organizationInvalid": "Yalnız hərflər, rəqəmlər və tək defislər.",
       "name": "Tətbiq adı",
-      "nameHelp": "GitHub-da unikal, ən çoxu 34 simvol.",
+      "nameHelp": "GitHub-da unikal, ən çoxu {$githubNameLength} simvol.",
       "steps": {
         "one": "GitHub tətbiq artıq doldurulmuş halda açılır: yoxlayın və yaradın.",
         "two": "GitHub sizi bura qaytarır və Bragnan tətbiqin açarlarını öz anbarında saxlayır.",
@@ -7804,8 +7804,8 @@
       "share_progress": "Uzun bir sorğunun işləyərkən necə getdiyini sizə bildirir."
     },
     "details": {
-      "addresses_create": "Bu serverin domenində əsas ünvanınıza çatdıran bir ünvan yaradır: istədiyiniz adla bir ləqəb və ya qeydiyyat üçün təsadüfi adla müvəqqəti ünvan. Müvəqqəti ünvan verilən vaxtdan sonra, bir saatdan 30 günə qədər, qəbul etməyi dayandırır. Hər bir ünvanı mövcud olmamışdan əvvəl təsdiq edirsiniz.",
-      "addresses_inbox": "Bu serverin domenindəki ünvanlarınıza gələn ən yeni mesajları, hər dəfə 25, tarix, göndərən və mövzu ilə siyahılayır. Mesajın mətni ayrıca oxunur.",
+      "addresses_create": "Bu serverin domenində əsas ünvanınıza çatdıran bir ünvan yaradır: istədiyiniz adla bir ləqəb və ya qeydiyyat üçün təsadüfi adla müvəqqəti ünvan. Müvəqqəti ünvan verilən vaxtdan sonra, bir saatdan {$addressDays} günə qədər, qəbul etməyi dayandırır. Hər bir ünvanı mövcud olmamışdan əvvəl təsdiq edirsiniz.",
+      "addresses_inbox": "Bu serverin domenindəki ünvanlarınıza gələn ən yeni mesajları, hər dəfə {$messagesAtOnce}, tarix, göndərən və mövzu ilə siyahılayır. Mesajın mətni ayrıca oxunur.",
       "addresses_list": "Bu serverin öz domenindəki e-poçt ünvanlarınızı siyahılayır: əsas ünvan, ləqəbləriniz və müvəqqəti ünvanlar, hər birinin qəbul etməyi dayandırdığı tarixlə birlikdə.",
       "addresses_read": "Həmin ünvanlara gələn bir mesajı oxuyur: göndərən, alıcılar, tarix, mövzu, mətn və əlavələrinin adları. Əlavələrin özləri açılmır.",
       "addresses_send": "Bu serverin domenindəki ünvanlarınızdan birindən e-poçt göndərir, başqa birini adlandırmasanız, əsas ünvan. Hər mesaj göndərilməzdən əvvəl təsdiq edirsiniz.",
@@ -7827,8 +7827,8 @@
       "browser_tabs": "Brauzerində açıq olan vərəqləri siyahıya alır və birindən digərinə keçir.",
       "calendar_create_event": "Tədbiri təqvimlərinizdən birinə və ya heç birini adlandırmasanız Bragnan təqviminizə əlavə edir: başlıq, vaxtlar və ya tam günlər, yer. Yalnız dəyişiklikləri qəbul edən təqvimlər mümkündür.",
       "calendar_delete_event": "Tədbiri təqvimlərinizdən birindən silir. Təkrarlanan tədbir üçün bütün seriya silinir, Outlook-da yalnız həmin tarix silinir.",
-      "calendar_find_free_time": "Göstərdiyiniz təqvimlərdə planladığınız üçün kifayət qədər uzun boşluqlar tapır, iş günlərində səhər 9-dan axşam 6-ya qədər (əksini söyləməmisinizsə), standart olaraq növbəti 7 gün ərzində. Bütün gün və şərti tədbirlər məşğul sayılmır.",
-      "calendar_list_events": "Göstərdiyiniz təqvimlərin tədbirlərini iki tarix arasında oxuyur, standart olaraq növbəti 7 gün: başlıq, saat qurşağınızdakı vaxtlar, yer və təqvim. Təkrarlanan tədbirlər hər tarixini göstərir.",
+      "calendar_find_free_time": "Göstərdiyiniz təqvimlərdə planladığınız üçün kifayət qədər uzun boşluqlar tapır, iş günlərində səhər 9-dan axşam 6-ya qədər (əksini söyləməmisinizsə), standart olaraq növbəti {$calendarDays} gün ərzində. Bütün gün və şərti tədbirlər məşğul sayılmır.",
+      "calendar_list_events": "Göstərdiyiniz təqvimlərin tədbirlərini iki tarix arasında oxuyur, standart olaraq növbəti {$calendarDays} gün: başlıq, saat qurşağınızdakı vaxtlar, yer və təqvim. Təkrarlanan tədbirlər hər tarixini göstərir.",
       "calendar_move_event": "Tədbiri başqa vaxta köçürür, son verməsəniz eyni uzunluqla. Təkrarlanan tədbir üçün bütün seriya köçür, Outlook-da yalnız həmin tarix köçür.",
       "call_api": "Onlayn xidmətə bir sorğu göndərir, orada bir şey oxumaq və ya dəyişmək üçün. Xidmət giriş və ya açar tələb edərsə, anbarınız onu özü əlavə edir: model onu heç vaxt görmür.",
       "web_search": "Axtarış sözlərini və başqa heç nəyi administratorunuzun seçdiyi axtarış xidmətinə (SearXNG, Brave, Tavily, Exa və ya Kagi) göndərir və başlıqları, ünvanları və qısa çıxarışları qaytarır. Tapdıqları vebdən gəlir: Bragnan onu məlumat kimi qəbul edir, heç vaxt təlimat kimi deyil, və sonra göndərdikləri əvvəlcə sizdən soruşur.",
@@ -7857,7 +7857,7 @@
       "forget_memory": "Təsvir etdiyiniz xatirələri, bütün əvvəlki versiyaları ilə birlikdə silir. Onlar başqa mənbədən yenidən öyrənilməyəcək.",
       "get_current_time": "Tarix və saatı, saat qurşağınızda və ya istənilən başqa şəhərdə verir.",
       "github_comment": "Repozitoriyalarınızdan birinin məsələsi və ya pull request'i haqqında şərh yazır. GitHub adınız altında görünür, repozitoriyanı görən hər kəs onu oxuya bilər.",
-      "github_commit": "Repozitoriyanın fayllarını bir commit-də yazır və silir, ayrıca branch-də və heç vaxt əsas branch-də. Yalnız mətn faylları, bir anda 100-ə qədər. Əsas branch-iniz yalnız pull request-i birləşdirdiyiniz zaman dəyişir.",
+      "github_commit": "Repozitoriyanın fayllarını bir commit-də yazır və silir, ayrıca branch-də və heç vaxt əsas branch-də. Yalnız mətn faylları, bir anda {$githubFiles}-ə qədər. Əsas branch-iniz yalnız pull request-i birləşdirdiyiniz zaman dəyişir.",
       "github_pull_request": "Repozitoriyalarınızdan birində pull request açır, branch-dəki dəyişiklikləri nəzərdən keçirmək üçün təklif etmək üçün. Onu birləşdirmir.",
       "github_read": "Repozitoriyalarınızdan birinin faylını oxuyur və ya qovluğu siyahıya alır, adlandırdığınız branch, tag və ya commit-də.",
       "github_repos": "Bragnana açdığınız GitHub repozitoriyalarını siyahıya alır: ad, əsas branch, özəl və ya ictimai və dəyişikliklərin mümkün olub-olmaması. Başqa heç bir repozitoriya oxuna və ya dəyişdirilə bilməz.",
@@ -7900,7 +7900,7 @@
       "api_connect": "Xidmətin ünvanını və ona necə daxil olmağı yazır, sonra qərarı sizə buraxır: Mənim Bragnan, API-lər bölməsində. Siz təsdiq etməyincə heç nə ilə əlaqə saxlanılmır və heç bir açar istifadə edilmir. Açarı özünüz seçirsiniz; köməkçi söhbətdə onu heç vaxt istəmir.",
       "api_update": "Qoşulmanın adını dəyişir, onu söndürür və ya yenidən yandırır, yaxud xidmətin nə edə biləcəyini qeyd edir. Başqa ünvan, başqa daxil olma üsulu və ya nəyisə dəyişmək hüququ yalnız təklifdir: sizi Mənim Bragnan, API-lər bölməsində gözləyir.",
       "api_remove": "Sizdən soruşduqdan sonra xidmətlə əlaqəni silir. Açar anbarınızda qalır və xidmətin özündə heç nə silinmir.",
-      "workshop_files": "Fayllarınızdan birini emalatxanıza kopyalayır ki, oradakı proqram onun üzərində işləyə bilsin, emalatxanadan bir nəticəni Fayllarınızda saxlayır və ya emalatxanada nə olduğunu siyahılayır. Fayllarınız heç vaxt bütövlükdə emalatxanaya açılmır: hər bir fayl adı ilə, 512 MB-a qədər kopyalanır. O, sizdən əvvəlcədən soruşmur.",
+      "workshop_files": "Fayllarınızdan birini emalatxanıza kopyalayır ki, oradakı proqram onun üzərində işləyə bilsin, emalatxanadan bir nəticəni Fayllarınızda saxlayır və ya emalatxanada nə olduğunu siyahılayır. Fayllarınız heç vaxt bütövlükdə emalatxanaya açılmır: hər bir fayl adı ilə, {$workshopCopyMb} MB-a qədər kopyalanır. O, sizdən əvvəlcədən soruşmur.",
       "workshop_install": "PyPI (Python), npm (Node.js) və ya conda-forge (ffmpeg və ya pandoc kimi proqramlar) vasitəsilə alətləri və kitabxanaları emalatxananızda quraşdırır, onlar növbəti dəfə üçün orada qalır. O, sizdən əvvəlcədən soruşur, dəqiq adlarla: hər kəs bu yerlərdə paket dərc edə bilər. Serverin özündə heç nə quraşdırılmır, heç nə onun administratoru kimi işləmir və quraşdırma yalnız həmin yerlərə çatır. Emalatxana əvvəlcədən saxlanılır ki, geri qayıda biləsiniz.",
       "workshop_manage": "Emalatxananızda nəyin quraşdırıldığını və onun tutduğu yeri göstərir, proqramı silir və emalatxananı soruşmadan saxlayır (ən son üçü saxlanılır). Onu əvvəlki vəziyyətinə qaytarmaq sizdən əvvəlcədən soruşur: o vaxtdan bəri edilənlər itir. Onu boşaltmaq hər dəfə sizdən soruşur: içindəki hər şey birdəfəlik silinir, saxlanmış surətləri də daxil olmaqla.",
       "workshop_run": "Emalatxananızda əmrləri icra edir: bir sorğudan digərinə qalan, orada quraşdırılmış proqramlarla bir məkan. Onun interneti yoxdur, kopyalananlar istisna olmaqla fayllarınıza girişi yoxdur və serverə və ya anbarınıza girişi yoxdur. Bir əmr bitdikdən sonra heç nə işləməyə davam etmir. O, sizdən əvvəlcədən soruşmur, çünki onun etdiyi heç nə emalatxananı tərk edə bilməz.",
@@ -8692,7 +8692,7 @@
     "perRequest": "Bir sorğu üçün ({currency})",
     "perRequestHelp": "Köməkçilərinin işi ilə.",
     "atOnce": "Eyni anda sorğular",
-    "atOnceHelp": "1-dən 50-yə qədər. Biri bitənə qədər növbətilər rədd edilir.",
+    "atOnceHelp": "1-dən {$requestsAtOnce}-yə qədər. Biri bitənə qədər növbətilər rədd edilir.",
     "limitLine": {
       "day": "Gündə {amount}",
       "week": "Həftədə {amount}",
