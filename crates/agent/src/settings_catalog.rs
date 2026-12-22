@@ -161,7 +161,7 @@ pub fn needs(section: &str) -> Option<Capability> {
         "services" | "chatApps" | "githubApp" | "domains" | "addressDomain" | "outgoing" => {
             Capability::Connections
         }
-        "signOn" | "server" | "locations" | "retention" | "network" | "updates" => Capability::Server,
+        "signOn" | "server" | "work" | "locations" | "retention" | "network" | "updates" => Capability::Server,
         _ => return None,
     })
 }
