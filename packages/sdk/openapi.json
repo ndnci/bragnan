@@ -20666,7 +20666,7 @@
         "tags": [
           "runs"
         ],
-        "summary": "Server-Sent Events: persisted events (`id` = seq, resumable with `Last-Event-ID` or `?after=`)\ninterleaved with ephemeral `message.delta` events. The stream ends after the terminal status.",
+        "summary": "Server-Sent Events: persisted events (`id` = seq, resumable with `Last-Event-ID` or `?after=`)\ninterleaved with `message.delta` events, the answer being written: a piece of it (`text`) to add,\nor all of it so far when `whole` is true, for a reader who comes in the middle of it. The stream ends\nafter the terminal status.",
         "operationId": "streamRunEvents",
         "parameters": [
           {
