@@ -1543,7 +1543,8 @@
     },
     "created": {
       "title": "Det, der blev skabt",
-      "gone": "Denne fil er ikke længere i Filer."
+      "gone": "Denne fil er ikke længere i Filer.",
+      "video": "Video"
     },
     "live": {
       "open": "Se browseren"
@@ -1789,6 +1790,22 @@
       "warning": "Forsigtig",
       "danger": "Fare",
       "neutral": "Tip"
+    },
+    "scene": {
+      "title": "3D-scene",
+      "play": "Afspil",
+      "pause": "Pause",
+      "moment": "Scenens øjeblik",
+      "nearer": "Nærmere",
+      "farther": "Fjernere",
+      "firstView": "Tilbage til første visning",
+      "gone": "Denne fil er ikke længere i Filer.",
+      "broken": "Denne fil kan ikke vises i 3D.",
+      "tooLarge": "Denne fil er for stor til at blive vist her. Download den for at åbne den i et 3D-program.",
+      "noWebGL": "Denne browser kan ikke tegne denne scene i 3D. Slå dens grafikacceleration til, eller åbn Bragnan i en anden browser.",
+      "onAnother": "Denne model er for detaljeret til telefonens egen visning. Åbn den med en anden app, eller i Bragnan på en computer.",
+      "open": "Åbn med en anden app",
+      "turn": "Stryg med fingeren for at dreje den rundt."
     }
   },
   "memory": {
@@ -5001,6 +5018,10 @@
         "title": "Design en 3D-del",
         "description": "Designer en parametrisk 3D-del med CadQuery og eksporterer STEP- og STL-filer til udskrivning eller bearbejdning."
       },
+      "physics-simulation": {
+        "title": "Simuler fysik",
+        "description": "Simulerer objekter og maskiner, der bevæger sig, falder og rører ved hinanden med MuJoCo, og viser resultatet som en 3D-scene, der kan afspilles."
+      },
       "picture-maker": {
         "title": "Opret et billede",
         "description": "Opretter et billede, der matcher det, du har i tankerne."
@@ -6455,6 +6476,7 @@
     "save": "Kontroller og gem"
   },
   "server": {
+    "open": "Åbn Server for at installere det",
     "manager": {
       "none": "Denne installation har ingen manager: hver af disse dele tilføjes med en kommando, der køres på serveren i den mappe, hvor Bragnan blev installeret (/opt/bragnan, medmindre du valgte en anden).",
       "silent": "Manageren svarer ikke. Kontrollér, at dens container kører med denne kommando på serveren i den mappe, hvor Bragnan blev installeret:",
@@ -6580,8 +6602,7 @@
         "going_back": "Det startede ikke: går tilbage til den forrige version"
       },
       "mainDomain": "Gør {domain} til hoveddomænet"
-    },
-    "open": "Åbn Server for at installere det"
+    }
   },
   "avatar": {
     "change": "Skift billede",
@@ -9166,6 +9187,7 @@
       "r": "R",
       "ml": "Maskinlæring",
       "cad": "3D og CAD",
+      "simulation": "Fysik og robotter",
       "cfd": "Væskesimulering",
       "chemistry": "Kemi og materialer",
       "biology": "Biologi",
@@ -9183,6 +9205,7 @@
       "r": "R-sproget med tidyverse, data.table, R Markdown, mixed models (lme4) og overlevelsesanalyse.",
       "ml": "Træning og evaluering af modeller: scikit-learn, XGBoost, LightGBM og PyTorch, på processoren.",
       "cad": "Parametriske dele gemt som STEP og STL med CadQuery, og masker med Gmsh, trimesh og meshio.",
+      "simulation": "Simuleringer af objekter, maskiner og robotter, der bevæger sig og rører ved hinanden, med MuJoCo, og hvad en robot lærer i dem, med Gymnasium og PyTorch på processoren.",
       "cfd": "Strømningssimulering med OpenFOAM, masker med Gmsh, resultater læst med PyVista. Kun til x86-processorer.",
       "chemistry": "Molekyler og materialer: RDKit, Open Babel, ASE og pymatgen.",
       "biology": "Sekvenser, justeringer og varianter: Biopython, scikit-bio, pysam, samtools, bcftools og minimap2.",

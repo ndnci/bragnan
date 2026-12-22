@@ -1543,7 +1543,8 @@
     },
     "created": {
       "title": "What was created",
-      "gone": "This file is no longer in Files."
+      "gone": "This file is no longer in Files.",
+      "video": "Video"
     },
     "live": {
       "open": "Watch the browser"
@@ -1789,6 +1790,22 @@
       "warning": "Careful",
       "danger": "Danger",
       "neutral": "Tip"
+    },
+    "scene": {
+      "title": "3D scene",
+      "play": "Play",
+      "pause": "Pause",
+      "moment": "Moment of the scene",
+      "nearer": "Closer",
+      "farther": "Farther",
+      "firstView": "Back to the first view",
+      "gone": "This file is no longer in Files.",
+      "broken": "This file cannot be shown in 3D.",
+      "tooLarge": "This file is too large to be shown here. Download it to open it in a 3D program.",
+      "noWebGL": "This browser cannot draw this scene in 3D. Turn on its graphics acceleration, or open Bragnan in another browser.",
+      "onAnother": "This model is too detailed for the phone’s own view. Open it with another app, or in Bragnan on a computer.",
+      "open": "Open with another app",
+      "turn": "Slide a finger to turn it around."
     }
   },
   "memory": {
@@ -5001,6 +5018,10 @@
         "title": "Design a 3D part",
         "description": "Designs a parametric 3D part with CadQuery and exports STEP and STL files to print or machine."
       },
+      "physics-simulation": {
+        "title": "Simulate physics",
+        "description": "Simulates objects and machines that move, fall and touch with MuJoCo, and shows the result as a 3D scene to play back."
+      },
       "picture-maker": {
         "title": "Create a picture",
         "description": "Creates a picture that matches what you have in mind."
@@ -6455,6 +6476,7 @@
     "save": "Check and save"
   },
   "server": {
+    "open": "Open Server to install it",
     "manager": {
       "none": "This install has no manager: each of these parts is added with a command, run on the server in the folder where Bragnan was installed (/opt/bragnan, unless you chose another).",
       "silent": "The manager does not answer. Check that its container runs with this command, on the server, in the folder where Bragnan was installed:",
@@ -6580,8 +6602,7 @@
         "going_back": "It did not start: going back to the previous version"
       },
       "mainDomain": "Make {domain} the main domain"
-    },
-    "open": "Open Server to install it"
+    }
   },
   "avatar": {
     "change": "Change picture",
@@ -9166,6 +9187,7 @@
       "r": "R",
       "ml": "Machine learning",
       "cad": "3D and CAD",
+      "simulation": "Physics and robots",
       "cfd": "Fluid simulation",
       "chemistry": "Chemistry and materials",
       "biology": "Biology",
@@ -9183,6 +9205,7 @@
       "r": "The R language with the tidyverse, data.table, R Markdown, mixed models (lme4) and survival analysis.",
       "ml": "Training and evaluating models: scikit-learn, XGBoost, LightGBM and PyTorch, on the processor.",
       "cad": "Parametric parts saved as STEP and STL with CadQuery, and meshes with Gmsh, trimesh and meshio.",
+      "simulation": "Simulations of objects, machines and robots that move and touch, with MuJoCo, and what a robot learns in them, with Gymnasium and PyTorch on the processor.",
       "cfd": "Flow simulation with OpenFOAM, meshes with Gmsh, results read with PyVista. For x86 processors only.",
       "chemistry": "Molecules and materials: RDKit, Open Babel, ASE and pymatgen.",
       "biology": "Sequences, alignments and variants: Biopython, scikit-bio, pysam, samtools, bcftools and minimap2.",

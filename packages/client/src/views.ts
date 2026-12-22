@@ -147,6 +147,24 @@ export interface DiffView extends Titled {
 export interface GalleryView extends Titled {
   items: { file: string; caption?: string }[];
 }
+export type Shape = "box" | "sphere" | "cylinder" | "capsule" | "cone" | "plane";
+export interface SceneBody {
+  shape: Shape;
+  size: number[];
+  /** Its centre, in metres, z up. */
+  at?: number[];
+  /** A quaternion: w, x, y, z. */
+  turn?: number[];
+  /** Where it is at each frame: x, y, z, then w, x, y, z when it turns. */
+  path?: number[][];
+  color?: string;
+  label?: string;
+}
+export interface SceneView extends Titled {
+  file?: string;
+  fps?: number;
+  bodies?: SceneBody[];
+}
 export interface SourcesView {
   items: { title: string; url: string; about?: string }[];
 }
@@ -215,6 +233,7 @@ export interface Views {
   map: MapView;
   diff: DiffView;
   gallery: GalleryView;
+  scene: SceneView;
   sources: SourcesView;
   colors: ColorsView;
   controls: ControlsView;
@@ -232,6 +251,8 @@ export interface Schema {
   type?: string | string[];
   enum?: unknown[];
   required?: string[];
+  /** Nothing but lists of what must be there: one of them is enough. */
+  anyOf?: { required: string[] }[];
   properties?: Record<string, Schema>;
   items?: Schema;
   minItems?: number;
@@ -290,6 +311,9 @@ export function misfit(schema: Schema, value: unknown, path = "", depth = 0): st
     const given = value as Record<string, unknown>;
     for (const key of schema.required ?? [])
       if (given[key] === undefined || given[key] === null) return `${at} has no ${key}`;
+    const there = (key: string) => given[key] !== undefined && given[key] !== null;
+    if (schema.anyOf && !schema.anyOf.some((way) => way.required.every(there)))
+      return `${at} needs ${schema.anyOf.map((way) => way.required.join(" and ")).join(" or ")}`;
     for (const [key, inner] of Object.entries(schema.properties ?? {})) {
       // Written as null, a thing that may be left out is left out.
       if (given[key] === undefined || given[key] === null) continue;

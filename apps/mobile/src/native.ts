@@ -111,6 +111,13 @@ export async function readText(session: Session, id: string, version: number): P
   return openText(new Uint8Array(await r.arrayBuffer()));
 }
 
+/** What a file holds, or null when it is no longer there or is larger than `most`. */
+export async function readBytes(session: Session, id: string, most: number): Promise<ArrayBuffer | null> {
+  const r = await session.fetch(`${session.instance.url}/api/v1/files/${encodeURIComponent(id)}/content`);
+  if (!r.ok || Number(r.headers.get("content-length") ?? 0) > most) return null;
+  return r.arrayBuffer();
+}
+
 /** Saves a text as a new version of a file, refused when it has changed since `base`. */
 export async function saveText(
   session: Session,

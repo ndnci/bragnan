@@ -51,8 +51,8 @@ Python, Node.js, Git and a C compiler are there from the start.
 ### Science kits
 
 Your administrator can also install [science kits](../operations/kits.md) for everyone: data and
-statistics, mathematics, R, machine learning, 3D and CAD, fluid simulation, chemistry, biology, medicine,
-maps, finance, optimisation, astronomy, image and signal, writing. A kit is in every workshop at once,
+statistics, mathematics, R, machine learning, 3D and CAD, physics and robots, fluid simulation, chemistry,
+biology, medicine, maps, finance, optimisation, astronomy, image and signal, writing. A kit is in every workshop at once,
 read-only, and comes with skills that tell your assistant how to use it. Software you install yourself
 comes first: a newer pandas in your workshop wins over the kit's.
 

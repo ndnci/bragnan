@@ -8,6 +8,7 @@ import { fileContentUrl } from "@/lib/api";
 import type { CreatedMedia } from "@/lib/runStream";
 import { useUi } from "@/lib/store";
 import { previewKind } from "../panels/files/format";
+import { SceneView } from "../scene/SceneView";
 
 type Made = CreatedMedia["files"][number];
 
@@ -35,7 +36,7 @@ function Shown({ file: f, by }: { file: Made; by: string }) {
   // Deleted from Files since: the answer stays, without an empty frame.
   const [gone, setGone] = useState(false);
   const src = fileContentUrl(f.id, {});
-  const kind = previewKind(f.mime);
+  const kind = previewKind(f.mime, f.name);
   const missing = () => setGone(true);
   return (
     <figure className="m-0 flex flex-col gap-2">
@@ -70,6 +71,8 @@ function Shown({ file: f, by }: { file: Made; by: string }) {
           aria-label={f.name}
           className="w-full"
         />
+      ) : kind === "scene" ? (
+        <SceneView file={f.id} label={f.name} />
       ) : null}
       <figcaption className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
         <span className="min-w-0 flex-1 basis-48 [overflow-wrap:anywhere]">

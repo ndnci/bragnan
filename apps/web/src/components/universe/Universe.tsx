@@ -3,34 +3,17 @@
 import { useReducedMotion } from "@mantine/hooks";
 import { useQueryClient } from "@tanstack/react-query";
 import dynamic from "next/dynamic";
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type RefObject } from "react";
+import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { memoryKeys, useUniverse } from "@/lib/api";
 import type { OrbSpin } from "@/lib/orbSpin";
 import { useUi, type PresenceState } from "@/lib/store";
 import { onUniverseSignal, universe, type Planet } from "@/lib/universe";
+import { useWebGL } from "@/lib/webgl";
 import type { SphereTheme } from "../sphere/states";
 import type { Projector } from "./UniverseCanvas";
 import { UniverseStill } from "./UniverseStill";
 
 const UniverseCanvas = dynamic(() => import("./UniverseCanvas"), { ssr: false });
-
-let webgl2: boolean | undefined;
-function supportsWebGL2(): boolean {
-  if (webgl2 === undefined) {
-    try {
-      webgl2 = Boolean(document.createElement("canvas").getContext("webgl2"));
-    } catch {
-      webgl2 = false;
-    }
-  }
-  return webgl2;
-}
-const noopSubscribe = () => () => {};
-
-/** Whether the 3D scene can be drawn; null until the browser was asked. */
-export function useWebGL(): boolean | null {
-  return useSyncExternalStore<boolean | null>(noopSubscribe, supportsWebGL2, () => null);
-}
 
 /**
  * What is behind the home screen: the sphere, and everything Bragnan knows around it. Decorative

@@ -1543,7 +1543,8 @@
     },
     "created": {
       "title": "已创建的内容",
-      "gone": "此文件已不在“文件”中。"
+      "gone": "此文件已不在“文件”中。",
+      "video": "视频"
     },
     "live": {
       "open": "观看浏览器"
@@ -1789,6 +1790,22 @@
       "warning": "小心",
       "danger": "危险",
       "neutral": "提示"
+    },
+    "scene": {
+      "title": "3D场景",
+      "play": "播放",
+      "pause": "暂停",
+      "moment": "场景时刻",
+      "nearer": "拉近",
+      "farther": "拉远",
+      "firstView": "回到初始视角",
+      "gone": "此文件已不在文件中。",
+      "broken": "此文件无法以3D方式显示。",
+      "tooLarge": "此文件过大，无法在此显示。请下载后在3D程序中打开。",
+      "noWebGL": "此浏览器无法以3D方式绘制此场景。请开启图形加速，或使用其他浏览器打开Bragnan。",
+      "onAnother": "此模型过于精细，无法在手机自带视图中显示。请使用其他应用打开，或在电脑上的Bragnan中打开。",
+      "open": "使用其他应用打开",
+      "turn": "滑动手指以旋转视图。"
     }
   },
   "memory": {
@@ -5001,6 +5018,10 @@
         "title": "设计3D零件",
         "description": "使用CadQuery设计参数化3D零件，并导出STEP和STL文件用于打印或加工。"
       },
+      "physics-simulation": {
+        "title": "物理模拟",
+        "description": "使用MuJoCo模拟移动、下落和接触的物体与机器，并将结果以3D场景形式展示以供回放。"
+      },
       "picture-maker": {
         "title": "创建图片",
         "description": "创建与您想法匹配的图片。"
@@ -6455,6 +6476,7 @@
     "save": "检查并保存"
   },
   "server": {
+    "open": "打开服务器以安装",
     "manager": {
       "none": "此安装没有管理器：每个部分都通过命令添加，在服务器上安装Bragnan的文件夹中（/opt/bragnan，除非您选择了其他位置）运行。",
       "silent": "管理器没有响应。请检查其容器是否在服务器上安装Bragnan的文件夹中通过以下命令运行：",
@@ -6580,8 +6602,7 @@
         "going_back": "未启动：回退到上一个版本"
       },
       "mainDomain": "将 {domain} 设为主域名"
-    },
-    "open": "打开服务器以安装"
+    }
   },
   "avatar": {
     "change": "更换图片",
@@ -9166,6 +9187,7 @@
       "r": "R",
       "ml": "机器学习",
       "cad": "3D 与 CAD",
+      "simulation": "物理与机器人",
       "cfd": "流体仿真",
       "chemistry": "化学与材料",
       "biology": "生物学",
@@ -9183,6 +9205,7 @@
       "r": "R 语言，包含 tidyverse、data.table、R Markdown、混合模型（lme4）和生存分析。",
       "ml": "训练与评估模型：scikit-learn、XGBoost、LightGBM 和 PyTorch（基于处理器）。",
       "cad": "使用 CadQuery 保存为 STEP 和 STL 格式的参数化零件，以及使用 Gmsh、trimesh 和 meshio 处理的网格。",
+      "simulation": "使用MuJoCo模拟移动和接触的物体、机器与机器人，以及机器人在其中通过处理器上的Gymnasium和PyTorch学习的内容。",
       "cfd": "使用 OpenFOAM 进行流体仿真，Gmsh 生成网格，PyVista 读取结果。仅适用于 x86 处理器。",
       "chemistry": "分子与材料：RDKit、Open Babel、ASE 和 pymatgen。",
       "biology": "序列、比对与变异：Biopython、scikit-bio、pysam、samtools、bcftools 和 minimap2。",

@@ -8,6 +8,7 @@ mod chart;
 mod contract;
 mod formula;
 mod number;
+mod scene;
 mod text;
 
 pub use chart::Picture;

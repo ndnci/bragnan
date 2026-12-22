@@ -1543,7 +1543,8 @@
     },
     "created": {
       "title": "O que foi criado",
-      "gone": "Este ficheiro já não está em Ficheiros."
+      "gone": "Este ficheiro já não está em Ficheiros.",
+      "video": "Vídeo"
     },
     "live": {
       "open": "Assistir ao navegador"
@@ -1789,6 +1790,22 @@
       "warning": "Cuidado",
       "danger": "Perigo",
       "neutral": "Dica"
+    },
+    "scene": {
+      "title": "Cena 3D",
+      "play": "Reproduzir",
+      "pause": "Pausar",
+      "moment": "Momento da cena",
+      "nearer": "Aproximar",
+      "farther": "Afastar",
+      "firstView": "Voltar à primeira vista",
+      "gone": "Este ficheiro já não está em Ficheiros.",
+      "broken": "Este ficheiro não pode ser exibido em 3D.",
+      "tooLarge": "Este ficheiro é muito grande para ser exibido aqui. Transfira-o para abri-lo num programa 3D.",
+      "noWebGL": "Este navegador não consegue desenhar esta cena em 3D. Ative a aceleração gráfica ou abra o Bragnan em outro navegador.",
+      "onAnother": "Este modelo é demasiado detalhado para a visualização do próprio telemóvel. Abra-o com outra aplicação, ou no Bragnan num computador.",
+      "open": "Abrir com outra aplicação",
+      "turn": "Deslize um dedo para o rodar."
     }
   },
   "memory": {
@@ -5001,6 +5018,10 @@
         "title": "Projetar uma peça 3D",
         "description": "Projeta uma peça 3D paramétrica com CadQuery e exporta ficheiros STEP e STL para impressão ou usinagem."
       },
+      "physics-simulation": {
+        "title": "Simular física",
+        "description": "Simula objetos e máquinas que se movem, caem e tocam com MuJoCo, e mostra o resultado como uma cena 3D para reproduzir."
+      },
       "picture-maker": {
         "title": "Criar uma imagem",
         "description": "Cria uma imagem que corresponde ao que tem em mente."
@@ -6455,6 +6476,7 @@
     "save": "Verificar e guardar"
   },
   "server": {
+    "open": "Abrir Servidor para instalá-lo",
     "manager": {
       "none": "Esta instalação não tem gestor: cada uma destas partes é adicionada com um comando, executado no servidor na pasta onde o Bragnan foi instalado (/opt/bragnan, a menos que tenha escolhido outra).",
       "silent": "O gestor não responde. Verifique se o seu contentor está a executar este comando, no servidor, na pasta onde o Bragnan foi instalado:",
@@ -6580,8 +6602,7 @@
         "going_back": "Não iniciou: a voltar para a versão anterior"
       },
       "mainDomain": "Tornar {domain} o domínio principal"
-    },
-    "open": "Abrir Servidor para instalá-lo"
+    }
   },
   "avatar": {
     "change": "Alterar fotografia",
@@ -9166,6 +9187,7 @@
       "r": "R",
       "ml": "Aprendizagem automática",
       "cad": "3D e CAD",
+      "simulation": "Física e robôs",
       "cfd": "Simulação de fluidos",
       "chemistry": "Química e materiais",
       "biology": "Biologia",
@@ -9183,6 +9205,7 @@
       "r": "A linguagem R com tidyverse, data.table, R Markdown, modelos mistos (lme4) e análise de sobrevivência.",
       "ml": "Treino e avaliação de modelos: scikit-learn, XGBoost, LightGBM e PyTorch, no processador.",
       "cad": "Peças paramétricas salvas como STEP e STL com CadQuery, e malhas com Gmsh, trimesh e meshio.",
+      "simulation": "Simulações de objetos, máquinas e robôs que se movem e tocam, com MuJoCo, e o que um robô aprende nelas, com Gymnasium e PyTorch no processador.",
       "cfd": "Simulação de fluxo com OpenFOAM, malhas com Gmsh, resultados lidos com PyVista. Apenas para processadores x86.",
       "chemistry": "Moléculas e materiais: RDKit, Open Babel, ASE e pymatgen.",
       "biology": "Sequências, alinhamentos e variantes: Biopython, scikit-bio, pysam, samtools, bcftools e minimap2.",

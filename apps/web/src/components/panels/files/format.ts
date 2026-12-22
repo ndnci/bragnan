@@ -14,7 +14,12 @@ export function formatBytes(n: number): string {
 }
 
 /** How a file can be previewed inside the app. */
-export function previewKind(mime: string): "image" | "video" | "audio" | "pdf" | "text" | null {
+export function previewKind(
+  mime: string,
+  name = "",
+): "image" | "video" | "audio" | "pdf" | "text" | "scene" | null {
+  // A 3D model, or a scene the assistant wrote (ADR-0112).
+  if (mime.startsWith("model/") || name.toLowerCase().endsWith(".scene.json")) return "scene";
   // A drawing in SVG can hold a program: its text is shown, never the drawing.
   if (isEditable(mime)) return "text";
   if (mime.startsWith("image/")) return "image";

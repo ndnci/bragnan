@@ -1543,7 +1543,8 @@
     },
     "created": {
       "title": "Wat er is gemaakt",
-      "gone": "Dit bestand staat niet meer in Bestanden."
+      "gone": "Dit bestand staat niet meer in Bestanden.",
+      "video": "Video"
     },
     "live": {
       "open": "Bekijk de browser"
@@ -1789,6 +1790,22 @@
       "warning": "Voorzichtig",
       "danger": "Gevaar",
       "neutral": "Tip"
+    },
+    "scene": {
+      "title": "3D-scène",
+      "play": "Afspelen",
+      "pause": "Pauze",
+      "moment": "Moment van de scène",
+      "nearer": "Dichterbij",
+      "farther": "Verder",
+      "firstView": "Terug naar het eerste aanzicht",
+      "gone": "Dit bestand staat niet meer in Bestanden.",
+      "broken": "Dit bestand kan niet in 3D worden weergegeven.",
+      "tooLarge": "Dit bestand is te groot om hier te worden weergegeven. Download het om het in een 3D-programma te openen.",
+      "noWebGL": "Deze browser kan deze scène niet in 3D tekenen. Schakel de grafische versnelling in, of open Bragnan in een andere browser.",
+      "onAnother": "Dit model is te gedetailleerd voor de eigen weergave van de telefoon. Open het met een andere app, of in Bragnan op een computer.",
+      "open": "Openen met een andere app",
+      "turn": "Veeg met een vinger om het te draaien."
     }
   },
   "memory": {
@@ -5001,6 +5018,10 @@
         "title": "Een 3D-onderdeel ontwerpen",
         "description": "Ontwerpt een parametrisch 3D-onderdeel met CadQuery en exporteert STEP- en STL-bestanden om te printen of te bewerken."
       },
+      "physics-simulation": {
+        "title": "Fysica simuleren",
+        "description": "Simuleert objecten en machines die bewegen, vallen en aanraken met MuJoCo, en toont het resultaat als een 3D-scène om af te spelen."
+      },
       "picture-maker": {
         "title": "Afbeelding maken",
         "description": "Maakt een afbeelding die overeenkomt met wat je in gedachten hebt."
@@ -6455,6 +6476,7 @@
     "save": "Controleren en opslaan"
   },
   "server": {
+    "open": "Open Server om het te installeren",
     "manager": {
       "none": "Deze installatie heeft geen beheerder: elk van deze onderdelen wordt toegevoegd met een opdracht, uitgevoerd op de server in de map waar Bragnan is geïnstalleerd (/opt/bragnan, tenzij je een andere hebt gekozen).",
       "silent": "De beheerder antwoordt niet. Controleer of de container draait met deze opdracht, op de server, in de map waar Bragnan is geïnstalleerd:",
@@ -6580,8 +6602,7 @@
         "going_back": "Het is niet gestart: teruggaan naar de vorige versie"
       },
       "mainDomain": "Maak {domain} het hoofddomein"
-    },
-    "open": "Open Server om het te installeren"
+    }
   },
   "avatar": {
     "change": "Afbeelding wijzigen",
@@ -9166,6 +9187,7 @@
       "r": "R",
       "ml": "Machine learning",
       "cad": "3D en CAD",
+      "simulation": "Fysica en robots",
       "cfd": "Vloeistofsimulatie",
       "chemistry": "Chemie en materialen",
       "biology": "Biologie",
@@ -9183,6 +9205,7 @@
       "r": "De R-taal met tidyverse, data.table, R Markdown, mixed models (lme4) en survivalanalyse.",
       "ml": "Modellen trainen en evalueren: scikit-learn, XGBoost, LightGBM en PyTorch, op de processor.",
       "cad": "Parametrische onderdelen opgeslagen als STEP en STL met CadQuery, en meshes met Gmsh, trimesh en meshio.",
+      "simulation": "Simulaties van objecten, machines en robots die bewegen en aanraken, met MuJoCo, en wat een robot daarin leert, met Gymnasium en PyTorch op de processor.",
       "cfd": "Stromingssimulatie met OpenFOAM, meshes met Gmsh, resultaten lezen met PyVista. Alleen voor x86-processors.",
       "chemistry": "Moleculen en materialen: RDKit, Open Babel, ASE en pymatgen.",
       "biology": "Sequences, alignments en varianten: Biopython, scikit-bio, pysam, samtools, bcftools en minimap2.",

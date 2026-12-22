@@ -1543,7 +1543,8 @@
     },
     "created": {
       "title": "생성된 항목",
-      "gone": "이 파일은 더 이상 '파일'에 없습니다."
+      "gone": "이 파일은 더 이상 '파일'에 없습니다.",
+      "video": "비디오"
     },
     "live": {
       "open": "브라우저 보기"
@@ -1789,6 +1790,22 @@
       "warning": "주의",
       "danger": "위험",
       "neutral": "팁"
+    },
+    "scene": {
+      "title": "3D 장면",
+      "play": "재생",
+      "pause": "일시 정지",
+      "moment": "장면의 순간",
+      "nearer": "더 가까이",
+      "farther": "더 멀리",
+      "firstView": "첫 번째 보기로 돌아가세요",
+      "gone": "이 파일은 더 이상 파일에 없습니다.",
+      "broken": "이 파일은 3D로 표시할 수 없습니다.",
+      "tooLarge": "이 파일이 너무 커서 여기에 표시할 수 없습니다. 다운로드하여 3D 프로그램에서 여세요.",
+      "noWebGL": "이 브라우저는 이 장면을 3D로 그릴 수 없습니다. 그래픽 가속을 켜거나 다른 브라우저에서 Bragnan을 여세요.",
+      "onAnother": "이 모델은 휴대폰 자체 보기에는 너무 상세합니다. 다른 앱으로 열거나 컴퓨터의 Bragnan에서 여세요.",
+      "open": "다른 앱으로 열기",
+      "turn": "손가락을 밀어 돌려보세요."
     }
   },
   "memory": {
@@ -5001,6 +5018,10 @@
         "title": "3D 부품 설계",
         "description": "CadQuery로 파라메트릭 3D 부품을 설계하고 STEP 및 STL 파일을 내보내 인쇄하거나 가공합니다."
       },
+      "physics-simulation": {
+        "title": "물리 시뮬레이션",
+        "description": "MuJoCo로 움직이고, 떨어지고, 접촉하는 물체와 기계를 시뮬레이션하고, 결과를 재생할 수 있는 3D 장면으로 보여줍니다."
+      },
       "picture-maker": {
         "title": "그림 만들기",
         "description": "마음속에 있는 이미지와 일치하는 그림을 만듭니다."
@@ -6455,6 +6476,7 @@
     "save": "확인 및 저장"
   },
   "server": {
+    "open": "설치를 위해 서버 열기",
     "manager": {
       "none": "이 설치에는 관리자가 없습니다: 각 부분은 명령어로 추가되며, Bragnan이 설치된 폴더(/opt/bragnan, 다른 폴더를 선택하지 않은 경우)에서 서버에서 실행합니다.",
       "silent": "관리자가 응답하지 않습니다. Bragnan이 설치된 폴더에서 서버에서 이 명령어로 컨테이너가 실행되는지 확인하세요:",
@@ -6580,8 +6602,7 @@
         "going_back": "시작되지 않았습니다: 이전 버전으로 되돌아갑니다"
       },
       "mainDomain": "{domain}을(를) 기본 도메인으로 설정"
-    },
-    "open": "설치를 위해 서버 열기"
+    }
   },
   "avatar": {
     "change": "사진 변경",
@@ -9166,6 +9187,7 @@
       "r": "R",
       "ml": "머신러닝",
       "cad": "3D 및 CAD",
+      "simulation": "물리 및 로봇",
       "cfd": "유체 시뮬레이션",
       "chemistry": "화학 및 재료",
       "biology": "생물학",
@@ -9183,6 +9205,7 @@
       "r": "R 언어와 tidyverse, data.table, R Markdown, 혼합 모델(lme4) 및 생존 분석.",
       "ml": "모델 학습 및 평가: scikit-learn, XGBoost, LightGBM, PyTorch (프로세서에서 실행).",
       "cad": "CadQuery로 STEP 및 STL로 저장된 파라메트릭 부품, Gmsh, trimesh 및 meshio로 메시.",
+      "simulation": "MuJoCo로 움직이고 접촉하는 물체, 기계 및 로봇의 시뮬레이션과, 프로세서에서 Gymnasium 및 PyTorch를 사용하여 로봇이 그 안에서 배우는 내용입니다.",
       "cfd": "OpenFOAM을 사용한 유동 시뮬레이션, Gmsh로 메시, PyVista로 결과 읽기. x86 프로세서 전용.",
       "chemistry": "분자 및 재료: RDKit, Open Babel, ASE, pymatgen.",
       "biology": "서열, 정렬 및 변이: Biopython, scikit-bio, pysam, samtools, bcftools, minimap2.",

@@ -166,6 +166,22 @@
       "warning": "Cuidado",
       "danger": "Peligro",
       "neutral": "Consejo"
+    },
+    "scene": {
+      "title": "Escena 3D",
+      "play": "Reproducir",
+      "pause": "Pausa",
+      "moment": "Momento de la escena",
+      "nearer": "Acercar",
+      "farther": "Alejar",
+      "firstView": "Volver a la vista inicial",
+      "gone": "Este archivo ya no está en Archivos.",
+      "broken": "Este archivo no se puede mostrar en 3D.",
+      "tooLarge": "Este archivo es demasiado grande para mostrarse aquí. Descárgalo para abrirlo en un programa 3D.",
+      "noWebGL": "Este navegador no puede dibujar esta escena en 3D. Activa tu aceleración gráfica o abre Bragnan en otro navegador.",
+      "onAnother": "Este modelo es demasiado detallado para la vista del teléfono. Ábrelo con otra aplicación o en Bragnan en un ordenador.",
+      "open": "Abrir con otra aplicación",
+      "turn": "Desliza un dedo para girarlo."
     }
   },
   "pick": {

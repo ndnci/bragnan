@@ -1543,7 +1543,8 @@
     },
     "created": {
       "title": "Oluşturulanlar",
-      "gone": "Bu dosya artık Dosyalar'da değil."
+      "gone": "Bu dosya artık Dosyalar'da değil.",
+      "video": "Video"
     },
     "live": {
       "open": "Tarayıcıyı izle"
@@ -1789,6 +1790,22 @@
       "warning": "Dikkat",
       "danger": "Tehlike",
       "neutral": "İpucu"
+    },
+    "scene": {
+      "title": "3D sahne",
+      "play": "Oynat",
+      "pause": "Duraklat",
+      "moment": "Sahnenin anı",
+      "nearer": "Yakınlaştır",
+      "farther": "Uzaklaştır",
+      "firstView": "İlk görünüme dön",
+      "gone": "Bu dosya artık Dosyalar'da değil.",
+      "broken": "Bu dosya 3D olarak gösterilemiyor.",
+      "tooLarge": "Bu dosya burada gösterilemeyecek kadar büyük. 3D programında açmak için indirin.",
+      "noWebGL": "Bu tarayıcı bu sahneyi 3D olarak çizemiyor. Grafik hızlandırmasını açın veya Bragnan'ı başka bir tarayıcıda açın.",
+      "onAnother": "Bu model, telefonun kendi görünümü için çok ayrıntılı. Başka bir uygulamayla veya bilgisayarda Bragnan'da açın.",
+      "open": "Başka bir uygulamayla açın",
+      "turn": "Çevirmek için bir parmağınızı kaydırın."
     }
   },
   "memory": {
@@ -5001,6 +5018,10 @@
         "title": "Bir 3B parça tasarlayın",
         "description": "CadQuery ile parametrik bir 3B parça tasarlar ve baskı veya işleme için STEP ve STL dosyalarını dışa aktarır."
       },
+      "physics-simulation": {
+        "title": "Fizik simülasyonu",
+        "description": "MuJoCo ile hareket eden, düşen ve dokunan nesneleri ve makineleri simüle eder ve sonucu oynatılabilir bir 3D sahne olarak gösterir."
+      },
       "picture-maker": {
         "title": "Bir Resim Oluştur",
         "description": "Aklınızdakine uygun bir resim oluşturur."
@@ -6455,6 +6476,7 @@
     "save": "Kontrol et ve kaydet"
   },
   "server": {
+    "open": "Yüklemek için Sunucuyu Aç",
     "manager": {
       "none": "Bu kurulumda yönetici yok: bu parçaların her biri, sunucuda Bragnan'ın kurulduğu klasörde (/opt/bragnan, başka birini seçmediyseniz) çalıştırılan bir komutla eklenir.",
       "silent": "Yönetici cevap vermiyor. Sunucuda, Bragnan'ın kurulduğu klasörde bu komutla konteynerinin çalıştığını kontrol edin:",
@@ -6580,8 +6602,7 @@
         "going_back": "Başlatılamadı: önceki sürüme geri dönülüyor"
       },
       "mainDomain": "{domain} ana alan adı yap"
-    },
-    "open": "Yüklemek için Sunucuyu Aç"
+    }
   },
   "avatar": {
     "change": "Resmi değiştir",
@@ -9166,6 +9187,7 @@
       "r": "R",
       "ml": "Makine öğrenmesi",
       "cad": "3B ve CAD",
+      "simulation": "Fizik ve robotlar",
       "cfd": "Akışkan simülasyonu",
       "chemistry": "Kimya ve malzemeler",
       "biology": "Biyoloji",
@@ -9183,6 +9205,7 @@
       "r": "R dili, tidyverse, data.table, R Markdown, karma modeller (lme4) ve sağkalım analizi ile birlikte.",
       "ml": "Modelleri eğitme ve değerlendirme: scikit-learn, XGBoost, LightGBM ve PyTorch, işlemci üzerinde.",
       "cad": "CadQuery ile STEP ve STL olarak kaydedilen parametrik parçalar ve Gmsh, trimesh ve meshio ile ağlar.",
+      "simulation": "MuJoCo ile hareket eden ve dokunan nesnelerin, makinelerin ve robotların simülasyonları ve bir robotun bunlarda işlemci üzerinde Gymnasium ve PyTorch ile öğrendikleri.",
       "cfd": "OpenFOAM ile akış simülasyonu, Gmsh ile ağlar, PyVista ile sonuçların okunması. Yalnızca x86 işlemciler için.",
       "chemistry": "Moleküller ve malzemeler: RDKit, Open Babel, ASE ve pymatgen.",
       "biology": "Diziler, hizalamalar ve varyantlar: Biopython, scikit-bio, pysam, samtools, bcftools ve minimap2.",
