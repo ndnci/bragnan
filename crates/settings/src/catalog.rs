@@ -98,6 +98,14 @@ impl Unit {
         }
     }
 
+    /// Whether the assistant can change it once the person agreed (ADR-0111): what its screen changes
+    /// without the password, a key or a check with another service. It gives the way to the others.
+    pub fn from_chat(&self) -> bool {
+        !self.sensitive
+            && matches!(self.group, Group::Limits | Group::Models)
+            && self.fields.iter().all(|f| f.kind != Kind::Secret)
+    }
+
     pub fn field(&self, name: &str) -> Option<&'static Field> {
         self.fields.iter().find(|f| f.name == name)
     }
@@ -874,6 +882,17 @@ mod tests {
                 assert!(u.field(a).is_some_and(|f| f.required), "{}", u.id);
             }
         }
+    }
+
+    #[test]
+    fn what_asks_for_the_password_or_a_key_is_never_changed_from_the_chat() {
+        for u in UNITS.iter().filter(|u| u.from_chat()) {
+            assert!(!u.sensitive, "{}", u.id);
+            assert!(u.fields.iter().all(|f| f.kind != Kind::Secret), "{}", u.id);
+        }
+        let chat = |id: &str| unit(id).is_some_and(Unit::from_chat);
+        assert!(chat("max_upload") && chat("request_limits") && chat("learning"));
+        assert!(!chat("trusted_proxies") && !chat("app_publishers") && !chat("oidc") && !chat("web_search"));
     }
 
     #[test]

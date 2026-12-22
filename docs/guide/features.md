@@ -19,6 +19,17 @@ leave Bragnan free to act, with a short list of what always asks: see [Autonomy]
 instance at once, and each person can stop their own.
 ([ADR-0009](../architecture/adr/0009-tools-policy-and-agent-loop.md))
 
+### Your assistant knows Bragnan
+Ask it what Bragnan can do, whether something exists, or how to set it up. It knows every feature and
+where it stands for you: ready, off, not set up, not connected yet, or not allowed by your role. Its answers
+link to the right screen, which opens in the app, or on your Bragnan's site from the phone and chat apps. It
+also changes your own settings, and, for administrators,
+[many of the instance's](../operations/settings.md#from-a-conversation).
+
+When something is missing (web search, a science kit, a chat app, voice, a feature of the code
+sandbox), it offers to ask your administrators, with the reason. They see the request in
+Administration → Instance, and you are told of their answer.
+
 ## Your home screen
 
 The sphere shows what Bragnan is doing: each state has its own color and movement. Turn it with the
@@ -56,10 +67,10 @@ You can ask for something else without waiting. Each topic has a card beside the
 first: a coloured point says where it is at (at work, waiting for you, blocked, answered and not read
 yet…), and its steps are at the bottom in miniature. The arrow brings the request back under the
 sphere, where you go from one question of the topic to the next. Your next message then goes on with
-that topic; the cross of the label above the message box lets Bragnan choose again. With a request on screen,
-the arrow of the send button has **Send as a new topic**. A question on the
-same topic joins its card instead of making another one. A topic gets a short title by itself; ask for
-another one ("give this conversation a better title") and Bragnan renames it.
+that topic; the cross of the label above the message box lets Bragnan choose again. With a request on
+screen, the arrow of the send button has **Send as a new topic**. A question on the same topic joins its
+card instead of making another one. A topic gets a short title by itself; ask for another one ("give this
+conversation a better title") and Bragnan renames it.
 
 A finished card leaves a day after you read its answer, or when you put it away. You choose how
 long in **My Bragnan → Profile**, from one hour to one week. Its request stays in your recent requests and in

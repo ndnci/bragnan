@@ -1,13 +1,13 @@
-//! `request_feature` (ADR-0091): what the assistant does when a request needs a feature of the code
-//! sandbox that is off. It is asked every time, and approving is the decision: an administrator's
-//! turns the feature on and the request goes on with its tools, anyone else's sends their request to
-//! the administrators. The tool is offered only while something is off, and it never turns anything
-//! on by itself: the database accepts that from an administrator only.
+//! `request_feature` (ADR-0091): what the assistant does when a request needs a feature that is off.
+//! It is asked every time, and approving is the decision: an administrator's turns a feature of the code
+//! sandbox on and the request goes on with its tools, anyone else's sends their request to the
+//! administrators. What is set up on a screen (ADR-0111) is never put to an administrator: they are
+//! given the way. The tool never turns anything on by itself: the database accepts that from an
+//! administrator only. While nothing a request may need is off, it is found by search like any other.
 
 use std::sync::{Arc, LazyLock};
 use std::time::Duration;
 
-use bragnan_core::access::Capability;
 use bragnan_core::error::ErrorKind;
 use bragnan_db::{db_err, sqlx};
 use bragnan_notify::text;
@@ -17,7 +17,7 @@ use bragnan_sandbox::images::ImageState;
 use serde_json::{Value, json};
 
 use super::{Effect, Refusal, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
-use crate::feature_requests::{self as requests, Feature};
+use crate::feature_requests::{self as requests, Feature, Here, Setup};
 use crate::sandbox_features::{self as features, Features};
 use crate::toolset::FOUND_PREFIX;
 
@@ -27,29 +27,44 @@ pub const REQUEST: &str = "request_feature";
 const PATIENCE: Duration = Duration::from_secs(240);
 const LOOK_EVERY: Duration = Duration::from_secs(3);
 
-pub fn tool(sandbox: Option<SandboxClient>, initial: Features) -> Arc<dyn Tool> {
-    Arc::new(RequestFeature { sandbox, initial })
+/// `needed`: something a request may need is off, so the tool is always offered.
+pub fn tool(sandbox: Option<SandboxClient>, initial: Features, setup: Setup, needed: bool) -> Arc<dyn Tool> {
+    Arc::new(RequestFeature {
+        sandbox,
+        initial,
+        setup,
+        needed,
+    })
 }
 
 struct RequestFeature {
     sandbox: Option<SandboxClient>,
     /// The features on until an administrator chooses.
     initial: Features,
+    setup: Setup,
+    needed: bool,
 }
+
+static FOUND: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
+    core: false,
+    ..DEF.clone()
+});
 
 static DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     name: REQUEST,
     title: "Ask for a feature that is off",
-    description: "Asks to turn on a feature of this instance that is off, when the request needs it: \
-                  `code` (run programs), `internet` (programs that reach the internet), `browser` (read \
-                  and use web pages), `app_builds` (apps in Rust), `workshop` (install software and keep \
-                  it). The person sees the request and approves it; an administrator turns it on at \
-                  once, anyone else asks their administrators. Say in `reason`, in the person's \
+    description: "Asks for a feature of this instance that is off or not set up, when the request needs \
+                  it: `code` (run programs), `internet` (programs that reach the internet), `browser` \
+                  (read and use web pages), `app_builds` (apps in Rust), `workshop` (install software and \
+                  keep it), `search` (a web search service), `voice` (speech on this server), `chat_app` \
+                  (talking to you from Telegram, WhatsApp…: name it), `kit` (a science kit for the \
+                  workshop: name it). The person sees the request and approves it; an administrator turns \
+                  it on at once, anyone else asks their administrators. Say in `reason`, in the person's \
                   language, what it is for: administrators read it, so leave out private details.",
     parameters: json!({
         "type": "object",
         "properties": {
-            "feature": { "enum": ["code", "internet", "browser", "app_builds", "workshop"] },
+            "feature": { "enum": Feature::ALL.map(Feature::as_str) },
             "reason": { "type": "string", "minLength": 3, "maxLength": requests::MAX_NOTE }
         },
         "required": ["feature", "reason"],
@@ -65,7 +80,7 @@ static DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
 /// What is known when the tool is called.
 struct Asked {
     feature: Feature,
-    on: Features,
+    here: Here,
     admin: bool,
     waiting: bool,
     locale: String,
@@ -83,7 +98,7 @@ impl RequestFeature {
         let feature = feature_of(args)?;
         let mut tx = ctx.db.scoped(ctx.scope).await?;
         let on = features::current(&mut tx, self.initial).await?;
-        let admin = bragnan_db::can(&mut tx, Capability::Features).await?;
+        let admin = bragnan_db::can(&mut tx, feature.capability()).await?;
         let waiting = requests::asked_at(&mut tx, feature).await?.is_some();
         let locale: Option<String> = sqlx::query_scalar("SELECT locale FROM users WHERE id = app_user()")
             .fetch_optional(&mut *tx)
@@ -92,7 +107,11 @@ impl RequestFeature {
         tx.commit().await.map_err(db_err)?;
         Ok(Asked {
             feature,
-            on,
+            here: Here {
+                features: on,
+                sandbox: self.sandbox.is_some(),
+                setup: self.setup.clone(),
+            },
             admin,
             waiting,
             locale: locale.unwrap_or_else(|| "en".into()),
@@ -102,9 +121,8 @@ impl RequestFeature {
     /// Why there is nothing to ask, if so.
     async fn pointless(&self, asked: &Asked) -> Option<Refusal> {
         let refused = |summary: &'static str, told: String| Some(Refusal { summary, told });
-        let installed = self.sandbox.is_some();
         let feature = asked.feature;
-        if feature.is_on(asked.on, installed) {
+        if feature.is_on(&asked.here) {
             return refused(
                 "This is already on.",
                 "This feature is already on: use its tools (find_tools finds them).".into(),
@@ -118,25 +136,23 @@ impl RequestFeature {
                     .into(),
             );
         }
+        // Set up in Administration, where the service is chosen and the server may ask for a recent
+        // sign-in: an administrator goes there, anyone else asks them to.
+        if let Some((_, path)) = feature.set_up_in() {
+            return asked.admin.then(|| Refusal {
+                summary: "An administrator sets this up in Administration.",
+                told: format!(
+                    "This is set up in Administration, and the person is an administrator: tell them in \
+                     a sentence what it brings, with this link to the screen: [words]({path}). Do what you \
+                     can without it."
+                ),
+            });
+        }
         let Some(sandbox) = &self.sandbox else {
-            // Installing is done in Administration, where the server asks for a recent sign-in.
-            return if asked.admin {
-                refused(
-                    "The code sandbox is not installed on this server.",
-                    "The code sandbox is not installed, and only the person can install it: they are an \
-                     administrator, so tell them to open Administration, Server, and install the code \
-                     sandbox there. Other features need it first."
-                        .into(),
-                )
-            } else if feature == Feature::Code {
-                None
-            } else {
-                refused(
-                    "The code sandbox is not installed on this server.",
-                    "The code sandbox itself is not installed, and this feature needs it: ask for `code`."
-                        .into(),
-                )
-            };
+            return refused(
+                "The code sandbox is not installed on this server.",
+                "The code sandbox itself is not installed, and this feature needs it: ask for `code`.".into(),
+            );
         };
         match sandbox.health().await {
             Ok(h) => feature.impossible(&h).and_then(|why| {
@@ -172,7 +188,7 @@ impl RequestFeature {
 
 impl Tool for RequestFeature {
     fn def(&self) -> &ToolDef {
-        &DEF
+        if self.needed { &DEF } else { &FOUND }
     }
 
     fn refusal<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, Option<Refusal>> {
@@ -212,7 +228,7 @@ impl Tool for RequestFeature {
                     subject: None,
                 }))
             };
-            if asked.feature.is_on(asked.on, self.sandbox.is_some()) {
+            if asked.feature.is_on(&asked.here) {
                 done("It is on. Go on with the request.", "Turned on.")
             } else if asked.waiting {
                 done(
@@ -234,7 +250,7 @@ impl Tool for RequestFeature {
             }
             let feature = asked.feature;
             let sandbox = match &self.sandbox {
-                Some(s) if asked.admin => s,
+                Some(s) if asked.admin && feature.in_sandbox() => s,
                 _ => {
                     let reason = args["reason"].as_str().unwrap_or_default();
                     requests::ask(&ctx.db, ctx.scope, feature, reason).await?;
@@ -256,7 +272,7 @@ impl Tool for RequestFeature {
                 })?;
             let state = self.software(&ctx, sandbox, feature).await;
             let mut content = String::new();
-            let (before, after) = (asked.on.off_tools(), on.off_tools());
+            let (before, after) = (asked.here.features.off_tools(), on.off_tools());
             let new: Vec<&str> = before.into_iter().filter(|t| !after.contains(t)).collect();
             if !new.is_empty() {
                 // Read back from the transcript: these tools are offered from the next turn on.

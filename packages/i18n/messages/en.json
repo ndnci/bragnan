@@ -899,7 +899,15 @@
       "requests": {
         "title": "Asked for: {feature}",
         "someone": "Someone",
-        "installFirst": "The code sandbox is installed from Administration, Server. The people who asked are told once it is there.",
+        "names": {
+          "search": "Web search",
+          "voice": "Voice on this server",
+          "chat_app": "A chat app",
+          "kit": "A science kit"
+        },
+        "setUpFirst": "Its screen in Administration sets it up. Then say that it is there: the people who asked are told.",
+        "open": "Open its screen",
+        "there": "It is there",
         "accept": "Turn it on for everyone",
         "decline": "Decline",
         "accepted": "Turned on: {feature}. The people who asked are told.",
@@ -7742,7 +7750,9 @@
       "workshop_run_online": "Work in the workshop with internet access",
       "workshop_batch": "Run a series in the workshop",
       "research_mode": "Deep research",
-      "share_progress": "Share progress"
+      "share_progress": "Share progress",
+      "about_bragnan": "Look up what Bragnan can do",
+      "change_instance_setting": "Change a setting of the instance"
     },
     "about": {
       "addresses_create": "Makes an alias or a temporary address that delivers to you.",
@@ -7824,7 +7834,7 @@
       "rename_topic": "Gives the topic you are talking about another title.",
       "show_in_app": "Opens the right screen and points at a button or a setting, without clicking.",
       "view_help": "Looks up how to draw a chart, a map, a form and more in an answer.",
-      "request_feature": "Asks for a feature that is off when your request needs it, always with your approval.",
+      "request_feature": "Asks for a feature that is off or not set up when your request needs it, always with your approval.",
       "test_automation_script": "Tries an automation’s program once, without notifying anyone.",
       "update_automation_script": "Writes a new version of an automation’s program, to approve again.",
       "update_plan": "Writes the steps of a longer task and ticks them off as it goes.",
@@ -7850,7 +7860,9 @@
       "workshop_run_online": "Runs commands in your workshop that can also reach the internet.",
       "workshop_batch": "Runs the same command for many values at once in your workshop, offline, and gathers the results in a table.",
       "research_mode": "Turns deep research on or off for the request, with its reason.",
-      "share_progress": "Tells you how a long request is going, while it works."
+      "share_progress": "Tells you how a long request is going, while it works.",
+      "about_bragnan": "Knows what Bragnan offers here and gives you the way to it.",
+      "change_instance_setting": "Changes a setting for everyone on this Bragnan, once an administrator agrees."
     },
     "details": {
       "addresses_create": "Makes an address on this server’s domain that delivers to your main one: an alias with the name you want, or a temporary address with a random name, for a sign-up for example. A temporary one stops receiving after the time given, from one hour to {$addressDays} days. You approve each address before it exists.",
@@ -7932,7 +7944,7 @@
       "rename_topic": "Changes the title of the topic of your conversation, the one on its card and in the history, when you ask for it. It changes nothing else, and you can rename the topic yourself in Memory.",
       "show_in_app": "Shows you where something is in Bragnan: opens the right screen and highlights the button or the setting, with a few words beside it. It never clicks for you.",
       "view_help": "Reads, in Bragnan itself, how a chart, a table, a diagram, a map, a form or another drawing is written before putting it in an answer. It reads nothing of yours, sends nothing and changes nothing.",
-      "request_feature": "When your request needs a feature that is off here (running code, internet access for programs, the browser, apps in Rust, the workshop), it asks for it instead of giving up. You approve every time. If you are an administrator, approving turns the feature on for everyone on this Bragnan. If you are not, your administrators receive the request with the reason shown, and decide. It can never turn anything on by itself.",
+      "request_feature": "When your request needs something that is off or not set up here (running code, internet access for programs, the browser, apps in Rust, the workshop, web search, voice, a chat app, a science kit), it asks for it instead of giving up. You approve every time. If you are an administrator, approving turns a feature of the code sandbox on for everyone on this Bragnan; for the others, it gives you the link to their screen. If you are not, your administrators receive the request with the reason shown, and decide. It can never turn anything on by itself.",
       "test_automation_script": "Tries the program of an automation once, in isolation and reaching only its own sites, to see what it would do. Nobody is notified and nothing is kept.",
       "update_automation_script": "Writes a new version of the program of an automation. It waits for your approval, and the version you approved before keeps running until then.",
       "update_plan": "Writes the steps of a longer task, which you follow on screen, and ticks them off or changes them as the work goes on. It acts on nothing else.",
@@ -7958,7 +7970,9 @@
       "workshop_run_online": "Runs commands in your workshop that can also reach the internet, but only the sites the administrator allows: to download a project or a file, for example. It asks you first, as what is in the workshop could then leave it.",
       "workshop_batch": "Runs one command once for each set of values (a sweep of parameters, the same analysis on many files, variants of a simulation), several at a time on the server’s processors, then shows the results in a table. Like the workshop itself, it has no internet and no access to your files except those copied in, the server or your vault. A series stops after five minutes at most. It does not ask you first, since nothing it does can leave the workshop.",
       "research_mode": "Gives the request at work the limits of deep research, when it turns out bigger than it looked, and says why: the reason is in the request's details. Only for a request you started, if your role includes deep research and the instance lets Bragnan start it. Once you turn it off, Bragnan cannot turn it back on. It acts on nothing else.",
-      "share_progress": "During deep research, sends you a short note of what it found so far: in the app, and in the chat app the request came from. At most one a minute. It acts on nothing else."
+      "share_progress": "During deep research, sends you a short note of what it found so far: in the app, and in the chat app the request came from. At most one a minute. It acts on nothing else.",
+      "about_bragnan": "It reads the list of what Bragnan does: what is ready, what is off or not set up, what you have not connected yet, and what your role does not allow. It changes nothing, and sees none of the content of your accounts.",
+      "change_instance_setting": "For administrators: file sizes, space per person, retention, sign-in durations, limits of requests, model retries and learning. It asks every time, in every mode, with the value now and the new one. What asks for your password or a key (sign-in, network, trust, services, chat apps) is never changed from a conversation: it gives you the link to the screen. Every change is in the audit log."
     }
   },
   "notFound": {

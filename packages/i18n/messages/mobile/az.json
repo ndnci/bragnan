@@ -244,7 +244,7 @@
     "editNamed": "{name} redaktə et",
     "textOf": "{name} mətni",
     "saved": "{version} versiyası kimi saxlanıldı.",
-    "notUtf8": "Bu fayl UTF-8 formatında yazılmayıb: onu burada redaktə etmək ona zərər verər.",
+    "notUtf8": "Bu fayl UTF-8 formatında yazılmayıb: onu burada redaktə etmək zərər verər.",
     "leaveTitle": "Saxlamadan çıxmaq istəyirsiniz?",
     "leaveBody": "Son saxlamadan sonra yazdıqlarınız itiriləcək.",
     "leave": "Çıx",

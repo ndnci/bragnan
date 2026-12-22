@@ -10854,7 +10854,10 @@ export interface components {
         };
         /** @description An administrator's answer to everyone who asked for a feature. */
         FeatureAnswer: {
-            /** @description Turn it on for everyone, or leave it off. */
+            /**
+             * @description Turn it on for everyone, or leave it off. For what is set up on a screen (the web search, a chat
+             *     app…), says that it is there now.
+             */
             accept: boolean;
         };
         /** @description A request to the administrators. */
@@ -14180,10 +14183,10 @@ export interface components {
             workshops: number;
         };
         /**
-         * @description What may be off on an instance.
+         * @description What may be off, or not set up, on an instance.
          * @enum {string}
          */
-        SandboxFeature: "code" | "internet" | "browser" | "app_builds" | "workshop";
+        SandboxFeature: "code" | "internet" | "browser" | "app_builds" | "workshop" | "search" | "voice" | "chat_app" | "kit";
         /** @description Which optional features of the code sandbox are on. */
         SandboxFeatures: {
             /**

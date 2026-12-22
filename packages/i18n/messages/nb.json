@@ -899,7 +899,15 @@
       "requests": {
         "title": "Spurt om: {feature}",
         "someone": "Noen",
-        "installFirst": "Kodesandkassen installeres fra Administrasjon, Server. De som spurte blir informert når den er på plass.",
+        "names": {
+          "search": "Nettsøk",
+          "voice": "Stemme på denne serveren",
+          "chat_app": "En chatteapp",
+          "kit": "Et vitenskapskit"
+        },
+        "setUpFirst": "Skjermen i Administrasjon setter det opp. Si så at det er der: de som spurte får beskjed.",
+        "open": "Åpne skjermen",
+        "there": "Det er der",
         "accept": "Slå på for alle",
         "decline": "Avslå",
         "accepted": "Slått på: {feature}. De som spurte blir informert.",
@@ -2814,8 +2822,8 @@
     "editor": {
       "edit": "Rediger",
       "newFile": "Ny tekstfil",
-      "nameHint": "Endelsen avgjør hvordan den redigeres: .txt eller .md for tekst, .env, .json, .py… for kode. Uten endelse blir det en .txt.",
-      "title": "Tekst av {name}",
+      "nameHint": "Endelsen sier hvordan den redigeres: .txt eller .md for tekst, .env, .json, .py… for kode. Uten en er det en .txt.",
+      "title": "Tekst for {name}",
       "close": "Tilbake til filen",
       "save": "Lagre",
       "saved": "Lagret som versjon {version}",
@@ -2823,7 +2831,7 @@
       "discardConfirm": "Angre alt som er skrevet her siden siste lagring? Dette kan ikke angres.",
       "restored": "Det du ikke hadde lagret her er tilbake.",
       "changedTitle": "Denne filen har endret seg siden du åpnet den",
-      "changedText": "En annen, assistenten din eller en annen enhet har lagret en ny versjon. Ingen av dine endringer ble lagret eller gikk tapt: ta deres versjon, eller lagre din som den nyeste. Begge blir værende i filens versjoner.",
+      "changedText": "Noen andre, assistenten din eller en annen enhet lagret en ny versjon. Ingenting av ditt ble lagret eller tapt: ta deres versjon, eller lagre din som den nyeste. Begge blir værende i filens versjoner.",
       "takeTheirs": "Ta deres versjon",
       "saveMine": "Lagre min likevel",
       "show": {
@@ -2838,11 +2846,11 @@
         "unsaved": "Ikke lagret ennå",
         "saving": "Lagrer…"
       },
-      "hint": "Ctrl eller ⌘ + S lagrer. Tab lager innrykk: trykk Escape først for å gå videre med Tab.",
+      "hint": "Ctrl eller ⌘ + S lagrer. Tab rykker inn: trykk Escape først for å gå videre med Tab.",
       "hintText": "Ctrl eller ⌘ + S lagrer.",
       "place": "Linje {line}, kolonne {column}",
       "tooLarge": "Filer over {size} redigeres på en datamaskin, og lastes deretter opp igjen som en ny versjon.",
-      "notUtf8": "Denne filen er ikke skrevet i UTF-8. Redigering her vil skade den: last den ned, og last deretter opp den nye versjonen.",
+      "notUtf8": "Denne filen er ikke skrevet i UTF-8. Å redigere den her ville skade den: last den ned, og last deretter opp den nye versjonen.",
       "notEditable": "Denne filen kan ikke redigeres her.",
       "failed": "Filen kunne ikke åpnes. Gå tilbake og prøv igjen."
     },
@@ -7742,7 +7750,9 @@
       "workshop_run_online": "Arbeid i verkstedet med internettilgang",
       "workshop_batch": "Kjør en serie i verkstedet",
       "research_mode": "Dyp forskning",
-      "share_progress": "Del fremdrift"
+      "share_progress": "Del fremdrift",
+      "about_bragnan": "Slå opp hva Bragnan kan gjøre",
+      "change_instance_setting": "Endre en innstilling for instansen"
     },
     "about": {
       "addresses_create": "Lager et alias eller en midlertidig adresse som leverer til deg.",
@@ -7824,7 +7834,7 @@
       "rename_topic": "Gir emnet du snakker om en annen tittel.",
       "show_in_app": "Åpner riktig skjerm og peker på en knapp eller en innstilling, uten å klikke.",
       "view_help": "Slår opp hvordan du tegner et diagram, et kart, et skjema og mer i et svar.",
-      "request_feature": "Ber om en funksjon som er av når forespørselen din trenger det, alltid med din godkjenning.",
+      "request_feature": "Ber om en funksjon som er av eller ikke satt opp når forespørselen din trenger det, alltid med din godkjenning.",
       "test_automation_script": "Prøver en automatiserings program én gang, uten å varsle noen.",
       "update_automation_script": "Skriver en ny versjon av en automatiserings program, for å godkjenne på nytt.",
       "update_plan": "Skriver trinnene i en lengre oppgave og krysser dem av etter hvert.",
@@ -7850,7 +7860,9 @@
       "workshop_run_online": "Kjører kommandoer i verkstedet ditt som også kan nå internett.",
       "workshop_batch": "Kjører den samme kommandoen for mange verdier samtidig i verkstedet ditt, offline, og samler resultatene i en tabell.",
       "research_mode": "Slår dypdykk på eller av for forespørselen, med grunnen.",
-      "share_progress": "Forteller deg hvordan en lang forespørsel går, mens den jobber."
+      "share_progress": "Forteller deg hvordan en lang forespørsel går, mens den jobber.",
+      "about_bragnan": "Vet hva Bragnan tilbyr her og gir deg veien til det.",
+      "change_instance_setting": "Endrer en innstilling for alle på denne Bragnan, når en administrator godkjenner."
     },
     "details": {
       "addresses_create": "Oppretter en adresse på denne serverens domene som leverer til din hovedadresse: et alias med navnet du ønsker, eller en midlertidig adresse med et tilfeldig navn, for eksempel for en registrering. En midlertidig adresse slutter å motta etter den angitte tiden, fra én time til {$addressDays} dager. Du godkjenner hver adresse før den opprettes.",
@@ -7919,7 +7931,7 @@
       "mail_search": "Søker i innboksen eller en annen mappe i postkassen din, etter avsender, ord eller datoer, nyeste først. Gir dato, avsender og emne for hver e-post; ingenting markeres som lest.",
       "mail_send": "Sender en ny e-post eller et svar fra en av e-postkontoene dine. Du ser hver melding og godkjenner den før den sendes.",
       "read_file": "Leser teksten i en fil som er vedlagt meldingen din eller lagret i Filene dine, i flere deler når den er lang: tekstfiler, og teksten i PDF-, Word-, Excel- og PowerPoint-filer og e-poster, utpakket på denne serveren i en egen prosess. Ikke bilder, eller bilder fra skannede sider.",
-      "write_file": "Skriver en tekstfil i Filer (notater, Markdown, kode, CSV, innstillinger), eller endrer en som allerede er der, helt eller delvis. Hver endring er en ny versjon: den forrige beholdes, og du kan gå tilbake til den i Filer. Den endrer aldri en fil du har delt via lenke, en i søpla, eller en som er endret siden den ble lest. Ikke for PDF, Office-dokumenter eller bilder.",
+      "write_file": "Skriver en tekstfil i Filer (notater, Markdown, kode, CSV, innstillinger), eller endrer en som finnes, helt eller delvis. Hver endring er en ny versjon: den forrige beholdes, og du kan gå tilbake til den i Filer. Den endrer aldri en fil du har delt via en lenke, en i søpla, eller en som har endret seg siden den ble lest. Ikke for PDF, kontordokumenter eller bilder.",
       "recall": "Søker i det den husker om deg og dokumentene du har gitt den, for å svare med det du allerede har fortalt. Hvert resultat kommer med kilden.",
       "remember": "Lagrer et varig faktum, en preferanse, en beslutning eller en måte å gjøre ting på, om deg eller folk du kjenner. En ny verdi erstatter den gamle, for eksempel en ny by. Passord, kortnumre og andre hemmeligheter lagres aldri her, og du kan rette eller slette alt i Minne.",
       "run_code": "Kjører et kort program (Python, Node.js eller Bash) for å beregne, konvertere eller analysere data. Det er isolert: ikke internett, ingen tilgang til filene dine utenom de som blir gitt til det, og ingenting lagres etterpå.",
@@ -7932,7 +7944,7 @@
       "rename_topic": "Endrer tittelen på emnet i samtalen din, tittelen på kortet og i historikken, når du ber om det. Det endrer ingenting annet, og du kan selv gi nytt navn til emnet i Minne.",
       "show_in_app": "Viser deg hvor noe er i Bragnan: åpner riktig skjerm og fremhever knappen eller innstillingen, med noen få ord ved siden av. Den klikker aldri for deg.",
       "view_help": "Leser, i Bragnan selv, hvordan et diagram, en tabell, et kart, et skjema eller en annen tegning skrives før det legges inn i et svar. Den leser ingenting av ditt, sender ingenting og endrer ingenting.",
-      "request_feature": "Når forespørselen din trenger en funksjon som er av her (kjøre kode, internettilgang for programmer, nettleseren, apper i Rust, verkstedet), ber den om det i stedet for å gi opp. Du godkjenner hver gang. Hvis du er administrator, slår godkjenning funksjonen på for alle på denne Bragnan. Hvis du ikke er det, mottar administratorene dine forespørselen med den viste grunnen, og bestemmer. Den kan aldri slå på noe av seg selv.",
+      "request_feature": "Når forespørselen din trenger noe som er av eller ikke satt opp her (kjøre kode, internettilgang for programmer, nettleseren, apper i Rust, verkstedet, nettsøk, stemme, en chatteapp, et vitenskapskit), ber den om det i stedet for å gi opp. Du godkjenner hver gang. Hvis du er administrator, slår godkjenning på en funksjon i kodesandkassen for alle på denne Bragnan; for de andre gir den deg lenken til skjermen deres. Hvis du ikke er det, mottar administratorene dine forespørselen med grunnen vist, og bestemmer. Den kan aldri slå på noe av seg selv.",
       "test_automation_script": "Prøver programmet til en automatisering én gang, isolert og når bare sine egne nettsteder, for å se hva det ville gjøre. Ingen blir varslet og ingenting lagres.",
       "update_automation_script": "Skriver en ny versjon av programmet til en automatisering. Den venter på godkjenningen din, og versjonen du godkjente før fortsetter å kjøre inntil da.",
       "update_plan": "Skriver stegene til en lengre oppgave, som du følger på skjermen, og haker dem av eller endrer dem mens arbeidet pågår. Den påvirker ingenting annet.",
@@ -7958,7 +7970,9 @@
       "workshop_run_online": "Kjører kommandoer i verkstedet ditt som også kan nå internett, men bare nettstedene administratoren tillater: for å laste ned et prosjekt eller en fil, for eksempel. Den spør deg først, siden det som er i verkstedet da kan forlate det.",
       "workshop_batch": "Kjører én kommando én gang for hvert sett med verdier (et parameterutvalg, samme analyse på mange filer, varianter av en simulering), flere om gangen på serverens prosessorer, og viser deretter resultatene i en tabell. I likhet med selve verkstedet har det ikke internett og ingen tilgang til filene dine bortsett fra de som kopieres inn, serveren eller hvelvet ditt. En serie stopper etter maksimalt fem minutter. Den spør deg ikke først, siden ingenting den gjør kan forlate verkstedet.",
       "research_mode": "Gir forespørselen som jobber grensene for dypdykk, når den viser seg å være større enn den så ut, og sier hvorfor: grunnen står i forespørselens detaljer. Kun for en forespørsel du startet, hvis rollen din inkluderer dypdykk og instansen lar Bragnan starte den. Når du først har slått den av, kan ikke Bragnan slå den på igjen. Den påvirker ingenting annet.",
-      "share_progress": "Under dypdykk sender den deg en kort melding om hva den har funnet så langt: i appen, og i chatte-appen forespørselen kom fra. Maks én per minutt. Den påvirker ingenting annet."
+      "share_progress": "Under dypdykk sender den deg en kort melding om hva den har funnet så langt: i appen, og i chatte-appen forespørselen kom fra. Maks én per minutt. Den påvirker ingenting annet.",
+      "about_bragnan": "Den leser listen over hva Bragnan gjør: hva som er klart, hva som er av eller ikke satt opp, hva du ikke har koblet til ennå, og hva rollen din ikke tillater. Den endrer ingenting, og ser ikke noe av innholdet i kontoene dine.",
+      "change_instance_setting": "For administratorer: filstørrelser, plass per person, oppbevaring, innloggingsvarigheter, forespørselsgrenser, modellforsøk og læring. Den spør hver gang, i alle moduser, med nåværende verdi og den nye. Det som ber om passordet ditt eller en nøkkel (innlogging, nettverk, tillit, tjenester, chatteapper) endres aldri fra en samtale: den gir deg lenken til skjermen. Hver endring er i revisjonsloggen."
     }
   },
   "notFound": {

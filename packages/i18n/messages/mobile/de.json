@@ -244,13 +244,13 @@
     "editNamed": "{name} bearbeiten",
     "textOf": "Text von {name}",
     "saved": "Als Version {version} gespeichert.",
-    "notUtf8": "Diese Datei ist nicht in UTF-8 kodiert: Eine Bearbeitung hier würde sie beschädigen.",
+    "notUtf8": "Diese Datei ist nicht in UTF-8 geschrieben: Eine Bearbeitung hier würde sie beschädigen.",
     "leaveTitle": "Ohne Speichern verlassen?",
-    "leaveBody": "Deine seit dem letzten Speichern vorgenommenen Änderungen gehen verloren.",
+    "leaveBody": "Was du seit dem letzten Speichern geschrieben hast, geht verloren.",
     "leave": "Verlassen",
     "changedTitle": "Diese Datei wurde geändert",
-    "changedBody": "Seitdem du die Datei geöffnet hast, wurde eine neue Version gespeichert. Deine Version ist noch nicht gespeichert: Übernimm die neue Version oder speichere deine als neueste. Beide bleiben in den Dateiversionen erhalten.",
-    "takeTheirs": "Neue Version übernehmen",
+    "changedBody": "Seitdem du die Datei geöffnet hast, wurde eine neue Version gespeichert. Deine Version ist noch nicht gespeichert: Übernimm die neue oder speichere deine als neueste. Beide bleiben in den Versionen der Datei erhalten.",
+    "takeTheirs": "Die neue übernehmen",
     "saveMine": "Meine speichern"
   },
   "memory": {

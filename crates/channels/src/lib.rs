@@ -365,6 +365,8 @@ pub struct Clients {
     live: Vec<Arc<dyn ChatChannel>>,
     /// Where messages for a connection another worker holds wait ([`outbox`]).
     db: Option<Db>,
+    /// The address of this Bragnan, for the links to its screens.
+    site: String,
 }
 
 fn closed_window(channel: Channel) -> Error {
@@ -387,12 +389,19 @@ impl Clients {
                 live.push(client);
             }
         }
-        Ok(Self { live, db: None })
+        Ok(Self {
+            live,
+            db: None,
+            site: cfg.public_url.clone(),
+        })
     }
 
     /// These clients (tests, or a configuration made in code).
     pub fn new(live: Vec<Arc<dyn ChatChannel>>) -> Self {
-        Self { live, db: None }
+        Self {
+            live,
+            ..Self::default()
+        }
     }
 
     /// The same clients, able to leave a message for the worker that holds an app's connection.
@@ -400,6 +409,11 @@ impl Clients {
     pub fn with_db(mut self, db: Db) -> Self {
         self.db = Some(db);
         self
+    }
+
+    /// The address of this Bragnan; empty for clients made in code.
+    pub fn site(&self) -> &str {
+        &self.site
     }
 
     pub fn any(&self) -> bool {

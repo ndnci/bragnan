@@ -12,6 +12,7 @@
 
 use bragnan_channels::links::{self, Link};
 use bragnan_channels::{Button, Channel, Clients, Inbound, Kind, Outgoing, first_time};
+use bragnan_core::app_links;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Db, db_err, sqlx};
 use bragnan_notify::text::{ChatTexts, fill, texts};
@@ -313,6 +314,8 @@ async fn send_answer(
     answer: &str,
 ) -> Result<(), Error> {
     let t = texts(locale);
+    // Its links to screens of the app open the instance from there.
+    let answer = &app_links::absolute(answer, clients.site());
     let mut plain = bragnan_views::plain(answer, &t.views, locale, SHOWS);
     for picture in std::mem::take(&mut plain.pictures) {
         if let Err(e) = clients.send_picture(link, picture.png, &picture.title).await {

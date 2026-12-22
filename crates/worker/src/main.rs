@@ -297,6 +297,7 @@ impl Process {
         .register(bragnan_worker::sandbox_jobs::BuildImage {
             sandbox: bragnan_sandbox::client::SandboxClient::from_config(cfg),
             initial: bragnan_agent::sandbox_features::Features::from_config(cfg),
+            setup: bragnan_agent::feature_requests::Setup::new(cfg, &chats),
         })
         .register(bragnan_worker::workshop_jobs::WorkOn {
             sandbox: bragnan_sandbox::client::SandboxClient::from_config(cfg),
@@ -404,7 +405,9 @@ impl Process {
                 ))
                 .with_app_authoring(app_authoring)
                 .with_learning(cfg.learning)
-                .with_feature_requests(),
+                .with_instance_settings(bragnan_settings::Environment::default())
+                .with_feature_requests()
+                .with_setup(bragnan_agent::feature_requests::Setup::new(cfg, &chats)),
             embedders: embedders.clone(),
             files: Some(stores.clone()),
             apps: Some(std::sync::Arc::new(bragnan_agent::tools::apps::AppHost {

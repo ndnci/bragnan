@@ -30,7 +30,11 @@
     "Internet access for programs",
     "The browser",
     "Apps in Rust",
-    "The workshop"
+    "The workshop",
+    "Search on the web",
+    "Voice on this server",
+    "A chat app",
+    "A science kit"
   ],
   "feature_request_title": "{name} asks for a feature: {feature}",
   "feature_request_body": "Turn it on or decline in Administration, Instance: the request is at the top of Code sandbox.",
@@ -41,6 +45,7 @@
   "feature_note_admin": "{feature}: if you approve, it is turned on for everyone on this Bragnan. You can turn it off at any time in Administration, Instance.",
   "feature_note_member": "{feature}: only an administrator can turn it on. If you approve, they receive your request with the reason above, and you are told of their answer.",
   "assistant_reason": "Your assistant’s reason: “{reason}”",
+  "instance_setting": "Your assistant would change this for everyone on this Bragnan, at once:",
   "skill_learned_title": "I learned a skill: {skill}",
   "skill_improved_title": "I improved a skill: {skill}",
   "skill_review_title": "A skill to review: {skill}",

@@ -34869,7 +34869,7 @@
         "properties": {
           "accept": {
             "type": "boolean",
-            "description": "Turn it on for everyone, or leave it off."
+            "description": "Turn it on for everyone, or leave it off. For what is set up on a screen (the web search, a chat\napp…), says that it is there now."
           }
         }
       },
@@ -44702,13 +44702,17 @@
       },
       "SandboxFeature": {
         "type": "string",
-        "description": "What may be off on an instance.",
+        "description": "What may be off, or not set up, on an instance.",
         "enum": [
           "code",
           "internet",
           "browser",
           "app_builds",
-          "workshop"
+          "workshop",
+          "search",
+          "voice",
+          "chat_app",
+          "kit"
         ]
       },
       "SandboxFeatures": {

@@ -41,6 +41,7 @@ bragnan-files.workspace = true
 bragnan-drives.workspace = true
 bragnan-identity.workspace = true
 bragnan-storage.workspace = true
+bragnan-settings.workspace = true
 url.workspace = true
 base64.workspace = true
 utoipa.workspace = true
