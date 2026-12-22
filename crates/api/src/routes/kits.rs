@@ -1,6 +1,8 @@
 //! Science kits for administrators (ADR-0100): the catalog, what is installed, how well each kit
 //! would fit on this server, and installing, updating or uninstalling one.
 
+use std::time::Duration;
+
 use axum::{
     Json,
     extract::{Path, State},
@@ -24,6 +26,10 @@ use crate::{
 
 /// The free space under which the controller stops workshops, by default.
 const KEEP_FREE: u64 = 5 << 30;
+
+/// How long the screen waits for the free space: the controller measures every kit's folder, which
+/// takes minutes on a busy disk, and the web app's proxy gives up after 30 seconds.
+const DISK_WAIT: Duration = Duration::from_secs(4);
 
 /// A kit of the catalog, and where it stands here.
 #[derive(Serialize, ToSchema)]
@@ -117,7 +123,11 @@ async fn view(state: &AppState, ctx: &AuthContext) -> Result<KitsView, Error> {
         .map(|c| c.workshop_memory_mb)
         .filter(|m| *m > 0);
     let free_bytes = match (&state.sandbox, ready) {
-        (Some(c), true) => c.kits().await.ok().map(|s| s.free_bytes),
+        (Some(c), true) => tokio::time::timeout(DISK_WAIT, c.kits())
+            .await
+            .ok()
+            .and_then(Result::ok)
+            .map(|s| s.free_bytes),
         _ => None,
     };
     let rows = kits::rows(&state.db).await?;
