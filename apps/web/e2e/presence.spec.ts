@@ -4792,8 +4792,10 @@ test("training: what it needs, then a model with what it is worth, asked with va
   // Without the workshop, the page says what is missing and leads there.
   await page.goto("/account/training");
   const tab = page.getByRole("tabpanel", { name: "Training" });
-  await expect(tab.getByText("The workshop is turned off")).toBeVisible();
+  // Models and robots both need it, and both say so.
+  await expect(tab.getByText("The workshop is turned off")).toHaveCount(2);
   await expect(tab.getByRole("button", { name: "Train a model" })).toBeDisabled();
+  await expect(tab.getByRole("button", { name: "Train a robot" })).toBeDisabled();
 
   // The kit weighs gigabytes: here its answers are written by hand, as the server gives them.
   const id = "0197a000-0000-7000-8000-000000000001";
@@ -4929,7 +4931,10 @@ test("teaching: examples written by hand, one left out, and why they cannot be s
   expect(lines[0]).toContain("It left yesterday.");
 
   await tab.getByRole("button", { name: "Delete", exact: true }).click();
-  await page.getByRole("dialog").getByRole("button", { name: "Delete", exact: true }).click();
+  await page
+    .getByRole("dialog", { name: "Are you sure?" })
+    .getByRole("button", { name: "Delete", exact: true })
+    .click();
   await expect(page).toHaveURL(/\/account\/training$/);
   await expect(tab.getByRole("button", { name: /^Shop answers/ })).toHaveCount(0);
 });
@@ -5045,6 +5050,7 @@ test("settings: sections, theme and language", async () => {
     "Permissions",
     "Usage & budgets",
     "Workshop",
+    "Training",
     "Notifications",
     "Email",
     "Calendars",
