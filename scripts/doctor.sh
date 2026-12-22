@@ -48,6 +48,9 @@ else
   if [ -x ".tools/lima/$LIMA_VERSION/bin/limactl" ]; then c_ok "Lima $LIMA_VERSION downloaded (make vm-status)"; else c_info "Lima is downloaded on the first make dev-vm or make try"; fi
 fi
 
+echo "Phone app (docs/operations/mobile.md, optional)"
+scripts/mobile.sh status
+
 echo "Memory and processors (AGENTS.md, Memory and processors)"
 while read -r line; do c_info "$line"; done < <(scripts/guard.sh status)
 

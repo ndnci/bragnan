@@ -1,0 +1,12 @@
+# The Android tools that scripts/mobile.sh installs, with the SHA-256 of each archive it downloads
+# itself. sdkmanager then checks what it downloads against Google's own list. Sourced by bash.
+ANDROID_TOOLS_VERSION=17093898
+ANDROID_TOOLS_SHA256_linux=c71a5ad028f8cd0ed744b0876beb0007f93d082a7ba3e215685bb2b6420da9d3
+# Android 11: from Android 15 on, the emulator takes at least 2.5 GB for the phone alone, more than
+# the guard leaves it on many computers. ANDROID_API=35 make mobile-setup makes another one beside it.
+ANDROID_API="${ANDROID_API:-30}"
+
+# sdkmanager needs Java 17 or later: this one is used when the computer has none.
+# https://github.com/adoptium/temurin17-binaries/releases
+JRE_RELEASE=17.0.21.1+2
+JRE_SHA256_x64=5a092a0bc21de4c3d855480edd7945be9cfe157b38cdb84dac280511893bb009

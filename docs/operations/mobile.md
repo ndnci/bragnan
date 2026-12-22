@@ -68,6 +68,40 @@ each subject's choice (at once, daily digest or silent) and priorities. Phones c
 **Network.** The worker must reach the push endpoint over HTTPS. Requests go through the egress
 guard.
 
+## Running it on your computer
+
+For contributors. Run `make dev` in one terminal, then one of these in another:
+
+| Command | What it does |
+| --- | --- |
+| `make mobile-android` | Opens the app in an Android emulator. The first time, it asks before it installs the emulator and its tools in `~/Android/Sdk` (about 6 GB). |
+| `make mobile` | Shows a code to scan with your own phone, iPhone or Android, with Expo Go installed on it. Needs none of the Android tools. |
+| `make mobile-stop` | Stops the emulator. What it holds is kept. |
+
+A change to the code shows in the app at once. `make doctor` says what is installed.
+
+**Pairing.** In the web app, open **My Bragnan → Devices → Pair a device** and choose **Phone**. In
+the emulator, copy the link into the app: the emulator's `localhost` is your computer. A phone scans
+the code, but it cannot open `localhost`. Set `BRAGNAN_PUBLIC_URL=http://<your computer's address>:3000`
+in `.env` and start `make dev` again: `make mobile` tells you the address, and whether the instance
+announces it. The phone and the computer must be on the same network, with ports 3000 and 8081 open.
+
+**What Expo Go cannot show.** Notifications need a build of the app ([Building the app](#building-the-app)).
+
+**Which systems.** The Android tools install themselves on Linux (x86_64) with virtualization (KVM).
+Elsewhere, install Android Studio and create an emulator named `bragnan-30`. The iPhone simulator
+exists only on macOS; from Linux, an iPhone runs the app with Expo Go.
+
+**Memory.** The emulator goes through the guard of heavy commands, like everything else: it waits
+for enough free memory, and is stopped before your computer runs short.
+
+### Moving to a new Expo release
+
+The app's packages are compiled together, so they move in one change. Dependabot leaves them
+alone. Wait until the release is stable and Expo Go for it is on the App Store, then change every
+version of `apps/mobile/package.json` to what `expo/bundledNativeModules.json` of that release
+lists. The test of `apps/mobile` refuses a mix.
+
 ## Building the app
 
 Push tokens come from an Expo project, so the build needs one:

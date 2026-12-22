@@ -34,6 +34,7 @@ authori
 Authserv
 autopush
 autorename
+avdmanager
 averylongservern
 Axyz
 Backblaze
@@ -187,8 +188,10 @@ getcontentlength
 getcontenttype
 getctag
 getetag
+getifaddr
 getlastmodified
 getpid
+getprop
 getrandom
 GEZD
 GEZDGNBV

@@ -59,6 +59,7 @@ Always use the Makefile (`make help` lists everything). Key targets:
 | `make up` / `make down` | Starts / stops the dev infrastructure (PostgreSQL+pgvector). `down` never removes volumes |
 | `make dev` | Runs infra + API + worker + web in watch mode, on this computer in demo mode (offline model) |
 | `make dev-vm` | The same loop inside the disposable dev VM, where real models are allowed (ADR-0037) |
+| `make mobile` / `make mobile-android` | The phone app beside `make dev`: on your own phone with Expo Go / in an Android emulator, installed the first time (`docs/operations/mobile.md`) |
 | `make try` | A production-like install in the dev VM (resumes; `make vm-destroy` starts over) |
 | `make vm-shell` / `make vm-stop` / `make vm-destroy` | A shell in / stop / delete the dev VM |
 | `make check` | `cargo check` + TS typecheck (fast feedback) |
