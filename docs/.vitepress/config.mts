@@ -73,7 +73,7 @@ const sidebar: DefaultTheme.Sidebar = {
         { text: "Resource use", link: "/operations/resources" },
         { text: "Statistics and costs", link: "/operations/statistics" },
         { text: "Files and storage", link: "/operations/files" },
-        { text: "Command line", link: "/operations/cli" },
+        { text: "Command line of the server", link: "/operations/cli" },
       ],
     },
     {
@@ -103,6 +103,7 @@ const sidebar: DefaultTheme.Sidebar = {
       collapsed: true,
       items: [
         { text: "Phone app", link: "/operations/mobile" },
+        { text: "Terminal", link: "/guide/terminal" },
         { text: "Browser extension", link: "/operations/extension" },
       ],
     },

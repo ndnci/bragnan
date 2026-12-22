@@ -3876,7 +3876,7 @@
     "kinds": {
       "mobile": "Telefon",
       "extension": "Tarayıcı eklentisi",
-      "cli": "Komut satırı"
+      "cli": "Terminal"
     },
     "label": "Ad (isteğe bağlı)",
     "labelHelp": "Cihaz kendini adlandırana kadar cihazlarınızda gösterilir.",
@@ -3884,9 +3884,10 @@
     "steps": {
       "mobile": "Bragnan uygulamasında 'Kodu tara' seçeneğini seçin ve bu QR kodunu tarayın, ardından uygulamanın aynı örnek anahtarını gösterdiğini kontrol edin.",
       "extension": "Bragnan eklentisinde bu adresi ve kodu girin, ardından aynı örnek anahtarını gösterdiğini kontrol edin.",
-      "cli": "Betiğinizden veya aracınızdan kodu POST /api/v1/auth/pair adresine gönderin (API referansına bakın). Kendi token'larını alır."
+      "cli": "Bilgisayarınızda şu komutu çalıştırın. Kod göndermeden önce bu sunucunun anahtarını kontrol eder."
     },
     "qrAlt": "Bu Bragnan ile bir cihaz eşleştirmek için QR kodu",
+    "install": "Bragnan programı o bilgisayarda henüz yok mu? Kılavuz, Linux ve macOS'ta nasıl kurulacağını anlatıyor.",
     "server": "Sunucu",
     "code": "Tek kullanımlık kod",
     "copyCode": "Kodu kopyala",

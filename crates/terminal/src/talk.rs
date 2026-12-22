@@ -1,0 +1,428 @@
+//! Talking to the assistant: once, or in a conversation.
+
+use std::io::{IsTerminal as _, Read as _};
+use std::path::{Path, PathBuf};
+
+use anyhow::{Context as _, Result, bail, ensure};
+use reqwest::Method;
+use rustyline::error::ReadlineError;
+use serde_json::{Value, json};
+
+use crate::http::{Client, Refused, part};
+use crate::run::{End, Look, Run, follow};
+use crate::show::{Ink, choices, clean, short};
+use crate::store::{Store, private};
+use crate::things::{self, Out, json_text, pick, rows, text};
+use crate::{ask, places};
+
+/// What goes with a message.
+#[derive(Debug, Default, Clone)]
+pub struct With {
+    pub files: Vec<PathBuf>,
+    pub topic: Option<String>,
+    pub new: bool,
+    pub deep: bool,
+    pub model: Option<String>,
+}
+
+/// How `ask` ended, for a script.
+pub const FAILED: u8 = 1;
+pub const WAITS: u8 = 3;
+pub const LEFT: u8 = 130;
+
+/// The most a pipe can add to a message; more is a file.
+const PIPED_BYTES: u64 = 64 * 1024;
+
+async fn topic(client: &mut Client, said: &str) -> Result<(String, String)> {
+    let all = client.get("/api/v1/memory/contexts?limit=200").await?;
+    let one = pick(rows(&all), said, "id", "title")?;
+    Ok((text(one, "id").to_owned(), clean(text(one, "title"))))
+}
+
+pub async fn topics(client: &mut Client, out: Out) -> Result<()> {
+    let all = client.get("/api/v1/memory/contexts?limit=200").await?;
+    let table = rows(&all)
+        .iter()
+        .map(|c| {
+            let active = clean(text(c, "last_active_at")).chars().take(10).collect();
+            vec![things::tail(text(c, "id")), active, short(text(c, "title"), 80)]
+        })
+        .collect();
+    out.list(&all, &["ID", "ACTIVE", "TOPIC"], table, "No topic yet.");
+    Ok(())
+}
+
+/// The model a person names, as the API wants it.
+async fn model(client: &mut Client, said: &str) -> Result<Value> {
+    let choice = client.get("/api/v1/models/choice").await?;
+    ensure!(
+        choice["allowed"] == true,
+        "choosing a model is turned off on this Bragnan"
+    );
+    let models = rows(&choice["models"]);
+    ensure!(!models.is_empty(), "no model can be chosen here");
+    let one = pick(models, said, "model", "model").with_context(|| {
+        let all: Vec<String> = models.iter().map(|m| clean(text(m, "model"))).collect();
+        format!("models: {}", all.join(", "))
+    })?;
+    Ok(json!({ "provider_id": one["provider_id"], "model": one["model"] }))
+}
+
+/// Sends a message; the ids of its request and of its conversation.
+async fn say(
+    client: &mut Client,
+    message: &str,
+    with: &With,
+    conversation: Option<&str>,
+) -> Result<(String, String)> {
+    let mut attachments = Vec::new();
+    for path in &with.files {
+        let kept = things::send(client, path, None, "").await?;
+        attachments.push(kept["id"].clone());
+    }
+    let mut body = json!({
+        "text": message, "attachments": attachments, "new_topic": with.new, "research": with.deep,
+        "conversation_id": conversation,
+    });
+    if let Some(said) = &with.topic {
+        body["context_id"] = topic(client, said).await?.0.into();
+    }
+    if let Some(said) = &with.model {
+        body["model"] = model(client, said).await?;
+    }
+    let made = client.post("/api/v1/runs", &body).await?;
+    let run = &made["run"];
+    ensure!(run["id"].is_string(), "the server's answer cannot be read");
+    Ok((
+        text(run, "id").to_owned(),
+        text(run, "conversation_id").to_owned(),
+    ))
+}
+
+/// The person's language, for what the server's words say in an answer.
+async fn language(client: &mut Client) -> Result<String> {
+    let me = client.get("/api/v1/me").await?;
+    Ok(text(&me["user"], "locale").to_owned())
+}
+
+/// The message, with what a pipe gives below it.
+fn whole(said: &str) -> Result<String> {
+    if std::io::stdin().is_terminal() {
+        return Ok(said.trim().to_owned());
+    }
+    let mut piped = String::new();
+    std::io::stdin()
+        .take(PIPED_BYTES + 1)
+        .read_to_string(&mut piped)
+        .context("what the pipe gives is not text: send it as a file with --file")?;
+    ensure!(
+        piped.len() as u64 <= PIPED_BYTES,
+        "that is a lot for a message: put it in a file and send it with --file"
+    );
+    Ok(joined(said, &piped))
+}
+
+fn joined(said: &str, piped: &str) -> String {
+    let (said, piped) = (said.trim(), piped.trim_end());
+    if said.is_empty() || piped.trim().is_empty() {
+        return format!("{said}{}", piped.trim());
+    }
+    // Longer than any fence inside.
+    let mut fence = "```".to_owned();
+    while piped.contains(&fence) {
+        fence.push('`');
+    }
+    format!("{said}\n\n{fence}\n{piped}\n{fence}")
+}
+
+fn code(end: End) -> u8 {
+    match end {
+        End::Done => 0,
+        End::Failed => FAILED,
+        End::Waits => WAITS,
+        End::Left => LEFT,
+    }
+}
+
+/// Follows a request to its end, and says what is left to do.
+pub async fn watch(client: &mut Client, id: &str, steps: bool, out: Out) -> Result<u8> {
+    let locale = language(client).await?;
+    let look = Look {
+        ink: out.ink,
+        locale: &locale,
+        steps: steps && !out.json,
+        quiet: out.json,
+    };
+    let (run, end) = follow(client, id, &look).await?;
+    if out.json {
+        println!(
+            "{}",
+            json_text(&json!({ "run_id": id, "status": run.status, "text": run.text, "error": run.error }))
+        );
+    }
+    let short = things::tail(id);
+    match end {
+        End::Left => eprintln!(
+            "\nIt goes on without this terminal. To come back to it: bragnan requests follow {short}"
+        ),
+        End::Waits if run.status == "paused" => eprintln!("It is paused: bragnan requests resume {short}"),
+        End::Waits => eprintln!("It waits for your answer: bragnan inbox --answer"),
+        End::Done | End::Failed => {}
+    }
+    Ok(code(end))
+}
+
+pub async fn once(client: &mut Client, said: &str, with: &With, detach: bool, out: Out) -> Result<u8> {
+    let message = whole(said)?;
+    ensure!(
+        !message.is_empty(),
+        "say what you want, such as: bragnan ask \"What is on today?\""
+    );
+    let (id, _) = say(client, &message, with, None).await?;
+    if detach {
+        out.done(
+            &json!({ "run_id": id }),
+            &format!("Asked. Its answer: bragnan requests follow {}", things::tail(&id)),
+        );
+        return Ok(0);
+    }
+    watch(client, &id, std::io::stderr().is_terminal(), out).await
+}
+
+// ── A conversation ──────────────────────────────────────────────────────────
+
+const HELP: &str = "\
+/new            the next message starts a new topic
+/topic <name>   talk about this topic; without a name, let your assistant choose
+/attach <file>  send a file of this computer with the next message
+/model <name>   the model of the next messages; without a name, your usual one
+/deep           the next message is a deep research
+/stop           stop the last request
+/open [screen]  open the app, or one of its screens
+/quit           leave (Ctrl+D). Requests go on without this terminal
+Alone, the number of a proposed answer sends it. A \\ at the end of a line goes on to the next.";
+
+/// What a line typed in a conversation is.
+#[derive(Debug, PartialEq, Eq)]
+enum Line<'a> {
+    Nothing,
+    Order(&'a str, &'a str),
+    Say(String),
+}
+
+fn read<'a>(line: &'a str, proposed: &[String]) -> Line<'a> {
+    let line = line.trim();
+    if line.is_empty() {
+        return Line::Nothing;
+    }
+    // A path or a fraction is a message: an order is one word of letters.
+    if let Some(order) = line.strip_prefix('/') {
+        let (name, rest) = order.split_once(char::is_whitespace).unwrap_or((order, ""));
+        if !name.is_empty() && name.chars().all(|c| c.is_ascii_alphabetic()) {
+            return Line::Order(name, rest.trim());
+        }
+    }
+    let number = line.parse::<usize>().ok().and_then(|n| n.checked_sub(1));
+    Line::Say(
+        number
+            .and_then(|n| proposed.get(n))
+            .cloned()
+            .unwrap_or_else(|| line.to_owned()),
+    )
+}
+
+struct Chat {
+    with: With,
+    locale: String,
+    conversation: Option<String>,
+    last: Option<String>,
+    proposed: Vec<String>,
+}
+
+impl Chat {
+    /// False to leave.
+    async fn order(&mut self, client: &mut Client, name: &str, rest: &str, ink: Ink) -> Result<bool> {
+        let said = |text: &str| eprintln!("{}", ink.quiet(text));
+        match name {
+            "quit" | "exit" | "q" => return Ok(false),
+            "help" => said(HELP),
+            "new" => {
+                self.with.new = true;
+                self.with.topic = None;
+                said("The next message starts a new topic.");
+            }
+            "topic" if rest.is_empty() => {
+                self.with.topic = None;
+                said("Your assistant files your messages itself.");
+            }
+            "topic" => {
+                let (id, title) = topic(client, rest).await?;
+                self.with.topic = Some(id);
+                self.with.new = false;
+                said(&format!("About “{title}”."));
+            }
+            "attach" => {
+                let path = Path::new(rest);
+                ensure!(path.is_file(), "no such file: {}", clean(rest));
+                self.with.files.push(path.to_owned());
+                said("It goes with your next message.");
+            }
+            "model" if rest.is_empty() => {
+                self.with.model = None;
+                said("Your usual model.");
+            }
+            "model" => {
+                let chosen = model(client, rest).await?;
+                self.with.model = Some(text(&chosen, "model").to_owned());
+                said(&format!(
+                    "{} answers the next messages.",
+                    clean(text(&chosen, "model"))
+                ));
+            }
+            "deep" => {
+                self.with.deep = true;
+                said("The next message is a deep research.");
+            }
+            "stop" => {
+                let id = self.last.as_deref().context("nothing was asked here yet")?;
+                client
+                    .call(Method::POST, &format!("/api/v1/runs/{}/cancel", part(id)), None)
+                    .await?;
+                said("Stopped.");
+            }
+            "open" => {
+                let url = format!("{}{}", client.site(), places::address(rest)?);
+                if !places::open(&url)? {
+                    said(&url);
+                }
+            }
+            _ => bail!("no such order: /help lists them"),
+        }
+        Ok(true)
+    }
+
+    async fn message(&mut self, client: &mut Client, message: &str, ink: Ink) -> Result<()> {
+        let (id, conversation) = say(client, message, &self.with, self.conversation.as_deref()).await?;
+        self.conversation = Some(conversation);
+        self.last = Some(id.clone());
+        // These were for one message.
+        self.with.files.clear();
+        (self.with.new, self.with.deep) = (false, false);
+        let look = Look {
+            ink,
+            locale: &self.locale,
+            steps: true,
+            quiet: false,
+        };
+        let (run, end): (Run, End) = follow(client, &id, &look).await?;
+        self.proposed = choices(&run.text, &self.locale);
+        match end {
+            End::Left => eprintln!("\n{}", ink.quiet("It goes on. /stop stops it.")),
+            End::Waits => eprintln!("{}", ink.quiet("It waits for you: bragnan inbox --answer")),
+            End::Done | End::Failed => {}
+        }
+        Ok(())
+    }
+}
+
+pub async fn chat(client: &mut Client, store: &Store, with: With, ink: Ink) -> Result<()> {
+    ensure!(
+        ask::someone(),
+        "a conversation needs a terminal: in a script, use `bragnan ask`"
+    );
+    let mut chat = Chat {
+        locale: language(client).await?,
+        with,
+        conversation: None,
+        last: None,
+        proposed: Vec::new(),
+    };
+    if let Some(said) = chat.with.topic.take() {
+        chat.with.topic = Some(topic(client, &said).await?.0);
+    }
+    eprintln!(
+        "{}",
+        ink.quiet(&format!(
+            "{}: /help lists what you can do, Ctrl+D leaves.",
+            client.site()
+        ))
+    );
+    let mut editor = rustyline::DefaultEditor::new()?;
+    let history = store.history();
+    if !history.exists() {
+        private().open(&history).ok();
+    }
+    editor.load_history(&history).ok();
+    let mut before = String::new();
+    loop {
+        let prompt = if before.is_empty() { "› " } else { "… " };
+        let line = match tokio::task::block_in_place(|| editor.readline(prompt)) {
+            Ok(line) => line,
+            Err(ReadlineError::Interrupted) => {
+                before.clear();
+                continue;
+            }
+            Err(ReadlineError::Eof) => break,
+            Err(e) => return Err(e.into()),
+        };
+        if let Some(start) = line.strip_suffix('\\') {
+            before.push_str(start);
+            before.push('\n');
+            continue;
+        }
+        let line = std::mem::take(&mut before) + &line;
+        if !line.trim().is_empty() {
+            editor.add_history_entry(line.trim()).ok();
+            editor.append_history(&history).ok();
+        }
+        let done = match read(&line, &chat.proposed) {
+            Line::Nothing => Ok(true),
+            Line::Order(name, rest) => chat.order(client, name, rest, ink).await,
+            Line::Say(message) => {
+                let sent = chat.message(client, &message, ink).await;
+                println!();
+                sent.map(|()| true)
+            }
+        };
+        match done {
+            Ok(true) => {}
+            Ok(false) => break,
+            // What was refused leaves the conversation open; without a session there is none.
+            Err(e) if client.gone() => return Err(e),
+            Err(e) => {
+                let why = e
+                    .downcast_ref::<Refused>()
+                    .map_or_else(|| format!("{e:#}"), ToString::to_string);
+                eprintln!("{}", ink.warning(&clean(&why)));
+            }
+        }
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn what_a_pipe_gives_stays_apart() {
+        assert_eq!(joined("Why?", ""), "Why?");
+        assert_eq!(joined("", "a question\n"), "a question");
+        assert_eq!(joined("Why?", "error 1\n"), "Why?\n\n```\nerror 1\n```");
+        assert_eq!(joined("Why?", "```\nx\n```"), "Why?\n\n````\n```\nx\n```\n````");
+    }
+
+    #[test]
+    fn a_line_is_an_order_an_answer_or_a_message() {
+        let proposed = ["Red".to_owned(), "Blue".to_owned()];
+        assert_eq!(read(" /topic The trip ", &[]), Line::Order("topic", "The trip"));
+        assert_eq!(
+            read("/etc/hosts is odd", &[]),
+            Line::Say("/etc/hosts is odd".into())
+        );
+        assert_eq!(read("2", &proposed), Line::Say("Blue".into()));
+        assert_eq!(read("3", &proposed), Line::Say("3".into()));
+        assert_eq!(read("0", &proposed), Line::Say("0".into()));
+        assert_eq!(read("  ", &proposed), Line::Nothing);
+    }
+}

@@ -190,8 +190,17 @@ its OpenAPI document at `/api/openapi.json`. Personal API tokens let scripts act
 curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
 ```
 
-The typed TypeScript client is in [`packages/sdk`](packages/sdk). The `bragnan` command, inside
-the API container, covers what an operator needs: `doctor`, migrations, setup links, accounts,
+From a terminal of your computer, `bragnan` talks to your assistant, sends it what a pipe gives, answers its
+questions, and reaches your files, tasks and settings:
+
+```sh
+journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
+```
+
+See [Bragnan in a terminal](docs/guide/terminal.md).
+
+The typed TypeScript client is in [`packages/sdk`](packages/sdk). The `bragnan` command inside
+the API container is another one, and covers what an operator needs: `doctor`, migrations, setup links, accounts,
 background jobs, key rotation. See [The API](docs/reference/api.md) and
 [The bragnan command](docs/operations/cli.md).
 

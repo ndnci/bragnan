@@ -3876,7 +3876,7 @@
     "kinds": {
       "mobile": "Telefon",
       "extension": "Webbläsartillägg",
-      "cli": "Kommandorad"
+      "cli": "Terminal"
     },
     "label": "Namn (valfritt)",
     "labelHelp": "Visas i dina enheter tills enheten namnger sig själv.",
@@ -3884,9 +3884,10 @@
     "steps": {
       "mobile": "I Bragnan-appen, välj “Skanna koden” och skanna denna QR-kod, kontrollera sedan att appen visar samma instansnyckel.",
       "extension": "I Bragnan-tillägget, ange denna adress och koden, kontrollera sedan att den visar samma instansnyckel.",
-      "cli": "Från ditt skript eller verktyg, skicka koden till POST /api/v1/auth/pair (se API-referensen). Den får sina egna token."
+      "cli": "På din dator, kör detta kommando. Det kontrollerar nyckeln för denna server innan det skickar koden."
     },
     "qrAlt": "QR-kod för att para en enhet med denna Bragnan",
+    "install": "Bragnan-programmet finns inte på den datorn än? Guiden förklarar hur man installerar det på Linux och macOS.",
     "server": "Server",
     "code": "Engångskod",
     "copyCode": "Kopiera koden",

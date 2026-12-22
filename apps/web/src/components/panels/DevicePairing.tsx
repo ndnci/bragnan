@@ -7,12 +7,14 @@ import QRCode from "qrcode";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { useCancelPairing, useCreatePairing, usePairing, type NewDevicePairing } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
+import { Command } from "../Copy";
+import { GuideLink } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { useNotify } from "./ui";
 
 type Kind = "mobile" | "extension" | "cli";
 
-/** Pair a phone, browser extension or command line with a one-time code (B-013). */
+/** Pair a phone, browser extension or terminal with a one-time code (B-013). */
 export function DevicePairing() {
   const t = useTranslations("pairing");
   const [open, setOpen] = useState(false);
@@ -125,6 +127,7 @@ function Waiting({
   const left = useSecondsLeft(created.pairing.expires_at);
   const done = Boolean(status.data?.consumed_at);
   const expired = left === 0;
+  const terminal = created.pairing.kind === "cli";
 
   useEffect(() => {
     if (done || expired) onEnded();
@@ -162,8 +165,15 @@ function Waiting({
       ) : (
         <>
           <p className="m-0 text-sm text-ink">{t(`steps.${created.pairing.kind as Kind}`)}</p>
+          {terminal && (
+            <>
+              <Command>{`bragnan pair '${created.link}'`}</Command>
+              <p className="m-0 text-xs text-muted">{t("install")}</p>
+              <GuideLink page="docs/guide/terminal#install-it" />
+            </>
+          )}
           <div className="flex flex-wrap items-start gap-4">
-            {qr && (
+            {qr && !terminal && (
               // A data URL generated in the browser; nothing is fetched.
               // eslint-disable-next-line @next/next/no-img-element
               <img src={qr} alt={t("qrAlt")} width={200} height={200} className="rounded-lg bg-white" />

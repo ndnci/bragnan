@@ -3876,7 +3876,7 @@
     "kinds": {
       "mobile": "Telefon",
       "extension": "Brauzer genişləndirməsi",
-      "cli": "Komanda sətri"
+      "cli": "Terminal"
     },
     "label": "Ad (istəyə bağlı)",
     "labelHelp": "Cihaz özünü adlandırana qədər cihazlarınızda göstərilir.",
@@ -3884,9 +3884,10 @@
     "steps": {
       "mobile": "Bragnan tətbiqində “Kodu skan et” seçin və bu QR kodu skan edin, sonra tətbiqin eyni nüsxə açarını göstərdiyini yoxlayın.",
       "extension": "Bragnan genişləndirməsində bu ünvanı və kodu daxil edin, sonra eyni nüsxə açarını göstərdiyini yoxlayın.",
-      "cli": "Skriptinizdən və ya alətinizdən kodu POST /api/v1/auth/pair ünvanına göndərin (API istinadına baxın). Öz tokenlərini alır."
+      "cli": "Kompüterinizdə bu əmri işə salın. Kod göndərilməzdən əvvəl bu serverin açarını yoxlayır."
     },
     "qrAlt": "Bu Bragnan ilə cihazı qoşmaq üçün QR kodu",
+    "install": "Bragnan proqramı hələ o kompüterdə deyil? Təlimat Linux və macOS-da necə quraşdırılacağını izah edir.",
     "server": "Server",
     "code": "Birdəfəlik kod",
     "copyCode": "Kodu köçürün",

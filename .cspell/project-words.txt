@@ -251,6 +251,7 @@ iurl
 Jalr
 JBSWY
 jellyfin
+journalctl
 jsqr
 Jxpf
 kdevelop
@@ -461,6 +462,7 @@ RUSTSEC
 rustix
 rustls
 rustpython
+rustyline
 SAMEORIGIN
 Scaleway
 scancode

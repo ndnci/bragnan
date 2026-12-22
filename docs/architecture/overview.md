@@ -124,6 +124,7 @@ limits.
 | `crates/oauth` | OAuth connections: sign-in at email providers and MCP servers (discovery, registration, PKCE), sealed tokens, refresh with rotation, revocation |
 | `crates/evals` | Reproducible retrieval and memory evaluations |
 | `crates/api`, `crates/worker`, `crates/cli` | The three main binaries |
+| `crates/terminal` | The terminal client people install on their computer: the HTTP API and nothing else (ADR-0113) |
 | `apps/web` | Next.js client, Playwright end-to-end tests (`apps/web/e2e`) |
 | `packages/sdk`, `packages/i18n` | TypeScript SDK generated from OpenAPI; EN/FR/IT/ES/DE catalogues |
 | `sdk/rust`, `sdk/js`, `examples/apps` | App SDKs and example apps |

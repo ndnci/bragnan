@@ -3876,7 +3876,7 @@
     "kinds": {
       "mobile": "Telefoon",
       "extension": "Browser extensie",
-      "cli": "Opdrachtregel"
+      "cli": "Terminal"
     },
     "label": "Naam (optioneel)",
     "labelHelp": "Wordt getoond in uw apparaten totdat het apparaat zichzelf een naam geeft.",
@@ -3884,9 +3884,10 @@
     "steps": {
       "mobile": "Kies in de Bragnan-app 'Scan de code' en scan deze QR-code. Controleer vervolgens of de app dezelfde instantie-sleutel toont.",
       "extension": "Voer in de Bragnan-extensie dit adres en de code in. Controleer vervolgens of dezelfde instantie-sleutel wordt getoond.",
-      "cli": "Stuur vanuit uw script of tool de code naar POST /api/v1/auth/pair (zie de API-referentie). Het krijgt zijn eigen tokens."
+      "cli": "Voer dit commando uit op je computer. Het controleert de sleutel van deze server voordat het de code verzendt."
     },
     "qrAlt": "QR-code om een apparaat te koppelen aan deze Bragnan",
+    "install": "Het bragnan-programma staat nog niet op die computer? De handleiding legt uit hoe je het installeert, op Linux en macOS.",
     "server": "Server",
     "code": "Eenmalige code",
     "copyCode": "Kopieer de code",

@@ -2249,7 +2249,7 @@ test("security: two-step sign-in with an authenticator code, then off with a rec
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
-test("devices: pair a command-line client with a one-time code", async () => {
+test("devices: pair a terminal with a one-time code", async () => {
   await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Devices" }).click();
   const dialog = page.getByRole("dialog");
@@ -2257,13 +2257,17 @@ test("devices: pair a command-line client with a one-time code", async () => {
   const form = dialog.getByRole("form", { name: "Pair a device" });
   await form
     .locator("label")
-    .filter({ hasText: /^Command line$/ })
+    .filter({ hasText: /^Terminal$/ })
     .click();
   await form.getByRole("textbox", { name: "Name (optional)" }).fill("Backup script");
   await form.getByRole("button", { name: "Create a pairing code" }).click();
-  await expect(dialog.getByRole("img", { name: "QR code to pair a device with this Bragnan" })).toBeVisible();
   const code = (await dialog.getByTestId("pairing-code").textContent()) ?? "";
   expect(code).toMatch(/^bgp_/);
+  // Whole, to paste in a terminal, instead of a picture nothing there can scan.
+  await expect(dialog.getByText(`&code=${code}&`)).toHaveText(/^bragnan pair 'bragnan:\/\/pair\?url=.+'$/);
+  await expect(dialog.getByRole("img", { name: "QR code to pair a device with this Bragnan" })).toHaveCount(
+    0,
+  );
   await page.mouse.move(0, 0);
   await page.screenshot({ path: "e2e/.results/pairing.png" });
   const results = await (await still()).include('[role="dialog"]').analyze();

@@ -3876,7 +3876,7 @@
     "kinds": {
       "mobile": "Telefono",
       "extension": "Estensione del browser",
-      "cli": "Riga di comando"
+      "cli": "Terminale"
     },
     "label": "Nome (facoltativo)",
     "labelHelp": "Mostrato tra i tuoi dispositivi finché il dispositivo non si dà un nome.",
@@ -3884,9 +3884,10 @@
     "steps": {
       "mobile": "Nell'app Bragnan scegli «Scansiona il codice» e scansiona questo codice QR, poi controlla che l'app mostri la stessa chiave dell'istanza.",
       "extension": "Nell'estensione Bragnan inserisci questo indirizzo e il codice, poi controlla che mostri la stessa chiave dell'istanza.",
-      "cli": "Dal tuo script o strumento, invia il codice a POST /api/v1/auth/pair (vedi il riferimento dell'API). Riceve i propri token."
+      "cli": "Sul tuo computer, esegui questo comando. Controlla la chiave di questo server prima di inviare il codice."
     },
     "qrAlt": "Codice QR per associare un dispositivo a questo Bragnan",
+    "install": "Il programma bragnan non è ancora su quel computer? La guida spiega come installarlo su Linux e macOS.",
     "server": "Server",
     "code": "Codice monouso",
     "copyCode": "Copia il codice",
