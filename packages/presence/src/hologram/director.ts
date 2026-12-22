@@ -1,9 +1,17 @@
-import type { RunStep } from "@/lib/runStream";
 import { sceneOf, type Scene } from "./scenes";
 
+/** What is read of a step of a request; each app has more in its own. */
+export interface Step {
+  id: string;
+  /** `tool`, unless it says otherwise. */
+  kind?: string;
+  tool: string | null;
+  status: string;
+}
+
 /** An action under way that has a scene. */
-export interface Act {
-  step: RunStep;
+export interface Act<S extends Step = Step> {
+  step: S;
   scene: Scene;
 }
 
@@ -19,9 +27,9 @@ export const MOST = 3;
 const UNDER_WAY = ["pending", "running", "waiting_user"];
 
 /** What it is doing, one act per scene, the newest first. */
-export function actsOf(steps: readonly RunStep[]): Act[] {
-  const acts: Act[] = [];
-  for (const step of steps.toReversed()) {
+export function actsOf<S extends Step>(steps: readonly S[]): Act<S>[] {
+  const acts: Act<S>[] = [];
+  for (const step of [...steps].reverse()) {
     if (acts.length === MOST) break;
     if (!UNDER_WAY.includes(step.status)) continue;
     const scene = sceneOf(step);
@@ -31,13 +39,13 @@ export function actsOf(steps: readonly RunStep[]): Act[] {
 }
 
 /** Decides what is projected from what happens, which goes faster than one can look. */
-export class Director {
-  private on: readonly Act[] = [];
+export class Director<S extends Step = Step> {
+  private on: readonly Act<S>[] = [];
   private since = 0;
   private ended: number | null = null;
 
   /** What to show at `now` (milliseconds), and when to ask again if nothing happens before. */
-  next(acts: readonly Act[], over: boolean, now: number): { on: readonly Act[]; again: number | null } {
+  next(acts: readonly Act<S>[], over: boolean, now: number): { on: readonly Act<S>[]; again: number | null } {
     const held = this.since + HOLD_MS - now;
     if (acts.length > 0) {
       this.ended = null;

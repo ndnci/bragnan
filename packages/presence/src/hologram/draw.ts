@@ -1,10 +1,10 @@
 import type { Scene } from "./scenes";
-import { chance, during, HEIGHT, mix, WIDTH, type Pen } from "./pen";
+import { chance, during, HEIGHT, mix, WIDTH, type Pen, type Picture } from "./pen";
 
 /** What a scene knows besides the time: never what a tool returned, but pictures made or watched. */
 export interface Seen {
   /** The page the browser shows now, or the picture that was just made. */
-  picture: CanvasImageSource | null;
+  picture: Picture | null;
   /** Width over height of that picture. */
   ratio: number;
 }

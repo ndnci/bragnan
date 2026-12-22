@@ -32,12 +32,13 @@ import { useGrowSmoothly } from "@/lib/growSmoothly";
 import { takeFragment } from "@/lib/fragment";
 import { takeNext } from "@/lib/nextPage";
 import { HOME, routeOf, signInPath } from "@/lib/routes";
-import { NO_OPTIONS, type Private, type RequestOptions } from "@/lib/requestLimits";
+import { NO_OPTIONS, type RequestOptions } from "@bragnan/client/requestLimits";
+import type { Private } from "@/lib/requestLimits";
 import { useUi, type ShownRequest } from "@/lib/store";
 import { useSpeaking } from "@/lib/speaker";
 import { shownPresence, speechTopics } from "@/lib/speech";
-import { OrbSpin } from "@/lib/orbSpin";
-import { signalUniverse } from "@/lib/universe";
+import { OrbSpin } from "@bragnan/presence/orbSpin";
+import { signalUniverse } from "@bragnan/presence/universe";
 import { Composer, type OutgoingFile } from "./Composer";
 import { confirmAction } from "./Confirm";
 import { choicePlace } from "./composer/ModelPicker";
@@ -55,10 +56,10 @@ import { RequestPill } from "./requests/RequestPill";
 import { RequestRail } from "./requests/RequestRail";
 import { TopicNav } from "./requests/TopicNav";
 import { RunResult } from "./RunResult";
-import { Projection } from "./hologram/projection";
+import { makeProjection } from "./hologram/paper";
 import { Orb } from "./sphere/Orb";
 import { SphereSpeech, type Speech } from "./sphere/SphereSpeech";
-import { sphereTargets, stateColors } from "./sphere/states";
+import { sphereTargets, stateColors } from "@bragnan/presence/states";
 import { Universe } from "./universe/Universe";
 
 // Loaded on a first visit, or when reopened from Settings.
@@ -97,7 +98,7 @@ export function Presence({ opening }: { opening?: string }) {
   const orbButton = useRef<HTMLButtonElement>(null);
   const spin = useRef(new OrbSpin());
   // What the sphere projects above it while it works (ADR-0126), and where RunResult says it goes.
-  const [projection] = useState(() => new Projection());
+  const [projection] = useState(makeProjection);
   const [overhead, setOverhead] = useState<HTMLDivElement | null>(null);
   const theme = scheme === "light" ? "light" : "dark";
   const agent = useAgentReady();

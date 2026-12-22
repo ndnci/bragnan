@@ -1,6 +1,6 @@
 // Sample text in French, on purpose. cspell:ignore serveur
 import { describe, expect, it } from "vitest";
-import { providerKind, providerName } from "./providers";
+import { hasVoice, providerKind, providerName } from "./providers";
 
 const catalog = [
   { kind: "openrouter", label: "OpenRouter" },
@@ -49,5 +49,29 @@ describe("providerKind", () => {
   it("is null when it would repeat the name", () => {
     expect(providerKind({ label: "Personal", kind: "openrouter" }, catalog)).toBe("OpenRouter");
     expect(providerKind({ label: "OPENROUTER", kind: "openrouter" }, catalog)).toBeNull();
+  });
+});
+
+describe("hasVoice", () => {
+  const can = (transcription: boolean, speech: boolean) => ({ transcription, speech });
+  const kinds = [
+    { kind: "openai", capabilities: can(true, true) },
+    { kind: "anthropic", capabilities: can(false, false) },
+    { kind: "local_models", capabilities: can(true, false) },
+  ];
+  const provider = { kind: "openai", enabled: true, built_in: false, models: [] };
+
+  it("follows what the kind can do, once it is known", () => {
+    expect(hasVoice(provider, kinds)).toBe(true);
+    expect(hasVoice({ ...provider, kind: "anthropic" }, kinds)).toBe(false);
+    expect(hasVoice({ ...provider, enabled: false }, kinds)).toBe(false);
+    expect(hasVoice(provider, undefined)).toBe(false);
+  });
+
+  it("asks this server for an installed model that does it", () => {
+    const here = { ...provider, kind: "local_models", built_in: true };
+    expect(hasVoice(here, kinds)).toBe(false);
+    expect(hasVoice({ ...here, models: [{ uses: ["chat"] }] }, kinds)).toBe(false);
+    expect(hasVoice({ ...here, models: [{ uses: ["transcription"] }] }, kinds)).toBe(true);
   });
 });

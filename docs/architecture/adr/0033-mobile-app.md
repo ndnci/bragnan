@@ -81,7 +81,7 @@ Phones receive notifications through Expo's push service, which sends them on to
 
 ### Voice
 The app follows the person's voice setting (ADR-0031):
-- **System.** The keyboard's microphone dictates, and `expo-speech` reads answers aloud.
+- **System.** The phone's speech recognition dictates (ADR-0127), and `expo-speech` reads answers aloud.
 - **Local or provider.** The app records with `expo-audio` (AAC in MP4), sends the recording to
   `/voice/transcribe`, then deletes it. It plays the audio from `/voice/speak`.
 

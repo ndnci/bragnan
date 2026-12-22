@@ -9,6 +9,7 @@ import {
   emptyDraft,
   excess,
   insertAt,
+  pastedBetween,
   pasteOf,
   removeItem,
   uploadName,
@@ -21,6 +22,7 @@ const image = (name = "image.png", modified = 1, body = "x") =>
 const doc = (name: string, modified = 1) =>
   new File(["abc"], name, { type: "application/pdf", lastModified: modified });
 const imageLabel = (n: number) => `Pasted image ${n}`;
+const textFile = (name: string, text: string) => new File([text], name, { type: "text/plain" });
 const textLabel = (n: number) => `Pasted text ${n}`;
 
 describe("what a paste becomes", () => {
@@ -51,6 +53,20 @@ describe("what a paste becomes", () => {
   });
 });
 
+describe("a long text that comes at once in a field", () => {
+  const long = "é".repeat(LONG_PASTE + 1);
+  it("is told apart from what was there, wherever it came", () => {
+    expect(pastedBetween("Read this: ", `Read this: ${long}`)).toEqual({ text: long, rest: "Read this: " });
+    expect(pastedBetween("ab", `a${long}b`)).toEqual({ text: long, rest: "ab" });
+    expect(pastedBetween("", long)).toEqual({ text: long, rest: "" });
+  });
+  it("is not what a person types, nor a short paste", () => {
+    expect(pastedBetween("hell", "hello")).toBeNull();
+    expect(pastedBetween("", "x".repeat(LONG_PASTE))).toBeNull();
+    expect(pastedBetween(long, "")).toBeNull();
+  });
+});
+
 describe("the files of a draft", () => {
   it("numbers pictures from the clipboard, which are all called image.png", () => {
     let draft = addFiles(emptyDraft, [image()], imageLabel);
@@ -76,8 +92,8 @@ describe("the files of a draft", () => {
   });
 
   it("numbers long texts and gives them back whole", async () => {
-    let draft = addText(emptyDraft, "first", textLabel);
-    draft = addText(removeItem(draft, 0), "second", textLabel);
+    let draft = addText(emptyDraft, "first", textLabel, textFile);
+    draft = addText(removeItem(draft, 0), "second", textLabel, textFile);
     expect(draft.items.map((i) => [i.label, i.text])).toEqual([["Pasted text 2", "second"]]);
     expect(draft.items[0]!.file.name).toBe("Pasted text 2.txt");
     expect(await draft.items[0]!.file.text()).toBe("second");
@@ -85,7 +101,12 @@ describe("the files of a draft", () => {
 
   it("uploads pasted things under a name of their own", () => {
     const now = new Date(2026, 11, 7, 9, 5);
-    const draft = addText(addFiles(emptyDraft, [image(), doc("scan.pdf")], imageLabel), "words", textLabel);
+    const draft = addText(
+      addFiles(emptyDraft, [image(), doc("scan.pdf")], imageLabel),
+      "words",
+      textLabel,
+      textFile,
+    );
     expect(draft.items.map((i) => uploadName(i, now))).toEqual([
       "Pasted image 1 - 2026-12-07 09.05.png",
       "scan.pdf",
@@ -98,7 +119,7 @@ describe("the message", () => {
   const see = (label: string) => `See attachment “${label}”.`;
 
   it("refers to the texts kept aside, not to other files", () => {
-    const draft = addText(addFiles(emptyDraft, [doc("scan.pdf")], imageLabel), "words", textLabel);
+    const draft = addText(addFiles(emptyDraft, [doc("scan.pdf")], imageLabel), "words", textLabel, textFile);
     expect(withReferences(" Sum this up ", draft.items, see)).toBe(
       "Sum this up\n\nSee attachment “Pasted text 1”.",
     );

@@ -1,5 +1,3 @@
-import type { TOOL_GROUPS, ToolGroup } from "@/lib/tools";
-
 /** What the sphere can project of what Bragnan does (ADR-0126), each drawn in `draw.ts`. */
 export const SCENES = [
   "search",
@@ -36,13 +34,11 @@ export const SCENES = [
 ] as const;
 export type Scene = (typeof SCENES)[number];
 
-type Tool = (typeof TOOL_GROUPS)[ToolGroup][number];
-
 /**
  * The scene of each built-in tool; `null` for what is only thinking. A tool added without its line does
- * not compile.
+ * not compile (components/hologram/Hologram.tsx of the web app).
  */
-const OF_TOOL: Record<Tool, Scene | null> = {
+export const SCENE_OF_TOOL = {
   get_current_time: null,
   update_plan: null,
   delegate: "helpers",
@@ -171,10 +167,12 @@ const OF_TOOL: Record<Tool, Scene | null> = {
   app_catalog_search: "apps",
   app_catalog_install: "apps",
   app_draft_publish: "apps",
-};
+} as const satisfies Record<string, Scene | null>;
 
 /** The scene of a step; the tools that apps and MCP servers bring share one. */
-export function sceneOf(step: { kind: string; tool: string | null }): Scene | null {
-  if (step.kind !== "tool" || !step.tool) return null;
-  return step.tool in OF_TOOL ? OF_TOOL[step.tool as Tool] : "generic";
+export function sceneOf(step: { kind?: string; tool: string | null }): Scene | null {
+  if ((step.kind ?? "tool") !== "tool" || !step.tool) return null;
+  return Object.hasOwn(SCENE_OF_TOOL, step.tool)
+    ? SCENE_OF_TOOL[step.tool as keyof typeof SCENE_OF_TOOL]
+    : "generic";
 }

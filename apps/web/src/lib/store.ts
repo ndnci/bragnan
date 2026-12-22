@@ -1,6 +1,7 @@
 "use client";
 
-import type { NextModel } from "./modelChoice";
+import type { PresenceState } from "@bragnan/presence/states";
+import type { NextModel } from "@bragnan/client/modelChoice";
 import type { RequestCard } from "@bragnan/client/cards";
 import { create } from "zustand";
 import type { Private } from "./requestLimits";
@@ -20,20 +21,7 @@ import {
 import { panelOfSection, settingsTabs } from "./settingsTabs";
 
 /** Perceptible states of the presence sphere (spec §5). */
-export type PresenceState =
-  | "idle"
-  | "listening"
-  | "transcribing"
-  | "thinking"
-  | "working"
-  | "speaking"
-  | "waitingConfirmation"
-  | "humanControl"
-  | "offline"
-  | "error"
-  | "success"
-  /** No model is connected: it cannot answer yet (shown at rest, never in the demo). */
-  | "unconfigured";
+export type { PresenceState } from "@bragnan/presence/states";
 
 export type { PanelId } from "./routes";
 

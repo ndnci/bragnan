@@ -1,3 +1,5 @@
+import type { Schemas } from "@bragnan/sdk";
+
 type Named = { label: string; kind: string };
 type Catalog = { kind: string; label: string }[] | undefined;
 
@@ -24,4 +26,16 @@ export function providerName(p: Named, catalog: Catalog, thisServer = p.label): 
   const kind = providerKind(p, catalog);
   if (kind) return `${p.label} (${kind})`;
   return catalog?.find((c) => c.kind === p.kind)?.label ?? p.label;
+}
+
+/** Whether a provider can hear or speak, as its kind says; the one of this server, as its models say. */
+export function hasVoice(
+  p: Pick<Schemas["ProviderDto"], "kind" | "enabled" | "built_in"> & {
+    models: Pick<Schemas["ModelDto"], "uses">[];
+  },
+  catalog: { kind: string; capabilities: { transcription: boolean; speech: boolean } }[] | undefined,
+): boolean {
+  const can = catalog?.find((c) => c.kind === p.kind)?.capabilities;
+  if (!p.enabled || !(can?.transcription || can?.speech)) return false;
+  return !p.built_in || p.models.some((m) => m.uses?.some((u) => u === "transcription" || u === "speech"));
 }

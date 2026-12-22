@@ -27,7 +27,7 @@ import {
   type AutomationPreview,
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
-import { MICROS, toMicros } from "@/lib/money";
+import { MICROS, toMicros } from "@bragnan/client/money";
 import { DEFAULT_SIMPLE, fromRrule, toRrule, WEEKDAYS, type Simple, type Weekday } from "@/lib/schedule";
 import { useTimeZone, zonedParts, zonedToIso } from "@/lib/zoned";
 import { SubmitButton } from "../../Explain";

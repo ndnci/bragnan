@@ -3,12 +3,12 @@
 import { useTranslations } from "next-intl";
 import { useReducedMotion } from "@mantine/hooks";
 import { useId, useRef, type KeyboardEvent, type PointerEvent, type Ref, type RefObject } from "react";
-import type { OrbSpin } from "@/lib/orbSpin";
+import type { OrbSpin } from "@bragnan/presence/orbSpin";
 import type { Private } from "@/lib/requestLimits";
 import { useUi, type PresenceState } from "@/lib/store";
 import { useWebGL } from "@/lib/webgl";
 import { PrivateIcon } from "../PrivateIcon";
-import { sphereTargets, stateColors, type SphereTheme } from "./states";
+import { sphereTargets, stateColors, type SphereTheme } from "@bragnan/presence/states";
 
 /** Further than this, the hand turns the sphere; nearer, it was a click (pixels). */
 const DRAG_THRESHOLD = 6;

@@ -5,7 +5,7 @@ import { DisabledReason } from "@/components/Explain";
 import { IconPlayerStop } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import type { RequestHelper } from "@/lib/api";
-import { formatMoney } from "@/lib/money";
+import { formatMoney } from "@bragnan/client/money";
 import { moodOf } from "./corona";
 import { useHelperLine, useHelperName, useSpent } from "./words";
 

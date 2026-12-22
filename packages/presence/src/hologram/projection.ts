@@ -1,5 +1,5 @@
 import { DRAW, STILL, type Seen } from "./draw";
-import { HEIGHT, Pen, WIDTH, type Inks } from "./pen";
+import { HEIGHT, Pen, WIDTH, type Ink, type Inks } from "./pen";
 import type { Scene } from "./scenes";
 
 /** What is asked of the projection: the scene in front first. */
@@ -8,6 +8,14 @@ export interface Shown {
   seen: Seen;
   /** It waits for an answer: paler, and still. */
   waits: boolean;
+}
+
+/** A place on the screen, in its own pixels. */
+export interface Box {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
 }
 
 /** Seconds for the light to gather into a scene, and to let it go. */
@@ -51,9 +59,11 @@ export function drawScenes(pen: Pen, shown: readonly Scene[], t: number, seen: S
  * the 3D scene, which draws it. Outside React: it changes at every frame.
  */
 export class Projection {
-  /** Its place on the page. */
-  box: HTMLElement | null = null;
-  readonly canvas: HTMLCanvasElement | null;
+  /** Its place on the screen: an element of the page, or what answers as one. */
+  box: { getBoundingClientRect(): Box } | null = null;
+  readonly place = (box: { getBoundingClientRect(): Box } | null) => {
+    this.box = box;
+  };
   /** From 0, scattered, to 1, gathered. */
   form = 0;
   /** From 0, off, to 1. */
@@ -68,17 +78,13 @@ export class Projection {
   private wait = 0;
   private rate = RATE;
 
-  constructor() {
-    this.canvas = typeof document === "undefined" ? null : document.createElement("canvas");
-    if (!this.canvas) return;
-    this.canvas.width = WIDTH;
-    this.canvas.height = HEIGHT;
+  /** `paper`: what it draws on, WIDTH by HEIGHT; nothing is drawn without one. */
+  constructor(readonly paper: Ink | null) {
     this.ink("dark");
   }
 
   ink(theme: "dark" | "light") {
-    const c = this.canvas?.getContext("2d");
-    if (c) this.pen = new Pen(c, INKS[theme]);
+    if (this.paper) this.pen = new Pen(this.paper, INKS[theme]);
   }
 
   show(what: Shown | null) {

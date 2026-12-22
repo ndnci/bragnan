@@ -25,9 +25,45 @@ export const chance = (n: number) => {
   return x - Math.floor(x);
 };
 
+/** A picture each app knows how to put on its own canvas. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export type Picture = any;
+
+/**
+ * What the drawings ask of a canvas: that of a browser as it is, and that of the phone
+ * (apps/mobile/src/presence/ink.ts), which has only this.
+ */
+export interface Ink {
+  globalAlpha: number;
+  globalCompositeOperation: string;
+  // Only colours are given; a browser also has patterns to read back.
+  fillStyle: unknown;
+  strokeStyle: unknown;
+  lineWidth: number;
+  lineCap: "butt" | "round" | "square";
+  lineJoin: "bevel" | "miter" | "round";
+  save(): void;
+  restore(): void;
+  translate(x: number, y: number): void;
+  rotate(angle: number): void;
+  scale(x: number, y: number): void;
+  beginPath(): void;
+  closePath(): void;
+  moveTo(x: number, y: number): void;
+  lineTo(x: number, y: number): void;
+  arc(x: number, y: number, radius: number, from: number, to: number): void;
+  rect(x: number, y: number, w: number, h: number): void;
+  roundRect(x: number, y: number, w: number, h: number, radius: number): void;
+  fill(): void;
+  stroke(): void;
+  clip(): void;
+  clearRect(x: number, y: number, w: number, h: number): void;
+  drawImage(picture: Picture, x: number, y: number, w: number, h: number): void;
+}
+
 export class Pen {
   constructor(
-    readonly c: CanvasRenderingContext2D,
+    readonly c: Ink,
     readonly inks: Inks,
   ) {}
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyEvent, approvalBatches, emptyRun, isTerminal } from "./run";
+import { applyEvent, approvalBatches, emptyRun, isTerminal, presenceOf } from "./run";
 import { follow, SseParser, type StreamingFetch } from "./sse";
 
 describe("server-sent events", () => {
@@ -148,5 +148,40 @@ describe("run view", () => {
     expect(v).toMatchObject({ phase: "paused", limit: "request_budget" });
     v = applyEvent(v, "run.status", ev({ status: "queued" }));
     expect(v.limit).toBeNull();
+  });
+});
+
+describe("what the sphere shows of a request", () => {
+  const after = (...events: [name: string, payload: Record<string, unknown>][]) =>
+    presenceOf(
+      events.reduce(
+        (v, [name, payload]) =>
+          applyEvent(v, name, JSON.stringify(name === "message.delta" ? payload : { payload })),
+        emptyRun,
+      ),
+    );
+  const step = ["step.created", { step_id: "s", tool: "recall", status: "running" }] as const;
+  const asks = ["approval.requested", { approval_id: "a", tool: "send_email" }] as const;
+
+  it("thinks, works, then speaks", () => {
+    expect(after()).toBe("thinking");
+    expect(after([...step])).toBe("working");
+    expect(after([...step], ["step.updated", { step_id: "s", status: "succeeded" }])).toBe("thinking");
+    expect(after(["message.delta", { text: "Hello" }])).toBe("speaking");
+  });
+
+  it("waits for a decision before anything else", () => {
+    expect(after([...step], [...asks])).toBe("waitingConfirmation");
+    expect(after([...step], [...asks], ["approval.resolved", { approval_id: "a", status: "approved" }])).toBe(
+      "working",
+    );
+    expect(after(["run.status", { status: "waiting_user" }])).toBe("waitingConfirmation");
+  });
+
+  it("says how it ended", () => {
+    expect(after(["run.status", { status: "succeeded" }])).toBe("success");
+    expect(after(["run.status", { status: "failed" }])).toBe("error");
+    expect(after([...step], ["run.status", { status: "cancelled" }])).toBe("idle");
+    expect(after(["run.status", { status: "paused" }])).toBe("idle");
   });
 });

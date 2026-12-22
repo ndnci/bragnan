@@ -26,7 +26,7 @@ import { AnswerCard } from "./answer/AnswerCard";
 import { AnswerValues } from "./answer/context";
 import { HelperCorona } from "./helpers/HelperCorona";
 import { Hologram } from "./hologram/Hologram";
-import type { Projection } from "./hologram/projection";
+import type { Projection } from "@bragnan/presence/projection";
 import { Markdown } from "./Markdown";
 
 const LiveBrowser = dynamic(() => import("./LiveBrowser").then((m) => m.LiveBrowser));

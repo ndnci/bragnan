@@ -1,7 +1,7 @@
 import * as THREE from "three";
-import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import type { Private } from "@/lib/requestLimits";
+import type { Private } from "./states";
+import { lengthOf, pointsOf, spaced } from "./strokes";
 
 /** The strokes of `PrivateIcon` ("spy" and "ghost-2" of Tabler Icons, MIT), on their grid of 24. */
 const STROKES: Record<Private, readonly string[]> = {
@@ -35,27 +35,25 @@ export function inside(x: number, y: number): [number, number, number] {
 
 /** The icon of a private request in relief: each stroke is a round bar with round ends. */
 export function markGeometry(how: Private): THREE.BufferGeometry {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg">${STROKES[how].map((d) => `<path d="${d}"/>`).join("")}</svg>`;
   const parts: THREE.BufferGeometry[] = [];
   const ball = (at: THREE.Vector3, size: number) =>
     parts.push(new THREE.SphereGeometry(size, 14, 10).translate(at.x, at.y, at.z));
-  for (const shape of new SVGLoader().parse(svg).paths) {
-    for (const stroke of shape.subPaths) {
-      const length = stroke.getLength();
-      const points = stroke
-        .getSpacedPoints(Math.max(1, Math.ceil(length / 0.3)))
-        .map((p) => new THREE.Vector3(...inside(p.x, p.y)));
-      // A dot is a stroke with no length: the eyes.
-      if (length < 0.1) {
-        ball(points[0]!, THICKNESS * 1.5);
-        continue;
-      }
-      const closed = points[0]!.distanceTo(points.at(-1)!) < 0.01;
-      if (closed) points.pop();
-      const line = new THREE.CatmullRomCurve3(points, closed, "centripetal");
-      parts.push(new THREE.TubeGeometry(line, points.length * 2, THICKNESS, 10, closed));
-      if (!closed) for (const end of [points[0]!, points.at(-1)!]) ball(end, THICKNESS);
+  for (const d of STROKES[how]) {
+    const stroke = pointsOf(d);
+    const length = lengthOf(stroke);
+    const points = spaced(stroke, Math.max(1, Math.ceil(length / 0.3))).map(
+      ([x, y]) => new THREE.Vector3(...inside(x, y)),
+    );
+    // A dot is a stroke with no length: the eyes.
+    if (length < 0.1) {
+      ball(points[0]!, THICKNESS * 1.5);
+      continue;
     }
+    const closed = points[0]!.distanceTo(points.at(-1)!) < 0.01;
+    if (closed) points.pop();
+    const line = new THREE.CatmullRomCurve3(points, closed, "centripetal");
+    parts.push(new THREE.TubeGeometry(line, points.length * 2, THICKNESS, 10, closed));
+    if (!closed) for (const end of [points[0]!, points.at(-1)!]) ball(end, THICKNESS);
   }
   const whole = mergeGeometries(parts);
   for (const part of parts) part.dispose();

@@ -1,19 +1,15 @@
 import { describe, expect, it } from "vitest";
-import type { RunStep } from "@/lib/runStream";
-import { actsOf, Director, HOLD_MS, LINGER_MS, LAST_MS, type Act } from "./director";
+import { actsOf, Director, HOLD_MS, LINGER_MS, LAST_MS, type Act, type Step } from "./director";
 import { DRAW, STILL } from "./draw";
-import { HEIGHT, Pen, WIDTH } from "./pen";
+import { HEIGHT, Pen, WIDTH, type Ink } from "./pen";
 import { drawScenes, INKS } from "./projection";
 import { SCENES, sceneOf, type Scene } from "./scenes";
 
-const step = (tool: string | null, status = "running", kind = "tool"): RunStep => ({
+const step = (tool: string | null, status = "running", kind = "tool"): Step => ({
   id: `${tool}`,
   kind,
-  title: "",
   tool,
   status,
-  summary: null,
-  subject: null,
 });
 const act = (scene: Scene): Act => ({ scene, step: step(scene) });
 
@@ -33,7 +29,7 @@ function paper() {
       return true;
     },
   });
-  return { asked, pen: new Pen(c as unknown as CanvasRenderingContext2D, INKS.dark) };
+  return { asked, pen: new Pen(c as unknown as Ink, INKS.dark) };
 }
 
 describe("the scene of an action", () => {

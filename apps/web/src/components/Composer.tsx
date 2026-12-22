@@ -28,7 +28,7 @@ import {
 import { flushSync } from "react-dom";
 import { useCan } from "@/lib/access";
 import { useModelChoice, useVoiceSettings, type RecentRequest } from "@/lib/api";
-import { activeChoice, stillChoosable } from "@/lib/modelChoice";
+import { activeChoice, stillChoosable } from "@bragnan/client/modelChoice";
 import {
   addFiles,
   addText,
@@ -43,9 +43,10 @@ import {
   withReferences,
   type Draft,
   type DraftItem,
-} from "@/lib/draft";
+} from "@bragnan/client/draft";
 import { keepMessage, keptMessage } from "@/lib/fileDrafts";
-import { NO_OPTIONS, type Private, type RequestOptions } from "@/lib/requestLimits";
+import { NO_OPTIONS, type RequestOptions } from "@bragnan/client/requestLimits";
+import type { Private } from "@/lib/requestLimits";
 import { speaker, useSpeaking } from "@/lib/speaker";
 import { useUi } from "@/lib/store";
 import { Attachments } from "./composer/Attachments";
@@ -64,6 +65,8 @@ import { DisabledReason } from "./Explain";
 import { FormModal } from "./FormModal";
 import { RequestLimitsForm } from "./run/RequestLimits";
 import { RecentRequests } from "./RecentRequests";
+
+const textFile = (name: string, text: string) => new File([text], name, { type: "text/plain" });
 
 /** A file ready to be uploaded: the name it gets in Files, and the one the message shows. */
 export interface OutgoingFile {
@@ -222,7 +225,7 @@ export function Composer({
     setDraft((d) =>
       paste.kind === "files"
         ? addFiles(d, paste.files, (n) => t("attachments.pastedImage", { n }))
-        : addText(d, paste.text, (n) => t("attachments.pastedText", { n })),
+        : addText(d, paste.text, (n) => t("attachments.pastedText", { n }), textFile),
     );
   };
 

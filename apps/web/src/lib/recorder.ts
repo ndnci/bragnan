@@ -4,15 +4,9 @@
  * after, so the browser's indicator goes off. Nothing is kept here.
  */
 
+import { Listener } from "@bragnan/client/listening";
 import { MicrophoneError, openMeter, openMicrophone, type Meter } from "./microphone";
 import { recorderMime } from "./voice";
-import { SILENCE_LEVEL } from "./waveform";
-
-const SPEECH_LEVEL = 0.04;
-const PAUSE_MS = 1500;
-const NOTHING_HEARD_MS = 8000;
-/** Five minutes: a server without a graphics card still turns them into text in time. */
-const MAX_MS = 300_000;
 
 export interface Recording {
   /** Stops and hands over what was recorded. */
@@ -54,26 +48,14 @@ export async function record(
     throw new MicrophoneError("unavailable");
   }
   const parts: Blob[] = [];
-  let heard = false;
   let cancelled = false;
   let manual = false;
   let finished = false;
-  const started = performance.now();
-  let lastSound = started;
+  const listener = new Listener(performance.now(), pauses);
 
   // Listening for speech and pauses.
   const timer = window.setInterval(() => {
-    const l = meter.level();
-    const now = performance.now();
-    if (l > SPEECH_LEVEL) heard = true;
-    if (l > SILENCE_LEVEL) lastSound = now;
-    if (
-      now - started > MAX_MS ||
-      (pauses && heard && now - lastSound > PAUSE_MS) ||
-      (pauses && !heard && now - started > NOTHING_HEARD_MS)
-    ) {
-      end(false, !pauses);
-    }
+    if (listener.over(meter.level(), performance.now())) end(false, !pauses);
   }, 100);
 
   const release = () => {
@@ -86,7 +68,7 @@ export async function record(
   };
   recorder.onstop = () => {
     release();
-    const keep = !cancelled && (heard || manual) && parts.length > 0;
+    const keep = !cancelled && (listener.heard || manual) && parts.length > 0;
     onDone(keep ? new Blob(parts, { type: mime.split(";")[0] }) : null);
   };
   const end = (cancel: boolean, byPerson: boolean) => {

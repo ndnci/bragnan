@@ -1,4 +1,21 @@
-import type { PresenceState } from "@/lib/store";
+/** What Bragnan is doing, as the sphere shows it. */
+export type PresenceState =
+  | "idle"
+  | "listening"
+  | "transcribing"
+  | "thinking"
+  | "working"
+  | "speaking"
+  | "waitingConfirmation"
+  | "humanControl"
+  | "offline"
+  | "error"
+  | "success"
+  /** No model is connected: it cannot answer yet (shown at rest, never in the demo). */
+  | "unconfigured";
+
+/** A private request: it reads what is known, or starts from nothing (ADR-0118). */
+export type Private = "with_memory" | "blank";
 
 /** Visual targets per presence state; the renderer eases uniforms toward them. */
 export interface SphereTarget {

@@ -113,6 +113,19 @@ export const emptyRun: RunView = {
 
 const terminal = new Set<RunPhase>(["succeeded", "failed", "cancelled"]);
 
+/** What a request looks like from outside, in the states of the sphere (@bragnan/presence/states). */
+export function presenceOf(
+  v: RunView,
+): "idle" | "thinking" | "working" | "speaking" | "waitingConfirmation" | "success" | "error" {
+  if (v.phase === "succeeded") return "success";
+  if (v.phase === "failed") return "error";
+  if (v.phase === "cancelled" || v.phase === "paused") return "idle";
+  if (v.phase === "waiting_user" || v.approvals.some((a) => a.status === "pending"))
+    return "waitingConfirmation";
+  if (v.steps.some((s) => s.status === "running")) return "working";
+  return v.text ? "speaking" : "thinking";
+}
+
 export function isTerminal(phase: RunPhase): boolean {
   return terminal.has(phase);
 }

@@ -18,7 +18,7 @@ import { CLOSED, useUi } from "./store";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { inboxKeys, keys, providerKeys } from "./queryKeys";
-import { providerName } from "./providers";
+import { providerName } from "@bragnan/client/providers";
 import { finished } from "./testDelivery";
 import { pollEvery } from "./embeddingModels";
 import { pollLocalModels, type LocalModelUse } from "./localModels";

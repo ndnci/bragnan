@@ -1,7 +1,16 @@
 /**
  * What a message being written carries besides its text: files picked, dropped or pasted, and long
- * pasted texts kept aside as text files. Pure functions, so they can be tested without a browser.
+ * pasted texts kept aside as text files. Pure functions, so they can be tested without a browser;
+ * the phone uses them too, with its own files.
  */
+
+/** What is read of a file: a browser's `File` has it, and so has what a phone picked. */
+export interface FileLike {
+  name: string;
+  type: string;
+  size: number;
+  lastModified: number;
+}
 
 /** Files one message takes (`MAX_ATTACHMENTS` in crates/agent/src/runs.rs). */
 export const MAX_ATTACHMENTS = 10;
@@ -10,27 +19,27 @@ export const MAX_CHARACTERS = 32_000;
 /** A pasted text longer than this becomes an attachment. */
 export const LONG_PASTE = 4_000;
 
-export interface DraftItem {
+export interface DraftItem<F extends FileLike = File> {
   /** Unique in the draft, whatever the file is called. */
   key: number;
   /** What people see, and how the message refers to a pasted text. */
   label: string;
-  file: File;
+  file: F;
   /** It had no name of its own: a pasted text, or a picture from the clipboard. */
   pasted: boolean;
   /** The contents of a pasted text, to put them back in the message. */
   text?: string;
 }
 
-export interface Draft {
-  items: DraftItem[];
+export interface Draft<F extends FileLike = File> {
+  items: DraftItem<F>[];
   /** Counters: a number is never given twice in a draft, even after removing an item. */
   keys: number;
   texts: number;
   images: number;
 }
 
-export const emptyDraft: Draft = { items: [], keys: 0, texts: 0, images: 0 };
+export const emptyDraft: Draft<never> = { items: [], keys: 0, texts: 0, images: 0 };
 
 /** Length as the server counts it: characters, not UTF-16 units (an emoji is one). */
 export function characters(text: string): number {
@@ -56,20 +65,35 @@ export function pasteOf(clip: { files: File[]; text: string; html: boolean }): P
   return characters(text) > LONG_PASTE ? { kind: "text", text } : null;
 }
 
-const isImage = (f: File) => f.type.startsWith("image/");
+/**
+ * The long text that came at once between two states of a field, which is how a phone sees a paste, and
+ * what is left without it; null when nothing that long came.
+ */
+export function pastedBetween(before: string, after: string): { text: string; rest: string } | null {
+  if (after.length - before.length <= LONG_PASTE) return null;
+  let start = 0;
+  while (start < before.length && before[start] === after[start]) start++;
+  let end = 0;
+  while (end < before.length - start && before.at(-1 - end) === after.at(-1 - end)) end++;
+  const text = after.slice(start, after.length - end);
+  if (characters(text) <= LONG_PASTE) return null;
+  return { text, rest: after.slice(0, start) + after.slice(after.length - end) };
+}
+
+const isImage = (f: FileLike) => f.type.startsWith("image/");
 /** The name browsers give to a picture that has none. */
-const isUnnamed = (f: File) => isImage(f) && /^(image|unknown|blob)?(\.\w+)?$/i.test(f.name);
+const isUnnamed = (f: FileLike) => isImage(f) && /^(image|unknown|blob)?(\.\w+)?$/i.test(f.name);
 
 /**
  * Adds files. The very same file added twice is kept once; pictures from the clipboard are all
  * called `image.png`, so each gets its own number and none is taken for another.
  */
-export function addFiles(
-  draft: Draft,
-  files: File[],
+export function addFiles<F extends FileLike>(
+  draft: Draft<F>,
+  files: readonly F[],
   /** Names a pasted picture; null for files picked or dropped, which keep their own names. */
   imageLabel: ((n: number) => string) | null,
-): Draft {
+): Draft<F> {
   const next = { ...draft, items: [...draft.items] };
   for (const file of files) {
     const unnamed = imageLabel !== null && isUnnamed(file);
@@ -91,9 +115,15 @@ export function addFiles(
 }
 
 /** Keeps a long pasted text aside, as a text file. */
-export function addText(draft: Draft, text: string, label: (n: number) => string): Draft {
+export function addText<F extends FileLike>(
+  draft: Draft<F>,
+  text: string,
+  label: (n: number) => string,
+  /** Makes the text file. */
+  make: (name: string, text: string) => F,
+): Draft<F> {
   const name = label(draft.texts + 1);
-  const file = new File([text], `${name}.txt`, { type: "text/plain" });
+  const file = make(`${name}.txt`, text);
   return {
     ...draft,
     keys: draft.keys + 1,
@@ -102,7 +132,7 @@ export function addText(draft: Draft, text: string, label: (n: number) => string
   };
 }
 
-export function removeItem(draft: Draft, key: number): Draft {
+export function removeItem<F extends FileLike>(draft: Draft<F>, key: number): Draft<F> {
   return { ...draft, items: draft.items.filter((i) => i.key !== key) };
 }
 
@@ -112,7 +142,7 @@ const two = (n: number) => String(n).padStart(2, "0");
  * The name a file gets in Files. Pasted things have no name of their own and their numbers start
  * again with each message: the date keeps "Pasted text 1" of today apart from yesterday's.
  */
-export function uploadName(item: DraftItem, now: Date): string {
+export function uploadName(item: DraftItem<FileLike>, now: Date): string {
   if (!item.pasted) return item.file.name;
   const ext = /\.\w+$/.exec(item.file.name)?.[0] ?? `.${item.file.type.split("/")[1] ?? "bin"}`;
   const day = `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
@@ -120,13 +150,17 @@ export function uploadName(item: DraftItem, now: Date): string {
 }
 
 /** The message as it is sent: the words, then a line for each text kept aside. */
-export function withReferences(text: string, items: DraftItem[], see: (label: string) => string): string {
+export function withReferences(
+  text: string,
+  items: DraftItem<FileLike>[],
+  see: (label: string) => string,
+): string {
   const refs = items.filter((i) => i.text !== undefined).map((i) => see(i.label));
   return [text.trim(), refs.join("\n")].filter(Boolean).join("\n\n");
 }
 
 /** How far over the limits a message is (0 when it fits). */
-export function excess(message: string, items: DraftItem[]): { characters: number; files: number } {
+export function excess(message: string, items: DraftItem<FileLike>[]): { characters: number; files: number } {
   return {
     characters: Math.max(0, characters(message) - MAX_CHARACTERS),
     files: Math.max(0, items.length - MAX_ATTACHMENTS),

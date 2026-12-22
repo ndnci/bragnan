@@ -17,6 +17,7 @@
     "@bragnan/client": "workspace:*",
     "@bragnan/demo": "workspace:*",
     "@bragnan/i18n": "workspace:*",
+    "@bragnan/presence": "workspace:*",
     "@bragnan/reference": "workspace:*",
     "@bragnan/sdk": "workspace:*",
     "@fontsource/stix-two-math": "5.3.1",

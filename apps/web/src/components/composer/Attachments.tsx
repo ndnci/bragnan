@@ -4,7 +4,7 @@ import { ActionIcon, Button, Loader, Tooltip } from "@mantine/core";
 import { IconEye, IconTextPlus, IconX } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { characters, viewOf, type DraftItem } from "@/lib/draft";
+import { characters, viewOf, type DraftItem } from "@bragnan/client/draft";
 import { DisabledReason } from "../Explain";
 import { FormModal } from "../FormModal";
 import { FileIcon } from "../panels/files/Rows";
