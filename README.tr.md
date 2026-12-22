@@ -1,4 +1,4 @@
-<!-- from b6e8d801cbc9 -->
+<!-- from ebd69c544405 -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
@@ -7,17 +7,42 @@
 </p>
 
 <p align="center">
-  <strong>Bir sohbet robotundan fazlası. Kendi zekânız.</strong><br>
-  Hafızası olan, dosyalar, görevler, e-posta, ses ve uygulamalarla çalışan, sizin seçtiğiniz dil modelleriyle kendi sunucunuzda çalışan özel bir asistan.
+  <strong>Başka bir sohbet robotu değil. Kendi zekânız.</strong><br>
+  Bellek, dosyalar, görevler, e-posta, ses ve uygulamalara sahip, sizin sunucunuzda çalışan ve seçtiğiniz dil modellerini kullanan özel bir asistan.
 </p>
 
-<!-- diller -->
+<!-- languages -->
+<p align="center">
+  <a href="README.md">English</a> ·
+  <a href="README.fr.md">Français</a> ·
+  <a href="README.es.md">Español</a> ·
+  <a href="README.it.md">Italiano</a> ·
+  <a href="README.de.md">Deutsch</a> ·
+  <a href="README.nl.md">Nederlands</a> ·
+  <a href="README.pt.md">Português</a> ·
+  <a href="README.sv.md">Svenska</a> ·
+  <a href="README.da.md">Dansk</a> ·
+  <a href="README.nb.md">Norsk bokmål</a> ·
+  <a href="README.fi.md">Suomi</a> ·
+  <a href="README.zh.md">中文</a> ·
+  <a href="README.ja.md">日本語</a> ·
+  <a href="README.ko.md">한국어</a> ·
+  <a href="README.ar.md">العربية</a> ·
+  <a href="README.hi.md">हिन्दी</a> ·
+  <a href="README.az.md">Azərbaycan</a> ·
+  <a href="README.hy.md">Հայերեն</a> ·
+  <a href="README.ka.md">ქართული</a> ·
+  <strong>Türkçe</strong> ·
+  <a href="README.ru.md">Русский</a> ·
+  <a href="README.uk.md">Українська</a>
+</p>
+<!-- /languages -->
 
 <p align="center">
   <a href="https://github.com/ndnci/bragnan/actions/workflows/ci.yml"><img src="https://github.com/ndnci/bragnan/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/ndnci/bragnan/releases"><img src="https://img.shields.io/github/v/release/ndnci/bragnan?include_prereleases&color=6d4fd8" alt="Sürüm"></a>
-  <a href="https://github.com/ndnci/bragnan/pkgs/container/bragnan-server"><img src="https://img.shields.io/badge/ghcr.io-ndnci%2Fbragnan--server-6d4fd8" alt="Kapsayıcı imajları"></a>
-  <a href="https://docs.bragnan.com"><img src="https://img.shields.io/badge/docs-docs.bragnan.com-6d4fd8" alt="Belgeler"></a>
+  <a href="https://github.com/ndnci/bragnan/pkgs/container/bragnan-server"><img src="https://img.shields.io/badge/ghcr.io-ndnci%2Fbragnan--server-6d4fd8" alt="Konteyner görüntüleri"></a>
+  <a href="https://docs.bragnan.com"><img src="https://img.shields.io/badge/docs-docs.bragnan.com-6d4fd8" alt="Dokümantasyon"></a>
   <a href="https://docs.bragnan.com/demo/"><img src="https://img.shields.io/badge/demo-try%20it-6d4fd8" alt="Demoyu deneyin"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-6d4fd8" alt="Apache-2.0 lisansı"></a>
 </p>
@@ -28,7 +53,13 @@
 
 ---
 
-Bragnan, kendi kendinize barındırdığınız bir asistandır. Sizin için önemli olan şeyleri hatırlar, dosyalarınız, görevleriniz, takviminiz ve e-postalarınızla çalışır ve dışarıda bir etkisi olacak herhangi bir işlem yapmadan önce size sorar. Docker ile bir Linux sunucusunda çalışır, verilerinizi PostgreSQL'inizde ve hacimlerinizde (volumes) tutar ve bağladığınız model sağlayıcılarıyla konuşur: kendi anahtarlarınızla barındırılanlar veya kendi donanımınızdaki Ollama. Sizinle veya örneğinizle ilgili hiçbir şeyi onu yapan kişilere göndermez.
+Bragnan, kendiniz barındırdığınız bir asistandır. Sizin için önemli olan şeyleri hatırlar, dosyalarınız,
+görevleriniz, takviminiz ve e-postalarınızla çalışır ve dışarıda bir etkisi olacak bir şey yapmadan önce size sorar. Bir
+Linux sunucusunda Docker ile çalışır, verilerinizi PostgreSQL'inizde ve birimlerinizde tutar ve
+bağladığınız model sağlayıcılarıyla konuşur: kendi anahtarlarınızla barındırılanlar veya kendi donanımınızdaki Ollama.
+Sizinle veya yaptıklarınızla ilgili hiçbir şeyi onu yapan kişilere göndermez. Sorduğunda izin verirseniz,
+haftada bir kez onlara bir kurulum daha olduğunu söyler: [rastgele bir sayı ve
+sürümü](docs/operations/install-count.md), başka hiçbir şey.
 
 <!-- from a87c3da18d78 -->
 ## Hızlı başlangıç
