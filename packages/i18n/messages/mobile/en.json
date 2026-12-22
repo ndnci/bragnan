@@ -234,7 +234,19 @@
     "empty": "No files here.",
     "root": "Files",
     "open": "Open {name}",
-    "size": "{size} · {date}"
+    "size": "{size} · {date}",
+    "edit": "Edit",
+    "editNamed": "Edit {name}",
+    "textOf": "Text of {name}",
+    "saved": "Saved as version {version}.",
+    "notUtf8": "This file is not written in UTF-8: editing it here would damage it.",
+    "leaveTitle": "Leave without saving?",
+    "leaveBody": "What you wrote since the last save is lost.",
+    "leave": "Leave",
+    "changedTitle": "This file has changed",
+    "changedBody": "A new version was saved since you opened it. Yours is not saved yet: take the new one, or save yours as the newest. Both stay in the versions of the file.",
+    "takeTheirs": "Take the new one",
+    "saveMine": "Save mine"
   },
   "memory": {
     "title": "Memory",

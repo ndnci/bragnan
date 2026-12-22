@@ -234,7 +234,19 @@
     "empty": "Nessun file qui.",
     "root": "File",
     "open": "Apri {name}",
-    "size": "{size} · {date}"
+    "size": "{size} · {date}",
+    "edit": "Modifica",
+    "editNamed": "Modifica {name}",
+    "textOf": "Testo di {name}",
+    "saved": "Salvato come versione {version}.",
+    "notUtf8": "Questo file non è scritto in UTF-8: modificarlo qui lo danneggerebbe.",
+    "leaveTitle": "Uscire senza salvare?",
+    "leaveBody": "Quello che hai scritto dall'ultimo salvataggio andrà perso.",
+    "leave": "Esci",
+    "changedTitle": "Questo file è cambiato",
+    "changedBody": "Una nuova versione è stata salvata da quando lo hai aperto. La tua non è ancora salvata: prendi la nuova, o salva la tua come più recente. Entrambe rimangono nelle versioni del file.",
+    "takeTheirs": "Prendi la nuova",
+    "saveMine": "Salva la mia"
   },
   "memory": {
     "title": "Memoria",

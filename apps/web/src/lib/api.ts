@@ -12,6 +12,7 @@ import {
 import { unsubscribe as unsubscribePush } from "./push";
 import { notifications } from "@mantine/notifications";
 import { HOME } from "./routes";
+import { forgetDrafts } from "./fileDrafts";
 import { forgetPositions } from "./scrollMemory";
 import { CLOSED, useUi } from "./store";
 import { useRouter } from "next/navigation";
@@ -106,6 +107,7 @@ export function useLogout() {
       qc.clear();
       notifications.clean();
       forgetPositions();
+      forgetDrafts();
       // The next person to sign in starts from a closed screen, not the previous one's panel: its
       // address goes too, or it would be where signing in leads.
       useUi.getState().go(HOME, { replace: true });
@@ -2931,7 +2933,14 @@ export function useRevokeFileLink() {
   );
 }
 
-export type UploadParams = { name: string; folder_id?: string; workspace_id?: string; replace?: string };
+export type UploadParams = {
+  name: string;
+  folder_id?: string;
+  workspace_id?: string;
+  replace?: string;
+  /** With `replace`: the version this one was written from; refused when there is another by now. */
+  base?: number;
+};
 
 function csrfToken(): string | undefined {
   const m = document.cookie.match(/(?:^|;\s*)bragnan_csrf=([^;]+)/);
@@ -2949,7 +2958,7 @@ export function uploadFile(
   signal?: AbortSignal,
 ): Promise<FileEntry> {
   const q = new URLSearchParams();
-  for (const [k, v] of Object.entries(params)) if (v) q.set(k, v);
+  for (const [k, v] of Object.entries(params)) if (v) q.set(k, String(v));
   return sendFile<FileEntry>(`/api/v1/files/upload?${q.toString()}`, file, onProgress, signal);
 }
 

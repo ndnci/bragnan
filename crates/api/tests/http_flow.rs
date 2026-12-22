@@ -1767,6 +1767,20 @@ async fn files_upload_download_share_and_storage_admin() {
     )
     .await;
     assert_eq!(s, StatusCode::CREATED, "{f}");
+    // Edited from the version before: the save is refused, and says why (ADR-0110).
+    let (s, _, e) = call(
+        &app,
+        put_bytes(
+            &format!("/api/v1/files/upload?name=x&replace={id}&base=1"),
+            b"mine",
+        ),
+    )
+    .await;
+    assert_eq!(
+        (s, &e["fields"][0]["code"]),
+        (StatusCode::CONFLICT, &json!("changed")),
+        "{e}"
+    );
     let (_, _, v) = call(&app, get(&format!("/api/v1/files/{id}/versions"))).await;
     assert_eq!(v.as_array().unwrap().len(), 2);
 

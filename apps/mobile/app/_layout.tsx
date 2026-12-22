@@ -84,6 +84,7 @@ function Navigation() {
         <Stack.Screen name="connect" options={{ title: t("connect.title") }} />
         <Stack.Screen name="memory" options={{ title: t("memory.title") }} />
         <Stack.Screen name="settings" options={{ title: t("settings.title") }} />
+        <Stack.Screen name="file/[id]" options={{ title: "" }} />
         <Stack.Screen name="subject/[id]" options={{ title: t("inbox.notifications") }} />
       </Stack>
     </>

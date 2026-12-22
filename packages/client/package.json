@@ -13,6 +13,7 @@
     "./views": "./src/views.ts",
     "./diagram": "./src/diagram.ts",
     "./diff": "./src/diff.ts",
+    "./edit": "./src/edit.ts",
     "./calendar": "./src/calendar.ts",
     "./chart": "./src/chart.ts",
     "./plot": "./src/plot.ts",

@@ -558,9 +558,16 @@ pub struct Upload {
     pub name: String,
     /// Upload a new version of this file instead of a new file.
     pub replace: Option<Uuid>,
+    /// The version the new one was written from: refused when the file has another one by now, so
+    /// that nobody erases what someone else just wrote without knowing.
+    pub base: Option<i32>,
     /// `{"source": "upload"}` by default.
     pub provenance: Option<Value>,
 }
+
+/// The largest text people and the assistant change in place, in bytes; past it, a file is changed
+/// on a computer and uploaded again.
+pub const MAX_EDIT_BYTES: i64 = 1024 * 1024;
 
 /// Limits applied to an upload.
 #[derive(Debug, Clone, Copy)]
@@ -570,6 +577,19 @@ pub struct Limits {
     /// chose in the interface comes first ([`scan::address`]). With one, new versions wait for it
     /// (`pending`); else they are `skipped`.
     pub scanning: bool,
+}
+
+/// The file has another version than the one a change was written from.
+fn changed_since(file: &File, base: Option<i32>) -> Result<(), Error> {
+    if base.is_none_or(|b| b == file.current_version) {
+        return Ok(());
+    }
+    let mut e = Error::new(ErrorKind::Conflict, "This file has changed since it was opened.");
+    e.fields.push(bragnan_core::error::FieldError {
+        field: "base".into(),
+        code: "changed".into(),
+    });
+    Err(e)
 }
 
 /// Stores a staged upload and records it. The staged file is left for the caller to discard.
@@ -603,6 +623,7 @@ pub async fn store_upload(
             if !f.can_edit || f.deleted_at.is_some() {
                 return Err(Error::forbidden());
             }
+            changed_since(&f, up.base)?;
             Some(f)
         }
         None => None,
@@ -673,6 +694,13 @@ async fn record(
     };
     let id = match target {
         Some(f) => {
+            // Two people saving at once wait for each other here, and the second one is told.
+            sqlx::query("SELECT 1 FROM files WHERE id = $1 FOR UPDATE")
+                .bind(f.id)
+                .execute(&mut *tx)
+                .await
+                .map_err(db_err)?;
+            changed_since(&get(&mut tx, f.id).await?, up.base)?;
             let next: i32 = sqlx::query_scalar(
                 "SELECT coalesce(max(version), 0) + 1 FROM file_versions WHERE file_id = $1",
             )
