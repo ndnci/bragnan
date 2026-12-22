@@ -8,6 +8,8 @@ export type RunPhase =
 
 export interface RunStep {
   id: string;
+  /** The tool it uses, whose name the app says in the person's language; `title` is in English. */
+  tool: string | null;
   title: string;
   status: string;
   summary: string | null;
@@ -15,12 +17,15 @@ export interface RunStep {
 
 export interface Approval {
   id: string;
+  tool: string | null;
   title: string;
   risk: "low" | "sensitive" | "critical";
   summary: string;
   canRemember: boolean;
   /** The site it wants to open, which can be accepted for the rest of the request. */
   site: string | null;
+  /** Why it asks although it may be allowed for good: what the request read could be steering it. */
+  reason: string | null;
   status: string;
 }
 
@@ -89,7 +94,14 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
       const id = str(p.step_id);
       if (!id || p.kind === "model" || v.steps.some((s) => s.id === id)) return v;
       const title = str(p.title) ?? str(p.tool) ?? "";
-      return { ...v, steps: [...v.steps, { id, title, status: str(p.status) ?? "running", summary: null }] };
+      const step = {
+        id,
+        tool: str(p.tool) ?? null,
+        title,
+        status: str(p.status) ?? "running",
+        summary: null,
+      };
+      return { ...v, steps: [...v.steps, step] };
     }
     case "step.updated": {
       const id = str(p.step_id);
@@ -111,11 +123,13 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
           ...v.approvals,
           {
             id,
+            tool: str(p.tool) ?? null,
             title: str(p.title) ?? str(p.tool) ?? "",
             risk,
             summary: str(p.summary) ?? "",
             canRemember: p.can_remember === true,
             site: str(p.site) ?? null,
+            reason: str(p.reason) ?? null,
             status: "pending",
           },
         ],

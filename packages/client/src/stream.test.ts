@@ -71,28 +71,40 @@ describe("run view", () => {
     v = applyEvent(v, "message.delta", JSON.stringify({ text: "Hello", whole: true }));
     expect(v.text).toBe("Hello");
     v = applyEvent(v, "step.created", ev("", { step_id: "m", kind: "model" }));
-    v = applyEvent(v, "step.created", ev("", { step_id: "s1", kind: "tool", title: "Add a task" }));
+    v = applyEvent(
+      v,
+      "step.created",
+      ev("", { step_id: "s1", kind: "tool", tool: "create_task", title: "Add a task" }),
+    );
     v = applyEvent(
       v,
       "step.updated",
       ev("", { step_id: "s1", status: "succeeded", summary: "Added “Milk”" }),
     );
     expect(v.steps).toEqual([
-      { id: "s1", title: "Add a task", status: "succeeded", summary: "Added “Milk”" },
+      { id: "s1", tool: "create_task", title: "Add a task", status: "succeeded", summary: "Added “Milk”" },
     ]);
     v = applyEvent(
       v,
       "approval.requested",
       ev("", {
         approval_id: "a1",
+        tool: "send_email",
         title: "Send an email",
         risk: "critical",
         summary: "To Bob",
         can_remember: false,
+        reason: "outside_content",
       }),
     );
     v = applyEvent(v, "approval.resolved", ev("", { approval_id: "a1", status: "approved" }));
-    expect(v.approvals[0]).toMatchObject({ id: "a1", risk: "critical", status: "approved" });
+    expect(v.approvals[0]).toMatchObject({
+      id: "a1",
+      tool: "send_email",
+      risk: "critical",
+      reason: "outside_content",
+      status: "approved",
+    });
     v = applyEvent(v, "message.created", ev("", { role: "user", content: "also this" }));
     expect(v.text).toBe("Hello");
     v = applyEvent(v, "message.created", ev("", { role: "assistant", content: "Hello, done." }));
