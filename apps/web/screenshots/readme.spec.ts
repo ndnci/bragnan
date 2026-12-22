@@ -421,7 +421,11 @@ test("the steps of a request", async () => {
     await expect(page.getByRole("dialog").getByText(demo.plan.recall!.title).first()).toBeVisible();
     // The plan at the top, then the map of what was done.
     const plan = page.getByRole("dialog").getByRole("region", { name: "Plan" });
-    await plan.evaluate((e) => e.scrollIntoView({ block: "start" }));
+    await plan.evaluate((e) => {
+      // Below the title of the window, which stays in place.
+      e.style.scrollMarginTop = "72px";
+      e.scrollIntoView({ block: "start" });
+    });
   });
 });
 
