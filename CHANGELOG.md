@@ -6,6 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.8.0 — 2026-12-22
+
 ### Apps
 - **Your assistant reviews the security of an app before you publish it.** It reads every file and says what could
   harm the people who install it: permissions the code does not need, data sent elsewhere, keys left in the code,
