@@ -6,6 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.8.1 — 2026-12-22
+
 ### Requests
 - **Stop stops at once**, even in the middle of an action, and the button says that it is stopping. It was only heard
   between two steps, so a request reading slow pages went on for minutes, and one whose server had restarted meanwhile
