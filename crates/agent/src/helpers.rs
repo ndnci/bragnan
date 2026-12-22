@@ -162,7 +162,7 @@ pub async fn of(tx: &mut Tx, id: Uuid, q: &Query) -> Result<Helpers, Error> {
     let numbered = "WITH h AS (
         SELECT r.id, row_number() OVER (ORDER BY r.created_at, r.id) AS number, r.goal, r.status::text AS status,
                r.cancel_requested, r.model, r.tokens_in + r.tokens_out AS tokens, r.cost_micros,
-               (extract(epoch FROM coalesce(r.finished_at, now()) - r.created_at) * 1000)::bigint AS elapsed_ms, r.error_message, r.created_at, r.finished_at
+               (extract(epoch FROM coalesce(r.finished_at, now()) - coalesce(r.started_at, r.created_at)) * 1000)::bigint AS elapsed_ms, r.error_message, r.created_at, r.finished_at
         FROM runs r WHERE r.parent_run_id = $1)";
     let fits = "($2::text[] IS NULL OR h.status = ANY ($2))
            AND ($3::text IS NULL OR strpos(lower(coalesce(h.goal, '')), $3) > 0)";

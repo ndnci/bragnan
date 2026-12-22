@@ -69,7 +69,8 @@ async fn activity_lists_runs_and_draws_one_with_its_helpers() {
     let delegate = steps::start(&db, me, step(StepKind::Delegate, "Ask a helper"))
         .await
         .unwrap();
-    let child = runs::create_child(&db, me, &run, delegate, Some("Read the guide"))
+    let asked = time::OffsetDateTime::now_utc();
+    let child = runs::create_child(&db, me, &run, delegate, Some("Read the guide"), asked)
         .await
         .unwrap();
     let child_step = steps::start(

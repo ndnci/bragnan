@@ -2897,8 +2897,11 @@ impl AgentLoop<'_> {
                 seen.push(action.clone());
                 planned.push((id, name, arguments, action, verdict, refused));
             }
-            let outcomes =
-                futures_util::future::join_all(planned.iter().map(|(id, name, arguments, _, _, refused)| {
+            // Helpers started together keep the order of their calls, whichever is written down first.
+            let asked = OffsetDateTime::now_utc();
+            let in_order = (0i64..).map(|i| asked + time::Duration::microseconds(i));
+            let outcomes = futures_util::future::join_all(planned.iter().zip(in_order).map(
+                |((id, name, arguments, _, _, refused), asked)| {
                     let slots = &slots;
                     let offered = &offered;
                     let later = &calls[at + group..];
@@ -2910,13 +2913,14 @@ impl AgentLoop<'_> {
                             }
                             None => {
                                 let _slot = slots.acquire().await.ok();
-                                self.run_call(run, offered, id, name, (*arguments).clone(), later)
+                                self.run_call(run, offered, id, name, (*arguments).clone(), later, asked)
                                     .await
                             }
                         }
                     }
-                }))
-                .await;
+                },
+            ))
+            .await;
             let mut held = None;
             let mut parked = false;
             for ((id, name, _, mut action, verdict, _), outcome) in planned.into_iter().zip(outcomes) {
@@ -3039,6 +3043,7 @@ impl AgentLoop<'_> {
         Ok(CallResult::Parked)
     }
 
+    #[allow(clippy::too_many_arguments)]
     async fn run_call(
         &self,
         run: &Run,
@@ -3047,6 +3052,7 @@ impl AgentLoop<'_> {
         name: &str,
         args: Value,
         later: &[(String, String, Value)],
+        asked: OffsetDateTime,
     ) -> Result<CallResult, JobError> {
         let registered = self.registry.get(name).cloned();
         let title = registered.as_ref().map_or("Unknown action", |t| t.def().title);
@@ -3281,7 +3287,7 @@ impl AgentLoop<'_> {
 
         if def.name == DELEGATE {
             // A helper that stopped where it is leaves its step running: it goes on from there.
-            return match self.delegate(run, step.id, offered, &args).await? {
+            return match self.delegate(run, step.id, offered, &args, asked).await? {
                 Ok((status, summary, record)) => {
                     self.finish_call(run, step.id, status, &summary, record).await
                 }
@@ -3620,6 +3626,7 @@ impl AgentLoop<'_> {
         step: uuid::Uuid,
         parent_offered: &BTreeSet<String>,
         args: &Value,
+        asked: OffsetDateTime,
     ) -> Result<Result<(StepStatus, String, ToolResultRecord), Option<StopRule>>, JobError> {
         if run.depth >= MAX_DEPTH {
             return Ok(Ok((
@@ -3662,7 +3669,7 @@ impl AgentLoop<'_> {
                 (child, false)
             }
             None => (
-                runs::create_child(self.db, self.scope, run, step, goal.as_deref())
+                runs::create_child(self.db, self.scope, run, step, goal.as_deref(), asked)
                     .await
                     .map_err(retry)?,
                 true,
