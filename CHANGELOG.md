@@ -46,6 +46,8 @@ its Conventional Commits.
 - **When Bragnan keeps asking for addresses because nothing lets it search the web, the card says so** and takes you to the setting.
 - An answer for a limited time no longer erases your own "Ask" rule for that action when it ends.
 
+## 0.8.1 — 2026-12-22
+
 ### Requests
 - **Stop stops at once**, even in the middle of an action, and the button says that it is stopping. It was only heard
   between two steps, so a request reading slow pages went on for minutes, and one whose server had restarted meanwhile
