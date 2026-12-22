@@ -1454,10 +1454,12 @@
       },
       "remember": "Husk dette svar",
       "once": "Denne gang",
+      "site": "{site}, for denne anmodning",
       "day": "I {$approvalHours} timer",
       "always": "Altid",
       "everyTime": "Kritiske handlinger spørger hver gang.",
       "outsideContent": "Spurgt fordi denne anmodning læste indhold fra ekstern kilde (en webside, en e-mail, en anden tjeneste), som kunne forsøge at styre Bragnan.",
+      "unknownAddress": "Spurgt, fordi denne anmodning læste indhold udefra, og ingen gav den denne adresse: hverken dig eller det, den læste. En adresse kan bære data ud.",
       "approve": "Tillad",
       "deny": "Afvis",
       "handover": {
@@ -6349,7 +6351,6 @@
     "save": "Kontroller og gem"
   },
   "server": {
-    "open": "Åbn Server for at installere det",
     "manager": {
       "none": "Denne installation har ingen manager: hver af disse dele tilføjes med en kommando, der køres på serveren i den mappe, hvor Bragnan blev installeret (/opt/bragnan, medmindre du valgte en anden).",
       "silent": "Manageren svarer ikke. Kontrollér, at dens container kører med denne kommando på serveren i den mappe, hvor Bragnan blev installeret:",
@@ -6475,7 +6476,8 @@
         "going_back": "Det startede ikke: går tilbage til den forrige version"
       },
       "mainDomain": "Gør {domain} til hoveddomænet"
-    }
+    },
+    "open": "Åbn Server for at installere det"
   },
   "avatar": {
     "change": "Skift billede",
@@ -8901,7 +8903,7 @@
         "warning": "En assistent kan tage fejl eller blive vildledt af, hvad den læser. Vælg denne tilstand, hvis alle her accepterer, at Bragnan handler, før de har set efter."
       }
     },
-    "keeps": "Den spørger stadig før betaling, brug af en hemmelighed fra vaulten, permanent sletning og afsendelse af noget efter læsning udefra. En administrator kan ændre den liste.",
+    "keeps": "Den spørger stadig før betaling, brug af en hemmelighed fra boksen, permanent sletning, og efter at have læst udefra, før den sender noget ud eller åbner en adresse, som ingen gav den. En administrator kan ændre den liste.",
     "opens": "Den åbner også internetadgang, browseren og værkstedet i kodesandkassen, hvor serveren har en.",
     "later": "Alt, hvad en tilstand indstiller, kan ændres senere i Administration, Autonomi.",
     "changes": {
@@ -8946,8 +8948,13 @@
       },
       "outside": {
         "label": "Sender noget ud efter at have læst udefra",
-        "help": "Når en anmodning har læst en webside, en e-mail eller en fil fra en anden, kræver afsendelse, offentliggørelse og installation først at spørge: sådant indhold kan forsøge at styre Bragnan.",
+        "help": "Når en anmodning har læst en webside, en e-mail eller en fil fra en anden, spørger sending, offentliggørelse og installation først: sådant indhold kan forsøge at styre Bragnan. Åbning af en adresse har sin egen linje nedenfor.",
         "risk": "Uden dette kan en side eller en e-mail, der styrer Bragnan, få den til at sende ud, hvad den ved, og ingen bliver spurgt først."
+      },
+      "open": {
+        "label": "Åbning af en adresse, som ingen gav den, efter at have læst udefra",
+        "help": "Når en anmodning har læst noget udefra, åbner Bragnan uden at spørge om de adresser, du skrev, og dem, den fandt i sine resultater. Den spørger om dem, den opfinder, og du kan acceptere en hel side for anmodningen.",
+        "risk": "Uden dette kan en side eller en e-mail, der styrer Bragnan, få den til at åbne en adresse, der bærer det, den ved, og ingen bliver spurgt først."
       }
     }
   },

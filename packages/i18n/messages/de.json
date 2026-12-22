@@ -1454,10 +1454,12 @@
       },
       "remember": "Diese Antwort merken",
       "once": "Dieses Mal",
+      "site": "{site}, für diese Anfrage",
       "day": "Für {$approvalHours} Stunden",
       "always": "Immer",
       "everyTime": "Kritische Aktionen fragen jedes Mal.",
       "outsideContent": "Nachgefragt, weil diese Anfrage Inhalte von außen gelesen hat (eine Webseite, eine E-Mail, einen anderen Dienst), die versuchen könnten, Bragnan zu lenken.",
+      "unknownAddress": "Gefragt, weil diese Anfrage Inhalte von außen gelesen hat und niemand ihr diese Adresse gegeben hat: weder du noch das, was sie gelesen hat. Eine Adresse kann Daten nach außen tragen.",
       "approve": "Erlauben",
       "deny": "Ablehnen",
       "handover": {
@@ -6349,7 +6351,6 @@
     "save": "Prüfen und speichern"
   },
   "server": {
-    "open": "„Server“ öffnen, um sie zu installieren",
     "manager": {
       "none": "Diese Installation hat keinen Manager: Jeder dieser Teile wird mit einem Befehl hinzugefügt, der auf dem Server in dem Ordner ausgeführt wird, in dem Bragnan installiert wurde (/opt/bragnan, sofern du keinen anderen gewählt hast).",
       "silent": "Der Manager antwortet nicht. Überprüfe, ob sein Container mit diesem Befehl auf dem Server in dem Ordner läuft, in dem Bragnan installiert wurde:",
@@ -6475,7 +6476,8 @@
         "going_back": "Sie ist nicht gestartet: zurück zur vorherigen Version"
       },
       "mainDomain": "{domain} zur Hauptdomain machen"
-    }
+    },
+    "open": "„Server“ öffnen, um sie zu installieren"
   },
   "avatar": {
     "change": "Bild ändern",
@@ -8901,7 +8903,7 @@
         "warning": "Ein Assistent kann falsch liegen oder durch das, was er liest, in die Irre geführt werden. Wähle diesen Modus, wenn alle hier akzeptieren, dass Bragnan handelt, bevor sie nachgesehen haben."
       }
     },
-    "keeps": "Es fragt dennoch vor dem Bezahlen, der Verwendung eines Tresorgeheimnisses, dem endgültigen Löschen und dem Senden von etwas nach dem Lesen von außen. Ein Administrator kann diese Liste ändern.",
+    "keeps": "Es fragt weiterhin vor dem Bezahlen, der Verwendung eines Tresorgeheimnisses, dem endgültigen Löschen und, nach dem Lesen von außen, vor dem Senden von etwas oder dem Öffnen einer Adresse, die niemand ihm gegeben hat. Ein Administrator kann diese Liste ändern.",
     "opens": "Es öffnet auch den Internetzugang, den Browser und die Werkstatt der Code-Sandbox, sofern der Server eine hat.",
     "later": "Alles, was ein Modus festlegt, kann später in Administration, Autonomie geändert werden.",
     "changes": {
@@ -8946,8 +8948,13 @@
       },
       "outside": {
         "label": "Etwas nach dem Lesen von außen senden",
-        "help": "Sobald eine Anfrage eine Webseite, eine E-Mail oder eine Datei von jemand anderem gelesen hat, fragen Senden, Veröffentlichen und Installieren zuerst: Solche Inhalte können versuchen, Bragnan zu lenken.",
+        "help": "Sobald eine Anfrage eine Webseite, eine E-Mail oder eine Datei von jemand anderem gelesen hat, wird vor dem Senden, Veröffentlichen und Installieren zuerst gefragt: Solche Inhalte können versuchen, Bragnan zu steuern. Das Öffnen einer Adresse hat eine eigene Zeile unten.",
         "risk": "Ohne dies kann eine Seite oder eine E-Mail, die Bragnan lenkt, dazu führen, dass es das, was es weiß, versendet, und niemand wird zuerst gefragt."
+      },
+      "open": {
+        "label": "Öffnen einer Adresse, die niemand ihm gegeben hat, nach dem Lesen von außen",
+        "help": "Sobald eine Anfrage etwas von außen gelesen hat, öffnet Bragnan ohne Nachfrage die Adressen, die du geschrieben hast, und diejenigen, die es in seinen Ergebnissen gefunden hat. Es fragt nach denjenigen, die es selbst erstellt, und du kannst eine ganze Website für die Anfrage freigeben.",
+        "risk": "Ohne dies kann eine Seite oder eine E-Mail, die Bragnan steuert, eine Adresse öffnen, die das trägt, was es weiß, und niemand wird zuerst gefragt."
       }
     }
   },

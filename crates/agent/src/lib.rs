@@ -25,6 +25,7 @@ pub mod embedding_models;
 pub mod events;
 pub mod executor;
 pub mod feature_requests;
+pub mod given;
 pub mod hub;
 pub mod imports;
 pub mod kits;

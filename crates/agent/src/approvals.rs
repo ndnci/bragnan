@@ -26,6 +26,25 @@ pub const EXPIRE_JOB_KIND: &str = "agent.approval_expire";
 /// Why an approval was asked beyond the tool's own rule: the request had read outside content
 /// before an outgoing action (ADR-0039).
 pub const OUTSIDE_CONTENT: &str = "outside_content";
+/// The same, before opening an address that neither the person nor what was read gave (ADR-0109).
+pub const UNKNOWN_ADDRESS: &str = "unknown_address";
+
+/// Why an approval is asked beyond the tool's own rule.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Reason {
+    OutsideContent,
+    /// Opening an address of this site.
+    UnknownAddress(String),
+}
+
+impl Reason {
+    fn as_str(&self) -> &'static str {
+        match self {
+            Reason::OutsideContent => OUTSIDE_CONTENT,
+            Reason::UnknownAddress(_) => UNKNOWN_ADDRESS,
+        }
+    }
+}
 
 #[derive(Debug, Clone, Serialize, sqlx::FromRow)]
 pub struct Approval {
@@ -39,8 +58,11 @@ pub struct Approval {
     pub arguments: Value,
     pub status: String,
     pub remember: Option<String>,
-    /// [`OUTSIDE_CONTENT`] when asked because of outside content; `None` for the tool's own rule.
+    /// [`OUTSIDE_CONTENT`] or [`UNKNOWN_ADDRESS`] when asked because of outside content; `None` for the
+    /// tool's own rule.
     pub reason: Option<String>,
+    /// The site of the address to open, for [`UNKNOWN_ADDRESS`].
+    pub site: Option<String>,
     #[serde(with = "time::serde::rfc3339")]
     pub expires_at: OffsetDateTime,
     #[serde(with = "time::serde::rfc3339::option")]
@@ -49,9 +71,17 @@ pub struct Approval {
     pub created_at: OffsetDateTime,
 }
 
+impl Approval {
+    /// Whether the answer may become a rule for the action. A critical one asks every time; one asked
+    /// because of what the request read would ask again whatever the rule.
+    pub fn can_remember(&self) -> bool {
+        self.risk != Risk::Critical.as_str() && self.reason.is_none()
+    }
+}
+
 const COLUMNS: &str =
     "id, run_id, step_id, tool, tool_call_id, risk, summary, arguments, status::text AS status,
-     remember, reason, expires_at, decided_at, created_at";
+     remember, reason, site, expires_at, decided_at, created_at";
 
 /// How long an approval answer counts for.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -59,6 +89,8 @@ const COLUMNS: &str =
 pub enum Remember {
     /// This call only.
     Once,
+    /// This site, for the rest of the request.
+    Site,
     /// Allow this tool without asking for 24 hours.
     Day,
     /// Allow this tool without asking until changed in My Bragnan → Permissions.
@@ -69,6 +101,7 @@ impl Remember {
     fn as_str(self) -> &'static str {
         match self {
             Remember::Once => "once",
+            Remember::Site => "site",
             Remember::Day => "day",
             Remember::Always => "always",
         }
@@ -141,14 +174,18 @@ pub async fn request(
     def: &ToolDef,
     call_id: &str,
     args: &Value,
-    reason: Option<&str>,
+    reason: Option<&Reason>,
     said: &Said,
 ) -> Result<Approval, Error> {
     let (summary, arguments) = describe(def, args, said);
+    let site = match reason {
+        Some(Reason::UnknownAddress(site)) => Some(site.as_str()),
+        _ => None,
+    };
     let expires_at = OffsetDateTime::now_utc() + APPROVAL_TTL;
     let approval = sqlx::query_as::<_, Approval>(sqlx::AssertSqlSafe(format!(
-        "INSERT INTO approvals (id, tenant_id, user_id, run_id, step_id, tool, tool_call_id, risk, summary, arguments, expires_at, reason)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) RETURNING {COLUMNS}"
+        "INSERT INTO approvals (id, tenant_id, user_id, run_id, step_id, tool, tool_call_id, risk, summary, arguments, expires_at, reason, site)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13) RETURNING {COLUMNS}"
     )))
     .bind(new_id())
     .bind(scope.tenant_id)
@@ -161,7 +198,8 @@ pub async fn request(
     .bind(&summary)
     .bind(&arguments)
     .bind(expires_at)
-    .bind(reason)
+    .bind(reason.map(Reason::as_str))
+    .bind(site)
     .fetch_one(&mut **tx)
     .await
     .map_err(db_err)?;
@@ -173,7 +211,7 @@ pub async fn request(
         EventType::ApprovalRequested,
         json!({ "approval_id": approval.id, "tool": def.name, "title": def.title, "risk": def.risk.as_str(),
                 "summary": summary, "expires_at": expires_at.unix_timestamp(),
-                "can_remember": def.risk != Risk::Critical, "reason": reason }),
+                "can_remember": approval.can_remember(), "reason": approval.reason, "site": site }),
     )
     .await?;
     notify_pending(tx, scope, &approval, def.title).await?;
@@ -311,6 +349,9 @@ pub async fn decide(
     if remember != Remember::Once && current.risk == Risk::Critical.as_str() {
         return Err(Error::field("remember", "critical_requires_approval"));
     }
+    if remember == Remember::Site && current.site.is_none() {
+        return Err(Error::field("remember", "invalid"));
+    }
     let status = if approve { "approved" } else { "denied" };
     let approval = sqlx::query_as::<_, Approval>(sqlx::AssertSqlSafe(format!(
         "UPDATE approvals SET status = $2::approval_status, remember = $3, decided_at = now()
@@ -322,7 +363,7 @@ pub async fn decide(
     .fetch_one(&mut *tx)
     .await
     .map_err(db_err)?;
-    if approve && remember != Remember::Once {
+    if approve && matches!(remember, Remember::Day | Remember::Always) {
         // Unknown tools (e.g. a removed plugin) get no lasting rule.
         if let Some(def) = def {
             let expires =

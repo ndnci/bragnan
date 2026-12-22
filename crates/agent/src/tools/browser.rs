@@ -42,6 +42,7 @@ use zeroize::Zeroizing;
 
 use crate::browser_recording as recording;
 use crate::browser_sessions::{self as sessions, Control, DriverError};
+use crate::given::site;
 use crate::purchases;
 
 use super::{Effect, Refusal, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
@@ -649,13 +650,6 @@ fn host(url: &str) -> String {
         .unwrap_or_else(|| "a page".into())
 }
 
-/// The site of an address, as compared by the outside-content rule (ADR-0039).
-fn site(url: &str) -> Option<String> {
-    url::Url::parse(url)
-        .ok()
-        .and_then(|u| u.host_str().map(str::to_ascii_lowercase))
-}
-
 fn place(r: &Value) -> String {
     let title = r["title"].as_str().unwrap_or_default();
     let url = r["url"].as_str().unwrap_or_default();
@@ -1215,6 +1209,10 @@ impl Tool for BrowserTool {
         })
     }
 
+    fn opens<'a>(&self, args: &'a Value) -> Option<&'a str> {
+        matches!(self.kind, Kind::Open).then(|| args["url"].as_str())?
+    }
+
     /// Opening a site the request already opened, or acting on a page of one, stays there.
     fn stays_on_site<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, bool> {
         Box::pin(async move {
@@ -1225,7 +1223,7 @@ impl Tool for BrowserTool {
                 return false;
             };
             let here = match self.kind {
-                Kind::Open => args["url"].as_str().and_then(site),
+                Kind::Open => args["url"].as_str().and_then(crate::given::site),
                 Kind::Act => row.current_host.clone(),
                 _ => None,
             };

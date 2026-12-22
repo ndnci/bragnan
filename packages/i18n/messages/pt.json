@@ -1454,10 +1454,12 @@
       },
       "remember": "Lembrar esta resposta",
       "once": "Desta vez",
+      "site": "{site}, para esta solicitação",
       "day": "Por {$approvalHours} horas",
       "always": "Sempre",
       "everyTime": "Ações críticas perguntam sempre.",
       "outsideContent": "Pergunta feita porque este pedido leu conteúdo externo (uma página web, um e-mail, outro serviço), o que poderia tentar orientar o Bragnan.",
+      "unknownAddress": "Perguntou-se porque esta solicitação leu conteúdo de fora, e ninguém deu a ela este endereço: nem o utilizador, nem o que ela leu. Um endereço pode transportar dados para fora.",
       "approve": "Permitir",
       "deny": "Recusar",
       "handover": {
@@ -6349,7 +6351,6 @@
     "save": "Verificar e guardar"
   },
   "server": {
-    "open": "Abrir Servidor para instalá-lo",
     "manager": {
       "none": "Esta instalação não tem gestor: cada uma destas partes é adicionada com um comando, executado no servidor na pasta onde o Bragnan foi instalado (/opt/bragnan, a menos que tenha escolhido outra).",
       "silent": "O gestor não responde. Verifique se o seu contentor está a executar este comando, no servidor, na pasta onde o Bragnan foi instalado:",
@@ -6475,7 +6476,8 @@
         "going_back": "Não iniciou: a voltar para a versão anterior"
       },
       "mainDomain": "Tornar {domain} o domínio principal"
-    }
+    },
+    "open": "Abrir Servidor para instalá-lo"
   },
   "avatar": {
     "change": "Alterar fotografia",
@@ -8901,7 +8903,7 @@
         "warning": "Um assistente pode errar ou ser enganado pelo que lê. Escolha este modo se todos aqui aceitam que o Bragnan aja antes de verificarem."
       }
     },
-    "keeps": "Ele ainda pergunta antes de pagar, usar um segredo do cofre, eliminar permanentemente e enviar algo após ler de fora. Um administrador pode alterar essa lista.",
+    "keeps": "Ainda pergunta antes de pagar, usar um segredo do cofre, eliminar permanentemente e, após ler de fora, antes de enviar algo ou abrir um endereço que ninguém deu a ela. Um administrador pode alterar essa lista.",
     "opens": "Ele também abre o acesso à internet, o navegador e a oficina da sandbox de código, onde o servidor tiver uma.",
     "later": "Tudo o que um modo define pode ser alterado posteriormente em Administração, Autonomia.",
     "changes": {
@@ -8946,8 +8948,13 @@
       },
       "outside": {
         "label": "Enviar algo após ler de fora",
-        "help": "Após uma solicitação ler uma página web, um e-mail ou um ficheiro de outra pessoa, enviar, publicar e instalar pedem permissão primeiro: esse conteúdo pode tentar direcionar o Bragnan.",
+        "help": "Depois de uma solicitação ter lido uma página da web, um e-mail ou um ficheiro de outra pessoa, enviar, publicar e instalar perguntam primeiro: tal conteúdo pode tentar direcionar o Bragnan. Abrir um endereço tem a sua própria linha abaixo.",
         "risk": "Sem isso, uma página ou um e-mail que direciona o Bragnan pode fazer com que ele envie o que sabe, e ninguém é consultado primeiro."
+      },
+      "open": {
+        "label": "Abrir um endereço que ninguém deu a ela, após ler de fora",
+        "help": "Depois de uma solicitação ter lido algo de fora, o Bragnan abre sem perguntar os endereços que o utilizador escreveu e aqueles que encontrou nos seus resultados. Ele pergunta pelos que ele inventa, e o utilizador pode aceitar um site inteiro para a solicitação.",
+        "risk": "Sem isso, uma página ou um e-mail que direciona o Bragnan pode fazê-lo abrir um endereço que carrega o que ele sabe, e ninguém é perguntado primeiro."
       }
     }
   },

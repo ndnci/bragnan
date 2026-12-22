@@ -1454,10 +1454,12 @@
       },
       "remember": "Husk dette svaret",
       "once": "Denne gangen",
+      "site": "{site}, for denne forespørselen",
       "day": "I {$approvalHours} timer",
       "always": "Alltid",
       "everyTime": "Kritiske handlinger spør hver gang.",
       "outsideContent": "Spurt fordi denne forespørselen leste innhold utenfra (en nettside, en e-post, en annen tjeneste), som kan prøve å styre Bragnan.",
+      "unknownAddress": "Spurt fordi denne forespørselen leste innhold utenfra, og ingen ga den denne adressen: verken du eller det den leste. En adresse kan bære data ut.",
       "approve": "Tillat",
       "deny": "Avslå",
       "handover": {
@@ -6349,7 +6351,6 @@
     "save": "Sjekk og lagre"
   },
   "server": {
-    "open": "Åpne Server for å installere det",
     "manager": {
       "none": "Denne installasjonen har ingen manager: hver av disse delene legges til med en kommando, kjørt på serveren i mappen der Bragnan ble installert (/opt/bragnan, med mindre du valgte en annen).",
       "silent": "Manageren svarer ikke. Sjekk at dens container kjører med denne kommandoen, på serveren, i mappen der Bragnan ble installert:",
@@ -6475,7 +6476,8 @@
         "going_back": "Det startet ikke: går tilbake til forrige versjon"
       },
       "mainDomain": "Gjør {domain} til hoveddomenet"
-    }
+    },
+    "open": "Åpne Server for å installere det"
   },
   "avatar": {
     "change": "Endre bilde",
@@ -8901,7 +8903,7 @@
         "warning": "En assistent kan ta feil, eller bli villedet av det den leser. Velg denne modusen hvis alle her aksepterer at Bragnan handler før de har sett."
       }
     },
-    "keeps": "Den spør fortsatt før betaling, bruk av en hemmelighet fra safen, sletting for godt, og sending av noe ut etter å ha lest utenfra. En administrator kan endre den listen.",
+    "keeps": "Den spør fortsatt før betaling, bruk av en hemmelighet fra hvelvet, sletting for godt, og etter å ha lest utenfra, før den sender noe ut eller åpner en adresse ingen ga den. En administrator kan endre den listen.",
     "opens": "Den åpner også internettilgang, nettleseren og verkstedet til kodesandkassen, der serveren har en.",
     "later": "Alt en modus setter kan endres senere i Administrasjon, Autonomi.",
     "changes": {
@@ -8946,8 +8948,13 @@
       },
       "outside": {
         "label": "Sende noe ut etter å ha lest fra utsiden",
-        "help": "Når en forespørsel har lest en nettside, en e-post eller en fil fra noen andre, spør sending, publisering og installering først: slikt innhold kan prøve å styre Bragnan.",
+        "help": "Når en forespørsel har lest en nettside, en e-post eller en fil fra noen andre, spør sending, publisering og installering først: slikt innhold kan prøve å styre Bragnan. Å åpne en adresse har sin egen linje nedenfor.",
         "risk": "Uten dette kan en side eller en e-post som styrer Bragnan få den til å sende ut det den vet, og ingen blir spurt først."
+      },
+      "open": {
+        "label": "Å åpne en adresse ingen ga den, etter å ha lest utenfra",
+        "help": "Når en forespørsel har lest noe utenfra, åpner Bragnan uten å spørre om adressene du skrev og de den fant i resultatene. Den spør om de den finner opp, og du kan godta et helt nettsted for forespørselen.",
+        "risk": "Uten dette kan en side eller en e-post som styrer Bragnan få den til å åpne en adresse som bærer det den vet, og ingen blir spurt først."
       }
     }
   },

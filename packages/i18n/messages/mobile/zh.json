@@ -180,6 +180,7 @@
   "approval": {
     "title": "允许：{title}？",
     "allow": "允许",
+    "site": "允许 {site} 用于此请求",
     "deny": "拒绝",
     "always": "始终允许",
     "critical": "关键操作每次询问。",

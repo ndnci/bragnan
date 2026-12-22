@@ -231,14 +231,19 @@ pub struct ApprovalDto {
     pub arguments: serde_json::Value,
     /// `pending`, `approved`, `denied`, `expired` or `cancelled`.
     pub status: String,
-    /// `once`, `day` or `always` once answered.
+    /// `once`, `site`, `day` or `always` once answered.
     pub remember: Option<String>,
-    /// False for critical tools: the answer counts for this call only.
+    /// False when the answer counts for this call only: critical tools, and what is asked because of
+    /// what the request read.
     pub can_remember: bool,
     /// `outside_content` when asked because the request had read outside content (a web page, an
     /// email, another service's answer) before this outgoing action, though the person's rules
-    /// would have let it run; absent when the tool's own rule asked.
+    /// would have let it run; `unknown_address` when, after such content, it wants to open an address
+    /// that nobody gave it; absent when the tool's own rule asked.
     pub reason: Option<String>,
+    /// The site of that address, for `unknown_address`: `remember: "site"` accepts it for the rest of the
+    /// request.
+    pub site: Option<String>,
     #[schema(format = DateTime)]
     pub expires_at: String,
     #[schema(format = DateTime)]
@@ -257,7 +262,7 @@ fn approval_dto(state: &AppState, a: Approval) -> ApprovalDto {
         id: a.id,
         run_id: a.run_id,
         title,
-        can_remember: a.risk != "critical",
+        can_remember: a.can_remember(),
         tool: a.tool,
         risk: a.risk,
         summary: a.summary,
@@ -265,6 +270,7 @@ fn approval_dto(state: &AppState, a: Approval) -> ApprovalDto {
         status: a.status,
         remember: a.remember,
         reason: a.reason,
+        site: a.site,
         expires_at: rfc3339(a.expires_at),
         decided_at: a.decided_at.map(rfc3339),
         created_at: rfc3339(a.created_at),
@@ -286,7 +292,8 @@ pub async fn list_approvals(
 #[derive(Deserialize, ToSchema)]
 pub struct DecideApprovalRequest {
     pub approve: bool,
-    /// `once` (default), `day` or `always`. Only `once` is accepted for critical tools.
+    /// `once` (default), `day` or `always`; `site` for an approval with a site. Only `once` is accepted
+    /// for critical tools.
     pub remember: Option<String>,
 }
 
@@ -301,6 +308,7 @@ pub async fn decide_approval(
 ) -> ApiResult<Json<ApprovalDto>> {
     let remember = match req.remember.as_deref().unwrap_or("once") {
         "once" => Remember::Once,
+        "site" => Remember::Site,
         "day" => Remember::Day,
         "always" => Remember::Always,
         _ => return Err(Error::field("remember", "invalid").into()),
