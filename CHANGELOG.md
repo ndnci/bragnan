@@ -6,18 +6,18 @@ its Conventional Commits.
 
 ## Unreleased
 
-### Topics
-- **A new topic always gets a short title**: without a light model, or when you choose the model of a
-  message, the model that answered gives it. It kept the first words of the message before.
-- **Your assistant can rename the topic** you are talking about: ask it for a title, or a better one. The
-  card, the history and the details of the request follow at once.
-
 ### Security
 - **Addresses the outbound guard missed**: requests to a few special-use ranges (deprecated IPv6
   site-local, IPv4-translated, Teredo, ORCHID, segment routing, and `192.88.99.0/24`) are now refused
   like the other addresses that are not on the public internet. IPv6 works by allowlist from now on.
   Cloud metadata addresses are refused in every IPv6 form too, also where private addresses are
   allowed. Reported by Rein.
+
+### Topics
+- **A new topic always gets a short title**: without a light model, or when you choose the model of a
+  message, the model that answered gives it. It kept the first words of the message before.
+- **Your assistant can rename the topic** you are talking about: ask it for a title, or a better one. The
+  card, the history and the details of the request follow at once.
 
 ### Installer
 - **gVisor installs again on Debian and Ubuntu.** apt could not read its signing key and called the
