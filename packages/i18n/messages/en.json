@@ -262,6 +262,7 @@
       "permissions": "Permissions",
       "budgets": "Usage & budgets",
       "workshop": "Workshop",
+      "training": "Training",
       "memory": "Memory search",
       "storage": "Storage",
       "notifications": "Notifications",
@@ -1419,7 +1420,13 @@
       "provided": "This role comes with Bragnan and cannot change. Duplicate it.",
       "in_use": "Someone has this role, or an open invitation gives it.",
       "at_once": "As many requests as your role allows are already in progress. Wait for one to end.",
-      "changed": "This has changed since you opened it."
+      "changed": "This has changed since you opened it.",
+      "same_names": "Two columns have the same name. Rename one of them.",
+      "unknown_column": "This column is not in the table any more. Choose the table again.",
+      "model_gone": "The model’s file is no longer in Files: it cannot be used any more. Its report stays.",
+      "no_known_column": "This table has none of the columns the model knows.",
+      "not_set_up": "This service is not set up on this server.",
+      "too_few": "There are not enough yet."
     },
     "payload_too_large": "This is larger than allowed.",
     "demo": "Not part of the demo: on your own Bragnan, this works."
@@ -3242,7 +3249,8 @@
       "channel": "Chat app",
       "mcp": "Another app (MCP)",
       "import": "Import",
-      "learning": "Learning from a request"
+      "learning": "Learning from a request",
+      "teaching": "Writing examples"
     },
     "steps": "{count, plural, one {# step} other {# steps}}",
     "helpers": "{count, plural, one {# helper} other {# helpers}}",
@@ -5713,6 +5721,535 @@
     "resetDo": "Empty the workshop",
     "from": "{source} · {when}"
   },
+  "training": {
+    "title": "Training",
+    "intro": "Train a small model of your own on one of your tables, to foresee one of its columns: who will leave, what a flat rents for, how long a repair takes.",
+    "honest": "A model finds what usually goes together in your table. It does not know why, and what it learned may stop being true.",
+    "new": "Train a model",
+    "none": "No model yet. Put a table (CSV) in Files, then train one here, or ask your assistant.",
+    "all": "All models",
+    "foresees": "Foresees “{target}” from {file}",
+    "oneAtATime": "One model at a time: wait for the one being trained, or stop it.",
+    "stop": "Stop",
+    "step": "Step {part} of {parts}.",
+    "leave": "You can leave this page: you are told when it is finished.",
+    "openModel": "Open it in Files",
+    "download": "Download",
+    "onnx": "An ONNX file: other programs can use it too.",
+    "rename": "Name",
+    "renameFirst": "Write another name first.",
+    "status": {
+      "queued": "Waiting",
+      "training": "Being trained",
+      "ready": "Ready",
+      "failed": "Not finished",
+      "stopped": "Stopped"
+    },
+    "statusInfo": {
+      "queued": "It starts as soon as the server can.",
+      "training": "The server tries several methods on your table. It takes a few minutes.",
+      "ready": "The model can be used.",
+      "failed": "No model could be made. Open it to see why.",
+      "stopped": "You stopped it before the end. Nothing was kept."
+    },
+    "better": {
+      "yes": {
+        "short": "Better than a guess",
+        "title": "The model does better than a guess",
+        "info": "On rows it never saw, it is right more often, or closer, than always giving the usual answer."
+      },
+      "unsure": {
+        "short": "Not sure",
+        "title": "Nobody can tell if it does better than a guess",
+        "info": "The difference with a guess is too small for this many rows. More rows, or other columns, may settle it."
+      },
+      "no": {
+        "short": "No better than a guess",
+        "title": "The model does no better than a guess",
+        "info": "The table does not hold what it takes to foresee this column. Do not rely on its answers."
+      }
+    },
+    "missing": {
+      "workshop": {
+        "title": "The workshop is turned off",
+        "how": "Models are trained in the workshop, away from the rest of this server."
+      },
+      "kit": {
+        "title": "The machine learning kit is not installed",
+        "how": "It holds the programs that train models. An administrator installs it once for everyone."
+      },
+      "kitUpdate": {
+        "title": "The machine learning kit needs an update",
+        "how": "The version installed here is older than training. An administrator updates it."
+      },
+      "open": "Open its settings",
+      "ask": "Ask the administrators",
+      "asked": "Your administrators have your request.",
+      "note": "The machine learning kit, to train a model on a table.",
+      "waiting": "An earlier request of yours, for another kit, waits for an administrator. Ask again once they answered."
+    },
+    "form": {
+      "table": "Table",
+      "tableHelp": "A CSV file of Files, with the names of the columns in its first row. A spreadsheet can be saved as CSV.",
+      "tablePlaceholder": "Choose a file",
+      "looking": "Looking in Files…",
+      "noTable": "No CSV file with this name in Files.",
+      "reading": "Reading its columns…",
+      "target": "What to foresee",
+      "targetHelp": "The column whose value you want to know for new rows.",
+      "columnPlaceholder": "Choose a column",
+      "goal": "The answer is",
+      "goals": {
+        "category": "One of a few values",
+        "number": "A number"
+      },
+      "goalHelp": {
+        "category": "For example yes or no, or a kind of customer.",
+        "number": "For example a price, a duration or a quantity."
+      },
+      "order": "Date of each row (optional)",
+      "orderHelp": "To foresee what comes later: the model learns from the oldest rows and is judged on the latest.",
+      "orderNone": "The order of the rows does not matter",
+      "ignore": "Columns to leave out (optional)",
+      "ignoreHelp": "Above all those you would not know yet at the moment of asking: they give the answer away.",
+      "name": "Name",
+      "people": "If the answer is about people, someone must decide: a model repeats the injustices of the past.",
+      "start": "Train",
+      "needsTarget": "Choose a table and what to foresee.",
+      "needsName": "Give it a name."
+    },
+    "report": {
+      "title": "What it is worth",
+      "intro": "Measured on {count, plural, one {# row} other {# rows}} the model never saw.",
+      "measure": "Measure",
+      "model": "Model",
+      "guess": "A guess",
+      "guessIs": {
+        "category": "The guess always gives the most common value.",
+        "number": "The guess always gives the middle value."
+      },
+      "byTime": "The rows kept aside are the latest by “{column}”.",
+      "atRandom": "They were drawn at random before anything else; the model learned from {count, plural, one {# other row} other {# other rows}}."
+    },
+    "measures": {
+      "balanced": {
+        "name": "Right answers, value by value",
+        "about": "Each value counts the same, even a rare one."
+      },
+      "accuracy": {
+        "name": "Right answers",
+        "about": "Of all the rows. Misleading when one value is much more common."
+      },
+      "f1": {
+        "name": "F1 score",
+        "about": "Balances the values missed and those given wrongly."
+      },
+      "mean_error": {
+        "name": "Usual error",
+        "about": "How far the answer is from the true value, on average."
+      },
+      "large_errors": {
+        "name": "Error, large ones first",
+        "about": "The same, where a large error counts for more."
+      },
+      "explained": {
+        "name": "Differences explained",
+        "about": "The share of the differences between rows that the model accounts for (R²)."
+      }
+    },
+    "notes": {
+      "few_rows": "{count, plural, one {Only # row} other {Only # rows}} to learn from: these measures are rough.",
+      "first_rows": "The table is long: the first {count, plural, one {# row was} other {# rows were}} used.",
+      "rare_values": "Values too rare to be learned were left out: {values}.",
+      "too_good": "This is suspiciously good. “{values}” may give the answer away, for example if it is filled in afterwards. Train again without it if so."
+    },
+    "matters": {
+      "title": "What counts most",
+      "intro": "What the model relies on. It is not a cause: changing it does not change the answer in real life."
+    },
+    "confusion": {
+      "title": "Where it is wrong",
+      "intro": "Each line is a true value, each column what the model said. The right answers are on the diagonal.",
+      "corner": "True value"
+    },
+    "pairs": {
+      "title": "Answers and true values",
+      "intro": "Each point is a row the model never saw. On the line, the answer is right.",
+      "label": "{count, plural, one {# row} other {# rows}} between {low} and {high}: the true value from left to right, the answer from bottom to top.",
+      "axis": "True value"
+    },
+    "how": {
+      "title": "How it was made",
+      "intro": "Bragnan tried these methods on the rows to learn from, and kept the best.",
+      "kept": "kept",
+      "tooSlow": "too slow for this server",
+      "columns": "Learned from: {names}.",
+      "leftOut": "Columns left out",
+      "left": "{name}: {why}"
+    },
+    "methods": {
+      "linear": "Linear model",
+      "forest": "Random forest",
+      "boosting": "Gradient boosting"
+    },
+    "leftOut": {
+      "asked": "left out, as you asked",
+      "empty": "empty",
+      "constant": "always the same value",
+      "identifier": "only says which row it is",
+      "text": "free text"
+    },
+    "kinds": {
+      "number": "A number",
+      "date": "Year-month-day",
+      "category": "A value"
+    },
+    "use": {
+      "title": "Ask it",
+      "intro": "Give what you know: what you leave empty makes the answer less sure.",
+      "ask": "Ask",
+      "needsValue": "Give at least one value.",
+      "more": "{count, plural, one {Show # more column} other {Show # more columns}}",
+      "table": "Or for a whole table",
+      "tableHelp": "A CSV file with the same columns. A copy with the answers is saved in Files.",
+      "askTable": "Ask for the table",
+      "needsTable": "Choose a table.",
+      "answers": "Answers",
+      "typed": "Typed here",
+      "working": "The model is answering…",
+      "openResult": "Open the table",
+      "missing": "Not given: {names}.",
+      "rows": "{count, plural, one {# row answered} other {# rows answered}} in all."
+    },
+    "reasons": {
+      "unreadable": "This is not a table Bragnan can read: it takes a CSV file with the names of the columns in its first row.",
+      "same_names": "Two columns have the same name. Rename one of them.",
+      "too_large": "This table is too large to train on here. Keep fewer rows or columns.",
+      "unknown_column": "This column is not in the table any more. Choose the table again.",
+      "no_target": "The column to foresee is not in the table any more.",
+      "target_not_a_number": "The column to foresee is not made of numbers. Choose “One of a few values”.",
+      "too_few_rows": "Too few rows have a value to learn from. A few hundred are a good start.",
+      "target_constant": "The column to foresee always has the same value: there is nothing to foresee.",
+      "target_changes": "The latest rows do not have the same values as the oldest. Train without the date, or group the values.",
+      "too_many_values": "The column to foresee has too many different values. Group them, or foresee a number.",
+      "too_many_columns": "The table has too many columns. Leave some out.",
+      "no_column": "No column is left to learn from: the others are empty, always the same, or only name the rows.",
+      "no_known_column": "This table has none of the columns the model knows.",
+      "too_slow": "It takes more time or memory than this server allows. Keep fewer rows or columns.",
+      "file_gone": "The table is no longer in Files.",
+      "model_gone": "The model’s file is no longer in Files: it cannot be used any more. Its report stays.",
+      "no_workshop": "The workshop or its machine learning kit is no longer there.",
+      "no_space": "The result could not be saved in Files. Your space may be full.",
+      "unavailable": "The code sandbox did not answer. Try again later.",
+      "empty": "Give at least one value.",
+      "crashed": "The training program stopped unexpectedly. Try again, or with fewer columns."
+    },
+    "delete": {
+      "title": "Delete this training",
+      "intro": "Its report and its answers go. The model and the tables it made stay in Files.",
+      "confirm": "Delete “{name}” and its report? The model’s file stays in Files.",
+      "do": "Delete"
+    }
+  },
+  "teaching": {
+    "title": "Small models taught a task",
+    "intro": "Teach a small model one precise task, always done the same way: answer in your tone, sort messages, turn notes into a fixed format. A larger model writes the examples, you read them, then a service trains the small one.",
+    "new": "Teach a model a task",
+    "none": "None yet. Often a skill is enough, and costs nothing: teach a small model when the same task comes back thousands of times.",
+    "looking": "Looking at what this server can do…",
+    "oneAtATime": "One at a time: wait for the one that goes on, or stop it.",
+    "noService": {
+      "title": "No training service is set up",
+      "admin": "Set up Together AI, or a LocalAI of yours with a graphics card, in Connected services. Until then, examples can be written and downloaded.",
+      "member": "An administrator sets one up for everyone, in Administration. Until then, examples can be written and downloaded.",
+      "open": "Open Connected services"
+    },
+    "status": {
+      "writing": "Being written",
+      "review": "To read",
+      "sending": "Being sent",
+      "training": "Being trained",
+      "ready": "Ready",
+      "failed": "Not finished",
+      "stopped": "Stopped"
+    },
+    "statusInfo": {
+      "writing": "Your main model writes the examples, a few at a time. Its answers count in your usage.",
+      "review": "The examples wait for you. Nothing is sent before you decide.",
+      "sending": "The service checks the examples and says its price. The training starts only under your limit.",
+      "training": "The service trains the model. It takes from a few minutes to a few hours.",
+      "ready": "The model can be used at the service that trained it.",
+      "failed": "It ended without a model. Open it to see why.",
+      "stopped": "You stopped it. The examples are still here."
+    },
+    "stop": "Stop",
+    "task": "What it must do",
+    "written": "{done} of {count} examples written.",
+    "leave": "You can leave this page: you are told when it is finished.",
+    "said": "The service said: {words}",
+    "price": "Price announced by the service: {price}.",
+    "yourLimit": "Your limit: {limit}.",
+    "teacher": "Written by {model}.",
+    "teacherTerms": "The terms of some models forbid training another model with what they write: read them before you use the result for more than yourself.",
+    "form": {
+      "task": "What must it do?",
+      "taskHelp": "As you would tell a person: what it receives, what it answers, the tone, the length, what it must refuse. No personal data.",
+      "taskExample": "You receive a message from a customer of a bicycle shop. Answer in two or three friendly sentences. When the order number is missing, ask for it.",
+      "name": "Name",
+      "nameExample": "Answers to customers",
+      "examples": "Examples to write",
+      "examplesHelp": "From {$examplesMin} to {$examplesMax}. About fifty show a tone or a format; more cover more cases.",
+      "next": "Your main model writes them, which counts in your usage. You read them before anything is sent.",
+      "start": "Write the examples",
+      "needsTask": "Say what it must do.",
+      "needsName": "Give it a name."
+    },
+    "examples": {
+      "title": "Examples",
+      "intro": "The small model copies them: their tone, their length and their mistakes. Read them, correct them, leave out the bad ones.",
+      "count": "{count, plural, one {# example} other {# examples}}",
+      "none": "No example yet.",
+      "notFound": "No example has these words.",
+      "search": "Search in the examples",
+      "pages": "Pages of examples",
+      "add": "Add an example",
+      "edit": "Correct the example",
+      "correct": "Correct",
+      "more": "Have more written",
+      "moreCount": "How many more",
+      "moreHelp": "Your main model writes them, different from those that exist. It counts in your usage.",
+      "moreDo": "Write them",
+      "needsCount": "Say how many.",
+      "download": "Download",
+      "wait": "Wait for the end, or stop it, to change the examples.",
+      "full": "There are {$examplesMax} examples, the most there can be.",
+      "question": "What it receives",
+      "questionHelp": "As it would really arrive, mistakes included.",
+      "answer": "The right answer",
+      "answerHelp": "Exactly as it should be given.",
+      "needsBoth": "Write both.",
+      "taken": "Another example receives the same thing.",
+      "leaveOut": "Leave out",
+      "takeBack": "Take back",
+      "leftOut": "Left out",
+      "leftOutInfo": "It stays here and is not sent.",
+      "yours": "Yours",
+      "yoursInfo": "You wrote this example."
+    },
+    "services": {
+      "together": {
+        "name": "Together AI",
+        "about": "A company in the United States: the examples leave this server. The training is billed to whoever runs this server, {$trainingMinUsd} dollars at least."
+      },
+      "localai": {
+        "name": "LocalAI",
+        "about": "A server your administrators chose, with a graphics card. Nothing is billed."
+      }
+    },
+    "send": {
+      "title": "Train the model",
+      "intro": "The examples kept above, with what the model must do, go to the service you choose. Nothing else is sent.",
+      "none": "No training service is set up. The examples can be downloaded and used elsewhere.",
+      "service": "Service",
+      "base": "Small model to start from",
+      "baseHelp": "The smallest cost the least to train and to run, and are often enough for one task.",
+      "baseAny": "One of these, or the name of any other model of Hugging Face, written owner/name. A larger one needs a larger graphics card.",
+      "limit": "The most it may cost, in US dollars",
+      "limitHelp": "The service says its price first, and nothing starts above your limit. Everyone here together can still spend {left} this month. Running the model afterwards is billed apart.",
+      "untriedTitle": "Not confirmed on a real account yet",
+      "untried": "This was built from the documentation of these services and tried against a stand-in. If something goes wrong with a real one, please tell the Bragnan project.",
+      "do": "Send and train",
+      "confirm": "Send {count, plural, one {# example} other {# examples}} to {service} and train the model?",
+      "confirmBilled": "Send {count, plural, one {# example} other {# examples}} to {service} and train the model for at most {limit}?",
+      "needsExamples": "{$examplesMin} examples are needed at least. Kept now: {count}.",
+      "needsBase": "Choose a small model.",
+      "needsLimit": "Give a limit of {$trainingMinUsd} dollars at least."
+    },
+    "result": {
+      "title": "Use the model",
+      "together": "It is on the Together AI account of whoever runs this server. To use it, they start a dedicated endpoint for it there, billed by the minute while it runs, then add it in Administration, Models.",
+      "localai": "It is on the LocalAI server that trained it. Whoever runs this server adds that server in Administration, Models, then chooses the model under this name.",
+      "model": "Name of the model",
+      "instructions": "Instructions to give it",
+      "instructionsHelp": "It learned with these words: give them again each time, before what it must answer."
+    },
+    "delete": {
+      "title": "Delete it",
+      "intro": "With its examples. The model stays at the service that trained it.",
+      "confirm": "Delete “{name}” and its examples?",
+      "do": "Delete",
+      "wait": "Stop it first."
+    },
+    "reasons": {
+      "no_model": "No AI model is connected yet. Add a provider in My Bragnan, Models, then have the examples written.",
+      "no_tools": "Your main model cannot use tools, so it cannot save examples. Choose another one in My Bragnan, Models.",
+      "halted": "The assistants are stopped on this server. Have the examples written once they are back.",
+      "budget": "A spending limit stopped the writing. The examples already written are here.",
+      "few": "The model found nothing new to write. Say more about the task, or add examples of your own.",
+      "teacher_failed": "Your main model did not answer as it should. Have the rest written later, or with another model.",
+      "service_gone": "The training service is no longer set up on this server.",
+      "unavailable": "The training service did not answer for too long. If a training was under way, look at your account there before sending again.",
+      "key_refused": "The training service refused the key of this server. An administrator checks it in Connected services.",
+      "no_credit": "The account of this server has no credit left at the training service. An administrator adds some there.",
+      "no_addons": "This LocalAI cannot train models: its add-ons are off, or it does not have the training one.",
+      "refused": "The training service refused.",
+      "odd_answer": "The training service gave an answer Bragnan does not understand. Look at your account there before sending again.",
+      "examples_refused": "The training service refused the examples.",
+      "no_price": "The training service could not say its price, so nothing was started.",
+      "too_dear": "The price is above your limit, so nothing was started. Raise the limit, leave out examples or choose a smaller model.",
+      "month_full": "With this training, everyone here together would go over the monthly limit of this server. Nothing was started. An administrator can raise it in Connected services.",
+      "training_failed": "The training failed at the service.",
+      "not_cancelled": "It was stopped here, but the service did not confirm it. Look at your account there: the training may still go on and be billed."
+    }
+  },
+  "robots": {
+    "title": "Robots in a simulation",
+    "intro": "A simulated robot learns by trying: it changes a little how it moves, keeps what goes further, and starts again thousands of times. Everything happens on this server.",
+    "honest": "It is for discovering and for teaching. A robot that works in a simulation may not work outside of it, and Bragnan drives no real one.",
+    "new": "Train a robot",
+    "none": "No robot yet. Balancing a pole is a good start: it takes a few minutes.",
+    "looking": "Looking at what this server can do…",
+    "oneAtATime": "One robot at a time: wait for the one that learns, or stop it.",
+    "stop": "Stop",
+    "step": "Step {part} of {parts}. {count, plural, one {About # minute in all.} other {About # minutes in all.}}",
+    "leave": "You can leave this page: you are told when it is finished.",
+    "variedSaid": "It learns in worlds that differ a little each time.",
+    "status": {
+      "queued": "Waiting",
+      "training": "Learning",
+      "ready": "Ready",
+      "failed": "Not finished",
+      "stopped": "Stopped"
+    },
+    "statusInfo": {
+      "queued": "It starts as soon as the server can.",
+      "training": "It tries again and again, several tries at once.",
+      "ready": "It has finished learning. Open it to watch it.",
+      "failed": "It could not finish learning. Open it to see why.",
+      "stopped": "You stopped it before the end. Nothing was kept."
+    },
+    "tasks": {
+      "balance": {
+        "name": "Balance a pole",
+        "level": "Easy",
+        "about": "A cart moves left and right to keep a pole upright."
+      },
+      "swim": {
+        "name": "Swim",
+        "level": "Easy",
+        "about": "Three links in a row bend at their two joints to move forward."
+      },
+      "run": {
+        "name": "Run on two legs",
+        "level": "Medium",
+        "about": "A long body with a front leg and a back leg runs forward. It cannot fall over sideways."
+      },
+      "hop": {
+        "name": "Hop on one leg",
+        "level": "Hard",
+        "about": "One leg with a foot hops forward without falling. It cannot fall over sideways."
+      },
+      "walk": {
+        "name": "Walk on two legs",
+        "level": "Hard",
+        "about": "Two legs walk forward without falling. It cannot fall over sideways."
+      }
+    },
+    "form": {
+      "task": "What it must learn",
+      "minutes": "How long it learns",
+      "minutesHelp": "It uses the processors of this server meanwhile. The hard ones need the longest.",
+      "count": "{count, plural, one {# minute} other {# minutes}}",
+      "varied": "In worlds that differ a little",
+      "variedHelp": "Masses, friction and joints change with each try. It learns more slowly, and holds better when something is not as expected.",
+      "name": "Name (optional)",
+      "start": "Start learning"
+    },
+    "missing": {
+      "workshop": {
+        "title": "The workshop is turned off",
+        "how": "Robots learn in the workshop, away from the rest of this server."
+      },
+      "kit": {
+        "title": "The physics and robots kit is not installed",
+        "how": "It holds the simulator. An administrator installs it once for everyone."
+      },
+      "note": "The physics and robots kit, to have a robot learn in a simulation."
+    },
+    "better": {
+      "yes": {
+        "short": "It learned",
+        "title": "It does better than a robot that does nothing",
+        "info": "In tries it never made, most went beyond what the same robot does when it does not move."
+      },
+      "unsure": {
+        "short": "Not sure",
+        "title": "Nobody can tell if it does better than a robot that does nothing",
+        "info": "Some tries go well and others do not. More time may settle it."
+      },
+      "no": {
+        "short": "It did not learn",
+        "title": "It does no better than a robot that does nothing",
+        "info": "Give it more time, or start with an easier task."
+      }
+    },
+    "holds": {
+      "yes": {
+        "title": "It holds in slightly different worlds",
+        "info": "With other masses, friction and joints, it does about as well."
+      },
+      "partly": {
+        "title": "It does less well in slightly different worlds",
+        "info": "With other masses, friction and joints, it loses a good part of what it can do. Learning in worlds that differ may help."
+      },
+      "no": {
+        "title": "It fails in slightly different worlds",
+        "info": "It learned this one world by heart. Outside of a simulation, nothing is ever exactly as expected."
+      }
+    },
+    "watch": {
+      "title": "Watch it",
+      "intro": "The first seconds of an ordinary try, neither its best nor its worst.",
+      "gone": "The scene is no longer in Files.",
+      "open": "Open it in Files",
+      "learned": "Download what it learned",
+      "learnedInfo": "A table of numbers and how to use it, as text. It drives this robot in the same simulator, Gymnasium, and nothing else."
+    },
+    "worth": {
+      "title": "What it is worth",
+      "intro": "{count, plural, one {Measured in # try it never made.} other {Measured in # tries it never made. The middle one is given.}}",
+      "robot": "Robot",
+      "metres": "Distance",
+      "seconds": "Time",
+      "fell": "Falls",
+      "nothing": "Doing nothing",
+      "trained": "After learning",
+      "changed": "After learning, in slightly different worlds",
+      "of": "{count} of {all}",
+      "longest": "A try lasts {time} at most.",
+      "tries": "{count, plural, one {It learned in # try.} other {It learned in # tries.}}"
+    },
+    "curve": {
+      "title": "How it learned",
+      "seconds": "How long it kept the pole upright, as it learned. Going down now and then is normal.",
+      "metres": "How far it went, as it learned. Going down now and then is normal.",
+      "label": "From {low} to {high} in {time}",
+      "best": "Best: {value}"
+    },
+    "delete": {
+      "title": "Delete it",
+      "intro": "With its report. Its scene and what it learned stay in Files.",
+      "confirm": "Delete “{name}” and its report?",
+      "do": "Delete"
+    },
+    "reasons": {
+      "crashed": "The program stopped without saying why. Try again, or tell your administrators.",
+      "too_slow": "It took more memory than this server allows.",
+      "no_workshop": "The workshop or the physics and robots kit is no longer there.",
+      "no_space": "The result could not be saved in Files: your space may be full.",
+      "unavailable": "The sandbox did not answer. Try again later."
+    }
+  },
   "mcp": {
     "title": "MCP servers",
     "intro": "Connect tools from other apps that speak the Model Context Protocol. Your assistant can use them like its own, under the same permissions.",
@@ -7768,13 +8305,18 @@
       "workshop_files": "Files of the workshop",
       "workshop_install": "Install software in the workshop",
       "workshop_manage": "Manage the workshop",
+      "train_model": "Train a model on a table",
+      "ask_trained_model": "Ask a trained model",
+      "trainings": "Trained models",
       "workshop_run": "Work in the workshop",
       "workshop_run_online": "Work in the workshop with internet access",
       "workshop_batch": "Run a series in the workshop",
       "research_mode": "Deep research",
       "share_progress": "Share progress",
       "about_bragnan": "Look up what Bragnan can do",
-      "change_instance_setting": "Change a setting of the instance"
+      "change_instance_setting": "Change a setting of the instance",
+      "teach_model": "Teach a small model a task",
+      "train_robot": "Train a robot in a simulation"
     },
     "about": {
       "addresses_create": "Makes an alias or a temporary address that delivers to you.",
@@ -7878,13 +8420,18 @@
       "workshop_files": "Copies files between your Files and your workshop.",
       "workshop_install": "Installs software in your workshop, where it stays.",
       "workshop_manage": "Shows what is installed in your workshop, uninstalls, saves it or puts it back.",
+      "train_model": "Trains a small model on one of your tables, to foresee one of its columns.",
+      "ask_trained_model": "Asks a model you trained, for a few rows or a whole table.",
+      "trainings": "Lists the models you trained, shows their reports, renames, stops or deletes them.",
       "workshop_run": "Runs commands in your workshop, with the software installed there, offline.",
       "workshop_run_online": "Runs commands in your workshop that can also reach the internet.",
       "workshop_batch": "Runs the same command for many values at once in your workshop, offline, and gathers the results in a table.",
       "research_mode": "Turns deep research on or off for the request, with its reason.",
       "share_progress": "Tells you how a long request is going, while it works.",
       "about_bragnan": "Knows what Bragnan offers here and gives you the way to it.",
-      "change_instance_setting": "Changes a setting for everyone on this Bragnan, once an administrator agrees."
+      "change_instance_setting": "Changes a setting for everyone on this Bragnan, once an administrator agrees.",
+      "teach_model": "Has examples written to teach a small model one task, and says where each one stands.",
+      "train_robot": "Has a simulated robot learn by trying, and says how well it does."
     },
     "details": {
       "addresses_create": "Makes an address on this server’s domain that delivers to your main one: an alias with the name you want, or a temporary address with a random name, for a sign-up for example. A temporary one stops receiving after the time given, from one hour to {$addressDays} days. You approve each address before it exists.",
@@ -7988,13 +8535,18 @@
       "workshop_files": "Copies one of your files into your workshop so that the software there can work on it, saves a result from the workshop in your Files, or lists what is in the workshop. Your Files are never opened to the workshop as a whole: each file is copied by name, up to {$workshopCopyMb} MB. It does not ask you first.",
       "workshop_install": "Installs tools and libraries from PyPI (Python), npm (Node.js) or conda-forge (programs such as ffmpeg or pandoc) in your workshop, where they stay for next time. It asks you first, with the exact names: anyone can publish a package in these places. Nothing is installed on the server itself, nothing runs as its administrator, and the installation reaches those places only. The workshop is saved before, so you can go back.",
       "workshop_manage": "Shows what is installed in your workshop and the space it takes, uninstalls software and saves the workshop (the latest three are kept) without asking. Putting it back as it was asks you first: what was done there since is lost. Emptying it asks you every time: everything in it is deleted for good, its saved copies included.",
+      "train_model": "Reads a table (CSV) of your Files and trains a model that foresees the column you name, without asking. It runs in the workshop, away from this server and without internet, one model at a time, for a few minutes. It keeps rows aside to say honestly what the model is worth. The model is saved in your Files.",
+      "ask_trained_model": "Gives rows, or a table of your Files, to a model you trained, without asking. The answers for a table are saved in your Files as a copy; the table itself is not changed. Nothing leaves this server.",
+      "trainings": "Lists your trained models, reads their reports, renames them and stops the one being trained, without asking. Deleting a training asks you first: its report and its answers are deleted for good. The model’s file stays in Files.",
       "workshop_run": "Runs commands in your workshop: a space that stays from one request to the next, with the software installed there. It has no internet, no access to your files except those copied in, and none to the server or your vault. Nothing keeps running once a command ends. It does not ask you first, since nothing it does can leave the workshop.",
       "workshop_run_online": "Runs commands in your workshop that can also reach the internet, but only the sites the administrator allows: to download a project or a file, for example. It asks you first, as what is in the workshop could then leave it.",
       "workshop_batch": "Runs one command once for each set of values (a sweep of parameters, the same analysis on many files, variants of a simulation), several at a time on the server’s processors, then shows the results in a table. Like the workshop itself, it has no internet and no access to your files except those copied in, the server or your vault. A series stops after five minutes at most. It does not ask you first, since nothing it does can leave the workshop.",
       "research_mode": "Gives the request at work the limits of deep research, when it turns out bigger than it looked, and says why: the reason is in the request's details. Only for a request you started, if your role includes deep research and the instance lets Bragnan start it. Once you turn it off, Bragnan cannot turn it back on. It acts on nothing else.",
       "share_progress": "During deep research, sends you a short note of what it found so far: in the app, and in the chat app the request came from. At most one a minute. It acts on nothing else.",
       "about_bragnan": "It reads the list of what Bragnan does: what is ready, what is off or not set up, what you have not connected yet, and what your role does not allow. It changes nothing, and sees none of the content of your accounts.",
-      "change_instance_setting": "For administrators: file sizes, space per person, retention, sign-in durations, limits of requests, model retries and learning. It asks every time, in every mode, with the value now and the new one. What asks for your password or a key (sign-in, network, trust, services, chat apps) is never changed from a conversation: it gives you the link to the screen. Every change is in the audit log."
+      "change_instance_setting": "For administrators: file sizes, space per person, retention, sign-in durations, limits of requests, model retries and learning. It asks every time, in every mode, with the value now and the new one. What asks for your password or a key (sign-in, network, trust, services, chat apps) is never changed from a conversation: it gives you the link to the screen. Every change is in the audit log.",
+      "teach_model": "The assistant has your main model write the examples, which counts in your usage, and tells you when they can be read. It cannot read them for you, choose the service or its price, or send anything: only you do, on the page of the model.",
+      "train_robot": "The robot is simulated on this server, in a workshop without internet, for {$robotMinutes} to {$robotMostMinutes} minutes, one at a time. The result, a scene and a table of numbers, goes to your Files. It drives no real robot."
     }
   },
   "notFound": {
@@ -8683,6 +9235,32 @@
         "openalex_keyHint": "Free, from your OpenAlex account.",
         "semantic_scholar_key": "Semantic Scholar API key",
         "semantic_scholar_keyHint": "Free, asked for on the Semantic Scholar website; it is only for this instance."
+      },
+      "together": {
+        "name": "Together AI, to train small models",
+        "about": "Trains small models on examples people wrote or read. The examples are sent to this company in the United States, and each training is billed to your account there.",
+        "open": "Open Together AI",
+        "steps": [
+          "On together.ai, create an account, add credit and create an API key.",
+          "Give the key here, with the most everyone’s trainings may cost together over thirty days. Each person also gives a limit for each training, and nothing starts above either.",
+          "Running a trained model is billed apart, by the minute, on a dedicated endpoint you start and stop on Together AI."
+        ],
+        "api_key": "API key",
+        "api_keyHint": "It only ever goes to Together AI.",
+        "monthly_usd": "The most for everyone over thirty days, in US dollars",
+        "monthly_usdHint": "Prices announced for the trainings of this server, deleted ones included."
+      },
+      "tuning_localai": {
+        "name": "A LocalAI that trains small models",
+        "about": "A LocalAI server of yours with a graphics card. The one Bragnan installs cannot train: its add-ons stay off for safety.",
+        "steps": [
+          "On a computer with a graphics card, run LocalAI with its add-ons on and the training one (trl) installed. Keep it on your own network.",
+          "Give its address here, and its key if it asks for one."
+        ],
+        "server_url": "Server address",
+        "server_urlHint": "For example http://gpu.home:8080. It may be on your own network.",
+        "api_key": "API key",
+        "api_keyHint": "Only if this LocalAI asks for one."
       }
     },
     "amounts": {

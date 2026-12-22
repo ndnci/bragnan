@@ -71,7 +71,8 @@ export type PanelRoute =
   | { panel: "apps"; filter?: AppsFilter; app?: string; open?: true; draft?: string }
   /** `view`: what Bragnan learned, or the catalog, where `entry` is the skill whose page is open. */
   | { panel: "skills"; skill?: string; view?: "learned" | "catalog"; entry?: string }
-  | { panel: SectionsPanelId; section: string; view?: string };
+  /** `entry`: what is open in a view of a section (a small model taught a task, ADR-0114). */
+  | { panel: SectionsPanelId; section: string; view?: string; entry?: string };
 
 export type Route = HomeRoute | PanelRoute;
 export type RouteOf<P extends PanelId> = Extract<PanelRoute, { panel: P }>;
@@ -190,6 +191,18 @@ const ENTRIES: Entry[] = [
     path: `/${panel}`,
     read: () => ({ panel, section: firstSection(panel) }),
   })),
+  {
+    path: "/account/training/taught/{id}",
+    read: ({ id }) => ({ panel: "account", section: "training", view: "taught", entry: id }),
+  },
+  {
+    path: "/account/training/robots/{id}",
+    read: ({ id }) => ({ panel: "account", section: "training", view: "robots", entry: id }),
+  },
+  {
+    path: "/account/training/{id}",
+    read: ({ id }) => ({ panel: "account", section: "training", view: id }),
+  },
   ...settingsTabs.flatMap(({ id, panel }): Entry[] => [
     { path: `/${panel}/${slugOf(id)}`, read: () => ({ panel, section: id }) },
     ...(SECTION_VIEWS[id] ?? []).map((view): Entry => ({
@@ -302,7 +315,7 @@ export function pathOf(route: Route): string {
       return route.view ? join("skills", route.view, route.entry) : join("skills", route.skill);
     case "account":
     case "admin":
-      return join(route.panel, slugOf(route.section), route.view);
+      return join(route.panel, slugOf(route.section), route.view, route.entry);
     default:
       return join(route.panel);
   }

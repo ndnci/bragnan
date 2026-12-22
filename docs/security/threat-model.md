@@ -429,6 +429,19 @@ and those an administrator lists), so entries a client adds itself are ignored. 
 choose the address it reports: a network under 8 bits is refused; on a LAN where every address is
 private, a local client can still choose its own.
 
+### Training a small model outside
+
+- **Examples leave the server** only when the person sends them from the page of the model and confirms, after reading
+  where they go. The assistant's tool has no action that sends, chooses a service or gives a price.
+- **What a page or a file says cannot be taught by itself**: examples are written by a run that has no other tool
+  than saving them, from the task alone, and a person reads them.
+- **Money**: a limit for each training and one for the whole server over thirty days, compared with the price the
+  service announces, under a lock, before the start. The amounts are in a table of their own that deleting a training
+  does not change. A start without an answer is never tried again.
+- **Keys**: each service has its own, sent to its own address only. The address of a LocalAI may be on the private
+  network, because only an administrator gives it.
+- Known limit: the price is what the service announces. What it bills is not read back.
+
 ### Spoofed email commands
 
 Someone sends the assistant's mailbox a message with the person's address in `From`.

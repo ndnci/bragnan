@@ -2,7 +2,7 @@ import type { InstanceSetting, InstanceSettingField } from "./api";
 
 /** The units each card shows; a unit the server knows and the app does not is left out. */
 export const OPTION_CARDS = {
-  services: ["google", "microsoft", "dropbox", "web_search", "papers"],
+  services: ["google", "microsoft", "dropbox", "web_search", "papers", "together", "tuning_localai"],
   signOn: ["oidc"],
   chatApps: [
     "telegram",
@@ -133,6 +133,11 @@ export const SERVICES: Record<string, { console?: string; guide: `docs/${string}
   mobile_push: { guide: "docs/operations/mobile#notifications-on-phones" },
   web_search: { guide: "docs/operations/web-search" },
   papers: { guide: "docs/operations/web-search#scientific-papers" },
+  together: {
+    console: "https://api.together.ai/settings/api-keys",
+    guide: "docs/operations/training#together-ai",
+  },
+  tuning_localai: { guide: "docs/operations/training#a-localai-of-yours" },
 };
 
 /** A service is set up or not; anything else has a value. */

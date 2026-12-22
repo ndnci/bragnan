@@ -4,8 +4,8 @@
 use bragnan_core::access::{Capabilities, Capability};
 
 use Capability::{
-    Automations, Browser, Cards, Code, CodeOnline, Connect, DeepResearch, Media, Payments, Publish, Workshop,
-    Write,
+    Automations, Browser, Cards, Code, CodeOnline, Connect, DeepResearch, Media, OwnModels, Payments,
+    Publish, Workshop, Write,
 };
 
 /// Every capability `tool` needs; none for one that only reads what is theirs.
@@ -40,6 +40,9 @@ pub fn needs(tool: &str) -> &'static [Capability] {
         "run_code" | "run_skill_script" => &[Code],
         "run_code_online" => &[Code, CodeOnline],
         "workshop_run_online" | "workshop_install" => &[Workshop, CodeOnline],
+        "train_model" | "ask_trained_model" | "trainings" | "train_robot" => &[Workshop],
+        // A model of one's own, on the account of the instance.
+        "teach_model" => &[OwnModels],
         "card_issue" => &[Cards, Payments],
         "call_api" => &[Connect],
         // Reading a page without the browser is still reaching websites.

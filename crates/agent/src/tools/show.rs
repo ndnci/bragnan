@@ -71,6 +71,7 @@ pub const PLACES: &[(&str, &str)] = &[
     ("section.connections", "accounts of other services"),
     ("section.mcp", "MCP servers"),
     ("section.workshop", "the workshop: software Bragnan installed for the person, its snapshots"),
+    ("section.training", "models trained on the person's own tables"),
     ("section.apis", "API connections: Notion, Linear, Stripe, any REST or GraphQL API"),
     ("section.storage", "space used"),
     ("section.drives", "Google Drive, OneDrive, Dropbox, Nextcloud, S3"),

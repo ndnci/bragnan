@@ -262,6 +262,7 @@
       "permissions": "İcazələr",
       "budgets": "İstifadə və büdcələr",
       "workshop": "Emalatxana",
+      "training": "Təlim",
       "memory": "Yaddaş axtarışı",
       "storage": "Yaddaş",
       "notifications": "Bildirişlər",
@@ -1419,7 +1420,13 @@
       "provided": "Bu rol Bragnan ilə gəlir və dəyişdirilə bilməz. Onu kopyalayın.",
       "in_use": "Kimsə bu rola sahibdir və ya açıq dəvət onu verir.",
       "at_once": "Rolunuzun icazə verdiyi qədər sorğu artıq davam edir. Birinin bitməsini gözləyin.",
-      "changed": "Siz onu açdığınızdan bəri bu dəyişib."
+      "changed": "Siz onu açdığınızdan bəri bu dəyişib.",
+      "same_names": "İki sütun eyni ada malikdir. Onlardan birini yenidən adlandırın.",
+      "unknown_column": "Bu sütun artıq cədvəldə yoxdur. Cədvəli yenidən seçin.",
+      "model_gone": "Modelin faylı artıq Fayllarda deyil: ondan daha istifadə edilə bilməz. Onun hesabatı qalır.",
+      "no_known_column": "Bu cədvəldə modelin tanıdığı sütunlardan heç biri yoxdur.",
+      "not_set_up": "Bu xidmət bu serverdə qurulmayıb.",
+      "too_few": "Hələ kifayət qədər deyil."
     },
     "payload_too_large": "Bu icazə veriləndən daha böyükdür.",
     "demo": "Demonun bir hissəsi deyil: öz Bragnan-ınızda bu işləyir."
@@ -3242,7 +3249,8 @@
       "channel": "Söhbət tətbiqi",
       "mcp": "Başqa tətbiq (MCP)",
       "import": "İdxal",
-      "learning": "Sorğudan öyrənmə"
+      "learning": "Sorğudan öyrənmə",
+      "teaching": "Nümunələr yazılır"
     },
     "steps": "{count, plural, one {# addım} other {# addım}}",
     "helpers": "{count, plural, one {# köməkçi} other {# köməkçi}}",
@@ -5713,6 +5721,535 @@
     "resetDo": "Emalatxananı təmizlə",
     "from": "{source} · {when}"
   },
+  "training": {
+    "title": "Təlim",
+    "intro": "Cədvəllərinizdən birində öz kiçik modelinizi təlim edin, onun sütunlarından birini qabaqcadan görmək üçün: kim ayrılacaq, bir mənzil nəyə kirayə verilir, təmir nə qədər çəkir.",
+    "honest": "Model cədvəlinizdə adətən birlikdə olanları tapır. Niyə olduğunu bilmir və öyrəndikləri doğru olmağı dayandıra bilər.",
+    "new": "Model təlim edin",
+    "none": "Hələ model yoxdur. Fayllara bir cədvəl (CSV) qoyun, sonra burada birini təlim edin və ya köməkçinizdən soruşun.",
+    "all": "Bütün modellər",
+    "foresees": "{file} faylından “{target}”ı qabaqcadan görür",
+    "oneAtATime": "Bir anda bir model: təlim olunanı gözləyin və ya dayandırın.",
+    "stop": "Dayandır",
+    "step": "{parts} hissədən {part}. addım.",
+    "leave": "Bu səhifəni tərk edə bilərsiniz: bitdiyi zaman sizə xəbər verilir.",
+    "openModel": "Fayllarda aç",
+    "download": "Yüklə",
+    "onnx": "ONNX faylı: digər proqramlar da ondan istifadə edə bilər.",
+    "rename": "Ad",
+    "renameFirst": "Əvvəlcə başqa bir ad yazın.",
+    "status": {
+      "queued": "Gözləyir",
+      "training": "Təlim olunur",
+      "ready": "Hazırdır",
+      "failed": "Bitmədi",
+      "stopped": "Dayandırıldı"
+    },
+    "statusInfo": {
+      "queued": "Server bacardıqca başlayır.",
+      "training": "Server cədvəlinizdə bir neçə metod sınayır. Bir neçə dəqiqə çəkir.",
+      "ready": "Model istifadə edilə bilər.",
+      "failed": "Heç bir model qurula bilmədi. Niyə olduğunu görmək üçün onu açın.",
+      "stopped": "Sona çatmamış dayandırdınız. Heç nə saxlanılmadı."
+    },
+    "better": {
+      "yes": {
+        "short": "Təxmindən yaxşı",
+        "title": "Model təxmindən daha yaxşı işləyir",
+        "info": "Heç görmədiyi sətirlərdə, adi cavabı verməkdən daha çox düzgün və ya daha yaxındır."
+      },
+      "unsure": {
+        "short": "Qeyri-müəyyən",
+        "title": "Heç kim onun təxmindən daha yaxşı olub-olmadığını deyə bilməz",
+        "info": "Təxminlə fərq bu qədər sətir üçün çox kiçikdir. Daha çox sətir və ya digər sütunlar bunu həll edə bilər."
+      },
+      "no": {
+        "short": "Təxmindən yaxşı deyil",
+        "title": "Model təxmindən daha yaxşı deyil",
+        "info": "Cədvəldə bu sütunu qabaqcadan görmək üçün lazım olan məlumat yoxdur. Cavablarına güvənməyin."
+      }
+    },
+    "missing": {
+      "workshop": {
+        "title": "Emalatxana söndürülüb",
+        "how": "Modellər bu serverin qalan hissəsindən ayrı, emalatxanada təlim olunur."
+      },
+      "kit": {
+        "title": "Maşın öyrənmə dəsti quraşdırılmayıb",
+        "how": "Model təlim edən proqramları ehtiva edir. Administrator hər kəs üçün bir dəfə quraşdırır."
+      },
+      "kitUpdate": {
+        "title": "Maşın öyrənmə dəsti yenilənməlidir",
+        "how": "Burada quraşdırılmış versiya təlimdən köhnədir. Administrator onu yeniləyir."
+      },
+      "open": "Parametrlərini açın",
+      "ask": "Administratorlara soruşun",
+      "asked": "Administratorlarınız sizin müraciətinizi aldı.",
+      "note": "Maşın öyrənmə dəsti, cədvəl üzərində model təlim etmək üçün.",
+      "waiting": "Başqa bir dəst üçün əvvəlki sorğunuz administratorun cavabını gözləyir. Cavab verdikdən sonra yenidən soruşun."
+    },
+    "form": {
+      "table": "Cədvəl",
+      "tableHelp": "Faylların CSV faylı, birinci sətirində sütun adları ilə. Cədvəl proqramı CSV olaraq saxlanıla bilər.",
+      "tablePlaceholder": "Fayl seçin",
+      "looking": "Fayllarda axtarılır…",
+      "noTable": "Fayllarda bu adda CSV faylı yoxdur.",
+      "reading": "Sütunları oxunur…",
+      "target": "Nəyi qabaqcadan görmək",
+      "targetHelp": "Yeni sətirlər üçün dəyərini bilmək istədiyiniz sütun.",
+      "columnPlaceholder": "Sütun seçin",
+      "goal": "Cavab",
+      "goals": {
+        "category": "Bir neçə dəyərdən biri",
+        "number": "Rəqəm"
+      },
+      "goalHelp": {
+        "category": "Məsələn, bəli və ya xeyr, yaxud müştəri növü.",
+        "number": "Məsələn, qiymət, müddət və ya miqdar."
+      },
+      "order": "Hər sətrin tarixi (istəyə bağlı)",
+      "orderHelp": "Sonrakını qabaqcadan görmək üçün: model ən köhnə sətirlərdən öyrənir və ən yenilərində qiymətləndirilir.",
+      "orderNone": "Sətirlərin sırası əhəmiyyət kəsb etmir",
+      "ignore": "Çıxarılacaq sütunlar (istəyə bağlı)",
+      "ignoreHelp": "Xüsusilə sorğu anında hələ bilməyəcəyiniz sütunlar: onlar cavabı əvvəlcədən verir.",
+      "name": "Ad",
+      "people": "Cavab insanlarla bağlıdırsa, kimsə qərar verməlidir: model keçmişin ədalətsizliklərini təkrarlayır.",
+      "start": "Təlim et",
+      "needsTarget": "Cədvəl və nəyi qabaqcadan görmək istədiyinizi seçin.",
+      "needsName": "Ona bir ad verin."
+    },
+    "report": {
+      "title": "Dəyəri nədir",
+      "intro": "Modelin heç görmədiyi {count, plural, one {# sətir} other {# sətir}} üzərində ölçülüb.",
+      "measure": "Ölçü",
+      "model": "Model",
+      "guess": "Təxmin",
+      "guessIs": {
+        "category": "Təxmin həmişə ən çox rast gəlinən dəyəri verir.",
+        "number": "Təxmin həmişə orta dəyəri verir."
+      },
+      "byTime": "Kənara qoyulan sətirlər “{column}” sütununa görə ən son olanlardır.",
+      "atRandom": "Onlar hər şeydən əvvəl təsadüfi seçildilər; model {count, plural, one {# digər sətirdən} other {# digər sətirdən}} öyrəndi."
+    },
+    "measures": {
+      "balanced": {
+        "name": "Düzgün cavablar, dəyər-dəyər",
+        "about": "Hər dəyər eyni sayılır, hətta nadir olsa belə."
+      },
+      "accuracy": {
+        "name": "Düzgün cavablar",
+        "about": "Bütün sətirlər üzrə. Bir dəyər daha çox yayıldıqda yanıldıcı ola bilər."
+      },
+      "f1": {
+        "name": "F1 balı",
+        "about": "Qaçırılan və səhv verilən dəyərləri tarazlaşdırır."
+      },
+      "mean_error": {
+        "name": "Adi xəta",
+        "about": "Cavabın həqiqi dəyərdən orta hesabla nə qədər uzaq olduğu."
+      },
+      "large_errors": {
+        "name": "Xəta, əvvəlcə böyük olanlar",
+        "about": "Eyni, böyük xətanın daha çox sayıldığı yer."
+      },
+      "explained": {
+        "name": "İzah edilən fərqlər",
+        "about": "Modelin izah etdiyi sətirlər arasındakı fərqlərin payı (R²)."
+      }
+    },
+    "notes": {
+      "few_rows": "{count, plural, one {Yalnız # sətir} other {Yalnız # sətir}} öyrənmək üçün: bu ölçülər təxminidir.",
+      "first_rows": "Cədvəl uzundur: ilk {count, plural, one {# sətir} other {# sətir}} istifadə edildi.",
+      "rare_values": "Öyrənilməsi üçün çox nadir olan dəyərlər çıxarıldı: {values}.",
+      "too_good": "Bu, şübhəli dərəcədə yaxşıdır. “{values}” cavabı əvvəlcədən verə bilər, məsələn, sonradan doldurulubsa. Əgər belədirsə, onsuz yenidən təlim edin."
+    },
+    "matters": {
+      "title": "Ən çox nəyin əhəmiyyəti var",
+      "intro": "Modelin etibar etdiyi şey. Bu səbəb deyil: onu dəyişmək real həyatda cavabı dəyişmir."
+    },
+    "confusion": {
+      "title": "Harada səhv edir",
+      "intro": "Hər sətir həqiqi dəyər, hər sütun modelin dediyidir. Düzgün cavablar diaqonal üzərindədir.",
+      "corner": "Həqiqi dəyər"
+    },
+    "pairs": {
+      "title": "Cavablar və həqiqi dəyərlər",
+      "intro": "Hər nöqtə modelin heç vaxt görmədiyi bir sətirdir. Xətt üzərində cavab düzgündür.",
+      "label": "{low} ilə {high} arasında {count, plural, one {# sətir} other {# sətir}}: soldan sağa həqiqi dəyər, aşağıdan yuxarıya cavab.",
+      "axis": "Həqiqi dəyər"
+    },
+    "how": {
+      "title": "Necə hazırlandı",
+      "intro": "Bragnan öyrənmək üçün bu üsulları sətirlər üzərində sınadı və ən yaxşısını saxladı.",
+      "kept": "saxlanıldı",
+      "tooSlow": "bu server üçün çox yavaş",
+      "columns": "Öyrənilən: {names}.",
+      "leftOut": "Çıxarılan sütunlar",
+      "left": "{name}: {why}"
+    },
+    "methods": {
+      "linear": "Xətti model",
+      "forest": "Təsadüfi meşə",
+      "boosting": "Qradient buustinq"
+    },
+    "leftOut": {
+      "asked": "sizin istəyinizlə çıxarıldı",
+      "empty": "boş",
+      "constant": "həmişə eyni dəyər",
+      "identifier": "yalnız hansı sətir olduğunu göstərir",
+      "text": "sərbəst mətn"
+    },
+    "kinds": {
+      "number": "Rəqəm",
+      "date": "İl-ay-gün",
+      "category": "Dəyər"
+    },
+    "use": {
+      "title": "Sorğu verin",
+      "intro": "Bildiklərinizi verin: boş qoyduqlarınız cavabı daha az əmin edir.",
+      "ask": "Sorğu verin",
+      "needsValue": "Ən azı bir dəyər verin.",
+      "more": "{count, plural, one {Daha # sütun göstərin} other {Daha # sütun göstərin}}",
+      "table": "Və ya bütöv bir cədvəl üçün",
+      "tableHelp": "Eyni sütunları olan CSV faylı. Cavabları olan bir nüsxə Fayllarda saxlanılır.",
+      "askTable": "Cədvəl üçün sorğu verin",
+      "needsTable": "Cədvəl seçin.",
+      "answers": "Cavablar",
+      "typed": "Buraya yazıldı",
+      "working": "Model cavab verir…",
+      "openResult": "Cədvəli açın",
+      "missing": "Verilməyən: {names}.",
+      "rows": "Ümumilikdə {count, plural, one {# sətir cavablandırıldı} other {# sətir cavablandırıldı}}."
+    },
+    "reasons": {
+      "unreadable": "Bu, Bragnan'ın oxuya biləcəyi bir cədvəl deyil: ilk sətirində sütun adları olan CSV faylı tələb olunur.",
+      "same_names": "İki sütun eyni ada malikdir. Onlardan birini yenidən adlandırın.",
+      "too_large": "Bu cədvəl burada təlim üçün çox böyükdür. Daha az sətir və ya sütun saxlayın.",
+      "unknown_column": "Bu sütun artıq cədvəldə yoxdur. Cədvəli yenidən seçin.",
+      "no_target": "Proqnozlaşdırılacaq sütun artıq cədvəldə yoxdur.",
+      "target_not_a_number": "Proqnozlaşdırılacaq sütun rəqəmlərdən ibarət deyil. “Bir neçə dəyərdən biri” seçin.",
+      "too_few_rows": "Öyrənmək üçün dəyəri olan çox az sətir var. Bir neçə yüz yaxşı başlanğıcdır.",
+      "target_constant": "Proqnozlaşdırılacaq sütun həmişə eyni dəyərə malikdir: proqnozlaşdırmaq üçün heç nə yoxdur.",
+      "target_changes": "Ən son sətirlər ən köhnələrlə eyni dəyərlərə malik deyil. Tarix olmadan təlim edin, və ya dəyərləri qruplaşdırın.",
+      "too_many_values": "Proqnozlaşdırılacaq sütun çox fərqli dəyərə malikdir. Onları qruplaşdırın, və ya bir rəqəm proqnozlaşdırın.",
+      "too_many_columns": "Cədvəldə çox sütun var. Bəzilərini çıxarın.",
+      "no_column": "Öyrənmək üçün heç bir sütun qalmayıb: digərləri boş, həmişə eyni və ya yalnız sətirləri adlandırır.",
+      "no_known_column": "Bu cədvəldə modelin tanıdığı sütunlardan heç biri yoxdur.",
+      "too_slow": "Bu serverin icazə verdiyindən daha çox vaxt və ya yaddaş tələb edir. Daha az sətir və ya sütun saxlayın.",
+      "file_gone": "Cədvəl artıq Fayllarda deyil.",
+      "model_gone": "Modelin faylı artıq Fayllarda deyil: ondan daha istifadə edilə bilməz. Onun hesabatı qalır.",
+      "no_workshop": "Emalatxana və ya onun maşın öyrənmə dəsti artıq mövcud deyil.",
+      "no_space": "Nəticə Fayllarda saxlanıla bilmədi. Yeriniz dolu ola bilər.",
+      "unavailable": "Kod qum qutusu cavab vermədi. Daha sonra yenidən cəhd edin.",
+      "empty": "Ən azı bir dəyər verin.",
+      "crashed": "Təlim proqramı gözlənilmədən dayandı. Yenidən cəhd edin və ya daha az sütunla."
+    },
+    "delete": {
+      "title": "Bu təlimi silin",
+      "intro": "Onun hesabatı və cavabları silinir. Model və onun yaratdığı cədvəllər Fayllarda qalır.",
+      "confirm": "“{name}” və onun hesabatını silək? Modelin faylı Fayllarda qalır.",
+      "do": "Silin"
+    }
+  },
+  "teaching": {
+    "title": "Kiçik modellərə tapşırıq öyrədilib",
+    "intro": "Kiçik bir modelə dəqiq bir tapşırığı həmişə eyni şəkildə yerinə yetirməyi öyrədin: öz üslubunuzda cavab verin, mesajları çeşidləyin, qeydləri sabit formata çevirin. Böyük bir model nümunələri yazır, siz onları oxuyursunuz, sonra xidmət kiçik modeli təlim edir.",
+    "new": "Bir modelə tapşırıq öyrət",
+    "none": "Hələ yox. Çox vaxt bir bacarıq kifayətdir və heç bir xərc tələb etmir: eyni tapşırıq minlərlə dəfə təkrarlandıqda kiçik bir modelə öyrədin.",
+    "looking": "Bu serverin nə edə biləcəyi yoxlanılır…",
+    "oneAtATime": "Bir-bir: davam edənin bitməsini gözləyin və ya dayandırın.",
+    "noService": {
+      "title": "Heç bir təlim xidməti qurulmayıb",
+      "admin": "Qoşulmuş xidmətlər bölməsində Together AI və ya qrafik kartı olan öz LocalAI-nizi qurun. O vaxta qədər nümunələr yazıla və endirilə bilər.",
+      "member": "Administrator İdarəetmə bölməsində hər kəs üçün bir xidmət qurur. O vaxta qədər nümunələr yazıla və endirilə bilər.",
+      "open": "Qoşulmuş xidmətləri aç"
+    },
+    "status": {
+      "writing": "Yazılır",
+      "review": "Oxunmalı",
+      "sending": "Göndərilir",
+      "training": "Təlim edilir",
+      "ready": "Hazırdır",
+      "failed": "Bitməyib",
+      "stopped": "Dayandırılıb"
+    },
+    "statusInfo": {
+      "writing": "Əsas modeliniz nümunələri hər dəfə bir neçə dənə yazır. Cavabları istifadənizə daxildir.",
+      "review": "Nümunələr sizi gözləyir. Siz qərar verməyincə heç nə göndərilmir.",
+      "sending": "Xidmət nümunələri yoxlayır və qiymətini bildirir. Təlim yalnız limitiniz daxilində başlayır.",
+      "training": "Xidmət modeli təlim edir. Bu, bir neçə dəqiqədən bir neçə saata qədər çəkə bilər.",
+      "ready": "Model onu təlim edən xidmətdə istifadə edilə bilər.",
+      "failed": "Model olmadan bitdi. Səbəbini görmək üçün açın.",
+      "stopped": "Siz dayandırdınız. Nümunələr hələ də buradadır."
+    },
+    "stop": "Dayandır",
+    "task": "Nə etməlidir",
+    "written": "{done} / {count} nümunə yazıldı.",
+    "leave": "Bu səhifədən çıxa bilərsiniz: bitdikdə sizə xəbər veriləcək.",
+    "said": "Xidmət dedi: {words}",
+    "price": "Xidmət tərəfindən elan edilən qiymət: {price}.",
+    "yourLimit": "Limitiniz: {limit}.",
+    "teacher": "{model} tərəfindən yazılıb.",
+    "teacherTerms": "Bəzi modellərin şərtləri onların yazdıqları ilə başqa bir modeli təlim etməyi qadağan edir: nəticəni yalnız özünüz üçün istifadə etməzdən əvvəl onları oxuyun.",
+    "form": {
+      "task": "Nə etməlidir?",
+      "taskHelp": "Bir insana deyəcəyiniz kimi: nə alır, nə cavab verir, üslub, uzunluq, nəyi rədd etməlidir. Şəxsi məlumat yox.",
+      "taskExample": "Velosiped mağazasının müştərisindən mesaj alırsınız. İki və ya üç dostca cümlə ilə cavab verin. Sifariş nömrəsi yoxdursa, onu soruşun.",
+      "name": "Ad",
+      "nameExample": "Müştərilərə cavablar",
+      "examples": "Yazılacaq nümunələr",
+      "examplesHelp": "{$examplesMin} ilə {$examplesMax} arasında. Təxminən əlli nümunə üslub və ya formatı göstərir; daha çoxu daha çox halları əhatə edir.",
+      "next": "Əsas modeliniz onları yazır, bu da istifadənizə daxildir. Heç nə göndərilməzdən əvvəl onları oxuyursunuz.",
+      "start": "Nümunələri yaz",
+      "needsTask": "Nə etməli olduğunu deyin.",
+      "needsName": "Ona bir ad verin."
+    },
+    "examples": {
+      "title": "Nümunələr",
+      "intro": "Kiçik model onları kopyalayır: üslubunu, uzunluğunu və səhvlərini. Onları oxuyun, düzəldin, pislərini çıxarın.",
+      "count": "{count, plural, one {# nümunə} other {# nümunələr}}",
+      "none": "Hələ nümunə yoxdur.",
+      "notFound": "Bu sözləri olan heç bir nümunə yoxdur.",
+      "search": "Nümunələrdə axtar",
+      "pages": "Nümunələrin səhifələri",
+      "add": "Nümunə əlavə et",
+      "edit": "Nümunəni düzəldin",
+      "correct": "Düzəldin",
+      "more": "Daha çox yazdırın",
+      "moreCount": "Daha neçə?",
+      "moreHelp": "Əsas modeliniz onları, mövcud olanlardan fərqli olaraq yazır. Bu, istifadənizə daxildir.",
+      "moreDo": "Onları yazın",
+      "needsCount": "Neçə olduğunu söyləyin.",
+      "download": "Yüklə",
+      "wait": "Nümunələri dəyişmək üçün sona çatmasını gözləyin və ya dayandırın.",
+      "full": "{$examplesMax} nümunə var, mümkün olan maksimum saydadır.",
+      "question": "Nə qəbul edir",
+      "questionHelp": "Həqiqətən necə gələcəksə, səhvlər də daxil olmaqla.",
+      "answer": "Doğru cavab",
+      "answerHelp": "Tam olaraq verilməli olduğu kimi.",
+      "needsBoth": "Hər ikisini yazın.",
+      "taken": "Başqa bir nümunə eyni şeyi alır.",
+      "leaveOut": "Çıxarın",
+      "takeBack": "Geri alın",
+      "leftOut": "Çıxarılmış",
+      "leftOutInfo": "Burada qalır və göndərilmir.",
+      "yours": "Sizin",
+      "yoursInfo": "Bu nümunəni siz yazdınız."
+    },
+    "services": {
+      "together": {
+        "name": "Together AI",
+        "about": "Amerika Birləşmiş Ştatlarında bir şirkət: nümunələr bu serverdən ayrılır. Təlim bu serveri idarə edən şəxsə hesablanır, ən azı {$trainingMinUsd} dollar."
+      },
+      "localai": {
+        "name": "LocalAI",
+        "about": "İnzibatçılarınızın seçdiyi bir server, qrafik kartı ilə. Heç bir şey üçün ödəniş tələb olunmur."
+      }
+    },
+    "send": {
+      "title": "Modeli təlim edin",
+      "intro": "Yuxarıda saxlanılan nümunələr, modelin nə etməli olduğu ilə birlikdə, seçdiyiniz xidmətə gedir. Başqa heç nə göndərilmir.",
+      "none": "Heç bir təlim xidməti qurulmayıb. Nümunələr yüklənərək başqa yerdə istifadə edilə bilər.",
+      "service": "Xidmət",
+      "base": "Başlanğıc üçün kiçik model",
+      "baseHelp": "Ən kiçikləri təlim etmək və işə salmaq üçün ən az xərc tələb edir və tez-tez bir tapşırıq üçün kifayətdir.",
+      "baseAny": "Bunlardan biri və ya Hugging Face-dəki hər hansı modelin adı, sahib/ad formatında yazılır. Daha böyük model daha böyük qrafik kartı tələb edir.",
+      "limit": "Maksimum xərclənmə məbləği, ABŞ dolları ilə",
+      "limitHelp": "Xidmət ilk öncə qiymətini bildirir və limitinizdən yuxarı heç nə başlamaz. Buradakı hər kəs birlikdə bu ay {left} xərcləyə bilər. Modeli sonradan işə salmaq ayrıca hesablanır.",
+      "untriedTitle": "Hələ real hesabda təsdiqlənməmiş",
+      "untried": "Bu, bu xidmətlərin sənədlərindən qurulub və bir əvəzedici ilə sınaqdan keçirilmişdir. Əgər real bir xidmətdə problem olarsa, lütfən Bragnan layihəsinə bildirin.",
+      "do": "Göndər və təlim et",
+      "confirm": "{count, plural, one {# nümunəni} other {# nümunəni}} {service}-ə göndər və modeli təlim et?",
+      "confirmBilled": "{count, plural, one {# nümunəni} other {# nümunəni}} {service}-ə göndər və modeli ən çox {limit} dollara təlim et?",
+      "needsExamples": "Ən azı {$examplesMin} nümunə lazımdır. Hazırda saxlanılan: {count}.",
+      "needsBase": "Kiçik bir model seçin.",
+      "needsLimit": "Ən azı {$trainingMinUsd} dollar limiti verin."
+    },
+    "result": {
+      "title": "Modeli istifadə edin",
+      "together": "Bu, serveri idarə edən şəxsin Together AI hesabındadır. İstifadə etmək üçün onlar orada xüsusi bir endpoint başladır, işlədiyi müddətdə dəqiqəyə görə ödəniş edilir, sonra Administrasiya, Modellər bölməsində əlavə edirlər.",
+      "localai": "Bu, onu təlim edən LocalAI serverindədir. Serveri idarə edən şəxs həmin serveri Administrasiya, Modellər bölməsində əlavə edir, sonra bu ad altında modeli seçir.",
+      "model": "Modelin adı",
+      "instructions": "Ona veriləcək təlimatlar",
+      "instructionsHelp": "Bu sözlərlə öyrəndi: hər dəfə cavab verməli olduğu şeydən əvvəl onları yenidən verin."
+    },
+    "delete": {
+      "title": "Onu silin",
+      "intro": "Nümunələri ilə birlikdə. Model onu təlim edən xidmətdə qalır.",
+      "confirm": "“{name}” və onun nümunələrini silək?",
+      "do": "Silin",
+      "wait": "Əvvəlcə onu dayandırın."
+    },
+    "reasons": {
+      "no_model": "Hələ heç bir AI modeli qoşulmayıb. Mənim Bragnan, Modellər bölməsində bir provayder əlavə edin, sonra nümunələri yazdırın.",
+      "no_tools": "Əsas modeliniz alətlərdən istifadə edə bilmir, buna görə nümunələri saxlaya bilmir. Mənim Bragnan, Modellər bölməsində başqa birini seçin.",
+      "halted": "Köməkçilər bu serverdə dayandırılıb. Onlar qayıtdıqdan sonra nümunələri yazdırın.",
+      "budget": "Xərc limiti yazmanı dayandırdı. Artıq yazılmış nümunələr buradadır.",
+      "few": "Model yazmaq üçün yeni bir şey tapmadı. Tapşırıq haqqında daha çox deyin və ya öz nümunələrinizi əlavə edin.",
+      "teacher_failed": "Əsas modeliniz lazım olduğu kimi cavab vermədi. Qalanını sonra və ya başqa bir modellə yazdırın.",
+      "service_gone": "Təlim xidməti artıq bu serverdə qurulmayıb.",
+      "unavailable": "Təlim xidməti çox uzun müddət cavab vermədi. Əgər təlim davam edirdisə, yenidən göndərməzdən əvvəl orada hesabınıza baxın.",
+      "key_refused": "Təlim xidməti bu serverin açarını rədd etdi. Administrator onu Qoşulmuş xidmətlər bölməsində yoxlayır.",
+      "no_credit": "Bu serverin hesabında təlim xidmətində kredit qalmayıb. Administrator orada bir az əlavə edir.",
+      "no_addons": "Bu LocalAI modelləri təlim edə bilmir: onun əlavələri söndürülüb və ya təlim əlavəsi yoxdur.",
+      "refused": "Təlim xidməti rədd etdi.",
+      "odd_answer": "Təlim xidməti Bragnanın anlamadığı bir cavab verdi. Yenidən göndərməzdən əvvəl orada hesabınıza baxın.",
+      "examples_refused": "Təlim xidməti nümunələri rədd etdi.",
+      "no_price": "Təlim xidməti qiymətini deyə bilmədi, buna görə heç nə başlamadı.",
+      "too_dear": "Qiymət limitinizdən yuxarıdır, buna görə heç nə başlamadı. Limiti artırın, nümunələri buraxın və ya daha kiçik bir model seçin.",
+      "month_full": "Bu təlimlə buradakı hər kəs birlikdə bu serverin aylıq limitini keçəcəkdi. Heç nə başlamadı. Administrator onu Qoşulmuş xidmətlər bölməsində artıra bilər.",
+      "training_failed": "Təlim xidmətdə uğursuz oldu.",
+      "not_cancelled": "Burada dayandırıldı, lakin xidmət bunu təsdiqləmədi. Orada hesabınıza baxın: təlim hələ də davam edə və ödəniş edilə bilər."
+    }
+  },
+  "robots": {
+    "title": "Simulyasiyada robotlar",
+    "intro": "Simulyasiya edilmiş robot sınamaqla öyrənir: hərəkətini bir az dəyişir, daha irəli gedəni saxlayır və minlərlə dəfə yenidən başlayır. Hər şey bu serverdə baş verir.",
+    "honest": "Bu kəşf etmək və öyrətmək üçündür. Simulyasiyada işləyən robot onun xaricində işləməyə bilər və Bragnan heç bir real robotu idarə etmir.",
+    "new": "Robot təlim edin",
+    "none": "Hələ robot yoxdur. Bir dirəyi tarazlaşdırmaq yaxşı başlanğıcdır: bir neçə dəqiqə çəkir.",
+    "looking": "Bu serverin nə edə biləcəyinə baxılır…",
+    "oneAtATime": "Bir dəfəyə bir robot: öyrənəni gözləyin və ya onu dayandırın.",
+    "stop": "Dayandırın",
+    "step": "Addım {part} / {parts}. {count, plural, one {Təxminən # dəqiqə.} other {Təxminən # dəqiqə.}}",
+    "leave": "Bu səhifəni tərk edə bilərsiniz: bitdikdə sizə xəbər verilir.",
+    "variedSaid": "Hər dəfə bir az fərqlənən dünyalarda öyrənir.",
+    "status": {
+      "queued": "Gözləyir",
+      "training": "Öyrənir",
+      "ready": "Hazırdır",
+      "failed": "Bitməyib",
+      "stopped": "Dayandırılıb"
+    },
+    "statusInfo": {
+      "queued": "Server bacaran kimi başlayır.",
+      "training": "Təkrar-təkrar sınayır, bir dəfəyə bir neçə sınaq.",
+      "ready": "Öyrənməyi bitirib. Onu izləmək üçün açın.",
+      "failed": "Öyrənməyi bitirə bilmədi. Niyə olduğunu görmək üçün açın.",
+      "stopped": "Siz onu sondan əvvəl dayandırdınız. Heç nə saxlanılmadı."
+    },
+    "tasks": {
+      "balance": {
+        "name": "Bir dirəyi balanslaşdırmaq",
+        "level": "Asan",
+        "about": "Bir araba dirəyi dik tutmaq üçün sola və sağa hərəkət edir."
+      },
+      "swim": {
+        "name": "Üzmək",
+        "level": "Asan",
+        "about": "Üç bağlantı sırası, iki oynaqlarında əyilərək irəliləyir."
+      },
+      "run": {
+        "name": "İki ayaq üzərində qaçmaq",
+        "level": "Orta",
+        "about": "Ön ayağı və arxa ayağı olan uzun bir bədən irəli qaçır. O, yan tərəfə yıxıla bilməz."
+      },
+      "hop": {
+        "name": "Bir ayaq üzərində tullanmaq",
+        "level": "Çətin",
+        "about": "Bir ayaq (ayaqlı) yıxılmadan irəli tullanır. Yan tərəfə yıxıla bilməz."
+      },
+      "walk": {
+        "name": "İki ayaq üzərində gəzmək",
+        "level": "Çətin",
+        "about": "İki ayaq yıxılmadan irəli gedir. Yan tərəfə yıxıla bilməz."
+      }
+    },
+    "form": {
+      "task": "Nəyi öyrənməlidir",
+      "minutes": "Öyrənmə müddəti",
+      "minutesHelp": "O bu müddətdə bu serverin prosessorlarından istifadə edir. Çətin olanlar ən uzun müddət tələb edir.",
+      "count": "{count, plural, one {# dəqiqə} other {# dəqiqə}}",
+      "varied": "Bir az fərqlənən dünyalarda",
+      "variedHelp": "Kütlələr, sürtünmə və oynaqlar hər cəhddə dəyişir. O, daha yavaş öyrənir və bir şey gözlənildiyi kimi olmadıqda daha yaxşı saxlayır.",
+      "name": "Ad (istəyə bağlı)",
+      "start": "Öyrənməyə başlayın"
+    },
+    "missing": {
+      "workshop": {
+        "title": "Emalatxana söndürülüb",
+        "how": "Robotlar emalatxanada, bu serverin qalan hissəsindən ayrı olaraq öyrənirlər."
+      },
+      "kit": {
+        "title": "Fizika və robotlar dəsti quraşdırılmayıb",
+        "how": "O, simulyatoru saxlayır. Administrator onu hər kəs üçün bir dəfə quraşdırır."
+      },
+      "note": "Fizika və robotlar dəsti, robotun simulyasiyada öyrənməsi üçün."
+    },
+    "better": {
+      "yes": {
+        "short": "Öyrəndi",
+        "title": "Heç nə etməyən bir robotdan daha yaxşı işləyir",
+        "info": "Heç etmədiyi cəhdlərdə, əksəriyyəti eyni robotun hərəkət etmədiyi zamankından daha yaxşı oldu."
+      },
+      "unsure": {
+        "short": "Bəlli deyil",
+        "title": "Heç kim onun heç nə etməyən bir robotdan daha yaxşı olub-olmadığını deyə bilməz",
+        "info": "Bəzi cəhdlər uğurlu olur, bəziləri yox. Daha çox vaxt bunu həll edə bilər."
+      },
+      "no": {
+        "short": "Öyrənmədi",
+        "title": "Heç nə etməyən bir robotdan daha yaxşı deyil",
+        "info": "Ona daha çox vaxt verin və ya daha asan bir tapşırıqla başlayın."
+      }
+    },
+    "holds": {
+      "yes": {
+        "title": "Bir az fərqli dünyalarda saxlayır",
+        "info": "Digər kütlələr, sürtünmə və oynaqlarla təxminən eyni dərəcədə yaxşı işləyir."
+      },
+      "partly": {
+        "title": "Bir az fərqli dünyalarda daha az yaxşı işləyir",
+        "info": "Digər kütlələr, sürtünmə və oynaqlarla, edə biləcəyinin böyük bir hissəsini itirir. Fərqlənən dünyalarda öyrənmək kömək edə bilər."
+      },
+      "no": {
+        "title": "Bir az fərqli dünyalarda uğursuz olur",
+        "info": "O bu tək dünyanı əzbər öyrəndi. Simulyasiyadan kənarda, heç bir şey heç vaxt tam gözlənildiyi kimi olmur."
+      }
+    },
+    "watch": {
+      "title": "İzləyin",
+      "intro": "Adi bir cəhdin ilk saniyələri, nə ən yaxşısı, nə də ən pisi.",
+      "gone": "Səhnə artıq Fayllarda deyil.",
+      "open": "Fayllarda açın",
+      "learned": "Öyrəndiyini yükləyin",
+      "learnedInfo": "Rəqəmlər cədvəli və onu necə istifadə etmək barədə mətn. O, bu robotu eyni simulyatorda, Gymnasiumda idarə edir, başqa heç nə."
+    },
+    "worth": {
+      "title": "Onun dəyəri nədir?",
+      "intro": "{count, plural, one {Ölçülən # cəhddə heç vaxt edilməyib.} other {Ölçülən # cəhddə heç vaxt edilməyib. Ortancıl verilir.}}",
+      "robot": "Robot",
+      "metres": "Məsafə",
+      "seconds": "Vaxt",
+      "fell": "Yıxılmalar",
+      "nothing": "Heç nə etməmək",
+      "trained": "Öyrəndikdən sonra",
+      "changed": "Öyrəndikdən sonra, bir az fərqli dünyalarda",
+      "of": "{count} / {all}",
+      "longest": "Bir cəhd ən çox {time} davam edir.",
+      "tries": "{count, plural, one {# cəhddə öyrəndi.} other {# cəhddə öyrəndi.}}"
+    },
+    "curve": {
+      "title": "Necə öyrəndi",
+      "seconds": "Öyrəndikcə dirəyi nə qədər dik tutdu. Arada aşağı düşməsi normaldır.",
+      "metres": "Öyrəndikcə nə qədər uzağa getdi. Arada aşağı düşməsi normaldır.",
+      "label": "{low}-dən {high}-ə qədər {time} içində",
+      "best": "Ən yaxşı: {value}"
+    },
+    "delete": {
+      "title": "Sil",
+      "intro": "Hesabatı ilə birlikdə. Onun səhnəsi və öyrəndikləri Fayllarda qalır.",
+      "confirm": "“{name}” və hesabatını silək?",
+      "do": "Sil"
+    },
+    "reasons": {
+      "crashed": "Proqram səbəb göstərmədən dayandı. Yenidən cəhd edin və ya inzibatçılara bildirin.",
+      "too_slow": "Bu serverin icazə verdiyindən daha çox yaddaş istifadə etdi.",
+      "no_workshop": "Emalatxana və ya fizika və robotlar dəsti artıq mövcud deyil.",
+      "no_space": "Nəticə Fayllarda saxlanıla bilmədi: yeriniz dolmuş ola bilər.",
+      "unavailable": "Qum qutusu cavab vermədi. Daha sonra yenidən cəhd edin."
+    }
+  },
   "mcp": {
     "title": "MCP serverləri",
     "intro": "Model Kontekst Protokolunu danışan digər tətbiqlərdən alətləri birləşdirin. Köməkçiniz onlardan öz alətləri kimi, eyni icazələr altında istifadə edə bilər.",
@@ -7768,13 +8305,18 @@
       "workshop_files": "Emalatxana faylları",
       "workshop_install": "Emalatxanada proqram quraşdırın",
       "workshop_manage": "Emalatxananı idarə edin",
+      "train_model": "Cədvəl üzərində model təlimi",
+      "ask_trained_model": "Təlim keçmiş modelə sual verin",
+      "trainings": "Təlim keçmiş modellər",
       "workshop_run": "Emalatxanada işləyin",
       "workshop_run_online": "Emalatxanada internetə çıxışla işləyin",
       "workshop_batch": "Emalatxanada bir sıra işlədin",
       "research_mode": "Dərin araşdırma",
       "share_progress": "Tərəqqini paylaş",
       "about_bragnan": "Bragnanın nə edə biləcəyinə baxın",
-      "change_instance_setting": "Instansiyanın parametrini dəyişin"
+      "change_instance_setting": "Instansiyanın parametrini dəyişin",
+      "teach_model": "Kiçik bir modelə tapşırıq öyrət",
+      "train_robot": "Simulyasiyada robot öyrət"
     },
     "about": {
       "addresses_create": "Sizə çatdıran ləqəb və ya müvəqqəti ünvan yaradır.",
@@ -7878,13 +8420,18 @@
       "workshop_files": "Fayllarınızla emalatxananız arasında faylları kopyalayır.",
       "workshop_install": "Proqramı emalatxananızda quraşdırır və orada qalır.",
       "workshop_manage": "Emalatxananızda nəyin quraşdırıldığını göstərir, proqramı silir, emalatxananı saxlayır və ya əvvəlki vəziyyətinə qaytarır.",
+      "train_model": "Cədvəllərinizdən birində kiçik bir model təlim edir, onun sütunlarından birini proqnozlaşdırmaq üçün.",
+      "ask_trained_model": "Təlim verdiyiniz modelə bir neçə sətir və ya bütöv bir cədvəl üçün sual verir.",
+      "trainings": "Təlim verdiyiniz modelləri siyahılayır, hesabatlarını göstərir, adlarını dəyişir, dayandırır və ya silir.",
       "workshop_run": "Emalatxananızda quraşdırılmış proqramlarla oflayn əmrləri icra edir.",
       "workshop_run_online": "Emalatxananızda internetə də çıxa bilən əmrləri icra edir.",
       "workshop_batch": "Sizin emalatxananızda eyni əmri bir çox dəyər üçün bir dəfəyə, oflayn işlədir və nəticələri cədvəldə toplayır.",
       "research_mode": "Sorğu üçün dərin araşdırmanı səbəbi ilə birlikdə açır və ya bağlayır.",
       "share_progress": "Uzun bir sorğunun işləyərkən necə getdiyini sizə bildirir.",
       "about_bragnan": "Bragnanın burada nə təklif etdiyini bilir və sizə ona yol göstərir.",
-      "change_instance_setting": "Bir administrator razılaşdıqdan sonra bu Bragnandakı hər kəs üçün bir parametr dəyişir."
+      "change_instance_setting": "Bir administrator razılaşdıqdan sonra bu Bragnandakı hər kəs üçün bir parametr dəyişir.",
+      "teach_model": "Kiçik bir modelə bir tapşırığı öyrətmək üçün yazılmış nümunələr var və hər birinin harada olduğunu göstərir.",
+      "train_robot": "Simulyasiya edilmiş bir robotun sınaqla öyrənməsini təmin edir və nə qədər yaxşı iş gördüyünü göstərir."
     },
     "details": {
       "addresses_create": "Bu serverin domenində əsas ünvanınıza çatdıran bir ünvan yaradır: istədiyiniz adla bir ləqəb və ya qeydiyyat üçün təsadüfi adla müvəqqəti ünvan. Müvəqqəti ünvan verilən vaxtdan sonra, bir saatdan {$addressDays} günə qədər, qəbul etməyi dayandırır. Hər bir ünvanı mövcud olmamışdan əvvəl təsdiq edirsiniz.",
@@ -7988,13 +8535,18 @@
       "workshop_files": "Fayllarınızdan birini emalatxanıza kopyalayır ki, oradakı proqram onun üzərində işləyə bilsin, emalatxanadan bir nəticəni Fayllarınızda saxlayır və ya emalatxanada nə olduğunu siyahılayır. Fayllarınız heç vaxt bütövlükdə emalatxanaya açılmır: hər bir fayl adı ilə, {$workshopCopyMb} MB-a qədər kopyalanır. O, sizdən əvvəlcədən soruşmur.",
       "workshop_install": "PyPI (Python), npm (Node.js) və ya conda-forge (ffmpeg və ya pandoc kimi proqramlar) vasitəsilə alətləri və kitabxanaları emalatxananızda quraşdırır, onlar növbəti dəfə üçün orada qalır. O, sizdən əvvəlcədən soruşur, dəqiq adlarla: hər kəs bu yerlərdə paket dərc edə bilər. Serverin özündə heç nə quraşdırılmır, heç nə onun administratoru kimi işləmir və quraşdırma yalnız həmin yerlərə çatır. Emalatxana əvvəlcədən saxlanılır ki, geri qayıda biləsiniz.",
       "workshop_manage": "Emalatxananızda nəyin quraşdırıldığını və onun tutduğu yeri göstərir, proqramı silir və emalatxananı soruşmadan saxlayır (ən son üçü saxlanılır). Onu əvvəlki vəziyyətinə qaytarmaq sizdən əvvəlcədən soruşur: o vaxtdan bəri edilənlər itir. Onu boşaltmaq hər dəfə sizdən soruşur: içindəki hər şey birdəfəlik silinir, saxlanmış surətləri də daxil olmaqla.",
+      "train_model": "Fayllarınızdakı bir cədvəli (CSV) oxuyur və adını verdiyiniz sütunu soruşmadan proqnozlaşdıran bir model təlim edir. Emalatxanada, bu serverdən uzaqda və internet olmadan, bir dəfəyə bir model, bir neçə dəqiqə ərzində işləyir. Modelin dəyərini dürüst şəkildə söyləmək üçün bəzi sətirləri kənara saxlayır. Model Fayllarınızda saxlanılır.",
+      "ask_trained_model": "Təlim verdiyiniz modelə soruşmadan sətirlər və ya Fayllarınızdan bir cədvəl verir. Cədvəl üçün cavablar Fayllarınızda bir nüsxə olaraq saxlanılır; cədvəlin özü dəyişdirilmir. Heç bir şey bu serverdən çıxmır.",
+      "trainings": "Təlim keçmiş modellərinizi siyahılayır, hesabatlarını oxuyur, adlarını dəyişir və təlimdə olanı soruşmadan dayandırır. Bir təlimi silmək əvvəlcə sizdən soruşur: onun hesabatı və cavabları tamamilə silinir. Modelin faylı Fayllarda qalır.",
       "workshop_run": "Emalatxananızda əmrləri icra edir: bir sorğudan digərinə qalan, orada quraşdırılmış proqramlarla bir məkan. Onun interneti yoxdur, kopyalananlar istisna olmaqla fayllarınıza girişi yoxdur və serverə və ya anbarınıza girişi yoxdur. Bir əmr bitdikdən sonra heç nə işləməyə davam etmir. O, sizdən əvvəlcədən soruşmur, çünki onun etdiyi heç nə emalatxananı tərk edə bilməz.",
       "workshop_run_online": "Emalatxananızda internetə də çıxa bilən əmrləri icra edir, ancaq administratorun icazə verdiyi saytlara: məsələn, bir layihə və ya fayl endirmək üçün. O, sizdən əvvəlcədən soruşur, çünki emalatxanada olanlar daha sonra onu tərk edə bilər.",
       "workshop_batch": "Hər bir dəyər dəsti üçün bir əmri bir dəfə işlədir (parametrlərin süpürülməsi, çoxsaylı fayllar üzərində eyni analiz, simulyasiyanın variantları), serverin prosessorlarında bir neçə dəfə eyni anda, sonra nəticələri cədvəldə göstərir. Emalatxananın özü kimi, internetə və sizin fayllarınıza girişi yoxdur, yalnız kopyalananlar, server və ya anbarınız istisna olmaqla. Bir sıra ən çox beş dəqiqə davam edir. Sizdən əvvəlcədən soruşmur, çünki etdiyi heç bir şey emalatxanadan çıxa bilməz.",
       "research_mode": "İşdəki sorğuya, göründüyündən daha böyük olduqda, dərin araşdırmanın limitlərini verir və səbəbini deyir: səbəb sorğunun təfərrüatlarındadır. Yalnız sizin başlatdığınız sorğu üçün, əgər rolunuz dərin araşdırmanı əhatə edirsə və instansiya Bragnanın onu başlatmasına icazə verirsə. Onu söndürdükdən sonra Bragnan onu bir daha aça bilməz. Başqa heç bir şeyə təsir etmir.",
       "share_progress": "Dərin araşdırma zamanı, indiyə qədər tapdıqlarının qısa bir qeydini sizə göndərir: tətbiqdə və sorğunun gəldiyi söhbət tətbiqində. Dəqiqədə ən çoxu bir dənə. Başqa heç bir şeyə təsir etmir.",
       "about_bragnan": "Bragnanın nə etdiyinin siyahısını oxuyur: nə hazırdır, nə söndürülmüş və ya qurulmamışdır, nəyi hələ bağlamamısınız və rolunuz nəyə icazə vermir. Heç nəyi dəyişmir və hesablarınızın heç bir məzmununu görmür.",
-      "change_instance_setting": "Administratorlar üçün: fayl ölçüləri, adam başına yer, saxlama müddəti, giriş müddətləri, sorğu limitləri, model yenidən cəhdləri və öyrənmə. Hər dəfə, hər rejimdə, indiki və yeni dəyər ilə soruşur. Şifrə və ya açar tələb edənlər (giriş, şəbəkə, etibar, xidmətlər, söhbət tətbiqləri) heç vaxt söhbətdən dəyişdirilmir: sizə ekranın linkini verir. Hər dəyişiklik audit jurnalındadır."
+      "change_instance_setting": "Administratorlar üçün: fayl ölçüləri, adam başına yer, saxlama müddəti, giriş müddətləri, sorğu limitləri, model yenidən cəhdləri və öyrənmə. Hər dəfə, hər rejimdə, indiki və yeni dəyər ilə soruşur. Şifrə və ya açar tələb edənlər (giriş, şəbəkə, etibar, xidmətlər, söhbət tətbiqləri) heç vaxt söhbətdən dəyişdirilmir: sizə ekranın linkini verir. Hər dəyişiklik audit jurnalındadır.",
+      "teach_model": "Köməkçi əsas modelinizə nümunələri yazdırır, bu da istifadənizə daxildir və nə vaxt oxuna biləcəyini bildirir. O, sizin üçün nümunələri oxuya, xidməti və ya onun qiymətini seçə və ya heç nə göndərə bilməz: bunları yalnız siz, modelin səhifəsində edirsiniz.",
+      "train_robot": "Robot bu serverdə, interneti olmayan bir emalatxanada, bir dəfəyə {$robotMinutes}-dən {$robotMostMinutes} dəqiqəyə qədər simulyasiya olunur. Nəticə, bir səhnə və rəqəmlər cədvəli, Fayllarınıza gedir. Heç bir real robotu idarə etmir."
     }
   },
   "notFound": {
@@ -8683,6 +9235,32 @@
         "openalex_keyHint": "Pulsuz, OpenAlex hesabınızdan.",
         "semantic_scholar_key": "Semantic Scholar API açarı",
         "semantic_scholar_keyHint": "Pulsuz, Semantic Scholar vebsaytında tələb olunur; yalnız bu nümunə üçündür."
+      },
+      "together": {
+        "name": "Together AI, kiçik modelləri öyrətmək üçün",
+        "about": "İnsanların yazdığı və ya oxuduğu nümunələr üzərində kiçik modelləri öyrədir. Nümunələr ABŞ-dakı bu şirkətə göndərilir və hər təlim hesabınıza orada yazılır.",
+        "open": "Together AI-ni aç",
+        "steps": [
+          "together.ai saytında hesab yaradın, kredit əlavə edin və API açarı yaradın.",
+          "Açarı bura daxil edin, hər kəsin təlimlərinin otuz gün ərzində birlikdə nə qədər başa gələ biləcəyini göstərin. Hər bir şəxs həmçinin hər təlim üçün limit təyin edir və heç nə bu limitlərdən yuxarı başlamaz.",
+          "Öyrədilmiş modeli işə salmaq, Together AI-da başlatdığınız və dayandırdığınız xüsusi bir son nöqtədə, dəqiqəyə görə ayrıca hesablanır."
+        ],
+        "api_key": "API açarı",
+        "api_keyHint": "Yalnız Together AI-ya gedir.",
+        "monthly_usd": "Otuz gün ərzində hər kəs üçün ən çox, ABŞ dolları ilə",
+        "monthly_usdHint": "Bu serverin təlimləri üçün elan edilmiş qiymətlər, silinmişlər də daxil olmaqla."
+      },
+      "tuning_localai": {
+        "name": "Kiçik modelləri öyrədən bir LocalAI",
+        "about": "Qrafik kartı olan öz LocalAI serveriniz. Bragnanın quraşdırdığı təlim keçirə bilməz: təhlükəsizlik üçün əlavələri söndürülmüşdür.",
+        "steps": [
+          "Qrafik kartı olan bir kompüterdə LocalAI-ni əlavələri açıq və təlim əlavəsi (trl) quraşdırılmış halda işə salın. Onu öz şəbəkənizdə saxlayın.",
+          "Ünvanını bura daxil edin və əgər tələb edərsə, açarını da daxil edin."
+        ],
+        "server_url": "Server ünvanı",
+        "server_urlHint": "Məsələn http://gpu.home:8080. Öz şəbəkənizdə ola bilər.",
+        "api_key": "API açarı",
+        "api_keyHint": "Yalnız bu LocalAI tələb edərsə."
       }
     },
     "amounts": {

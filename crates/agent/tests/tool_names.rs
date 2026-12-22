@@ -58,6 +58,13 @@ fn every_tool() -> Registry {
             reliability: bragnan_agent::reliability::Reliability::NONE,
             first_look: std::time::Duration::ZERO,
         })
+        .with_teaching(&bragnan_core::config::TeachingConfig {
+            together: None,
+            localai: Some(bragnan_core::config::TuningServerConfig {
+                url: "http://gpu.home:8080".into(),
+                api_key: None,
+            }),
+        })
         .with_drives(drives, stores.clone())
         .with_mail(Default::default())
         .with_calendar(Default::default())

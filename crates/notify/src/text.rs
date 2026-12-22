@@ -77,6 +77,22 @@ pub struct Texts {
     pub skill_change_title: &'static str,
     pub skill_merge_title: &'static str,
     pub skill_retire_title: &'static str,
+    /// `{name}`: a model the person trains is ready (ADR-0114), and what it is worth.
+    pub training_ready_title: &'static str,
+    pub training_better: &'static str,
+    pub training_unsure: &'static str,
+    pub training_no_better: &'static str,
+    pub training_failed_title: &'static str,
+    pub training_failed_body: &'static str,
+    pub robot_better: &'static str,
+    pub robot_unsure: &'static str,
+    pub robot_no_better: &'static str,
+    pub robot_failed: &'static str,
+    /// `{name}`: the examples written for a small model wait for the person.
+    pub teaching_review_title: &'static str,
+    pub teaching_review_body: &'static str,
+    pub teaching_ready_body: &'static str,
+    pub teaching_failed_body: &'static str,
     /// A tool call of the assistant waits for the person's approval.
     pub approval_title: &'static str,
     /// `{action}`: the tool's title.
