@@ -53,6 +53,7 @@ use crate::attachments;
 use crate::autonomy;
 use crate::feature_requests::Feature;
 use crate::given;
+use crate::grants;
 use crate::memory::{self, Embedders, Recall};
 use crate::model_choice::{self, ChosenBy, Refusal};
 use crate::policy::{self, Decision};
@@ -68,7 +69,8 @@ use crate::tiering::{self, Tier};
 use crate::tools::builtin::{DELEGATE, FIND_TOOLS, UPDATE_PLAN};
 use crate::tools::files::READ_FILE;
 use crate::tools::research::{RESEARCH_MODE, SHARE_PROGRESS};
-use crate::tools::{Effect, Registry, Risk, ToolCtx, ToolDef, ToolError};
+use crate::tools::web::WEB_SEARCH;
+use crate::tools::{Effect, Registry, Risk, Tool, ToolCtx, ToolDef, ToolError};
 use crate::usage::{self, CallRecord, CallUsage, Hold};
 use crate::{RUN_JOB_KIND, events, providers, routing, toolset, turns};
 use bragnan_memory::embed::SharedEmbedder;
@@ -93,6 +95,8 @@ const CONTROL_CHECK: Duration = Duration::from_secs(1);
 pub const MAX_CONSECUTIVE_FAILURES: usize = 3;
 /// Model turns more, after the fresh start of a run that went round in circles (ADR-0085).
 pub const FRESH_TURNS: usize = 6;
+/// Calls of the same kind that one card asks about.
+pub const MAX_ASKED_TOGETHER: usize = 20;
 /// Characters of one tool result given back to the model.
 pub const MAX_TOOL_OUTPUT_CHARS: usize = 16_000;
 /// How deep helpers go (a helper cannot delegate further).
@@ -261,8 +265,8 @@ async fn load_context(
             .fetch_one(&mut *tx)
             .await
             .map_err(db_err)?;
-    let messages = runs::history(&mut tx, run, HISTORY_MESSAGES).await?;
-    let others = runs::unanswered(&mut tx, run).await?;
+    let messages = runs::history(&mut tx, run, recall.context_id, HISTORY_MESSAGES).await?;
+    let others = runs::unanswered(&mut tx, run, recall.context_id).await?;
     let skills = crate::skills::index(&mut tx).await?;
     tx.commit().await.map_err(db_err)?;
     let mut whole = (messages.len() as i64) < HISTORY_MESSAGES;
@@ -957,18 +961,19 @@ async fn work(
         Ok(m) => m,
         Err((code, message)) => return fail(db, scope, run.id, &code, &message).await,
     };
-    // The light model, when the run has one, settles a topic the router's scores leave open.
+    // The light model says which topic it is about; without one, the model that answers does. The offline
+    // model of the demo has nothing to say of it.
     let aside = |c| crate::arbiter::LightArbiter::new(db, scope, &run, c);
     let arbiter = (models.main_from == 1).then(|| aside(&models.candidates[0]));
+    let main = &models.candidates[models.main_from];
+    let filer = arbiter.or_else(|| main.provider_id.is_some().then(|| aside(main)));
     let recall = memory::recall(
         db,
         embedders,
         scope,
         &run,
-        true,
-        arbiter
-            .as_ref()
-            .map(|a| a as &dyn bragnan_memory::router::Arbiter),
+        tools.filing(),
+        filer.as_ref().map(|a| a as &dyn bragnan_memory::router::Arbiter),
     )
     .await;
     let ambiguous = !recall.ask_between.is_empty();
@@ -1424,6 +1429,33 @@ enum CallResult {
     Parked,
     /// A helper stopped where it is ([`LoopEnd::Held`]).
     Held(Option<StopRule>),
+}
+
+/// What the rules say of a call.
+struct Judged {
+    decision: Decision,
+    /// Why it asks beyond the tool's own rule.
+    reason: Option<approvals::Reason>,
+    /// The permission of the program that woke the request, when that is why it runs.
+    granted: Option<script_grants::Covered>,
+}
+
+/// A call that waits for the person.
+struct ToAsk {
+    step: uuid::Uuid,
+    call_id: String,
+    args: Value,
+    def: ToolDef,
+    reason: Option<approvals::Reason>,
+    said: approvals::Said,
+}
+
+/// What a call that asks has in common with others (ADR-0117).
+fn kind_of(def: &ToolDef, reason: Option<&approvals::Reason>) -> grants::Kind {
+    match reason {
+        Some(approvals::Reason::UnknownAddress(_)) => grants::Kind::Addresses,
+        _ => grants::Kind::Tool(def.name.to_owned()),
+    }
 }
 
 struct AgentLoop<'a> {
@@ -2782,6 +2814,7 @@ impl AgentLoop<'_> {
                 futures_util::future::join_all(planned.iter().map(|(id, name, arguments, _, _, refused)| {
                     let slots = &slots;
                     let offered = &offered;
+                    let later = &calls[at + group..];
                     async move {
                         match refused {
                             Some(r) => {
@@ -2790,7 +2823,8 @@ impl AgentLoop<'_> {
                             }
                             None => {
                                 let _slot = slots.acquire().await.ok();
-                                self.run_call(run, offered, id, name, (*arguments).clone()).await
+                                self.run_call(run, offered, id, name, (*arguments).clone(), later)
+                                    .await
                             }
                         }
                     }
@@ -2931,6 +2965,7 @@ impl AgentLoop<'_> {
         call_id: &str,
         name: &str,
         args: Value,
+        later: &[(String, String, Value)],
     ) -> Result<CallResult, JobError> {
         let registered = self.registry.get(name).cloned();
         let title = registered.as_ref().map_or("Unknown action", |t| t.def().title);
@@ -3058,61 +3093,11 @@ impl AgentLoop<'_> {
                 )
                 .await;
         }
-        let mut granted = None;
-        let stake = autonomy::stake(&def, Some(&args));
-        let (decision, autonomy) = {
-            let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
-            let autonomy = autonomy::mine(&mut tx).await.map_err(retry)?;
-            let mut d = policy::decide_call(&mut tx, self.scope, &def, stake, &autonomy)
-                .await
-                .map_err(retry)?;
-            // A sign-in the person gave this run's automation on screen (ADR-0043).
-            if d == Decision::Ask {
-                let covered = sign_ins::covers(&mut tx, run.id, def.name, &args).await;
-                if covered.map_err(retry)? {
-                    d = Decision::Allow;
-                }
-            }
-            // A permission approved with the program that woke this run (ADR-0066).
-            if d == Decision::Ask {
-                granted = script_grants::covers(&mut tx, run.id, &def, &args)
-                    .await
-                    .map_err(retry)?;
-                if granted.is_some() {
-                    d = Decision::Allow;
-                }
-            }
-            tx.commit().await.map_err(retry_db)?;
-            // A purchase rule of the person (ADR-0054).
-            if d == Decision::Ask && tool.standing_approval(&ctx, &args).await {
-                d = Decision::Allow;
-            }
-            (d, autonomy)
-        };
-        // Outside content in the request: an outgoing action asks first (ADR-0039).
-        // Opening an address does only when nobody gave it to the request (ADR-0109).
-        let opens = tool.opens(&args).filter(|_| def.risk != Risk::Critical);
-        let mut outside = None;
-        if decision == Decision::Allow
-            && autonomy.asks_after_reading(&def, opens.is_some())
-            && !def.internal
-            && self.read_outside_content(run).await?
-            && !(autonomy.excused_on_site(&def, stake) && tool.stays_on_site(&ctx, &args).await)
-        {
-            outside = match opens {
-                Some(url) if self.was_given(run, url).await? => None,
-                Some(url) => Some(match given::site(url) {
-                    Some(site) => approvals::Reason::UnknownAddress(site),
-                    None => approvals::Reason::OutsideContent,
-                }),
-                None => Some(approvals::Reason::OutsideContent),
-            };
-        }
-        let decision = if outside.is_some() {
-            Decision::Ask
-        } else {
-            decision
-        };
+        let Judged {
+            decision,
+            reason,
+            granted,
+        } = self.judge(run, tool.as_ref(), &def, &ctx, &args).await?;
         match decision {
             Decision::Deny(reason) => {
                 return self
@@ -3146,32 +3131,17 @@ impl AgentLoop<'_> {
                     .map_err(retry)?;
                 match existing.as_ref().map(|a| a.status.as_str()) {
                     None => {
-                        let said = approvals::Said::by(tool.as_ref(), &ctx, &args).await;
-                        approvals::request(
-                            &mut tx,
-                            self.scope,
-                            run.id,
-                            step.id,
-                            &def,
-                            call_id,
-                            &args,
-                            outside.as_ref(),
-                            &said,
-                        )
-                        .await
-                        .map_err(retry)?;
                         tx.commit().await.map_err(retry_db)?;
-                        steps::set_status(
-                            self.db,
-                            self.scope,
-                            run.id,
-                            step.id,
-                            StepStatus::WaitingUser,
-                            Some("Waiting for your approval."),
-                        )
-                        .await
-                        .map_err(retry)?;
-                        return self.park_for_approval(run).await;
+                        let said = approvals::Said::by(tool.as_ref(), &ctx, &args).await;
+                        let first = ToAsk {
+                            step: step.id,
+                            call_id: call_id.to_owned(),
+                            args,
+                            def,
+                            reason,
+                            said,
+                        };
+                        return self.ask_together(run, offered, first, later).await;
                     }
                     Some("pending") => {
                         tx.commit().await.map_err(retry_db)?;
@@ -3314,6 +3284,213 @@ impl AgentLoop<'_> {
         }
     }
 
+    /// What the rules say of a call that is about to be made.
+    async fn judge(
+        &self,
+        run: &Run,
+        tool: &dyn Tool,
+        def: &ToolDef,
+        ctx: &ToolCtx,
+        args: &Value,
+    ) -> Result<Judged, JobError> {
+        let root = run.parent_run_id.unwrap_or(run.id);
+        let mut granted = None;
+        let stake = autonomy::stake(def, Some(args));
+        // What the person allowed by an answer: never a call that asks every time (ADR-0117).
+        let kind = grants::Kind::Tool(def.name.to_owned());
+        let (mut decision, autonomy, allowed) = {
+            let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
+            let autonomy = autonomy::mine(&mut tx).await.map_err(retry)?;
+            let mut d = policy::decide_call(&mut tx, self.scope, def, stake, &autonomy)
+                .await
+                .map_err(retry)?;
+            // A sign-in the person gave this run's automation on screen (ADR-0043).
+            if d == Decision::Ask {
+                let covered = sign_ins::covers(&mut tx, run.id, def.name, args).await;
+                if covered.map_err(retry)? {
+                    d = Decision::Allow;
+                }
+            }
+            // A permission approved with the program that woke this run (ADR-0066).
+            if d == Decision::Ask {
+                granted = script_grants::covers(&mut tx, run.id, def, args)
+                    .await
+                    .map_err(retry)?;
+                if granted.is_some() {
+                    d = Decision::Allow;
+                }
+            }
+            let allowed = def.risk != Risk::Critical
+                && !def.internal
+                && grants::covers(&mut tx, root, &kind).await.map_err(retry)?;
+            if d == Decision::Ask && allowed {
+                d = Decision::Allow;
+            }
+            tx.commit().await.map_err(retry_db)?;
+            // A purchase rule of the person (ADR-0054).
+            if d == Decision::Ask && tool.standing_approval(ctx, args).await {
+                d = Decision::Allow;
+            }
+            (d, autonomy, allowed)
+        };
+        // Outside content in the request: an outgoing action asks first (ADR-0039).
+        // Opening an address does only when nobody gave it to the request (ADR-0109).
+        let opens = tool.opens(args).filter(|_| def.risk != Risk::Critical);
+        let mut reason = None;
+        // One that asks every time says so: what was read changes nothing for it.
+        let minds = match decision {
+            Decision::Allow => true,
+            Decision::Ask => def.risk != Risk::Critical,
+            Decision::Deny(_) => false,
+        };
+        if minds
+            && autonomy.asks_after_reading(def, opens.is_some())
+            && !def.internal
+            && self.read_outside_content(run).await?
+            && !(autonomy.excused_on_site(def, stake) && tool.stays_on_site(ctx, args).await)
+        {
+            reason = match opens {
+                Some(url) if self.was_given(run, url).await? => None,
+                Some(url) => match given::site(url) {
+                    Some(site) => Some(approvals::Reason::UnknownAddress(site)),
+                    None if allowed => None,
+                    None => Some(approvals::Reason::OutsideContent),
+                },
+                None if allowed => None,
+                None => Some(approvals::Reason::OutsideContent),
+            };
+        }
+        if reason.is_some() {
+            decision = Decision::Ask;
+        }
+        Ok(Judged {
+            decision,
+            reason,
+            granted,
+        })
+    }
+
+    /// Asks about a call, and at the same time about those of the same kind that come `later` in the
+    /// turn (ADR-0117): the person sees them together, and answers once or one by one. Calls that ask
+    /// every time are asked about one after the other.
+    async fn ask_together(
+        &self,
+        run: &Run,
+        offered: &BTreeSet<String>,
+        first: ToAsk,
+        later: &[(String, String, Value)],
+    ) -> Result<CallResult, JobError> {
+        let kind = kind_of(&first.def, first.reason.as_ref());
+        let alone = first.def.risk == Risk::Critical;
+        let mut asked = vec![first];
+        for (call_id, name, args) in later.iter().filter(|_| !alone) {
+            if asked.len() >= MAX_ASKED_TOGETHER {
+                break;
+            }
+            if asked.iter().any(|a| a.def.name == name && a.args == *args) {
+                continue;
+            }
+            if let Some(another) = self.would_ask(run, offered, call_id, name, args, &kind).await? {
+                asked.push(another);
+            }
+        }
+        // First: a step that waits without a question is asked about again, one that seems to run is not.
+        for a in &asked {
+            steps::set_status(
+                self.db,
+                self.scope,
+                run.id,
+                a.step,
+                StepStatus::WaitingUser,
+                Some("Waiting for your approval."),
+            )
+            .await
+            .map_err(retry)?;
+        }
+        let asks: Vec<approvals::Ask<'_>> = asked
+            .iter()
+            .map(|a| approvals::Ask {
+                step_id: a.step,
+                def: &a.def,
+                call_id: &a.call_id,
+                args: &a.args,
+                reason: a.reason.as_ref(),
+                said: &a.said,
+            })
+            .collect();
+        let can_search = self.registry.get(WEB_SEARCH).is_some();
+        let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
+        approvals::request_all(&mut tx, self.scope, run.id, &asks, can_search)
+            .await
+            .map_err(retry)?;
+        tx.commit().await.map_err(retry_db)?;
+        self.park_for_approval(run).await
+    }
+
+    /// A call of the same turn that would ask for the same `kind` of thing, ready to be asked about.
+    async fn would_ask(
+        &self,
+        run: &Run,
+        offered: &BTreeSet<String>,
+        call_id: &str,
+        name: &str,
+        args: &Value,
+        kind: &grants::Kind,
+    ) -> Result<Option<ToAsk>, JobError> {
+        let Some(tool) = self
+            .registry
+            .get(name)
+            .cloned()
+            .filter(|_| offered.contains(name))
+        else {
+            return Ok(None);
+        };
+        let def = crate::tools::for_call(tool.as_ref(), args);
+        // Refused, or wrong: its own turn says so.
+        if def.internal || def.risk == Risk::Critical || crate::tools::validate(&def, args).is_err() {
+            return Ok(None);
+        }
+        let ctx = |step_id| ToolCtx {
+            db: self.db.clone(),
+            scope: self.scope,
+            run_id: run.id,
+            step_id,
+            idempotency_key: format!("{}:{call_id}", run.id),
+            cancel: self.stop.heard.clone(),
+            embedder: self.embedder.clone(),
+            envelope: self.envelope.clone(),
+            outside: true,
+        };
+        // It gets its step once it is known to ask.
+        let before = ctx(uuid::Uuid::nil());
+        if tool.refusal(&before, args).await.is_some() {
+            return Ok(None);
+        }
+        let judged = self.judge(run, tool.as_ref(), &def, &before, args).await?;
+        if judged.decision != Decision::Ask || kind_of(&def, judged.reason.as_ref()) != *kind {
+            return Ok(None);
+        }
+        let step = steps::tool_step(self.db, self.scope, run.id, call_id, def.title, name)
+            .await
+            .map_err(retry)?;
+        if !step.created {
+            return Ok(None);
+        }
+        if let Some(code) = tool.shown_code(args) {
+            let saved = steps::set_code(self.db, self.scope, step.id, &code).await;
+            saved.map_err(retry)?;
+        }
+        let said = approvals::Said::by(tool.as_ref(), &ctx(step.id), args).await;
+        Ok(Some(ToAsk {
+            step: step.id,
+            call_id: call_id.to_owned(),
+            args: args.clone(),
+            def,
+            reason: judged.reason,
+            said,
+        }))
+    }
+
     /// Whether the request (this run, its parent and their helpers) has read outside content.
     async fn read_outside_content(&self, run: &Run) -> Result<bool, JobError> {
         let tools = self.registry.outside_content_tools();
@@ -3326,12 +3503,14 @@ impl AgentLoop<'_> {
         Ok(read)
     }
 
-    /// Whether the person gave the request this address, or accepted its site for it.
+    /// Whether the person gave the request this address, or accepted its site or any address for it.
     async fn was_given(&self, run: &Run, url: &str) -> Result<bool, JobError> {
+        let root = run.parent_run_id.unwrap_or(run.id);
         let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
-        let given = given::opens(&mut tx, run.parent_run_id.unwrap_or(run.id), url)
+        let given = grants::covers(&mut tx, root, &grants::Kind::Addresses)
             .await
-            .map_err(retry)?;
+            .map_err(retry)?
+            || given::opens(&mut tx, root, url).await.map_err(retry)?;
         tx.commit().await.map_err(retry_db)?;
         Ok(given)
     }

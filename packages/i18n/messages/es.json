@@ -532,7 +532,16 @@
         "external": "Actúa fuera de Bragnan: por ejemplo, envía, reserva o paga."
       },
       "toolsHelpFree": "Aquí Bragnan actúa por su cuenta, y solo pregunta por lo que un administrador mantuvo en la lista de lo que siempre pregunta. Una regla que elijas a continuación cuenta primero, y Bragnan nunca puede cambiarla.",
-      "freeNote": "Preguntaría primero si Bragnan fuera cuidadoso. Aquí funciona por su cuenta: elige 'Preguntar' para que te pregunten."
+      "freeNote": "Preguntaría primero si Bragnan fuera cuidadoso. Aquí funciona por su cuenta: elige 'Preguntar' para que te pregunten.",
+      "grants": {
+        "title": "Permitido por tus respuestas",
+        "help": "Lo que permitiste por más de una solicitud cuando Bragnan te lo pidió. Revócalo y volverá a preguntar.",
+        "addresses": "Abrir cualquier dirección, incluso después de leer contenido externo",
+        "always": "Hasta que lo revoques.",
+        "until": "Hasta el {date}.",
+        "takeBack": "Revoca",
+        "takeBackOf": "Revoca: {action}"
+      }
     },
     "profiles": {
       "title": "Perfil de modelos",
@@ -1479,11 +1488,6 @@
         "sensitive": "Sensible",
         "critical": "Crítico"
       },
-      "remember": "Recordar esta respuesta",
-      "once": "Esta vez",
-      "site": "{site}, para esta solicitud",
-      "day": "Durante {$approvalHours} horas",
-      "always": "Siempre",
       "everyTime": "Las acciones críticas preguntan cada vez.",
       "outsideContent": "Se pregunta porque esta solicitud ha leído contenido externo (una página web, un correo, otro servicio) que podría intentar desviar a Bragnan.",
       "unknownAddress": "Se pregunta porque esta solicitud leyó contenido externo y nadie le dio esta dirección: ni tú ni lo que leyó. Una dirección puede sacar datos.",
@@ -1498,8 +1502,29 @@
       },
       "riskInfo": {
         "low": "Inofensivo: se ejecuta sin preguntarte, salvo que hayas decidido otra cosa.",
-        "sensitive": "Primero te pregunta. También puedes permitirlo por un día o para siempre.",
+        "sensitive": "Primero te pregunta. También puedes permitirlo por un tiempo o de forma permanente.",
         "critical": "Te pregunta cada vez: no se puede permitir para siempre."
+      },
+      "titleSeveral": "¿Permites: {action}? (×{count})",
+      "what": "Lo que quiere hacer",
+      "oneByOne": "Responde una por una",
+      "together": "Responde todas a la vez ({count})",
+      "longer": {
+        "label": "Permite por más tiempo",
+        "once": "Esta vez",
+        "these": "Estas",
+        "onceAbout": "Volverá a preguntar la próxima vez.",
+        "request": "Hasta que termine esta solicitud",
+        "hour": "Por una hora",
+        "always": "Siempre",
+        "anyAddress": "Cualquier dirección, sea cual sea el sitio.",
+        "sameAction": "Cada vez que quiera hacer esto: {action}.",
+        "alwaysAbout": "Puedes revocarlo en Mi Bragnan, en Permisos."
+      },
+      "search": {
+        "why": "No hay ningún servicio de búsqueda configurado aquí, por lo que Bragnan adivina direcciones y pregunta por cada una. Con un servicio de búsqueda, encontraría páginas por sí mismo y preguntaría mucho menos.",
+        "askAdmin": "Un administrador puede elegir uno en Servicios conectados.",
+        "choose": "Elige un servicio de búsqueda"
       }
     },
     "fallback": "{from} no respondió; se cambió a {to} ({provider}).",
@@ -1532,6 +1557,19 @@
       "hypothesis": "suposición"
     },
     "attached": "Archivos adjuntos",
+    "filed": {
+      "moved": "Esto trata sobre otra cosa, así que Bragnan lo archivó en tu tema “{title}”.",
+      "openedNew": "Esto trata sobre otra cosa, así que Bragnan abrió un tema para ello: “{title}”.",
+      "joined": "Archivado en tu tema “{title}”.",
+      "exists": "Ya tienes un tema sobre esto, “{title}”: tu solicitud está allí.",
+      "looksLike": "Esto se parece a otro de tus temas: “{title}”.",
+      "looksNew": "Esto parece un asunto nuevo.",
+      "putBack": "Volver a ponerlo en “{title}”",
+      "keepApart": "Darle su propio tema",
+      "moveThere": "Moverlo allí",
+      "makeNew": "Abrir un tema para ello",
+      "other": "Otro tema"
+    },
     "changeTopic": {
       "open": "Cambiar de tema",
       "title": "Cambiar de tema",
@@ -1940,6 +1978,18 @@
       "button": "Olvidarlo todo",
       "done": "Se ha olvidado todo.",
       "needs": "Escribe primero «{phrase}» en el campo de arriba."
+    },
+    "filing": {
+      "title": "Solicitudes archivadas por sí mismas",
+      "about": "Tú escribes; Bragnan encuentra de qué se trata. Después de una pregunta sobre tus vacaciones, una sobre tu coche va al tema de tu coche, incluso con la tarjeta de tus vacaciones abierta. La burbuja indica dónde fue una solicitud, con un botón para deshacerlo. Un tema fijado guarda lo que escribes en él.",
+      "label": "Cuando una solicitud trata sobre otra cosa",
+      "value_instance": "Como hace este Bragnan",
+      "value_auto": "Moverlo y decírmelo",
+      "value_propose": "Proponerlo primero",
+      "value_off": "Nunca moverlo",
+      "hint_auto": "Va al tema del que trata, o abre uno, y Bragnan te lo dice.",
+      "hint_propose": "Se queda con lo que tienes en pantalla, y Bragnan propone el otro tema.",
+      "hint_off": "Se queda con lo que tienes en pantalla. Lo mueves tú mismo, desde sus detalles."
     },
     "topics": {
       "title": "Temas",
@@ -9258,6 +9308,13 @@
         "about": "Cuando han fallado todos los modelos que una persona configuró, toman el relevo los demás proveedores que puede usar, aunque haya elegido el modelo ella misma. En modo privado, solo los modelos de tu propia red.",
         "value_on": "Activado",
         "value_off": "Desactivado: solo los modelos que cada persona configuró"
+      },
+      "topics": {
+        "name": "Solicitudes archivadas por sí mismas",
+        "about": "Bragnan encuentra el tema del que trata cada solicitud, con una breve pregunta al modelo ligero, o al principal cuando no hay ninguno. Cada persona puede elegir otra cosa en Mi Bragnan; esto es para quienes no eligieron nada.",
+        "value_auto": "Automático: va al tema del que trata, y la persona puede deshacerlo",
+        "value_propose": "Proponer: se queda con lo que está en pantalla, y se propone el otro tema",
+        "value_off": "Desactivado: se queda con lo que está en pantalla"
       },
       "learning": {
         "name": "Aprendizaje a partir de solicitudes",

@@ -457,6 +457,7 @@ impl Process {
                 ))
                 .with_app_authoring(app_authoring)
                 .with_learning(cfg.learning)
+                .with_filing(cfg.topics)
                 .with_instance_settings(bragnan_settings::Environment::default())
                 .with_feature_requests()
                 .with_setup(bragnan_agent::feature_requests::Setup::new(cfg, &chats)),

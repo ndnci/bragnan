@@ -6,6 +6,24 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Topics
+- **Each request finds its topic by itself.** Ask about your car after your holidays, and it goes to the topic of your car, or
+  opens one, even with the card of your holidays open. The bubble says where it went, with a button to put it back.
+- **"New topic" recognizes one you have**: the request joins it, and you can give it a topic of its own.
+- **A request sent from an empty screen stands alone.** It used to go on with the last conversation.
+- In **My Bragnan → Your assistant**, choose between moving, proposing first and never; administrators choose for those who
+  chose nothing. In the terminal, `/move` undoes it or files the request elsewhere.
+- Merging or splitting topics now moves their cards on the home screen too.
+
+### Approvals
+- **Similar requests come together**: five pages to open make one card, to answer at once or one by one. They came one after the other,
+  and Bragnan stopped at each.
+- **"Allow" has an arrow**: this time, until this request ends, for an hour, or always, for everything of the same kind: any address, not
+  only the site on the card. In the app, on the phone and in the terminal.
+- **Permissions lists what your answers allowed**, with a button to take each one back.
+- **When Bragnan keeps asking for addresses because nothing lets it search the web, the card says so** and takes you to the setting.
+- An answer for a limited time no longer erases your own "Ask" rule for that action when it ends.
+
 ### Requests
 - **Stop stops at once**, even in the middle of an action, and the button says that it is stopping. It was only heard
   between two steps, so a request reading slow pages went on for minutes, and one whose server had restarted meanwhile

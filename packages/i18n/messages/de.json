@@ -532,7 +532,16 @@
         "external": "Handelt außerhalb von Bragnan: verschickt, bucht oder bezahlt zum Beispiel."
       },
       "toolsHelpFree": "Hier handelt Bragnan eigenständig und fragt nur nach, was ein Administrator auf der Liste der Dinge, die immer nachfragen, behalten hat. Eine von dir unten gewählte Regel zählt zuerst, und Bragnan kann sie nie ändern.",
-      "freeNote": "Es würde zuerst fragen, wenn Bragnan vorsichtig wäre. Hier läuft es von selbst: Wähle „Fragen“, um gefragt zu werden."
+      "freeNote": "Es würde zuerst fragen, wenn Bragnan vorsichtig wäre. Hier läuft es von selbst: Wähle „Fragen“, um gefragt zu werden.",
+      "grants": {
+        "title": "Erlaubt durch deine Antworten",
+        "help": "Was du für länger als eine Anfrage erlaubt hast, als Bragnan dich gefragt hat. Nimm es zurück, und es fragt erneut.",
+        "addresses": "Öffne jede Adresse, auch nachdem Inhalte von außen gelesen wurden.",
+        "always": "Bis du es zurücknimmst.",
+        "until": "Bis {date}.",
+        "takeBack": "Zurücknehmen",
+        "takeBackOf": "Zurücknehmen: {action}"
+      }
     },
     "profiles": {
       "title": "Modellprofil",
@@ -1479,11 +1488,6 @@
         "sensitive": "Sensibel",
         "critical": "Kritisch"
       },
-      "remember": "Diese Antwort merken",
-      "once": "Dieses Mal",
-      "site": "{site}, für diese Anfrage",
-      "day": "Für {$approvalHours} Stunden",
-      "always": "Immer",
       "everyTime": "Kritische Aktionen fragen jedes Mal.",
       "outsideContent": "Nachgefragt, weil diese Anfrage Inhalte von außen gelesen hat (eine Webseite, eine E-Mail, einen anderen Dienst), die versuchen könnten, Bragnan zu lenken.",
       "unknownAddress": "Gefragt, weil diese Anfrage Inhalte von außen gelesen hat und niemand ihr diese Adresse gegeben hat: weder du noch das, was sie gelesen hat. Eine Adresse kann Daten nach außen tragen.",
@@ -1498,8 +1502,29 @@
       },
       "riskInfo": {
         "low": "Harmlos: läuft ohne Rückfrage, sofern du nichts anderes festgelegt hast.",
-        "sensitive": "Du wirst vorher gefragt. Du kannst es auch für einen Tag oder dauerhaft erlauben.",
+        "sensitive": "Es fragt dich zuerst. Du kannst es auch für eine Weile oder für immer erlauben.",
         "critical": "Du wirst jedes Mal gefragt: Eine dauerhafte Erlaubnis gibt es nicht."
+      },
+      "titleSeveral": "Erlauben: {action}? (×{count})",
+      "what": "Was es tun möchte",
+      "oneByOne": "Eins nach dem anderen beantworten",
+      "together": "Alle auf einmal beantworten ({count})",
+      "longer": {
+        "label": "Länger erlauben",
+        "once": "Dieses Mal",
+        "these": "Diese",
+        "onceAbout": "Es fragt beim nächsten Mal erneut.",
+        "request": "Bis diese Anfrage endet",
+        "hour": "Für eine Stunde",
+        "always": "Immer",
+        "anyAddress": "Jede Adresse, egal welche Seite.",
+        "sameAction": "Jedes Mal, wenn es dies tun möchte: {action}.",
+        "alwaysAbout": "Du kannst es in Mein Bragnan unter Berechtigungen zurücknehmen."
+      },
+      "search": {
+        "why": "Hier ist kein Suchdienst eingerichtet, daher errät Bragnan Adressen und fragt für jede einzelne. Mit einem Suchdienst würde es Seiten selbst finden und viel seltener fragen.",
+        "askAdmin": "Ein Administrator kann einen unter Verbundene Dienste auswählen.",
+        "choose": "Wähle einen Suchdienst"
       }
     },
     "fallback": "{from} hat nicht geantwortet; gewechselt zu {to} ({provider}).",
@@ -1532,6 +1557,19 @@
       "hypothesis": "Vermutung"
     },
     "attached": "Angehängte Dateien",
+    "filed": {
+      "moved": "Dies betrifft etwas anderes, daher hat Bragnan es unter dein Thema „{title}“ eingeordnet.",
+      "openedNew": "Dies betrifft etwas anderes, daher hat Bragnan ein neues Thema dafür eröffnet: „{title}“.",
+      "joined": "Unter dein Thema „{title}“ eingeordnet.",
+      "exists": "Du hast bereits ein Thema dazu, „{title}“: deine Anfrage ist dort.",
+      "looksLike": "Dies ähnelt einem deiner anderen Themen: „{title}“.",
+      "looksNew": "Dies scheint ein neues Thema zu sein.",
+      "putBack": "Zurück unter „{title}“ legen",
+      "keepApart": "Ein eigenes Thema dafür vergeben",
+      "moveThere": "Dorthin verschieben",
+      "makeNew": "Ein Thema dafür eröffnen",
+      "other": "Ein anderes Thema"
+    },
     "changeTopic": {
       "open": "Thema ändern",
       "title": "Thema ändern",
@@ -1940,6 +1978,18 @@
       "button": "Alles vergessen",
       "done": "Alles wurde vergessen.",
       "needs": "Gib zuerst „{phrase}“ in das Feld oben ein."
+    },
+    "filing": {
+      "title": "Anfragen werden automatisch eingeordnet",
+      "about": "Du schreibst; Bragnan erkennt, worum es geht. Nach einer Frage zu deinem Urlaub wird eine Frage zu deinem Auto dem Thema deines Autos zugeordnet, selbst wenn die Karte zu deinem Urlaub geöffnet ist. Die Sprechblase zeigt an, wohin eine Anfrage verschoben wurde, mit einem Button zum Rückgängigmachen. Ein angeheftetes Thema behält, was du darin schreibst.",
+      "label": "Wenn eine Anfrage etwas anderes betrifft",
+      "value_instance": "So, wie Bragnan es macht",
+      "value_auto": "Verschieben und mir mitteilen",
+      "value_propose": "Zuerst vorschlagen",
+      "value_off": "Nie verschieben",
+      "hint_auto": "Die Anfrage wird dem passenden Thema zugeordnet oder ein neues eröffnet, und Bragnan informiert dich.",
+      "hint_propose": "Die Anfrage bleibt auf dem Bildschirm, und Bragnan schlägt das andere Thema vor.",
+      "hint_off": "Die Anfrage bleibt auf dem Bildschirm. Du verschiebst sie selbst über ihre Details."
     },
     "topics": {
       "title": "Themen",
@@ -9258,6 +9308,13 @@
         "about": "Wenn alle eingestellten Modelle einer Person gescheitert sind, übernehmen die anderen Anbieter, die sie nutzen kann, auch wenn sie das Modell selbst gewählt hat. Im privaten Modus nur Modelle aus deinem eigenen Netz.",
         "value_on": "Ein",
         "value_off": "Aus: nur die Modelle, die jede Person eingestellt hat"
+      },
+      "topics": {
+        "name": "Anfragen werden automatisch eingeordnet",
+        "about": "Bragnan erkennt das Thema jeder Anfrage, mit einer kurzen Frage an das leichte Modell oder an das Hauptmodell, wenn keines vorhanden ist. Jede Person kann in „Mein Bragnan“ eine andere Einstellung wählen; dies gilt für diejenigen, die nichts gewählt haben.",
+        "value_auto": "Automatisch: Die Anfrage wird dem passenden Thema zugeordnet, und die Person kann es rückgängig machen",
+        "value_propose": "Vorschlagen: Die Anfrage bleibt auf dem Bildschirm, und das andere Thema wird vorgeschlagen",
+        "value_off": "Aus: Die Anfrage bleibt auf dem Bildschirm"
       },
       "learning": {
         "name": "Lernen aus Anfragen",

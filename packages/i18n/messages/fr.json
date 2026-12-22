@@ -532,7 +532,16 @@
         "external": "Agit en dehors de Bragnan : envoie, réserve ou paie, par exemple."
       },
       "toolsHelpFree": "Ici, Bragnan agit de lui-même et demande seulement pour ce qu'un administrateur a gardé sur la liste « Ce qui demande toujours ». Une règle choisie ci-dessous passe avant tout, et Bragnan ne peut jamais la modifier.",
-      "freeNote": "Il demanderait d'abord si Bragnan était prudent. Ici, il agit seul : choisissez « Demander » pour qu'il vous demande."
+      "freeNote": "Il demanderait d'abord si Bragnan était prudent. Ici, il agit seul : choisissez « Demander » pour qu'il vous demande.",
+      "grants": {
+        "title": "Autorisé par vos réponses",
+        "help": "Ce que vous avez autorisé pour plus d’une demande lorsque Bragnan vous a demandé. Reprenez-le, et il demandera à nouveau.",
+        "addresses": "Ouvrir n’importe quelle adresse, même après avoir lu du contenu depuis l’extérieur",
+        "always": "Jusqu’à ce que vous le repreniez.",
+        "until": "Jusqu’au {date}.",
+        "takeBack": "Reprendre",
+        "takeBackOf": "Reprendre : {action}"
+      }
     },
     "profiles": {
       "title": "Profil de modèles",
@@ -1479,11 +1488,6 @@
         "sensitive": "Sensible",
         "critical": "Critique"
       },
-      "remember": "Mémoriser cette réponse",
-      "once": "Cette fois",
-      "site": "{site}, pour cette demande",
-      "day": "Pendant {$approvalHours} heures",
-      "always": "Toujours",
       "everyTime": "Les actions critiques demandent à chaque fois.",
       "outsideContent": "Demandé parce que cette demande a lu un contenu extérieur (page web, e-mail, autre service), qui pourrait essayer de détourner Bragnan.",
       "unknownAddress": "Demandé parce que cette requête a lu du contenu provenant de l'extérieur, et personne ne lui a donné cette adresse : ni vous, ni ce qu'elle a lu. Une adresse peut transporter des données vers l'extérieur.",
@@ -1498,8 +1502,29 @@
       },
       "riskInfo": {
         "low": "Sans danger : s’exécute sans vous demander, sauf si vous en avez décidé autrement.",
-        "sensitive": "Votre accord est demandé avant. Vous pouvez aussi autoriser pour un jour ou définitivement.",
+        "sensitive": "Il vous demande d’abord. Vous pouvez également l’autoriser pour un moment ou pour de bon.",
         "critical": "Votre accord est demandé à chaque fois : impossible d’autoriser définitivement."
+      },
+      "titleSeveral": "Autoriser : {action} ? (×{count})",
+      "what": "Ce qu’il veut faire",
+      "oneByOne": "Répondre un par un",
+      "together": "Répondre à tous en une fois ({count})",
+      "longer": {
+        "label": "Autoriser pour plus longtemps",
+        "once": "Cette fois",
+        "these": "Celles-ci",
+        "onceAbout": "Il redemande la prochaine fois.",
+        "request": "Jusqu’à la fin de cette demande",
+        "hour": "Pour une heure",
+        "always": "Toujours",
+        "anyAddress": "N’importe quelle adresse, quel que soit le site.",
+        "sameAction": "Chaque fois qu’il veut faire ceci : {action}.",
+        "alwaysAbout": "Vous pouvez le reprendre dans Mon Bragnan, sous Permissions."
+      },
+      "search": {
+        "why": "Aucun service de recherche n’est configuré ici, donc Bragnan devine les adresses et demande pour chacune. Avec un service de recherche, il trouverait les pages tout seul et demanderait beaucoup moins.",
+        "askAdmin": "Un administrateur peut en choisir un dans Services connectés.",
+        "choose": "Choisir un service de recherche"
       }
     },
     "fallback": "{from} n’a pas répondu ; passage à {to} ({provider}).",
@@ -1532,6 +1557,19 @@
       "hypothesis": "supposition"
     },
     "attached": "Fichiers joints",
+    "filed": {
+      "moved": "Cela concerne autre chose, donc Bragnan l’a classé sous votre sujet « {title} ».",
+      "openedNew": "Cela concerne autre chose, donc Bragnan a ouvert un sujet pour cela : « {title} ».",
+      "joined": "Classé sous votre sujet « {title} ».",
+      "exists": "Vous avez déjà un sujet à ce propos, « {title} » : votre demande s’y trouve.",
+      "looksLike": "Cela ressemble à un autre de vos sujets : « {title} ».",
+      "looksNew": "Cela semble être un nouveau sujet.",
+      "putBack": "Remettre sous « {title} »",
+      "keepApart": "Lui donner son propre sujet",
+      "moveThere": "Déplacer là-bas",
+      "makeNew": "Ouvrir un sujet pour cela",
+      "other": "Un autre sujet"
+    },
     "changeTopic": {
       "open": "Changer de sujet",
       "title": "Changer de sujet",
@@ -1940,6 +1978,18 @@
       "button": "Tout oublier",
       "done": "Tout a été oublié.",
       "needs": "Saisissez d’abord « {phrase} » dans le champ ci-dessus."
+    },
+    "filing": {
+      "title": "Demandes classées automatiquement",
+      "about": "Vous écrivez ; Bragnan trouve de quoi il s’agit. Après une question sur vos vacances, une question sur votre voiture va dans le sujet de votre voiture, même si la fiche de vos vacances est ouverte. La bulle indique où une demande est allée, avec un bouton pour annuler. Un sujet épinglé garde ce que vous y écrivez.",
+      "label": "Quand une demande concerne autre chose",
+      "value_instance": "Comme ce Bragnan le fait",
+      "value_auto": "Déplacer et m’en informer",
+      "value_propose": "Proposer d’abord",
+      "value_off": "Ne jamais déplacer",
+      "hint_auto": "Elle va dans le sujet qu’elle concerne, ou en ouvre un, et Bragnan vous le dit.",
+      "hint_propose": "Elle reste avec ce que vous avez à l’écran, et Bragnan propose l’autre sujet.",
+      "hint_off": "Elle reste avec ce que vous avez à l’écran. Vous la déplacez vous-même, depuis ses détails."
     },
     "topics": {
       "title": "Sujets",
@@ -9258,6 +9308,13 @@
         "about": "Quand tous les modèles réglés par une personne ont échoué, les autres fournisseurs qu’elle peut utiliser prennent le relais, même si elle avait choisi le modèle elle-même. En mode privé, seulement des modèles de votre propre réseau.",
         "value_on": "Activé",
         "value_off": "Désactivé : seulement les modèles réglés par chaque personne"
+      },
+      "topics": {
+        "name": "Demandes classées automatiquement",
+        "about": "Bragnan trouve le sujet de chaque demande, avec une courte question au modèle léger, ou au modèle principal quand il n’y en a pas. Chaque personne peut choisir autrement dans Mon Bragnan ; ceci est pour ceux qui n’ont rien choisi.",
+        "value_auto": "Automatique : elle va dans le sujet qu’elle concerne, et la personne peut annuler",
+        "value_propose": "Proposer : elle reste avec ce qui est à l’écran, et l’autre sujet est proposé",
+        "value_off": "Désactivé : elle reste avec ce qui est à l’écran"
       },
       "learning": {
         "name": "Apprentissage à partir des demandes",

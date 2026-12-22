@@ -1350,16 +1350,21 @@ async fn an_address_nobody_gave_asks_and_its_site_can_be_accepted_for_the_reques
     let a = pending_approval(&db, ada).await;
     assert_eq!(a.reason.as_deref(), Some(approvals::UNKNOWN_ADDRESS));
     assert_eq!(a.site.as_deref(), Some("rail.test"));
-    assert!(!a.can_remember());
-    // The site, for the rest of this request: its other address opens, another site asks.
+    // Asked together with the two others.
+    assert_eq!(waiting(&db, ada).await.len(), 3);
+    // The site, for the rest of this request: its other address opens, another site still waits.
     approvals::decide(&db, ada, a.id, true, Remember::Site, None)
         .await
         .unwrap();
-    run_with(&db, &tools, &job).await;
     assert_eq!(run_state(&db, ada, job.run_id).await.status, "waiting_user");
-    let a = pending_approval(&db, ada).await;
-    assert_eq!(a.site.as_deref(), Some("bus.test"));
-    close(&job).await;
+    let left = waiting(&db, ada).await;
+    assert_eq!(left.len(), 1);
+    assert_eq!(left[0].site.as_deref(), Some("bus.test"));
+    approvals::decide(&db, ada, left[0].id, false, Remember::Once, None)
+        .await
+        .unwrap();
+    run_with(&db, &tools, &job).await;
+    assert_eq!(run_state(&db, ada, job.run_id).await.status, "succeeded");
 
     // Another request asks again; no lasting rule was made.
     let again = format!("[[tool:feed {{}}]] {}", look("https://rail.test/other"));
@@ -1382,6 +1387,213 @@ async fn an_address_nobody_gave_asks_and_its_site_can_be_accepted_for_the_reques
         assert_eq!(status, ends, "outside {ask_outside}, open {ask_open}");
         close(&job).await;
     }
+}
+
+/// What waits for the person, in the order it was asked.
+async fn waiting(db: &Db, scope: Scope) -> Vec<approvals::Approval> {
+    let mut tx = db.scoped(scope).await.unwrap();
+    let mut all = approvals::list_pending(&mut tx).await.unwrap();
+    tx.commit().await.unwrap();
+    all.reverse();
+    all
+}
+
+/// Tools that read from outside (`feed`), open an address (`look`) and send something out (`post`).
+fn outside_tools() -> Registry {
+    let mut tools = Registry::builtin();
+    tools
+        .register(probe("feed", Effect::Read, Risk::Low, true))
+        .unwrap();
+    tools
+        .register(probe("post", Effect::External, Risk::Sensitive, false))
+        .unwrap();
+    let mut def = post_def("look");
+    def.risk = Risk::Low;
+    tools
+        .register(Arc::new(Probe {
+            def,
+            outside: true,
+            on_site: false,
+            opens: true,
+        }))
+        .unwrap();
+    tools
+}
+
+fn look(url: &str) -> String {
+    let url = url.replace('/', "\\/");
+    format!(r#"[[tool:look {{"url":"{url}"}}]]"#)
+}
+
+/// Similar calls of a turn ask at once (ADR-0117): one answer for all, or one by one.
+#[tokio::test]
+async fn similar_calls_ask_together_and_are_answered_at_once_or_one_by_one() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let tools = Registry::builtin();
+    let ids = [
+        task(&db, ada, "One").await,
+        task(&db, ada, "Two").await,
+        task(&db, ada, "Three").await,
+    ];
+    let ask = ids.map(delete).join(" ");
+
+    let job = run_job(&db, ada, &ask).await;
+    run_with(&db, &tools, &job).await;
+    let asked = waiting(&db, ada).await;
+    assert_eq!(asked.len(), 3);
+    assert!(asked.iter().all(|a| a.batch_id == asked[0].id));
+    let mut tx = db.scoped(ada).await.unwrap();
+    let told: i64 = sqlx::query_scalar(
+        "SELECT count(*) FROM notifications WHERE kind = 'approval.requested' AND read_at IS NULL",
+    )
+    .fetch_one(&mut *tx)
+    .await
+    .unwrap();
+    tx.commit().await.unwrap();
+    assert_eq!(told, 1);
+
+    // One by one: the request goes on once none waits any more.
+    for (a, approve) in asked.iter().zip([true, false, true]) {
+        assert_eq!(run_state(&db, ada, job.run_id).await.status, "waiting_user");
+        approvals::decide(&db, ada, a.id, approve, Remember::Once, None)
+            .await
+            .unwrap();
+    }
+    run_with(&db, &tools, &job).await;
+    assert_eq!(run_state(&db, ada, job.run_id).await.status, "succeeded");
+    assert!(!exists(&db, ids[0]).await && exists(&db, ids[1]).await && !exists(&db, ids[2]).await);
+
+    // All at once.
+    let more = [task(&db, ada, "Four").await, task(&db, ada, "Five").await];
+    let job = run_job(&db, ada, &more.map(delete).join(" ")).await;
+    run_with(&db, &tools, &job).await;
+    let asked = waiting(&db, ada).await;
+    let all = approvals::Answer {
+        approve: true,
+        remember: Remember::Once,
+        all: true,
+    };
+    approvals::answer(&db, ada, asked[1].id, all, None).await.unwrap();
+    assert!(waiting(&db, ada).await.is_empty());
+    run_with(&db, &tools, &job).await;
+    assert_eq!(run_state(&db, ada, job.run_id).await.status, "succeeded");
+    assert!(!exists(&db, more[0]).await && !exists(&db, more[1]).await);
+}
+
+/// An answer for longer is about everything of the same kind: any address, or the tool.
+#[tokio::test]
+async fn an_answer_can_cover_everything_similar_for_a_time() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let tools = outside_tools();
+    let run = async |text: String| {
+        let job = run_job(&db, ada, &text).await;
+        run_with(&db, &tools, &job).await;
+        job
+    };
+    let state = async |job: &RunJob| run_state(&db, ada, job.run_id).await.status;
+
+    // The rest of the request: another site asked later opens by itself, the next request asks.
+    let job = run(format!(
+        "[[tool:feed {{}}]] {} [[tool:post {{}}]] {}",
+        look("https://rail.test/a"),
+        look("https://rail.test/b")
+    ))
+    .await;
+    let asked = waiting(&db, ada).await;
+    assert_eq!(asked.len(), 2, "what is of another kind is asked later");
+    assert!(
+        asked
+            .iter()
+            .all(|a| a.can_remember() && a.search_missing == false)
+    );
+    approvals::decide(&db, ada, asked[0].id, true, Remember::Request, None)
+        .await
+        .unwrap();
+    assert!(waiting(&db, ada).await.is_empty(), "the other address is covered");
+    run_with(&db, &tools, &job).await;
+    let post = pending_approval(&db, ada).await;
+    assert_eq!(post.tool, "post");
+    approvals::decide(
+        &db,
+        ada,
+        post.id,
+        true,
+        Remember::Request,
+        tools.get("post").map(|t| t.def()),
+    )
+    .await
+    .unwrap();
+    run_with(&db, &tools, &job).await;
+    assert_eq!(state(&job).await, "succeeded");
+
+    // Three addresses with no way to search the web: the card can propose one.
+    let many = ["a", "b", "c"]
+        .map(|p| look(&format!("https://{p}.test/x")))
+        .join(" ");
+    let job = run(format!("[[tool:feed {{}}]] {many}")).await;
+    let asked = waiting(&db, ada).await;
+    assert_eq!(
+        asked.iter().map(|a| a.search_missing).collect::<Vec<_>>(),
+        [false, false, true]
+    );
+    // For an hour: the next requests too, whatever the site.
+    approvals::decide(&db, ada, asked[0].id, true, Remember::Hour, None)
+        .await
+        .unwrap();
+    run_with(&db, &tools, &job).await;
+    assert_eq!(state(&job).await, "succeeded");
+    let again = format!("[[tool:feed {{}}]] {}", look("https://elsewhere.test/"));
+    assert_eq!(state(&run(again.clone()).await).await, "succeeded");
+
+    // The hour is over, or taken back: it asks again.
+    let mut tx = db.scoped(ada).await.unwrap();
+    let given = bragnan_agent::grants::lasting(&mut tx).await.unwrap();
+    assert_eq!(given.len(), 1);
+    assert_eq!(given[0].kind, bragnan_agent::grants::Kind::Addresses);
+    assert!(given[0].expires_at.is_some());
+    bragnan_agent::grants::revoke(&mut tx, given[0].id).await.unwrap();
+    tx.commit().await.unwrap();
+    assert_eq!(state(&run(again).await).await, "waiting_user");
+}
+
+/// A time never replaces what the person had chosen for the tool, and "always" is theirs to take back.
+#[tokio::test]
+async fn an_hour_leaves_the_rule_of_the_tool_as_it_was() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let tools = Registry::builtin();
+    let delete_task = def("delete_task");
+    let mut tx = db.scoped(ada).await.unwrap();
+    policy::set(&mut tx, ada, &delete_task, Rule::Ask, Origin::User, None)
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    let first = task(&db, ada, "One").await;
+    let job = run_job(&db, ada, &delete(first)).await;
+    run_with(&db, &tools, &job).await;
+    let a = pending_approval(&db, ada).await;
+    approvals::decide(&db, ada, a.id, true, Remember::Hour, Some(&delete_task))
+        .await
+        .unwrap();
+    run_with(&db, &tools, &job).await;
+    let second = task(&db, ada, "Two").await;
+    let job = run_job(&db, ada, &delete(second)).await;
+    run_with(&db, &tools, &job).await;
+    assert!(!exists(&db, first).await && !exists(&db, second).await);
+
+    let mut tx = db.scoped(ada).await.unwrap();
+    assert_eq!(policy::list(&mut tx).await.unwrap()[0].decision, "ask");
+    sqlx::query("UPDATE approval_grants SET expires_at = now() - interval '1 minute'")
+        .execute(&mut *tx)
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    let third = task(&db, ada, "Three").await;
+    let job = run_job(&db, ada, &delete(third)).await;
+    run_with(&db, &tools, &job).await;
+    assert_eq!(run_state(&db, ada, job.run_id).await.status, "waiting_user");
 }
 
 /// Only an approval that names a site can accept it.

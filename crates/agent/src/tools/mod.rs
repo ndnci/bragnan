@@ -57,7 +57,7 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use bragnan_core::access::Capabilities;
-use bragnan_core::config::{Learning, LearningRule};
+use bragnan_core::config::{Filing, Learning, LearningRule};
 use bragnan_core::error::Error;
 use bragnan_db::{Db, Scope};
 use bragnan_providers::{BoxFuture, ToolSpec};
@@ -324,6 +324,7 @@ pub struct Registry {
     browsers: Option<bragnan_sandbox::client::SandboxClient>,
     /// What the instance does with what is learned (ADR-0095).
     learning: Option<LearningRule>,
+    filing: Filing,
     /// What the instance has besides the sandbox (ADR-0111).
     setup: crate::feature_requests::Setup,
 }
@@ -624,6 +625,16 @@ impl Registry {
     }
 
     /// What the instance does with what is learned; `Off` for a registry never told.
+    /// Whether requests are filed under topics by themselves, for who chose nothing (ADR-0116).
+    pub fn with_filing(mut self, filing: Filing) -> Self {
+        self.filing = filing;
+        self
+    }
+
+    pub fn filing(&self) -> Filing {
+        self.filing
+    }
+
     pub fn learning(&self) -> LearningRule {
         self.learning.unwrap_or(Learning::Off.into())
     }

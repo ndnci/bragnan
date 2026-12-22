@@ -103,6 +103,7 @@ const LINES: &[(On, &str, Needs)] = &[
     (All, "/notifications", Nothing),
     (All, "/agent/halt", Nothing),
     (All, "/tools/{name}/policy", Nothing),
+    (All, "/tool-grants/{id}", Nothing),
     (All, "/feature-requests", Nothing),
     (All, "/subjects/{id}/read", Nothing),
     (All, "/runs/{id}/cancel", Nothing),

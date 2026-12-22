@@ -196,16 +196,23 @@
   "approval": {
     "title": "Permitir: {title}?",
     "allow": "Permitir",
-    "site": "Permitir {site} para este pedido",
     "deny": "Negar",
-    "always": "Permitir sempre",
     "critical": "Ações críticas perguntam sempre.",
     "status": {
       "approved": "Permitido",
       "denied": "Negado",
       "expired": "Expirado",
       "pending": "A aguardar"
-    }
+    },
+    "titleSeveral": "Permitir: {title}? (×{count})",
+    "allowAll": "Permitir estes",
+    "request": "Até que este pedido termine",
+    "hour": "Por uma hora",
+    "always": "Sempre",
+    "anyAddress": "As outras opções são sobre qualquer endereço, independentemente do site.",
+    "sameAction": "As outras opções são sobre toda a vez que ele quiser fazer isto.",
+    "oneByOne": "Um por um",
+    "denyAll": "Recusar estes"
   },
   "inbox": {
     "approvals": "A aguardar a sua resposta",
@@ -305,5 +312,17 @@
     "useAddress": "Usar o novo endereço",
     "untrusted": "O servidor em {host} não pode provar que é a sua instância. Nada é enviado para ele até que o possa fazer.",
     "signedOut": "A sessão deste telemóvel foi terminada em {host}. Emparelhe-o novamente para continuar."
+  },
+  "filed": {
+    "moved": "Isso é sobre outra coisa, então Bragnan o arquivou no seu tópico “{title}”.",
+    "openedNew": "Isso é sobre outra coisa, então Bragnan abriu um tópico para isso: “{title}”.",
+    "joined": "Arquivado no seu tópico “{title}”.",
+    "exists": "Já tem um tópico sobre isso, “{title}”: o seu pedido está lá.",
+    "looksLike": "Isso parece outro dos seus tópicos: “{title}”.",
+    "looksNew": "Isso parece um novo assunto.",
+    "putBack": "Coloque de volta em “{title}”",
+    "keepApart": "Dê a ele um tópico próprio",
+    "moveThere": "Mova para lá",
+    "makeNew": "Abra um tópico para isso"
   }
 }

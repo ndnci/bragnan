@@ -24,9 +24,9 @@ use time::OffsetDateTime;
 use uuid::Uuid;
 
 use crate::autonomy::{Autonomy, Stake};
-use crate::events;
 use crate::protocol::EventType;
 use crate::tools::{Risk, ToolDef, needs};
+use crate::{events, grants};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -99,7 +99,7 @@ pub async fn halted(tx: &mut Tx, scope: Scope) -> Result<Option<&'static str>, E
     Ok(agent.map(|_| "Your agent is stopped (kill switch). Turn it back on in My Bragnan → Permissions."))
 }
 
-async fn active_rule(tx: &mut Tx, tool: &str) -> Result<Option<Rule>, Error> {
+pub(crate) async fn active_rule(tx: &mut Tx, tool: &str) -> Result<Option<Rule>, Error> {
     let row: Option<String> = sqlx::query_scalar(sqlx::AssertSqlSafe(format!(
         "SELECT decision::text FROM tool_policies WHERE tool = $1 AND {ACTIVE}"
     )))
@@ -267,6 +267,8 @@ pub async fn set(
 
 /// Removes the user's rule (back to the default for the tool's risk).
 pub async fn reset(tx: &mut Tx, tool: &str) -> Result<(), Error> {
+    // What was allowed by an answer goes with the rule: the last word counts.
+    grants::take_back(tx, &grants::Kind::Tool(tool.into())).await?;
     sqlx::query("UPDATE tool_policies SET revoked_at = now() WHERE tool = $1 AND revoked_at IS NULL")
         .bind(tool)
         .execute(&mut **tx)

@@ -30,7 +30,8 @@ pictures where the app can show them, otherwise as text ([Answers you can see an
 use](answers.md)).
 
 When a request needs your approval, it can ask you there, with **Allow** and **Deny** buttons, or
-with numbered answers where the app has no buttons: reply with the number. Only the last question
+with numbered answers where the app has no buttons: reply with the number. Similar requests come in one message, and your
+answer is for all of them. Only the last question
 of the chat can be answered that way, within a day. Turn **Answer approval requests here** off in
 My Bragnan → Chats to approve only in the web app.
 

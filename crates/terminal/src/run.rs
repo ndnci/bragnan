@@ -1,6 +1,8 @@
 //! A request while the assistant works on it: its actions as they happen, its answer as it is written, and
 //! what it asks, answered where one writes.
 
+// cspell:ignore yrhan yrhaon
+
 use std::io::Write as _;
 
 use anyhow::Result;
@@ -18,20 +20,82 @@ pub struct Approval {
     pub risk: String,
     pub summary: String,
     pub can_remember: bool,
+    /// Asked because of an address that nobody gave: a longer answer is about any address.
+    pub address: bool,
     pub site: Option<String>,
+    /// Those asked at the same time share it.
+    pub batch: String,
+    pub search_missing: bool,
 }
 
 impl Approval {
     /// As `/api/v1/approvals` lists it.
     pub fn listed(a: &Value) -> Option<Self> {
-        Some(Self {
-            id: text(&a["id"])?,
-            title: text(&a["title"])?,
+        Some(Self::read(text(&a["id"])?, text(&a["title"])?, a))
+    }
+
+    /// What the list and the event say alike.
+    fn read(id: String, title: String, a: &Value) -> Self {
+        Self {
+            title,
             risk: text(&a["risk"]).unwrap_or_else(|| "sensitive".into()),
             summary: text(&a["summary"]).unwrap_or_default(),
             can_remember: a["can_remember"] == true,
+            address: a["reason"] == "unknown_address",
             site: text(&a["site"]),
-        })
+            batch: text(&a["batch_id"]).unwrap_or_else(|| id.clone()),
+            search_missing: a["search_missing"] == true,
+            id,
+        }
+    }
+}
+
+/// A request that joined another topic by itself, or could (ADR-0116).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Filed {
+    pub title: String,
+    /// Where it was before: its id and its title.
+    pub from: Option<(String, String)>,
+    /// The title of a topic of its own.
+    pub apart: Option<String>,
+    /// The topic it could go to, and its id when there is one.
+    pub proposed: Option<(Option<String>, String)>,
+}
+
+impl Filed {
+    /// What `context.routed` says, when there is something to undo or to accept.
+    fn read(p: &Value) -> Option<Self> {
+        let filed = Self {
+            title: text(&p["title"])?,
+            from: text(&p["from"]["id"]).zip(text(&p["from"]["title"])),
+            apart: text(&p["apart"]),
+            proposed: text(&p["proposed"]["title"]).map(|title| (text(&p["proposed"]["context_id"]), title)),
+        };
+        (filed.from.is_some() || filed.apart.is_some() || filed.proposed.is_some()).then_some(filed)
+    }
+
+    pub fn said(&self) -> String {
+        let title = clean(&self.title);
+        match (&self.proposed, &self.from) {
+            (Some((_, to)), _) => format!(
+                "This looks like another topic: “{}”. /move files it there.",
+                clean(to)
+            ),
+            (_, Some((_, from))) => format!(
+                "Filed under “{title}”. /move puts it back under “{}”.",
+                clean(from)
+            ),
+            _ => format!("Filed under “{title}”. /move gives it a topic of its own."),
+        }
+    }
+
+    /// Where `/move` alone sends it.
+    pub fn back(&self) -> Value {
+        match (&self.proposed, &self.from) {
+            (Some((Some(id), _)), _) | (None, Some((id, _))) => json!({ "context_id": id }),
+            (Some((None, title)), _) => json!({ "title": title }),
+            _ => json!({ "title": self.apart.as_deref().unwrap_or(&self.title) }),
+        }
     }
 }
 
@@ -45,6 +109,8 @@ pub struct Run {
     pub limit: Option<String>,
     steps: Vec<(String, String)>,
     pub approvals: Vec<Approval>,
+    /// Where it was filed by itself, or could be.
+    pub filed: Option<Filed>,
 }
 
 /// What just happened that is worth a line.
@@ -123,18 +189,16 @@ impl Run {
                 if self.approvals.iter().any(|a| a.id == id) {
                     return News::Nothing;
                 }
-                self.approvals.push(Approval {
-                    id,
-                    title: text(&p["title"]).or_else(|| text(&p["tool"])).unwrap_or_default(),
-                    risk: text(&p["risk"]).unwrap_or_else(|| "sensitive".into()),
-                    summary: text(&p["summary"]).unwrap_or_default(),
-                    can_remember: p["can_remember"] == true,
-                    site: text(&p["site"]),
-                });
+                let title = text(&p["title"]).or_else(|| text(&p["tool"])).unwrap_or_default();
+                self.approvals.push(Approval::read(id, title, p));
                 News::Stop
             }
             "approval.resolved" => {
                 self.approvals.retain(|a| p["approval_id"] != a.id.as_str());
+                News::Nothing
+            }
+            "context.routed" => {
+                self.filed = Filed::read(p);
                 News::Nothing
             }
             "run.choices" if p["limit"] == true => {
@@ -305,81 +369,157 @@ pub async fn follow(client: &mut Client, id: &str, look: &Look<'_>) -> Result<(R
             continue;
         }
         let waiting = client.get("/api/v1/approvals").await?;
-        let waits = |a: &Approval| {
-            waiting
-                .as_array()
-                .is_some_and(|all| all.iter().any(|w| w["id"] == a.id.as_str()))
-        };
-        run.approvals.retain(waits);
+        // All those of the request: the events stop at the first of the ones asked together.
+        run.approvals = listed(&waiting, Some(&id));
         if run.approvals.is_empty() {
             continue;
         }
         if !ask::someone() {
             return Ok((run, End::Waits));
         }
-        for approval in std::mem::take(&mut run.approvals) {
-            if !decide(client, &approval, look.ink).await? {
-                return Ok((run, End::Waits));
-            }
+        if !decide_all(client, std::mem::take(&mut run.approvals), look.ink).await? {
+            return Ok((run, End::Waits));
         }
     }
 }
 
-/// The ways an approval can be answered: a key, what it does, what is sent.
-pub fn ways(a: &Approval) -> Vec<(char, String, Option<&'static str>)> {
-    let mut ways = vec![('y', "allow once".to_owned(), Some("once"))];
-    if let Some(site) = &a.site {
+/// What waits for the person, the oldest first; only for the request `run` when it is given.
+pub fn listed(waiting: &Value, run: Option<&str>) -> Vec<Approval> {
+    let mut all: Vec<Approval> = waiting
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter(|w| run.is_none_or(|id| w["run_id"] == id))
+        .filter_map(Approval::listed)
+        .collect();
+    all.reverse();
+    all
+}
+
+/// An answer: what is sent, or one question for each of those asked together.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Said {
+    Allow(&'static str),
+    Refuse,
+    OneByOne,
+}
+
+/// The ways approvals asked together can be answered: a key, what it does, what is sent.
+pub fn ways(asked: &[Approval]) -> Vec<(char, String, Said)> {
+    let Some(first) = asked.first() else {
+        return Vec::new();
+    };
+    let several = asked.len() > 1;
+    let mut ways = vec![(
+        'y',
+        if several { "allow these" } else { "allow this time" }.to_owned(),
+        Said::Allow("once"),
+    )];
+    if first.can_remember {
+        let what = if first.address {
+            "any address".to_owned()
+        } else {
+            format!("“{}”", short(&clean(&first.title), 60))
+        };
         ways.push((
-            's',
-            format!("allow {} for this request", clean(site)),
-            Some("site"),
+            'r',
+            format!("allow {what} until this request ends"),
+            Said::Allow("request"),
         ));
+        ways.push(('h', format!("allow {what} for an hour"), Said::Allow("hour")));
+        ways.push(('a', format!("always allow {what}"), Said::Allow("always")));
     }
-    if a.can_remember {
-        ways.push(('d', "allow for a day".to_owned(), Some("day")));
-        ways.push(('a', "always allow".to_owned(), Some("always")));
+    if several {
+        ways.push(('o', "answer one by one".to_owned(), Said::OneByOne));
     }
-    ways.push(('n', "refuse".to_owned(), None));
+    ways.push((
+        'n',
+        if several { "refuse these" } else { "refuse" }.to_owned(),
+        Said::Refuse,
+    ));
     ways
 }
 
-/// Asks, and sends the answer. False when nobody answered.
-pub async fn decide(client: &mut Client, a: &Approval, ink: Ink) -> Result<bool> {
-    eprintln!("\n{} {}", ink.warning("?"), ink.bold(&short(&a.title, 120)));
-    for line in clean(&a.summary).lines() {
-        eprintln!("  {line}");
+/// Asks about all that waits, those asked together at once. False when nobody answered.
+pub async fn decide_all(client: &mut Client, mut waiting: Vec<Approval>, ink: Ink) -> Result<bool> {
+    while let Some(batch) = waiting.first().map(|a| a.batch.clone()) {
+        let (asked, others): (Vec<_>, Vec<_>) = waiting.into_iter().partition(|a| a.batch == batch);
+        waiting = others;
+        match decide(client, &asked, ink).await? {
+            Some(Said::OneByOne) => {
+                for one in asked {
+                    match decide(client, std::slice::from_ref(&one), ink).await? {
+                        None => return Ok(false),
+                        // It covers the others too.
+                        Some(Said::Allow(how)) if how != "once" => break,
+                        Some(_) => {}
+                    }
+                }
+            }
+            Some(_) => {}
+            None => return Ok(false),
+        }
     }
-    if a.risk == "critical" {
+    Ok(true)
+}
+
+/// Asks about those asked together, and sends the answer. `None` when nobody answered.
+async fn decide(client: &mut Client, asked: &[Approval], ink: Ink) -> Result<Option<Said>> {
+    let Some(first) = asked.first() else {
+        return Ok(Some(Said::Refuse));
+    };
+    let title = short(&first.title, 120);
+    let title = match asked.len() {
+        1 => title,
+        n => format!("{title} ({n})"),
+    };
+    eprintln!("\n{} {}", ink.warning("?"), ink.bold(&title));
+    for a in asked {
+        for line in clean(&a.summary).lines() {
+            eprintln!("  {line}");
+        }
+    }
+    if first.risk == "critical" {
         eprintln!(
             "  {}",
             ink.warning("This cannot be undone, or gives something important away.")
         );
     }
-    let ways = ways(a);
+    if asked.iter().any(|a| a.search_missing) {
+        eprintln!(
+            "  It looks for pages without a search service: with one, it would ask much less.\n  \
+             An administrator chooses one with: bragnan admin set web_search"
+        );
+    }
+    let ways = ways(asked);
     for (key, what, _) in &ways {
         eprintln!("  [{key}] {what}");
     }
     loop {
-        let Some(said) = ask::line("> ")? else {
-            return Ok(false);
+        let Some(line) = ask::line("> ")? else {
+            return Ok(None);
         };
-        let Some((_, _, remember)) = ways
+        let Some((_, _, said)) = ways
             .iter()
-            .find(|(key, ..)| said.eq_ignore_ascii_case(&key.to_string()))
+            .find(|(key, ..)| line.eq_ignore_ascii_case(&key.to_string()))
         else {
             continue;
         };
-        let body = json!({ "approve": remember.is_some(), "remember": remember });
-        let path = format!("/api/v1/approvals/{}/decide", part(&a.id));
+        let body = match said {
+            Said::OneByOne => return Ok(Some(Said::OneByOne)),
+            Said::Allow(how) => json!({ "approve": true, "remember": how, "all": asked.len() > 1 }),
+            Said::Refuse => json!({ "approve": false, "all": asked.len() > 1 }),
+        };
+        let path = format!("/api/v1/approvals/{}/decide", part(&first.id));
         return match client.call(Method::POST, &path, Some(&body)).await {
-            Ok(_) => Ok(true),
+            Ok(_) => Ok(Some(*said)),
             // Answered in the app meanwhile, or out of time: the request says what came of it.
             Err(e)
                 if e.downcast_ref::<crate::http::Refused>()
                     .is_some_and(|r| r.status == 409) =>
             {
                 eprintln!("  It was already answered elsewhere.");
-                Ok(true)
+                Ok(Some(*said))
             }
             Err(e) => Err(e),
         };
@@ -441,6 +581,25 @@ mod tests {
     }
 
     #[test]
+    fn where_a_request_was_filed_can_be_undone_or_accepted() {
+        let mut run = Run::default();
+        let mut hear = |p: Value| {
+            run.hear("context.routed", &json!({ "payload": p }));
+            run.filed.clone()
+        };
+        assert_eq!(hear(json!({ "title": "Car", "created": true })), None);
+        let moved = hear(json!({ "title": "Car", "from": { "id": "1", "title": "Holidays" } })).unwrap();
+        assert!(moved.said().contains("back under “Holidays”"));
+        assert_eq!(moved.back(), json!({ "context_id": "1" }));
+        let joined = hear(json!({ "title": "Car", "apart": "Winter tyres" })).unwrap();
+        assert_eq!(joined.back(), json!({ "title": "Winter tyres" }));
+        let could =
+            hear(json!({ "title": "Holidays", "proposed": { "context_id": "2", "title": "Car" } })).unwrap();
+        assert!(could.said().contains("another topic: “Car”"));
+        assert_eq!(could.back(), json!({ "context_id": "2" }));
+    }
+
+    #[test]
     fn a_request_is_followed_to_its_end() {
         let mut run = Run::default();
         assert_eq!(run.hear("message.delta", &json!({ "text": "Hel" })), News::Text);
@@ -486,13 +645,31 @@ mod tests {
         let mut run = Run::default();
         let asked = json!({ "approval_id": "a", "title": "Pay", "risk": "critical" });
         assert_eq!(heard(&mut run, "approval.requested", asked), News::Stop);
-        let keys = |a: &Approval| ways(a).iter().map(|w| w.0).collect::<String>();
-        assert_eq!(keys(&run.approvals[0]), "yn");
-        let asked = json!({ "approval_id": "b", "can_remember": true, "site": "a.example" });
+        let keys = |a: &[Approval]| ways(a).iter().map(|w| w.0).collect::<String>();
+        assert_eq!(keys(&run.approvals), "yn");
+        let asked = json!({ "approval_id": "b", "can_remember": true, "site": "a.example",
+                            "reason": "unknown_address" });
         heard(&mut run, "approval.requested", asked);
-        assert_eq!(keys(&run.approvals[1]), "ysdan");
+        assert_eq!(keys(&run.approvals[1..]), "yrhan");
+        // Beyond this time, it is about any address, not about that site.
+        assert!(ways(&run.approvals[1..])[1].1.contains("any address"));
         heard(&mut run, "approval.resolved", json!({ "approval_id": "a" }));
         assert_eq!(run.approvals.len(), 1);
+    }
+
+    #[test]
+    fn those_asked_together_are_answered_at_once_or_one_by_one() {
+        let waiting = json!([
+            { "id": "b", "run_id": "r", "batch_id": "a", "title": "Open", "can_remember": true },
+            { "id": "a", "run_id": "r", "batch_id": "a", "title": "Open", "can_remember": true },
+            { "id": "z", "run_id": "other", "batch_id": "z", "title": "Pay", "risk": "critical" },
+        ]);
+        let mine = listed(&waiting, Some("r"));
+        assert_eq!(mine.iter().map(|a| a.id.as_str()).collect::<Vec<_>>(), ["a", "b"]);
+        let ways = ways(&mine);
+        assert_eq!(ways.iter().map(|w| w.0).collect::<String>(), "yrhaon");
+        assert_eq!(ways[0].1, "allow these");
+        assert_eq!(listed(&waiting, None).len(), 3);
     }
 
     #[test]

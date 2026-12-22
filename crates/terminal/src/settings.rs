@@ -21,6 +21,11 @@ const MINE: &[(&str, &str, &str)] = &[
         "what is learned from your requests",
     ),
     (
+        "topics",
+        "preferences.topics",
+        "requests filed by themselves: instance, auto, propose or off",
+    ),
+    (
         "cards-hours",
         "preferences.cards_hours",
         "hours the card of a finished request stays",

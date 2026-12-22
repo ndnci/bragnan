@@ -416,9 +416,16 @@ test("tools: a sensitive action waits for approval, then runs; rules live in Per
   await expect(waiting).toContainText("Allow: Delete a task?");
   await page.keyboard.press("Escape");
   await expect(waiting).toHaveCount(0);
-  await card.getByText("Always", { exact: true }).click();
-  await expect(card.getByRole("radio", { name: "Always" })).toBeChecked();
-  await card.getByRole("button", { name: "Allow" }).click();
+  // The arrow says how long the answer counts, and for what.
+  await card.getByRole("button", { name: "For longer" }).click();
+  const longer = page.getByTestId("approval-longer");
+  await expect(longer.getByRole("menuitem")).toHaveText([
+    /^This time/,
+    /^Until this request ends.*Delete a task/,
+    /^For an hour/,
+    /^Always.*Permissions/,
+  ]);
+  await longer.getByRole("menuitem", { name: /^Always/ }).click();
   await expect(card).toHaveCount(0);
   await expect(badge).toHaveCount(0);
   await did("Deleted the task “Old draft”.");
@@ -442,6 +449,44 @@ test("tools: a sensitive action waits for approval, then runs; rules live in Per
   await expect(page.getByText("Stopped", { exact: true })).toBeVisible();
   await kill.click({ force: true });
   await expect(kill).not.toBeChecked();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("tools: similar actions ask on one card, answered one by one or at once, for longer if wanted", async () => {
+  const titles = ["Draft A", "Draft B", "Draft C"];
+  const drafts = [];
+  for (const title of titles) drafts.push(await newTask(title));
+  const deletions = drafts.map((id) => `[[tool:delete_task {"id":"${id}"}]]`).join(" ");
+  await page.getByRole("textbox", { name: "Message Bragnan" }).fill(`Delete my drafts ${deletions}`);
+  await page.getByRole("button", { name: "Send", exact: true }).click();
+  const card = page.getByTestId("approval-card");
+  await expect(card).toContainText("Allow: Delete a task? (×3)", { timeout: 30_000 });
+  await expect(card.getByRole("listitem")).toHaveCount(3);
+  // One by one: the first is refused, two are left.
+  await card.getByRole("button", { name: "Answer one by one" }).click();
+  await expect(card).toContainText("Allow: Delete a task?");
+  await expect(card).toContainText(drafts[0]!);
+  await expect(card.getByRole("listitem")).toHaveCount(0);
+  await page.screenshot({ path: "e2e/.results/approvals-one-by-one.png" });
+  await card.getByRole("button", { name: "Refuse" }).click();
+  await expect(card).toContainText(drafts[1]!);
+  await card.getByRole("button", { name: "Answer all at once (2)" }).click();
+  await expect(card.getByRole("listitem")).toHaveCount(2);
+  await page.screenshot({ path: "e2e/.results/approvals-together.png" });
+  await card.getByRole("button", { name: "For longer" }).click();
+  await page.getByRole("menuitem", { name: /^For an hour/ }).click();
+  await expect(card).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+  const gone = async (id: string) => (await page.request.get(`/api/v1/tasks/${id}`)).status();
+  expect([await gone(drafts[0]!), await gone(drafts[1]!), await gone(drafts[2]!)]).toEqual([200, 404, 404]);
+  // What was allowed for an hour is in Permissions, to take back.
+  await openAccount("My Bragnan");
+  await page.getByRole("tab", { name: "Permissions" }).click();
+  const grants = page.getByTestId("tool-grants");
+  await expect(grants.getByRole("listitem")).toContainText(["Delete a task"]);
+  await grants.getByRole("button", { name: "Take back: Delete a task" }).click();
+  await expect(grants).toHaveCount(0);
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
@@ -1055,6 +1100,33 @@ test("history: reopen a past request from the composer and move it to another to
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog", { name: "Recent requests" })).toHaveCount(0);
+});
+
+test("topics: a request about something else leaves what is on screen, and goes back in one click", async () => {
+  const idle = page.getByRole("button", { name: "Send", exact: true });
+  await send("Balcony herbs in summer");
+  await expect(idle).toBeVisible({ timeout: 30_000 });
+  await page.getByRole("button", { name: "New request" }).click();
+  await send("Repair the old bicycle");
+  await expect(idle).toBeVisible({ timeout: 30_000 });
+  // The bicycle is on screen; the message names the other topic.
+  await send("What do my balcony herbs in summer need?");
+  const note = page.getByTestId("topic-note");
+  await expect(note).toContainText("filed it under your topic", { timeout: 30_000 });
+  await expect(note).toContainText("Balcony herbs in summer");
+  await expect(idle).toBeVisible({ timeout: 30_000 });
+  await page.screenshot({ path: "e2e/.results/topic-note.png" });
+  await note.getByRole("button", { name: /^Put it back under “Repair the old bicycle”/ }).click();
+  await expect(note).toHaveCount(0);
+  await inDetails(async (details) => {
+    await expect(details.getByTestId("run-memory")).toContainText("Repair the old bicycle");
+  });
+  // Whether requests move is a choice.
+  await page.goto("/account/agent");
+  const card = page.getByRole("region", { name: "Requests filed by themselves" });
+  await expect(card).toContainText("Bragnan tells you");
+  await page.screenshot({ path: "e2e/.results/topics-setting.png" });
+  await page.keyboard.press("Escape");
 });
 
 test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox", async () => {

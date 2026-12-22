@@ -506,6 +506,7 @@ async fn routing_merge_and_split() {
         text: text.into(),
         explicit_context: None,
         consequential: false,
+        ..Default::default()
     };
 
     let (conv, m1) = message(
@@ -793,6 +794,7 @@ async fn routing_by_words_while_the_embedder_is_down() {
         text: text.into(),
         explicit_context: None,
         consequential: false,
+        ..Default::default()
     };
     let first = "Let's plan the kitchen renovation: new tiles and a sink";
     let (conv, m1) = message(&db, scope, ws, None, first).await;
@@ -858,6 +860,7 @@ async fn route_with(db: &Db, scope: Scope, ws: Uuid, arbiter: &Scripted, text: &
         text: text.into(),
         explicit_context: None,
         consequential: false,
+        ..Default::default()
     };
     let r = router::route(&mut tx, scope, None, Some(arbiter), &input)
         .await
@@ -917,4 +920,219 @@ async fn the_arbiter_settles_what_the_scores_leave_open() {
     let r = route_with(&db, scope, ws, &never, "The kitchen tiles for the kitchen wall").await;
     assert!(never.shown.lock().unwrap().is_empty(), "{r:?}");
     assert_eq!(r.context_id, kitchen);
+}
+
+/// Answers with the topic of this title, or a new one, and keeps what it was asked.
+struct Says {
+    title: Option<&'static str>,
+    asked: std::sync::Mutex<Vec<router::Question>>,
+}
+
+impl Says {
+    fn topic(title: Option<&'static str>) -> Self {
+        Self {
+            title,
+            asked: std::sync::Mutex::default(),
+        }
+    }
+    fn asked(&self) -> usize {
+        self.asked.lock().unwrap().len()
+    }
+}
+
+impl router::Arbiter for Says {
+    fn arbitrate<'a>(
+        &'a self,
+        question: &'a router::Question,
+    ) -> bragnan_providers::BoxFuture<'a, Option<router::Verdict>> {
+        self.asked.lock().unwrap().push(question.clone());
+        let verdict = match self.title {
+            None => Some(router::Verdict::New),
+            Some(title) => question
+                .contenders
+                .iter()
+                .find(|c| c.title == title)
+                .map(|c| router::Verdict::Topic(c.id)),
+        };
+        Box::pin(async move { verdict })
+    }
+}
+
+#[tokio::test]
+async fn a_request_leaves_the_open_card_for_what_it_is_about() {
+    use bragnan_core::config::Filing;
+    let db = fresh_db().await;
+    let (scope, ws) = seed(&db, Uuid::now_v7(), "topics@example.org").await;
+    let mut tx = db.scoped(scope).await.unwrap();
+    let mut topic = async |title: &str| {
+        contexts::create(&mut tx, scope, ws, title, "topic", "english", "user")
+            .await
+            .unwrap()
+            .id
+    };
+    let (trip, car) = (topic("Holidays in Crete").await, topic("My car").await);
+    tx.commit().await.unwrap();
+    let (conv, first) = message(&db, scope, ws, None, "Find a hotel in Crete for July").await;
+    let mut tx = db.scoped(scope).await.unwrap();
+    contexts::attach_message(&mut tx, scope, first, trip, "system", serde_json::json!({}))
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+
+    let go = async |text: &str, arbiter: &Says, with: RouteInput| {
+        let (_, id) = message(&db, scope, ws, Some(conv), text).await;
+        let mut tx = db.scoped(scope).await.unwrap();
+        let input = RouteInput {
+            message_id: id,
+            conversation_id: conv,
+            text: text.into(),
+            person: true,
+            ..with
+        };
+        let r = router::route(&mut tx, scope, None, Some(arbiter), &input)
+            .await
+            .unwrap();
+        // Nothing stays: each request starts from the same place.
+        drop(tx);
+        sqlx::query("DELETE FROM messages WHERE id = $1")
+            .bind(id)
+            .execute(db.system())
+            .await
+            .unwrap();
+        r
+    };
+    let open = || RouteInput {
+        near: Some(trip),
+        ..Default::default()
+    };
+
+    // Six words, the card of the holidays open: it goes to the car, and says where it was.
+    let says = Says::topic(Some("My car"));
+    let r = go("Which tyres suit my car best?", &says, open()).await;
+    assert_eq!(
+        (r.context_id, r.decision, r.created),
+        (car, Decision::Arbitrated, false)
+    );
+    assert_eq!(r.from.map(|f| f.title).as_deref(), Some("Holidays in Crete"));
+    let asked = says.asked.lock().unwrap()[0].clone();
+    assert_eq!(asked.current, Some(trip));
+    assert_eq!(asked.contenders[0].recent, ["Find a hotel in Crete for July"]);
+
+    // A subject nobody spoke of opens a topic; the same subject stays, and there is nothing to say.
+    let r = go("Explain how a volcano is born", &Says::topic(None), open()).await;
+    assert!(r.created && r.from.is_some(), "{r:?}");
+    let r = go(
+        "Compare the prices of three of them",
+        &Says::topic(Some("Holidays in Crete")),
+        open(),
+    )
+    .await;
+    assert_eq!((r.context_id, r.from, r.proposed), (trip, None, None));
+
+    // Two words cannot be about something else: nobody is asked.
+    let says = Says::topic(Some("My car"));
+    let r = go("Go on", &says, open()).await;
+    assert_eq!(
+        (r.context_id, r.decision, says.asked()),
+        (trip, Decision::Continuation, 0)
+    );
+
+    // "New topic" about one that exists joins it; about none, opens one. The open card is not a candidate
+    // for that reason alone.
+    let new = || RouteInput {
+        asked_new: true,
+        ..Default::default()
+    };
+    let says = Says::topic(Some("My car"));
+    let r = go("Oil change for my car", &says, new()).await;
+    assert_eq!((r.context_id, r.created, r.from), (car, false, None));
+    assert!(says.asked.lock().unwrap()[0].asked_new);
+    assert!(
+        go("Write a poem about autumn", &Says::topic(None), new())
+            .await
+            .created
+    );
+
+    // Proposed first: it stays, and the other topic is named.
+    let propose = RouteInput {
+        filing: Filing::Propose,
+        ..open()
+    };
+    let r = go(
+        "Which tyres suit my car best?",
+        &Says::topic(Some("My car")),
+        propose.clone(),
+    )
+    .await;
+    assert_eq!((r.context_id, r.from), (trip, None));
+    assert_eq!(r.proposed.unwrap().context_id, Some(car));
+    let r = go("Explain how a volcano is born", &Says::topic(None), propose).await;
+    assert_eq!((r.context_id, r.proposed.unwrap().context_id), (trip, None));
+
+    // Off, and a pinned topic: nobody is asked either.
+    let says = Says::topic(Some("My car"));
+    let off = RouteInput {
+        filing: Filing::Off,
+        ..open()
+    };
+    let r = go("Which tyres suit my car best?", &says, off).await;
+    assert_eq!((r.context_id, r.proposed, says.asked()), (trip, None, 0));
+    sqlx::query("UPDATE contexts SET pinned = true WHERE id = $1")
+        .bind(trip)
+        .execute(db.system())
+        .await
+        .unwrap();
+    let r = go("Which tyres suit my car best?", &says, open()).await;
+    assert_eq!(
+        (r.context_id, r.decision, says.asked()),
+        (trip, Decision::Pinned, 0)
+    );
+    // The order the person gave comes first.
+    let r = go(
+        "Which tyres?",
+        &says,
+        RouteInput {
+            explicit_context: Some(car),
+            ..open()
+        },
+    )
+    .await;
+    assert_eq!((r.context_id, r.decision), (car, Decision::Explicit));
+}
+
+#[tokio::test]
+async fn a_request_alone_goes_on_with_nothing_by_itself() {
+    let db = fresh_db().await;
+    let (scope, ws) = seed(&db, Uuid::now_v7(), "alone@example.org").await;
+    let route = |conv: Uuid, id: Uuid, text: &str| RouteInput {
+        message_id: id,
+        conversation_id: conv,
+        text: text.into(),
+        person: true,
+        ..Default::default()
+    };
+    let mut before = Vec::new();
+    // Without a model to ask, two requests of their own are two topics, however close in time.
+    for text in ["Find a hotel in Crete for July", "Which tyres suit a small car?"] {
+        let (conv, id) = message(&db, scope, ws, None, text).await;
+        let mut tx = db.scoped(scope).await.unwrap();
+        let r = router::route(&mut tx, scope, None, None, &route(conv, id, text))
+            .await
+            .unwrap();
+        tx.commit().await.unwrap();
+        assert!(r.created, "{r:?}");
+        before.push(r.context_id);
+    }
+    assert_ne!(before[0], before[1]);
+
+    // The topic opened for one request goes when that request leaves it; one with something in it stays.
+    let mut tx = db.scoped(scope).await.unwrap();
+    assert!(!contexts::drop_if_empty(&mut tx, before[0]).await.unwrap());
+    sqlx::query("UPDATE messages SET context_id = $2 WHERE context_id = $1")
+        .bind(before[0])
+        .bind(before[1])
+        .execute(&mut *tx)
+        .await
+        .unwrap();
+    assert!(contexts::drop_if_empty(&mut tx, before[0]).await.unwrap());
 }

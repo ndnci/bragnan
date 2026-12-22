@@ -497,6 +497,10 @@ pub fn router(state: AppState) -> Router {
         .route("/runs/{id}/steer", post(routes::runs::steer))
         .route("/tools", get(routes::agent::list_tools))
         .route(
+            "/tool-grants/{id}",
+            axum::routing::delete(routes::agent::revoke_grant),
+        )
+        .route(
             "/tools/{name}/policy",
             axum::routing::put(routes::agent::set_policy).delete(routes::agent::reset_policy),
         )
@@ -962,6 +966,7 @@ pub fn router(state: AppState) -> Router {
             "/memory/contexts/{id}",
             axum::routing::patch(routes::memory::update_context).delete(routes::memory::forget_context),
         )
+        .route("/memory/filing", get(routes::memory::filing))
         .route("/memory/contexts/{id}/merge", post(routes::memory::merge_context))
         .route("/memory/contexts/{id}/split", post(routes::memory::split_context))
         .route(

@@ -196,16 +196,23 @@
   "approval": {
     "title": "¿Permitir: {title}?",
     "allow": "Permitir",
-    "site": "Permitir {site} para esta solicitud",
     "deny": "Rechazar",
-    "always": "Permitir siempre",
     "critical": "Las acciones críticas preguntan cada vez.",
     "status": {
       "approved": "Permitido",
       "denied": "Rechazado",
       "expired": "Caducado",
       "pending": "En espera"
-    }
+    },
+    "titleSeveral": "¿Permitir: {title}? (×{count})",
+    "allowAll": "Permitir estos",
+    "request": "Hasta que finalice esta solicitud",
+    "hour": "Por una hora",
+    "always": "Siempre",
+    "anyAddress": "Las otras opciones se refieren a cualquier dirección, independientemente del sitio.",
+    "sameAction": "Las otras opciones se refieren a cada vez que quiera hacer esto.",
+    "oneByOne": "Uno por uno",
+    "denyAll": "Rechazar estos"
   },
   "inbox": {
     "approvals": "Esperando tu respuesta",
@@ -305,5 +312,17 @@
     "useAddress": "Usar la nueva dirección",
     "untrusted": "El servidor en {host} no puede demostrar que es tu instancia. No se le envía nada hasta que pueda.",
     "signedOut": "Este teléfono se desconectó de {host}. Vincúlalo de nuevo para continuar."
+  },
+  "filed": {
+    "moved": "Esto trata sobre otra cosa, así que Bragnan lo archivó en tu tema “{title}”.",
+    "openedNew": "Esto trata sobre otra cosa, así que Bragnan abrió un tema para ello: “{title}”.",
+    "joined": "Archivado en tu tema “{title}”.",
+    "exists": "Ya tienes un tema sobre esto, “{title}”: tu solicitud está allí.",
+    "looksLike": "Esto se parece a otro de tus temas: “{title}”.",
+    "looksNew": "Esto parece un asunto nuevo.",
+    "putBack": "Volver a ponerlo en “{title}”",
+    "keepApart": "Darle su propio tema",
+    "moveThere": "Moverlo allí",
+    "makeNew": "Abrir un tema para ello"
   }
 }

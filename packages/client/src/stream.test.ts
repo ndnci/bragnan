@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyEvent, emptyRun, isTerminal } from "./run";
+import { applyEvent, approvalBatches, emptyRun, isTerminal } from "./run";
 import { follow, SseParser, type StreamingFetch } from "./sse";
 
 describe("server-sent events", () => {
@@ -61,6 +61,25 @@ describe("server-sent events", () => {
 });
 
 describe("run view", () => {
+  it("says where a request was filed by itself, and what undoes it", () => {
+    const at = (payload: unknown) =>
+      applyEvent(emptyRun, "context.routed", JSON.stringify({ payload })).filed;
+    expect(at({ title: "Car" })).toBeNull();
+    expect(at({ title: "Car", from: { id: "h", title: "Holidays" }, created: false })).toEqual({
+      title: "Car",
+      what: "moved",
+      action: { kind: "putBack", to: "h", title: "Holidays" },
+    });
+    expect(at({ title: "Car", apart: "Tyres", asked_new: true })?.action).toEqual({
+      kind: "keepApart",
+      to: { title: "Tyres" },
+    });
+    expect(at({ title: "Holidays", proposed: { context_id: "c", title: "Car" } })).toMatchObject({
+      what: "looksLike",
+      title: "Car",
+    });
+  });
+
   it("streams the answer, lists actions and approvals, and ends with the saved message", () => {
     const ev = (name: string, payload: unknown) => JSON.stringify({ payload });
     let v = emptyRun;
@@ -91,6 +110,11 @@ describe("run view", () => {
         can_remember: false,
       }),
     );
+    for (const id of ["a2", "a3"])
+      v = applyEvent(v, "approval.requested", ev("", { approval_id: id, batch_id: "a2", title: "Open" }));
+    expect(approvalBatches(v.approvals).map((b) => b.map((a) => a.id))).toEqual([["a1"], ["a2", "a3"]]);
+    v = applyEvent(v, "approval.resolved", ev("", { approval_id: "a2", status: "approved" }));
+    expect(approvalBatches(v.approvals).map((b) => b.map((a) => a.id))).toEqual([["a1"], ["a2"], ["a3"]]);
     v = applyEvent(v, "approval.resolved", ev("", { approval_id: "a1", status: "approved" }));
     expect(v.approvals[0]).toMatchObject({ id: "a1", risk: "critical", status: "approved" });
     v = applyEvent(v, "message.created", ev("", { role: "user", content: "also this" }));

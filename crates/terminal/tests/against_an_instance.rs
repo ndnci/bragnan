@@ -163,7 +163,7 @@ async fn instance() -> (String, Shared) {
         .route("/api/v1/runs/{id}/events/stream", get(events))
         .route(
             "/api/v1/approvals",
-            get(|| async { Json(json!([{ "id": "an-approval", "title": "Pay" }])) }),
+            get(|| async { Json(json!([{ "id": "an-approval", "run_id": RUN, "title": "Pay" }])) }),
         )
         .route("/api/v1/files", get(files))
         .route("/api/v1/files/upload", post(upload))

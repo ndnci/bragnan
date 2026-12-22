@@ -9,7 +9,7 @@ use rustyline::error::ReadlineError;
 use serde_json::{Value, json};
 
 use crate::http::{Client, Refused, part};
-use crate::run::{End, Look, Run, follow};
+use crate::run::{End, Filed, Look, Run, follow};
 use crate::show::{Ink, choices, clean, short};
 use crate::store::{Store, private};
 use crate::things::{self, Out, json_text, pick, rows, text};
@@ -194,6 +194,7 @@ pub async fn once(client: &mut Client, said: &str, with: &With, detach: bool, ou
 const HELP: &str = "\
 /new            the next message starts a new topic
 /topic <name>   talk about this topic; without a name, let your assistant choose
+/move [topic]   file the last request under another topic; without a name, undo or accept what was said
 /attach <file>  send a file of this computer with the next message
 /model <name>   the model of the next messages; without a name, your usual one
 /deep           the next message is a deep research
@@ -237,6 +238,8 @@ struct Chat {
     conversation: Option<String>,
     last: Option<String>,
     proposed: Vec<String>,
+    /// Where the last message was filed by itself, or could be.
+    filed: Option<Filed>,
 }
 
 impl Chat {
@@ -260,6 +263,23 @@ impl Chat {
                 self.with.topic = Some(id);
                 self.with.new = false;
                 said(&format!("About “{title}”."));
+            }
+            "move" => {
+                let id = self.last.as_deref().context("nothing was asked here yet")?;
+                let to = match (rest.is_empty(), &self.filed) {
+                    (false, _) => match topic(client, rest).await {
+                        Ok((topic, _)) => json!({ "context_id": topic }),
+                        // Not one of theirs: a new one.
+                        Err(_) => json!({ "title": rest }),
+                    },
+                    (true, Some(filed)) => filed.back(),
+                    (true, None) => bail!("say where: /move TOPIC"),
+                };
+                let moved = client
+                    .post(&format!("/api/v1/runs/{}/topic", part(id)), &to)
+                    .await?;
+                self.filed = None;
+                said(&format!("Now under “{}”.", clean(text(&moved, "title"))));
             }
             "attach" => {
                 let path = Path::new(rest);
@@ -316,6 +336,10 @@ impl Chat {
         };
         let (run, end): (Run, End) = follow(client, &id, &look).await?;
         self.proposed = choices(&run.text, &self.locale);
+        if let Some(filed) = &run.filed {
+            eprintln!("{}", ink.quiet(&filed.said()));
+        }
+        self.filed.clone_from(&run.filed);
         match end {
             End::Left => eprintln!("\n{}", ink.quiet("It goes on. /stop stops it.")),
             End::Waits => eprintln!("{}", ink.quiet("It waits for you: bragnan inbox --answer")),
@@ -336,6 +360,7 @@ pub async fn chat(client: &mut Client, store: &Store, with: With, ink: Ink) -> R
         conversation: None,
         last: None,
         proposed: Vec::new(),
+        filed: None,
     };
     if let Some(said) = chat.with.topic.take() {
         chat.with.topic = Some(topic(client, &said).await?.0);

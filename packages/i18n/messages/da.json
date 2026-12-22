@@ -532,7 +532,16 @@
         "external": "Den handler uden for Bragnan: den sender, booker eller betaler, for eksempel."
       },
       "toolsHelpFree": "Her handler Bragnan på egen hånd og spørger kun om det, en administrator har på listen over ting, der altid spørges om. En regel, du vælger nedenfor, tæller først, og Bragnan kan aldrig ændre den.",
-      "freeNote": "Den ville spørge først, hvis Bragnan var forsigtig. Her kører den på egen hånd: vælg “Spørg” for at blive spurgt."
+      "freeNote": "Den ville spørge først, hvis Bragnan var forsigtig. Her kører den på egen hånd: vælg “Spørg” for at blive spurgt.",
+      "grants": {
+        "title": "Tilladt af dine svar",
+        "help": "Hvad du har tilladt i længere tid end én anmodning, da Bragnan spurgte dig. Træk det tilbage, og den spørger igen.",
+        "addresses": "Åbn enhver adresse, selv efter at have læst indhold udefra",
+        "always": "Indtil du trækker det tilbage.",
+        "until": "Indtil {date}.",
+        "takeBack": "Træk tilbage",
+        "takeBackOf": "Træk tilbage: {action}"
+      }
     },
     "profiles": {
       "title": "Modelprofil",
@@ -1479,11 +1488,6 @@
         "sensitive": "Følsom",
         "critical": "Kritisk"
       },
-      "remember": "Husk dette svar",
-      "once": "Denne gang",
-      "site": "{site}, for denne anmodning",
-      "day": "I {$approvalHours} timer",
-      "always": "Altid",
       "everyTime": "Kritiske handlinger spørger hver gang.",
       "outsideContent": "Spurgt fordi denne anmodning læste indhold fra ekstern kilde (en webside, en e-mail, en anden tjeneste), som kunne forsøge at styre Bragnan.",
       "unknownAddress": "Spurgt, fordi denne anmodning læste indhold udefra, og ingen gav den denne adresse: hverken dig eller det, den læste. En adresse kan bære data ud.",
@@ -1498,8 +1502,29 @@
       },
       "riskInfo": {
         "low": "Ufarligt: det kører uden at spørge dig, medmindre du har besluttet andet.",
-        "sensitive": "Det spørger dig først. Du kan også tillade det i en dag eller for altid.",
+        "sensitive": "Den spørger dig først. Du kan også tillade det i et stykke tid eller for altid.",
         "critical": "Det spørger dig hver eneste gang: det kan ikke tillades for altid."
+      },
+      "titleSeveral": "Tillad: {action}? (×{count})",
+      "what": "Hvad den vil gøre",
+      "oneByOne": "Svar én ad gangen",
+      "together": "Svar alle på én gang ({count})",
+      "longer": {
+        "label": "Tillad i længere tid",
+        "once": "Denne gang",
+        "these": "Disse",
+        "onceAbout": "Den spørger igen næste gang.",
+        "request": "Indtil denne anmodning slutter",
+        "hour": "I en time",
+        "always": "Altid",
+        "anyAddress": "Enhver adresse, uanset hvilket websted.",
+        "sameAction": "Hver gang den vil gøre dette: {action}.",
+        "alwaysAbout": "Du kan trække det tilbage i Min Bragnan, under Tilladelser."
+      },
+      "search": {
+        "why": "Der er ikke konfigureret nogen søgetjeneste her, så Bragnan gætter adresser og spørger for hver enkelt. Med en søgetjeneste ville den selv finde sider og spørge meget mindre.",
+        "askAdmin": "En administrator kan vælge en i Tilsluttede tjenester.",
+        "choose": "Vælg en søgetjeneste"
       }
     },
     "fallback": "{from} svarede ikke; skiftede til {to} ({provider}).",
@@ -1532,6 +1557,19 @@
       "hypothesis": "gæt"
     },
     "attached": "Vedhæftede filer",
+    "filed": {
+      "moved": "Det handler om noget andet, så Bragnan har arkiveret det under dit emne “{title}”.",
+      "openedNew": "Det handler om noget andet, så Bragnan har oprettet et emne til det: “{title}”.",
+      "joined": "Arkiveret under dit emne “{title}”.",
+      "exists": "Du har allerede et emne om dette, “{title}”: din anmodning er der.",
+      "looksLike": "Det ligner et andet af dine emner: “{title}”.",
+      "looksNew": "Det ligner et nyt emne.",
+      "putBack": "Læg det tilbage under “{title}”",
+      "keepApart": "Giv det sit eget emne",
+      "moveThere": "Flyt det dertil",
+      "makeNew": "Opret et emne til det",
+      "other": "Et andet emne"
+    },
     "changeTopic": {
       "open": "Skift emne",
       "title": "Skift emne",
@@ -1940,6 +1978,18 @@
       "button": "Glem alt",
       "done": "Alt blev glemt.",
       "needs": "Skriv “{phrase}” i feltet ovenover først."
+    },
+    "filing": {
+      "title": "Anmodninger arkiveret af sig selv",
+      "about": "Du skriver; Bragnan finder ud af, hvad det handler om. Efter et spørgsmål om din ferie går et om din bil til emnet for din bil, selv med feriekortet åbent. Boblen fortæller, hvor en anmodning endte, med en knap til at fortryde det. Et fastgjort emne beholder, hvad du skriver i det.",
+      "label": "Når en anmodning handler om noget andet",
+      "value_instance": "Som denne Bragnan gør",
+      "value_auto": "Flyt det og fortæl mig",
+      "value_propose": "Foreslå det først",
+      "value_off": "Flyt det aldrig",
+      "hint_auto": "Det går til det emne, det handler om, eller opretter et, og Bragnan fortæller dig det.",
+      "hint_propose": "Det bliver hos det, du har på skærmen, og Bragnan foreslår det andet emne.",
+      "hint_off": "Det bliver hos det, du har på skærmen. Du flytter det selv fra dets detaljer."
     },
     "topics": {
       "title": "Emner",
@@ -9258,6 +9308,13 @@
         "about": "Når alle de modeller, en person har indstillet, har fejlet, overtager de andre udbydere, personen kan bruge, også selvom personen selv valgte modellen. I privat tilstand kun modeller på dit eget netværk.",
         "value_on": "Til",
         "value_off": "Fra: kun de modeller, hver person har indstillet"
+      },
+      "topics": {
+        "name": "Anmodninger arkiveret af sig selv",
+        "about": "Bragnan finder det emne, hver anmodning handler om, med et kort spørgsmål til den lette model eller til den primære, når der ikke er nogen. Hver person kan vælge anderledes i Min Bragnan; dette er for dem, der ikke valgte noget.",
+        "value_auto": "Automatisk: det går til det emne, det handler om, og personen kan fortryde det",
+        "value_propose": "Foreslå: det bliver hos det, der er på skærmen, og det andet emne foreslås",
+        "value_off": "Fra: det bliver hos det, der er på skærmen"
       },
       "learning": {
         "name": "Læring fra anmodninger",

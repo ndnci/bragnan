@@ -573,6 +573,7 @@ async fn route_conversation(
                 text: turn.text.clone(),
                 explicit_context: None,
                 consequential: false,
+                ..Default::default()
             },
         )
         .await?;

@@ -532,7 +532,16 @@
         "external": "Age fora do Bragnan: envia, reserva ou paga, por exemplo."
       },
       "toolsHelpFree": "Aqui o Bragnan age por conta própria e só pergunta pelo que um administrador manteve na lista do que sempre pergunta. Uma regra que escolher abaixo conta primeiro, e o Bragnan nunca pode alterá-la.",
-      "freeNote": "Perguntaria primeiro se o Bragnan fosse cuidadoso. Aqui ele age por conta própria: escolha \"Perguntar\" para ser questionado."
+      "freeNote": "Perguntaria primeiro se o Bragnan fosse cuidadoso. Aqui ele age por conta própria: escolha \"Perguntar\" para ser questionado.",
+      "grants": {
+        "title": "Permitido pelas suas respostas",
+        "help": "O que permitiu por mais de uma solicitação quando o Bragnan perguntou. Retire a permissão e ele perguntará novamente.",
+        "addresses": "Abrir qualquer endereço, mesmo após ler conteúdo externo",
+        "always": "Até retirar a permissão.",
+        "until": "Até {date}.",
+        "takeBack": "Retirar permissão",
+        "takeBackOf": "Retirar permissão: {action}"
+      }
     },
     "profiles": {
       "title": "Perfil do modelo",
@@ -1479,11 +1488,6 @@
         "sensitive": "Sensível",
         "critical": "Crítico"
       },
-      "remember": "Lembrar esta resposta",
-      "once": "Desta vez",
-      "site": "{site}, para esta solicitação",
-      "day": "Por {$approvalHours} horas",
-      "always": "Sempre",
       "everyTime": "Ações críticas perguntam sempre.",
       "outsideContent": "Pergunta feita porque este pedido leu conteúdo externo (uma página web, um e-mail, outro serviço), o que poderia tentar orientar o Bragnan.",
       "unknownAddress": "Perguntou-se porque esta solicitação leu conteúdo de fora, e ninguém deu a ela este endereço: nem o utilizador, nem o que ela leu. Um endereço pode transportar dados para fora.",
@@ -1498,8 +1502,29 @@
       },
       "riskInfo": {
         "low": "Inofensivo: é executado sem perguntar, a menos que decida o contrário.",
-        "sensitive": "Pergunta primeiro. Também pode permitir por um dia ou permanentemente.",
+        "sensitive": "Ele pergunta primeiro. Também pode permitir por um tempo ou permanentemente.",
         "critical": "Pergunta todas as vezes: não pode ser permitido permanentemente."
+      },
+      "titleSeveral": "Permitir: {action}? (×{count})",
+      "what": "O que ele quer fazer",
+      "oneByOne": "Responder um por um",
+      "together": "Responder todos de uma vez ({count})",
+      "longer": {
+        "label": "Permitir por mais tempo",
+        "once": "Desta vez",
+        "these": "Estes",
+        "onceAbout": "Ele perguntará novamente na próxima vez.",
+        "request": "Até o final desta solicitação",
+        "hour": "Por uma hora",
+        "always": "Sempre",
+        "anyAddress": "Qualquer endereço, independentemente do site.",
+        "sameAction": "Sempre que ele quiser fazer isto: {action}.",
+        "alwaysAbout": "Pode retirar a permissão no Meu Bragnan, em Permissões."
+      },
+      "search": {
+        "why": "Nenhum serviço de pesquisa está configurado aqui, então o Bragnan adivinha endereços e pergunta por cada um. Com um serviço de pesquisa, ele encontraria páginas sozinho e perguntaria muito menos.",
+        "askAdmin": "Um administrador pode escolher um em Serviços ligados.",
+        "choose": "Escolher um serviço de pesquisa"
       }
     },
     "fallback": "{from} não respondeu; mudou para {to} ({provider}).",
@@ -1532,6 +1557,19 @@
       "hypothesis": "palpite"
     },
     "attached": "Ficheiros anexados",
+    "filed": {
+      "moved": "Isso é sobre outra coisa, então Bragnan o arquivou no seu tópico “{title}”.",
+      "openedNew": "Isso é sobre outra coisa, então Bragnan abriu um tópico para isso: “{title}”.",
+      "joined": "Arquivado no seu tópico “{title}”.",
+      "exists": "Já tem um tópico sobre isso, “{title}”: o seu pedido está lá.",
+      "looksLike": "Isso parece outro dos seus tópicos: “{title}”.",
+      "looksNew": "Isso parece um novo assunto.",
+      "putBack": "Coloque de volta em “{title}”",
+      "keepApart": "Dê a ele um tópico próprio",
+      "moveThere": "Mova para lá",
+      "makeNew": "Abra um tópico para isso",
+      "other": "Outro tópico"
+    },
     "changeTopic": {
       "open": "Mudar tópico",
       "title": "Alterar tópico",
@@ -1940,6 +1978,18 @@
       "button": "Esquecer tudo",
       "done": "Tudo foi esquecido.",
       "needs": "Digite “{phrase}” no campo acima primeiro."
+    },
+    "filing": {
+      "title": "Pedidos arquivados por si mesmos",
+      "about": "Escreve; Bragnan descobre sobre o que é. Após uma pergunta sobre as suas férias, uma sobre o seu carro vai para o tópico do seu carro, mesmo com o cartão das suas férias aberto. A bolha diz para onde um pedido foi, com um botão para desfazer. Um tópico fixado mantém o que escreve nele.",
+      "label": "Quando um pedido é sobre outra coisa",
+      "value_instance": "Como este Bragnan faz",
+      "value_auto": "Mova-o e avise-me",
+      "value_propose": "Proponha-o primeiro",
+      "value_off": "Nunca mover",
+      "hint_auto": "Vai para o tópico sobre o qual é, ou abre um, e Bragnan avisa.",
+      "hint_propose": "Fica com o que tem no ecrã, e Bragnan propõe o outro tópico.",
+      "hint_off": "Fica com o que tem no ecrã. Move-o por si mesmo, a partir dos seus detalhes."
     },
     "topics": {
       "title": "Tópicos",
@@ -9258,6 +9308,13 @@
         "about": "Quando todos os modelos definidos por uma pessoa falharam, assumem os outros fornecedores que ela pode usar, mesmo que tenha escolhido o modelo. No modo privado, apenas modelos da sua própria rede.",
         "value_on": "Ativado",
         "value_off": "Desativado: apenas os modelos que cada pessoa definiu"
+      },
+      "topics": {
+        "name": "Pedidos arquivados por si mesmos",
+        "about": "Bragnan encontra o tópico de cada pedido, com uma pergunta curta ao modelo leve, ou ao principal quando não há nenhum. Cada pessoa pode escolher de outra forma em Meu Bragnan; isso é para quem não escolheu nada.",
+        "value_auto": "Automático: vai para o tópico sobre o qual é, e a pessoa pode desfazer",
+        "value_propose": "Propor: fica com o que está no ecrã, e o outro tópico é proposto",
+        "value_off": "Desligado: fica com o que está no ecrã"
       },
       "learning": {
         "name": "Aprendizagem com pedidos",

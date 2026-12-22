@@ -532,7 +532,16 @@
         "external": "Het handelt buiten Bragnan: het verzendt, boekt of betaalt bijvoorbeeld."
       },
       "toolsHelpFree": "Hier handelt Bragnan zelfstandig en vraagt alleen om wat een beheerder op de lijst van altijd vragen heeft gezet. Een regel die je hieronder kiest, telt eerst en Bragnan kan deze nooit wijzigen.",
-      "freeNote": "Het zou eerst vragen als Bragnan voorzichtig was. Hier werkt het zelfstandig: kies 'Vragen' om gevraagd te worden."
+      "freeNote": "Het zou eerst vragen als Bragnan voorzichtig was. Hier werkt het zelfstandig: kies 'Vragen' om gevraagd te worden.",
+      "grants": {
+        "title": "Toegestaan door jouw antwoorden",
+        "help": "Wat jij voor langer dan één verzoek hebt toegestaan toen Bragnan het vroeg. Trek het in, en het vraagt opnieuw.",
+        "addresses": "Open elk adres, zelfs na het lezen van inhoud van buitenaf",
+        "always": "Totdat jij het intrekt.",
+        "until": "Tot {date}.",
+        "takeBack": "Intrekken",
+        "takeBackOf": "Intrekken: {action}"
+      }
     },
     "profiles": {
       "title": "Modelprofiel",
@@ -1479,11 +1488,6 @@
         "sensitive": "Gevoelig",
         "critical": "Kritiek"
       },
-      "remember": "Onthoud dit antwoord",
-      "once": "Deze keer",
-      "site": "{site}, voor dit verzoek",
-      "day": "Voor {$approvalHours} uur",
-      "always": "Altijd",
       "everyTime": "Kritieke acties vragen elke keer.",
       "outsideContent": "Gevraagd omdat dit verzoek inhoud van buitenaf heeft gelezen (een webpagina, een e-mail, een andere dienst), die Bragnan zou kunnen proberen te sturen.",
       "unknownAddress": "Gevraagd omdat dit verzoek inhoud van buitenaf heeft gelezen, en niemand het dit adres heeft gegeven: noch jij, noch wat het las. Een adres kan gegevens naar buiten brengen.",
@@ -1498,8 +1502,29 @@
       },
       "riskInfo": {
         "low": "Onschadelijk: het wordt uitgevoerd zonder het je te vragen, tenzij je anders hebt besloten.",
-        "sensitive": "Het vraagt het eerst aan jou. Je kunt het ook voor een dag of voor altijd toestaan.",
+        "sensitive": "Het vraagt jou eerst. Je kunt het ook voor een tijdje of voor altijd toestaan.",
         "critical": "Het vraagt het elke keer: het kan niet voor altijd worden toegestaan."
+      },
+      "titleSeveral": "Toestaan: {action}? (×{count})",
+      "what": "Wat het wil doen",
+      "oneByOne": "Beantwoord één voor één",
+      "together": "Beantwoord allemaal tegelijk ({count})",
+      "longer": {
+        "label": "Langer toestaan",
+        "once": "Deze keer",
+        "these": "Deze",
+        "onceAbout": "Het vraagt de volgende keer opnieuw.",
+        "request": "Tot dit verzoek eindigt",
+        "hour": "Voor een uur",
+        "always": "Altijd",
+        "anyAddress": "Elk adres, ongeacht de site.",
+        "sameAction": "Elke keer dat het dit wil doen: {action}.",
+        "alwaysAbout": "Je kunt het intrekken in Mijn Bragnan, onder Machtigingen."
+      },
+      "search": {
+        "why": "Er is hier geen zoekdienst ingesteld, dus Bragnan raadt adressen en vraagt voor elk adres. Met een zoekdienst zou het zelf pagina's vinden en veel minder vragen.",
+        "askAdmin": "Een beheerder kan er een kiezen in Verbonden diensten.",
+        "choose": "Kies een zoekdienst"
       }
     },
     "fallback": "{from} heeft niet geantwoord; overgeschakeld naar {to} ({provider}).",
@@ -1532,6 +1557,19 @@
       "hypothesis": "gok"
     },
     "attached": "Bijgevoegde bestanden",
+    "filed": {
+      "moved": "Dit gaat over iets anders, dus Bragnan heeft het onder jouw onderwerp “{title}” geplaatst.",
+      "openedNew": "Dit gaat over iets anders, dus Bragnan heeft er een onderwerp voor geopend: “{title}”.",
+      "joined": "Geplaatst onder jouw onderwerp “{title}”.",
+      "exists": "Je hebt al een onderwerp hierover, “{title}”: jouw verzoek staat daar.",
+      "looksLike": "Dit lijkt op een ander onderwerp van jou: “{title}”.",
+      "looksNew": "Dit lijkt een nieuw onderwerp.",
+      "putBack": "Zet het terug onder “{title}”",
+      "keepApart": "Geef het een eigen onderwerp",
+      "moveThere": "Verplaats het daarheen",
+      "makeNew": "Open er een onderwerp voor",
+      "other": "Een ander onderwerp"
+    },
     "changeTopic": {
       "open": "Onderwerp wijzigen",
       "title": "Onderwerp wijzigen",
@@ -1940,6 +1978,18 @@
       "button": "Alles vergeten",
       "done": "Alles is vergeten.",
       "needs": "Typ eerst “{phrase}” in het veld hierboven."
+    },
+    "filing": {
+      "title": "Verzoeken die vanzelf worden ingedeeld",
+      "about": "Je schrijft; Bragnan ontdekt waar het over gaat. Na een vraag over jouw vakantie, gaat een vraag over jouw auto naar het onderwerp van jouw auto, zelfs als de kaart van jouw vakantie open is. De ballon geeft aan waar een verzoek naartoe is gegaan, met een knop om het ongedaan te maken. Een vastgezet onderwerp bewaart wat je erin schrijft.",
+      "label": "Wanneer een verzoek over iets anders gaat",
+      "value_instance": "Zoals deze Bragnan doet",
+      "value_auto": "Verplaats het en vertel het mij",
+      "value_propose": "Stel het eerst voor",
+      "value_off": "Nooit verplaatsen",
+      "hint_auto": "Het gaat naar het onderwerp waar het over gaat, of opent er een, en Bragnan vertelt het je.",
+      "hint_propose": "Het blijft bij wat je op het scherm hebt, en Bragnan stelt het andere onderwerp voor.",
+      "hint_off": "Het blijft bij wat je op het scherm hebt. Je verplaatst het zelf, vanuit de details."
     },
     "topics": {
       "title": "Onderwerpen",
@@ -9258,6 +9308,13 @@
         "about": "Als alle modellen die iemand heeft ingesteld zijn mislukt, nemen de andere providers die diegene kan gebruiken het over, ook als die persoon het model zelf koos. In de privémodus alleen modellen van je eigen netwerk.",
         "value_on": "Aan",
         "value_off": "Uit: alleen de modellen die elke persoon heeft ingesteld"
+      },
+      "topics": {
+        "name": "Verzoeken die vanzelf worden ingedeeld",
+        "about": "Bragnan vindt het onderwerp waar elk verzoek over gaat, met een korte vraag aan het lichte model, of aan het hoofdmodel als er geen is. Elke persoon kan anders kiezen in Mijn Bragnan; dit is voor degenen die niets hebben gekozen.",
+        "value_auto": "Automatisch: het gaat naar het onderwerp waar het over gaat, en de persoon kan het ongedaan maken",
+        "value_propose": "Voorstellen: het blijft bij wat op het scherm staat, en het andere onderwerp wordt voorgesteld",
+        "value_off": "Uit: het blijft bij wat op het scherm staat"
       },
       "learning": {
         "name": "Leren van verzoeken",

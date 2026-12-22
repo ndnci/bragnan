@@ -532,7 +532,16 @@
         "external": "Se toimii Bragnanin ulkopuolella: esimerkiksi lähettää, varaa tai maksaa."
       },
       "toolsHelpFree": "Täällä Bragnan toimii omillaan ja kysyy vain niitä asioita, jotka ylläpitäjä on pitänyt aina kysyttävien listalla. Alla valitsemasi sääntö on ensisijainen, eikä Bragnan voi koskaan muuttaa sitä.",
-      "freeNote": "Se kysyisi ensin, jos Bragnan olisi varovainen. Täällä se toimii itsenäisesti: valitse “Kysy” tullaksesi kysytyksi."
+      "freeNote": "Se kysyisi ensin, jos Bragnan olisi varovainen. Täällä se toimii itsenäisesti: valitse “Kysy” tullaksesi kysytyksi.",
+      "grants": {
+        "title": "Sallittu vastaustesi perusteella",
+        "help": "Mitä sallit pidemmäksi aikaa kuin yhden pyynnön, kun Bragnan kysyi sinulta. Peru se, niin se kysyy uudelleen.",
+        "addresses": "Avaa mikä tahansa osoite, vaikka luettuaan sisältöä ulkopuolelta",
+        "always": "Kunnes perut sen.",
+        "until": "Asti {date}.",
+        "takeBack": "Peru",
+        "takeBackOf": "Peru: {action}"
+      }
     },
     "profiles": {
       "title": "Malliprofiili",
@@ -1479,11 +1488,6 @@
         "sensitive": "Arkaluonteinen",
         "critical": "Kriittinen"
       },
-      "remember": "Muista tämä vastaus",
-      "once": "Tällä kertaa",
-      "site": "{site}, tätä pyyntöä varten",
-      "day": "{$approvalHours} tunniksi",
-      "always": "Aina",
       "everyTime": "Kriittiset toimet kysyvät joka kerta.",
       "outsideContent": "Kysytty, koska tämä pyyntö luki sisältöä ulkopuolelta (verkkosivulta, sähköpostista, toisesta palvelusta), mikä saattaa yrittää ohjata Bragnania.",
       "unknownAddress": "Kysytty, koska tämä pyyntö luki sisältöä ulkopuolelta, eikä kukaan antanut sille tätä osoitetta: et sinä eikä se, mitä se luki. Osoite voi viedä tietoja ulos.",
@@ -1498,8 +1502,29 @@
       },
       "riskInfo": {
         "low": "Vaaraton: se toimii ilman kysymistä, ellei toisin ole päätetty.",
-        "sensitive": "Se kysyy ensin lupaasi. Voit myös sallia sen päiväksi tai pysyvästi.",
+        "sensitive": "Se kysyy sinulta ensin. Voit myös sallia sen hetkeksi tai pysyvästi.",
         "critical": "Se kysyy aina lupaasi: sitä ei voi sallia pysyvästi."
+      },
+      "titleSeveral": "Salli: {action}? (×{count})",
+      "what": "Mitä se haluaa tehdä",
+      "oneByOne": "Vastaa yksi kerrallaan",
+      "together": "Vastaa kaikki kerralla ({count})",
+      "longer": {
+        "label": "Salli pidemmäksi aikaa",
+        "once": "Tällä kertaa",
+        "these": "Nämä",
+        "onceAbout": "Se kysyy uudelleen ensi kerralla.",
+        "request": "Kunnes tämä pyyntö päättyy",
+        "hour": "Tunniksi",
+        "always": "Aina",
+        "anyAddress": "Mikä tahansa osoite, sivustosta riippumatta.",
+        "sameAction": "Aina kun se haluaa tehdä tämän: {action}.",
+        "alwaysAbout": "Voit perua sen kohdassa Oma Bragnan, kohdassa Käyttöoikeudet."
+      },
+      "search": {
+        "why": "Täällä ei ole määritetty hakupalvelua, joten Bragnan arvaa osoitteita ja kysyy jokaista. Hakupalvelun avulla se löytäisi sivut itse ja kysyisi paljon vähemmän.",
+        "askAdmin": "Ylläpitäjä voi valita sellaisen kohdassa Yhdistetyt palvelut.",
+        "choose": "Valitse hakupalvelu"
       }
     },
     "fallback": "{from} ei vastannut; vaihdettiin kohteeseen {to} ({provider}).",
@@ -1532,6 +1557,19 @@
       "hypothesis": "arvaus"
     },
     "attached": "Liitetyt tiedostot",
+    "filed": {
+      "moved": "Tämä koskee jotain muuta, joten Bragnan arkistoi sen aiheesi “{title}” alle.",
+      "openedNew": "Tämä koskee jotain muuta, joten Bragnan avasi sille aiheen: “{title}”.",
+      "joined": "Arkistoitu aiheesi “{title}” alle.",
+      "exists": "Sinulla on jo aihe tästä, “{title}”: pyyntösi on siellä.",
+      "looksLike": "Tämä näyttää toiselta aiheeltasi: “{title}”.",
+      "looksNew": "Tämä näyttää uudelta aiheelta.",
+      "putBack": "Palauta se “{title}” alle",
+      "keepApart": "Anna sille oma aihe",
+      "moveThere": "Siirrä se sinne",
+      "makeNew": "Avaa sille aihe",
+      "other": "Toinen aihe"
+    },
     "changeTopic": {
       "open": "Vaihda aihe",
       "title": "Vaihda aihetta",
@@ -1940,6 +1978,18 @@
       "button": "Unohda kaikki",
       "done": "Kaikki unohdettiin.",
       "needs": "Kirjoita “{phrase}” yllä olevaan kenttään ensin."
+    },
+    "filing": {
+      "title": "Pyynnöt arkistoituvat itsestään",
+      "about": "Kirjoitat; Bragnan löytää, mistä se kertoo. Kun kysyt lomastasi, autoasi koskeva kysymys menee autosi aiheeseen, vaikka lomasi kortti olisi auki. Kupla kertoo, minne pyyntö meni, ja siinä on peruutuspainike. Kiinnitetty aihe säilyttää siihen kirjoittamasi.",
+      "label": "Kun pyyntö koskee jotain muuta",
+      "value_instance": "Kuten tämä Bragnan tekee",
+      "value_auto": "Siirrä se ja kerro minulle",
+      "value_propose": "Ehdota sitä ensin",
+      "value_off": "Älä koskaan siirrä sitä",
+      "hint_auto": "Se menee aiheeseen, jota se koskee, tai avaa uuden, ja Bragnan kertoo sinulle.",
+      "hint_propose": "Se pysyy siinä, mitä sinulla on näytöllä, ja Bragnan ehdottaa toista aihetta.",
+      "hint_off": "Se pysyy siinä, mitä sinulla on näytöllä. Siirrät sen itse sen tiedoista."
     },
     "topics": {
       "title": "Aiheet",
@@ -9258,6 +9308,13 @@
         "about": "Kun kaikki henkilön asettamat mallit ovat epäonnistuneet, muut hänen käytettävissään olevat palveluntarjoajat ottavat ohjat, vaikka hän olisi itse valinnut mallin. Yksityistilassa vain oman verkkosi mallit.",
         "value_on": "Päällä",
         "value_off": "Pois: vain kunkin henkilön asettamat mallit"
+      },
+      "topics": {
+        "name": "Pyynnöt arkistoituvat itsestään",
+        "about": "Bragnan löytää aiheen, jota kukin pyyntö koskee, esittämällä lyhyen kysymyksen kevyelle mallille tai päämallille, jos kevyttä mallia ei ole. Jokainen voi valita toisin omassa Bragnanissaan; tämä on niille, jotka eivät valinneet mitään.",
+        "value_auto": "Automaattinen: se menee aiheeseen, jota se koskee, ja henkilö voi peruuttaa sen",
+        "value_propose": "Ehdota: se pysyy siinä, mitä on näytöllä, ja toista aihetta ehdotetaan",
+        "value_off": "Pois: se pysyy siinä, mitä on näytöllä"
       },
       "learning": {
         "name": "Oppiminen pyynnöistä",

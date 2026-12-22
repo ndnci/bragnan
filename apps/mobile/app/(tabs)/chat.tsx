@@ -22,6 +22,7 @@ import { useLocale, useTranslations } from "use-intl";
 import { unwrap } from "@bragnan/sdk";
 import {
   applyEvent,
+  approvalBatches,
   emptyRun,
   follow,
   isTerminal,
@@ -37,6 +38,7 @@ import { speak, startRecording, transcribe } from "@/native";
 import { useApi, useApp } from "@/state";
 import { AnswerCard } from "@/ui/AnswerCard";
 import { ApprovalCard } from "@/ui/ApprovalCard";
+import { TopicNote } from "@/ui/TopicNote";
 import { Button, Note } from "@/ui/kit";
 import { RequestPill, TopicChip } from "@/ui/RequestCards";
 import { useTheme } from "@/ui/theme";
@@ -185,7 +187,7 @@ export default function Chat() {
     try {
       const created = await unwrap(
         api.POST("/api/v1/runs", {
-          body: { text: body, conversation_id: conversation ?? undefined, context_id: held?.id },
+          body: { text: body, conversation_id: conversation ?? undefined, near_context_id: held?.id },
         }),
       );
       setConversation(created.run.conversation_id);
@@ -251,8 +253,8 @@ export default function Chat() {
                 ask={(answer) => void send(answer)}
                 asking={sending || !!busy}
               />
-              {turn.view.approvals.map((a) => (
-                <ApprovalCard key={a.id} a={a} />
+              {approvalBatches(turn.view.approvals).map((asked) => (
+                <ApprovalCard key={asked[0].id} asked={asked} />
               ))}
               {turn.view.phase === "paused" && turn.view.limit ? (
                 <AtLimit runId={turn.runId} limit={turn.view.limit} />
@@ -264,6 +266,7 @@ export default function Chat() {
                   </View>
                 )
               )}
+              {turn.view.filed && <TopicNote runId={turn.runId} filed={turn.view.filed} onMoved={setHeld} />}
               {turn.view.phase === "failed" && (
                 <Note tone="danger">{t("failed", { error: turn.view.error ?? "" })}</Note>
               )}

@@ -58,6 +58,9 @@ pub struct PreferencesDto {
     /// What the assistant does with what it learns from their requests: `instance` (as the instance
     /// does), `propose` or `off`.
     pub learning: String,
+    /// Whether requests are filed under topics by themselves: `instance` (as the instance does), `auto`,
+    /// `propose` or `off`.
+    pub topics: String,
 }
 
 /// What shows a person: their picture, else a drawn avatar, else their initials (neither set).
@@ -133,6 +136,7 @@ impl From<Me> for MeDto {
                     cards_open: m.user.preferences.cards_open,
                     cards_hours: m.user.preferences.cards_hours,
                     learning: m.user.preferences.learning,
+                    topics: m.user.preferences.topics,
                 },
                 avatar,
             },
@@ -205,6 +209,7 @@ pub struct UpdatePreferencesRequest {
     pub cards_hours: Option<i32>,
     /// `instance`, `propose` or `off`.
     pub learning: Option<String>,
+    pub topics: Option<String>,
 }
 
 #[utoipa::path(patch, path = "/api/v1/me", tag = "profile", request_body = UpdateMeRequest,
@@ -228,6 +233,7 @@ pub async fn update_me(
                 cards_open: p.cards_open,
                 cards_hours: p.cards_hours,
                 learning: p.learning,
+                topics: p.topics,
             }),
         },
     )

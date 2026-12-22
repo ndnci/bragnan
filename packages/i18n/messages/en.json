@@ -532,7 +532,16 @@
         "external": "It acts outside Bragnan: it sends, books or pays, for example."
       },
       "toolsHelpFree": "Here Bragnan acts on its own, and asks only for what an administrator kept on the list of what always asks. A rule you choose below counts first, and Bragnan can never change it.",
-      "freeNote": "It would ask first if Bragnan were careful. Here it runs on its own: choose “Ask” to be asked."
+      "freeNote": "It would ask first if Bragnan were careful. Here it runs on its own: choose “Ask” to be asked.",
+      "grants": {
+        "title": "Allowed by your answers",
+        "help": "What you allowed for longer than one request when Bragnan asked you. Take it back, and it asks again.",
+        "addresses": "Open any address, even after reading content from outside",
+        "always": "Until you take it back.",
+        "until": "Until {date}.",
+        "takeBack": "Take back",
+        "takeBackOf": "Take back: {action}"
+      }
     },
     "profiles": {
       "title": "Model profile",
@@ -1479,11 +1488,6 @@
         "sensitive": "Sensitive",
         "critical": "Critical"
       },
-      "remember": "Remember this answer",
-      "once": "This time",
-      "site": "{site}, for this request",
-      "day": "For {$approvalHours} hours",
-      "always": "Always",
       "everyTime": "Critical actions ask every time.",
       "outsideContent": "Asked because this request read content from outside (a web page, an email, another service), which could try to steer Bragnan.",
       "unknownAddress": "Asked because this request read content from outside, and nobody gave it this address: neither you, nor what it read. An address can carry data out.",
@@ -1498,8 +1502,29 @@
       },
       "riskInfo": {
         "low": "Harmless: it runs without asking you, unless you decided otherwise.",
-        "sensitive": "It asks you first. You can also allow it for a day or for good.",
+        "sensitive": "It asks you first. You can also allow it for a while or for good.",
         "critical": "It asks you every single time: it cannot be allowed for good."
+      },
+      "titleSeveral": "Allow: {action}? (×{count})",
+      "what": "What it wants to do",
+      "oneByOne": "Answer one by one",
+      "together": "Answer all at once ({count})",
+      "longer": {
+        "label": "For longer",
+        "once": "This time",
+        "these": "These ones",
+        "onceAbout": "It asks again next time.",
+        "request": "Until this request ends",
+        "hour": "For an hour",
+        "always": "Always",
+        "anyAddress": "Any address, whatever the site.",
+        "sameAction": "Every time it wants to do this: {action}.",
+        "alwaysAbout": "You can take it back in My Bragnan, under Permissions."
+      },
+      "search": {
+        "why": "No search service is set up here, so Bragnan guesses addresses and asks for each one. With a search service it would find pages by itself and ask much less.",
+        "askAdmin": "An administrator can choose one in Connected services.",
+        "choose": "Choose a search service"
       }
     },
     "fallback": "{from} did not answer; switched to {to} ({provider}).",
@@ -1532,10 +1557,23 @@
       "hypothesis": "guess"
     },
     "attached": "Attached files",
+    "filed": {
+      "moved": "This is about something else, so Bragnan filed it under your topic “{title}”.",
+      "openedNew": "This is about something else, so Bragnan opened a topic for it: “{title}”.",
+      "joined": "Filed under your topic “{title}”.",
+      "exists": "You already have a topic about this, “{title}”: your request is there.",
+      "looksLike": "This looks like another of your topics: “{title}”.",
+      "looksNew": "This looks like a new subject.",
+      "putBack": "Put it back under “{title}”",
+      "keepApart": "Give it a topic of its own",
+      "moveThere": "Move it there",
+      "makeNew": "Open a topic for it",
+      "other": "Another topic"
+    },
     "changeTopic": {
       "open": "Change topic",
       "title": "Change topic",
-      "intro": "Filed under the wrong topic? Move this request and its answer; the next messages follow.",
+      "intro": "Filed under the wrong topic? Move this request, its answer and what was learned from it; the next messages follow.",
       "existing": "Move to a topic",
       "pick": "Choose a topic",
       "none": "No other topic",
@@ -1940,6 +1978,18 @@
       "button": "Forget everything",
       "done": "Everything was forgotten.",
       "needs": "Type “{phrase}” in the field above first."
+    },
+    "filing": {
+      "title": "Requests filed by themselves",
+      "about": "You write; Bragnan finds what it is about. After a question on your holidays, one about your car goes to the topic of your car, even with the card of your holidays open. The bubble says where a request went, with a button to undo it. A pinned topic keeps what you write in it.",
+      "label": "When a request is about something else",
+      "value_instance": "As this Bragnan does",
+      "value_auto": "Move it and tell me",
+      "value_propose": "Propose it first",
+      "value_off": "Never move it",
+      "hint_auto": "It goes to the topic it is about, or opens one, and Bragnan tells you.",
+      "hint_propose": "It stays with what you have on screen, and Bragnan proposes the other topic.",
+      "hint_off": "It stays with what you have on screen. You move it yourself, from its details."
     },
     "topics": {
       "title": "Topics",
@@ -9258,6 +9308,13 @@
         "about": "When every model someone set has failed, the other providers they can use take over, even if they picked the model themselves. In private mode, only models of your own network do.",
         "value_on": "On",
         "value_off": "Off: only the models each person set"
+      },
+      "topics": {
+        "name": "Requests filed by themselves",
+        "about": "Bragnan finds the topic each request is about, with a short question to the light model, or to the main one when there is none. Each person can choose otherwise in My Bragnan; this is for those who chose nothing.",
+        "value_auto": "Automatic: it goes to the topic it is about, and the person can undo it",
+        "value_propose": "Propose: it stays with what is on screen, and the other topic is proposed",
+        "value_off": "Off: it stays with what is on screen"
       },
       "learning": {
         "name": "Learning from requests",

@@ -17,7 +17,12 @@ pub struct Preferences {
     pub cards_hours: i32,
     /// What the assistant does with what it learns from this person's requests: one of [`LEARNING`].
     pub learning: String,
+    /// Whether this person's requests are filed under topics by themselves: one of [`TOPICS`].
+    pub topics: String,
 }
+
+/// As the instance does, or as this person prefers (ADR-0116).
+pub const TOPICS: [&str; 4] = ["instance", "auto", "propose", "off"];
 
 /// As the instance does, or more carefully than it: proposed first, or not at all (ADR-0095).
 pub const LEARNING: [&str; 3] = ["instance", "propose", "off"];
@@ -32,6 +37,7 @@ impl Default for Preferences {
             cards_open: true,
             cards_hours: 24,
             learning: LEARNING[0].into(),
+            topics: TOPICS[0].into(),
         }
     }
 }
@@ -47,6 +53,8 @@ pub struct PreferencesUpdate {
     pub cards_hours: Option<i32>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub learning: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub topics: Option<String>,
 }
 
 impl PreferencesUpdate {
@@ -60,6 +68,9 @@ impl PreferencesUpdate {
             .is_some_and(|how| !LEARNING.contains(&how))
         {
             return Err(Error::field("learning", "invalid"));
+        }
+        if self.topics.as_deref().is_some_and(|how| !TOPICS.contains(&how)) {
+            return Err(Error::field("topics", "invalid"));
         }
         Ok(())
     }

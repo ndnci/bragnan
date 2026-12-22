@@ -6,6 +6,10 @@
 //! A new request also notifies the person (`approval.requested`, high priority), so it reaches
 //! them on their devices when they are not watching; the notification is marked read once the
 //! request is answered or expires.
+//!
+//! Similar calls of one turn ask together (ADR-0117): they share a batch, that one answer settles, and
+//! the run goes on once none of them waits any more. An answer can cover the same kind of request for
+//! longer ([`Remember`], [`grants`]).
 
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::ids::new_id;
@@ -16,7 +20,9 @@ use serde_json::{Value, json};
 use time::{Duration, OffsetDateTime};
 use uuid::Uuid;
 
-use crate::policy::{self, Origin, Rule};
+use crate::autonomy;
+use crate::grants::{self, Kind, Reach};
+use crate::policy::{self, Decision, Origin, Rule};
 use crate::protocol::{EventType, RunStatus};
 use crate::tools::{Risk, Tool, ToolCtx, ToolDef};
 use crate::{RUN_QUEUE, events, runs};
@@ -63,6 +69,10 @@ pub struct Approval {
     pub reason: Option<String>,
     /// The site of the address to open, for [`UNKNOWN_ADDRESS`].
     pub site: Option<String>,
+    /// The first of those asked at the same time; its own id when it is alone.
+    pub batch_id: Uuid,
+    /// The request keeps asking for addresses, and cannot search the web here.
+    pub search_missing: bool,
     #[serde(with = "time::serde::rfc3339")]
     pub expires_at: OffsetDateTime,
     #[serde(with = "time::serde::rfc3339::option")]
@@ -72,16 +82,24 @@ pub struct Approval {
 }
 
 impl Approval {
-    /// Whether the answer may become a rule for the action. A critical one asks every time; one asked
-    /// because of what the request read would ask again whatever the rule.
+    /// Whether the answer may count for longer than this call. A critical one asks every time.
     pub fn can_remember(&self) -> bool {
-        self.risk != Risk::Critical.as_str() && self.reason.is_none()
+        self.risk != Risk::Critical.as_str()
+    }
+
+    /// What it has in common with others.
+    pub fn kind(&self) -> Kind {
+        match self.reason.as_deref() {
+            Some(UNKNOWN_ADDRESS) => Kind::Addresses,
+            _ => Kind::Tool(self.tool.clone()),
+        }
     }
 }
 
 const COLUMNS: &str =
     "id, run_id, step_id, tool, tool_call_id, risk, summary, arguments, status::text AS status,
-     remember, reason, site, expires_at, decided_at, created_at";
+     remember, reason, site, coalesce(batch_id, id) AS batch_id, search_missing, expires_at, decided_at,
+     created_at";
 
 /// How long an approval answer counts for.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -91,9 +109,13 @@ pub enum Remember {
     Once,
     /// This site, for the rest of the request.
     Site,
-    /// Allow this tool without asking for 24 hours.
+    /// Everything of the same kind, for the rest of the request.
+    Request,
+    /// Everything of the same kind, for an hour.
+    Hour,
+    /// The same, for 24 hours.
     Day,
-    /// Allow this tool without asking until changed in My Bragnan → Permissions.
+    /// The same, until changed in My Bragnan → Permissions.
     Always,
 }
 
@@ -102,10 +124,46 @@ impl Remember {
         match self {
             Remember::Once => "once",
             Remember::Site => "site",
+            Remember::Request => "request",
+            Remember::Hour => "hour",
             Remember::Day => "day",
             Remember::Always => "always",
         }
     }
+
+    pub fn parse(s: &str) -> Option<Self> {
+        [
+            Remember::Once,
+            Remember::Site,
+            Remember::Request,
+            Remember::Hour,
+            Remember::Day,
+            Remember::Always,
+        ]
+        .into_iter()
+        .find(|r| r.as_str() == s)
+    }
+
+    /// How far the answer goes beyond the calls it was asked about.
+    fn reach(self, root: Uuid) -> Option<Reach> {
+        let until = |hours| Some(OffsetDateTime::now_utc() + Duration::hours(hours));
+        match self {
+            Remember::Once | Remember::Site => None,
+            Remember::Request => Some(Reach::Request(root)),
+            Remember::Hour => Some(Reach::Everywhere(until(1))),
+            Remember::Day => Some(Reach::Everywhere(until(24))),
+            Remember::Always => Some(Reach::Everywhere(None)),
+        }
+    }
+}
+
+/// What the person answered.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Answer {
+    pub approve: bool,
+    pub remember: Remember,
+    /// The same answer for those asked at the same time.
+    pub all: bool,
 }
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -170,30 +228,75 @@ pub fn describe(def: &ToolDef, args: &Value, said: &Said) -> (String, Value) {
     (format!("{}: {shown}{note}", def.title), redacted)
 }
 
-/// Creates the approval request for a call, emits `approval.requested` and schedules its expiry.
-#[allow(clippy::too_many_arguments)]
-pub async fn request(
+/// A call to ask about.
+pub struct Ask<'a> {
+    pub step_id: Uuid,
+    pub def: &'a ToolDef,
+    pub call_id: &'a str,
+    pub args: &'a Value,
+    pub reason: Option<&'a Reason>,
+    pub said: &'a Said,
+}
+
+/// Addresses a request asks for, one after the other, before the card proposes to turn the web search on.
+const ADDRESSES_WITHOUT_SEARCH: i64 = 3;
+
+/// Asks about calls of the same kind at once: one card, one notification. `can_search`: whether the
+/// request has a way to search the web.
+pub async fn request_all(
     tx: &mut Tx,
     scope: Scope,
     run_id: Uuid,
-    step_id: Uuid,
-    def: &ToolDef,
-    call_id: &str,
-    args: &Value,
-    reason: Option<&Reason>,
-    said: &Said,
+    asks: &[Ask<'_>],
+    can_search: bool,
+) -> Result<Vec<Approval>, Error> {
+    let mut made: Vec<Approval> = Vec::with_capacity(asks.len());
+    for ask in asks {
+        let batch = made.first().map(|a| a.id);
+        made.push(request(tx, scope, run_id, ask, batch, can_search).await?);
+    }
+    Ok(made)
+}
+
+/// Creates the approval request for a call, emits `approval.requested` and schedules its expiry.
+async fn request(
+    tx: &mut Tx,
+    scope: Scope,
+    run_id: Uuid,
+    ask: &Ask<'_>,
+    batch: Option<Uuid>,
+    can_search: bool,
 ) -> Result<Approval, Error> {
+    let Ask {
+        step_id,
+        def,
+        call_id,
+        args,
+        reason,
+        said,
+    } = *ask;
     let (summary, arguments) = describe(def, args, said);
     let site = match reason {
         Some(Reason::UnknownAddress(site)) => Some(site.as_str()),
         _ => None,
     };
+    let search_missing = !can_search
+        && site.is_some()
+        && 1 + sqlx::query_scalar::<_, i64>(
+            "SELECT count(*) FROM approvals WHERE run_id = $1 AND reason = 'unknown_address'",
+        )
+        .bind(run_id)
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)?
+            >= ADDRESSES_WITHOUT_SEARCH;
     let expires_at = OffsetDateTime::now_utc() + APPROVAL_TTL;
+    let id = new_id();
     let approval = sqlx::query_as::<_, Approval>(sqlx::AssertSqlSafe(format!(
-        "INSERT INTO approvals (id, tenant_id, user_id, run_id, step_id, tool, tool_call_id, risk, summary, arguments, expires_at, reason, site)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13) RETURNING {COLUMNS}"
+        "INSERT INTO approvals (id, tenant_id, user_id, run_id, step_id, tool, tool_call_id, risk, summary, arguments, expires_at, reason, site, batch_id, search_missing)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15) RETURNING {COLUMNS}"
     )))
-    .bind(new_id())
+    .bind(id)
     .bind(scope.tenant_id)
     .bind(scope.user_id)
     .bind(run_id)
@@ -206,6 +309,8 @@ pub async fn request(
     .bind(expires_at)
     .bind(reason.map(Reason::as_str))
     .bind(site)
+    .bind(batch.unwrap_or(id))
+    .bind(search_missing)
     .fetch_one(&mut **tx)
     .await
     .map_err(db_err)?;
@@ -217,10 +322,13 @@ pub async fn request(
         EventType::ApprovalRequested,
         json!({ "approval_id": approval.id, "tool": def.name, "title": def.title, "risk": def.risk.as_str(),
                 "summary": summary, "expires_at": expires_at.unix_timestamp(),
-                "can_remember": approval.can_remember(), "reason": approval.reason, "site": site }),
+                "can_remember": approval.can_remember(), "reason": approval.reason, "site": site,
+                "batch_id": approval.batch_id, "search_missing": search_missing }),
     )
     .await?;
-    notify_pending(tx, scope, &approval, def.title).await?;
+    if batch.is_none() {
+        notify_pending(tx, scope, &approval, def.title).await?;
+    }
     let job = NewJob::new(
         RUN_QUEUE,
         EXPIRE_JOB_KIND,
@@ -256,20 +364,24 @@ async fn notify_pending(tx: &mut Tx, scope: Scope, a: &Approval, action: &str) -
             subject: json!({ "kind": "approval", "id": a.id, "run_id": a.run_id }),
             priority: bragnan_notify::Priority::High,
             group_key: Some("approval.requested".into()),
-            dedup_key: Some(format!("approval:{}", a.id)),
+            dedup_key: Some(format!("approval:{}", a.batch_id)),
         },
     )
     .await?;
     Ok(())
 }
 
-/// The request was answered or expired: its notification is read.
-async fn settle_notification(tx: &mut Tx, approval_id: Uuid) -> Result<(), Error> {
-    sqlx::query("UPDATE notifications SET read_at = now() WHERE dedup_key = $1 AND read_at IS NULL")
-        .bind(format!("approval:{approval_id}"))
-        .execute(&mut **tx)
-        .await
-        .map_err(db_err)?;
+/// The request was answered or expired: its notification is read, unless others of its batch wait.
+async fn settle_notification(tx: &mut Tx, a: &Approval) -> Result<(), Error> {
+    sqlx::query(
+        "UPDATE notifications SET read_at = now() WHERE dedup_key = $1 AND read_at IS NULL
+            AND NOT EXISTS (SELECT 1 FROM approvals WHERE batch_id = $2 AND status = 'pending')",
+    )
+    .bind(format!("approval:{}", a.batch_id))
+    .bind(a.batch_id)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
     Ok(())
 }
 
@@ -282,7 +394,8 @@ pub async fn list_pending(tx: &mut Tx) -> Result<Vec<Approval>, Error> {
     .map_err(db_err)
 }
 
-/// Moves the parked run back to the queue after an answer.
+/// Says that a request was answered, and moves its parked run back to the queue once nothing else waits
+/// for the person.
 async fn requeue(tx: &mut Tx, scope: Scope, a: &Approval, status: &str) -> Result<(), Error> {
     events::append(
         tx,
@@ -298,7 +411,14 @@ async fn requeue(tx: &mut Tx, scope: Scope, a: &Approval, status: &str) -> Resul
         .fetch_one(&mut **tx)
         .await
         .map_err(db_err)?;
-    if run_status == RunStatus::WaitingUser.as_str() {
+    let others: bool = sqlx::query_scalar(
+        "SELECT EXISTS (SELECT 1 FROM approvals WHERE run_id = $1 AND status = 'pending')",
+    )
+    .bind(a.run_id)
+    .fetch_one(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    if !others && run_status == RunStatus::WaitingUser.as_str() {
         sqlx::query("UPDATE runs SET status = 'queued' WHERE id = $1")
             .bind(a.run_id)
             .execute(&mut **tx)
@@ -324,13 +444,31 @@ async fn requeue(tx: &mut Tx, scope: Scope, a: &Approval, status: &str) -> Resul
     Ok(())
 }
 
-/// The user's answer. Only the user can call this (API, user session); never a tool.
+/// The user's answer to one call. See [`answer`].
 pub async fn decide(
     db: &Db,
     scope: Scope,
     id: Uuid,
     approve: bool,
     remember: Remember,
+    def: Option<&ToolDef>,
+) -> Result<Approval, Error> {
+    let said = Answer {
+        approve,
+        remember,
+        all: false,
+    };
+    answer(db, scope, id, said, def).await
+}
+
+/// The user's answer. Only the user can call this (API, user session); never a tool. It also settles
+/// the other requests it covers: those asked at the same time, those of a kind it allows for longer.
+/// `def`: the tool, when it still exists; "always" writes no rule without it.
+pub async fn answer(
+    db: &Db,
+    scope: Scope,
+    id: Uuid,
+    said: Answer,
     def: Option<&ToolDef>,
 ) -> Result<Approval, Error> {
     let mut tx = db.scoped(scope).await?;
@@ -351,36 +489,108 @@ pub async fn decide(
     if current.expires_at <= OffsetDateTime::now_utc() {
         return Err(Error::new(ErrorKind::Conflict, "This request has expired."));
     }
-    let remember = if approve { remember } else { Remember::Once };
-    if remember != Remember::Once && current.risk == Risk::Critical.as_str() {
+    let remember = if said.approve {
+        said.remember
+    } else {
+        Remember::Once
+    };
+    if remember != Remember::Once && !current.can_remember() {
         return Err(Error::field("remember", "critical_requires_approval"));
     }
     if remember == Remember::Site && current.site.is_none() {
         return Err(Error::field("remember", "invalid"));
     }
-    let status = if approve { "approved" } else { "denied" };
-    let approval = sqlx::query_as::<_, Approval>(sqlx::AssertSqlSafe(format!(
-        "UPDATE approvals SET status = $2::approval_status, remember = $3, decided_at = now()
-         WHERE id = $1 RETURNING {COLUMNS}"
+    let root: Uuid = sqlx::query_scalar("SELECT coalesce(parent_run_id, id) FROM runs WHERE id = $1")
+        .bind(current.run_id)
+        .fetch_one(&mut *tx)
+        .await
+        .map_err(db_err)?;
+    let reach = remember.reach(root);
+    if let Some(reach) = reach {
+        allow(&mut tx, scope, &current, reach, def).await?;
+    }
+    let others: Vec<Approval> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
+        "SELECT {COLUMNS} FROM approvals a
+          WHERE status = 'pending' AND expires_at > now() AND id <> $1 AND risk <> 'critical'
+            AND (($2 AND batch_id = $3)
+                 OR ($4 AND reason IS NOT DISTINCT FROM $5 AND ($5 IS NOT DISTINCT FROM $6 OR tool = $7)
+                     AND ($8 OR EXISTS (SELECT 1 FROM runs r
+                                         WHERE r.id = a.run_id AND $9 IN (r.id, r.parent_run_id))))
+                 OR (run_id = $10 AND site = $11))
+          ORDER BY created_at, id FOR UPDATE"
     )))
     .bind(id)
-    .bind(status)
-    .bind(remember.as_str())
-    .fetch_one(&mut *tx)
+    .bind(said.all)
+    .bind(current.batch_id)
+    .bind(reach.is_some())
+    .bind(current.reason.as_deref())
+    .bind(UNKNOWN_ADDRESS)
+    .bind(&current.tool)
+    .bind(matches!(reach, Some(Reach::Everywhere(_))))
+    .bind(root)
+    .bind(current.run_id)
+    .bind(current.site.as_deref().filter(|_| remember == Remember::Site))
+    .fetch_all(&mut *tx)
     .await
     .map_err(db_err)?;
-    if approve && matches!(remember, Remember::Day | Remember::Always) {
-        // Unknown tools (e.g. a removed plugin) get no lasting rule.
-        if let Some(def) = def {
-            let expires =
-                (remember == Remember::Day).then(|| OffsetDateTime::now_utc() + Duration::hours(24));
-            policy::set(&mut tx, scope, def, Rule::Allow, Origin::Approval, expires).await?;
-        }
+
+    let status = if said.approve { "approved" } else { "denied" };
+    let ids: Vec<Uuid> = std::iter::once(id).chain(others.iter().map(|a| a.id)).collect();
+    // All at once: a run goes on when the last of its requests is settled.
+    let settled: Vec<Approval> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
+        "UPDATE approvals SET status = $2::approval_status, remember = $3, decided_at = now()
+         WHERE id = ANY ($1) RETURNING {COLUMNS}"
+    )))
+    .bind(&ids)
+    .bind(status)
+    .bind(remember.as_str())
+    .fetch_all(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    let mut answered = None;
+    for id in ids {
+        let Some(a) = settled.iter().find(|a| a.id == id) else {
+            continue;
+        };
+        requeue(&mut tx, scope, a, status).await?;
+        settle_notification(&mut tx, a).await?;
+        answered.get_or_insert_with(|| a.clone());
     }
-    requeue(&mut tx, scope, &approval, status).await?;
-    settle_notification(&mut tx, approval.id).await?;
     tx.commit().await.map_err(db_err)?;
-    Ok(approval)
+    answered.ok_or_else(Error::not_found)
+}
+
+/// Keeps that the person allowed what `a` has in common with others.
+async fn allow(
+    tx: &mut Tx,
+    scope: Scope,
+    a: &Approval,
+    reach: Reach,
+    def: Option<&ToolDef>,
+) -> Result<(), Error> {
+    // Whether the tool would ask by its own rule, whatever the request read.
+    let by_rule = match def {
+        Some(def) => {
+            let autonomy = autonomy::mine(tx).await?;
+            let stake = autonomy::stake(def, Some(&a.arguments));
+            let rule = policy::active_rule(tx, def.name).await?;
+            policy::effective(rule, def, stake, &autonomy) == Decision::Ask
+        }
+        None => false,
+    };
+    // For good, the rule is on the tool itself, where Permissions shows it. A removed tool gets none.
+    if let (Some(def), true, Reach::Everywhere(None)) = (def, by_rule, reach) {
+        policy::set(tx, scope, def, Rule::Allow, Origin::Approval, None).await?;
+        if a.reason.is_none() {
+            return Ok(());
+        }
+    } else if by_rule && a.kind() == Kind::Addresses {
+        grants::give(tx, scope, &Kind::Tool(a.tool.clone()), reach).await?;
+    }
+    if def.is_none() && a.reason.is_none() && matches!(reach, Reach::Everywhere(_)) {
+        return Ok(());
+    }
+    grants::give(tx, scope, &a.kind(), reach).await
 }
 
 /// Expires an unanswered approval and lets its run finish (`agent.approval_expire`).
@@ -416,7 +626,7 @@ impl Handler for ExpireApprovals {
                 requeue(&mut tx, scope, &a, "expired")
                     .await
                     .map_err(|e| JobError::Retryable(e.message))?;
-                settle_notification(&mut tx, a.id)
+                settle_notification(&mut tx, &a)
                     .await
                     .map_err(|e| JobError::Retryable(e.message))?;
             }

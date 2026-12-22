@@ -1206,6 +1206,7 @@ impl Digester {
                     text: format!("{title}\n{}", first.1.chars().take(4_000).collect::<String>()),
                     explicit_context: None,
                     consequential: false,
+                    ..Default::default()
                 },
             )
             .await?;

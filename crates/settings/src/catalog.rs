@@ -743,6 +743,16 @@ pub const UNITS: &[Unit] = &[
         )
         .or("mode")],
     ),
+    alone(
+        "topics",
+        Group::Models,
+        &[field(
+            "value",
+            "BRAGNAN_TOPICS",
+            Kind::Choice(&["auto", "propose", "off"]),
+        )
+        .or("auto")],
+    ),
     // What one request may use before it waits for the person (ADR-0098).
     alone(
         "request_limits",

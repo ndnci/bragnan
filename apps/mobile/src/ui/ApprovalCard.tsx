@@ -1,4 +1,7 @@
-/** An action waiting for the person: allow once, for this site, always (not for critical ones), or deny. */
+/**
+ * Actions waiting for the person, those asked at the same time together: allow them, allow everything
+ * of the same kind for longer (not for critical ones), or refuse (ADR-0117).
+ */
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { useQueryClient } from "@tanstack/react-query";
@@ -13,26 +16,39 @@ export interface ApprovalLike {
   summary: string;
   risk: string;
   canRemember: boolean;
-  site?: string | null;
+  reason: string | null;
   status: string;
 }
 
-export function ApprovalCard({ a }: { a: ApprovalLike }) {
+const LONGER = ["request", "hour", "always"] as const;
+
+export function ApprovalCard({ asked }: { asked: readonly [ApprovalLike, ...ApprovalLike[]] }) {
   const t = useTranslations("approval");
   const tc = useTranslations("common");
   const api = useApi();
   const qc = useQueryClient();
   const [busy, setBusy] = useState<string | null>(null);
-  const [status, setStatus] = useState(a.status);
+  const [status, setStatus] = useState<string | null>(null);
   const [error, setError] = useState(false);
-  const decide = async (approve: boolean, remember: "once" | "site" | "always") => {
+  const [oneByOne, setOneByOne] = useState(false);
+  const [a] = asked;
+  if (oneByOne)
+    return (
+      <>
+        {asked.map((one) => (
+          <ApprovalCard key={one.id} asked={[one]} />
+        ))}
+      </>
+    );
+  const several = asked.length > 1;
+  const decide = async (approve: boolean, remember: "once" | (typeof LONGER)[number]) => {
     setBusy(approve ? remember : "deny");
     setError(false);
     try {
       const r = await unwrap(
         api.POST("/api/v1/approvals/{id}/decide", {
           params: { path: { id: a.id } },
-          body: { approve, remember },
+          body: { approve, remember, all: several },
         }),
       );
       setStatus(r.status);
@@ -43,50 +59,61 @@ export function ApprovalCard({ a }: { a: ApprovalLike }) {
       setBusy(null);
     }
   };
-  const pending = status === "pending";
+  const now = a.status === "pending" ? (status ?? a.status) : a.status;
   return (
     <Card>
-      <Label>{t("title", { title: a.title })}</Label>
-      {a.summary ? <Note>{a.summary}</Note> : null}
+      <Label>
+        {several ? t("titleSeveral", { title: a.title, count: asked.length }) : t("title", { title: a.title })}
+      </Label>
+      {asked.map((one) => (one.summary ? <Note key={one.id}>{one.summary}</Note> : null))}
       {a.risk === "critical" && <Note tone="warn">{t("critical")}</Note>}
       {error && <Note tone="danger">{tc("error")}</Note>}
-      {pending ? (
-        <View style={styles.row}>
-          <Button
-            label={t("allow")}
-            busy={busy === "once"}
-            disabled={!!busy}
-            onPress={() => void decide(true, "once")}
-          />
-          {a.site && (
+      {now === "pending" ? (
+        <>
+          <View style={styles.row}>
             <Button
-              kind="plain"
-              label={t("site", { site: a.site })}
-              busy={busy === "site"}
+              label={t(several ? "allowAll" : "allow")}
+              busy={busy === "once"}
               disabled={!!busy}
-              onPress={() => void decide(true, "site")}
+              onPress={() => void decide(true, "once")}
             />
-          )}
-          {a.canRemember && a.risk !== "critical" && (
             <Button
-              kind="plain"
-              label={t("always")}
-              busy={busy === "always"}
+              kind="danger"
+              label={t(several ? "denyAll" : "deny")}
+              busy={busy === "deny"}
               disabled={!!busy}
-              onPress={() => void decide(true, "always")}
+              onPress={() => void decide(false, "once")}
             />
+            {several && (
+              <Button
+                kind="plain"
+                label={t("oneByOne")}
+                disabled={!!busy}
+                onPress={() => setOneByOne(true)}
+              />
+            )}
+          </View>
+          {a.canRemember && (
+            <>
+              <View style={styles.row}>
+                {LONGER.map((remember) => (
+                  <Button
+                    key={remember}
+                    kind="plain"
+                    label={t(remember)}
+                    busy={busy === remember}
+                    disabled={!!busy}
+                    onPress={() => void decide(true, remember)}
+                  />
+                ))}
+              </View>
+              <Note>{t(a.reason === "unknown_address" ? "anyAddress" : "sameAction")}</Note>
+            </>
           )}
-          <Button
-            kind="danger"
-            label={t("deny")}
-            busy={busy === "deny"}
-            disabled={!!busy}
-            onPress={() => void decide(false, "once")}
-          />
-        </View>
+        </>
       ) : (
-        <Note tone={status === "approved" ? "ok" : undefined}>
-          {t(`status.${["approved", "denied", "expired"].includes(status) ? status : "pending"}`)}
+        <Note tone={now === "approved" ? "ok" : undefined}>
+          {t(`status.${["approved", "denied", "expired"].includes(now) ? now : "pending"}`)}
         </Note>
       )}
     </Card>

@@ -35,6 +35,10 @@ export interface PendingApproval {
   reason: string | null;
   /** The site it wants to open, for `unknown_address`. */
   site: string | null;
+  /** Those asked at the same time share it. */
+  batchId: string;
+  /** It keeps asking for addresses, and nothing lets it search the web here. */
+  searchMissing: boolean;
   /** Unix seconds. */
   expiresAt: number;
   /** `pending` until answered, then the resolution. */
@@ -123,6 +127,14 @@ export interface RoutedContext {
   created: boolean;
   /** How it was chosen (`explicit`, `pinned`, `mention`, `continuation`, `similar`, `recent`, `new`...). */
   decision: string;
+  /** The topic it was moved out of. */
+  from: { id: string; title: string } | null;
+  /** Where it could go, when filing by itself is not wanted; `id` is null for a new topic. */
+  proposed: { id: string | null; title: string } | null;
+  /** It joined this topic by itself: the title of one of its own, if that was wrong. */
+  apart: string | null;
+  /** The person asked for a new topic. */
+  askedNew: boolean;
 }
 
 export interface UsedMemory {
@@ -353,6 +365,8 @@ export function useRunStream(runId: string): RunView {
         can_remember?: boolean;
         reason?: string | null;
         site?: string | null;
+        batch_id?: string;
+        search_missing?: boolean;
         expires_at?: number;
       };
       if (!p.approval_id) return;
@@ -365,6 +379,8 @@ export function useRunStream(runId: string): RunView {
         canRemember: p.can_remember ?? false,
         reason: p.reason ?? null,
         site: p.site ?? null,
+        batchId: p.batch_id ?? p.approval_id,
+        searchMissing: p.search_missing ?? false,
         expiresAt: p.expires_at ?? 0,
         status: "pending",
       };
@@ -518,6 +534,10 @@ export function useRunStream(runId: string): RunView {
         title?: string;
         created?: boolean;
         decision?: string;
+        from?: { id: string; title: string } | null;
+        proposed?: { context_id: string | null; title: string } | null;
+        apart?: string | null;
+        asked_new?: boolean;
       };
       // Known topic: its planet lights up. New one: it leaves the sphere once the graph has it.
       if (p.created) signalUniverse({ type: "learnt" });
@@ -529,6 +549,10 @@ export function useRunStream(runId: string): RunView {
           title: p.title ?? "",
           created: !!p.created,
           decision: p.decision ?? "",
+          from: p.from ?? null,
+          proposed: p.proposed ? { id: p.proposed.context_id, title: p.proposed.title } : null,
+          apart: p.apart ?? null,
+          askedNew: !!p.asked_new,
         },
       }));
     });

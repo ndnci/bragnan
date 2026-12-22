@@ -199,7 +199,8 @@ export function Presence({ opening }: { opening?: string }) {
         new_topic: newTopic,
         attachments,
         conversation_id: newTopic ? undefined : run?.conversationId,
-        context_id: newTopic ? undefined : (held?.context_id ?? undefined),
+        // What is on screen is a hint, not an order: a request about something else leaves it (ADR-0116).
+        near_context_id: newTopic ? undefined : (held?.context_id ?? undefined),
         model: next ? { provider_id: next.provider_id, model: next.model } : undefined,
         workspace_id: place ?? undefined,
         research: options.research || undefined,

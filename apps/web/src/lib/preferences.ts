@@ -54,3 +54,7 @@ export const useCardHours = () => usePreference("cards_hours", 24);
 /** What Bragnan does with what it learns: as the instance decides, or more careful. */
 export const LEARNING = ["instance", "propose", "off"] as const;
 export const useLearning = () => usePreference("learning", "instance");
+
+/** Whether requests are filed under topics by themselves (ADR-0116). */
+export const TOPIC_FILING = ["instance", "auto", "propose", "off"] as const;
+export const useTopicFiling = () => usePreference("topics", "instance");

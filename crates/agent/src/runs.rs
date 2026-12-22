@@ -168,12 +168,15 @@ pub struct Conversation {
 #[derive(Debug, Clone, Default)]
 pub struct StartRun {
     pub text: String,
-    /// Continue this conversation. When absent the most recent one is continued.
+    /// Continue this conversation. When absent, the request stands alone: the router finds what it
+    /// is about.
     pub conversation_id: Option<Uuid>,
-    /// Force a new conversation (the composer's "new topic").
+    /// The composer's "new topic": a topic of its own, unless there is one about the very same thing.
     pub new_topic: bool,
     /// Work in this context (the user picked a topic); otherwise the router decides.
     pub context_id: Option<Uuid>,
+    /// The topic of the request on screen: it stays there unless it is about something else.
+    pub near_context_id: Option<Uuid>,
     /// Started by an automation: (automation, automation run). At most one agent run per
     /// automation run: a second start returns `Conflict`.
     pub automation: Option<(Uuid, Uuid)>,
@@ -318,14 +321,7 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
             }
             Some(id)
         }
-        (None, false) => sqlx::query_scalar::<_, Uuid>(
-            "SELECT id FROM conversations WHERE user_id = $1 AND archived_at IS NULL AND imported_from IS NULL
-             ORDER BY updated_at DESC LIMIT 1",
-        )
-        .bind(scope.user_id)
-        .fetch_optional(&mut *tx)
-        .await
-        .map_err(db_err)?,
+        (None, false) => None,
     };
     let conversation_id = match existing {
         Some(id) => {
@@ -356,7 +352,11 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
 
     let message_id = new_id();
     let run_id = new_id();
-    if let Some(c) = input.context_id {
+    for (field, c) in [
+        ("context_id", input.context_id),
+        ("near_context_id", input.near_context_id),
+    ] {
+        let Some(c) = c else { continue };
         let ok: bool = sqlx::query_scalar(
             "SELECT EXISTS (SELECT 1 FROM contexts WHERE id = $1 AND user_id = $2 AND merged_into IS NULL)",
         )
@@ -366,7 +366,7 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
         .await
         .map_err(db_err)?;
         if !ok {
-            return Err(Error::field("context_id", "invalid"));
+            return Err(Error::field(field, "invalid"));
         }
     }
     // In private mode the message is ephemeral: never remembered, deleted after a day.
@@ -386,8 +386,8 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
         "INSERT INTO runs (id, tenant_id, workspace_id, user_id, agent_id, conversation_id, input_message_id, context_id,
                            trigger, automation_id, automation_run_id, shows_guides,
                            chosen_provider_id, chosen_model, model_chosen_by, choice_workspace_id,
-                           research, budget_micros, time_limit_min)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19)
+                           research, budget_micros, time_limit_min, near_context_id, new_topic)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21)
          RETURNING {RUN_COLUMNS}"
     )))
     .bind(run_id)
@@ -409,6 +409,8 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     .bind(input.research.then_some("person"))
     .bind(input.budget_micros)
     .bind(input.time_limit_min)
+    .bind(input.near_context_id)
+    .bind(input.new_topic)
     .fetch_one(&mut *tx)
     .await
     .map_err(db_err)?;
@@ -654,10 +656,12 @@ pub async fn messages(tx: &mut Tx, conversation_id: Uuid, limit: i64) -> Result<
 /// What was said in a run's conversation up to its own request, oldest first. Later messages are other
 /// requests', even when this run starts or goes on after them; instructions given while it works reach
 /// the model through its transcript.
-pub async fn history(tx: &mut Tx, run: &Run, limit: i64) -> Result<Vec<Message>, Error> {
+pub async fn history(tx: &mut Tx, run: &Run, topic: Option<Uuid>, limit: i64) -> Result<Vec<Message>, Error> {
     let mut rows = sqlx::query_as::<_, Message>(sqlx::AssertSqlSafe(format!(
         "SELECT {MESSAGE_COLUMNS} FROM messages
-         WHERE conversation_id = $1 AND (run_id IS DISTINCT FROM $2 OR id = $3)
+         WHERE (conversation_id = $1 OR (context_id = $5 AND NOT EXISTS (
+                  SELECT 1 FROM conversations v WHERE v.id = messages.conversation_id AND v.imported_from IS NOT NULL)))
+           AND (run_id IS DISTINCT FROM $2 OR id = $3)
            AND created_at <= coalesce((SELECT i.created_at FROM messages i WHERE i.id = $3), 'infinity')
          ORDER BY created_at DESC, id DESC LIMIT $4"
     )))
@@ -665,6 +669,7 @@ pub async fn history(tx: &mut Tx, run: &Run, limit: i64) -> Result<Vec<Message>,
     .bind(run.id)
     .bind(run.input_message_id)
     .bind(limit)
+    .bind(topic)
     .fetch_all(&mut **tx)
     .await
     .map_err(db_err)?;
@@ -682,13 +687,18 @@ pub enum Unanswered {
 }
 
 /// The other requests of a run's conversation that have no answer: neither is this one's to do.
-pub async fn unanswered(tx: &mut Tx, run: &Run) -> Result<HashMap<Uuid, Unanswered>, Error> {
+pub async fn unanswered(
+    tx: &mut Tx,
+    run: &Run,
+    topic: Option<Uuid>,
+) -> Result<HashMap<Uuid, Unanswered>, Error> {
     let rows: Vec<(Uuid, bool)> = sqlx::query_as(
         "SELECT id, status = 'cancelled' FROM runs
-         WHERE conversation_id = $1 AND id <> $2 AND status NOT IN ('succeeded', 'failed')",
+         WHERE (conversation_id = $1 OR context_id = $3) AND id <> $2 AND status NOT IN ('succeeded', 'failed')",
     )
     .bind(run.conversation_id)
     .bind(run.id)
+    .bind(topic)
     .fetch_all(&mut **tx)
     .await
     .map_err(db_err)?;

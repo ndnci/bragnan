@@ -196,16 +196,23 @@
   "approval": {
     "title": "Tillåt: {title}?",
     "allow": "Tillåt",
-    "site": "Tillåt {site} för denna begäran",
     "deny": "Neka",
-    "always": "Tillåt alltid",
     "critical": "Kritiska åtgärder frågar varje gång.",
     "status": {
       "approved": "Tillåten",
       "denied": "Nekad",
       "expired": "Utgången",
       "pending": "Väntar"
-    }
+    },
+    "titleSeveral": "Tillåt: {title}? (×{count})",
+    "allowAll": "Tillåt dessa",
+    "request": "Tills denna begäran avslutas",
+    "hour": "I en timme",
+    "always": "Alltid",
+    "anyAddress": "De andra alternativen gäller alla adresser, oavsett webbplats.",
+    "sameAction": "De andra alternativen gäller varje gång den vill göra detta.",
+    "oneByOne": "En i taget",
+    "denyAll": "Neka dessa"
   },
   "inbox": {
     "approvals": "Väntar på ditt svar",
@@ -305,5 +312,17 @@
     "useAddress": "Använd den nya adressen",
     "untrusted": "Servern på {host} kan inte bevisa att det är din instans. Ingenting skickas till den förrän den kan.",
     "signedOut": "Denna telefon loggades ut från {host}. Koppla den igen för att fortsätta."
+  },
+  "filed": {
+    "moved": "Det här handlar om något annat, så Bragnan arkiverade det under ditt ämne “{title}”.",
+    "openedNew": "Det här handlar om något annat, så Bragnan öppnade ett ämne för det: “{title}”.",
+    "joined": "Arkiverat under ditt ämne “{title}”.",
+    "exists": "Du har redan ett ämne om detta, “{title}”: din förfrågan finns där.",
+    "looksLike": "Det här ser ut som ett annat av dina ämnen: “{title}”.",
+    "looksNew": "Det här ser ut som ett nytt ämne.",
+    "putBack": "Lägg tillbaka det under “{title}”",
+    "keepApart": "Ge det ett eget ämne",
+    "moveThere": "Flytta det dit",
+    "makeNew": "Öppna ett ämne för det"
   }
 }

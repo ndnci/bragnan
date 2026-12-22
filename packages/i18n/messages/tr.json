@@ -532,7 +532,16 @@
         "external": "Bragnan dışında hareket eder: örneğin gönderir, rezervasyon yapar veya ödeme yapar."
       },
       "toolsHelpFree": "Burada Bragnan kendi başına hareket eder ve yalnızca bir yöneticinin sürekli sorulanlar listesine eklediği şeyler için sorar. Aşağıda seçtiğiniz bir kural önceliklidir ve Bragnan bunu asla değiştiremez.",
-      "freeNote": "Bragnan dikkatli olsaydı önce sorardı. Burada kendi başına çalışır: sorulmasını istiyorsanız 'Sor'u seçin."
+      "freeNote": "Bragnan dikkatli olsaydı önce sorardı. Burada kendi başına çalışır: sorulmasını istiyorsanız 'Sor'u seçin.",
+      "grants": {
+        "title": "Cevaplarınızla izin verilenler",
+        "help": "Bragnan size sorduğunda bir talepten daha uzun süre için izin verdikleriniz. Geri alırsanız, tekrar sorar.",
+        "addresses": "Dışarıdan içerik okuduktan sonra bile herhangi bir adresi aç",
+        "always": "Geri alana kadar.",
+        "until": "{date} tarihine kadar.",
+        "takeBack": "Geri al",
+        "takeBackOf": "Geri al: {action}"
+      }
     },
     "profiles": {
       "title": "Model profili",
@@ -1479,11 +1488,6 @@
         "sensitive": "Hassas",
         "critical": "Kritik"
       },
-      "remember": "Bu cevabı hatırla",
-      "once": "Bu seferlik",
-      "site": "{site}, bu istek için",
-      "day": "{$approvalHours} saat boyunca",
-      "always": "Her zaman",
       "everyTime": "Kritik işlemler her seferinde sorar.",
       "outsideContent": "Bu istek dışarıdan içerik okuduğu için soruldu (bir web sayfası, e-posta, başka bir servis), Bragnan'ı yönlendirmeye çalışabilir.",
       "unknownAddress": "Bu istek dışarıdan içerik okuduğu için soruldu ve kimse bu adresi vermedi: ne siz, ne de okuduğu şey. Bir adres veri taşıyabilir.",
@@ -1498,8 +1502,29 @@
       },
       "riskInfo": {
         "low": "Zararsız: aksi karar vermediğiniz sürece size sormadan çalışır.",
-        "sensitive": "Önce size sorar. Bir günlük veya kalıcı olarak da izin verebilirsiniz.",
+        "sensitive": "Önce size sorar. Bir süreliğine veya kalıcı olarak da izin verebilirsiniz.",
         "critical": "Her seferinde sorar: kalıcı olarak izin verilemez."
+      },
+      "titleSeveral": "İzin ver: {action}? (×{count})",
+      "what": "Ne yapmak istiyor",
+      "oneByOne": "Tek tek yanıtla",
+      "together": "Hepsini bir kerede yanıtla ({count})",
+      "longer": {
+        "label": "Daha uzun süre izin ver",
+        "once": "Bu sefer",
+        "these": "Bunlar",
+        "onceAbout": "Bir dahaki sefere tekrar sorar.",
+        "request": "Bu talep bitene kadar",
+        "hour": "Bir saatliğine",
+        "always": "Her zaman",
+        "anyAddress": "Site ne olursa olsun, herhangi bir adres.",
+        "sameAction": "Bunu yapmak istediği her seferinde: {action}.",
+        "alwaysAbout": "Bunu, Bragnan'ım altındaki İzinler bölümünden geri alabilirsiniz."
+      },
+      "search": {
+        "why": "Burada bir arama hizmeti kurulu değil, bu yüzden Bragnan adresleri tahmin eder ve her biri için sorar. Bir arama hizmetiyle sayfaları kendi başına bulur ve çok daha az sorar.",
+        "askAdmin": "Bir yönetici, Bağlı hizmetler altında birini seçebilir.",
+        "choose": "Bir arama hizmeti seçin"
       }
     },
     "fallback": "{from} cevap vermedi; {to} ({provider}) geçildi.",
@@ -1532,6 +1557,19 @@
       "hypothesis": "tahmin"
     },
     "attached": "Ekli dosyalar",
+    "filed": {
+      "moved": "Bu başka bir şeyle ilgili, bu yüzden Bragnan bunu “{title}” başlıklı konunuzun altına ekledi.",
+      "openedNew": "Bu başka bir şeyle ilgili, bu yüzden Bragnan bunun için bir konu açtı: “{title}”.",
+      "joined": "“{title}” başlıklı konunuzun altına eklendi.",
+      "exists": "Bununla ilgili zaten bir konunuz var, “{title}”: talebiniz orada.",
+      "looksLike": "Bu, diğer konularınızdan birine benziyor: “{title}”.",
+      "looksNew": "Bu yeni bir konu gibi görünüyor.",
+      "putBack": "“{title}” altına geri koyun",
+      "keepApart": "Kendine ait bir konu verin",
+      "moveThere": "Oraya taşıyın",
+      "makeNew": "Bunun için bir konu açın",
+      "other": "Başka bir konu"
+    },
     "changeTopic": {
       "open": "Konuyu değiştir",
       "title": "Konuyu değiştir",
@@ -1940,6 +1978,18 @@
       "button": "Her şeyi unut",
       "done": "Her şey unutuldu.",
       "needs": "Önce yukarıdaki alana “{phrase}” yazın."
+    },
+    "filing": {
+      "title": "Kendiliğinden eklenen talepler",
+      "about": "Siz yazarsınız; Bragnan ne hakkında olduğunu bulur. Tatilinizle ilgili bir sorudan sonra, arabanızla ilgili bir soru, tatil kartınız açık olsa bile araba konunuza gider. Balon, bir talebin nereye gittiğini söyler ve geri almak için bir düğme bulunur. Sabitlenmiş bir konu, içine yazdıklarınızı saklar.",
+      "label": "Bir talep başka bir şeyle ilgili olduğunda",
+      "value_instance": "Bu Bragnan'ın yaptığı gibi",
+      "value_auto": "Taşıyın ve bana söyleyin",
+      "value_propose": "Önce önerin",
+      "value_off": "Asla taşımayın",
+      "hint_auto": "İlgili olduğu konuya gider veya bir konu açar ve Bragnan size söyler.",
+      "hint_propose": "Ekranda ne varsa onunla kalır ve Bragnan diğer konuyu önerir.",
+      "hint_off": "Ekranda ne varsa onunla kalır. Siz kendiniz, ayrıntılarından taşırsınız."
     },
     "topics": {
       "title": "Konular",
@@ -9258,6 +9308,13 @@
         "about": "Bir kişinin ayarladığı tüm modeller başarısız olduğunda, modeli kendisi seçmiş olsa bile kullanabildiği diğer sağlayıcılar devralır. Özel modda yalnızca kendi ağınızdaki modeller.",
         "value_on": "Açık",
         "value_off": "Kapalı: yalnızca her kişinin ayarladığı modeller"
+      },
+      "topics": {
+        "name": "Kendiliğinden eklenen talepler",
+        "about": "Bragnan, her talebin hangi konuyla ilgili olduğunu, hafif modele kısa bir soru sorarak veya hafif model yoksa ana modele sorarak bulur. Her kişi Benim Bragnan'ımda farklı bir seçim yapabilir; bu, hiçbir şey seçmeyenler içindir.",
+        "value_auto": "Otomatik: ilgili olduğu konuya gider ve kişi geri alabilir",
+        "value_propose": "Öner: ekranda ne varsa onunla kalır ve diğer konu önerilir",
+        "value_off": "Kapalı: ekranda ne varsa onunla kalır"
       },
       "learning": {
         "name": "İsteklerden öğrenme",

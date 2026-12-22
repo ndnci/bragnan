@@ -7,11 +7,6 @@
     "find": "INVITE_TTL: Duration = Duration::days("
   },
   "requestsAtOnce": { "value": 50, "file": "crates/identity/src/roles.rs", "find": "|v| !(1..=" },
-  "approvalHours": {
-    "value": 24,
-    "file": "crates/agent/src/approvals.rs",
-    "find": "APPROVAL_TTL: Duration = Duration::hours("
-  },
   "documentMb": {
     "value": 25,
     "per": 1048576,

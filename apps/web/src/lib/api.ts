@@ -280,6 +280,7 @@ export function useStartRun() {
     mutationFn: (body: {
       text: string;
       new_topic?: boolean;
+      near_context_id?: string;
       conversation_id?: string;
       /** The topic to go on with; without it the agent files the message itself. */
       context_id?: string;
@@ -1085,6 +1086,8 @@ export function useDisableTwoFactor() {
 
 // ── Tools, permissions and approvals ─────────────────────────────────────────
 
+export type ToolGrant = Schemas["ToolGrantDto"];
+
 export const toolKeys = { list: ["tools"] as const };
 
 export function useTools() {
@@ -1098,6 +1101,16 @@ export function useSetToolPolicy() {
       decision
         ? unwrap(api.PUT("/api/v1/tools/{name}/policy", { params: { path: { name } }, body: { decision } }))
         : unwrap(api.DELETE("/api/v1/tools/{name}/policy", { params: { path: { name } } })),
+    onSuccess: (data) => qc.setQueryData(toolKeys.list, data),
+  });
+}
+
+/** Takes back what an answer allowed beyond its request. */
+export function useRevokeToolGrant() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      unwrap(api.DELETE("/api/v1/tool-grants/{id}", { params: { path: { id } } })),
     onSuccess: (data) => qc.setQueryData(toolKeys.list, data),
   });
 }
@@ -1268,6 +1281,9 @@ export function useSetPythonApps() {
   });
 }
 
+/** How long an answer counts, for everything of the same kind (ADR-0117). */
+export type Remember = "once" | "request" | "hour" | "always";
+
 export function useDecideApproval() {
   const qc = useQueryClient();
   return useMutation({
@@ -1275,13 +1291,19 @@ export function useDecideApproval() {
       id,
       approve,
       remember,
+      all,
     }: {
       id: string;
       approve: boolean;
-      remember?: "once" | "site" | "day" | "always";
+      remember?: Remember;
+      /** The same answer for those asked at the same time. */
+      all?: boolean;
     }) =>
       unwrap(
-        api.POST("/api/v1/approvals/{id}/decide", { params: { path: { id } }, body: { approve, remember } }),
+        api.POST("/api/v1/approvals/{id}/decide", {
+          params: { path: { id } },
+          body: { approve, remember, all: all ?? false },
+        }),
       ),
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: toolKeys.list });
@@ -3924,6 +3946,14 @@ export type SkillChange = Schemas["SkillChange"];
 export type SkillVersion = Schemas["SkillVersion"];
 
 /** What happens with what Bragnan learns (ADR-0095): for the instance, and for this person. */
+/** Whether requests are filed by themselves on this instance, and for this person. */
+export function useFiling() {
+  return useQuery({
+    queryKey: [...memoryKeys.all, "filing"],
+    queryFn: () => unwrap(api.GET("/api/v1/memory/filing")),
+  });
+}
+
 export function useSkillLearning() {
   return useQuery({
     queryKey: [...skillsKey, "learning"],

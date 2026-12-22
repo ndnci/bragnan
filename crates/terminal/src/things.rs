@@ -10,7 +10,7 @@ use reqwest::Method;
 use serde_json::{Value, json};
 
 use crate::http::{Client, Refused, checked, part};
-use crate::run::{Approval, decide};
+use crate::run::{decide_all, listed};
 use crate::show::{Ink, clean, columns, short, size};
 use crate::{ask, store};
 
@@ -174,11 +174,7 @@ pub async fn act(client: &mut Client, id: &str, what: &str, out: Out) -> Result<
 pub async fn inbox(client: &mut Client, answer: bool, out: Out) -> Result<()> {
     let waiting = client.get("/api/v1/approvals").await?;
     if answer {
-        for approval in rows(&waiting).iter().filter_map(Approval::listed) {
-            if !decide(client, &approval, out.ink).await? {
-                break;
-            }
-        }
+        decide_all(client, listed(&waiting, None), out.ink).await?;
         return Ok(());
     }
     let news = client.get("/api/v1/notifications?unread=true&limit=50").await?;

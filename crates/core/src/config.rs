@@ -150,6 +150,38 @@ impl RequestLimits {
     }
 }
 
+/// Whether requests are filed under topics by themselves (ADR-0116).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, serde::Serialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Filing {
+    /// Each request joins the topic it is about, or opens one; the person is told and can undo it.
+    #[default]
+    Auto,
+    /// It stays with what is on screen, and the other topic is proposed.
+    Propose,
+    /// It stays with what is on screen.
+    Off,
+}
+
+impl Filing {
+    pub fn parse(s: &str) -> Option<Self> {
+        match s.trim() {
+            "auto" => Some(Self::Auto),
+            "propose" => Some(Self::Propose),
+            "off" => Some(Self::Off),
+            _ => None,
+        }
+    }
+
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Auto => "auto",
+            Self::Propose => "propose",
+            Self::Off => "off",
+        }
+    }
+}
+
 /// What the assistant does with what it learns from a request (ADR-0095, ADR-0108), from the most
 /// careful to the freest.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, serde::Serialize)]
@@ -293,6 +325,8 @@ pub struct Config {
     pub install_kits: Vec<String>,
     /// What the assistant does with what it learns (`BRAGNAN_LEARNING`: `mode`, `off`, `propose`, `apply` or `all`).
     pub learning: LearningRule,
+    /// Whether requests are filed under topics by themselves, for who chose nothing.
+    pub topics: Filing,
     /// What one request may use (`BRAGNAN_REQUEST_*`), and a deep research (`BRAGNAN_RESEARCH_*`).
     pub requests: RequestLimits,
     /// Where to read the signed release manifest (`BRAGNAN_UPDATE_MANIFEST_URL`); `None`: update
@@ -1306,6 +1340,13 @@ impl Config {
                 reason: "must be mode, off, propose, apply or all".into(),
             })?,
         };
+        let topics = match get("BRAGNAN_TOPICS").as_deref().map(str::trim) {
+            None | Some("") => Filing::default(),
+            Some(value) => Filing::parse(value).ok_or_else(|| ConfigError::Invalid {
+                key: "BRAGNAN_TOPICS",
+                reason: "must be auto, propose or off".into(),
+            })?,
+        };
         let usage_detail_days: u32 = parse_or(&get, "BRAGNAN_USAGE_DETAIL_DAYS", 90)?;
         if usage_detail_days < 62 {
             return Err(ConfigError::Invalid {
@@ -1593,6 +1634,7 @@ impl Config {
             install_mode,
             install_kits,
             learning,
+            topics,
             requests: RequestLimits::from_env(&get)?,
             updates,
             trust_proxy_headers,

@@ -1,19 +1,21 @@
-//! Context router (M-002).
+//! Context router (M-002, ADR-0116).
 //!
-//! Decides which context a new message belongs to, cheapest rule first:
-//! 1. an explicit choice (the user picked a topic),
-//! 2. a pinned context on the conversation,
-//! 3. a mention of a context by `#tag` or by its exact title,
-//! 4. a short follow-up seconds after the previous message (continuation),
-//! 5. hybrid similarity against existing contexts (full-text + vectors), with thresholds calibrated
-//!    per embedding model (`bragnan eval calibrate`); a clear winner is attached, close candidates
-//!    are ambiguous (the agent asks when it matters), and no reliable link opens a new context.
-//! 6. only when the scores leave it open (close candidates, or a link too weak to trust and too
-//!    strong to ignore), an [`Arbiter`] (the run's light model) may pick one of the candidates or a
-//!    new topic. Its answer is checked against the candidates; no answer keeps rule 5's choice.
+//! Decides which topic a new message belongs to:
+//! 1. an explicit choice (the person picked a topic), a pinned topic, a `#tag`;
+//! 2. a word or two seconds after the previous message, or a few words answering what the assistant
+//!    asked: the current topic goes on;
+//! 3. an [`Arbiter`] (a short question to the run's model) is given the message, what was just said
+//!    and the likeliest topics: the one on screen, the current one, those whose title is written and
+//!    those found by hybrid similarity (full-text + vectors). It picks one of them or a new topic;
+//! 4. without an answer, the title written in the message, then the scores alone, with thresholds
+//!    calibrated per embedding model (`bragnan eval calibrate`): a clear winner is attached, close
+//!    candidates are ambiguous (the agent asks when it matters), no reliable link opens a new topic.
 //!
-//! Rules 1-5 are deterministic and cost no tokens.
+//! The topic on screen and "new topic" are what the person had in mind, not orders: a request about
+//! something else leaves the first, and one about a topic that exists joins it. What was done is
+//! always said, and undone in one click. [`Filing`] says whether it is done, proposed or left alone.
 
+use bragnan_core::config::Filing;
 use bragnan_core::error::Error;
 use bragnan_db::{Scope, Tx, db_err, sqlx};
 use serde::{Deserialize, Serialize};
@@ -118,6 +120,21 @@ pub struct Contender {
     pub id: Uuid,
     pub title: String,
     pub summary: Option<String>,
+    /// The person's last words in it, the latest first: they say more than a title.
+    pub recent: Vec<String>,
+}
+
+/// What the arbiter is asked.
+#[derive(Debug, Clone, Default)]
+pub struct Question {
+    pub message: String,
+    pub contenders: Vec<Contender>,
+    /// The topic of the conversation so far, or of the request on screen.
+    pub current: Option<Uuid>,
+    /// The end of what the assistant last said in it: "and for two people?" answers something.
+    pub last_answer: Option<String>,
+    /// The person asked for a new topic.
+    pub asked_new: bool,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -126,18 +143,18 @@ pub enum Verdict {
     New,
 }
 
-/// Settles what the scores leave open: a light model, given the message and a few candidate
-/// topics. `None` when it cannot tell (no model, no answer in time, an answer outside the list).
+/// Says which topic a message is about: a model, given the message and a few candidate topics. `None` when it cannot tell (no model, no answer in time, an answer outside the list).
 pub trait Arbiter: Send + Sync {
-    fn arbitrate<'a>(
-        &'a self,
-        message: &'a str,
-        contenders: &'a [Contender],
-    ) -> BoxFuture<'a, Option<Verdict>>;
+    fn arbitrate<'a>(&'a self, question: &'a Question) -> BoxFuture<'a, Option<Verdict>>;
 }
 
-/// Topics the arbiter is shown at most.
-pub const CONTENDERS: usize = 3;
+/// Topics found by similarity the arbiter is shown at most, beside the current one.
+pub const CONTENDERS: usize = 5;
+/// The person's last messages of each, and how much of them.
+const RECENT: i64 = 2;
+const RECENT_CHARS: i32 = 160;
+/// How much of the assistant's last words.
+const ANSWER_CHARS: i32 = 400;
 
 /// Whether the scores leave the choice open: close candidates, or a best candidate in the grey
 /// zone between "unrelated" and "a reliable match". Pure, for tests and the evaluation.
@@ -168,35 +185,72 @@ pub fn apply_verdict(
     }
 }
 
-/// The best candidates, and the conversation's recent topic when it is not among them.
+/// The current topic, those named in the message, and the best candidates.
 async fn contenders(
     tx: &mut Tx,
+    current: Option<Uuid>,
+    named: &[Uuid],
     scored: &[Candidate],
-    recent: Option<Uuid>,
 ) -> Result<Vec<Contender>, Error> {
-    let mut ids: Vec<Uuid> = scored.iter().take(CONTENDERS).map(|c| c.id).collect();
-    if let Some(r) = recent
-        && !ids.contains(&r)
+    let mut ids: Vec<Uuid> = Vec::new();
+    let found = scored.iter().take(CONTENDERS).map(|c| c.id);
+    for id in current
+        .into_iter()
+        .chain(named.iter().take(CONTENDERS).copied())
+        .chain(found)
     {
-        ids.push(r);
+        if !ids.contains(&id) {
+            ids.push(id);
+        }
     }
-    let rows: Vec<(Uuid, String, Option<String>)> = sqlx::query_as(
-        "SELECT id, title, summary FROM contexts
-         WHERE id = ANY($1) AND user_id = app_user() AND merged_into IS NULL AND archived_at IS NULL",
+    let rows: Vec<(Uuid, String, Option<String>, Vec<String>)> = sqlx::query_as(
+        "SELECT c.id, c.title, c.summary,
+                ARRAY(SELECT left(m.content, $3) FROM messages m
+                       WHERE m.context_id = c.id AND m.role = 'user' AND NOT m.ephemeral
+                       ORDER BY m.created_at DESC LIMIT $2)
+         FROM contexts c
+         WHERE c.id = ANY($1) AND c.user_id = app_user() AND c.merged_into IS NULL AND c.archived_at IS NULL",
     )
     .bind(&ids)
+    .bind(RECENT)
+    .bind(RECENT_CHARS)
     .fetch_all(&mut **tx)
     .await
     .map_err(db_err)?;
     Ok(ids
         .iter()
         .filter_map(|id| rows.iter().find(|r| r.0 == *id))
-        .map(|(id, title, summary)| Contender {
+        .map(|(id, title, summary, recent)| Contender {
             id: *id,
             title: title.clone(),
             summary: summary.clone(),
+            recent: recent.clone(),
         })
         .collect())
+}
+
+/// The end of the assistant's last answer in a topic.
+async fn last_answer(tx: &mut Tx, topic: Uuid) -> Result<Option<String>, Error> {
+    sqlx::query_scalar(
+        "SELECT right(content, $2) FROM messages
+         WHERE context_id = $1 AND role = 'agent' AND NOT ephemeral ORDER BY created_at DESC LIMIT 1",
+    )
+    .bind(topic)
+    .bind(ANSWER_CHARS)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)
+}
+
+/// Whether a message can only go on with what was just said: a word or two ("yes", "go on"), or a few
+/// that answer the assistant's question. "And my car?" is neither.
+pub fn goes_on(text: &str, last_answer: Option<&str>) -> bool {
+    let words = text.split_whitespace().count();
+    let asks = |t: &str| {
+        t.trim_end_matches(|c: char| !c.is_alphanumeric() && c != '?' && c != '？')
+            .ends_with(['?', '？'])
+    };
+    !asks(text) && (words <= 2 || (words <= 6 && last_answer.is_some_and(asks)))
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -206,10 +260,28 @@ pub struct Candidate {
     pub score: f32,
 }
 
+/// A topic, as it is said to the person.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Named {
+    pub id: Uuid,
+    pub title: String,
+}
+
+/// What the router would have done, where it only proposes.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Proposed {
+    /// `None`: a topic of its own.
+    pub context_id: Option<Uuid>,
+    pub title: String,
+}
+
 #[derive(Debug, Clone, Serialize)]
 pub struct Routed {
     pub context_id: Uuid,
     pub title: String,
+    /// The topic it would have stayed in, when it was moved out of it.
+    pub from: Option<Named>,
+    pub proposed: Option<Proposed>,
     pub decision: Decision,
     pub confidence: f32,
     pub created: bool,
@@ -219,14 +291,37 @@ pub struct Routed {
     pub ask: bool,
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct RouteInput {
     pub message_id: Uuid,
     pub conversation_id: Uuid,
     pub text: String,
     pub explicit_context: Option<Uuid>,
+    /// The topic of the request on screen: it stays there unless it is about something else.
+    pub near: Option<Uuid>,
+    /// The person asked for a new topic: one that exists is chosen only when it is the same subject.
+    pub asked_new: bool,
+    /// Someone wrote it to their assistant: worth a question to the arbiter each time. Otherwise (an
+    /// automation) it is asked only where the scores hesitate.
+    pub person: bool,
+    pub filing: Filing,
     /// The request may act on something (send, delete, buy...): ambiguity is worth a question.
     pub consequential: bool,
+}
+
+/// The topic of the person's last request, in whatever conversation, when it was a moment ago: a
+/// message sent alone may still go on with it. The arbiter is told; nothing else follows from it.
+async fn lately(tx: &mut Tx, input: &RouteInput) -> Result<Option<Uuid>, Error> {
+    sqlx::query_scalar(
+        "SELECT m.context_id FROM messages m JOIN runs r ON r.id = m.run_id AND r.trigger IN ('user', 'channel')
+         WHERE m.user_id = app_user() AND m.role = 'user' AND m.id <> $1 AND m.context_id IS NOT NULL
+           AND m.created_at > now() - interval '30 minutes'
+         ORDER BY m.created_at DESC LIMIT 1",
+    )
+    .bind(input.message_id)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)
 }
 
 /// Seconds since the previous user message of the conversation, and its context.
@@ -242,6 +337,15 @@ async fn previous(tx: &mut Tx, input: &RouteInput) -> Result<Option<(Uuid, i64)>
     .await
     .map_err(db_err)?;
     Ok(row.and_then(|(c, at)| c.map(|c| (c, (OffsetDateTime::now_utc() - at).whole_seconds()))))
+}
+
+/// The one topic a `#tag` names: an order, unlike a title that happens to be in a sentence.
+fn tagged(text: &str, titles: &[(Uuid, String)]) -> Option<Uuid> {
+    let tags: Vec<&str> = text.split_whitespace().filter(|w| w.starts_with('#')).collect();
+    match mentioned(&tags.join(" # "), titles)[..] {
+        [only] => Some(only.0),
+        _ => None,
+    }
 }
 
 /// Context titles mentioned in the text: `#tag` (spaces as `-` or `_`) or the exact title as a
@@ -426,55 +530,108 @@ pub async fn route(
     let locale = crate::store::user_locale(tx).await?;
     let config = crate::store::text_config(&input.text, &locale);
 
+    let titles: Vec<(Uuid, String)> = sqlx::query_as(
+        "SELECT id, title FROM contexts WHERE user_id = app_user() AND merged_into IS NULL
+         ORDER BY last_active_at DESC LIMIT 500",
+    )
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    let title_of = |id: Uuid| titles.iter().find(|t| t.0 == id).map(|t| t.1.clone());
+    let prev = previous(tx, input).await?;
+    // What it goes on with if nothing says otherwise. The topic on screen counts as one spoken of now.
+    let near = input.near.filter(|id| title_of(*id).is_some());
+    let prev = near.map(|id| (id, 0)).or(prev).filter(|_| !input.asked_new);
+    let current = prev.filter(|(_, gap)| *gap < 30 * 60).map(|(id, _)| id);
+
     let fixed: Option<(Uuid, Decision)> = if let Some(c) = input.explicit_context {
         Some((c, Decision::Explicit))
     } else {
         let pinned: Option<Uuid> = sqlx::query_scalar(
-            "SELECT c.id FROM conversations v JOIN contexts c ON c.id = v.context_id
-             WHERE v.id = $1 AND c.pinned AND c.merged_into IS NULL",
+            "SELECT id FROM contexts WHERE pinned AND merged_into IS NULL AND user_id = app_user()
+               AND id = coalesce($2, (SELECT context_id FROM conversations WHERE id = $1))",
         )
         .bind(input.conversation_id)
+        .bind(near)
         .fetch_optional(&mut **tx)
         .await
-        .map_err(db_err)?;
-        match pinned {
-            Some(p) => Some((p, Decision::Pinned)),
-            None => {
-                let titles: Vec<(Uuid, String)> = sqlx::query_as(
-                    "SELECT id, title FROM contexts WHERE user_id = app_user() AND merged_into IS NULL
-                     ORDER BY last_active_at DESC LIMIT 500",
-                )
-                .fetch_all(&mut **tx)
-                .await
-                .map_err(db_err)?;
-                let hits = mentioned(&input.text, &titles);
-                (hits.len() == 1).then(|| (hits[0].0, Decision::Mention))
+        .map_err(db_err)?
+        .filter(|_| !input.asked_new);
+        pinned
+            .map(|p| (p, Decision::Pinned))
+            .or_else(|| tagged(&input.text, &titles).map(|c| (c, Decision::Mention)))
+    };
+    // Where it goes when nothing is filed by itself: with what is on screen, else on its own.
+    let alone = || match current {
+        Some(c) => (Some(c), Decision::Recent, 1.0, false, Vec::new()),
+        None => (None, Decision::New, 1.0, false, Vec::new()),
+    };
+    let ((mut chosen, mut decision, confidence, mut ask, candidates), judged) = match fixed {
+        Some((c, d)) => ((Some(c), d, 1.0, false, Vec::new()), false),
+        None if input.filing == Filing::Off => (alone(), false),
+        None => {
+            let said = match current {
+                Some(c) => last_answer(tx, c).await?,
+                None => None,
+            };
+            match prev.filter(|(_, gap)| *gap < 5 * 60 && goes_on(&input.text, said.as_deref())) {
+                Some((p, _)) => ((Some(p), Decision::Continuation, 0.9, false, Vec::new()), false),
+                None => {
+                    let (scored, method) = score(tx, embedder, &input.text, config).await?;
+                    let th = thresholds(tx, judged_by(method, embedder)).await?;
+                    let named: Vec<Uuid> = mentioned(&input.text, &titles).iter().map(|t| t.0).collect();
+                    let (mut c, mut d, mut conf, mut ask) = decide(&scored, th, prev, input.consequential);
+                    if let [only] = named[..] {
+                        (c, d, conf, ask) = (Some(only), Decision::Mention, 1.0, false);
+                    }
+                    if let Some(arbiter) = arbiter.filter(|_| input.person || unsure(&scored, th, d)) {
+                        let about = match current {
+                            Some(c) => Some(c),
+                            None if input.person && !input.asked_new => lately(tx, input).await?,
+                            None => None,
+                        };
+                        let last_answer = match about {
+                            Some(c) if current.is_none() => last_answer(tx, c).await?,
+                            _ => said,
+                        };
+                        let question = Question {
+                            message: input.text.clone(),
+                            contenders: contenders(tx, about, &named, &scored).await?,
+                            current: about,
+                            last_answer,
+                            asked_new: input.asked_new,
+                        };
+                        // Nothing to choose from: the first topic, or the first after all were archived.
+                        let verdict = if question.contenders.is_empty() {
+                            None
+                        } else {
+                            arbiter.arbitrate(&question).await
+                        };
+                        if let Some((chosen, decision, score)) =
+                            apply_verdict(verdict, &question.contenders, &scored)
+                        {
+                            (c, d, conf, ask) = (chosen, decision, score, false);
+                        }
+                    }
+                    ((c, d, conf, ask, scored.into_iter().take(3).collect()), true)
+                }
             }
         }
     };
-
-    let prev = previous(tx, input).await?;
-    let short = input.text.split_whitespace().count() <= 6;
-    let (chosen, decision, confidence, ask, candidates) = match fixed {
-        Some((c, d)) => (Some(c), d, 1.0, false, Vec::new()),
-        None => match prev.filter(|(_, gap)| short && *gap < 5 * 60) {
-            Some((p, _)) => (Some(p), Decision::Continuation, 0.9, false, Vec::new()),
-            None => {
-                let (scored, method) = score(tx, embedder, &input.text, config).await?;
-                let th = thresholds(tx, judged_by(method, embedder)).await?;
-                let (mut c, mut d, mut conf, mut ask) = decide(&scored, th, prev, input.consequential);
-                if let Some(arbiter) = arbiter.filter(|_| unsure(&scored, th, d)) {
-                    let recent = prev.filter(|(_, gap)| *gap < 30 * 60).map(|(p, _)| p);
-                    let shown = contenders(tx, &scored, recent).await?;
-                    let verdict = arbiter.arbitrate(&input.text, &shown).await;
-                    if let Some((chosen, decision, score)) = apply_verdict(verdict, &shown, &scored) {
-                        (c, d, conf, ask) = (chosen, decision, score, false);
-                    }
-                }
-                (c, d, conf, ask, scored.into_iter().take(3).collect())
-            }
-        },
-    };
+    // Where it only proposes, the request goes where it would have gone, and the person is told.
+    let mut proposed = None;
+    if judged && input.filing == Filing::Propose && chosen != current {
+        proposed = Some(Proposed {
+            context_id: chosen,
+            title: chosen
+                .and_then(title_of)
+                .unwrap_or_else(|| contexts::title_from(&input.text)),
+        });
+        (chosen, decision, _, ask, _) = alone();
+    }
+    let from = current
+        .filter(|c| judged && chosen != Some(*c))
+        .and_then(|id| title_of(id).map(|title| Named { id, title }));
 
     let (context_id, created) = match chosen {
         Some(c) => (c, false),
@@ -503,7 +660,7 @@ pub async fn route(
         input.message_id,
         context_id,
         actor,
-        json!({ "decision": decision, "confidence": confidence, "candidates": candidates }),
+        json!({ "decision": decision, "confidence": confidence, "candidates": candidates, "from": from }),
     )
     .await?;
     sqlx::query(
@@ -523,6 +680,8 @@ pub async fn route(
     Ok(Routed {
         context_id,
         title,
+        from,
+        proposed,
         decision,
         confidence,
         created,
@@ -594,6 +753,8 @@ pub async fn route_text(
     Ok(Routed {
         context_id,
         title,
+        from: None,
+        proposed: None,
         decision,
         confidence,
         created,
@@ -689,6 +850,33 @@ mod tests {
     }
 
     #[test]
+    fn only_a_tag_is_an_order() {
+        let titles = vec![
+            (Uuid::from_u128(1), "Car".to_string()),
+            (Uuid::from_u128(3), "Lisbon trip".to_string()),
+        ];
+        assert_eq!(tagged("#lisbon-trip flights?", &titles), Some(Uuid::from_u128(3)));
+        assert_eq!(tagged("rent something for the Lisbon trip", &titles), None);
+        assert_eq!(tagged("#car or #lisbon-trip", &titles), None);
+    }
+
+    #[test]
+    fn few_words_go_on_only_when_they_cannot_be_about_something_else() {
+        let asked = Some("Which dates suit you?");
+        for (text, last, on) in [
+            ("yes", None, true),
+            ("go on", None, true),
+            ("the second week of July", asked, true),
+            ("the second week of July", Some("Here are three hotels."), false),
+            ("and my car?", asked, false),
+            ("Why?", None, false),
+            ("change the tyres of my car next week", asked, false),
+        ] {
+            assert_eq!(goes_on(text, last), on, "{text}");
+        }
+    }
+
+    #[test]
     fn the_arbiter_is_asked_only_when_the_scores_leave_it_open() {
         // Close candidates above `attach`.
         let close = [c(1, 0.9), c(2, 0.88)];
@@ -719,6 +907,7 @@ mod tests {
                 id: x.id,
                 title: x.title.clone(),
                 summary: None,
+                recent: Vec::new(),
             })
             .collect();
         let two = Uuid::from_u128(2);

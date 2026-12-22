@@ -196,16 +196,23 @@
   "approval": {
     "title": "Tillat: {title}?",
     "allow": "Tillat",
-    "site": "Tillat {site} for denne forespørselen",
     "deny": "Avslå",
-    "always": "Tillat alltid",
     "critical": "Kritiske handlinger spør hver gang.",
     "status": {
       "approved": "Tillatt",
       "denied": "Avslått",
       "expired": "Utløpt",
       "pending": "Venter"
-    }
+    },
+    "titleSeveral": "Tillat: {title}? (×{count})",
+    "allowAll": "Tillat disse",
+    "request": "Inntil denne forespørselen avsluttes",
+    "hour": "I en time",
+    "always": "Alltid",
+    "anyAddress": "De andre valgene gjelder enhver adresse, uansett nettsted.",
+    "sameAction": "De andre valgene gjelder hver gang den ønsker å gjøre dette.",
+    "oneByOne": "Én etter én",
+    "denyAll": "Avvis disse"
   },
   "inbox": {
     "approvals": "Venter på svar",
@@ -305,5 +312,17 @@
     "useAddress": "Bruk den nye adressen",
     "untrusted": "Serveren på {host} kan ikke bevise at det er instansen din. Ingenting sendes til den før den kan.",
     "signedOut": "Denne telefonen ble logget ut av {host}. Koble til på nytt for å fortsette."
+  },
+  "filed": {
+    "moved": "Dette handler om noe annet, så Bragnan arkiverte det under emnet ditt “{title}”.",
+    "openedNew": "Dette handler om noe annet, så Bragnan åpnet et emne for det: “{title}”.",
+    "joined": "Arkivert under emnet ditt “{title}”.",
+    "exists": "Du har allerede et emne om dette, “{title}”: forespørselen din er der.",
+    "looksLike": "Dette ser ut som et annet av emnene dine: “{title}”.",
+    "looksNew": "Dette ser ut som et nytt emne.",
+    "putBack": "Sett det tilbake under “{title}”",
+    "keepApart": "Gi det et eget emne",
+    "moveThere": "Flytt det dit",
+    "makeNew": "Åpne et emne for det"
   }
 }

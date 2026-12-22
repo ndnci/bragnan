@@ -196,16 +196,23 @@
   "approval": {
     "title": "Autoriser : {title} ?",
     "allow": "Autoriser",
-    "site": "Autoriser {site} pour cette demande",
     "deny": "Refuser",
-    "always": "Toujours autoriser",
     "critical": "Les actions critiques demandent à chaque fois.",
     "status": {
       "approved": "Autorisé",
       "denied": "Refusé",
       "expired": "Expiré",
       "pending": "En attente"
-    }
+    },
+    "titleSeveral": "Autoriser : {title} ? (×{count})",
+    "allowAll": "Autoriser tout",
+    "request": "Jusqu’à la fin de cette requête",
+    "hour": "Pendant une heure",
+    "always": "Toujours",
+    "anyAddress": "Les autres choix concernent n’importe quelle adresse, quel que soit le site.",
+    "sameAction": "Les autres choix concernent chaque fois qu’il veut faire cela.",
+    "oneByOne": "Un par un",
+    "denyAll": "Refuser tout"
   },
   "inbox": {
     "approvals": "En attente de votre réponse",
@@ -305,5 +312,17 @@
     "useAddress": "Utiliser la nouvelle adresse",
     "untrusted": "Le serveur à {host} ne peut pas prouver qu’il est votre instance. Rien ne lui est envoyé tant qu’il ne le peut pas.",
     "signedOut": "Ce téléphone a été déconnecté de {host}. Appairez-le de nouveau pour continuer."
+  },
+  "filed": {
+    "moved": "Cela concerne autre chose, donc Bragnan l’a classé sous votre sujet « {title} ».",
+    "openedNew": "Cela concerne autre chose, donc Bragnan a ouvert un sujet pour cela : « {title} ».",
+    "joined": "Classé sous votre sujet « {title} ».",
+    "exists": "Vous avez déjà un sujet à ce propos, « {title} » : votre demande s’y trouve.",
+    "looksLike": "Cela ressemble à un autre de vos sujets : « {title} ».",
+    "looksNew": "Cela semble être un nouveau sujet.",
+    "putBack": "Remettre sous « {title} »",
+    "keepApart": "Lui donner son propre sujet",
+    "moveThere": "Déplacer là-bas",
+    "makeNew": "Ouvrir un sujet pour cela"
   }
 }

@@ -196,16 +196,23 @@
   "approval": {
     "title": "İzin ver: {title}?",
     "allow": "İzin Ver",
-    "site": "Bu istek için {site}'e izin ver",
     "deny": "Reddet",
-    "always": "Her zaman izin ver",
     "critical": "Kritik işlemler her seferinde sorar.",
     "status": {
       "approved": "İzin Verildi",
       "denied": "Reddedildi",
       "expired": "Süresi Doldu",
       "pending": "Bekliyor"
-    }
+    },
+    "titleSeveral": "İzin verin: {title}? (×{count})",
+    "allowAll": "Bunlara izin verin",
+    "request": "Bu istek sonlanana kadar",
+    "hour": "Bir saatliğine",
+    "always": "Her zaman",
+    "anyAddress": "Diğer seçenekler, site ne olursa olsun herhangi bir adresle ilgilidir.",
+    "sameAction": "Diğer seçenekler, bunu yapmak istediği her seferle ilgilidir.",
+    "oneByOne": "Tek tek",
+    "denyAll": "Bunları reddedin"
   },
   "inbox": {
     "approvals": "Cevabınızı bekliyor",
@@ -305,5 +312,17 @@
     "useAddress": "Yeni adresi kullan",
     "untrusted": "{host} adresindeki sunucu, sizin örneğiniz olduğunu kanıtlayamıyor. Kanıtlayana kadar ona hiçbir şey gönderilmez.",
     "signedOut": "Bu telefon {host} üzerinden çıkış yaptı. Devam etmek için tekrar eşleştirin."
+  },
+  "filed": {
+    "moved": "Bu başka bir şeyle ilgili, bu yüzden Bragnan bunu “{title}” başlıklı konunuzun altına ekledi.",
+    "openedNew": "Bu başka bir şeyle ilgili, bu yüzden Bragnan bunun için bir konu açtı: “{title}”.",
+    "joined": "“{title}” başlıklı konunuzun altına eklendi.",
+    "exists": "Bununla ilgili zaten bir konunuz var, “{title}”: talebiniz orada.",
+    "looksLike": "Bu, diğer konularınızdan birine benziyor: “{title}”.",
+    "looksNew": "Bu yeni bir konu gibi görünüyor.",
+    "putBack": "“{title}” altına geri koyun",
+    "keepApart": "Kendine ait bir konu verin",
+    "moveThere": "Oraya taşıyın",
+    "makeNew": "Bunun için bir konu açın"
   }
 }

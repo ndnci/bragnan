@@ -329,13 +329,15 @@ function MemoryLine({ view, runId }: { view: RunView; runId: string }) {
 }
 
 /** Moves the exchange to another topic, or a new one, when it was filed under the wrong one. */
-function ChangeTopic({
+export function ChangeTopic({
   runId,
   current,
+  label,
   onMoved,
 }: {
   runId: string;
   current: string;
+  label?: string;
   onMoved: (c: { context_id: string; title: string; created: boolean }) => void;
 }) {
   const t = useTranslations("run.changeTopic");
@@ -366,7 +368,7 @@ function ChangeTopic({
     <Popover opened={opened} onChange={setOpened} position="bottom-end" width={300} shadow="md" trapFocus>
       <Popover.Target>
         <Button size="compact-xs" variant="subtle" color="gray" onClick={() => setOpened((o) => !o)}>
-          {t("open")}
+          {label ?? t("open")}
         </Button>
       </Popover.Target>
       <Popover.Dropdown aria-label={t("title")}>

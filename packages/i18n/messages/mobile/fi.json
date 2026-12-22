@@ -196,16 +196,23 @@
   "approval": {
     "title": "Sallitaanko: {title}?",
     "allow": "Salli",
-    "site": "Salli {site} tälle pyynnölle",
     "deny": "Estä",
-    "always": "Salli aina",
     "critical": "Kriittiset toiminnot kysyvät aina.",
     "status": {
       "approved": "Sallittu",
       "denied": "Estetty",
       "expired": "Vanhentunut",
       "pending": "Odottaa"
-    }
+    },
+    "titleSeveral": "Salli: {title}? (×{count})",
+    "allowAll": "Salli nämä",
+    "request": "Kunnes tämä pyyntö päättyy",
+    "hour": "Tunniksi",
+    "always": "Aina",
+    "anyAddress": "Muut vaihtoehdot koskevat mitä tahansa osoitetta, riippumatta sivustosta.",
+    "sameAction": "Muut vaihtoehdot koskevat aina, kun se haluaa tehdä tämän.",
+    "oneByOne": "Yksi kerrallaan",
+    "denyAll": "Kieltäydy näistä"
   },
   "inbox": {
     "approvals": "Odottaa vastaustasi",
@@ -305,5 +312,17 @@
     "useAddress": "Käytä uutta osoitetta",
     "untrusted": "Palvelin osoitteessa {host} ei voi todistaa olevansa instanssisi. Sille ei lähetetä mitään, ennen kuin se voi.",
     "signedOut": "Tämä puhelin on kirjattu ulos {host}-palvelimelta. Yhdistä se uudelleen jatkaaksesi."
+  },
+  "filed": {
+    "moved": "Tämä koskee jotain muuta, joten Bragnan arkistoi sen aiheesi “{title}” alle.",
+    "openedNew": "Tämä koskee jotain muuta, joten Bragnan avasi sille aiheen: “{title}”.",
+    "joined": "Arkistoitu aiheesi “{title}” alle.",
+    "exists": "Sinulla on jo aihe tästä, “{title}”: pyyntösi on siellä.",
+    "looksLike": "Tämä näyttää toiselta aiheeltasi: “{title}”.",
+    "looksNew": "Tämä näyttää uudelta aiheelta.",
+    "putBack": "Palauta se “{title}” alle",
+    "keepApart": "Anna sille oma aihe",
+    "moveThere": "Siirrä se sinne",
+    "makeNew": "Avaa sille aihe"
   }
 }

@@ -532,7 +532,16 @@
         "external": "Bragnan xaricində hərəkət edir: məsələn, göndərir, rezerv edir və ya ödəyir."
       },
       "toolsHelpFree": "Burada Bragnan öz başına hərəkət edir və yalnız administratorun həmişə soruşulanlar siyahısında saxladıqları üçün soruşur. Aşağıda seçdiyiniz qayda birinci sayılır və Bragnan onu heç vaxt dəyişə bilməz.",
-      "freeNote": "Bragnan diqqətli olsaydı, əvvəlcə soruşardı. Burada öz başına işləyir: soruşulması üçün \"Sor\" seçin."
+      "freeNote": "Bragnan diqqətli olsaydı, əvvəlcə soruşardı. Burada öz başına işləyir: soruşulması üçün \"Sor\" seçin.",
+      "grants": {
+        "title": "Cavablarınızla icazə verilənlər",
+        "help": "Bragnan sizdən soruşduqda birdən çox sorğu üçün icazə verdiyiniz şeylər. Geri götürün, o yenidən soruşacaq.",
+        "addresses": "Xarici məzmunu oxuduqdan sonra belə istənilən ünvanı açın",
+        "always": "Geri götürənə qədər.",
+        "until": "{date} tarixinə qədər.",
+        "takeBack": "Geri götür",
+        "takeBackOf": "Geri götür: {action}"
+      }
     },
     "profiles": {
       "title": "Model profili",
@@ -1479,11 +1488,6 @@
         "sensitive": "Həssas",
         "critical": "Kritik"
       },
-      "remember": "Bu cavabı xatırla",
-      "once": "Bu dəfə",
-      "site": "{site}, bu sorğu üçün",
-      "day": "{$approvalHours} saat üçün",
-      "always": "Həmişə",
       "everyTime": "Kritik əməliyyatlar hər dəfə soruşur.",
       "outsideContent": "Bu sorğu xaricdən (veb səhifə, e-poçt, başqa xidmət) məzmun oxuduğu üçün soruşuldu; bu, Bragnanı istiqamətləndirməyə cəhd edə bilər.",
       "unknownAddress": "Sorğu kənardan məzmun oxuduğu üçün soruşuldu və heç kim ona bu ünvanı vermədi: nə siz, nə də oxuduğu şey. Ünvan məlumatı xaricə daşıya bilər.",
@@ -1498,8 +1502,29 @@
       },
       "riskInfo": {
         "low": "Zərərsiz: sizdən soruşmadan işləyir, başqa qərar vermədiyiniz halda.",
-        "sensitive": "İlk sizdən soruşur. Onu bir günə və ya həmişəlik də icazə verə bilərsiniz.",
+        "sensitive": "Əvvəlcə sizdən soruşur. Siz bir müddət və ya həmişəlik icazə verə bilərsiniz.",
         "critical": "Hər dəfə soruşur: onu həmişəlik icazə vermək olmaz."
+      },
+      "titleSeveral": "İcazə ver: {action}? (×{count})",
+      "what": "Etmək istədiyi şey",
+      "oneByOne": "Bir-bir cavablandır",
+      "together": "Hamısını bir dəfəyə cavablandır ({count})",
+      "longer": {
+        "label": "Daha uzun müddətə icazə ver",
+        "once": "Bu dəfə",
+        "these": "Bunlar",
+        "onceAbout": "Növbəti dəfə yenə soruşacaq.",
+        "request": "Bu sorğu bitənə qədər",
+        "hour": "Bir saatlıq",
+        "always": "Həmişə",
+        "anyAddress": "Sayt nə olursa olsun, istənilən ünvan.",
+        "sameAction": "Bunu etmək istədiyi hər dəfə: {action}.",
+        "alwaysAbout": "Bunu Mənim Bragnan-da, İcazələr altında geri götürə bilərsiniz."
+      },
+      "search": {
+        "why": "Burada heç bir axtarış xidməti qurulmayıb, ona görə Bragnan ünvanları təxmin edir və hər biri üçün soruşur. Axtarış xidməti ilə səhifələri özü tapar və daha az soruşar.",
+        "askAdmin": "İnzibatçı Qoşulmuş xidmətlər bölməsində birini seçə bilər.",
+        "choose": "Axtarış xidməti seçin"
       }
     },
     "fallback": "{from} cavab vermədi; {to} ({provider}) keçildi.",
@@ -1532,6 +1557,19 @@
       "hypothesis": "təxmin"
     },
     "attached": "Əlavə edilmiş fayllar",
+    "filed": {
+      "moved": "Bu başqa bir şey haqqındadır, ona görə də Bragnan onu sizin “{title}” mövzusu altında faylladı.",
+      "openedNew": "Bu başqa bir şey haqqındadır, ona görə də Bragnan bunun üçün bir mövzu açdı: “{title}”.",
+      "joined": "Sizin “{title}” mövzusu altında fayllandı.",
+      "exists": "Sizin artıq bu barədə bir mövzunuz var, “{title}”: sorğunuz oradadır.",
+      "looksLike": "Bu, sizin digər mövzularınızdan birinə bənzəyir: “{title}”.",
+      "looksNew": "Bu, yeni bir mövzu kimi görünür.",
+      "putBack": "Onu “{title}” altına geri qoy",
+      "keepApart": "Ona öz mövzusunu ver",
+      "moveThere": "Onu ora köçür",
+      "makeNew": "Bunun üçün mövzu aç",
+      "other": "Başqa mövzu"
+    },
     "changeTopic": {
       "open": "Mövzunu dəyiş",
       "title": "Mövzunu dəyiş",
@@ -1940,6 +1978,18 @@
       "button": "Hər şeyi unut",
       "done": "Hər şey unuduldu.",
       "needs": "Əvvəlcə yuxarıdakı sahəyə “{phrase}” yazın."
+    },
+    "filing": {
+      "title": "Öz-özünə fayllanan sorğular",
+      "about": "Siz yazırsınız; Bragnan bunun nə haqqında olduğunu tapır. Tətilləriniz haqqında sualdan sonra, avtomobiliniz haqqında olan sual avtomobiliniz mövzusuna gedir, hətta tətilləriniz kartı açıq olsa belə. Baloncuk sorğunun hara getdiyini göstərir, geri qaytarma düyməsi ilə. Sabitlənmiş mövzu içində yazdıqlarınızı saxlayır.",
+      "label": "Bir sorğu başqa bir şey haqqında olduqda",
+      "value_instance": "Bu Bragnanın etdiyi kimi",
+      "value_auto": "Onu köçür və mənə de",
+      "value_propose": "Əvvəlcə təklif et",
+      "value_off": "Heç vaxt köçürmə",
+      "hint_auto": "O, aid olduğu mövzuya gedir və ya yenisini açır və Bragnan sizə deyir.",
+      "hint_propose": "O, ekranda olanla qalır və Bragnan digər mövzunu təklif edir.",
+      "hint_off": "O, ekranda olanla qalır. Siz onu özünüz, təfərrüatlarından köçürürsünüz."
     },
     "topics": {
       "title": "Mövzular",
@@ -9258,6 +9308,13 @@
         "about": "Şəxsin təyin etdiyi bütün modellər uğursuz olduqda, istifadə edə bildiyi digər provayderlər işi davam etdirir, modeli özü seçmiş olsa belə. Şəxsi rejimdə yalnız öz şəbəkənizin modelləri.",
         "value_on": "Açıq",
         "value_off": "Qapalı: yalnız hər kəsin təyin etdiyi modellər"
+      },
+      "topics": {
+        "name": "Öz-özünə fayllanan sorğular",
+        "about": "Bragnan hər sorğunun hansı mövzu haqqında olduğunu tapır, yüngül modelə qısa bir sualla və ya heç biri yoxdursa əsas modelə. Hər kəs Mənim Bragnanımda başqa cür seçə bilər; bu, heç nə seçməyənlər üçündür.",
+        "value_auto": "Avtomatik: o, aid olduğu mövzuya gedir və şəxs onu geri ala bilər",
+        "value_propose": "Təklif: o, ekranda olanla qalır və digər mövzu təklif edilir",
+        "value_off": "Söndür: o, ekranda olanla qalır"
       },
       "learning": {
         "name": "Sorğulardan öyrənmə",

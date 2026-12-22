@@ -1,10 +1,10 @@
 "use client";
 
-import { SegmentedControl, Switch } from "@mantine/core";
+import { Button, SegmentedControl, Switch } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconAlertOctagon } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
-import { useSetHalted, useSetToolPolicy, useTools } from "@/lib/api";
+import { useRevokeToolGrant, useSetHalted, useSetToolPolicy, useTools, type ToolGrant } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { InfoBadge } from "../Explain";
 import { PanelSkeleton } from "./ui";
@@ -48,6 +48,8 @@ export function PermissionsSettings() {
         onChange={(v) => haltAgent.mutate(v, { onError })}
         notice={tools.data.instance_halted ? t("instanceHaltedNotice") : null}
       />
+
+      {tools.data.grants.length > 0 && <Grants grants={tools.data.grants} onError={onError} />}
 
       <section className="rounded-2xl border border-line bg-bg p-4">
         <h3 className="m-0 text-[15px] font-semibold">{t("toolsTitle")}</h3>
@@ -124,6 +126,54 @@ export function PermissionsSettings() {
         </ul>
       </section>
     </div>
+  );
+}
+
+/** What the person allowed by answering for longer than one request: each can be taken back. */
+function Grants({
+  grants,
+  onError,
+}: {
+  grants: readonly ToolGrant[];
+  onError: (e: unknown) => void;
+}) {
+  const t = useTranslations("settings.permissions.grants");
+  const format = useFormatter();
+  const title = useToolTitle();
+  const revoke = useRevokeToolGrant();
+  return (
+    <section className="rounded-2xl border border-line bg-bg p-4" data-testid="tool-grants">
+      <h3 className="m-0 text-[15px] font-semibold">{t("title")}</h3>
+      <p className="m-0 mt-1 text-xs text-muted">{t("help")}</p>
+      <ul className="m-0 mt-3 list-none divide-y divide-line p-0">
+        {grants.map((g) => {
+          const name = g.kind === "addresses" ? t("addresses") : title(g.tool ?? "", g.title ?? "");
+          return (
+            <li key={g.id} className="flex flex-wrap items-center gap-2 py-2.5">
+              <div className="min-w-0 flex-1">
+                <p className="m-0 text-sm font-medium">{name}</p>
+                <p className="m-0 text-[11px] text-muted">
+                  {g.expires_at
+                    ? t("until", {
+                        date: format.dateTime(new Date(g.expires_at), { dateStyle: "medium", timeStyle: "short" }),
+                      })
+                    : t("always")}
+                </p>
+              </div>
+              <Button
+                size="compact-sm"
+                variant="default"
+                aria-label={t("takeBackOf", { action: name })}
+                loading={revoke.isPending && revoke.variables === g.id}
+                onClick={() => revoke.mutate(g.id, { onError })}
+              >
+                {t("takeBack")}
+              </Button>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }
 

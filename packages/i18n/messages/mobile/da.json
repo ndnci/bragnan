@@ -196,16 +196,23 @@
   "approval": {
     "title": "Tillad: {title}?",
     "allow": "Tillad",
-    "site": "Tillad {site} for denne anmodning",
     "deny": "Afvis",
-    "always": "Tillad altid",
     "critical": "Kritiske handlinger spørger hver gang.",
     "status": {
       "approved": "Tilladt",
       "denied": "Afvist",
       "expired": "Udløbet",
       "pending": "Venter"
-    }
+    },
+    "titleSeveral": "Tillad: {title}? (×{count})",
+    "allowAll": "Tillad disse",
+    "request": "Indtil denne anmodning slutter",
+    "hour": "I en time",
+    "always": "Altid",
+    "anyAddress": "De andre valg handler om enhver adresse, uanset webstedet.",
+    "sameAction": "De andre valg handler om hver gang den vil gøre dette.",
+    "oneByOne": "Én ad gangen",
+    "denyAll": "Afvis disse"
   },
   "inbox": {
     "approvals": "Venter på dit svar",
@@ -305,5 +312,17 @@
     "useAddress": "Brug den nye adresse",
     "untrusted": "Serveren på {host} kan ikke bevise, at det er din instans. Intet sendes til den, før den kan.",
     "signedOut": "Denne telefon blev logget ud af {host}. Par den igen for at fortsætte."
+  },
+  "filed": {
+    "moved": "Det handler om noget andet, så Bragnan har arkiveret det under dit emne “{title}”.",
+    "openedNew": "Det handler om noget andet, så Bragnan har oprettet et emne til det: “{title}”.",
+    "joined": "Arkiveret under dit emne “{title}”.",
+    "exists": "Du har allerede et emne om dette, “{title}”: din anmodning er der.",
+    "looksLike": "Det ligner et andet af dine emner: “{title}”.",
+    "looksNew": "Det ligner et nyt emne.",
+    "putBack": "Læg det tilbage under “{title}”",
+    "keepApart": "Giv det sit eget emne",
+    "moveThere": "Flyt det dertil",
+    "makeNew": "Opret et emne til det"
   }
 }

@@ -532,7 +532,16 @@
         "external": "它在Bragnan外部执行操作：例如发送、预订或支付。"
       },
       "toolsHelpFree": "在此模式下，Bragnan 自主行动，仅对管理员保留在“始终询问”列表中的事项进行询问。您下方选择的规则优先，Bragnan 无法更改。",
-      "freeNote": "如果 Bragnan 处于谨慎模式，它会先询问。在此模式下，它自主运行：选择“询问”以被询问。"
+      "freeNote": "如果 Bragnan 处于谨慎模式，它会先询问。在此模式下，它自主运行：选择“询问”以被询问。",
+      "grants": {
+        "title": "根据您的回答已允许",
+        "help": "当Bragnan询问您时，您允许了超过一次请求的操作。收回后，它会再次询问。",
+        "addresses": "打开任何地址，即使在读取外部内容后",
+        "always": "直到您收回为止。",
+        "until": "直到{date}。",
+        "takeBack": "收回",
+        "takeBackOf": "收回：{action}"
+      }
     },
     "profiles": {
       "title": "模型配置文件",
@@ -1479,11 +1488,6 @@
         "sensitive": "敏感",
         "critical": "关键"
       },
-      "remember": "记住此选择",
-      "once": "仅此一次",
-      "site": "{site}，为此请求",
-      "day": "{$approvalHours}小时内",
-      "always": "始终允许",
       "everyTime": "关键操作每次都会询问。",
       "outsideContent": "由于此请求读取了外部内容（网页、电子邮件或其他服务），可能试图引导 Bragnan，因此需要询问。",
       "unknownAddress": "询问原因：此请求读取了外部内容，且无人提供此地址：既不是您，也不是它所读取的内容。地址可以携带数据出去。",
@@ -1498,8 +1502,29 @@
       },
       "riskInfo": {
         "low": "无害：除非您另有决定，否则无需询问即可运行。",
-        "sensitive": "会先询问您。您也可以允许一天或永久允许。",
+        "sensitive": "它会先询问您。您也可以允许它一段时间或永久允许。",
         "critical": "每次都会询问：无法永久允许。"
+      },
+      "titleSeveral": "允许：{action}？(×{count})",
+      "what": "它想做什么",
+      "oneByOne": "逐一回答",
+      "together": "一次性全部回答 ({count})",
+      "longer": {
+        "label": "允许更久",
+        "once": "本次",
+        "these": "这些",
+        "onceAbout": "下次会再次询问。",
+        "request": "直到此请求结束",
+        "hour": "一小时",
+        "always": "始终",
+        "anyAddress": "任何地址，无论是什么网站。",
+        "sameAction": "每次它想要执行此操作时：{action}。",
+        "alwaysAbout": "您可以在“My Bragnan”的“权限”下收回。"
+      },
+      "search": {
+        "why": "这里没有设置搜索服务，所以Bragnan会猜测地址并逐一询问。如果有搜索服务，它会自动查找页面，询问次数会大大减少。",
+        "askAdmin": "管理员可以在“已连接的服务”中选择一个。",
+        "choose": "选择搜索服务"
       }
     },
     "fallback": "{from} 未响应；已切换至 {to}（{provider}）。",
@@ -1532,6 +1557,19 @@
       "hypothesis": "猜测"
     },
     "attached": "附件",
+    "filed": {
+      "moved": "这涉及其他内容，因此 Bragnan 将其归入您的主题“{title}”下。",
+      "openedNew": "这涉及其他内容，因此 Bragnan 为其创建了一个主题：“{title}”。",
+      "joined": "已归入您的主题“{title}”下。",
+      "exists": "您已有关于此内容的主题“{title}”：您的请求已在那里。",
+      "looksLike": "这看起来像是您的另一个主题：“{title}”。",
+      "looksNew": "这看起来像是一个新主题。",
+      "putBack": "放回“{title}”下",
+      "keepApart": "为其单独创建一个主题",
+      "moveThere": "移至那里",
+      "makeNew": "为其创建一个主题",
+      "other": "另一个主题"
+    },
     "changeTopic": {
       "open": "更改主题",
       "title": "更改主题",
@@ -1940,6 +1978,18 @@
       "button": "遗忘所有",
       "done": "已遗忘所有内容。",
       "needs": "请先在输入框中输入“{phrase}”。"
+    },
+    "filing": {
+      "title": "自动归档的请求",
+      "about": "您书写；Bragnan 找出其内容。当您询问假期后，关于您汽车的请求会归入汽车主题，即使假期卡片仍处于打开状态。气泡会显示请求的去向，并附带撤销按钮。置顶主题会保留您在其中书写的内容。",
+      "label": "当请求涉及其他内容时",
+      "value_instance": "像这个 Bragnan 所做的那样",
+      "value_auto": "移动并告知我",
+      "value_propose": "先提议",
+      "value_off": "从不移动",
+      "hint_auto": "请求会归入其所属的主题，或创建一个新主题，Bragnan 会通知您。",
+      "hint_propose": "请求会保留在屏幕上的当前内容中，Bragnan 会提议其他主题。",
+      "hint_off": "请求会保留在屏幕上的当前内容中。您可以从其详情中自行移动。"
     },
     "topics": {
       "title": "主题",
@@ -9258,6 +9308,13 @@
         "about": "当某人设置的所有模型都失败时，他们可以使用的其他提供者将接管，即使他们自己选择了模型。在私有模式下，只有您自己网络的模型才会接管。",
         "value_on": "开启",
         "value_off": "关闭：仅使用每个人设置的模型"
+      },
+      "topics": {
+        "name": "自动归档的请求",
+        "about": "Bragnan 会找出每个请求所属的主题，通过向轻量模型或主模型（当无轻量模型时）提出简短问题。每个人可以在“我的 Bragnan”中选择其他设置；此设置适用于未做选择的人。",
+        "value_auto": "自动：请求归入其所属的主题，用户可以撤销",
+        "value_propose": "提议：请求保留在屏幕上的当前内容中，并提议其他主题",
+        "value_off": "关闭：请求保留在屏幕上的当前内容中"
       },
       "learning": {
         "name": "从请求中学习",

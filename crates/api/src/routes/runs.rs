@@ -35,13 +35,18 @@ use crate::{
 pub struct CreateRunRequest {
     /// What the user asked, as typed in the composer.
     pub text: String,
-    /// Continue this conversation (defaults to the most recent one).
+    /// Continue this conversation. Without it the request stands alone, and the agent finds the topic it
+    /// is about.
     pub conversation_id: Option<Uuid>,
-    /// Start a new conversation ("new topic").
+    /// The person asked for a new topic. One that exists is used only when it is the very same subject,
+    /// and the `context.routed` event says so.
     #[serde(default)]
     pub new_topic: bool,
     /// Work in this context (topic); without it the agent files the message itself.
     pub context_id: Option<Uuid>,
+    /// The topic of the request on screen: the message stays in it unless it is about something else
+    /// (ADR-0116).
+    pub near_context_id: Option<Uuid>,
     /// Files to attach (upload them to Files first). At most 10.
     #[serde(default)]
     pub attachments: Vec<Uuid>,
@@ -287,6 +292,7 @@ pub async fn create(
         StartRun {
             text: req.text,
             conversation_id: req.conversation_id,
+            near_context_id: req.near_context_id,
             new_topic: req.new_topic,
             context_id: req.context_id,
             automation: None,

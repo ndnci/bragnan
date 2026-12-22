@@ -196,16 +196,23 @@
   "approval": {
     "title": "Allow: {title}?",
     "allow": "Allow",
-    "site": "Allow {site} for this request",
     "deny": "Deny",
-    "always": "Always allow",
     "critical": "Critical actions ask every time.",
     "status": {
       "approved": "Allowed",
       "denied": "Denied",
       "expired": "Expired",
       "pending": "Waiting"
-    }
+    },
+    "titleSeveral": "Allow: {title}? (×{count})",
+    "allowAll": "Allow these",
+    "request": "Until this request ends",
+    "hour": "For an hour",
+    "always": "Always",
+    "anyAddress": "The other choices are about any address, whatever the site.",
+    "sameAction": "The other choices are about every time it wants to do this.",
+    "oneByOne": "One by one",
+    "denyAll": "Refuse these"
   },
   "inbox": {
     "approvals": "Waiting for your answer",
@@ -305,5 +312,17 @@
     "useAddress": "Use the new address",
     "untrusted": "The server at {host} cannot prove it is your instance. Nothing is sent to it until it can.",
     "signedOut": "This phone was signed out of {host}. Pair it again to continue."
+  },
+  "filed": {
+    "moved": "This is about something else, so Bragnan filed it under your topic “{title}”.",
+    "openedNew": "This is about something else, so Bragnan opened a topic for it: “{title}”.",
+    "joined": "Filed under your topic “{title}”.",
+    "exists": "You already have a topic about this, “{title}”: your request is there.",
+    "looksLike": "This looks like another of your topics: “{title}”.",
+    "looksNew": "This looks like a new subject.",
+    "putBack": "Put it back under “{title}”",
+    "keepApart": "Give it a topic of its own",
+    "moveThere": "Move it there",
+    "makeNew": "Open a topic for it"
   }
 }

@@ -532,7 +532,16 @@
         "external": "Den agerar utanför Bragnan: den skickar, bokar eller betalar till exempel."
       },
       "toolsHelpFree": "Här agerar Bragnan på egen hand och frågar bara om det som en administratör har lagt till i listan över vad som alltid frågas. En regel du väljer nedan räknas först, och Bragnan kan aldrig ändra den.",
-      "freeNote": "Det skulle fråga först om Bragnan var försiktig. Här kör den på egen hand: välj ”Fråga” för att bli tillfrågad."
+      "freeNote": "Det skulle fråga först om Bragnan var försiktig. Här kör den på egen hand: välj ”Fråga” för att bli tillfrågad.",
+      "grants": {
+        "title": "Tillåtet av dina svar",
+        "help": "Vad du tillät för längre än en begäran när Bragnan frågade dig. Ta tillbaka det, så frågar den igen.",
+        "addresses": "Öppna valfri adress, även efter att ha läst innehåll utifrån",
+        "always": "Tills du tar tillbaka det.",
+        "until": "Till {date}.",
+        "takeBack": "Ta tillbaka",
+        "takeBackOf": "Ta tillbaka: {action}"
+      }
     },
     "profiles": {
       "title": "Modellprofil",
@@ -1479,11 +1488,6 @@
         "sensitive": "Känslig",
         "critical": "Kritisk"
       },
-      "remember": "Kom ihåg detta svar",
-      "once": "Denna gång",
-      "site": "{site}, för denna begäran",
-      "day": "I {$approvalHours} timmar",
-      "always": "Alltid",
       "everyTime": "Kritiska åtgärder frågar varje gång.",
       "outsideContent": "Frågade eftersom denna begäran läste innehåll utifrån (en webbsida, ett e-postmeddelande, en annan tjänst), vilket kan försöka styra Bragnan.",
       "unknownAddress": "Frågade eftersom denna begäran läste innehåll utifrån, och ingen gav den denna adress: varken du eller det den läste. En adress kan föra ut data.",
@@ -1498,8 +1502,29 @@
       },
       "riskInfo": {
         "low": "Ofarlig: den körs utan att fråga dig, om du inte bestämt annat.",
-        "sensitive": "Den frågar dig först. Du kan också tillåta den för en dag eller för gott.",
+        "sensitive": "Den frågar dig först. Du kan också tillåta det ett tag eller för gott.",
         "critical": "Den frågar dig varje gång: den kan inte tillåtas för gott."
+      },
+      "titleSeveral": "Tillåt: {action}? (×{count})",
+      "what": "Vad den vill göra",
+      "oneByOne": "Svara en i taget",
+      "together": "Svara alla på en gång ({count})",
+      "longer": {
+        "label": "Tillåt under längre tid",
+        "once": "Den här gången",
+        "these": "Dessa",
+        "onceAbout": "Den frågar igen nästa gång.",
+        "request": "Tills denna begäran avslutas",
+        "hour": "I en timme",
+        "always": "Alltid",
+        "anyAddress": "Valfri adress, oavsett webbplats.",
+        "sameAction": "Varje gång den vill göra detta: {action}.",
+        "alwaysAbout": "Du kan ta tillbaka det i Mitt Bragnan, under Behörigheter."
+      },
+      "search": {
+        "why": "Ingen söktjänst är inställd här, så Bragnan gissar adresser och frågar för varje. Med en söktjänst skulle den hitta sidor själv och fråga mycket mindre.",
+        "askAdmin": "En administratör kan välja en i Anslutna tjänster.",
+        "choose": "Välj en söktjänst"
       }
     },
     "fallback": "{from} svarade inte; bytte till {to} ({provider}).",
@@ -1532,6 +1557,19 @@
       "hypothesis": "gissning"
     },
     "attached": "Bifogade filer",
+    "filed": {
+      "moved": "Det här handlar om något annat, så Bragnan arkiverade det under ditt ämne “{title}”.",
+      "openedNew": "Det här handlar om något annat, så Bragnan öppnade ett ämne för det: “{title}”.",
+      "joined": "Arkiverat under ditt ämne “{title}”.",
+      "exists": "Du har redan ett ämne om detta, “{title}”: din förfrågan finns där.",
+      "looksLike": "Det här ser ut som ett annat av dina ämnen: “{title}”.",
+      "looksNew": "Det här ser ut som ett nytt ämne.",
+      "putBack": "Lägg tillbaka det under “{title}”",
+      "keepApart": "Ge det ett eget ämne",
+      "moveThere": "Flytta det dit",
+      "makeNew": "Öppna ett ämne för det",
+      "other": "Ett annat ämne"
+    },
     "changeTopic": {
       "open": "Byt ämne",
       "title": "Ändra ämne",
@@ -1940,6 +1978,18 @@
       "button": "Glöm allt",
       "done": "Allt glömdes bort.",
       "needs": "Skriv “{phrase}” i fältet ovan först."
+    },
+    "filing": {
+      "title": "Förfrågningar arkiverade av sig själva",
+      "about": "Du skriver; Bragnan hittar vad det handlar om. Efter en fråga om din semester går en om din bil till ämnet för din bil, även med semesterkortet öppet. Bubblan säger vart en förfrågan gick, med en knapp för att ångra det. Ett fäst ämne behåller det du skriver i det.",
+      "label": "När en förfrågan handlar om något annat",
+      "value_instance": "Som denna Bragnan gör",
+      "value_auto": "Flytta den och berätta för mig",
+      "value_propose": "Föreslå den först",
+      "value_off": "Flytta den aldrig",
+      "hint_auto": "Den går till ämnet den handlar om, eller öppnar ett, och Bragnan berättar för dig.",
+      "hint_propose": "Den stannar med det du har på skärmen, och Bragnan föreslår det andra ämnet.",
+      "hint_off": "Den stannar med det du har på skärmen. Du flyttar den själv, från dess detaljer."
     },
     "topics": {
       "title": "Ämnen",
@@ -9258,6 +9308,13 @@
         "about": "När alla modeller som en person har ställt in har misslyckats tar de andra leverantörer som personen kan använda över, även om personen valde modellen själv. I privat läge endast modeller i ditt eget nätverk.",
         "value_on": "På",
         "value_off": "Av: endast modellerna varje person ställt in"
+      },
+      "topics": {
+        "name": "Förfrågningar arkiverade av sig själva",
+        "about": "Bragnan hittar ämnet varje förfrågan handlar om, med en kort fråga till lättmodellen, eller till huvudmodellen när det inte finns någon. Varje person kan välja annorlunda i Min Bragnan; detta är för dem som inte valde något.",
+        "value_auto": "Automatiskt: den går till ämnet den handlar om, och personen kan ångra det",
+        "value_propose": "Föreslå: den stannar med det som är på skärmen, och det andra ämnet föreslås",
+        "value_off": "Av: den stannar med det som är på skärmen"
       },
       "learning": {
         "name": "Lärande från förfrågningar",

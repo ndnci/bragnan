@@ -28,6 +28,7 @@ pub mod events;
 pub mod executor;
 pub mod feature_requests;
 pub mod given;
+pub mod grants;
 pub mod hub;
 pub mod imports;
 pub mod kits;

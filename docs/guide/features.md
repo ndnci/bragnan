@@ -14,8 +14,15 @@ time. Every tool has a policy per person:
 
 Tools with an effect outside ask first by default. Once a request has read a web page, an
 email or another service's answer, its actions outside ask you first even if you allowed them,
-because that content could try to steer it; the approval says so. An administrator can also
-leave Bragnan free to act, with a short list of what always asks: see [Autonomy](autonomy.md). An administrator can stop every agent of the
+because that content could try to steer it; the approval says so.
+
+Requests of the same kind come together, on one card: answer for all of them, or one by one. The arrow of **Allow** says how
+long it counts: this time, until this request ends, for an hour, or always. Longer than this time, it is about everything of the
+same kind, for example any address and not only the one shown. **My Bragnan → Permissions** lists what your answers allowed, to
+take back. Critical actions ask one by one, every time.
+([ADR-0117](../architecture/adr/0117-approvals-in-one-go.md))
+
+An administrator can also leave Bragnan free to act, with a short list of what always asks: see [Autonomy](autonomy.md). An administrator can stop every agent of the
 instance at once, and each person can stop their own.
 ([ADR-0009](../architecture/adr/0009-tools-policy-and-agent-loop.md))
 
@@ -69,7 +76,15 @@ yet…), and its steps are at the bottom in miniature. The arrow brings the requ
 sphere, where you go from one question of the topic to the next. Your next message then goes on with
 that topic; the cross of the label above the message box lets Bragnan choose again. With a request on
 screen, the arrow of the send button has **Send as a new topic**. A question on the same topic joins its
-card instead of making another one. A topic gets a short title by itself; ask for another one ("give this
+card instead of making another one.
+
+You do not have to sort anything: **each request finds its topic by itself**. With the card of your holidays open, a question
+about your car goes to the topic of your car, or opens one, and the bubble says so, with a button to put it back or to
+choose another topic. "New topic" joins a topic you already have when it is about the very same thing, and says so too.
+In **My Bragnan → Assistant**, choose to be asked first, or never to have a request moved. A pinned topic keeps what you
+write in it. ([ADR-0116](../architecture/adr/0116-topics-by-themselves.md))
+
+A topic gets a short title by itself; ask for another one ("give this
 conversation a better title") and Bragnan renames it.
 
 A finished card leaves a day after you read its answer, or when you put it away. You choose how

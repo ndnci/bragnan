@@ -196,16 +196,23 @@
   "approval": {
     "title": "Consentire: {title}?",
     "allow": "Consenti",
-    "site": "Consenti {site} per questa richiesta",
     "deny": "Rifiuta",
-    "always": "Consenti sempre",
     "critical": "Le azioni critiche chiedono ogni volta.",
     "status": {
       "approved": "Consentito",
       "denied": "Rifiutato",
       "expired": "Scaduto",
       "pending": "In attesa"
-    }
+    },
+    "titleSeveral": "Consenti: {title}? (×{count})",
+    "allowAll": "Consenti questi",
+    "request": "Fino al termine di questa richiesta",
+    "hour": "Per un'ora",
+    "always": "Sempre",
+    "anyAddress": "Le altre scelte riguardano qualsiasi indirizzo, indipendentemente dal sito.",
+    "sameAction": "Le altre scelte riguardano ogni volta che vuole farlo.",
+    "oneByOne": "Uno per uno",
+    "denyAll": "Rifiuta questi"
   },
   "inbox": {
     "approvals": "In attesa della tua risposta",
@@ -305,5 +312,17 @@
     "useAddress": "Usa il nuovo indirizzo",
     "untrusted": "Il server su {host} non può dimostrare di essere la tua istanza. Non gli viene inviato nulla finché non può farlo.",
     "signedOut": "Questo telefono è stato disconnesso da {host}. Abbinalo di nuovo per continuare."
+  },
+  "filed": {
+    "moved": "Riguarda qualcos'altro, quindi Bragnan l'ha archiviato sotto il tuo argomento “{title}”.",
+    "openedNew": "Riguarda qualcos'altro, quindi Bragnan ha aperto un argomento per questo: “{title}”.",
+    "joined": "Archiviato sotto il tuo argomento “{title}”.",
+    "exists": "Hai già un argomento su questo, “{title}”: la tua richiesta è lì.",
+    "looksLike": "Sembra un altro dei tuoi argomenti: “{title}”.",
+    "looksNew": "Sembra un nuovo argomento.",
+    "putBack": "Rimettilo sotto “{title}”",
+    "keepApart": "Dagli un argomento proprio",
+    "moveThere": "Spostalo lì",
+    "makeNew": "Apri un argomento per questo"
   }
 }

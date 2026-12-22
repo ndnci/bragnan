@@ -8,7 +8,7 @@ use bragnan_agent::arbiter::{LightArbiter, TIMEOUT};
 use bragnan_agent::runs;
 use bragnan_db::{Db, Scope, sqlx, testing::fresh_db};
 use bragnan_memory::contexts;
-use bragnan_memory::router::{Arbiter, Contender, Verdict};
+use bragnan_memory::router::{Arbiter, Contender, Question, Verdict};
 use bragnan_providers::{
     BoxFuture, ChatEvent, ChatProvider, ChatRequest, ChatStream, ModelInfo, ProviderError, ProviderKind,
     Usage,
@@ -57,8 +57,17 @@ fn topics() -> Vec<Contender> {
             id: Uuid::now_v7(),
             title: (*t).into(),
             summary: None,
+            recent: Vec::new(),
         })
         .collect()
+}
+
+fn about(message: &str, contenders: &[Contender]) -> Question {
+    Question {
+        message: message.into(),
+        contenders: contenders.to_vec(),
+        ..Question::default()
+    }
 }
 
 async fn recorded(db: &Db, scope: Scope, run: Uuid) -> Vec<(i64, i64)> {
@@ -92,7 +101,9 @@ async fn the_light_model_chooses_and_its_call_is_recorded() {
         model: "light",
         provider_id: None,
     };
-    let verdict = arbiter.arbitrate("Which tiles should we order?", &shown).await;
+    let verdict = arbiter
+        .arbitrate(&about("Which tiles should we order?", &shown))
+        .await;
     assert_eq!(verdict, Some(Verdict::Topic(shown[1].id)));
     assert_eq!(recorded(&db, scope, run.id).await, [(120, 1)]);
 
@@ -106,7 +117,7 @@ async fn the_light_model_chooses_and_its_call_is_recorded() {
         ..arbiter
     };
     let started = Instant::now();
-    assert_eq!(arbiter.arbitrate("Which tiles?", &shown).await, None);
+    assert_eq!(arbiter.arbitrate(&about("Which tiles?", &shown)).await, None);
     assert!(started.elapsed() < TIMEOUT + Duration::from_millis(400));
     assert_eq!(recorded(&db, scope, run.id).await.len(), 1);
 
@@ -119,7 +130,7 @@ async fn the_light_model_chooses_and_its_call_is_recorded() {
         provider: &stray,
         ..arbiter
     };
-    assert_eq!(arbiter.arbitrate("Which tiles?", &shown).await, None);
+    assert_eq!(arbiter.arbitrate(&about("Which tiles?", &shown)).await, None);
 }
 
 #[tokio::test]

@@ -1,0 +1,148 @@
+#![allow(clippy::unwrap_used, clippy::expect_used)]
+//! Requests that find their topic by themselves (ADR-0116): what they are given of it, and what undoing
+//! moves. Which topic is chosen: `bragnan_memory` (tests/memory_flow.rs).
+
+mod common;
+
+use bragnan_agent::executor::execute;
+use bragnan_agent::memory::{self, Embedders, Refile};
+use bragnan_agent::runs::{self, Run, StartRun};
+use bragnan_agent::tools::Registry;
+use bragnan_core::config::Mode;
+use bragnan_db::{Db, Scope, sqlx, testing::fresh_db};
+use bragnan_identity::preferences::PreferencesUpdate;
+use bragnan_memory::contexts;
+use common::{env, seed};
+use tokio_util::sync::CancellationToken;
+use uuid::Uuid;
+
+async fn start(db: &Db, scope: Scope, text: &str, with: StartRun) -> Run {
+    let input = StartRun {
+        text: text.into(),
+        ..with
+    };
+    runs::start(db, scope, input).await.unwrap().0
+}
+
+async fn work(db: &Db, scope: Scope, run: &Run) -> Run {
+    let job = runs::RunJob {
+        run_id: run.id,
+        tenant_id: scope.tenant_id,
+        user_id: scope.user_id,
+    };
+    execute(
+        db,
+        &env(),
+        Mode::Test,
+        &Registry::builtin(),
+        &Embedders::new(env(), Mode::Test, std::env::temp_dir().join("bragnan-no-models")),
+        &job,
+        &CancellationToken::new(),
+    )
+    .await
+    .unwrap();
+    let mut tx = db.scoped(scope).await.unwrap();
+    runs::get(&mut tx, run.id).await.unwrap()
+}
+
+#[tokio::test]
+async fn a_request_sent_alone_has_what_was_said_in_the_topic_it_joins() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let first = start(&db, ada, "Plan the garden of the cabin", StartRun::default()).await;
+    let first = work(&db, ada, &first).await;
+    let garden = first.context_id.expect("filed");
+
+    // Nothing is on screen: a conversation of its own, not the last one.
+    let alone = start(&db, ada, "Which roses grow in the shade?", StartRun::default()).await;
+    assert_ne!(alone.conversation_id, first.conversation_id);
+    let mut tx = db.scoped(ada).await.unwrap();
+    let contents = |all: Vec<runs::Message>| all.into_iter().map(|m| m.content).collect::<Vec<_>>();
+    let without = contents(runs::history(&mut tx, &alone, None, 20).await.unwrap());
+    assert_eq!(without, ["Which roses grow in the shade?"]);
+    let with = contents(runs::history(&mut tx, &alone, Some(garden), 20).await.unwrap());
+    assert_eq!(
+        with.first().map(String::as_str),
+        Some("Plan the garden of the cabin")
+    );
+    assert_eq!(
+        with.last().map(String::as_str),
+        Some("Which roses grow in the shade?")
+    );
+
+    // Words read in from another assistant are never given as the person's.
+    sqlx::query("UPDATE conversations SET imported_from = 'chatgpt' WHERE id = $1")
+        .bind(first.conversation_id)
+        .execute(db.system())
+        .await
+        .unwrap();
+    let with = contents(runs::history(&mut tx, &alone, Some(garden), 20).await.unwrap());
+    assert_eq!(with, ["Which roses grow in the shade?"]);
+}
+
+#[tokio::test]
+async fn undoing_moves_what_was_learned_and_drops_the_topic_opened_for_it() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let first = start(&db, ada, "Plan the garden of the cabin", StartRun::default()).await;
+    let garden = work(&db, ada, &first).await.context_id.unwrap();
+    let second = start(
+        &db,
+        ada,
+        r#"Fences last ten years. [[tool:remember {"content":"The fence of the cabin is from 2020","layer":"semantic","user_stated":true}]]"#,
+        StartRun {
+            new_topic: true,
+            ..Default::default()
+        },
+    )
+    .await;
+    let opened = work(&db, ada, &second).await.context_id.unwrap();
+    assert_ne!(opened, garden);
+
+    let mut tx = db.scoped(ada).await.unwrap();
+    let learned =
+        "SELECT context_id FROM memory_items WHERE content LIKE 'The fence%' AND superseded_at IS NULL";
+    let at: Option<Uuid> = sqlx::query_scalar(learned).fetch_one(&mut *tx).await.unwrap();
+    assert_eq!(at, Some(opened));
+    memory::refile(&mut tx, ada, second.id, Refile::Existing(garden))
+        .await
+        .unwrap();
+    let at: Option<Uuid> = sqlx::query_scalar(learned).fetch_one(&mut *tx).await.unwrap();
+    assert_eq!(at, Some(garden), "what was learned follows the request");
+    assert!(
+        contexts::get(&mut tx, opened).await.is_err(),
+        "nothing was left in it"
+    );
+
+    // A topic with something else in it stays.
+    let moved = memory::refile(&mut tx, ada, second.id, Refile::New("Fences".into()))
+        .await
+        .unwrap();
+    assert!(moved.created);
+    assert!(contexts::get(&mut tx, garden).await.is_ok());
+}
+
+#[tokio::test]
+async fn each_person_says_whether_requests_move() {
+    use bragnan_core::config::Filing;
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let mut tx = db.scoped(ada).await.unwrap();
+    for instance in [Filing::Auto, Filing::Propose, Filing::Off] {
+        assert_eq!(memory::filing(&mut tx, instance).await.unwrap(), instance);
+    }
+    sqlx::query("UPDATE users SET preferences = preferences || '{\"topics\":\"propose\"}' WHERE id = $1")
+        .bind(ada.user_id)
+        .execute(&mut *tx)
+        .await
+        .unwrap();
+    assert_eq!(
+        memory::filing(&mut tx, Filing::Off).await.unwrap(),
+        Filing::Propose
+    );
+    let wrong = PreferencesUpdate {
+        topics: Some("sometimes".into()),
+        ..Default::default()
+    };
+    assert!(wrong.check().is_err());
+}
