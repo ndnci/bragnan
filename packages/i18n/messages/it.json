@@ -6964,7 +6964,6 @@
     "save": "Verifica e salva"
   },
   "server": {
-    "open": "Apri Server per installarlo",
     "manager": {
       "none": "Questa installazione non ha un manager: ciascuna di queste parti viene aggiunta con un comando, eseguito sul server nella cartella in cui è stato installato Bragnan (/opt/bragnan, a meno che tu non ne abbia scelto un'altra).",
       "silent": "Il manager non risponde. Verifica che il suo container sia in esecuzione con questo comando, sul server, nella cartella in cui è stato installato Bragnan:",
