@@ -4334,6 +4334,223 @@ export type WorkshopSnapshot = Schemas["WorkshopSnapshot"];
 export type WorkshopSpace = Schemas["WorkshopSpace"];
 export type WorkshopWork = Schemas["WorkshopWork"];
 
+export type Training = Schemas["Training"];
+export type TrainingDetail = Schemas["TrainingDetail"];
+export type TrainingReport = Schemas["TrainingReport"];
+export type TrainingPrediction = Schemas["TrainingPrediction"];
+export type TrainingMissing = Schemas["TrainingMissing"];
+export type TableColumn = Schemas["TableColumn"];
+
+const trainingKeys = {
+  all: ["trainings"] as const,
+  list: ["trainings", "list"] as const,
+  one: (id: string) => ["trainings", "one", id] as const,
+  table: (file: string) => ["trainings", "table", file] as const,
+};
+
+const goesOn = (t: { status: string }) => t.status === "queued" || t.status === "training";
+
+/** The models the person trained (ADR-0114), read again while one is being trained. */
+export function useTrainings() {
+  return useQuery({
+    queryKey: trainingKeys.list,
+    queryFn: () => unwrap(api.GET("/api/v1/trainings")),
+    refetchInterval: (q) => (q.state.data?.trainings.some(goesOn) ? 3000 : false),
+  });
+}
+
+export function useTraining(id: string) {
+  return useQuery({
+    queryKey: trainingKeys.one(id),
+    queryFn: () => unwrap(api.GET("/api/v1/trainings/{id}", { params: { path: { id } } })),
+    refetchInterval: (q) => {
+      const t = q.state.data;
+      return t && (goesOn(t) || t.predictions.some((p) => p.status === "queued")) ? 2000 : false;
+    },
+  });
+}
+
+/** The columns of a table of Files, to choose what to foresee. */
+export function useTrainingTable(file_id: string | null) {
+  return useQuery({
+    queryKey: trainingKeys.table(file_id ?? ""),
+    enabled: file_id !== null,
+    retry: false,
+    queryFn: () =>
+      unwrap(api.GET("/api/v1/trainings/table", { params: { query: { file_id: file_id ?? "" } } })),
+  });
+}
+
+function useTrainingChange<A, R>(change: (asked: A) => Promise<R>) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: change,
+    onSuccess: () => qc.invalidateQueries({ queryKey: trainingKeys.all }),
+  });
+}
+
+export const useStartTraining = () =>
+  useTrainingChange((body: Schemas["NewTraining"]) => unwrap(api.POST("/api/v1/trainings", { body })));
+
+export const useStopTraining = () =>
+  useTrainingChange((id: string) =>
+    unwrap(api.POST("/api/v1/trainings/{id}/stop", { params: { path: { id } } })),
+  );
+
+export const useRenameTraining = () =>
+  useTrainingChange(({ id, name }: { id: string; name: string }) =>
+    unwrap(api.PATCH("/api/v1/trainings/{id}", { params: { path: { id } }, body: { name } })),
+  );
+
+export const useAskTrainedModel = () =>
+  useTrainingChange(({ id, ...body }: { id: string } & Schemas["NewPrediction"]) =>
+    unwrap(api.POST("/api/v1/trainings/{id}/predictions", { params: { path: { id } }, body })),
+  );
+
+export function useDeleteTraining() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => unwrap(api.DELETE("/api/v1/trainings/{id}", { params: { path: { id } } })),
+    // Its own page is closed by then: only the list is read again.
+    onSuccess: () => qc.invalidateQueries({ queryKey: trainingKeys.list }),
+  });
+}
+
+export type Robot = Schemas["Robot"];
+export type RobotReport = Schemas["RobotReport"];
+
+const robotKeys = {
+  all: ["robots"] as const,
+  list: ["robots", "list"] as const,
+  one: (id: string) => ["robots", "one", id] as const,
+};
+const isLearning = (r: Pick<Robot, "status">) => r.status === "queued" || r.status === "training";
+
+export function useRobots() {
+  return useQuery({
+    queryKey: robotKeys.list,
+    queryFn: () => unwrap(api.GET("/api/v1/robots")),
+    refetchInterval: (q) => (q.state.data?.robots.some(isLearning) ? 5000 : false),
+  });
+}
+
+export function useRobot(id: string) {
+  return useQuery({
+    queryKey: robotKeys.one(id),
+    queryFn: () => unwrap(api.GET("/api/v1/robots/{id}", { params: { path: { id } } })),
+    refetchInterval: (q) => (q.state.data && isLearning(q.state.data) ? 5000 : false),
+  });
+}
+
+function useRobotChange<A, R>(change: (asked: A) => Promise<R>) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: change,
+    onSuccess: () => qc.invalidateQueries({ queryKey: robotKeys.all }),
+  });
+}
+
+export const useStartRobot = () =>
+  useRobotChange((body: Schemas["NewRobot"]) => unwrap(api.POST("/api/v1/robots", { body })));
+
+export const useStopRobot = () =>
+  useRobotChange((id: string) => unwrap(api.POST("/api/v1/robots/{id}/stop", { params: { path: { id } } })));
+
+export const useRenameRobot = () =>
+  useRobotChange(({ id, name }: { id: string; name: string }) =>
+    unwrap(api.PATCH("/api/v1/robots/{id}", { params: { path: { id } }, body: { name } })),
+  );
+
+export function useDeleteRobot() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => unwrap(api.DELETE("/api/v1/robots/{id}", { params: { path: { id } } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: robotKeys.list }),
+  });
+}
+
+export type Teaching = Schemas["Teaching"];
+export type TeachingDetail = Schemas["TeachingDetail"];
+export type TeachingExample = Schemas["TeachingExample"];
+export type TeachingService = Schemas["TeachingService"];
+
+const teachingKeys = {
+  all: ["teachings"] as const,
+  list: ["teachings", "list"] as const,
+  one: (id: string) => ["teachings", "one", id] as const,
+};
+
+const isTaught = (t: { status: string }) => ["writing", "sending", "training"].includes(t.status);
+
+/** The small models the person teaches a task (ADR-0114), read again while one goes on. */
+export function useTeachings() {
+  return useQuery({
+    queryKey: teachingKeys.list,
+    queryFn: () => unwrap(api.GET("/api/v1/teachings")),
+    refetchInterval: (q) => (q.state.data?.teachings.some(isTaught) ? 5000 : false),
+  });
+}
+
+export function useTeaching(id: string) {
+  return useQuery({
+    queryKey: teachingKeys.one(id),
+    queryFn: () => unwrap(api.GET("/api/v1/teachings/{id}", { params: { path: { id } } })),
+    refetchInterval: (q) => (q.state.data && isTaught(q.state.data) ? 3000 : false),
+  });
+}
+
+function useTeachingChange<A, R>(change: (asked: A) => Promise<R>) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: change,
+    onSuccess: () => qc.invalidateQueries({ queryKey: teachingKeys.all }),
+  });
+}
+
+export const useStartTeaching = () =>
+  useTeachingChange((body: Schemas["NewTeaching"]) => unwrap(api.POST("/api/v1/teachings", { body })));
+
+export const useStopTeaching = () =>
+  useTeachingChange((id: string) =>
+    unwrap(api.POST("/api/v1/teachings/{id}/stop", { params: { path: { id } } })),
+  );
+
+export const useRenameTeaching = () =>
+  useTeachingChange(({ id, name }: { id: string; name: string }) =>
+    unwrap(api.PATCH("/api/v1/teachings/{id}", { params: { path: { id } }, body: { name } })),
+  );
+
+export const useWriteMoreExamples = () =>
+  useTeachingChange(({ id, examples }: { id: string; examples: number }) =>
+    unwrap(api.POST("/api/v1/teachings/{id}/more", { params: { path: { id } }, body: { examples } })),
+  );
+
+export const useAddTeachingExample = () =>
+  useTeachingChange(({ id, ...body }: { id: string } & Schemas["NewTeachingExample"]) =>
+    unwrap(api.POST("/api/v1/teachings/{id}/examples", { params: { path: { id } }, body })),
+  );
+
+export const useChangeTeachingExample = () =>
+  useTeachingChange(
+    ({ id, example, ...body }: { id: string; example: string } & Schemas["TeachingExampleChange"]) =>
+      unwrap(
+        api.PATCH("/api/v1/teachings/{id}/examples/{example}", { params: { path: { id, example } }, body }),
+      ),
+  );
+
+export const useSendTeaching = () =>
+  useTeachingChange(({ id, ...body }: { id: string } & Schemas["SendTeaching"]) =>
+    unwrap(api.POST("/api/v1/teachings/{id}/send", { params: { path: { id } }, body })),
+  );
+
+export function useDeleteTeaching() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => unwrap(api.DELETE("/api/v1/teachings/{id}", { params: { path: { id } } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: teachingKeys.list }),
+  });
+}
+
 const workshopKeys = { get: ["workshop"] as const, space: ["workshop-space"] as const };
 
 /** Read again every other second while something is being done to it. */
@@ -5103,6 +5320,8 @@ export function useMakeDomainMain() {
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: domainsKey });
       void qc.invalidateQueries({ queryKey: serverKey });
+      // The email domain's form offers the instance's domains.
+      void qc.invalidateQueries({ queryKey: addressesAdminKey });
     },
   });
 }
@@ -5121,7 +5340,10 @@ export function useRemoveInstanceDomain() {
   return useMutation({
     mutationFn: (id: string) =>
       unwrap(api.DELETE("/api/v1/admin/domains/{id}", { params: { path: { id } } })),
-    onSuccess: () => qc.invalidateQueries({ queryKey: domainsKey }),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: domainsKey });
+      void qc.invalidateQueries({ queryKey: addressesAdminKey });
+    },
   });
 }
 

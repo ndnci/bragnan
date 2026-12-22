@@ -135,6 +135,9 @@ pub const THINGS: &[Thing] = &[
     thing("Programs that reach the internet", "/admin/instance", "Programs of the sandbox can call websites and services.").needs(Needs::Feature(Feature::Internet)).role(Capability::CodeOnline),
     thing("Workshop", "/account/workshop", "A Linux home where software is installed and kept between requests, with snapshots.").needs(Needs::Feature(Feature::Workshop)).role(Capability::Workshop),
     thing("Science kits", "/admin/kits", "Software for everyone's workshop: data, R, CAD and 3D parts, simulation (OpenFOAM), chemistry, biology, maps, LaTeX. Administrators install each one; ask for one with request_feature `kit`.").needs(Needs::Feature(Feature::Workshop)).role(Capability::Workshop),
+    thing("Training", "/account/training", "Models of the person's own, trained by train_model on a table (CSV) of their Files to foresee one of its columns: who leaves, a price, a duration. Measured on rows kept aside and compared with a guess; the result is an ONNX file. Needs the workshop and its machine learning kit.").needs(Needs::Feature(Feature::Workshop)).role(Capability::Workshop),
+    thing("Robots in a simulation", "/account/training", "A simulated robot learns by trying (reinforcement learning) to balance a pole, swim, run, hop or walk, for 5 to 45 minutes on this server. train_robot starts it; its page shows how it progresses, what it is worth and one of its tries in 3D. It needs the workshop and the simulation kit. No real robot is driven.").needs(Needs::Tool("train_robot")).role(Capability::Workshop),
+    thing("Small models taught a task", "/account/training", "A small model that does one precise task always the same way (a tone, a format, sorting messages). teach_model has examples written; the person reads them and sends them to a training service, Together AI or a LocalAI of the administrator, set up in Administration, Connected services. It may cost money: the person gives a limit first.").needs(Needs::Tool("teach_model")).role(Capability::OwnModels),
     // What is kept.
     thing("Files", "/files", "Folders, versions, trash, favourites, automatic sorting, links to share a file. Text files (notes, Markdown, code, .env) are edited in place."),
     thing("Storage", "/account/storage", "How much of their space the person's files take. Administrators choose where everyone's files are kept in Administration, File storage."),
@@ -160,7 +163,8 @@ pub const THINGS: &[Thing] = &[
     // Other ways in.
     thing("Phone app and browser extension", "/account/sessions", "Paired with a code: the phone for messages, files and approvals, the extension for the page being read."),
     thing("Voice", "/account/voice", "Speak instead of typing, answers read aloud, a hands-free conversation. The voice service runs on this server.").needs(Needs::Feature(Feature::Voice)),
-    thing("Terminal and API", "/account/security", "API tokens let a program use Bragnan as the person; `bragnan` on the server administers it."),
+    thing("Terminal", "/account/sessions", "`bragnan` on the person's own computer (Linux, macOS), paired with a code: talk, `bragnan ask` with what a pipe gives, approvals, files (`bragnan files edit` opens their editor), tasks, memory, their settings and, for administrators, those of the instance (`bragnan admin set`). `bragnan places` says what does the same as each screen, `bragnan api` reaches all the rest. Guide: Bragnan in a terminal."),
+    thing("API and server commands", "/account/security", "API tokens let a program use Bragnan as the person; another `bragnan`, inside the server's container, administers the server."),
     thing("Notifications", "/account/notifications", "On browsers and phones, by email or in a chat app, with quiet hours and a daily digest."),
     // Everyone.
     thing("Shared spaces", "/account/people", "Workspaces shared with other people of this Bragnan: files, tasks, knowledge."),

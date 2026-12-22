@@ -37,12 +37,15 @@ pub mod needs;
 pub mod papers;
 pub mod reminders;
 pub mod research;
+pub mod robots;
 pub mod settings;
 pub mod show;
 pub mod skill_catalog;
 pub mod skill_scripts;
 pub mod skills;
 pub mod tasks;
+pub mod teaching;
+pub mod training;
 pub mod views;
 pub mod virtual_cards;
 pub mod web;
@@ -531,7 +534,10 @@ impl Registry {
         if let Some(a) = &access {
             self.sandbox_initial.workshop = a.client.workshop();
         }
-        for t in access.into_iter().flat_map(workshop::all) {
+        let tools = access
+            .into_iter()
+            .flat_map(|a| [training::all(&a), robots::all(&a), workshop::all(a)].concat());
+        for t in tools {
             if let Err(e) = self.register(t) {
                 tracing::error!(error = %e, "workshop tool rejected");
             }
@@ -548,6 +554,19 @@ impl Registry {
         for t in access.into_iter().flat_map(app_drafts::all) {
             if let Err(e) = self.register(t) {
                 tracing::error!(error = %e, "app writing tool rejected");
+            }
+        }
+        self
+    }
+
+    /// Adds the tool that prepares a small model taught one task (ADR-0114), when a service can train it.
+    pub fn with_teaching(mut self, services: &bragnan_core::config::TeachingConfig) -> Self {
+        if !services.any() {
+            return self;
+        }
+        for t in teaching::all() {
+            if let Err(e) = self.register(t) {
+                tracing::error!(error = %e, "teaching tool rejected");
             }
         }
         self

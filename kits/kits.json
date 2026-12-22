@@ -74,7 +74,7 @@
     },
     {
       "id": "ml",
-      "version": "2026.12",
+      "version": "2026.12.1",
       "channels": ["conda-forge"],
       "packages": [
         "python=3.14.11",
@@ -83,14 +83,16 @@
         "lightgbm=4.7.0",
         "pytorch=2.15.0",
         "pandas=3.1.2",
+        "skl2onnx=1.21.0",
+        "onnxruntime=1.32.0",
         "matplotlib=3.11.2"
       ],
       "platforms": ["x86_64", "aarch64"],
-      "download_mb": 608,
-      "disk_mb": 2900,
+      "download_mb": 625,
+      "disk_mb": 3060,
       "memory_mb": 4096,
       "commands": "python",
-      "about": "Python with scikit-learn, XGBoost, LightGBM, PyTorch (processor only), pandas and matplotlib: training and evaluating models.",
+      "about": "Python with scikit-learn, XGBoost, LightGBM, PyTorch (processor only), pandas and matplotlib, and ONNX to keep a model as a file: training and evaluating models.",
       "licenses": ["BSD-3-Clause", "Apache-2.0", "MIT"],
       "skills": ["train-a-model", "neural-network"],
       "medical": false
@@ -115,6 +117,31 @@
       "about": "Python with CadQuery (parametric solids, STEP and STL), trimesh, meshio and Gmsh.",
       "licenses": ["Apache-2.0", "MIT", "GPL-2.0-or-later"],
       "skills": ["parametric-part", "mesh-a-geometry"],
+      "medical": false
+    },
+    {
+      "id": "simulation",
+      "version": "2026.12",
+      "channels": ["conda-forge"],
+      "packages": [
+        "python=3.14.11",
+        "mujoco-python=3.17.0",
+        "gymnasium=1.4.0",
+        "imageio=2.39.0",
+        "stable-baselines3=2.9.2",
+        "pytorch=2.14.1",
+        "trimesh=5.2.5",
+        "scipy=1.18.1",
+        "matplotlib=3.11.2"
+      ],
+      "platforms": ["x86_64", "aarch64"],
+      "download_mb": 588,
+      "disk_mb": 3000,
+      "memory_mb": 4096,
+      "commands": "python",
+      "about": "Python with MuJoCo, Gymnasium, Stable-Baselines3 and PyTorch (processor only), trimesh and SciPy: rigid-body physics, robots and what they learn in simulation, saved as a 3D scene the answer plays back.",
+      "licenses": ["Apache-2.0", "MIT", "BSD-3-Clause"],
+      "skills": ["physics-simulation"],
       "medical": false
     },
     {

@@ -122,6 +122,7 @@ env_before="$(sha256sum <"$dir/.env")"
 check "adding Relaynest says what it would set" grep -q "BRAGNAN_RELAYNEST_URL=http://relaynest-api:3333" "$log"
 "$dir/install.sh" component add search --dry-run --yes >"$log" 2>&1
 check "adding web search says what it would set" grep -q "BRAGNAN_SEARCH_URL=http://search:8080" "$log"
+check "and that the assistant uses it at once" grep -q "BRAGNAN_WEB_SEARCH=searxng" "$log"
 check "with a secret of its own, never printed" grep -q "BRAGNAN_SEARXNG_SECRET=<random>" "$log"
 "$dir/install.sh" component add signal --dry-run --yes >"$log" 2>&1
 check "adding Signal says what it would set" grep -q "BRAGNAN_SIGNAL_URL=http://signal:8080" "$log"

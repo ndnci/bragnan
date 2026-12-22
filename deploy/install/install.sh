@@ -152,6 +152,11 @@ Models that run on this server (docs/operations/local-models.md)
   --no-local-models     do not ask
   --delete-models       with component remove models: delete the downloaded models too
 
+Search on the web (docs/operations/web-search.md)
+  --search              install SearXNG, a search engine for the assistant that needs no account
+                        (about 100 MB of memory); with a terminal a first install asks
+  --no-search           do not ask
+
 Buttons in Bragnan (updates, backups, antivirus…)
   --no-manager          leave out the manager, the small service that runs this script when an
                         administrator clicks; everything is then done with this script by hand.
@@ -167,8 +172,8 @@ How much the assistant does without asking (docs/guide/autonomy.md)
 
 Science kits for the workshop (docs/operations/kits.md), none by default
   --kits LIST           install these for everyone once the workshop is on, such as data,maths,r.
-                        Kits: data, maths, r, ml, cad, cfd, chemistry, biology, medicine, maps,
-                        finance, optimisation, astronomy, signal, writing
+                        Kits: data, maths, r, ml, cad, simulation, cfd, chemistry, biology,
+                        medicine, maps, finance, optimisation, astronomy, signal, writing
   --no-kits             do not ask
 
 The first administrator
@@ -201,9 +206,9 @@ DIR="" URL="" DOMAIN="" TLS="" HTTP_PORT="" BIND="" PROJECT="" VERSION=""
 IMAGE_PREFIX="" SERVER_IMAGE="" WEB_IMAGE="" BUNDLE="" BUNDLE_SHA="" RELEASE_BASE="" PULL=""
 AGE_RECIPIENT="" IDENTITY="" KEEP="" PRUNE=0 NO_BACKUP=0 YES=0 DRY=0 RESTORE_FILE=""
 SANDBOX=0 SANDBOX_ON=0 NO_GVISOR=0 MANAGER=0 COMPONENT_ACTION="" COMPONENT="" MAIN_DOMAIN=""
-LOCAL_MODELS=0 DELETE_MODELS=0 INSTALL_MODE="" INSTALL_KITS="-"
+LOCAL_MODELS=0 SEARCH=0 DELETE_MODELS=0 INSTALL_MODE="" INSTALL_KITS="-"
 # The science kits of kits/kits.json, in its order (ADR-0100; a test of the agent checks the list).
-KITS="data maths r ml cad cfd chemistry biology medicine maps finance optimisation astronomy signal writing"
+KITS="data maths r ml cad simulation cfd chemistry biology medicine maps finance optimisation astronomy signal writing"
 
 need_value() { [ $# -ge 2 ] && [ -n "$2" ] || die "$1 needs a value"; }
 while [ $# -gt 0 ]; do
@@ -259,6 +264,8 @@ while [ $# -gt 0 ]; do
     --no-gvisor) NO_GVISOR=1 ;;
     --local-models) LOCAL_MODELS=1 ;;
     --no-local-models) LOCAL_MODELS=-1 ;;
+    --search) SEARCH=1 ;;
+    --no-search) SEARCH=-1 ;;
     --delete-models) DELETE_MODELS=1 ;;
     --mode) need_value "$@"; INSTALL_MODE="${2//-/_}"; shift ;;
     --kits) need_value "$@"; INSTALL_KITS="${2//,/ }"; shift ;;
@@ -1459,12 +1466,41 @@ models() { # fresh: 1 on a first install, which may ask
 
 # Relaynest (ADR-0074): addresses on the instance's own domain, driven by Bragnan through
 # SearXNG, for web search without a key (ADR-0099). Its secret signs nothing a person sees, but it
-# refuses to start without one. An administrator then chooses it in Administration → Connected
-# services → Search on the web.
+# refuses to start without one. The assistant uses it at once, unless another service was chosen here
+# or in Administration → Connected services → Search on the web.
 search_on() {
   add_profile search
   env_put BRAGNAN_SEARCH_URL http://search:8080
+  env_default BRAGNAN_WEB_SEARCH searxng
   env_default BRAGNAN_SEARXNG_SECRET "$(random_hex)"
+}
+
+search_off() {
+  env_put BRAGNAN_SEARCH_URL ""
+  # Another SearXNG, at an address of its own, stays in use.
+  if [ "$(env_get BRAGNAN_WEB_SEARCH)" = searxng ] && [ -z "$(env_get BRAGNAN_SEARXNG_URL)" ]; then
+    env_put BRAGNAN_WEB_SEARCH ""
+  fi
+}
+search() { # fresh: 1 on a first install, which may ask
+  local on=0
+  if [ "$SEARCH" = 1 ] || has_profile search; then on=1; fi
+  if [ "$on" = 0 ] && [ "$1" = 1 ] && [ "$SEARCH" = 0 ] && can_ask; then
+    step "Search on the web"
+    say "  To look things up, the assistant needs a search engine. SearXNG is one that runs here, without"
+    say "  an account or a key, in about 100 MB of memory; it asks other search engines, which see the"
+    say "  address of this server. A service with a key can be chosen instead, or later, in"
+    say "  Administration, Connected services."
+    ! confirm_yes "  Install it now?" || on=1
+  fi
+  [ "$on" = 1 ] || return 0
+  step "Search on the web"
+  search_on
+  if [ "$(env_get BRAGNAN_WEB_SEARCH)" = searxng ]; then
+    ok "on: the assistant searches with SearXNG, unless another service is chosen in Bragnan"
+  else
+    ok "SearXNG is on; the assistant searches with another service, chosen in .env"
+  fi
 }
 
 # signal-cli, the Signal account the assistant speaks as (ADR-0104). Its API has no password and
@@ -1528,7 +1564,7 @@ cmd_component() {
       models) env_put BRAGNAN_LOCAL_MODELS_URL "" ;;
       sandbox) env_put BRAGNAN_SANDBOX_URL "" ;;
       relaynest) env_put BRAGNAN_RELAYNEST_URL "" ;;
-      search) env_put BRAGNAN_SEARCH_URL "" ;;
+      search) search_off ;;
       signal) env_put BRAGNAN_SIGNAL_URL "" ;;
     esac
     drop_profile "$COMPONENT"
@@ -1989,7 +2025,7 @@ kits() { # fresh: 1 on a first install, which may ask
       ask "  Numbers separated by spaces, or Enter for none" ""
       chosen=""
       for n in $REPLY; do
-        [[ "$n" =~ ^[0-9]+$ ]] && [ "$n" -ge 1 ] && [ "$n" -le 15 ] || { chosen=bad; break; }
+        [[ "$n" =~ ^[0-9]+$ ]] && [ "$n" -ge 1 ] && [ "$n" -le 16 ] || { chosen=bad; break; }
         chosen="$chosen $(echo "$KITS" | cut -d' ' -f"$n")"
       done
       [ "$chosen" = bad ] || break
@@ -2174,6 +2210,7 @@ cmd_install() {
   master_key
   manager
   sandbox "$fresh"
+  search "$fresh"
   models "$fresh"
   autonomy "$fresh"
   kits "$fresh"
@@ -2256,6 +2293,7 @@ cmd_update() {
   master_key
   manager
   sandbox 0
+  search 0
   if [ "$DRY" = 1 ]; then
     start "$(pull_policy always)"
     return

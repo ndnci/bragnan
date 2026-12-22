@@ -262,6 +262,7 @@
       "permissions": "Käyttöoikeudet",
       "budgets": "Käyttö ja budjetit",
       "workshop": "Verstas",
+      "training": "Koulutus",
       "memory": "Muistihaku",
       "storage": "Tallennustila",
       "notifications": "Ilmoitukset",
@@ -1419,7 +1420,13 @@
       "provided": "Tämä rooli tulee Bragnanin mukana eikä sitä voi muuttaa. Kopioi se.",
       "in_use": "Jollakulla on tämä rooli, tai avoin kutsu antaa sen.",
       "at_once": "Niin monta pyyntöä kuin roolisi sallii on jo käynnissä. Odota yhden päättymistä.",
-      "changed": "Tämä on muuttunut sen jälkeen, kun avasit sen."
+      "changed": "Tämä on muuttunut sen jälkeen, kun avasit sen.",
+      "same_names": "Kahdella sarakkeella on sama nimi. Nimeä toinen uudelleen.",
+      "unknown_column": "Tämä sarake ei ole enää taulukossa. Valitse taulukko uudelleen.",
+      "model_gone": "Mallin tiedostoa ei enää ole Tiedostoissa: sitä ei voi enää käyttää. Sen raportti jää.",
+      "no_known_column": "Tässä taulukossa ei ole yhtäkään saraketta, jonka malli tuntee.",
+      "not_set_up": "Tätä palvelua ei ole määritetty tällä palvelimella.",
+      "too_few": "Niitä ei ole vielä tarpeeksi."
     },
     "payload_too_large": "Tämä on suurempi kuin sallittu.",
     "demo": "Ei kuulu demoon: omassa Bragnanissasi tämä toimii."
@@ -1538,7 +1545,8 @@
     },
     "created": {
       "title": "Mitä luotiin",
-      "gone": "Tämä tiedosto ei ole enää Tiedostoissa."
+      "gone": "Tämä tiedosto ei ole enää Tiedostoissa.",
+      "video": "Video"
     },
     "live": {
       "open": "Katso selainta"
@@ -1784,6 +1792,22 @@
       "warning": "Varo",
       "danger": "Vaara",
       "neutral": "Vinkki"
+    },
+    "scene": {
+      "title": "3D-kohtaus",
+      "play": "Toista",
+      "pause": "Tauko",
+      "moment": "Kohtauksen hetki",
+      "nearer": "Lähemmäs",
+      "farther": "Kauemmas",
+      "firstView": "Takaisin ensimmäiseen näkymään",
+      "gone": "Tämä tiedosto ei ole enää Tiedostot-kansiossa.",
+      "broken": "Tätä tiedostoa ei voida näyttää 3D-muodossa.",
+      "tooLarge": "Tämä tiedosto on liian suuri näytettäväksi täällä. Lataa se avataksesi sen 3D-ohjelmassa.",
+      "noWebGL": "Tämä selain ei pysty piirtämään tätä kohtausta 3D-muodossa. Ota käyttöön sen grafiikkakiihdytys tai avaa Bragnan toisessa selaimessa.",
+      "onAnother": "Tämä malli on liian yksityiskohtainen puhelimen omaan näkymään. Avaa se toisella sovelluksella tai Bragnanissa tietokoneella.",
+      "open": "Avaa toisella sovelluksella",
+      "turn": "Liu'uta sormea kääntääksesi sitä."
     }
   },
   "memory": {
@@ -3225,7 +3249,8 @@
       "channel": "Chat-sovellus",
       "mcp": "Toinen sovellus (MCP)",
       "import": "Tuonti",
-      "learning": "Oppiminen pyynnöstä"
+      "learning": "Oppiminen pyynnöstä",
+      "teaching": "Esimerkkien kirjoittaminen"
     },
     "steps": "{count, plural, one {# vaihe} other {# vaihetta}}",
     "helpers": "{count, plural, one {# apuri} other {# apuria}}",
@@ -3859,7 +3884,7 @@
     "kinds": {
       "mobile": "Puhelin",
       "extension": "Selainlaajennus",
-      "cli": "Komentorivi"
+      "cli": "Pääte"
     },
     "label": "Nimi (valinnainen)",
     "labelHelp": "Näkyy laitteissasi, kunnes laite nimeää itsensä.",
@@ -3867,9 +3892,10 @@
     "steps": {
       "mobile": "Valitse Bragnan-sovelluksessa \"Skannaa koodi\" ja skannaa tämä QR-koodi, tarkista sitten, että sovellus näyttää saman instanssiaavaimen.",
       "extension": "Syötä Bragnan-laajennukseen tämä osoite ja koodi, tarkista sitten, että se näyttää saman instanssiaavaimen.",
-      "cli": "Lähetä koodi skriptistäsi tai työkalustasi osoitteeseen POST /api/v1/auth/pair (katso API-viite). Se saa omat tunnuksensa."
+      "cli": "Suorita tämä komento tietokoneellasi. Se tarkistaa tämän palvelimen avaimen ennen koodin lähettämistä."
     },
     "qrAlt": "QR-koodi laitteen yhdistämiseksi tähän Bragnaniin",
+    "install": "bragnan-ohjelmaa ei ole vielä sillä tietokoneella? Oppaassa kerrotaan, miten se asennetaan Linuxissa ja macOS:ssä.",
     "server": "Palvelin",
     "code": "Kertakäyttökoodi",
     "copyCode": "Kopioi koodi",
@@ -4156,6 +4182,7 @@
         "ok": "Koodi suoritetaan gVisor-hiekkalaatikossa ilman verkkoa.",
         "container": "Koodi suoritetaan tavallisissa säiliöissä ilman gVisoria, koska BRAGNAN_SANDBOX_RUNTIME=runc määrää niin. Ne jakavat isännän ytimen: asenna gVisor (install.sh install --sandbox) ja poista tuo rivi.",
         "engine": "Hiekkalaatikon ohjain vastaa, mutta sen säiliömoottori ei vastaa. Koodi ei voi toimia, ennen kuin se vastaa.",
+        "stuck": "Hiekkalaatikon ohjain vastaa, mutta siinä ei käynnisty mitään: avustaja ei voi suorittaa koodia eikä avata sivua selaimessaan. Hiekkalaatikkopalvelun loki kertoo miksi; usein syynä on gVisor tai liian vähän muistia. Bragnan yrittää uudelleen itsekseen muutaman minuutin välein.",
         "unreachable": "Hiekkalaatikon ohjain ei vastaa osoitteessaan. Koodi ei voi toimia, ennen kuin se vastaa.",
         "off": "Koodihiekkalaatikkoa ei ole määritetty; avustaja ei voi suorittaa koodia.",
         "browser": "Selaintyökalut ovat päällä, mutta hiekkalaatikon ohjaimella ei ole selainta: aseta BRAGNAN_SANDBOX_BROWSER_IMAGE hiekkalaatikkopalveluun.",
@@ -4996,6 +5023,10 @@
         "title": "Suunnittele 3D-osa",
         "description": "Suunnittelee parametrisen 3D-osan CadQuerylla ja vie STEP- ja STL-tiedostoja tulostettavaksi tai työstettäväksi."
       },
+      "physics-simulation": {
+        "title": "Fysiikan simulointi",
+        "description": "Simuloi liikkuvia, putoavia ja koskettavia esineitä ja koneita MuJoCon avulla ja näyttää tuloksen 3D-kohtauksena, jota voi toistaa."
+      },
       "picture-maker": {
         "title": "Luo kuva",
         "description": "Luo kuvan, joka vastaa mielikuvaasi."
@@ -5691,6 +5722,535 @@
     "resetDo": "Tyhjennä verstas",
     "from": "{source} · {when}"
   },
+  "training": {
+    "title": "Koulutus",
+    "intro": "Kouluta oma pieni malli yhdellä taulukollasi ennustamaan yhtä sen sarakkeista: kuka lähtee, mihin hintaan asunto vuokrataan, kuinka kauan korjaus kestää.",
+    "honest": "Malli löytää, mikä yleensä liittyy toisiinsa taulukossasi. Se ei tiedä miksi, ja sen oppima saattaa lakata olemasta totta.",
+    "new": "Kouluta malli",
+    "none": "Ei vielä mallia. Laita taulukko (CSV) Tiedostoihin, kouluta sitten malli täällä tai kysy avustajaltasi.",
+    "all": "Kaikki mallit",
+    "foresees": "Ennustaa “{target}” tiedostosta {file}",
+    "oneAtATime": "Yksi malli kerrallaan: odota koulutettavaa mallia tai pysäytä se.",
+    "stop": "Pysäytä",
+    "step": "Vaihe {part} / {parts}.",
+    "leave": "Voit poistua tältä sivulta: sinulle ilmoitetaan, kun se on valmis.",
+    "openModel": "Avaa se Tiedostoissa",
+    "download": "Lataa",
+    "onnx": "ONNX-tiedosto: muutkin ohjelmat voivat käyttää sitä.",
+    "rename": "Nimeä",
+    "renameFirst": "Kirjoita ensin toinen nimi.",
+    "status": {
+      "queued": "Odottaa",
+      "training": "Koulutetaan",
+      "ready": "Valmis",
+      "failed": "Ei valmistunut",
+      "stopped": "Pysäytetty"
+    },
+    "statusInfo": {
+      "queued": "Se alkaa heti, kun palvelin pystyy.",
+      "training": "Palvelin kokeilee useita menetelmiä taulukollasi. Se kestää muutaman minuutin.",
+      "ready": "Mallia voidaan käyttää.",
+      "failed": "Mallia ei voitu tehdä. Avaa se nähdäksesi miksi.",
+      "stopped": "Pysäytit sen ennen loppua. Mitään ei säilytetty."
+    },
+    "better": {
+      "yes": {
+        "short": "Parempi kuin arvaus",
+        "title": "Malli toimii paremmin kuin arvaus",
+        "info": "Riveillä, joita se ei ole koskaan nähnyt, se on oikeassa useammin tai lähempänä kuin aina tavanomaisen vastauksen antaminen."
+      },
+      "unsure": {
+        "short": "Ei varma",
+        "title": "Kukaan ei voi sanoa, toimiiko se paremmin kuin arvaus",
+        "info": "Ero arvaukseen on liian pieni näin monelle riville. Useammat rivit tai muut sarakkeet voivat ratkaista asian."
+      },
+      "no": {
+        "short": "Ei parempi kuin arvaus",
+        "title": "Malli ei toimi paremmin kuin arvaus",
+        "info": "Taulukko ei sisällä sitä, mitä tarvitaan tämän sarakkeen ennustamiseen. Älä luota sen vastauksiin."
+      }
+    },
+    "missing": {
+      "workshop": {
+        "title": "Verstas on pois päältä",
+        "how": "Mallit koulutetaan verstaassa, erillään tämän palvelimen muusta osasta."
+      },
+      "kit": {
+        "title": "Koneoppimispakettia ei ole asennettu",
+        "how": "Se sisältää ohjelmat, jotka kouluttavat malleja. Ylläpitäjä asentaa sen kerran kaikille."
+      },
+      "kitUpdate": {
+        "title": "Koneoppimispaketti tarvitsee päivityksen",
+        "how": "Täällä asennettu versio on vanhempi kuin koulutus. Ylläpitäjä päivittää sen."
+      },
+      "open": "Avaa sen asetukset",
+      "ask": "Kysy ylläpitäjiltä",
+      "asked": "Ylläpitäjillä on pyyntösi.",
+      "note": "Koneoppimispaketti, jolla koulutetaan malli taulukosta.",
+      "waiting": "Aikaisempi pyyntösi toisesta sarjasta odottaa ylläpitäjää. Kysy uudelleen, kun he ovat vastanneet."
+    },
+    "form": {
+      "table": "Taulukko",
+      "tableHelp": "Tiedostojen CSV-tiedosto, jonka ensimmäisellä rivillä on sarakkeiden nimet. Taulukkolaskenta voidaan tallentaa CSV-muodossa.",
+      "tablePlaceholder": "Valitse tiedosto",
+      "looking": "Etsitään Tiedostoista…",
+      "noTable": "Tiedostoissa ei ole CSV-tiedostoa tällä nimellä.",
+      "reading": "Luetaan sen sarakkeita…",
+      "target": "Mitä ennustetaan",
+      "targetHelp": "Sarake, jonka arvon haluat tietää uusille riveille.",
+      "columnPlaceholder": "Valitse sarake",
+      "goal": "Vastaus on",
+      "goals": {
+        "category": "Yksi muutamasta arvosta",
+        "number": "Luku"
+      },
+      "goalHelp": {
+        "category": "Esimerkiksi kyllä tai ei, tai asiakastyyppi.",
+        "number": "Esimerkiksi hinta, kesto tai määrä."
+      },
+      "order": "Kunkin rivin päivämäärä (valinnainen)",
+      "orderHelp": "Ennustaaksesi myöhempää: malli oppii vanhimmista riveistä ja sitä arvioidaan uusimmilla.",
+      "orderNone": "Rivien järjestyksellä ei ole väliä",
+      "ignore": "Sarakkeet, jotka jätetään pois (valinnainen)",
+      "ignoreHelp": "Erityisesti ne, joita et vielä tietäisi kysymyshetkellä: ne paljastavat vastauksen.",
+      "name": "Nimi",
+      "people": "Jos vastaus koskee ihmisiä, jonkun on päätettävä: malli toistaa menneisyyden epäoikeudenmukaisuudet.",
+      "start": "Kouluta",
+      "needsTarget": "Valitse taulukko ja mitä ennustetaan.",
+      "needsName": "Anna sille nimi."
+    },
+    "report": {
+      "title": "Mitä se on arvoinen",
+      "intro": "Mitattuna {count, plural, one {# rivillä} other {# riveillä}}, joita malli ei koskaan nähnyt.",
+      "measure": "Mittari",
+      "model": "Malli",
+      "guess": "Arvaus",
+      "guessIs": {
+        "category": "Arvaus antaa aina yleisimmän arvon.",
+        "number": "Arvaus antaa aina keskimmäisen arvon."
+      },
+      "byTime": "Sivuun jätetyt rivit ovat uusimpia sarakkeen “{column}” mukaan.",
+      "atRandom": "Ne valittiin satunnaisesti ennen kaikkea muuta; malli oppi {count, plural, one {# muusta rivistä} other {# muusta rivistä}}."
+    },
+    "measures": {
+      "balanced": {
+        "name": "Oikeat vastaukset, arvo arvolta",
+        "about": "Jokainen arvo lasketaan samalla painolla, jopa harvinainen."
+      },
+      "accuracy": {
+        "name": "Oikeat vastaukset",
+        "about": "Kaikista riveistä. Harhaanjohtava, kun yksi arvo on paljon yleisempi."
+      },
+      "f1": {
+        "name": "F1-pisteet",
+        "about": "Tasapainottaa puuttuvat ja väärin annetut arvot."
+      },
+      "mean_error": {
+        "name": "Keskimääräinen virhe",
+        "about": "Kuinka kaukana vastaus on todellisesta arvosta keskimäärin."
+      },
+      "large_errors": {
+        "name": "Virhe, suuret ensin",
+        "about": "Sama, jossa suuri virhe painaa enemmän."
+      },
+      "explained": {
+        "name": "Selitetyt erot",
+        "about": "Niiden rivien välisten erojen osuus, jotka malli selittää (R²)."
+      }
+    },
+    "notes": {
+      "few_rows": "{count, plural, one {Vain # rivi} other {Vain # riviä}} opittavaksi: nämä mittarit ovat karkeita.",
+      "first_rows": "Taulukko on pitkä: {count, plural, one {ensimmäinen # rivi} other {ensimmäiset # riviä}} käytettiin.",
+      "rare_values": "Liian harvinaiset arvot oppimiseen jätettiin pois: {values}.",
+      "too_good": "Tämä on epäilyttävän hyvä. “{values}” saattaa paljastaa vastauksen, esimerkiksi jos se täytetään jälkikäteen. Kouluta uudelleen ilman sitä, jos näin on."
+    },
+    "matters": {
+      "title": "Mikä merkitsee eniten",
+      "intro": "Mihin malli luottaa. Se ei ole syy: sen muuttaminen ei muuta vastausta todellisessa elämässä."
+    },
+    "confusion": {
+      "title": "Missä se on väärässä",
+      "intro": "Jokainen rivi on todellinen arvo, jokainen sarake mitä malli sanoi. Oikeat vastaukset ovat diagonaalilla.",
+      "corner": "Todellinen arvo"
+    },
+    "pairs": {
+      "title": "Vastaukset ja todelliset arvot",
+      "intro": "Jokainen piste on rivi, jota malli ei koskaan nähnyt. Viivalla vastaus on oikein.",
+      "label": "{count, plural, one {# rivi} other {# riviä}} välillä {low} ja {high}: todellinen arvo vasemmalta oikealle, vastaus alhaalta ylös.",
+      "axis": "Todellinen arvo"
+    },
+    "how": {
+      "title": "Miten se tehtiin",
+      "intro": "Bragnan kokeili näitä menetelmiä oppimiseen käytetyillä riveillä ja piti parasta.",
+      "kept": "säilytetty",
+      "tooSlow": "liian hidas tälle palvelimelle",
+      "columns": "Opittu: {names}.",
+      "leftOut": "Pois jätetyt sarakkeet",
+      "left": "{name}: {why}"
+    },
+    "methods": {
+      "linear": "Lineaarinen malli",
+      "forest": "Satunnaismetsä",
+      "boosting": "Gradienttitehostus"
+    },
+    "leftOut": {
+      "asked": "jätetty pois, kuten pyysit",
+      "empty": "tyhjä",
+      "constant": "aina sama arvo",
+      "identifier": "kertoo vain, mikä rivi se on",
+      "text": "vapaa teksti"
+    },
+    "kinds": {
+      "number": "Luku",
+      "date": "Vuosi-kuukausi-päivä",
+      "category": "Arvo"
+    },
+    "use": {
+      "title": "Kysy siltä",
+      "intro": "Anna mitä tiedät: se minkä jätät tyhjäksi tekee vastauksesta epävarmemman.",
+      "ask": "Kysy",
+      "needsValue": "Anna vähintään yksi arvo.",
+      "more": "{count, plural, one {Näytä # lisäsarake} other {Näytä # lisäsaraketta}}",
+      "table": "Tai koko taulukolle",
+      "tableHelp": "CSV-tiedosto, jossa on samat sarakkeet. Kopio vastauksineen tallennetaan Tiedostot-kansioon.",
+      "askTable": "Kysy taulukkoa",
+      "needsTable": "Valitse taulukko.",
+      "answers": "Vastaukset",
+      "typed": "Kirjoitettu tähän",
+      "working": "Malli vastaa…",
+      "openResult": "Avaa taulukko",
+      "missing": "Ei annettu: {names}.",
+      "rows": "{count, plural, one {# rivi vastattu} other {# riviä vastattu}} yhteensä."
+    },
+    "reasons": {
+      "unreadable": "Tämä ei ole taulukko, jota Bragnan osaa lukea: se vaatii CSV-tiedoston, jonka ensimmäisellä rivillä on sarakkeiden nimet.",
+      "same_names": "Kahdella sarakkeella on sama nimi. Nimeä toinen uudelleen.",
+      "too_large": "Tämä taulukko on liian suuri koulutettavaksi täällä. Pidä vähemmän rivejä tai sarakkeita.",
+      "unknown_column": "Tämä sarake ei ole enää taulukossa. Valitse taulukko uudelleen.",
+      "no_target": "Saraketta, jota ennustetaan, ei ole enää taulukossa.",
+      "target_not_a_number": "Ennustettava sarake ei koostu numeroista. Valitse \"Yksi muutamasta arvosta\".",
+      "too_few_rows": "Liian harvalla rivillä on arvo, josta oppia. Muutama sata on hyvä alku.",
+      "target_constant": "Ennustettavalla sarakkeella on aina sama arvo: ei ole mitään ennustettavaa.",
+      "target_changes": "Viimeisimmillä riveillä ei ole samoja arvoja kuin vanhimmilla. Kouluta ilman päivämäärää tai ryhmittele arvot.",
+      "too_many_values": "Ennustettavalla sarakkeella on liian monta eri arvoa. Ryhmittele ne tai ennusta lukua.",
+      "too_many_columns": "Taulukossa on liian monta saraketta. Jätä joitakin pois.",
+      "no_column": "Yhtään saraketta ei ole jäljellä oppimista varten: muut ovat tyhjiä, aina samoja tai nimeävät vain rivit.",
+      "no_known_column": "Tässä taulukossa ei ole yhtäkään saraketta, jonka malli tuntee.",
+      "too_slow": "Se vie enemmän aikaa tai muistia kuin tämä palvelin sallii. Pidä vähemmän rivejä tai sarakkeita.",
+      "file_gone": "Taulukkoa ei enää ole Tiedostoissa.",
+      "model_gone": "Mallin tiedostoa ei enää ole Tiedostoissa: sitä ei voi enää käyttää. Sen raportti jää.",
+      "no_workshop": "Verstasta tai sen koneoppimispakettia ei enää ole.",
+      "no_space": "Tulosta ei voitu tallentaa Tiedostoihin. Tilasi saattaa olla täynnä.",
+      "unavailable": "Koodihiekkalaatikko ei vastannut. Yritä myöhemmin uudelleen.",
+      "empty": "Anna vähintään yksi arvo.",
+      "crashed": "Harjoitusohjelma pysähtyi odottamatta. Yritä uudelleen tai vähemmillä sarakkeilla."
+    },
+    "delete": {
+      "title": "Poista tämä harjoitus",
+      "intro": "Sen raportti ja vastaukset poistuvat. Malli ja sen luomat taulukot jäävät Tiedostoihin.",
+      "confirm": "Poistetaanko “{name}” ja sen raportti? Mallin tiedosto jää Tiedostoihin.",
+      "do": "Poista"
+    }
+  },
+  "teaching": {
+    "title": "Pienille malleille opetettu tehtävä",
+    "intro": "Opeta pienelle mallille yksi tarkka tehtävä, joka tehdään aina samalla tavalla: vastaa omalla tyylilläsi, lajittele viestit, muuta muistiinpanot kiinteään muotoon. Isompi malli kirjoittaa esimerkit, sinä luet ne, sitten palvelu kouluttaa pienen mallin.",
+    "new": "Opeta mallille tehtävä",
+    "none": "Ei vielä yhtään. Usein taito riittää, eikä se maksa mitään: opeta pieni malli, kun sama tehtävä toistuu tuhansia kertoja.",
+    "looking": "Tutkitaan, mitä tämä palvelin voi tehdä…",
+    "oneAtATime": "Yksi kerrallaan: odota, että yksi menee loppuun, tai pysäytä se.",
+    "noService": {
+      "title": "Koulutuspalvelua ei ole määritetty",
+      "admin": "Määritä Together AI, tai oma LocalAI, jossa on grafiikkakortti, Yhdistetyt palvelut -osiossa. Siihen asti esimerkkejä voidaan kirjoittaa ja ladata.",
+      "member": "Ylläpitäjä määrittää yhden kaikille Hallinta-osiossa. Siihen asti esimerkkejä voidaan kirjoittaa ja ladata.",
+      "open": "Avaa Yhdistetyt palvelut"
+    },
+    "status": {
+      "writing": "Kirjoitetaan",
+      "review": "Luettavana",
+      "sending": "Lähetetään",
+      "training": "Koulutetaan",
+      "ready": "Valmis",
+      "failed": "Ei valmistunut",
+      "stopped": "Pysäytetty"
+    },
+    "statusInfo": {
+      "writing": "Päämallisi kirjoittaa esimerkkejä, muutaman kerrallaan. Sen vastaukset lasketaan käyttöösi.",
+      "review": "Esimerkit odottavat sinua. Mitään ei lähetetä ennen kuin päätät.",
+      "sending": "Palvelu tarkistaa esimerkit ja ilmoittaa hintansa. Koulutus alkaa vain, jos se on rajasi alapuolella.",
+      "training": "Palvelu kouluttaa mallia. Se kestää muutamasta minuutista muutamaan tuntiin.",
+      "ready": "Mallia voidaan käyttää palvelussa, joka koulutti sen.",
+      "failed": "Se päättyi ilman mallia. Avaa se nähdäksesi miksi.",
+      "stopped": "Pysäytit sen. Esimerkit ovat edelleen täällä."
+    },
+    "stop": "Pysäytä",
+    "task": "Mitä sen täytyy tehdä",
+    "written": "{done} / {count} esimerkkiä kirjoitettu.",
+    "leave": "Voit poistua tältä sivulta: sinulle ilmoitetaan, kun se on valmis.",
+    "said": "Palvelu sanoi: {words}",
+    "price": "Palvelun ilmoittama hinta: {price}.",
+    "yourLimit": "Rajasi: {limit}.",
+    "teacher": "Kirjoittanut {model}.",
+    "teacherTerms": "Joidenkin mallien ehdot kieltävät toisen mallin kouluttamisen niiden kirjoittamalla sisällöllä: lue ne ennen kuin käytät tulosta muuhun kuin omaan käyttöösi.",
+    "form": {
+      "task": "Mitä sen täytyy tehdä?",
+      "taskHelp": "Kuten kertoisit ihmiselle: mitä se saa, mitä se vastaa, sävy, pituus, mitä sen täytyy kieltäytyä. Ei henkilötietoja.",
+      "taskExample": "Saat viestin polkupyöräliikkeen asiakkaalta. Vastaa kahdella tai kolmella ystävällisellä lauseella. Kun tilausnumero puuttuu, kysy sitä.",
+      "name": "Nimi",
+      "nameExample": "Vastauksia asiakkaille",
+      "examples": "Kirjoitettavat esimerkit",
+      "examplesHelp": "Välillä {$examplesMin} - {$examplesMax}. Noin viisikymmentä näyttää sävyn tai muodon; enemmän kattaa enemmän tapauksia.",
+      "next": "Päämallisi kirjoittaa ne, mikä lasketaan käyttöösi. Luet ne ennen kuin mitään lähetetään.",
+      "start": "Kirjoita esimerkit",
+      "needsTask": "Kerro, mitä sen täytyy tehdä.",
+      "needsName": "Anna sille nimi."
+    },
+    "examples": {
+      "title": "Esimerkit",
+      "intro": "Pieni malli kopioi ne: niiden sävyn, pituuden ja virheet. Lue ne, korjaa ne, jätä huonot pois.",
+      "count": "{count, plural, one {# esimerkki} other {# esimerkkiä}}",
+      "none": "Ei vielä esimerkkiä.",
+      "notFound": "Yksikään esimerkki ei sisällä näitä sanoja.",
+      "search": "Hae esimerkeistä",
+      "pages": "Esimerkkien sivut",
+      "add": "Lisää esimerkki",
+      "edit": "Korjaa esimerkki",
+      "correct": "Korjaa",
+      "more": "Kirjoita lisää",
+      "moreCount": "Kuinka monta lisää",
+      "moreHelp": "Päämallisi kirjoittaa ne, erilaisia kuin olemassa olevat. Se lasketaan käyttöösi.",
+      "moreDo": "Kirjoita ne",
+      "needsCount": "Kerro kuinka monta.",
+      "download": "Lataa",
+      "wait": "Odota loppua tai pysäytä se muuttaaksesi esimerkkejä.",
+      "full": "Esimerkkejä on {$examplesMax}, suurin mahdollinen määrä.",
+      "question": "Mitä se saa",
+      "questionHelp": "Kuten se todella saapuisi, virheet mukaan lukien.",
+      "answer": "Oikea vastaus",
+      "answerHelp": "Täsmälleen kuten se pitäisi antaa.",
+      "needsBoth": "Kirjoita molemmat.",
+      "taken": "Toinen esimerkki saa saman.",
+      "leaveOut": "Jätä pois",
+      "takeBack": "Ota takaisin",
+      "leftOut": "Jätetty pois",
+      "leftOutInfo": "Se jää tänne eikä sitä lähetetä.",
+      "yours": "Oma",
+      "yoursInfo": "Sinä kirjoitit tämän esimerkin."
+    },
+    "services": {
+      "together": {
+        "name": "Together AI",
+        "about": "Yritys Yhdysvalloissa: esimerkit lähtevät tältä palvelimelta. Harjoittelu laskutetaan siltä, joka ylläpitää tätä palvelinta, vähintään {$trainingMinUsd} dollaria."
+      },
+      "localai": {
+        "name": "LocalAI",
+        "about": "Palvelin, jonka ylläpitäjänne valitsivat, näytönohjaimella. Mitään ei laskuteta."
+      }
+    },
+    "send": {
+      "title": "Kouluta mallia",
+      "intro": "Yllä säilytetyt esimerkit, joissa kerrotaan mitä mallin tulee tehdä, lähetetään valitsemaasi palveluun. Mitään muuta ei lähetetä.",
+      "none": "Koulutuspalvelua ei ole määritetty. Esimerkit voidaan ladata ja käyttää muualla.",
+      "service": "Palvelu",
+      "base": "Pieni malli, josta aloittaa",
+      "baseHelp": "Pienimmät maksavat vähiten kouluttaa ja ajaa, ja ne riittävät usein yhteen tehtävään.",
+      "baseAny": "Yksi näistä, tai minkä tahansa muun Hugging Face -mallin nimi, kirjoitettuna omistaja/nimi. Suurempi malli tarvitsee suuremman näytönohjaimen.",
+      "limit": "Enimmäiskustannus Yhdysvaltain dollareissa",
+      "limitHelp": "Palvelu kertoo hintansa ensin, eikä mikään ala yli rajasi. Kaikki täällä yhdessä voivat vielä käyttää {left} tässä kuussa. Mallin ajaminen sen jälkeen laskutetaan erikseen.",
+      "untriedTitle": "Ei vielä vahvistettu oikealla tilillä",
+      "untried": "Tämä on rakennettu näiden palveluiden dokumentaation perusteella ja testattu korvaavaa vastaan. Jos jokin menee pieleen oikean palvelun kanssa, kerro siitä Bragnan-projektille.",
+      "do": "Lähetä ja kouluta",
+      "confirm": "Lähetä {count, plural, one {# esimerkki} other {# esimerkkiä}} palveluun {service} ja kouluta malli?",
+      "confirmBilled": "Lähetä {count, plural, one {# esimerkki} other {# esimerkkiä}} palveluun {service} ja kouluta malli enintään {limit}?",
+      "needsExamples": "Vähintään {$examplesMin} esimerkkiä tarvitaan. Säilytetty nyt: {count}.",
+      "needsBase": "Valitse pieni malli.",
+      "needsLimit": "Anna vähintään {$trainingMinUsd} dollarin raja."
+    },
+    "result": {
+      "title": "Käytä mallia",
+      "together": "Se on sen palvelimen Together AI -tilillä, joka tätä palvelinta ylläpitää. Käyttääkseen sitä he aloittavat sille oman päätepisteen siellä, jota laskutetaan minuutin välein sen ollessa käynnissä, ja lisäävät sen sitten hallintaan, malleihin.",
+      "localai": "Se on LocalAI-palvelimella, joka koulutti sen. Tämän palvelimen ylläpitäjä lisää kyseisen palvelimen hallintaan, malleihin, ja valitsee sitten mallin tällä nimellä.",
+      "model": "Mallin nimi",
+      "instructions": "Sille annettavat ohjeet",
+      "instructionsHelp": "Se oppi näillä sanoilla: anna ne uudelleen joka kerta, ennen kuin se vastaa."
+    },
+    "delete": {
+      "title": "Poista se",
+      "intro": "Esimerkkeineen. Malli jää sen kouluttaneeseen palveluun.",
+      "confirm": "Poistetaanko “{name}” ja sen esimerkit?",
+      "do": "Poista",
+      "wait": "Pysäytä se ensin."
+    },
+    "reasons": {
+      "no_model": "Yhtään tekoälymallia ei ole vielä yhdistetty. Lisää palveluntarjoaja kohtaan Oma Bragnan, Mallit, ja kirjoita sitten esimerkit.",
+      "no_tools": "Päämallisi ei voi käyttää työkaluja, joten se ei voi tallentaa esimerkkejä. Valitse toinen kohdasta Oma Bragnan, Mallit.",
+      "halted": "Avustajat on pysäytetty tällä palvelimella. Kirjoita esimerkit, kun ne ovat taas käytössä.",
+      "budget": "Kulutusraja pysäytti kirjoittamisen. Täällä olevat esimerkit on jo kirjoitettu.",
+      "few": "Malli ei löytänyt mitään uutta kirjoitettavaa. Kerro lisää tehtävästä tai lisää omia esimerkkejä.",
+      "teacher_failed": "Päämallisi ei vastannut odotetulla tavalla. Kirjoita loput myöhemmin tai toisella mallilla.",
+      "service_gone": "Koulutuspalvelua ei ole enää määritetty tälle palvelimelle.",
+      "unavailable": "Koulutuspalvelu ei vastannut liian pitkään. Jos koulutus oli käynnissä, tarkista tilisi siellä ennen uudelleenlähetystä.",
+      "key_refused": "Koulutuspalvelu hylkäsi tämän palvelimen avaimen. Ylläpitäjä tarkistaa sen kohdasta Yhdistetyt palvelut.",
+      "no_credit": "Tämän palvelimen tilillä ei ole jäljellä saldoa koulutuspalvelussa. Ylläpitäjä lisää sitä sinne.",
+      "no_addons": "Tämä LocalAI ei voi kouluttaa malleja: sen lisäosat ovat pois päältä tai sillä ei ole koulutuslisäosaa.",
+      "refused": "Koulutuspalvelu kieltäytyi.",
+      "odd_answer": "Koulutuspalvelu antoi vastauksen, jota Bragnan ei ymmärrä. Tarkista tilisi siellä ennen uudelleenlähetystä.",
+      "examples_refused": "Koulutuspalvelu hylkäsi esimerkit.",
+      "no_price": "Koulutuspalvelu ei voinut kertoa hintaa, joten mitään ei aloitettu.",
+      "too_dear": "Hinta ylittää rajoituksesi, joten mitään ei aloitettu. Nosta rajaa, jätä esimerkkejä pois tai valitse pienempi malli.",
+      "month_full": "Tällä koulutuksella kaikki täällä yhdessä ylittäisivät tämän palvelimen kuukausirajan. Mitään ei aloitettu. Ylläpitäjä voi nostaa sitä kohdassa Yhdistetyt palvelut.",
+      "training_failed": "Koulutus epäonnistui palvelussa.",
+      "not_cancelled": "Se pysäytettiin täällä, mutta palvelu ei vahvistanut sitä. Tarkista tilisi siellä: koulutus saattaa vielä jatkua ja siitä veloitetaan."
+    }
+  },
+  "robots": {
+    "title": "Robotit simulaatiossa",
+    "intro": "Simuloitu robotti oppii kokeilemalla: se muuttaa hieman liikkeitään, pitää sen, mikä menee pidemmälle, ja aloittaa tuhansia kertoja uudelleen. Kaikki tapahtuu tällä palvelimella.",
+    "honest": "Se on tarkoitettu löytämiseen ja opettamiseen. Robotti, joka toimii simulaatiossa, ei välttämättä toimi sen ulkopuolella, eikä Bragnan ohjaa yhtäkään oikeaa robottia.",
+    "new": "Kouluta robotti",
+    "none": "Ei vielä robotteja. Tangon tasapainottaminen on hyvä alku: se kestää muutaman minuutin.",
+    "looking": "Tarkastellaan, mitä tämä palvelin voi tehdä…",
+    "oneAtATime": "Yksi robotti kerrallaan: odota oppivaa tai pysäytä se.",
+    "stop": "Pysäytä",
+    "step": "Vaihe {part}/{parts}. {count, plural, one {Noin # minuutti yhteensä.} other {Noin # minuuttia yhteensä.}}",
+    "leave": "Voit poistua tältä sivulta: sinulle ilmoitetaan, kun se on valmis.",
+    "variedSaid": "Se oppii maailmoissa, jotka eroavat hieman toisistaan joka kerta.",
+    "status": {
+      "queued": "Odottaa",
+      "training": "Oppii",
+      "ready": "Valmis",
+      "failed": "Ei valmistunut",
+      "stopped": "Pysäytetty"
+    },
+    "statusInfo": {
+      "queued": "Se alkaa heti, kun palvelin pystyy.",
+      "training": "Se yrittää uudelleen ja uudelleen, useita yrityksiä kerrallaan.",
+      "ready": "Se on lopettanut oppimisen. Avaa se katsoaksesi sitä.",
+      "failed": "Se ei voinut lopettaa oppimista. Avaa se nähdäksesi miksi.",
+      "stopped": "Pysäytit sen ennen loppua. Mitään ei säilytetty."
+    },
+    "tasks": {
+      "balance": {
+        "name": "Tasapainota tankoa",
+        "level": "Helppo",
+        "about": "Kärry liikkuu vasemmalle ja oikealle pitääkseen sauvan pystyssä."
+      },
+      "swim": {
+        "name": "Ui",
+        "level": "Helppo",
+        "about": "Kolme peräkkäistä lenkkiä taipuu kahdesta nivelestään liikkuakseen eteenpäin."
+      },
+      "run": {
+        "name": "Juokse kahdella jalalla",
+        "level": "Keskitaso",
+        "about": "Pitkä vartalo, jossa on etujalka ja takajalka, juoksee eteenpäin. Se ei voi kaatua sivuttain."
+      },
+      "hop": {
+        "name": "Hyppää yhdellä jalalla",
+        "level": "Vaikea",
+        "about": "Yksi jalka, jossa on jalkaterä, hyppii eteenpäin kaatumatta. Se ei voi kaatua sivuttain."
+      },
+      "walk": {
+        "name": "Kävele kahdella jalalla",
+        "level": "Vaikea",
+        "about": "Kaksi jalkaa kävelee eteenpäin kaatumatta. Se ei voi kaatua sivuttain."
+      }
+    },
+    "form": {
+      "task": "Mitä sen on opittava",
+      "minutes": "Kuinka kauan se oppii",
+      "minutesHelp": "Se käyttää tämän palvelimen prosessoreita sillä aikaa. Vaikeimmat tarvitsevat pisimpään.",
+      "count": "{count, plural, one {# minuutti} other {# minuuttia}}",
+      "varied": "Maailmoissa, jotka eroavat hieman",
+      "variedHelp": "Massat, kitka ja nivelet muuttuvat jokaisella yrityksellä. Se oppii hitaammin, ja toimii paremmin, kun jokin ei ole odotetulla tavalla.",
+      "name": "Nimi (valinnainen)",
+      "start": "Aloita oppiminen"
+    },
+    "missing": {
+      "workshop": {
+        "title": "Verstas on pois päältä",
+        "how": "Robotit oppivat verstassa, erillään tämän palvelimen muusta toiminnasta."
+      },
+      "kit": {
+        "title": "Fysiikka- ja robottisarjaa ei ole asennettu",
+        "how": "Se sisältää simulaattorin. Ylläpitäjä asentaa sen kerran kaikille."
+      },
+      "note": "Fysiikka- ja robottisarja, jotta robotti voi oppia simulaatiossa."
+    },
+    "better": {
+      "yes": {
+        "short": "Se oppi",
+        "title": "Se suoriutuu paremmin kuin robotti, joka ei tee mitään",
+        "info": "Kokeissa, joita se ei koskaan tehnyt, useimmat menivät pidemmälle kuin sama robotti, kun se ei liiku."
+      },
+      "unsure": {
+        "short": "Ei varmaa",
+        "title": "Kukaan ei voi sanoa, tekeekö se paremmin kuin robotti, joka ei tee mitään",
+        "info": "Jotkut kokeet onnistuvat ja toiset eivät. Enemmän aikaa voi ratkaista asian."
+      },
+      "no": {
+        "short": "Se ei oppinut",
+        "title": "Se ei tee paremmin kuin robotti, joka ei tee mitään",
+        "info": "Anna sille enemmän aikaa tai aloita helpommalla tehtävällä."
+      }
+    },
+    "holds": {
+      "yes": {
+        "title": "Se toimii hieman erilaisissa maailmoissa",
+        "info": "Muilla massoilla, kitkalla ja nivelillä se suoriutuu suunnilleen yhtä hyvin."
+      },
+      "partly": {
+        "title": "Se suoriutuu huonommin hieman erilaisissa maailmoissa",
+        "info": "Muilla massoilla, kitkalla ja nivelillä se menettää suuren osan kyvyistään. Oppiminen erilaisissa maailmoissa voi auttaa."
+      },
+      "no": {
+        "title": "Se epäonnistuu hieman erilaisissa maailmoissa",
+        "info": "Se oppi tämän yhden maailman ulkoa. Simulaation ulkopuolella mikään ei ole koskaan täsmälleen odotetunlaista."
+      }
+    },
+    "watch": {
+      "title": "Katso sitä",
+      "intro": "Tavallisen yrityksen ensimmäiset sekunnit, ei sen paras eikä huonoin.",
+      "gone": "Kohtaus ei ole enää Tiedostoissa.",
+      "open": "Avaa se Tiedostoissa",
+      "learned": "Lataa mitä se oppi",
+      "learnedInfo": "Taulukko numeroista ja sen käyttöohjeet tekstinä. Se ohjaa tätä robottia samassa simulaattorissa, Gymnasiumissa, eikä missään muualla."
+    },
+    "worth": {
+      "title": "Mikä sen arvo on",
+      "intro": "{count, plural, one {Mitattuna # yrityksessä, jota se ei koskaan tehnyt.} other {Mitattuna # yrityksissä, joita se ei koskaan tehnyt. Keskimmäinen on annettu.}}",
+      "robot": "Robotti",
+      "metres": "Etäisyys",
+      "seconds": "Aika",
+      "fell": "Kaatumiset",
+      "nothing": "Tekemättä mitään",
+      "trained": "Oppimisen jälkeen",
+      "changed": "Oppimisen jälkeen hieman erilaisissa maailmoissa",
+      "of": "{count} / {all}",
+      "longest": "Yritys kestää enintään {time}.",
+      "tries": "{count, plural, one {Se oppi # yrityksessä.} other {Se oppi # yrityksissä.}}"
+    },
+    "curve": {
+      "title": "Miten se oppi",
+      "seconds": "Kuinka kauan se piti tankoa pystyssä oppiessaan. Ajoittainen lasku on normaalia.",
+      "metres": "Kuinka pitkälle se pääsi oppiessaan. Ajoittainen lasku on normaalia.",
+      "label": "Välillä {low} – {high} ajassa {time}",
+      "best": "Paras: {value}"
+    },
+    "delete": {
+      "title": "Poista se",
+      "intro": "Raporttinsa kanssa. Sen kohtaus ja oppimansa jäävät Tiedostoihin.",
+      "confirm": "Poistetaanko “{name}” ja sen raportti?",
+      "do": "Poista"
+    },
+    "reasons": {
+      "crashed": "Ohjelma pysähtyi kertomatta miksi. Yritä uudelleen tai ilmoita ylläpitäjille.",
+      "too_slow": "Se käytti enemmän muistia kuin tämä palvelin sallii.",
+      "no_workshop": "Verstasta tai fysiikka- ja robottisarjaa ei enää ole.",
+      "no_space": "Tulosta ei voitu tallentaa Tiedostoihin: tilasi saattaa olla täynnä.",
+      "unavailable": "Hiekkalaatikko ei vastannut. Yritä myöhemmin uudelleen."
+    }
+  },
   "mcp": {
     "title": "MCP-palvelimet",
     "intro": "Yhdistä työkaluja muista sovelluksista, jotka puhuvat Model Context Protocol -protokollaa. Avustajasi voi käyttää niitä kuin omiaan, samoilla käyttöoikeuksilla.",
@@ -6081,7 +6641,8 @@
       "trip": "Mitä minun pitäisi valmistella ennen Lissabonin matkaa?",
       "garden": "Tee yhteenveto puutarhaprojektin tilanteesta.",
       "week": "Mitkä tehtävät erääntyvät tällä viikolla?",
-      "budget": "Paljonko Lissabonin matka maksaa riippuen siitä, kuka tulee?"
+      "budget": "Paljonko Lissabonin matka maksaa riippuen siitä, kuka tulee?",
+      "orbits": "Näytä minulle, miten Maa ja Kuu liikkuvat Auringon ympäri."
     },
     "plan": {
       "recall": {
@@ -6119,6 +6680,14 @@
       "chart": "Mihin rahat menevät",
       "sharing": "Mitä kukin maksaa ryhmäkoon mukaan",
       "question": "Mikä hotelli kannattaa pitää mielessä?"
+    },
+    "orbits": {
+      "intro": "Tässä on koko vuosi nopeutettuna: paina toistoa ja vedä kohtaus nähdäksesi sen toiselta puolelta.",
+      "title": "Yksi vuosi Auringon ympäri",
+      "sun": "Aurinko",
+      "earth": "Maa",
+      "moon": "Kuu",
+      "scale": "Koot ja etäisyydet <b>eivät ole mittakaavassa</b>: todellisilla mitoilla Maa olisi liian pieni nähtäväksi."
     },
     "offlineReply": "Offline-testimalli (yhtään tekoälypalvelua ei ole yhdistetty): Vastaanotettu viestisi “{request}”. Yhdistä mallipalvelu kohdassa Oma Bragnan <arrow></arrow> Mallit saadaksesi oikeita vastauksia.",
     "install": "Asenna Bragnan",
@@ -6395,6 +6964,7 @@
     "save": "Tarkista ja tallenna"
   },
   "server": {
+    "open": "Avaa Palvelin asentaaksesi sen",
     "manager": {
       "none": "Tässä asennuksessa ei ole hallinnoijaa: jokainen näistä osista lisätään komennolla, joka suoritetaan palvelimella siinä kansiossa, johon Bragnan on asennettu (/opt/bragnan, ellet valinnut toista).",
       "silent": "Hallinnoija ei vastaa. Tarkista, että sen säiliö toimii tällä komennolla palvelimella siinä kansiossa, johon Bragnan on asennettu:",
@@ -6520,8 +7090,7 @@
         "going_back": "Se ei käynnistynyt: palataan edelliseen versioon"
       },
       "mainDomain": "Tee {domain} pääverkkotunnukseksi"
-    },
-    "open": "Avaa Palvelin asentaaksesi sen"
+    }
   },
   "avatar": {
     "change": "Vaihda kuva",
@@ -7746,13 +8315,18 @@
       "workshop_files": "Verstaan tiedostot",
       "workshop_install": "Asenna ohjelmisto verstaaseen",
       "workshop_manage": "Hallinnoi verstasta",
+      "train_model": "Harjoita mallia taulukolla",
+      "ask_trained_model": "Kysy harjoitetulta mallilta",
+      "trainings": "Harjoitetut mallit",
       "workshop_run": "Työskentele verstaassa",
       "workshop_run_online": "Työskentele verstaassa internetyhteydellä",
       "workshop_batch": "Suorita sarja verstassa",
       "research_mode": "Syvätutkimus",
       "share_progress": "Jaa edistyminen",
       "about_bragnan": "Katso, mitä Bragnan osaa tehdä",
-      "change_instance_setting": "Muuta instanssin asetusta"
+      "change_instance_setting": "Muuta instanssin asetusta",
+      "teach_model": "Opeta pienelle mallille tehtävä",
+      "train_robot": "Kouluta robottia simulaatiossa"
     },
     "about": {
       "addresses_create": "Luo aliaksen tai väliaikaisen osoitteen, joka toimittaa sinulle.",
@@ -7856,13 +8430,18 @@
       "workshop_files": "Kopioi tiedostoja Tiedostot-osion ja verstaasi välillä.",
       "workshop_install": "Asentaa ohjelmiston verstaaseesi, jossa se pysyy.",
       "workshop_manage": "Näyttää, mitä verstaaseesi on asennettu, poistaa asennuksia, tallentaa sen tai palauttaa sen ennalleen.",
+      "train_model": "Harjoittaa pienen mallin yhdellä taulukostasi ennustamaan yhtä sen sarakkeista.",
+      "ask_trained_model": "Kysyy harjoittamaltasi mallilta muutamalle riville tai koko taulukolle.",
+      "trainings": "Listaa harjoittamasi mallit, näyttää niiden raportit, nimeää uudelleen, pysäyttää tai poistaa ne.",
       "workshop_run": "Suorittaa komentoja verstaassasi, johon on asennettu ohjelmisto, offline-tilassa.",
       "workshop_run_online": "Suorittaa komentoja verstaassasi, jotka voivat myös tavoittaa internetin.",
       "workshop_batch": "Suorittaa saman komennon monille arvoille kerralla verstassasi, offline-tilassa, ja kerää tulokset taulukkoon.",
       "research_mode": "Ottaa syvätutkimuksen käyttöön tai pois päältä pyynnölle, perusteluineen.",
       "share_progress": "Kertoo sinulle, miten pitkä pyyntö sujuu, sen työskennellessä.",
       "about_bragnan": "Tietää, mitä Bragnan tarjoaa täällä, ja antaa sinulle tien siihen.",
-      "change_instance_setting": "Muuttaa asetusta kaikille tässä Bragnanissa, kun ylläpitäjä hyväksyy."
+      "change_instance_setting": "Muuttaa asetusta kaikille tässä Bragnanissa, kun ylläpitäjä hyväksyy.",
+      "teach_model": "Sisältää esimerkkejä, jotka on kirjoitettu opettamaan pienelle mallille yksi tehtävä, ja kertoo missä kukin on.",
+      "train_robot": "Sisältää simuloidun robotin, joka oppii yrittämällä, ja kertoo kuinka hyvin se pärjää."
     },
     "details": {
       "addresses_create": "Luo osoitteen tämän palvelimen verkkotunnuksella, joka toimittaa viestit pääosoitteeseesi: aliaksen haluamallasi nimellä tai tilapäisen osoitteen satunnaisella nimellä, esimerkiksi rekisteröitymistä varten. Tilapäinen osoite lakkaa vastaanottamasta viestejä annetun ajan jälkeen, yhdestä tunnista {$addressDays} päivään. Hyväksyt jokaisen osoitteen ennen sen luomista.",
@@ -7966,13 +8545,18 @@
       "workshop_files": "Kopioi yhden tiedostosi verstaaseesi, jotta siellä oleva ohjelmisto voi käsitellä sitä, tallentaa tuloksen verstaasta Tiedostot-osiossasi tai listaa, mitä verstaassa on. Tiedostojasi ei koskaan avata verstaaseen kokonaisuudessaan: jokainen tiedosto kopioidaan nimellä, enintään {$workshopCopyMb} Mt. Se ei kysy sinulta ensin.",
       "workshop_install": "Asentaa työkaluja ja kirjastoja PyPI:stä (Python), npm:stä (Node.js) tai conda-forgesta (ohjelmat kuten ffmpeg tai pandoc) verstaaseesi, jossa ne pysyvät seuraavaa kertaa varten. Se kysyy sinulta ensin tarkoilla nimillä: kuka tahansa voi julkaista paketin näissä paikoissa. Mitään ei asenneta itse palvelimelle, mikään ei toimi sen ylläpitäjänä, ja asennus tavoittaa vain nämä paikat. Verstas tallennetaan ennen asennusta, jotta voit palata takaisin.",
       "workshop_manage": "Näyttää, mitä verstaaseesi on asennettu ja kuinka paljon tilaa se vie, poistaa ohjelmistoja ja tallentaa verstaan (kolme viimeisintä säilytetään) kysymättä. Sen palauttaminen ennalleen kysyy sinulta ensin: mitä siellä on sen jälkeen tehty, menetetään. Tyhjentäminen kysyy joka kerta: kaikki siinä oleva poistetaan pysyvästi, mukaan lukien sen tallennetut kopiot.",
+      "train_model": "Lukee taulukon (CSV) Tiedostoistasi ja harjoittaa mallin, joka ennustaa nimeämäsi sarakkeen ilman kysymistä. Se toimii verstaassa, erillään tästä palvelimesta ja ilman internetiä, yksi malli kerrallaan, muutaman minuutin ajan. Se pitää rivejä syrjään kertoakseen rehellisesti, mitä malli on arvoinen. Malli tallennetaan Tiedostoihisi.",
+      "ask_trained_model": "Antaa rivejä tai taulukon Tiedostoistasi harjoittamallesi mallille ilman kysymistä. Taulukon vastaukset tallennetaan Tiedostoihisi kopiona; itse taulukkoa ei muuteta. Mikään ei poistu tältä palvelimelta.",
+      "trainings": "Listaa harjoittamasi mallit, lukee niiden raportit, nimeää ne uudelleen ja pysäyttää parhaillaan harjoitettavan ilman kysymistä. Harjoituksen poistaminen kysyy ensin: sen raportti ja vastaukset poistetaan pysyvästi. Mallin tiedosto jää Tiedostoihin.",
       "workshop_run": "Suorittaa komentoja verstaassasi: tila, joka säilyy pyynnöstä toiseen, ja johon on asennettu ohjelmisto. Sillä ei ole internetiä, ei pääsyä tiedostoihisi paitsi niihin, jotka on kopioitu sinne, eikä pääsyä palvelimelle tai holviisi. Mikään ei jatka toimintaansa komennon päätyttyä. Se ei kysy sinulta ensin, koska mikään, mitä se tekee, ei voi poistua verstaasta.",
       "workshop_run_online": "Suorittaa komentoja verstaassasi, jotka voivat myös tavoittaa internetin, mutta vain ne sivustot, jotka ylläpitäjä sallii: esimerkiksi projektin tai tiedoston lataamiseksi. Se kysyy sinulta ensin, koska verstaassa oleva voisi sitten poistua sieltä.",
       "workshop_batch": "Suorittaa yhden komennon kerran jokaiselle arvojoukolle (parametrien pyyhkäisy, sama analyysi monille tiedostoille, simulaation variaatiot), useita kerralla palvelimen prosessoreilla, ja näyttää tulokset taulukossa. Kuten itse verstas, sillä ei ole internetyhteyttä eikä pääsyä tiedostoihisi paitsi niihin, jotka on kopioitu sisään, palvelimelle tai holviisi. Sarja pysähtyy enintään viiden minuutin kuluttua. Se ei kysy ensin lupaasi, koska mikään, mitä se tekee, ei voi poistua verstasta.",
       "research_mode": "Antaa työn alla olevalle pyynnölle syvätutkimuksen rajat, kun se osoittautuu suuremmaksi kuin miltä näytti, ja kertoo miksi: syy on pyynnön tiedoissa. Vain itse aloittamallesi pyynnölle, jos roolisi sisältää syvätutkimuksen ja instanssi antaa Bragnanin käynnistää sen. Kun otat sen pois päältä, Bragnan ei voi kytkeä sitä takaisin päälle. Se ei vaikuta mihinkään muuhun.",
       "share_progress": "Syvätutkimuksen aikana lähettää sinulle lyhyen viestin tähän mennessä löydetystä: sovelluksessa ja siinä chat-sovelluksessa, josta pyyntö tuli. Enintään yksi minuutissa. Se ei vaikuta mihinkään muuhun.",
       "about_bragnan": "Se lukee listan siitä, mitä Bragnan tekee: mikä on valmista, mikä on pois päältä tai ei ole määritetty, mitä et ole vielä yhdistänyt ja mitä roolisi ei salli. Se ei muuta mitään eikä näe mitään tiliesi sisällöstä.",
-      "change_instance_setting": "Ylläpitäjille: tiedostokoot, tila henkilöä kohden, säilytysaika, kirjautumisen kestot, pyyntöjen rajoitukset, mallin uudelleenyritykset ja oppiminen. Se kysyy joka kerta, jokaisessa tilassa, nykyisen ja uuden arvon kanssa. Se, mikä vaatii salasanasi tai avaimen (kirjautuminen, verkko, luottamus, palvelut, keskustelusovellukset), ei koskaan muutu keskustelusta: se antaa sinulle linkin näyttöön. Jokainen muutos on tarkastuslokiin."
+      "change_instance_setting": "Ylläpitäjille: tiedostokoot, tila henkilöä kohden, säilytysaika, kirjautumisen kestot, pyyntöjen rajoitukset, mallin uudelleenyritykset ja oppiminen. Se kysyy joka kerta, jokaisessa tilassa, nykyisen ja uuden arvon kanssa. Se, mikä vaatii salasanasi tai avaimen (kirjautuminen, verkko, luottamus, palvelut, keskustelusovellukset), ei koskaan muutu keskustelusta: se antaa sinulle linkin näyttöön. Jokainen muutos on tarkastuslokiin.",
+      "teach_model": "Avustaja antaa päämallisi kirjoittaa esimerkit, mikä lasketaan käyttöösi, ja kertoo kun ne ovat luettavissa. Se ei voi lukea niitä puolestasi, valita palvelua tai sen hintaa, tai lähettää mitään: vain sinä teet sen mallin sivulla.",
+      "train_robot": "Robottia simuloidaan tällä palvelimella, internetittömässä verstaassa, {$robotMinutes} – {$robotMostMinutes} minuuttia, yksi kerrallaan. Tulos, kohtaus ja numerotaulukko, menee Tiedostoihisi. Se ei ohjaa oikeaa robottia."
     }
   },
   "notFound": {
@@ -8661,6 +9245,32 @@
         "openalex_keyHint": "Ilmainen, OpenAlex-tililtäsi.",
         "semantic_scholar_key": "Semantic Scholar API -avain",
         "semantic_scholar_keyHint": "Ilmainen, pyydetään Semantic Scholar -verkkosivustolla; se on vain tälle instanssille."
+      },
+      "together": {
+        "name": "Together AI, pienten mallien kouluttamiseen",
+        "about": "Kouluttaa pieniä malleja esimerkeillä, jotka ihmiset kirjoittivat tai lukivat. Esimerkit lähetetään tälle yritykselle Yhdysvaltoihin, ja jokainen koulutus veloitetaan tililtäsi siellä.",
+        "open": "Avaa Together AI",
+        "steps": [
+          "Luo together.ai:ssa tili, lisää luottoa ja luo API-avain.",
+          "Anna avain tähän, ja enimmäismäärä, jonka kaikkien koulutukset saavat maksaa yhteensä 30 päivän aikana. Jokainen henkilö antaa myös rajan jokaiselle koulutukselle, eikä mikään ala kummankaan yläpuolella.",
+          "Koulutetun mallin ajaminen laskutetaan erikseen, minuutin tarkkuudella, omistetussa päätepisteessä, jonka käynnistät ja pysäytät Together AI:ssa."
+        ],
+        "api_key": "API-avain",
+        "api_keyHint": "Se menee vain Together AI:lle.",
+        "monthly_usd": "Enimmäismäärä kaikille 30 päivän aikana, Yhdysvaltain dollareissa",
+        "monthly_usdHint": "Tämän palvelimen koulutusten ilmoitetut hinnat, poistetut mukaan lukien."
+      },
+      "tuning_localai": {
+        "name": "LocalAI, joka kouluttaa pieniä malleja",
+        "about": "Oma LocalAI-palvelimesi, jossa on näytönohjain. Bragnanin asentama ei voi kouluttaa: sen lisäosat pysyvät pois päältä turvallisuussyistä.",
+        "steps": [
+          "Tietokoneella, jossa on näytönohjain, käynnistä LocalAI lisäosat päällä ja koulutuslisäosa (trl) asennettuna. Pidä se omassa verkossasi.",
+          "Anna sen osoite tähän, ja avain jos se pyytää sellaista."
+        ],
+        "server_url": "Palvelimen osoite",
+        "server_urlHint": "Esimerkiksi http://gpu.home:8080. Se voi olla omassa verkossasi.",
+        "api_key": "API-avain",
+        "api_keyHint": "Vain jos tämä LocalAI pyytää sellaista."
       }
     },
     "amounts": {
@@ -9106,6 +9716,7 @@
       "r": "R",
       "ml": "Koneoppiminen",
       "cad": "3D ja CAD",
+      "simulation": "Fysiikka ja robotit",
       "cfd": "Virtaussimulaatio",
       "chemistry": "Kemia ja materiaalit",
       "biology": "Biologia",
@@ -9123,6 +9734,7 @@
       "r": "R-kieli tidyverse-, data.table- ja R Markdown -pakettien, sekamallien (lme4) ja elinaika-analyysin kanssa.",
       "ml": "Mallien koulutus ja arviointi: scikit-learn, XGBoost, LightGBM ja PyTorch prosessorilla.",
       "cad": "Parametriset osat tallennettuna STEP- ja STL-muodossa CadQueryllä, ja verkot Gmsh:llä, trimesh:llä ja meshio:lla.",
+      "simulation": "Liikkuvien ja koskettavien esineiden, koneiden ja robottien simulaatioita MuJoCon avulla, ja mitä robotti oppii niissä, käyttäen Gymnasiumia ja PyTorchia prosessorilla.",
       "cfd": "Virtaussimulaatio OpenFOAM:lla, verkot Gmsh:llä, tulokset luetaan PyVistalla. Vain x86-prosessoreille.",
       "chemistry": "Molekyylit ja materiaalit: RDKit, Open Babel, ASE ja pymatgen.",
       "biology": "Sekvenssit, linjaukset ja variantit: Biopython, scikit-bio, pysam, samtools, bcftools ja minimap2.",

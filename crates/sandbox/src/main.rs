@@ -348,6 +348,10 @@ async fn start() -> Result<(), String> {
     let listener = tokio::net::TcpListener::bind(&bind)
         .await
         .map_err(|e| format!("binding {bind}: {e}"))?;
+    let trying = {
+        let c = controller.clone();
+        tokio::spawn(async move { runner::keep_trying(&c.docker, &c.settings).await })
+    };
     let served = axum::serve(
         listener,
         router(controller.clone()).into_make_service_with_connect_info::<std::net::SocketAddr>(),
@@ -355,6 +359,7 @@ async fn start() -> Result<(), String> {
     .with_graceful_shutdown(shutdown())
     .await
     .map_err(|e| e.to_string());
+    trying.abort();
     // Programs, browsers and workshops stop with the controller.
     controller
         .workshops

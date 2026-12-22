@@ -18,6 +18,7 @@ use std::sync::{Arc, Mutex};
 use bragnan_memory::embed::{EmbedKind, Embedder, cosine};
 use bragnan_providers::{ChatMessage, Part};
 
+use crate::tools::browser;
 use crate::tools::builtin::FIND_TOOLS;
 use crate::tools::features::REQUEST;
 use crate::tools::skills::{IMPROVE_SKILL, USE_SKILL};
@@ -25,9 +26,11 @@ use crate::tools::{Registry, ToolDef};
 
 /// At most this many tools are offered at once (discovered ones come on top). The core tools count: one
 /// more of them takes a place from the tools chosen for the request, unless this grows with it.
-pub const MAX_OFFERED: usize = 14;
+pub const MAX_OFFERED: usize = 16;
 /// Tools returned by one `find_tools` search.
 pub const FOUND_PER_SEARCH: usize = 4;
+/// What an open page is used with ([`discovered`]).
+const PAGE_TOOLS: &str = "browser_read, browser_act";
 pub(crate) const FOUND_PREFIX: &str = "Tools now available: ";
 
 /// Tool description vectors per embedding model, computed once per process.
@@ -183,8 +186,8 @@ fn names(text: &str, name: &str) -> bool {
     })
 }
 
-/// Tools that `find_tools` made available earlier in the run, or a feature turned on for it
-/// (`request_feature`, ADR-0091).
+/// Tools that `find_tools` made available earlier in the run, a feature turned on for it
+/// (`request_feature`, ADR-0091), or the use of another one: a page that was opened is there to be read.
 pub fn discovered(transcript: &[ChatMessage]) -> BTreeSet<String> {
     transcript
         .iter()
@@ -202,6 +205,11 @@ pub fn discovered(transcript: &[ChatMessage]) -> BTreeSet<String> {
                 is_error: false,
                 ..
             } if name == USE_SKILL => Some(IMPROVE_SKILL),
+            Part::ToolResult {
+                name,
+                is_error: false,
+                ..
+            } if name == browser::OPEN => Some(PAGE_TOOLS),
             _ => None,
         })
         .flat_map(|line| line.trim_end_matches('.').split(", "))
@@ -318,6 +326,23 @@ mod tests {
         let s = select(&r, "hello", None, &VectorCache::default(), MAX_OFFERED).await;
         assert_eq!(s.len(), 4);
         assert!(!s.contains(FIND_TOOLS), "no discovery when nothing is hidden");
+    }
+
+    #[test]
+    fn a_page_that_was_opened_can_be_read() {
+        let opened = |is_error| {
+            discovered(&[ChatMessage {
+                role: Role::User,
+                parts: vec![Part::ToolResult {
+                    call_id: "c".into(),
+                    name: browser::OPEN.into(),
+                    content: "Opened https://example.com/.".into(),
+                    is_error,
+                }],
+            }])
+        };
+        assert!(opened(false).contains(browser::READ) && opened(false).contains(browser::ACT));
+        assert!(opened(true).is_empty());
     }
 
     #[tokio::test]

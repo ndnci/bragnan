@@ -4,9 +4,9 @@
 
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
-use std::sync::Arc;
+use std::{sync::Arc, time::Duration};
 
-use axum::{Router, body::Body};
+use axum::{Json, Router, body::Body, routing::get};
 use bragnan_api::{AppState, router};
 use bragnan_core::config::Config;
 use bragnan_db::{Db, Scope, sqlx, testing::fresh_db};
@@ -59,6 +59,10 @@ impl Instance {
 
 /// An instance with a sandbox's address, where nothing answers.
 async fn instance() -> Instance {
+    instance_with("http://127.0.0.1:9".into()).await
+}
+
+async fn instance_with(sandbox: String) -> Instance {
     let db = fresh_db().await;
     let storage = std::env::temp_dir().join(format!("bragnan-kits-{}", Uuid::now_v7()));
     let cfg = Config::from_lookup(move |k| match k {
@@ -66,7 +70,7 @@ async fn instance() -> Instance {
         "BRAGNAN_PUBLIC_URL" => Some("http://localhost:3000".into()),
         "DATABASE_URL" => Some("postgres://unused".into()),
         "BRAGNAN_STORAGE_DIR" => Some(storage.to_string_lossy().into_owned()),
-        "BRAGNAN_SANDBOX_URL" => Some("http://127.0.0.1:9".into()),
+        "BRAGNAN_SANDBOX_URL" => Some(sandbox.clone()),
         "BRAGNAN_SANDBOX_TOKEN" => Some(bragnan_sandbox::testing::TOKEN.to_owned()),
         _ => None,
     })
@@ -179,4 +183,28 @@ async fn administrators_ask_for_kits_once_the_workshop_is_on() {
         actions,
         ["admin.kits.install", "admin.kits.install", "admin.kits.remove"]
     );
+}
+
+/// Installing a kit keeps the disk busy, and measuring the kits then takes minutes: the screen
+/// opens all the same, without the free space.
+#[tokio::test]
+async fn a_controller_slow_to_measure_the_disk_does_not_hold_the_screen() {
+    let health = json!({ "engine": true, "isolation": "gvisor", "free_slots": 1, "workshop": true,
+                         "workshop_image": { "state": "ready" } });
+    let controller = Router::new()
+        .route("/healthz", get(move || async move { Json(health) }))
+        .route("/v1/kits/space", get(std::future::pending::<StatusCode>));
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = listener.local_addr().unwrap();
+    tokio::spawn(async move { axum::serve(listener, controller).await.unwrap() });
+    let i = instance_with(format!("http://{address}")).await;
+
+    let asked = i.ask("GET", "/admin/kits", Value::Null);
+    let (s, v) = tokio::time::timeout(Duration::from_secs(20), asked)
+        .await
+        .expect("answers without the measure");
+    assert_eq!(s, StatusCode::OK);
+    assert_eq!(v["workshop"]["ready"], json!(true));
+    assert_eq!(v["free_bytes"], Value::Null);
+    assert!(!v["kits"].as_array().unwrap().is_empty());
 }

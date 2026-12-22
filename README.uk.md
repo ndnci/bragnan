@@ -1,0 +1,255 @@
+<!-- from b6e8d801cbc9 -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
+    <img src="docs/assets/brand/wordmark-light.png" alt="Bragnan — Ваш власний інтелект" width="520">
+  </picture>
+</p>
+
+<p align="center">
+  <strong>Не черговий чат-бот. Ваш власний інтелект.</strong><br>
+  Приватний асистент із пам'яттю, файлами, завданнями, поштою, голосом і додатками, який працює на вашому сервері з мовними моделями, які ви обираєте.
+</p>
+
+<!-- languages -->
+<p align="center">
+  <a href="README.md">English</a> ·
+  <a href="README.fr.md">Français</a> ·
+  <a href="README.es.md">Español</a> ·
+  <a href="README.it.md">Italiano</a> ·
+  <a href="README.de.md">Deutsch</a> ·
+  <a href="README.nl.md">Nederlands</a> ·
+  <a href="README.pt.md">Português</a> ·
+  <a href="README.sv.md">Svenska</a> ·
+  <a href="README.da.md">Dansk</a> ·
+  <a href="README.nb.md">Norsk bokmål</a> ·
+  <a href="README.fi.md">Suomi</a> ·
+  <a href="README.zh.md">中文</a> ·
+  <a href="README.ja.md">日本語</a> ·
+  <a href="README.ko.md">한국어</a> ·
+  <a href="README.ar.md">العربية</a> ·
+  <a href="README.hi.md">हिन्दी</a> ·
+  <a href="README.az.md">Azərbaycan</a> ·
+  <a href="README.hy.md">Հայերեն</a> ·
+  <a href="README.ka.md">ქართული</a> ·
+  <a href="README.tr.md">Türkçe</a> ·
+  <a href="README.ru.md">Русский</a> ·
+  <strong>Українська</strong>
+</p>
+<!-- /languages -->
+
+<p align="center">
+  <a href="https://github.com/ndnci/bragnan/actions/workflows/ci.yml"><img src="https://github.com/ndnci/bragnan/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/ndnci/bragnan/releases"><img src="https://img.shields.io/github/v/release/ndnci/bragnan?include_prereleases&color=6d4fd8" alt="Реліз"></a>
+  <a href="https://github.com/ndnci/bragnan/pkgs/container/bragnan-server"><img src="https://img.shields.io/badge/ghcr.io-ndnci%2Fbragnan--server-6d4fd8" alt="Контейнерні образи"></a>
+  <a href="https://docs.bragnan.com"><img src="https://img.shields.io/badge/docs-docs.bragnan.com-6d4fd8" alt="Документація"></a>
+  <a href="https://docs.bragnan.com/demo/"><img src="https://img.shields.io/badge/demo-try%20it-6d4fd8" alt="Спробувати демо"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-6d4fd8" alt="Ліцензія Apache-2.0"></a>
+</p>
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/presence-light.png" alt="Головний екран Bragnan" width="100%"></picture></a>
+</p>
+
+---
+
+Bragnan — це асистент, якого ви розміщуєте самостійно. Він пам'ятає те, що для вас важливо, працює з вашими файлами, завданнями, календарем і поштою, і запитує перед тим, як зробити щось, що має зовнішній вплив. Він працює на одному сервері Linux із Docker, зберігає ваші дані у вашій PostgreSQL та ваших томах, і спілкується з постачальниками моделей, яких ви підключаєте: хостинговими з вашими власними ключами або Ollama на вашому власному обладнанні. Він не надсилає нічого про вас або ваш екземпляр тим, хто його створює.
+
+<!-- from a87c3da18d78 -->
+## Швидкий старт
+
+**Спершу [спробуйте демо](https://docs.bragnan.com/demo/)** у своєму браузері: справжній інтерфейс із вигаданими даними, нічого встановлювати не потрібно.
+
+**Не хочете запускати сервер?** [Bragnan Cloud](https://www.bragnan.com) — це керований хостинг цього ж відкритого програмного забезпечення: встановлений, оновлений і з резервним копіюванням для вас. Саморозміщення залишається безкоштовним і повнофункціональним; нічого в цьому репозиторії не залежить від хостингової послуги.
+
+**Спробуйте однією командою** за допомогою Docker на будь-якій машині: PostgreSQL, API, worker і вебзастосунок в одному контейнері, все в одному томі.
+
+```sh
+docker run -d --name bragnan -p 127.0.0.1:3000:3000 -v bragnan-data:/data ghcr.io/ndnci/bragnan
+docker exec -it bragnan bragnan admin create --email you@example.org --name "Your name"
+```
+
+Потім відкрийте `http://localhost:3000`. Див. [Все в одному контейнері](docs/operations/all-in-one.md).
+
+**На сервері з вашим доменом і HTTPS:**
+
+```sh
+curl -fsSL https://get.bragnan.com | sudo bash
+```
+
+<details><summary>get.bragnan.com не відповідає?</summary>
+
+Той самий інсталятор, безпосередньо з останнього релізу на GitHub:
+
+```sh
+curl -fsSL https://github.com/ndnci/bragnan/releases/latest/download/install.sh | sudo bash
+```
+
+get.bragnan.com лише перенаправляє на цей файл, а інсталятор у будь-якому разі перевіряє себе за `SHA256SUMS` релізу.
+</details>
+
+Інсталятор запитує домен, перевіряє машину, пропонує встановити Docker, якщо його немає, встановлює поруч із тим, що вже там працює, отримує сертифікат, створює першого адміністратора і завершується адресою для відкриття. Краще перевірити перед запуском? [Посібник із встановлення](https://docs.bragnan.com/operations/install) показує, як спершу перевірити скрипт та його підпис, а також кожен параметр (`check` лише перевіряє; `--dry-run` показує, що буде зроблено).
+
+| | Один контейнер | Інсталятор |
+|---|---|---|
+| Потрібно | будь-який рушій контейнерів | Linux, Docker з Compose (пропонується) |
+| HTTPS | ваш проксі або платформа | Caddy або ваш проксі |
+| Пісочниця коду, браузер, голос | ні | так |
+| Служби посилено окремо | ні | так |
+
+Шаблони для **Coolify**, **Dokploy** та **OpenShip** знаходяться в [`deploy/platforms`](deploy/platforms): див. [посібник із платформ](docs/operations/platforms.md).
+
+У стані спокою чотири служби разом споживають близько 150 МіБ пам'яті; див. [Використання ресурсів](docs/operations/resources.md) для вимірювань у стані спокою та під навантаженням.
+
+<!-- from 1f497189a5c1 -->
+## Що це робить
+
+- **Пам'ять, яку ви бачите.** Те, що вона вивчає, зберігається за темами та проєктами із зазначенням джерела. Ви можете виправити, експортувати або змусити її забути; приватний режим зупиняє навчання.
+- **Робота з підтвердженням.** Завдання з дошкою та календарем, автоматизації за розкладом, за подіями або підписаними вебхуками, поштові скриньки, файли з версіями, посилання для обміну та редактор тексту й коду. Будь-що, що має зовнішній ефект (надсилання, видалення, витрати), чекає на ваше рішення.
+- **Будь-яка модель, реальні бюджети.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, шлюзи на кшталт OpenRouter та Vercel AI Gateway, десятки хостів відкритих моделей, будь-який OpenAI-сумісний сервер або Ollama. Резервні моделі, ціни, які ви встановлюєте, та ліміти витрат, що перевіряються в базі даних перед кожним викликом.
+- **Моделі, які ви навчаєте самі.** Невелика модель на одній із ваших таблиць, яка спершу каже, чи працює вона краще за випадковість; мовна модель, навчена одному завданню на прикладах, які ви виправили; робот, що вчиться ходити в симуляції. Усі три — з екрана або за запитом.
+- **Або моделі на вашому власному обладнанні.** Однією кнопкою адміністратор завантажує моделі, які працюють на сервері: текст, зображення, відео, музику, мовлення. Кожна показує, чи зможе ваша машина її запустити. Опціонально, і відсутні, доки ви не попросите.
+- **Кожен крок видимий.** Кожен запит — це запуск, кроки якого транслюються в реальному часі та залишаються в Activity у вигляді карти або хронології, із зазначенням моделі, токенів і вартості кожного.
+- **Сховище.** Логіни, ключі API, нотатки та одноразові коди, зашифровані ключем екземпляра, які використовуються асистентом через брокера, що ніколи не показує йому секрет.
+- **Пісочниця та браузер.** Код виконується в ізольованих контейнерах; браузер також працює там, і ви можете перехопити керування через прямий перегляд, щоб увійти в систему.
+- **Застосунки та MCP.** Підписані WebAssembly-застосунки з перевіреними дозволами та реєстрами, Rust SDK, застосунки, які асистент пише та тестує для вас, а також MCP-сервери через HTTP або stdio.
+- **Відповіді, які ви бачите та використовуєте.** Розташовані в картці з діаграмами, таблицями, мапами та схемами, а також повзунками, формами та варіантами вибору, які відповідають натисканням. Деталь, робот або симульований рух показуються в 3D, щоб їх можна було повертати та відтворювати. Запитуйте кілька речей одночасно: кожна тема має свою картку поруч зі сферою.
+- **Вона знає себе.** Запитайте, що вміє Bragnan: вона розповість, що готове, що вимкнено та як це отримати, а її відповіді ведуть до екранів застосунку. Адміністратори змінюють налаштування, просто запитавши.
+- **Вона вчиться на своїй роботі.** Після складного запиту вона зберігає те, що спрацювало, як навичку, і виправляє навичку, яка призвела до помилки. Зміни застосовуються самі або чекають на вас, як ви оберете, і будь-який попередній текст можна повернути.
+- **Глибоке дослідження в межах бюджету.** Вона шукає в інтернеті та наукових статтях, читає PDF та офісні документи, надсилає помічників паралельно та звітує по ходу; кожен запит може мати власний бюджет і час, які можна змінювати під час виконання. Наукові набори (дані, R, CAD, хімія, біологія…) дають її майстерні інструменти певної галузі.
+- **Ролі та автономність.** Ролі визначають, що кожна людина може робити та витрачати; три режими — від обережного до вільного — встановлюють, скільки асистент може робити без запиту, і все залишається налаштовуваним.
+- **Скрізь, де ви є.** Вебзастосунок, мобільний застосунок, розширення для браузера та команда для термінала, які підключаються безпосередньо до вашого екземпляра; 22 чат-застосунки, від Telegram, WhatsApp, Signal, Slack, Teams та Matrix до IRC, XMPP, LINE, Zalo, Feishu та DingTalk; сповіщення в ntfy, Gotify, Pushover або через ваш підписаний вебхук; голос у браузері або на сервері. 22 мови, від англійської до арабської, китайської та української.
+- **Створено для роботи.** Центр здоров'я, статистика, метрики Prometheus, підписані сповіщення про оновлення, зашифровані резервні копії та безпечне відновлення.
+
+<!-- from c365463f67ce -->
+## Скріншоти
+
+Справжні скріншоти свіжого демо-екземпляра з вигаданими даними, зроблені заново для кожного релізу (`make screenshots` локально). Вони відповідають вашій темі GitHub; натисніть на один, щоб відкрити його на повний екран.
+
+<table>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png" alt="Завдання на дошці"></picture></a><p align="center"><sub><b>Завдання</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-light.png">світла</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/tasks-dark.png">темна</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png" alt="Що знає агент"></picture></a><p align="center"><sub><b>Пам'ять</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-light.png">світла</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/memory-dark.png">темна</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png" alt="Активність: минулі запуски та їхні кроки"></picture></a><p align="center"><sub><b>Активність</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png">світла</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-dark.png">темна</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png" alt="Статистика: токени, запуски та витрати"></picture></a><p align="center"><sub><b>Статистика</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png">світла</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-dark.png">темна</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png" alt="Відповідь з повзунками, діаграмою та таблицею"></picture></a><p align="center"><sub><b>Відповіді для використання</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png">світла</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-dark.png">темна</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png" alt="Відповідь у 3D: Земля та Місяць навколо Сонця"></picture></a><p align="center"><sub><b>Відповіді у 3D</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png">світла</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-dark.png">темна</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png" alt="Деталі запиту: його план та дії"></picture></a><p align="center"><sub><b>Кожен крок запиту</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png">світла</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-dark.png">темна</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png" alt="Карта пам'яті"></picture></a><p align="center"><sub><b>Карта пам'яті</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png">світла</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-dark.png">темна</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png" alt="Навички, яких навчився асистент"></picture></a><p align="center"><sub><b>Чого він навчився</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png">світла</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-dark.png">темна</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png" alt="Робот, який навчився ходити в симуляції"></picture></a><p align="center"><sub><b>Моделі, які ви тренуєте</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png">світла</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-dark.png">темна</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png" alt="Файл, який редагується"></picture></a><p align="center"><sub><b>Файли для редагування</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png">світла</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png">темна</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png" alt="Три режими автономності"></picture></a><p align="center"><sub><b>Свобода на ваш розсуд</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png">світла</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png">темна</a></sub></p></td>
+  </tr>
+</table>
+
+<!-- from f75a4fbba842 -->
+## Як це поєднується
+
+```mermaid
+flowchart LR
+  subgraph clients[Clients]
+    web[Web app]
+    phone[Phone app]
+    ext[Browser extension]
+    cli[Terminal and scripts]
+  end
+  web -->|/api| api
+  phone -->|paired, bragnan/1| api
+  ext -->|paired, bragnan/1| api
+  cli -->|API token| api
+  api[bragnan-api<br/>REST, SSE, discovery] <--> db[(PostgreSQL<br/>row-level security, pgvector)]
+  worker[bragnan-worker<br/>runs, jobs, automations] <--> db
+  worker -->|egress guard| out[Model providers, mail,<br/>push, object storage]
+  worker --> sandbox[bragnan-sandbox<br/>one container per run]
+  worker --> voice[bragnan-voice<br/>speech, no route out]
+```
+
+Одна кодова база на Rust, побудована як кілька процесів навколо PostgreSQL — єдиної бази даних: API, воркер для довготривалих завдань, а також опціональні сервіси пісочниці та голосу. Орендарі та робочі простори розділені за допомогою захисту на рівні рядків у базі даних; кожен вихідний запит проходить через єдиний вихідний шлюз. Прочитайте [огляд архітектури](docs/architecture/overview.md) та [рішення](docs/architecture/adr/README.md).
+
+<!-- from 0afe5135f019 -->
+## Конфігурація
+
+Інсталятор записує `.env` поруч із `compose.yml` з випадковими секретами та адресою, яку ви вказали.
+Все інше є необов'язковим і може бути додано туди пізніше: OpenID Connect для єдиного входу, пісочниця коду, голос, ClamAV, Telegram. Кожен параметр
+описано в [`.env.example`](.env.example); секрети також можна передавати у вигляді файлів (`*_FILE`). Постачальники
+моделей, вихідна пошта, бюджети, сховище, люди та дозволи налаштовуються в додатку адміністратором.
+
+<!-- from 844b96714c27 -->
+## API та командний рядок
+
+Усе, що робить застосунок, відбувається через документований HTTP API за адресою `/api/v1`; кожен екземпляр надає
+свій OpenAPI-документ за адресою `/api/openapi.json`. Персональні API-токени дозволяють скриптам діяти від вашого імені:
+
+```sh
+curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
+```
+
+У терміналі вашого комп’ютера `bragnan` спілкується з вашим асистентом, надсилає йому те, що передає конвеєр, відповідає на його
+запитання та отримує доступ до ваших файлів, завдань і налаштувань:
+
+```sh
+journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
+```
+
+Див. [Bragnan у терміналі](docs/guide/terminal.md).
+
+Типізований TypeScript-клієнт знаходиться в [`packages/sdk`](packages/sdk). Команда `bragnan` всередині
+API-контейнера є іншою і охоплює те, що потрібно оператору: `doctor`, міграції, посилання для налаштування, облікові записи,
+фонові завдання, ротацію ключів. Див. [API](docs/reference/api.md) та
+[команду bragnan](docs/operations/cli.md).
+
+<!-- from a399e0c7781b -->
+## Усунення несправностей
+
+- `/opt/bragnan/install.sh status` показує служби, їхній стан і те, що виявив `bragnan doctor`.
+- Панель **Health** у застосунку перелічує кожну перевірку та що з нею робити.
+- `docker compose logs api worker` у каталозі встановлення показує, що повідомляють служби; секрети ніколи не з'являються в журналах.
+- `ERR_SSL_PROTOCOL_ERROR` одразу після встановлення: домен ще не вказує на сервер. Як тільки це станеться, `docker compose restart caddy` у каталозі встановлення негайно отримає сертифікат ([DNS записи](https://docs.bragnan.com/operations/install#dns-records)).
+- Загубили посилання для налаштування? `/opt/bragnan/install.sh setup-link` створить нове, доки ще не існує адміністратора.
+
+Більше у розділах [Health](docs/operations/health.md) та [Installing](docs/operations/install.md).
+
+<!-- from 86e12a0cd37b -->
+## Безпека та приватність
+
+Bragnan тримає ключі до вашої пошти, файлів і грошей, тому він побудований з оборонним підходом: інструменти, які за замовчуванням блокують дії, дозволи на будь-що, що впливає на зовнішнє середовище (якщо адміністратор не [залишає помічника вільним](docs/guide/autonomy.md)), захист на рівні рядків, вихідний шлюз для захисту від SSRF, конвертне шифрування секретів, відсутність Docker-сокета для API або воркера, а також опублікована [модель загроз](docs/security/threat-model.md). Будь ласка, повідомляйте про вразливості конфіденційно, як описано в [SECURITY.md](SECURITY.md).
+
+<!-- from e56f05a5f7cd -->
+## Документація
+
+**<https://docs.bragnan.com>**: встановлення, помічник налаштування, посібники для кожної
+навички, моделі та вартість, резервне копіювання та відновлення, сполучення пристроїв, написання застосунків, API, безпека
+та архітектура. Вихідні коди ви можете знайти в [`docs/`](docs); `make docs-dev` подає їх локально.
+
+<!-- from 0d743703ccfd -->
+## Долучення до розробки
+
+Ласкаво просимо: звіти про помилки, виправлення, переклади, документацію та застосунки. Почніть із
+[CONTRIBUTING.md](CONTRIBUTING.md); робочі навички для людей і програмних агентів наведено в
+[AGENTS.md](AGENTS.md).
+
+```sh
+make setup   # prerequisites, .env with random secrets, JS dependencies
+make dev     # PostgreSQL, then the API, the worker and the web app in watch mode (offline model)
+make dev-vm  # the same in a disposable VM, where real models are allowed
+make test    # Rust and JS tests
+```
+
+Справжні моделі працюють у режимі розробки лише всередині віртуальної машини, тому агент, який тестується, ніколи не діє на вашому власному комп'ютері: див. [Долучення до розробки](docs/contributing.md#real-models-the-dev-vm).
+
+<!-- from 71d533edd1da -->
+## Ліцензія
+
+Apache-2.0: див. [LICENSE](LICENSE) та [NOTICE](NOTICE). Назва та логотип охоплюються
+[політикою щодо торговельних марок](TRADEMARKS.md).

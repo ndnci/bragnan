@@ -11,6 +11,33 @@
   with the language models you choose.
 </p>
 
+<!-- languages -->
+<p align="center">
+  <strong>English</strong> ·
+  <a href="README.fr.md">Français</a> ·
+  <a href="README.es.md">Español</a> ·
+  <a href="README.it.md">Italiano</a> ·
+  <a href="README.de.md">Deutsch</a> ·
+  <a href="README.nl.md">Nederlands</a> ·
+  <a href="README.pt.md">Português</a> ·
+  <a href="README.sv.md">Svenska</a> ·
+  <a href="README.da.md">Dansk</a> ·
+  <a href="README.nb.md">Norsk bokmål</a> ·
+  <a href="README.fi.md">Suomi</a> ·
+  <a href="README.zh.md">中文</a> ·
+  <a href="README.ja.md">日本語</a> ·
+  <a href="README.ko.md">한국어</a> ·
+  <a href="README.ar.md">العربية</a> ·
+  <a href="README.hi.md">हिन्दी</a> ·
+  <a href="README.az.md">Azərbaycan</a> ·
+  <a href="README.hy.md">Հայերեն</a> ·
+  <a href="README.ka.md">ქართული</a> ·
+  <a href="README.tr.md">Türkçe</a> ·
+  <a href="README.ru.md">Русский</a> ·
+  <a href="README.uk.md">Українська</a>
+</p>
+<!-- /languages -->
+
 <p align="center">
   <a href="https://github.com/ndnci/bragnan/actions/workflows/ci.yml"><img src="https://github.com/ndnci/bragnan/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://github.com/ndnci/bragnan/releases"><img src="https://img.shields.io/github/v/release/ndnci/bragnan?include_prereleases&color=6d4fd8" alt="Release"></a>
@@ -30,7 +57,7 @@ Bragnan is an assistant you host yourself. It remembers what matters to you, wor
 files, tasks, calendar and mail, and asks before it does anything with an effect outside. It runs
 on one Linux server with Docker, keeps your data in your PostgreSQL and your volumes, and talks
 to the model providers you connect: hosted ones with your own keys, or Ollama on your own
-hardware. Nothing reports home.
+hardware. It sends nothing about you or your instance to the people who make it.
 
 ## Quick start
 
@@ -94,12 +121,15 @@ At rest the four services use about 150 MiB of memory together; see
 - **Memory you can see.** What it learns is filed under topics and projects, with where it came
   from. You correct it, export it or make it forget; private mode stops it from learning.
 - **Work, with approval.** Tasks with a board and a calendar, automations on a schedule, on
-  events or on signed webhooks, mail accounts, files with versions and share links. Anything
+  events or on signed webhooks, mail accounts, files with versions, share links and an editor for text and code. Anything
   with an effect outside (sending, deleting, spending) waits for your decision.
 - **Any model, real budgets.** OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Grok, gateways such as
   OpenRouter and Vercel AI Gateway, a dozen hosts of open models, any OpenAI-compatible server, or
   Ollama. Fallbacks between models, prices you set, and spending
   limits checked in the database before each call.
+- **Models you train yourself.** A small model on one of your tables, that says first whether it does
+  better than a guess; a language model taught one task from examples you corrected; a robot that
+  learns to walk in a simulation. All three from a screen, or by asking.
 - **Or models on your own hardware.** With a button, an administrator downloads models that run on the
   server: text, images, video, music, speech. Each says whether your machine can run it. Optional, and
   absent until you ask.
@@ -112,19 +142,22 @@ At rest the four services use about 150 MiB of memory together; see
 - **Apps and MCP.** Signed WebAssembly apps with reviewed permissions and registries, a Rust SDK,
   apps the assistant writes and tests for you, and MCP servers over HTTP or stdio.
 - **Answers you can see and use.** Laid out in a card, with charts, tables, maps and diagrams, and
-  sliders, forms and choices that answer with a press. Ask several things at once: each topic has
-  its card beside the sphere.
+  sliders, forms and choices that answer with a press. A part, a robot or a simulated movement shows in
+  3D, to turn around and play back. Ask several things at once: each topic has its card beside the
+  sphere.
+- **It knows itself.** Ask what Bragnan can do: it says what is ready, what is off and how to get it, and
+  its answers link to the screens of the app. Administrators change settings by asking.
 - **It learns from its work.** After a hard request it keeps what worked as a skill and corrects
-  the skill that led it wrong; you approve each change, or let it apply them, and can put any
-  earlier text back.
+  the skill that led it wrong. Changes apply by themselves or wait for you, as you choose, and any
+  earlier text can be put back.
 - **Deep research, within a budget.** It searches the web and scientific papers, reads PDF and
   office documents, sends helpers side by side and reports on the way; each request can have its
   own budget and time, changed while it runs. Science kits (data, R, CAD, chemistry, biology…)
   give its workshop the tools of a field.
 - **Roles and autonomy.** Roles say what each person may do and spend; three modes, from careful
   to free, set how much the assistant may do without asking, and everything stays adjustable.
-- **Everywhere you are.** The web app, a phone app and a browser extension, paired straight to
-  your instance; 22 chat apps, from Telegram, WhatsApp, Signal, Slack, Teams and Matrix to IRC,
+- **Everywhere you are.** The web app, a phone app, a browser extension and a command for your
+  terminal, paired straight to your instance; 22 chat apps, from Telegram, WhatsApp, Signal, Slack, Teams and Matrix to IRC,
   XMPP, LINE, Zalo, Feishu and DingTalk; notifications in ntfy, Gotify, Pushover or a signed
   webhook of yours; voice in the browser or on the server. In 22 languages, from English to Arabic,
   Chinese and Ukrainian.
@@ -145,6 +178,22 @@ Real screens of a fresh demo instance with fictional data, taken again by each r
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png" alt="Activity: past runs and their steps"></picture></a><p align="center"><sub><b>Activity</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/activity-dark.png">dark</a></sub></p></td>
     <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png" alt="Statistics: tokens, runs and costs"></picture></a><p align="center"><sub><b>Statistics</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/statistics-dark.png">dark</a></sub></p></td>
   </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png" alt="An answer with sliders, a chart and a table"></picture></a><p align="center"><sub><b>Answers to use</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/answer-dark.png">dark</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png" alt="An answer in 3D: the Earth and the Moon around the Sun"></picture></a><p align="center"><sub><b>Answers in 3D</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/scene-dark.png">dark</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png" alt="The details of a request: its plan and its actions"></picture></a><p align="center"><sub><b>Every step of a request</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/steps-dark.png">dark</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png" alt="The memory map"></picture></a><p align="center"><sub><b>The memory map</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/graph-dark.png">dark</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png" alt="Skills the assistant learned"></picture></a><p align="center"><sub><b>What it learned</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/skills-dark.png">dark</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png" alt="A robot that learned to walk in a simulation"></picture></a><p align="center"><sub><b>Models you train</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/training-dark.png">dark</a></sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png" alt="A file being edited"></picture></a><p align="center"><sub><b>Files to edit</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/editor-dark.png">dark</a></sub></p></td>
+    <td width="50%"><a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png"><img src="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png" alt="Three modes of autonomy"></picture></a><p align="center"><sub><b>As free as you decide</b> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-light.png">light</a> · <a href="https://raw.githubusercontent.com/ndnci/bragnan/screenshots/current/autonomy-dark.png">dark</a></sub></p></td>
+  </tr>
 </table>
 
 ## How it fits together
@@ -155,7 +204,7 @@ flowchart LR
     web[Web app]
     phone[Phone app]
     ext[Browser extension]
-    cli[Scripts and CLI]
+    cli[Terminal and scripts]
   end
   web -->|/api| api
   phone -->|paired, bragnan/1| api
@@ -190,8 +239,17 @@ its OpenAPI document at `/api/openapi.json`. Personal API tokens let scripts act
 curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
 ```
 
-The typed TypeScript client is in [`packages/sdk`](packages/sdk). The `bragnan` command, inside
-the API container, covers what an operator needs: `doctor`, migrations, setup links, accounts,
+From a terminal of your computer, `bragnan` talks to your assistant, sends it what a pipe gives, answers its
+questions, and reaches your files, tasks and settings:
+
+```sh
+journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
+```
+
+See [Bragnan in a terminal](docs/guide/terminal.md).
+
+The typed TypeScript client is in [`packages/sdk`](packages/sdk). The `bragnan` command inside
+the API container is another one, and covers what an operator needs: `doctor`, migrations, setup links, accounts,
 background jobs, key rotation. See [The API](docs/reference/api.md) and
 [The bragnan command](docs/operations/cli.md).
 

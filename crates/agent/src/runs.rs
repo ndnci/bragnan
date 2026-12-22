@@ -1,6 +1,8 @@
 //! Run lifecycle. API-side: `start` (user message → queued run + job, one transaction) and `cancel`.
 //! Worker-side: `begin`, `finish` and `cancel_requested`, always inside the run owner's scope (RLS).
 
+use std::collections::HashMap;
+
 use bragnan_core::access::Capability;
 use bragnan_core::config::{RequestLimits, RunLimits};
 use bragnan_core::error::{Error, ErrorKind};
@@ -646,6 +648,60 @@ pub async fn messages(tx: &mut Tx, conversation_id: Uuid, limit: i64) -> Result<
     .map_err(db_err)?;
     rows.reverse();
     Ok(rows)
+}
+
+/// What was said in a run's conversation up to its own request, oldest first. Later messages are other
+/// requests', even when this run starts or goes on after them; instructions given while it works reach
+/// the model through its transcript.
+pub async fn history(tx: &mut Tx, run: &Run, limit: i64) -> Result<Vec<Message>, Error> {
+    let mut rows = sqlx::query_as::<_, Message>(sqlx::AssertSqlSafe(format!(
+        "SELECT {MESSAGE_COLUMNS} FROM messages
+         WHERE conversation_id = $1 AND (run_id IS DISTINCT FROM $2 OR id = $3)
+           AND created_at <= coalesce((SELECT i.created_at FROM messages i WHERE i.id = $3), 'infinity')
+         ORDER BY created_at DESC, id DESC LIMIT $4"
+    )))
+    .bind(run.conversation_id)
+    .bind(run.id)
+    .bind(run.input_message_id)
+    .bind(limit)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    rows.reverse();
+    Ok(rows)
+}
+
+/// Why another request of the conversation has no answer.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Unanswered {
+    /// It is queued, working or waiting.
+    Working,
+    /// The person stopped it.
+    Stopped,
+}
+
+/// The other requests of a run's conversation that have no answer: neither is this one's to do.
+pub async fn unanswered(tx: &mut Tx, run: &Run) -> Result<HashMap<Uuid, Unanswered>, Error> {
+    let rows: Vec<(Uuid, bool)> = sqlx::query_as(
+        "SELECT id, status = 'cancelled' FROM runs
+         WHERE conversation_id = $1 AND id <> $2 AND status NOT IN ('succeeded', 'failed')",
+    )
+    .bind(run.conversation_id)
+    .bind(run.id)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    Ok(rows
+        .into_iter()
+        .map(|(id, stopped)| {
+            let why = if stopped {
+                Unanswered::Stopped
+            } else {
+                Unanswered::Working
+            };
+            (id, why)
+        })
+        .collect())
 }
 
 /// Schedules (or reschedules) the execution of a run. `key` makes the enqueue idempotent.

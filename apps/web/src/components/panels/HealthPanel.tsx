@@ -67,6 +67,7 @@ function variant(c: HealthCheck): string {
   if (c.id === "database" && c.status === "critical") return "pending" in f ? "pending" : "down";
   if (c.id === "worker" && c.status === "critical") return f.never ? "never" : "silent";
   if (c.id === "https" && c.status === "ok" && f.local && !f.https) return "local";
+  if (c.id === "code_sandbox" && c.status === "warning" && f.starts === false) return "stuck";
   if (c.id === "code_sandbox" && c.status === "warning" && f.browser_missing) return "browser";
   if (c.id === "code_sandbox" && c.status === "warning")
     return f.isolation ? "container" : f.reachable ? "engine" : "unreachable";

@@ -1,0 +1,247 @@
+#!/usr/bin/env node
+// A few requests to a real model, on an instance in the dev VM (ADR-0037): does the assistant choose
+// the right tools, and do they work? By hand only, never in CI: it spends money, a few cents.
+//
+//   VM_BROWSER=1 VM_SEARCH=1 make try      # once: an instance with the browser and web search
+//   node scripts/live-check.mjs [story…]   # all of them, or those named
+//
+// The key is OPENROUTER_LOCAL_TESTS_API_KEY of .env. It goes to the instance in the VM and is never
+// written. What proves a story is what the request did (its events), not what the answer claims.
+//
+// LIVE_CHECK_URL    the instance (http://localhost:3180); only this computer
+// LIVE_CHECK_SETUP  its one-time setup link, the first time (install.sh setup-link in the VM)
+// LIVE_CHECK_MODEL  the model (deepseek/deepseek-v4-flash)
+// LIVE_CHECK_USD    the most all of it may cost (1)
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const base = new URL(process.env.LIVE_CHECK_URL ?? "http://localhost:3180");
+const MODEL = process.env.LIVE_CHECK_MODEL ?? "deepseek/deepseek-v4-flash";
+const MOST = Math.round(Number(process.env.LIVE_CHECK_USD ?? 1) * 1e6);
+const PERSON = { email: "live@example.test", password: "only for the dev VM, nothing real" };
+const die = (message) => {
+  console.error(message);
+  process.exit(1);
+};
+if (!["localhost", "127.0.0.1"].includes(base.hostname))
+  die("LIVE_CHECK_URL is an instance on this computer.");
+if (!(MOST > 0)) die("LIVE_CHECK_USD is a number above 0.");
+
+const env = (name) =>
+  process.env[name] ??
+  readFileSync(join(ROOT, ".env"), "utf8")
+    .match(new RegExp(`^${name}=(.*)$`, "m"))?.[1]
+    ?.trim()
+    .replace(/^(["'])(.*)\1$/, "$2");
+
+const cookies = new Map();
+async function call(method, path, body, allowed = []) {
+  const response = await fetch(new URL(`/api/v1${path}`, base), {
+    method,
+    headers: {
+      ...(body ? { "content-type": "application/json" } : {}),
+      cookie: [...cookies].map(([k, v]) => `${k}=${v}`).join("; "),
+      "x-csrf-token": cookies.get("bragnan_csrf") ?? "",
+    },
+    body: body && JSON.stringify(body),
+  });
+  for (const c of response.headers.getSetCookie()) {
+    const [, name, value] = /^([^=]+)=([^;]*)/.exec(c) ?? [];
+    if (name) cookies.set(name, value);
+  }
+  const text = await response.text();
+  if (!response.ok && !allowed.includes(response.status))
+    throw new Error(`${method} ${path}: ${response.status} ${text.slice(0, 300)}`);
+  return response.ok && text ? JSON.parse(text) : null;
+}
+const wait = (seconds) => new Promise((r) => setTimeout(r, seconds * 1000));
+
+async function signIn() {
+  const link = process.env.LIVE_CHECK_SETUP;
+  if (link) {
+    const token = /token=([^&\s]+)/.exec(link)?.[1] ?? link;
+    await call("POST", "/setup/bootstrap", { token, display_name: "Ada", locale: "en", ...PERSON });
+  } else if (!(await call("POST", "/auth/login", PERSON, [401])))
+    die("No account yet: give the one-time link of `install.sh setup-link` in LIVE_CHECK_SETUP.");
+}
+
+/** The model, its price and what may be spent: without a price, no limit in money stops anything. */
+async function prepare() {
+  let provider = (await call("GET", "/providers")).find((p) => p.kind === "openrouter");
+  if (!provider) {
+    const api_key = env("OPENROUTER_LOCAL_TESTS_API_KEY");
+    if (!api_key) die("OPENROUTER_LOCAL_TESTS_API_KEY is not in .env.");
+    provider = await call("POST", "/providers", { kind: "openrouter", api_key, default_model: MODEL });
+  }
+  const { data } = await (await fetch("https://openrouter.ai/api/v1/models")).json();
+  const price = data.find((m) => m.id === MODEL)?.pricing;
+  if (!price) die(`OpenRouter has no model ${MODEL}.`);
+  // Dollars for a token, to millionths of a dollar for a million of them.
+  const micros = (dollars) => Math.ceil(Number(dollars ?? 0) * 1e12);
+  await call("POST", "/models/prices", {
+    provider_id: provider.id,
+    model: MODEL,
+    input_per_mtok: micros(price.prompt),
+    output_per_mtok: micros(price.completion),
+    cached_input_per_mtok: micros(price.input_cache_read ?? price.prompt),
+  });
+  const { budgets } = await call("GET", "/budgets");
+  for (const b of budgets.filter((b) => b.scope === "instance")) await call("DELETE", `/budgets/${b.id}`);
+  await call("POST", "/budgets", {
+    scope: "instance",
+    period: "total",
+    limit_micros: MOST,
+    limit_tokens: 20_000_000,
+    hard_stop: true,
+  });
+  await call("PUT", "/admin/sandbox", { app_builds: false, browser: true, internet: true });
+}
+
+// Paused: at a limit, where only a person can let it go on.
+const OVER = ["succeeded", "failed", "cancelled", "paused"];
+const step = (s) => ({
+  status: s?.status ?? "?",
+  summary: (s?.summary ?? "").replaceAll("\n", " ").slice(0, 160),
+});
+
+/** Sends a request, approves what `approve` accepts, and gives what happened. */
+async function ask(text, { approve = () => false, conversation_id, minutes = 6 } = {}) {
+  const { run } = await call("POST", "/runs", {
+    text,
+    conversation_id,
+    budget_micros: Math.ceil(MOST / 5),
+    time_limit_min: minutes,
+  });
+  const approvals = [];
+  const end = Date.now() + (minutes + 1) * 60_000;
+  let now = run;
+  while (!OVER.includes(now.status)) {
+    if (Date.now() > end) {
+      await call("POST", `/runs/${run.id}/cancel`, undefined, [409]);
+      break;
+    }
+    await wait(2);
+    const waiting = await call("GET", "/approvals");
+    for (const a of waiting.filter((a) => a.run_id === run.id && a.status === "pending")) {
+      const yes = approve(a);
+      approvals.push({ tool: a.tool, summary: a.summary, yes });
+      await call("POST", `/approvals/${a.id}/decide`, { approve: yes }, [409]);
+    }
+    now = await call("GET", `/runs/${run.id}`);
+  }
+  const events = await call("GET", `/runs/${run.id}/events?limit=500`);
+  const of = (type) => events.filter((e) => e.type === type).map((e) => e.payload);
+  const ended = new Map(of("step.updated").map((s) => [s.step_id, s]));
+  return {
+    run: now,
+    approvals,
+    tools: of("step.created")
+      .filter((s) => s.kind === "tool")
+      .map((s) => ({ tool: s.tool, ...step(ended.get(s.step_id)) })),
+    answer: of("message.created")
+      .filter((m) => m.role === "agent")
+      .map((m) => m.content)
+      .join("\n"),
+  };
+}
+const worked = (r, name) => r.tools.some((t) => t.tool === name && t.status === "succeeded");
+const inBrowser = (a) => a.tool.startsWith("browser_");
+
+/** Each gives its request, then what is missing, if anything. */
+const STORIES = {
+  // In French: the words of the request match no tool's description.
+  // cspell:ignore Cherche quelle dernière puis officielle
+  async search() {
+    const r = await ask(
+      "Cherche sur le web quelle est la dernière version stable de PostgreSQL, puis lis la page officielle " +
+        "pour me donner sa date de sortie. Cite ta source.",
+      { approve: (a) => a.tool === "web_read" },
+    );
+    return [r, !worked(r, "web_search") && "no search", !worked(r, "web_read") && "no page read"];
+  },
+  async browser() {
+    const r = await ask("Open https://example.com in your browser and tell me the title you see.", {
+      approve: inBrowser,
+    });
+    return [
+      r,
+      !worked(r, "browser_open") && "no page opened",
+      !/example domain/i.test(r.answer) && "no title",
+    ];
+  },
+  async form() {
+    const r = await ask(
+      'In your browser, open https://httpbin.org/forms/post, order a medium pizza with bacon for the customer "Ada", ' +
+        "send the form and tell me what the site answered.",
+      { approve: inBrowser, minutes: 10 },
+    );
+    return [
+      r,
+      !worked(r, "browser_act") && "nothing done",
+      !/bacon/i.test(r.answer) && "no answer of the site",
+    ];
+  },
+  async title() {
+    const first = await ask("Give me three ideas for a short hike near Annecy. No need to search.");
+    const r = await ask('Rename this topic to "Hikes around Annecy".', {
+      conversation_id: first.run.conversation_id,
+      approve: (a) => a.tool === "rename_topic",
+    });
+    return [r, !worked(r, "rename_topic") && "not renamed"];
+  },
+  // Off on this instance: it is asked for, not given up on.
+  async feature() {
+    const r = await ask("Install the pandas library and use it to sort this list: 3, 1, 2.");
+    return [r, r.tools.length === 0 && "no tool"];
+  },
+  async itself() {
+    const r = await ask("Can I talk to you from Telegram? If it is not set up, where do I do that?");
+    return [r, !/\]\((https?:\/\/[^/)\s]+)?\/admin/.test(r.answer) && "no link to the screen"];
+  },
+  async scene() {
+    const r = await ask(
+      "Show me in 3D a ball rolling down a slope, that I can play back. A simple approximation is fine.",
+    );
+    return [r, !/view:scene/.test(r.answer) && "no scene"];
+  },
+};
+
+const named = process.argv.slice(2);
+const unknown = named.filter((n) => !STORIES[n]);
+if (unknown.length) die(`Unknown: ${unknown.join(", ")}. The stories: ${Object.keys(STORIES).join(", ")}.`);
+await signIn();
+await prepare();
+let missed = 0;
+const waiting = named.length ? named : Object.keys(STORIES);
+// Three side by side: each one waits for the model, not for this computer. More than that, and the
+// instance refuses a request until another one ends.
+const tellStories = async () => {
+  for (let name = waiting.shift(); name; name = waiting.shift()) {
+    try {
+      const [r, ...missing] = await STORIES[name]();
+      const wrong = missing.filter(Boolean);
+      if (r.run.status !== "succeeded") wrong.push(`${r.run.status} ${r.run.error_code ?? ""}`.trim());
+      if (wrong.length) missed++;
+      console.log(
+        [
+          `\n${wrong.length ? "✗" : "✓"} ${[name, ...wrong].join(", ")}`,
+          `    $${(r.run.spent_micros / 1e6).toFixed(4)}`,
+          ...r.tools.map((t) => `    ${t.tool} ${t.status}: ${t.summary}`),
+          ...r.approvals.map(
+            (a) => `    asked: ${a.summary.replaceAll("\n", " ").slice(0, 160)} (${a.yes ? "yes" : "no"})`,
+          ),
+          `    ${r.answer.replaceAll("\n", " ").slice(0, 500)}`,
+        ].join("\n"),
+      );
+    } catch (e) {
+      missed++;
+      console.log(`\n✗ ${name}: ${e.message}`);
+    }
+  }
+};
+await Promise.all([tellStories(), tellStories(), tellStories()]);
+const spent = (await call("GET", "/budgets")).budgets.find((b) => b.scope === "instance")?.spent_micros ?? 0;
+console.log(`\nSpent on this instance: $${(spent / 1e6).toFixed(4)} of $${(MOST / 1e6).toFixed(2)}.`);
+process.exit(missed ? 1 : 0);

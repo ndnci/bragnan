@@ -800,6 +800,36 @@ pub const UNITS: &[Unit] = &[
             ),
         ],
     },
+    // Where small models are trained on examples (ADR-0114). The key only ever goes to Together AI.
+    Unit {
+        id: "together",
+        group: Group::Services,
+        sensitive: false,
+        anchor: None,
+        fields: &[
+            secret(
+                "api_key",
+                "BRAGNAN_TOGETHER_API_KEY",
+                "BRAGNAN_TOGETHER_API_KEY_FILE",
+            )
+            .required(),
+            field("monthly_usd", "BRAGNAN_TOGETHER_MONTHLY_USD", number(1, 100_000)).or("50"),
+        ],
+    },
+    Unit {
+        id: "tuning_localai",
+        group: Group::Services,
+        sensitive: false,
+        anchor: Some("server_url"),
+        fields: &[
+            field("server_url", "BRAGNAN_TUNING_LOCALAI_URL", Kind::Text).required(),
+            secret(
+                "api_key",
+                "BRAGNAN_TUNING_LOCALAI_KEY",
+                "BRAGNAN_TUNING_LOCALAI_KEY_FILE",
+            ),
+        ],
+    },
     alone(
         "trusted_proxies",
         Group::Network,
@@ -901,7 +931,7 @@ mod tests {
             let secrets = u.fields.iter().filter(|f| f.kind == Kind::Secret).count();
             // A Telegram, Discord, Viber or Zalo token names its bot, Slack's tokens their app, LINE's
             // their channel, a Google service account key its account, Expo's only goes to Expo,
-            // a key of a scientific source only to that source.
+            // a key of a scientific source only to that source, and Together's only to Together.
             let named = [
                 "telegram",
                 "discord",
@@ -913,6 +943,7 @@ mod tests {
                 "google_chat",
                 "mobile_push",
                 "papers",
+                "together",
             ];
             if secrets > 0 && !named.contains(&u.id) {
                 assert!(u.anchor.is_some(), "{}", u.id);

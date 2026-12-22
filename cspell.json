@@ -83,12 +83,19 @@
     "valeur",
     "vérifier"
   ],
+  "overrides": [
+    {
+      "filename": "README.md",
+      "ignoreRegExpList": ["<!-- languages -->[^]*<!-- /languages -->"]
+    }
+  ],
   "ignorePaths": [
     "cspell.json",
     "packages/i18n/messages/**/!(en).json",
     "packages/i18n/wording.json",
     "packages/reference/*.json",
     "docs/fr/**",
+    "README.*.md",
     "apps/extension/public/_locales/!(en)/**",
     "crates/evals/src/corpus.rs",
     "crates/providers/src/media/models.json",

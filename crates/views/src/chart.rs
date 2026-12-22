@@ -76,7 +76,7 @@ pub(crate) struct Chart {
     decimals: Option<u64>,
 }
 
-fn colour(i: usize) -> &'static str {
+pub(crate) fn colour(i: usize) -> &'static str {
     &COLORS[i % COLORS.len()]
 }
 
@@ -697,7 +697,7 @@ impl Chart {
 
 /// Our own drawing as a PNG, twice as large so that it is sharp on a phone. Nothing outside of it is
 /// read: there is no link in it, and only our fonts.
-fn png(svg: &str) -> Option<Vec<u8>> {
+pub(crate) fn png(svg: &str) -> Option<Vec<u8>> {
     let options = usvg::Options {
         font_family: "Noto Sans".into(),
         ..usvg::Options::default()

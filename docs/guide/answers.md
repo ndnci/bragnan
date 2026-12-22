@@ -43,7 +43,8 @@ quiz".
 | --- | --- |
 | **Diagram** | Boxes and arrows: a process, a decision, a system |
 | **Map** | Places on the world, or countries coloured by a value |
-| **Gallery** | Pictures of your Files, larger with a press |
+| **Gallery** | Pictures of your Files, larger with a press; a video plays there |
+| **3D scene** | A part, a robot or a simulation to turn around, bring closer and play back |
 | **Colours** | A palette; a press copies a colour |
 | **Changes** | What changed between two texts |
 | **Sources** | Where what is said comes from |
@@ -64,6 +65,18 @@ comes with sliders. Move one, and its figures, tables, charts and sentences foll
 calculated on your device: nothing is sent, and no model is used. **Back to the first values** undoes
 your changes.
 
+## Turn it around, play it back
+
+A 3D scene turns with the pointer, a finger or the arrow keys. When something moves in it, **Play** starts it, and
+the slider goes to the moment you want. It never starts by itself.
+
+Ask for a part ("a bracket for a 25 mm tube") or for something that moves ("does a ball roll further on this
+slope if it is heavier?"). Simulations use the [Physics and robots kit](../operations/kits.md), which an
+administrator installs. The scene is kept in your Files, where it opens the same way, like any `.glb` or `.stl`
+file you put there.
+
+A simulation is only as true as what it assumes: your assistant tells you what that is.
+
 ## Answer with a press
 
 A form or a choice sends what you picked as your next message, in the same conversation. You see it
@@ -77,8 +90,8 @@ for it, with its own buttons.
 | Where | What you get |
 | --- | --- |
 | Web app | Everything |
-| Phone app | Everything, laid out for a small screen. A table is shared as a file with your other apps |
-| [Chat apps](chat-apps.md) | Charts as pictures where the app shows them (Telegram, WhatsApp, Discord, Slack, Teams, Signal and others), otherwise as text; choices as buttons where the app has them, otherwise numbered; the rest in the app's own formatting |
+| Phone app | Everything, laid out for a small screen. A table is shared as a file with your other apps. A very detailed 3D model opens in another app |
+| [Chat apps](chat-apps.md) | Charts and 3D scenes as pictures where the app shows them (Telegram, WhatsApp, Discord, Slack, Teams, Signal and others), otherwise as text; choices as buttons where the app has them, otherwise numbered; the rest in the app's own formatting |
 | ntfy, Gotify, Pushover, webhooks | Notifications only, as text |
 | Emails and notifications | Text |
 | Read aloud | The words; of a chart or a map, only its title |
@@ -447,6 +460,25 @@ Pictures of the person's Files.
 {
   "items": [
     { "file": "0190b5a0-0000-7000-8000-000000000001", "caption": "The station" }
+  ]
+}
+```
+````
+
+### `view:scene`
+
+Bodies in space, still or moving: metres, z up; `path` says where each one is at each frame. `file` names a
+`.glb`, `.stl` or `.scene.json` of the person's Files instead.
+
+````text
+```view:scene
+{
+  "title": "A ball that drops",
+  "fps": 10,
+  "bodies": [
+    { "shape": "plane", "size": [2, 2] },
+    { "shape": "sphere", "size": [0.1], "label": "Ball",
+      "path": [[0, 0, 1], [0, 0, 0.95], [0, 0, 0.8], [0, 0, 0.56], [0, 0, 0.22], [0, 0, 0.1]] }
   ]
 }
 ```

@@ -27,6 +27,21 @@ pub fn skill(id: Uuid) -> String {
     format!("/skills/{id}")
 }
 
+/// A model being trained, or trained (ADR-0114).
+pub fn training(id: Uuid) -> String {
+    format!("/account/training/{id}")
+}
+
+/// A small model taught one task, with its examples (ADR-0114).
+pub fn teaching(id: Uuid) -> String {
+    format!("/account/training/taught/{id}")
+}
+
+/// A robot that learns in a simulation.
+pub fn robot(id: Uuid) -> String {
+    format!("/account/training/robots/{id}")
+}
+
 /// A person in Memory.
 pub fn person(id: Uuid) -> String {
     format!("/memory/people/{id}")
@@ -66,6 +81,7 @@ const SECTIONS: &[(&str, &str)] = &[
     ("connections", "/account/connections"),
     ("mcp", "/account/mcp"),
     ("workshop", "/account/workshop"),
+    ("training", "/account/training"),
     ("apis", "/account/apis"),
     ("storage", "/account/storage"),
     ("drives", "/account/drives"),

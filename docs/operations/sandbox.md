@@ -433,6 +433,10 @@ Instance → Code sandbox) and its API's host in `BRAGNAN_SANDBOX_EGRESS_ALLOW`.
 
 - **"The sandbox controller does not answer"**: `docker compose logs sandbox`. A wrong
   `BRAGNAN_DOCKER_GID` shows as a permission error on the socket.
+- **"Nothing starts in it"**, or a request that says the sandbox could not start: the container engine answers
+  and refuses every container. `docker compose logs sandbox` has its reason, on a line with "not started";
+  `docker run --rm --runtime=runsc hello-world` tries gVisor by hand. The controller tries an empty program
+  when it starts, then every five minutes until one works, so the health center says it before anyone needs it.
 - **Runs fail with "busy"**: raise `BRAGNAN_SANDBOX_MAX_RUNS` if the host has room.
 - **"killed" results**: the program used more than `BRAGNAN_SANDBOX_MEMORY_MB`.
 - The controller removes its containers and run networks after every run and any leftovers

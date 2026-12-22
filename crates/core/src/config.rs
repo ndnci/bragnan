@@ -426,6 +426,8 @@ pub struct Config {
     pub subscriptions: SubscriptionsConfig,
     /// Search on the web and in scientific papers for the assistant (ADR-0099).
     pub research_sources: ResearchSourcesConfig,
+    /// The services that train a small model on examples (ADR-0114, level 2); none unless set up.
+    pub teaching: TeachingConfig,
     pub github: GithubConfig,
     /// Every card issuer at one stand-in, `{url}/{issuer}` (`BRAGNAN_CARD_ISSUERS_URL`, ADR-0079):
     /// tests and local trials only, refused in production.
@@ -509,6 +511,39 @@ impl SearchService {
             Self::Kagi => "https://kagi.com/api/v1/search",
         }
     }
+}
+
+/// Where small models are trained on examples (ADR-0114, level 2).
+#[derive(Debug, Clone, Default)]
+pub struct TeachingConfig {
+    pub together: Option<TogetherConfig>,
+    /// A LocalAI with a graphics card and its add-ons on: never the one of this server.
+    pub localai: Option<TuningServerConfig>,
+}
+
+impl TeachingConfig {
+    pub fn any(&self) -> bool {
+        self.together.is_some() || self.localai.is_some()
+    }
+}
+
+/// Together AI, on the account of whoever runs the instance.
+#[derive(Debug, Clone)]
+pub struct TogetherConfig {
+    /// `https://api.together.ai`; only tests may move it (`BRAGNAN_TOGETHER_URL`).
+    pub url: String,
+    /// `BRAGNAN_TOGETHER_API_KEY` or `_FILE`.
+    pub api_key: Secret<String>,
+    /// `BRAGNAN_TOGETHER_MONTHLY_USD`: what everyone's trainings may cost together over thirty days.
+    pub monthly_usd: u32,
+}
+
+#[derive(Debug, Clone)]
+pub struct TuningServerConfig {
+    /// `BRAGNAN_TUNING_LOCALAI_URL`.
+    pub url: String,
+    /// `BRAGNAN_TUNING_LOCALAI_KEY` or `_FILE`, when that server asks for one.
+    pub api_key: Option<Secret<String>>,
 }
 
 /// Where the assistant searches (ADR-0099).
@@ -1432,6 +1467,7 @@ impl Config {
         }
         let mobile_push = mobile_push_from(&get, mode)?;
         let research_sources = research_sources_from(&get, mode)?;
+        let teaching = teaching_from(&get, mode)?;
         let card_issuers_url = match get("BRAGNAN_CARD_ISSUERS_URL").filter(|v| !v.trim().is_empty()) {
             Some(_) => Some(subscription_url_from(&get, "BRAGNAN_CARD_ISSUERS_URL", "", mode)?),
             None => None,
@@ -1622,6 +1658,7 @@ impl Config {
             mobile_push,
             subscriptions,
             research_sources,
+            teaching,
             github,
             card_issuers_url,
         })
@@ -2127,6 +2164,51 @@ fn mobile_push_from(
             .map(|t| Secret::new(t.trim().to_owned()))
             .filter(|t| !t.expose().is_empty()),
     }))
+}
+
+fn teaching_from(get: &impl Fn(&str) -> Option<String>, mode: Mode) -> Result<TeachingConfig, ConfigError> {
+    let key = |var, file| -> Result<Option<Secret<String>>, ConfigError> {
+        Ok(secret_from(get, var, file)?
+            .map(|t| Secret::new(t.trim().to_owned()))
+            .filter(|t| !t.expose().is_empty()))
+    };
+    let monthly_usd = match get("BRAGNAN_TOGETHER_MONTHLY_USD").filter(|v| !v.trim().is_empty()) {
+        None => 50,
+        Some(v) => v
+            .trim()
+            .parse()
+            .ok()
+            .filter(|n| (1..=100_000).contains(n))
+            .ok_or_else(|| ConfigError::Invalid {
+                key: "BRAGNAN_TOGETHER_MONTHLY_USD",
+                reason: "must be a whole number of US dollars, from 1 to 100000".into(),
+            })?,
+    };
+    let together = match key("BRAGNAN_TOGETHER_API_KEY", "BRAGNAN_TOGETHER_API_KEY_FILE")? {
+        None => None,
+        Some(api_key) => Some(TogetherConfig {
+            url: subscription_url_from(get, "BRAGNAN_TOGETHER_URL", "https://api.together.ai", mode)?,
+            api_key,
+            monthly_usd,
+        }),
+    };
+    let localai = match get("BRAGNAN_TUNING_LOCALAI_URL")
+        .map(|v| v.trim().trim_end_matches('/').to_owned())
+        .filter(|v| !v.is_empty())
+    {
+        None => None,
+        Some(url) if is_base_url(&url) => Some(TuningServerConfig {
+            url,
+            api_key: key("BRAGNAN_TUNING_LOCALAI_KEY", "BRAGNAN_TUNING_LOCALAI_KEY_FILE")?,
+        }),
+        Some(_) => {
+            return Err(ConfigError::Invalid {
+                key: "BRAGNAN_TUNING_LOCALAI_URL",
+                reason: "must be an http:// or https:// address, such as http://gpu.home:8080".into(),
+            });
+        }
+    };
+    Ok(TeachingConfig { together, localai })
 }
 
 fn research_sources_from(
@@ -3482,6 +3564,42 @@ mod tests {
         );
         assert!(kits("data;rm").is_err());
         assert!(kits("Data").is_err());
+    }
+
+    #[test]
+    fn each_training_service_has_its_own_key() {
+        let teaching = |pairs: &[(&str, &str)]| {
+            let mut all = vec![
+                ("BRAGNAN_MODE", "test"),
+                ("DATABASE_URL", "postgres://x"),
+                ("BRAGNAN_PUBLIC_URL", "http://localhost:3000"),
+            ];
+            all.extend_from_slice(pairs);
+            cfg(&all).map(|c| c.teaching)
+        };
+        assert!(!teaching(&[]).unwrap_or_else(|e| panic!("{e}")).any());
+        let both = teaching(&[
+            ("BRAGNAN_TOGETHER_API_KEY", " t-key "),
+            ("BRAGNAN_TUNING_LOCALAI_URL", "http://gpu.home:8080/"),
+        ])
+        .unwrap_or_else(|e| panic!("{e}"));
+        let together = both.together.unwrap_or_else(|| panic!("together"));
+        assert_eq!(
+            (together.api_key.expose().as_str(), together.monthly_usd),
+            ("t-key", 50)
+        );
+        let localai = both.localai.unwrap_or_else(|| panic!("localai"));
+        // The key of one is never the key of the other.
+        assert_eq!(
+            (localai.url.as_str(), localai.api_key.is_none()),
+            ("http://gpu.home:8080", true)
+        );
+        for wrong in [
+            ("BRAGNAN_TUNING_LOCALAI_URL", "gpu.home"),
+            ("BRAGNAN_TOGETHER_MONTHLY_USD", "0"),
+        ] {
+            assert!(teaching(&[wrong]).is_err(), "{wrong:?}");
+        }
     }
 
     #[test]

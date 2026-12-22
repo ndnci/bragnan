@@ -262,6 +262,7 @@
       "permissions": "Machtigingen",
       "budgets": "Gebruik en budgetten",
       "workshop": "Werkplaats",
+      "training": "Training",
       "memory": "Geheugen zoeken",
       "storage": "Opslag",
       "notifications": "Meldingen",
@@ -1419,7 +1420,13 @@
       "provided": "Deze rol wordt meegeleverd met Bragnan en kan niet worden gewijzigd. Dupliceer hem.",
       "in_use": "Iemand heeft deze rol, of een openstaande uitnodiging geeft hem.",
       "at_once": "Er lopen al evenveel verzoeken als je rol toestaat. Wacht tot er een is afgerond.",
-      "changed": "Dit is veranderd sinds je het opende."
+      "changed": "Dit is veranderd sinds je het opende.",
+      "same_names": "Twee kolommen hebben dezelfde naam. Hernoem er één.",
+      "unknown_column": "Deze kolom staat niet meer in de tabel. Kies de tabel opnieuw.",
+      "model_gone": "Het bestand van het model staat niet meer in Bestanden: het kan niet meer worden gebruikt. Het rapport blijft behouden.",
+      "no_known_column": "Deze tabel heeft geen van de kolommen die het model kent.",
+      "not_set_up": "Deze service is niet ingesteld op deze server.",
+      "too_few": "Er zijn er nog niet genoeg."
     },
     "payload_too_large": "Dit is groter dan toegestaan.",
     "demo": "Geen onderdeel van de demo: op je eigen Bragnan werkt dit."
@@ -1538,7 +1545,8 @@
     },
     "created": {
       "title": "Wat er is gemaakt",
-      "gone": "Dit bestand staat niet meer in Bestanden."
+      "gone": "Dit bestand staat niet meer in Bestanden.",
+      "video": "Video"
     },
     "live": {
       "open": "Bekijk de browser"
@@ -1784,6 +1792,22 @@
       "warning": "Voorzichtig",
       "danger": "Gevaar",
       "neutral": "Tip"
+    },
+    "scene": {
+      "title": "3D-scène",
+      "play": "Afspelen",
+      "pause": "Pauze",
+      "moment": "Moment van de scène",
+      "nearer": "Dichterbij",
+      "farther": "Verder",
+      "firstView": "Terug naar het eerste aanzicht",
+      "gone": "Dit bestand staat niet meer in Bestanden.",
+      "broken": "Dit bestand kan niet in 3D worden weergegeven.",
+      "tooLarge": "Dit bestand is te groot om hier te worden weergegeven. Download het om het in een 3D-programma te openen.",
+      "noWebGL": "Deze browser kan deze scène niet in 3D tekenen. Schakel de grafische versnelling in, of open Bragnan in een andere browser.",
+      "onAnother": "Dit model is te gedetailleerd voor de eigen weergave van de telefoon. Open het met een andere app, of in Bragnan op een computer.",
+      "open": "Openen met een andere app",
+      "turn": "Veeg met een vinger om het te draaien."
     }
   },
   "memory": {
@@ -3225,7 +3249,8 @@
       "channel": "Chat-app",
       "mcp": "Andere app (MCP)",
       "import": "Importeren",
-      "learning": "Leren van een verzoek"
+      "learning": "Leren van een verzoek",
+      "teaching": "Voorbeelden schrijven"
     },
     "steps": "{count, plural, one {# stap} other {# stappen}}",
     "helpers": "{count, plural, one {# helper} other {# helpers}}",
@@ -3859,7 +3884,7 @@
     "kinds": {
       "mobile": "Telefoon",
       "extension": "Browser extensie",
-      "cli": "Opdrachtregel"
+      "cli": "Terminal"
     },
     "label": "Naam (optioneel)",
     "labelHelp": "Wordt getoond in uw apparaten totdat het apparaat zichzelf een naam geeft.",
@@ -3867,9 +3892,10 @@
     "steps": {
       "mobile": "Kies in de Bragnan-app 'Scan de code' en scan deze QR-code. Controleer vervolgens of de app dezelfde instantie-sleutel toont.",
       "extension": "Voer in de Bragnan-extensie dit adres en de code in. Controleer vervolgens of dezelfde instantie-sleutel wordt getoond.",
-      "cli": "Stuur vanuit uw script of tool de code naar POST /api/v1/auth/pair (zie de API-referentie). Het krijgt zijn eigen tokens."
+      "cli": "Voer dit commando uit op je computer. Het controleert de sleutel van deze server voordat het de code verzendt."
     },
     "qrAlt": "QR-code om een apparaat te koppelen aan deze Bragnan",
+    "install": "Het bragnan-programma staat nog niet op die computer? De handleiding legt uit hoe je het installeert, op Linux en macOS.",
     "server": "Server",
     "code": "Eenmalige code",
     "copyCode": "Kopieer de code",
@@ -4156,6 +4182,7 @@
         "ok": "Code wordt uitgevoerd in een gVisor-sandbox, zonder netwerk.",
         "container": "Code wordt uitgevoerd in standaardcontainers zonder gVisor, omdat BRAGNAN_SANDBOX_RUNTIME=runc dat aangeeft. Ze delen de kernel van de host: installeer gVisor (install.sh install --sandbox) en verwijder die regel.",
         "engine": "De sandbox-controller reageert, maar de containerengine niet. Code kan niet worden uitgevoerd totdat dit gebeurt.",
+        "stuck": "De sandbox-controller antwoordt, maar er start niets in: de assistent kan geen code uitvoeren en geen pagina openen in zijn browser. De log van de sandbox-service vertelt waarom; het is vaak gVisor, of te weinig geheugen. Bragnan probeert het elke paar minuten opnieuw.",
         "unreachable": "De sandbox-controller reageert niet op zijn adres. Code kan niet worden uitgevoerd totdat dit gebeurt.",
         "off": "Er is geen code-sandbox ingesteld; de assistent kan geen code uitvoeren.",
         "browser": "De browsertools zijn ingeschakeld, maar de sandbox-controller heeft geen browser: stel BRAGNAN_SANDBOX_BROWSER_IMAGE in op de sandbox-service.",
@@ -4996,6 +5023,10 @@
         "title": "Een 3D-onderdeel ontwerpen",
         "description": "Ontwerpt een parametrisch 3D-onderdeel met CadQuery en exporteert STEP- en STL-bestanden om te printen of te bewerken."
       },
+      "physics-simulation": {
+        "title": "Fysica simuleren",
+        "description": "Simuleert objecten en machines die bewegen, vallen en aanraken met MuJoCo, en toont het resultaat als een 3D-scène om af te spelen."
+      },
       "picture-maker": {
         "title": "Afbeelding maken",
         "description": "Maakt een afbeelding die overeenkomt met wat je in gedachten hebt."
@@ -5691,6 +5722,535 @@
     "resetDo": "Maak de werkplaats leeg",
     "from": "{source} · {when}"
   },
+  "training": {
+    "title": "Training",
+    "intro": "Train een klein model van jezelf op een van je tabellen, om een van de kolommen te voorspellen: wie zal vertrekken, wat een appartement huurt, hoe lang een reparatie duurt.",
+    "honest": "Een model vindt wat meestal samenkomt in je tabel. Het weet niet waarom, en wat het heeft geleerd kan ophouden waar te zijn.",
+    "new": "Train een model",
+    "none": "Nog geen model. Plaats een tabel (CSV) in Bestanden, train er dan een hier, of vraag het aan je assistent.",
+    "all": "Alle modellen",
+    "foresees": "Voorspelt “{target}” uit {file}",
+    "oneAtATime": "Één model tegelijk: wacht op het model dat wordt getraind, of stop het.",
+    "stop": "Stop",
+    "step": "Stap {part} van {parts}.",
+    "leave": "Je kunt deze pagina verlaten: je krijgt een melding wanneer het klaar is.",
+    "openModel": "Open het in Bestanden",
+    "download": "Downloaden",
+    "onnx": "Een ONNX-bestand: andere programma's kunnen het ook gebruiken.",
+    "rename": "Naam",
+    "renameFirst": "Schrijf eerst een andere naam.",
+    "status": {
+      "queued": "Wachten",
+      "training": "Wordt getraind",
+      "ready": "Klaar",
+      "failed": "Niet voltooid",
+      "stopped": "Gestopt"
+    },
+    "statusInfo": {
+      "queued": "Het start zodra de server kan.",
+      "training": "De server probeert verschillende methoden op je tabel. Het duurt een paar minuten.",
+      "ready": "Het model kan worden gebruikt.",
+      "failed": "Er kon geen model worden gemaakt. Open het om te zien waarom.",
+      "stopped": "Je hebt het gestopt voor het einde. Er is niets bewaard."
+    },
+    "better": {
+      "yes": {
+        "short": "Beter dan een gok",
+        "title": "Het model doet het beter dan een gok",
+        "info": "Op rijen die het nog nooit heeft gezien, is het vaker juist, of dichterbij, dan altijd het gebruikelijke antwoord geven."
+      },
+      "unsure": {
+        "short": "Niet zeker",
+        "title": "Niemand kan zeggen of het beter is dan een gok",
+        "info": "Het verschil met een gok is te klein voor dit aantal rijen. Meer rijen, of andere kolommen, kunnen het beslechten."
+      },
+      "no": {
+        "short": "Niet beter dan een gok",
+        "title": "Het model doet het niet beter dan een gok",
+        "info": "De tabel bevat niet wat nodig is om deze kolom te voorspellen. Vertrouw niet op de antwoorden."
+      }
+    },
+    "missing": {
+      "workshop": {
+        "title": "De werkplaats is uitgeschakeld",
+        "how": "Modellen worden getraind in de werkplaats, apart van de rest van deze server."
+      },
+      "kit": {
+        "title": "De machine learning-kit is niet geïnstalleerd",
+        "how": "Hij bevat de programma's die modellen trainen. Een beheerder installeert hem eenmalig voor iedereen."
+      },
+      "kitUpdate": {
+        "title": "De machine learning-kit heeft een update nodig",
+        "how": "De versie die hier is geïnstalleerd is ouder dan training. Een beheerder werkt hem bij."
+      },
+      "open": "Open de instellingen",
+      "ask": "Vraag de beheerders",
+      "asked": "Je beheerders hebben je verzoek.",
+      "note": "De machine learning-kit, om een model op een tabel te trainen.",
+      "waiting": "Een eerdere aanvraag van jou, voor een andere kit, wacht op een beheerder. Vraag het opnieuw zodra zij hebben geantwoord."
+    },
+    "form": {
+      "table": "Tabel",
+      "tableHelp": "Een CSV-bestand uit Bestanden, met de kolomnamen in de eerste rij. Een spreadsheet kan worden opgeslagen als CSV.",
+      "tablePlaceholder": "Kies een bestand",
+      "looking": "Zoeken in Bestanden…",
+      "noTable": "Geen CSV-bestand met deze naam in Bestanden.",
+      "reading": "Kolommen worden gelezen…",
+      "target": "Wat te voorspellen",
+      "targetHelp": "De kolom waarvan je de waarde voor nieuwe rijen wilt weten.",
+      "columnPlaceholder": "Kies een kolom",
+      "goal": "Het antwoord is",
+      "goals": {
+        "category": "Een van een paar waarden",
+        "number": "Een getal"
+      },
+      "goalHelp": {
+        "category": "Bijvoorbeeld ja of nee, of een soort klant.",
+        "number": "Bijvoorbeeld een prijs, een duur of een hoeveelheid."
+      },
+      "order": "Datum van elke rij (optioneel)",
+      "orderHelp": "Om te voorspellen wat later komt: het model leert van de oudste rijen en wordt beoordeeld op de nieuwste.",
+      "orderNone": "De volgorde van de rijen maakt niet uit",
+      "ignore": "Kolommen om weg te laten (optioneel)",
+      "ignoreHelp": "Vooral die je nog niet zou weten op het moment van vragen: ze verraden het antwoord.",
+      "name": "Naam",
+      "people": "Als het antwoord over mensen gaat, moet iemand beslissen: een model herhaalt de onrechtvaardigheden uit het verleden.",
+      "start": "Trainen",
+      "needsTarget": "Kies een tabel en wat te voorspellen.",
+      "needsName": "Geef het een naam."
+    },
+    "report": {
+      "title": "Wat het waard is",
+      "intro": "Gemeten op {count, plural, one {# rij} other {# rijen}} die het model nooit zag.",
+      "measure": "Maatstaf",
+      "model": "Model",
+      "guess": "Een gok",
+      "guessIs": {
+        "category": "De gok geeft altijd de meest voorkomende waarde.",
+        "number": "De gok geeft altijd de middelste waarde."
+      },
+      "byTime": "De apart gehouden rijen zijn de nieuwste volgens “{column}”.",
+      "atRandom": "Ze werden willekeurig getrokken voordat er iets anders gebeurde; het model leerde van {count, plural, one {# andere rij} other {# andere rijen}}."
+    },
+    "measures": {
+      "balanced": {
+        "name": "Juiste antwoorden, waarde voor waarde",
+        "about": "Elke waarde telt even zwaar, zelfs een zeldzame."
+      },
+      "accuracy": {
+        "name": "Juiste antwoorden",
+        "about": "Van alle rijen. Misleidend wanneer één waarde veel vaker voorkomt."
+      },
+      "f1": {
+        "name": "F1-score",
+        "about": "Balanceert de gemiste waarden en de foutief gegeven waarden."
+      },
+      "mean_error": {
+        "name": "Gebruikelijke fout",
+        "about": "Hoe ver het antwoord gemiddeld van de werkelijke waarde afwijkt."
+      },
+      "large_errors": {
+        "name": "Fout, grote eerst",
+        "about": "Hetzelfde, waarbij een grote fout zwaarder telt."
+      },
+      "explained": {
+        "name": "Verklaarde verschillen",
+        "about": "Het aandeel van de verschillen tussen rijen dat het model verklaart (R²)."
+      }
+    },
+    "notes": {
+      "few_rows": "{count, plural, one {Slechts # rij} other {Slechts # rijen}} om van te leren: deze maatstaven zijn ruw.",
+      "first_rows": "De tabel is lang: de eerste {count, plural, one {# rij is} other {# rijen zijn}} gebruikt.",
+      "rare_values": "Waarden die te zeldzaam waren om te leren, werden weggelaten: {values}.",
+      "too_good": "Dit is verdacht goed. “{values}” kan het antwoord verraden, bijvoorbeeld als het achteraf wordt ingevuld. Train opnieuw zonder die als dat het geval is."
+    },
+    "matters": {
+      "title": "Wat het meest telt",
+      "intro": "Waar het model op vertrouwt. Het is geen oorzaak: het veranderen ervan verandert het antwoord in het echte leven niet."
+    },
+    "confusion": {
+      "title": "Waar het fout gaat",
+      "intro": "Elke regel is een werkelijke waarde, elke kolom wat het model zei. De juiste antwoorden staan op de diagonaal.",
+      "corner": "Werkelijke waarde"
+    },
+    "pairs": {
+      "title": "Antwoorden en echte waarden",
+      "intro": "Elk punt is een rij die het model nooit heeft gezien. Op de lijn is het antwoord juist.",
+      "label": "{count, plural, one {# rij} other {# rijen}} tussen {low} en {high}: de echte waarde van links naar rechts, het antwoord van onder naar boven.",
+      "axis": "Echte waarde"
+    },
+    "how": {
+      "title": "Hoe het is gemaakt",
+      "intro": "Bragnan heeft deze methoden geprobeerd op de rijen om van te leren, en de beste behouden.",
+      "kept": "behouden",
+      "tooSlow": "te traag voor deze server",
+      "columns": "Geleerd van: {names}.",
+      "leftOut": "Kolommen weggelaten",
+      "left": "{name}: {why}"
+    },
+    "methods": {
+      "linear": "Lineair model",
+      "forest": "Willekeurig bos",
+      "boosting": "Gradient boosting"
+    },
+    "leftOut": {
+      "asked": "weggelaten, zoals je vroeg",
+      "empty": "leeg",
+      "constant": "altijd dezelfde waarde",
+      "identifier": "zegt alleen welke rij het is",
+      "text": "vrije tekst"
+    },
+    "kinds": {
+      "number": "Een getal",
+      "date": "Jaar-maand-dag",
+      "category": "Een waarde"
+    },
+    "use": {
+      "title": "Vraag het",
+      "intro": "Geef wat je weet: wat je leeg laat maakt het antwoord minder zeker.",
+      "ask": "Vraag",
+      "needsValue": "Geef ten minste één waarde.",
+      "more": "{count, plural, one {Toon # meer kolom} other {Toon # meer kolommen}}",
+      "table": "Of voor een hele tabel",
+      "tableHelp": "Een CSV-bestand met dezelfde kolommen. Een kopie met de antwoorden wordt opgeslagen in Bestanden.",
+      "askTable": "Vraag voor de tabel",
+      "needsTable": "Kies een tabel.",
+      "answers": "Antwoorden",
+      "typed": "Hier getypt",
+      "working": "Het model is aan het antwoorden…",
+      "openResult": "Open de tabel",
+      "missing": "Niet gegeven: {names}.",
+      "rows": "{count, plural, one {# rij beantwoord} other {# rijen beantwoord}} in totaal."
+    },
+    "reasons": {
+      "unreadable": "Dit is geen tabel die Bragnan kan lezen: het vereist een CSV-bestand met de namen van de kolommen in de eerste rij.",
+      "same_names": "Twee kolommen hebben dezelfde naam. Hernoem er één.",
+      "too_large": "Deze tabel is te groot om hierop te trainen. Houd minder rijen of kolommen.",
+      "unknown_column": "Deze kolom staat niet meer in de tabel. Kies de tabel opnieuw.",
+      "no_target": "De kolom om te voorspellen staat niet meer in de tabel.",
+      "target_not_a_number": "De kolom om te voorspellen bestaat niet uit getallen. Kies 'Een van een paar waarden'.",
+      "too_few_rows": "Te weinig rijen hebben een waarde om van te leren. Een paar honderd is een goed begin.",
+      "target_constant": "De kolom om te voorspellen heeft altijd dezelfde waarde: er valt niets te voorspellen.",
+      "target_changes": "De nieuwste rijen hebben niet dezelfde waarden als de oudste. Train zonder de datum, of groepeer de waarden.",
+      "too_many_values": "De kolom om te voorspellen heeft te veel verschillende waarden. Groepeer ze, of voorspel een getal.",
+      "too_many_columns": "De tabel heeft te veel kolommen. Laat er een paar weg.",
+      "no_column": "Er is geen kolom meer om van te leren: de andere zijn leeg, altijd hetzelfde, of benoemen alleen de rijen.",
+      "no_known_column": "Deze tabel heeft geen van de kolommen die het model kent.",
+      "too_slow": "Het kost meer tijd of geheugen dan deze server toestaat. Gebruik minder rijen of kolommen.",
+      "file_gone": "De tabel staat niet meer in Bestanden.",
+      "model_gone": "Het bestand van het model staat niet meer in Bestanden: het kan niet meer worden gebruikt. Het rapport blijft behouden.",
+      "no_workshop": "De werkplaats of de machine learning-kit is niet meer aanwezig.",
+      "no_space": "Het resultaat kon niet worden opgeslagen in Bestanden. Jouw ruimte is mogelijk vol.",
+      "unavailable": "De code-sandbox reageerde niet. Probeer het later opnieuw.",
+      "empty": "Geef ten minste één waarde.",
+      "crashed": "Het trainingsprogramma is onverwacht gestopt. Probeer het opnieuw, of met minder kolommen."
+    },
+    "delete": {
+      "title": "Deze training verwijderen",
+      "intro": "Het rapport en de antwoorden worden verwijderd. Het model en de tabellen die het heeft gemaakt, blijven in Bestanden.",
+      "confirm": "“{name}” en het rapport verwijderen? Het bestand van het model blijft in Bestanden.",
+      "do": "Verwijderen"
+    }
+  },
+  "teaching": {
+    "title": "Kleine modellen een taak aangeleerd",
+    "intro": "Leer een klein model één precieze taak, altijd op dezelfde manier uitgevoerd: antwoord in jouw toon, sorteer berichten, zet notities om in een vast formaat. Een groter model schrijft de voorbeelden, jij leest ze, en dan traint een service het kleine model.",
+    "new": "Leer een model een taak",
+    "none": "Nog geen. Vaak is een vaardigheid voldoende en kost het niets: leer een klein model wanneer dezelfde taak duizenden keren terugkomt.",
+    "looking": "Kijken wat deze server kan doen…",
+    "oneAtATime": "Één tegelijk: wacht tot de lopende klaar is, of stop hem.",
+    "noService": {
+      "title": "Geen trainingsservice ingesteld",
+      "admin": "Stel Together AI in, of een eigen LocalAI met een grafische kaart, in Verbonden services. Tot die tijd kunnen voorbeelden worden geschreven en gedownload.",
+      "member": "Een beheerder stelt er een in voor iedereen, in Beheer. Tot die tijd kunnen voorbeelden worden geschreven en gedownload.",
+      "open": "Open Verbonden services"
+    },
+    "status": {
+      "writing": "Wordt geschreven",
+      "review": "Te lezen",
+      "sending": "Wordt verzonden",
+      "training": "Wordt getraind",
+      "ready": "Klaar",
+      "failed": "Niet voltooid",
+      "stopped": "Gestopt"
+    },
+    "statusInfo": {
+      "writing": "Je hoofdmodel schrijft de voorbeelden, een paar tegelijk. De antwoorden tellen mee in je gebruik.",
+      "review": "De voorbeelden wachten op jou. Er wordt niets verzonden voordat jij beslist.",
+      "sending": "De service controleert de voorbeelden en geeft de prijs. De training start alleen onder jouw limiet.",
+      "training": "De service traint het model. Het duurt van een paar minuten tot een paar uur.",
+      "ready": "Het model kan worden gebruikt bij de service die het heeft getraind.",
+      "failed": "Het is geëindigd zonder model. Open het om te zien waarom.",
+      "stopped": "Je hebt het gestopt. De voorbeelden zijn er nog."
+    },
+    "stop": "Stop",
+    "task": "Wat het moet doen",
+    "written": "{done} van {count} voorbeelden geschreven.",
+    "leave": "Je kunt deze pagina verlaten: je krijgt een melding wanneer het klaar is.",
+    "said": "De service zei: {words}",
+    "price": "Prijs aangekondigd door de service: {price}.",
+    "yourLimit": "Jouw limiet: {limit}.",
+    "teacher": "Geschreven door {model}.",
+    "teacherTerms": "De voorwaarden van sommige modellen verbieden het trainen van een ander model met wat zij schrijven: lees ze voordat je het resultaat voor meer dan jezelf gebruikt.",
+    "form": {
+      "task": "Wat moet het doen?",
+      "taskHelp": "Zoals je het aan een persoon zou vertellen: wat het ontvangt, wat het antwoordt, de toon, de lengte, wat het moet weigeren. Geen persoonlijke gegevens.",
+      "taskExample": "Je ontvangt een bericht van een klant van een fietsenwinkel. Antwoord in twee of drie vriendelijke zinnen. Wanneer het bestelnummer ontbreekt, vraag er dan om.",
+      "name": "Naam",
+      "nameExample": "Antwoorden aan klanten",
+      "examples": "Te schrijven voorbeelden",
+      "examplesHelp": "Van {$examplesMin} tot {$examplesMax}. Ongeveer vijftig tonen een toon of een formaat; meer dekken meer gevallen.",
+      "next": "Je hoofdmodel schrijft ze, wat meetelt in je gebruik. Je leest ze voordat er iets wordt verzonden.",
+      "start": "Schrijf de voorbeelden",
+      "needsTask": "Zeg wat het moet doen.",
+      "needsName": "Geef het een naam."
+    },
+    "examples": {
+      "title": "Voorbeelden",
+      "intro": "Het kleine model kopieert ze: hun toon, hun lengte en hun fouten. Lees ze, verbeter ze, laat de slechte weg.",
+      "count": "{count, plural, one {# voorbeeld} other {# voorbeelden}}",
+      "none": "Nog geen voorbeeld.",
+      "notFound": "Geen voorbeeld bevat deze woorden.",
+      "search": "Zoeken in de voorbeelden",
+      "pages": "Pagina's met voorbeelden",
+      "add": "Een voorbeeld toevoegen",
+      "edit": "Het voorbeeld verbeteren",
+      "correct": "Verbeteren",
+      "more": "Laat er meer schrijven",
+      "moreCount": "Hoeveel meer",
+      "moreHelp": "Je hoofdmodel schrijft ze, anders dan de bestaande. Het telt mee in je gebruik.",
+      "moreDo": "Schrijf ze",
+      "needsCount": "Geef aan hoeveel.",
+      "download": "Downloaden",
+      "wait": "Wacht tot het einde, of stop het, om de voorbeelden te wijzigen.",
+      "full": "Er zijn {$examplesMax} voorbeelden, het maximum.",
+      "question": "Wat het ontvangt",
+      "questionHelp": "Zoals het echt zou binnenkomen, inclusief fouten.",
+      "answer": "Het juiste antwoord",
+      "answerHelp": "Precies zoals het gegeven moet worden.",
+      "needsBoth": "Schrijf beide.",
+      "taken": "Een ander voorbeeld ontvangt hetzelfde.",
+      "leaveOut": "Weglaten",
+      "takeBack": "Terugnemen",
+      "leftOut": "Weggelaten",
+      "leftOutInfo": "Het blijft hier en wordt niet verzonden.",
+      "yours": "Van jou",
+      "yoursInfo": "Jij hebt dit voorbeeld geschreven."
+    },
+    "services": {
+      "together": {
+        "name": "Together AI",
+        "about": "Een bedrijf in de Verenigde Staten: de voorbeelden verlaten deze server. De training wordt gefactureerd aan degene die deze server beheert, minimaal {$trainingMinUsd} dollar."
+      },
+      "localai": {
+        "name": "LocalAI",
+        "about": "Een server die door jouw beheerders is gekozen, met een grafische kaart. Er wordt niets gefactureerd."
+      }
+    },
+    "send": {
+      "title": "Het model trainen",
+      "intro": "De hierboven bewaarde voorbeelden, met wat het model moet doen, gaan naar de door jou gekozen service. Er wordt niets anders verzonden.",
+      "none": "Er is geen trainingsservice ingesteld. De voorbeelden kunnen worden gedownload en elders worden gebruikt.",
+      "service": "Service",
+      "base": "Klein model om mee te beginnen",
+      "baseHelp": "De kleinste kosten het minst om te trainen en uit te voeren, en zijn vaak voldoende voor één taak.",
+      "baseAny": "Een van deze, of de naam van een ander model van Hugging Face, geschreven als eigenaar/naam. Een groter model heeft een grotere grafische kaart nodig.",
+      "limit": "Het maximale dat het mag kosten, in Amerikaanse dollars",
+      "limitHelp": "De service geeft eerst de prijs aan en er wordt niets gestart boven jouw limiet. Iedereen hier samen kan deze maand nog {left} uitgeven. Het later uitvoeren van het model wordt apart gefactureerd.",
+      "untriedTitle": "Nog niet bevestigd op een echt account",
+      "untried": "Dit is gebouwd op basis van de documentatie van deze services en getest met een vervanger. Als er iets misgaat met een echte, meld dit dan aan het Bragnan-project.",
+      "do": "Verzenden en trainen",
+      "confirm": "{count, plural, one {# voorbeeld} other {# voorbeelden}} naar {service} sturen en het model trainen?",
+      "confirmBilled": "{count, plural, one {# voorbeeld} other {# voorbeelden}} naar {service} sturen en het model trainen voor maximaal {limit}?",
+      "needsExamples": "Er zijn minimaal {$examplesMin} voorbeelden nodig. Nu bewaard: {count}.",
+      "needsBase": "Kies een klein model.",
+      "needsLimit": "Geef een limiet van minimaal {$trainingMinUsd} dollar."
+    },
+    "result": {
+      "title": "Gebruik het model",
+      "together": "Het staat op het Together AI-account van degene die deze server beheert. Om het te gebruiken, starten zij er een speciaal eindpunt voor, per minuut gefactureerd zolang het draait, en voegen het vervolgens toe in Beheer, Modellen.",
+      "localai": "Het staat op de LocalAI-server die het heeft getraind. Degene die deze server beheert, voegt die server toe in Beheer, Modellen, en kiest vervolgens het model onder deze naam.",
+      "model": "Naam van het model",
+      "instructions": "Instructies om het te geven",
+      "instructionsHelp": "Het heeft met deze woorden geleerd: geef ze elke keer opnieuw, vóór wat het moet beantwoorden."
+    },
+    "delete": {
+      "title": "Verwijderen",
+      "intro": "Met zijn voorbeelden. Het model blijft bij de dienst die het heeft getraind.",
+      "confirm": "Verwijder “{name}” en zijn voorbeelden?",
+      "do": "Verwijderen",
+      "wait": "Stop het eerst."
+    },
+    "reasons": {
+      "no_model": "Er is nog geen AI-model verbonden. Voeg een provider toe in Mijn Bragnan, Modellen, en laat vervolgens de voorbeelden schrijven.",
+      "no_tools": "Je hoofdmodel kan geen tools gebruiken, dus het kan geen voorbeelden opslaan. Kies een andere in Mijn Bragnan, Modellen.",
+      "halted": "De assistenten zijn gestopt op deze server. Laat de voorbeelden schrijven zodra ze terug zijn.",
+      "budget": "Een uitgavenlimiet heeft het schrijven gestopt. De reeds geschreven voorbeelden zijn hier.",
+      "few": "Het model vond niets nieuws om te schrijven. Vertel meer over de taak, of voeg eigen voorbeelden toe.",
+      "teacher_failed": "Je hoofdmodel antwoordde niet zoals het moest. Laat de rest later schrijven, of met een ander model.",
+      "service_gone": "De trainingsdienst is niet langer ingesteld op deze server.",
+      "unavailable": "De trainingsdienst reageerde te lang niet. Als er een training gaande was, kijk dan op je account daar voordat je opnieuw verzendt.",
+      "key_refused": "De trainingsdienst weigerde de sleutel van deze server. Een beheerder controleert dit in Verbonden diensten.",
+      "no_credit": "Het account van deze server heeft geen tegoed meer bij de trainingsdienst. Een beheerder voegt er wat toe.",
+      "no_addons": "Deze LocalAI kan geen modellen trainen: de add-ons zijn uitgeschakeld of het heeft de trainingsadd-on niet.",
+      "refused": "De trainingsdienst weigerde.",
+      "odd_answer": "De trainingsdienst gaf een antwoord dat Bragnan niet begrijpt. Kijk op je account daar voordat je opnieuw verzendt.",
+      "examples_refused": "De trainingsdienst weigerde de voorbeelden.",
+      "no_price": "De trainingsdienst kon de prijs niet geven, dus er is niets gestart.",
+      "too_dear": "De prijs is boven je limiet, dus er is niets gestart. Verhoog de limiet, laat voorbeelden weg of kies een kleiner model.",
+      "month_full": "Met deze training zou iedereen hier samen over de maandelijkse limiet van deze server gaan. Er is niets gestart. Een beheerder kan deze verhogen in Verbonden diensten.",
+      "training_failed": "De training is mislukt bij de dienst.",
+      "not_cancelled": "Het is hier gestopt, maar de dienst heeft dit niet bevestigd. Kijk op je account daar: de training kan nog doorgaan en worden gefactureerd."
+    }
+  },
+  "robots": {
+    "title": "Robots in een simulatie",
+    "intro": "Een gesimuleerde robot leert door te proberen: het verandert een beetje hoe het beweegt, houdt wat verder gaat, en begint opnieuw duizenden keren. Alles gebeurt op deze server.",
+    "honest": "Het is voor ontdekken en voor lesgeven. Een robot die werkt in een simulatie werkt mogelijk niet buiten de simulatie, en Bragnan bestuurt geen echte.",
+    "new": "Train een robot",
+    "none": "Nog geen robot. Een paal balanceren is een goed begin: het duurt een paar minuten.",
+    "looking": "Kijken naar wat deze server kan doen…",
+    "oneAtATime": "Eén robot tegelijk: wacht op degene die leert, of stop hem.",
+    "stop": "Stop",
+    "step": "Stap {part} van {parts}. {count, plural, one {Ongeveer # minuut in totaal.} other {Ongeveer # minuten in totaal.}}",
+    "leave": "Je kunt deze pagina verlaten: je krijgt een melding wanneer het klaar is.",
+    "variedSaid": "Het leert in werelden die elke keer een beetje verschillen.",
+    "status": {
+      "queued": "Wachtend",
+      "training": "Leren",
+      "ready": "Klaar",
+      "failed": "Niet voltooid",
+      "stopped": "Gestopt"
+    },
+    "statusInfo": {
+      "queued": "Het start zodra de server kan.",
+      "training": "Het probeert steeds opnieuw, meerdere pogingen tegelijk.",
+      "ready": "Het is klaar met leren. Open het om te kijken.",
+      "failed": "Het kon het leren niet afmaken. Open het om te zien waarom.",
+      "stopped": "Je hebt het voor het einde gestopt. Er is niets bewaard."
+    },
+    "tasks": {
+      "balance": {
+        "name": "Een paal in evenwicht houden",
+        "level": "Makkelijk",
+        "about": "Een karretje beweegt links en rechts om een paal rechtop te houden."
+      },
+      "swim": {
+        "name": "Zwemmen",
+        "level": "Makkelijk",
+        "about": "Drie schakels op een rij buigen bij hun twee gewrichten om vooruit te komen."
+      },
+      "run": {
+        "name": "Op twee benen rennen",
+        "level": "Gemiddeld",
+        "about": "Een lang lichaam met een voor- en achterbeen rent vooruit. Het kan niet zijwaarts omvallen."
+      },
+      "hop": {
+        "name": "Op één been huppelen",
+        "level": "Moeilijk",
+        "about": "Eén been met een voet huppelt vooruit zonder te vallen. Het kan niet zijwaarts omvallen."
+      },
+      "walk": {
+        "name": "Op twee benen lopen",
+        "level": "Moeilijk",
+        "about": "Twee benen lopen vooruit zonder te vallen. Het kan niet zijwaarts omvallen."
+      }
+    },
+    "form": {
+      "task": "Wat het moet leren",
+      "minutes": "Hoe lang het leert",
+      "minutesHelp": "Het gebruikt ondertussen de processors van deze server. De moeilijke hebben de meeste tijd nodig.",
+      "count": "{count, plural, one {# minuut} other {# minuten}}",
+      "varied": "In werelden die een beetje verschillen",
+      "variedHelp": "Massa's, wrijving en gewrichten veranderen bij elke poging. Het leert langzamer, maar presteert beter wanneer iets niet is zoals verwacht.",
+      "name": "Naam (optioneel)",
+      "start": "Start leren"
+    },
+    "missing": {
+      "workshop": {
+        "title": "De werkplaats is uitgeschakeld",
+        "how": "Robots leren in de werkplaats, weg van de rest van deze server."
+      },
+      "kit": {
+        "title": "De fysica- en robotskit is niet geïnstalleerd",
+        "how": "Het bevat de simulator. Een beheerder installeert het eenmalig voor iedereen."
+      },
+      "note": "De fysica- en robotskit, om een robot te laten leren in een simulatie."
+    },
+    "better": {
+      "yes": {
+        "short": "Het heeft geleerd",
+        "title": "Het presteert beter dan een robot die niets doet",
+        "info": "Bij pogingen die het nooit heeft gedaan, gingen de meeste verder dan wat dezelfde robot doet wanneer hij niet beweegt."
+      },
+      "unsure": {
+        "short": "Niet zeker",
+        "title": "Niemand kan zeggen of het beter presteert dan een robot die niets doet",
+        "info": "Sommige pogingen verlopen goed en andere niet. Meer tijd kan uitsluitsel geven."
+      },
+      "no": {
+        "short": "Het heeft niet geleerd",
+        "title": "Het presteert niet beter dan een robot die niets doet",
+        "info": "Geef het meer tijd, of begin met een eenvoudigere taak."
+      }
+    },
+    "holds": {
+      "yes": {
+        "title": "Het presteert in iets andere werelden",
+        "info": "Met andere massa's, wrijving en gewrichten presteert het ongeveer even goed."
+      },
+      "partly": {
+        "title": "Het presteert minder goed in iets andere werelden",
+        "info": "Met andere massa's, wrijving en gewrichten verliest het een groot deel van wat het kan. Leren in verschillende werelden kan helpen."
+      },
+      "no": {
+        "title": "Het faalt in iets andere werelden",
+        "info": "Het heeft deze ene wereld uit het hoofd geleerd. Buiten een simulatie is niets ooit precies zoals verwacht."
+      }
+    },
+    "watch": {
+      "title": "Bekijk het",
+      "intro": "De eerste seconden van een gewone poging, niet de beste en niet de slechtste.",
+      "gone": "De scène staat niet meer in Bestanden.",
+      "open": "Open het in Bestanden",
+      "learned": "Download wat het heeft geleerd",
+      "learnedInfo": "Een tabel met getallen en hoe deze te gebruiken, als tekst. Het bestuurt deze robot in dezelfde simulator, Gymnasium, en niets anders."
+    },
+    "worth": {
+      "title": "Wat het waard is",
+      "intro": "{count, plural, one {Gemeten in # poging die het nooit deed.} other {Gemeten in # pogingen die het nooit deed. De middelste is gegeven.}}",
+      "robot": "Robot",
+      "metres": "Afstand",
+      "seconds": "Tijd",
+      "fell": "Vallen",
+      "nothing": "Niets doen",
+      "trained": "Na het leren",
+      "changed": "Na het leren, in iets andere werelden",
+      "of": "{count} van {all}",
+      "longest": "Een poging duurt maximaal {time}.",
+      "tries": "{count, plural, one {Het leerde in # poging.} other {Het leerde in # pogingen.}}"
+    },
+    "curve": {
+      "title": "Hoe het leerde",
+      "seconds": "Hoe lang het de stok recht hield terwijl het leerde. Af en toe omlaag gaan is normaal.",
+      "metres": "Hoe ver het ging terwijl het leerde. Af en toe omlaag gaan is normaal.",
+      "label": "Van {low} tot {high} in {time}",
+      "best": "Beste: {value}"
+    },
+    "delete": {
+      "title": "Verwijder het",
+      "intro": "Met zijn rapport. Zijn scène en wat het leerde blijven in Bestanden.",
+      "confirm": "Verwijder “{name}” en zijn rapport?",
+      "do": "Verwijder"
+    },
+    "reasons": {
+      "crashed": "Het programma stopte zonder te zeggen waarom. Probeer opnieuw, of vertel het aan je beheerders.",
+      "too_slow": "Het gebruikte meer geheugen dan deze server toestaat.",
+      "no_workshop": "De werkplaats of de fysica- en robotkit is er niet meer.",
+      "no_space": "Het resultaat kon niet worden opgeslagen in Bestanden: je ruimte is mogelijk vol.",
+      "unavailable": "De sandbox reageerde niet. Probeer het later opnieuw."
+    }
+  },
   "mcp": {
     "title": "MCP-servers",
     "intro": "Verbind tools van andere apps die het Model Context Protocol spreken. Je assistent kan ze gebruiken als de eigen tools, onder dezelfde machtigingen.",
@@ -6081,7 +6641,8 @@
       "trip": "Wat moet ik voorbereiden voor de reis naar Lissabon?",
       "garden": "Vat samen waar het tuinproject staat.",
       "week": "Welke taken staan er deze week op de planning?",
-      "budget": "Wat kost de reis naar Lissabon, afhankelijk van wie er meegaat?"
+      "budget": "Wat kost de reis naar Lissabon, afhankelijk van wie er meegaat?",
+      "orbits": "Laat me zien hoe de aarde en de maan om de zon draaien."
     },
     "plan": {
       "recall": {
@@ -6119,6 +6680,14 @@
       "chart": "Waar het geld naartoe gaat",
       "sharing": "Wat elke persoon betaalt, per groepsgrootte",
       "question": "Welk hotel zal ik in gedachten houden?"
+    },
+    "orbits": {
+      "intro": "Hier is een heel jaar, versneld: druk op play en sleep het tafereel om het van een andere kant te bekijken.",
+      "title": "Een jaar rond de zon",
+      "sun": "Zon",
+      "earth": "Aarde",
+      "moon": "Maan",
+      "scale": "De afmetingen en de afstanden zijn <b>niet op schaal</b>: met de echte zou de aarde te klein zijn om te zien."
     },
     "offlineReply": "Offline testmodel (geen AI-provider verbonden): Ik heb je bericht “{request}” ontvangen. Verbind een modelprovider in Mijn Bragnan <arrow></arrow> Modellen voor echte antwoorden.",
     "install": "Installeer Bragnan",
@@ -6395,6 +6964,7 @@
     "save": "Controleren en opslaan"
   },
   "server": {
+    "open": "Open Server om het te installeren",
     "manager": {
       "none": "Deze installatie heeft geen beheerder: elk van deze onderdelen wordt toegevoegd met een opdracht, uitgevoerd op de server in de map waar Bragnan is geïnstalleerd (/opt/bragnan, tenzij je een andere hebt gekozen).",
       "silent": "De beheerder antwoordt niet. Controleer of de container draait met deze opdracht, op de server, in de map waar Bragnan is geïnstalleerd:",
@@ -6520,8 +7090,7 @@
         "going_back": "Het is niet gestart: teruggaan naar de vorige versie"
       },
       "mainDomain": "Maak {domain} het hoofddomein"
-    },
-    "open": "Open Server om het te installeren"
+    }
   },
   "avatar": {
     "change": "Afbeelding wijzigen",
@@ -7746,13 +8315,18 @@
       "workshop_files": "Bestanden van de workshop",
       "workshop_install": "Software installeren in de workshop",
       "workshop_manage": "De workshop beheren",
+      "train_model": "Train een model op een tabel",
+      "ask_trained_model": "Vraag een getraind model",
+      "trainings": "Getrainde modellen",
       "workshop_run": "Werken in de workshop",
       "workshop_run_online": "Werken in de workshop met internettoegang",
       "workshop_batch": "Voer een reeks uit in de werkplaats",
       "research_mode": "Diepgaand onderzoek",
       "share_progress": "Voortgang delen",
       "about_bragnan": "Opzoeken wat Bragnan kan doen",
-      "change_instance_setting": "Een instelling van de instantie wijzigen"
+      "change_instance_setting": "Een instelling van de instantie wijzigen",
+      "teach_model": "Een klein model een taak leren",
+      "train_robot": "Train een robot in een simulatie"
     },
     "about": {
       "addresses_create": "Maakt een alias of een tijdelijk adres dat bij u bezorgt.",
@@ -7856,13 +8430,18 @@
       "workshop_files": "Kopieert bestanden tussen je Bestanden en je workshop.",
       "workshop_install": "Installeert software in je workshop, waar het blijft.",
       "workshop_manage": "Toont wat er in je workshop is geïnstalleerd, verwijdert, slaat het op of zet het terug.",
+      "train_model": "Traint een klein model op een van je tabellen om een van de kolommen te voorspellen.",
+      "ask_trained_model": "Vraagt een door jou getraind model om een paar rijen of een hele tabel te voorspellen.",
+      "trainings": "Toont de door jou getrainde modellen, hun rapporten, hernoemt, stopt of verwijdert ze.",
       "workshop_run": "Voert opdrachten uit in je workshop, met de daar geïnstalleerde software, offline.",
       "workshop_run_online": "Voert opdrachten uit in je workshop die ook het internet kunnen bereiken.",
       "workshop_batch": "Voert hetzelfde commando uit voor meerdere waarden tegelijk in je werkplaats, offline, en verzamelt de resultaten in een tabel.",
       "research_mode": "Schakelt diepgaand onderzoek in of uit voor het verzoek, met de reden.",
       "share_progress": "Vertelt je hoe een lang verzoek vordert, terwijl het werkt.",
       "about_bragnan": "Weet wat Bragnan hier biedt en geeft je de weg ernaartoe.",
-      "change_instance_setting": "Wijzigt een instelling voor iedereen op deze Bragnan, zodra een beheerder akkoord gaat."
+      "change_instance_setting": "Wijzigt een instelling voor iedereen op deze Bragnan, zodra een beheerder akkoord gaat.",
+      "teach_model": "Heeft voorbeelden geschreven om een klein model één taak te leren, en zegt hoe elk ervoor staat.",
+      "train_robot": "Laat een gesimuleerde robot leren door te proberen, en zegt hoe goed het gaat."
     },
     "details": {
       "addresses_create": "Maakt een adres op het domein van deze server dat doorstuurt naar je hoofdadres: een alias met de gewenste naam, of een tijdelijk adres met een willekeurige naam, bijvoorbeeld voor een aanmelding. Een tijdelijk adres stopt met ontvangen na de opgegeven tijd, van een uur tot {$addressDays} dagen. Je keurt elk adres goed voordat het bestaat.",
@@ -7966,13 +8545,18 @@
       "workshop_files": "Kopieert een van je bestanden naar je workshop, zodat de software eraan kan werken, slaat een resultaat uit de workshop op in je Bestanden, of toont wat er in de workshop staat. Je Bestanden worden nooit als geheel geopend voor de workshop: elk bestand wordt op naam gekopieerd, tot {$workshopCopyMb} MB. Het vraagt niet eerst.",
       "workshop_install": "Installeert tools en bibliotheken van PyPI (Python), npm (Node.js) of conda-forge (programma's zoals ffmpeg of pandoc) in je workshop, waar ze blijven voor de volgende keer. Het vraagt je eerst, met de exacte namen: iedereen kan een pakket publiceren op deze plaatsen. Er wordt niets op de server zelf geïnstalleerd, niets wordt uitgevoerd als beheerder, en de installatie bereikt alleen die plaatsen. De workshop wordt van tevoren opgeslagen, zodat je terug kunt gaan.",
       "workshop_manage": "Toont wat er in je workshop is geïnstalleerd en de ruimte die het inneemt, verwijdert software en slaat de workshop op (de laatste drie worden bewaard) zonder te vragen. Het terugzetten zoals het was vraagt je eerst: wat er sindsdien is gedaan, is verloren. Het leegmaken vraagt je elke keer: alles erin wordt definitief verwijderd, inclusief de opgeslagen kopieën.",
+      "train_model": "Leest een tabel (CSV) uit je Bestanden en traint een model dat de door jou genoemde kolom voorspelt, zonder te vragen. Het draait in de werkplaats, weg van deze server en zonder internet, één model tegelijk, gedurende een paar minuten. Het houdt rijen apart om eerlijk te zeggen wat het model waard is. Het model wordt opgeslagen in je Bestanden.",
+      "ask_trained_model": "Geeft rijen, of een tabel uit je Bestanden, aan een door jou getraind model, zonder te vragen. De antwoorden voor een tabel worden opgeslagen in je Bestanden als een kopie; de tabel zelf wordt niet gewijzigd. Niets verlaat deze server.",
+      "trainings": "Toont je getrainde modellen, leest hun rapporten, hernoemt ze en stopt het model dat wordt getraind, zonder te vragen. Bij het verwijderen van een training wordt je eerst gevraagd: het rapport en de antwoorden worden definitief verwijderd. Het bestand van het model blijft in Bestanden.",
       "workshop_run": "Voert opdrachten uit in je workshop: een ruimte die blijft bestaan van de ene aanvraag naar de volgende, met de daar geïnstalleerde software. Het heeft geen internet, geen toegang tot je bestanden behalve de gekopieerde, en geen toegang tot de server of je kluis. Er blijft niets draaien zodra een opdracht eindigt. Het vraagt niet eerst, omdat niets wat het doet de workshop kan verlaten.",
       "workshop_run_online": "Voert opdrachten uit in je workshop die ook het internet kunnen bereiken, maar alleen de sites die de beheerder toestaat: om bijvoorbeeld een project of bestand te downloaden. Het vraagt je eerst, omdat wat er in de workshop staat het dan kan verlaten.",
       "workshop_batch": "Voert één commando één keer uit voor elke set waarden (een parameter sweep, dezelfde analyse op meerdere bestanden, varianten van een simulatie), meerdere tegelijk op de processors van de server, en toont vervolgens de resultaten in een tabel. Net als de werkplaats zelf heeft het geen internet en geen toegang tot je bestanden, behalve de bestanden die zijn gekopieerd naar de server of je kluis. Een reeks stopt na maximaal vijf minuten. Het vraagt je niet eerst, omdat niets wat het doet de werkplaats kan verlaten.",
       "research_mode": "Geeft het werkende verzoek de limieten van diepgaand onderzoek, wanneer het groter blijkt dan het leek, en zegt waarom: de reden staat in de details van het verzoek. Alleen voor een verzoek dat jij startte, als jouw rol diepgaand onderzoek omvat en de instantie Bragnan toestaat het te starten. Zodra je het uitschakelt, kan Bragnan het niet opnieuw inschakelen. Het heeft geen invloed op iets anders.",
       "share_progress": "Tijdens diepgaand onderzoek stuurt het je een korte notitie van wat het tot nu toe vond: in de app en in de chat-app waar het verzoek vandaan kwam. Maximaal één per minuut. Het heeft geen invloed op iets anders.",
       "about_bragnan": "Het leest de lijst van wat Bragnan doet: wat klaar is, wat uit staat of niet is ingesteld, wat je nog niet hebt verbonden, en wat jouw rol niet toestaat. Het verandert niets en ziet geen inhoud van je accounts.",
-      "change_instance_setting": "Voor beheerders: bestandsgroottes, ruimte per persoon, retentie, aanmeldingsduur, limieten van verzoeken, modelpogingen en leren. Het vraagt elke keer, in elke modus, met de huidige waarde en de nieuwe. Wat om je wachtwoord of een sleutel vraagt (aanmelding, netwerk, vertrouwen, diensten, chat-apps) wordt nooit vanuit een gesprek gewijzigd: het geeft je de link naar het scherm. Elke wijziging staat in het audittrail."
+      "change_instance_setting": "Voor beheerders: bestandsgroottes, ruimte per persoon, retentie, aanmeldingsduur, limieten van verzoeken, modelpogingen en leren. Het vraagt elke keer, in elke modus, met de huidige waarde en de nieuwe. Wat om je wachtwoord of een sleutel vraagt (aanmelding, netwerk, vertrouwen, diensten, chat-apps) wordt nooit vanuit een gesprek gewijzigd: het geeft je de link naar het scherm. Elke wijziging staat in het audittrail.",
+      "teach_model": "De assistent laat jouw hoofdmodel de voorbeelden schrijven, wat meetelt in jouw gebruik, en vertelt je wanneer ze kunnen worden gelezen. Het kan ze niet voor je lezen, de dienst of de prijs kiezen, of iets verzenden: alleen jij doet dat, op de pagina van het model.",
+      "train_robot": "De robot wordt op deze server gesimuleerd, in een werkplaats zonder internet, voor {$robotMinutes} tot {$robotMostMinutes} minuten, één tegelijk. Het resultaat, een scène en een tabel met getallen, gaat naar jouw Bestanden. Het bestuurt geen echte robot."
     }
   },
   "notFound": {
@@ -8661,6 +9245,32 @@
         "openalex_keyHint": "Gratis, via je OpenAlex-account.",
         "semantic_scholar_key": "Semantic Scholar API-sleutel",
         "semantic_scholar_keyHint": "Gratis, aangevraagd op de Semantic Scholar-website; het is alleen voor deze instantie."
+      },
+      "together": {
+        "name": "Together AI, om kleine modellen te trainen",
+        "about": "Traint kleine modellen op voorbeelden die mensen schreven of lazen. De voorbeelden worden naar dit bedrijf in de Verenigde Staten gestuurd, en elke training wordt gefactureerd aan jouw account daar.",
+        "open": "Open Together AI",
+        "steps": [
+          "Op together.ai een account aanmaken, tegoed toevoegen en een API-sleutel aanmaken.",
+          "Geef hier de sleutel, met het maximum dat alle trainingen samen over dertig dagen mogen kosten. Elke persoon geeft ook een limiet voor elke training, en er begint niets boven een van beide.",
+          "Het uitvoeren van een getraind model wordt apart gefactureerd, per minuut, op een toegewezen endpoint dat je start en stopt op Together AI."
+        ],
+        "api_key": "API-sleutel",
+        "api_keyHint": "Het gaat alleen naar Together AI.",
+        "monthly_usd": "Het maximum voor iedereen over dertig dagen, in US dollars",
+        "monthly_usdHint": "Prijzen aangekondigd voor de trainingen van deze server, inclusief verwijderde."
+      },
+      "tuning_localai": {
+        "name": "Een LocalAI die kleine modellen traint",
+        "about": "Een eigen LocalAI-server met een grafische kaart. Degene die Bragnan installeert kan niet trainen: de add-ons blijven uit veiligheid uitgeschakeld.",
+        "steps": [
+          "Op een computer met een grafische kaart, LocalAI uitvoeren met de add-ons aan en de trainings-add-on (trl) geïnstalleerd. Houd het op je eigen netwerk.",
+          "Geef hier het adres, en de sleutel als het erom vraagt."
+        ],
+        "server_url": "Serveradres",
+        "server_urlHint": "Bijvoorbeeld http://gpu.home:8080. Het kan op je eigen netwerk zijn.",
+        "api_key": "API-sleutel",
+        "api_keyHint": "Alleen als deze LocalAI erom vraagt."
       }
     },
     "amounts": {
@@ -9106,6 +9716,7 @@
       "r": "R",
       "ml": "Machine learning",
       "cad": "3D en CAD",
+      "simulation": "Fysica en robots",
       "cfd": "Vloeistofsimulatie",
       "chemistry": "Chemie en materialen",
       "biology": "Biologie",
@@ -9123,6 +9734,7 @@
       "r": "De R-taal met tidyverse, data.table, R Markdown, mixed models (lme4) en survivalanalyse.",
       "ml": "Modellen trainen en evalueren: scikit-learn, XGBoost, LightGBM en PyTorch, op de processor.",
       "cad": "Parametrische onderdelen opgeslagen als STEP en STL met CadQuery, en meshes met Gmsh, trimesh en meshio.",
+      "simulation": "Simulaties van objecten, machines en robots die bewegen en aanraken, met MuJoCo, en wat een robot daarin leert, met Gymnasium en PyTorch op de processor.",
       "cfd": "Stromingssimulatie met OpenFOAM, meshes met Gmsh, resultaten lezen met PyVista. Alleen voor x86-processors.",
       "chemistry": "Moleculen en materialen: RDKit, Open Babel, ASE en pymatgen.",
       "biology": "Sequences, alignments en varianten: Biopython, scikit-bio, pysam, samtools, bcftools en minimap2.",

@@ -17,7 +17,8 @@ its own memory, tools, files, vault, tasks and workspaces.
 **Everything in the repository is written in English**: code, identifiers, comments, commit messages,
 docs, ADRs, test names. User-facing UI strings live in translation catalogs, one per language of
 `crates/core/src/locale.rs` (22, ADR-0084); text in another language is only allowed inside those
-catalogs and the French quickstart doc.
+catalogs, the French quickstart doc and the translations of the README (`README.<language>.md`, made from
+`README.md` by `node scripts/translate-readme.mjs`: change the English, then run it).
 
 ## Architecture (summary)
 
@@ -33,7 +34,8 @@ crates/
   identity/        users, sessions, bootstrap, passwords (Argon2id), TOTP, tokens, workspaces
   api/             Axum HTTP server, OpenAPI, SSE, middleware
   worker/          job runner + scheduler binary
-  cli/             `bragnan` admin CLI
+  cli/             `bragnan` admin CLI, inside the server image
+  terminal/        `bragnan` for people's computers: a client of the HTTP API (ADR-0113)
   storage/         object stores: local disk and S3-compatible (SigV4), staging, probes
   views/           what an answer shows besides text (contracts/answer-views.json), as text and pictures
   files/           folders, files, versions, trash, quotas, scans, share links, backends
@@ -67,6 +69,7 @@ Always use the Makefile (`make help` lists everything). Key targets:
 | `make doctor` | environment diagnostics |
 | `make guard-status` | what a heavy command would get on this computer now, and the one that is running |
 | `make test-guard` | tests of the guard of heavy commands |
+| `node scripts/check-kits.mjs` | the packages of the science kits still go together, on both processors (nothing is installed) |
 | `make prune-build` | dry-run cleanup of old build artifacts (`APPLY=1` to execute) |
 
 Toolchain: Rust stable pinned by `rust-toolchain.toml`; Node 24 LTS + pnpm 10 (see `.nvmrc`, `packageManager`).
@@ -128,8 +131,8 @@ Toolchain: Rust stable pinned by `rust-toolchain.toml`; Node 24 LTS + pnpm 10 (s
     the other way round, and the assistant knows that it exists, where it is, and can change it or give
     the link to its screen. A new screen or section has its line in `crates/agent/src/about.rs` or
     `crates/agent/src/settings_catalog.rs`, a new instance setting is found by `find_settings` by itself, and
-    what asks for a password or a key on its screen is never changed from a conversation. Tests compare the
-    lists; do not add an exception to them, add the missing side.
+    what asks for a password or a key on its screen is never changed from a conversation. A new screen says
+    how the terminal does the same in `crates/terminal/src/places.rs`. Tests compare the lists; do not add an exception to them, add the missing side.
 
 ## Disk space
 
@@ -188,7 +191,7 @@ its whole desktop session went down with them. These rules are not optional eith
 
 - Everything in the repository is written in English: code, identifiers, comments,
   documentation, commit messages and pull request titles. The **Spelling** job (CSpell,
-  `cspell.json`) enforces it; run `pnpm spellcheck` locally. Translation catalogs are the only
+  `cspell.json`) enforces it; run `pnpm spellcheck` locally. Translation catalogs and the README's translations are the only
   files in other languages (`ignorePaths` in `cspell.json`).
 - A technical term the dictionaries do not know goes into `.cspell/project-words.txt`. Text that
   is meant to be in another language (sample translations in tests or examples) gets a

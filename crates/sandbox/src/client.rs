@@ -41,6 +41,9 @@ impl std::fmt::Debug for SandboxClient {
 #[derive(Debug, Clone, serde::Deserialize)]
 pub struct Health {
     pub engine: bool,
+    /// Whether the last container started; nothing before the first one.
+    #[serde(default)]
+    pub starts: Option<bool>,
     pub isolation: String,
     pub free_slots: u64,
     /// Whether runs may ask for network.
@@ -360,6 +363,12 @@ impl SandboxClient {
     /// The kits on this server (ADR-0100), and the installation in progress.
     pub async fn kits(&self) -> Result<crate::kits::KitsState, Error> {
         self.send(reqwest::Method::GET, "v1/kits", None::<&Value>, KEEP_WAIT)
+            .await
+    }
+
+    /// The free space on the disk that holds the kits, without measuring them.
+    pub async fn kits_space(&self) -> Result<crate::kits::Space, Error> {
+        self.send(reqwest::Method::GET, "v1/kits/space", None::<&Value>, KEEP_WAIT)
             .await
     }
 

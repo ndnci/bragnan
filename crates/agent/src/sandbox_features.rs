@@ -10,7 +10,7 @@ use bragnan_sandbox::client::Image;
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 
-use crate::tools::{browser, code, workshop};
+use crate::tools::{browser, code, robots, training, workshop};
 
 /// Which optional features of the code sandbox are on.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize, utoipa::ToSchema)]
@@ -73,6 +73,8 @@ impl Features {
         }
         if !self.workshop {
             off.extend(workshop::ALL);
+            off.extend(training::ALL);
+            off.push(robots::TRAIN);
         } else if !self.internet {
             off.push(workshop::RUN_ONLINE);
         }

@@ -32,7 +32,8 @@ export async function proxy(request: NextRequest) {
     "img-src 'self' blob: data:",
     "media-src 'self' blob:",
     "font-src 'self'",
-    "connect-src 'self'",
+    // The pictures inside a 3D model are read from the page's own memory (ADR-0112).
+    "connect-src 'self' blob:",
     // File previews come from the API on the same origin.
     "frame-src 'self'",
     "worker-src 'self'",
