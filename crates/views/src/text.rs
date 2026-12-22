@@ -36,6 +36,8 @@ pub struct Words {
     pub answer_form: &'static str,
     pub answer_choice: &'static str,
     pub answer_choices: &'static str,
+    /// Beside the answer the assistant advises.
+    pub recommended: &'static str,
     /// `{n}`: rows left out of a long table.
     pub more_rows: &'static str,
     /// The button that opens a list of answers; at most 20 characters.
@@ -537,11 +539,15 @@ impl Writer<'_> {
             "form" => {
                 let mut out = some(data, "text").map(|t| format!("{t}\n\n")).unwrap_or_default();
                 for (n, f) in rows(data, "fields").iter().enumerate() {
-                    let mut options: Vec<&str> =
-                        rows(f, "options").iter().filter_map(Value::as_str).collect();
+                    let advised = str(f, "recommended");
+                    let mut options: Vec<String> = rows(f, "options")
+                        .iter()
+                        .filter_map(Value::as_str)
+                        .map(|o| self.advise(o, o == advised))
+                        .collect();
                     match str(f, "type") {
-                        "switch" => options = vec![words.yes, words.no],
-                        "rating" => options = vec!["1–5"],
+                        "switch" => options = vec![words.yes.into(), words.no.into()],
+                        "rating" => options = vec!["1–5".into()],
                         _ => {}
                     }
                     let given = (!options.is_empty()).then(|| options.join(" / "));
@@ -583,26 +589,46 @@ impl Writer<'_> {
         title + &body
     }
 
+    /// An answer, with the word that says the assistant advises it.
+    fn advise(&self, answer: &str, advised: bool) -> String {
+        if advised {
+            format!("{answer} ({})", self.words.recommended)
+        } else {
+            answer.to_owned()
+        }
+    }
+
     fn choices(&mut self, data: &Value, asked_last: bool) -> String {
         let question = str(data, "question").to_owned();
-        let options = rows(data, "options");
+        let mut options: Vec<&Value> = rows(data, "options").iter().collect();
+        // The advised one first, the rest in its order (the sort is stable).
+        options.sort_by_key(|o| o["recommended"] != true);
         let many = data["many"] == true;
         let label = |o: &Value| str(o, "label").to_owned();
         if self.shows.buttons && asked_last && !many && options.len() <= 10 {
             self.out.choices = Some(Choices {
                 question: question.clone(),
-                options: options.iter().map(label).collect(),
+                options: options.iter().map(|o| label(o)).collect(),
             });
             // What a button has no room for stays in the text.
             return options
                 .iter()
-                .filter_map(|o| some(o, "about").map(|a| format!("- **{}**: {a}\n", label(o))))
+                .filter_map(|o| match (some(o, "about"), o["recommended"] == true) {
+                    (None, false) => None,
+                    (about, advised) => {
+                        let name = self.advise(&format!("**{}**", label(o)), advised);
+                        Some(about.map_or(format!("- {name}\n"), |a| format!("- {name}: {a}\n")))
+                    }
+                })
                 .collect();
         }
         let list: String = options
             .iter()
             .enumerate()
-            .map(|(n, o)| format!("{}. {}\n", n + 1, line(&label(o), None, some(o, "about"))))
+            .map(|(n, o)| {
+                let name = self.advise(&label(o), o["recommended"] == true);
+                format!("{}. {}\n", n + 1, line(&name, None, some(o, "about")))
+            })
             .collect();
         let how = if many {
             self.words.answer_choices

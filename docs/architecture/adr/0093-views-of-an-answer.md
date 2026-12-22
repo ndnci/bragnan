@@ -32,6 +32,10 @@ every stored answer would depend on Mantine, and the phone app has no Mantine.
 - **An answer to a view is a message.** A form or a choice sends plain text in the same conversation,
   which the person reads as their own. It approves nothing and grants nothing: approvals stay where
   they are.
+- **A question can advise, and leaves room for other words.** An answer may be `recommended`: it comes first
+  everywhere, with that word. `other` adds an answer in the person's own words (chat apps always take one). In a
+  form, `radio` and `many` show up to six options in view; past that they are lists to open, like `select`. The
+  model says which it advises, never that it is chosen: nothing is ticked in advance.
 - **A view never breaks an answer.** One being written shows that it is being drawn. One that does not
   fit is shown as the code it is. Details that do not fit (an unknown colour word, an empty
   field) are dropped rather than losing the whole. Before an answer is kept, the server checks its views; those

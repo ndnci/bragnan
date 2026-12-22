@@ -67,7 +67,9 @@ your changes.
 ## Answer with a press
 
 A form or a choice sends what you picked as your next message, in the same conversation. You see it
-written like any other message. It only answers the question: what needs your approval still asks
+written like any other message. When your assistant advises one of the answers, it comes first and says
+**Recommended**; when another answer is possible, **Another answer…** takes your own words. It only answers the
+question: what needs your approval still asks
 for it, with its own buttons.
 
 ## On the phone, in a chat, by email

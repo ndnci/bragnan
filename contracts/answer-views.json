@@ -1433,7 +1433,8 @@
                 },
                 "type": {
                   "type": "string",
-                  "enum": ["text", "long", "number", "select", "many", "switch", "date", "rating"]
+                  "enum": ["text", "long", "number", "select", "radio", "many", "switch", "date", "rating"],
+                  "description": "radio: one of a few options, all in view; select: one of a longer list; many: several"
                 },
                 "options": {
                   "type": "array",
@@ -1450,6 +1451,15 @@
                 "hint": {
                   "type": "string",
                   "maxLength": 300
+                },
+                "recommended": {
+                  "type": "string",
+                  "maxLength": 200,
+                  "description": "the option you advise, written as in options"
+                },
+                "other": {
+                  "type": "boolean",
+                  "description": "with options: an answer in their own words is offered too"
                 }
               }
             }
@@ -1467,14 +1477,15 @@
           },
           {
             "label": "Seat",
-            "type": "select",
-            "options": ["Window", "Aisle"]
+            "type": "radio",
+            "options": ["Window", "Aisle"],
+            "recommended": "Window"
           }
         ]
       }
     },
     "choices": {
-      "about": "one question with answers to press, sent back to you as the next message",
+      "about": "one question with answers to press, sent back to you as the next message; mark the answer you advise as recommended",
       "schema": {
         "type": "object",
         "required": ["question", "options"],
@@ -1502,9 +1513,17 @@
                 "about": {
                   "type": "string",
                   "maxLength": 300
+                },
+                "recommended": {
+                  "type": "boolean",
+                  "description": "the one you advise, if any: shown first, with that word"
                 }
               }
             }
+          },
+          "other": {
+            "type": "boolean",
+            "description": "an answer in their own words is offered too"
           }
         }
       },
@@ -1513,13 +1532,15 @@
         "options": [
           {
             "label": "9:12",
-            "about": "Fast, 34 €"
+            "about": "Fast, 34 €",
+            "recommended": true
           },
           {
             "label": "11:40",
             "about": "Slow, 19 €"
           }
-        ]
+        ],
+        "other": true
       }
     },
     "quiz": {

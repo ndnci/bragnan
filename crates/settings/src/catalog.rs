@@ -714,9 +714,9 @@ pub const UNITS: &[Unit] = &[
         &[field(
             "value",
             "BRAGNAN_LEARNING",
-            Kind::Choice(&["off", "propose", "apply"]),
+            Kind::Choice(&["mode", "off", "propose", "apply", "all"]),
         )
-        .or("propose")],
+        .or("mode")],
     ),
     // What one request may use before it waits for the person (ADR-0098).
     alone(
@@ -792,6 +792,14 @@ pub const UNITS: &[Unit] = &[
             ),
         ],
     },
+    alone(
+        "trusted_proxies",
+        Group::Network,
+        &[
+            field("cloudflare", "BRAGNAN_TRUST_CLOUDFLARE", Kind::Toggle).or("true"),
+            field("networks", "BRAGNAN_TRUSTED_PROXIES", Kind::List),
+        ],
+    ),
     alone(
         "private_mail",
         Group::Network,

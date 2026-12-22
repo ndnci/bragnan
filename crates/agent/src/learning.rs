@@ -5,16 +5,17 @@
 //! the agent looks back at it ([`after`], [`Learner`]); once a week, when the skills it learned are
 //! looked over ([`Review`]).
 //!
-//! What it may do alone is bounded. A skill the person wrote, received or changed is theirs: it only
-//! gets a proposal. So does everything when the instance proposes instead of applying, and whatever
-//! was learned from a request that read outside content: a page must not teach the agent a habit.
+//! What it may do alone depends on the instance and on the person (ADR-0108). Where it applies what it
+//! learned, a skill the person wrote, received or changed only gets a proposal, and so does whatever was
+//! learned from a request that read outside content: a page must not teach the agent a habit. Where it
+//! applies everything, these wait for nobody either. Turning a skill off or merging two always asks.
 //! Looking back, it sees what was asked, the actions with their status and errors, and the answer,
 //! never what the tools gave.
 
 use std::collections::HashMap;
 use std::sync::Arc;
 
-use bragnan_core::config::{Learning, Mode};
+use bragnan_core::config::{Learning, LearningRule, Mode};
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::ids::new_id;
 use bragnan_db::{Db, Scope, Tx, db_err, sqlx};
@@ -59,11 +60,22 @@ const ALIKE: f32 = 0.5;
 const OPEN: &str = "<<<request";
 const CLOSE: &str = "request>>>";
 
-/// What the agent does with what it learns from this person's requests: as the instance does, or more
-/// carefully when they prefer.
-pub async fn mode(tx: &mut Tx, instance: Learning) -> Result<Learning, Error> {
+/// What the instance does with what the agent learns from this person's requests.
+pub async fn here(tx: &mut Tx, instance: impl Into<LearningRule>) -> Result<Learning, Error> {
+    let free = crate::autonomy::mine(tx).await?.free;
+    Ok(instance.into().with(free))
+}
+
+/// What the agent does with it: as the instance does, or more carefully when they prefer.
+pub async fn mode(tx: &mut Tx, instance: impl Into<LearningRule>) -> Result<Learning, Error> {
+    let instance = here(tx, instance).await?;
     let wish = bragnan_identity::profile::preferences(tx).await?.learning;
     Ok(Learning::parse(&wish).map_or(instance, |w| w.min(instance)))
+}
+
+/// Whether what was learned from there is used at once.
+pub fn at_once(mode: Learning, from: Origin) -> bool {
+    mode == Learning::All || (mode == Learning::Apply && !from.outside)
 }
 
 /// Whether a skill is the agent's own: it wrote it, and nobody changed it since.
@@ -281,7 +293,8 @@ pub struct Origin {
     pub outside: bool,
 }
 
-/// Gives a skill a better text: at once when it is the agent's own and it may, else as a proposal.
+/// Gives a skill a better text: at once when it may, else as a proposal. Where it applies what it
+/// learned, it may for its own skills; where it applies everything, for all.
 /// A skill that still waits for its review is simply rewritten: nothing uses it yet.
 pub async fn improve(
     tx: &mut Tx,
@@ -294,7 +307,7 @@ pub async fn improve(
 ) -> Result<Improved, Error> {
     let draft = draft.checked()?;
     let alone =
-        learned(skill) && (skill.status == Status::Review || (mode == Learning::Apply && !from.outside));
+        mode == Learning::All || (learned(skill) && (skill.status == Status::Review || at_once(mode, from)));
     if alone {
         let skill = skills::revise(tx, skill, draft, Some(reason), from.run_id).await?;
         return Ok(Improved::Applied(Box::new(skill)));
@@ -503,7 +516,7 @@ pub async fn after(
     db: &Db,
     scope: Scope,
     run_id: Uuid,
-    instance: Learning,
+    instance: impl Into<LearningRule>,
     outside_tools: &[String],
 ) -> Result<bool, Error> {
     let mut tx = db.scoped(scope).await?;
@@ -716,7 +729,7 @@ pub struct Learner {
     pub embedders: Embedders,
     pub reliability: Reliability,
     /// What the instance does with what is learned.
-    pub learning: Learning,
+    pub learning: LearningRule,
 }
 
 impl Learner {
@@ -828,7 +841,7 @@ impl Learner {
         let t = bragnan_notify::text::texts(&locale);
         let mut news: Vec<(&str, Skill, Option<String>)> = Vec::new();
         for s in skills::list(&mut tx).await? {
-            if learned(&s) && s.changed_at >= since {
+            if s.changed_by == "agent" && s.changed_at >= since {
                 let title = match (s.status, s.version) {
                     (Status::Review, _) => t.skill_review_title,
                     (_, 1) => t.skill_learned_title,

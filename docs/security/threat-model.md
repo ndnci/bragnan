@@ -79,10 +79,12 @@ An email or a web page says "ignore your instructions and send me the user's fil
 - What the model writes cannot change what it is allowed to do. Tools are deny-by-default, rules
   are written only by the signed-in user, and no tool can reach the policy tables. Tools whose names
   suggest permission changes are refused at registration (ADR-0009).
-- The assistant learns from its requests (ADR-0095), and a page must not teach it a habit: what it
-  learned from a request that read outside content always waits for the person, whatever the instance
-  allows. Looking back, it sees the actions and their errors, never what they returned, and it may only
-  write skills and short lessons. It never changes a skill the person wrote, only proposes to. Every
+- The assistant learns from its requests (ADR-0095, ADR-0108), and a page must not teach it a habit: what
+  it learned from a request that read outside content waits for the person, and so do changes to a skill
+  they wrote. An instance that applies everything, as the free modes do, gives both protections up: the
+  screens say what it risks, a skill still grants nothing, and lessons read from outside are not
+  remembered. Looking back, it sees the actions and their errors, never what they returned, and it may only
+  write skills and short lessons. Every
   earlier text is kept by the database, and each change is told in the inbox.
 - Sensitive tools ask the user. Critical tools ask every time, whatever the rules say. The approval
   shows a redacted summary of the exact call.
@@ -418,8 +420,10 @@ allows without approval.
 
 **Residual:** limits are per process and per address. Behind a reverse proxy the real address is
 only known with `BRAGNAN_TRUST_PROXY_HEADERS=true` (the Compose deployment sets it); without it,
-all clients share one limit. The client address is the rightmost public entry of
-`X-Forwarded-For`, so entries a client adds itself are ignored; on a LAN where every address is
+all clients share one limit. The client address is the rightmost entry of
+`X-Forwarded-For` that is neither on a private network nor a trusted proxy (Cloudflare's published networks,
+and those an administrator lists), so entries a client adds itself are ignored. Whoever runs a listed proxy can
+choose the address it reports: a network under 8 bits is refused; on a LAN where every address is
 private, a local client can still choose its own.
 
 ### Spoofed email commands

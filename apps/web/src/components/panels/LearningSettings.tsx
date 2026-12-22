@@ -8,7 +8,7 @@ import { Select } from "../Select";
 import { Card, PanelSkeleton } from "./ui";
 
 type Choice = (typeof LEARNING)[number];
-type Mode = "off" | "propose" | "apply";
+type Mode = "off" | "propose" | "apply" | "all";
 
 /** What Bragnan does with what it learns from this person's requests (ADR-0095). */
 export function LearningSettings() {

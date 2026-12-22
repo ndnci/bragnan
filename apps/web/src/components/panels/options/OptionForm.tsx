@@ -344,7 +344,7 @@ function Field({
       return (
         <Textarea
           {...common}
-          description={t("listHint")}
+          description={said(hint, t("listHint"))}
           placeholder={text("example")}
           autosize
           minRows={3}

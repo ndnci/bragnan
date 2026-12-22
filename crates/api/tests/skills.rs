@@ -427,7 +427,7 @@ async fn a_skill_keeps_its_history_and_changes_wait_for_their_owner() {
     let (s, _, body) = call(&i.app, get("/api/v1/skills/learning", &i.ada)).await;
     assert_eq!(
         (s, read(&body)),
-        (StatusCode::OK, json!({"instance": "propose", "mode": "propose"}))
+        (StatusCode::OK, json!({"instance": "apply", "mode": "apply"}))
     );
     let careful = json!({"preferences": {"learning": "off"}});
     assert_eq!(

@@ -71,11 +71,12 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | Requests per minute | `BRAGNAN_API_RATE_LIMIT` |
 | Contact for browser notifications | `BRAGNAN_PUSH_CONTACT` |
 | Servers on your network | `BRAGNAN_MAIL_PRIVATE_HOSTS`, `BRAGNAN_CALENDAR_PRIVATE`, `BRAGNAN_MCP_PRIVATE`, `BRAGNAN_API_PRIVATE`, `BRAGNAN_VAULT_IMPORT_PRIVATE`, `BRAGNAN_IMPORT_SSH_PRIVATE_HOSTS` |
+| Proxies in front of Bragnan: Cloudflare (`true` or `false`), your own (addresses or networks) | `BRAGNAN_TRUST_CLOUDFLARE`, `BRAGNAN_TRUSTED_PROXIES` |
 | App catalogs, trusted publishers | `BRAGNAN_APP_REGISTRIES`, `BRAGNAN_APP_PUBLISHER_KEYS` |
 | New attempts (0 to 10), going on with another provider (`on` or `off`) | `BRAGNAN_MODEL_RETRIES`, `BRAGNAN_MODEL_FAILOVER` |
 | How far a request goes: model turns, actions, thousands of tokens, helpers | `BRAGNAN_REQUEST_TURNS`, `BRAGNAN_REQUEST_ACTIONS`, `BRAGNAN_REQUEST_KTOKENS`, `BRAGNAN_REQUEST_HELPERS` |
 | Deep research: started by the assistant (`on` or `off`), model turns, actions, thousands of tokens, minutes, helpers, helpers at once | `BRAGNAN_RESEARCH_BY_AGENT`, `BRAGNAN_RESEARCH_TURNS`, `BRAGNAN_RESEARCH_ACTIONS`, `BRAGNAN_RESEARCH_KTOKENS`, `BRAGNAN_RESEARCH_MINUTES`, `BRAGNAN_RESEARCH_HELPERS`, `BRAGNAN_RESEARCH_HELPERS_AT_ONCE` |
-| What the assistant does with what it learns (`off`, `propose` or `apply`) | `BRAGNAN_LEARNING` |
+| What the assistant does with what it learns (`mode`, `off`, `propose`, `apply` or `all`) | `BRAGNAN_LEARNING` |
 | Search on the web (`off`, `searxng`, `brave`, `tavily`, `exa` or `kagi`), the address of SearXNG, the key of the service | `BRAGNAN_WEB_SEARCH`, `BRAGNAN_SEARXNG_URL`, `BRAGNAN_WEB_SEARCH_API_KEY_FILE` |
 | Scientific papers (`on` or `off`), the contact address, the keys of OpenAlex and Semantic Scholar | `BRAGNAN_PAPERS`, `BRAGNAN_PAPERS_CONTACT`, `BRAGNAN_OPENALEX_API_KEY_FILE`, `BRAGNAN_SEMANTIC_SCHOLAR_API_KEY_FILE` |
 | Versions offered | `BRAGNAN_UPDATE_CHANNEL` |

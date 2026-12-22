@@ -531,7 +531,8 @@ pub async fn export(
 /// How the assistant learns here, for this person.
 #[derive(Serialize, ToSchema)]
 pub struct SkillLearning {
-    /// What the instance does with what is learned: `off`, `propose` or `apply`.
+    /// What the instance does with what is learned from this person: `off`, `propose`, `apply` or
+    /// `all`.
     #[schema(value_type = String)]
     pub instance: bragnan_core::config::Learning,
     /// What happens for this person, who may want it more careful.
@@ -545,9 +546,9 @@ pub async fn learning_mode(
     State(state): State<AppState>,
     Authed(ctx): Authed,
 ) -> ApiResult<Json<SkillLearning>> {
-    let instance = state.cfg.learning;
     let mut tx = state.db.scoped(ctx.scope()).await?;
-    let mode = learning::mode(&mut tx, instance).await?;
+    let instance = learning::here(&mut tx, state.cfg.learning).await?;
+    let mode = learning::mode(&mut tx, state.cfg.learning).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(Json(SkillLearning { instance, mode }))
 }
