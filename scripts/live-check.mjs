@@ -20,7 +20,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const base = new URL(process.env.LIVE_CHECK_URL ?? "http://localhost:3180");
 const MODEL = process.env.LIVE_CHECK_MODEL ?? "deepseek/deepseek-v4-flash";
 const MOST = Math.round(Number(process.env.LIVE_CHECK_USD ?? 1) * 1e6);
-const PERSON = { email: "live@example.test", password: "live check only, in the dev VM" };
+const PERSON = { email: "live@example.test", password: "only for the dev VM, nothing real" };
 const die = (message) => {
   console.error(message);
   process.exit(1);
