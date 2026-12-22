@@ -71,6 +71,15 @@ importers:
       '@bragnan/sdk':
         specifier: workspace:*
         version: link:../../packages/sdk
+      '@formatjs/intl-locale':
+        specifier: 5.5.3
+        version: 5.5.3
+      '@formatjs/intl-pluralrules':
+        specifier: 7.2.1
+        version: 7.2.1
+      '@formatjs/intl-relativetimeformat':
+        specifier: 13.0.6
+        version: 13.0.6
       '@react-native-community/slider':
         specifier: 5.2.1
         version: 5.2.1
@@ -1429,11 +1438,26 @@ packages:
   '@formatjs/intl-datetimeformat@8.2.3':
     resolution: {integrity: sha512-Ez/tiX+k+qCSBCALvFSGwLmnXga1R7KMxG/1160rzoD+wlUYvPGDsOsuq31LQYYtqxvdUStCxBTm27IXOQZJqw==}
 
+  '@formatjs/intl-getcanonicallocales@4.0.0':
+    resolution: {integrity: sha512-Q+2YXE4CGsIyfVAlvn6VHLlprjZXa8gAVFrZn/UV1sNNQcl4NAhfct5Ltha7szRJgo8rKoKL1fcnfNQFOt7CpA==}
+
+  '@formatjs/intl-locale@5.5.3':
+    resolution: {integrity: sha512-A9YZQpwW3+4/sixMwDmHkFa9KkXFz3CB0XUI7Y1CweAkkpIz4Wh1U5WLnv6Y9UbSSTs3gWAxLFzq8ZnoUQmB3A==}
+
   '@formatjs/intl-localematcher@0.10.4':
     resolution: {integrity: sha512-G8uaHxciSKWiKRuBsB/kXd1401ZFXn9OB6N6wXH831b5ffJAnTUOH0dNOvPbMojAntwzvIohGoB8Av+D/yiB+A==}
 
   '@formatjs/intl-numberformat@10.2.1':
     resolution: {integrity: sha512-DX6GtFdhBIkV+7oOIAmBzpIPlGVG6q/pPzZpFn1XTFR982fhUTrQl4ijTNQnlySjzW008p96p2KIcYgl8jYf1g==}
+
+  '@formatjs/intl-pluralrules@7.2.1':
+    resolution: {integrity: sha512-/SXm39m5lNf72aAOvvLVI47jqYIOGbLFIWRsferH+9gdM3DUPvrGAoHioPNmIcMNNmOIq9VhTAWMYukwMJvdGw==}
+
+  '@formatjs/intl-relativetimeformat@13.0.6':
+    resolution: {integrity: sha512-42rGg681ELsDZVVPDK4p96wy4mjalD7B75RR15tGkhHtFepcHocg2RR7Sh9r3AP4QOcIWMJELcXva9HrgtLOhA==}
+
+  '@formatjs/intl-supportedvaluesof@3.1.2':
+    resolution: {integrity: sha512-PKUOWdNCTmQ9JTKdvsmWYwNRb78dfkb4hKY7XqCFc5sPH2c079NTR9G6VeDEnno+BEMAowAvrQcd0fAjziUXIw==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -8407,6 +8431,13 @@ snapshots:
     dependencies:
       '@formatjs/intl-localematcher': 0.10.4
 
+  '@formatjs/intl-getcanonicallocales@4.0.0': {}
+
+  '@formatjs/intl-locale@5.5.3':
+    dependencies:
+      '@formatjs/intl-getcanonicallocales': 4.0.0
+      '@formatjs/intl-supportedvaluesof': 3.1.2
+
   '@formatjs/intl-localematcher@0.10.4':
     dependencies:
       '@formatjs/fast-memoize': 3.1.8
@@ -8415,6 +8446,19 @@ snapshots:
     dependencies:
       '@formatjs/bigdecimal': 0.2.12
       '@formatjs/intl-localematcher': 0.10.4
+
+  '@formatjs/intl-pluralrules@7.2.1':
+    dependencies:
+      '@formatjs/bigdecimal': 0.2.12
+      '@formatjs/intl-localematcher': 0.10.4
+
+  '@formatjs/intl-relativetimeformat@13.0.6':
+    dependencies:
+      '@formatjs/intl-localematcher': 0.10.4
+
+  '@formatjs/intl-supportedvaluesof@3.1.2':
+    dependencies:
+      '@formatjs/fast-memoize': 3.1.8
 
   '@humanfs/core@0.19.2':
     dependencies:

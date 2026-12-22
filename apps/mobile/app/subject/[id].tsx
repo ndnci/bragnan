@@ -135,7 +135,7 @@ export default function SubjectScreen() {
               <Card style={n.read_at ? undefined : { borderColor: theme.accent }}>
                 <Label>{n.title}</Label>
                 {n.body ? <Note>{n.body}</Note> : null}
-                <Note>{format.relativeTime(new Date(n.created_at))}</Note>
+                <Note>{format.relativeTime(new Date(n.created_at), Date.now())}</Note>
               </Card>
             </Pressable>
           ))}

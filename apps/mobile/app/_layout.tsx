@@ -1,3 +1,4 @@
+import "@/intl"; // first: the texts need it
 import { useEffect, useState, type ReactNode } from "react";
 import { Stack, useRouter } from "expo-router";
 import { StatusBar } from "expo-status-bar";
