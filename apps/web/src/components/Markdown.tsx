@@ -34,7 +34,10 @@ export function Markdown({
   views?: boolean;
 }) {
   const inside = useContext(Views);
-  const blocks = useMemo(() => parseMarkdown(source, { breaks: !wrapped, app: views }), [source, wrapped, views]);
+  const blocks = useMemo(
+    () => parseMarkdown(source, { breaks: !wrapped, app: views }),
+    [source, wrapped, views],
+  );
   return (
     <Views.Provider value={views ? (inside ?? -1) + 1 : null}>
       <div dir="auto" className={className ? `markdown ${className}` : "markdown"}>
