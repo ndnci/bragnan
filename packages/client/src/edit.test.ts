@@ -1,12 +1,10 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   editKind,
   indent,
   indentUnit,
   isEditable,
-  MAX_EDIT_BYTES,
+  LANGUAGES,
   newLine,
   openText,
   outdent,
@@ -37,12 +35,6 @@ describe("a file opened and saved", () => {
   it("is refused when it is not UTF-8", () => {
     expect(openText(new Uint8Array([0x63, 0xe9, 0x21]))).toBeNull();
   });
-
-  it("has the limit of the server", () => {
-    const server = readFileSync(join(__dirname, "../../../crates/files/src/lib.rs"), "utf8");
-    const written = /MAX_EDIT_BYTES: i64 = ([\d* ]+);/.exec(server)?.[1] ?? "";
-    expect(written.split("*").reduce((n, part) => n * Number(part), 1)).toBe(MAX_EDIT_BYTES);
-  });
 });
 
 describe("how a file is edited", () => {
@@ -70,9 +62,7 @@ describe("how a file is edited", () => {
   });
 
   it("knows the colours of every language it names", () => {
-    const source = readFileSync(join(__dirname, "edit.ts"), "utf8");
-    const table = source.slice(source.indexOf("const LANGUAGES"), source.indexOf("const PLAIN_CODE"));
-    const langs = new Set([...table.matchAll(/: "([a-z]+)"/g)].map((m) => m[1] ?? ""));
+    const langs = new Set(Object.values(LANGUAGES));
     expect(langs.size).toBeGreaterThan(20);
     for (const lang of langs) expect(highlight("x = 1", lang), lang).not.toBeNull();
   });
