@@ -1641,7 +1641,7 @@
       "change": "Ændr budgettet eller tiden",
       "conclude": "Giv mig hvad du har",
       "hint": "Giv den mere: lige så meget igen som instansen tillader én anmodning. Giv mig hvad du har: den skriver sin konklusion ud fra hvad den fandt, uden at starte noget nyt.",
-      "hintCost": "Det fortsætter, når du fjerner dets budget; en tid begrænser det stadig. En administrator kan indtaste prisen for denne model under Administration → Modeller, så budgetter tæller det. Giv mig hvad du har: det skriver sin konklusion ud fra hvad det fandt, uden at starte noget nyt.",
+      "hintCost": "Det fortsætter, når du fjerner dets budget; en tid begrænser det stadig. En administrator kan indtaste prisen for denne model under Administration, Modeller, så budgetter tæller det. Giv mig hvad du har: det skriver sin konklusion ud fra hvad det fandt, uden at starte noget nyt.",
       "hintOwn": "Den fortsætter, når du hæver hvad du gav den. Giv mig hvad du har: den skriver sin konklusion ud fra hvad den fandt, uden at starte noget nyt."
     },
     "reports": {

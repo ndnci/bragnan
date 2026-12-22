@@ -1641,7 +1641,7 @@
       "change": "Ändra budgeten eller tiden",
       "conclude": "Ge mig vad du har",
       "hint": "Ge den mer: lika mycket igen som instansen tillåter en förfrågan. Ge mig vad du har: den skriver sin slutsats från vad den hittade, utan att starta något nytt.",
-      "hintCost": "Det fortsätter när du tar bort dess budget; en tid begränsar det fortfarande. En administratör kan ange priset för denna modell i Administration → Modeller, så att budgetar räknar med det. Ge mig vad du har: det skriver sin slutsats från vad det hittade, utan att starta något nytt.",
+      "hintCost": "Det fortsätter när du tar bort dess budget; en tid begränsar det fortfarande. En administratör kan ange priset för denna modell i Administration, Modeller, så att budgetar räknar med det. Ge mig vad du har: det skriver sin slutsats från vad det hittade, utan att starta något nytt.",
       "hintOwn": "Den fortsätter när du höjer vad du gav den. Ge mig vad du har: den skriver sin slutsats från vad den hittade, utan att starta något nytt."
     },
     "reports": {

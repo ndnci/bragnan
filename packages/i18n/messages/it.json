@@ -1641,7 +1641,7 @@
       "change": "Modifica il budget o il tempo",
       "conclude": "Dammi ciò che hai",
       "hint": "Dagli di più: tanto quanto l'istanza consente a una richiesta. Dammi ciò che hai: scrive la sua conclusione da ciò che ha trovato, senza iniziare nulla di nuovo.",
-      "hintCost": "Continua una volta che rimuovi il suo budget; un tempo lo limita ancora. Un amministratore può inserire il prezzo di questo modello in Amministrazione → Modelli, così i budget lo considerano. Dammi quello che hai: scrive la sua conclusione da ciò che ha trovato, senza iniziare nulla di nuovo.",
+      "hintCost": "Continua una volta che rimuovi il suo budget; un tempo lo limita ancora. Un amministratore può inserire il prezzo di questo modello in Amministrazione, Modelli, così i budget lo considerano. Dammi quello che hai: scrive la sua conclusione da ciò che ha trovato, senza iniziare nulla di nuovo.",
       "hintOwn": "Continua una volta che aumenti ciò che gli hai dato. Dammi ciò che hai: scrive la sua conclusione da ciò che ha trovato, senza iniziare nulla di nuovo."
     },
     "reports": {

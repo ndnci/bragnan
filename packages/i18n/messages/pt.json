@@ -1641,7 +1641,7 @@
       "change": "Alterar o orçamento ou o tempo",
       "conclude": "Dê-me o que tem",
       "hint": "Dar mais: tanto quanto a instância permite para uma solicitação. Dê-me o que tem: escreve a sua conclusão a partir do que encontrou, sem iniciar nada novo.",
-      "hintCost": "Continua assim que retirar o seu orçamento; um tempo ainda o limita. Um administrador pode inserir o preço deste modelo em Administração → Modelos, para que os orçamentos o contabilizem. Dê-me o que tem: escreve a sua conclusão a partir do que encontrou, sem iniciar nada de novo.",
+      "hintCost": "Continua assim que retirar o seu orçamento; um tempo ainda o limita. Um administrador pode inserir o preço deste modelo em Administração, Modelos, para que os orçamentos o contabilizem. Dê-me o que tem: escreve a sua conclusão a partir do que encontrou, sem iniciar nada de novo.",
       "hintOwn": "Continua assim que aumentar o que lhe deu. Dê-me o que tem: escreve a sua conclusão a partir do que encontrou, sem iniciar nada novo."
     },
     "reports": {

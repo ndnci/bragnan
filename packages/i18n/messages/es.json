@@ -1641,7 +1641,7 @@
       "change": "Cambia el presupuesto o el tiempo",
       "conclude": "Dame lo que tienes",
       "hint": "Dale más: tanto de nuevo como la instancia permita a una solicitud. Dame lo que tienes: escribe su conclusión a partir de lo que encontró, sin iniciar nada nuevo.",
-      "hintCost": "Continúa una vez que le quitas el presupuesto; un tiempo aún lo limita. Un administrador puede ingresar el precio de este modelo en Administración → Modelos, para que los presupuestos lo tengan en cuenta. Dame lo que tienes: escribe su conclusión a partir de lo que encontró, sin empezar nada nuevo.",
+      "hintCost": "Continúa una vez que le quitas el presupuesto; un tiempo aún lo limita. Un administrador puede ingresar el precio de este modelo en Administración, Modelos, para que los presupuestos lo tengan en cuenta. Dame lo que tienes: escribe su conclusión a partir de lo que encontró, sin empezar nada nuevo.",
       "hintOwn": "Continúa una vez que aumentes lo que le diste. Dame lo que tienes: escribe su conclusión a partir de lo que encontró, sin iniciar nada nuevo."
     },
     "reports": {

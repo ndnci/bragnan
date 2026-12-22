@@ -1641,7 +1641,7 @@
       "change": "Endre budsjettet eller tiden",
       "conclude": "Gi meg det du har",
       "hint": "Gi den mer: like mye til som instansen tillater én forespørsel. Gi meg det du har: den skriver konklusjonen sin fra det den fant, uten å starte noe nytt.",
-      "hintCost": "Den fortsetter når du fjerner budsjettet; en tidsbegrensning gjelder fortsatt. En administrator kan angi prisen for denne modellen i Administrasjon → Modeller, slik at budsjetter teller den. Gi meg det du har: den skriver konklusjonen sin fra det den fant, uten å starte noe nytt.",
+      "hintCost": "Den fortsetter når du fjerner budsjettet; en tidsbegrensning gjelder fortsatt. En administrator kan angi prisen for denne modellen i Administrasjon, Modeller, slik at budsjetter teller den. Gi meg det du har: den skriver konklusjonen sin fra det den fant, uten å starte noe nytt.",
       "hintOwn": "Den fortsetter når du øker det du ga den. Gi meg det du har: den skriver konklusjonen sin fra det den fant, uten å starte noe nytt."
     },
     "reports": {

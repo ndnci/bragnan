@@ -1641,7 +1641,7 @@
       "change": "Change the budget or the time",
       "conclude": "Give me what you have",
       "hint": "Give it more: as much again as the instance allows one request. Give me what you have: it writes its conclusion from what it found, without starting anything new.",
-      "hintCost": "It goes on once you take its budget away; a time still limits it. An administrator can enter the price of this model in Administration → Models, so that budgets count it. Give me what you have: it writes its conclusion from what it found, without starting anything new.",
+      "hintCost": "It goes on once you take its budget away; a time still limits it. An administrator can enter the price of this model in Administration, Models, so that budgets count it. Give me what you have: it writes its conclusion from what it found, without starting anything new.",
       "hintOwn": "It goes on once you raise what you gave it. Give me what you have: it writes its conclusion from what it found, without starting anything new."
     },
     "reports": {

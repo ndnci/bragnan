@@ -1641,7 +1641,7 @@
       "change": "Muuta budjettia tai aikaa",
       "conclude": "Anna minulle, mitä sinulla on",
       "hint": "Anna sille lisää: yhtä paljon uudelleen kuin instanssi sallii yhdelle pyynnölle. Anna minulle, mitä sinulla on: se kirjoittaa johtopäätöksensä löytämästään, aloittamatta mitään uutta.",
-      "hintCost": "Se jatkuu, kun poistat sen budjetin; aika rajoittaa sitä edelleen. Ylläpitäjä voi syöttää tämän mallin hinnan Hallinta → Mallit -osiossa, jotta budjetit huomioivat sen. Anna minulle mitä sinulla on: se kirjoittaa johtopäätöksensä löytämästään, aloittamatta mitään uutta.",
+      "hintCost": "Se jatkuu, kun poistat sen budjetin; aika rajoittaa sitä edelleen. Ylläpitäjä voi syöttää tämän mallin hinnan Hallinta, Mallit -osiossa, jotta budjetit huomioivat sen. Anna minulle mitä sinulla on: se kirjoittaa johtopäätöksensä löytämästään, aloittamatta mitään uutta.",
       "hintOwn": "Se jatkaa, kun nostat sille antamaasi. Anna minulle, mitä sinulla on: se kirjoittaa johtopäätöksensä löytämästään, aloittamatta mitään uutta."
     },
     "reports": {

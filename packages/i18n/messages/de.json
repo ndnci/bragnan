@@ -1641,7 +1641,7 @@
       "change": "Ändere das Budget oder die Zeit",
       "conclude": "Gib mir, was du hast",
       "hint": "Mehr geben: noch einmal so viel, wie die Instanz einer Anfrage erlaubt. Gib mir, was du hast: Es schreibt seine Schlussfolgerung aus dem, was es gefunden hat, ohne etwas Neues zu beginnen.",
-      "hintCost": "Sie wird fortgesetzt, sobald du das Budget entfernst; eine zeitliche Begrenzung bleibt bestehen. Ein Administrator kann den Preis dieses Modells in Administration → Modelle eingeben, damit Budgets ihn berücksichtigen. Gib mir, was du hast: Er schreibt seine Schlussfolgerung aus dem, was er gefunden hat, ohne etwas Neues zu beginnen.",
+      "hintCost": "Sie wird fortgesetzt, sobald du das Budget entfernst; eine zeitliche Begrenzung bleibt bestehen. Ein Administrator kann den Preis dieses Modells in Administration, Modelle eingeben, damit Budgets ihn berücksichtigen. Gib mir, was du hast: Er schreibt seine Schlussfolgerung aus dem, was er gefunden hat, ohne etwas Neues zu beginnen.",
       "hintOwn": "Es geht weiter, sobald du erhöhst, was du ihm gegeben hast. Gib mir, was du hast: Es schreibt seine Schlussfolgerung aus dem, was es gefunden hat, ohne etwas Neues zu beginnen."
     },
     "reports": {
