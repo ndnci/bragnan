@@ -330,7 +330,7 @@ pub async fn act(client: &mut Client, id: &str, what: &str, out: Out) -> Result<
 // ── The server ──────────────────────────────────────────────────────────────
 
 /// `1.5 GB`, as people say a memory.
-fn size(bytes: &Value) -> String {
+fn gigabytes(bytes: &Value) -> String {
     format!(
         "{:.1} GB",
         bytes.as_f64().unwrap_or_default() / f64::from(1 << 30)
@@ -355,10 +355,10 @@ pub async fn server_work(client: &mut Client, stop: Option<&str>, late: bool, ou
     println!(
         "Processor {:.0} %, memory {} of {}, disk {} of {}",
         used["cpu_percent"].as_f64().unwrap_or_default(),
-        size(&used["memory_bytes"]),
-        size(&used["memory_total_bytes"]),
-        size(&used["disk_bytes"]),
-        size(&used["disk_total_bytes"]),
+        gigabytes(&used["memory_bytes"]),
+        gigabytes(&used["memory_total_bytes"]),
+        gigabytes(&used["disk_bytes"]),
+        gigabytes(&used["disk_total_bytes"]),
     );
     let table = rows(&all["work"])
         .iter()

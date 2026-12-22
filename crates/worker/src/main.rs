@@ -348,7 +348,7 @@ impl Process {
         })
         .register(bragnan_worker::updates::Check::from_config(cfg))
         .register(bragnan_worker::server_jobs::NightlyBackup::from_config(cfg))
-        .register(bragnan_worker::auto_updates::Auto::from_config(cfg, &envelope))
+        .register(bragnan_worker::auto_updates::Auto::from_config(cfg, envelope))
         .register(bragnan_worker::install_count::Count::from_config(cfg))
         .register(bragnan_worker::server_jobs::DomainsRecheck::from_config(cfg))
         .register(bragnan_worker::notify_jobs::Deliver { channels })

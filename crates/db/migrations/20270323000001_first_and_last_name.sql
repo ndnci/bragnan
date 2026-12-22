@@ -8,7 +8,7 @@ ALTER TABLE users
 ALTER TABLE users DROP CONSTRAINT users_display_name_check;
 ALTER TABLE users ADD CONSTRAINT users_display_name_check CHECK (length(display_name) BETWEEN 1 AND 241);
 
--- "Ahliman HUSEYNOV" is Ahliman, then HUSEYNOV: the first word, and all the others. The whole name stays as it
+-- "Grace HOPPER" is Grace, then HOPPER: the first word, and all the others. The whole name stays as it
 -- was written.
 UPDATE users
 SET first_name = coalesce(nullif(substring(btrim(display_name) FROM '^\S+'), ''), display_name),

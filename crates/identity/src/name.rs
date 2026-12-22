@@ -62,13 +62,13 @@ mod tests {
     #[test]
     fn a_whole_name_is_its_first_word_and_the_others() {
         for (whole, first, last) in [
-            ("Ahliman HUSEYNOV", "Ahliman", "HUSEYNOV"),
+            ("Grace HOPPER", "Grace", "HOPPER"),
             (" Ada ", "Ada", ""),
             ("Ludwig van Beethoven", "Ludwig", "van Beethoven"),
             ("Ada   Lovelace", "Ada", "Lovelace"),
         ] {
             assert_eq!(
-                parts(&PersonName::split(whole).unwrap()),
+                parts(&PersonName::split(whole).expect("a name")),
                 (first, last),
                 "{whole}"
             );
@@ -78,11 +78,17 @@ mod tests {
 
     #[test]
     fn the_two_names_come_before_the_whole_one() {
-        let n = PersonName::given(Some("Jean Pierre"), Some(" Martin "), Some("Somebody Else")).unwrap();
+        let n =
+            PersonName::given(Some("Jean Pierre"), Some(" Martin "), Some("Somebody Else")).expect("a name");
         assert_eq!(parts(&n), ("Jean Pierre", "Martin"));
         assert_eq!(n.whole(), "Jean Pierre Martin");
-        assert_eq!(PersonName::given(Some("Ada"), None, None).unwrap().whole(), "Ada");
-        let field = |r: Result<PersonName, Error>| format!("{:?}", r.unwrap_err());
+        assert_eq!(
+            PersonName::given(Some("Ada"), None, None)
+                .expect("a name")
+                .whole(),
+            "Ada"
+        );
+        let field = |r: Result<PersonName, Error>| format!("{:?}", r.expect_err("refused"));
         assert!(field(PersonName::given(None, Some("Lovelace"), None)).contains("first_name"));
         assert!(field(PersonName::given(None, None, Some(""))).contains("display_name"));
         assert!(PersonName::new("Ada", &"x".repeat(121)).is_err());

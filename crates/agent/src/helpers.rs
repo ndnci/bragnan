@@ -221,7 +221,7 @@ mod tests {
             Some("Read the guide")
         );
         assert_eq!(goal(None, " \n "), None);
-        let long = goal(None, &"é".repeat(400)).unwrap();
+        let long = goal(None, &"é".repeat(400)).expect("a goal");
         assert_eq!(long.chars().count(), 160);
         assert!(long.ends_with('…'));
     }

@@ -191,7 +191,7 @@ async fn list(app: &Router, who: &(String, String)) -> Value {
     v
 }
 
-fn of<'a>(list: &'a Value, id: Uuid) -> Option<&'a Value> {
+fn of(list: &Value, id: Uuid) -> Option<&Value> {
     list["work"]
         .as_array()
         .unwrap()

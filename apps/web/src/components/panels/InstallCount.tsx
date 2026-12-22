@@ -72,6 +72,7 @@ export function InstallCountCard() {
             description={data.address ? undefined : t("notHere")}
             checked={data.address !== null && data.on === true}
             disabled={saving || !data.address}
+            data-reason-shown // In its description.
             onChange={(e) => answer(e.currentTarget.checked)}
           />
           {data.address && <Sent count={data} />}
@@ -90,7 +91,7 @@ export function InstallCountCard() {
 export function InstallCountQuestion() {
   const t = useTranslations("installCount");
   const { data } = useInstallCount();
-  const { answer, saving } = useAnswer();
+  const { answer, saving: busy } = useAnswer();
   if (!data?.address) return null;
   return (
     <div className="flex flex-col gap-3">
@@ -98,10 +99,10 @@ export function InstallCountQuestion() {
       <Sent count={data} />
       {data.on === null || data.on === undefined ? (
         <div className="flex flex-wrap gap-2">
-          <Button size="sm" loading={saving} onClick={() => answer(true)}>
+          <Button size="sm" loading={busy} onClick={() => answer(true)}>
             {t("yes")}
           </Button>
-          <Button size="sm" variant="default" disabled={saving} onClick={() => answer(false)}>
+          <Button size="sm" variant="default" disabled={busy} onClick={() => answer(false)}>
             {t("no")}
           </Button>
         </div>

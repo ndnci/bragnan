@@ -57,7 +57,7 @@ async fn the_names_there_were_are_split_and_none_is_lost() {
     let long = "x".repeat(120);
     let mut people = Vec::new();
     for (whole, first, last) in [
-        ("Ahliman HUSEYNOV", "Ahliman", "HUSEYNOV"),
+        ("Grace HOPPER", "Grace", "HOPPER"),
         ("Ada", "Ada", ""),
         ("Ludwig  van Beethoven", "Ludwig", "van Beethoven"),
         (" Grace Hopper ", "Grace", "Hopper"),

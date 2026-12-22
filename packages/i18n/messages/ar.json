@@ -10190,8 +10190,8 @@
     "all": "جميع المساعدين",
     "named": "المساعد {number} · {goal}",
     "nameless": "المساعد {number}",
-    "count": "{count, plural, one {# مساعد} other {# مساعدين}}",
-    "working": "{count, plural, one {# مساعد} other {# مساعدين}}، {working} في العمل",
+    "count": "{count, plural, zero {لا مساعدين} one {مساعد واحد} two {مساعدان} few {# مساعدين} many {# مساعدًا} other {# مساعد}}",
+    "working": "{count, plural, zero {لا مساعدين} one {مساعد واحد} two {مساعدان} few {# مساعدين} many {# مساعدًا} other {# مساعد}}، {working} في العمل",
     "line": {
       "doing": "{action} · {time}",
       "thinking": "تفكير · {time}",
@@ -10285,7 +10285,7 @@
     "told": {
       "title": "{what} يستغرق وقتًا طويلاً",
       "titleOf": "{what} من {person} يستغرق وقتًا طويلاً",
-      "many": "{count, plural, one {# عمل يستغرق} other {# أعمال تستغرق}} وقتًا أطول بكثير من المتوقع",
+      "many": "{count, plural, zero {لا أعمال تستغرق} one {عمل واحد يستغرق} two {عملان يستغرقان} few {# أعمال تستغرق} many {# عملًا يستغرق} other {# عمل يستغرق}} وقتًا أطول بكثير من المتوقع",
       "manyBody": "قد يكون الخادم يعاني من نقص في المساحة، أو قد يكون هناك شيء عالق.",
       "see": "عرض"
     },
@@ -10300,7 +10300,7 @@
       "title": "ما يستخدمه الخادم",
       "intro": "يُقرأ كل ثانيتين أثناء فتح هذه الصفحة.",
       "processor": "المعالج",
-      "processors": "{count, plural, one {# نواة} other {# أنوية}}",
+      "processors": "{count, plural, zero {لا أنوية} one {نواة واحدة} two {نواتان} few {# أنوية} many {# نواة} other {# نواة}}",
       "memory": "الذاكرة",
       "disk": "القرص",
       "of": "{used} من {total}",

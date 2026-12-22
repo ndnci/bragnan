@@ -208,10 +208,8 @@ async fn a_correction_installs_itself_at_night_a_day_after_the_message() {
         format!("Bragnan {fix} did not install itself")
     );
     assert_eq!(auto.tick(&db, next + Duration::days(1)).await.unwrap(), None);
-    assert_eq!(
-        (asked.orders.lock().unwrap().len(), titles(&db, ada).await.len()),
-        (1, 2)
-    );
+    assert_eq!(asked.orders.lock().unwrap().len(), 1);
+    assert_eq!(titles(&db, ada).await.len(), 2);
 
     // New features too, when an administrator wants them; nothing at all when nobody does.
     auto.choice.mode = AutoMode::None;
