@@ -10,6 +10,7 @@ import {
 } from "@tabler/icons-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
+import { Command } from "@/components/Copy";
 import { DisabledReason, GuideLink, SubmitButton } from "@/components/Explain";
 import { FormActions, FormModal } from "@/components/FormModal";
 import {

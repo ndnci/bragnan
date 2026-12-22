@@ -15,6 +15,8 @@ its Conventional Commits.
 - **The limits named in the texts are the ones applied**: 47 numbers were written by hand in every language,
   and could go on saying an old one. They now come from one list, checked against the code, and are written
   as each language writes numbers.
+- The name Bragnan is written the same in every language: Arabic, Hindi, Armenian, Japanese and Korean
+  spelled it several ways in their own letters.
 
 ### Security
 - **Addresses the outbound guard missed**: requests to a few special-use ranges (deprecated IPv6

@@ -121,7 +121,8 @@ async function reread(code, english, before, translated) {
               `You proofread the ${code} translation of an app's interface. Rules for this language: ${WORDING[code]} ` +
               "Correct a translation that breaks these rules, says something else than the English, or is not " +
               "what a native speaker would write; adjust gender and agreement. Keep the others as they are. " +
-              "Never change what is between braces, the tags, or the name Bragnan. Answer with one JSON object: " +
+              "Never change what is between braces or the tags. The name Bragnan keeps its Latin letters in every " +
+              "language, also where the translation spelled it out. Answer with one JSON object: " +
               "each key with its final translation as a string.",
           },
           { role: "user", content: JSON.stringify(batch) },

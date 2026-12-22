@@ -23,7 +23,7 @@ export function CopyIcon({ value }: { value: string }) {
 /** A command (or a line of a file) to use on the server: whole, never cut, with a button to copy it. */
 export function Command({ children }: { children: string }) {
   return (
-    <span className="flex w-fit max-w-full items-center gap-1 rounded-md bg-surface py-0.5 ps-2 pe-1 text-text">
+    <span className="flex w-fit max-w-full items-center gap-1 rounded-md bg-surface py-0.5 ps-2 pe-1 text-ink">
       <code className="min-w-0 font-mono text-xs [overflow-wrap:anywhere]">{children}</code>
       <CopyIcon value={children} />
     </span>

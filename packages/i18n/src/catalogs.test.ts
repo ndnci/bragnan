@@ -114,6 +114,21 @@ describe("translation catalogs", () => {
     });
   }
 
+  it("writes the name the same everywhere: never spelled out in another alphabet", () => {
+    for (const app of ["", "mobile", "extension"]) {
+      const named = [...flatten(load("en", app))].filter(([, text]) => text.includes("Bragnan"));
+      for (const locale of locales) {
+        const cat = flatten(load(locale, app));
+        const without = named.map(([key]) => key).filter((key) => !cat.get(key)?.includes("Bragnan"));
+        // One sentence goes without it in French.
+        expect(
+          without.filter((key) => key !== "memory.topics.none"),
+          `${locale} ${app}`,
+        ).toEqual([]);
+      }
+    }
+  });
+
   it("keeps the exact tagline in every locale", () => {
     for (const locale of locales) {
       expect(flatten(load(locale)).get("app.tagline")).toBe("Not another chatbot. Your own intelligence.");
