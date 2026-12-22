@@ -133,7 +133,11 @@
   height: 440px;
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 62%);
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, var(--accent) 12%, transparent),
+    transparent 62%
+  );
   overflow: hidden;
 }
 .helpers-network [data-mood="waits"],
