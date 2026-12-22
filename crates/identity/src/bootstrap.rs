@@ -6,6 +6,7 @@ use bragnan_db::{AuditEntry, Db, audit, db_err};
 use time::OffsetDateTime;
 use uuid::Uuid;
 
+use crate::name::PersonName;
 use crate::{
     password,
     session::{self, IssuedSession, SessionKind, SessionMeta},
@@ -56,7 +57,7 @@ pub async fn ensure_token(db: &Db, ttl: time::Duration) -> Result<BootstrapState
 pub struct FirstAdmin {
     pub email: String,
     pub password: String,
-    pub display_name: String,
+    pub name: PersonName,
     pub locale: String,
     pub timezone: String,
 }
@@ -72,7 +73,6 @@ pub async fn create_first_admin(
     session_ttl: time::Duration,
 ) -> Result<BootstrapOutcome, Error> {
     let email = validate::email(&admin.email)?;
-    validate::display_name(&admin.display_name)?;
     validate::locale(&admin.locale)?;
     validate::timezone(&admin.timezone)?;
     password::check_policy(&admin.password, &email)?;
@@ -91,7 +91,7 @@ pub async fn create_first_admin(
             token: token.expose().clone(),
             email: admin.email,
             password: admin.password,
-            display_name: admin.display_name,
+            name: admin.name,
             locale: admin.locale,
             timezone: admin.timezone,
         },
@@ -135,7 +135,7 @@ pub struct BootstrapInput {
     pub token: String,
     pub email: String,
     pub password: String,
-    pub display_name: String,
+    pub name: PersonName,
     pub locale: String,
     pub timezone: String,
 }
@@ -157,7 +157,6 @@ pub async fn complete(
     meta: &SessionMeta,
 ) -> Result<BootstrapOutcome, Error> {
     let email = validate::email(&input.email)?;
-    let display_name = validate::display_name(&input.display_name)?;
     let locale = validate::locale(&input.locale)?;
     let timezone = validate::timezone(&input.timezone)?;
     password::check_policy(&input.password, &email)?;
@@ -208,7 +207,7 @@ pub async fn complete(
     } = insert_first_admin(
         &mut tx,
         &email,
-        &display_name,
+        &input.name,
         &locale,
         &timezone,
         Some(&password_hash),
@@ -265,7 +264,7 @@ pub async fn lock(tx: &mut bragnan_db::Tx) -> Result<(), Error> {
 pub async fn insert_first_admin(
     tx: &mut bragnan_db::Tx,
     email: &str,
-    display_name: &str,
+    name: &PersonName,
     locale: &str,
     timezone: &str,
     password_hash: Option<&str>,
@@ -278,18 +277,22 @@ pub async fn insert_first_admin(
     };
     sqlx::query("INSERT INTO tenants (id, name) VALUES ($1, $2)")
         .bind(ids.tenant_id)
-        .bind(format!("{display_name}'s instance"))
+        .bind(format!(
+            "{}'s instance",
+            name.whole().chars().take(180).collect::<String>()
+        ))
         .execute(&mut **tx)
         .await
         .map_err(db_err)?;
     sqlx::query(
-        "INSERT INTO users (id, tenant_id, email, display_name, locale, timezone, password_hash, role_id)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, provided_role($2, 'owner'))",
+        "INSERT INTO users (id, tenant_id, email, first_name, last_name, locale, timezone, password_hash, role_id)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, provided_role($2, 'owner'))",
     )
     .bind(ids.user_id)
     .bind(ids.tenant_id)
     .bind(email)
-    .bind(display_name)
+    .bind(name.first())
+    .bind(name.last())
     .bind(locale)
     .bind(timezone)
     .bind(password_hash)

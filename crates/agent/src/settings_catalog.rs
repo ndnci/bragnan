@@ -25,7 +25,7 @@ use crate::voice;
 #[serde(tag = "type", rename_all = "snake_case")]
 pub enum Kind {
     /// Free text, from 1 to `max` characters.
-    Text { max: usize },
+    Text { min: usize, max: usize },
     /// One of `values`.
     Choice { values: &'static [&'static str] },
     /// On or off.
@@ -74,7 +74,8 @@ const SCREEN: Kind = Kind::ScreenOnly;
 #[rustfmt::skip]
 pub const CATALOG: &[Setting] = &[
     // Profile.
-    setting("display_name", "general", "settings.displayName", "The name Bragnan calls the person by.", Kind::Text { max: 120 }),
+    setting("first_name", "general", "settings.firstName", "The name Bragnan calls the person by.", Kind::Text { min: 1, max: 120 }),
+    setting("last_name", "general", "settings.lastName", "The person's last name; empty for none.", Kind::Text { min: 0, max: 120 }),
     setting("language", "general", "settings.language", "Language of the app and of Bragnan's answers.", Kind::Choice { values: validate::LOCALES }),
     setting("theme", "general", "settings.theme", "Light or dark appearance, or the system's.", Kind::Choice { values: validate::THEMES }),
     setting("timezone", "general", "settings.timezone", "Time zone for dates, reminders and quiet hours.", Kind::TimeZone),
@@ -235,7 +236,8 @@ impl Snapshot {
         let u = &self.me.user;
         let n = &self.notify;
         Some(match id {
-            "display_name" => json!(u.display_name),
+            "first_name" => json!(u.first_name),
+            "last_name" => json!(u.last_name),
             "language" => json!(u.locale),
             "theme" => json!(u.theme),
             "timezone" => json!(u.timezone),
@@ -298,9 +300,9 @@ pub fn parse(s: &Setting, value: &Value) -> Result<Value, Error> {
             ErrorKind::Forbidden,
             format!("{id} is changed by the person on its screen, never from the chat."),
         )),
-        Kind::Text { max } => {
+        Kind::Text { min, max } => {
             let t = text.ok_or_else(bad)?;
-            if t.is_empty() || t.chars().count() > max || t.chars().any(char::is_control) {
+            if !(min..=max).contains(&t.chars().count()) || t.chars().any(char::is_control) {
                 return Err(bad());
             }
             Ok(json!(t))
@@ -361,10 +363,11 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
     let on = new.as_bool().unwrap_or_default();
     let number = new.as_f64().unwrap_or_default();
     match id {
-        "display_name" | "language" | "theme" | "timezone" => {
+        "first_name" | "last_name" | "language" | "theme" | "timezone" => {
             let mut u = ProfileUpdate::default();
             match id {
-                "display_name" => u.display_name = Some(text),
+                "first_name" => u.first_name = Some(text),
+                "last_name" => u.last_name = Some(text),
                 "language" => u.locale = Some(text),
                 "theme" => u.theme = Some(text),
                 _ => u.timezone = Some(text),

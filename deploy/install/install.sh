@@ -184,7 +184,8 @@ Science kits for the workshop (docs/operations/kits.md), none by default
 
 The first administrator
   --admin-email E       create them at the end of the install (with a terminal the installer
-  --admin-name N        asks; without one, these three create them, or a setup link is printed)
+  --admin-name N        asks; without one, these three create them, or a setup link is printed).
+                        The first word of the name is their first name, the rest their last name
   --admin-password-file F   the password, on the file's first line (never on the command line)
 
 Backups
@@ -2107,9 +2108,10 @@ host_locale() {
   esac
 }
 
-create_admin() { # email name password -> 0, or the reason on stdout
-  local out
-  if out="$(printf '%s\n' "$3" | dc exec -T api bragnan admin create --email "$1" --name "$2" \
+create_admin() { # email, password, then --name N or --first-name F --last-name L -> 0, or the reason on stdout
+  local out email="$1" password="$2"
+  shift 2
+  if out="$(printf '%s\n' "$password" | dc exec -T api bragnan admin create --email "$email" "$@" \
     --locale "$(host_locale)" --timezone "$(host_timezone)" --password-stdin 2>&1)"; then
     return 0
   fi
@@ -2129,7 +2131,7 @@ first_admin() {
     [ -n "$ADMIN_EMAIL" ] && [ -n "$ADMIN_PASSWORD_FILE" ] || die "--admin-email and --admin-password-file go together"
     [ -r "$ADMIN_PASSWORD_FILE" ] || die "cannot read $ADMIN_PASSWORD_FILE"
     local why
-    if why="$(create_admin "$ADMIN_EMAIL" "${ADMIN_NAME:-Administrator}" "$(head -n 1 "$ADMIN_PASSWORD_FILE")")"; then
+    if why="$(create_admin "$ADMIN_EMAIL" "$(head -n 1 "$ADMIN_PASSWORD_FILE")" --name "${ADMIN_NAME:-Administrator}")"; then
       ok "administrator $ADMIN_EMAIL created"
       ADMIN_DONE="$ADMIN_EMAIL"
     else
@@ -2147,15 +2149,17 @@ first_admin() {
     setup_link
     return 0
   fi
-  local email="" name="" pw pw2 why tries=0
+  local email="" name="" last="" pw pw2 why tries=0
   while [ "$tries" -lt 5 ]; do
     tries=$((tries + 1))
     if [ -z "$name" ]; then # asked again only when the email or the name was refused
       ask "  Email (they sign in with it)" "$email"
       email="$REPLY"
       [[ "$email" == ?*@?*.?* ]] || { warn "that is not an email address"; continue; }
-      ask "  Name" "${email%%@*}"
+      ask "  First name" "${email%%@*}"
       name="$REPLY"
+      ask "  Last name (optional)" "$last"
+      last="$REPLY"
     fi
     printf '  Password (12 characters or more, not shown): ' >/dev/tty
     IFS= read -r -s pw </dev/tty || pw=""
@@ -2163,7 +2167,7 @@ first_admin() {
     IFS= read -r -s pw2 </dev/tty || pw2=""
     printf '\n' >/dev/tty
     [ "$pw" = "$pw2" ] || { warn "the two passwords differ"; continue; }
-    if why="$(create_admin "$email" "$name" "$pw")"; then
+    if why="$(create_admin "$email" "$pw" --first-name "$name" --last-name "$last")"; then
       ok "administrator $email created"
       ADMIN_DONE="$email"
       return 0

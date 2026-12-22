@@ -8,6 +8,7 @@ use axum::{
 use axum_extra::extract::cookie::CookieJar;
 use bragnan_core::access::Capability;
 use bragnan_core::{Error, ErrorKind};
+use bragnan_identity::PersonName;
 use bragnan_identity::invitations::{self, NewAccount, Role};
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
@@ -235,7 +236,14 @@ pub async fn preview(
 #[schema(as = AcceptInvitation)]
 pub struct AcceptNewRequest {
     pub token: String,
-    pub display_name: String,
+    /// Required, unless `display_name` is sent.
+    #[serde(default)]
+    pub first_name: Option<String>,
+    #[serde(default)]
+    pub last_name: Option<String>,
+    /// The whole name, from a client that does not know the two others: its first word is the first name.
+    #[serde(default)]
+    pub display_name: Option<String>,
     pub password: String,
     pub locale: String,
     pub timezone: String,
@@ -256,7 +264,11 @@ pub async fn accept_new(
         &state.db,
         NewAccount {
             token: req.token,
-            display_name: req.display_name,
+            name: PersonName::given(
+                req.first_name.as_deref(),
+                req.last_name.as_deref(),
+                req.display_name.as_deref(),
+            )?,
             password: req.password,
             locale: req.locale,
             timezone: req.timezone,

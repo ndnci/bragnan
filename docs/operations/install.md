@@ -184,7 +184,9 @@ browser. That link is the only secret it shows. It works once and expires;
 terminal, `--admin-email` and `--admin-password-file` (the password on the file's first line)
 create the account; a password the policy refuses is reported, and the link is printed instead.
 `bragnan admin create` does the same from the server's console:
-`docker compose exec api bragnan admin create --email you@example.org --name "Your name"`.
+`docker compose exec api bragnan admin create --email you@example.org --name "Your name"`. The first word of the
+name is their first name and the rest their last name; for a first name of several words, give `--first-name` and
+`--last-name` instead.
 
 **Keep a copy of `secrets/master.key` somewhere else.** Every password and key people store in
 Bragnan is encrypted with it. Encrypted backups include it; plain backups do not.

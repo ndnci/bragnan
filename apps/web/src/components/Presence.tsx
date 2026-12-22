@@ -413,7 +413,7 @@ export function Presence({ opening }: { opening?: string }) {
     );
   }
 
-  const name = me.data.user.display_name.split(" ")[0];
+  const name = me.data.user.first_name;
   // Without a model it cannot answer: said at rest, in red, never over what it is doing.
   const unconfigured = !agent.ready && !agent.loading;
   const shown = shownPresence(presence, unconfigured);

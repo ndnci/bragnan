@@ -24,8 +24,18 @@ pub fn email(raw: &str) -> Result<String, Error> {
     }
 }
 
+/// A whole name, from a client that does not know the two others (ADR-0120).
 pub fn display_name(raw: &str) -> Result<String, Error> {
     bounded("display_name", raw, 1, 120)
+}
+
+pub fn first_name(raw: &str) -> Result<String, Error> {
+    bounded("first_name", raw, 1, 120)
+}
+
+/// Not everyone has one: it can be empty.
+pub fn last_name(raw: &str) -> Result<String, Error> {
+    bounded("last_name", raw, 0, 120)
 }
 
 pub fn workspace_name(raw: &str) -> Result<String, Error> {

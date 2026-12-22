@@ -47,7 +47,8 @@ export function useMe() {
 }
 
 export type MeUpdate = {
-  display_name?: string;
+  first_name?: string;
+  last_name?: string;
   locale?: string;
   theme?: string;
   timezone?: string;

@@ -3,6 +3,7 @@
 use anyhow::{Context, bail};
 use bragnan_core::config::{Config, Mode};
 use bragnan_db::Db;
+use bragnan_identity::PersonName;
 use bragnan_identity::bootstrap::{self, BootstrapInput, BootstrapState};
 use bragnan_memory::local_models::{self, Catalog, Store, valid_model_name};
 use clap::{Parser, Subcommand};
@@ -143,9 +144,15 @@ enum AdminAction {
         /// Email of the administrator (they sign in with it)
         #[arg(long)]
         email: String,
-        /// Their name, as shown in the app
+        /// Their name, as shown in the app: the first word is their first name, the rest their last name
+        #[arg(long, required_unless_present = "first_name", conflicts_with = "first_name")]
+        name: Option<String>,
+        /// Their first name, when it is more than one word
         #[arg(long)]
-        name: String,
+        first_name: Option<String>,
+        /// Their last name, beside --first-name
+        #[arg(long, requires = "first_name")]
+        last_name: Option<String>,
         /// Language of the interface, by its code (en, fr, es, it, de, nl, pt, sv, da, nb, fi, zh, ja,
         /// ko, ar, hi, az, hy, ka, tr, ru, uk)
         #[arg(long, default_value = "en")]
@@ -667,6 +674,8 @@ async fn main() -> anyhow::Result<()> {
                 AdminAction::Create {
                     email,
                     name,
+                    first_name,
+                    last_name,
                     locale,
                     timezone,
                     password_stdin,
@@ -682,7 +691,8 @@ async fn main() -> anyhow::Result<()> {
             let admin = bootstrap::FirstAdmin {
                 email,
                 password,
-                display_name: name,
+                name: PersonName::given(first_name.as_deref(), last_name.as_deref(), name.as_deref())
+                    .map_err(|e| anyhow::anyhow!(admin::explain(&e)))?,
                 locale,
                 timezone,
             };
@@ -795,7 +805,7 @@ async fn main() -> anyhow::Result<()> {
                     token: token.expose().clone(),
                     email: "demo@bragnan.invalid".into(),
                     password: password.clone(),
-                    display_name: "Demo User (fictional)".into(),
+                    name: PersonName::split("Demo User (fictional)")?,
                     locale: "en".into(),
                     timezone: "UTC".into(),
                 },

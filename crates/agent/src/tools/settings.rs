@@ -67,7 +67,7 @@ fn describe(s: &Setting, now: Option<&Value>) -> String {
         None => format!("{} ({section})", catalog::space(section)),
     };
     let accepts = match s.kind {
-        Kind::Text { max } => format!("text up to {max} characters"),
+        Kind::Text { max, .. } => format!("text up to {max} characters"),
         Kind::Choice { values } => values.join(", "),
         Kind::Toggle => "on or off".into(),
         Kind::Number { min, max, .. } => format!("{min} to {max}"),
