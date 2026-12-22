@@ -66,6 +66,15 @@ describe("a scene", () => {
     expect(Math.hypot(...eyeOf(FIRST_LOOK, { center, radius }, 1.5))).toBeGreaterThan(radius);
   });
 
+  it("comes as close as what goes round allows, not as far as a box around it would", () => {
+    const orbit = Array.from({ length: 100 }, (_, i) => {
+      const angle = (i / 99) * 2 * Math.PI;
+      return [Math.cos(angle) * 4, Math.sin(angle) * 4, 0];
+    }) as Body["path"];
+    const { radius } = boundsOf({ bodies: [{ shape: "sphere", size: [0.5], path: orbit }] });
+    expect(radius).toBeCloseTo(4.5, 1);
+  });
+
   it("goes along with a robot that crosses its ground, over squares", () => {
     const part = (z: number, metres: number): Body => ({
       shape: "capsule",
