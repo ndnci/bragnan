@@ -288,8 +288,12 @@ function MemoryLine({ view, runId }: { view: RunView; runId: string }) {
   const topic = useTopic(runId).data;
   const filed = moved ?? view.context;
   const context =
-    filed && topic
-      ? { id: topic.context_id, title: topic.title, created: filed.created && filed.id === topic.context_id }
+    filed && topic?.context_id
+      ? {
+          id: topic.context_id,
+          title: topic.title ?? filed.title,
+          created: filed.created && filed.id === topic.context_id,
+        }
       : filed;
   const summary = [
     context &&

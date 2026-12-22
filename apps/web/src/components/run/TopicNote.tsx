@@ -26,7 +26,7 @@ export function TopicNote({ filed, runId }: { filed: RoutedContext; runId: strin
   const [over, setOver] = useState(false);
   const { from, proposed, apart } = filed;
   // Moved since, here or on another device: there is nothing left to undo or to accept.
-  const elsewhere = topic !== undefined && topic.context_id !== filed.id;
+  const elsewhere = !!topic?.context_id && topic.context_id !== filed.id;
   if (over || elsewhere || !(from || proposed || apart !== null)) return null;
   const title = topic?.title ?? filed.title;
 
