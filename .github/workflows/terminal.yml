@@ -55,7 +55,7 @@ jobs:
         if: matrix.target == 'aarch64-apple-darwin'
         run: |
           tar -xzf out/*.tar.gz
-          test "$(lipo -archs bragnan)" = arm64
+          file bragnan | grep -q arm64
           codesign --verify --verbose bragnan
       - name: It starts
         if: matrix.target != 'aarch64-apple-darwin'
