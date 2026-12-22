@@ -6954,6 +6954,7 @@
     "save": "Check and save"
   },
   "server": {
+    "open": "Open Server to install it",
     "manager": {
       "none": "This install has no manager: each of these parts is added with a command, run on the server in the folder where Bragnan was installed (/opt/bragnan, unless you chose another).",
       "silent": "The manager does not answer. Check that its container runs with this command, on the server, in the folder where Bragnan was installed:",

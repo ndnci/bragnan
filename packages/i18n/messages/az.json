@@ -6954,6 +6954,7 @@
     "save": "Yoxla və yadda saxla"
   },
   "server": {
+    "open": "Quraşdırmaq üçün Serveri açın",
     "manager": {
       "none": "Bu quraşdırmada menecer yoxdur: bu hissələrin hər biri Bragnan-ın quraşdırıldığı qovluqda (/opt/bragnan, başqa birini seçməmisinizsə) serverdə işlədilən bir əmr ilə əlavə olunur.",
       "silent": "Menecer cavab vermir. Onun konteynerinin bu əmrlə, serverdə, Bragnan-ın quraşdırıldığı qovluqda işlədiyini yoxlayın:",
