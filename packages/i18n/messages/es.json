@@ -976,6 +976,10 @@
       "label": "Cursor luminoso",
       "help": "El cursor de Bragnan, con una luz suave alrededor. Solo en este dispositivo."
     },
+    "hologram": {
+      "label": "Holograma sobre la esfera",
+      "help": "Mientras Bragnan trabaja, la esfera proyecta lo que está haciendo: buscando, escribiendo, enviando… Tu dispositivo lo dibuja, no el servidor."
+    },
     "currentDeviceInfo": "El dispositivo que estás usando ahora.",
     "localModels": {
       "title": "Modelos en este servidor",
@@ -10360,6 +10364,17 @@
       "voice_install": "Instalando una voz",
       "workshop_removals": "Eliminando programas del taller",
       "workshop_work": "Trabajando en el taller"
+    }
+  },
+  "hologram": {
+    "label": "Lo que Bragnan está haciendo: {action}",
+    "more": "{count, plural, one {Y # otra acción} other {Y # otras acciones}}",
+    "open": {
+      "browser": "Ver su navegador",
+      "helpers": "Ver sus ayudantes",
+      "made": "Abrir lo que hizo",
+      "place": "Abrir {place}",
+      "details": "Ver todo lo que hizo"
     }
   }
 }

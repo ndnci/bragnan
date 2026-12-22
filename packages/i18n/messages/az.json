@@ -976,6 +976,10 @@
       "label": "İşıqlı göstərici",
       "help": "Bragnanın öz göstəricisi, ətrafında yumşaq işıqla. Yalnız bu cihazda."
     },
+    "hologram": {
+      "label": "Sferanın üstündəki holoqram",
+      "help": "Bragnan işləyərkən, sfera nə etdiyini proyeksiya edir: axtarır, yazır, göndərir… Bunu cihazınız çəkir, server yox."
+    },
     "currentDeviceInfo": "Hazırda istifadə etdiyiniz cihaz.",
     "localModels": {
       "title": "Bu serverdəki modellər",
@@ -10360,6 +10364,17 @@
       "voice_install": "Səsin quraşdırılması",
       "workshop_removals": "Emalatxana proqramlarının silinməsi",
       "workshop_work": "Emalatxanada iş"
+    }
+  },
+  "hologram": {
+    "label": "Bragnan nə edir: {action}",
+    "more": "{count, plural, one {Və # başqa hərəkət} other {Və # başqa hərəkətlər}}",
+    "open": {
+      "browser": "Brauzerinə bax",
+      "helpers": "Köməkçilərinə bax",
+      "made": "Yaratdığını aç",
+      "place": "{place} bölməsini aç",
+      "details": "Etdiyi hər şeyə bax"
     }
   }
 }

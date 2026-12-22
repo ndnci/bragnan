@@ -976,6 +976,10 @@
       "label": "带光的指针",
       "help": "Bragnan 自带的指针，带有柔和的光晕。仅限此设备。"
     },
+    "hologram": {
+      "label": "球体上方的全息投影",
+      "help": "当Bragnan工作时，球体会投射出它正在做的事情：搜索、写作、发送……由您的设备绘制，而非服务器。"
+    },
     "currentDeviceInfo": "您当前正在使用的设备。",
     "localModels": {
       "title": "本服务器上的模型",
@@ -10360,6 +10364,17 @@
       "voice_install": "安装语音",
       "workshop_removals": "移除工坊程序",
       "workshop_work": "在工坊中工作"
+    }
+  },
+  "hologram": {
+    "label": "Bragnan正在做什么：{action}",
+    "more": "{count, plural, one {还有 # 个其他操作} other {还有 # 个其他操作}}",
+    "open": {
+      "browser": "查看其浏览器",
+      "helpers": "查看其助手",
+      "made": "打开它制作的内容",
+      "place": "打开 {place}",
+      "details": "查看它所做的所有事情"
     }
   }
 }

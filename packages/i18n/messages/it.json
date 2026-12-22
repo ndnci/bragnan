@@ -976,6 +976,10 @@
       "label": "Puntatore luminoso",
       "help": "Il puntatore di Bragnan, con una luce soffusa intorno. Solo su questo dispositivo."
     },
+    "hologram": {
+      "label": "Ologramma sopra la sfera",
+      "help": "Mentre Bragnan lavora, la sfera proietta ciò che sta facendo: cercare, scrivere, inviare… Il tuo dispositivo lo disegna, non il server."
+    },
     "currentDeviceInfo": "Il dispositivo che stai usando adesso.",
     "localModels": {
       "title": "Modelli su questo server",
@@ -10360,6 +10364,17 @@
       "voice_install": "Installazione di una voce",
       "workshop_removals": "Rimozione di programmi dall'officina",
       "workshop_work": "Lavoro nell'officina"
+    }
+  },
+  "hologram": {
+    "label": "Cosa sta facendo Bragnan: {action}",
+    "more": "{count, plural, one {E # altra azione} other {E # altre azioni}}",
+    "open": {
+      "browser": "Guarda il suo browser",
+      "helpers": "Guarda i suoi aiutanti",
+      "made": "Apri ciò che ha creato",
+      "place": "Apri {place}",
+      "details": "Guarda tutto ciò che ha fatto"
     }
   }
 }

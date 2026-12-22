@@ -25,6 +25,8 @@ import { RunSteps } from "./run/RunSteps";
 import { AnswerCard } from "./answer/AnswerCard";
 import { AnswerValues } from "./answer/context";
 import { HelperCorona } from "./helpers/HelperCorona";
+import { Hologram } from "./hologram/Hologram";
+import type { Projection } from "./hologram/projection";
 import { Markdown } from "./Markdown";
 
 const LiveBrowser = dynamic(() => import("./LiveBrowser").then((m) => m.LiveBrowser));
@@ -43,6 +45,9 @@ export function RunResult({
   onPhase,
   speak = false,
   beside,
+  overhead,
+  projection,
+  discreet,
   onAsk,
   onRetry,
   asking,
@@ -57,6 +62,11 @@ export function RunResult({
   speak?: boolean;
   /** Where the sphere speaks from, beside it. */
   beside: HTMLElement | null;
+  /** Where what it projects goes, above it, and the light itself. */
+  overhead: HTMLElement | null;
+  projection: Projection;
+  /** A private request. */
+  discreet: boolean;
   /** Sends the next message of this conversation. */
   onAsk: (text: string) => void;
   /** Asks the same thing again, with the same files. */
@@ -160,7 +170,9 @@ export function RunResult({
   const narrow = useMediaQuery("(max-width: 899px)", false, { getInitialValueInEffect: false });
   const quiet = useUi((s) => s.menuOpen || s.onboardingOpen);
   // Its helpers, around the sphere and in their window (ADR-0123).
-  const helpers = useUi((s) => (s.route.panel === null && s.route.request === runId ? s.route.helpers : undefined));
+  const helpers = useUi((s) =>
+    s.route.panel === null && s.route.request === runId ? s.route.helpers : undefined,
+  );
   const helped = steps.some((s) => s.tool === "delegate");
   const speech = !quiet && (
     <RunSpeech
@@ -181,6 +193,18 @@ export function RunResult({
     <>
       {narrow ? speech : beside && speech && createPortal(speech, beside)}
       {helped && !quiet && beside && createPortal(<HelperCorona runId={runId} busy={!done} />, beside)}
+      {overhead &&
+        !quiet &&
+        createPortal(
+          <Hologram
+            view={view}
+            runId={runId}
+            projection={projection}
+            discreet={discreet}
+            onLive={() => setLive({})}
+          />,
+          overhead,
+        )}
       <section
         aria-label={t("request")}
         className="run-page mt-4 flex min-h-0 w-[min(680px,100%)] flex-col items-center gap-3 text-start"

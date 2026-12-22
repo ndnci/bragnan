@@ -976,6 +976,10 @@
       "label": "光るポインター",
       "help": "Bragnan独自のポインターで、周りに柔らかな光があります。このデバイスでのみ有効です。"
     },
+    "hologram": {
+      "label": "球体上のホログラム",
+      "help": "Bragnanが動作中、球体はその動作（検索、書き込み、送信など）を投影します。これはサーバーではなく、あなたのデバイスが描画します。"
+    },
     "currentDeviceInfo": "現在使用しているデバイスです。",
     "localModels": {
       "title": "このサーバー上のモデル",
@@ -7280,7 +7284,7 @@
       "byHost": "ホストがこのサーバーをバックアップする",
       "byHostHelp": "ヘルスはバックアップの要求を停止します。時々リストアをテストしてください。",
       "what": "バックアップはインストールのbackupsフォルダに保存されます。その間もBragnanは動作し続けます。",
-      "kept": "現在保持中：{count, plural, one {最後のバックアップ} other {最後の{#}件のバックアップ}}{days, plural, =0 {} one {、#日以内} other {、#日以内}}{gb, plural, =0 {} other {、合計#GBまで}}。"
+      "kept": "現在保持中：{count, plural, other {最後の#件のバックアップ}}{days, plural, =0 {} other {、#日以内}}{gb, plural, =0 {} other {、合計#GBまで}}。"
     },
     "antivirus": {
       "title": "アンチウイルスアドレス",
@@ -10360,6 +10364,17 @@
       "voice_install": "音声をインストール中",
       "workshop_removals": "工房プログラムを削除中",
       "workshop_work": "工房で作業中"
+    }
+  },
+  "hologram": {
+    "label": "Bragnanが行っていること: {action}",
+    "more": "{count, plural, one {他に#つのアクション} other {他に#つのアクション}}",
+    "open": {
+      "browser": "ブラウザを表示",
+      "helpers": "ヘルパーを表示",
+      "made": "作成したものを開く",
+      "place": "{place}を開く",
+      "details": "実行したすべてを表示"
     }
   }
 }

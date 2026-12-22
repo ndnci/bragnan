@@ -385,7 +385,13 @@ async fn a_run_browses_through_the_sandbox_and_keeps_files() {
     assert_eq!(closed.content, "The browser is closed.");
     assert!(call(browser::READ, json!({})).await.is_err());
     for _ in 0..20 {
-        if docker.labeled(LABEL).await.unwrap().iter().all(|c| others.contains(c)) {
+        if docker
+            .labeled(LABEL)
+            .await
+            .unwrap()
+            .iter()
+            .all(|c| others.contains(c))
+        {
             break;
         }
         tokio::time::sleep(std::time::Duration::from_millis(250)).await;

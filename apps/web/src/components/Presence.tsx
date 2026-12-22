@@ -55,6 +55,7 @@ import { RequestPill } from "./requests/RequestPill";
 import { RequestRail } from "./requests/RequestRail";
 import { TopicNav } from "./requests/TopicNav";
 import { RunResult } from "./RunResult";
+import { Projection } from "./hologram/projection";
 import { Orb } from "./sphere/Orb";
 import { SphereSpeech, type Speech } from "./sphere/SphereSpeech";
 import { sphereTargets, stateColors } from "./sphere/states";
@@ -95,6 +96,9 @@ export function Presence({ opening }: { opening?: string }) {
   useGrowSmoothly(area);
   const orbButton = useRef<HTMLButtonElement>(null);
   const spin = useRef(new OrbSpin());
+  // What the sphere projects above it while it works (ADR-0126), and where RunResult says it goes.
+  const [projection] = useState(() => new Projection());
+  const [overhead, setOverhead] = useState<HTMLDivElement | null>(null);
   const theme = scheme === "light" ? "light" : "dark";
   const agent = useAgentReady();
   // What the sphere says of the request on screen goes there (RunResult).
@@ -447,7 +451,14 @@ export function Presence({ opening }: { opening?: string }) {
     <>
       <Header />
       <SubscriptionReturn />
-      <Universe state={shown} theme={theme} mark={run?.private ?? null} orb={orbButton} spin={spin} />
+      <Universe
+        state={shown}
+        theme={theme}
+        mark={run?.private ?? null}
+        orb={orbButton}
+        spin={spin}
+        projection={projection}
+      />
       <main
         data-sky
         className={`relative isolate z-[1] flex flex-col items-center px-5 max-sm:px-4 ${
@@ -464,12 +475,15 @@ export function Presence({ opening }: { opening?: string }) {
           aria-hidden="true"
           className={`pointer-events-none invisible absolute ${OPEN_SIZE}`}
         />
+        <div ref={setOverhead} className="contents" />
         <div
           ref={area}
           data-sky
           className={`relative grid aspect-square shrink-0 place-items-center [container-type:inline-size] ${
             // The open menu needs the full circle: the reply makes room for it.
-            run && !menuOpen ? "w-[min(220px,40vw,26dvh)] max-sm:w-[min(150px,18dvh)]" : OPEN_SIZE
+            run && !menuOpen
+              ? "w-[min(220px,40vw,26dvh)] max-sm:w-[min(150px,18dvh)] max-sm:[:has(>.hologram)+&]:w-[min(116px,14dvh)]"
+              : OPEN_SIZE
           }`}
         >
           <div className="relative z-[2] grid aspect-square w-[61%] place-items-center">
@@ -501,6 +515,9 @@ export function Presence({ opening }: { opening?: string }) {
             onPhase={onPhase}
             speak={run.fresh}
             beside={beside}
+            overhead={overhead}
+            projection={projection}
+            discreet={!!run.private}
             onAsk={(text) => void send(text, [], false)}
             onRetry={() => void askAgain()}
             asking={startRun.isPending}

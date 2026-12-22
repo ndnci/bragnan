@@ -836,7 +836,10 @@ fn one_slow_one_quick() -> Script {
                 "delegate",
                 json!({ "title": "Read the slow one", "task": "Read the slow source" }),
             ),
-            ("delegate", json!({ "task": "Read the quick source\nand sum it up" })),
+            (
+                "delegate",
+                json!({ "task": "Read the quick source\nand sum it up" }),
+            ),
         ]),
         (false, _) => Say("One of the two is missing."),
     })
@@ -864,7 +867,10 @@ async fn a_helper_is_stopped_alone_and_its_request_goes_on() {
             }
             tokio::time::sleep(Duration::from_millis(20)).await;
         };
-        assert_eq!((slow.number, slow.goal.as_deref()), (1, Some("Read the slow one")));
+        assert_eq!(
+            (slow.number, slow.goal.as_deref()),
+            (1, Some("Read the slow one"))
+        );
         runs::cancel(&w.db, w.me, slow.id).await.unwrap();
     });
     assert!(start.elapsed() < Duration::from_secs(10));

@@ -976,6 +976,10 @@
       "label": "Ponteiro com luz",
       "help": "O próprio ponteiro do Bragnan, com uma luz suave ao redor. Apenas neste dispositivo."
     },
+    "hologram": {
+      "label": "Holograma acima da esfera",
+      "help": "Enquanto Bragnan trabalha, a esfera projeta o que está a fazer: a pesquisar, a escrever, a enviar… O seu dispositivo desenha isso, não o servidor."
+    },
     "currentDeviceInfo": "O dispositivo que o senhor está a usar agora.",
     "localModels": {
       "title": "Modelos neste servidor",
@@ -10360,6 +10364,17 @@
       "voice_install": "Instalando uma voz",
       "workshop_removals": "Removendo programas da oficina",
       "workshop_work": "Trabalhando na oficina"
+    }
+  },
+  "hologram": {
+    "label": "O que Bragnan está a fazer: {action}",
+    "more": "{count, plural, one {E # outra ação} other {E # outras ações}}",
+    "open": {
+      "browser": "Ver o seu navegador",
+      "helpers": "Ver os seus ajudantes",
+      "made": "Abrir o que ele fez",
+      "place": "Abrir {place}",
+      "details": "Ver tudo o que ele fez"
     }
   }
 }

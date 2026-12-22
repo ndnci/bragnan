@@ -37,6 +37,11 @@ const MINE: &[(&str, &str, &str)] = &[
         "private conversations among the cards: true or false",
     ),
     (
+        "hologram",
+        "preferences.hologram",
+        "the sphere shows what it is doing, above it: true or false",
+    ),
+    (
         "cards-open",
         "preferences.cards_open",
         "cards unfolded: true or false",

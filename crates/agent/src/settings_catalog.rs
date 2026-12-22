@@ -12,6 +12,7 @@
 use bragnan_core::access::Capability;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Db, Scope, db_err};
+use bragnan_identity::preferences::PreferencesUpdate;
 use bragnan_identity::profile::{self, ProfileUpdate};
 use bragnan_identity::validate;
 use serde::Serialize;
@@ -78,6 +79,7 @@ pub const CATALOG: &[Setting] = &[
     setting("last_name", "general", "settings.lastName", "The person's last name; empty for none.", Kind::Text { min: 0, max: 120 }),
     setting("language", "general", "settings.language", "Language of the app and of Bragnan's answers.", Kind::Choice { values: validate::LOCALES }),
     setting("theme", "general", "settings.theme", "Light or dark appearance, or the system's.", Kind::Choice { values: validate::THEMES }),
+    setting("hologram", "general", "settings.hologram.label", "The sphere projects a small animation of what Bragnan is doing above it, while it works.", TOGGLE),
     setting("timezone", "general", "settings.timezone", "Time zone for dates, reminders and quiet hours.", Kind::TimeZone),
     // Voice.
     setting("voice.read_aloud", "voice", "voice.speakReplies", "Read Bragnan's answers aloud.", TOGGLE),
@@ -240,6 +242,7 @@ impl Snapshot {
             "last_name" => json!(u.last_name),
             "language" => json!(u.locale),
             "theme" => json!(u.theme),
+            "hologram" => json!(u.preferences.hologram),
             "timezone" => json!(u.timezone),
             "voice.read_aloud" => json!(self.voice.speak_replies),
             "voice.conversation" => json!(self.voice.conversation),
@@ -363,13 +366,19 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
     let on = new.as_bool().unwrap_or_default();
     let number = new.as_f64().unwrap_or_default();
     match id {
-        "first_name" | "last_name" | "language" | "theme" | "timezone" => {
+        "first_name" | "last_name" | "language" | "theme" | "hologram" | "timezone" => {
             let mut u = ProfileUpdate::default();
             match id {
                 "first_name" => u.first_name = Some(text),
                 "last_name" => u.last_name = Some(text),
                 "language" => u.locale = Some(text),
                 "theme" => u.theme = Some(text),
+                "hologram" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        hologram: Some(on),
+                        ..PreferencesUpdate::default()
+                    });
+                }
                 _ => u.timezone = Some(text),
             }
             profile::update(db, scope, u).await?;

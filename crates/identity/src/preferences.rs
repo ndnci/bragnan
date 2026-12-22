@@ -17,6 +17,8 @@ pub struct Preferences {
     pub cards_hours: i32,
     /// Private conversations have a card too, until they are deleted (ADR-0118).
     pub cards_private: bool,
+    /// The sphere projects what the assistant is doing, above it (ADR-0126).
+    pub hologram: bool,
     /// What the assistant does with what it learns from this person's requests: one of [`LEARNING`].
     pub learning: String,
     /// Whether this person's requests are filed under topics by themselves: one of [`TOPICS`].
@@ -39,6 +41,7 @@ impl Default for Preferences {
             cards_open: true,
             cards_hours: 0,
             cards_private: true,
+            hologram: true,
             learning: LEARNING[0].into(),
             topics: TOPICS[0].into(),
         }
@@ -56,6 +59,8 @@ pub struct PreferencesUpdate {
     pub cards_hours: Option<i32>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cards_private: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hologram: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub learning: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -93,7 +98,7 @@ mod tests {
             Preferences::default()
         );
         let later: Preferences = serde_json::from_str(r#"{"steps_open":true,"later":1}"#).unwrap();
-        assert!(later.steps_open && later.cards_open && later.cards_private);
+        assert!(later.steps_open && later.cards_open && later.cards_private && later.hologram);
         let nothing = serde_json::to_string(&PreferencesUpdate::default()).unwrap();
         assert_eq!(nothing, "{}", "a choice left out is not written");
     }

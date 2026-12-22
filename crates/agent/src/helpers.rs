@@ -154,12 +154,11 @@ pub async fn of(tx: &mut Tx, id: Uuid, q: &Query) -> Result<Helpers, Error> {
     let statuses = q
         .state
         .map(|s| s.statuses().iter().map(|x| (*x).to_owned()).collect::<Vec<_>>());
-    let words = q
-        .q
-        .as_deref()
-        .map(str::trim)
-        .filter(|s| !s.is_empty())
-        .map(|s| s.chars().take(200).collect::<String>().to_lowercase());
+    let words =
+        q.q.as_deref()
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .map(|s| s.chars().take(200).collect::<String>().to_lowercase());
     let numbered = "WITH h AS (
         SELECT r.id, row_number() OVER (ORDER BY r.created_at, r.id) AS number, r.goal, r.status::text AS status,
                r.cancel_requested, r.model, r.tokens_in + r.tokens_out AS tokens, r.cost_micros,
@@ -213,7 +212,10 @@ mod tests {
 
     #[test]
     fn the_goal_is_the_title_else_the_first_line_and_never_too_long() {
-        assert_eq!(goal(Some(" Compare  prices "), "x").as_deref(), Some("Compare prices"));
+        assert_eq!(
+            goal(Some(" Compare  prices "), "x").as_deref(),
+            Some("Compare prices")
+        );
         assert_eq!(
             goal(Some("  "), "\n\n Read the guide\nthen sum it up").as_deref(),
             Some("Read the guide")

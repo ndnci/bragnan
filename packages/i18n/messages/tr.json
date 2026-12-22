@@ -976,6 +976,10 @@
       "label": "Işıklı işaretçi",
       "help": "Bragnan'ın kendi işaretçisi, etrafında yumuşak bir ışıkla. Yalnızca bu cihazda."
     },
+    "hologram": {
+      "label": "Kürenin üzerindeki hologram",
+      "help": "Bragnan çalışırken, küre ne yaptığını yansıtır: arama, yazma, gönderme… Bunu cihazınız çizer, sunucu değil."
+    },
     "currentDeviceInfo": "Şu anda kullandığınız cihaz.",
     "localModels": {
       "title": "Bu sunucudaki modeller",
@@ -10360,6 +10364,17 @@
       "voice_install": "Bir ses yükleniyor",
       "workshop_removals": "Atölye programları kaldırılıyor",
       "workshop_work": "Atölyede çalışılıyor"
+    }
+  },
+  "hologram": {
+    "label": "Bragnan'ın yaptığı: {action}",
+    "more": "{count, plural, one {Ve # diğer eylem} other {Ve # diğer eylemler}}",
+    "open": {
+      "browser": "Tarayıcısını izle",
+      "helpers": "Yardımcılarını gör",
+      "made": "Yaptığını aç",
+      "place": "{place} bölümünü aç",
+      "details": "Yaptığı her şeyi gör"
     }
   }
 }

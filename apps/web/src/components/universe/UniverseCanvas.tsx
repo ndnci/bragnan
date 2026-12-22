@@ -15,6 +15,8 @@ import type { OrbSpin } from "@/lib/orbSpin";
 import type { PresenceState } from "@/lib/store";
 import { fit, onUniverseSignal, randoms, type Planet, type Thread } from "@/lib/universe";
 import type { Private } from "@/lib/requestLimits";
+import { beamFragment, beamVertex, paneFragment, paneVertex } from "../hologram/light";
+import type { Projection } from "../hologram/projection";
 import { markGeometry } from "../sphere/mark";
 import { fragmentShader, markFragmentShader, markVertexShader, vertexShader } from "../sphere/shaders";
 import {
@@ -48,6 +50,8 @@ export interface UniverseProps {
   /** The sphere's button. */
   orb: RefObject<HTMLElement | null>;
   spin: RefObject<OrbSpin>;
+  /** What the sphere projects above it. */
+  projection: Projection;
   planets: Planet[];
   threads: Thread[];
   /** The graph was loaded: what appears from now on is new. */
@@ -99,6 +103,12 @@ function makeUniforms() {
     uHigh: { value: new THREE.Vector4() },
     uRim: { value: new THREE.Vector4() },
     uDotHsl: { value: new THREE.Vector3() },
+    // The hologram.
+    uPicture: { value: null } as Uniform<THREE.Texture | null>,
+    uClock: { value: 0 },
+    uForm: { value: 0 },
+    uBeam: { value: 0 },
+    uPale: { value: 1 },
   };
 }
 type Uniforms = ReturnType<typeof makeUniforms>;
@@ -255,7 +265,8 @@ function dustGeometry() {
 }
 
 function Scene(props: UniverseProps & { motion: Motion }) {
-  const { state, theme, reducedMotion, mark, orb, spin, planets, threads, ready, motion, projectRef } = props;
+  const { state, theme, reducedMotion, mark, orb, spin, projection } = props;
+  const { planets, threads, ready, motion, projectRef } = props;
   const { size, gl } = useThree();
   const uniforms = useMemo(() => makeUniforms(), []);
   const materials = useMemo(() => makeMaterials(uniforms), [uniforms]);
@@ -268,6 +279,11 @@ function Scene(props: UniverseProps & { motion: Motion }) {
   const halo = useRef<THREE.Mesh>(null);
   const comet = useRef<THREE.Mesh>(null);
   const icon = useRef<THREE.Mesh>(null);
+  const beam = useRef<THREE.Mesh>(null);
+  const pane = useRef<THREE.Mesh>(null);
+  const picture = useMemo(() => pictureOf(projection), [projection]);
+  useEffect(() => () => picture?.dispose(), [picture]);
+  useEffect(() => projection.ink(theme), [projection, theme]);
   // The last one stays while the sphere opens again.
   const [drawn, setDrawn] = useState(mark);
   if (mark && mark !== drawn) setDrawn(mark);
@@ -337,6 +353,17 @@ function Scene(props: UniverseProps & { motion: Motion }) {
       comet: comet.current,
       icon: icon.current,
     });
+    if (!reducedMotion)
+      project(Math.min(delta, 0.1), {
+        uniforms,
+        projection,
+        picture,
+        aspect: size.width / size.height,
+        gl,
+        beam: beam.current,
+        pane: pane.current,
+        pointer: motion.pointer,
+      });
   });
 
   return (
@@ -352,6 +379,12 @@ function Scene(props: UniverseProps & { motion: Motion }) {
       <mesh geometry={planetsGeometry} material={materials.sparks} frustumCulled={false} renderOrder={3} />
       <mesh ref={halo} material={materials.halo} renderOrder={4}>
         <planeGeometry args={[2, 2]} />
+      </mesh>
+      <mesh ref={beam} material={materials.beam} visible={false} renderOrder={5}>
+        <planeGeometry args={[2, 2]} />
+      </mesh>
+      <mesh ref={pane} material={materials.pane} visible={false} renderOrder={6}>
+        <planeGeometry args={[2, 2, 24, 1]} />
       </mesh>
       <group ref={turned}>
         <mesh ref={ball} material={materials.ball} rotation={[0.35, 0, 0.12]} renderOrder={5}>
@@ -389,6 +422,8 @@ function makeMaterials(uniforms: Uniforms) {
     halo: layer(shaders.haloVertex, shaders.haloFragment),
     comet: layer(shaders.cometVertex, shaders.glowFragment),
     ball: new THREE.ShaderMaterial({ uniforms, vertexShader, fragmentShader }),
+    beam: light(uniforms, beamVertex, beamFragment),
+    pane: light(uniforms, paneVertex, paneFragment),
     // Inside the ball, which hides nothing of it.
     icon: new THREE.ShaderMaterial({
       uniforms,
@@ -399,6 +434,73 @@ function makeMaterials(uniforms: Uniforms) {
       depthWrite: false,
     }),
   };
+}
+
+/** Light laid over the page: its colours are already multiplied by their strength. */
+function light(uniforms: Uniforms, vertex: string, fragment: string) {
+  return new THREE.ShaderMaterial({
+    uniforms,
+    vertexShader: vertex,
+    fragmentShader: fragment,
+    transparent: true,
+    premultipliedAlpha: true,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+  });
+}
+
+function pictureOf(projection: Projection) {
+  if (!projection.canvas) return null;
+  const t = new THREE.CanvasTexture(projection.canvas);
+  t.premultiplyAlpha = true;
+  // Its smaller copies are the light that spills around what is drawn.
+  t.generateMipmaps = true;
+  t.minFilter = THREE.LinearMipmapLinearFilter;
+  return t;
+}
+
+/** One frame of the hologram, between the top of the sphere and its place on the page. */
+function project(
+  dt: number,
+  frame: {
+    uniforms: Uniforms;
+    projection: Projection;
+    picture: THREE.Texture | null;
+    aspect: number;
+    gl: THREE.WebGLRenderer;
+    beam: THREE.Object3D | null;
+    pane: THREE.Object3D | null;
+    pointer: THREE.Vector2;
+  },
+) {
+  const { uniforms: u, projection: p, picture, aspect, gl, beam, pane, pointer } = frame;
+  if (!beam || !pane || !picture) return;
+  p.step(dt);
+  const view = gl.domElement.getBoundingClientRect();
+  const box = p.on ? p.box?.getBoundingClientRect() : undefined;
+  beam.visible = pane.visible = !!box && box.height > 1 && view.height > 0;
+  if (!box || !beam.visible) return;
+  if (p.fresh) {
+    p.fresh = false;
+    picture.needsUpdate = true;
+  }
+  u.uPicture.value = picture;
+  u.uClock.value += dt;
+  u.uForm.value = p.form;
+  u.uBeam.value = p.beam;
+  u.uPale.value = p.pale;
+  // Half the view is 1 high, as for the sphere.
+  const x = (((box.left + box.width / 2 - view.left) / view.width) * 2 - 1) * aspect;
+  const y = 1 - ((box.top + box.height / 2 - view.top) / view.height) * 2;
+  const [w, h] = [box.width / view.height, box.height / view.height];
+  const t = u.uClock.value;
+  pane.position.set(x, y + 0.004 * Math.sin(t * 0.9), 0.02);
+  pane.scale.set(w, h, w);
+  pane.rotation.set(-0.05 + 0.04 * pointer.y, 0.09 * Math.sin(t * 0.45) + 0.1 * pointer.x, 0);
+  const from = u.uOrb.value.y;
+  const to = y + h * 0.35;
+  beam.position.set(x, (from + to) / 2, -0.01);
+  beam.scale.set(w * 0.98, Math.max(0.001, (to - from) / 2), 1);
 }
 
 /** The colours of the theme. */
@@ -528,10 +630,12 @@ function FrameDriver({
   motion,
   spin,
   orb,
+  projection,
   changes,
 }: {
   active: boolean;
   motion: Motion;
+  projection: Projection;
   spin: RefObject<OrbSpin>;
   orb: UniverseProps["orb"];
   changes: unknown[];
@@ -552,7 +656,8 @@ function FrameDriver({
       // A sphere on the move (growing back when the menu opens) is followed at every frame: at the
       // resting rate it would trail behind its button.
       const moving = !active && place !== "" && at !== place;
-      const wait = motion.busy || spin.current.moving || moving ? 0 : 1000 / REST_FPS - 4;
+      const wait =
+        motion.busy || projection.moving || spin.current.moving || moving ? 0 : 1000 / REST_FPS - 4;
       if (now - last < wait) return;
       place = at;
       turned = spin.current.orientation;
@@ -561,7 +666,7 @@ function FrameDriver({
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [active, invalidate, motion, spin, orb]);
+  }, [active, invalidate, motion, spin, orb, projection]);
   // Standing still: a few frames after each change, so that colours and places settle.
   useEffect(() => {
     if (active) return;
@@ -624,6 +729,7 @@ export default function UniverseCanvas(props: UniverseProps) {
         motion={motion}
         spin={props.spin}
         orb={props.orb}
+        projection={props.projection}
         changes={[props.state, props.theme, props.planets, reducedMotion]}
       />
     </Canvas>

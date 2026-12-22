@@ -976,6 +976,10 @@
       "label": "Leuchtender Mauszeiger",
       "help": "Bragnans eigener Mauszeiger mit sanftem Licht. Nur auf diesem Gerät."
     },
+    "hologram": {
+      "label": "Hologramm über der Kugel",
+      "help": "Während Bragnan arbeitet, projiziert die Kugel, was es gerade tut: suchen, schreiben, senden… Dein Gerät zeichnet es, nicht der Server."
+    },
     "currentDeviceInfo": "Das Gerät, das du gerade benutzt.",
     "localModels": {
       "title": "Modelle auf diesem Server",
@@ -10360,6 +10364,17 @@
       "voice_install": "Installieren einer Stimme",
       "workshop_removals": "Entfernen von Werkstattprogrammen",
       "workshop_work": "Arbeit in der Werkstatt"
+    }
+  },
+  "hologram": {
+    "label": "Was Bragnan tut: {action}",
+    "more": "{count, plural, one {Und # weitere Aktion} other {Und # weitere Aktionen}}",
+    "open": {
+      "browser": "Seinen Browser ansehen",
+      "helpers": "Seine Helfer ansehen",
+      "made": "Öffnen, was es erstellt hat",
+      "place": "{place} öffnen",
+      "details": "Alles ansehen, was es getan hat"
     }
   }
 }

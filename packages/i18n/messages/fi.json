@@ -976,6 +976,10 @@
       "label": "Osoitin valolla",
       "help": "Bragnanin oma osoitin, jossa on pehmeä valo sen ympärillä. Vain tällä laitteella."
     },
+    "hologram": {
+      "label": "Hologrammi pallon yläpuolella",
+      "help": "Kun Bragnan työskentelee, pallo heijastaa, mitä se tekee: etsii, kirjoittaa, lähettää… Laitteesi piirtää sen, ei palvelin."
+    },
     "currentDeviceInfo": "Laite, jota käytät juuri nyt.",
     "localModels": {
       "title": "Mallit tällä palvelimella",
@@ -10360,6 +10364,17 @@
       "voice_install": "Äänen asentaminen",
       "workshop_removals": "Verstasohjelmien poistaminen",
       "workshop_work": "Työskentely verstassa"
+    }
+  },
+  "hologram": {
+    "label": "Mitä Bragnan tekee: {action}",
+    "more": "{count, plural, one {Ja # muu toiminto} other {Ja # muuta toimintoa}}",
+    "open": {
+      "browser": "Katso sen selainta",
+      "helpers": "Katso sen avustajia",
+      "made": "Avaa sen tekemä",
+      "place": "Avaa {place}",
+      "details": "Katso kaikkea, mitä se teki"
     }
   }
 }

@@ -976,6 +976,10 @@
       "label": "Markør med lys",
       "help": "Bragnans egen markør med et blødt lys omkring den. Kun på denne enhed."
     },
+    "hologram": {
+      "label": "Hologram over kuglen",
+      "help": "Mens Bragnan arbejder, projicerer kuglen, hvad den laver: søger, skriver, sender… Din enhed tegner det, ikke serveren."
+    },
     "currentDeviceInfo": "Den enhed, du bruger lige nu.",
     "localModels": {
       "title": "Modeller på denne server",
@@ -10360,6 +10364,17 @@
       "voice_install": "Installation af en stemme",
       "workshop_removals": "Fjernelse af værkstedsprogrammer",
       "workshop_work": "Arbejde i værkstedet"
+    }
+  },
+  "hologram": {
+    "label": "Hvad Bragnan laver: {action}",
+    "more": "{count, plural, one {Og # anden handling} other {Og # andre handlinger}}",
+    "open": {
+      "browser": "Se dens browser",
+      "helpers": "Se dens hjælpere",
+      "made": "Åbn, hvad den lavede",
+      "place": "Åbn {place}",
+      "details": "Se alt, hvad den gjorde"
     }
   }
 }

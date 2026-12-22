@@ -976,6 +976,10 @@
       "label": "Peker med lys",
       "help": "Bragnans egen peker, med et mykt lys rundt. Bare på denne enheten."
     },
+    "hologram": {
+      "label": "Hologram over sfæren",
+      "help": "Mens Bragnan jobber, projiserer sfæren hva den gjør: søker, skriver, sender… Enheten din tegner det, ikke serveren."
+    },
     "currentDeviceInfo": "Enheten du bruker akkurat nå.",
     "localModels": {
       "title": "Modeller på denne serveren",
@@ -10360,6 +10364,17 @@
       "voice_install": "Installer en stemme",
       "workshop_removals": "Fjern verkstedprogrammer",
       "workshop_work": "Arbeid i verkstedet"
+    }
+  },
+  "hologram": {
+    "label": "Hva Bragnan gjør: {action}",
+    "more": "{count, plural, one {Og # annen handling} other {Og # andre handlinger}}",
+    "open": {
+      "browser": "Se nettleseren dens",
+      "helpers": "Se hjelperne dens",
+      "made": "Åpne det den laget",
+      "place": "Åpne {place}",
+      "details": "Se alt den gjorde"
     }
   }
 }

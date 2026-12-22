@@ -62,6 +62,8 @@ pub struct PreferencesDto {
     /// Private conversations have a card too, until they are deleted. Administrators can hide them for
     /// everybody (`GET /private-requests` says so).
     pub cards_private: bool,
+    /// The sphere projects what the assistant is doing, above it.
+    pub hologram: bool,
     /// What the assistant does with what it learns from their requests: `instance` (as the instance
     /// does), `propose` or `off`.
     pub learning: String,
@@ -145,6 +147,7 @@ impl From<Me> for MeDto {
                     cards_open: m.user.preferences.cards_open,
                     cards_hours: m.user.preferences.cards_hours,
                     cards_private: m.user.preferences.cards_private,
+                    hologram: m.user.preferences.hologram,
                     learning: m.user.preferences.learning,
                     topics: m.user.preferences.topics,
                 },
@@ -222,6 +225,7 @@ pub struct UpdatePreferencesRequest {
     /// 1, 6, 24, 72 or 168.
     pub cards_hours: Option<i32>,
     pub cards_private: Option<bool>,
+    pub hologram: Option<bool>,
     /// `instance`, `propose` or `off`.
     pub learning: Option<String>,
     pub topics: Option<String>,
@@ -250,6 +254,7 @@ pub async fn update_me(
                 cards_open: p.cards_open,
                 cards_hours: p.cards_hours,
                 cards_private: p.cards_private,
+                hologram: p.hologram,
                 learning: p.learning,
                 topics: p.topics,
             }),

@@ -976,6 +976,10 @@
       "label": "Aanwijzer met licht",
       "help": "Bragnans eigen aanwijzer, met een zacht licht eromheen. Alleen op dit apparaat."
     },
+    "hologram": {
+      "label": "Hologram boven de bol",
+      "help": "Terwijl Bragnan werkt, projecteert de bol wat het doet: zoeken, schrijven, verzenden… Jouw apparaat tekent het, niet de server."
+    },
     "currentDeviceInfo": "Het apparaat dat je nu gebruikt.",
     "localModels": {
       "title": "Modellen op deze server",
@@ -10360,6 +10364,17 @@
       "voice_install": "Een stem installeren",
       "workshop_removals": "Werkplaatsprogramma's verwijderen",
       "workshop_work": "Werk in de werkplaats"
+    }
+  },
+  "hologram": {
+    "label": "Wat Bragnan doet: {action}",
+    "more": "{count, plural, one {En # andere actie} other {En # andere acties}}",
+    "open": {
+      "browser": "Bekijk zijn browser",
+      "helpers": "Zie zijn helpers",
+      "made": "Open wat het heeft gemaakt",
+      "place": "Open {place}",
+      "details": "Zie alles wat het heeft gedaan"
     }
   }
 }

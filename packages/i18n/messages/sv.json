@@ -976,6 +976,10 @@
       "label": "Pekare med ljus",
       "help": "Bragnans egen pekare, med ett mjukt ljus runt sig. Endast på denna enhet."
     },
+    "hologram": {
+      "label": "Hologram ovanför sfären",
+      "help": "Medan Bragnan arbetar, projicerar sfären vad den gör: söker, skriver, skickar… Din enhet ritar det, inte servern."
+    },
     "currentDeviceInfo": "Enheten du använder just nu.",
     "localModels": {
       "title": "Modeller på denna server",
@@ -10360,6 +10364,17 @@
       "voice_install": "Installerar en röst",
       "workshop_removals": "Tar bort verkstadsprogram",
       "workshop_work": "Arbete i verkstaden"
+    }
+  },
+  "hologram": {
+    "label": "Vad Bragnan gör: {action}",
+    "more": "{count, plural, one {Och # annan åtgärd} other {Och # andra åtgärder}}",
+    "open": {
+      "browser": "Titta på dess webbläsare",
+      "helpers": "Se dess hjälpare",
+      "made": "Öppna vad den skapade",
+      "place": "Öppna {place}",
+      "details": "Se allt den gjorde"
     }
   }
 }

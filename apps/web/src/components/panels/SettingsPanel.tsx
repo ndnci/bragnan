@@ -12,7 +12,7 @@ import { errorMessage, fieldErrors } from "@/lib/errors";
 import { setLocaleCookie } from "@/lib/locale";
 import { setPointerLight, usePointerLight } from "@/lib/pointerLight";
 import { tour, useGuide } from "@/lib/guide";
-import { CARD_HOURS, useCardHours } from "@/lib/preferences";
+import { CARD_HOURS, useCardHours, useHologram } from "@/lib/preferences";
 import { opens } from "@/lib/access";
 import { firstSection } from "@/lib/routes";
 import { settingsTabs, type SectionsPanelId } from "@/lib/settingsTabs";
@@ -313,6 +313,7 @@ function General() {
           onChange={(e) => setPointerLight(e.currentTarget.checked)}
           mb="sm"
         />
+        <HologramSwitch />
         <CardHours />
       </section>
       <ProfileForm
@@ -325,6 +326,22 @@ function General() {
       />
       <MyRole />
     </div>
+  );
+}
+
+/** Whether the sphere projects what the assistant is doing, above it. */
+function HologramSwitch() {
+  const t = useTranslations("settings.hologram");
+  const [on, setOn] = useHologram();
+  return (
+    <Switch
+      label={t("label")}
+      description={t("help")}
+      checked={on}
+      onChange={(e) => setOn(e.currentTarget.checked)}
+      mb="sm"
+      data-testid="hologram-switch"
+    />
   );
 }
 

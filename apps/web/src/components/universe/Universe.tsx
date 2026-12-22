@@ -10,6 +10,7 @@ import type { Private } from "@/lib/requestLimits";
 import { useUi, type PresenceState } from "@/lib/store";
 import { onUniverseSignal, universe, type Planet } from "@/lib/universe";
 import { useWebGL } from "@/lib/webgl";
+import type { Projection } from "../hologram/projection";
 import type { SphereTheme } from "../sphere/states";
 import type { Projector } from "./UniverseCanvas";
 import { UniverseStill } from "./UniverseStill";
@@ -26,6 +27,7 @@ export function Universe({
   mark,
   orb,
   spin,
+  projection,
 }: {
   state: PresenceState;
   theme: SphereTheme;
@@ -33,6 +35,8 @@ export function Universe({
   mark: Private | null;
   orb: RefObject<HTMLElement | null>;
   spin: RefObject<OrbSpin>;
+  /** What the sphere projects above it. */
+  projection: Projection;
 }) {
   const webgl = useWebGL();
   const reducedMotion = useReducedMotion() ?? false;
@@ -65,6 +69,7 @@ export function Universe({
           paused={paused}
           orb={orb}
           spin={spin}
+          projection={projection}
           planets={planets}
           threads={threads}
           ready={!graph.isPending}

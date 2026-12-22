@@ -6,6 +6,13 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Hologram
+- **The sphere projects what it is doing.** While Bragnan works, a light rises from the sphere and shows it: searching,
+  reading, writing, sending, filling your calendar… With several actions at once, the others are behind.
+- **The real picture when there is one**: the page its browser is on, and the image it has just made.
+- Hover it to know what it is, click it to open the real place. Turn it off in **My Bragnan → Profile**, or ask Bragnan to.
+- Drawn by your device: it costs your server nothing, except a picture every two seconds while you watch its browser.
+
 ### Answers
 - **Cards you can use.** Things to choose, buy or compare come with a small or a large picture, buttons, and how many of
   each with **- 2 +**; the total and the rest of the answer follow at once, and **Send my choice** sends it back.

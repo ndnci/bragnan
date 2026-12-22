@@ -976,6 +976,10 @@
       "label": "Curseur lumineux",
       "help": "Le curseur de Bragnan, entouré d’une lumière douce. Sur cet appareil seulement."
     },
+    "hologram": {
+      "label": "Hologramme au-dessus de la sphère",
+      "help": "Pendant que Bragnan travaille, la sphère projette ce qu’il fait : chercher, écrire, envoyer… C’est votre appareil qui le dessine, pas le serveur."
+    },
     "currentDeviceInfo": "L’appareil que vous utilisez en ce moment.",
     "localModels": {
       "title": "Modèles sur ce serveur",
@@ -10360,6 +10364,17 @@
       "voice_install": "Installation d'une voix",
       "workshop_removals": "Retrait de programmes de l'atelier",
       "workshop_work": "Travail dans l'atelier"
+    }
+  },
+  "hologram": {
+    "label": "Ce que fait Bragnan : {action}",
+    "more": "{count, plural, one {Et # autre action} other {Et # autres actions}}",
+    "open": {
+      "browser": "Voir son navigateur",
+      "helpers": "Voir ses assistants",
+      "made": "Ouvrir ce qu’il a créé",
+      "place": "Ouvrir {place}",
+      "details": "Voir tout ce qu’il a fait"
     }
   }
 }

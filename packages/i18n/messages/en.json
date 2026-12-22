@@ -976,6 +976,10 @@
       "label": "Pointer with light",
       "help": "Bragnan’s own pointer, with a soft light around it. On this device only."
     },
+    "hologram": {
+      "label": "Hologram above the sphere",
+      "help": "While Bragnan works, the sphere projects what it is doing: searching, writing, sending… Your device draws it, not the server."
+    },
     "currentDeviceInfo": "The device you are using right now.",
     "localModels": {
       "title": "Models on this server",
@@ -10360,6 +10364,17 @@
       "voice_install": "Installing a voice",
       "workshop_removals": "Removing workshop programs",
       "workshop_work": "Work in the workshop"
+    }
+  },
+  "hologram": {
+    "label": "What Bragnan is doing: {action}",
+    "more": "{count, plural, one {And # other action} other {And # other actions}}",
+    "open": {
+      "browser": "Watch its browser",
+      "helpers": "See its helpers",
+      "made": "Open what it made",
+      "place": "Open {place}",
+      "details": "See everything it did"
     }
   }
 }

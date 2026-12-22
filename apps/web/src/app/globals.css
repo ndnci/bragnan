@@ -368,6 +368,53 @@ textarea {
 }
 
 /*
+ * The place of the hologram above the sphere (components/hologram/Hologram.tsx): the 3D scene draws the
+ * light there. A request sits at the bottom of the page, so this takes the empty room above it.
+ */
+.hologram {
+  --high: clamp(110px, 25dvh, 236px);
+  position: relative;
+  z-index: 3;
+  flex-shrink: 0;
+  height: var(--high);
+  aspect-ratio: 1.6;
+  margin-bottom: -10px;
+  border-radius: 22px;
+  animation: hologram-in 320ms ease;
+}
+.hologram[data-out] {
+  height: 0;
+  pointer-events: none;
+  transition: height 280ms ease 640ms;
+}
+.hologram:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -6px;
+}
+@keyframes hologram-in {
+  from {
+    height: 0;
+  }
+}
+@media (max-width: 639px), (max-height: 760px) {
+  .hologram {
+    --high: clamp(96px, 19dvh, 170px);
+  }
+}
+/* No room above the sphere: the words beside it are enough. */
+@media (max-height: 540px) {
+  .hologram {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hologram {
+    animation: none;
+    transition: none !important;
+  }
+}
+
+/*
  * What the sphere says (components/sphere/SphereSpeech.tsx): a soft card beside it, without an edge,
  * tinted with the colour the sphere shows. Under the sphere on narrow screens.
  */
