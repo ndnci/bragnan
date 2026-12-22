@@ -170,6 +170,9 @@ pub const THINGS: &[Thing] = &[
     thing("Import from another assistant", "/account/import", "Brings memories, skills and conversations of another assistant."),
     thing("Health", "/health", "The state of the server and of each part, and what to do when one is wrong."),
     // Administration.
+    thing("Roles", "/admin/roles", "What each person may do here: the roles, and who has which.").role(Capability::Roles),
+    thing("Apps for everyone", "/admin/apps", "Which apps people may install, and those everybody has.").role(Capability::Apps),
+    thing("The server's GitHub app", "/admin/github-app", "Lets people connect their GitHub account to Bragnan.").role(Capability::Connections),
     thing("Administration", "/admin", "Accounts, roles, shared models, limits, the server's parts.").role(Capability::Server),
     thing("How free Bragnan is", "/admin/autonomy", "Careful, free for administrators, or free: what it does without asking, for whom, and what always asks.").role(Capability::Features),
     thing("Models on this server", "/admin/local-models", "Installs, downloads and removes models that run on this server, without a provider.").role(Capability::Models),
@@ -330,6 +333,7 @@ mod tests {
                     p == path && crate::settings_catalog::CATALOG.iter().any(|s| s.section == id)
                 })
         };
+        let mut missing = Vec::new();
         for path in contract["paths"].as_array().unwrap() {
             let path = path.as_str().unwrap();
             let parts = path.split('/').filter(|p| !p.is_empty()).count();
@@ -342,11 +346,14 @@ mod tests {
             if ["/account", "/login", "/setup", "/invite", "/import"].contains(&first) {
                 continue;
             }
-            assert!(
-                known(first),
-                "{first} is missing in crates/agent/src/about.rs or settings_catalog.rs"
-            );
+            if !known(first) {
+                missing.push(first);
+            }
         }
+        assert!(
+            missing.is_empty(),
+            "missing in crates/agent/src/about.rs or settings_catalog.rs: {missing:?}"
+        );
     }
 
     #[test]
