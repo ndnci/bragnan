@@ -74,6 +74,7 @@ use crate::{error, routes};
         routes::app_drafts::detail,
         routes::app_drafts::remove,
         routes::app_drafts::install,
+        routes::app_drafts::review,
         routes::app_drafts::submit,
         routes::app_drafts::download,
         routes::app_drafts::screenshot,

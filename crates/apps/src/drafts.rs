@@ -25,6 +25,7 @@ use crate::{
     manifest::{self, Manifest},
     package::{self, Package},
     publish::{self, Check, Submission},
+    review::{self, Review},
     runtime::Runtime,
     store::AppDb,
 };
@@ -121,6 +122,8 @@ pub struct Draft {
     /// Checksum of the package of the last successful build of this revision.
     pub checksum: Option<String>,
     pub submission_id: Option<Uuid>,
+    /// The last security review, when it is of the current revision (ADR-0115).
+    pub review: Option<Review>,
     pub created_at: OffsetDateTime,
     pub updated_at: OffsetDateTime,
 }
@@ -218,21 +221,38 @@ type Row = (
     Option<Value>,
     Option<String>,
     Option<Uuid>,
+    Option<Value>,
     OffsetDateTime,
     OffsetDateTime,
 );
 
 const COLUMNS: &str =
-    "id, app_id, version, files, revision, build, checksum, submission_id, created_at, updated_at";
+    "id, app_id, version, files, revision, build, checksum, submission_id, review, created_at, updated_at";
 
 fn from_row(r: Row) -> Result<Draft, Error> {
-    let (id, app_id, version, files, revision, build, checksum, submission_id, created_at, updated_at) = r;
+    let (
+        id,
+        app_id,
+        version,
+        files,
+        revision,
+        build,
+        checksum,
+        submission_id,
+        review,
+        created_at,
+        updated_at,
+    ) = r;
     let build: Option<BuildReport> = build
         .map(serde_json::from_value)
         .transpose()
         .map_err(Error::internal)?;
     // A build of an older revision says nothing about this one.
     let current = build.filter(|b| b.revision == revision);
+    let review: Option<Review> = review
+        .map(serde_json::from_value)
+        .transpose()
+        .map_err(Error::internal)?;
     Ok(Draft {
         id,
         app_id,
@@ -242,6 +262,7 @@ fn from_row(r: Row) -> Result<Draft, Error> {
         checksum: checksum.filter(|_| current.as_ref().is_some_and(BuildReport::passed)),
         build: current,
         submission_id,
+        review: review.filter(|r| r.revision == revision).map(Review::now),
         created_at,
         updated_at,
     })
@@ -635,9 +656,20 @@ pub async fn set_license(db: &Db, scope: Scope, id: Uuid, license: &str) -> Resu
     let (bytes, pkg) = package::pack(packed, None)?;
     let mut build = d.build.clone().ok_or_else(missing)?;
     build.revision = d.revision + 1;
+    // What was reviewed is the same too, whatever the review says.
+    let reviewed = d.review.clone().map(|r| Review {
+        revision: d.revision + 1,
+        ..r
+    });
+    let reviewed = reviewed
+        .filter(|r| r.state != review::State::Running)
+        .map(serde_json::to_value)
+        .transpose()
+        .map_err(Error::internal)?;
     let mut tx = db.scoped(scope).await?;
     let done = sqlx::query(
-        "UPDATE app_drafts SET files = $2, revision = $3, build = $4, package = $5, checksum = $6, updated_at = now()
+        "UPDATE app_drafts SET files = $2, revision = $3, build = $4, package = $5, checksum = $6, review = $8,
+                updated_at = now()
          WHERE id = $1 AND revision = $7",
     )
     .bind(id)
@@ -647,6 +679,7 @@ pub async fn set_license(db: &Db, scope: Scope, id: Uuid, license: &str) -> Resu
     .bind(bytes)
     .bind(pkg.checksum)
     .bind(d.revision)
+    .bind(reviewed)
     .execute(&mut *tx)
     .await
     .map_err(db_err)?;
@@ -930,6 +963,7 @@ pub async fn submit(
     notes: &str,
 ) -> Result<Submission, Error> {
     let (d, bytes) = signed_package(db, env, scope, id).await?;
+    review::gate(&d)?;
     let s = publish::submit(db, scope, runtime, &bytes, notes).await?;
     let mut tx = db.scoped(scope).await?;
     sqlx::query("UPDATE app_drafts SET submission_id = $2 WHERE id = $1")
@@ -973,6 +1007,7 @@ mod tests {
             build: None,
             checksum: None,
             submission_id: None,
+            review: None,
             created_at: OffsetDateTime::UNIX_EPOCH,
             updated_at: OffsetDateTime::UNIX_EPOCH,
         }

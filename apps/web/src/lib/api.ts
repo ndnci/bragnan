@@ -3741,6 +3741,7 @@ export function useSetAppInstallPolicy() {
 export type AppDrafts = Schemas["AppDrafts"];
 export type AppDraft = Schemas["AppDraft"];
 export type AppDraftDetail = Schemas["AppDraftDetail"];
+export type AppDraftReview = Schemas["AppDraftReview"];
 
 const draftsKey = ["app-drafts"] as const;
 
@@ -3753,6 +3754,8 @@ export function useAppDraft(id: string | null) {
     queryKey: [...draftsKey, id],
     queryFn: () => unwrap(api.GET("/api/v1/apps/drafts/{id}", { params: { path: { id: id ?? "" } } })),
     enabled: !!id,
+    // The security review runs apart: its outcome comes by itself.
+    refetchInterval: (q) => (q.state.data?.review?.state === "running" ? 3_000 : false),
   });
 }
 
@@ -3777,6 +3780,13 @@ export function useInstallAppDraft() {
         body: { accepted_permissions: b.accepted_permissions },
       }),
     ),
+  );
+}
+
+/** Starts the security review a draft needs before it is sent to the catalog (ADR-0115). */
+export function useReviewAppDraft() {
+  return useDraftsMutation((id: string) =>
+    unwrap(api.POST("/api/v1/apps/drafts/{id}/review", { params: { path: { id } } })),
   );
 }
 

@@ -44,6 +44,21 @@ publish it: you confirm that you read its files, the package is signed with this
 and sent to the catalog. The catalog's reviewers accept it or explain why not; the card shows
 **In review**, then **Published** or **Not accepted**, and you are notified.
 
+### The security review
+
+Before an app the assistant wrote can be sent, its security is reviewed: your assistant's model reads all of its
+files and compares what the code does with what the app says and asks for (permissions, data sent elsewhere,
+secrets, hidden code, orders given to an assistant, unsafe use of what someone typed). Start it on the draft or in
+the **Publish** window; when the assistant publishes, it starts by itself. It takes a few minutes and uses your
+model, within your budgets.
+
+- **Critical**: the app would harm the people who install it. It cannot be sent until this is fixed; ask your
+  assistant to fix it, build the app and review it again.
+- **High**, **Medium**, **Low**: shown for you to decide. The catalog's reviewers receive them with the app.
+
+The review counts for the files it read: any change needs a new one. It can miss something, so it replaces neither
+your own reading nor the catalog's reviewers ([ADR-0115](../architecture/adr/0115-security-review-of-apps.md)).
+
 ## Which catalog
 
 An instance reads one catalog: the one it was built with, unless its administrator sets another

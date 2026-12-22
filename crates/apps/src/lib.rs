@@ -14,6 +14,7 @@ pub mod publish;
 pub mod python;
 pub mod registry;
 pub mod remote;
+pub mod review;
 pub mod runtime;
 pub mod sources;
 pub mod store;

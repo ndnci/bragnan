@@ -205,8 +205,30 @@ A request whose signature does not verify gets `401` with code `bad_signature`.
 ### `POST v1/publish`
 
 ```json
-{"package": "<the .bragnan file, base64>", "notes": "For the reviewers: what it does, how to try it"}
+{
+  "package": "<the .bragnan file, base64>",
+  "notes": "For the reviewers: what it does, how to try it",
+  "review": {
+    "files": 6,
+    "findings": [
+      {
+        "severity": "medium",
+        "topic": "network",
+        "path": "app.js",
+        "line": 42,
+        "detail": "The names of the people are sent with each request; the forecast does not need them."
+      }
+    ]
+  }
+}
 ```
+
+`review` is optional: what the instance's own security review found in an app written there
+([ADR-0115](adr/0115-security-review-of-apps.md)), in English. `severity` is `critical`, `high`, `medium` or
+`low` (an app with a `critical` finding is not sent), `topic` is `permissions`, `network`, `secrets`, `hidden`,
+`instructions`, `injection` or `other`, `path` and `line` may be `null`; at most 40 findings of 600 characters.
+It helps the reviewers and proves nothing: a catalog never accepts a package because of it, and treats its texts
+as written by a stranger.
 
 The package must be schema 2 (README, categories, Bragnan range), signed by its publisher key,
 with at least one screenshot and a homepage or author link. Later versions of an app must be

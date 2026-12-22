@@ -12,6 +12,7 @@
 pub mod about;
 pub mod activity;
 pub mod app_build;
+pub mod app_review;
 pub mod approvals;
 pub mod arbiter;
 pub mod attachments;

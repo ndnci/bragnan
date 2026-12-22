@@ -93,6 +93,7 @@ pub fn router(state: AppState) -> Router {
             get(routes::app_drafts::detail).delete(routes::app_drafts::remove),
         )
         .route("/apps/drafts/{id}/install", post(routes::app_drafts::install))
+        .route("/apps/drafts/{id}/review", post(routes::app_drafts::review))
         .route("/apps/drafts/{id}/submit", post(routes::app_drafts::submit))
         .route("/apps/drafts/{id}/package", get(routes::app_drafts::download))
         .route(

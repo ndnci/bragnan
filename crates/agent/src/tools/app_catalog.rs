@@ -8,10 +8,11 @@ use std::sync::{Arc, LazyLock};
 use std::time::Duration;
 
 use bragnan_apps::{
-    catalog,
+    catalog, drafts,
     manifest::{self, Localized},
     market,
     remote::{self, Catalog, InstanceSigner, Search},
+    review,
 };
 use bragnan_core::access::Capability;
 use bragnan_core::config::RegistrySource;
@@ -21,7 +22,8 @@ use serde_json::{Value, json};
 use uuid::Uuid;
 
 use super::app_drafts::AppAuthoring;
-use super::{Effect, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
+use super::{Effect, Refusal, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
+use crate::app_review;
 
 pub const SEARCH: &str = "app_catalog_search";
 pub const INSTALL: &str = "app_catalog_install";
@@ -308,7 +310,8 @@ static PUBLISH_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     description: "Sends the last successful build of an app draft to the app catalog, signed with the \
                   person's publisher key. The catalog's reviewers check it before anyone else can install \
                   it. Only when the person explicitly asks to publish it; they approve each call. Drafts \
-                  that hold anything looking like a secret are refused.",
+                  that hold anything looking like a secret are refused. The security of the draft is reviewed \
+                  first: without a review of its current version, this starts one instead of publishing.",
     parameters: json!({
         "type": "object",
         "properties": {
@@ -328,6 +331,39 @@ static PUBLISH_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
 impl Tool for PublishTool {
     fn def(&self) -> &ToolDef {
         &PUBLISH_DEF
+    }
+
+    /// Nobody is asked to approve sending an app whose security was not reviewed (ADR-0115): the review
+    /// starts by itself, and its findings are given back.
+    fn refusal<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, Option<Refusal>> {
+        Box::pin(async move {
+            let id = Uuid::parse_str(args["draft_id"].as_str()?.trim()).ok()?;
+            // A draft that is not there, or not built, is told by the call itself.
+            let d = drafts::get(&ctx.db, ctx.scope, id).await.ok()?;
+            let why = review::gate(&d).err()?;
+            let start = match why.fields.first().map(|f| f.code.as_str()) {
+                Some("review_needed" | "review_failed") => app_review::start(&ctx.db, ctx.scope, id).await,
+                _ => Ok(d),
+            };
+            let told = match start {
+                Ok(d) => format!(
+                    "{}\n{}",
+                    d.review.as_ref().map(app_review::text).unwrap_or_default(),
+                    match &d.review {
+                        Some(r) if r.critical() =>
+                            "Fix it with app_draft_write, build again, then publish: the new version is reviewed.",
+                        _ =>
+                            "It takes a few minutes, and the person can follow it on the draft in Apps. Tell them; \
+                             once it is finished (app_draft_read shows it), publish again.",
+                    }
+                ),
+                Err(e) => e.message,
+            };
+            Some(Refusal {
+                summary: "The security review comes first",
+                told,
+            })
+        })
     }
 
     fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {

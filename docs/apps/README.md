@@ -165,7 +165,8 @@ You can ask your assistant for an app instead (design:
    `1.0.0-draft.3`, after the usual permission review; the assistant can offer this too, and asks
    you each time.
 4. *Publish* sends it to the app catalog, signed with this instance's key, once you confirm that
-   you read its files; the catalog's reviewers accept or refuse it and you are told. A draft whose
+   you read its files; the catalog's reviewers accept or refuse it and you are told. Its
+   [security is reviewed](registry.md#the-security-review) first, by your assistant's model. A draft whose
    lines look like a key or a password cannot be published. *Download signed* gives the package.
 
 Before writing an app, the assistant looks in the catalog: when a published app already does

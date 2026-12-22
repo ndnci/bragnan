@@ -1369,6 +1369,11 @@
       "already_requested": "Je hebt deze app al aangevraagd.",
       "up_to_date": "Deze app is al up-to-date.",
       "not_publishable": "Dit concept kan nog niet worden gepubliceerd: het heeft een README, ten minste één categorie en de Bragnan-versies waarvoor het geschikt is nodig.",
+      "review_needed": "Beoordeel eerst de beveiliging van deze app.",
+      "review_running": "De beveiligingsbeoordeling is nog niet voltooid.",
+      "review_failed": "De beveiligingsbeoordeling kon niet worden voltooid. Start deze opnieuw.",
+      "review_critical": "De beveiligingsbeoordeling heeft een kritiek probleem gevonden: los het op, bouw de app en beoordeel deze opnieuw.",
+      "holds_secrets": "Sommige regels lijken op geheimen: verwijder ze eerst.",
       "catalog_unreachable": "De catalogus is niet bereikbaar. Probeer het later opnieuw.",
       "catalog_too_large": "De catalogus heeft meer verzonden dan deze instantie accepteert.",
       "catalog_invalid_response": "De catalogus heeft een antwoord gestuurd dat deze instantie niet begrijpt.",
@@ -6626,7 +6631,62 @@
     "publishSent": "{name} is naar de reviewers van de catalogus gestuurd.",
     "modalTitle": "Een app die Bragnan voor je schreef",
     "license": "Licentie",
-    "licenseHint": "Wat anderen ermee mogen doen."
+    "licenseHint": "Wat anderen ermee mogen doen.",
+    "review": {
+      "title": "Beveiligingsbeoordeling",
+      "intro": "Het model van je assistent leest de bestanden van de app voordat deze naar de catalogus wordt verzonden en geeft aan wat schadelijk kan zijn voor de mensen die deze installeren. De beoordelaars van de catalogus ontvangen wat het heeft gevonden.",
+      "start": "Start de beoordeling",
+      "again": "Opnieuw beoordelen",
+      "cost": "Het gebruikt het model van je assistent, net als een verzoek.",
+      "running": "De bestanden worden gelezen. Dit duurt een paar minuten: je kunt deze pagina verlaten en later terugkomen.",
+      "clean": "{files, plural, one {# bestand} other {# bestanden}} {when} gelezen: niets te melden.",
+      "read": "{files, plural, one {# bestand} other {# bestanden}} {when} gelezen.",
+      "where": "{path}, regel {line}",
+      "criticalTitle": "Deze app kan niet worden gepubliceerd zoals deze is",
+      "criticalBody": "Vraag je assistent om te repareren wat als kritiek is gemarkeerd en de app opnieuw te bouwen, en beoordeel deze vervolgens opnieuw.",
+      "failedTitle": "De beoordeling kon niet worden voltooid",
+      "problems": {
+        "no_model": "Er is geen model beschikbaar. Kies er een in Modellen en start de beoordeling opnieuw.",
+        "model_without_tools": "Het gekozen model kan niet rapporteren wat het vindt. Kies een ander in Modellen en start de beoordeling opnieuw.",
+        "budget": "Een uitgavenlimiet is bereikt. Verhoog het of wacht tot het opnieuw begint.",
+        "cancelled": "De beoordeling is gestopt.",
+        "no_answer": "Het model gaf geen resultaat. Start de beoordeling opnieuw of kies een ander model.",
+        "interrupted": "De beoordeling is onderbroken. Start deze opnieuw.",
+        "failed": "Er is iets misgegaan. Start de beoordeling opnieuw."
+      },
+      "blocked": {
+        "needed": "De beveiliging ervan is nog niet beoordeeld.",
+        "running": "De beveiligingsbeoordeling is nog niet voltooid.",
+        "failed": "De beveiligingsbeoordeling kon niet worden voltooid. Start deze opnieuw.",
+        "critical": "De beveiligingsbeoordeling heeft een kritiek probleem gevonden: het moet eerst worden opgelost."
+      },
+      "severity": {
+        "critical": "Kritiek",
+        "high": "Hoog",
+        "medium": "Gemiddeld",
+        "low": "Laag"
+      },
+      "severityInfo": {
+        "critical": "De app zou schadelijk zijn voor de mensen die deze installeren. Deze kan niet worden gepubliceerd totdat dit is opgelost.",
+        "high": "Iemand zou er misbruik van kunnen maken. Beter opgelost voor publicatie.",
+        "medium": "Een risico dat aandacht nodig heeft.",
+        "low": "Een detail dat het waard is om op te lossen."
+      },
+      "topics": {
+        "permissions": "Machtigingen",
+        "network": "Gegevens die ergens anders heen gaan",
+        "secrets": "Sleutels en wachtwoorden",
+        "hidden": "Verborgen code",
+        "instructions": "Opdrachten gegeven aan een assistent",
+        "injection": "Onveilig gebruik van wat iemand heeft getypt",
+        "other": "Overig"
+      },
+      "codes": {
+        "hidden_characters": "Onzichtbare tekens, of tekens die de volgorde veranderen waarin de code wordt weergegeven.",
+        "packed_code": "Code geschreven op één zeer lange regel, die niemand kan lezen.",
+        "unused_host": "De app vraagt om {value} te bereiken, maar geen van de bestanden gebruikt dit adres."
+      }
+    }
   },
   "demo": {
     "badge": "Demo",

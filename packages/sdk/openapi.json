@@ -5659,6 +5659,64 @@
         }
       }
     },
+    "/api/v1/apps/drafts/{id}/review": {
+      "post": {
+        "tags": [
+          "apps"
+        ],
+        "operationId": "reviewAppDraft",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "The security review runs; read the draft again to follow it",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppDraft"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/apps/drafts/{id}/screenshots/{name}": {
       "get": {
         "tags": [
@@ -29826,6 +29884,17 @@
             },
             "description": "What the app may do, as the person accepts it on install."
           },
+          "review": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AppDraftReview",
+                "description": "The last security review, when it is of the current revision. Publishing needs one."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "revision": {
             "type": "integer",
             "format": "int32"
@@ -29969,6 +30038,49 @@
           }
         }
       },
+      "AppDraftFinding": {
+        "type": "object",
+        "required": [
+          "severity",
+          "topic",
+          "detail"
+        ],
+        "properties": {
+          "code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What Bragnan found by itself: `hidden_characters`, `packed_code` or `unused_host`."
+          },
+          "detail": {
+            "type": "string",
+            "description": "The explanation; for `unused_host`, the address."
+          },
+          "line": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "minimum": 0
+          },
+          "path": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "severity": {
+            "type": "string",
+            "description": "`critical`, `high`, `medium` or `low`."
+          },
+          "topic": {
+            "type": "string",
+            "description": "`permissions`, `network`, `secrets`, `hidden`, `instructions`, `injection` or `other`."
+          }
+        }
+      },
       "AppDraftInstall": {
         "type": "object",
         "required": [
@@ -29981,6 +30093,50 @@
               "type": "string"
             },
             "description": "The permission list the person saw and accepted."
+          }
+        }
+      },
+      "AppDraftReview": {
+        "type": "object",
+        "description": "The security review of the current revision (ADR-0115).",
+        "required": [
+          "state",
+          "findings",
+          "files",
+          "blocks",
+          "at"
+        ],
+        "properties": {
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "blocks": {
+            "type": "boolean",
+            "description": "Something critical was found: the draft cannot be published as it is."
+          },
+          "files": {
+            "type": "integer",
+            "description": "Files read.",
+            "minimum": 0
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppDraftFinding"
+            },
+            "description": "The most serious first."
+          },
+          "problem": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why it failed: `no_model`, `model_without_tools`, `budget`, `cancelled`, `no_answer`,\n`interrupted` or `failed`."
+          },
+          "state": {
+            "type": "string",
+            "description": "`running`, `done` or `failed`."
           }
         }
       },

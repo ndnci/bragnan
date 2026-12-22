@@ -1369,6 +1369,11 @@
       "already_requested": "Já solicitou esta aplicação.",
       "up_to_date": "Esta aplicação já está atualizada.",
       "not_publishable": "Este rascunho ainda não pode ser publicado: precisa de um README, pelo menos uma categoria e as versões do Bragnan para as quais serve.",
+      "review_needed": "Reveja primeiro a segurança desta aplicação.",
+      "review_running": "A revisão de segurança não está concluída.",
+      "review_failed": "Não foi possível concluir a revisão de segurança. Inicie-a novamente.",
+      "review_critical": "A revisão de segurança encontrou um problema crítico: corrija-o, compile a aplicação e reveja-a novamente.",
+      "holds_secrets": "Algumas linhas parecem segredos: remova-as primeiro.",
       "catalog_unreachable": "O catálogo não pode ser alcançado. Tente novamente num momento.",
       "catalog_too_large": "O catálogo enviou mais do que esta instância aceita.",
       "catalog_invalid_response": "O catálogo enviou uma resposta que esta instância não entende.",
@@ -6626,7 +6631,62 @@
     "publishSent": "{name} foi enviado aos revisores do catálogo.",
     "modalTitle": "Uma aplicação que Bragnan escreveu para si.",
     "license": "Licença",
-    "licenseHint": "O que outros podem fazer com ela."
+    "licenseHint": "O que outros podem fazer com ela.",
+    "review": {
+      "title": "Revisão de segurança",
+      "intro": "O modelo do seu assistente lê os ficheiros da aplicação antes de esta ser enviada para o catálogo e informa o que pode prejudicar as pessoas que a instalarem. Os revisores do catálogo recebem o que foi encontrado.",
+      "start": "Iniciar a revisão",
+      "again": "Rever novamente",
+      "cost": "Usa o modelo do seu assistente, como um pedido.",
+      "running": "A ler os ficheiros. Isto leva alguns minutos: pode sair desta página e voltar.",
+      "clean": "{files, plural, one {# ficheiro lido} other {# ficheiros lidos}} {when}: nada a relatar.",
+      "read": "{files, plural, one {# ficheiro lido} other {# ficheiros lidos}} {when}.",
+      "where": "{path}, linha {line}",
+      "criticalTitle": "Esta aplicação não pode ser publicada como está",
+      "criticalBody": "Peça ao seu assistente para corrigir o que está marcado como crítico e compilar novamente a aplicação e, depois, reveja-a outra vez.",
+      "failedTitle": "Não foi possível concluir a revisão",
+      "problems": {
+        "no_model": "Nenhum modelo está disponível. Escolha um em Modelos e inicie a revisão novamente.",
+        "model_without_tools": "O modelo escolhido não pode relatar o que encontra. Escolha outro em Modelos e inicie a revisão novamente.",
+        "budget": "Um limite de gastos foi atingido. Aumente-o ou aguarde até que seja reiniciado.",
+        "cancelled": "A revisão foi parada.",
+        "no_answer": "O modelo não deu resultado. Inicie a revisão novamente ou escolha outro modelo.",
+        "interrupted": "A revisão foi interrompida. Inicie-a novamente.",
+        "failed": "Algo correu mal. Inicie a revisão novamente."
+      },
+      "blocked": {
+        "needed": "A sua segurança ainda não foi revista.",
+        "running": "A revisão de segurança não está concluída.",
+        "failed": "Não foi possível concluir a revisão de segurança. Inicie-a novamente.",
+        "critical": "A revisão de segurança encontrou um problema crítico: tem de ser corrigido primeiro."
+      },
+      "severity": {
+        "critical": "Crítico",
+        "high": "Alto",
+        "medium": "Médio",
+        "low": "Baixo"
+      },
+      "severityInfo": {
+        "critical": "A aplicação prejudicaria as pessoas que a instalarem. Não pode ser publicada até que isto seja corrigido.",
+        "high": "Alguém poderia aproveitar-se disso. Melhor corrigir antes de publicar.",
+        "medium": "Um risco que requer cuidado.",
+        "low": "Um detalhe que vale a pena corrigir."
+      },
+      "topics": {
+        "permissions": "Permissões",
+        "network": "Dados enviados para outro sítio",
+        "secrets": "Chaves e palavras-passe",
+        "hidden": "Código oculto",
+        "instructions": "Ordens dadas a um assistente",
+        "injection": "Uso inseguro do que alguém digitou",
+        "other": "Outro"
+      },
+      "codes": {
+        "hidden_characters": "Caracteres invisíveis ou caracteres que alteram a ordem em que o código é apresentado.",
+        "packed_code": "Código escrito numa linha muito longa, que ninguém consegue ler.",
+        "unused_host": "A aplicação pede para aceder a {value}, mas nenhum dos seus ficheiros utiliza este endereço."
+      }
+    }
   },
   "demo": {
     "badge": "Demonstração",

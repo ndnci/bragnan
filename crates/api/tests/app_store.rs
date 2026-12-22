@@ -1,3 +1,4 @@
+// The test answers of the model, in French. cspell:ignore Envoie liste ailleurs manquant
 // cspell:ignore Fevil
 //! The Apps screen (ADR-0065) against a local catalog: one list with the right action per card,
 //! who may bring apps onto the instance, members' requests, updates from the catalog, Bragnan
@@ -12,6 +13,7 @@ use std::sync::Arc;
 use axum::{Router, body::Body};
 use bragnan_api::{AppState, router};
 use bragnan_apps::fake_registry::FakeRegistry;
+use bragnan_apps::review::{self, Finding, Review, Severity, State, Topic};
 use bragnan_core::config::Config;
 use bragnan_db::testing::fresh_db;
 use bragnan_db::{Scope, sqlx};
@@ -683,11 +685,57 @@ async fn a_draft_is_published_to_the_catalog_only_when_confirmed() {
             .unwrap()
     );
 
+    // Its security is reviewed first (ADR-0115): not without one, nor while something critical is found.
+    let uri = format!("/api/v1/apps/drafts/{}/publish", d.id);
+    let review = |severity: Option<Severity>| Review {
+        findings: severity
+            .map(|severity| Finding {
+                severity,
+                topic: Topic::Network,
+                path: Some("ui/index.html".into()),
+                line: Some(1),
+                code: None,
+                detail: "Envoie le compte ailleurs.".into(),
+                english: "Sends the count elsewhere.".into(),
+            })
+            .into_iter()
+            .collect(),
+        files: 3,
+        ..Review::new(d.revision, State::Done)
+    };
+    let (s, v) = call(&i.app, req("POST", &uri, &i.bob, json!({"confirm": true}))).await;
+    assert_eq!(
+        (s, field_code(&v).as_str()),
+        (StatusCode::UNPROCESSABLE_ENTITY, "review_needed")
+    );
+    let start = format!("/api/v1/apps/drafts/{}/review", d.id);
+    let (s, v) = call(&i.app, req("POST", &start, &i.ada, json!({}))).await;
+    assert_eq!(s, StatusCode::NOT_FOUND, "{v}");
+    let (s, v) = call(&i.app, req("POST", &start, &i.bob, json!({}))).await;
+    assert_eq!(
+        (s, &v["review"]["state"]),
+        (StatusCode::ACCEPTED, &json!("running")),
+        "{v}"
+    );
+    let (_, v) = call(&i.app, req("POST", &uri, &i.bob, json!({"confirm": true}))).await;
+    assert_eq!(field_code(&v), "review_running");
+    review::save(&i.db, bob, d.id, &review(Some(Severity::Critical)))
+        .await
+        .unwrap();
+    let (_, v) = call(&i.app, req("POST", &uri, &i.bob, json!({"confirm": true}))).await;
+    assert_eq!(field_code(&v), "review_critical");
+    assert!(fake.publications().is_empty());
+    review::save(&i.db, bob, d.id, &review(Some(Severity::Medium)))
+        .await
+        .unwrap();
+    let (_, v) = call(&i.app, get(&format!("/api/v1/apps/drafts/{}", d.id), &i.bob)).await;
+    assert_eq!(v["review"]["blocks"], false);
+    assert_eq!(v["review"]["findings"][0]["detail"], "Envoie le compte ailleurs.");
+
     // Publishing is for administrators until one opens it to everyone (ADR-0077).
     let list = store(&i, &i.bob, "").await;
     assert_eq!(card(&list, "org.example.tally")["actions"], json!([]));
     assert_eq!(list["policy"]["may_publish"], false);
-    let uri = format!("/api/v1/apps/drafts/{}/publish", d.id);
     let (s, v) = call(&i.app, req("POST", &uri, &i.bob, json!({"confirm": true}))).await;
     assert_eq!(
         (s, field_code(&v).as_str()),
@@ -760,6 +808,14 @@ async fn a_draft_is_published_to_the_catalog_only_when_confirmed() {
     assert_eq!(
         (p.app_id.as_str(), p.notes.as_str()),
         ("org.example.tally", "Try it")
+    );
+    // The catalog's reviewers read what was found, in English. Another license changed nothing of it.
+    assert_eq!(
+        p.review,
+        Some(json!({"files": 3, "findings": [{
+            "severity": "medium", "topic": "network", "path": "ui/index.html", "line": 1,
+            "detail": "Sends the count elsewhere."
+        }]}))
     );
     assert_eq!(
         card(&store(&i, &i.bob, "").await, "org.example.tally")["actions"],

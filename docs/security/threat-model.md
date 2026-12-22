@@ -358,7 +358,11 @@ changed; it does not say the app is safe.
   build script), under the controller's lockdown and limits. A draft installs only for its author,
   as a private package other people, administrators included, cannot see. Submitting is critical
   (asked every time), needs the person's explicit confirmation, is refused while a line looks like
-  a secret, and still goes through the registry's checks and review. The per-person publisher key
+  a secret, and still goes through the registry's checks and review. It is also refused until the
+  person's model has read every file of the current revision, and while something critical stands
+  (ADR-0115): the files are data between random markers, the reader has one tool, which only records
+  findings, no line is masked or cut without a word, and silence is a failed review. A reader that is
+  misled leaves what stood before: permissions, the sandbox and the catalog's reviewers. The per-person publisher key
   is sealed in the vault.
 - Dependencies are pinned in `Cargo.lock` and `pnpm-lock.yaml`, and CI actions by commit. CI
   checks Rust advisories, licenses and sources (`cargo-deny`), npm advisories, leaked secrets

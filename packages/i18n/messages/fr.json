@@ -1369,6 +1369,11 @@
       "already_requested": "Vous avez déjà demandé cette app.",
       "up_to_date": "Cette app est déjà à jour.",
       "not_publishable": "Ce brouillon ne peut pas encore être publié : il lui faut un README, au moins une catégorie et les versions de Bragnan qu'il accepte.",
+      "review_needed": "Vérifiez d'abord la sécurité de cette application.",
+      "review_running": "La vérification de sécurité n'est pas terminée.",
+      "review_failed": "La vérification de sécurité n'a pas pu être terminée. Recommencez-la.",
+      "review_critical": "La vérification de sécurité a trouvé un problème critique : corrigez-le, construisez l'application et vérifiez-la à nouveau.",
+      "holds_secrets": "Certaines lignes ressemblent à des secrets : supprimez-les d'abord.",
       "catalog_unreachable": "Le catalogue est inaccessible. Réessayez dans un instant.",
       "catalog_too_large": "Le catalogue a envoyé plus de données que cette instance n'en accepte.",
       "catalog_invalid_response": "Le catalogue a envoyé une réponse que cette instance ne comprend pas.",
@@ -6626,7 +6631,62 @@
     "publishSent": "{name} a été envoyée aux relecteurs du catalogue.",
     "modalTitle": "Une app écrite pour vous par Bragnan",
     "license": "Licence",
-    "licenseHint": "Ce que les autres peuvent en faire."
+    "licenseHint": "Ce que les autres peuvent en faire.",
+    "review": {
+      "title": "Vérification de sécurité",
+      "intro": "Le modèle de votre assistant lit les fichiers de l'application avant qu'elle ne soit envoyée au catalogue, et indique ce qui pourrait nuire aux personnes qui l'installent. Les réviseurs du catalogue reçoivent ce qu'il a trouvé.",
+      "start": "Lancer la vérification",
+      "again": "Vérifier à nouveau",
+      "cost": "Cela utilise le modèle de votre assistant, comme une requête.",
+      "running": "Lecture des fichiers. Cela prend quelques minutes : vous pouvez quitter cette page et revenir.",
+      "clean": "{files, plural, one {# fichier lu} other {# fichiers lus}} {when} : rien à signaler.",
+      "read": "{files, plural, one {# fichier lu} other {# fichiers lus}} {when}.",
+      "where": "{path}, ligne {line}",
+      "criticalTitle": "Cette application ne peut pas être publiée en l'état",
+      "criticalBody": "Demandez à votre assistant de corriger ce qui est marqué comme critique et de reconstruire l'application, puis vérifiez-la à nouveau.",
+      "failedTitle": "La vérification n'a pas pu être terminée",
+      "problems": {
+        "no_model": "Aucun modèle n'est disponible. Choisissez-en un dans Modèles, puis relancez la vérification.",
+        "model_without_tools": "Le modèle choisi ne peut pas signaler ce qu'il trouve. Choisissez-en un autre dans Modèles, puis relancez la vérification.",
+        "budget": "Une limite de dépenses a été atteinte. Augmentez-la ou attendez qu'elle soit réinitialisée.",
+        "cancelled": "La vérification a été arrêtée.",
+        "no_answer": "Le modèle n'a donné aucun résultat. Relancez la vérification ou choisissez un autre modèle.",
+        "interrupted": "La vérification a été interrompue. Relancez-la.",
+        "failed": "Une erreur s'est produite. Relancez la vérification."
+      },
+      "blocked": {
+        "needed": "Sa sécurité n'a pas encore été vérifiée.",
+        "running": "La vérification de sécurité n'est pas terminée.",
+        "failed": "La vérification de sécurité n'a pas pu être terminée. Relancez-la.",
+        "critical": "La vérification de sécurité a trouvé un problème critique : il doit d'abord être corrigé."
+      },
+      "severity": {
+        "critical": "Critique",
+        "high": "Élevée",
+        "medium": "Moyenne",
+        "low": "Faible"
+      },
+      "severityInfo": {
+        "critical": "L'application nuirait aux personnes qui l'installent. Elle ne peut pas être publiée tant que ce problème n'est pas corrigé.",
+        "high": "Quelqu'un pourrait en tirer parti. Il est préférable de le corriger avant la publication.",
+        "medium": "Un risque qui nécessite de l'attention.",
+        "low": "Un détail qui mérite d'être corrigé."
+      },
+      "topics": {
+        "permissions": "Autorisations",
+        "network": "Données envoyées ailleurs",
+        "secrets": "Clés et mots de passe",
+        "hidden": "Code caché",
+        "instructions": "Ordres donnés à un assistant",
+        "injection": "Utilisation non sécurisée de ce que quelqu’un a tapé",
+        "other": "Autre"
+      },
+      "codes": {
+        "hidden_characters": "Caractères invisibles, ou caractères qui modifient l’ordre d’affichage du code.",
+        "packed_code": "Code écrit sur une seule ligne très longue, que personne ne peut lire.",
+        "unused_host": "L’application demande à atteindre {value}, mais aucun de ses fichiers n’utilise cette adresse."
+      }
+    }
   },
   "demo": {
     "badge": "Démo",

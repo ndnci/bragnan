@@ -395,6 +395,15 @@ impl Process {
             },
         ))
         .register(bragnan_agent::learning::ReviewOne(learner))
+        // The security review of an app draft before it is published (ADR-0115).
+        .register(bragnan_agent::app_review::ReviewDraft(
+            bragnan_agent::app_review::Reviewer {
+                envelope: envelope.clone(),
+                mode: cfg.mode,
+                embedders: embedders.clone(),
+                reliability: bragnan_agent::reliability::Reliability::from_config(cfg),
+            },
+        ))
         .register(bragnan_agent::executor::RunExecutor {
             reliability: bragnan_agent::reliability::Reliability::from_config(cfg),
             envelope: envelope.clone(),

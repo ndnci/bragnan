@@ -1369,6 +1369,11 @@
       "already_requested": "Siz artıq bu tətbiqi istəmisiniz.",
       "up_to_date": "Bu tətbiq artıq yenidir.",
       "not_publishable": "Bu qaralama hələ dərc edilə bilməz: README, ən azı bir kateqoriya və uyğun Bragnan versiyaları tələb olunur.",
+      "review_needed": "Əvvəlcə bu tətbiqin təhlükəsizliyini nəzərdən keçirin.",
+      "review_running": "Təhlükəsizlik yoxlaması hələ bitməyib.",
+      "review_failed": "Təhlükəsizlik yoxlaması tamamlana bilmədi. Yenidən başlayın.",
+      "review_critical": "Təhlükəsizlik yoxlaması kritik bir problem tapdı: onu düzəldin, tətbiqi qurun və yenidən nəzərdən keçirin.",
+      "holds_secrets": "Bəzi sətirlər sirr kimi görünür: əvvəlcə onları silin.",
       "catalog_unreachable": "Kataloqa çatmaq mümkün deyil. Bir az sonra yenidən cəhd edin.",
       "catalog_too_large": "Kataloq bu nümunənin qəbul etdiyindən daha çox məlumat göndərdi.",
       "catalog_invalid_response": "Kataloq bu nümunənin anlamadığı bir cavab göndərdi.",
@@ -6626,7 +6631,62 @@
     "publishSent": "{name} kataloqun rəyçilərinə göndərildi.",
     "modalTitle": "Bragnan'ın sizin üçün yazdığı bir tətbiq",
     "license": "Lisenziya",
-    "licenseHint": "Başqalarının onunla nə edə biləcəyi."
+    "licenseHint": "Başqalarının onunla nə edə biləcəyi.",
+    "review": {
+      "title": "Təhlükəsizlik yoxlaması",
+      "intro": "Köməkçinizin modeli tətbiqin fayllarını kataloqa göndərilməzdən əvvəl oxuyur və onu quraşdıranlara zərər verə biləcək şeyləri deyir. Kataloqun rəyçiləri tapdıqlarını alır.",
+      "start": "Yoxlamaya başlayın",
+      "again": "Yenidən nəzərdən keçirin",
+      "cost": "Bu, bir sorğu kimi köməkçinizin modelindən istifadə edir.",
+      "running": "Fayllar oxunur. Bu bir neçə dəqiqə çəkir: bu səhifəni tərk edib geri qayıda bilərsiniz.",
+      "clean": "{when} {files, plural, one {# fayl} other {# fayl}} oxundu: bildiriləcək heç nə yoxdur.",
+      "read": "{when} {files, plural, one {# fayl} other {# fayl}} oxundu.",
+      "where": "{path}, sətir {line}",
+      "criticalTitle": "Bu tətbiq olduğu kimi nəşr edilə bilməz",
+      "criticalBody": "Köməkçinizdən kritik olaraq işarələnmiş şeyi düzəltməsini və tətbiqi yenidən qurmasını, sonra yenidən nəzərdən keçirməsini xahiş edin.",
+      "failedTitle": "Yoxlama tamamlana bilmədi",
+      "problems": {
+        "no_model": "Heç bir model mövcud deyil. Modellərdən birini seçin, sonra yoxlamaya yenidən başlayın.",
+        "model_without_tools": "Seçilmiş model tapdıqlarını bildirə bilmir. Modellərdən başqa birini seçin, sonra yoxlamaya yenidən başlayın.",
+        "budget": "Xərc limitinə çatıldı. Onu artırın və ya yenidən başlayana qədər gözləyin.",
+        "cancelled": "Yoxlama dayandırıldı.",
+        "no_answer": "Model heç bir nəticə vermədi. Yoxlamaya yenidən başlayın, ya da başqa bir model seçin.",
+        "interrupted": "Yoxlama kəsildi. Yenidən başlayın.",
+        "failed": "Nə isə səhv getdi. Yoxlamaya yenidən başlayın."
+      },
+      "blocked": {
+        "needed": "Onun təhlükəsizliyi hələ yoxlanılmayıb.",
+        "running": "Təhlükəsizlik yoxlaması hələ bitməyib.",
+        "failed": "Təhlükəsizlik yoxlaması tamamlana bilmədi. Yenidən başlayın.",
+        "critical": "Təhlükəsizlik yoxlaması kritik bir problem tapdı: əvvəlcə onu düzəltmək lazımdır."
+      },
+      "severity": {
+        "critical": "Kritik",
+        "high": "Yüksək",
+        "medium": "Orta",
+        "low": "Aşağı"
+      },
+      "severityInfo": {
+        "critical": "Tətbiq onu quraşdıranlara zərər verəcək. Bu düzəldilənə qədər nəşr edilə bilməz.",
+        "high": "Kimsə bundan istifadə edə bilər. Nəşr etməzdən əvvəl düzəltmək daha yaxşıdır.",
+        "medium": "Diqqət tələb edən bir risk.",
+        "low": "Düzəltməyə dəyər bir detal."
+      },
+      "topics": {
+        "permissions": "İcazələr",
+        "network": "Başqa yerə göndərilən məlumatlar",
+        "secrets": "Açarlar və şifrələr",
+        "hidden": "Gizli kod",
+        "instructions": "Köməkçiyə verilən əmrlər",
+        "injection": "Kiminsə yazdığının təhlükəsiz istifadə edilməməsi",
+        "other": "Digər"
+      },
+      "codes": {
+        "hidden_characters": "Görünməz simvollar və ya kodun göstərilmə sırasını dəyişən simvollar.",
+        "packed_code": "Heç kimin oxuya bilmədiyi çox uzun bir sətirdə yazılmış kod.",
+        "unused_host": "Tətbiq {value} ünvanına çatmağı tələb edir, lakin onun fayllarından heç biri bu ünvandan istifadə etmir."
+      }
+    }
   },
   "demo": {
     "badge": "Demo",

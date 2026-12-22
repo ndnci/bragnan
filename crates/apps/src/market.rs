@@ -19,7 +19,7 @@ use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err, sqlx};
 use bragnan_notify::{New, Priority, notify_system, text};
 use bragnan_vault::Envelope;
 use serde::Serialize;
-use serde_json::json;
+use serde_json::{Value, json};
 use time::OffsetDateTime;
 use uuid::Uuid;
 
@@ -29,6 +29,7 @@ use crate::{
     manifest::{self, Manifest},
     package,
     remote::{self, Catalog, InstanceSigner, RemoteError},
+    review,
     runtime::Runtime,
 };
 
@@ -495,13 +496,16 @@ pub async fn publish(
         err.message = e.to_string();
         err
     })?;
-    send(db, scope, cat, signer, &pkg, &bytes, notes, From::Draft(d.id)).await
+    let review = review::gate(&d)?.sent();
+    let from = From::Draft(d.id, review);
+    send(db, scope, cat, signer, &pkg, &bytes, notes, from).await
 }
 
 /// What a package was made from.
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone)]
 pub enum From {
-    Draft(Uuid),
+    /// With what its security review found, for the catalog's reviewers.
+    Draft(Uuid, Value),
     Skill(Uuid),
 }
 
@@ -517,16 +521,19 @@ pub async fn send(
     notes: &str,
     from: From,
 ) -> Result<Publication, Error> {
-    let (draft, skill) = match from {
-        From::Draft(id) => (Some(id), None),
-        From::Skill(id) => (None, Some(id)),
+    let (draft, skill, review) = match from {
+        From::Draft(id, review) => (Some(id), None, Some(review)),
+        From::Skill(id) => (None, Some(id), None),
     };
     let notes: String = notes.trim().chars().take(4000).collect();
     // Who may publish and how often (ADR-0077), checked under a lock held until this one is
     // stored: two sent at once cannot both take the last place.
     let mut tx = db.scoped(scope).await?;
     limits::check_publication(&mut tx).await?;
-    let p = cat.publish(signer, bytes, &notes).await.map_err(remote_error)?;
+    let p = cat
+        .publish(signer, bytes, &notes, review.as_ref())
+        .await
+        .map_err(remote_error)?;
     let id = Uuid::now_v7();
     sqlx::query(
         "INSERT INTO app_publications (id, tenant_id, user_id, draft_id, app_id, version, registry, remote_id, status, reason,
