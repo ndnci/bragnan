@@ -9364,7 +9364,7 @@ export interface components {
         };
         /** @description What a mode sets. */
         AutonomyPreset: {
-            /** @description What the assistant does with what it learns: `propose` or `apply`. */
+            /** @description What the assistant does with what it learns: `mode`, as free with it as with the rest. */
             learning: string;
             mode: components["schemas"]["AutonomyMode"];
             /** @description It opens internet access, the browser and the workshop, where there is a code sandbox. */
@@ -11331,7 +11331,10 @@ export interface components {
         };
         InstanceAutonomy: {
             features?: components["schemas"]["SandboxFeatures"] | null;
-            /** @description What the assistant does with what it learns now: `off`, `propose` or `apply`. */
+            /**
+             * @description What the assistant does with what it learns now: `mode`, or the same for everyone: `off`,
+             *     `propose`, `apply` or `all`.
+             */
             learning: string;
             /**
              * @description Choosing a mode changes it too: the role of the person covers it, and the server does not
@@ -14607,7 +14610,10 @@ export interface components {
         };
         /** @description How the assistant learns here, for this person. */
         SkillLearning: {
-            /** @description What the instance does with what is learned: `off`, `propose` or `apply`. */
+            /**
+             * @description What the instance does with what is learned from this person: `off`, `propose`, `apply` or
+             *     `all`.
+             */
             instance: string;
             /** @description What happens for this person, who may want it more careful. */
             mode: string;
