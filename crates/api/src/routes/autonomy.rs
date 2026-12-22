@@ -22,7 +22,7 @@ use crate::{
 pub struct AutonomyPreset {
     pub mode: Mode,
     pub settings: Settings,
-    /// What the assistant does with what it learns: `propose` or `apply`.
+    /// What the assistant does with what it learns: `mode`, as free with it as with the rest.
     pub learning: String,
     /// It opens internet access, the browser and the workshop, where there is a code sandbox.
     pub opens_features: bool,
@@ -35,7 +35,8 @@ pub struct AutonomyDto {
     /// The mode these settings are; none once one of them was changed by hand.
     pub mode: Option<Mode>,
     pub modes: Vec<AutonomyPreset>,
-    /// What the assistant does with what it learns now: `off`, `propose` or `apply`.
+    /// What the assistant does with what it learns now: `mode`, or the same for everyone: `off`,
+    /// `propose`, `apply` or `all`.
     pub learning: String,
     /// Choosing a mode changes it too: the role of the person covers it, and the server does not
     /// set it.
@@ -56,7 +57,7 @@ async fn view(state: &AppState, ctx: &AuthContext) -> Result<AutonomyDto, Error>
             .map(|mode| AutonomyPreset {
                 mode,
                 settings: mode.settings(),
-                learning: mode.learning().into(),
+                learning: mode.learning().as_str().into(),
                 opens_features: mode.opens_features(),
             })
             .collect(),
@@ -155,7 +156,7 @@ async fn apply(
     let mut tx = state.db.scoped(ctx.scope()).await?;
     autonomy::save(&mut tx, ctx.scope(), mode.settings()).await?;
     tx.commit().await.map_err(db_err)?;
-    let now = instance_settings::set_learning(state, ctx, mode.learning()).await?;
+    let now = instance_settings::set_learning(state, ctx, mode.learning().as_str()).await?;
     if open_features && mode.opens_features() && now.sandbox.is_some() {
         let on = sandbox::features_on(&now, ctx.scope()).await?;
         let open = Features {

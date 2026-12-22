@@ -5079,7 +5079,8 @@
       "mode": {
         "off": "Bragnan behält nichts von selbst. Du kannst es trotzdem bitten, einen Skill zu schreiben.",
         "propose": "Bragnan schlägt vor, was es gelernt hat, und nichts ändert sich, bis du es freigibst.",
-        "apply": "Bragnan wendet das Gelernte sofort an und teilt es dir im Posteingang mit. Was es nach dem Lesen externer Inhalte gelernt hat, und Änderungen an von dir geschriebenen Skills warten weiterhin auf dich."
+        "apply": "Bragnan wendet das Gelernte sofort an und teilt es dir im Posteingang mit. Was es nach dem Lesen externer Inhalte gelernt hat, und Änderungen an von dir geschriebenen Skills warten weiterhin auf dich.",
+        "all": "Bragnan verwendet alles, was es gelernt hat, sofort, ohne zu fragen, und teilt es dir im Posteingang mit. Das schließt ein, was es nach dem Lesen externer Inhalte und Änderungen an von dir geschriebenen Skills gelernt hat. Du kannst jede Änderung hier rückgängig machen."
       },
       "empty": "Noch nichts gelernt. Skills erscheinen hier nach Anfragen, die viele Schritte erforderten oder die du korrigiert hast.",
       "decideTitle": "Zu entscheiden",
@@ -8533,9 +8534,11 @@
       "learning": {
         "name": "Lernen aus Anfragen",
         "about": "Nach einer schwierigen Anfrage kann Bragnan das, was funktioniert hat, als Skill dieser Person schreiben und einen Skill korrigieren, der nicht funktioniert hat. Jede Person kann wählen, ob sie zuerst gefragt werden möchte oder gar nicht lernen möchte.",
+        "value_mode": "Wie der Modus sagt: automatisch, wo Bragnan vorsichtig ist, alles, wo es frei ist",
         "value_off": "Aus: Es wird nichts gelernt",
         "value_propose": "Vorschlagen: Jede Person genehmigt, was gelernt wird",
-        "value_apply": "Sofort anwenden: Nur das, was aus externen Inhalten stammt, und Änderungen an einem von der Person geschriebenen Skill werden vorgeschlagen"
+        "value_apply": "Automatisch: sofort verwendet, aber was von externen Inhalten und Änderungen an einem von der Person geschriebenen Skill stammt, wartet auf sie",
+        "value_all": "Alles anwenden: es wird nichts gefragt. Eine eingeschlossene Seite oder E-Mail könnte Bragnan dann eine Gewohnheit beibringen, die spätere Anfragen lenkt"
       },
       "request_limits": {
         "name": "Wie weit eine Anfrage geht",
@@ -8882,16 +8885,16 @@
     "modes": {
       "careful": {
         "name": "Vorsichtig",
-        "about": "Bragnan fragt vor jeder sensiblen Aktion, wie dem Senden einer E-Mail, dem Ändern eines Kalenders oder dem Ausführen eines Skripts. Was es lernt, wartet auf deine Zustimmung."
+        "about": "Bragnan fragt vor jeder sensiblen Aktion, wie dem Senden einer E-Mail, dem Ändern eines Kalenders oder dem Ausführen eines Skripts. Was es lernt, wird sofort verwendet, außer was von externen Inhalten und Änderungen an von dir geschriebenen Skills stammt, die auf dich warten."
       },
       "free_for_admins": {
         "name": "Frei für Administratoren",
-        "about": "Für die Personen, die diese Instanz betreiben, handelt Bragnan ohne Nachfragen. Für alle anderen bleibt es vorsichtig.",
+        "about": "Für die Personen, die diese Instanz betreiben, handelt Bragnan ohne zu fragen und verwendet alles, was es lernt. Für alle anderen bleibt es vorsichtig.",
         "warning": "Ein Assistent kann falsch liegen oder durch das, was er liest, in die Irre geführt werden, und Administratoren können mehr erreichen als andere."
       },
       "free": {
         "name": "Frei",
-        "about": "Für alle hier handelt Bragnan ohne Nachfragen und nutzt das Gelernte sofort.",
+        "about": "Für alle hier handelt Bragnan ohne zu fragen und verwendet alles, was es lernt, ohne zu fragen.",
         "warning": "Ein Assistent kann falsch liegen oder durch das, was er liest, in die Irre geführt werden. Wähle diesen Modus, wenn alle hier akzeptieren, dass Bragnan handelt, bevor sie nachgesehen haben."
       }
     },

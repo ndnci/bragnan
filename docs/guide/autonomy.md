@@ -7,9 +7,9 @@ you install it, and change it whenever you want in **Administration → Autonomy
 
 | Mode | What it does |
 |---|---|
-| **Careful** | Bragnan asks before every sensitive action: sending an email, changing a calendar, running a script. What it learns waits for approval. This is how it starts if you choose nothing. |
-| **Free for administrators** | For the people who run the instance, Bragnan acts without asking. For everyone else it stays careful. |
-| **Free** | Bragnan acts without asking, for everyone, and uses what it learns at once. |
+| **Careful** | Bragnan asks before every sensitive action: sending an email, changing a calendar, running a script. What it learns is used at once, except what came from outside content and changes to skills you wrote. This is how it starts if you choose nothing. |
+| **Free for administrators** | For the people who run the instance, Bragnan acts without asking and uses [everything it learns](../apps/skills.md#the-ones-bragnan-learns). For everyone else it stays careful. |
+| **Free** | Bragnan acts without asking, for everyone, and uses everything it learns at once. |
 
 A mode only fills the settings in. Each one can be changed afterwards; the screen then says *your own
 settings*. Choosing a mode again shows what it would change before you apply it.

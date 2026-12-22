@@ -5079,7 +5079,8 @@
       "mode": {
         "off": "Bragnan não guarda nada por si próprio. Ainda pode pedir-lhe que escreva uma competência.",
         "propose": "Bragnan propõe o que aprendeu, e nada muda até que aprove.",
-        "apply": "Bragnan usa o que aprendeu de imediato e informa na caixa de entrada. O que aprendeu após ler conteúdo externo e alterações em competências que escreveu ainda aguardam a sua aprovação."
+        "apply": "Bragnan usa o que aprendeu de imediato e informa na caixa de entrada. O que aprendeu após ler conteúdo externo e alterações em competências que escreveu ainda aguardam a sua aprovação.",
+        "all": "Bragnan usa tudo o que aprendeu de uma só vez, sem perguntar, e informa a pessoa na caixa de entrada. Isso inclui o que aprendeu após ler conteúdo externo e alterações em competências que a pessoa escreveu. A pessoa pode desfazer cada alteração aqui."
       },
       "empty": "Nada aprendido ainda. As competências aparecem aqui após solicitações que exigiram muitas etapas ou que corrigiu.",
       "decideTitle": "A decidir",
@@ -8533,9 +8534,11 @@
       "learning": {
         "name": "Aprendizagem com pedidos",
         "about": "Após um pedido difícil, o Bragnan pode escrever o que funcionou como uma competência dessa pessoa e corrigir uma competência que não funcionou. Cada pessoa pode escolher ser consultada primeiro ou não aprender nada.",
+        "value_mode": "Como o modo diz: automático onde Bragnan é cuidadoso, tudo onde é livre",
         "value_off": "Desligado: nada é aprendido",
         "value_propose": "Propor: cada pessoa aprova o que é aprendido",
-        "value_apply": "Aplicar imediatamente: apenas o que veio de conteúdo externo e alterações numa competência que a pessoa escreveu são propostos"
+        "value_apply": "Automático: usado imediatamente, mas o que veio de conteúdo externo e alterações numa competência que a pessoa escreveu aguardam por ela",
+        "value_all": "Aplicar tudo: nada é perguntado. Uma página capturada ou e-mail poderia então ensinar a Bragnan um hábito que direciona solicitações futuras"
       },
       "request_limits": {
         "name": "Até onde uma solicitação vai",
@@ -8882,16 +8885,16 @@
     "modes": {
       "careful": {
         "name": "Cuidadoso",
-        "about": "O Bragnan pergunta antes de cada ação sensível, como enviar um e-mail, alterar um calendário ou executar um script. O que ele aprende aguarda a sua aprovação."
+        "about": "Bragnan pergunta antes de cada ação sensível, como enviar um e-mail, alterar um calendário ou executar um script. O que aprende é usado imediatamente, exceto o que veio de conteúdo externo e alterações em competências que a pessoa escreveu, que aguardam por ela."
       },
       "free_for_admins": {
         "name": "Livre para administradores",
-        "about": "Para as pessoas que administram esta instância, o Bragnan age sem perguntar. Para todos os outros, ele permanece cuidadoso.",
+        "about": "Para as pessoas que administram esta instância, Bragnan age sem perguntar e usa tudo o que aprende. Para todos os outros, permanece cuidadoso.",
         "warning": "Um assistente pode errar ou ser enganado pelo que lê, e os administradores podem aceder mais do que os outros."
       },
       "free": {
         "name": "Livre",
-        "about": "Para todos aqui, o Bragnan age sem perguntar e usa o que aprende imediatamente.",
+        "about": "Para todos aqui, Bragnan age sem perguntar e usa tudo o que aprende sem perguntar.",
         "warning": "Um assistente pode errar ou ser enganado pelo que lê. Escolha este modo se todos aqui aceitam que o Bragnan aja antes de verificarem."
       }
     },
