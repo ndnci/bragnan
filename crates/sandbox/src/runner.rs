@@ -337,6 +337,8 @@ impl Settings {
     }
 }
 
+/// How often a sandbox that starts nothing is tried again.
+const TRY_AGAIN: Duration = Duration::from_secs(300);
 /// What the runtime image answers when its input did not arrive whole: the program never started.
 const NO_INPUT: i64 = 71;
 /// A container whose first process was killed (128 + SIGKILL).
@@ -354,6 +356,28 @@ pub async fn run(docker: &Docker, s: &Settings, req: &RunRequest) -> Result<RunR
                 Attempt::NeverStarted => Err(RunError::Failed),
             }
         }
+    }
+}
+
+/// Starts an empty program until a container has started, then only looks again now and then: a sandbox
+/// that starts nothing is known before somebody needs it.
+pub async fn keep_trying(docker: &Docker, s: &Settings) {
+    let nothing = RunRequest {
+        language: crate::Language::Bash,
+        code: "true".into(),
+        files: Vec::new(),
+        timeout_secs: Some(30),
+        network: false,
+        allow: None,
+    };
+    loop {
+        if docker.starts() != Some(true) {
+            match run(docker, s, &nothing).await {
+                Ok(_) => tracing::info!("the sandbox starts programs"),
+                Err(e) => tracing::error!(error = %e, "the sandbox starts no program"),
+            }
+        }
+        tokio::time::sleep(TRY_AGAIN).await;
     }
 }
 
@@ -606,7 +630,10 @@ async fn drive(
         RunError::Failed
     };
     let stream = docker.attach(id).await.map_err(failed)?;
-    docker.start(id).await.map_err(failed)?;
+    docker.start(id).await.map_err(|e| {
+        tracing::error!(error = %e, "sandbox container not started");
+        RunError::NotStarted
+    })?;
     let (mut rd, mut wr) = stream.into_split();
     let deadline = limit + GRACE;
 

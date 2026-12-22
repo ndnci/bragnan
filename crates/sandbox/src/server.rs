@@ -138,6 +138,7 @@ async fn health(State(c): State<Arc<Controller>>) -> Response {
         status,
         Json(json!({
             "engine": engine,
+            "starts": c.docker.starts(),
             "isolation": c.settings.isolation(),
             "free_slots": c.slots.available_permits(),
             "network": c.settings.egress.is_some(),
@@ -378,7 +379,7 @@ fn run_error(e: &RunError) -> Response {
     match e {
         RunError::Invalid(_) => problem(StatusCode::UNPROCESSABLE_ENTITY, &e.to_string()),
         RunError::Busy => problem(StatusCode::TOO_MANY_REQUESTS, &e.to_string()),
-        RunError::Failed => problem(StatusCode::BAD_GATEWAY, &e.to_string()),
+        RunError::Failed | RunError::NotStarted => problem(StatusCode::BAD_GATEWAY, &e.to_string()),
     }
 }
 

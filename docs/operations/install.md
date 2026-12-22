@@ -34,7 +34,10 @@ It asks what it needs on the terminal, even when piped:
    Docker's official script ([get.docker.com](https://get.docker.com)), to start Docker when it
    is stopped, and later to install `age` for encrypted backups. Nothing is installed without a
    yes, or `--install-deps`.
-3. **The first administrator**, by default: email, name and a password typed without echo.
+3. **The optional parts**: the [code sandbox](sandbox.md), the [search engine](web-search.md) of the
+   assistant, [models that run on this server](local-models.md), how much the assistant does
+   [without asking](../guide/autonomy.md) and the [science kits](kits.md). Each can be added or changed later.
+4. **The first administrator**, by default: email, name and a password typed without echo.
    Answer no to get a one-time setup link and create the account in the browser instead.
 
 It ends on a summary: the address (a link you can click in most terminals), who signs in, the

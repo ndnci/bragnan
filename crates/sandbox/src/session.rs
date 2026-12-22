@@ -328,7 +328,7 @@ impl Sessions {
                 if let Some(n) = net {
                     runner::close_network(docker, n).await;
                 }
-                return Err(RunError::Failed);
+                return Err(RunError::NotStarted);
             }
         };
         let (rd, writer) = stream.into_split();

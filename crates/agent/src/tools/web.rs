@@ -144,7 +144,8 @@ static SEARCH_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     risk: Risk::Low,
     timeout: Duration::from_secs(40),
     internal: false,
-    core: false,
+    // Asked for in any language: without an embedder, the words of the request may say nothing of it.
+    core: true,
 });
 
 /// One result of a search.
@@ -455,7 +456,7 @@ static READ_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     risk: Risk::Low,
     timeout: Duration::from_secs(150),
     internal: false,
-    core: false,
+    core: true,
 });
 
 impl Tool for WebRead {

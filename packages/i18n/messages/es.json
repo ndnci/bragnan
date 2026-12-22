@@ -4182,6 +4182,7 @@
         "ok": "El código se ejecuta en una sandbox gVisor, sin red.",
         "container": "El código se ejecuta en contenedores estándar sin gVisor, porque BRAGNAN_SANDBOX_RUNTIME=runc lo indica. Comparten el kernel del host: instale gVisor (install.sh install --sandbox) y quite esa línea.",
         "engine": "El controlador de la sandbox responde, pero su motor de contenedores no. No se puede ejecutar código hasta que responda.",
+        "stuck": "El controlador del sandbox responde, pero no se inicia nada en él: el asistente no puede ejecutar código ni abrir páginas en su navegador. El registro del servicio sandbox explica por qué; a menudo es gVisor o poca memoria. Bragnan lo reintenta automáticamente cada pocos minutos.",
         "unreachable": "El controlador de la sandbox no responde en su dirección. No se puede ejecutar código hasta que responda.",
         "off": "No hay entorno aislado de código; el asistente no puede ejecutar código.",
         "browser": "Las herramientas de navegador están activadas, pero el controlador del sandbox no tiene navegador: define BRAGNAN_SANDBOX_BROWSER_IMAGE en el servicio sandbox.",

@@ -4182,6 +4182,7 @@
         "ok": "Koodi suoritetaan gVisor-hiekkalaatikossa ilman verkkoa.",
         "container": "Koodi suoritetaan tavallisissa säiliöissä ilman gVisoria, koska BRAGNAN_SANDBOX_RUNTIME=runc määrää niin. Ne jakavat isännän ytimen: asenna gVisor (install.sh install --sandbox) ja poista tuo rivi.",
         "engine": "Hiekkalaatikon ohjain vastaa, mutta sen säiliömoottori ei vastaa. Koodi ei voi toimia, ennen kuin se vastaa.",
+        "stuck": "Hiekkalaatikon ohjain vastaa, mutta siinä ei käynnisty mitään: avustaja ei voi suorittaa koodia eikä avata sivua selaimessaan. Hiekkalaatikkopalvelun loki kertoo miksi; usein syynä on gVisor tai liian vähän muistia. Bragnan yrittää uudelleen itsekseen muutaman minuutin välein.",
         "unreachable": "Hiekkalaatikon ohjain ei vastaa osoitteessaan. Koodi ei voi toimia, ennen kuin se vastaa.",
         "off": "Koodihiekkalaatikkoa ei ole määritetty; avustaja ei voi suorittaa koodia.",
         "browser": "Selaintyökalut ovat päällä, mutta hiekkalaatikon ohjaimella ei ole selainta: aseta BRAGNAN_SANDBOX_BROWSER_IMAGE hiekkalaatikkopalveluun.",

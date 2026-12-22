@@ -4182,6 +4182,7 @@
         "ok": "代码在 gVisor 沙箱中运行，无网络连接。",
         "container": "代码在标准容器中运行（未使用 gVisor），因为 BRAGNAN_SANDBOX_RUNTIME=runc 指定了此配置。它们共享主机内核：请安装 gVisor（install.sh install --sandbox）并移除该行。",
         "engine": "沙箱控制器响应正常，但其容器引擎无响应。代码无法运行，直到引擎恢复。",
+        "stuck": "沙箱控制器有响应，但其中没有任何内容启动：助手无法运行代码，也无法在浏览器中打开页面。沙箱服务的日志说明了原因；通常是 gVisor 或内存不足。Bragnan 每隔几分钟会自动重试。",
         "unreachable": "沙箱控制器在其地址无响应。代码无法运行，直到它恢复。",
         "off": "未设置代码沙箱；助手无法运行代码。",
         "browser": "浏览器工具已开启，但沙箱控制器没有浏览器：请在沙箱服务上设置 BRAGNAN_SANDBOX_BROWSER_IMAGE。",
