@@ -178,6 +178,8 @@ export interface RunView {
   approvals: PendingApproval[];
   /** Streamed text, replaced by the persisted message when it arrives. */
   text: string;
+  /** The text goes on: it is being written on this screen, not read again. */
+  writing: boolean;
   error: { code: string; message: string } | null;
   model: string | null;
   tokens: number;
@@ -208,8 +210,9 @@ const terminal = new Set<RunPhase>(["succeeded", "failed", "cancelled"]);
 
 /**
  * Follows a run over Server-Sent Events. The browser resumes automatically with `Last-Event-ID`
- * after network hiccups; persisted events are replayed by the server, streamed deltas are
- * ephemeral and superseded by the final `message.created` event. Mount it keyed by run id.
+ * after network hiccups, and a page opened in the middle of a request gets all of it: persisted events
+ * are replayed by the server, with the answer as far as it is written, until the final
+ * `message.created` event takes its place. Mount it keyed by run id.
  */
 export function useRunStream(runId: string): RunView {
   const [view, setView] = useState<RunView>({
@@ -220,6 +223,7 @@ export function useRunStream(runId: string): RunView {
     plan: [],
     approvals: [],
     text: "",
+    writing: false,
     error: null,
     model: null,
     tokens: 0,
@@ -258,19 +262,30 @@ export function useRunStream(runId: string): RunView {
     };
 
     source.addEventListener("message.delta", (e) => {
-      const text = (parse(e as MessageEvent<string>).text as string | undefined) ?? "";
+      // A piece to add, or all of it so far for a page that came in the middle of it.
+      const { text = "", whole = false } = parse(e as MessageEvent<string>) as {
+        text?: string;
+        whole?: boolean;
+      };
       if (!text) return;
       if (!streamed) {
         streamed = true;
         setPresence("speaking");
       }
-      setView((v) => ({ ...v, phase: "running", trouble: null, text: v.text + text }));
+      setView((v) => ({
+        ...v,
+        phase: "running",
+        trouble: null,
+        writing: true,
+        text: whole ? text : v.text + text,
+      }));
     });
     source.addEventListener("message.created", (e) => {
       const payload = (parse(e as MessageEvent<string>).payload ?? {}) as { content?: string; role?: string };
       // User messages (instructions added while working) do not replace the answer.
       if (payload.role === "user") return;
-      if (payload.content) setView((v) => ({ ...v, trouble: null, text: payload.content ?? v.text }));
+      if (payload.content)
+        setView((v) => ({ ...v, trouble: null, writing: false, text: payload.content ?? v.text }));
     });
     source.addEventListener("step.created", (e) => {
       const p = (parse(e as MessageEvent<string>).payload ?? {}) as {

@@ -6339,7 +6339,9 @@ export interface paths {
         };
         /**
          * Server-Sent Events: persisted events (`id` = seq, resumable with `Last-Event-ID` or `?after=`)
-         *     interleaved with ephemeral `message.delta` events. The stream ends after the terminal status.
+         *     interleaved with `message.delta` events, the answer being written: a piece of it (`text`) to add,
+         *     or all of it so far when `whole` is true, for a reader who comes in the middle of it. The stream ends
+         *     after the terminal status.
          */
         get: operations["streamRunEvents"];
         put?: never;

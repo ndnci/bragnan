@@ -67,6 +67,9 @@ describe("run view", () => {
     v = applyEvent(v, "message.delta", JSON.stringify({ text: "Hel" }));
     v = applyEvent(v, "message.delta", JSON.stringify({ text: "lo" }));
     expect(v.text).toBe("Hello");
+    // Coming back in the middle of it: all of it so far, not once more after what is shown.
+    v = applyEvent(v, "message.delta", JSON.stringify({ text: "Hello", whole: true }));
+    expect(v.text).toBe("Hello");
     v = applyEvent(v, "step.created", ev("", { step_id: "m", kind: "model" }));
     v = applyEvent(v, "step.created", ev("", { step_id: "s1", kind: "tool", title: "Add a task" }));
     v = applyEvent(

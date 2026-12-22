@@ -3,7 +3,6 @@
 import { ActionIcon, Button, SegmentedControl, Tooltip } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import {
-  IconArrowsMaximize,
   IconBrowser,
   IconPlayerPause,
   IconPlayerPlay,
@@ -27,15 +26,14 @@ import { useCurrentWorkspace } from "../WorkspaceIcon";
 
 /**
  * What the sphere says of the request on screen, in a few words: what it is doing now, what it
- * needs from the person with the buttons to answer, what went wrong and what to do about it. The
- * rest is one button away ("See everything").
+ * needs from the person with the buttons to answer, what went wrong and what to do about it. All of
+ * the request opens from its steps and from its answer, not from here.
  */
 export function RunSpeech({
   view,
   stages,
   runId,
   inline,
-  onOpen,
   onLive,
   onRetry,
   asking,
@@ -45,7 +43,6 @@ export function RunSpeech({
   runId: string;
   /** In the page, under the sphere: on a narrow screen, where beside it there is no room. */
   inline: boolean;
-  onOpen: () => void;
   onLive: (reason?: string) => void;
   /** Asks the same thing again. */
   onRetry: () => void;
@@ -79,28 +76,14 @@ export function RunSpeech({
           approval={approval}
           onLive={approval.tool === "browser_handover" ? () => onLive(approval.summary) : undefined}
         >
-          <SeeAll onOpen={onOpen} />
           {pending.length > 1 && (
             <span className="text-[11px] text-muted">{t("say.more", { count: pending.length - 1 })}</span>
           )}
         </Approval>
       ) : (
-        <Now view={view} stages={stages} runId={runId} onLive={onLive} onRetry={onRetry} asking={asking}>
-          <SeeAll onOpen={onOpen} />
-        </Now>
+        <Now view={view} stages={stages} runId={runId} onLive={onLive} onRetry={onRetry} asking={asking} />
       )}
     </div>
-  );
-}
-
-function SeeAll({ onOpen }: { onOpen: () => void }) {
-  const t = useTranslations("run.say");
-  return (
-    <Tooltip label={t("all")}>
-      <ActionIcon variant="subtle" color="gray" radius="xl" aria-label={t("all")} onClick={onOpen}>
-        <IconArrowsMaximize size={16} aria-hidden="true" />
-      </ActionIcon>
-    </Tooltip>
   );
 }
 
@@ -131,7 +114,6 @@ function Now({
   onLive,
   onRetry,
   asking,
-  children,
 }: {
   view: RunView;
   stages: readonly Stage[];
@@ -139,7 +121,6 @@ function Now({
   onLive: (reason?: string) => void;
   onRetry: () => void;
   asking: boolean;
-  children: ReactNode;
 }) {
   const t = useTranslations("run");
   const title = useToolTitle();
@@ -243,7 +224,6 @@ function Now({
             </ActionIcon>
           </Tooltip>
         )}
-        {children}
       </div>
       {phase === "failed" && <Failure error={view.error} onRetry={onRetry} asking={asking} />}
       {hasButtons && <div className="mt-2.5 flex flex-wrap items-center gap-2">{buttons}</div>}

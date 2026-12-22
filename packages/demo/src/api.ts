@@ -443,7 +443,7 @@ export class DemoApi {
   /** A request sent here has its card, or joins the one of the topic it goes on with. */
   private ask(run: Item, text: string, events: string, input: unknown) {
     const topic = isItem(input) && typeof input.context_id === "string" ? input.context_id : undefined;
-    this.board.add(run, text, events, { startedAt: this.now(), pace: PACE, topic });
+    this.board.add(run, text, events, { startedAt: this.now(), pace: PACE, topic, sent: true });
   }
 
   /** What the recording says, in the page's language. */

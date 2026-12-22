@@ -1,9 +1,17 @@
 "use client";
 
 import { ActionIcon, Modal, Tooltip } from "@mantine/core";
-import { IconArrowsMaximize, IconArrowsMinimize, IconListDetails } from "@tabler/icons-react";
+import {
+  IconArrowsMaximize,
+  IconArrowsMinimize,
+  IconChevronsDown,
+  IconChevronsUp,
+  IconFileSearch,
+  IconListDetails,
+} from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useId, type ReactNode } from "react";
+import { useFollowEnd } from "@/lib/followEnd";
 import { useStepsOpen } from "@/lib/preferences";
 import type { Stage } from "@/lib/runSteps";
 import { useFormOpen } from "../FormModal";
@@ -12,11 +20,13 @@ import { RunSteps } from "../run/RunSteps";
 /**
  * The answer of a request (ADR-0092): a card in the page, or the whole window. Once the request is
  * over, the steps it went through are at its top, shown or put away as the person last chose, for
- * every answer. While it works they are above the card, and this one only holds what is written.
+ * every answer. While it works they are above the card, and this one only holds what is written, its
+ * last words in view.
  */
 export function AnswerCard({
   stages,
   done,
+  writing,
   full,
   onFull,
   onDetails,
@@ -25,6 +35,8 @@ export function AnswerCard({
 }: {
   stages: readonly Stage[];
   done: boolean;
+  /** The answer is being written on this screen. */
+  writing: boolean;
   full: boolean;
   onFull: (full: boolean) => void;
   /** Opens everything the request did. */
@@ -38,6 +50,7 @@ export function AnswerCard({
   // The live view of the browser or a form opens over the window: Escape closes it first.
   const formOpen = useFormOpen();
   const hasSteps = done && stages.length > 0;
+  const { ref, ends, goTo } = useFollowEnd(writing);
 
   const actions = (
     <div className="flex shrink-0 items-center gap-0.5">
@@ -57,6 +70,18 @@ export function AnswerCard({
           </ActionIcon>
         </Tooltip>
       )}
+      <Tooltip label={t("everything")}>
+        <ActionIcon
+          variant="subtle"
+          color="gray"
+          size={32}
+          radius="md"
+          aria-label={t("everything")}
+          onClick={onDetails}
+        >
+          <IconFileSearch size={18} stroke={1.7} aria-hidden="true" />
+        </ActionIcon>
+      </Tooltip>
       <Tooltip label={t(full ? "smaller" : "fullScreen")}>
         <ActionIcon
           variant="subtle"
@@ -81,10 +106,53 @@ export function AnswerCard({
       {stepsOpen && <RunSteps stages={stages} onOpen={onDetails} />}
     </div>
   );
+  const scrolls = ends.above || ends.below;
   const body = (
-    <div aria-live="polite" aria-busy={!done} className="run-answer">
-      {children}
-    </div>
+    <>
+      <div
+        ref={ref}
+        role="group"
+        aria-label={t("text")}
+        aria-live="polite"
+        aria-busy={!done}
+        // Scrolls when it is long: with the keyboard too.
+        tabIndex={scrolls ? 0 : undefined}
+        data-scrolls={scrolls || undefined}
+        className="run-answer"
+      >
+        {children}
+      </div>
+      {scrolls && (
+        <div className="answer-ends">
+          {ends.above && (
+            <Tooltip label={t("toTop")}>
+              <ActionIcon
+                variant="default"
+                size={30}
+                radius="xl"
+                aria-label={t("toTop")}
+                onClick={() => goTo("top")}
+              >
+                <IconChevronsUp size={16} stroke={1.8} aria-hidden="true" />
+              </ActionIcon>
+            </Tooltip>
+          )}
+          {ends.below && (
+            <Tooltip label={t("toEnd")}>
+              <ActionIcon
+                variant="default"
+                size={30}
+                radius="xl"
+                aria-label={t("toEnd")}
+                onClick={() => goTo("bottom")}
+              >
+                <IconChevronsDown size={16} stroke={1.8} aria-hidden="true" />
+              </ActionIcon>
+            </Tooltip>
+          )}
+        </div>
+      )}
+    </>
   );
 
   if (full)

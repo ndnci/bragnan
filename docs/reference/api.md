@@ -70,7 +70,8 @@ curl -fsSN -H "Authorization: Bearer $BRAGNAN_TOKEN" \
 Each persisted event has an `id` (its sequence number in the run) and an event name such as
 `run.status`, `step.created`, `step.updated`, `message.created` or `approval.requested`. To resume after a disconnection, send the last id you saw in
 `Last-Event-ID` (or `?after=`): the server replays what you missed from the database. The text
-of the answer also streams as `message.delta` events, which are not persisted and have no id.
+of the answer also streams as `message.delta` events, which have no id: `text` is a piece to add, or, with
+`"whole": true`, all of the answer so far, sent when you come in the middle of it.
 `GET /api/v1/runs/{id}/events` returns the same events as pages, without streaming. The protocol
 is described in [ADR-0005](../architecture/adr/0005-run-event-protocol.md).
 
