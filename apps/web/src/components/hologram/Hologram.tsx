@@ -154,9 +154,7 @@ function Stage({
       }
     >
       <UnstyledButton
-        ref={(el: HTMLButtonElement | null) => {
-          projection.box = el;
-        }}
+        ref={projection.place}
         className="hologram"
         data-out={out || undefined}
         data-scene={scene}

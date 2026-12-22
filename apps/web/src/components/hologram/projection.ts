@@ -51,8 +51,11 @@ export function drawScenes(pen: Pen, shown: readonly Scene[], t: number, seen: S
  * the 3D scene, which draws it. Outside React: it changes at every frame.
  */
 export class Projection {
-  /** Its place on the page. */
+  /** Its place on the page, given by the element that holds it. */
   box: HTMLElement | null = null;
+  readonly place = (el: HTMLElement | null) => {
+    this.box = el;
+  };
   readonly canvas: HTMLCanvasElement | null;
   /** From 0, scattered, to 1, gathered. */
   form = 0;

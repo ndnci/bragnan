@@ -83,6 +83,15 @@ its Conventional Commits.
 - **Restart Bragnan or the whole server** from **Administration → Server**.
 - **Backups are kept by number, age and total size**: choose the three in **Administration → Server**.
 
+### Search
+- **Three more services for searching the web**: Firecrawl, Perplexity and Serper, with your key.
+- **The search engine is there from the start**: an install without questions brings SearXNG, which needs no account. With questions, the
+  installer still asks. `--no-search` leaves it out.
+- **Search in memories by meaning can be chosen in the installer**, which downloads its model in the background.
+- **The first steps in the browser ask for both**, when the installer did not.
+- Install or remove the search engine where you choose the service, in **Administration → Connected services**.
+- **The science kits chosen in the installer are installed** when the first account is made in the browser. They were forgotten.
+
 ### Invitations
 - **Bragnan sends the invitation by email**, when the server has an outgoing email. You still see the link, to give it yourself.
 - **Send again** and **New link**, beside each waiting invitation. A link could not be shown twice, so a lost one meant inviting the
@@ -140,15 +149,6 @@ its Conventional Commits.
 ### Voice
 - **Click the microphone and take your time**: it listens until you click Finish, pauses included. **Hold it** to speak only
   while you press. Conversation mode still ends at a pause.
-
-### Search
-- **Three more services for searching the web**: Firecrawl, Perplexity and Serper, with your key.
-- **The search engine is there from the start**: an install without questions brings SearXNG, which needs no account. With questions, the
-  installer still asks. `--no-search` leaves it out.
-- **Search in memories by meaning can be chosen in the installer**, which downloads its model in the background.
-- **The first steps in the browser ask for both**, when the installer did not.
-- Install or remove the search engine where you choose the service, in **Administration → Connected services**.
-- **The science kits chosen in the installer are installed** when the first account is made in the browser. They were forgotten.
 
 ### Settings of the server
 - **Search on the web asks only for what the chosen service needs**: no key field for SearXNG, and no service saved
