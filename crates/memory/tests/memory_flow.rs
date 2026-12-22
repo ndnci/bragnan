@@ -536,7 +536,7 @@ async fn routing_merge_and_split() {
     embed_pending(&mut tx, &embedder, 50).await.unwrap();
     tx.commit().await.unwrap();
 
-    // A short follow-up right after: continuation.
+    // A short question right after looks like nothing else: it stays with what was just said.
     let (_, m2) = message(&db, scope, ws, Some(conv), "and the oven?").await;
     let mut tx = db.scoped(scope).await.unwrap();
     let r2 = router::route(
@@ -548,10 +548,7 @@ async fn routing_merge_and_split() {
     )
     .await
     .unwrap();
-    assert_eq!(
-        (r2.context_id, r2.decision),
-        (r1.context_id, Decision::Continuation)
-    );
+    assert_eq!((r2.context_id, r2.decision), (r1.context_id, Decision::Recent));
     tx.commit().await.unwrap();
 
     // Hours later, an unrelated topic opens a new context.

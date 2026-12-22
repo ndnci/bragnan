@@ -792,6 +792,48 @@ async fn sensitive_tool_waits_for_approval_and_respects_the_answer() {
     );
 }
 
+/// The person answers, or stops, between the question and the moment the request is put to sleep.
+#[tokio::test]
+async fn an_answer_given_before_the_request_sleeps_is_heard() {
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let running = async |run: Uuid| {
+        sqlx::query("UPDATE runs SET status = 'running' WHERE id = $1")
+            .bind(run)
+            .execute(db.system())
+            .await
+            .unwrap();
+    };
+
+    let rent = task(&db, ada, "Pay the rent").await;
+    let job = run_job(&db, ada, &delete(rent)).await;
+    run_once(&db, &job).await;
+    let a = pending_approval(&db, ada).await;
+    running(job.run_id).await;
+    approvals::decide(&db, ada, a.id, true, Remember::Once, None)
+        .await
+        .unwrap();
+    assert_eq!(run_state(&db, ada, job.run_id).await.status, "running");
+    approvals::wait(&db, ada, job.run_id).await.unwrap();
+    assert_eq!(run_state(&db, ada, job.run_id).await.status, "queued");
+    run_once(&db, &job).await;
+    assert_eq!(run_state(&db, ada, job.run_id).await.status, "succeeded");
+    assert!(!exists(&db, rent).await);
+
+    let plants = task(&db, ada, "Water the plants").await;
+    let job = run_job(&db, ada, &delete(plants)).await;
+    run_once(&db, &job).await;
+    sqlx::query("UPDATE runs SET cancel_requested = true WHERE id = $1")
+        .bind(job.run_id)
+        .execute(db.system())
+        .await
+        .unwrap();
+    approvals::wait(&db, ada, job.run_id).await.unwrap();
+    run_once(&db, &job).await;
+    assert_eq!(run_state(&db, ada, job.run_id).await.status, "cancelled");
+    assert!(exists(&db, plants).await);
+}
+
 #[tokio::test]
 async fn user_rules_and_kill_switch_block_tools() {
     let db = fresh_db().await;
@@ -1340,18 +1382,19 @@ async fn an_address_nobody_gave_asks_and_its_site_can_be_accepted_for_the_reques
 
     // The same site with something more: it asks, says why and names the site.
     let text = format!(
-        "Look at rail.test/prices. [[tool:feed {{}}]] {} {} {}",
+        "Look at rail.test/prices. [[tool:feed {{}}]] [[together]] {} {} {}",
         look("https://rail.test/prices?q=secret"),
         look("https://rail.test/other"),
         look("https://bus.test/")
     );
     let (job, status) = start(text).await;
     assert_eq!(status, "waiting_user");
-    let a = pending_approval(&db, ada).await;
+    // Asked together with the two others.
+    let asked = waiting(&db, ada).await;
+    assert_eq!(asked.len(), 3);
+    let a = &asked[0];
     assert_eq!(a.reason.as_deref(), Some(approvals::UNKNOWN_ADDRESS));
     assert_eq!(a.site.as_deref(), Some("rail.test"));
-    // Asked together with the two others.
-    assert_eq!(waiting(&db, ada).await.len(), 3);
     // The site, for the rest of this request: its other address opens, another site still waits.
     approvals::decide(&db, ada, a.id, true, Remember::Site, None)
         .await
@@ -1392,9 +1435,8 @@ async fn an_address_nobody_gave_asks_and_its_site_can_be_accepted_for_the_reques
 /// What waits for the person, in the order it was asked.
 async fn waiting(db: &Db, scope: Scope) -> Vec<approvals::Approval> {
     let mut tx = db.scoped(scope).await.unwrap();
-    let mut all = approvals::list_pending(&mut tx).await.unwrap();
+    let all = approvals::list_pending(&mut tx).await.unwrap();
     tx.commit().await.unwrap();
-    all.reverse();
     all
 }
 
@@ -1436,7 +1478,7 @@ async fn similar_calls_ask_together_and_are_answered_at_once_or_one_by_one() {
         task(&db, ada, "Two").await,
         task(&db, ada, "Three").await,
     ];
-    let ask = ids.map(delete).join(" ");
+    let ask = format!("[[together]] {}", ids.map(delete).join(" "));
 
     let job = run_job(&db, ada, &ask).await;
     run_with(&db, &tools, &job).await;
@@ -1466,7 +1508,7 @@ async fn similar_calls_ask_together_and_are_answered_at_once_or_one_by_one() {
 
     // All at once.
     let more = [task(&db, ada, "Four").await, task(&db, ada, "Five").await];
-    let job = run_job(&db, ada, &more.map(delete).join(" ")).await;
+    let job = run_job(&db, ada, &format!("[[together]] {}", more.map(delete).join(" "))).await;
     run_with(&db, &tools, &job).await;
     let asked = waiting(&db, ada).await;
     let all = approvals::Answer {
@@ -1496,18 +1538,14 @@ async fn an_answer_can_cover_everything_similar_for_a_time() {
 
     // The rest of the request: another site asked later opens by itself, the next request asks.
     let job = run(format!(
-        "[[tool:feed {{}}]] {} [[tool:post {{}}]] {}",
+        "[[tool:feed {{}}]] [[together]] {} [[tool:post {{}}]] {}",
         look("https://rail.test/a"),
         look("https://rail.test/b")
     ))
     .await;
     let asked = waiting(&db, ada).await;
     assert_eq!(asked.len(), 2, "what is of another kind is asked later");
-    assert!(
-        asked
-            .iter()
-            .all(|a| a.can_remember() && a.search_missing == false)
-    );
+    assert!(asked.iter().all(|a| a.can_remember() && !a.search_missing));
     approvals::decide(&db, ada, asked[0].id, true, Remember::Request, None)
         .await
         .unwrap();
@@ -1532,7 +1570,7 @@ async fn an_answer_can_cover_everything_similar_for_a_time() {
     let many = ["a", "b", "c"]
         .map(|p| look(&format!("https://{p}.test/x")))
         .join(" ");
-    let job = run(format!("[[tool:feed {{}}]] {many}")).await;
+    let job = run(format!("[[tool:feed {{}}]] [[together]] {many}")).await;
     let asked = waiting(&db, ada).await;
     assert_eq!(
         asked.iter().map(|a| a.search_missing).collect::<Vec<_>>(),

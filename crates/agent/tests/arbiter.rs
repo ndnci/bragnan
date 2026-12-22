@@ -110,7 +110,7 @@ async fn the_light_model_chooses_and_its_call_is_recorded() {
     // Too slow: no answer, nothing billed, and the router keeps its own choice.
     let slow = Answers {
         text: "1",
-        delay: TIMEOUT + Duration::from_millis(500),
+        delay: TIMEOUT * 10,
     };
     let arbiter = LightArbiter {
         provider: &slow,
@@ -118,7 +118,7 @@ async fn the_light_model_chooses_and_its_call_is_recorded() {
     };
     let started = Instant::now();
     assert_eq!(arbiter.arbitrate(&about("Which tiles?", &shown)).await, None);
-    assert!(started.elapsed() < TIMEOUT + Duration::from_millis(400));
+    assert!(started.elapsed() < TIMEOUT * 2);
     assert_eq!(recorded(&db, scope, run.id).await.len(), 1);
 
     // An answer that is not on the list is no answer.

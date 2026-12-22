@@ -385,13 +385,54 @@ async fn settle_notification(tx: &mut Tx, a: &Approval) -> Result<(), Error> {
     Ok(())
 }
 
+/// What waits for an answer, the last questions first; those asked together, in the order of the calls.
 pub async fn list_pending(tx: &mut Tx) -> Result<Vec<Approval>, Error> {
     sqlx::query_as::<_, Approval>(sqlx::AssertSqlSafe(format!(
-        "SELECT {COLUMNS} FROM approvals WHERE status = 'pending' AND expires_at > now() ORDER BY created_at DESC LIMIT 100"
+        "SELECT {COLUMNS} FROM approvals WHERE status = 'pending' AND expires_at > now()
+          ORDER BY created_at DESC, id LIMIT 100"
     )))
     .fetch_all(&mut **tx)
     .await
     .map_err(db_err)
+}
+
+/// Worker: parks a run until its approvals are answered. An answer may have come between the question and
+/// this moment, when nothing was parked yet to wake up, and so may a stop: the run then goes straight back
+/// to the queue.
+pub async fn wait(db: &Db, scope: Scope, run_id: Uuid) -> Result<(), Error> {
+    let mut tx = db.scoped(scope).await?;
+    // The same lock as `requeue`: an answer is either seen here, or sees the run parked.
+    let stopped: bool = sqlx::query_scalar("SELECT cancel_requested FROM runs WHERE id = $1 FOR UPDATE")
+        .bind(run_id)
+        .fetch_one(&mut *tx)
+        .await
+        .map_err(db_err)?;
+    let waits = !stopped && pending(&mut tx, run_id).await?;
+    let status = if waits {
+        RunStatus::WaitingUser
+    } else {
+        RunStatus::Queued
+    };
+    runs::set_status(&mut tx, scope, run_id, status, json!({ "reason": "approval" })).await?;
+    if !waits {
+        runs::enqueue(
+            &mut tx,
+            scope,
+            run_id,
+            &format!("run:{run_id}:answered:{}", new_id()),
+        )
+        .await?;
+    }
+    tx.commit().await.map_err(db_err)
+}
+
+/// Whether a question of the run has no answer yet.
+async fn pending(tx: &mut Tx, run_id: Uuid) -> Result<bool, Error> {
+    sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM approvals WHERE run_id = $1 AND status = 'pending')")
+        .bind(run_id)
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)
 }
 
 /// Says that a request was answered, and moves its parked run back to the queue once nothing else waits
@@ -411,13 +452,7 @@ async fn requeue(tx: &mut Tx, scope: Scope, a: &Approval, status: &str) -> Resul
         .fetch_one(&mut **tx)
         .await
         .map_err(db_err)?;
-    let others: bool = sqlx::query_scalar(
-        "SELECT EXISTS (SELECT 1 FROM approvals WHERE run_id = $1 AND status = 'pending')",
-    )
-    .bind(a.run_id)
-    .fetch_one(&mut **tx)
-    .await
-    .map_err(db_err)?;
+    let others = pending(tx, a.run_id).await?;
     if !others && run_status == RunStatus::WaitingUser.as_str() {
         sqlx::query("UPDATE runs SET status = 'queued' WHERE id = $1")
             .bind(a.run_id)

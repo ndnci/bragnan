@@ -16279,6 +16279,34 @@
         }
       }
     },
+    "/api/v1/memory/filing": {
+      "get": {
+        "tags": [
+          "memory"
+        ],
+        "operationId": "topicFiling",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TopicFiling"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/memory/forget-all": {
       "post": {
         "tags": [
@@ -24356,6 +24384,45 @@
         }
       }
     },
+    "/api/v1/tool-grants/{id}": {
+      "delete": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "revokeToolGrant",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/tools": {
       "get": {
         "tags": [
@@ -30997,6 +31064,8 @@
           "arguments",
           "status",
           "can_remember",
+          "batch_id",
+          "search_missing",
           "expires_at",
           "created_at"
         ],
@@ -31004,9 +31073,14 @@
           "arguments": {
             "description": "Arguments of the call (secrets redacted)."
           },
+          "batch_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Those asked at the same time share it: one answer with `all` settles them."
+          },
           "can_remember": {
             "type": "boolean",
-            "description": "False when the answer counts for this call only: critical tools, and what is asked because of\nwhat the request read."
+            "description": "False when the answer counts for this call only: critical tools."
           },
           "created_at": {
             "type": "string",
@@ -31039,7 +31113,7 @@
               "string",
               "null"
             ],
-            "description": "`once`, `site`, `day` or `always` once answered."
+            "description": "`once`, `site`, `request`, `hour`, `day` or `always` once answered."
           },
           "risk": {
             "type": "string",
@@ -31048,6 +31122,10 @@
           "run_id": {
             "type": "string",
             "format": "uuid"
+          },
+          "search_missing": {
+            "type": "boolean",
+            "description": "The request keeps asking for addresses, and nothing lets it search the web here."
           },
           "site": {
             "type": [
@@ -34770,7 +34848,7 @@
               "null"
             ],
             "format": "uuid",
-            "description": "Continue this conversation (defaults to the most recent one)."
+            "description": "Continue this conversation. Without it the request stands alone, and the agent finds the topic it\nis about."
           },
           "model": {
             "oneOf": [
@@ -34783,9 +34861,17 @@
               }
             ]
           },
+          "near_context_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The topic of the request on screen: the message stays in it unless it is about something else\n(ADR-0116)."
+          },
           "new_topic": {
             "type": "boolean",
-            "description": "Start a new conversation (\"new topic\")."
+            "description": "The person asked for a new topic. One that exists is used only when it is the very same subject,\nand the `context.routed` event says so."
           },
           "research": {
             "type": "boolean",
@@ -34990,6 +35076,10 @@
           "approve"
         ],
         "properties": {
+          "all": {
+            "type": "boolean",
+            "description": "The same answer for those asked at the same time (`batch_id`)."
+          },
           "approve": {
             "type": "boolean"
           },
@@ -34998,7 +35088,7 @@
               "string",
               "null"
             ],
-            "description": "`once` (default), `day` or `always`; `site` for an approval with a site. Only `once` is accepted\nfor critical tools."
+            "description": "How far it counts, for everything of the same kind (the tool; or, for `unknown_address`, any\naddress): `once` (default), `request` (until this request ends), `hour`, `day` or `always`.\n`site`, for an approval with a site: that site, until this request ends. Only `once` is accepted\nfor critical tools."
           }
         }
       },
@@ -43687,7 +43777,8 @@
           "steps_open",
           "cards_open",
           "cards_hours",
-          "learning"
+          "learning",
+          "topics"
         ],
         "properties": {
           "cards_hours": {
@@ -43706,6 +43797,10 @@
           "steps_open": {
             "type": "boolean",
             "description": "The steps of a finished request are shown at the top of its answer."
+          },
+          "topics": {
+            "type": "string",
+            "description": "Whether requests are filed under topics by themselves: `instance` (as the instance does), `auto`,\n`propose` or `off`."
           }
         }
       },
@@ -49682,10 +49777,50 @@
           }
         }
       },
+      "ToolGrantDto": {
+        "type": "object",
+        "description": "Something allowed by an answer, for longer than its request (ADR-0117).",
+        "required": [
+          "id",
+          "kind"
+        ],
+        "properties": {
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "Absent: until it is taken back."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "description": "`addresses` (opening an address nobody gave) or `tool`."
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tool": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The tool, and its title, for `tool`."
+          }
+        }
+      },
       "ToolsDto": {
         "type": "object",
         "required": [
           "tools",
+          "grants",
           "halted",
           "instance_halted",
           "free"
@@ -49694,6 +49829,13 @@
           "free": {
             "type": "boolean",
             "description": "The assistant of this person acts without asking, except for what stays on the list of the\ninstance and for their own rules (ADR-0097)."
+          },
+          "grants": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ToolGrantDto"
+            },
+            "description": "What the person's answers allowed beyond one request, besides the rules of the tools."
           },
           "halted": {
             "type": "boolean",
@@ -49708,6 +49850,23 @@
             "items": {
               "$ref": "#/components/schemas/ToolDto"
             }
+          }
+        }
+      },
+      "TopicFiling": {
+        "type": "object",
+        "required": [
+          "instance",
+          "mode"
+        ],
+        "properties": {
+          "instance": {
+            "type": "string",
+            "description": "Whether requests are filed under topics by themselves for who chose nothing: `auto`, `propose` or\n`off`."
+          },
+          "mode": {
+            "type": "string",
+            "description": "What happens for this person."
           }
         }
       },
@@ -50659,6 +50818,12 @@
           "steps_open": {
             "type": [
               "boolean",
+              "null"
+            ]
+          },
+          "topics": {
+            "type": [
+              "string",
               "null"
             ]
           }

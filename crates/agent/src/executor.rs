@@ -2946,15 +2946,9 @@ impl AgentLoop<'_> {
     }
 
     async fn park_for_approval(&self, run: &Run) -> Result<CallResult, JobError> {
-        runs::park(
-            self.db,
-            self.scope,
-            run.id,
-            RunStatus::WaitingUser,
-            json!({ "reason": "approval" }),
-        )
-        .await
-        .map_err(retry)?;
+        approvals::wait(self.db, self.scope, run.id)
+            .await
+            .map_err(retry)?;
         Ok(CallResult::Parked)
     }
 
