@@ -2822,8 +2822,8 @@
     "editor": {
       "edit": "Rediger",
       "newFile": "Ny tekstfil",
-      "nameHint": "Endelsen avgjør hvordan den redigeres: .txt eller .md for tekst, .env, .json, .py… for kode. Uten endelse blir det en .txt.",
-      "title": "Tekst av {name}",
+      "nameHint": "Endelsen sier hvordan den redigeres: .txt eller .md for tekst, .env, .json, .py… for kode. Uten en er det en .txt.",
+      "title": "Tekst for {name}",
       "close": "Tilbake til filen",
       "save": "Lagre",
       "saved": "Lagret som versjon {version}",
@@ -2831,7 +2831,7 @@
       "discardConfirm": "Angre alt som er skrevet her siden siste lagring? Dette kan ikke angres.",
       "restored": "Det du ikke hadde lagret her er tilbake.",
       "changedTitle": "Denne filen har endret seg siden du åpnet den",
-      "changedText": "En annen, assistenten din eller en annen enhet har lagret en ny versjon. Ingen av dine endringer ble lagret eller gikk tapt: ta deres versjon, eller lagre din som den nyeste. Begge blir værende i filens versjoner.",
+      "changedText": "Noen andre, assistenten din eller en annen enhet lagret en ny versjon. Ingenting av ditt ble lagret eller tapt: ta deres versjon, eller lagre din som den nyeste. Begge blir værende i filens versjoner.",
       "takeTheirs": "Ta deres versjon",
       "saveMine": "Lagre min likevel",
       "show": {
@@ -2846,11 +2846,11 @@
         "unsaved": "Ikke lagret ennå",
         "saving": "Lagrer…"
       },
-      "hint": "Ctrl eller ⌘ + S lagrer. Tab lager innrykk: trykk Escape først for å gå videre med Tab.",
+      "hint": "Ctrl eller ⌘ + S lagrer. Tab rykker inn: trykk Escape først for å gå videre med Tab.",
       "hintText": "Ctrl eller ⌘ + S lagrer.",
       "place": "Linje {line}, kolonne {column}",
       "tooLarge": "Filer over {size} redigeres på en datamaskin, og lastes deretter opp igjen som en ny versjon.",
-      "notUtf8": "Denne filen er ikke skrevet i UTF-8. Redigering her vil skade den: last den ned, og last deretter opp den nye versjonen.",
+      "notUtf8": "Denne filen er ikke skrevet i UTF-8. Å redigere den her ville skade den: last den ned, og last deretter opp den nye versjonen.",
       "notEditable": "Denne filen kan ikke redigeres her.",
       "failed": "Filen kunne ikke åpnes. Gå tilbake og prøv igjen."
     },
@@ -7931,7 +7931,7 @@
       "mail_search": "Søker i innboksen eller en annen mappe i postkassen din, etter avsender, ord eller datoer, nyeste først. Gir dato, avsender og emne for hver e-post; ingenting markeres som lest.",
       "mail_send": "Sender en ny e-post eller et svar fra en av e-postkontoene dine. Du ser hver melding og godkjenner den før den sendes.",
       "read_file": "Leser teksten i en fil som er vedlagt meldingen din eller lagret i Filene dine, i flere deler når den er lang: tekstfiler, og teksten i PDF-, Word-, Excel- og PowerPoint-filer og e-poster, utpakket på denne serveren i en egen prosess. Ikke bilder, eller bilder fra skannede sider.",
-      "write_file": "Skriver en tekstfil i Filer (notater, Markdown, kode, CSV, innstillinger), eller endrer en som allerede er der, helt eller delvis. Hver endring er en ny versjon: den forrige beholdes, og du kan gå tilbake til den i Filer. Den endrer aldri en fil du har delt via lenke, en i søpla, eller en som er endret siden den ble lest. Ikke for PDF, Office-dokumenter eller bilder.",
+      "write_file": "Skriver en tekstfil i Filer (notater, Markdown, kode, CSV, innstillinger), eller endrer en som finnes, helt eller delvis. Hver endring er en ny versjon: den forrige beholdes, og du kan gå tilbake til den i Filer. Den endrer aldri en fil du har delt via en lenke, en i søpla, eller en som har endret seg siden den ble lest. Ikke for PDF, kontordokumenter eller bilder.",
       "recall": "Søker i det den husker om deg og dokumentene du har gitt den, for å svare med det du allerede har fortalt. Hvert resultat kommer med kilden.",
       "remember": "Lagrer et varig faktum, en preferanse, en beslutning eller en måte å gjøre ting på, om deg eller folk du kjenner. En ny verdi erstatter den gamle, for eksempel en ny by. Passord, kortnumre og andre hemmeligheter lagres aldri her, og du kan rette eller slette alt i Minne.",
       "run_code": "Kjører et kort program (Python, Node.js eller Bash) for å beregne, konvertere eller analysere data. Det er isolert: ikke internett, ingen tilgang til filene dine utenom de som blir gitt til det, og ingenting lagres etterpå.",

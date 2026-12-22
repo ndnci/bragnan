@@ -1419,7 +1419,7 @@
       "provided": "Diese Rolle gehört zu Bragnan und kann nicht geändert werden. Dupliziere sie.",
       "in_use": "Jemand hat diese Rolle, oder eine offene Einladung vergibt sie.",
       "at_once": "Es sind bereits so viele Anfragen in Bearbeitung, wie deine Rolle erlaubt. Warte, bis eine endet.",
-      "changed": "Dies hat sich geändert, seit du es geöffnet hast."
+      "changed": "Dies hat sich geändert, seitdem du es geöffnet hast."
     },
     "payload_too_large": "Das ist größer als erlaubt.",
     "demo": "In der Demo nicht dabei: auf deinem eigenen Bragnan funktioniert es."
@@ -2822,16 +2822,16 @@
     "editor": {
       "edit": "Bearbeiten",
       "newFile": "Neue Textdatei",
-      "nameHint": "Die Endung gibt an, wie es bearbeitet wird: .txt oder .md für Text, .env, .json, .py… für Code. Ohne Endung wird es als .txt behandelt.",
+      "nameHint": "Seine Endung sagt, wie es bearbeitet wird: .txt oder .md für einen Text, .env, .json, .py… für Code. Ohne eine ist es eine .txt.",
       "title": "Text von {name}",
       "close": "Zurück zur Datei",
       "save": "Speichern",
-      "saved": "Als Version {version} gespeichert",
+      "saved": "Gespeichert als Version {version}",
       "discard": "Meine Änderungen rückgängig machen",
       "discardConfirm": "Alles rückgängig machen, was seit dem letzten Speichern hier geschrieben wurde? Dies kann nicht rückgängig gemacht werden.",
-      "restored": "Was du hier nicht gespeichert hattest, ist wieder da.",
-      "changedTitle": "Diese Datei wurde geändert, seit du sie geöffnet hast.",
-      "changedText": "Jemand anderes, dein Assistent oder ein anderes Gerät hat eine neue Version gespeichert. Nichts von dir wurde gespeichert oder verloren: Übernimm deren Version oder speichere deine als neueste. Beide bleiben in den Versionen der Datei erhalten.",
+      "restored": "Was du hier nicht gespeichert hattest, ist zurück.",
+      "changedTitle": "Diese Datei hat sich geändert, seitdem du sie geöffnet hast",
+      "changedText": "Jemand anderes, dein Assistent oder ein anderes Gerät hat eine neue Version gespeichert. Nichts von dir wurde gespeichert oder verloren: Übernimm deren Version oder speichere deine als neueste. Beide bleiben in den Versionen der Datei.",
       "takeTheirs": "Deren Version übernehmen",
       "saveMine": "Trotzdem meine speichern",
       "show": {
@@ -7931,7 +7931,7 @@
       "mail_search": "Durchsucht deinen Posteingang oder einen anderen Ordner deines Postfachs nach Absender, Wörtern oder Daten, die neuesten zuerst. Nennt Datum, Absender und Betreff jeder E-Mail; nichts wird als gelesen markiert.",
       "mail_send": "Sendet eine neue E-Mail oder eine Antwort von einem deiner E-Mail-Konten. Du siehst jede Nachricht und genehmigst sie, bevor sie hinausgeht.",
       "read_file": "Liest den Text einer an deine Nachricht angehängten oder in deinen Dateien gespeicherten Datei, bei langen Dateien in mehreren Teilen: Textdateien sowie den Text von PDF-, Word-, Excel- und PowerPoint-Dateien und E-Mails, extrahiert auf diesem Server in einem eigenen Prozess. Keine Bilder, auch nicht die Bilder von gescannten Seiten.",
-      "write_file": "Schreibt eine Textdatei in deinen Dateien (Notizen, Markdown, Code, CSV, Einstellungen) oder ändert eine vorhandene, ganz oder in einigen Passagen. Jede Änderung ist eine neue Version: Die vorherige bleibt erhalten und du kannst in Dateien darauf zurückgreifen. Es ändert niemals eine Datei, die du über einen Link geteilt hast, eine im Papierkorb oder eine, die sich seit dem Lesen geändert hat. Nicht für PDFs, Office-Dokumente oder Bilder.",
+      "write_file": "Schreibt eine Textdatei in deinen Dateien (Notizen, Markdown, Code, CSV, Einstellungen) oder ändert eine vorhandene, ganz oder in wenigen Passagen. Jede Änderung ist eine neue Version: Die vorherige bleibt erhalten und du kannst in Dateien darauf zurückgehen. Es ändert niemals eine Datei, die du über einen Link geteilt hast, eine im Papierkorb oder eine, die sich seit dem Lesen geändert hat. Nicht für PDF, Office-Dokumente oder Bilder.",
       "recall": "Durchsucht, was Bragnan über dich weiß, und die Dokumente, die du ihm gegeben hast, um mit dem zu antworten, was du schon gesagt hast. Jedes Ergebnis nennt seine Quelle.",
       "remember": "Merkt sich eine bleibende Tatsache, Vorliebe, Entscheidung oder Vorgehensweise, zu dir oder zu Menschen, die du kennst. Ein neuer Wert ersetzt den alten, etwa eine neue Stadt. Passwörter, Kartennummern und andere Geheimnisse werden hier nie behalten, und unter Gedächtnis kannst du alles berichtigen oder löschen.",
       "run_code": "Führt ein kurzes Programm aus (Python, Node.js oder Bash), um zu rechnen, umzuwandeln oder Daten auszuwerten. Es ist isoliert: kein Internet, kein Zugriff auf deine Dateien außer den übergebenen, und danach bleibt nichts erhalten.",
