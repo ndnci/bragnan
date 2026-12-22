@@ -6,7 +6,7 @@
 use std::sync::{Arc, LazyLock};
 use std::time::Duration;
 
-use bragnan_core::config::Learning;
+use bragnan_core::config::LearningRule;
 use bragnan_core::error::Error;
 use bragnan_db::db_err;
 use bragnan_providers::BoxFuture;
@@ -23,7 +23,7 @@ pub const SAVE_SKILL: &str = "save_skill";
 pub const IMPROVE_SKILL: &str = "improve_skill";
 
 /// The tools of a request, on an instance that does `mode` with what is learned.
-pub fn all(mode: Learning) -> Vec<Arc<dyn Tool>> {
+pub fn all(mode: LearningRule) -> Vec<Arc<dyn Tool>> {
     vec![
         Arc::new(UseSkill),
         Arc::new(SaveSkill { mode, from: None }),
@@ -43,7 +43,7 @@ fn only(tools: Vec<Arc<dyn Tool>>) -> Registry {
 
 /// The only tools of a look back at a request: what they keep comes from that request. A lesson is
 /// remembered only when no outside content may have written it.
-pub fn learning(mode: Learning, from: Origin) -> Registry {
+pub fn learning(mode: LearningRule, from: Origin) -> Registry {
     let mut tools: Vec<Arc<dyn Tool>> = vec![
         Arc::new(UseSkill),
         Arc::new(SaveSkill {
@@ -62,7 +62,7 @@ pub fn learning(mode: Learning, from: Origin) -> Registry {
 }
 
 /// The only tools of a look at two skills that resemble each other.
-pub fn merging(mode: Learning, from: Origin) -> Registry {
+pub fn merging(mode: LearningRule, from: Origin) -> Registry {
     only(vec![
         Arc::new(UseSkill),
         Arc::new(ImproveSkill {
@@ -214,7 +214,7 @@ fn refused(e: Error, name: &str) -> ToolError {
 }
 
 struct SaveSkill {
-    mode: Learning,
+    mode: LearningRule,
     /// The request looked back at; none during a request, which it then comes from.
     from: Option<Origin>,
 }
@@ -271,7 +271,7 @@ impl Tool for SaveSkill {
             )
             .await
             .map_err(|e| refused(e, &name))?;
-            let now = learning::mode(&mut tx, self.mode).await? == Learning::Apply && !from.outside;
+            let now = learning::at_once(learning::mode(&mut tx, self.mode).await?, from);
             if now {
                 skills::activate(&mut tx, saved.id).await?;
             }
@@ -301,7 +301,7 @@ impl Tool for SaveSkill {
 }
 
 struct ImproveSkill {
-    mode: Learning,
+    mode: LearningRule,
     from: Option<Origin>,
 }
 

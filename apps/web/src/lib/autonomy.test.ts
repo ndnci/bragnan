@@ -15,21 +15,21 @@ const now = (over: Partial<Autonomy> = {}): Autonomy => ({
   settings: settings(),
   mode: "careful",
   modes: [
-    { mode: "careful", settings: settings(), learning: "propose", opens_features: false },
+    { mode: "careful", settings: settings(), learning: "mode", opens_features: false },
     {
       mode: "free_for_admins",
       settings: settings({ admins: "free" }),
-      learning: "propose",
+      learning: "mode",
       opens_features: true,
     },
     {
       mode: "free",
       settings: settings({ admins: "free", others: "free" }),
-      learning: "apply",
+      learning: "mode",
       opens_features: true,
     },
   ],
-  learning: "propose",
+  learning: "mode",
   learning_changeable: true,
   features: { internet: true, browser: false, app_builds: false, workshop: false },
   ...over,
@@ -42,10 +42,10 @@ describe("what a mode would change", () => {
   });
 
   it("names each setting, and what would ask again", () => {
-    expect(modeChanges(now(), "free")).toEqual([
+    expect(modeChanges(now({ learning: "propose" }), "free")).toEqual([
       { what: "admins", from: "careful", to: "free" },
       { what: "others", from: "careful", to: "free" },
-      { what: "learning", from: "propose", to: "apply" },
+      { what: "learning", from: "propose", to: "mode" },
     ]);
     const loose = now({ settings: settings({ admins: "free", ask_erase: false }), mode: null });
     expect(modeChanges(loose, "free_for_admins")).toEqual([{ what: "ask", id: "erase" }]);

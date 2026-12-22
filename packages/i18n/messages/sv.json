@@ -5077,7 +5077,8 @@
       "mode": {
         "off": "Bragnan behåller inget själv. Du kan fortfarande be den att skriva en färdighet.",
         "propose": "Bragnan föreslår vad den har lärt sig, och inget ändras förrän du godkänner det.",
-        "apply": "Bragnan använder vad den har lärt sig direkt och meddelar dig i inkorgen. Vad den har lärt sig efter att ha läst externt innehåll, och ändringar av färdigheter du skrivit, väntar fortfarande på dig."
+        "apply": "Bragnan använder vad den har lärt sig direkt och meddelar dig i inkorgen. Vad den har lärt sig efter att ha läst externt innehåll, och ändringar av färdigheter du skrivit, väntar fortfarande på dig.",
+        "all": "Bragnan använder allt den har lärt sig på en gång, utan att fråga, och meddelar dig i inkorgen. Det inkluderar vad den lärt sig efter att ha läst externt innehåll och ändringar i färdigheter du skrivit. Du kan ångra varje ändring här."
       },
       "empty": "Inget har lärts än. Färdigheter visas här efter begäranden som tog många steg eller som du korrigerade.",
       "decideTitle": "Att bestämma",
@@ -8531,9 +8532,11 @@
       "learning": {
         "name": "Lärande från förfrågningar",
         "about": "Efter en svår förfrågan kan Bragnan skriva vad som fungerade som en färdighet för den personen, och korrigera en färdighet som inte fungerade. Varje person kan välja att bli tillfrågad först, eller att inte lära sig alls.",
+        "value_mode": "Som läget säger: automatiskt där Bragnan är försiktig, allt där den är fri",
         "value_off": "Av: inget lärs in",
         "value_propose": "Föreslå: varje person godkänner vad som lärs in",
-        "value_apply": "Applicera direkt: endast vad som kom från externt innehåll, och ändringar av en färdighet som personen skrev, föreslås"
+        "value_apply": "Automatiskt: används direkt, men det som kom från externt innehåll och ändringar i en färdighet personen skrev väntar på henne",
+        "value_all": "Tillämpa allt: inget frågas. En fångad sida eller e-post kan då lära Bragnan en vana som styr senare förfrågningar"
       },
       "request_limits": {
         "name": "Hur långt en förfrågan går",
@@ -8880,16 +8883,16 @@
     "modes": {
       "careful": {
         "name": "Försiktig",
-        "about": "Bragnan frågar före varje känslig åtgärd, som att skicka ett e-postmeddelande, ändra en kalender eller köra ett skript. Det den lär sig väntar på ditt godkännande."
+        "about": "Bragnan frågar före varje känslig åtgärd, som att skicka ett e-postmeddelande, ändra en kalender eller köra ett skript. Det den lär sig används direkt, förutom det som kom från externt innehåll och ändringar i färdigheter du skrivit, som väntar på dig."
       },
       "free_for_admins": {
         "name": "Fri för administratörer",
-        "about": "För personerna som driver denna instans agerar Bragnan utan att fråga. För alla andra förblir den försiktig.",
+        "about": "För personerna som driver denna instans agerar Bragnan utan att fråga och använder allt den lär sig. För alla andra förblir den försiktig.",
         "warning": "En assistent kan ha fel eller bli vilseledd av vad den läser, och administratörer kan nå mer än andra."
       },
       "free": {
         "name": "Fri",
-        "about": "För alla här agerar Bragnan utan att fråga och använder det den lär sig omedelbart.",
+        "about": "För alla här agerar Bragnan utan att fråga och använder allt den lär sig utan att fråga.",
         "warning": "En assistent kan ha fel eller bli vilseledd av vad den läser. Välj detta läge om alla här accepterar att Bragnan agerar innan de har tittat."
       }
     },

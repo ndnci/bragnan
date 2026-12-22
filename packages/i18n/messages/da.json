@@ -5077,7 +5077,8 @@
       "mode": {
         "off": "Bragnan gemmer intet af sig selv. Du kan stadig bede den om at skrive en færdighed.",
         "propose": "Bragnan foreslår, hvad den har lært, og intet ændres, før du godkender det.",
-        "apply": "Bragnan bruger straks, hvad den har lært, og fortæller dig det i indbakken. Hvad den har lært efter at have læst eksternt indhold, og ændringer af færdigheder, du har skrevet, venter stadig på dig."
+        "apply": "Bragnan bruger straks, hvad den har lært, og fortæller dig det i indbakken. Hvad den har lært efter at have læst eksternt indhold, og ændringer af færdigheder, du har skrevet, venter stadig på dig.",
+        "all": "Bragnan bruger alt, hvad det har lært, på én gang, uden at spørge, og fortæller dig det i indbakken. Det inkluderer, hvad det har lært efter at have læst eksternt indhold og ændringer til færdigheder, du har skrevet. Du kan fortryde hver ændring her."
       },
       "empty": "Intet lært endnu. Færdigheder vises her efter forespørgsler, der krævede mange trin, eller som du rettede.",
       "decideTitle": "Skal besluttes",
@@ -8531,9 +8532,11 @@
       "learning": {
         "name": "Læring fra anmodninger",
         "about": "Efter en vanskelig anmodning kan Bragnan skrive, hvad der fungerede som en færdighed for den pågældende person, og rette en færdighed, der ikke fungerede. Hver person kan vælge at blive spurgt først eller slet ikke at lære.",
+        "value_mode": "Som tilstanden siger: automatisk, hvor Bragnan er forsigtigt, alt, hvor det er frit",
         "value_off": "Fra: intet læres",
         "value_propose": "Foreslå: hver person godkender, hvad der læres",
-        "value_apply": "Anvend med det samme: kun det, der kom fra eksternt indhold, og ændringer af en færdighed, personen skrev, foreslås"
+        "value_apply": "Automatisk: bruges med det samme, men hvad der kom fra eksternt indhold og ændringer til en færdighed, personen skrev, venter på dem",
+        "value_all": "Anvend alt: intet spørges om. En fanget side eller e-mail kunne så lære Bragnan en vane, der styrer senere anmodninger"
       },
       "request_limits": {
         "name": "Hvor langt en anmodning går",
@@ -8880,16 +8883,16 @@
     "modes": {
       "careful": {
         "name": "Forsigtig",
-        "about": "Bragnan spørger før enhver følsom handling, såsom at sende en e-mail, ændre en kalender eller køre et script. Hvad den lærer, venter på din godkendelse."
+        "about": "Bragnan spørger før enhver følsom handling, såsom at sende en e-mail, ændre en kalender eller køre et script. Hvad det lærer, bruges med det samme, undtagen hvad der kom fra eksternt indhold og ændringer til færdigheder, du har skrevet, som venter på dig."
       },
       "free_for_admins": {
         "name": "Fri for administratorer",
-        "about": "For dem, der kører denne instans, handler Bragnan uden at spørge. For alle andre forbliver den forsigtig.",
+        "about": "For de personer, der kører denne instans, handler Bragnan uden at spørge og bruger alt, hvad det lærer. For alle andre forbliver det forsigtigt.",
         "warning": "En assistent kan tage fejl eller blive vildledt af, hvad den læser, og administratorer kan nå mere end andre."
       },
       "free": {
         "name": "Fri",
-        "about": "For alle her handler Bragnan uden at spørge og bruger, hvad den lærer, med det samme.",
+        "about": "For alle her handler Bragnan uden at spørge og bruger alt, hvad det lærer, uden at spørge.",
         "warning": "En assistent kan tage fejl eller blive vildledt af, hvad den læser. Vælg denne tilstand, hvis alle her accepterer, at Bragnan handler, før de har set efter."
       }
     },

@@ -5077,7 +5077,8 @@
       "mode": {
         "off": "Bragnan ei pidä mitään itsestään. Voit silti pyytää sitä kirjoittamaan taidon.",
         "propose": "Bragnan ehdottaa oppimaansa, eikä mikään muutu ennen kuin hyväksyt sen.",
-        "apply": "Bragnan käyttää oppimaansa heti ja kertoo siitä saapuneissa. Se, mitä se oppi lukiessaan ulkopuolista sisältöä, ja muutokset taitoihin, jotka kirjoitit, odottavat silti sinua."
+        "apply": "Bragnan käyttää oppimaansa heti ja kertoo siitä saapuneissa. Se, mitä se oppi lukiessaan ulkopuolista sisältöä, ja muutokset taitoihin, jotka kirjoitit, odottavat silti sinua.",
+        "all": "Bragnan käyttää kaiken oppimansa kerralla, kysymättä, ja ilmoittaa siitä saapuneissa. Tämä sisältää sen, mitä se oppi luettuaan ulkopuolista sisältöä ja muutokset kirjoittamiisi taitoihin. Voit peruuttaa jokaisen muutoksen täällä."
       },
       "empty": "Ei vielä opittuja taitoja. Taidot ilmestyvät tänne pyyntöjen jälkeen, jotka vaativat monta vaihetta tai joita korjasit.",
       "decideTitle": "Päätettäväksi",
@@ -8531,9 +8532,11 @@
       "learning": {
         "name": "Oppiminen pyynnöistä",
         "about": "Vaikean pyynnön jälkeen Bragnan voi kirjoittaa toimineen osan henkilön taitona ja korjata taidon, joka ei toiminut. Jokainen voi valita, kysytäänkö ensin vai ei opita lainkaan.",
+        "value_mode": "Kuten tila sanoo: automaattinen, kun Bragnan on varovainen, kaikki, kun se on vapaa",
         "value_off": "Pois: mitään ei opita",
         "value_propose": "Ehdota: jokainen hyväksyy, mitä opitaan",
-        "value_apply": "Sovella heti: vain ulkopuolisesta sisällöstä tulleet ja henkilön kirjoittaman taidon muutokset ehdotetaan"
+        "value_apply": "Automaattinen: käytetään heti, mutta se, mikä tuli ulkopuolisesta sisällöstä ja muutokset kirjoittamaasi taitoon, odottavat sinua",
+        "value_all": "Käytä kaikkea: mitään ei kysytä. Ansastettu sivu tai sähköposti voisi sitten opettaa Bragnanille tavan, joka ohjaa myöhempiä pyyntöjä"
       },
       "request_limits": {
         "name": "Kuinka pitkälle pyyntö ulottuu",
@@ -8880,16 +8883,16 @@
     "modes": {
       "careful": {
         "name": "Varovainen",
-        "about": "Bragnan kysyy ennen jokaista arkaluontoista toimenpidettä, kuten sähköpostin lähettämistä, kalenterin muuttamista tai skriptin suorittamista. Se, mitä se oppii, odottaa hyväksyntääsi."
+        "about": "Bragnan kysyy ennen jokaista arkaluontoista toimenpidettä, kuten sähköpostin lähettämistä, kalenterin muuttamista tai skriptin suorittamista. Sen oppima käytetään heti, paitsi se, mikä tuli ulkopuolisesta sisällöstä ja muutokset kirjoittamiisi taitoihin, jotka odottavat sinua."
       },
       "free_for_admins": {
         "name": "Vapaa ylläpitäjille",
-        "about": "Tämän instanssin ylläpitäjille Bragnan toimii kysymättä. Kaikille muille se pysyy varovaisena.",
+        "about": "Tämän instanssin ylläpitäjille Bragnan toimii kysymättä ja käyttää kaiken oppimansa. Kaikille muille se pysyy varovaisena.",
         "warning": "Avustaja voi olla väärässä tai joutua harhaan lukemansa perusteella, ja ylläpitäjät voivat ulottua pidemmälle kuin muut."
       },
       "free": {
         "name": "Vapaa",
-        "about": "Kaikille täällä Bragnan toimii kysymättä ja käyttää oppimaansa heti.",
+        "about": "Kaikille täällä Bragnan toimii kysymättä ja käyttää kaiken oppimansa kysymättä.",
         "warning": "Avustaja voi olla väärässä tai joutua harhaan lukemansa perusteella. Valitse tämä tila, jos kaikki täällä hyväksyvät, että Bragnan toimii ennen kuin he ovat ehtineet tarkistaa."
       }
     },
