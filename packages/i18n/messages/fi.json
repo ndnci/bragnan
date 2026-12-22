@@ -1866,6 +1866,8 @@
     "more": "Yksi lisää",
     "lessOf": "Yksi vähemmän: {title}",
     "moreOf": "Yksi lisää: {title}",
+    "least": "Vähintään: {n}",
+    "most": "Enintään: {n}",
     "savePdf": "Tulosta tai tallenna PDF:nä",
     "share": "Jaa",
     "sentShort": "Lähetetty",

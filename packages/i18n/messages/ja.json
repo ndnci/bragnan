@@ -1866,6 +1866,8 @@
     "more": "1つ増やします",
     "lessOf": "1つ減らします: {title}",
     "moreOf": "1つ増やします: {title}",
+    "least": "最小: {n}",
+    "most": "最大: {n}",
     "savePdf": "印刷またはPDFとして保存します",
     "share": "共有します",
     "sentShort": "送信済み",
@@ -7261,7 +7263,7 @@
       "byHost": "ホストがこのサーバーをバックアップする",
       "byHostHelp": "ヘルスはバックアップの要求を停止します。時々リストアをテストしてください。",
       "what": "バックアップはインストールのbackupsフォルダに保存されます。その間もBragnanは動作し続けます。",
-      "kept": "現在保持中：{count, plural, one {最後のバックアップ} other {最後の{#}件のバックアップ}}{days, plural, =0 {} one {、#日以内} other {、#日以内}}{gb, plural, =0 {} other {、合計#GBまで}}。"
+      "kept": "現在保持中：{count, plural, other {最後の#件のバックアップ}}{days, plural, =0 {} other {、#日以内}}{gb, plural, =0 {} other {、合計#GBまで}}。"
     },
     "antivirus": {
       "title": "アンチウイルスアドレス",

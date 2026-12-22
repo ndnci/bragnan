@@ -1,6 +1,7 @@
 "use client";
 
 import { ActionIcon, Tooltip } from "@mantine/core";
+import { DisabledReason } from "@/components/Explain";
 import { IconPlayerStop } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import type { RequestHelper } from "@/lib/api";
@@ -90,21 +91,23 @@ export function HelpersTable({
                 <td className={cell}>{spent(h.elapsed_ms)}</td>
                 <td className="w-12 px-2 py-2 text-end">
                   {live && (
-                    <Tooltip label={t("stop")}>
-                      <ActionIcon
-                        variant="subtle"
-                        color="red"
-                        aria-label={t("stopOf", { name: name(h) })}
-                        loading={stopping === h.id}
-                        disabled={h.cancel_requested}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onStop(h);
-                        }}
-                      >
-                        <IconPlayerStop size={16} aria-hidden="true" />
-                      </ActionIcon>
-                    </Tooltip>
+                    <DisabledReason reason={h.cancel_requested ? t("line.stopping") : null}>
+                      <Tooltip label={t("stop")}>
+                        <ActionIcon
+                          variant="subtle"
+                          color="red"
+                          aria-label={t("stopOf", { name: name(h) })}
+                          loading={stopping === h.id}
+                          disabled={h.cancel_requested}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onStop(h);
+                          }}
+                        >
+                          <IconPlayerStop size={16} aria-hidden="true" />
+                        </ActionIcon>
+                      </Tooltip>
+                    </DisabledReason>
                   )}
                 </td>
               </tr>

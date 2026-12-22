@@ -4,6 +4,8 @@
     "/requests/{id}",
     "/requests/{id}/details",
     "/requests/{id}/answer",
+    "/requests/{id}/helpers",
+    "/requests/{id}/helpers/{helper}",
     "/requests",
     "/requests/table",
     "/requests/cards",

@@ -95,11 +95,12 @@ const DATE = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
 /** What each `{name}` of a path accepts; `{trail...}` takes the rest of the path, whatever it is. */
 const PARAMS: Record<string, (value: string) => boolean> = {
   id: (v) => ID.test(v),
+  helper: (v) => ID.test(v),
   app: (v) => v.length <= 200 && APP_ID.test(v),
   date: (v) => DATE.test(v) && !Number.isNaN(Date.parse(`${v}T00:00:00Z`)),
 };
 
-type Params = { id: string; app: string; date: string; trail: string[] };
+type Params = { id: string; helper: string; app: string; date: string; trail: string[] };
 type Entry = { path: string; read: (p: Params, query: URLSearchParams) => Route };
 
 /** A section's name in an address: `githubApp` → `github-app`. */
@@ -254,7 +255,7 @@ function decodePart(part: string): string | null {
 
 function match(pattern: string, parts: readonly string[]): Params | null {
   const wanted = pattern.split("/").filter(Boolean);
-  const params: Params = { id: "", app: "", date: "", trail: [] };
+  const params: Params = { id: "", helper: "", app: "", date: "", trail: [] };
   for (const [i, want] of wanted.entries()) {
     if (want === "{trail...}") {
       const rest = parts.slice(i).map(decodePart);
@@ -264,7 +265,7 @@ function match(pattern: string, parts: readonly string[]): Params | null {
     }
     const part = parts[i];
     if (part === undefined) return null;
-    const name = /^\{(id|app|date)\}$/.exec(want)?.[1] as "id" | "app" | "date" | undefined;
+    const name = /^\{(id|helper|app|date)\}$/.exec(want)?.[1] as Exclude<keyof Params, "trail"> | undefined;
     if (!name) {
       if (part !== want) return null;
     } else {

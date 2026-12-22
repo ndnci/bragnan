@@ -1866,6 +1866,8 @@
     "more": "하나 늘리기",
     "lessOf": "하나 줄이기: {title}",
     "moreOf": "하나 늘리기: {title}",
+    "least": "최소: {n}",
+    "most": "최대: {n}",
     "savePdf": "인쇄 또는 PDF로 저장",
     "share": "공유",
     "sentShort": "전송되었습니다",

@@ -1866,6 +1866,8 @@
     "more": "One more",
     "lessOf": "One less: {title}",
     "moreOf": "One more: {title}",
+    "least": "Minimum: {n}",
+    "most": "Maximum: {n}",
     "savePdf": "Print or save as PDF",
     "share": "Share",
     "sentShort": "Sent",

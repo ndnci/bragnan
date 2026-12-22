@@ -8,6 +8,8 @@ export type RunPhase =
 
 export interface RunStep {
   id: string;
+  /** Its name in the program, as `web_search`. */
+  tool: string | null;
   title: string;
   status: string;
   summary: string | null;
@@ -150,7 +152,13 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
       const id = str(p.step_id);
       if (!id || p.kind === "model" || v.steps.some((s) => s.id === id)) return v;
       const title = str(p.title) ?? str(p.tool) ?? "";
-      return { ...v, steps: [...v.steps, { id, title, status: str(p.status) ?? "running", summary: null }] };
+      return {
+        ...v,
+        steps: [
+          ...v.steps,
+          { id, tool: str(p.tool) ?? null, title, status: str(p.status) ?? "running", summary: null },
+        ],
+      };
     }
     case "step.updated": {
       const id = str(p.step_id);

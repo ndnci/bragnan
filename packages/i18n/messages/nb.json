@@ -1866,6 +1866,8 @@
     "more": "Én til",
     "lessOf": "Én mindre: {title}",
     "moreOf": "Én til: {title}",
+    "least": "Minst: {n}",
+    "most": "Maks: {n}",
     "savePdf": "Skriv ut eller lagre som PDF",
     "share": "Del",
     "sentShort": "Sendt",
