@@ -1193,3 +1193,49 @@ async fn a_model_that_thought_too_long_to_answer_gets_more_room_once() {
     assert_eq!(r.error_code.as_deref(), Some("empty_response"));
     assert_eq!(w.models.hits("main"), 7);
 }
+
+#[tokio::test]
+async fn a_request_leaves_to_the_others_what_they_were_asked() {
+    let w = world(vec![("main", Box::new(|_, _| Say("Done.")))]).await;
+    w.provider("main").await;
+    let pizza = run_job(&w.db, w.me, "Order a pizza with bacon").await;
+    let hike = run_job(&w.db, w.me, "Three ideas for a hike near Annecy").await;
+    let none = CancellationToken::new();
+    // The one asked first starts last, as after an approval: the newer message is not its own.
+    w.execute(&hike, FIVE, &none).await;
+    w.execute(&pizza, FIVE, &none).await;
+    let (first, second) = (w.models.request("main", 0), w.models.request("main", 1));
+    assert!(first.contains("hike near Annecy"), "{first}");
+    assert!(
+        !first.contains("pizza") || first.contains("do not do it here"),
+        "a request still working is never this one's to do: {first}"
+    );
+    assert!(second.contains("pizza with bacon"), "{second}");
+    assert!(
+        !second.contains("hike near Annecy") && !second.contains("Done."),
+        "{second}"
+    );
+
+    // Answered, it is part of the conversation again.
+    let r = w.run("And what else?", FIVE).await;
+    assert_eq!(r.status, "succeeded", "{:?}", r.error_message);
+    let third = w.models.request("main", 2);
+    assert!(
+        third.contains("hike near Annecy") && !third.contains("do not do it here"),
+        "{third}"
+    );
+}
+
+#[tokio::test]
+async fn a_request_the_person_stopped_is_not_taken_up_by_the_next() {
+    let w = world(vec![("main", Box::new(|_, _| Say("Done.")))]).await;
+    w.provider("main").await;
+    let pizza = run_job(&w.db, w.me, "Order a pizza with bacon").await;
+    runs::cancel(&w.db, w.me, pizza.run_id).await.unwrap();
+    w.run("What time is it?", FIVE).await;
+    let asked = w.models.request("main", 0);
+    assert!(
+        !asked.contains("pizza") || asked.contains("the user stopped it"),
+        "{asked}"
+    );
+}
