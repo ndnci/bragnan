@@ -249,7 +249,7 @@
     "leaveBody": "Det du skrev sedan senaste sparandet går förlorat.",
     "leave": "Lämna",
     "changedTitle": "Denna fil har ändrats",
-    "changedBody": "En ny version har sparats sedan du öppnade den. Din version är ännu inte sparad: ta den nya, eller spara din som den senaste. Båda finns kvar i filens versioner.",
+    "changedBody": "En ny version har sparats sedan du öppnade den. Din är inte sparad än: ta den nya, eller spara din som den senaste. Båda finns kvar i filens versioner.",
     "takeTheirs": "Ta den nya",
     "saveMine": "Spara min"
   },

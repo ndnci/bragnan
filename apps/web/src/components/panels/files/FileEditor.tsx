@@ -148,8 +148,11 @@ function Editing({
     }
     const keep = () => keepDraft(file.id, { version: base, text });
     const timer = setTimeout(keep, 300);
+    // A reload or a closed tab runs no cleanup: what was typed since then is kept here.
+    window.addEventListener("pagehide", keep);
     return () => {
       clearTimeout(timer);
+      window.removeEventListener("pagehide", keep);
       keep();
     };
   }, [file.id, base, text, dirty]);

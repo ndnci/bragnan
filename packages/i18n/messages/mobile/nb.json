@@ -248,7 +248,7 @@
     "leaveTitle": "Forlate uten å lagre?",
     "leaveBody": "Det du skrev siden siste lagring går tapt.",
     "leave": "Forlat",
-    "changedTitle": "Denne filen har endret seg",
+    "changedTitle": "Denne filen er endret",
     "changedBody": "En ny versjon ble lagret siden du åpnet den. Din er ikke lagret ennå: ta den nye, eller lagre din som den nyeste. Begge forblir i filens versjoner.",
     "takeTheirs": "Ta den nye",
     "saveMine": "Lagre min"

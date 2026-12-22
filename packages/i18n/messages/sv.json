@@ -2822,7 +2822,7 @@
     "editor": {
       "edit": "Redigera",
       "newFile": "Ny textfil",
-      "nameHint": "Dess ändelse anger hur den redigeras: .txt eller .md för en text, .env, .json, .py… för kod. Utan en är det en .txt.",
+      "nameHint": "Dess ändelse avgör hur den redigeras: .txt eller .md för text, .env, .json, .py… för kod. Utan ändelse blir det en .txt.",
       "title": "Text för {name}",
       "close": "Tillbaka till filen",
       "save": "Spara",
@@ -2843,10 +2843,10 @@
       "nothingYet": "Det du skriver visas här.",
       "status": {
         "upToDate": "Allt är sparat",
-        "unsaved": "Inte sparat än",
+        "unsaved": "Ännu inte sparat",
         "saving": "Sparar…"
       },
-      "hint": "Ctrl eller ⌘ + S sparar. Tab indrag: tryck Escape först för att gå vidare med Tab.",
+      "hint": "Ctrl eller ⌘ + S sparar. Tab indenterar: tryck Escape först för att gå vidare med Tab.",
       "hintText": "Ctrl eller ⌘ + S sparar.",
       "place": "Rad {line}, kolumn {column}",
       "tooLarge": "Filer över {size} redigeras på en dator och laddas sedan upp igen som en ny version.",
@@ -7931,7 +7931,7 @@
       "mail_search": "Söker i din inkorg eller en annan mapp i din brevlåda, efter avsändare, ord eller datum, nyast först. Ger datum, avsändare och ämne för varje e-post; inget markeras som läst.",
       "mail_send": "Skickar ett nytt e-postmeddelande eller ett svar från ett av dina e-postkonton. Du ser varje meddelande och godkänner det innan det skickas.",
       "read_file": "Läser texten i en fil som är bifogad till ditt meddelande eller sparad i dina Filer, i flera delar när den är lång: textfiler, och texten i PDF-, Word-, Excel- och PowerPoint-filer samt e-postmeddelanden, extraherad på denna server i en egen process. Inte bilder, inte heller bilder från skannade sidor.",
-      "write_file": "Skriver en textfil i dina Filer (anteckningar, Markdown, kod, CSV, inställningar), eller ändrar en som finns där, helt eller några avsnitt. Varje ändring är en ny version: den föregående behålls och du kan gå tillbaka till den i Filer. Den ändrar aldrig en fil som du delat via en länk, en i papperskorgen eller en som ändrats sedan den lästes. Inte för PDF, kontorsdokument eller bilder.",
+      "write_file": "Skriver en textfil i dina Filer (anteckningar, Markdown, kod, CSV, inställningar), eller ändrar en som redan finns, helt eller delvis. Varje ändring är en ny version: den föregående behålls och du kan gå tillbaka till den i Filer. Den ändrar aldrig en fil som du delat via en länk, en i papperskorgen, eller en som ändrats sedan den lästes. Inte för PDF, Office-dokument eller bilder.",
       "recall": "Söker i det den kommer ihåg om dig och de dokument du har gett den, för att svara med vad du redan har berättat. Varje resultat kommer med sin källa.",
       "remember": "Behåller en bestående uppgift, preferens, beslut eller arbetssätt, om dig eller personer du känner. Ett nytt värde ersätter det gamla, till exempel en ny stad. Lösenord, kortnummer och andra hemligheter sparas aldrig här, och du kan rätta eller radera allt i Minne.",
       "run_code": "Kör ett kort program (Python, Node.js eller Bash) för att beräkna, konvertera eller analysera data. Det är isolerat: inget internet, ingen åtkomst till dina filer förutom de som ges till det, och inget sparas efteråt.",

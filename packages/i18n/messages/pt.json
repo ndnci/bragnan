@@ -1419,7 +1419,7 @@
       "provided": "Este cargo vem com o Bragnan e não pode ser alterado. Duplique-o.",
       "in_use": "Alguém tem este cargo, ou um convite em aberto o concede.",
       "at_once": "Já está em andamento o número máximo de solicitações permitido pelo seu cargo. Aguarde uma delas terminar.",
-      "changed": "Isso mudou desde que abriu."
+      "changed": "Isto mudou desde que o abriu."
     },
     "payload_too_large": "Isto é maior do que o permitido.",
     "demo": "Não faz parte da demonstração: no seu próprio Bragnan, isto funciona."
@@ -2822,37 +2822,37 @@
     "editor": {
       "edit": "Editar",
       "newFile": "Novo ficheiro de texto",
-      "nameHint": "A sua extensão diz como é editado: .txt ou .md para texto, .env, .json, .py… para código. Sem uma, é .txt.",
+      "nameHint": "A sua extensão indica como é editado: .txt ou .md para texto, .env, .json, .py… para código. Sem extensão, é um .txt.",
       "title": "Texto de {name}",
       "close": "Voltar ao ficheiro",
-      "save": "Salvar",
-      "saved": "Salvo como versão {version}",
-      "discard": "Desfazer as minhas alterações",
-      "discardConfirm": "Desfazer tudo escrito aqui desde o último salvamento? Isso não pode ser desfeito.",
-      "restored": "O que não salvou aqui está de volta.",
+      "save": "Guardar",
+      "saved": "Guardado como versão {version}",
+      "discard": "Anular as suas alterações",
+      "discardConfirm": "Anular tudo o que foi escrito aqui desde a última gravação? Isto não pode ser desfeito.",
+      "restored": "O que não tinha guardado aqui voltou.",
       "changedTitle": "Este ficheiro mudou desde que o abriu",
-      "changedText": "Outra pessoa, o seu assistente ou outro dispositivo salvou uma nova versão. Nada seu foi salvo ou perdido: pegue a versão deles ou salve a sua como a mais recente. Ambas permanecem nas versões do ficheiro.",
-      "takeTheirs": "Pegar a versão deles",
-      "saveMine": "Salvar a minha mesmo assim",
+      "changedText": "Outra pessoa, o seu assistente ou outro dispositivo guardou uma nova versão. Nada do que era seu foi guardado ou perdido: aceite a versão deles ou guarde a sua como a mais recente. Ambas permanecem nas versões do ficheiro.",
+      "takeTheirs": "Aceitar a versão deles",
+      "saveMine": "Guardar a minha mesmo assim",
       "show": {
         "label": "O que é mostrado",
         "write": "Texto",
         "both": "Lado a lado",
         "result": "Resultado"
       },
-      "nothingYet": "O que escreve aparece aqui.",
+      "nothingYet": "O que escrever aparece aqui.",
       "status": {
-        "upToDate": "Tudo está salvo",
-        "unsaved": "Ainda não salvo",
-        "saving": "Salvando…"
+        "upToDate": "Tudo está guardado",
+        "unsaved": "Ainda não guardado",
+        "saving": "A guardar…"
       },
-      "hint": "Ctrl ou ⌘ + S salva. Tab recua: pressione Escape primeiro para avançar com Tab.",
-      "hintText": "Ctrl ou ⌘ + S salva.",
+      "hint": "Ctrl ou ⌘ + S guarda. Tab indent: prima Escape primeiro para avançar com Tab.",
+      "hintText": "Ctrl ou ⌘ + S guarda.",
       "place": "Linha {line}, coluna {column}",
-      "tooLarge": "Ficheiros acima de {size} são editados num computador e depois enviados novamente como uma nova versão.",
-      "notUtf8": "Este ficheiro não está escrito em UTF-8. Editá-lo aqui o danificaria: transfira-o e depois envie a nova versão.",
+      "tooLarge": "Ficheiros com mais de {size} são editados num computador e depois carregados novamente como uma nova versão.",
+      "notUtf8": "Este ficheiro não está escrito em UTF-8. Editá-lo aqui iria danificá-lo: transfira-o e depois carregue a nova versão.",
       "notEditable": "Este ficheiro não pode ser editado aqui.",
-      "failed": "O ficheiro não pôde ser aberto. Volte e tente novamente."
+      "failed": "O ficheiro não pôde ser aberto. Volte atrás e tente novamente."
     },
     "emptyTrashAction": "Esvaziar a lixeira",
     "emptyTrashConfirm": "Eliminar tudo na lixeira permanentemente? Isto não pode ser desfeito.",
@@ -7931,7 +7931,7 @@
       "mail_search": "Pesquisa na sua caixa de entrada ou noutra pasta da sua caixa de correio, por remetente, palavras ou datas, do mais recente para o mais antigo. Mostra a data, o remetente e o assunto de cada e-mail; nada é marcado como lido.",
       "mail_send": "Envia um novo e-mail ou uma resposta a partir de uma das suas contas de e-mail. Vê cada mensagem e aprova-a antes de ser enviada.",
       "read_file": "Lê o texto de um ficheiro anexado à sua mensagem ou guardado nos seus Ficheiros, em várias partes quando é longo: ficheiros de texto e o texto de ficheiros PDF, Word, Excel e PowerPoint e e-mails, extraídos neste servidor num processo próprio. Não imagens, nem as imagens de páginas digitalizadas.",
-      "write_file": "Escreve um ficheiro de texto nos seus Ficheiros (notas, Markdown, código, CSV, configurações) ou altera um existente, inteiro ou algumas passagens. Cada alteração é uma nova versão: a anterior é mantida e pode voltar a ela em Ficheiros. Nunca altera um ficheiro que tenha partilhado por um link, um na lixeira ou um que mudou desde que foi lido. Não para PDF, documentos do Office ou imagens.",
+      "write_file": "Escreve um ficheiro de texto nos seus Ficheiros (notas, Markdown, código, CSV, definições) ou altera um que já lá está, total ou parcialmente. Cada alteração é uma nova versão: a anterior é mantida e pode voltar a ela em Ficheiros. Nunca altera um ficheiro que tenha partilhado por link, um no lixo ou um que tenha mudado desde que foi lido. Não é para PDF, documentos do Office ou imagens.",
       "recall": "Pesquisa o que se lembra sobre si e os documentos que lhe deu, para responder com o que já lhe disse. Cada resultado vem com a sua fonte.",
       "remember": "Guarda um facto duradouro, preferência, decisão ou modo de fazer as coisas, sobre si ou pessoas que conhece. Um novo valor substitui o antigo, como uma nova cidade. Palavras-passe, números de cartão e outros segredos nunca são guardados aqui, e pode corrigir ou apagar tudo em Memória.",
       "run_code": "Executa um pequeno programa (Python, Node.js ou Bash) para calcular, converter ou analisar dados. Está isolado: sem internet, sem acesso aos seus ficheiros exceto os que lhe são fornecidos, e nada é guardado depois.",

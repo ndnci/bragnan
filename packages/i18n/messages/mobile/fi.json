@@ -242,7 +242,7 @@
     "size": "{size} · {date}",
     "edit": "Muokkaa",
     "editNamed": "Muokkaa {name}",
-    "textOf": "Teksti: {name}",
+    "textOf": "Teksti {name}",
     "saved": "Tallennettu versiona {version}.",
     "notUtf8": "Tätä tiedostoa ei ole kirjoitettu UTF-8-muodossa: sen muokkaaminen täällä vahingoittaisi sitä.",
     "leaveTitle": "Poistu tallentamatta?",
