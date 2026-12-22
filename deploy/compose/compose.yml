@@ -193,6 +193,8 @@ x-server-env: &server-env
   BRAGNAN_OIDC_LINK_BY_EMAIL: ${BRAGNAN_OIDC_LINK_BY_EMAIL:-}
   BRAGNAN_OIDC_CREATE_ACCOUNTS: ${BRAGNAN_OIDC_CREATE_ACCOUNTS:-}
   BRAGNAN_OIDC_OWNER_SUBJECT: ${BRAGNAN_OIDC_OWNER_SUBJECT:-}
+  # The page where the hosting manages the instance's domains (ADR-0075); off without an address.
+  BRAGNAN_CLOUD_DOMAINS_URL: ${BRAGNAN_CLOUD_DOMAINS_URL:-}
   # Models supplied with the hosting (ADR-0050); off without an address.
   BRAGNAN_MANAGED_PROVIDER_URL: ${BRAGNAN_MANAGED_PROVIDER_URL:-}
   BRAGNAN_MANAGED_PROVIDER_KEY_FILE: ${BRAGNAN_MANAGED_PROVIDER_KEY_FILE:-}
@@ -347,7 +349,8 @@ services:
   # The code sandbox controller (ADR-0025). The only service that reaches the container engine,
   # which it uses for one thing: a locked-down, network-less container per run. It is reached
   # by the worker and the API on the internal network, with the token in secrets/sandbox.token.
-  # BRAGNAN_DOCKER_GID is the group owning the engine socket (`stat -c %g /var/run/docker.sock`).
+  # BRAGNAN_DOCKER_SOCKET is the engine's socket and BRAGNAN_DOCKER_GID the group owning it
+  # (`stat -c %g /var/run/docker.sock`; 0 with rootless Docker). install.sh finds both.
   # Runs get no network unless BRAGNAN_SANDBOX_EGRESS_ALLOW names hosts (ADR-0026): such a run
   # gets an internal network of its own whose only way out is the egress proxy in this service.
   sandbox:
@@ -395,7 +398,7 @@ services:
       RUST_LOG: ${RUST_LOG:-info}
     group_add: ["${BRAGNAN_DOCKER_GID:-999}"]
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
+      - ${BRAGNAN_DOCKER_SOCKET:-/var/run/docker.sock}:/var/run/docker.sock
       - ./secrets:/run/secrets/bragnan:ro
     healthcheck:
       test: ["CMD", "bragnan-sandbox", "check"]
@@ -510,7 +513,7 @@ services:
       BRAGNAN_LOG_FORMAT: json
       RUST_LOG: ${RUST_LOG:-info}
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
+      - ${BRAGNAN_DOCKER_SOCKET:-/var/run/docker.sock}:/var/run/docker.sock
       - ${BRAGNAN_INSTALL_DIR:-/opt/bragnan}:${BRAGNAN_INSTALL_DIR:-/opt/bragnan}
     # internal: the API; egress: the signed release list, read again before any update.
     networks: [internal, egress]

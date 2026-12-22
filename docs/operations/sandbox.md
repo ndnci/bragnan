@@ -60,6 +60,31 @@ docker run --rm --runtime=runsc hello-world             # check
 standard containers, which share the host's kernel; the health center keeps showing the **Code
 sandbox** check as a warning.
 
+## Docker without root
+
+With a rootless Docker, the engine's socket belongs to the person who runs it. The installer writes
+what the sandbox and the manager need to reach it in `.env`; by hand, that is:
+
+```bash
+BRAGNAN_DOCKER_SOCKET=/run/user/1000/docker.sock   # docker context inspect --format '{{.Endpoints.docker.Host}}'
+BRAGNAN_DOCKER_GID=0                               # its group as containers see it
+```
+
+The group is `0`, unless the machine has a group `docker`: it is then the number of that group
+(`getent group docker`).
+
+gVisor asks the system for a control group, which this Docker may not have, so the installer cannot
+register it. Install `runsc`, then write this in `~/.config/docker/daemon.json` and restart Docker
+(`systemctl --user restart docker`):
+
+```json
+{ "runtimes": { "runsc": { "path": "/usr/bin/runsc", "runtimeArgs": ["--ignore-cgroups"] } } }
+```
+
+Programs then have their own kernel, but the memory and processor limits of a run no longer apply:
+limit the whole Docker instead, in the systemd slice of the person who runs it (`MemoryMax=` and
+`CPUQuota=` of `user-1000.slice`).
+
 ## Turn it on on Coolify or Dokploy
 
 Their templates have the sandbox as an optional service. Install gVisor on the server with
