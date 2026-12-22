@@ -390,3 +390,92 @@ async fn one_person_never_takes_every_place() {
     shutdown.cancel();
     run.await.expect("worker");
 }
+
+/// Works until it is told to stop, or for good when it does not listen.
+struct Slow {
+    listens: bool,
+    started: Arc<AtomicUsize>,
+}
+
+impl Handler for Slow {
+    fn kind(&self) -> &'static str {
+        if self.listens { "listens" } else { "deaf" }
+    }
+    fn handle(&self, _job: ClaimedJob, ctx: JobContext) -> HandlerFuture {
+        let (listens, started) = (self.listens, self.started.clone());
+        Box::pin(async move {
+            started.fetch_add(1, Ordering::SeqCst);
+            if listens {
+                ctx.cancel.cancelled().await;
+                return Err(JobError::Retryable("stopped".into()));
+            }
+            std::future::pending::<()>().await;
+            Ok(())
+        })
+    }
+}
+
+#[tokio::test]
+async fn a_worker_that_stops_gives_its_jobs_back_whole() {
+    let queue = Queue::new(fresh_db().await);
+    let mut jobs = Vec::new();
+    for kind in ["listens", "deaf"] {
+        // A single attempt: an update must not be the one it spends.
+        let job = NewJob::new("slow", kind, json!({})).max_attempts(1);
+        jobs.push(queue.enqueue(job).await.expect("enqueue").id);
+    }
+    let started = Arc::new(AtomicUsize::new(0));
+    let slow = |listens| Slow {
+        listens,
+        started: started.clone(),
+    };
+    let cfg = WorkerConfig {
+        shutdown_grace: Duration::from_millis(50),
+        stop_grace: Duration::from_millis(200),
+        ..WorkerConfig::new("w", q("slow"))
+    };
+    let stop = CancellationToken::new();
+    let worker = Worker::new(queue.clone(), cfg)
+        .register(slow(true))
+        .register(slow(false));
+    let running = tokio::spawn(worker.run(stop.clone()));
+    until("both jobs run", async || started.load(Ordering::SeqCst) == 2).await;
+    stop.cancel();
+    tokio::time::timeout(Duration::from_secs(5), running)
+        .await
+        .expect("the worker stops even when a job does not listen")
+        .expect("worker");
+    for id in jobs {
+        assert_eq!(status(&queue, id).await, ("queued".into(), 0));
+    }
+}
+
+#[tokio::test]
+async fn nothing_starts_while_the_server_is_about_to_stop() {
+    let queue = Queue::new(fresh_db().await);
+    queue
+        .enqueue(NewJob::new("m", "k", json!({})))
+        .await
+        .expect("enqueue");
+    let say = async |until: &str| {
+        let sql = format!(
+            "INSERT INTO maintenance (kind, until) VALUES ('update', now() + interval '{until}')
+             ON CONFLICT (singleton) DO UPDATE SET until = EXCLUDED.until"
+        );
+        sqlx::query(sqlx::AssertSqlSafe(sql))
+            .execute(queue.db().system())
+            .await
+            .expect("maintenance");
+    };
+    say("10 minutes").await;
+    assert!(
+        queue
+            .claim("w", &q("m"), 1, 1000)
+            .await
+            .expect("claim")
+            .is_empty()
+    );
+    // It never came back to say that it was over: work starts again by itself.
+    say("-1 second").await;
+    assert_eq!(queue.claim("w", &q("m"), 1, 1000).await.expect("claim").len(), 1);
+}

@@ -8,7 +8,8 @@ anyone's data. ([ADR-0073](../architecture/adr/0073-team-use.md))
 ## Shared spaces and roles
 
 A shared space is made in **My Bragnan → People → New shared space**, and people join it with an
-invitation link. Each member has a role in the space:
+invitation, sent by email or as a link you give them. Your personal space is never in the list of an invitation:
+nobody else can join it. Each member has a role in the space:
 
 | Role | Can |
 |---|---|

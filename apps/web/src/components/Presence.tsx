@@ -45,6 +45,7 @@ import { useCurrentWorkspace } from "./WorkspaceIcon";
 import { Guide } from "./Guide";
 import { Header } from "./Header";
 import { PanelHost } from "./panels/PanelHost";
+import { ServerState } from "./ServerState";
 import { SubscriptionReturn } from "./panels/Subscriptions";
 import { PointerLight } from "./PointerLight";
 import { RadialMenu } from "./RadialMenu";
@@ -412,7 +413,7 @@ export function Presence({ opening }: { opening?: string }) {
     );
   }
 
-  const name = me.data.user.display_name.split(" ")[0];
+  const name = me.data.user.first_name;
   // Without a model it cannot answer: said at rest, in red, never over what it is doing.
   const unconfigured = !agent.ready && !agent.loading;
   const shown = shownPresence(presence, unconfigured);
@@ -582,6 +583,7 @@ export function Presence({ opening }: { opening?: string }) {
       />
       <PointerLight color={stateColor} />
       <PanelHost />
+      <ServerState />
       {onboardingOpen && <Onboarding />}
       <Guide />
     </>

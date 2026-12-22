@@ -91,11 +91,13 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | Hours a private conversation stays after its last message (`1`, `24`, `168` or `720`; `24` by default) | `BRAGNAN_PRIVATE_HOURS` |
 | Private conversations in the list beside the sphere until they are deleted (`on` or `off`; `on` by default) | `BRAGNAN_PRIVATE_LISTED` |
 | What the assistant does with what it learns (`mode`, `off`, `propose`, `apply` or `all`) | `BRAGNAN_LEARNING` |
-| Search on the web (`off`, `searxng`, `brave`, `tavily`, `exa` or `kagi`), the address of SearXNG, the key of the service | `BRAGNAN_WEB_SEARCH`, `BRAGNAN_SEARXNG_URL`, `BRAGNAN_WEB_SEARCH_API_KEY_FILE` |
+| Search on the web (`off`, `searxng`, `brave`, `tavily`, `exa`, `kagi`, `firecrawl`, `perplexity` or `serper`), the address of SearXNG, the key of the service | `BRAGNAN_WEB_SEARCH`, `BRAGNAN_SEARXNG_URL`, `BRAGNAN_WEB_SEARCH_API_KEY_FILE` |
 | Scientific papers (`on` or `off`), the contact address, the keys of OpenAlex and Semantic Scholar | `BRAGNAN_PAPERS`, `BRAGNAN_PAPERS_CONTACT`, `BRAGNAN_OPENALEX_API_KEY_FILE`, `BRAGNAN_SEMANTIC_SCHOLAR_API_KEY_FILE` |
 | Together AI, to train small models: key, the most for everyone over thirty days | `BRAGNAN_TOGETHER_API_KEY_FILE`, `BRAGNAN_TOGETHER_MONTHLY_USD` |
 | A LocalAI that trains small models: address, key | `BRAGNAN_TUNING_LOCALAI_URL`, `BRAGNAN_TUNING_LOCALAI_KEY_FILE` |
 | Versions offered | `BRAGNAN_UPDATE_CHANNEL` |
+| Updates that install themselves (`none`, `patch`, `minor` or `all`), the hour (`0` to `23`) | `BRAGNAN_AUTO_UPDATES`, `BRAGNAN_AUTO_UPDATE_HOUR` |
+| Which backups the manager keeps: how many, not older than in days, not more than in GB (`0`: no limit) | `BRAGNAN_BACKUP_KEEP`, `BRAGNAN_BACKUP_KEEP_DAYS`, `BRAGNAN_BACKUP_KEEP_GB` |
 
 A variable that holds the default value (`BRAGNAN_TRASH_DAYS=30`) counts as not set: older compose
 files passed one for every setting, and those installs can be set in the app too.

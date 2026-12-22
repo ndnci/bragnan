@@ -1,6 +1,7 @@
 //! Worker library: job handlers and the periodic maintenance scheduler.
 
 pub mod app_jobs;
+pub mod auto_updates;
 pub mod automation_jobs;
 pub mod calendar_jobs;
 pub mod chat_jobs;
@@ -221,6 +222,13 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
             .max_attempts(2);
         if let Err(e) = queue.enqueue(updates).await {
             tracing::warn!(error = %e, "could not schedule the update check");
+        }
+        // Updates that install themselves, at the hour chosen (ADR-0121).
+        let by_itself = NewJob::new(MAINTENANCE_QUEUE, auto_updates::AUTO_KIND, serde_json::json!({}))
+            .idempotency_key(format!("updates.auto:{}", now.unix_timestamp() / 600))
+            .max_attempts(1);
+        if let Err(e) = queue.enqueue(by_itself).await {
+            tracing::warn!(error = %e, "could not schedule the automatic update");
         }
         // The nightly backup, once a day (a no-op unless an administrator turned it on).
         if now.hour() == server_jobs::NIGHTLY_HOUR {

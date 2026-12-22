@@ -221,7 +221,6 @@
     "email": "E-poçt",
     "password": "Şifrə",
     "passwordHelp": "Ən azı {$passwordLength} simvol. Parol ifadəsi mükəmməldir.",
-    "displayName": "Adınız",
     "submit": "Nüsxəmi yarat",
     "alreadyInitialized": "Bu nüsxə artıq qurulub. Bunun əvəzinə daxil olun.",
     "goToLogin": "Daxil olmağa keçin",
@@ -317,7 +316,9 @@
     },
     "language": "Dil",
     "timezone": "Saat qurşağı",
-    "displayName": "Adınız",
+    "firstName": "Ad",
+    "lastName": "Soyad",
+    "lastNameOptional": "İstəyə bağlı",
     "replayGuide": "Tura başla",
     "sessionsIntro": "Hazırda hesabınıza daxil olan cihazlar.",
     "currentDevice": "Bu cihaz",
@@ -4039,7 +4040,7 @@
       "viewer": "İzləyici"
     },
     "invite": "Birini dəvət et",
-    "inviteIntro": "Bir keçid yaradın və onu şəxsə özünüz göndərin. Bu keçid bir dəfə işləyir, {$inviteDays} gün ərzində. Artıq burada hesabı olan biri onu Mənim Bragnan, İnsanlar bölməsindən qəbul edir.",
+    "inviteIntro": "Bragnan linki e-poçt vasitəsilə göndərir və ya siz həmin şəxsə özünüz verə bilərsiniz. Bu link {$inviteDays} gün ərzində bir dəfə işləyir. Artıq burada hesabı olan biri onu Mənim Bragnanım, İnsanlar bölməsindən qəbul edir.",
     "email": "Onların e-poçtu",
     "place": "Məkan",
     "role": "Rol",
@@ -4067,7 +4068,26 @@
       "viewer": "Bu məkandakıları görür, lakin dəyişə bilməz."
     },
     "accountRole": "Bu nümunədəki rol",
-    "accountRoleHelp": "Bu e-poçtun hələ hesabı yoxdursa. Artıq hesabı olan biri öz rolunu saxlayır."
+    "accountRoleHelp": "Bu e-poçtun hələ hesabı yoxdursa. Artıq hesabı olan biri öz rolunu saxlayır.",
+    "placeHelp": "Bunlar sizin idarə etdiyiniz paylaşılan məkanlardır. Şəxsi məkanınız onlardan biri deyil: o, yalnız sizə məxsusdur və heç kim ona qoşula bilməz.",
+    "sendEmail": "Linki onlara e-poçtla göndərin",
+    "sendEmailHelp": "Bu serverin gedən e-poçtundan, sizin dilinizdə. Siz də linki görürsünüz.",
+    "sendInvitation": "Dəvəti göndərin",
+    "emailSent": "Dəvət {email} ünvanına göndərildi.",
+    "emailNotSent": "E-poçt göndərilmədi",
+    "linkToo": "Siz həmçinin bu linki özünüz də verə bilərsiniz. Bir daha göstərilməyəcək.",
+    "sendAgain": "Yenidən göndərin",
+    "sendAgainHelp": "E-poçtla yeni link göndərir. Əvvəlki işləməyi dayandırır.",
+    "newLink": "Yeni link",
+    "newLinkFor": "{email} üçün yeni link",
+    "newLinkHelp": "Bragnan linkləri saxlamır, ona görə də bu linki bir daha göstərə bilməz. O, {$inviteDays} gün etibarlı olan başqa bir link yarada bilər. Əvvəlki işləməyi dayandırır.",
+    "newLinkMake": "Yeni link yaradın",
+    "whereTo": "Şəxsin qoşulduğu yer",
+    "expiresHelp": "Bu tarixdən sonra link artıq işləmir. Yeni link yenidən başlayır.",
+    "emailed": "{date} tarixində e-poçtla göndərildi",
+    "emailedHelp": "Bragnanın linki son dəfə göndərdiyi vaxt",
+    "notEmailed": "e-poçtla göndərilməyib",
+    "notEmailedHelp": "Link yalnız onu yaradan şəxsə göstərildi."
   },
   "invite": {
     "title": "Siz dəvət olunmusunuz",
@@ -4424,7 +4444,7 @@
     "rollbackRestore": "Bu versiya verilənlər bazasını birdəfəlik dəyişir: {version} versiyasına qayıtmaq üçün yaratdığınız ehtiyat nüsxəsini bərpa edin (make restore), sonra {version} versiyasını yenidən başladın.",
     "checkNowOff": "Əvvəlcə yoxlamaları aktiv edin.",
     "checksLabel": "Yeni versiyaları axtar",
-    "checksHelp": "Hər altı saatdan bir Bragnan imzalanmış buraxılış siyahısını oxuyur. Siz olmadan heç nə quraşdırılmır.",
+    "checksHelp": "Hər altı saatda, Bragnan imzalanmış buraxılış siyahısını oxuyur.",
     "availableMany": "Bragnan {version} mövcuddur, sizinkindən {count} versiya sonra. Hər birinin Dəyişiklik jurnalı nəyi dəyişdiyini deyir.",
     "noBundle": "Bu versiya yerləşdirmə fayllarını siyahıya almır: onu əl ilə yeniləyin.",
     "managerSilent": "Menecer cavab vermir. Onun konteynerinin işlədiyini yoxlayın.",
@@ -4474,6 +4494,13 @@
       "failed": "Son dəyişiklik işləmədi.",
       "confirm": "{platform} Bragnan {version} versiyasını yerləşdirəcək. Bu müddətdə Bragnan bir-iki dəqiqə dayanır.",
       "backupFirst": "Əvvəlcə platformanın öz ehtiyat nüsxələri ilə ehtiyat nüsxəsi yaradın: yeni versiya ilə verilənlər bazası dəyişir."
+    },
+    "auto": {
+      "next": "Bragnan {version} özünü {time} ({zone}) tarixində quraşdırır, əgər kimsə əvvəl etməzsə.",
+      "nothing": "Hələlik öz-özünə quraşdırılacaq heç nə yoxdur. Vaxt ilk administratorun saatından oxunur ({zone}).",
+      "needsManager": "Bu serverdə heç nə öz-özünə quraşdırılmır: menecer tələb olunur, bu quraşdırmada isə menecer yoxdur.",
+      "connectFirst": "Hələ heç nə quraşdırılmır: əvvəlcə Bragnanı platformasına qoşun.",
+      "failed": "Bragnan {version} özünü quraşdırmadı və bir daha cəhd edilmir. Siz hələ də Yenilə düyməsini basa bilərsiniz."
     }
   },
   "apps": {
@@ -6543,6 +6570,10 @@
     "later": "Daha sonra",
     "reopen": "Bu köməkçini yenidən Mənim Bragnan, Köməkçi bölməsindən aça bilərsiniz.",
     "open": "Quraşdırma köməkçisini işə salın",
+    "why": {
+      "search": "Bir şey axtarmaq üçün köməkçinizə axtarış xidməti lazımdır. SearXNG bu serverdə hesab və ya açar olmadan işləyir; digərləri isə birini tələb edir.",
+      "memory": "Köməkçiniz xatırladıqlarını sözlərinə görə tapır. Bu serverdə işləyən kiçik bir modellə, o, həm də mənaya görə tapır: “mənim ev sahibim” “mənzilin sahibini” tapır."
+    },
     "recommend": {
       "comfortable": {
         "title": "Yerli modellər bu serverə uyğundur",
@@ -7133,9 +7164,11 @@
   "server": {
     "open": "Quraşdırmaq üçün Serveri açın",
     "manager": {
-      "none": "Bu quraşdırmada menecer yoxdur: bu hissələrin hər biri Bragnan-ın quraşdırıldığı qovluqda (/opt/bragnan, başqa birini seçməmisinizsə) serverdə işlədilən bir əmr ilə əlavə olunur.",
+      "none": "Bragnan meneceri işə düşdükdən sonra bu hissələri düymələrlə quraşdıra və silə bilər. Meneceri əlavə etmək üçün bu əmri serverdə, Bragnanın quraşdırıldığı qovluqda işə salın (/opt/bragnan, başqa birini seçməmisinizsə). Hər bir hissənin də öz əmri var.",
       "silent": "Menecer cavab vermir. Onun konteynerinin bu əmrlə, serverdə, Bragnan-ın quraşdırıldığı qovluqda işlədiyini yoxlayın:",
-      "busy": "Başqa bir iş işləyir. Bitənə qədər gözləyin."
+      "busy": "Başqa bir iş işləyir. Bitənə qədər gözləyin.",
+      "needed": "Bu düymə meneceri tələb edir. Yuxarıdakı əmr onu əlavə edir.",
+      "notAnswering": "Bu düymə meneceri tələb edir, lakin o cavab vermir."
     },
     "parts": {
       "title": "İstəyə bağlı hissələr",
@@ -7146,6 +7179,7 @@
       "short": "Bu, boş olandan çoxdur: server yavaşlaya və ya digər xidmətləri dayandıra bilər.",
       "running": "İşləyir",
       "stopped": "Dayandırılıb",
+      "absent": "Quraşdırılmayıb",
       "install": "Quraşdır",
       "remove": "Sil",
       "antivirus": {
@@ -7189,7 +7223,9 @@
       },
       "search": {
         "name": "Axtarış mühərriki (SearXNG)",
-        "what": "Köməkçiyə bu serverdən vebi axtarmağa imkan verir, bir çox axtarış mühərriki vasitəsilə eyni anda, hesab və ya açar olmadan. İşə düşdükdən sonra, İdarəetmə, Qoşulmuş xidmətlər, Vebdə axtarış bölməsində SearXNG seçin.",
+        "what": "Köməkçiyə bu serverdən, eyni anda bir çox axtarış mühərriki vasitəsilə, hesab və ya açar olmadan internetdə axtarış etməyə imkan verir. İşə düşən kimi istifadə olunur, əgər Administrasiya, Qoşulmuş xidmətlər, İnternetdə axtarış bölməsində başqa bir xidmət seçilməyibsə.",
+        "here": "Bu serverdə SearXNG:",
+        "byHand": "SearXNG bu serverdə açar olmadan işləyə bilər. Onu quraşdırmaq üçün bu əmri Bragnan qovluğunda işə salın:",
         "removing": "Köməkçi artıq vebi axtarmayacaq, əgər Qoşulmuş xidmətlər başqa bir axtarış xidməti göstərməyibsə. Səhifələri oxumaq və elmi məqalələri axtarmaq davam edir."
       },
       "signal": {
@@ -7211,12 +7247,12 @@
       "failed": "Son cəhd uğursuz oldu, {time}.",
       "byHand": "Serverdə, Bragnan-ın quraşdırıldığı qovluqda:",
       "nightly": "Hər gecə ehtiyat nüsxə yarat",
-      "nightlyHelp": "Server vaxtı ilə saat 3:00-da. Hər bir ehtiyat nüsxə, gecəlik olsun ya olmasın, ən sonuncuları saxlayır və köhnələrini silir.",
+      "nightlyHelp": "Server vaxtı ilə saat 3:00-da.",
       "nightlyNeedsManager": "Menecer tələb edir, bu quraşdırmada yoxdur.",
       "byHost": "Hostum bu serverin ehtiyat nüsxəsini yaradır",
       "byHostHelp": "Sağlamlıq daha sonra ehtiyat nüsxə tələb etməyi dayandırır. Zaman-zaman bərpanı sınayın.",
       "what": "Ehtiyat nüsxə quraşdırmanın ehtiyat nüsxələr qovluğuna gedir. Bu vaxt Bragnan işləməyə davam edir.",
-      "nightlyKept": "Server vaxtı ilə saat 3:00-da. Hər bir ehtiyat nüsxə, gecəlik olsun ya olmasın, {count, plural, one {ən sonuncunu} other {# ən sonuncunu}} saxlayır və köhnələrini silir."
+      "kept": "İndi saxlanılır: {count, plural, one {son ehtiyat nüsxə} other {son # ehtiyat nüsxə}}{days, plural, =0 {} one {, # gündən köhnə deyil} other {, # gündən köhnə deyil}}{gb, plural, =0 {} other {, cəmi # GB-ə qədər}}."
     },
     "antivirus": {
       "title": "Antivirus ünvanı",
@@ -7251,12 +7287,38 @@
       "steps": {
         "preparing": "Hazırlanır…",
         "verifying": "İmzalanmış buraxılışı və onun fayllarını yoxlamaq",
+        "finishing": "Davam edən işin bitməsinə icazə verilir",
         "backing_up": "Ehtiyat nüsxə yaradılır",
         "downloading": "Yeni versiya endirilir",
         "starting": "Başladılır və cavab verdiyi yoxlanılır",
         "going_back": "Başlamadı: əvvəlki versiyaya qayıdılır"
       },
-      "mainDomain": "{domain} əsas domen et"
+      "mainDomain": "{domain} əsas domen et",
+      "restart": "Bragnanı yenidən başladın",
+      "reboot": "Serveri yenidən başladın"
+    },
+    "restart": {
+      "title": "Yenidən başlatma",
+      "intro": "Davam edən işlər əvvəlcə bitir, bitməyənlər isə sonradan davam edir.",
+      "restart": {
+        "name": "Bragnan",
+        "about": "Xidmətlərini dayandırır və yenidən başladır. İstifadəçilər təxminən bir dəqiqə gözləyir.",
+        "button": "Bragnanı yenidən başladın",
+        "what": "Bragnanın bütün xidmətləri dayanır və yenidən başlayır. İstifadəçilər təxminən bir dəqiqə gözləyir və səhifələri öz-özünə qayıdır."
+      },
+      "reboot": {
+        "name": "Server",
+        "about": "Bütün maşını, üzərində işləyən hər şeylə birlikdə yenidən başladır. Hər dəfə şifrəniz soruşulur.",
+        "button": "Serveri yenidən başladın",
+        "what": "Bütün maşın, üzərində işləyən hər şeylə birlikdə yenidən başlayır. Bragnan da onunla birlikdə, adətən bir neçə dəqiqə ərzində yenidən başlayır. Əgər başlamazsa, yalnız serverin və ya onun hostunun konsolu kömək edə bilər."
+      },
+      "nothingLost": "Heç nə itirilmir: davam edən işlərin bitməsi üçün iki dəqiqə var, qalan işlər isə Bragnan qayıtdıqdan sonra davam edir.",
+      "busy": "Başqa bir iş işləyir. Bitənə qədər gözləyin.",
+      "needsManager": "Menecer tələb olunur, bu quraşdırmada isə menecer yoxdur.",
+      "silent": "Menecer cavab vermir. Onun konteynerinin işlədiyini yoxlayın.",
+      "rootless": "Docker burada root olmadan işləyir: menecer maşını yenidən başlada bilməz. Bunu serverin konsolundan edin.",
+      "onPlatform": "Platformanız Bragnanı və serveri yenidən başladır: bunu orada edin.",
+      "byHand": "Serverdə, Bragnanın quraşdırıldığı qovluqda:"
     }
   },
   "avatar": {
@@ -7761,6 +7823,7 @@
       "instance_identity": "Nüsxənin kimliyini dəyişdi",
       "invitation_accepted": "Dəvəti qəbul etdi",
       "invitation_created": "Dəvət göndərdi",
+      "invitation_renewed": "Dəvət üçün yeni link yaradıldı",
       "invitation_revoked": "Dəvəti ləğv etdi",
       "knowledge_added": "Bilik bazasına sənəd əlavə etdi",
       "knowledge_removed": "Bilik bazasından sənədi çıxardı",
@@ -8640,7 +8703,7 @@
       "calendar_list_events": "Göstərdiyiniz təqvimlərin tədbirlərini iki tarix arasında oxuyur, standart olaraq növbəti {$calendarDays} gün: başlıq, saat qurşağınızdakı vaxtlar, yer və təqvim. Təkrarlanan tədbirlər hər tarixini göstərir.",
       "calendar_move_event": "Tədbiri başqa vaxta köçürür, son verməsəniz eyni uzunluqla. Təkrarlanan tədbir üçün bütün seriya köçür, Outlook-da yalnız həmin tarix köçür.",
       "call_api": "Onlayn xidmətə bir sorğu göndərir, orada bir şey oxumaq və ya dəyişmək üçün. Xidmət giriş və ya açar tələb edərsə, anbarınız onu özü əlavə edir: model onu heç vaxt görmür.",
-      "web_search": "Axtarış sözlərini və başqa heç nəyi administratorunuzun seçdiyi axtarış xidmətinə (SearXNG, Brave, Tavily, Exa və ya Kagi) göndərir və başlıqları, ünvanları və qısa çıxarışları qaytarır. Tapdıqları vebdən gəlir: Bragnan onu məlumat kimi qəbul edir, heç vaxt təlimat kimi deyil, və sonra göndərdikləri əvvəlcə sizdən soruşur.",
+      "web_search": "Axtarış sözlərini və başqa heç nəyi administratorunuzun seçdiyi axtarış xidmətinə (SearXNG, Brave, Tavily, Exa, Kagi, Firecrawl, Perplexity və ya Serper) göndərir və başlıqlar, ünvanlar və qısa çıxarışlar qaytarır. Tapdıqları internetdən gəlir: Bragnan onu məlumat kimi qəbul edir, heç vaxt təlimat kimi deyil və sonra göndərdikləri əvvəlcə sizdən soruşur.",
       "web_read": "İctimai https səhifəsini və ya vebdə olan PDF, Word, Excel və ya PowerPoint faylını, bu serverdən və brauzer olmadan oxuyur: daxil olma, klik və ya şəxsi ünvan tələb olunmur. Sorğu kənardan bir şey oxuduqdan sonra, öz nəticələrində göstərdiyi ünvanları soruşmadan açır; hər hansı digər ünvanı əvvəlcə sizdən soruşur, çünki ünvanın özü məlumatlarınızı kənara göndərə bilər. Rolunuzda veb brauzer tələb olunur.",
       "paper_search": "Axtarış sözlərini arXiv, Europe PMC (PubMed ilə), Crossref, OpenAlex və Semantic Scholar-a göndərir və başlıqları, müəllifləri, jurnalları, DOI-ları, xülasələri və mövcud olduqda pulsuz PDF-ləri qaytarır. Axtarışlar bütün instansiya üçün tənzimlənir, bu xidmətlərin tələb etdiyi kimi. Sözlərdən başqa heç bir məlumatınız göndərilmir.",
       "cancel_reminder": "Gələcək xatırlatmalarınızdan birini ləğv edir: gəlməyəcək və təkrarlanan birdəfəlik dayanır.",
@@ -9329,7 +9392,7 @@
       },
       "update_channel": {
         "name": "Təklif olunan versiyalar",
-        "about": "Beta versiyalar daha tez gəlir və hələ də problemləri ola bilər. Siz olmadan heç nə quraşdırılmır.",
+        "about": "Beta versiyaları daha tez gəlir və hələ də problemləri ola bilər.",
         "value_stable": "Sabit versiyalar",
         "value_beta": "Sabit və beta versiyalar"
       },
@@ -9403,21 +9466,33 @@
         "name": "Vebdə axtarış",
         "about": "Bragnan-ın interneti necə axtardığı. Axtarış xidməti olmadan, ona verilən ünvandakı səhifəni yenə də oxuya bilər.",
         "steps": [
-          "SearXNG açar tələb etmir və heç bir xərc tələb etmir: onu bu serverdə Server bölməsində quraşdırın, sonra burada seçin; və ya işlətdiyiniz birinin ünvanını verin.",
-          "Brave, Tavily, Exa və Kagi öz vebsaytlarından açar tələb edir və axtarılanları onlarla planınıza qarşı sayır.",
+          "SearXNG açar tələb etmir və heç bir xərc tələb etmir: onu bu serverdə İnternetdə axtarışın yanındakı düymə ilə quraşdırın, sonra dərhal istifadə olunur; və ya işlətdiyiniz birinin ünvanını verin.",
+          "Digər xidmətlər öz veb saytlarından açar tələb edir və axtarılanları onlarla olan planınıza qarşı sayır.",
           "Axtarılanlar həmin xidmətə gedir; tapılan səhifələr Bragnan tərəfindən bu serverdən oxunur."
         ],
         "service": "Axtarış xidməti",
         "service_off": "Heç biri",
+        "service_offHint": "Bragnan yalnız ona verilən ünvanlardakı səhifələri oxuyur.",
         "service_searxng": "SearXNG, bu serverdə və ya sizdə",
+        "service_searxngHint": "Açar və hesab yoxdur: bu serverdən digər axtarış mühərriklərini soruşur.",
         "service_brave": "Brave Search",
+        "service_braveHint": "Öz indeksi olan axtarış mühərriki. Açar tələb edir.",
         "service_tavily": "Tavily",
+        "service_tavilyHint": "Köməkçilər üçün hazırlanmışdır: nəticələr hər səhifənin faydalı hissəsi ilə gəlir. Açar tələb edir.",
         "service_exa": "Exa",
+        "service_exaHint": "Səhifələri sözlərinə görə deyil, mənaya görə tapır. Açar tələb edir.",
         "service_kagi": "Kagi",
+        "service_kagiHint": "Reklamsız axtarış mühərriki, istifadəçiləri tərəfindən ödənilir. Açar tələb edir.",
+        "service_firecrawl": "Firecrawl",
+        "service_firecrawlHint": "Axtarır, həmçinin oxunması çətin olan səhifələri oxuyur. Açar tələb edir.",
+        "service_perplexity": "Perplexity",
+        "service_perplexityHint": "Perplexity cavablarının arxasındakı nəticələr. Açar tələb edir.",
+        "service_serper": "Serper, Google nəticələri",
+        "service_serperHint": "Google-ın tapdıqları, Google olmayan bir xidmət vasitəsilə. Açar tələb edir.",
         "searxng_url": "SearXNG ünvanı",
-        "searxng_urlHint": "Boş: bu serverdə quraşdırılmış SearXNG, Server bölməsində. Başqa birinin JSON çıxışı aktiv edilməlidir.",
+        "searxng_urlHint": "Boş: bu serverdə quraşdırılmış SearXNG. Başqa biri üçün onun JSON çıxışı aktiv edilməlidir.",
         "api_key": "API açarı",
-        "api_keyHint": "Brave, Tavily, Exa və Kagi üçün. Xidmət dəyişdikdə yenidən soruşulur."
+        "api_keyHint": "Xidmətin veb saytından. Xidmət dəyişdikdə yenidən soruşulur."
       },
       "papers": {
         "name": "Elmi məqalələr",
@@ -9462,6 +9537,28 @@
         "server_urlHint": "Məsələn http://gpu.home:8080. Öz şəbəkənizdə ola bilər.",
         "api_key": "API açarı",
         "api_keyHint": "Yalnız bu LocalAI tələb edərsə."
+      },
+      "auto_updates": {
+        "name": "Öz-özünə quraşdırılan yeniləmələr",
+        "about": "Bragnan ehtiyat nüsxə yaradır, davam edən işlərin bitməsinə icazə verir, yeni versiyanı quraşdırır və cavab verməzsə geri qayıdır. Dəyişiklikləri diqqətinizi tələb edən versiya həmişə sizi gözləyir.",
+        "value": "Hansı versiyalar",
+        "value_none": "Heç biri",
+        "value_noneHint": "Hər yeniləmə kimsənin Yenilə düyməsini basmasını gözləyir.",
+        "value_patch": "Düzəlişlər",
+        "value_patchHint": "Tövsiyə olunur. Səhvlər və təhlükəsizlik, yeni heç nə yoxdur: 1.2.3-dən 1.2.4-ə.",
+        "value_minor": "Düzəlişlər və yeni xüsusiyyətlər",
+        "value_minorHint": "1.2.3-dən 1.3.0-a da.",
+        "value_all": "Bütün versiyalar",
+        "value_allHint": "1.2.3-dən 2.0.0-a da.",
+        "hour": "Hansı vaxtda",
+        "hourHint": "İlk administratorun saatına əsasən. Bragnan təxminən bir dəqiqə dayanır: heç kimin istifadə etmədiyi bir saat seçin."
+      },
+      "backups": {
+        "name": "Hansı ehtiyat nüsxələr saxlanılır",
+        "about": "Hər ehtiyat nüsxədən sonra, bu limitlərdən hər hansı birini aşan köhnə nüsxələr silinir. Sonuncu həmişə qalır. Bu, növbəti ehtiyat nüsxədən etibarən tətbiq olunur.",
+        "count": "Neçə ədəd",
+        "days": "Gün olaraq, köhnə deyil",
+        "gb": "GB olaraq, hamısı birlikdə, çox deyil"
       }
     },
     "amounts": {
@@ -9478,7 +9575,11 @@
     "models": {
       "title": "Model cavab vermədikdə",
       "intro": "Provayder bir müddət həddindən artıq yüklənmiş və ya əlçatmaz ola bilər. Onda Bragnan hər dəfə bir az daha çox gözləyərək yenidən cəhd edir və heç nə gəlməzsə, yerini başqa modelə verir. Şəxs bunu hər dəfə görür."
-    }
+    },
+    "updates": {
+      "title": "Yeniləmələr necə gəlir"
+    },
+    "recommended": "Tövsiyə olunur"
   },
   "licenses": {
     "common": "Ən çox istifadə olunan",
@@ -10019,6 +10120,27 @@
     "findFailed": "Axtarış tamamlana bilmədi.",
     "tokens": "{count, plural, one {# token} other {# token}} oxunub yazıldı, köməkçilər daxil olmaqla",
     "noCost": "Xərc məlum deyil: model pulsuzdur və ya Bragnanda qiyməti yoxdur."
+  },
+  "maintenance": {
+    "update": {
+      "soon": "Bragnan yenilənmək üzrədir. Davam edən işlər əvvəlcə bitir; indi göndərdiyiniz işlər dərhal sonra başlayır.",
+      "title": "Bragnan yenilənir",
+      "away": "Adətən bir-iki dəqiqə çəkir. Bu səhifə öz-özünə yeni versiya ilə qayıdır."
+    },
+    "restart": {
+      "soon": "Bragnan yenidən başlamaq üzrədir. Davam edən işlər əvvəlcə tamamlanır; indi göndərdikləriniz dərhal sonra başlayır.",
+      "title": "Bragnan yenidən başlayır",
+      "away": "Adətən təxminən bir dəqiqə çəkir. Bu səhifə öz-özünə qayıdır."
+    },
+    "reboot": {
+      "soon": "Server yenidən başlamaq üzrədir. Davam edən işlər əvvəlcə tamamlanır; indi göndərdikləriniz dərhal sonra başlayır.",
+      "title": "Server yenidən başlayır",
+      "away": "Adətən bir neçə dəqiqə çəkir. Bu səhifə öz-özünə qayıdır."
+    },
+    "kept": "Heç nə itmir: sorğularınız qaldığı yerdən davam edir və yazdığınız mesaj saxlanılır.",
+    "silent": "Bragnan cavab vermir. Bu səhifə cəhd etməyə davam edir və yazdığınız mesaj saxlanılır.",
+    "renewed": "Bragnan indi {version} versiyasındadır. Yazdığınızı tamamlayın, sonra səhifəni yenidən yükləyin.",
+    "reload": "Yenidən yükləyin"
   },
   "helpers": {
     "title": "Köməkçilər iş başında",

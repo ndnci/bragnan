@@ -3,6 +3,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { activityKeys } from "@/lib/api";
+import { LiveSource } from "@/lib/liveSource";
 
 const EVENTS = [
   "run.status",
@@ -23,7 +24,7 @@ export function useLiveRun(runId: string | null, live: boolean) {
   const qc = useQueryClient();
   useEffect(() => {
     if (!runId || !live) return;
-    const source = new EventSource(`/api/v1/runs/${runId}/events/stream`, { withCredentials: true });
+    const source = new LiveSource(`/api/v1/runs/${runId}/events/stream`, true);
     let timer: ReturnType<typeof setTimeout> | undefined;
     const refresh = () => {
       if (timer) return;

@@ -221,7 +221,6 @@
     "email": "E-posta",
     "password": "Parola",
     "passwordHelp": "En az {$passwordLength} karakter. Bir parola ifadesi idealdir.",
-    "displayName": "Adınız",
     "submit": "Örneğimi oluştur",
     "alreadyInitialized": "Bu örnek zaten kurulmuş. Bunun yerine giriş yapın.",
     "goToLogin": "Giriş yap",
@@ -317,7 +316,9 @@
     },
     "language": "Dil",
     "timezone": "Saat dilimi",
-    "displayName": "Adınız",
+    "firstName": "Ad",
+    "lastName": "Soyadı",
+    "lastNameOptional": "İsteğe bağlı",
     "replayGuide": "Turu başlat",
     "sessionsIntro": "Hesabınızda şu anda oturum açmış cihazlar.",
     "currentDevice": "Bu cihaz",
@@ -4039,7 +4040,7 @@
       "viewer": "İzleyici"
     },
     "invite": "Birini davet et",
-    "inviteIntro": "Bir bağlantı oluşturun ve kişiye kendiniz gönderin. Tek seferliktir, {$inviteDays} gün geçerlidir. Burada zaten hesabı olan biri, bunu Bragnan'ım, Kişiler bölümünden kabul eder.",
+    "inviteIntro": "Bragnan bağlantıyı e-posta ile gönderir veya siz kişiye kendiniz verirsiniz. Bir kez kullanılır, {$inviteDays} gün boyunca geçerlidir. Burada zaten hesabı olan biri, bunu My Bragnan, People bölümünden kabul eder.",
     "email": "E-postası",
     "place": "Alan",
     "role": "Rol",
@@ -4067,7 +4068,26 @@
       "viewer": "Bu alandaki içeriği görür ancak değiştiremez."
     },
     "accountRole": "Bu örnekteki rol",
-    "accountRoleHelp": "Bu e-postanın henüz bir hesabı yoksa. Zaten hesabı olan biri rolünü korur."
+    "accountRoleHelp": "Bu e-postanın henüz bir hesabı yoksa. Zaten hesabı olan biri rolünü korur.",
+    "placeHelp": "Bunlar sizin yönettiğiniz paylaşımlı alanlardır. Kişisel alanınız bunlardan biri değildir: o yalnızca size aittir ve kimse katılamaz.",
+    "sendEmail": "Onlara bağlantıyı e-posta ile gönderin",
+    "sendEmailHelp": "Bu sunucunun giden e-postasından, sizin dilinizde. Bağlantıyı siz de görürsünüz.",
+    "sendInvitation": "Davetiye gönderin",
+    "emailSent": "Davetiye {email} adresine gönderildi.",
+    "emailNotSent": "E-posta gönderilmedi",
+    "linkToo": "Bu bağlantıyı onlara kendiniz de verebilirsiniz. Bir daha gösterilmeyecek.",
+    "sendAgain": "Tekrar gönderin",
+    "sendAgainHelp": "E-posta ile yeni bir bağlantı gönderir. Önceki çalışmayı durdurur.",
+    "newLink": "Yeni bağlantı",
+    "newLinkFor": "{email} için yeni bağlantı",
+    "newLinkHelp": "Bragnan bağlantıları saklamaz, bu yüzden bunu tekrar gösteremez. {$inviteDays} gün geçerli olan yeni bir tane oluşturabilir. Önceki çalışmayı durdurur.",
+    "newLinkMake": "Yeni bir bağlantı oluşturun",
+    "whereTo": "Kişinin katıldığı yer",
+    "expiresHelp": "Bu tarihten sonra bağlantı artık çalışmaz. Yeni bir bağlantı sıfırdan başlar.",
+    "emailed": "{date} tarihinde e-posta ile gönderildi",
+    "emailedHelp": "Bragnan'ın bağlantıyı en son gönderdiği zaman",
+    "notEmailed": "e-posta ile gönderilmedi",
+    "notEmailedHelp": "Bağlantı yalnızca onu oluşturan kişiye gösterildi."
   },
   "invite": {
     "title": "Davet edildiniz",
@@ -4424,7 +4444,7 @@
     "rollbackRestore": "Bu sürüm, veritabanını kalıcı olarak değiştirir: {version} sürümüne geri dönmek için, aldığınız yedeği geri yükleyin (make restore), ardından {version} sürümünü tekrar başlatın.",
     "checkNowOff": "Önce kontrolleri açın.",
     "checksLabel": "Yeni sürümleri ara",
-    "checksHelp": "Her altı saatte bir, Bragnan imzalı sürüm listesini okur. Siz olmadan hiçbir şey yüklenmez.",
+    "checksHelp": "Bragnan, imzalı sürüm listesini her altı saatte bir okur.",
     "availableMany": "Bragnan {version} mevcut, sizinkinden {count} sürüm sonra. Her birinin Değişiklik Günlüğü, neyi değiştirdiğini söyler.",
     "noBundle": "Bu sürüm, dağıtım dosyalarını listelemiyor: elle güncelleyin.",
     "managerSilent": "Yönetici yanıt vermiyor. Kabının çalıştığını kontrol edin.",
@@ -4474,6 +4494,13 @@
       "failed": "Son değişiklik çalışmadı.",
       "confirm": "{platform}, Bragnan {version} sürümünü dağıtacak. Bu sırada Bragnan bir iki dakika durur.",
       "backupFirst": "Önce platformun kendi yedeklemeleriyle yedekleyin: veritabanı yeni sürümle değişir."
+    },
+    "auto": {
+      "next": "Bragnan {version}, {time} ({zone}) saatinde kendini yükler, eğer biri daha önce yapmazsa.",
+      "nothing": "Şu an için kendiliğinden yüklenecek bir şey yok. Saat, ilk yöneticinin saatinden okunur ({zone}).",
+      "needsManager": "Bu sunucuda hiçbir şey kendiliğinden yüklenmez: yönetici gerektirir, bu kurulumda yok.",
+      "connectFirst": "Henüz hiçbir şey kendiliğinden yüklenmiyor: önce Bragnan'ı platformuna bağlayın.",
+      "failed": "Bragnan {version} kendini yükleyemedi ve tekrar denenmiyor. Yine de Güncelle'ye basabilirsiniz."
     }
   },
   "apps": {
@@ -6543,6 +6570,10 @@
     "later": "Sonra",
     "reopen": "Bu asistanı Bragnan'ım, Asistan'dan tekrar açabilirsiniz.",
     "open": "Kurulum asistanını çalıştır",
+    "why": {
+      "search": "Bir şey aramak için asistanınızın bir arama hizmetine ihtiyacı vardır. SearXNG bu sunucuda hesap veya anahtar gerektirmeden çalışır; diğerleri bir anahtar ister.",
+      "memory": "Asistanınız hatırladıklarını kelimeleriyle bulur. Bu sunucuda çalışan küçük bir modelle anlam yoluyla da bulur: 'ev sahibim' ifadesi 'evin sahibi'ni bulur."
+    },
     "recommend": {
       "comfortable": {
         "title": "Yerel modeller bu sunucuya sığar",
@@ -7133,9 +7164,11 @@
   "server": {
     "open": "Yüklemek için Sunucuyu Aç",
     "manager": {
-      "none": "Bu kurulumda yönetici yok: bu parçaların her biri, sunucuda Bragnan'ın kurulduğu klasörde (/opt/bragnan, başka birini seçmediyseniz) çalıştırılan bir komutla eklenir.",
+      "none": "Bragnan, yöneticisi çalıştığında bu parçaları düğmelerle yükleyip kaldırabilir. Yöneticiyi eklemek için sunucuda, Bragnan'ın yüklendiği klasörde (/opt/bragnan, başka bir klasör seçmediyseniz) bu komutu çalıştırın. Her parçanın kendine ait bir komutu da vardır.",
       "silent": "Yönetici cevap vermiyor. Sunucuda, Bragnan'ın kurulduğu klasörde bu komutla konteynerinin çalıştığını kontrol edin:",
-      "busy": "Başka bir iş çalışıyor. Bitene kadar bekleyin."
+      "busy": "Başka bir iş çalışıyor. Bitene kadar bekleyin.",
+      "needed": "Bu düğme yönetici gerektirir. Yukarıdaki komut onu ekler.",
+      "notAnswering": "Bu düğme yönetici gerektirir, ancak yönetici cevap vermiyor."
     },
     "parts": {
       "title": "İsteğe bağlı parçalar",
@@ -7146,6 +7179,7 @@
       "short": "Bu, boş olandan daha fazla: sunucu yavaşlayabilir veya diğer hizmetleri durdurabilir.",
       "running": "Çalışıyor",
       "stopped": "Durduruldu",
+      "absent": "Yüklü değil",
       "install": "Yükle",
       "remove": "Kaldır",
       "antivirus": {
@@ -7189,7 +7223,9 @@
       },
       "search": {
         "name": "Arama motoru (SearXNG)",
-        "what": "Asistanın bu sunucudan, bir hesap veya anahtar olmadan, aynı anda birçok arama motoru üzerinden web'de arama yapmasını sağlar. Çalıştırdıktan sonra, Yönetim, Bağlı hizmetler, Web'de Ara bölümünde SearXNG'yi seçin.",
+        "what": "Asistanın bu sunucudan, birçok arama motorunu aynı anda kullanarak, hesap veya anahtar gerektirmeden web'de arama yapmasını sağlar. Çalıştığı anda kullanılır, ancak Yönetim, Bağlı hizmetler, Web'de Arama bölümünde başka bir hizmet seçilmişse kullanılmaz.",
+        "here": "Bu sunucudaki SearXNG:",
+        "byHand": "SearXNG bu sunucuda anahtar gerektirmeden çalışabilir. Yüklemek için Bragnan klasöründe şu komutu çalıştırın:",
         "removing": "Asistan artık web'de arama yapmayacak, ancak Bağlı hizmetler başka bir arama hizmeti belirtirse arama yapabilir. Sayfaları okuma ve bilimsel makaleleri arama devam eder."
       },
       "signal": {
@@ -7211,12 +7247,12 @@
       "failed": "Son deneme başarısız oldu, {time}.",
       "byHand": "Sunucuda, Bragnan'ın kurulduğu klasörde:",
       "nightly": "Her gece yedekle",
-      "nightlyHelp": "Sunucu saatine göre 3:00'te. Her yedekleme, gece veya gündüz, en son olanları tutar ve eskileri kaldırır.",
+      "nightlyHelp": "Saat 3:00'te, sunucu saatine göre.",
       "nightlyNeedsManager": "Yönetici gerektirir, bu kurulumda yok.",
       "byHost": "Sunucumu barındıran sağlayıcı yedekler",
       "byHostHelp": "Sağlık daha sonra yedek istemeyi durdurur. Zaman zaman bir geri yükleme testi yapın.",
       "what": "Yedek, kurulumun yedekler klasörüne gider. Bu sırada Bragnan çalışmaya devam eder.",
-      "nightlyKept": "Sunucu saatine göre 3:00'te. Her yedekleme, gece veya gündüz, {count, plural, one {en son olanı} other {# en son olanları}} tutar ve eskileri kaldırır."
+      "kept": "Şu an saklanan: {count, plural, one {son yedek} other {son # yedek}}{days, plural, =0 {} one {, # günden eski değil} other {, # günden eski değil}}{gb, plural, =0 {} other {, toplam # GB'a kadar}}."
     },
     "antivirus": {
       "title": "Antivirüs adresi",
@@ -7251,12 +7287,38 @@
       "steps": {
         "preparing": "Hazırlanıyor…",
         "verifying": "İmzalı sürüm ve dosyaları kontrol ediliyor",
+        "finishing": "Devam eden işlerin bitmesine izin veriliyor",
         "backing_up": "Yedekleniyor",
         "downloading": "Yeni sürüm indiriliyor",
         "starting": "Başlatılıyor ve yanıt verip vermediği kontrol ediliyor",
         "going_back": "Başlatılamadı: önceki sürüme geri dönülüyor"
       },
-      "mainDomain": "{domain} ana alan adı yap"
+      "mainDomain": "{domain} ana alan adı yap",
+      "restart": "Bragnan'ı yeniden başlat",
+      "reboot": "Sunucuyu yeniden başlat"
+    },
+    "restart": {
+      "title": "Yeniden Başlat",
+      "intro": "Devam eden işler önce biter, bitmeyenler daha sonra devam eder.",
+      "restart": {
+        "name": "Bragnan",
+        "about": "Hizmetlerini durdurur ve yeniden başlatır. Kullanıcılar yaklaşık bir dakika bekler.",
+        "button": "Bragnan'ı Yeniden Başlat",
+        "what": "Bragnan'ın tüm hizmetleri durur ve yeniden başlar. Kullanıcılar yaklaşık bir dakika bekler ve sayfaları kendiliğinden geri gelir."
+      },
+      "reboot": {
+        "name": "Sunucu",
+        "about": "Tüm makineyi, üzerinde çalışan her şeyle birlikte yeniden başlatır. Her seferinde şifreniz sorulur.",
+        "button": "Sunucuyu Yeniden Başlat",
+        "what": "Tüm makine, üzerinde çalışan diğer her şeyle birlikte yeniden başlar. Bragnan da onunla birlikte, genellikle birkaç dakika içinde yeniden başlar. Başlamazsa, yalnızca sunucunun veya ana bilgisayarının konsolu yardımcı olabilir."
+      },
+      "nothingLost": "Hiçbir şey kaybolmaz: devam eden işlerin bitmesi için iki dakikası vardır ve kalanlar Bragnan geri geldiğinde devam eder.",
+      "busy": "Başka bir iş çalışıyor. Bitene kadar bekleyin.",
+      "needsManager": "Yönetici gerektirir, bu kurulumda yok.",
+      "silent": "Yönetici yanıt vermiyor. Kabının çalıştığını kontrol edin.",
+      "rootless": "Docker burada root olmadan çalışıyor: yönetici makineyi yeniden başlatamayabilir. Bunu sunucunun konsolundan yapın.",
+      "onPlatform": "Platformunuz Bragnan'ı ve sunucuyu yeniden başlatır: bunu orada yapın.",
+      "byHand": "Sunucuda, Bragnan'ın kurulu olduğu klasörde:"
     }
   },
   "avatar": {
@@ -7761,6 +7823,7 @@
       "instance_identity": "Örneğin kimliği değiştirildi",
       "invitation_accepted": "Bir davet kabul edildi",
       "invitation_created": "Bir davet gönderildi",
+      "invitation_renewed": "Bir davetiye için yeni bir bağlantı oluşturuldu",
       "invitation_revoked": "Bir davet iptal edildi",
       "knowledge_added": "Bilgi tabanına bir belge eklendi",
       "knowledge_removed": "Bilgi tabanından bir belge kaldırıldı",
@@ -8640,7 +8703,7 @@
       "calendar_list_events": "Görüntülediğiniz takvimlerin iki tarih arasındaki etkinliklerini, varsayılan olarak önümüzdeki {$calendarDays} günü okur: başlık, saat diliminizdeki saatler, yer ve takvim. Tekrarlanan etkinlikler tarihlerinin her birini gösterir.",
       "calendar_move_event": "Bir etkinliği, bir bitiş vermediğiniz sürece aynı uzunlukta olacak şekilde başka bir zamana taşır. Tekrarlanan bir etkinlik için, Outlook dışında tüm seri taşınır; Outlook'ta yalnızca o tarih taşınır.",
       "call_api": "Çevrimiçi bir hizmete, orada bir şey okumak veya değiştirmek için bir istek gönderir. Hizmet bir giriş veya anahtar gerektirdiğinde, kasanız bunu kendi kendine ekler: model asla görmez.",
-      "web_search": "Arama sözcüklerini ve başka hiçbir şeyi, yöneticinizin seçtiği arama hizmetine (SearXNG, Brave, Tavily, Exa veya Kagi) gönderir ve başlıkları, adresleri ve kısa alıntıları geri verir. Buldukları web'den gelir: Bragnan bunu veri olarak ele alır, asla talimat olarak değil ve daha sonra gönderdiği şey önce size sorar.",
+      "web_search": "Arama sözcüklerini, başka hiçbir şeyi, yöneticinizin seçtiği arama hizmetine (SearXNG, Brave, Tavily, Exa, Kagi, Firecrawl, Perplexity veya Serper) gönderir ve başlıklar, adresler ve kısa alıntılar döndürür. Bulduğu şeyler web'den gelir: Bragnan bunları veri olarak işler, hiçbir zaman talimat olarak değil ve sonrasında gönderdiği şeyler için önce size sorar.",
       "web_read": "Bu sunucudan ve tarayıcı olmadan, herkese açık bir https sayfasını veya web'deki bir PDF, Word, Excel ya da PowerPoint dosyasını okur: oturum açma yok, tıklama yok, özel adres yok. Bir istek dışarıdan bir şey okuduğunda, yalnızca kendi sonuçlarının gösterdiği adresleri sormadan açar; diğer herhangi bir adres için önce size sorar, çünkü adresin kendisi verilerinizi dışarı gönderebilir. Rolünüzdeki web tarayıcısını gerektirir.",
       "paper_search": "Arama sözcüklerini arXiv, Europe PMC (PubMed ile birlikte), Crossref, OpenAlex ve Semantic Scholar'a gönderir; başlıkları, yazarları, dergileri, DOI'ları, özetleri ve varsa ücretsiz PDF'leri geri verir. Aramalar, bu hizmetlerin istediği gibi tüm sunucu için hız sınırlandırılmıştır. Sözcükler dışında hiçbir şeyiniz gönderilmez.",
       "cancel_reminder": "Gelecek hatırlatıcılarınızdan birini iptal eder: gelmez ve tekrarlanan bir hatırlatıcı kalıcı olarak durur.",
@@ -9329,7 +9392,7 @@
       },
       "update_channel": {
         "name": "Sunulan sürümler",
-        "about": "Beta sürümleri daha erken gelir ve hala sorunları olabilir. Siz olmadan hiçbir şey yüklenmez.",
+        "about": "Beta sürümleri daha erken gelir ve hala sorunları olabilir.",
         "value_stable": "Kararlı sürümler",
         "value_beta": "Kararlı ve beta sürümler"
       },
@@ -9403,21 +9466,33 @@
         "name": "Web'de ara",
         "about": "Bragnan'ın web'de nasıl arama yaptığı. Bir arama hizmeti olmadan, kendisine verilen bir adresteki sayfayı yine de okuyabilir.",
         "steps": [
-          "SearXNG anahtar gerektirmez ve ücretsizdir: bu sunucuya Sunucu bölümünde kurun, ardından burada seçin; veya çalıştırdığınız birinin adresini verin.",
-          "Brave, Tavily, Exa ve Kagi, web sitelerinden bir anahtar gerektirir ve arananları onlarla olan planınıza göre sayar.",
-          "Arananlar o hizmete gider; bulunan sayfalar Bragnan tarafından bu sunucudan okunur."
+          "SearXNG anahtar gerektirmez ve ücretsizdir: Web'de Arama'nın yanındaki düğmeyle bu sunucuya yükleyin, ardından hemen kullanılır; ya da çalıştırdığınız bir SearXNG'nin adresini verin.",
+          "Diğer hizmetler web sitelerinden bir anahtar gerektirir ve aramalarınızı onlarla olan planınıza göre sayar.",
+          "Aranan şeyler o hizmete gider; bulunan sayfalar Bragnan tarafından bu sunucudan okunur."
         ],
         "service": "Arama hizmeti",
         "service_off": "Hiçbiri",
+        "service_offHint": "Bragnan yalnızca kendisine verilen adreslerdeki sayfaları okur.",
         "service_searxng": "SearXNG, bu sunucuda veya sizinkinde",
+        "service_searxngHint": "Anahtar ve hesap yok: bu sunucudan diğer arama motorlarına sorar.",
         "service_brave": "Brave Search",
+        "service_braveHint": "Kendi dizini olan bir arama motoru. Anahtar gerektirir.",
         "service_tavily": "Tavily",
+        "service_tavilyHint": "Asistanlar için yapılmıştır: sonuçlar her sayfanın yararlı kısmıyla gelir. Anahtar gerektirir.",
         "service_exa": "Exa",
+        "service_exaHint": "Sayfaları sözcüklerinden değil anlamlarıyla bulur. Anahtar gerektirir.",
         "service_kagi": "Kagi",
+        "service_kagiHint": "Reklamsız, kullanıcıları tarafından ödenen bir arama motoru. Anahtar gerektirir.",
+        "service_firecrawl": "Firecrawl",
+        "service_firecrawlHint": "Arama yapar ve ayrıca okunması zor sayfaları okur. Anahtar gerektirir.",
+        "service_perplexity": "Perplexity",
+        "service_perplexityHint": "Perplexity'nin cevaplarının ardındaki sonuçlar. Anahtar gerektirir.",
+        "service_serper": "Serper, Google'ın sonuçları",
+        "service_serperHint": "Google'ın buldukları, Google olmayan bir hizmet aracılığıyla. Anahtar gerektirir.",
         "searxng_url": "SearXNG adresi",
-        "searxng_urlHint": "Boş: bu sunucuya Sunucu bölümünde kurulu SearXNG. Başka birinin JSON çıktısının açık olması gerekir.",
+        "searxng_urlHint": "Boş: bu sunucuya yüklenmiş SearXNG. Başka bir SearXNG için JSON çıktısının açık olması gerekir.",
         "api_key": "API anahtarı",
-        "api_keyHint": "Brave, Tavily, Exa ve Kagi için. Hizmet değiştiğinde tekrar sorulur."
+        "api_keyHint": "Hizmetin web sitesinden alınır. Hizmet değiştiğinde yeniden sorulur."
       },
       "papers": {
         "name": "Bilimsel makaleler",
@@ -9462,6 +9537,28 @@
         "server_urlHint": "Örneğin http://gpu.home:8080. Kendi ağınızda olabilir.",
         "api_key": "API anahtarı",
         "api_keyHint": "Yalnızca bu LocalAI bir anahtar isterse."
+      },
+      "auto_updates": {
+        "name": "Kendiliğinden yüklenen güncellemeler",
+        "about": "Bragnan yedek alır, devam eden işlerin bitmesine izin verir, yeni sürümü yükler ve yanıt vermezse geri döner. Değişiklikleri dikkatinizi gerektiren bir sürüm her zaman sizi bekler.",
+        "value": "Hangi sürümler",
+        "value_none": "Hiçbiri",
+        "value_noneHint": "Her güncelleme, birinin Güncelle'ye basmasını bekler.",
+        "value_patch": "Düzeltmeler",
+        "value_patchHint": "Önerilir. Hatalar ve güvenlik, yeni bir şey yok: 1.2.3'ten 1.2.4'e.",
+        "value_minor": "Düzeltmeler ve yeni özellikler",
+        "value_minorHint": "1.2.3'ten 1.3.0'a da.",
+        "value_all": "Tüm sürümler",
+        "value_allHint": "1.2.3'ten 2.0.0'a da.",
+        "hour": "Saat kaçta",
+        "hourHint": "İlk yöneticinin saatine göre. Bragnan yaklaşık bir dakika durur: kimsenin kullanmadığı bir saat seçin."
+      },
+      "backups": {
+        "name": "Hangi yedekler saklanır",
+        "about": "Her yedekten sonra, bu sınırların ötesindeki eski yedekler silinir. Son yedek her zaman kalır. Bir sonraki yedekten itibaren geçerlidir.",
+        "count": "Kaç tane",
+        "days": "Gün olarak, bundan eski değil",
+        "gb": "GB olarak, hepsi birlikte, bundan fazla değil"
       }
     },
     "amounts": {
@@ -9478,7 +9575,11 @@
     "models": {
       "title": "Bir model cevap vermediğinde",
       "intro": "Bir sağlayıcı bir süreliğine aşırı yüklenmiş veya ulaşılamaz olabilir. Bragnan bu durumda her seferinde biraz daha bekleyerek yeniden dener ve hiçbir şey gelmezse yerini başka bir modele bırakır. Kişi bunu her seferinde görür."
-    }
+    },
+    "updates": {
+      "title": "Güncellemeler nasıl gelir"
+    },
+    "recommended": "Önerilen"
   },
   "licenses": {
     "common": "En çok kullanılan",
@@ -10019,6 +10120,27 @@
     "findFailed": "Arama tamamlanamadı",
     "tokens": "{count, plural, one {# token} other {# token}} okundu ve yazıldı, yardımcılar dahil",
     "noCost": "Maliyet bilinmiyor: model ücretsiz veya Bragnan'da fiyatı yok."
+  },
+  "maintenance": {
+    "update": {
+      "soon": "Bragnan güncellenmek üzere. Devam eden işler önce biter; şimdi gönderdikleriniz hemen ardından başlar.",
+      "title": "Bragnan güncelleniyor",
+      "away": "Genellikle bir veya iki dakika sürer. Bu sayfa kendi kendine, yeni sürümle birlikte geri gelir."
+    },
+    "restart": {
+      "soon": "Bragnan yeniden başlamak üzere. Devam eden işlemler önce tamamlanır; şimdi gönderdikleriniz hemen ardından başlar.",
+      "title": "Bragnan yeniden başlıyor",
+      "away": "Genellikle yaklaşık bir dakika sürer. Bu sayfa kendi kendine geri gelir."
+    },
+    "reboot": {
+      "soon": "Sunucu yeniden başlamak üzere. Devam eden işlemler önce tamamlanır; şimdi gönderdikleriniz hemen ardından başlar.",
+      "title": "Sunucu yeniden başlıyor",
+      "away": "Genellikle birkaç dakika sürer. Bu sayfa kendi kendine geri gelir."
+    },
+    "kept": "Hiçbir şey kaybolmaz: istekleriniz kaldığı yerden devam eder ve yazmakta olduğunuz mesaj korunur.",
+    "silent": "Bragnan yanıt vermiyor. Bu sayfa denemeye devam eder ve yazmakta olduğunuz mesaj korunur.",
+    "renewed": "Bragnan artık {version} sürümünde. Yazdığınız şeyi bitirin, ardından sayfayı yeniden yükleyin.",
+    "reload": "Yeniden Yükle"
   },
   "helpers": {
     "title": "Çalışan Yardımcılar",

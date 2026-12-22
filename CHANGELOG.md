@@ -42,6 +42,26 @@ its Conventional Commits.
   `--private=blank` and `bragnan private`.
 - **Private mode**, in Memory, is now called **Remember nothing for now**: that is what it does, for the whole account. It now deletes the steps and the log of a request with its messages. The answer stayed in the log.
 
+### Your name
+- **First name and last name are apart.** Bragnan calls you by the first. Existing names are split at the first space, without losing
+  anything: correct yours in **My Bragnan → Profile** if needed. The last name is optional.
+
+### Updates
+- **Corrections install themselves at 3:00**, after a backup, where the Update button works. In **Administration → Updates**, choose
+  which versions and the time, or none. Instances that already exist are told a day before.
+- **Nothing under way is lost by an update or a restart.** What runs has time to finish, and the rest goes on afterwards
+  without having lost an attempt.
+- **Every page says what is going on**, waits, and comes back by itself on the new version. The message you were writing is kept.
+- **Restart Bragnan or the whole server** from **Administration → Server**.
+- **Backups are kept by number, age and total size**: choose the three in **Administration → Server**.
+
+### Invitations
+- **Bragnan sends the invitation by email**, when the server has an outgoing email. You still see the link, to give it yourself.
+- **Send again** and **New link**, beside each waiting invitation. A link could not be shown twice, so a lost one meant inviting the
+  person all over again.
+- Each waiting invitation says what the person joins, until when, and whether it was sent by email. The form says why your personal space is
+  not in the list, and takes you to a new shared space.
+
 ### Approvals
 - **Similar requests come together**: five pages to open make one card, to answer at once or one by one. They came one after the other,
   and Bragnan stopped at each.
@@ -92,6 +112,15 @@ its Conventional Commits.
 ### Voice
 - **Click the microphone and take your time**: it listens until you click Finish, pauses included. **Hold it** to speak only
   while you press. Conversation mode still ends at a pause.
+
+### Search
+- **Three more services for searching the web**: Firecrawl, Perplexity and Serper, with your key.
+- **The search engine is there from the start**: an install without questions brings SearXNG, which needs no account. With questions, the
+  installer still asks. `--no-search` leaves it out.
+- **Search in memories by meaning can be chosen in the installer**, which downloads its model in the background.
+- **The first steps in the browser ask for both**, when the installer did not.
+- Install or remove the search engine where you choose the service, in **Administration → Connected services**.
+- **The science kits chosen in the installer are installed** when the first account is made in the browser. They were forgotten.
 
 ### Settings of the server
 - **Search on the web asks only for what the chosen service needs**: no key field for SearXNG, and no service saved

@@ -7,6 +7,7 @@ use time::OffsetDateTime;
 use uuid::Uuid;
 
 use crate::avatar::Avatar;
+use crate::name::PersonName;
 use crate::preferences::{Preferences, PreferencesUpdate};
 use crate::roles::MyRole;
 use crate::validate;
@@ -24,7 +25,11 @@ pub struct Me {
 pub struct UserProfile {
     pub id: Uuid,
     pub email: String,
+    /// The whole name, kept in step by the database.
     pub display_name: String,
+    pub first_name: String,
+    /// Empty when they gave none.
+    pub last_name: String,
     pub locale: String,
     pub theme: String,
     pub timezone: String,
@@ -81,7 +86,7 @@ impl WorkspaceInfo {
 pub async fn me(db: &Db, scope: Scope) -> Result<Me, Error> {
     let mut tx = db.scoped(scope).await?;
     let user = sqlx::query_as::<_, UserProfile>(
-        "SELECT id, email::text AS email, display_name, locale, theme, timezone,
+        "SELECT id, email::text AS email, display_name, first_name, last_name, locale, theme, timezone,
                 EXISTS (SELECT 1 FROM user_totp t WHERE t.id = users.id AND t.confirmed_at IS NOT NULL) AS mfa_enabled,
                 password_hash IS NOT NULL AS has_password,
                 onboarding_done_at IS NOT NULL AS onboarding_done, preferences, avatar_drawn,
@@ -119,6 +124,9 @@ pub async fn me(db: &Db, scope: Scope) -> Result<Me, Error> {
 
 #[derive(Debug, Clone, Default)]
 pub struct ProfileUpdate {
+    pub first_name: Option<String>,
+    pub last_name: Option<String>,
+    /// The whole name, from a client that does not know the two others.
     pub display_name: Option<String>,
     pub locale: Option<String>,
     pub theme: Option<String>,
@@ -138,11 +146,15 @@ pub async fn preferences(tx: &mut Tx) -> Result<Preferences, Error> {
 }
 
 pub async fn update(db: &Db, scope: Scope, u: ProfileUpdate) -> Result<Me, Error> {
-    let display_name = u
-        .display_name
-        .as_deref()
-        .map(validate::display_name)
-        .transpose()?;
+    let whole = u.display_name.as_deref().map(PersonName::split).transpose()?;
+    let given = |one: Option<&str>, check: fn(&str) -> Result<String, Error>, of: fn(&PersonName) -> &str| {
+        Ok::<_, Error>(match one {
+            Some(one) => Some(check(one)?),
+            None => whole.as_ref().map(|w| of(w).to_owned()),
+        })
+    };
+    let first_name = given(u.first_name.as_deref(), validate::first_name, PersonName::first)?;
+    let last_name = given(u.last_name.as_deref(), validate::last_name, PersonName::last)?;
     let locale = u.locale.as_deref().map(validate::locale).transpose()?;
     let theme = u.theme.as_deref().map(validate::theme).transpose()?;
     let timezone = u.timezone.as_deref().map(validate::timezone).transpose()?;
@@ -150,7 +162,8 @@ pub async fn update(db: &Db, scope: Scope, u: ProfileUpdate) -> Result<Me, Error
 
     let mut tx = db.scoped(scope).await?;
     sqlx::query(
-        "UPDATE users SET display_name = coalesce($1, display_name), locale = coalesce($2, locale),
+        "UPDATE users SET first_name = coalesce($1, first_name), last_name = coalesce($7, last_name),
+                locale = coalesce($2, locale),
                 theme = coalesce($3, theme), timezone = coalesce($4, timezone),
                 onboarding_done_at = CASE WHEN $5::bool IS NULL THEN onboarding_done_at
                                           WHEN $5 THEN coalesce(onboarding_done_at, now()) ELSE NULL END,
@@ -158,12 +171,13 @@ pub async fn update(db: &Db, scope: Scope, u: ProfileUpdate) -> Result<Me, Error
                 updated_at = now()
          WHERE id = app_user()",
     )
-    .bind(display_name)
+    .bind(first_name)
     .bind(locale)
     .bind(theme)
     .bind(timezone)
     .bind(u.onboarding_done)
     .bind(u.preferences.map(sqlx::types::Json))
+    .bind(last_name)
     .execute(&mut *tx)
     .await
     .map_err(db_err)?;

@@ -221,7 +221,6 @@
     "email": "E-post",
     "password": "Passord",
     "passwordHelp": "Minst {$passwordLength} tegn. En passordfrase er perfekt.",
-    "displayName": "Ditt navn",
     "submit": "Opprett min instans",
     "alreadyInitialized": "Denne instansen er allerede satt opp. Logg inn i stedet.",
     "goToLogin": "Gå til innlogging",
@@ -317,7 +316,9 @@
     },
     "language": "Språk",
     "timezone": "Tidssone",
-    "displayName": "Ditt navn",
+    "firstName": "Fornavn",
+    "lastName": "Etternavn",
+    "lastNameOptional": "Valgfritt",
     "replayGuide": "Ta omvisningen",
     "sessionsIntro": "Enheter som for øyeblikket er pålogget kontoen din.",
     "currentDevice": "Denne enheten",
@@ -4039,7 +4040,7 @@
       "viewer": "Leser"
     },
     "invite": "Inviter noen",
-    "inviteIntro": "Opprett en lenke og send den til personen selv. Den fungerer én gang, i {$inviteDays} dager. Noen som allerede har en konto her, godtar den fra Min Bragnan, Personer.",
+    "inviteIntro": "Bragnan sender lenken på e-post, eller du gir den til personen selv. Den fungerer én gang, i {$inviteDays} dager. Noen som allerede har en konto her, godtar den fra Min Bragnan, Personer.",
     "email": "Deres e-post",
     "place": "Inn i",
     "role": "Rolle",
@@ -4067,7 +4068,26 @@
       "viewer": "Ser hva som er i denne plassen, men kan ikke endre det."
     },
     "accountRole": "Rolle på denne instansen",
-    "accountRoleHelp": "Hvis denne e-posten ikke har en konto ennå. Noen som allerede har en, beholder rollen sin."
+    "accountRoleHelp": "Hvis denne e-posten ikke har en konto ennå. Noen som allerede har en, beholder rollen sin.",
+    "placeHelp": "Dette er de delte områdene du administrerer. Ditt personlige område er ikke ett av dem: det er ditt alene, og ingen kan bli med.",
+    "sendEmail": "Send dem lenken på e-post",
+    "sendEmailHelp": "Fra denne serverens utgående e-post, på ditt språk. Du ser lenken også.",
+    "sendInvitation": "Send invitasjonen",
+    "emailSent": "Invitasjonen ble sendt til {email}.",
+    "emailNotSent": "E-posten ble ikke sendt",
+    "linkToo": "Du kan også gi dem denne lenken selv. Den vil ikke vises igjen.",
+    "sendAgain": "Send på nytt",
+    "sendAgainHelp": "Sender en ny lenke på e-post. Den forrige slutter å fungere.",
+    "newLink": "Ny lenke",
+    "newLinkFor": "Ny lenke for {email}",
+    "newLinkHelp": "Bragnan lagrer ikke lenker, så den kan ikke vise denne igjen. Den kan lage en ny, gyldig i {$inviteDays} dager. Den forrige slutter å fungere.",
+    "newLinkMake": "Lag en ny lenke",
+    "whereTo": "Hva personen blir med i",
+    "expiresHelp": "Etter denne datoen fungerer ikke lenken lenger. En ny lenke starter på nytt.",
+    "emailed": "sendt på e-post {date}",
+    "emailedHelp": "Siste gang Bragnan sendte lenken",
+    "notEmailed": "ikke sendt på e-post",
+    "notEmailedHelp": "Lenken ble bare vist til den som laget den."
   },
   "invite": {
     "title": "Du er invitert",
@@ -4424,7 +4444,7 @@
     "rollbackRestore": "Denne versjonen endrer databasen permanent: for å gå tilbake til {version}, gjenopprett sikkerhetskopien du tok (make restore), og start deretter {version} igjen.",
     "checkNowOff": "Slå på sjekkene først.",
     "checksLabel": "Se etter nye versjoner",
-    "checksHelp": "Hver sjette time leser Bragnan den signerte listen over utgivelser. Ingenting installeres uten deg.",
+    "checksHelp": "Hver sjette time leser Bragnan den signerte listen over utgivelser.",
     "availableMany": "Bragnan {version} er tilgjengelig, {count} versjoner etter din. Endringsloggen for hver enkelt sier hva den endrer.",
     "noBundle": "Denne versjonen lister ikke opp distribusjonsfilene: oppdater den manuelt.",
     "managerSilent": "Manageren svarer ikke. Sjekk at containeren kjører.",
@@ -4474,6 +4494,13 @@
       "failed": "Den siste endringen fungerte ikke.",
       "confirm": "{platform} vil deploye Bragnan {version}. Bragnan stopper i et minutt eller to i mellomtiden.",
       "backupFirst": "Sikkerhetskopier først med plattformens egne sikkerhetskopier: databasen endres med den nye versjonen."
+    },
+    "auto": {
+      "next": "Bragnan {version} installerer seg selv klokken {time} ({zone}), med mindre noen gjør det før.",
+      "nothing": "Ingenting å installere av seg selv for øyeblikket. Tiden leses fra klokken til den første administratoren ({zone}).",
+      "needsManager": "Ingenting installerer seg selv på denne serveren: det krever manageren, som denne installasjonen ikke har.",
+      "connectFirst": "Ingenting installerer seg selv ennå: koble Bragnan til plattformen først.",
+      "failed": "Bragnan {version} installerte seg ikke selv, og prøves ikke igjen. Du kan fortsatt trykke Oppdater."
     }
   },
   "apps": {
@@ -6543,6 +6570,10 @@
     "later": "Senere",
     "reopen": "Du kan åpne denne assistenten igjen fra Min Bragnan, Assistent.",
     "open": "Kjør oppsettsassistenten",
+    "why": {
+      "search": "For å slå opp ting trenger assistenten din en søketjeneste. SearXNG kjører på denne serveren, uten konto eller nøkkel; de andre krever en.",
+      "memory": "Assistenten din finner det den husker ved hjelp av ordene. Med en liten modell som kjører på denne serveren, finner den det også etter betydning: «utleieren min» finner «eieren av leiligheten»."
+    },
     "recommend": {
       "comfortable": {
         "title": "Lokale modeller passer på denne serveren",
@@ -7133,9 +7164,11 @@
   "server": {
     "open": "Åpne Server for å installere det",
     "manager": {
-      "none": "Denne installasjonen har ingen manager: hver av disse delene legges til med en kommando, kjørt på serveren i mappen der Bragnan ble installert (/opt/bragnan, med mindre du valgte en annen).",
+      "none": "Bragnan kan installere og avinstallere disse delene med knapper, når manageren kjører. For å legge til manageren, kjør denne kommandoen på serveren, i mappen der Bragnan ble installert (/opt/bragnan, med mindre du valgte en annen). Hver del har også sin egen kommando.",
       "silent": "Manageren svarer ikke. Sjekk at dens container kjører med denne kommandoen, på serveren, i mappen der Bragnan ble installert:",
-      "busy": "En annen jobb kjører. Vent til den er ferdig."
+      "busy": "En annen jobb kjører. Vent til den er ferdig.",
+      "needed": "Denne knappen trenger manageren. Kommandoen ovenfor legger den til.",
+      "notAnswering": "Denne knappen trenger manageren, som ikke svarer."
     },
     "parts": {
       "title": "Valgfrie deler",
@@ -7146,6 +7179,7 @@
       "short": "Det er mer enn det som er ledig: serveren kan bli treg, eller stoppe andre tjenester.",
       "running": "Kjører",
       "stopped": "Stoppet",
+      "absent": "Ikke installert",
       "install": "Installer",
       "remove": "Avinstaller",
       "antivirus": {
@@ -7189,7 +7223,9 @@
       },
       "search": {
         "name": "Søkemotor (SearXNG)",
-        "what": "Lar assistenten søke på nettet fra denne serveren, gjennom mange søkemotorer på en gang, uten konto eller nøkkel. Når den kjører, velg SearXNG under Administrasjon, Tilkoblede tjenester, Søk på nettet.",
+        "what": "Lar assistenten søke på nettet fra denne serveren, gjennom mange søkemotorer samtidig, uten konto eller nøkkel. Den brukes så snart den kjører, med mindre en annen tjeneste er valgt i Administrasjon, Tilkoblede tjenester, Søk på nettet.",
+        "here": "SearXNG på denne serveren:",
+        "byHand": "SearXNG kan kjøre på denne serveren, uten nøkkel. For å installere det, kjør denne kommandoen i Bragnans mappe:",
         "removing": "Assistenten vil ikke lenger søke på nettet, med mindre Tilkoblede tjenester oppgir en annen søketjeneste. Lesing av sider og søk i vitenskapelige artikler fortsetter."
       },
       "signal": {
@@ -7211,12 +7247,12 @@
       "failed": "Siste forsøk mislyktes, {time}.",
       "byHand": "På serveren, i mappen der Bragnan ble installert:",
       "nightly": "Sikkerhetskopier hver natt",
-      "nightlyHelp": "Kl. 3:00, servertid. Hver sikkerhetskopi, nattlig eller ikke, beholder de nyeste og fjerner eldre.",
+      "nightlyHelp": "Klokken 3:00, servertid.",
       "nightlyNeedsManager": "Krever manager, som denne installasjonen ikke har.",
       "byHost": "Vertstjeneren min sikkerhetskopierer denne tjeneren",
       "byHostHelp": "Helse slutter da å be om sikkerhetskopier. Test en gjenoppretting fra tid til annen.",
       "what": "Sikkerhetskopien går til sikkerhetskopimappen i installasjonen. Bragnan fortsetter å fungere i mellomtiden.",
-      "nightlyKept": "Kl. 3:00, servertid. Hver sikkerhetskopi, nattlig eller ikke, beholder {count, plural, one {den nyeste} other {# nyeste}} og fjerner eldre."
+      "kept": "Beholdt nå: {count, plural, one {siste sikkerhetskopi} other {siste # sikkerhetskopier}}{days, plural, =0 {} one {, ikke eldre enn # dag} other {, ikke eldre enn # dager}}{gb, plural, =0 {} other {, opptil # GB totalt}}."
     },
     "antivirus": {
       "title": "Antivirusadresse",
@@ -7251,12 +7287,38 @@
       "steps": {
         "preparing": "Forbereder…",
         "verifying": "Kontrollerer den signerte utgivelsen og dens filer",
+        "finishing": "Lar det som er i gang fullføre",
         "backing_up": "Sikkerhetskopierer",
         "downloading": "Laster ned den nye versjonen",
         "starting": "Starter den og kontrollerer at den svarer",
         "going_back": "Det startet ikke: går tilbake til forrige versjon"
       },
-      "mainDomain": "Gjør {domain} til hoveddomenet"
+      "mainDomain": "Gjør {domain} til hoveddomenet",
+      "restart": "Start Bragnan på nytt",
+      "reboot": "Start serveren på nytt"
+    },
+    "restart": {
+      "title": "Omstart",
+      "intro": "Det som er i gang fullfører først, og det som ikke kunne, fortsetter etterpå.",
+      "restart": {
+        "name": "Bragnan",
+        "about": "Stopper og starter tjenestene på nytt. Folk venter i omtrent ett minutt.",
+        "button": "Start Bragnan på nytt",
+        "what": "Alle tjenester i Bragnan stopper og starter på nytt. Folk venter i omtrent ett minutt, og siden deres kommer tilbake av seg selv."
+      },
+      "reboot": {
+        "name": "Serveren",
+        "about": "Starter hele maskinen på nytt, med alt som kjører på den. Passordet ditt blir spurt hver gang.",
+        "button": "Start serveren på nytt",
+        "what": "Hele maskinen starter på nytt, med alt annet som kjører på den. Bragnan starter igjen med den, vanligvis innen noen få minutter. Hvis det ikke gjør det, kan bare konsollen til serveren eller verten hjelpe."
+      },
+      "nothingLost": "Ingenting går tapt: det som er i gang har to minutter på å fullføre, og det som er igjen fortsetter når Bragnan er tilbake.",
+      "busy": "En annen jobb kjører. Vent til den er ferdig.",
+      "needsManager": "Trenger manageren, som denne installasjonen ikke har.",
+      "silent": "Manageren svarer ikke. Sjekk at beholderen dens kjører.",
+      "rootless": "Docker kjører uten root her: manageren kan kanskje ikke starte maskinen på nytt. Gjør det fra serverens konsoll.",
+      "onPlatform": "Plattformen din starter Bragnan og serveren på nytt: gjør det der.",
+      "byHand": "På serveren, i mappen der Bragnan ble installert:"
     }
   },
   "avatar": {
@@ -7761,6 +7823,7 @@
       "instance_identity": "Endret instansens identitet",
       "invitation_accepted": "Aksepterte en invitasjon",
       "invitation_created": "Sendte en invitasjon",
+      "invitation_renewed": "Lagde en ny lenke for en invitasjon",
       "invitation_revoked": "Tilbakekalte en invitasjon",
       "knowledge_added": "La til et dokument i en kunnskapsbase",
       "knowledge_removed": "Fjernet et dokument fra en kunnskapsbase",
@@ -8640,7 +8703,7 @@
       "calendar_list_events": "Leser hendelsene i kalenderne du viser mellom to datoer, de neste {$calendarDays} dagene som standard: tittel, tider i din tidssone, sted og kalender. Gjentakende hendelser viser hver av datoene deres.",
       "calendar_move_event": "Flytter en hendelse til et annet tidspunkt, med samme lengde med mindre du gir en slutt. For en hendelse som gjentas, flytter hele serien, bortsett fra i Outlook hvor bare den datoen gjør det.",
       "call_api": "Sender én forespørsel til en nettjeneste, for å lese noe der eller endre det. Når tjenesten trenger en pålogging eller en nøkkel, legger hvelvet ditt det til av seg selv: modellen ser det aldri.",
-      "web_search": "Sender søkeordene, og ingenting annet, til søketjenesten administratoren din valgte (SearXNG, Brave, Tavily, Exa eller Kagi), og returnerer titler, adresser og korte utdrag. Hva den finner kommer fra nettet: Bragnan behandler det som data, aldri som instruksjoner, og det den sender videre spør deg først.",
+      "web_search": "Sender søkeordene, og ingenting annet, til søketjenesten administratoren din valgte (SearXNG, Brave, Tavily, Exa, Kagi, Firecrawl, Perplexity eller Serper), og gir tilbake titler, adresser og korte utdrag. Det den finner kommer fra nettet: Bragnan behandler det som data, aldri som instruksjoner, og det den sender videre spør deg først.",
       "web_read": "Leser en offentlig https-side, eller en PDF-, Word-, Excel- eller PowerPoint-fil på nettet, fra denne serveren og uten nettleser: ingen pålogging, ingen klikk, ingen privat adresse. Når en forespørsel har lest noe utenfra, åpner den uten å spørre kun adressene som dens egne resultater viste; enhver annen adresse spør deg først, siden selve adressen kan sende dataene dine ut. Krever nettleseren i din rolle.",
       "paper_search": "Sender søkeordene til arXiv, Europe PMC (med PubMed), Crossref, OpenAlex og Semantic Scholar, og returnerer titler, forfattere, tidsskrifter, DOI-er, sammendrag og gratis PDF-er når de finnes. Søkene blir tempojustert for hele instansen, slik disse tjenestene krever. Ingenting av ditt blir sendt utover ordene.",
       "cancel_reminder": "Avbryter en av dine kommende påminnelser: den vil ikke komme, og en som gjentas stopper for godt.",
@@ -9329,7 +9392,7 @@
       },
       "update_channel": {
         "name": "Tilbudte versjoner",
-        "about": "Betaversjoner kommer tidligere og kan fortsatt ha problemer. Ingenting installeres uten deg.",
+        "about": "Betaversjoner kommer tidligere og kan fortsatt ha problemer.",
         "value_stable": "Stabile versjoner",
         "value_beta": "Stabile og betaversjoner"
       },
@@ -9403,21 +9466,33 @@
         "name": "Søk på nettet",
         "about": "Hvordan Bragnan søker på nettet. Uten en søketjeneste kan den fortsatt lese en side på en adresse den får oppgitt.",
         "steps": [
-          "SearXNG trenger ingen nøkkel og koster ingenting: installer den på denne serveren under Server, og velg den deretter her; eller oppgi adressen til en du kjører.",
-          "Brave, Tavily, Exa og Kagi trenger en nøkkel fra nettsiden deres, og teller det som søkes mot planen din hos dem.",
-          "Det som søkes sendes til den tjenesten; sidene som finnes, leses av Bragnan fra denne serveren."
+          "SearXNG trenger ingen nøkkel og koster ingenting: installer det på denne serveren med knappen ved siden av Søk på nettet, så brukes det umiddelbart; eller oppgi adressen til en du kjører.",
+          "De andre tjenestene trenger en nøkkel fra nettsiden deres, og teller det som søkes mot planen din hos dem.",
+          "Det som søkes går til den tjenesten; sidene som blir funnet leses av Bragnan fra denne serveren."
         ],
         "service": "Søketjeneste",
         "service_off": "Ingen",
+        "service_offHint": "Bragnan leser bare sider på adressene den får oppgitt.",
         "service_searxng": "SearXNG, på denne serveren eller din",
+        "service_searxngHint": "Ingen nøkkel og ingen konto: den spør andre søkemotorer fra denne serveren.",
         "service_brave": "Brave Search",
+        "service_braveHint": "En søkemotor med egen indeks. Trenger en nøkkel.",
         "service_tavily": "Tavily",
+        "service_tavilyHint": "Laget for assistenter: resultater kommer med den nyttige delen av hver side. Trenger en nøkkel.",
         "service_exa": "Exa",
+        "service_exaHint": "Finner sider etter betydning snarere enn etter ordene deres. Trenger en nøkkel.",
         "service_kagi": "Kagi",
+        "service_kagiHint": "En søkemotor uten annonser, betalt av brukerne. Trenger en nøkkel.",
+        "service_firecrawl": "Firecrawl",
+        "service_firecrawlHint": "Søker, og leser også sider som er vanskelige å lese. Trenger en nøkkel.",
+        "service_perplexity": "Perplexity",
+        "service_perplexityHint": "Resultatene bak svarene til Perplexity. Trenger en nøkkel.",
+        "service_serper": "Serper, resultatene fra Google",
+        "service_serperHint": "Det Google finner, gjennom en tjeneste som ikke er Google. Trenger en nøkkel.",
         "searxng_url": "Adresse til SearXNG",
-        "searxng_urlHint": "Tom: SearXNG installert på denne serveren, under Server. En annen krever at JSON-utdata er slått på.",
+        "searxng_urlHint": "Tom: SearXNG installert på denne serveren. En annen trenger JSON-utdata slått på.",
         "api_key": "API-nøkkel",
-        "api_keyHint": "For Brave, Tavily, Exa og Kagi. Spørres igjen når tjenesten endres."
+        "api_keyHint": "Fra tjenestens nettside. Spørres på nytt når tjenesten endres."
       },
       "papers": {
         "name": "Vitenskapelige artikler",
@@ -9462,6 +9537,28 @@
         "server_urlHint": "For eksempel http://gpu.home:8080. Den kan være på ditt eget nettverk.",
         "api_key": "API-nøkkel",
         "api_keyHint": "Bare hvis denne LocalAI ber om en."
+      },
+      "auto_updates": {
+        "name": "Oppdateringer som installerer seg selv",
+        "about": "Bragnan tar en sikkerhetskopi, lar det som er i gang fullføre, installerer den nye versjonen og går tilbake hvis den ikke svarer. En versjon hvis endringer trenger oppmerksomheten din, venter alltid på deg.",
+        "value": "Hvilke versjoner",
+        "value_none": "Ingen",
+        "value_noneHint": "Hver oppdatering venter på at noen trykker Oppdater.",
+        "value_patch": "Rettelser",
+        "value_patchHint": "Anbefalt. Feil og sikkerhet, ingenting nytt: fra 1.2.3 til 1.2.4.",
+        "value_minor": "Rettelser og nye funksjoner",
+        "value_minorHint": "Fra 1.2.3 til 1.3.0 også.",
+        "value_all": "Alle versjoner",
+        "value_allHint": "Fra 1.2.3 til 2.0.0 også.",
+        "hour": "Når på døgnet",
+        "hourHint": "På klokken til den første administratoren. Bragnan stopper i omtrent ett minutt: velg et tidspunkt når ingen bruker den."
+      },
+      "backups": {
+        "name": "Hvilke sikkerhetskopier som beholdes",
+        "about": "Etter hver sikkerhetskopi slettes de eldre som overskrider noen av disse grensene. Den siste blir alltid værende. Det gjelder fra neste sikkerhetskopi.",
+        "count": "Hvor mange",
+        "days": "Ikke eldre enn, i dager",
+        "gb": "Ikke mer enn, i GB, totalt"
       }
     },
     "amounts": {
@@ -9478,7 +9575,11 @@
     "models": {
       "title": "Når en modell ikke svarer",
       "intro": "En leverandør kan være overbelastet eller utilgjengelig et øyeblikk. Bragnan prøver da igjen, venter litt lenger hver gang, og lar en annen modell ta over hvis ingenting kommer. Personen ser det hver gang."
-    }
+    },
+    "updates": {
+      "title": "Hvordan oppdateringer kommer"
+    },
+    "recommended": "Anbefalt"
   },
   "licenses": {
     "common": "Mest brukt",
@@ -10019,6 +10120,27 @@
     "findFailed": "Søket kunne ikke fullføres",
     "tokens": "{count, plural, one {# token} other {# tokens}} lest og skrevet, hjelpere inkludert",
     "noCost": "Ingen kostnad er kjent: modellen er gratis, eller har ingen pris i Bragnan."
+  },
+  "maintenance": {
+    "update": {
+      "soon": "Bragnan er i ferd med å oppdatere. Det som er i gang fullfører først; det du sender nå starter rett etter.",
+      "title": "Bragnan oppdaterer",
+      "away": "Det tar vanligvis et minutt eller to. Denne siden kommer tilbake av seg selv, med den nye versjonen."
+    },
+    "restart": {
+      "soon": "Bragnan er i ferd med å starte på nytt. Det som er i gang, fullføres først; det du sender nå, starter rett etterpå.",
+      "title": "Bragnan starter på nytt",
+      "away": "Det tar vanligvis omtrent et minutt. Denne siden kommer tilbake av seg selv."
+    },
+    "reboot": {
+      "soon": "Serveren er i ferd med å starte på nytt. Det som er i gang, fullføres først; det du sender nå, starter rett etterpå.",
+      "title": "Serveren starter på nytt",
+      "away": "Det tar vanligvis noen minutter. Denne siden kommer tilbake av seg selv."
+    },
+    "kept": "Ingenting går tapt: forespørslene dine fortsetter der de var, og meldingen du skrev, blir bevart.",
+    "silent": "Bragnan svarer ikke. Denne siden fortsetter å prøve, og meldingen du skrev, blir bevart.",
+    "renewed": "Bragnan er nå på versjon {version}. Fullfør det du skrev, og last deretter siden på nytt.",
+    "reload": "Last på nytt"
   },
   "helpers": {
     "title": "Hjelpere på jobb",

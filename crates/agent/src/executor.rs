@@ -202,7 +202,8 @@ impl Handler for RunExecutor {
                     Ok(())
                 }
                 Err(e) => {
-                    if last_attempt {
+                    // Stopped with the worker, it goes on with the next one: this attempt does not count.
+                    if last_attempt && !ctx.cancel.is_cancelled() {
                         // Never leave a run "running" forever once the queue gives up.
                         let _ = runs::finish(
                             ctx.db(),
@@ -234,6 +235,8 @@ fn retry_db(e: sqlx::Error) -> JobError {
 
 struct PromptContext {
     display_name: String,
+    /// How to call them, when it is not the whole name.
+    first_name: String,
     locale: String,
     timezone: String,
     history: Vec<ChatMessage>,
@@ -264,8 +267,8 @@ async fn load_context(
         tracing::warn!(error = %e.message, "the shipped skills could not be brought up to date");
     }
     let mut tx = db.scoped(scope).await?;
-    let (display_name, locale, timezone): (String, String, String) =
-        sqlx::query_as("SELECT display_name, locale, timezone FROM users WHERE id = $1")
+    let (display_name, first_name, locale, timezone): (String, String, String, String) =
+        sqlx::query_as("SELECT display_name, first_name, locale, timezone FROM users WHERE id = $1")
             .bind(scope.user_id)
             .fetch_one(&mut *tx)
             .await
@@ -360,6 +363,7 @@ async fn load_context(
     }
     Ok(PromptContext {
         display_name,
+        first_name,
         locale,
         timezone,
         history,
@@ -491,10 +495,16 @@ fn system_prompt(c: &PromptContext, tools: bool, catalog: bool, off: &[Feature])
              Answer in the language the user writes in."
             .to_owned(),
         _ => format!(
-            "You are Bragnan, the personal AI of {}, running on their own Bragnan instance.\n\
+            "You are Bragnan, the personal AI of {}, running on their own Bragnan instance.{}\n\
              The user's time zone is {}.\n\
              Answer in {language} unless the user writes in another language or asks otherwise.",
-            c.display_name, c.timezone
+            c.display_name,
+            if c.first_name == c.display_name {
+                String::new()
+            } else {
+                format!(" Call them {}.", c.first_name)
+            },
+            c.timezone
         ),
     };
     let stable = format!(
@@ -4054,6 +4064,7 @@ mod tests {
             let p = system_prompt(
                 &PromptContext {
                     display_name: "Ada Lovelace".into(),
+                    first_name: "Ada".into(),
                     locale: "fr".into(),
                     timezone: "Europe/Paris".into(),
                     history: Vec::new(),

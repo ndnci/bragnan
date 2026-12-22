@@ -35,7 +35,8 @@ It asks what it needs on the terminal, even when piped:
    is stopped, and later to install `age` for encrypted backups. Nothing is installed without a
    yes, or `--install-deps`.
 3. **The optional parts**: the [code sandbox](sandbox.md), the [search engine](web-search.md) of the
-   assistant, [models that run on this server](local-models.md), how much the assistant does
+   assistant, the [model that searches memories by meaning](local-embeddings.md), [models that run on this
+   server](local-models.md), how much the assistant does
    [without asking](../guide/autonomy.md) and the [science kits](kits.md). Each can be added or changed later.
 4. **The first administrator**, by default: email, name and a password typed without echo.
    Answer no to get a one-time setup link and create the account in the browser instead.
@@ -51,6 +52,9 @@ curl -fsSL @INSTALL_URL@ |
   sudo bash -s -- --domain bragnan.example.org --install-deps --yes \
     --admin-email you@example.org --admin-name "Your name" --admin-password-file /root/bragnan-password
 ```
+
+With `--yes`, a first install takes the search engine, which needs no account; `--no-search` leaves it out. The model of
+memory search is a download of about 118 MB: it only comes with `--memory-search`.
 
 ::: details Check before you run (recommended for a production server)
 Each release publishes `install.sh`, the deployment files `bragnan-deploy-<version>.tar.gz` and
@@ -180,7 +184,9 @@ browser. That link is the only secret it shows. It works once and expires;
 terminal, `--admin-email` and `--admin-password-file` (the password on the file's first line)
 create the account; a password the policy refuses is reported, and the link is printed instead.
 `bragnan admin create` does the same from the server's console:
-`docker compose exec api bragnan admin create --email you@example.org --name "Your name"`.
+`docker compose exec api bragnan admin create --email you@example.org --name "Your name"`. The first word of the
+name is their first name and the rest their last name; for a first name of several words, give `--first-name` and
+`--last-name` instead.
 
 **Keep a copy of `secrets/master.key` somewhere else.** Every password and key people store in
 Bragnan is encrypted with it. Encrypted backups include it; plain backups do not.
@@ -241,8 +247,11 @@ file of recipients works too). Keep the matching identity away from the machine:
 and a backup has everything. Without a recipient, backups are plain, leave the master key out,
 and say so.
 
-Retention: the newest 7 are kept (`BACKUP_KEEP`, or `--keep`); older ones are listed, and
-removed only with `--prune`. Run it on a schedule, for example in root's crontab:
+Retention: the newest 7 are kept (`BACKUP_KEEP`, or `--keep`). Two more limits can be added: an age
+in days (`BACKUP_KEEP_DAYS`, or `--keep-days`) and a total size in GB (`BACKUP_KEEP_GB`, or
+`--keep-gb`); `0` is no limit, and the last backup always stays. The ones beyond a limit are listed, and
+removed only with `--prune`. With the [manager](manager.md), all three are in **Administration →
+Server**. Run it on a schedule, for example in root's crontab:
 
 ```text
 15 3 * * * /opt/bragnan/install.sh backup --yes --prune >> /var/log/bragnan-backup.log 2>&1

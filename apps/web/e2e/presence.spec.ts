@@ -86,7 +86,8 @@ test("first run: setup link creates the administrator", async () => {
   await expect(page.getByRole("heading", { name: "Welcome to Bragnan" })).toBeVisible();
   await expect(page.getByText("Open your setup link")).toBeVisible();
   const fillIn = async () => {
-    await page.getByRole("textbox", { name: "Your name", exact: true }).fill("Ada Lovelace");
+    await page.getByRole("textbox", { name: "First name" }).fill("Ada");
+    await page.getByRole("textbox", { name: "Last name" }).fill("Lovelace");
     await page.getByRole("textbox", { name: "Email", exact: true }).fill(email);
     await page.getByRole("textbox", { name: "Password", exact: true }).fill(password);
   };
@@ -404,7 +405,9 @@ test("tools: a sensitive action waits for approval, then runs; rules live in Per
   const card = page.getByTestId("approval-card");
   await expect(card).toBeVisible({ timeout: 30_000 });
   await expect(card).toContainText("Allow: Delete a task?");
-  await expect(card).toContainText(`"id":"${draft}"`);
+  // What it is about in plain words, not its raw id.
+  await expect(card).toContainText("Old draft");
+  await expect(card).not.toContainText(draft);
   await expect(page.getByText("Waiting for your confirmation")).toBeVisible();
   // The bell counts what waits for an answer, and opens the inbox, where it can be answered too.
   const badge = page.getByRole("button", { name: /^Notifications/ });
@@ -2754,7 +2757,7 @@ test("people: a shared space, an invitation link, a new account and roles", asyn
   const invite = dialog.getByRole("form", { name: "Invite someone" });
   await invite.getByRole("textbox", { name: "Their email" }).fill("byron@example.test");
   await invite.getByRole("button", { name: "Create invitation link" }).click();
-  const link = (await dialog.getByTestId("invitation-link").textContent()) ?? "";
+  let link = (await dialog.getByTestId("invitation-link").textContent()) ?? "";
   expect(link).toContain("/invite#token=bgi_");
   await expect(dialog.getByRole("list").filter({ hasText: "byron@example.test" })).toBeVisible();
   await page.mouse.move(0, 0);
@@ -2765,6 +2768,17 @@ test("people: a shared space, an invitation link, a new account and roles", asyn
 
   await dialog.getByRole("button", { name: "Done", exact: true }).click();
 
+  // This server sends no email: the button says so. Another link takes the place of the first one.
+  const waiting = dialog.getByRole("listitem").filter({ hasText: "byron@example.test" });
+  await expect(waiting).toContainText("Lovelace family, Member");
+  await expect(waiting).toContainText("not sent by email");
+  await expect(waiting.getByRole("button", { name: "Send again" })).toBeDisabled();
+  await waiting.getByRole("button", { name: "New link" }).click();
+  await dialog.getByRole("button", { name: "Make a new link" }).click();
+  await expect(dialog.getByTestId("invitation-link")).not.toHaveText(link);
+  link = (await dialog.getByTestId("invitation-link").textContent()) ?? "";
+  await dialog.getByRole("button", { name: "Done", exact: true }).click();
+
   // The invited person opens the link in their own browser and creates an account.
   const other = await (await browser.newContext()).newPage();
   await other.goto(new URL(link).pathname + new URL(link).hash);
@@ -2772,7 +2786,8 @@ test("people: a shared space, an invitation link, a new account and roles", asyn
   await expect(other.getByText("Ada Lovelace invites you to join Lovelace family as Member.")).toBeVisible();
   await expect(other).not.toHaveURL(/token=/);
   await expect(other.getByRole("textbox", { name: "Email" })).toHaveValue("byron@example.test");
-  await other.getByRole("textbox", { name: "Your name", exact: true }).fill("Lord Byron");
+  await other.getByRole("textbox", { name: "First name" }).fill("Lord");
+  await other.getByRole("textbox", { name: "Last name" }).fill("Byron");
   await other.getByRole("textbox", { name: "Password", exact: true }).fill("a long passphrase for the poet");
   await other.screenshot({ path: "e2e/.results/invite.png" });
   await other.getByRole("button", { name: "Create my account" }).click();

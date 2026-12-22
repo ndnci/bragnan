@@ -1,7 +1,22 @@
 "use client";
 
-import { Alert, Button, Loader, SegmentedControl, TextInput, Tooltip } from "@mantine/core";
-import { IconCopy, IconLogout2, IconPencil, IconPlus, IconUserPlus, IconX } from "@tabler/icons-react";
+import { Alert, Anchor, Button, Checkbox, Loader, SegmentedControl, TextInput, Tooltip } from "@mantine/core";
+import {
+  IconClock,
+  IconCopy,
+  IconLink,
+  IconLogout2,
+  IconMail,
+  IconMailCheck,
+  IconMailForward,
+  IconPencil,
+  IconPlus,
+  IconRefresh,
+  IconUser,
+  IconUserPlus,
+  IconUsersGroup,
+  IconX,
+} from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
 import { can } from "@/lib/access";
@@ -11,7 +26,9 @@ import {
   useCreateWorkspace,
   useMe,
   useMyInvitations,
+  useNotificationSettings,
   useRemoveMember,
+  useRenewInvitation,
   useRevokeInvitation,
   useRoles,
   useSentInvitations,
@@ -21,9 +38,10 @@ import {
   type NewInvitation,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
+import { useUi } from "@/lib/store";
 import { canManage as manages, type WorkspaceLook } from "@/lib/workspaces";
 import { Avatar } from "../Avatar";
-import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
+import { DisabledReason, Fact, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { WorkspaceModelChoice } from "./ModelChoiceSettings";
 import { WorkspaceIcon, useWorkspaceLabel } from "../WorkspaceIcon";
@@ -43,14 +61,26 @@ type Workspace = WorkspaceLook;
  */
 export function PeopleSettings() {
   const { data: me } = useMe();
+  const [creating, setCreating] = useState(false);
   if (!me) return <PanelSkeleton />;
   const shared = me.workspaces.filter((w) => w.kind !== "personal");
   const personal = me.workspaces.find((w) => w.kind === "personal");
   return (
     <div className="flex flex-col gap-4">
       <ForMe />
-      <Spaces personal={personal} shared={shared} me={me.user.id} />
-      <Invitations shared={shared.filter(manages)} instanceAdmin={can(me.role, "people")} />
+      <Spaces
+        personal={personal}
+        shared={shared}
+        me={me.user.id}
+        creating={creating}
+        setCreating={setCreating}
+      />
+      <Invitations
+        shared={shared.filter(manages)}
+        instanceAdmin={can(me.role, "people")}
+        setsUpEmail={can(me.role, "connections")}
+        onNewSpace={() => setCreating(true)}
+      />
     </div>
   );
 }
@@ -113,9 +143,20 @@ function ForMe() {
   );
 }
 
-function Spaces({ personal, shared, me }: { personal?: Workspace; shared: Workspace[]; me: string }) {
+function Spaces({
+  personal,
+  shared,
+  me,
+  creating,
+  setCreating,
+}: {
+  personal?: Workspace;
+  shared: Workspace[];
+  me: string;
+  creating: boolean;
+  setCreating: (creating: boolean) => void;
+}) {
   const t = useTranslations("people");
-  const [creating, setCreating] = useState(false);
   return (
     <Card
       id="people-spaces"
@@ -331,15 +372,37 @@ function Space({ workspace, me }: { workspace: Workspace; me: string }) {
   );
 }
 
+/** What the window of invitations is about: a new one, or another link for one that waits. */
+type Asked = { kind: "new" } | { kind: "link"; invitation: Invitation };
+
 /** Invitations: the ones still waiting, and a new one for an account or a shared space. */
-function Invitations({ shared, instanceAdmin }: { shared: Workspace[]; instanceAdmin: boolean }) {
+function Invitations({
+  shared,
+  instanceAdmin,
+  setsUpEmail,
+  onNewSpace,
+}: {
+  shared: Workspace[];
+  instanceAdmin: boolean;
+  setsUpEmail: boolean;
+  onNewSpace: () => void;
+}) {
   const t = useTranslations("people");
   const sent = useSentInvitations();
-  const [inviting, setInviting] = useState(false);
+  const byEmail = useNotificationSettings().data?.available.email;
+  const [opened, setOpened] = useState(false);
+  // Kept while the window closes, so that its words do not change under the eyes.
+  const [asked, setAsked] = useState<Asked>({ kind: "new" });
   const [created, setCreated] = useState<NewInvitation | null>(null);
   const canInvite = instanceAdmin || shared.length > 0;
   const waiting = sent.data ?? [];
   if (!canInvite && !waiting.length) return null;
+  const ask = (what: Asked, done: NewInvitation | null = null) => {
+    setAsked(what);
+    setCreated(done);
+    setOpened(true);
+  };
+  const close = () => setOpened(false);
   return (
     <Card
       id="people-invite"
@@ -350,31 +413,49 @@ function Invitations({ shared, instanceAdmin }: { shared: Workspace[]; instanceA
           <Button
             size="xs"
             leftSection={<IconUserPlus size={14} aria-hidden="true" />}
-            onClick={() => {
-              setCreated(null);
-              setInviting(true);
-            }}
+            onClick={() => ask({ kind: "new" })}
           >
             {t("invite")}
           </Button>
         )
       }
     >
-      {waiting.length > 0 && <Sent waiting={waiting} />}
+      {waiting.length > 0 && (
+        <Sent
+          waiting={waiting}
+          byEmail={byEmail}
+          onNewLink={(invitation) => ask({ kind: "link", invitation })}
+          onNotSent={(done) => ask({ kind: "link", invitation: done.invitation }, done)}
+        />
+      )}
       <FormModal
-        opened={inviting}
-        onClose={() => setInviting(false)}
-        title={t("invite")}
+        opened={opened}
+        onClose={close}
+        title={asked.kind === "new" ? t("invite") : t("newLinkFor", { email: asked.invitation.email })}
         guarded={created !== null}
       >
         {created ? (
-          <CreatedLink created={created} onDone={() => setInviting(false)} />
-        ) : (
+          <CreatedLink created={created} onDone={close} />
+        ) : asked.kind === "new" ? (
           <InviteForm
             shared={shared}
             instanceAdmin={instanceAdmin}
+            byEmail={byEmail}
+            setsUpEmail={setsUpEmail}
+            onNewSpace={() => {
+              close();
+              onNewSpace();
+            }}
             onCreated={setCreated}
-            onCancel={() => setInviting(false)}
+            onCancel={close}
+          />
+        ) : (
+          <NewLinkForm
+            invitation={asked.invitation}
+            byEmail={byEmail}
+            setsUpEmail={setsUpEmail}
+            onCreated={setCreated}
+            onCancel={close}
           />
         )}
       </FormModal>
@@ -382,14 +463,55 @@ function Invitations({ shared, instanceAdmin }: { shared: Workspace[]; instanceA
   );
 }
 
+/** Whether Bragnan sends the link itself; off, with the reason, on a server that sends no email. */
+function SendByEmail({
+  checked,
+  onChange,
+  byEmail,
+  setsUpEmail,
+}: {
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+  byEmail: boolean | undefined;
+  setsUpEmail: boolean;
+}) {
+  const t = useTranslations("people");
+  const channels = useTranslations("notificationSettings.channels");
+  const openSettings = useUi((s) => s.openSettings);
+  return (
+    <div className="flex flex-col items-start gap-1">
+      <DisabledReason reason={byEmail === false ? channels("emailUnavailable") : null}>
+        <Checkbox
+          label={t("sendEmail")}
+          description={t("sendEmailHelp")}
+          checked={checked && byEmail === true}
+          disabled={!byEmail}
+          onChange={(e) => onChange(e.currentTarget.checked)}
+        />
+      </DisabledReason>
+      {byEmail === false && setsUpEmail && (
+        <Anchor component="button" type="button" size="xs" onClick={() => openSettings("outgoing")}>
+          {channels("emailSetUp")}
+        </Anchor>
+      )}
+    </div>
+  );
+}
+
 function InviteForm({
   shared,
   instanceAdmin,
+  byEmail,
+  setsUpEmail,
+  onNewSpace,
   onCreated,
   onCancel,
 }: {
   shared: Workspace[];
   instanceAdmin: boolean;
+  byEmail: boolean | undefined;
+  setsUpEmail: boolean;
+  onNewSpace: () => void;
   onCreated: (created: NewInvitation) => void;
   onCancel: () => void;
 }) {
@@ -399,6 +521,7 @@ function InviteForm({
   const [email, setEmail] = useState("");
   const [place, setPlace] = useState(shared[0]?.id ?? "");
   const [role, setRole] = useState<string>("member");
+  const [send, setSend] = useState(true);
   const roles = useRoles(instanceAdmin).data?.roles;
   const [accountRole, setAccountRole] = useState<string | null>(null);
   const member = roles?.find((r) => r.key === "member" && r.givable);
@@ -406,6 +529,7 @@ function InviteForm({
     ...shared.map((w) => ({ value: w.id, label: w.name })),
     ...(instanceAdmin ? [{ value: "", label: t("accountOnly") }] : []),
   ];
+  const sending = send && byEmail === true;
   const errs = fieldErrors(create.error, tc);
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -415,6 +539,7 @@ function InviteForm({
         workspace_id: place || null,
         role: place ? role : null,
         account_role_id: accountRole,
+        send_email: sending,
       },
       { onSuccess: onCreated },
     );
@@ -452,6 +577,12 @@ function InviteForm({
           />
         )}
       </div>
+      <p className="m-0 -mt-1 text-xs text-muted">
+        {t("placeHelp")}{" "}
+        <Anchor component="button" type="button" size="xs" onClick={onNewSpace}>
+          {t("newSpace")}
+        </Anchor>
+      </p>
       {instanceAdmin && roles && (
         <RoleSelect
           label={t("accountRole")}
@@ -462,6 +593,7 @@ function InviteForm({
           error={errs.account_role_id}
         />
       )}
+      <SendByEmail checked={send} onChange={setSend} byEmail={byEmail} setsUpEmail={setsUpEmail} />
       {create.error && !Object.keys(errs).length && (
         <Alert color="red" variant="light">
           {errorMessage(create.error, tc)}
@@ -469,22 +601,80 @@ function InviteForm({
       )}
       <FormActions onCancel={onCancel}>
         <SubmitButton loading={create.isPending} disabled={!email.trim()}>
-          {t("createLink")}
+          {sending ? t("sendInvitation") : t("createLink")}
         </SubmitButton>
       </FormActions>
     </form>
   );
 }
 
-/** The new invitation's link, shown this one time. */
+/** Another link for an invitation that waits: only a trace of the first one is kept. */
+function NewLinkForm({
+  invitation,
+  byEmail,
+  setsUpEmail,
+  onCreated,
+  onCancel,
+}: {
+  invitation: Invitation;
+  byEmail: boolean | undefined;
+  setsUpEmail: boolean;
+  onCreated: (created: NewInvitation) => void;
+  onCancel: () => void;
+}) {
+  const t = useTranslations("people");
+  const tc = useTranslations();
+  const renew = useRenewInvitation();
+  const [send, setSend] = useState(true);
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    renew.mutate({ id: invitation.id, send_email: send && byEmail === true }, { onSuccess: onCreated });
+  };
+  return (
+    <form className="flex flex-col gap-3" onSubmit={submit} aria-label={t("newLink")}>
+      <p className="m-0 text-sm">{t("newLinkHelp")}</p>
+      <SendByEmail checked={send} onChange={setSend} byEmail={byEmail} setsUpEmail={setsUpEmail} />
+      {renew.error && (
+        <Alert color="red" variant="light">
+          {Object.values(fieldErrors(renew.error, tc))[0] ?? errorMessage(renew.error, tc)}
+        </Alert>
+      )}
+      <FormActions onCancel={onCancel}>
+        <SubmitButton loading={renew.isPending}>{t("newLinkMake")}</SubmitButton>
+      </FormActions>
+    </form>
+  );
+}
+
+/** The new link, shown this one time, and what became of its email. */
 function CreatedLink({ created, onDone }: { created: NewInvitation; onDone: () => void }) {
   const t = useTranslations("people");
   const tc = useTranslations("common");
+  const errors = useTranslations("errors.fields");
+  const channels = useTranslations("notificationSettings.channels");
   const notify = useNotify();
+  const { email } = created.invitation;
+  const failed = created.email && !created.email.sent;
+  const reason = created.email?.reason ?? "";
   return (
     <div className="flex flex-col gap-3" role="status">
-      <b className="text-sm">{t("linkReady", { email: created.invitation.email })}</b>
-      <span className="text-sm text-muted">{t("linkHelp")}</span>
+      {created.email?.sent ? (
+        <Alert color="teal" variant="light" icon={<IconMailCheck aria-hidden="true" />}>
+          {t("emailSent", { email })}
+        </Alert>
+      ) : (
+        <b className="text-sm">{t("linkReady", { email })}</b>
+      )}
+      {failed && (
+        <Alert color="orange" variant="light" icon={<IconMail aria-hidden="true" />} title={t("emailNotSent")}>
+          {reason === "unavailable"
+            ? channels("emailUnavailable")
+            : errors.has(reason)
+              ? errors(reason)
+              : errors("protocol")}
+        </Alert>
+      )}
+      <span className="text-sm text-muted">{created.email?.sent ? t("linkToo") : t("linkHelp")}</span>
       <div className="flex items-stretch gap-2">
         <code
           className="min-w-0 flex-1 break-all rounded-lg border border-line bg-surface px-2 py-1.5 text-xs"
@@ -515,37 +705,99 @@ function CreatedLink({ created, onDone }: { created: NewInvitation; onDone: () =
   );
 }
 
-function Sent({ waiting }: { waiting: Invitation[] }) {
+function Sent({
+  waiting,
+  byEmail,
+  onNewLink,
+  onNotSent,
+}: {
+  waiting: Invitation[];
+  byEmail: boolean | undefined;
+  onNewLink: (invitation: Invitation) => void;
+  /** The email did not leave, and the link before it is gone: the new one is shown. */
+  onNotSent: (created: NewInvitation) => void;
+}) {
   const t = useTranslations("people");
+  const tc = useTranslations();
+  const channels = useTranslations("notificationSettings.channels");
   const format = useFormatter();
+  const notify = useNotify();
   const revoke = useRevokeInvitation();
+  const renew = useRenewInvitation();
+  const day = (date: string) => format.dateTime(new Date(date), { dateStyle: "medium" });
+  const again = (i: Invitation) =>
+    renew.mutate(
+      { id: i.id, send_email: true },
+      {
+        onSuccess: (done) =>
+          done.email?.sent ? notify.saved(t("emailSent", { email: i.email })) : onNotSent(done),
+        onError: (e) => notify.warn(Object.values(fieldErrors(e, tc))[0] ?? errorMessage(e, tc)),
+      },
+    );
   return (
     <div className="flex flex-col gap-2">
       <h4 id="people-sent" className="m-0 text-[13px] font-semibold">
         {t("sent")}
       </h4>
-      <ul className="m-0 flex list-none flex-col gap-1 p-0" aria-labelledby="people-sent">
+      <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-labelledby="people-sent">
         {waiting.map((i) => (
-          <li key={i.id} className="flex flex-wrap items-center justify-between gap-2 py-1">
-            <span className="min-w-0 text-sm">
-              <span className="break-all font-medium">{i.email}</span>{" "}
-              <span className="text-muted">
+          <li key={i.id} className="flex flex-col gap-2 rounded-xl border border-line bg-surface p-3">
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+              <span className="min-w-0 break-all text-sm font-medium">{i.email}</span>
+              <span className="flex flex-wrap items-center gap-1">
+                <DisabledReason reason={byEmail === false ? channels("emailUnavailable") : null}>
+                  <Tooltip label={t("sendAgainHelp")} multiline maw={280} disabled={!byEmail}>
+                    <Button
+                      size="compact-xs"
+                      variant="subtle"
+                      leftSection={<IconMailForward size={14} aria-hidden="true" />}
+                      disabled={!byEmail}
+                      loading={renew.isPending && renew.variables?.id === i.id}
+                      onClick={() => again(i)}
+                    >
+                      {t("sendAgain")}
+                    </Button>
+                  </Tooltip>
+                </DisabledReason>
+                <Button
+                  size="compact-xs"
+                  variant="subtle"
+                  leftSection={<IconRefresh size={14} aria-hidden="true" />}
+                  onClick={() => onNewLink(i)}
+                >
+                  {t("newLink")}
+                </Button>
+                <Button
+                  size="compact-xs"
+                  variant="subtle"
+                  color="red"
+                  leftSection={<IconX size={14} aria-hidden="true" />}
+                  loading={revoke.isPending && revoke.variables === i.id}
+                  onClick={() => revoke.mutate(i.id)}
+                >
+                  {t("revoke")}
+                </Button>
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
+              <Fact icon={i.workspace_name ? IconUsersGroup : IconUser} info={t("whereTo")}>
                 {i.workspace_name
                   ? t("sentTo", { place: i.workspace_name, role: t(`roles.${i.role}`) })
                   : t("accountOnly")}
-                {" · "}
-                {t("expires", { date: format.dateTime(new Date(i.expires_at), { dateStyle: "medium" }) })}
-              </span>
-            </span>
-            <Button
-              size="compact-xs"
-              variant="subtle"
-              color="red"
-              loading={revoke.isPending && revoke.variables === i.id}
-              onClick={() => revoke.mutate(i.id)}
-            >
-              {t("revoke")}
-            </Button>
+              </Fact>
+              <Fact icon={IconClock} info={t("expiresHelp")}>
+                {t("expires", { date: day(i.expires_at) })}
+              </Fact>
+              {i.emailed_at ? (
+                <Fact icon={IconMailCheck} info={t("emailedHelp")}>
+                  {t("emailed", { date: day(i.emailed_at) })}
+                </Fact>
+              ) : (
+                <Fact icon={IconLink} info={t("notEmailedHelp")}>
+                  {t("notEmailed")}
+                </Fact>
+              )}
+            </div>
           </li>
         ))}
       </ul>

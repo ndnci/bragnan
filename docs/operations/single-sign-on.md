@@ -28,7 +28,8 @@ Security**, then sign in either way. Two choices change that:
   one of an account here signs in to that account. Turn it on only if your provider checks
   addresses: otherwise anyone who writes someone else's address there takes over their account.
 - **Create accounts for new people.** Anyone the provider lets in gets a regular account at their
-  first sign-in. Turn it on only for a provider that itself limits who may use this client.
+  first sign-in, with the first and last names the provider gives. Turn it on only for a provider that
+  itself limits who may use this client.
 
 Signing in with a password keeps working for those who have one, so a provider that is down, or a
 mistake here, locks nobody out.

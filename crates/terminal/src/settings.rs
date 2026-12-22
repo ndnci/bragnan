@@ -11,7 +11,8 @@ use crate::things::{Out, rows, text};
 
 /// The person's settings: how it is called here, where it is in `/api/v1/me`, what it is.
 const MINE: &[(&str, &str, &str)] = &[
-    ("name", "display_name", "how your assistant calls you"),
+    ("first-name", "first_name", "how your assistant calls you"),
+    ("last-name", "last_name", "nothing between quotes for none"),
     ("language", "locale", "a language code, such as fr"),
     ("timezone", "timezone", "such as Europe/Paris"),
     ("theme", "theme", "system, light or dark"),
@@ -297,7 +298,7 @@ mod tests {
     #[test]
     fn my_settings_are_sent_as_what_they_are() {
         assert_eq!(change("language", "fr").unwrap(), json!({ "locale": "fr" }));
-        assert_eq!(change("name", "42").unwrap(), json!({ "display_name": "42" }));
+        assert_eq!(change("first-name", "42").unwrap(), json!({ "first_name": "42" }));
         assert_eq!(
             change("cards-hours", "24").unwrap(),
             json!({ "preferences": { "cards_hours": 24 } })

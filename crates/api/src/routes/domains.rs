@@ -373,9 +373,12 @@ pub async fn make_main(
     crate::routes::server::confirm(&state, &ctx, req.password).await?;
     let change = if let Some(manager) = &state.manager {
         let job = manager
-            .start(&Action::MainDomain {
-                domain: row.domain.clone(),
-            })
+            .start(
+                &Action::MainDomain {
+                    domain: row.domain.clone(),
+                },
+                None,
+            )
             .await?;
         MainChange {
             through: "manager".into(),

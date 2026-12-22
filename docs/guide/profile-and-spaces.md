@@ -1,5 +1,13 @@
 # Your profile and your spaces
 
+## Your name
+
+**My Bragnan → Profile** has your first name and your last name. Bragnan calls you by the first; the others see both. The last
+name can stay empty. If you had an account before the two were apart, the first word of your name became your first name and
+the rest your last name: correct it there if it is not right.
+
+In the terminal: `bragnan settings set first-name Ada`, and `last-name`. Or ask Bragnan to change it.
+
 ## Your picture
 
 Everyone on an instance is shown by a small round picture: in the menu of the avatar, in the

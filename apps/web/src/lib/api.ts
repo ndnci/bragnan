@@ -47,7 +47,8 @@ export function useMe() {
 }
 
 export type MeUpdate = {
-  display_name?: string;
+  first_name?: string;
+  last_name?: string;
   locale?: string;
   theme?: string;
   timezone?: string;
@@ -973,6 +974,16 @@ export function useCreateInvitation() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (body: Schemas["CreateInvitation"]) => unwrap(api.POST("/api/v1/invitations", { body })),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: peopleKeys.sent }),
+  });
+}
+
+/** Another link for an invitation that waits, by email if asked; the one before stops working. */
+export function useRenewInvitation() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, ...body }: Schemas["RenewInvitation"] & { id: string }) =>
+      unwrap(api.POST("/api/v1/invitations/{id}/link", { params: { path: { id } }, body })),
     onSuccess: () => void qc.invalidateQueries({ queryKey: peopleKeys.sent }),
   });
 }
@@ -2584,9 +2595,10 @@ export type InstanceSettingField = Schemas["InstanceSettingField"];
 
 const instanceSettingsKey = ["instance-settings"] as const;
 
-export function useInstanceSettings() {
+export function useInstanceSettings(enabled = true) {
   return useQuery({
     queryKey: instanceSettingsKey,
+    enabled,
     queryFn: () => unwrap(api.GET("/api/v1/admin/settings")),
   });
 }
@@ -3268,6 +3280,7 @@ export function useExportStats() {
 // ---- Updates (H-003)
 
 export type Release = Schemas["Release"];
+export type Updates = Schemas["UpdatesDto"];
 
 export function useUpdates() {
   return useQuery({

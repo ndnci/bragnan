@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Switch, Tabs, TextInput, useMantineColorScheme } from "@mantine/core";
+import { Button, Switch, Tabs, useMantineColorScheme } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { useMediaQuery, useMergedRef } from "@mantine/hooks";
 import { IconDeviceDesktop, IconLogout, IconMoon, IconSun } from "@tabler/icons-react";
@@ -20,6 +20,7 @@ import { useFades } from "@/lib/fades";
 import { usePanelPage, usePanelPlace, useScrollMemoryAround } from "@/lib/scrollMemory";
 import { useUi, usePanelRoute } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
+import { NameFields, type PersonName } from "../NameFields";
 import { DeviceIcon } from "../DeviceIcon";
 import { InfoBadge } from "../Explain";
 import { RoleNotice } from "../RoleNotice";
@@ -311,12 +312,12 @@ function General() {
         <CardHours />
       </section>
       <ProfileForm
-        key={`${me.user.display_name}|${me.user.timezone}`}
-        initialName={me.user.display_name}
+        key={`${me.user.first_name}|${me.user.last_name}|${me.user.timezone}`}
+        initialName={{ first: me.user.first_name, last: me.user.last_name }}
         initialTz={me.user.timezone}
         errors={errs}
         pending={update.isPending}
-        onSave={(display_name, timezone) => save({ display_name, timezone })}
+        onSave={(name, timezone) => save({ first_name: name.first, last_name: name.last, timezone })}
       />
       <MyRole />
     </div>
@@ -340,11 +341,11 @@ function CardHours() {
 }
 
 function ProfileForm(props: {
-  initialName: string;
+  initialName: PersonName;
   initialTz: string;
   errors: Record<string, string>;
   pending: boolean;
-  onSave: (name: string, tz: string) => void;
+  onSave: (name: PersonName, tz: string) => void;
 }) {
   const t = useTranslations();
   const [name, setName] = useState(props.initialName);
@@ -352,13 +353,9 @@ function ProfileForm(props: {
   return (
     <section className="rounded-2xl border border-line bg-bg p-4">
       <AvatarSettings />
-      <TextInput
-        label={t("settings.displayName")}
-        value={name}
-        onChange={(e) => setName(e.currentTarget.value)}
-        error={props.errors.display_name}
-        mb="sm"
-      />
+      <div className="mb-3">
+        <NameFields name={name} onChange={setName} errors={props.errors} />
+      </div>
       <TimeZoneSelect
         label={t("settings.timezone")}
         value={tz}

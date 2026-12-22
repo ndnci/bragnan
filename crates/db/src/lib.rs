@@ -178,6 +178,19 @@ pub async fn who_can(
     .map_err(db_err)
 }
 
+/// The time zone of the first account that may look after the server: the clock of what the instance
+/// does by itself at a chosen hour (system path).
+pub async fn clock_of_the_instance(system: &sqlx::PgPool) -> Result<String, Error> {
+    let zone: Option<String> = sqlx::query_scalar(
+        "SELECT u.timezone FROM users_who_can('server') w JOIN users u ON u.id = w.id
+         ORDER BY u.created_at, u.id LIMIT 1",
+    )
+    .fetch_optional(system)
+    .await
+    .map_err(db_err)?;
+    Ok(zone.unwrap_or_else(|| "UTC".into()))
+}
+
 /// Maps a database error to the shared error model (unique violations become conflicts).
 pub fn db_err(e: sqlx::Error) -> Error {
     if let sqlx::Error::Database(ref dbe) = e {

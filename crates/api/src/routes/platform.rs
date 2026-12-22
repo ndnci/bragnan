@@ -7,7 +7,7 @@ use bragnan_core::error::{ErrorKind, FieldError};
 use bragnan_core::{Error, redact::Secret};
 use bragnan_db::db_err;
 use bragnan_identity::{password, session::AuthContext};
-use bragnan_platforms::store::{self, Change, ChangeState, Connection};
+use bragnan_platforms::store::{self, Change, ChangeError, ChangeState, Connection};
 use bragnan_platforms::{Error as PlatformError, Installation, Platform, Service, Variable, Version};
 use serde::{Deserialize, Serialize};
 use time::OffsetDateTime;
@@ -332,47 +332,24 @@ pub async fn test(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResu
     Ok(Json(view(&state, &ctx).await?))
 }
 
-/// Writes one variable on the platform and deploys. When the deployment is refused, the variable
-/// goes back to what runs now, so that a later deployment by hand changes nothing by surprise.
 async fn apply(state: AppState, ctx: AuthContext, variable: Variable, before: Variable) -> Result<(), Error> {
-    let i = installed(&state)?.clone();
-    let (c, token) = open(&state, &ctx, &i).await?.ok_or_else(not_connected)?;
-    let mut tx = state.db.scoped(ctx.scope()).await?;
-    let started = store::begin(&mut tx, ctx.scope(), &variable).await?;
-    tx.commit().await.map_err(db_err)?;
-    if !started {
-        return Err(conflict(
-            "platform",
-            "platform_change_running",
-            "Another change is in progress on the platform.",
-        ));
-    }
-    tracing::warn!(platform = i.platform.as_str(), name = variable.name(), value = %variable.value(),
-        "change asked through the platform");
-    let outcome = async {
-        let client = bragnan_platforms::connect(i.platform, &c.address, token, &c.resource_id)?;
-        client.set(vec![variable]).await?;
-        match client.deploy().await {
-            Ok(d) => Ok(d),
-            Err(e) => {
-                if let Err(undo) = client.set(vec![before]).await {
-                    tracing::warn!(error = undo.code(), "the platform kept the refused change");
-                }
-                Err(e)
-            }
-        }
-    }
-    .await;
-    let mut tx = state.db.scoped(ctx.scope()).await?;
-    store::requested(&mut tx, ctx.scope(), &outcome).await?;
-    tx.commit().await.map_err(db_err)?;
-    outcome.map(|_| ()).map_err(|e| {
-        conflict(
-            "platform",
-            field_code(e),
-            "The platform did not accept the change.",
-        )
-    })
+    let i = installed(&state)?;
+    store::change(&state.db, &state.envelope, ctx.scope(), i, variable, before)
+        .await
+        .map_err(|e| match e {
+            ChangeError::NotConnected => not_connected(),
+            ChangeError::Running => conflict(
+                "platform",
+                "platform_change_running",
+                "Another change is in progress on the platform.",
+            ),
+            ChangeError::Refused(e) => conflict(
+                "platform",
+                field_code(e),
+                "The platform did not accept the change.",
+            ),
+            ChangeError::Failed(e) => e,
+        })
 }
 
 /// Runs [`apply`] to its end even when the browser goes away in the middle.

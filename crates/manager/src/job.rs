@@ -15,7 +15,7 @@ use tokio::process::Command;
 use uuid::Uuid;
 
 use crate::install::{Install, docker};
-use crate::{Action, Component, Job, State, Step};
+use crate::{Action, Component, Job, Keep, Order, State, Step};
 
 /// The deployment files of a release are a few hundred kilobytes.
 const MAX_BUNDLE: usize = 32 * 1024 * 1024;
@@ -60,14 +60,26 @@ pub async fn current(install: &Install) -> Option<Job> {
             let last = tokio::fs::read(state_file(install)).await.ok()?;
             job = serde_json::from_slice(&last).ok()?;
             if job.state == State::Running {
-                job.state = State::Failed;
                 job.finished_at = Some(OffsetDateTime::now_utc());
-                job.error = Some("interrupted".into());
+                if job.action == Action::Reboot && started_since(job.started_at) {
+                    job.state = State::Done;
+                } else {
+                    job.state = State::Failed;
+                    job.error = Some("interrupted".into());
+                }
                 let _ = save(install, &job).await;
             }
         }
     }
     Some(job)
+}
+
+/// Whether the machine itself started after `t`.
+fn started_since(t: OffsetDateTime) -> bool {
+    sysinfo::System::boot_time()
+        .ok()
+        .and_then(|boot| i64::try_from(boot).ok())
+        .is_some_and(|boot| boot >= t.unix_timestamp())
 }
 
 async fn save(install: &Install, job: &Job) -> Result<(), String> {
@@ -154,7 +166,7 @@ const JOB_ENV: [&str; 4] = [
 
 /// Starts a job, unless one runs. The container's name is the lock: the engine refuses a second
 /// container with the same name.
-pub async fn start(install: &Install, action: Action) -> Result<Job, StartError> {
+pub async fn start(install: &Install, order: Order) -> Result<Job, StartError> {
     if current(install).await.is_some_and(|j| j.state == State::Running) {
         return Err(StartError::Busy);
     }
@@ -162,7 +174,8 @@ pub async fn start(install: &Install, action: Action) -> Result<Job, StartError>
     let previous = tokio::fs::read(state_file(install)).await.ok();
     let job = Job {
         id: Uuid::now_v7(),
-        action,
+        action: order.action,
+        keep: order.keep,
         state: State::Running,
         step: Step::Preparing,
         started_at: OffsetDateTime::now_utc(),
@@ -226,7 +239,13 @@ async fn perform(
 ) -> Result<(), String> {
     let dir = install.dir.to_string_lossy().into_owned();
     let mut args: Vec<String> = match &job.action {
-        Action::Backup => vec!["backup".into(), "--prune".into()],
+        Action::Backup => {
+            let mut args = vec!["backup".into(), "--prune".into()];
+            args.extend(keep_args(job.keep));
+            args
+        }
+        Action::Restart => vec!["restart".into()],
+        Action::Reboot => return reboot(install, job, log).await,
         Action::Install { component } => vec!["component".into(), "add".into(), component.name().into()],
         Action::Uninstall {
             component,
@@ -250,6 +269,68 @@ async fn perform(
     };
     args.extend(["--dir".into(), dir, "--yes".into()]);
     installer(install, job, log, &install.script(), &args).await
+}
+
+/// The limits of the backups, for the installer, which also writes them down for the backups made
+/// by hand. Nothing when nobody chose them in the app.
+fn keep_args(keep: Option<Keep>) -> Vec<String> {
+    let Some(k) = keep else { return Vec::new() };
+    let mut args = vec!["--save-keep".to_owned()];
+    for (flag, n) in [
+        ("--keep", k.count.max(1)),
+        ("--keep-days", k.days),
+        ("--keep-gb", k.gb),
+    ] {
+        args.extend([flag.to_owned(), n.to_string()]);
+    }
+    args
+}
+
+/// Restarts the machine, from a container that sees all of it. This one already controls Docker,
+/// which can do as much: it gives the manager nothing it did not have.
+async fn reboot(install: &Install, job: &mut Job, log: &mut tokio::fs::File) -> Result<(), String> {
+    if crate::install::rootless().await {
+        return Err("Docker runs without root here: restart the server from its own console".into());
+    }
+    let me = own_container().await?;
+    let image = me["Image"].as_str().ok_or("the manager's image is unknown")?;
+    let dir = install.dir.to_string_lossy().into_owned();
+    let work = |what: &str| ["work", what, "--dir", &dir, "--yes"].map(str::to_owned);
+    installer(install, job, log, &install.script(), &work("pause")).await?;
+    job.step = Step::Starting;
+    save(install, job).await?;
+    if let Err(e) = docker(&reboot_args(image)).await {
+        let _ = installer(install, job, log, &install.script(), &work("resume")).await;
+        return Err(e);
+    }
+    // The machine goes down with this container; `current` says afterwards that it did.
+    tokio::time::sleep(Duration::from_secs(120)).await;
+    let _ = installer(install, job, log, &install.script(), &work("resume")).await;
+    Err("the server did not restart".into())
+}
+
+fn reboot_args(image: &str) -> Vec<String> {
+    [
+        "run",
+        "--rm",
+        "--privileged",
+        "--pid",
+        "host",
+        "--network",
+        "none",
+        "--user",
+        "0",
+        "--volume",
+        "/:/host",
+        "--entrypoint",
+        "chroot",
+        image,
+        "/host",
+        "systemctl",
+        "reboot",
+    ]
+    .map(str::to_owned)
+    .into()
 }
 
 /// The release list is read and verified again here: a version the API names is only a name.
@@ -310,7 +391,7 @@ async fn update(
         .await
         .map_err(|e| e.to_string())?;
 
-    let args = [
+    let mut args: Vec<String> = [
         "update",
         "--dir",
         &install.dir.to_string_lossy(),
@@ -328,7 +409,9 @@ async fn update(
         "--prune",
         "--yes",
     ]
-    .map(str::to_owned);
+    .map(str::to_owned)
+    .into();
+    args.extend(keep_args(job.keep));
     installer(install, job, log, &script, &args).await
 }
 
@@ -407,6 +490,7 @@ fn used_images(profiles: &str) -> Vec<&'static str> {
 fn step_of(line: &str) -> Option<Step> {
     let said = line.strip_prefix("==> ")?;
     [
+        ("Letting what is under way finish", Step::Finishing),
         ("Backing up", Step::BackingUp),
         ("Downloading", Step::Downloading),
         ("Going back", Step::GoingBack),
@@ -521,7 +605,39 @@ mod tests {
     }
 
     #[test]
+    fn the_limits_of_the_backups_reach_the_installer_only_when_someone_chose_them() {
+        assert!(keep_args(None).is_empty());
+        let keep = Keep {
+            count: 0,
+            days: 30,
+            gb: 0,
+        };
+        assert_eq!(
+            keep_args(Some(keep)).join(" "),
+            "--save-keep --keep 1 --keep-days 30 --keep-gb 0"
+        );
+    }
+
+    #[test]
+    fn the_machine_restarts_with_one_fixed_command() {
+        let args = reboot_args("sha256:abc").join(" ");
+        assert!(
+            args.ends_with("--entrypoint chroot sha256:abc /host systemctl reboot"),
+            "{args}"
+        );
+        // It runs since long before now, and started after 1970.
+        assert!(!started_since(
+            OffsetDateTime::now_utc() + time::Duration::hours(1)
+        ));
+        assert!(started_since(OffsetDateTime::UNIX_EPOCH));
+    }
+
+    #[test]
     fn the_installer_says_which_step_it_is_at() {
+        assert_eq!(
+            step_of("==> Letting what is under way finish"),
+            Some(Step::Finishing)
+        );
         assert_eq!(
             step_of("==> Backing up (before the update)"),
             Some(Step::BackingUp)

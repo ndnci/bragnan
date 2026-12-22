@@ -184,8 +184,8 @@ pub const THINGS: &[Thing] = &[
     thing("Administration", "/admin", "Accounts, roles, shared models, limits, the server's parts.").role(Capability::Server),
     thing("How free Bragnan is", "/admin/autonomy", "Careful, free for administrators, or free: what it does without asking, for whom, and what always asks.").role(Capability::Features),
     thing("Models on this server", "/admin/local-models", "Installs, downloads and removes models that run on this server, without a provider.").role(Capability::Models),
-    thing("Backups and optional parts", "/admin/server", "Nightly backups, antivirus, voice, code sandbox, email addresses: installed from there.").role(Capability::Server),
-    thing("Updates", "/admin/updates", "New versions, what they change, installing one.").role(Capability::Server),
+    thing("Backups and optional parts", "/admin/server", "Backups now or every night and which ones are kept, antivirus, voice, code sandbox, email addresses, restarting Bragnan or the server itself. Only a person can restart either, from that screen.").role(Capability::Server),
+    thing("Updates", "/admin/updates", "New versions, what they change, installing one; which ones install themselves, and at what time.").role(Capability::Server),
     thing("Domains and proxies", "/admin/network", "Which proxies are trusted for the visitors' addresses (Cloudflare is recognised), and what private servers may be reached.").role(Capability::Server),
 ];
 

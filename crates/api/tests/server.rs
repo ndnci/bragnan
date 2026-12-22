@@ -95,9 +95,10 @@ async fn stand_in_manager() -> (String, Arc<Mutex<Vec<Value>>>) {
         )
         .route(
             "/v1/jobs",
-            post_route(move |headers: HeaderMap, Json(action): Json<Value>| {
+            post_route(move |headers: HeaderMap, Json(order): Json<Value>| {
                 let seen = seen.clone();
                 async move {
+                    let action = order["action"].clone();
                     let auth = headers.get(header::AUTHORIZATION).and_then(|v| v.to_str().ok());
                     assert_eq!(auth, Some(format!("Bearer {MANAGER_TOKEN}").as_str()));
                     seen.lock().unwrap().push(action.clone());

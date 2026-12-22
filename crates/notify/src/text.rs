@@ -25,9 +25,29 @@ pub struct Texts {
     /// The test email of Administration, Outgoing email.
     pub outgoing_title: &'static str,
     pub outgoing_body: &'static str,
+    /// The email of an invitation. `{name}`: who invites; `{space}`: the shared space it is for.
+    pub invitation_title: &'static str,
+    pub invitation_body: &'static str,
+    pub invitation_space_title: &'static str,
+    pub invitation_space_body: &'static str,
+    /// Before the link, on a line of its own.
+    pub invitation_link: &'static str,
+    /// `{days}`
+    pub invitation_days: &'static str,
+    /// `{name}`
+    pub invitation_footer: &'static str,
     /// `{version}`
     pub update_title: &'static str,
     pub update_body: &'static str,
+    /// Updates install themselves (ADR-0121): said once, a day before the first one can. `{time}`
+    pub auto_updates_title: &'static str,
+    pub auto_updates_body: &'static str,
+    /// `{version}`
+    pub auto_updated_title: &'static str,
+    pub auto_updated_body: &'static str,
+    /// `{version}`, `{current}`
+    pub auto_failed_title: &'static str,
+    pub auto_failed_body: &'static str,
     /// `{domain}`: a verified domain no longer reaches the server (ADR-0075).
     pub domain_failing_title: &'static str,
     pub domain_failing_body: &'static str,

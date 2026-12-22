@@ -53,7 +53,8 @@ export const OPTION_CARDS = {
   ],
   trusted: ["app_registries", "app_publishers"],
   proxies: ["trusted_proxies"],
-  updates: ["update_channel"],
+  updates: ["update_channel", "auto_updates"],
+  backups: ["backups"],
   models: [
     "model_retries",
     "model_failover",
@@ -67,6 +68,9 @@ export const OPTION_CARDS = {
 } as const;
 
 export type OptionCardId = keyof typeof OPTION_CARDS;
+
+/** A number that is an hour of the day: chosen in a list, written as the language writes hours. */
+export const isHour = (unit: string, field: string) => unit === "auto_updates" && field === "hour";
 
 /** What a number counts: how it is written. */
 export const AMOUNTS: Record<string, "mb" | "days" | "hours" | "perMinute" | "times"> = {

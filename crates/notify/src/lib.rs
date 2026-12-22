@@ -9,6 +9,7 @@ pub mod birthdays;
 pub mod deliver;
 pub mod email;
 pub mod expo;
+pub mod invitation;
 pub mod outgoing;
 pub mod settings;
 pub mod subjects;

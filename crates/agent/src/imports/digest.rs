@@ -1263,7 +1263,7 @@ impl Handler for Digester {
             };
             let db = ctx.db();
             let next = this
-                .step(db, scope, p.import_id, job.attempts > 1, &ctx.cancel)
+                .step(db, scope, p.import_id, job.resumed, &ctx.cancel)
                 .await
                 .map_err(|e| JobError::Retryable(e.message))?;
             let delay = match next {

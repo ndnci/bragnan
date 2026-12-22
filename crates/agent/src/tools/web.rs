@@ -1,5 +1,5 @@
 //! Searching the web and reading what it finds (ADR-0099). `web_search` asks the search service
-//! the administrator chose (SearXNG, Brave, Tavily, Exa or Kagi); `web_read` reads a page or a
+//! the administrator chose (SearXNG, Brave, Tavily, Exa, Kagi, Firecrawl, Perplexity or Serper); `web_read` reads a page or a
 //! document at an address, from this server through the egress guard, its text extracted in a
 //! process of its own. `paper_search` (see [`super::papers`]) searches scientific papers.
 //!
@@ -286,6 +286,27 @@ pub async fn search(
             }
             client.post(parsed).bearer_auth(key).json(&body)
         }
+        SearchService::Firecrawl => {
+            let mut body = json!({ "query": query, "limit": count });
+            if let Some(r) = recent {
+                body["tbs"] = json!(google_period(r));
+            }
+            client.post(parsed).bearer_auth(key).json(&body)
+        }
+        SearchService::Perplexity => {
+            let mut body = json!({ "query": query, "max_results": count });
+            if let Some(r) = recent {
+                body["search_recency_filter"] = json!(r);
+            }
+            client.post(parsed).bearer_auth(key).json(&body)
+        }
+        SearchService::Serper => {
+            let mut body = json!({ "q": query, "num": count });
+            if let Some(r) = recent {
+                body["tbs"] = json!(google_period(r));
+            }
+            client.post(parsed).header("X-API-KEY", key).json(&body)
+        }
     };
     let res = request.send().await.map_err(|_| unavailable(cfg))?;
     let status = res.status();
@@ -295,6 +316,11 @@ pub async fn search(
             401 | 403 => format!(
                 "The search service ({}) refused the key: an administrator checks it in \
                  Administration → Connected services.",
+                cfg.service.name()
+            ),
+            402 => format!(
+                "The search service ({}) says that its account has no credit left: an administrator \
+                 checks it there, or chooses another one in Administration → Connected services.",
                 cfg.service.name()
             ),
             429 => format!(
@@ -323,6 +349,11 @@ fn unavailable(cfg: &WebSearchConfig) -> ToolError {
          the browser.",
         cfg.service.name()
     ))
+}
+
+/// "The last week" as Google's own addresses write it.
+fn google_period(recent: &str) -> String {
+    format!("qdr:{}", &recent[..1])
 }
 
 /// The moment from which "recent" counts.
@@ -354,9 +385,13 @@ pub fn parse(service: SearchService, answer: &Value) -> Vec<Found> {
     };
     let list = |v: Option<&Value>| v.and_then(Value::as_array).cloned().unwrap_or_default();
     let items: Vec<Value> = match service {
-        SearchService::Searxng | SearchService::Tavily | SearchService::Exa => list(answer.get("results")),
+        SearchService::Searxng | SearchService::Tavily | SearchService::Exa | SearchService::Perplexity => {
+            list(answer.get("results"))
+        }
         SearchService::Brave => list(answer.pointer("/web/results")),
         SearchService::Kagi => list(answer.pointer("/data/search")),
+        SearchService::Firecrawl => list(answer.pointer("/data/web")),
+        SearchService::Serper => list(answer.get("organic")),
     };
     items
         .iter()
@@ -394,6 +429,24 @@ pub fn parse(service: SearchService, answer: &Value) -> Vec<Found> {
                 url: str_of(r, "url"),
                 extract: str_of(r, "snippet"),
                 date: date_of(r, "time"),
+            },
+            SearchService::Firecrawl => Found {
+                title: str_of(r, "title"),
+                url: str_of(r, "url"),
+                extract: str_of(r, "description"),
+                date: None,
+            },
+            SearchService::Perplexity => Found {
+                title: str_of(r, "title"),
+                url: str_of(r, "url"),
+                extract: str_of(r, "snippet"),
+                date: date_of(r, "date"),
+            },
+            SearchService::Serper => Found {
+                title: str_of(r, "title"),
+                url: str_of(r, "link"),
+                extract: str_of(r, "snippet"),
+                date: date_of(r, "date"),
             },
         })
         .filter(|f| !f.url.is_empty())
@@ -675,6 +728,16 @@ mod tests {
         assert_eq!(parse(SearchService::Exa, &exa)[0].extract, "one … two");
         let kagi = json!({"meta": {}, "data": {"search": [{"title": "K", "url": "https://k.test/", "snippet": "about k", "time": "2012-02-23T07:00:59Z"}]}});
         assert_eq!(parse(SearchService::Kagi, &kagi)[0].title, "K");
+        let firecrawl = json!({"success": true, "data": {"web": [{"title": "F", "url": "https://f.test/", "description": "about f"}]}});
+        assert_eq!(parse(SearchService::Firecrawl, &firecrawl)[0].extract, "about f");
+        let perplexity = json!({"id": "1", "results": [{"title": "P", "url": "https://p.test/", "snippet": "about p", "date": "2026-06-10", "last_updated": null}]});
+        assert_eq!(
+            parse(SearchService::Perplexity, &perplexity)[0].date.as_deref(),
+            Some("2026-06-10")
+        );
+        let serper = json!({"organic": [{"title": "S", "link": "https://s.test/", "snippet": "about s", "position": 1}]});
+        assert_eq!(parse(SearchService::Serper, &serper)[0].url, "https://s.test/");
+        assert_eq!(google_period("week"), "qdr:w");
         assert!(parse(SearchService::Kagi, &json!({"error": [{"code": 1}]})).is_empty());
     }
 

@@ -221,7 +221,6 @@
     "email": "E-mailadres",
     "password": "Wachtwoord",
     "passwordHelp": "Minstens {$passwordLength} tekens. Een wachtwoordzin is ideaal.",
-    "displayName": "Uw naam",
     "submit": "Mijn instantie aanmaken",
     "alreadyInitialized": "Deze instantie is al ingesteld. Log in in plaats daarvan.",
     "goToLogin": "Ga naar inloggen",
@@ -317,7 +316,9 @@
     },
     "language": "Taal",
     "timezone": "Tijdzone",
-    "displayName": "Uw naam",
+    "firstName": "Voornaam",
+    "lastName": "Achternaam",
+    "lastNameOptional": "Optioneel",
     "replayGuide": "Doe de rondleiding",
     "sessionsIntro": "Apparaten die momenteel zijn aangemeld bij uw account.",
     "currentDevice": "Dit apparaat",
@@ -4039,7 +4040,7 @@
       "viewer": "Kijker"
     },
     "invite": "Iemand uitnodigen",
-    "inviteIntro": "Maak een link en stuur deze zelf naar de persoon. De link is eenmalig geldig, {$inviteDays} dagen lang. Iemand die al een account heeft, accepteert de uitnodiging via Mijn Bragnan, Personen.",
+    "inviteIntro": "Bragnan stuurt de link per e-mail, of je geeft deze zelf aan de persoon. Het werkt eenmalig, voor {$inviteDays} dagen. Iemand die hier al een account heeft, accepteert deze via Mijn Bragnan, Personen.",
     "email": "Hun e-mail",
     "place": "In",
     "role": "Rol",
@@ -4067,7 +4068,26 @@
       "viewer": "Ziet wat er in deze ruimte staat, maar kan het niet wijzigen."
     },
     "accountRole": "Rol op deze instantie",
-    "accountRoleHelp": "Als dit e-mailadres nog geen account heeft. Iemand die er al een heeft, behoudt zijn rol."
+    "accountRoleHelp": "Als dit e-mailadres nog geen account heeft. Iemand die er al een heeft, behoudt zijn rol.",
+    "placeHelp": "Dit zijn de gedeelde ruimtes die je beheert. Jouw persoonlijke ruimte hoort daar niet bij: die is alleen van jou en niemand kan eraan deelnemen.",
+    "sendEmail": "Stuur ze de link per e-mail",
+    "sendEmailHelp": "Vanuit de uitgaande e-mail van deze server, in jouw taal. Je ziet de link ook.",
+    "sendInvitation": "Verstuur de uitnodiging",
+    "emailSent": "De uitnodiging is verzonden naar {email}.",
+    "emailNotSent": "De e-mail is niet verzonden",
+    "linkToo": "Je kunt ze deze link ook zelf geven. Hij wordt niet opnieuw getoond.",
+    "sendAgain": "Opnieuw verzenden",
+    "sendAgainHelp": "Verstuurt een nieuwe link per e-mail. De vorige werkt niet meer.",
+    "newLink": "Nieuwe link",
+    "newLinkFor": "Nieuwe link voor {email}",
+    "newLinkHelp": "Bragnan bewaart geen links, dus het kan deze niet opnieuw tonen. Het kan een nieuwe maken, geldig voor {$inviteDays} dagen. De vorige werkt niet meer.",
+    "newLinkMake": "Maak een nieuwe link",
+    "whereTo": "Waar de persoon aan deelneemt",
+    "expiresHelp": "Na deze datum werkt de link niet meer. Een nieuwe link begint opnieuw.",
+    "emailed": "verzonden per e-mail {date}",
+    "emailedHelp": "De laatste keer dat Bragnan de link heeft verzonden",
+    "notEmailed": "niet verzonden per e-mail",
+    "notEmailedHelp": "De link is alleen getoond aan degene die hem heeft gemaakt."
   },
   "invite": {
     "title": "U bent uitgenodigd",
@@ -4424,7 +4444,7 @@
     "rollbackRestore": "Deze versie wijzigt de database permanent: om terug te gaan naar {version}, herstel de back-up die u hebt gemaakt (make restore) en start {version} opnieuw.",
     "checkNowOff": "Zet eerst de controles aan.",
     "checksLabel": "Zoek naar nieuwe versies",
-    "checksHelp": "Elke zes uur leest Bragnan de ondertekende lijst van releases. Er wordt niets geïnstalleerd zonder u.",
+    "checksHelp": "Elke zes uur leest Bragnan de ondertekende lijst van releases.",
     "availableMany": "Bragnan {version} is beschikbaar, {count} versies na de jouwe. Het wijzigingslogboek van elke versie vertelt wat er verandert.",
     "noBundle": "Deze versie vermeldt de implementatiebestanden niet: werk deze handmatig bij.",
     "managerSilent": "De manager reageert niet. Controleer of de container draait.",
@@ -4474,6 +4494,13 @@
       "failed": "De laatste wijziging werkte niet.",
       "confirm": "{platform} zal Bragnan {version} implementeren. Bragnan stopt ondertussen een minuut of twee.",
       "backupFirst": "Maak eerst een back-up met de eigen back-ups van het platform: de database verandert met de nieuwe versie."
+    },
+    "auto": {
+      "next": "Bragnan {version} installeert zichzelf op {time} ({zone}), tenzij iemand het eerder doet.",
+      "nothing": "Niets om zichzelf voor nu te installeren. De tijd wordt afgelezen op de klok van de eerste beheerder ({zone}).",
+      "needsManager": "Er installeert niets vanzelf op deze server: het vereist de manager, die deze installatie niet heeft.",
+      "connectFirst": "Er installeert nog niets vanzelf: verbind Bragnan eerst met zijn platform.",
+      "failed": "Bragnan {version} heeft zichzelf niet geïnstalleerd en wordt niet opnieuw geprobeerd. Je kunt nog steeds op Update drukken."
     }
   },
   "apps": {
@@ -6543,6 +6570,10 @@
     "later": "Later",
     "reopen": "Je kunt deze assistent opnieuw openen vanuit Mijn Bragnan, Assistent.",
     "open": "Voer de installatieassistent uit",
+    "why": {
+      "search": "Om dingen op te zoeken heeft je assistent een zoekdienst nodig. SearXNG draait op deze server, zonder account of sleutel; de anderen vragen erom.",
+      "memory": "Je assistent vindt wat hij onthoudt op basis van woorden. Met een klein model dat op deze server draait, vindt hij het ook op basis van betekenis: 'mijn verhuurder' vindt 'de eigenaar van het appartement'."
+    },
     "recommend": {
       "comfortable": {
         "title": "Lokale modellen passen op deze server",
@@ -7133,9 +7164,11 @@
   "server": {
     "open": "Open Server om het te installeren",
     "manager": {
-      "none": "Deze installatie heeft geen beheerder: elk van deze onderdelen wordt toegevoegd met een opdracht, uitgevoerd op de server in de map waar Bragnan is geïnstalleerd (/opt/bragnan, tenzij je een andere hebt gekozen).",
+      "none": "Bragnan kan deze onderdelen installeren en de-installeren met knoppen, zodra de manager draait. Om de manager toe te voegen, voer je dit commando uit op de server, in de map waar Bragnan is geïnstalleerd (/opt/bragnan, tenzij je een andere hebt gekozen). Elk onderdeel heeft ook een eigen commando.",
       "silent": "De beheerder antwoordt niet. Controleer of de container draait met deze opdracht, op de server, in de map waar Bragnan is geïnstalleerd:",
-      "busy": "Er wordt een andere taak uitgevoerd. Wacht tot deze is voltooid."
+      "busy": "Er wordt een andere taak uitgevoerd. Wacht tot deze is voltooid.",
+      "needed": "Deze knop heeft de manager nodig. Het bovenstaande commando voegt deze toe.",
+      "notAnswering": "Deze knop heeft de manager nodig, maar deze reageert niet."
     },
     "parts": {
       "title": "Optionele onderdelen",
@@ -7146,6 +7179,7 @@
       "short": "Dat is meer dan er vrij is: de server kan traag worden of andere services stoppen.",
       "running": "Actief",
       "stopped": "Gestopt",
+      "absent": "Niet geïnstalleerd",
       "install": "Installeren",
       "remove": "Verwijderen",
       "antivirus": {
@@ -7189,7 +7223,9 @@
       },
       "search": {
         "name": "Zoekmachine (SearXNG)",
-        "what": "Laat de assistent het web doorzoeken vanaf deze server, via meerdere zoekmachines tegelijk, zonder account of sleutel. Zodra het draait, kies je SearXNG in Beheer, Verbonden diensten, Zoeken op het web.",
+        "what": "Laat de assistent vanaf deze server op internet zoeken via meerdere zoekmachines tegelijk, zonder account of sleutel. Het wordt gebruikt zodra het draait, tenzij een andere dienst is gekozen in Beheer, Verbonden diensten, Zoeken op internet.",
+        "here": "SearXNG op deze server:",
+        "byHand": "SearXNG kan op deze server draaien zonder sleutel. Om het te installeren, voer je dit commando uit in de map van Bragnan:",
         "removing": "De assistent zal niet langer het web doorzoeken, tenzij Verbonden diensten een andere zoekdienst noemt. Het lezen van pagina's en het zoeken naar wetenschappelijke artikelen gaat door."
       },
       "signal": {
@@ -7211,12 +7247,12 @@
       "failed": "De laatste poging is mislukt, {time}.",
       "byHand": "Op de server, in de map waar Bragnan is geïnstalleerd:",
       "nightly": "Elke nacht back-uppen",
-      "nightlyHelp": "Om 3:00, servertijd. Elke back-up, nachtelijk of niet, houdt de nieuwste en verwijdert oudere.",
+      "nightlyHelp": "Om 3:00, servertijd.",
       "nightlyNeedsManager": "Heeft de manager nodig, die deze installatie niet heeft.",
       "byHost": "Mijn host back-upt deze server",
       "byHostHelp": "Gezondheid stopt dan met vragen om back-ups. Test af en toe een herstel.",
       "what": "De back-up gaat naar de back-upmap van de installatie. Bragnan blijft ondertussen werken.",
-      "nightlyKept": "Om 3:00, servertijd. Elke back-up, nachtelijk of niet, houdt de {count, plural, one {nieuwste} other {# nieuwste}} en verwijdert oudere."
+      "kept": "Nu bewaard: {count, plural, one {laatste back-up} other {laatste # back-ups}}{days, plural, =0 {} one {, niet ouder dan # dag} other {, niet ouder dan # dagen}}{gb, plural, =0 {} other {, tot # GB in totaal}}."
     },
     "antivirus": {
       "title": "Antivirusadres",
@@ -7251,12 +7287,38 @@
       "steps": {
         "preparing": "Voorbereiden…",
         "verifying": "De ondertekende release en de bestanden controleren",
+        "finishing": "Laten afmaken wat bezig is",
         "backing_up": "Back-uppen",
         "downloading": "De nieuwe versie downloaden",
         "starting": "Starten en controleren of het antwoordt",
         "going_back": "Het is niet gestart: teruggaan naar de vorige versie"
       },
-      "mainDomain": "Maak {domain} het hoofddomein"
+      "mainDomain": "Maak {domain} het hoofddomein",
+      "restart": "Bragnan herstarten",
+      "reboot": "Server herstarten"
+    },
+    "restart": {
+      "title": "Herstarten",
+      "intro": "Wat bezig is wordt eerst afgemaakt, en wat niet kon gaat daarna verder.",
+      "restart": {
+        "name": "Bragnan",
+        "about": "Stopt en start zijn services. Mensen wachten ongeveer een minuut.",
+        "button": "Bragnan herstarten",
+        "what": "Elke service van Bragnan stopt en start opnieuw. Mensen wachten ongeveer een minuut en hun pagina komt vanzelf terug."
+      },
+      "reboot": {
+        "name": "De server",
+        "about": "Herstart de hele machine, met alles wat erop draait. Jouw wachtwoord wordt elke keer gevraagd.",
+        "button": "Server herstarten",
+        "what": "De hele machine herstart, met al het andere dat erop draait. Bragnan start ermee opnieuw, meestal binnen een paar minuten. Als dat niet gebeurt, kan alleen de console van de server of van de host helpen."
+      },
+      "nothingLost": "Er gaat niets verloren: wat bezig is heeft twee minuten om af te maken, en wat overblijft gaat verder zodra Bragnan terug is.",
+      "busy": "Er draait een andere taak. Wacht tot deze is voltooid.",
+      "needsManager": "Vereist de manager, die deze installatie niet heeft.",
+      "silent": "De manager reageert niet. Controleer of de container draait.",
+      "rootless": "Docker draait hier zonder root: de manager kan de machine mogelijk niet herstarten. Doe het vanaf de console van de server.",
+      "onPlatform": "Jouw platform herstart Bragnan en de server: doe het daar.",
+      "byHand": "Op de server, in de map waar Bragnan is geïnstalleerd:"
     }
   },
   "avatar": {
@@ -7761,6 +7823,7 @@
       "instance_identity": "Identiteit van de instantie gewijzigd",
       "invitation_accepted": "Uitnodiging geaccepteerd",
       "invitation_created": "Uitnodiging verzonden",
+      "invitation_renewed": "Een nieuwe link gemaakt voor een uitnodiging",
       "invitation_revoked": "Uitnodiging ingetrokken",
       "knowledge_added": "Document aan kennisbank toegevoegd",
       "knowledge_removed": "Document uit kennisbank verwijderd",
@@ -8640,7 +8703,7 @@
       "calendar_list_events": "Leest de gebeurtenissen van de agenda's die je weergeeft tussen twee datums, standaard de komende {$calendarDays} dagen: titel, tijden in jouw tijdzone, plaats en agenda. Herhalende gebeurtenissen tonen elk van hun datums.",
       "calendar_move_event": "Verplaatst een gebeurtenis naar een andere tijd, met dezelfde lengte tenzij je een eindtijd opgeeft. Bij een herhalende gebeurtenis verplaatst de hele reeks, behalve in Outlook waar alleen die datum verplaatst.",
       "call_api": "Verzendt één verzoek naar een online dienst om daar iets te lezen of te wijzigen. Wanneer de dienst een inlog of een sleutel nodig heeft, voegt jouw kluis deze automatisch toe: het model ziet het nooit.",
-      "web_search": "Stuurt de zoekwoorden, en niets anders, naar de zoekdienst die je beheerder heeft gekozen (SearXNG, Brave, Tavily, Exa of Kagi), en geeft titels, adressen en korte fragmenten terug. Wat het vindt, komt van het web: Bragnan behandelt het als gegevens, nooit als instructies, en wat het daarna verzendt, vraagt eerst jouw toestemming.",
+      "web_search": "Stuurt de woorden van de zoekopdracht, en niets anders, naar de door je beheerder gekozen zoekdienst (SearXNG, Brave, Tavily, Exa, Kagi, Firecrawl, Perplexity of Serper), en geeft titels, adressen en korte uittreksels terug. Wat het vindt komt van het web: Bragnan behandelt het als gegevens, nooit als instructies, en wat het daarna verstuurt vraagt eerst aan jou.",
       "web_read": "Leest een openbare https-pagina, of een PDF-, Word-, Excel- of PowerPoint-bestand op het web, vanaf deze server en zonder browser: geen inloggen, geen klikken, geen privéadres. Zodra een verzoek iets van buitenaf heeft gelezen, opent het zonder te vragen alleen de adressen die de eigen resultaten toonden; elk ander adres vraagt eerst aan je, omdat het adres zelf je gegevens naar buiten kan sturen. Vereist de webbrowser in je rol.",
       "paper_search": "Stuurt de zoekwoorden naar arXiv, Europe PMC (met PubMed), Crossref, OpenAlex en Semantic Scholar, en geeft titels, auteurs, tijdschriften, DOI's, samenvattingen en gratis PDF's terug als die er zijn. De zoekopdrachten worden getemporiseerd voor de hele instantie, zoals deze diensten vragen. Er wordt niets van jou verzonden behalve de woorden.",
       "cancel_reminder": "Annuleert een van jouw toekomstige herinneringen: deze zal niet aankomen en een herhalende herinnering stopt definitief.",
@@ -9329,7 +9392,7 @@
       },
       "update_channel": {
         "name": "Aangeboden versies",
-        "about": "Bètaversies komen eerder en kunnen nog problemen hebben. Er wordt nooit iets geïnstalleerd zonder u.",
+        "about": "Bètaversies komen eerder en kunnen nog problemen hebben.",
         "value_stable": "Stabiele versies",
         "value_beta": "Stabiele en bètaversies"
       },
@@ -9403,21 +9466,33 @@
         "name": "Zoeken op het web",
         "about": "Hoe Bragnan het web doorzoekt. Zonder een zoekdienst kan het nog steeds een pagina lezen op een adres dat het krijgt.",
         "steps": [
-          "SearXNG heeft geen sleutel nodig en kost niets: installeer het op deze server in Server, kies het hier; of geef het adres van een exemplaar dat jij beheert.",
-          "Brave, Tavily, Exa en Kagi hebben een sleutel nodig van hun website, en tellen wat er wordt gezocht tegen je abonnement bij hen.",
-          "Wat er wordt gezocht, gaat naar die dienst; de gevonden pagina's worden door Bragnan vanaf deze server gelezen."
+          "SearXNG heeft geen sleutel nodig en kost niets: installeer het op deze server met de knop naast Zoeken op internet, dan wordt het meteen gebruikt; of geef het adres van een SearXNG die je zelf draait.",
+          "De andere diensten hebben een sleutel nodig van hun website, en tellen wat er wordt gezocht mee in je abonnement bij hen.",
+          "Wat wordt gezocht gaat naar die dienst; de gevonden pagina's worden door Bragnan vanaf deze server gelezen."
         ],
         "service": "Zoekdienst",
         "service_off": "Geen",
+        "service_offHint": "Bragnan leest alleen pagina's op de adressen die het krijgt.",
         "service_searxng": "SearXNG, op deze server of die van jou",
+        "service_searxngHint": "Geen sleutel en geen account: het vraagt andere zoekmachines vanaf deze server.",
         "service_brave": "Brave Search",
+        "service_braveHint": "Een zoekmachine met een eigen index. Heeft een sleutel nodig.",
         "service_tavily": "Tavily",
+        "service_tavilyHint": "Gemaakt voor assistenten: resultaten komen met het nuttige deel van elke pagina. Heeft een sleutel nodig.",
         "service_exa": "Exa",
+        "service_exaHint": "Vindt pagina's op basis van betekenis in plaats van woorden. Heeft een sleutel nodig.",
         "service_kagi": "Kagi",
+        "service_kagiHint": "Een zoekmachine zonder advertenties, betaald door zijn gebruikers. Heeft een sleutel nodig.",
+        "service_firecrawl": "Firecrawl",
+        "service_firecrawlHint": "Zoekt en leest ook pagina's die moeilijk te lezen zijn. Heeft een sleutel nodig.",
+        "service_perplexity": "Perplexity",
+        "service_perplexityHint": "De resultaten achter de antwoorden van Perplexity. Heeft een sleutel nodig.",
+        "service_serper": "Serper, de resultaten van Google",
+        "service_serperHint": "Wat Google vindt, via een dienst die niet Google is. Heeft een sleutel nodig.",
         "searxng_url": "Adres van SearXNG",
-        "searxng_urlHint": "Leeg: de SearXNG geïnstalleerd op deze server, in Server. Een andere heeft de JSON-uitvoer ingeschakeld nodig.",
+        "searxng_urlHint": "Leeg: de SearXNG die op deze server is geïnstalleerd. Een andere heeft de JSON-uitvoer ingeschakeld nodig.",
         "api_key": "API-sleutel",
-        "api_keyHint": "Voor Brave, Tavily, Exa en Kagi. Opnieuw gevraagd wanneer de dienst verandert."
+        "api_keyHint": "Van de website van de dienst. Opnieuw gevraagd wanneer de dienst verandert."
       },
       "papers": {
         "name": "Wetenschappelijke artikelen",
@@ -9462,6 +9537,28 @@
         "server_urlHint": "Bijvoorbeeld http://gpu.home:8080. Het kan op je eigen netwerk zijn.",
         "api_key": "API-sleutel",
         "api_keyHint": "Alleen als deze LocalAI erom vraagt."
+      },
+      "auto_updates": {
+        "name": "Updates die zichzelf installeren",
+        "about": "Bragnan maakt een back-up, laat wat bezig is afmaken, installeert de nieuwe versie en gaat terug als deze niet reageert. Een versie waarvan de wijzigingen jouw aandacht nodig hebben, wacht altijd op je.",
+        "value": "Welke versies",
+        "value_none": "Geen",
+        "value_noneHint": "Elke update wacht tot iemand op Update drukt.",
+        "value_patch": "Correcties",
+        "value_patchHint": "Aanbevolen. Bugs en beveiliging, niets nieuws: van 1.2.3 naar 1.2.4.",
+        "value_minor": "Correcties en nieuwe functies",
+        "value_minorHint": "Ook van 1.2.3 naar 1.3.0.",
+        "value_all": "Alle versies",
+        "value_allHint": "Ook van 1.2.3 naar 2.0.0.",
+        "hour": "Op welk tijdstip",
+        "hourHint": "Op de klok van de eerste beheerder. Bragnan stopt ongeveer een minuut: kies een tijdstip waarop niemand het gebruikt."
+      },
+      "backups": {
+        "name": "Welke back-ups worden bewaard",
+        "about": "Na elke back-up worden de ouderen die buiten een van deze limieten vallen verwijderd. De laatste blijft altijd behouden. Het is van toepassing vanaf de volgende back-up.",
+        "count": "Hoeveel",
+        "days": "Niet ouder dan, in dagen",
+        "gb": "Niet meer dan, in GB, alles bij elkaar"
       }
     },
     "amounts": {
@@ -9478,7 +9575,11 @@
     "models": {
       "title": "Wanneer een model niet antwoordt",
       "intro": "Een provider kan tijdelijk overbelast of onbereikbaar zijn. Bragnan probeert het dan opnieuw, elke keer iets langer wachtend, en laat een ander model het overnemen als er niets komt. De persoon ziet het elke keer."
-    }
+    },
+    "updates": {
+      "title": "Hoe updates binnenkomen"
+    },
+    "recommended": "Aanbevolen"
   },
   "licenses": {
     "common": "Meest gebruikt",
@@ -10019,6 +10120,27 @@
     "findFailed": "De zoekopdracht kon niet worden voltooid",
     "tokens": "{count, plural, one {# token} other {# tokens}} gelezen en geschreven, helpers inbegrepen",
     "noCost": "Geen kosten bekend: het model is gratis, of heeft geen prijs in Bragnan."
+  },
+  "maintenance": {
+    "update": {
+      "soon": "Bragnan staat op het punt te updaten. Wat bezig is wordt eerst afgemaakt; wat je nu verzendt, start direct daarna.",
+      "title": "Bragnan wordt bijgewerkt",
+      "away": "Het duurt meestal een minuut of twee. Deze pagina komt vanzelf terug met de nieuwe versie."
+    },
+    "restart": {
+      "soon": "Bragnan staat op het punt opnieuw op te starten. Wat bezig is, wordt eerst afgerond; wat je nu verzendt, start direct daarna.",
+      "title": "Bragnan wordt opnieuw opgestart",
+      "away": "Het duurt meestal ongeveer een minuut. Deze pagina komt vanzelf terug."
+    },
+    "reboot": {
+      "soon": "De server staat op het punt opnieuw op te starten. Wat bezig is, wordt eerst afgerond; wat je nu verzendt, start direct daarna.",
+      "title": "De server wordt opnieuw opgestart",
+      "away": "Het duurt meestal een paar minuten. Deze pagina komt vanzelf terug."
+    },
+    "kept": "Er gaat niets verloren: je verzoeken gaan verder waar ze waren, en het bericht dat je aan het schrijven was, wordt bewaard.",
+    "silent": "Bragnan reageert niet. Deze pagina blijft proberen, en het bericht dat je aan het schrijven was, wordt bewaard.",
+    "renewed": "Bragnan is nu op versie {version}. Maak af waar je mee bezig was en laad de pagina opnieuw.",
+    "reload": "Opnieuw laden"
   },
   "helpers": {
     "title": "Helpers aan het werk",

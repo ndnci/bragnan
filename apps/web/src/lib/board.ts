@@ -13,6 +13,7 @@ import {
 import { unwrap } from "@bragnan/sdk";
 import { useEffect, useState } from "react";
 import { api } from "./api";
+import { LiveSource } from "./liveSource";
 import { stagesOf, type Stage } from "./runSteps";
 
 const CARDS = ["runs", "board"];
@@ -60,7 +61,7 @@ export function useLiveCards(enabled: boolean): RequestCard[] {
   const [told, setTold] = useState<RequestCard[]>([]);
   useEffect(() => {
     if (!enabled) return;
-    let source: EventSource | null = null;
+    let source: LiveSource | null = null;
     const follow = () => {
       if (document.visibilityState === "hidden") {
         source?.close();
@@ -68,7 +69,7 @@ export function useLiveCards(enabled: boolean): RequestCard[] {
         return;
       }
       if (source) return;
-      source = new EventSource("/api/v1/runs/board/stream", { withCredentials: true });
+      source = new LiveSource("/api/v1/runs/board/stream");
       source.addEventListener("board", (e) => {
         let now: RequestCard[];
         try {

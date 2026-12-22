@@ -35,6 +35,20 @@ check found and says why. Administrators get one notification per new version, i
 language. The Health center shows **Updates** as needing attention while a newer version is
 offered.
 
+## Updates that install themselves
+
+With the manager, or on a connected platform, corrections (from 1.2.3 to 1.2.4) install themselves at 3:00, on the
+clock of the first administrator. In **Administration → Updates**, choose:
+
+- **Which versions**: none, corrections, new features too (1.3.0), or all of them (2.0.0);
+- **At what time**. Bragnan stops for about a minute: an hour when nobody uses it is best.
+
+It does what the **Update** button does: the signed list, the backup and the way back are the same. A version marked as
+having changes that need attention always waits for someone. One that does not start is put back, and is not tried again by
+itself. Administrators get a notification either way.
+
+An instance that was there before this feature is told first, and nothing installs itself during the next 24 hours.
+
 ## Updating with Docker Compose
 
 With the [installer](install.md), `./install.sh update` does steps 1, 3 and 4. By hand:

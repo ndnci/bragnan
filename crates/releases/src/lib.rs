@@ -7,7 +7,7 @@ use std::time::Duration;
 
 use aws_lc_rs::signature::{ED25519, UnparsedPublicKey};
 use base64::Engine as _;
-use bragnan_core::config::UpdateConfig;
+use bragnan_core::config::{AutoMode, UpdateConfig};
 use serde::{Deserialize, Serialize};
 
 /// The list is small; anything larger is refused unread.
@@ -121,6 +121,32 @@ pub fn parse(manifest: &[u8]) -> Result<Vec<(semver::Version, Release)>, CheckEr
             }
         })
         .collect()
+}
+
+/// The newest of `releases` that an instance on `current` installs by itself (ADR-0121). One with
+/// changes that need attention, or without its files for `through_manager`, waits for someone.
+pub fn by_itself<'a>(
+    releases: &'a [Release],
+    current: &str,
+    mode: AutoMode,
+    through_manager: bool,
+) -> Option<&'a Release> {
+    let now = semver::Version::parse(current).ok()?;
+    releases
+        .iter()
+        .filter(|r| !r.breaking && (r.bundle.is_some() || !through_manager))
+        .filter_map(|r| Some((semver::Version::parse(&r.version).ok()?, r)))
+        .filter(|(v, _)| {
+            *v > now
+                && match mode {
+                    AutoMode::None => false,
+                    AutoMode::Patch => (v.major, v.minor) == (now.major, now.minor),
+                    AutoMode::Minor => v.major == now.major,
+                    AutoMode::All => true,
+                }
+        })
+        .max_by(|a, b| a.0.cmp(&b.0))
+        .map(|(_, r)| r)
 }
 
 /// Verifies `signature` (base64 text) over `manifest` with `public_key`, then returns the releases

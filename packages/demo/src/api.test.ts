@@ -20,7 +20,7 @@ const account: DemoAccount = {
   responses: {
     // The real shape of `/me` (crates/api/src/routes/me.rs): the person in `user`.
     "GET /api/v1/me": recorded({
-      user: { id: "u1", display_name: "Alex Demo", locale: "en" },
+      user: { id: "u1", display_name: "Alex Demo", first_name: "Alex", last_name: "Demo", locale: "en" },
       agent: { name: "Bragnan" },
       workspaces: [],
       instance_halted: false,
@@ -83,6 +83,18 @@ describe("reads", () => {
       user: { id: "u1" },
     });
     expect(api.handle("GET", at("/api/v1/vault/items"), null).status).toBe(404);
+  });
+
+  it("a recording older than a field of the API has it, empty", async () => {
+    const tools = JSON.stringify({ halted: false, instance_halted: false, tools: [{ name: "x" }] });
+    const api = new DemoApi(
+      { responses: { "GET /api/v1/tools": { status: 200, type: "application/json", body: tools } } } as never,
+      [],
+      "2026-04-20T12:00:00Z",
+      { contract: document, unknownReply: () => "This is a demo." },
+    );
+    const said = (await body(api.handle("GET", at("/api/v1/tools"), null))) as Item;
+    expect(said).toMatchObject({ grants: [], free: false, tools: [{ name: "x", risk: "" }] });
   });
 
   it("a search answers what matches every word, not the whole list", async () => {
@@ -186,7 +198,8 @@ describe("writes stay in memory", () => {
   });
 
   it("a mode of autonomy applies, and one change by hand leaves it", async () => {
-    const careful = { admins: "careful", others: "careful", ask_pay: true, ask_reveal: true };
+    const asks = { ask_pay: true, ask_reveal: true, ask_erase: true, ask_outside: true, ask_open: true };
+    const careful = { admins: "careful", others: "careful", ...asks };
     const free = { ...careful, admins: "free", others: "free" };
     const features = { internet: false, browser: false, workshop: false };
     const api = make({

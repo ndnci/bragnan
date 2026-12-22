@@ -4,7 +4,7 @@
 
 Open the one-time link the installer printed (`https://…/setup#token=…`). The token is in the
 part after `#`, which browsers never send to a server, so it does not end up in access logs. Give
-your email, a passphrase of at least 12 characters, your name and your language. The link then
+your email, a passphrase of at least 12 characters, your first name, your last name if you wish, and your language. The link then
 stops working.
 
 Lost it, or it expired? `./install.sh setup-link` (or `bragnan admin bootstrap-token` in the API
@@ -44,9 +44,13 @@ you; the request waits in **Inbox** until you decide.
 
 ## Invite people
 
-In **My Bragnan → People**, an administrator invites people by email (or copies the invitation
-link when mail is not configured). Each person gets their own agent, memory and personal
-workspace; shared workspaces are for what a group works on together. Nobody, administrators
+In **My Bragnan → People**, an administrator invites people. Bragnan sends them the link from the server's
+outgoing email, set in **Administration → Outgoing email**; without one, copy the link and give it to them yourself.
+It works once, for 7 days. The list of waiting invitations says until when each one is good, and whether it was
+sent by email: **Send again** and **New link** make another link, and the one before stops working, because Bragnan
+keeps no link it could show a second time.
+
+Each person gets their own agent, memory and personal workspace; shared workspaces are for what a group works on together. Nobody, administrators
 included, reads another person's personal workspace.
 
 When the instance signs people in with a provider that itself decides who may use it, an

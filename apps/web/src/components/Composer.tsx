@@ -44,6 +44,7 @@ import {
   type Draft,
   type DraftItem,
 } from "@/lib/draft";
+import { keepMessage, keptMessage } from "@/lib/fileDrafts";
 import { NO_OPTIONS, type Private, type RequestOptions } from "@/lib/requestLimits";
 import { speaker, useSpeaking } from "@/lib/speaker";
 import { useUi } from "@/lib/store";
@@ -181,6 +182,20 @@ export function Composer({
   useEffect(() => {
     latest.current = { text, draft, newTopic, options, busy, canSend, conversation };
   });
+
+  // What was being written comes back with the page: the server may have restarted meanwhile. Not in
+  // private: nothing of it stays anywhere.
+  const inPrivate = secret !== null || Boolean(options.private);
+  const restored = useRef(false);
+  useEffect(() => {
+    if (!restored.current) {
+      restored.current = true;
+      const kept = keptMessage();
+      if (kept) queueMicrotask(() => setText((now) => now || kept));
+      return;
+    }
+    keepMessage(inPrivate ? "" : text);
+  }, [text, inPrivate]);
 
   // A request prepared elsewhere replaces the text, for the person to read, change and send.
   useEffect(() => {
@@ -478,6 +493,7 @@ export function Composer({
             <RequestChips options={options} onChange={setOptions} onEdit={() => setLimitsOpen(true)} />
           </div>
         )}
+        {draft.items.length > 0 && <span hidden data-holds-files="" />}
         {draft.items.length > 0 && (
           <Attachments
             items={draft.items}

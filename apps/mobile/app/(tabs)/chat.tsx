@@ -249,7 +249,7 @@ export default function Chat() {
         <ScrollView ref={scroll} contentContainerStyle={styles.list} keyboardShouldPersistTaps="handled">
           {turns.length === 0 && (
             <Text accessibilityRole="header" style={[styles.hello, { color: theme.text }]}>
-              {t("hello", { name: me.data?.user.display_name ?? "" })}
+              {t("hello", { name: me.data?.user.first_name ?? me.data?.user.display_name ?? "" })}
             </Text>
           )}
           {turns.map((turn) => (

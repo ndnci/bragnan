@@ -83,7 +83,8 @@ export const settingsTabs: SettingsTab[] = [
       "settings.themes",
       "settings.language",
       "settings.timezone",
-      "settings.displayName",
+      "settings.firstName",
+      "settings.lastName",
       "cards.keep",
       "avatar",
     ],
@@ -297,7 +298,13 @@ export const settingsTabs: SettingsTab[] = [
     needs: "connections",
     group: "integrations",
     icon: IconTopologyStar3,
-    search: ["options.services", "options.units.google", "options.units.microsoft", "options.units.dropbox"],
+    search: [
+      "options.services",
+      "options.units.google",
+      "options.units.microsoft",
+      "options.units.dropbox",
+      "options.units.web_search",
+    ],
   },
   {
     id: "chatApps",
@@ -398,7 +405,7 @@ export const settingsTabs: SettingsTab[] = [
     needs: "server",
     group: "server",
     icon: IconRefresh,
-    search: ["updates", "options.units.update_channel"],
+    search: ["updates", "options.units.update_channel", "options.units.auto_updates"],
   },
 ];
 
