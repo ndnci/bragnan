@@ -1014,16 +1014,23 @@ pub async fn execute_with_files(
             LoopEnd::Failed { code, message } => fail(db, scope, run.id, &code, &message).await,
         }
     };
-    // A new topic gets its title meanwhile, from the light model when the run has one.
+    // A new topic gets its title from the light model meanwhile. Without one, the model that answered
+    // gives it once it is done: it must not take the end of a budget from the answer, nor be asked when
+    // it just failed or when a limit stopped the request.
     let naming = async {
-        if let Some((topic, title)) = &opened {
-            let main = || aside(&models.candidates[models.main_from]);
-            let model = arbiter.unwrap_or_else(main);
-            model.name_topic(*topic, title, &request).await;
+        if let (Some(light), Some((topic, title))) = (&arbiter, &opened) {
+            light.name_topic(*topic, title, &request).await;
         }
     };
     let (ended, ()) = tokio::join!(answering, naming);
-    ended
+    ended?;
+    if let (None, Some((topic, title))) = (&arbiter, &opened)
+        && runs::went_well(db, scope, run.id).await.map_err(retry)?
+    {
+        let answered = &models.candidates[active.load(Ordering::Relaxed)];
+        aside(answered).name_topic(*topic, title, &request).await;
+    }
+    Ok(())
 }
 
 /// What a reading run (ADR-0056) is given: its instructions, the text it reads and its tools.

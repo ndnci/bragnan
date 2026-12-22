@@ -369,7 +369,8 @@ async fn writing_code_moves_to_the_performance_models_when_allowed() {
     let r = run(&db, ada, "Compute it with a script", None).await;
     assert_eq!(r.status, "succeeded", "{:?}", r.error_message);
     assert_eq!(answer(&db, ada, &r).await, "From the performance model.");
-    assert_eq!(called(&db, r.id).await, [coder, perf]);
+    // The last call gives the new topic its title: the model that answered is asked.
+    assert_eq!(called(&db, r.id).await, [coder, perf, perf]);
     assert_eq!(r.performance_reason.as_deref(), Some("writes_code"));
     let routed = events_of(&db, ada, r.id, "model.routed").await;
     assert_eq!(routed.len(), 1);

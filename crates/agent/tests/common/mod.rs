@@ -81,3 +81,10 @@ pub async fn run_job(db: &Db, scope: Scope, text: &str) -> RunJob {
         user_id: scope.user_id,
     }
 }
+
+/// Whether a model is asked for the title of a new topic, aside from the conversation. The fake models of
+/// tests about something else refuse it, so that only the turns count (titles: `model_choice.rs`).
+#[allow(dead_code)]
+pub fn asks_a_title(request: &str) -> bool {
+    request.contains("You name the subject of a person")
+}

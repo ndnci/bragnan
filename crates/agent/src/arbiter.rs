@@ -9,7 +9,7 @@
 //!
 //! The same model gives a new topic its title (ADR-0094), under the same rules: one line of text,
 //! never an instruction, shown to its owner alone. Without a light model, or when the person chose the
-//! model, the one that answers gives it.
+//! model, the one that answered gives it, after its answer.
 
 use std::time::Duration;
 

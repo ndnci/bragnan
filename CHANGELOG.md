@@ -8,7 +8,7 @@ its Conventional Commits.
 
 ### Topics
 - **A new topic always gets a short title**: without a light model, or when you choose the model of a
-  message, the model that answers gives it. It kept the first words of the message before.
+  message, the model that answered gives it. It kept the first words of the message before.
 - **Your assistant can rename the topic** you are talking about: ask it for a title, or a better one. The
   card, the history and the details of the request follow at once.
 
