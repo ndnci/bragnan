@@ -1,4 +1,4 @@
-<!-- from b6e8d801cbc9 -->
+<!-- from ebd69c544405 -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
@@ -8,8 +8,8 @@
 
 <p align="center">
   <strong>Ikke nok en chatbot. Din egen intelligens.</strong><br>
-  En privat assistent med minne, filer, oppgaver, e-post, tale og apper, som kjører på din egen server
-  med språkmodellene du velger.
+  En privat assistent med hukommelse, filer, oppgaver, e-post, tale og apper, som kjører på din egen server
+  med de språkmodellene du velger.
 </p>
 
 <!-- languages -->
@@ -54,7 +54,13 @@
 
 ---
 
-Bragnan er en assistent du selv hoster. Den husker det som betyr noe for deg, arbeider med filene dine, oppgaver, kalender og e-post, og spør før den gjør noe som har effekt utenfor. Den kjører på én Linux-server med Docker, beholder dataene dine i din PostgreSQL og dine volumer, og snakker med modellleverandørene du kobler til: hostede med dine egne nøkler, eller Ollama på din egen maskinvare. Den sender ingenting om deg eller din instans til de som lager den.
+Bragnan er en assistent du selv er vert for. Den husker det som betyr noe for deg, jobber med dine
+filer, oppgaver, kalender og e-post, og spør før den gjør noe som har effekt utenfor. Den kjører
+på én Linux-server med Docker, lagrer dataene dine i din egen PostgreSQL og dine volumer, og snakker
+med modellleverandørene du kobler til: vertstjenester med dine egne nøkler, eller Ollama på din egen
+maskinvare. Den sender ingenting om deg eller hva du gjør til de som lager den. Hvis du godtar når den spør,
+forteller den dem én gang i uken at én installasjon til finnes: [et tilfeldig tall og dens
+versjon](docs/operations/install-count.md), ingenting annet.
 
 <!-- from a87c3da18d78 -->
 ## Rask start

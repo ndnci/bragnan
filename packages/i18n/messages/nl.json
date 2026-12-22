@@ -4513,6 +4513,24 @@
       "failed": "Bragnan {version} heeft zichzelf niet geïnstalleerd en wordt niet opnieuw geprobeerd. Je kunt nog steeds op Update drukken."
     }
   },
+  "installCount": {
+    "ask": "Mag deze installatie worden geteld?",
+    "why": "Bragnan heeft geen manier om te weten of iemand het gebruikt. Als je akkoord gaat, meldt deze server één keer per week dat hij bestaat en welke versie hij draait. Dat vertelt de makers of het de moeite waard is om door te gaan en welke oude versies nog correcties nodig hebben.",
+    "sends": "Dit is alles wat er wordt verzonden:",
+    "to": "Naar {address}, één keer per week.",
+    "nothingElse": "Het nummer is alleen hiervoor willekeurig getrokken. Niets over jou, jouw server of wat je doet; de ontvanger bewaart geen adres.",
+    "yes": "Ja, tel het",
+    "no": "Nee",
+    "answeredYes": "Dank je. Het wordt geteld; Beheer, Updates kunnen dit wijzigen.",
+    "answeredNo": "Er wordt niets verzonden. Beheer, Updates kunnen dit wijzigen.",
+    "lastSent": "Laatst verzonden op {time}.",
+    "soon": "De eerste keer is binnen het uur.",
+    "failed": {
+      "unreachable": "De laatste keer is het niet aangekomen: het adres reageerde niet. De volgende dag opnieuw geprobeerd.",
+      "refused": "De laatste keer werd het niet geaccepteerd. De volgende dag opnieuw geprobeerd."
+    },
+    "notHere": "Niet mogelijk hier: deze build heeft geen plek om het naartoe te sturen, of iemand anders beheert deze instantie voor jou. Er wordt niets verzonden."
+  },
   "apps": {
     "installed": {
       "settings": "Instellingen",
@@ -9563,6 +9581,15 @@
         "hour": "Op welk tijdstip",
         "hourHint": "Op de klok van de eerste beheerder. Bragnan stopt ongeveer een minuut: kies een tijdstip waarop niemand het gebruikt."
       },
+      "install_count": {
+        "name": "Geteld bij de installaties",
+        "about": "Zodat de makers van Bragnan weten hoeveel installaties er zijn en welke versies nog draaien.",
+        "value": "Tel deze installatie",
+        "value_on": "Geteld",
+        "value_onHint": "Eén keer per week een willekeurig nummer en de versie.",
+        "value_off": "Niet geteld",
+        "value_offHint": "Er wordt niets verzonden."
+      },
       "backups": {
         "name": "Welke back-ups worden bewaard",
         "about": "Na elke back-up worden de ouderen die buiten een van deze limieten vallen verwijderd. De laatste blijft altijd behouden. Het is van toepassing vanaf de volgende back-up.",
@@ -10297,6 +10324,7 @@
       "files_purge": "De prullenbak legen",
       "files_scan": "Viruscontrole van een bestand",
       "github_push_drafts": "Antwoorden op GitHub voorbereiden",
+      "installs_count": "Aantal installaties",
       "learning_reflect": "Leren van een verzoek",
       "learning_review": "Kiezen wat te beoordelen",
       "learning_review_one": "Beoordelen wat is geleerd",

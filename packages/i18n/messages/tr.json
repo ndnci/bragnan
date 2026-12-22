@@ -4513,6 +4513,24 @@
       "failed": "Bragnan {version} kendini yükleyemedi ve tekrar denenmiyor. Yine de Güncelle'ye basabilirsiniz."
     }
   },
+  "installCount": {
+    "ask": "Bu kurulum sayılsın mı?",
+    "why": "Bragnan'ın onu kullanan olduğunu bilmesinin bir yolu yok. Kabul ederseniz, bu sunucu haftada bir kez orada olduğunu ve hangi sürümü çalıştırdığını söyler. Bu, onu yapanlara devam etmeye değip değmediğini ve hangi eski sürümlerin hala düzeltilmesi gerektiğini bildirir.",
+    "sends": "Gönderdiği tek şey bu:",
+    "to": "{address} adresine, haftada bir kez.",
+    "nothingElse": "Sayı sadece bunun için rastgele seçildi. Sizinle, sunucunuzla veya yaptıklarınızla ilgili hiçbir şey; alıcı hiçbir adres tutmaz.",
+    "yes": "Evet, say",
+    "no": "Hayır",
+    "answeredYes": "Teşekkürler. Sayıldı; Yönetim, Güncellemeler bunu değiştirebilir.",
+    "answeredNo": "Hiçbir şey gönderilmiyor. Yönetim, Güncellemeler bunu değiştirebilir.",
+    "lastSent": "Son gönderilme: {time}.",
+    "soon": "İlk kez bir saat içinde.",
+    "failed": {
+      "unreachable": "Son seferde ulaşmadı: adres yanıt vermedi. Ertesi gün tekrar denendi.",
+      "refused": "Son seferde kabul edilmedi. Ertesi gün tekrar denendi."
+    },
+    "notHere": "Burada mümkün değil: bu yapının gönderecek yeri yok veya bu örneği sizin için başkası çalıştırıyor. Hiçbir şey gönderilmiyor."
+  },
   "apps": {
     "installed": {
       "settings": "Ayarlar",
@@ -9563,6 +9581,15 @@
         "hour": "Saat kaçta",
         "hourHint": "İlk yöneticinin saatine göre. Bragnan yaklaşık bir dakika durur: kimsenin kullanmadığı bir saat seçin."
       },
+      "install_count": {
+        "name": "Kurulumlar arasında sayılan",
+        "about": "Böylece Bragnan'ı yapanlar kaç kurulum olduğunu ve hangi sürümlerin hala çalıştığını bilir.",
+        "value": "Bu kurulumu say",
+        "value_on": "Sayıldı",
+        "value_onHint": "Haftada bir kez, rastgele bir sayı ve sürüm.",
+        "value_off": "Sayılmadı",
+        "value_offHint": "Hiçbir şey gönderilmiyor."
+      },
       "backups": {
         "name": "Hangi yedekler saklanır",
         "about": "Her yedekten sonra, bu sınırların ötesindeki eski yedekler silinir. Son yedek her zaman kalır. Bir sonraki yedekten itibaren geçerlidir.",
@@ -10297,6 +10324,7 @@
       "files_purge": "Çöpü boşaltma",
       "files_scan": "Bir dosyanın virüs taraması",
       "github_push_drafts": "GitHub'da yanıtlar hazırlama",
+      "installs_count": "Kurulum sayısı",
       "learning_reflect": "Bir istekten öğrenme",
       "learning_review": "İncelenecekleri seçme",
       "learning_review_one": "Öğrenilenleri inceleme",

@@ -220,10 +220,31 @@ async fn only_administrators_see_the_server() {
             json!({ "address": null }),
         ),
         ("PUT", "/api/v1/admin/updates/checks", json!({ "on": false })),
+        ("GET", "/api/v1/admin/install-count", Value::Null),
     ] {
         let (s, _, _) = call(&app, req(method, uri, &bob, body)).await;
         assert_eq!(s, StatusCode::FORBIDDEN, "{method} {uri}");
     }
+}
+
+/// ADR-0125: what is shown is what the worker sends; nobody answered yet, and a test is never counted.
+#[tokio::test]
+async fn the_count_of_installations_shows_exactly_what_it_sends() {
+    let (db, app, ada, _) = instance(None).await;
+    let (s, v) = json_of(&app, get("/api/v1/admin/install-count", &ada)).await;
+    assert_eq!(s, StatusCode::OK, "{v}");
+    let id: uuid::Uuid = sqlx::query_scalar("SELECT id FROM install_count")
+        .fetch_one(db.system())
+        .await
+        .unwrap();
+    assert_eq!(
+        v["sends"],
+        json!({ "id": id, "version": env!("CARGO_PKG_VERSION") })
+    );
+    assert!(
+        v["on"].is_null() && v["address"].is_null() && v["sent_at"].is_null(),
+        "{v}"
+    );
 }
 
 #[tokio::test]

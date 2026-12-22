@@ -4513,6 +4513,24 @@
       "failed": "Bragnan {version} ei asentunut itsestään, eikä sitä yritetä uudelleen. Voit silti painaa Päivitä."
     }
   },
+  "installCount": {
+    "ask": "Lasketaanko tämä asennus?",
+    "why": "Bragnanilla ei ole keinoa tietää, käyttääkö sitä kukaan. Jos hyväksyt, tämä palvelin kertoo kerran viikossa, että se on olemassa ja mitä versiota se käyttää. Se kertoo tekijöille, onko jatkaminen kannattavaa ja mitkä vanhat versiot tarvitsevat vielä korjauksia.",
+    "sends": "Tämä on kaikki, mitä se lähettää:",
+    "to": "Kohteeseen {address}, kerran viikossa.",
+    "nothingElse": "Numero arvottiin satunnaisesti vain tätä varten. Mitään tietoa sinusta, palvelimestasi tai tekemisistäsi ei lähetetä; vastaanottaja ei säilytä mitään osoitetta.",
+    "yes": "Kyllä, laske se",
+    "no": "Ei",
+    "answeredYes": "Kiitos. Se on laskettu; Ylläpito, Päivitykset voivat muuttaa sen.",
+    "answeredNo": "Mitään ei lähetetä. Ylläpito, Päivitykset voivat muuttaa sen.",
+    "lastSent": "Viimeksi lähetetty {time}.",
+    "soon": "Ensimmäinen kerta on tunnin sisällä.",
+    "failed": {
+      "unreachable": "Viime kerralla se ei saapunut: osoite ei vastannut. Yritettiin uudelleen seuraavana päivänä.",
+      "refused": "Viime kerralla sitä ei hyväksytty. Yritettiin uudelleen seuraavana päivänä."
+    },
+    "notHere": "Ei mahdollista täällä: tällä versiolla ei ole mihin lähettää, tai joku muu ylläpitää tätä instanssia puolestasi. Mitään ei lähetetä."
+  },
   "apps": {
     "installed": {
       "settings": "Asetukset",
@@ -9563,6 +9581,15 @@
         "hour": "Mihin aikaan",
         "hourHint": "Ensimmäisen ylläpitäjän kellon mukaan. Bragnan pysähtyy noin minuutiksi: valitse tunti, jolloin kukaan ei käytä sitä."
       },
+      "install_count": {
+        "name": "Laskettu asennusten joukkoon",
+        "about": "Jotta Bragnanin tekijät tietävät, kuinka monta asennusta on olemassa ja mitkä versiot ovat vielä käytössä.",
+        "value": "Laske tämä asennus",
+        "value_on": "Laskettu",
+        "value_onHint": "Kerran viikossa satunnaisluku ja versio.",
+        "value_off": "Ei laskettu",
+        "value_offHint": "Mitään ei lähetetä."
+      },
       "backups": {
         "name": "Mitkä varmuuskopiot säilytetään",
         "about": "Jokaisen varmuuskopion jälkeen tätä vanhemmat, jotka ylittävät jonkin näistä rajoista, poistetaan. Viimeisin säilyy aina. Se koskee seuraavasta varmuuskopiosta alkaen.",
@@ -10297,6 +10324,7 @@
       "files_purge": "Tyhjennetään roskakori",
       "files_scan": "Tiedoston virustarkistus",
       "github_push_drafts": "Valmistellaan vastauksia GitHubissa",
+      "installs_count": "Asennusten määrä",
       "learning_reflect": "Oppiminen pyynnöstä",
       "learning_review": "Valitaan, mitä tarkastellaan",
       "learning_review_one": "Tarkastellaan opittua",

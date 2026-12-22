@@ -30,7 +30,7 @@ pub fn section(unit: &Unit) -> &'static str {
         Group::Messaging => "chatApps",
         Group::Limits if unit.id == "backups" => "server",
         Group::Limits => "retention",
-        Group::Network if matches!(unit.id, "update_channel" | "auto_updates") => "updates",
+        Group::Network if matches!(unit.id, "update_channel" | "auto_updates" | "install_count") => "updates",
         Group::Network => "network",
         Group::Models => "providers",
     }

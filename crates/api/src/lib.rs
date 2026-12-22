@@ -325,6 +325,10 @@ pub fn router(state: AppState) -> Router {
         .route("/domains/allowed", get(routes::domains::allowed))
         .route("/admin/server", get(routes::server::get_server))
         .route("/admin/server/use", get(routes::work::get_use))
+        .route(
+            "/admin/install-count",
+            get(routes::install_count::get_install_count),
+        )
         .route("/admin/work", get(routes::work::list_work))
         .route("/admin/work/{source}/{id}/stop", post(routes::work::stop_work))
         .route("/admin/server/jobs", post(routes::server::start_job))

@@ -965,6 +965,18 @@ pub const UNITS: &[Unit] = &[
             field("hour", "BRAGNAN_AUTO_UPDATE_HOUR", number(0, 23)).or("3"),
         ],
     ),
+    // Whether this installation is counted (ADR-0125). No default: nothing is sent until someone answers.
+    Unit {
+        id: "install_count",
+        group: Group::Network,
+        sensitive: false,
+        anchor: None,
+        fields: &[field(
+            "value",
+            "BRAGNAN_INSTALL_COUNT",
+            Kind::Choice(&["on", "off"]),
+        )],
+    },
     // No defaults: until an administrator chooses, the installer's own limits apply.
     alone(
         "backups",

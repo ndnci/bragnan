@@ -2,7 +2,8 @@
 
 This page lists what Bragnan keeps, for how long, and what deletes it. All data stays in your own
 PostgreSQL database and storage directory. Bragnan sends nothing elsewhere unless you connect a
-remote provider.
+remote provider, with one exception that it asks about first: [the count of
+installations](../operations/install-count.md), a random number and the version once a week.
 
 Automatic deletions run in the worker's `maintenance.purge` job. The job is idempotent: it only
 deletes rows older than a fixed age. The retention periods are constants in

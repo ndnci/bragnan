@@ -3285,6 +3285,17 @@ export function useExportStats() {
 export type Release = Schemas["Release"];
 export type Updates = Schemas["UpdatesDto"];
 
+export type InstallCount = Schemas["InstallCount"];
+
+/** Whether this installation is counted, and what that sends (ADR-0125). */
+export function useInstallCount(enabled = true) {
+  return useQuery({
+    queryKey: ["install-count"],
+    enabled,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/install-count")),
+  });
+}
+
 export function useUpdates() {
   return useQuery({
     queryKey: ["updates"],

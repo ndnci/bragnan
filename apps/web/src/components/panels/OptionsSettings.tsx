@@ -56,6 +56,7 @@ import {
   IconWorldSearch,
   IconTelescope,
   type Icon,
+  IconUsersGroup,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
@@ -128,6 +129,7 @@ const ICONS: Record<string, Icon> = {
   trusted_proxies: IconRoute,
   update_channel: IconRefresh,
   auto_updates: IconClockCheck,
+  install_count: IconUsersGroup,
   backups: IconDatabaseExport,
   model_retries: IconRepeat,
   model_failover: IconArrowsExchange,
@@ -172,6 +174,7 @@ export function OptionCard({ id, only }: OptionsOf) {
     proxies: { title: t("network.proxies") },
     trusted: { title: t("network.trusted") },
     updates: { title: t("updates.title") },
+    installCount: { title: t("units.install_count.name") },
     backups: { title: t("units.backups.name") },
     models: { title: t("models.title"), intro: t("models.intro") },
   };

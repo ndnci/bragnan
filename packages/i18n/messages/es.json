@@ -4513,6 +4513,24 @@
       "failed": "Bragnan {version} no se instaló automáticamente y no se volverá a intentar. Aún puedes presionar Actualizar."
     }
   },
+  "installCount": {
+    "ask": "¿Puede contarse esta instalación?",
+    "why": "Bragnan no tiene forma de saber si alguien lo usa. Si estás de acuerdo, este servidor informa una vez por semana que está ahí y qué versión ejecuta. Eso es lo que les dice a quienes lo crean si vale la pena continuar y qué versiones antiguas aún necesitan correcciones.",
+    "sends": "Esto es todo lo que envía:",
+    "to": "A {address}, una vez por semana.",
+    "nothingElse": "El número se eligió al azar solo para esto. Nada sobre ti, tu servidor o lo que haces; el receptor no guarda ninguna dirección.",
+    "yes": "Sí, cuéntalo",
+    "no": "No",
+    "answeredYes": "Gracias. Está contado; Administración, Actualizaciones pueden cambiarlo.",
+    "answeredNo": "No se envía nada. Administración, Actualizaciones pueden cambiarlo.",
+    "lastSent": "Último envío el {time}.",
+    "soon": "La primera vez es dentro de la hora.",
+    "failed": {
+      "unreachable": "La última vez no llegó: la dirección no respondió. Se intentó de nuevo al día siguiente.",
+      "refused": "La última vez no fue aceptado. Se intentó de nuevo al día siguiente."
+    },
+    "notHere": "No es posible aquí: esta compilación no tiene a dónde enviarlo, o alguien más ejecuta esta instancia por ti. No se envía nada."
+  },
   "apps": {
     "installed": {
       "settings": "Ajustes",
@@ -9563,6 +9581,15 @@
         "hour": "A qué hora",
         "hourHint": "En el reloj del primer administrador. Bragnan se detiene durante aproximadamente un minuto: elige una hora en la que nadie lo use."
       },
+      "install_count": {
+        "name": "Contado entre las instalaciones",
+        "about": "Para que quienes crean Bragnan sepan cuántas instalaciones hay y qué versiones siguen funcionando.",
+        "value": "Contar esta instalación",
+        "value_on": "Contado",
+        "value_onHint": "Una vez por semana, un número aleatorio y la versión.",
+        "value_off": "No contado",
+        "value_offHint": "No se envía nada."
+      },
       "backups": {
         "name": "Qué copias de seguridad se conservan",
         "about": "Después de cada copia de seguridad, las más antiguas que superen cualquiera de estos límites se eliminan. La última siempre se conserva. Se aplica a partir de la siguiente copia de seguridad.",
@@ -10297,6 +10324,7 @@
       "files_purge": "Vaciar la papelera",
       "files_scan": "Análisis de virus de un archivo",
       "github_push_drafts": "Preparando respuestas en GitHub",
+      "installs_count": "Recuento de instalaciones",
       "learning_reflect": "Aprender de una solicitud",
       "learning_review": "Elegir qué revisar",
       "learning_review_one": "Revisando lo aprendido",

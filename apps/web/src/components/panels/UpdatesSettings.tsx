@@ -35,6 +35,7 @@ import {
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { ReleaseNotes } from "@/lib/releaseNotes";
 import { ServerJobModal } from "./server/ServerJob";
+import { InstallCountCard } from "./InstallCount";
 import { OptionCard } from "./OptionsSettings";
 import { Card, PanelSkeleton, useNotify } from "./ui";
 
@@ -169,6 +170,7 @@ export function UpdatesSettings() {
         />
       ))}
       {latest && !s.manager && !p && <HowTo release={latest} current={s.current_version} />}
+      <InstallCountCard />
     </div>
   );
 }

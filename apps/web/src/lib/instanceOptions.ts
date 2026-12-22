@@ -54,6 +54,7 @@ export const OPTION_CARDS = {
   trusted: ["app_registries", "app_publishers"],
   proxies: ["trusted_proxies"],
   updates: ["update_channel", "auto_updates"],
+  installCount: ["install_count"],
   backups: ["backups"],
   models: [
     "model_retries",

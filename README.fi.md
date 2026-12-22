@@ -1,4 +1,4 @@
-<!-- from b6e8d801cbc9 -->
+<!-- from ebd69c544405 -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
@@ -7,8 +7,9 @@
 </p>
 
 <p align="center">
-  <strong>Ei enää toinen chatbot. Oma älykkyytesi.</strong><br>
-  Yksityinen avustaja, jolla on muisti, tiedostot, tehtävät, sähköposti, ääni ja sovellukset, ja joka toimii sinun palvelimellasi valitsemillasi kielimalleilla.
+  <strong>Ei vain toinen chatbot. Oma älykkyytesi.</strong><br>
+  Yksityinen avustaja, jolla on muisti, tiedostot, tehtävät, sähköposti, ääni ja sovellukset. Se toimii omalla palvelimellasi
+  valitsemillasi kielimalleilla.
 </p>
 
 <!-- languages -->
@@ -40,11 +41,11 @@
 
 <p align="center">
   <a href="https://github.com/ndnci/bragnan/actions/workflows/ci.yml"><img src="https://github.com/ndnci/bragnan/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/ndnci/bragnan/releases"><img src="https://img.shields.io/github/v/release/ndnci/bragnan?include_prereleases&color=6d4fd8" alt="Release"></a>
-  <a href="https://github.com/ndnci/bragnan/pkgs/container/bragnan-server"><img src="https://img.shields.io/badge/ghcr.io-ndnci%2Fbragnan--server-6d4fd8" alt="Container images"></a>
-  <a href="https://docs.bragnan.com"><img src="https://img.shields.io/badge/docs-docs.bragnan.com-6d4fd8" alt="Documentation"></a>
-  <a href="https://docs.bragnan.com/demo/"><img src="https://img.shields.io/badge/demo-try%20it-6d4fd8" alt="Try the demo"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-6d4fd8" alt="Apache-2.0 license"></a>
+  <a href="https://github.com/ndnci/bragnan/releases"><img src="https://img.shields.io/github/v/release/ndnci/bragnan?include_prereleases&color=6d4fd8" alt="Julkaisu"></a>
+  <a href="https://github.com/ndnci/bragnan/pkgs/container/bragnan-server"><img src="https://img.shields.io/badge/ghcr.io-ndnci%2Fbragnan--server-6d4fd8" alt="Säiliökuvat"></a>
+  <a href="https://docs.bragnan.com"><img src="https://img.shields.io/badge/docs-docs.bragnan.com-6d4fd8" alt="Dokumentaatio"></a>
+  <a href="https://docs.bragnan.com/demo/"><img src="https://img.shields.io/badge/demo-try%20it-6d4fd8" alt="Kokeile demoa"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-6d4fd8" alt="Apache-2.0-lisenssi"></a>
 </p>
 
 <p align="center">
@@ -53,7 +54,13 @@
 
 ---
 
-Bragnan on avustaja, jonka isännöit itse. Se muistaa, mikä on sinulle tärkeää, toimii tiedostojesi, tehtäviesi, kalenterisi ja sähköpostisi kanssa, ja kysyy ennen kuin tekee mitään, millä on ulkoinen vaikutus. Se toimii yhdellä Linux-palvelimella Dockerin avulla, säilyttää tietosi sinun PostgreSQL:ssäsi ja volyymeissasi, ja keskustelee niiden mallitarjoajien kanssa, joihin yhdistät: isännöidyt omilla avaimillasi tai Ollama omalla laitteistollasi. Se ei lähetä mitään sinusta tai instanssistasi sen tekijöille.
+Bragnan on avustaja, jonka isännöit itse. Se muistaa, mikä sinulle on tärkeää, työskentelee
+tiedostojesi, tehtäviesi, kalenterisi ja sähköpostisi kanssa, ja kysyy ennen kuin tekee mitään, jolla on vaikutusta ulkopuolelle. Se toimii
+yhdellä Linux-palvelimella Dockerin avulla, säilyttää tietosi PostgreSQL-tietokannassasi ja volumeissasi, ja keskustelee
+mallintarjoajien kanssa, joihin yhdistät: isännöityihin omilla avaimillasi tai Ollamaan omalla
+laitteistollasi. Se ei lähetä mitään sinusta tai tekemisistäsi sen tekijöille. Jos hyväksyt, kun se kysyy, se
+kertoo heille kerran viikossa, että yksi asennus lisää on olemassa: [satunnainen numero ja sen
+versio](docs/operations/install-count.md), ei muuta.
 
 <!-- from a87c3da18d78 -->
 ## Pika-aloitus

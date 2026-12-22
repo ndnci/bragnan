@@ -50,6 +50,7 @@ use crate::{error, routes};
         routes::server::job_log,
         routes::server::set_backups,
         routes::server::set_antivirus,
+        routes::install_count::get_install_count,
         routes::work::list_work,
         routes::work::stop_work,
         routes::work::get_use,

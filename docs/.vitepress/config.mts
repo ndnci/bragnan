@@ -73,6 +73,7 @@ const sidebar: DefaultTheme.Sidebar = {
         { text: "Domains", link: "/operations/domains" },
         { text: "Health center", link: "/operations/health" },
         { text: "Server activity", link: "/operations/server-activity" },
+        { text: "The count of installations", link: "/operations/install-count" },
         { text: "Resource use", link: "/operations/resources" },
         { text: "Statistics and costs", link: "/operations/statistics" },
         { text: "Files and storage", link: "/operations/files" },

@@ -88,6 +88,13 @@ impl Environment {
         if field.variable == "BRAGNAN_AUTO_UPDATES" && self.get("BRAGNAN_CLOUD_DOMAINS_URL").is_some() {
             return Some("none");
         }
+        // What was answered when Bragnan was installed, which an administrator may change (ADR-0125).
+        if field.variable == "BRAGNAN_INSTALL_COUNT" {
+            let said = self.get(field.variable);
+            return ["on", "off"]
+                .into_iter()
+                .find(|v| said.as_deref().map(str::trim) == Some(v));
+        }
         field.default
     }
 

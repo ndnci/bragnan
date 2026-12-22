@@ -170,6 +170,12 @@ Search in memories and files (docs/operations/local-embeddings.md)
                         only by their words (about 118 MB, from huggingface.co); with a terminal it asks
   --no-memory-search    do not ask: search uses words only until a model is installed in Bragnan
 
+The count of installations (docs/operations/install-count.md)
+  --count               once a week, send a random number and the version to the people who make
+                        Bragnan, so that they know how many installations there are; nothing else.
+                        A first install does it by default, and asks when there is a terminal
+  --no-count            send nothing. Both can be changed in Administration, Updates
+
 Buttons in Bragnan (updates, backups, antivirus…)
   --no-manager          leave out the manager, the small service that runs this script when an
                         administrator clicks; everything is then done with this script by hand.
@@ -224,7 +230,7 @@ DIR="" URL="" DOMAIN="" TLS="" HTTP_PORT="" BIND="" PROJECT="" VERSION=""
 IMAGE_PREFIX="" SERVER_IMAGE="" WEB_IMAGE="" BUNDLE="" BUNDLE_SHA="" RELEASE_BASE="" PULL=""
 AGE_RECIPIENT="" IDENTITY="" KEEP="" KEEP_DAYS="" KEEP_GB="" SAVE_KEEP=0 PRUNE=0 NO_BACKUP=0 YES=0 DRY=0 RESTORE_FILE=""
 SANDBOX=0 SANDBOX_ON=0 NO_GVISOR=0 MANAGER=0 COMPONENT_ACTION="" COMPONENT="" MAIN_DOMAIN="" WORK_ACTION=""
-LOCAL_MODELS=0 SEARCH=0 MEMORY_SEARCH=0 DELETE_MODELS=0 INSTALL_MODE="" INSTALL_KITS="-"
+LOCAL_MODELS=0 SEARCH=0 MEMORY_SEARCH=0 COUNT=0 DELETE_MODELS=0 INSTALL_MODE="" INSTALL_KITS="-"
 # The science kits of kits/kits.json, in its order (ADR-0100; a test of the agent checks the list).
 KITS="data maths r ml cad simulation cfd chemistry biology medicine maps finance optimisation astronomy signal writing"
 
@@ -296,6 +302,8 @@ while [ $# -gt 0 ]; do
     --no-search) SEARCH=-1 ;;
     --memory-search) MEMORY_SEARCH=1 ;;
     --no-memory-search) MEMORY_SEARCH=-1 ;;
+    --count) COUNT=1 ;;
+    --no-count) COUNT=-1 ;;
     --delete-models) DELETE_MODELS=1 ;;
     --mode) need_value "$@"; INSTALL_MODE="${2//-/_}"; shift ;;
     --kits) need_value "$@"; INSTALL_KITS="${2//,/ }"; shift ;;
@@ -1560,6 +1568,29 @@ memory_search() { # fresh: 1 on a first install, which may ask
   info "the model of memory search is downloaded in the background after the first account"
 }
 
+# The count of installations (ADR-0125): a random number made for it only and the version, once a week. The
+# answer is where Administration, Updates starts from. An installation that was never asked sends nothing.
+count_installs() { # fresh: 1 on a first install, which may ask
+  case "$COUNT" in
+    1) env_put BRAGNAN_INSTALL_COUNT on ;;
+    -1) env_put BRAGNAN_INSTALL_COUNT off ;;
+    *)
+      # Already answered, or an update: nobody is counted without having been told.
+      if [ "$1" = 0 ] || [ -n "$(env_get BRAGNAN_INSTALL_COUNT)" ]; then return 0; fi
+      if [ "$YES" = 1 ] || can_ask; then step "The count of installations"; else return 0; fi
+      say "  Once a week, Bragnan can send two things to the people who make it: a random number made for this"
+      say "  only, and its version. They learn how many installations there are and which versions still run;"
+      say "  nothing about you, this server or what you do, and they keep no address."
+      if confirm_yes "  Count this one?"; then env_put BRAGNAN_INSTALL_COUNT on; else env_put BRAGNAN_INSTALL_COUNT off; fi
+      ;;
+  esac
+  if [ "$(env_get BRAGNAN_INSTALL_COUNT)" = off ]; then
+    ok "not counted: nothing is sent"
+  else
+    ok "counted; --no-count, or Administration, Updates, stops it"
+  fi
+}
+
 # signal-cli, the Signal account the assistant speaks as (ADR-0104). Its API has no password and
 # stays on the internal network. An administrator then sets Signal up in Administration →
 # Connected services, and links it to a phone there.
@@ -2356,6 +2387,7 @@ cmd_install() {
   sandbox "$fresh"
   search "$fresh"
   memory_search "$fresh"
+  count_installs "$fresh"
   models "$fresh"
   autonomy "$fresh"
   kits "$fresh"

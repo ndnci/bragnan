@@ -97,6 +97,7 @@ worker**, then restart them. Secrets also have a `_FILE` form: the path of a fil
 | A LocalAI that trains small models: address, key | `BRAGNAN_TUNING_LOCALAI_URL`, `BRAGNAN_TUNING_LOCALAI_KEY_FILE` |
 | Versions offered | `BRAGNAN_UPDATE_CHANNEL` |
 | Updates that install themselves (`none`, `patch`, `minor` or `all`), the hour (`0` to `23`) | `BRAGNAN_AUTO_UPDATES`, `BRAGNAN_AUTO_UPDATE_HOUR` |
+| Whether this installation is counted (`on` or `off`; nothing is sent until someone answers), a starting value that the app can change ([what is sent](install-count.md)) | `BRAGNAN_INSTALL_COUNT` |
 | Which backups the manager keeps: how many, not older than in days, not more than in GB (`0`: no limit) | `BRAGNAN_BACKUP_KEEP`, `BRAGNAN_BACKUP_KEEP_DAYS`, `BRAGNAN_BACKUP_KEEP_GB` |
 
 A variable that holds the default value (`BRAGNAN_TRASH_DAYS=30`) counts as not set: older compose

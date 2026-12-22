@@ -107,11 +107,16 @@ check "and memory search keeps to words" bash -c "! grep -q BRAGNAN_INSTALL_MEMO
 check "with --no-search it is left out" bash -c "! grep -q BRAGNAN_WEB_SEARCH '$log'"
 "$installer" install "${common[@]}" --url "$url" --dry-run --memory-search >"$log" 2>&1
 check "with --memory-search it says that memory search gets its model" grep -q "would set: BRAGNAN_INSTALL_MEMORY_SEARCH=on" "$log"
+"$installer" install "${common[@]}" --url "$url" --dry-run >"$log" 2>&1
+check "without an answer it is counted, and says what is sent" bash -c "grep -q 'would set: BRAGNAN_INSTALL_COUNT=on' '$log' && grep -q 'a random number made for this' '$log'"
+"$installer" install "${common[@]}" --url "$url" --dry-run --no-count >"$log" 2>&1
+check "with --no-count nothing is sent" grep -q "would set: BRAGNAN_INSTALL_COUNT=off" "$log"
 "$installer" install "${common[@]}" --url "$url" --dry-run --no-sandbox --kits data >"$log" 2>&1
 check "without the sandbox no kit is asked for" bash -c "! grep -q BRAGNAN_INSTALL_KITS '$log'"
 
 step "install"
-"$installer" install "${common[@]}" --url "$url" --age-recipient "$recipient" --mode free-for-admins --no-search >"$log" 2>&1
+# Not counted: this one lives for a few minutes.
+"$installer" install "${common[@]}" --url "$url" --age-recipient "$recipient" --mode free-for-admins --no-search --no-count >"$log" 2>&1
 check "a one-time setup link is printed" grep -q "$url/setup#token=" "$log"
 check "it ends on a summary with the address" bash -c "grep -q 'Bragnan is ready' '$log' && grep -q 'Open *$url' '$log'"
 check "no password is printed" bash -c "! grep -q -e \"$(grep '^POSTGRES_SUPERUSER_PASSWORD=' "$dir/.env" | cut -d= -f2)\" '$log'"

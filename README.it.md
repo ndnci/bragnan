@@ -1,13 +1,13 @@
-<!-- from b6e8d801cbc9 -->
+<!-- from ebd69c544405 -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
-    <img src="docs/assets/brand/wordmark-light.png" alt="Bragnan — La tua propria intelligenza" width="520">
+    <img src="docs/assets/brand/wordmark-light.png" alt="Bragnan — La tua intelligenza personale" width="520">
   </picture>
 </p>
 
 <p align="center">
-  <strong>Non un altro chatbot. La tua propria intelligenza.</strong><br>
+  <strong>Non un altro chatbot. La tua intelligenza personale.</strong><br>
   Un assistente privato con memoria, file, attività, posta, voce e app, che gira sul tuo server
   con i modelli linguistici che scegli.
 </p>
@@ -41,7 +41,7 @@
 
 <p align="center">
   <a href="https://github.com/ndnci/bragnan/actions/workflows/ci.yml"><img src="https://github.com/ndnci/bragnan/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/ndnci/bragnan/releases"><img src="https://img.shields.io/github/v/release/ndnci/bragnan?include_prereleases&color=6d4fd8" alt="Release"></a>
+  <a href="https://github.com/ndnci/bragnan/releases"><img src="https://img.shields.io/github/v/release/ndnci/bragnan?include_prereleases&color=6d4fd8" alt="Rilascio"></a>
   <a href="https://github.com/ndnci/bragnan/pkgs/container/bragnan-server"><img src="https://img.shields.io/badge/ghcr.io-ndnci%2Fbragnan--server-6d4fd8" alt="Immagini container"></a>
   <a href="https://docs.bragnan.com"><img src="https://img.shields.io/badge/docs-docs.bragnan.com-6d4fd8" alt="Documentazione"></a>
   <a href="https://docs.bragnan.com/demo/"><img src="https://img.shields.io/badge/demo-try%20it-6d4fd8" alt="Prova la demo"></a>
@@ -54,11 +54,13 @@
 
 ---
 
-Bragnan è un assistente che ospiti tu stesso. Ricorda ciò che conta per te, lavora con i tuoi
-file, attività, calendario e posta, e chiede prima di fare qualsiasi cosa che abbia un effetto
-all'esterno. Gira su un server Linux con Docker, tiene i tuoi dati nel tuo PostgreSQL e nei tuoi
-volumi, e parla con i provider di modelli che colleghi: quelli ospitati con le tue chiavi, oppure
-Ollama sul tuo hardware. Non invia nulla su di te o sulla tua istanza a chi lo sviluppa.
+Bragnan è un assistente che ospiti tu stesso. Ricorda ciò che è importante per te, lavora con i tuoi
+file, attività, calendario e posta, e chiede prima di fare qualsiasi cosa che abbia un effetto all'esterno. Gira
+su un server Linux con Docker, conserva i tuoi dati nel tuo PostgreSQL e nei tuoi volumi, e parla
+con i provider di modelli che colleghi: quelli ospitati con le tue chiavi, o Ollama sul tuo
+hardware. Non invia nulla su di te o su ciò che fai alle persone che lo creano. Se accetti quando lo chiede,
+dice loro una volta alla settimana che esiste un'installazione in più: [un numero casuale e la sua
+versione](docs/operations/install-count.md), nient'altro.
 
 <!-- from a87c3da18d78 -->
 ## Avvio rapido

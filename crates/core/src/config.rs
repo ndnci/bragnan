@@ -347,6 +347,8 @@ pub struct Config {
     /// Which new versions install themselves, and when (`BRAGNAN_AUTO_UPDATES`,
     /// `BRAGNAN_AUTO_UPDATE_HOUR`, ADR-0121).
     pub auto_updates: AutoUpdates,
+    /// Whether this installation is counted, and where (`BRAGNAN_INSTALL_COUNT`, ADR-0125).
+    pub install_count: InstallCount,
     /// Which backups the manager keeps (`BRAGNAN_BACKUP_KEEP`, `…_DAYS`, `…_GB`); `None`: those the
     /// installer was given.
     pub backup_limits: Option<BackupLimits>,
@@ -1427,6 +1429,7 @@ impl Config {
             updates(&get)?
         };
         let auto_updates = auto_updates_from(&get)?;
+        let install_count = install_count_from(&get, mode, BUILT_IN_COUNT)?;
         let backup_limits = backup_limits_from(&get)?;
         let trust_proxy_headers = parse_or(&get, "BRAGNAN_TRUST_PROXY_HEADERS", false)?;
         let trusted_proxies = TrustedProxies {
@@ -1709,6 +1712,7 @@ impl Config {
             requests: RequestLimits::from_env(&get)?,
             updates,
             auto_updates,
+            install_count,
             backup_limits,
             trust_proxy_headers,
             trusted_proxies,
@@ -1848,6 +1852,44 @@ fn auto_updates_from(get: &impl Fn(&str) -> Option<String>) -> Result<AutoUpdate
         });
     }
     Ok(AutoUpdates { mode, hour })
+}
+
+/// The count of installations (ADR-0125).
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct InstallCount {
+    /// What an administrator, or whoever installed it, answered; `None`: nobody did, nothing is sent.
+    pub on: Option<bool>,
+    /// Where it is sent; `None` where an installation is never counted: a build of one's own, anything
+    /// but production, and an instance that a hosting service runs.
+    pub url: Option<String>,
+}
+
+/// Set when the published images are built, as the release list is.
+const BUILT_IN_COUNT: Option<&str> = option_env!("BRAGNAN_DEFAULT_INSTALL_COUNT_URL");
+
+fn install_count_from(
+    get: &impl Fn(&str) -> Option<String>,
+    mode: Mode,
+    built_in: Option<&str>,
+) -> Result<InstallCount, ConfigError> {
+    let set = |k: &str| get(k).map(|v| v.trim().to_owned()).filter(|v| !v.is_empty());
+    let on = match set("BRAGNAN_INSTALL_COUNT").as_deref() {
+        None => None,
+        Some("on") => Some(true),
+        Some("off") => Some(false),
+        Some(v) => {
+            return Err(ConfigError::Invalid {
+                key: "BRAGNAN_INSTALL_COUNT",
+                reason: format!("'{v}' (expected on or off)"),
+            });
+        }
+    };
+    let counted = mode == Mode::Production && set("BRAGNAN_CLOUD_DOMAINS_URL").is_none();
+    let url = built_in
+        .map(str::trim)
+        .filter(|u| counted && u.starts_with("https://"))
+        .map(str::to_owned);
+    Ok(InstallCount { on, url })
 }
 
 fn backup_limits_from(get: &impl Fn(&str) -> Option<String>) -> Result<Option<BackupLimits>, ConfigError> {
@@ -5237,6 +5279,37 @@ mod tests {
         ])
         .expect("valid");
         assert!(!format!("{c:?}").contains("hunter2"));
+    }
+
+    #[test]
+    fn only_a_published_build_in_production_that_nobody_hosts_is_counted() {
+        let there = Some("https://count.example.test/v1/installs");
+        let read = |pairs: &[(&str, &str)], mode, built_in| {
+            let map: HashMap<String, String> = pairs
+                .iter()
+                .map(|(k, v)| (k.to_string(), v.to_string()))
+                .collect();
+            install_count_from(&|k: &str| map.get(k).cloned(), mode, built_in)
+        };
+        let yes = [("BRAGNAN_INSTALL_COUNT", "on")];
+        let counted = read(&yes, Mode::Production, there).unwrap_or_default();
+        assert_eq!((counted.on, counted.url.as_deref()), (Some(true), there));
+        let unanswered = read(&[("BRAGNAN_INSTALL_COUNT", "")], Mode::Production, there).unwrap_or_default();
+        assert_eq!(unanswered.on, None);
+        let hosted = [yes[0], ("BRAGNAN_CLOUD_DOMAINS_URL", "https://host.example.test")];
+        for (pairs, mode, built_in) in [
+            (&yes[..], Mode::Production, None),
+            (&yes[..], Mode::Production, Some("")),
+            (&yes[..], Mode::Test, there),
+            (&yes[..], Mode::Demo, there),
+            (&hosted[..], Mode::Production, there),
+        ] {
+            assert!(
+                read(pairs, mode, built_in).is_ok_and(|c| c.url.is_none()),
+                "{mode:?} {pairs:?}"
+            );
+        }
+        assert!(read(&[("BRAGNAN_INSTALL_COUNT", "maybe")], Mode::Production, there).is_err());
     }
 
     #[test]

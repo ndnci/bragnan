@@ -7,6 +7,7 @@ pub mod calendar_jobs;
 pub mod chat_jobs;
 pub mod file_jobs;
 pub mod github_jobs;
+pub mod install_count;
 pub mod mail_jobs;
 pub mod maintenance;
 pub mod memory_jobs;
@@ -229,6 +230,17 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
             .max_attempts(1);
         if let Err(e) = queue.enqueue(by_itself).await {
             tracing::warn!(error = %e, "could not schedule the automatic update");
+        }
+        // The count of installations, once a week where an administrator said yes (ADR-0125).
+        let count = NewJob::new(
+            MAINTENANCE_QUEUE,
+            install_count::COUNT_KIND,
+            serde_json::json!({}),
+        )
+        .idempotency_key(format!("installs.count:{}", now.unix_timestamp() / 3_600))
+        .max_attempts(1);
+        if let Err(e) = queue.enqueue(count).await {
+            tracing::warn!(error = %e, "could not schedule the count of installations");
         }
         // The nightly backup, once a day (a no-op unless an administrator turned it on).
         if now.hour() == server_jobs::NIGHTLY_HOUR {

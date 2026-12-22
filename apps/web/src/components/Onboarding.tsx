@@ -16,6 +16,7 @@ import { tour, tourDone, useGuide } from "@/lib/guide";
 import { isBusy } from "@/lib/embeddingModels";
 import { useUi } from "@/lib/store";
 import { useFormOpen } from "./FormModal";
+import { InstallCountQuestion, useUncounted } from "./panels/InstallCount";
 import { OptionCard } from "./panels/OptionsSettings";
 import { sections } from "./panels/SettingsPanel";
 
@@ -26,7 +27,7 @@ type Step = {
   id: string;
   advanced?: boolean;
   /** Also in the simple mode as long as nobody chose, neither the installer nor in Administration. */
-  open?: "search" | "memory";
+  open?: "search" | "memory" | "count";
 };
 
 /**
@@ -52,6 +53,7 @@ const STEPS: Step[] = [
   { id: "outgoing", advanced: true },
   { id: "notifications" },
   { id: "security" },
+  { id: "updates", advanced: true, open: "count" },
 ];
 
 const searchChosen = (s: InstanceSettings) =>
@@ -65,12 +67,14 @@ function useUnanswered(shown: boolean): Record<NonNullable<Step["open"]>, boolea
   const role = useMe().data?.role;
   const settings = useInstanceSettings(shown && opens(role, "services")).data;
   const memory = useEmbeddingSettings(shown && opens(role, "memory")).data;
-  const [found, setFound] = useState<{ search?: boolean; memory?: boolean }>({});
+  const uncounted = useUncounted(shown);
+  const [found, setFound] = useState<{ search?: boolean; memory?: boolean; count?: boolean }>({});
   if (settings && found.search === undefined) setFound({ ...found, search: !searchChosen(settings) });
   else if (memory && found.memory === undefined)
     // A model on its way (the installer asked for it) is an answer too.
     setFound({ ...found, memory: !memory.state.model && !memory.local.models.some(isBusy) });
-  return { search: found.search ?? false, memory: found.memory ?? false };
+  else if (uncounted !== undefined && found.count === undefined) setFound({ ...found, count: uncounted });
+  return { search: found.search ?? false, memory: found.memory ?? false, count: found.count ?? false };
 }
 
 /** The setup assistant (first visit, reopened from My Bragnan → Assistant): simple or advanced. */
@@ -139,13 +143,22 @@ export default function Onboarding() {
           aria-label={t("progress", { at: at + 1, total: steps.length })}
         />
         <h3 className="m-0 text-base font-semibold" aria-live="polite">
-          {t("progress", { at: at + 1, total: steps.length })} · {step.open === "search" ? tOptions("units.web_search.name") : tSettings(`tabs.${step.id}`)}
+          {t("progress", { at: at + 1, total: steps.length })} ·{" "}
+          {step.open === "search" || step.open === "count"
+            ? tOptions(`units.${step.open === "search" ? "web_search" : "install_count"}.name`)
+            : tSettings(`tabs.${step.id}`)}
         </h3>
         {at === 0 && <p className="m-0 text-sm text-muted">{t("intro")}</p>}
         {step.id === "models" && <Recommendation />}
-        {step.open && <p className="m-0 text-sm">{t(`why.${step.open}`)}</p>}
+        {step.open && step.open !== "count" && <p className="m-0 text-sm">{t(`why.${step.open}`)}</p>}
         <div className="min-h-[200px]">
-          {step.open === "search" ? <OptionCard id="services" only="web_search" /> : <Section />}
+          {step.open === "search" ? (
+            <OptionCard id="services" only="web_search" />
+          ) : step.open === "count" ? (
+            <InstallCountQuestion />
+          ) : (
+            <Section />
+          )}
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
           <Button variant="subtle" onClick={close}>

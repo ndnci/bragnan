@@ -4513,6 +4513,24 @@
       "failed": "Bragnan {version} did not install itself, and is not tried again. You can still press Update."
     }
   },
+  "installCount": {
+    "ask": "May this installation be counted?",
+    "why": "Bragnan has no way to know that anyone uses it. If you agree, this server says once a week that it is there, and which version it runs. That is what tells the people who make it whether it is worth going on, and which old versions still need corrections.",
+    "sends": "This is all it sends:",
+    "to": "To {address}, once a week.",
+    "nothingElse": "The number was drawn at random for this only. Nothing about you, your server or what you do; the receiver keeps no address.",
+    "yes": "Yes, count it",
+    "no": "No",
+    "answeredYes": "Thank you. It is counted; Administration, Updates can change it.",
+    "answeredNo": "Nothing is sent. Administration, Updates can change it.",
+    "lastSent": "Last sent on {time}.",
+    "soon": "The first time is within the hour.",
+    "failed": {
+      "unreachable": "The last time, it did not arrive: the address did not answer. Tried again the next day.",
+      "refused": "The last time, it was not accepted. Tried again the next day."
+    },
+    "notHere": "Not possible here: this build has nowhere to send it, or someone else runs this instance for you. Nothing is sent."
+  },
   "apps": {
     "installed": {
       "settings": "Settings",
@@ -9563,6 +9581,15 @@
         "hour": "At what time",
         "hourHint": "On the clock of the first administrator. Bragnan stops for about a minute: choose an hour when nobody uses it."
       },
+      "install_count": {
+        "name": "Counted among the installations",
+        "about": "So that the people who make Bragnan know how many installations there are, and which versions still run.",
+        "value": "Count this installation",
+        "value_on": "Counted",
+        "value_onHint": "Once a week, a random number and the version.",
+        "value_off": "Not counted",
+        "value_offHint": "Nothing is sent."
+      },
       "backups": {
         "name": "Which backups are kept",
         "about": "After each backup, the older ones beyond any of these limits are deleted. The last one always stays. It applies from the next backup.",
@@ -10297,6 +10324,7 @@
       "files_purge": "Emptying the trash",
       "files_scan": "Virus check of a file",
       "github_push_drafts": "Preparing answers on GitHub",
+      "installs_count": "Count of installations",
       "learning_reflect": "Learning from a request",
       "learning_review": "Choosing what to review",
       "learning_review_one": "Reviewing what was learned",

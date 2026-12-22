@@ -4513,6 +4513,24 @@
       "failed": "Bragnan {version} 未能自动安装，且不会重试。您仍然可以点击“更新”。"
     }
   },
+  "installCount": {
+    "ask": "是否统计此安装？",
+    "why": "Bragnan 无法知道是否有人在使用它。如果您同意，此服务器每周会报告一次它的存在和运行的版本。这能让开发者知道是否值得继续开发，以及哪些旧版本仍需修复。",
+    "sends": "它仅发送以下内容：",
+    "to": "发送至 {address}，每周一次。",
+    "nothingElse": "数字仅为此次随机生成。不涉及您、您的服务器或您的行为；接收方不保留地址。",
+    "yes": "是，统计它",
+    "no": "否",
+    "answeredYes": "谢谢。已统计；管理、更新可更改此设置。",
+    "answeredNo": "不发送任何内容。管理、更新可更改此设置。",
+    "lastSent": "上次发送于 {time}。",
+    "soon": "首次发送将在一小时内进行。",
+    "failed": {
+      "unreachable": "上次发送未成功：地址无响应。次日重试。",
+      "refused": "上次发送被拒绝。次日重试。"
+    },
+    "notHere": "此处不可用：此构建无发送目标，或此实例由他人为您运行。不发送任何内容。"
+  },
   "apps": {
     "installed": {
       "settings": "设置",
@@ -9563,6 +9581,15 @@
         "hour": "在什么时间",
         "hourHint": "以第一位管理员的时钟为准。Bragnan 会停止大约一分钟：请选择无人使用的时间。"
       },
+      "install_count": {
+        "name": "计入安装统计",
+        "about": "以便 Bragnan 的开发者了解安装数量及仍在运行的版本。",
+        "value": "统计此安装",
+        "value_on": "已统计",
+        "value_onHint": "每周发送一次随机数字和版本信息。",
+        "value_off": "未统计",
+        "value_offHint": "不发送任何内容。"
+      },
       "backups": {
         "name": "保留哪些备份",
         "about": "每次备份后，超出这些限制的旧备份将被删除。始终保留最后一个备份。此设置从下次备份开始生效。",
@@ -10297,6 +10324,7 @@
       "files_purge": "清空回收站",
       "files_scan": "文件病毒检查",
       "github_push_drafts": "在 GitHub 上准备回答",
+      "installs_count": "安装统计",
       "learning_reflect": "从请求中学习",
       "learning_review": "选择要审查的内容",
       "learning_review_one": "审查已学内容",

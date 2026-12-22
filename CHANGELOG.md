@@ -46,6 +46,11 @@ its Conventional Commits.
   whose own request is that slow can tell the administrators from its bubble.
 - A stopped job always gives its place back, even when it no longer answers. In the terminal: `bragnan admin work`.
 
+### The count of installations
+- Bragnan now asks whether your installation may be counted: once a week, a random number made for this only and the version,
+  nothing else. **Nothing is sent until someone answers**, and an update never turns it on: Administration asks you once.
+- Administration → Updates shows exactly what is sent, where and when, and turns it off. The installer has `--no-count`.
+
 ### Private requests
 - **Ask privately, like in a private window of a browser.** The menu beside the send button has two more ways to send: with what
   Bragnan knows of you, or without anything about you. Nothing is remembered.

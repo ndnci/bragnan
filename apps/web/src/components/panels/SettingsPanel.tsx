@@ -43,6 +43,7 @@ import { AuditLog } from "./AuditLog";
 import { AppsSettings } from "./AppsSettings";
 import { Passkeys } from "./Passkeys";
 import { SingleSignOn } from "./SingleSignOn";
+import { InstallCountAsk } from "./InstallCount";
 import { InstanceSettings } from "./InstanceSettings";
 import { MailSettings } from "./MailSettings";
 import { CalendarSettings } from "./CalendarSettings";
@@ -226,6 +227,7 @@ export function SectionsPanel({ panel }: { panel: SectionsPanelId }) {
         return (
           <Tabs.Panel key={id} value={id}>
             <span hidden ref={place} />
+            {panel === "admin" && <InstallCountAsk />}
             <RoleNotice capability={uses} />
             <Section />
           </Tabs.Panel>

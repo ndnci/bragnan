@@ -4513,6 +4513,24 @@
       "failed": "Bragnan {version} non si è installato automaticamente e non verrà riprovato. Puoi ancora premere Aggiorna."
     }
   },
+  "installCount": {
+    "ask": "Questa installazione può essere contata?",
+    "why": "Bragnan non ha modo di sapere se qualcuno lo usa. Se accetti, questo server comunica una volta a settimana che esiste e quale versione esegue. Questo è ciò che dice a chi lo sviluppa se vale la pena continuare e quali versioni vecchie necessitano ancora di correzioni.",
+    "sends": "Questo è tutto ciò che invia:",
+    "to": "A {address}, una volta a settimana.",
+    "nothingElse": "Il numero è stato generato casualmente solo per questo. Niente su di te, sul tuo server o su ciò che fai; il destinatario non conserva alcun indirizzo.",
+    "yes": "Sì, contala",
+    "no": "No",
+    "answeredYes": "Grazie. È contata; Amministrazione, Aggiornamenti possono modificarla.",
+    "answeredNo": "Non viene inviato nulla. Amministrazione, Aggiornamenti possono modificarla.",
+    "lastSent": "Ultimo invio il {time}.",
+    "soon": "La prima volta avverrà entro un'ora.",
+    "failed": {
+      "unreachable": "L'ultima volta non è arrivato: l'indirizzo non ha risposto. Riprovato il giorno successivo.",
+      "refused": "L'ultima volta non è stato accettato. Riprovato il giorno successivo."
+    },
+    "notHere": "Non possibile qui: questa build non ha un indirizzo a cui inviarlo, o qualcun altro gestisce questa istanza per te. Non viene inviato nulla."
+  },
   "apps": {
     "installed": {
       "settings": "Impostazioni",
@@ -9563,6 +9581,15 @@
         "hour": "A che ora",
         "hourHint": "Sull'orologio del primo amministratore. Bragnan si ferma per circa un minuto: scegli un'ora in cui nessuno lo usa."
       },
+      "install_count": {
+        "name": "Contata tra le installazioni",
+        "about": "In modo che chi sviluppa Bragnan sappia quante installazioni ci sono e quali versioni sono ancora in esecuzione.",
+        "value": "Conta questa installazione",
+        "value_on": "Contata",
+        "value_onHint": "Una volta a settimana, un numero casuale e la versione.",
+        "value_off": "Non contata",
+        "value_offHint": "Non viene inviato nulla."
+      },
       "backups": {
         "name": "Quali backup conservare",
         "about": "Dopo ogni backup, quelli più vecchi oltre uno qualsiasi di questi limiti vengono eliminati. L'ultimo rimane sempre. Si applica dal prossimo backup.",
@@ -10297,6 +10324,7 @@
       "files_purge": "Svuotamento del cestino",
       "files_scan": "Controllo antivirus di un file",
       "github_push_drafts": "Preparazione risposte su GitHub",
+      "installs_count": "Conteggio delle installazioni",
       "learning_reflect": "Apprendimento da una richiesta",
       "learning_review": "Scelta di cosa rivedere",
       "learning_review_one": "Revisione di quanto appreso",

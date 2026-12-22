@@ -4513,6 +4513,24 @@
       "failed": "Bragnan {version} ne s’est pas installé tout seul, et on ne réessaie pas. Vous pouvez toujours appuyer sur Mettre à jour."
     }
   },
+  "installCount": {
+    "ask": "Cette installation peut-elle être comptée ?",
+    "why": "Bragnan n'a aucun moyen de savoir que quelqu'un l'utilise. Si vous êtes d'accord, ce serveur dit une fois par semaine qu'il est là, et quelle version il fait tourner. C'est ce qui dit aux gens qui le font si ça vaut la peine de continuer, et quelles anciennes versions ont encore besoin de corrections.",
+    "sends": "Voici tout ce qui est envoyé :",
+    "to": "À {address}, une fois par semaine.",
+    "nothingElse": "Le numéro a été tiré au hasard pour cela seulement. Rien sur vous, votre serveur ou ce que vous faites ; le destinataire ne garde aucune adresse.",
+    "yes": "Oui, la compter",
+    "no": "Non",
+    "answeredYes": "Merci. Elle est comptée ; Administration, Mises à jour permet de changer d'avis.",
+    "answeredNo": "Rien n'est envoyé. Administration, Mises à jour permet de changer d'avis.",
+    "lastSent": "Dernier envoi le {time}.",
+    "soon": "Le premier envoi part dans l'heure.",
+    "failed": {
+      "unreachable": "La dernière fois, ce n'est pas arrivé : l'adresse n'a pas répondu. Nouvel essai le lendemain.",
+      "refused": "La dernière fois, l'envoi n'a pas été accepté. Nouvel essai le lendemain."
+    },
+    "notHere": "Impossible ici : cette version compilée n'a pas d'adresse où l'envoyer, ou quelqu'un d'autre fait tourner cette instance pour vous. Rien n'est envoyé."
+  },
   "apps": {
     "installed": {
       "settings": "Réglages",
@@ -9563,6 +9581,15 @@
         "hour": "À quelle heure",
         "hourHint": "Sur l’horloge du premier administrateur. Bragnan s’arrête environ une minute : choisissez une heure où personne ne l’utilise."
       },
+      "install_count": {
+        "name": "Comptée parmi les installations",
+        "about": "Pour que les gens qui font Bragnan sachent combien d'installations existent, et quelles versions tournent encore.",
+        "value": "Compter cette installation",
+        "value_on": "Comptée",
+        "value_onHint": "Une fois par semaine, un numéro au hasard et la version.",
+        "value_off": "Pas comptée",
+        "value_offHint": "Rien n'est envoyé."
+      },
       "backups": {
         "name": "Quelles sauvegardes sont conservées",
         "about": "Après chaque sauvegarde, les plus anciennes au-delà de ces limites sont supprimées. La dernière reste toujours. Cela s’applique à partir de la prochaine sauvegarde.",
@@ -10297,6 +10324,7 @@
       "files_purge": "Vidage de la corbeille",
       "files_scan": "Contrôle antivirus d'un fichier",
       "github_push_drafts": "Préparation de réponses sur GitHub",
+      "installs_count": "Compte des installations",
       "learning_reflect": "Apprentissage à partir d'une demande",
       "learning_review": "Choix de ce qu'il faut relire",
       "learning_review_one": "Relecture de ce qui a été appris",

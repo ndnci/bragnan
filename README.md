@@ -57,7 +57,9 @@ Bragnan is an assistant you host yourself. It remembers what matters to you, wor
 files, tasks, calendar and mail, and asks before it does anything with an effect outside. It runs
 on one Linux server with Docker, keeps your data in your PostgreSQL and your volumes, and talks
 to the model providers you connect: hosted ones with your own keys, or Ollama on your own
-hardware. It sends nothing about you or your instance to the people who make it.
+hardware. It sends nothing about you or what you do to the people who make it. If you agree when it asks, it
+tells them once a week that one more installation exists: [a random number and its
+version](docs/operations/install-count.md), nothing else.
 
 ## Quick start
 

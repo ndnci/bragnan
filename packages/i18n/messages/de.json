@@ -4513,6 +4513,24 @@
       "failed": "Bragnan {version} hat sich nicht selbst installiert und wird nicht erneut versucht. Du kannst trotzdem auf „Aktualisieren“ klicken."
     }
   },
+  "installCount": {
+    "ask": "Soll diese Installation gezählt werden?",
+    "why": "Bragnan hat keine Möglichkeit zu wissen, ob es jemand nutzt. Wenn du zustimmst, meldet dieser Server einmal pro Woche, dass es ihn gibt und welche Version läuft. So erfahren die Entwickler, ob es sich lohnt weiterzumachen und welche alten Versionen noch Korrekturen benötigen.",
+    "sends": "Das ist alles, was gesendet wird:",
+    "to": "An {address}, einmal pro Woche.",
+    "nothingElse": "Die Nummer wurde nur dafür zufällig gezogen. Nichts über dich, deinen Server oder deine Aktivitäten; der Empfänger speichert keine Adresse.",
+    "yes": "Ja, zählen",
+    "no": "Nein",
+    "answeredYes": "Vielen Dank. Es wird gezählt; Verwaltung, Updates können dies ändern.",
+    "answeredNo": "Es wird nichts gesendet. Verwaltung, Updates können dies ändern.",
+    "lastSent": "Zuletzt gesendet am {time}.",
+    "soon": "Das erste Mal erfolgt innerhalb der nächsten Stunde.",
+    "failed": {
+      "unreachable": "Beim letzten Mal kam es nicht an: Die Adresse antwortete nicht. Am nächsten Tag erneut versucht.",
+      "refused": "Beim letzten Mal wurde es nicht akzeptiert. Am nächsten Tag erneut versucht."
+    },
+    "notHere": "Hier nicht möglich: Dieser Build hat keine Zieladresse oder jemand anderes betreibt diese Instanz für dich. Es wird nichts gesendet."
+  },
   "apps": {
     "installed": {
       "settings": "Einstellungen",
@@ -9563,6 +9581,15 @@
         "hour": "Zu welcher Uhrzeit",
         "hourHint": "Laut der Uhr des ersten Administrators. Bragnan stoppt für etwa eine Minute: Wähle eine Stunde, in der niemand es verwendet."
       },
+      "install_count": {
+        "name": "In den Installationen gezählt",
+        "about": "Damit die Entwickler von Bragnan wissen, wie viele Installationen es gibt und welche Versionen noch laufen.",
+        "value": "Diese Installation zählen",
+        "value_on": "Gezählt",
+        "value_onHint": "Einmal pro Woche eine Zufallszahl und die Version.",
+        "value_off": "Nicht gezählt",
+        "value_offHint": "Es wird nichts gesendet."
+      },
       "backups": {
         "name": "Welche Backups aufbewahrt werden",
         "about": "Nach jedem Backup werden die älteren Backups, die über eine dieser Grenzen hinausgehen, gelöscht. Das letzte bleibt immer erhalten. Dies gilt ab dem nächsten Backup.",
@@ -10297,6 +10324,7 @@
       "files_purge": "Papierkorb leeren",
       "files_scan": "Virenprüfung einer Datei",
       "github_push_drafts": "Vorbereiten von Antworten auf GitHub",
+      "installs_count": "Anzahl der Installationen",
       "learning_reflect": "Lernen aus einer Anfrage",
       "learning_review": "Auswählen, was überprüft werden soll",
       "learning_review_one": "Überprüfen des Gelernten",

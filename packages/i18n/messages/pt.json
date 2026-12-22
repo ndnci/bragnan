@@ -4513,6 +4513,24 @@
       "failed": "O Bragnan {version} não se instalou sozinho e não será tentado novamente. Ainda pode pressionar Atualizar."
     }
   },
+  "installCount": {
+    "ask": "Pode esta instalação ser contada?",
+    "why": "O Bragnan não tem como saber se alguém o utiliza. Se concordar, este servidor informa uma vez por semana que ele existe e qual versão está em execução. É assim que os desenvolvedores sabem se vale a pena continuar e quais versões antigas ainda precisam de correções.",
+    "sends": "Isto é tudo o que é enviado:",
+    "to": "Para {address}, uma vez por semana.",
+    "nothingElse": "O número foi sorteado aleatoriamente apenas para isso. Nada sobre si, o seu servidor ou o que faz; o destinatário não guarda nenhum endereço.",
+    "yes": "Sim, conte-a",
+    "no": "Não",
+    "answeredYes": "Obrigado. Está contada; Administração, Atualizações podem alterar isso.",
+    "answeredNo": "Nada é enviado. Administração, Atualizações podem alterar isso.",
+    "lastSent": "Último envio em {time}.",
+    "soon": "A primeira vez será dentro de uma hora.",
+    "failed": {
+      "unreachable": "Da última vez, não chegou: o endereço não respondeu. Tentou novamente no dia seguinte.",
+      "refused": "Da última vez, não foi aceite. Tentou novamente no dia seguinte."
+    },
+    "notHere": "Não é possível aqui: esta compilação não tem para onde enviar, ou outra pessoa executa esta instância para si. Nada é enviado."
+  },
   "apps": {
     "installed": {
       "settings": "Configurações",
@@ -9563,6 +9581,15 @@
         "hour": "A que horas",
         "hourHint": "No relógio do primeiro administrador. O Bragnan para por cerca de um minuto: escolha um horário em que ninguém o use."
       },
+      "install_count": {
+        "name": "Contado entre as instalações",
+        "about": "Para que os desenvolvedores do Bragnan saibam quantas instalações existem e quais versões ainda estão em execução.",
+        "value": "Contar esta instalação",
+        "value_on": "Contada",
+        "value_onHint": "Uma vez por semana, um número aleatório e a versão.",
+        "value_off": "Não contada",
+        "value_offHint": "Nada é enviado."
+      },
       "backups": {
         "name": "Quais backups são mantidos",
         "about": "Após cada backup, os mais antigos além de qualquer um desses limites são eliminados. O último sempre permanece. Isso se aplica a partir do próximo backup.",
@@ -10297,6 +10324,7 @@
       "files_purge": "A esvaziar a lixeira",
       "files_scan": "Verificação de vírus de um ficheiro",
       "github_push_drafts": "A preparar respostas no GitHub",
+      "installs_count": "Contagem de instalações",
       "learning_reflect": "A aprender com uma solicitação",
       "learning_review": "A escolher o que rever",
       "learning_review_one": "A rever o que foi aprendido",

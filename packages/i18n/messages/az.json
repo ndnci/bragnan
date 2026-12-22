@@ -4513,6 +4513,24 @@
       "failed": "Bragnan {version} özünü quraşdırmadı və bir daha cəhd edilmir. Siz hələ də Yenilə düyməsini basa bilərsiniz."
     }
   },
+  "installCount": {
+    "ask": "Bu quraşdırma hesablana bilərmi?",
+    "why": "Bragnan'ın kiminsə onu istifadə etdiyini bilməsinin heç bir yolu yoxdur. Razı olsanız, bu server həftədə bir dəfə onun mövcud olduğunu və hansı versiyanı işlətdiyini bildirir. Bu, onu yaradanlara davam etməyə dəyər olub-olmadığını və hansı köhnə versiyaların hələ də düzəlişlərə ehtiyacı olduğunu söyləyir.",
+    "sends": "Yalnız bunu göndərir:",
+    "to": "{address} ünvanına, həftədə bir dəfə.",
+    "nothingElse": "Nömrə yalnız bunun üçün təsadüfi olaraq çəkildi. Sizin, serveriniz və ya etdikləriniz haqqında heç bir məlumat yox; qəbul edən heç bir ünvan saxlamır.",
+    "yes": "Bəli, hesablayın",
+    "no": "Xeyr",
+    "answeredYes": "Təşəkkür edirəm. Hesablanmışdır; İdarəetmə, Yeniləmələr bunu dəyişə bilər.",
+    "answeredNo": "Heç nə göndərilmir. İdarəetmə, Yeniləmələr bunu dəyişə bilər.",
+    "lastSent": "Sonuncu dəfə {time} göndərildi.",
+    "soon": "Birinci dəfə bir saat ərzində olacaq.",
+    "failed": {
+      "unreachable": "Sonuncu dəfə çatmadı: ünvan cavab vermədi. Növbəti gün yenidən cəhd edildi.",
+      "refused": "Sonuncu dəfə qəbul edilmədi. Növbəti gün yenidən cəhd edildi."
+    },
+    "notHere": "Burada mümkün deyil: bu versiyanın göndərmək üçün yeri yoxdur və ya kimsə bu nümunəni sizin üçün idarə edir. Heç nə göndərilmir."
+  },
   "apps": {
     "installed": {
       "settings": "Parametrlər",
@@ -9563,6 +9581,15 @@
         "hour": "Hansı vaxtda",
         "hourHint": "İlk administratorun saatına əsasən. Bragnan təxminən bir dəqiqə dayanır: heç kimin istifadə etmədiyi bir saat seçin."
       },
+      "install_count": {
+        "name": "Quraşdırmalar arasında hesablanmış",
+        "about": "Bragnan'ı yaradanların neçə quraşdırma olduğunu və hansı versiyaların hələ də işlədiyini bilmələri üçün.",
+        "value": "Bu quraşdırmanı hesablayın",
+        "value_on": "Hesablanmış",
+        "value_onHint": "Həftədə bir dəfə, təsadüfi nömrə və versiya.",
+        "value_off": "Hesablanmamış",
+        "value_offHint": "Heç nə göndərilmir."
+      },
       "backups": {
         "name": "Hansı ehtiyat nüsxələr saxlanılır",
         "about": "Hər ehtiyat nüsxədən sonra, bu limitlərdən hər hansı birini aşan köhnə nüsxələr silinir. Sonuncu həmişə qalır. Bu, növbəti ehtiyat nüsxədən etibarən tətbiq olunur.",
@@ -10297,6 +10324,7 @@
       "files_purge": "Zibil qutusunun boşaldılması",
       "files_scan": "Faylın virus yoxlaması",
       "github_push_drafts": "GitHub-da cavabların hazırlanması",
+      "installs_count": "Quraşdırmaların sayı",
       "learning_reflect": "Sorğudan öyrənmə",
       "learning_review": "Nəyi nəzərdən keçirəcəyini seçmə",
       "learning_review_one": "Öyrənilənlərin nəzərdən keçirilməsi",

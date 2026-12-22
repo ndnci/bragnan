@@ -4513,6 +4513,24 @@
       "failed": "Bragnan {version} installerte seg ikke selv, og prøves ikke igjen. Du kan fortsatt trykke Oppdater."
     }
   },
+  "installCount": {
+    "ask": "Kan denne installasjonen telles?",
+    "why": "Bragnan har ingen mulighet til å vite at noen bruker den. Hvis du godtar, sier denne serveren én gang i uken at den er der, og hvilken versjon den kjører. Det er det som forteller personene som lager den om det er verdt å fortsette, og hvilke gamle versjoner som fortsatt trenger rettelser.",
+    "sends": "Dette er alt den sender:",
+    "to": "Til {address}, én gang i uken.",
+    "nothingElse": "Tallet ble trukket tilfeldig kun for dette. Ingenting om deg, serveren din eller hva du gjør; mottakeren lagrer ingen adresse.",
+    "yes": "Ja, tell den",
+    "no": "Nei",
+    "answeredYes": "Takk. Det er talt; Administrasjon, Oppdateringer kan endre det.",
+    "answeredNo": "Ingenting sendes. Administrasjon, Oppdateringer kan endre det.",
+    "lastSent": "Sist sendt {time}.",
+    "soon": "Første gang er innen den neste timen.",
+    "failed": {
+      "unreachable": "Siste gang kom det ikke frem: adressen svarte ikke. Prøvde igjen neste dag.",
+      "refused": "Siste gang ble det ikke akseptert. Prøvde igjen neste dag."
+    },
+    "notHere": "Ikke mulig her: dette bygget har ingen steder å sende det, eller noen andre kjører denne instansen for deg. Ingenting sendes."
+  },
   "apps": {
     "installed": {
       "settings": "Innstillinger",
@@ -9563,6 +9581,15 @@
         "hour": "Når på døgnet",
         "hourHint": "På klokken til den første administratoren. Bragnan stopper i omtrent ett minutt: velg et tidspunkt når ingen bruker den."
       },
+      "install_count": {
+        "name": "Talt blant installasjonene",
+        "about": "Slik at personene som lager Bragnan vet hvor mange installasjoner det er, og hvilke versjoner som fortsatt kjører.",
+        "value": "Tell denne installasjonen",
+        "value_on": "Talt",
+        "value_onHint": "Én gang i uken, et tilfeldig tall og versjonen.",
+        "value_off": "Ikke talt",
+        "value_offHint": "Ingenting sendes."
+      },
       "backups": {
         "name": "Hvilke sikkerhetskopier som beholdes",
         "about": "Etter hver sikkerhetskopi slettes de eldre som overskrider noen av disse grensene. Den siste blir alltid værende. Det gjelder fra neste sikkerhetskopi.",
@@ -10297,6 +10324,7 @@
       "files_purge": "Tømmer papirkurven",
       "files_scan": "Viruskontroll av en fil",
       "github_push_drafts": "Forbereder svar på GitHub",
+      "installs_count": "Antall installasjoner",
       "learning_reflect": "Lærer fra en forespørsel",
       "learning_review": "Velger hva som skal gjennomgås",
       "learning_review_one": "Gjennomgår det som ble lært",

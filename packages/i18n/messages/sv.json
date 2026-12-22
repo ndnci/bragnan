@@ -4513,6 +4513,24 @@
       "failed": "Bragnan {version} installerade inte sig själv, och försöks inte igen. Du kan fortfarande trycka på Uppdatera."
     }
   },
+  "installCount": {
+    "ask": "Får denna installation räknas?",
+    "why": "Bragnan har inget sätt att veta att någon använder det. Om du godkänner, säger denna server en gång i veckan att den finns där, och vilken version den kör. Det är vad som berättar för de som gör det om det är värt att fortsätta, och vilka gamla versioner som fortfarande behöver rättningar.",
+    "sends": "Detta är allt den skickar:",
+    "to": "Till {address}, en gång i veckan.",
+    "nothingElse": "Numret drogs slumpmässigt endast för detta. Ingenting om dig, din server eller vad du gör; mottagaren sparar ingen adress.",
+    "yes": "Ja, räkna det",
+    "no": "Nej",
+    "answeredYes": "Tack. Det räknas; Administration, Uppdateringar kan ändra det.",
+    "answeredNo": "Ingenting skickas. Administration, Uppdateringar kan ändra det.",
+    "lastSent": "Senast skickat {time}.",
+    "soon": "Första gången är inom en timme.",
+    "failed": {
+      "unreachable": "Förra gången kom det inte fram: adressen svarade inte. Försökte igen nästa dag.",
+      "refused": "Förra gången accepterades det inte. Försökte igen nästa dag."
+    },
+    "notHere": "Inte möjligt här: denna byggnad har ingenstans att skicka det, eller så kör någon annan denna instans åt dig. Ingenting skickas."
+  },
   "apps": {
     "installed": {
       "settings": "Inställningar",
@@ -9563,6 +9581,15 @@
         "hour": "Vilken tid",
         "hourHint": "Enligt den första administratörens klocka. Bragnan stannar i ungefär en minut: välj en tid när ingen använder den."
       },
+      "install_count": {
+        "name": "Räknas bland installationerna",
+        "about": "Så att de som gör Bragnan vet hur många installationer det finns, och vilka versioner som fortfarande körs.",
+        "value": "Räkna denna installation",
+        "value_on": "Räknad",
+        "value_onHint": "En gång i veckan, ett slumpmässigt nummer och versionen.",
+        "value_off": "Inte räknad",
+        "value_offHint": "Ingenting skickas."
+      },
       "backups": {
         "name": "Vilka säkerhetskopior som behålls",
         "about": "Efter varje säkerhetskopia raderas de äldre som ligger utanför någon av dessa gränser. Den senaste behålls alltid. Det gäller från nästa säkerhetskopia.",
@@ -10297,6 +10324,7 @@
       "files_purge": "Tömmer papperskorgen",
       "files_scan": "Viruskontroll av en fil",
       "github_push_drafts": "Förbereder svar på GitHub",
+      "installs_count": "Antal installationer",
       "learning_reflect": "Lär sig från en begäran",
       "learning_review": "Väljer vad som ska granskas",
       "learning_review_one": "Granskar vad som lärts",
