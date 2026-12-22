@@ -6416,7 +6416,6 @@
     "save": "Vérifier et enregistrer"
   },
   "server": {
-    "open": "Ouvrir Serveur pour l'installer",
     "manager": {
       "none": "Cette installation n’a pas de gestionnaire : chacune de ces parties est ajoutée avec une commande, exécutée sur le serveur dans le dossier où Bragnan a été installé (/opt/bragnan, sauf si vous en avez choisi un autre).",
       "silent": "Le gestionnaire ne répond pas. Vérifiez que son conteneur s’exécute avec cette commande, sur le serveur, dans le dossier où Bragnan a été installé :",
