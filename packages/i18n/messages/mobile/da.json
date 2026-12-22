@@ -87,7 +87,10 @@
       "label": "Fortsætter “{title}”",
       "about": "Din næste besked fortsætter med dette emne, uanset hvad den siger.",
       "leave": "Lad Bragnan vælge emnet for din næste besked"
-    }
+    },
+    "search": "Find en anmodning ud fra dens ord",
+    "noneFound": "Ingen anmodning passer.",
+    "more": "Vis ældre anmodninger"
   },
   "answer": {
     "title": "Svar",

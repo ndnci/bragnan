@@ -87,7 +87,10 @@
       "label": "Jatkaa “{title}”",
       "about": "Seuraava viestisi jatkaa tätä aihetta, olipa se mitä tahansa.",
       "leave": "Anna Bragnanin valita seuraavan viestisi aihe"
-    }
+    },
+    "search": "Etsi pyyntöä sen sanoilla",
+    "noneFound": "Yksikään pyyntö ei sovi.",
+    "more": "Näytä vanhemmat pyynnöt"
   },
   "answer": {
     "title": "Vastaus",

@@ -89,7 +89,7 @@ interface UiState {
   request: ShownRequest | null;
   openRequest: (r: ShownRequest) => void;
   /** Shows the request of a card; the next messages go on with its topic. */
-  openCard: (card: RequestCard) => void;
+  openCard: (card: Pick<RequestCard, "run_id" | "question" | "conversation_id" | "context_id">) => void;
   /** The topic of the card that was opened, until the person leaves it. */
   heldTopic: string | null;
   holdTopic: (topic: string | null) => void;

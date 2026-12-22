@@ -3,10 +3,10 @@ import { useEffect, useState } from "react";
 import { AppState } from "react-native";
 import { useIsFocused } from "expo-router";
 import { fetch as streamingFetch } from "expo/fetch";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { unwrap } from "@bragnan/sdk";
 import { follow, type StreamingFetch } from "@bragnan/client";
-import type { RequestCard } from "@bragnan/client/cards";
+import { CARDS_AT_MOST, CARDS_AT_ONCE, isOver, joined, type RequestCard } from "@bragnan/client/cards";
 import { useApi, useApp } from "./state";
 
 /** Whether the person has this screen in front of them. */
@@ -54,6 +54,43 @@ export function useCards(inFront: boolean): RequestCard[] {
   return cards.data ?? [];
 }
 
+/** The cards and those further down the list, asked for as the person goes there (ADR-0119). */
+export function useCardsDown(first: RequestCard[]) {
+  const api = useApi();
+  const { instance } = useApp();
+  const [pages, setPages] = useState(0);
+  const before = first.filter(isOver).at(-1)?.asked_at;
+  const limit = pages * CARDS_AT_ONCE;
+  const older = useQuery({
+    queryKey: ["board-older", instance?.id, before, limit],
+    queryFn: () => unwrap(api.GET("/api/v1/runs/board", { params: { query: { before, limit } } })),
+    enabled: limit > 0 && !!before,
+    placeholderData: keepPreviousData,
+  });
+  const rest = limit > 0 ? (older.data ?? []) : [];
+  return {
+    cards: joined(first, rest),
+    more:
+      limit === 0 ? !!before && first.length >= CARDS_AT_ONCE : rest.length >= limit && limit < CARDS_AT_MOST,
+    busy: older.isFetching,
+    next: () => setPages((n) => n + 1),
+  };
+}
+
+/** The requests that hold every word, in the question, the answer or the topic; the last asked first. */
+export function useFoundRequests(words: string) {
+  const api = useApi();
+  const { instance } = useApp();
+  return useQuery({
+    queryKey: ["found", instance?.id, words],
+    queryFn: () => unwrap(api.GET("/api/v1/runs/search", { params: { query: { q: words, limit: 50 } } })),
+    enabled: !!words,
+  });
+}
+
+/** What opening a request needs to know: a card has it, and so has a request that was found. */
+export type Opened = Pick<RequestCard, "run_id" | "conversation_id" | "context_id"> & { title: string };
+
 /** Takes a card away at once; it comes back if the instance refuses. */
 export function usePutAway() {
   const api = useApi();
@@ -70,5 +107,6 @@ export function usePutAway() {
       return { before };
     },
     onError: (_, __, context) => qc.setQueryData(key, context?.before),
+    onSettled: () => qc.invalidateQueries({ queryKey: ["board-older"] }),
   });
 }

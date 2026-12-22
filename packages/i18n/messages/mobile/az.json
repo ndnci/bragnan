@@ -87,7 +87,10 @@
       "label": "“{title}” davam edir",
       "about": "Növbəti mesajınız bu mövzu ilə davam edir, nə desə də.",
       "leave": "Qoyun Bragnan növbəti mesajınızın mövzusunu seçsin"
-    }
+    },
+    "search": "Sözləri ilə sorğu tapın",
+    "noneFound": "Uyğun sorğu tapılmadı.",
+    "more": "Daha köhnə sorğuları göstər"
   },
   "answer": {
     "title": "Cavab",

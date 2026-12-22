@@ -7,6 +7,19 @@ import { currentStage, type PlanStep, type Progress, type Stage } from "./stages
  */
 export type RequestCard = Schemas["RequestCard"];
 
+/** Cards the server gives at once; the ones after them are asked for with the `asked_at` of the last. */
+export const CARDS_AT_ONCE = 40;
+/** Cards it gives at most to who goes down the list; every topic is in the list of all of them. */
+export const CARDS_AT_MOST = 400;
+
+/** The cards and those further down, the topic asked about last first, once each. */
+export function joined(first: readonly RequestCard[], older: readonly RequestCard[]): RequestCard[] {
+  const known = new Set(first.map((c) => c.id));
+  return [...first, ...older.filter((c) => !known.has(c.id))].sort(
+    (a, b) => Date.parse(b.asked_at) - Date.parse(a.asked_at),
+  );
+}
+
 /** Where a card is at, as the server says it. */
 export const CARD_STATES = [
   "queued",
@@ -21,7 +34,8 @@ export const CARD_STATES = [
 export type CardState = (typeof CARD_STATES)[number];
 
 /** A state a later version of the server adds reads as a request that is over. */
-export const stateOf = (card: RequestCard): CardState => CARD_STATES.find((s) => s === card.state) ?? "done";
+export const stateOf = (card: Pick<RequestCard, "state">): CardState =>
+  CARD_STATES.find((s) => s === card.state) ?? "done";
 
 /** The colour that says a state: at work, waits for the person, went wrong, something new, or nothing. */
 export type CardTone = "work" | "wait" | "wrong" | "new" | "rest";
@@ -35,10 +49,11 @@ const TONES: Record<CardState, CardTone> = {
   unread: "new",
   done: "rest",
 };
-export const toneOf = (card: RequestCard): CardTone => TONES[stateOf(card)];
+export const toneOf = (card: Pick<RequestCard, "state">): CardTone => TONES[stateOf(card)];
 
 /** It is over: it can be put away. */
-export const isOver = (card: RequestCard) => ["blocked", "stopped", "unread", "done"].includes(stateOf(card));
+export const isOver = (card: Pick<RequestCard, "state">) =>
+  ["blocked", "stopped", "unread", "done"].includes(stateOf(card));
 
 /** What is known of the request a card shows, to tell its steps. */
 export function progressOf(

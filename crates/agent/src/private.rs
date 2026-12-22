@@ -116,6 +116,8 @@ pub async fn kept(tx: &mut Tx) -> Result<Vec<Kept>, Error> {
                   ORDER BY r.created_at DESC LIMIT 1) AS run_id
          FROM conversations v
          WHERE v.user_id = app_user() AND v.private IS NOT NULL AND v.forget_at IS NULL
+           -- Looking for a request leaves nothing to come back to (ADR-0119).
+           AND NOT EXISTS (SELECT 1 FROM runs r WHERE r.conversation_id = v.id AND r.purpose IS NOT NULL)
          ORDER BY v.updated_at DESC LIMIT 200",
     )
     .fetch_all(&mut **tx)

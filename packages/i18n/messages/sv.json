@@ -116,6 +116,10 @@
       "skills": {
         "label": "Färdigheter",
         "description": "Arbetssätt du lär Bragnan"
+      },
+      "requests": {
+        "label": "Förfrågningar",
+        "description": "Allt du har frågat, efter ämne, och var du hittar det igen"
       }
     },
     "turn": "Dra den eller tryck på piltangenterna för att vända den"
@@ -1759,9 +1763,14 @@
         "h6": "6 timmar",
         "h24": "1 dag",
         "h72": "3 dagar",
-        "h168": "1 vecka"
+        "h168": "1 vecka",
+        "h720": "1 månad",
+        "h2160": "3 månader",
+        "h0": "För alltid"
       }
-    }
+    },
+    "search": "Hitta en förfrågan",
+    "all": "Se alla förfrågningar"
   },
   "answer": {
     "title": "Svar",
@@ -1888,7 +1897,7 @@
     },
     "private": {
       "label": "Privat läge",
-      "on": "Inget sparas; meddelanden raderas efter en dag.",
+      "on": "För hela ditt konto: ingenting sparas, och det som skrivs under tiden raderas efter en dag. Det som Bragnan redan vet om dig används fortfarande.",
       "off": "Bragnan lär sig av dina samtal."
     },
     "memories": {
@@ -8426,6 +8435,7 @@
       "save_skill": "Behåll en färdighet",
       "improve_skill": "Förbättra en färdighet",
       "search_conversations": "Sök i tidigare konversationer",
+      "find_requests": "Hitta tidigare förfrågningar",
       "rename_topic": "Byt namn på detta ämne",
       "show_in_app": "Visa i appen",
       "view_help": "Slå upp hur du visar något",
@@ -8541,6 +8551,7 @@
       "save_skill": "Skriver ett sätt att göra något som en färdighet, för att göra det igen senare.",
       "improve_skill": "Korrigerar stegen i en av dina färdigheter som inte fungerade bra.",
       "search_conversations": "Hittar vad som sades i dina tidigare konversationer, efter ord eller efter mening.",
+      "find_requests": "Hittar vilka av dina tidigare förfrågningar som passar det du beskriver.",
       "rename_topic": "Ger det ämne du pratar om en annan titel.",
       "show_in_app": "Öppnar rätt skärm och pekar på en knapp eller en inställning, utan att klicka.",
       "view_help": "Slår upp hur du ritar ett diagram, en karta, ett formulär och mer i ett svar.",
@@ -8656,6 +8667,7 @@
       "save_skill": "Skriver ner ett sätt att göra något, steg för steg, så att det kan följa det nästa gång. Färdigheten väntar i Färdigheter tills du har granskat den, om inte lärande är inställt på att appliceras direkt. Vad det skrev efter att ha läst externt innehåll väntar alltid på dig. Du kan ändra eller ångra varje enskild.",
       "improve_skill": "Skriver en bättre text för en färdighet som det just har följt, när ett steg var fel eller saknades, med anledningen. En färdighet som du skrev eller installerade ändras aldrig utan dig: ändringen föreslås i Färdigheter. Varje tidigare text behålls, och du kan sätta tillbaka den.",
       "search_conversations": "Söker i dina tidigare konversationer, vad du skrev och vad det svarade, efter ord och efter mening. Den läser korta utdrag med datum, endast från dina egna konversationer.",
+      "find_requests": "Söker igenom dina tidigare förfrågningar, efter orden du skrev, dess svar och deras innebörd, och ger deras titel, datum och ett kort utdrag. Den läser bara dina egna förfrågningar, aldrig privata eller andras, och ändrar ingenting.",
       "rename_topic": "Ändrar titeln på ämnet för din konversation, den på dess kort och i historiken, när du ber om det. Det ändrar inget annat, och du kan själv byta namn på ämnet i Memory.",
       "show_in_app": "Visar var något finns i Bragnan: öppnar rätt skärm och markerar knappen eller inställningen, med några ord bredvid. Den klickar aldrig åt dig.",
       "view_help": "Läser, i Bragnan själv, hur ett diagram, en tabell, ett schema, en karta, ett formulär eller en annan ritning skrivs innan den läggs in i ett svar. Den läser inget av ditt, skickar inget och ändrar inget.",
@@ -9921,5 +9933,57 @@
     "left": "Privata konversationer som inte raderats än",
     "when": "Senaste meddelande {last}, raderas {gone}",
     "open": "Öppna den igen"
+  },
+  "allRequests": {
+    "way": "Hur du hittar en förfrågan",
+    "ways": {
+      "topics": "Alla ämnen",
+      "search": "Sök",
+      "find": "Fråga Bragnan"
+    },
+    "view": "Visa ämnena som",
+    "views": {
+      "table": "Tabell",
+      "cards": "Kort",
+      "canvas": "Bubblor"
+    },
+    "filter": "Endast ämnen med dessa ord",
+    "states": "Endast i detta skede",
+    "anyState": "Valfri",
+    "sort": "Sortera efter",
+    "sorts": {
+      "last_asked": "Senaste förfrågan",
+      "first_asked": "Första förfrågan",
+      "title": "Namn",
+      "requests": "Antal förfrågningar"
+    },
+    "columns": {
+      "title": "Ämne",
+      "state": "Status",
+      "requests": "Förfrågningar",
+      "first_asked": "Första förfrågan",
+      "last_asked": "Senaste förfrågan"
+    },
+    "bubbles": "Ju fler förfrågningar ett ämne har, desto större är dess bubbla. Färgen anger var den senaste förfrågan befinner sig.",
+    "shown": "{shown} av {total, plural, one {# ämne} other {# ämnen}}",
+    "more": "Visa fler ämnen",
+    "empty": "Inget än. Vad du frågar Bragnan listas här, en rad per ämne.",
+    "noMatch": "Inget ämne passar. Prova färre ord, eller ett annat skede.",
+    "failed": "Förfrågningarna kunde inte läsas. Försök igen om en stund.",
+    "searchLabel": "Ord i förfrågan",
+    "searchAbout": "Hittar förfrågningar som innehåller varje ord, i det du frågade, i svaret eller i ämnets namn.",
+    "found": "Förfrågningar hittades",
+    "noneFound": "Ingen förfrågan passar.",
+    "moreFound": "Visa fler förfrågningar",
+    "findLabel": "Vad minns du av den?",
+    "findAbout": "Beskriv förfrågan med egna ord: Bragnan söker igenom dina förfrågningar och förklarar varför varje passar. Den använder din modell, precis som alla andra förfrågningar.",
+    "findExample": "Gången jag jämförde tåg med havet, någon gång förra våren",
+    "findAsk": "Hitta den",
+    "findOff": "Ingen modell är ansluten än. Sökning med ord fungerar utan en.",
+    "finding": "Bragnan söker igenom dina förfrågningar…",
+    "stopping": "Stoppar…",
+    "stop": "Stopp",
+    "stopped": "Du stoppade denna sökning.",
+    "findFailed": "Sökningen kunde inte slutföras."
   }
 }

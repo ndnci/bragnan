@@ -116,6 +116,10 @@
       "skills": {
         "label": "Skills",
         "description": "Arbeitsweisen, die du Bragnan beibringst"
+      },
+      "requests": {
+        "label": "Anfragen",
+        "description": "Alles, was du gefragt hast, nach Thema geordnet, und wo du es wiederfindest"
       }
     },
     "turn": "Ziehe sie oder drücke die Pfeiltasten, um sie zu drehen"
@@ -1759,9 +1763,14 @@
         "h6": "6 Stunden",
         "h24": "1 Tag",
         "h72": "3 Tage",
-        "h168": "1 Woche"
+        "h168": "1 Woche",
+        "h720": "1 Monat",
+        "h2160": "3 Monate",
+        "h0": "Für immer"
       }
-    }
+    },
+    "search": "Eine Anfrage finden",
+    "all": "Alle Anfragen anzeigen"
   },
   "answer": {
     "title": "Antwort",
@@ -1888,7 +1897,7 @@
     },
     "private": {
       "label": "Privatmodus",
-      "on": "Nichts wird gemerkt; Nachrichten werden nach einem Tag gelöscht.",
+      "on": "Für Ihr gesamtes Konto: Es wird nichts gespeichert, und das, was in der Zwischenzeit geschrieben wird, wird nach einem Tag gelöscht. Was Bragnan bereits über Sie weiß, wird weiterhin verwendet.",
       "off": "Bragnan lernt aus euren Gesprächen."
     },
     "memories": {
@@ -8426,6 +8435,7 @@
       "save_skill": "Einen Skill behalten",
       "improve_skill": "Einen Skill verbessern",
       "search_conversations": "Frühere Gespräche durchsuchen",
+      "find_requests": "Vergangene Anfragen finden",
       "rename_topic": "Dieses Thema umbenennen",
       "show_in_app": "In der App zeigen",
       "view_help": "Nachschlagen, wie man etwas anzeigt",
@@ -8541,6 +8551,7 @@
       "save_skill": "Schreibt eine Vorgehensweise als Skill, um sie später wieder auszuführen.",
       "improve_skill": "Korrigiert die Schritte eines deiner Skills, der nicht gut funktioniert hat.",
       "search_conversations": "Findet, was in deinen vergangenen Unterhaltungen gesagt wurde, nach Wörtern oder nach Bedeutung.",
+      "find_requests": "Findet heraus, welche deiner vergangenen Anfragen zu dem passen, was du beschreibst.",
       "rename_topic": "Gibt dem Thema, über das du sprichst, einen anderen Titel.",
       "show_in_app": "Öffnet die richtige Ansicht und zeigt auf eine Schaltfläche oder Einstellung, ohne zu klicken.",
       "view_help": "Schlägt nach, wie man ein Diagramm, eine Karte, ein Formular und mehr in einer Antwort zeichnet.",
@@ -8656,6 +8667,7 @@
       "save_skill": "Schreibt eine Vorgehensweise Schritt für Schritt auf, damit sie sie das nächste Mal befolgen kann. Der Skill wartet in den Skills, bis du ihn überprüft hast, es sei denn, das Lernen ist auf sofortiges Anwenden eingestellt. Was sie nach dem Lesen externer Inhalte geschrieben hat, wartet immer auf dich. Du kannst jeden einzelnen ändern oder rückgängig machen.",
       "improve_skill": "Schreibt einen besseren Text für einen Skill, den es gerade befolgt hat, wenn ein Schritt falsch war oder fehlte, mit der Begründung. Ein von dir geschriebener oder installierter Skill wird nie ohne dich geändert: Die Änderung wird in den Skills vorgeschlagen. Jeder frühere Text wird aufbewahrt, und du kannst ihn wiederherstellen.",
       "search_conversations": "Durchsucht deine vergangenen Unterhaltungen, was du geschrieben hast und was es geantwortet hat, nach Wörtern und nach Bedeutung. Es liest kurze Auszüge mit ihrem Datum, nur aus deinen eigenen Unterhaltungen.",
+      "find_requests": "Durchsucht deine vergangenen Anfragen anhand der von dir geschriebenen Wörter, der Antworten und ihrer Bedeutung und gibt deren Titel, Datum und einen kurzen Auszug wieder. Es liest nur deine eigenen Anfragen, niemals private oder die anderer Personen, und ändert nichts.",
       "rename_topic": "Ändert den Titel des Themas deines Gesprächs, den auf der Karte und im Verlauf, wenn du danach fragst. Es ändert nichts anderes, und du kannst das Thema selbst im Speicher umbenennen.",
       "show_in_app": "Zeigt dir, wo etwas in Bragnan ist: öffnet die richtige Ansicht und hebt die Schaltfläche oder Einstellung mit ein paar Worten daneben hervor. Klickt nie für dich.",
       "view_help": "Liest in Bragnan selbst, wie ein Diagramm, eine Tabelle, ein Schaubild, eine Karte, ein Formular oder eine andere Zeichnung geschrieben wird, bevor es in eine Antwort eingefügt wird. Es liest nichts von dir, sendet nichts und ändert nichts.",
@@ -9921,5 +9933,57 @@
     "left": "Private Unterhaltungen, die noch nicht gelöscht wurden",
     "when": "Letzte Nachricht {last}, gelöscht {gone}",
     "open": "Erneut öffnen"
+  },
+  "allRequests": {
+    "way": "So findest du eine Anfrage",
+    "ways": {
+      "topics": "Alle Themen",
+      "search": "Suche",
+      "find": "Bragnan fragen"
+    },
+    "view": "Themen anzeigen als",
+    "views": {
+      "table": "Tabelle",
+      "cards": "Karten",
+      "canvas": "Blasen"
+    },
+    "filter": "Nur Themen mit diesen Wörtern",
+    "states": "Nur in diesem Status",
+    "anyState": "Alle",
+    "sort": "Sortieren nach",
+    "sorts": {
+      "last_asked": "Letzte Anfrage",
+      "first_asked": "Erste Anfrage",
+      "title": "Name",
+      "requests": "Anzahl der Anfragen"
+    },
+    "columns": {
+      "title": "Thema",
+      "state": "Status",
+      "requests": "Anfragen",
+      "first_asked": "Erste Anfrage",
+      "last_asked": "Letzte Anfrage"
+    },
+    "bubbles": "Je mehr Anfragen ein Thema enthält, desto größer ist seine Blase. Die Farbe zeigt an, wo sich die letzte Anfrage befindet.",
+    "shown": "{shown} von {total, plural, one {# Thema} other {# Themen}}",
+    "more": "Weitere Themen anzeigen",
+    "empty": "Noch nichts. Was du Bragnan fragst, wird hier aufgelistet, eine Zeile pro Thema.",
+    "noMatch": "Kein Thema passt. Versuche es mit weniger Wörtern oder einem anderen Status.",
+    "failed": "Die Anfragen konnten nicht gelesen werden. Versuche es gleich noch einmal.",
+    "searchLabel": "Wörter der Anfrage",
+    "searchAbout": "Findet die Anfragen, die jedes Wort enthalten, in dem, was du gefragt hast, in der Antwort oder im Namen des Themas.",
+    "found": "Anfragen gefunden",
+    "noneFound": "Keine Anfrage passt.",
+    "moreFound": "Weitere Anfragen anzeigen",
+    "findLabel": "Woran erinnerst du dich?",
+    "findAbout": "Beschreibe die Anfrage in eigenen Worten: Bragnan durchsucht deine Anfragen und sagt, warum jede passt. Es verwendet dein Modell, wie jede andere Anfrage auch.",
+    "findExample": "Das Mal, als ich Züge mit dem Meer verglichen habe, irgendwann letzten Frühling",
+    "findAsk": "Finde es",
+    "findOff": "Es ist noch kein Modell verbunden. Die Suche nach Wörtern funktioniert auch ohne eines.",
+    "finding": "Bragnan durchsucht deine Anfragen…",
+    "stopping": "Wird gestoppt…",
+    "stop": "Stopp",
+    "stopped": "Du hast diese Suche gestoppt.",
+    "findFailed": "Die Suche konnte nicht abgeschlossen werden."
   }
 }

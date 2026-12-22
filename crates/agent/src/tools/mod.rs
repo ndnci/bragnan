@@ -387,6 +387,14 @@ impl Registry {
         r
     }
 
+    /// The only tools of a request that looks for the person's past ones (ADR-0119).
+    pub fn for_finding(&self) -> Self {
+        let mut r = self.clone();
+        r.tools
+            .retain(|name, _| crate::requests::FINDING_TOOLS.contains(name));
+        r
+    }
+
     /// This registry without the tools the person's role does not allow (ADR-0096).
     pub fn for_role(&self, has: Capabilities) -> Self {
         let mut r = self.clone();
@@ -726,6 +734,7 @@ impl Registry {
         let mut r = Self::default();
         for t in builtin::all()
             .into_iter()
+            .chain(crate::requests::all())
             .chain(memory::all())
             .chain(tasks::all())
             .chain(automations::all())
@@ -805,6 +814,7 @@ mod tests {
         assert_eq!(
             r.defs().count(),
             builtin::all().len()
+                + crate::requests::all().len()
                 + memory::all().len()
                 + tasks::all().len()
                 + automations::all().len()

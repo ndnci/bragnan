@@ -80,6 +80,8 @@ pub struct Run {
     pub parent_step_id: Option<Uuid>,
     /// How its conversation is private (`with_memory`, `blank`), if it is.
     pub private: Option<String>,
+    /// `find`: it looks for past requests of the person (ADR-0119).
+    pub purpose: Option<String>,
     #[serde(with = "time::serde::rfc3339")]
     pub created_at: OffsetDateTime,
     #[serde(with = "time::serde::rfc3339::option")]
@@ -131,7 +133,7 @@ const RUN_COLUMNS: &str = "id, workspace_id, agent_id, conversation_id, input_me
          AS spent_micros,
      time_limit_min, research, research_reason, rounds, worked_ms, conclude, parent_step_id,
      (SELECT v.private FROM conversations v WHERE v.id = runs.conversation_id) AS private,
-     created_at, started_at, finished_at";
+     purpose, created_at, started_at, finished_at";
 
 #[derive(Debug, Clone, Serialize, sqlx::FromRow)]
 pub struct Message {
@@ -201,6 +203,8 @@ pub struct StartRun {
     pub time_limit_min: Option<i32>,
     /// A private request (ADR-0118). What follows in its conversation is private too.
     pub private: Option<Private>,
+    /// It only looks for the person's past requests, with [`crate::requests::FINDING_TOOLS`] (ADR-0119).
+    pub finding: bool,
 }
 
 /// Checks the budget and the time a person gives a request.
@@ -401,8 +405,8 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
         "INSERT INTO runs (id, tenant_id, workspace_id, user_id, agent_id, conversation_id, input_message_id, context_id,
                            trigger, automation_id, automation_run_id, shows_guides,
                            chosen_provider_id, chosen_model, model_chosen_by, choice_workspace_id,
-                           research, budget_micros, time_limit_min, near_context_id, new_topic)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21)
+                           research, budget_micros, time_limit_min, near_context_id, new_topic, purpose)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22)
          RETURNING {RUN_COLUMNS}"
     )))
     .bind(run_id)
@@ -426,6 +430,7 @@ pub async fn start(db: &Db, scope: Scope, input: StartRun) -> Result<(Run, Messa
     .bind(input.time_limit_min)
     .bind(near)
     .bind(input.new_topic)
+    .bind(input.finding.then_some(crate::requests::FIND))
     .fetch_one(&mut *tx)
     .await
     .map_err(db_err)?;

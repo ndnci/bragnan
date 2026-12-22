@@ -87,7 +87,10 @@
       "label": "Suite de « {title} »",
       "about": "Votre prochain message continue ce sujet, quoi qu’il dise.",
       "leave": "Laisser Bragnan choisir le sujet de votre prochain message"
-    }
+    },
+    "search": "Trouver une demande par ses mots",
+    "noneFound": "Aucune demande ne correspond.",
+    "more": "Afficher les demandes plus anciennes"
   },
   "answer": {
     "title": "Réponse",

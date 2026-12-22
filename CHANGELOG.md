@@ -15,6 +15,14 @@ its Conventional Commits.
   chose nothing. In the terminal, `/move` undoes it or files the request elsewhere.
 - Merging or splitting topics now moves their cards on the home screen too.
 
+### Every request
+- **See every request**: a new window, above the cards, with all your topics as a table, cards or bubbles, whatever their age.
+- **Find a request again**, by its words in the question and the answer, or by telling Bragnan what you remember of it: it looks and
+  says why each one fits.
+- **Finished requests stay beside the sphere** until you put them away. They left after a day; in **My Bragnan → Profile**, choose a
+  time, now up to three months. Older ones load as you go down.
+- On the phone, a search and the older requests are in the list. In the terminal: `bragnan requests topics`, `search` and `find`.
+
 ### Private requests
 - **Ask privately, like in a private window of a browser.** The menu beside the send button has two more ways to send: with what
   Bragnan knows of you, or without anything about you. Nothing is remembered and no list shows it.

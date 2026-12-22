@@ -28,7 +28,7 @@ const MINE: &[(&str, &str, &str)] = &[
     (
         "cards-hours",
         "preferences.cards_hours",
-        "hours the card of a finished request stays",
+        "hours the card of a finished request stays; 0: for good",
     ),
     (
         "cards-open",

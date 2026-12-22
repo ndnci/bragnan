@@ -116,6 +116,10 @@
       "skills": {
         "label": "Competenze",
         "description": "I modi di lavorare che insegni a Bragnan"
+      },
+      "requests": {
+        "label": "Richieste",
+        "description": "Tutto ciò che hai chiesto, per argomento, e dove ritrovarlo"
       }
     },
     "turn": "Trascinala o usa le frecce per girarla"
@@ -1759,9 +1763,14 @@
         "h6": "6 ore",
         "h24": "1 giorno",
         "h72": "3 giorni",
-        "h168": "1 settimana"
+        "h168": "1 settimana",
+        "h720": "1 mese",
+        "h2160": "3 mesi",
+        "h0": "Per sempre"
       }
-    }
+    },
+    "search": "Trova una richiesta",
+    "all": "Vedi tutte le richieste"
   },
   "answer": {
     "title": "Risposta",
@@ -1888,7 +1897,7 @@
     },
     "private": {
       "label": "Modalità privata",
-      "on": "Non viene ricordato nulla; i messaggi vengono eliminati dopo un giorno.",
+      "on": "Per l'intero account: non viene ricordato nulla e ciò che viene scritto nel frattempo viene cancellato dopo un giorno. Ciò che Bragnan già sa di te viene comunque utilizzato.",
       "off": "Bragnan impara dalle tue conversazioni."
     },
     "memories": {
@@ -8426,6 +8435,7 @@
       "save_skill": "Conserva una skill",
       "improve_skill": "Migliora una skill",
       "search_conversations": "Cercare nelle conversazioni passate",
+      "find_requests": "Trova richieste passate",
       "rename_topic": "Rinomina questo argomento",
       "show_in_app": "Mostrare nell’app",
       "view_help": "Scopri come mostrare qualcosa",
@@ -8541,6 +8551,7 @@
       "save_skill": "Scrive un modo di fare qualcosa come skill, per poterlo ripetere in seguito.",
       "improve_skill": "Corregge i passaggi di una delle tue skill che non ha funzionato bene.",
       "search_conversations": "Trova ciò che è stato detto nelle tue conversazioni passate, per parole o per significato.",
+      "find_requests": "Trova quali delle tue richieste passate corrispondono a ciò che descrivi.",
       "rename_topic": "Assegna un altro titolo all'argomento di cui stai parlando.",
       "show_in_app": "Apre la schermata giusta e indica un pulsante o un’impostazione, senza premere.",
       "view_help": "Cerca come disegnare un grafico, una mappa, un modulo e altro in una risposta.",
@@ -8656,6 +8667,7 @@
       "save_skill": "Scrive un modo di fare qualcosa, passo dopo passo, in modo che possa seguirlo la prossima volta. La skill rimane in Skill finché non l'hai revisionata, a meno che l'apprendimento non sia impostato per applicarsi immediatamente. Ciò che ha scritto dopo aver letto contenuti esterni ti aspetta sempre. Puoi modificare o annullare ciascuna.",
       "improve_skill": "Scrive un testo migliore per una skill che ha appena seguito, quando un passaggio era sbagliato o mancante, con la motivazione. Una skill che hai scritto o installato non viene mai modificata senza di te: la modifica viene proposta in Skill. Ogni testo precedente viene conservato e puoi ripristinarlo.",
       "search_conversations": "Cerca nelle tue conversazioni passate, ciò che hai scritto e ciò che ha risposto, per parole e per significato. Legge brevi estratti con la loro data, solo dalle tue conversazioni.",
+      "find_requests": "Esamina le tue richieste passate, in base alle parole che hai scritto, a quelle delle sue risposte e al loro significato, e fornisce titolo, data e un breve estratto. Legge solo le tue richieste, mai quelle private né quelle di altre persone, e non modifica nulla.",
       "rename_topic": "Cambia il titolo dell'argomento della conversazione, quello sulla sua scheda e nella cronologia, quando lo richiedi. Non cambia nient'altro e puoi rinominare l'argomento tu stesso in Memoria.",
       "show_in_app": "Ti mostra dove si trova qualcosa in Bragnan: apre la schermata giusta ed evidenzia il pulsante o l’impostazione, con qualche parola accanto. Non fa mai clic al posto tuo.",
       "view_help": "Legge, in Bragnan stesso, come si scrive un grafico, una tabella, un diagramma, una mappa, un modulo o un altro disegno prima di inserirlo in una risposta. Non legge nulla di tuo, non invia nulla e non modifica nulla.",
@@ -9921,5 +9933,57 @@
     "left": "Conversazioni private non ancora eliminate",
     "when": "Ultimo messaggio {last}, eliminato {gone}",
     "open": "Apri di nuovo"
+  },
+  "allRequests": {
+    "way": "Come trovare una richiesta",
+    "ways": {
+      "topics": "Tutti gli argomenti",
+      "search": "Cerca",
+      "find": "Chiedi a Bragnan"
+    },
+    "view": "Mostra gli argomenti come",
+    "views": {
+      "table": "Tabella",
+      "cards": "Schede",
+      "canvas": "Bolle"
+    },
+    "filter": "Solo argomenti con queste parole",
+    "states": "Solo a questo punto",
+    "anyState": "Qualsiasi",
+    "sort": "Ordina per",
+    "sorts": {
+      "last_asked": "Ultima richiesta",
+      "first_asked": "Prima richiesta",
+      "title": "Nome",
+      "requests": "Numero di richieste"
+    },
+    "columns": {
+      "title": "Argomento",
+      "state": "Stato",
+      "requests": "Richieste",
+      "first_asked": "Prima richiesta",
+      "last_asked": "Ultima richiesta"
+    },
+    "bubbles": "Più richieste ha un argomento, più grande è la sua bolla. Il colore indica lo stato dell'ultima richiesta.",
+    "shown": "{shown} di {total, plural, one {# argomento} other {# argomenti}}",
+    "more": "Mostra più argomenti",
+    "empty": "Ancora nulla. Ciò che chiedi a Bragnan viene elencato qui, una riga per argomento.",
+    "noMatch": "Nessun argomento corrisponde. Prova con meno parole o un altro stato.",
+    "failed": "Impossibile leggere le richieste. Riprova tra un momento.",
+    "searchLabel": "Parole della richiesta",
+    "searchAbout": "Trova le richieste che contengono ogni parola, in ciò che hai chiesto, nella risposta o nel nome dell'argomento.",
+    "found": "Richieste trovate",
+    "noneFound": "Nessuna richiesta corrisponde.",
+    "moreFound": "Mostra più richieste",
+    "findLabel": "Cosa ricordi?",
+    "findAbout": "Descrivi la richiesta con parole tue: Bragnan esamina le tue richieste e spiega perché ciascuna corrisponde. Usa il tuo modello, come qualsiasi altra richiesta.",
+    "findExample": "La volta che ho confrontato i treni per andare al mare, la scorsa primavera",
+    "findAsk": "Trovala",
+    "findOff": "Nessun modello è ancora collegato. La ricerca per parole funziona senza.",
+    "finding": "Bragnan sta esaminando le tue richieste…",
+    "stopping": "Arresto in corso…",
+    "stop": "Ferma",
+    "stopped": "Hai interrotto questa ricerca.",
+    "findFailed": "La ricerca non ha potuto terminare."
   }
 }

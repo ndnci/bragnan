@@ -116,6 +116,10 @@
       "skills": {
         "label": "Færdigheder",
         "description": "Arbejdsmetoder du lærer Bragnan"
+      },
+      "requests": {
+        "label": "Anmodninger",
+        "description": "Alt, hvad du har spurgt om, efter emne, og hvor du finder det igen"
       }
     },
     "turn": "Træk den eller brug piletasterne til at dreje den"
@@ -1759,9 +1763,14 @@
         "h6": "6 timer",
         "h24": "1 dag",
         "h72": "3 dage",
-        "h168": "1 uge"
+        "h168": "1 uge",
+        "h720": "1 måned",
+        "h2160": "3 måneder",
+        "h0": "For evigt"
       }
-    }
+    },
+    "search": "Find en anmodning",
+    "all": "Se alle anmodninger"
   },
   "answer": {
     "title": "Svar",
@@ -1888,7 +1897,7 @@
     },
     "private": {
       "label": "Privat tilstand",
-      "on": "Intet huskes; beskeder slettes efter en dag.",
+      "on": "For hele din konto: intet huskes, og det, der skrives i mellemtiden, slettes efter en dag. Det, Bragnan allerede ved om dig, bruges stadig.",
       "off": "Bragnan lærer af dine samtaler."
     },
     "memories": {
@@ -8426,6 +8435,7 @@
       "save_skill": "Behold en færdighed",
       "improve_skill": "Forbedre en færdighed",
       "search_conversations": "Søg i tidligere samtaler",
+      "find_requests": "Find tidligere anmodninger",
       "rename_topic": "Omdøb dette emne",
       "show_in_app": "Vis i appen",
       "view_help": "Slå op, hvordan du viser noget",
@@ -8541,6 +8551,7 @@
       "save_skill": "Skriver en måde at gøre noget på som en færdighed, for at gøre det igen senere.",
       "improve_skill": "Retter trinene i en af dine færdigheder, der ikke fungerede godt.",
       "search_conversations": "Finder, hvad der blev sagt i dine tidligere samtaler, efter ord eller efter betydning.",
+      "find_requests": "Finder hvilke af dine tidligere anmodninger, der passer til det, du beskriver.",
       "rename_topic": "Giver det emne, du taler om, en anden titel.",
       "show_in_app": "Åbner den rigtige skærm og peger på en knap eller en indstilling, uden at klikke.",
       "view_help": "Slår op, hvordan du tegner et diagram, et kort, en formular og mere i et svar.",
@@ -8656,6 +8667,7 @@
       "save_skill": "Skriver en måde at gøre noget på, trin for trin, så den kan følge den næste gang. Færdigheden venter i Færdigheder, indtil du har gennemgået den, medmindre læring er indstillet til at anvende med det samme. Det, den skrev efter at have læst eksternt indhold, venter altid på dig. Du kan ændre eller fortryde hver enkelt.",
       "improve_skill": "Skriver en bedre tekst til en færdighed, den lige har fulgt, når et trin var forkert eller manglede, med begrundelsen. En færdighed, du har skrevet eller installeret, ændres aldrig uden dig: ændringen foreslås i Færdigheder. Hver tidligere tekst bevares, og du kan sætte den tilbage.",
       "search_conversations": "Søger i dine tidligere samtaler, hvad du skrev, og hvad den svarede, efter ord og efter betydning. Den læser korte uddrag med deres dato, kun fra dine egne samtaler.",
+      "find_requests": "Gennemgår dine tidligere anmodninger efter de ord, du skrev, dem i dens svar og deres betydning, og giver deres titel, dato og et kort uddrag. Den læser kun dine egne anmodninger, aldrig private eller andres, og ændrer intet.",
       "rename_topic": "Ændrer titlen på emnet i din samtale, den på dets kort og i historikken, når du beder om det. Det ændrer ikke andet, og du kan selv omdøbe emnet i Hukommelse.",
       "show_in_app": "Viser dig, hvor noget er i Bragnan: åbner den rigtige skærm og fremhæver knappen eller indstillingen med et par ord ved siden af. Den klikker aldrig for dig.",
       "view_help": "Læser i Bragnan selv, hvordan et diagram, en tabel, et diagram, et kort, en formular eller en anden tegning skrives, før det sættes ind i et svar. Det læser intet af dit, sender intet og ændrer intet.",
@@ -9921,5 +9933,57 @@
     "left": "Private samtaler, der ikke er slettet endnu",
     "when": "Sidste besked {last}, slettet {gone}",
     "open": "Åbn den igen"
+  },
+  "allRequests": {
+    "way": "Sådan finder du en anmodning",
+    "ways": {
+      "topics": "Alle emner",
+      "search": "Søg",
+      "find": "Spørg Bragnan"
+    },
+    "view": "Vis emnerne som",
+    "views": {
+      "table": "Tabel",
+      "cards": "Kort",
+      "canvas": "Bobler"
+    },
+    "filter": "Kun emner med disse ord",
+    "states": "Kun i denne tilstand",
+    "anyState": "Alle",
+    "sort": "Sorter efter",
+    "sorts": {
+      "last_asked": "Seneste anmodning",
+      "first_asked": "Første anmodning",
+      "title": "Navn",
+      "requests": "Antal anmodninger"
+    },
+    "columns": {
+      "title": "Emne",
+      "state": "Status",
+      "requests": "Anmodninger",
+      "first_asked": "Første anmodning",
+      "last_asked": "Seneste anmodning"
+    },
+    "bubbles": "Jo flere anmodninger et emne har, desto større er dets boble. Farven angiver, hvor dets seneste anmodning befinder sig.",
+    "shown": "{shown} af {total, plural, one {# emne} other {# emner}}",
+    "more": "Vis flere emner",
+    "empty": "Intet endnu. Det, du spørger Bragnan om, vises her, én linje pr. emne.",
+    "noMatch": "Intet emne passer. Prøv færre ord eller en anden tilstand.",
+    "failed": "Anmodningerne kunne ikke læses. Prøv igen om et øjeblik.",
+    "searchLabel": "Ord i anmodningen",
+    "searchAbout": "Finder de anmodninger, der indeholder hvert ord, i det, du spurgte, i svaret eller i emnets navn.",
+    "found": "Anmodninger fundet",
+    "noneFound": "Ingen anmodning passer.",
+    "moreFound": "Vis flere anmodninger",
+    "findLabel": "Hvad husker du om det?",
+    "findAbout": "Beskriv anmodningen med dine egne ord: Bragnan gennemgår dine anmodninger og fortæller, hvorfor hver enkelt passer. Den bruger din model, ligesom enhver anden anmodning.",
+    "findExample": "Den gang jeg sammenlignede tog med stranden, engang sidste forår",
+    "findAsk": "Find den",
+    "findOff": "Ingen model er tilsluttet endnu. Søgning efter ord fungerer uden.",
+    "finding": "Bragnan gennemgår dine anmodninger…",
+    "stopping": "Stopper…",
+    "stop": "Stop",
+    "stopped": "Du stoppede denne søgning.",
+    "findFailed": "Søgningen kunne ikke afsluttes"
   }
 }

@@ -116,6 +116,10 @@
       "skills": {
         "label": "Skills",
         "description": "Ways of working you teach Bragnan"
+      },
+      "requests": {
+        "label": "Requests",
+        "description": "Everything you asked, by topic, and where to find it again"
       }
     },
     "turn": "Drag it or press the arrow keys to turn it"
@@ -1759,9 +1763,14 @@
         "h6": "6 hours",
         "h24": "1 day",
         "h72": "3 days",
-        "h168": "1 week"
+        "h168": "1 week",
+        "h720": "1 month",
+        "h2160": "3 months",
+        "h0": "Forever"
       }
-    }
+    },
+    "search": "Find a request",
+    "all": "See every request"
   },
   "answer": {
     "title": "Answer",
@@ -8426,6 +8435,7 @@
       "save_skill": "Keep a skill",
       "improve_skill": "Improve a skill",
       "search_conversations": "Search past conversations",
+      "find_requests": "Find past requests",
       "rename_topic": "Rename this topic",
       "show_in_app": "Show in the app",
       "view_help": "Look up how to show something",
@@ -8541,6 +8551,7 @@
       "save_skill": "Writes a way of doing something as a skill, to do it again later.",
       "improve_skill": "Corrects the steps of one of your skills that did not work well.",
       "search_conversations": "Finds what was said in your past conversations, by words or by meaning.",
+      "find_requests": "Finds which of your past requests to it fit what you describe.",
       "rename_topic": "Gives the topic you are talking about another title.",
       "show_in_app": "Opens the right screen and points at a button or a setting, without clicking.",
       "view_help": "Looks up how to draw a chart, a map, a form and more in an answer.",
@@ -8656,6 +8667,7 @@
       "save_skill": "Writes down a way of doing something, step by step, so that it can follow it next time. The skill waits in Skills until you have reviewed it, unless learning is set to apply at once. What it wrote after reading outside content always waits for you. You can change or undo each one.",
       "improve_skill": "Writes a better text for a skill it has just followed, when a step was wrong or missing, with the reason. A skill you wrote or installed is never changed without you: the change is proposed in Skills. Every earlier text is kept, and you can put it back.",
       "search_conversations": "Searches your past conversations, what you wrote and what it answered, by words and by meaning. It reads short extracts with their date, only from your own conversations.",
+      "find_requests": "Looks through your past requests, by the words you wrote, those of its answers and their meaning, and gives their title, date and a short extract. It reads only your own requests, never private ones nor those of other people, and changes nothing.",
       "rename_topic": "Changes the title of the topic of your conversation, the one on its card and in the history, when you ask for it. It changes nothing else, and you can rename the topic yourself in Memory.",
       "show_in_app": "Shows you where something is in Bragnan: opens the right screen and highlights the button or the setting, with a few words beside it. It never clicks for you.",
       "view_help": "Reads, in Bragnan itself, how a chart, a table, a diagram, a map, a form or another drawing is written before putting it in an answer. It reads nothing of yours, sends nothing and changes nothing.",
@@ -9921,5 +9933,57 @@
     "left": "Private conversations not deleted yet",
     "when": "Last message {last}, deleted {gone}",
     "open": "Open it again"
+  },
+  "allRequests": {
+    "way": "How to find a request",
+    "ways": {
+      "topics": "All topics",
+      "search": "Search",
+      "find": "Ask Bragnan"
+    },
+    "view": "Show the topics as",
+    "views": {
+      "table": "Table",
+      "cards": "Cards",
+      "canvas": "Bubbles"
+    },
+    "filter": "Only topics with these words",
+    "states": "Only at this point",
+    "anyState": "Any",
+    "sort": "Sort by",
+    "sorts": {
+      "last_asked": "Last request",
+      "first_asked": "First request",
+      "title": "Name",
+      "requests": "Number of requests"
+    },
+    "columns": {
+      "title": "Topic",
+      "state": "State",
+      "requests": "Requests",
+      "first_asked": "First request",
+      "last_asked": "Last request"
+    },
+    "bubbles": "The more requests a topic holds, the bigger its bubble. The colour says where its latest request is at.",
+    "shown": "{shown} of {total, plural, one {# topic} other {# topics}}",
+    "more": "Show more topics",
+    "empty": "Nothing yet. What you ask Bragnan is listed here, one line per topic.",
+    "noMatch": "No topic fits. Try fewer words, or another state.",
+    "failed": "The requests could not be read. Try again in a moment.",
+    "searchLabel": "Words of the request",
+    "searchAbout": "Finds the requests that hold every word, in what you asked, in the answer or in the name of the topic.",
+    "found": "Requests found",
+    "noneFound": "No request fits.",
+    "moreFound": "Show more requests",
+    "findLabel": "What do you remember of it?",
+    "findAbout": "Describe the request in your own words: Bragnan looks through your requests and says why each one fits. It uses your model, like any other request.",
+    "findExample": "The time I compared trains to the seaside, some time last spring",
+    "findAsk": "Find it",
+    "findOff": "No model is connected yet. The search by words works without one.",
+    "finding": "Bragnan is looking through your requests…",
+    "stopping": "Stopping…",
+    "stop": "Stop",
+    "stopped": "You stopped this search.",
+    "findFailed": "The search could not finish"
   }
 }

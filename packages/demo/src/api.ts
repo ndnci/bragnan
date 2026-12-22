@@ -18,6 +18,10 @@ const JSON_TYPE = "application/json";
 const RUNS = "/api/v1/runs";
 const ACTIVITY = "/api/v1/activity/runs";
 const BOARD = `${RUNS}/board`;
+/** Every topic, and the two ways to find a request (ADR-0119). */
+const TOPICS = `${RUNS}/topics`;
+const SEARCH = `${RUNS}/search`;
+const FIND = `${RUNS}/find`;
 /** `GET` and `POST` about one request of the board, and the removal of a card. */
 const TOPIC = /^\/api\/v1\/runs\/([^/]+)\/topic$/;
 const SEEN = /^\/api\/v1\/runs\/([^/]+)\/seen$/;
@@ -191,6 +195,7 @@ export class DemoApi {
       return json(200, { status: "authenticated" });
     }
     if (m === "POST" && path === RUNS) return this.startRun(input);
+    if (m === "POST" && path === FIND) return this.find(input);
     const seen = m === "POST" && SEEN.exec(path)?.[1];
     if (seen) {
       this.board.seen(seen);
@@ -210,6 +215,13 @@ export class DemoApi {
     const path = url.pathname;
     if (!this.signedIn && path === "/api/v1/me") return problem(401, "Signed out.", "unauthenticated");
     if (path === BOARD) return json(200, this.cards());
+    const shown = this.options.shown ?? ((text: string) => text);
+    if (path === TOPICS) return json(200, this.inWords(this.board.topics(url.searchParams, shown)));
+    if (path === SEARCH) {
+      // One page has them all.
+      const found = url.searchParams.has("before") ? [] : this.board.search(url.searchParams.get("q"), shown);
+      return json(200, this.inWords(found));
+    }
     const topic = TOPIC.exec(path)?.[1];
     if (topic) {
       const found = this.board.topic(topic);
@@ -409,6 +421,27 @@ export class DemoApi {
       return json(201, created);
     }
 
+    const created = this.answered(text, this.options.unknownReply());
+    this.keep({ ...created.run, question: text });
+    this.ask(created.run, text, this.streams.get(String(created.run.id)) ?? "", input);
+    return json(201, created);
+  }
+
+  /** The assistant looks for a request: those with one of the words, as it writes them. */
+  private find(input: unknown): Response {
+    const text = isItem(input) && typeof input.question === "string" ? input.question.trim() : "";
+    const shown = this.options.shown ?? ((x: string) => x);
+    const lines = this.board
+      .search(text, shown, true)
+      .slice(0, 5)
+      .map(
+        (r) => `- [${shown(String(r.title))}](/requests/${String(r.run_id)}): ${shown(String(r.question))}`,
+      );
+    return json(201, this.answered(text, lines.join("\n") || this.options.unknownReply()));
+  }
+
+  /** A request made here, with its answer. */
+  private answered(text: string, answer: string): { run: Item; message: Item } {
     const at = new Date(this.now()).toISOString();
     const template = (this.runs[0] ? parse(this.runs[0].created) : {}) as { run?: Item; message?: Item };
     const blank = this.contract.blank(this.contract.schema("CreatedRun")) as { run: Item; message: Item };
@@ -429,15 +462,13 @@ export class DemoApi {
       sse(
         [
           { type: "run.status", payload: { status: "running" } },
-          { type: "message.created", payload: { role: "assistant", content: this.options.unknownReply() } },
+          { type: "message.created", payload: { role: "assistant", content: answer } },
           { type: "run.status", payload: { status: "succeeded" } },
         ],
         at,
       ),
     );
-    this.keep({ ...created.run, question: text });
-    this.ask(created.run, text, this.streams.get(id) ?? "", input);
-    return json(201, created);
+    return created;
   }
 
   /** A request sent here has its card, or joins the one of the topic it goes on with. */

@@ -116,6 +116,10 @@
       "skills": {
         "label": "Taidot",
         "description": "Työtapoja, joita opetat Bragnanille"
+      },
+      "requests": {
+        "label": "Pyynnöt",
+        "description": "Kaikki mitä olet kysynyt, aiheittain, ja mistä ne löytyvät uudelleen"
       }
     },
     "turn": "Vedä tai paina nuolinäppäimiä kääntääksesi"
@@ -1759,9 +1763,14 @@
         "h6": "6 tuntia",
         "h24": "1 päivä",
         "h72": "3 päivää",
-        "h168": "1 viikko"
+        "h168": "1 viikko",
+        "h720": "1 kuukausi",
+        "h2160": "3 kuukautta",
+        "h0": "Ikuisesti"
       }
-    }
+    },
+    "search": "Etsi pyyntöä",
+    "all": "Näytä kaikki pyynnöt"
   },
   "answer": {
     "title": "Vastaus",
@@ -1888,7 +1897,7 @@
     },
     "private": {
       "label": "Yksityinen tila",
-      "on": "Mitään ei muisteta; viestit poistetaan päivän kuluttua.",
+      "on": "Koko tilillesi: mitään ei muisteta, ja sillä välin kirjoitettu poistetaan päivän kuluttua. Se, mitä Bragnan jo tietää sinusta, käytetään edelleen.",
       "off": "Bragnan oppii keskusteluistasi."
     },
     "memories": {
@@ -8426,6 +8435,7 @@
       "save_skill": "Säilytä taito",
       "improve_skill": "Paranna taitoa",
       "search_conversations": "Hae aiempia keskusteluja",
+      "find_requests": "Etsi menneitä pyyntöjä",
       "rename_topic": "Nimeä tämä aihe uudelleen",
       "show_in_app": "Näytä sovelluksessa",
       "view_help": "Katso, miten jokin näytetään",
@@ -8541,6 +8551,7 @@
       "save_skill": "Kirjoittaa tavan tehdä jotain taitona, jotta se voidaan tehdä uudelleen myöhemmin.",
       "improve_skill": "Korjaa yhden taitosi vaiheet, jotka eivät toimineet hyvin.",
       "search_conversations": "Löytää, mitä aiemmissa keskusteluissasi on sanottu, sanojen tai merkityksen perusteella.",
+      "find_requests": "Löytää mitkä menneistä pyynnöistäsi sille sopivat kuvaamaasi.",
       "rename_topic": "Antaa keskustelun aiheelle toisen otsikon.",
       "show_in_app": "Avaa oikean näytön ja osoittaa painiketta tai asetusta, klikkaamatta.",
       "view_help": "Etsii ohjeita kaavion, kartan, lomakkeen ja muiden piirtämiseen vastauksessa.",
@@ -8656,6 +8667,7 @@
       "save_skill": "Kirjoittaa tavan tehdä jotain vaihe vaiheelta, jotta se voi noudattaa sitä seuraavalla kerralla. Taito odottaa taidoissa, kunnes olet tarkistanut sen, ellei oppimista ole asetettu sovellettavaksi heti. Se, mitä se kirjoitti luettuaan ulkopuolista sisältöä, odottaa aina sinua. Voit muuttaa tai peruuttaa jokaisen.",
       "improve_skill": "Kirjoittaa paremman tekstin taidolle, jota se on juuri noudattanut, kun vaihe oli väärä tai puuttui, syyn kera. Taitoa, jonka olet kirjoittanut tai asentanut, ei koskaan muuteta ilman sinua: muutos ehdotetaan taidoissa. Jokainen aiempi teksti säilytetään, ja voit palauttaa sen.",
       "search_conversations": "Etsii aiemmista keskusteluistasi, mitä kirjoitit ja mitä se vastasi, sanojen ja merkityksen perusteella. Se lukee lyhyitä otteita päivämäärineen, vain omista keskusteluistasi.",
+      "find_requests": "Tutkii menneitä pyyntöjäsi sanojesi, vastausten ja niiden merkityksen perusteella, ja antaa niiden otsikon, päivämäärän ja lyhyen otteen. Se lukee vain omia pyyntöjäsi, ei koskaan yksityisiä eikä muiden ihmisten, eikä muuta mitään.",
       "rename_topic": "Muuttaa keskustelun aiheen otsikon, sen kortissa ja historiassa olevan otsikon, kun pyydät sitä. Se ei muuta mitään muuta, ja voit nimetä aiheen uudelleen itse Muistissa.",
       "show_in_app": "Näyttää, missä jokin on Bragnanissa: avaa oikean näytön ja korostaa painikkeen tai asetuksen, muutaman sanan kera sen vieressä. Se ei koskaan klikkaa puolestasi.",
       "view_help": "Lukee itse Bragnanista, miten kaavio, taulukko, diagrammi, kartta, lomake tai muu piirros kirjoitetaan ennen sen lisäämistä vastaukseen. Se ei lue mitään sinun tietojasi, ei lähetä mitään eikä muuta mitään.",
@@ -9921,5 +9933,57 @@
     "left": "Yksityisiä keskusteluja ei ole vielä poistettu",
     "when": "Viimeinen viesti {last}, poistettu {gone}",
     "open": "Avaa se uudelleen"
+  },
+  "allRequests": {
+    "way": "Kuinka löytää pyyntö",
+    "ways": {
+      "topics": "Kaikki aiheet",
+      "search": "Haku",
+      "find": "Kysy Bragnanilta"
+    },
+    "view": "Näytä aiheet",
+    "views": {
+      "table": "Taulukkona",
+      "cards": "Kortteina",
+      "canvas": "Kuplina"
+    },
+    "filter": "Vain aiheet, joissa on nämä sanat",
+    "states": "Vain tässä vaiheessa",
+    "anyState": "Mikä tahansa",
+    "sort": "Järjestä",
+    "sorts": {
+      "last_asked": "Viimeisin pyyntö",
+      "first_asked": "Ensimmäinen pyyntö",
+      "title": "Nimi",
+      "requests": "Pyyntöjen määrä"
+    },
+    "columns": {
+      "title": "Aihe",
+      "state": "Tila",
+      "requests": "Pyynnöt",
+      "first_asked": "Ensimmäinen pyyntö",
+      "last_asked": "Viimeisin pyyntö"
+    },
+    "bubbles": "Mitä enemmän pyyntöjä aiheella on, sitä suurempi sen kupla on. Väri kertoo, missä vaiheessa sen viimeisin pyyntö on.",
+    "shown": "{shown} / {total, plural, one {# aihe} other {# aihetta}}",
+    "more": "Näytä lisää aiheita",
+    "empty": "Ei vielä mitään. Kaikki mitä kysyt Bragnanilta, listataan tänne, yksi rivi aihetta kohden.",
+    "noMatch": "Mikään aihe ei sovi. Kokeile vähemmän sanoja tai toista tilaa.",
+    "failed": "Pyyntöjä ei voitu lukea. Yritä hetken kuluttua uudelleen.",
+    "searchLabel": "Pyynnön sanat",
+    "searchAbout": "Löytää pyynnöt, jotka sisältävät kaikki sanat joko kysymyksessäsi, vastauksessa tai aiheen nimessä.",
+    "found": "Pyynnöt löydetty",
+    "noneFound": "Mikään pyyntö ei sovi.",
+    "moreFound": "Näytä lisää pyyntöjä",
+    "findLabel": "Mitä muistat siitä?",
+    "findAbout": "Kuvaile pyyntöä omin sanoin: Bragnan tutkii pyyntöjäsi ja kertoo, miksi kukin sopii. Se käyttää malliasi, kuten mitä tahansa muuta pyyntöä.",
+    "findExample": "Kerta kun vertailin junia merenrantaan, joskus viime keväänä",
+    "findAsk": "Etsi se",
+    "findOff": "Mallia ei ole vielä yhdistetty. Sanoilla hakeminen toimii ilman sitä.",
+    "finding": "Bragnan tutkii pyyntöjäsi…",
+    "stopping": "Pysäytetään…",
+    "stop": "Pysäytä",
+    "stopped": "Pysäytit tämän haun.",
+    "findFailed": "Haku ei voinut päättyä"
   }
 }

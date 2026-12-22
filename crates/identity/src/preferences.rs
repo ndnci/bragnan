@@ -13,7 +13,7 @@ pub struct Preferences {
     /// The cards of the requests are unfolded beside the sphere (ADR-0094).
     pub cards_open: bool,
     /// How long the card of a request that ended stays once its answer was read: one of
-    /// [`CARD_HOURS`].
+    /// [`CARD_HOURS`], 0 until it is put away.
     pub cards_hours: i32,
     /// What the assistant does with what it learns from this person's requests: one of [`LEARNING`].
     pub learning: String,
@@ -27,15 +27,15 @@ pub const TOPICS: [&str; 4] = ["instance", "auto", "propose", "off"];
 /// As the instance does, or more carefully than it: proposed first, or not at all (ADR-0095).
 pub const LEARNING: [&str; 3] = ["instance", "propose", "off"];
 
-/// An hour, six, a day, three days, a week.
-pub const CARD_HOURS: [i32; 5] = [1, 6, 24, 72, 168];
+/// An hour, six, a day, three days, a week, a month, three months, for good.
+pub const CARD_HOURS: [i32; 8] = [1, 6, 24, 72, 168, 720, 2160, 0];
 
 impl Default for Preferences {
     fn default() -> Self {
         Self {
             steps_open: false,
             cards_open: true,
-            cards_hours: 24,
+            cards_hours: 0,
             learning: LEARNING[0].into(),
             topics: TOPICS[0].into(),
         }

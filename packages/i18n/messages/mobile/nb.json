@@ -87,7 +87,10 @@
       "label": "Fortsetter “{title}”",
       "about": "Din neste melding fortsetter med dette emnet, uansett hva den sier.",
       "leave": "La Bragnan velge emnet for din neste melding"
-    }
+    },
+    "search": "Søk etter en forespørsel med ord",
+    "noneFound": "Ingen forespørsel passer.",
+    "more": "Vis eldre forespørsler"
   },
   "answer": {
     "title": "Svar",

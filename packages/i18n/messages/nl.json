@@ -116,6 +116,10 @@
       "skills": {
         "label": "Vaardigheden",
         "description": "Werkwijzen die je Bragnan leert"
+      },
+      "requests": {
+        "label": "Verzoeken",
+        "description": "Alles wat je hebt gevraagd, per onderwerp, en waar je het terugvindt"
       }
     },
     "turn": "Sleep het of gebruik de pijltjestoetsen om het te draaien"
@@ -1759,9 +1763,14 @@
         "h6": "6 uur",
         "h24": "1 dag",
         "h72": "3 dagen",
-        "h168": "1 week"
+        "h168": "1 week",
+        "h720": "1 maand",
+        "h2160": "3 maanden",
+        "h0": "Altijd"
       }
-    }
+    },
+    "search": "Zoek een verzoek",
+    "all": "Bekijk alle verzoeken"
   },
   "answer": {
     "title": "Antwoord",
@@ -1888,7 +1897,7 @@
     },
     "private": {
       "label": "Privémodus",
-      "on": "Er wordt niets onthouden; berichten worden na een dag verwijderd.",
+      "on": "Voor je hele account: er wordt niets onthouden en wat er tussentijds wordt geschreven, wordt na een dag verwijderd. Wat Bragnan al van je weet, wordt nog steeds gebruikt.",
       "off": "Bragnan leert van uw gesprekken."
     },
     "memories": {
@@ -8426,6 +8435,7 @@
       "save_skill": "Een vaardigheid bewaren",
       "improve_skill": "Een vaardigheid verbeteren",
       "search_conversations": "Eerdere gesprekken doorzoeken",
+      "find_requests": "Vind eerdere verzoeken",
       "rename_topic": "Hernoem dit onderwerp",
       "show_in_app": "In de app tonen",
       "view_help": "Zoek op hoe je iets kunt weergeven",
@@ -8541,6 +8551,7 @@
       "save_skill": "Schrijft een manier van iets doen als een vaardigheid, om het later opnieuw te doen.",
       "improve_skill": "Corrigeert de stappen van een van jouw vaardigheden die niet goed werkte.",
       "search_conversations": "Vindt wat er is gezegd in jouw eerdere gesprekken, op woorden of op betekenis.",
+      "find_requests": "Vindt welke van je eerdere verzoeken passen bij wat je beschrijft.",
       "rename_topic": "Geeft het onderwerp waarover je praat een andere titel.",
       "show_in_app": "Opent het juiste scherm en wijst naar een knop of instelling, zonder te klikken.",
       "view_help": "Zoekt op hoe je een grafiek, een kaart, een formulier en meer in een antwoord tekent.",
@@ -8656,6 +8667,7 @@
       "save_skill": "Schrijft een manier van iets doen stap voor stap op, zodat het deze de volgende keer kan volgen. De vaardigheid wacht in Vaardigheden totdat je deze hebt beoordeeld, tenzij het leren is ingesteld om direct toe te passen. Wat het schreef na het lezen van externe inhoud wacht altijd op je. Je kunt elke vaardigheid wijzigen of ongedaan maken.",
       "improve_skill": "Schrijft een betere tekst voor een vaardigheid die het zojuist heeft gevolgd, wanneer een stap fout of ontbrekend was, met de reden. Een vaardigheid die je hebt geschreven of geïnstalleerd wordt nooit zonder jou gewijzigd: de wijziging wordt voorgesteld in Vaardigheden. Elke eerdere tekst wordt bewaard en je kunt deze terugzetten.",
       "search_conversations": "Doorzoekt jouw eerdere gesprekken, wat je schreef en wat het antwoordde, op woorden en op betekenis. Het leest korte fragmenten met hun datum, alleen uit jouw eigen gesprekken.",
+      "find_requests": "Doorzoekt je eerdere verzoeken op basis van de woorden die je schreef, die van de antwoorden en hun betekenis, en geeft hun titel, datum en een kort fragment. Het leest alleen je eigen verzoeken, nooit privéverzoeken of die van anderen, en verandert niets.",
       "rename_topic": "Wijzigt de titel van het onderwerp van je gesprek, die op de kaart en in de geschiedenis staat, wanneer je erom vraagt. Het verandert verder niets, en je kunt het onderwerp zelf hernoemen in Geheugen.",
       "show_in_app": "Laat u zien waar iets in Bragnan is: opent het juiste scherm en markeert de knop of de instelling, met een paar woorden erbij. Het klikt nooit voor u.",
       "view_help": "Leest, in Bragnan zelf, hoe een grafiek, een tabel, een diagram, een kaart, een formulier of een andere tekening wordt geschreven voordat het in een antwoord wordt geplaatst. Het leest niets van jou, stuurt niets en verandert niets.",
@@ -9921,5 +9933,57 @@
     "left": "Privégesprekken die nog niet zijn verwijderd",
     "when": "Laatste bericht {last}, verwijderd {gone}",
     "open": "Open het opnieuw"
+  },
+  "allRequests": {
+    "way": "Hoe een verzoek te vinden",
+    "ways": {
+      "topics": "Alle onderwerpen",
+      "search": "Zoeken",
+      "find": "Vraag Bragnan"
+    },
+    "view": "Toon de onderwerpen als",
+    "views": {
+      "table": "Tabel",
+      "cards": "Kaarten",
+      "canvas": "Bellen"
+    },
+    "filter": "Alleen onderwerpen met deze woorden",
+    "states": "Alleen op dit punt",
+    "anyState": "Elke",
+    "sort": "Sorteer op",
+    "sorts": {
+      "last_asked": "Laatste verzoek",
+      "first_asked": "Eerste verzoek",
+      "title": "Naam",
+      "requests": "Aantal verzoeken"
+    },
+    "columns": {
+      "title": "Onderwerp",
+      "state": "Status",
+      "requests": "Verzoeken",
+      "first_asked": "Eerste verzoek",
+      "last_asked": "Laatste verzoek"
+    },
+    "bubbles": "Hoe meer verzoeken een onderwerp heeft, hoe groter de bel. De kleur geeft aan waar het laatste verzoek zich bevindt.",
+    "shown": "{shown} van {total, plural, one {# onderwerp} other {# onderwerpen}}",
+    "more": "Toon meer onderwerpen",
+    "empty": "Nog niets. Wat je aan Bragnan vraagt, wordt hier weergegeven, één regel per onderwerp.",
+    "noMatch": "Geen onderwerp past. Probeer minder woorden of een andere status.",
+    "failed": "De verzoeken konden niet worden gelezen. Probeer het over een moment opnieuw.",
+    "searchLabel": "Woorden van het verzoek",
+    "searchAbout": "Vindt de verzoeken die elk woord bevatten, in wat je hebt gevraagd, in het antwoord of in de naam van het onderwerp.",
+    "found": "Verzoeken gevonden",
+    "noneFound": "Geen verzoek past.",
+    "moreFound": "Toon meer verzoeken",
+    "findLabel": "Wat herinner je je ervan?",
+    "findAbout": "Beschrijf het verzoek in je eigen woorden: Bragnan doorzoekt je verzoeken en vertelt waarom elk past. Het gebruikt je model, net als elk ander verzoek.",
+    "findExample": "De keer dat ik treinen vergeleek met de kust, ergens vorig voorjaar",
+    "findAsk": "Vind het",
+    "findOff": "Er is nog geen model verbonden. Het zoeken op woorden werkt zonder.",
+    "finding": "Bragnan doorzoekt je verzoeken…",
+    "stopping": "Stoppen…",
+    "stop": "Stop",
+    "stopped": "Je hebt deze zoekopdracht gestopt.",
+    "findFailed": "De zoekopdracht kon niet worden voltooid"
   }
 }

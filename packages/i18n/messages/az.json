@@ -116,6 +116,10 @@
       "skills": {
         "label": "Bacarıqlar",
         "description": "Bragnana öyrətdiyiniz iş üsulları"
+      },
+      "requests": {
+        "label": "Sorğular",
+        "description": "Soruşduğunuz hər şey, mövzuya görə və onu yenidən harada tapmaq olar"
       }
     },
     "turn": "Onu sürükləyin və ya ox düymələri ilə çevirin"
@@ -1759,9 +1763,14 @@
         "h6": "6 saat",
         "h24": "1 gün",
         "h72": "3 gün",
-        "h168": "1 həftə"
+        "h168": "1 həftə",
+        "h720": "1 ay",
+        "h2160": "3 ay",
+        "h0": "Həmişəlik"
       }
-    }
+    },
+    "search": "Sorğu tap",
+    "all": "Bütün sorğulara bax"
   },
   "answer": {
     "title": "Cavab",
@@ -1888,7 +1897,7 @@
     },
     "private": {
       "label": "Şəxsi rejim",
-      "on": "Heç nə xatırlanmır; mesajlar bir gündən sonra silinir.",
+      "on": "Bütün hesabınız üçün: heç nə yadda saxlanılmır və bu müddətdə yazılanlar bir gündən sonra silinir. Bragnanın sizin haqqınızda artıq bildikləri hələ də istifadə olunur.",
       "off": "Bragnan söhbətlərinizdən öyrənir."
     },
     "memories": {
@@ -8426,6 +8435,7 @@
       "save_skill": "Bacarıq saxlayın",
       "improve_skill": "Bacarıq təkmilləşdirin",
       "search_conversations": "Keçmiş söhbətləri axtar",
+      "find_requests": "Keçmiş sorğuları tap",
       "rename_topic": "Bu mövzunu yenidən adlandırın",
       "show_in_app": "Tətbiqdə göstər",
       "view_help": "Bir şeyi necə göstərəcəyinizi öyrənin",
@@ -8541,6 +8551,7 @@
       "save_skill": "Bir işi görmə üsulunu bacarıq kimi yazır ki, sonra yenidən edə biləsiniz.",
       "improve_skill": "İşləməyən bacarıqlarınızdan birinin addımlarını düzəldir.",
       "search_conversations": "Keçmiş söhbətlərinizdə deyilənləri sözlərə və ya mənaya görə tapır.",
+      "find_requests": "Təsvir etdiyinizə uyğun gələn keçmiş sorğularınızı tapır.",
       "rename_topic": "Söhbət etdiyiniz mövzuya başqa bir başlıq verir.",
       "show_in_app": "Düzgün ekranı açır və düyməyə və ya tənzimləməyə işarə edir, klikləmədən.",
       "view_help": "Cavabda diaqram, xəritə, forma və daha çox şeyin necə çəkiləcəyini öyrənir.",
@@ -8656,6 +8667,7 @@
       "save_skill": "Bir işi görmə üsulunu addım-addım yazır ki, növbəti dəfə onu izləyə bilsin. Bacarıq, öyrənmə dərhal tətbiq olunmağa təyin edilməyibsə, siz nəzərdən keçirənə qədər Bacarıqlar bölməsində gözləyir. Xarici məzmunu oxuduqdan sonra yazdıqları həmişə sizi gözləyir. Hər birini dəyişə və ya geri ala bilərsiniz.",
       "improve_skill": "Bir addım səhv və ya çatışmaz olduqda, səbəbi ilə birlikdə izlədiyi bacarıq üçün daha yaxşı mətn yazır. Sizin yazdığınız və ya quraşdırdığınız bacarıq sizsiz heç vaxt dəyişdirilmir: dəyişiklik Bacarıqlar bölməsində təklif olunur. Hər əvvəlki mətn saxlanılır və siz onu geri qoya bilərsiniz.",
       "search_conversations": "Keçmiş söhbətlərinizi, sizin yazdıqlarınızı və onun cavablarını sözlərə və mənaya görə axtarır. Yalnız öz söhbətlərinizdən, tarixləri ilə birlikdə qısa çıxarışları oxuyur.",
+      "find_requests": "Keçmiş sorğularınızı, yazdığınız sözlərə, cavabların sözlərinə və mənalarına əsasən araşdırır və onların başlığını, tarixini və qısa bir çıxarışını verir. O, yalnız öz sorğularınızı oxuyur, heç vaxt şəxsi olanları və ya başqalarının sorğularını oxumur və heç nəyi dəyişmir.",
       "rename_topic": "Söhbətinizin mövzusunun başlığını, onun kartındakı və tarixçədəki başlığı, siz istədikdə dəyişdirir. Başqa heç nəyi dəyişmir və mövzunu Yaddaşda özünüz də yenidən adlandıra bilərsiniz.",
       "show_in_app": "Bragnan'da bir şeyin harada olduğunu göstərir: düzgün ekranı açır və düyməni və ya parametri, yanında bir neçə sözlə vurğulayır. Heç vaxt sizin üçün klik etmir.",
       "view_help": "Bragnan daxilində, cavaba yerləşdirməzdən əvvəl diaqram, cədvəl, sxem, xəritə, forma və ya digər rəsmin necə yazıldığını oxuyur. Sizin heç bir məlumatınızı oxumur, heç nə göndərmir və heç nəyi dəyişmir.",
@@ -9921,5 +9933,57 @@
     "left": "Hələ silinməmiş şəxsi söhbətlər",
     "when": "Son mesaj {last}, silindi {gone}",
     "open": "Yenidən aç"
+  },
+  "allRequests": {
+    "way": "Sorğunu necə tapmaq olar",
+    "ways": {
+      "topics": "Bütün mövzular",
+      "search": "Axtarış",
+      "find": "Bragnana soruş"
+    },
+    "view": "Mövzuları göstər",
+    "views": {
+      "table": "Cədvəl",
+      "cards": "Kartlar",
+      "canvas": "Baloncuklar"
+    },
+    "filter": "Yalnız bu sözləri olan mövzular",
+    "states": "Yalnız bu mərhələdə",
+    "anyState": "İstənilən",
+    "sort": "Sırala",
+    "sorts": {
+      "last_asked": "Son sorğu",
+      "first_asked": "İlk sorğu",
+      "title": "Ad",
+      "requests": "Sorğuların sayı"
+    },
+    "columns": {
+      "title": "Mövzu",
+      "state": "Vəziyyət",
+      "requests": "Sorğular",
+      "first_asked": "İlk sorğu",
+      "last_asked": "Son sorğu"
+    },
+    "bubbles": "Bir mövzunun nə qədər çox sorğusu varsa, baloncuğu bir o qədər böyükdür. Rəng onun ən son sorğusunun harada olduğunu göstərir.",
+    "shown": "{shown} / {total, plural, one {# mövzu} other {# mövzu}}",
+    "more": "Daha çox mövzu göstər",
+    "empty": "Hələ heç nə yoxdur. Bragnana soruşduqlarınız burada, hər mövzu üçün bir sətir olaraq siyahılanır.",
+    "noMatch": "Heç bir mövzu uyğun gəlmir. Daha az söz və ya başqa bir vəziyyət sınayın.",
+    "failed": "Sorğular oxuna bilmədi. Bir az sonra yenidən cəhd edin.",
+    "searchLabel": "Sorğunun sözləri",
+    "searchAbout": "Soruşduğunuzda, cavabda və ya mövzunun adında hər sözü ehtiva edən sorğuları tapır.",
+    "found": "Sorğular tapıldı",
+    "noneFound": "Heç bir sorğu uyğun gəlmir.",
+    "moreFound": "Daha çox sorğu göstər",
+    "findLabel": "Ondan nə xatırlayırsınız?",
+    "findAbout": "Sorğunu öz sözlərinizlə təsvir edin: Bragnan sorğularınıza baxır və hər birinin niyə uyğun olduğunu deyir. O, hər hansı digər sorğu kimi modelinizdən istifadə edir.",
+    "findExample": "Qatarları dəniz kənarı ilə müqayisə etdiyim vaxt, keçən yazda bir vaxt",
+    "findAsk": "Tap",
+    "findOff": "Hələ heç bir model qoşulmayıb. Sözlərlə axtarış modelsiz işləyir.",
+    "finding": "Bragnan sorğularınıza baxır…",
+    "stopping": "Dayandırılır…",
+    "stop": "Dayandır",
+    "stopped": "Siz bu axtarışı dayandırdınız.",
+    "findFailed": "Axtarış tamamlana bilmədi."
   }
 }

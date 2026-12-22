@@ -364,7 +364,7 @@ export function useMoveRunToTopic() {
       unwrap(api.POST("/api/v1/runs/{id}/topic", { params: { path: { id } }, body })),
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: memoryKeys.all });
-      for (const list of ["recent", "board", "topic"])
+      for (const list of ["recent", "board", "topic", "topics"])
         void qc.invalidateQueries({ queryKey: ["runs", list] });
     },
   });

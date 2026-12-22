@@ -31,9 +31,8 @@ import {
   type RunView,
   type StreamingFetch,
 } from "@bragnan/client";
-import type { RequestCard } from "@bragnan/client/cards";
 import { spokenCode } from "@bragnan/client/views";
-import { useCards, useInFront } from "@/board";
+import { useCards, useInFront, type Opened } from "@/board";
 import { speak, startRecording, transcribe } from "@/native";
 import { useApi, useApp } from "@/state";
 import { AnswerCard } from "@/ui/AnswerCard";
@@ -164,7 +163,7 @@ export default function Chat() {
     setError(null);
   };
 
-  const openCard = async (card: RequestCard) => {
+  const openCard = async (card: Opened) => {
     leave();
     const mine = opened.current;
     setConversation(card.conversation_id);

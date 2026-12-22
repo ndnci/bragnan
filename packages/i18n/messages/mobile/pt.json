@@ -87,7 +87,10 @@
       "label": "Continua “{title}”",
       "about": "A sua próxima mensagem continua com este tópico, independentemente do que disser.",
       "leave": "Deixe o Bragnan escolher o tópico da sua próxima mensagem"
-    }
+    },
+    "search": "Encontre um pedido por suas palavras",
+    "noneFound": "Nenhum pedido corresponde.",
+    "more": "Mostrar pedidos mais antigos"
   },
   "answer": {
     "title": "Resposta",

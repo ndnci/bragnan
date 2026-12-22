@@ -5,9 +5,9 @@ import { toneOf } from "@bragnan/client/cards";
 import { IconChevronUp } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { useCards } from "@/lib/board";
+import { useCardsDown } from "@/lib/board";
 import { CardStack, useOpenCard } from "./RequestCards";
-import { NewRequest } from "./RequestRail";
+import { AllRequests, NewRequest } from "./RequestRail";
 
 /** Points shown on the pill; the number beside them counts every card. */
 const POINTS = 5;
@@ -18,7 +18,7 @@ const POINTS = 5;
  */
 export function RequestPill({ current }: { current: string | null }) {
   const t = useTranslations("cards");
-  const cards = useCards().data ?? [];
+  const { cards, more, next } = useCardsDown();
   const [open, setOpen] = useState(false);
   const show = useOpenCard();
   if (cards.length === 0) return null;
@@ -50,6 +50,7 @@ export function RequestPill({ current }: { current: string | null }) {
         title={
           <span className="flex items-center gap-2 text-[15px] font-semibold">
             {t("title")}
+            <AllRequests onDone={() => setOpen(false)} />
             <NewRequest onDone={() => setOpen(false)} />
           </span>
         }
@@ -58,6 +59,7 @@ export function RequestPill({ current }: { current: string | null }) {
         <CardStack
           cards={cards}
           current={current}
+          onEnd={more ? next : undefined}
           onOpen={(card) => {
             setOpen(false);
             show(card);

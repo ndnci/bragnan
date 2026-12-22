@@ -1075,6 +1075,62 @@ test("private requests: with or without what is known, in no list, and deleted n
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("every request: all topics in three views, and a request found again by its words or by asking", async () => {
+  await page.getByRole("button", { name: "New request" }).first().click();
+  await send("Which hedgehog food should I buy?");
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+
+  // From the cards: the table first, sorted by the last request.
+  await page.getByRole("button", { name: "See every request" }).click();
+  await expect(page).toHaveURL(/\/requests$/);
+  const window = page.getByRole("dialog");
+  const topics = window.getByTestId("request-topic");
+  await expect(topics.first()).toContainText("hedgehog");
+  const last = window.getByRole("columnheader", { name: "Last request" });
+  await expect(last).toHaveAttribute("aria-sort", "descending");
+  await last.getByRole("button").click();
+  await expect(last).toHaveAttribute("aria-sort", "ascending");
+  await expect(topics.first()).not.toContainText("hedgehog");
+  await page.screenshot({ path: "e2e/.results/requests-table.png" });
+
+  // The other views keep the filter, and the view is the one shown next time.
+  await window.getByLabel("Only topics with these words").fill("hedgehog");
+  await expect(topics).toHaveCount(1);
+  await window.getByText("Cards", { exact: true }).click();
+  await expect(page).toHaveURL(/\/requests\/cards$/);
+  await expect(topics).toHaveCount(1);
+  await window.getByLabel("Only topics with these words").fill("");
+  await window.getByText("Bubbles", { exact: true }).click();
+  await expect(topics.nth(1)).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/requests-bubbles.png" });
+
+  // By its words: the request opens under the sphere.
+  await window.getByText("Search", { exact: true }).click();
+  await expect(page).toHaveURL(/\/requests\/search$/);
+  await window.getByLabel("Words of the request").fill("food hedgehog");
+  const found = window.getByTestId("found-request");
+  await expect(found).toHaveCount(1);
+  await found.getByRole("button").click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page).toHaveURL(/\/requests\/[0-9a-f-]{36}$/);
+
+  // By asking: a request of its own, which no list shows.
+  await page.getByRole("button", { name: "Find a request" }).click();
+  await window.getByText("Ask Bragnan", { exact: true }).click();
+  await window.getByLabel("What do you remember of it?").fill("The animal with spines");
+  await window.getByRole("button", { name: "Find it" }).click();
+  await expect(window.getByRole("region", { name: "Requests found" })).toContainText("spines", {
+    timeout: 30_000,
+  });
+  await window.getByText("All topics", { exact: true }).click();
+  await expect(page).toHaveURL(/\/requests\/canvas$/);
+  await window.getByLabel("Only topics with these words").fill("spines");
+  await expect(topics).toHaveCount(0);
+  await window.getByText("Table", { exact: true }).click();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
 test("memory search: install a model on this server with a button and follow it until search uses it", async () => {
   // The model host is apps/web/e2e/fake-models.mjs, named by the test catalog of scripts/e2e.sh.
   await openAccount("Administration");

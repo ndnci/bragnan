@@ -87,7 +87,10 @@
       "label": "Fortsätter “{title}”",
       "about": "Ditt nästa meddelande fortsätter med detta ämne, oavsett vad det säger.",
       "leave": "Låt Bragnan välja ämne för ditt nästa meddelande"
-    }
+    },
+    "search": "Hitta en begäran med dess ord",
+    "noneFound": "Ingen begäran passar.",
+    "more": "Visa äldre begäranden"
   },
   "answer": {
     "title": "Svar",

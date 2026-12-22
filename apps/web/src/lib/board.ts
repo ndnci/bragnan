@@ -1,7 +1,15 @@
 "use client";
 
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { news, progressOf, type RequestCard } from "@bragnan/client/cards";
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  CARDS_AT_MOST,
+  CARDS_AT_ONCE,
+  isOver,
+  joined,
+  news,
+  progressOf,
+  type RequestCard,
+} from "@bragnan/client/cards";
 import { unwrap } from "@bragnan/sdk";
 import { useEffect, useState } from "react";
 import { api } from "./api";
@@ -13,6 +21,33 @@ const TOPIC = ["runs", "topic"];
 /** The cards of the requests (ADR-0094), the topic asked about last first. */
 export function useCards() {
   return useQuery({ queryKey: CARDS, queryFn: () => unwrap(api.GET("/api/v1/runs/board")) });
+}
+
+/**
+ * The cards and, as the person goes down their list, those after them: read again as a whole, so that none is
+ * missed when the first ones change meanwhile.
+ */
+export function useCardsDown() {
+  const first = useCards().data ?? [];
+  const [pages, setPages] = useState(0);
+  const before = first.filter(isOver).at(-1)?.asked_at;
+  const limit = pages * CARDS_AT_ONCE;
+  const older = useQuery({
+    queryKey: [...CARDS, "older", before, limit],
+    enabled: limit > 0 && !!before,
+    placeholderData: keepPreviousData,
+    queryFn: () => unwrap(api.GET("/api/v1/runs/board", { params: { query: { before, limit } } })),
+  });
+  const rest = limit > 0 ? (older.data ?? []) : [];
+  const more =
+    limit === 0
+      ? !!before && first.length >= CARDS_AT_ONCE
+      : older.isPlaceholderData || (rest.length >= limit && limit < CARDS_AT_MOST);
+  return {
+    cards: joined(first, rest),
+    more,
+    next: () => !older.isFetching && setPages((n) => n + 1),
+  };
 }
 
 /**
@@ -48,6 +83,7 @@ export function useLiveCards(enabled: boolean): RequestCard[] {
         // A request was filed, or asked: what its topic holds changed.
         const filed = (cards: RequestCard[]) => cards.map((c) => [c.id, c.title, c.requests]).join();
         if (filed(before) !== filed(now)) void qc.invalidateQueries({ queryKey: TOPIC });
+        void qc.invalidateQueries({ queryKey: ["runs", "topics"] });
       });
     };
     follow();
@@ -83,6 +119,7 @@ export function usePutAway() {
       return { before };
     },
     onError: (_, __, context) => qc.setQueryData(CARDS, context?.before),
+    onSettled: () => qc.invalidateQueries({ queryKey: [...CARDS, "older"] }),
   });
 }
 

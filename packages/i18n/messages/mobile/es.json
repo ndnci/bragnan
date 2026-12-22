@@ -87,7 +87,10 @@
       "label": "Continúa “{title}”",
       "about": "Tu próximo mensaje continúa con este tema, sin importar lo que diga.",
       "leave": "Deja que Bragnan elija el tema de tu próximo mensaje"
-    }
+    },
+    "search": "Buscar una solicitud por sus palabras",
+    "noneFound": "Ninguna solicitud coincide.",
+    "more": "Mostrar solicitudes anteriores"
   },
   "answer": {
     "title": "Respuesta",

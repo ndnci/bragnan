@@ -116,6 +116,10 @@
       "skills": {
         "label": "Competências",
         "description": "Formas de trabalhar que ensina ao Bragnan"
+      },
+      "requests": {
+        "label": "Pedidos",
+        "description": "Tudo o que perguntou, por tópico, e onde o encontrar novamente"
       }
     },
     "turn": "Arraste ou use as teclas de seta para girar"
@@ -1759,9 +1763,14 @@
         "h6": "6 horas",
         "h24": "1 dia",
         "h72": "3 dias",
-        "h168": "1 semana"
+        "h168": "1 semana",
+        "h720": "1 mês",
+        "h2160": "3 meses",
+        "h0": "Para sempre"
       }
-    }
+    },
+    "search": "Encontrar um pedido",
+    "all": "Ver todos os pedidos"
   },
   "answer": {
     "title": "Resposta",
@@ -1888,7 +1897,7 @@
     },
     "private": {
       "label": "Modo privado",
-      "on": "Nada é lembrado; as mensagens são excluídas após um dia.",
+      "on": "Para toda a sua conta: nada é lembrado, e o que é escrito entretanto é eliminado após um dia. O que o Bragnan já sabe sobre si ainda é usado.",
       "off": "Bragnan aprende com suas conversas."
     },
     "memories": {
@@ -8426,6 +8435,7 @@
       "save_skill": "Manter uma competência",
       "improve_skill": "Melhorar uma competência",
       "search_conversations": "Pesquisar conversas passadas",
+      "find_requests": "Encontrar pedidos antigos",
       "rename_topic": "Renomear este tópico",
       "show_in_app": "Mostrar na aplicação",
       "view_help": "Consulte como mostrar algo",
@@ -8541,6 +8551,7 @@
       "save_skill": "Escreve uma maneira de fazer algo como uma competência, para o fazer novamente mais tarde.",
       "improve_skill": "Corrige os passos de uma das suas competências que não funcionou bem.",
       "search_conversations": "Encontra o que foi dito nas suas conversas passadas, por palavras ou por significado.",
+      "find_requests": "Encontra quais dos seus pedidos antigos se adequam ao que descreve.",
       "rename_topic": "Dá ao tópico sobre o qual está a falar outro título.",
       "show_in_app": "Abre o ecrã certo e aponta para um botão ou definição, sem clicar.",
       "view_help": "Consulta como desenhar um gráfico, um mapa, um formulário e mais numa resposta.",
@@ -8656,6 +8667,7 @@
       "save_skill": "Escreve uma maneira de fazer algo, passo a passo, para que possa segui-la da próxima vez. A competência aguarda em Competências até que a tenha revisto, a menos que a aprendizagem esteja configurada para aplicar imediatamente. O que escreveu após ler conteúdo externo espera sempre por si. Pode alterar ou desfazer cada uma.",
       "improve_skill": "Escreve um texto melhor para uma competência que acabou de seguir, quando um passo estava errado ou em falta, com o motivo. Uma competência que escreveu ou instalou nunca é alterada sem si: a alteração é proposta em Competências. Cada texto anterior é mantido, e pode restaurá-lo.",
       "search_conversations": "Pesquisa as suas conversas passadas, o que escreveu e o que respondeu, por palavras e por significado. Lê excertos curtos com as suas datas, apenas das suas próprias conversas.",
+      "find_requests": "Percorre os seus pedidos antigos, pelas palavras que escreveu, as das suas respostas e o seu significado, e dá o título, a data e um pequeno excerto. Lê apenas os seus próprios pedidos, nunca os privados nem os de outras pessoas, e não altera nada.",
       "rename_topic": "Altera o título do tópico da sua conversa, o que está no seu cartão e no histórico, quando o solicita. Não altera mais nada, e pode renomear o tópico por si próprio em Memória.",
       "show_in_app": "Mostra-lhe onde algo está no Bragnan: abre o ecrã certo e realça o botão ou a definição, com algumas palavras ao lado. Nunca clica por si.",
       "view_help": "Lê, no próprio Bragnan, como um gráfico, uma tabela, um diagrama, um mapa, um formulário ou outro desenho é escrito antes de o colocar numa resposta. Não lê nada seu, não envia nada e não altera nada.",
@@ -9921,5 +9933,57 @@
     "left": "Conversas privadas ainda não eliminadas",
     "when": "Última mensagem {last}, eliminada {gone}",
     "open": "Abrir novamente"
+  },
+  "allRequests": {
+    "way": "Como encontrar um pedido",
+    "ways": {
+      "topics": "Todos os tópicos",
+      "search": "Pesquisar",
+      "find": "Perguntar ao Bragnan"
+    },
+    "view": "Mostrar os tópicos como",
+    "views": {
+      "table": "Tabela",
+      "cards": "Cartões",
+      "canvas": "Bolhas"
+    },
+    "filter": "Apenas tópicos com estas palavras",
+    "states": "Apenas neste estado",
+    "anyState": "Qualquer",
+    "sort": "Ordenar por",
+    "sorts": {
+      "last_asked": "Último pedido",
+      "first_asked": "Primeiro pedido",
+      "title": "Nome",
+      "requests": "Número de pedidos"
+    },
+    "columns": {
+      "title": "Tópico",
+      "state": "Estado",
+      "requests": "Pedidos",
+      "first_asked": "Primeiro pedido",
+      "last_asked": "Último pedido"
+    },
+    "bubbles": "Quanto mais pedidos um tópico tiver, maior é a sua bolha. A cor indica onde está o seu pedido mais recente.",
+    "shown": "{shown} de {total, plural, one {# tópico} other {# tópicos}}",
+    "more": "Mostrar mais tópicos",
+    "empty": "Ainda nada. O que pergunta ao Bragnan é listado aqui, uma linha por tópico.",
+    "noMatch": "Nenhum tópico corresponde. Tente menos palavras, ou outro estado.",
+    "failed": "Não foi possível ler os pedidos. Tente novamente daqui a um momento.",
+    "searchLabel": "Palavras do pedido",
+    "searchAbout": "Encontra os pedidos que contêm cada palavra, no que perguntou, na resposta ou no nome do tópico.",
+    "found": "Pedidos encontrados",
+    "noneFound": "Nenhum pedido corresponde.",
+    "moreFound": "Mostrar mais pedidos",
+    "findLabel": "O que se lembra disso?",
+    "findAbout": "Descreva o pedido com as suas palavras: o Bragnan percorre os seus pedidos e diz por que cada um corresponde. Use o seu modelo, como qualquer outro pedido.",
+    "findExample": "A vez que comparei comboios com a praia, na primavera passada",
+    "findAsk": "Encontrar",
+    "findOff": "Ainda não há nenhum modelo conectado. A pesquisa por palavras funciona sem um.",
+    "finding": "O Bragnan está a percorrer os seus pedidos…",
+    "stopping": "A parar…",
+    "stop": "Parar",
+    "stopped": "Interrompeu esta busca.",
+    "findFailed": "A busca não pôde ser concluída."
   }
 }

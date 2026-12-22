@@ -3,22 +3,23 @@
  * bottom on a narrow one. `--tone` is the colour of where a request is at.
  */
 .request-card,
+.request-bubble,
 .request-dot {
   --tone: var(--muted);
 }
-[data-tone="work"]:is(.request-card, .request-dot) {
+[data-tone="work"]:is(.request-card, .request-bubble, .request-dot) {
   --tone: var(--accent);
 }
-[data-tone="new"]:is(.request-card, .request-dot) {
+[data-tone="new"]:is(.request-card, .request-bubble, .request-dot) {
   --tone: #67d4e8;
 }
-:root[data-mantine-color-scheme="light"] [data-tone="new"]:is(.request-card, .request-dot) {
+:root[data-mantine-color-scheme="light"] [data-tone="new"]:is(.request-card, .request-bubble, .request-dot) {
   --tone: #0d7f95;
 }
-[data-tone="wait"]:is(.request-card, .request-dot) {
+[data-tone="wait"]:is(.request-card, .request-bubble, .request-dot) {
   --tone: var(--warn);
 }
-[data-tone="wrong"]:is(.request-card, .request-dot) {
+[data-tone="wrong"]:is(.request-card, .request-bubble, .request-dot) {
   --tone: var(--danger);
 }
 
@@ -236,6 +237,52 @@
   max-height: 62dvh;
 }
 
+/* Every topic as a bubble (ADR-0119), placed by lib/bubbles.ts. */
+.request-bubbles {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.request-bubbles > li {
+  position: absolute;
+  /* The places are counted from the left, whatever the language. */
+  top: 0;
+  left: 0;
+}
+.request-bubble {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 10%;
+  border: 1px solid color-mix(in srgb, var(--tone) 55%, var(--line));
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 28%,
+    color-mix(in srgb, var(--tone) 26%, var(--surface)),
+    color-mix(in srgb, var(--tone) 9%, var(--surface)) 72%
+  );
+  color: var(--ink);
+  font: inherit;
+  font-size: 11px;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition:
+    scale 160ms,
+    border-color 160ms;
+}
+.request-bubble:hover {
+  border-color: var(--tone);
+  scale: 1.04;
+}
+.request-bubble:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 @keyframes request-in {
   from {
     opacity: 0;
@@ -251,5 +298,11 @@
   .request-card,
   .request-dot[data-tone="work"] {
     animation: none;
+  }
+  .request-bubble {
+    transition: none;
+  }
+  .request-bubble:hover {
+    scale: 1;
   }
 }

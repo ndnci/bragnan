@@ -140,6 +140,98 @@ pub async fn requests(client: &mut Client, search: Option<&str>, limit: u32, out
     Ok(())
 }
 
+/// How every topic is sorted: the latest, the most, or by name.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, clap::ValueEnum)]
+pub enum TopicSort {
+    LastAsked,
+    FirstAsked,
+    Title,
+    Requests,
+}
+
+pub async fn topics_asked(
+    client: &mut Client,
+    words: &str,
+    sort: TopicSort,
+    reverse: bool,
+    limit: u32,
+    out: Out,
+) -> Result<()> {
+    let by = match sort {
+        TopicSort::LastAsked => "last_asked",
+        TopicSort::FirstAsked => "first_asked",
+        TopicSort::Title => "title",
+        TopicSort::Requests => "requests",
+    };
+    let ascending = (sort == TopicSort::Title) != reverse;
+    let q = if words.is_empty() {
+        String::new()
+    } else {
+        format!("&q={}", part(words))
+    };
+    let all = client
+        .get(&format!(
+            "/api/v1/runs/topics?sort={by}&ascending={ascending}&limit={limit}{q}"
+        ))
+        .await?;
+    let table: Vec<_> = rows(&all["topics"])
+        .iter()
+        .map(|t| {
+            vec![
+                tail(text(t, "run_id")),
+                when(t, "asked_at"),
+                clean(text(t, "state")),
+                t["requests"].to_string(),
+                short(text(t, "title"), 40),
+                short(text(t, "question"), 50),
+            ]
+        })
+        .collect();
+    let (shown, total) = (table.len(), all["total"].as_u64().unwrap_or_default());
+    out.list(
+        &all,
+        &["ID", "LAST", "STATE", "REQUESTS", "TOPIC", "LAST REQUEST"],
+        table,
+        "No topic.",
+    );
+    if !out.json && (shown as u64) < total {
+        eprintln!("{shown} of {total}. More: --limit, or words to look for.");
+    }
+    Ok(())
+}
+
+pub async fn search_requests(client: &mut Client, words: &str, limit: u32, out: Out) -> Result<()> {
+    let found = client
+        .get(&format!("/api/v1/runs/search?q={}&limit={limit}", part(words)))
+        .await?;
+    let table = rows(&found)
+        .iter()
+        .map(|r| {
+            vec![
+                tail(text(r, "run_id")),
+                when(r, "created_at"),
+                short(text(r, "question"), 45),
+                short(text(r, "excerpt"), 60),
+            ]
+        })
+        .collect();
+    out.list(
+        &found,
+        &["ID", "WHEN", "REQUEST", "WHERE IT IS SAID"],
+        table,
+        "No request has all these words.",
+    );
+    Ok(())
+}
+
+/// Asks the assistant to look for a request; its own answer is the list.
+pub async fn find_requests(client: &mut Client, said: &str) -> Result<String> {
+    let made = client
+        .call(Method::POST, "/api/v1/runs/find", Some(&json!({ "question": said })))
+        .await?;
+    Ok(text(&made["run"], "id").to_owned())
+}
+
 /// The id of a request someone names; the last one when they name none.
 pub async fn request(client: &mut Client, said: Option<&str>) -> Result<String> {
     if let Some(id) = said.filter(|s| s.len() == 36) {

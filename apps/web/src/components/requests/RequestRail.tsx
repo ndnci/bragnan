@@ -5,10 +5,12 @@ import { stateOf, toneOf } from "@bragnan/client/cards";
 import {
   IconLayoutSidebarLeftCollapse,
   IconLayoutSidebarLeftExpand,
+  IconListDetails,
   IconMessagePlus,
+  IconSearch,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import { useCards } from "@/lib/board";
+import { useCardsDown } from "@/lib/board";
 import { useCardsOpen } from "@/lib/preferences";
 import { HOME } from "@/lib/routes";
 import { useUi } from "@/lib/store";
@@ -39,13 +41,42 @@ export function NewRequest({ onDone }: { onDone?: () => void }) {
   );
 }
 
+/** The ways to every request, whatever the cards show (ADR-0119): looking for one, and all of them. */
+export function AllRequests({ onDone }: { onDone?: () => void }) {
+  const t = useTranslations("cards");
+  const go = useUi((s) => s.go);
+  return (
+    <>
+      {(["search", "all"] as const).map((way) => {
+        const Icon = way === "search" ? IconSearch : IconListDetails;
+        return (
+          <Tooltip key={way} label={t(way)}>
+            <ActionIcon
+              variant="subtle"
+              color="gray"
+              size={28}
+              aria-label={t(way)}
+              onClick={() => {
+                onDone?.();
+                go({ panel: "requests", ...(way === "search" && { view: "search" }) });
+              }}
+            >
+              <Icon size={17} stroke={1.6} aria-hidden="true" />
+            </ActionIcon>
+          </Tooltip>
+        );
+      })}
+    </>
+  );
+}
+
 /**
  * The requests beside the sphere, one card per topic (ADR-0094): everything at work, what waits
  * for the person and what just ended, one click away. Folded, only their points stay.
  */
 export function RequestRail({ current }: { current: string | null }) {
   const t = useTranslations("cards");
-  const cards = useCards().data ?? [];
+  const { cards, more, next } = useCardsDown();
   const [open, setOpen] = useCardsOpen();
   const menuOpen = useUi((s) => s.menuOpen);
   const show = useOpenCard();
@@ -64,6 +95,7 @@ export function RequestRail({ current }: { current: string | null }) {
     >
       <div className={`flex items-center gap-1 ${open ? "ps-1.5" : "flex-col"}`}>
         {open && <h2 className="m-0 flex-1 text-xs font-medium text-muted">{t("title")}</h2>}
+        <AllRequests />
         <NewRequest />
         <Tooltip label={fold}>
           <ActionIcon
@@ -79,7 +111,7 @@ export function RequestRail({ current }: { current: string | null }) {
         </Tooltip>
       </div>
       {open ? (
-        <CardStack cards={cards} current={current} onOpen={show} />
+        <CardStack cards={cards} current={current} onOpen={show} onEnd={more ? next : undefined} />
       ) : (
         <ul className="request-points" aria-label={t("title")}>
           {cards.map((card) => {

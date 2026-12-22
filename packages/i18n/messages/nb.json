@@ -116,6 +116,10 @@
       "skills": {
         "label": "Ferdigheter",
         "description": "Arbeidsmåter du lærer Bragnan"
+      },
+      "requests": {
+        "label": "Forespørsler",
+        "description": "Alt du har spurt om, etter emne, og hvor du finner det igjen"
       }
     },
     "turn": "Dra den eller trykk på piltastene for å snu den"
@@ -1759,9 +1763,14 @@
         "h6": "6 timer",
         "h24": "1 dag",
         "h72": "3 dager",
-        "h168": "1 uke"
+        "h168": "1 uke",
+        "h720": "1 måned",
+        "h2160": "3 måneder",
+        "h0": "For alltid"
       }
-    }
+    },
+    "search": "Finn en forespørsel",
+    "all": "Se alle forespørsler"
   },
   "answer": {
     "title": "Svar",
@@ -1888,7 +1897,7 @@
     },
     "private": {
       "label": "Privat modus",
-      "on": "Ingenting huskes; meldinger slettes etter en dag.",
+      "on": "For hele kontoen din: ingenting huskes, og det som skrives i mellomtiden slettes etter en dag. Det Bragnan allerede vet om deg, brukes fortsatt.",
       "off": "Bragnan lærer av samtalene dine."
     },
     "memories": {
@@ -8426,6 +8435,7 @@
       "save_skill": "Behold en ferdighet",
       "improve_skill": "Forbedre en ferdighet",
       "search_conversations": "Søke i tidligere samtaler",
+      "find_requests": "Finn tidligere forespørsler",
       "rename_topic": "Gi nytt navn til dette emnet",
       "show_in_app": "Vise i appen",
       "view_help": "Slå opp hvordan du viser noe",
@@ -8541,6 +8551,7 @@
       "save_skill": "Skriver en måte å gjøre noe på som en ferdighet, for å gjøre det igjen senere.",
       "improve_skill": "Korrigerer trinnene i en av dine ferdigheter som ikke fungerte bra.",
       "search_conversations": "Finner hva som ble sagt i dine tidligere samtaler, etter ord eller etter betydning.",
+      "find_requests": "Finner hvilke av dine tidligere forespørsler som passer til det du beskriver.",
       "rename_topic": "Gir emnet du snakker om en annen tittel.",
       "show_in_app": "Åpner riktig skjerm og peker på en knapp eller en innstilling, uten å klikke.",
       "view_help": "Slår opp hvordan du tegner et diagram, et kart, et skjema og mer i et svar.",
@@ -8656,6 +8667,7 @@
       "save_skill": "Skriver ned en måte å gjøre noe på, steg for steg, slik at den kan følge den neste gang. Ferdigheten venter i Skills til du har gjennomgått den, med mindre læring er satt til å brukes umiddelbart. Det den skrev etter å ha lest eksternt innhold venter alltid på deg. Du kan endre eller angre hver enkelt.",
       "improve_skill": "Skriver en bedre tekst for en ferdighet den nettopp har fulgt, når et trinn var feil eller manglet, med begrunnelsen. En ferdighet du skrev eller installerte blir aldri endret uten deg: endringen foreslås i Skills. Hver tidligere tekst blir bevart, og du kan sette den tilbake.",
       "search_conversations": "Søker i dine tidligere samtaler, det du skrev og det den svarte, etter ord og etter betydning. Den leser korte utdrag med dato, kun fra dine egne samtaler.",
+      "find_requests": "Ser gjennom dine tidligere forespørsler, etter ordene du skrev, ordene i svarene og deres betydning, og gir tittel, dato og et kort utdrag. Den leser kun dine egne forespørsler, aldri private eller andres, og endrer ingenting.",
       "rename_topic": "Endrer tittelen på emnet i samtalen din, tittelen på kortet og i historikken, når du ber om det. Det endrer ingenting annet, og du kan selv gi nytt navn til emnet i Minne.",
       "show_in_app": "Viser deg hvor noe er i Bragnan: åpner riktig skjerm og fremhever knappen eller innstillingen, med noen få ord ved siden av. Den klikker aldri for deg.",
       "view_help": "Leser, i Bragnan selv, hvordan et diagram, en tabell, et kart, et skjema eller en annen tegning skrives før det legges inn i et svar. Den leser ingenting av ditt, sender ingenting og endrer ingenting.",
@@ -9921,5 +9933,57 @@
     "left": "Private samtaler som ikke er slettet ennå",
     "when": "Siste melding {last}, slettet {gone}",
     "open": "Åpne den igjen"
+  },
+  "allRequests": {
+    "way": "Hvordan finne en forespørsel",
+    "ways": {
+      "topics": "Alle emner",
+      "search": "Søk",
+      "find": "Spør Bragnan"
+    },
+    "view": "Vis emnene som",
+    "views": {
+      "table": "Tabell",
+      "cards": "Kort",
+      "canvas": "Bobler"
+    },
+    "filter": "Bare emner med disse ordene",
+    "states": "Bare på dette stadiet",
+    "anyState": "Alle",
+    "sort": "Sorter etter",
+    "sorts": {
+      "last_asked": "Siste forespørsel",
+      "first_asked": "Første forespørsel",
+      "title": "Navn",
+      "requests": "Antall forespørsler"
+    },
+    "columns": {
+      "title": "Emne",
+      "state": "Status",
+      "requests": "Forespørsler",
+      "first_asked": "Første forespørsel",
+      "last_asked": "Siste forespørsel"
+    },
+    "bubbles": "Jo flere forespørsler et emne har, desto større er boblen. Fargen viser hvor den siste forespørselen er.",
+    "shown": "{shown} av {total, plural, one {# emne} other {# emner}}",
+    "more": "Vis flere emner",
+    "empty": "Ingenting ennå. Det du spør Bragnan om, listes her, én linje per emne.",
+    "noMatch": "Ingen emner passer. Prøv færre ord, eller en annen status.",
+    "failed": "Forespørslene kunne ikke leses. Prøv igjen om et øyeblikk.",
+    "searchLabel": "Ord i forespørselen",
+    "searchAbout": "Finner forespørslene som inneholder hvert ord, i det du spurte, i svaret eller i emnets navn.",
+    "found": "Forespørsler funnet",
+    "noneFound": "Ingen forespørsel passer.",
+    "moreFound": "Vis flere forespørsler",
+    "findLabel": "Hva husker du av det?",
+    "findAbout": "Beskriv forespørselen med dine egne ord: Bragnan ser gjennom dine forespørsler og sier hvorfor hver enkelt passer. Den bruker modellen din, som enhver annen forespørsel.",
+    "findExample": "Gangen jeg sammenlignet tog med sjøen, en gang i fjor vår",
+    "findAsk": "Finn den",
+    "findOff": "Ingen modell er tilkoblet ennå. Søk etter ord fungerer uten.",
+    "finding": "Bragnan ser gjennom dine forespørsler…",
+    "stopping": "Stopper…",
+    "stop": "Stopp",
+    "stopped": "Du stoppet dette søket.",
+    "findFailed": "Søket kunne ikke fullføres"
   }
 }

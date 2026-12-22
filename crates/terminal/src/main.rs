@@ -174,6 +174,26 @@ enum Cmd {
 
 #[derive(Subcommand)]
 enum RequestCmd {
+    /// Every topic you asked about, one line each
+    Topics {
+        /// Only those with these words
+        words: Vec<String>,
+        #[arg(long, value_enum, default_value_t = things::TopicSort::LastAsked)]
+        sort: things::TopicSort,
+        /// The other way round
+        #[arg(long)]
+        reverse: bool,
+        #[arg(long, default_value_t = 50, value_parser = clap::value_parser!(u32).range(1..=200))]
+        limit: u32,
+    },
+    /// Those with all these words, in the question, the answer or the topic
+    Search {
+        words: Vec<String>,
+        #[arg(long, default_value_t = 20, value_parser = clap::value_parser!(u32).range(1..=100))]
+        limit: u32,
+    },
+    /// Let your assistant look for one, from what you remember of it
+    Find { words: Vec<String> },
     /// See it work, then its answer; the last one without an id
     Follow { request: Option<String> },
     /// Stop it for good
@@ -381,6 +401,19 @@ async fn run(cli: Cli) -> Result<u8> {
             limit,
         } => match action {
             None => things::requests(c, search.as_deref(), limit, out).await?,
+            Some(RequestCmd::Topics {
+                words,
+                sort,
+                reverse,
+                limit,
+            }) => things::topics_asked(c, &words.join(" "), sort, reverse, limit, out).await?,
+            Some(RequestCmd::Search { words, limit }) => {
+                things::search_requests(c, &some(&words)?, limit, out).await?;
+            }
+            Some(RequestCmd::Find { words }) => {
+                let id = things::find_requests(c, &some(&words)?).await?;
+                return talk::watch(c, &id, false, out).await;
+            }
             Some(RequestCmd::Follow { request }) => {
                 let id = things::request(c, request.as_deref()).await?;
                 return talk::watch(c, &id, true, out).await;

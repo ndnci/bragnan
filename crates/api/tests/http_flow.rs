@@ -157,7 +157,7 @@ async fn full_web_and_mobile_flow() {
     assert_eq!(b["user"]["theme"], "dark");
     assert_eq!(
         b["user"]["preferences"],
-        json!({ "steps_open": false, "cards_open": true, "cards_hours": 24, "learning": "instance", "topics": "instance" })
+        json!({ "steps_open": false, "cards_open": true, "cards_hours": 0, "learning": "instance", "topics": "instance" })
     );
 
     // How answers are shown is kept with the account, and other changes leave it alone.

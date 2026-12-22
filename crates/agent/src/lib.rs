@@ -46,6 +46,7 @@ pub mod providers;
 pub mod purchases;
 pub mod query_vectors;
 pub mod reliability;
+pub mod requests;
 pub mod robots;
 pub mod routing;
 pub mod runs;

@@ -87,7 +87,10 @@
       "label": "“{title}” devam ediyor",
       "about": "Bir sonraki mesajınız, ne söylerse söylesin, bu konuyla devam eder.",
       "leave": "Bragnan'ın bir sonraki mesajınızın konusunu seçmesine izin verin."
-    }
+    },
+    "search": "Bir talebi kelimeleriyle bulun",
+    "noneFound": "Uygun talep bulunamadı.",
+    "more": "Daha eski talepleri gösterin"
   },
   "answer": {
     "title": "Cevap",

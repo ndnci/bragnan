@@ -47,9 +47,9 @@ export const useStepsOpen = () => usePreference("steps_open", false);
 /** Whether the cards of the requests are unfolded beside the sphere. */
 export const useCardsOpen = () => usePreference("cards_open", true);
 
-/** How long the card of a request that ended stays once read, in hours: what the server takes. */
-export const CARD_HOURS = [1, 6, 24, 72, 168] as const;
-export const useCardHours = () => usePreference("cards_hours", 24);
+/** How long the card of a request that ended stays once read, in hours: what the server takes. 0: for good. */
+export const CARD_HOURS = [1, 6, 24, 72, 168, 720, 2160, 0] as const;
+export const useCardHours = () => usePreference("cards_hours", 0);
 
 /** What Bragnan does with what it learns: as the instance decides, or more careful. */
 export const LEARNING = ["instance", "propose", "off"] as const;

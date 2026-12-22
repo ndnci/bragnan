@@ -14,7 +14,7 @@ import { useNotify } from "../panels/ui";
 import { useStageWords } from "../run/RunSteps";
 
 /** The point that says where a request is at; its colour alone says nothing, its words do. */
-export function StateDot({ card, label }: { card: RequestCard; label?: string }) {
+export function StateDot({ card, label }: { card: Pick<RequestCard, "state">; label?: string }) {
   const t = useTranslations("cards.state");
   const words = label ?? t(stateOf(card));
   return (
@@ -114,11 +114,14 @@ export function CardStack({
   cards,
   current,
   onOpen,
+  onEnd,
 }: {
   cards: readonly RequestCard[];
   /** The card of the request on screen. */
   current: string | null;
   onOpen: (card: RequestCard) => void;
+  /** The end of the list is near, and there are more cards to ask for. */
+  onEnd?: () => void;
 }) {
   const t = useTranslations("cards");
   const still = useReducedMotion();
@@ -149,6 +152,22 @@ export function CardStack({
       el.removeEventListener("scroll", look);
     };
   }, [cards.length]);
+
+  const near = useRef(onEnd);
+  useEffect(() => {
+    near.current = onEnd;
+  });
+  const more = !!onEnd;
+  useEffect(() => {
+    const end = list.current?.lastElementChild;
+    if (!more || !end) return;
+    const seen = new IntersectionObserver(([e]) => e?.isIntersecting && near.current?.(), {
+      root: list.current,
+      rootMargin: "200px",
+    });
+    seen.observe(end);
+    return () => seen.disconnect();
+  }, [more, cards.length]);
 
   // A request just asked is never left out of sight above.
   const latest = cards[0]?.id;

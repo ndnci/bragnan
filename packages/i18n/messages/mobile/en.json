@@ -87,7 +87,10 @@
       "label": "Continues “{title}”",
       "about": "Your next message goes on with this topic, unless it is clearly about something else.",
       "leave": "Let Bragnan choose the topic of your next message"
-    }
+    },
+    "search": "Find a request by its words",
+    "noneFound": "No request fits.",
+    "more": "Show older requests"
   },
   "answer": {
     "title": "Answer",

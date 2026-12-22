@@ -5,7 +5,7 @@ use std::{collections::HashMap, convert::Infallible, time::Duration};
 
 use axum::{
     Json,
-    extract::{Path, State},
+    extract::{Path, Query, State},
     http::{HeaderName, StatusCode, header},
     response::{
         IntoResponse,
@@ -13,19 +13,20 @@ use axum::{
     },
 };
 use bragnan_agent::{
-    board::{self, Card},
+    board::{self, Card, Part},
     hub::HubMessage,
     runs,
 };
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::Scope;
 use bragnan_identity::profile;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use tokio::sync::broadcast::error::RecvError;
 use tokio::time::Instant;
-use utoipa::ToSchema;
+use utoipa::{IntoParams, ToSchema};
 use uuid::Uuid;
 
+use super::requests::moment;
 use super::runs::rfc3339;
 use crate::{
     auth::Authed,
@@ -83,6 +84,9 @@ pub struct CardDto {
     pub created_at: String,
     #[schema(format = DateTime)]
     pub finished_at: Option<String>,
+    /// When the topic was last asked about: the cards are in this order, the last first.
+    #[schema(format = DateTime)]
+    pub asked_at: String,
 }
 
 impl From<Card> for CardDto {
@@ -111,22 +115,41 @@ impl From<Card> for CardDto {
             requests: c.requests,
             created_at: rfc3339(c.created_at),
             finished_at: c.finished_at.map(rfc3339),
+            asked_at: rfc3339(c.asked_at),
         }
     }
 }
 
-async fn read(state: &AppState, scope: Scope) -> Result<Vec<CardDto>, Error> {
+async fn read(state: &AppState, scope: Scope, part: Part) -> Result<Vec<CardDto>, Error> {
     let mut tx = state.db.scoped(scope).await?;
     let keep = profile::preferences(&mut tx).await?.cards_hours;
-    let cards = board::cards(&mut tx, keep).await?;
+    let cards = board::cards(&mut tx, keep, part).await?;
     Ok(cards.into_iter().map(Into::into).collect())
 }
 
+#[derive(Deserialize, IntoParams)]
+pub struct CardsQuery {
+    /// Only the topics last asked about before this, to go further down the list: the `asked_at` of its last
+    /// card that is not at work. Those at work are always in the first ones.
+    #[param(format = DateTime)]
+    pub before: Option<String>,
+    /// 1–400, default 40.
+    pub limit: Option<i64>,
+}
+
 /// The cards, the topic asked about last first.
-#[utoipa::path(get, operation_id = "listRequestCards", path = "/api/v1/runs/board", tag = "runs",
-    responses((status = 200, body = Vec<CardDto>)))]
-pub async fn cards(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<Json<Vec<CardDto>>> {
-    Ok(Json(read(&state, ctx.scope()).await?))
+#[utoipa::path(get, operation_id = "listRequestCards", path = "/api/v1/runs/board", tag = "runs", params(CardsQuery),
+    responses((status = 200, body = Vec<CardDto>), (status = 422, body = Problem)))]
+pub async fn cards(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Query(q): Query<CardsQuery>,
+) -> ApiResult<Json<Vec<CardDto>>> {
+    let part = Part {
+        before: moment("before", q.before.as_deref())?,
+        limit: q.limit.unwrap_or(board::PAGE),
+    };
+    Ok(Json(read(&state, ctx.scope(), part).await?))
 }
 
 /// Whether a run is the person's own (read under their rights).
@@ -152,7 +175,7 @@ pub async fn stream(State(state): State<AppState>, Authed(ctx): Authed) -> ApiRe
         let mut told = String::new();
         let mut known: HashMap<Uuid, bool> = HashMap::new();
         'outer: while Instant::now() < end {
-            let cards = match read(&state, scope).await {
+            let cards = match read(&state, scope, Part::FIRST).await {
                 Ok(cards) => cards,
                 Err(e) => {
                     tracing::warn!(error = %e.message, "reading the request cards failed; ending stream");

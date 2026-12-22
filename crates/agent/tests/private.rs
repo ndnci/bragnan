@@ -129,7 +129,7 @@ async fn nothing_of_one_is_left_once_its_time_is_over() {
 
     // In no list.
     let mut tx = db.scoped(ada).await.unwrap();
-    assert!(board::cards(&mut tx, 72).await.unwrap().is_empty());
+    assert!(board::cards(&mut tx, 72, board::Part::FIRST).await.unwrap().is_empty());
     assert!(runs::recent(&mut tx, None, 10).await.unwrap().is_empty());
     assert!(runs::conversations(&mut tx, 10).await.unwrap().is_empty());
     assert!(runs::list(&mut tx, None, 10).await.unwrap().is_empty());

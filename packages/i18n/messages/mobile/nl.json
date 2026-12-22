@@ -87,7 +87,10 @@
       "label": "Gaat verder met “{title}”",
       "about": "Je volgende bericht gaat verder met dit onderwerp, wat het ook zegt.",
       "leave": "Laat Bragnan het onderwerp van je volgende bericht kiezen"
-    }
+    },
+    "search": "Zoek een verzoek op trefwoord",
+    "noneFound": "Geen verzoek gevonden.",
+    "more": "Toon oudere verzoeken"
   },
   "answer": {
     "title": "Antwoord",

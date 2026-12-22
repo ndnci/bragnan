@@ -244,6 +244,8 @@ struct PromptContext {
     skills: crate::skills::Index,
     /// How the request is private, if it is (ADR-0118).
     private: Option<Private>,
+    /// It only looks for past requests (ADR-0119).
+    finding: bool,
 }
 
 /// Messages always kept from the conversation, whatever their topic (the immediate exchange).
@@ -365,6 +367,7 @@ async fn load_context(
         recall,
         skills,
         private,
+        finding: run.purpose.as_deref() == Some(crate::requests::FIND),
     })
 }
 
@@ -518,6 +521,9 @@ fn system_prompt(c: &PromptContext, tools: bool, catalog: bool, off: &[Feature])
             "\nThis conversation is private: nothing of it is remembered, and it is deleted; do not offer to \
              remember it.",
         );
+    }
+    if c.finding {
+        context.push_str(crate::requests::FINDING);
     }
     if !c.recall.ask_between.is_empty() {
         context.push_str(&format!(
@@ -958,6 +964,7 @@ async fn work(
         return fail(db, scope, run.id, "agent_halted", reason).await;
     }
     let private = run.private.as_deref().and_then(Private::parse);
+    let finding = run.purpose.as_deref() == Some(crate::requests::FIND);
     let kept_private = match private {
         Some(p) => {
             let mut tx = db.scoped(scope).await.map_err(retry)?;
@@ -965,7 +972,8 @@ async fn work(
                 .await
                 .map_err(retry)?;
             tx.commit().await.map_err(retry_db)?;
-            Some(tools.for_private(p, attached))
+            let kept = tools.for_private(p, attached);
+            Some(if finding { kept.for_finding() } else { kept })
         }
         None => None,
     };
@@ -4027,6 +4035,7 @@ mod tests {
                     recall: Recall::default(),
                     skills: crate::skills::Index::default(),
                     private,
+                    finding: false,
                 },
                 true,
                 false,

@@ -87,7 +87,10 @@
       "label": "Setzt „{title}“ fort",
       "about": "Deine nächste Nachricht wird mit diesem Thema fortgesetzt, egal was sie sagt.",
       "leave": "Lass Bragnan das Thema deiner nächsten Nachricht wählen"
-    }
+    },
+    "search": "Finde eine Anfrage anhand ihrer Wörter",
+    "noneFound": "Keine Anfrage passt.",
+    "more": "Ältere Anfragen anzeigen"
   },
   "answer": {
     "title": "Antwort",

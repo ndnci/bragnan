@@ -40,7 +40,7 @@ async fn topic(db: &Db, scope: Scope, title: &str) -> Uuid {
 
 async fn cards(db: &Db, scope: Scope) -> Vec<Card> {
     let mut tx = db.scoped(scope).await.unwrap();
-    board::cards(&mut tx, DAY).await.unwrap()
+    board::cards(&mut tx, DAY, board::Part::FIRST).await.unwrap()
 }
 
 async fn states(db: &Db, scope: Scope) -> Vec<(String, CardState)> {
@@ -186,7 +186,7 @@ async fn a_card_leaves_once_read_or_put_away_never_while_at_work() {
     age(&db, run.id, 25).await;
     assert_eq!(states(&db, scope).await, []);
     let mut tx = db.scoped(scope).await.unwrap();
-    assert_eq!(board::cards(&mut tx, 72).await.unwrap().len(), 1, "kept longer");
+    assert_eq!(board::cards(&mut tx, 72, board::Part::FIRST).await.unwrap().len(), 1, "kept longer");
     tx.commit().await.unwrap();
 
     // A new question brings the card back; put away, it leaves at once.

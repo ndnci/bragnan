@@ -116,6 +116,10 @@
       "skills": {
         "label": "Beceriler",
         "description": "Bragnan'a öğrettiğiniz çalışma yöntemleri"
+      },
+      "requests": {
+        "label": "İstekler",
+        "description": "Sorduğunuz her şey, konularına göre ve nerede tekrar bulacağınız"
       }
     },
     "turn": "Sürükleyin veya döndürmek için ok tuşlarına basın"
@@ -1759,9 +1763,14 @@
         "h6": "6 saat",
         "h24": "1 gün",
         "h72": "3 gün",
-        "h168": "1 hafta"
+        "h168": "1 hafta",
+        "h720": "1 ay",
+        "h2160": "3 ay",
+        "h0": "Sonsuza kadar"
       }
-    }
+    },
+    "search": "İstek bulun",
+    "all": "Tüm istekleri görün"
   },
   "answer": {
     "title": "Cevap",
@@ -1888,7 +1897,7 @@
     },
     "private": {
       "label": "Gizli mod",
-      "on": "Hiçbir şey hatırlanmaz; mesajlar bir gün sonra silinir.",
+      "on": "Tüm hesabınız için: hiçbir şey hatırlanmaz ve bu arada yazılanlar bir gün sonra silinir. Bragnan'ın sizin hakkınızda zaten bildikleri hâlâ kullanılır.",
       "off": "Bragnan sohbetlerinizden öğrenir."
     },
     "memories": {
@@ -8426,6 +8435,7 @@
       "save_skill": "Bir beceriyi saklayın",
       "improve_skill": "Bir beceriyi geliştirin",
       "search_conversations": "Geçmiş konuşmaları ara",
+      "find_requests": "Geçmiş istekleri bulun",
       "rename_topic": "Bu konuyu yeniden adlandır",
       "show_in_app": "Uygulamada göster",
       "view_help": "Bir şeyin nasıl gösterileceğine bakın",
@@ -8541,6 +8551,7 @@
       "save_skill": "Bir şeyi yapmanın bir yolunu, daha sonra tekrar yapmak üzere bir beceri olarak yazar.",
       "improve_skill": "İyi çalışmayan becerilerinizden birinin adımlarını düzeltir.",
       "search_conversations": "Geçmiş konuşmalarınızda söylenenleri, kelimelere veya anlama göre bulur.",
+      "find_requests": "Geçmiş isteklerinizden hangilerinin tarif ettiğinize uyduğunu bulur.",
       "rename_topic": "Konuştuğunuz konuya başka bir başlık verir.",
       "show_in_app": "Doğru ekranı açar ve bir düğmeye veya ayara işaret eder, tıklamadan.",
       "view_help": "Bir cevapta grafik, harita, form ve daha fazlasının nasıl çizileceğini araştırır.",
@@ -8656,6 +8667,7 @@
       "save_skill": "Bir şeyi yapmanın bir yolunu adım adım yazar, böylece bir dahaki sefere onu takip edebilir. Beceri, öğrenme hemen uygulanacak şekilde ayarlanmadıysa, siz inceleyene kadar Beceriler'de bekler. Dış içerik okuduktan sonra yazdıkları her zaman sizi bekler. Her birini değiştirebilir veya geri alabilirsiniz.",
       "improve_skill": "Az önce takip ettiği bir beceri için, bir adım yanlış veya eksik olduğunda, nedeniyle birlikte daha iyi bir metin yazar. Sizin yazdığınız veya yüklediğiniz bir beceri siz olmadan asla değiştirilmez: değişiklik Beceriler'de önerilir. Önceki her metin saklanır ve onu geri getirebilirsiniz.",
       "search_conversations": "Geçmiş konuşmalarınızı, sizin yazdıklarınızı ve onun yanıtlarını, kelimelere ve anlama göre arar. Yalnızca kendi konuşmalarınızdan, tarihleriyle birlikte kısa alıntılar okur.",
+      "find_requests": "Geçmiş isteklerinizi, yazdığınız kelimelere, yanıtlarına ve anlamlarına göre tarar; başlık, tarih ve kısa bir alıntı verir. Yalnızca kendi isteklerinizi okur, asla özel olanları veya başkalarınınkini okumaz ve hiçbir şeyi değiştirmez.",
       "rename_topic": "İstediğinizde, konuşmanızın konusunun başlığını, kartındaki ve geçmişteki başlığı değiştirir. Başka hiçbir şeyi değiştirmez ve konuyu Memory'de kendiniz yeniden adlandırabilirsiniz.",
       "show_in_app": "Size Bragnan'da bir şeyin nerede olduğunu gösterir: doğru ekranı açar ve düğmeyi veya ayarı, yanında birkaç kelimeyle vurgular. Sizin için asla tıklamaz.",
       "view_help": "Bragnan'da, bir cevaba eklemeden önce bir grafik, tablo, diyagram, harita, form veya başka bir çizimin nasıl yazıldığını okur. Sizin hiçbir şeyinizi okumaz, hiçbir şey göndermez ve hiçbir şeyi değiştirmez.",
@@ -9921,5 +9933,57 @@
     "left": "Henüz silinmemiş özel sohbetler",
     "when": "Son mesaj {last}, silindi {gone}",
     "open": "Tekrar açın"
+  },
+  "allRequests": {
+    "way": "İstek bulma yöntemi",
+    "ways": {
+      "topics": "Tüm konular",
+      "search": "Arayın",
+      "find": "Bragnan'a sorun"
+    },
+    "view": "Konuları şu şekilde gösterin",
+    "views": {
+      "table": "Tablo",
+      "cards": "Kartlar",
+      "canvas": "Baloncuklar"
+    },
+    "filter": "Yalnızca şu kelimeleri içeren konular",
+    "states": "Yalnızca bu aşamada",
+    "anyState": "Herhangi biri",
+    "sort": "Sıralayın",
+    "sorts": {
+      "last_asked": "Son istek",
+      "first_asked": "İlk istek",
+      "title": "Ad",
+      "requests": "İstek sayısı"
+    },
+    "columns": {
+      "title": "Konu",
+      "state": "Durum",
+      "requests": "İstekler",
+      "first_asked": "İlk istek",
+      "last_asked": "Son istek"
+    },
+    "bubbles": "Bir konu ne kadar çok istek içeriyorsa baloncuğu o kadar büyük olur. Renk, son isteğin hangi aşamada olduğunu gösterir.",
+    "shown": "{shown} / {total, plural, one {# konu} other {# konu}}",
+    "more": "Daha fazla konu gösterin",
+    "empty": "Henüz bir şey yok. Bragnan'a sorduklarınız burada, her konu için bir satır halinde listelenir.",
+    "noMatch": "Uyan konu yok. Daha az kelime deneyin veya başka bir durum seçin.",
+    "failed": "İstekler okunamadı. Biraz sonra tekrar deneyin.",
+    "searchLabel": "İsteğin kelimeleri",
+    "searchAbout": "Sorduğunuzda, yanıtta veya konu adında her kelimeyi içeren istekleri bulur.",
+    "found": "Bulunan istekler",
+    "noneFound": "Uygun istek yok.",
+    "moreFound": "Daha fazla istek gösterin",
+    "findLabel": "Ne hatırlıyorsunuz?",
+    "findAbout": "İsteği kendi kelimelerinizle tanımlayın: Bragnan isteklerinizi tarar ve her birinin neden uyduğunu söyler. Diğer istekler gibi modelinizi kullanır.",
+    "findExample": "Geçen bahar trenleri deniz kenarıyla karşılaştırdığım zaman",
+    "findAsk": "Bulun",
+    "findOff": "Henüz bir model bağlı değil. Kelimelerle arama onsuz çalışır.",
+    "finding": "Bragnan isteklerinizi tarıyor…",
+    "stopping": "Durduruluyor…",
+    "stop": "Durdurun",
+    "stopped": "Bu aramayı durdurdunuz.",
+    "findFailed": "Arama tamamlanamadı"
   }
 }

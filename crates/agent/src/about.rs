@@ -121,6 +121,7 @@ impl Thing {
 pub const THINGS: &[Thing] = &[
     // Conversations.
     thing("Requests and topics", "/", "The sphere: write or speak to Bragnan, attach files, go on with a topic or send as a new one. A request goes on when the page is closed."),
+    thing("Every request", "/requests", "All the topics the person asked about, as a table, cards or bubbles, however old; and two ways to find a request: by its words, or by describing it to you. Opened from the cards beside the sphere. You can search them yourself with find_requests."),
     thing("Private requests", "/", "In the menu beside the send button, like a private window of a browser: nothing is remembered, no list shows it, and the conversation deletes itself (a day after its last message, unless administrators chose another time), or at once with Delete now. Two ways: with what Bragnan knows of the person, or blank, without anything about them. The person starts one, not you. The provider of the model still receives the messages; what is made or sent at their word stays."),
     thing("Private mode", "/memory", "A switch for the whole account: nothing is remembered from any request, and what is written meanwhile is deleted after a day. What is already known is still used."),
     thing("Choice of the model", "/", "In the + menu of the message box: the model for one message or for all of them, when administrators allow it."),
