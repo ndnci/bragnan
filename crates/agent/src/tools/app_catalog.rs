@@ -333,6 +333,15 @@ impl Tool for PublishTool {
         &PUBLISH_DEF
     }
 
+    fn approval_about<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, Option<String>> {
+        Box::pin(async move {
+            let id = Uuid::parse_str(args["draft_id"].as_str()?.trim()).ok()?;
+            let app = drafts::get(&ctx.db, ctx.scope, id).await.ok()?.app_id?;
+            let notes = args["notes"].as_str().unwrap_or_default();
+            Some(format!("{app}\n{notes}").trim_end().to_owned())
+        })
+    }
+
     /// Nobody is asked to approve sending an app whose security was not reviewed (ADR-0115): the review
     /// starts by itself, and its findings are given back.
     fn refusal<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, Option<Refusal>> {

@@ -7,7 +7,7 @@ import { api } from "./api";
 
 export type RequestTopic = Schemas["RequestTopic"];
 export type FoundRequest = Schemas["FoundRequest"];
-export type TopicSort = Schemas["Sort"];
+export type TopicSort = Schemas["TopicSort"];
 
 export interface TopicsQuery {
   q: string;
@@ -98,6 +98,12 @@ export function fittingRequests(text: string): { found: Fitting[]; rest: string 
     } else if (line.trim() && !/^\s*[-*]?\s*\[/.test(line)) rest.push(line.trim());
   }
   return { found, rest: rest.join("\n") };
+}
+
+/** Whether two lines say the same: a topic's name is often its question without the punctuation. */
+export function sameWords(a: string, b: string): boolean {
+  const words = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, "");
+  return words(a) === words(b);
 }
 
 export const REQUEST_VIEWS = ["table", "cards", "canvas"] as const;

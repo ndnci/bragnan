@@ -7,13 +7,11 @@ import {
   IconChevronDown,
   IconCoins,
   IconCpu,
-  IconGhost2,
   IconMessagePlus,
   IconMicrophone,
   IconPaperclip,
   IconPlayerStopFilled,
   IconPlus,
-  IconSpy,
   IconTelescope,
   IconVolumeOff,
 } from "@tabler/icons-react";
@@ -59,6 +57,7 @@ import { PrivateChip } from "./composer/PrivateChip";
 import { RequestChips } from "./composer/RequestChips";
 import { NewTopicChip, TopicChip } from "./composer/TopicChip";
 import { ModelPicker, choicePlace } from "./composer/ModelPicker";
+import { PrivateIcon } from "./PrivateIcon";
 import { useCurrentWorkspace } from "./WorkspaceIcon";
 import { AutomationTemplates, BLANK } from "./AutomationTemplates";
 import { DisabledReason } from "./Explain";
@@ -621,7 +620,7 @@ export function Composer({
                 data-reason-shown
                 onClick={() => setOptions((o) => ({ ...o, research: !o.research }))}
               >
-                <span className="flex flex-col">
+                <span className="flex flex-col" data-explained>
                   <span>{t("research")}</span>
                   <span className="max-w-[240px] text-[11px] text-muted">
                     {mayResearch ? t("researchHint") : t("researchOff")}
@@ -646,7 +645,7 @@ export function Composer({
                 data-reason-shown
                 onClick={() => setModelPicker(true)}
               >
-                <span className="flex flex-col">
+                <span className="flex flex-col" data-explained={choiceOff ? "" : undefined}>
                   <span>{t("model")}</span>
                   {choiceOff && <span className="max-w-[240px] text-[11px] text-muted">{choiceOff}</span>}
                 </span>
@@ -747,7 +746,7 @@ function SendParts({
   return (
     <div className="send-parts" data-variant={variant}>
       {children}
-      <Menu position="top-end" withinPortal opened={open} onChange={setOpen}>
+      <Menu position="top-end" withinPortal width="max-content" opened={open} onChange={setOpen}>
         <Tooltip label={t("sendMore")} disabled={open}>
           <Menu.Target>
             <ActionIcon variant={variant} size={38} radius={13} aria-label={t("sendMore")}>
@@ -763,20 +762,14 @@ function SendParts({
           )}
           {onPrivate &&
             (["with_memory", "blank"] as const).map((how) => (
-              <Menu.Item
-                key={how}
-                leftSection={
-                  how === "blank" ? (
-                    <IconGhost2 size={16} aria-hidden="true" />
-                  ) : (
-                    <IconSpy size={16} aria-hidden="true" />
-                  )
-                }
-                onClick={() => onPrivate(how)}
-              >
-                <span className="flex flex-col">
-                  <span>{tp(`send.${how}`)}</span>
-                  <span className="max-w-[260px] text-[11px] text-muted">{tp(`about.${how}`)}</span>
+              <Menu.Item key={how} leftSection={<PrivateIcon how={how} />} onClick={() => onPrivate(how)}>
+                {/* The longest title makes the width, on its one line; what it means goes under it, no wider. */}
+                <span
+                  className="flex max-w-[calc(100vw-90px)] flex-col gap-0.5 sm:w-max sm:min-w-[340px]"
+                  data-explained
+                >
+                  <span className="sm:whitespace-nowrap">{tp(`send.${how}`)}</span>
+                  <span className="text-[11px] text-muted sm:w-0 sm:min-w-full">{tp(`about.${how}`)}</span>
                 </span>
               </Menu.Item>
             ))}

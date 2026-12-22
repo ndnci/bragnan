@@ -72,6 +72,7 @@
     "openLabel": "Ouvrir « {title} » : {state}",
     "new": "Nouvelle demande",
     "putAway": "Ranger « {title} »",
+    "gone": "Sera supprimée {time}",
     "step": "Étape {at} sur {count} : {title}",
     "state": {
       "queued": "Attend son tour",
@@ -331,8 +332,8 @@
   "private": {
     "start": "Privé",
     "about": {
-      "with_memory": "Bragnan répond avec ce qu’il sait de vous, ne se souvient de rien de cette conversation et ne l’affiche dans aucune liste.",
-      "blank": "Le modèle ne reçoit rien sur vous : ni nom, ni mémoire, ni fichiers, ni calendrier. Bragnan ne se souvient de rien de cette conversation et ne l’affiche dans aucune liste."
+      "with_memory": "Bragnan répond avec ce qu’il sait de vous, et ne se souvient de rien de cette conversation.",
+      "blank": "Le modèle n’obtient rien à votre sujet : pas de nom, pas de mémoire, pas de fichiers, pas de calendrier. Bragnan ne se souvient de rien de cette conversation."
     },
     "goes": "La conversation est supprimée {time} après son dernier message.",
     "limits": "Le fournisseur du modèle reçoit toujours vos messages. Ce que Bragnan crée ou envoie sur votre ordre reste, ainsi que les fichiers que vous joignez.",

@@ -8,10 +8,13 @@ import {
   IconListDetails,
   IconMessagePlus,
   IconSearch,
+  IconSpy,
+  IconSpyOff,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useCardsDown } from "@/lib/board";
-import { useCardsOpen } from "@/lib/preferences";
+import { usePrivateRequests } from "@/lib/api";
+import { useCardsOpen, useCardsPrivate } from "@/lib/preferences";
 import { HOME } from "@/lib/routes";
 import { useUi } from "@/lib/store";
 import { CardStack, useOpenCard } from "./RequestCards";
@@ -56,6 +59,7 @@ export function AllRequests({ onDone }: { onDone?: () => void }) {
               color="gray"
               size={28}
               aria-label={t(way)}
+              data-tour={way === "all" ? "window" : undefined}
               onClick={() => {
                 onDone?.();
                 go({ panel: "requests", ...(way === "search" && { view: "search" }) });
@@ -71,6 +75,33 @@ export function AllRequests({ onDone }: { onDone?: () => void }) {
 }
 
 /**
+ * Shows or hides the private conversations among the cards. There while there is one, and administrators let
+ * them be seen.
+ */
+export function PrivateAmongCards() {
+  const t = useTranslations("cards.private");
+  const [shown, setShown] = useCardsPrivate();
+  const kept = usePrivateRequests().data;
+  if (!kept?.listed || kept.conversations.length === 0) return null;
+  const label = t(shown ? "hide" : "show");
+  const Icon = shown ? IconSpy : IconSpyOff;
+  return (
+    <Tooltip label={label}>
+      <ActionIcon
+        variant="subtle"
+        color={shown ? "accent" : "gray"}
+        size={28}
+        aria-label={label}
+        aria-pressed={shown}
+        onClick={() => setShown(!shown)}
+      >
+        <Icon size={17} stroke={1.6} aria-hidden="true" />
+      </ActionIcon>
+    </Tooltip>
+  );
+}
+
+/**
  * The requests beside the sphere, one card per topic (ADR-0094): everything at work, what waits
  * for the person and what just ended, one click away. Folded, only their points stay.
  */
@@ -80,7 +111,9 @@ export function RequestRail({ current }: { current: string | null }) {
   const [open, setOpen] = useCardsOpen();
   const menuOpen = useUi((s) => s.menuOpen);
   const show = useOpenCard();
-  if (cards.length === 0) return null;
+  const kept = usePrivateRequests().data;
+  // With only private ones, all hidden, the way to see them again stays.
+  if (cards.length === 0 && !(kept?.listed && kept.conversations.length > 0)) return null;
   const Fold = open ? IconLayoutSidebarLeftCollapse : IconLayoutSidebarLeftExpand;
   const fold = t(open ? "fold" : "unfold");
   return (
@@ -95,6 +128,7 @@ export function RequestRail({ current }: { current: string | null }) {
     >
       <div className={`flex items-center gap-1 ${open ? "ps-1.5" : "flex-col"}`}>
         {open && <h2 className="m-0 flex-1 text-xs font-medium text-muted">{t("title")}</h2>}
+        <PrivateAmongCards />
         <AllRequests />
         <NewRequest />
         <Tooltip label={fold}>
@@ -120,7 +154,11 @@ export function RequestRail({ current }: { current: string | null }) {
               <li key={card.id} aria-current={card.id === current || undefined}>
                 <Tooltip label={label} position="right" multiline maw={280}>
                   <button type="button" aria-label={label} onClick={() => show(card)}>
-                    <span className="request-dot" data-tone={toneOf(card)} />
+                    <span
+                      className="request-dot"
+                      data-tone={toneOf(card)}
+                      data-private={card.private ? "" : undefined}
+                    />
                   </button>
                 </Tooltip>
               </li>

@@ -72,6 +72,7 @@
     "openLabel": "Apri “{title}”: {state}",
     "new": "Nuova richiesta",
     "putAway": "Metti via “{title}”",
+    "gone": "Sarà eliminata {time}",
     "step": "Passo {at} di {count}: {title}",
     "state": {
       "queued": "In attesa del tuo turno",
@@ -331,8 +332,8 @@
   "private": {
     "start": "Privato",
     "about": {
-      "with_memory": "Bragnan risponde con ciò che sa di te, non ricorda nulla di questa conversazione e non la mostra in nessun elenco.",
-      "blank": "Il modello non riceve nulla su di te: nessun nome, nessuna memoria, nessun file, nessun calendario. Bragnan non ricorda nulla di questa conversazione e non la mostra in nessun elenco."
+      "with_memory": "Bragnan risponde con ciò che sa di te e non ricorda nulla di questa conversazione.",
+      "blank": "Il modello non sa nulla di te: nessun nome, nessuna memoria, nessun file, nessun calendario. Bragnan non ricorda nulla di questa conversazione."
     },
     "goes": "La conversazione viene eliminata {time} dopo il suo ultimo messaggio.",
     "limits": "Il fornitore del modello riceve comunque i tuoi messaggi. Ciò che Bragnan crea o invia su tua richiesta rimane, così come i file che alleghi.",

@@ -6,6 +6,7 @@ import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
+import { whatIsAsked } from "@bragnan/client/asked";
 import { unwrap } from "@bragnan/sdk";
 import { useApi } from "@/state";
 import { Button, Card, Label, Note } from "./kit";
@@ -67,7 +68,10 @@ export function ApprovalCard({ asked }: { asked: readonly [ApprovalLike, ...Appr
           ? t("titleSeveral", { title: a.title, count: asked.length })
           : t("title", { title: a.title })}
       </Label>
-      {asked.map((one) => (one.summary ? <Note key={one.id}>{one.summary}</Note> : null))}
+      {asked.map((one) => {
+        const what = whatIsAsked(one.title, one.summary);
+        return what ? <Note key={one.id}>{what}</Note> : null;
+      })}
       {a.risk === "critical" && <Note tone="warn">{t("critical")}</Note>}
       {error && <Note tone="danger">{tc("error")}</Note>}
       {now === "pending" ? (

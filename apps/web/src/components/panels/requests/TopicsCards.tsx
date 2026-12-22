@@ -2,7 +2,7 @@
 
 import { stateOf, toneOf } from "@bragnan/client/cards";
 import { useTranslations } from "next-intl";
-import type { RequestTopic } from "@/lib/requests";
+import { sameWords, type RequestTopic } from "@/lib/requests";
 import { useRelativeTime } from "@/lib/time";
 import { StateDot } from "../../requests/RequestCards";
 
@@ -37,10 +37,13 @@ export function TopicsCards({
               {topic.title}
             </button>
           </span>
-          <span className="line-clamp-3 min-h-[3lh] text-xs text-muted" dir="auto">
-            {topic.question}
-          </span>
-          <span className="text-[11px] text-muted">
+          {!sameWords(topic.question, topic.title) && (
+            <span className="line-clamp-2 text-xs text-muted" dir="auto">
+              {topic.question}
+            </span>
+          )}
+          <span className="mt-auto text-[11px] text-muted">
+            {`${t(`state.${stateOf(topic)}`)} · `}
             <time dateTime={topic.asked_at}>{ago(topic.asked_at)}</time>
             {` · ${t("count", { count: topic.requests })}`}
           </span>

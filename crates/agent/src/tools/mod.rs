@@ -254,6 +254,12 @@ pub trait Tool: Send + Sync {
         Box::pin(async { None })
     }
 
+    /// What the call is about, by the name the person knows it by, for a tool whose arguments are
+    /// identifiers (the title of the task to delete): shown instead of them. Default: none.
+    fn approval_about<'a>(&'a self, _ctx: &'a ToolCtx, _args: &'a Value) -> BoxFuture<'a, Option<String>> {
+        Box::pin(async { None })
+    }
+
     /// The whole request in the person's language, for a tool whose arguments are code words and
     /// not something to read: shown instead of its title, its arguments and its note. It says
     /// everything the arguments do. Default: none, the arguments are shown as they are.

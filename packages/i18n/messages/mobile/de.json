@@ -72,6 +72,7 @@
     "openLabel": "„{title}“ öffnen: {state}",
     "new": "Neue Anfrage",
     "putAway": "„{title}“ weglegen",
+    "gone": "Wird {time} gelöscht",
     "step": "Schritt {at} von {count}: {title}",
     "state": {
       "queued": "Wartet auf ihre Reihe",
@@ -331,8 +332,8 @@
   "private": {
     "start": "Privat",
     "about": {
-      "with_memory": "Bragnan antwortet mit dem, was es von dir weiß, erinnert sich an nichts von dieser Unterhaltung und zeigt sie in keiner Liste.",
-      "blank": "Das Modell erhält nichts über dich: keinen Namen, keine Erinnerung, keine Dateien, keinen Kalender. Bragnan erinnert sich an nichts von dieser Unterhaltung und zeigt sie in keiner Liste."
+      "with_memory": "Bragnan antwortet mit dem, was es über dich weiß, und erinnert sich an nichts von diesem Gespräch.",
+      "blank": "Das Modell erhält nichts über dich: keinen Namen, keine Erinnerung, keine Dateien, keinen Kalender. Bragnan erinnert sich an nichts von diesem Gespräch."
     },
     "goes": "Die Unterhaltung wird {time} nach ihrer letzten Nachricht gelöscht.",
     "limits": "Der Anbieter des Modells erhält weiterhin deine Nachrichten. Was Bragnan auf dein Wort hin erstellt oder sendet, bleibt erhalten, ebenso wie die von dir angehängten Dateien.",

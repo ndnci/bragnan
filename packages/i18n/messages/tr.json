@@ -546,6 +546,22 @@
         "until": "{date} tarihine kadar.",
         "takeBack": "Geri al",
         "takeBackOf": "Geri al: {action}"
+      },
+      "find": {
+        "words": "Bir eylem bul",
+        "example": "ör. e-posta, sil, takvim",
+        "subject": "Konu",
+        "risk": "Risk",
+        "now": "Şimdi ne oluyor",
+        "any": "Tümü",
+        "allow": "Kendi kendine çalışır",
+        "ask": "Önce size sorar",
+        "deny": "Engellendi",
+        "yours": "Yalnızca sizin değiştirdiğiniz kurallar",
+        "count": "{count, plural, one {# eylem} other {# eylem}}",
+        "yoursCount": "{count, plural, one {# kuralınız} other {# kuralınız}}",
+        "clear": "Her şeyi göster",
+        "none": "Eşleşen eylem yok."
       }
     },
     "profiles": {
@@ -1771,7 +1787,12 @@
       }
     },
     "search": "İstek bulun",
-    "all": "Tüm istekleri görün"
+    "all": "Tüm istekleri görün",
+    "private": {
+      "gone": "{time} silinecek",
+      "show": "Özel konuşmaları burada göster",
+      "hide": "Özel konuşmaları burada gizle"
+    }
   },
   "answer": {
     "title": "Cevap",
@@ -1897,9 +1918,9 @@
       "lexical": "Kelimelere göre ara"
     },
     "private": {
-      "label": "Gizli mod",
+      "label": "Şimdilik hiçbir şey hatırlamayın",
       "on": "Tüm hesabınız için: hiçbir şey hatırlanmaz ve bu arada yazılanlar bir gün sonra silinir. Bragnan'ın sizin hakkınızda zaten bildikleri hâlâ kullanılır.",
-      "off": "Bragnan sohbetlerinizden öğrenir."
+      "off": "Bragnan, konuşmalarınızdan öğrenir. Bunu açarak tüm konuşmalar için öğrenmeyi duraklatabilirsiniz. Yalnızca bir konuşma için özel olarak gönderin: gönder düğmesinin yanındaki menü."
     },
     "memories": {
       "title": "Bragnan'ın bildikleri",
@@ -1974,7 +1995,7 @@
       "superseded": "Güncellendi; önceki sürüm geçmiş olarak saklanır.",
       "conflict": "Kaydedildi; başka bir şeyle çelişiyor, “İncelenecek” bölümüne bakın.",
       "forgotten": "Daha önce bunu unutmayı istemiştiniz, bu yüzden tekrar öğrenilmedi.",
-      "private": "Gizli mod açık: hiçbir yeni şey hatırlanmıyor."
+      "private": "Bragnan, Bellek'te şimdilik hiçbir şey hatırlamamak üzere ayarlandı."
     },
     "export": "Dışa aktar",
     "import": "İçe aktar",
@@ -1993,7 +2014,7 @@
       "title": "Kendiliğinden eklenen talepler",
       "about": "Siz yazarsınız; Bragnan ne hakkında olduğunu bulur. Tatilinizle ilgili bir sorudan sonra, arabanızla ilgili bir soru, tatil kartınız açık olsa bile araba konunuza gider. Balon, bir talebin nereye gittiğini söyler ve geri almak için bir düğme bulunur. Sabitlenmiş bir konu, içine yazdıklarınızı saklar.",
       "label": "Bir talep başka bir şeyle ilgili olduğunda",
-      "value_instance": "Bu Bragnan'ın yaptığı gibi",
+      "value_instance": "Yöneticilerinizin seçtiği",
       "value_auto": "Taşıyın ve bana söyleyin",
       "value_propose": "Önce önerin",
       "value_off": "Asla taşımayın",
@@ -5307,7 +5328,7 @@
       "accepted": "Tamam.",
       "refused": "Beceri olduğu gibi kalır.",
       "usesTitle": "Nasıl gidiyor",
-      "usesIntro": "Bu beceriyi kullanan istekler. Gizli modda yapılan istekler sayılmaz.",
+      "usesIntro": "Bu beceriyi kullanan istekler. Özel istekler sayılmaz.",
       "notUsed": "Henüz hiçbir istek kullanmadı.",
       "followed": "Kullanıldı",
       "worked": "Başarılı istekler",
@@ -7013,7 +7034,7 @@
       },
       "reasons": {
         "person": "Okumayı duraklattınız.",
-        "private_mode": "Gizli mod açık: kapatıp devam edene kadar hiçbir şey öğrenilmez.",
+        "private_mode": "Bragnan şimdilik hiçbir şey hatırlamayacak şekilde ayarlandı: bunu Bellek'te kapatın, ardından devam edin.",
         "budget": "Bir harcama limitine ulaşıldı. Bragnan'ım, Bütçeler'den yükseltin veya daha sonra devam edin.",
         "no_model": "Şu anda okuma yapabilecek bir model yok. Bragnan'ım, Modeller'i kontrol edin, ardından devam edin.",
         "failing": "Birkaç bölüm art arda okunamadı. Model sağlayıcınızı kontrol edin, ardından devam edin."
@@ -9400,6 +9421,12 @@
         "value_168": "7 gün",
         "value_720": "30 gün"
       },
+      "private_listed": {
+        "name": "Listedeki özel konuşmalar",
+        "about": "Özel bir konuşmanın, silinene kadar kürenin yanındaki istek listesinde kalan süresiyle birlikte yer alıp almadığı. Her kişi kendininkini gizleyebilir.",
+        "value_on": "Kişi gizlemediği sürece gösterilir",
+        "value_off": "Herkes için gizli; silinene kadar Bellekte kalırlar"
+      },
       "learning": {
         "name": "İsteklerden öğrenme",
         "about": "Zor bir istekten sonra, Bragnan işe yarayanı o kişinin bir becerisi olarak yazabilir ve işe yaramayan bir beceriyi düzeltebilir. Her kişi önce sorulmasını veya hiç öğrenmemeyi seçebilir.",
@@ -10018,8 +10045,8 @@
       "blank": "Sizinle ilgili hiçbir şey olmadan özel olarak gönderin"
     },
     "about": {
-      "with_memory": "Bragnan, sizin hakkınızda bildikleriyle yanıt verir, bu sohbetten hiçbir şey hatırlamaz ve hiçbir listede göstermez.",
-      "blank": "Model sizinle ilgili hiçbir şey almaz: ad, hafıza, dosya, takvim yok. Bragnan bu sohbetten hiçbir şey hatırlamaz ve hiçbir listede göstermez."
+      "with_memory": "Bragnan sizin hakkınızda bildikleriyle yanıt verir ve bu konuşmadan hiçbir şey hatırlamaz.",
+      "blank": "Model sizin hakkınızda hiçbir şey almaz: adınız, hafızanız, dosyalarınız, takviminiz yok. Bragnan bu konuşmadan hiçbir şey hatırlamaz."
     },
     "goes": "Sohbet, son mesajından {time} sonra silinir.",
     "limits": "Modelin sağlayıcısı mesajlarınızı hâlâ alır. Bragnan'ın sizin sözünüzle yaptığı veya gönderdiği şeyler kalır, eklediğiniz dosyalar da öyle.",
@@ -10057,12 +10084,16 @@
       "last_asked": "Son istek",
       "first_asked": "İlk istek",
       "title": "Ad",
-      "requests": "İstek sayısı"
+      "requests": "İstek sayısı",
+      "tokens": "Tokenler",
+      "cost": "Maliyet"
     },
     "columns": {
       "title": "Konu",
       "state": "Durum",
       "requests": "İstekler",
+      "tokens": "Tokenler",
+      "cost": "Maliyet",
       "first_asked": "İlk istek",
       "last_asked": "Son istek"
     },
@@ -10086,7 +10117,9 @@
     "stopping": "Durduruluyor…",
     "stop": "Durdurun",
     "stopped": "Bu aramayı durdurdunuz.",
-    "findFailed": "Arama tamamlanamadı"
+    "findFailed": "Arama tamamlanamadı",
+    "tokens": "{count, plural, one {# token} other {# token}} okundu ve yazıldı, yardımcılar dahil",
+    "noCost": "Maliyet bilinmiyor: model ücretsiz veya Bragnan'da fiyatı yok."
   },
   "maintenance": {
     "update": {

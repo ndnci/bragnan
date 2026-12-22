@@ -243,6 +243,10 @@ impl Remote for GoogleDrive {
         })
     }
 
+    fn name<'a>(&'a self, item: &'a str) -> BoxFuture<'a, Result<String, DriveError>> {
+        Box::pin(async move { Ok(self.metadata(item).await?.name) })
+    }
+
     fn rename<'a>(&'a self, item: &'a str, name: &'a str) -> BoxFuture<'a, Result<Entry, DriveError>> {
         Box::pin(async move {
             if item.is_empty() {

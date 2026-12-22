@@ -18,6 +18,7 @@ export const controls: Record<string, { panel?: PanelId; label: string }> = {
   search: { label: "search.trigger" },
   inbox: { label: "inbox.title" },
   avatar: { label: "guide.places.avatar" },
+  "requests.find": { panel: "requests", label: "allRequests.way" },
   "files.upload": { panel: "files", label: "files.upload" },
   "memory.add": { panel: "memory", label: "memory.add.title" },
   "tasks.add": { panel: "tasks", label: "tasks.new" },

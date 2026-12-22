@@ -207,8 +207,8 @@ while. ([Addresses on your domain](../operations/own-addresses.md))
 ## Private requests
 
 The menu beside the send button sends a request that leaves nothing behind: with what Bragnan knows of you, or
-without anything about you. Nothing is remembered, no list shows it, and the conversation is deleted 24 hours after
-its last message, or at once. ([Private requests](private-requests.md),
+without anything about you. Nothing is remembered, and the conversation is deleted 24 hours after
+its last message, or at once. Until then it keeps a card of its own look beside the sphere, with the time it has left. ([Private requests](private-requests.md),
 [ADR-0118](../architecture/adr/0118-private-requests.md))
 
 ## Deep research and budgets

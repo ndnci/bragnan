@@ -169,7 +169,7 @@ pub async fn add(tx: &mut Tx, scope: Scope, s: NewSource) -> Result<Added, Error
     if crate::store::private_mode(tx).await? {
         return Err(Error::new(
             ErrorKind::Conflict,
-            "Private mode is on: documents are not added to memory.",
+            "“Remember nothing for now” is on in Memory: documents are not added to it.",
         ));
     }
     let workspace_id = if s.knowledge {

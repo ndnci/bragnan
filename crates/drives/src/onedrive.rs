@@ -188,6 +188,14 @@ impl Remote for OneDrive {
         })
     }
 
+    fn name<'a>(&'a self, item: &'a str) -> BoxFuture<'a, Result<String, DriveError>> {
+        Box::pin(async move {
+            let req = self.request(Method::GET, &self.http.url(&item_path(item)));
+            let v = http::json(self.send(req).await?).await?;
+            Ok(entry(&v).ok_or(DriveError::Invalid)?.name)
+        })
+    }
+
     fn rename<'a>(&'a self, item: &'a str, name: &'a str) -> BoxFuture<'a, Result<Entry, DriveError>> {
         Box::pin(async move {
             if item.is_empty() {

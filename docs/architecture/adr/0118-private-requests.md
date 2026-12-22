@@ -24,8 +24,14 @@ without saying it again; leaving it is starting another conversation.
   person (web, browser, programs, pictures), so that a tool added later is left out until someone puts it there.
   Files attached to the conversation can be read.
 
-**Nothing is learned and no list shows it**: not filed under a topic, not embedded, not in Requests, Activity,
+**Nothing is learned from it**: not filed under a topic, not embedded, not in the window of every request, Activity,
 the history of the composer or the search. The approvals it asks for are in the inbox, or it could not go on.
+
+**It can be found until it is gone.** A conversation that still exists and that nothing shows is one the person cannot
+go back to, nor delete early. It has a card beside the sphere like the others (ADR-0094), which cannot be mistaken for
+one: darker, dashed, with its icon, the time it has left, and a background that fades as that time runs out. A button
+above the cards hides them (`cards_private`, kept with the account), and administrators can hide them for everyone
+(`BRAGNAN_PRIVATE_LISTED`). "Put away" is "Delete now" there.
 
 **It is deleted whole.** Some time after its last message (`BRAGNAN_PRIVATE_HOURS`: 1, 24, 168 or 720 hours, 24
 by default, in Administration), a job that runs every five minutes deletes the conversation with its
@@ -33,7 +39,7 @@ messages, requests, steps, events, approvals and notifications. "Delete now" doe
 first. A test looks for a word of the conversation in every table of the schema, so that a table added
 later cannot keep it unseen. What the request cost stays, without the request: budgets count it.
 
-**Private mode stays** for the whole account, and now deletes the requests of the messages it deletes.
+**Private mode stays** for the whole account, under the name of what it does, "Remember nothing for now", and deletes the requests of the messages it deletes.
 
 ## What it does not do
 

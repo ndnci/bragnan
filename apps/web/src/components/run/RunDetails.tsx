@@ -9,6 +9,7 @@ import {
   IconCoins,
   IconCpu,
   IconFeather,
+  IconFolder,
   IconPhoto,
   IconShieldQuestion,
   IconX,
@@ -333,11 +334,14 @@ export function ChangeTopic({
   runId,
   current,
   label,
+  light = false,
   onMoved,
 }: {
   runId: string;
   current: string;
   label?: string;
+  /** Beside another button, of the same kind. */
+  light?: boolean;
   onMoved: (c: { context_id: string; title: string; created: boolean }) => void;
 }) {
   const t = useTranslations("run.changeTopic");
@@ -367,7 +371,13 @@ export function ChangeTopic({
   return (
     <Popover opened={opened} onChange={setOpened} position="bottom-end" width={300} shadow="md" trapFocus>
       <Popover.Target>
-        <Button size="compact-xs" variant="subtle" color="gray" onClick={() => setOpened((o) => !o)}>
+        <Button
+          size="compact-xs"
+          variant={light ? "light" : "subtle"}
+          color="gray"
+          leftSection={light ? <IconFolder size={13} aria-hidden="true" /> : undefined}
+          onClick={() => setOpened((o) => !o)}
+        >
           {label ?? t("open")}
         </Button>
       </Popover.Target>

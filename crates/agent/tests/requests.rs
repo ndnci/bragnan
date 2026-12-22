@@ -249,7 +249,17 @@ async fn cards_kept_for_good_are_given_part_by_part() {
         .unwrap();
     let cards = async |keep, before, limit| {
         let mut tx = db.scoped(ada).await.unwrap();
-        board::cards(&mut tx, keep, Part { before, limit }).await.unwrap()
+        board::cards(
+            &mut tx,
+            keep,
+            Part {
+                before,
+                limit,
+                private: false,
+            },
+        )
+        .await
+        .unwrap()
     };
     let titles = |cards: &[board::Card]| cards.iter().map(|c| c.title.clone()).collect::<Vec<_>>();
     let first = cards(board::FOREVER, None, 3).await;
@@ -311,7 +321,7 @@ async fn the_assistant_looks_for_a_request_and_leaves_nothing() {
     .await
     .unwrap();
     let steps: Vec<(String, String, String)> = sqlx::query_as(
-        "SELECT tool, status::text, coalesce(result::text, '') FROM run_steps
+        "SELECT tool, status::text, coalesce(tool_result::text, '') FROM run_steps
          WHERE run_id = $1 AND kind = 'tool' ORDER BY created_at, id",
     )
     .bind(run.id)

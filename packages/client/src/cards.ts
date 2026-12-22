@@ -82,3 +82,13 @@ export function news(before: readonly RequestCard[], now: readonly RequestCard[]
     return then !== undefined && then !== state && ["unread", "waiting", "blocked"].includes(state);
   });
 }
+
+/** How much of its time a private conversation has left: 1 after a message, 0 when it is deleted. */
+export function timeLeft(
+  { last_at, deleted_at }: { last_at: string; deleted_at: string },
+  now = Date.now(),
+): number {
+  const whole = Date.parse(deleted_at) - Date.parse(last_at);
+  const left = (Date.parse(deleted_at) - now) / whole;
+  return Number.isFinite(left) ? Math.round(Math.min(1, Math.max(0, left)) * 100) / 100 : 0;
+}

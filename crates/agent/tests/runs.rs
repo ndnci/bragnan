@@ -70,13 +70,21 @@ async fn start_creates_message_run_event_and_job_atomically() {
             .unwrap();
     assert_eq!((kind.as_str(), key), ("agent.run", format!("run:{}", run.id)));
 
-    // A second message continues the same conversation; "new topic" starts another one.
-    let (run2, _) = runs::start(&db, alice, ask("And next week?")).await.unwrap();
+    // A message sent from a conversation continues it. One sent alone starts another, and so does "new
+    // topic", even from a conversation: the router says what it goes on with (ADR-0116).
+    let from_here = StartRun {
+        conversation_id: Some(run.conversation_id),
+        ..ask("And next week?")
+    };
+    let (run2, _) = runs::start(&db, alice, from_here).await.unwrap();
     assert_eq!(run2.conversation_id, run.conversation_id);
+    let (alone, _) = runs::start(&db, alice, ask("And my car?")).await.unwrap();
+    assert_ne!(alone.conversation_id, run.conversation_id);
     let (run3, _) = runs::start(
         &db,
         alice,
         StartRun {
+            conversation_id: Some(run.conversation_id),
             new_topic: true,
             ..ask("Other subject")
         },
@@ -87,7 +95,7 @@ async fn start_creates_message_run_event_and_job_atomically() {
 
     let mut tx = db.scoped(alice).await.unwrap();
     let convs = runs::conversations(&mut tx, 10).await.unwrap();
-    assert_eq!(convs.len(), 2);
+    assert_eq!(convs.len(), 3);
     assert_eq!(
         convs
             .iter()

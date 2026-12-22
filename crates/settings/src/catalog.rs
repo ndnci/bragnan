@@ -765,6 +765,12 @@ pub const UNITS: &[Unit] = &[
         )
         .or("24")],
     ),
+    // Whether private conversations have a card among the others until then.
+    alone(
+        "private_listed",
+        Group::Models,
+        &[field("value", "BRAGNAN_PRIVATE_LISTED", Kind::Choice(&["on", "off"])).or("on")],
+    ),
     // What one request may use before it waits for the person (ADR-0098).
     alone(
         "request_limits",

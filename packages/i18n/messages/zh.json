@@ -546,6 +546,22 @@
         "until": "直到{date}。",
         "takeBack": "收回",
         "takeBackOf": "收回：{action}"
+      },
+      "find": {
+        "words": "查找操作",
+        "example": "例如：邮件、删除、日历",
+        "subject": "主题",
+        "risk": "风险",
+        "now": "现在会发生什么",
+        "any": "全部",
+        "allow": "自动运行",
+        "ask": "先询问您",
+        "deny": "已阻止",
+        "yours": "仅您更改的规则",
+        "count": "{count, plural, one {# 个操作} other {# 个操作}}",
+        "yoursCount": "{count, plural, one {# 条您的规则} other {# 条您的规则}}",
+        "clear": "显示全部",
+        "none": "没有匹配的操作。"
       }
     },
     "profiles": {
@@ -1771,7 +1787,12 @@
       }
     },
     "search": "查找请求",
-    "all": "查看所有请求"
+    "all": "查看所有请求",
+    "private": {
+      "gone": "{time}删除",
+      "show": "在此显示私密对话",
+      "hide": "在此隐藏私密对话"
+    }
   },
   "answer": {
     "title": "答案",
@@ -1897,9 +1918,9 @@
       "lexical": "按词语搜索"
     },
     "private": {
-      "label": "隐私模式",
+      "label": "暂时不记住任何内容",
       "on": "对于您的整个账户：不会记住任何内容，同时写入的内容会在一天后删除。Bragnan 已经了解的关于您的信息仍会被使用。",
-      "off": "Bragnan 会从您的对话中学习。"
+      "off": "Bragnan 会从您的对话中学习。开启此功能可暂停所有对话的学习。仅针对单个对话，请私下发送：发送按钮旁的菜单。"
     },
     "memories": {
       "title": "Bragnan 知道什么",
@@ -1974,7 +1995,7 @@
       "superseded": "已更新；旧版本保留在历史记录中。",
       "conflict": "已保存；但与其他内容冲突，请查看“待审核”。",
       "forgotten": "您之前要求遗忘此内容，因此未重新学习。",
-      "private": "隐私模式已开启：不会记住新内容。"
+      "private": "Bragnan 已设置为暂时不记住任何内容（在记忆中）。"
     },
     "export": "导出",
     "import": "导入",
@@ -1993,7 +2014,7 @@
       "title": "自动归档的请求",
       "about": "您书写；Bragnan 找出其内容。当您询问假期后，关于您汽车的请求会归入汽车主题，即使假期卡片仍处于打开状态。气泡会显示请求的去向，并附带撤销按钮。置顶主题会保留您在其中书写的内容。",
       "label": "当请求涉及其他内容时",
-      "value_instance": "像这个 Bragnan 所做的那样",
+      "value_instance": "您的管理员的选择",
       "value_auto": "移动并告知我",
       "value_propose": "先提议",
       "value_off": "从不移动",
@@ -4406,7 +4427,7 @@
     "checking": "正在查找新版本…",
     "found": "{count, plural, one {发现一个新版本。} other {发现 # 个新版本。}}",
     "latest": "最新",
-    "latestInfo": "已发布最新版本。它包含了之前所有版本的更改。",
+    "latestInfo": "最新发布的版本，包含之前所有版本的更改。",
     "changelog": "更新日志",
     "changelogOf": "{version} 的更新日志",
     "whatsNew": "{version} 的新功能",
@@ -5307,7 +5328,7 @@
       "accepted": "已完成。",
       "refused": "技能保持原样。",
       "usesTitle": "使用情况",
-      "usesIntro": "使用此技能的请求。在私密模式下发出的请求不计入。",
+      "usesIntro": "使用此技能的请求。私人请求不计入。",
       "notUsed": "还没有任何请求使用它。",
       "followed": "已使用",
       "worked": "成功的请求",
@@ -7013,7 +7034,7 @@
       },
       "reasons": {
         "person": "您已暂停读取。",
-        "private_mode": "隐私模式已开启：在关闭隐私模式并继续之前，不会学习任何内容。",
+        "private_mode": "Bragnan 已设置为暂时不记住任何内容：请在记忆中关闭此功能，然后继续。",
         "budget": "已达到支出限制。请在“我的 Bragnan”->“预算”中提高限制，或稍后继续。",
         "no_model": "当前没有模型可以读取。请检查“我的 Bragnan”->“模型”，然后继续。",
         "failing": "连续多个部分无法读取。请检查您的模型提供商，然后继续。"
@@ -9400,6 +9421,12 @@
         "value_168": "7天",
         "value_720": "30天"
       },
+      "private_listed": {
+        "name": "列表中的私密对话",
+        "about": "私密对话是否显示在请求列表（位于球体旁）中，直到被删除，并显示剩余时间。每个人都可以隐藏自己的对话。",
+        "value_on": "显示，除非用户隐藏",
+        "value_off": "对所有人隐藏；它们会保留在记忆中直到被删除"
+      },
       "learning": {
         "name": "从请求中学习",
         "about": "在困难请求后，Bragnan可以将有效的方法编写为该用户的技能，并修正无效的技能。每个人可以选择是否先被询问，或完全不学习。",
@@ -10018,8 +10045,8 @@
       "blank": "私密发送，不附带任何关于您的信息"
     },
     "about": {
-      "with_memory": "Bragnan根据对您的了解来回答，不记住这次对话的任何内容，也不会在任何列表中显示。",
-      "blank": "模型不会获取关于您的任何信息：没有名字、记忆、文件或日历。Bragnan不记住这次对话的任何内容，也不会在任何列表中显示。"
+      "with_memory": "Bragnan 会根据对您的了解来回答，但不会记住本次对话的任何内容。",
+      "blank": "模型不会获取关于您的任何信息：没有姓名、记忆、文件或日历。Bragnan 不会记住本次对话的任何内容。"
     },
     "goes": "对话在最后一条消息后{time}被删除。",
     "limits": "模型的提供商仍然会收到您的消息。Bragnan根据您的指令生成或发送的内容会保留，您附加的文件也会保留。",
@@ -10057,12 +10084,16 @@
       "last_asked": "最近请求",
       "first_asked": "最早请求",
       "title": "名称",
-      "requests": "请求数量"
+      "requests": "请求数量",
+      "tokens": "令牌数",
+      "cost": "费用"
     },
     "columns": {
       "title": "主题",
       "state": "状态",
       "requests": "请求",
+      "tokens": "令牌数",
+      "cost": "费用",
       "first_asked": "最早请求",
       "last_asked": "最近请求"
     },
@@ -10086,7 +10117,9 @@
     "stopping": "正在停止…",
     "stop": "停止",
     "stopped": "您已停止此搜索。",
-    "findFailed": "搜索无法完成。"
+    "findFailed": "搜索无法完成。",
+    "tokens": "读取和写入的{count, plural, one {# 个令牌} other {# 个令牌}}，包括辅助工具",
+    "noCost": "费用未知：模型免费，或在Bragnan中未定价。"
   },
   "maintenance": {
     "update": {

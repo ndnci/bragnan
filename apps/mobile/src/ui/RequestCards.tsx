@@ -4,12 +4,13 @@
  */
 import { useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import { useTranslations } from "use-intl";
+import { useFormatter, useTranslations } from "use-intl";
 import {
   isOver,
   progressOf,
   stateOf,
   stepOf,
+  timeLeft,
   toneOf,
   type CardTone,
   type RequestCard,
@@ -18,6 +19,7 @@ import type { Schemas } from "@bragnan/sdk";
 import { stagesOf, type StageState } from "@bragnan/client/stages";
 import { useCardsDown, useFoundRequests, usePutAway, type Opened } from "@/board";
 import { Button, Field, Note } from "./kit";
+import { useForgetPrivate, type Private } from "./PrivateTalk";
 import { Sheet } from "./Sheet";
 import { useTheme, type Theme } from "./theme";
 
@@ -158,7 +160,11 @@ function Item({
   onAway: () => void;
 }) {
   const t = useTranslations("cards");
+  const tp = useTranslations("private");
+  const format = useFormatter();
   const theme = useTheme();
+  const forget = useForgetPrivate();
+  const secret = card.private;
   const color = colorOf(toneOf(card), theme);
   // Actions of one tool that follow each other are one step.
   const stages = stagesOf(progressOf(card), (s) => s.tool ?? s.kind);
@@ -168,8 +174,12 @@ function Item({
     from?.kind === "plan" ? from.title : from?.kind === "actions" ? from.steps.at(-1)?.title : null;
   const state = t(`state.${stateOf(card)}`);
   const said = [
+    secret && tp(`chip.${secret.how as Private}`),
     state,
     !isOver(card) && doing && t("step", { at, count, title: doing }),
+    secret &&
+      isOver(card) &&
+      t("gone", { time: format.relativeTime(new Date(secret.deleted_at), new Date()) }),
     card.requests > 1 && t("count", { count: card.requests }),
   ].filter(Boolean);
   const fill: Record<StageState, string> = {
@@ -183,7 +193,12 @@ function Item({
   };
   return (
     <View
-      style={[styles.card, { borderColor: current ? theme.accent : theme.line, backgroundColor: theme.bg }]}
+      style={[
+        styles.card,
+        { borderColor: current ? theme.accent : theme.line, backgroundColor: theme.bg },
+        // The less time it has left, the more it fades (ADR-0118); never so much that it cannot be read.
+        secret && [styles.secret, { opacity: 0.65 + 0.35 * timeLeft(secret) }],
+      ]}
     >
       <Pressable
         accessibilityRole="button"
@@ -210,8 +225,10 @@ function Item({
       {isOver(card) && (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={t("putAway", { title: card.title })}
-          onPress={onAway}
+          accessibilityLabel={
+            secret ? `${tp("deleteNow")}: ${card.title}` : t("putAway", { title: card.title })
+          }
+          onPress={() => (secret ? forget(card.conversation_id) : onAway())}
           style={styles.away}
         >
           <Text style={[styles.cross, { color: theme.muted }]}>×</Text>
@@ -260,6 +277,7 @@ const styles = StyleSheet.create({
   list: { flexGrow: 0 },
   cards: { gap: 10 },
   card: { flexDirection: "row", borderWidth: 1, borderRadius: 14 },
+  secret: { borderStyle: "dashed" },
   open: { flex: 1, padding: 12, gap: 6 },
   found: { flexDirection: "column", padding: 12, gap: 6 },
   line: { flexDirection: "row", alignItems: "center", gap: 8 },

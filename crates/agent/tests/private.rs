@@ -18,7 +18,7 @@ mod common;
 use common::{claimed, env, run_job, seed};
 
 /// A word that is nowhere else in the database.
-const MARK: &str = "zebrafinch";
+const MARK: &str = "waterfall";
 
 async fn work(db: &Db, scope: Scope, run: &Run) {
     claimed(db).await;
@@ -135,6 +135,14 @@ async fn nothing_of_one_is_left_once_its_time_is_over() {
             .unwrap()
             .is_empty()
     );
+    // Only among the cards, for who wants them there: with how it is private and when it was last used.
+    let with_private = board::Part {
+        private: true,
+        ..board::Part::FIRST
+    };
+    let cards = board::cards(&mut tx, 72, with_private).await.unwrap();
+    assert_eq!((cards.len(), cards[0].run_id), (1, run.id));
+    assert_eq!(cards[0].private.map(|(how, _)| how), Some(Private::WithMemory));
     assert!(runs::recent(&mut tx, None, 10).await.unwrap().is_empty());
     assert!(runs::conversations(&mut tx, 10).await.unwrap().is_empty());
     assert!(runs::list(&mut tx, None, 10).await.unwrap().is_empty());
@@ -287,6 +295,16 @@ async fn one_at_work_is_stopped_first() {
         .execute(db.system())
         .await
         .unwrap();
+    // A worker has it: without one, stopping ends it at once.
+    let held = sqlx::query(
+        "UPDATE jobs SET status = 'running', lease_expires_at = now() + interval '1 minute'
+         WHERE payload->>'run_id' = $1::text",
+    )
+    .bind(run.id)
+    .execute(db.system())
+    .await
+    .unwrap();
+    assert_eq!(held.rows_affected(), 1);
     private::forget(&db, ada, Some(run.conversation_id))
         .await
         .unwrap();

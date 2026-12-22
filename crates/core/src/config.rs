@@ -336,6 +336,9 @@ pub struct Config {
     pub topics: Filing,
     /// Hours a private conversation stays after its last message (ADR-0118).
     pub private_hours: u32,
+    /// Whether private conversations have a card among the others (`BRAGNAN_PRIVATE_LISTED`, `on` or `off`):
+    /// each person can still hide theirs.
+    pub private_listed: bool,
     /// What one request may use (`BRAGNAN_REQUEST_*`), and a deep research (`BRAGNAN_RESEARCH_*`).
     pub requests: RequestLimits,
     /// Where to read the signed release manifest (`BRAGNAN_UPDATE_MANIFEST_URL`); `None`: update
@@ -1400,6 +1403,16 @@ impl Config {
                 reason: "must be 1, 24, 168 or 720".into(),
             });
         }
+        let private_listed = match get("BRAGNAN_PRIVATE_LISTED").as_deref().map(str::trim) {
+            None | Some("" | "on") => true,
+            Some("off") => false,
+            Some(_) => {
+                return Err(ConfigError::Invalid {
+                    key: "BRAGNAN_PRIVATE_LISTED",
+                    reason: "must be on or off".into(),
+                });
+            }
+        };
         let usage_detail_days: u32 = parse_or(&get, "BRAGNAN_USAGE_DETAIL_DAYS", 90)?;
         if usage_detail_days < 62 {
             return Err(ConfigError::Invalid {
@@ -1692,6 +1705,7 @@ impl Config {
             learning,
             topics,
             private_hours,
+            private_listed,
             requests: RequestLimits::from_env(&get)?,
             updates,
             auto_updates,

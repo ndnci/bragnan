@@ -464,6 +464,19 @@ impl Tool for Install {
         &INSTALL_DEF
     }
 
+    fn approval_about<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, Option<String>> {
+        Box::pin(async move {
+            let d = drafts::get(&ctx.db, ctx.scope, draft_id(args).ok()?).await.ok()?;
+            let permissions = d.manifest().ok()?.permission_list();
+            let id = d.app_id?;
+            Some(if permissions.is_empty() {
+                id
+            } else {
+                format!("{id}\npermissions: {}", permissions.join(", "))
+            })
+        })
+    }
+
     fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
         Box::pin(async move {
             let id = draft_id(&args)?;

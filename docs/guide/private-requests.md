@@ -29,7 +29,11 @@ bragnan private --delete-all
 The conversation is deleted 24 hours after its last message, with every step and answer. An administrator can choose 1 hour, 7 days
 or 30 days in **Administration**, AI models, **Private conversations**.
 
-The bin beside the label deletes it at once. **Memory** lists the private conversations that are still there, to open or delete them.
+Until then it has a card beside the sphere, among your requests: darker, with a dashed edge, and more and more see-through as its time runs
+out. The card says how long is left. Click it to go on, or its bin to delete it at once, like the bin beside the label.
+
+The button with the hat above the cards hides the private ones, or shows them again. **Memory** lists them too. An administrator can hide
+these cards for everyone in **Administration**, AI models, **Private conversations in the list**.
 
 ## What stays
 
@@ -39,7 +43,7 @@ The bin beside the label deletes it at once. **Memory** lists the private conver
 - What the request cost, as an amount.
 - A backup of the server made meanwhile, until it is removed.
 
-## Private mode
+## Remember nothing for now
 
-The switch in **Memory** is for your whole account: nothing is remembered from any request until you turn it off, and
+This switch in **Memory** is for your whole account: nothing is remembered from any request until you turn it off, and
 what you write meanwhile is deleted after a day. What Bragnan already knows of you is still used.

@@ -1,11 +1,12 @@
 "use client";
 
 import { ActionIcon, Tooltip } from "@mantine/core";
-import { IconSpy, IconTrash, IconX } from "@tabler/icons-react";
+import { IconTrash, IconX } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { usePrivateRequests } from "@/lib/api";
 import { useFormatHours } from "@/lib/privateTime";
 import type { Private } from "@/lib/requestLimits";
+import { PrivateIcon } from "../PrivateIcon";
 
 /**
  * The message goes to a private conversation (ADR-0118): what that means, the way out of it, and for the one
@@ -31,7 +32,7 @@ export function PrivateChip({
     >
       <Tooltip label={about} multiline maw={320} events={{ hover: true, focus: true, touch: true }}>
         <span tabIndex={0} className="inline-flex min-w-0 items-center gap-1">
-          <IconSpy size={14} className="shrink-0" aria-hidden="true" />
+          <PrivateIcon how={how} size={14} className="shrink-0" />
           <span className="truncate">{t(`chip.${how}`)}</span>
           <span className="sr-only">: {about}</span>
         </span>

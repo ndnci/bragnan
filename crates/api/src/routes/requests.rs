@@ -71,6 +71,10 @@ pub struct TopicDto {
     pub state: String,
     /// How many requests the topic holds.
     pub requests: i64,
+    /// Tokens the models read and wrote for all of them, helpers included.
+    pub tokens: i64,
+    /// What that cost, in millionths of the instance currency unit; 0 also when no price is known.
+    pub cost_micros: i64,
     #[schema(format = DateTime)]
     pub first_at: String,
     #[schema(format = DateTime)]
@@ -88,6 +92,8 @@ impl From<Topic> for TopicDto {
             question: t.question,
             state: t.state,
             requests: t.requests,
+            tokens: t.tokens,
+            cost_micros: t.cost_micros,
             first_at: rfc3339(t.first_at),
             asked_at: rfc3339(t.asked_at),
         }
