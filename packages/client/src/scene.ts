@@ -192,7 +192,7 @@ export function boundsOf(scene: Scene): Bounds {
   const solid = scene.bodies.filter((b) => b.shape !== "plane");
   const low: Vec = [Infinity, Infinity, Infinity];
   const high: Vec = [-Infinity, -Infinity, -Infinity];
-  const seen: { path: Vec[]; every: number; far: number }[] = [];
+  const seen: { path: number[][]; every: number; far: number }[] = [];
   for (const body of solid.length ? solid : scene.bodies) {
     // A part is often far from its own origin: its corners say where it is.
     const still = body.shape === "mesh" && !body.path?.length;
@@ -218,7 +218,7 @@ export function boundsOf(scene: Scene): Bounds {
   let radius = 1e-6;
   for (const { path, every, far } of seen)
     for (let i = 0; i < path.length; i += every)
-      radius = Math.max(radius, Math.hypot(...minus(path[i]!, center)) + far);
+      radius = Math.max(radius, Math.hypot(...minus(path[i] as Vec, center)) + far);
   return { center, radius };
 }
 
