@@ -229,6 +229,13 @@ pub trait Tool: Send + Sync {
         Box::pin(async { false })
     }
 
+    /// The address this call opens, when opening it is all it does: a page to read, not something sent
+    /// or changed there. Once the request has read outside content, only an address that nobody gave it
+    /// asks first (ADR-0109). Default: none.
+    fn opens<'a>(&self, _args: &'a Value) -> Option<&'a str> {
+        None
+    }
+
     /// The risk of this call, when its arguments make it riskier than the tool's own (sending a
     /// file out of Files, ADR-0052). Never lower than [`ToolDef::risk`]: see [`for_call`].
     /// Default: the tool's risk.

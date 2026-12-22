@@ -89,6 +89,16 @@ describe("the cards of the demo", () => {
     expect(cards()).toHaveLength(4);
   });
 
+  it("plays what was just sent from its start, however late the page opens it, then goes on", () => {
+    const { api, wait } = make();
+    api.handle("POST", at("/api/v1/runs"), JSON.stringify({ text: "And for the rain?", context_id: "trip" }));
+    const sent = at("/api/v1/runs/new/events/stream");
+    wait(9_000);
+    expect(api.happened(sent)).toBe(0);
+    wait(9_000);
+    expect(api.happened(sent)).toBeGreaterThan(0);
+  });
+
   it("does not play again what already happened, even once its card was put away", () => {
     const { api, wait } = make();
     const r1 = at("/api/v1/runs/r1/events/stream");

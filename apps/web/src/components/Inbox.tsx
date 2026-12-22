@@ -563,7 +563,10 @@ function NewReminderForm({ onDone }: { onDone: () => void }) {
   );
 }
 
-/** Actions waiting for the user's answer; "always" and "for a day" are offered in the run itself. */
+/**
+ * Actions waiting for the user's answer; "always", "for a day" and "this site" are offered in the run
+ * itself.
+ */
 function Approvals({ enabled }: { enabled: boolean }) {
   const t = useTranslations("inbox");
   const tr = useTranslations("run.approval");
@@ -590,8 +593,10 @@ function Approvals({ enabled }: { enabled: boolean }) {
             </InfoBadge>
           </div>
           <p className="m-0 whitespace-pre-wrap break-words text-xs text-muted">{a.summary}</p>
-          {a.reason === "outside_content" && (
-            <p className="m-0 text-[11px] text-muted">{tr("outsideContent")}</p>
+          {a.reason && (
+            <p className="m-0 text-[11px] text-muted">
+              {tr(a.reason === "unknown_address" ? "unknownAddress" : "outsideContent")}
+            </p>
           )}
           <div className="flex justify-end gap-2">
             <Button

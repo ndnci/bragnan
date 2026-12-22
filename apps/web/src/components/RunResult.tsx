@@ -163,7 +163,6 @@ export function RunResult({
       stages={stages}
       runId={runId}
       inline={narrow}
-      onOpen={() => showDetails(true)}
       onLive={(reason) => setLive({ reason })}
       onRetry={onRetry}
       asking={asking}
@@ -197,6 +196,7 @@ export function RunResult({
           <AnswerCard
             stages={stages}
             done={done}
+            writing={view.writing}
             full={full}
             onFull={showAnswer}
             onDetails={() => showDetails(true)}

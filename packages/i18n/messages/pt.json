@@ -130,10 +130,12 @@
     "micUnsupported": "Entrada de voz não é suportada por este navegador.",
     "micPrivacy": "O reconhecimento de fala do navegador pode enviar áudio para o serviço do fornecedor do seu navegador. Use voz local em O meu Bragnan para privacidade total.",
     "send": "Enviar",
+    "sendMore": "Outras formas de enviar",
+    "sendApart": "Enviar como um novo tópico",
     "stop": "Parar",
     "sendHint": "Ctrl+Enter para enviar",
-    "newTopic": "Novo tópico",
     "newTopicActive": "A próxima mensagem inicia um novo tópico",
+    "newTopicLeave": "Continuar com a solicitação no ecrã em vez disso",
     "unavailable": "Bragnan ainda não pode agir: ligue um fornecedor de modelo em O meu Bragnan.",
     "steer": "Adicionar ao pedido atual",
     "steerPlaceholder": "Adicione uma instrução enquanto Bragnan trabalha…",
@@ -188,7 +190,7 @@
       "nothing": "Nada foi ouvido. Verifique o microfone e tente novamente.",
       "failed": "O reconhecimento de fala do navegador não respondeu. Tente novamente, ou escolha outra voz em Definições."
     },
-    "more": "Novo tópico, modelo, pesquisa aprofundada, orçamento…",
+    "more": "Modelo, pesquisa aprofundada, orçamento…",
     "model": "Escolher um modelo",
     "modelOffInstance": "Um administrador desativou a escolha de modelo.",
     "modelOffHere": "Os proprietários deste espaço desativaram a escolha de modelo para trabalhar aqui.",
@@ -1453,10 +1455,12 @@
       },
       "remember": "Lembrar esta resposta",
       "once": "Desta vez",
+      "site": "{site}, para esta solicitação",
       "day": "Por {$approvalHours} horas",
       "always": "Sempre",
       "everyTime": "Ações críticas perguntam sempre.",
       "outsideContent": "Pergunta feita porque este pedido leu conteúdo externo (uma página web, um e-mail, outro serviço), o que poderia tentar orientar o Bragnan.",
+      "unknownAddress": "Perguntou-se porque esta solicitação leu conteúdo de fora, e ninguém deu a ela este endereço: nem o utilizador, nem o que ela leu. Um endereço pode transportar dados para fora.",
       "approve": "Permitir",
       "deny": "Recusar",
       "handover": {
@@ -1576,7 +1580,6 @@
       "answering": "Estou a escrever a resposta.",
       "done": "{count, plural, one {Feito numa ação.} other {Feito em # ações.}}",
       "more": "{count, plural, one {Outra pergunta segue esta.} other {# outras perguntas seguem esta.}}",
-      "all": "Ver tudo",
       "concluding": "Estou a escrever o que encontrei."
     },
     "details": {
@@ -1691,11 +1694,15 @@
   },
   "answer": {
     "title": "Resposta",
+    "text": "Texto da resposta",
     "steps": "Etapas desta solicitação",
     "showSteps": "Mostrar as etapas",
     "hideSteps": "Ocultar as etapas",
+    "everything": "Ver tudo sobre esta solicitação",
     "fullScreen": "Ecrã inteiro",
     "smaller": "Sair do ecrã inteiro",
+    "toTop": "Ir para o início",
+    "toEnd": "Ir para o fim",
     "code": "Código",
     "copyCode": "Copiar o código",
     "copied": "Copiado",
@@ -6380,7 +6387,6 @@
     "save": "Verificar e guardar"
   },
   "server": {
-    "open": "Abrir Servidor para instalá-lo",
     "manager": {
       "none": "Esta instalação não tem gestor: cada uma destas partes é adicionada com um comando, executado no servidor na pasta onde o Bragnan foi instalado (/opt/bragnan, a menos que tenha escolhido outra).",
       "silent": "O gestor não responde. Verifique se o seu contentor está a executar este comando, no servidor, na pasta onde o Bragnan foi instalado:",
@@ -6506,7 +6512,8 @@
         "going_back": "Não iniciou: a voltar para a versão anterior"
       },
       "mainDomain": "Tornar {domain} o domínio principal"
-    }
+    },
+    "open": "Abrir Servidor para instalá-lo"
   },
   "avatar": {
     "change": "Alterar fotografia",
@@ -8935,7 +8942,7 @@
         "warning": "Um assistente pode errar ou ser enganado pelo que lê. Escolha este modo se todos aqui aceitam que o Bragnan aja antes de verificarem."
       }
     },
-    "keeps": "Ele ainda pergunta antes de pagar, usar um segredo do cofre, eliminar permanentemente e enviar algo após ler de fora. Um administrador pode alterar essa lista.",
+    "keeps": "Ainda pergunta antes de pagar, usar um segredo do cofre, eliminar permanentemente e, após ler de fora, antes de enviar algo ou abrir um endereço que ninguém deu a ela. Um administrador pode alterar essa lista.",
     "opens": "Ele também abre o acesso à internet, o navegador e a oficina da sandbox de código, onde o servidor tiver uma.",
     "later": "Tudo o que um modo define pode ser alterado posteriormente em Administração, Autonomia.",
     "changes": {
@@ -8980,8 +8987,13 @@
       },
       "outside": {
         "label": "Enviar algo após ler de fora",
-        "help": "Após uma solicitação ler uma página web, um e-mail ou um ficheiro de outra pessoa, enviar, publicar e instalar pedem permissão primeiro: esse conteúdo pode tentar direcionar o Bragnan.",
+        "help": "Depois de uma solicitação ter lido uma página da web, um e-mail ou um ficheiro de outra pessoa, enviar, publicar e instalar perguntam primeiro: tal conteúdo pode tentar direcionar o Bragnan. Abrir um endereço tem a sua própria linha abaixo.",
         "risk": "Sem isso, uma página ou um e-mail que direciona o Bragnan pode fazer com que ele envie o que sabe, e ninguém é consultado primeiro."
+      },
+      "open": {
+        "label": "Abrir um endereço que ninguém deu a ela, após ler de fora",
+        "help": "Depois de uma solicitação ter lido algo de fora, o Bragnan abre sem perguntar os endereços que o utilizador escreveu e aqueles que encontrou nos seus resultados. Ele pergunta pelos que ele inventa, e o utilizador pode aceitar um site inteiro para a solicitação.",
+        "risk": "Sem isso, uma página ou um e-mail que direciona o Bragnan pode fazê-lo abrir um endereço que carrega o que ele sabe, e ninguém é perguntado primeiro."
       }
     }
   },

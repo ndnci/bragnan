@@ -130,10 +130,12 @@
     "micUnsupported": "La saisie vocale n’est pas prise en charge par ce navigateur.",
     "micPrivacy": "La reconnaissance vocale du navigateur peut envoyer l’audio au service de l’éditeur du navigateur. Utilisez la voix locale dans Mon Bragnan pour une confidentialité totale.",
     "send": "Envoyer",
+    "sendMore": "Autres façons d’envoyer",
+    "sendApart": "Envoyez comme nouveau sujet",
     "stop": "Arrêter",
     "sendHint": "Ctrl+Entrée pour envoyer",
-    "newTopic": "Nouveau sujet",
     "newTopicActive": "Le prochain message démarre un nouveau sujet",
+    "newTopicLeave": "Continuez plutôt avec la demande à l’écran",
     "unavailable": "Bragnan ne peut pas encore agir : connectez un fournisseur de modèles dans Mon Bragnan.",
     "steer": "Ajouter à la demande en cours",
     "steerPlaceholder": "Ajoutez une instruction pendant que Bragnan travaille…",
@@ -188,7 +190,7 @@
       "nothing": "Rien n’a été entendu. Vérifiez le micro et réessayez.",
       "failed": "La reconnaissance vocale du navigateur n’a pas répondu. Réessayez, ou choisissez une autre voix dans les Paramètres."
     },
-    "more": "Nouveau sujet, modèle, recherche approfondie, budget…",
+    "more": "Modèle, recherche approfondie, budget…",
     "model": "Choisir un modèle",
     "modelOffInstance": "Un administrateur a désactivé le choix du modèle.",
     "modelOffHere": "Les propriétaires de cet espace ont désactivé le choix du modèle pour le travail ici.",
@@ -1453,10 +1455,12 @@
       },
       "remember": "Mémoriser cette réponse",
       "once": "Cette fois",
+      "site": "{site}, pour cette demande",
       "day": "Pendant {$approvalHours} heures",
       "always": "Toujours",
       "everyTime": "Les actions critiques demandent à chaque fois.",
       "outsideContent": "Demandé parce que cette demande a lu un contenu extérieur (page web, e-mail, autre service), qui pourrait essayer de détourner Bragnan.",
+      "unknownAddress": "Demandé parce que cette requête a lu du contenu provenant de l'extérieur, et personne ne lui a donné cette adresse : ni vous, ni ce qu'elle a lu. Une adresse peut transporter des données vers l'extérieur.",
       "approve": "Autoriser",
       "deny": "Refuser",
       "handover": {
@@ -1576,7 +1580,6 @@
       "answering": "J’écris la réponse.",
       "done": "{count, plural, one {C’est fait en une action.} other {C’est fait en # actions.}}",
       "more": "{count, plural, one {Une autre question suit celle-ci.} other {# autres questions suivent celle-ci.}}",
-      "all": "Voir tout",
       "concluding": "J’écris ce que j’ai trouvé."
     },
     "details": {
@@ -1691,11 +1694,15 @@
   },
   "answer": {
     "title": "Réponse",
+    "text": "Texte de la réponse",
     "steps": "Étapes de cette demande",
     "showSteps": "Afficher les étapes",
     "hideSteps": "Masquer les étapes",
+    "everything": "Voyez tout sur cette demande",
     "fullScreen": "Plein écran",
     "smaller": "Quitter le plein écran",
+    "toTop": "Allez au début",
+    "toEnd": "Allez à la fin",
     "code": "Code",
     "copyCode": "Copier le code",
     "copied": "Copié",
@@ -6380,7 +6387,6 @@
     "save": "Vérifier et enregistrer"
   },
   "server": {
-    "open": "Ouvrir Serveur pour l'installer",
     "manager": {
       "none": "Cette installation n’a pas de gestionnaire : chacune de ces parties est ajoutée avec une commande, exécutée sur le serveur dans le dossier où Bragnan a été installé (/opt/bragnan, sauf si vous en avez choisi un autre).",
       "silent": "Le gestionnaire ne répond pas. Vérifiez que son conteneur s’exécute avec cette commande, sur le serveur, dans le dossier où Bragnan a été installé :",
@@ -6506,7 +6512,8 @@
         "going_back": "Elle n’a pas démarré : retour à la version précédente"
       },
       "mainDomain": "Faire de {domain} le domaine principal"
-    }
+    },
+    "open": "Ouvrir Serveur pour l'installer"
   },
   "avatar": {
     "change": "Changer d’image",
@@ -8935,7 +8942,7 @@
         "warning": "Un assistant peut se tromper ou être induit en erreur par ce qu'il lit. Choisissez ce mode si tout le monde ici accepte que Bragnan agisse avant d'avoir pu vérifier."
       }
     },
-    "keeps": "Il demande toujours avant de payer, d'utiliser un secret du coffre, de supprimer définitivement, et d'envoyer quelque chose après avoir lu un contenu venu de l'extérieur. Un administrateur peut modifier cette liste.",
+    "keeps": "Il demande toujours avant de payer, d'utiliser un secret du coffre, de supprimer définitivement, et, après avoir lu depuis l'extérieur, avant d'envoyer quelque chose ou d'ouvrir une adresse que personne ne lui a donnée. Un administrateur peut modifier cette liste.",
     "opens": "Il ouvre aussi l'accès à Internet, le navigateur et l'atelier du bac à sable de code, si le serveur en a un.",
     "later": "Tout ce qu'un mode règle peut être modifié plus tard dans Administration, Autonomie.",
     "changes": {
@@ -8980,8 +8987,13 @@
       },
       "outside": {
         "label": "Envoyer quelque chose après une lecture venue de l'extérieur",
-        "help": "Une fois qu'une demande a lu une page web, un e-mail ou un fichier de quelqu'un d'autre, Bragnan demande avant d'envoyer, de publier ou d'installer : un tel contenu peut tenter de l'influencer.",
+        "help": "Une fois qu'une requête a lu une page web, un e-mail ou un fichier de quelqu'un d'autre, l'envoi, la publication et l'installation demandent d'abord : un tel contenu peut tenter de diriger Bragnan. L'ouverture d'une adresse a sa propre ligne ci-dessous.",
         "risk": "Sans cela, une page ou un e-mail qui influence Bragnan peut lui faire envoyer ce qu'il sait, sans que personne soit consulté."
+      },
+      "open": {
+        "label": "Ouvrir une adresse que personne ne lui a donnée, après avoir lu depuis l'extérieur",
+        "help": "Une fois qu'une requête a lu quelque chose depuis l'extérieur, Bragnan ouvre sans demander les adresses que vous avez écrites et celles qu'il a trouvées dans ses résultats. Il demande pour celles qu'il invente, et vous pouvez accepter un site entier pour la requête.",
+        "risk": "Sans cela, une page ou un e-mail qui dirige Bragnan peut lui faire ouvrir une adresse qui transporte ce qu'il sait, et personne n'est demandé d'abord."
       }
     }
   },

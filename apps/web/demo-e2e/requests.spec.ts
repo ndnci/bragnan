@@ -2,7 +2,7 @@
 // answer in its card (ADR-0092) and its details. The demo's recording is played with other events, one story per test.
 import { expect, test, type Page } from "@playwright/test";
 
-import { answer, ask, REQUEST, sentFrom, started, succeeded, type Event } from "./play";
+import { answer, ask, open, REQUEST, sentFrom, started, succeeded, type Event } from "./play";
 
 type Status = "pending" | "in_progress" | "done";
 
@@ -267,7 +267,12 @@ test("see everything: the details of this request, at their own address", async 
     succeeded,
   ]);
   await expect(page.getByTestId("agent-reply")).toBeVisible();
-  await says(page).getByRole("button", { name: "See everything" }).click();
+  // One way to it, in the card; the sphere has none.
+  await expect(says(page).getByRole("button")).toHaveCount(0);
+  await page
+    .getByTestId("answer-card")
+    .getByRole("button", { name: "See everything about this request" })
+    .click();
   await expect(page).toHaveURL(/\/requests\/[0-9a-f-]{36}\/details\/?$/);
   const details = page.getByRole("dialog", { name: "This request" });
   await expect(details).toContainText(REQUEST);
@@ -280,6 +285,92 @@ test("see everything: the details of this request, at their own address", async 
   await expect(details).toHaveCount(0);
   await expect(page).toHaveURL(/\/requests\/[0-9a-f-]{36}\/?$/);
   await expect(page.getByTestId("agent-reply")).toBeVisible();
+});
+
+/**
+ * How far the box that shows the answer is from its end, in pixels: on the picture just drawn, since
+ * a slow computer adds several paragraphs between two of them.
+ */
+const fromEnd = (page: Page) =>
+  page.getByRole("group", { name: "Text of the answer" }).evaluate(
+    (box) =>
+      new Promise<number>((done) => {
+        const drawn = new MessageChannel();
+        drawn.port1.onmessage = () => done(Math.round(box.scrollHeight - box.clientHeight - box.scrollTop));
+        requestAnimationFrame(() => drawn.port2.postMessage(null));
+      }),
+  );
+const long = (n: number) =>
+  Array.from({ length: n }, (_, i) => `Paragraph ${i + 1} of the answer.`).join("\n\n");
+
+test("an answer being written keeps its last words in view, until the person reads elsewhere", async ({
+  page,
+}) => {
+  await page.mouse.move(2, 2);
+  // Long enough to be still arriving at the end of this story on a slow computer.
+  await ask(page, [...started, answer(long(900))]);
+  const card = page.getByTestId("answer-card");
+  const start = card.getByRole("button", { name: "Go to the start" });
+  await expect(start).toBeVisible();
+  await expect.poll(() => fromEnd(page)).toBeLessThan(25);
+  // Pointed at: what is read stays where it is, and the way to the end shows.
+  await card.getByRole("group", { name: "Text of the answer" }).hover();
+  await expect.poll(() => fromEnd(page)).toBeGreaterThan(60);
+  // Left: it goes on.
+  await page.mouse.move(2, 2);
+  await expect.poll(() => fromEnd(page)).toBeLessThan(25);
+  // Scrolled back by hand: it stays there though nothing points at it.
+  await start.click();
+  await page.mouse.move(2, 2);
+  await expect(card.getByText("Paragraph 1 of the answer.")).toBeInViewport();
+  const written = await card.getByRole("paragraph").count();
+  await expect.poll(() => card.getByRole("paragraph").count()).toBeGreaterThan(written + 3);
+  await expect(card.getByText("Paragraph 1 of the answer.")).toBeInViewport();
+});
+
+test("a long answer has a way to its start and to its end", async ({ page }) => {
+  await ask(page, [...started, answer(long(40)), succeeded]);
+  const card = page.getByTestId("answer-card");
+  const start = card.getByRole("button", { name: "Go to the start" });
+  const end = card.getByRole("button", { name: "Go to the end" });
+  await expect(says(page)).toContainText("Done.");
+  await expect(start).toBeVisible();
+  await expect(end).toHaveCount(0);
+  const text = card.getByRole("group", { name: "Text of the answer" });
+  await text.evaluate((box) => box.scrollTo({ top: box.scrollHeight / 2, behavior: "instant" }));
+  await expect(start).toBeVisible();
+  await expect(end).toBeVisible();
+  await start.click();
+  await expect(start).toHaveCount(0);
+  await end.click();
+  await expect(end).toHaveCount(0);
+  await expect(card.getByText("Paragraph 40 of the answer.")).toBeInViewport();
+
+  // A short one has neither.
+  await ask(page, [...started, answer("All set."), succeeded]);
+  await expect(card).toContainText("All set.");
+  await expect(start).toHaveCount(0);
+  await expect(end).toHaveCount(0);
+});
+
+test("with a request on screen, the message can leave as a new topic", async ({ page }) => {
+  const send = page.getByRole("button", { name: "Send", exact: true });
+  const others = page.getByRole("button", { name: "Other ways to send" });
+  const sent = await sentFrom(page);
+  await open(page);
+  const box = page.getByRole("textbox", { name: "Message Bragnan" });
+  await box.fill("Something else");
+  await expect(send).toBeEnabled();
+  // Nothing on screen to go on with: one way to send.
+  await expect(others).toHaveCount(0);
+  await ask(page, [...started, answer("All set."), succeeded]);
+  await expect(says(page)).toContainText("Done.");
+  await expect(others).toHaveCount(0);
+  await box.fill("Something else");
+  await others.click();
+  await page.getByRole("menuitem", { name: "Send as a new topic" }).click();
+  await expect.poll(sent).toHaveLength(2);
+  expect((await sent())[1]).toMatchObject({ text: "Something else", new_topic: true });
 });
 
 test("with motion reduced, nothing turns or breathes", async ({ page }) => {

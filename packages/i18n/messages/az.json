@@ -130,10 +130,12 @@
     "micUnsupported": "Səs girişi bu brauzer tərəfindən dəstəklənmir.",
     "micPrivacy": "Brauzerin nitq tanıma funksiyası audionu brauzer təchizatçınızın xidmətinə göndərə bilər. Tam məxfilik üçün Mənim Bragnan-da yerli səsdən istifadə edin.",
     "send": "Göndər",
+    "sendMore": "Digər göndərmə üsulları",
+    "sendApart": "Yeni mövzu kimi göndər",
     "stop": "Dayandır",
     "sendHint": "Göndərmək üçün Ctrl+Enter",
-    "newTopic": "Yeni mövzu",
     "newTopicActive": "Növbəti mesaj yeni mövzuya başlayır",
+    "newTopicLeave": "Bunun əvəzinə ekrandakı sorğu ilə davam edin",
     "unavailable": "Bragnan hələ hərəkət edə bilmir: Mənim Bragnan-da model təminatçısına qoşulun.",
     "steer": "Cari sorğuya əlavə edin",
     "steerPlaceholder": "Bragnan işləyərkən təlimat əlavə edin…",
@@ -188,7 +190,7 @@
       "nothing": "Heç nə eşidilmədi. Mikrofonu yoxlayın və yenidən cəhd edin.",
       "failed": "Brauzerin nitq tanıma sistemi cavab vermədi. Yenidən cəhd edin və ya Parametrlərdə başqa səs seçin."
     },
-    "more": "Yeni mövzu, model, dərin araşdırma, büdcə…",
+    "more": "Model, dərin araşdırma, büdcə…",
     "model": "Model seçin",
     "modelOffInstance": "Administrator model seçimini söndürdü.",
     "modelOffHere": "Bu məkanın sahibləri burada iş üçün model seçimini söndürdülər.",
@@ -1453,10 +1455,12 @@
       },
       "remember": "Bu cavabı xatırla",
       "once": "Bu dəfə",
+      "site": "{site}, bu sorğu üçün",
       "day": "{$approvalHours} saat üçün",
       "always": "Həmişə",
       "everyTime": "Kritik əməliyyatlar hər dəfə soruşur.",
       "outsideContent": "Bu sorğu xaricdən (veb səhifə, e-poçt, başqa xidmət) məzmun oxuduğu üçün soruşuldu; bu, Bragnanı istiqamətləndirməyə cəhd edə bilər.",
+      "unknownAddress": "Sorğu kənardan məzmun oxuduğu üçün soruşuldu və heç kim ona bu ünvanı vermədi: nə siz, nə də oxuduğu şey. Ünvan məlumatı xaricə daşıya bilər.",
       "approve": "İcazə ver",
       "deny": "Rədd et",
       "handover": {
@@ -1576,7 +1580,6 @@
       "answering": "Cavabı yazıram.",
       "done": "{count, plural, one {Bir hərəkətdə tamamlandı.} other {# hərəkətdə tamamlandı.}}",
       "more": "{count, plural, one {Bu sualdan sonra başqa bir sual gəlir.} other {Bu sualdan sonra # başqa sual gəlir.}}",
-      "all": "Hamısını gör",
       "concluding": "Tapdıqlarımı yazıram."
     },
     "details": {
@@ -1691,11 +1694,15 @@
   },
   "answer": {
     "title": "Cavab",
+    "text": "Cavabın mətni",
     "steps": "Bu sorğunun addımları",
     "showSteps": "Addımları göstərin",
     "hideSteps": "Addımları gizlədin",
+    "everything": "Bu sorğu haqqında hər şeyi gör",
     "fullScreen": "Tam ekran",
     "smaller": "Tam ekrandan çıxın",
+    "toTop": "Başlanğıca get",
+    "toEnd": "Sona get",
     "code": "Kod",
     "copyCode": "Kodu kopyalayın",
     "copied": "Kopyalandı",
@@ -6380,7 +6387,6 @@
     "save": "Yoxla və yadda saxla"
   },
   "server": {
-    "open": "Quraşdırmaq üçün Serveri açın",
     "manager": {
       "none": "Bu quraşdırmada menecer yoxdur: bu hissələrin hər biri Bragnan-ın quraşdırıldığı qovluqda (/opt/bragnan, başqa birini seçməmisinizsə) serverdə işlədilən bir əmr ilə əlavə olunur.",
       "silent": "Menecer cavab vermir. Onun konteynerinin bu əmrlə, serverdə, Bragnan-ın quraşdırıldığı qovluqda işlədiyini yoxlayın:",
@@ -6506,7 +6512,8 @@
         "going_back": "Başlamadı: əvvəlki versiyaya qayıdılır"
       },
       "mainDomain": "{domain} əsas domen et"
-    }
+    },
+    "open": "Quraşdırmaq üçün Serveri açın"
   },
   "avatar": {
     "change": "Şəkili dəyiş",
@@ -8935,7 +8942,7 @@
         "warning": "Köməkçi səhv edə bilər və ya oxuduqları ilə yanılda bilər. Bu rejimi yalnız buradakı hər kəs Bragnanın baxmadan hərəkət etməsini qəbul edərsə seçin."
       }
     },
-    "keeps": "Yenə də ödəmədən əvvəl, anbar sirrindən istifadə etmədən əvvəl, tam silmədən əvvəl və kənardan oxuduqdan sonra bir şey göndərmədən əvvəl soruşur. Administrator həmin siyahını dəyişə bilər.",
+    "keeps": "O, hələ də ödəməzdən, anbarın sirrini istifadə etməzdən, silməzdən əvvəl və kənardan oxuduqdan sonra, kənara bir şey göndərməzdən və ya heç kimin vermədiyi bir ünvanı açmazdan əvvəl soruşur. Administrator bu siyahını dəyişə bilər.",
     "opens": "Həmçinin internetə girişi, brauzeri və serverdə varsa kod qum qutusunun emalatxanasını açır.",
     "later": "Bir rejimin təyin etdiyi hər şey daha sonra Administrasiya, Muxtariyyət bölməsində dəyişdirilə bilər.",
     "changes": {
@@ -8980,8 +8987,13 @@
       },
       "outside": {
         "label": "Xaricdən oxuduqdan sonra bir şey göndərmək",
-        "help": "Bir sorğu veb səhifəni, e-poçtu və ya başqasının faylını oxuduqdan sonra, göndərmək, dərc etmək və quraşdırmaq əvvəlcə soruşurlar: belə məzmun Bragnanı istiqamətləndirməyə cəhd edə bilər.",
+        "help": "Bir sorğu veb səhifə, e-poçt və ya başqasının faylını oxuduqdan sonra, göndərmə, dərc etmə və quraşdırma əvvəlcə soruşur: belə məzmun Bragnan'ı yönləndirməyə cəhd edə bilər. Ünvan açmağın öz xətti aşağıdadır.",
         "risk": "Bu olmadan, Bragnanı istiqamətləndirən bir səhifə və ya e-poçt onun bildiklərini göndərməsinə səbəb ola bilər və heç kimdən əvvəlcədən soruşulmur."
+      },
+      "open": {
+        "label": "Kənardan oxuduqdan sonra heç kimin vermədiyi bir ünvanı açmaq",
+        "help": "Bir sorğu kənardan bir şey oxuduqdan sonra, Bragnan sizin yazdığınız ünvanları və nəticələrində tapdıqlarını soruşmadan açır. O, özünün yaratdıqlarını soruşur və siz sorğu üçün bütün bir saytı qəbul edə bilərsiniz.",
+        "risk": "Bu olmadan, Bragnan'ı yönləndirən bir səhifə və ya e-poçt, onun bildiklərini daşıyan bir ünvanı aça bilər və heç kimdən əvvəlcədən soruşulmaz."
       }
     }
   },

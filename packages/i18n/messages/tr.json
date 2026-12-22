@@ -130,10 +130,12 @@
     "micUnsupported": "Ses girişi bu tarayıcı tarafından desteklenmiyor.",
     "micPrivacy": "Tarayıcı konuşma tanıma, sesi tarayıcı sağlayıcınızın hizmetine gönderebilir. Tam gizlilik için Bragnan'ımda yerel ses kullanın.",
     "send": "Gönder",
+    "sendMore": "Diğer gönderme yolları",
+    "sendApart": "Yeni bir konu olarak gönder",
     "stop": "Durdur",
     "sendHint": "Göndermek için Ctrl+Enter",
-    "newTopic": "Yeni konu",
     "newTopicActive": "Sonraki mesaj yeni bir konu başlatır",
+    "newTopicLeave": "Bunun yerine ekrandaki isteğe devam et",
     "unavailable": "Bragnan henüz işlem yapamıyor: Bragnan'ımda bir model sağlayıcısı bağlayın.",
     "steer": "Mevcut isteğe ekle",
     "steerPlaceholder": "Bragnan çalışırken bir talimat ekleyin…",
@@ -188,7 +190,7 @@
       "nothing": "Hiçbir şey duyulmadı. Mikrofonu kontrol edin ve tekrar deneyin.",
       "failed": "Tarayıcının konuşma tanıma özelliği yanıt vermedi. Tekrar deneyin veya Ayarlar'dan başka bir ses seçin."
     },
-    "more": "Yeni konu, model, derin araştırma, bütçe…",
+    "more": "Model, derin araştırma, bütçe…",
     "model": "Bir model seçin",
     "modelOffInstance": "Bir yönetici model seçimini kapattı.",
     "modelOffHere": "Bu alanın sahipleri burada çalışmak için model seçimini kapattı.",
@@ -1453,10 +1455,12 @@
       },
       "remember": "Bu cevabı hatırla",
       "once": "Bu seferlik",
+      "site": "{site}, bu istek için",
       "day": "{$approvalHours} saat boyunca",
       "always": "Her zaman",
       "everyTime": "Kritik işlemler her seferinde sorar.",
       "outsideContent": "Bu istek dışarıdan içerik okuduğu için soruldu (bir web sayfası, e-posta, başka bir servis), Bragnan'ı yönlendirmeye çalışabilir.",
+      "unknownAddress": "Bu istek dışarıdan içerik okuduğu için soruldu ve kimse bu adresi vermedi: ne siz, ne de okuduğu şey. Bir adres veri taşıyabilir.",
       "approve": "İzin ver",
       "deny": "Reddet",
       "handover": {
@@ -1576,7 +1580,6 @@
       "answering": "Cevabı yazıyorum.",
       "done": "{count, plural, one {Bir eylemde tamamlandı.} other {# eylemde tamamlandı.}}",
       "more": "{count, plural, one {Bunu başka bir soru takip ediyor.} other {Bunu # diğer soru takip ediyor.}}",
-      "all": "Her şeyi gör",
       "concluding": "Bulduklarımı yazıyorum."
     },
     "details": {
@@ -1691,11 +1694,15 @@
   },
   "answer": {
     "title": "Cevap",
+    "text": "Yanıt metni",
     "steps": "Bu isteğin adımları",
     "showSteps": "Adımları gösterin",
     "hideSteps": "Adımları gizleyin",
+    "everything": "Bu istekle ilgili her şeyi gör",
     "fullScreen": "Tam ekran",
     "smaller": "Tam ekrandan çıkın",
+    "toTop": "Başa git",
+    "toEnd": "Sona git",
     "code": "Kod",
     "copyCode": "Kodu kopyalayın",
     "copied": "Kopyalandı",
@@ -6380,7 +6387,6 @@
     "save": "Kontrol et ve kaydet"
   },
   "server": {
-    "open": "Yüklemek için Sunucuyu Aç",
     "manager": {
       "none": "Bu kurulumda yönetici yok: bu parçaların her biri, sunucuda Bragnan'ın kurulduğu klasörde (/opt/bragnan, başka birini seçmediyseniz) çalıştırılan bir komutla eklenir.",
       "silent": "Yönetici cevap vermiyor. Sunucuda, Bragnan'ın kurulduğu klasörde bu komutla konteynerinin çalıştığını kontrol edin:",
@@ -6506,7 +6512,8 @@
         "going_back": "Başlatılamadı: önceki sürüme geri dönülüyor"
       },
       "mainDomain": "{domain} ana alan adı yap"
-    }
+    },
+    "open": "Yüklemek için Sunucuyu Aç"
   },
   "avatar": {
     "change": "Resmi değiştir",
@@ -8935,7 +8942,7 @@
         "warning": "Bir asistan yanlış yapabilir veya okuduklarıyla yanıltılabilir. Bu modu, buradaki herkes Bragnan'ın bakmadan önce hareket etmesini kabul ediyorsa seçin."
       }
     },
-    "keeps": "Hala ödeme yapmadan, kasadan bir sır kullanmadan, kalıcı olarak silmeden ve dışarıdan okuduktan sonra bir şey göndermeden önce sorar. Bir yönetici bu listeyi değiştirebilir.",
+    "keeps": "Ödeme yapmadan, kasanın sırrını kullanmadan, kalıcı olarak silmeden ve dışarıdan okuduktan sonra, bir şey göndermeden veya kimsenin vermediği bir adresi açmadan önce hala sorar. Bir yönetici bu listeyi değiştirebilir.",
     "opens": "Ayrıca internet erişimini, tarayıcıyı ve kod sanal alanının atölyesini açar (sunucuda varsa).",
     "later": "Bir modun ayarladığı her şey daha sonra Yönetim, Özerklik bölümünde değiştirilebilir.",
     "changes": {
@@ -8980,8 +8987,13 @@
       },
       "outside": {
         "label": "Dışarıdan okuduktan sonra bir şey gönderme",
-        "help": "Bir istek bir web sayfasını, e-postayı veya başka birinin dosyasını okuduğunda, gönderme, yayınlama ve yükleme önce sorar: bu tür içerik Bragnan'ı yönlendirmeye çalışabilir.",
+        "help": "Bir istek bir web sayfası, e-posta veya başka birinden bir dosya okuduğunda, gönderme, yayınlama ve yükleme önce sorar: bu tür içerik Bragnan'ı yönlendirmeye çalışabilir. Bir adres açmanın aşağıda kendi satırı vardır.",
         "risk": "Bu olmadan, Bragnan'ı yönlendiren bir sayfa veya e-posta, bildiklerini göndermesine neden olabilir ve kimseye önceden sorulmaz."
+      },
+      "open": {
+        "label": "Dışarıdan okuduktan sonra kimsenin vermediği bir adresi açma",
+        "help": "Bir istek dışarıdan bir şey okuduğunda, Bragnan sizin yazdığınız adresleri ve sonuçlarında bulduklarını sormadan açar. Kendi oluşturdukları için sorar ve istek için tüm bir siteyi kabul edebilirsiniz.",
+        "risk": "Bu olmadan, Bragnan'ı yönlendiren bir sayfa veya e-posta, bildiklerini taşıyan bir adres açabilir ve önce kimseye sorulmaz."
       }
     }
   },

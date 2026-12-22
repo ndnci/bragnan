@@ -130,10 +130,12 @@
     "micUnsupported": "Voice input is not supported by this browser.",
     "micPrivacy": "Browser speech recognition may send audio to your browser vendor’s service. Use local voice in My Bragnan for full privacy.",
     "send": "Send",
+    "sendMore": "Other ways to send",
+    "sendApart": "Send as a new topic",
     "stop": "Stop",
     "sendHint": "Ctrl+Enter to send",
-    "newTopic": "New topic",
     "newTopicActive": "Next message starts a new topic",
+    "newTopicLeave": "Go on with the request on screen instead",
     "unavailable": "Bragnan can’t act yet: connect a model provider in My Bragnan.",
     "steer": "Add to the current request",
     "steerPlaceholder": "Add an instruction while Bragnan works…",
@@ -188,7 +190,7 @@
       "nothing": "Nothing was heard. Check the microphone and try again.",
       "failed": "The browser’s speech recognition did not answer. Try again, or choose another voice in Settings."
     },
-    "more": "New topic, model, deep research, budget…",
+    "more": "Model, deep research, budget…",
     "model": "Choose a model",
     "modelOffInstance": "An administrator turned off choosing a model.",
     "modelOffHere": "The owners of this space turned off choosing a model for work here.",
@@ -1453,10 +1455,12 @@
       },
       "remember": "Remember this answer",
       "once": "This time",
+      "site": "{site}, for this request",
       "day": "For {$approvalHours} hours",
       "always": "Always",
       "everyTime": "Critical actions ask every time.",
       "outsideContent": "Asked because this request read content from outside (a web page, an email, another service), which could try to steer Bragnan.",
+      "unknownAddress": "Asked because this request read content from outside, and nobody gave it this address: neither you, nor what it read. An address can carry data out.",
       "approve": "Allow",
       "deny": "Refuse",
       "handover": {
@@ -1576,7 +1580,6 @@
       "answering": "I’m writing the answer.",
       "done": "{count, plural, one {Done in one action.} other {Done in # actions.}}",
       "more": "{count, plural, one {Another question follows this one.} other {# other questions follow this one.}}",
-      "all": "See everything",
       "concluding": "I’m writing what I found."
     },
     "details": {
@@ -1691,11 +1694,15 @@
   },
   "answer": {
     "title": "Answer",
+    "text": "Text of the answer",
     "steps": "Steps of this request",
     "showSteps": "Show the steps",
     "hideSteps": "Hide the steps",
+    "everything": "See everything about this request",
     "fullScreen": "Full screen",
     "smaller": "Leave full screen",
+    "toTop": "Go to the start",
+    "toEnd": "Go to the end",
     "code": "Code",
     "copyCode": "Copy the code",
     "copied": "Copied",
@@ -6380,7 +6387,6 @@
     "save": "Check and save"
   },
   "server": {
-    "open": "Open Server to install it",
     "manager": {
       "none": "This install has no manager: each of these parts is added with a command, run on the server in the folder where Bragnan was installed (/opt/bragnan, unless you chose another).",
       "silent": "The manager does not answer. Check that its container runs with this command, on the server, in the folder where Bragnan was installed:",
@@ -6506,7 +6512,8 @@
         "going_back": "It did not start: going back to the previous version"
       },
       "mainDomain": "Make {domain} the main domain"
-    }
+    },
+    "open": "Open Server to install it"
   },
   "avatar": {
     "change": "Change picture",
@@ -8935,7 +8942,7 @@
         "warning": "An assistant can be wrong, or be misled by what it reads. Choose this mode if everyone here accepts that Bragnan acts before they have looked."
       }
     },
-    "keeps": "It still asks before paying, using a secret of the vault, deleting for good, and sending something out after reading from outside. An administrator can change that list.",
+    "keeps": "It still asks before paying, using a secret of the vault, deleting for good, and, after reading from outside, before sending something out or opening an address nobody gave it. An administrator can change that list.",
     "opens": "It also opens internet access, the browser and the workshop of the code sandbox, where the server has one.",
     "later": "Everything a mode sets can be changed later in Administration, Autonomy.",
     "changes": {
@@ -8980,8 +8987,13 @@
       },
       "outside": {
         "label": "Sending something out after reading from outside",
-        "help": "Once a request has read a web page, an email or a file from someone else, sending, publishing and installing ask first: such content can try to steer Bragnan.",
+        "help": "Once a request has read a web page, an email or a file from someone else, sending, publishing and installing ask first: such content can try to steer Bragnan. Opening an address has its own line below.",
         "risk": "Without this, a page or an email that steers Bragnan can make it send out what it knows, and nobody is asked first."
+      },
+      "open": {
+        "label": "Opening an address nobody gave it, after reading from outside",
+        "help": "Once a request has read something from outside, Bragnan opens without asking the addresses you wrote and those it found in its results. It asks for the ones it makes up, and you can accept a whole site for the request.",
+        "risk": "Without this, a page or an email that steers Bragnan can make it open an address that carries what it knows, and nobody is asked first."
       }
     }
   },

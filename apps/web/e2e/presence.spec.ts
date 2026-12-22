@@ -334,6 +334,28 @@ test("agent run: a message streams a reply from the offline test model", async (
   await page.screenshot({ path: "e2e/.results/run-reply.png" });
 });
 
+test("agent run: leaving the page in the middle of an answer changes nothing", async () => {
+  // The offline model writes a word at a time: several seconds.
+  await page.getByRole("textbox", { name: "Message Bragnan" }).fill("Tell me a long story [[words:800]]");
+  await page.getByRole("button", { name: "Send", exact: true }).click();
+  const reply = page.getByTestId("agent-reply");
+  const stop = page.getByRole("button", { name: "Stop", exact: true });
+  await expect(reply).toContainText("word80 ", { timeout: 30_000 });
+  await page.reload();
+  // What was written before is there, and it goes on.
+  await expect(reply).toContainText("word80 ");
+  await expect(stop).toBeVisible();
+  await expect(reply).not.toContainText("word800");
+  // Somewhere else, then back at its address.
+  const address = page.url();
+  await page.goto("about:blank");
+  await page.goto(address);
+  await expect(reply).toContainText("word80 ");
+  await expect(reply).toContainText("word800", { timeout: 30_000 });
+  await expect(stop).toHaveCount(0);
+  expect((await reply.innerText()).match(/word80\b/g)).toHaveLength(1);
+});
+
 test("models: add a provider, test it and pick its model", async () => {
   await openAccount("My Bragnan");
   await page.getByRole("tab", { name: "Models" }).click();
@@ -529,7 +551,7 @@ test("budgets: model order, a price, a spending limit and the cost of a run", as
 
 test("model choice: a model for the next message, for every message, and the administrator's setting", async () => {
   const composer = page.getByRole("textbox", { name: "Message Bragnan" });
-  const more = page.getByRole("button", { name: "New topic, model, deep research, budget…" });
+  const more = page.getByRole("button", { name: "Model, deep research, budget…" });
   const chip = page.getByTestId("model-chip");
   const picker = page.getByRole("dialog", { name: "Choose a model" });
   // For the next message only: the chip says so, the answer names the chosen model, then it goes.
@@ -643,7 +665,7 @@ test("model choice: a model for the next message, for every message, and the adm
 });
 
 test("deep research: asked in the composer with a budget, then turned on by the assistant with its reason", async () => {
-  const more = page.getByRole("button", { name: "New topic, model, deep research, budget…" });
+  const more = page.getByRole("button", { name: "Model, deep research, budget…" });
   const research = page.getByTestId("research-chip");
   const budget = page.getByTestId("budget-chip");
   await more.click();
@@ -807,10 +829,10 @@ async function send(text: string) {
 
 /**
  * What the request on screen did, its topic, the memories used, the model that answered: its
- * details, opened from what the sphere says of it, then closed.
+ * details, opened from its answer, then closed.
  */
 async function inDetails(check: (details: Locator) => Promise<void>) {
-  await page.getByRole("button", { name: "See everything" }).click();
+  await page.getByRole("button", { name: "See everything about this request" }).click();
   const details = page.getByRole("dialog", { name: "This request" });
   await check(details);
   await page.keyboard.press("Escape");
@@ -1024,7 +1046,7 @@ test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox"
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
 
   // The details link to what the agent made: the task opens in its editor.
-  await page.getByRole("button", { name: "See everything" }).click();
+  await page.getByRole("button", { name: "See everything about this request" }).click();
   await page
     .getByTestId("run-steps")
     .getByRole("button", { name: /^Open the task/ })

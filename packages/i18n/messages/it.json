@@ -130,10 +130,12 @@
     "micUnsupported": "L’input vocale non è supportato da questo browser.",
     "micPrivacy": "Il riconoscimento vocale del browser può inviare l’audio al servizio del produttore del browser. Usa la voce locale in Il mio Bragnan per la massima riservatezza.",
     "send": "Invia",
+    "sendMore": "Altri modi per inviare",
+    "sendApart": "Invia come nuovo argomento",
     "stop": "Ferma",
     "sendHint": "Ctrl+Invio per inviare",
-    "newTopic": "Nuovo argomento",
     "newTopicActive": "Il prossimo messaggio avvia un nuovo argomento",
+    "newTopicLeave": "Prosegui invece con la richiesta a schermo",
     "unavailable": "Bragnan non può ancora agire: collega un fornitore di modelli in Il mio Bragnan.",
     "steer": "Aggiungi alla richiesta in corso",
     "steerPlaceholder": "Aggiungi un’istruzione mentre Bragnan lavora…",
@@ -188,7 +190,7 @@
       "nothing": "Non si è sentito nulla. Controlla il microfono e riprova.",
       "failed": "Il riconoscimento vocale del browser non ha risposto. Riprova o scegli un’altra voce nelle Impostazioni."
     },
-    "more": "Nuovo argomento, modello, ricerca approfondita, budget…",
+    "more": "Modello, ricerca approfondita, budget…",
     "model": "Scegli un modello",
     "modelOffInstance": "Un amministratore ha disattivato la scelta del modello.",
     "modelOffHere": "I proprietari di questo spazio hanno disattivato la scelta del modello per il lavoro qui.",
@@ -1453,10 +1455,12 @@
       },
       "remember": "Ricorda questa risposta",
       "once": "Questa volta",
+      "site": "{site}, per questa richiesta",
       "day": "Per {$approvalHours} ore",
       "always": "Sempre",
       "everyTime": "Le azioni critiche chiedono ogni volta.",
       "outsideContent": "Richiesto perché questa richiesta ha letto contenuti esterni (una pagina web, un'email, un altro servizio) che potrebbero cercare di sviare Bragnan.",
+      "unknownAddress": "Richiesta perché questa richiesta ha letto contenuti dall'esterno e nessuno le ha fornito questo indirizzo: né tu, né ciò che ha letto. Un indirizzo può trasportare dati all'esterno.",
       "approve": "Consenti",
       "deny": "Rifiuta",
       "handover": {
@@ -1576,7 +1580,6 @@
       "answering": "Sto scrivendo la risposta.",
       "done": "{count, plural, one {Fatto in un’azione.} other {Fatto in # azioni.}}",
       "more": "{count, plural, one {Dopo questa c’è un’altra domanda.} other {Dopo questa ci sono altre # domande.}}",
-      "all": "Vedi tutto",
       "concluding": "Sto scrivendo ciò che ho trovato."
     },
     "details": {
@@ -1691,11 +1694,15 @@
   },
   "answer": {
     "title": "Risposta",
+    "text": "Testo della risposta",
     "steps": "Passaggi di questa richiesta",
     "showSteps": "Mostra i passaggi",
     "hideSteps": "Nascondi i passaggi",
+    "everything": "Vedi tutto su questa richiesta",
     "fullScreen": "Schermo intero",
     "smaller": "Esci da schermo intero",
+    "toTop": "Vai all'inizio",
+    "toEnd": "Vai alla fine",
     "code": "Codice",
     "copyCode": "Copia il codice",
     "copied": "Copiato",
@@ -6380,7 +6387,6 @@
     "save": "Verifica e salva"
   },
   "server": {
-    "open": "Apri Server per installarlo",
     "manager": {
       "none": "Questa installazione non ha un manager: ciascuna di queste parti viene aggiunta con un comando, eseguito sul server nella cartella in cui è stato installato Bragnan (/opt/bragnan, a meno che tu non ne abbia scelto un'altra).",
       "silent": "Il manager non risponde. Verifica che il suo container sia in esecuzione con questo comando, sul server, nella cartella in cui è stato installato Bragnan:",
@@ -6506,7 +6512,8 @@
         "going_back": "Non è partita: ritorno alla versione precedente"
       },
       "mainDomain": "Rendi {domain} il dominio principale"
-    }
+    },
+    "open": "Apri Server per installarlo"
   },
   "avatar": {
     "change": "Cambia immagine",
@@ -8935,7 +8942,7 @@
         "warning": "Un assistente può sbagliare o essere fuorviato da ciò che legge. Scegli questa modalità se tutti qui accettano che Bragnan agisca prima che abbiano guardato."
       }
     },
-    "keeps": "Chiede comunque prima di pagare, utilizzare un segreto del caveau, eliminare definitivamente e inviare qualcosa dopo aver letto dall'esterno. Un amministratore può modificare quell'elenco.",
+    "keeps": "Chiede ancora prima di pagare, utilizzare un segreto del caveau, eliminare definitivamente e, dopo aver letto dall'esterno, prima di inviare qualcosa o aprire un indirizzo che nessuno le ha fornito. Un amministratore può modificare quell'elenco.",
     "opens": "Apre anche l'accesso a internet, il browser e l'officina della sandbox del codice, dove il server ne ha una.",
     "later": "Tutto ciò che una modalità imposta può essere modificato in seguito in Amministrazione, Autonomia.",
     "changes": {
@@ -8980,8 +8987,13 @@
       },
       "outside": {
         "label": "Inviare qualcosa dopo aver letto dall'esterno",
-        "help": "Una volta che una richiesta ha letto una pagina web, un'email o un file da qualcun altro, inviare, pubblicare e installare richiedono prima il permesso: tali contenuti possono cercare di influenzare Bragnan.",
+        "help": "Una volta che una richiesta ha letto una pagina web, un'email o un file da qualcun altro, l'invio, la pubblicazione e l'installazione chiedono prima: tali contenuti potrebbero cercare di guidare Bragnan. L'apertura di un indirizzo ha la sua riga separata qui sotto.",
         "risk": "Senza questo, una pagina o un'email che influenza Bragnan può fargli inviare ciò che sa, e nessuno viene informato prima."
+      },
+      "open": {
+        "label": "Aprire un indirizzo che nessuno le ha fornito, dopo aver letto dall'esterno",
+        "help": "Una volta che una richiesta ha letto qualcosa dall'esterno, Bragnan apre senza chiedere gli indirizzi che hai scritto e quelli trovati nei suoi risultati. Chiede per quelli che inventa e puoi accettare un intero sito per la richiesta.",
+        "risk": "Senza questo, una pagina o un'email che guida Bragnan può fargli aprire un indirizzo che trasporta ciò che sa, e nessuno viene interpellato prima."
       }
     }
   },

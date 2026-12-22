@@ -180,6 +180,7 @@
   "approval": {
     "title": "Sallitaanko: {title}?",
     "allow": "Salli",
+    "site": "Salli {site} tälle pyynnölle",
     "deny": "Estä",
     "always": "Salli aina",
     "critical": "Kriittiset toiminnot kysyvät aina.",

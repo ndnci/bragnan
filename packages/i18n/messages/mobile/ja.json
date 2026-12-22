@@ -180,6 +180,7 @@
   "approval": {
     "title": "{title}を許可しますか？",
     "allow": "許可",
+    "site": "このリクエストに対して{site}を許可する",
     "deny": "拒否",
     "always": "常に許可",
     "critical": "重要な操作は毎回確認します。",

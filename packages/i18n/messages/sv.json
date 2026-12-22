@@ -130,10 +130,12 @@
     "micUnsupported": "Röstinmatning stöds inte av denna webbläsare.",
     "micPrivacy": "Webbläsarens taligenkänning kan skicka ljud till din webbläsarleverantörs tjänst. Använd lokal röst i Min Bragnan för full integritet.",
     "send": "Skicka",
+    "sendMore": "Andra sätt att skicka",
+    "sendApart": "Skicka som ett nytt ämne",
     "stop": "Stopp",
     "sendHint": "Ctrl+Enter för att skicka",
-    "newTopic": "Nytt ämne",
     "newTopicActive": "Nästa meddelande startar ett nytt ämne",
+    "newTopicLeave": "Fortsätt med förfrågan på skärmen istället",
     "unavailable": "Bragnan kan inte agera än: anslut en modellleverantör i Min Bragnan.",
     "steer": "Lägg till i den aktuella begäran",
     "steerPlaceholder": "Lägg till en instruktion medan Bragnan arbetar…",
@@ -188,7 +190,7 @@
       "nothing": "Inget hördes. Kontrollera mikrofonen och försök igen.",
       "failed": "Webbläsarens taligenkänning svarade inte. Försök igen eller välj en annan röst i Inställningar."
     },
-    "more": "Nytt ämne, modell, djup forskning, budget…",
+    "more": "Modell, djup forskning, budget…",
     "model": "Välj en modell",
     "modelOffInstance": "En administratör har stängt av möjligheten att välja modell.",
     "modelOffHere": "Ägarna av denna plats har stängt av möjligheten att välja modell för arbete här.",
@@ -1453,10 +1455,12 @@
       },
       "remember": "Kom ihåg detta svar",
       "once": "Denna gång",
+      "site": "{site}, för denna begäran",
       "day": "I {$approvalHours} timmar",
       "always": "Alltid",
       "everyTime": "Kritiska åtgärder frågar varje gång.",
       "outsideContent": "Frågade eftersom denna begäran läste innehåll utifrån (en webbsida, ett e-postmeddelande, en annan tjänst), vilket kan försöka styra Bragnan.",
+      "unknownAddress": "Frågade eftersom denna begäran läste innehåll utifrån, och ingen gav den denna adress: varken du eller det den läste. En adress kan föra ut data.",
       "approve": "Tillåt",
       "deny": "Neka",
       "handover": {
@@ -1576,7 +1580,6 @@
       "answering": "Jag skriver svaret.",
       "done": "{count, plural, one {Klar på en åtgärd.} other {Klar på # åtgärder.}}",
       "more": "{count, plural, one {En annan fråga följer denna.} other {# andra frågor följer denna.}}",
-      "all": "Se allt",
       "concluding": "Jag skriver vad jag hittade."
     },
     "details": {
@@ -1691,11 +1694,15 @@
   },
   "answer": {
     "title": "Svar",
+    "text": "Texten till svaret",
     "steps": "Steg för denna begäran",
     "showSteps": "Visa stegen",
     "hideSteps": "Dölj stegen",
+    "everything": "Se allt om denna förfrågan",
     "fullScreen": "Fullskärm",
     "smaller": "Lämna fullskärm",
+    "toTop": "Gå till början",
+    "toEnd": "Gå till slutet",
     "code": "Kod",
     "copyCode": "Kopiera koden",
     "copied": "Kopierad",
@@ -6380,7 +6387,6 @@
     "save": "Kontrollera och spara"
   },
   "server": {
-    "open": "Öppna Server för att installera det",
     "manager": {
       "none": "Denna installation har ingen hanterare: var och en av dessa delar läggs till med ett kommando, som körs på servern i mappen där Bragnan installerades (/opt/bragnan, om du inte valde en annan).",
       "silent": "Hanteraren svarar inte. Kontrollera att dess container körs med detta kommando, på servern, i mappen där Bragnan installerades:",
@@ -6506,7 +6512,8 @@
         "going_back": "Det startade inte: går tillbaka till den tidigare versionen"
       },
       "mainDomain": "Gör {domain} till huvuddomän"
-    }
+    },
+    "open": "Öppna Server för att installera det"
   },
   "avatar": {
     "change": "Ändra bild",
@@ -8935,7 +8942,7 @@
         "warning": "En assistent kan ha fel eller bli vilseledd av vad den läser. Välj detta läge om alla här accepterar att Bragnan agerar innan de har tittat."
       }
     },
-    "keeps": "Den frågar fortfarande före betalning, användning av en hemlighet från valvet, permanent radering och utskick av något efter att ha läst utifrån. En administratör kan ändra den listan.",
+    "keeps": "Den frågar fortfarande innan den betalar, använder en hemlighet från valvet, raderar permanent, och efter att ha läst utifrån, innan den skickar ut något eller öppnar en adress som ingen gav den. En administratör kan ändra den listan.",
     "opens": "Den öppnar också internetåtkomst, webbläsaren och kodsandlådans verkstad, där servern har en sådan.",
     "later": "Allt som ett läge ställer in kan ändras senare i Administration, Autonomi.",
     "changes": {
@@ -8980,8 +8987,13 @@
       },
       "outside": {
         "label": "Skicka ut något efter att ha läst utifrån",
-        "help": "När en begäran har läst en webbsida, ett e-postmeddelande eller en fil från någon annan, frågar sändning, publicering och installation först: sådant innehåll kan försöka styra Bragnan.",
+        "help": "När en begäran har läst en webbsida, ett e-postmeddelande eller en fil från någon annan, frågar sändning, publicering och installation först: sådant innehåll kan försöka styra Bragnan. Att öppna en adress har en egen rad nedan.",
         "risk": "Utan detta kan en sida eller ett e-postmeddelande som styr Bragnan få den att skicka ut vad den vet, och ingen tillfrågas först."
+      },
+      "open": {
+        "label": "Öppnar en adress som ingen gav den, efter att ha läst utifrån",
+        "help": "När en begäran har läst något utifrån, öppnar Bragnan utan att fråga om de adresser du skrev och de den hittade i sina resultat. Den frågar om de den hittar på, och du kan acceptera en hel webbplats för begäran.",
+        "risk": "Utan detta kan en sida eller ett e-postmeddelande som styr Bragnan få den att öppna en adress som för ut vad den vet, och ingen tillfrågas först."
       }
     }
   },

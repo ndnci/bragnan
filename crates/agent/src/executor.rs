@@ -52,6 +52,7 @@ use crate::approvals;
 use crate::attachments;
 use crate::autonomy;
 use crate::feature_requests::Feature;
+use crate::given;
 use crate::memory::{self, Embedders, Recall};
 use crate::model_choice::{self, ChosenBy, Refusal};
 use crate::policy::{self, Decision};
@@ -67,7 +68,7 @@ use crate::tiering::{self, Tier};
 use crate::tools::builtin::{DELEGATE, FIND_TOOLS, UPDATE_PLAN};
 use crate::tools::files::READ_FILE;
 use crate::tools::research::{RESEARCH_MODE, SHARE_PROGRESS};
-use crate::tools::{Effect, Registry, ToolCtx, ToolDef, ToolError};
+use crate::tools::{Effect, Registry, Risk, ToolCtx, ToolDef, ToolError};
 use crate::usage::{self, CallRecord, CallUsage, Hold};
 use crate::{RUN_JOB_KIND, events, providers, routing, toolset, turns};
 use bragnan_memory::embed::SharedEmbedder;
@@ -501,9 +502,9 @@ fn chunks(text: &str, max_bytes: usize) -> Vec<&str> {
 }
 
 async fn flush(db: &Db, run_id: uuid::Uuid, pending: &mut String) {
-    for piece in chunks(pending, 3000) {
-        // Best effort: deltas are ephemeral, the final message is persisted anyway.
-        let _ = events::publish_delta(db.system(), run_id, &json!({ "text": piece })).await;
+    for piece in chunks(pending, 1000) {
+        // Best effort: the final message is persisted anyway.
+        let _ = events::publish_delta(db.system(), run_id, piece).await;
     }
     pending.clear();
 }
@@ -2837,12 +2838,29 @@ impl AgentLoop<'_> {
             (d, autonomy)
         };
         // Outside content in the request: an outgoing action asks first (ADR-0039).
-        let outside = decision == Decision::Allow
-            && autonomy.asks_after_reading(&def)
+        // Opening an address does only when nobody gave it to the request (ADR-0109).
+        let opens = tool.opens(&args).filter(|_| def.risk != Risk::Critical);
+        let mut outside = None;
+        if decision == Decision::Allow
+            && autonomy.asks_after_reading(&def, opens.is_some())
             && !def.internal
             && self.read_outside_content(run).await?
-            && !(autonomy.excused_on_site(&def, stake) && tool.stays_on_site(&ctx, &args).await);
-        let decision = if outside { Decision::Ask } else { decision };
+            && !(autonomy.excused_on_site(&def, stake) && tool.stays_on_site(&ctx, &args).await)
+        {
+            outside = match opens {
+                Some(url) if self.was_given(run, url).await? => None,
+                Some(url) => Some(match given::site(url) {
+                    Some(site) => approvals::Reason::UnknownAddress(site),
+                    None => approvals::Reason::OutsideContent,
+                }),
+                None => Some(approvals::Reason::OutsideContent),
+            };
+        }
+        let decision = if outside.is_some() {
+            Decision::Ask
+        } else {
+            decision
+        };
         match decision {
             Decision::Deny(reason) => {
                 return self
@@ -2876,10 +2894,17 @@ impl AgentLoop<'_> {
                     .map_err(retry)?;
                 match existing.as_ref().map(|a| a.status.as_str()) {
                     None => {
-                        let reason = outside.then_some(approvals::OUTSIDE_CONTENT);
                         let said = approvals::Said::by(tool.as_ref(), &ctx, &args).await;
                         approvals::request(
-                            &mut tx, self.scope, run.id, step.id, &def, call_id, &args, reason, &said,
+                            &mut tx,
+                            self.scope,
+                            run.id,
+                            step.id,
+                            &def,
+                            call_id,
+                            &args,
+                            outside.as_ref(),
+                            &said,
                         )
                         .await
                         .map_err(retry)?;
@@ -3037,6 +3062,16 @@ impl AgentLoop<'_> {
             .map_err(retry)?;
         tx.commit().await.map_err(retry_db)?;
         Ok(read)
+    }
+
+    /// Whether the person gave the request this address, or accepted its site for it.
+    async fn was_given(&self, run: &Run, url: &str) -> Result<bool, JobError> {
+        let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
+        let given = given::opens(&mut tx, run.parent_run_id.unwrap_or(run.id), url)
+            .await
+            .map_err(retry)?;
+        tx.commit().await.map_err(retry_db)?;
+        Ok(given)
     }
 
     /// Runs a helper agent inline on a child run, with at most the parent's tools. The helper of

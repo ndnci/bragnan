@@ -1550,6 +1550,7 @@ pub async fn add_agent_message(db: &Db, scope: Scope, run: &Run, content: &str) 
         json!({ "message_id": message.id, "role": "agent", "content": content }),
     )
     .await?;
+    events::forget_written(&mut tx, run.id).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(message)
 }

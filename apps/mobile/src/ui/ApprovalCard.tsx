@@ -1,4 +1,4 @@
-/** An action waiting for the person: allow once, always (not for critical ones), or deny. */
+/** An action waiting for the person: allow once, for this site, always (not for critical ones), or deny. */
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { useQueryClient } from "@tanstack/react-query";
@@ -13,6 +13,7 @@ export interface ApprovalLike {
   summary: string;
   risk: string;
   canRemember: boolean;
+  site?: string | null;
   status: string;
 }
 
@@ -24,7 +25,7 @@ export function ApprovalCard({ a }: { a: ApprovalLike }) {
   const [busy, setBusy] = useState<string | null>(null);
   const [status, setStatus] = useState(a.status);
   const [error, setError] = useState(false);
-  const decide = async (approve: boolean, remember: "once" | "always") => {
+  const decide = async (approve: boolean, remember: "once" | "site" | "always") => {
     setBusy(approve ? remember : "deny");
     setError(false);
     try {
@@ -57,6 +58,15 @@ export function ApprovalCard({ a }: { a: ApprovalLike }) {
             disabled={!!busy}
             onPress={() => void decide(true, "once")}
           />
+          {a.site && (
+            <Button
+              kind="plain"
+              label={t("site", { site: a.site })}
+              busy={busy === "site"}
+              disabled={!!busy}
+              onPress={() => void decide(true, "site")}
+            />
+          )}
           {a.canRemember && a.risk !== "critical" && (
             <Button
               kind="plain"

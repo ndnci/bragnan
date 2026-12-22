@@ -130,10 +130,12 @@
     "micUnsupported": "Tämä selain ei tue äänisyötettä.",
     "micPrivacy": "Selaimen puheentunnistus saattaa lähettää ääntä selaimen toimittajan palveluun. Käytä paikallista ääntä Oma Bragnan -osiossa täyden yksityisyyden takaamiseksi.",
     "send": "Lähetä",
+    "sendMore": "Muita tapoja lähettää",
+    "sendApart": "Lähetä uutena aiheena",
     "stop": "Pysäytä",
     "sendHint": "Ctrl+Enter lähettää",
-    "newTopic": "Uusi aihe",
     "newTopicActive": "Seuraava viesti aloittaa uuden aiheen",
+    "newTopicLeave": "Jatka sen sijaan näytöllä olevan pyynnön kanssa",
     "unavailable": "Bragnan ei voi vielä toimia: yhdistä mallintarjoaja Oma Bragnan -osiossa.",
     "steer": "Lisää nykyiseen pyyntöön",
     "steerPlaceholder": "Lisää ohje Bragnanin työskennellessä…",
@@ -188,7 +190,7 @@
       "nothing": "Mitään ei kuultu. Tarkista mikrofoni ja yritä uudelleen.",
       "failed": "Selaimen puheentunnistus ei vastannut. Yritä uudelleen tai valitse toinen ääni asetuksista."
     },
-    "more": "Uusi aihe, malli, syvätutkimus, budjetti…",
+    "more": "Malli, syvätutkimus, budjetti…",
     "model": "Valitse malli",
     "modelOffInstance": "Ylläpitäjä on poistanut mallin valinnan käytöstä.",
     "modelOffHere": "Tämän tilan omistajat ovat poistaneet mallin valinnan käytöstä täällä työskentelyä varten.",
@@ -1453,10 +1455,12 @@
       },
       "remember": "Muista tämä vastaus",
       "once": "Tällä kertaa",
+      "site": "{site}, tätä pyyntöä varten",
       "day": "{$approvalHours} tunniksi",
       "always": "Aina",
       "everyTime": "Kriittiset toimet kysyvät joka kerta.",
       "outsideContent": "Kysytty, koska tämä pyyntö luki sisältöä ulkopuolelta (verkkosivulta, sähköpostista, toisesta palvelusta), mikä saattaa yrittää ohjata Bragnania.",
+      "unknownAddress": "Kysytty, koska tämä pyyntö luki sisältöä ulkopuolelta, eikä kukaan antanut sille tätä osoitetta: et sinä eikä se, mitä se luki. Osoite voi viedä tietoja ulos.",
       "approve": "Salli",
       "deny": "Kieltäydy",
       "handover": {
@@ -1576,7 +1580,6 @@
       "answering": "Kirjoitan vastausta.",
       "done": "{count, plural, one {Tehty yhdellä toiminnolla.} other {Tehty # toiminnolla.}}",
       "more": "{count, plural, one {Toinen kysymys seuraa tätä.} other {# muuta kysymystä seuraa tätä.}}",
-      "all": "Näe kaikki",
       "concluding": "Kirjoitan, mitä löysin."
     },
     "details": {
@@ -1691,11 +1694,15 @@
   },
   "answer": {
     "title": "Vastaus",
+    "text": "Vastauksen teksti",
     "steps": "Tämän pyynnön vaiheet",
     "showSteps": "Näytä vaiheet",
     "hideSteps": "Piilota vaiheet",
+    "everything": "Näe kaikki tästä pyynnöstä",
     "fullScreen": "Koko näyttö",
     "smaller": "Poistu koko näytöstä",
+    "toTop": "Siirry alkuun",
+    "toEnd": "Siirry loppuun",
     "code": "Koodi",
     "copyCode": "Kopioi koodi",
     "copied": "Kopioitu",
@@ -6380,7 +6387,6 @@
     "save": "Tarkista ja tallenna"
   },
   "server": {
-    "open": "Avaa Palvelin asentaaksesi sen",
     "manager": {
       "none": "Tässä asennuksessa ei ole hallinnoijaa: jokainen näistä osista lisätään komennolla, joka suoritetaan palvelimella siinä kansiossa, johon Bragnan on asennettu (/opt/bragnan, ellet valinnut toista).",
       "silent": "Hallinnoija ei vastaa. Tarkista, että sen säiliö toimii tällä komennolla palvelimella siinä kansiossa, johon Bragnan on asennettu:",
@@ -6506,7 +6512,8 @@
         "going_back": "Se ei käynnistynyt: palataan edelliseen versioon"
       },
       "mainDomain": "Tee {domain} pääverkkotunnukseksi"
-    }
+    },
+    "open": "Avaa Palvelin asentaaksesi sen"
   },
   "avatar": {
     "change": "Vaihda kuva",
@@ -8935,7 +8942,7 @@
         "warning": "Avustaja voi olla väärässä tai joutua harhaan lukemansa perusteella. Valitse tämä tila, jos kaikki täällä hyväksyvät, että Bragnan toimii ennen kuin he ovat ehtineet tarkistaa."
       }
     },
-    "keeps": "Se kysyy silti ennen maksamista, holvin salaisuuden käyttöä, pysyvää poistamista ja jotain ulkopuolelta lukemisen jälkeen lähettämistä. Ylläpitäjä voi muuttaa tuota listaa.",
+    "keeps": "Se kysyy silti ennen maksamista, holvin salaisuuden käyttöä, pysyvää poistamista ja ulkopuolelta lukemisen jälkeen ennen kuin se lähettää jotain ulos tai avaa osoitteen, jota kukaan ei sille antanut. Ylläpitäjä voi muuttaa tätä luetteloa.",
     "opens": "Se avaa myös internet-yhteyden, selaimen ja koodihiekkalaatikon verstaan, jos palvelimella on sellainen.",
     "later": "Kaikkea, mitä tila asettaa, voidaan myöhemmin muuttaa kohdassa Hallinto, Autonomia.",
     "changes": {
@@ -8980,8 +8987,13 @@
       },
       "outside": {
         "label": "Lähettäminen ulos luettuaan jotain ulkopuolelta",
-        "help": "Kun pyyntö on lukenut verkkosivun, sähköpostiviestin tai tiedoston toiselta henkilöltä, lähettäminen, julkaiseminen ja asentaminen kysyvät ensin: tällainen sisältö voi yrittää ohjata Bragnania.",
+        "help": "Kun pyyntö on lukenut verkkosivun, sähköpostin tai tiedoston joltakulta toiselta, lähettäminen, julkaiseminen ja asentaminen kysyvät ensin: tällainen sisältö voi yrittää ohjata Bragnania. Osoitteen avaamisella on oma rivi alla.",
         "risk": "Ilman tätä sivu tai sähköposti, joka ohjaa Bragnania, voi saada sen lähettämään tietonsa ulos, eikä keneltäkään kysytä ensin."
+      },
+      "open": {
+        "label": "Osoitteen avaaminen, jota kukaan ei sille antanut, ulkopuolelta lukemisen jälkeen",
+        "help": "Kun pyyntö on lukenut jotain ulkopuolelta, Bragnan avaa kysymättä osoitteet, jotka kirjoitit ja jotka se löysi tuloksistaan. Se kysyy itse keksimiään osoitteita, ja voit hyväksyä koko sivuston pyyntöä varten.",
+        "risk": "Ilman tätä sivu tai sähköposti, joka ohjaa Bragnania, voi saada sen avaamaan osoitteen, joka vie tietoja, eikä keneltäkään kysytä ensin."
       }
     }
   },

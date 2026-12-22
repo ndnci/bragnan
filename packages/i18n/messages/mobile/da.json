@@ -180,6 +180,7 @@
   "approval": {
     "title": "Tillad: {title}?",
     "allow": "Tillad",
+    "site": "Tillad {site} for denne anmodning",
     "deny": "Afvis",
     "always": "Tillad altid",
     "critical": "Kritiske handlinger spørger hver gang.",

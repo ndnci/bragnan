@@ -19,6 +19,8 @@ export interface Approval {
   risk: "low" | "sensitive" | "critical";
   summary: string;
   canRemember: boolean;
+  /** The site it wants to open, which can be accepted for the rest of the request. */
+  site: string | null;
   status: string;
 }
 
@@ -66,7 +68,13 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
   }
   if (event === "message.delta") {
     const text = str(parsed.text) ?? "";
-    return text ? { ...v, phase: v.phase === "queued" ? "running" : v.phase, text: v.text + text } : v;
+    if (!text) return v;
+    // A piece to add, or all of it so far for somebody who comes in the middle of it.
+    return {
+      ...v,
+      phase: v.phase === "queued" ? "running" : v.phase,
+      text: parsed.whole === true ? text : v.text + text,
+    };
   }
   const p = (parsed.payload ?? {}) as Payload;
   switch (event) {
@@ -106,6 +114,7 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
             risk,
             summary: str(p.summary) ?? "",
             canRemember: p.can_remember === true,
+            site: str(p.site) ?? null,
             status: "pending",
           },
         ],

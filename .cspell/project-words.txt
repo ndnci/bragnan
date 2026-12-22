@@ -523,6 +523,7 @@ Ulimits
 Unconfigured
 unionpay
 Unlicense
+unlogged
 unrun
 unstar
 unstub

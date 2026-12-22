@@ -495,8 +495,20 @@ async fn read_after(state: &AppState, scope: Scope, id: Uuid, after: i64) -> Res
     events::list_after(&mut tx, id, after, 500).await
 }
 
+async fn read_written(state: &AppState, scope: Scope, id: Uuid) -> Result<String, Error> {
+    let mut tx = state.db.scoped(scope).await?;
+    events::written(&mut tx, id).await
+}
+
+/// As PostgreSQL counts them.
+fn characters(text: &str) -> i64 {
+    i64::try_from(text.chars().count()).unwrap_or(i64::MAX)
+}
+
 /// Server-Sent Events: persisted events (`id` = seq, resumable with `Last-Event-ID` or `?after=`)
-/// interleaved with ephemeral `message.delta` events. The stream ends after the terminal status.
+/// interleaved with `message.delta` events, the answer being written: a piece of it (`text`) to add,
+/// or all of it so far when `whole` is true, for a reader who comes in the middle of it. The stream ends
+/// after the terminal status.
 #[utoipa::path(get, operation_id = "streamRunEvents", path = "/api/v1/runs/{id}/events/stream", tag = "runs", params(("id" = Uuid, Path), EventsQuery),
     responses((status = 200, description = "text/event-stream of run events", content_type = "text/event-stream"),
               (status = 404, body = Problem)))]
@@ -524,12 +536,18 @@ pub async fn stream(
     let mut rx = state.hub.subscribe();
 
     let stream = async_stream::stream! {
+        // How many characters of the answer being written this reader has; none until it was given what
+        // was written before it came.
+        let mut has: Option<i64> = None;
         'outer: loop {
             match read_after(&state, scope, id, cursor).await {
                 Ok(batch) => {
                     for e in batch {
                         cursor = e.seq;
                         let done = is_terminal(&e);
+                        if e.kind == "message.created" && e.payload["role"] == "agent" {
+                            has = Some(0);
+                        }
                         let kind = e.kind.clone();
                         let dto = RunEventDto::from(e);
                         if let Ok(ev) = Event::default().id(cursor.to_string()).event(kind).json_data(&dto) {
@@ -545,17 +563,49 @@ pub async fn stream(
                     break 'outer;
                 }
             }
+            if has.is_none() {
+                match read_written(&state, scope, id).await {
+                    Ok(text) => {
+                        has = Some(characters(&text));
+                        if !text.is_empty()
+                            && let Ok(ev) = Event::default()
+                                .event(DELTA_EVENT)
+                                .json_data(serde_json::json!({ "text": text, "whole": true }))
+                        {
+                            yield Ok::<Event, Infallible>(ev);
+                        }
+                    }
+                    Err(e) => tracing::warn!(error = %e.message, run_id = %id, "answer being written not read"),
+                }
+            }
             // Wait for something relevant to this run (or the poll interval).
             let deadline = tokio::time::Instant::now() + POLL;
             loop {
                 match tokio::time::timeout_at(deadline, rx.recv()).await {
                     Ok(Ok(HubMessage::Delta { run_id, data })) if run_id == id => {
-                        if let Ok(ev) = Event::default().event(DELTA_EVENT).json_data(&data) {
-                            yield Ok::<Event, Infallible>(ev);
+                        let at = data["at"].as_i64().unwrap_or_default();
+                        let upto = at + characters(data["text"].as_str().unwrap_or_default());
+                        match has {
+                            // Already in what it was given.
+                            Some(n) if upto <= n => {}
+                            Some(n) if at == n => {
+                                has = Some(upto);
+                                if let Ok(ev) = Event::default().event(DELTA_EVENT).json_data(&data) {
+                                    yield Ok::<Event, Infallible>(ev);
+                                }
+                            }
+                            // A piece is missing: all of it again.
+                            _ => {
+                                has = None;
+                                break;
+                            }
                         }
                     }
                     Ok(Ok(HubMessage::Event { run_id, seq })) if run_id == id && seq > cursor => break,
-                    Ok(Ok(HubMessage::Resync)) | Ok(Err(RecvError::Lagged(_))) => break,
+                    Ok(Ok(HubMessage::Resync)) | Ok(Err(RecvError::Lagged(_))) => {
+                        has = None;
+                        break;
+                    }
                     Ok(Ok(_)) => {}
                     Ok(Err(RecvError::Closed)) => break 'outer,
                     Err(_) => break, // poll

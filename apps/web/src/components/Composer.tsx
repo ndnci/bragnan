@@ -4,6 +4,7 @@ import { ActionIcon, Anchor, Menu, Progress, Textarea, Tooltip } from "@mantine/
 import {
   IconArrowUp,
   IconCheck,
+  IconChevronDown,
   IconCoins,
   IconCpu,
   IconMessagePlus,
@@ -51,7 +52,7 @@ import { useVoice } from "./composer/useVoice";
 import { VoicePill } from "./composer/VoicePill";
 import { ModelChip } from "./composer/ModelChip";
 import { RequestChips } from "./composer/RequestChips";
-import { TopicChip } from "./composer/TopicChip";
+import { NewTopicChip, TopicChip } from "./composer/TopicChip";
 import { ModelPicker, choicePlace } from "./composer/ModelPicker";
 import { useCurrentWorkspace } from "./WorkspaceIcon";
 import { AutomationTemplates, BLANK } from "./AutomationTemplates";
@@ -95,6 +96,8 @@ export interface ComposerProps {
   onUnavailable?: () => void;
   /** Why nothing can be sent, when it is not for want of a model. */
   unavailable?: string;
+  /** A request is on screen: the next message goes on with it, unless it is sent as a new topic. */
+  onTopic?: boolean;
   /** The topic the message goes on with (its card was opened), and the way out of it. */
   topic?: { title: string; onLeave: () => void } | null;
   /** Above the box, in the bar that stays at the bottom. */
@@ -113,6 +116,7 @@ export function Composer({
   onOpenRecent,
   onUnavailable,
   unavailable,
+  onTopic = false,
   topic = null,
   above,
 }: ComposerProps) {
@@ -264,15 +268,18 @@ export function Composer({
   }, [addPicked, attachments]);
 
   /**
-   * Sends a message (or steers the request in progress), as the send button does. Returns false
+   * Sends a message (or steers the request in progress), as the send button does, or starts a new
+   * topic with it, as the choice beside that button does. Returns false
    * when it cannot leave as it is: nothing is cut or dropped without saying so.
    */
   const submitText = useCallback(
-    (value: string): boolean => {
+    (value: string, asNewTopic = false): boolean => {
       const l = latest.current;
       const text = value.trim();
-      if (l.busy) {
-        if (uploading !== null || !onSteer || !text || excess(text, []).characters > 0) return false;
+      if (uploading !== null) return false;
+      // As a new topic, it leaves the request in progress to go on by itself.
+      if (l.busy && !asNewTopic) {
+        if (!onSteer || !text || excess(text, []).characters > 0) return false;
         onSteer(text);
         setText("");
         return true;
@@ -290,20 +297,22 @@ export function Composer({
       setDraft(emptyDraft);
       setNewTopic(false);
       setOptions(NO_OPTIONS);
-      void onSend(withReferences(text, items, see), files, l.newTopic, l.options).then((sent) => {
-        if (sent) return;
-        // It did not leave: everything comes back, before what was written since.
-        const since = latest.current;
-        setText([text, since.text].filter(Boolean).join("\n\n"));
-        setNewTopic(l.newTopic);
-        setOptions(l.options);
-        setDraft({
-          keys: l.draft.keys + since.draft.keys,
-          texts: l.draft.texts + since.draft.texts,
-          images: l.draft.images + since.draft.images,
-          items: [...items, ...since.draft.items.map((i) => ({ ...i, key: i.key + l.draft.keys }))],
-        });
-      });
+      void onSend(withReferences(text, items, see), files, l.newTopic || asNewTopic, l.options).then(
+        (sent) => {
+          if (sent) return;
+          // It did not leave: everything comes back, before what was written since.
+          const since = latest.current;
+          setText([text, since.text].filter(Boolean).join("\n\n"));
+          setNewTopic(l.newTopic);
+          setOptions(l.options);
+          setDraft({
+            keys: l.draft.keys + since.draft.keys,
+            texts: l.draft.texts + since.draft.texts,
+            images: l.draft.images + since.draft.images,
+            items: [...items, ...since.draft.items.map((i) => ({ ...i, key: i.key + l.draft.keys }))],
+          });
+        },
+      );
       return true;
     },
     [onSend, onSteer, onUnavailable, overOf, see, uploading],
@@ -347,6 +356,9 @@ export function Composer({
   const given = options.research || options.budgetMicros !== null || options.minutes !== null;
   const blocked = !canSend && !onUnavailable;
   const over = busy ? { ...excess(text.trim(), []), files: 0 } : overOf(text, draft.items);
+  // Sent apart from what is on screen: only when something is, or the two would do the same.
+  const sendApart =
+    onTopic && !newTopic && !blocked && !empty ? () => void submitText(text, true) : undefined;
   const problem =
     over.files > 0
       ? t("attachments.tooMany", { max: MAX_ATTACHMENTS, over: over.files })
@@ -431,9 +443,10 @@ export function Composer({
             onClose={() => setTemplates(false)}
           />
         )}
-        {(chosen || (topic && !busy) || given) && (
+        {(chosen || (topic && !busy) || (newTopic && onTopic) || given) && (
           <div className="flex flex-wrap gap-1.5 px-2 pb-1.5">
             {topic && !newTopic && !busy && <TopicChip title={topic.title} onLeave={topic.onLeave} />}
+            {newTopic && onTopic && <NewTopicChip onLeave={() => setNewTopic(false)} />}
             {chosen && <ModelChip active={chosen} />}
             <RequestChips options={options} onChange={setOptions} onEdit={() => setLimitsOpen(true)} />
           </div>
@@ -551,26 +564,14 @@ export function Composer({
           <Menu position="top-start" withinPortal opened={moreOpen} onChange={setMoreOpen}>
             {/* The tooltip wraps the target: the menu's own handlers reach the button. It stays
                 hidden while the menu is open, which it would otherwise cover. */}
-            <Tooltip label={newTopic ? t("newTopicActive") : t("more")} disabled={moreOpen}>
+            <Tooltip label={t("more")} disabled={moreOpen}>
               <Menu.Target>
-                <ActionIcon
-                  variant={newTopic ? "light" : "subtle"}
-                  color={newTopic ? "accent" : "gray"}
-                  size={35}
-                  aria-label={t("more")}
-                >
+                <ActionIcon variant="subtle" color="gray" size={35} aria-label={t("more")}>
                   <IconPlus size={20} stroke={1.6} />
                 </ActionIcon>
               </Menu.Target>
             </Tooltip>
             <Menu.Dropdown>
-              <Menu.Item
-                leftSection={<IconMessagePlus size={16} aria-hidden="true" />}
-                rightSection={newTopic ? <IconCheck size={14} aria-hidden="true" /> : null}
-                onClick={() => setNewTopic((v) => !v)}
-              >
-                {t("newTopic")}
-              </Menu.Item>
               <Menu.Item
                 leftSection={<IconTelescope size={16} aria-hidden="true" />}
                 rightSection={options.research ? <IconCheck size={14} aria-hidden="true" /> : null}
@@ -618,37 +619,41 @@ export function Composer({
           {busy ? (
             <>
               {onSteer && text.trim() && (
-                <DisabledReason reason={problem}>
-                  <Tooltip label={t("steer")} disabled={problem !== null}>
-                    <ActionIcon
-                      type="submit"
-                      variant="light"
-                      size={38}
-                      radius={13}
-                      aria-label={t("steer")}
-                      disabled={problem !== null}
-                    >
-                      <IconArrowUp size={20} stroke={1.8} />
-                    </ActionIcon>
-                  </Tooltip>
-                </DisabledReason>
+                <SendParts variant="light" onNewTopic={sendApart}>
+                  <DisabledReason reason={problem}>
+                    <Tooltip label={t("steer")} disabled={problem !== null}>
+                      <ActionIcon
+                        type="submit"
+                        variant="light"
+                        size={38}
+                        radius={13}
+                        aria-label={t("steer")}
+                        disabled={problem !== null}
+                      >
+                        <IconArrowUp size={20} stroke={1.8} />
+                      </ActionIcon>
+                    </Tooltip>
+                  </DisabledReason>
+                </SendParts>
               )}
               <StopButton onStop={onStop} />
             </>
           ) : (
-            <DisabledReason
-              reason={blocked ? (unavailable ?? t("unavailable")) : empty ? t("empty") : problem}
-            >
-              <ActionIcon
-                type="submit"
-                size={38}
-                radius={13}
-                aria-label={t("send")}
-                disabled={blocked || empty || problem !== null}
+            <SendParts onNewTopic={sendApart}>
+              <DisabledReason
+                reason={blocked ? (unavailable ?? t("unavailable")) : empty ? t("empty") : problem}
               >
-                <IconArrowUp size={20} stroke={1.8} />
-              </ActionIcon>
-            </DisabledReason>
+                <ActionIcon
+                  type="submit"
+                  size={38}
+                  radius={13}
+                  aria-label={t("send")}
+                  disabled={blocked || empty || problem !== null}
+                >
+                  <IconArrowUp size={20} stroke={1.8} />
+                </ActionIcon>
+              </DisabledReason>
+            </SendParts>
           )}
         </div>
         {!canSend && (
@@ -678,6 +683,40 @@ export function Composer({
         />
       </FormModal>
       <ModelPicker place={place} />
+    </div>
+  );
+}
+
+/** The send button, and beside it the other way to send, when there is one. */
+function SendParts({
+  variant = "filled",
+  onNewTopic,
+  children,
+}: {
+  variant?: "filled" | "light";
+  onNewTopic?: () => void;
+  children: ReactNode;
+}) {
+  const t = useTranslations("composer");
+  const [open, setOpen] = useState(false);
+  if (!onNewTopic) return children;
+  return (
+    <div className="send-parts" data-variant={variant}>
+      {children}
+      <Menu position="top-end" withinPortal opened={open} onChange={setOpen}>
+        <Tooltip label={t("sendMore")} disabled={open}>
+          <Menu.Target>
+            <ActionIcon variant={variant} size={38} radius={13} aria-label={t("sendMore")}>
+              <IconChevronDown size={16} stroke={1.8} aria-hidden="true" />
+            </ActionIcon>
+          </Menu.Target>
+        </Tooltip>
+        <Menu.Dropdown>
+          <Menu.Item leftSection={<IconMessagePlus size={16} aria-hidden="true" />} onClick={onNewTopic}>
+            {t("sendApart")}
+          </Menu.Item>
+        </Menu.Dropdown>
+      </Menu>
     </div>
   );
 }

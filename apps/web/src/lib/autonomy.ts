@@ -8,7 +8,7 @@ export type AutonomyMode = components["schemas"]["AutonomyMode"];
 export const MODES = ["careful", "free_for_admins", "free"] as const satisfies readonly AutonomyMode[];
 
 /** What asks even where Bragnan is free, each with its own switch. */
-export const ALWAYS_ASKS = ["pay", "reveal", "erase", "outside"] as const;
+export const ALWAYS_ASKS = ["pay", "reveal", "erase", "outside", "open"] as const;
 
 export type AlwaysAsks = (typeof ALWAYS_ASKS)[number];
 

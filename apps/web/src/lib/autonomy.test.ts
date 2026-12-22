@@ -8,6 +8,7 @@ const settings = (over: Partial<AutonomySettings> = {}): AutonomySettings => ({
   ask_reveal: true,
   ask_erase: true,
   ask_outside: true,
+  ask_open: true,
   ...over,
 });
 
