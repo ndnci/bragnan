@@ -1053,8 +1053,8 @@ pub async fn start_mcp(db: &Db, scope: Scope) -> Result<Run, Error> {
 }
 
 /// Worker: a run that reads something by itself, already running, in an archived conversation:
-/// `import`, one piece of an import (ADR-0056), or `learning`, a finished request (ADR-0095). Activity
-/// lists it like any run.
+/// `import`, one piece of an import (ADR-0056), `learning`, a finished request (ADR-0095), or
+/// `system`, an app draft before it is published (ADR-0115). Activity lists it like any run.
 pub async fn start_reading(
     db: &Db,
     scope: Scope,

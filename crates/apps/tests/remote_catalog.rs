@@ -193,7 +193,7 @@ async fn publishing_is_signed_by_the_instance_and_reviewed() {
     let publisher = package::generate_key().unwrap().0;
     let bytes = package("org.example.notes", "1.0.0", &["writing"], &publisher);
     let p = catalog
-        .publish(&signer, &bytes, "Notes for the reviewers")
+        .publish(&signer, &bytes, "Notes for the reviewers", None)
         .await
         .unwrap();
     assert_eq!(
@@ -228,7 +228,7 @@ async fn publishing_is_signed_by_the_instance_and_reviewed() {
         sign: &forge,
     };
     assert!(matches!(
-        catalog.publish(&forged, &bytes, "").await.unwrap_err(),
+        catalog.publish(&forged, &bytes, "", None).await.unwrap_err(),
         RemoteError::Refused(_)
     ));
     let unsigned = {
@@ -251,7 +251,7 @@ async fn publishing_is_signed_by_the_instance_and_reviewed() {
         std::fs::remove_dir_all(dir).unwrap();
         b
     };
-    let err = catalog.publish(&signer, &unsigned, "").await.unwrap_err();
+    let err = catalog.publish(&signer, &unsigned, "", None).await.unwrap_err();
     assert!(
         matches!(&err, RemoteError::Refused(r) if r.contains("signed")),
         "{err:?}"

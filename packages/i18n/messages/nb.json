@@ -1360,6 +1360,11 @@
       "already_requested": "Du har allerede bedt om denne appen.",
       "up_to_date": "Denne appen er allerede oppdatert.",
       "not_publishable": "Dette utkastet kan ikke publiseres ennå: det trenger en README, minst én kategori og Bragnan-versjonene den passer for.",
+      "review_needed": "Gå gjennom sikkerheten til denne appen først.",
+      "review_running": "Sikkerhetsgjennomgangen er ikke ferdig.",
+      "review_failed": "Sikkerhetsgjennomgangen kunne ikke fullføres. Start den på nytt.",
+      "review_critical": "Sikkerhetsgjennomgangen fant et kritisk problem: fiks det, bygg appen og gjennomgå den på nytt.",
+      "holds_secrets": "Noen linjer ser ut som hemmeligheter: fjern dem først.",
       "catalog_unreachable": "Katalogen kan ikke nås. Prøv igjen om et øyeblikk.",
       "catalog_too_large": "Katalogen sendte mer enn denne instansen aksepterer.",
       "catalog_invalid_response": "Katalogen sendte et svar som denne instansen ikke forstår.",
@@ -6022,7 +6027,62 @@
     "publishSent": "{name} ble sendt til katalogens anmeldere.",
     "modalTitle": "En app Bragnan skrev for deg",
     "license": "Lisens",
-    "licenseHint": "Hva andre kan gjøre med den."
+    "licenseHint": "Hva andre kan gjøre med den.",
+    "review": {
+      "title": "Sikkerhetsgjennomgang",
+      "intro": "Assistentens modell leser filene i appen før den sendes til katalogen, og sier hva som kan skade de som installerer den. Katalogens gjennomgangspersoner mottar det den fant.",
+      "start": "Start gjennomgangen",
+      "again": "Gjennomgå på nytt",
+      "cost": "Den bruker assistentens modell, som en forespørsel.",
+      "running": "Leser filene. Dette tar noen minutter: du kan forlate denne siden og komme tilbake.",
+      "clean": "{files, plural, one {# fil} other {# filer}} lest {when}: ingenting å rapportere.",
+      "read": "{files, plural, one {# fil} other {# filer}} lest {when}.",
+      "where": "{path}, linje {line}",
+      "criticalTitle": "Denne appen kan ikke publiseres slik den er",
+      "criticalBody": "Be assistenten din om å fikse det som er merket som kritisk og bygge appen på nytt, og gjennomgå den så på nytt.",
+      "failedTitle": "Gjennomgangen kunne ikke fullføres",
+      "problems": {
+        "no_model": "Ingen modell er tilgjengelig. Velg en i Modeller, og start deretter gjennomgangen på nytt.",
+        "model_without_tools": "Den valgte modellen kan ikke rapportere hva den finner. Velg en annen i Modeller, og start deretter gjennomgangen på nytt.",
+        "budget": "En forbruksgrense ble nådd. Øk den, eller vent til den starter igjen.",
+        "cancelled": "Gjennomgangen ble stoppet.",
+        "no_answer": "Modellen ga ikke noe resultat. Start gjennomgangen på nytt, eller velg en annen modell.",
+        "interrupted": "Gjennomgangen ble avbrutt. Start den på nytt.",
+        "failed": "Noe gikk galt. Start gjennomgangen på nytt."
+      },
+      "blocked": {
+        "needed": "Sikkerheten har ikke blitt gjennomgått ennå.",
+        "running": "Sikkerhetsgjennomgangen er ikke ferdig.",
+        "failed": "Sikkerhetsgjennomgangen kunne ikke fullføres. Start den på nytt.",
+        "critical": "Sikkerhetsgjennomgangen fant et kritisk problem: det må fikses først."
+      },
+      "severity": {
+        "critical": "Kritisk",
+        "high": "Høy",
+        "medium": "Middels",
+        "low": "Lav"
+      },
+      "severityInfo": {
+        "critical": "Appen vil skade de som installerer den. Den kan ikke publiseres før dette er fikset.",
+        "high": "Noen kan utnytte det. Bedre å fikse før publisering.",
+        "medium": "En risiko som krever oppmerksomhet.",
+        "low": "En detalj verdt å fikse."
+      },
+      "topics": {
+        "permissions": "Tillatelser",
+        "network": "Data sendt andre steder",
+        "secrets": "Nøkler og passord",
+        "hidden": "Skjult kode",
+        "instructions": "Ordre gitt til en assistent",
+        "injection": "Usikker bruk av det noen skrev",
+        "other": "Annet"
+      },
+      "codes": {
+        "hidden_characters": "Usynlige tegn, eller tegn som endrer rekkefølgen koden vises i.",
+        "packed_code": "Kode skrevet på én veldig lang linje, som ingen kan lese.",
+        "unused_host": "Appen ber om å nå {value}, men ingen av filene bruker denne adressen."
+      }
+    }
   },
   "demo": {
     "badge": "Demo",

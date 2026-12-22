@@ -1360,6 +1360,11 @@
       "already_requested": "您已请求过此应用。",
       "up_to_date": "此应用已是最新版本。",
       "not_publishable": "此草稿尚无法发布：它需要 README、至少一个类别以及适用的 Bragnan 版本。",
+      "review_needed": "请先审查此应用的安全性。",
+      "review_running": "安全审查尚未完成。",
+      "review_failed": "安全审查未能完成，请重新开始。",
+      "review_critical": "安全审查发现严重问题：请修复、构建应用并重新审查。",
+      "holds_secrets": "某些行看起来像机密信息：请先移除它们。",
       "catalog_unreachable": "无法访问目录。请稍后再试。",
       "catalog_too_large": "目录发送的内容超出了此实例的接受范围。",
       "catalog_invalid_response": "目录发送了此实例无法理解的应答。",
@@ -6022,7 +6027,62 @@
     "publishSent": "{name} 已发送给目录审核人员。",
     "modalTitle": "Bragnan 为您编写的应用",
     "license": "许可证",
-    "licenseHint": "他人可对内容进行的操作。"
+    "licenseHint": "他人可对内容进行的操作。",
+    "review": {
+      "title": "安全审查",
+      "intro": "您的助手模型会在应用发送到目录前读取其文件，并指出可能对安装者造成危害的内容。目录审查员会收到其发现。",
+      "start": "开始审查",
+      "again": "重新审查",
+      "cost": "这会使用您的助手模型，如同一次请求。",
+      "running": "正在读取文件。这需要几分钟：您可以离开此页面稍后再回来。",
+      "clean": "{when}读取了 {files, plural, one {# 个文件} other {# 个文件}}：没有发现问题。",
+      "read": "{when}读取了 {files, plural, one {# 个文件} other {# 个文件}}。",
+      "where": "{path}，第 {line} 行",
+      "criticalTitle": "此应用无法按现状发布",
+      "criticalBody": "请让您的助手修复标记为严重的问题，重新构建应用，然后再次审查。",
+      "failedTitle": "审查未能完成",
+      "problems": {
+        "no_model": "没有可用的模型。请在“模型”中选择一个，然后重新开始审查。",
+        "model_without_tools": "所选模型无法报告其发现。请在“模型”中选择另一个，然后重新开始审查。",
+        "budget": "已达到支出限制。请提高限制，或等待其重新开始。",
+        "cancelled": "审查已停止。",
+        "no_answer": "模型未给出结果。请重新开始审查，或选择另一个模型。",
+        "interrupted": "审查被中断。请重新开始。",
+        "failed": "出现错误。请重新开始审查。"
+      },
+      "blocked": {
+        "needed": "其安全性尚未经过审查。",
+        "running": "安全审查尚未完成。",
+        "failed": "安全审查未能完成。请重新开始。",
+        "critical": "安全审查发现严重问题：必须先修复。"
+      },
+      "severity": {
+        "critical": "严重",
+        "high": "高",
+        "medium": "中",
+        "low": "低"
+      },
+      "severityInfo": {
+        "critical": "此应用会危害安装者。在修复之前无法发布。",
+        "high": "有人可能利用此问题。最好在发布前修复。",
+        "medium": "需要谨慎对待的风险。",
+        "low": "值得修复的细节。"
+      },
+      "topics": {
+        "permissions": "权限",
+        "network": "发送到别处的数据",
+        "secrets": "密钥和密码",
+        "hidden": "隐藏代码",
+        "instructions": "给助手的指令",
+        "injection": "不安全地使用用户输入",
+        "other": "其他"
+      },
+      "codes": {
+        "hidden_characters": "不可见字符，或改变代码显示顺序的字符。",
+        "packed_code": "代码写在一行非常长的行上，无人能阅读。",
+        "unused_host": "应用请求访问 {value}，但其文件中没有使用此地址。"
+      }
+    }
   },
   "demo": {
     "badge": "演示",

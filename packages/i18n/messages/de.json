@@ -1360,6 +1360,11 @@
       "already_requested": "Du hast diese App schon angefragt.",
       "up_to_date": "Diese App ist schon auf dem neuesten Stand.",
       "not_publishable": "Dieser Entwurf kann noch nicht veröffentlicht werden: Er braucht ein README, mindestens eine Kategorie und die passenden Bragnan-Versionen.",
+      "review_needed": "Überprüfe zuerst die Sicherheit dieser App.",
+      "review_running": "Die Sicherheitsüberprüfung ist noch nicht abgeschlossen.",
+      "review_failed": "Die Sicherheitsüberprüfung konnte nicht abgeschlossen werden. Starte sie erneut.",
+      "review_critical": "Die Sicherheitsüberprüfung hat ein kritisches Problem gefunden: Behebe es, erstelle die App neu und überprüfe sie erneut.",
+      "holds_secrets": "Einige Zeilen sehen nach Geheimnissen aus: Entferne sie zuerst.",
       "catalog_unreachable": "Der Katalog ist nicht erreichbar. Versuche es in einem Moment erneut.",
       "catalog_too_large": "Der Katalog hat mehr gesendet, als diese Instanz akzeptiert.",
       "catalog_invalid_response": "Der Katalog hat eine Antwort gesendet, die diese Instanz nicht versteht.",
@@ -6022,7 +6027,62 @@
     "publishSent": "{name} wurde an die Prüfer des Katalogs gesendet.",
     "modalTitle": "Eine App, die Bragnan für dich geschrieben hat",
     "license": "Lizenz",
-    "licenseHint": "Was andere damit machen dürfen."
+    "licenseHint": "Was andere damit machen dürfen.",
+    "review": {
+      "title": "Sicherheitsüberprüfung",
+      "intro": "Das Modell deines Assistenten liest die Dateien der App, bevor sie an den Katalog gesendet wird, und sagt, was den Personen schaden könnte, die sie installieren. Die Prüfer des Katalogs erhalten, was es gefunden hat.",
+      "start": "Überprüfung starten",
+      "again": "Erneut überprüfen",
+      "cost": "Es verwendet das Modell deines Assistenten, wie eine Anfrage.",
+      "running": "Die Dateien werden gelesen. Dies dauert einige Minuten: Du kannst diese Seite verlassen und später zurückkommen.",
+      "clean": "{files, plural, one {# Datei} other {# Dateien}} {when} gelesen: nichts zu melden.",
+      "read": "{files, plural, one {# Datei} other {# Dateien}} {when} gelesen.",
+      "where": "{path}, Zeile {line}",
+      "criticalTitle": "Diese App kann so nicht veröffentlicht werden",
+      "criticalBody": "Bitte deinen Assistenten, das als kritisch Markierte zu beheben und die App neu zu erstellen, und überprüfe sie dann erneut.",
+      "failedTitle": "Die Überprüfung konnte nicht abgeschlossen werden",
+      "problems": {
+        "no_model": "Kein Modell verfügbar. Wähle eines unter Modelle aus und starte die Überprüfung erneut.",
+        "model_without_tools": "Das ausgewählte Modell kann seine Ergebnisse nicht melden. Wähle ein anderes unter Modelle aus und starte die Überprüfung erneut.",
+        "budget": "Ein Ausgabenlimit wurde erreicht. Erhöhe es oder warte, bis es wieder startet.",
+        "cancelled": "Die Überprüfung wurde abgebrochen.",
+        "no_answer": "Das Modell hat kein Ergebnis geliefert. Starte die Überprüfung erneut oder wähle ein anderes Modell.",
+        "interrupted": "Die Überprüfung wurde unterbrochen. Starte sie erneut.",
+        "failed": "Etwas ist schiefgelaufen. Starte die Überprüfung erneut."
+      },
+      "blocked": {
+        "needed": "Die Sicherheit wurde noch nicht überprüft.",
+        "running": "Die Sicherheitsüberprüfung ist noch nicht abgeschlossen.",
+        "failed": "Die Sicherheitsüberprüfung konnte nicht abgeschlossen werden. Starte sie erneut.",
+        "critical": "Die Sicherheitsüberprüfung hat ein kritisches Problem gefunden: Es muss zuerst behoben werden."
+      },
+      "severity": {
+        "critical": "Kritisch",
+        "high": "Hoch",
+        "medium": "Mittel",
+        "low": "Niedrig"
+      },
+      "severityInfo": {
+        "critical": "Die App würde den Personen schaden, die sie installieren. Sie kann nicht veröffentlicht werden, bis dies behoben ist.",
+        "high": "Jemand könnte dies ausnutzen. Besser vor der Veröffentlichung beheben.",
+        "medium": "Ein Risiko, das Aufmerksamkeit erfordert.",
+        "low": "Ein Detail, das es wert ist, behoben zu werden."
+      },
+      "topics": {
+        "permissions": "Berechtigungen",
+        "network": "Daten, die woandershin gesendet werden",
+        "secrets": "Schlüssel und Passwörter",
+        "hidden": "Versteckter Code",
+        "instructions": "Anweisungen an einen Assistenten",
+        "injection": "Unsicherer Umgang mit Benutzereingaben",
+        "other": "Sonstiges"
+      },
+      "codes": {
+        "hidden_characters": "Unsichtbare Zeichen oder Zeichen, die die Reihenfolge ändern, in der der Code angezeigt wird.",
+        "packed_code": "Code, der in einer sehr langen Zeile geschrieben ist, die niemand lesen kann.",
+        "unused_host": "Die App fordert den Zugriff auf {value}, aber keine ihrer Dateien verwendet diese Adresse."
+      }
+    }
   },
   "demo": {
     "badge": "Demo",

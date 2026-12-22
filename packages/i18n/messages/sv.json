@@ -1360,6 +1360,11 @@
       "already_requested": "Du har redan begärt denna app.",
       "up_to_date": "Denna app är redan uppdaterad.",
       "not_publishable": "Detta utkast kan inte publiceras än: det behöver en README, minst en kategori och de Bragnan-versioner det passar.",
+      "review_needed": "Granska säkerheten för denna app först.",
+      "review_running": "Säkerhetsgranskningen är inte klar.",
+      "review_failed": "Säkerhetsgranskningen kunde inte slutföras. Starta den igen.",
+      "review_critical": "Säkerhetsgranskningen hittade ett kritiskt problem: åtgärda det, bygg appen och granska den igen.",
+      "holds_secrets": "Vissa rader ser ut som hemligheter: ta bort dem först.",
       "catalog_unreachable": "Katalogen kan inte nås. Försök igen om en stund.",
       "catalog_too_large": "Katalogen skickade mer än denna instans accepterar.",
       "catalog_invalid_response": "Katalogen skickade ett svar som denna instans inte förstår.",
@@ -6022,7 +6027,62 @@
     "publishSent": "{name} skickades till katalogens granskare.",
     "modalTitle": "En app Bragnan skrev åt dig",
     "license": "Licens",
-    "licenseHint": "Vad andra får göra med den."
+    "licenseHint": "Vad andra får göra med den.",
+    "review": {
+      "title": "Säkerhetsgranskning",
+      "intro": "Din assistents modell läser appens filer innan den skickas till katalogen och berättar vad som kan skada de som installerar den. Katalogens granskare får vad den hittar.",
+      "start": "Starta granskningen",
+      "again": "Granska igen",
+      "cost": "Det använder din assistents modell, som en förfrågan.",
+      "running": "Läser filerna. Detta tar några minuter: du kan lämna denna sida och komma tillbaka.",
+      "clean": "{files, plural, one {# fil läst} other {# filer lästa}} {when}: inget att rapportera.",
+      "read": "{files, plural, one {# fil läst} other {# filer lästa}} {when}.",
+      "where": "{path}, rad {line}",
+      "criticalTitle": "Denna app kan inte publiceras som den är",
+      "criticalBody": "Be din assistent att åtgärda det som är markerat som kritiskt och bygga appen igen, granska den sedan igen.",
+      "failedTitle": "Granskningen kunde inte slutföras",
+      "problems": {
+        "no_model": "Ingen modell är tillgänglig. Välj en i Modeller och starta sedan granskningen igen.",
+        "model_without_tools": "Den valda modellen kan inte rapportera vad den hittar. Välj en annan i Modeller och starta sedan granskningen igen.",
+        "budget": "En utgiftsgräns nåddes. Höj den, eller vänta tills den startar igen.",
+        "cancelled": "Granskningen stoppades.",
+        "no_answer": "Modellen gav inget resultat. Starta granskningen igen, eller välj en annan modell.",
+        "interrupted": "Granskningen avbröts. Starta den igen.",
+        "failed": "Något gick fel. Starta granskningen igen."
+      },
+      "blocked": {
+        "needed": "Dess säkerhet har inte granskats ännu.",
+        "running": "Säkerhetsgranskningen är inte klar.",
+        "failed": "Säkerhetsgranskningen kunde inte slutföras. Starta den igen.",
+        "critical": "Säkerhetsgranskningen hittade ett kritiskt problem: det måste åtgärdas först."
+      },
+      "severity": {
+        "critical": "Kritisk",
+        "high": "Hög",
+        "medium": "Medel",
+        "low": "Låg"
+      },
+      "severityInfo": {
+        "critical": "Appen skulle skada de som installerar den. Den kan inte publiceras förrän detta är åtgärdat.",
+        "high": "Någon skulle kunna utnyttja det. Bäst att åtgärda före publicering.",
+        "medium": "En risk som kräver försiktighet.",
+        "low": "En detalj värd att åtgärda."
+      },
+      "topics": {
+        "permissions": "Behörigheter",
+        "network": "Data skickat någon annanstans",
+        "secrets": "Nycklar och lösenord",
+        "hidden": "Dold kod",
+        "instructions": "Order som ges till en assistent",
+        "injection": "Osäker användning av vad någon skrev",
+        "other": "Annat"
+      },
+      "codes": {
+        "hidden_characters": "Osynliga tecken, eller tecken som ändrar ordningen koden visas i.",
+        "packed_code": "Kod skriven på en mycket lång rad, som ingen kan läsa.",
+        "unused_host": "Appen begär att nå {value}, men ingen av dess filer använder denna adress."
+      }
+    }
   },
   "demo": {
     "badge": "Demo",

@@ -496,12 +496,16 @@ impl Catalog<'_> {
         signer: &InstanceSigner<'_>,
         package: &[u8],
         notes: &str,
+        review: Option<&serde_json::Value>,
     ) -> Result<Publication, RemoteError> {
-        let body = serde_json::to_vec(&serde_json::json!({
+        let mut body = serde_json::json!({
             "package": STANDARD.encode(package),
             "notes": notes,
-        }))
-        .map_err(|_| RemoteError::InvalidResponse)?;
+        });
+        if let Some(review) = review {
+            body["review"] = review.clone();
+        }
+        let body = serde_json::to_vec(&body).map_err(|_| RemoteError::InvalidResponse)?;
         let p: Publication = self
             .json(
                 reqwest::Method::POST,

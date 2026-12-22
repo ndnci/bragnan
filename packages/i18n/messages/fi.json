@@ -1360,6 +1360,11 @@
       "already_requested": "Olet jo pyytänyt tätä sovellusta.",
       "up_to_date": "Tämä sovellus on jo ajan tasalla.",
       "not_publishable": "Tätä luonnosta ei voi vielä julkaista: se tarvitsee README-tiedoston, vähintään yhden luokan ja Bragnan-versiot, joihin se sopii.",
+      "review_needed": "Tarkista ensin tämän sovelluksen turvallisuus.",
+      "review_running": "Turvallisuustarkistus ei ole valmis.",
+      "review_failed": "Turvallisuustarkistusta ei voitu suorittaa loppuun. Aloita se uudelleen.",
+      "review_critical": "Turvallisuustarkistus löysi kriittisen ongelman: korjaa se, rakenna sovellus ja tarkista se uudelleen.",
+      "holds_secrets": "Jotkin rivit näyttävät salaisuuksilta: poista ne ensin.",
       "catalog_unreachable": "Luetteloon ei saada yhteyttä. Yritä uudelleen hetken kuluttua.",
       "catalog_too_large": "Luettelo lähetti enemmän kuin tämä instanssi hyväksyy.",
       "catalog_invalid_response": "Luettelo lähetti vastauksen, jota tämä instanssi ei ymmärrä.",
@@ -6022,7 +6027,62 @@
     "publishSent": "{name} lähetettiin luettelon arvioijille.",
     "modalTitle": "Sovellus, jonka Bragnan kirjoitti sinulle",
     "license": "Lisenssi",
-    "licenseHint": "Mitä muut saavat sillä tehdä."
+    "licenseHint": "Mitä muut saavat sillä tehdä.",
+    "review": {
+      "title": "Turvallisuustarkistus",
+      "intro": "Avustajasi malli lukee sovelluksen tiedostot ennen kuin se lähetetään luetteloon, ja kertoo, mikä voisi vahingoittaa sen asentajia. Luettelon tarkistajat saavat tiedon sen löydöksistä.",
+      "start": "Aloita tarkistus",
+      "again": "Tarkista uudelleen",
+      "cost": "Se käyttää avustajasi mallia, kuten pyyntö.",
+      "running": "Luetaan tiedostoja. Tämä kestää muutaman minuutin: voit poistua tältä sivulta ja palata myöhemmin.",
+      "clean": "{files, plural, one {# tiedosto} other {# tiedostoa}} luettu {when}: ei raportoitavaa.",
+      "read": "{files, plural, one {# tiedosto} other {# tiedostoa}} luettu {when}.",
+      "where": "{path}, rivi {line}",
+      "criticalTitle": "Tätä sovellusta ei voi julkaista sellaisenaan",
+      "criticalBody": "Pyydä avustajaasi korjaamaan kriittiseksi merkityt kohdat ja rakentamaan sovellus uudelleen, ja tarkista se sitten uudelleen.",
+      "failedTitle": "Tarkistusta ei voitu suorittaa loppuun",
+      "problems": {
+        "no_model": "Mallia ei ole saatavilla. Valitse yksi malleista ja aloita tarkistus uudelleen.",
+        "model_without_tools": "Valittu malli ei voi raportoida löydöksistään. Valitse toinen malli ja aloita tarkistus uudelleen.",
+        "budget": "Kulutusraja saavutettiin. Nosta sitä tai odota, kunnes se alkaa uudelleen.",
+        "cancelled": "Tarkistus pysäytettiin.",
+        "no_answer": "Malli ei antanut tulosta. Aloita tarkistus uudelleen tai valitse toinen malli.",
+        "interrupted": "Tarkistus keskeytettiin. Aloita se uudelleen.",
+        "failed": "Jotain meni pieleen. Aloita tarkistus uudelleen."
+      },
+      "blocked": {
+        "needed": "Sen turvallisuutta ei ole vielä tarkistettu.",
+        "running": "Turvallisuustarkistus ei ole valmis.",
+        "failed": "Turvallisuustarkistusta ei voitu suorittaa loppuun. Aloita se uudelleen.",
+        "critical": "Turvallisuustarkistus löysi kriittisen ongelman: se on korjattava ensin."
+      },
+      "severity": {
+        "critical": "Kriittinen",
+        "high": "Korkea",
+        "medium": "Keskitaso",
+        "low": "Matala"
+      },
+      "severityInfo": {
+        "critical": "Sovellus vahingoittaisi sen asentajia. Sitä ei voida julkaista ennen kuin tämä on korjattu.",
+        "high": "Joku voisi hyödyntää sitä. Parempi korjata ennen julkaisua.",
+        "medium": "Riski, joka vaatii huomiota.",
+        "low": "Yksityiskohta, joka kannattaa korjata."
+      },
+      "topics": {
+        "permissions": "Käyttöoikeudet",
+        "network": "Tietoja lähetetään muualle",
+        "secrets": "Avaimet ja salasanat",
+        "hidden": "Piilotettu koodi",
+        "instructions": "Avustajalle annetut käskyt",
+        "injection": "Jonkun kirjoittaman turvaton käyttö",
+        "other": "Muu"
+      },
+      "codes": {
+        "hidden_characters": "Näkymättömiä merkkejä tai merkkejä, jotka muuttavat koodin näyttöjärjestystä.",
+        "packed_code": "Koodi kirjoitettu yhdelle erittäin pitkälle riville, jota kukaan ei voi lukea.",
+        "unused_host": "Sovellus pyytää pääsyä osoitteeseen {value}, mutta mikään sen tiedostoista ei käytä tätä osoitetta."
+      }
+    }
   },
   "demo": {
     "badge": "Demo",

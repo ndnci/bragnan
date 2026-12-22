@@ -21,7 +21,9 @@ person asks for it (topic `rust`).
    with its permissions; it is installed for them alone, as a draft version.
 4. `app_draft_publish`: only when the person explicitly asks to publish it. They approve it, the
    package is signed with this instance's key and sent to the app catalog, whose reviewers
-   accept or refuse it; the person is told. Never publish on your own initiative.
+   accept or refuse it; the person is told. Never publish on your own initiative. Its security is
+   reviewed first: the first call starts the review, `app_draft_read` shows what it found, and
+   something critical has to be fixed and built again before it can be published.
 
 Never put a secret (API key, password, token) or the person's private data in an app: a draft
 whose lines look like secrets cannot be published. An app that needs a key declares it in

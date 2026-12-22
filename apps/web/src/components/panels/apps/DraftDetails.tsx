@@ -21,6 +21,7 @@ import { Card, Empty, PanelSkeleton, useNotify } from "../ui";
 import { LicenseSelect } from "../../LicenseSelect";
 import { Select } from "../../Select";
 import { DraftGithub } from "./DraftGithub";
+import { DraftReview, reviewBlocks } from "./DraftReview";
 import { PermissionReview } from "./PermissionReview";
 
 /**
@@ -143,6 +144,11 @@ export function DraftDetails({
 
       <DraftGithub draft={d} />
       {d.build && <BuildCard draft={d} />}
+      {catalog && d.built && (
+        <Card id="draft-review" title={t("review.title")} intro={t("review.intro")}>
+          <DraftReview draft={d} />
+        </Card>
+      )}
       <FilesCard draft={d} />
 
       <PermissionReview
@@ -342,6 +348,8 @@ export function PublishModal({
   const [license, setLicense] = useState(draft.license ?? "");
   const [reviewed, setReviewed] = useState(false);
   const errs = fieldErrors(publish.error, useTranslations());
+  const blocked = reviewBlocks(draft);
+  const off = blocked ? t(`review.blocked.${blocked}`) : reviewed ? null : t("needsReviewed");
   return (
     <Modal
       opened
@@ -352,6 +360,11 @@ export function PublishModal({
     >
       <div className="flex flex-col gap-4">
         <p className="m-0 text-sm">{t("publishIntro")}</p>
+        <section className="flex flex-col gap-2" aria-label={t("review.title")}>
+          <span className="text-sm font-medium">{t("review.title")}</span>
+          <span className="text-xs text-muted">{t("review.intro")}</span>
+          <DraftReview draft={draft} />
+        </section>
         <LicenseSelect
           label={t("license")}
           description={t("licenseHint")}
@@ -377,9 +390,9 @@ export function PublishModal({
           <Button variant="default" onClick={onClose}>
             {tc("cancel")}
           </Button>
-          <DisabledReason reason={reviewed ? null : t("needsReviewed")}>
+          <DisabledReason reason={off}>
             <Button
-              disabled={!reviewed}
+              disabled={off !== null}
               loading={publish.isPending}
               onClick={() =>
                 publish.mutate(

@@ -48,6 +48,8 @@ pub struct Publication {
     pub status: String,
     pub reason: Option<String>,
     pub notes: String,
+    /// What the instance's security review found, for an app sent from a draft.
+    pub review: Option<Value>,
 }
 
 struct Shared {
@@ -379,6 +381,7 @@ async fn publish(State(s): State<Arc<Shared>>, uri: Uri, headers: HeaderMap, bod
             status: "pending".into(),
             reason: None,
             notes: v["notes"].as_str().unwrap_or_default().to_owned(),
+            review: v.get("review").cloned(),
         },
     );
     (

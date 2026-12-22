@@ -1727,6 +1727,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/apps/drafts/{id}/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["reviewAppDraft"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/apps/drafts/{id}/screenshots/{name}": {
         parameters: {
             query?: never;
@@ -8713,6 +8729,7 @@ export interface components {
             name?: string | null;
             /** @description What the app may do, as the person accepts it on install. */
             permissions: string[];
+            review?: components["schemas"]["AppDraftReview"] | null;
             /** Format: int32 */
             revision: number;
             /** @description Lines that look like secrets (`path:line`): the draft cannot be published while any is left. */
@@ -8750,9 +8767,40 @@ export interface components {
             content: string;
             path: string;
         };
+        AppDraftFinding: {
+            /** @description What Bragnan found by itself: `hidden_characters`, `packed_code` or `unused_host`. */
+            code?: string | null;
+            /** @description The explanation; for `unused_host`, the address. */
+            detail: string;
+            /** Format: int32 */
+            line?: number | null;
+            path?: string | null;
+            /** @description `critical`, `high`, `medium` or `low`. */
+            severity: string;
+            /** @description `permissions`, `network`, `secrets`, `hidden`, `instructions`, `injection` or `other`. */
+            topic: string;
+        };
         AppDraftInstall: {
             /** @description The permission list the person saw and accepted. */
             accepted_permissions: string[];
+        };
+        /** @description The security review of the current revision (ADR-0115). */
+        AppDraftReview: {
+            /** Format: date-time */
+            at: string;
+            /** @description Something critical was found: the draft cannot be published as it is. */
+            blocks: boolean;
+            /** @description Files read. */
+            files: number;
+            /** @description The most serious first. */
+            findings: components["schemas"]["AppDraftFinding"][];
+            /**
+             * @description Why it failed: `no_model`, `model_without_tools`, `budget`, `cancelled`, `no_answer`,
+             *     `interrupted` or `failed`.
+             */
+            problem?: string | null;
+            /** @description `running`, `done` or `failed`. */
+            state: string;
         };
         AppDraftSubmit: {
             /** @description The person confirmed they reviewed the app and want it published. */
@@ -20338,6 +20386,52 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    reviewAppDraft: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The security review runs; read the draft again to follow it */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppDraft"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };

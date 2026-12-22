@@ -16,6 +16,7 @@ use uuid::Uuid;
 
 use super::{Effect, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
 use crate::app_build::{self, Builder};
+use crate::app_review;
 
 pub const GUIDE: &str = "app_authoring_guide";
 pub const WRITE: &str = "app_draft_write";
@@ -264,7 +265,7 @@ static READ_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     name: READ,
     title: "Read app drafts",
     description: "Lists the person's app drafts (without draft_id), or shows one: its files (all, or the \
-                  `paths` asked for) and its last build.",
+                  `paths` asked for), its last build and its security review.",
     parameters: json!({
         "type": "object",
         "properties": {
@@ -325,6 +326,9 @@ impl Tool for Read {
             }
             if let Some(b) = &d.build {
                 out.push(format!("\n=== last build ===\n{}", report_text(b)));
+            }
+            if let Some(r) = &d.review {
+                out.push(format!("\n=== security review ===\n{}", app_review::text(r)));
             }
             Ok(ToolOutput {
                 content: out.join("\n"),

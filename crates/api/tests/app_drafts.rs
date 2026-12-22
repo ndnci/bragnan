@@ -11,6 +11,7 @@ use std::sync::Arc;
 use axum::{Router, body::Body};
 use bragnan_api::{AppState, router};
 use bragnan_apps::drafts::{self, BuildReport, Draft};
+use bragnan_apps::review::{self, Review, State};
 use bragnan_core::config::Config;
 use bragnan_db::testing::fresh_db;
 use bragnan_db::{Db, Scope, sqlx};
@@ -365,6 +366,12 @@ async fn drafts_are_private_installed_by_their_author_and_published_only_on_requ
     built(&i.db, bob_scope, &d4).await;
     let (s, _) = json_call(&i.app, submit(false)).await;
     assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+    // Nor before its security was reviewed (ADR-0115).
+    let (s, v) = json_call(&i.app, submit(true)).await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "{v}");
+    assert!(v.to_string().contains("review_needed"), "{v}");
+    let reviewed = Review::new(d4.revision, State::Done);
+    assert!(review::save(&i.db, bob_scope, id, &reviewed).await.unwrap());
     let (s, v) = json_call(&i.app, submit(true)).await;
     assert_eq!(s, StatusCode::CREATED, "{v}");
     assert_eq!(v["status"], "pending", "{v}");

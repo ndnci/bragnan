@@ -1360,6 +1360,11 @@
       "already_requested": "Bu uygulamayı zaten talep ettiniz.",
       "up_to_date": "Bu uygulama zaten güncel.",
       "not_publishable": "Bu taslak henüz yayınlanamaz: bir README, en az bir kategori ve uygun olduğu Bragnan sürümleri gerekiyor.",
+      "review_needed": "Önce bu uygulamanın güvenliğini inceleyin.",
+      "review_running": "Güvenlik incelemesi henüz bitmedi.",
+      "review_failed": "Güvenlik incelemesi tamamlanamadı. Yeniden başlatın.",
+      "review_critical": "Güvenlik incelemesi kritik bir sorun buldu: düzeltin, uygulamayı oluşturun ve tekrar inceleyin.",
+      "holds_secrets": "Bazı satırlar sır gibi görünüyor: önce bunları kaldırın.",
       "catalog_unreachable": "Kataloğa ulaşılamıyor. Birazdan tekrar deneyin.",
       "catalog_too_large": "Katalog, bu örneğin kabul ettiğinden daha fazlasını gönderdi.",
       "catalog_invalid_response": "Katalog, bu örneğin anlamadığı bir yanıt gönderdi.",
@@ -6022,7 +6027,62 @@
     "publishSent": "{name} katalog inceleyenlerine gönderildi.",
     "modalTitle": "Bragnan'ın sizin için yazdığı bir uygulama",
     "license": "Lisans",
-    "licenseHint": "Başkalarının onunla ne yapabileceği."
+    "licenseHint": "Başkalarının onunla ne yapabileceği.",
+    "review": {
+      "title": "Güvenlik incelemesi",
+      "intro": "Asistanınızın modeli, uygulama kataloğa gönderilmeden önce dosyalarını okur ve uygulamayı yükleyenlere zarar verebilecek şeyleri söyler. Katalog incelemecileri, modelin bulduklarını alır.",
+      "start": "İncelemeyi başlatın",
+      "again": "Tekrar inceleyin",
+      "cost": "Bir istek gibi asistanınızın modelini kullanır.",
+      "running": "Dosyalar okunuyor. Bu birkaç dakika sürebilir: bu sayfadan ayrılıp geri gelebilirsiniz.",
+      "clean": "{when} {files, plural, one {# dosya} other {# dosya}} okundu: bildirilecek bir şey yok.",
+      "read": "{when} {files, plural, one {# dosya} other {# dosya}} okundu.",
+      "where": "{path}, satır {line}",
+      "criticalTitle": "Bu uygulama olduğu gibi yayınlanamaz",
+      "criticalBody": "Asistanınızdan kritik olarak işaretlenenleri düzeltmesini ve uygulamayı yeniden oluşturmasını isteyin, ardından tekrar inceleyin.",
+      "failedTitle": "İnceleme tamamlanamadı",
+      "problems": {
+        "no_model": "Kullanılabilir model yok. Modeller'den birini seçin, ardından incelemeyi yeniden başlatın.",
+        "model_without_tools": "Seçilen model bulduklarını rapor edemiyor. Modeller'den başka birini seçin, ardından incelemeyi yeniden başlatın.",
+        "budget": "Harcama sınırına ulaşıldı. Sınırı yükseltin veya tekrar başlayana kadar bekleyin.",
+        "cancelled": "İnceleme durduruldu.",
+        "no_answer": "Model sonuç vermedi. İncelemeyi yeniden başlatın veya başka bir model seçin.",
+        "interrupted": "İnceleme kesintiye uğradı. Yeniden başlatın.",
+        "failed": "Bir şeyler ters gitti. İncelemeyi yeniden başlatın."
+      },
+      "blocked": {
+        "needed": "Güvenliği henüz incelenmedi.",
+        "running": "Güvenlik incelemesi bitmedi.",
+        "failed": "Güvenlik incelemesi tamamlanamadı. Yeniden başlatın.",
+        "critical": "Güvenlik incelemesi kritik bir sorun buldu: önce düzeltilmesi gerekiyor."
+      },
+      "severity": {
+        "critical": "Kritik",
+        "high": "Yüksek",
+        "medium": "Orta",
+        "low": "Düşük"
+      },
+      "severityInfo": {
+        "critical": "Uygulama, onu yükleyenlere zarar verir. Bu düzeltilene kadar yayınlanamaz.",
+        "high": "Birisi bundan faydalanabilir. Yayınlamadan önce düzeltilmesi daha iyi olur.",
+        "medium": "Dikkat edilmesi gereken bir risk.",
+        "low": "Düzeltmeye değer bir ayrıntı."
+      },
+      "topics": {
+        "permissions": "İzinler",
+        "network": "Başka yere gönderilen veriler",
+        "secrets": "Anahtarlar ve şifreler",
+        "hidden": "Gizli kod",
+        "instructions": "Bir asistana verilen emirler",
+        "injection": "Birinin yazdıklarının güvensiz kullanımı",
+        "other": "Diğer"
+      },
+      "codes": {
+        "hidden_characters": "Görünmez karakterler veya kodun görüntülenme sırasını değiştiren karakterler.",
+        "packed_code": "Kimsenin okuyamayacağı, çok uzun tek bir satıra yazılmış kod.",
+        "unused_host": "Uygulama {value} adresine ulaşmak istiyor ancak dosyalarından hiçbiri bu adresi kullanmıyor."
+      }
+    }
   },
   "demo": {
     "badge": "Demo",

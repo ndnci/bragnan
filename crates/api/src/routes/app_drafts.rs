@@ -9,10 +9,12 @@ use axum::{
     http::{HeaderMap, HeaderValue, StatusCode, header},
     response::IntoResponse,
 };
+use bragnan_agent::app_review;
 use bragnan_apps::{
     drafts::{self, BuildReport, Draft},
     package,
     publish::CheckStatus,
+    review::{Review, State as ReviewState},
 };
 use bragnan_core::{Error, ErrorKind};
 use serde::{Deserialize, Serialize};
@@ -54,6 +56,68 @@ pub struct BuildDto {
 }
 
 #[derive(Serialize, ToSchema)]
+#[schema(as = AppDraftFinding)]
+pub struct FindingDto {
+    /// `critical`, `high`, `medium` or `low`.
+    pub severity: String,
+    /// `permissions`, `network`, `secrets`, `hidden`, `instructions`, `injection` or `other`.
+    pub topic: String,
+    pub path: Option<String>,
+    pub line: Option<u32>,
+    /// What Bragnan found by itself: `hidden_characters`, `packed_code` or `unused_host`.
+    pub code: Option<String>,
+    /// The explanation; for `unused_host`, the address.
+    pub detail: String,
+}
+
+/// The security review of the current revision (ADR-0115).
+#[derive(Serialize, ToSchema)]
+#[schema(as = AppDraftReview)]
+pub struct ReviewDto {
+    /// `running`, `done` or `failed`.
+    pub state: String,
+    /// Why it failed: `no_model`, `model_without_tools`, `budget`, `cancelled`, `no_answer`,
+    /// `interrupted` or `failed`.
+    pub problem: Option<String>,
+    /// The most serious first.
+    pub findings: Vec<FindingDto>,
+    /// Files read.
+    pub files: usize,
+    /// Something critical was found: the draft cannot be published as it is.
+    pub blocks: bool,
+    #[serde(with = "time::serde::rfc3339")]
+    #[schema(value_type = String, format = DateTime)]
+    pub at: OffsetDateTime,
+}
+
+fn review_dto(r: &Review) -> ReviewDto {
+    ReviewDto {
+        state: match r.state {
+            ReviewState::Running => "running",
+            ReviewState::Done => "done",
+            ReviewState::Failed => "failed",
+        }
+        .into(),
+        problem: r.problem.clone(),
+        findings: r
+            .findings
+            .iter()
+            .map(|f| FindingDto {
+                severity: f.severity.as_str().into(),
+                topic: f.topic.as_str().into(),
+                path: f.path.clone(),
+                line: f.line,
+                code: f.code.clone(),
+                detail: f.detail.clone(),
+            })
+            .collect(),
+        files: r.files,
+        blocks: r.critical(),
+        at: r.at,
+    }
+}
+
+#[derive(Serialize, ToSchema)]
 #[schema(as = AppDraft)]
 pub struct DraftDto {
     pub id: Uuid,
@@ -75,6 +139,8 @@ pub struct DraftDto {
     pub built: bool,
     /// Lines that look like secrets (`path:line`): the draft cannot be published while any is left.
     pub secret_lines: Vec<String>,
+    /// The last security review, when it is of the current revision. Publishing needs one.
+    pub review: Option<ReviewDto>,
     pub submission_id: Option<Uuid>,
     #[serde(with = "time::serde::rfc3339")]
     #[schema(value_type = String, format = DateTime)]
@@ -160,6 +226,7 @@ fn draft_dto(d: &Draft) -> DraftDto {
         build: d.build.as_ref().map(build_dto),
         built: d.built(),
         secret_lines: drafts::secret_lines(d),
+        review: d.review.as_ref().map(review_dto),
         submission_id: d.submission_id,
         created_at: d.created_at,
         updated_at: d.updated_at,
@@ -212,6 +279,19 @@ pub async fn remove(
 ) -> ApiResult<StatusCode> {
     drafts::remove(&state.db, ctx.scope(), id).await?;
     Ok(StatusCode::NO_CONTENT)
+}
+
+#[utoipa::path(post, operation_id = "reviewAppDraft", path = "/api/v1/apps/drafts/{id}/review", tag = "apps",
+    params(("id" = Uuid, Path)),
+    responses((status = 202, body = DraftDto, description = "The security review runs; read the draft again to follow it"),
+              (status = 404, body = Problem), (status = 409, body = Problem), (status = 422, body = Problem)))]
+pub async fn review(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<(StatusCode, Json<DraftDto>)> {
+    let d = app_review::start(&state.db, ctx.scope(), id).await?;
+    Ok((StatusCode::ACCEPTED, Json(draft_dto(&d))))
 }
 
 #[derive(Deserialize, ToSchema)]

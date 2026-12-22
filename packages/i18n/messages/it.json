@@ -1360,6 +1360,11 @@
       "already_requested": "Hai già richiesto questa app.",
       "up_to_date": "Questa app è già aggiornata.",
       "not_publishable": "Questa bozza non può ancora essere pubblicata: servono un README, almeno una categoria e le versioni di Bragnan compatibili.",
+      "review_needed": "Prima, esamina la sicurezza di questa app.",
+      "review_running": "La revisione di sicurezza non è terminata.",
+      "review_failed": "Non è stato possibile completare la revisione di sicurezza. Avviala di nuovo.",
+      "review_critical": "La revisione di sicurezza ha trovato un problema critico: risolvilo, compila l'app e revisionala di nuovo.",
+      "holds_secrets": "Alcune righe sembrano segreti: rimuovile prima.",
       "catalog_unreachable": "Il catalogo non è raggiungibile. Riprova tra un momento.",
       "catalog_too_large": "Il catalogo ha inviato più di quanto questa istanza accetti.",
       "catalog_invalid_response": "Il catalogo ha inviato una risposta che questa istanza non comprende.",
@@ -6022,7 +6027,62 @@
     "publishSent": "{name} è stata inviata ai revisori del catalogo.",
     "modalTitle": "Un'app scritta per te da Bragnan",
     "license": "Licenza",
-    "licenseHint": "Cosa gli altri possono farne."
+    "licenseHint": "Cosa gli altri possono farne.",
+    "review": {
+      "title": "Revisione di sicurezza",
+      "intro": "Il modello del tuo assistente legge i file dell'app prima che venga inviata al catalogo e segnala cosa potrebbe danneggiare le persone che la installano. I revisori del catalogo ricevono ciò che ha trovato.",
+      "start": "Avvia la revisione",
+      "again": "Revisiona di nuovo",
+      "cost": "Utilizza il modello del tuo assistente, come una richiesta.",
+      "running": "Lettura dei file. Ci vogliono alcuni minuti: puoi lasciare questa pagina e tornare.",
+      "clean": "{files, plural, one {# file letto} other {# file letti}} {when}: nulla da segnalare.",
+      "read": "{files, plural, one {# file letto} other {# file letti}} {when}.",
+      "where": "{path}, riga {line}",
+      "criticalTitle": "Questa app non può essere pubblicata così com'è",
+      "criticalBody": "Chiedi al tuo assistente di risolvere ciò che è contrassegnato come critico e di compilare di nuovo l'app, poi revisionala ancora.",
+      "failedTitle": "Non è stato possibile completare la revisione",
+      "problems": {
+        "no_model": "Nessun modello disponibile. Scegline uno in Modelli, poi avvia di nuovo la revisione.",
+        "model_without_tools": "Il modello scelto non può segnalare ciò che trova. Scegline un altro in Modelli, poi avvia di nuovo la revisione.",
+        "budget": "È stato raggiunto un limite di spesa. Aumentalo o attendi che si riavvii.",
+        "cancelled": "La revisione è stata fermata.",
+        "no_answer": "Il modello non ha dato risultati. Avvia di nuovo la revisione o scegli un altro modello.",
+        "interrupted": "La revisione è stata interrotta. Avviala di nuovo.",
+        "failed": "Qualcosa è andato storto. Avvia di nuovo la revisione."
+      },
+      "blocked": {
+        "needed": "La sua sicurezza non è stata ancora revisionata.",
+        "running": "La revisione di sicurezza non è terminata.",
+        "failed": "Non è stato possibile completare la revisione di sicurezza. Avviala di nuovo.",
+        "critical": "La revisione di sicurezza ha trovato un problema critico: deve essere risolto prima."
+      },
+      "severity": {
+        "critical": "Critico",
+        "high": "Alto",
+        "medium": "Medio",
+        "low": "Basso"
+      },
+      "severityInfo": {
+        "critical": "L'app danneggerebbe le persone che la installano. Non può essere pubblicata finché non viene risolto.",
+        "high": "Qualcuno potrebbe approfittarne. Meglio risolverlo prima della pubblicazione.",
+        "medium": "Un rischio che richiede attenzione.",
+        "low": "Un dettaglio che vale la pena risolvere."
+      },
+      "topics": {
+        "permissions": "Autorizzazioni",
+        "network": "Dati inviati altrove",
+        "secrets": "Chiavi e password",
+        "hidden": "Codice nascosto",
+        "instructions": "Ordini impartiti a un assistente",
+        "injection": "Uso non sicuro di ciò che qualcuno ha digitato",
+        "other": "Altro"
+      },
+      "codes": {
+        "hidden_characters": "Caratteri invisibili o caratteri che cambiano l'ordine in cui viene mostrato il codice.",
+        "packed_code": "Codice scritto su una riga molto lunga, che nessuno può leggere.",
+        "unused_host": "L'app chiede di raggiungere {value}, ma nessuno dei suoi file utilizza questo indirizzo."
+      }
+    }
   },
   "demo": {
     "badge": "Demo",

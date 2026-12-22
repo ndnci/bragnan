@@ -1360,6 +1360,11 @@
       "already_requested": "You already asked for this app.",
       "up_to_date": "This app is already up to date.",
       "not_publishable": "This draft cannot be published yet: it needs a README, at least one category and the Bragnan versions it fits.",
+      "review_needed": "Review the security of this app first.",
+      "review_running": "The security review is not finished.",
+      "review_failed": "The security review could not be finished. Start it again.",
+      "review_critical": "The security review found a critical problem: fix it, build the app and review it again.",
+      "holds_secrets": "Some lines look like secrets: remove them first.",
       "catalog_unreachable": "The catalog cannot be reached. Try again in a moment.",
       "catalog_too_large": "The catalog sent more than this instance accepts.",
       "catalog_invalid_response": "The catalog sent an answer this instance does not understand.",
@@ -6022,7 +6027,62 @@
     "publishSent": "{name} was sent to the catalog's reviewers.",
     "modalTitle": "An app Bragnan wrote for you",
     "license": "License",
-    "licenseHint": "What others may do with it."
+    "licenseHint": "What others may do with it.",
+    "review": {
+      "title": "Security review",
+      "intro": "Your assistant's model reads the files of the app before it is sent to the catalog, and says what could harm the people who install it. The catalog's reviewers receive what it found.",
+      "start": "Start the review",
+      "again": "Review again",
+      "cost": "It uses your assistant's model, like a request.",
+      "running": "Reading the files. This takes a few minutes: you can leave this page and come back.",
+      "clean": "{files, plural, one {# file} other {# files}} read {when}: nothing to report.",
+      "read": "{files, plural, one {# file} other {# files}} read {when}.",
+      "where": "{path}, line {line}",
+      "criticalTitle": "This app cannot be published as it is",
+      "criticalBody": "Ask your assistant to fix what is marked as critical and to build the app again, then review it again.",
+      "failedTitle": "The review could not be finished",
+      "problems": {
+        "no_model": "No model is available. Choose one in Models, then start the review again.",
+        "model_without_tools": "The chosen model cannot report what it finds. Choose another one in Models, then start the review again.",
+        "budget": "A spending limit was reached. Raise it, or wait until it starts again.",
+        "cancelled": "The review was stopped.",
+        "no_answer": "The model gave no result. Start the review again, or choose another model.",
+        "interrupted": "The review was interrupted. Start it again.",
+        "failed": "Something went wrong. Start the review again."
+      },
+      "blocked": {
+        "needed": "Its security has not been reviewed yet.",
+        "running": "The security review is not finished.",
+        "failed": "The security review could not be finished. Start it again.",
+        "critical": "The security review found a critical problem: it has to be fixed first."
+      },
+      "severity": {
+        "critical": "Critical",
+        "high": "High",
+        "medium": "Medium",
+        "low": "Low"
+      },
+      "severityInfo": {
+        "critical": "The app would harm the people who install it. It cannot be published until this is fixed.",
+        "high": "Somebody could take advantage of it. Better fixed before publishing.",
+        "medium": "A risk that needs care.",
+        "low": "A detail worth fixing."
+      },
+      "topics": {
+        "permissions": "Permissions",
+        "network": "Data sent elsewhere",
+        "secrets": "Keys and passwords",
+        "hidden": "Hidden code",
+        "instructions": "Orders given to an assistant",
+        "injection": "Unsafe use of what someone typed",
+        "other": "Other"
+      },
+      "codes": {
+        "hidden_characters": "Invisible characters, or characters that change the order the code is shown in.",
+        "packed_code": "Code written on one very long line, which nobody can read.",
+        "unused_host": "The app asks to reach {value}, but none of its files uses this address."
+      }
+    }
   },
   "demo": {
     "badge": "Demo",
