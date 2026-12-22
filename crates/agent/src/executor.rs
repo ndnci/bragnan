@@ -59,7 +59,7 @@ use crate::policy::{self, Decision};
 use crate::protocol::{EventType, RunStatus, StepKind, StepStatus};
 use crate::providers::ProviderRow;
 use crate::reliability::{self, Reliability, Verdict};
-use crate::runs::{self, Outcome, Run, RunJob};
+use crate::runs::{self, Outcome, Run, RunJob, Unanswered};
 use crate::sandbox_features as features;
 use crate::script_grants;
 use crate::sign_ins;
@@ -261,16 +261,24 @@ async fn load_context(
             .fetch_one(&mut *tx)
             .await
             .map_err(db_err)?;
-    let messages = runs::messages(&mut tx, run.conversation_id, HISTORY_MESSAGES).await?;
+    let messages = runs::history(&mut tx, run, HISTORY_MESSAGES).await?;
+    let others = runs::unanswered(&mut tx, run).await?;
     let skills = crate::skills::index(&mut tx).await?;
     tx.commit().await.map_err(db_err)?;
     let mut whole = (messages.len() as i64) < HISTORY_MESSAGES;
 
-    // Messages written during this run (instructions sent while it works) reach the model through
-    // the run transcript; only the run's own input comes from the conversation.
+    // Requests work side by side: what another one is doing is not to be done here as well. Only one
+    // about the same topic is shown, for what it says.
+    let theirs = |m: &runs::Message| {
+        let of = m.run_id.filter(|_| m.role == "user")?;
+        others.get(&of).copied()
+    };
     let messages: Vec<_> = messages
         .into_iter()
-        .filter(|m| m.run_id != Some(run.id) || Some(m.id) == run.input_message_id)
+        .filter(|m| {
+            theirs(m) != Some(Unanswered::Working)
+                || (m.context_id.is_some() && m.context_id == recall.context_id)
+        })
         .collect();
     // Earlier messages about another topic stay out of the prompt (the context's memory brings
     // back what matters); the last few are always kept.
@@ -302,7 +310,20 @@ async fn load_context(
             break;
         }
         used += m.content.len();
-        let mut msg = ChatMessage::text(role, m.content.clone());
+        let said = match theirs(m) {
+            Some(Unanswered::Working) => format!(
+                "[Asked in another request, which is working on it: do not do it here.]\n{}\n[End of what the \
+                 other request was asked.]",
+                m.content
+            ),
+            Some(Unanswered::Stopped) => format!(
+                "[Asked before; the user stopped it: do not take it up unless they ask.]\n{}\n[End of what was \
+                 stopped.]",
+                m.content
+            ),
+            None => m.content.clone(),
+        };
+        let mut msg = ChatMessage::text(role, said);
         if !m.attachments.is_empty() {
             // Contents only for the message this run answers; earlier ones are named.
             let current = Some(m.id) == run.input_message_id;
@@ -2756,12 +2777,15 @@ impl AgentLoop<'_> {
         args: Value,
     ) -> Result<CallResult, JobError> {
         let registered = self.registry.get(name).cloned();
-        // A new call may only use a tool offered in this turn.
-        let tool = registered.clone().filter(|_| offered.contains(name));
         let title = registered.as_ref().map_or("Unknown action", |t| t.def().title);
         let step = steps::tool_step(self.db, self.scope, run.id, call_id, title, name)
             .await
             .map_err(retry)?;
+        // A new call may only use a tool offered in this turn. One made before the request waited (for
+        // an approval) was offered then: this turn may offer others.
+        let tool = registered
+            .clone()
+            .filter(|_| offered.contains(name) || step.status == StepStatus::WaitingUser);
         // Already finished in an earlier attempt: replay the stored result.
         if step.status.is_terminal() {
             return Ok(CallResult::Done(step.result.unwrap_or_else(|| {
