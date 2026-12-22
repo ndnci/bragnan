@@ -1454,10 +1454,12 @@
       },
       "remember": "Kom ihåg detta svar",
       "once": "Denna gång",
+      "site": "{site}, för denna begäran",
       "day": "I {$approvalHours} timmar",
       "always": "Alltid",
       "everyTime": "Kritiska åtgärder frågar varje gång.",
       "outsideContent": "Frågade eftersom denna begäran läste innehåll utifrån (en webbsida, ett e-postmeddelande, en annan tjänst), vilket kan försöka styra Bragnan.",
+      "unknownAddress": "Frågade eftersom denna begäran läste innehåll utifrån, och ingen gav den denna adress: varken du eller det den läste. En adress kan föra ut data.",
       "approve": "Tillåt",
       "deny": "Neka",
       "handover": {
@@ -8891,7 +8893,7 @@
         "warning": "En assistent kan ha fel eller bli vilseledd av vad den läser. Välj detta läge om alla här accepterar att Bragnan agerar innan de har tittat."
       }
     },
-    "keeps": "Den frågar fortfarande före betalning, användning av en hemlighet från valvet, permanent radering och utskick av något efter att ha läst utifrån. En administratör kan ändra den listan.",
+    "keeps": "Den frågar fortfarande innan den betalar, använder en hemlighet från valvet, raderar permanent, och efter att ha läst utifrån, innan den skickar ut något eller öppnar en adress som ingen gav den. En administratör kan ändra den listan.",
     "opens": "Den öppnar också internetåtkomst, webbläsaren och kodsandlådans verkstad, där servern har en sådan.",
     "later": "Allt som ett läge ställer in kan ändras senare i Administration, Autonomi.",
     "changes": {
@@ -8936,8 +8938,13 @@
       },
       "outside": {
         "label": "Skicka ut något efter att ha läst utifrån",
-        "help": "När en begäran har läst en webbsida, ett e-postmeddelande eller en fil från någon annan, frågar sändning, publicering och installation först: sådant innehåll kan försöka styra Bragnan.",
+        "help": "När en begäran har läst en webbsida, ett e-postmeddelande eller en fil från någon annan, frågar sändning, publicering och installation först: sådant innehåll kan försöka styra Bragnan. Att öppna en adress har en egen rad nedan.",
         "risk": "Utan detta kan en sida eller ett e-postmeddelande som styr Bragnan få den att skicka ut vad den vet, och ingen tillfrågas först."
+      },
+      "open": {
+        "label": "Öppnar en adress som ingen gav den, efter att ha läst utifrån",
+        "help": "När en begäran har läst något utifrån, öppnar Bragnan utan att fråga om de adresser du skrev och de den hittade i sina resultat. Den frågar om de den hittar på, och du kan acceptera en hel webbplats för begäran.",
+        "risk": "Utan detta kan en sida eller ett e-postmeddelande som styr Bragnan få den att öppna en adress som för ut vad den vet, och ingen tillfrågas först."
       }
     }
   },

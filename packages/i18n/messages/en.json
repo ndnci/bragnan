@@ -1454,10 +1454,12 @@
       },
       "remember": "Remember this answer",
       "once": "This time",
+      "site": "{site}, for this request",
       "day": "For {$approvalHours} hours",
       "always": "Always",
       "everyTime": "Critical actions ask every time.",
       "outsideContent": "Asked because this request read content from outside (a web page, an email, another service), which could try to steer Bragnan.",
+      "unknownAddress": "Asked because this request read content from outside, and nobody gave it this address: neither you, nor what it read. An address can carry data out.",
       "approve": "Allow",
       "deny": "Refuse",
       "handover": {
@@ -8891,7 +8893,7 @@
         "warning": "An assistant can be wrong, or be misled by what it reads. Choose this mode if everyone here accepts that Bragnan acts before they have looked."
       }
     },
-    "keeps": "It still asks before paying, using a secret of the vault, deleting for good, and sending something out after reading from outside. An administrator can change that list.",
+    "keeps": "It still asks before paying, using a secret of the vault, deleting for good, and, after reading from outside, before sending something out or opening an address nobody gave it. An administrator can change that list.",
     "opens": "It also opens internet access, the browser and the workshop of the code sandbox, where the server has one.",
     "later": "Everything a mode sets can be changed later in Administration, Autonomy.",
     "changes": {
@@ -8936,8 +8938,13 @@
       },
       "outside": {
         "label": "Sending something out after reading from outside",
-        "help": "Once a request has read a web page, an email or a file from someone else, sending, publishing and installing ask first: such content can try to steer Bragnan.",
+        "help": "Once a request has read a web page, an email or a file from someone else, sending, publishing and installing ask first: such content can try to steer Bragnan. Opening an address has its own line below.",
         "risk": "Without this, a page or an email that steers Bragnan can make it send out what it knows, and nobody is asked first."
+      },
+      "open": {
+        "label": "Opening an address nobody gave it, after reading from outside",
+        "help": "Once a request has read something from outside, Bragnan opens without asking the addresses you wrote and those it found in its results. It asks for the ones it makes up, and you can accept a whole site for the request.",
+        "risk": "Without this, a page or an email that steers Bragnan can make it open an address that carries what it knows, and nobody is asked first."
       }
     }
   },

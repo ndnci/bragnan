@@ -180,6 +180,7 @@
   "approval": {
     "title": "¿Permitir: {title}?",
     "allow": "Permitir",
+    "site": "Permitir {site} para esta solicitud",
     "deny": "Rechazar",
     "always": "Permitir siempre",
     "critical": "Las acciones críticas preguntan cada vez.",

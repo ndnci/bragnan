@@ -1454,10 +1454,12 @@
       },
       "remember": "Mémoriser cette réponse",
       "once": "Cette fois",
+      "site": "{site}, pour cette demande",
       "day": "Pendant {$approvalHours} heures",
       "always": "Toujours",
       "everyTime": "Les actions critiques demandent à chaque fois.",
       "outsideContent": "Demandé parce que cette demande a lu un contenu extérieur (page web, e-mail, autre service), qui pourrait essayer de détourner Bragnan.",
+      "unknownAddress": "Demandé parce que cette requête a lu du contenu provenant de l'extérieur, et personne ne lui a donné cette adresse : ni vous, ni ce qu'elle a lu. Une adresse peut transporter des données vers l'extérieur.",
       "approve": "Autoriser",
       "deny": "Refuser",
       "handover": {
@@ -8891,7 +8893,7 @@
         "warning": "Un assistant peut se tromper ou être induit en erreur par ce qu'il lit. Choisissez ce mode si tout le monde ici accepte que Bragnan agisse avant d'avoir pu vérifier."
       }
     },
-    "keeps": "Il demande toujours avant de payer, d'utiliser un secret du coffre, de supprimer définitivement, et d'envoyer quelque chose après avoir lu un contenu venu de l'extérieur. Un administrateur peut modifier cette liste.",
+    "keeps": "Il demande toujours avant de payer, d'utiliser un secret du coffre, de supprimer définitivement, et, après avoir lu depuis l'extérieur, avant d'envoyer quelque chose ou d'ouvrir une adresse que personne ne lui a donnée. Un administrateur peut modifier cette liste.",
     "opens": "Il ouvre aussi l'accès à Internet, le navigateur et l'atelier du bac à sable de code, si le serveur en a un.",
     "later": "Tout ce qu'un mode règle peut être modifié plus tard dans Administration, Autonomie.",
     "changes": {
@@ -8936,8 +8938,13 @@
       },
       "outside": {
         "label": "Envoyer quelque chose après une lecture venue de l'extérieur",
-        "help": "Une fois qu'une demande a lu une page web, un e-mail ou un fichier de quelqu'un d'autre, Bragnan demande avant d'envoyer, de publier ou d'installer : un tel contenu peut tenter de l'influencer.",
+        "help": "Une fois qu'une requête a lu une page web, un e-mail ou un fichier de quelqu'un d'autre, l'envoi, la publication et l'installation demandent d'abord : un tel contenu peut tenter de diriger Bragnan. L'ouverture d'une adresse a sa propre ligne ci-dessous.",
         "risk": "Sans cela, une page ou un e-mail qui influence Bragnan peut lui faire envoyer ce qu'il sait, sans que personne soit consulté."
+      },
+      "open": {
+        "label": "Ouvrir une adresse que personne ne lui a donnée, après avoir lu depuis l'extérieur",
+        "help": "Une fois qu'une requête a lu quelque chose depuis l'extérieur, Bragnan ouvre sans demander les adresses que vous avez écrites et celles qu'il a trouvées dans ses résultats. Il demande pour celles qu'il invente, et vous pouvez accepter un site entier pour la requête.",
+        "risk": "Sans cela, une page ou un e-mail qui dirige Bragnan peut lui faire ouvrir une adresse qui transporte ce qu'il sait, et personne n'est demandé d'abord."
       }
     }
   },

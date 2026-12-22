@@ -1454,10 +1454,12 @@
       },
       "remember": "Onthoud dit antwoord",
       "once": "Deze keer",
+      "site": "{site}, voor dit verzoek",
       "day": "Voor {$approvalHours} uur",
       "always": "Altijd",
       "everyTime": "Kritieke acties vragen elke keer.",
       "outsideContent": "Gevraagd omdat dit verzoek inhoud van buitenaf heeft gelezen (een webpagina, een e-mail, een andere dienst), die Bragnan zou kunnen proberen te sturen.",
+      "unknownAddress": "Gevraagd omdat dit verzoek inhoud van buitenaf heeft gelezen, en niemand het dit adres heeft gegeven: noch jij, noch wat het las. Een adres kan gegevens naar buiten brengen.",
       "approve": "Toestaan",
       "deny": "Weigeren",
       "handover": {
@@ -8891,7 +8893,7 @@
         "warning": "Een assistent kan fouten maken of misleid worden door wat hij leest. Kies deze modus als iedereen hier accepteert dat Bragnan handelt voordat zij het hebben gezien."
       }
     },
-    "keeps": "Het vraagt nog steeds voordat het betaalt, een geheim uit de kluis gebruikt, definitief verwijdert en iets verzendt na het lezen van buitenaf. Een beheerder kan die lijst wijzigen.",
+    "keeps": "Het vraagt nog steeds voordat het betaalt, een geheim van de kluis gebruikt, definitief verwijdert, en, na het lezen van buitenaf, voordat het iets naar buiten stuurt of een adres opent dat niemand het heeft gegeven. Een beheerder kan die lijst wijzigen.",
     "opens": "Het opent ook internettoegang, de browser en de werkplaats van de code sandbox, waar de server er een heeft.",
     "later": "Alles wat een modus instelt, kan later worden gewijzigd in Beheer, Autonomie.",
     "changes": {
@@ -8936,8 +8938,13 @@
       },
       "outside": {
         "label": "Iets naar buiten sturen na het lezen van buitenaf",
-        "help": "Zodra een verzoek een webpagina, een e-mail of een bestand van iemand anders heeft gelezen, vragen verzenden, publiceren en installeren eerst om toestemming: dergelijke inhoud kan proberen Bragnan te sturen.",
+        "help": "Zodra een verzoek een webpagina, een e-mail of een bestand van iemand anders heeft gelezen, verzenden, publiceren en installeren vragen eerst: dergelijke inhoud kan proberen Bragnan te sturen. Het openen van een adres heeft zijn eigen regel hieronder.",
         "risk": "Zonder dit kan een pagina of een e-mail die Bragnan stuurt, ervoor zorgen dat het verzendt wat het weet, en wordt er niemand eerst om toestemming gevraagd."
+      },
+      "open": {
+        "label": "Een adres openen dat niemand het heeft gegeven, na het lezen van buitenaf",
+        "help": "Zodra een verzoek iets van buitenaf heeft gelezen, opent Bragnan zonder te vragen de adressen die jij hebt geschreven en die het in zijn resultaten heeft gevonden. Het vraagt om de adressen die het zelf bedenkt, en je kunt een hele site accepteren voor het verzoek.",
+        "risk": "Zonder dit kan een pagina of een e-mail die Bragnan stuurt, het een adres laten openen dat draagt wat het weet, en er wordt niemand eerst gevraagd."
       }
     }
   },

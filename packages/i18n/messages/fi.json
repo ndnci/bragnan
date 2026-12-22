@@ -1454,10 +1454,12 @@
       },
       "remember": "Muista tämä vastaus",
       "once": "Tällä kertaa",
+      "site": "{site}, tätä pyyntöä varten",
       "day": "{$approvalHours} tunniksi",
       "always": "Aina",
       "everyTime": "Kriittiset toimet kysyvät joka kerta.",
       "outsideContent": "Kysytty, koska tämä pyyntö luki sisältöä ulkopuolelta (verkkosivulta, sähköpostista, toisesta palvelusta), mikä saattaa yrittää ohjata Bragnania.",
+      "unknownAddress": "Kysytty, koska tämä pyyntö luki sisältöä ulkopuolelta, eikä kukaan antanut sille tätä osoitetta: et sinä eikä se, mitä se luki. Osoite voi viedä tietoja ulos.",
       "approve": "Salli",
       "deny": "Kieltäydy",
       "handover": {
@@ -8891,7 +8893,7 @@
         "warning": "Avustaja voi olla väärässä tai joutua harhaan lukemansa perusteella. Valitse tämä tila, jos kaikki täällä hyväksyvät, että Bragnan toimii ennen kuin he ovat ehtineet tarkistaa."
       }
     },
-    "keeps": "Se kysyy silti ennen maksamista, holvin salaisuuden käyttöä, pysyvää poistamista ja jotain ulkopuolelta lukemisen jälkeen lähettämistä. Ylläpitäjä voi muuttaa tuota listaa.",
+    "keeps": "Se kysyy silti ennen maksamista, holvin salaisuuden käyttöä, pysyvää poistamista ja ulkopuolelta lukemisen jälkeen ennen kuin se lähettää jotain ulos tai avaa osoitteen, jota kukaan ei sille antanut. Ylläpitäjä voi muuttaa tätä luetteloa.",
     "opens": "Se avaa myös internet-yhteyden, selaimen ja koodihiekkalaatikon verstaan, jos palvelimella on sellainen.",
     "later": "Kaikkea, mitä tila asettaa, voidaan myöhemmin muuttaa kohdassa Hallinto, Autonomia.",
     "changes": {
@@ -8936,8 +8938,13 @@
       },
       "outside": {
         "label": "Lähettäminen ulos luettuaan jotain ulkopuolelta",
-        "help": "Kun pyyntö on lukenut verkkosivun, sähköpostiviestin tai tiedoston toiselta henkilöltä, lähettäminen, julkaiseminen ja asentaminen kysyvät ensin: tällainen sisältö voi yrittää ohjata Bragnania.",
+        "help": "Kun pyyntö on lukenut verkkosivun, sähköpostin tai tiedoston joltakulta toiselta, lähettäminen, julkaiseminen ja asentaminen kysyvät ensin: tällainen sisältö voi yrittää ohjata Bragnania. Osoitteen avaamisella on oma rivi alla.",
         "risk": "Ilman tätä sivu tai sähköposti, joka ohjaa Bragnania, voi saada sen lähettämään tietonsa ulos, eikä keneltäkään kysytä ensin."
+      },
+      "open": {
+        "label": "Osoitteen avaaminen, jota kukaan ei sille antanut, ulkopuolelta lukemisen jälkeen",
+        "help": "Kun pyyntö on lukenut jotain ulkopuolelta, Bragnan avaa kysymättä osoitteet, jotka kirjoitit ja jotka se löysi tuloksistaan. Se kysyy itse keksimiään osoitteita, ja voit hyväksyä koko sivuston pyyntöä varten.",
+        "risk": "Ilman tätä sivu tai sähköposti, joka ohjaa Bragnania, voi saada sen avaamaan osoitteen, joka vie tietoja, eikä keneltäkään kysytä ensin."
       }
     }
   },

@@ -1276,7 +1276,7 @@ export function useDecideApproval() {
     }: {
       id: string;
       approve: boolean;
-      remember?: "once" | "day" | "always";
+      remember?: "once" | "site" | "day" | "always";
     }) =>
       unwrap(
         api.POST("/api/v1/approvals/{id}/decide", { params: { path: { id } }, body: { approve, remember } }),

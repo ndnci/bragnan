@@ -76,6 +76,15 @@ its Conventional Commits.
   the card gives its reason and says what approving does, instead of showing the call as code. The
   Inbox names the action in your language.
 
+
+- **Fewer questions about addresses.** Once a request has read something from outside, an address you wrote
+  yourself opens without asking. For one that your assistant makes up, you can accept the whole site for the
+  request.
+- **Opening an address has its own line** in Administration, Autonomy, apart from sending something out. It
+  starts as your instance had set both.
+- An answer to an action asked because of outside content no longer offers "Always" or "For 24 hours", which had
+  no effect there.
+
 ## 0.6.0 — 2026-12-21
 
 ### Install on Coolify, Dokploy and OpenShip
