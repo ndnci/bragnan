@@ -55,6 +55,10 @@ impl Models {
 }
 
 async fn answer(State(models): State<Models>, Path(name): Path<String>, body: String) -> Response<Body> {
+    if common::asks_a_title(&body) {
+        let refused = Response::builder().status(StatusCode::BAD_REQUEST);
+        return refused.body(Body::empty()).unwrap();
+    }
     let request: Value = serde_json::from_str(&body).unwrap();
     let n = {
         let mut asked = models.asked.lock().unwrap();
