@@ -399,21 +399,21 @@ async fn the_answer_being_written_is_there_for_who_comes_back() {
             .unwrap();
         app.clone().oneshot(req).await.unwrap().into_body()
     };
-    for piece in ["Your wéek 🌍", " was"] {
+    for piece in ["Your café 🌍", " was"] {
         events::publish_delta(db.system(), id, piece).await.unwrap();
     }
     let mut first = open().await;
     let seen = read_until(&mut first, "whole").await;
     assert!(
-        seen.contains(r#""text":"Your wéek 🌍 was""#) && seen.contains(r#""whole":true"#),
+        seen.contains(r#""text":"Your café 🌍 was""#) && seen.contains(r#""whole":true"#),
         "{seen}"
     );
     events::publish_delta(db.system(), id, " calm.").await.unwrap();
     let seen = read_until(&mut first, "calm").await;
-    assert!(!seen.contains("whole") && !seen.contains("wéek"), "{seen}");
+    assert!(!seen.contains("whole") && !seen.contains("café"), "{seen}");
     // Another page, later.
     let seen = read_until(&mut open().await, "whole").await;
-    assert!(seen.contains("Your wéek 🌍 was calm."), "{seen}");
+    assert!(seen.contains("Your café 🌍 was calm."), "{seen}");
 
     // Nothing is kept once it ended.
     let (s, _, _) = call(
