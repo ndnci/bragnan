@@ -14,6 +14,7 @@ const card = (c: Partial<RequestCard> = {}): RequestCard => ({
   plan: null,
   steps: [],
   requests: 1,
+  asked_at: "2026-12-20T10:00:00Z",
   created_at: "2026-12-20T10:00:00Z",
   finished_at: null,
   ...c,
