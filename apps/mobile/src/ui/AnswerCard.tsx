@@ -53,7 +53,7 @@ export function AnswerCard({
           )}
           {hasSteps && open && <Steps steps={steps} />}
           <AnswerValues id={id} ask={ask} asking={asking}>
-            <Markdown source={text} />
+            <Markdown source={text} writing={!done} />
           </AnswerValues>
         </Card>
       )}

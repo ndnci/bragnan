@@ -38,6 +38,8 @@ export type Block =
   | { kind: "rule" };
 
 export interface MarkdownOptions {
+  /** Nothing follows any more: a block left open ends with the text, instead of being waited for. */
+  whole?: boolean;
   /**
    * A line break in a paragraph is one on screen (the default, as answers are written), or a space
    * (files whose lines were wrapped by hand).
@@ -118,7 +120,7 @@ function blocksOf(lines: string[], options: MarkdownOptions, depth: number): Blo
         const l = lines[i++]!;
         body.push(l.slice(Math.min(margin, indentOf(l))));
       }
-      const closed = i < lines.length;
+      const closed = i < lines.length || options.whole === true;
       i++;
       const lang = fence[2]!.trim().split(/\s+/)[0] ?? "";
       blocks.push({ kind: "code", lang, text: body.join("\n"), closed });
