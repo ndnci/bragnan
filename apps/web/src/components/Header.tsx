@@ -207,14 +207,24 @@ function Row({ id, name, children }: { id: string; name: string; children: React
 }
 
 /** Open, it adds the row to the bar at the top; closed, it takes it away. */
-function RowEye({ id, name, className = "" }: { id: string; name: string; className?: string }) {
+function RowEye({
+  id,
+  name,
+  className = "",
+  tooltip = "left",
+}: {
+  id: string;
+  name: string;
+  className?: string;
+  tooltip?: "left" | "top";
+}) {
   const t = useTranslations("header");
   const [chosen, choose] = useShortcuts();
   const shown = chosen.includes(id);
   const Eye = shown ? IconEyeClosed : IconEye;
   const label = t(shown ? "hide" : "show", { name });
   return (
-    <Tooltip label={label} position="left">
+    <Tooltip label={label} position={tooltip}>
       <ActionIcon
         variant="subtle"
         color="gray"
@@ -318,7 +328,8 @@ function ThemeSwitch() {
   return (
     <div className="group flex items-center gap-1.5 py-1.5 pe-1.5 ps-3" data-menu-row="theme">
       <span className="min-w-0 flex-1 text-sm">{t("theme")}</span>
-      <RowEye id="theme" name={t("theme")} className="shrink-0" />
+      {/* Beside it, the tooltip would hide the name of the row. */}
+      <RowEye id="theme" name={t("theme")} className="shrink-0" tooltip="top" />
       <SegmentedControl
         size="xs"
         radius="xl"
