@@ -1,10 +1,10 @@
 "use client";
 
-import { ActionIcon, Button, Tooltip } from "@mantine/core";
+import { ActionIcon, Button, Tooltip, UnstyledButton } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconBrowser, IconPlayerPause, IconPlayerPlay, IconRefresh, IconRoute } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useClearModelChoice, useModelChoice, usePauseRun, useResumeRun, useRunBrowser } from "@/lib/api";
 import { useGuide } from "@/lib/guide";
 import { CHOICE_RUN_ERRORS } from "@/lib/modelChoice";
@@ -87,7 +87,7 @@ export function RunSpeech({
       {/* The question itself is read aloud from its card. */}
       {aside && (
         <p aria-hidden="true" className="speech-line m-0 flex items-center text-start">
-          <span>{waiting}</span>
+          <span className="speech-words">{waiting}</span>
         </p>
       )}
       <div
@@ -253,12 +253,16 @@ function Now({
   return (
     <>
       <div className={`flex items-center gap-2 ${line}`}>
-        <p
-          className="m-0 line-clamp-3 min-w-0 flex-1 text-start text-[13.5px] leading-snug"
-          data-testid="run-now"
-        >
-          {text}
-        </p>
+        {line ? (
+          <Words text={text} />
+        ) : (
+          <p
+            className="m-0 line-clamp-3 min-w-0 flex-1 text-start text-[13.5px] leading-snug"
+            data-testid="run-now"
+          >
+            {text}
+          </p>
+        )}
         {canPause && (
           <Tooltip label={t("pause")}>
             <ActionIcon
@@ -278,6 +282,36 @@ function Now({
       {(phase === "queued" || phase === "running") && !view.cancelRequested && <SlowNote runId={runId} />}
       {hasButtons && <div className="mt-2.5 flex flex-wrap items-center gap-2">{buttons}</div>}
     </>
+  );
+}
+
+/** Two lines beside the small sphere; when they are not enough, a press shows all of them. */
+function Words({ text }: { text: string }) {
+  /** The words shown whole: others that follow are short again. */
+  const [whole, setWhole] = useState<string | null>(null);
+  const [cut, setCut] = useState(false);
+  const ref = useRef<HTMLSpanElement>(null);
+  const open = whole === text;
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || open) return;
+    const seen = new ResizeObserver(() => setCut(el.scrollHeight > el.clientHeight + 1));
+    seen.observe(el);
+    return () => seen.disconnect();
+  }, [text, open]);
+  return (
+    <UnstyledButton
+      disabled={!cut}
+      aria-expanded={cut ? open : undefined}
+      onClick={() => setWhole(open ? null : text)}
+      onBlur={() => setWhole(null)}
+      className="min-w-0 text-start"
+      data-testid="run-now"
+    >
+      <span ref={ref} className="speech-words" data-whole={open || undefined}>
+        {text}
+      </span>
+    </UnstyledButton>
   );
 }
 

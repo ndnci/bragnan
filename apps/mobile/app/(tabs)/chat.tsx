@@ -67,7 +67,7 @@ import { TopicNote } from "@/ui/TopicNote";
 import { AboveKeyboard, Button, Note } from "@/ui/kit";
 import { RequestPill, TopicChip } from "@/ui/RequestCards";
 import { RunDone, RunNow } from "@/ui/run/RunNow";
-import { Asked } from "@/ui/run/Asked";
+import { Asked } from "@/ui/run/Bubble";
 import { RunSteps } from "@/ui/run/RunSteps";
 import { Sheet } from "@/ui/Sheet";
 import { Bone, Waiting } from "@/ui/Skeleton";
@@ -442,7 +442,7 @@ export default function Chat() {
   const beside =
     reading || (turns.length > 0 && !action && window.width / 2 + 60 < window.width - 12 - leaveWidth);
   const top = beside ? insets.top : under;
-  const aside = { top, end: demo ? leaveWidth + 24 : ASIDE.edge };
+  const aside = { top: top + (ASIDE.line - 40) / 2, end: demo ? leaveWidth + 24 : ASIDE.edge };
   const places = placesOf({ ...screen, top }, turns.length > 0, action !== undefined, {
     offering: !!demo,
     reading,
@@ -775,9 +775,9 @@ const styles = StyleSheet.create({
   // Beside the small sphere.
   line: {
     position: "absolute",
-    start: ASIDE.edge + ASIDE.size + 12,
-    height: ASIDE.line,
-    justifyContent: "center",
+    // Over the answer once all of a long sentence is shown.
+    zIndex: 1,
+    start: ASIDE.edge + ASIDE.size + 14,
   },
   status: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 },
   foot: { paddingHorizontal: 12, paddingBottom: 10, paddingTop: 4, gap: 8 },
