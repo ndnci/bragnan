@@ -96,12 +96,18 @@ jobs:
           sudo apt-get install -y --no-install-recommends python3-yaml
           scripts/test-release.sh
 
+  # Two parts, each on a runner of its own: the first has the unit tests, the documentation tests and
+  # half of the integration test programs, the second the other half (.github/scripts/rust-test-part.sh).
   rust-test:
     needs: changes
     if: needs.changes.outputs.code == 'true'
-    name: Rust (tests)
+    name: Rust (tests, ${{ matrix.part }} of 2)
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2]
     services:
       postgres:
         image: pgvector/pgvector:0.8.1-pg17
@@ -129,9 +135,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Toolchain from rust-toolchain.toml
         run: rustup toolchain install
+      # One cache for both parts, which compile the same dependencies; the first one saves it.
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
-          save-if: ${{ github.ref == 'refs/heads/main' }}
+          save-if: ${{ github.ref == 'refs/heads/main' && matrix.part == 1 }}
       - name: Database roles and extensions (same script as the compose files)
         env:
           PGHOST: localhost
@@ -140,8 +147,10 @@ jobs:
           POSTGRES_DB: postgres
           BRAGNAN_DB_OWNER_PASSWORD: ci-owner
         run: bash deploy/compose/initdb/01-roles.sh
-      - name: Example apps (the app tests load the built habits app)
-        run: scripts/build-example-apps.sh
+      # The modules only. Packaging the apps needs the `bragnan` command, and building it apart from
+      # the tests compiles every crate twice: a test gives tokio a feature the command does not ask for.
+      - name: WebAssembly modules of the example apps (the tests include one and package another)
+        run: scripts/build-example-apps.sh --modules
       # Built again whenever one of its sources changes; the release always builds it.
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: python-runtime
@@ -157,11 +166,23 @@ jobs:
           else
             scripts/python-runtime.sh
           fi
-      - run: cargo test --workspace --locked
-      - name: The OpenAPI document matches the code
+      # Every command asks for the whole workspace: Cargo then gives the dependencies the same features
+      # in each, nothing is compiled twice, and the cache serves both parts.
+      - name: Unit tests, example programs and documentation tests
+        if: matrix.part == 1
         run: |
-          cargo run -q --locked -p bragnan-cli -- openapi > packages/sdk/openapi.json
-          git diff --exit-code -- packages/sdk/openapi.json
+          cargo test --workspace --locked --lib --bins --examples
+          cargo test --workspace --locked --doc
+      - name: Integration tests of this part
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          cargo metadata --no-deps --format-version 1 --locked \
+            | jq -r '.packages[].targets[] | select(.kind | index("test")) | .name' > "$RUNNER_TEMP/tests.txt"
+          sh .github/scripts/rust-test-part.sh "$PART" 2 < "$RUNNER_TEMP/tests.txt" > "$RUNNER_TEMP/part.txt"
+          echo "$(wc -l < "$RUNNER_TEMP/part.txt") of the $(sort -u "$RUNNER_TEMP/tests.txt" | wc -l) names of integration test programs."
+          # shellcheck disable=SC2046 # one argument a word
+          cargo test --workspace --locked $(cat "$RUNNER_TEMP/part.txt")
 
   # The topic router with the model a server uses by default: deterministic paths are held in the
   # rust-test job; this one holds what the real model measures (crates/evals/tests/router_local_model.rs).
@@ -253,6 +274,11 @@ jobs:
         run: |
           scripts/build-example-apps.sh
           for p in examples/apps/dist/*.bragnan; do cargo run -q --locked -p bragnan-cli -- app validate "$p"; done
+      # Here, where the `bragnan` command is built already, and not with the tests.
+      - name: The OpenAPI document matches the code
+        run: |
+          cargo run -q --locked -p bragnan-cli -- openapi > packages/sdk/openapi.json
+          git diff --exit-code -- packages/sdk/openapi.json
 
   js:
     needs: changes
@@ -301,12 +327,17 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
 
+  # Two halves of the tests, each on a runner of its own; both build the demo.
   demo:
     needs: changes
     if: needs.changes.outputs.code == 'true'
-    name: Static demo (Playwright)
+    name: Static demo (Playwright, ${{ matrix.half }} of 2)
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        half: [1, 2]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
@@ -318,12 +349,12 @@ jobs:
       # The demo as published, from this branch's web app and the latest recording. Whether every
       # screen has its answers recorded is checked by the screenshots workflow, on the recording
       # it makes from this tree (a new read has no answer in the published one yet).
-      - run: scripts/demo-test.sh -- --grep-invert @recording
+      - run: scripts/demo-test.sh -- --grep-invert @recording --shard=${{ matrix.half }}/2
       - name: Traces
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: demo-results
+          name: demo-results-${{ matrix.half }}
           path: apps/web/demo-e2e/.results
           retention-days: 7
 
