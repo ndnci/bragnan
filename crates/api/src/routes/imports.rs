@@ -8,10 +8,12 @@ use axum::{
     Json,
     body::Body,
     extract::{Path, Query, State},
-    http::StatusCode,
+    http::{StatusCode, header},
+    response::{IntoResponse, Response},
 };
+use bragnan_agent::imports::reading::{self, Conversations, Messages};
 use bragnan_agent::imports::remote::{self, HostKey, NewRemote, Remote};
-use bragnan_agent::imports::{self, AgentImport, Choice, Imports, digest};
+use bragnan_agent::imports::{self, AgentImport, Choice, Imports, digest, job};
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_files::Limits;
 use serde::Deserialize;
@@ -43,8 +45,8 @@ pub struct UploadParams {
     pub name: Option<String>,
 }
 
-/// Uploads an archive (zip or tar.gz, as the raw body, at most `BRAGNAN_MAX_UPLOAD_MB`) and
-/// returns its preview. Nothing is imported yet; the archive is unpacked and deleted.
+/// Uploads an archive (zip or tar.gz, as the raw body, at most 8 GB, or `BRAGNAN_MAX_UPLOAD_MB` when it is
+/// more) and returns its preview. Nothing is imported yet; the archive is kept, encrypted.
 #[utoipa::path(post, operation_id = "createAgentImport", path = "/api/v1/imports", tag = "imports",
     params(UploadParams), request_body(content = Vec<u8>, content_type = "application/octet-stream"),
     responses((status = 201, body = AgentImport), (status = 413, body = Problem), (status = 422, body = Problem)))]
@@ -57,7 +59,7 @@ pub async fn create(
     let staged = bragnan_storage::stage(
         &state.files.staging_dir(),
         body.into_data_stream(),
-        state.cfg.files.max_upload_bytes,
+        imports::largest(state.cfg.files.max_upload_bytes, &state.files.staging_dir()),
     )
     .await
     .map_err(bragnan_files::backends::store_err)?;
@@ -138,6 +140,102 @@ pub async fn cancel(
     Ok(Json(imports::cancel(&imports_of(&state), ctx.scope(), id).await?))
 }
 
+/// The archive an import came from, as it was sent. It is kept encrypted until its owner deletes it.
+#[utoipa::path(get, operation_id = "getAgentImportArchive", path = "/api/v1/imports/{id}/archive", tag = "imports",
+    params(("id" = Uuid, Path)),
+    responses((status = 200, content_type = "application/octet-stream", body = Vec<u8>), (status = 404, body = Problem), (status = 409, body = Problem)))]
+pub async fn archive(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Response> {
+    let name = {
+        let mut tx = state.db.scoped(ctx.scope()).await?;
+        imports::get(&mut tx, id).await?.file_name
+    };
+    let file = job::archive_file(&imports_of(&state), ctx.scope(), id).await?;
+    let name = name.unwrap_or_else(|| "import.tar.gz".into());
+    Ok((
+        [
+            (header::CONTENT_TYPE, "application/octet-stream".to_owned()),
+            (
+                header::CONTENT_DISPOSITION,
+                bragnan_files::names::content_disposition("attachment", &name),
+            ),
+        ],
+        Body::from_stream(tokio_util::io::ReaderStream::new(file)),
+    )
+        .into_response())
+}
+
+/// Deletes the archive an import came from. What it brought stays.
+#[utoipa::path(delete, operation_id = "deleteAgentImportArchive", path = "/api/v1/imports/{id}/archive", tag = "imports",
+    params(("id" = Uuid, Path)), responses((status = 200, body = AgentImport), (status = 404, body = Problem), (status = 409, body = Problem)))]
+pub async fn forget_archive(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<Json<AgentImport>> {
+    Ok(Json(
+        imports::forget_archive(&imports_of(&state), ctx.scope(), id).await?,
+    ))
+}
+
+#[derive(Deserialize, IntoParams)]
+#[into_params(parameter_in = Query)]
+pub struct ImportedQuery {
+    /// Words of the title or of a message.
+    pub search: Option<String>,
+    /// What the other assistant ran by itself, instead of the conversations.
+    #[serde(default)]
+    pub by_itself: bool,
+    /// What goes with this conversation: other ways it took, work of helpers.
+    pub beside: Option<Uuid>,
+    /// The page after this conversation.
+    pub before: Option<Uuid>,
+    pub limit: Option<i64>,
+}
+
+/// The conversations that came from other assistants, the latest first.
+#[utoipa::path(get, operation_id = "listImportedConversations", path = "/api/v1/imports/conversations", tag = "imports",
+    params(ImportedQuery), responses((status = 200, body = Conversations)))]
+pub async fn conversations(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Query(q): Query<ImportedQuery>,
+) -> ApiResult<Json<Conversations>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let asked = reading::Asked {
+        search: q.search,
+        by_itself: q.by_itself,
+        beside: q.beside,
+        before: q.before,
+        limit: q.limit,
+    };
+    Ok(Json(reading::conversations(&mut tx, &asked).await?))
+}
+
+#[derive(Deserialize, IntoParams)]
+#[into_params(parameter_in = Query)]
+pub struct ImportedMessagesQuery {
+    /// The page after this message.
+    pub after: Option<Uuid>,
+    pub limit: Option<i64>,
+}
+
+/// The messages of an imported conversation, the first ones first, with what the other assistant did.
+#[utoipa::path(get, operation_id = "listImportedMessages", path = "/api/v1/imports/conversations/{id}/messages", tag = "imports",
+    params(("id" = Uuid, Path), ImportedMessagesQuery), responses((status = 200, body = Messages), (status = 404, body = Problem)))]
+pub async fn conversation_messages(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Query(q): Query<ImportedMessagesQuery>,
+) -> ApiResult<Json<Messages>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    Ok(Json(reading::messages(&mut tx, id, q.after, q.limit).await?))
+}
+
 async fn current(
     state: &AppState,
     ctx: &bragnan_identity::session::AuthContext,
@@ -188,7 +286,7 @@ pub async fn cancel_digest(
 fn remote_settings(state: &AppState) -> remote::Settings {
     remote::Settings {
         private_hosts: state.cfg.import_ssh_private_hosts.clone(),
-        max_bytes: state.cfg.files.max_upload_bytes,
+        max_bytes: imports::largest(state.cfg.files.max_upload_bytes, &state.files.staging_dir()),
     }
 }
 

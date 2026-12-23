@@ -1342,7 +1342,6 @@
       "login_needed": "Bu bir kullanıcı adı ve parola gerektirir: bir giriş seçin.",
       "token_url": "Token veren adresi girin.",
       "not_the_login_site": "Girişin kendi sitesini (veya onun bir alt alan adını) kullanın.",
-      "unsafe_archive": "Bu arşiv güvenli bir şekilde açılamıyor (bağlantılar, dışındaki yollar veya hasarlı).",
       "not_an_archive": "Bir zip veya tar.gz arşivi seçin.",
       "not_from_an_agent": "Bu arşiv OpenClaw, Hermes Agent, Claude Code veya bir ChatGPT dışa aktarmasından değil.",
       "invalid_card_number": "Bu geçerli bir kart numarası değil.",
@@ -7179,7 +7178,6 @@
   "agentImports": {
     "title": "Başka bir asistandan içe aktar",
     "intro": "OpenClaw, Hermes Agent, Claude Code veya ChatGPT'den talimatlarınızı, hafızanızı, becerilerinizi, konuşmalarınızı ve anahtarlarınızı getirin. Hiçbir şey içe aktarılmadan önce her şeyi görürsünüz.",
-    "sources": "Asistanın klasörünün (~/.openclaw, ~/.hermes veya ~/.claude) bir zip veya tar.gz dosyasını veya ChatGPT'nin size gönderdiği veri dışa aktarımını yükleyin. İçe aktarma bittiğinde arşiv silinir.",
     "choose": "Bir arşiv seç",
     "uploading": "Arşiv yükleniyor",
     "reading": "Arşiv okunuyor…",
@@ -7238,24 +7236,15 @@
       "logins": "Arkada kalan oturum açmalar",
       "loginsIntro": "Başka bir ürünün aboneliğine yapılan oturum açmalar asla içe aktarılmaz. İhtiyacınız olan yerde o hizmete tekrar oturum açın.",
       "files": "Dosyalar, İçe Aktarımlar, {platform} klasörüne kopyalandı",
-      "filesSize": "{count, plural, one {# dosya} other {# dosya}}, {size}",
       "filesMore": "ve {count} tane daha",
       "notImported": "İçe aktarılmadı",
-      "empty": "Başka dosya yok.",
       "run": "İçe Aktar",
       "cancel": "İptal"
     },
     "report": {
       "title": "{platform} kaynağından içe aktarıldı",
-      "failed": "İçe aktarma işlemi bitmeden durdu. Tekrar denemek için arşivi yeniden yükleyin.",
-      "instructions": "Bellek belgelerinizde {count, plural, one {# talimat dosyası} other {# talimat dosyası}}",
-      "memory": "Bellek belgelerinizde {count, plural, one {# bellek dosyası} other {# bellek dosyası}}",
-      "skills": "İncelemenizi bekleyen {count, plural, one {# beceri} other {# beceri}}",
-      "conversations": "{count, plural, one {# sohbet} other {# sohbet}} ({messages, plural, one {# mesaj} other {# mesaj}})",
-      "files": "Dosyalar, İçe Aktarımlar, {platform} klasörüne kopyalanan {count, plural, one {# dosya} other {# dosya}}",
       "duplicates": "{count, plural, one {# zaten buradaydı} other {# zaten buradaydı}}",
-      "skillErrors": "Beceriler içe aktarılmadı",
-      "documents": "Bragnan'ın alıntı yapabileceği {count, plural, one {# diğer belge} other {# diğer belge}}"
+      "skillErrors": "Beceriler içe aktarılmadı"
     },
     "outcomes": {
       "vault": "Kasanızda",
@@ -7268,10 +7257,8 @@
       "subscription_login": "Bir aboneliğe oturum açma",
       "login_state": "Oturum açma ve sohbet uygulaması durumu",
       "database": "Veritabanı",
-      "session_database": "Oturum veritabanı, henüz okunmadı",
       "derived_index": "Arama dizini, Bragnan tarafından yeniden oluşturuldu",
       "too_large": "Çok büyük",
-      "too_many_files": "Çok fazla dosya",
       "unreadable": "Okunamadı",
       "quota": "Depolama alanınız dolu",
       "failed": "Kopyalanamadı",
@@ -7279,7 +7266,6 @@
     },
     "conversations": {
       "title": "İçe aktarılan sohbetler",
-      "intro": "Salt okunur. Bir konuyu ele almak için yeni bir sohbet başlatın: içe aktardığınız bellek sizinle gelir.",
       "none": "Henüz içe aktarılmış sohbet yok.",
       "untitled": "Başlıksız",
       "you": "Siz",
@@ -7393,7 +7379,6 @@
       },
       "fetch": {
         "title": "Klasörü getir",
-        "intro": "Klasör sunucuda arşivlenir, SSH üzerinden buraya gönderilir ve bir şey içe aktarılmadan önce önizlenir.",
         "go": "Getir ve önizle",
         "running": "Getiriliyor…",
         "needs": "Önce sunucunun parmak izini gösterin, ardından aynı olduğunu işaretleyin."
@@ -7413,9 +7398,7 @@
     },
     "statusInfo": {
       "previewed": "Arşiv okundu. Ne tutacağınızı seçene kadar hiçbir şey içe aktarılmaz.",
-      "running": "Seçtiğiniz şey kopyalanıyor. Bu sayfadan ayrılabilirsiniz.",
       "done": "Seçtiğiniz her şey artık Bragnan'da.",
-      "failed": "Bir hata, içe aktarmayı bitmeden durdurdu.",
       "cancelled": "Bu içe aktarma iptal edildi: ondan başka bir şey gelmez."
     },
     "platformInfo": "Bu sohbetin içe aktarıldığı asistan."

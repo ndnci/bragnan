@@ -20,7 +20,9 @@ use serde::{Deserialize, Serialize};
 use serde_json::json;
 use uuid::Uuid;
 
-use super::{AgentImport, Choice, Imports, Platform, Report, archive, digest, dir_of, remove_dir, staged_of};
+use super::{
+    AgentImport, Choice, Imports, Noted, Platform, Report, archive, digest, dir_of, remove_dir, staged_of,
+};
 use crate::RUN_QUEUE;
 
 pub const RUN_KIND: &str = "agent_import.run";
@@ -57,10 +59,12 @@ pub struct Step {
 }
 
 /// What was asked of an import: which secrets, and what to read afterwards.
-#[derive(Debug, Clone, Default, Serialize, Deserialize)]
-struct Asked {
-    secrets: Vec<Choice>,
-    digest: digest::Choice,
+#[derive(Debug, Clone, Default, Serialize, Deserialize, utoipa::ToSchema)]
+#[schema(as = AgentImportAsked)]
+#[serde(default)]
+pub struct Asked {
+    pub secrets: Vec<Choice>,
+    pub digest: digest::Choice,
 }
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -73,13 +77,7 @@ struct RunJob {
 // ── The archive ─────────────────────────────────────────────────────────────
 
 /// Keeps the archive as it came, encrypted.
-pub(super) async fn keep(
-    x: &Imports,
-    scope: Scope,
-    id: Uuid,
-    staged: &Staged,
-    skip_links: bool,
-) -> Result<(), Error> {
+pub(super) async fn keep(x: &Imports, scope: Scope, id: Uuid, staged: &Staged) -> Result<(), Error> {
     let (key, sealed) = FileKey::new(&x.env, scope.tenant_id, id, KEPT)?;
     let to = x.stores.staging_dir().join(format!("import-{id}.sealed"));
     let (from, target) = (staged.path.clone(), to.clone());
@@ -102,8 +100,8 @@ pub(super) async fn keep(
         let mut tx = x.db.scoped(scope).await?;
         sqlx::query(
             "INSERT INTO kept_files (id, tenant_id, user_id, kind, backend_id, object_key, size, sha256,
-                                     plain_size, key_version, wrapped_dek, ciphertext, skip_links)
-             VALUES ($1, $2, $3, 'import_archive', $4, $5, $6, $7, $8, $9, $10, $11, $12)",
+                                     plain_size, key_version, wrapped_dek, ciphertext)
+             VALUES ($1, $2, $3, 'import_archive', $4, $5, $6, $7, $8, $9, $10, $11)",
         )
         .bind(id)
         .bind(scope.tenant_id)
@@ -116,7 +114,6 @@ pub(super) async fn keep(
         .bind(sealed.key_version as i32)
         .bind(&sealed.wrapped_dek)
         .bind(&sealed.ciphertext)
-        .bind(skip_links)
         .execute(&mut *tx)
         .await
         .map_err(db_err)?;
@@ -137,18 +134,13 @@ pub async fn forget_archive(tx: &mut Tx, id: Uuid) -> Result<bool, Error> {
         .map_err(db_err)
 }
 
-/// The unpacked archive: what the preview left, or made again from the archive kept.
-async fn unpacked(x: &Imports, scope: Scope, id: Uuid) -> Result<PathBuf, Error> {
-    let dir = dir_of(&x.stores, id);
-    if tokio::fs::metadata(dir.join(WHOLE)).await.is_ok() {
-        return Ok(dir);
-    }
-    remove_dir(&dir).await;
-    type Kept = (Uuid, String, i32, Vec<u8>, Vec<u8>, bool);
+/// Brings the archive back as it came, into `to`.
+async fn bring(x: &Imports, scope: Scope, id: Uuid, to: &Path) -> Result<(), Error> {
+    type Kept = (Uuid, String, i32, Vec<u8>, Vec<u8>);
     let kept: Option<Kept> = {
         let mut tx = x.db.scoped(scope).await?;
         sqlx::query_as(
-            "SELECT backend_id, object_key, key_version, wrapped_dek, ciphertext, skip_links
+            "SELECT backend_id, object_key, key_version, wrapped_dek, ciphertext
              FROM kept_files WHERE id = $1",
         )
         .bind(id)
@@ -156,7 +148,7 @@ async fn unpacked(x: &Imports, scope: Scope, id: Uuid) -> Result<PathBuf, Error>
         .await
         .map_err(db_err)?
     };
-    let Some((backend, object, version, wrapped_dek, ciphertext, skip_links)) = kept else {
+    let Some((backend, object, version, wrapped_dek, ciphertext)) = kept else {
         return Err(Error::new(
             ErrorKind::Conflict,
             "The archive's files are gone: upload it again.",
@@ -169,11 +161,7 @@ async fn unpacked(x: &Imports, scope: Scope, id: Uuid) -> Result<PathBuf, Error>
     };
     let key = FileKey::open(&x.env, scope.tenant_id, id, KEPT, &sealed)?;
     let store = x.stores.open(x.db.system(), backend).await?;
-    let staging = x.stores.staging_dir();
-    let (closed, open) = (
-        staging.join(format!("import-{id}.sealed")),
-        staging.join(format!("import-{id}.archive")),
-    );
+    let closed = to.with_extension("sealed");
     let outcome = async {
         let mut body = store
             .get(&object)
@@ -189,36 +177,65 @@ async fn unpacked(x: &Imports, scope: Scope, id: Uuid) -> Result<PathBuf, Error>
             .await
             .map_err(Error::internal)?;
         drop(file);
-        let (from, to, target) = (closed.clone(), open.clone(), dir.clone());
+        let (from, to) = (closed.clone(), to.to_path_buf());
         tokio::task::spawn_blocking(move || {
             let mut read = BufReader::new(std::fs::File::open(from).map_err(Error::internal)?);
             let mut write = BufWriter::new(std::fs::File::create(&to).map_err(Error::internal)?);
             key.decrypt(&mut read, &mut write).map_err(Error::internal)?;
-            write.flush().map_err(Error::internal)?;
-            let links = if skip_links {
-                archive::Links::Skip
-            } else {
-                archive::Links::Refuse
-            };
-            archive::unpack_with(&to, &target, links)
+            write.flush().map_err(Error::internal)
         })
         .await
-        .map_err(Error::internal)??;
-        mark_whole(&dir).await
+        .map_err(Error::internal)?
     }
     .await;
-    for f in [&closed, &open] {
-        let _ = tokio::fs::remove_file(f).await;
+    let _ = tokio::fs::remove_file(&closed).await;
+    if outcome.is_err() {
+        let _ = tokio::fs::remove_file(to).await;
     }
+    outcome
+}
+
+/// The archive as it came, to give it back to its owner. The file has no name any more: it goes with its
+/// reader.
+pub async fn archive_file(x: &Imports, scope: Scope, id: Uuid) -> Result<tokio::fs::File, Error> {
+    let to = x
+        .stores
+        .staging_dir()
+        .join(format!("import-{id}-{}.archive", Uuid::now_v7()));
+    bring(x, scope, id, &to).await?;
+    let file = tokio::fs::File::open(&to).await.map_err(Error::internal);
+    let _ = tokio::fs::remove_file(&to).await;
+    file
+}
+
+/// The unpacked archive: what the preview left, or made again from the archive kept.
+async fn unpacked(x: &Imports, scope: Scope, id: Uuid) -> Result<PathBuf, Error> {
+    let dir = dir_of(&x.stores, id);
+    if tokio::fs::metadata(dir.join(WHOLE)).await.is_ok() {
+        return Ok(dir);
+    }
+    remove_dir(&dir).await;
+    let open = x.stores.staging_dir().join(format!("import-{id}.archive"));
+    bring(x, scope, id, &open).await?;
+    let outcome = async {
+        let (from, target) = (open.clone(), dir.clone());
+        let out = tokio::task::spawn_blocking(move || archive::unpack(&from, &target))
+            .await
+            .map_err(Error::internal)??;
+        mark_whole(&dir, &out.left).await
+    }
+    .await;
+    let _ = tokio::fs::remove_file(&open).await;
     if outcome.is_err() {
         remove_dir(&dir).await;
     }
     outcome.map(|()| dir)
 }
 
-/// Says that everything was unpacked: a folder without it was cut short.
-pub(super) async fn mark_whole(dir: &Path) -> Result<(), Error> {
-    tokio::fs::write(dir.join(WHOLE), b"")
+/// Says that everything was unpacked, and what stayed in the archive: a folder without it was cut short.
+pub(super) async fn mark_whole(dir: &Path, left: &[Noted]) -> Result<(), Error> {
+    let left = serde_json::to_vec(left).map_err(Error::internal)?;
+    tokio::fs::write(dir.join(WHOLE), left)
         .await
         .map_err(Error::internal)
 }

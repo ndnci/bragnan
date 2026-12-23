@@ -1342,7 +1342,6 @@
       "login_needed": "Dette kræver et brugernavn og en adgangskode: vælg en loginmetode.",
       "token_url": "Indtast adressen, der udsteder tokens.",
       "not_the_login_site": "Brug loginets eget websted (eller et underdomæne af det).",
-      "unsafe_archive": "Dette arkiv kan ikke åbnes sikkert (links, stier uden for det eller beskadiget).",
       "not_an_archive": "Vælg et zip- eller tar.gz-arkiv.",
       "not_from_an_agent": "Dette arkiv er ikke fra OpenClaw, Hermes Agent, Claude Code eller en ChatGPT-eksport.",
       "invalid_card_number": "Dette er ikke et gyldigt kortnummer.",
@@ -7179,7 +7178,6 @@
   "agentImports": {
     "title": "Importer fra en anden assistent",
     "intro": "Bring dine instruktioner, hukommelse, færdigheder, samtaler og nøgler fra OpenClaw, Hermes Agent, Claude Code eller ChatGPT. Du ser alt, før noget importeres.",
-    "sources": "Upload en zip eller tar.gz af assistentens mappe (~/.openclaw, ~/.hermes eller ~/.claude), eller dataeksporten ChatGPT sender dig. Arkivet slettes, når importen er afsluttet.",
     "choose": "Vælg et arkiv",
     "uploading": "Uploader arkivet",
     "reading": "Læser arkivet…",
@@ -7238,24 +7236,15 @@
       "logins": "Logins, der bliver tilbage",
       "loginsIntro": "Logins til et andet produkts abonnement importeres aldrig. Log ind på den tjeneste igen, hvor du har brug for det.",
       "files": "Kopieret til Filer, Importer, {platform}",
-      "filesSize": "{count, plural, one {# fil} other {# filer}}, {size}",
       "filesMore": "og {count} flere",
       "notImported": "Ikke importeret",
-      "empty": "Ingen anden fil.",
       "run": "Importer",
       "cancel": "Annuller"
     },
     "report": {
       "title": "Importeret fra {platform}",
-      "failed": "Importen stoppede før slutningen. Upload arkivet igen for at prøve igen.",
-      "instructions": "{count, plural, one {# instruktionsfil} other {# instruktionsfiler}} i dine hukommelsesdokumenter",
-      "memory": "{count, plural, one {# hukommelsesfil} other {# hukommelsesfiler}} i dine hukommelsesdokumenter",
-      "skills": "{count, plural, one {# færdighed} other {# færdigheder}} venter på din gennemgang",
-      "conversations": "{count, plural, one {# samtale} other {# samtaler}} ({messages, plural, one {# besked} other {# beskeder}})",
-      "files": "{count, plural, one {# fil} other {# filer}} kopieret til Filer, Importer, {platform}",
       "duplicates": "{count, plural, one {# var allerede her} other {# var allerede her}}",
-      "skillErrors": "Færdigheder ikke importeret",
-      "documents": "{count, plural, one {# andet dokument} other {# andre dokumenter}} som Bragnan kan citere"
+      "skillErrors": "Færdigheder ikke importeret"
     },
     "outcomes": {
       "vault": "I din boks",
@@ -7268,10 +7257,8 @@
       "subscription_login": "Login til et abonnement",
       "login_state": "Login og chat-app-tilstand",
       "database": "Database",
-      "session_database": "Sessionsdatabase, ikke læst endnu",
       "derived_index": "Søgeindeks, genopbygget af Bragnan",
       "too_large": "For stor",
-      "too_many_files": "For mange filer",
       "unreadable": "Kunne ikke læses",
       "quota": "Din opbevaring er fuld",
       "failed": "Kunne ikke kopieres",
@@ -7279,7 +7266,6 @@
     },
     "conversations": {
       "title": "Importerede samtaler",
-      "intro": "Skrivebeskyttet. For at genoptage et emne, start en ny samtale: den hukommelse, du importerede, følger med dig.",
       "none": "Ingen importeret samtale endnu.",
       "untitled": "Uden titel",
       "you": "Dig",
@@ -7393,7 +7379,6 @@
       },
       "fetch": {
         "title": "Hent mappen",
-        "intro": "Mappen arkiveres på serveren, sendes her via SSH og forhåndsvises før noget importeres.",
         "go": "Hent og forhåndsvis",
         "running": "Henter…",
         "needs": "Vis serverens fingeraftryk først, marker derefter at det er det samme."
@@ -7413,9 +7398,7 @@
     },
     "statusInfo": {
       "previewed": "Arkivet er læst. Intet importeres før du vælger hvad der skal beholdes.",
-      "running": "Hvad du valgte bliver kopieret. Du kan forlade denne side.",
       "done": "Alt hvad du valgte er nu i Bragnan.",
-      "failed": "En fejl stoppede importen før dens afslutning.",
       "cancelled": "Denne import blev annulleret: intet mere kommer fra den."
     },
     "platformInfo": "Assistenten, som denne samtale blev importeret fra."

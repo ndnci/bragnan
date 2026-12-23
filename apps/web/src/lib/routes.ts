@@ -114,7 +114,7 @@ export function firstSection(panel: SectionsPanelId): string {
 }
 
 /** Views inside a section that have an address of their own. */
-const SECTION_VIEWS: Record<string, readonly string[]> = { import: ["ssh"] };
+const SECTION_VIEWS: Record<string, readonly string[]> = { import: ["ssh", "conversations"] };
 
 function tasksList(query: URLSearchParams): { list?: string } {
   const list = query.get("list");
@@ -221,6 +221,10 @@ const ENTRIES: Entry[] = [
   {
     path: "/account/training/{id}",
     read: ({ id }) => ({ panel: "account", section: "training", view: id }),
+  },
+  {
+    path: "/account/import/conversations/{id}",
+    read: ({ id }) => ({ panel: "account", section: "import", view: "conversations", entry: id }),
   },
   ...settingsTabs.flatMap(({ id, panel }): Entry[] => [
     { path: `/${panel}/${slugOf(id)}`, read: () => ({ panel, section: id }) },

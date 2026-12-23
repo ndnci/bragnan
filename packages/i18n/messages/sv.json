@@ -1342,7 +1342,6 @@
       "login_needed": "Detta kräver ett användarnamn och ett lösenord: välj en inloggning.",
       "token_url": "Ange adressen som ger tokens.",
       "not_the_login_site": "Använd inloggningens egen webbplats (eller en underdomän till den).",
-      "unsafe_archive": "Det här arkivet kan inte öppnas på ett säkert sätt (länkar, sökvägar utanför det, eller skadat).",
       "not_an_archive": "Välj ett zip- eller tar.gz-arkiv.",
       "not_from_an_agent": "Det här arkivet kommer inte från OpenClaw, Hermes Agent, Claude Code eller en ChatGPT-export.",
       "invalid_card_number": "Det här är inte ett giltigt kortnummer.",
@@ -7179,7 +7178,6 @@
   "agentImports": {
     "title": "Importera från en annan assistent",
     "intro": "Ta med dina instruktioner, minne, färdigheter, konversationer och nycklar från OpenClaw, Hermes Agent, Claude Code eller ChatGPT. Du ser allt innan något importeras.",
-    "sources": "Ladda upp en zip eller tar.gz av assistentens mapp (~/.openclaw, ~/.hermes eller ~/.claude), eller dataexporten som ChatGPT skickar till dig. Arkivet raderas när importen är klar.",
     "choose": "Välj ett arkiv",
     "uploading": "Laddar upp arkivet",
     "reading": "Läser arkivet…",
@@ -7238,24 +7236,15 @@
       "logins": "Inloggningar som stannar kvar",
       "loginsIntro": "Inloggningar till en annan produkts prenumeration importeras aldrig. Logga in på den tjänsten igen där du behöver den.",
       "files": "Kopierade till Filer, Importer, {platform}",
-      "filesSize": "{count, plural, one {# fil} other {# filer}}, {size}",
       "filesMore": "och {count} till",
       "notImported": "Importerades inte",
-      "empty": "Ingen annan fil.",
       "run": "Importera",
       "cancel": "Avbryt"
     },
     "report": {
       "title": "Importerat från {platform}",
-      "failed": "Importen stoppades innan den var klar. Ladda upp arkivet igen för att försöka på nytt.",
-      "instructions": "{count, plural, one {# instruktionsfil} other {# instruktionsfiler}} i dina minnesdokument",
-      "memory": "{count, plural, one {# minnesfil} other {# minnesfiler}} i dina minnesdokument",
-      "skills": "{count, plural, one {# färdighet} other {# färdigheter}} väntar på din granskning",
-      "conversations": "{count, plural, one {# konversation} other {# konversationer}} ({messages, plural, one {# meddelande} other {# meddelanden}})",
-      "files": "{count, plural, one {# fil} other {# filer}} kopierade till Filer, Importer, {platform}",
       "duplicates": "{count, plural, one {# fanns redan här} other {# fanns redan här}}",
-      "skillErrors": "Färdigheter som inte importerades",
-      "documents": "{count, plural, one {# annat dokument} other {# andra dokument}} som Bragnan kan citera"
+      "skillErrors": "Färdigheter som inte importerades"
     },
     "outcomes": {
       "vault": "I ditt valv",
@@ -7268,10 +7257,8 @@
       "subscription_login": "Inloggning till en prenumeration",
       "login_state": "Inloggnings- och chattappstatus",
       "database": "Databas",
-      "session_database": "Sessionsdatabas, inte läst än",
       "derived_index": "Sökindex, återskapas av Bragnan",
       "too_large": "För stor",
-      "too_many_files": "För många filer",
       "unreadable": "Kunde inte läsas",
       "quota": "Din lagring är full",
       "failed": "Kunde inte kopieras",
@@ -7279,7 +7266,6 @@
     },
     "conversations": {
       "title": "Importerade konversationer",
-      "intro": "Skrivskyddat. För att ta upp ett ämne, starta en ny konversation: minnet du importerade följer med dig.",
       "none": "Ingen importerad konversation än.",
       "untitled": "Namnlös",
       "you": "Du",
@@ -7393,7 +7379,6 @@
       },
       "fetch": {
         "title": "Hämta mappen",
-        "intro": "Mappen arkiveras på servern, skickas hit via SSH och förhandsgranskas innan något importeras.",
         "go": "Hämta och förhandsgranska",
         "running": "Hämtar…",
         "needs": "Visa serverns fingeravtryck först, markera sedan att det är samma."
@@ -7413,9 +7398,7 @@
     },
     "statusInfo": {
       "previewed": "Arkivet lästes. Inget importeras förrän du väljer vad som ska behållas.",
-      "running": "Det du valde kopieras. Du kan lämna denna sida.",
       "done": "Allt du valde finns nu i Bragnan.",
-      "failed": "Ett fel stoppade importen innan den var klar.",
       "cancelled": "Denna import avbröts: inget mer kommer från den."
     },
     "platformInfo": "Assistenten som denna konversation importerades från."

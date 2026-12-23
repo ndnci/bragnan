@@ -1342,7 +1342,6 @@
       "login_needed": "Bunun üçün istifadəçi adı və şifrə tələb olunur: giriş seçin.",
       "token_url": "Token verən ünvanı daxil edin.",
       "not_the_login_site": "Girişin öz saytından (və ya onun alt domenindən) istifadə edin.",
-      "unsafe_archive": "Bu arxiv təhlükəsiz açıla bilməz (keçidlər, onun xaricindəki yollar və ya zədələnmiş).",
       "not_an_archive": "Zip və ya tar.gz arxivi seçin.",
       "not_from_an_agent": "Bu arxiv OpenClaw, Hermes Agent, Claude Code və ya ChatGPT ixracından deyil.",
       "invalid_card_number": "Bu etibarlı kart nömrəsi deyil.",
@@ -7179,7 +7178,6 @@
   "agentImports": {
     "title": "Başqa köməkçidən idxal",
     "intro": "OpenClaw, Hermes Agent, Claude Code və ya ChatGPT-dən təlimatlarınızı, yaddaşınızı, bacarıqlarınızı, söhbətlərinizi və açarlarınızı gətirin. Heç nə idxal olunmazdan əvvəl hər şeyi görürsünüz.",
-    "sources": "Köməkçi qovluğunun (~/.openclaw, ~/.hermes və ya ~/.claude) zip və ya tar.gz faylını və ya ChatGPT-nin sizə göndərdiyi məlumat ixracını yükləyin. İdxal bitdikdən sonra arxiv silinir.",
     "choose": "Arxiv seçin",
     "uploading": "Arxiv yüklənir",
     "reading": "Arxiv oxunur…",
@@ -7238,24 +7236,15 @@
       "logins": "Geri qalan girişlər",
       "loginsIntro": "Başqa bir məhsulun abunəsinə olan girişlər heç vaxt idxal olunmur. Həmin xidmətə ehtiyacınız olan yerdə yenidən daxil olun.",
       "files": "Fayllar, İdxal, {platform} bölməsinə kopyalanıb",
-      "filesSize": "{count, plural, one {# fayl} other {# fayl}}, {size}",
       "filesMore": "və {count} daha",
       "notImported": "İdxal edilməmişdir",
-      "empty": "Başqa fayl yoxdur.",
       "run": "İdxal",
       "cancel": "Ləğv et"
     },
     "report": {
       "title": "{platform} platformundan idxal edildi",
-      "failed": "İdxal sona çatmadan dayandı. Yenidən cəhd etmək üçün arxivi yenidən yükləyin.",
-      "instructions": "{count, plural, one {# təlimat faylı} other {# təlimat faylı}} yaddaş sənədlərinizdə",
-      "memory": "{count, plural, one {# yaddaş faylı} other {# yaddaş faylı}} yaddaş sənədlərinizdə",
-      "skills": "{count, plural, one {# bacarıq} other {# bacarıq}} nəzərdən keçirməyinizi gözləyir",
-      "conversations": "{count, plural, one {# söhbət} other {# söhbət}} ({messages, plural, one {# mesaj} other {# mesaj}})",
-      "files": "{count, plural, one {# fayl} other {# fayl}} Fayllar, İdxal, {platform} bölməsinə kopyalanıb",
       "duplicates": "{count, plural, one {# artıq burada idi} other {# artıq burada idi}}",
-      "skillErrors": "İdxal edilməmiş bacarıqlar",
-      "documents": "{count, plural, one {# digər sənəd} other {# digər sənəd}} Bragnanın istinad edə biləcəyi"
+      "skillErrors": "İdxal edilməmiş bacarıqlar"
     },
     "outcomes": {
       "vault": "Anbarınızda",
@@ -7268,10 +7257,8 @@
       "subscription_login": "Abunəyə giriş",
       "login_state": "Giriş və söhbət tətbiqinin vəziyyəti",
       "database": "Verilənlər bazası",
-      "session_database": "Sessiya verilənlər bazası, hələ oxunmadı",
       "derived_index": "Axtarış indeksi, Bragnan tərəfindən yenidən quruldu",
       "too_large": "Çox böyük",
-      "too_many_files": "Çox sayda fayl",
       "unreadable": "Oxuna bilmədi",
       "quota": "Yaddaşınız doludur",
       "failed": "Kopyalana bilmədi",
@@ -7279,7 +7266,6 @@
     },
     "conversations": {
       "title": "İdxal edilmiş söhbətlər",
-      "intro": "Yalnız oxumaq üçün. Bir mövzunu davam etdirmək üçün yeni söhbət başladın: idxal etdiyiniz yaddaş sizinlə gəlir.",
       "none": "Hələ idxal edilmiş söhbət yoxdur.",
       "untitled": "Adsız",
       "you": "Siz",
@@ -7393,7 +7379,6 @@
       },
       "fetch": {
         "title": "Qovluğu gətir",
-        "intro": "Qovluq serverdə arxivləşdirilir, SSH vasitəsilə buraya göndərilir və heç bir şey idxal edilməzdən əvvəl önizlənir.",
         "go": "Gətir və önizlə",
         "running": "Gətirilir…",
         "needs": "Əvvəlcə serverin barmaq izini göstərin, sonra eyni olduğunu işarələyin."
@@ -7413,9 +7398,7 @@
     },
     "statusInfo": {
       "previewed": "Arxiv oxundu. Nəyi saxlamaq istədiyinizi seçənə qədər heç nə idxal edilmir.",
-      "running": "Seçdikləriniz kopyalanır. Bu səhifəni tərk edə bilərsiniz.",
       "done": "Seçdiyiniz hər şey indi Bragnan'dadır.",
-      "failed": "Bir xəta idxalı sona çatmadan dayandırdı.",
       "cancelled": "Bu idxal ləğv edildi: ondan daha heç nə gəlmir."
     },
     "platformInfo": "Bu söhbətin idxal edildiyi köməkçi."

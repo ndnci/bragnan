@@ -1342,7 +1342,6 @@
       "login_needed": "Tämä vaatii käyttäjätunnuksen ja salasanan: valitse kirjautuminen.",
       "token_url": "Anna osoite, joka antaa tunnuksia.",
       "not_the_login_site": "Käytä kirjautumisen omaa sivustoa (tai sen aliverkkotunnusta).",
-      "unsafe_archive": "Tätä arkistoa ei voida avata turvallisesti (linkit, sen ulkopuoliset polut tai vaurioitunut).",
       "not_an_archive": "Valitse zip- tai tar.gz-arkisto.",
       "not_from_an_agent": "Tämä arkisto ei ole peräisin OpenClaw'sta, Hermes Agentista, Claude Codesta tai ChatGPT-viennistä.",
       "invalid_card_number": "Tämä ei ole kelvollinen korttinumero.",
@@ -7179,7 +7178,6 @@
   "agentImports": {
     "title": "Tuo toisesta avustajasta",
     "intro": "Tuo ohjeesi, muistisi, taitosi, keskustelusi ja avaimesi OpenClawista, Hermes Agentista, Claude Codesta tai ChatGPT:stä. Näet kaiken ennen kuin mitään tuodaan.",
-    "sources": "Lataa zip- tai tar.gz-tiedosto avustajan kansiosta (~/.openclaw, ~/.hermes tai ~/.claude) tai ChatGPT:n lähettämä data-export. Arkisto poistetaan tuonnin päätyttyä.",
     "choose": "Valitse arkisto",
     "uploading": "Ladataan arkistoa",
     "reading": "Luetaan arkistoa…",
@@ -7238,24 +7236,15 @@
       "logins": "Kirjautumiset, jotka jäävät taakse",
       "loginsIntro": "Toisen tuotteen tilaukseen liittyviä kirjautumisia ei koskaan tuoda. Kirjaudu uudelleen siihen palveluun, jossa tarvitset sitä.",
       "files": "Kopioitu kohteeseen Tiedostot, Tuonnit, {platform}",
-      "filesSize": "{count, plural, one {# tiedosto} other {# tiedostoa}}, {size}",
       "filesMore": "ja {count} lisää",
       "notImported": "Ei tuotu",
-      "empty": "Ei muuta tiedostoa.",
       "run": "Tuo",
       "cancel": "Peruuta"
     },
     "report": {
       "title": "Tuotu kohteesta {platform}",
-      "failed": "Tuonti keskeytyi ennen loppua. Lataa arkisto uudelleen yrittääksesi uudelleen.",
-      "instructions": "{count, plural, one {# ohjetiedosto} other {# ohjetiedostoa}} muistiasiakirjoissasi",
-      "memory": "{count, plural, one {# muistitiedosto} other {# muistitiedostoa}} muistiasiakirjoissasi",
-      "skills": "{count, plural, one {# taito} other {# taitoa}} odottamassa tarkistustasi",
-      "conversations": "{count, plural, one {# keskustelu} other {# keskustelua}} ({messages, plural, one {# viesti} other {# viestiä}})",
-      "files": "{count, plural, one {# tiedosto} other {# tiedostoa}} kopioitu kohteeseen Tiedostot, Tuonnit, {platform}",
       "duplicates": "{count, plural, one {# oli jo täällä} other {# oli jo täällä}}",
-      "skillErrors": "Taitoja ei tuotu",
-      "documents": "{count, plural, one {# muu asiakirja} other {# muuta asiakirjaa}}, joihin Bragnan voi viitata"
+      "skillErrors": "Taitoja ei tuotu"
     },
     "outcomes": {
       "vault": "Holvissasi",
@@ -7268,10 +7257,8 @@
       "subscription_login": "Kirjautuminen tilaukseen",
       "login_state": "Kirjautumisen ja keskustelusovelluksen tila",
       "database": "Tietokanta",
-      "session_database": "Istuntotietokanta, ei vielä luettu",
       "derived_index": "Hakemisto, jonka Bragnan rakentaa uudelleen",
       "too_large": "Liian suuri",
-      "too_many_files": "Liian monta tiedostoa",
       "unreadable": "Ei voitu lukea",
       "quota": "Tallennustilasi on täynnä",
       "failed": "Ei voitu kopioida",
@@ -7279,7 +7266,6 @@
     },
     "conversations": {
       "title": "Tuodut keskustelut",
-      "intro": "Vain luku. Jos haluat jatkaa aihetta, aloita uusi keskustelu: mukanasi tulee tuomasi muisti.",
       "none": "Ei vielä tuotua keskustelua.",
       "untitled": "Nimetön",
       "you": "Sinä",
@@ -7393,7 +7379,6 @@
       },
       "fetch": {
         "title": "Nouda kansio",
-        "intro": "Kansio arkistoidaan palvelimella, lähetetään tänne SSH:n yli ja esikatsellaan ennen kuin mitään tuodaan.",
         "go": "Nouda ja esikatsele",
         "running": "Noudetaan…",
         "needs": "Näytä palvelimen sormenjälki ensin, sitten merkitse, että se on sama."
@@ -7413,9 +7398,7 @@
     },
     "statusInfo": {
       "previewed": "Arkisto luettiin. Mitään ei tuoda, ennen kuin valitset, mitä säilytetään.",
-      "running": "Valitsemaasi kopioidaan. Voit poistua tältä sivulta.",
       "done": "Kaikki valitsemasi on nyt Bragnanissa.",
-      "failed": "Virhe keskeytti tuonnin ennen sen loppua.",
       "cancelled": "Tämä tuonti peruutettiin: siitä ei tule enää mitään."
     },
     "platformInfo": "Avustaja, josta tämä keskustelu tuotiin."

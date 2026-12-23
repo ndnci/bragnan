@@ -30,7 +30,7 @@ use time::OffsetDateTime;
 use uuid::Uuid;
 use zeroize::Zeroizing;
 
-use super::{AgentImport, Imports, archive::Links};
+use super::{AgentImport, Imports, aside};
 
 /// Purpose of the sealed private key (envelope associated data, and the rewrap list).
 pub const PURPOSE: &str = "import.ssh_key";
@@ -216,12 +216,14 @@ pub fn folder_command(folder: Folder, path: Option<&str>) -> Result<(String, Str
     } else {
         format!("~/{rel}")
     };
-    let command = match (absolute, parent.is_empty()) {
-        (true, true) => format!("tar -czf - -C '/' '{name}'"),
-        (true, false) => format!("tar -czf - -C '/{parent}' '{name}'"),
-        (false, true) => format!("tar -czf - '{name}'"),
-        (false, false) => format!("tar -czf - -C '{parent}' '{name}'"),
+    let from = match (absolute, parent.is_empty()) {
+        (true, true) => "-C '/' ".to_owned(),
+        (true, false) => format!("-C '/{parent}' "),
+        (false, true) => String::new(),
+        (false, false) => format!("-C '{parent}' "),
     };
+    let without = aside::excludes(folder, name);
+    let command = format!("tar {without}-czf - {from}'{name}'");
     Ok((shown, command))
 }
 
@@ -600,7 +602,7 @@ pub async fn fetch(
         };
     tracing::info!(remote = %id, bytes = staged.size, "ssh import folder fetched");
     let name = format!("{}@{}:{}", remote.user, remote.host, remote.path);
-    let created = super::create_with(x, scope, &staged, Some(name), Links::Skip).await;
+    let created = super::create(x, scope, &staged, Some(name)).await;
     staged.discard().await;
     let mut tx = x.db.scoped(scope).await?;
     sqlx::query("UPDATE agent_import_remotes SET host_key = $2 WHERE id = $1")
@@ -711,7 +713,8 @@ async fn download(
         .disconnect(russh::Disconnect::ByApplication, "", "en")
         .await;
     let code = exit.lock().ok().and_then(|s| *s);
-    // tar exits with 1 when a file changed while it was read: the archive is still whole.
+    // tar exits with 1 when a file changed while it was read: the archive is
+    // still whole, and a database caught half written is told when it is read.
     if !matches!(code, Some(0 | 1)) || staged.size == 0 {
         staged.discard().await;
         return Err(ssh_error(
@@ -730,12 +733,35 @@ mod tests {
 
     #[test]
     fn known_folders_and_paths_become_one_safe_command() {
-        let c = |f, p| folder_command(f, p).map_err(|e| e.fields[0].code.clone());
+        let c = |f, p| {
+            folder_command(f, p)
+                .map(|(shown, command)| {
+                    let words: Vec<&str> = command
+                        .split(' ')
+                        .filter(|w| !w.starts_with("--exclude='"))
+                        .collect();
+                    (shown, words.join(" "))
+                })
+                .map_err(|e| e.fields[0].code.clone())
+        };
         assert_eq!(
             c(Folder::Openclaw, None).unwrap(),
             ("~/.openclaw".into(), "tar -czf - '.openclaw'".into())
         );
         assert_eq!(c(Folder::ClaudeCode, None).unwrap().1, "tar -czf - '.claude'");
+        // The program and its older copies stay there, wherever the folder is.
+        for path in ["~/.hermes", "/srv/bots/.hermes"] {
+            let (_, command) = folder_command(Folder::Path, Some(path)).unwrap();
+            for left in ["node_modules", ".hermes/hermes-agent", ".hermes/backups"] {
+                assert!(command.contains(&format!("--exclude='{left}' ")), "{command}");
+            }
+        }
+        assert!(
+            !folder_command(Folder::Path, Some("/srv/agent"))
+                .unwrap()
+                .1
+                .contains("agent/")
+        );
         assert_eq!(
             c(Folder::Path, Some("~/bots/ada/.hermes/")).unwrap(),
             (

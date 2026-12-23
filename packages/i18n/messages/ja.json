@@ -1342,7 +1342,6 @@
       "login_needed": "ユーザー名とパスワードが必要です。ログインを選択してください。",
       "token_url": "トークンを発行するアドレスを入力してください。",
       "not_the_login_site": "ログインのサイト（またはそのサブドメイン）を使用してください。",
-      "unsafe_archive": "このアーカイブは安全に開けません（リンク、外部パス、または破損）。",
       "not_an_archive": "zipまたはtar.gzアーカイブを選択してください。",
       "not_from_an_agent": "このアーカイブはOpenClaw、Hermes Agent、Claude Code、またはChatGPTのエクスポートからのものではありません。",
       "invalid_card_number": "これは有効なカード番号ではありません。",
@@ -7179,7 +7178,6 @@
   "agentImports": {
     "title": "別のアシスタントからインポート",
     "intro": "OpenClaw、Hermes Agent、Claude Code、ChatGPTから、指示、記憶、スキル、会話、キーを移行します。インポート前にすべてを確認できます。",
-    "sources": "アシスタントのフォルダ（~/.openclaw、~/.hermes、~/.claude）のzipまたはtar.gzファイル、またはChatGPTが送信するデータエクスポートをアップロードしてください。インポートが終了するとアーカイブは削除されます。",
     "choose": "アーカイブを選択",
     "uploading": "アーカイブをアップロード中",
     "reading": "アーカイブを読み取り中…",
@@ -7238,24 +7236,15 @@
       "logins": "残されるサインイン",
       "loginsIntro": "別の製品のサブスクリプションへのサインインはインポートされません。必要な場所でそのサービスに再度サインインしてください。",
       "files": "「ファイル」の「インポート」の「{platform}」にコピーされました",
-      "filesSize": "{count, plural, other {# ファイル}}、{size}",
       "filesMore": "他 {count} 件",
       "notImported": "インポートされていません",
-      "empty": "他のファイルはありません。",
       "run": "インポート",
       "cancel": "キャンセル"
     },
     "report": {
       "title": "{platform} からインポートしました",
-      "failed": "インポートが途中で停止しました。再試行するには、アーカイブを再度アップロードしてください。",
-      "instructions": "メモリードキュメント内の {count, plural, other {# 個の指示ファイル}}",
-      "memory": "メモリードキュメント内の {count, plural, other {# 個のメモリーファイル}}",
-      "skills": "レビュー待ちの {count, plural, other {# 個のスキル}}",
-      "conversations": "{count, plural, other {# 件の会話}}（{messages, plural, other {# 件のメッセージ}}）",
-      "files": "「ファイル」の「インポート」の「{platform}」にコピーされた {count, plural, other {# 個のファイル}}",
       "duplicates": "{count, plural, other {# 件は既に存在していました}}",
-      "skillErrors": "インポートされなかったスキル",
-      "documents": "Bragnan が引用できる {count, plural, other {# 件のその他のドキュメント}}"
+      "skillErrors": "インポートされなかったスキル"
     },
     "outcomes": {
       "vault": "ボールト内",
@@ -7268,10 +7257,8 @@
       "subscription_login": "サブスクリプションへのサインイン",
       "login_state": "サインインとチャットアプリの状態",
       "database": "データベース",
-      "session_database": "セッションデータベース（未読）",
       "derived_index": "検索インデックス（Bragnan が再構築）",
       "too_large": "大きすぎます",
-      "too_many_files": "ファイルが多すぎます",
       "unreadable": "読み取れませんでした",
       "quota": "ストレージがいっぱいです",
       "failed": "コピーできませんでした",
@@ -7279,7 +7266,6 @@
     },
     "conversations": {
       "title": "インポートされた会話",
-      "intro": "読み取り専用です。話題を引き継ぐには、新しい会話を開始してください。インポートしたメモリーはそのまま引き継がれます。",
       "none": "インポートされた会話はまだありません。",
       "untitled": "無題",
       "you": "あなた",
@@ -7393,7 +7379,6 @@
       },
       "fetch": {
         "title": "フォルダーを取得",
-        "intro": "フォルダーはサーバー上でアーカイブされ、SSH経由でここに送信され、インポート前にプレビューされます。",
         "go": "取得してプレビュー",
         "running": "取得中…",
         "needs": "最初にサーバーのフィンガープリントを表示し、次にそれが同じであることを確認してください。"
@@ -7413,9 +7398,7 @@
     },
     "statusInfo": {
       "previewed": "アーカイブが読み取られました。保持するものを選択するまで、何もインポートされません。",
-      "running": "選択した内容がコピーされています。このページを離れても構いません。",
       "done": "選択したすべてのものがBragnanに追加されました。",
-      "failed": "エラーが発生し、インポートが完了前に停止しました。",
       "cancelled": "このインポートはキャンセルされました。これ以上は何もインポートされません。"
     },
     "platformInfo": "この会話がインポートされたアシスタント。"

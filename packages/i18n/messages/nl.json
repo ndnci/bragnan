@@ -1342,7 +1342,6 @@
       "login_needed": "Dit vereist een gebruikersnaam en een wachtwoord: kies een login.",
       "token_url": "Voer het adres in dat tokens geeft.",
       "not_the_login_site": "Gebruik de eigen site van de login (of een subdomein daarvan).",
-      "unsafe_archive": "Dit archief kan niet veilig worden geopend (links, paden erbuiten, of beschadigd).",
       "not_an_archive": "Kies een zip- of tar.gz-archief.",
       "not_from_an_agent": "Dit archief is niet afkomstig van OpenClaw, Hermes Agent, Claude Code of een ChatGPT-export.",
       "invalid_card_number": "Dit is geen geldig kaartnummer.",
@@ -7179,7 +7178,6 @@
   "agentImports": {
     "title": "Importeren van een andere assistent",
     "intro": "Breng je instructies, geheugen, vaardigheden, gesprekken en sleutels van OpenClaw, Hermes Agent, Claude Code of ChatGPT. Je ziet alles voordat er iets wordt geïmporteerd.",
-    "sources": "Upload een zip of tar.gz van de map van de assistent (~/.openclaw, ~/.hermes of ~/.claude), of de data-export die ChatGPT je stuurt. Het archief wordt verwijderd zodra de import eindigt.",
     "choose": "Kies een archief",
     "uploading": "Archief uploaden",
     "reading": "Archief lezen…",
@@ -7238,24 +7236,15 @@
       "logins": "Aanmeldingen die achterblijven",
       "loginsIntro": "Aanmeldingen bij een abonnement van een ander product worden nooit geïmporteerd. Meld je opnieuw aan bij die dienst waar je het nodig hebt.",
       "files": "Gekopieerd naar Bestanden, Imports, {platform}",
-      "filesSize": "{count, plural, one {# bestand} other {# bestanden}}, {size}",
       "filesMore": "en {count} meer",
       "notImported": "Niet geïmporteerd",
-      "empty": "Geen ander bestand.",
       "run": "Importeren",
       "cancel": "Annuleren"
     },
     "report": {
       "title": "Geïmporteerd van {platform}",
-      "failed": "De import is voortijdig gestopt. Upload het archief opnieuw om het opnieuw te proberen.",
-      "instructions": "{count, plural, one {# instructiebestand} other {# instructiebestanden}} in je geheugendocumenten",
-      "memory": "{count, plural, one {# geheugenbestand} other {# geheugenbestanden}} in je geheugendocumenten",
-      "skills": "{count, plural, one {# vaardigheid} other {# vaardigheden}} wachtend op je beoordeling",
-      "conversations": "{count, plural, one {# gesprek} other {# gesprekken}} ({messages, plural, one {# bericht} other {# berichten}})",
-      "files": "{count, plural, one {# bestand} other {# bestanden}} gekopieerd naar Bestanden, Imports, {platform}",
       "duplicates": "{count, plural, one {# was er al} other {# waren er al}}",
-      "skillErrors": "Vaardigheden niet geïmporteerd",
-      "documents": "{count, plural, one {# ander document} other {# andere documenten}} die Bragnan kan citeren"
+      "skillErrors": "Vaardigheden niet geïmporteerd"
     },
     "outcomes": {
       "vault": "In je kluis",
@@ -7268,10 +7257,8 @@
       "subscription_login": "Aanmelding bij een abonnement",
       "login_state": "Aanmeldings- en chat-app-status",
       "database": "Database",
-      "session_database": "Sessiedatabase, nog niet gelezen",
       "derived_index": "Zoekindex, opnieuw opgebouwd door Bragnan",
       "too_large": "Te groot",
-      "too_many_files": "Te veel bestanden",
       "unreadable": "Kon niet worden gelezen",
       "quota": "Je opslag is vol",
       "failed": "Kon niet worden gekopieerd",
@@ -7279,7 +7266,6 @@
     },
     "conversations": {
       "title": "Geïmporteerde gesprekken",
-      "intro": "Alleen lezen. Om een onderwerp op te pakken, begin een nieuw gesprek: het geïmporteerde geheugen neem je mee.",
       "none": "Nog geen geïmporteerd gesprek.",
       "untitled": "Naamloos",
       "you": "Jij",
@@ -7393,7 +7379,6 @@
       },
       "fetch": {
         "title": "Haal de map op",
-        "intro": "De map wordt op de server gearchiveerd, hierheen gestuurd via SSH en bekeken voordat er iets wordt geïmporteerd.",
         "go": "Ophalen en bekijken",
         "running": "Bezig met ophalen…",
         "needs": "Toon eerst de vingerafdruk van de server, vink dan aan dat deze hetzelfde is."
@@ -7413,9 +7398,7 @@
     },
     "statusInfo": {
       "previewed": "Het archief is gelezen. Er wordt niets geïmporteerd totdat je kiest wat je wilt bewaren.",
-      "running": "Wat je hebt gekozen, wordt gekopieerd. Je kunt deze pagina verlaten.",
       "done": "Alles wat je hebt gekozen, bevindt zich nu in Bragnan.",
-      "failed": "Een fout heeft de import gestopt voordat deze was voltooid.",
       "cancelled": "Deze import is geannuleerd: er komt niets meer van."
     },
     "platformInfo": "De assistent waarvan dit gesprek is geïmporteerd."

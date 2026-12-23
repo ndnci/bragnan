@@ -6,10 +6,12 @@
 //! Bragnan reads what the person chose ([`digest`], ADR-0056) and learns from it the usual way.
 
 pub mod archive;
+mod aside;
 pub mod conv;
 pub mod digest;
 pub mod job;
 mod kept;
+pub mod reading;
 pub mod remote;
 pub mod scan;
 pub mod stores;
@@ -21,7 +23,7 @@ use std::sync::Arc;
 use bragnan_core::config::Mode;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::redact::mask_secret_lines;
-use bragnan_db::{Db, Scope, Tx, db_err, sqlx};
+use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err, sqlx};
 use bragnan_files::{Limits, Stores, Upload};
 use bragnan_memory::ingest::{self, Added, NewSource};
 use bragnan_storage::Staged;
@@ -185,6 +187,8 @@ pub struct AgentImport {
     pub report: Option<Report>,
     /// Where it is, once started.
     pub steps: Vec<Step>,
+    /// What was asked of it, once started: to ask the same again when it stopped.
+    pub asked: Option<job::Asked>,
     /// The archive as it came, kept encrypted: its size.
     pub archive_bytes: Option<i64>,
     /// The reading of what was imported (ADR-0056).
@@ -208,10 +212,11 @@ type Row = (
     Option<OffsetDateTime>,
     Value,
     Option<i64>,
+    Option<Value>,
 );
 
 const COLUMNS: &str = "id, platform, file_name, status, preview, report, created_at, finished_at, steps,
-    (SELECT a.plain_size FROM kept_files a WHERE a.id = agent_imports.id)";
+    (SELECT a.plain_size FROM kept_files a WHERE a.id = agent_imports.id), asked";
 
 fn from_row(r: Row) -> Result<AgentImport, Error> {
     Ok(AgentImport {
@@ -228,6 +233,11 @@ fn from_row(r: Row) -> Result<AgentImport, Error> {
         digest: digest::Progress::default(),
         steps: serde_json::from_value(r.8).map_err(Error::internal)?,
         archive_bytes: r.9,
+        asked: r
+            .10
+            .map(serde_json::from_value)
+            .transpose()
+            .map_err(Error::internal)?,
         price: None,
         created_at: r.6,
         finished_at: r.7,
@@ -321,10 +331,24 @@ fn list_files(dir: &Path) -> Vec<String> {
 async fn scan_dir(dir: PathBuf) -> Result<Option<Scan>, Error> {
     tokio::task::spawn_blocking(move || {
         let files = list_files(&dir);
-        scan::scan(&dir, &files)
+        let mut found = scan::scan(&dir, &files)?;
+        let left = std::fs::read(dir.join(job::WHOLE)).unwrap_or_default();
+        found
+            .not_imported
+            .extend(serde_json::from_slice::<Vec<Noted>>(&left).unwrap_or_default());
+        Some(found)
     })
     .await
     .map_err(Error::internal)
+}
+
+/// An archive holds years of files and conversations: it may weigh this much even where one file may not.
+pub const MAX_ARCHIVE: u64 = 8 * 1024 * 1024 * 1024;
+
+/// The largest archive taken now: never more than this server has room for.
+pub fn largest(max_upload: u64, staging: &Path) -> u64 {
+    let most = max_upload.max(MAX_ARCHIVE);
+    archive::room(staging).map_or(most, |room| most.min(room))
 }
 
 /// Unpacks a staged archive (deleting it), reads it and records the preview.
@@ -334,17 +358,6 @@ pub async fn create(
     staged: &Staged,
     file_name: Option<String>,
 ) -> Result<AgentImport, Error> {
-    create_with(x, scope, staged, file_name, archive::Links::Refuse).await
-}
-
-/// Like [`create`], with the rule for links (a folder fetched over SSH leaves them out).
-pub(crate) async fn create_with(
-    x: &Imports,
-    scope: Scope,
-    staged: &Staged,
-    file_name: Option<String>,
-    links: archive::Links,
-) -> Result<AgentImport, Error> {
     {
         let mut tx = x.db.scoped(scope).await?;
         sweep(x, &mut tx).await?;
@@ -353,13 +366,13 @@ pub(crate) async fn create_with(
     let id = Uuid::now_v7();
     let dir = dir_of(&x.stores, id);
     let (archive, target) = (staged.path.clone(), dir.clone());
-    let unpacked = tokio::task::spawn_blocking(move || archive::unpack_with(&archive, &target, links))
+    let unpacked = tokio::task::spawn_blocking(move || archive::unpack(&archive, &target))
         .await
         .map_err(Error::internal);
     if !matches!(unpacked, Ok(Ok(_))) {
         staged.discard().await;
     }
-    unpacked??;
+    job::mark_whole(&dir, &unpacked??.left).await?;
     let Some(found) = scan_dir(dir.clone()).await? else {
         staged.discard().await;
         remove_dir(&dir).await;
@@ -388,8 +401,7 @@ pub(crate) async fn create_with(
         .map_err(db_err)?;
         let out = with_progress(&mut tx, row).await?;
         tx.commit().await.map_err(db_err)?;
-        job::keep(x, scope, id, staged, links == archive::Links::Skip).await?;
-        job::mark_whole(&dir).await?;
+        job::keep(x, scope, id, staged).await?;
         Ok::<_, Error>(AgentImport {
             archive_bytes: Some(i64::try_from(staged.size).unwrap_or(i64::MAX)),
             ..out
@@ -1346,4 +1358,33 @@ async fn copy_files(
         }
     }
     Ok(copied)
+}
+
+/// Deletes the archive an import came from; what it brought stays.
+pub async fn forget_archive(x: &Imports, scope: Scope, id: Uuid) -> Result<AgentImport, Error> {
+    let mut tx = x.db.scoped(scope).await?;
+    let current = get(&mut tx, id).await?;
+    if matches!(current.status.as_str(), "previewed" | "running") {
+        return Err(Error::new(
+            ErrorKind::Conflict,
+            "This import still needs its archive.",
+        ));
+    }
+    if job::forget_archive(&mut tx, id).await? {
+        audit(
+            &mut tx,
+            AuditEntry {
+                tenant_id: Some(scope.tenant_id),
+                actor_type: "user",
+                actor_id: Some(scope.user_id),
+                target_type: Some("agent_import"),
+                target_id: Some(id.to_string()),
+                ..AuditEntry::new("agent_import.archive_deleted", "success")
+            },
+        )
+        .await?;
+    }
+    let out = get(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(out)
 }

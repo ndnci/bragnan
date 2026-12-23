@@ -73,6 +73,8 @@ fn get(uri: &str, who: &(String, String)) -> Request<Body> {
 
 struct Instance {
     db: bragnan_db::Db,
+    /// What the worker does an import with.
+    imports: bragnan_agent::imports::Imports,
     app: Router,
     ada: (String, String),
     bob: (String, String),
@@ -92,7 +94,18 @@ async fn instance() -> Instance {
     })
     .expect("config");
     let envelope = bragnan_vault::Envelope::new(Arc::new(bragnan_vault::Keyring::from_key(1, [8u8; 32])));
-    let app = router(AppState::new(cfg, db.clone(), envelope));
+    let state = AppState::new(cfg, db.clone(), envelope.clone());
+    let imports = bragnan_agent::imports::Imports {
+        db: db.clone(),
+        stores: state.files.clone(),
+        env: envelope,
+        mode: bragnan_core::config::Mode::Test,
+        limits: bragnan_files::Limits {
+            default_quota: state.cfg.files.default_quota_bytes,
+            scanning: false,
+        },
+    };
+    let app = router(state);
     let BootstrapState::Issued { token, .. } = bootstrap::ensure_token(&db, time::Duration::minutes(5))
         .await
         .unwrap()
@@ -137,7 +150,13 @@ async fn instance() -> Instance {
     )
     .await;
     let bob = cookies(&h);
-    Instance { db, app, ada, bob }
+    Instance {
+        db,
+        imports,
+        app,
+        ada,
+        bob,
+    }
 }
 
 fn upload(who: &(String, String), bytes: Vec<u8>) -> Request<Body> {
@@ -215,8 +234,23 @@ async fn an_export_is_previewed_imported_and_kept_private() {
     )
     .await;
     assert_eq!(status, StatusCode::OK, "{body}");
+    // It is the worker's from there: the answer comes at once, with its steps.
+    let started: Value = serde_json::from_str(&body).unwrap();
+    assert_eq!(started["status"], "running");
+    assert_eq!(started["steps"].as_array().unwrap().len(), 7);
+    let (user_id, tenant_id): (uuid::Uuid, uuid::Uuid) =
+        bragnan_db::sqlx::query_as("SELECT user_id, tenant_id FROM agent_imports")
+            .fetch_one(i.db.system())
+            .await
+            .unwrap();
+    let ada = bragnan_db::Scope { tenant_id, user_id };
+    bragnan_agent::imports::job::carry_out(&i.imports, ada, id.parse().unwrap())
+        .await
+        .unwrap();
+    let (_, _, body) = call(&i.app, get(&format!("/api/v1/imports/{id}"), &i.ada)).await;
     let done: Value = serde_json::from_str(&body).unwrap();
     assert_eq!(done["status"], "done");
+    assert_eq!(done["report"]["check"]["whole"], true, "{body}");
     // Only the most recent conversation is to be read; the worker reads it in the background.
     assert_eq!(done["digest"]["status"], "running");
     assert_eq!(done["digest"]["total"], 1);
@@ -253,6 +287,43 @@ async fn an_export_is_previewed_imported_and_kept_private() {
             .await
             .unwrap();
     assert_eq!(stored, ("done".to_owned(), true));
+
+    // All of them can be read, by their owner alone.
+    let all = "/api/v1/imports/conversations?limit=1";
+    let (status, _, body) = call(&i.app, get(all, &i.ada)).await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+    let page: Value = serde_json::from_str(&body).unwrap();
+    assert_eq!((&page["total"], &page["more"]), (&json!(2), &json!(true)));
+    let one = page["conversations"][0]["id"].as_str().unwrap().to_owned();
+    let words = format!("/api/v1/imports/conversations/{one}/messages");
+    let (status, _, body) = call(&i.app, get(&words, &i.ada)).await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+    let said: Value = serde_json::from_str(&body).unwrap();
+    assert_eq!(said["conversation"]["id"], one.as_str());
+    assert!(!said["messages"].as_array().unwrap().is_empty());
+    let (_, _, body) = call(&i.app, get(all, &i.bob)).await;
+    assert_eq!(serde_json::from_str::<Value>(&body).unwrap()["total"], 0);
+    let archive = format!("/api/v1/imports/{id}/archive");
+    for private in [&words, &archive] {
+        let (status, _, _) = call(&i.app, get(private, &i.bob)).await;
+        assert_eq!(status, StatusCode::NOT_FOUND, "{private}");
+    }
+
+    // The archive is kept until its owner deletes it.
+    let (status, h, _) = call(&i.app, get(&archive, &i.ada)).await;
+    assert_eq!(status, StatusCode::OK);
+    let name = h[header::CONTENT_DISPOSITION].to_str().unwrap();
+    assert!(
+        name.starts_with("attachment") && name.contains("chatgpt-export.zip"),
+        "{name}"
+    );
+    let forget = |who: &(String, String)| req("DELETE", &archive, who, Value::Null);
+    let (status, _, _) = call(&i.app, forget(&i.bob)).await;
+    assert_eq!(status, StatusCode::NOT_FOUND);
+    let (status, _, body) = call(&i.app, forget(&i.ada)).await;
+    assert_eq!(status, StatusCode::OK, "{body}");
+    let (status, _, _) = call(&i.app, get(&archive, &i.ada)).await;
+    assert_eq!(status, StatusCode::CONFLICT);
 
     let (_, _, convs) = call(&i.app, get("/api/v1/conversations", &i.ada)).await;
     let convs: Value = serde_json::from_str(&convs).unwrap();

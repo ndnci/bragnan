@@ -1,5 +1,6 @@
-//! Unpacking an uploaded archive (zip, tar or tar.gz) into a private directory, refusing links,
-//! paths that leave it and archives that unpack to far more than they weigh (ADR-0055).
+//! Unpacking an archive (zip, tar or tar.gz) into a private directory, refusing paths that leave it and
+//! archives that unpack to far more than they weigh or than this server has room for (ADR-0055, ADR-0135).
+//! Links are never followed nor made: a live home has some, so each is named among what is left.
 
 use std::fs;
 use std::io::{self, Read, Write};
@@ -7,12 +8,17 @@ use std::path::{Path, PathBuf};
 
 use bragnan_core::error::{Error, ErrorKind};
 
+use super::aside::{self, Left};
+use super::scan::Noted;
+
 /// Entries an archive may hold (folders included).
-pub const MAX_ENTRIES: usize = 50_000;
-/// Bytes an archive may unpack to.
-pub const MAX_UNPACKED: u64 = 2 * 1024 * 1024 * 1024;
-/// Largest file in an archive.
-pub const MAX_FILE: u64 = 200 * 1024 * 1024;
+pub const MAX_ENTRIES: usize = 500_000;
+/// Bytes an archive may unpack to: years of conversations and files. The room left on the disk may allow less.
+pub const MAX_UNPACKED: u64 = 50 * 1024 * 1024 * 1024;
+/// What is always left free on the disk.
+const KEEP_FREE: u64 = 3 * 1024 * 1024 * 1024;
+/// Links named one by one; the rest are counted.
+const MAX_LINKS: usize = 500;
 /// An archive may unpack to this many times its size (plus a small allowance).
 const MAX_RATIO: u64 = 100;
 const RATIO_ALLOWANCE: u64 = 16 * 1024 * 1024;
@@ -86,13 +92,58 @@ struct Budget {
     entries: usize,
     total: u64,
     limit: u64,
+    /// The limit is what the disk has room for.
+    for_room: bool,
+}
+
+/// How much more this server may write where `dir` is. `None` when it cannot tell.
+pub fn room(dir: &Path) -> Option<u64> {
+    bragnan_memory::local_models::disk_free(dir).map(|free| free.saturating_sub(KEEP_FREE))
+}
+
+/// What came out of an archive.
+#[derive(Debug, Default)]
+pub struct Unpacked {
+    /// Every file, by its path.
+    pub files: Vec<String>,
+    /// What was not unpacked, and why.
+    pub left: Vec<Noted>,
+}
+
+/// Links and folders seen on the way, that stay in the archive.
+#[derive(Default)]
+struct Aside {
+    folders: Left,
+    links: Vec<String>,
+}
+
+impl Aside {
+    fn link(&mut self, name: &str) {
+        self.links.push(name.replace('\\', "/"));
+    }
+
+    fn into_notes(self) -> Vec<Noted> {
+        let mut out = self.folders.into_notes();
+        let more = self.links.len().saturating_sub(MAX_LINKS);
+        out.extend(self.links.into_iter().take(MAX_LINKS).map(|path| Noted {
+            path,
+            reason: "link".into(),
+        }));
+        if more > 0 {
+            out.push(Noted {
+                path: format!("… +{more}"),
+                reason: "link".into(),
+            });
+        }
+        out
+    }
 }
 
 impl Budget {
     fn entry(&mut self) -> Result<(), Error> {
         self.entries += 1;
         if self.entries > MAX_ENTRIES {
-            return Err(too_large("The archive has more than 50,000 entries."));
+            return Err(too_large("The archive has more than 500,000 entries."));
         }
         Ok(())
     }
@@ -110,53 +161,38 @@ fn write_entry(dest: &Path, path: &str, mut from: impl Read, budget: &mut Budget
     }
     let mut out = fs::File::create(&target).map_err(Error::internal)?;
     let mut buf = vec![0u8; 64 * 1024];
-    let mut size: u64 = 0;
     loop {
         let n = from.read(&mut buf).map_err(|_| bad("The archive is damaged."))?;
         if n == 0 {
             break;
         }
-        size += n as u64;
         budget.total += n as u64;
-        if size > MAX_FILE {
-            return Err(too_large(format!(
-                "“{}” is larger than 200 MB.",
-                path.chars().take(100).collect::<String>()
-            )));
-        }
         if budget.total > budget.limit {
-            return Err(too_large("The archive unpacks to too much data."));
+            return Err(if budget.for_room {
+                file_error(
+                    ErrorKind::PayloadTooLarge,
+                    "no_room",
+                    "This server has no room left to unpack the archive.",
+                )
+            } else {
+                too_large("The archive unpacks to too much data.")
+            });
         }
         out.write_all(&buf[..n]).map_err(Error::internal)?;
     }
     Ok(())
 }
 
-/// Unpacks `archive` into `dest` (created, and removed again on error). Returns the files'
-/// paths, relative to `dest`, sorted.
-pub fn unpack(archive: &Path, dest: &Path) -> Result<Vec<String>, Error> {
-    unpack_with(archive, dest, Links::Refuse)
-}
-
-/// What to do with a link in an archive. An uploaded archive with links is refused; a folder
-/// the instance fetched over SSH (ADR-0057) is a live home directory, where links are common:
-/// they are left out, never followed.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Links {
-    Refuse,
-    Skip,
-}
-
-/// Unpacks like [`unpack`], with the given rule for links.
-pub fn unpack_with(archive: &Path, dest: &Path, links: Links) -> Result<Vec<String>, Error> {
-    let r = unpack_inner(archive, dest, links);
+/// Unpacks `archive` into `dest` (created, and removed again on error).
+pub fn unpack(archive: &Path, dest: &Path) -> Result<Unpacked, Error> {
+    let r = unpack_inner(archive, dest);
     if r.is_err() {
         let _ = fs::remove_dir_all(dest);
     }
     r
 }
 
-fn unpack_inner(archive: &Path, dest: &Path, links: Links) -> Result<Vec<String>, Error> {
+fn unpack_inner(archive: &Path, dest: &Path) -> Result<Unpacked, Error> {
     let size = fs::metadata(archive).map_err(Error::internal)?.len();
     let mut head = [0u8; 512];
     let n = {
@@ -171,12 +207,16 @@ fn unpack_inner(archive: &Path, dest: &Path, links: Links) -> Result<Vec<String>
         )
     })?;
     fs::create_dir_all(dest).map_err(Error::internal)?;
+    let limit = MAX_UNPACKED.min(size.saturating_mul(MAX_RATIO) + RATIO_ALLOWANCE);
+    // The archive itself is kept beside, encrypted.
+    let room = room(dest).map_or(u64::MAX, |r| r.saturating_sub(size));
     let mut budget = Budget {
         entries: 0,
         total: 0,
-        limit: MAX_UNPACKED.min(size.saturating_mul(MAX_RATIO) + RATIO_ALLOWANCE),
+        limit: limit.min(room),
+        for_room: room < limit,
     };
-    let mut files = Vec::new();
+    let (mut files, mut left) = (Vec::new(), Aside::default());
     match kind {
         Kind::Zip => {
             let file = fs::File::open(archive).map_err(Error::internal)?;
@@ -184,20 +224,22 @@ fn unpack_inner(archive: &Path, dest: &Path, links: Links) -> Result<Vec<String>
             for i in 0..zip.len() {
                 budget.entry()?;
                 let entry = zip.by_index(i).map_err(|_| bad("The archive is damaged."))?;
-                if entry.is_symlink() {
-                    if links == Links::Skip {
-                        continue;
-                    }
-                    return Err(bad("The archive holds links, which are not imported."));
-                }
                 let name = entry
                     .name()
                     .map_err(|_| bad("The archive has an unreadable name."))?
                     .into_owned();
+                if entry.is_symlink() {
+                    left.link(&name);
+                    continue;
+                }
                 if entry.is_dir() {
                     continue;
                 }
                 let Some(path) = safe_path(&name)? else { continue };
+                if let Some((folder, why)) = aside::never_unpacked(&path) {
+                    left.folders.add(folder, why);
+                    continue;
+                }
                 write_entry(dest, &path, entry, &mut budget)?;
                 files.push(path);
             }
@@ -215,18 +257,21 @@ fn unpack_inner(archive: &Path, dest: &Path, links: Links) -> Result<Vec<String>
                 budget.entry()?;
                 let entry = entry.map_err(|_| bad("The archive is damaged."))?;
                 let kind = entry.header().entry_type();
-                if kind.is_symlink() || kind.is_hard_link() {
-                    if links == Links::Skip {
-                        continue;
-                    }
-                    return Err(bad("The archive holds links, which are not imported."));
-                }
-                if !kind.is_file() {
+                let link = kind.is_symlink() || kind.is_hard_link();
+                if !kind.is_file() && !link {
                     continue;
                 }
                 let name = String::from_utf8(entry.path_bytes().into_owned())
                     .map_err(|_| bad("The archive has an unreadable name."))?;
+                if link {
+                    left.link(&name);
+                    continue;
+                }
                 let Some(path) = safe_path(&name)? else { continue };
+                if let Some((folder, why)) = aside::never_unpacked(&path) {
+                    left.folders.add(folder, why);
+                    continue;
+                }
                 write_entry(dest, &path, entry, &mut budget)?;
                 files.push(path);
             }
@@ -234,7 +279,10 @@ fn unpack_inner(archive: &Path, dest: &Path, links: Links) -> Result<Vec<String>
     }
     files.sort();
     files.dedup();
-    Ok(files)
+    Ok(Unpacked {
+        files,
+        left: left.into_notes(),
+    })
 }
 
 fn read_up_to(f: &mut fs::File, buf: &mut [u8]) -> io::Result<usize> {
@@ -313,7 +361,7 @@ mod tests {
             let archive = dir.join(format!("x{i}"));
             fs::write(&archive, bytes).unwrap();
             let dest = dir.join(format!("out{i}"));
-            let files = unpack(&archive, &dest).unwrap();
+            let files = unpack(&archive, &dest).unwrap().files;
             assert_eq!(files, vec!["a/SOUL.md", "a/b/c.txt"]);
             assert_eq!(fs::read_to_string(dest.join("a/SOUL.md")).unwrap(), "be kind");
         }
@@ -321,30 +369,46 @@ mod tests {
     }
 
     #[test]
-    fn a_folder_fetched_over_ssh_skips_its_links_instead_of_failing() {
+    fn links_and_libraries_stay_in_the_archive_and_are_named() {
         let dir = tmp("links");
         let archive = dir.join("x");
         fs::write(
             &archive,
-            targz_of(&[(".openclaw/openclaw.json", b"{}")], Some(".openclaw/link")),
+            targz_of(
+                &[
+                    (".openclaw/openclaw.json", b"{}"),
+                    (".openclaw/workspace/app/node_modules/a/index.js", b"x"),
+                    (".openclaw/workspace/app/node_modules/b/index.js", b"x"),
+                ],
+                Some(".openclaw/link"),
+            ),
         )
         .unwrap();
         let dest = dir.join("out");
-        let files = unpack_with(&archive, &dest, Links::Skip).unwrap();
-        assert_eq!(files, vec![".openclaw/openclaw.json"]);
+        let out = unpack(&archive, &dest).unwrap();
+        assert_eq!(out.files, vec![".openclaw/openclaw.json"]);
+        let left: Vec<(&str, &str)> = out
+            .left
+            .iter()
+            .map(|n| (n.path.as_str(), n.reason.as_str()))
+            .collect();
+        assert_eq!(
+            left,
+            [
+                (".openclaw/workspace/app/node_modules/", "installed"),
+                (".openclaw/link", "link")
+            ]
+        );
         assert!(!dest.join(".openclaw/link").exists());
-        let refused = dir.join("refused");
-        assert!(unpack_with(&archive, &refused, Links::Refuse).is_err());
         fs::remove_dir_all(dir).unwrap();
     }
 
     #[test]
-    fn refuses_paths_that_leave_links_and_bombs() {
+    fn refuses_paths_that_leave_and_bombs() {
         let dir = tmp("bad");
         let cases: Vec<(Vec<u8>, ErrorKind)> = vec![
             (zip_of(&[("../evil", b"x")]), ErrorKind::Validation),
             (zip_of(&[("/etc/evil", b"x")]), ErrorKind::Validation),
-            (targz_of(&[("ok.txt", b"x")], Some("link")), ErrorKind::Validation),
             (b"not an archive at all".to_vec(), ErrorKind::Validation),
             (
                 zip_of(&[("zeros.bin", &vec![0u8; 20 * 1024 * 1024])]),

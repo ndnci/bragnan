@@ -1342,7 +1342,6 @@
       "login_needed": "需要用户名和密码：选择一个登录方式。",
       "token_url": "输入提供令牌的地址。",
       "not_the_login_site": "使用登录信息所属的网站（或其子域名）。",
-      "unsafe_archive": "无法安全打开此存档（包含链接、路径外部文件或已损坏）。",
       "not_an_archive": "请选择 zip 或 tar.gz 存档。",
       "not_from_an_agent": "此存档并非来自 OpenClaw、Hermes Agent、Claude Code 或 ChatGPT 导出。",
       "invalid_card_number": "这不是有效的卡号。",
@@ -7179,7 +7178,6 @@
   "agentImports": {
     "title": "从其他助手导入",
     "intro": "从OpenClaw、Hermes Agent、Claude Code或ChatGPT导入您的指令、记忆、技能、对话和密钥。导入前您将看到所有内容。",
-    "sources": "上传助手的文件夹（~/.openclaw、~/.hermes或~/.claude）的zip或tar.gz压缩包，或ChatGPT发送给您的数据导出文件。导入完成后存档将被删除。",
     "choose": "选择存档",
     "uploading": "正在上传存档",
     "reading": "正在读取存档…",
@@ -7238,24 +7236,15 @@
       "logins": "保留的登录信息",
       "loginsIntro": "其他产品订阅的登录信息永远不会被导入。请在需要的地方重新登录该服务。",
       "files": "已复制到“文件”，“导入”，{platform}",
-      "filesSize": "{count, plural, one {# 个文件} other {# 个文件}}, {size}",
       "filesMore": "以及另外 {count} 个",
       "notImported": "未导入",
-      "empty": "没有其他文件。",
       "run": "导入",
       "cancel": "取消"
     },
     "report": {
       "title": "从 {platform} 导入",
-      "failed": "导入在结束前停止。请重新上传存档以重试。",
-      "instructions": "{count, plural, one {# 个指令文件} other {# 个指令文件}} 在您的记忆文档中",
-      "memory": "{count, plural, one {# 个记忆文件} other {# 个记忆文件}} 在您的记忆文档中",
-      "skills": "{count, plural, one {# 个技能} other {# 个技能}} 等待您的审核",
-      "conversations": "{count, plural, one {# 个对话} other {# 个对话}}（{messages, plural, one {# 条消息} other {# 条消息}}）",
-      "files": "{count, plural, one {# 个文件} other {# 个文件}} 已复制到“文件”，“导入”，{platform}",
       "duplicates": "{count, plural, one {# 个已存在} other {# 个已存在}}",
-      "skillErrors": "未导入的技能",
-      "documents": "{count, plural, one {# 个其他文档} other {# 个其他文档}} Bragnan 可以引用"
+      "skillErrors": "未导入的技能"
     },
     "outcomes": {
       "vault": "在您的保管库中",
@@ -7268,10 +7257,8 @@
       "subscription_login": "订阅的登录信息",
       "login_state": "登录和聊天应用状态",
       "database": "数据库",
-      "session_database": "会话数据库，尚未读取",
       "derived_index": "搜索索引，由 Bragnan 重建",
       "too_large": "太大",
-      "too_many_files": "文件太多",
       "unreadable": "无法读取",
       "quota": "您的存储空间已满",
       "failed": "无法复制",
@@ -7279,7 +7266,6 @@
     },
     "conversations": {
       "title": "已导入的对话",
-      "intro": "只读。要接续话题，请开始新对话：您导入的记忆会随您而来。",
       "none": "尚无已导入的对话。",
       "untitled": "无标题",
       "you": "您",
@@ -7393,7 +7379,6 @@
       },
       "fetch": {
         "title": "获取文件夹",
-        "intro": "该文件夹将在服务器上归档，通过SSH发送至此，并在导入前进行预览。",
         "go": "获取并预览",
         "running": "正在获取……",
         "needs": "首先显示服务器指纹，然后确认指纹相同。"
@@ -7413,9 +7398,7 @@
     },
     "statusInfo": {
       "previewed": "压缩包已读取。在您选择保留内容之前，不会导入任何数据。",
-      "running": "您所选的内容正在复制中。您可以离开此页面。",
       "done": "您选择的所有内容现在已存入Bragnan。",
-      "failed": "导入过程中发生错误，未能完成。",
       "cancelled": "此导入已取消，不再导入任何内容。"
     },
     "platformInfo": "此对话所导入的助手。"

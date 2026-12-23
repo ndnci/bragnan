@@ -59,8 +59,6 @@ CREATE TABLE kept_files (
     size        bigint NOT NULL CHECK (size >= 0),
     sha256      text NOT NULL CHECK (char_length(sha256) = 64),
     plain_size  bigint NOT NULL CHECK (plain_size >= 0),
-    -- An archive fetched over SSH: links are left out rather than refused.
-    skip_links  boolean NOT NULL DEFAULT false,
     key_version integer NOT NULL,
     wrapped_dek bytea NOT NULL,
     ciphertext  bytea NOT NULL,
@@ -89,12 +87,12 @@ REVOKE ALL ON stored_objects FROM PUBLIC, bragnan_app;
 CREATE FUNCTION app_stored_on(p_backend uuid, OUT objects bigint, OUT bytes bigint)
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
     SELECT count(*), coalesce(sum(size), 0)::bigint FROM stored_objects
-    WHERE backend_id = p_backend AND (app_tenant() IS NULL OR tenant_id = app_tenant())
+    WHERE backend_id = p_backend AND (app_tenant() IS NULL OR (tenant_id = app_tenant() AND app_can('server')))
 $$;
 REVOKE ALL ON FUNCTION app_stored_on(uuid) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION app_stored_on(uuid) TO bragnan_app;
 
--- As in 20261212000001, for everything a storage holds.
+-- As in 20261212000001 (with the rights of 20270302000001), for everything a storage holds.
 CREATE OR REPLACE FUNCTION app_storage_migration_manifest(p_id uuid) RETURNS integer
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
 DECLARE
@@ -103,7 +101,7 @@ DECLARE
 BEGIN
     SELECT * INTO m FROM storage_migrations WHERE id = p_id FOR UPDATE;
     -- The application role may only reach its own tenant's migrations, as an administrator.
-    IF m.id IS NULL OR (app_tenant() IS NOT NULL AND (m.tenant_id <> app_tenant() OR NOT app_is_instance_admin())) THEN
+    IF m.id IS NULL OR (app_tenant() IS NOT NULL AND (m.tenant_id <> app_tenant() OR NOT app_can('server'))) THEN
         RAISE EXCEPTION 'storage migration not found' USING ERRCODE = 'P0002';
     END IF;
     INSERT INTO storage_migration_items (migration_id, version_id, object_key, size, sha256)
@@ -129,7 +127,7 @@ DECLARE
     n integer := 0;
 BEGIN
     SELECT * INTO m FROM storage_migrations WHERE id = p_id FOR UPDATE;
-    IF m.id IS NULL OR (app_tenant() IS NOT NULL AND (m.tenant_id <> app_tenant() OR NOT app_is_instance_admin())) THEN
+    IF m.id IS NULL OR (app_tenant() IS NOT NULL AND (m.tenant_id <> app_tenant() OR NOT app_can('server'))) THEN
         RAISE EXCEPTION 'storage migration not found' USING ERRCODE = 'P0002';
     END IF;
 

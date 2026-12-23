@@ -1,0 +1,138 @@
+import type { AgentImport, AgentImportPreview } from "./api";
+import type { PanelRoute } from "./routes";
+
+/** Where the things of an import go: one card each. */
+export const IMPORT_PLACES = [
+  "memory",
+  "conversations",
+  "people",
+  "automations",
+  "tasks",
+  "vault",
+  "skills",
+  "files",
+  "behind",
+] as const;
+export type ImportPlace = (typeof IMPORT_PLACES)[number];
+
+export interface ImportCard {
+  place: ImportPlace;
+  /** Null while nobody can know: people are found by reading. */
+  count: number | null;
+  /** The rest of what the card says, for its second line. */
+  more: { bytes?: number; messages?: number; projects?: number; background?: number };
+  /** Something expected is not there. */
+  short?: boolean;
+  route?: PanelRoute;
+}
+
+const sum = (values: number[]) => values.reduce((a, b) => a + b, 0);
+
+/** Whether Bragnan can meet people in it: only what is read tells it who they are. */
+const readable = (p: AgentImportPreview) => p.digest.conversations.length + p.digest.documents.pieces > 0;
+
+/** What an archive holds and where each kind goes, before anything is imported. Nothing is left without a card. */
+export function cardsOfPreview(p: AgentImportPreview): ImportCard[] {
+  const cards: ImportCard[] = [
+    { place: "memory", count: p.instructions.length + p.memory.length, more: {} },
+    {
+      place: "conversations",
+      count: sum(p.conversations.map((c) => c.conversations + c.branches)),
+      more: {
+        messages: sum(p.conversations.map((c) => c.messages)),
+        background: sum(p.conversations.map((c) => c.helpers + c.automations)),
+      },
+    },
+    { place: "people", count: null, more: {} },
+    { place: "automations", count: p.automations.length, more: {} },
+    {
+      place: "tasks",
+      count: sum(p.projects.map((x) => x.tasks)),
+      more: { projects: p.projects.length },
+    },
+    { place: "vault", count: p.secrets.length, more: {} },
+    { place: "skills", count: p.skills.filter((s) => !s.error).length, more: {} },
+    { place: "files", count: p.files_total, more: { bytes: p.files_bytes } },
+    { place: "behind", count: p.logins.length + p.not_imported.length, more: {} },
+  ];
+  return cards.filter((c) => (c.place === "people" ? readable(p) : (c.count ?? 0) > 0 || hasMore(c)));
+}
+
+const hasMore = (c: ImportCard) => sum([c.more.background ?? 0, c.more.projects ?? 0]) > 0;
+
+/** What is in Bragnan once it is done, each card opening its place. */
+export function cardsOfReport(item: AgentImport): ImportCard[] {
+  const r = item.report;
+  if (!r) return [];
+  const missing = (what: string) =>
+    r.check?.lines.some((l) => l.what === what && l.there < l.expected) ?? false;
+  const people = item.digest.report?.people ?? 0;
+  const cards: ImportCard[] = [
+    {
+      place: "memory",
+      count: r.instructions + r.memory_documents + r.documents + r.documents_known,
+      more: {},
+      route: { panel: "memory", tab: "documents" },
+    },
+    {
+      place: "conversations",
+      count: r.conversations + r.conversation_duplicates,
+      more: { messages: r.messages, background: r.background },
+      short: missing("conversations") || missing("messages"),
+      route: { panel: "account", section: "import", view: "conversations" },
+    },
+    {
+      place: "people",
+      count: item.digest.status === "none" ? 0 : people,
+      more: {},
+      route: { panel: "memory", tab: "people" },
+    },
+    {
+      place: "automations",
+      count: r.automations + r.automations_known,
+      more: {},
+      short: missing("automations"),
+      route: { panel: "automations" },
+    },
+    {
+      place: "tasks",
+      count: r.tasks + r.tasks_known,
+      more: { projects: r.projects },
+      short: missing("tasks"),
+      route: { panel: "tasks" },
+    },
+    {
+      place: "vault",
+      count: r.secrets.filter((s) => s.outcome === "vault" || s.outcome === "provider").length,
+      more: {},
+      short: r.secrets.some((s) => s.outcome === "failed"),
+      route: { panel: "vault" },
+    },
+    {
+      place: "skills",
+      count: r.skills.filter((s) => s.skill_id).length,
+      more: {},
+      route: { panel: "skills" },
+    },
+    {
+      place: "files",
+      count: r.files_copied,
+      more: { bytes: r.files_bytes },
+      short: missing("files"),
+      route: { panel: "files", folder: r.folder_id ?? undefined },
+    },
+    { place: "behind", count: r.logins.length + r.not_imported.length, more: {} },
+  ];
+  return cards.filter((c) => (c.count ?? 0) > 0 || c.short || hasMore(c));
+}
+
+/** How far an import is, between 0 and 1: every step weighs what it has to do. */
+export function progressOf(steps: AgentImport["steps"]): number {
+  const weight = (s: AgentImport["steps"][number]) => Math.max(1, s.total);
+  const all = sum(steps.map(weight));
+  if (all === 0) return 0;
+  const done = steps.map((s) =>
+    s.state === "done" ? weight(s) : s.total > 0 ? Math.min(s.done, s.total) : 0,
+  );
+  return sum(done) / all;
+}

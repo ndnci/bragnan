@@ -1342,7 +1342,7 @@
       "login_needed": "This needs a user name and a password: choose a login.",
       "token_url": "Enter the address that gives tokens.",
       "not_the_login_site": "Use the login's own site (or a subdomain of it).",
-      "unsafe_archive": "This archive cannot be opened safely (links, paths outside it, or damaged).",
+      "unsafe_archive": "This archive cannot be opened safely (paths outside it, or damaged).",
       "not_an_archive": "Choose a zip or tar.gz archive.",
       "not_from_an_agent": "This archive is not from OpenClaw, Hermes Agent, Claude Code or a ChatGPT export.",
       "invalid_card_number": "This is not a valid card number.",
@@ -1501,7 +1501,8 @@
       "model_gone": "The model’s file is no longer in Files: it cannot be used any more. Its report stays.",
       "no_known_column": "This table has none of the columns the model knows.",
       "not_set_up": "This service is not set up on this server.",
-      "too_few": "There are not enough yet."
+      "too_few": "There are not enough yet.",
+      "no_room": "This server has no room left for this archive. Free some space, then try again."
     },
     "payload_too_large": "This is larger than allowed.",
     "demo": "Not part of the demo: on your own Bragnan, this works."
@@ -7179,7 +7180,7 @@
   "agentImports": {
     "title": "Import from another assistant",
     "intro": "Bring your instructions, memory, skills, conversations and keys from OpenClaw, Hermes Agent, Claude Code or ChatGPT. You see everything before anything is imported.",
-    "sources": "Upload a zip or tar.gz of the assistant's folder (~/.openclaw, ~/.hermes or ~/.claude), or the data export ChatGPT sends you. The archive is deleted once the import ends.",
+    "sources": "Stop the assistant, then upload a zip or tar.gz of its folder (~/.openclaw, ~/.hermes or ~/.claude), or the data export ChatGPT sends you. The archive you import is kept, encrypted, until you delete it: nothing can be lost on the way.",
     "choose": "Choose an archive",
     "uploading": "Uploading the archive",
     "reading": "Reading the archive…",
@@ -7238,24 +7239,38 @@
       "logins": "Sign-ins that stay behind",
       "loginsIntro": "Sign-ins to another product's subscription are never imported. Sign in to that service again where you need it.",
       "files": "Copied into Files, Imports, {platform}",
-      "filesSize": "{count, plural, one {# file} other {# files}}, {size}",
       "filesMore": "and {count} more",
       "notImported": "Not imported",
-      "empty": "No other file.",
       "run": "Import",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "conversationsIntro": "Each conversation comes whole, in its order, with its formatting, its code, its steps and its files. The parts of a long conversation that the other assistant had cut up are put back together.",
+      "joined": "{count, plural, one {put back together from # part} other {put back together from # parts}}",
+      "helpers": "{count, plural, one {# of a helper, inside its conversation} other {# of helpers, inside their conversations}}",
+      "itself": "{count, plural, one {# started by an automation} other {# started by automations}}",
+      "people": "Nobody can count them before the conversations and notes are read. With the reading below turned on, Bragnan adds the people it finds to Memory, People.",
+      "automationsIntro": "They arrive paused, so that nothing runs twice. Turn each one on when the other assistant no longer does it.",
+      "byHand": "its timing has no equal here: you start it yourself",
+      "tasks": "{count, plural, one {# task} other {# tasks}}",
+      "vault": "The passwords and keys found are listed just below: tick those to keep.",
+      "behindIntro": "These parts are of no use outside the other assistant, or could not be read. They stay in the original archive, which Bragnan keeps.",
+      "allSecrets": "Keep them all",
+      "kept": "The original archive is kept, encrypted, until you delete it."
     },
     "report": {
       "title": "Imported from {platform}",
-      "failed": "The import stopped before the end. Upload the archive again to retry.",
-      "instructions": "{count, plural, one {# instructions file} other {# instructions files}} in your memory documents",
-      "memory": "{count, plural, one {# memory file} other {# memory files}} in your memory documents",
-      "skills": "{count, plural, one {# skill} other {# skills}} waiting for your review",
-      "conversations": "{count, plural, one {# conversation} other {# conversations}} ({messages, plural, one {# message} other {# messages}})",
-      "files": "{count, plural, one {# file} other {# files}} copied into Files, Imports, {platform}",
+      "failed": "The import stopped before the end, and its archive is no longer here. Upload it again to retry: nothing is added twice.",
       "duplicates": "{count, plural, one {# was already here} other {# were already here}}",
       "skillErrors": "Skills not imported",
-      "documents": "{count, plural, one {# other document} other {# other documents}} that Bragnan can cite"
+      "intro": "Each card opens the place where things now are.",
+      "paused": "{count, plural, one {# automation is paused: turn it on when the other assistant no longer does it.} other {# automations are paused: turn each one on when the other assistant no longer does it.}}",
+      "byHand": "{count, plural, one {# automation has a timing with no equal here: you start it yourself, its description says when it ran.} other {# automations have a timing with no equal here: you start them yourself, their descriptions say when they ran.}}",
+      "aside": {
+        "copies": "{count, plural, one {# message was there twice: it was imported once.} other {# messages were there twice: they were imported once.}}",
+        "undone": "{count, plural, one {# message that you had undone or had answered again was left out.} other {# messages that you had undone or had answered again were left out.}}",
+        "internal": "{count, plural, one {# note that the other assistant wrote for itself was left out.} other {# notes that the other assistant wrote for itself were left out.}}",
+        "masked": "{count, plural, one {# line that looked like a password or a key is hidden.} other {# lines that looked like a password or a key are hidden.}}",
+        "missing": "{count, plural, one {# message is named by the other assistant, but its text is not in the archive.} other {# messages are named by the other assistant, but their text is not in the archive.}}"
+      }
     },
     "outcomes": {
       "vault": "In your vault",
@@ -7268,22 +7283,50 @@
       "subscription_login": "Sign-in to a subscription",
       "login_state": "Sign-in and chat app state",
       "database": "Database",
-      "session_database": "Session database, not read yet",
       "derived_index": "Search index, rebuilt by Bragnan",
       "too_large": "Too large",
-      "too_many_files": "Too many files",
+      "too_many_files": "Too many files for Files",
       "unreadable": "Could not be read",
       "quota": "Your storage is full",
       "failed": "Could not be copied",
-      "agent_not_set_up": "Your assistant is not set up yet"
+      "agent_not_set_up": "Your assistant is not set up yet",
+      "program": "Run without the assistant's model: its file is in Files",
+      "automation_refused": "Automation that could not be created",
+      "project_refused": "Project that could not be created",
+      "notes_cut": "Notes too long for a task: the beginning is in the task, the whole is in Files",
+      "installed": "Part of the assistant's own program, or libraries it installed",
+      "git_history": "Version history of a code project, its files are imported",
+      "older_copies": "Older copies of the same data",
+      "logs": "Logs and temporary files",
+      "link": "A link to another place, never followed",
+      "damaged": "Copied while the assistant was writing in it: the end may be missing. Stop the assistant, then make the archive again."
     },
     "conversations": {
       "title": "Imported conversations",
-      "intro": "Read only. To pick up a topic, start a new conversation: the memory you imported comes with you.",
+      "intro": "Everything you and the other assistant said, to read and search. To pick up a topic, start a new conversation: the memory you imported comes with you.",
       "none": "No imported conversation yet.",
       "untitled": "Untitled",
       "you": "You",
-      "assistant": "Assistant"
+      "assistant": "Assistant",
+      "views": {
+        "chats": "With you",
+        "itself": "By itself"
+      },
+      "search": "Search in these conversations",
+      "notFound": "No conversation holds these words.",
+      "noneItself": "Nothing here: these are the conversations that the other assistant's automations started.",
+      "total": "{count, plural, one {# conversation} other {# conversations}}",
+      "more": "Show more conversations",
+      "moreMessages": "Show the rest",
+      "messages": "{count, plural, one {# message} other {# messages}}",
+      "beside": "{count, plural, one {# other goes with it} other {# others go with it}}",
+      "gone": "This conversation could not be opened. It may have been deleted.",
+      "thinking": "How it thought",
+      "steps": "{count, plural, one {# step} other {# steps}}",
+      "stepFailed": "failed",
+      "stepCut": "Too long to show whole: the original archive has the rest.",
+      "attachmentAt": "This file was at {path} and is not in the archive.",
+      "attachmentMissing": "Only the name of this file is in the archive."
     },
     "digest": {
       "choose": "What Bragnan reads to learn from it",
@@ -7393,7 +7436,7 @@
       },
       "fetch": {
         "title": "Fetch the folder",
-        "intro": "The folder is archived on the server, sent here over SSH and previewed before anything is imported.",
+        "intro": "Stop the other assistant first, so that its last messages are in its folder. The folder is then archived on the server, sent here over SSH and previewed before anything is imported. Its own program and its older backups stay on the server.",
         "go": "Fetch and preview",
         "running": "Fetching…",
         "needs": "Show the server’s fingerprint first, then tick that it is the same."
@@ -7413,12 +7456,94 @@
     },
     "statusInfo": {
       "previewed": "The archive was read. Nothing is imported until you choose what to keep.",
-      "running": "What you chose is being copied. You can leave this page.",
+      "running": "What you chose is being imported. You can leave this page.",
       "done": "Everything you chose is now in Bragnan.",
-      "failed": "An error stopped the import before its end.",
+      "failed": "The import stopped before its end. What was already imported stays.",
       "cancelled": "This import was cancelled: nothing more comes from it."
     },
-    "platformInfo": "The assistant this conversation was imported from."
+    "platformInfo": "The assistant this conversation was imported from.",
+    "cards": {
+      "names": {
+        "memory": "Memory",
+        "conversations": "Conversations",
+        "people": "People",
+        "automations": "Automations",
+        "tasks": "Tasks",
+        "vault": "Vault",
+        "skills": "Skills",
+        "files": "Files",
+        "behind": "Not imported"
+      },
+      "goes": {
+        "memory": "to your memory documents",
+        "conversations": "to Imported conversations",
+        "people": "to Memory, People",
+        "automations": "paused, to Automations",
+        "tasks": "to Tasks",
+        "vault": "only what you tick",
+        "skills": "to Skills, for you to review",
+        "files": "to Files, Imports",
+        "behind": "see why"
+      },
+      "there": {
+        "memory": "in your memory documents",
+        "conversations": "to read and search below",
+        "people": "in Memory, People",
+        "automations": "paused, in Automations",
+        "tasks": "in Tasks",
+        "vault": "in your vault",
+        "skills": "in Skills, for you to review",
+        "files": "in Files, Imports",
+        "behind": "see why"
+      },
+      "peopleLater": "found while Bragnan reads",
+      "messages": "{count, plural, one {# message} other {# messages}}",
+      "background": "{count, plural, one {# done by the assistant alone} other {# done by the assistant alone}}",
+      "projects": "{count, plural, one {# project} other {# projects}}",
+      "short": "Something is missing here"
+    },
+    "steps": {
+      "title": "Importing from {platform}",
+      "titleFailed": "The import from {platform} stopped",
+      "titleDone": "Imported from {platform}",
+      "names": {
+        "memory": "Instructions and memory",
+        "skills": "Skills",
+        "secrets": "Passwords and keys",
+        "files": "Files",
+        "conversations": "Conversations",
+        "projects": "Automations, projects and tasks",
+        "check": "Check"
+      },
+      "checkHint": "Everything is counted again and compared with the archive.",
+      "nothing": "Nothing to import here",
+      "of": "{done} of {total}",
+      "stoppedHere": "The import stopped at this step.",
+      "closable": "You can close this window or leave the page: the import goes on, and you can come back to it here.",
+      "failed": "What was already imported is there, and the archive is kept. Try again: the import goes on from where it stopped, and nothing is added twice.",
+      "progress": "Import progress",
+      "show": "See the steps",
+      "see": "See the result"
+    },
+    "check": {
+      "whole": "Everything the archive holds is here",
+      "missing": "Something is missing",
+      "line": "{what}: {there} of {expected}",
+      "what": {
+        "conversations": "Conversations",
+        "messages": "Messages",
+        "files": "Files",
+        "tasks": "Tasks",
+        "automations": "Automations"
+      },
+      "missingHint": "The archive still has it: “Not imported” says what and why."
+    },
+    "archive": {
+      "title": "The original archive, {size}",
+      "hint": "Kept encrypted, for you alone. Delete it once you are sure that nothing is missing.",
+      "download": "Download",
+      "confirm": "Delete the original archive? What was imported stays, but what was not can no longer be taken from it."
+    }
   },
   "outgoing": {
     "title": "Outgoing email",
@@ -8048,6 +8173,7 @@
       "admin_user_reactivated": "Reactivated an account",
       "agent_import_digest": "Read what was imported from another assistant",
       "agent_import_run": "Imported from another assistant",
+      "agent_import_archive_deleted": "Deleted the archive of an import",
       "app_blocked": "Blocked an app",
       "app_draft_installed": "Installed an app written by the assistant",
       "app_draft_submitted": "Sent an app written by the assistant to the registry",

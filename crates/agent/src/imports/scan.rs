@@ -13,13 +13,14 @@ use serde_json::Value;
 use time::Date;
 use zeroize::Zeroizing;
 
+use super::aside::{self, Left};
 use super::conv::{self, Format};
 use super::stores::{self, Store};
 use super::text;
 use crate::skill_files::{self, Folder};
 
 /// Files copied into Files, at most.
-pub const MAX_COPIED: usize = 10_000;
+pub const MAX_COPIED: usize = 50_000;
 /// Larger text files are not checked for secrets, so not copied.
 const MAX_CHECKED: u64 = 20 * 1024 * 1024;
 /// Files listed by name in a preview (the rest are counted).
@@ -124,8 +125,9 @@ impl std::fmt::Debug for Secret {
 #[schema(as = AgentImportNote)]
 pub struct Noted {
     pub path: String,
-    /// `holds_secret`, `subscription_login`, `login_state`, `database`, `session_database`,
-    /// `derived_index`, `too_large`, `too_many_files`, `unreadable`, `skill_invalid`, ….
+    /// `holds_secret`, `subscription_login`, `login_state`, `database`, `damaged`, `derived_index`,
+    /// `installed`, `git_history`, `older_copies`, `logs`, `link`, `too_large`, `too_many_files`,
+    /// `unreadable`, `program`, ….
     pub reason: String,
 }
 
@@ -702,6 +704,8 @@ pub fn scan(dir: &Path, files: &[String]) -> Option<Scan> {
     };
     let mut found: Vec<Found> = Vec::new();
     let mut kept: Vec<Store> = Vec::new();
+    // Folders that are not the person's, or that hold more than can be copied: named once.
+    let mut left = Left::default();
 
     // Skill folders: every SKILL.md under a `skills/` folder; the files below it belong to it.
     let skill_dirs: Vec<String> = files
@@ -720,6 +724,18 @@ pub fn scan(dir: &Path, files: &[String]) -> Option<Scan> {
 
     for f in files {
         let full = dir.join(f);
+        if let Some(rel) = f.strip_prefix(root.as_str()) {
+            let inside = if platform == Platform::Hermes {
+                in_profile(rel)
+            } else {
+                rel
+            };
+            if let Some((folder, why)) = aside::of(platform, inside) {
+                let before = f.len() - inside.len();
+                left.add(&f[..before + folder.len()], why);
+                continue;
+            }
+        }
         if let Some(d) = skill_of(f) {
             let rel = f[d.len()..].to_owned();
             let size = std::fs::metadata(&full).map(|m| m.len()).unwrap_or(0);
@@ -743,7 +759,15 @@ pub fn scan(dir: &Path, files: &[String]) -> Option<Scan> {
         {
             continue;
         }
-        match role(platform, rel, has_workspace) {
+        let role_of_it = role(platform, rel, has_workspace);
+        // Copied while it was being written: what can be read is imported, and the person is told.
+        if matches!(role_of_it, Role::Conversations(_) | Role::Store(_))
+            && database(rel)
+            && !conv::sqlite::whole(&full)
+        {
+            s.not_imported.push(noted(f, "damaged"));
+        }
+        match role_of_it {
             Role::Instructions | Role::Memory(..) | Role::TypedMemory => {
                 let Some(text) = read_text(&full) else {
                     candidates.push(f.clone());
@@ -857,11 +881,12 @@ pub fn scan(dir: &Path, files: &[String]) -> Option<Scan> {
             }
         }
         if s.copy.len() >= MAX_COPIED {
-            s.not_imported.push(noted(&f, "too_many_files"));
+            left.add(f.rsplit_once('/').map_or("", |(d, _)| d), "too_many_files");
             continue;
         }
         s.copy.push((f, size));
     }
+    s.not_imported.extend(left.into_notes());
     s.kept = stores::together(kept);
     for p in &s.kept.programs {
         s.not_imported.push(noted(p, "program"));

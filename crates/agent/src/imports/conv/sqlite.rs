@@ -31,6 +31,16 @@ pub fn open(path: &Path) -> Result<Connection, String> {
     Ok(conn)
 }
 
+/// Whether a database is in one piece. One copied while its program was writing in it may not be.
+pub fn whole(path: &Path) -> bool {
+    open(path)
+        .and_then(|c| {
+            c.query_row("PRAGMA quick_check(1)", [], |r| r.get::<_, String>(0))
+                .map_err(|e| e.to_string())
+        })
+        .is_ok_and(|said| said == "ok")
+}
+
 /// The columns of a table; none when the table is not there.
 pub fn columns(conn: &Connection, table: &str) -> Result<HashSet<String>, String> {
     let mut s = conn

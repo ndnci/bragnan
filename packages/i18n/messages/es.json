@@ -1342,7 +1342,6 @@
       "login_needed": "Esto necesita un nombre de usuario y una contraseña: elige un inicio de sesión.",
       "token_url": "Ingresa la dirección que proporciona tokens.",
       "not_the_login_site": "Usa el sitio propio de la credencial (o un subdominio).",
-      "unsafe_archive": "Este archivo comprimido no se puede abrir con seguridad (enlaces, rutas que salen de él o está dañado).",
       "not_an_archive": "Elige un archivo zip o tar.gz.",
       "not_from_an_agent": "Este archivo no es de OpenClaw, Hermes Agent, Claude Code ni una exportación de ChatGPT.",
       "invalid_card_number": "No es un número de tarjeta válido.",
@@ -7179,7 +7178,6 @@
   "agentImports": {
     "title": "Importar desde otro asistente",
     "intro": "Trae tus instrucciones, tu memoria, tus skills, tus conversaciones y tus claves desde OpenClaw, Hermes Agent, Claude Code o ChatGPT. Lo ves todo antes de que se importe nada.",
-    "sources": "Sube un zip o tar.gz de la carpeta del asistente (~/.openclaw, ~/.hermes o ~/.claude), o la exportación de datos que te envía ChatGPT. El archivo se borra cuando termina la importación.",
     "choose": "Elegir un archivo",
     "uploading": "Subiendo el archivo",
     "reading": "Leyendo el archivo…",
@@ -7238,24 +7236,15 @@
       "logins": "Inicios de sesión que se quedan atrás",
       "loginsIntro": "Los inicios de sesión en la suscripción de otro producto nunca se importan. Vuelve a iniciar sesión en ese servicio donde lo necesites.",
       "files": "Copiados en Archivos, Imports, {platform}",
-      "filesSize": "{count, plural, one {# archivo} other {# archivos}}, {size}",
       "filesMore": "y {count} más",
       "notImported": "No importado",
-      "empty": "Ningún otro archivo.",
       "run": "Importar",
       "cancel": "Cancelar"
     },
     "report": {
       "title": "Importado desde {platform}",
-      "failed": "La importación se detuvo antes de terminar. Vuelve a subir el archivo para intentarlo de nuevo.",
-      "instructions": "{count, plural, one {# archivo de instrucciones} other {# archivos de instrucciones}} en tus documentos de memoria",
-      "memory": "{count, plural, one {# archivo de memoria} other {# archivos de memoria}} en tus documentos de memoria",
-      "skills": "{count, plural, one {# skill} other {# skills}} a la espera de tu revisión",
-      "conversations": "{count, plural, one {# conversación} other {# conversaciones}} ({messages, plural, one {# mensaje} other {# mensajes}})",
-      "files": "{count, plural, one {# archivo copiado} other {# archivos copiados}} en Archivos, Imports, {platform}",
       "duplicates": "{count, plural, one {# ya estaba aquí} other {# ya estaban aquí}}",
-      "skillErrors": "Skills no importadas",
-      "documents": "{count, plural, one {# otro documento} other {# otros documentos}} que Bragnan puede citar"
+      "skillErrors": "Skills no importadas"
     },
     "outcomes": {
       "vault": "En tu bóveda",
@@ -7268,10 +7257,8 @@
       "subscription_login": "Inicio de sesión en una suscripción",
       "login_state": "Estado de sesiones y apps de mensajería",
       "database": "Base de datos",
-      "session_database": "Base de datos de sesiones, aún no se lee",
       "derived_index": "Índice de búsqueda, Bragnan lo reconstruye",
       "too_large": "Demasiado grande",
-      "too_many_files": "Demasiados archivos",
       "unreadable": "No se pudo leer",
       "quota": "Tu almacenamiento está lleno",
       "failed": "No se pudo copiar",
@@ -7279,7 +7266,6 @@
     },
     "conversations": {
       "title": "Conversaciones importadas",
-      "intro": "Solo lectura. Para retomar un tema, empieza una conversación nueva: la memoria que importaste te acompaña.",
       "none": "Aún no hay conversaciones importadas.",
       "untitled": "Sin título",
       "you": "Tú",
@@ -7393,7 +7379,6 @@
       },
       "fetch": {
         "title": "Traer la carpeta",
-        "intro": "La carpeta se archiva en el servidor, se envía aquí por SSH y se muestra antes de importar nada.",
         "go": "Traer y ver",
         "running": "Trayendo…",
         "needs": "Muestra primero la huella del servidor y marca que es la misma."
@@ -7413,9 +7398,7 @@
     },
     "statusInfo": {
       "previewed": "Se ha leído el archivo. No se importa nada hasta que elijas qué conservar.",
-      "running": "Se está copiando lo que elegiste. Puedes salir de esta página.",
       "done": "Todo lo que elegiste ya está en Bragnan.",
-      "failed": "Un error detuvo la importación antes de terminar.",
       "cancelled": "Esta importación se canceló: no traerá nada más."
     },
     "platformInfo": "El asistente del que se importó esta conversación."
