@@ -163,6 +163,8 @@ function Field({
           )}
           <DatePicker
             size="xs"
+            // The days near and the time are sometimes wider than seven columns.
+            className="self-center"
             value={date || null}
             date={month}
             onDateChange={setMonth}

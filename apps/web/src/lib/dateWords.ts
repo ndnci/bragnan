@@ -7,9 +7,12 @@ export function dateNames(locale: string) {
     // The calendar gives `YYYY-MM-DD`, sometimes with a time after it.
     return (date: string) => format.format(utc(date.slice(0, 10)));
   };
+  // The seven columns are narrow. Arabic shortens nothing: its days are then one letter, as on its calendars.
+  const short = by({ weekday: "short" });
+  const wide = Array.from({ length: 7 }, (_, d) => short(`2026-12-2${d}`)).some((name) => name.length > 5);
   return {
     day: by({ dateStyle: "full" }),
-    weekday: by({ weekday: "short" }),
+    weekday: wide ? by({ weekday: "narrow" }) : short,
     month: by({ month: "long", year: "numeric" }),
     shortMonth: by({ month: "short" }),
     year: by({ year: "numeric" }),

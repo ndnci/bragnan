@@ -18,6 +18,9 @@ describe("the words of a calendar", () => {
 
   it("exist in every language", () => {
     for (const locale of locales) {
+      const { weekday } = dateNames(locale);
+      const days = Array.from({ length: 7 }, (_, d) => weekday(`2026-12-2${d}`));
+      expect(Math.max(...days.map((d) => d.length)), `${locale}: ${days}`).toBeLessThanOrEqual(5);
       const { hour, minute } = fieldNames(locale);
       expect(hour && minute, locale).toBeTruthy();
       const near = nearDays("2026-12-23", locale).map((d) => d.name);
