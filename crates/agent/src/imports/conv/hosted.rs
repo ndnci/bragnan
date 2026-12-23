@@ -79,9 +79,7 @@ impl Written {
     }
 
     fn give(&self, id: &str) -> Option<Attachment> {
-        self.texts
-            .get(id)
-            .map(|(name, text)| holding(name.clone(), text))
+        self.texts.get(id).map(|(name, text)| holding(name.clone(), text))
     }
 }
 
@@ -108,7 +106,13 @@ fn ending<'a>(kind: &str, language: Option<&'a str>) -> &'a str {
 fn file_name(title: &str, ending: &str) -> String {
     let name: String = title
         .chars()
-        .map(|c| if c.is_control() || r#"/\:*?"<>|"#.contains(c) { '-' } else { c })
+        .map(|c| {
+            if c.is_control() || r#"/\:*?"<>|"#.contains(c) {
+                '-'
+            } else {
+                c
+            }
+        })
         .take(80)
         .collect();
     let name = name.trim().trim_matches('.');
@@ -203,9 +207,9 @@ fn claude_message(turns: &mut Turns, written: &mut Written, m: &Value) {
                 let said = answer(b.get("content").unwrap_or(&Value::Null));
                 turns.result(id, word(b, "name"), &said, failed);
             }
-            Some("image" | "document") => {
-                turns.made(named(word(b, "file_name").or_else(|| word(b, "name")).unwrap_or("file")))
-            }
+            Some("image" | "document") => turns.made(named(
+                word(b, "file_name").or_else(|| word(b, "name")).unwrap_or("file"),
+            )),
             Some("injected_prompt_block" | "token_budget" | "redacted_thinking") => turns.aside.internal += 1,
             _ => {
                 if let Some(t) = word(b, "text") {
@@ -273,12 +277,18 @@ pub fn deepseek(path: &Path, each: Each<'_>) -> Result<(), String> {
         let walked: Vec<&str> = on.iter().map(|n| n.id.as_str()).collect();
         turns.aside.undone += nodes
             .iter()
-            .filter(|n| !walked.contains(&n.id.as_str()) && n.value.get("message").is_some_and(|m| !m.is_null()))
+            .filter(|n| {
+                !walked.contains(&n.id.as_str()) && n.value.get("message").is_some_and(|m| !m.is_null())
+            })
             .count();
         for m in on.iter().filter_map(|n| n.value.get("message")) {
             let when = moment(m, &["inserted_at"]);
             let files: Vec<Attachment> = list(m, "files")
-                .filter_map(|f| word(f, "file_name").or_else(|| word(f, "name")).or_else(|| f.as_str()))
+                .filter_map(|f| {
+                    word(f, "file_name")
+                        .or_else(|| word(f, "name"))
+                        .or_else(|| f.as_str())
+                })
                 .map(named)
                 .collect();
             let mut asked = Vec::new();
@@ -290,7 +300,11 @@ pub fn deepseek(path: &Path, each: Each<'_>) -> Result<(), String> {
                     "THINK" => turns.thought(text),
                     "RESPONSE" => said.push(text),
                     kind => {
-                        let known = if text.is_empty() { shown(f) } else { text.to_owned() };
+                        let known = if text.is_empty() {
+                            shown(f)
+                        } else {
+                            text.to_owned()
+                        };
                         turns.call("", &kind.to_ascii_lowercase(), "");
                         turns.answered(None, &known);
                     }
@@ -382,7 +396,11 @@ pub fn grok(path: &Path, each: Each<'_>) -> Result<(), String> {
             }
             turns.thought(word(m, "thinking_trace").unwrap_or_default());
             for s in list(m, "steps") {
-                turns.call("", word(s, "title").or_else(|| word(s, "type")).unwrap_or("step"), &shown(s));
+                turns.call(
+                    "",
+                    word(s, "title").or_else(|| word(s, "type")).unwrap_or("step"),
+                    &shown(s),
+                );
             }
             turns.agent(&grok_text(m), when, word(m, "model"));
         }
@@ -415,11 +433,13 @@ pub fn vibe(path: &Path, each: Each<'_>) -> Result<(), String> {
     let mut turns = Turns::default();
     for m in &messages {
         let when = moment(m, &["createdAt"]);
-        let files = list(m, "files").filter_map(|f| word(f, "name")).map(|name| Attachment {
-            name: name.to_owned(),
-            path: Some(format!("{stem}-files/{name}")),
-            ..Attachment::default()
-        });
+        let files = list(m, "files")
+            .filter_map(|f| word(f, "name"))
+            .map(|name| Attachment {
+                name: name.to_owned(),
+                path: Some(format!("{stem}-files/{name}")),
+                ..Attachment::default()
+            });
         if word(m, "role") == Some("user") {
             turns.user(word(m, "content").unwrap_or_default(), when, files.collect());
             continue;
@@ -441,15 +461,20 @@ pub fn vibe(path: &Path, each: Each<'_>) -> Result<(), String> {
                     }
                 }
                 Some("image_url") => turns.made(attachment(word(c, "imageUrl").unwrap_or("image"))),
-                Some("file_reference") => {
-                    turns.made(named(word(c, "fileAlt").or_else(|| word(c, "fileReference")).unwrap_or("file")))
-                }
+                Some("file_reference") => turns.made(named(
+                    word(c, "fileAlt")
+                        .or_else(|| word(c, "fileReference"))
+                        .unwrap_or("file"),
+                )),
                 _ => {}
             }
         }
         for c in list(m, "canvas") {
             let title = word(c, "title").unwrap_or("canvas");
-            turns.made(holding(file_name(title, "md"), word(c, "content").unwrap_or_default()));
+            turns.made(holding(
+                file_name(title, "md"),
+                word(c, "content").unwrap_or_default(),
+            ));
         }
         if words.trim().is_empty() {
             words = word(m, "content").unwrap_or_default().to_owned();
@@ -548,7 +573,10 @@ pub fn gemini(path: &Path, each: Each<'_>) -> Result<(), String> {
             turns.agent(&said, when, None);
         }
         let made = turns.finish(Conversation {
-            key: format!("gemini:{}", first.map_or(0, |f| f.unix_timestamp_nanos() / 1_000_000)),
+            key: format!(
+                "gemini:{}",
+                first.map_or(0, |f| f.unix_timestamp_nanos() / 1_000_000)
+            ),
             started: first,
             records,
             ..Conversation::default()

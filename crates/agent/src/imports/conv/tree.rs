@@ -28,7 +28,11 @@ pub fn way<'a, 'b>(nodes: &'b [Node<'a>], shown: Option<&str>) -> (Vec<&'b Node<
         return (nodes.iter().collect(), 0);
     }
     let last = shown.and_then(|s| by_id.get(s).copied()).or_else(|| {
-        let followed: HashSet<&str> = nodes.iter().filter_map(|n| parent(n)).map(|p| p.id.as_str()).collect();
+        let followed: HashSet<&str> = nodes
+            .iter()
+            .filter_map(|n| parent(n))
+            .map(|p| p.id.as_str())
+            .collect();
         nodes
             .iter()
             .enumerate()
@@ -71,14 +75,20 @@ mod tests {
         let ids = |list: &[(&str, &str)], shown| {
             let n = nodes(&v, list);
             let (way, others) = way(&n, shown);
-            (way.iter().map(|n| n.id.clone()).collect::<Vec<_>>().join(""), others)
+            (
+                way.iter().map(|n| n.id.clone()).collect::<Vec<_>>().join(""),
+                others,
+            )
         };
         let tree = [("a", ""), ("b", "a"), ("c", "b"), ("d", "a"), ("e", "d")];
         assert_eq!(ids(&tree, None), ("ade".into(), 2));
         assert_eq!(ids(&tree, Some("c")), ("abc".into(), 2));
         assert_eq!(ids(&tree, Some("gone")), ("ade".into(), 2));
         // Nothing says what follows what: all of it, in order.
-        assert_eq!(ids(&[("a", ""), ("b", ""), ("c", "nowhere")], None), ("abc".into(), 0));
+        assert_eq!(
+            ids(&[("a", ""), ("b", ""), ("c", "nowhere")], None),
+            ("abc".into(), 0)
+        );
         // A circle ends.
         assert_eq!(ids(&[("a", "b"), ("b", "a")], Some("a")), ("ba".into(), 0));
     }

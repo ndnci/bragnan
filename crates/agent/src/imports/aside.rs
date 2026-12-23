@@ -50,7 +50,11 @@ fn top(platform: Platform) -> &'static [(&'static str, &'static str)] {
             ("telemetry", "logs"),
             ("shell-snapshots", "logs"),
         ],
-        Platform::Chatgpt => &[],
+        // The programs that live in the folder of the claws.
+        Platform::Nanobot | Platform::Zeroclaw | Platform::Nullclaw | Platform::Picoclaw => {
+            &[("logs", "logs"), ("bin", "installed")]
+        }
+        _ => &[],
     }
 }
 

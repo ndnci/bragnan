@@ -7,7 +7,9 @@ use time::OffsetDateTime;
 use super::{Attachment, Turns, attachment, base_name, iso};
 
 pub fn word<'a>(v: &'a Value, key: &str) -> Option<&'a str> {
-    v.get(key).and_then(Value::as_str).filter(|s| !s.trim().is_empty())
+    v.get(key)
+        .and_then(Value::as_str)
+        .filter(|s| !s.trim().is_empty())
 }
 
 pub fn first<'a>(v: &'a Value, keys: &[&str]) -> Option<&'a str> {
@@ -100,7 +102,11 @@ fn part(p: &Value) -> Part<'_> {
             .or_else(|| word(p, "content"))
             .unwrap_or_default()
     };
-    let id = || first(p, &["id", "toolCallId", "tool_use_id", "tool_call_id"]).unwrap_or_default().to_owned();
+    let id = || {
+        first(p, &["id", "toolCallId", "tool_use_id", "tool_call_id"])
+            .unwrap_or_default()
+            .to_owned()
+    };
     match word(p, "type").unwrap_or("text") {
         "text" | "input_text" | "output_text" | "info" => Part::Text(text()),
         "thinking" | "think" | "reasoning" => {
@@ -131,9 +137,14 @@ fn part(p: &Value) -> Part<'_> {
         }
         "toolResponse" => {
             let r = p.get("toolResult").unwrap_or(&Value::Null);
-            let said = r.pointer("/value/content").or_else(|| r.get("value")).or_else(|| r.get("error"));
+            let said = r
+                .pointer("/value/content")
+                .or_else(|| r.get("value"))
+                .or_else(|| r.get("error"));
             let failed = word(r, "status") == Some("error")
-                || r.pointer("/value/isError").and_then(Value::as_bool).unwrap_or(false);
+                || r.pointer("/value/isError")
+                    .and_then(Value::as_bool)
+                    .unwrap_or(false);
             Part::Result(id(), None, words_of(said.unwrap_or(&Value::Null)), failed)
         }
         "tool_result" => Part::Result(
@@ -149,7 +160,8 @@ fn part(p: &Value) -> Part<'_> {
                 .map(str::to_owned)
                 .or_else(|| {
                     // The bytes themselves, with their kind beside.
-                    let data = word(p, "data").or_else(|| p.pointer("/source/data").and_then(Value::as_str))?;
+                    let data =
+                        word(p, "data").or_else(|| p.pointer("/source/data").and_then(Value::as_str))?;
                     let mime = first(p, &["mimeType", "mime_type", "media_type"])
                         .or_else(|| p.pointer("/source/media_type").and_then(Value::as_str))
                         .unwrap_or("image/png");
@@ -157,12 +169,19 @@ fn part(p: &Value) -> Part<'_> {
                 });
             at.map_or(Part::Internal, |a| Part::File(attachment(&a)))
         }
-        "redactedThinking" | "redacted_thinking" | "systemNotification" | "actionRequired"
+        "redactedThinking"
+        | "redacted_thinking"
+        | "systemNotification"
+        | "actionRequired"
         | "toolConfirmationRequest" => Part::Internal,
         "error" => Part::Other(shown(p)),
         _ => {
             let t = text();
-            if t.is_empty() { Part::Other(shown(p)) } else { Part::Text(t) }
+            if t.is_empty() {
+                Part::Other(shown(p))
+            } else {
+                Part::Text(t)
+            }
         }
     }
 }
@@ -192,7 +211,9 @@ fn of_the_person(role: &str) -> bool {
 
 /// One message as model APIs write it, with the fields programs add to it.
 pub fn message(turns: &mut Turns, m: &Value, when: Option<OffsetDateTime>) {
-    let role = first(m, &["role", "sender", "by"]).unwrap_or("assistant").to_ascii_lowercase();
+    let role = first(m, &["role", "sender", "by"])
+        .unwrap_or("assistant")
+        .to_ascii_lowercase();
     let content = m
         .get("contentParts")
         .or_else(|| m.get("content"))
@@ -219,7 +240,10 @@ pub fn message(turns: &mut Turns, m: &Value, when: Option<OffsetDateTime>) {
     let mut attached = files(m);
     if of_the_person(&role) {
         let mut words: Vec<&str> = Vec::new();
-        for p in content.as_array().map_or(std::slice::from_ref(content), Vec::as_slice) {
+        for p in content
+            .as_array()
+            .map_or(std::slice::from_ref(content), Vec::as_slice)
+        {
             match part(p) {
                 Part::Text(t) => words.push(t),
                 Part::File(f) => attached.push(f),
@@ -243,7 +267,10 @@ pub fn message(turns: &mut Turns, m: &Value, when: Option<OffsetDateTime>) {
         turns.made(f);
     }
     let mut words: Vec<String> = Vec::new();
-    for p in content.as_array().map_or(std::slice::from_ref(content), Vec::as_slice) {
+    for p in content
+        .as_array()
+        .map_or(std::slice::from_ref(content), Vec::as_slice)
+    {
         match part(p) {
             Part::Text(t) if !t.trim().is_empty() => words.push(t.to_owned()),
             Part::Text(_) | Part::Internal => {}
@@ -260,21 +287,35 @@ pub fn message(turns: &mut Turns, m: &Value, when: Option<OffsetDateTime>) {
                 }
                 turns.call(&id, &tool, &input);
                 let c = p.get("tool_call").unwrap_or(p);
-                if let Some(out) = ["output", "result"].iter().find_map(|k| c.get(*k)).filter(|o| !o.is_null())
+                if let Some(out) = ["output", "result"]
+                    .iter()
+                    .find_map(|k| c.get(*k))
+                    .filter(|o| !o.is_null())
                 {
-                    turns.result(&id, Some(&tool), &words_of(out), word(p, "state") == Some("error"));
+                    turns.result(
+                        &id,
+                        Some(&tool),
+                        &words_of(out),
+                        word(p, "state") == Some("error"),
+                    );
                 }
             }
             Part::Result(id, tool, said, failed) => turns.result(&id, tool.as_deref(), &said, failed),
         }
     }
     turns.agent(&words.join("\n\n"), when, model);
-    for c in ["tool_calls", "toolCalls", "tools"].iter().flat_map(|k| list(m, k)) {
+    for c in ["tool_calls", "toolCalls", "tools"]
+        .iter()
+        .flat_map(|k| list(m, k))
+    {
         let f = c.get("function").unwrap_or(c);
         let Some(tool) = first(f, &["name", "apiName", "tool"]) else {
             continue;
         };
-        let input = f.get("arguments").or_else(|| f.get("args")).unwrap_or(&Value::Null);
+        let input = f
+            .get("arguments")
+            .or_else(|| f.get("args"))
+            .unwrap_or(&Value::Null);
         turns.call(word(c, "id").unwrap_or_default(), tool, &shown(input));
     }
 }
@@ -308,10 +349,19 @@ mod tests {
         ]);
         assert_eq!(c.aside.internal, 1);
         assert_eq!(c.messages.len(), 2);
-        assert_eq!(c.messages[0].extra.attachments[0].data.as_deref(), Some(&[0u8, 1, 2][..]));
+        assert_eq!(
+            c.messages[0].extra.attachments[0].data.as_deref(),
+            Some(&[0u8, 1, 2][..])
+        );
         let e = &c.messages[1].extra;
-        assert_eq!((c.messages[1].text.as_str(), e.thinking.as_deref()), ("A cat.", Some("I look.")));
-        assert_eq!((e.steps[0].tool.as_str(), e.steps[0].output.as_deref()), ("look", Some("a cat")));
+        assert_eq!(
+            (c.messages[1].text.as_str(), e.thinking.as_deref()),
+            ("A cat.", Some("I look."))
+        );
+        assert_eq!(
+            (e.steps[0].tool.as_str(), e.steps[0].output.as_deref()),
+            ("look", Some("a cat"))
+        );
     }
 
     #[test]
@@ -333,7 +383,10 @@ mod tests {
         let texts: Vec<&str> = c.messages.iter().map(|m| m.text.as_str()).collect();
         assert_eq!(texts, ["Read it", "I read it.", "Done."]);
         let steps = &c.messages[2].extra.steps;
-        assert_eq!((steps[0].tool.as_str(), steps[0].output.as_deref()), ("read", Some("hello")));
+        assert_eq!(
+            (steps[0].tool.as_str(), steps[0].output.as_deref()),
+            ("read", Some("hello"))
+        );
         assert_eq!((steps[1].tool.as_str(), steps[1].failed), ("save", true));
     }
 }

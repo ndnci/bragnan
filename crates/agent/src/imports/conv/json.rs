@@ -71,7 +71,11 @@ impl<'de, F: FnMut(usize, Value) -> bool> Visitor<'de> for Under<'_, F> {
 }
 
 /// Each element of the list a file is, or of those it holds under `keys`. `each` returns `false` to stop.
-pub fn elements(path: &Path, keys: &[&str], mut each: impl FnMut(usize, Value) -> bool) -> Result<(), String> {
+pub fn elements(
+    path: &Path,
+    keys: &[&str],
+    mut each: impl FnMut(usize, Value) -> bool,
+) -> Result<(), String> {
     reader(path)?
         .deserialize_any(Under {
             keys,
@@ -151,7 +155,10 @@ mod tests {
             .map(|()| seen)
         };
         assert_eq!(read("[1,2]", &[]).unwrap(), [1, 2]);
-        assert_eq!(read(r#"{"a":{"b":[9]},"list":[1,2,3,4],"z":null}"#, &["list"]).unwrap(), [1, 2, 3]);
+        assert_eq!(
+            read(r#"{"a":{"b":[9]},"list":[1,2,3,4],"z":null}"#, &["list"]).unwrap(),
+            [1, 2, 3]
+        );
         assert_eq!(read(r#"{"list":null}"#, &["list"]).unwrap(), Vec::<i64>::new());
         assert!(read("[1,2", &[]).is_err(), "a file cut short is told");
     }

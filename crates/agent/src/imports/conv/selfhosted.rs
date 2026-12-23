@@ -91,8 +91,12 @@ fn webui_answer(turns: &mut Turns, text: &str, at: Option<OffsetDateTime>, model
     let mut rest = text;
     let mut said = String::new();
     while let Some(from) = rest.find("<details type=\"") {
-        let Some(open) = rest[from..].find('>').map(|i| from + i + 1) else { break };
-        let Some(end) = rest[open..].find("</details>").map(|i| open + i) else { break };
+        let Some(open) = rest[from..].find('>').map(|i| from + i + 1) else {
+            break;
+        };
+        let Some(end) = rest[open..].find("</details>").map(|i| open + i) else {
+            break;
+        };
         let (tag, inside) = (&rest[from..open], &rest[open..end]);
         let body = inside.split_once("</summary>").map_or(inside, |(_, b)| b);
         said.push_str(&rest[..from]);
@@ -101,7 +105,12 @@ fn webui_answer(turns: &mut Turns, text: &str, at: Option<OffsetDateTime>, model
                 let words: Vec<&str> = body
                     .trim()
                     .lines()
-                    .map(|l| l.strip_prefix("&gt;").or_else(|| l.strip_prefix('>')).unwrap_or(l).trim_start())
+                    .map(|l| {
+                        l.strip_prefix("&gt;")
+                            .or_else(|| l.strip_prefix('>'))
+                            .unwrap_or(l)
+                            .trim_start()
+                    })
                     .collect();
                 turns.thought(&unescaped(&words.join("\n")));
             }
@@ -127,7 +136,12 @@ fn webui_answer(turns: &mut Turns, text: &str, at: Option<OffsetDateTime>, model
     turns.agent(&said, at, model);
 }
 
-fn webui_chat(id: &str, title: Option<&str>, chat: &Value, started: Option<OffsetDateTime>) -> Option<Conversation> {
+fn webui_chat(
+    id: &str,
+    title: Option<&str>,
+    chat: &Value,
+    started: Option<OffsetDateTime>,
+) -> Option<Conversation> {
     let history = chat.pointer("/history/messages").and_then(Value::as_object);
     let flat = chat.get("messages").and_then(Value::as_array);
     let messages: Vec<&Value> = match history.filter(|h| !h.is_empty()) {
@@ -480,7 +494,9 @@ pub fn chatbox_lines(path: &Path, each: Each<'_>) -> Result<(), String> {
             } else {
                 format!("chatbox:{id}:{thread}")
             },
-            title: word(t, "name").or_else(|| word(session, "name")).map(str::to_owned),
+            title: word(t, "name")
+                .or_else(|| word(session, "name"))
+                .map(str::to_owned),
             started: moment(t, &["createdAt"]),
             ..Conversation::default()
         });
@@ -496,18 +512,35 @@ pub fn chatbox_lines(path: &Path, each: Each<'_>) -> Result<(), String> {
 pub fn goose(path: &Path, each: Each<'_>) -> Result<(), String> {
     let conn = sqlite::open(path)?;
     let mut sessions = Vec::new();
-    let want = ["id", "name", "description", "created_at", "session_type", "parent_session_id", "schedule_id"];
+    let want = [
+        "id",
+        "name",
+        "description",
+        "created_at",
+        "session_type",
+        "parent_session_id",
+        "schedule_id",
+    ];
     rows(&conn, "sessions", &want, "rowid", &mut |r| {
         sessions.push(r);
         true
     })?;
-    let mut said = messages_by(&conn, "messages", "session_id", &["role", "content_json", "created_timestamp"])?;
+    let mut said = messages_by(
+        &conn,
+        "messages",
+        "session_id",
+        &["role", "content_json", "created_timestamp"],
+    )?;
     for s in sessions {
         let id = s[0].clone().unwrap_or_default();
         let mut turns = Turns::default();
         for m in said.remove(&id).unwrap_or_default() {
             let content = parsed(m[1].as_ref());
-            message(&mut turns, &json!({"role": m[0], "content": content}), when(m[2].clone()));
+            message(
+                &mut turns,
+                &json!({"role": m[0], "content": content}),
+                when(m[2].clone()),
+            );
         }
         let full = |i: usize| s[i].clone().filter(|t: &String| !t.trim().is_empty());
         let kind = if full(6).is_some() || s[4].as_deref() == Some("scheduled") {
@@ -608,7 +641,15 @@ pub fn anythingllm(path: &Path, each: Each<'_>) -> Result<(), String> {
     let (workspaces, threads) = (names("workspaces")?, names("workspace_threads")?);
     let mut talks: Vec<(String, Option<String>, Turns)> = Vec::new();
     let mut at: HashMap<String, usize> = HashMap::new();
-    let want = ["workspaceId", "thread_id", "user_id", "prompt", "response", "createdAt", "api_session_id"];
+    let want = [
+        "workspaceId",
+        "thread_id",
+        "user_id",
+        "prompt",
+        "response",
+        "createdAt",
+        "api_session_id",
+    ];
     rows(&conn, "workspace_chats", &want, "id", &mut |r| {
         let part = |i: usize| r[i].clone().unwrap_or_default();
         let key = format!("{}:{}:{}:{}", part(0), part(1), part(2), part(6));
@@ -625,7 +666,10 @@ pub fn anythingllm(path: &Path, each: Each<'_>) -> Result<(), String> {
         let when = when(r[5].clone());
         let answer = parsed(r[4].as_ref());
         turns.user(&part(3), when, files(&answer));
-        let words = word(&answer, "text").map_or_else(|| if answer.is_null() { part(4) } else { String::new() }, str::to_owned);
+        let words = word(&answer, "text").map_or_else(
+            || if answer.is_null() { part(4) } else { String::new() },
+            str::to_owned,
+        );
         message(
             turns,
             &json!({"role": "assistant", "content": words, "model": answer.pointer("/metrics/model")}),
@@ -654,58 +698,70 @@ pub fn nanobot(path: &Path, each: Each<'_>) -> Result<(), String> {
     let conn = sqlite::open(path)?;
     let mut whole_history = Said::new();
     let want = ["session_key", "turn_ordinal", "position", "kind", "record"];
-    rows(&conn, "history_entries", &want, "session_key, turn_ordinal, position", &mut |r| {
-        let key = r[0].clone().unwrap_or_default();
-        whole_history.entry(key).or_default().push(r);
-        true
-    })?;
+    rows(
+        &conn,
+        "history_entries",
+        &want,
+        "session_key, turn_ordinal, position",
+        &mut |r| {
+            let key = r[0].clone().unwrap_or_default();
+            whole_history.entry(key).or_default().push(r);
+            true
+        },
+    )?;
     let mut seen = messages_by(&conn, "messages", "session_key", &["record"])?;
-    rows(&conn, "sessions", &["key", "created_at", "metadata", "title"], "rowid", &mut |r| {
-        let key = r[0].clone().unwrap_or_default();
-        let about = parsed(r[2].as_ref());
-        let records: Vec<Value> = match whole_history.remove(&key) {
-            Some(h) => h.iter().map(|e| parsed(e[4].as_ref())).collect(),
-            None => seen
-                .remove(&key)
-                .unwrap_or_default()
-                .iter()
-                .map(|m| parsed(m[0].as_ref()))
-                .collect(),
-        };
-        let mut turns = Turns::default();
-        for record in &records {
-            // An entry wraps the message it is about.
-            let m = ["message", "content"]
-                .iter()
-                .find_map(|k| record.get(*k).filter(|m| m.get("role").is_some()))
-                .unwrap_or(record);
-            if m.get("role").is_none() {
-                turns.aside.internal += 1;
-                continue;
+    rows(
+        &conn,
+        "sessions",
+        &["key", "created_at", "metadata", "title"],
+        "rowid",
+        &mut |r| {
+            let key = r[0].clone().unwrap_or_default();
+            let about = parsed(r[2].as_ref());
+            let records: Vec<Value> = match whole_history.remove(&key) {
+                Some(h) => h.iter().map(|e| parsed(e[4].as_ref())).collect(),
+                None => seen
+                    .remove(&key)
+                    .unwrap_or_default()
+                    .iter()
+                    .map(|m| parsed(m[0].as_ref()))
+                    .collect(),
+            };
+            let mut turns = Turns::default();
+            for record in &records {
+                // An entry wraps the message it is about.
+                let m = ["message", "content"]
+                    .iter()
+                    .find_map(|k| record.get(*k).filter(|m| m.get("role").is_some()))
+                    .unwrap_or(record);
+                if m.get("role").is_none() {
+                    turns.aside.internal += 1;
+                    continue;
+                }
+                let at = when(first(m, &["timestamp", "created_at"]).map(str::to_owned))
+                    .or_else(|| moment(m, &["timestamp", "created_at"]));
+                message(&mut turns, m, at);
             }
-            let at = when(first(m, &["timestamp", "created_at"]).map(str::to_owned))
-                .or_else(|| moment(m, &["timestamp", "created_at"]));
-            message(&mut turns, m, at);
-        }
-        let parent = word(&about, "parent_session_key").map(|p| format!("nanobot:{p}"));
-        turns
-            .finish(Conversation {
-                title: r[3].clone().or_else(|| word(&about, "title").map(str::to_owned)),
-                started: when(r[1].clone()),
-                kind: if parent.is_some() {
-                    Kind::Helper
-                } else if key.starts_with("cron") {
-                    Kind::Automation
-                } else {
-                    Kind::Chat
-                },
-                parent,
-                channel: key.split_once(':').map(|(c, _)| c.to_owned()),
-                key: format!("nanobot:{key}"),
-                ..Conversation::default()
-            })
-            .is_none_or(&mut *each)
-    })?;
+            let parent = word(&about, "parent_session_key").map(|p| format!("nanobot:{p}"));
+            turns
+                .finish(Conversation {
+                    title: r[3].clone().or_else(|| word(&about, "title").map(str::to_owned)),
+                    started: when(r[1].clone()),
+                    kind: if parent.is_some() {
+                        Kind::Helper
+                    } else if key.starts_with("cron") {
+                        Kind::Automation
+                    } else {
+                        Kind::Chat
+                    },
+                    parent,
+                    channel: key.split_once(':').map(|(c, _)| c.to_owned()),
+                    key: format!("nanobot:{key}"),
+                    ..Conversation::default()
+                })
+                .is_none_or(&mut *each)
+        },
+    )?;
     Ok(())
 }
 
@@ -730,15 +786,21 @@ pub fn rows_of_messages(
     }
     let mut order: Vec<String> = Vec::new();
     let mut talks: HashMap<String, Turns> = HashMap::new();
-    rows(&conn, table, &[of, "role", "content", "created_at"], "id", &mut |r| {
-        let key = r[0].clone().unwrap_or_default();
-        let turns = talks.entry(key.clone()).or_insert_with(|| {
-            order.push(key);
-            Turns::default()
-        });
-        message(turns, &json!({"role": r[1], "content": r[2]}), when(r[3].clone()));
-        true
-    })?;
+    rows(
+        &conn,
+        table,
+        &[of, "role", "content", "created_at"],
+        "id",
+        &mut |r| {
+            let key = r[0].clone().unwrap_or_default();
+            let turns = talks.entry(key.clone()).or_insert_with(|| {
+                order.push(key);
+                Turns::default()
+            });
+            message(turns, &json!({"role": r[1], "content": r[2]}), when(r[3].clone()));
+            true
+        },
+    )?;
     for key in order {
         let Some(turns) = talks.remove(&key) else { continue };
         if let Some(c) = turns.finish(Conversation {
@@ -786,7 +848,10 @@ pub fn nanoclaw(path: &Path, each: Each<'_>) -> Result<(), String> {
         .unwrap_or_default();
     let mut all: Vec<(f64, bool, Vec<Option<String>>)> = Vec::new();
     let want = ["seq", "kind", "timestamp", "content", "channel_type", "id"];
-    for (file, table, theirs) in [("inbound.db", "messages_in", true), ("outbound.db", "messages_out", false)] {
+    for (file, table, theirs) in [
+        ("inbound.db", "messages_in", true),
+        ("outbound.db", "messages_out", false),
+    ] {
         let at = path.with_file_name(file);
         if !at.exists() {
             continue;
@@ -888,7 +953,11 @@ fn openbot_talk(messages: &[Value], names: &HashMap<String, String>) -> Turns {
                 for f in attached {
                     turns.made(f);
                 }
-                for (key, tool) in [("plan", "plan"), ("questionPrompt", "question"), ("uiBlock", "view")] {
+                for (key, tool) in [
+                    ("plan", "plan"),
+                    ("questionPrompt", "question"),
+                    ("uiBlock", "view"),
+                ] {
                     if let Some(v) = m.get(key).filter(|v| !v.is_null()) {
                         turns.call("", tool, &shown(v));
                     }

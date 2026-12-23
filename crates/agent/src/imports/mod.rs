@@ -11,6 +11,7 @@ pub mod conv;
 pub mod digest;
 pub mod job;
 mod kept;
+mod others;
 pub mod reading;
 pub mod remote;
 pub mod scan;
@@ -413,7 +414,7 @@ pub async fn create(
         return Err(archive::file_error(
             ErrorKind::Validation,
             "not_from_an_agent",
-            "This archive is not from OpenClaw, Hermes Agent, Claude Code or a ChatGPT export.",
+            "This is not from an assistant that Bragnan can read.",
         ));
     };
     let preview = found.preview();
