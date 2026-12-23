@@ -80,9 +80,10 @@ jobs:
 
   ios:
     name: Phone app (iOS)
-    # The oldest runner whose Xcode Expo accepts (26.4).
-    runs-on: macos-26
-    timeout-minutes: 60
+    # The oldest system whose Xcode Expo accepts (26.4). An Intel Mac builds for ARM too, and those with ARM can be
+    # all taken for hours (terminal.yml): the job then fails without having started.
+    runs-on: macos-26-intel
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
