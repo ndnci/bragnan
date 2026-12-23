@@ -274,3 +274,16 @@
     box-shadow: 0 0 22px color-mix(in srgb, var(--flame) 65%, transparent);
   }
 }
+/* The bubble is under the sphere here: the number goes beside it. */
+@media (max-width: 640px) {
+  .corona-count {
+    top: 50%;
+    left: calc(100% + 14px);
+    width: max-content;
+    max-width: calc(50vw - 76px);
+    border-radius: 14px;
+    text-align: start;
+    white-space: normal;
+    transform: translateY(-50%);
+  }
+}
