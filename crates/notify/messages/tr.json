@@ -38,6 +38,8 @@
   "published_title": "{app} {version} yayınlandı",
   "published_body": "Uygulamanız kayıt dizininde. Bu kaydı okuyan örnekler artık onu ekleyebilir.",
   "rejected_title": "{app} {version} yayınlanmadı",
+  "catalog_accepted_body": "Katalog incelemesini geçti: kişiler artık yükleyebilir.",
+  "catalog_refused_body": "Katalog inceleyicileri şunu söylüyor: “{reason}” Düzeltin ve tekrar gönderin.",
   "unpublished_title": "{app} {version} kayıttan kaldırıldı",
   "app_request_title": "{name}, {app} uygulamasını istiyor",
   "app_request_body": "Uygulamalar'dan yükleyin: kartında istek gösterilir.",

@@ -38,6 +38,8 @@
   "published_title": "{app} {version} ist veröffentlicht",
   "published_body": "Ihre App steht im Index der Registry. Instanzen, die diese Registry lesen, können sie jetzt hinzufügen.",
   "rejected_title": "{app} {version} wurde nicht veröffentlicht",
+  "catalog_accepted_body": "Es hat die Überprüfung des Katalogs bestanden: Benutzer können es jetzt installieren.",
+  "catalog_refused_body": "Die Prüfer des Katalogs sagen: “{reason}” Korrigiere es und sende es erneut.",
   "unpublished_title": "{app} {version} wurde aus der Registry entfernt",
   "app_request_title": "{name} wünscht sich {app}",
   "app_request_body": "Installieren Sie sie unter Apps: Ihre Karte zeigt die Anfrage.",

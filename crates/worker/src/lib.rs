@@ -193,6 +193,14 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
         if let Err(e) = queue.enqueue(drafts).await {
             tracing::warn!(error = %e, "could not schedule the GitHub draft pushes");
         }
+        // What the catalog decided about the apps and skills people sent, every five minutes (ADR-0065;
+        // each one is asked about less and less often, and nothing leaves when none waits).
+        let publications = NewJob::new(DEFAULT_QUEUE, app_jobs::PUBLICATIONS_KIND, serde_json::json!({}))
+            .idempotency_key(format!("apps.publications_check:{}", now.unix_timestamp() / 300))
+            .max_attempts(1);
+        if let Err(e) = queue.enqueue(publications).await {
+            tracing::warn!(error = %e, "could not schedule the check of publications");
+        }
         // Malware scans of new files, every minute (a no-op without a scanner).
         let scan = NewJob::new(DEFAULT_QUEUE, file_jobs::SCAN_KIND, serde_json::json!({}))
             .idempotency_key(format!("files.scan:{}", now.unix_timestamp() / 60))

@@ -6,6 +6,7 @@
     "agent.research": 3600,
     "agent.run": 900,
     "agent_import.digest": 1800,
+    "apps.publications_check": 120,
     "apps.python_runtime": 900,
     "apps.review": 900,
     "automations.tick": 60,

@@ -2481,7 +2481,37 @@
       },
       "instance": {
         "strain": "Serveren lider",
-        "sandbox_off": "Kodesandkassen er av"
+        "sandbox_off": "Kodesandkassen er av",
+        "update": "Oppdatering av Bragnan",
+        "slow_request": "Treg forespørsel",
+        "feature_request": "Funksjon etterspurt",
+        "feature_settled": "Din forespørsel om en funksjon",
+        "domain_failing": "Problem med et domene"
+      },
+      "apps": {
+        "request": "App eller ferdighet etterspurt",
+        "request_settled": "Din forespørsel om en app eller en ferdighet",
+        "publication_settled": "Avgjørelse fra katalogen"
+      },
+      "app": {
+        "notification": "Melding fra en app"
+      },
+      "registry": {
+        "submission": "App til vurdering",
+        "decision": "Avgjørelse om din app"
+      },
+      "skill": {
+        "learned": "Ferdighet lært"
+      },
+      "run": {
+        "limit": "Forespørsel ved en grense",
+        "stopped_by_admin": "Forespørsel stoppet av en administrator"
+      },
+      "training": {
+        "finished": "Læring fullført"
+      },
+      "subject": {
+        "digest": "Daglig oppsummering"
       }
     },
     "allRead": "Du har lest alt.",
@@ -4405,6 +4435,7 @@
           "embed": "Indeksere noens minne",
           "python_runtime": "Forberede Python for appene",
           "kit": "Installere et vitenskapskit",
+          "publications": "Forespørsel til katalogen om hvorvidt appene og ferdighetene som ble sendt til den ble akseptert",
           "other": "Noe annet"
         }
       }
@@ -4788,7 +4819,11 @@
       "in_reviewWhy": "Katalogens vurderere ser på denne versjonen. Du vil bli varslet om deres avgjørelse."
     },
     "page": {
+      "title": "App",
       "gone": "Denne appen er ikke lenger tilgjengelig.",
+      "failed": "Denne siden kunne ikke lastes",
+      "localOnly": "Du ser hva denne instansen har av appen. De nyeste versjonene er i katalogen: åpne denne siden igjen om et øyeblikk.",
+      "pictureMissing": "Dette bildet kom ikke. Åpne siden igjen om et øyeblikk.",
       "tabs": {
         "about": "Om",
         "screenshotsCount": "Skjermbilder ({count})",
@@ -10401,6 +10436,7 @@
       "agent_research": "Dyp forskning",
       "agent_run": "Forespørsel",
       "agent_import_digest": "Leser en import",
+      "apps_publications_check": "Forespørsel til katalogen om hva den bestemte",
       "apps_python_runtime": "Forbereder Python for apper",
       "apps_review": "Sikkerhetsgjennomgang av en app",
       "automations_tick": "Starter automatiseringene som skal kjøres",

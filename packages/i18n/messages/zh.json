@@ -2481,7 +2481,37 @@
       },
       "instance": {
         "strain": "服务器负载过高",
-        "sandbox_off": "代码沙箱已关闭"
+        "sandbox_off": "代码沙箱已关闭",
+        "update": "Bragnan 的更新",
+        "slow_request": "慢请求",
+        "feature_request": "功能请求",
+        "feature_settled": "您的功能请求",
+        "domain_failing": "域名问题"
+      },
+      "apps": {
+        "request": "请求的应用或技能",
+        "request_settled": "您的应用或技能请求",
+        "publication_settled": "目录的决定"
+      },
+      "app": {
+        "notification": "应用消息"
+      },
+      "registry": {
+        "submission": "待审核的应用",
+        "decision": "您的应用的决定"
+      },
+      "skill": {
+        "learned": "已学习的技能"
+      },
+      "run": {
+        "limit": "达到限制的请求",
+        "stopped_by_admin": "管理员停止的请求"
+      },
+      "training": {
+        "finished": "学习完成"
+      },
+      "subject": {
+        "digest": "每日摘要"
       }
     },
     "allRead": "您已阅读所有内容。",
@@ -4405,6 +4435,7 @@
           "embed": "索引某人的记忆",
           "python_runtime": "为应用准备 Python",
           "kit": "安装科学工具包",
+          "publications": "询问目录发送给它的应用和技能是否被接受",
           "other": "其他"
         }
       }
@@ -4788,7 +4819,11 @@
       "in_reviewWhy": "目录的审核者正在查看此版本。您将收到他们的决定通知。"
     },
     "page": {
+      "title": "应用",
       "gone": "此应用不再可用。",
+      "failed": "此页面无法加载",
+      "localOnly": "您看到的是此实例中该应用的内容。其最新版本在目录中：请稍后重新打开此页面。",
+      "pictureMissing": "此图片未加载。请稍后重新打开此页面。",
       "tabs": {
         "about": "关于",
         "screenshotsCount": "截图 ({count})",
@@ -10401,6 +10436,7 @@
       "agent_research": "深度研究",
       "agent_run": "请求",
       "agent_import_digest": "读取导入内容",
+      "apps_publications_check": "询问目录它决定了什么",
       "apps_python_runtime": "为应用准备 Python",
       "apps_review": "应用安全审查",
       "automations_tick": "启动到期的自动化任务",

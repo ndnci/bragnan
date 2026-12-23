@@ -2481,7 +2481,37 @@
       },
       "instance": {
         "strain": "Palvelin on kuormittunut",
-        "sandbox_off": "Koodihiekkalaatikko on pois päältä"
+        "sandbox_off": "Koodihiekkalaatikko on pois päältä",
+        "update": "Bragnanin päivitys",
+        "slow_request": "Hidas pyyntö",
+        "feature_request": "Ominaisuutta pyydetty",
+        "feature_settled": "Pyyntösi ominaisuudesta",
+        "domain_failing": "Ongelma verkkotunnuksen kanssa"
+      },
+      "apps": {
+        "request": "Sovellusta tai taitoa pyydetty",
+        "request_settled": "Pyyntösi sovelluksesta tai taidosta",
+        "publication_settled": "Luettelon päätös"
+      },
+      "app": {
+        "notification": "Viesti sovelluksesta"
+      },
+      "registry": {
+        "submission": "Sovellus tarkistettavaksi",
+        "decision": "Päätös sovelluksestasi"
+      },
+      "skill": {
+        "learned": "Taito opittu"
+      },
+      "run": {
+        "limit": "Pyyntö rajoituksella",
+        "stopped_by_admin": "Ylläpitäjä pysäytti pyynnön"
+      },
+      "training": {
+        "finished": "Oppiminen valmistui"
+      },
+      "subject": {
+        "digest": "Päivittäinen yhteenveto"
       }
     },
     "allRead": "Olet lukenut kaiken.",
@@ -4405,6 +4435,7 @@
           "embed": "Jonkun muistin indeksointi",
           "python_runtime": "Pythonin valmistelu sovelluksia varten",
           "kit": "Tiedepaketin asentaminen",
+          "publications": "Kysytään luettelosta, hyväksyttiinkö sille lähetetyt sovellukset ja taidot",
           "other": "Jotain muuta"
         }
       }
@@ -4788,7 +4819,11 @@
       "in_reviewWhy": "Luettelon arvioijat tutkivat tätä versiota. Saat ilmoituksen heidän päätöksestään."
     },
     "page": {
+      "title": "Sovellus",
       "gone": "Tämä sovellus ei ole enää saatavilla.",
+      "failed": "Tätä sivua ei voitu ladata",
+      "localOnly": "Näet, mitä tällä instanssilla on sovelluksesta. Sen uusimmat versiot ovat luettelossa: avaa tämä sivu uudelleen hetken kuluttua.",
+      "pictureMissing": "Tämä kuva ei tullut. Avaa sivu uudelleen hetken kuluttua.",
       "tabs": {
         "about": "Tietoja",
         "screenshotsCount": "Kuvakaappaukset ({count})",
@@ -10401,6 +10436,7 @@
       "agent_research": "Syvätutkimus",
       "agent_run": "Pyyntö",
       "agent_import_digest": "Luetaan tuontia",
+      "apps_publications_check": "Kysytään luettelolta, mitä se päätti",
       "apps_python_runtime": "Valmistellaan Pythonia sovelluksille",
       "apps_review": "Sovelluksen tietoturvatarkistus",
       "automations_tick": "Käynnistetään erääntyneet automaatiot",

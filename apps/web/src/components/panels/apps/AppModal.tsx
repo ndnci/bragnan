@@ -6,7 +6,13 @@ import { IconExternalLink, IconShieldCheck } from "@tabler/icons-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { useScrollMemoryAround } from "@/lib/scrollMemory";
-import { useApps, useAppStorePage, useDeclineAppRequests, type AppStorePage } from "@/lib/api";
+import {
+  useApps,
+  useAppStorePage,
+  useDeclineAppRequests,
+  type AppStoreItem,
+  type AppStorePage,
+} from "@/lib/api";
 import { Markdown } from "@/components/Markdown";
 import { useHoldsEscape } from "../../FormModal";
 import { InfoBadge, WordBadge } from "../../Explain";
@@ -16,6 +22,7 @@ import { AppVersions } from "./AppAdmin";
 import { AppSettings, AppTools } from "./AppSettings";
 import { DraftDetails } from "./DraftDetails";
 import { StoreActions, StoreBadges, StoreIcon, type StoreAction } from "./StoreCard";
+import { PageFailure, StorePicture } from "./StorePicture";
 import { describePermission, localized, toolsOf } from "./text";
 
 type Tab = "about" | "screenshots" | "versions" | "permissions" | "settings" | "draft" | "requests";
@@ -26,11 +33,14 @@ type Tab = "about" | "screenshots" | "versions" | "permissions" | "settings" | "
  */
 export function AppModal({
   appId,
+  known,
   catalog,
   onAction,
   onClose,
 }: {
   appId: string;
+  /** What the list says of it, to name it before its page comes. */
+  known?: AppStoreItem;
   /** A catalog is set up (a draft can be published). */
   catalog: boolean;
   onAction: (action: StoreAction, page: AppStorePage) => void;
@@ -43,7 +53,8 @@ export function AppModal({
   const page = useAppStorePage(appId);
   const p = page.data;
   useHoldsEscape(true, onClose);
-  const name = p ? localized(p.item.name, locale) : appId;
+  const item = p?.item ?? known;
+  const name = item ? localized(item.name, locale) : t("page.title");
   return (
     <Modal
       opened
@@ -57,7 +68,12 @@ export function AppModal({
       classNames={{ title: "text-base font-semibold" }}
     >
       {page.isError ? (
-        <Empty>{t("page.gone")}</Empty>
+        <PageFailure
+          error={page.error}
+          gone={t("page.gone")}
+          retrying={page.isFetching}
+          onRetry={() => void page.refetch()}
+        />
       ) : !p ? (
         <div className="flex flex-col gap-3">
           <Skeleton h={140} radius="lg" />
@@ -105,12 +121,17 @@ function Page({
 
   return (
     <div ref={scroll} className="flex flex-col gap-4">
+      {page.catalog_error && (
+        <Alert color="yellow" variant="light" title={t("catalogDown")}>
+          {t("page.localOnly")}
+        </Alert>
+      )}
       {page.cover_url && (
-        // eslint-disable-next-line @next/next/no-img-element -- served by the API, behind the session
-        <img
+        <StorePicture
           src={page.cover_url}
           alt=""
           className="aspect-[4/1] w-full rounded-2xl border border-line object-cover"
+          standIn={null}
         />
       )}
       <header className="flex flex-wrap items-start gap-4">
@@ -254,8 +275,13 @@ function Screenshots({ page }: { page: AppStorePage }) {
               aria-label={t("page.screenshot", { name, n: i + 1 })}
               className="block w-full cursor-zoom-in overflow-hidden rounded-xl border border-line bg-surface p-0"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element -- served by the API, behind the session */}
-              <img src={url} alt="" className="block aspect-video w-full object-cover" />
+              <StorePicture
+                src={url}
+                alt=""
+                loading="lazy"
+                className="block aspect-video w-full object-cover"
+                standIn={<PictureMissing />}
+              />
             </button>
           </li>
         ))}
@@ -270,15 +296,24 @@ function Screenshots({ page }: { page: AppStorePage }) {
         closeButtonProps={{ "aria-label": tc("close") }}
       >
         {shown && (
-          // eslint-disable-next-line @next/next/no-img-element -- served by the API, behind the session
-          <img
+          <StorePicture
             src={shown}
             alt={t("page.screenshot", { name, n: page.screenshot_urls.indexOf(shown) + 1 })}
             className="block max-h-[80vh] max-w-full rounded-lg"
+            standIn={<PictureMissing />}
           />
         )}
       </Modal>
     </>
+  );
+}
+
+function PictureMissing() {
+  const t = useTranslations("apps.page");
+  return (
+    <span className="grid aspect-video w-full place-items-center p-4 text-center text-xs text-muted">
+      {t("pictureMissing")}
+    </span>
   );
 }
 

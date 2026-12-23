@@ -12,6 +12,13 @@ its Conventional Commits.
 - The programs Bragnan writes are shown with their colours and a button to copy them.
 - **Memory search says what each choice changes**: what is found, who reads your texts, and the memory it takes.
 - The choices of a screen (List, Board, Calendar) stand in the middle of their button.
+### Apps and skills
+- **The page of an app or a skill of the catalog opens again when the catalog is slow**: one more try, then the real reason with
+  **Try again**. "No longer available" is said only when the catalog says so.
+- **Pictures of the catalog show up**: your server asks for a few at a time and keeps them. One that is missing leaves a drawing instead of
+  a broken image.
+- **Authors are told of a decision.** When the public catalog accepts or refuses what you sent, a notification says so, with the
+  reason of a refusal.
 
 ### Phone app
 - **Try it without a server.** **Try the demo**, on the first screen, opens the app with fictional data: requests, steps,

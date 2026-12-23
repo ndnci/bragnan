@@ -4,7 +4,13 @@
 
 use std::path::PathBuf;
 
+use bragnan_apps::{
+    market,
+    remote::{Catalog, InstanceSigner},
+};
+use bragnan_core::config::{Config, Mode, RegistrySource};
 use bragnan_queue::{ClaimedJob, Handler, HandlerFuture, JobContext, JobError};
+use bragnan_vault::Envelope;
 
 pub use bragnan_apps::python::instance::KIND as PYTHON_RUNTIME_KIND;
 
@@ -31,6 +37,56 @@ impl Handler for PythonRuntime {
             bragnan_apps::python::instance::reconcile(ctx.db(), &dir, policy, again)
                 .await
                 .map_err(|e| JobError::Retryable(e.message))
+        })
+    }
+}
+
+pub const PUBLICATIONS_KIND: &str = "apps.publications_check";
+
+/// What people sent to the catalog, apps and skills, and still waits there: every few minutes, those
+/// whose time has come are asked about, and their authors are told of the decision (ADR-0065).
+pub struct Publications {
+    pub catalog: Option<RegistrySource>,
+    pub production: bool,
+    pub envelope: Envelope,
+}
+
+impl Publications {
+    pub fn from_config(cfg: &Config, envelope: &Envelope) -> Self {
+        Self {
+            catalog: cfg.apps.catalog.clone(),
+            production: cfg.mode == Mode::Production,
+            envelope: envelope.clone(),
+        }
+    }
+}
+
+impl Handler for Publications {
+    fn kind(&self) -> &'static str {
+        PUBLICATIONS_KIND
+    }
+
+    fn handle(&self, _job: ClaimedJob, ctx: JobContext) -> HandlerFuture {
+        let (catalog, production, envelope) = (self.catalog.clone(), self.production, self.envelope.clone());
+        Box::pin(async move {
+            let Some(source) = catalog else { return Ok(()) };
+            let retry = |e: bragnan_core::Error| JobError::Retryable(e.to_string());
+            let identity = bragnan_identity::pairing::identity(ctx.db(), &envelope)
+                .await
+                .map_err(retry)?;
+            let sign = |m: &[u8]| identity.sign(m);
+            let signer = InstanceSigner {
+                public_key: identity.public_key(),
+                sign: &sign,
+            };
+            let catalog = Catalog {
+                source: &source,
+                production,
+            };
+            market::check_publications(ctx.db(), catalog, &signer)
+                .await
+                .map(|_| ())
+                .map_err(retry)
         })
     }
 }

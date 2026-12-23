@@ -2481,7 +2481,37 @@
       },
       "instance": {
         "strain": "Sunucu zorlanıyor",
-        "sandbox_off": "Kod korumalı alanı kapalı"
+        "sandbox_off": "Kod korumalı alanı kapalı",
+        "update": "Bragnan Güncellemesi",
+        "slow_request": "Yavaş istek",
+        "feature_request": "Özellik talebi",
+        "feature_settled": "Özellik talebiniz",
+        "domain_failing": "Alan adı sorunu"
+      },
+      "apps": {
+        "request": "Uygulama veya beceri talebi",
+        "request_settled": "Uygulama veya beceri talebiniz",
+        "publication_settled": "Katalog kararı"
+      },
+      "app": {
+        "notification": "Bir uygulamadan mesaj"
+      },
+      "registry": {
+        "submission": "İncelenecek uygulama",
+        "decision": "Uygulamanız hakkında karar"
+      },
+      "skill": {
+        "learned": "Beceri öğrenildi"
+      },
+      "run": {
+        "limit": "Sınırdaki istek",
+        "stopped_by_admin": "Yönetici tarafından durdurulan istek"
+      },
+      "training": {
+        "finished": "Öğrenme tamamlandı"
+      },
+      "subject": {
+        "digest": "Günlük özet"
       }
     },
     "allRead": "Her şeyi okudunuz.",
@@ -4405,6 +4435,7 @@
           "embed": "Birinin anısını dizine ekleme",
           "python_runtime": "Uygulamalar için Python'u hazırlama",
           "kit": "Bir bilim seti yükleme",
+          "publications": "Kataloğa gönderilen uygulama ve becerilerin kabul edilip edilmediğini sorma",
           "other": "Başka bir şey"
         }
       }
@@ -4788,7 +4819,11 @@
       "in_reviewWhy": "Kataloğun inceleyicileri bu sürümü inceliyor. Kararları size bildirilecek."
     },
     "page": {
+      "title": "Uygulama",
       "gone": "Bu uygulama artık mevcut değil.",
+      "failed": "Bu sayfa yüklenemedi",
+      "localOnly": "Bu kurulumun uygulamaya sahip olduğu şeyi görüyorsunuz. En yeni sürümleri katalogda: sayfayı biraz sonra tekrar açın.",
+      "pictureMissing": "Bu resim gelmedi. Sayfayı biraz sonra tekrar açın.",
       "tabs": {
         "about": "Hakkında",
         "screenshotsCount": "Ekran Görüntüleri ({count})",
@@ -10401,6 +10436,7 @@
       "agent_research": "Derin araştırma",
       "agent_run": "İstek",
       "agent_import_digest": "Bir içe aktarmayı okuma",
+      "apps_publications_check": "Kataloğa ne karar verdiğini sorma",
       "apps_python_runtime": "Uygulamalar için Python hazırlama",
       "apps_review": "Bir uygulamanın güvenlik incelemesi",
       "automations_tick": "Vadesi gelen otomasyonları başlatma",

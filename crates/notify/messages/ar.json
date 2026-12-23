@@ -38,6 +38,8 @@
   "published_title": "تم نشر {app} {version}",
   "published_body": "تطبيقك موجود في فهرس السجل. يمكن للنسخ التي تقرأ هذا السجل إضافته الآن.",
   "rejected_title": "لم يتم نشر {app} {version}",
+  "catalog_accepted_body": "لقد اجتاز مراجعة الكتالوج: يمكن للأشخاص تثبيته الآن.",
+  "catalog_refused_body": "يقول مراجعو الكتالوج: “{reason}” قم بتصحيحه، ثم أرسله مرة أخرى.",
   "unpublished_title": "تمت إزالة {app} {version} من السجل",
   "app_request_title": "{name} يطلب {app}",
   "app_request_body": "قم بتثبيته من التطبيقات: تظهر بطاقته الطلب.",

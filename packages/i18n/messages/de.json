@@ -2481,7 +2481,37 @@
       },
       "instance": {
         "strain": "Der Server leidet",
-        "sandbox_off": "Die Code-Sandbox ist ausgeschaltet"
+        "sandbox_off": "Die Code-Sandbox ist ausgeschaltet",
+        "update": "Update von Bragnan",
+        "slow_request": "Langsame Anfrage",
+        "feature_request": "Gewünschte Funktion",
+        "feature_settled": "Deine Anfrage für eine Funktion",
+        "domain_failing": "Problem mit einer Domain"
+      },
+      "apps": {
+        "request": "Gewünschte App oder Skill",
+        "request_settled": "Deine Anfrage für eine App oder Skill",
+        "publication_settled": "Entscheidung des Katalogs"
+      },
+      "app": {
+        "notification": "Nachricht von einer App"
+      },
+      "registry": {
+        "submission": "Zu prüfende App",
+        "decision": "Entscheidung über deine App"
+      },
+      "skill": {
+        "learned": "Skill erlernt"
+      },
+      "run": {
+        "limit": "Anfrage an einer Grenze",
+        "stopped_by_admin": "Anfrage von einem Administrator gestoppt"
+      },
+      "training": {
+        "finished": "Lernen abgeschlossen"
+      },
+      "subject": {
+        "digest": "Tägliche Zusammenfassung"
       }
     },
     "allRead": "Du hast alles gelesen.",
@@ -4405,6 +4435,7 @@
           "embed": "Jemandes Gedächtnis indizieren",
           "python_runtime": "Python für die Apps vorbereiten",
           "kit": "Ein Wissenschaftskit installieren",
+          "publications": "Den Katalog fragen, ob die gesendeten Apps und Skills akzeptiert wurden",
           "other": "Etwas anderes"
         }
       }
@@ -4788,7 +4819,11 @@
       "in_reviewWhy": "Die Prüfer des Katalogs sehen sich diese Version an. Du wirst über ihre Entscheidung benachrichtigt."
     },
     "page": {
+      "title": "App",
       "gone": "Diese App ist nicht mehr verfügbar.",
+      "failed": "Diese Seite konnte nicht geladen werden",
+      "localOnly": "Du siehst, was diese Instanz von der App hat. Die neuesten Versionen befinden sich im Katalog: Öffne diese Seite in einem Moment erneut.",
+      "pictureMissing": "Dieses Bild ist nicht angekommen. Öffne die Seite in einem Moment erneut.",
       "tabs": {
         "about": "Über",
         "screenshotsCount": "Screenshots ({count})",
@@ -10401,6 +10436,7 @@
       "agent_research": "Tiefenrecherche",
       "agent_run": "Anfrage",
       "agent_import_digest": "Lesen eines Imports",
+      "apps_publications_check": "Den Katalog fragen, was er entschieden hat",
       "apps_python_runtime": "Vorbereiten von Python für Apps",
       "apps_review": "Sicherheitsüberprüfung einer App",
       "automations_tick": "Starten der fälligen Automatisierungen",

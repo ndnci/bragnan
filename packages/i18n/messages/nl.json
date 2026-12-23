@@ -2481,7 +2481,37 @@
       },
       "instance": {
         "strain": "De server heeft het zwaar",
-        "sandbox_off": "De code sandbox is uitgeschakeld"
+        "sandbox_off": "De code sandbox is uitgeschakeld",
+        "update": "Update van Bragnan",
+        "slow_request": "Langzame aanvraag",
+        "feature_request": "Gevraagde functie",
+        "feature_settled": "Jouw functieaanvraag",
+        "domain_failing": "Probleem met een domein"
+      },
+      "apps": {
+        "request": "Gevraagde app of vaardigheid",
+        "request_settled": "Jouw aanvraag voor een app of vaardigheid",
+        "publication_settled": "Beslissing van de catalogus"
+      },
+      "app": {
+        "notification": "Bericht van een app"
+      },
+      "registry": {
+        "submission": "App ter beoordeling",
+        "decision": "Beslissing over jouw app"
+      },
+      "skill": {
+        "learned": "Vaardigheid geleerd"
+      },
+      "run": {
+        "limit": "Aanvraag op een limiet",
+        "stopped_by_admin": "Aanvraag gestopt door een beheerder"
+      },
+      "training": {
+        "finished": "Leren voltooid"
+      },
+      "subject": {
+        "digest": "Dagelijkse samenvatting"
       }
     },
     "allRead": "U heeft alles gelezen.",
@@ -4405,6 +4435,7 @@
           "embed": "Iemands geheugen indexeren",
           "python_runtime": "Python voorbereiden voor de apps",
           "kit": "Een wetenschapskit installeren",
+          "publications": "De catalogus vragen of de apps en vaardigheden die ernaartoe zijn gestuurd, zijn geaccepteerd",
           "other": "Iets anders"
         }
       }
@@ -4788,7 +4819,11 @@
       "in_reviewWhy": "De beoordelaars van de catalogus bekijken deze versie. U wordt op de hoogte gesteld van hun beslissing."
     },
     "page": {
+      "title": "App",
       "gone": "Deze app is niet langer beschikbaar.",
+      "failed": "Deze pagina kon niet worden geladen",
+      "localOnly": "Je ziet wat deze instantie van de app heeft. De nieuwste versies staan in de catalogus: open deze pagina over een moment opnieuw.",
+      "pictureMissing": "Deze afbeelding is niet aangekomen. Open de pagina over een moment opnieuw.",
       "tabs": {
         "about": "Over",
         "screenshotsCount": "Schermafbeeldingen ({count})",
@@ -10401,6 +10436,7 @@
       "agent_research": "Diepgaand onderzoek",
       "agent_run": "Verzoek",
       "agent_import_digest": "Een import lezen",
+      "apps_publications_check": "De catalogus vragen wat deze heeft besloten",
       "apps_python_runtime": "Python voor apps voorbereiden",
       "apps_review": "Beveiligingsbeoordeling van een app",
       "automations_tick": "De automatiseringen starten die moeten worden uitgevoerd",

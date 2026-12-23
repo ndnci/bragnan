@@ -10,10 +10,13 @@
 //! the instance's own key, so the catalog knows which instance speaks.
 //!
 //! Everything goes through the egress guard (public addresses only in production), with size
-//! limits, no redirects and a time limit.
+//! limits, no redirects and a time limit. The connection is kept for a few minutes and used again, a
+//! read that did not get through is made a second time, and pictures are asked for a few at a time then
+//! kept: a page of the store asks for dozens at once. Why a call failed is written in the logs.
 
-use std::collections::BTreeMap;
-use std::time::Duration;
+use std::collections::{BTreeMap, HashMap};
+use std::sync::{LazyLock, Mutex, PoisonError};
+use std::time::{Duration, Instant};
 
 use aws_lc_rs::signature::{ED25519, UnparsedPublicKey};
 use base64::{
@@ -43,6 +46,75 @@ pub const MAX_MEDIA: usize = 4 * 1024 * 1024;
 const MAX_PACKAGE: usize = 50 * 1024 * 1024;
 /// At most this many results per page.
 pub const PER_PAGE: u32 = 24;
+/// What a page or a picture may take; sending or downloading a package may take longer.
+const READ_TIMEOUT: Duration = Duration::from_secs(20);
+const PACKAGE_TIMEOUT: Duration = Duration::from_secs(60);
+/// Before the second and last try of a read that did not get through.
+const AGAIN_AFTER: Duration = Duration::from_millis(400);
+/// How long a connection is used again before its address is looked up, and checked, anew.
+const CONNECTION_KEPT: Duration = Duration::from_secs(300);
+/// Pictures asked of the catalog at the same time.
+const PICTURES_AT_ONCE: usize = 4;
+/// Pictures kept in memory, all together.
+const PICTURES_KEPT: usize = 24 * 1024 * 1024;
+
+static PICTURES_TURN: tokio::sync::Semaphore = tokio::sync::Semaphore::const_new(PICTURES_AT_ONCE);
+static PICTURES: LazyLock<Mutex<Pictures>> = LazyLock::new(Mutex::default);
+/// The open connections, by scheme, host, port and policy: one catalog, so one or two of them.
+static CONNECTIONS: LazyLock<Mutex<HashMap<String, (Instant, reqwest::Client)>>> =
+    LazyLock::new(Mutex::default);
+
+/// Pictures the catalog sent. The path of one holds the version of its app, so it never changes.
+#[derive(Default)]
+struct Pictures {
+    kept: HashMap<String, (u64, Vec<u8>, &'static str)>,
+    size: usize,
+    /// Counts the uses: the one used the longest ago leaves first.
+    uses: u64,
+}
+
+impl Pictures {
+    fn get(&mut self, url: &str) -> Option<(Vec<u8>, &'static str)> {
+        self.uses += 1;
+        let (used, bytes, kind) = self.kept.get_mut(url)?;
+        *used = self.uses;
+        Some((bytes.clone(), kind))
+    }
+
+    fn put(&mut self, url: String, bytes: Vec<u8>, kind: &'static str) {
+        self.uses += 1;
+        self.size += bytes.len();
+        if let Some((_, old, _)) = self.kept.insert(url, (self.uses, bytes, kind)) {
+            self.size -= old.len();
+        }
+        while self.size > PICTURES_KEPT {
+            let Some(oldest) = self
+                .kept
+                .iter()
+                .min_by_key(|(_, (used, _, _))| *used)
+                .map(|(url, _)| url.clone())
+            else {
+                return;
+            };
+            if let Some((_, old, _)) = self.kept.remove(&oldest) {
+                self.size -= old.len();
+            }
+        }
+    }
+}
+
+/// An error and what caused it, on one line, without the address it was for (it holds search words).
+fn chain(e: reqwest::Error) -> String {
+    let e = e.without_url();
+    let mut out = e.to_string();
+    let mut cause = std::error::Error::source(&e);
+    while let Some(c) = cause {
+        out.push_str(": ");
+        out.push_str(&c.to_string());
+        cause = c.source();
+    }
+    out
+}
 
 /// Why a call to the catalog failed. The code is stable: the interface translates it.
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
@@ -275,17 +347,42 @@ impl Catalog<'_> {
         format!("{}{path}", self.source.url)
     }
 
-    async fn client(&self, url: &url::Url, timeout: Duration) -> Result<reqwest::Client, RemoteError> {
+    fn connection_key(&self, url: &url::Url) -> String {
+        format!(
+            "{}://{}:{} {}",
+            url.scheme(),
+            url.host_str().unwrap_or_default(),
+            url.port_or_known_default().unwrap_or_default(),
+            self.production
+        )
+    }
+
+    async fn client(&self, url: &url::Url) -> Result<reqwest::Client, String> {
+        let key = self.connection_key(url);
+        {
+            let kept = CONNECTIONS.lock().unwrap_or_else(PoisonError::into_inner);
+            if let Some((since, client)) = kept.get(&key)
+                && since.elapsed() < CONNECTION_KEPT
+            {
+                return Ok(client.clone());
+            }
+        }
         let policy = if self.production {
             bragnan_net::Policy::PublicOnly
         } else {
             bragnan_net::Policy::AllowPrivate
         };
-        bragnan_net::client_for(url, policy, timeout)
+        let client = bragnan_net::client_for(url, policy, PACKAGE_TIMEOUT)
             .await
-            .map_err(|_| RemoteError::Unreachable)
+            .map_err(|e| e.to_string())?;
+        let mut kept = CONNECTIONS.lock().unwrap_or_else(PoisonError::into_inner);
+        kept.retain(|_, (since, _)| since.elapsed() < CONNECTION_KEPT);
+        kept.insert(key, (Instant::now(), client.clone()));
+        Ok(client)
     }
 
+    /// Sends a request. A read that did not get through, or that the catalog could not answer just
+    /// then, is made once more on a new connection; what changes something there is sent only once.
     async fn send(
         &self,
         method: reqwest::Method,
@@ -293,17 +390,48 @@ impl Catalog<'_> {
         body: Option<Vec<u8>>,
         signer: Option<&InstanceSigner<'_>>,
         max: usize,
-    ) -> Result<(reqwest::StatusCode, Option<String>, Vec<u8>), RemoteError> {
+        timeout: Duration,
+    ) -> Result<(reqwest::StatusCode, Vec<u8>), RemoteError> {
         let url = bragnan_net::validate_url(&self.url(path)).map_err(|_| RemoteError::Unreachable)?;
-        let client = self.client(&url, Duration::from_secs(60)).await?;
-        let mut req = client.request(method.clone(), url.clone());
         let body = body.unwrap_or_default();
+        let mut left = if method == reqwest::Method::GET { 2 } else { 1 };
+        loop {
+            left -= 1;
+            let why = match self.send_once(&method, &url, &body, signer, max, timeout).await {
+                Ok(Ok((status, _))) if status.is_server_error() => format!("it answered {status}"),
+                Ok(done) => return done,
+                Err(why) => why,
+            };
+            CONNECTIONS
+                .lock()
+                .unwrap_or_else(PoisonError::into_inner)
+                .remove(&self.connection_key(&url));
+            if left == 0 {
+                tracing::warn!(path = url.path(), %why, "the app catalog cannot be reached");
+                return Err(RemoteError::Unreachable);
+            }
+            tokio::time::sleep(AGAIN_AFTER).await;
+        }
+    }
+
+    /// One try. `Err`: it did not get through, and why.
+    async fn send_once(
+        &self,
+        method: &reqwest::Method,
+        url: &url::Url,
+        body: &[u8],
+        signer: Option<&InstanceSigner<'_>>,
+        max: usize,
+        timeout: Duration,
+    ) -> Result<Result<(reqwest::StatusCode, Vec<u8>), RemoteError>, String> {
+        let client = self.client(url).await?;
+        let mut req = client.request(method.clone(), url.clone()).timeout(timeout);
         if let Some(s) = signer {
             let timestamp = time::OffsetDateTime::now_utc().unix_timestamp();
             let mut nonce = [0u8; 16];
-            aws_lc_rs::rand::fill(&mut nonce).map_err(|_| RemoteError::Unreachable)?;
+            aws_lc_rs::rand::fill(&mut nonce).map_err(|_| "no random number".to_owned())?;
             let nonce = URL_SAFE_NO_PAD.encode(nonce);
-            let message = request_message(method.as_str(), url.path(), timestamp, &nonce, &body);
+            let message = request_message(method.as_str(), url.path(), timestamp, &nonce, body);
             req = req
                 .header("Bragnan-Instance-Key", URL_SAFE_NO_PAD.encode(s.public_key))
                 .header("Bragnan-Timestamp", timestamp.to_string())
@@ -316,26 +444,21 @@ impl Catalog<'_> {
         if !body.is_empty() {
             req = req
                 .header(reqwest::header::CONTENT_TYPE, "application/json")
-                .body(body);
+                .body(body.to_vec());
         }
-        let mut res = req.send().await.map_err(|_| RemoteError::Unreachable)?;
+        let mut res = req.send().await.map_err(chain)?;
         let status = res.status();
-        let kind = res
-            .headers()
-            .get(reqwest::header::CONTENT_TYPE)
-            .and_then(|v| v.to_str().ok())
-            .map(str::to_owned);
         if res.content_length().is_some_and(|n| n > max as u64) {
-            return Err(RemoteError::TooLarge);
+            return Ok(Err(RemoteError::TooLarge));
         }
         let mut out = Vec::new();
-        while let Some(chunk) = res.chunk().await.map_err(|_| RemoteError::Unreachable)? {
+        while let Some(chunk) = res.chunk().await.map_err(chain)? {
             if out.len() + chunk.len() > max {
-                return Err(RemoteError::TooLarge);
+                return Ok(Err(RemoteError::TooLarge));
             }
             out.extend_from_slice(&chunk);
         }
-        Ok((status, kind, out))
+        Ok(Ok((status, out)))
     }
 
     async fn json<T: serde::de::DeserializeOwned>(
@@ -345,7 +468,12 @@ impl Catalog<'_> {
         body: Option<Vec<u8>>,
         signer: Option<&InstanceSigner<'_>>,
     ) -> Result<T, RemoteError> {
-        let (status, _, bytes) = self.send(method, path, body, signer, MAX_JSON).await?;
+        let timeout = if body.is_some() {
+            PACKAGE_TIMEOUT
+        } else {
+            READ_TIMEOUT
+        };
+        let (status, bytes) = self.send(method, path, body, signer, MAX_JSON, timeout).await?;
         match status.as_u16() {
             200..=299 => serde_json::from_slice(&bytes).map_err(|_| RemoteError::InvalidResponse),
             404 => Err(RemoteError::NotFound),
@@ -445,19 +573,20 @@ impl Catalog<'_> {
     pub async fn download(&self, page: &AppPage, version: &str) -> Result<(Vec<u8>, Package), RemoteError> {
         let v = page.version(version).ok_or(RemoteError::NotFound)?;
         self.verify(&page.id, v)?;
-        let (status, _, bytes) = self
+        let (status, bytes) = self
             .send(
                 reqwest::Method::GET,
                 &format!("{CONTRACT}/apps/{}/versions/{version}/package", page.id),
                 None,
                 None,
                 usize::try_from(v.size).unwrap_or(MAX_PACKAGE).min(MAX_PACKAGE),
+                PACKAGE_TIMEOUT,
             )
             .await?;
         match status.as_u16() {
             200 => {}
             404 => return Err(RemoteError::NotFound),
-            _ => return Err(RemoteError::Unreachable),
+            other => return Err(RemoteError::Refused(format!("it answered {other}"))),
         }
         if bytes.len() as u64 != v.size {
             return Err(RemoteError::Mismatch);
@@ -478,15 +607,32 @@ impl Catalog<'_> {
         if !valid_media_path(path) {
             return Err(RemoteError::NotFound);
         }
-        let (status, _, bytes) = self
-            .send(reqwest::Method::GET, path, None, None, MAX_MEDIA)
+        let url = self.url(path);
+        let kept = || PICTURES.lock().unwrap_or_else(PoisonError::into_inner).get(&url);
+        if let Some(picture) = kept() {
+            return Ok(picture);
+        }
+        let _turn = PICTURES_TURN
+            .acquire()
+            .await
+            .map_err(|_| RemoteError::Unreachable)?;
+        // Another request brought it while this one waited.
+        if let Some(picture) = kept() {
+            return Ok(picture);
+        }
+        let (status, bytes) = self
+            .send(reqwest::Method::GET, path, None, None, MAX_MEDIA, READ_TIMEOUT)
             .await?;
         match status.as_u16() {
             200 => {}
             404 => return Err(RemoteError::NotFound),
-            _ => return Err(RemoteError::Unreachable),
+            other => return Err(RemoteError::Refused(format!("it answered {other}"))),
         }
         let kind = image_type(&bytes).ok_or(RemoteError::InvalidResponse)?;
+        PICTURES
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .put(url, bytes.clone(), kind);
         Ok((bytes, kind))
     }
 
@@ -613,6 +759,22 @@ mod tests {
         ] {
             assert!(!valid_media_path(bad), "{bad}");
         }
+    }
+
+    #[test]
+    fn kept_pictures_stay_under_their_limit() {
+        let mut p = Pictures::default();
+        let big = PICTURES_KEPT / 3;
+        for name in ["a", "b", "c"] {
+            p.put(name.into(), vec![0; big], "image/png");
+        }
+        assert!(p.get("a").is_some());
+        p.put("d".into(), vec![0; big], "image/png");
+        assert!(p.size <= PICTURES_KEPT);
+        assert!(p.get("b").is_none(), "the one used the longest ago leaves");
+        assert!(p.get("a").is_some() && p.get("c").is_some() && p.get("d").is_some());
+        p.put("d".into(), vec![0; 10], "image/png");
+        assert_eq!(p.size, 2 * big + 10);
     }
 
     #[test]

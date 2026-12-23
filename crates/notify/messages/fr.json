@@ -38,6 +38,8 @@
   "published_title": "{app} {version} est publiée",
   "published_body": "Votre app figure dans l'index du registre. Les instances qui lisent ce registre peuvent maintenant l'ajouter.",
   "rejected_title": "{app} {version} n'a pas été publiée",
+  "catalog_accepted_body": "Il a passé la révision du catalogue : les utilisateurs peuvent désormais l’installer.",
+  "catalog_refused_body": "Les réviseurs du catalogue disent : “{reason}” Corrigez-le, puis renvoyez-le.",
   "unpublished_title": "{app} {version} a été retirée du registre",
   "app_request_title": "{name} demande {app}",
   "app_request_body": "Installez-la depuis Apps : sa carte affiche la demande.",
