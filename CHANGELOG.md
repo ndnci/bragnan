@@ -36,6 +36,12 @@ its Conventional Commits.
 - **The count of installations is harder to inflate.** For those who said yes, the weekly message carries the week and a small
   proof of calculation, a few seconds once a week. **Administration → Updates** still shows everything that is sent.
 
+### Code sandbox
+- **Its limits are in the app**: how many programs and workshops at the same time, their memory, processors and disk space, in
+  **Administration → Instance**. What is recommended for your server is always beside the field; left empty, a limit follows the server.
+- A field says when everything open at once would take more memory than the server has, and you are told once when your server
+  changes and another limit is recommended. Limits already set on the server stay, and the app says so.
+
 ### On a phone
 - **The answer has the screen.** As soon as there is something to read, the sphere goes to the top corner, small, with what it is doing
   beside it, and the top of the answer stays in sight while you scroll. In the browser of a phone and in the phone app.
