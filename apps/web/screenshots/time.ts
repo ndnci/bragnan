@@ -100,4 +100,8 @@ export async function showFixed(page: Page, map: (s: string) => string, ids: Fix
       json: rewrite(JSON.parse(body), (s) => ids.shown(map(s))),
     });
   });
+  // The cards also come by themselves, with their real dates, once the page has been open for a moment.
+  await page.route("**/api/v1/runs/board/stream", (route) =>
+    route.fulfill({ contentType: "text/event-stream", body: "retry: 600000\n\n" }),
+  );
 }

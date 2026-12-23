@@ -522,10 +522,17 @@ test("the hologram of a request under way", async () => {
       ].join(""),
     }),
   );
+  // Its real light, which moves: where motion is reduced a plain picture takes its place. The only picture
+  // here that is not the same twice.
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await shoot("hologram", async () => {
     await page.goto(address);
     await expect(page.getByTestId("hologram")).toHaveAttribute("data-scene", "calendar");
+    await expect(page.locator(".hologram-beam")).toHaveCount(0);
+    // It opens, and the sky and the sphere take their places: slowly where a processor draws them.
+    await page.waitForTimeout(8_000);
   });
+  await page.emulateMedia({ reducedMotion: "reduce" });
 });
 
 test("the memory map", async () => {
