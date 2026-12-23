@@ -4894,7 +4894,7 @@ test("apis: connect one with a key of the vault, let it change things, and decid
   await expect(add).toHaveCount(0);
 
   const row = region.getByRole("listitem").filter({ hasText: "Garden" }).first();
-  await expect(row).toContainText("Key: Garden");
+  await expect(row).toContainText(/Key kept in your vault, in\s*Garden/);
   await row.getByRole("button", { name: "2 operations" }).click();
   await row.getByRole("textbox", { name: "Search what Garden can do" }).fill("water");
   await expect(row.getByRole("list", { name: "What Garden can do" })).toContainText("POST /beds/{id}/water");
