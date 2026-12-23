@@ -22,6 +22,7 @@
     "./stages": "./src/stages.ts",
     "./tools": "./src/tools.ts",
     "./asked": "./src/asked.ts",
+    "./backups": "./src/backups.ts",
     "./cards": "./src/cards.ts",
     "./map": "./src/map.ts",
     "./money": "./src/money.ts",

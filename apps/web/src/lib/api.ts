@@ -18,6 +18,7 @@ import { CLOSED, useUi } from "./store";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { inboxKeys, keys, providerKeys } from "./queryKeys";
+import { underWay } from "@bragnan/client/backups";
 import { providerName } from "@bragnan/client/providers";
 import { finished } from "./testDelivery";
 import { pollEvery } from "./embeddingModels";
@@ -4388,10 +4389,6 @@ export type MemberBackup = Schemas["MemberBackup"];
 export type MemberRestore = Schemas["MemberRestore"];
 
 const backupsKey = ["member-backups"] as const;
-const UNDER_WAY = ["waiting", "saving", "running"];
-
-export const underWay = (x: { status: string }) => UNDER_WAY.includes(x.status);
-
 /** The person's own backups, and the last times they went back to one (ADR-0136). */
 export function useMemberBackups() {
   return useQuery({

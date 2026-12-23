@@ -10,11 +10,13 @@ export default function More() {
   const tm = useTranslations("memory");
   const ts = useTranslations("settings");
   const ti = useTranslations("shared.imports");
+  const tb = useTranslations("shared.backups");
   const theme = useTheme();
   const router = useRouter();
   const items = [
     { icon: "memory", label: tm("title"), go: () => router.push("/memory") },
     { icon: "download", label: ti("title"), go: () => router.push("/import") },
+    { icon: "history", label: tb("title"), go: () => router.push("/backups") },
     { icon: "settings", label: ts("title"), go: () => router.push("/settings") },
   ] as const;
   return (
