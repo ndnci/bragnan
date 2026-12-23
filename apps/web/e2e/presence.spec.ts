@@ -1515,9 +1515,12 @@ test("topics: a request about something else leaves what is on screen, and goes 
   // Whether it learns is a choice, for all of it and for each thing.
   const switchAll = page.getByTestId("corrections-switch");
   await expect(page.getByTestId("corrections-topics")).toBeChecked();
-  await switchAll.uncheck({ force: true });
+  // The switch moves once the server has kept the choice.
+  await switchAll.click({ force: true });
+  await expect(switchAll).not.toBeChecked();
   await expect(page.getByTestId("corrections-topics")).toBeHidden();
-  await switchAll.check({ force: true });
+  await switchAll.click({ force: true });
+  await expect(switchAll).toBeChecked();
   await expect(page.getByTestId("corrections-topics")).toBeVisible();
   // Whether requests move is a choice.
   const card = page.getByRole("region", { name: "Requests filed by themselves" });
