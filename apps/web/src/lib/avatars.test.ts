@@ -2,7 +2,15 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { DRAWN, MAX_PICTURE_BYTES, drawnSrc, initials, isDrawn, pictureProblem } from "./avatars";
+import {
+  DRAWN,
+  MAX_PICTURE_BYTES,
+  drawnSrc,
+  initials,
+  isDrawn,
+  pictureProblem,
+  showsInitials,
+} from "./avatars";
 
 const repo = join(__dirname, "../../../..");
 
@@ -15,6 +23,16 @@ describe("avatars", () => {
     expect(initials("")).toBe("?");
     // A letter outside the basic plane stays whole.
     expect(initials("𝒜da")).toBe("𝒜");
+  });
+
+  it("shows initials to those who have neither a picture nor a drawn avatar", () => {
+    expect(showsInitials(null)).toBe(true);
+    expect(showsInitials({})).toBe(true);
+    expect(showsInitials({ drawn: null, picture_url: null })).toBe(true);
+    // An avatar that no longer exists is not drawn: the initials come back.
+    expect(showsInitials({ drawn: "x1" })).toBe(true);
+    expect(showsInitials({ drawn: "f1" })).toBe(false);
+    expect(showsInitials({ picture_url: "/api/v1/avatars/1" })).toBe(false);
   });
 
   it("knows the drawn avatars by id, as the server does", () => {
