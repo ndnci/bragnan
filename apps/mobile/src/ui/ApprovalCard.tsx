@@ -10,13 +10,16 @@ import { whatIsAsked } from "@bragnan/client/asked";
 import { unwrap } from "@bragnan/sdk";
 import { useApi } from "@/state";
 import { Button, Card, Label, Note } from "./kit";
+import { useToolName } from "./toolName";
 
 export interface ApprovalLike {
   id: string;
+  tool?: string | null;
   title: string;
   summary: string;
   risk: string;
   canRemember: boolean;
+  /** `outside_content` or `unknown_address`: what the request read could be steering it. */
   reason: string | null;
   status: string;
 }
@@ -26,6 +29,8 @@ const LONGER = ["request", "hour", "always"] as const;
 export function ApprovalCard({ asked }: { asked: readonly [ApprovalLike, ...ApprovalLike[]] }) {
   const t = useTranslations("approval");
   const tc = useTranslations("common");
+  const ts = useTranslations("shared.approval");
+  const toolName = useToolName();
   const api = useApi();
   const qc = useQueryClient();
   const [busy, setBusy] = useState<string | null>(null);
@@ -65,13 +70,14 @@ export function ApprovalCard({ asked }: { asked: readonly [ApprovalLike, ...Appr
     <Card>
       <Label>
         {several
-          ? t("titleSeveral", { title: a.title, count: asked.length })
-          : t("title", { title: a.title })}
+          ? t("titleSeveral", { title: toolName(a.tool, a.title), count: asked.length })
+          : t("title", { title: toolName(a.tool, a.title) })}
       </Label>
       {asked.map((one) => {
         const what = whatIsAsked(one.title, one.summary);
         return what ? <Note key={one.id}>{what}</Note> : null;
       })}
+      {a.reason && <Note>{ts(a.reason === "unknown_address" ? "unknownAddress" : "outsideContent")}</Note>}
       {a.risk === "critical" && <Note tone="warn">{t("critical")}</Note>}
       {error && <Note tone="danger">{tc("error")}</Note>}
       {now === "pending" ? (

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyEvent, approvalBatches, emptyRun, isTerminal } from "./run";
+import { applyEvent, approvalBatches, emptyRun, isTerminal, presenceOf, type RunView } from "./run";
 import { follow, SseParser, type StreamingFetch } from "./sse";
 
 describe("server-sent events", () => {
@@ -90,24 +90,37 @@ describe("run view", () => {
     v = applyEvent(v, "message.delta", JSON.stringify({ text: "Hello", whole: true }));
     expect(v.text).toBe("Hello");
     v = applyEvent(v, "step.created", ev("", { step_id: "m", kind: "model" }));
-    v = applyEvent(v, "step.created", ev("", { step_id: "s1", kind: "tool", title: "Add a task" }));
+    v = applyEvent(
+      v,
+      "step.created",
+      ev("", { step_id: "s1", kind: "tool", tool: "create_task", title: "Add a task" }),
+    );
     v = applyEvent(
       v,
       "step.updated",
       ev("", { step_id: "s1", status: "succeeded", summary: "Added “Milk”" }),
     );
     expect(v.steps).toEqual([
-      { id: "s1", title: "Add a task", tool: null, status: "succeeded", summary: "Added “Milk”" },
+      {
+        id: "s1",
+        kind: "tool",
+        tool: "create_task",
+        title: "Add a task",
+        status: "succeeded",
+        summary: "Added “Milk”",
+      },
     ]);
     v = applyEvent(
       v,
       "approval.requested",
       ev("", {
         approval_id: "a1",
+        tool: "send_email",
         title: "Send an email",
         risk: "critical",
         summary: "To Bob",
         can_remember: false,
+        reason: "outside_content",
       }),
     );
     for (const id of ["a2", "a3"])
@@ -116,7 +129,13 @@ describe("run view", () => {
     v = applyEvent(v, "approval.resolved", ev("", { approval_id: "a2", status: "approved" }));
     expect(approvalBatches(v.approvals).map((b) => b.map((a) => a.id))).toEqual([["a1"], ["a2"], ["a3"]]);
     v = applyEvent(v, "approval.resolved", ev("", { approval_id: "a1", status: "approved" }));
-    expect(v.approvals[0]).toMatchObject({ id: "a1", risk: "critical", status: "approved" });
+    expect(v.approvals[0]).toMatchObject({
+      id: "a1",
+      tool: "send_email",
+      risk: "critical",
+      reason: "outside_content",
+      status: "approved",
+    });
     v = applyEvent(v, "message.created", ev("", { role: "user", content: "also this" }));
     expect(v.text).toBe("Hello");
     v = applyEvent(v, "message.created", ev("", { role: "assistant", content: "Hello, done." }));
@@ -124,6 +143,26 @@ describe("run view", () => {
     expect(v.text).toBe("Hello, done.");
     expect(isTerminal(v.phase)).toBe(true);
     expect(applyEvent(v, "run.status", "not json")).toBe(v);
+  });
+
+  it("follows the plan, and what the request was asked meanwhile", () => {
+    const at = (v: RunView, name: string, payload: unknown) =>
+      applyEvent(v, name, JSON.stringify({ payload }));
+    const plan = [{ title: "Look at the garden", status: "in_progress", icon: "search" }];
+    let v = at(emptyRun, "plan.updated", { steps: plan });
+    expect(v.plan).toEqual(plan);
+    expect(at(v, "plan.updated", {})).toBe(v);
+    v = at(v, "run.status", { status: "running", pause_requested: true });
+    expect(v).toMatchObject({ pausing: true, stopping: false });
+    // Another word on the same run does not forget it; the pause itself ends it.
+    expect(at(v, "run.status", { status: "running" }).pausing).toBe(true);
+    expect(at(v, "run.status", { status: "paused" }).pausing).toBe(false);
+    v = at(v, "run.status", { status: "running", conclude: true, cancel_requested: true });
+    expect(v).toMatchObject({ concluding: true, stopping: true });
+    expect(at(v, "run.status", { status: "cancelled" })).toMatchObject({
+      concluding: false,
+      stopping: false,
+    });
   });
 
   it("knows the limit a request waits at, until it goes on", () => {
@@ -136,5 +175,40 @@ describe("run view", () => {
     expect(v).toMatchObject({ phase: "paused", limit: "request_budget" });
     v = applyEvent(v, "run.status", ev({ status: "queued" }));
     expect(v.limit).toBeNull();
+  });
+});
+
+describe("what the sphere shows of a request", () => {
+  const after = (...events: [name: string, payload: Record<string, unknown>][]) =>
+    presenceOf(
+      events.reduce(
+        (v, [name, payload]) =>
+          applyEvent(v, name, JSON.stringify(name === "message.delta" ? payload : { payload })),
+        emptyRun,
+      ),
+    );
+  const step = ["step.created", { step_id: "s", tool: "recall", status: "running" }] as const;
+  const asks = ["approval.requested", { approval_id: "a", tool: "send_email" }] as const;
+
+  it("thinks, works, then speaks", () => {
+    expect(after()).toBe("thinking");
+    expect(after([...step])).toBe("working");
+    expect(after([...step], ["step.updated", { step_id: "s", status: "succeeded" }])).toBe("thinking");
+    expect(after(["message.delta", { text: "Hello" }])).toBe("speaking");
+  });
+
+  it("waits for a decision before anything else", () => {
+    expect(after([...step], [...asks])).toBe("waitingConfirmation");
+    expect(after([...step], [...asks], ["approval.resolved", { approval_id: "a", status: "approved" }])).toBe(
+      "working",
+    );
+    expect(after(["run.status", { status: "waiting_user" }])).toBe("waitingConfirmation");
+  });
+
+  it("says how it ended", () => {
+    expect(after(["run.status", { status: "succeeded" }])).toBe("success");
+    expect(after(["run.status", { status: "failed" }])).toBe("error");
+    expect(after([...step], ["run.status", { status: "cancelled" }])).toBe("idle");
+    expect(after(["run.status", { status: "paused" }])).toBe("idle");
   });
 });

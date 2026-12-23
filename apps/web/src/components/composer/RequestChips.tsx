@@ -4,8 +4,8 @@ import { ActionIcon, Tooltip } from "@mantine/core";
 import { IconCoins, IconTelescope, IconX } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
-import { formatMoney } from "@/lib/money";
-import { formatMinutes, type RequestOptions } from "@/lib/requestLimits";
+import { formatMoney } from "@bragnan/client/money";
+import { formatMinutes, type RequestOptions } from "@bragnan/client/requestLimits";
 import { useCurrency } from "../run/RequestLimits";
 
 /** A chip of the composer: what the next request is given, what it means, and × to take it away. */

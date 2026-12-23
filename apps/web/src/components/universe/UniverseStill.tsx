@@ -2,8 +2,8 @@
 
 import { useElementSize } from "@mantine/hooks";
 import { useEffect, useRef } from "react";
-import { fit, type Planet, type Thread } from "@/lib/universe";
-import type { SphereTheme } from "../sphere/states";
+import { fit, type Planet, type Thread } from "@bragnan/presence/universe";
+import type { SphereTheme } from "@bragnan/presence/states";
 
 /** Without WebGL: the same planets at the same places, drawn once, flat. */
 export function UniverseStill({

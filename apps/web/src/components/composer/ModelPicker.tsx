@@ -4,7 +4,7 @@ import { Button, Loader } from "@mantine/core";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useClearModelChoice, useKeepModelChoice, useModelChoice, useProviderName } from "@/lib/api";
-import { currentKey, groupModels, modelKey, type ChoosableModel } from "@/lib/modelChoice";
+import { currentKey, groupModels, modelKey, type ChoosableModel } from "@bragnan/client/modelChoice";
 import { useUi } from "@/lib/store";
 import { ProviderMark } from "../ProviderMark";
 import { DisabledReason } from "../Explain";

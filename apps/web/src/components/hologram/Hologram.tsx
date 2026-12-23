@@ -7,16 +7,19 @@ import { useEffect, useRef, useState } from "react";
 import { fileContentUrl, useRunBrowser } from "@/lib/api";
 import { useHologram } from "@/lib/preferences";
 import type { PanelId } from "@/lib/routes";
-import { isTerminal, type RunView } from "@/lib/runStream";
+import { isTerminal, type RunStep, type RunView } from "@/lib/runStream";
 import { openSubject, useUi } from "@/lib/store";
-import { subjectOfTool, useToolText, useToolTitle } from "@/lib/tools";
+import { subjectOfTool, useToolText, useToolTitle, type TOOL_GROUPS, type ToolGroup } from "@/lib/tools";
 import { useWebGL } from "@/lib/webgl";
 import { previewKind } from "../panels/files/format";
-import { actsOf, Director, type Act } from "./director";
-import type { Seen } from "./draw";
-import { HEIGHT, Pen, WIDTH } from "./pen";
-import { drawScenes, INKS, type Projection } from "./projection";
-import type { Scene } from "./scenes";
+import { actsOf, Director, type Act } from "@bragnan/presence/director";
+import type { Seen } from "@bragnan/presence/draw";
+import { HEIGHT, Pen, WIDTH } from "@bragnan/presence/pen";
+import { drawScenes, INKS, type Projection } from "@bragnan/presence/projection";
+import { SCENE_OF_TOOL, type Scene } from "@bragnan/presence/scenes";
+
+// Every built-in tool has its line, or this does not compile.
+SCENE_OF_TOOL satisfies Record<(typeof TOOL_GROUPS)[ToolGroup][number], Scene | null>;
 
 /** The light scatters, then its place closes (milliseconds; `.hologram[data-out]`). */
 const LEAVE_MS = 950;
@@ -56,7 +59,7 @@ export function Hologram({
 }) {
   const [wished] = useHologram();
   const on = useDirected(view, wished);
-  const [kept, setKept] = useState<readonly Act[]>(on);
+  const [kept, setKept] = useState<readonly Act<RunStep>[]>(on);
   if (on.length > 0 && kept !== on) setKept(on);
   const out = on.length === 0;
   useEffect(() => {
@@ -103,7 +106,7 @@ function Stage({
   projection,
   onLive,
 }: {
-  acts: readonly Act[];
+  acts: readonly Act<RunStep>[];
   out: boolean;
   seen: Seen;
   view: RunView;
@@ -180,7 +183,7 @@ const PLACES = {
 } as const satisfies Partial<Record<PanelId, string>>;
 
 /** The moment of each scene that says the most, where nothing moves. */
-function Still({ acts, seen }: { acts: readonly Act[]; seen: Seen }) {
+function Still({ acts, seen }: { acts: readonly Act<RunStep>[]; seen: Seen }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const theme = useComputedColorScheme("dark") === "light" ? "light" : "dark";
   useEffect(() => {
@@ -198,9 +201,9 @@ function Still({ acts, seen }: { acts: readonly Act[]; seen: Seen }) {
 }
 
 /** What to project now: what it does goes faster than one can look (`Director`). */
-function useDirected(view: RunView, wished: boolean): readonly Act[] {
-  const [director] = useState(() => new Director());
-  const [on, setOn] = useState<readonly Act[]>([]);
+function useDirected(view: RunView, wished: boolean): readonly Act<RunStep>[] {
+  const [director] = useState(() => new Director<RunStep>());
+  const [on, setOn] = useState<readonly Act<RunStep>[]>([]);
   const { steps, phase } = view;
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -217,7 +220,7 @@ function useDirected(view: RunView, wished: boolean): readonly Act[] {
   return on;
 }
 
-const alike = (a: readonly Act[], b: readonly Act[]) =>
+const alike = (a: readonly Act<RunStep>[], b: readonly Act<RunStep>[]) =>
   a.length === b.length && a.every((x, i) => x.step.id === b[i]!.step.id && x.scene === b[i]!.scene);
 
 const BROWSER: ReadonlySet<Scene> = new Set(["browser", "act", "download"]);

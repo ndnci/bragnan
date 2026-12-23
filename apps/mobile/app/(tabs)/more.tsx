@@ -2,6 +2,7 @@
 import { Text } from "react-native";
 import { useRouter } from "expo-router";
 import { useTranslations } from "use-intl";
+import { Icon } from "@/ui/icons";
 import { Row, Screen } from "@/ui/kit";
 import { useTheme } from "@/ui/theme";
 
@@ -11,13 +12,14 @@ export default function More() {
   const theme = useTheme();
   const router = useRouter();
   const items = [
-    { label: tm("title"), go: () => router.push("/memory") },
-    { label: ts("title"), go: () => router.push("/settings") },
-  ];
+    { icon: "memory", label: tm("title"), go: () => router.push("/memory") },
+    { icon: "settings", label: ts("title"), go: () => router.push("/settings") },
+  ] as const;
   return (
     <Screen>
       {items.map((i) => (
         <Row key={i.label} onPress={i.go} accessibilityLabel={i.label}>
+          <Icon name={i.icon} color={theme.accent} />
           <Text style={{ color: theme.text, fontSize: 17 }}>{i.label}</Text>
         </Row>
       ))}

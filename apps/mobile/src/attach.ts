@@ -1,0 +1,121 @@
+/** Files of the phone that go with a message: picked, photographed or pasted, then uploaded. */
+import * as DocumentPicker from "expo-document-picker";
+import { File, Paths } from "expo-file-system";
+import * as ImagePicker from "expo-image-picker";
+import { Platform } from "react-native";
+import type { Session } from "@bragnan/client";
+import type { FileLike } from "@bragnan/client/draft";
+import { ApiError, type Problem, type Schemas } from "@bragnan/sdk";
+
+/** A copy of what was picked, in the app's cache, until it is sent or taken away. */
+export interface PhoneFile extends FileLike {
+  uri: string;
+}
+
+const two = (n: number) => String(n).padStart(2, "0");
+
+/** A picture the camera gave no name to, by its date. */
+function named(type: string, now = new Date()): string {
+  const day = `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
+  const ext = type.split("/")[1]?.replace("jpeg", "jpg").replace("quicktime", "mov") ?? "jpg";
+  return `${day} ${two(now.getHours())}.${two(now.getMinutes())}.${two(now.getSeconds())}.${ext}`;
+}
+
+function ofPictures(picked: ImagePicker.ImagePickerResult): PhoneFile[] {
+  return (picked.assets ?? []).map((a) => {
+    const type = a.mimeType ?? (a.type === "video" ? "video/mp4" : "image/jpeg");
+    const file = new File(a.uri);
+    return {
+      uri: a.uri,
+      name: a.fileName ?? named(type),
+      type,
+      size: a.fileSize ?? file.size ?? 0,
+      lastModified: file.modificationTime ?? 0,
+    };
+  });
+}
+
+/** Pictures and videos of the phone. The system shows them: the app sees only those that are chosen. */
+export async function pickPhotos(): Promise<PhoneFile[]> {
+  return ofPictures(
+    await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ["images", "videos"],
+      allowsMultipleSelection: true,
+      orderedSelection: true,
+      // An iPhone's HEIC pictures become JPEG, which every model reads.
+      preferredAssetRepresentationMode: ImagePicker.UIImagePickerPreferredAssetRepresentationMode.Compatible,
+      quality: 0.9,
+    }),
+  );
+}
+
+/** A picture taken now; null when the camera is not allowed. */
+export async function takePicture(): Promise<PhoneFile[] | null> {
+  if (!(await ImagePicker.requestCameraPermissionsAsync()).granted) return null;
+  return ofPictures(await ImagePicker.launchCameraAsync({ mediaTypes: ["images"], quality: 0.9 }));
+}
+
+export async function pickFiles(): Promise<PhoneFile[]> {
+  // On Android the picker would put its copies where Expo Go does not let the app read them.
+  const ours = Platform.OS === "android";
+  const picked = await DocumentPicker.getDocumentAsync({ copyToCacheDirectory: !ours, multiple: true });
+  return Promise.all(
+    (picked.assets ?? []).map(async (a, i) => {
+      let uri = a.uri;
+      if (ours) {
+        const copy = new File(Paths.cache, `picked-${Date.now()}-${i}`);
+        await new File(a.uri).copy(copy);
+        uri = copy.uri;
+      }
+      return { uri, name: a.name, type: a.mimeType ?? "", size: a.size ?? 0, lastModified: a.lastModified };
+    }),
+  );
+}
+
+/** A pasted text kept aside, as a text file. */
+export function textFile(name: string, text: string): PhoneFile {
+  const file = new File(Paths.cache, `pasted-${Date.now()}.txt`);
+  file.write(text);
+  return { uri: file.uri, name, type: "text/plain", size: file.size ?? 0, lastModified: Date.now() };
+}
+
+/** Deletes the copies: they were sent, or taken away. */
+export function forget(files: readonly PhoneFile[]) {
+  for (const { uri } of files) {
+    // Never the file of the person, which another app holds.
+    if (!uri.startsWith("file:")) continue;
+    try {
+      const file = new File(uri);
+      if (file.exists) file.delete();
+    } catch {
+      // The system empties the cache by itself.
+    }
+  }
+}
+
+/** Uploads a file as it is on the phone: its bytes do not go through the app's memory. */
+export async function uploadFile(
+  session: Session,
+  file: { uri: string; name: string },
+  folder: string | null,
+  onProgress?: (share: number) => void,
+): Promise<Schemas["FileEntry"]> {
+  const q = new URLSearchParams({ name: file.name });
+  if (folder) q.set("folder_id", folder);
+  const r = await new File(file.uri).upload(`${session.instance.url}/api/v1/files/upload?${q.toString()}`, {
+    headers: {
+      authorization: `Bearer ${await session.accessToken()}`,
+      "content-type": "application/octet-stream",
+    },
+    sessionType: "foreground",
+    onProgress: ({ bytesSent, totalBytes }) => onProgress?.(totalBytes > 0 ? bytesSent / totalBytes : 0),
+  });
+  let body: unknown;
+  try {
+    body = JSON.parse(r.body);
+  } catch {
+    // Not the instance's own words: its status says enough.
+  }
+  if (r.status < 200 || r.status > 299) throw new ApiError(r.status, body as Partial<Problem>);
+  return body as Schemas["FileEntry"];
+}

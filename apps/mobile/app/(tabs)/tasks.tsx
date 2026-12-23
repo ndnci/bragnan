@@ -6,7 +6,9 @@ import { useFormatter, useTranslations } from "use-intl";
 import { refusedByRole } from "@bragnan/client";
 import { unwrap } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
+import { Icon } from "@/ui/icons";
 import { Button, Field, Note } from "@/ui/kit";
+import { SkeletonRows } from "@/ui/Skeleton";
 import { useTheme } from "@/ui/theme";
 
 export default function Tasks() {
@@ -75,6 +77,7 @@ export default function Tasks() {
       </View>
       {failed && <Note tone="danger">{tc(refusedByRole(failed) ? "role" : "error")}</Note>}
       {list.length === 0 && !tasks.isLoading && <Note>{t("empty")}</Note>}
+      {tasks.isLoading && <SkeletonRows />}
       {list.map((task) => {
         const done = task.status === "done";
         return (
@@ -94,7 +97,9 @@ export default function Tasks() {
                 styles.box,
                 { borderColor: theme.accent, backgroundColor: done ? theme.accent : "transparent" },
               ]}
-            />
+            >
+              {done && <Icon name="check" color={theme.accentText} size={18} />}
+            </View>
             <View style={styles.grow}>
               <Text
                 style={[

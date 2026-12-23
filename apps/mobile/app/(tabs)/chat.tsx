@@ -1,21 +1,24 @@
 /**
- * Talking to the assistant: type or hold to talk, follow the answer as it streams, see the actions
- * it takes and answer its approvals; answers are read aloud when the person chose so. Several
- * requests go on at once: their cards (ADR-0094) bring each one back here.
+ * Home: the sphere, what Bragnan knows around it, and what it is doing above it (src/presence).
+ * Type or talk, with files and what the request is given, follow the answer as it streams, see the
+ * actions it takes and answer its approvals; answers are read aloud when the person chose so, and
+ * always in a conversation by voice. Several requests go on at once: their cards (ADR-0094) bring each
+ * one back here.
  */
 import { useCallback, useEffect, useRef, useState, type ComponentRef } from "react";
 import {
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
+  Animated,
+  Easing,
+  Keyboard,
   ScrollView,
   StyleSheet,
   Text,
   TextInput,
+  useWindowDimensions,
   View,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { RecordingPresets, useAudioRecorder } from "expo-audio";
+import { useRouter } from "expo-router";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { fetch as streamingFetch } from "expo/fetch";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "use-intl";
@@ -26,48 +29,117 @@ import {
   emptyRun,
   follow,
   isTerminal,
+  presenceOf,
   refusedByRole,
   spokenText,
   type RunView,
   type StreamingFetch,
 } from "@bragnan/client";
+import { withReferences } from "@bragnan/client/draft";
+import { stagesOf } from "@bragnan/client/stages";
+import { subjectOf } from "@bragnan/client/tools";
 import { spokenCode } from "@bragnan/client/views";
-import { useCards, useInFront, type Opened } from "@/board";
-import { speak, startRecording, transcribe } from "@/native";
+import { GlInk } from "@bragnan/presence/glInk";
+import { OrbSpin } from "@bragnan/presence/orbSpin";
+import { Projection } from "@bragnan/presence/projection";
+import type { PresenceState } from "@bragnan/presence/states";
+import { signalUniverse } from "@bragnan/presence/universe";
+import { forget } from "@/attach";
+import { useCards, useInboxCount, useInFront, type Opened } from "@/board";
+import { useChoices } from "@/phone";
+import { Orb } from "@/presence/Orb";
+import { isTight, placesOf } from "@/presence/place";
+import { Sky } from "@/presence/Sky";
+import { useStill } from "@/presence/still";
+import { useProjected } from "@/presence/useProjected";
+import { say, stopSpeaking, useSpeaking } from "@/speaker";
 import { useApi, useApp } from "@/state";
 import { AnswerCard } from "@/ui/AnswerCard";
 import { ApprovalCard } from "@/ui/ApprovalCard";
+import { Composer } from "@/ui/composer/Composer";
+import { LimitsForm } from "@/ui/composer/LimitsForm";
+import { emptyMessage, uploadAll, type Message } from "@/ui/composer/message";
+import { goGuide, places as guided } from "@/ui/guideSteps";
 import { Helpers } from "@/ui/Helpers";
 import { PrivateChip, PrivateStart, type Private } from "@/ui/PrivateTalk";
 import { TopicNote } from "@/ui/TopicNote";
-import { Button, Note } from "@/ui/kit";
+import { AboveKeyboard, Button, Note } from "@/ui/kit";
 import { RequestPill, TopicChip } from "@/ui/RequestCards";
+import { RunNow } from "@/ui/run/RunNow";
+import { Sheet } from "@/ui/Sheet";
+import { Bone, Waiting } from "@/ui/Skeleton";
 import { useTheme } from "@/ui/theme";
+import { useToolName } from "@/ui/toolName";
+import { useVoice } from "@/voice";
 
 interface Turn {
   runId: string;
   text: string;
+  /** The names of what went with it. */
+  files?: string[];
   view: RunView;
+  /** It was over before it was opened, and what it did is still on its way. */
+  loading?: boolean;
+}
+
+/** What a request uses of what is known lights up around the sphere, and what it teaches joins it. */
+function tellUniverse(event: string, data: string) {
+  if (event !== "context.routed" && event !== "memory.used" && event !== "run.status") return;
+  let p: { created?: boolean; context_id?: string; nodes?: string[]; status?: string };
+  try {
+    p = (JSON.parse(data) as { payload?: typeof p }).payload ?? {};
+  } catch {
+    return;
+  }
+  if (event === "run.status") {
+    if (p.status && isTerminal(p.status as RunView["phase"])) signalUniverse({ type: "learnt" });
+  } else if (p.created) signalUniverse({ type: "learnt" });
+  else if (p.context_id) signalUniverse({ type: "recalled", ids: [p.context_id] });
+  else if (p.nodes?.length) signalUniverse({ type: "recalled", ids: p.nodes });
 }
 
 /** Requests of a topic shown when its card is opened; the others are in the web app. */
 const SHOWN = 10;
+/** What stays free under the last answer. */
+const BELOW = 14;
 
 export default function Chat() {
   const t = useTranslations("chat");
   const tc = useTranslations("common");
+  const tp = useTranslations("shared.presence");
+  const ts = useTranslations("shared");
+  const toolName = useToolName();
+  const router = useRouter();
   const theme = useTheme();
   const locale = useLocale();
   const api = useApi();
   const { session, instance } = useApp();
   const [turns, setTurns] = useState<Turn[]>([]);
-  const [draft, setDraft] = useState("");
+  const [message, setMessage] = useState<Message>(emptyMessage);
+  const [uploading, setUploading] = useState<number | null>(null);
   const [conversation, setConversation] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
-  const [voice, setVoice] = useState<"idle" | "listening" | "transcribing">("idle");
+  /** The request asked to stop, which ends in a moment. */
+  const [stopping, setStopping] = useState<string | null>(null);
+  /** Something that went well, until the next message. */
+  const [told, setTold] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const recorder = useAudioRecorder(RecordingPresets.HIGH_QUALITY);
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
+  /** Where the last question starts; it stays at the top, its answer written under it, until the
+   *  person goes elsewhere in the conversation. */
+  const question = useRef({ y: 0, held: false });
+  /** The height the conversation is seen in: the last question has room to come to the top. */
+  const [seenIn, setSeenIn] = useState(0);
+  const land = () => {
+    if (question.current.held) scroll.current?.scrollTo({ y: question.current.y, animated: false });
+  };
+  const input = useRef<ComponentRef<typeof TextInput>>(null);
+  const spin = useRef(new OrbSpin());
+  // What the sphere projects while it works (ADR-0126), and what that is drawn with.
+  const [ink] = useState(() => new GlInk());
+  const [projection] = useState(() => new Projection(ink));
+  // Once the room it was given is there.
+  useEffect(land, [seenIn]);
   const follows = useRef(new Map<string, AbortController>());
   /** The topic whose card was opened: the next message goes on with it. */
   const [held, setHeld] = useState<{ id: string; title: string } | null>(null);
@@ -93,8 +165,12 @@ export default function Chat() {
     return () => all.forEach((c) => c.abort());
   }, []);
 
+  /** A conversation by voice: what is said is sent, the answer is read, and it listens again. */
+  const handsFree = useRef(false);
+  const readAloud = useRef(async (_text: string): Promise<void> => undefined);
+
   const followRun = useCallback(
-    (runId: string, aloud = true) => {
+    (runId: string, over = false) => {
       if (!session) return;
       const ctl = new AbortController();
       follows.current.set(runId, ctl);
@@ -104,8 +180,11 @@ export default function Chat() {
         async () => ({ authorization: `Bearer ${await session.accessToken()}` }),
         (e) => {
           view = applyEvent(view, e.event, e.data);
+          tellUniverse(e.event, e.data);
+          // What is over is shown as it ended, not lived again.
+          if (over && !isTerminal(view.phase)) return;
           const next = view;
-          setTurns((ts) => ts.map((x) => (x.runId === runId ? { ...x, view: next } : x)));
+          setTurns((ts) => ts.map((x) => (x.runId === runId ? { ...x, view: next, loading: false } : x)));
         },
         {
           f: streamingFetch as unknown as StreamingFetch,
@@ -115,19 +194,12 @@ export default function Chat() {
       ).finally(() => {
         // The same request may have been opened again meanwhile.
         if (follows.current.get(runId) === ctl) follows.current.delete(runId);
-        const s = settings.data;
-        if (aloud && !ctl.signal.aborted && view.phase === "succeeded" && view.text && s?.speak_replies) {
-          void speak(
-            spokenText(view.text, t("codeOmitted"), spokenCode),
-            s.mode,
-            session,
-            locale,
-            s.rate ?? 1,
-          );
-        }
+        if (over || ctl.signal.aborted) return;
+        if (view.phase === "succeeded" && view.text) void readAloud.current(view.text);
+        else handsFree.current = false;
       });
     },
-    [session, settings.data, locale, t],
+    [session],
   );
 
   const over = turns
@@ -177,250 +249,466 @@ export default function Chat() {
       );
       if (opened.current !== mine) return;
       const shown = topic.requests.slice(-SHOWN);
-      setTurns(shown.map((r) => ({ runId: r.run_id, text: r.question, view: emptyRun })));
-      for (const r of shown) followRun(r.run_id, !isTerminal(r.status as RunView["phase"]));
-      setTimeout(() => scroll.current?.scrollToEnd({ animated: false }), 300);
+      question.current = { y: 0, held: true };
+      const past = shown.map((r) => {
+        const phase = r.status as RunView["phase"];
+        const loading = isTerminal(phase);
+        return {
+          runId: r.run_id,
+          text: r.question,
+          view: loading ? { ...emptyRun, phase } : emptyRun,
+          loading,
+        };
+      });
+      setTurns(past);
+      for (const turn of past) followRun(turn.runId, turn.loading);
     } catch (e) {
       if (opened.current === mine) setError(said(e));
     }
   };
 
-  const send = async (text: string) => {
-    const body = text.trim();
-    if (!body || sending) return;
-    setSending(true);
-    setError(null);
+  const last = turns[turns.length - 1];
+  const busy = !!last && !isTerminal(last.view.phase);
+
+  /** Adds an instruction to the request on screen, which goes on. */
+  const steer = async (text: string) => {
+    if (!last) return;
     try {
+      await unwrap(
+        api.POST("/api/v1/runs/{id}/steer", { params: { path: { id: last.runId } }, body: { text } }),
+      );
+      setMessage((m) => ({ ...m, text: "" }));
+      setTold(ts("steered"));
+    } catch (e) {
+      setError(said(e));
+    }
+  };
+
+  /** Sends what is written with all that goes with it, or an answer picked in a card (`apart`). */
+  const send = async (m: Message, apart = false) => {
+    const text = m.text.trim();
+    const { items } = m.draft;
+    if (!session || sending) return;
+    setError(null);
+    setTold(null);
+    // The room it took is for the sphere, its hologram and the answer.
+    Keyboard.dismiss();
+    if (busy) return text ? steer(text) : undefined;
+    if (!text && items.length === 0) return;
+    setSending(true);
+    signalUniverse({ type: "sent" });
+    try {
+      const attachments = await uploadAll(session, m.draft, setUploading);
       const created = await unwrap(
         api.POST("/api/v1/runs", {
           body: {
-            text: body,
+            text: withReferences(text, items, (name) => ts("composer.attachments.see", { name })),
+            attachments,
             conversation_id: conversation ?? undefined,
             near_context_id: held?.id,
             private: secret ?? undefined,
+            model: m.model ? { provider_id: m.model.provider_id, model: m.model.model } : undefined,
+            research: m.options.research || undefined,
+            budget_micros: m.options.budgetMicros ?? undefined,
+            time_limit_min: m.options.minutes ?? undefined,
           },
         }),
       );
       setConversation(created.run.conversation_id);
-      setDraft("");
-      setTurns((ts) => [...ts, { runId: created.run.id, text: body, view: emptyRun }].slice(-30));
+      if (!apart) setMessage(emptyMessage);
+      forget(items.map((i) => i.file));
+      const turn = { runId: created.run.id, text, files: items.map((i) => i.label), view: emptyRun };
+      setTurns((ts) => [...ts, turn].slice(-30));
       followRun(created.run.id);
-      setTimeout(() => scroll.current?.scrollToEnd({ animated: true }), 50);
+      question.current.held = true;
     } catch (e) {
+      handsFree.current = false;
       setError(said(e));
     } finally {
       setSending(false);
     }
   };
 
-  const stop = async (runId: string) => {
-    await unwrap(api.POST("/api/v1/runs/{id}/cancel", { params: { path: { id: runId } } })).catch(
-      () => undefined,
-    );
+  const stop = (runId: string) => {
+    setStopping(runId);
+    handsFree.current = false;
+    void unwrap(api.POST("/api/v1/runs/{id}/cancel", { params: { path: { id: runId } } })).catch((e) => {
+      setStopping(null);
+      setError(said(e));
+    });
   };
 
-  const talkStart = async () => {
-    if (!(await startRecording(recorder))) {
-      setError(t("micDenied"));
+  /** What was said: sent at once in a conversation, otherwise left to read over. */
+  const heard = (words: string | null) => {
+    if (!words) {
+      handsFree.current = false;
       return;
     }
-    setVoice("listening");
+    const whole = { ...message, text: [message.text.trimEnd(), words].filter(Boolean).join(" ") };
+    setMessage(whole);
+    if (handsFree.current) void send(whole);
   };
-  const talkEnd = async () => {
-    if (voice !== "listening" || !session) return;
-    setVoice("transcribing");
-    try {
-      const text = await transcribe(recorder, session, locale);
-      if (text) await send(text);
-    } catch (e) {
-      setError(said(e));
-    } finally {
-      setVoice("idle");
-    }
+  const voice = useVoice(mode, session, heard);
+  const speaking = useSpeaking();
+  const talk = (conversation: boolean) => {
+    handsFree.current = conversation;
+    Keyboard.dismiss();
+    voice.start({ pauses: conversation });
   };
+  useEffect(() => {
+    readAloud.current = async (text) => {
+      const s = settings.data;
+      if (!s || !session || !(s.speak_replies || handsFree.current)) return;
+      const whole = await say(spokenText(text, t("codeOmitted"), spokenCode), {
+        mode: s.mode,
+        session,
+        language: locale,
+        rate: s.rate ?? 1,
+      });
+      // It goes on until the person says nothing, stops it, or leaves.
+      if (whole && inFrontNow.current && voice.able && (handsFree.current || s.conversation)) talk(true);
+      else handsFree.current = false;
+    };
+  });
+  const inFrontNow = useRef(inFront);
+  useEffect(() => {
+    inFrontNow.current = inFront;
+  }, [inFront]);
 
-  const last = turns[turns.length - 1];
-  const busy = last && !isTerminal(last.view.phase);
   const current = cards.find((c) => turns.some((x) => x.runId === c.run_id))?.id ?? null;
 
-  return (
-    <SafeAreaView edges={["left", "right"]} style={[styles.fill, { backgroundColor: theme.bg }]}>
-      <KeyboardAvoidingView style={styles.fill} behavior={Platform.OS === "ios" ? "padding" : undefined}>
-        <ScrollView ref={scroll} contentContainerStyle={styles.list} keyboardShouldPersistTaps="handled">
-          {turns.length === 0 && (
-            <Text accessibilityRole="header" style={[styles.hello, { color: theme.text }]}>
-              {t("hello", { name: me.data?.user.first_name ?? me.data?.user.display_name ?? "" })}
-            </Text>
-          )}
-          {turns.map((turn) => (
-            <View key={turn.runId} style={styles.turn}>
-              <Text style={[styles.mine, { backgroundColor: theme.accent, color: theme.accentText }]}>
-                {turn.text}
-              </Text>
-              <AnswerCard
-                id={turn.runId}
-                text={turn.view.text}
-                steps={turn.view.steps}
-                done={isTerminal(turn.view.phase)}
-                ask={(answer) => void send(answer)}
-                asking={sending || !!busy}
-              />
-              {turn.view.steps.some((s) => s.tool === "delegate") && (
-                <Helpers runId={turn.runId} busy={!isTerminal(turn.view.phase)} />
-              )}
-              {approvalBatches(turn.view.approvals).map((asked) => (
-                <ApprovalCard key={asked[0].id} asked={asked} />
-              ))}
-              {turn.view.phase === "paused" && turn.view.limit ? (
-                <AtLimit runId={turn.runId} limit={turn.view.limit} />
-              ) : (
-                !isTerminal(turn.view.phase) && (
-                  <View style={styles.status}>
-                    <Note>{turn.view.phase === "waiting_user" ? t("waiting") : t("working")}</Note>
-                    <Button kind="plain" label={t("stop")} onPress={() => void stop(turn.runId)} />
-                  </View>
-                )
-              )}
-              {turn.view.filed && <TopicNote runId={turn.runId} filed={turn.view.filed} onMoved={setHeld} />}
-              {turn.view.phase === "failed" && (
-                <Note tone="danger">{t("failed", { error: turn.view.error ?? "" })}</Note>
-              )}
-              {turn.view.phase === "cancelled" && <Note>{t("cancelled")}</Note>}
-            </View>
-          ))}
-          {error && <Note tone="danger">{error}</Note>}
-        </ScrollView>
+  // What the sphere says: the voice first, then the request, then whether the instance answers.
+  const doing = last ? presenceOf(last.view) : "idle";
+  const done = useJust(doing === "success" ? last?.runId : undefined);
+  const state: PresenceState =
+    voice.phase !== "idle"
+      ? voice.phase === "transcribing"
+        ? "transcribing"
+        : "listening"
+      : doing !== "idle" && doing !== "success"
+        ? doing
+        : done
+          ? "success"
+          : me.isError
+            ? "offline"
+            : "idle";
+  const wished = me.data?.user.preferences?.hologram ?? true;
+  /** The room over the composer: what the sphere and the words share. */
+  const [room, setRoom] = useState(0);
+  const window = useWindowDimensions();
+  const { top } = useSafeAreaInsets();
+  const screen = { width: window.width, height: room || window.height * 0.8, top, composer: 0 };
+  const action = useProjected(last?.view, wished && !isTight(screen), projection);
+  const places = placesOf(screen, turns.length > 0, action !== undefined);
+  const words = useGlide(places.words);
+  const waiting = useInboxCount().data?.pending_approvals ?? 0;
 
-        <RequestPill cards={cards} current={current} onOpen={(c) => void openCard(c)} onNew={leave} />
-        <View style={[styles.composer, { borderColor: theme.line, backgroundColor: theme.surface }]}>
+  /** A touch on the sphere: they talk together, or the keyboard opens where this phone cannot hear. */
+  const touched = () => {
+    if (voice.phase === "listening") voice.finish();
+    else if (voice.phase !== "idle") return;
+    else if (speaking) stopSpeaking();
+    else if (voice.able) talk(true);
+    else input.current?.focus();
+  };
+  // The first visit is shown around once the screen is there.
+  const choices = useChoices();
+  const first = choices !== null && !choices.shownAround && !!me.data && inFront;
+  useEffect(() => {
+    if (!first) return;
+    const soon = setTimeout(() => goGuide(0), 900);
+    return () => clearTimeout(soon);
+  }, [first]);
+
+  /** What a request is doing; one that waits at a limit says so itself, with the ways on. */
+  const now = ({ runId, view }: Turn) =>
+    !isTerminal(view.phase) &&
+    !(view.phase === "paused" && view.limit) && (
+      <RunNow
+        key={runId}
+        runId={runId}
+        view={view}
+        stages={stagesOf(view, subjectOf)}
+        stopping={stopping === runId}
+        onError={(e) => setError(said(e))}
+      />
+    );
+
+  const name = me.data?.user.first_name ?? me.data?.user.display_name ?? "";
+  return (
+    <View style={[styles.fill, { backgroundColor: theme.bg }]}>
+      <Sky
+        spin={spin}
+        projection={projection}
+        ink={ink}
+        state={state}
+        mark={secret}
+        places={places}
+        composer={window.height - room}
+        paused={!inFront}
+      />
+      <AboveKeyboard>
+        <View style={styles.fill} onLayout={(e) => setRoom(e.nativeEvent.layout.height)}>
+          <Animated.View style={{ height: words }} />
+          {/* Under the sphere, as it says it. */}
+          {last && busy && <View style={styles.now}>{now(last)}</View>}
+          <ScrollView
+            ref={scroll}
+            contentContainerStyle={styles.list}
+            keyboardShouldPersistTaps="handled"
+            onLayout={(e) => {
+              setSeenIn(e.nativeEvent.layout.height);
+              land();
+            }}
+            onContentSizeChange={land}
+            onScrollBeginDrag={() => (question.current.held = false)}
+          >
+            {turns.length === 0 && (
+              <View style={styles.rest}>
+                {me.data || me.isError ? (
+                  <Text
+                    accessibilityRole="header"
+                    textBreakStrategy="balanced"
+                    lineBreakStrategyIOS="push-out"
+                    style={[styles.hello, { color: theme.text }]}
+                  >
+                    {t("hello", { name })}
+                  </Text>
+                ) : (
+                  <Waiting>
+                    <View style={styles.rest}>
+                      <Bone width="68%" height={26} round={13} />
+                    </View>
+                  </Waiting>
+                )}
+                {waiting > 0 && (
+                  <Button
+                    small
+                    kind="plain"
+                    label={tp("approvals", { count: waiting })}
+                    onPress={() => router.navigate("/inbox")}
+                  />
+                )}
+              </View>
+            )}
+            {turns.map((turn) => (
+              <View
+                key={turn.runId}
+                style={[styles.turn, turn === last && { minHeight: seenIn - BELOW }]}
+                onLayout={(e) => {
+                  if (turn !== last) return;
+                  question.current.y = e.nativeEvent.layout.y;
+                  land();
+                }}
+              >
+                <Text style={[styles.mine, { backgroundColor: theme.accent, color: theme.accentText }]}>
+                  {turn.text || turn.files?.join(", ")}
+                </Text>
+                {!!turn.text && !!turn.files?.length && (
+                  <Text numberOfLines={2} style={[styles.files, { color: theme.muted }]}>
+                    {turn.files.join(", ")}
+                  </Text>
+                )}
+                {turn.loading ? (
+                  <Waiting>
+                    <View style={styles.coming}>
+                      <Bone width="92%" />
+                      <Bone width="70%" />
+                    </View>
+                  </Waiting>
+                ) : (
+                  <AnswerCard
+                    id={turn.runId}
+                    view={turn.view}
+                    stages={stagesOf(turn.view, subjectOf)}
+                    ask={(answer) => void send({ ...emptyMessage, text: answer }, true)}
+                    asking={sending || busy}
+                  />
+                )}
+                {turn.view.steps.some((s) => s.tool === "delegate") && (
+                  <Helpers runId={turn.runId} busy={!isTerminal(turn.view.phase)} />
+                )}
+                {approvalBatches(turn.view.approvals).map((asked) => (
+                  <ApprovalCard key={asked[0].id} asked={asked} />
+                ))}
+                {turn.view.phase === "paused" && turn.view.limit && (
+                  <AtLimit runId={turn.runId} limit={turn.view.limit} />
+                )}
+                {/* The last one is stopped where the person writes. */}
+                {turn !== last && !isTerminal(turn.view.phase) && (
+                  <View style={styles.status}>
+                    {now(turn)}
+                    <Button small kind="plain" label={t("stop")} onPress={() => stop(turn.runId)} />
+                  </View>
+                )}
+                {turn.view.filed && (
+                  <TopicNote runId={turn.runId} filed={turn.view.filed} onMoved={setHeld} />
+                )}
+                {turn.view.phase === "failed" && !turn.loading && (
+                  <Note tone="danger">{t("failed", { error: turn.view.error ?? "" })}</Note>
+                )}
+                {turn.view.phase === "cancelled" && <Note>{t("cancelled")}</Note>}
+              </View>
+            ))}
+          </ScrollView>
+        </View>
+
+        <View style={styles.foot}>
+          <View style={styles.ways}>
+            <RequestPill cards={cards} current={current} onOpen={(c) => void openCard(c)} onNew={leave} />
+            {turns.length > 0 && <Button small kind="plain" label={t("newTopic")} onPress={leave} />}
+            {!secret && (
+              <PrivateStart
+                onStart={(how) => {
+                  leave();
+                  setSecret(how);
+                }}
+              />
+            )}
+          </View>
           {secret && <PrivateChip how={secret} conversation={conversation} onLeave={leave} />}
           {held && <TopicChip title={held.title} onLeave={() => setHeld(null)} />}
-          <TextInput
-            accessibilityLabel={t("placeholder")}
-            placeholder={t("placeholder")}
-            placeholderTextColor={theme.muted}
-            value={draft}
-            onChangeText={setDraft}
-            multiline
-            maxLength={20_000}
-            style={[styles.input, { color: theme.text }]}
+          <Composer
+            ref={guided.composer}
+            input={input}
+            message={message}
+            onChange={(change) => {
+              setError(null);
+              setMessage(change);
+            }}
+            onSend={() => void send(message)}
+            onStop={() => last && stop(last.runId)}
+            busy={busy}
+            stopping={busy && stopping === last?.runId}
+            sending={sending}
+            uploading={uploading}
+            told={busy ? told : null}
+            error={error}
+            voice={voice}
+            onTalk={talk}
+            onOpen={(r) => void openCard(r)}
           />
-          <View style={styles.actions}>
-            {mode === "system" ? (
-              <View style={styles.hint}>
-                <Note>{t("dictate")}</Note>
-              </View>
-            ) : (
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={t("talk")}
-                accessibilityState={{ busy: voice !== "idle" }}
-                onPressIn={() => void talkStart()}
-                onPressOut={() => void talkEnd()}
-                style={[styles.talk, { borderColor: theme.accent }]}
-              >
-                <Text style={{ color: theme.accent }}>
-                  {voice === "listening"
-                    ? t("listening")
-                    : voice === "transcribing"
-                      ? t("transcribing")
-                      : t("talk")}
-                </Text>
-              </Pressable>
-            )}
-            <View style={styles.right}>
-              {!secret && (
-                <PrivateStart
-                  onStart={(how) => {
-                    leave();
-                    setSecret(how);
-                  }}
-                />
-              )}
-              {turns.length > 0 && <Button kind="plain" label={t("newTopic")} onPress={leave} />}
-              <Button
-                label={t("send")}
-                busy={sending}
-                disabled={!draft.trim()}
-                onPress={() => void send(draft)}
-              />
-            </View>
-          </View>
         </View>
-      </KeyboardAvoidingView>
-    </SafeAreaView>
+      </AboveKeyboard>
+      <Orb
+        ref={guided.sphere}
+        box={places.orb}
+        spin={spin}
+        label={
+          state === "working" && action
+            ? ts("hologram", { action: toolName(action.tool, action.title) })
+            : `Bragnan. ${tp(`state.${state}`)}`
+        }
+        hint={t("touch")}
+        busy={busy}
+        onTouch={touched}
+      />
+    </View>
   );
+}
+
+/** For a moment after a request succeeded, once each. */
+function useJust(id: string | undefined): boolean {
+  const [over, setOver] = useState<string>();
+  useEffect(() => {
+    if (!id) return;
+    const gone = setTimeout(() => setOver(id), 1600);
+    return () => clearTimeout(gone);
+  }, [id]);
+  return id !== undefined && over !== id;
+}
+
+/** Goes to its next value gently, at the pace of the sphere. */
+function useGlide(to: number): Animated.Value {
+  const still = useStill();
+  const [at] = useState(() => new Animated.Value(to));
+  useEffect(() => {
+    if (still) return at.setValue(to);
+    const go = Animated.timing(at, {
+      toValue: to,
+      duration: 480,
+      easing: Easing.out(Easing.cubic),
+      useNativeDriver: false,
+    });
+    go.start();
+    return () => go.stop();
+  }, [at, to, still]);
+  return at;
 }
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
-  list: { padding: 16, gap: 16 },
-  hello: { fontSize: 22, fontWeight: "600", marginTop: 24 },
+  list: { paddingHorizontal: 16, paddingBottom: BELOW, gap: 16 },
+  rest: { alignItems: "center", gap: 14 },
+  hello: { fontSize: 27, lineHeight: 34, fontWeight: "600", letterSpacing: -0.6, textAlign: "center" },
   turn: { gap: 8 },
+  coming: { gap: 9, paddingVertical: 8 },
   mine: {
     alignSelf: "flex-end",
-    borderRadius: 14,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
+    borderRadius: 20,
+    borderBottomEndRadius: 6,
+    overflow: "hidden",
+    paddingHorizontal: 14,
+    paddingVertical: 9,
     fontSize: 16,
+    lineHeight: 22,
     maxWidth: "85%",
   },
-  status: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
-  composer: { borderTopWidth: StyleSheet.hairlineWidth, padding: 10, gap: 8 },
-  input: { minHeight: 44, maxHeight: 140, fontSize: 16 },
-  actions: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
-  hint: { flex: 1 },
-  right: { flexDirection: "row", gap: 8, flexShrink: 0 },
-  talk: {
-    minHeight: 44,
-    borderWidth: 1,
-    borderRadius: 22,
-    paddingHorizontal: 14,
-    justifyContent: "center",
-    flexShrink: 1,
-  },
+  files: { alignSelf: "flex-end", maxWidth: "85%", fontSize: 13, lineHeight: 18 },
+  answers: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
+  now: { paddingHorizontal: 16, paddingBottom: 12 },
+  status: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 },
+  foot: { paddingHorizontal: 12, paddingBottom: 10, paddingTop: 4, gap: 8 },
+  // What goes with the next message, on as many lines as a narrow phone needs.
+  ways: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: 8 },
 });
 
 /**
- * A request that waits at a limit with what it found (ADR-0098): more of the instance's limits,
- * or its conclusion now. A budget or a time of its own is changed in the web app.
+ * A request that waits at a limit with what it found (ADR-0098): which limit, and the three ways on:
+ * more of the instance's limits, a new budget or time, or its conclusion now.
  */
 function AtLimit({ runId, limit }: { runId: string; limit: string }) {
-  const t = useTranslations("chat");
+  const t = useTranslations("shared.atLimit");
   const tc = useTranslations("common");
+  const tp = useTranslations("pick");
   const api = useApi();
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
-  const own = ["request_budget", "cost_unknown", "time_limit"].includes(limit);
+  const [editing, setEditing] = useState(false);
+  const run = useQuery({
+    queryKey: ["run", runId],
+    staleTime: 0,
+    queryFn: () => unwrap(api.GET("/api/v1/runs/{id}", { params: { path: { id: runId } } })),
+  });
+  // More of the instance's limits does nothing to one the person gave.
+  const own =
+    limit === "request_budget" ||
+    limit === "cost_unknown" ||
+    (limit === "time_limit" && run.data?.time_limit_min != null);
   const act = (call: () => Promise<unknown>) => {
     setBusy(true);
     setFailed(false);
     void call()
+      .then(() => setEditing(false))
       .catch(() => setFailed(true))
       .finally(() => setBusy(false));
   };
+  const change = (body: { more: true } | { budget_micros: number | null; time_limit_min: number | null }) =>
+    act(() => unwrap(api.PATCH("/api/v1/runs/{id}/limits", { params: { path: { id: runId } }, body })));
   return (
     <View style={{ gap: 8 }}>
-      <Note>{t(own ? "atLimitOwn" : "atLimit")}</Note>
-      <View style={styles.status}>
-        {!own && (
-          <Button
-            kind="plain"
-            label={t("more")}
-            disabled={busy}
-            onPress={() =>
-              act(() =>
-                unwrap(
-                  api.PATCH("/api/v1/runs/{id}/limits", {
-                    params: { path: { id: runId } },
-                    body: { more: true },
-                  }),
-                ),
-              )
-            }
-          />
-        )}
+      <Note>{t.has(`why.${limit}`) ? t(`why.${limit}`) : t("why.max_steps")}</Note>
+      <View style={styles.answers}>
+        {!own && <Button small label={t("more")} disabled={busy} onPress={() => change({ more: true })} />}
         <Button
+          small
+          kind={own ? "primary" : "plain"}
+          label={t("change")}
+          disabled={busy || !run.data}
+          onPress={() => setEditing(true)}
+        />
+        <Button
+          small
           kind="plain"
           label={t("conclude")}
           disabled={busy}
@@ -429,7 +717,20 @@ function AtLimit({ runId, limit }: { runId: string; limit: string }) {
           }
         />
       </View>
+      <Note>{t(limit === "cost_unknown" ? "hintCost" : own ? "hintOwn" : "hint")}</Note>
       {failed && <Note tone="danger">{tc("error")}</Note>}
+      <Sheet open={editing} title={t("change")} close={tp("close")} onClose={() => setEditing(false)}>
+        {run.data && (
+          <LimitsForm
+            initial={{
+              budgetMicros: run.data.budget_micros ?? null,
+              minutes: run.data.time_limit_min ?? null,
+            }}
+            busy={busy}
+            onSubmit={(l) => change({ budget_micros: l.budgetMicros, time_limit_min: l.minutes })}
+          />
+        )}
+      </Sheet>
     </View>
   );
 }

@@ -3,6 +3,7 @@
 import { Button, Radio, Slider, Switch } from "@mantine/core";
 import type { Schemas } from "@bragnan/sdk";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { hasVoice } from "@bragnan/client/providers";
 import { useEffect, useMemo, useState } from "react";
 import { confirmAction } from "@/components/Confirm";
 import { DisabledReason } from "@/components/Explain";
@@ -127,13 +128,7 @@ function VoiceForm({ initial }: { initial: VoiceSettingsDto }) {
 
   // Providers that can do voice, as their kind says.
   const voiceProviders = useMemo(() => {
-    const caps = new Map((catalog.data ?? []).map((c) => [c.kind, c.capabilities]));
-    return (providers.data ?? []).filter(
-      (p) =>
-        p.enabled &&
-        (caps.get(p.kind)?.transcription || caps.get(p.kind)?.speech) &&
-        (!p.built_in || p.models.some((m) => m.uses?.some((u) => u === "transcription" || u === "speech"))),
-    );
+    return (providers.data ?? []).filter((p) => hasVoice(p, catalog.data));
   }, [catalog.data, providers.data]);
 
   const provider = voiceProviders.find((p) => p.id === providerId);

@@ -40,3 +40,14 @@ export function writeNumber(n: number, { unit, decimals }: Measure, locale: stri
   if (unit === "%") return new Intl.NumberFormat(locale, { ...digits, style: "percent" }).format(n / 100);
   return unit ? `${number}\u00a0${unit}` : number;
 }
+
+/** The size of a file in the unit people read it in: 120 bytes, 34 kB, 5.2 MB. */
+export function inUnit(bytes: number): {
+  value: number;
+  unit: "byte" | "kilobyte" | "megabyte" | "gigabyte";
+} {
+  if (bytes < 1024) return { value: bytes, unit: "byte" };
+  if (bytes < 1024 ** 2) return { value: bytes / 1024, unit: "kilobyte" };
+  if (bytes < 1024 ** 3) return { value: bytes / 1024 ** 2, unit: "megabyte" };
+  return { value: bytes / 1024 ** 3, unit: "gigabyte" };
+}

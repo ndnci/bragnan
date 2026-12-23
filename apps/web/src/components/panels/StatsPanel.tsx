@@ -7,7 +7,7 @@ import { useState } from "react";
 import { useCan } from "@/lib/access";
 import { useExportStats, useMe, useStats, type Stats } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
-import { formatMoney } from "@/lib/money";
+import { formatMoney } from "@bragnan/client/money";
 import { rolledUpSince } from "@/lib/stats";
 import { Card, Empty, useNotify, PanelSkeleton } from "./ui";
 

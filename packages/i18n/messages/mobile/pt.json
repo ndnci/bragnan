@@ -49,20 +49,20 @@
     "stop": "Parar",
     "newTopic": "Novo tópico",
     "hello": "O que pensa, {name}?",
-    "working": "A trabalhar…",
     "waiting": "A aguardar a sua resposta",
     "failed": "Não funcionou: {error}",
     "cancelled": "Parado.",
-    "talk": "Prima para falar",
-    "listening": "A ouvir… solte para enviar",
-    "transcribing": "A transformar a sua voz em texto…",
     "dictate": "Use o microfone do seu teclado para ditar.",
     "micDenied": "Permita o acesso ao microfone para falar com o seu assistente.",
     "codeOmitted": "(código mostrado no ecrã)",
-    "atLimit": "Pausado num limite, com tudo o que encontrou até agora.",
-    "atLimitOwn": "Pausado no orçamento ou no tempo que lhe foi dado, com tudo o que encontrou até agora. Aumente-os no Bragnan na web, ou peça o que tem.",
-    "more": "Dê-lhe mais",
-    "conclude": "Dê-me o que tem"
+    "touch": "Toque para falar, arraste para girar.",
+    "photos": "Fotos",
+    "camera": "Câmara",
+    "voiceMode": "Falar com o Bragnan",
+    "mic": "Ditar",
+    "voicePrivacy": "O reconhecimento de voz deste telefone pode enviar o que diz à Apple ou à Google. Para manter a sua voz em casa, escolha a voz da sua instância nas definições.",
+    "voiceFailed": "O reconhecimento de voz não respondeu. Tente de novo ou escolha outra voz nas definições.",
+    "cameraDenied": "Permita a câmara para tirar uma fotografia."
   },
   "cards": {
     "title": "Solicitações",
@@ -309,6 +309,9 @@
     "add": "Emparelhar outra instância",
     "forget": "Esquecer neste telemóvel",
     "forgetBody": "A sessão deste telemóvel em {host} terminou e os seus tokens foram eliminados aqui.",
+    "display": "Ecrã",
+    "tabNames": "Nomes por baixo dos ícones",
+    "guideAgain": "Ver a visita guiada outra vez",
     "notifications": "Notificações",
     "notify": "Notificar-me neste telemóvel",
     "pushPrivacy": "As notificações apenas indicam que algo aconteceu. Lê-as na aplicação, diretamente da sua instância.",
@@ -375,5 +378,12 @@
     "stop": "Parar",
     "stopOf": "Parar ajudante {number}",
     "shown": "{shown} de {total}, os que estão a trabalhar primeiro"
+  },
+  "guide": {
+    "skip": "Saltar",
+    "sphere": "A sua cor e movimento mostram o que está a fazer. Toque na esfera para falar ou gire-a com o dedo.",
+    "composer": "Peça o que quiser aqui. O clipe adiciona fotos e ficheiros, o microfone escreve o que diz, e com o + escolhe a pesquisa aprofundada, o modelo ou o orçamento. Enquanto trabalha, o que está a fazer aparece por cima da esfera.",
+    "tabsTitle": "E tudo o resto",
+    "tabs": "A sua caixa de entrada, as suas tarefas e os seus ficheiros. O último ícone abre a memória e as definições, onde pode mostrar os nomes destes ícones."
   }
 }

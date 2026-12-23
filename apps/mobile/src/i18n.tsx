@@ -25,6 +25,7 @@ import ru from "@bragnan/i18n/messages/mobile/ru.json";
 import sv from "@bragnan/i18n/messages/mobile/sv.json";
 import tr from "@bragnan/i18n/messages/mobile/tr.json";
 import uk from "@bragnan/i18n/messages/mobile/uk.json";
+import shared from "@bragnan/i18n/messages/shared/mobile.json";
 import zh from "@bragnan/i18n/messages/mobile/zh.json";
 
 const catalogs: Record<Locale, typeof en> = {
@@ -72,9 +73,12 @@ export function I18n({ locale, children }: { locale?: string | null; children: R
   return (
     <IntlProvider
       locale={chosen}
-      messages={catalogs[chosen]}
+      messages={{ ...catalogs[chosen], shared: shared[chosen] }}
       timeZone={Intl.DateTimeFormat().resolvedOptions().timeZone}
-      onError={() => undefined}
+      onError={(e) => {
+        // A text that cannot be written shows its key: said while developing, never to people.
+        if (__DEV__) console.error(e);
+      }}
     >
       {children}
     </IntlProvider>

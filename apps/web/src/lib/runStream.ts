@@ -7,7 +7,7 @@ import { findPlace, type GuideStep } from "./guide";
 import { LiveSource } from "./liveSource";
 import { inboxKeys } from "./queryKeys";
 import { useUi } from "./store";
-import { signalUniverse } from "./universe";
+import { signalUniverse } from "@bragnan/presence/universe";
 
 export type { PlanStep } from "@bragnan/client/stages";
 

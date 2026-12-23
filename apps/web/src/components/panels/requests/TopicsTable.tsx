@@ -5,7 +5,7 @@ import { IconArrowDown, IconArrowsSort, IconArrowUp } from "@tabler/icons-react"
 import { Tooltip } from "@mantine/core";
 import { useFormatter, useTranslations } from "next-intl";
 import { useBudgets } from "@/lib/api";
-import { formatMoney } from "@/lib/money";
+import { formatMoney } from "@bragnan/client/money";
 import { sameWords, type RequestTopic, type TopicSort } from "@/lib/requests";
 import { useRelativeTime } from "@/lib/time";
 import { StateDot } from "../../requests/RequestCards";

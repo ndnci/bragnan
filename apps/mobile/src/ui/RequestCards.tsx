@@ -17,9 +17,11 @@ import {
 } from "@bragnan/client/cards";
 import type { Schemas } from "@bragnan/sdk";
 import { stagesOf, type StageState } from "@bragnan/client/stages";
+import { subjectOf } from "@bragnan/client/tools";
 import { useCardsDown, useFoundRequests, usePutAway, type Opened } from "@/board";
 import { Button, Field, Note } from "./kit";
 import { useForgetPrivate, type Private } from "./PrivateTalk";
+import { useStageWords } from "./run/stageWords";
 import { Sheet } from "./Sheet";
 import { useTheme, type Theme } from "./theme";
 
@@ -163,15 +165,14 @@ function Item({
   const tp = useTranslations("private");
   const format = useFormatter();
   const theme = useTheme();
+  const words = useStageWords();
   const forget = useForgetPrivate();
   const secret = card.private;
   const color = colorOf(toneOf(card), theme);
-  // Actions of one tool that follow each other are one step.
-  const stages = stagesOf(progressOf(card), (s) => s.tool ?? s.kind);
+  const stages = stagesOf(progressOf(card), subjectOf);
   const { at, count } = stepOf(stages);
-  const from = stages[at - 1]?.from;
-  const doing =
-    from?.kind === "plan" ? from.title : from?.kind === "actions" ? from.steps.at(-1)?.title : null;
+  const now = stages[at - 1];
+  const doing = now && ["plan", "actions"].includes(now.from.kind) ? words(now).title : null;
   const state = t(`state.${stateOf(card)}`);
   const said = [
     secret && tp(`chip.${secret.how as Private}`),

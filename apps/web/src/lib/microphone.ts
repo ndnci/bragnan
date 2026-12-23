@@ -3,7 +3,7 @@
  * recognition, which gives no level. Whoever opens it closes it: the browser's indicator goes off.
  */
 
-import { voiceBands } from "./waveform";
+import { voiceBands } from "@bragnan/client/waveform";
 import { level } from "./voice";
 
 export class MicrophoneError extends Error {

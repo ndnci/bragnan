@@ -1,6 +1,6 @@
 /** What the assistant remembers: search it, read what it learned lately, forget an item. */
 import { useState } from "react";
-import { Alert } from "react-native";
+import { Alert, StyleSheet, View } from "react-native";
 import { Stack } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
@@ -8,6 +8,7 @@ import { refusedByRole } from "@bragnan/client";
 import { unwrap } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
 import { Button, Card, Field, Label, Note, Screen, Title } from "@/ui/kit";
+import { SkeletonRows } from "@/ui/Skeleton";
 
 interface Item {
   id: string;
@@ -26,8 +27,7 @@ export default function Memory() {
   const [note, setNote] = useState<string>();
   const recent = useQuery({
     queryKey: ["memory", instance?.id, "recent"],
-    queryFn: () =>
-      unwrap(api.GET("/api/v1/memory/items", { params: { query: { limit: 30, status: "active" } } })),
+    queryFn: () => unwrap(api.GET("/api/v1/memory/items", { params: { query: { limit: 30 } } })),
     enabled: !asked,
   });
   const found = useQuery({
@@ -73,12 +73,20 @@ export default function Memory() {
       {!asked && <Title>{t("recent")}</Title>}
       {note && <Note tone="ok">{note}</Note>}
       {!busy && items.length === 0 && <Note>{t("empty")}</Note>}
+      {busy && <SkeletonRows />}
       {items.map((i) => (
-        <Card key={i.id}>
-          <Label>{i.content}</Label>
-          <Button kind="danger" label={t("forget")} onPress={() => confirm(i.id)} />
+        <Card key={i.id} style={styles.item}>
+          <View style={styles.words}>
+            <Label>{i.content}</Label>
+          </View>
+          <Button small kind="danger" label={t("forget")} onPress={() => confirm(i.id)} />
         </Card>
       ))}
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({
+  item: { flexDirection: "row", alignItems: "center" },
+  words: { flex: 1 },
+});

@@ -27,7 +27,7 @@ const demoConfig: NextConfig = {
   basePath,
   trailingSlash: true,
   images: { unoptimized: true },
-  transpilePackages: ["@bragnan/client", "@bragnan/i18n", "@bragnan/sdk"],
+  transpilePackages: ["@bragnan/client", "@bragnan/i18n", "@bragnan/presence", "@bragnan/sdk"],
   env: { NEXT_PUBLIC_BRAGNAN_DEMO: "1", NEXT_PUBLIC_BASE_PATH: basePath },
 };
 
@@ -35,7 +35,7 @@ const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   output: "standalone",
-  transpilePackages: ["@bragnan/client", "@bragnan/i18n", "@bragnan/sdk"],
+  transpilePackages: ["@bragnan/client", "@bragnan/i18n", "@bragnan/presence", "@bragnan/sdk"],
   async rewrites() {
     return [
       { source: "/api/:path*", destination: `${apiUrl}/api/:path*` },

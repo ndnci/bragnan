@@ -1,0 +1,34 @@
+{
+  "name": "@bragnan/presence",
+  "version": "0.8.1",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "The living part of Bragnan, drawn by the web and the phone alike: the sphere, the universe of what it knows, the hologram and the light of the guide.",
+  "exports": {
+    "./states": "./src/states.ts",
+    "./orbSpin": "./src/orbSpin.ts",
+    "./universe": "./src/universe.ts",
+    "./spotlight": "./src/spotlight.ts",
+    "./stage": "./src/stage.ts",
+    "./director": "./src/hologram/director.ts",
+    "./draw": "./src/hologram/draw.ts",
+    "./glInk": "./src/hologram/glInk.ts",
+    "./pen": "./src/hologram/pen.ts",
+    "./projection": "./src/hologram/projection.ts",
+    "./scenes": "./src/hologram/scenes.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.187.0",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

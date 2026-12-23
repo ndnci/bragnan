@@ -22,7 +22,7 @@ import {
   type RequestHelper,
   type RequestHelpers,
 } from "@/lib/api";
-import { formatMoney } from "@/lib/money";
+import { formatMoney } from "@bragnan/client/money";
 import { useUi } from "@/lib/store";
 import { confirmAction } from "../Confirm";
 import { useFormOpen } from "../FormModal";

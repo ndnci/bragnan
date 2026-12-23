@@ -20,6 +20,16 @@ export function useInFront(): boolean {
   return focused && active;
 }
 
+/** What waits in the inbox: actions to answer, and what was not read. */
+export function useInboxCount() {
+  const api = useApi();
+  const { instance } = useApp();
+  return useQuery({
+    queryKey: ["inbox", "count", instance?.id],
+    queryFn: () => unwrap(api.GET("/api/v1/notifications/count")),
+  });
+}
+
 /** The cards, the topic asked about last first, kept up to date while the screen is in front. */
 export function useCards(inFront: boolean): RequestCard[] {
   const api = useApi();
@@ -85,6 +95,20 @@ export function useFoundRequests(words: string) {
     queryKey: ["found", instance?.id, words],
     queryFn: () => unwrap(api.GET("/api/v1/runs/search", { params: { query: { q: words, limit: 50 } } })),
     enabled: !!words,
+  });
+}
+
+/** What the person asked last, or those of their requests that hold these words. */
+export function useRecentRequests(words: string, wanted: boolean) {
+  const api = useApi();
+  const { instance } = useApp();
+  return useQuery({
+    queryKey: ["recent", instance?.id, words],
+    queryFn: () =>
+      unwrap(api.GET("/api/v1/runs/recent", { params: { query: { q: words || undefined, limit: 20 } } })),
+    enabled: wanted,
+    staleTime: 0,
+    placeholderData: keepPreviousData,
   });
 }
 

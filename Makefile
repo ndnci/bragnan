@@ -43,6 +43,7 @@ COMPOSE := docker compose --env-file $(ENV_FILE) -f $(COMPOSE_DEV)
 WITH_ENV := set -a; [ -f $(ENV_FILE) ] && . ./$(ENV_FILE); set +a;
 
 include make/dev.mk
+include make/mobile.mk
 include make/build.mk
 include make/test.mk
 include make/db.mk

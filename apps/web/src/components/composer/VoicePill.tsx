@@ -6,7 +6,7 @@ import { IconCheck, IconX } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useEffectEvent, useRef, useState, type RefObject } from "react";
 import type { Meter } from "@/lib/microphone";
-import { barHeight, clock, glide, loudness } from "@/lib/waveform";
+import { barHeight, clock, glide, loudness } from "@bragnan/client/waveform";
 import type { VoicePhase } from "./useVoice";
 
 const BARS = 47;

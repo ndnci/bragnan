@@ -8,10 +8,12 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "use-intl";
 import { approvalBatches } from "@bragnan/client";
 import { unwrap } from "@bragnan/sdk";
+import { useInboxCount } from "@/board";
 import { useApi, useApp } from "@/state";
 import { ApprovalCard } from "@/ui/ApprovalCard";
 import { hourLabel, subjectName, subjectPreview } from "@/subjects";
 import { Button, Label, Note, Row, Title } from "@/ui/kit";
+import { SkeletonRows } from "@/ui/Skeleton";
 import { useTheme } from "@/ui/theme";
 
 export default function Inbox() {
@@ -30,10 +32,7 @@ export default function Inbox() {
     queryKey: ["inbox", "subjects", instance?.id],
     queryFn: () => unwrap(api.GET("/api/v1/subjects")),
   });
-  const count = useQuery({
-    queryKey: ["inbox", "count", instance?.id],
-    queryFn: () => unwrap(api.GET("/api/v1/notifications/count")),
-  });
+  const count = useInboxCount();
   const markAll = useMutation({
     mutationFn: () => unwrap(api.POST("/api/v1/notifications/read", { body: {} })),
     onSuccess: () => void qc.invalidateQueries({ queryKey: ["inbox"] }),
@@ -44,6 +43,7 @@ export default function Inbox() {
     .reverse()
     .map((a) => ({
       id: a.id,
+      tool: a.tool,
       title: a.title,
       summary: a.summary,
       risk: a.risk,
@@ -77,6 +77,7 @@ export default function Inbox() {
       <View style={styles.section}>
         <Title>{t("notifications")}</Title>
         {items.length === 0 && !subjects.isLoading && <Note>{t("empty")}</Note>}
+        {subjects.isLoading && <SkeletonRows />}
         <View>
           {items.map((s) => {
             const name = subjectName(s, t);
@@ -91,7 +92,7 @@ export default function Inbox() {
                   {s.last_title ? (
                     <Note>
                       {subjectPreview(s, name)}
-                      {s.last_at ? ` · ${format.relativeTime(new Date(s.last_at))}` : ""}
+                      {s.last_at ? ` · ${format.relativeTime(new Date(s.last_at), Date.now())}` : ""}
                     </Note>
                   ) : null}
                   {s.delivery !== "immediate" ? (

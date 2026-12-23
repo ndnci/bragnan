@@ -1,4 +1,5 @@
 /** Private conversations (ADR-0118): starting one, and knowing that one is on. */
+import type { Private } from "@bragnan/presence/states";
 import { useState } from "react";
 import { Alert, Pressable, StyleSheet, Text, View } from "react-native";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -9,7 +10,7 @@ import { Button, Note } from "./kit";
 import { Sheet } from "./Sheet";
 import { useTheme } from "./theme";
 
-export type Private = "with_memory" | "blank";
+export type { Private };
 const WAYS: Private[] = ["with_memory", "blank"];
 
 /** How long they stay after their last message, in words. */
@@ -35,7 +36,7 @@ export function PrivateStart({ onStart }: { onStart: (how: Private) => void }) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button kind="plain" label={t("start")} onPress={() => setOpen(true)} />
+      <Button small kind="plain" label={t("start")} onPress={() => setOpen(true)} />
       <Sheet open={open} title={t("start")} close={tp("close")} onClose={() => setOpen(false)}>
         {WAYS.map((how) => (
           <Pressable
@@ -111,9 +112,9 @@ export function PrivateChip({
         {t(`chip.${how}`)}
       </Text>
       {conversation && (
-        <Button kind="danger" label={t("deleteNow")} onPress={() => forget(conversation, onLeave)} />
+        <Button small kind="danger" label={t("deleteNow")} onPress={() => forget(conversation, onLeave)} />
       )}
-      <Button kind="plain" label={t("leave")} onPress={onLeave} />
+      <Button small kind="plain" label={t("leave")} onPress={onLeave} />
     </View>
   );
 }
@@ -121,6 +122,6 @@ export function PrivateChip({
 const styles = StyleSheet.create({
   way: { borderWidth: 1, borderRadius: 12, padding: 12, gap: 4 },
   name: { fontSize: 16, lineHeight: 22, fontWeight: "600" },
-  row: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 },
+  row: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: 8 },
   chip: { fontSize: 13, borderWidth: 1, borderRadius: 12, paddingHorizontal: 10, paddingVertical: 3 },
 });

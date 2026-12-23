@@ -9,7 +9,8 @@ import { useFormatter, useTranslations } from "use-intl";
 import { unwrap, type components } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
 import { hourLabel, subjectName } from "@/subjects";
-import { Button, Card, Label, Loading, Note, Screen } from "@/ui/kit";
+import { Button, Card, Label, Note, Screen } from "@/ui/kit";
+import { SkeletonRows } from "@/ui/Skeleton";
 import { useTheme } from "@/ui/theme";
 
 type Delivery = components["schemas"]["SubjectDelivery"];
@@ -55,7 +56,7 @@ export default function SubjectScreen() {
     <Screen>
       <Stack.Screen options={{ title: name }} />
       {!s ? (
-        <Loading />
+        <SkeletonRows />
       ) : (
         <>
           <Card>
@@ -135,7 +136,7 @@ export default function SubjectScreen() {
               <Card style={n.read_at ? undefined : { borderColor: theme.accent }}>
                 <Label>{n.title}</Label>
                 {n.body ? <Note>{n.body}</Note> : null}
-                <Note>{format.relativeTime(new Date(n.created_at))}</Note>
+                <Note>{format.relativeTime(new Date(n.created_at), Date.now())}</Note>
               </Card>
             </Pressable>
           ))}

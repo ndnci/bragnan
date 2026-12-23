@@ -7,26 +7,26 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 import { unwrap, type Schemas } from "@bragnan/sdk";
-import type { RunStep } from "@bragnan/client";
+import { isTerminal, type RunView } from "@bragnan/client";
 import { useApi, useApp } from "@/state";
 import { AnswerValues } from "./answer/context";
 import { Button, Card } from "./kit";
 import { Markdown } from "./Markdown";
+import { RunSteps } from "./run/RunSteps";
+import type { PhoneStage } from "./run/stageWords";
 import { useTheme } from "./theme";
 
 export function AnswerCard({
   id,
-  text,
-  steps,
-  done,
+  view,
+  stages,
   ask,
   asking,
 }: {
   /** The request it answers. */
   id: string;
-  text: string;
-  steps: RunStep[];
-  done: boolean;
+  view: RunView;
+  stages: readonly PhoneStage[];
   /** Sends what a form or a choice of the answer says as the next message. */
   ask: (text: string) => void;
   asking: boolean;
@@ -34,10 +34,13 @@ export function AnswerCard({
   const t = useTranslations("answer");
   const theme = useTheme();
   const [open, setOpen] = useStepsOpen();
-  const hasSteps = done && steps.length > 0;
+  const { text, steps } = view;
+  const done = isTerminal(view.phase);
+  const hasSteps = done && (steps.length > 0 || view.plan.length > 0);
+  const row = <RunSteps stages={stages} steps={steps} />;
   return (
     <>
-      {!(done && text) && <Steps steps={steps} />}
+      {!(done && text) && row}
       {text !== "" && (
         <Card>
           {hasSteps && (
@@ -51,7 +54,7 @@ export function AnswerCard({
               />
             </View>
           )}
-          {hasSteps && open && <Steps steps={steps} />}
+          {hasSteps && open && row}
           <AnswerValues id={id} ask={ask} asking={asking}>
             <Markdown source={text} writing={!done} />
           </AnswerValues>
@@ -59,16 +62,6 @@ export function AnswerCard({
       )}
     </>
   );
-}
-
-function Steps({ steps }: { steps: RunStep[] }) {
-  const theme = useTheme();
-  return steps.map((s) => (
-    <Text key={s.id} style={[styles.step, { color: theme.muted }]}>
-      {s.title}
-      {s.summary ? ` · ${s.summary}` : ""}
-    </Text>
-  ));
 }
 
 type Me = Schemas["MeDto"];
@@ -103,5 +96,4 @@ function useStepsOpen(): [boolean, (open: boolean) => void] {
 const styles = StyleSheet.create({
   head: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
   title: { fontSize: 13, flexShrink: 1 },
-  step: { fontSize: 13 },
 });

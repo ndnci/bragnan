@@ -12,7 +12,7 @@ request reads the web, writes a file or sends an email. People asked to see it a
 
 **A hologram above the sphere.** A cone of light leaves the top of the sphere and carries a small animated scene of the action
 under way: a search and its results, an envelope that leaves, a calendar that fills. There are 31 scenes; the type of the
-table (`components/hologram/scenes.ts`) wants a line for every built-in tool, `null` for what is only thinking, so that a new
+table (`packages/presence/src/hologram/scenes.ts`) wants a line for every built-in tool, `null` for what is only thinking, so that a new
 tool cannot be forgotten. The tools of apps and MCP servers share one.
 
 **Scenes, not recordings.** A scene knows which tool runs and nothing else: neither its arguments nor its result. Words

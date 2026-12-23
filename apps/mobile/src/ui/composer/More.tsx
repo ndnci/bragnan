@@ -1,0 +1,291 @@
+/**
+ * What the paperclip opens, the files to add, and what the "+" opens, what the request is given (deep
+ * research, a budget, a model), in the order of the web.
+ * One sheet whose content changes: a phone does not open a second one over the first.
+ */
+import { useRef, useState } from "react";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useTranslations } from "use-intl";
+import { currentKey, groupModels, modelKey } from "@bragnan/client/modelChoice";
+import { fold } from "@bragnan/client/table";
+import { Icon, type IconName } from "../icons";
+import { Button, Field, Note } from "../kit";
+import { SEARCH_FROM } from "../Pick";
+import { Sheet } from "../Sheet";
+import { useTheme } from "../theme";
+import { LimitsForm } from "./LimitsForm";
+import { useMayResearch, useModels, type Change, type Message } from "./message";
+
+export type Pane = "attach" | "more" | "model" | "budget";
+
+export function More({
+  pane,
+  onPane,
+  message,
+  onChange,
+  onPhotos,
+  onCamera,
+  onFiles,
+}: {
+  /** What it shows; null when it is closed. */
+  pane: Pane | null;
+  onPane: (pane: Pane | null) => void;
+  message: Message;
+  onChange: Change;
+  onPhotos: () => void;
+  onCamera: () => void;
+  onFiles: () => void;
+}) {
+  const t = useTranslations("chat");
+  const tf = useTranslations("files");
+  const tp = useTranslations("pick");
+  const ts = useTranslations("shared.composer");
+  const mayResearch = useMayResearch();
+  const { choice } = useModels(message.model);
+  // Its content stays while it goes down.
+  const [shown, setShown] = useState<Pane>("more");
+  if (pane && pane !== shown) setShown(pane);
+  const close = () => onPane(null);
+  /** The phone's own pickers open once the sheet is gone. */
+  const after = useRef<(() => void) | null>(null);
+  const pick = (open: () => void) => () => {
+    after.current = open;
+    close();
+  };
+  const { options } = message;
+  const choiceOff = !choice
+    ? ts("modelLoading")
+    : choice.allowed
+      ? null
+      : ts(choice.off_by === "workspace" ? "modelOffHere" : "modelOffInstance");
+  const title = { attach: ts("attach"), more: ts("more"), model: ts("model"), budget: ts("budget") }[shown];
+  return (
+    <Sheet
+      open={pane !== null}
+      title={title}
+      close={tp("close")}
+      onClose={close}
+      onGone={() => {
+        after.current?.();
+        after.current = null;
+      }}
+    >
+      {shown === "attach" && (
+        <View style={styles.tiles}>
+          <Tile icon="photo" label={t("photos")} onPress={pick(onPhotos)} />
+          <Tile icon="camera" label={t("camera")} onPress={pick(onCamera)} />
+          <Tile icon="files" label={tf("root")} onPress={pick(onFiles)} />
+        </View>
+      )}
+      {shown === "more" && (
+        <>
+          <Line
+            icon="research"
+            label={ts("research")}
+            hint={mayResearch ? ts("researchHint") : ts("researchOff")}
+            on={options.research}
+            off={!mayResearch}
+            onPress={() => {
+              onChange((m) => ({ ...m, options: { ...m.options, research: !m.options.research } }));
+              close();
+            }}
+          />
+          <Line
+            icon="budget"
+            label={ts("budget")}
+            on={options.budgetMicros !== null || options.minutes !== null}
+            onPress={() => onPane("budget")}
+          />
+          <Line
+            icon="model"
+            label={ts("model")}
+            hint={choiceOff}
+            off={choiceOff !== null}
+            on={message.model !== null || !!choice?.kept}
+            onPress={() => onPane("model")}
+          />
+        </>
+      )}
+      {shown === "model" && <Models message={message} onChange={onChange} onDone={close} />}
+      {shown === "budget" && (
+        <LimitsForm
+          initial={options}
+          onSubmit={(l) => {
+            onChange((m) => ({ ...m, options: { ...m.options, ...l } }));
+            close();
+          }}
+        />
+      )}
+    </Sheet>
+  );
+}
+
+function Tile({ icon, label, onPress }: { icon: IconName; label: string; onPress: () => void }) {
+  const theme = useTheme();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.tile,
+        { backgroundColor: theme.bg, borderColor: theme.line, opacity: pressed ? 0.7 : 1 },
+      ]}
+    >
+      <Icon name={icon} size={26} color={theme.accent} />
+      <Text numberOfLines={2} style={[styles.tileText, { color: theme.text }]}>
+        {label}
+      </Text>
+    </Pressable>
+  );
+}
+
+function Line({
+  icon,
+  label,
+  hint,
+  on,
+  off = false,
+  onPress,
+}: {
+  icon: IconName;
+  label: string;
+  hint?: string | null;
+  on: boolean;
+  off?: boolean;
+  onPress: () => void;
+}) {
+  const theme = useTheme();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={hint ? `${label}. ${hint}` : label}
+      accessibilityState={{ disabled: off, selected: on }}
+      disabled={off}
+      onPress={onPress}
+      style={({ pressed }) => [styles.line, { opacity: pressed ? 0.7 : 1 }]}
+    >
+      <Icon name={icon} size={24} color={off ? theme.muted : theme.accent} />
+      <View style={styles.fill}>
+        <Text style={[styles.name, { color: off ? theme.muted : theme.text }]}>{label}</Text>
+        {hint && <Note>{hint}</Note>}
+      </View>
+      {on && <Icon name="check" size={20} color={theme.accent} />}
+    </Pressable>
+  );
+}
+
+/** The model for the message being written, or for every message until changed (ADR-0076). */
+function Models({ message, onChange, onDone }: { message: Message; onChange: Change; onDone: () => void }) {
+  const t = useTranslations("shared.models");
+  const tp = useTranslations("pick");
+  const tc = useTranslations("common");
+  const theme = useTheme();
+  const { choice, active, keep, clear } = useModels(message.model);
+  const current = currentKey(message.model, choice?.kept);
+  const [picked, setPicked] = useState(current);
+  const [search, setSearch] = useState("");
+  const models = choice?.models ?? [];
+  const words = fold(search).split(/\s+/).filter(Boolean);
+  const found = models.filter((m) => words.every((w) => fold(`${m.provider_label} ${m.model}`).includes(w)));
+  const selected = models.find((m) => modelKey(m) === picked);
+  const next = (model: Message["model"]) => onChange((m) => ({ ...m, model }));
+  return (
+    <>
+      <Note>{t(models.length === 0 ? "none" : choice?.failover ? "introFailover" : "intro")}</Note>
+      {models.length >= SEARCH_FROM && <Field label={tp("search")} value={search} onChangeText={setSearch} />}
+      <ScrollView keyboardShouldPersistTaps="handled" accessibilityRole="radiogroup" style={styles.list}>
+        {groupModels(found).map((g) => (
+          <View key={g.provider_id}>
+            <Text style={[styles.group, { color: theme.muted }]}>{g.label}</Text>
+            {g.models.map((m) => {
+              const on = modelKey(m) === picked;
+              return (
+                <Pressable
+                  key={m.model}
+                  accessibilityRole="radio"
+                  accessibilityState={{ checked: on }}
+                  onPress={() => setPicked(modelKey(m))}
+                  style={[styles.model, { borderColor: theme.line }]}
+                >
+                  <View style={styles.fill}>
+                    <Text style={[styles.name, { color: on ? theme.accent : theme.text }]}>{m.model}</Text>
+                    {modelKey(m) === current && <Note>{t("currentInfo")}</Note>}
+                  </View>
+                  {on && <Icon name="check" size={20} color={theme.accent} />}
+                </Pressable>
+              );
+            })}
+          </View>
+        ))}
+        {models.length > 0 && found.length === 0 && <Note>{tp("nothing")}</Note>}
+      </ScrollView>
+      {(keep.isError || clear.isError) && <Note tone="danger">{tc("error")}</Note>}
+      {models.length > 0 && (
+        <>
+          <Button
+            label={t("forNext")}
+            disabled={!selected}
+            onPress={() => {
+              if (!selected) return;
+              const { provider_id, provider_label, model } = selected;
+              next({ provider_id, provider_label, model });
+              onDone();
+            }}
+          />
+          <Button
+            kind="plain"
+            label={t("forAll")}
+            disabled={!selected}
+            busy={keep.isPending}
+            onPress={() => {
+              if (!selected) return;
+              const { provider_id, model } = selected;
+              keep.mutate({ provider_id, model }, { onSuccess: () => (next(null), onDone()) });
+            }}
+          />
+        </>
+      )}
+      {active && (
+        <Button
+          kind="plain"
+          label={t("useSettings")}
+          busy={clear.isPending}
+          onPress={() => {
+            next(null);
+            if (!choice?.kept) return onDone();
+            clear.mutate(undefined, { onSuccess: onDone });
+          }}
+        />
+      )}
+    </>
+  );
+}
+
+const styles = StyleSheet.create({
+  tiles: { flexDirection: "row", gap: 10, marginBottom: 6 },
+  tile: {
+    flex: 1,
+    minHeight: 84,
+    borderWidth: 1,
+    borderRadius: 18,
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 8,
+    paddingHorizontal: 6,
+  },
+  tileText: { fontSize: 14, fontWeight: "600" },
+  line: { minHeight: 52, flexDirection: "row", alignItems: "center", gap: 14, paddingVertical: 6 },
+  fill: { flex: 1 },
+  name: { fontSize: 16, lineHeight: 22 },
+  list: { flexGrow: 0, flexShrink: 1 },
+  group: { fontSize: 13, fontWeight: "600", paddingTop: 10, paddingBottom: 2 },
+  model: {
+    minHeight: 48,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    paddingVertical: 8,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+  },
+});

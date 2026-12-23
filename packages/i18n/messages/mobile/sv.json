@@ -49,20 +49,20 @@
     "stop": "Stoppa",
     "newTopic": "Nytt ämne",
     "hello": "Vad tänker du på, {name}?",
-    "working": "Arbetar…",
     "waiting": "Väntar på ditt svar",
     "failed": "Det fungerade inte: {error}",
     "cancelled": "Stoppad.",
-    "talk": "Håll för att prata",
-    "listening": "Lyssnar… släpp för att skicka",
-    "transcribing": "Omvandlar din röst till text…",
     "dictate": "Använd ditt tangentbords mikrofon för att diktera.",
     "micDenied": "Tillåt mikrofonen för att prata med din assistent.",
     "codeOmitted": "(kod visas på skärmen)",
-    "atLimit": "Pausad vid en gräns, med allt den har hittat hittills.",
-    "atLimitOwn": "Pausad vid budgeten eller den tid den fick, med allt den har hittat hittills. Höj dem i Bragnan på webben, eller be om vad den har.",
-    "more": "Ge den mer",
-    "conclude": "Ge mig vad du har"
+    "touch": "Tryck för att prata, dra för att vrida.",
+    "photos": "Bilder",
+    "camera": "Kamera",
+    "voiceMode": "Prata med Bragnan",
+    "mic": "Diktera",
+    "voicePrivacy": "Telefonens taligenkänning kan skicka det du säger till Apple eller Google. Vill du att din röst stannar hemma, välj din instans röst i inställningarna.",
+    "voiceFailed": "Taligenkänningen svarade inte. Försök igen eller välj en annan röst i inställningarna.",
+    "cameraDenied": "Tillåt kameran för att ta en bild."
   },
   "cards": {
     "title": "Ärenden",
@@ -309,6 +309,9 @@
     "add": "Koppla en annan instans",
     "forget": "Glöm på denna telefon",
     "forgetBody": "Denna telefons session på {host} avslutas och dess tokens raderas här.",
+    "display": "Visning",
+    "tabNames": "Namn under ikonerna",
+    "guideAgain": "Visa rundturen igen",
     "notifications": "Notiser",
     "notify": "Notifiera mig på denna telefon",
     "pushPrivacy": "Notiser säger bara att något hände. Du läser dem i appen, direkt från din instans.",
@@ -375,5 +378,12 @@
     "stop": "Stoppa",
     "stopOf": "Stoppa hjälpare {number}",
     "shown": "{shown} av {total}, de som arbetar först"
+  },
+  "guide": {
+    "skip": "Hoppa över",
+    "sphere": "Dess färg och rörelse visar vad den gör. Tryck på sfären för att prata, eller vrid den med fingret.",
+    "composer": "Be om vad du vill här. Med gemet lägger du till bilder och filer, mikrofonen skriver det du säger, och med + väljer du djup forskning, modell eller budget. Medan den arbetar visas det den gör ovanför sfären.",
+    "tabsTitle": "Och allt annat",
+    "tabs": "Din inkorg, dina uppgifter och dina filer. Den sista ikonen öppnar minnet och inställningarna, där du kan visa ikonernas namn."
   }
 }

@@ -28,7 +28,7 @@ import {
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { LOCAL_USES } from "@/lib/localModels";
 import { modelsFor, thinks } from "@/lib/modelUses";
-import { providerKind } from "@/lib/providers";
+import { providerKind } from "@bragnan/client/providers";
 import { useUi } from "@/lib/store";
 import { ProfileIcon } from "../ProfileSelect";
 import { ProviderMark } from "../ProviderMark";

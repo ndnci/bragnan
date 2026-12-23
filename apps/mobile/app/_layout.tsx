@@ -1,4 +1,6 @@
+import "@/intl"; // first: the texts need it
 import { useEffect, useState, type ReactNode } from "react";
+import { View } from "react-native";
 import { Stack, useRouter } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import * as Notifications from "expo-notifications";
@@ -51,7 +53,7 @@ function Navigation() {
   const t = useTranslations();
   const theme = useTheme();
   const router = useRouter();
-  const { instances, use } = useApp();
+  const { ready, instance, instances, use } = useApp();
 
   // Opening a notification: switch to its instance and show its subject (ADR-0068), or the inbox
   // when it names none (an older instance).
@@ -69,23 +71,31 @@ function Navigation() {
     return () => sub.remove();
   }, [instances, use, router]);
 
+  // A link can open any screen: none is shown before the phone knows its instances.
+  if (!ready) {
+    return <View style={{ flex: 1, backgroundColor: theme.bg }} />;
+  }
   return (
     <>
       <StatusBar style="auto" />
       <Stack
         screenOptions={{
-          headerStyle: { backgroundColor: theme.surface },
+          headerStyle: { backgroundColor: theme.bg },
+          headerShadowVisible: false,
           headerTintColor: theme.text,
           contentStyle: { backgroundColor: theme.bg },
         }}
       >
         <Stack.Screen name="index" options={{ headerShown: false }} />
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="connect" options={{ title: t("connect.title") }} />
-        <Stack.Screen name="memory" options={{ title: t("memory.title") }} />
-        <Stack.Screen name="settings" options={{ title: t("settings.title") }} />
-        <Stack.Screen name="file/[id]" options={{ title: "" }} />
-        <Stack.Screen name="subject/[id]" options={{ title: t("inbox.notifications") }} />
+        {/* These read an instance: without one, also right after the last is forgotten, pair first. */}
+        <Stack.Protected guard={!!instance} redirectTo="connect">
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen name="memory" options={{ title: t("memory.title") }} />
+          <Stack.Screen name="settings" options={{ title: t("settings.title") }} />
+          <Stack.Screen name="file/[id]" options={{ title: "" }} />
+          <Stack.Screen name="subject/[id]" options={{ title: t("inbox.notifications") }} />
+        </Stack.Protected>
       </Stack>
     </>
   );

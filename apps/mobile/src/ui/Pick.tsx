@@ -9,7 +9,7 @@ import { Sheet } from "./Sheet";
 import { useTheme } from "./theme";
 
 /** From this many options, the list has its own search, as on the web. */
-const SEARCH_FROM = 7;
+export const SEARCH_FROM = 7;
 
 export interface PickOption {
   value: string;

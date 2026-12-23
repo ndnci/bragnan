@@ -937,11 +937,17 @@ test("model choice: a model for the next message, for every message, and the adm
   // The + button's tooltip does not cover its open menu, and toasts keep clear of the composer.
   await expect(page.getByRole("tooltip")).toHaveCount(0);
   const box = await composer.locator("xpath=ancestor::form[1]").boundingBox();
-  const toasts = page.locator(".mantine-Notification-root");
-  expect(await toasts.count()).toBeGreaterThan(0);
-  for (const toast of await toasts.all()) {
-    const t = await toast.boundingBox();
-    if (!box || !t) continue;
+  expect(box).not.toBeNull();
+  // All of them in one reading: a toast that leaves between two readings would be waited for.
+  const toasts = await page.locator(".mantine-Notification-root").evaluateAll((all) =>
+    all.map((toast) => {
+      const { x, y, width, height } = toast.getBoundingClientRect();
+      return { x, y, width, height };
+    }),
+  );
+  expect(toasts.length).toBeGreaterThan(0);
+  for (const t of toasts) {
+    if (!box) continue;
     const apart =
       t.x >= box.x + box.width ||
       t.x + t.width <= box.x ||

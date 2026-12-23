@@ -6,10 +6,14 @@ import { useFormatter, useTranslations } from "use-intl";
 import { useRouter } from "expo-router";
 import { refusedByRole } from "@bragnan/client";
 import { isEditable, MAX_EDIT_BYTES } from "@bragnan/client/edit";
+import { inUnit } from "@bragnan/client/measure";
 import { unwrap } from "@bragnan/sdk";
-import { openFile, upload } from "@/native";
+import { forget, pickFiles, uploadFile } from "@/attach";
+import { openFile } from "@/native";
 import { useApi, useApp } from "@/state";
+import { Icon } from "@/ui/icons";
 import { Button, Note, Row } from "@/ui/kit";
+import { SkeletonRows } from "@/ui/Skeleton";
 import { useTheme } from "@/ui/theme";
 
 interface Place {
@@ -35,12 +39,19 @@ export default function Files() {
   });
   const refresh = () => void qc.invalidateQueries({ queryKey: ["files"] });
   const send = useMutation({
-    mutationFn: () => (session ? upload(session, here) : Promise.resolve(null)),
-    onSuccess: (name) => {
-      if (!name) return;
-      setNote({ text: t("uploaded", { name }), tone: "ok" });
-      refresh();
+    mutationFn: async () => {
+      const files = session ? await pickFiles() : [];
+      try {
+        for (const file of files) await uploadFile(session!, file, here);
+      } finally {
+        forget(files);
+      }
+      return files.map((f) => f.name).join(", ");
     },
+    onSuccess: (name) => {
+      if (name) setNote({ text: t("uploaded", { name }), tone: "ok" });
+    },
+    onSettled: refresh,
     onError: (e) => setNote({ text: tc(refusedByRole(e) ? "role" : "error"), tone: "danger" }),
   });
   const open = useMutation({
@@ -58,8 +69,9 @@ export default function Files() {
       refreshControl={<RefreshControl refreshing={listing.isFetching} onRefresh={refresh} />}
     >
       <View style={styles.bar}>
+        {/* At the root, the title of the screen says it already. */}
         <Text style={[styles.path, { color: theme.text }]} numberOfLines={1} accessibilityRole="header">
-          {[t("root"), ...trail.map((p) => p.name)].join(" / ")}
+          {trail.length > 0 && [t("root"), ...trail.map((p) => p.name)].join(" / ")}
         </Text>
         <Button label={t("upload")} busy={send.isPending} onPress={() => send.mutate()} />
       </View>
@@ -75,40 +87,53 @@ export default function Files() {
           onPress={() => setTrail((p) => [...p, { id: f.id, name: f.name }])}
           accessibilityLabel={f.name}
         >
-          <Text style={[styles.name, { color: theme.text }]}>📁 {f.name}</Text>
+          <Icon name="files" color={theme.accent} />
+          <Text style={[styles.name, styles.grow, { color: theme.text }]} numberOfLines={1}>
+            {f.name}
+          </Text>
         </Row>
       ))}
-      {files.map((f) => (
-        <View key={f.id} style={styles.line}>
-          <View style={styles.grow}>
-            <Row
-              onPress={() => open.mutate({ id: f.id, name: f.name })}
-              accessibilityLabel={t("open", { name: f.name })}
-            >
-              <View style={styles.grow}>
-                <Text style={[styles.name, { color: theme.text }]} numberOfLines={1}>
-                  {f.name}
-                </Text>
-                <Note>
-                  {t("size", {
-                    size: format.number(f.size / 1024, { maximumFractionDigits: 0 }) + " KB",
-                    date: format.dateTime(new Date(f.updated_at), { dateStyle: "medium" }),
-                  })}
-                </Note>
-              </View>
-            </Row>
+      {files.map((f) => {
+        const size = inUnit(f.size);
+        return (
+          <View key={f.id} style={styles.line}>
+            <View style={styles.grow}>
+              <Row
+                onPress={() => open.mutate({ id: f.id, name: f.name })}
+                accessibilityLabel={t("open", { name: f.name })}
+              >
+                <Icon name="file" color={theme.muted} />
+                <View style={styles.grow}>
+                  <Text style={[styles.name, { color: theme.text }]} numberOfLines={1}>
+                    {f.name}
+                  </Text>
+                  <Note>
+                    {t("size", {
+                      size: format.number(size.value, {
+                        style: "unit",
+                        unit: size.unit,
+                        maximumFractionDigits: 1,
+                      }),
+                      date: format.dateTime(new Date(f.updated_at), { dateStyle: "medium" }),
+                    })}
+                  </Note>
+                </View>
+              </Row>
+            </View>
+            {f.can_edit && f.scan_status !== "infected" && isEditable(f.mime) && f.size <= MAX_EDIT_BYTES && (
+              <Button
+                small
+                kind="plain"
+                label={t("edit")}
+                accessibilityLabel={t("editNamed", { name: f.name })}
+                onPress={() => router.push({ pathname: "/file/[id]", params: { id: f.id } })}
+              />
+            )}
           </View>
-          {f.can_edit && f.scan_status !== "infected" && isEditable(f.mime) && f.size <= MAX_EDIT_BYTES && (
-            <Button
-              kind="plain"
-              label={t("edit")}
-              accessibilityLabel={t("editNamed", { name: f.name })}
-              onPress={() => router.push({ pathname: "/file/[id]", params: { id: f.id } })}
-            />
-          )}
-        </View>
-      ))}
+        );
+      })}
       {!listing.isLoading && folders.length + files.length === 0 && <Note>{t("empty")}</Note>}
+      {listing.isLoading && <SkeletonRows />}
     </ScrollView>
   );
 }

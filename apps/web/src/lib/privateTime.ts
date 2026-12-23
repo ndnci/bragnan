@@ -2,7 +2,7 @@
 
 import { useFormatter } from "next-intl";
 import { useCallback } from "react";
-import { formatMinutes } from "./requestLimits";
+import { formatMinutes } from "@bragnan/client/requestLimits";
 
 /** The time private conversations stay, in the person's language: "24 hours", "7 days". */
 export function useFormatHours(): (hours: number) => string {
