@@ -165,7 +165,12 @@ function Stage({
         aria-label={`${t("label", { action })}. ${opens}`}
         onClick={() => void open()}
       >
-        {(webgl === false || still) && <Still acts={acts} seen={seen} />}
+        {(webgl === false || still) && (
+          <>
+            <span className="hologram-beam" aria-hidden="true" />
+            <Still acts={acts} seen={seen} />
+          </>
+        )}
       </UnstyledButton>
     </Tooltip>
   );
@@ -197,7 +202,15 @@ function Still({ acts, seen }: { acts: readonly Act<RunStep>[]; seen: Seen }) {
         true,
       );
   }, [acts, seen, theme]);
-  return <canvas ref={canvas} width={WIDTH} height={HEIGHT} aria-hidden="true" className="h-full w-full" />;
+  return (
+    <canvas
+      ref={canvas}
+      width={WIDTH}
+      height={HEIGHT}
+      aria-hidden="true"
+      className="relative h-full w-full"
+    />
+  );
 }
 
 /** What to project now: what it does goes faster than one can look (`Director`). */

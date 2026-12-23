@@ -104,8 +104,9 @@ void main() {
   float inside = smoothstep(1.0, 0.72, abs(x));
   // Rays that turn slowly around its axis.
   float rays = 0.72 + 0.16 * sin(x * 9.0 + uClock * 0.7) + 0.12 * sin(x * 23.0 - uClock * 1.1);
-  float fade = pow(1.0 - up, 1.35) * smoothstep(0.0, 0.05, up);
-  float glow = inside * rays * fade * 0.55;
+  // On a light page a glow hardly shows: stronger there, and as far as what it carries.
+  float fade = pow(1.0 - up, mix(1.35, 0.75, uLight)) * smoothstep(0.0, 0.05, up);
+  float glow = inside * rays * fade * mix(0.55, 0.78, uLight);
   // Specks of light carried up.
   float specks = 0.0;
   for (int i = 0; i < 14; i++) {

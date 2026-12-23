@@ -387,6 +387,27 @@ textarea {
   pointer-events: none;
   transition: height 280ms ease 640ms;
 }
+/* The light that carries a still picture, where the 3D scene draws none: from the top of the sphere. */
+.hologram-beam {
+  --lit: 46%;
+  position: absolute;
+  inset: 24% 0 -18px;
+  /* Light has no edge. */
+  filter: blur(7px);
+}
+.hologram-beam::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, color-mix(in srgb, var(--ok) var(--lit), transparent), transparent);
+  clip-path: polygon(0 0, 100% 0, 57% 100%, 43% 100%);
+}
+:root[data-mantine-color-scheme="light"] .hologram-beam {
+  --lit: 62%;
+}
+.hologram[data-out] .hologram-beam {
+  display: none;
+}
 .hologram:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: -6px;
