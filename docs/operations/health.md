@@ -36,7 +36,7 @@ Each check has a category and a status.
 | Administrator sign-in | admins | administrators without two-step sign-in or a passkey | ask them to add one |
 | Language models | admins | at least one model provider | My Bragnan → Models |
 | Spending limits | admins | at least one budget | Administration → Limits & prices |
-| Backups | admins | always **unknown**: backups are made outside Bragnan | run `./install.sh backup` on a schedule and test `./install.sh restore` ([Installing](install.md)) |
+| Backups | admins | whether the last backup is recent and worked, unless your host makes them | Administration → Server, or `./install.sh backup` on a schedule; test `./install.sh restore` ([Installing](install.md)) |
 | Code sandbox | admins | whether programs start in it, with the container engine's own message when they do not | [When nothing starts](sandbox.md#when-nothing-starts), then **Try again now** |
 | Email, malware scan, single sign-on | admins | whether they are set up (and, for ClamAV, whether it answers) | Administration → Outgoing email (or `BRAGNAN_SMTP_*`), `BRAGNAN_CLAMAV_ADDR`, Administration → Single sign-on |
 

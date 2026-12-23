@@ -251,7 +251,11 @@ pub(super) async fn start(
             Some(Some(Block::NoRoom)) => Some("backup_no_room"),
         };
         if let Some(code) = refused {
-            return Err(Error::conflict("file", code, "This backup cannot be restored from here."));
+            return Err(Error::conflict(
+                "file",
+                code,
+                "This backup cannot be restored from here.",
+            ));
         }
     }
     let job = manager.start(&req.action, Keep::from_config(&state.cfg)).await?;

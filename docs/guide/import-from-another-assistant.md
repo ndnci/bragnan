@@ -81,8 +81,9 @@ what you told Bragnan: a contradiction is kept aside for you in **Memory**.
 
 ## 4. Import
 
-Tick the secrets to keep and press **Import**. A window shows the steps: instructions and memory, skills,
-passwords and keys, files, conversations, automations and tasks, then a check. You can close it or leave
+Tick the secrets to keep and press **Import**. A window shows the steps: a backup of everything you have
+now, instructions and memory, skills, passwords and keys, files, conversations, automations and tasks, then
+a check. Nothing is imported if the backup cannot be made. You can close it or leave
 the page, the import goes on by itself; **See the steps** on the Import page opens it again. If the server
 stops meanwhile, the import goes on from where it was.
 
@@ -98,6 +99,17 @@ or stop it. When it ends, it lists what Bragnan learned (new and updated memorie
 topics, the tokens and cost) and what it could not read. It uses your spending limits and pauses
 when one is reached, when you turn on private mode, or when no model can read; resume it from the
 same place.
+
+## Undo an import
+
+**Undo this import**, on its result, takes away everything it brought: conversations, memory and what Bragnan
+learned from it, automations, tasks, skills, passwords and keys. What you had before and what you did since
+stays. The files it brought go to the trash. What you have now is backed up first, and the original archive is
+kept, to import it again.
+
+A document of your memory that the import had replaced by a newer version of itself does not become the older
+one again: that one is in the backup made just before the import. To go back to it, with everything else of that
+moment, see [Your backups](backups.md).
 
 ## From a server over SSH
 

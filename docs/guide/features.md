@@ -159,6 +159,9 @@ what you choose to learn from it like it learns from you. It can also fetch the 
 the server the other assistant runs on, over SSH, with a key made for that import only.
 ([Moving from another assistant](import-from-another-assistant.md))
 
+Everything you have is backed up just before an import, and whenever you ask: **My Bragnan → Backups** goes back
+to any of those moments, and an import can be undone alone. ([Your backups](backups.md))
+
 ## Images, videos and sounds
 
 Ask for an image, a change to one of your photos, a short video, a piece of music, a sound effect or
