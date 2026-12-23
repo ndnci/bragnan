@@ -120,12 +120,19 @@ async function leaveFirstVisit(page: Page) {
       await wizard.getByRole("button", { name: "Next" }).click({ timeout: CLICK });
     }
   }
-  const guide = page.getByRole("dialog", { name: /^This is Bragnan$/ });
-  if (await guide.isVisible({ timeout: 2_000 }).catch(() => false)) {
-    await guide.getByRole("button", { name: "Leave the guide" }).click({ timeout: CLICK });
+  if (!guided.has(page)) {
+    guided.add(page);
+    // It opens by itself a moment later, sometimes between two clicks: left whenever it is in the way.
+    const guide = page.getByRole("dialog", { name: /^This is Bragnan$/ });
+    await page.addLocatorHandler(guide, () =>
+      guide.getByRole("button", { name: "Leave the guide" }).click({ timeout: CLICK }),
+    );
   }
   await closeDialogs(page);
 }
+
+/** The pages where the guide is already watched for. */
+const guided = new WeakSet<Page>();
 
 /** Clicks that wait longer than this are skipped: the recording goes on without that view. */
 const CLICK = 5_000;
