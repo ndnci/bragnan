@@ -218,7 +218,7 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
                 ...s,
                 status: str(p.status) ?? s.status,
                 summary: str(p.summary) ?? s.summary,
-                subject: kind && of ? { kind, id: of } : (s.subject ?? null),
+                ...(kind && of ? { subject: { kind, id: of } } : {}),
               }
             : s,
         ),
