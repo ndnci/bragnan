@@ -13,8 +13,9 @@ const LIGHTS = [
 ] as const;
 
 export function Morning() {
+  // Drawn in shares of itself: on Android, "100%" keeps the first height the screen had.
   return (
-    <Svg width="100%" height="100%" style={StyleSheet.absoluteFill}>
+    <Svg style={StyleSheet.absoluteFill} viewBox="0 0 100 100" preserveAspectRatio="none">
       <Defs>
         <LinearGradient id="day" x1="0" y1="0" x2="0" y2="1">
           <Stop offset="0" stopColor="#dfdffc" />
@@ -31,9 +32,9 @@ export function Morning() {
           </RadialGradient>
         ))}
       </Defs>
-      <Rect width="100%" height="100%" fill="url(#day)" />
+      <Rect width={100} height={100} fill="url(#day)" />
       {["lilac", "blue", "glow"].map((id) => (
-        <Rect key={id} width="100%" height="100%" fill={`url(#${id})`} />
+        <Rect key={id} width={100} height={100} fill={`url(#${id})`} />
       ))}
     </Svg>
   );

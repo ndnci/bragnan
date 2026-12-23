@@ -57,7 +57,10 @@ export default function TabsLayout() {
               // The home screen is the sphere's from edge to edge.
               headerShown: name !== "chat",
               // Its sky goes on under the bar.
-              ...(name === "chat" && morning && { tabBarStyle: { ...bar, backgroundColor: MORNING_FOOT } }),
+              ...(name === "chat" &&
+                morning && {
+                  tabBarStyle: { ...bar, backgroundColor: MORNING_FOOT, borderTopColor: MORNING_FOOT },
+                }),
               tabBarBadge: name === "inbox" && waiting > 0 ? waiting : undefined,
               tabBarBadgeStyle: { backgroundColor: theme.accent, color: theme.accentText },
               tabBarIcon: ({ color }) => (
