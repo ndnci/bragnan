@@ -581,11 +581,13 @@ test("answers: quantities of cards change the total and the page, and nothing mo
   const picture = reply.locator(".view-card-picture").first();
   await picture.scrollIntoViewIfNeeded();
   await expect(picture).toHaveText("M");
-  // From the corner of the answer: a click may scroll.
+  // From the corner of the answer: a click may scroll. The bar of the total stays in view meanwhile.
   const places = () =>
     reply.evaluate((el) => {
       const from = el.getBoundingClientRect();
-      return [...el.querySelectorAll("button, .view-cards > li, .view-page, th")].flatMap((e) => {
+      return [
+        ...el.querySelectorAll("button:not(.view-cards-foot button), .view-cards > li, .view-page, th"),
+      ].flatMap((e) => {
         const { x, y, width, height } = e.getBoundingClientRect();
         return [x - from.x, y - from.y, width, height];
       });
