@@ -19,7 +19,7 @@ import { ADMINISTRATION, CAPABILITIES, can, useRoleDescription, useRoleName } fr
 import { useBudgets, useDeleteRole, useMe, useRoles, useSaveRole } from "@/lib/api";
 import { confirmAction } from "@/lib/confirm";
 import { errorMessage, fieldErrors } from "@/lib/errors";
-import { formatMoney, MICROS, toMicros } from "@/lib/money";
+import { formatMoney, MICROS, toMicros } from "@bragnan/client/money";
 import { DisabledReason, Fact, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { Select } from "../Select";

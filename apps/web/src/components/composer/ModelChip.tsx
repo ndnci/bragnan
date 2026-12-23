@@ -4,7 +4,7 @@ import { ActionIcon, Tooltip } from "@mantine/core";
 import { IconAlertTriangle, IconCpu, IconX } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useClearModelChoice } from "@/lib/api";
-import type { Active } from "@/lib/modelChoice";
+import type { Active } from "@bragnan/client/modelChoice";
 import { useUi } from "@/lib/store";
 import { useNotify } from "../panels/ui";
 

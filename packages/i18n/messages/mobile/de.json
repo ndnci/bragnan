@@ -49,20 +49,20 @@
     "stop": "Stoppen",
     "newTopic": "Neues Thema",
     "hello": "Was beschäftigt dich, {name}?",
-    "working": "Wird bearbeitet…",
     "waiting": "Wartet auf deine Antwort",
     "failed": "Das hat nicht geklappt: {error}",
     "cancelled": "Gestoppt.",
-    "talk": "Zum Sprechen gedrückt halten",
-    "listening": "Ich höre zu… loslassen zum Senden",
-    "transcribing": "Deine Stimme wird in Text umgewandelt…",
     "dictate": "Nutze das Mikrofon deiner Tastatur zum Diktieren.",
     "micDenied": "Erlaube das Mikrofon, um mit deinem Assistenten zu sprechen.",
     "codeOmitted": "(Code auf dem Bildschirm angezeigt)",
-    "atLimit": "An einer Grenze angehalten, mit allem, was es bisher gefunden hat.",
-    "atLimitOwn": "Angehalten am Budget oder der vorgegebenen Zeit, mit allem, was es bisher gefunden hat. Erhöh diese in Bragnan im Web oder frag, was es hat.",
-    "more": "Gib ihm mehr",
-    "conclude": "Gib mir, was du hast"
+    "touch": "Tippe zum Sprechen, ziehe zum Drehen.",
+    "photos": "Fotos",
+    "camera": "Kamera",
+    "voiceMode": "Mit Bragnan sprechen",
+    "mic": "Diktieren",
+    "voicePrivacy": "Die Spracherkennung dieses Telefons kann das Gesagte an Apple oder Google senden. Damit deine Stimme bei dir bleibt, wähle in den Einstellungen die Stimme deiner Instanz.",
+    "voiceFailed": "Die Spracherkennung hat nicht geantwortet. Versuche es erneut oder wähle in den Einstellungen eine andere Stimme.",
+    "cameraDenied": "Erlaube die Kamera, um ein Foto aufzunehmen."
   },
   "cards": {
     "title": "Anfragen",
@@ -309,6 +309,9 @@
     "add": "Weitere Instanz koppeln",
     "forget": "Auf diesem Telefon vergessen",
     "forgetBody": "Die Sitzung dieses Telefons auf {host} wird beendet und seine Tokens werden hier gelöscht.",
+    "display": "Anzeige",
+    "tabNames": "Namen unter den Symbolen",
+    "guideAgain": "Rundgang noch einmal zeigen",
     "notifications": "Benachrichtigungen",
     "notify": "Auf diesem Telefon benachrichtigen",
     "pushPrivacy": "Benachrichtigungen sagen nur, dass etwas passiert ist. Du liest sie in der App, direkt von deiner Instanz.",
@@ -375,5 +378,12 @@
     "stop": "Stopp",
     "stopOf": "Helfer {number} stoppen",
     "shown": "{shown} von {total}, zuerst die bei der Arbeit"
+  },
+  "guide": {
+    "skip": "Überspringen",
+    "sphere": "Farbe und Bewegung zeigen, was er gerade tut. Tippe auf die Kugel, um zu sprechen, oder drehe sie mit dem Finger.",
+    "composer": "Frag hier, was du willst. Die Büroklammer fügt Fotos und Dateien hinzu, das Mikrofon schreibt, was du sagst, und mit dem + wählst du Deep Research, das Modell oder das Budget. Während er arbeitet, erscheint über der Kugel, was er tut.",
+    "tabsTitle": "Und alles andere",
+    "tabs": "Dein Eingang, deine Aufgaben und deine Dateien. Das letzte Symbol öffnet das Gedächtnis und die Einstellungen, wo du die Namen dieser Symbole einblenden kannst."
   }
 }

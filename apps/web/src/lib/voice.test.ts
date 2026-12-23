@@ -1,6 +1,7 @@
 // Sample text in other languages, on purpose. cspell:ignore Amélie
 import { describe, expect, it } from "vitest";
-import { CHUNK_CHARS, chunkText, level, pickSystemVoice, recorderMime, speechText } from "./voice";
+import { CHUNK_CHARS, chunkText } from "@bragnan/client/speech";
+import { level, pickSystemVoice, recorderMime, speechText } from "./voice";
 
 describe("voice", () => {
   it("reads an answer without its Markdown, links or code", async () => {

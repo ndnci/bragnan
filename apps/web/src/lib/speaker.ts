@@ -6,7 +6,8 @@
 
 import { useSyncExternalStore } from "react";
 import { speakText } from "./api";
-import { chunkText, pickSystemVoice } from "./voice";
+import { chunkText } from "@bragnan/client/speech";
+import { pickSystemVoice } from "./voice";
 
 export interface SpeakOptions {
   mode: "system" | "local" | "provider";

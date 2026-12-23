@@ -3,8 +3,9 @@
  * beside its result and the versions are on the web.
  */
 import { useState } from "react";
-import { Alert, KeyboardAvoidingView, Platform, StyleSheet, TextInput, View } from "react-native";
+import { Alert, StyleSheet, TextInput, View } from "react-native";
 import { Stack, useLocalSearchParams, usePreventRemove } from "expo-router";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
 import { refusedByRole } from "@bragnan/client";
@@ -13,7 +14,8 @@ import { ApiError, unwrap } from "@bragnan/sdk";
 import { readText, saveText } from "@/native";
 import { useApi, useApp } from "@/state";
 import { MONO } from "@/ui/fonts";
-import { Button, Loading, Note } from "@/ui/kit";
+import { AboveKeyboard, Button, Note } from "@/ui/kit";
+import { SkeletonText } from "@/ui/Skeleton";
 import { useTheme } from "@/ui/theme";
 
 export default function FileScreen() {
@@ -55,7 +57,7 @@ export default function FileScreen() {
           ) : content === null ? (
             <Note tone="warn">{t("notUtf8")}</Note>
           ) : (
-            <Loading />
+            <SkeletonText />
           )}
         </View>
       )}
@@ -84,6 +86,7 @@ function Editor({
   const api = useApi();
   const qc = useQueryClient();
   const { session } = useApp();
+  const { bottom } = useSafeAreaInsets();
   const [text, setText] = useState(content.text);
   const [saved, setSaved] = useState(content.text);
   const [base, setBase] = useState(version);
@@ -142,11 +145,7 @@ function Editor({
     ]);
 
   return (
-    <KeyboardAvoidingView
-      style={styles.fill}
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
-      keyboardVerticalOffset={Platform.OS === "ios" ? 96 : 0}
-    >
+    <AboveKeyboard>
       <TextInput
         multiline
         accessibilityLabel={t("textOf", { name })}
@@ -165,7 +164,7 @@ function Editor({
           code && { fontFamily: MONO, fontSize: 14 },
         ]}
       />
-      <View style={[styles.bar, { borderColor: theme.line }]}>
+      <View style={[styles.bar, { borderColor: theme.line, paddingBottom: 12 + bottom }]}>
         <View style={styles.fill}>{note && <Note tone={note.tone}>{note.text}</Note>}</View>
         <Button
           label={tc("save")}
@@ -174,7 +173,7 @@ function Editor({
           onPress={() => save.mutate(base)}
         />
       </View>
-    </KeyboardAvoidingView>
+    </AboveKeyboard>
   );
 }
 

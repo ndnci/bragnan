@@ -1,0 +1,334 @@
+/**
+ * Where the person writes: the words, what goes with them, and under them the tools of the web's
+ * composer, each where it is there, so that the hand finds them on both: files, the microphone, the +
+ * (deep research, the budget, the model), the last requests, and at the end what comes next. The voice
+ * takes its place while it listens.
+ */
+import { useState, type ComponentRef, type Ref, type RefObject } from "react";
+import { Alert, Pressable, StyleSheet, TextInput, View, type HostInstance } from "react-native";
+import { useTranslations } from "use-intl";
+import {
+  addFiles,
+  addText,
+  excess,
+  insertAt,
+  MAX_ATTACHMENTS,
+  MAX_CHARACTERS,
+  pastedBetween,
+  removeItem,
+  withReferences,
+  type DraftItem,
+} from "@bragnan/client/draft";
+import type { Opened } from "@/board";
+import { forget, pickFiles, pickPhotos, takePicture, textFile, type PhoneFile } from "@/attach";
+import { stopSpeaking, useSpeaking } from "@/speaker";
+import type { Voice } from "@/voice";
+import { Icon, type IconName } from "../icons";
+import { Note } from "../kit";
+import { mix, useTheme } from "../theme";
+import { Attachments } from "./Attachments";
+import { MessageChips } from "./Chips";
+import type { Change, Message } from "./message";
+import { More, type Pane } from "./More";
+import { Recent } from "./Recent";
+import { VoicePill } from "./VoicePill";
+
+export function Composer({
+  ref,
+  input,
+  message,
+  onChange,
+  onSend,
+  onStop,
+  busy,
+  stopping,
+  sending,
+  uploading,
+  told,
+  error,
+  voice,
+  onTalk,
+  onOpen,
+}: {
+  ref?: Ref<HostInstance>;
+  input: RefObject<ComponentRef<typeof TextInput> | null>;
+  message: Message;
+  onChange: Change;
+  onSend: () => void;
+  onStop: () => void;
+  /** A request is on screen and works: what is written adds to it. */
+  busy: boolean;
+  stopping: boolean;
+  sending: boolean;
+  /** How much of the files is uploaded, 0 to 1; null when none is on its way. */
+  uploading: number | null;
+  /** What became of what was added to the request, and why the last thing asked did not work. */
+  told: string | null;
+  error: string | null;
+  voice: Voice;
+  /** `conversation`: what is said is sent, the answer is read aloud, and it listens again. */
+  onTalk: (conversation: boolean) => void;
+  /** One of the last requests, to see again. */
+  onOpen: (request: Opened) => void;
+}) {
+  const t = useTranslations("chat");
+  const tc = useTranslations("common");
+  const ts = useTranslations("shared.composer");
+  const theme = useTheme();
+  const speaking = useSpeaking();
+  const [pane, setPane] = useState<Pane | null>(null);
+  const [recent, setRecent] = useState(false);
+  const [cursor, setCursor] = useState({ start: 0, end: 0 });
+  /** Something to tell the person, until they write again. */
+  const [note, setNote] = useState<string | null>(null);
+  const { text, draft } = message;
+  const see = (name: string) => ts("attachments.see", { name });
+
+  const add = async (pick: () => Promise<PhoneFile[] | null>) => {
+    setNote(null);
+    try {
+      const files = await pick();
+      if (!files) return setNote(t("cameraDenied"));
+      onChange((m) => ({ ...m, draft: addFiles(m.draft, files, null) }));
+    } catch (e) {
+      setNote(e instanceof Error ? e.message : String(e));
+    }
+  };
+  const write = (value: string) => {
+    setNote(null);
+    // Typing over the assistant stops it.
+    if (speaking) stopSpeaking();
+    const pasted = pastedBetween(text, value);
+    if (!pasted) return onChange((m) => ({ ...m, text: value }));
+    const label = (n: number) => ts("attachments.pastedText", { n });
+    const kept = addText(draft, pasted.text, label, textFile);
+    onChange((m) => ({ ...m, text: pasted.rest, draft: kept }));
+  };
+  const remove = (item: DraftItem<PhoneFile>) => {
+    forget([item.file]);
+    onChange((m) => ({ ...m, draft: removeItem(m.draft, item.key) }));
+  };
+  /** A pasted text is nowhere else: it goes once the person is sure. */
+  const sure = (item: DraftItem<PhoneFile>) =>
+    Alert.alert(ts("attachments.removeTitle"), ts("attachments.removeBody", { name: item.label }), [
+      { text: tc("cancel"), style: "cancel" },
+      { text: ts("attachments.remove"), style: "destructive", onPress: () => remove(item) },
+    ]);
+  /** A pasted text goes back in the message, where the cursor is. */
+  const insert = (item: DraftItem<PhoneFile>) => {
+    const words = item.text ?? "";
+    const others = removeItem(draft, item.key);
+    if (excess(withReferences(text + words, others.items, see), []).characters > 0)
+      return setNote(ts("attachments.insertTooLong", { max: MAX_CHARACTERS }));
+    forget([item.file]);
+    const whole = insertAt(text, words, cursor.start, cursor.end).text;
+    onChange((m) => ({ ...m, text: whole, draft: others }));
+  };
+
+  const over = busy
+    ? { ...excess(text.trim(), []), files: 0 }
+    : excess(withReferences(text, draft.items, see), draft.items);
+  const problem =
+    over.files > 0
+      ? ts("attachments.tooMany", { max: MAX_ATTACHMENTS, over: over.files })
+      : over.characters > 0
+        ? ts("tooLong", { max: MAX_CHARACTERS, over: over.characters })
+        : null;
+  // While it works, only words can be added to it.
+  const empty = !text.trim() && (busy || draft.items.length === 0);
+  const talking = voice.phase !== "idle";
+  const wrong = problem ?? error;
+  const said = wrong ?? voice.note ?? note ?? told;
+
+  return (
+    <View
+      ref={ref}
+      collapsable={false}
+      style={[styles.box, { backgroundColor: theme.surface, borderColor: theme.line }]}
+    >
+      <MessageChips message={message} onChange={onChange} onOpen={setPane} />
+      {draft.items.length > 0 && (
+        <Attachments
+          items={draft.items}
+          onRemove={(item) => (item.text === undefined ? remove(item) : sure(item))}
+          onInsert={insert}
+        />
+      )}
+      {talking ? (
+        <VoicePill voice={voice} written={text} />
+      ) : (
+        <TextInput
+          ref={input}
+          accessibilityLabel={t("placeholder")}
+          placeholder={busy ? ts("steerPlaceholder") : t("placeholder")}
+          placeholderTextColor={theme.muted}
+          value={text}
+          onChangeText={write}
+          onSelectionChange={(e) => setCursor(e.nativeEvent.selection)}
+          multiline
+          editable={!sending}
+          style={[styles.input, { color: theme.text }]}
+        />
+      )}
+      {uploading !== null && (
+        <View
+          accessible
+          accessibilityRole="progressbar"
+          accessibilityLabel={ts("uploading")}
+          accessibilityValue={{ min: 0, max: 100, now: Math.round(uploading * 100) }}
+          style={styles.upload}
+        >
+          <View style={[styles.track, { backgroundColor: theme.line }]}>
+            <View
+              style={[
+                styles.done,
+                { backgroundColor: theme.accent, width: `${Math.round(uploading * 100)}%` },
+              ]}
+            />
+          </View>
+          <Note>{ts("uploading")}</Note>
+        </View>
+      )}
+      {said && (
+        <View style={styles.note}>
+          <Note tone={wrong ? "danger" : said === told ? "ok" : undefined}>{said}</Note>
+        </View>
+      )}
+      {!talking && (
+        <View style={styles.tools}>
+          <Tool icon="attach" label={ts("attach")} disabled={sending} onPress={() => setPane("attach")} />
+          <Tool
+            icon="mic"
+            label={t("mic")}
+            disabled={sending}
+            onPress={() => {
+              if (voice.able) return onTalk(false);
+              input.current?.focus();
+              setNote(t("dictate"));
+            }}
+          />
+          {speaking && <Tool icon="quiet" label={ts("stopReading")} on onPress={stopSpeaking} />}
+          <Tool icon="plus" label={ts("more")} disabled={sending} onPress={() => setPane("more")} />
+          <Tool icon="history" label={ts("recent.open")} onPress={() => setRecent(true)} />
+          <View style={styles.fill} />
+          {busy ? (
+            <>
+              {!empty && (
+                <Main icon="send" label={ts("steer")} soft busy={sending} off={!!problem} onPress={onSend} />
+              )}
+              <Main
+                icon="stop"
+                label={stopping ? ts("stopping") : t("stop")}
+                busy={stopping}
+                onPress={onStop}
+              />
+            </>
+          ) : empty && voice.able ? (
+            <Main icon="talk" label={t("voiceMode")} onPress={() => onTalk(true)} />
+          ) : (
+            <Main icon="send" label={t("send")} busy={sending} off={empty || !!problem} onPress={onSend} />
+          )}
+        </View>
+      )}
+      <More
+        pane={pane}
+        onPane={setPane}
+        message={message}
+        onChange={onChange}
+        onPhotos={() => void add(pickPhotos)}
+        onCamera={() => void add(takePicture)}
+        onFiles={() => void add(pickFiles)}
+      />
+      <Recent open={recent} onClose={() => setRecent(false)} onOpen={onOpen} />
+    </View>
+  );
+}
+
+interface Press {
+  icon: IconName;
+  label: string;
+  busy?: boolean;
+  onPress: () => void;
+}
+
+/** A tool of the row under the words. */
+function Tool({ icon, label, on, busy, disabled, onPress }: Press & { on?: boolean; disabled?: boolean }) {
+  const theme = useTheme();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ disabled: !!disabled, busy: !!busy }}
+      disabled={disabled}
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.key,
+        styles.tool,
+        { backgroundColor: pressed ? theme.bg : "transparent", opacity: disabled ? 0.4 : 1 },
+      ]}
+    >
+      <Icon name={icon} size={22} color={on ? theme.accent : theme.muted} />
+    </Pressable>
+  );
+}
+
+/** What comes to hand now: send, stop, or talk; `soft` beside the one that matters more. */
+function Main({ icon, label, busy, off, soft, onPress }: Press & { off?: boolean; soft?: boolean }) {
+  const theme = useTheme();
+  const back = off ? theme.bg : soft ? mix(theme.accent, theme.surface, 0.16) : theme.accent;
+  const front = off ? theme.muted : soft ? theme.accent : theme.accentText;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ disabled: !!off || !!busy, busy: !!busy }}
+      disabled={off || busy}
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.key,
+        {
+          backgroundColor: back,
+          opacity: busy ? 0.5 : pressed ? 0.8 : 1,
+          transform: [{ scale: pressed ? 0.94 : 1 }],
+        },
+      ]}
+    >
+      <Icon name={icon} size={21} color={front} />
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  box: {
+    borderWidth: 1,
+    borderRadius: 26,
+    paddingHorizontal: 8,
+    paddingTop: 8,
+    paddingBottom: 7,
+    gap: 4,
+    shadowColor: "#1b1040",
+    shadowOpacity: 0.18,
+    shadowRadius: 18,
+    shadowOffset: { width: 0, height: 6 },
+    elevation: 6,
+  },
+  input: {
+    minHeight: 50,
+    maxHeight: 150,
+    fontSize: 16,
+    lineHeight: 21,
+    paddingHorizontal: 9,
+    paddingTop: 5,
+    paddingBottom: 3,
+    textAlignVertical: "top",
+  },
+  note: { paddingHorizontal: 9, paddingBottom: 2 },
+  upload: { paddingHorizontal: 9, gap: 5 },
+  track: { height: 4, borderRadius: 2, overflow: "hidden" },
+  done: { height: 4, borderRadius: 2 },
+  tools: { flexDirection: "row", alignItems: "center", gap: 3 },
+  fill: { flex: 1 },
+  key: { width: 42, height: 42, borderRadius: 14, alignItems: "center", justifyContent: "center" },
+  // On the narrowest phones, with everything there at once.
+  tool: { flexShrink: 1, minWidth: 32 },
+});

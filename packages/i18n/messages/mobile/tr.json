@@ -49,20 +49,20 @@
     "stop": "Durdur",
     "newTopic": "Yeni konu",
     "hello": "Aklında ne var, {name}?",
-    "working": "Çalışıyor…",
     "waiting": "Cevabınız bekleniyor",
     "failed": "İşe yaramadı: {error}",
     "cancelled": "Durduruldu.",
-    "talk": "Konuşmak için basılı tutun",
-    "listening": "Dinleniyor… göndermek için bırakın",
-    "transcribing": "Sesiniz metne dönüştürülüyor…",
     "dictate": "Dikte etmek için klavyenizin mikrofonunu kullanın.",
     "micDenied": "Asistanınızla konuşmak için mikrofona izin verin.",
     "codeOmitted": "(ekranda gösterilen kod)",
-    "atLimit": "Bir sınıra ulaşıldı, şu ana kadar bulduklarıyla duraklatıldı.",
-    "atLimitOwn": "Bütçe veya verilen süre sınırına ulaşıldı, şu ana kadar bulduklarıyla duraklatıldı. Web'de Bragnan'da bunları artırın veya sahip olduklarını isteyin.",
-    "more": "Daha fazla verin",
-    "conclude": "Sahip olduklarınızı bana verin"
+    "touch": "Konuşmak için dokunun, döndürmek için sürükleyin.",
+    "photos": "Fotoğraflar",
+    "camera": "Kamera",
+    "voiceMode": "Bragnan ile konuş",
+    "mic": "Dikte et",
+    "voicePrivacy": "Bu telefonun konuşma tanıması söylediklerinizi Apple’a veya Google’a gönderebilir. Sesinizin sizde kalması için ayarlardan örneğinizin sesini seçin.",
+    "voiceFailed": "Konuşma tanıma yanıt vermedi. Yeniden deneyin veya ayarlardan başka bir ses seçin.",
+    "cameraDenied": "Fotoğraf çekmek için kameraya izin verin."
   },
   "cards": {
     "title": "İstekler",
@@ -309,6 +309,9 @@
     "add": "Başka bir örnek eşle",
     "forget": "Bu telefonda unut",
     "forgetBody": "Bu telefonun {host} üzerindeki oturumu sonlandırılır ve token'ları burada silinir.",
+    "display": "Görünüm",
+    "tabNames": "Simgelerin altında adlar",
+    "guideAgain": "Turu yeniden göster",
     "notifications": "Bildirimler",
     "notify": "Bu telefonda beni bildir",
     "pushPrivacy": "Bildirimler yalnızca bir şey olduğunu söyler. Bunları uygulamada, doğrudan örneğinizden okursunuz.",
@@ -375,5 +378,12 @@
     "stop": "Durdurun",
     "stopOf": "Yardımcı {number}'yi durdurun",
     "shown": "{shown} / {total}, iş başında olanlar önce"
+  },
+  "guide": {
+    "skip": "Atla",
+    "sphere": "Rengi ve hareketi ne yaptığını gösterir. Konuşmak için küreye dokunun veya parmağınızla döndürün.",
+    "composer": "Burada istediğinizi sorun. Ataşla fotoğraf ve dosya ekleyin, mikrofon söylediklerinizi yazar; + ile de derin araştırmayı, modeli veya bütçeyi seçin. Çalışırken yaptığı şey kürenin üzerinde görünür.",
+    "tabsTitle": "Ve geri kalan her şey",
+    "tabs": "Gelen kutunuz, görevleriniz ve dosyalarınız. Son simge hafızayı ve ayarları açar; ayarlarda bu simgelerin adlarını gösterebilirsiniz."
   }
 }

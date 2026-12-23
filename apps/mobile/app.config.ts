@@ -5,6 +5,10 @@ import type { ExpoConfig } from "expo/config";
 const projectId = process.env.BRAGNAN_EAS_PROJECT_ID;
 const bundle = process.env.BRAGNAN_APP_ID ?? "org.bragnan.app";
 
+/** Why the app asks, as the phone says it. */
+const CAMERA = "Scan the pairing code of your Bragnan instance, and take pictures to send to your assistant.";
+const MICROPHONE = "Talk to your assistant when you touch the microphone.";
+
 const config: ExpoConfig = {
   name: "Bragnan",
   slug: "bragnan",
@@ -18,8 +22,8 @@ const config: ExpoConfig = {
     bundleIdentifier: bundle,
     supportsTablet: true,
     infoPlist: {
-      NSCameraUsageDescription: "Scan the pairing code shown by your Bragnan instance.",
-      NSMicrophoneUsageDescription: "Talk to your assistant when you hold the microphone button.",
+      NSCameraUsageDescription: CAMERA,
+      NSMicrophoneUsageDescription: MICROPHONE,
     },
   },
   android: {
@@ -31,18 +35,31 @@ const config: ExpoConfig = {
   plugins: [
     "expo-router",
     "expo-secure-store",
-    "expo-localization",
+    // Said, although it is the default: Expo Go reads it here to lay Arabic out from right to left.
+    ["expo-localization", { supportsRTL: true }],
     [
       "expo-splash-screen",
+      // Only the colour of the app, which is there at once with the shape of what it loads. Both
+      // systems want a launch screen; without a picture it is not seen as one.
+      { backgroundColor: "#f4f3f9", dark: { backgroundColor: "#0b0d13" } },
+    ],
+    ["expo-camera", { cameraPermission: CAMERA }],
+    ["expo-audio", { microphonePermission: MICROPHONE }],
+    [
+      "expo-image-picker",
       {
-        image: "./assets/splash-icon.png",
-        imageWidth: 180,
-        resizeMode: "contain",
-        backgroundColor: "#05021a",
+        cameraPermission: CAMERA,
+        microphonePermission: MICROPHONE,
+        photosPermission: "Attach the pictures and videos you choose to a message.",
       },
     ],
-    ["expo-camera", { cameraPermission: "Scan the pairing code shown by your Bragnan instance." }],
-    ["expo-audio", { microphonePermission: "Talk to your assistant when you hold the microphone button." }],
+    [
+      "expo-speech-recognition",
+      {
+        microphonePermission: MICROPHONE,
+        speechRecognitionPermission: "Turn what you say into text when you talk to your assistant.",
+      },
+    ],
     ["expo-notifications", { icon: "./assets/notification-icon.png", color: "#5b3dff" }],
   ],
   experiments: { typedRoutes: false },

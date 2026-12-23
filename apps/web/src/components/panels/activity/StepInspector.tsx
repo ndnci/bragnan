@@ -3,7 +3,7 @@
 import { CloseButton } from "@mantine/core";
 import { useFormatter, useTranslations } from "next-intl";
 import { durationSeconds, type ActivityStep } from "@/lib/activityGraph";
-import { formatMoney } from "@/lib/money";
+import { formatMoney } from "@bragnan/client/money";
 import { StepCodeView } from "./StepCode";
 import { useToolTitle } from "@/lib/tools";
 

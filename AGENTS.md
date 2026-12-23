@@ -44,7 +44,8 @@ apps/web           Next.js app (the "presence" UI)
 apps/mobile        Expo app            apps/extension  WXT browser extension
 apps/website       marketing site      apps/docs       VitePress documentation
 services/browser   Node + Playwright browser service
-packages/*         shared TS packages (sdk generated from OpenAPI, i18n, reference lists, ui, plugin-sdk)
+packages/presence  the sphere, its sky and its hologram, drawn by the web and the phone (ADR-0128)
+packages/*         other shared TS packages (sdk generated from OpenAPI, client rules, i18n, reference lists, ui, plugin-sdk)
 deploy/            compose files, installer, PaaS templates
 evals/             reproducible retrieval/memory/cost evaluations
 ```
@@ -59,6 +60,7 @@ Always use the Makefile (`make help` lists everything). Key targets:
 | `make up` / `make down` | Starts / stops the dev infrastructure (PostgreSQL+pgvector). `down` never removes volumes |
 | `make dev` | Runs infra + API + worker + web in watch mode, on this computer in demo mode (offline model) |
 | `make dev-vm` | The same loop inside the disposable dev VM, where real models are allowed (ADR-0037) |
+| `make mobile` / `make mobile-android` | The phone app beside `make dev`: on your own phone with Expo Go / in an Android emulator, installed the first time (`docs/operations/mobile.md`) |
 | `make try` | A production-like install in the dev VM (resumes; `make vm-destroy` starts over) |
 | `make vm-shell` / `make vm-stop` / `make vm-destroy` | A shell in / stop / delete the dev VM |
 | `make check` | `cargo check` + TS typecheck (fast feedback) |
@@ -115,7 +117,8 @@ Toolchain: Rust stable pinned by `rust-toolchain.toml`; Node 24 LTS + pnpm 10 (s
     it may do, for Permissions (`tools.details`): its limits, what asks them first, what is for good,
     what it never sees. The description in Rust is for the model, not for people. A new tool needs
     all three in every language, the English name equal to its Rust title
-    (`crates/agent/tests/tool_names.rs`), and a subject in `apps/web/src/lib/tools.ts`.
+    (`crates/agent/tests/tool_names.rs`), and a subject in `packages/client/src/tools.ts`. The phone app
+    copies the names from there: `pnpm --filter @bragnan/i18n shared:write` after a change.
 11. **Addresses**: every screen, tab and section has its line in `apps/web/src/lib/routes.ts`
     (ADR-0081), and is opened through the store (`go`, `openSettings`…), never by a state of its own.
     After a change to the table: `pnpm --filter @bragnan/web routes:write`. Links the server sends

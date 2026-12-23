@@ -20,7 +20,7 @@ import {
 } from "@/lib/api";
 import type { Schemas } from "@bragnan/sdk";
 import { fieldErrors } from "@/lib/errors";
-import { formatMoney, formatPrice, toMicros } from "@/lib/money";
+import { formatMoney, formatPrice, toMicros } from "@bragnan/client/money";
 import { ProviderMark } from "../ProviderMark";
 import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";

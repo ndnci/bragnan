@@ -49,20 +49,20 @@
     "stop": "Arrêter",
     "newTopic": "Nouveau sujet",
     "hello": "À quoi pensez-vous, {name} ?",
-    "working": "En cours…",
     "waiting": "En attente de votre réponse",
     "failed": "Cela n’a pas fonctionné : {error}",
     "cancelled": "Arrêté.",
-    "talk": "Maintenir pour parler",
-    "listening": "J’écoute… relâchez pour envoyer",
-    "transcribing": "Transcription de votre voix…",
     "dictate": "Utilisez le micro de votre clavier pour dicter.",
     "micDenied": "Autorisez le micro pour parler à votre assistant.",
     "codeOmitted": "(code affiché à l’écran)",
-    "atLimit": "En pause à une limite, avec tout ce qu’elle a trouvé jusqu’ici.",
-    "atLimitOwn": "En pause au budget ou au temps qu’on lui a donné, avec tout ce qu’elle a trouvé jusqu’ici. Augmentez-les dans Bragnan sur le web, ou demandez ce qu’elle a trouvé.",
-    "more": "Lui donner plus",
-    "conclude": "Voir ce qui a été trouvé"
+    "touch": "Touchez-la pour parler, faites-la glisser pour la tourner.",
+    "photos": "Photos",
+    "camera": "Appareil photo",
+    "voiceMode": "Parler avec Bragnan",
+    "mic": "Dicter",
+    "voicePrivacy": "La reconnaissance vocale de ce téléphone peut envoyer ce que vous dites à Apple ou à Google. Pour que votre voix reste chez vous, choisissez la voix de votre instance dans les réglages.",
+    "voiceFailed": "La reconnaissance vocale n’a pas répondu. Réessayez, ou choisissez une autre voix dans les réglages.",
+    "cameraDenied": "Autorisez l’appareil photo pour prendre une photo."
   },
   "cards": {
     "title": "Demandes",
@@ -309,6 +309,9 @@
     "add": "Appairer une autre instance",
     "forget": "Oublier sur ce téléphone",
     "forgetBody": "La session de ce téléphone sur {host} est terminée et ses jetons sont supprimés ici.",
+    "display": "Affichage",
+    "tabNames": "Noms sous les icônes",
+    "guideAgain": "Revoir la visite guidée",
     "notifications": "Notifications",
     "notify": "M’avertir sur ce téléphone",
     "pushPrivacy": "Les notifications indiquent seulement qu’il s’est passé quelque chose. Vous les lisez dans l’app, directement depuis votre instance.",
@@ -375,5 +378,12 @@
     "stop": "Arrêter",
     "stopOf": "Arrêter l’aide {number}",
     "shown": "{shown} sur {total}, ceux au travail en premier"
+  },
+  "guide": {
+    "skip": "Passer",
+    "sphere": "Sa couleur et ses mouvements montrent ce qu’il fait. Touchez-la pour parler, ou tournez-la avec le doigt.",
+    "composer": "Demandez ce que vous voulez ici. Le trombone ajoute des photos et des fichiers, le micro écrit ce que vous dites, et le + choisit la recherche approfondie, le modèle ou le budget. Pendant qu’il travaille, ce qu’il fait apparaît au-dessus de la sphère.",
+    "tabsTitle": "Et tout le reste",
+    "tabs": "Votre boîte de réception, vos tâches et vos fichiers. La dernière icône ouvre la mémoire et les réglages, où vous pouvez afficher les noms de ces icônes."
   }
 }

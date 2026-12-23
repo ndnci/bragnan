@@ -3,7 +3,11 @@
 [`apps/mobile`](../../apps/mobile) is the Bragnan app for iOS and Android, built with Expo. It connects straight to
 your instance: no account elsewhere, no relay for content. It has these screens:
 
-- **Assistant.** Type or talk; the reply streams in, with its steps and the approvals it asks for.
+- **Assistant.** Type or talk to the sphere; the reply streams in, with the approvals it asks for. A hologram and a few
+  words under the sphere say what it is doing, with a button to pause it and to go on; a row of steps shows what is done
+  and what it means to do next, and a touch on it opens them in full. The message box takes photos, pictures from the
+  camera, files and long pastes, a deep research, a model and limits for the request, a dictation or a whole
+  conversation by voice, and opens the recent requests again. Its buttons are where the web has them.
   Several requests go on at once: a pill above the message box opens their cards, one per topic.
 - **Inbox.** Approvals waiting for an answer, and notifications.
 - **Tasks.** Add, tick off and reopen tasks.
@@ -68,6 +72,43 @@ each subject's choice (at once, daily digest or silent) and priorities. Phones c
 **Network.** The worker must reach the push endpoint over HTTPS. Requests go through the egress
 guard.
 
+## Running it on your computer
+
+For contributors. Run `make dev` in one terminal, then one of these in another:
+
+| Command | What it does |
+| --- | --- |
+| `make mobile-android` | Opens the app in an Android emulator. The first time, it asks before it installs the emulator and its tools in `~/Android/Sdk` (about 6 GB). |
+| `make mobile` | Shows a code to scan with your own phone, iPhone or Android, with Expo Go installed on it. Needs none of the Android tools. |
+| `make mobile-stop` | Stops the emulator. What it holds is kept. |
+
+A change to the code shows in the app at once. `make doctor` says what is installed.
+
+**Pairing.** In the web app, open **My Bragnan → Devices → Pair a device** and choose **Phone**. In
+the emulator, copy the link into the app: the emulator's `localhost` is your computer. A phone scans
+the code, but it cannot open `localhost`. Set `BRAGNAN_PUBLIC_URL=http://<your computer's address>:3000`
+in `.env` and start `make dev` again: `make mobile` tells you the address, and whether the instance
+announces it. The phone and the computer must be on the same network, with ports 3000 and 8081 open.
+
+**What Expo Go cannot show.** Notifications and the phone's own speech recognition need a build of the app
+([Building the app](#building-the-app)). In Expo Go, choose the instance's voice to talk, or dictate with the keyboard.
+Expo Go also lays the screens out by the phone's own language: to see Arabic from right to left, set
+the phone to Arabic, not only the account.
+
+**Which systems.** The Android tools install themselves on Linux (x86_64) with virtualization (KVM).
+Elsewhere, install Android Studio and create an emulator named `bragnan-30`. The iPhone simulator
+exists only on macOS; from Linux, an iPhone runs the app with Expo Go.
+
+**Memory.** The emulator goes through the guard of heavy commands, like everything else: it waits
+for enough free memory, and is stopped before your computer runs short.
+
+### Moving to a new Expo release
+
+The app's packages are compiled together, so they move in one change. Dependabot leaves them
+alone. Wait until the release is stable and Expo Go for it is on the App Store, then change every
+version of `apps/mobile/package.json` to what `expo/bundledNativeModules.json` of that release
+lists. The test of `apps/mobile` refuses a mix.
+
 ## Building the app
 
 Push tokens come from an Expo project, so the build needs one:
@@ -93,11 +134,13 @@ publish an official build from this repository.
 
 The app follows the person's voice setting:
 
-- **This phone's speech.** The keyboard's microphone dictates, and the phone's own voice reads the
-  answers.
-- **Your instance's voice, or a provider.** The app records while the person holds the button. It
-  sends the recording (`audio/mp4`) to the instance to be transcribed, and plays the speech the
-  instance returns.
+- **This phone's speech.** The phone's speech recognition writes what is said, and its own voice reads
+  the answers. Recognition may send the voice to Apple or Google: the app says so before the first use.
+- **Your instance's voice, or a provider.** The app records, sends the recording (`audio/mp4`) to the
+  instance to be transcribed, and plays the speech the instance returns.
+
+The microphone of the message box dictates. **Talk with Bragnan**, or a touch on the sphere, starts a conversation:
+a silence sends what was said, and the answer is read aloud.
 
 Recordings are deleted from the phone after sending. The instance does not store them
 ([voice.md](voice.md)).

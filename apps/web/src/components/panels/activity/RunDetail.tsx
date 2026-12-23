@@ -21,7 +21,7 @@ import {
   usePauseRun,
   useResumeRun,
 } from "@/lib/api";
-import { formatMoney } from "@/lib/money";
+import { formatMoney } from "@bragnan/client/money";
 import { DisabledReason, InfoBadge } from "../../Explain";
 import { ProfileIcon } from "../../ProfileSelect";
 import { Empty, PanelSkeleton, useNotify } from "../ui";

@@ -10,7 +10,7 @@ import {
   type Automation,
   type AutomationRun,
 } from "@/lib/api";
-import { formatMoney } from "@/lib/money";
+import { formatMoney } from "@bragnan/client/money";
 import { InfoBadge } from "../../Explain";
 import { FormModal } from "../../FormModal";
 import { Card, Empty, useNotify, ListSkeleton } from "../ui";

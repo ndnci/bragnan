@@ -12,6 +12,7 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "shared:write": "WRITE_SHARED=1 vitest run src/shared.test.ts",
     "lint": "tsc --noEmit"
   },
   "devDependencies": {

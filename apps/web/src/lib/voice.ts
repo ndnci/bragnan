@@ -6,9 +6,6 @@ import { spokenText } from "@bragnan/client";
  * format. Pure functions, so they can be tested without a browser.
  */
 
-/** Longest piece sent to be spoken at once: short pieces start sooner and can be stopped. */
-export const CHUNK_CHARS = 280;
-
 /**
  * The text of an answer as it should be heard: no Markdown marks, links read by their text, code
  * blocks left out (with a word saying so). The phone says it the same way.
@@ -17,41 +14,6 @@ export async function speechText(markdown: string, codeOmitted = "(code)"): Prom
   // What draws an answer knows what it says; only an answer that has such a thing needs it.
   const said = markdown.includes("view:") ? (await import("@bragnan/client/views")).spokenCode : undefined;
   return spokenText(markdown, codeOmitted, said);
-}
-
-/** Splits text into pieces of at most `max` characters, at sentence ends when possible. */
-export function chunkText(text: string, max = CHUNK_CHARS): string[] {
-  const sentences = text
-    .split(/(?<=[.!?…;:])\s+|\n+/)
-    .map((s) => s.trim())
-    .filter(Boolean);
-  const out: string[] = [];
-  let current = "";
-  const push = (s: string) => {
-    if (s) out.push(s);
-  };
-  for (const sentence of sentences) {
-    if (sentence.length > max) {
-      push(current);
-      current = "";
-      // A very long sentence: cut at spaces.
-      let rest = sentence;
-      while (rest.length > max) {
-        const cut = rest.lastIndexOf(" ", max);
-        const at = cut > max / 2 ? cut : max;
-        push(rest.slice(0, at).trim());
-        rest = rest.slice(at).trim();
-      }
-      current = rest;
-    } else if (current && current.length + 1 + sentence.length > max) {
-      push(current);
-      current = sentence;
-    } else {
-      current = current ? `${current} ${sentence}` : sentence;
-    }
-  }
-  push(current);
-  return out;
 }
 
 /** A recording format the browser can produce, in the order the server prefers. */

@@ -20,9 +20,18 @@
     "./scene": "./src/scene.ts",
     "./table": "./src/table.ts",
     "./stages": "./src/stages.ts",
+    "./tools": "./src/tools.ts",
     "./asked": "./src/asked.ts",
     "./cards": "./src/cards.ts",
     "./map": "./src/map.ts",
+    "./money": "./src/money.ts",
+    "./waveform": "./src/waveform.ts",
+    "./draft": "./src/draft.ts",
+    "./modelChoice": "./src/modelChoice.ts",
+    "./requestLimits": "./src/requestLimits.ts",
+    "./speech": "./src/speech.ts",
+    "./providers": "./src/providers.ts",
+    "./listening": "./src/listening.ts",
     "./world.json": "./src/world.json"
   },
   "scripts": {
