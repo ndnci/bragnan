@@ -1,5 +1,9 @@
 # Answers you can see and use
 
+<script setup>
+import { withBase } from "vitepress";
+</script>
+
 Your assistant chooses how to show what it says: a chart for a year of spending, cards for three hotels,
 a map for a route, two buttons for a question. You can also ask: "as a chart", "in a table", "make it a
 quiz".
@@ -355,6 +359,8 @@ A page to keep, in Markdown. Its formulas follow the quantities and the values o
 }
 ```
 ````
+
+<img :src="withBase('/screenshots/document-light.png')" alt="Quantities to change, and below them the order they fill, to save as a PDF">
 
 ### `view:proscons`
 

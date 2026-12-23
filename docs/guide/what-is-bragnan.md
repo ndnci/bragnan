@@ -14,7 +14,10 @@ import { withBase } from "vitepress";
 
 Each person has their own **agent**, which they name. You ask it something in the web app, on
 your phone or from the browser extension. It works as a **run**: it reads what it needs, uses
-tools, and answers. You see each step, never its private reasoning.
+tools, and answers. You see each step, never its private reasoning. While it works, the sphere shows
+above it, as a hologram, what it is doing: the calendar it reads, the page it opens, the file it writes.
+
+<img :src="withBase('/screenshots/hologram-dark.png')" alt="The sphere at work, projecting a calendar and a web search as holograms">
 
 - **Memory.** It keeps what matters in **contexts** (a project, a trip, a client), with the source
   of each memory. You can see it, correct it, export it and delete it.
@@ -49,7 +52,7 @@ your approval. You decide per tool what is allowed, what asks first and what is 
 ## What it is not
 
 - **Not tied to a hosted service.** You run it on your own server: there is no Bragnan account to
-  create, and no data sent to anyone you did not configure. If you would rather not run a server,
+  create, and no data sent to anyone without your agreement. If you would rather not run a server,
   [Bragnan Cloud](https://www.bragnan.com) is an optional managed hosting of this same open-source
   software; nothing here depends on it.
 - **Not tied to a model vendor.** Prices are what you enter, so costs are never invented.
