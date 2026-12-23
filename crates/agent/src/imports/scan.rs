@@ -1008,8 +1008,10 @@ pub struct Preview {
     pub skills: Vec<SkillPlan>,
     pub conversations: Vec<ConvPlan>,
     #[serde(default)]
+    #[schema(required = true)]
     pub automations: Vec<AutomationPlan>,
     #[serde(default)]
+    #[schema(required = true)]
     pub projects: Vec<ProjectPlan>,
     pub secrets: Vec<SecretOffer>,
     /// Subscription logins and login state: never imported.

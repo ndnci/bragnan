@@ -141,25 +141,33 @@ pub struct Report {
     pub conversation_duplicates: usize,
     /// Work of helpers and automations, kept with the conversations.
     #[serde(default)]
+    #[schema(required = true)]
     pub background: usize,
     pub messages: usize,
     /// What was seen in them and is not among their messages, and why.
     #[serde(default)]
+    #[schema(required = true)]
     pub aside: conv::Aside,
     /// What it ran by itself, paused here.
     #[serde(default)]
+    #[schema(required = true)]
     pub automations: usize,
     /// Those whose rhythm is not kept here: they are started by hand.
     #[serde(default)]
+    #[schema(required = true)]
     pub automations_by_hand: usize,
     /// Those an earlier import made.
     #[serde(default)]
+    #[schema(required = true)]
     pub automations_known: usize,
     #[serde(default)]
+    #[schema(required = true)]
     pub projects: usize,
     #[serde(default)]
+    #[schema(required = true)]
     pub tasks: usize,
     #[serde(default)]
+    #[schema(required = true)]
     pub tasks_known: usize,
     pub secrets: Vec<SecretResult>,
     pub files_copied: usize,

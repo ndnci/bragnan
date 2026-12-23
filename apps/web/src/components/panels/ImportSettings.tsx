@@ -33,6 +33,7 @@ import {
   type AgentImport,
   type AgentImportChoice,
   type AgentImportCost,
+  type AgentImportDigestChoice,
 } from "@/lib/api";
 import { confirmAction } from "@/lib/confirm";
 import { errorMessage, fieldErrors } from "@/lib/errors";
