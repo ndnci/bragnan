@@ -20,6 +20,8 @@ its Conventional Commits.
 - **Shown when it helps, without asking**: the assistant is told which situation calls for cards, a chart, steps or a map,
   and which for none.
 - Pictures of web pages are fetched once by your server, checked and kept with the request: your browser never calls the site.
+- An answer stopped in the middle of a view no longer says "Drawing…" for ever, and the map of a request's steps in **Activity**
+  is no longer empty at times.
 
 ### Topics
 - **Each request finds its topic by itself.** Ask about your car after your holidays, and it goes to the topic of your car, or
