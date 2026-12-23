@@ -52,6 +52,24 @@ jobs:
         # The processors of today's phones and of the emulator: the stores' builds have them all.
         working-directory: apps/mobile/android
         run: ./gradlew :app:assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,x86_64
+      - name: It opens, and its demo runs
+        # The same emulator as make mobile-android, on a computer without a graphics card.
+        run: |
+          sudo chmod 666 /dev/kvm
+          scripts/mobile.sh try apps/mobile/android/app/build/outputs/apk/release/app-release.apk
+        env:
+          YES: "1"
+          MOBILE_WINDOW: "0"
+          MOBILE_GPU: swiftshader_indirect
+          ANDROID_HOME: ${{ runner.temp }}/android
+          ANDROID_SDK_ROOT: ${{ runner.temp }}/android
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: phone-app-screen
+          path: target/mobile-try.png
+          if-no-files-found: ignore
+          retention-days: 7
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: phone-app-android

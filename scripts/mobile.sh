@@ -5,6 +5,8 @@
 #   scripts/mobile.sh phone     the app on a phone of the same network (make mobile)
 #   scripts/mobile.sh android   the app in the emulator, installed and started when needed
 #                               (make mobile-android)
+#   scripts/mobile.sh try APK   open a build of the app in the emulator, enter its demo, and fail if it
+#                               stops; its picture goes to target/mobile-try.png
 #   scripts/mobile.sh stop      stop that emulator; what it holds is kept (make mobile-stop)
 #   scripts/mobile.sh status    what is installed and what runs
 #
@@ -13,7 +15,8 @@
 # There is no iPhone simulator outside macOS: an iPhone runs the app with Expo Go.
 #
 # BRAGNAN_PHONE_HOST is this computer's address for the phone, when the one found is not the right
-# one; BRAGNAN_WEB_PORT (3000) the instance's port here; MOBILE_WINDOW=0 runs the emulator unseen;
+# one; BRAGNAN_WEB_PORT (3000) the instance's port here; MOBILE_WINDOW=0 runs the emulator unseen,
+# drawn by what MOBILE_GPU says (host, or swiftshader_indirect on a computer without a graphics card);
 # YES=1 installs without asking, and accepts the terms of the Android tools.
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
@@ -138,7 +141,7 @@ start_emulator() {
   scripts/guard.sh room "$EMULATOR_MB" || die "the emulator was not started: close something, then try again"
   step "Starting the emulator (one to three minutes the first time)"
   local options=(-avd "$AVD" -port "${SERIAL#emulator-}" -memory 1536 -cores 2 -no-audio -no-boot-anim)
-  [ "${MOBILE_WINDOW:-1}" = 1 ] || options+=(-no-window -gpu host)
+  [ "${MOBILE_WINDOW:-1}" = 1 ] || options+=(-no-window -gpu "${MOBILE_GPU:-host}")
   mkdir -p target/dev-logs
   # In a session of its own: Ctrl-C ends Metro, and the emulator stays for the next time.
   BRAGNAN_GUARD_MEMORY_MB="${BRAGNAN_GUARD_MEMORY_MB:-$EMULATOR_MB}" setsid scripts/guard.sh run --alongside --name emulator -- "$EMULATOR" "${options[@]}" >target/dev-logs/emulator.log 2>&1 </dev/null &
@@ -203,6 +206,43 @@ phone() {
   REACT_NATIVE_PACKAGER_HOSTNAME="$host" metro --lan --go
 }
 
+# A build for the stores is not what Expo Go runs: its code is reduced, and what is taken out by mistake
+# is only missed once the app is open.
+try_build() { # apk
+  local apk="${1:-}" app=com.bragnan.app at="" pid now
+  [ -f "$apk" ] || die "usage: scripts/mobile.sh try path/to/app.apk"
+  installed || setup
+  start_emulator
+  "$ADB" -s "$SERIAL" uninstall "$app" >/dev/null 2>&1 || true
+  "$ADB" -s "$SERIAL" install "$apk" >/dev/null || die "the app was not installed"
+  "$ADB" -s "$SERIAL" logcat -b crash -c
+  "$ADB" -s "$SERIAL" shell am start -W -n "$app/.MainActivity" >/dev/null
+  # The button of the demo, the last of the first screen: where it is depends on the phone's language and size.
+  for _ in $(seq 30); do
+    "$ADB" -s "$SERIAL" shell uiautomator dump /sdcard/screen.xml >/dev/null 2>&1 || true
+    at="$("$ADB" -s "$SERIAL" shell cat /sdcard/screen.xml 2>/dev/null | tr '>' '\n' |
+      grep "package=\"$app\"" | grep 'class="android.widget.Button"' | tail -n 1 |
+      sed -n 's/.*bounds="\[\([0-9]*\),\([0-9]*\)\]\[\([0-9]*\),\([0-9]*\)\]".*/\1 \2 \3 \4/p')" || at=""
+    [ -z "$at" ] || break
+    sleep 2
+  done
+  pid="$("$ADB" -s "$SERIAL" shell pidof "$app" | tr -d '\r')" || pid=""
+  if [ -n "$at" ] && [ -n "$pid" ]; then
+    local x1 y1 x2 y2
+    read -r x1 y1 x2 y2 <<<"$at"
+    "$ADB" -s "$SERIAL" shell input tap $(((x1 + x2) / 2)) $(((y1 + y2) / 2))
+    sleep 15
+  fi
+  mkdir -p target
+  "$ADB" -s "$SERIAL" exec-out screencap -p >target/mobile-try.png
+  now="$("$ADB" -s "$SERIAL" shell pidof "$app" | tr -d '\r')" || now=""
+  if [ -z "$at" ] || [ -z "$pid" ] || [ "$now" != "$pid" ]; then
+    "$ADB" -s "$SERIAL" logcat -b crash -d | head -n 40 >&2
+    die "the app did not open, or stopped in its demo: see target/mobile-try.png"
+  fi
+  c_ok "the app opened, and its demo runs: target/mobile-try.png"
+}
+
 stop() {
   if [ -x "$ADB" ] && running; then
     "$ADB" -s "$SERIAL" emu kill >/dev/null
@@ -220,6 +260,7 @@ status() {
 }
 
 case "${1:-}" in
+  try) try_build "${2:-}" ;;
   setup | phone | android | stop | status) "$1" ;;
-  *) die "usage: scripts/mobile.sh setup|phone|android|stop|status" ;;
+  *) die "usage: scripts/mobile.sh setup|phone|android|try APK|stop|status" ;;
 esac

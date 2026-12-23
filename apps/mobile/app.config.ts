@@ -10,6 +10,19 @@ const bundle = process.env.BRAGNAN_APP_ID ?? "com.bragnan.app";
 const CAMERA = "Scan the pairing code of your Bragnan instance, and take pictures to send to your assistant.";
 const MICROPHONE = "Talk to your assistant when you touch the microphone.";
 
+/**
+ * What R8 must leave in a release build: without it, the app stops when the sphere is drawn. These are the rules
+ * expo-gl has by itself from its version 59, to be taken out here then.
+ */
+const KEEP_GL = `
+-keepclassmembers class expo.modules.gl.GLView {
+  public <init>(android.content.Context, expo.modules.kotlin.AppContext);
+}
+-keepclassmembers class expo.modules.gl.GLContext {
+  public void flush();
+}
+`;
+
 const config: ExpoConfig = {
   name: "Bragnan",
   slug: "bragnan",
@@ -45,6 +58,7 @@ const config: ExpoConfig = {
   },
   plugins: [
     "expo-router",
+    ["expo-build-properties", { android: { extraProguardRules: KEEP_GL } }],
     "expo-secure-store",
     // Said, although it is the default: Expo Go reads it here to lay Arabic out from right to left.
     ["expo-localization", { supportsRTL: true }],

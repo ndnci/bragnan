@@ -2,6 +2,7 @@ import "@/intl"; // first: the texts need it
 import { useEffect, useState, type ReactNode } from "react";
 import { View } from "react-native";
 import { Stack, useRouter } from "expo-router";
+import { NavigationBar } from "expo-navigation-bar";
 import { StatusBar } from "expo-status-bar";
 import * as Notifications from "expo-notifications";
 import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
@@ -79,6 +80,7 @@ function Navigation() {
   return (
     <>
       <StatusBar style="auto" />
+      <NavigationBar style="auto" />
       <Stack
         screenOptions={{
           headerStyle: { backgroundColor: theme.bg },

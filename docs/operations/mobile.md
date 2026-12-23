@@ -122,7 +122,8 @@ for enough free memory, and is stopped before your computer runs short.
 The app's packages are compiled together, so they move in one change. Dependabot leaves them
 alone. Wait until the release is stable and Expo Go for it is on the App Store, then change every
 version of `apps/mobile/package.json` to what `expo/bundledNativeModules.json` of that release
-lists. The test of `apps/mobile` refuses a mix.
+lists. The test of `apps/mobile` refuses a mix. From release 59 on, take the rules for `expo-gl` out of
+`apps/mobile/app.config.ts`: it has them itself.
 
 ## Building the app
 
@@ -147,8 +148,9 @@ Store builds use EAS Build, with the profiles of `apps/mobile/eas.json` and your
 accounts: [Publishing the phone app](mobile-publishing.md) goes through it. A build you give to others under another
 name and icon has its own `BRAGNAN_APP_ID` too ([trademark policy](../../TRADEMARKS.md)).
 
-A pull request that changes the app compiles it for both systems (`.github/workflows/mobile.yml`). Its Android build
-can be downloaded from the run, to try it on a phone.
+A pull request that changes the app compiles it for both systems (`.github/workflows/mobile.yml`), opens the Android
+build in an emulator and enters its demo. `scripts/mobile.sh try path/to/app.apk` does the same here. The build can be
+downloaded from the run, to try it on a phone.
 
 ## Voice
 
