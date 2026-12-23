@@ -14,6 +14,10 @@
 //! The topic on screen and "new topic" are what the person had in mind, not orders: a request about
 //! something else leaves the first, and one about a topic that exists joins it. What was done is
 //! always said, and undone in one click. [`Filing`] says whether it is done, proposed or left alone.
+//!
+//! What the person moved by hand teaches it (ADR-0134, [`corrections`]): the arbiter is given the
+//! corrections close to the request, several that agree decide when it does not answer, and a place
+//! refused for something close is proposed instead of taken.
 
 use bragnan_core::config::Filing;
 use bragnan_core::error::Error;
@@ -26,6 +30,7 @@ use uuid::Uuid;
 use bragnan_providers::BoxFuture;
 
 use crate::contexts;
+use crate::corrections::{self, Near, Refused};
 use crate::embed::{EmbedKind, Embedder, cosine, from_sql, to_sql};
 
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
@@ -112,6 +117,8 @@ pub enum Decision {
     New,
     /// The scores left it open and the arbiter chose.
     Arbitrated,
+    /// Nobody else said, and the person had filed close requests there by hand.
+    Learned,
 }
 
 /// A topic the arbiter may choose.
@@ -135,6 +142,8 @@ pub struct Question {
     pub last_answer: Option<String>,
     /// The person asked for a new topic.
     pub asked_new: bool,
+    /// Close requests the person filed by hand.
+    pub corrections: Vec<Near>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -185,19 +194,28 @@ pub fn apply_verdict(
     }
 }
 
-/// The current topic, those named in the message, and the best candidates. With `latest`, the places left go
+/// The current topic, those of close corrections, those named in the message, and the best candidates. With `latest`, the places left go
 /// to the topics used last: by words alone, a topic is not found by a message in other words or another language.
 async fn contenders(
     tx: &mut Tx,
     current: Option<Uuid>,
+    taught: &[Near],
     named: &[Uuid],
     scored: &[Candidate],
     latest: bool,
 ) -> Result<Vec<Contender>, Error> {
     let mut ids: Vec<Uuid> = Vec::new();
     let found = scored.iter().take(CONTENDERS).map(|c| c.id);
+    let taught = taught.iter().flat_map(|n| {
+        let no = match n.refused {
+            Some(Refused::Topic(id)) => Some(id),
+            _ => None,
+        };
+        [Some(n.topic), no].into_iter().flatten()
+    });
     for id in current
         .into_iter()
+        .chain(taught)
         .chain(named.iter().take(CONTENDERS).copied())
         .chain(found)
     {
@@ -304,6 +322,8 @@ pub struct Routed {
     pub candidates: Vec<Candidate>,
     /// Ambiguous and consequential: the agent should ask which topic is meant.
     pub ask: bool,
+    /// The person had filed a close request there by hand.
+    pub learned: bool,
 }
 
 #[derive(Debug, Clone, Default)]
@@ -320,6 +340,8 @@ pub struct RouteInput {
     /// automation) it is asked only where the scores hesitate.
     pub person: bool,
     pub filing: Filing,
+    /// Whether what the person moved by hand counts: they can turn it off.
+    pub learn: bool,
     /// The request may act on something (send, delete, buy...): ambiguity is worth a question.
     pub consequential: bool,
 }
@@ -443,9 +465,21 @@ fn judged_by<'a>(method: Option<&'static str>, embedder: Option<&'a dyn Embedder
     method.and(embedder.map(|e| e.model()))
 }
 
+/// The vector of the text to route, with its model; `None` without an embedder, or when it did not answer.
+async fn vector_of(embedder: Option<&dyn Embedder>, text: &str) -> Option<(String, Vec<f32>)> {
+    let e = embedder?;
+    match e.embed(vec![text.to_string()], EmbedKind::Query).await {
+        Ok(mut v) => v.pop().map(|v| (e.model().to_string(), v)),
+        Err(err) => {
+            tracing::warn!(error = %err.message, "routing embedding failed; lexical routing");
+            None
+        }
+    }
+}
+
 async fn score(
     tx: &mut Tx,
-    embedder: Option<&dyn Embedder>,
+    vector: Option<&(String, Vec<f32>)>,
     text: &str,
     config: &str,
 ) -> Result<(Vec<Candidate>, Option<&'static str>), Error> {
@@ -467,16 +501,6 @@ async fn score(
     .await
     .map_err(db_err)?;
 
-    let vector = match embedder {
-        Some(e) => match e.embed(vec![text.to_string()], EmbedKind::Query).await {
-            Ok(mut v) => v.pop().map(|v| (e.model().to_string(), v)),
-            Err(err) => {
-                tracing::warn!(error = %err.message, "routing embedding failed; lexical routing");
-                None
-            }
-        },
-        None => None,
-    };
     let Some((model, v)) = vector else {
         let out = lexical
             .into_iter()
@@ -496,8 +520,8 @@ async fn score(
          SELECT id, title, embedding::text FROM mine
          ORDER BY embedding::vector({dim}) <=> $2::vector({dim}), id LIMIT 10"
     )))
-    .bind(&model)
-    .bind(to_sql(&v))
+    .bind(model)
+    .bind(to_sql(v))
     .fetch_all(&mut **tx)
     .await
     .map_err(db_err)?;
@@ -506,7 +530,7 @@ async fn score(
         .map(|(id, title, emb)| Candidate {
             id,
             title,
-            score: cosine(&v, &from_sql(&emb)),
+            score: cosine(v, &from_sql(&emb)),
         })
         .collect();
     // Lexical evidence breaks ties between close vector scores.
@@ -581,6 +605,7 @@ pub async fn route(
         Some(c) => (Some(c), Decision::Recent, 1.0, false, Vec::new()),
         None => (None, Decision::New, 1.0, false, Vec::new()),
     };
+    let mut near: Vec<Near> = Vec::new();
     let ((mut chosen, mut decision, confidence, mut ask, candidates), judged) = match fixed {
         Some((c, d)) => ((Some(c), d, 1.0, false, Vec::new()), false),
         None if input.filing == Filing::Off => (alone(), false),
@@ -592,8 +617,12 @@ pub async fn route(
             match prev.filter(|(_, gap)| *gap < 5 * 60 && goes_on(&input.text, said.as_deref())) {
                 Some((p, _)) => ((Some(p), Decision::Continuation, 0.9, false, Vec::new()), false),
                 None => {
-                    let (scored, method) = score(tx, embedder, &input.text, config).await?;
+                    let vector = vector_of(embedder, &input.text).await;
+                    let (scored, method) = score(tx, vector.as_ref(), &input.text, config).await?;
                     let th = thresholds(tx, judged_by(method, embedder)).await?;
+                    if input.learn {
+                        near = corrections::near(tx, vector.as_ref(), th, &input.text, config).await?;
+                    }
                     let named: Vec<Uuid> = mentioned(&input.text, &titles).iter().map(|t| t.0).collect();
                     let (mut c, mut d, mut conf, mut ask) = decide(&scored, th, prev, input.consequential);
                     // The person wants a new one: a few words in common are not enough to join another.
@@ -603,7 +632,17 @@ pub async fn route(
                     if let [only] = named[..] {
                         (c, d, conf, ask) = (Some(only), Decision::Mention, 1.0, false);
                     }
-                    if let Some(arbiter) = arbiter.filter(|_| input.person || unsure(&scored, th, d)) {
+                    let open = unsure(&scored, th, d);
+                    // What the person did by hand, when the arbiter says nothing: a habit, or a hint where
+                    // the scores hesitate.
+                    let taught = corrections::habit(&near)
+                        .or_else(|| corrections::hint(&near).filter(|_| open))
+                        .filter(|_| d != Decision::Mention && !input.asked_new);
+                    if let Some(topic) = taught {
+                        let sure = near.first().map_or(conf, |n| n.score);
+                        (c, d, conf, ask) = (Some(topic), Decision::Learned, sure, false);
+                    }
+                    if let Some(arbiter) = arbiter.filter(|_| input.person || open) {
                         let about = match current {
                             Some(c) => Some(c),
                             None if input.person && !input.asked_new => lately(tx, input).await?,
@@ -615,10 +654,11 @@ pub async fn route(
                         };
                         let question = Question {
                             message: input.text.clone(),
-                            contenders: contenders(tx, about, &named, &scored, input.person).await?,
+                            contenders: contenders(tx, about, &near, &named, &scored, input.person).await?,
                             current: about,
                             last_answer,
                             asked_new: input.asked_new,
+                            corrections: near.clone(),
                         };
                         // Nothing to choose from: the first topic, or the first after all were archived.
                         let verdict = if question.contenders.is_empty() {
@@ -631,12 +671,16 @@ pub async fn route(
                         {
                             (c, d, conf, ask) = (chosen, decision, score, false);
                         } else if let (true, None, Some(on_screen)) = (input.person, method, current)
-                            && d != Decision::Mention
+                            && !matches!(d, Decision::Mention | Decision::Learned)
                         {
                             // No answer in time, and only words in common to judge by: "times" or "month" is no
                             // reason to leave what the person is looking at.
                             (c, d, conf, ask) = (Some(on_screen), Decision::Recent, 0.0, false);
                         }
+                    }
+                    // Named in the message: they mean that one, whatever was moved before.
+                    if c.is_some_and(|c| named.contains(&c)) {
+                        near.retain(|n| Some(n.topic) == c);
                     }
                     ((c, d, conf, ask, scored.into_iter().take(3).collect()), true)
                 }
@@ -645,10 +689,14 @@ pub async fn route(
     };
     // Where it only proposes, the request goes where it would have gone, and the person is told.
     let mut proposed = None;
-    if judged && input.filing == Filing::Propose && chosen != current {
+    // So it does with a place the person refused for something close. With nothing on screen, a topic of its
+    // own is where it goes anyway: the topic they had chosen is what is proposed.
+    let doubt = judged && corrections::refused(&near, chosen);
+    let place = chosen.or_else(|| corrections::hint(&near).filter(|_| doubt && current.is_none()));
+    if judged && (doubt || input.filing == Filing::Propose) && place != current {
         proposed = Some(Proposed {
-            context_id: chosen,
-            title: chosen
+            context_id: place,
+            title: place
                 .and_then(title_of)
                 .unwrap_or_else(|| contexts::title_from(&input.text)),
         });
@@ -702,11 +750,13 @@ pub async fn route(
         .fetch_one(&mut **tx)
         .await
         .map_err(db_err)?;
+    let learned = near.iter().any(|n| n.close && n.topic == context_id);
     Ok(Routed {
         context_id,
         title,
         from,
         proposed,
+        learned,
         decision,
         confidence,
         created,
@@ -740,7 +790,8 @@ pub async fn route_text(
     let (chosen, decision, confidence, candidates) = if hits.len() == 1 {
         (Some(hits[0].0), Decision::Mention, 1.0, Vec::new())
     } else {
-        let (scored, method) = score(tx, embedder, text, config).await?;
+        let vector = vector_of(embedder, text).await;
+        let (scored, method) = score(tx, vector.as_ref(), text, config).await?;
         let th = thresholds(tx, judged_by(method, embedder)).await?;
         let (c, d, conf, _) = decide(&scored, th, None, false);
         (c, d, conf, scored.into_iter().take(3).collect())
@@ -785,6 +836,7 @@ pub async fn route_text(
         created,
         candidates,
         ask: false,
+        learned: false,
     })
 }
 

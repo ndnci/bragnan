@@ -358,9 +358,16 @@
     "looksLike": "이것은 귀하의 다른 주제처럼 보입니다: “{title}”.",
     "looksNew": "이것은 새로운 주제처럼 보입니다.",
     "putBack": "“{title}” 아래로 다시 이동",
-    "keepApart": "자체 주제를 부여",
-    "moveThere": "거기로 이동",
-    "makeNew": "이에 대한 주제 열기"
+    "keepApart": "이 요청을 위한 새 주제 만들기",
+    "moveThere": "\"{title}\"(으)로 이동",
+    "makeNew": "이 요청을 위한 새 주제 만들기",
+    "stay": "여기에 두기",
+    "learned": "이전에 직접 비슷한 요청을 해당 주제에 분류한 적이 있습니다.",
+    "existing": "기존 주제로 이동",
+    "open_existing": "기존 주제 선택…",
+    "open_new": "새 주제 만들기…",
+    "name": "새 주제 이름",
+    "create": "만들고 이동"
   },
   "private": {
     "start": "비공개",

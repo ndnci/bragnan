@@ -1630,23 +1630,28 @@
       "looksLike": "Esto se parece a otro de tus temas: “{title}”.",
       "looksNew": "Esto parece un asunto nuevo.",
       "putBack": "Volver a ponerlo en “{title}”",
-      "keepApart": "Darle su propio tema",
-      "moveThere": "Moverlo allí",
-      "makeNew": "Abrir un tema para ello",
-      "other": "Otro tema"
+      "keepApart": "Crear un nuevo tema para esta solicitud",
+      "moveThere": "Mover a “{title}”",
+      "makeNew": "Crear un nuevo tema para esta solicitud",
+      "stay": "Dejar aquí",
+      "learned": "Ya habías puesto allí una solicitud similar."
     },
     "changeTopic": {
       "open": "Cambiar de tema",
       "title": "Cambiar de tema",
       "intro": "¿Archivada en el tema equivocado? Mueve esta solicitud y su respuesta; los mensajes siguientes irán allí.",
-      "existing": "Mover a un tema",
+      "existing": "Mover a un tema existente",
       "pick": "Elige un tema",
       "none": "No hay otro tema",
       "move": "Mover",
-      "new": "O un tema nuevo",
+      "new": "O crear un nuevo tema",
       "create": "Crear y mover",
       "done": "Movida a «{title}».",
-      "needs": "Elige primero un tema de la lista."
+      "needs": "Elige primero un tema de la lista.",
+      "open_existing": "Elegir un tema existente…",
+      "open_new": "Crear un nuevo tema…",
+      "name": "Nombre del nuevo tema",
+      "follows": "Esta solicitud y su respuesta se mueven allí, y los siguientes mensajes también irán."
     },
     "openKind": {
       "task": "Abrir la tarea",
@@ -2262,6 +2267,31 @@
       "removeTitle": "Quitar de la base de conocimiento",
       "removeConfirm": "¿Quitar «{title}» y sus versiones anteriores? Nadie en el espacio volverá a encontrarlo.",
       "removed": "Quitado de la base de conocimiento."
+    }
+  },
+  "corrections": {
+    "title": "Aprendizaje a partir de tus correcciones",
+    "about": "Cuando corriges algo manualmente, Bragnan puede aprender de ello y hacerlo bien la próxima vez. Una corrección es una pista; varias que coinciden se convierten en un hábito. Tus solicitudes privadas no le enseñan nada.",
+    "from": "De qué aprende Bragnan",
+    "all": {
+      "label": "Aprender de lo que corrijo",
+      "help": "Desactivado, Bragnan no aprende nada de tus correcciones y ya no usa lo que aprendió de ellas. Lo aprendido permanece en la lista a continuación hasta que lo elimines."
+    },
+    "topics": {
+      "label": "Los temas de mis solicitudes",
+      "help": "Mueves una solicitud a otro tema, o la dejas donde está cuando Bragnan propone otro: la próxima vez, una solicitud similar irá al tema correcto.",
+      "filingOff": "Por ahora esto no cambia nada: elegiste que las solicitudes nunca se muevan por sí solas."
+    },
+    "learned": {
+      "title": "Lo que Bragnan aprendió",
+      "none": "Nada aún. Cuando muevas una solicitud a otro tema, la verás aquí.",
+      "goes": "Va en “{title}”",
+      "not": "no en “{title}”",
+      "notNew": "no en un tema aparte",
+      "forget": "Olvidar esta corrección",
+      "forgetAll": "Olvidar todo",
+      "forgetAllConfirm": "{count, plural, one {Bragnan olvida esta corrección. Tu solicitud permanece en su tema.} other {Bragnan olvida estas {count} correcciones. Tus solicitudes permanecen en sus temas.}}",
+      "more": "Mostrar todo ({count})"
     }
   },
   "tasks": {

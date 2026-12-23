@@ -358,9 +358,16 @@
     "looksLike": "Dies ähnelt einem deiner anderen Themen: „{title}“.",
     "looksNew": "Dies scheint ein neues Thema zu sein.",
     "putBack": "Zurück unter „{title}“ legen",
-    "keepApart": "Ein eigenes Thema dafür vergeben",
-    "moveThere": "Dorthin verschieben",
-    "makeNew": "Ein Thema dafür eröffnen"
+    "keepApart": "Neues Thema für diese Anfrage erstellen",
+    "moveThere": "In „{title}“ verschieben",
+    "makeNew": "Neues Thema für diese Anfrage erstellen",
+    "stay": "Hier lassen",
+    "learned": "Du hattest dort selbst schon eine ähnliche Anfrage abgelegt.",
+    "existing": "In ein vorhandenes Thema verschieben",
+    "open_existing": "Vorhandenes Thema auswählen…",
+    "open_new": "Neues Thema erstellen…",
+    "name": "Name des neuen Themas",
+    "create": "Erstellen und verschieben"
   },
   "private": {
     "start": "Privat",

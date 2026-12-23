@@ -1630,23 +1630,28 @@
       "looksLike": "Dette ser ut som et annet av emnene dine: “{title}”.",
       "looksNew": "Dette ser ut som et nytt emne.",
       "putBack": "Sett det tilbake under “{title}”",
-      "keepApart": "Gi det et eget emne",
-      "moveThere": "Flytt det dit",
-      "makeNew": "Åpne et emne for det",
-      "other": "Et annet emne"
+      "keepApart": "Opprett et nytt emne for denne forespørselen",
+      "moveThere": "Flytt til «{title}»",
+      "makeNew": "Opprett et nytt emne for denne forespørselen",
+      "stay": "La den være her",
+      "learned": "Du har selv allerede lagt en lignende forespørsel der."
     },
     "changeTopic": {
       "open": "Bytt emne",
       "title": "Endre emne",
       "intro": "Feil emne? Flytt denne forespørselen og svaret; de neste meldingene følger med.",
-      "existing": "Flytt til et emne",
+      "existing": "Flytt til et eksisterende emne",
       "pick": "Velg et emne",
       "none": "Ingen andre emner",
       "move": "Flytt",
-      "new": "Eller et nytt emne",
+      "new": "Eller opprett et nytt emne",
       "create": "Opprett og flytt",
       "done": "Flyttet til «{title}».",
-      "needs": "Velg først et emne i listen."
+      "needs": "Velg først et emne i listen.",
+      "open_existing": "Velg et eksisterende emne…",
+      "open_new": "Opprett et nytt emne…",
+      "name": "Navn på det nye emnet",
+      "follows": "Denne forespørselen og svaret flyttes dit; de neste meldingene følger etter."
     },
     "openKind": {
       "task": "Åpne oppgaven",
@@ -2262,6 +2267,31 @@
       "removeTitle": "Fjern fra kunnskapsbasen",
       "removeConfirm": "Fjern “{title}” og dens tidligere versjoner? Ingen i rommet vil finne den lenger.",
       "removed": "Fjernet fra kunnskapsbasen."
+    }
+  },
+  "corrections": {
+    "title": "Læring fra korrigeringene dine",
+    "about": "Når du korrigerer noe manuelt, kan Bragnan lære av det og gjøre det riktig neste gang. Én korrigering er et hint; flere som samsvarer, blir en vane. Dine private forespørsler lærer den ingenting.",
+    "from": "Hva Bragnan lærer av",
+    "all": {
+      "label": "Lær av det jeg korrigerer",
+      "help": "Når den er av, lærer Bragnan ingenting av korrigeringene dine og bruker ikke lenger det den har lært av dem. Det den har lært blir stående i listen nedenfor til du fjerner det."
+    },
+    "topics": {
+      "label": "Emnene for forespørslene mine",
+      "help": "Du flytter en forespørsel til et annet emne, eller lar den være der den er når Bragnan foreslår et annet: neste gang går en lignende forespørsel til riktig emne.",
+      "filingOff": "Foreløpig endrer dette ingenting: du har valgt at forespørsler aldri flyttes av seg selv."
+    },
+    "learned": {
+      "title": "Hva Bragnan har lært",
+      "none": "Ingenting ennå. Når du flytter en forespørsel til et annet emne, vil du se det her.",
+      "goes": "Går til «{title}»",
+      "not": "ikke til «{title}»",
+      "notNew": "ikke til et eget emne",
+      "forget": "Glem denne korrigeringen",
+      "forgetAll": "Glem alt",
+      "forgetAllConfirm": "{count, plural, one {Bragnan glemmer denne korrigeringen. Forespørselen din blir værende i emnet sitt.} other {Bragnan glemmer disse {count} korrigeringene. Forespørslene dine blir værende i emnene sine.}}",
+      "more": "Vis alle {count}"
     }
   },
   "tasks": {

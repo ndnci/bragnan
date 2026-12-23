@@ -80,6 +80,8 @@ pub const CATALOG: &[Setting] = &[
     setting("language", "general", "settings.language", "Language of the app and of Bragnan's answers.", Kind::Choice { values: validate::LOCALES }),
     setting("theme", "general", "settings.theme", "Light or dark appearance, or the system's.", Kind::Choice { values: validate::THEMES }),
     setting("hologram", "general", "settings.hologram.label", "The sphere projects a small animation of what Bragnan is doing above it, while it works.", TOGGLE),
+    setting("corrections", "agent", "corrections.all.label", "What the person corrects by hand (such as moving a request to another topic) teaches Bragnan to do it right the next time. Off: nothing is learned from it, and nothing learned from it is used.", TOGGLE),
+    setting("corrections_topics", "agent", "corrections.topics.label", "The topics the person chooses for their requests teach Bragnan where the next ones go (needs corrections). The list of what was learned, where each line can be removed, is on the same screen.", TOGGLE),
     setting("timezone", "general", "settings.timezone", "Time zone for dates, reminders and quiet hours.", Kind::TimeZone),
     // Voice.
     setting("voice.read_aloud", "voice", "voice.speakReplies", "Read Bragnan's answers aloud.", TOGGLE),
@@ -245,6 +247,8 @@ impl Snapshot {
             "language" => json!(u.locale),
             "theme" => json!(u.theme),
             "hologram" => json!(u.preferences.hologram),
+            "corrections" => json!(u.preferences.corrections),
+            "corrections_topics" => json!(u.preferences.corrections_topics),
             "timezone" => json!(u.timezone),
             "voice.read_aloud" => json!(self.voice.speak_replies),
             "voice.conversation" => json!(self.voice.conversation),
@@ -368,7 +372,8 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
     let on = new.as_bool().unwrap_or_default();
     let number = new.as_f64().unwrap_or_default();
     match id {
-        "first_name" | "last_name" | "language" | "theme" | "hologram" | "timezone" => {
+        "first_name" | "last_name" | "language" | "theme" | "hologram" | "corrections"
+        | "corrections_topics" | "timezone" => {
             let mut u = ProfileUpdate::default();
             match id {
                 "first_name" => u.first_name = Some(text),
@@ -378,6 +383,18 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
                 "hologram" => {
                     u.preferences = Some(PreferencesUpdate {
                         hologram: Some(on),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "corrections" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        corrections: Some(on),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "corrections_topics" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        corrections_topics: Some(on),
                         ..PreferencesUpdate::default()
                     });
                 }

@@ -84,10 +84,15 @@ screen, the arrow of the send button has **Send as a new topic**. A question on 
 card instead of making another one.
 
 You do not have to sort anything: **each request finds its topic by itself**. With the card of your holidays open, a question
-about your car goes to the topic of your car, or opens one, and the bubble says so, with a button to put it back or to
-choose another topic. "New topic" joins a topic you already have when it is about the very same thing, and says so too.
+about your car goes to the topic of your car, or opens one, and the bubble says so, with a button to put it back, one to
+choose an existing topic and one to create a new topic. "New topic" joins a topic you already have when it is about the very same thing, and says so too.
 In **My Bragnan → Assistant**, choose to be asked first, or never to have a request moved. A pinned topic keeps what you
 write in it. ([ADR-0116](../architecture/adr/0116-topics-by-themselves.md))
+
+**Bragnan learns from what you correct.** Move a question about one of your two cats out of the topic about both, and the next
+similar one goes to the right place. One correction is a hint; several that agree become a habit. "Leave it here", when
+another topic is proposed, counts too. The list of what it learned is in **My Bragnan → Assistant**, where you remove a line,
+or turn learning off. Private requests teach it nothing. ([ADR-0134](../architecture/adr/0134-learning-from-corrections.md))
 
 A topic gets a short title by itself; ask for another one ("give this
 conversation a better title") and Bragnan renames it.

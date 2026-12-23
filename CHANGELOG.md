@@ -6,7 +6,12 @@ its Conventional Commits.
 
 ## Unreleased
 
-Nothing yet.
+### Topics
+- **Bragnan learns from the topics you choose.** Move a request to another topic, or leave it where it is when another one is
+  proposed: the next similar request goes to the right place. In **My Bragnan → Assistant**, see what it learned, remove
+  a line, or turn it off.
+- The buttons under an answer say what they do: put it back, move it to a topic by its name, **Choose an existing
+  topic…** or **Create a new topic…**. The phone app has them all too.
 
 ## 0.9.1 — 2026-12-23
 

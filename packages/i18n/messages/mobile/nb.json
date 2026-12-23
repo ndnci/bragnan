@@ -358,9 +358,16 @@
     "looksLike": "Dette ser ut som et annet av emnene dine: “{title}”.",
     "looksNew": "Dette ser ut som et nytt emne.",
     "putBack": "Sett det tilbake under “{title}”",
-    "keepApart": "Gi det et eget emne",
-    "moveThere": "Flytt det dit",
-    "makeNew": "Åpne et emne for det"
+    "keepApart": "Opprett et nytt emne for denne forespørselen",
+    "moveThere": "Flytt til «{title}»",
+    "makeNew": "Opprett et nytt emne for denne forespørselen",
+    "stay": "La den være her",
+    "learned": "Du har selv allerede lagt en lignende forespørsel der.",
+    "existing": "Flytt til et eksisterende emne",
+    "open_existing": "Velg et eksisterende emne…",
+    "open_new": "Opprett et nytt emne…",
+    "name": "Navn på det nye emnet",
+    "create": "Opprett og flytt"
   },
   "private": {
     "start": "Privat",

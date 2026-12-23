@@ -1630,23 +1630,28 @@
       "looksLike": "Bu, sizin digər mövzularınızdan birinə bənzəyir: “{title}”.",
       "looksNew": "Bu, yeni bir mövzu kimi görünür.",
       "putBack": "Onu “{title}” altına geri qoy",
-      "keepApart": "Ona öz mövzusunu ver",
-      "moveThere": "Onu ora köçür",
-      "makeNew": "Bunun üçün mövzu aç",
-      "other": "Başqa mövzu"
+      "keepApart": "Bu sorğu üçün yeni mövzu yaradın",
+      "moveThere": "“{title}” mövzusuna köçürün",
+      "makeNew": "Bu sorğu üçün yeni mövzu yaradın",
+      "stay": "Burada saxlayın",
+      "learned": "Oxşar sorğunu əvvəllər ora özünüz yerləşdirmişdiniz."
     },
     "changeTopic": {
       "open": "Mövzunu dəyiş",
       "title": "Mövzunu dəyiş",
       "intro": "Yanlış mövzu altında qeyd olunub? Bu sorğu və cavabını köçürün; sonrakı mesajlar izləyir.",
-      "existing": "Mövzuya köçür",
+      "existing": "Mövcud mövzuya köçürün",
       "pick": "Bir mövzu seç",
       "none": "Başqa mövzu yoxdur",
       "move": "Köçür",
-      "new": "Və ya yeni mövzu",
+      "new": "Və ya yeni mövzu yaradın",
       "create": "Yarat və köçür",
       "done": "“{title}” mövzusuna köçürüldü.",
-      "needs": "Əvvəlcə siyahıda bir mövzu seçin."
+      "needs": "Əvvəlcə siyahıda bir mövzu seçin.",
+      "open_existing": "Mövcud mövzu seçin…",
+      "open_new": "Yeni mövzu yaradın…",
+      "name": "Yeni mövzunun adı",
+      "follows": "Bu sorğu və cavabı ora köçürülür, növbəti mesajlar da ora gedəcək."
     },
     "openKind": {
       "task": "Tapşırığı aç",
@@ -2262,6 +2267,31 @@
       "removeTitle": "Bilik bazasından sil",
       "removeConfirm": "“{title}” və onun əvvəlki versiyalarını silmək? Kosmosda heç kəs onu artıq tapa bilməyəcək.",
       "removed": "Bilgi bazasından silindi."
+    }
+  },
+  "corrections": {
+    "title": "Düzəlişlərinizdən öyrənmə",
+    "about": "Bir şeyi əl ilə düzəltdiyiniz zaman Bragnan bundan öyrənə və növbəti dəfə düzgün edə bilər. Bir düzəliş işarədir; bir-birinə uyğun gələn bir neçə düzəliş vərdişə çevrilir. Şəxsi sorğularınız ona heç nə öyrətmir.",
+    "from": "Bragnan nədən öyrənir",
+    "all": {
+      "label": "Düzəltdiklərimdən öyrən",
+      "help": "Söndürüldükdə, Bragnan düzəlişlərinizdən heç nə öyrənmir və onlardan öyrəndiklərini artıq istifadə etmir. Öyrəndikləri aşağıdakı siyahıda siz onu silənə qədər qalır."
+    },
+    "topics": {
+      "label": "Sorğularımın mövzuları",
+      "help": "Bir sorğunu başqa mövzuya köçürürsünüz və ya Bragnan başqa bir mövzu təklif etdikdə onu olduğu yerdə buraxırsınız: növbəti dəfə oxşar sorğu düzgün mövzuya gedir.",
+      "filingOff": "Hələlik bu heç nəyi dəyişmir: sorğuların heç vaxt özbaşına köçürülməməsini seçdiniz."
+    },
+    "learned": {
+      "title": "Bragnan nə öyrənib",
+      "none": "Hələ heç nə yoxdur. Bir sorğunu başqa mövzuya köçürdükdə, onu burada görəcəksiniz.",
+      "goes": "“{title}” mövzusuna gedir",
+      "not": "“{title}” mövzusuna getmir",
+      "notNew": "ayrıca mövzuya getmir",
+      "forget": "Bu düzəlişi unut",
+      "forgetAll": "Hər şeyi unut",
+      "forgetAllConfirm": "{count, plural, one {Bragnan bu düzəlişi unudur. Sorğunuz mövzusu altında qalır.} other {Bragnan bu {count} düzəlişi unudur. Sorğularınız mövzuları altında qalır.}}",
+      "more": "Hamısını göstər ({count})"
     }
   },
   "tasks": {

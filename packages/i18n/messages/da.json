@@ -1630,23 +1630,28 @@
       "looksLike": "Det ligner et andet af dine emner: “{title}”.",
       "looksNew": "Det ligner et nyt emne.",
       "putBack": "Læg det tilbage under “{title}”",
-      "keepApart": "Giv det sit eget emne",
-      "moveThere": "Flyt det dertil",
-      "makeNew": "Opret et emne til det",
-      "other": "Et andet emne"
+      "keepApart": "Opret et nyt emne til denne anmodning",
+      "moveThere": "Flyt til “{title}”",
+      "makeNew": "Opret et nyt emne til denne anmodning",
+      "stay": "Lad det blive her",
+      "learned": "Du havde selv allerede lagt en lignende anmodning der."
     },
     "changeTopic": {
       "open": "Skift emne",
       "title": "Skift emne",
       "intro": "Placeret under det forkerte emne? Flyt denne anmodning og dens svar; de næste beskeder følger med.",
-      "existing": "Flyt til et emne",
+      "existing": "Flyt til et eksisterende emne",
       "pick": "Vælg et emne",
       "none": "Intet andet emne",
       "move": "Flyt",
-      "new": "Eller et nyt emne",
+      "new": "Eller opret et nyt emne",
       "create": "Opret og flyt",
       "done": "Flyttet til “{title}”.",
-      "needs": "Vælg først et emne på listen."
+      "needs": "Vælg først et emne på listen.",
+      "open_existing": "Vælg et eksisterende emne…",
+      "open_new": "Opret et nyt emne…",
+      "name": "Navn på det nye emne",
+      "follows": "Denne anmodning og dens svar flytter dertil; de næste beskeder følger efter."
     },
     "openKind": {
       "task": "Åbn opgaven",
@@ -2262,6 +2267,31 @@
       "removeTitle": "Fjern fra vidensbasen",
       "removeConfirm": "Fjern “{title}” og dens tidligere versioner? Ingen i rummet vil finde den længere.",
       "removed": "Fjernet fra vidensbasen."
+    }
+  },
+  "corrections": {
+    "title": "Læring fra dine rettelser",
+    "about": "Når du retter noget manuelt, kan Bragnan lære af det og gøre det rigtigt næste gang. En enkelt rettelse er et hint; flere, der stemmer overens, bliver en vane. Dine private anmodninger lærer den intet.",
+    "from": "Hvad Bragnan lærer af",
+    "all": {
+      "label": "Lær af det, jeg retter",
+      "help": "Når det er slået fra, lærer Bragnan intet af dine rettelser og bruger ikke længere det, den har lært af dem. Det, den har lært, bliver på listen nedenfor, indtil du fjerner det."
+    },
+    "topics": {
+      "label": "Emnerne for mine anmodninger",
+      "help": "Du flytter en anmodning til et andet emne, eller lader den blive, hvor den er, når Bragnan foreslår et andet: næste gang går en lignende anmodning til det rigtige emne.",
+      "filingOff": "Indtil videre ændrer dette intet: du valgte, at anmodninger aldrig flyttes af sig selv."
+    },
+    "learned": {
+      "title": "Hvad Bragnan har lært",
+      "none": "Intet endnu. Når du flytter en anmodning til et andet emne, vil du se det her.",
+      "goes": "Går til “{title}”",
+      "not": "ikke til “{title}”",
+      "notNew": "ikke til et separat emne",
+      "forget": "Glem denne rettelse",
+      "forgetAll": "Glem alt",
+      "forgetAllConfirm": "{count, plural, one {Bragnan glemmer denne rettelse. Din anmodning forbliver under sit emne.} other {Bragnan glemmer disse {count} rettelser. Dine anmodninger forbliver under deres emner.}}",
+      "more": "Vis alle {count}"
     }
   },
   "tasks": {

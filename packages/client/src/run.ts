@@ -65,6 +65,10 @@ export interface Filed {
     /** The topic it was in, for `putBack`. */
     title?: string;
   };
+  /** A proposal can be refused: the topic it stays in then. */
+  stay?: string;
+  /** The person had filed a close request there by hand (ADR-0134). */
+  learned?: boolean;
 }
 
 /** What `context.routed` says, when there is something to undo or to accept. */
@@ -74,22 +78,27 @@ function filed(p: Payload): Filed | null {
   const from = (p.from ?? {}) as Payload;
   const proposed = (p.proposed ?? {}) as Payload;
   const [there, name] = [str(proposed.context_id), str(proposed.title)];
-  if (name)
+  if (name) {
+    const stay = str(p.context_id) ?? undefined;
     return there
-      ? { title: name, what: "looksLike", action: { kind: "moveThere", to: there } }
-      : { title: name, what: "looksNew", action: { kind: "makeNew", to: { title: name } } };
+      ? { title: name, what: "looksLike", action: { kind: "moveThere", to: there }, stay }
+      : { title: name, what: "looksNew", action: { kind: "makeNew", to: { title: name } }, stay };
+  }
+  const learned = p.learned === true ? { learned: true } : {};
   const before = str(from.id);
   if (before)
     return {
       title,
       what: p.created === true ? "openedNew" : "moved",
       action: { kind: "putBack", to: before, title: str(from.title) ?? "" },
+      ...learned,
     };
   if (typeof p.apart === "string")
     return {
       title,
       what: p.asked_new === true ? "exists" : "joined",
       action: { kind: "keepApart", to: { title: p.apart || title } },
+      ...learned,
     };
   return null;
 }

@@ -1,11 +1,17 @@
-/** Where a request was filed by itself, or could be, with one button to undo or accept it (ADR-0116). */
+/**
+ * Where a request was filed by itself, or could be (ADR-0116): one button to undo or accept it, one for a topic
+ * there is and one for a new one. Each teaches where the next ones go, as saying no to a proposal does.
+ */
 import { useState } from "react";
-import { StyleSheet, View } from "react-native";
+import { StyleSheet, TextInput, View } from "react-native";
 import { useTranslations } from "use-intl";
 import type { Filed } from "@bragnan/client";
 import { unwrap } from "@bragnan/sdk";
 import { useApi } from "@/state";
 import { Button, Note } from "./kit";
+import { PickList } from "./Pick";
+import { Sheet } from "./Sheet";
+import { useTheme } from "./theme";
 
 export function TopicNote({
   runId,
@@ -22,9 +28,24 @@ export function TopicNote({
   const api = useApi();
   const [state, setState] = useState<"said" | "moving" | "over">("said");
   const [error, setError] = useState(false);
+  const [way, setWay] = useState<"existing" | "new" | null>(null);
+  const [topics, setTopics] = useState<{ value: string; label: string }[] | null>(null);
+  const [name, setName] = useState("");
+  const theme = useTheme();
   const { kind, to, title } = filed.action;
   if (state === "over") return null;
-  const move = async () => {
+  const choose = async () => {
+    setError(false);
+    try {
+      const all = await unwrap(api.GET("/api/v1/memory/contexts", { params: { query: { limit: 500 } } }));
+      setTopics(all.filter((c) => !c.merged_into).map((c) => ({ value: c.id, label: c.title })));
+      setWay("existing");
+    } catch {
+      setError(true);
+    }
+  };
+  const move = async (to: string | { title: string }) => {
+    setWay(null);
     setState("moving");
     setError(false);
     try {
@@ -43,16 +64,73 @@ export function TopicNote({
   };
   return (
     <View style={styles.note}>
-      <Note>{t(filed.what, { title: filed.title })}</Note>
+      <Note>
+        {[t(filed.what, { title: filed.title }), filed.learned && t("learned")].filter(Boolean).join(" ")}
+      </Note>
       {error && <Note tone="danger">{tc("error")}</Note>}
-      <Button
-        kind="plain"
-        label={t(kind, { title: title ?? filed.title })}
-        busy={state === "moving"}
-        onPress={() => void move()}
-      />
+      <View style={styles.ways}>
+        <Button
+          small
+          kind="plain"
+          label={t(kind, { title: title ?? filed.title })}
+          busy={state === "moving"}
+          onPress={() => void move(to)}
+        />
+        {filed.stay && (
+          <Button
+            small
+            kind="plain"
+            label={t("stay")}
+            disabled={state === "moving"}
+            onPress={() => void move(filed.stay!)}
+          />
+        )}
+        <Button
+          small
+          kind="plain"
+          label={t("open_existing")}
+          disabled={state === "moving"}
+          onPress={() => void choose()}
+        />
+        {typeof to === "string" && (
+          <Button
+            small
+            kind="plain"
+            label={t("open_new")}
+            disabled={state === "moving"}
+            onPress={() => setWay("new")}
+          />
+        )}
+      </View>
+      <Sheet
+        open={way === "existing"}
+        title={t("existing")}
+        close={tc("cancel")}
+        onClose={() => setWay(null)}
+      >
+        <PickList options={topics ?? []} chosen={[]} onPick={(id) => void move(id)} />
+      </Sheet>
+      <Sheet open={way === "new"} title={t("name")} close={tc("cancel")} onClose={() => setWay(null)}>
+        <TextInput
+          value={name}
+          onChangeText={setName}
+          maxLength={200}
+          autoFocus
+          accessibilityLabel={t("name")}
+          style={[styles.name, { color: theme.text, borderColor: theme.line }]}
+        />
+        <Button
+          label={t("create")}
+          disabled={!name.trim()}
+          onPress={() => void move({ title: name.trim() })}
+        />
+      </Sheet>
     </View>
   );
 }
 
-const styles = StyleSheet.create({ note: { alignItems: "flex-start", gap: 4 } });
+const styles = StyleSheet.create({
+  note: { alignItems: "flex-start", gap: 6 },
+  ways: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
+  name: { minHeight: 44, borderWidth: 1, borderRadius: 12, paddingHorizontal: 12, fontSize: 16 },
+});

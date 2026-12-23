@@ -358,9 +358,16 @@
     "looksLike": "This looks like another of your topics: “{title}”.",
     "looksNew": "This looks like a new subject.",
     "putBack": "Put it back under “{title}”",
-    "keepApart": "Give it a topic of its own",
-    "moveThere": "Move it there",
-    "makeNew": "Open a topic for it"
+    "keepApart": "Create a new topic for it",
+    "moveThere": "Move it to “{title}”",
+    "makeNew": "Create a new topic for it",
+    "stay": "Leave it here",
+    "learned": "You had filed a similar request there yourself.",
+    "existing": "Move to an existing topic",
+    "open_existing": "Choose an existing topic…",
+    "open_new": "Create a new topic…",
+    "name": "Name of the new topic",
+    "create": "Create and move"
   },
   "private": {
     "start": "Private",

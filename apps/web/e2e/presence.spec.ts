@@ -1458,7 +1458,7 @@ test("history: reopen a past request from the composer and move it to another to
     await expect(details.getByTestId("run-memory")).toContainText(/Topic: /i, { timeout: 30_000 });
     await details.getByRole("button", { name: "Change topic" }).click();
     const change = page.getByRole("dialog", { name: "Change topic" });
-    await change.getByRole("textbox", { name: "Or a new topic" }).fill("Weekend plans");
+    await change.getByRole("textbox", { name: "Or create a new topic" }).fill("Weekend plans");
     await change.getByRole("button", { name: "Create and move" }).click();
     await expect(details.getByTestId("run-memory")).toContainText("New topic: Weekend plans");
     await page.mouse.move(0, 0);
@@ -1504,8 +1504,25 @@ test("topics: a request about something else leaves what is on screen, and goes 
     await expect(details.getByTestId("run-memory")).toContainText("Repair the old bicycle");
   });
   await expect(note).toHaveCount(0);
-  // Whether requests move is a choice.
+  // What they moved by hand is on the list of what was learned, and can be forgotten.
   await page.goto("/account/agent");
+  const learned = page.getByTestId("corrections-learned");
+  const line = learned.getByRole("listitem").filter({ hasText: "What do my balcony herbs in summer need?" });
+  await expect(line).toContainText("Goes to “Repair the old bicycle”");
+  await expect(line).toContainText("not to “Balcony herbs in summer”");
+  await line.getByRole("button", { name: /^Forget this correction/ }).click();
+  await expect(line).toHaveCount(0);
+  // Whether it learns is a choice, for all of it and for each thing.
+  const switchAll = page.getByTestId("corrections-switch");
+  await expect(page.getByTestId("corrections-topics")).toBeChecked();
+  // The switch moves once the server has kept the choice.
+  await switchAll.click({ force: true });
+  await expect(switchAll).not.toBeChecked();
+  await expect(page.getByTestId("corrections-topics")).toBeHidden();
+  await switchAll.click({ force: true });
+  await expect(switchAll).toBeChecked();
+  await expect(page.getByTestId("corrections-topics")).toBeVisible();
+  // Whether requests move is a choice.
   const card = page.getByRole("region", { name: "Requests filed by themselves" });
   await expect(card).toContainText("Bragnan tells you");
   await page.screenshot({ path: "e2e/.results/topics-setting.png" });

@@ -1630,23 +1630,28 @@
       "looksLike": "Dies ähnelt einem deiner anderen Themen: „{title}“.",
       "looksNew": "Dies scheint ein neues Thema zu sein.",
       "putBack": "Zurück unter „{title}“ legen",
-      "keepApart": "Ein eigenes Thema dafür vergeben",
-      "moveThere": "Dorthin verschieben",
-      "makeNew": "Ein Thema dafür eröffnen",
-      "other": "Ein anderes Thema"
+      "keepApart": "Neues Thema für diese Anfrage erstellen",
+      "moveThere": "In „{title}“ verschieben",
+      "makeNew": "Neues Thema für diese Anfrage erstellen",
+      "stay": "Hier lassen",
+      "learned": "Du hattest dort selbst schon eine ähnliche Anfrage abgelegt."
     },
     "changeTopic": {
       "open": "Thema ändern",
       "title": "Thema ändern",
       "intro": "Unter dem falschen Thema abgelegt? Verschiebe diese Anfrage und ihre Antwort; die nächsten Nachrichten folgen.",
-      "existing": "In ein Thema verschieben",
+      "existing": "In ein vorhandenes Thema verschieben",
       "pick": "Thema wählen",
       "none": "Kein anderes Thema",
       "move": "Verschieben",
-      "new": "Oder ein neues Thema",
+      "new": "Oder ein neues Thema erstellen",
       "create": "Erstellen und verschieben",
       "done": "Nach „{title}“ verschoben.",
-      "needs": "Wähle zuerst ein Thema aus der Liste."
+      "needs": "Wähle zuerst ein Thema aus der Liste.",
+      "open_existing": "Vorhandenes Thema auswählen…",
+      "open_new": "Neues Thema erstellen…",
+      "name": "Name des neuen Themas",
+      "follows": "Diese Anfrage und ihre Antwort werden dorthin verschoben, und die nächsten Nachrichten kommen ebenfalls dorthin."
     },
     "openKind": {
       "task": "Aufgabe öffnen",
@@ -2262,6 +2267,31 @@
       "removeTitle": "Aus der Wissensdatenbank entfernen",
       "removeConfirm": "„{title}“ und seine früheren Versionen entfernen? Niemand im Bereich findet es dann noch.",
       "removed": "Aus der Wissensdatenbank entfernt."
+    }
+  },
+  "corrections": {
+    "title": "Lernen aus deinen Korrekturen",
+    "about": "Wenn du etwas von Hand korrigierst, kann Bragnan daraus lernen und es beim nächsten Mal richtig machen. Eine Korrektur ist ein Hinweis; mehrere, die übereinstimmen, werden zur Gewohnheit. Deine privaten Anfragen lehren es nichts.",
+    "from": "Woraus Bragnan lernt",
+    "all": {
+      "label": "Aus meinen Korrekturen lernen",
+      "help": "Wenn das ausgeschaltet ist, lernt Bragnan nichts mehr aus deinen Korrekturen und verwendet nicht mehr, was es daraus gelernt hat. Das Gelernte bleibt in der Liste unten, bis du es entfernst."
+    },
+    "topics": {
+      "label": "Die Themen meiner Anfragen",
+      "help": "Du verschiebst eine Anfrage in ein anderes Thema oder lässt sie dort, wo sie ist, wenn Bragnan ein anderes vorschlägt: Beim nächsten Mal landet eine ähnliche Anfrage im richtigen Thema.",
+      "filingOff": "Das ändert vorerst nichts: Du hast festgelegt, dass Anfragen nie von selbst verschoben werden."
+    },
+    "learned": {
+      "title": "Was Bragnan gelernt hat",
+      "none": "Noch nichts. Wenn du eine Anfrage in ein anderes Thema verschiebst, siehst du es hier.",
+      "goes": "Gehört in „{title}“",
+      "not": "nicht in „{title}“",
+      "notNew": "nicht in ein eigenes Thema",
+      "forget": "Diese Korrektur vergessen",
+      "forgetAll": "Alles vergessen",
+      "forgetAllConfirm": "{count, plural, one {Bragnan vergisst diese Korrektur. Deine Anfrage bleibt in ihrem Thema.} other {Bragnan vergisst diese {count} Korrekturen. Deine Anfragen bleiben in ihren Themen.}}",
+      "more": "Alle {count} anzeigen"
     }
   },
   "tasks": {

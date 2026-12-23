@@ -1630,23 +1630,28 @@
       "looksLike": "Bu, diğer konularınızdan birine benziyor: “{title}”.",
       "looksNew": "Bu yeni bir konu gibi görünüyor.",
       "putBack": "“{title}” altına geri koyun",
-      "keepApart": "Kendine ait bir konu verin",
-      "moveThere": "Oraya taşıyın",
-      "makeNew": "Bunun için bir konu açın",
-      "other": "Başka bir konu"
+      "keepApart": "Bu istek için yeni bir konu oluştur",
+      "moveThere": "“{title}” konusuna taşı",
+      "makeNew": "Bu istek için yeni bir konu oluştur",
+      "stay": "Burada bırak",
+      "learned": "Benzer bir isteği daha önce oraya sen taşımıştın."
     },
     "changeTopic": {
       "open": "Konuyu değiştir",
       "title": "Konuyu değiştir",
       "intro": "Yanlış konu altında mı dosyalandı? Bu isteği ve cevabını taşıyın; sonraki mesajlar takip eder.",
-      "existing": "Bir konuya taşı",
+      "existing": "Mevcut bir konuya taşı",
       "pick": "Bir konu seç",
       "none": "Başka konu yok",
       "move": "Taşı",
-      "new": "Veya yeni bir konu",
+      "new": "Veya yeni bir konu oluştur",
       "create": "Oluştur ve taşı",
       "done": "“{title}” konusuna taşındı.",
-      "needs": "Önce listeden bir konu seçin."
+      "needs": "Önce listeden bir konu seçin.",
+      "open_existing": "Mevcut bir konu seç…",
+      "open_new": "Yeni bir konu oluştur…",
+      "name": "Yeni konunun adı",
+      "follows": "Bu istek ve yanıtı oraya taşınır; sonraki mesajlar da oraya gider."
     },
     "openKind": {
       "task": "Görevi aç",
@@ -2262,6 +2267,31 @@
       "removeTitle": "Bilgi tabanından kaldır",
       "removeConfirm": "“{title}” ve önceki sürümleri kaldırılsın mı? Artık alandaki hiç kimse onu bulamayacak.",
       "removed": "Bilgi tabanından kaldırıldı."
+    }
+  },
+  "corrections": {
+    "title": "Düzeltmelerinden öğrenme",
+    "about": "Bir şeyi elle düzelttiğinde Bragnan bundan öğrenebilir ve bir dahaki sefere doğru yapabilir. Bir düzeltme bir ipucudur; birbirini tutan birkaç düzeltme alışkanlık haline gelir. Özel isteklerin ona hiçbir şey öğretmez.",
+    "from": "Bragnan neyden öğrenir",
+    "all": {
+      "label": "Düzelttiğim şeylerden öğren",
+      "help": "Kapalıyken Bragnan düzeltmelerinden hiçbir şey öğrenmez ve onlardan öğrendiklerini artık kullanmaz. Öğrendikleri, sen kaldırana kadar aşağıdaki listede kalır."
+    },
+    "topics": {
+      "label": "İsteklerimin konuları",
+      "help": "Bir isteği başka bir konuya taşırsın veya Bragnan başka bir konu önerdiğinde olduğu yerde bırakırsın: bir dahaki sefere benzer bir istek doğru konuya gider.",
+      "filingOff": "Şimdilik bu hiçbir şeyi değiştirmez: isteklerin asla kendi kendine taşınmamasını seçtin."
+    },
+    "learned": {
+      "title": "Bragnan'ın öğrendikleri",
+      "none": "Henüz bir şey yok. Bir isteği başka bir konuya taşıdığında burada göreceksin.",
+      "goes": "“{title}” konusuna gider",
+      "not": "“{title}” konusuna gitmez",
+      "notNew": "ayrı bir konuya gitmez",
+      "forget": "Bu düzeltmeyi unut",
+      "forgetAll": "Hepsini unut",
+      "forgetAllConfirm": "{count, plural, one {Bragnan bu düzeltmeyi unutur. İsteğin konusu altında kalır.} other {Bragnan bu {count} düzeltmeyi unutur. İsteklerin konuları altında kalır.}}",
+      "more": "Tümünü göster ({count})"
     }
   },
   "tasks": {

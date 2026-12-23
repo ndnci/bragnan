@@ -4100,6 +4100,27 @@ export function useFiling() {
   });
 }
 
+/** The requests filed by hand, which teach where the next ones go (ADR-0134); the latest first. */
+export type TopicCorrection = Schemas["TopicCorrection"];
+export function useCorrections() {
+  return useQuery({
+    queryKey: [...memoryKeys.all, "corrections"],
+    queryFn: () => unwrap(api.GET("/api/v1/memory/corrections")),
+  });
+}
+
+/** Forgets one of them, or all of them with `null`. */
+export function useForgetCorrections() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (id: string | null) => {
+      if (id) await unwrap(api.DELETE("/api/v1/memory/corrections/{id}", { params: { path: { id } } }));
+      else await unwrap(api.DELETE("/api/v1/memory/corrections"));
+    },
+    onSettled: () => qc.invalidateQueries({ queryKey: [...memoryKeys.all, "corrections"] }),
+  });
+}
+
 export function useSkillLearning() {
   return useQuery({
     queryKey: [...skillsKey, "learning"],

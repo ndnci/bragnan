@@ -1630,23 +1630,28 @@
       "looksLike": "Dit lijkt op een ander onderwerp van jou: “{title}”.",
       "looksNew": "Dit lijkt een nieuw onderwerp.",
       "putBack": "Zet het terug onder “{title}”",
-      "keepApart": "Geef het een eigen onderwerp",
-      "moveThere": "Verplaats het daarheen",
-      "makeNew": "Open er een onderwerp voor",
-      "other": "Een ander onderwerp"
+      "keepApart": "Nieuw topic maken voor dit verzoek",
+      "moveThere": "Verplaatsen naar “{title}”",
+      "makeNew": "Nieuw topic maken voor dit verzoek",
+      "stay": "Hier laten",
+      "learned": "Je had daar zelf al een soortgelijk verzoek geplaatst."
     },
     "changeTopic": {
       "open": "Onderwerp wijzigen",
       "title": "Onderwerp wijzigen",
       "intro": "Verkeerd onderwerp? Verplaats deze aanvraag en het antwoord; de volgende berichten volgen.",
-      "existing": "Verplaats naar een onderwerp",
+      "existing": "Verplaatsen naar een bestaand topic",
       "pick": "Kies een onderwerp",
       "none": "Geen ander onderwerp",
       "move": "Verplaats",
-      "new": "Of een nieuw onderwerp",
+      "new": "Of een nieuw topic maken",
       "create": "Aanmaken en verplaatsen",
       "done": "Verplaatst naar “{title}”.",
-      "needs": "Kies eerst een onderwerp uit de lijst."
+      "needs": "Kies eerst een onderwerp uit de lijst.",
+      "open_existing": "Bestaand topic kiezen…",
+      "open_new": "Nieuw topic maken…",
+      "name": "Naam van het nieuwe topic",
+      "follows": "Dit verzoek en het antwoord worden daarheen verplaatst, en de volgende berichten komen daar ook."
     },
     "openKind": {
       "task": "Open de taak",
@@ -2262,6 +2267,31 @@
       "removeTitle": "Verwijderen uit de kennisbank",
       "removeConfirm": "Verwijder “{title}” en de eerdere versies ervan? Niemand in de ruimte zal het nog vinden.",
       "removed": "Verwijderd uit de kennisbank."
+    }
+  },
+  "corrections": {
+    "title": "Leren van je correcties",
+    "about": "Wanneer je iets met de hand corrigeert, kan Bragnan daarvan leren en het de volgende keer goed doen. Eén correctie is een aanwijzing; meerdere die overeenkomen worden een gewoonte. Van je privéverzoeken leert het niets.",
+    "from": "Waar Bragnan van leert",
+    "all": {
+      "label": "Leren van wat ik corrigeer",
+      "help": "Als dit uitstaat, leert Bragnan niets meer van je correcties en gebruikt het niet meer wat het ervan heeft geleerd. Wat het heeft geleerd, blijft in de lijst hieronder staan totdat je het verwijdert."
+    },
+    "topics": {
+      "label": "De topics van mijn verzoeken",
+      "help": "Je verplaatst een verzoek naar een ander topic, of laat het waar het is wanneer Bragnan een ander voorstelt: de volgende keer gaat een soortgelijk verzoek naar het juiste topic.",
+      "filingOff": "Voor nu verandert dit niets: je hebt gekozen dat verzoeken nooit vanzelf worden verplaatst."
+    },
+    "learned": {
+      "title": "Wat Bragnan heeft geleerd",
+      "none": "Nog niets. Wanneer je een verzoek naar een ander topic verplaatst, zie je het hier.",
+      "goes": "Hoort in “{title}”",
+      "not": "niet in “{title}”",
+      "notNew": "niet in een apart topic",
+      "forget": "Deze correctie vergeten",
+      "forgetAll": "Alles vergeten",
+      "forgetAllConfirm": "{count, plural, one {Bragnan vergeet deze correctie. Je verzoek blijft in zijn topic.} other {Bragnan vergeet deze {count} correcties. Je verzoeken blijven in hun topics.}}",
+      "more": "Alles tonen ({count})"
     }
   },
   "tasks": {

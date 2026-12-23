@@ -450,6 +450,7 @@ pub async fn merge(tx: &mut Tx, scope: Scope, from: Uuid, into: Uuid) -> Result<
             .await
             .map_err(db_err)?;
     }
+    crate::corrections::merged(tx, from, into).await?;
     sqlx::query(
         "UPDATE contexts SET merged_into = $2, message_count = 0, keywords = '', archived_at = now(), updated_at = now()
          WHERE id = $1",

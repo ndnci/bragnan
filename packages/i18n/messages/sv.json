@@ -1630,23 +1630,28 @@
       "looksLike": "Det här ser ut som ett annat av dina ämnen: “{title}”.",
       "looksNew": "Det här ser ut som ett nytt ämne.",
       "putBack": "Lägg tillbaka det under “{title}”",
-      "keepApart": "Ge det ett eget ämne",
-      "moveThere": "Flytta det dit",
-      "makeNew": "Öppna ett ämne för det",
-      "other": "Ett annat ämne"
+      "keepApart": "Skapa ett nytt ämne för denna begäran",
+      "moveThere": "Flytta till “{title}”",
+      "makeNew": "Skapa ett nytt ämne för denna begäran",
+      "stay": "Låt den vara här",
+      "learned": "Du har själv redan lagt en liknande begäran där."
     },
     "changeTopic": {
       "open": "Byt ämne",
       "title": "Ändra ämne",
       "intro": "Hamnade under fel ämne? Flytta denna förfrågan och dess svar; nästa meddelanden följer med.",
-      "existing": "Flytta till ett ämne",
+      "existing": "Flytta till ett befintligt ämne",
       "pick": "Välj ett ämne",
       "none": "Inget annat ämne",
       "move": "Flytta",
-      "new": "Eller ett nytt ämne",
+      "new": "Eller skapa ett nytt ämne",
       "create": "Skapa och flytta",
       "done": "Flyttad till “{title}”.",
-      "needs": "Välj först ett ämne i listan."
+      "needs": "Välj först ett ämne i listan.",
+      "open_existing": "Välj ett befintligt ämne…",
+      "open_new": "Skapa ett nytt ämne…",
+      "name": "Namn på det nya ämnet",
+      "follows": "Denna begäran och dess svar flyttas dit, och nästa meddelanden hamnar också där."
     },
     "openKind": {
       "task": "Öppna uppgiften",
@@ -2262,6 +2267,31 @@
       "removeTitle": "Ta bort från kunskapsbasen",
       "removeConfirm": "Ta bort “{title}” och dess tidigare versioner? Ingen i rummet kommer att hitta det längre.",
       "removed": "Borttagen från kunskapsbasen."
+    }
+  },
+  "corrections": {
+    "title": "Lärande av dina rättelser",
+    "about": "När du rättar något manuellt kan Bragnan lära sig av det och göra rätt nästa gång. En rättelse är en ledtråd; flera som stämmer överens blir en vana. Dina privata begäranden lär den ingenting.",
+    "from": "Vad Bragnan lär sig av",
+    "all": {
+      "label": "Lär av det jag rättar",
+      "help": "När detta är avstängt lär sig Bragnan ingenting av dina rättelser och använder inte längre det den har lärt sig av dem. Det den har lärt sig finns kvar i listan nedan tills du tar bort det."
+    },
+    "topics": {
+      "label": "Ämnena för mina begäranden",
+      "help": "Du flyttar en begäran till ett annat ämne, eller lämnar den där den är när Bragnan föreslår ett annat: nästa gång hamnar en liknande begäran i rätt ämne.",
+      "filingOff": "Just nu ändrar detta ingenting: du har valt att begäranden aldrig flyttas av sig själva."
+    },
+    "learned": {
+      "title": "Vad Bragnan har lärt sig",
+      "none": "Inget än. När du flyttar en begäran till ett annat ämne kommer du att se det här.",
+      "goes": "Går till “{title}”",
+      "not": "inte till “{title}”",
+      "notNew": "inte till ett eget ämne",
+      "forget": "Glöm denna rättelse",
+      "forgetAll": "Glöm allt",
+      "forgetAllConfirm": "{count, plural, one {Bragnan glömmer denna rättelse. Din begäran stannar i sitt ämne.} other {Bragnan glömmer dessa {count} rättelser. Dina begäranden stannar i sina ämnen.}}",
+      "more": "Visa alla {count}"
     }
   },
   "tasks": {

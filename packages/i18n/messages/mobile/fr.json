@@ -358,9 +358,16 @@
     "looksLike": "Cela ressemble à un autre de vos sujets : « {title} ».",
     "looksNew": "Cela semble être un nouveau sujet.",
     "putBack": "Remettre sous « {title} »",
-    "keepApart": "Lui donner son propre sujet",
-    "moveThere": "Déplacer là-bas",
-    "makeNew": "Ouvrir un sujet pour cela"
+    "keepApart": "Créer un nouveau sujet pour cette demande",
+    "moveThere": "Déplacer vers « {title} »",
+    "makeNew": "Créer un nouveau sujet pour cette demande",
+    "stay": "Laisser ici",
+    "learned": "Vous y aviez déjà classé vous-même une demande similaire.",
+    "existing": "Déplacer vers un sujet existant",
+    "open_existing": "Choisir un sujet existant…",
+    "open_new": "Créer un nouveau sujet…",
+    "name": "Nom du nouveau sujet",
+    "create": "Créer et déplacer"
   },
   "private": {
     "start": "Privé",

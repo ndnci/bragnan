@@ -18,6 +18,7 @@ use bragnan_core::Error;
 use bragnan_core::error::ErrorKind;
 use bragnan_db::{Tx, db_err, sqlx};
 use bragnan_memory::contexts::{self, Context, ContextEvent, ContextMessage, ContextPatch};
+use bragnan_memory::corrections::{self, Correction};
 use bragnan_memory::export::{self, Export, ImportReport};
 use bragnan_memory::forget::{self, Forgotten};
 use bragnan_memory::graph::{self, Entity, EntityPatch, EntityRef, Graph, GraphQuery, Relation};
@@ -477,6 +478,46 @@ pub async fn filing(State(state): State<AppState>, Authed(ctx): Authed) -> ApiRe
         instance: state.cfg.topics,
         mode,
     }))
+}
+
+#[utoipa::path(get, operation_id = "listTopicCorrections", path = "/api/v1/memory/corrections", tag = "memory",
+    responses((status = 200, body = Vec<Correction>), (status = 401, body = Problem)))]
+/// The requests they filed by hand, which teach where the next ones go; the latest first.
+pub async fn corrections(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+) -> ApiResult<Json<Vec<Correction>>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let list = corrections::list(&mut tx).await?;
+    commit(tx).await?;
+    Ok(Json(list))
+}
+
+#[utoipa::path(delete, operation_id = "forgetTopicCorrection", path = "/api/v1/memory/corrections/{id}", tag = "memory",
+    params(("id" = Uuid, Path)),
+    responses((status = 204), (status = 401, body = Problem), (status = 404, body = Problem)))]
+/// Forgets one: the request stays under its topic.
+pub async fn forget_correction(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+) -> ApiResult<StatusCode> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    if corrections::forget(&mut tx, Some(id)).await? == 0 {
+        return Err(Error::not_found().into());
+    }
+    commit(tx).await?;
+    Ok(StatusCode::NO_CONTENT)
+}
+
+#[utoipa::path(delete, operation_id = "forgetTopicCorrections", path = "/api/v1/memory/corrections", tag = "memory",
+    responses((status = 204), (status = 401, body = Problem)))]
+/// Forgets all of them: the requests stay under their topics.
+pub async fn forget_corrections(State(state): State<AppState>, Authed(ctx): Authed) -> ApiResult<StatusCode> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    corrections::forget(&mut tx, None).await?;
+    commit(tx).await?;
+    Ok(StatusCode::NO_CONTENT)
 }
 
 #[utoipa::path(get, operation_id = "listContexts", path = "/api/v1/memory/contexts", tag = "memory",

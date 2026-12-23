@@ -4930,6 +4930,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/memory/corrections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The requests they filed by hand, which teach where the next ones go; the latest first. */
+        get: operations["listTopicCorrections"];
+        put?: never;
+        post?: never;
+        /** Forgets all of them: the requests stay under their topics. */
+        delete: operations["forgetTopicCorrections"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/corrections/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Forgets one: the request stays under its topic. */
+        delete: operations["forgetTopicCorrection"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/memory/entities": {
         parameters: {
             query?: never;
@@ -14158,6 +14193,10 @@ export interface components {
              *     everybody (`GET /private-requests` says so).
              */
             cards_private: boolean;
+            /** @description What they correct by hand teaches their assistant; `false` turns off all the ones below. */
+            corrections: boolean;
+            /** @description The requests they file under a topic themselves teach it. */
+            corrections_topics: boolean;
             /** @description The sphere projects what the assistant is doing, above it. */
             hologram: boolean;
             /**
@@ -16491,6 +16530,25 @@ export interface components {
             instance_halted: boolean;
             tools: components["schemas"]["ToolDto"][];
         };
+        /** @description One correction, as its owner sees it. */
+        TopicCorrection: {
+            /**
+             * Format: uuid
+             * @description The topic they want for it.
+             */
+            context_id: string;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: uuid */
+            id: string;
+            /** @description They refused a topic of its own for it. */
+            refused_new: boolean;
+            /** @description The topic they refused for it, while it exists. */
+            refused_title?: string | null;
+            /** @description The start of the request. */
+            request: string;
+            title: string;
+        };
         TopicFiling: {
             /**
              * @description Whether requests are filed under topics by themselves for who chose nothing: `auto`, `propose` or
@@ -16794,6 +16852,8 @@ export interface components {
             cards_hours?: number | null;
             cards_open?: boolean | null;
             cards_private?: boolean | null;
+            corrections?: boolean | null;
+            corrections_topics?: boolean | null;
             hologram?: boolean | null;
             /** @description `instance`, `propose` or `off`. */
             learning?: string | null;
@@ -30097,6 +30157,93 @@ export interface operations {
                 };
             };
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listTopicCorrections: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TopicCorrection"][];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    forgetTopicCorrections: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    forgetTopicCorrection: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

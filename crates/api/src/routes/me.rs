@@ -70,6 +70,10 @@ pub struct PreferencesDto {
     /// Whether requests are filed under topics by themselves: `instance` (as the instance does), `auto`,
     /// `propose` or `off`.
     pub topics: String,
+    /// What they correct by hand teaches their assistant; `false` turns off all the ones below.
+    pub corrections: bool,
+    /// The requests they file under a topic themselves teach it.
+    pub corrections_topics: bool,
 }
 
 /// What shows a person: their picture, else a drawn avatar, else their initials (neither set).
@@ -150,6 +154,8 @@ impl From<Me> for MeDto {
                     hologram: m.user.preferences.hologram,
                     learning: m.user.preferences.learning,
                     topics: m.user.preferences.topics,
+                    corrections: m.user.preferences.corrections,
+                    corrections_topics: m.user.preferences.corrections_topics,
                 },
                 avatar,
             },
@@ -229,6 +235,8 @@ pub struct UpdatePreferencesRequest {
     /// `instance`, `propose` or `off`.
     pub learning: Option<String>,
     pub topics: Option<String>,
+    pub corrections: Option<bool>,
+    pub corrections_topics: Option<bool>,
 }
 
 #[utoipa::path(patch, path = "/api/v1/me", tag = "profile", request_body = UpdateMeRequest,
@@ -257,6 +265,8 @@ pub async fn update_me(
                 hologram: p.hologram,
                 learning: p.learning,
                 topics: p.topics,
+                corrections: p.corrections,
+                corrections_topics: p.corrections_topics,
             }),
         },
     )

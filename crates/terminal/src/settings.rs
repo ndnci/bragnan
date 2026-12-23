@@ -27,6 +27,16 @@ const MINE: &[(&str, &str, &str)] = &[
         "requests filed by themselves: instance, auto, propose or off",
     ),
     (
+        "corrections",
+        "preferences.corrections",
+        "what you correct by hand teaches your assistant: true or false",
+    ),
+    (
+        "corrections-topics",
+        "preferences.corrections_topics",
+        "the topics you choose for your requests teach it: true or false",
+    ),
+    (
         "cards-hours",
         "preferences.cards_hours",
         "hours the card of a finished request stays; 0: for good",

@@ -157,7 +157,7 @@ async fn full_web_and_mobile_flow() {
     assert_eq!(b["user"]["theme"], "dark");
     assert_eq!(
         b["user"]["preferences"],
-        json!({ "steps_open": false, "cards_open": true, "cards_hours": 0, "cards_private": true, "hologram": true, "learning": "instance", "topics": "instance" })
+        json!({ "steps_open": false, "cards_open": true, "cards_hours": 0, "cards_private": true, "hologram": true, "learning": "instance", "topics": "instance", "corrections": true, "corrections_topics": true })
     );
 
     // The two names, and the whole one from a client that does not know them (ADR-0120).
@@ -253,7 +253,7 @@ async fn full_web_and_mobile_flow() {
         if status == StatusCode::OK {
             assert_eq!(
                 b["user"]["preferences"],
-                json!({ "steps_open": false, "cards_open": false, "cards_hours": 72, "cards_private": true, "hologram": true, "learning": "instance", "topics": "instance" })
+                json!({ "steps_open": false, "cards_open": false, "cards_hours": 72, "cards_private": true, "hologram": true, "learning": "instance", "topics": "instance", "corrections": true, "corrections_topics": true })
             );
         } else {
             assert_eq!(b["fields"][0]["field"], "cards_hours", "{b}");

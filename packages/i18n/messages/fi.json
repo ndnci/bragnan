@@ -1630,23 +1630,28 @@
       "looksLike": "Tämä näyttää toiselta aiheeltasi: “{title}”.",
       "looksNew": "Tämä näyttää uudelta aiheelta.",
       "putBack": "Palauta se “{title}” alle",
-      "keepApart": "Anna sille oma aihe",
-      "moveThere": "Siirrä se sinne",
-      "makeNew": "Avaa sille aihe",
-      "other": "Toinen aihe"
+      "keepApart": "Luo uusi aihe tälle pyynnölle",
+      "moveThere": "Siirrä aiheeseen “{title}”",
+      "makeNew": "Luo uusi aihe tälle pyynnölle",
+      "stay": "Jätä tähän",
+      "learned": "Olet itse jo siirtänyt samankaltaisen pyynnön sinne."
     },
     "changeTopic": {
       "open": "Vaihda aihe",
       "title": "Vaihda aihetta",
       "intro": "Merkitty väärän aiheen alle? Siirrä tämä pyyntö ja sen vastaus; seuraavat viestit seuraavat perässä.",
-      "existing": "Siirrä aiheeseen",
+      "existing": "Siirrä olemassa olevaan aiheeseen",
       "pick": "Valitse aihe",
       "none": "Ei muuta aihetta",
       "move": "Siirrä",
-      "new": "Tai uusi aihe",
+      "new": "Tai luo uusi aihe",
       "create": "Luo ja siirrä",
       "done": "Siirretty aiheeseen “{title}”.",
-      "needs": "Valitse ensin aihe listasta."
+      "needs": "Valitse ensin aihe listasta.",
+      "open_existing": "Valitse olemassa oleva aihe…",
+      "open_new": "Luo uusi aihe…",
+      "name": "Uuden aiheen nimi",
+      "follows": "Tämä pyyntö ja sen vastaus siirtyvät sinne, ja myös seuraavat viestit menevät sinne."
     },
     "openKind": {
       "task": "Avaa tehtävä",
@@ -2262,6 +2267,31 @@
       "removeTitle": "Poista tietopohjasta",
       "removeConfirm": "Poistetaanko “{title}” ja sen aikaisemmat versiot? Kukaan tilassa ei enää löydä sitä.",
       "removed": "Poistettu tietokannasta."
+    }
+  },
+  "corrections": {
+    "title": "Oppiminen korjauksistasi",
+    "about": "Kun korjaat jotain käsin, Bragnan voi oppia siitä ja tehdä sen oikein seuraavalla kerralla. Yksi korjaus on vihje; useampi samanlainen muodostaa tavan. Yksityiset pyyntösi eivät opeta sille mitään.",
+    "from": "Mistä Bragnan oppii",
+    "all": {
+      "label": "Opi korjauksistani",
+      "help": "Kun tämä on pois päältä, Bragnan ei opi mitään korjauksistasi eikä enää käytä niistä oppimaansa. Se, mitä se oppi, pysyy alla olevassa listassa, kunnes poistat sen."
+    },
+    "topics": {
+      "label": "Pyyntöjeni aiheet",
+      "help": "Siirrät pyynnön toiseen aiheeseen tai jätät sen paikoilleen, kun Bragnan ehdottaa toista: seuraavalla kerralla samankaltainen pyyntö menee oikeaan aiheeseen.",
+      "filingOff": "Tämä ei muuta mitään toistaiseksi: olet valinnut, ettei pyyntöjä siirretä koskaan itsestään."
+    },
+    "learned": {
+      "title": "Mitä Bragnan on oppinut",
+      "none": "Ei vielä mitään. Kun siirrät pyynnön toiseen aiheeseen, näet sen täällä.",
+      "goes": "Kuuluu aiheeseen “{title}”",
+      "not": "ei aiheeseen “{title}”",
+      "notNew": "ei erilliseen aiheeseen",
+      "forget": "Unohda tämä korjaus",
+      "forgetAll": "Unohda kaikki",
+      "forgetAllConfirm": "{count, plural, one {Bragnan unohtaa tämän korjauksen. Pyyntösi pysyy aiheessaan.} other {Bragnan unohtaa nämä {count} korjausta. Pyyntösi pysyvät aiheissaan.}}",
+      "more": "Näytä kaikki {count}"
     }
   },
   "tasks": {

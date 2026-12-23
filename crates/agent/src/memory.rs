@@ -557,6 +557,7 @@ async fn try_recall(
         } else {
             Filing::Auto
         };
+        let learn = learns(&mut tx).await?;
         let r = router::route(
             &mut tx,
             scope,
@@ -571,6 +572,7 @@ async fn try_recall(
                 asked_new: asked_new && person,
                 person,
                 filing,
+                learn,
                 consequential: consequential(&text),
             },
         )
@@ -607,6 +609,7 @@ async fn try_recall(
                 "candidates": r.candidates,
                 "from": r.from,
                 "proposed": r.proposed,
+                "learned": r.learned,
                 // It joined a topic by itself: this is the title of one of its own, if that was wrong.
                 "apart": (person && !r.created && r.from.is_none()
                     && !matches!(r.decision, Decision::Explicit | Decision::Pinned | Decision::Continuation | Decision::Recent))
@@ -744,6 +747,44 @@ pub async fn filing(tx: &mut Tx, instance: Filing) -> Result<Filing, Error> {
     Ok(Filing::parse(&wish).unwrap_or(instance))
 }
 
+/// Whether the topics this person chooses by hand teach the router (ADR-0134).
+pub async fn learns(tx: &mut Tx) -> Result<bool, Error> {
+    let p = bragnan_identity::profile::preferences(tx).await?;
+    Ok(p.corrections && p.corrections_topics)
+}
+
+/// What the person said no to by filing a request under `chosen`; `None` when they changed nothing.
+/// Staying where it is counts when another place was proposed.
+async fn refused(
+    tx: &mut Tx,
+    run: &Run,
+    chosen: Uuid,
+) -> Result<Option<Option<bragnan_memory::corrections::Refused>>, Error> {
+    use bragnan_memory::corrections::Refused;
+    let said: Option<serde_json::Value> = sqlx::query_scalar(
+        "SELECT payload FROM run_events WHERE run_id = $1 AND type = 'context.routed' ORDER BY seq DESC LIMIT 1",
+    )
+    .bind(run.id)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    let said = said.unwrap_or_default();
+    if run.context_id == Some(chosen) {
+        let proposed = &said["proposed"];
+        if proposed.is_null() {
+            return Ok(None);
+        }
+        let there = proposed["context_id"].as_str().and_then(|id| id.parse().ok());
+        return Ok(Some(Some(there.map_or(Refused::New, Refused::Topic))));
+    }
+    // A topic opened for it alone goes away with it: what they refused is a topic of its own.
+    let opened = said["created"] == true && said["decision"] != "user";
+    Ok(Some(match run.context_id {
+        Some(_) if opened => Some(Refused::New),
+        left => left.map(Refused::Topic),
+    }))
+}
+
 /// Where the person moves an exchange the router filed under the wrong topic.
 pub enum Refile {
     /// One of the person's topics.
@@ -796,6 +837,12 @@ pub async fn refile(tx: &mut Tx, scope: Scope, run_id: Uuid, to: Refile) -> Resu
             (c.id, true)
         }
     };
+    let lesson = if learns(tx).await? {
+        refused(tx, &run, context_id).await?
+    } else {
+        bragnan_memory::corrections::outdated(tx, message_id, context_id).await?;
+        None
+    };
     let ids: Vec<Uuid> =
         sqlx::query_scalar("SELECT id FROM messages WHERE id = $1 OR run_id = $2 ORDER BY created_at")
             .bind(message_id)
@@ -813,6 +860,9 @@ pub async fn refile(tx: &mut Tx, scope: Scope, run_id: Uuid, to: Refile) -> Resu
             json!({ "correction": true, "run_id": run_id }),
         )
         .await?;
+    }
+    if let Some(no) = lesson {
+        bragnan_memory::corrections::learn(tx, scope, message_id, context_id, no).await?;
     }
     // What was learned from it goes with it.
     sqlx::query(

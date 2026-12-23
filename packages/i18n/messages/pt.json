@@ -1630,23 +1630,28 @@
       "looksLike": "Isso parece outro dos seus tópicos: “{title}”.",
       "looksNew": "Isso parece um novo assunto.",
       "putBack": "Coloque de volta em “{title}”",
-      "keepApart": "Dê a ele um tópico próprio",
-      "moveThere": "Mova para lá",
-      "makeNew": "Abra um tópico para isso",
-      "other": "Outro tópico"
+      "keepApart": "Criar um novo tópico para esta solicitação",
+      "moveThere": "Mover para “{title}”",
+      "makeNew": "Criar um novo tópico para esta solicitação",
+      "stay": "Deixar aqui",
+      "learned": "Já tinha colocado lá uma solicitação semelhante."
     },
     "changeTopic": {
       "open": "Mudar tópico",
       "title": "Alterar tópico",
       "intro": "Arquivado no tópico errado? Mova esta solicitação e sua resposta; as próximas mensagens seguirão.",
-      "existing": "Mover para um tópico",
+      "existing": "Mover para um tópico existente",
       "pick": "Escolher um tópico",
       "none": "Nenhum outro tópico",
       "move": "Mover",
-      "new": "Ou um novo tópico",
+      "new": "Ou criar um novo tópico",
       "create": "Criar e mover",
       "done": "Movido para “{title}”.",
-      "needs": "Escolha um tópico na lista primeiro."
+      "needs": "Escolha um tópico na lista primeiro.",
+      "open_existing": "Escolher um tópico existente…",
+      "open_new": "Criar um novo tópico…",
+      "name": "Nome do novo tópico",
+      "follows": "Esta solicitação e a sua resposta são movidas para lá, e as próximas mensagens também irão para lá."
     },
     "openKind": {
       "task": "Abrir a tarefa",
@@ -2262,6 +2267,31 @@
       "removeTitle": "Remover da base de conhecimento",
       "removeConfirm": "Remover “{title}” e as suas versões anteriores? Ninguém no espaço o encontrará mais.",
       "removed": "Removido da base de conhecimento."
+    }
+  },
+  "corrections": {
+    "title": "Aprendizagem com as suas correções",
+    "about": "Quando corrige algo à mão, o Bragnan pode aprender com isso e acertar da próxima vez. Uma correção é uma pista; várias que coincidem tornam-se um hábito. As suas solicitações privadas não lhe ensinam nada.",
+    "from": "Com o que o Bragnan aprende",
+    "all": {
+      "label": "Aprender com o que corrijo",
+      "help": "Se desativar esta opção, o Bragnan deixa de aprender com as suas correções e de usar o que aprendeu com elas. O que aprendeu permanece na lista abaixo até que o remova."
+    },
+    "topics": {
+      "label": "Os tópicos das minhas solicitações",
+      "help": "Move uma solicitação para outro tópico, ou deixa-a onde está quando o Bragnan propõe outro: da próxima vez, uma solicitação semelhante vai para o tópico certo.",
+      "filingOff": "Por enquanto isto não muda nada: escolheu que as solicitações nunca sejam movidas sozinhas."
+    },
+    "learned": {
+      "title": "O que o Bragnan aprendeu",
+      "none": "Ainda nada. Quando mover uma solicitação para outro tópico, verá isso aqui.",
+      "goes": "Vai em “{title}”",
+      "not": "não em “{title}”",
+      "notNew": "não num tópico à parte",
+      "forget": "Esquecer esta correção",
+      "forgetAll": "Esquecer tudo",
+      "forgetAllConfirm": "{count, plural, one {O Bragnan esquece esta correção. A sua solicitação permanece no seu tópico.} other {O Bragnan esquece estas {count} correções. As suas solicitações permanecem nos seus tópicos.}}",
+      "more": "Mostrar tudo ({count})"
     }
   },
   "tasks": {

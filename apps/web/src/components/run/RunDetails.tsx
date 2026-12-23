@@ -9,7 +9,8 @@ import {
   IconCoins,
   IconCpu,
   IconFeather,
-  IconFolder,
+  IconFolderPlus,
+  IconFolders,
   IconPhoto,
   IconShieldQuestion,
   IconX,
@@ -340,15 +341,13 @@ function MemoryLine({ view, runId }: { view: RunView; runId: string }) {
 export function ChangeTopic({
   runId,
   current,
-  label,
-  light = false,
+  way,
   onMoved,
 }: {
   runId: string;
   current: string;
-  label?: string;
-  /** Beside another button, of the same kind. */
-  light?: boolean;
+  /** Only a topic there is, or only a new one: a button for each, beside the answer. */
+  way?: "existing" | "new";
   onMoved: (c: { context_id: string; title: string; created: boolean }) => void;
 }) {
   const t = useTranslations("run.changeTopic");
@@ -375,64 +374,69 @@ export function ChangeTopic({
         onError: notify.error,
       },
     );
+  const Icon = way === "new" ? IconFolderPlus : IconFolders;
   return (
     <Popover opened={opened} onChange={setOpened} position="bottom-end" width={300} shadow="md" trapFocus>
       <Popover.Target>
         <Button
           size="compact-xs"
-          variant={light ? "light" : "subtle"}
+          variant="subtle"
           color="gray"
-          leftSection={light ? <IconFolder size={13} aria-hidden="true" /> : undefined}
+          leftSection={way && <Icon size={13} aria-hidden="true" />}
           onClick={() => setOpened((o) => !o)}
         >
-          {label ?? t("open")}
+          {t(way ? `open_${way}` : "open")}
         </Button>
       </Popover.Target>
       <Popover.Dropdown aria-label={t("title")}>
         <div className="flex flex-col gap-3">
-          <p className="m-0 text-xs text-muted">{t("intro")}</p>
-          <div className="flex items-end gap-2">
-            <Select
-              className="flex-1"
-              size="xs"
-              label={t("existing")}
-              placeholder={t("pick")}
-              data={options}
-              value={target}
-              onChange={setTarget}
-              nothingFoundMessage={t("none")}
-              comboboxProps={{ withinPortal: false }}
-            />
-            <DisabledReason reason={target ? null : t("needs")}>
-              <Button
+          <p className="m-0 text-xs text-muted">{t(way ? "follows" : "intro")}</p>
+          {way !== "new" && (
+            <div className="flex items-end gap-2">
+              <Select
+                className="flex-1"
                 size="xs"
-                disabled={!target}
-                loading={move.isPending && !!target}
-                onClick={() => target && submit({ context_id: target })}
-              >
-                {t("move")}
-              </Button>
-            </DisabledReason>
-          </div>
-          <form
-            className="flex items-end gap-2"
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (title.trim()) submit({ title: title.trim() });
-            }}
-          >
-            <TextInput
-              className="flex-1"
-              size="xs"
-              label={t("new")}
-              value={title}
-              maxLength={200}
-              onChange={(e) => setTitle(e.currentTarget.value)}
-            />
-            <SubmitButton size="xs" variant="default" disabled={!title.trim()}>
-              {t("create")}
-            </SubmitButton>
-          </form>
+                label={t("existing")}
+                placeholder={t("pick")}
+                data={options}
+                value={target}
+                onChange={setTarget}
+                nothingFoundMessage={t("none")}
+                comboboxProps={{ withinPortal: false }}
+              />
+              <DisabledReason reason={target ? null : t("needs")}>
+                <Button
+                  size="xs"
+                  disabled={!target}
+                  loading={move.isPending && !!target}
+                  onClick={() => target && submit({ context_id: target })}
+                >
+                  {t("move")}
+                </Button>
+              </DisabledReason>
+            </div>
+          )}
+          {way !== "existing" && (
+            <form
+              className="flex items-end gap-2"
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (title.trim()) submit({ title: title.trim() });
+              }}
+            >
+              <TextInput
+                className="flex-1"
+                size="xs"
+                label={t(way ? "name" : "new")}
+                value={title}
+                maxLength={200}
+                onChange={(e) => setTitle(e.currentTarget.value)}
+              />
+              <SubmitButton size="xs" variant="default" disabled={!title.trim()}>
+                {t("create")}
+              </SubmitButton>
+            </form>
+          )}
         </div>
       </Popover.Dropdown>
     </Popover>

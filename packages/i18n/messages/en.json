@@ -1630,23 +1630,28 @@
       "looksLike": "This looks like another of your topics: “{title}”.",
       "looksNew": "This looks like a new subject.",
       "putBack": "Put it back under “{title}”",
-      "keepApart": "Give it a topic of its own",
-      "moveThere": "Move it there",
-      "makeNew": "Open a topic for it",
-      "other": "Another topic"
+      "keepApart": "Create a new topic for it",
+      "moveThere": "Move it to “{title}”",
+      "makeNew": "Create a new topic for it",
+      "stay": "Leave it here",
+      "learned": "You had filed a similar request there yourself."
     },
     "changeTopic": {
       "open": "Change topic",
       "title": "Change topic",
       "intro": "Filed under the wrong topic? Move this request, its answer and what was learned from it; the next messages follow.",
-      "existing": "Move to a topic",
+      "existing": "Move to an existing topic",
       "pick": "Choose a topic",
       "none": "No other topic",
       "move": "Move",
-      "new": "Or a new topic",
+      "new": "Or create a new topic",
       "create": "Create and move",
       "done": "Moved to “{title}”.",
-      "needs": "Choose a topic in the list first."
+      "needs": "Choose a topic in the list first.",
+      "open_existing": "Choose an existing topic…",
+      "open_new": "Create a new topic…",
+      "name": "Name of the new topic",
+      "follows": "This request and its answer move there; the next messages follow."
     },
     "openKind": {
       "task": "Open the task",
@@ -2262,6 +2267,31 @@
       "removeTitle": "Remove from the knowledge base",
       "removeConfirm": "Remove “{title}” and its earlier versions? Nobody in the space will find it any more.",
       "removed": "Removed from the knowledge base."
+    }
+  },
+  "corrections": {
+    "title": "Learning from your corrections",
+    "about": "When you correct something by hand, Bragnan can learn from it and get it right the next time. One correction is a hint; several that agree become a habit. Your private requests teach it nothing.",
+    "from": "What Bragnan learns from",
+    "all": {
+      "label": "Learn from what I correct",
+      "help": "Turned off, Bragnan learns nothing from your corrections and no longer uses what it learned from them. What it learned stays in the list below until you remove it."
+    },
+    "topics": {
+      "label": "The topics of my requests",
+      "help": "You move a request to another topic, or leave it where it is when Bragnan proposes another one: next time, a similar request goes to the right topic.",
+      "filingOff": "For now this changes nothing: you chose that requests are never moved by themselves."
+    },
+    "learned": {
+      "title": "What Bragnan learned",
+      "none": "Nothing yet. When you move a request to another topic, you will see it here.",
+      "goes": "Goes to “{title}”",
+      "not": "not to “{title}”",
+      "notNew": "not to a topic of its own",
+      "forget": "Forget this correction",
+      "forgetAll": "Forget everything",
+      "forgetAllConfirm": "{count, plural, one {Bragnan forgets this correction. Your request stays under its topic.} other {Bragnan forgets these {count} corrections. Your requests stay under their topics.}}",
+      "more": "Show all {count}"
     }
   },
   "tasks": {
