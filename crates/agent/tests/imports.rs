@@ -316,7 +316,7 @@ async fn an_openclaw_folder_is_previewed_then_imported_where_each_part_belongs()
     assert_eq!(r.memory_documents, 3);
     assert_eq!(r.documents, 2);
     assert_eq!(r.conversations, 1);
-    assert_eq!(r.messages, 2);
+    assert_eq!(r.messages, 3);
     assert_eq!(r.files_copied, 6);
     let outcomes: Vec<(&str, &str)> = r
         .secrets
