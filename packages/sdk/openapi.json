@@ -39278,7 +39278,8 @@
         "description": "What leaves, and nothing else.",
         "required": [
           "id",
-          "version"
+          "version",
+          "week"
         ],
         "properties": {
           "id": {
@@ -39286,8 +39287,20 @@
             "format": "uuid",
             "description": "Drawn at random for this only; another one is drawn when an administrator says no."
           },
+          "proof": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "What a calculation of a few seconds found for this number, this version and this week; null until\nthe first message."
+          },
           "version": {
             "type": "string"
+          },
+          "week": {
+            "type": "string",
+            "description": "The week it is for, as ISO 8601 writes it: `2026-W52`."
           }
         }
       },

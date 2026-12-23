@@ -12212,7 +12212,15 @@ export interface components {
              * @description Drawn at random for this only; another one is drawn when an administrator says no.
              */
             id: string;
+            /**
+             * Format: int64
+             * @description What a calculation of a few seconds found for this number, this version and this week; null until
+             *     the first message.
+             */
+            proof?: number | null;
             version: string;
+            /** @description The week it is for, as ISO 8601 writes it: `2026-W52`. */
+            week: string;
         };
         /** @description One of the two. */
         InstallLocalModel: {
