@@ -753,6 +753,10 @@ pub async fn tasks(client: &mut Client, search: Option<&str>, all: bool, out: Ou
             } else {
                 due.chars().take(10).collect()
             };
+            let due = match text(t, "repeat") {
+                "" => due,
+                often => format!("{due} ({often})"),
+            };
             vec![
                 tail(text(t, "id")),
                 clean(text(t, "status")).replace('_', " "),
@@ -768,16 +772,14 @@ pub async fn tasks(client: &mut Client, search: Option<&str>, all: bool, out: Ou
 pub async fn task_add(
     client: &mut Client,
     title: &str,
-    due: Option<&str>,
-    notes: Option<&str>,
+    more: &[(&str, Option<String>)],
     out: Out,
 ) -> Result<()> {
     let mut body = json!({ "title": title });
-    if let Some(due) = due {
-        body["due"] = due.into();
-    }
-    if let Some(notes) = notes {
-        body["notes"] = notes.into();
+    for (field, value) in more {
+        if let Some(value) = value {
+            body[*field] = value.as_str().into();
+        }
     }
     let task = client.post("/api/v1/tasks", &body).await?;
     out.done(&task, &format!("Added: {}", tail(text(&task, "id"))));
