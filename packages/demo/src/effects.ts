@@ -186,6 +186,118 @@ function fileFolder(s: State, folder: Item) {
   }
 }
 
+/** The text of a file, saved as its new version; the versions before keep theirs. */
+export function saveText(s: State, id: string, content: string): unknown {
+  const path = `${V1}/files/${id}`;
+  const file = fileOf(s, id);
+  const before = s.entries.get(`GET ${path}/content`);
+  if (!file || !before) return REFUSED;
+  const version = Number(file.current_version) + 1;
+  s.entries.set(`GET ${path}/content?version=${version - 1}`, before);
+  s.entries.set(`GET ${path}/content`, { ...before, body: content });
+  const size = new TextEncoder().encode(content).length;
+  const versions = items(s.entries.get(`GET ${path}/versions`)?.body);
+  const latest = s.make("FileVersion", { version, size, mime: file.mime, sha256: file.sha256 });
+  s.put(`${path}/versions`, [latest, ...versions]);
+  s.change(id, { current_version: version, versions: versions.length + 1, size });
+  countStorage(s);
+  return file;
+}
+
+function fileOf(s: State, id: string): Item | undefined {
+  return s.named(id).find((f) => "current_version" in f);
+}
+
+/** Changes a file, and shows it in its folder, among the favorites or in the trash. */
+function file(change: (w: Write, s: State) => Item): Effect {
+  return (s, w) => {
+    const found = fileOf(s, w.params.id!);
+    if (!found) return REFUSED;
+    Object.assign(found, change(w, s));
+    for (const k of s.keysOf(`${V1}/files`)) {
+      const body = s.entries.get(k)?.body;
+      if (!isItem(body)) continue;
+      const query = new URLSearchParams(k.split("?")[1] ?? "");
+      const trash = query.get("trash") === "true";
+      const here =
+        trash === (typeof found.deleted_at === "string") &&
+        (trash ||
+          (query.get("favorites") === "true"
+            ? found.favorite === true
+            : (query.get("folder_id") ?? null) === (found.folder_id ?? null)));
+      body.files = [...items(body.files).filter((f) => f.id !== found.id), ...(here ? [found] : [])];
+    }
+    countStorage(s);
+    return found;
+  };
+}
+
+/** What the files take, the trash included. */
+function countStorage(s: State) {
+  const usage = s.object(`${V1}/files/usage`);
+  if (!usage) return;
+  const files = new Map<unknown, Item>();
+  for (const k of s.keysOf(`${V1}/files`)) {
+    const body = s.entries.get(k)?.body;
+    if (isItem(body)) for (const f of items(body.files)) files.set(f.id, f);
+  }
+  const taken = (all: Item[]) => all.reduce((sum, f) => sum + Number(f.size), 0);
+  usage.used = taken([...files.values()]);
+  usage.in_trash = taken([...files.values()].filter((f) => typeof f.deleted_at === "string"));
+}
+
+/** Every notice of the inbox, whatever the lists that show it. */
+function notices(s: State): Item[] {
+  const all = new Map<unknown, Item>();
+  for (const k of s.keysOf(`${V1}/notifications`)) {
+    const body = s.entries.get(k)?.body;
+    if (isItem(body)) for (const n of items(body.items)) all.set(n.id, n);
+  }
+  return [...all.values()].sort((a, b) => text(b.created_at).localeCompare(text(a.created_at)));
+}
+
+/** What the inbox and each of its subjects count, once something in it changed. */
+function countInbox(s: State) {
+  const all = notices(s);
+  const unread = (of: Item[]) => of.filter((n) => typeof n.read_at !== "string").length;
+  for (const subject of items(s.entries.get(`GET ${V1}/subjects`)?.body)) {
+    const own = all.filter((n) => n.subject_id === subject.id);
+    Object.assign(subject, {
+      unread: unread(own),
+      total: own.length,
+      last_at: own[0]?.created_at ?? null,
+      last_title: own[0]?.title ?? null,
+      last_body: own[0]?.body ?? null,
+    });
+  }
+  const count = {
+    unread: unread(all),
+    pending_approvals: items(s.entries.get(`GET ${V1}/approvals`)?.body).length,
+  };
+  for (const k of [`GET ${V1}/notifications/count`, ...s.keysOf(`${V1}/notifications`)]) {
+    const body = s.entries.get(k)?.body;
+    if (isItem(body)) Object.assign(body, count);
+  }
+}
+
+/** Marks notices as read, and answers how many were not. */
+function read(which: (n: Item, w: Write) => boolean): Effect {
+  return (s, w) => {
+    const now = notices(s).filter((n) => typeof n.read_at !== "string" && which(n, w));
+    for (const n of now) s.change(text(n.id), { read_at: s.now() });
+    countInbox(s);
+    return { updated: now.length };
+  };
+}
+
+/** What an action does here once it is allowed, by its tool. */
+const ALLOWED: Record<string, (s: State, args: Item) => void> = {
+  delete_task: (s, args) => {
+    s.drop(text(args.id));
+    s.entries.delete(`GET ${V1}/tasks/${text(args.id)}`);
+  },
+};
+
 const run =
   (change: Item): Effect =>
   (s, w) => {
@@ -295,11 +407,32 @@ export const EFFECTS: Record<string, Effect> = {
     body.settings = { ...body.settings, ...w.input };
     return body.settings;
   },
-  "POST /api/v1/notifications/read": (s) => {
-    const count = s.object(`${V1}/notifications/count`);
-    const updated = typeof count?.unread === "number" ? count.unread : 0;
-    if (count) count.unread = 0;
-    return { updated };
+  // Those named, or all of them.
+  "POST /api/v1/notifications/read": read((n, { input }) => !input.ids || list(input.ids).includes(n.id)),
+  "POST /api/v1/subjects/{id}/read": read((n, { params }) => n.subject_id === params.id),
+  "DELETE /api/v1/notifications/{id}": (s, w) => {
+    if (!s.drop(w.params.id!)) return REFUSED;
+    countInbox(s);
+    return undefined;
+  },
+  // One answer for those asked at the same time, or for this one alone.
+  "POST /api/v1/approvals/{id}/decide": (s, { params, input }) => {
+    const waiting = items(s.entries.get(`GET ${V1}/approvals`)?.body);
+    const one = waiting.find((a) => a.id === params.id);
+    if (!one) return REFUSED;
+    const allowed = input.approve === true;
+    for (const a of input.all === true ? waiting.filter((a) => a.batch_id === one.batch_id) : [one]) {
+      Object.assign(a, {
+        status: allowed ? "approved" : "denied",
+        remember: allowed ? text(input.remember) || "once" : null,
+        decided_at: s.now(),
+      });
+      s.drop(text(a.id));
+      if (allowed) ALLOWED[text(a.tool)]?.(s, isItem(a.arguments) ? a.arguments : {});
+    }
+    if (allowed && input.remember === "always") setRule(s, text(one.tool), "allow");
+    countInbox(s);
+    return one;
   },
 
   // ── Administration ─────────────────────────────────────────────────────────
@@ -553,16 +686,37 @@ export const EFFECTS: Record<string, Effect> = {
   },
   "DELETE /api/v1/folders/{id}": folderTrash(true),
   "POST /api/v1/folders/{id}/restore": folderTrash(false),
+  "PATCH /api/v1/files/{id}": file(({ input }) => ({
+    ...withoutNulls(input),
+    // Nowhere else than at the root when it is `null`.
+    ...("folder_id" in input ? { folder_id: input.folder_id } : {}),
+  })),
+  "PUT /api/v1/files/{id}/favorite": file(({ input }) => ({ favorite: input.favorite === true })),
+  "DELETE /api/v1/files/{id}": file((_, s) => ({ deleted_at: s.now() })),
+  "POST /api/v1/files/{id}/restore": file(() => ({ deleted_at: null })),
+  "POST /api/v1/files/{id}/versions/{version}/restore": (s, { params }) => {
+    const before = s.entries.get(`GET ${V1}/files/${params.id!}/content?version=${params.version!}`);
+    return before ? saveText(s, params.id!, text(before.body)) : REFUSED;
+  },
+  "DELETE /api/v1/files/{id}/forever": (s, w) => {
+    if (!s.drop(w.params.id!)) return REFUSED;
+    countStorage(s);
+    return undefined;
+  },
   "POST /api/v1/files/rules": creation("FileRule", "/files/rules", () => ({})),
-  // The demo has no files (it stores none), so a rule finds none.
+  // A rule sorts what is at the top: the files of the demo are in folders already.
   "POST /api/v1/files/rules/preview": () => ({ files: [], total: 0 }),
   "POST /api/v1/files/rules/{id}/run": () => ({ moved: 0, suggested: 0 }),
   "POST /api/v1/files/trash/empty": (s) => {
+    let files = 0;
     for (const k of s.keysOf(`${V1}/files`)) {
       const body = s.entries.get(k)?.body;
-      if (isItem(body) && k.includes("trash=true")) Object.assign(body, { files: [], folders: [] });
+      if (!isItem(body) || !k.includes("trash=true")) continue;
+      files += items(body.files).length;
+      Object.assign(body, { files: [], folders: [] });
     }
-    return { files: 0 };
+    countStorage(s);
+    return { files };
   },
   "PATCH /api/v1/workspaces/{id}": (s, w) =>
     s.change(w.params.id!, { name: w.input.name, default_name: false }).length > 0 ? undefined : REFUSED,

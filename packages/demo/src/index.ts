@@ -47,7 +47,25 @@ export function install(data: DemoData, options: DemoOptions): { api: DemoApi; a
   };
   window.EventSource = demoEventSource(api) as unknown as typeof EventSource;
   window.XMLHttpRequest = demoXhr(api, ours);
+  document.addEventListener("click", (e) => void download(e, api, ours));
   return { api, account };
+}
+
+/** A link to a file of the demo gives what the demo has: the site that hosts it does not have it. */
+async function download(e: MouseEvent, api: DemoApi, ours: (url: URL) => boolean) {
+  const link = e.target instanceof Element ? e.target.closest<HTMLAnchorElement>("a[download]") : null;
+  if (!link || !ours(new URL(link.href))) return;
+  e.preventDefault();
+  const url = new URL(link.href);
+  const content = api.handle("GET", url, null);
+  const said = api.handle("GET", new URL(url.pathname.replace(/\/content$/, ""), url), null);
+  if (!content.ok || !said.ok) return;
+  const { name } = (await said.json()) as { name: string };
+  const saved = document.createElement("a");
+  saved.href = URL.createObjectURL(await content.blob());
+  saved.download = name;
+  saved.click();
+  setTimeout(() => URL.revokeObjectURL(saved.href), 60_000);
 }
 
 export type { DemoOptions };

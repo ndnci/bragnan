@@ -95,5 +95,15 @@
     "projectReason": "Die verspäteten Aufgaben kamen zuletzt, und du hast zweimal nach ihnen gefragt.",
     "week": "Wenn ich frage, was diese Woche fällig ist",
     "weekSteps": "1. Liste die Aufgaben auf, die in den nächsten sieben Tagen fällig sind.\n2. Gruppiere sie nach Tag und setze die überfälligen an den Anfang.\n3. Schlage eine Aufgabe vor, mit der begonnen werden soll."
+  },
+  "files": {
+    "packing": {
+      "title": "Packliste",
+      "text": "Der Reisepass und die Hotelbuchung. Gute Laufschuhe. Eine leichte Jacke für die Abende. Die Wörter für die Reise, ausgedruckt."
+    }
+  },
+  "reminders": {
+    "library": "Die Bücher in die Bibliothek zurückbringen",
+    "cake": "Sam nach dem Kuchen fragen"
   }
 }

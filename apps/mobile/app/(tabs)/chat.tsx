@@ -21,7 +21,7 @@ import { useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "use-intl";
-import { unwrap } from "@bragnan/sdk";
+import { ApiError, unwrap } from "@bragnan/sdk";
 import {
   applyEvent,
   approvalBatches,
@@ -470,7 +470,7 @@ export default function Chat() {
           >
             {turns.length === 0 && (
               <View style={styles.rest}>
-                {me.data || me.isError ? (
+                {me.data ? (
                   <Text
                     accessibilityRole="header"
                     textBreakStrategy="balanced"
@@ -479,6 +479,21 @@ export default function Chat() {
                   >
                     {t("hello", { name })}
                   </Text>
+                ) : me.isError ? (
+                  <>
+                    <Text accessibilityRole="alert" style={[styles.away, { color: theme.text }]}>
+                      {me.error instanceof ApiError && me.error.status > 0
+                        ? tc("error")
+                        : tc("offline", { host: instance?.name ?? "" })}
+                    </Text>
+                    <Button
+                      small
+                      kind="plain"
+                      label={tc("retry")}
+                      busy={me.isFetching}
+                      onPress={() => void qc.invalidateQueries()}
+                    />
+                  </>
                 ) : (
                   <Waiting>
                     <View style={styles.rest}>
@@ -652,6 +667,7 @@ const styles = StyleSheet.create({
   list: { paddingHorizontal: 16, paddingBottom: BELOW, gap: 16 },
   rest: { alignItems: "center", gap: 14 },
   leave: { position: "absolute", end: 12 },
+  away: { fontSize: 17, lineHeight: 25, textAlign: "center" },
   hello: { fontSize: 27, lineHeight: 34, fontWeight: "600", letterSpacing: -0.6, textAlign: "center" },
   turn: { gap: 8 },
   coming: { gap: 9, paddingVertical: 8 },

@@ -95,5 +95,15 @@
     "projectReason": "De sene opgaver kom sidst, og du bad om dem to gange.",
     "week": "Når jeg spørger, hvad der forfalder denne uge",
     "weekSteps": "1. List de opgaver, der forfalder inden for de næste syv dage.\n2. Gruppér dem efter dag, og sæt det forsinkede øverst.\n3. Foreslå én opgave at starte med."
+  },
+  "files": {
+    "packing": {
+      "title": "Pakkeliste",
+      "text": "Passet og hotelreservationen. Gode vandresko. En let jakke til aftenerne. Ordene til rejsen, printet."
+    }
+  },
+  "reminders": {
+    "library": "Aflever bøgerne på biblioteket",
+    "cake": "Spørg Sam om kagen"
   }
 }

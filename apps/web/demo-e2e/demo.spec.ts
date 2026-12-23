@@ -238,12 +238,16 @@ test("on a phone the note starts small, and opens centred, just above the compos
     await page.setViewportSize(size);
     await visit(page, "fr");
     const composer = (await page.locator('[data-guide="composer"]').boundingBox())!;
-    const greeting = (await page.getByRole("heading", { level: 1 }).boundingBox())!;
+    // The greeting, or what waits for an answer: under the sphere, it stands in its place.
+    const bottom = async () => {
+      const box = await page.locator(".speech, main > h1").filter({ visible: true }).first().boundingBox();
+      return box ? box.y + box.height : Infinity;
+    };
     if (size.width <= 640) {
       await expect(note(page)).toHaveCount(0);
       // Small, it covers neither the greeting nor the composer.
       const button = (await pill(page).boundingBox())!;
-      expect(button.y).toBeGreaterThanOrEqual(greeting.y + greeting.height);
+      await expect.poll(bottom).toBeLessThanOrEqual(button.y);
       expect(button.y + button.height).toBeLessThanOrEqual(composer.y);
       await pill(page).click();
     }
@@ -255,13 +259,8 @@ test("on a phone the note starts small, and opens centred, just above the compos
     const gap = below.y - (card.y + card.height);
     expect(gap).toBeGreaterThanOrEqual(8);
     expect(gap).toBeLessThanOrEqual(20);
-    // The greeting stays readable above it.
-    await expect
-      .poll(async () => {
-        const g = (await page.getByRole("heading", { level: 1 }).boundingBox())!;
-        return g.y + g.height;
-      })
-      .toBeLessThanOrEqual(card.y);
+    // It stays readable above the note.
+    await expect.poll(bottom).toBeLessThanOrEqual(card.y);
     await page.evaluate(() => sessionStorage.removeItem("bragnan-demo-note"));
   }
 });

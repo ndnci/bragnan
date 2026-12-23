@@ -95,5 +95,15 @@
     "projectReason": "De late taken kwamen als laatste, en je hebt er twee keer om gevraagd.",
     "week": "Wanneer ik vraag wat er deze week moet gebeuren",
     "weekSteps": "1. Zet de taken die in de komende zeven dagen moeten worden gedaan op een rij.\n2. Groepeer ze per dag en zet wat te laat is bovenaan.\n3. Stel één taak voor om mee te beginnen."
+  },
+  "files": {
+    "packing": {
+      "title": "Paklijst",
+      "text": "Het paspoort en de hotelreservering. Goede wandelschoenen. Een licht jasje voor de avonden. De woorden voor de reis, geprint."
+    }
+  },
+  "reminders": {
+    "library": "De boeken terugbrengen naar de bibliotheek",
+    "cake": "Sam vragen naar de taart"
   }
 }
