@@ -1898,6 +1898,7 @@ quiet_down() { # kind (update, restart, reboot) [version]
   ok "nothing is under way any more"
 }
 
+# shellcheck disable=SC2329 # called by cleanup, which the trap calls
 quiet_over() {
   [ "$QUIET" = 1 ] || return 0
   QUIET=0

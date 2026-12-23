@@ -125,6 +125,8 @@ SERVICES = [
         "spec": {
             "image": SERVER,
             "command": ["bragnan-worker"],
+            # It lets what is under way finish for half a minute, then puts the rest back in its queue.
+            "stop_grace_period": "45s",
             "environment": SERVER_ENV,
             "volumes": SERVER_VOLUMES,
             "depends_on": {"api": {"condition": "service_healthy"}},
