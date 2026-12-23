@@ -190,6 +190,38 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
+  # What a pull request builds of the server image (ci.yml, ADR-0130): the same file with the
+  # `release-quick` profile. Its dependencies are compiled here and kept in the build cache under a
+  # tag of their own, so that a pull request compiles Bragnan's crates only. Nothing is published,
+  # and it is never in the way of publishing.
+  pull-request-cache:
+    name: build cache (server image of pull requests)
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    continue-on-error: true
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/image-cache
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: deploy/docker/server.Dockerfile
+          target: deps
+          build-args: PROFILE=release-quick
+          outputs: type=cacheonly
+          cache-from: type=registry,ref=${{ env.BUILD_CACHE }}:server-pull-request-amd64
+          cache-to: type=registry,ref=${{ env.BUILD_CACHE }}:server-pull-request-amd64,mode=max,image-manifest=true,ignore-error=true
+
   # Each run of main replaces the build cache's tags and leaves the versions they pointed to without
   # one: nothing reads those again. A day is left to the pull requests that were reading them.
   # Never in the way of publishing.

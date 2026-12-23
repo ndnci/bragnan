@@ -65,6 +65,13 @@ cleanup() {
 }
 trap cleanup EXIT
 
+# How long each part before the first test took, in the output: what to look at when a run is slow.
+part_started=$SECONDS
+took() {
+  c_info "$1: $((SECONDS - part_started)) s"
+  part_started=$SECONDS
+}
+
 for port in $API_PORT $WEB_PORT $IDP_PORT $TELEGRAM_PORT $MCP_OAUTH_PORT $SANDBOX_PORT $SITE_PORT $MODELS_PORT $MANAGER_PORT $SUBSCRIPTIONS_PORT $CALENDAR_PORT $WEBDAV_PORT $RELAYNEST_PORT $LOCAL_MODELS_PORT; do
   if (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null; then die "port $port is already in use (leftover e2e run?)"; fi
 done
@@ -167,12 +174,14 @@ if [ -n "$(host_cargo)" ] && rustup target list --installed 2>/dev/null | grep -
     export BRAGNAN_APP_REGISTRY_PUBLIC_KEY="$(sed -n 's/^BRAGNAN_APP_REGISTRY_PUBLIC_KEY=//p' "$LOG_DIR/catalog.log")"
   fi
 fi
+took "example apps, the bragnan command and the app catalog"
 
 # The API serves HTTP and applies migrations; the worker executes agent runs and background jobs.
 HOST_CARGO="$(host_cargo)"
 SANDBOX=""
 if [ -n "$HOST_CARGO" ]; then
   "$HOST_CARGO" build -q -p bragnan-api -p bragnan-worker -p bragnan-sandbox
+  took "API, worker and sandbox controller"
   # The code sandbox controller on the loopback (X-003), for the MCP program story: it starts
   # containers from the runtime image, built here when it is missing.
   SANDBOX_IMAGE="${BRAGNAN_TEST_SANDBOX_IMAGE:-bragnan-sandbox-runtime:dev}"
@@ -219,11 +228,13 @@ fi
 worker_pid=$!
 SETUP_TOKEN="$(grep -o 'token=bgb_[A-Za-z0-9_-]*' "$LOG_DIR/api.log" | head -1 | cut -d= -f2)"
 [ -n "$SETUP_TOKEN" ] || die "no setup token in API output"
+took "sandbox images, and the servers started"
 
 (cd apps/web && NEXT_TELEMETRY_DISABLED=1 BRAGNAN_API_URL="http://127.0.0.1:$API_PORT" pnpm build >"$LOG_DIR/build.log" 2>&1) || die "web build failed"
 (cd apps/web && BRAGNAN_API_URL="http://127.0.0.1:$API_PORT" PORT=$WEB_PORT exec setsid pnpm exec next start -p $WEB_PORT >"$LOG_DIR/web.log" 2>&1) &
 web_pid=$!
 for _ in $(seq 1 60); do curl -sf -o /dev/null "localhost:$WEB_PORT/login" && break; sleep 1; done
+took "web app built and started"
 
 # The browser extension (EX-001), built for this run: it may reach the plain-HTTP test instance
 # and the story's local page without asking (development builds only).
@@ -232,6 +243,7 @@ if (cd apps/extension && WXT_BRAGNAN_ALLOW_HTTP=true WXT_BRAGNAN_HOSTS="http://l
   WXT_OUT_DIR=.output/e2e pnpm exec wxt build >"$LOG_DIR/extension.log" 2>&1); then
   EXTENSION_DIR=/work/apps/extension/.output/e2e/chrome-mv3
 fi
+took "browser extension"
 
 # shellcheck disable=SC2046 # several flags
 docker run --rm $(docker_limits) --network host --ipc=host --user "$(id -u):$(id -g)" \
