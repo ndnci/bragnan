@@ -165,3 +165,11 @@ lto = "thin"
 codegen-units = 4
 strip = "symbols"
 panic = "unwind"
+
+# The server image a pull request builds to install it and test it (deploy/docker/server.Dockerfile,
+# ADR-0130): the release profile without link-time optimization, which is most of the time of that
+# build and changes nothing of what the programs do. Every published image is built with `release`.
+[profile.release-quick]
+inherits = "release"
+lto = "off"
+codegen-units = 16
