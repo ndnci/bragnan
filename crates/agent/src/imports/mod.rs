@@ -109,9 +109,16 @@ pub struct Report {
     /// Documents memory already had (the same content).
     pub documents_known: usize,
     pub skills: Vec<SkillResult>,
+    /// Conversations with the person, those that went another way included.
     pub conversations: usize,
     pub conversation_duplicates: usize,
+    /// Work of helpers and automations, kept with the conversations.
+    #[serde(default)]
+    pub background: usize,
     pub messages: usize,
+    /// What was seen in them and is not among their messages, and why.
+    #[serde(default)]
+    pub aside: conv::Aside,
     pub secrets: Vec<SecretResult>,
     pub files_copied: usize,
     pub files_bytes: u64,
@@ -491,9 +498,10 @@ async fn perform(
 
     import_memory(x, scope, &found, &mut report, &mut pieces).await?;
     import_skills(x, scope, dir, &found, &mut report, &mut copy).await;
-    import_conversations(x, scope, dir, &found, &mut report, &mut pieces).await?;
     import_secrets(x, scope, &found, choices, &mut report).await?;
-    copy_files(x, scope, dir, &found, &copy, &mut report, &mut pieces).await?;
+    // Before the conversations: a picture of a message is one of these files.
+    let copied = copy_files(x, scope, dir, &found, &copy, &mut report, &mut pieces).await?;
+    import_conversations(x, scope, dir, &found, &copied, &mut report, &mut pieces).await?;
     Ok((report, (platform, pieces)))
 }
 
@@ -642,11 +650,72 @@ async fn import_skills(
     }
 }
 
+/// Where the files of an import went, to give each message its own.
+#[derive(Default)]
+struct Copied {
+    by_path: std::collections::HashMap<String, Uuid>,
+}
+
+impl Copied {
+    fn add(&mut self, path: &str, id: Uuid) {
+        self.by_path.insert(path.to_owned(), id);
+    }
+
+    /// The file a message shows: where the other agent had it, seen from any folder above it, or
+    /// named by its id (`file_123-photo.png` for `file_123`).
+    fn find(&self, path: &str) -> Option<Uuid> {
+        let path = path.replace('\\', "/");
+        let mut rest = path.trim_start_matches('/');
+        loop {
+            if let Some(id) = self.by_path.get(rest) {
+                return Some(*id);
+            }
+            // In an archive of the folder itself, or of the one above.
+            let end = format!("/{rest}");
+            if rest.contains('/')
+                && let Some((_, id)) = self.by_path.iter().find(|(p, _)| p.ends_with(&end))
+            {
+                return Some(*id);
+            }
+            match rest.split_once('/') {
+                Some((_, r)) => rest = r,
+                None => break,
+            }
+        }
+        let name = |p: &str| p.rsplit('/').next().unwrap_or(p).to_owned();
+        let mut same = self.by_path.iter().filter(|(p, _)| {
+            let n = name(p);
+            n == rest || (rest.starts_with("file") && n.starts_with(rest))
+        });
+        // Two files of that name: which one is not known.
+        match (same.next(), same.next()) {
+            (Some((_, id)), None) => Some(*id),
+            _ => None,
+        }
+    }
+}
+
+/// Reads the conversations of a file one at a time, on a thread of its own.
+fn conversations_of(
+    format: conv::Format,
+    path: PathBuf,
+) -> (
+    tokio::sync::mpsc::Receiver<conv::Conversation>,
+    tokio::task::JoinHandle<Result<(), String>>,
+) {
+    let (send, receive) = tokio::sync::mpsc::channel(8);
+    let read = tokio::task::spawn_blocking(move || {
+        conv::read(format, &path, &mut |c| send.blocking_send(c).is_ok())
+    });
+    (receive, read)
+}
+
 async fn import_conversations(
     x: &Imports,
     scope: Scope,
     dir: &Path,
     found: &Scan,
+    copied: &Copied,
     report: &mut Report,
     pieces: &mut Vec<digest::Piece>,
 ) -> Result<(), Error> {
@@ -661,7 +730,7 @@ async fn import_conversations(
             .await
             .map_err(db_err)?
     };
-    let Some((agent_id, workspace_id)) = agent else {
+    let Some(agent) = agent else {
         for c in &found.conversations {
             report.not_imported.push(Noted {
                 path: c.path.clone(),
@@ -670,98 +739,195 @@ async fn import_conversations(
         }
         return Ok(());
     };
-    let platform = found.platform.as_str();
     for file in &found.conversations {
-        let (format, path) = (file.format, dir.join(&file.path));
-        let list = tokio::task::spawn_blocking(move || conv::read(format, &path))
-            .await
-            .map_err(Error::internal)?;
-        let Ok(list) = list else {
+        let (mut list, read) = conversations_of(file.format, dir.join(&file.path));
+        while let Some(mut c) = list.recv().await {
+            attach(x, scope, dir, found.platform, copied, &mut c, report).await?;
+            let mut tx = x.db.scoped(scope).await?;
+            let id = add_conversation(&mut tx, scope, agent, found.platform, &c).await?;
+            tx.commit().await.map_err(db_err)?;
+            let Some(id) = id else {
+                report.conversation_duplicates += 1;
+                continue;
+            };
+            report.messages += c.messages.len();
+            report.aside += c.aside;
+            if !c.kind.is_of_a_person() {
+                report.background += 1;
+                continue;
+            }
+            report.conversations += 1;
+            pieces.push(digest::Piece {
+                kind: "conversation",
+                title: c.title.clone().unwrap_or_else(|| "Conversation".into()),
+                source_id: None,
+                conversation_id: Some(id),
+                chars: c.messages.iter().map(|m| m.text.chars().count() + 40).sum(),
+                at: c.messages.iter().filter_map(|m| m.at).max().or(c.started),
+            });
+        }
+        if read.await.map_err(Error::internal)?.is_err() {
             report.not_imported.push(Noted {
                 path: file.path.clone(),
                 reason: "unreadable".into(),
             });
-            continue;
-        };
-        for chunk in list.chunks(50) {
-            let mut tx = x.db.scoped(scope).await?;
-            for c in chunk {
-                let id = Uuid::now_v7();
-                let started = c.started.unwrap_or_else(OffsetDateTime::now_utc);
-                let last = c.messages.iter().filter_map(|m| m.at).max().unwrap_or(started);
-                let inserted: Option<Uuid> = sqlx::query_scalar(
-                    "INSERT INTO conversations (id, tenant_id, workspace_id, user_id, agent_id, title, created_at,
-                                                updated_at, imported_from, import_key)
-                     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
-                     ON CONFLICT (tenant_id, user_id, import_key) WHERE import_key IS NOT NULL DO NOTHING
-                     RETURNING id",
-                )
-                .bind(id)
-                .bind(scope.tenant_id)
-                .bind(workspace_id)
-                .bind(scope.user_id)
-                .bind(agent_id)
-                .bind(&c.title)
-                .bind(started)
-                .bind(last)
-                .bind(platform)
-                .bind(&c.key)
-                .fetch_optional(&mut *tx)
-                .await
-                .map_err(db_err)?;
-                if inserted.is_none() {
-                    report.conversation_duplicates += 1;
-                    continue;
-                }
-                let mut ids = Vec::with_capacity(c.messages.len());
-                let mut roles = Vec::with_capacity(c.messages.len());
-                let mut texts = Vec::with_capacity(c.messages.len());
-                let mut times = Vec::with_capacity(c.messages.len());
-                let mut at = started;
-                for m in &c.messages {
-                    // Keep the order even where a source has no or equal times.
-                    at =
-                        m.at.filter(|t| *t > at)
-                            .unwrap_or(at + time::Duration::milliseconds(1));
-                    ids.push(Uuid::now_v7());
-                    roles.push(if m.role == conv::Role::User {
-                        "user"
-                    } else {
-                        "agent"
-                    });
-                    texts.push(m.text.as_str());
-                    times.push(at);
-                }
-                sqlx::query(
-                    "INSERT INTO messages (id, tenant_id, conversation_id, user_id, role, content, created_at)
-                     SELECT m.id, $2, $3, $4, m.role::message_role, m.content, m.at
-                     FROM UNNEST($1::uuid[], $5::text[], $6::text[], $7::timestamptz[]) AS m(id, role, content, at)",
-                )
-                .bind(&ids)
-                .bind(scope.tenant_id)
-                .bind(id)
-                .bind(scope.user_id)
-                .bind(&roles)
-                .bind(&texts)
-                .bind(&times)
-                .execute(&mut *tx)
-                .await
-                .map_err(db_err)?;
-                report.conversations += 1;
-                report.messages += c.messages.len();
-                pieces.push(digest::Piece {
-                    kind: "conversation",
-                    title: c.title.clone().unwrap_or_else(|| "Conversation".into()),
-                    source_id: None,
-                    conversation_id: Some(id),
-                    chars: c.messages.iter().map(|m| m.text.chars().count() + 40).sum(),
-                    at: Some(last),
-                });
-            }
-            tx.commit().await.map_err(db_err)?;
         }
     }
     Ok(())
+}
+
+/// Gives the files of each message their copy in Files; one the conversation holds itself is
+/// written there now.
+async fn attach(
+    x: &Imports,
+    scope: Scope,
+    dir: &Path,
+    platform: Platform,
+    copied: &Copied,
+    c: &mut conv::Conversation,
+    report: &mut Report,
+) -> Result<(), Error> {
+    let mut folder = None;
+    for a in c.messages.iter_mut().flat_map(|m| &mut m.extra.attachments) {
+        let Some(data) = a.data.take() else {
+            a.file_id = a.path.as_deref().and_then(|p| copied.find(p));
+            continue;
+        };
+        let into = match folder {
+            Some(f) => f,
+            None => {
+                let parts = ["Imports", platform.label(), "Pictures"].map(str::to_owned);
+                let mut tx = x.db.scoped(scope).await?;
+                let f = folder_for(&mut tx, &parts, &mut std::collections::HashMap::new()).await?;
+                tx.commit().await.map_err(db_err)?;
+                *folder.insert(f)
+            }
+        };
+        let path = dir.join(format!("picture-{}", Uuid::now_v7()));
+        tokio::fs::write(&path, data).await.map_err(Error::internal)?;
+        let staged = staged_of(path).await?;
+        let up = Upload {
+            workspace_id: None,
+            folder_id: Some(into),
+            name: bragnan_files::names::clean(&a.name).unwrap_or_else(|| "image".into()),
+            replace: None,
+            base: None,
+            provenance: Some(
+                json!({ "source": "import", "platform": platform.as_str(), "conversation": c.key }),
+            ),
+        };
+        match bragnan_files::store_upload(&x.db, &x.stores, scope, &up, &staged, x.limits).await {
+            Ok(f) => {
+                a.file_id = Some(f.id);
+                report.files_copied += 1;
+                report.files_bytes += f.size.max(0) as u64;
+            }
+            Err(e) => report.not_imported.push(Noted {
+                path: format!("{}: {}", c.title.as_deref().unwrap_or(&c.key), a.name),
+                reason: if e.fields.iter().any(|f| f.code == "quota") {
+                    "quota"
+                } else {
+                    "failed"
+                }
+                .into(),
+            }),
+        }
+    }
+    Ok(())
+}
+
+/// PostgreSQL keeps no zero byte, in JSON either.
+fn without_zeros(v: &mut Value) {
+    match v {
+        Value::String(s) if s.contains('\0') => *s = s.replace('\0', ""),
+        Value::Array(a) => a.iter_mut().for_each(without_zeros),
+        Value::Object(o) => o.values_mut().for_each(without_zeros),
+        _ => {}
+    }
+}
+
+/// Writes one conversation, unless it is there already.
+async fn add_conversation(
+    tx: &mut Tx,
+    scope: Scope,
+    (agent_id, workspace_id): (Uuid, Uuid),
+    platform: Platform,
+    c: &conv::Conversation,
+) -> Result<Option<Uuid>, Error> {
+    let id = Uuid::now_v7();
+    let started = c.started.unwrap_or_else(OffsetDateTime::now_utc);
+    let last = c.messages.iter().filter_map(|m| m.at).max().unwrap_or(started);
+    let inserted: Option<Uuid> = sqlx::query_scalar(
+        "INSERT INTO conversations (id, tenant_id, workspace_id, user_id, agent_id, title, created_at,
+                                    updated_at, imported_from, import_key, import_kind, import_parent,
+                                    import_channel)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, left($13, 100))
+         ON CONFLICT (tenant_id, user_id, import_key) WHERE import_key IS NOT NULL DO NOTHING
+         RETURNING id",
+    )
+    .bind(id)
+    .bind(scope.tenant_id)
+    .bind(workspace_id)
+    .bind(scope.user_id)
+    .bind(agent_id)
+    .bind(&c.title)
+    .bind(started)
+    .bind(last)
+    .bind(platform.as_str())
+    .bind(&c.key)
+    .bind(c.kind.as_str())
+    .bind(&c.parent)
+    .bind(&c.channel)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    if inserted.is_none() {
+        return Ok(None);
+    }
+    let mut at = started;
+    for part in c.messages.chunks(500) {
+        let (mut ids, mut roles, mut texts, mut times, mut extras) =
+            (Vec::new(), Vec::new(), Vec::new(), Vec::new(), Vec::new());
+        for m in part {
+            // Keep the order even where a source has no or equal times.
+            at =
+                m.at.filter(|t| *t > at)
+                    .unwrap_or(at + time::Duration::milliseconds(1));
+            ids.push(Uuid::now_v7());
+            roles.push(match m.role {
+                conv::Role::User => "user",
+                conv::Role::Agent => "agent",
+            });
+            // PostgreSQL keeps no zero byte in a text.
+            texts.push(m.text.replace('\0', ""));
+            times.push(at);
+            extras.push(if m.extra.is_empty() {
+                None
+            } else {
+                let mut v = serde_json::to_value(&m.extra).map_err(Error::internal)?;
+                without_zeros(&mut v);
+                Some(v)
+            });
+        }
+        sqlx::query(
+            "INSERT INTO messages (id, tenant_id, conversation_id, user_id, role, content, created_at, imported)
+             SELECT m.id, $2, $3, $4, m.role::message_role, m.content, m.at, m.extra
+             FROM UNNEST($1::uuid[], $5::text[], $6::text[], $7::timestamptz[], $8::jsonb[])
+                  AS m(id, role, content, at, extra)",
+        )
+        .bind(&ids)
+        .bind(scope.tenant_id)
+        .bind(id)
+        .bind(scope.user_id)
+        .bind(&roles)
+        .bind(&texts)
+        .bind(&times)
+        .bind(&extras)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    }
+    Ok(Some(id))
 }
 
 fn vault_fields(kind: SecretKind, value: &str, note: &str) -> Zeroizing<String> {
@@ -1005,10 +1171,11 @@ async fn copy_files(
     copy: &[(String, u64)],
     report: &mut Report,
     pieces: &mut Vec<digest::Piece>,
-) -> Result<(), Error> {
+) -> Result<Copied, Error> {
     let platform = found.platform;
+    let mut copied = Copied::default();
     if copy.is_empty() {
-        return Ok(());
+        return Ok(copied);
     }
     let mut cache = std::collections::HashMap::new();
     let base = vec!["Imports".to_owned(), platform.label().to_owned()];
@@ -1047,6 +1214,7 @@ async fn copy_files(
         };
         match bragnan_files::store_upload(&x.db, &x.stores, scope, &up, &staged, x.limits).await {
             Ok(f) => {
+                copied.add(path, f.id);
                 report.files_copied += 1;
                 report.files_bytes += f.size.max(0) as u64;
                 // A document memory can read is also a memory document, cited by recall.
@@ -1066,5 +1234,5 @@ async fn copy_files(
             }
         }
     }
-    Ok(())
+    Ok(copied)
 }

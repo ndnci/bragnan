@@ -82,9 +82,9 @@ pub struct SkillDir {
 pub struct ConvFile {
     pub path: String,
     pub format: Format,
-    pub conversations: usize,
-    pub messages: usize,
-    /// Each conversation's last time and length in characters, to estimate reading it.
+    pub plan: ConvPlan,
+    /// The last time and the length in characters of each conversation a person took part in, to
+    /// estimate reading it.
     pub sizes: Vec<(Option<time::OffsetDateTime>, usize)>,
 }
 
@@ -168,7 +168,9 @@ pub fn detect(files: &[String]) -> Option<(Platform, String)> {
             }
         }
     };
-    if let Some(root) = find(&at_root("conversations.json")) {
+    if let Some(root) =
+        find(&at_root("conversations.json")).or_else(|| find(&at_root("conversations-000.json")))
+    {
         return Some((Platform::Chatgpt, root));
     }
     if let Some(root) = find(&at_root("openclaw.json")) {
@@ -262,7 +264,33 @@ fn database(rel: &str) -> bool {
     .any(|e| n.ends_with(e))
 }
 
+/// The conversations of a ChatGPT export: one file, or several when there are many.
+fn chatgpt_list(rel: &str) -> bool {
+    rel == "conversations.json"
+        || rel
+            .strip_prefix("conversations-")
+            .and_then(|r| r.strip_suffix(".json"))
+            .is_some_and(|n| !n.is_empty() && n.chars().all(|c| c.is_ascii_digit()))
+}
+
+/// Hermes keeps one more agent in each `profiles/<name>/`, laid out like the first one.
+fn in_profile(rel: &str) -> &str {
+    rel.strip_prefix("profiles/")
+        .and_then(|r| r.split_once('/'))
+        .map_or(rel, |(_, r)| r)
+}
+
+/// An OpenClaw transcript, whatever became of it: kept, compressed, deleted or reset.
+fn transcript(name: &str) -> bool {
+    name.ends_with(".jsonl") || (name.contains(".jsonl") && name.ends_with(".zst"))
+}
+
 fn role(platform: Platform, rel: &str, has_workspace: bool) -> Role {
+    let rel = if platform == Platform::Hermes {
+        in_profile(rel)
+    } else {
+        rel
+    };
     let name = name_of(rel);
     if name == ".env" || name.starts_with(".env.") {
         return Role::Secrets(SecretsFormat::Env);
@@ -285,12 +313,14 @@ fn role(platform: Platform, rel: &str, has_workspace: bool) -> Role {
             {
                 return Role::Secrets(SecretsFormat::Json);
             }
-            if parts.len() == 4 && parts[0] == "agents" && parts[2] == "sessions" && name.ends_with(".jsonl")
-            {
+            if parts.len() >= 4 && parts[0] == "agents" && parts[2] == "sessions" && transcript(name) {
                 return Role::Conversations(Format::OpenclawJsonl);
             }
-            if name.starts_with("openclaw-agent.sqlite") {
-                return Role::Skip("session_database");
+            if name == "openclaw-agent.sqlite" {
+                return Role::Conversations(Format::OpenclawDb);
+            }
+            if name.starts_with("openclaw-agent.sqlite-") {
+                return Role::Consumed;
             }
             if parts.first() == Some(&"memory") && database(rel) {
                 return Role::Skip("derived_index");
@@ -343,7 +373,7 @@ fn role(platform: Platform, rel: &str, has_workspace: bool) -> Role {
             }
         }
         Platform::Chatgpt => {
-            if rel == "conversations.json" {
+            if chatgpt_list(rel) {
                 return Role::Conversations(Format::ChatgptJson);
             }
         }
@@ -602,6 +632,38 @@ fn holds_secret(text: &str) -> bool {
     looks_like_secret(&cleaned)
 }
 
+/// What a file of conversations holds, without keeping any of it.
+fn count(format: Format, full: &Path, path: &str) -> Result<ConvFile, String> {
+    let mut out = ConvFile {
+        path: path.to_owned(),
+        format,
+        plan: ConvPlan {
+            path: path.to_owned(),
+            ..ConvPlan::default()
+        },
+        sizes: Vec::new(),
+    };
+    conv::read(format, full, &mut |c| {
+        let plan = &mut out.plan;
+        match c.kind {
+            conv::Kind::Chat => plan.conversations += 1,
+            conv::Kind::Branch => plan.branches += 1,
+            conv::Kind::Helper => plan.helpers += 1,
+            conv::Kind::Automation => plan.automations += 1,
+        }
+        plan.messages += c.messages.len();
+        plan.records += c.records;
+        plan.aside += c.aside;
+        if c.kind.is_of_a_person() {
+            let last = c.messages.iter().filter_map(|m| m.at).max().or(c.started);
+            let chars = c.messages.iter().map(|m| m.text.chars().count() + 40).sum();
+            out.sizes.push((last, chars));
+        }
+        true
+    })?;
+    Ok(out)
+}
+
 /// Reads the unpacked archive in `dir`. `files` are its files' paths, relative to `dir`.
 pub fn scan(dir: &Path, files: &[String]) -> Option<Scan> {
     let (platform, root) = detect(files)?;
@@ -650,6 +712,14 @@ pub fn scan(dir: &Path, files: &[String]) -> Option<Scan> {
             candidates.push(f.clone());
             continue;
         };
+        // The database of the agent reads its own cold archives.
+        if let Some((agent, _)) = rel.split_once("/sessions/cold/")
+            && files
+                .iter()
+                .any(|x| *x == format!("{root}{agent}/agent/openclaw-agent.sqlite"))
+        {
+            continue;
+        }
         match role(platform, rel, has_workspace) {
             Role::Instructions | Role::Memory(..) | Role::TypedMemory => {
                 let Some(text) = read_text(&full) else {
@@ -681,21 +751,15 @@ pub fn scan(dir: &Path, files: &[String]) -> Option<Scan> {
                     text,
                 });
             }
-            Role::Conversations(format) => match conv::read(format, &full) {
-                Ok(list) if !list.is_empty() => s.conversations.push(ConvFile {
-                    path: f.clone(),
-                    format,
-                    conversations: list.len(),
-                    messages: list.iter().map(|c| c.messages.len()).sum(),
-                    sizes: list
-                        .iter()
-                        .map(|c| {
-                            let last = c.messages.iter().filter_map(|m| m.at).max().or(c.started);
-                            (last, c.messages.iter().map(|m| m.text.chars().count() + 40).sum())
-                        })
-                        .collect(),
-                }),
-                _ => candidates.push(f.clone()),
+            Role::Conversations(format) => match count(format, &full, f) {
+                Ok(c) if c.plan.all() > 0 => s.conversations.push(c),
+                // Nothing was said in it.
+                Ok(_) => {}
+                // Not lost: the person has the file.
+                Err(_) => {
+                    s.not_imported.push(noted(f, "unreadable"));
+                    candidates.push(f.clone());
+                }
             },
             Role::Secrets(format) => {
                 let before = (found.len(), s.logins.len());
@@ -803,12 +867,30 @@ pub struct SkillPlan {
     pub error: Option<String>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, utoipa::ToSchema)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize, utoipa::ToSchema)]
 #[schema(as = AgentImportConversations)]
+#[serde(default)]
 pub struct ConvPlan {
     pub path: String,
+    /// Conversations with the person.
     pub conversations: usize,
+    /// Those that went another way from a point of another one.
+    pub branches: usize,
+    /// Work the other agent gave to helpers of its own.
+    pub helpers: usize,
+    /// What it ran by itself.
+    pub automations: usize,
     pub messages: usize,
+    /// The records of the other agent they are put together from: a long conversation is several.
+    pub records: usize,
+    /// What is seen and not shown among the messages, and why.
+    pub aside: conv::Aside,
+}
+
+impl ConvPlan {
+    pub fn all(&self) -> usize {
+        self.conversations + self.branches + self.helpers + self.automations
+    }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, utoipa::ToSchema)]
@@ -912,15 +994,7 @@ impl Scan {
                     error: k.folder.as_ref().err().cloned(),
                 })
                 .collect(),
-            conversations: self
-                .conversations
-                .iter()
-                .map(|c| ConvPlan {
-                    path: c.path.clone(),
-                    conversations: c.conversations,
-                    messages: c.messages,
-                })
-                .collect(),
+            conversations: self.conversations.iter().map(|c| c.plan.clone()).collect(),
             secrets: self
                 .secrets
                 .iter()

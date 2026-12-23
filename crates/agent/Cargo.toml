@@ -68,6 +68,7 @@ zip.workspace = true
 tar.workspace = true
 flate2.workspace = true
 rusqlite.workspace = true
+ruzstd.workspace = true
 
 [dev-dependencies]
 bragnan-channels = { workspace = true, features = ["testing"] }
