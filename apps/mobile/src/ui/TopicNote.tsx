@@ -3,11 +3,13 @@
  * there is and one for a new one. Each teaches where the next ones go, as saying no to a proposal does.
  */
 import { useState } from "react";
-import { StyleSheet, TextInput, View } from "react-native";
+import { Pressable, StyleSheet, TextInput, View } from "react-native";
 import { useTranslations } from "use-intl";
 import type { Filed } from "@bragnan/client";
 import { unwrap } from "@bragnan/sdk";
+import { closeNote, useChoices } from "@/phone";
 import { useApi } from "@/state";
+import { Icon } from "./icons";
 import { Button, Note } from "./kit";
 import { PickList } from "./Pick";
 import { Sheet } from "./Sheet";
@@ -25,15 +27,18 @@ export function TopicNote({
 }) {
   const t = useTranslations("filed");
   const tc = useTranslations("common");
+  const tp = useTranslations("pick");
   const api = useApi();
-  const [state, setState] = useState<"said" | "moving" | "over">("said");
+  const [state, setState] = useState<"said" | "moving">("said");
   const [error, setError] = useState(false);
   const [way, setWay] = useState<"existing" | "new" | null>(null);
   const [topics, setTopics] = useState<{ value: string; label: string }[] | null>(null);
   const [name, setName] = useState("");
   const theme = useTheme();
   const { kind, to, title } = filed.action;
-  if (state === "over") return null;
+  const kept = useChoices();
+  // Nothing before the phone has read what was closed: it would show, then go.
+  if (!kept || kept.closedNotes.includes(runId)) return null;
   const choose = async () => {
     setError(false);
     try {
@@ -56,7 +61,7 @@ export function TopicNote({
         }),
       );
       onMoved({ id: topic.context_id, title: topic.title });
-      setState("over");
+      void closeNote(runId);
     } catch {
       setError(true);
       setState("said");
@@ -64,9 +69,21 @@ export function TopicNote({
   };
   return (
     <View style={styles.note}>
-      <Note>
-        {[t(filed.what, { title: filed.title }), filed.learned && t("learned")].filter(Boolean).join(" ")}
-      </Note>
+      <View style={styles.said}>
+        <View style={styles.words}>
+          <Note>
+            {[t(filed.what, { title: filed.title }), filed.learned && t("learned")].filter(Boolean).join(" ")}
+          </Note>
+        </View>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={tp("close")}
+          hitSlop={14}
+          onPress={() => void closeNote(runId)}
+        >
+          <Icon name="close" color={theme.muted} size={16} />
+        </Pressable>
+      </View>
       {error && <Note tone="danger">{tc("error")}</Note>}
       <View style={styles.ways}>
         <Button
@@ -131,6 +148,8 @@ export function TopicNote({
 
 const styles = StyleSheet.create({
   note: { alignItems: "flex-start", gap: 6 },
+  said: { flexDirection: "row", alignItems: "flex-start", gap: 10, alignSelf: "stretch" },
+  words: { flexShrink: 1 },
   ways: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   name: { minHeight: 44, borderWidth: 1, borderRadius: 12, paddingHorizontal: 12, fontSize: 16 },
 });

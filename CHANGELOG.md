@@ -19,6 +19,8 @@ its Conventional Commits.
 - **Bragnan learns from the topics you choose.** Move a request to another topic, or leave it where it is when another one is
   proposed: the next similar request goes to the right place. In **My Bragnan → Assistant**, see what it learned, remove
   a line, or turn it off.
+- **A note about a topic that you close stays closed**, after an approval, the menu or a new visit. A request that goes on in
+  the topic it was in, such as a button of an answer, says nothing any more. The phone app can close these notes too.
 - The buttons under an answer say what they do: put it back, move it to a topic by its name, **Choose an existing
   topic…** or **Create a new topic…**. The phone app has them all too.
 

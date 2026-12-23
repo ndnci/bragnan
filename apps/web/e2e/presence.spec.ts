@@ -1529,6 +1529,31 @@ test("topics: a request about something else leaves what is on screen, and goes 
   await page.keyboard.press("Escape");
 });
 
+test("topics: a note that was closed does not come back with an approval, the menu or a new visit", async () => {
+  const idle = page.getByRole("button", { name: "Send", exact: true });
+  const draft = await newTask("Old herbs");
+  await page.getByRole("button", { name: "New request" }).click();
+  await send("Paint the garden fence");
+  await expect(idle).toBeVisible({ timeout: 30_000 });
+  await send(`Which balcony herbs in summer are old? [[tool:delete_task {"id":"${draft}"}]]`);
+  const card = page.getByTestId("approval-card");
+  await expect(card).toBeVisible({ timeout: 30_000 });
+  await card.getByRole("button", { name: "Allow", exact: true }).click();
+  const note = page.getByTestId("topic-note");
+  await expect(note).toContainText("Balcony herbs in summer", { timeout: 30_000 });
+  await note.getByRole("button", { name: "Close" }).click();
+  await expect(note).toHaveCount(0);
+  // The menu takes the place of the bubble, as an approval does.
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await expect(page.getByTestId("run-speech")).toHaveCount(0);
+  await page.getByRole("button", { name: "Close menu" }).click();
+  await expect(page.getByTestId("run-speech")).toBeVisible();
+  await expect(note).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByTestId("run-speech")).toBeVisible({ timeout: 30_000 });
+  await expect(note).toHaveCount(0);
+});
+
 test("tasks: proposals, quick add, editor, subtasks, board, lists and the inbox", async () => {
   // Something the agent adds on its own is only proposed.
   await send(

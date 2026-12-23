@@ -12,7 +12,7 @@ use bragnan_core::error::Error;
 use bragnan_db::{Db, Scope, Tx, db_err, sqlx};
 use bragnan_memory::embed::{HashEmbedder, ProviderEmbedder, SharedEmbedder};
 use bragnan_memory::local_models::{self, Catalog, Store};
-use bragnan_memory::router::{self, Decision, RouteInput, Routed};
+use bragnan_memory::router::{self, RouteInput, Routed};
 use bragnan_memory::search::{self, Hit, Query};
 use bragnan_memory::store;
 use bragnan_providers::ProviderKind;
@@ -611,9 +611,7 @@ async fn try_recall(
                 "proposed": r.proposed,
                 "learned": r.learned,
                 // It joined a topic by itself: this is the title of one of its own, if that was wrong.
-                "apart": (person && !r.created && r.from.is_none()
-                    && !matches!(r.decision, Decision::Explicit | Decision::Pinned | Decision::Continuation | Decision::Recent))
-                    .then(|| bragnan_memory::contexts::title_from(&text)),
+                "apart": r.joined.then(|| bragnan_memory::contexts::title_from(&text)),
                 "asked_new": asked_new && person,
             }),
         )

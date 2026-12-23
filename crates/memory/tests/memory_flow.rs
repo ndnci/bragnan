@@ -1035,6 +1035,15 @@ async fn a_request_leaves_the_open_card_for_what_it_is_about() {
     )
     .await;
     assert_eq!((r.context_id, r.from, r.proposed), (trip, None, None));
+    assert!(!r.joined, "it was there already");
+    // Nor when its card is not held: a button of the answer goes on in the conversation.
+    let r = go(
+        "I choose the hotel by the sea",
+        &Says::topic(Some("Holidays in Crete")),
+        RouteInput::default(),
+    )
+    .await;
+    assert_eq!((r.context_id, r.from, r.joined), (trip, None, false));
 
     // Two words cannot be about something else: nobody is asked.
     let says = Says::topic(Some("My car"));
@@ -1053,6 +1062,7 @@ async fn a_request_leaves_the_open_card_for_what_it_is_about() {
     let says = Says::topic(Some("My car"));
     let r = go("Oil change for my car", &says, new()).await;
     assert_eq!((r.context_id, r.created, r.from), (car, false, None));
+    assert!(r.joined, "it is told where it went");
     assert!(says.asked.lock().unwrap()[0].asked_new);
     assert!(
         go("Write a poem about autumn", &Says::topic(None), new())
