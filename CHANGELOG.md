@@ -27,6 +27,14 @@ Nothing yet.
 - An answer stopped in the middle of a view no longer says "Drawing…" for ever, and the map of a request's steps in **Activity**
   is no longer empty at times.
 
+### Phone app
+- **The same sphere as on the web**, which turns under your finger, with the light that shows what Bragnan is doing.
+- **The same message box**, its buttons in the same places: photos, camera, files, deep research, the model, a budget and a time
+  limit, dictation, a whole conversation by voice, and your recent requests.
+- **The steps of a request, done and to come**, each opening in full, with pause and resume.
+- Tabs with icons, their names as a setting, and a guide on the first visit.
+- It is not in the stores yet. To run it from the source: `make mobile` with your own phone, `make mobile-android` with an emulator.
+
 ### Topics
 - **Each request finds its topic by itself.** Ask about your car after your holidays, and it goes to the topic of your car, or
   opens one, even with the card of your holidays open. The bubble says where it went, with a button to put it back.
