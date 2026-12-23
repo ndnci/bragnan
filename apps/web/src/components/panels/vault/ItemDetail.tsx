@@ -2,13 +2,19 @@
 
 import { ActionIcon, Button, RingProgress, Tooltip } from "@mantine/core";
 import {
+  IconApi,
+  IconChevronRight,
   IconCopy,
+  IconCreditCard,
   IconExternalLink,
   IconEye,
   IconEyeOff,
   IconPencil,
+  IconPlugConnected,
+  IconRobot,
   IconTrash,
   IconUserPlus,
+  type Icon,
 } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
@@ -23,6 +29,7 @@ import {
   useVaultItem,
   type VaultKind,
 } from "@/lib/api";
+import { useUi } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
 import { Avatar, type AvatarLook } from "../../Avatar";
 import { DisabledReason, SubmitButton, WordBadge } from "../../Explain";
@@ -77,7 +84,7 @@ export function ItemDetail({
 
   if (detail.isLoading) return <PanelSkeleton />;
   if (!detail.data) return <Empty>{t("gone")}</Empty>;
-  const { item, shares, candidates, history } = detail.data;
+  const { item, shares, candidates, used_by: uses, history } = detail.data;
   const owner = !item.shared_with_me;
   // Read from a connected password manager (ADR-0048): changed there, not here.
   const linked = item.source_id != null;
@@ -262,6 +269,7 @@ export function ItemDetail({
       {owner && !item.managed && !linked && !virtual && (
         <Shares id={id} shares={shares} candidates={candidates} />
       )}
+      {uses.length > 0 && <UsedBy uses={uses} />}
 
       <Card
         id="vault-history"
@@ -369,6 +377,51 @@ function OneTimeCode({ id }: { id: string }) {
         )}
       </dd>
     </div>
+  );
+}
+
+type Use = NonNullable<ReturnType<typeof useVaultItem>["data"]>["used_by"][number];
+
+/** What signs in with this item: what a new value reaches, and what stops without it. */
+function UsedBy({ uses }: { uses: Use[] }) {
+  const t = useTranslations("vault.usedBy");
+  const openSettings = useUi((s) => s.openSettings);
+  const openAutomation = useUi((s) => s.openAutomation);
+  const go = useUi((s) => s.go);
+  const places: Record<string, { icon: Icon; open: (id: string) => void }> = {
+    api: { icon: IconApi, open: () => openSettings("apis") },
+    automation: { icon: IconRobot, open: openAutomation },
+    source: { icon: IconPlugConnected, open: () => go({ panel: "vault", view: "sources" }) },
+    cards: { icon: IconCreditCard, open: () => go({ panel: "vault", view: "payments" }) },
+  };
+  return (
+    <Card id="vault-used-by" title={t("title")} intro={t("intro")}>
+      <ul className="m-0 flex list-none flex-col gap-1 p-0">
+        {uses.map((u) => {
+          const place = places[u.kind];
+          if (!place) return null;
+          const { icon: PlaceIcon, open } = place;
+          return (
+            <li key={`${u.kind}-${u.id}`}>
+              <Button
+                fullWidth
+                size="sm"
+                variant="subtle"
+                color="gray"
+                justify="flex-start"
+                leftSection={<PlaceIcon size={16} className="text-accent" aria-hidden="true" />}
+                rightSection={<IconChevronRight size={14} aria-hidden="true" />}
+                styles={{ label: { flex: 1 } }}
+                onClick={() => open(u.id)}
+              >
+                <span className="min-w-0 flex-1 truncate text-start leading-normal">{u.name}</span>
+                <span className="ms-2 shrink-0 text-xs font-normal text-muted">{t(`kinds.${u.kind}`)}</span>
+              </Button>
+            </li>
+          );
+        })}
+      </ul>
+    </Card>
   );
 }
 

@@ -21,7 +21,7 @@ use bragnan_apis::services::{self, ListedOperation};
 use bragnan_apis::store::{self, Connection, Proposal, Update};
 use bragnan_apis::{Auth, Custom, Kind, Setup, Target};
 use bragnan_core::error::Error;
-use bragnan_db::db_err;
+use bragnan_db::{Tx, db_err, sqlx};
 use bragnan_net::reqwest::Method;
 use bragnan_providers::BoxFuture;
 use serde_json::{Value, json};
@@ -485,7 +485,7 @@ impl CallTool {
             Failure::Invalid(m) => ToolError::Invalid(m),
             f => ToolError::Failed(f.message(&target.host())),
         })?;
-        if let Err(e) = store::record_use(&ctx.db, ctx.scope, c.id, answer.status == 401).await {
+        if let Err(e) = store::record_use(&ctx.db, ctx.scope, c.id, answer.status).await {
             tracing::warn!(error = %e.message, "could not record the use of an API connection");
         }
         Ok(ToolOutput {
@@ -608,7 +608,7 @@ fn auth_schema() -> Value {
         "properties": {
             "as": { "type": "string", "enum": ["none", "bearer", "basic", "header", "query", "oauth2"] },
             "name": { "type": "string", "maxLength": 100, "description": "Header or query parameter name" },
-            "prefix": { "type": "string", "maxLength": 40, "description": "Word before the key in the header, with its space" },
+            "prefix": { "type": "string", "maxLength": 40, "description": "Word before the key in the header, e.g. Bot" },
             "username": { "type": "string", "maxLength": 100, "description": "basic: what the user name is (\"your email address\"); query: the parameter that carries a second key" },
             "token_url": { "type": "string", "maxLength": 500, "description": "oauth2 client credentials: where tokens are given" },
             "scopes": { "type": "array", "maxItems": 50, "items": { "type": "string", "maxLength": 200 } }
@@ -630,6 +630,7 @@ fn setup_properties() -> serde_json::Map<String, Value> {
         "headers": { "type": "object", "maxProperties": 20, "additionalProperties": { "type": "string", "maxLength": 1000 }, "description": "Fixed headers the API requires (a version), never a key" },
         "openapi_url": { "type": "string", "maxLength": 1000, "description": "Its OpenAPI document, when it has one" },
         "docs_url": { "type": "string", "maxLength": 1000 },
+        "test_path": { "type": "string", "maxLength": 500, "description": "REST: a GET path that answers only with a right key and changes nothing, from the documentation, e.g. /users/@me. It is read to check the key" },
         "operations": {
             "type": "array",
             "maxItems": 100,
@@ -760,6 +761,7 @@ fn setup_of(args: &Value, current: Option<&Setup>, private: &[String]) -> Result
         "headers",
         "openapi_url",
         "docs_url",
+        "test_path",
     ];
     if !described.iter().any(|k| args.get(*k).is_some()) {
         return Ok(None);
@@ -806,14 +808,48 @@ fn setup_of(args: &Value, current: Option<&Setup>, private: &[String]) -> Result
             headers,
             openapi_url: or("openapi_url", before.and_then(|b| b.openapi_url.as_ref())),
             docs_url: or("docs_url", before.and_then(|b| b.docs_url.as_ref())),
+            test_path: or("test_path", before.and_then(|b| b.test_path.as_ref())),
         })
     };
     setup.target(private).map_err(explain)?;
     Ok(Some(setup))
 }
 
-const WAITS: &str = "The person reads it in My Bragnan → APIs, chooses a key from their vault if it needs one \
-                     and approves. Tell them so, and do not use it before.";
+/// What the model says of a proposal, with the link to the screen where it is decided.
+fn waits() -> String {
+    format!(
+        "Under your answer, the person sees a card where they read it, choose a key from their vault if it \
+         needs one, and approve or decline; the same is in [APIs]({}). Tell them so, with that link, and do \
+         not use the connection before.",
+        bragnan_core::app_links::section("apis").unwrap_or("/account")
+    )
+}
+
+/// Tells the person that a connection waits for them, in their language.
+async fn notify_proposed(tx: &mut Tx, ctx: &ToolCtx, c: &Connection) -> Result<(), Error> {
+    let locale: String = sqlx::query_scalar("SELECT locale FROM users WHERE id = $1")
+        .bind(ctx.scope.user_id)
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    let t = bragnan_notify::text::texts(&locale);
+    bragnan_notify::notify(
+        tx,
+        bragnan_notify::New {
+            user_id: ctx.scope.user_id,
+            kind: "approval.api",
+            title: bragnan_notify::text::fill(t.api_title, &[("name", &c.name)]),
+            body: Some(t.api_body.into()),
+            subject: json!({ "kind": "api", "id": c.id }),
+            priority: bragnan_notify::Priority::High,
+            group_key: Some(format!("api:{}", c.id)),
+            // Another proposal about the same connection is told again.
+            dedup_key: Some(format!("{}:{}", store::told(c.id), ctx.step_id)),
+        },
+    )
+    .await?;
+    Ok(())
+}
 
 struct ConnectTool(Private);
 
@@ -850,16 +886,20 @@ impl Tool for ConnectTool {
                         allow_changes: args["changes"] == true,
                         operations,
                     };
-                    store::propose(&mut tx, ctx.scope, &name, &proposal)
+                    let c = store::propose(&mut tx, ctx.scope, &name, &proposal)
                         .await
-                        .map_err(explain)?
+                        .map_err(explain)?;
+                    notify_proposed(&mut tx, &ctx, &c).await?;
+                    c
                 }
             };
             tx.commit().await.map_err(db_err)?;
             Ok(ToolOutput {
                 content: format!(
-                    "Proposed to connect {} (named {} in your calls). {WAITS}",
-                    c.name, c.slug
+                    "Proposed to connect {} (named {} in your calls). {}",
+                    c.name,
+                    c.slug,
+                    waits()
                 ),
                 summary: format!("Proposed to connect {}.", c.name),
                 subject: subject(c.id),
@@ -915,10 +955,11 @@ impl Tool for UpdateTool {
                         operations
                     },
                 };
-                store::propose_change(&mut tx, ctx.scope, c.id, &proposal)
+                let c = store::propose_change(&mut tx, ctx.scope, c.id, &proposal)
                     .await
                     .map_err(explain)?;
-                said.push(format!("Proposed the change. {WAITS}"));
+                notify_proposed(&mut tx, &ctx, &c).await?;
+                said.push(format!("Proposed the change. {}", waits()));
             } else if !operations.is_empty() {
                 let list: Vec<_> = operations.iter().filter_map(|o| o.operation().ok()).collect();
                 store::replace_operations(&mut tx, ctx.scope, c.id, "written", &list, false).await?;

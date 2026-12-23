@@ -211,6 +211,22 @@
     "monthBefore": "Forrige måned",
     "monthAfter": "Neste måned"
   },
+  "api": {
+    "title": "Koble til {name}?",
+    "address": "Adresse: {url}",
+    "username": "Brukernavn",
+    "key": "Nøkkel",
+    "keyKept": "Den blir prøvd, og deretter lagret i din safe. Assistenten ser den aldri.",
+    "changes": "La den endre ting der, ikke bare lese",
+    "changesAsked": "La den endre ting der, ikke bare lese: assistenten din ber om det",
+    "approve": "Godkjenn og koble til",
+    "decline": "Avslå",
+    "onSite": "Se alt på nettstedet",
+    "added": "{name} er koblet til",
+    "declined": "Denne tilkoblingen ble avslått, eller fjernet siden.",
+    "refusedKey": "API-en avviste denne nøkkelen.",
+    "notReached": "Den kunne ikke kobles til. Nettstedet sier hvorfor, og lar deg rette det."
+  },
   "approval": {
     "title": "Tillat: {title}?",
     "allow": "Tillat",

@@ -211,6 +211,22 @@
     "monthBefore": "Önceki ay",
     "monthAfter": "Sonraki ay"
   },
+  "api": {
+    "title": "{name} bağlansın mı?",
+    "address": "Adres: {url}",
+    "username": "Kullanıcı adı",
+    "key": "Anahtar",
+    "keyKept": "Denenir, ardından kasanızda saklanır. Asistan onu asla görmez.",
+    "changes": "Orada değişiklik yapmasına izin verin, sadece okuma değil",
+    "changesAsked": "Orada değişiklik yapmasına izin verin, sadece okuma değil: asistanınız bunu ister.",
+    "approve": "Onaylayın ve bağlanın",
+    "decline": "Reddedin",
+    "onSite": "Sitedeki her şeyi görün",
+    "added": "{name} bağlandı",
+    "declined": "Bu bağlantı reddedildi veya sonradan kaldırıldı.",
+    "refusedKey": "API bu anahtarı reddetti.",
+    "notReached": "Bağlanılamadı. Site nedenini söylüyor ve düzeltmenize izin veriyor."
+  },
   "approval": {
     "title": "İzin ver: {title}?",
     "allow": "İzin Ver",

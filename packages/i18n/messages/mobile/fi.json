@@ -211,6 +211,22 @@
     "monthBefore": "Edellinen kuukausi",
     "monthAfter": "Seuraava kuukausi"
   },
+  "api": {
+    "title": "Yhdistä {name}?",
+    "address": "Osoite: {url}",
+    "username": "Käyttäjänimi",
+    "key": "Avain",
+    "keyKept": "Sitä yritetään, ja se säilytetään holvissasi. Avustaja ei koskaan näe sitä.",
+    "changes": "Anna sen muuttaa asioita siellä, ei vain lukea",
+    "changesAsked": "Anna sen muuttaa asioita siellä, ei vain lukea: avustajasi pyytää sitä",
+    "approve": "Hyväksy ja yhdistä",
+    "decline": "Hylkää",
+    "onSite": "Näe kaikki sivustolla",
+    "added": "{name} on yhdistetty",
+    "declined": "Tämä yhteys hylättiin tai se on poistettu myöhemmin.",
+    "refusedKey": "API hylkäsi tämän avaimen.",
+    "notReached": "Yhteyttä ei voitu muodostaa. Sivusto kertoo miksi ja antaa sinun korjata sen."
+  },
   "approval": {
     "title": "Sallitaanko: {title}?",
     "allow": "Salli",

@@ -30041,7 +30041,7 @@
           },
           "status": {
             "type": "string",
-            "description": "`ok`, `unchecked` (nothing can tell), `proposed`, or the code of the last failure."
+            "description": "`ok`, `answers` (the API answers, nothing tells whether the key is right), `unchecked`, `proposed`,\nor the code of the last failure."
           }
         }
       },
@@ -30392,6 +30392,13 @@
               "null"
             ],
             "description": "The ready-made service, when it is one."
+          },
+          "test_path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What is read to know whether the key works, for an API described by hand."
           }
         }
       },
@@ -30469,6 +30476,13 @@
               "null"
             ],
             "description": "A ready-made service: only `address` is read then."
+          },
+          "test_path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A path to read to know whether the key works, `/users/@me`. Empty: the address of the API."
           }
         }
       },
@@ -31895,6 +31909,7 @@
           "title",
           "risk",
           "summary",
+          "shown",
           "arguments",
           "status",
           "can_remember",
@@ -31961,6 +31976,13 @@
             "type": "boolean",
             "description": "The request keeps asking for addresses, and nothing lets it search the web here."
           },
+          "shown": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApprovalShown"
+            },
+            "description": "What it shows, one thing after the other, for a client that lays it out; empty when `summary` says\neverything."
+          },
           "site": {
             "type": [
               "string",
@@ -31980,6 +32002,29 @@
             "type": "string"
           },
           "tool": {
+            "type": "string"
+          }
+        }
+      },
+      "ApprovalShown": {
+        "type": "object",
+        "required": [
+          "name",
+          "text"
+        ],
+        "properties": {
+          "code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The language of a text that is code (`json`)."
+          },
+          "name": {
+            "type": "string",
+            "description": "The name of an argument (`url`, `body`), or `request`, `key`, `sent_as`, `note`."
+          },
+          "text": {
             "type": "string"
           }
         }
@@ -53512,6 +53557,7 @@
           "item",
           "shares",
           "candidates",
+          "used_by",
           "history"
         ],
         "properties": {
@@ -53538,6 +53584,13 @@
               "$ref": "#/components/schemas/VaultShare"
             },
             "description": "People it is shared with (owner only)."
+          },
+          "used_by": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VaultUse"
+            },
+            "description": "What of the caller's signs in with it."
           }
         }
       },
@@ -53779,6 +53832,27 @@
         "properties": {
           "id": {
             "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "VaultUse": {
+        "type": "object",
+        "required": [
+          "kind",
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "description": "`api` (a connected API), `automation`, `source` (a password manager) or `cards` (a virtual card\nissuer)."
           },
           "name": {
             "type": "string"

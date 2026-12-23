@@ -286,6 +286,16 @@ pub struct MemberDto {
 }
 
 #[derive(Serialize, ToSchema)]
+#[schema(as = VaultUse)]
+pub struct UseDto {
+    /// `api` (a connected API), `automation`, `source` (a password manager) or `cards` (a virtual card
+    /// issuer).
+    pub kind: String,
+    pub id: Uuid,
+    pub name: String,
+}
+
+#[derive(Serialize, ToSchema)]
 #[schema(as = VaultItemDetail)]
 pub struct DetailDto {
     pub item: VaultItemDto,
@@ -293,6 +303,8 @@ pub struct DetailDto {
     pub shares: Vec<ShareDto>,
     /// Members of its workspace it could be shared with (owner only).
     pub candidates: Vec<MemberDto>,
+    /// What of the caller's signs in with it.
+    pub used_by: Vec<UseDto>,
     /// Latest accesses, newest first: all of them for the owner, the caller's own otherwise.
     pub history: Vec<AccessDto>,
 }
@@ -323,6 +335,7 @@ pub async fn get(
     } else {
         Vec::new()
     };
+    let used_by = items::used_by(&mut tx, id).await?;
     let history = items::history(&mut tx, id).await?;
     let ids: Vec<Uuid> = shares.iter().map(|s| s.user_id).collect();
     let mut avatars = bragnan_identity::avatar::of_users(&mut tx, &ids).await?;
@@ -343,6 +356,14 @@ pub async fn get(
             .map(|(user_id, display_name)| MemberDto {
                 user_id,
                 display_name,
+            })
+            .collect(),
+        used_by: used_by
+            .into_iter()
+            .map(|u| UseDto {
+                kind: u.kind,
+                id: u.id,
+                name: u.name,
             })
             .collect(),
         history: history

@@ -89,13 +89,36 @@ pub async fn request(
     }
 }
 
-/// Whether the key works: `None` when nothing can tell (an API described by hand).
+/// What a check found.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Checked {
+    /// The API answers and takes the key.
+    Works,
+    /// The API answers, and nothing in its answer tells whether the key is right: its address was read,
+    /// for want of a better one to try.
+    Answers,
+    /// The code of what is wrong.
+    Failed(&'static str),
+}
+
+impl Checked {
+    /// As the connection keeps it.
+    pub fn status(self) -> &'static str {
+        match self {
+            Checked::Works => "ok",
+            Checked::Answers => "answers",
+            Checked::Failed(code) => code,
+        }
+    }
+}
+
+/// Whether the API answers and the key works. A request is always made.
 pub async fn check(
     target: &Target,
     key: Option<Key>,
     secret_id: Option<Uuid>,
     private: &[String],
-) -> Option<Result<(), &'static str>> {
+) -> Checked {
     let graphql_query;
     let asked = match (&target.check, target.kind) {
         (Some(Check::Rest { method, path }), _) => Request {
@@ -120,12 +143,32 @@ pub async fn check(
                 ..Request::default()
             }
         }
-        (None, Kind::Rest) => return None,
+        (None, Kind::Rest) => Request {
+            max: 64 * 1024,
+            ..Request::default()
+        },
     };
-    Some(match request(target, key, secret_id, asked, private).await {
-        Ok(answer) => state_of(target.kind, &answer),
-        Err(f) => Err(f.code()),
-    })
+    let answer = match request(target, key, secret_id, asked, private).await {
+        Ok(answer) => answer,
+        Err(f) => return Checked::Failed(f.code()),
+    };
+    if target.check.is_none() && target.kind == Kind::Rest {
+        return at_its_address(target, &answer);
+    }
+    match state_of(target.kind, &answer) {
+        Ok(()) => Checked::Works,
+        Err(code) => Checked::Failed(code),
+    }
+}
+
+/// What the answer at the address of an API says: often "nothing here", which is an answer all the same.
+/// Only "who are you?" says something of the key.
+fn at_its_address(target: &Target, answer: &Answer) -> Checked {
+    match answer.status {
+        401 => Checked::Failed("unauthorized"),
+        s if (200..300).contains(&s) && target.auth == crate::Auth::None => Checked::Works,
+        _ => Checked::Answers,
+    }
 }
 
 /// What an answer says of the connection.

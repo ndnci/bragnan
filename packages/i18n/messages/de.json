@@ -1554,6 +1554,24 @@
       },
       "titleSeveral": "Erlauben: {action}? (×{count})",
       "what": "Was es tun möchte",
+      "named": "{name}:",
+      "fields": {
+        "request": "Anfrage",
+        "key": "Schlüssel aus deinem Tresor",
+        "sent_as": "Gesendet als",
+        "headers": "Kopfzeilen",
+        "body": "Gesendeter Inhalt",
+        "query": "Suche oder Parameter",
+        "url": "Adresse",
+        "path": "Pfad",
+        "to": "An",
+        "subject": "Betreff",
+        "text": "Text",
+        "title": "Titel",
+        "name": "Name",
+        "code": "Programm",
+        "reason": "Warum"
+      },
       "oneByOne": "Eins nach dem anderen beantworten",
       "together": "Alle auf einmal beantworten ({count})",
       "longer": {
@@ -2468,7 +2486,8 @@
         "quarantined": "Datei in Quarantäne"
       },
       "approval": {
-        "requested": "Zustimmung nötig"
+        "requested": "Zustimmung nötig",
+        "api": "Zu genehmigende Verbindung"
       },
       "reminder": {
         "due": "Erinnerung"
@@ -3582,6 +3601,16 @@
     "lastUsed": "genutzt {when}",
     "showCode": "Code anzeigen",
     "codeLeft": "Noch {seconds} Sekunden",
+    "usedBy": {
+      "title": "Verwendet von",
+      "intro": "Was sich mit diesem Eintrag anmeldet. Ein neuer Wert erreicht alle auf einmal; ohne den Eintrag funktionieren sie nicht mehr.",
+      "kinds": {
+        "api": "Verbundenes API",
+        "automation": "Automatisierung",
+        "source": "Passwort-Manager",
+        "cards": "Virtuelle Karten"
+      }
+    },
     "sharing": {
       "title": "Teilen",
       "intro": "Personen, mit denen du teilst, können ihn sehen und kopieren, aber nie ändern oder weiterteilen. Du kannst den Zugriff jederzeit entziehen.",
@@ -5784,6 +5813,9 @@
     "key": {
       "title": "Schlüssel",
       "intro": "Er wird in deinem Tresor aufbewahrt, nur an diese API gesendet und niemals dem Assistenten gezeigt.",
+      "current": "Der verwendete Schlüssel befindet sich in deinem Tresor unter „{name}“.",
+      "replaces": "Zuerst versucht, dann in deinem Tresor aufbewahrt. Wenn „{name}“ hier nur für dieses API erstellt wurde, ersetzt der neue Schlüssel dort den alten; andernfalls erhält er einen eigenen Eintrag.",
+      "savedIn": "Zuerst versucht, dann in deinem Tresor aufbewahrt. Ein bereits vorhandener Schlüssel wird von dort verwendet, nie zweimal gespeichert.",
       "new": "Neuer Schlüssel",
       "vault": "Aus meinem Tresor",
       "item": "Element des Tresors",
@@ -5815,15 +5847,29 @@
     "remove": "{name} entfernen",
     "removeConfirm": "{name} entfernen? Dein Assistent wird es nicht mehr verwenden. Der Schlüssel bleibt in deinem Tresor.",
     "used": "verwendet {date}",
-    "keyFrom": "Schlüssel: {name}",
+    "keyIn": "Schlüssel in deinem Tresor aufbewahrt, in",
+    "checked": {
+      "ok": "{name} antwortet und akzeptiert den Schlüssel",
+      "answers": "{name} antwortet. Nichts an dieser Adresse verrät, ob der Schlüssel richtig ist: Gib in „Bearbeiten“ eine Testadresse an, um dies herauszufinden",
+      "failed": "{name}: {reason}"
+    },
+    "testPath": "Testadresse (optional)",
+    "testedAt": "Getestete Adresse",
+    "testPathHint": "Eine Adresse, die nur mit einem richtigen Schlüssel antwortet, nach der Adresse des API. Sie wird gelesen, nie geändert, um deinen Schlüssel zu überprüfen.",
+    "sentLike": "Gesendet als",
+    "open": "Öffnen",
     "status": {
       "ok": "Funktioniert",
+      "answers": "Antwortet, Schlüssel nicht überprüfbar",
+      "checking": "Überprüfung läuft",
       "unchecked": "Nicht geprüft",
       "noKey": "Kein Schlüssel",
       "error": "Problem"
     },
     "statusInfo": {
       "ok": "Die API antwortet und akzeptiert den Schlüssel.",
+      "answers": "Das API antwortet, aber nichts an seiner Adresse verrät, ob der Schlüssel richtig ist. Die erste Verwendung wird es zeigen, oder eine in „Bearbeiten“ angegebene Testadresse.",
+      "checking": "Eine Anfrage ist auf dem Weg zum API.",
       "unchecked": "Nichts sagt im Voraus, ob der Schlüssel funktioniert: Die erste Verwendung wird es zeigen.",
       "noKey": "Der Schlüssel wurde aus dem Tresor gelöscht oder wird nicht mehr mit dir geteilt. Bearbeite die Verbindung, um einen anderen auszuwählen.",
       "error": "Der letzte Versuch hat nicht funktioniert. Der Grund steht unter dem Namen."
@@ -5840,8 +5886,12 @@
       "title": "Warten auf deine Entscheidung",
       "intro": "Dein Assistent schlägt diese Verbindungen vor. Er verwendet keine davon, bevor du sie freigibst.",
       "change": "Eine Änderung an einer bereits verwendeten Verbindung, die so bleibt, bis du entscheidest.",
+      "accept": "Akzeptieren",
+      "reads": "Es wird dort nur lesen und nichts ändern.",
+      "writes": "Es wird dort auch Dinge erstellen, ändern und löschen können. Es fragt dich zuerst.",
       "read": "Lesen und entscheiden",
       "decline": "Ablehnen",
+      "declined": "Diese Verbindung wurde abgelehnt oder seitdem entfernt.",
       "approve": "Freigeben und verbinden",
       "approveOf": "{name} verbinden?",
       "sure": "Dein Schlüssel wird an {host} gesendet. Stelle sicher, dass dies die richtige Adresse ist, bevor du ihn übergibst.",

@@ -53,6 +53,7 @@ import { say, stopSpeaking, useSpeaking } from "@/speaker";
 import { useApi, useApp } from "@/state";
 import { AnswerCard } from "@/ui/AnswerCard";
 import { ApprovalCard } from "@/ui/ApprovalCard";
+import { ApiProposal } from "@/ui/ApiProposal";
 import { Composer } from "@/ui/composer/Composer";
 import { LimitsForm } from "@/ui/composer/LimitsForm";
 import { emptyMessage, uploadAll, type Message } from "@/ui/composer/message";
@@ -439,7 +440,7 @@ export default function Chat() {
       />
     );
 
-  const name = me.data?.user.first_name ?? me.data?.user.display_name ?? "";
+  const name = me.data?.user.first_name || me.data?.user.display_name;
   return (
     <View style={[styles.fill, { backgroundColor: theme.bg }]}>
       <Sky
@@ -477,7 +478,7 @@ export default function Chat() {
                     lineBreakStrategyIOS="push-out"
                     style={[styles.hello, { color: theme.text }]}
                   >
-                    {t("hello", { name })}
+                    {name ? t("hello", { name }) : ts("presence.greeting")}
                   </Text>
                 ) : me.isError ? (
                   <>
@@ -552,6 +553,11 @@ export default function Chat() {
                 {approvalBatches(turn.view.approvals).map((asked) => (
                   <ApprovalCard key={asked[0].id} asked={asked} />
                 ))}
+                {turn.view.steps
+                  .filter((s) => s.tool === "api_connect" && s.status === "succeeded" && s.subject)
+                  .map((s) => (
+                    <ApiProposal key={s.id} id={s.subject?.id ?? ""} />
+                  ))}
                 {turn.view.phase === "paused" && turn.view.limit && (
                   <AtLimit runId={turn.runId} limit={turn.view.limit} />
                 )}

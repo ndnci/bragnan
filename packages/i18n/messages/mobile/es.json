@@ -211,6 +211,22 @@
     "monthBefore": "Mes anterior",
     "monthAfter": "Mes siguiente"
   },
+  "api": {
+    "title": "¿Conectar {name}?",
+    "address": "Dirección: {url}",
+    "username": "Nombre de usuario",
+    "key": "Clave",
+    "keyKept": "Se prueba, luego se guarda en tu bóveda. El asistente nunca la ve.",
+    "changes": "Permite que cambie cosas allí, no solo leer",
+    "changesAsked": "Permite que cambie cosas allí, no solo leer: tu asistente lo solicita",
+    "approve": "Aprueba y conecta",
+    "decline": "Rechaza",
+    "onSite": "Ve todo en el sitio",
+    "added": "{name} está conectado",
+    "declined": "Esta conexión fue rechazada, o eliminada posteriormente.",
+    "refusedKey": "La API rechazó esta clave.",
+    "notReached": "No se pudo conectar. El sitio dice por qué y te permite corregirlo."
+  },
   "approval": {
     "title": "¿Permitir: {title}?",
     "allow": "Permitir",

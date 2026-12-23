@@ -1,5 +1,6 @@
 "use client";
 
+import type { Shown } from "@bragnan/client/asked";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import type { PlanStep } from "@bragnan/client/stages";
@@ -40,6 +41,7 @@ export interface PendingApproval {
   batchId: string;
   /** It keeps asking for addresses, and nothing lets it search the web here. */
   searchMissing: boolean;
+  shown: Shown[];
   /** Unix seconds. */
   expiresAt: number;
   /** `pending` until answered, then the resolution. */
@@ -376,6 +378,7 @@ export function useRunStream(runId: string): RunView {
         site?: string | null;
         batch_id?: string;
         search_missing?: boolean;
+        shown?: Shown[];
         expires_at?: number;
       };
       if (!p.approval_id) return;
@@ -385,6 +388,7 @@ export function useRunStream(runId: string): RunView {
         title: p.title ?? p.tool ?? "",
         risk: p.risk ?? "sensitive",
         summary: p.summary ?? "",
+        shown: p.shown ?? [],
         canRemember: p.can_remember ?? false,
         reason: p.reason ?? null,
         site: p.site ?? null,

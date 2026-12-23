@@ -211,6 +211,22 @@
     "monthBefore": "Mese precedente",
     "monthAfter": "Mese successivo"
   },
+  "api": {
+    "title": "Collegare {name}?",
+    "address": "Indirizzo: {url}",
+    "username": "Nome utente",
+    "key": "Chiave",
+    "keyKept": "Viene provata, poi conservata nel tuo caveau. L'assistente non la vede mai.",
+    "changes": "Consenti di modificare le cose, non solo di leggere",
+    "changesAsked": "Consenti di modificare le cose, non solo di leggere: il tuo assistente lo richiede",
+    "approve": "Approva e collega",
+    "decline": "Rifiuta",
+    "onSite": "Vedi tutto sul sito",
+    "added": "{name} è collegato",
+    "declined": "Questa connessione è stata rifiutata o rimossa successivamente.",
+    "refusedKey": "L'API ha rifiutato questa chiave.",
+    "notReached": "Impossibile connettersi. Il sito spiega il motivo e ti permette di correggerlo."
+  },
   "approval": {
     "title": "Consentire: {title}?",
     "allow": "Consenti",

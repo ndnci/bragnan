@@ -3,12 +3,14 @@
  * of the same kind for longer (not for critical ones), or refuse (ADR-0117).
  */
 import { useState } from "react";
-import { StyleSheet, View } from "react-native";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
-import { whatIsAsked } from "@bragnan/client/asked";
+import { whatIsAsked, type Shown } from "@bragnan/client/asked";
 import { unwrap } from "@bragnan/sdk";
 import { useApi } from "@/state";
+import { useTheme } from "./theme";
+import { MONO } from "./fonts";
 import { Button, Card, Label, Note } from "./kit";
 import { useToolName } from "./toolName";
 
@@ -17,11 +19,54 @@ export interface ApprovalLike {
   tool?: string | null;
   title: string;
   summary: string;
+  /** What to show, one thing after the other; empty when `summary` says everything. */
+  shown: Shown[];
   risk: string;
   canRemember: boolean;
   /** `outside_content` or `unknown_address`: what the request read could be steering it. */
   reason: string | null;
   status: string;
+}
+
+/** What an action does: each thing under its name, what is code as code; or its sentence. */
+function What({ asked: a }: { asked: ApprovalLike }) {
+  const t = useTranslations("shared.approval.fields");
+  const ts = useTranslations("shared.approval");
+  const theme = useTheme();
+  if (a.shown.length === 0) {
+    const what = whatIsAsked(a.title, a.summary);
+    return what ? <Note>{what}</Note> : null;
+  }
+  return (
+    <View style={styles.what}>
+      {a.shown.map((s, i) => {
+        const name = t.has(s.name) ? t(s.name) : s.name.replaceAll("_", " ");
+        if (s.name === "note") return <Note key={i}>{s.text}</Note>;
+        if (!s.code)
+          return (
+            <Note key={i}>
+              {a.shown.length > 1 && `${ts("named", { name })} `}
+              <Text selectable style={{ color: theme.text }}>
+                {s.text}
+              </Text>
+            </Note>
+          );
+        return (
+          <View key={i} style={styles.what}>
+            <Note>{name}</Note>
+            <ScrollView
+              nestedScrollEnabled
+              style={[styles.code, { borderColor: theme.line, backgroundColor: theme.bg }]}
+            >
+              <Text selectable style={[styles.mono, { color: theme.text }]}>
+                {s.text}
+              </Text>
+            </ScrollView>
+          </View>
+        );
+      })}
+    </View>
+  );
 }
 
 const LONGER = ["request", "hour", "always"] as const;
@@ -73,10 +118,9 @@ export function ApprovalCard({ asked }: { asked: readonly [ApprovalLike, ...Appr
           ? t("titleSeveral", { title: toolName(a.tool, a.title), count: asked.length })
           : t("title", { title: toolName(a.tool, a.title) })}
       </Label>
-      {asked.map((one) => {
-        const what = whatIsAsked(one.title, one.summary);
-        return what ? <Note key={one.id}>{what}</Note> : null;
-      })}
+      {asked.map((one) => (
+        <What key={one.id} asked={one} />
+      ))}
       {a.reason && <Note>{ts(a.reason === "unknown_address" ? "unknownAddress" : "outsideContent")}</Note>}
       {a.risk === "critical" && <Note tone="warn">{t("critical")}</Note>}
       {error && <Note tone="danger">{tc("error")}</Note>}
@@ -132,4 +176,9 @@ export function ApprovalCard({ asked }: { asked: readonly [ApprovalLike, ...Appr
   );
 }
 
-const styles = StyleSheet.create({ row: { flexDirection: "row", flexWrap: "wrap", gap: 8 } });
+const styles = StyleSheet.create({
+  row: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
+  what: { gap: 4 },
+  code: { maxHeight: 220, borderWidth: StyleSheet.hairlineWidth, borderRadius: 10, padding: 10 },
+  mono: { fontFamily: MONO, fontSize: 12, lineHeight: 17 },
+});

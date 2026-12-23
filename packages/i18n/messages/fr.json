@@ -1554,6 +1554,24 @@
       },
       "titleSeveral": "Autoriser : {action} ? (×{count})",
       "what": "Ce qu’il veut faire",
+      "named": "{name} :",
+      "fields": {
+        "request": "Demande",
+        "key": "Clé de votre coffre",
+        "sent_as": "Envoyé en tant que",
+        "headers": "En-têtes",
+        "body": "Contenu envoyé",
+        "query": "Recherche ou paramètres",
+        "url": "Adresse",
+        "path": "Chemin",
+        "to": "À",
+        "subject": "Objet",
+        "text": "Texte",
+        "title": "Titre",
+        "name": "Nom",
+        "code": "Programme",
+        "reason": "Pourquoi"
+      },
       "oneByOne": "Répondre un par un",
       "together": "Répondre à tous en une fois ({count})",
       "longer": {
@@ -2468,7 +2486,8 @@
         "quarantined": "Fichier en quarantaine"
       },
       "approval": {
-        "requested": "Accord nécessaire"
+        "requested": "Accord nécessaire",
+        "api": "Connexion à approuver"
       },
       "reminder": {
         "due": "Rappel"
@@ -3582,6 +3601,16 @@
     "lastUsed": "utilisé {when}",
     "showCode": "Afficher le code",
     "codeLeft": "{seconds} secondes restantes",
+    "usedBy": {
+      "title": "Utilisé par",
+      "intro": "Ce qui se connecte avec cet élément. Une nouvelle valeur les atteint tous en même temps ; sans l’élément, ils cessent de fonctionner.",
+      "kinds": {
+        "api": "API connectée",
+        "automation": "Automatisation",
+        "source": "Gestionnaire de mots de passe",
+        "cards": "Cartes virtuelles"
+      }
+    },
     "sharing": {
       "title": "Partage",
       "intro": "Les personnes avec qui vous partagez peuvent le voir et le copier, jamais le modifier ni le repartager. Vous pouvez retirer l’accès à tout moment.",
@@ -5784,6 +5813,9 @@
     "key": {
       "title": "Clé",
       "intro": "Elle est conservée dans votre coffre, envoyée uniquement à cette API, et jamais montrée à l'assistant.",
+      "current": "La clé utilisée se trouve dans votre coffre, dans « {name} ».",
+      "replaces": "Essayée d’abord, puis conservée dans votre coffre. Lorsque « {name} » a été créé ici pour cette API uniquement, la nouvelle clé prend la place de l’ancienne ; sinon, elle obtient son propre élément.",
+      "savedIn": "Essayée d’abord, puis conservée dans votre coffre. Une clé déjà présente est utilisée à partir de là, jamais enregistrée deux fois.",
       "new": "Nouvelle clé",
       "vault": "Depuis mon coffre",
       "item": "Élément du coffre",
@@ -5815,15 +5847,29 @@
     "remove": "Supprimer {name}",
     "removeConfirm": "Supprimer {name} ? Votre assistant ne l'utilisera plus. Sa clé reste dans votre coffre.",
     "used": "utilisé le {date}",
-    "keyFrom": "Clé : {name}",
+    "keyIn": "Clé conservée dans votre coffre, dans",
+    "checked": {
+      "ok": "{name} répond et accepte la clé",
+      "answers": "{name} répond. Rien à cette adresse n’indique si la clé est correcte : donnez une adresse de test dans Modifier pour le savoir",
+      "failed": "{name} : {reason}"
+    },
+    "testPath": "Adresse de test (facultative)",
+    "testedAt": "Adresse testée",
+    "testPathHint": "Une adresse qui ne répond qu’avec une clé correcte, après l’adresse de l’API. Elle est lue, jamais modifiée, pour vérifier votre clé.",
+    "sentLike": "Envoyé en tant que",
+    "open": "Ouvrir",
     "status": {
       "ok": "Fonctionne",
+      "answers": "Répond, clé non vérifiable",
+      "checking": "Vérification",
       "unchecked": "Non vérifié",
       "noKey": "Pas de clé",
       "error": "Problème"
     },
     "statusInfo": {
       "ok": "L'API répond et accepte la clé.",
+      "answers": "L’API répond, mais rien à son adresse n’indique si la clé est correcte. La première utilisation le fera, ou une adresse de test donnée dans Modifier.",
+      "checking": "Une requête est en cours vers l’API.",
       "unchecked": "Rien ne permet de savoir à l'avance si la clé fonctionne : la première utilisation le dira.",
       "noKey": "La clé a été supprimée du coffre, ou n'est plus partagée avec vous. Modifiez la connexion pour en choisir une autre.",
       "error": "La dernière tentative a échoué. La raison se trouve sous le nom."
@@ -5840,8 +5886,12 @@
       "title": "En attente de votre décision",
       "intro": "Votre assistant propose ces connexions. Il n'en utilise aucune avant que vous ne l'approuviez.",
       "change": "Une modification d'une connexion que vous utilisez déjà, qui continue telle quelle jusqu'à ce que vous décidiez.",
+      "accept": "Accepter",
+      "reads": "Il pourra seulement y lire, sans rien modifier.",
+      "writes": "Il pourra aussi y créer, modifier et supprimer des éléments. Il vous demande votre accord avant.",
       "read": "Lire et décider",
       "decline": "Refuser",
+      "declined": "Cette connexion a été refusée ou supprimée depuis.",
       "approve": "Approuver et connecter",
       "approveOf": "Connecter {name} ?",
       "sure": "Votre clé sera envoyée à {host}. Assurez-vous qu'il s'agit de la bonne adresse avant de la donner.",

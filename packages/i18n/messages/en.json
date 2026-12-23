@@ -1554,6 +1554,24 @@
       },
       "titleSeveral": "Allow: {action}? (×{count})",
       "what": "What it wants to do",
+      "named": "{name}:",
+      "fields": {
+        "request": "Request",
+        "key": "Key from your vault",
+        "sent_as": "Sent as",
+        "headers": "Headers",
+        "body": "Content sent",
+        "query": "Search or parameters",
+        "url": "Address",
+        "path": "Path",
+        "to": "To",
+        "subject": "Subject",
+        "text": "Text",
+        "title": "Title",
+        "name": "Name",
+        "code": "Program",
+        "reason": "Why"
+      },
       "oneByOne": "Answer one by one",
       "together": "Answer all at once ({count})",
       "longer": {
@@ -2468,7 +2486,8 @@
         "quarantined": "File quarantined"
       },
       "approval": {
-        "requested": "Approval needed"
+        "requested": "Approval needed",
+        "api": "Connection to approve"
       },
       "reminder": {
         "due": "Reminder"
@@ -3582,6 +3601,16 @@
     "lastUsed": "used {when}",
     "showCode": "Show code",
     "codeLeft": "{seconds} seconds left",
+    "usedBy": {
+      "title": "Used by",
+      "intro": "What signs in with this item. A new value reaches all of them at once; without the item, they stop working.",
+      "kinds": {
+        "api": "Connected API",
+        "automation": "Automation",
+        "source": "Password manager",
+        "cards": "Virtual cards"
+      }
+    },
     "sharing": {
       "title": "Sharing",
       "intro": "People you share with can see and copy it, never change or re-share it. You can revoke access at any time.",
@@ -5784,6 +5813,9 @@
     "key": {
       "title": "Key",
       "intro": "It is kept in your vault, sent to this API only, and never shown to the assistant.",
+      "current": "The key in use is in your vault, in “{name}”.",
+      "replaces": "Tried first, then kept in your vault. When “{name}” was made here for this API alone, the new key takes the place of the old one there; otherwise it gets an item of its own.",
+      "savedIn": "Tried first, then kept in your vault. A key that is already there is used from there, never saved twice.",
       "new": "New key",
       "vault": "From my vault",
       "item": "Item of the vault",
@@ -5815,15 +5847,29 @@
     "remove": "Remove {name}",
     "removeConfirm": "Remove {name}? Your assistant will no longer use it. Its key stays in your vault.",
     "used": "used {date}",
-    "keyFrom": "Key: {name}",
+    "keyIn": "Key kept in your vault, in",
+    "checked": {
+      "ok": "{name} answers and accepts the key",
+      "answers": "{name} answers. Nothing at this address tells whether the key is right: give a test address in Edit to find out",
+      "failed": "{name}: {reason}"
+    },
+    "testPath": "Test address (optional)",
+    "testedAt": "Address tried",
+    "testPathHint": "An address that only answers with a right key, after the address of the API. It is read, never changed, to check your key.",
+    "sentLike": "Sent as",
+    "open": "Open",
     "status": {
       "ok": "Working",
+      "answers": "Answers, key not verifiable",
+      "checking": "Checking",
       "unchecked": "Not checked",
       "noKey": "No key",
       "error": "Problem"
     },
     "statusInfo": {
       "ok": "The API answers and accepts the key.",
+      "answers": "The API answers, but nothing at its address tells whether the key is right. The first use will, or a test address given in Edit.",
+      "checking": "A request is on its way to the API.",
       "unchecked": "Nothing tells in advance whether the key works: the first use will.",
       "noKey": "The key was deleted from the vault, or is no longer shared with you. Edit the connection to choose another.",
       "error": "The last try did not work. The reason is under the name."
@@ -5840,8 +5886,12 @@
       "title": "Waiting for your decision",
       "intro": "Your assistant proposes these connections. It uses none of them before you approve it.",
       "change": "A change to a connection you already use, which goes on as it is until you decide.",
+      "accept": "Accept",
+      "reads": "It will only read there, and change nothing.",
+      "writes": "It will also be able to create, change and delete things there. It asks you first.",
       "read": "Read and decide",
       "decline": "Decline",
+      "declined": "This connection was declined, or removed since.",
       "approve": "Approve and connect",
       "approveOf": "Connect {name}?",
       "sure": "Your key will be sent to {host}. Make sure this is the right address before you give it.",

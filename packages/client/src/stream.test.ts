@@ -110,6 +110,12 @@ describe("run view", () => {
         summary: "Added “Milk”",
       },
     ]);
+    // What the step made, when it says so: its card is shown under the answer
+    const made = applyEvent(v, "step.updated", ev("", { step_id: "s1", subject: { kind: "api", id: "c1" } }));
+    expect(made.steps[0]).toMatchObject({
+      status: "succeeded",
+      subject: { kind: "api", id: "c1" },
+    });
     v = applyEvent(
       v,
       "approval.requested",

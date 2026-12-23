@@ -5,9 +5,10 @@ import { useDebouncedValue, useMediaQuery } from "@mantine/hooks";
 import {
   IconArrowLeft,
   IconArrowsTransferDown,
-  IconReceipt,
+  IconLayoutGrid,
   IconPlugConnected,
   IconPlus,
+  IconReceipt,
   IconSearch,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
@@ -132,13 +133,36 @@ export default function VaultPanel() {
                 </Tooltip>
               </div>
             </div>
+            {/* One line in every language: an icon each, and the name of the one chosen. */}
             <SegmentedControl
               size="xs"
-              fullWidth
               value={kind}
               onChange={setKind}
               aria-label={t("filter")}
-              data={["all", ...vaultKinds].map((k) => ({ value: k, label: t(`filters.${k}`) }))}
+              data-testid="vault-kinds"
+              styles={{
+                root: { flexWrap: "nowrap" },
+                control: { flex: "1 0 auto" },
+                label: { paddingInline: 8 },
+              }}
+              data={["all", ...vaultKinds].map((k) => {
+                const name = t(`filters.${k}`);
+                return {
+                  value: k,
+                  label: (
+                    <Tooltip label={name} disabled={k === kind}>
+                      <span className="flex items-center gap-1.5">
+                        {k === "all" ? (
+                          <IconLayoutGrid size={15} stroke={1.6} aria-hidden="true" />
+                        ) : (
+                          <KindIcon kind={k} size={15} />
+                        )}
+                        <span className={k === kind ? "whitespace-nowrap" : "sr-only"}>{name}</span>
+                      </span>
+                    </Tooltip>
+                  ),
+                };
+              })}
             />
             {items.isLoading ? (
               <ListSkeleton />

@@ -211,6 +211,22 @@
     "monthBefore": "Mois précédent",
     "monthAfter": "Mois suivant"
   },
+  "api": {
+    "title": "Connecter {name} ?",
+    "address": "Adresse : {url}",
+    "username": "Nom d'utilisateur",
+    "key": "Clé",
+    "keyKept": "Elle est essayée, puis conservée dans votre coffre. L'assistant ne la voit jamais.",
+    "changes": "Lui permettre de modifier des choses là-bas, pas seulement lire",
+    "changesAsked": "Lui permettre de modifier des choses là-bas, pas seulement lire : votre assistant le demande",
+    "approve": "Approuver et connecter",
+    "decline": "Refuser",
+    "onSite": "Voir tout sur le site",
+    "added": "{name} est connecté",
+    "declined": "Cette connexion a été refusée ou supprimée depuis.",
+    "refusedKey": "L'API a refusé cette clé.",
+    "notReached": "La connexion n'a pas pu être établie. Le site en explique la raison et vous permet de la corriger."
+  },
   "approval": {
     "title": "Autoriser : {title} ?",
     "allow": "Autoriser",

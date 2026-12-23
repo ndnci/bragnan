@@ -105,6 +105,8 @@
   "approval_body": "{action}: Bragnan wartet auf deine Antwort.",
   "limit_title": "Eine Anfrage hat ihr Limit erreicht",
   "limit_body": "„{request}“ ist pausiert mit allem, was es gefunden hat. Gib ihm mehr oder frage nach dem, was es bisher hat.",
+  "api_title": "{name}: eine Verbindung wartet auf deine Freigabe",
+  "api_body": "Dein Assistent schlägt vor, eine Verbindung herzustellen. Lies, wohin dein Schlüssel gehen würde, wähle ihn aus und gib ihn frei oder lehne ab.",
   "script_title": "{name}: ein Programm wartet auf deine Zustimmung",
   "script_body": "Lies es unter Automationen, mit den Websites, die es erreichen darf, und gib es frei oder nicht.",
   "views": {

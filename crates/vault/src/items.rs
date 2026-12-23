@@ -68,7 +68,14 @@ pub fn check_fields(kind: SecretKind, fields: &Value) -> Result<Map<String, Valu
         if k == "totp" || k == "secret" {
             Totp::parse(s).map_err(|_| Error::field(&format!("fields.{k}"), "invalid_totp"))?;
         }
-        out.insert(k.clone(), Value::String(s.clone()));
+        // A key copied from a page often comes with a space or a new line, which no service accepts. A
+        // password may hold them.
+        let s = if kind == SecretKind::ApiKey && k == "key" {
+            s.trim().to_owned()
+        } else {
+            s.clone()
+        };
+        out.insert(k.clone(), Value::String(s));
     }
     if !required.iter().any(|k| out.contains_key(*k)) {
         return Err(Error::field(&format!("fields.{}", required[0]), "required"));
@@ -187,6 +194,35 @@ pub async fn list(tx: &mut Tx, q: &ItemQuery) -> Result<Vec<Item>, Error> {
     .bind(q.kind.map(SecretKind::as_str))
     .bind(pattern)
     .bind(q.tag.as_deref().map(|t| t.trim().to_lowercase()))
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)
+}
+
+/// Something of the caller that signs in with an item.
+#[derive(Debug, Clone, PartialEq, sqlx::FromRow)]
+pub struct Use {
+    /// `api`, `automation`, `source` (a password manager) or `cards` (what issues virtual cards).
+    pub kind: String,
+    pub id: Uuid,
+    pub name: String,
+}
+
+/// What of the caller's uses an item, by name: what stops working without it, and follows it when it
+/// changes.
+pub async fn used_by(tx: &mut Tx, id: Uuid) -> Result<Vec<Use>, Error> {
+    sqlx::query_as(
+        "SELECT 'api' AS kind, id, name FROM api_connections WHERE secret_id = $1
+         UNION
+         SELECT 'automation', a.id, a.name FROM automation_sign_ins s JOIN automations a ON a.id = s.automation_id
+         WHERE s.secret_id = $1
+         UNION
+         SELECT 'source', id, name FROM vault_sources WHERE token_secret_id = $1
+         UNION
+         SELECT 'cards', id, label FROM card_issuers WHERE secret_id = $1
+         ORDER BY 3, 2 LIMIT 100",
+    )
+    .bind(id)
     .fetch_all(&mut **tx)
     .await
     .map_err(db_err)

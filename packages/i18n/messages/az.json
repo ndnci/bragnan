@@ -1554,6 +1554,24 @@
       },
       "titleSeveral": "İcazə ver: {action}? (×{count})",
       "what": "Etmək istədiyi şey",
+      "named": "{name}:",
+      "fields": {
+        "request": "Tələb",
+        "key": "Sizin xəzinənizdən açar",
+        "sent_as": "Kimi göndərilib",
+        "headers": "Başlıqlar",
+        "body": "Göndərilən məzmun",
+        "query": "Axtarış və ya parametrlər",
+        "url": "Ünvan",
+        "path": "Yol",
+        "to": "Kimə",
+        "subject": "Mövzu",
+        "text": "Mətn",
+        "title": "Başlıq",
+        "name": "Ad",
+        "code": "Proqram",
+        "reason": "Niyə"
+      },
       "oneByOne": "Bir-bir cavablandır",
       "together": "Hamısını bir dəfəyə cavablandır ({count})",
       "longer": {
@@ -2468,7 +2486,8 @@
         "quarantined": "Fayl karantinə alındı"
       },
       "approval": {
-        "requested": "Təsdiq tələb olunur"
+        "requested": "Təsdiq tələb olunur",
+        "api": "Təsdiq ediləcək əlaqə"
       },
       "reminder": {
         "due": "Xatırlatma"
@@ -3582,6 +3601,16 @@
     "lastUsed": "{when} istifadə edildi",
     "showCode": "Kodu göstər",
     "codeLeft": "{seconds} saniyə qaldı",
+    "usedBy": {
+      "title": "İstifadə edənlər",
+      "intro": "Bu element ilə nə daxil olur. Yeni dəyər eyni anda bütün onlara çatır; element olmadan onlar işləməyi dayandırır.",
+      "kinds": {
+        "api": "Qoşulmuş API",
+        "automation": "Avtomatlaşdırma",
+        "source": "Şifrə meneceri",
+        "cards": "Virtual kartlar"
+      }
+    },
     "sharing": {
       "title": "Paylaşma",
       "intro": "Paylaşdığınız insanlar onu görə və kopyalaya bilər, heç vaxt dəyişdirə və ya yenidən paylaşa bilməz. İstənilən vaxt girişi ləğv edə bilərsiniz.",
@@ -5784,6 +5813,9 @@
     "key": {
       "title": "Açar",
       "intro": "O, anbarınızda saxlanılır, yalnız bu API-ə göndərilir və köməkçiyə heç vaxt göstərilmir.",
+      "current": "İstifadədə olan açar sizin xəzinənizdədir, “{name}” içərisində.",
+      "replaces": "İlk sınaqdan keçirilir, sonra xəzinənizdə saxlanılır. “{name}” burada yalnız bu API üçün yaradıldıqda, yeni açar orada köhnə açarın yerini alır; əks halda öz elementini alır.",
+      "savedIn": "İlk sınaqdan keçirilir, sonra xəzinənizdə saxlanılır. Artıq orada olan açar oradan istifadə olunur, heç vaxt iki dəfə saxlanılmır.",
       "new": "Yeni açar",
       "vault": "Anbarımdan",
       "item": "Anbar elementi",
@@ -5815,15 +5847,29 @@
     "remove": "{name} silin",
     "removeConfirm": "{name} silinsin? Köməkçiniz artıq ondan istifadə etməyəcək. Onun açarı anbarınızda qalır.",
     "used": "{date} istifadə edildi",
-    "keyFrom": "Açar: {name}",
+    "keyIn": "Xəzinənizdə saxlanılan açar, içərisində",
+    "checked": {
+      "ok": "{name} cavab verir və açarı qəbul edir",
+      "answers": "{name} cavab verir. Bu ünvanda heç nə açarın düzgün olub-olmadığını bildirmir: öyrənmək üçün Redaktə et bölməsində sınaq ünvanı verin",
+      "failed": "{name}: {reason}"
+    },
+    "testPath": "Sınaq ünvanı (istəyə bağlı)",
+    "testedAt": "Adres sınandı",
+    "testPathHint": "API ünvanından sonra yalnız düzgün açar ilə cavab verən ünvandır. Açarınızı yoxlamaq üçün oxunur, heç vaxt dəyişdirilmir.",
+    "sentLike": "Kimi göndərilib",
+    "open": "Açıq",
     "status": {
       "ok": "İşləyir",
+      "answers": "Cavab verir, açar doğrulanmır",
+      "checking": "Yoxlanılır",
       "unchecked": "Yoxlanılmamış",
       "noKey": "Açar yoxdur",
       "error": "Problem"
     },
     "statusInfo": {
       "ok": "API cavab verir və açarı qəbul edir.",
+      "answers": "API cavab verir, lakin ünvanında heç nə açarın düzgün olub-olmadığını bildirmir. İlk istifadə zamanı və ya Redaktə et bölməsində verilən sınaq ünvanı bildirəcək.",
+      "checking": "API-yə sorğu yoldadır.",
       "unchecked": "Heç nə əvvəlcədən açarın işlədiyini demir: ilk istifadə göstərəcək.",
       "noKey": "Açar anbardan silindi və ya artıq sizinlə paylaşılmır. Başqasını seçmək üçün əlaqəni redaktə edin.",
       "error": "Son cəhd işə yaramadı. Səbəb adın altındadır."
@@ -5840,8 +5886,12 @@
       "title": "Qərarınızı gözləyir",
       "intro": "Köməkçiniz bu əlaqələri təklif edir. Siz təsdiq etməyincə onlardan heç birini istifadə etmir.",
       "change": "Artıq istifadə etdiyiniz bir əlaqəyə dəyişiklik, siz qərar verənə qədər olduğu kimi davam edir.",
+      "accept": "Qəbul edin",
+      "reads": "O, yalnız orada oxuyacaq və heç nəyi dəyişməyəcək.",
+      "writes": "O, həmçinin orada yarada, dəyişdirə və silə biləcək. O, əvvəlcə sizdən soruşur.",
       "read": "Oxuyun və qərar verin",
       "decline": "İmtina edin",
+      "declined": "Bu əlaqə rədd edildi və ya sonradan çıxarıldı.",
       "approve": "Təsdiq edin və qoşun",
       "approveOf": "{name} ilə qoşulsun?",
       "sure": "Açarınız {host} ünvanına göndəriləcək. Onu verməzdən əvvəl bunun düzgün ünvan olduğundan əmin olun.",

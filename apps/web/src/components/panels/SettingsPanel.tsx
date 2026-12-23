@@ -193,7 +193,9 @@ export function SectionsPanel({ panel }: { panel: SectionsPanelId }) {
         ref={listRef}
         aria-label={t(`sectionsOf.${panel}`)}
         className={
-          narrow ? "flex-nowrap overflow-x-auto pb-1" : "panel-sections shrink-0 border-e border-line pe-4"
+          narrow
+            ? "flex-nowrap overflow-x-auto pb-1"
+            : "panel-sections fades shrink-0 border-e border-line pe-4"
         }
       >
         {tabs.map(({ id, icon: Icon, group }, i) => (

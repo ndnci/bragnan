@@ -1554,6 +1554,24 @@
       },
       "titleSeveral": "Tillad: {action}? (×{count})",
       "what": "Hvad den vil gøre",
+      "named": "{name}:",
+      "fields": {
+        "request": "Anmodning",
+        "key": "Nøgle fra din boks",
+        "sent_as": "Sendt som",
+        "headers": "Headere",
+        "body": "Sendt indhold",
+        "query": "Søgning eller parametre",
+        "url": "Adresse",
+        "path": "Sti",
+        "to": "Til",
+        "subject": "Emne",
+        "text": "Tekst",
+        "title": "Titel",
+        "name": "Navn",
+        "code": "Program",
+        "reason": "Hvorfor"
+      },
       "oneByOne": "Svar én ad gangen",
       "together": "Svar alle på én gang ({count})",
       "longer": {
@@ -2468,7 +2486,8 @@
         "quarantined": "Fil sat i karantæne"
       },
       "approval": {
-        "requested": "Godkendelse nødvendig"
+        "requested": "Godkendelse nødvendig",
+        "api": "Forbindelse til godkendelse"
       },
       "reminder": {
         "due": "Påmindelse"
@@ -3582,6 +3601,16 @@
     "lastUsed": "brugt {when}",
     "showCode": "Vis kode",
     "codeLeft": "{seconds} sekunder tilbage",
+    "usedBy": {
+      "title": "Brugt af",
+      "intro": "Hvad logger ind med dette element. En ny værdi når dem alle på én gang; uden elementet holder de op med at fungere.",
+      "kinds": {
+        "api": "Tilsluttet API",
+        "automation": "Automatisering",
+        "source": "Adgangskodeadministrator",
+        "cards": "Virtuelle kort"
+      }
+    },
     "sharing": {
       "title": "Deling",
       "intro": "Personer, du deler med, kan se og kopiere det, men aldrig ændre eller dele det videre. Du kan til enhver tid tilbagekalde adgang.",
@@ -5784,6 +5813,9 @@
     "key": {
       "title": "Nøgle",
       "intro": "Den opbevares i din vault, sendes kun til denne API og vises aldrig til assistenten.",
+      "current": "Nøglen i brug er i din boks, i “{name}”.",
+      "replaces": "Prøvet først, derefter gemt i din boks. Da “{name}” blev oprettet her for dette API alene, erstatter den nye nøgle den gamle der; ellers får den sit eget element.",
+      "savedIn": "Prøvet først, derefter gemt i din boks. En nøgle der allerede er der, bruges derfra, aldrig gemt to gange.",
       "new": "Ny nøgle",
       "vault": "Fra min vault",
       "item": "Element i vault'en",
@@ -5815,15 +5847,29 @@
     "remove": "Fjern {name}",
     "removeConfirm": "Fjern {name}? Din assistent vil ikke længere bruge den. Dens nøgle forbliver i din vault.",
     "used": "brugt {date}",
-    "keyFrom": "Nøgle: {name}",
+    "keyIn": "Nøgle gemt i din boks, i",
+    "checked": {
+      "ok": "{name} svarer og accepterer nøglen",
+      "answers": "{name} svarer. Intet på denne adresse fortæller om nøglen er korrekt: angiv en testadresse i Rediger for at finde ud af det",
+      "failed": "{name}: {reason}"
+    },
+    "testPath": "Testadresse (valgfri)",
+    "testedAt": "Adresse forsøgt",
+    "testPathHint": "En adresse der kun svarer med en korrekt nøgle, efter API'ens adresse. Den læses, ændres aldrig, for at kontrollere din nøgle.",
+    "sentLike": "Sendt som",
+    "open": "Åben",
     "status": {
       "ok": "Fungerer",
+      "answers": "Svarer, nøgle ikke verificerbar",
+      "checking": "Kontrollerer",
       "unchecked": "Ikke tjekket",
       "noKey": "Ingen nøgle",
       "error": "Problem"
     },
     "statusInfo": {
       "ok": "API'en svarer og accepterer nøglen.",
+      "answers": "API'en svarer, men intet på dens adresse fortæller om nøglen er korrekt. Den første brug vil, eller en testadresse angivet i Rediger.",
+      "checking": "En anmodning er på vej til API'en.",
       "unchecked": "Intet fortæller på forhånd, om nøglen virker: den første brug vil.",
       "noKey": "Nøglen blev slettet fra vault'en, eller deles ikke længere med dig. Rediger forbindelsen for at vælge en anden.",
       "error": "Det sidste forsøg virkede ikke. Årsagen står under navnet."
@@ -5840,8 +5886,12 @@
       "title": "Venter på din beslutning",
       "intro": "Din assistent foreslår disse forbindelser. Den bruger ingen af dem, før du godkender det.",
       "change": "En ændring af en forbindelse, du allerede bruger, som fortsætter, som den er, indtil du beslutter dig.",
+      "accept": "Accepter",
+      "reads": "Den vil kun læse der og ikke ændre noget.",
+      "writes": "Den vil også kunne oprette, ændre og slette ting der. Den spørger dig først.",
       "read": "Læs og beslut",
       "decline": "Afvis",
+      "declined": "Denne forbindelse blev afvist eller fjernet siden.",
       "approve": "Godkend og opret forbindelse",
       "approveOf": "Opret forbindelse til {name}?",
       "sure": "Din nøgle bliver sendt til {host}. Sørg for, at dette er den rigtige adresse, før du giver den.",

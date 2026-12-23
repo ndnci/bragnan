@@ -105,6 +105,8 @@
   "approval_body": "{action}: Bragnan venter på ditt svar.",
   "limit_title": "En forespørsel nådde sin grense",
   "limit_body": "«{request}» er satt på pause med alt den fant. Gi den mer, eller spør om hva den har så langt.",
+  "api_title": "{name}: en tilkobling venter på godkjenning",
+  "api_body": "Assistenten din foreslår å koble den til. Les hvor nøkkelen din vil gå, velg den, og godkjenn eller avvis.",
   "script_title": "{name}: et program venter på din godkjenning",
   "script_body": "Les det i Automatiseringer, med nettstedene det kan nå, og godkjenn det eller ikke.",
   "views": {

@@ -41,6 +41,15 @@ documentation again, asked the person again, and often guessed wrong.
   address, the token it was exchanged for) is removed from the answer. Headers that carry keys cannot be
   set by hand. A path cannot leave the connection's address, and redirects are never followed.
 - `call_api` stays for a single request to an API nobody needs to keep, and goes through the same code.
+- **Checking a connection sends a request**, for an API described by hand too: its test address (a path that
+  only answers with a right key, given by the person or proposed by the assistant), or else its address. The
+  answer is one of three: the key works, it is refused, or the API answers and nothing tells whether the key
+  is right. A call that succeeds with the key says that it works.
+
+### The key and the vault
+- The connection points to an item of the vault, whose value is read at every call: a change made there is
+  enough. A new key typed on the connection replaces the value of the item that the connection made; a key
+  the vault already has is used from there, never saved twice. The item says what signs in with it.
 
 ### What the assistant may set up
 - `api_connect` and `api_update` let it describe an API it read the documentation of. An address, a way

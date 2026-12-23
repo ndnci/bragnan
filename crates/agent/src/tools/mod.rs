@@ -175,6 +175,54 @@ impl Subject {
     }
 }
 
+/// One thing that a request for approval shows: the name of an argument, which the app translates when it
+/// knows it (`run.approval.fields`), and its value.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, serde::Deserialize)]
+pub struct Shown {
+    pub name: String,
+    pub text: String,
+    /// The language of a text that is code: shown as such, whole.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub code: Option<String>,
+}
+
+impl Shown {
+    pub fn text(name: &str, text: impl Into<String>) -> Self {
+        Self {
+            name: name.to_owned(),
+            text: text.into(),
+            code: None,
+        }
+    }
+
+    /// JSON written over several lines.
+    pub fn json(name: &str, value: &Value) -> Self {
+        Self {
+            name: name.to_owned(),
+            text: serde_json::to_string_pretty(value).unwrap_or_default(),
+            code: Some("json".into()),
+        }
+    }
+
+    /// A value as a person reads it: a list of words on one line, an object or a text that holds one as
+    /// JSON, a text as it is.
+    pub fn value(name: &str, value: &Value) -> Self {
+        let plain = |v: &Value| !v.is_object() && !v.is_array();
+        match value {
+            Value::String(s) => match serde_json::from_str::<Value>(s) {
+                Ok(inside) if !plain(&inside) => Self::json(name, &inside),
+                _ => Self::text(name, s.clone()),
+            },
+            Value::Array(all) if all.iter().all(plain) => {
+                let words = all.iter().map(|v| Self::value(name, v).text).collect::<Vec<_>>();
+                Self::text(name, words.join(", "))
+            }
+            v if plain(v) => Self::text(name, v.to_string()),
+            v => Self::json(name, v),
+        }
+    }
+}
+
 /// A call refused before it is put to anyone.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Refusal {
@@ -257,6 +305,17 @@ pub trait Tool: Send + Sync {
     /// What the call is about, by the name the person knows it by, for a tool whose arguments are
     /// identifiers (the title of the task to delete): shown instead of them. Default: none.
     fn approval_about<'a>(&'a self, _ctx: &'a ToolCtx, _args: &'a Value) -> BoxFuture<'a, Option<String>> {
+        Box::pin(async { None })
+    }
+
+    /// What the call does, one thing after the other, for a tool whose arguments a person would not
+    /// recognize (the handle of a key): shown instead of them. `args` has its secrets removed. Default:
+    /// none, the arguments themselves.
+    fn approval_shown<'a>(
+        &'a self,
+        _ctx: &'a ToolCtx,
+        _args: &'a Value,
+    ) -> BoxFuture<'a, Option<Vec<Shown>>> {
         Box::pin(async { None })
     }
 

@@ -211,6 +211,22 @@
     "monthBefore": "Föregående månad",
     "monthAfter": "Nästa månad"
   },
+  "api": {
+    "title": "Anslut {name}?",
+    "address": "Adress: {url}",
+    "username": "Användarnamn",
+    "key": "Nyckel",
+    "keyKept": "Den testas och förvaras sedan i ditt valv. Assistenten ser den aldrig.",
+    "changes": "Låt den ändra saker där, inte bara läsa",
+    "changesAsked": "Låt den ändra saker där, inte bara läsa: din assistent ber om det",
+    "approve": "Godkänn och anslut",
+    "decline": "Avböj",
+    "onSite": "Se allt på webbplatsen",
+    "added": "{name} är ansluten",
+    "declined": "Denna anslutning avböjdes, eller har tagits bort sedan dess.",
+    "refusedKey": "API:et vägrade denna nyckel.",
+    "notReached": "Det gick inte att ansluta. Webbplatsen anger varför och låter dig korrigera det."
+  },
   "approval": {
     "title": "Tillåt: {title}?",
     "allow": "Tillåt",

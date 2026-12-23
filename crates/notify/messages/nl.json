@@ -105,6 +105,8 @@
   "approval_body": "{action}: Bragnan wacht op uw antwoord.",
   "limit_title": "Een verzoek heeft zijn limiet bereikt",
   "limit_body": "“{request}” is gepauzeerd met alles wat het heeft gevonden. Geef het meer, of vraag om wat het tot nu toe heeft.",
+  "api_title": "{name}: een verbinding wacht op jouw goedkeuring",
+  "api_body": "Je assistent stelt voor om het te verbinden. Lees waar je sleutel naartoe zou gaan, kies deze en keur goed of wijs af.",
   "script_title": "{name}: een programma wacht op uw goedkeuring",
   "script_body": "Lees het in Automatiseringen, met de sites die het kan bereiken, en keur het vervolgens goed of af.",
   "views": {

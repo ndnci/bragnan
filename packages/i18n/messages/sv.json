@@ -1554,6 +1554,24 @@
       },
       "titleSeveral": "Tillåt: {action}? (×{count})",
       "what": "Vad den vill göra",
+      "named": "{name}:",
+      "fields": {
+        "request": "Begäran",
+        "key": "Nyckel från ditt valv",
+        "sent_as": "Skickad som",
+        "headers": "Rubriker",
+        "body": "Innehåll som skickats",
+        "query": "Sökning eller parametrar",
+        "url": "Adress",
+        "path": "Sökväg",
+        "to": "Till",
+        "subject": "Ämne",
+        "text": "Text",
+        "title": "Titel",
+        "name": "Namn",
+        "code": "Program",
+        "reason": "Varför"
+      },
       "oneByOne": "Svara en i taget",
       "together": "Svara alla på en gång ({count})",
       "longer": {
@@ -2468,7 +2486,8 @@
         "quarantined": "Fil i karantän"
       },
       "approval": {
-        "requested": "Godkännande behövs"
+        "requested": "Godkännande behövs",
+        "api": "Anslutning att godkänna"
       },
       "reminder": {
         "due": "Påminnelse"
@@ -3582,6 +3601,16 @@
     "lastUsed": "använd {when}",
     "showCode": "Visa kod",
     "codeLeft": "{seconds} sekunder kvar",
+    "usedBy": {
+      "title": "Används av",
+      "intro": "Vad som loggar in med detta objekt. Ett nytt värde når alla på en gång; utan objektet slutar de fungera.",
+      "kinds": {
+        "api": "Anslutet API",
+        "automation": "Automatisering",
+        "source": "Lösenordshanterare",
+        "cards": "Virtuella kort"
+      }
+    },
     "sharing": {
       "title": "Delning",
       "intro": "Personer du delar med kan se och kopiera den, men aldrig ändra eller dela den vidare. Du kan när som helst återkalla åtkomsten.",
@@ -5784,6 +5813,9 @@
     "key": {
       "title": "Nyckel",
       "intro": "Den förvaras i ditt valv, skickas endast till detta API och visas aldrig för assistenten.",
+      "current": "Nyckeln som används finns i ditt valv, i \"{name}\".",
+      "replaces": "Testas först, sedan sparas i ditt valv. När \"{name}\" skapades här för detta API ensamt, tar den nya nyckeln den gamlas plats där; annars får den ett eget objekt.",
+      "savedIn": "Testas först, sedan sparas i ditt valv. En nyckel som redan finns där används därifrån, sparas aldrig två gånger.",
       "new": "Ny nyckel",
       "vault": "Från mitt valv",
       "item": "Valvobjekt",
@@ -5815,15 +5847,29 @@
     "remove": "Ta bort {name}",
     "removeConfirm": "Ta bort {name}? Din assistent kommer inte längre att använda det. Dess nyckel finns kvar i ditt valv.",
     "used": "användes {date}",
-    "keyFrom": "Nyckel: {name}",
+    "keyIn": "Nyckel sparas i ditt valv, i",
+    "checked": {
+      "ok": "{name} svarar och accepterar nyckeln",
+      "answers": "{name} svarar. Ingenting på denna adress anger om nyckeln är rätt: ange en testadress i Redigera för att ta reda på det.",
+      "failed": "{name}: {reason}"
+    },
+    "testPath": "Testadress (valfritt)",
+    "testedAt": "Försökt adress",
+    "testPathHint": "En adress som endast svarar med en rätt nyckel, efter API:ets adress. Den läses, ändras aldrig, för att kontrollera din nyckel.",
+    "sentLike": "Skickad som",
+    "open": "Öppen",
     "status": {
       "ok": "Fungerar",
+      "answers": "Svarar, nyckeln kan inte verifieras",
+      "checking": "Kontrollerar",
       "unchecked": "Ej kontrollerad",
       "noKey": "Ingen nyckel",
       "error": "Problem"
     },
     "statusInfo": {
       "ok": "API:et svarar och accepterar nyckeln.",
+      "answers": "API:et svarar, men ingenting på dess adress anger om nyckeln är rätt. Den första användningen kommer att göra det, eller en testadress som anges i Redigera.",
+      "checking": "En begäran är på väg till API:et.",
       "unchecked": "Inget säger i förväg om nyckeln fungerar: första användningen avgör.",
       "noKey": "Nyckeln togs bort från valvet eller delas inte längre med dig. Redigera anslutningen för att välja en annan.",
       "error": "Det senaste försöket fungerade inte. Orsaken finns under namnet."
@@ -5840,8 +5886,12 @@
       "title": "Väntar på ditt beslut",
       "intro": "Din assistent föreslår dessa anslutningar. Den använder ingen av dem innan du godkänner den.",
       "change": "En ändring av en anslutning du redan använder, som fortsätter som den är tills du bestämmer dig.",
+      "accept": "Acceptera",
+      "reads": "Den kommer bara att läsa där och inte ändra något.",
+      "writes": "Den kommer också att kunna skapa, ändra och radera saker där. Den frågar dig först.",
       "read": "Läs och bestäm",
       "decline": "Avböj",
+      "declined": "Denna anslutning avvisades, eller har tagits bort sedan dess.",
       "approve": "Godkänn och anslut",
       "approveOf": "Anslut {name}?",
       "sure": "Din nyckel kommer att skickas till {host}. Se till att detta är rätt adress innan du lämnar ut den.",

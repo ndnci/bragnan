@@ -1554,6 +1554,24 @@
       },
       "titleSeveral": "¿Permites: {action}? (×{count})",
       "what": "Lo que quiere hacer",
+      "named": "{name}:",
+      "fields": {
+        "request": "Solicitud",
+        "key": "Clave de tu bóveda",
+        "sent_as": "Enviado como",
+        "headers": "Encabezados",
+        "body": "Contenido enviado",
+        "query": "Búsqueda o parámetros",
+        "url": "Dirección",
+        "path": "Ruta",
+        "to": "Para",
+        "subject": "Asunto",
+        "text": "Texto",
+        "title": "Título",
+        "name": "Nombre",
+        "code": "Programa",
+        "reason": "Por qué"
+      },
       "oneByOne": "Responde una por una",
       "together": "Responde todas a la vez ({count})",
       "longer": {
@@ -2468,7 +2486,8 @@
         "quarantined": "Archivo en cuarentena"
       },
       "approval": {
-        "requested": "Aprobación necesaria"
+        "requested": "Aprobación necesaria",
+        "api": "Conexión para aprobar"
       },
       "reminder": {
         "due": "Recordatorio"
@@ -3582,6 +3601,16 @@
     "lastUsed": "usado {when}",
     "showCode": "Mostrar código",
     "codeLeft": "Quedan {seconds} segundos",
+    "usedBy": {
+      "title": "Usado por",
+      "intro": "Lo que inicia sesión con este elemento. Un nuevo valor llega a todos a la vez; sin el elemento, dejan de funcionar.",
+      "kinds": {
+        "api": "API conectada",
+        "automation": "Automatización",
+        "source": "Gestor de contraseñas",
+        "cards": "Tarjetas virtuales"
+      }
+    },
     "sharing": {
       "title": "Compartir",
       "intro": "Las personas con quienes compartes pueden verlo y copiarlo, nunca cambiarlo ni volver a compartirlo. Puedes retirar el acceso cuando quieras.",
@@ -5784,6 +5813,9 @@
     "key": {
       "title": "Clave",
       "intro": "Se guarda en tu bóveda, se envía solo a esta API y nunca se muestra al asistente.",
+      "current": "La clave en uso está en tu bóveda, en “{name}”.",
+      "replaces": "Se prueba primero, luego se guarda en tu bóveda. Cuando “{name}” se creó aquí solo para esta API, la nueva clave reemplaza a la anterior allí; de lo contrario, obtiene su propio elemento.",
+      "savedIn": "Se prueba primero, luego se guarda en tu bóveda. Una clave que ya está allí se usa desde allí, nunca se guarda dos veces.",
       "new": "Nueva clave",
       "vault": "De mi bóveda",
       "item": "Elemento de la bóveda",
@@ -5815,15 +5847,29 @@
     "remove": "Eliminar {name}",
     "removeConfirm": "¿Eliminar {name}? Tu asistente ya no la usará. Su clave permanece en tu bóveda.",
     "used": "usado {date}",
-    "keyFrom": "Clave: {name}",
+    "keyIn": "Clave guardada en tu bóveda, en",
+    "checked": {
+      "ok": "{name} responde y acepta la clave",
+      "answers": "{name} responde. Nada en esta dirección indica si la clave es correcta: proporciona una dirección de prueba en Editar para averiguarlo",
+      "failed": "{name}: {reason}"
+    },
+    "testPath": "Dirección de prueba (opcional)",
+    "testedAt": "Dirección probada",
+    "testPathHint": "Una dirección que solo responde con una clave correcta, después de la dirección de la API. Se lee, nunca se cambia, para verificar tu clave.",
+    "sentLike": "Enviado como",
+    "open": "Abrir",
     "status": {
       "ok": "Funcionando",
+      "answers": "Responde, clave no verificable",
+      "checking": "Verificando",
       "unchecked": "No verificado",
       "noKey": "Sin clave",
       "error": "Problema"
     },
     "statusInfo": {
       "ok": "La API responde y acepta la clave.",
+      "answers": "La API responde, pero nada en su dirección indica si la clave es correcta. El primer uso lo hará, o una dirección de prueba proporcionada en Editar.",
+      "checking": "Una solicitud está en camino a la API.",
       "unchecked": "Nada indica de antemano si la clave funciona: el primer uso lo dirá.",
       "noKey": "La clave se eliminó de la bóveda o ya no se comparte contigo. Edita la conexión para elegir otra.",
       "error": "El último intento no funcionó. El motivo está debajo del nombre."
@@ -5840,8 +5886,12 @@
       "title": "Esperando tu decisión",
       "intro": "Tu asistente propone estas conexiones. No usa ninguna hasta que tú las apruebes.",
       "change": "Un cambio en una conexión que ya usas, que continúa como está hasta que decidas.",
+      "accept": "Aceptar",
+      "reads": "Solo leerá allí y no cambiará nada.",
+      "writes": "También podrá crear, cambiar y eliminar cosas allí. Te lo preguntará primero.",
       "read": "Leer y decidir",
       "decline": "Rechazar",
+      "declined": "Esta conexión fue rechazada o eliminada desde entonces.",
       "approve": "Aprobar y conectar",
       "approveOf": "¿Conectar {name}?",
       "sure": "Tu clave se enviará a {host}. Asegúrate de que sea la dirección correcta antes de darla.",

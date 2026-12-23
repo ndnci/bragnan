@@ -211,6 +211,22 @@
     "monthBefore": "이전 달",
     "monthAfter": "다음 달"
   },
+  "api": {
+    "title": "{name}에 연결하시겠습니까?",
+    "address": "주소: {url}",
+    "username": "사용자 이름",
+    "key": "키",
+    "keyKept": "시도한 후, 귀하의 저장소에 보관됩니다. 어시스턴트는 이를 볼 수 없습니다.",
+    "changes": "읽기뿐만 아니라 변경도 허용",
+    "changesAsked": "읽기뿐만 아니라 변경도 허용: 어시스턴트가 요청합니다.",
+    "approve": "승인 및 연결",
+    "decline": "거절",
+    "onSite": "사이트의 모든 내용 보기",
+    "added": "{name}이(가) 연결되었습니다.",
+    "declined": "이 연결이 거절되었거나 이후에 제거되었습니다.",
+    "refusedKey": "API가 이 키를 거부했습니다.",
+    "notReached": "연결할 수 없습니다. 사이트에서 이유를 알려주고 수정할 수 있도록 합니다."
+  },
   "approval": {
     "title": "{title}을(를) 허용하시겠습니까?",
     "allow": "허용",

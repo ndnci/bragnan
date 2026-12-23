@@ -120,6 +120,27 @@ for (const locale of LOCALES) {
   });
 }
 
+test("the kinds of the vault stay on one line in every language, whichever is chosen", async ({ page }) => {
+  test.slow();
+  for (const locale of LOCALES) {
+    await visit(page, locale);
+    await openPlace(page, "vault");
+    const kinds = page.getByTestId("vault-kinds");
+    const names = await kinds.getByRole("radio").count();
+    for (let i = 0; i < names; i += 1) {
+      await kinds.locator("label").nth(i).click();
+      const sizes = await kinds.evaluate((row) => ({
+        beyond: row.scrollWidth - row.clientWidth,
+        lines: new Set(
+          [...row.querySelectorAll("label")].map((l) => Math.round(l.getBoundingClientRect().top)),
+        ).size,
+      }));
+      expect(sizes.lines, `${locale}, kind ${i}`).toBe(1);
+      expect(sizes.beyond, `${locale}, kind ${i}`).toBeLessThanOrEqual(1);
+    }
+  }
+});
+
 test("Arabic reads from right to left, on a wide screen and on a phone", async ({ page }) => {
   for (const width of [1440, 375]) {
     await page.setViewportSize({ width, height: 800 });

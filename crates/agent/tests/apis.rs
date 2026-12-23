@@ -54,6 +54,7 @@ fn setup(kind: Kind, base_url: String, auth: Auth) -> Setup {
         headers: Default::default(),
         openapi_url: None,
         docs_url: None,
+        test_path: None,
     })
 }
 
@@ -326,7 +327,7 @@ async fn a_graphql_api_reads_with_queries_and_changes_with_mutations() {
     let opened = || Some(bragnan_apis::http::Key::new(None, KEY));
     assert_eq!(
         connect::check(&target, opened(), None, &private).await,
-        Some(Ok(()))
+        connect::Checked::Works
     );
     let found = connect::discover(&target, None, opened(), None, &private)
         .await

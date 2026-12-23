@@ -4892,9 +4892,12 @@ test("apis: connect one with a key of the vault, let it change things, and decid
   await add.getByRole("textbox", { name: /^Name/ }).fill("Garden");
   await add.getByRole("button", { name: "Check and connect" }).click();
   await expect(add).toHaveCount(0);
+  // The key was tried for real, at the address of the API.
+  expect(api.calls).toEqual(["GET /v1"]);
+  api.calls.length = 0;
 
   const row = region.getByRole("listitem").filter({ hasText: "Garden" }).first();
-  await expect(row).toContainText("Key: Garden");
+  await expect(row).toContainText(/Key kept in your vault, in\s*Garden/);
   await row.getByRole("button", { name: "2 operations" }).click();
   await row.getByRole("textbox", { name: "Search what Garden can do" }).fill("water");
   await expect(row.getByRole("list", { name: "What Garden can do" })).toContainText("POST /beds/{id}/water");
@@ -4956,7 +4959,25 @@ test("apis: connect one with a key of the vault, let it change things, and decid
   await expect(decide).toHaveCount(0);
   await expect(waiting).toHaveCount(0);
 
-  for (const name of ["Greenhouse", "Garden"]) {
+  // Without reading everything: the card says what it may do, asks for the key it misses, and connects.
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await send(`Connect the orchard [[tool:api_connect ${JSON.stringify({ ...proposal, name: "Orchard" })}]]`);
+  await did("Proposed to connect Orchard.");
+  await expect(idle).toBeVisible({ timeout: 30_000 });
+  const card = page.getByTestId("api-review").last();
+  await expect(card).toContainText("It will only read there, and change nothing.");
+  await card.getByRole("button", { name: "Accept", exact: true }).click();
+  await expect(card).toContainText(`Your key will be sent to ${new URL(api.origin).host}.`);
+  await card.getByText("From my vault", { exact: true }).click();
+  await card.getByRole("combobox", { name: "Item of the vault" }).click();
+  await page.getByRole("option").filter({ hasText: "Garden" }).first().click();
+  await card.getByRole("button", { name: "Accept", exact: true }).click();
+  await expect(page.getByText("Orchard is connected").first()).toBeVisible();
+  await openAccount("My Bragnan");
+  await page.getByRole("tab", { name: "APIs", exact: true }).click();
+
+  for (const name of ["Orchard", "Greenhouse", "Garden"]) {
     await region.getByRole("button", { name: `Remove ${name}` }).click();
     await confirmWith(`Remove ${name}`);
   }
