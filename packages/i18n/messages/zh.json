@@ -2343,7 +2343,8 @@
         "budget": "自动化预算已用尽",
         "approval": "待审批的程序",
         "wake_limit": "自动化：唤醒次数已达上限",
-        "result": "自动化结果"
+        "result": "自动化结果",
+        "paused": "自动化已暂停"
       },
       "file": {
         "quarantined": "文件被隔离"
@@ -2359,6 +2360,10 @@
         "assigned": "在 GitHub 上分配",
         "mentioned": "在 GitHub 上被提及",
         "installation_removed": "GitHub 访问权限已移除"
+      },
+      "instance": {
+        "strain": "服务器负载过高",
+        "sandbox_off": "代码沙箱已关闭"
       }
     },
     "allRead": "您已阅读所有内容。",
@@ -4200,6 +4205,10 @@
         "container": "代码在标准容器中运行（未使用 gVisor），因为 BRAGNAN_SANDBOX_RUNTIME=runc 指定了此配置。它们共享主机内核：请安装 gVisor（install.sh install --sandbox）并移除该行。",
         "engine": "沙箱控制器响应正常，但其容器引擎无响应。代码无法运行，直到引擎恢复。",
         "stuck": "沙箱控制器有响应，但其中没有任何内容启动：助手无法运行代码，也无法在浏览器中打开页面。沙箱服务的日志说明了原因；通常是 gVisor 或内存不足。Bragnan 每隔几分钟会自动重试。",
+        "refused": "容器引擎拒绝在沙箱中启动任何内容，因此 Bragnan 将其关闭以保护服务器：助手无法运行代码，也无法在浏览器中打开页面。常见原因是 gVisor 版本过旧或损坏。请安装最新版本（install.sh update 可完成此操作并验证其有效性），然后在此重试。",
+        "silent": "容器引擎未及时启动沙箱程序，因此 Bragnan 关闭了沙箱以保护服务器：助手无法运行代码，也无法在浏览器中打开页面。服务器通常过于繁忙或内存不足。请检查并解决此问题，然后在此重试。",
+        "image": "沙箱镜像无法下载，因此沙箱已关闭：助手无法运行代码，也无法在浏览器中打开页面。请检查服务器的互联网连接和可用磁盘空间，然后在此重试。",
+        "no_gvisor": "沙箱需要 gVisor，但容器引擎没有，因此沙箱已关闭：助手无法运行代码，也无法在浏览器中打开页面。请安装 gVisor（install.sh update 可完成此操作并验证其有效性），然后在此重试。",
         "unreachable": "沙箱控制器在其地址无响应。代码无法运行，直到它恢复。",
         "off": "未设置代码沙箱；助手无法运行代码。",
         "browser": "浏览器工具已开启，但沙箱控制器没有浏览器：请在沙箱服务上设置 BRAGNAN_SANDBOX_BROWSER_IMAGE。",
@@ -4237,8 +4246,39 @@
         "unfit": "此服务器对于某些已安装的模型来说太小（{unfit}）。请选择更小的模型。",
         "action": "打开本地模型",
         "actionOff": "查看可在此运行的内容"
+      },
+      "host": {
+        "title": "服务器",
+        "ok": "服务器有足够空间：负载为 {load, number}，运行在 {cores, plural, one {# 个处理器} other {# 个处理器}} 上，{memory_free, number}% 的内存空闲。",
+        "load": "服务器的工作量远超其处理能力：负载为 {load, number}，运行在 {cores, plural, one {# 个处理器} other {# 个处理器}} 上。服务器上的所有操作都变得缓慢。Bragnan 无法确定哪些程序导致了此问题：服务器上的 top 命令会列出它们，包括其他软件和容器引擎遗留的程序。",
+        "memory": "服务器内存几乎耗尽：仅 {memory_free, number}% 空闲，程序正在等待内存。Linux 可能会终止其中一些程序。Bragnan 无法确定哪些程序使用了内存：服务器上的 top 命令会列出它们。",
+        "worker": "Bragnan 的后台工作进程接近其自身内存限制，达到限制时 Linux 会终止它。工作进程服务的日志会记录其正在执行的操作。为内存搜索使用更小的模型，或为工作进程分配更多内存，有助于解决问题。",
+        "waits": "Bragnan 自身的可选工作（如索引、导入、学习等）会等待服务器恢复正常几分钟后再继续。请求、提醒和自动化任务将继续进行。",
+        "unknown": "Bragnan 无法读取此服务器的繁忙程度。它不被视为正常状态。"
+      },
+      "given_up": {
+        "title": "暂时放弃",
+        "ok": "无：Bragnan 重试的所有操作最终都成功了。",
+        "warning": "{count, plural, one {Bragnan 多次尝试此操作后停止，以保护服务器及其请求的服务。当您再次请求或发布新版本时会重试。} other {Bragnan 多次尝试这些操作后停止，以保护服务器及其请求的服务。当您再次请求或发布新版本时会重试。}}",
+        "unknown": "Bragnan 无法检查此项。它不被视为正常状态。",
+        "item": "{what}：自 {since} 起尝试 {tries, plural, one {# 次} other {# 次}}。",
+        "kinds": {
+          "mail": "读取邮箱",
+          "embed": "索引某人的记忆",
+          "python_runtime": "为应用准备 Python",
+          "kit": "安装科学工具包",
+          "other": "其他"
+        }
       }
-    }
+    },
+    "engineSays": "引擎的回复",
+    "leftRunning": "{count, plural, one {沙箱的 # 个程序仍在服务器上运行，但容器引擎已不再知晓。} other {沙箱的 # 个程序仍在服务器上运行，但容器引擎已不再知晓。}}只有重启服务器才能确保移除它们。",
+    "nextTry": "Bragnan 将在 {time} 再次尝试。",
+    "noNextTry": "除非容器引擎发生变化或重启，否则 Bragnan 不会自动重试。",
+    "retry": "立即重试",
+    "retryWorked": "沙箱中的程序再次启动。",
+    "retryFailed": "沙箱中仍无任何程序启动。",
+    "retryAsked": "Bragnan 将在几分钟内再次尝试。"
   },
   "stats": {
     "period": "时间段",

@@ -2343,7 +2343,8 @@
         "budget": "Budget d'automatisation atteint",
         "approval": "Programme à approuver",
         "wake_limit": "Automatisation : limite de réveils atteinte",
-        "result": "Résultat d'automatisation"
+        "result": "Résultat d'automatisation",
+        "paused": "Automatisation en pause"
       },
       "file": {
         "quarantined": "Fichier en quarantaine"
@@ -2359,6 +2360,10 @@
         "assigned": "Assigné sur GitHub",
         "mentioned": "Mentionné sur GitHub",
         "installation_removed": "Accès GitHub retiré"
+      },
+      "instance": {
+        "strain": "Le serveur souffre",
+        "sandbox_off": "Le bac à sable de code est désactivé"
       }
     },
     "allRead": "Vous avez tout lu.",
@@ -4200,6 +4205,10 @@
         "container": "Le code s'exécute dans des conteneurs standard sans gVisor, car BRAGNAN_SANDBOX_RUNTIME=runc le demande. Ils partagent le noyau de l'hôte : installez gVisor (install.sh install --sandbox) et retirez cette ligne.",
         "engine": "Le contrôleur du bac à sable répond, mais pas son moteur de conteneurs. Aucun code ne peut s'exécuter tant qu'il ne répond pas.",
         "stuck": "Le contrôleur du bac à sable répond, mais rien ne s’y lance : l’assistant ne peut exécuter aucun code ni ouvrir de page dans son navigateur. Le journal du service de bac à sable en explique la raison ; il s’agit souvent de gVisor, ou d’une mémoire insuffisante. Bragnan réessaie automatiquement toutes les quelques minutes.",
+        "refused": "Le moteur de conteneurs refuse de lancer quoi que ce soit dans le bac à sable, donc Bragnan l’a désactivé pour ménager le serveur : l’assistant ne peut exécuter aucun code ni ouvrir aucune page dans son navigateur. La raison habituelle est un gVisor trop ancien ou endommagé. Installez-en un récent (install.sh update le fait et prouve qu’il fonctionne), puis réessayez ici.",
+        "silent": "Le moteur de conteneurs n’a pas démarré le programme du bac à sable à temps, donc Bragnan a désactivé le bac à sable pour ménager le serveur : l’assistant ne peut exécuter aucun code ni ouvrir aucune page dans son navigateur. Le serveur est souvent trop occupé ou manque de mémoire. Occupez-vous-en, puis réessayez ici.",
+        "image": "L’image du bac à sable n’a pas pu être téléchargée, donc le bac à sable est désactivé : l’assistant ne peut exécuter aucun code ni ouvrir aucune page dans son navigateur. Vérifiez l’accès Internet du serveur et l’espace disque libre, puis réessayez ici.",
+        "no_gvisor": "Le bac à sable a besoin de gVisor, et le moteur de conteneurs n’en a pas, donc le bac à sable est désactivé : l’assistant ne peut exécuter aucun code ni ouvrir aucune page dans son navigateur. Installez gVisor (install.sh update le fait et prouve qu’il fonctionne), puis réessayez ici.",
         "unreachable": "Le contrôleur du bac à sable ne répond pas à son adresse. Aucun code ne peut s'exécuter tant qu'il ne répond pas.",
         "off": "Aucun bac à sable de code n’est configuré ; l’assistant ne peut pas exécuter de code.",
         "browser": "Les outils de navigation sont activés, mais le contrôleur du bac à sable n'a pas de navigateur : définissez BRAGNAN_SANDBOX_BROWSER_IMAGE sur le service sandbox.",
@@ -4237,8 +4246,39 @@
         "unfit": "Ce serveur est trop petit pour certains modèles installés ({unfit}). Choisissez des modèles plus petits.",
         "action": "Ouvrir les modèles locaux",
         "actionOff": "Voir ce qui peut tourner ici"
+      },
+      "host": {
+        "title": "Le serveur",
+        "ok": "Le serveur a de la marge : une charge de {load, number} sur {cores, plural, one {# processeur} other {# processeurs}}, {memory_free, number}% de mémoire libre.",
+        "load": "Le serveur a bien plus de travail qu’il ne peut en gérer : une charge de {load, number} sur {cores, plural, one {# processeur} other {# processeurs}}. Tout devient lent. Bragnan ne peut pas voir quels programmes sont responsables : la commande top sur le serveur les liste, y compris ceux d’autres logiciels et ceux laissés par un moteur de conteneurs.",
+        "memory": "Le serveur est presque à court de mémoire : {memory_free, number}% est libre, et des programmes en attendent. Linux peut en arrêter certains. Bragnan ne peut pas voir quels programmes l’utilisent : la commande top sur le serveur les liste.",
+        "worker": "Le service d’arrière-plan de Bragnan (worker) est proche de sa propre limite de mémoire, et Linux l’arrête lorsqu’il l’atteint. Le journal du service worker indique ce qu’il faisait. Un modèle plus petit pour la recherche mémoire, ou plus de mémoire pour ce service, aide.",
+        "waits": "Le travail facultatif de Bragnan attend que le serveur aille mieux pendant quelques minutes : indexation, importations, apprentissage et autres. Les requêtes, rappels et automatisations continuent.",
+        "unknown": "Bragnan n’a pas pu lire l’occupation de ce serveur. Il n’est pas compté comme OK."
+      },
+      "given_up": {
+        "title": "Abandonné pour l’instant",
+        "ok": "Rien : tout ce que Bragnan a réessayé a finalement fonctionné.",
+        "warning": "{count, plural, one {Bragnan a essayé cela plusieurs fois, puis s’est arrêté, pour ménager le serveur et les services qu’il sollicite. Il est réessayé lorsque vous le demandez, ou avec une nouvelle version.} other {Bragnan a essayé ceux-ci plusieurs fois, puis s’est arrêté, pour ménager le serveur et les services qu’il sollicite. Ils sont réessayés lorsque vous le demandez, ou avec une nouvelle version.}}",
+        "unknown": "Bragnan n’a pas pu vérifier cela. Il n’est pas compté comme OK.",
+        "item": "{what} : {tries, plural, one {# tentative} other {# tentatives}} depuis {since}.",
+        "kinds": {
+          "mail": "Lecture d’une boîte aux lettres",
+          "embed": "Indexation de la mémoire de quelqu’un",
+          "python_runtime": "Préparation de Python pour les applications",
+          "kit": "Installation d’un kit scientifique",
+          "other": "Autre chose"
+        }
       }
-    }
+    },
+    "engineSays": "Ce que le moteur a répondu",
+    "leftRunning": "{count, plural, one {# programme du bac à sable tourne encore sur le serveur, et le moteur de conteneurs ne le connaît plus.} other {# programmes du bac à sable tournent encore sur le serveur, et le moteur de conteneurs ne les connaît plus.}} Seul un redémarrage du serveur les supprime à coup sûr.",
+    "nextTry": "Bragnan réessaie une fois de plus à {time}.",
+    "noNextTry": "Bragnan ne réessaie pas tout seul, à moins que le moteur de conteneurs ne change ou ne redémarre.",
+    "retry": "Réessayer maintenant",
+    "retryWorked": "Les programmes démarrent à nouveau dans le bac à sable.",
+    "retryFailed": "Rien ne démarre encore dans le bac à sable.",
+    "retryAsked": "Bragnan réessaie dans quelques minutes."
   },
   "stats": {
     "period": "Période",

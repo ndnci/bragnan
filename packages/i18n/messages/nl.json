@@ -2343,7 +2343,8 @@
         "budget": "Budget automatisering bereikt",
         "approval": "Programma ter goedkeuring",
         "wake_limit": "Automatisering: weklimiet bereikt",
-        "result": "Resultaat automatisering"
+        "result": "Resultaat automatisering",
+        "paused": "Automatisering gepauzeerd"
       },
       "file": {
         "quarantined": "Bestand in quarantaine"
@@ -2359,6 +2360,10 @@
         "assigned": "Toegewezen op GitHub",
         "mentioned": "Vermeld op GitHub",
         "installation_removed": "GitHub-toegang verwijderd"
+      },
+      "instance": {
+        "strain": "De server heeft het zwaar",
+        "sandbox_off": "De code sandbox is uitgeschakeld"
       }
     },
     "allRead": "U heeft alles gelezen.",
@@ -4200,6 +4205,10 @@
         "container": "Code wordt uitgevoerd in standaardcontainers zonder gVisor, omdat BRAGNAN_SANDBOX_RUNTIME=runc dat aangeeft. Ze delen de kernel van de host: installeer gVisor (install.sh install --sandbox) en verwijder die regel.",
         "engine": "De sandbox-controller reageert, maar de containerengine niet. Code kan niet worden uitgevoerd totdat dit gebeurt.",
         "stuck": "De sandbox-controller antwoordt, maar er start niets in: de assistent kan geen code uitvoeren en geen pagina openen in zijn browser. De log van de sandbox-service vertelt waarom; het is vaak gVisor, of te weinig geheugen. Bragnan probeert het elke paar minuten opnieuw.",
+        "refused": "De containerengine weigert iets in de sandbox te starten, dus Bragnan heeft hem uitgeschakeld om de server te sparen: de assistent kan geen code uitvoeren en geen pagina openen in zijn browser. De gebruikelijke oorzaak is een te oude of beschadigde gVisor. Installeer een recente (install.sh update doet dit en bewijst dat het werkt) en probeer het hier opnieuw.",
+        "silent": "De containerengine heeft het programma van de sandbox niet op tijd gestart, dus Bragnan heeft de sandbox uitgeschakeld om de server te sparen: de assistent kan geen code uitvoeren en geen pagina openen in zijn browser. De server is vaak te druk of heeft te weinig geheugen. Zie dat na en probeer het hier opnieuw.",
+        "image": "De image van de sandbox kon niet worden gedownload, dus de sandbox is uitgeschakeld: de assistent kan geen code uitvoeren en geen pagina openen in zijn browser. Controleer de internettoegang en vrije schijfruimte van de server en probeer het hier opnieuw.",
+        "no_gvisor": "De sandbox heeft gVisor nodig, en de containerengine heeft er geen, dus de sandbox is uitgeschakeld: de assistent kan geen code uitvoeren en geen pagina openen in zijn browser. Installeer gVisor (install.sh update doet dit en bewijst dat het werkt) en probeer het hier opnieuw.",
         "unreachable": "De sandbox-controller reageert niet op zijn adres. Code kan niet worden uitgevoerd totdat dit gebeurt.",
         "off": "Er is geen code-sandbox ingesteld; de assistent kan geen code uitvoeren.",
         "browser": "De browsertools zijn ingeschakeld, maar de sandbox-controller heeft geen browser: stel BRAGNAN_SANDBOX_BROWSER_IMAGE in op de sandbox-service.",
@@ -4237,8 +4246,39 @@
         "unfit": "Deze server is te klein voor sommige geïnstalleerde modellen ({unfit}). Kies kleinere.",
         "action": "Open de lokale modellen",
         "actionOff": "Bekijk wat hier kan draaien"
+      },
+      "host": {
+        "title": "De server",
+        "ok": "De server heeft ruimte: een belasting van {load, number} op {cores, plural, one {# processor} other {# processors}}, {memory_free, number}% van het geheugen vrij.",
+        "load": "De server heeft veel meer werk dan hij aankan: een belasting van {load, number} op {cores, plural, one {# processor} other {# processors}}. Alles erop wordt traag. Bragnan kan niet zien welke programma's verantwoordelijk zijn: de opdracht top op de server geeft ze weer, inclusief die van andere software en die van een achtergelaten containerengine.",
+        "memory": "De server heeft bijna geen geheugen meer: {memory_free, number}% is vrij, en programma's wachten erop. Linux kan sommige ervan stoppen. Bragnan kan niet zien welke programma's het gebruiken: de opdracht top op de server geeft ze weer.",
+        "worker": "De achtergrondwerker van Bragnan zit dicht bij zijn eigen geheugenlimiet, en Linux stopt hem wanneer hij die bereikt. Het logboek van de workerservice vertelt wat hij aan het doen was. Een kleiner model voor het geheugenzoeken, of meer geheugen voor de werker, helpt.",
+        "waits": "Het eigen optionele werk van Bragnan wacht tot de server een paar minuten weer in orde is: indexeren, importeren, leren en dergelijke. Verzoeken, herinneringen en automatiseringen gaan door.",
+        "unknown": "Bragnan kon niet lezen hoe druk deze server is. Het wordt niet als OK geteld."
+      },
+      "given_up": {
+        "title": "Voorlopig opgegeven",
+        "ok": "Niets: alles wat Bragnan opnieuw probeerde, werkte uiteindelijk.",
+        "warning": "{count, plural, one {Bragnan heeft dit meerdere keren geprobeerd en daarna gestopt, om de server en de services die hij vraagt te sparen. Het wordt opnieuw geprobeerd wanneer je erom vraagt, of met een nieuwe versie.} other {Bragnan heeft deze meerdere keren geprobeerd en daarna gestopt, om de server en de services die hij vraagt te sparen. Ze worden opnieuw geprobeerd wanneer je erom vraagt, of met een nieuwe versie.}}",
+        "unknown": "Bragnan kon dit niet controleren. Het wordt niet als OK geteld.",
+        "item": "{what}: {tries, plural, one {# poging} other {# pogingen}} sinds {since}.",
+        "kinds": {
+          "mail": "Een mailbox lezen",
+          "embed": "Iemands geheugen indexeren",
+          "python_runtime": "Python voorbereiden voor de apps",
+          "kit": "Een wetenschapskit installeren",
+          "other": "Iets anders"
+        }
       }
-    }
+    },
+    "engineSays": "Wat de engine antwoordde",
+    "leftRunning": "{count, plural, one {# programma van de sandbox draait nog op de server, en de containerengine weet er niets meer van.} other {# programma's van de sandbox draaien nog op de server, en de containerengine weet er niets meer van.}} Alleen een herstart van de server verwijdert ze zeker.",
+    "nextTry": "Bragnan probeert het nog een keer om {time}.",
+    "noNextTry": "Bragnan probeert het niet opnieuw uit zichzelf, tenzij de containerengine verandert of opnieuw start.",
+    "retry": "Probeer het nu opnieuw",
+    "retryWorked": "Programma's starten weer in de sandbox.",
+    "retryFailed": "Er start nog steeds niets in de sandbox.",
+    "retryAsked": "Bragnan probeert het binnen een paar minuten opnieuw."
   },
   "stats": {
     "period": "Periode",
