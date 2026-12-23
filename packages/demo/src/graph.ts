@@ -2,7 +2,7 @@
 // them as the API would (its steps, its plan, its model), so that its details are not empty.
 
 import { isItem, type Item } from "./contract";
-import { blocks } from "./events";
+import { blocks } from "./play";
 
 interface Step extends Item {
   id: string;

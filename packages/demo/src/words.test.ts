@@ -13,9 +13,9 @@ import {
   translator,
   type DemoTexts,
   type Fiction,
-} from "./requests";
+} from "./words";
 
-const root = join(__dirname, "../../../../..");
+const root = join(__dirname, "../../..");
 const texts = (locale: string) =>
   (
     JSON.parse(readFileSync(join(root, `packages/i18n/messages/${locale}.json`), "utf8")) as {

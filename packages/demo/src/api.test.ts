@@ -5,7 +5,7 @@ import { DemoApi, key } from "./api";
 import { Contract, type ApiDocument, type Item, type Schema } from "./contract";
 import { EFFECTS } from "./effects";
 import { daysSince, shiftDates } from "./dates";
-import { blocks, pieces } from "./events";
+import { blocks, pieces } from "./play";
 import type { DemoAccount, RecordedRun } from "./types";
 
 const document: ApiDocument = openapi;

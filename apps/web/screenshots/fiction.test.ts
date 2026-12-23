@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { documentText, type Fiction } from "../src/components/demo/requests";
+import { documentText, type Fiction } from "../../../packages/demo/src/words";
 import { RELATIONSHIPS } from "../src/lib/relationship";
 import { ABOUT_ME, CARD, LEARNED, PEOPLE, TASKS, TOPICS } from "./history";
 

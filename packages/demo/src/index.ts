@@ -7,10 +7,12 @@ import type { AccountName, DemoData, DemoEvent } from "./types";
 import { demoXhr } from "./xhr";
 
 export { DemoApi, key };
+export { isDemoData, suggestions } from "./engine";
 export type { ApiDocument } from "./contract";
-export { blocks, pieces } from "./events";
+export { blocks, pieces } from "./play";
 export { daysSince, shiftDates } from "./dates";
 export type { AccountName, DemoData, DemoEvent, Recorded, RecordedRun, DemoAccount } from "./types";
+export * from "./words";
 
 const ACCOUNT = "bragnan-demo-account";
 
@@ -23,23 +25,6 @@ export function chosenAccount(): AccountName {
 export function switchAccount(to: AccountName) {
   window.sessionStorage.setItem(ACCOUNT, to);
   window.location.reload();
-}
-
-/** The recorded requests the demo can answer. */
-export function suggestions(data: DemoData): string[] {
-  return data.runs.map((r) => r.request);
-}
-
-export function isDemoData(v: unknown): v is DemoData {
-  const d = v as Partial<DemoData> | null;
-  return (
-    !!d &&
-    d.version === 1 &&
-    typeof d.recordedAt === "string" &&
-    !!d.accounts?.fresh?.responses &&
-    !!d.accounts.lived?.responses &&
-    Array.isArray(d.runs)
-  );
 }
 
 /** Answers the page's API requests from the recording, for the chosen account. */

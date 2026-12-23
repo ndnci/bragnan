@@ -8,7 +8,7 @@ import {
 } from "@playwright/test";
 import type { Schemas } from "@bragnan/sdk";
 import { key } from "../../../packages/demo/src/api";
-import { blocks } from "../../../packages/demo/src/events";
+import { blocks } from "../../../packages/demo/src/play";
 import type { DemoAccount, Recorded, RecordedRun } from "../../../packages/demo/src/types";
 import { LEARNED } from "./history";
 
@@ -384,7 +384,7 @@ export async function recordRuns(
     // The stream ends after the run's last status: the whole run, as the page would follow it.
     const events = await request.get(`/api/v1/runs/${id}/events/stream`, { timeout: 60_000 });
     const stream = blocks(await events.text())
-      // The demo types the whole message (packages/demo/src/events.ts).
+      // The demo types the whole message (packages/demo/src/play.ts).
       .filter((b) => b.type !== "message.delta")
       .map((b) => {
         const event = withoutOrders(JSON.parse(b.data)) as { payload?: Record<string, unknown> };

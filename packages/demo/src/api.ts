@@ -9,9 +9,9 @@ import { DemoBoard } from "./board";
 import { Contract, isItem, type ApiDocument, type Item, type Operation } from "./contract";
 import { daysSince, shiftDates } from "./dates";
 import { EFFECTS, REFUSED } from "./effects";
-import { blocks } from "./events";
+import { blocks } from "./play";
 import { graphOf, helpersOf } from "./graph";
-import { State, type Entry } from "./state";
+import { holds, State, type Entry } from "./state";
 import type { DemoAccount, DemoEvent, RecordedRun } from "./types";
 
 const JSON_TYPE = "application/json";
@@ -34,6 +34,13 @@ const HOUR_MS = 3_600_000;
 const STREAM = /^\/api\/v1\/runs\/([^/]+)\/events\/stream$/;
 const DAY_MS = 86_400_000;
 const DATED = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?)?$/;
+
+/** What a query says of how a list is shown, not of what is in it. */
+const PRESENTED = new Set(["sort", "order", "ascending", "limit", "offset", "depth"]);
+/** What asks for the rest of a list: the recording holds all of it. */
+const FURTHER = ["before", "after", "cursor"];
+/** The field of an item a filter looks at. */
+const FIELD = (filter: string) => (filter === "folder_id" ? "parent_id" : filter);
 
 /** The time a query value names, when it is a date or an instant. */
 function instant(v: string): number | null {
@@ -101,6 +108,11 @@ export interface DemoOptions {
   shown?: (text: string) => string;
   /** The recorded requests have their cards when the page opens, the first two still at work. */
   cards?: boolean;
+  /**
+   * A list that was never recorded is an empty one, for an app that reads other things than the page
+   * that was recorded. Without it, the read is refused, which the page's own tests look for.
+   */
+  emptyLists?: boolean;
   /** What an owner and a member may do, for a recording made before people had roles (ADR-0096). */
   roles?: { owner: readonly string[]; member: readonly string[] };
   now?: number;
@@ -248,8 +260,10 @@ export class DemoApi {
       this.searched(url) ??
       this.entries.get(`GET ${path}`) ??
       this.nearest(url) ??
+      this.alike(url) ??
       this.helped(path) ??
-      this.derived(path);
+      this.derived(path) ??
+      this.empty(path);
     if (!entry) {
       // Said where the demo's own tests look (apps/web/demo-e2e): a screen that reads something the
       // recording lacks shows an error to every visitor.
@@ -323,6 +337,61 @@ export class DemoApi {
     if (!best || best.distance <= 2 * DAY_MS) return best?.entry;
     const asking = this.contract.find("GET", url.pathname);
     return asking?.answer ? { ...best.entry, body: this.contract.blank(asking.answer) } : undefined;
+  }
+
+  /**
+   * The same list asked another way (another order, a page of another size, fewer filters): the recording
+   * that says no more than what is asked, with what the filters asked for keep of it.
+   */
+  private alike(url: URL): Entry | undefined {
+    const asked = [...url.searchParams.entries()].filter(([n]) => !PRESENTED.has(n));
+    let best: { entry: Entry; more: number; of: Set<string> } | undefined;
+    for (const k of this.state.keysOf(url.pathname)) {
+      const params = [...new URLSearchParams(k.split("?")[1] ?? "").entries()].filter(
+        ([n]) => !PRESENTED.has(n),
+      );
+      const fits = params.every(([n, v]) => {
+        const wanted = url.searchParams.get(n);
+        // Only what was asked at these dates.
+        if (wanted === null) return instant(v) === null;
+        const held = v.split(",");
+        return wanted.split(",").every((w) => held.includes(w));
+      });
+      if (!fits) continue;
+      // `trash=true` is another list; `workspace_id=…` is the only one there is.
+      const more = params
+        .filter(([n]) => !url.searchParams.has(n))
+        .reduce((sum, [, v]) => sum + (v === "true" ? 10 : 1), 0);
+      if (!best || more < best.more)
+        best = { entry: this.entries.get(k)!, more, of: new Set(params.map(([n]) => n)) };
+    }
+    if (!best) return undefined;
+    const { body } = best.entry;
+    const lists = (Array.isArray(body) ? [body] : isItem(body) ? Object.values(body) : []).filter(
+      (v): v is unknown[] => Array.isArray(v),
+    );
+    const further = FURTHER.some((n) => url.searchParams.has(n));
+    const filters = asked.filter(([n]) => !FURTHER.includes(n));
+    // Another question, which nothing here can answer.
+    const known = (n: string) => lists.some((l) => l.some((v) => isItem(v) && FIELD(n) in v));
+    if (!filters.every(([n]) => best.of.has(n) || known(n))) return undefined;
+    const kept = (list: unknown[]) =>
+      further
+        ? []
+        : list.filter(
+            (v) => !isItem(v) || holds(new URLSearchParams(filters.filter(([n]) => FIELD(n) in v)), v),
+          );
+    if (Array.isArray(body)) return { ...best.entry, body: kept(body) };
+    if (!isItem(body)) return best.entry;
+    const fields = Object.entries(body).map(([k, v]) => [k, Array.isArray(v) ? kept(v) : v]);
+    return { ...best.entry, body: Object.fromEntries(fields) };
+  }
+
+  /** A list nobody recorded, for an app that may ask for it (`emptyLists`). */
+  private empty(path: string): Entry | undefined {
+    const answer = this.options.emptyLists ? this.contract.find("GET", path)?.answer : undefined;
+    const blank = answer ? this.contract.blank(answer) : undefined;
+    return Array.isArray(blank) ? { status: 200, type: JSON_TYPE, body: blank } : undefined;
   }
 
   /**

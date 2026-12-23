@@ -4,9 +4,10 @@
   "private": true,
   "license": "Apache-2.0",
   "type": "module",
-  "description": "The static demo's API, answered in the browser from a recorded demo instance (ADR-0047).",
+  "description": "The demo's API, answered in the browser and on the phone from a recorded demo instance (ADR-0047, ADR-0129).",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./engine": "./src/engine.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
@@ -14,7 +15,10 @@
     "test": "vitest run"
   },
   "devDependencies": {
+    "@bragnan/client": "workspace:*",
+    "@bragnan/i18n": "workspace:*",
     "@bragnan/sdk": "workspace:*",
+    "@types/node": "26.6.12",
     "typescript": "6.0.3",
     "vitest": "5.1.2"
   }

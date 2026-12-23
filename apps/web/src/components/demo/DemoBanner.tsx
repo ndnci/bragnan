@@ -12,13 +12,19 @@ import {
   IconFlask2,
   IconUser,
 } from "@tabler/icons-react";
-import { suggestions, switchAccount, type AccountName, type DemoData } from "@bragnan/demo";
+import {
+  inLanguage,
+  suggestions,
+  switchAccount,
+  type AccountName,
+  type DemoData,
+  type DemoTexts,
+} from "@bragnan/demo";
 import { useMessages, useTranslations } from "next-intl";
 import { useCallback, useRef, useState } from "react";
 import { keepNote, startsSmall } from "@/lib/demoNote";
 import { useUi } from "@/lib/store";
 import { WordBadge } from "../Explain";
-import { inLanguage, type DemoTexts } from "./requests";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 // The documentation, where the demo is published next to it (its parent path) unless told otherwise.

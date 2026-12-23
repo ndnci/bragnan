@@ -2,7 +2,7 @@
 // moves: the cards are worked out here from what each run did and when it started, so that a
 // visitor sees several requests go on at once, as on a real instance.
 
-import { blocks } from "./events";
+import { blocks } from "./play";
 import type { Item } from "./contract";
 
 interface Request {

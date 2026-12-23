@@ -129,7 +129,7 @@ export class State {
 }
 
 /** Whether a list asked with these filters holds an item. */
-function holds(filters: URLSearchParams, item: Item): boolean {
+export function holds(filters: URLSearchParams, item: Item): boolean {
   for (const [name, wanted] of filters) {
     const yes = wanted === "true";
     const ok =

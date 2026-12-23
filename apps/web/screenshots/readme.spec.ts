@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { expect, test, type Browser, type Locator, type Page } from "@playwright/test";
 import type { Schemas } from "@bragnan/sdk";
-import { documentText, replyTo, type DemoTexts } from "../src/components/demo/requests";
+import { documentText, replyTo, type DemoTexts } from "../../../packages/demo/src/words";
 import type { DemoAccount, RecordedRun } from "../../../packages/demo/src/types";
 import { ABOUT_ME, CARD, LEARNED, PEOPLE, TASKS, TOPICS } from "./history";
 import { fixedIds, type FixedIds } from "./ids";
