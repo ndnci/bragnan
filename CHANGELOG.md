@@ -17,6 +17,7 @@ its Conventional Commits.
 - **The full screen of an answer can always be left.** On a phone, its buttons went away with the first lines of a long answer, and
   the two arrows to its start and its end stopped in the middle of the text. The buttons stay at the top, below the
   clock, and the arrows have a line of their own under the text.
+- **On a phone held on its side**, the message box is one line and the sphere goes to its corner: there is room for the answer.
 
 ### Topics
 - **Bragnan learns from the topics you choose.** Move a request to another topic, or leave it where it is when another one is

@@ -99,7 +99,12 @@ export function useFollowEnd(writing: boolean) {
       last = found.scrollTop;
       look();
     };
-    const pointed = () => matchMedia("(hover: hover)").matches && body.matches(":hover");
+    // A mouse that rests where the text appeared points at nothing yet: it has to move there.
+    let moved = false;
+    const onMove = (e: PointerEvent) => {
+      if (e.movementX || e.movementY) moved = true;
+    };
+    const pointed = () => moved && matchMedia("(hover: hover)").matches && body.matches(":hover");
     const onGrowth = () => {
       if (isWriting.current && following.current && !pointed() && !selected(body)) {
         found.scrollTop = found.scrollHeight;
@@ -120,13 +125,19 @@ export function useFollowEnd(writing: boolean) {
     found.addEventListener("scroll", onScroll, { passive: true });
     const gestures = ["wheel", "touchmove", "pointerdown", "keydown"] as const;
     for (const kind of gestures) found.addEventListener(kind, onGesture, { passive: true });
-    body.addEventListener("pointerleave", onGrowth);
+    const onLeave = () => {
+      moved = false;
+      onGrowth();
+    };
+    body.addEventListener("pointermove", onMove, { passive: true });
+    body.addEventListener("pointerleave", onLeave);
     return () => {
       growth.disconnect();
       parts.disconnect();
       found.removeEventListener("scroll", onScroll);
       for (const kind of gestures) found.removeEventListener(kind, onGesture);
-      body.removeEventListener("pointerleave", onGrowth);
+      body.removeEventListener("pointermove", onMove);
+      body.removeEventListener("pointerleave", onLeave);
       box.current = null;
     };
   }, [body]);

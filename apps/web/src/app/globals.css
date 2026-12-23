@@ -10,6 +10,9 @@
 @import "@mantine/spotlight/styles.css" layer(mantine);
 @import "./markdown.css" layer(components);
 
+/* A phone on its side (lib/screen.ts). */
+@custom-variant low (@media (max-height: 480px));
+
 /*
  * Design tokens: defined once as CSS variables, consumed by Mantine's theme (src/lib/theme.ts)
  * and by Tailwind utilities (@theme below). Values follow docs/assets/reference/bragnan-demo.html.
@@ -775,7 +778,7 @@ main:has(.answer-card) .hologram {
   background: color-mix(in srgb, var(--surface) 72%, transparent);
 }
 /* On a phone, what was asked is a message the person sent, its tail on their side. */
-@media (max-width: 639px) {
+@media (max-width: 639px), (max-height: 480px) {
   .run-question {
     position: relative;
     align-self: flex-end;
@@ -829,6 +832,30 @@ main:has(.answer-card) .hologram {
   from {
     opacity: 0;
     transform: translateY(6px) scale(0.97);
+  }
+}
+/*
+ * On a phone on its side, the message box is one line, its buttons beside the words, and the pill of the requests
+ * leaves its room to the answer being read.
+ */
+@media (max-height: 480px) {
+  [data-guide="composer"]:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding-block: 6px;
+  }
+  [data-guide="composer"] > * {
+    flex: 1 0 100%;
+  }
+  [data-guide="composer"] > .mantine-Textarea-root {
+    flex: 1 1 200px;
+  }
+  [data-guide="composer"] > .mantine-Textarea-root + div {
+    flex: 0 0 auto;
+  }
+  body:has(.answer-card) .request-pill {
+    display: none;
   }
 }
 /* The send button in two parts (components/Composer.tsx), with a thin line between them. */

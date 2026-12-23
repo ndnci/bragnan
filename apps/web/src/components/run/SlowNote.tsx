@@ -9,7 +9,7 @@ import { useUi } from "@/lib/store";
 import { useNotify } from "../panels/ui";
 
 /** A request that takes far longer than it should: whom to tell, or where to look for who runs the server. */
-export function SlowNote({ runId }: { runId: string }) {
+export function SlowNote({ runId, phase }: { runId: string; phase: string }) {
   const t = useTranslations("work.slow");
   const run = useRunLimits(runId, true).data;
   const now = useNow({ updateInterval: 30_000 });
@@ -17,7 +17,9 @@ export function SlowNote({ runId }: { runId: string }) {
   const openSettings = useUi((s) => s.openSettings);
   const report = useReportSlow();
   const notify = useNotify();
-  if (!run || !isSlow({ ...run, research: researching(run.research) }, now.getTime())) return null;
+  // Asked for every few seconds: once it has started, an older answer that says it waits is not told.
+  if (!run || run.status !== phase || !isSlow({ ...run, research: researching(run.research) }, now.getTime()))
+    return null;
   return (
     <div className="mt-2 text-start text-xs text-muted" data-testid="slow-note">
       <p className="m-0">{t(run.status === "queued" ? "waiting" : "long")}</p>
