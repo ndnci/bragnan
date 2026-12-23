@@ -25,6 +25,7 @@ function paper() {
             return { addColorStop: () => undefined, width: 10 };
           },
     set: (of, name: string, value) => {
+      asked.push({ name, args: [value] });
       of[name] = value;
       return true;
     },
@@ -58,6 +59,24 @@ describe("the scene of an action", () => {
       DRAW[scene](pen, STILL[scene], { picture: null, ratio: 1.6 });
       expect(asked.length, scene).toBeGreaterThan(8);
     }
+  });
+
+  it("moves, and is never still for long", () => {
+    const seen = { picture: null, ratio: 1.6 };
+    const still: [Scene, number][] = [];
+    for (const scene of SCENES) {
+      let [before, since, longest] = ["", 0, 0];
+      for (let i = 0; i <= 120; i++) {
+        const { asked, pen } = paper();
+        DRAW[scene](pen, i / 10, seen);
+        const now = JSON.stringify(asked);
+        if (now !== before) [before, since] = [now, i];
+        longest = Math.max(longest, i - since);
+      }
+      still.push([scene, longest / 10]);
+    }
+    // Seconds without a movement.
+    expect(still.filter(([, seconds]) => seconds > 1)).toEqual([]);
   });
 
   it("starts from an empty canvas, also with several at a time", () => {

@@ -88,6 +88,11 @@ export const stateColors: Record<"dark" | "light", Record<StateColor, string>> =
   },
 };
 
+/**
+ * `planet`: the light everywhere, that of the sphere, and the air in front of near and of far ones;
+ * `vivid`: how plain their colours are; `gloss` and `glass`: the reflections on the planets and on the
+ * sphere; `shadow`: its colour and strength; `halo`: the strength of the light around the sphere.
+ */
 export const palettes = {
   dark: {
     base: [hex("#615a9b"), hex("#36315b"), hex("#17172b"), hex("#22213c")],
@@ -99,17 +104,33 @@ export const palettes = {
     background: hex("#0b0d13"),
     thread: hex("#a99cf4"),
     threadAlpha: 0.2,
+    dust: [...hex("#a99cf4"), 1],
+    planet: [0.34, 0.95, 0.2, 0.55],
+    vivid: 1,
+    gloss: 0,
+    glass: 0,
+    shadow: [...hex("#000000"), 0],
+    halo: 1,
   },
+  // By day nothing glows: the sphere keeps its night, on a morning sky, and what is around it is matter,
+  // with a reflection and a shadow.
   light: {
-    base: [hex("#c5c1f3"), hex("#a7a0e3"), hex("#7b70bd"), hex("#8f82c8")],
-    line: [...hex("#4b23c4"), 0.19],
-    major: [...hex("#1cb6be"), 0.34],
-    high: [...hex("#ffffff"), 0.4],
-    rim: [...hex("#8174c9"), 0.33],
-    dotHsl: [0.48, 0.36, 0.26],
-    background: hex("#f4f3f9"),
-    thread: hex("#6655c5"),
-    threadAlpha: 0.22,
+    base: [hex("#6f63c4"), hex("#3d3382"), hex("#1a1638"), hex("#2a2358")],
+    line: [...hex("#c3b8ff"), 0.26],
+    major: [...hex("#8ff0ee"), 0.55],
+    high: [...hex("#e0dbff"), 0.18],
+    rim: [...hex("#7d6cf0"), 0.6],
+    dotHsl: [0.8, 0.62, 0.3],
+    background: hex("#eae4fa"),
+    thread: hex("#4a3da8"),
+    threadAlpha: 0.26,
+    dust: [...hex("#3b2f96"), 1.3],
+    planet: [0.36, 0.72, 0.04, 0.42],
+    vivid: 1.35,
+    gloss: 0.6,
+    glass: 0.75,
+    shadow: [...hex("#2c2160"), 0.4],
+    halo: 0.6,
   },
 } as const;
 

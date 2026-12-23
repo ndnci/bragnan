@@ -176,6 +176,9 @@ impl Embedder for Ahead {
     fn local(&self) -> bool {
         self.inner.local()
     }
+    fn max_batch(&self) -> usize {
+        self.inner.max_batch()
+    }
     fn embed<'a>(
         &'a self,
         texts: Vec<String>,
@@ -245,6 +248,10 @@ mod local {
     use super::*;
     use crate::local_models::FILES;
 
+    /// How many texts the model reads at once. A larger batch is no faster on a processor and needs much
+    /// more memory: every text takes the room of the longest one.
+    const BATCH: usize = 4;
+
     pub struct LocalEmbedder {
         engine: Arc<Mutex<TextEmbedding>>,
         id: String,
@@ -306,8 +313,7 @@ mod local {
             true
         }
         fn max_batch(&self) -> usize {
-            // A larger batch is no faster on a processor and needs much more memory.
-            4
+            BATCH
         }
         fn embed<'a>(
             &'a self,
@@ -321,7 +327,9 @@ mod local {
                     let mut e = engine
                         .lock()
                         .map_err(|_| unavailable("The local embedding model crashed."))?;
-                    e.embed(texts, None)
+                    // Whatever the caller sends: left to itself, the library reads 256 texts at once, which
+                    // takes more memory than the worker has.
+                    e.embed(texts, Some(BATCH))
                         .map(|v| v.into_iter().map(normalize).collect())
                         .map_err(|e| unavailable(format!("Local embedding failed: {e}")))
                 })

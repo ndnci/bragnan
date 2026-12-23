@@ -1,4 +1,4 @@
-import { Text, View } from "react-native";
+import { Text, useColorScheme, View } from "react-native";
 import { Tabs } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslations } from "use-intl";
@@ -11,12 +11,14 @@ import { Icon, type IconName } from "@/ui/icons";
 import { useApp } from "@/state";
 import { LeaveDemo } from "@/ui/Demo";
 import { useTheme } from "@/ui/theme";
+import { MORNING_FOOT } from "@/presence/Morning";
 
 const tabs: IconName[] = ["chat", "inbox", "tasks", "files", "more"];
 
 export default function TabsLayout() {
   const t = useTranslations("tabs");
   const theme = useTheme();
+  const morning = useColorScheme() !== "dark";
   const { bottom } = useSafeAreaInsets();
   const { demo } = useApp();
   const inbox = useInboxCount().data;
@@ -25,6 +27,12 @@ export default function TabsLayout() {
   const named = useChoices()?.tabNames ?? false;
   // With names, high enough for two lines: some languages have no short word for a tab.
   const height = named ? 68 : 54;
+  const bar = {
+    backgroundColor: theme.bg,
+    borderTopColor: theme.line,
+    height: height + bottom,
+    paddingTop: named ? 4 : 6,
+  };
   return (
     <View style={{ flex: 1, backgroundColor: theme.bg }}>
       <NoticeBanner />
@@ -43,12 +51,7 @@ export default function TabsLayout() {
           tabBarShowLabel: named,
           // The keyboard leaves little room: it is for what the person writes about.
           tabBarHideOnKeyboard: true,
-          tabBarStyle: {
-            backgroundColor: theme.bg,
-            borderTopColor: theme.line,
-            height: height + bottom,
-            paddingTop: named ? 4 : 6,
-          },
+          tabBarStyle: bar,
           tabBarActiveTintColor: theme.accent,
           tabBarInactiveTintColor: theme.muted,
           sceneStyle: { backgroundColor: theme.bg },
@@ -63,6 +66,11 @@ export default function TabsLayout() {
               tabBarAccessibilityLabel: t(name),
               // The home screen is the sphere's from edge to edge.
               headerShown: name !== "chat",
+              // Its sky goes on under the bar.
+              ...(name === "chat" &&
+                morning && {
+                  tabBarStyle: { ...bar, backgroundColor: MORNING_FOOT, borderTopColor: MORNING_FOOT },
+                }),
               tabBarBadge: name === "inbox" && waiting > 0 ? waiting : undefined,
               tabBarBadgeStyle: { backgroundColor: theme.accent, color: theme.accentText },
               tabBarIcon: ({ color }) => (

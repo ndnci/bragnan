@@ -27,6 +27,8 @@ export function StillOrb({ state, theme, box }: { state: PresenceState; theme: S
         </RadialGradient>
       </Defs>
       <Circle cx={80} cy={80} r={80} fill="url(#halo)" />
+      {/* The sphere is of the night on both screens. */}
+      <Circle cx={80} cy={80} r={50} fill="#1a1638" />
       <Circle cx={80} cy={80} r={50} fill="url(#ball)" />
     </Svg>
   );

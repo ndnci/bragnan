@@ -79,6 +79,7 @@ uniform vec3 uDotHsl; // saturation, base lightness, lightness range
 uniform vec3 uState;
 uniform float uFlash;  // a message has just arrived
 uniform float uVeil;   // a private request: smoked glass around its icon
+uniform float uGlass;  // a polished ball in daylight: a clear reflection, and an edge that closes
 varying vec3 vNormalW;
 varying vec3 vPosO;
 varying vec3 vViewDir;
@@ -176,6 +177,10 @@ void main() {
   // Specular-like sheen and a thin rim.
   float hs = clamp(length(n.xy - vec2(-0.3, 0.33)) / 0.85, 0.0, 1.0);
   col = mix(col, uHigh.rgb, uHigh.a * (1.0 - hs) * (1.0 - 0.45 * uVeil));
+  col = mix(col, mix(uBase2, uState * 0.8, uStateMix * 0.6) * 0.62, uGlass * 0.75 * pow(1.0 - facing, 2.4));
+  float shine = max(dot(n, normalize(vec3(-0.42, 0.56, 0.72))), 0.0);
+  col = mix(col, vec3(1.0), uGlass * (0.62 * pow(shine, 60.0) + 0.2 * pow(shine, 9.0)));
+  col += uGlass * 0.22 * mix(uState, vec3(1.0), 0.4) * pow(max(dot(n, normalize(vec3(0.5, -0.66, 0.42))), 0.0), 5.0);
   float rim = 1.0 - smoothstep(0.0, max(fwidth(facing) * 1.6, 0.02), facing);
   col = mix(col, uRim.rgb, rim * uRim.a);
 

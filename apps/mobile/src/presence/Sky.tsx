@@ -17,6 +17,7 @@ import type { PresenceState, Private } from "@bragnan/presence/states";
 import { onUniverseSignal, universe } from "@bragnan/presence/universe";
 import { unwrap } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
+import { Morning } from "./Morning";
 import type { Places } from "./place";
 import { StillOrb } from "./StillOrb";
 import { useStill } from "./still";
@@ -107,6 +108,7 @@ export function Sky({
       importantForAccessibility="no-hide-descendants"
       style={[StyleSheet.absoluteFill, styles.sky]}
     >
+      {theme === "light" && <Morning />}
       {failed ? (
         <StillOrb state={state} theme={theme} box={places.orb} />
       ) : (
