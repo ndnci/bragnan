@@ -72,10 +72,11 @@ export function ServerState() {
   return (
     <>
       {line && (
+        // Under the windows, whose title it would hide; below the buttons of the top where they would touch.
         <div
           role="status"
           data-testid="server-state"
-          className="glass fixed inset-x-0 top-3 z-[400] mx-auto flex w-[min(92vw,560px)] items-center gap-3 rounded-2xl border border-line px-4 py-3 text-sm shadow-lg"
+          className="fixed inset-x-0 top-[5.5rem] z-[190] mx-auto flex w-[min(92vw,560px)] items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 text-sm shadow-lg xl:top-3"
         >
           {shown === "renewed" ? (
             <IconRefresh size={18} className="shrink-0 text-accent" aria-hidden="true" />

@@ -488,6 +488,7 @@ sectiontitle
 securecode
 secureimap
 securesmtp
+Segoe
 serror
 serviceworker
 setcookie
