@@ -7,7 +7,7 @@
       "name": "Apache-2.0",
       "identifier": "Apache-2.0"
     },
-    "version": "0.9.1"
+    "version": "0.9.0"
   },
   "paths": {
     "/.well-known/bragnan": {
@@ -8186,6 +8186,171 @@
         }
       }
     },
+    "/api/v1/backups": {
+      "get": {
+        "tags": [
+          "backups"
+        ],
+        "summary": "Your backups: everything you have in Bragnan at one moment.",
+        "operationId": "listMemberBackups",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemberBackups"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "backups"
+        ],
+        "summary": "Backs up everything you have, now. It is made by the worker: read the list again to follow it.",
+        "operationId": "createMemberBackup",
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemberBackup"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/backups/{id}": {
+      "delete": {
+        "tags": [
+          "backups"
+        ],
+        "summary": "Deletes a backup. What you have does not change.",
+        "operationId": "deleteMemberBackup",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/backups/{id}/restore": {
+      "post": {
+        "tags": [
+          "backups"
+        ],
+        "summary": "Goes back to a backup: everything you have becomes what it was then. The present is backed up first, to\ncome back from it.",
+        "operationId": "restoreMemberBackup",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RestoreMemberBackup"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemberRestore"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/browser/recordings": {
       "delete": {
         "tags": [
@@ -13009,135 +13174,6 @@
         }
       }
     },
-    "/api/v1/habits": {
-      "get": {
-        "tags": [
-          "agent"
-        ],
-        "summary": "What the files, tasks and drafts they correct taught, and what is proposed to them.",
-        "operationId": "listHabits",
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Habits"
-                }
-              }
-            }
-          },
-          "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          }
-        }
-      },
-      "delete": {
-        "tags": [
-          "agent"
-        ],
-        "summary": "Forgets all of them.",
-        "operationId": "forgetHabits",
-        "responses": {
-          "204": {},
-          "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/habits/proposals": {
-      "post": {
-        "tags": [
-          "agent"
-        ],
-        "summary": "Yes or no to what is proposed: a tool that stops asking, messages that stay in the app.",
-        "operationId": "answerHabitProposal",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/AnswerProposal"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "204": {},
-          "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/habits/{id}": {
-      "delete": {
-        "tags": [
-          "agent"
-        ],
-        "summary": "Forgets one: the file, the task or the email stays as it is.",
-        "operationId": "forgetHabit",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "responses": {
-          "204": {},
-          "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/v1/health": {
       "get": {
         "tags": [
@@ -14052,7 +14088,7 @@
         "tags": [
           "imports"
         ],
-        "summary": "Starts a previewed import, one that failed, or one that left something aside: the worker does it, step by step (`steps`), then Bragnan\nstarts reading what was chosen.",
+        "summary": "Starts a previewed import, one that failed or one that was undone: the worker does it, step by step (`steps`), then Bragnan\nstarts reading what was chosen.",
         "operationId": "runAgentImport",
         "parameters": [
           {
@@ -14077,6 +14113,55 @@
         },
         "responses": {
           "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentImport"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/imports/{id}/undo": {
+      "post": {
+        "tags": [
+          "imports"
+        ],
+        "summary": "Takes away everything an import brought, and nothing else: its files go to the trash. The present is backed\nup first, and the archive stays, to import it again. The worker does it.",
+        "operationId": "undoAgentImport",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
             "content": {
               "application/json": {
                 "schema": {
@@ -16791,98 +16876,6 @@
             }
           },
           "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/memory/corrections": {
-      "get": {
-        "tags": [
-          "memory"
-        ],
-        "summary": "The requests they filed by hand, which teach where the next ones go; the latest first.",
-        "operationId": "listTopicCorrections",
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/TopicCorrection"
-                  }
-                }
-              }
-            }
-          },
-          "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          }
-        }
-      },
-      "delete": {
-        "tags": [
-          "memory"
-        ],
-        "summary": "Forgets all of them: the requests stay under their topics.",
-        "operationId": "forgetTopicCorrections",
-        "responses": {
-          "204": {},
-          "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v1/memory/corrections/{id}": {
-      "delete": {
-        "tags": [
-          "memory"
-        ],
-        "summary": "Forgets one: the request stays under its topic.",
-        "operationId": "forgetTopicCorrection",
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "responses": {
-          "204": {},
-          "401": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Problem"
-                }
-              }
-            }
-          },
-          "404": {
             "content": {
               "application/json": {
                 "schema": {
@@ -27983,26 +27976,6 @@
         }
       }
     },
-    "/api/v1/voice/system-told": {
-      "post": {
-        "tags": [
-          "voice"
-        ],
-        "summary": "They read what the recognition of their browser or phone does with what they say: it is not said again, on\nany device.",
-        "operationId": "tellSystemVoice",
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/VoiceSettingsDto"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/v1/voice/transcribe": {
       "post": {
         "tags": [
@@ -29652,6 +29625,14 @@
               }
             ]
           },
+          "backup_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The backup made by itself just before it."
+          },
           "created_at": {
             "type": "string",
             "format": "date-time"
@@ -29706,7 +29687,7 @@
           },
           "status": {
             "type": "string",
-            "description": "`previewed`, `running`, `done`, `failed` or `cancelled`."
+            "description": "`previewed`, `running`, `done`, `failed`, `cancelled`, `undoing` or `undone`."
           },
           "steps": {
             "type": "array",
@@ -29714,12 +29695,27 @@
               "$ref": "#/components/schemas/AgentImportStep"
             },
             "description": "Where it is, once started."
+          },
+          "undo_backup_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The one made just before it was undone."
+          },
+          "undo_error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why it could not be undone: nothing was taken away."
           }
         }
       },
       "AgentImportAsked": {
         "type": "object",
-        "description": "What was asked of an import: which secrets, what to leave aside, and what to read afterwards.",
+        "description": "What was asked of an import: which secrets, and what to read afterwards.",
         "properties": {
           "digest": {
             "$ref": "#/components/schemas/AgentImportDigestChoice",
@@ -29734,14 +29730,6 @@
             "items": {
               "$ref": "#/components/schemas/AgentImportChoice"
             },
-            "default": []
-          },
-          "skip": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AgentImportPart"
-            },
-            "description": "What stays in the archive.",
             "default": []
           }
         }
@@ -30232,23 +30220,6 @@
           }
         }
       },
-      "AgentImportLeftOut": {
-        "type": "object",
-        "description": "What the person chose not to import, and how many there are in the archive.",
-        "required": [
-          "part",
-          "count"
-        ],
-        "properties": {
-          "count": {
-            "type": "integer",
-            "minimum": 0
-          },
-          "part": {
-            "$ref": "#/components/schemas/AgentImportPart"
-          }
-        }
-      },
       "AgentImportNote": {
         "type": "object",
         "description": "A file (or part of one) that is not imported, and why.",
@@ -30265,18 +30236,6 @@
             "description": "`holds_secret`, `subscription_login`, `login_state`, `database`, `damaged`, `derived_index`,\n`installed`, `git_history`, `older_copies`, `logs`, `link`, `too_large`, `too_many_files`,\n`unreadable`, `program`, …."
           }
         }
-      },
-      "AgentImportPart": {
-        "type": "string",
-        "description": "A kind of thing an import can leave aside when it is asked to: it stays in the archive. Secrets are ticked\none by one instead ([`Choice`]).",
-        "enum": [
-          "memory",
-          "skills",
-          "files",
-          "conversations",
-          "automations",
-          "tasks"
-        ]
       },
       "AgentImportPreview": {
         "type": "object",
@@ -30531,8 +30490,7 @@
           "files_copied",
           "files_bytes",
           "logins",
-          "not_imported",
-          "left_out"
+          "not_imported"
         ],
         "properties": {
           "aside": {
@@ -30617,13 +30575,6 @@
             "type": "integer",
             "description": "Instructions files that became memory documents.",
             "minimum": 0
-          },
-          "left_out": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AgentImportLeftOut"
-            },
-            "description": "What was left aside because the person asked for it: it can still be imported from the archive."
           },
           "logins": {
             "type": "array",
@@ -30831,7 +30782,7 @@
           },
           "id": {
             "type": "string",
-            "description": "`memory`, `skills`, `secrets`, `files`, `conversations`, `projects` or `check`."
+            "description": "`backup`, `memory`, `skills`, `secrets`, `files`, `conversations`, `projects` or `check`."
           },
           "state": {
             "type": "string",
@@ -30854,26 +30805,6 @@
           "main": {
             "type": "string",
             "description": "The main address: `BRAGNAN_PUBLIC_URL`."
-          }
-        }
-      },
-      "AnswerProposal": {
-        "type": "object",
-        "required": [
-          "kind",
-          "key",
-          "accept"
-        ],
-        "properties": {
-          "accept": {
-            "type": "boolean",
-            "description": "`false`: it goes on as before, and is never proposed again."
-          },
-          "key": {
-            "type": "string"
-          },
-          "kind": {
-            "$ref": "#/components/schemas/HabitProposalKind"
           }
         }
       },
@@ -31184,7 +31115,7 @@
           },
           "status": {
             "type": "string",
-            "description": "`ok`, `answers` (the API answers, nothing tells whether the key is right), `unchecked`, `proposed`,\nor the code of the last failure."
+            "description": "`ok`, `unchecked` (nothing can tell), `proposed`, or the code of the last failure."
           }
         }
       },
@@ -31535,13 +31466,6 @@
               "null"
             ],
             "description": "The ready-made service, when it is one."
-          },
-          "test_path": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "What is read to know whether the key works, for an API described by hand."
           }
         }
       },
@@ -31619,13 +31543,6 @@
               "null"
             ],
             "description": "A ready-made service: only `address` is read then."
-          },
-          "test_path": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "A path to read to know whether the key works, `/users/@me`. Empty: the address of the API."
           }
         }
       },
@@ -33059,7 +32976,6 @@
           "title",
           "risk",
           "summary",
-          "shown",
           "arguments",
           "status",
           "can_remember",
@@ -33126,13 +33042,6 @@
             "type": "boolean",
             "description": "The request keeps asking for addresses, and nothing lets it search the web here."
           },
-          "shown": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ApprovalShown"
-            },
-            "description": "What it shows, one thing after the other, for a client that lays it out; empty when `summary` says\neverything."
-          },
           "site": {
             "type": [
               "string",
@@ -33152,29 +33061,6 @@
             "type": "string"
           },
           "tool": {
-            "type": "string"
-          }
-        }
-      },
-      "ApprovalShown": {
-        "type": "object",
-        "required": [
-          "name",
-          "text"
-        ],
-        "properties": {
-          "code": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "The language of a text that is code (`json`)."
-          },
-          "name": {
-            "type": "string",
-            "description": "The name of an argument (`url`, `body`), or `request`, `key`, `sent_as`, `note`."
-          },
-          "text": {
             "type": "string"
           }
         }
@@ -39645,113 +39531,6 @@
           }
         }
       },
-      "Habit": {
-        "type": "object",
-        "description": "One thing learned, as its owner sees it.",
-        "required": [
-          "id",
-          "kind",
-          "field",
-          "about",
-          "created_at"
-        ],
-        "properties": {
-          "about": {
-            "type": "string",
-            "description": "The name of the file, the title of the task, the subject of the email."
-          },
-          "after": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "What they want instead."
-          },
-          "before": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "What the assistant had chosen, by its name; nothing when it had chosen nothing. A priority is a\nnumber from 0 to 4."
-          },
-          "created_at": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "field": {
-            "type": "string",
-            "description": "`folder`, `list`, `labels`, `priority` or `text`."
-          },
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "kind": {
-            "type": "string",
-            "description": "`file`, `task` or `draft`."
-          }
-        }
-      },
-      "HabitProposal": {
-        "type": "object",
-        "description": "Something the person does each time, that could be done once.",
-        "required": [
-          "kind",
-          "key",
-          "times"
-        ],
-        "properties": {
-          "key": {
-            "type": "string",
-            "description": "The name of the tool, or the kind of message."
-          },
-          "kind": {
-            "$ref": "#/components/schemas/HabitProposalKind"
-          },
-          "times": {
-            "type": "integer",
-            "format": "int64",
-            "description": "How many times they did it."
-          },
-          "title": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "The tool in English, for one that the apps have no name for."
-          }
-        }
-      },
-      "HabitProposalKind": {
-        "type": "string",
-        "enum": [
-          "approval",
-          "notification"
-        ]
-      },
-      "Habits": {
-        "type": "object",
-        "required": [
-          "learned",
-          "proposals"
-        ],
-        "properties": {
-          "learned": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Habit"
-            },
-            "description": "What was learned, the latest first."
-          },
-          "proposals": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/HabitProposal"
-            },
-            "description": "What they could decide once instead of each time."
-          }
-        }
-      },
       "HaltRequest": {
         "type": "object",
         "required": [
@@ -43593,6 +43372,259 @@
           }
         }
       },
+      "MemberBackup": {
+        "type": "object",
+        "required": [
+          "id",
+          "reason",
+          "status",
+          "counts",
+          "bytes",
+          "held_bytes",
+          "created_at"
+        ],
+        "properties": {
+          "bytes": {
+            "type": "integer",
+            "format": "int64",
+            "description": "What it takes on the server, without the files it shares with yours."
+          },
+          "counts": {
+            "$ref": "#/components/schemas/MemberBackupCounts"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "finished_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "held_bytes": {
+            "type": "integer",
+            "format": "int64",
+            "description": "What it alone keeps on the server: files deleted since."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/MemberBackupReason"
+          },
+          "status": {
+            "type": "string",
+            "description": "`waiting`, `running`, `ready` or `failed`."
+          }
+        }
+      },
+      "MemberBackupCounts": {
+        "type": "object",
+        "description": "What a backup holds, for its card.",
+        "properties": {
+          "apps": {
+            "type": "integer",
+            "format": "int64",
+            "default": 0
+          },
+          "automations": {
+            "type": "integer",
+            "format": "int64",
+            "default": 0
+          },
+          "conversations": {
+            "type": "integer",
+            "format": "int64",
+            "default": 0
+          },
+          "documents": {
+            "type": "integer",
+            "format": "int64",
+            "default": 0
+          },
+          "events": {
+            "type": "integer",
+            "format": "int64",
+            "default": 0
+          },
+          "files": {
+            "type": "integer",
+            "format": "int64",
+            "default": 0
+          },
+          "memory": {
+            "type": "integer",
+            "format": "int64",
+            "default": 0
+          },
+          "people": {
+            "type": "integer",
+            "format": "int64",
+            "default": 0
+          },
+          "skills": {
+            "type": "integer",
+            "format": "int64",
+            "default": 0
+          },
+          "tasks": {
+            "type": "integer",
+            "format": "int64",
+            "default": 0
+          },
+          "vault": {
+            "type": "integer",
+            "format": "int64",
+            "default": 0
+          }
+        }
+      },
+      "MemberBackupReason": {
+        "type": "string",
+        "description": "Why a backup was made.",
+        "enum": [
+          "asked",
+          "before_import",
+          "before_undo",
+          "before_restore"
+        ]
+      },
+      "MemberBackups": {
+        "type": "object",
+        "required": [
+          "backups",
+          "restores",
+          "at_most",
+          "needs_password",
+          "has_password"
+        ],
+        "properties": {
+          "at_most": {
+            "type": "integer",
+            "format": "int64",
+            "description": "How many of those you ask for are kept at once."
+          },
+          "backups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MemberBackup"
+            },
+            "description": "Newest first."
+          },
+          "has_password": {
+            "type": "boolean"
+          },
+          "needs_password": {
+            "type": "boolean",
+            "description": "Going back needs the password typed again (the sign-in is not recent). Accounts without a password\nsign in again instead."
+          },
+          "restores": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MemberRestore"
+            },
+            "description": "The last times you went back to one, newest first."
+          }
+        }
+      },
+      "MemberRestore": {
+        "type": "object",
+        "description": "Going back to a backup.",
+        "required": [
+          "id",
+          "backup_at",
+          "status",
+          "report",
+          "created_at"
+        ],
+        "properties": {
+          "backup_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When what it goes back to was made."
+          },
+          "backup_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "before_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The backup of the present made just before, to come back from it."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why it failed, as a code. Nothing was changed."
+          },
+          "finished_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "report": {
+            "type": "object",
+            "description": "What it did, by table of the database.",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/MemberRestoreChange"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string",
+            "description": "`waiting`, `saving` (the present is being backed up), `running`, `done` or `failed`."
+          }
+        }
+      },
+      "MemberRestoreChange": {
+        "type": "object",
+        "description": "What going back did, by table.",
+        "required": [
+          "back",
+          "changed",
+          "removed"
+        ],
+        "properties": {
+          "back": {
+            "type": "integer",
+            "format": "int64",
+            "description": "What was no longer there and came back."
+          },
+          "changed": {
+            "type": "integer",
+            "format": "int64",
+            "description": "What had changed and became again what it was."
+          },
+          "removed": {
+            "type": "integer",
+            "format": "int64",
+            "description": "What came since the backup, and is only in the one made just before."
+          }
+        }
+      },
       "MemoryItem": {
         "type": "object",
         "required": [
@@ -46607,13 +46639,6 @@
           "hologram",
           "learning",
           "topics",
-          "corrections",
-          "corrections_topics",
-          "corrections_files",
-          "corrections_tasks",
-          "corrections_approvals",
-          "corrections_notifications",
-          "corrections_drafts",
           "header"
         ],
         "properties": {
@@ -46629,34 +46654,6 @@
           "cards_private": {
             "type": "boolean",
             "description": "Private conversations have a card too, until they are deleted. Administrators can hide them for\neverybody (`GET /private-requests` says so)."
-          },
-          "corrections": {
-            "type": "boolean",
-            "description": "What they correct by hand teaches their assistant; `false` turns off all the ones below."
-          },
-          "corrections_approvals": {
-            "type": "boolean",
-            "description": "What they approve each time: it is proposed to stop asking."
-          },
-          "corrections_drafts": {
-            "type": "boolean",
-            "description": "The email drafts they rewrite before sending them."
-          },
-          "corrections_files": {
-            "type": "boolean",
-            "description": "The files the assistant made that they put in another folder."
-          },
-          "corrections_notifications": {
-            "type": "boolean",
-            "description": "The messages they remove without opening them: it is proposed to stop sending them."
-          },
-          "corrections_tasks": {
-            "type": "boolean",
-            "description": "The tasks it created that they change."
-          },
-          "corrections_topics": {
-            "type": "boolean",
-            "description": "The requests they file under a topic themselves teach it."
           },
           "header": {
             "type": "array",
@@ -49042,6 +49039,18 @@
           }
         }
       },
+      "RestoreMemberBackup": {
+        "type": "object",
+        "properties": {
+          "password": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Your password, when the sign-in is not recent (`needs_password`)."
+          }
+        }
+      },
       "Robot": {
         "type": "object",
         "required": [
@@ -49562,13 +49571,6 @@
               "$ref": "#/components/schemas/AgentImportChoice"
             },
             "description": "The secrets to import, by their id in the preview; the others are left out."
-          },
-          "skip": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AgentImportPart"
-            },
-            "description": "What stays in the archive, to import later or never. Everything comes by default."
           }
         }
       },
@@ -53619,51 +53621,6 @@
           }
         }
       },
-      "TopicCorrection": {
-        "type": "object",
-        "description": "One correction, as its owner sees it.",
-        "required": [
-          "id",
-          "request",
-          "context_id",
-          "title",
-          "refused_new",
-          "created_at"
-        ],
-        "properties": {
-          "context_id": {
-            "type": "string",
-            "format": "uuid",
-            "description": "The topic they want for it."
-          },
-          "created_at": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "refused_new": {
-            "type": "boolean",
-            "description": "They refused a topic of its own for it."
-          },
-          "refused_title": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "The topic they refused for it, while it exists."
-          },
-          "request": {
-            "type": "string",
-            "description": "The start of the request."
-          },
-          "title": {
-            "type": "string"
-          }
-        }
-      },
       "TopicFiling": {
         "type": "object",
         "required": [
@@ -54651,48 +54608,6 @@
               "null"
             ]
           },
-          "corrections": {
-            "type": [
-              "boolean",
-              "null"
-            ]
-          },
-          "corrections_approvals": {
-            "type": [
-              "boolean",
-              "null"
-            ]
-          },
-          "corrections_drafts": {
-            "type": [
-              "boolean",
-              "null"
-            ]
-          },
-          "corrections_files": {
-            "type": [
-              "boolean",
-              "null"
-            ]
-          },
-          "corrections_notifications": {
-            "type": [
-              "boolean",
-              "null"
-            ]
-          },
-          "corrections_tasks": {
-            "type": [
-              "boolean",
-              "null"
-            ]
-          },
-          "corrections_topics": {
-            "type": [
-              "boolean",
-              "null"
-            ]
-          },
           "header": {
             "type": [
               "array",
@@ -55547,7 +55462,6 @@
           "item",
           "shares",
           "candidates",
-          "used_by",
           "history"
         ],
         "properties": {
@@ -55574,13 +55488,6 @@
               "$ref": "#/components/schemas/VaultShare"
             },
             "description": "People it is shared with (owner only)."
-          },
-          "used_by": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/VaultUse"
-            },
-            "description": "What of the caller's signs in with it."
           }
         }
       },
@@ -55828,27 +55735,6 @@
           }
         }
       },
-      "VaultUse": {
-        "type": "object",
-        "required": [
-          "kind",
-          "id",
-          "name"
-        ],
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "kind": {
-            "type": "string",
-            "description": "`api` (a connected API), `automation`, `source` (a password manager) or `cards` (a virtual card\nissuer)."
-          },
-          "name": {
-            "type": "string"
-          }
-        }
-      },
       "VoiceMode": {
         "type": "string",
         "enum": [
@@ -55920,17 +55806,12 @@
           {
             "type": "object",
             "required": [
-              "local_available",
-              "system_told"
+              "local_available"
             ],
             "properties": {
               "local_available": {
                 "type": "boolean",
                 "description": "Whether the instance's voice service is set up (the `local` mode)."
-              },
-              "system_told": {
-                "type": "boolean",
-                "description": "Whether this person read that the recognition of their browser or phone may send what they say to its\nvendor (the `system` mode). It is said once, the first time they dictate."
               }
             }
           }
@@ -56443,6 +56324,10 @@
     {
       "name": "skills",
       "description": "Procedures the agent follows: written, proposed by the agent or imported, reviewed"
+    },
+    {
+      "name": "backups",
+      "description": "A member's own backups: everything they have at one moment, and going back to it"
     },
     {
       "name": "imports",

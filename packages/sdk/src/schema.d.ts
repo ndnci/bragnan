@@ -2566,6 +2566,61 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/backups": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Your backups: everything you have in Bragnan at one moment. */
+        get: operations["listMemberBackups"];
+        put?: never;
+        /** Backs up everything you have, now. It is made by the worker: read the list again to follow it. */
+        post: operations["createMemberBackup"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backups/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Deletes a backup. What you have does not change. */
+        delete: operations["deleteMemberBackup"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backups/{id}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Goes back to a backup: everything you have becomes what it was then. The present is backed up first, to
+         *     come back from it.
+         */
+        post: operations["restoreMemberBackup"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/browser/recordings": {
         parameters: {
             query?: never;
@@ -3899,58 +3954,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/habits": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** What the files, tasks and drafts they correct taught, and what is proposed to them. */
-        get: operations["listHabits"];
-        put?: never;
-        post?: never;
-        /** Forgets all of them. */
-        delete: operations["forgetHabits"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/habits/proposals": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Yes or no to what is proposed: a tool that stops asking, messages that stay in the app. */
-        post: operations["answerHabitProposal"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/habits/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        /** Forgets one: the file, the task or the email stays as it is. */
-        delete: operations["forgetHabit"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v1/health": {
         parameters: {
             query?: never;
@@ -4216,10 +4219,30 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Starts a previewed import, one that failed, or one that left something aside: the worker does it, step by step (`steps`), then Bragnan
+         * Starts a previewed import, one that failed or one that was undone: the worker does it, step by step (`steps`), then Bragnan
          *     starts reading what was chosen.
          */
         post: operations["runAgentImport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/imports/{id}/undo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Takes away everything an import brought, and nothing else: its files go to the trash. The present is backed
+         *     up first, and the archive stays, to import it again. The worker does it.
+         */
+        post: operations["undoAgentImport"];
         delete?: never;
         options?: never;
         head?: never;
@@ -5052,41 +5075,6 @@ export interface paths {
         put?: never;
         post: operations["splitContext"];
         delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/memory/corrections": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** The requests they filed by hand, which teach where the next ones go; the latest first. */
-        get: operations["listTopicCorrections"];
-        put?: never;
-        post?: never;
-        /** Forgets all of them: the requests stay under their topics. */
-        delete: operations["forgetTopicCorrections"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/memory/corrections/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        /** Forgets one: the request stays under its topic. */
-        delete: operations["forgetTopicCorrection"];
         options?: never;
         head?: never;
         patch?: never;
@@ -8453,26 +8441,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/voice/system-told": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * They read what the recognition of their browser or phone does with what they say: it is not said again, on
-         *     any device.
-         */
-        post: operations["tellSystemVoice"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v1/voice/transcribe": {
         parameters: {
             query?: never;
@@ -8994,6 +8962,11 @@ export interface components {
              */
             archive_bytes?: number | null;
             asked?: components["schemas"]["AgentImportAsked"] | null;
+            /**
+             * Format: uuid
+             * @description The backup made by itself just before it.
+             */
+            backup_id?: string | null;
             /** Format: date-time */
             created_at: string;
             /** @description The reading of what was imported (ADR-0056). */
@@ -9007,12 +8980,19 @@ export interface components {
             preview: components["schemas"]["AgentImportPreview"];
             price?: components["schemas"]["AgentImportPrice"] | null;
             report?: components["schemas"]["AgentImportReport"] | null;
-            /** @description `previewed`, `running`, `done`, `failed` or `cancelled`. */
+            /** @description `previewed`, `running`, `done`, `failed`, `cancelled`, `undoing` or `undone`. */
             status: string;
             /** @description Where it is, once started. */
             steps: components["schemas"]["AgentImportStep"][];
+            /**
+             * Format: uuid
+             * @description The one made just before it was undone.
+             */
+            undo_backup_id?: string | null;
+            /** @description Why it could not be undone: nothing was taken away. */
+            undo_error?: string | null;
         };
-        /** @description What was asked of an import: which secrets, what to leave aside, and what to read afterwards. */
+        /** @description What was asked of an import: which secrets, and what to read afterwards. */
         AgentImportAsked: {
             /**
              * @default {
@@ -9024,11 +9004,6 @@ export interface components {
             digest: components["schemas"]["AgentImportDigestChoice"];
             /** @default [] */
             secrets: components["schemas"]["AgentImportChoice"][];
-            /**
-             * @description What stays in the archive.
-             * @default []
-             */
-            skip: components["schemas"]["AgentImportPart"][];
         };
         /** @description Something the other agent ran by itself. It arrives paused. */
         AgentImportAutomation: {
@@ -9227,11 +9202,6 @@ export interface components {
             /** @description `new`, `updated` (a newer value of a known fact) or `conflict` (the person decides). */
             outcome: string;
         };
-        /** @description What the person chose not to import, and how many there are in the archive. */
-        AgentImportLeftOut: {
-            count: number;
-            part: components["schemas"]["AgentImportPart"];
-        };
         /** @description A file (or part of one) that is not imported, and why. */
         AgentImportNote: {
             path: string;
@@ -9242,12 +9212,6 @@ export interface components {
              */
             reason: string;
         };
-        /**
-         * @description A kind of thing an import can leave aside when it is asked to: it stays in the archive. Secrets are ticked
-         *     one by one instead ([`Choice`]).
-         * @enum {string}
-         */
-        AgentImportPart: "memory" | "skills" | "files" | "conversations" | "automations" | "tasks";
         AgentImportPreview: {
             automations: components["schemas"]["AgentImportAutomation"][];
             conversations: components["schemas"]["AgentImportConversations"][];
@@ -9348,8 +9312,6 @@ export interface components {
             folder_id?: string | null;
             /** @description Instructions files that became memory documents. */
             instructions: number;
-            /** @description What was left aside because the person asked for it: it can still be imported from the archive. */
-            left_out: components["schemas"]["AgentImportLeftOut"][];
             logins: components["schemas"]["AgentImportNote"][];
             /** @description Memory files that became memory documents. */
             memory_documents: number;
@@ -9403,7 +9365,7 @@ export interface components {
         /** @description One step of an import, as its window shows it. */
         AgentImportStep: {
             done: number;
-            /** @description `memory`, `skills`, `secrets`, `files`, `conversations`, `projects` or `check`. */
+            /** @description `backup`, `memory`, `skills`, `secrets`, `files`, `conversations`, `projects` or `check`. */
             id: string;
             /** @description `waiting`, `running`, `done` or `failed`. */
             state: string;
@@ -9414,12 +9376,6 @@ export interface components {
         AllowedDomain: {
             /** @description The main address: `BRAGNAN_PUBLIC_URL`. */
             main: string;
-        };
-        AnswerProposal: {
-            /** @description `false`: it goes on as before, and is never proposed again. */
-            accept: boolean;
-            key: string;
-            kind: components["schemas"]["HabitProposalKind"];
         };
         AntivirusChoice: {
             /** @description `host:port` of an existing ClamAV daemon; `null` to scan nothing. */
@@ -9506,10 +9462,7 @@ export interface components {
             source: string;
             /** @description Why the document could not be read; `cut` when it was too long to keep whole. */
             source_status?: string | null;
-            /**
-             * @description `ok`, `answers` (the API answers, nothing tells whether the key is right), `unchecked`, `proposed`,
-             *     or the code of the last failure.
-             */
+            /** @description `ok`, `unchecked` (nothing can tell), `proposed`, or the code of the last failure. */
             status: string;
         };
         ApiConnectionInput: {
@@ -9611,8 +9564,6 @@ export interface components {
             openapi_url?: string | null;
             /** @description The ready-made service, when it is one. */
             service?: string | null;
-            /** @description What is read to know whether the key works, for an API described by hand. */
-            test_path?: string | null;
         };
         /** @description Where an API is, as a person describes it. */
         ApiSetupInput: {
@@ -9630,8 +9581,6 @@ export interface components {
             openapi_url?: string | null;
             /** @description A ready-made service: only `address` is read then. */
             service?: string | null;
-            /** @description A path to read to know whether the key works, `/users/@me`. Empty: the address of the API. */
-            test_path?: string | null;
         };
         ApiToken: {
             access: components["schemas"]["ApiTokenAccess"];
@@ -10103,11 +10052,6 @@ export interface components {
             /** @description The request keeps asking for addresses, and nothing lets it search the web here. */
             search_missing: boolean;
             /**
-             * @description What it shows, one thing after the other, for a client that lays it out; empty when `summary` says
-             *     everything.
-             */
-            shown: components["schemas"]["ApprovalShown"][];
-            /**
              * @description The site of that address, for `unknown_address`: `remember: "site"` accepts it for the rest of the
              *     request.
              */
@@ -10118,13 +10062,6 @@ export interface components {
             summary: string;
             title: string;
             tool: string;
-        };
-        ApprovalShown: {
-            /** @description The language of a text that is code (`json`). */
-            code?: string | null;
-            /** @description The name of an argument (`url`, `body`), or `request`, `key`, `sent_as`, `note`. */
-            name: string;
-            text: string;
         };
         AppsDto: {
             /** @description The caller manages the catalogue. */
@@ -12346,47 +12283,6 @@ export interface components {
             };
             nodes: components["schemas"]["Node"][];
         };
-        /** @description One thing learned, as its owner sees it. */
-        Habit: {
-            /** @description The name of the file, the title of the task, the subject of the email. */
-            about: string;
-            /** @description What they want instead. */
-            after?: string | null;
-            /**
-             * @description What the assistant had chosen, by its name; nothing when it had chosen nothing. A priority is a
-             *     number from 0 to 4.
-             */
-            before?: string | null;
-            /** Format: date-time */
-            created_at: string;
-            /** @description `folder`, `list`, `labels`, `priority` or `text`. */
-            field: string;
-            /** Format: uuid */
-            id: string;
-            /** @description `file`, `task` or `draft`. */
-            kind: string;
-        };
-        /** @description Something the person does each time, that could be done once. */
-        HabitProposal: {
-            /** @description The name of the tool, or the kind of message. */
-            key: string;
-            kind: components["schemas"]["HabitProposalKind"];
-            /**
-             * Format: int64
-             * @description How many times they did it.
-             */
-            times: number;
-            /** @description The tool in English, for one that the apps have no name for. */
-            title?: string | null;
-        };
-        /** @enum {string} */
-        HabitProposalKind: "approval" | "notification";
-        Habits: {
-            /** @description What was learned, the latest first. */
-            learned: components["schemas"]["Habit"][];
-            /** @description What they could decide once instead of each time. */
-            proposals: components["schemas"]["HabitProposal"][];
-        };
         HaltRequest: {
             /** @description True stops the agent at once (and every active request); false turns it back on. */
             halted: boolean;
@@ -13703,6 +13599,155 @@ export interface components {
             user: components["schemas"]["UserDto"];
             workspaces: components["schemas"]["WorkspaceDto"][];
         };
+        MemberBackup: {
+            /**
+             * Format: int64
+             * @description What it takes on the server, without the files it shares with yours.
+             */
+            bytes: number;
+            counts: components["schemas"]["MemberBackupCounts"];
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            finished_at?: string | null;
+            /**
+             * Format: int64
+             * @description What it alone keeps on the server: files deleted since.
+             */
+            held_bytes: number;
+            /** Format: uuid */
+            id: string;
+            reason: components["schemas"]["MemberBackupReason"];
+            /** @description `waiting`, `running`, `ready` or `failed`. */
+            status: string;
+        };
+        /** @description What a backup holds, for its card. */
+        MemberBackupCounts: {
+            /**
+             * Format: int64
+             * @default 0
+             */
+            apps: number;
+            /**
+             * Format: int64
+             * @default 0
+             */
+            automations: number;
+            /**
+             * Format: int64
+             * @default 0
+             */
+            conversations: number;
+            /**
+             * Format: int64
+             * @default 0
+             */
+            documents: number;
+            /**
+             * Format: int64
+             * @default 0
+             */
+            events: number;
+            /**
+             * Format: int64
+             * @default 0
+             */
+            files: number;
+            /**
+             * Format: int64
+             * @default 0
+             */
+            memory: number;
+            /**
+             * Format: int64
+             * @default 0
+             */
+            people: number;
+            /**
+             * Format: int64
+             * @default 0
+             */
+            skills: number;
+            /**
+             * Format: int64
+             * @default 0
+             */
+            tasks: number;
+            /**
+             * Format: int64
+             * @default 0
+             */
+            vault: number;
+        };
+        /**
+         * @description Why a backup was made.
+         * @enum {string}
+         */
+        MemberBackupReason: "asked" | "before_import" | "before_undo" | "before_restore";
+        MemberBackups: {
+            /**
+             * Format: int64
+             * @description How many of those you ask for are kept at once.
+             */
+            at_most: number;
+            /** @description Newest first. */
+            backups: components["schemas"]["MemberBackup"][];
+            has_password: boolean;
+            /**
+             * @description Going back needs the password typed again (the sign-in is not recent). Accounts without a password
+             *     sign in again instead.
+             */
+            needs_password: boolean;
+            /** @description The last times you went back to one, newest first. */
+            restores: components["schemas"]["MemberRestore"][];
+        };
+        /** @description Going back to a backup. */
+        MemberRestore: {
+            /**
+             * Format: date-time
+             * @description When what it goes back to was made.
+             */
+            backup_at: string;
+            /** Format: uuid */
+            backup_id?: string | null;
+            /**
+             * Format: uuid
+             * @description The backup of the present made just before, to come back from it.
+             */
+            before_id?: string | null;
+            /** Format: date-time */
+            created_at: string;
+            /** @description Why it failed, as a code. Nothing was changed. */
+            error?: string | null;
+            /** Format: date-time */
+            finished_at?: string | null;
+            /** Format: uuid */
+            id: string;
+            /** @description What it did, by table of the database. */
+            report: {
+                [key: string]: components["schemas"]["MemberRestoreChange"];
+            };
+            /** @description `waiting`, `saving` (the present is being backed up), `running`, `done` or `failed`. */
+            status: string;
+        };
+        /** @description What going back did, by table. */
+        MemberRestoreChange: {
+            /**
+             * Format: int64
+             * @description What was no longer there and came back.
+             */
+            back: number;
+            /**
+             * Format: int64
+             * @description What had changed and became again what it was.
+             */
+            changed: number;
+            /**
+             * Format: int64
+             * @description What came since the backup, and is only in the one made just before.
+             */
+            removed: number;
+        };
         MemoryItem: {
             /** @description `user`, `agent`, `document` or `import`. */
             author: string;
@@ -14745,20 +14790,6 @@ export interface components {
              *     everybody (`GET /private-requests` says so).
              */
             cards_private: boolean;
-            /** @description What they correct by hand teaches their assistant; `false` turns off all the ones below. */
-            corrections: boolean;
-            /** @description What they approve each time: it is proposed to stop asking. */
-            corrections_approvals: boolean;
-            /** @description The email drafts they rewrite before sending them. */
-            corrections_drafts: boolean;
-            /** @description The files the assistant made that they put in another folder. */
-            corrections_files: boolean;
-            /** @description The messages they remove without opening them: it is proposed to stop sending them. */
-            corrections_notifications: boolean;
-            /** @description The tasks it created that they change. */
-            corrections_tasks: boolean;
-            /** @description The requests they file under a topic themselves teach it. */
-            corrections_topics: boolean;
             /**
              * @description The rows of the avatar's menu that also have a button in the bar at the top: a place of the menu
              *     (`files`, `tasks`…), `theme`, `logout`, or `workspace:<id>`.
@@ -15591,6 +15622,10 @@ export interface components {
             /** @description Keep this (newer) statement and drop the one it contradicts; `false` drops this one. */
             keep_new: boolean;
         };
+        RestoreMemberBackup: {
+            /** @description Your password, when the sign-in is not recent (`needs_password`). */
+            password?: string | null;
+        };
         Robot: {
             /** Format: date-time */
             created_at: string;
@@ -15805,8 +15840,6 @@ export interface components {
             digest?: components["schemas"]["AgentImportDigestChoice"];
             /** @description The secrets to import, by their id in the preview; the others are left out. */
             secrets?: components["schemas"]["AgentImportChoice"][];
-            /** @description What stays in the archive, to import later or never. Everything comes by default. */
-            skip?: components["schemas"]["AgentImportPart"][];
         };
         RunDto: {
             /** @description The files sent with it (ids in Files), in the same answer only: what asking again needs. */
@@ -17194,25 +17227,6 @@ export interface components {
             instance_halted: boolean;
             tools: components["schemas"]["ToolDto"][];
         };
-        /** @description One correction, as its owner sees it. */
-        TopicCorrection: {
-            /**
-             * Format: uuid
-             * @description The topic they want for it.
-             */
-            context_id: string;
-            /** Format: date-time */
-            created_at: string;
-            /** Format: uuid */
-            id: string;
-            /** @description They refused a topic of its own for it. */
-            refused_new: boolean;
-            /** @description The topic they refused for it, while it exists. */
-            refused_title?: string | null;
-            /** @description The start of the request. */
-            request: string;
-            title: string;
-        };
         TopicFiling: {
             /**
              * @description Whether requests are filed under topics by themselves for who chose nothing: `auto`, `propose` or
@@ -17516,13 +17530,6 @@ export interface components {
             cards_hours?: number | null;
             cards_open?: boolean | null;
             cards_private?: boolean | null;
-            corrections?: boolean | null;
-            corrections_approvals?: boolean | null;
-            corrections_drafts?: boolean | null;
-            corrections_files?: boolean | null;
-            corrections_notifications?: boolean | null;
-            corrections_tasks?: boolean | null;
-            corrections_topics?: boolean | null;
             /** @description The whole list, empty for none. */
             header?: string[] | null;
             hologram?: boolean | null;
@@ -17838,8 +17845,6 @@ export interface components {
             item: components["schemas"]["VaultItem"];
             /** @description People it is shared with (owner only). */
             shares: components["schemas"]["VaultShare"][];
-            /** @description What of the caller's signs in with it. */
-            used_by: components["schemas"]["VaultUse"][];
         };
         VaultLiveImportRequest: components["schemas"]["VaultLiveSource"] & {
             /** @description Indexes from the preview to import. */
@@ -17925,16 +17930,6 @@ export interface components {
             id: string;
             name: string;
         };
-        VaultUse: {
-            /** Format: uuid */
-            id: string;
-            /**
-             * @description `api` (a connected API), `automation`, `source` (a password manager) or `cards` (a virtual card
-             *     issuer).
-             */
-            kind: string;
-            name: string;
-        };
         /** @enum {string} */
         VoiceMode: "system" | "local" | "provider";
         VoiceSettings: {
@@ -17965,11 +17960,6 @@ export interface components {
         VoiceSettingsDto: components["schemas"]["VoiceSettings"] & {
             /** @description Whether the instance's voice service is set up (the `local` mode). */
             local_available: boolean;
-            /**
-             * @description Whether this person read that the recognition of their browser or phone may send what they say to its
-             *     vendor (the `system` mode). It is said once, the first time they dictate.
-             */
-            system_told: boolean;
         };
         WebhookAccepted: {
             accepted: boolean;
@@ -24624,6 +24614,144 @@ export interface operations {
             };
         };
     };
+    listMemberBackups: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemberBackups"];
+                };
+            };
+        };
+    };
+    createMemberBackup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemberBackup"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteMemberBackup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    restoreMemberBackup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RestoreMemberBackup"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemberRestore"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     deleteBrowserRecordings: {
         parameters: {
             query?: never;
@@ -28117,130 +28245,6 @@ export interface operations {
             };
         };
     };
-    listHabits: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Habits"];
-                };
-            };
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    forgetHabits: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    answerHabitProposal: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["AnswerProposal"];
-            };
-        };
-        responses: {
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Problem"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    forgetHabit: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Problem"];
-                };
-            };
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
     healthReport: {
         parameters: {
             query?: never;
@@ -28902,6 +28906,43 @@ export interface operations {
         };
         responses: {
             200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentImport"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    undoAgentImport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            202: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -31130,93 +31171,6 @@ export interface operations {
                 };
             };
             422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    listTopicCorrections: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TopicCorrection"][];
-                };
-            };
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    forgetTopicCorrections: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    forgetTopicCorrection: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Problem"];
-                };
-            };
-            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -39341,25 +39295,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Problem"];
-                };
-            };
-        };
-    };
-    tellSystemVoice: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["VoiceSettingsDto"];
                 };
             };
         };
