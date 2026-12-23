@@ -12,7 +12,7 @@ use std::sync::Arc;
 
 use bragnan_agent::imports::digest::Choice as Read;
 use bragnan_agent::imports::reading;
-use bragnan_agent::imports::{self, AgentImport, Choice, Imports, Platform};
+use bragnan_agent::imports::{self, AgentImport, Choice, Imports, LeftOut, Part, Platform};
 use bragnan_agent::runs::{self, StartRun};
 use bragnan_core::config::Mode;
 use bragnan_core::error::ErrorKind;
@@ -116,7 +116,7 @@ async fn run_import(
     secrets: &[Choice],
     read: &Read,
 ) -> Result<AgentImport, bragnan_core::Error> {
-    let started = imports::start(x, me, id, secrets, read).await?;
+    let started = imports::start(x, me, id, secrets, read, &[]).await?;
     assert_eq!(started.status, "running");
     imports::job::carry_out(x, me, id).await?;
     let mut tx = x.db.scoped(me).await?;
@@ -659,7 +659,7 @@ async fn an_import_goes_on_from_its_archive_and_every_word_can_be_read() {
     let w = world().await;
     let p = upload(&w, "hermes").await;
     assert!(p.archive_bytes.is_some_and(|b| b > 0));
-    imports::start(&w.x, w.me, p.id, &[], &Read::default())
+    imports::start(&w.x, w.me, p.id, &[], &Read::default(), &[])
         .await
         .unwrap();
     // The server started again: what was unpacked is gone, the archive is not.
@@ -735,4 +735,109 @@ async fn an_import_goes_on_from_its_archive_and_every_word_can_be_read() {
     assert_eq!((r.conversations, r.automations), (0, 0));
     assert!(r.check.unwrap().whole);
     assert_eq!(automations_of(&w).await, automations);
+}
+
+#[tokio::test]
+async fn what_is_left_aside_comes_later_from_the_same_archive() {
+    let w = world().await;
+    let p = upload(&w, "hermes").await;
+    let files = p.preview.files_total;
+    let talks: usize = p
+        .preview
+        .conversations
+        .iter()
+        .map(|c| c.conversations + c.branches)
+        .sum();
+    assert!(files > 0 && talks > 0 && !p.preview.automations.is_empty());
+    let read = Read {
+        documents: true,
+        conversations: 50,
+        ..Read::default()
+    };
+    let run = async |skip: &[Part]| {
+        imports::start(&w.x, w.me, p.id, &[], &read, skip).await?;
+        imports::job::carry_out(&w.x, w.me, p.id).await?;
+        let mut tx = w.db.scoped(w.me).await?;
+        imports::get(&mut tx, p.id).await
+    };
+
+    let first = run(&[Part::Files, Part::Conversations, Part::Automations])
+        .await
+        .unwrap();
+    let r = first.report.unwrap();
+    assert_eq!(
+        r.left_out,
+        [
+            LeftOut {
+                part: Part::Conversations,
+                count: talks
+            },
+            LeftOut {
+                part: Part::Automations,
+                count: p.preview.automations.len()
+            },
+            LeftOut {
+                part: Part::Files,
+                count: files
+            },
+        ]
+    );
+    assert_eq!((r.conversations, r.files_copied, r.automations), (0, 0, 0));
+    assert!(r.memory_documents + r.instructions > 0);
+    // Nothing is missing: it was asked for.
+    assert!(r.check.unwrap().whole);
+    assert!(automations_of(&w).await.is_empty());
+    let read_first = first.digest.total;
+    assert!(read_first > 0);
+
+    // The conversations, then their files: the messages find them.
+    let second = run(&[Part::Files]).await.unwrap();
+    let r = second.report.unwrap();
+    assert_eq!(
+        r.left_out,
+        [LeftOut {
+            part: Part::Files,
+            count: files
+        }]
+    );
+    assert!(r.conversations > 0 && r.check.unwrap().whole);
+    assert!(second.digest.total > read_first, "the reading goes on with them");
+    let third = run(&[]).await.unwrap();
+    let r = third.report.unwrap();
+    assert!(r.left_out.is_empty() && r.check.unwrap().whole);
+    assert_eq!(r.files_copied, files);
+    assert_eq!(third.digest.total, second.digest.total, "nothing is read twice");
+
+    // It is all there: there is nothing more to take.
+    let over = run(&[]).await.unwrap_err();
+    assert_eq!(over.kind, ErrorKind::Conflict);
+    let mut tx = w.db.scoped(w.me).await.unwrap();
+    let all = reading::conversations(&mut tx, &reading::Asked::default())
+        .await
+        .unwrap();
+    assert_eq!(all.total, 2);
+}
+
+#[tokio::test]
+async fn a_picture_that_comes_after_its_conversation_is_shown_in_it() {
+    let w = world().await;
+    let p = upload(&w, "chatgpt").await;
+    let shown = async || -> Vec<Option<String>> {
+        bragnan_db::sqlx::query_scalar(
+            "SELECT a->>'file_id' FROM messages m, jsonb_array_elements(m.imported->'attachments') a
+             WHERE a->>'path' IS NOT NULL",
+        )
+        .fetch_all(w.db.system())
+        .await
+        .unwrap()
+    };
+    for (skip, there) in [(&[Part::Files][..], false), (&[], true)] {
+        imports::start(&w.x, w.me, p.id, &[], &Read::default(), skip)
+            .await
+            .unwrap();
+        imports::job::carry_out(&w.x, w.me, p.id).await.unwrap();
+        let pictures = shown().await;
+        assert!(!pictures.is_empty());
+        assert!(pictures.iter().all(|id| id.is_some() == there), "{pictures:?}");
+    }
 }

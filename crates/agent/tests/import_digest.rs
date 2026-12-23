@@ -98,7 +98,7 @@ async fn run_import(
     secrets: &[imports::Choice],
     read: &Read,
 ) -> Result<AgentImport, bragnan_core::Error> {
-    let started = imports::start(x, me, id, secrets, read).await?;
+    let started = imports::start(x, me, id, secrets, read, &[]).await?;
     assert_eq!(started.status, "running");
     imports::job::carry_out(x, me, id).await?;
     let mut tx = x.db.scoped(me).await?;

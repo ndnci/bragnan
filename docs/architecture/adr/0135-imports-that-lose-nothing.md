@@ -34,6 +34,8 @@ People move to Bragnan once. What is lost on that day is lost for good, often wi
   message's own steps, and a file shown points to its copy in Files.
 - **What ran by itself arrives paused**, because the other assistant may still be running it. A rhythm that has no exact
   equal here is not approached: the automation is started by hand and its description says when it ran.
+- **The person chooses the kinds of things that come.** What they leave aside is counted in the report and comes later
+  from the same archive with one button; the messages imported before their files then find them.
 - **What stays behind is named with its reason**: the program and its libraries, logs, older copies, links, sign-ins, a
   database copied while it was being written.
 - **The worker does the import, step by step**, each step written down as it goes. The window can be closed and opened

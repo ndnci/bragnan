@@ -1,5 +1,6 @@
 "use client";
 
+import { Checkbox } from "@mantine/core";
 import {
   IconAlertTriangle,
   IconBolt,
@@ -45,12 +46,17 @@ export function ImportCards({
   done = false,
   open,
   onOpen,
+  chosen,
+  onChoose,
 }: {
   cards: ImportCard[];
   /** It is in Bragnan: a card opens its place. Before, it opens the list of what it holds. */
   done?: boolean;
   open?: ImportPlace | null;
   onOpen: (place: ImportPlace) => void;
+  /** Before it is imported, what comes: some of it, all of it, or nothing. Not for a card without a choice. */
+  chosen?: (place: ImportPlace) => boolean | "some" | null;
+  onChoose?: (place: ImportPlace, on: boolean) => void;
 }) {
   const t = useTranslations("agentImports.cards");
   const format = useFormatter();
@@ -74,8 +80,10 @@ export function ImportCards({
       {cards.map((c) => {
         const { icon: Mark, tint } = LOOK[c.place];
         const leads = done && c.route;
+        const comes = chosen?.(c.place) ?? null;
+        const shade = comes === false ? "var(--muted)" : tint;
         return (
-          <li key={c.place} className="flex min-w-0">
+          <li key={c.place} className="relative flex min-w-0">
             <button
               type="button"
               data-testid={`import-card-${c.place}`}
@@ -83,12 +91,12 @@ export function ImportCards({
               onClick={() => (leads && c.route ? go(c.route) : onOpen(c.place))}
               className={`flex w-full min-w-0 cursor-pointer flex-col gap-2 rounded-2xl border bg-surface p-3 text-start transition-colors hover:border-accent ${
                 open === c.place ? "border-accent" : "border-line"
-              }`}
+              } ${comes === false ? "border-dashed" : ""}`}
             >
               <span className="flex w-full items-center justify-between gap-2">
                 <span
                   className="flex size-9 shrink-0 items-center justify-center rounded-xl"
-                  style={{ color: tint, background: `color-mix(in srgb, ${tint} 16%, transparent)` }}
+                  style={{ color: shade, background: `color-mix(in srgb, ${shade} 16%, transparent)` }}
                 >
                   <Mark size={20} aria-hidden="true" />
                 </span>
@@ -104,6 +112,18 @@ export function ImportCards({
                 <small className="mt-0.5 text-[11px] text-muted">{second(c)}</small>
               </span>
             </button>
+            {comes !== null && (
+              // Beside the button, not in it: ticking does not open the card.
+              <Checkbox
+                className="absolute end-1 top-1"
+                classNames={{ body: "p-2.5" }}
+                size="sm"
+                checked={comes === true}
+                indeterminate={comes === "some"}
+                onChange={(e) => onChoose?.(c.place, e.currentTarget.checked)}
+                aria-label={t("choose", { what: t(`names.${c.place}`) })}
+              />
+            )}
           </li>
         );
       })}

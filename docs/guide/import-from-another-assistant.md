@@ -27,7 +27,9 @@ zip or a tar.gz is fine, for example `tar czf openclaw.tar.gz -C ~ .openclaw`. T
 ## 2. Preview
 
 Open **My Bragnan → Import** and choose the archive. Bragnan unpacks it on the server and shows a card for
-each kind of thing it found, with how many there are and where they will go. Nothing is imported yet:
+each kind of thing it found, with how many there are and where they will go. Every card has a box: untick
+what you do not want. It stays in the archive, and the result offers to import it later. Nothing is
+imported yet:
 
 - **Memory**: instructions (`SOUL.md`, `AGENTS.md`, `IDENTITY.md`, `CLAUDE.md`, …) and memory files
   (`MEMORY.md`, `USER.md`, daily notes, Claude Code's memory files) become documents of your memory, which

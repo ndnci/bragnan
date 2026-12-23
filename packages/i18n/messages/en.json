@@ -7254,7 +7254,11 @@
       "vault": "The passwords and keys found are listed just below: tick those to keep.",
       "behindIntro": "These parts are of no use outside the other assistant, or could not be read. They stay in the original archive, which Bragnan keeps.",
       "allSecrets": "Keep them all",
-      "kept": "The original archive is kept, encrypted, until you delete it."
+      "kept": "The original archive is kept, encrypted, until you delete it.",
+      "choose": "Untick what you do not want: it stays in the original archive, and you can import it later.",
+      "all": "Tick everything",
+      "none": "Untick everything",
+      "nothing": "Nothing is ticked."
     },
     "report": {
       "title": "Imported from {platform}",
@@ -7270,6 +7274,12 @@
         "internal": "{count, plural, one {# note that the other assistant wrote for itself was left out.} other {# notes that the other assistant wrote for itself were left out.}}",
         "masked": "{count, plural, one {# line that looked like a password or a key is hidden.} other {# lines that looked like a password or a key are hidden.}}",
         "missing": "{count, plural, one {# message is named by the other assistant, but its text is not in the archive.} other {# messages are named by the other assistant, but their text is not in the archive.}}"
+      },
+      "left": {
+        "title": "Not imported, as you asked",
+        "hint": "It is still in the original archive.",
+        "gone": "The original archive was deleted: upload it again to import this.",
+        "run": "Import it now"
       }
     },
     "outcomes": {
@@ -7325,7 +7335,7 @@
       "steps": "{count, plural, one {# step} other {# steps}}",
       "stepFailed": "failed",
       "stepCut": "Too long to show whole: the original archive has the rest.",
-      "attachmentAt": "This file was at {path} and is not in the archive.",
+      "attachmentAt": "This file was at {path}. It was not imported.",
       "attachmentMissing": "Only the name of this file is in the archive."
     },
     "digest": {
@@ -7500,7 +7510,8 @@
       "messages": "{count, plural, one {# message} other {# messages}}",
       "background": "{count, plural, one {# done by the assistant alone} other {# done by the assistant alone}}",
       "projects": "{count, plural, one {# project} other {# projects}}",
-      "short": "Something is missing here"
+      "short": "Something is missing here",
+      "choose": "Import: {what}"
     },
     "steps": {
       "title": "Importing from {platform}",

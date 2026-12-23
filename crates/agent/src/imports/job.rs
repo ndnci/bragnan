@@ -21,7 +21,8 @@ use serde_json::json;
 use uuid::Uuid;
 
 use super::{
-    AgentImport, Choice, Imports, Noted, Platform, Report, archive, digest, dir_of, remove_dir, staged_of,
+    AgentImport, Choice, Imports, Noted, Part, Platform, Report, archive, digest, dir_of, remove_dir,
+    staged_of,
 };
 use crate::RUN_QUEUE;
 
@@ -58,13 +59,15 @@ pub struct Step {
     pub total: usize,
 }
 
-/// What was asked of an import: which secrets, and what to read afterwards.
+/// What was asked of an import: which secrets, what to leave aside, and what to read afterwards.
 #[derive(Debug, Clone, Default, Serialize, Deserialize, utoipa::ToSchema)]
 #[schema(as = AgentImportAsked)]
 #[serde(default)]
 pub struct Asked {
     pub secrets: Vec<Choice>,
     pub digest: digest::Choice,
+    /// What stays in the archive.
+    pub skip: Vec<Part>,
 }
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -345,14 +348,16 @@ fn waiting(totals: &HashMap<&'static str, usize>) -> Vec<Step> {
         .collect()
 }
 
-/// Starts a previewed import, or one that failed, with the secrets the person ticked and what Bragnan reads
-/// of it afterwards (ADR-0056). The worker does it.
+/// Starts a previewed import, one that failed, or one that left something aside, with the secrets the person
+/// ticked, what stays in the archive and what Bragnan reads of it afterwards (ADR-0056). The worker does it, and
+/// passes over what this import had already made.
 pub async fn start(
     x: &Imports,
     scope: Scope,
     id: Uuid,
     secrets: &[Choice],
     read: &digest::Choice,
+    skip: &[Part],
 ) -> Result<AgentImport, Error> {
     let mut tx = x.db.scoped(scope).await?;
     if bragnan_memory::store::private_mode(&mut tx).await? {
@@ -361,8 +366,9 @@ pub async fn start(
             "“Remember nothing for now” is on in Memory. Turn it off to import.",
         ));
     }
-    let (status, kept): (String, bool) = sqlx::query_as(
-        "SELECT status, EXISTS (SELECT 1 FROM kept_files a WHERE a.id = i.id)
+    let (status, kept, more): (String, bool, bool) = sqlx::query_as(
+        "SELECT status, EXISTS (SELECT 1 FROM kept_files a WHERE a.id = i.id),
+                coalesce(jsonb_array_length(report->'left_out') > 0, false)
          FROM agent_imports i WHERE i.id = $1 FOR UPDATE",
     )
     .bind(id)
@@ -370,7 +376,12 @@ pub async fn start(
     .await
     .map_err(db_err)?
     .ok_or_else(Error::not_found)?;
-    if !kept || !matches!(status.as_str(), "previewed" | "failed") {
+    let waits = match status.as_str() {
+        "previewed" | "failed" => true,
+        "done" => more,
+        _ => false,
+    };
+    if !kept || !waits {
         return Err(Error::new(
             ErrorKind::Conflict,
             "This import is no longer waiting: upload the archive again.",
@@ -379,6 +390,7 @@ pub async fn start(
     let asked = Asked {
         secrets: secrets.to_vec(),
         digest: read.clone(),
+        skip: skip.to_vec(),
     };
     sqlx::query(
         "UPDATE agent_imports SET status = 'running', asked = $2, steps = $3, report = NULL, finished_at = NULL,
@@ -423,9 +435,10 @@ pub async fn carry_out(x: &Imports, scope: Scope, id: Uuid) -> Result<(), Error>
     }
     let asked: Asked = serde_json::from_value(asked).map_err(Error::internal)?;
     let dir = unpacked(x, scope, id).await?;
-    let found = super::scan_dir(dir.clone())
+    let mut found = super::scan_dir(dir.clone())
         .await?
         .ok_or_else(|| Error::new(ErrorKind::Internal, "the archive is no longer recognized"))?;
+    let left_out = super::leave_out(&mut found, &asked.skip);
     let before: Vec<(String, String, Uuid)> = {
         let mut tx = x.db.scoped(scope).await?;
         sqlx::query_as(
@@ -462,7 +475,7 @@ pub async fn carry_out(x: &Imports, scope: Scope, id: Uuid) -> Result<(), Error>
         given: Mutex::new(HashSet::new()),
         steps: Mutex::new((waiting(&totals), Instant::now())),
     };
-    let done = super::perform(&job, found, &asked.secrets).await;
+    let done = super::perform(&job, found, &asked.secrets, left_out).await;
     let (report, pieces) = match done {
         Ok(d) => d,
         Err(e) => {

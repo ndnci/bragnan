@@ -34,15 +34,16 @@ import {
   type AgentImportChoice,
   type AgentImportCost,
   type AgentImportDigestChoice,
+  type AgentImportPart,
 } from "@/lib/api";
 import { confirmAction } from "@/lib/confirm";
 import { errorMessage, fieldErrors } from "@/lib/errors";
-import { cardsOfPreview, cardsOfReport, type ImportPlace } from "@/lib/importCards";
+import { cardsOfPreview, cardsOfReport, IMPORT_PARTS, isPart, type ImportPlace } from "@/lib/importCards";
 import { useUi, usePanelRoute } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
 import { ServiceMark } from "../BrandLogo";
 import { ProviderMark } from "../ProviderMark";
-import { InfoBadge } from "../Explain";
+import { DisabledReason, InfoBadge } from "../Explain";
 import { ImportCards, useFileSize } from "./agentImport/ImportCards";
 import { ImportedConversations } from "./agentImport/ImportedConversations";
 import { Counted, ImportProgress, ProgressLine } from "./agentImport/ImportProgress";
@@ -57,6 +58,8 @@ const STATUS_COLOR: Record<string, string> = {
   cancelled: "gray",
 };
 
+const NOT_READ: AgentImportDigestChoice = { documents: false, files: false, conversations: 0 };
+
 /** My Bragnan → Import (ADR-0055, ADR-0135): bring what another assistant knows, after seeing all of it. */
 export function ImportSettings() {
   const t = useTranslations("agentImports");
@@ -68,9 +71,14 @@ export function ImportSettings() {
   const [shown, setShown] = useState<string | null>(null);
   const [steps, setSteps] = useState(false);
   const current = imports.data?.find((i) => i.id === shown) ?? imports.data?.[0];
-  const start = (item: AgentImport, secrets: AgentImportChoice[], digest: AgentImportDigestChoice) =>
+  const start = (
+    item: AgentImport,
+    secrets: AgentImportChoice[],
+    digest: AgentImportDigestChoice,
+    skip: AgentImportPart[],
+  ) =>
     run.mutate(
-      { id: item.id, secrets, digest },
+      { id: item.id, secrets, digest, skip },
       {
         onSuccess: () => {
           setShown(item.id);
@@ -80,10 +88,14 @@ export function ImportSettings() {
       },
     );
   const again = (item: AgentImport) =>
+    start(item, item.asked?.secrets ?? [], item.asked?.digest ?? NOT_READ, item.asked?.skip ?? []);
+  /** One of the things left aside, from the same archive. A reading that was stopped stays so. */
+  const alsoImport = (item: AgentImport, part: AgentImportPart) =>
     start(
       item,
       item.asked?.secrets ?? [],
-      item.asked?.digest ?? { documents: false, files: false, conversations: 0 },
+      item.digest.status === "cancelled" ? NOT_READ : (item.asked?.digest ?? NOT_READ),
+      (item.report?.left_out ?? []).map((l) => l.part).filter((p) => p !== part),
     );
 
   return (
@@ -94,7 +106,7 @@ export function ImportSettings() {
           key={current.id}
           item={current}
           starting={run.isPending}
-          onStart={(secrets, digest) => start(current, secrets, digest)}
+          onStart={(secrets, digest, skip) => start(current, secrets, digest, skip)}
         />
       )}
       {current?.status === "running" && (
@@ -111,6 +123,7 @@ export function ImportSettings() {
         <ReportCard
           item={current}
           onSteps={() => setSteps(true)}
+          onAlso={(part) => alsoImport(current, part)}
           onRetry={() => again(current)}
           retrying={run.isPending}
         />
@@ -403,7 +416,7 @@ function PreviewCard({
 }: {
   item: AgentImport;
   starting: boolean;
-  onStart: (secrets: AgentImportChoice[], digest: AgentImportDigestChoice) => void;
+  onStart: (secrets: AgentImportChoice[], digest: AgentImportDigestChoice, skip: AgentImportPart[]) => void;
 }) {
   const t = useTranslations("agentImports");
   const format = useFormatter();
@@ -420,25 +433,71 @@ function PreviewCard({
       return next;
     });
   const kept = Object.keys(chosen).length;
+  const keepAll = (on: boolean) =>
+    setChosen(
+      on
+        ? Object.fromEntries(p.secrets.map((s) => [s.id, chosen[s.id] ?? { id: s.id, as_provider: false }]))
+        : {},
+    );
+  const [skip, setSkip] = useState<AgentImportPart[]>([]);
+  const comes = (part: AgentImportPart) => !skip.includes(part);
   const conversationsTotal = p.digest.conversations.length;
   const [documents, setDocuments] = useState(true);
   const [files, setFiles] = useState(false);
   const [which, setWhich] = useState<"none" | "recent" | "all">(conversationsTotal > 0 ? "recent" : "none");
   const [recent, setRecent] = useState(Math.min(20, conversationsTotal));
-  const conversations = which === "all" ? conversationsTotal : which === "recent" ? recent : 0;
+  // Only what comes can be read.
+  const read: AgentImportDigestChoice = {
+    documents: documents && comes("memory"),
+    files: files && comes("files"),
+    conversations: !comes("conversations")
+      ? 0
+      : which === "all"
+        ? conversationsTotal
+        : which === "recent"
+          ? recent
+          : 0,
+  };
   const estimate = total([
-    documents ? p.digest.documents : null,
-    files ? p.digest.files : null,
-    ...p.digest.conversations.slice(0, conversations),
+    read.documents ? p.digest.documents : null,
+    read.files ? p.digest.files : null,
+    ...p.digest.conversations.slice(0, read.conversations),
   ]);
   const cards = cardsOfPreview(p);
+  const parts = IMPORT_PARTS.filter((part) => cards.some((c) => c.place === part));
+  const nothing = kept === 0 && parts.every((part) => !comes(part));
 
   return (
     <Card id="agent-import-preview" title={t("preview.title", { platform })} intro={t("preview.intro")}>
+      {parts.length > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="m-0 min-w-0 flex-1 basis-56 text-xs text-muted">{t("preview.choose")}</p>
+          {parts.length > 4 && (
+            <Button
+              size="compact-xs"
+              variant="subtle"
+              onClick={() => setSkip(skip.length > 0 ? [] : [...parts])}
+            >
+              {t(skip.length > 0 ? "preview.all" : "preview.none")}
+            </Button>
+          )}
+        </div>
+      )}
       <ImportCards
         cards={cards}
         open={open}
         onOpen={(place) => setOpen((now) => (now === place ? null : place))}
+        chosen={(place) =>
+          isPart(place)
+            ? comes(place)
+            : place === "vault"
+              ? kept === p.secrets.length || (kept > 0 ? "some" : false)
+              : null
+        }
+        onChoose={(place, on) => {
+          if (place === "vault") keepAll(on);
+          else if (isPart(place)) setSkip((s) => (on ? s.filter((x) => x !== place) : [...s, place]));
+        }}
       />
       {open && (
         <div
@@ -456,15 +515,7 @@ function PreviewCard({
           <Checkbox
             checked={kept === p.secrets.length}
             indeterminate={kept > 0 && kept < p.secrets.length}
-            onChange={(e) =>
-              setChosen(
-                e.currentTarget.checked
-                  ? Object.fromEntries(
-                      p.secrets.map((s) => [s.id, chosen[s.id] ?? { id: s.id, as_provider: false }]),
-                    )
-                  : {},
-              )
-            }
+            onChange={(e) => keepAll(e.currentTarget.checked)}
             label={<b className="text-[13px] font-medium">{t("preview.allSecrets")}</b>}
           />
           <ul className="m-0 flex list-none flex-col gap-2 p-0">
@@ -512,21 +563,21 @@ function PreviewCard({
       )}
       <Section title={t("digest.choose")} count={estimate.pieces}>
         <p className="m-0 text-xs text-muted">{t("digest.chooseIntro")}</p>
-        {p.digest.documents.pieces > 0 && (
+        {comes("memory") && p.digest.documents.pieces > 0 && (
           <Checkbox
             checked={documents}
             onChange={(e) => setDocuments(e.currentTarget.checked)}
             label={t("digest.documents", { count: p.digest.documents.pieces })}
           />
         )}
-        {p.digest.files.pieces > 0 && (
+        {comes("files") && p.digest.files.pieces > 0 && (
           <Checkbox
             checked={files}
             onChange={(e) => setFiles(e.currentTarget.checked)}
             label={t("digest.files", { count: p.digest.files.pieces })}
           />
         )}
-        {conversationsTotal > 0 && (
+        {comes("conversations") && conversationsTotal > 0 && (
           <div className="flex flex-wrap items-center gap-3">
             <span className="text-[13px]">{t("digest.conversations")}</span>
             <SegmentedControl
@@ -570,12 +621,21 @@ function PreviewCard({
       </Section>
       <p className="m-0 text-xs text-muted">{t("preview.kept")}</p>
       <div className="flex flex-wrap gap-2">
-        <Button
-          loading={starting}
-          onClick={() => onStart(Object.values(chosen), { documents, files, conversations })}
-        >
-          {t("preview.run")}
-        </Button>
+        <DisabledReason reason={nothing ? t("preview.nothing") : null}>
+          <Button
+            loading={starting}
+            disabled={nothing}
+            onClick={() =>
+              onStart(
+                Object.values(chosen),
+                read,
+                skip.filter((part) => parts.includes(part)),
+              )
+            }
+          >
+            {t("preview.run")}
+          </Button>
+        </DisabledReason>
         <Button
           variant="default"
           loading={cancel.isPending}
@@ -609,15 +669,18 @@ function total(costs: (AgentImportCost | null | undefined)[]): AgentImportCost {
 function ReportCard({
   item,
   onSteps,
+  onAlso,
   onRetry,
   retrying,
 }: {
   item: AgentImport;
   onSteps: () => void;
+  onAlso: (part: AgentImportPart) => void;
   onRetry: () => void;
   retrying: boolean;
 }) {
   const t = useTranslations("agentImports");
+  const format = useFormatter();
   const tc = useTranslations("common");
   const [behind, setBehind] = useState(false);
   const r = item.report;
@@ -679,6 +742,32 @@ function ReportCard({
           <li key={why}>{t(`report.aside.${why}`, { count })}</li>
         ))}
       </ul>
+      {r.left_out.length > 0 && (
+        <Section title={t("report.left.title")} count={r.left_out.length}>
+          <p className="m-0 text-xs text-muted">
+            {t(item.archive_bytes == null ? "report.left.gone" : "report.left.hint")}
+          </p>
+          <ul className="m-0 flex list-none flex-col gap-1 p-0" data-testid="import-left-out">
+            {r.left_out.map((l) => (
+              <li key={l.part} className="flex items-center gap-2 text-[13px]">
+                <span className="font-medium">{t(`cards.names.${l.part}`)}</span>
+                <span className="tabular-nums text-muted">{format.number(l.count)}</span>
+                {item.archive_bytes != null && (
+                  <Button
+                    size="compact-xs"
+                    variant="light"
+                    className="ms-auto"
+                    loading={retrying}
+                    onClick={() => onAlso(l.part)}
+                  >
+                    {t("report.left.run")}
+                  </Button>
+                )}
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
       {skillErrors.length > 0 && (
         <Section title={t("report.skillErrors")} count={skillErrors.length}>
           <Paths rows={skillErrors.map((s) => ({ path: s.path, detail: s.error ?? undefined }))} />

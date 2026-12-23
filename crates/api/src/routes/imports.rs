@@ -13,7 +13,7 @@ use axum::{
 };
 use bragnan_agent::imports::reading::{self, Conversations, Messages};
 use bragnan_agent::imports::remote::{self, HostKey, NewRemote, Remote};
-use bragnan_agent::imports::{self, AgentImport, Choice, Imports, digest, job};
+use bragnan_agent::imports::{self, AgentImport, Choice, Imports, Part, digest, job};
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_files::Limits;
 use serde::Deserialize;
@@ -111,9 +111,12 @@ pub struct RunRequest {
     /// What Bragnan reads of it afterwards, to learn from it (ADR-0056). Nothing by default.
     #[serde(default)]
     pub digest: digest::Choice,
+    /// What stays in the archive, to import later or never. Everything comes by default.
+    #[serde(default)]
+    pub skip: Vec<Part>,
 }
 
-/// Starts a previewed import, or one that failed: the worker does it, step by step (`steps`), then Bragnan
+/// Starts a previewed import, one that failed, or one that left something aside: the worker does it, step by step (`steps`), then Bragnan
 /// starts reading what was chosen.
 #[utoipa::path(post, operation_id = "runAgentImport", path = "/api/v1/imports/{id}/run", tag = "imports",
     params(("id" = Uuid, Path)), request_body = RunRequest,
@@ -125,7 +128,15 @@ pub async fn run(
     Json(req): Json<RunRequest>,
 ) -> ApiResult<Json<AgentImport>> {
     Ok(Json(
-        imports::start(&imports_of(&state), ctx.scope(), id, &req.secrets, &req.digest).await?,
+        imports::start(
+            &imports_of(&state),
+            ctx.scope(),
+            id,
+            &req.secrets,
+            &req.digest,
+            &req.skip,
+        )
+        .await?,
     ))
 }
 

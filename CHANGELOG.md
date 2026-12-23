@@ -64,6 +64,7 @@ its Conventional Commits.
 
 ### Moving from another assistant
 - **See everything before it is imported**: a card for each kind of thing found, with how many there are and where they go.
+- **Choose what comes**: untick a card, and import it later from the same archive if you change your mind.
 - **Conversations come whole.** The parts that the other assistant had cut up are put back together, with their formatting, their code,
   the steps of each answer and the files. Read and search them all under **My Bragnan → Import**.
 - **Automations, tasks and projects come too.** Automations arrive paused, so that nothing runs twice.

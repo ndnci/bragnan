@@ -4203,6 +4203,7 @@ export type AgentImport = Schemas["AgentImport"];
 export type AgentImportPreview = Schemas["AgentImportPreview"];
 export type AgentImportReport = Schemas["AgentImportReport"];
 export type AgentImportChoice = Schemas["AgentImportChoice"];
+export type AgentImportPart = Schemas["AgentImportPart"];
 export type AgentImportDigestChoice = Schemas["AgentImportDigestChoice"];
 export type AgentImportCost = Schemas["AgentImportCost"];
 export type AgentImportRemote = Schemas["AgentImportRemote"];
@@ -4266,11 +4267,16 @@ export function useUploadAgentImport() {
 export function useRunAgentImport() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (b: { id: string; secrets: AgentImportChoice[]; digest: AgentImportDigestChoice }) =>
+    mutationFn: (b: {
+      id: string;
+      secrets: AgentImportChoice[];
+      digest: AgentImportDigestChoice;
+      skip: AgentImportPart[];
+    }) =>
       unwrap(
         api.POST("/api/v1/imports/{id}/run", {
           params: { path: { id: b.id } },
-          body: { secrets: b.secrets, digest: b.digest },
+          body: { secrets: b.secrets, digest: b.digest, skip: b.skip },
         }),
       ),
     onSuccess: () => qc.invalidateQueries({ queryKey: importsKey }),

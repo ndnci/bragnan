@@ -1,4 +1,4 @@
-import type { AgentImport, AgentImportPreview } from "./api";
+import type { AgentImport, AgentImportPart, AgentImportPreview } from "./api";
 import type { PanelRoute } from "./routes";
 
 /** Where the things of an import go: one card each. */
@@ -14,6 +14,19 @@ export const IMPORT_PLACES = [
   "behind",
 ] as const;
 export type ImportPlace = (typeof IMPORT_PLACES)[number];
+
+/** The cards that can be left aside: what they hold stays in the archive. */
+export const IMPORT_PARTS = [
+  "memory",
+  "conversations",
+  "automations",
+  "tasks",
+  "skills",
+  "files",
+] as const satisfies readonly (ImportPlace & AgentImportPart)[];
+
+export const isPart = (place: ImportPlace): place is AgentImportPart =>
+  (IMPORT_PARTS as readonly string[]).includes(place);
 
 export interface ImportCard {
   place: ImportPlace;

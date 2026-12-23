@@ -78,6 +78,28 @@ pub struct Choice {
     pub as_provider: bool,
 }
 
+/// A kind of thing an import can leave aside when it is asked to: it stays in the archive. Secrets are ticked
+/// one by one instead ([`Choice`]).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, utoipa::ToSchema)]
+#[serde(rename_all = "snake_case")]
+#[schema(as = AgentImportPart)]
+pub enum Part {
+    Memory,
+    Skills,
+    Files,
+    Conversations,
+    Automations,
+    Tasks,
+}
+
+/// What the person chose not to import, and how many there are in the archive.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, utoipa::ToSchema)]
+#[schema(as = AgentImportLeftOut)]
+pub struct LeftOut {
+    pub part: Part,
+    pub count: usize,
+}
+
 #[derive(Debug, Clone, Default, Serialize, Deserialize, utoipa::ToSchema)]
 #[schema(as = AgentImportSkillResult)]
 pub struct SkillResult {
@@ -176,6 +198,10 @@ pub struct Report {
     pub folder_id: Option<Uuid>,
     pub logins: Vec<Noted>,
     pub not_imported: Vec<Noted>,
+    /// What was left aside because the person asked for it: it can still be imported from the archive.
+    #[serde(default)]
+    #[schema(required = true)]
+    pub left_out: Vec<LeftOut>,
     /// What is there once all is done, against what the archive holds.
     #[serde(default)]
     pub check: Option<Check>,
@@ -487,10 +513,12 @@ async fn perform(
     j: &Job<'_>,
     found: Scan,
     choices: &[Choice],
+    left_out: Vec<LeftOut>,
 ) -> Result<(Report, Vec<digest::Piece>), Error> {
     let mut report = Report {
         logins: found.logins.clone(),
         not_imported: found.not_imported.clone(),
+        left_out,
         ..Report::default()
     };
     let mut copy = found.copy.clone();
@@ -508,6 +536,7 @@ async fn perform(
     // Before the conversations: a picture of a message is one of these files.
     j.begin("files").await?;
     let copied = copy_files(j, &found, &copy, &mut report, &mut pieces).await?;
+    show_files(j, &copied).await?;
     let files = Counted {
         what: "files".into(),
         expected: copy.len(),
@@ -524,6 +553,71 @@ async fn perform(
     report.check = Some(check(j, &found, &report, files).await?);
     j.end("check").await?;
     Ok((report, pieces))
+}
+
+/// Takes what the person did not want out of what was found, and says how many there were.
+fn leave_out(found: &mut Scan, skip: &[Part]) -> Vec<LeftOut> {
+    let all = [
+        Part::Memory,
+        Part::Conversations,
+        Part::Automations,
+        Part::Tasks,
+        Part::Skills,
+        Part::Files,
+    ];
+    all.into_iter()
+        .filter(|part| skip.contains(part))
+        .map(|part| LeftOut {
+            part,
+            count: match part {
+                Part::Memory => std::mem::take(&mut found.docs).len(),
+                Part::Conversations => std::mem::take(&mut found.conversations)
+                    .iter()
+                    .map(|c| c.plan.conversations + c.plan.branches)
+                    .sum(),
+                Part::Automations => std::mem::take(&mut found.kept.automations).len(),
+                Part::Tasks => std::mem::take(&mut found.kept.projects)
+                    .iter()
+                    .map(|p| p.tasks.len())
+                    .sum(),
+                Part::Skills => std::mem::take(&mut found.skills).len(),
+                Part::Files => std::mem::take(&mut found.copy).len(),
+            },
+        })
+        .filter(|l| l.count > 0)
+        .collect()
+}
+
+/// Conversations imported before their files show them now that they are here.
+async fn show_files(j: &Job<'_>, copied: &Copied) -> Result<(), Error> {
+    if copied.by_path.is_empty() {
+        return Ok(());
+    }
+    let mut tx = j.x.db.scoped(j.scope).await?;
+    let waiting: Vec<(Uuid, Value)> = sqlx::query_as(
+        "SELECT m.id, m.imported FROM messages m
+         JOIN agent_import_items i ON i.object_id = m.conversation_id AND i.kind = 'conversation'
+         WHERE i.import_id = $1 AND EXISTS (
+             SELECT 1 FROM jsonb_array_elements(m.imported->'attachments') a
+             WHERE a ? 'path' AND NOT a ? 'file_id')",
+    )
+    .bind(j.id)
+    .fetch_all(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    for (id, extra) in waiting {
+        let mut extra: conv::Extra = serde_json::from_value(extra).map_err(Error::internal)?;
+        for a in extra.attachments.iter_mut().filter(|a| a.file_id.is_none()) {
+            a.file_id = a.path.as_deref().and_then(|p| copied.find(p));
+        }
+        sqlx::query("UPDATE messages SET imported = $2 WHERE id = $1")
+            .bind(id)
+            .bind(serde_json::to_value(&extra).map_err(Error::internal)?)
+            .execute(&mut *tx)
+            .await
+            .map_err(db_err)?;
+    }
+    tx.commit().await.map_err(db_err)
 }
 
 /// Counts what is there against what the archive holds.
