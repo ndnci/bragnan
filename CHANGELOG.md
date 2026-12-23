@@ -17,6 +17,11 @@ Nothing yet.
 - Hover it to know what it is, click it to open the real place. Turn it off in **My Bragnan → Profile**, or ask Bragnan to.
 - Drawn by your device: it costs your server nothing, except a picture every two seconds while you watch its browser.
 
+### Light theme
+- **A morning sky.** The sphere keeps the colours of its night on a sky of blue, lilac and peach, and what Bragnan knows
+  floats around it as real little planets, with their colours, a reflection and a shadow. On the web, the sign-in pages and the phone.
+- Small grey texts are darker, and easier to read. The dark theme does not change.
+
 ### Answers
 - **Cards you can use.** Things to choose, buy or compare come with a small or a large picture, buttons, and how many of
   each with **- 2 +**; the total and the rest of the answer follow at once, and **Send my choice** sends it back.
@@ -43,6 +48,7 @@ Nothing yet.
 - In **My Bragnan → Your assistant**, choose between moving, proposing first and never; administrators choose for those who
   chose nothing. In the terminal, `/move` undoes it or files the request elsewhere.
 - Merging or splitting topics now moves their cards on the home screen too.
+- A new topic's title is in the language of your message.
 
 ### Every request
 - **See every request**: a new window, above the cards, with all your topics as a table, cards or bubbles, whatever their age.
