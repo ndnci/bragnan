@@ -135,7 +135,7 @@ function Caption({ children }: { children: ReactNode }) {
 const IN_SIGHT = { itemVisiblePercentThreshold: 60 };
 function useInSight(first: number) {
   const [at, setAt] = useState(first);
-  const moved = useRef(({ viewableItems }: { viewableItems: { index: number | null }[] }) => {
+  const moved = useRef(({ viewableItems }: { viewableItems: { index?: number | null }[] }) => {
     const now = viewableItems[0]?.index;
     if (now !== null && now !== undefined) setAt(now);
   });
@@ -307,11 +307,11 @@ export function Sent({ runId, names }: { runId: string; names?: string[] }) {
   const { api, session } = useApp();
   const { data } = useQuery({
     queryKey: ["run-files", session?.instance.id, runId],
-    enabled: names?.length !== 0,
+    enabled: !!api && names?.length !== 0,
     // They were sent: they do not change.
     staleTime: Infinity,
     queryFn: async () =>
-      (await unwrap(api.GET("/api/v1/runs/{id}", { params: { path: { id: runId } } }))).files ?? null,
+      (await unwrap(api!.GET("/api/v1/runs/{id}", { params: { path: { id: runId } } }))).files ?? null,
   });
   const pictures = (data ?? [])
     .filter((f) => f.mime.startsWith("image/"))
