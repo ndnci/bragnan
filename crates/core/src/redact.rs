@@ -163,7 +163,13 @@ pub fn looks_like_secret(text: &str) -> bool {
         digits.clear();
         ok
     };
-    for c in text.chars() {
+    // The number of an email address is no card: hidden, nobody would see whom an approval writes to.
+    let address = |word: &str| {
+        word.split_once('@')
+            .is_some_and(|(name, host)| !name.is_empty() && host.contains('.'))
+    };
+    let words = text.split_inclusive(char::is_whitespace);
+    for c in words.flat_map(|w| if address(w) { "@" } else { w }.chars()) {
         if let Some(d) = c.to_digit(10) {
             digits.push(d);
         } else if c == ' ' || c == '-' {
@@ -262,6 +268,8 @@ mod tests {
         assert!(looks_like_secret("Password: hunter22"));
         assert!(looks_like_secret("mot de passe = soleil2026"));
         assert!(looks_like_secret("card 4111 1111 1111 1111 exp 12/29"));
+        assert!(!looks_like_secret("to: ada-4111111111111111@example.test"));
+        assert!(looks_like_secret("ada@example.test pays with 4111111111111111"));
         assert!(looks_like_secret("-----BEGIN OPENSSH PRIVATE KEY-----"));
         assert!(looks_like_secret("token aZ3kP9qL2mX8vB7nC4tR6yW1uE5oI0sDf"));
         assert!(!looks_like_secret("My sister Anna was born on 12 March 1990."));
