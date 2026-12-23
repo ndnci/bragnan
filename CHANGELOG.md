@@ -23,6 +23,18 @@ its Conventional Commits.
 - **Long texts have room.** In about thirty places, a question, a name or an explanation was squeezed into a narrow column beside its
   buttons: the buttons go under it when both do not fit. A very long question is folded in the window of its request, with **Show more**.
 
+### Moving from another assistant
+- **See everything before it is imported**: a card for each kind of thing found, with how many there are and where they go.
+- **Choose what comes**: untick a card, and import it later from the same archive if you change your mind.
+- **Conversations come whole.** The parts that the other assistant had cut up are put back together, with their formatting, their code,
+  the steps of each answer and the files. Read and search them all under **My Bragnan → Import**.
+- **Automations, tasks and projects come too.** Automations arrive paused, so that nothing runs twice.
+- **Watch the steps**, close the window, come back to it: the import goes on by itself, and goes on from where it was if the server stops.
+- **Nothing is lost without you knowing.** Everything is counted at the end and compared with the archive, and the archive itself is
+  kept, encrypted, until you delete it.
+- **On your phone too**: open the archive in the phone app, choose what comes and follow the steps.
+- **Years of use fit**: archives up to 8 GB, and links in the folder no longer refuse the whole of it.
+
 ### Topics
 - **Bragnan learns from the topics you choose.** Move a request to another topic, or leave it where it is when another one is
   proposed: the next similar request goes to the right place. In **My Bragnan → Assistant**, see what it learned, remove
@@ -61,17 +73,6 @@ its Conventional Commits.
   says where it goes and what it may do, and asks for the key when one is missing. Or read everything first.
 - **Requests for approval you can read**: each thing under its name, code as code, whole, and the name of your key.
 - **Used by**, on each item of the vault: the APIs, automations and other places that sign in with it.
-
-### Moving from another assistant
-- **See everything before it is imported**: a card for each kind of thing found, with how many there are and where they go.
-- **Choose what comes**: untick a card, and import it later from the same archive if you change your mind.
-- **Conversations come whole.** The parts that the other assistant had cut up are put back together, with their formatting, their code,
-  the steps of each answer and the files. Read and search them all under **My Bragnan → Import**.
-- **Automations, tasks and projects come too.** Automations arrive paused, so that nothing runs twice.
-- **Watch the steps**, close the window, come back to it: the import goes on by itself, and goes on from where it was if the server stops.
-- **Nothing is lost without you knowing.** Everything is counted at the end and compared with the archive, and the archive itself is
-  kept, encrypted, until you delete it.
-- **Years of use fit**: archives up to 8 GB, and links in the folder no longer refuse the whole of it.
 
 ### Phone app
 - **Try it without a server.** **Try the demo**, on the first screen, opens the app with fictional data: requests, steps,
