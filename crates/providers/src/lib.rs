@@ -124,6 +124,9 @@ pub struct ChatRequest {
     /// The next message of this conversation will most likely repeat this prefix (same tools,
     /// earlier turns): worth a cache write where writes are billed and must be asked for.
     pub reuse_history: bool,
+    /// A word or a few are waited for, now: a model that thinks before it answers is asked not to, where
+    /// the service has a way to say so. Its thoughts would use up the time and `max_tokens` before the answer.
+    pub brief: bool,
     pub messages: Vec<ChatMessage>,
     pub max_tokens: u32,
     pub temperature: Option<f32>,
@@ -799,6 +802,7 @@ mod tests {
             system: None,
             context: None,
             reuse_history: false,
+            brief: false,
             session: None,
             messages: vec![ChatMessage {
                 role: Role::User,
@@ -840,6 +844,7 @@ mod tests {
             system: None,
             context: None,
             reuse_history: false,
+            brief: false,
             session: None,
             messages: vec![ChatMessage::text(Role::User, "hi")],
             max_tokens: 10,

@@ -261,6 +261,10 @@ pub(crate) fn body(kind: ProviderKind, req: &ChatRequest) -> Value {
     if let Some(t) = req.temperature {
         b["temperature"] = json!(t);
     }
+    // openrouter.ai/docs/use-cases/reasoning-tokens; ignored by the models that never think.
+    if req.brief && kind == ProviderKind::Openrouter {
+        b["reasoning"] = json!({ "effort": "none" });
+    }
     if !req.tools.is_empty() {
         b["tools"] = Value::Array(
             req.tools
@@ -411,15 +415,28 @@ impl ChatProvider for OpenAiCompatible {
     fn chat(&self, req: ChatRequest) -> BoxFuture<'_, Result<ChatStream, ProviderError>> {
         Box::pin(async move {
             let url = self.endpoint.join("chat/completions")?;
-            http::stream_sse(
-                &self.endpoint,
-                url,
-                self.chat_headers(&req)?,
-                body(self.kind, &req),
-                self.key.clone(),
-                Box::new(ChunkDecoder::default()),
-            )
-            .await
+            let headers = self.chat_headers(&req)?;
+            let send = |body: Value| {
+                http::stream_sse(
+                    &self.endpoint,
+                    url.clone(),
+                    headers.clone(),
+                    body,
+                    self.key.clone(),
+                    Box::new(ChunkDecoder::default()),
+                )
+            };
+            let mut body = body(self.kind, &req);
+            match send(body.clone()).await {
+                // Some models always think, and refuse at once to be asked not to: asked again, once, without it.
+                Err(e) if e.kind == ErrorKind::BadRequest && body.get("reasoning").is_some() => {
+                    if let Some(fields) = body.as_object_mut() {
+                        fields.remove("reasoning");
+                    }
+                    send(body).await
+                }
+                other => other,
+            }
         })
     }
 
@@ -811,6 +828,7 @@ mod tests {
             system: Some("sys".into()),
             context: None,
             reuse_history: false,
+            brief: false,
             session: None,
             messages: vec![
                 ChatMessage {
