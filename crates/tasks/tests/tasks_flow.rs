@@ -7,7 +7,7 @@ use bragnan_db::testing::fresh_db;
 use bragnan_db::{Db, Scope, sqlx};
 use bragnan_notify as notify;
 use bragnan_tasks::{
-    self as tasks, Actor, Due, Fields, Filter, LinkKind, NewLink, NewTask, Place, Status, reminders,
+    self as tasks, Actor, Due, Fields, Filter, LinkKind, NewLink, NewTask, Place, Repeat, Status, reminders,
 };
 use time::{Duration, OffsetDateTime};
 use uuid::Uuid;
