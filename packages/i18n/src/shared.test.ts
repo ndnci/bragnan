@@ -23,7 +23,7 @@ interface Web {
   options: Texts;
   modelChoice: Texts;
   voice: Texts & { modes: Texts };
-  presence: { greeting: string; state: Record<string, string>; speech: { approvals: string } };
+  presence: Texts & { state: Record<string, string>; speech: { approvals: string } };
   hologram: { label: string };
   demo: Texts;
   errors: { demo: string };
@@ -59,7 +59,7 @@ function shared() {
           subjects: web.tools.groups,
           approval: { outsideContent, unknownAddress, named, fields },
           presence: {
-            greeting: web.presence.greeting,
+            ...only(web.presence, "greeting start startAsk"),
             state: web.presence.state,
             approvals: web.presence.speech.approvals,
           },

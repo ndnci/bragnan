@@ -84,6 +84,9 @@ pub struct ExportPerson {
     pub birth_year: Option<i16>,
     pub notes: Option<String>,
     pub remind_birthday: bool,
+    /// Their own card. Exports made before there was one do not say it.
+    #[serde(default)]
+    pub is_self: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, sqlx::FromRow, utoipa::ToSchema)]
@@ -153,7 +156,7 @@ pub async fn export(tx: &mut Tx) -> Result<Export, Error> {
     .map_err(db_err)?;
     let people: Vec<ExportPerson> = sqlx::query_as(
         "SELECT entity_id, first_name, last_name, nickname, relationship, birth_day, birth_month, birth_year, notes,
-                remind_birthday FROM people WHERE user_id = app_user()",
+                remind_birthday, is_self FROM people WHERE user_id = app_user()",
     )
     .fetch_all(&mut **tx)
     .await
@@ -289,6 +292,8 @@ pub async fn import(tx: &mut Tx, scope: Scope, e: Export) -> Result<ImportReport
         };
         if crate::people::apply(tx, *id, fields, "agent").await.is_err() {
             report.skipped += 1;
+        } else if p.is_self {
+            crate::people::mark_self_if_none(tx, *id).await?;
         }
     }
     for r in &e.relations {

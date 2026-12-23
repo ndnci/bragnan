@@ -33,6 +33,8 @@ pub struct PersonRow {
     pub last_contact_at: Option<OffsetDateTime>,
     pub mentions: i64,
     pub owned: bool,
+    /// The card of the person who reads it, among those of the people they know.
+    pub is_self: bool,
     #[serde(with = "time::serde::rfc3339")]
     pub updated_at: OffsetDateTime,
 }
@@ -50,7 +52,7 @@ pub struct Person {
 const COLUMNS: &str = "p.entity_id, e.name, e.aliases, p.first_name, p.last_name, p.nickname, p.relationship,
     p.birth_day, p.birth_month, p.birth_year, p.field_status, p.notes, p.remind_birthday, p.last_contact_at,
     (SELECT count(*) FROM memory_mentions mm WHERE mm.entity_id = e.id) AS mentions,
-    (p.user_id = app_user()) AS owned, p.updated_at
+    (p.user_id = app_user()) AS owned, (p.is_self AND p.user_id = app_user()) AS is_self, p.updated_at
     FROM people p JOIN entities e ON e.id = p.entity_id";
 
 fn birth_date(year: i32, month: i16, day: i16) -> Option<Date> {
@@ -135,7 +137,7 @@ pub async fn list(tx: &mut Tx, q: Option<&str>, limit: i64) -> Result<Vec<Person
          WHERE $1::text IS NULL OR lower(e.name) LIKE '%' || lower($1) || '%'
             OR lower(coalesce(p.nickname, '')) LIKE '%' || lower($1) || '%'
             OR similarity(lower(e.name), lower($1)) > 0.3
-         ORDER BY lower(e.name) LIMIT $2"
+         ORDER BY (p.is_self AND p.user_id = app_user()) DESC, lower(e.name) LIMIT $2"
     )))
     .bind(q.map(str::trim).filter(|s| !s.is_empty()))
     .bind(limit.clamp(1, 500))
@@ -158,6 +160,8 @@ pub struct PersonFields {
     pub notes: Option<Option<String>>,
     pub remind_birthday: Option<bool>,
     pub last_contact_at: Option<Option<OffsetDateTime>>,
+    /// Whether it is their own card. Only they say it here; the assistant has [`myself`].
+    pub is_self: Option<bool>,
 }
 
 fn short(field: &str, v: &Option<Option<String>>, max: usize) -> Result<(), Error> {
@@ -271,6 +275,9 @@ pub async fn apply(tx: &mut Tx, id: Uuid, f: PersonFields, who: &str) -> Result<
     .execute(&mut **tx)
     .await
     .map_err(db_err)?;
+    if let Some(own) = f.is_self.filter(|_| who == "user") {
+        mark_self(tx, id, own).await?;
+    }
     if let Some(name) = f.name.filter(|_| who == "user") {
         crate::graph::update_entity(
             tx,
@@ -283,6 +290,61 @@ pub async fn apply(tx: &mut Tx, id: Uuid, f: PersonFields, who: &str) -> Result<
         .await?;
     }
     get(tx, id).await
+}
+
+/// Says that a card is the person's own, or no longer: they have one at most.
+async fn mark_self(tx: &mut Tx, id: Uuid, own: bool) -> Result<(), Error> {
+    for sql in [
+        // The other one when this one is theirs, this one when it is not
+        "UPDATE people SET is_self = false, updated_at = now()
+         WHERE user_id = app_user() AND is_self AND (entity_id = $1) IS DISTINCT FROM $2",
+        "UPDATE people SET is_self = true, updated_at = now()
+         WHERE entity_id = $1 AND user_id = app_user() AND $2 AND NOT is_self",
+    ] {
+        sqlx::query(sql)
+            .bind(id)
+            .bind(own)
+            .execute(&mut **tx)
+            .await
+            .map_err(db_err)?;
+    }
+    Ok(())
+}
+
+/// The card an export says is their own, unless they have one here.
+pub(crate) async fn mark_self_if_none(tx: &mut Tx, id: Uuid) -> Result<(), Error> {
+    let known: bool =
+        sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM people WHERE user_id = app_user() AND is_self)")
+            .fetch_one(&mut **tx)
+            .await
+            .map_err(db_err)?;
+    if known {
+        Ok(())
+    } else {
+        mark_self(tx, id, true).await
+    }
+}
+
+/// The person's own card, brought up to date: made with the name of their account when they have none. A card
+/// that has this very name becomes theirs, as one name is one card.
+pub async fn myself(tx: &mut Tx, scope: Scope, f: PersonFields, who: &str) -> Result<(Person, bool), Error> {
+    validate(&f)?;
+    let known: Option<Uuid> =
+        sqlx::query_scalar("SELECT entity_id FROM people WHERE user_id = app_user() AND is_self")
+            .fetch_optional(&mut **tx)
+            .await
+            .map_err(db_err)?;
+    if let Some(id) = known {
+        return Ok((apply(tx, id, f, who).await?, false));
+    }
+    let name: String = sqlx::query_scalar("SELECT display_name FROM users WHERE id = $1")
+        .bind(scope.user_id)
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    let person = create(tx, scope, &name, f, who).await?;
+    mark_self(tx, person.row.entity_id, true).await?;
+    Ok((get(tx, person.row.entity_id).await?, true))
 }
 
 pub async fn create(
@@ -393,6 +455,9 @@ pub async fn merge(tx: &mut Tx, keep: Uuid, drop: Uuid) -> Result<Person, Error>
     ] {
         sqlx::query(sql).bind(keep).bind(drop).execute(&mut **tx).await.map_err(db_err)?;
     }
+    if d.row.is_self {
+        mark_self(tx, keep, true).await?;
+    }
     get(tx, keep).await
 }
 
@@ -438,6 +503,7 @@ mod tests {
             last_contact_at: None,
             mentions: 0,
             owned: true,
+            is_self: false,
             updated_at: OffsetDateTime::UNIX_EPOCH,
         }
     }

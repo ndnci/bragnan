@@ -299,6 +299,8 @@ export function useStartRun() {
       time_limit_min?: number;
       /** A private request, in a conversation of its own (ADR-0118). */
       private?: Private;
+      /** The first conversation: the assistant gets to know the person. */
+      introduction?: boolean;
       // The agent may show where things are, over these screens (`show_in_app`).
     }) => unwrap(api.POST("/api/v1/runs", { body: { ...body, shows_guides: true } })),
   });
