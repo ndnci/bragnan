@@ -140,7 +140,11 @@ export default function VaultPanel() {
               onChange={setKind}
               aria-label={t("filter")}
               data-testid="vault-kinds"
-              styles={{ root: { flexWrap: "nowrap" }, control: { flex: "1 0 auto" }, label: { paddingInline: 8 } }}
+              styles={{
+                root: { flexWrap: "nowrap" },
+                control: { flex: "1 0 auto" },
+                label: { paddingInline: 8 },
+              }}
               data={["all", ...vaultKinds].map((k) => {
                 const name = t(`filters.${k}`);
                 return {

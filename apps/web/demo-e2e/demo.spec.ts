@@ -131,7 +131,9 @@ test("the kinds of the vault stay on one line in every language, whichever is ch
       await kinds.locator("label").nth(i).click();
       const sizes = await kinds.evaluate((row) => ({
         beyond: row.scrollWidth - row.clientWidth,
-        lines: new Set([...row.querySelectorAll("label")].map((l) => Math.round(l.getBoundingClientRect().top))).size,
+        lines: new Set(
+          [...row.querySelectorAll("label")].map((l) => Math.round(l.getBoundingClientRect().top)),
+        ).size,
       }));
       expect(sizes.lines, `${locale}, kind ${i}`).toBe(1);
       expect(sizes.beyond, `${locale}, kind ${i}`).toBeLessThanOrEqual(1);

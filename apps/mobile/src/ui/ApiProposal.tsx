@@ -26,7 +26,8 @@ export function ApiProposal({ id }: { id: string }) {
   const c = data?.find((x) => x.id === id);
   if (!data) return null;
   const p = c?.proposal;
-  if (!c || !p) return <Note tone={c ? "ok" : undefined}>{c ? t("added", { name: c.name }) : t("declined")}</Note>;
+  if (!c || !p)
+    return <Note tone={c ? "ok" : undefined}>{c ? t("added", { name: c.name }) : t("declined")}</Note>;
   const { auth } = p.setup;
   const login = auth.as === "basic" || auth.as === "oauth2" || (auth.as === "query" && !!auth.username);
   // A change that sends the key nowhere new goes on with today's.
