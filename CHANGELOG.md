@@ -130,6 +130,11 @@ Nothing yet.
 - **When Bragnan keeps asking for addresses because nothing lets it search the web, the card says so** and takes you to the setting.
 - An answer for a limited time no longer erases your own "Ask" rule for that action when it ends.
 
+### Fixes
+- **The worker no longer runs out of memory** when it chooses its tools with the memory search model of your server. It read all of
+  them at once, went past its 2 GB, and was stopped again and again.
+- The bubble beside the sphere and its arrow are one shape, in one colour.
+
 ## 0.8.2 — 2026-12-23
 
 ### Your server
