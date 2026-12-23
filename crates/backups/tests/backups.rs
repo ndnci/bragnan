@@ -510,8 +510,8 @@ async fn what_was_exchanged_goes_back() {
     let (one, two) = (Uuid::now_v7(), Uuid::now_v7());
     for (id, first) in [(one, true), (two, false)] {
         sqlx::query(
-            "INSERT INTO model_providers (id, tenant_id, owner_user_id, kind, label, is_default)
-             VALUES ($1, $2, $3, 'openai', 'P', $4)",
+            "INSERT INTO model_providers (id, tenant_id, owner_user_id, kind, label, is_default, created_by)
+             VALUES ($1, $2, $3, 'openai', 'P', $4, $3)",
         )
         .bind(id)
         .bind(ada.tenant_id)
