@@ -4284,7 +4284,7 @@
         "ok": "Kode kjører i en gVisor-sandkasse, uten nettverk.",
         "container": "Kode kjører i standard containere uten gVisor, fordi BRAGNAN_SANDBOX_RUNTIME=runc sier det. De deler vertens kjerne: installer gVisor (install.sh install --sandbox) og fjern den linjen.",
         "engine": "Sandkassekontrolleren svarer, men container-motoren gjør det ikke. Kode kan ikke kjøre før den gjør det.",
-        "stuck": "Sandboks-kontrolleren svarer, men ingenting starter i den: assistenten kan ikke kjøre kode og ikke åpne noen side i nettleseren. Loggen til sandbokstjenesten forteller hvorfor; det er ofte gVisor, eller for lite minne. Bragnan prøver igjen av seg selv hvert par minutter.",
+        "stuck": "Sandboks-kontrolleren svarer, men ingenting starter i den: assistenten kan ikke kjøre noen kode eller åpne noen side i nettleseren. Loggen til sandbokstjenesten forteller hvorfor.",
         "refused": "Container-motoren nekter å starte noe i sandkassen, så Bragnan slo den av for å skåne serveren: assistenten kan ikke kjøre kode eller åpne noen side i nettleseren sin. Den vanlige årsaken er en gVisor som er for gammel eller skadet. Installer en ny (install.sh update gjør det, og beviser at det fungerer), og prøv igjen her.",
         "silent": "Container-motoren startet ikke sandkassens program i tide, så Bragnan slo av sandkassen for å skåne serveren: assistenten kan ikke kjøre kode eller åpne noen side i nettleseren sin. Serveren er ofte for opptatt eller har lite minne. Sørg for det, og prøv igjen her.",
         "image": "Sandkassens bilde kunne ikke lastes ned, så sandkassen er av: assistenten kan ikke kjøre kode eller åpne noen side i nettleseren sin. Sjekk serverens internettilgang og ledig diskplass, og prøv igjen her.",
