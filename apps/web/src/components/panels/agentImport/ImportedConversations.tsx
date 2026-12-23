@@ -267,7 +267,7 @@ function Said({ message: m }: { message: ImportedMessage }) {
         <Folded icon={IconTool} label={t("steps", { count: extra.steps.length })}>
           <ol className="m-0 flex list-none flex-col gap-3 p-0">
             {extra.steps.map((s, i) => (
-              <li key={i} className="flex min-w-0 flex-col gap-1">
+              <li key={i} className="markdown flex min-w-0 flex-col gap-1">
                 <b className="text-[13px] font-medium">
                   {s.tool}
                   {s.failed && <span className="ms-2 text-xs text-danger">{t("stepFailed")}</span>}

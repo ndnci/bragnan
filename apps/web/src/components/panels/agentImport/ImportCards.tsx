@@ -13,7 +13,7 @@ import {
   IconVault,
   type Icon,
 } from "@tabler/icons-react";
-import { inUnit } from "@bragnan/client";
+import { inUnit } from "@bragnan/client/measure";
 import { useFormatter, useTranslations } from "next-intl";
 import type { ImportCard, ImportPlace } from "@/lib/importCards";
 import { useUi } from "@/lib/store";
@@ -27,7 +27,7 @@ const LOOK: Record<ImportPlace, { icon: Icon; tint: string }> = {
   vault: { icon: IconVault, tint: "var(--mantine-color-indigo-filled)" },
   skills: { icon: IconSchool, tint: "var(--mantine-color-cyan-filled)" },
   files: { icon: IconFiles, tint: "var(--mantine-color-violet-filled)" },
-  behind: { icon: IconShieldOff, tint: "var(--mantine-color-gray-filled)" },
+  behind: { icon: IconShieldOff, tint: "var(--muted)" },
 };
 
 /** 120 bytes, 34 kB, 5.2 MB. */
