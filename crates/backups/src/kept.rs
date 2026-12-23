@@ -86,7 +86,7 @@ pub(crate) fn close(x: &Backups, scope: Scope, id: Uuid) -> Result<Closing, Erro
         let staged = Staged {
             path: target,
             size: out.size,
-            sha256: format!("{:x}", out.sum.finalize()),
+            sha256: out.sum.finalize().iter().map(|b| format!("{b:02x}")).collect(),
             head: out.head,
         };
         Ok((staged, from.1))
