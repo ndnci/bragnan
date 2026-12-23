@@ -416,5 +416,9 @@
     "composer": "Chiedi quello che vuoi qui. La graffetta aggiunge foto e file, il microfono scrive quello che dici, e con il + scegli la ricerca approfondita, il modello o il budget. Mentre lavora, quello che fa appare sopra la sfera.",
     "tabsTitle": "E tutto il resto",
     "tabs": "La posta in arrivo, le attività e i file. L’ultima icona apre la memoria e le impostazioni, dove puoi mostrare i nomi di queste icone."
+  },
+  "imports": {
+    "server": "Da un server (SSH), nell'app web",
+    "notRead": "Impossibile leggere questo file come archivio di un assistente."
   }
 }

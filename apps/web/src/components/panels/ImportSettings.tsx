@@ -32,13 +32,20 @@ import {
   useUploadAgentImport,
   type AgentImport,
   type AgentImportChoice,
-  type AgentImportCost,
   type AgentImportDigestChoice,
   type AgentImportPart,
 } from "@/lib/api";
 import { confirmAction } from "@/lib/confirm";
 import { errorMessage, fieldErrors } from "@/lib/errors";
-import { cardsOfPreview, cardsOfReport, IMPORT_PARTS, isPart, type ImportPlace } from "@/lib/importCards";
+import {
+  cardsOfPreview,
+  cardsOfReport,
+  costOf,
+  IMPORT_PARTS,
+  isPart,
+  priceOf,
+  type ImportPlace,
+} from "@/lib/importCards";
 import { useUi, usePanelRoute } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
 import { ServiceMark } from "../BrandLogo";
@@ -461,11 +468,12 @@ function PreviewCard({
           ? recent
           : 0,
   };
-  const estimate = total([
+  const estimate = costOf([
     read.documents ? p.digest.documents : null,
     read.files ? p.digest.files : null,
     ...p.digest.conversations.slice(0, read.conversations),
   ]);
+  const price = priceOf(estimate, item.price);
   const cards = cardsOfPreview(p);
   const parts = IMPORT_PARTS.filter((part) => cards.some((c) => c.place === part));
   const nothing = kept === 0 && parts.every((part) => !comes(part));
@@ -611,14 +619,10 @@ function PreviewCard({
             ? t("digest.nothing")
             : t("digest.estimate", {
                 tokens: format.number(estimate.tokens_in + estimate.tokens_out),
-                cost: item.price
-                  ? format.number(
-                      (estimate.tokens_in * item.price.input_per_mtok +
-                        estimate.tokens_out * item.price.output_per_mtok) /
-                        1e12,
-                      { style: "currency", currency: item.price.currency },
-                    )
-                  : "none",
+                cost:
+                  item.price && price !== null
+                    ? format.number(price, { style: "currency", currency: item.price.currency })
+                    : "none",
               })}
         </p>
       </Section>
@@ -650,21 +654,6 @@ function PreviewCard({
         </Button>
       </div>
     </Card>
-  );
-}
-
-/** The estimate of what was chosen (ADR-0056). */
-function total(costs: (AgentImportCost | null | undefined)[]): AgentImportCost {
-  return costs.reduce<AgentImportCost>(
-    (sum, c) =>
-      c
-        ? {
-            pieces: sum.pieces + c.pieces,
-            tokens_in: sum.tokens_in + c.tokens_in,
-            tokens_out: sum.tokens_out + c.tokens_out,
-          }
-        : sum,
-    { pieces: 0, tokens_in: 0, tokens_out: 0 },
   );
 }
 

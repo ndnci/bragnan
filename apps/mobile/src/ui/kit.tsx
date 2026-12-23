@@ -11,6 +11,7 @@ import {
   Text,
   TextInput,
   View,
+  type AccessibilityState,
   type HostInstance,
   type TextInputProps,
   type ViewStyle,
@@ -159,17 +160,23 @@ export function Row({
   children,
   onPress,
   accessibilityLabel,
+  accessibilityRole = "button",
+  accessibilityState,
 }: {
   children: ReactNode;
   onPress?: () => void;
   accessibilityLabel?: string;
+  /** A row that is ticked, rather than one that opens something. */
+  accessibilityRole?: "button" | "checkbox";
+  accessibilityState?: AccessibilityState;
 }) {
   const t = useTheme();
   const style = [styles.row, { borderColor: t.line }];
   if (!onPress) return <View style={style}>{children}</View>;
   return (
     <Pressable
-      accessibilityRole="button"
+      accessibilityRole={accessibilityRole}
+      accessibilityState={accessibilityState}
       accessibilityLabel={accessibilityLabel}
       onPress={onPress}
       style={style}

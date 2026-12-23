@@ -416,5 +416,9 @@
     "composer": "Burada istədiyinizi soruşun. Sancaq foto və fayl əlavə edir, mikrofon dediklərinizi yazır, + isə dərin araşdırmanı, modeli və ya büdcəni seçir. İşləyərkən nə etdiyi kürənin üstündə görünür.",
     "tabsTitle": "Və qalan hər şey",
     "tabs": "Gələn qutunuz, tapşırıqlarınız və fayllarınız. Sonuncu ikon yaddaşı və parametrləri açır, orada bu ikonların adlarını göstərə bilərsiniz."
+  },
+  "imports": {
+    "server": "Serverdən (SSH), veb tətbiqində",
+    "notRead": "Bu fayl köməkçinin arxivi kimi oxuna bilmədi."
   }
 }

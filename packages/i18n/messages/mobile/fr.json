@@ -416,5 +416,9 @@
     "composer": "Demandez ce que vous voulez ici. Le trombone ajoute des photos et des fichiers, le micro écrit ce que vous dites, et le + choisit la recherche approfondie, le modèle ou le budget. Pendant qu’il travaille, ce qu’il fait apparaît au-dessus de la sphère.",
     "tabsTitle": "Et tout le reste",
     "tabs": "Votre boîte de réception, vos tâches et vos fichiers. La dernière icône ouvre la mémoire et les réglages, où vous pouvez afficher les noms de ces icônes."
+  },
+  "imports": {
+    "server": "Depuis un serveur (SSH), dans l’application web",
+    "notRead": "Ce fichier n’a pas pu être lu comme l’archive d’un assistant."
   }
 }

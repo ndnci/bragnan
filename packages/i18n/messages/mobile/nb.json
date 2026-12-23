@@ -416,5 +416,9 @@
     "composer": "Be om hva som helst her. Bindersen legger til bilder og filer, mikrofonen skriver det du sier, og med + velger du dybdeforskning, modell eller budsjett. Mens den arbeider, vises det den gjør over kulen.",
     "tabsTitle": "Og alt det andre",
     "tabs": "Innboksen, oppgavene og filene dine. Det siste ikonet åpner minnet og innstillingene, der du kan vise navnene på ikonene."
+  },
+  "imports": {
+    "server": "Fra en server (SSH), i webappen",
+    "notRead": "Denne filen kunne ikke leses som et arkiv av en assistent."
   }
 }

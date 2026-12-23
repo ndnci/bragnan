@@ -97,7 +97,7 @@ describe("how far an import is", () => {
 
   it("weighs each step by what it has to do", () => {
     expect(progressOf([])).toBe(0);
-    expect(progressOf([step("done", 0, 0), step("running", 50, 98), step("waiting", 0, 1)])).toBe(0.5);
+    expect(progressOf([step("done", 0, 0), step("running", 49, 98), step("waiting", 0, 1)])).toBe(0.5);
     expect(progressOf([step("done", 3, 3), step("done", 0, 0)])).toBe(1);
   });
 

@@ -416,5 +416,9 @@
     "composer": "Ask for anything here. The paperclip adds photos and files, the microphone writes what you say, and the + chooses deep research, the model or the budget. While it works, what it is doing appears above the sphere.",
     "tabsTitle": "And everything else",
     "tabs": "Your inbox, your tasks and your files. The last icon opens the memory and the settings, where you can show the names of these icons."
+  },
+  "imports": {
+    "server": "From a server (SSH), in the web app",
+    "notRead": "This file could not be read as an archive of an assistant."
   }
 }

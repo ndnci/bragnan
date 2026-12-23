@@ -98,6 +98,7 @@ function Navigation() {
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="memory" options={{ title: t("memory.title") }} />
           <Stack.Screen name="settings" options={{ title: t("settings.title") }} />
+          <Stack.Screen name="import" options={{ title: t("shared.imports.title") }} />
           <Stack.Screen name="file/[id]" options={{ title: "" }} />
           <Stack.Screen name="subject/[id]" options={{ title: t("inbox.notifications") }} />
         </Stack.Protected>
