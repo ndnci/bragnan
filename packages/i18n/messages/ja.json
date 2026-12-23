@@ -2460,7 +2460,37 @@
       },
       "instance": {
         "strain": "サーバーに負荷がかかっています",
-        "sandbox_off": "コードサンドボックスがオフです"
+        "sandbox_off": "コードサンドボックスがオフです",
+        "update": "Bragnanの更新",
+        "slow_request": "低速リクエスト",
+        "feature_request": "リクエストされた機能",
+        "feature_settled": "あなたの機能リクエスト",
+        "domain_failing": "ドメインの問題"
+      },
+      "apps": {
+        "request": "リクエストされたアプリまたはスキル",
+        "request_settled": "あなたのアプリまたはスキルのリクエスト",
+        "publication_settled": "カタログの決定"
+      },
+      "app": {
+        "notification": "アプリからのメッセージ"
+      },
+      "registry": {
+        "submission": "レビュー待ちのアプリ",
+        "decision": "あなたのアプリの審査結果"
+      },
+      "skill": {
+        "learned": "スキル習得"
+      },
+      "run": {
+        "limit": "制限に達したリクエスト",
+        "stopped_by_admin": "管理者によるリクエスト停止"
+      },
+      "training": {
+        "finished": "学習完了"
+      },
+      "subject": {
+        "digest": "デイリーサマリー"
       }
     },
     "allRead": "すべて既読です。",
@@ -4384,6 +4414,7 @@
           "embed": "誰かのメモリのインデックス作成",
           "python_runtime": "アプリ用のPythonの準備",
           "kit": "サイエンスキットのインストール",
+          "publications": "カタログに送信したアプリやスキルが受け入れられたかどうかを確認中",
           "other": "その他"
         }
       }
@@ -4767,7 +4798,11 @@
       "in_reviewWhy": "カタログのレビュアーがこのバージョンを確認しています。決定が通知されます。"
     },
     "page": {
+      "title": "アプリ",
       "gone": "このアプリは利用できなくなりました。",
+      "failed": "このページを読み込めませんでした",
+      "localOnly": "このインスタンスが持っているアプリの内容を表示しています。最新バージョンはカタログにあります。しばらくしてからもう一度このページを開いてください。",
+      "pictureMissing": "この画像が届きませんでした。しばらくしてからもう一度ページを開いてください。",
       "tabs": {
         "about": "概要",
         "screenshotsCount": "スクリーンショット ({count})",
@@ -10380,6 +10415,7 @@
       "agent_research": "深層調査",
       "agent_run": "リクエスト",
       "agent_import_digest": "インポートを読み取り中",
+      "apps_publications_check": "カタログに問い合わせて、その判断を確認中",
       "apps_python_runtime": "アプリ用にPythonを準備中",
       "apps_review": "アプリのセキュリティレビュー",
       "automations_tick": "実行予定の自動化を開始",

@@ -38,6 +38,8 @@
   "published_title": "{app} {version} er udgivet",
   "published_body": "Din app er i registerindekset. Instanser, der læser dette register, kan nu tilføje den.",
   "rejected_title": "{app} {version} blev ikke udgivet",
+  "catalog_accepted_body": "Den bestod gennemgangen af kataloget: folk kan installere det nu.",
+  "catalog_refused_body": "Katalogets anmeldere siger: “{reason}” Ret det, og send det igen.",
   "unpublished_title": "{app} {version} blev fjernet fra registeret",
   "app_request_title": "{name} spørger efter {app}",
   "app_request_body": "Installer det fra Apps: dets kort viser anmodningen.",

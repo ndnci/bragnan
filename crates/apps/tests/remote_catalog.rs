@@ -257,3 +257,84 @@ async fn publishing_is_signed_by_the_instance_and_reviewed() {
         "{err:?}"
     );
 }
+
+#[tokio::test]
+async fn a_read_that_fails_is_made_once_more_and_never_called_missing() {
+    let key = package::generate_key().unwrap().0;
+    let fake = FakeRegistry::start(vec![package("org.example.lists", "1.0.0", &["data"], &key)]).await;
+    let src = source(&fake);
+    let catalog = Catalog {
+        source: &src,
+        production: false,
+    };
+
+    fake.down_for(1);
+    assert!(catalog.app("org.example.lists").await.is_ok());
+    assert_eq!(fake.take_seen().len(), 2);
+
+    // Down for longer: two tries, no more, and "cannot be reached" rather than "not there".
+    fake.down_for(2);
+    assert_eq!(
+        catalog.app("org.example.lists").await.unwrap_err(),
+        RemoteError::Unreachable
+    );
+    assert_eq!(fake.take_seen().len(), 2);
+
+    // What the catalog does not have is asked for once.
+    assert_eq!(
+        catalog.app("org.example.none").await.unwrap_err(),
+        RemoteError::NotFound
+    );
+    assert_eq!(fake.take_seen().len(), 1);
+
+    // Sending is never repeated: the catalog may have received it.
+    let (pkcs8, _) = package::generate_key().unwrap();
+    let instance = Ed25519KeyPair::from_pkcs8(&STANDARD.decode(pkcs8.as_str()).unwrap()).unwrap();
+    let sign = |m: &[u8]| instance.sign(m).as_ref().to_vec();
+    let signer = InstanceSigner {
+        public_key: instance.public_key().as_ref(),
+        sign: &sign,
+    };
+    let bytes = package("org.example.notes", "1.0.0", &["writing"], &key);
+    fake.down_for(1);
+    assert_eq!(
+        catalog.publish(&signer, &bytes, "", None).await.unwrap_err(),
+        RemoteError::Unreachable
+    );
+    assert_eq!(fake.take_seen().len(), 1);
+    assert!(fake.publications().is_empty());
+}
+
+#[tokio::test]
+async fn pictures_are_asked_for_a_few_at_a_time_then_kept() {
+    let key = package::generate_key().unwrap().0;
+    let ids: Vec<String> = (0..12).map(|n| format!("org.example.app{n}")).collect();
+    let fake = FakeRegistry::start(
+        ids.iter()
+            .map(|id| package(id, "1.0.0", &["data"], &key))
+            .collect(),
+    )
+    .await;
+    let src = source(&fake);
+    let catalog = Catalog {
+        source: &src,
+        production: false,
+    };
+    let mut covers = Vec::new();
+    for id in &ids {
+        covers.push(catalog.app(id).await.unwrap().cover.unwrap());
+    }
+    fake.take_seen();
+
+    let all = futures_util::future::join_all(covers.iter().map(|c| catalog.media(c))).await;
+    assert!(all.iter().all(Result::is_ok));
+    assert_eq!(fake.take_seen().len(), 12);
+    assert_eq!(fake.pictures_at_once(), 4);
+
+    // Even while the catalog is down.
+    fake.down_for(100);
+    for c in &covers {
+        assert!(catalog.media(c).await.is_ok());
+    }
+    assert_eq!(fake.take_seen(), Vec::<String>::new());
+}

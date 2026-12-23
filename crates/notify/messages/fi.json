@@ -38,6 +38,8 @@
   "published_title": "{app} {version} on julkaistu",
   "published_body": "Sovelluksesi on rekisterihakemistossa. Tätä rekisteriä lukevat instanssit voivat nyt lisätä sen.",
   "rejected_title": "{app} {version} ei julkaistu",
+  "catalog_accepted_body": "Se läpäisi katalogin tarkastuksen: ihmiset voivat nyt asentaa sen.",
+  "catalog_refused_body": "Katalogin tarkastajat sanovat: “{reason}” Korjaa se ja lähetä se uudelleen.",
   "unpublished_title": "{app} {version} poistettiin rekisteristä",
   "app_request_title": "{name} pyytää sovellusta {app}",
   "app_request_body": "Asenna se kohdasta Sovellukset: sen kortilla näkyy pyyntö.",

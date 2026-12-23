@@ -293,6 +293,20 @@ pub async fn list(db: &Db, scope: Scope) -> Result<Vec<Draft>, Error> {
     rows.into_iter().map(from_row).collect()
 }
 
+/// What the manifest of a draft calls the app, for a text to its author.
+pub(crate) async fn name(pool: &sqlx::PgPool, id: Uuid) -> Result<Option<manifest::Localized>, Error> {
+    let manifest: Option<Option<String>> =
+        sqlx::query_scalar("SELECT files ->> 'manifest.json' FROM app_drafts WHERE id = $1")
+            .bind(id)
+            .fetch_optional(pool)
+            .await
+            .map_err(db_err)?;
+    Ok(manifest
+        .flatten()
+        .and_then(|m| serde_json::from_str::<Value>(&m).ok())
+        .and_then(|m| serde_json::from_value(m["name"].clone()).ok()))
+}
+
 pub async fn get(db: &Db, scope: Scope, id: Uuid) -> Result<Draft, Error> {
     let mut tx = db.scoped(scope).await?;
     let d = load(&mut tx, id).await?;

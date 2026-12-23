@@ -2460,7 +2460,37 @@
       },
       "instance": {
         "strain": "Servern lider",
-        "sandbox_off": "Kodsandlådan är avstängd"
+        "sandbox_off": "Kodsandlådan är avstängd",
+        "update": "Uppdatering av Bragnan",
+        "slow_request": "Långsam begäran",
+        "feature_request": "Funktion efterfrågad",
+        "feature_settled": "Din begäran om en funktion",
+        "domain_failing": "Problem med en domän"
+      },
+      "apps": {
+        "request": "App eller färdighet efterfrågad",
+        "request_settled": "Din begäran om en app eller en färdighet",
+        "publication_settled": "Beslut från katalogen"
+      },
+      "app": {
+        "notification": "Meddelande från en app"
+      },
+      "registry": {
+        "submission": "App att granska",
+        "decision": "Beslut om din app"
+      },
+      "skill": {
+        "learned": "Färdighet inlärd"
+      },
+      "run": {
+        "limit": "Begäran vid en gräns",
+        "stopped_by_admin": "Begäran stoppad av en administratör"
+      },
+      "training": {
+        "finished": "Inlärning avslutad"
+      },
+      "subject": {
+        "digest": "Daglig sammanfattning"
       }
     },
     "allRead": "Du har läst allt.",
@@ -4384,6 +4414,7 @@
           "embed": "Indexering av någons minne",
           "python_runtime": "Förberedelse av Python för apparna",
           "kit": "Installation av ett vetenskapskit",
+          "publications": "Frågar katalogen om apparna och färdigheterna som skickades till den accepterades",
           "other": "Något annat"
         }
       }
@@ -4767,7 +4798,11 @@
       "in_reviewWhy": "Katalogens granskare tittar på denna version. Du kommer att meddelas om deras beslut."
     },
     "page": {
+      "title": "App",
       "gone": "Denna app är inte längre tillgänglig.",
+      "failed": "Denna sida kunde inte laddas",
+      "localOnly": "Du ser vad denna instans har av appen. Dess nyaste versioner finns i katalogen: öppna denna sida igen om en stund.",
+      "pictureMissing": "Denna bild kom inte. Öppna sidan igen om en stund.",
       "tabs": {
         "about": "Om",
         "screenshotsCount": "Skärmbilder ({count})",
@@ -10380,6 +10415,7 @@
       "agent_research": "Djup forskning",
       "agent_run": "Begäran",
       "agent_import_digest": "Läser en import",
+      "apps_publications_check": "Frågar katalogen vad den beslutade",
       "apps_python_runtime": "Förbereder Python för appar",
       "apps_review": "Säkerhetsgranskning av en app",
       "automations_tick": "Startar automatiseringar som är förfallna",

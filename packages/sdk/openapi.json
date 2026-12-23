@@ -31575,6 +31575,13 @@
               "null"
             ]
           },
+          "catalog_error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the catalog could not be read: what is shown is what the instance has."
+          },
           "cover_url": {
             "type": [
               "string",

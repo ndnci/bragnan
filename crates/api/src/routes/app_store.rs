@@ -20,7 +20,7 @@ use bragnan_apps::{
     manifest::{self, Localized},
     market::{self, Policy},
     package,
-    remote::{self, AppPage, Catalog, InstanceSigner, Listing, RemoteApp, Search},
+    remote::{self, AppPage, Catalog, InstanceSigner, Listing, RemoteApp, RemoteError, Search},
 };
 use bragnan_core::access::Capability;
 use bragnan_core::{Error, config::Mode};
@@ -42,6 +42,15 @@ pub(crate) fn catalog_of(state: &AppState) -> Option<Catalog<'_>> {
         source,
         production: state.cfg.mode == Mode::Production,
     })
+}
+
+/// Why the page of an app or of a skill, or its picture, cannot be shown: "not found" only when the
+/// catalog itself says so. A catalog that does not answer is another matter, and worth another try.
+pub(crate) fn catalog_error(e: RemoteError) -> Error {
+    match e {
+        RemoteError::NotFound => Error::not_found(),
+        e => market::remote_error(e),
+    }
 }
 
 #[derive(Serialize, ToSchema)]
@@ -580,6 +589,8 @@ pub struct PageDto {
     pub tool_titles: BTreeMap<String, BTreeMap<String, String>>,
     /// Members waiting for it (administrators only).
     pub requests: Vec<RequestDto>,
+    /// Why the catalog could not be read: what is shown is what the instance has.
+    pub catalog_error: Option<String>,
 }
 
 #[utoipa::path(get, operation_id = "getAppStorePage", path = "/api/v1/apps/store/{app_id}", tag = "apps",
@@ -594,10 +605,19 @@ pub async fn page(
     let c = context(&state, &ctx).await?;
     let mut locals = locals(&state, scope).await?;
     let local = locals.remove(&app_id);
-    let remote: Option<AppPage> = match catalog_of(&state) {
-        Some(cat) => cat.app(&app_id).await.ok(),
-        None => None,
+    // An app the instance has is shown without the catalog; another one only with it.
+    let (remote, failed): (Option<AppPage>, Option<RemoteError>) = match catalog_of(&state) {
+        Some(cat) => match cat.app(&app_id).await {
+            Ok(page) => (Some(page), None),
+            Err(e) => (None, Some(e)),
+        },
+        None => (None, None),
     };
+    // Not in the catalog: nothing is wrong with an app of this instance alone, or a draft.
+    let catalog_down = failed
+        .as_ref()
+        .filter(|e| **e != RemoteError::NotFound)
+        .map(|e| e.code().to_owned());
     let summary = remote.as_ref().map(|p| RemoteApp {
         id: p.id.clone(),
         kind: p.kind,
@@ -627,7 +647,7 @@ pub async fn page(
         scope.user_id,
         catalog_of(&state).is_some(),
     )
-    .ok_or_else(Error::not_found)?;
+    .ok_or_else(|| failed.map_or_else(Error::not_found, catalog_error))?;
 
     // The README, pictures and versions: the instance's copy when it has one, else the catalog's.
     let mut readme = String::new();
@@ -804,6 +824,7 @@ pub async fn page(
         installs: if installed { None } else { installs },
         tool_titles,
         requests,
+        catalog_error: catalog_down,
     }))
 }
 
@@ -885,7 +906,13 @@ pub async fn update(
     // A newer version in the catalog, when the caller may bring it.
     if let Some(cat) = catalog_of(&state)
         && c.may_bring()
-        && let Ok(page) = cat.app(&app_id).await
+        && let Some(page) = match cat.app(&app_id).await {
+            Ok(page) => Some(page),
+            // The instance may hold a newer version itself; without one, say why there is none.
+            Err(RemoteError::NotFound) => None,
+            Err(_) if target.is_some() => None,
+            Err(e) => return Err(market::remote_error(e).into()),
+        }
         && let Some(v) = page.newest_compatible()
         && semver(&v.version)
             > target
@@ -981,7 +1008,7 @@ pub async fn media(
     Query(q): Query<MediaQuery>,
 ) -> ApiResult<impl IntoResponse> {
     let cat = catalog_of(&state).ok_or_else(Error::not_found)?;
-    let (bytes, kind) = cat.media(&q.path).await.map_err(|_| Error::not_found())?;
+    let (bytes, kind) = cat.media(&q.path).await.map_err(catalog_error)?;
     let mut h = HeaderMap::new();
     h.insert(header::CONTENT_TYPE, HeaderValue::from_static(kind));
     h.insert(
@@ -990,7 +1017,8 @@ pub async fn media(
     );
     h.insert(
         header::CACHE_CONTROL,
-        HeaderValue::from_static("private, max-age=3600"),
+        // Its path holds the version of the app: another picture has another path.
+        HeaderValue::from_static("private, max-age=604800, immutable"),
     );
     h.insert(
         header::CONTENT_SECURITY_POLICY,

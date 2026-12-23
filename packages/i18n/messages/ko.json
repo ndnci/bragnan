@@ -2460,7 +2460,37 @@
       },
       "instance": {
         "strain": "서버에 부하가 있습니다",
-        "sandbox_off": "코드 샌드박스가 꺼져 있습니다"
+        "sandbox_off": "코드 샌드박스가 꺼져 있습니다",
+        "update": "Bragnan 업데이트",
+        "slow_request": "느린 요청",
+        "feature_request": "요청된 기능",
+        "feature_settled": "기능 요청",
+        "domain_failing": "도메인 문제"
+      },
+      "apps": {
+        "request": "요청된 앱 또는 스킬",
+        "request_settled": "앱 또는 스킬 요청",
+        "publication_settled": "카탈로그 결정"
+      },
+      "app": {
+        "notification": "앱에서 온 메시지"
+      },
+      "registry": {
+        "submission": "검토할 앱",
+        "decision": "앱에 대한 결정"
+      },
+      "skill": {
+        "learned": "스킬 학습됨"
+      },
+      "run": {
+        "limit": "한도에 도달한 요청",
+        "stopped_by_admin": "관리자에 의해 중단된 요청"
+      },
+      "training": {
+        "finished": "학습 완료"
+      },
+      "subject": {
+        "digest": "일일 요약"
       }
     },
     "allRead": "모두 읽었습니다.",
@@ -4384,6 +4414,7 @@
           "embed": "기억 인덱싱",
           "python_runtime": "앱을 위한 Python 준비",
           "kit": "과학 키트 설치",
+          "publications": "카탈로그에 전송된 앱과 스킬이 수락되었는지 묻고 있습니다",
           "other": "기타"
         }
       }
@@ -4767,7 +4798,11 @@
       "in_reviewWhy": "카탈로그 검토자가 이 버전을 검토 중입니다. 결정이 나면 알림을 받게 됩니다."
     },
     "page": {
+      "title": "앱",
       "gone": "이 앱을 더 이상 사용할 수 없습니다.",
+      "failed": "이 페이지를 로드할 수 없습니다",
+      "localOnly": "이 인스턴스에 있는 앱의 내용을 보고 있습니다. 최신 버전은 카탈로그에 있습니다: 잠시 후 이 페이지를 다시 열어주세요.",
+      "pictureMissing": "이 사진이 로드되지 않았습니다. 잠시 후 페이지를 다시 열어주세요.",
       "tabs": {
         "about": "정보",
         "screenshotsCount": "스크린샷 ({count})",
@@ -10380,6 +10415,7 @@
       "agent_research": "심층 조사",
       "agent_run": "요청",
       "agent_import_digest": "가져오기 읽는 중",
+      "apps_publications_check": "카탈로그에 결정 사항을 묻고 있습니다",
       "apps_python_runtime": "앱용 Python 준비 중",
       "apps_review": "앱 보안 검토",
       "automations_tick": "예약된 자동화 시작",

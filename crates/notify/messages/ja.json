@@ -38,6 +38,8 @@
   "published_title": "{app} {version}が公開されました",
   "published_body": "アプリがレジストリインデックスに登録されました。このレジストリを参照するインスタンスは、アプリを追加できるようになります。",
   "rejected_title": "{app} {version}は公開されませんでした",
+  "catalog_accepted_body": "カタログのレビューに合格しました。これでインストールが可能です。",
+  "catalog_refused_body": "カタログのレビュアーからの指摘: “{reason}” 修正してから再度送信してください。",
   "unpublished_title": "{app} {version}がレジストリから削除されました",
   "app_request_title": "{name}が{app}をリクエストしています",
   "app_request_body": "「アプリ」からインストールしてください。アプリのカードにリクエストが表示されます。",

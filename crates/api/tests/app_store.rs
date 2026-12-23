@@ -836,6 +836,17 @@ async fn a_draft_is_published_to_the_catalog_only_when_confirmed() {
         card(&store(&i, &i.bob, "").await, "org.example.tally")["actions"],
         json!(["publish"])
     );
+    // They are told too, in their language, with the reason.
+    let told: Vec<(String, String)> = sqlx::query_as(
+        "SELECT title, body FROM notifications WHERE user_id = $1 AND kind = 'apps.publication_settled'",
+    )
+    .bind(bob.user_id)
+    .fetch_all(i.db.system())
+    .await
+    .unwrap();
+    assert_eq!(told.len(), 1, "{told:?}");
+    assert!(told[0].0.contains("Tally 1.0.0 n'a pas été"), "{told:?}");
+    assert!(told[0].1.contains("Add a screenshot of the counter."), "{told:?}");
     let (_, ada_sees) = call(&i.app, get("/api/v1/apps/publications", &i.ada)).await;
     assert_eq!(ada_sees, json!([]));
 
@@ -897,4 +908,151 @@ async fn a_draft_is_published_to_the_catalog_only_when_confirmed() {
         (s, field_code(&v).as_str()),
         (StatusCode::UNPROCESSABLE_ENTITY, "publishing_off")
     );
+}
+
+#[tokio::test]
+async fn a_catalog_that_does_not_answer_is_not_an_app_that_is_gone() {
+    let key = bragnan_apps::package::generate_key().unwrap().0;
+    let fake = FakeRegistry::start(vec![package("org.example.lists", "1.0.0", ">=0.1", &key)]).await;
+    let i = instance(&fake).await;
+    let uri = "/api/v1/apps/store/org.example.lists";
+
+    fake.down_for(2);
+    let (s, v) = call(&i.app, get(uri, &i.ada)).await;
+    assert_eq!(
+        (s, field_code(&v).as_str()),
+        (StatusCode::SERVICE_UNAVAILABLE, "catalog_unreachable"),
+        "{v}"
+    );
+    let (s, v) = call(&i.app, get("/api/v1/apps/store/org.example.none", &i.ada)).await;
+    assert_eq!(s, StatusCode::NOT_FOUND, "{v}");
+
+    let found = page(&i, &i.ada, "org.example.lists").await;
+    assert_eq!(found["catalog_error"], Value::Null);
+    let shot = "/api/v1/apps/store/media?path=v1/apps/org.example.lists/media/1.0.0/screenshots/list.png";
+    fake.down_for(2);
+    let (s, v) = call(&i.app, get(shot, &i.ada)).await;
+    assert_eq!(s, StatusCode::SERVICE_UNAVAILABLE, "{v}");
+    let (s, _) = call(&i.app, get(shot, &i.ada)).await;
+    assert_eq!(s, StatusCode::OK);
+
+    // Once the instance has it, its page needs no catalog; it says that it could not be read.
+    let (s, v) = install(&i, &i.ada, "org.example.lists").await;
+    assert!(s.is_success(), "{v}");
+    fake.down_for(2);
+    let mine = page(&i, &i.ada, "org.example.lists").await;
+    assert_eq!(mine["catalog_error"], "unreachable");
+}
+
+#[tokio::test]
+async fn authors_are_told_of_a_decision_and_a_silent_catalog_is_left_alone() {
+    use bragnan_apps::{
+        market::check_publications,
+        remote::{Catalog, InstanceSigner},
+    };
+    let fake = FakeRegistry::start(vec![]).await;
+    let i = instance(&fake).await;
+    let bob = scope_of(&i.db, "bob@example.test").await;
+    let source = bragnan_core::config::RegistrySource {
+        url: fake.url.clone(),
+        public_key: fake.public_key.clone(),
+    };
+    let catalog = || Catalog {
+        source: &source,
+        production: false,
+    };
+    let envelope = bragnan_vault::Envelope::new(Arc::new(bragnan_vault::Keyring::from_key(1, [8u8; 32])));
+    let identity = bragnan_identity::pairing::identity(&i.db, &envelope)
+        .await
+        .unwrap();
+    let sign = |m: &[u8]| identity.sign(m);
+    let signer = InstanceSigner {
+        public_key: identity.public_key(),
+        sign: &sign,
+    };
+    let key = bragnan_apps::package::generate_key().unwrap().0;
+    let mut remote = Vec::new();
+    for id in ["org.example.first", "org.example.second"] {
+        let p = catalog()
+            .publish(&signer, &package(id, "1.0.0", ">=0.1", &key), "", None)
+            .await
+            .unwrap();
+        sqlx::query(
+            "INSERT INTO app_publications (id, tenant_id, user_id, app_id, version, registry, remote_id, status)
+             VALUES (gen_random_uuid(), $1, $2, $3, '1.0.0', $4, $5, 'pending')",
+        )
+        .bind(bob.tenant_id)
+        .bind(bob.user_id)
+        .bind(id)
+        .bind(&source.url)
+        .bind(&p.id)
+        .execute(i.db.system())
+        .await
+        .unwrap();
+        remote.push(p.id);
+    }
+    let later = || async {
+        sqlx::query("UPDATE app_publications SET checked_at = now() - interval '6 minutes'")
+            .execute(i.db.system())
+            .await
+            .unwrap();
+    };
+    let told = || async {
+        sqlx::query_scalar::<_, String>(
+            "SELECT title FROM notifications WHERE user_id = $1 AND kind = 'apps.publication_settled'
+             ORDER BY created_at",
+        )
+        .bind(bob.user_id)
+        .fetch_all(i.db.system())
+        .await
+        .unwrap()
+    };
+
+    // Just sent: not asked yet. Later, asked, and nothing to say while nobody decided.
+    fake.take_seen();
+    assert_eq!(check_publications(&i.db, catalog(), &signer).await.unwrap(), 0);
+    assert!(fake.take_seen().is_empty());
+    later().await;
+    assert_eq!(check_publications(&i.db, catalog(), &signer).await.unwrap(), 0);
+    assert_eq!(fake.take_seen().len(), 2);
+    assert!(told().await.is_empty());
+
+    // Accepted: told once, however often it is looked at.
+    fake.decide(&remote[0], true, None);
+    later().await;
+    assert_eq!(check_publications(&i.db, catalog(), &signer).await.unwrap(), 1);
+    later().await;
+    assert_eq!(check_publications(&i.db, catalog(), &signer).await.unwrap(), 0);
+    let titles = told().await;
+    assert_eq!(titles.len(), 1, "{titles:?}");
+    assert!(titles[0].contains("org.example.first 1.0.0"), "{titles:?}");
+
+    // A catalog that never answers: a limited number of looks, one publication and two requests each,
+    // then none at all, even long after.
+    fake.take_seen();
+    fake.down_for(usize::MAX);
+    let mut looks = 0;
+    for _ in 0..30 {
+        later().await;
+        sqlx::query("UPDATE tries SET next_at = now() - interval '1 second' WHERE next_at IS NOT NULL")
+            .execute(i.db.system())
+            .await
+            .unwrap();
+        check_publications(&i.db, catalog(), &signer).await.unwrap();
+        looks += usize::from(!fake.take_seen().is_empty());
+    }
+    assert_eq!(looks, 9);
+    let stopped = bragnan_db::tries::stopped(i.db.system()).await.unwrap();
+    assert_eq!(
+        stopped.iter().map(|t| t.kind.as_str()).collect::<Vec<_>>(),
+        ["publications"]
+    );
+
+    // An administrator tries again from Health: it goes on where it was.
+    fake.down_for(0);
+    fake.decide(&remote[1], false, Some("No README."));
+    bragnan_db::tries::forget_all(i.db.system()).await.unwrap();
+    later().await;
+    assert_eq!(check_publications(&i.db, catalog(), &signer).await.unwrap(), 1);
+    assert_eq!(told().await.len(), 2);
 }
