@@ -2440,7 +2440,8 @@
         "budget": "Budget dell'automazione raggiunto",
         "approval": "Programma da approvare",
         "wake_limit": "Automazione: limite di risvegli raggiunto",
-        "result": "Risultato dell'automazione"
+        "result": "Risultato dell'automazione",
+        "paused": "Automazione in pausa"
       },
       "file": {
         "quarantined": "File in quarantena"
@@ -2456,6 +2457,10 @@
         "assigned": "Assegnato su GitHub",
         "mentioned": "Menzionato su GitHub",
         "installation_removed": "Accesso a GitHub rimosso"
+      },
+      "instance": {
+        "strain": "Il server è sotto stress",
+        "sandbox_off": "Il sandbox del codice è disattivato"
       }
     },
     "allRead": "Hai letto tutto.",
@@ -4315,7 +4320,11 @@
         "ok": "Il codice viene eseguito in una sandbox gVisor, senza rete.",
         "container": "Il codice viene eseguito in container standard senza gVisor, perché BRAGNAN_SANDBOX_RUNTIME=runc lo indica. Condividono il kernel dell'host: installa gVisor (install.sh install --sandbox) e rimuovi quella riga.",
         "engine": "Il controller della sandbox risponde, ma il suo motore di container no. Nessun codice può essere eseguito finché non risponde.",
-        "stuck": "Il controller della sandbox risponde, ma al suo interno non parte nulla: l'assistente non può eseguire codice né aprire pagine nel browser. Il log del servizio sandbox spiega il motivo; spesso è gVisor o memoria insufficiente. Bragnan riprova automaticamente ogni pochi minuti.",
+        "stuck": "Il controller della sandbox risponde, ma al suo interno non viene avviato nulla: l'assistente non può eseguire alcun codice né aprire alcuna pagina nel suo browser. Il log del servizio sandbox spiega il motivo.",
+        "refused": "Il motore dei contenitori rifiuta di avviare qualsiasi cosa nel sandbox, quindi Bragnan lo ha disattivato per risparmiare il server: l'assistente non può eseguire codice né aprire pagine nel suo browser. Il motivo più comune è un gVisor troppo vecchio o danneggiato. Installane una versione recente (install.sh update lo fa e dimostra che funziona), poi riprova qui.",
+        "silent": "Il motore dei contenitori non ha avviato il programma del sandbox in tempo, quindi Bragnan ha disattivato il sandbox per risparmiare il server: l'assistente non può eseguire codice né aprire pagine nel suo browser. Il server è spesso troppo occupato o a corto di memoria. Risolvi il problema, poi riprova qui.",
+        "image": "L'immagine del sandbox non può essere scaricata, quindi il sandbox è disattivato: l'assistente non può eseguire codice né aprire pagine nel suo browser. Controlla l'accesso a Internet del server e lo spazio libero su disco, poi riprova qui.",
+        "no_gvisor": "Il sandbox necessita di gVisor, ma il motore dei contenitori non ne ha, quindi il sandbox è disattivato: l'assistente non può eseguire codice né aprire pagine nel suo browser. Installa gVisor (install.sh update lo fa e dimostra che funziona), poi riprova qui.",
         "unreachable": "Il controller della sandbox non risponde al suo indirizzo. Nessun codice può essere eseguito finché non risponde.",
         "off": "Nessuna sandbox del codice è configurata; l’assistente non può eseguire codice.",
         "browser": "Gli strumenti del browser sono attivi, ma il controller della sandbox non ha un browser: imposta BRAGNAN_SANDBOX_BROWSER_IMAGE nel servizio sandbox.",
@@ -4324,7 +4333,8 @@
       "single_sign_on": {
         "title": "Accesso unico",
         "ok": "L'accesso con {name} è configurato.",
-        "off": "L'accesso con un provider di identità non è configurato."
+        "off": "L'accesso con un provider di identità non è configurato.",
+        "action": "Configura l'accesso unico"
       },
       "updates": {
         "title": "Aggiornamenti",
@@ -4353,8 +4363,39 @@
         "unfit": "Questo server è troppo piccolo per alcuni modelli installati ({unfit}). Scegli modelli più piccoli.",
         "action": "Apri i modelli locali",
         "actionOff": "Vedi cosa può funzionare qui"
+      },
+      "host": {
+        "title": "Il server",
+        "ok": "Il server ha spazio: un carico di {load, number} su {cores, plural, one {# processore} other {# processori}}, {memory_free, number}% di memoria libera.",
+        "load": "Il server ha molto più lavoro di quanto possa gestire: un carico di {load, number} su {cores, plural, one {# processore} other {# processori}}. Tutto diventa lento. Bragnan non può vedere quali programmi sono responsabili: il comando top sul server li elenca, inclusi quelli di altri software e quelli lasciati da un motore di contenitori.",
+        "memory": "Il server è quasi senza memoria: {memory_free, number}% è libera e i programmi aspettano. Linux potrebbe fermarne alcuni. Bragnan non può vedere quali programmi la usano: il comando top sul server li elenca.",
+        "worker": "Il worker in background di Bragnan è vicino al suo limite di memoria e Linux lo ferma quando lo raggiunge. Il log del servizio worker dice cosa stava facendo. Un modello più piccolo per la ricerca nella memoria, o più memoria per il worker, aiuta.",
+        "waits": "Il lavoro opzionale di Bragnan attende che il server sia di nuovo in salute per qualche minuto: indicizzazione, importazioni, apprendimento e simili. Le richieste, i promemoria e le automazioni continuano.",
+        "unknown": "Bragnan non ha potuto leggere quanto è occupato questo server. Non viene considerato OK."
+      },
+      "given_up": {
+        "title": "Abbandonato per ora",
+        "ok": "Niente: tutto ciò che Bragnan ha riprovato alla fine ha funzionato.",
+        "warning": "{count, plural, one {Bragnan ha provato questo diverse volte, poi si è fermato, per risparmiare il server e i servizi che interroga. Verrà riprovato quando lo chiedi, o con una nuova versione.} other {Bragnan ha provato questi diverse volte, poi si è fermato, per risparmiare il server e i servizi che interroga. Verranno riprovati quando lo chiedi, o con una nuova versione.}}",
+        "unknown": "Bragnan non ha potuto verificarlo. Non viene considerato OK.",
+        "item": "{what}: {tries, plural, one {# tentativo} other {# tentativi}} da {since}.",
+        "kinds": {
+          "mail": "Lettura di una casella di posta",
+          "embed": "Indicizzazione della memoria di qualcuno",
+          "python_runtime": "Preparazione di Python per le app",
+          "kit": "Installazione di un kit scientifico",
+          "other": "Qualcos'altro"
+        }
       }
-    }
+    },
+    "engineSays": "Cosa ha risposto il motore",
+    "leftRunning": "{count, plural, one {# programma del sandbox è ancora in esecuzione sul server e il motore dei contenitori non lo riconosce più.} other {# programmi del sandbox sono ancora in esecuzione sul server e il motore dei contenitori non li riconosce più.}} Solo un riavvio del server li rimuove con certezza.",
+    "nextTry": "Bragnan riprova ancora una volta alle {time}.",
+    "noNextTry": "Bragnan non riprova da solo, a meno che il motore dei contenitori non cambi o venga riavviato.",
+    "retry": "Riprova ora",
+    "retryWorked": "I programmi si avviano di nuovo nel sandbox.",
+    "retryFailed": "Ancora nulla si avvia nel sandbox.",
+    "retryAsked": "Bragnan riprova entro pochi minuti."
   },
   "stats": {
     "period": "Periodo",

@@ -20,23 +20,26 @@ const MAX_VIEWS = 3;
  * Markdown written by others (an answer, an app's README, its changelog) as React elements, never
  * HTML: the tree comes from `@bragnan/client`, which the phone reads too. `wrapped`: the lines of
  * the source were wrapped by hand, so a line break in a paragraph is a space. `views`: an answer of the assistant, whose
- * blocks named `view:…` are drawn (ADR-0093).
+ * blocks named `view:…` are drawn (ADR-0093). `writing`: more of it comes, so that a block left open is
+ * waited for; an answer that was cut shows what was written.
  */
 export function Markdown({
   source,
   className,
   wrapped = false,
   views = false,
+  writing = false,
 }: {
   source: string;
   className?: string;
   wrapped?: boolean;
   views?: boolean;
+  writing?: boolean;
 }) {
   const inside = useContext(Views);
   const blocks = useMemo(
-    () => parseMarkdown(source, { breaks: !wrapped, app: views }),
-    [source, wrapped, views],
+    () => parseMarkdown(source, { breaks: !wrapped, app: views, whole: !writing }),
+    [source, wrapped, views, writing],
   );
   return (
     <Views.Provider value={views ? (inside ?? -1) + 1 : null}>

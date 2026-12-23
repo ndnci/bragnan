@@ -493,8 +493,14 @@ async fn fake_clamd(reply: &'static str) -> String {
                 return;
             };
             tokio::spawn(async move {
-                let mut cmd = [0u8; 10];
+                let mut cmd = [0u8; 6];
                 s.read_exact(&mut cmd).await.unwrap();
+                if &cmd == b"zPING\0" {
+                    s.write_all(b"PONG\0").await.unwrap();
+                    return;
+                }
+                // The rest of `zINSTREAM`.
+                s.read_exact(&mut [0u8; 4]).await.unwrap();
                 loop {
                     let mut len = [0u8; 4];
                     s.read_exact(&mut len).await.unwrap();

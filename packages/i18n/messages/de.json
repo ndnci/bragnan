@@ -2440,7 +2440,8 @@
         "budget": "Automationsbudget erreicht",
         "approval": "Programm zur Freigabe",
         "wake_limit": "Automation: Weck-Limit erreicht",
-        "result": "Ergebnis der Automatisierung"
+        "result": "Ergebnis der Automatisierung",
+        "paused": "Automatisierung pausiert"
       },
       "file": {
         "quarantined": "Datei in Quarantäne"
@@ -2456,6 +2457,10 @@
         "assigned": "Auf GitHub zugewiesen",
         "mentioned": "Auf GitHub erwähnt",
         "installation_removed": "GitHub-Zugriff entfernt"
+      },
+      "instance": {
+        "strain": "Der Server leidet",
+        "sandbox_off": "Die Code-Sandbox ist ausgeschaltet"
       }
     },
     "allRead": "Du hast alles gelesen.",
@@ -4315,7 +4320,11 @@
         "ok": "Code läuft in einer gVisor-Sandbox, ohne Netzwerk.",
         "container": "Code läuft in Standard-Containern ohne gVisor, weil BRAGNAN_SANDBOX_RUNTIME=runc es so festlegt. Sie teilen den Kernel des Hosts: Installieren Sie gVisor (install.sh install --sandbox) und entfernen Sie diese Zeile.",
         "engine": "Der Sandbox-Controller antwortet, seine Container-Engine aber nicht. Bis dahin kann kein Code laufen.",
-        "stuck": "Der Sandbox-Controller antwortet, aber es startet nichts darin: Der Assistent kann keinen Code ausführen und keine Seite im Browser öffnen. Das Protokoll des Sandbox-Dienstes erklärt, warum; oft liegt es an gVisor oder zu wenig Speicher. Bragnan versucht es alle paar Minuten von selbst erneut.",
+        "stuck": "Der Sandbox-Controller antwortet, aber es startet nichts darin: Der Assistent kann keinen Code ausführen und keine Seite in seinem Browser öffnen. Das Protokoll des Sandbox-Dienstes sagt, warum.",
+        "refused": "Die Container-Engine weigert sich, etwas in der Sandbox zu starten, daher hat Bragnan sie ausgeschaltet, um den Server zu schonen: Der Assistent kann keinen Code ausführen und keine Seite in seinem Browser öffnen. Der übliche Grund ist ein zu altes oder beschädigtes gVisor. Installiere ein aktuelles (install.sh update erledigt das und beweist, dass es funktioniert), und versuche es dann hier erneut.",
+        "silent": "Die Container-Engine hat das Programm der Sandbox nicht rechtzeitig gestartet, daher hat Bragnan die Sandbox ausgeschaltet, um den Server zu schonen: Der Assistent kann keinen Code ausführen und keine Seite in seinem Browser öffnen. Der Server ist oft zu ausgelastet oder hat zu wenig Arbeitsspeicher. Kümmere dich darum und versuche es dann hier erneut.",
+        "image": "Das Image der Sandbox konnte nicht heruntergeladen werden, daher ist die Sandbox ausgeschaltet: Der Assistent kann keinen Code ausführen und keine Seite in seinem Browser öffnen. Überprüfe den Internetzugang des Servers und den freien Speicherplatz und versuche es dann hier erneut.",
+        "no_gvisor": "Die Sandbox benötigt gVisor, und die Container-Engine hat keins, daher ist die Sandbox ausgeschaltet: Der Assistent kann keinen Code ausführen und keine Seite in seinem Browser öffnen. Installiere gVisor (install.sh update erledigt das und beweist, dass es funktioniert), und versuche es dann hier erneut.",
         "unreachable": "Der Sandbox-Controller antwortet nicht unter seiner Adresse. Bis dahin kann kein Code laufen.",
         "off": "Keine Code-Sandbox eingerichtet; der Assistent kann keinen Code ausführen.",
         "browser": "Die Browser-Werkzeuge sind an, aber der Sandbox-Controller hat keinen Browser: Setze BRAGNAN_SANDBOX_BROWSER_IMAGE beim Sandbox-Dienst.",
@@ -4324,7 +4333,8 @@
       "single_sign_on": {
         "title": "Single Sign-on",
         "ok": "Die Anmeldung mit {name} ist eingerichtet.",
-        "off": "Die Anmeldung über einen Identitätsanbieter ist nicht eingerichtet."
+        "off": "Die Anmeldung über einen Identitätsanbieter ist nicht eingerichtet.",
+        "action": "Single Sign-On einrichten"
       },
       "updates": {
         "title": "Updates",
@@ -4353,8 +4363,39 @@
         "unfit": "Dieser Server ist für einige installierte Modelle zu klein ({unfit}). Wählen Sie kleinere aus.",
         "action": "Lokale Modelle öffnen",
         "actionOff": "Anzeigen, was hier laufen kann"
+      },
+      "host": {
+        "title": "Der Server",
+        "ok": "Der Server hat Kapazitäten: eine Last von {load, number} auf {cores, plural, one {# Prozessor} other {# Prozessoren}}, {memory_free, number}% des Arbeitsspeichers frei.",
+        "load": "Der Server hat weit mehr Arbeit, als er bewältigen kann: eine Last von {load, number} auf {cores, plural, one {# Prozessor} other {# Prozessoren}}. Alles darauf wird langsam. Bragnan kann nicht sehen, welche Programme dafür verantwortlich sind: Der Befehl top auf dem Server listet sie auf, einschließlich derer anderer Software und derer, die eine Container-Engine zurückgelassen hat.",
+        "memory": "Der Server hat fast keinen Arbeitsspeicher mehr: {memory_free, number}% sind frei, und Programme warten darauf. Linux könnte einige von ihnen beenden. Bragnan kann nicht sehen, welche Programme ihn nutzen: Der Befehl top auf dem Server listet sie auf.",
+        "worker": "Bragnans Hintergrundarbeiter ist nahe an seinem eigenen Speicherlimit, und Linux beendet ihn, wenn er es erreicht. Das Protokoll des Worker-Dienstes sagt, was er gerade tat. Ein kleineres Modell für die Speichersuche oder mehr Speicher für den Worker hilft.",
+        "waits": "Bragnans eigene optionale Arbeiten warten, bis es dem Server für einige Minuten wieder gut geht: Indizierung, Importe, Lernen und dergleichen. Anfragen, Erinnerungen und Automatisierungen laufen weiter.",
+        "unknown": "Bragnan konnte nicht auslesen, wie ausgelastet dieser Server ist. Es wird nicht als OK gewertet."
+      },
+      "given_up": {
+        "title": "Vorerst aufgegeben",
+        "ok": "Nichts: Alles, was Bragnan erneut versuchte, funktionierte schließlich.",
+        "warning": "{count, plural, one {Bragnan hat dies mehrmals versucht und dann aufgehört, um den Server und die Dienste, die er anfragt, zu schonen. Es wird erneut versucht, wenn du danach fragst, oder mit einer neuen Version.} other {Bragnan hat diese mehrmals versucht und dann aufgehört, um den Server und die Dienste, die er anfragt, zu schonen. Sie werden erneut versucht, wenn du danach fragst, oder mit einer neuen Version.}}",
+        "unknown": "Bragnan konnte dies nicht überprüfen. Es wird nicht als OK gewertet.",
+        "item": "{what}: {tries, plural, one {# Versuch} other {# Versuche}} seit {since}.",
+        "kinds": {
+          "mail": "Ein Postfach lesen",
+          "embed": "Jemandes Gedächtnis indizieren",
+          "python_runtime": "Python für die Apps vorbereiten",
+          "kit": "Ein Wissenschaftskit installieren",
+          "other": "Etwas anderes"
+        }
       }
-    }
+    },
+    "engineSays": "Was die Engine antwortete",
+    "leftRunning": "{count, plural, one {# Programm der Sandbox läuft noch auf dem Server, und die Container-Engine kennt es nicht mehr.} other {# Programme der Sandbox laufen noch auf dem Server, und die Container-Engine kennt sie nicht mehr.}} Nur ein Neustart des Servers entfernt sie sicher.",
+    "nextTry": "Bragnan versucht es um {time} noch einmal.",
+    "noNextTry": "Bragnan versucht es nicht von selbst erneut, es sei denn, die Container-Engine ändert sich oder startet neu.",
+    "retry": "Versuche es jetzt erneut",
+    "retryWorked": "Programme starten wieder in der Sandbox.",
+    "retryFailed": "Es startet immer noch nichts in der Sandbox.",
+    "retryAsked": "Bragnan versucht es innerhalb weniger Minuten erneut."
   },
   "stats": {
     "period": "Zeitraum",

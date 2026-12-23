@@ -20,6 +20,7 @@ import { statusColor } from "./status";
 import { useToolTitle } from "@/lib/tools";
 
 const NODE_WIDTH = 220;
+const NODE_HEIGHT = 56;
 const COLUMN = 260;
 const ROW = 92;
 
@@ -36,9 +37,10 @@ type StepNode = Node<StepData, "step">;
 function StepBox({ data }: NodeProps<StepNode>) {
   return (
     <div
-      className="flex flex-col gap-1 rounded-xl border bg-surface px-3 py-2 text-start shadow-sm"
+      className="flex flex-col justify-center gap-1 rounded-xl border bg-surface px-3 text-start shadow-sm"
       style={{
         width: NODE_WIDTH,
+        height: NODE_HEIGHT,
         borderColor: data.selected ? "var(--accent)" : "var(--line)",
         boxShadow: data.selected ? "0 0 0 2px var(--accent)" : undefined,
       }}
@@ -63,6 +65,19 @@ function StepBox({ data }: NodeProps<StepNode>) {
 
 const nodeTypes = { step: StepBox };
 
+/**
+ * Known without measuring: every render makes new nodes, and the canvas can lose the measure of the
+ * ones before it. A node without one stays hidden, and so do its edges.
+ */
+const SIZE = {
+  initialWidth: NODE_WIDTH,
+  initialHeight: NODE_HEIGHT,
+  handles: [
+    { type: "target" as const, position: Position.Top, x: NODE_WIDTH / 2, y: 0 },
+    { type: "source" as const, position: Position.Bottom, x: NODE_WIDTH / 2, y: NODE_HEIGHT },
+  ],
+};
+
 /** The run's steps as a map: the run down the first column, each helper in its own column. */
 export function RunMap({
   graph,
@@ -85,6 +100,7 @@ export function RunMap({
     return {
       id: n.id,
       type: "step",
+      ...SIZE,
       position: { x: n.column * COLUMN, y: n.row * ROW },
       data: {
         title: title(first?.tool, first?.title ?? "") || t(`kind.${first?.kind ?? "tool"}`),

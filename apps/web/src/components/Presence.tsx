@@ -483,7 +483,7 @@ export function Presence({ opening }: { opening?: string }) {
           className={`relative grid aspect-square shrink-0 place-items-center [container-type:inline-size] ${
             // The open menu needs the full circle: the reply makes room for it.
             run && !menuOpen
-              ? "w-[min(220px,40vw,26dvh)] max-sm:w-[min(150px,18dvh)] max-sm:[:has(>.hologram)+&]:w-[min(116px,14dvh)]"
+              ? "w-[min(220px,40vw,26dvh)] max-sm:w-[min(150px,18dvh)] max-sm:[:has(>.hologram)+&]:w-[min(116px,14dvh)] sm:[@media(max-height:760px)]:[:has(>.hologram)+&]:w-[20dvh]"
               : OPEN_SIZE
           }`}
         >

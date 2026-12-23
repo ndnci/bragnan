@@ -209,17 +209,13 @@ impl Kits {
         })
     }
 
-    /// The free space on the disk that holds the kits, without the size of each: with several kits,
-    /// measuring every folder takes many seconds.
+    /// The free space on the disk that holds the kits, as the engine says it: a screen asks for it every
+    /// few seconds, so no container is started for it.
     pub async fn free(&self, docker: &Docker, settings: &Settings) -> Result<Space, RunError> {
-        let w = workshop::ready(settings)?;
-        volume(docker).await?;
-        let mut spec = settings.kit_keeper_spec(w, &["kits"]);
-        spec["Entrypoint"] = json!(["/usr/bin/df"]);
-        spec["Cmd"] = json!(["-B1", "--output=avail", MOUNT]);
-        let out = keep(docker, &spec).await?;
-        let free_bytes = out.lines().last().and_then(|l| l.trim().parse().ok());
-        free_bytes
+        workshop::ready(settings)?;
+        docker
+            .free_bytes()
+            .await
             .map(|free_bytes| Space { free_bytes })
             .ok_or(RunError::Failed)
     }
@@ -363,7 +359,7 @@ async fn volume(docker: &Docker) -> Result<(), RunError> {
     docker
         .create_volume(VOLUME, &json!({ "bragnan.sandbox": "kits" }))
         .await
-        .map_err(workshop::failed("kits volume not created"))
+        .map_err(workshop::failed("workshop: kits volume not created"))
 }
 
 /// Runs a keeper to its end; returns what it wrote.

@@ -236,6 +236,22 @@ Pushing anything other than a work branch (`main`, tags, releases, packages) sti
 explicit request. Dependabot pull requests merge by themselves once the required checks
 pass (`dependabot-auto-merge.yml`).
 
+## Bragnan never exhausts its own server
+
+Bragnan once left hundreds of processes on a server by trying the same thing again without end (ADR-0127).
+**It never brings the server it runs on to its knees: it foresees what could, stops by itself, and says why.**
+
+- **No retry without an end.** Anything that starts again by itself after a failure (a loop, a sweep, a probe, a
+  job that puts itself back) goes through `bragnan_db::tries`: a limited number of tries, a delay that grows,
+  then nothing until something changes. A process that restarts is not a change. Heavy work calls `begin`
+  before it starts. A loop that needs no end says why in a comment: one light request, nothing started,
+  nothing left behind.
+- **Nothing exits to be started again**: a service whose part is missing stays up, with that part off and its reason.
+- **What is given up is seen**: in Health, with the exact reason, what to do, and a button to try again.
+- **Only what is needed runs on a server that suffers**: a new kind of job that can wait is in
+  `bragnan_queue::OPTIONAL_KINDS`.
+- **It is tested with something that always fails**: the test counts the tries and shows that they end.
+
 ## Security requirements (non-negotiable)
 
 - Deny-by-default policy engine for sensitive tools: they ask, unless the person or the instance decided

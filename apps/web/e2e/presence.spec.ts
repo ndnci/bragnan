@@ -139,14 +139,14 @@ test("pages carry a nonce-based Content-Security-Policy", async () => {
 test("setup assistant: simple steps, a model recommendation, advanced mode, then the guide", async () => {
   const wizard = page.getByRole("dialog", { name: "Set up your assistant" });
   await expect(wizard).toBeVisible();
-  await expect(wizard.getByRole("heading", { name: "Step 1 of 5 · Profile" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 1 of 6 · Profile" })).toBeVisible();
   await expect(wizard.getByText("nothing subscribes you to a paid service")).toBeVisible();
   await wizard.getByRole("button", { name: "Next" }).click();
   // The mode chosen on the page before is in place, and can be changed here.
-  await expect(wizard.getByRole("heading", { name: "Step 2 of 5 · Autonomy" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 2 of 6 · Autonomy" })).toBeVisible();
   await expect(wizard.getByText("Now: Careful")).toBeVisible();
   await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 3 of 5 · Models" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 3 of 6 · Models" })).toBeVisible();
   // The recommendation comes from this server's memory, shown to administrators.
   await expect(
     wizard.getByRole("region", { name: /fit on this server|A hosted service is recommended/ }),
@@ -157,16 +157,21 @@ test("setup assistant: simple steps, a model recommendation, advanced mode, then
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
   // Advanced mode adds voice, memory, limits, permissions, integrations, storage and network; the step stays.
   await wizard.getByText("Advanced", { exact: true }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 3 of 17 · Models" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 3 of 19 · Models" })).toBeVisible();
   await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 4 of 17 · Voice" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 4 of 19 · Search on the web" })).toBeVisible();
+  await wizard.getByRole("button", { name: "Next" }).click();
+  await expect(wizard.getByRole("heading", { name: "Step 5 of 19 · Memory search" })).toBeVisible();
+  await wizard.getByRole("button", { name: "Next" }).click();
+  await expect(wizard.getByRole("heading", { name: "Step 6 of 19 · Voice" })).toBeVisible();
   await expect(wizard.getByRole("radio", { name: "Your browser" })).toBeChecked();
-  await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 5 of 17 · Memory search" })).toBeVisible();
   await wizard.getByText("Simple", { exact: true }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 1 of 5 · Profile" })).toBeVisible();
-  for (let i = 0; i < 4; i++) await wizard.getByRole("button", { name: "Next" }).click();
-  await expect(wizard.getByRole("heading", { name: "Step 5 of 5 · Security" })).toBeVisible();
+  await expect(wizard.getByRole("heading", { name: "Step 1 of 6 · Profile" })).toBeVisible();
+  // Nobody chose a search service on this server yet: the simple mode asks too.
+  for (let i = 0; i < 3; i++) await wizard.getByRole("button", { name: "Next" }).click();
+  await expect(wizard.getByRole("heading", { name: "Step 4 of 6 · Search on the web" })).toBeVisible();
+  for (let i = 0; i < 2; i++) await wizard.getByRole("button", { name: "Next" }).click();
+  await expect(wizard.getByRole("heading", { name: "Step 6 of 6 · Security" })).toBeVisible();
   await wizard.getByRole("button", { name: "Finish" }).click();
   await expect(wizard).toHaveCount(0);
 });
@@ -473,7 +478,7 @@ test("helpers: around the sphere, in a window as a network or a table, and one s
   });
   await page.reload();
   const corona = page.getByTestId("helper-corona");
-  await expect(corona.getByRole("button", { name: /^Prices/ })).toBeVisible();
+  await expect(corona.getByRole("button", { name: /^Helper 1 · Prices/ })).toBeVisible();
   await page.screenshot({ path: "e2e/.results/helpers.png" });
 
   await page.goto(`/requests/${id}/helpers`);
@@ -482,25 +487,33 @@ test("helpers: around the sphere, in a window as a network or a table, and one s
   await window.getByText("Table", { exact: true }).click();
   const table = window.getByTestId("helpers-table");
   await expect(table).toContainText("Reviews");
-  await table.getByRole("button", { name: "Stop: Prices" }).click();
+  await table.getByRole("button", { name: "Stop: Helper 1 · Prices" }).click();
   await confirmWith("Stop this helper");
   await expect.poll(() => stopped).toEqual(["POST"]);
-  await expect(table.getByRole("button", { name: "Stop: Prices" })).toBeDisabled();
+  await expect(table.getByRole("button", { name: "Stop: Helper 1 · Prices" })).toBeDisabled();
   await page.screenshot({ path: "e2e/.results/helpers-table.png" });
   await page.unrouteAll({ behavior: "ignoreErrors" });
   await page.goto("/");
 });
 
 test("server activity: what the machine uses, what it works on, and nothing of what is in it", async () => {
-  await send("A very private question about my health");
-  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+  // A question that waits for its answer is closed one day: that work is planned.
+  const task = await newTask("Appointment");
+  await page.goto("/");
+  await send(`A very private question about my health [[tool:delete_task {"id":"${task}"}]]`);
+  const card = page.getByTestId("approval-card");
+  await expect(card).toBeVisible({ timeout: 30_000 });
+  const asked = page.url();
   await page.goto("/admin/work");
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByRole("heading", { name: "Work in progress" })).toBeVisible();
-  // Something is always planned: the work that comes back by itself.
-  await expect(dialog.getByTestId("server-work-table").getByRole("row").nth(1)).toBeVisible();
+  const planned = dialog.getByTestId("server-work-table").getByRole("row", { name: /Closing a question/ });
+  await expect(planned).toContainText("Ada Lovelace");
   await expect(dialog).not.toContainText("very private question");
   await page.screenshot({ path: "e2e/.results/server-work.png" });
+  await page.goto(asked);
+  await card.getByRole("button", { name: "Refuse", exact: true }).click();
+  await expect(card).toHaveCount(0);
   await page.goto("/");
 });
 
@@ -556,26 +569,36 @@ test("answers: quantities of cards change the total and the page, and nothing mo
   await page.goto("/");
   await page
     .getByRole("textbox", { name: "Message Bragnan" })
-    .fill(`Here it is:\n\n${block("cards", cards)}\n\n${block("document", sheet)}\n`);
+    .fill(`[[say]] Here it is:\n\n${block("cards", cards)}\n\n${block("document", sheet)}\n`);
   await page.getByRole("button", { name: "Send", exact: true }).click();
   const reply = page.getByTestId("agent-reply").last();
   await expect(reply.getByRole("group", { name: "How many: Milk" })).toBeVisible();
   await expect(reply.getByText("€12.80")).toBeVisible();
+  await expect(reply.locator(".view-page")).toContainText("€10.80");
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible();
   // An address nobody gave the assistant is never fetched: a letter keeps the place of the picture.
-  await expect(reply.locator(".view-card-picture").first()).toHaveText("M");
+  // It is asked for once in view only.
+  const picture = reply.locator(".view-card-picture").first();
+  await picture.scrollIntoViewIfNeeded();
+  await expect(picture).toHaveText("M");
+  // From the corner of the answer: a click may scroll.
   const places = () =>
-    reply.evaluate((el) =>
-      [...el.querySelectorAll("button, .view-cards > li, .view-page, th")].map((e) => {
+    reply.evaluate((el) => {
+      const from = el.getBoundingClientRect();
+      return [...el.querySelectorAll("button, .view-cards > li, .view-page, th")].flatMap((e) => {
         const { x, y, width, height } = e.getBoundingClientRect();
-        return [x, y, width, height].map((n) => Math.round(n));
-      }),
-    );
+        return [x - from.x, y - from.y, width, height];
+      });
+    });
   const before = await places();
   await reply.getByRole("button", { name: "One more: Milk" }).click();
   await reply.getByRole("button", { name: "One more: Flour" }).click();
   await expect(reply.getByText("€15", { exact: true })).toBeVisible();
   await expect(reply.locator(".view-page")).toContainText("€12");
-  expect(await places()).toEqual(before);
+  const after = await places();
+  expect(after).toHaveLength(before.length);
+  // Scrolling leaves parts of a pixel.
+  expect(Math.max(...after.map((n, i) => Math.abs(n - before[i]!)))).toBeLessThanOrEqual(1);
   await reply.getByRole("button", { name: "Send my choice" }).click();
   await expect(page.getByTestId("agent-reply").last()).toContainText("10 × Milk");
 });
@@ -3570,6 +3593,9 @@ test("health: checks with their status, a guided action and a redacted diagnosti
   await expect(dialog.getByTestId("health-backups")).toHaveAttribute("data-status", "warning");
   await expect(dialog.getByTestId("health-backups")).toContainText("No backup has been made yet.");
   await expect(dialog.getByTestId("health-own_sign_in")).toBeVisible();
+  // The server itself, and nothing that Bragnan stopped trying (ADR-0127).
+  await expect(dialog.getByTestId("health-host")).toContainText("processor");
+  await expect(dialog.getByTestId("health-given_up")).toHaveAttribute("data-status", "ok");
   await page.screenshot({ path: "e2e/.results/health.png" });
 
   const results = await (await still()).include('[role="dialog"]').analyze();
@@ -3588,7 +3614,7 @@ test("health: checks with their status, a guided action and a redacted diagnosti
 
   // A check that needs a fix opens the page that fixes it.
   await dialog.getByTestId("health-backups").getByRole("button", { name: "Open backups" }).click();
-  await expect(page.getByRole("dialog").getByRole("tab", { name: "Server" })).toHaveAttribute(
+  await expect(page.getByRole("dialog").getByRole("tab", { name: "Server", exact: true })).toHaveAttribute(
     "aria-selected",
     "true",
   );
@@ -3691,7 +3717,7 @@ test("settings of the server: a service and a limit set in the app, used at once
 test("server: add the antivirus through the manager, back up, and keep a ClamAV address only when it answers", async () => {
   await openAccount("Administration");
   const dialog = page.getByRole("dialog");
-  await dialog.getByRole("tab", { name: "Server" }).click();
+  await dialog.getByRole("tab", { name: "Server", exact: true }).click();
   await expect(dialog.getByTestId("part-sandbox")).toContainText("Running");
   const antivirus = dialog.getByTestId("part-antivirus");
   await expect(antivirus).toContainText("3 GB");
@@ -3746,7 +3772,7 @@ test("server: without gVisor, the sandbox shows the whole command to run, with a
   await page.reload();
   await openAccount("Administration");
   const dialog = page.getByRole("dialog");
-  await dialog.getByRole("tab", { name: "Server" }).click();
+  await dialog.getByRole("tab", { name: "Server", exact: true }).click();
   const sandbox = dialog.getByTestId("part-sandbox");
   const command = "sudo /opt/bragnan/install.sh component add sandbox --install-deps";
   await expect(sandbox.getByText(command, { exact: true })).toBeVisible();
@@ -3755,7 +3781,7 @@ test("server: without gVisor, the sandbox shows the whole command to run, with a
   await sandbox.getByRole("button", { name: "Copy" }).click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(command);
   // How many backups are kept is this server's own number.
-  await expect(dialog.getByText("keeps the 5 latest ones")).toBeVisible();
+  await expect(dialog.getByText("Kept now: the last 5 backups, not older than 30 days.")).toBeVisible();
   await page.screenshot({ path: "e2e/.results/server-no-gvisor.png" });
   await page.unroute("**/api/v1/admin/server");
   await page.keyboard.press("Escape");
@@ -3968,7 +3994,7 @@ test("addresses: the domain and its DNS records, then an address, a temporary on
   // Administration: Relaynest (the stand-in) is there; the domain is set up with its provider.
   await openAccount("Administration");
   const dialog = page.getByRole("dialog");
-  await dialog.getByRole("tab", { name: "Server" }).click();
+  await dialog.getByRole("tab", { name: "Server", exact: true }).click();
   await expect(dialog.getByTestId("part-relaynest")).toContainText("1 GB");
   await dialog.getByRole("tab", { name: "Email domain" }).click();
   await dialog.getByRole("button", { name: "Set up the domain" }).click();
@@ -5645,6 +5671,7 @@ test("settings: sections, theme and language", async () => {
     "Email domain",
     "Outgoing email",
     "Server",
+    "Server activity",
     "File storage",
     "Limits and retention",
     "Network and trust",

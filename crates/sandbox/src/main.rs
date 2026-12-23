@@ -49,6 +49,7 @@ use std::sync::Arc;
 
 use bragnan_sandbox::docker::{Docker, valid_image};
 use bragnan_sandbox::fit::{self, Machine};
+use bragnan_sandbox::gate;
 use bragnan_sandbox::images::OnDemandImage;
 use bragnan_sandbox::runner::{self, Browser, Builds, Egress, Settings};
 use bragnan_sandbox::server::{Controller, router};
@@ -178,8 +179,12 @@ async fn start() -> Result<(), String> {
     let max_runs: usize = number("BRAGNAN_SANDBOX_MAX_RUNS", limits.runs, 1, 64)?;
     let has_gvisor = docker.has_runtime("runsc").await.map_err(|e| e.to_string())?;
     let runtime = match var("BRAGNAN_SANDBOX_RUNTIME").as_deref().unwrap_or("runsc") {
-        "runsc" if has_gvisor => Some("runsc".to_owned()),
-        "runsc" => return Err(NO_GVISOR.into()),
+        "runsc" => {
+            if !has_gvisor {
+                tracing::error!("{NO_GVISOR}");
+            }
+            Some("runsc".to_owned())
+        }
         "auto" => has_gvisor.then(|| "runsc".to_owned()),
         "runc" => None,
         other => return Err(format!("BRAGNAN_SANDBOX_RUNTIME: unknown value {other}")),
@@ -190,13 +195,10 @@ async fn start() -> Result<(), String> {
              host kernel. Install gVisor for stronger isolation (docs/operations/sandbox.md)."
         );
     }
-    if !docker.image_exists(&image).await.map_err(|e| e.to_string())? {
-        tracing::info!(%image, "pulling the sandbox runtime image");
-        docker
-            .pull(&image)
-            .await
-            .map_err(|e| format!("pulling {image}: {e}"))?;
-    }
+    // Without it or without gVisor, this controller stays up and says so: leaving would only have the
+    // engine start it again, for ever. Both are looked for when the engine is tried.
+    let incomplete = (runtime.is_some() && !has_gvisor)
+        || !docker.image_exists(&image).await.map_err(|e| e.to_string())?;
     let browser = match var("BRAGNAN_SANDBOX_BROWSER_IMAGE") {
         None => None,
         Some(image) => {
@@ -350,7 +352,15 @@ async fn start() -> Result<(), String> {
         .map_err(|e| format!("binding {bind}: {e}"))?;
     let trying = {
         let c = controller.clone();
-        tokio::spawn(async move { runner::keep_trying(&c.docker, &c.settings).await })
+        tokio::spawn(async move {
+            let first = async {
+                if !incomplete {
+                    tokio::time::sleep(gate::FIRST_LOOK).await;
+                }
+                c.docker.gate.first_look();
+            };
+            tokio::join!(first, gate::guard(&c.docker, &c.settings));
+        })
     };
     let served = axum::serve(
         listener,

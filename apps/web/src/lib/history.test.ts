@@ -61,6 +61,7 @@ describe("where the app is", () => {
       [{ kind: "app_draft", id: ID }, `/apps/drafts/${ID}`],
       [{ kind: "inbox_subject", id: ID }, `/inbox/${ID}`],
       [{ kind: "run", id: ID }, `/requests/${ID}`],
+      [{ kind: "health" }, "/health"],
     ] as const) {
       expect(openSubject(subject)).toBe(true);
       expect(route(), path).toEqual(at(path));

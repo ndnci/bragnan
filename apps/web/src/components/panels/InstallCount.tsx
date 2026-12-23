@@ -16,8 +16,7 @@ function Sent({ count }: { count: InstallCount }) {
     <div className="flex flex-col gap-1.5 text-sm">
       <p className="m-0">{t("sends")}</p>
       <pre
-        className="m-0 overflow-x-auto rounded-xl border border-line bg-surface px-3 py-2 text-xs"
-        tabIndex={0}
+        className="m-0 whitespace-pre-wrap break-all rounded-xl border border-line bg-surface px-3 py-2 text-xs"
         role="group"
         aria-label={t("sends")}
       >

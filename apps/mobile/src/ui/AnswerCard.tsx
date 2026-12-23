@@ -56,7 +56,7 @@ export function AnswerCard({
           )}
           {hasSteps && open && row}
           <AnswerValues id={id} ask={ask} asking={asking}>
-            <Markdown source={text} />
+            <Markdown source={text} writing={!done} />
           </AnswerValues>
         </Card>
       )}

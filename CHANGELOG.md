@@ -20,6 +20,8 @@ its Conventional Commits.
 - **Shown when it helps, without asking**: the assistant is told which situation calls for cards, a chart, steps or a map,
   and which for none.
 - Pictures of web pages are fetched once by your server, checked and kept with the request: your browser never calls the site.
+- An answer stopped in the middle of a view no longer says "Drawing…" for ever, and the map of a request's steps in **Activity**
+  is no longer empty at times.
 
 ### Topics
 - **Each request finds its topic by itself.** Ask about your car after your holidays, and it goes to the topic of your car, or
@@ -109,6 +111,19 @@ its Conventional Commits.
   rules) finds the one you want. It was one long list.
 - **When Bragnan keeps asking for addresses because nothing lets it search the web, the card says so** and takes you to the setting.
 - An answer for a limited time no longer erases your own "Ask" rule for that action when it ends.
+
+## 0.8.2 — 2026-12-23
+
+### Your server
+- **Bragnan no longer wears out the server it runs on.** With an old gVisor, such as the one in Ubuntu's packages, each program of the
+  code sandbox failed to start and left a process behind, and Bragnan tried again without end, until the server stopped answering.
+  Now it tries a few times, turns the sandbox off, shows the exact error in **Health** with what to do, and tells administrators once.
+  If this happened to you, see [When nothing starts](https://github.com/ndnci/bragnan/blob/main/docs/operations/sandbox.md#when-nothing-starts).
+- **Everything Bragnan tries again by itself now stops at some point**: mailboxes, memory indexing, kits, downloads, automations.
+  **Health** lists what was given up, with a button to try again.
+- **The installer starts a real container with gVisor** before it turns the sandbox on, and at each update. It replaces the outdated
+  package of Ubuntu and Debian, and never takes it again.
+- **When the server is overloaded or short of memory, Bragnan's optional work waits**, and Health and a notification say so.
 
 ## 0.8.1 — 2026-12-22
 

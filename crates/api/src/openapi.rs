@@ -23,6 +23,7 @@ use crate::{error, routes};
         routes::auth::refresh,
         routes::health_center::report,
         routes::health_center::diagnostics,
+        routes::health_center::recheck,
         routes::health_center::rotate_vault_keys,
         routes::updates::status,
         routes::updates::instance_state,

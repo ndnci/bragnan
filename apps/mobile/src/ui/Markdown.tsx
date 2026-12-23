@@ -21,9 +21,18 @@ const Inside = createContext(-1);
 const MAX_VIEWS = 3;
 
 /** An answer of the assistant, whose blocks named `view:…` are drawn (ADR-0093). */
-export function Markdown({ source, muted = false }: { source: string; muted?: boolean }) {
+export function Markdown({
+  source,
+  muted = false,
+  writing = false,
+}: {
+  source: string;
+  muted?: boolean;
+  /** More of it comes: a block left open is waited for. */
+  writing?: boolean;
+}) {
   const inside = useContext(Inside);
-  const blocks = useMemo(() => parseMarkdown(source, { app: true }), [source]);
+  const blocks = useMemo(() => parseMarkdown(source, { app: true, whole: !writing }), [source, writing]);
   return (
     <Inside.Provider value={inside + 1}>
       <Muted.Provider value={muted}>

@@ -337,8 +337,6 @@ impl Settings {
     }
 }
 
-/// How often a sandbox that starts nothing is tried again.
-const TRY_AGAIN: Duration = Duration::from_secs(300);
 /// What the runtime image answers when its input did not arrive whole: the program never started.
 const NO_INPUT: i64 = 71;
 /// A container whose first process was killed (128 + SIGKILL).
@@ -359,25 +357,16 @@ pub async fn run(docker: &Docker, s: &Settings, req: &RunRequest) -> Result<RunR
     }
 }
 
-/// Starts an empty program until a container has started, then only looks again now and then: a sandbox
-/// that starts nothing is known before somebody needs it.
-pub async fn keep_trying(docker: &Docker, s: &Settings) {
-    let nothing = RunRequest {
-        language: crate::Language::Bash,
-        code: "true".into(),
-        files: Vec::new(),
-        timeout_secs: Some(30),
-        network: false,
-        allow: None,
-    };
-    loop {
-        if docker.starts() != Some(true) {
-            match run(docker, s, &nothing).await {
-                Ok(_) => tracing::info!("the sandbox starts programs"),
-                Err(e) => tracing::error!(error = %e, "the sandbox starts no program"),
-            }
-        }
-        tokio::time::sleep(TRY_AGAIN).await;
+impl Settings {
+    /// The images pulled on demand.
+    pub fn images(&self) -> impl Iterator<Item = &Arc<crate::images::OnDemandImage>> {
+        [
+            self.browser.as_ref().map(|b| &b.on_demand),
+            self.builds.as_ref().map(|b| &b.on_demand),
+            self.workshop.as_ref().map(|w| &w.on_demand),
+        ]
+        .into_iter()
+        .flatten()
     }
 }
 
@@ -420,11 +409,10 @@ async fn attempt(docker: &Docker, s: &Settings, req: &RunRequest) -> Result<Atte
     let id = match docker.create(&name, &spec).await {
         Ok(id) => id,
         Err(e) => {
-            tracing::error!(error = %e, "sandbox container not created");
             if let Some(n) = net {
                 close_network(docker, n).await;
             }
-            return Err(RunError::Failed);
+            return Err(refused("sandbox container not created")(e));
         }
     };
     let started = Instant::now();
@@ -497,9 +485,15 @@ fn cut_short(finished: bool, silent: bool, status: Option<i64>) -> Option<(Outco
     }
 }
 
-fn network_failed(what: &'static str) -> impl Fn(DockerError) -> RunError {
+/// What a failure of the engine is for who asked. A sandbox that is off said why when it turned
+/// itself off: it is not written again at every request.
+pub(crate) fn refused(what: &'static str) -> impl Fn(DockerError) -> RunError {
     move |e| {
-        tracing::error!(error = %e, "sandbox network: {what}");
+        if let DockerError::Off(_) = e {
+            tracing::debug!("{what}: the sandbox is off");
+            return RunError::NotStarted;
+        }
+        tracing::error!(error = %e, "{what}");
         RunError::Failed
     }
 }
@@ -519,7 +513,7 @@ pub(crate) async fn open_network(
             egress.container.is_none(),
         )
         .await
-        .map_err(network_failed("not created"))?;
+        .map_err(refused("sandbox network not created"))?;
     let mut joined = None;
     let mut subnet = None;
     let bound: Result<TcpListener, RunError> = async {
@@ -527,13 +521,13 @@ pub(crate) async fn open_network(
             docker
                 .connect_network(&id, me)
                 .await
-                .map_err(network_failed("not joined"))?;
+                .map_err(refused("sandbox network not joined"))?;
             joined = Some(me.clone());
         }
         let v = docker
             .inspect_network(&id)
             .await
-            .map_err(network_failed("not inspected"))?;
+            .map_err(refused("sandbox network not inspected"))?;
         subnet = v["IPAM"]["Config"][0]["Subnet"].as_str().and_then(parse_subnet);
         if let Some(s) = subnet {
             egress.subnets.add(s);

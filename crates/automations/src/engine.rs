@@ -940,6 +940,9 @@ pub async fn execute(db: &Db, starter: &dyn RunStarter, now: OffsetDateTime) -> 
         .execute(pool)
         .await
         .map_err(db_err)?;
+        if status == "failed" {
+            pause_when_hopeless(pool, c.automation_id, c.user_id, &c.name, now).await?;
+        }
         if started {
             sqlx::query("UPDATE automations SET last_run_at = $2 WHERE id = $1")
                 .bind(c.automation_id)
@@ -950,6 +953,62 @@ pub async fn execute(db: &Db, starter: &dyn RunStarter, now: OffsetDateTime) -> 
         }
     }
     Ok(stats)
+}
+
+/// An automation that keeps failing is paused: after [`FAILURES`] in a row over at least
+/// [`FAILING_FOR`], or after [`MANY_FAILURES`] however quick.
+const FAILURES: i64 = 5;
+const FAILING_FOR: Duration = Duration::hours(6);
+const MANY_FAILURES: i64 = 20;
+
+/// Pauses an automation whose last runs all failed, and tells its owner (ADR-0127). Nothing is lost: they
+/// resume it when they want.
+async fn pause_when_hopeless(
+    pool: &PgPool,
+    id: Uuid,
+    owner: Uuid,
+    name: &str,
+    now: OffsetDateTime,
+) -> Result<bool, Error> {
+    // In a row: since the last one that did not fail, and since it was last changed or resumed.
+    let paused: Option<i64> = sqlx::query_scalar(
+        "WITH failing AS (
+             SELECT count(*) AS n, min(r.finished_at) AS since
+             FROM automation_runs r JOIN automations a ON a.id = r.automation_id
+             WHERE r.automation_id = $1 AND r.status = 'failed' AND r.finished_at > a.updated_at
+               AND r.finished_at > coalesce((SELECT max(o.finished_at) FROM automation_runs o
+                     WHERE o.automation_id = $1 AND o.status = 'succeeded'), '-infinity'))
+         UPDATE automations a SET status = 'paused', next_run_at = NULL, updated_at = $5
+         FROM failing f
+         WHERE a.id = $1 AND a.status = 'active'
+           AND (f.n >= $3 OR (f.n >= $2 AND f.since <= $4))
+         RETURNING f.n",
+    )
+    .bind(id)
+    .bind(FAILURES)
+    .bind(MANY_FAILURES)
+    .bind(now - FAILING_FOR)
+    .bind(now)
+    .fetch_optional(pool)
+    .await
+    .map_err(db_err)?;
+    let Some(n) = paused else { return Ok(false) };
+    tracing::warn!(automation = %id, failures = n, "an automation that keeps failing was paused");
+    bragnan_notify::notify_system(
+        pool,
+        New {
+            user_id: owner,
+            kind: "automation.paused",
+            title: name.to_owned(),
+            body: None,
+            subject: json!({ "kind": "automation", "id": id }),
+            priority: Priority::High,
+            group_key: Some(format!("automation:{id}")),
+            dedup_key: Some(format!("automation.paused:{id}:{}", now.unix_timestamp())),
+        },
+    )
+    .await?;
+    Ok(true)
 }
 
 // ── 4. Agent run outcomes ───────────────────────────────────────────────────
@@ -1025,7 +1084,7 @@ pub async fn reconcile(pool: &PgPool, now: OffsetDateTime) -> Result<u64, Error>
                 New {
                     user_id: user,
                     kind: "automation.failed",
-                    title: name,
+                    title: name.clone(),
                     body: code,
                     subject: json!({ "kind": "automation", "id": automation }),
                     priority: Priority::Normal,
@@ -1034,6 +1093,7 @@ pub async fn reconcile(pool: &PgPool, now: OffsetDateTime) -> Result<u64, Error>
                 },
             )
             .await?;
+            pause_when_hopeless(pool, automation, user, &name, now).await?;
         }
     }
     Ok(n)

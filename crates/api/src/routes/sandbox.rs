@@ -226,13 +226,17 @@ pub(super) async fn apply(state: &AppState, scope: Scope, req: Features) -> Resu
 /// The sandbox downloads or removes its images now rather than at the next hour.
 async fn follow_images(state: &AppState, on: Features) -> Result<(), Error> {
     let second = time::OffsetDateTime::now_utc().unix_timestamp();
-    let job = bragnan_queue::NewJob::new("default", features::BUILD_IMAGE_KIND, serde_json::json!({}))
-        .idempotency_key(format!(
-            "sandbox.build_image:{}:{}:{}:{second}",
-            on.browser, on.app_builds, on.workshop
-        ))
-        .priority(5)
-        .max_attempts(1);
+    let job = bragnan_queue::NewJob::new(
+        "default",
+        features::BUILD_IMAGE_KIND,
+        serde_json::json!({ "again": true }),
+    )
+    .idempotency_key(format!(
+        "sandbox.build_image:{}:{}:{}:{second}",
+        on.browser, on.app_builds, on.workshop
+    ))
+    .priority(5)
+    .max_attempts(1);
     state.queue.enqueue(job).await?;
     Ok(())
 }

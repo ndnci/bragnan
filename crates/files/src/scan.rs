@@ -133,6 +133,29 @@ pub async fn clamd(addr: &str, path: &Path) -> Result<Verdict, ScanError> {
         .map_err(|_| ScanError::Unavailable("timeout".into()))?
 }
 
+/// Whether clamd answers, without giving it anything to read.
+pub async fn alive(addr: &str) -> bool {
+    let ask = async {
+        let addrs: Vec<std::net::SocketAddr> = tokio::net::lookup_host(addr).await.ok()?.collect();
+        if addrs.is_empty()
+            || addrs
+                .iter()
+                .any(|a| bragnan_net::check_ip(a.ip(), bragnan_net::Policy::AllowPrivate).is_err())
+        {
+            return None;
+        }
+        let mut stream = TcpStream::connect(&addrs[..]).await.ok()?;
+        stream.write_all(b"zPING\0").await.ok()?;
+        let mut reply = [0u8; 4];
+        stream.read_exact(&mut reply).await.ok()?;
+        Some(&reply == b"PONG")
+    };
+    matches!(
+        tokio::time::timeout(Duration::from_secs(5), ask).await,
+        Ok(Some(true))
+    )
+}
+
 fn parse(reply: &[u8]) -> Result<Verdict, ScanError> {
     let text = String::from_utf8_lossy(reply);
     let text = text.trim_end_matches(['\0', '\n']).trim();

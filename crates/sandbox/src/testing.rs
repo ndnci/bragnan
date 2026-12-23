@@ -328,3 +328,264 @@ pub async fn stand_in(state: crate::images::ImageState) -> StandIn {
         wanted,
     }
 }
+
+/// A container engine that exists only in this process (no Docker): it keeps what is asked of it, and
+/// starts containers of gVisor or refuses to, as the one of the incident of ADR-0127 did. A refused
+/// start leaves a process that the engine does not know, which only a look at the server's processes
+/// shows.
+#[derive(Clone)]
+pub struct FakeEngine {
+    pub socket: std::path::PathBuf,
+    seen: Arc<std::sync::Mutex<Seen>>,
+}
+
+#[derive(Default)]
+struct Seen {
+    /// Every start answers this error.
+    refuses: Option<String>,
+    /// A program that no container has.
+    unknown_command: Option<String>,
+    version: u32,
+    /// How long it takes to say that it created a container.
+    slow: std::time::Duration,
+    containers: std::collections::BTreeMap<String, (serde_json::Value, Option<tokio::net::UnixStream>)>,
+    created: usize,
+    started: usize,
+    left: Vec<String>,
+}
+
+/// What the engine of the incident answered.
+pub const REFUSAL: &str = "OCI runtime start failed: starting container: setting up network: creating \
+                           interfaces from net namespace \"/proc/4242/ns/net\": cannot run with network \
+                           enabled in root network namespace";
+
+/// A program of [`FakeEngine`] that runs until its container is removed, and says nothing.
+pub const NEVER_ANSWERS: &str = "never-answers";
+
+impl FakeEngine {
+    pub async fn new(refuses: bool) -> Self {
+        let socket =
+            std::env::temp_dir().join(format!("bragnan-engine-{}.sock", uuid::Uuid::now_v7().simple()));
+        let listener = tokio::net::UnixListener::bind(&socket).unwrap();
+        let engine = FakeEngine {
+            socket,
+            seen: Arc::default(),
+        };
+        engine.refuse(refuses);
+        let me = engine.clone();
+        tokio::spawn(async move {
+            while let Ok((s, _)) = listener.accept().await {
+                let me = me.clone();
+                tokio::spawn(async move { me.serve(s).await });
+            }
+        });
+        engine
+    }
+
+    fn seen(&self) -> std::sync::MutexGuard<'_, Seen> {
+        self.seen.lock().unwrap()
+    }
+
+    pub fn refuse(&self, refuses: bool) {
+        self.seen().refuses = refuses.then(|| REFUSAL.to_owned());
+    }
+
+    /// Only containers with this program are refused.
+    pub fn refuse_command(&self, command: &str) {
+        self.seen().unknown_command = Some(command.to_owned());
+    }
+
+    /// It creates containers at once, and says so only after this long.
+    pub fn answer_after(&self, slow: std::time::Duration) {
+        self.seen().slow = slow;
+    }
+
+    /// Another version of the engine.
+    pub fn upgrade(&self) {
+        self.seen().version += 1;
+    }
+
+    /// Containers created, containers of gVisor started or refused, and processes left behind.
+    pub fn counts(&self) -> (usize, usize, usize) {
+        let s = self.seen();
+        (s.created, s.started, s.left.len())
+    }
+
+    /// Containers that were not removed.
+    pub fn kept(&self) -> usize {
+        self.seen().containers.len()
+    }
+
+    async fn serve(&self, mut s: tokio::net::UnixStream) {
+        use tokio::io::{AsyncReadExt as _, AsyncWriteExt as _};
+        let mut head = Vec::new();
+        while !head.ends_with(b"\r\n\r\n") {
+            match s.read_u8().await {
+                Ok(b) => head.push(b),
+                Err(_) => return,
+            }
+        }
+        let head = String::from_utf8(head).unwrap();
+        let length = head
+            .lines()
+            .filter_map(|l| l.split_once(':'))
+            .find(|(k, _)| k.eq_ignore_ascii_case("content-length"))
+            .map_or(0, |(_, v)| v.trim().parse().unwrap());
+        let mut body = vec![0u8; length];
+        s.read_exact(&mut body).await.unwrap();
+        let mut body: serde_json::Value = serde_json::from_slice(&body).unwrap_or_default();
+        let mut line = head.lines().next().unwrap().split(' ');
+        let (method, path) = (line.next().unwrap(), line.next().unwrap());
+        let (path, query) = path.split_once('?').unwrap_or((path, ""));
+        if let Some(name) = query.strip_prefix("name=") {
+            body["Name"] = name.into();
+        }
+        let parts: Vec<&str> = path.split('/').skip(1).collect();
+        if let ["containers", id, "attach"] = parts[..] {
+            s.write_all(b"HTTP/1.1 101 UPGRADED\r\n\r\n").await.unwrap();
+            if let Some(c) = self.seen().containers.get_mut(id) {
+                c.1 = Some(s);
+            }
+            return;
+        }
+        let (status, answer, output) = self.answer(method, &parts, body);
+        if let Some((mut stream, text)) = output {
+            let mut frame = vec![1u8, 0, 0, 0];
+            frame.extend((text.len() as u32).to_be_bytes());
+            frame.extend(text.as_bytes());
+            let _ = stream.write_all(&frame).await;
+        }
+        if parts == ["containers", "create"] {
+            let slow = self.seen().slow;
+            tokio::time::sleep(slow).await;
+        }
+        let answer = answer.to_string();
+        let _ = s
+            .write_all(
+                format!(
+                    "HTTP/1.1 {status} X\r\nContent-Type: application/json\r\nConnection: close\r\n\
+                     Content-Length: {}\r\n\r\n{answer}",
+                    answer.len()
+                )
+                .as_bytes(),
+            )
+            .await;
+    }
+
+    fn answer(
+        &self,
+        method: &str,
+        parts: &[&str],
+        body: serde_json::Value,
+    ) -> (u16, serde_json::Value, Option<(tokio::net::UnixStream, String)>) {
+        use serde_json::json;
+        let mut s = self.seen();
+        let answer = match (method, parts) {
+            ("GET", ["info"]) => json!({
+                "ServerVersion": format!("29.{}", s.version), "Runtimes": { "runc": {}, "runsc": {} },
+                "MemTotal": 8_i64 << 30, "NCPU": 4, "DockerRootDir": "/",
+            }),
+            ("POST", ["containers", "create"]) => {
+                s.created += 1;
+                let id = format!("{:064x}", s.created);
+                s.containers.insert(id.clone(), (body, None));
+                json!({ "Id": id })
+            }
+            ("GET", ["containers", "json"]) => {
+                json!(
+                    s.containers
+                        .keys()
+                        .map(|id| json!({ "Id": id }))
+                        .collect::<Vec<_>>()
+                )
+            }
+            ("POST", ["containers", id, "start"]) => {
+                let Some((spec, stream)) = s.containers.get_mut(*id) else {
+                    return (404, json!({ "message": "no such container" }), None);
+                };
+                let stream = stream.take();
+                let host = &spec["HostConfig"];
+                let gvisor = host["Runtime"] == "runsc";
+                let looks = host["PidMode"] == "host";
+                let unknown = s
+                    .unknown_command
+                    .as_ref()
+                    .is_some_and(|c| s.containers[*id].0.to_string().contains(c.as_str()));
+                if gvisor {
+                    s.started += 1;
+                    let refusal = s.refuses.clone();
+                    if refusal.is_some() || unknown {
+                        s.left.push((*id).to_owned());
+                        let why = refusal.unwrap_or_else(|| "exec: not found in $PATH".into());
+                        return (500, json!({ "message": why }), None);
+                    }
+                }
+                if s.containers[*id].0.to_string().contains(NEVER_ANSWERS) {
+                    s.containers.get_mut(*id).unwrap().1 = stream;
+                    return (204, json!(null), None);
+                }
+                let text = if looks { s.left.join("\n") } else { String::new() };
+                return (204, json!(null), stream.map(|st| (st, text)));
+            }
+            ("POST", ["containers", _, "wait"]) => json!({ "StatusCode": 0 }),
+            ("DELETE", ["containers", id]) => {
+                // By its ID or its name.
+                s.containers
+                    .retain(|known, (spec, _)| known != id && spec["Name"] != **id);
+                json!(null)
+            }
+            _ => json!({}),
+        };
+        (200, answer, None)
+    }
+}
+
+/// A controller of an engine that is [`FakeEngine`], which asks for gVisor and has workshops, and tries an
+/// engine that is off again at this pace.
+pub async fn controller_of(engine: &FakeEngine, pace: crate::gate::Pace) -> SandboxClient {
+    let image = "bragnan/fake:1".to_owned();
+    let ready = Arc::new(crate::images::OnDemandImage::with_state(
+        image.clone(),
+        crate::images::ImageState::Ready,
+    ));
+    let settings = Settings {
+        image: image.clone(),
+        runtime: Some("runsc".into()),
+        memory_bytes: 256 << 20,
+        nano_cpus: 1_000_000_000,
+        pids: 64,
+        work_bytes: 32 << 20,
+        egress: None,
+        browser: None,
+        builds: None,
+        workshop: Some(crate::workshop::Workshop {
+            image,
+            on_demand: ready,
+            memory_bytes: 512 << 20,
+            nano_cpus: 1_000_000_000,
+            home_bytes: 64 << 20,
+            keep_free_bytes: 0,
+            registries: Egress {
+                rules: Arc::default(),
+                container: None,
+                subnets: Default::default(),
+            },
+        }),
+    };
+    let docker = Docker::new(&engine.socket).behind(crate::gate::Gate::paced(pace));
+    let c = Arc::new(Controller::new(
+        docker,
+        settings,
+        Zeroizing::new(TOKEN.into()),
+        2,
+        2,
+    ));
+    let guarded = c.clone();
+    tokio::spawn(async move { crate::gate::guard(&guarded.docker, &guarded.settings).await });
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let url = format!("http://{}", listener.local_addr().unwrap());
+    tokio::spawn(async move {
+        axum::serve(listener, router(c)).await.unwrap();
+    });
+    SandboxClient::new(&url, Secret::new(TOKEN.into())).unwrap()
+}

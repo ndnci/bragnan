@@ -235,7 +235,7 @@ export function RunResult({
             {text && (
               <div data-testid="agent-reply">
                 <AnswerValues id={runId} ask={onAsk} asking={asking}>
-                  <Markdown views source={shownText} className="answer-text" />
+                  <Markdown views writing={!done} source={shownText} className="answer-text" />
                 </AnswerValues>
               </div>
             )}

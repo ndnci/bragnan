@@ -4,7 +4,7 @@
 //! image pulled, turning it off has it removed (ADR-0045).
 
 use std::sync::{Arc, Mutex, PoisonError};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use serde::{Deserialize, Serialize};
 
@@ -13,6 +13,15 @@ use crate::fit::ROOM_FOR_IMAGE;
 
 /// Time allowed for pulling a large image on a slow connection.
 const PULL_TIMEOUT: Duration = Duration::from_secs(3600);
+
+/// How long an image that could not be pulled waits before it is pulled again by itself. After the
+/// last, it is only pulled when an administrator asks ([`OnDemandImage::forget_failures`], or turning
+/// the feature off and on), or when the controller restarts.
+const AGAIN: [Duration; 3] = [
+    Duration::from_secs(3600),
+    Duration::from_secs(6 * 3600),
+    Duration::from_secs(24 * 3600),
+];
 
 /// Where an on-demand image stands.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -44,6 +53,8 @@ pub struct ImageStatus {
 pub struct OnDemandImage {
     pub image: String,
     status: Mutex<ImageStatus>,
+    /// Pulls that failed in a row, and when the last did.
+    failures: Mutex<(usize, Option<Instant>)>,
 }
 
 impl OnDemandImage {
@@ -64,6 +75,27 @@ impl OnDemandImage {
         Self {
             image,
             status: Mutex::new(ImageStatus { state, error: None }),
+            failures: Mutex::default(),
+        }
+    }
+
+    /// Lets the next call pull again at once, however many times it failed.
+    pub fn forget_failures(&self) {
+        *self.failures.lock().unwrap_or_else(PoisonError::into_inner) = (0, None);
+    }
+
+    fn pull_failed(&self, why: String) {
+        let mut f = self.failures.lock().unwrap_or_else(PoisonError::into_inner);
+        *f = (f.0 + 1, Some(Instant::now()));
+        drop(f);
+        self.set(ImageState::Failed, Some(why));
+    }
+
+    /// Whether a pull that failed may be tried again now.
+    fn may_pull(&self) -> bool {
+        match *self.failures.lock().unwrap_or_else(PoisonError::into_inner) {
+            (_, None) | (0, _) => true,
+            (n, Some(at)) => AGAIN.get(n - 1).is_some_and(|wait| at.elapsed() >= *wait),
         }
     }
 
@@ -114,6 +146,7 @@ impl OnDemandImage {
                     ImageState::Downloading => return s.clone(),
                     // Removed by hand meanwhile? Then pull it again.
                     ImageState::Ready => {}
+                    ImageState::Failed if !self.may_pull() => return s.clone(),
                     ImageState::Absent | ImageState::Failed | ImageState::NoRoom => {
                         *s = ImageStatus {
                             state: ImageState::Downloading,
@@ -127,6 +160,7 @@ impl OnDemandImage {
             }
             match docker.image_exists(&self.image).await {
                 Ok(true) => self.status(),
+                Ok(false) if !self.may_pull() => self.status(),
                 Ok(false) => {
                     self.set(ImageState::Downloading, None);
                     self.spawn_pull(docker.clone());
@@ -139,6 +173,7 @@ impl OnDemandImage {
                 // The pull finishes first; the next call removes the image.
                 return self.status();
             }
+            self.forget_failures();
             match docker.remove_image(&self.image).await {
                 Ok(()) | Err(DockerError::Refused { status: 404, .. }) => {
                     tracing::info!(image = %self.image, "removed the on-demand image");
@@ -177,6 +212,7 @@ impl OnDemandImage {
             match (pulled, present) {
                 (Ok(()), true) => {
                     tracing::info!(image = %me.image, "on-demand image ready");
+                    me.forget_failures();
                     me.set(ImageState::Ready, None);
                 }
                 // A host without the registry, whose administrator loaded the image by hand.
@@ -186,14 +222,11 @@ impl OnDemandImage {
                 }
                 (Err(e), false) => {
                     tracing::warn!(image = %me.image, error = %e, "could not pull an on-demand image");
-                    me.set(ImageState::Failed, Some(e.to_string()));
+                    me.pull_failed(e.to_string());
                 }
                 (Ok(()), false) => {
                     tracing::warn!(image = %me.image, "the pull ended without the image");
-                    me.set(
-                        ImageState::Failed,
-                        Some("The download ended without the image.".into()),
-                    );
+                    me.pull_failed("The download ended without the image.".into());
                 }
             }
         });
