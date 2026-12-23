@@ -16390,6 +16390,98 @@
         }
       }
     },
+    "/api/v1/memory/corrections": {
+      "get": {
+        "tags": [
+          "memory"
+        ],
+        "summary": "The requests they filed by hand, which teach where the next ones go; the latest first.",
+        "operationId": "listTopicCorrections",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TopicCorrection"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "memory"
+        ],
+        "summary": "Forgets all of them: the requests stay under their topics.",
+        "operationId": "forgetTopicCorrections",
+        "responses": {
+          "204": {},
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/memory/corrections/{id}": {
+      "delete": {
+        "tags": [
+          "memory"
+        ],
+        "summary": "Forgets one: the request stays under its topic.",
+        "operationId": "forgetTopicCorrection",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/memory/entities": {
       "get": {
         "tags": [
@@ -45055,7 +45147,9 @@
           "cards_private",
           "hologram",
           "learning",
-          "topics"
+          "topics",
+          "corrections",
+          "corrections_topics"
         ],
         "properties": {
           "cards_hours": {
@@ -45070,6 +45164,14 @@
           "cards_private": {
             "type": "boolean",
             "description": "Private conversations have a card too, until they are deleted. Administrators can hide them for\neverybody (`GET /private-requests` says so)."
+          },
+          "corrections": {
+            "type": "boolean",
+            "description": "What they correct by hand teaches their assistant; `false` turns off all the ones below."
+          },
+          "corrections_topics": {
+            "type": "boolean",
+            "description": "The requests they file under a topic themselves teach it."
           },
           "hologram": {
             "type": "boolean",
@@ -51726,6 +51828,51 @@
           }
         }
       },
+      "TopicCorrection": {
+        "type": "object",
+        "description": "One correction, as its owner sees it.",
+        "required": [
+          "id",
+          "request",
+          "context_id",
+          "title",
+          "refused_new",
+          "created_at"
+        ],
+        "properties": {
+          "context_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The topic they want for it."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "refused_new": {
+            "type": "boolean",
+            "description": "They refused a topic of its own for it."
+          },
+          "refused_title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The topic they refused for it, while it exists."
+          },
+          "request": {
+            "type": "string",
+            "description": "The start of the request."
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
       "TopicFiling": {
         "type": "object",
         "required": [
@@ -52708,6 +52855,18 @@
             ]
           },
           "cards_private": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "corrections": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "corrections_topics": {
             "type": [
               "boolean",
               "null"
