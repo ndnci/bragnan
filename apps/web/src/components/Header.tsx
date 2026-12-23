@@ -30,9 +30,11 @@ export function Header() {
   const places = menuFor(me.role);
   const account = t("account.menu", { name: me.user.display_name });
   // The name of a button holds the text it shows (WCAG 2.5.3): somebody who speaks to their computer
-  // says what they read, and without a picture they read initials. The tooltip keeps the sentence alone.
+  // says what they read, and without a picture they read initials. After a comma, a pause when it is
+  // read aloud, and not in brackets: axe leaves out what is in brackets when it compares the two.
+  // The tooltip keeps the sentence alone.
   const accountName = showsInitials(me.user.avatar)
-    ? `${account} (${initials(me.user.display_name)})`
+    ? `${account}, ${initials(me.user.display_name)}`
     : account;
 
   return (
