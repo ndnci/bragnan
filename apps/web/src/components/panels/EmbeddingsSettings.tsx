@@ -92,8 +92,7 @@ function Meaning({ s, choice }: { s: Settings; choice: Tab }) {
   const t = useTranslations("settings.embeddings.means");
   const format = useFormatter();
   // The one in use, or the one most servers would take.
-  const model =
-    s.local.models.find((m) => m.in_use) ?? s.local.models.find((m) => m.tier === "recommended");
+  const model = s.local.models.find((m) => m.in_use) ?? s.local.models.find((m) => m.tier === "recommended");
   const memory = model?.memory_mb
     ? format.number(model.memory_mb, { style: "unit", unit: "megabyte", maximumFractionDigits: 0 })
     : null;

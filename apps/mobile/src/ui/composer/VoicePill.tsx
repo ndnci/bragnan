@@ -55,9 +55,7 @@ export function VoicePill({ voice, written }: { voice: Voice; written: string })
   const working = phase === "transcribing";
   return (
     <View accessibilityLabel={t("label")}>
-      {(written.trim() || interim) && (
-        <LiveWords written={written.trim()} interim={interim} />
-      )}
+      {(written.trim() || interim) && <LiveWords written={written.trim()} interim={interim} />}
       <View style={styles.pill}>
         <Pressable
           accessibilityRole="button"

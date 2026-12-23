@@ -445,9 +445,7 @@ export function Composer({
       </span>
       {talking && (
         <div className="pointer-events-auto flex w-full max-w-[680px] flex-col items-center gap-2.5">
-          {(text.trim() || voice.interim) && (
-            <LiveWords written={text.trim()} interim={voice.interim} />
-          )}
+          {(text.trim() || voice.interim) && <LiveWords written={text.trim()} interim={voice.interim} />}
           <div className="flex w-full items-center justify-center gap-2.5">
             <VoicePill
               phase={voice.phase as Exclude<typeof voice.phase, "idle">}
