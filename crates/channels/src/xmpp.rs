@@ -132,22 +132,18 @@ impl El {
                 }
                 Event::Text(t) => {
                     if let Some(top) = stack.last_mut() {
-                        top.text.push_str(&t.xml10_content().ok()?);
+                        top.text.push_str(&t.xml10_content());
                     }
                 }
                 Event::CData(t) => {
                     if let Some(top) = stack.last_mut() {
-                        top.text.push_str(&String::from_utf8_lossy(&t));
+                        top.text.push_str(&t);
                     }
                 }
                 Event::GeneralRef(r) => {
                     let c = match r.resolve_char_ref() {
                         Ok(Some(c)) => Some(c.to_string()),
-                        _ => r
-                            .decode()
-                            .ok()
-                            .and_then(|n| quick_xml::escape::resolve_predefined_entity(&n))
-                            .map(str::to_owned),
+                        _ => quick_xml::escape::resolve_predefined_entity(&r).map(str::to_owned),
                     };
                     if let Some(top) = stack.last_mut() {
                         top.text.push_str(&c?);
@@ -162,8 +158,7 @@ impl El {
     }
 }
 
-fn local(name: &[u8]) -> String {
-    let name = String::from_utf8_lossy(name);
+fn local(name: &str) -> String {
     name.rsplit(':').next().unwrap_or_default().to_owned()
 }
 
@@ -174,9 +169,9 @@ fn element(e: &BytesStart<'_>) -> El {
             .attributes()
             .flatten()
             .map(|a| {
-                let raw = String::from_utf8_lossy(&a.value).into_owned();
+                let raw = a.value.into_owned();
                 let value = quick_xml::escape::unescape(&raw).map_or(raw.clone(), |v| v.into_owned());
-                (String::from_utf8_lossy(a.key.as_ref()).into_owned(), value)
+                (a.key.as_ref().to_owned(), value)
             })
             .collect(),
         ..El::default()
@@ -970,6 +965,8 @@ mod tests {
         assert_eq!(scan(header), Scan::Skip(21));
         assert_eq!(scan(&header[21..]), Scan::Header(header.len() - 21));
         assert_eq!(scan(b"<message><body>hi</bo"), Scan::Incomplete);
+        // Cut in the middle of a letter of two bytes: the rest is still to come.
+        assert_eq!(scan(&"<message><body>é".as_bytes()[..16]), Scan::Incomplete);
         assert_eq!(
             scan(b"<message><body>hi</body></message> <iq/>"),
             Scan::Element(34)

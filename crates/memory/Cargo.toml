@@ -36,7 +36,7 @@ mail-parser = "1.0"
 pdf-extract = "0.12"
 # Word, Excel and PowerPoint: zip archives of XML parts, read with limits (see `office`).
 zip.workspace = true
-quick-xml = "0.41"
+quick-xml = "0.42"
 unicode-segmentation = "1.13"
 fastembed = { version = "7.8", default-features = false, features = ["ort-load-dynamic"], optional = true }
 # The same version as fastembed, to say whether ONNX Runtime loads before using it.

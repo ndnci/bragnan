@@ -654,33 +654,33 @@ pub fn parse_arxiv(xml: &[u8]) -> Vec<Paper> {
     let mut papers = Vec::new();
     let mut paper: Option<Paper> = None;
     // The element whose text is being read, and that text.
-    let mut field: Option<Vec<u8>> = None;
+    let mut field: Option<String> = None;
     let mut text = String::new();
     loop {
         let event = reader.read_event_into(&mut buf);
         match event {
             Ok(Event::Start(ref e)) | Ok(Event::Empty(ref e)) => {
-                let name = e.name().as_ref().to_vec();
+                let name = e.name().as_ref().to_owned();
                 let empty = matches!(event, Ok(Event::Empty(_)));
-                match name.as_slice() {
-                    b"entry" => paper = Some(Paper::default()),
-                    b"link" => {
+                match name.as_str() {
+                    "entry" => paper = Some(Paper::default()),
+                    "link" => {
                         if let Some(p) = paper.as_mut() {
-                            let attr = |k: &[u8]| {
+                            let attr = |k: &str| {
                                 e.attributes()
                                     .flatten()
                                     .find(|a| a.key.as_ref() == k)
-                                    .map(|a| String::from_utf8_lossy(&a.value).into_owned())
+                                    .map(|a| a.value.into_owned())
                             };
-                            let href = attr(b"href");
-                            match (attr(b"rel").as_deref(), attr(b"title").as_deref()) {
+                            let href = attr("href");
+                            match (attr("rel").as_deref(), attr("title").as_deref()) {
                                 (Some("alternate"), _) => p.url = href,
                                 (Some("related"), Some("pdf")) => p.pdf = href,
                                 _ => {}
                             }
                         }
                     }
-                    b"title" | b"summary" | b"name" | b"published" | b"arxiv:doi" | b"arxiv:journal_ref"
+                    "title" | "summary" | "name" | "published" | "arxiv:doi" | "arxiv:journal_ref"
                         if paper.is_some() && !empty =>
                     {
                         field = Some(name);
@@ -691,40 +691,36 @@ pub fn parse_arxiv(xml: &[u8]) -> Vec<Paper> {
             }
             Ok(Event::Text(t)) => {
                 if field.is_some() {
-                    text.push_str(&t.xml10_content().unwrap_or_default());
+                    text.push_str(&t.xml10_content());
                 }
             }
             Ok(Event::GeneralRef(r)) => {
                 if field.is_some() {
                     let c = match r.resolve_char_ref() {
                         Ok(Some(c)) => Some(c.to_string()),
-                        _ => r
-                            .decode()
-                            .ok()
-                            .and_then(|n| quick_xml::escape::resolve_predefined_entity(&n))
-                            .map(str::to_owned),
+                        _ => quick_xml::escape::resolve_predefined_entity(&r).map(str::to_owned),
                     };
                     text.push_str(&c.unwrap_or_default());
                 }
             }
             Ok(Event::End(e)) => {
-                let name = e.name().as_ref().to_vec();
-                if field.as_deref() == Some(name.as_slice()) {
+                let name = e.name().as_ref().to_owned();
+                if field.as_deref() == Some(name.as_str()) {
                     let value = text.split_whitespace().collect::<Vec<_>>().join(" ");
                     if let Some(p) = paper.as_mut() {
-                        match name.as_slice() {
-                            b"title" => p.title = value,
-                            b"summary" => p.summary = value,
-                            b"name" => p.authors.push(value),
-                            b"published" => p.year = value.get(..4).and_then(|y| y.parse().ok()),
-                            b"arxiv:doi" => p.doi = doi_of(&value),
-                            b"arxiv:journal_ref" => p.venue = Some(value),
+                        match name.as_str() {
+                            "title" => p.title = value,
+                            "summary" => p.summary = value,
+                            "name" => p.authors.push(value),
+                            "published" => p.year = value.get(..4).and_then(|y| y.parse().ok()),
+                            "arxiv:doi" => p.doi = doi_of(&value),
+                            "arxiv:journal_ref" => p.venue = Some(value),
                             _ => {}
                         }
                     }
                     field = None;
                 }
-                if name.as_slice() == b"entry"
+                if name == "entry"
                     && let Some(mut p) = paper.take().filter(|p| !p.title.is_empty())
                 {
                     p.sources = vec![Source::Arxiv];
