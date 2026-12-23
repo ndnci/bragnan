@@ -47,6 +47,7 @@ export function After({
           {item.archive_bytes != null && <Button label={tc("retry")} busy={starting} onPress={onRetry} />}
         </>
       )}
+      {item.undo_error && <Note tone="danger">{t("undo.failed")}</Note>}
       {item.status === "done" && r && (
         <>
           {r.check && <Counted check={r.check} some={r.left_out.length > 0} />}

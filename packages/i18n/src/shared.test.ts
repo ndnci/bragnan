@@ -108,7 +108,7 @@ function shared() {
             imports: {
               ...only(
                 web.agentImports,
-                "title intro sources choose uploading reading history platforms providers status cards check",
+                "title intro sources choose uploading reading history platforms providers status cards check undo",
               ),
               preview: only(
                 web.agentImports.preview,

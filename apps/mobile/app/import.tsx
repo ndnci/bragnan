@@ -1,5 +1,5 @@
 /** Bringing what another assistant knows: an archive of the phone, what comes of it, and how far it is. */
-import { useRef, useState, type ComponentRef } from "react";
+import { useEffect, useRef, useState, type ComponentRef } from "react";
 import { Linking, ScrollView, View } from "react-native";
 import { Stack } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -10,6 +10,7 @@ import { useApi, useApp } from "@/state";
 import { useFailure } from "@/ui/failure";
 import { After } from "@/ui/importing/After";
 import { Before, type Asked } from "@/ui/importing/Before";
+import { UndoButton, Undone } from "@/ui/importing/Undo";
 import { Button, Label, Note, Row, Screen, Title } from "@/ui/kit";
 import { SkeletonRows } from "@/ui/Skeleton";
 
@@ -46,7 +47,7 @@ export default function Import() {
     queryKey: key,
     queryFn: () => unwrap(api.GET("/api/v1/imports")),
     refetchInterval: ({ state: { data } }) =>
-      data?.some((i) => i.status === "running")
+      data?.some((i) => i.status === "running" || i.status === "undoing")
         ? 1500
         : data?.some((i) => i.digest.status === "running")
           ? 5000
@@ -85,8 +86,22 @@ export default function Import() {
     onError: fail,
   });
 
+  const undo = useMutation({
+    mutationFn: (id: string) => unwrap(api.POST("/api/v1/imports/{id}/undo", { params: { path: { id } } })),
+    onMutate: () => setSaid(undefined),
+    onSuccess: refresh,
+    onError: fail,
+  });
+
   const items = all.data ?? [];
   const now = items.find((i) => i.id === shown) ?? items[0];
+  // What every other screen shows of it is gone.
+  const undoing = now?.status === "undoing";
+  const was = useRef(undoing);
+  useEffect(() => {
+    if (was.current && !undoing) void qc.invalidateQueries();
+    was.current = undoing;
+  }, [undoing, qc]);
   const again = (item: Item) =>
     run.mutate({
       id: item.id,
@@ -149,6 +164,12 @@ export default function Import() {
             />
           )}
         </View>
+      )}
+      {now && (now.status === "done" || now.status === "failed") && (
+        <UndoButton item={now} busy={undo.isPending} onUndo={() => undo.mutate(now.id)} />
+      )}
+      {now && (now.status === "undoing" || now.status === "undone") && (
+        <Undone item={now} starting={run.isPending} onAgain={() => again(now)} />
       )}
 
       {items.length > 1 && (
