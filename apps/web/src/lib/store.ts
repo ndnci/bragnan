@@ -289,6 +289,7 @@ export function openSubject(
   else if (subject.kind === "skill" && subject.id) ui.go({ panel: "skills", skill: subject.id });
   // A request, as its address opens it: one that waits at a limit, for instance (ADR-0098).
   else if (subject.kind === "run" && subject.id) ui.go({ panel: null, request: subject.id });
+  else if (subject.kind === "health") ui.openPanel("health");
   else if (subject.kind === "api") ui.openSettings("apis");
   else if (subject.kind === "workshop") ui.openSettings("workshop");
   else if (subject.kind === "training" && subject.id)

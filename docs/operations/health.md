@@ -29,12 +29,15 @@ Each check has a category and a status.
 | Background jobs | admins | failed jobs, jobs waiting for more than five minutes | [Server activity](server-activity.md) says which; then the worker and its logs |
 | Disk space | admins | free space where the storage directory lives: critical under 2 GiB or 2 %, warning under 10 GiB or 10 % | free space or grow the disk |
 | Memory | admins | free memory, within the container limit when there is one | give the container more memory |
+| The server | admins | the load, the memory and the worker's own limit, for the whole server. When they stay bad for two minutes, Bragnan's optional work waits (ADR-0127) | `top` on the server says which programs are responsible |
+| Given up for now | admins | what Bragnan tried several times, then stopped trying: a mailbox, the index of the memory, Python for the apps, a science kit | fix the reason shown, then **Try again now** (`POST /api/v1/admin/health/recheck`) |
 | HTTPS | admins | the public URL uses HTTPS (not needed on `localhost`) | put Bragnan behind a reverse proxy with a certificate ([Compose](docker-compose.md)) |
 | Vault keys | admins | every secret uses the newest master key | `bragnan vault rotate` |
 | Administrator sign-in | admins | administrators without two-step sign-in or a passkey | ask them to add one |
 | Language models | admins | at least one model provider | My Bragnan → Models |
 | Spending limits | admins | at least one budget | Administration → Limits & prices |
 | Backups | admins | always **unknown**: backups are made outside Bragnan | run `./install.sh backup` on a schedule and test `./install.sh restore` ([Installing](install.md)) |
+| Code sandbox | admins | whether programs start in it, with the container engine's own message when they do not | [When nothing starts](sandbox.md#when-nothing-starts), then **Try again now** |
 | Email, malware scan, single sign-on | admins | whether they are set up (and, for ClamAV, whether it answers) | Administration → Outgoing email (or `BRAGNAN_SMTP_*`), `BRAGNAN_CLAMAV_ADDR`, Administration → Single sign-on |
 
 The worker reports every time it looks for expired jobs; reports older than a day are deleted.

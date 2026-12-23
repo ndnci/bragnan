@@ -3,7 +3,6 @@
 
 use std::path::PathBuf;
 use std::sync::Arc;
-use std::sync::atomic::{AtomicU8, Ordering};
 use std::time::Duration;
 
 use bytes::Bytes;
@@ -13,6 +12,8 @@ use hyper_util::rt::TokioIo;
 use serde_json::Value;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::UnixStream;
+
+use crate::gate::{Gate, Heard};
 
 /// Largest answer read from the engine (JSON documents, not logs).
 const MAX_ANSWER: usize = 4 * 1024 * 1024;
@@ -29,24 +30,56 @@ pub enum DockerError {
     Protocol,
     #[error("the container engine did not answer in time")]
     Timeout,
+    /// The sandbox turned itself off ([`crate::gate`]): the engine was not asked.
+    #[error("the sandbox is off: {0}")]
+    Off(String),
 }
 
 #[derive(Debug, Clone)]
 pub struct Docker {
     socket: PathBuf,
-    /// Whether the last container started: the engine may answer while gVisor starts nothing.
-    starts: Arc<AtomicU8>,
+    /// Whether it starts containers: the engine may answer while gVisor starts nothing.
+    pub gate: Arc<Gate>,
+    /// Containers pass the gate, and what becomes of them is told to it.
+    guarded: bool,
 }
-
-const NOT_TRIED: u8 = 0;
-const STARTS: u8 = 1;
-const STARTS_NOT: u8 = 2;
 
 impl Docker {
     pub fn new(socket: impl Into<PathBuf>) -> Self {
         Docker {
             socket: socket.into(),
-            starts: Arc::default(),
+            gate: Arc::default(),
+            guarded: true,
+        }
+    }
+
+    /// The same engine behind another gate, for tests.
+    #[must_use]
+    pub fn behind(mut self, gate: Gate) -> Self {
+        self.gate = Arc::new(gate);
+        self
+    }
+
+    /// The same engine for the gate itself, which tries it while everybody else waits.
+    pub(crate) fn unguarded(&self) -> Self {
+        Docker {
+            guarded: false,
+            ..self.clone()
+        }
+    }
+
+    /// Lets something that leads to a container through, or says that the sandbox is off.
+    async fn pass(&self) -> Result<(), DockerError> {
+        if self.guarded {
+            self.gate.pass().await
+        } else {
+            Ok(())
+        }
+    }
+
+    fn heard(&self, failed: Option<&DockerError>) {
+        if self.guarded {
+            self.gate.heard(failed.map_or(Heard::Started, Heard::Failed));
         }
     }
 
@@ -141,6 +174,22 @@ impl Docker {
     pub async fn has_runtime(&self, name: &str) -> Result<bool, DockerError> {
         let info = self.call(Method::GET, "/info", None).await?;
         Ok(info["Runtimes"].get(name).is_some())
+    }
+
+    /// What tells this engine from another one: its version, its runtimes, the server's kernel. A new
+    /// one is worth trying again when the last started nothing.
+    pub async fn fingerprint(&self) -> Result<String, DockerError> {
+        let info = self.call(Method::GET, "/info", None).await?;
+        Ok([
+            "ServerVersion",
+            "KernelVersion",
+            "DefaultRuntime",
+            "Runtimes",
+            "ContainerdCommit",
+            "RuncCommit",
+        ]
+        .map(|k| info[k].to_string())
+        .join(" "))
     }
 
     /// The memory and the processors of the server.
@@ -245,15 +294,17 @@ impl Docker {
             .map(|_| ())
     }
 
-    /// Creates a container; returns its ID.
+    /// Creates a container; returns its ID. Refused at once when the sandbox is off.
     pub async fn create(&self, name: &str, spec: &Value) -> Result<String, DockerError> {
+        self.pass().await?;
         let v = self
             .call(
                 Method::POST,
                 &format!("/containers/create?name={}", encode(name)),
                 Some(spec),
             )
-            .await?;
+            .await
+            .inspect_err(|e| self.heard(Some(e)))?;
         v["Id"].as_str().map(str::to_owned).ok_or(DockerError::Protocol)
     }
 
@@ -300,26 +351,8 @@ impl Docker {
             .call(Method::POST, &format!("/containers/{}/start", encode(id)), None)
             .await
             .map(|_| ());
-        match &started {
-            Ok(()) => self.starts.store(STARTS, Ordering::Relaxed),
-            // Removed meanwhile, or no engine to ask: it says nothing about starting.
-            Err(
-                DockerError::Refused {
-                    status: 404 | 409, ..
-                }
-                | DockerError::Unreachable(_),
-            ) => {}
-            Err(_) => self.starts.store(STARTS_NOT, Ordering::Relaxed),
-        }
+        self.heard(started.as_ref().err());
         started
-    }
-
-    /// Whether the last container started; `None` before the first one.
-    pub fn starts(&self) -> Option<bool> {
-        match self.starts.load(Ordering::Relaxed) {
-            NOT_TRIED => None,
-            now => Some(now == STARTS),
-        }
     }
 
     /// Waits for the container to stop; returns its exit status.
@@ -350,6 +383,16 @@ impl Docker {
         )
         .await
         .map(|_| ())
+    }
+
+    /// IDs of all the containers of this engine, running or not.
+    pub async fn all_containers(&self) -> Result<Vec<String>, DockerError> {
+        let v = self.call(Method::GET, "/containers/json?all=1", None).await?;
+        let ids = v.as_array().ok_or(DockerError::Protocol)?;
+        Ok(ids
+            .iter()
+            .filter_map(|c| c["Id"].as_str().map(str::to_owned))
+            .collect())
     }
 
     /// IDs of the containers (running or not) carrying a label.
@@ -415,6 +458,7 @@ impl Docker {
         labels: &Value,
         gateway: bool,
     ) -> Result<String, DockerError> {
+        self.pass().await?;
         let mut body = serde_json::json!({
             "Name": name,
             "Driver": "bridge",
@@ -607,36 +651,5 @@ mod tests {
         assert_eq!(encode("{\"a\":1}"), "%7B%22a%22%3A1%7D");
         assert!(valid_image("ghcr.io/example/runtime:1.2@sha256:abc"));
         assert!(!valid_image("x y") && !valid_image("../x") && !valid_image("-x"));
-    }
-
-    #[tokio::test]
-    async fn a_container_that_does_not_start_is_remembered_until_one_does() {
-        let socket = std::env::temp_dir().join(format!("bragnan-engine-{}.sock", std::process::id()));
-        let _ = std::fs::remove_file(&socket);
-        let engine = tokio::net::UnixListener::bind(&socket).unwrap();
-        tokio::spawn(async move {
-            for answer in [
-                "500 Internal Server Error\r\nContent-Length: 27\r\n\r\n{\"message\":\"runsc failed\"}\n",
-                "404 Not Found\r\nContent-Length: 2\r\n\r\n{}",
-                "204 No Content\r\n\r\n",
-            ] {
-                let (mut s, _) = engine.accept().await.unwrap();
-                let mut asked = [0u8; 1024];
-                let _ = s.read(&mut asked).await;
-                s.write_all(format!("HTTP/1.1 {answer}").as_bytes())
-                    .await
-                    .unwrap();
-            }
-        });
-        let docker = Docker::new(&socket);
-        assert_eq!(docker.starts(), None);
-        assert!(docker.start("a").await.is_err());
-        assert_eq!(docker.starts(), Some(false));
-        // One removed meanwhile says nothing about the others.
-        assert!(docker.start("b").await.is_err());
-        assert_eq!(docker.starts(), Some(false));
-        docker.start("c").await.unwrap();
-        assert_eq!(docker.clone().starts(), Some(true));
-        let _ = std::fs::remove_file(&socket);
     }
 }

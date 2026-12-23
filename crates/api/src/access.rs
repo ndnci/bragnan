@@ -93,6 +93,7 @@ const LINES: &[(On, &str, Needs)] = &[
     (All, "/admin/updates", One(C::Server)),
     (All, "/admin/diagnostics", One(C::Server)),
     (All, "/admin/vault/rotate", One(C::Server)),
+    (All, "/admin/health/recheck", One(C::Server)),
     // Nothing of the instance is open because a line was forgotten.
     (All, "/admin", One(C::Owners)),
     // ── One's own account, and what stops something: always ──

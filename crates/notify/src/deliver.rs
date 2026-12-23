@@ -444,6 +444,7 @@ pub fn link(public_url: &str, subject: &Value) -> String {
         // Submissions to an instance's own registry are reviewed in Apps.
         Some("app_submission") => Some("/apps".to_owned()),
         Some("settings") => app_links::section(id).map(str::to_owned),
+        Some("health") => Some("/health".to_owned()),
         _ => None,
     };
     format!("{public_url}{}", path.as_deref().unwrap_or("/"))
@@ -1788,6 +1789,10 @@ mod tests {
         assert_eq!(
             link("https://b.example", &json!({"kind": "settings", "id": "updates"})),
             "https://b.example/admin/updates"
+        );
+        assert_eq!(
+            link("https://b.example", &json!({"kind": "health"})),
+            "https://b.example/health"
         );
         assert_eq!(
             link("https://b.example", &json!({"kind": "settings", "id": "nowhere"})),

@@ -44,6 +44,9 @@ pub struct Health {
     /// Whether the last container started; nothing before the first one.
     #[serde(default)]
     pub starts: Option<bool>,
+    /// Why the sandbox turned itself off, when it did (ADR-0127).
+    #[serde(default)]
+    pub off: Option<crate::gate::Off>,
     pub isolation: String,
     pub free_slots: u64,
     /// Whether runs may ask for network.
@@ -76,6 +79,14 @@ pub struct Health {
     /// What the sandbox may take of the server.
     #[serde(default)]
     pub capacity: Option<crate::fit::Capacity>,
+}
+
+/// How trying the engine again went.
+#[derive(Debug, Clone, serde::Deserialize)]
+pub struct Rechecked {
+    pub starts: bool,
+    #[serde(default)]
+    pub off: Option<crate::gate::Off>,
 }
 
 /// An image pulled when its feature is turned on.
@@ -231,12 +242,18 @@ impl SandboxClient {
     }
 
     /// Asks the controller to pull an image (`on`, in the background) or to remove it. The workshops
-    /// are closed before theirs is removed; the homes stay.
-    pub async fn want_image(&self, which: Image, on: bool) -> Result<crate::images::ImageStatus, Error> {
+    /// are closed before theirs is removed; the homes stay. `again`: somebody asks for it now, so a pull
+    /// that failed before is tried at once.
+    pub async fn want_image(
+        &self,
+        which: Image,
+        on: bool,
+        again: bool,
+    ) -> Result<crate::images::ImageStatus, Error> {
         self.send(
             reqwest::Method::PUT,
             &format!("v1/images/{}", which.name()),
-            Some(&serde_json::json!({ "on": on })),
+            Some(&serde_json::json!({ "on": on, "again": again })),
             if which == Image::Workshop {
                 WORKSHOP_WAIT
             } else {
@@ -397,6 +414,18 @@ impl SandboxClient {
             .map_err(|_| Self::unavailable())?;
         let res = client.get(url).send().await.map_err(|_| Self::unavailable())?;
         res.json().await.map_err(|_| Self::unavailable())
+    }
+
+    /// Tries again an engine that started nothing, and images that could not be downloaded; whether
+    /// containers start now, else why not.
+    pub async fn recheck(&self) -> Result<Rechecked, Error> {
+        self.send(
+            reqwest::Method::POST,
+            "v1/recheck",
+            None::<&()>,
+            Duration::from_secs(120),
+        )
+        .await
     }
 
     /// Starts a program that answers JSON-RPC on its standard streams (an MCP server over stdio).

@@ -40,11 +40,31 @@ case "$*" in
   "context inspect "*) echo "unix://${FAKE_ROOTLESS:-/var/run/docker.sock}" ;;
   "compose version --short") echo 2.40.0 ;;
   "version "*) echo 29.0.0 ;;
+  "run "*"--runtime runsc"*)
+    echo "docker run runsc: $(cat /run/runsc-registered)" >>/tmp/calls
+    if [ -n "${FAKE_STARTS_NOTHING:-}" ] || grep -q distribution "$(cat /run/runsc-registered)"; then
+      # What Docker answered on the server of the incident (ADR-0127).
+      echo 'docker: Error response from daemon: OCI runtime start failed: starting container: setting up network: creating interfaces from net namespace "/proc/4242/ns/net": cannot run with network enabled in root network namespace' >&2
+      printf '\nRun %s for more information\n' "'docker run --help'" >&2
+      exit 125
+    fi ;;
 esac
 EOF
+# Registers itself, as the real one does. The distribution's is the same program with another name inside.
 stand_in runsc-program <<'EOF'
 #!/bin/bash
-[ "$1" = install ] && touch /run/runsc-registered
+[ "$1" = install ] && echo "$0" >/run/runsc-registered
+EOF
+{ cat "$tmp/bin/runsc-program"; echo "# distribution"; } >"$tmp/bin/runsc-distribution"
+chmod 755 "$tmp/bin/runsc-distribution"
+stand_in dpkg-query <<'EOF'
+#!/bin/bash
+[ -s /run/runsc-package ] && echo "install ok installed|$(cat /run/runsc-package)"
+EOF
+stand_in apt-cache <<'EOF'
+#!/bin/bash
+[ -e /etc/apt/sources.list.d/gvisor.list ] && [ -e /run/apt-read-it ] && echo "     runsc | 20261222.0 | https://storage.googleapis.com/gvisor/releases release/main amd64 Packages"
+echo "     runsc | 0.0~20240729.0-7 | http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages"
 EOF
 stand_in apt-get <<'EOF'
 #!/bin/bash
@@ -60,8 +80,17 @@ case " $* " in
     # apt drops root to read these: only what everybody may read counts.
     for f in "$list" /usr/share/keyrings/gvisor-archive-keyring.gpg; do
       [ "$(stat -c %a "$f")" = 644 ] || { echo "E: The repository is not signed." >&2; exit 100; }
-    done ;;
-  *" runsc "*) cp /fake/bin/runsc-program /usr/bin/runsc ;;
+    done
+    if [ -n "${FAKE_APT_SILENT:-}" ]; then
+      # A host that does not answer is only a warning for apt, unless it is told otherwise.
+      echo "W: Some index files failed to download. They have been ignored, or old ones used instead." >&2
+      [[ "$*" != *Error-Mode=any* ]] || { echo "E: Some index files failed to download." >&2; exit 100; }
+      exit 0
+    fi
+    touch /run/apt-read-it ;;
+  *" remove "*" runsc "*) rm -f /usr/bin/runsc /run/runsc-package ;;
+  *" runsc=20261222.0 "*) cp /fake/bin/runsc-program /usr/bin/runsc; echo 20261222.0 >/run/runsc-package ;;
+  *" runsc "*) cp /fake/bin/runsc-distribution /usr/bin/runsc; echo 0.0~20240729.0-7 >/run/runsc-package ;;
   *" bzip2 "*) printf '#!/bin/sh\nexec cat\n' >/usr/bin/bzip2; chmod 755 /usr/bin/bzip2 ;;
 esac
 EOF
@@ -144,6 +173,25 @@ in_container FAKE_APT_403=1 -- "$host"
 check "an archive that does not match its checksum is refused" says "does not match its checksum"
 check "and not installed" quiet_about "runsc:"
 mv "$tmp/www/good" "$tmp/www/gvisor.tar.bz2"
+
+in_container FAKE_APT_SILENT=1 -- "$host"
+check "when the source does not answer, the distribution's package is never taken instead" says "runsc: /usr/local/bin/runsc"
+check "and the archive works" says "exit=0"
+in_container FAKE_STARTS_NOTHING=1 -- "$host"
+check "a gVisor that Docker lists but that starts nothing is refused" says "exit=1"
+check "with the engine's own words" says "cannot run with network enabled in root network namespace"
+check "after a single try" test "$(grep -c '^docker run runsc' "$log")" = 1
+old='cp /fake/bin/runsc-distribution /usr/bin/runsc; echo 0.0~20240729.0-7 >/run/runsc-package; echo /usr/bin/runsc >/run/runsc-registered;'
+in_container -- "$old $host"
+check "the distribution's own, already registered, is replaced" says "runsc=20261222.0"
+check "and the new one starts a container" says "exit=0"
+check "without ever starting one with the old" test "$(grep -c '^docker run runsc' "$log")" = 1
+in_container FAKE_APT_SILENT=1 -- "$old $host"
+check "replaced by the archive, it is removed" says "remove -y -qq runsc"
+check "and Docker uses the new one" says "docker run runsc: /usr/local/bin/runsc"
+in_container -- "echo 20261222.0 >/run/runsc-package; cp /fake/bin/runsc-program /usr/bin/runsc; echo /usr/bin/runsc >/run/runsc-registered; $host"
+check "one that works is proved and left alone" quiet_about "apt-get"
+check "and said to work" says "a container really started with it"
 
 echo "Docker without root"
 tar -C deploy/compose -czf "$tmp/www/bragnan-deploy-9.9.9.tar.gz" compose.yml Caddyfile initdb

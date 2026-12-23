@@ -71,7 +71,7 @@ pub async fn set(
     tracing::warn!(enabled = req.enabled, "Python apps switched");
     // The worker downloads or deletes the runtime now rather than at the next hour.
     let second = OffsetDateTime::now_utc().unix_timestamp();
-    let job = bragnan_queue::NewJob::new("default", instance::KIND, serde_json::json!({}))
+    let job = bragnan_queue::NewJob::new("default", instance::KIND, serde_json::json!({ "again": true }))
         .idempotency_key(format!("apps.python_runtime:{}:{second}", req.enabled))
         .priority(5)
         .max_attempts(1);
