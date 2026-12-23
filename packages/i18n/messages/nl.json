@@ -868,6 +868,27 @@
         "provider": "De gekozen provider kan niet worden gebruikt: deze wordt niet langer gedeeld of de instellingen zijn onjuist.",
         "remote_refused": "De provider bevindt zich buiten je netwerk en het is niet toegestaan om privéteksten naar hem te verzenden.",
         "failed": "Het model kon niet worden geladen op deze server."
+      },
+      "means": {
+        "found": "Wat wordt gevonden",
+        "texts": "Jouw teksten",
+        "server": "Deze server",
+        "serverAny": "{choice, select, off {Er is geen geheugen nodig voor een model.} other {Het model blijft de hele tijd in het geheugen.}}",
+        "local": {
+          "found": "Jouw herinneringen, documenten en onderwerpen op basis van wat ze betekenen, in elke taal die het model kent. De assistent vindt op deze manier ook de juiste tools voor een verzoek.",
+          "texts": "Wordt op deze server gelezen en naar niemand verzonden.",
+          "server": "Het model blijft de hele tijd in het geheugen: {memory} voor {name}."
+        },
+        "provider": {
+          "found": "Jouw herinneringen, documenten en onderwerpen op basis van wat ze betekenen, in elke taal die het model kent. De assistent vindt op deze manier ook de juiste tools voor een verzoek.",
+          "texts": "Verzonden naar de provider: jouw herinneringen en documenten om ze te indexeren, daarna elk van jouw berichten en zoekopdrachten.",
+          "server": "Hier is geen geheugen nodig voor een model. De provider kan kosten in rekening brengen voor wat hij berekent."
+        },
+        "off": {
+          "found": "Alleen de woorden die zijn geschreven: een herinnering in een andere taal, of met andere woorden gezegd, wordt gemist. De assistent kiest ook zijn tools op basis van woorden, wat buiten het Engels minder goed werkt.",
+          "texts": "Wordt op deze server gelezen en naar niemand verzonden.",
+          "server": "Geen model blijft in het geheugen: {name} zou {memory} innemen."
+        }
       }
     },
     "sectionsOf": {

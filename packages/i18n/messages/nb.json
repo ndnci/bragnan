@@ -868,6 +868,27 @@
         "provider": "Den valgte leverandøren kan ikke brukes: den deles ikke lenger, eller innstillingene er feil.",
         "remote_refused": "Leverandøren er utenfor nettverket ditt, og det er ikke tillatt å sende private tekster til den.",
         "failed": "Modellen kunne ikke lastes på denne serveren."
+      },
+      "means": {
+        "found": "Det som blir funnet",
+        "texts": "Dine tekster",
+        "server": "Denne serveren",
+        "serverAny": "{choice, select, off {Ingen modell trenger minne.} other {Modellen forblir i minnet hele tiden.}}",
+        "local": {
+          "found": "Dine minner, dokumenter og emner etter hva de betyr, på alle språk modellen kan. Assistenten finner også de riktige verktøyene for en forespørsel på denne måten.",
+          "texts": "Leses på denne serveren, og sendes til ingen.",
+          "server": "Modellen forblir i minnet hele tiden: {memory} for {name}."
+        },
+        "provider": {
+          "found": "Dine minner, dokumenter og emner etter hva de betyr, på alle språk modellen kan. Assistenten finner også de riktige verktøyene for en forespørsel på denne måten.",
+          "texts": "Sendes til leverandøren: dine minner og dokumenter for å indeksere dem, deretter hver av dine meldinger og søk.",
+          "server": "Ingen modell trenger minne her. Leverandøren kan kreve betaling for det den beregner."
+        },
+        "off": {
+          "found": "Bare ordene som er skrevet: et minne på et annet språk, eller sagt med andre ord, blir oversett. Assistenten velger også verktøyene sine etter ord, noe som fungerer dårligere utenfor engelsk.",
+          "texts": "Leses på denne serveren, og sendes til ingen.",
+          "server": "Ingen modell forblir i minnet: {name} ville ta {memory}."
+        }
       }
     },
     "sectionsOf": {

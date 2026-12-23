@@ -868,6 +868,27 @@
         "provider": "Seçilen sağlayıcı kullanılamıyor: artık paylaşılmıyor veya ayarları yanlış.",
         "remote_refused": "Sağlayıcı ağınızın dışında ve ona özel metinler göndermeye izin verilmiyor.",
         "failed": "Model bu sunucuya yüklenemedi."
+      },
+      "means": {
+        "found": "Bulunan",
+        "texts": "Metinleriniz",
+        "server": "Bu sunucu",
+        "serverAny": "{choice, select, off {Bir model için belleğe gerek yoktur.} other {Model her zaman bellekte kalır.}}",
+        "local": {
+          "found": "Anılarınız, belgeleriniz ve konularınız, modelin bildiği her dilde, anlamlarına göre. Asistan ayrıca bu şekilde bir istek için doğru araçları bulur.",
+          "texts": "Bu sunucuda okunur ve kimseye gönderilmez.",
+          "server": "Model her zaman bellekte kalır: {memory} {name} için."
+        },
+        "provider": {
+          "found": "Anılarınız, belgeleriniz ve konularınız, modelin bildiği her dilde, anlamlarına göre. Asistan ayrıca bu şekilde bir istek için doğru araçları bulur.",
+          "texts": "Sağlayıcıya gönderilir: anılarınız ve belgeleriniz indekslenmek üzere, ardından her bir mesajınız ve aramanız.",
+          "server": "Burada bir model için belleğe gerek yoktur. Sağlayıcı, hesapladığı şey için ücret talep edebilir."
+        },
+        "off": {
+          "found": "Yalnızca yazılan sözcükler: başka bir dildeki bir anı veya başka sözcüklerle söylenen bir şey kaçırılır. Asistan ayrıca araçlarını sözcüklere göre seçer, bu da İngilizce dışında daha az iyi çalışır.",
+          "texts": "Bu sunucuda okunur ve kimseye gönderilmez.",
+          "server": "Hiçbir model bellekte kalmaz: {name} {memory} kullanırdı."
+        }
       }
     },
     "sectionsOf": {

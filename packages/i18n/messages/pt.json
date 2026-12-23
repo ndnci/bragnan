@@ -868,6 +868,27 @@
         "provider": "O provedor escolhido não pode ser usado: não está mais partilhado ou as suas definições estão erradas.",
         "remote_refused": "O provedor está fora da sua rede e o envio de textos privados para ele não é permitido.",
         "failed": "O modelo não pôde ser carregado neste servidor."
+      },
+      "means": {
+        "found": "O que é encontrado",
+        "texts": "Os seus textos",
+        "server": "Este servidor",
+        "serverAny": "{choice, select, off {Nenhuma memória é necessária para um modelo.} other {O modelo permanece na memória o tempo todo.}}",
+        "local": {
+          "found": "As suas memórias, documentos e tópicos pelo que significam, em todos os idiomas que o modelo conhece. O assistente também encontra as ferramentas certas para uma solicitação dessa forma.",
+          "texts": "Lido neste servidor, e não enviado a ninguém.",
+          "server": "O modelo permanece na memória o tempo todo: {memory} para {name}."
+        },
+        "provider": {
+          "found": "As suas memórias, documentos e tópicos pelo que significam, em todos os idiomas que o modelo conhece. O assistente também encontra as ferramentas certas para uma solicitação dessa forma.",
+          "texts": "Enviado ao provedor: as suas memórias e documentos para indexá-los, depois cada uma das suas mensagens e pesquisas.",
+          "server": "Nenhuma memória é necessária aqui para um modelo. O provedor pode cobrar pelo que computa."
+        },
+        "off": {
+          "found": "Apenas as palavras que são escritas: uma memória em outro idioma, ou dita com outras palavras, é perdida. O assistente também escolhe as suas ferramentas por palavras, o que funciona menos bem fora do inglês.",
+          "texts": "Lido neste servidor, e não enviado a ninguém.",
+          "server": "Nenhum modelo permanece na memória: {name} ocuparia {memory}."
+        }
       }
     },
     "sectionsOf": {

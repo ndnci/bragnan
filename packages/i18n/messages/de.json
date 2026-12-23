@@ -868,6 +868,27 @@
         "provider": "Der gewählte Anbieter kann nicht genutzt werden: Er ist nicht mehr geteilt oder falsch eingestellt.",
         "remote_refused": "Der Anbieter ist außerhalb deines Netzwerks, und private Texte an ihn zu senden ist nicht erlaubt.",
         "failed": "Das Modell konnte auf diesem Server nicht geladen werden."
+      },
+      "means": {
+        "found": "Was gefunden wird",
+        "texts": "Deine Texte",
+        "server": "Dieser Server",
+        "serverAny": "{choice, select, off {Für ein Modell wird kein Speicher benötigt.} other {Das Modell bleibt ständig im Speicher.}}",
+        "local": {
+          "found": "Deine Erinnerungen, Dokumente und Themen nach ihrer Bedeutung, in jeder Sprache, die das Modell kennt. Der Assistent findet auf diese Weise auch die richtigen Werkzeuge für eine Anfrage.",
+          "texts": "Auf diesem Server gelesen und an niemanden gesendet.",
+          "server": "Das Modell bleibt ständig im Speicher: {memory} für {name}."
+        },
+        "provider": {
+          "found": "Deine Erinnerungen, Dokumente und Themen nach ihrer Bedeutung, in jeder Sprache, die das Modell kennt. Der Assistent findet auf diese Weise auch die richtigen Werkzeuge für eine Anfrage.",
+          "texts": "An den Anbieter gesendet: deine Erinnerungen und Dokumente, um sie zu indizieren, dann jede deiner Nachrichten und Suchanfragen.",
+          "server": "Hier wird für ein Modell kein Speicher benötigt. Der Anbieter kann für die Berechnungen Gebühren erheben."
+        },
+        "off": {
+          "found": "Nur die geschriebenen Wörter: Eine Erinnerung in einer anderen Sprache oder mit anderen Worten ausgedrückt, wird übersehen. Der Assistent wählt seine Werkzeuge ebenfalls nach Wörtern aus, was außerhalb des Englischen weniger gut funktioniert.",
+          "texts": "Auf diesem Server gelesen und an niemanden gesendet.",
+          "server": "Kein Modell bleibt im Speicher: {name} würde {memory} benötigen."
+        }
       }
     },
     "sectionsOf": {
