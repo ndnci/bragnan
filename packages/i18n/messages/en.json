@@ -7226,7 +7226,7 @@
     },
     "preview": {
       "title": "Before importing from {platform}",
-      "intro": "Nothing is imported yet. Check what goes where, tick the secrets to keep, then import.",
+      "intro": "Nothing is imported yet. Check what goes where, then import.",
       "instructions": "Instructions, read as how to work for you",
       "memory": "Memory",
       "skills": "Skills, waiting for your review",
@@ -7538,6 +7538,7 @@
     },
     "check": {
       "whole": "Everything the archive holds is here",
+      "chosen": "Everything you chose is here",
       "missing": "Something is missing",
       "line": "{what}: {there} of {expected}",
       "what": {

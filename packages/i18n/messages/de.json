@@ -1342,6 +1342,7 @@
       "login_needed": "Dies erfordert einen Benutzernamen und ein Passwort: Wähle einen Login.",
       "token_url": "Gib die Adresse ein, die Tokens ausgibt.",
       "not_the_login_site": "Verwende die Website der Zugangsdaten (oder eine Subdomain davon).",
+      "unsafe_archive": "Dieses Archiv kann nicht sicher geöffnet werden (Pfade außerhalb oder beschädigt).",
       "not_an_archive": "Wähle ein zip- oder tar.gz-Archiv.",
       "not_from_an_agent": "Dieses Archiv stammt weder von OpenClaw, Hermes Agent oder Claude Code noch aus einem ChatGPT-Export.",
       "invalid_card_number": "Das ist keine gültige Kartennummer.",
@@ -1500,7 +1501,8 @@
       "model_gone": "Die Modelldatei befindet sich nicht mehr in den Dateien: sie kann nicht mehr verwendet werden. Der Bericht bleibt erhalten.",
       "no_known_column": "Diese Tabelle hat keine der Spalten, die das Modell kennt.",
       "not_set_up": "Dieser Dienst ist auf diesem Server nicht eingerichtet.",
-      "too_few": "Es gibt noch nicht genug."
+      "too_few": "Es gibt noch nicht genug.",
+      "no_room": "Auf diesem Server ist kein Platz mehr für dieses Archiv. Gib etwas Speicherplatz frei und versuche es erneut."
     },
     "payload_too_large": "Das ist größer als erlaubt.",
     "demo": "In der Demo nicht dabei: auf deinem eigenen Bragnan funktioniert es."
@@ -7178,6 +7180,7 @@
   "agentImports": {
     "title": "Aus einem anderen Assistenten importieren",
     "intro": "Übernimm deine Anweisungen, dein Gedächtnis, deine Skills, Unterhaltungen und Schlüssel aus OpenClaw, Hermes Agent, Claude Code oder ChatGPT. Du siehst alles, bevor etwas importiert wird.",
+    "sources": "Stoppe den Assistenten und lade ein Zip oder tar.gz seines Ordners hoch (~/.openclaw, ~/.hermes oder ~/.claude) oder den Datenexport, den ChatGPT dir sendet. Das importierte Archiv wird verschlüsselt aufbewahrt, bis du es löschst: nichts kann unterwegs verloren gehen.",
     "choose": "Archiv wählen",
     "uploading": "Archiv wird hochgeladen",
     "reading": "Archiv wird gelesen…",
@@ -7223,7 +7226,7 @@
     },
     "preview": {
       "title": "Vor dem Import aus {platform}",
-      "intro": "Noch wird nichts importiert. Prüfe, was wohin kommt, hake die Geheimnisse an, die du behalten willst, und importiere dann.",
+      "intro": "Es wurde noch nichts importiert. Überprüfe, was wohin gehört, und importiere dann.",
       "instructions": "Anweisungen, gelesen als die Art, wie du arbeiten willst",
       "memory": "Gedächtnis",
       "skills": "Skills, warten auf deine Prüfung",
@@ -7239,12 +7242,45 @@
       "filesMore": "und {count} weitere",
       "notImported": "Nicht importiert",
       "run": "Importieren",
-      "cancel": "Abbrechen"
+      "cancel": "Abbrechen",
+      "conversationsIntro": "Jede Konversation kommt vollständig, in ihrer Reihenfolge, mit ihrer Formatierung, ihrem Code, ihren Schritten und ihren Dateien. Die Teile einer langen Konversation, die der andere Assistent zerschnitten hatte, werden wieder zusammengesetzt.",
+      "joined": "{count, plural, one {aus # Teil wieder zusammengesetzt} other {aus # Teilen wieder zusammengesetzt}}",
+      "helpers": "{count, plural, one {# eines Helfers, in seiner Unterhaltung} other {# von Helfern, in ihren Unterhaltungen}}",
+      "itself": "{count, plural, one {# von einer Automatisierung gestartet} other {# von Automatisierungen gestartet}}",
+      "people": "Niemand kann sie zählen, bevor die Unterhaltungen und Notizen gelesen sind. Ist das Lesen unten eingeschaltet, fügt Bragnan die gefundenen Personen unter Erinnerungen, Personen hinzu.",
+      "automationsIntro": "Sie kommen pausiert an, damit nichts zweimal läuft. Schalte jede ein, wenn der andere Assistent sie nicht mehr ausführt.",
+      "byHand": "für ihren Zeitplan gibt es hier keine Entsprechung: du startest sie selbst",
+      "tasks": "{count, plural, one {# Aufgabe} other {# Aufgaben}}",
+      "vault": "Die gefundenen Passwörter und Schlüssel sind unten aufgelistet: markiere die, die behalten werden sollen.",
+      "behindIntro": "Diese Teile sind außerhalb des anderen Assistenten nutzlos oder konnten nicht gelesen werden. Sie bleiben im ursprünglichen Archiv, das Bragnan aufbewahrt.",
+      "allSecrets": "Alle behalten",
+      "kept": "Das ursprüngliche Archiv wird verschlüsselt aufbewahrt, bis du es löschst.",
+      "choose": "Deaktiviere, was du nicht möchtest: Es bleibt im ursprünglichen Archiv und du kannst es später importieren.",
+      "all": "Alles aktivieren",
+      "none": "Alles deaktivieren",
+      "nothing": "Es ist nichts aktiviert."
     },
     "report": {
       "title": "Aus {platform} importiert",
+      "failed": "Der Import wurde vor dem Ende gestoppt, und sein Archiv ist nicht mehr hier. Lade es erneut hoch, um es noch einmal zu versuchen: Nichts wird doppelt hinzugefügt.",
       "duplicates": "{count, plural, one {# war schon vorhanden} other {# waren schon vorhanden}}",
-      "skillErrors": "Nicht importierte Skills"
+      "skillErrors": "Nicht importierte Skills",
+      "intro": "Jede Karte öffnet den Ort, an dem sich die Dinge jetzt befinden.",
+      "paused": "{count, plural, one {# Automatisierung ist pausiert: schalte sie ein, wenn der andere Assistent sie nicht mehr ausführt.} other {# Automatisierungen sind pausiert: schalte jede ein, wenn der andere Assistent sie nicht mehr ausführt.}}",
+      "byHand": "{count, plural, one {Für den Zeitplan von # Automatisierung gibt es hier keine Entsprechung: Du startest sie selbst, ihre Beschreibung sagt, wann sie lief.} other {Für den Zeitplan von # Automatisierungen gibt es hier keine Entsprechung: Du startest sie selbst, ihre Beschreibungen sagen, wann sie liefen.}}",
+      "aside": {
+        "copies": "{count, plural, one {# Nachricht war zweimal vorhanden: sie wurde einmal importiert.} other {# Nachrichten waren zweimal vorhanden: sie wurden einmal importiert.}}",
+        "undone": "{count, plural, one {# Nachricht, die du rückgängig gemacht hattest oder neu beantworten ließest, wurde ausgelassen.} other {# Nachrichten, die du rückgängig gemacht hattest oder neu beantworten ließest, wurden ausgelassen.}}",
+        "internal": "{count, plural, one {# Notiz, die der andere Assistent für sich selbst geschrieben hatte, wurde ausgelassen.} other {# Notizen, die der andere Assistent für sich selbst geschrieben hatte, wurden ausgelassen.}}",
+        "masked": "{count, plural, one {# Zeile, die wie ein Passwort oder ein Schlüssel aussah, ist ausgeblendet.} other {# Zeilen, die wie ein Passwort oder ein Schlüssel aussahen, sind ausgeblendet.}}",
+        "missing": "{count, plural, one {Der andere Assistent nennt # Nachricht, deren Text nicht im Archiv ist.} other {Der andere Assistent nennt # Nachrichten, deren Text nicht im Archiv ist.}}"
+      },
+      "left": {
+        "title": "Nicht importiert, wie gewünscht",
+        "hint": "Es befindet sich noch im ursprünglichen Archiv.",
+        "gone": "Das ursprüngliche Archiv wurde gelöscht: Lade es erneut hoch, um dies zu importieren.",
+        "run": "Jetzt importieren"
+      }
     },
     "outcomes": {
       "vault": "In deinem Tresor",
@@ -7259,17 +7295,48 @@
       "database": "Datenbank",
       "derived_index": "Suchindex, von Bragnan neu aufgebaut",
       "too_large": "Zu groß",
+      "too_many_files": "Zu viele Dateien für den Bereich Dateien",
       "unreadable": "Nicht lesbar",
       "quota": "Dein Speicher ist voll",
       "failed": "Konnte nicht kopiert werden",
-      "agent_not_set_up": "Dein Assistent ist noch nicht eingerichtet"
+      "agent_not_set_up": "Dein Assistent ist noch nicht eingerichtet",
+      "program": "Lief ohne das Modell des Assistenten: Die Datei liegt unter Dateien",
+      "automation_refused": "Automatisierung, die nicht erstellt werden konnte",
+      "project_refused": "Projekt, das nicht erstellt werden konnte",
+      "notes_cut": "Notizen zu lang für eine Aufgabe: Der Anfang steht in der Aufgabe, der ganze Text unter Dateien",
+      "installed": "Teil des eigenen Programms des Assistenten oder von ihm installierte Bibliotheken",
+      "git_history": "Versionsgeschichte eines Codeprojekts; seine Dateien werden importiert",
+      "older_copies": "Ältere Kopien derselben Daten",
+      "logs": "Protokolle und temporäre Dateien",
+      "link": "Ein Link zu einem anderen Ort, dem nie gefolgt wird",
+      "damaged": "Kopiert, während der Assistent darin schrieb: das Ende könnte fehlen. Stoppe den Assistenten und erstelle das Archiv erneut."
     },
     "conversations": {
       "title": "Importierte Unterhaltungen",
+      "intro": "Alles, was du und der andere Assistent gesagt habt, zum Lesen und Durchsuchen. Um ein Thema wieder aufzugreifen, starte eine neue Unterhaltung: Die importierten Erinnerungen kommen mit.",
       "none": "Noch keine importierte Unterhaltung.",
       "untitled": "Ohne Titel",
       "you": "Du",
-      "assistant": "Assistent"
+      "assistant": "Assistent",
+      "views": {
+        "chats": "Mit dir",
+        "itself": "Von allein"
+      },
+      "search": "In diesen Konversationen suchen",
+      "notFound": "Keine Konversation enthält diese Wörter.",
+      "noneItself": "Hier ist nichts: Das sind die Unterhaltungen, die die Automatisierungen des anderen Assistenten gestartet haben.",
+      "total": "{count, plural, one {# Konversation} other {# Konversationen}}",
+      "more": "Weitere Konversationen anzeigen",
+      "moreMessages": "Den Rest anzeigen",
+      "messages": "{count, plural, one {# Nachricht} other {# Nachrichten}}",
+      "beside": "{count, plural, one {# weitere gehört dazu} other {# weitere gehören dazu}}",
+      "gone": "Diese Konversation konnte nicht geöffnet werden. Sie wurde möglicherweise gelöscht.",
+      "thinking": "Gedankengang",
+      "steps": "{count, plural, one {# Schritt} other {# Schritte}}",
+      "stepFailed": "fehlgeschlagen",
+      "stepCut": "Zu lang, um alles anzuzeigen: Das Originalarchiv enthält den Rest.",
+      "attachmentAt": "Diese Datei befand sich unter {path}. Sie wurde nicht importiert.",
+      "attachmentMissing": "Nur der Name dieser Datei ist im Archiv."
     },
     "digest": {
       "choose": "Was Bragnan liest, um daraus zu lernen",
@@ -7379,6 +7446,7 @@
       },
       "fetch": {
         "title": "Ordner holen",
+        "intro": "Stoppe zuerst den anderen Assistenten, damit seine letzten Nachrichten in seinem Ordner sind. Der Ordner wird dann auf dem Server archiviert, per SSH hierher gesendet und vor dem Import in der Vorschau angezeigt. Sein eigenes Programm und seine älteren Backups bleiben auf dem Server.",
         "go": "Holen und Vorschau zeigen",
         "running": "Wird geholt…",
         "needs": "Zeige zuerst den Fingerabdruck des Servers an und bestätige dann, dass er übereinstimmt."
@@ -7398,10 +7466,96 @@
     },
     "statusInfo": {
       "previewed": "Das Archiv wurde gelesen. Importiert wird erst, wenn du auswählst, was bleibt.",
+      "running": "Das von dir Ausgewählte wird importiert. Du kannst diese Seite verlassen.",
       "done": "Alles, was du ausgewählt hast, ist jetzt in Bragnan.",
+      "failed": "Der Import wurde vorzeitig gestoppt. Das bereits Importierte bleibt erhalten.",
       "cancelled": "Dieser Import wurde abgebrochen: Es kommt nichts mehr hinzu."
     },
-    "platformInfo": "Der Assistent, aus dem diese Unterhaltung importiert wurde."
+    "platformInfo": "Der Assistent, aus dem diese Unterhaltung importiert wurde.",
+    "cards": {
+      "names": {
+        "memory": "Erinnerungen",
+        "conversations": "Unterhaltungen",
+        "people": "Personen",
+        "automations": "Automatisierungen",
+        "tasks": "Aufgaben",
+        "vault": "Tresor",
+        "skills": "Skills",
+        "files": "Dateien",
+        "behind": "Nicht importiert"
+      },
+      "goes": {
+        "memory": "zu deinen Erinnerungsdokumenten",
+        "conversations": "zu den importierten Unterhaltungen",
+        "people": "zu Erinnerungen, Personen",
+        "automations": "pausiert, zu Automatisierungen",
+        "tasks": "zu Aufgaben",
+        "vault": "nur was du auswählst",
+        "skills": "zu Skills, zur Überprüfung",
+        "files": "zu Dateien, Imports",
+        "behind": "Grund ansehen"
+      },
+      "there": {
+        "memory": "in deinen Erinnerungsdokumenten",
+        "conversations": "unten zum Lesen und Durchsuchen",
+        "people": "in Erinnerungen, Personen",
+        "automations": "pausiert, in Automatisierungen",
+        "tasks": "in Aufgaben",
+        "vault": "in deinem Tresor",
+        "skills": "in Skills, zur Überprüfung",
+        "files": "in Dateien, Imports",
+        "behind": "Grund ansehen"
+      },
+      "peopleLater": "werden gefunden, während Bragnan liest",
+      "messages": "{count, plural, one {# Nachricht} other {# Nachrichten}}",
+      "background": "{count, plural, one {# vom Assistenten allein erledigt} other {# vom Assistenten allein erledigt}}",
+      "projects": "{count, plural, one {# Projekt} other {# Projekte}}",
+      "short": "Hier fehlt etwas",
+      "choose": "Import: {what}"
+    },
+    "steps": {
+      "title": "Import aus {platform}",
+      "titleFailed": "Der Import aus {platform} wurde gestoppt",
+      "titleDone": "Aus {platform} importiert",
+      "names": {
+        "memory": "Anweisungen und Erinnerungen",
+        "skills": "Skills",
+        "secrets": "Passwörter und Schlüssel",
+        "files": "Dateien",
+        "conversations": "Unterhaltungen",
+        "projects": "Automatisierungen, Projekte und Aufgaben",
+        "check": "Überprüfung"
+      },
+      "checkHint": "Alles wird erneut gezählt und mit dem Archiv verglichen.",
+      "nothing": "Hier gibt es nichts zu importieren",
+      "of": "{done} von {total}",
+      "stoppedHere": "Der Import wurde bei diesem Schritt gestoppt.",
+      "closable": "Du kannst dieses Fenster schließen oder die Seite verlassen: Der Import läuft weiter, und du kannst hierher zurückkehren.",
+      "failed": "Was bereits importiert wurde, ist vorhanden, und das Archiv wird aufbewahrt. Versuche es erneut: Der Import wird dort fortgesetzt, wo er gestoppt wurde, und nichts wird doppelt hinzugefügt.",
+      "progress": "Importfortschritt",
+      "show": "Schritte anzeigen",
+      "see": "Ergebnis anzeigen"
+    },
+    "check": {
+      "whole": "Alles, was das Archiv enthält, ist hier",
+      "chosen": "Alles, was du ausgewählt hast, ist hier",
+      "missing": "Etwas fehlt",
+      "line": "{what}: {there} von {expected}",
+      "what": {
+        "conversations": "Unterhaltungen",
+        "messages": "Nachrichten",
+        "files": "Dateien",
+        "tasks": "Aufgaben",
+        "automations": "Automatisierungen"
+      },
+      "missingHint": "Das Archiv enthält es noch: „Nicht importiert“ sagt, was und warum."
+    },
+    "archive": {
+      "title": "Das Originalarchiv, {size}",
+      "hint": "Verschlüsselt aufbewahrt, nur für dich. Lösche es, sobald du sicher bist, dass nichts fehlt.",
+      "download": "Herunterladen",
+      "confirm": "Das Originalarchiv löschen? Was importiert wurde, bleibt erhalten, aber was nicht importiert wurde, kann nicht mehr daraus entnommen werden."
+    }
   },
   "outgoing": {
     "title": "Ausgehende E-Mails",
@@ -8031,6 +8185,7 @@
       "admin_user_reactivated": "Hat ein Konto reaktiviert",
       "agent_import_digest": "Hat gelesen, was aus einem anderen Assistenten importiert wurde",
       "agent_import_run": "Hat aus einem anderen Assistenten importiert",
+      "agent_import_archive_deleted": "Archiv eines Imports gelöscht",
       "app_blocked": "Hat eine App gesperrt",
       "app_draft_installed": "Hat eine vom Assistenten geschriebene App installiert",
       "app_draft_submitted": "Hat eine vom Assistenten geschriebene App an das Verzeichnis gesendet",
@@ -10548,6 +10703,7 @@
       "agent_research": "Tiefenrecherche",
       "agent_run": "Anfrage",
       "agent_import_digest": "Lesen eines Imports",
+      "agent_import_run": "Importieren von einem anderen Assistenten",
       "apps_publications_check": "Den Katalog fragen, was er entschieden hat",
       "apps_python_runtime": "Vorbereiten von Python für Apps",
       "apps_review": "Sicherheitsüberprüfung einer App",

@@ -1342,6 +1342,7 @@
       "login_needed": "Dette krever et brukernavn og et passord: velg en innlogging.",
       "token_url": "Skriv inn adressen som gir tokens.",
       "not_the_login_site": "Bruk påloggingens eget nettsted (eller et underdomene av det).",
+      "unsafe_archive": "Dette arkivet kan ikke åpnes trygt (stier utenfor det, eller skadet).",
       "not_an_archive": "Velg et zip- eller tar.gz-arkiv.",
       "not_from_an_agent": "Dette arkivet er ikke fra OpenClaw, Hermes Agent, Claude Code eller en ChatGPT-eksport.",
       "invalid_card_number": "Dette er ikke et gyldig kortnummer.",
@@ -1500,7 +1501,8 @@
       "model_gone": "Modellens fil er ikke lenger i Filer: den kan ikke brukes mer. Rapporten blir værende.",
       "no_known_column": "Denne tabellen har ingen av kolonnene modellen kjenner.",
       "not_set_up": "Denne tjenesten er ikke satt opp på denne serveren.",
-      "too_few": "Det er ikke nok ennå."
+      "too_few": "Det er ikke nok ennå.",
+      "no_room": "Denne serveren har ikke plass til dette arkivet. Frigjør litt plass, og prøv igjen."
     },
     "payload_too_large": "Dette er større enn tillatt.",
     "demo": "Ikke en del av demoen: på din egen Bragnan fungerer dette."
@@ -7178,6 +7180,7 @@
   "agentImports": {
     "title": "Importer fra en annen assistent",
     "intro": "Ta med instruksjoner, minne, ferdigheter, samtaler og nøkler fra OpenClaw, Hermes Agent, Claude Code eller ChatGPT. Du ser alt før noe importeres.",
+    "sources": "Stopp assistenten, og last opp en zip eller tar.gz av mappen (~/.openclaw, ~/.hermes eller ~/.claude), eller dataeksporten ChatGPT sender deg. Arkivet du importerer blir oppbevart, kryptert, til du sletter det: ingenting kan gå tapt på veien.",
     "choose": "Velg et arkiv",
     "uploading": "Laster opp arkivet",
     "reading": "Leser arkivet…",
@@ -7223,7 +7226,7 @@
     },
     "preview": {
       "title": "Før import fra {platform}",
-      "intro": "Ingenting er importert ennå. Sjekk hva som går hvor, merk av hemmelighetene du vil beholde, og importer deretter.",
+      "intro": "Ingenting er importert ennå. Sjekk hva som går hvor, og importer deretter.",
       "instructions": "Instruksjoner, lest som hvordan jobbe for deg",
       "memory": "Minne",
       "skills": "Ferdigheter, venter på din gjennomgang",
@@ -7239,12 +7242,45 @@
       "filesMore": "og {count} til",
       "notImported": "Ikke importert",
       "run": "Importer",
-      "cancel": "Avbryt"
+      "cancel": "Avbryt",
+      "conversationsIntro": "Hver samtale kommer hel, i sin rekkefølge, med formatering, kode, trinn og filer. Delene av en lang samtale som den andre assistenten hadde kuttet opp, blir satt sammen igjen.",
+      "joined": "{count, plural, one {satt sammen fra # del} other {satt sammen fra # deler}}",
+      "helpers": "{count, plural, one {# av en hjelper, inne i samtalen} other {# av hjelpere, inne i samtalene deres}}",
+      "itself": "{count, plural, one {# startet av en automatisering} other {# startet av automatiseringer}}",
+      "people": "Ingen kan telle dem før samtalene og notatene er lest. Når lesingen nedenfor er slått på, legger Bragnan personene den finner til i Minne, Personer.",
+      "automationsIntro": "De kommer satt på pause, slik at ingenting kjøres to ganger. Slå på hver enkelt når den andre assistenten ikke lenger kjører den.",
+      "byHand": "tidsplanen har ingen tilsvarende her: du starter den selv",
+      "tasks": "{count, plural, one {# oppgave} other {# oppgaver}}",
+      "vault": "Passordene og nøklene som ble funnet, står nedenfor: huk av for dem du vil beholde.",
+      "behindIntro": "Disse delene er til ingen nytte utenfor den andre assistenten, eller kunne ikke leses. De blir i det opprinnelige arkivet, som Bragnan beholder.",
+      "allSecrets": "Behold alle",
+      "kept": "Det opprinnelige arkivet blir oppbevart, kryptert, til du sletter det.",
+      "choose": "Fjern avmerking for det du ikke vil ha: det blir værende i det opprinnelige arkivet, og du kan importere det senere.",
+      "all": "Merk alt",
+      "none": "Fjern merking av alt",
+      "nothing": "Ingenting er merket av."
     },
     "report": {
       "title": "Importert fra {platform}",
+      "failed": "Importen stoppet før slutten, og arkivet er ikke lenger her. Last det opp igjen for å prøve på nytt: ingenting legges til to ganger.",
       "duplicates": "{count, plural, one {# var allerede her} other {# var allerede her}}",
-      "skillErrors": "Ferdigheter ikke importert"
+      "skillErrors": "Ferdigheter ikke importert",
+      "intro": "Hvert kort åpner stedet der tingene nå er.",
+      "paused": "{count, plural, one {# automatisering er satt på pause: slå den på når den andre assistenten ikke lenger kjører den.} other {# automatiseringer er satt på pause: slå på hver enkelt når den andre assistenten ikke lenger kjører den.}}",
+      "byHand": "{count, plural, one {# automatisering har en tidsplan uten tilsvarende her: du starter den selv, og beskrivelsen sier når den kjørte.} other {# automatiseringer har en tidsplan uten tilsvarende her: du starter dem selv, og beskrivelsene sier når de kjørte.}}",
+      "aside": {
+        "copies": "{count, plural, one {# melding var der to ganger: den ble importert én gang.} other {# meldinger var der to ganger: de ble importert én gang.}}",
+        "undone": "{count, plural, one {# melding som du hadde angret eller fått besvart på nytt, ble utelatt.} other {# meldinger som du hadde angret eller fått besvart på nytt, ble utelatt.}}",
+        "internal": "{count, plural, one {# notat som den andre assistenten skrev for seg selv, ble utelatt.} other {# notater som den andre assistenten skrev for seg selv, ble utelatt.}}",
+        "masked": "{count, plural, one {# linje som så ut som et passord eller en nøkkel, er skjult.} other {# linjer som så ut som et passord eller en nøkkel, er skjult.}}",
+        "missing": "{count, plural, one {Den andre assistenten nevner # melding, men teksten er ikke i arkivet.} other {Den andre assistenten nevner # meldinger, men teksten deres er ikke i arkivet.}}"
+      },
+      "left": {
+        "title": "Ikke importert, som du ba om",
+        "hint": "Det er fortsatt i det opprinnelige arkivet.",
+        "gone": "Det opprinnelige arkivet ble slettet: last det opp igjen for å importere dette.",
+        "run": "Importer det nå"
+      }
     },
     "outcomes": {
       "vault": "I hvelvet ditt",
@@ -7259,17 +7295,48 @@
       "database": "Database",
       "derived_index": "Søkeindeks, gjenoppbygd av Bragnan",
       "too_large": "For stor",
+      "too_many_files": "For mange filer for Filer",
       "unreadable": "Kunne ikke leses",
       "quota": "Lagringsplassen din er full",
       "failed": "Kunne ikke kopieres",
-      "agent_not_set_up": "Assistenten din er ikke satt opp ennå"
+      "agent_not_set_up": "Assistenten din er ikke satt opp ennå",
+      "program": "Kjørte uten assistentens modell: filen ligger i Filer",
+      "automation_refused": "Automatisering som ikke kunne opprettes",
+      "project_refused": "Prosjekt som ikke kunne opprettes",
+      "notes_cut": "Notatene er for lange for en oppgave: begynnelsen står i oppgaven, hele teksten i Filer",
+      "installed": "Del av assistentens eget program, eller biblioteker den installerte",
+      "git_history": "Versjonshistorikk for et kodeprosjekt; filene i prosjektet importeres",
+      "older_copies": "Eldre kopier av de samme dataene",
+      "logs": "Logger og midlertidige filer",
+      "link": "En lenke til et annet sted: den følges aldri",
+      "damaged": "Kopiert mens assistenten skrev i den: slutten kan mangle. Stopp assistenten, og lag arkivet på nytt."
     },
     "conversations": {
       "title": "Importerte samtaler",
+      "intro": "Alt du og den andre assistenten har sagt, til å lese og søke i. Start en ny samtale for å ta opp igjen et emne: minnet du importerte, følger med deg.",
       "none": "Ingen importert samtale ennå.",
       "untitled": "Uten tittel",
       "you": "Du",
-      "assistant": "Assistent"
+      "assistant": "Assistent",
+      "views": {
+        "chats": "Med deg",
+        "itself": "Av seg selv"
+      },
+      "search": "Søk i disse samtalene",
+      "notFound": "Ingen samtale inneholder disse ordene.",
+      "noneItself": "Ingenting her: dette er samtalene som den andre assistentens automatiseringer startet.",
+      "total": "{count, plural, one {# samtale} other {# samtaler}}",
+      "more": "Vis flere samtaler",
+      "moreMessages": "Vis resten",
+      "messages": "{count, plural, one {# melding} other {# meldinger}}",
+      "beside": "{count, plural, one {# til hører til den} other {# til hører til den}}",
+      "gone": "Denne samtalen kunne ikke åpnes. Den kan ha blitt slettet.",
+      "thinking": "Slik resonnerte den",
+      "steps": "{count, plural, one {# trinn} other {# trinn}}",
+      "stepFailed": "mislyktes",
+      "stepCut": "For langt til å vises i sin helhet: resten er i det opprinnelige arkivet.",
+      "attachmentAt": "Denne filen var på {path}. Den ble ikke importert.",
+      "attachmentMissing": "Bare navnet på denne filen er i arkivet."
     },
     "digest": {
       "choose": "Hva Bragnan leser for å lære av det",
@@ -7379,6 +7446,7 @@
       },
       "fetch": {
         "title": "Hent mappen",
+        "intro": "Stopp den andre assistenten først, slik at de siste meldingene er i mappen. Mappen blir deretter arkivert på serveren, sendt hit over SSH og forhåndsvist før noe importeres. Dets eget program og eldre sikkerhetskopier blir værende på serveren.",
         "go": "Hent og forhåndsvis",
         "running": "Henter…",
         "needs": "Vis serverens fingeravtrykk først, merk deretter at det er det samme."
@@ -7398,10 +7466,96 @@
     },
     "statusInfo": {
       "previewed": "Arkivet ble lest. Ingenting importeres før du velger hva du vil beholde.",
+      "running": "Det du valgte blir importert. Du kan forlate denne siden.",
       "done": "Alt du valgte er nå i Bragnan.",
+      "failed": "Importen stoppet før den var ferdig. Det som allerede var importert, blir værende.",
       "cancelled": "Denne importen ble avbrutt: ingenting mer kommer fra den."
     },
-    "platformInfo": "Assistenten denne samtalen ble importert fra."
+    "platformInfo": "Assistenten denne samtalen ble importert fra.",
+    "cards": {
+      "names": {
+        "memory": "Minne",
+        "conversations": "Samtaler",
+        "people": "Personer",
+        "automations": "Automatiseringer",
+        "tasks": "Oppgaver",
+        "vault": "Hvelv",
+        "skills": "Ferdigheter",
+        "files": "Filer",
+        "behind": "Ikke importert"
+      },
+      "goes": {
+        "memory": "til dine minnedokumenter",
+        "conversations": "til Importerte samtaler",
+        "people": "til Minne, Personer",
+        "automations": "satt på pause, til Automatiseringer",
+        "tasks": "til Oppgaver",
+        "vault": "bare det du huker av for",
+        "skills": "til Ferdigheter, så du kan gå gjennom dem",
+        "files": "til Filer, Imports",
+        "behind": "se hvorfor"
+      },
+      "there": {
+        "memory": "i dine minnedokumenter",
+        "conversations": "til å lese og søke i nedenfor",
+        "people": "i Minne, Personer",
+        "automations": "satt på pause, i Automatiseringer",
+        "tasks": "i Oppgaver",
+        "vault": "i ditt hvelv",
+        "skills": "i Ferdigheter, så du kan gå gjennom dem",
+        "files": "i Filer, Imports",
+        "behind": "se hvorfor"
+      },
+      "peopleLater": "blir funnet mens Bragnan leser",
+      "messages": "{count, plural, one {# melding} other {# meldinger}}",
+      "background": "{count, plural, one {# utført av assistenten alene} other {# utført av assistenten alene}}",
+      "projects": "{count, plural, one {# prosjekt} other {# prosjekter}}",
+      "short": "Noe mangler her",
+      "choose": "Importer: {what}"
+    },
+    "steps": {
+      "title": "Importerer fra {platform}",
+      "titleFailed": "Importen fra {platform} stoppet",
+      "titleDone": "Importert fra {platform}",
+      "names": {
+        "memory": "Instruksjoner og minne",
+        "skills": "Ferdigheter",
+        "secrets": "Passord og nøkler",
+        "files": "Filer",
+        "conversations": "Samtaler",
+        "projects": "Automatiseringer, prosjekter og oppgaver",
+        "check": "Kontroll"
+      },
+      "checkHint": "Alt telles på nytt og sammenlignes med arkivet.",
+      "nothing": "Ingenting å importere her",
+      "of": "{done} av {total}",
+      "stoppedHere": "Importen stoppet ved dette trinnet.",
+      "closable": "Du kan lukke dette vinduet eller forlate siden: importen fortsetter, og du kan komme tilbake til den her.",
+      "failed": "Det som allerede er importert er der, og arkivet er beholdt. Prøv igjen: importen fortsetter der den stoppet, og ingenting legges til to ganger.",
+      "progress": "Importfremdrift",
+      "show": "Se trinnene",
+      "see": "Se resultatet"
+    },
+    "check": {
+      "whole": "Alt arkivet inneholder, er her",
+      "chosen": "Alt du valgte er her",
+      "missing": "Noe mangler",
+      "line": "{what}: {there} av {expected}",
+      "what": {
+        "conversations": "Samtaler",
+        "messages": "Meldinger",
+        "files": "Filer",
+        "tasks": "Oppgaver",
+        "automations": "Automatiseringer"
+      },
+      "missingHint": "Arkivet har det fortsatt: «Ikke importert» forteller hva og hvorfor."
+    },
+    "archive": {
+      "title": "Det opprinnelige arkivet, {size}",
+      "hint": "Oppbevares kryptert, kun for deg. Slett det når du er sikker på at ingenting mangler.",
+      "download": "Last ned",
+      "confirm": "Slette det opprinnelige arkivet? Det som ble importert blir værende, men det som ikke ble importert kan ikke lenger hentes fra det."
+    }
   },
   "outgoing": {
     "title": "Utgående e-post",
@@ -8031,6 +8185,7 @@
       "admin_user_reactivated": "Reaktiverte en konto",
       "agent_import_digest": "Leste hva som ble importert fra en annen assistent",
       "agent_import_run": "Importerte fra en annen assistent",
+      "agent_import_archive_deleted": "Slettet arkivet til en import",
       "app_blocked": "Blokkerte en app",
       "app_draft_installed": "Installerte en app skrevet av assistenten",
       "app_draft_submitted": "Sendte en app skrevet av assistenten til registeret",
@@ -10548,6 +10703,7 @@
       "agent_research": "Dyp forskning",
       "agent_run": "Forespørsel",
       "agent_import_digest": "Leser en import",
+      "agent_import_run": "Importerer fra en annen assistent",
       "apps_publications_check": "Forespørsel til katalogen om hva den bestemte",
       "apps_python_runtime": "Forbereder Python for apper",
       "apps_review": "Sikkerhetsgjennomgang av en app",

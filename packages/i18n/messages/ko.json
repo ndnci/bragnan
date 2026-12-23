@@ -1342,6 +1342,7 @@
       "login_needed": "사용자 이름과 비밀번호가 필요합니다: 로그인을 선택하세요.",
       "token_url": "토큰을 제공하는 주소를 입력하세요.",
       "not_the_login_site": "로그인의 자체 사이트(또는 그 하위 도메인)를 사용하세요.",
+      "unsafe_archive": "이 아카이브는 안전하게 열 수 없습니다(경로가 외부에 있거나 손상됨).",
       "not_an_archive": "zip 또는 tar.gz 아카이브를 선택하세요.",
       "not_from_an_agent": "이 아카이브는 OpenClaw, Hermes Agent, Claude Code 또는 ChatGPT 내보내기에서 가져온 것이 아닙니다.",
       "invalid_card_number": "유효한 카드 번호가 아닙니다.",
@@ -1500,7 +1501,8 @@
       "model_gone": "모델의 파일이 더 이상 파일에 없어 더 이상 사용할 수 없습니다. 보고서는 남아 있습니다.",
       "no_known_column": "이 테이블에는 모델이 알고 있는 열이 없습니다.",
       "not_set_up": "이 서버에 이 서비스가 설정되어 있지 않습니다.",
-      "too_few": "아직 충분하지 않습니다."
+      "too_few": "아직 충분하지 않습니다.",
+      "no_room": "이 서버에 이 아카이브를 위한 공간이 없습니다. 공간을 확보한 후 다시 시도하세요."
     },
     "payload_too_large": "허용된 크기보다 큽니다.",
     "demo": "데모의 일부가 아닙니다: 자신의 Bragnan에서는 작동합니다."
@@ -7178,6 +7180,7 @@
   "agentImports": {
     "title": "다른 어시스턴트에서 가져오기",
     "intro": "OpenClaw, Hermes Agent, Claude Code 또는 ChatGPT에서 지침, 메모리, 스킬, 대화 및 키를 가져옵니다. 가져오기 전에 모든 내용을 확인할 수 있습니다.",
+    "sources": "어시스턴트를 중지한 후 해당 폴더(~/.openclaw, ~/.hermes 또는 ~/.claude)의 zip 또는 tar.gz 파일이나 ChatGPT가 보내는 데이터 내보내기 파일을 업로드하세요. 가져온 아카이브는 삭제할 때까지 암호화된 상태로 유지되며, 도중에 손실되는 것은 없습니다.",
     "choose": "아카이브 선택",
     "uploading": "아카이브 업로드 중",
     "reading": "아카이브 읽는 중…",
@@ -7223,7 +7226,7 @@
     },
     "preview": {
       "title": "{platform}에서 가져오기 전",
-      "intro": "아직 가져온 것이 없습니다. 무엇이 어디로 가는지 확인하고, 유지할 비밀을 선택한 다음 가져오세요.",
+      "intro": "아직 가져온 항목이 없습니다. 어디에 무엇이 들어가는지 확인한 후 가져오세요.",
       "instructions": "지침 (당신을 위한 작업 방법으로 읽음)",
       "memory": "메모리",
       "skills": "스킬 (검토 대기 중)",
@@ -7239,12 +7242,45 @@
       "filesMore": "외 {count}개",
       "notImported": "가져오지 않음",
       "run": "가져오기",
-      "cancel": "취소"
+      "cancel": "취소",
+      "conversationsIntro": "각 대화는 순서, 서식, 코드, 단계 및 파일이 그대로 유지된 채로 제공됩니다. 다른 어시스턴트가 분할했던 긴 대화의 부분들은 다시 합쳐집니다.",
+      "joined": "{count, plural, one {#개 부분에서 다시 합쳐짐} other {#개 부분에서 다시 합쳐짐}}",
+      "helpers": "{count, plural, one {해당 대화 안의 보조 어시스턴트 대화 #개} other {해당 대화 안의 보조 어시스턴트 대화 #개}}",
+      "itself": "{count, plural, one {자동화가 시작한 대화 #개} other {자동화가 시작한 대화 #개}}",
+      "people": "대화와 노트를 읽기 전에는 사람 수를 셀 수 없습니다. 아래의 읽기 기능을 켜면 Bragnan이 찾은 사람들을 메모리, 사람에 추가합니다.",
+      "automationsIntro": "두 번 실행되지 않도록 일시 중지된 상태로 가져옵니다. 다른 어시스턴트가 더 이상 실행하지 않을 때 하나씩 켜세요.",
+      "byHand": "여기에는 같은 실행 일정이 없어 직접 시작해야 합니다",
+      "tasks": "{count, plural, one {작업 #개} other {작업 #개}}",
+      "vault": "발견된 비밀번호와 키는 바로 아래에 있습니다. 보관할 항목에 체크하세요.",
+      "behindIntro": "이 부분들은 다른 어시스턴트 밖에서는 쓸모가 없거나 읽을 수 없었습니다. Bragnan이 보관하는 원본 아카이브에 남아 있습니다.",
+      "allSecrets": "모두 보관",
+      "kept": "원본 아카이브는 삭제할 때까지 암호화된 상태로 보관됩니다.",
+      "choose": "원하지 않는 항목의 체크를 해제하세요: 원본 아카이브에 남아 있으며, 나중에 가져올 수 있습니다.",
+      "all": "모두 체크",
+      "none": "모두 체크 해제",
+      "nothing": "체크된 항목이 없습니다."
     },
     "report": {
       "title": "{platform}에서 가져옴",
+      "failed": "가져오기가 끝나기 전에 중단되었으며 해당 아카이브가 더 이상 없습니다. 다시 업로드하여 재시도하세요. 두 번 추가되는 것은 없습니다.",
       "duplicates": "{count, plural, one {#개가 이미 있었습니다} other {#개가 이미 있었습니다}}",
-      "skillErrors": "가져오지 않은 스킬"
+      "skillErrors": "가져오지 않은 스킬",
+      "intro": "각 카드를 누르면 가져온 항목이 있는 곳이 열립니다.",
+      "paused": "{count, plural, one {자동화 #개가 일시 중지되어 있습니다. 다른 어시스턴트가 더 이상 실행하지 않을 때 켜세요.} other {자동화 #개가 일시 중지되어 있습니다. 다른 어시스턴트가 더 이상 실행하지 않을 때 하나씩 켜세요.}}",
+      "byHand": "{count, plural, one {자동화 #개는 여기에 같은 실행 일정이 없습니다. 직접 시작해야 하며, 설명에 원래 실행 시기가 적혀 있습니다.} other {자동화 #개는 여기에 같은 실행 일정이 없습니다. 직접 시작해야 하며, 설명에 원래 실행 시기가 적혀 있습니다.}}",
+      "aside": {
+        "copies": "{count, plural, one {메시지 #개가 두 번 들어 있어 한 번만 가져왔습니다.} other {메시지 #개가 두 번 들어 있어 한 번만 가져왔습니다.}}",
+        "undone": "{count, plural, one {실행 취소했거나 다시 답변을 요청한 메시지 #개가 제외되었습니다.} other {실행 취소했거나 다시 답변을 요청한 메시지 #개가 제외되었습니다.}}",
+        "internal": "{count, plural, one {다른 어시스턴트가 자체적으로 작성한 노트 #개가 제외되었습니다.} other {다른 어시스턴트가 자체적으로 작성한 노트 #개가 제외되었습니다.}}",
+        "masked": "{count, plural, one {비밀번호나 키처럼 보이는 줄 #개가 숨겨졌습니다.} other {비밀번호나 키처럼 보이는 줄 #개가 숨겨졌습니다.}}",
+        "missing": "{count, plural, one {다른 어시스턴트의 기록에 있는 메시지 #개는 본문이 아카이브에 없습니다.} other {다른 어시스턴트의 기록에 있는 메시지 #개는 본문이 아카이브에 없습니다.}}"
+      },
+      "left": {
+        "title": "요청하신 대로 가져오지 않음",
+        "hint": "원본 아카이브에 여전히 있습니다.",
+        "gone": "원본 아카이브가 삭제되었습니다: 이 항목을 가져오려면 다시 업로드하세요.",
+        "run": "지금 가져오기"
+      }
     },
     "outcomes": {
       "vault": "보관소에 있음",
@@ -7259,17 +7295,48 @@
       "database": "데이터베이스",
       "derived_index": "검색 색인(Bragnan이 재구축)",
       "too_large": "너무 큼",
+      "too_many_files": "‘파일’에 넣기에는 파일이 너무 많음",
       "unreadable": "읽을 수 없음",
       "quota": "저장 공간이 가득 참",
       "failed": "복사할 수 없음",
-      "agent_not_set_up": "어시스턴트가 아직 설정되지 않음"
+      "agent_not_set_up": "어시스턴트가 아직 설정되지 않음",
+      "program": "어시스턴트 모델 없이 실행되던 자동화: 해당 파일은 ‘파일’에 있음",
+      "automation_refused": "생성할 수 없는 자동화",
+      "project_refused": "생성할 수 없는 프로젝트",
+      "notes_cut": "작업에 넣기에는 너무 긴 노트: 앞부분은 작업에, 전체는 ‘파일’에 있음",
+      "installed": "어시스턴트 자체 프로그램의 일부 또는 어시스턴트가 설치한 라이브러리",
+      "git_history": "코드 프로젝트의 버전 기록: 프로젝트 파일은 가져옴",
+      "older_copies": "동일한 데이터의 이전 복사본",
+      "logs": "로그 및 임시 파일",
+      "link": "다른 위치로 연결되는 링크: 절대 따라가지 않음",
+      "damaged": "어시스턴트가 쓰는 중에 복사됨: 끝부분이 누락될 수 있음. 어시스턴트를 중지한 후 아카이브를 다시 만드세요."
     },
     "conversations": {
       "title": "가져온 대화",
+      "intro": "다른 어시스턴트와 나눈 모든 대화를 읽고 검색할 수 있습니다. 주제를 이어 가려면 새 대화를 시작하세요. 가져온 메모리가 함께합니다.",
       "none": "아직 가져온 대화가 없습니다.",
       "untitled": "제목 없음",
       "you": "사용자",
-      "assistant": "어시스턴트"
+      "assistant": "어시스턴트",
+      "views": {
+        "chats": "나와의 대화",
+        "itself": "스스로 실행"
+      },
+      "search": "이 대화에서 검색",
+      "notFound": "이 단어를 포함하는 대화가 없습니다.",
+      "noneItself": "아무것도 없습니다. 이곳은 다른 어시스턴트의 자동화가 시작한 대화가 표시되는 곳입니다.",
+      "total": "{count, plural, one {대화 #개} other {대화 #개}}",
+      "more": "더 많은 대화 보기",
+      "moreMessages": "나머지 보기",
+      "messages": "{count, plural, one {메시지 #개} other {메시지 #개}}",
+      "beside": "{count, plural, one {관련 대화 #개 더} other {관련 대화 #개 더}}",
+      "gone": "이 대화를 열 수 없습니다. 삭제되었을 수 있습니다.",
+      "thinking": "생각 과정",
+      "steps": "{count, plural, one {단계 #개} other {단계 #개}}",
+      "stepFailed": "실패",
+      "stepCut": "전체를 표시하기에는 너무 깁니다. 원본 아카이브에 나머지가 있습니다.",
+      "attachmentAt": "이 파일은 {path}에 있었습니다. 가져오지 않았습니다.",
+      "attachmentMissing": "이 파일의 이름만 아카이브에 있습니다."
     },
     "digest": {
       "choose": "Bragnan이 학습을 위해 읽는 내용",
@@ -7379,6 +7446,7 @@
       },
       "fetch": {
         "title": "폴더 가져오기",
+        "intro": "먼저 다른 어시스턴트를 중지하여 마지막 메시지가 해당 폴더에 있도록 하세요. 그런 다음 폴더를 서버에 아카이브하고, SSH를 통해 여기로 보내며, 가져오기 전에 미리 봅니다. 자체 프로그램과 이전 백업은 서버에 남아 있습니다.",
         "go": "가져오기 및 미리보기",
         "running": "가져오는 중…",
         "needs": "먼저 서버의 지문을 표시한 다음 동일함을 체크하세요."
@@ -7398,10 +7466,96 @@
     },
     "statusInfo": {
       "previewed": "아카이브를 읽었습니다. 유지할 항목을 선택하기 전까지는 아무것도 가져오지 않습니다.",
+      "running": "선택한 항목을 가져오는 중입니다. 이 페이지를 떠나도 됩니다.",
       "done": "선택한 모든 항목이 이제 Bragnan에 있습니다.",
+      "failed": "가져오기가 완료되기 전에 중단되었습니다. 이미 가져온 항목은 유지됩니다.",
       "cancelled": "이 가져오기가 취소되었습니다. 더 이상 가져오지 않습니다."
     },
-    "platformInfo": "이 대화를 가져온 어시스턴트입니다."
+    "platformInfo": "이 대화를 가져온 어시스턴트입니다.",
+    "cards": {
+      "names": {
+        "memory": "메모리",
+        "conversations": "대화",
+        "people": "사람",
+        "automations": "자동화",
+        "tasks": "작업",
+        "vault": "볼트",
+        "skills": "스킬",
+        "files": "파일",
+        "behind": "가져오지 않음"
+      },
+      "goes": {
+        "memory": "메모리 문서로",
+        "conversations": "가져온 대화로",
+        "people": "메모리, 사람으로",
+        "automations": "일시 중지됨, 자동화로",
+        "tasks": "작업으로",
+        "vault": "선택한 항목만",
+        "skills": "스킬로, 검토용",
+        "files": "파일의 Imports로",
+        "behind": "이유 보기"
+      },
+      "there": {
+        "memory": "메모리 문서에",
+        "conversations": "아래에서 읽고 검색",
+        "people": "메모리, 사람에",
+        "automations": "일시 중지됨, 자동화에",
+        "tasks": "작업에",
+        "vault": "볼트에",
+        "skills": "스킬에, 검토용",
+        "files": "파일의 Imports에",
+        "behind": "이유 보기"
+      },
+      "peopleLater": "Bragnan이 읽으면서 찾습니다",
+      "messages": "{count, plural, one {#개 메시지} other {#개 메시지}}",
+      "background": "{count, plural, one {어시스턴트가 혼자 처리 #개} other {어시스턴트가 혼자 처리 #개}}",
+      "projects": "{count, plural, one {#개 프로젝트} other {#개 프로젝트}}",
+      "short": "여기에 뭔가 빠졌습니다",
+      "choose": "가져오기: {what}"
+    },
+    "steps": {
+      "title": "{platform}에서 가져오는 중",
+      "titleFailed": "{platform}에서 가져오기가 중단됨",
+      "titleDone": "{platform}에서 가져옴",
+      "names": {
+        "memory": "지침 및 메모리",
+        "skills": "스킬",
+        "secrets": "비밀번호 및 키",
+        "files": "파일",
+        "conversations": "대화",
+        "projects": "자동화, 프로젝트 및 작업",
+        "check": "확인"
+      },
+      "checkHint": "모든 항목을 다시 계산하고 아카이브와 비교합니다.",
+      "nothing": "가져올 항목 없음",
+      "of": "{done}/{total}",
+      "stoppedHere": "가져오기가 이 단계에서 중단되었습니다.",
+      "closable": "이 창을 닫거나 페이지를 떠나도 됩니다. 가져오기는 계속 진행되며, 나중에 다시 돌아와서 확인할 수 있습니다.",
+      "failed": "이미 가져온 내용은 그대로 유지되며 아카이브는 보관됩니다. 다시 시도하세요: 가져오기는 중단된 지점부터 계속되며, 중복으로 추가되지 않습니다.",
+      "progress": "가져오기 진행 상황",
+      "show": "단계 보기",
+      "see": "결과 보기"
+    },
+    "check": {
+      "whole": "아카이브에 있는 모든 항목이 여기에 있습니다",
+      "chosen": "선택한 모든 항목이 여기에 있습니다",
+      "missing": "일부 항목이 누락되었습니다",
+      "line": "{what}: {there}/{expected}",
+      "what": {
+        "conversations": "대화",
+        "messages": "메시지",
+        "files": "파일",
+        "tasks": "작업",
+        "automations": "자동화"
+      },
+      "missingHint": "아카이브에는 그대로 있습니다. ‘가져오지 않음’에서 무엇이 왜 빠졌는지 확인하세요."
+    },
+    "archive": {
+      "title": "원본 아카이브, {size}",
+      "hint": "나만 볼 수 있도록 암호화되어 보관됩니다. 빠진 것이 없는지 확인한 후 삭제하세요.",
+      "download": "다운로드",
+      "confirm": "원본 아카이브를 삭제하시겠습니까? 가져온 내용은 유지되지만, 가져오지 않은 내용은 더 이상 꺼낼 수 없습니다."
+    }
   },
   "outgoing": {
     "title": "발신 이메일",
@@ -8031,6 +8185,7 @@
       "admin_user_reactivated": "계정을 다시 활성화했습니다",
       "agent_import_digest": "다른 어시스턴트에서 가져온 내용을 읽었습니다",
       "agent_import_run": "다른 어시스턴트에서 가져왔습니다",
+      "agent_import_archive_deleted": "가져오기 아카이브를 삭제함",
       "app_blocked": "앱을 차단했습니다",
       "app_draft_installed": "어시스턴트가 작성한 앱을 설치했습니다",
       "app_draft_submitted": "어시스턴트가 작성한 앱을 레지스트리에 제출했습니다",
@@ -10548,6 +10703,7 @@
       "agent_research": "심층 조사",
       "agent_run": "요청",
       "agent_import_digest": "가져오기 읽는 중",
+      "agent_import_run": "다른 어시스턴트에서 가져오기",
       "apps_publications_check": "카탈로그에 결정 사항을 묻고 있습니다",
       "apps_python_runtime": "앱용 Python 준비 중",
       "apps_review": "앱 보안 검토",

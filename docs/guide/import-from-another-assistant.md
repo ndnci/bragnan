@@ -49,7 +49,7 @@ imported yet:
   by hand, and its description says when it ran.
 - **Tasks** and projects go to **Tasks**, with their state, their priority and their notes.
 - **Vault**: the secrets found in settings files (`.env`, `openclaw.json`, `settings.json`, …) are listed
-  by name with their value hidden. Nothing is imported unless you tick it. A key of OpenAI, Anthropic,
+  by name with their value hidden. They are all ticked: untick those you do not want to keep. A key of OpenAI, Anthropic,
   Gemini, DeepSeek, Mistral, OpenRouter, Groq, xAI and the other services named after their variable can
   become one of your **model providers**. A Telegram, Discord or Slack bot token is not used as a bot:
   Bragnan reaches you through this server's own bot once you link your chat in **My Bragnan → Chats**.

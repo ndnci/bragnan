@@ -96,7 +96,7 @@ export function ImportProgress({
             {t("failed")}
           </Alert>
         )}
-        {item.report?.check && <Counted check={item.report.check} />}
+        {item.report?.check && <Counted check={item.report.check} some={item.report.left_out.length > 0} />}
         <div className="flex flex-wrap justify-end gap-2">
           {failed && (
             <Button loading={retrying} onClick={onRetry}>
@@ -148,7 +148,14 @@ export function ProgressLine({ item }: { item: AgentImport }) {
 }
 
 /** What is there against what the archive holds, counted once all is done. */
-export function Counted({ check }: { check: NonNullable<NonNullable<AgentImport["report"]>["check"]> }) {
+export function Counted({
+  check,
+  some = false,
+}: {
+  check: NonNullable<NonNullable<AgentImport["report"]>["check"]>;
+  /** Something was left aside, as they asked. */
+  some?: boolean;
+}) {
   const t = useTranslations("agentImports.check");
   const format = useFormatter();
   const lines = check.lines.filter((l) => l.expected > 0);
@@ -156,7 +163,7 @@ export function Counted({ check }: { check: NonNullable<NonNullable<AgentImport[
     <Alert
       color={check.whole ? "green" : "yellow"}
       icon={check.whole ? <IconCircleCheck size={18} /> : <IconAlertTriangle size={18} />}
-      title={t(check.whole ? "whole" : "missing")}
+      title={t(!check.whole ? "missing" : some ? "chosen" : "whole")}
       data-testid="import-check"
     >
       <ul className="m-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 text-[13px]">

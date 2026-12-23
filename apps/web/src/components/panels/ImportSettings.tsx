@@ -424,7 +424,10 @@ function PreviewCard({
   const p = item.preview;
   const platform = t(`platforms.${item.platform}`);
   const [open, setOpen] = useState<ImportPlace | null>(null);
-  const [chosen, setChosen] = useState<Record<string, AgentImportChoice>>({});
+  // Everything comes unless they say otherwise: a key left out by mistake would be missed later.
+  const [chosen, setChosen] = useState<Record<string, AgentImportChoice>>(() =>
+    Object.fromEntries(p.secrets.map((s) => [s.id, { id: s.id, as_provider: false }])),
+  );
   const toggle = (id: string, on: boolean) =>
     setChosen((c) => {
       const next = { ...c };
@@ -711,7 +714,7 @@ function ReportCard({
       intro={t("report.intro")}
       actions={actions}
     >
-      {r.check && <Counted check={r.check} />}
+      {r.check && <Counted check={r.check} some={r.left_out.length > 0} />}
       <ImportCards
         done
         cards={cards}
@@ -826,7 +829,7 @@ function KeptArchive({ item }: { item: AgentImport }) {
 }
 
 /** Why a piece was not read, as the server says it; anything else is a failure. */
-const NOT_READ = new Set(["deleted", "not_indexed", "unreadable", "partly_read", "not_read", "skipped"]);
+const REASONS = new Set(["deleted", "not_indexed", "unreadable", "partly_read", "not_read", "skipped"]);
 
 const DIGEST_COLOR: Record<string, string> = {
   running: "yellow",
@@ -951,7 +954,7 @@ function DigestCard({ item }: { item: AgentImport }) {
               <Paths
                 rows={r.not_read.map((n) => ({
                   path: n.path,
-                  detail: t(`notReadReasons.${NOT_READ.has(n.reason) ? n.reason : "failed"}`),
+                  detail: t(`notReadReasons.${REASONS.has(n.reason) ? n.reason : "failed"}`),
                 }))}
               />
             </Section>
