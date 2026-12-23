@@ -12780,10 +12780,10 @@ export interface components {
             default?: string | null;
             /** @description `text`, `secret`, `toggle`, `choice`, `number` or `list`. */
             kind: string;
-            /** Format: int64 */
+            /** Format: double */
             max?: number | null;
             /**
-             * Format: int64
+             * Format: double
              * @description The smallest and largest `number`.
              */
             min?: number | null;
@@ -16025,6 +16025,41 @@ export interface components {
              */
             workshop?: boolean;
         };
+        SandboxLimit: {
+            /** @description The field of the setting it is. */
+            key: string;
+            /** Format: double */
+            max: number;
+            /** Format: double */
+            min: number;
+            /**
+             * Format: double
+             * @description What this server is given when nobody chose.
+             */
+            recommended: number;
+            source: components["schemas"]["SandboxLimitSource"];
+            /**
+             * Format: double
+             * @description What applies now.
+             */
+            value: number;
+        };
+        /** @enum {string} */
+        SandboxLimitSource: "auto" | "app" | "environment";
+        /**
+         * @description The limits of the sandbox on this server (ADR-0133). They are changed as settings of the instance:
+         *     `sandbox_programs`, `sandbox_workshops` and `sandbox_builds`.
+         */
+        SandboxLimits: {
+            /** Format: double */
+            cpus: number;
+            limits: components["schemas"]["SandboxLimit"][];
+            /**
+             * Format: int64
+             * @description What the server has.
+             */
+            memory_mb: number;
+        };
         /**
          * @description The code sandbox for administrators: whether it is set up, what its controller can do (absent
          *     when it does not answer) and which features are on.
@@ -16037,6 +16072,7 @@ export interface components {
             controller?: components["schemas"]["SandboxCapabilities"] | null;
             /** @description The features on now. */
             features: components["schemas"]["SandboxFeatures"];
+            limits?: components["schemas"]["SandboxLimits"] | null;
             /**
              * @description The sites programs and the browser may reach, inside what the controller allows; `None`:
              *     everything the controller allows.
