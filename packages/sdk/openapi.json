@@ -13998,7 +13998,7 @@
         "tags": [
           "imports"
         ],
-        "summary": "Starts a previewed import, or one that failed: the worker does it, step by step (`steps`), then Bragnan\nstarts reading what was chosen.",
+        "summary": "Starts a previewed import, one that failed, or one that left something aside: the worker does it, step by step (`steps`), then Bragnan\nstarts reading what was chosen.",
         "operationId": "runAgentImport",
         "parameters": [
           {
@@ -29379,7 +29379,7 @@
       },
       "AgentImportAsked": {
         "type": "object",
-        "description": "What was asked of an import: which secrets, and what to read afterwards.",
+        "description": "What was asked of an import: which secrets, what to leave aside, and what to read afterwards.",
         "properties": {
           "digest": {
             "$ref": "#/components/schemas/AgentImportDigestChoice",
@@ -29394,6 +29394,14 @@
             "items": {
               "$ref": "#/components/schemas/AgentImportChoice"
             },
+            "default": []
+          },
+          "skip": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportPart"
+            },
+            "description": "What stays in the archive.",
             "default": []
           }
         }
@@ -29884,6 +29892,23 @@
           }
         }
       },
+      "AgentImportLeftOut": {
+        "type": "object",
+        "description": "What the person chose not to import, and how many there are in the archive.",
+        "required": [
+          "part",
+          "count"
+        ],
+        "properties": {
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "part": {
+            "$ref": "#/components/schemas/AgentImportPart"
+          }
+        }
+      },
       "AgentImportNote": {
         "type": "object",
         "description": "A file (or part of one) that is not imported, and why.",
@@ -29900,6 +29925,18 @@
             "description": "`holds_secret`, `subscription_login`, `login_state`, `database`, `damaged`, `derived_index`,\n`installed`, `git_history`, `older_copies`, `logs`, `link`, `too_large`, `too_many_files`,\n`unreadable`, `program`, …."
           }
         }
+      },
+      "AgentImportPart": {
+        "type": "string",
+        "description": "A kind of thing an import can leave aside when it is asked to: it stays in the archive. Secrets are ticked\none by one instead ([`Choice`]).",
+        "enum": [
+          "memory",
+          "skills",
+          "files",
+          "conversations",
+          "automations",
+          "tasks"
+        ]
       },
       "AgentImportPreview": {
         "type": "object",
@@ -30154,7 +30191,8 @@
           "files_copied",
           "files_bytes",
           "logins",
-          "not_imported"
+          "not_imported",
+          "left_out"
         ],
         "properties": {
           "aside": {
@@ -30239,6 +30277,13 @@
             "type": "integer",
             "description": "Instructions files that became memory documents.",
             "minimum": 0
+          },
+          "left_out": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportLeftOut"
+            },
+            "description": "What was left aside because the person asked for it: it can still be imported from the archive."
           },
           "logins": {
             "type": "array",
@@ -48946,6 +48991,13 @@
               "$ref": "#/components/schemas/AgentImportChoice"
             },
             "description": "The secrets to import, by their id in the preview; the others are left out."
+          },
+          "skip": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportPart"
+            },
+            "description": "What stays in the archive, to import later or never. Everything comes by default."
           }
         }
       },

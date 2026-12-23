@@ -4196,7 +4196,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Starts a previewed import, or one that failed: the worker does it, step by step (`steps`), then Bragnan
+         * Starts a previewed import, one that failed, or one that left something aside: the worker does it, step by step (`steps`), then Bragnan
          *     starts reading what was chosen.
          */
         post: operations["runAgentImport"];
@@ -8884,7 +8884,7 @@ export interface components {
             /** @description Where it is, once started. */
             steps: components["schemas"]["AgentImportStep"][];
         };
-        /** @description What was asked of an import: which secrets, and what to read afterwards. */
+        /** @description What was asked of an import: which secrets, what to leave aside, and what to read afterwards. */
         AgentImportAsked: {
             /**
              * @default {
@@ -8896,6 +8896,11 @@ export interface components {
             digest: components["schemas"]["AgentImportDigestChoice"];
             /** @default [] */
             secrets: components["schemas"]["AgentImportChoice"][];
+            /**
+             * @description What stays in the archive.
+             * @default []
+             */
+            skip: components["schemas"]["AgentImportPart"][];
         };
         /** @description Something the other agent ran by itself. It arrives paused. */
         AgentImportAutomation: {
@@ -9094,6 +9099,11 @@ export interface components {
             /** @description `new`, `updated` (a newer value of a known fact) or `conflict` (the person decides). */
             outcome: string;
         };
+        /** @description What the person chose not to import, and how many there are in the archive. */
+        AgentImportLeftOut: {
+            count: number;
+            part: components["schemas"]["AgentImportPart"];
+        };
         /** @description A file (or part of one) that is not imported, and why. */
         AgentImportNote: {
             path: string;
@@ -9104,6 +9114,12 @@ export interface components {
              */
             reason: string;
         };
+        /**
+         * @description A kind of thing an import can leave aside when it is asked to: it stays in the archive. Secrets are ticked
+         *     one by one instead ([`Choice`]).
+         * @enum {string}
+         */
+        AgentImportPart: "memory" | "skills" | "files" | "conversations" | "automations" | "tasks";
         AgentImportPreview: {
             automations: components["schemas"]["AgentImportAutomation"][];
             conversations: components["schemas"]["AgentImportConversations"][];
@@ -9204,6 +9220,8 @@ export interface components {
             folder_id?: string | null;
             /** @description Instructions files that became memory documents. */
             instructions: number;
+            /** @description What was left aside because the person asked for it: it can still be imported from the archive. */
+            left_out: components["schemas"]["AgentImportLeftOut"][];
             logins: components["schemas"]["AgentImportNote"][];
             /** @description Memory files that became memory documents. */
             memory_documents: number;
@@ -15567,6 +15585,8 @@ export interface components {
             digest?: components["schemas"]["AgentImportDigestChoice"];
             /** @description The secrets to import, by their id in the preview; the others are left out. */
             secrets?: components["schemas"]["AgentImportChoice"][];
+            /** @description What stays in the archive, to import later or never. Everything comes by default. */
+            skip?: components["schemas"]["AgentImportPart"][];
         };
         RunDto: {
             /** @description The files sent with it (ids in Files), in the same answer only: what asking again needs. */
