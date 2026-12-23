@@ -7,7 +7,7 @@
 use std::path::Path;
 
 use bragnan_core::error::{Error, ErrorKind};
-use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err, sqlx};
+use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err, sqlx, tries};
 use serde::Serialize;
 use serde_json::json;
 use time::OffsetDateTime;
@@ -16,6 +16,8 @@ use super::{asset_name, download, read, release_url, remove};
 
 /// The job that makes the apps folder agree with the switch (queue `default`).
 pub const KIND: &str = "apps.python_runtime";
+/// Under which its failed downloads are counted.
+const TRIED: &str = "python_runtime";
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Status {
@@ -87,12 +89,21 @@ async fn record(db: &Db, state: &str, error: Option<&str>) -> Result<(), Error> 
 }
 
 /// Makes the apps folder agree with the switch: the runtime is there, checked, while Python apps
-/// are on, and gone otherwise. A failure is recorded for administrators, not retried.
-pub async fn reconcile(db: &Db, apps_dir: &Path, policy: bragnan_net::Policy) -> Result<(), Error> {
+/// are on, and gone otherwise. A failure is recorded for administrators, and tried again a few times
+/// only (ADR-0127), unless an administrator asks now (`again`).
+pub async fn reconcile(
+    db: &Db,
+    apps_dir: &Path,
+    policy: bragnan_net::Policy,
+    again: bool,
+) -> Result<(), Error> {
     let on: bool = sqlx::query_scalar("SELECT python_apps FROM instance_settings")
         .fetch_one(db.system())
         .await
         .map_err(db_err)?;
+    if again || !on {
+        tries::forget(db.system(), TRIED).await?;
+    }
     if !on {
         if let Err(e) = remove(apps_dir) {
             record(db, "failed", Some(&e)).await?;
@@ -101,6 +112,7 @@ pub async fn reconcile(db: &Db, apps_dir: &Path, policy: bragnan_net::Policy) ->
         return record(db, "off", None).await;
     }
     if matches!(read(apps_dir), Ok(Some(_))) {
+        tries::worked(db.system(), TRIED).await?;
         return record(db, "ready", None).await;
     }
     let Some(url) = release_url() else {
@@ -110,14 +122,19 @@ pub async fn reconcile(db: &Db, apps_dir: &Path, policy: bragnan_net::Policy) ->
         );
         return record(db, "failed", Some(&why)).await;
     };
+    if !tries::may(db.system(), TRIED).await? {
+        return Ok(());
+    }
     record(db, "downloading", None).await?;
     match download(apps_dir, &url, policy).await {
         Ok(()) => {
             tracing::info!(file = %asset_name(), "Python app runtime downloaded and checked");
+            tries::worked(db.system(), TRIED).await?;
             record(db, "ready", None).await
         }
         Err(e) => {
             tracing::warn!(error = %e, "Python app runtime download failed");
+            tries::failed(db.system(), TRIED, &e, tries::COSTLY).await?;
             record(db, "failed", Some(&e)).await
         }
     }

@@ -186,10 +186,12 @@ async fn the_build_image_follows_the_switch() {
     let (client, _) = bragnan_sandbox::testing::controller_on_demand(&image).await;
 
     // Without a sandbox there is nothing to do.
-    features::reconcile_images(db.system(), ALL, None).await.unwrap();
+    features::reconcile_images(db.system(), ALL, None, false)
+        .await
+        .unwrap();
 
     // The environment turns apps in Rust on: the image stays.
-    features::reconcile_images(db.system(), ALL, Some(&client))
+    features::reconcile_images(db.system(), ALL, Some(&client), false)
         .await
         .unwrap();
     assert!(docker.image_exists(&image).await.unwrap());
@@ -198,7 +200,7 @@ async fn the_build_image_follows_the_switch() {
     let mut tx = db.scoped(admin).await.unwrap();
     features::set(&mut tx, admin, Features::default()).await.unwrap();
     tx.commit().await.unwrap();
-    features::reconcile_images(db.system(), ALL, Some(&client))
+    features::reconcile_images(db.system(), ALL, Some(&client), false)
         .await
         .unwrap();
     assert!(!docker.image_exists(&image).await.unwrap());

@@ -7,7 +7,7 @@ use std::time::Duration;
 use bragnan_agent::memory::{
     EMBED_KIND, EmbedJob, Embedders, INGEST_KIND, IngestJob, SWEEP_KIND, request_embedding,
 };
-use bragnan_db::{Scope, db_err};
+use bragnan_db::{Scope, db_err, tries};
 use bragnan_memory::embed;
 use bragnan_memory::extract::{self, ExtractError, Extracted, Kind};
 use bragnan_memory::ingest;
@@ -67,9 +67,17 @@ pub fn extract_main(kind: &str) -> std::process::ExitCode {
     }
 }
 
+/// How many documents are read at the same time: each may take [`EXTRACT_MEMORY_BYTES`] of what the
+/// worker has.
+static EXTRACTING: tokio::sync::Semaphore = tokio::sync::Semaphore::const_new(1);
+
 /// Runs the extractor in a child process (this same binary) and returns its result.
 pub async fn extract_isolated(kind: Kind, bytes: &[u8]) -> Result<Extracted, ExtractError> {
     let unreadable = |m: &str| ExtractError::Unreadable(m.to_string());
+    let _place = EXTRACTING
+        .acquire()
+        .await
+        .map_err(|_| unreadable("the extractor is unavailable"))?;
     let exe = std::env::current_exe().map_err(|_| unreadable("the extractor is unavailable"))?;
     let kind_arg = serde_json::to_value(kind)
         .ok()
@@ -182,21 +190,40 @@ impl Handler for Embed {
             let Some(embedder) = embedders.configured(db, scope).await else {
                 return Ok(()); // off or unavailable: search uses words only
             };
-            let mut total = 0;
+            // Counted before the work: a model too large for this server takes the worker down with it.
+            let key = tried(p.user_id);
+            tries::begin(db.system(), &key, tries::PATIENT)
+                .await
+                .map_err(retry)?;
+            let (mut total, mut refused) = (0, 0);
             for _ in 0..EMBED_BATCHES {
                 if ctx.cancel.is_cancelled() {
                     break;
                 }
                 let mut tx = db.scoped(scope).await.map_err(retry)?;
-                let n = embed::embed_pending(&mut tx, embedder.as_ref(), EMBED_BATCH)
-                    .await
-                    .map_err(retry)?;
+                let done = match embed::embed_some(&mut tx, embedder.as_ref(), EMBED_BATCH).await {
+                    Ok(done) => done,
+                    Err(e) => {
+                        tries::explain(db.system(), &key, &e.message)
+                            .await
+                            .map_err(retry)?;
+                        return Err(retry(e));
+                    }
+                };
                 tx.commit().await.map_err(|e| retry(db_err(e)))?;
-                total += n;
-                if n == 0 {
+                total += done.written;
+                refused = done.refused;
+                if done.written == 0 {
                     break;
                 }
             }
+            // The refused ones stay to be done: the sweep asks for them less and less, then no more.
+            if refused > 0 {
+                tries::explain(db.system(), &key, &format!("the model refuses {refused} texts")).await
+            } else {
+                tries::worked(db.system(), &key).await
+            }
+            .map_err(retry)?;
             if total > 0 {
                 tracing::debug!(vectors = total, "embeddings computed");
             }
@@ -206,6 +233,11 @@ impl Handler for Embed {
             Ok(())
         })
     }
+}
+
+/// What is counted when the texts of somebody cannot be embedded.
+fn tried(user: uuid::Uuid) -> String {
+    format!("embed:{user}")
 }
 
 // ── Sweep ───────────────────────────────────────────────────────────────────
@@ -242,7 +274,14 @@ impl Handler for Sweep {
                 .await
                 .map_err(retry)?;
             let queue = Queue::new(db.clone());
+            // Those whose embedding fails wait longer and longer (ADR-0127); a new text of theirs asks
+            // for itself.
+            let keys: Vec<String> = users.iter().map(|(_, u)| tried(*u)).collect();
+            let held = tries::held(db.system(), &keys).await.map_err(retry)?;
             for (tenant_id, user_id) in &users {
+                if held.contains(&tried(*user_id)) {
+                    continue;
+                }
                 let job = NewJob::new(
                     bragnan_agent::memory::MEMORY_QUEUE,
                     EMBED_KIND,

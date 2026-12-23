@@ -1133,3 +1133,65 @@ async fn a_request_alone_goes_on_with_nothing_by_itself() {
         .unwrap();
     assert!(contexts::drop_if_empty(&mut tx, before[0]).await.unwrap());
 }
+
+/// An embedding service that refuses one text, and every batch that holds it.
+struct Picky(std::sync::atomic::AtomicUsize);
+
+impl bragnan_memory::embed::Embedder for Picky {
+    fn model(&self) -> &str {
+        "provider:picky"
+    }
+    fn dim(&self) -> usize {
+        384
+    }
+    fn local(&self) -> bool {
+        false
+    }
+    fn embed<'a>(
+        &'a self,
+        texts: Vec<String>,
+        _: bragnan_memory::embed::EmbedKind,
+    ) -> bragnan_providers::BoxFuture<'a, Result<Vec<Vec<f32>>, bragnan_core::error::Error>> {
+        self.0.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+        Box::pin(async move {
+            if texts.iter().any(|t| t.contains("poison")) {
+                return Err(bragnan_core::error::Error::new(
+                    bragnan_core::error::ErrorKind::Validation,
+                    "input too long",
+                ));
+            }
+            Ok(texts.iter().map(|_| vec![0.5; 384]).collect())
+        })
+    }
+}
+
+#[tokio::test]
+async fn a_text_the_model_refuses_does_not_stop_the_others_and_is_said() {
+    use bragnan_memory::embed::{Embedded, embed_some};
+    let db = fresh_db().await;
+    let (ada, _) = seed(&db, Uuid::now_v7(), "picky@example.org").await;
+    let mut tx = db.scoped(ada).await.unwrap();
+    for text in ["Ada likes roses", "poison", "Ada has a cat", "Ada swims"] {
+        store::remember(&mut tx, ada, fact(text, "user", "confirmed", None))
+            .await
+            .unwrap();
+    }
+    let model = Picky(Default::default());
+    let some = |written, refused| Embedded { written, refused };
+    assert_eq!(embed_some(&mut tx, &model, 100).await.unwrap(), some(3, 1));
+    // Only the refused one is left. Nothing works then: it is a failure, which whoever asks counts.
+    assert!(embed_some(&mut tx, &model, 100).await.is_err());
+    // A service that is down is not asked for each text.
+    let asked = std::sync::atomic::AtomicUsize::new(0);
+    let down = Picky(asked);
+    sqlx::query("UPDATE memory_items SET content = 'poison ' || id")
+        .execute(&mut *tx)
+        .await
+        .unwrap();
+    sqlx::query("DELETE FROM embeddings")
+        .execute(&mut *tx)
+        .await
+        .unwrap();
+    assert!(embed_some(&mut tx, &down, 100).await.is_err());
+    assert!(down.0.load(std::sync::atomic::Ordering::SeqCst) <= 4);
+}

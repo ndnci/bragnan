@@ -454,11 +454,52 @@ pub async fn pending(tx: &mut Tx, target: Target, model: &str, limit: i64) -> Re
         .map_err(db_err)
 }
 
+/// The vectors of several texts. When the model refuses them together, each is tried alone: one text it
+/// cannot take must not keep the others waiting. An error when it takes none.
+async fn passages(embedder: &dyn Embedder, texts: Vec<String>) -> Result<Vec<Option<Vec<f32>>>, Error> {
+    let together = embedder.embed(texts.clone(), EmbedKind::Passage).await;
+    let why = match together {
+        Ok(v) => return Ok(v.into_iter().map(Some).collect()),
+        Err(e) => e,
+    };
+    if texts.len() == 1 {
+        return Err(why);
+    }
+    let mut out = Vec::with_capacity(texts.len());
+    for (n, text) in texts.into_iter().enumerate() {
+        let one = embedder.embed(vec![text], EmbedKind::Passage).await;
+        out.push(one.ok().and_then(|mut v| v.pop()));
+        // The model itself does not answer: no need to ask for all of them.
+        if n == 2 && out.iter().all(Option::is_none) {
+            return Err(why);
+        }
+    }
+    let refused = out.iter().filter(|v| v.is_none()).count();
+    if refused == out.len() {
+        return Err(why);
+    }
+    tracing::warn!(refused, error = %why.message, "texts the embedding model refuses");
+    Ok(out)
+}
+
 /// Embeds and stores vectors for up to `limit` pending texts of each kind. Identical content
 /// already embedded with the same model (by this user or shared with them) is copied, not
 /// recomputed. Returns how many vectors were written.
 pub async fn embed_pending(tx: &mut Tx, embedder: &dyn Embedder, limit: i64) -> Result<usize, Error> {
-    let mut written = 0;
+    Ok(embed_some(tx, embedder, limit).await?.written)
+}
+
+/// What [`embed_some`] did.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct Embedded {
+    pub written: usize,
+    /// Texts the model does not take: they are still pending, and count as a failure of the whole.
+    pub refused: usize,
+}
+
+/// [`embed_pending`], with the texts that were refused.
+pub async fn embed_some(tx: &mut Tx, embedder: &dyn Embedder, limit: i64) -> Result<Embedded, Error> {
+    let (mut written, mut refused) = (0, 0);
     for target in [Target::Memory, Target::Context, Target::Chunk, Target::Message] {
         // Past messages come last: they may be many, and nothing waits for them.
         if target == Target::Message && written > 0 {
@@ -493,13 +534,15 @@ pub async fn embed_pending(tx: &mut Tx, embedder: &dyn Embedder, limit: i64) -> 
                 .iter()
                 .map(|i| bragnan_core::redact::mask_secret_lines(&items[*i].text).into_owned())
                 .collect();
-            let out = embedder.embed(texts, EmbedKind::Passage).await?;
-            for (i, v) in batch.iter().zip(out) {
-                vectors[*i] = Some(v);
+            for (i, v) in batch.iter().zip(passages(embedder, texts).await?) {
+                vectors[*i] = v;
             }
         }
         for (p, v) in items.iter().zip(vectors) {
-            let Some(v) = v else { continue };
+            let Some(v) = v else {
+                refused += 1;
+                continue;
+            };
             sqlx::query(
                 "INSERT INTO embeddings (target_kind, target_id, tenant_id, workspace_id, user_id, model, dim,
                                          content_hash, embedding, shared)
@@ -522,7 +565,7 @@ pub async fn embed_pending(tx: &mut Tx, embedder: &dyn Embedder, limit: i64) -> 
             written += 1;
         }
     }
-    Ok(written)
+    Ok(Embedded { written, refused })
 }
 
 // ── Instance-wide coverage (system connection, outside any user scope) ───────

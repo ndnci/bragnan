@@ -147,6 +147,75 @@ async fn health_checks_per_role_workers_and_redacted_diagnostics() {
     let report: Value = serde_json::from_str(&body).unwrap();
     assert_eq!(status_of(&report, "worker").as_deref(), Some("ok"));
 
+    // What was given up is shown with its reason, and an administrator has it tried again.
+    use bragnan_db::tries;
+    assert_eq!(status_of(&report, "given_up").as_deref(), Some("ok"));
+    for _ in 0..3 {
+        tries::failed(
+            db.system(),
+            "python_runtime",
+            "no space left for ada",
+            tries::COSTLY,
+        )
+        .await
+        .unwrap();
+    }
+    // While it is still tried, it is not given up.
+    tries::failed(db.system(), "mail:x", "refused", tries::PATIENT)
+        .await
+        .unwrap();
+    let (_, _, body) = call(&app, req("GET", "/api/v1/health", &ada, Value::Null)).await;
+    let report: Value = serde_json::from_str(&body).unwrap();
+    let given_up = report["checks"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|c| c["id"] == "given_up")
+        .unwrap();
+    assert_eq!(
+        (&given_up["status"], &given_up["facts"]["count"]),
+        (&json!("warning"), &json!(1))
+    );
+    let item = &given_up["facts"]["items"][0];
+    assert_eq!(
+        (&item["kind"], &item["error"], &item["tries"]),
+        (
+            &json!("python_runtime"),
+            &json!("no space left for ada"),
+            &json!(3)
+        )
+    );
+    let (_, _, diagnostics) = call(&app, req("GET", "/api/v1/admin/diagnostics", &ada, Value::Null)).await;
+    assert!(diagnostics.contains("python_runtime") && !diagnostics.contains("no space left"));
+    let (s, _, body) = call(
+        &app,
+        req("POST", "/api/v1/admin/health/recheck", &ada, Value::Null),
+    )
+    .await;
+    assert_eq!(s, StatusCode::OK, "{body}");
+    assert!(tries::may(db.system(), "python_runtime").await.unwrap());
+    assert!(tries::may(db.system(), "mail:x").await.unwrap());
+
+    // A server that suffers, as the worker saw it: Health says it, and that work waits.
+    let strain = "INSERT INTO host_strain (cause, load, cores, memory_free) VALUES ('load', 320.4, 4, 41.0)";
+    bragnan_db::sqlx::query(strain)
+        .execute(db.system())
+        .await
+        .unwrap();
+    let (_, _, body) = call(&app, req("GET", "/api/v1/health", &ada, Value::Null)).await;
+    let report: Value = serde_json::from_str(&body).unwrap();
+    assert_eq!(status_of(&report, "host").as_deref(), Some("warning"));
+    let host = report["checks"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|c| c["id"] == "host")
+        .unwrap();
+    assert_eq!(
+        host["facts"],
+        json!({ "cause": "load", "load": 320.4, "cores": 4, "memory_free": 41.0, "waits": true })
+    );
+
     // Someone else sees only what concerns their own account.
     let (_, _, inv) = call(
         &app,
@@ -187,6 +256,12 @@ async fn health_checks_per_role_workers_and_redacted_diagnostics() {
         .map(|c| c["id"].as_str().unwrap())
         .collect();
     assert_eq!(ids, vec!["own_sign_in"]);
+    let (s, _, _) = call(
+        &app,
+        req("POST", "/api/v1/admin/health/recheck", &bob, Value::Null),
+    )
+    .await;
+    assert_eq!(s, StatusCode::FORBIDDEN);
     let (s, _, _) = call(&app, req("GET", "/api/v1/admin/diagnostics", &bob, Value::Null)).await;
     assert_eq!(s, StatusCode::FORBIDDEN);
     let (s, _, _) = call(&app, req("POST", "/api/v1/admin/vault/rotate", &bob, Value::Null)).await;
