@@ -122,6 +122,7 @@ export default function Tasks() {
                         : { dateStyle: "medium" },
                     ),
                   })}
+                  {task.repeat ? ` · ${t(`repeats.${task.repeat}`)}` : ""}
                 </Note>
               )}
             </View>

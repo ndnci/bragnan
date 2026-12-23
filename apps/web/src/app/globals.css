@@ -6,6 +6,7 @@
 @layer theme, base, mantine, components, utilities;
 @import "tailwindcss";
 @import "@mantine/core/styles.css" layer(mantine);
+@import "@mantine/dates/styles.css" layer(mantine);
 @import "@mantine/notifications/styles.css" layer(mantine);
 @import "@mantine/spotlight/styles.css" layer(mantine);
 @import "./markdown.css" layer(components);

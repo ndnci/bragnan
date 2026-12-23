@@ -195,8 +195,14 @@ clicks; anyone installs it on their own accounts and organizations. ([GitHub](gi
 
 ## Tasks and automations
 
-The agent writes tasks with due dates and reminders, and you can too. Ask for something that
-repeats or needs watching ("tell me as soon as a PS5 can be bought", "apply to new Rust job
+The agent writes tasks with due dates and reminders, and you can too. A task can come back: choose how
+often under **Repeats** (every day, Monday to Friday, every week, every two weeks, every month, every
+year), or say it ("remind me to water the plants every Monday, as a task"). Once it is done, the next one is
+added with the same subtasks, labels, links and reminders, on the first date after today; reopen it by
+mistake and the next one goes away, as long as you did not touch it. **Leave it to Bragnan** marks a task
+for your assistant: it does not start by itself, **Ask it now** prepares the request.
+
+Ask for something that repeats or needs watching ("tell me as soon as a PS5 can be bought", "apply to new Rust job
 offers in Lyon, 10 a day at most"), or press **New automation** for ideas to fill in: Bragnan
 writes a small program that checks by itself, without a model, and wakes the assistant only
 when something needs judgement. You approve each version of the program once, with the sites it

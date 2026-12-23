@@ -32,7 +32,9 @@ import { DEFAULT_SIMPLE, fromRrule, toRrule, WEEKDAYS, type Simple, type Weekday
 import { useTimeZone, zonedParts, zonedToIso } from "@/lib/zoned";
 import { SubmitButton } from "../../Explain";
 import { Card, useNotify } from "../ui";
+import { DateTimeField, TimeField } from "../../DateField";
 import { Select } from "../../Select";
+import { PriorityIcon } from "../tasks/meta";
 import { TimeZoneSelect } from "../../TimeZoneSelect";
 
 type Trigger = AutomationDefinition["trigger"];
@@ -297,23 +299,19 @@ export function AutomationEditor({
           )}
 
           {trigger === "once" && (
-            <div className="grid grid-cols-2 gap-3 sm:max-w-md">
-              <TextInput
-                size="xs"
-                type="date"
-                label={t("fields.date")}
-                value={onceDate}
-                error={errs.run_at}
-                onChange={(e) => setOnceDate(e.currentTarget.value)}
-              />
-              <TextInput
-                size="xs"
-                type="time"
-                label={t("fields.time")}
-                value={onceTime}
-                onChange={(e) => setOnceTime(e.currentTarget.value)}
-              />
-            </div>
+            <DateTimeField
+              className="sm:max-w-md"
+              size="xs"
+              label={t("fields.date")}
+              date={onceDate}
+              time={onceTime}
+              near
+              error={errs.run_at}
+              onChange={(date, time) => {
+                setOnceDate(date);
+                setOnceTime(time);
+              }}
+            />
           )}
 
           {trigger === "event" && (
@@ -336,7 +334,11 @@ export function AutomationEditor({
                   label={t("fields.eventPriority")}
                   data={[
                     { value: "any", label: t("anyPriority") },
-                    ...[0, 1, 2, 3, 4].map((p) => ({ value: String(p), label: tc(`tasks.priorities.${p}`) })),
+                    ...[0, 1, 2, 3, 4].map((p) => ({
+                      value: String(p),
+                      label: tc(`tasks.priorities.${p}`),
+                      icon: <PriorityIcon priority={p} />,
+                    })),
                   ]}
                   value={eventPriority}
                   allowDeselect={false}
@@ -445,6 +447,7 @@ export function AutomationEditor({
                     data={[0, 1, 2, 3, 4].map((p) => ({
                       value: String(p),
                       label: tc(`tasks.priorities.${p}`),
+                      icon: <PriorityIcon priority={p} />,
                     }))}
                     value={priority}
                     allowDeselect={false}
@@ -630,12 +633,11 @@ export function SimpleBuilder({
             onChange={(v) => onChange({ ...s, minute: Math.min(59, Math.max(0, Number(v) || 0)) })}
           />
         ) : (
-          <TextInput
+          <TimeField
             size="xs"
-            type="time"
             label={t("fields.time")}
             value={s.time}
-            onChange={(e) => onChange({ ...s, time: e.currentTarget.value || "09:00" })}
+            onChange={(time) => onChange({ ...s, time })}
           />
         )}
         {s.freq === "monthly" && (

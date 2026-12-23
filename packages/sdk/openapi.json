@@ -52274,6 +52274,16 @@
                 "items": {
                   "$ref": "#/components/schemas/TaskRow"
                 }
+              },
+              "repeat": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/components/schemas/TaskRepeat"
+                  }
+                ]
               }
             }
           }
@@ -52515,6 +52525,16 @@
             ],
             "format": "uuid",
             "description": "When creating: the workspace (default: the personal one, or the list's)."
+          },
+          "repeat": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/TaskRepeat"
+              }
+            ]
           }
         }
       },
@@ -52674,6 +52694,16 @@
           "workspace_id": {
             "type": "string",
             "format": "uuid"
+          },
+          "repeat": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/TaskRepeat"
+              }
+            ]
           }
         }
       },
@@ -55853,6 +55883,18 @@
             "description": "Who may choose a model per message for work in this space."
           }
         }
+      },
+      "TaskRepeat": {
+        "type": "string",
+        "description": "How often a task comes back.",
+        "enum": [
+          "daily",
+          "weekdays",
+          "weekly",
+          "biweekly",
+          "monthly",
+          "yearly"
+        ]
       }
     }
   },

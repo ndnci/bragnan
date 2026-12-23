@@ -19,6 +19,7 @@ import {
 import { addDays } from "@bragnan/client/calendar";
 import { fieldErrors } from "@/lib/errors";
 import { zonedParts, zonedToIso } from "@/lib/zoned";
+import { DateField, DateTimeField } from "../../DateField";
 import { DisabledReason, InfoBadge, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { ListSkeleton, useNotify } from "../ui";
@@ -46,6 +47,15 @@ function plusHour(date: string, time: string): [string, string] {
   return h >= 24
     ? [addDays(date, 1), `00${time.slice(2)}`]
     : [date, `${String(h).padStart(2, "0")}${time.slice(2)}`];
+}
+
+/** Where the end goes when the start moves: the event keeps its length. */
+function follow(v: Values, startDate: string, startTime: string): [string, string] {
+  const at = (date: string, time: string) => Date.parse(`${date}T${time}:00Z`);
+  const length = at(v.endDate, v.endTime) - at(v.startDate, v.startTime);
+  if (!Number.isFinite(length)) return [startDate, startTime];
+  const end = new Date(at(startDate, startTime) + length).toISOString();
+  return [end.slice(0, 10), end.slice(11, 16)];
 }
 
 /** The form's values for an event, in the person's zone; an all-day end is its last day. */
@@ -169,6 +179,13 @@ function Form({
   const outlook = account?.kind === "microsoft";
   const changed = JSON.stringify(v) !== JSON.stringify(initial);
 
+  /** The end moves with the start, keeping the length. */
+  const start = (startDate: string, startTime: string) =>
+    setV((x) => {
+      const [endDate, endTime] = follow(x, startDate, startTime);
+      return { ...x, startDate, startTime, endDate, endTime };
+    });
+
   const body = (): CalendarEventBody => {
     const start = v.allDay ? v.startDate : zonedToIso(v.startDate, v.startTime, tz);
     const end = v.allDay ? addDays(v.endDate, 1) : zonedToIso(v.endDate, v.endTime, tz);
@@ -279,51 +296,45 @@ function Form({
           }));
         }}
       />
-      <div className="grid grid-cols-2 gap-3">
-        <TextInput
-          type="date"
-          label={t("form.startDate")}
-          required
-          value={v.startDate}
-          error={errs.start}
-          onChange={(e) => {
-            const d = e.currentTarget.value;
-            // The end moves with the start, keeping the length.
-            setV((x) => {
-              const days = Math.round((Date.parse(x.endDate) - Date.parse(x.startDate)) / 86_400_000);
-              return {
-                ...x,
-                startDate: d,
-                endDate: d ? addDays(d, Number.isFinite(days) ? days : 0) : x.endDate,
-              };
-            });
-          }}
-        />
-        {!v.allDay && (
-          <TextInput
-            type="time"
-            label={t("form.startTime")}
-            required
-            value={v.startTime}
-            onChange={(e) => set("startTime", e.currentTarget.value)}
-          />
-        )}
-        <TextInput
-          type="date"
-          label={v.allDay ? t("form.lastDay") : t("form.endDate")}
-          required
-          value={v.endDate}
-          error={errs.end}
-          onChange={(e) => set("endDate", e.currentTarget.value)}
-        />
-        {!v.allDay && (
-          <TextInput
-            type="time"
-            label={t("form.endTime")}
-            required
-            value={v.endTime}
-            onChange={(e) => set("endTime", e.currentTarget.value)}
-          />
+      <div className="grid gap-3 sm:grid-cols-2">
+        {v.allDay ? (
+          <>
+            <DateField
+              label={t("form.startDate")}
+              required
+              near={!existing}
+              value={v.startDate}
+              error={errs.start}
+              onChange={(date) => start(date, v.startTime)}
+            />
+            <DateField
+              label={t("form.lastDay")}
+              required
+              value={v.endDate}
+              error={errs.end}
+              onChange={(date) => set("endDate", date)}
+            />
+          </>
+        ) : (
+          <>
+            <DateTimeField
+              label={t("form.starts")}
+              required
+              near={!existing}
+              date={v.startDate}
+              time={v.startTime}
+              error={errs.start}
+              onChange={start}
+            />
+            <DateTimeField
+              label={t("form.ends")}
+              required
+              date={v.endDate}
+              time={v.endTime}
+              error={errs.end}
+              onChange={(endDate, endTime) => setV((x) => ({ ...x, endDate, endTime }))}
+            />
+          </>
         )}
       </div>
       {existing ? (

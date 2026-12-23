@@ -22,6 +22,9 @@ export function addMonths(month: string, n: number) {
   return iso(d).slice(0, 7);
 }
 
+/** The first day of the week in a language: 0 Sunday, 1 Monday. */
+export const weekStartOf = (locale: string): 0 | 1 => (locale === "en" ? 0 : 1);
+
 /** Whole weeks covering `month` (`YYYY-MM`), starting on `weekStart` (0 Sunday, 1 Monday). */
 export function weeksOf(month: string, weekStart: number): string[][] {
   const first = `${month}-01`;

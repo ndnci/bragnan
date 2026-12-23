@@ -1,7 +1,14 @@
 "use client";
 
-import { Button, SegmentedControl, Switch, TextInput } from "@mantine/core";
-import { IconCalendarMonth, IconLayoutKanban, IconList, IconPlus, IconSearch } from "@tabler/icons-react";
+import { SegmentedControl, Switch, TextInput } from "@mantine/core";
+import {
+  IconCalendarMonth,
+  IconLayoutKanban,
+  IconList,
+  IconPlus,
+  IconSearch,
+  IconSettings,
+} from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useCreateTask, useTaskLists, useTasks, type TaskQuery } from "@/lib/api";
@@ -72,6 +79,13 @@ export default function TasksPanel() {
           data={listOptions}
           value={place}
           allowDeselect={false}
+          actions={[
+            {
+              label: t("lists.manage"),
+              icon: <IconSettings size={14} aria-hidden="true" />,
+              run: () => setManaging(true),
+            },
+          ]}
           onChange={(v) => show({ list: v && v !== "all" ? v : undefined })}
         />
         <TextInput
@@ -118,12 +132,9 @@ export default function TasksPanel() {
             },
           ]}
         />
-        <Button size="xs" variant="default" onClick={() => setManaging((m) => !m)}>
-          {t("lists.manage")}
-        </Button>
       </div>
 
-      {managing && <ListsManager onClose={() => setManaging(false)} />}
+      <ListsManager opened={managing} onClose={() => setManaging(false)} />
       <Proposals onOpen={setSelected} />
       {selected && <TaskEditor id={selected} onClose={() => setSelected(null)} onOpen={setSelected} />}
       <QuickAdd listId={currentList} />
