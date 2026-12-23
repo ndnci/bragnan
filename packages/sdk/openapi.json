@@ -30224,6 +30224,10 @@
           "openclaw",
           "hermes",
           "claude_code",
+          "nanobot",
+          "zeroclaw",
+          "nullclaw",
+          "picoclaw",
           "path"
         ]
       },
@@ -36731,7 +36735,7 @@
               "string",
               "null"
             ],
-            "description": "The agent it was imported from (`openclaw`, `hermes`, `claude_code`, `chatgpt`); an\nimported conversation is read only."
+            "description": "The agent it was imported from (`openclaw`, `chatgpt`…, and the others an import reads);\nan imported conversation is read only."
           },
           "title": {
             "type": [
@@ -46453,7 +46457,27 @@
           "openclaw",
           "hermes",
           "claude_code",
-          "chatgpt"
+          "chatgpt",
+          "claude",
+          "gemini",
+          "grok",
+          "deepseek",
+          "mistral",
+          "perplexity",
+          "openbot",
+          "nanobot",
+          "zeroclaw",
+          "nullclaw",
+          "picoclaw",
+          "nanoclaw",
+          "open_webui",
+          "librechat",
+          "lobehub",
+          "anythingllm",
+          "khoj",
+          "goose",
+          "jan",
+          "chatbox"
         ]
       },
       "PlatformChange": {
