@@ -1204,6 +1204,7 @@ export function useSetHalted(scope: "agent" | "instance") {
 
 export const sandboxKeys = { settings: ["admin", "sandbox"] as const };
 export type SandboxFeatures = Schemas["SandboxFeatures"];
+export type SandboxLimits = Schemas["SandboxLimits"];
 
 export function useSandboxSettings() {
   return useQuery({

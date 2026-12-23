@@ -150,6 +150,12 @@ its Conventional Commits.
   search and the notifications, or removes it: a screen, a workspace, the theme, signing out. Kept with your account, on every
   device. Bragnan and the terminal can change them too.
 
+### Code sandbox
+- **Its limits are in the app**: how many programs and workshops at the same time, their memory, processors and disk space, in
+  **Administration → Instance**. What is recommended for your server is always beside the field; left empty, a limit follows the server.
+- A field says when everything open at once would take more memory than the server has, and you are told once when your server
+  changes and another limit is recommended. Limits already set on the server stay, and the app says so.
+
 ### Demo
 - **An inbox and files to try**, on the web too: an action to allow or to refuse, reminders, and documents in folders, which open,
   can be changed, moved, and saved on your device.
