@@ -21,7 +21,10 @@ const parts = new Map([
 let job = null;
 let log = [];
 
-const steps = { update: ["verifying", "finishing", "backing_up", "downloading", "starting"], other: ["preparing"] };
+const steps = {
+  update: ["verifying", "finishing", "backing_up", "downloading", "starting"],
+  other: ["preparing"],
+};
 
 function start(action) {
   const id = randomUUID();
@@ -97,7 +100,11 @@ createServer((req, res) => {
       } catch {
         return send(res, 422, { detail: "unknown action" });
       }
-      if (!["update", "backup", "install", "uninstall", "main_domain", "restart", "reboot"].includes(action?.kind))
+      if (
+        !["update", "backup", "install", "uninstall", "main_domain", "restart", "reboot"].includes(
+          action?.kind,
+        )
+      )
         return send(res, 422, { detail: "unknown action" });
       if (job?.state === "running") return send(res, 409, { detail: "another job is running" });
       send(res, 202, start(action));

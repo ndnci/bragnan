@@ -3781,7 +3781,7 @@ test("server: without gVisor, the sandbox shows the whole command to run, with a
   await sandbox.getByRole("button", { name: "Copy" }).click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(command);
   // How many backups are kept is this server's own number.
-  await expect(dialog.getByText("keeps the 5 latest ones")).toBeVisible();
+  await expect(dialog.getByText("Kept now: the last 5 backups, not older than 30 days.")).toBeVisible();
   await page.screenshot({ path: "e2e/.results/server-no-gvisor.png" });
   await page.unroute("**/api/v1/admin/server");
   await page.keyboard.press("Escape");
@@ -5671,6 +5671,7 @@ test("settings: sections, theme and language", async () => {
     "Email domain",
     "Outgoing email",
     "Server",
+    "Server activity",
     "File storage",
     "Limits and retention",
     "Network and trust",
