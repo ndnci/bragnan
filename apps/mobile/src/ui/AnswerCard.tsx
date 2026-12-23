@@ -4,13 +4,16 @@
  * web: the choice is kept with the account. The card is in two parts, one under the other: its head stays at
  * the top of the screen while the rest is read.
  */
+import { useRouter } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { StyleSheet, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 import { unwrap, type Schemas } from "@bragnan/sdk";
 import { isTerminal, type RunView } from "@bragnan/client";
 import { useApi, useApp } from "@/state";
 import { AnswerValues } from "./answer/context";
+import { CopyAnswer } from "./answer/CopyAnswer";
+import { Icon } from "./icons";
 import { Button, Card } from "./kit";
 import { Markdown } from "./Markdown";
 import { RunSteps } from "./run/RunSteps";
@@ -21,9 +24,14 @@ import { Text } from "@/ui/Text";
 const over = (view: RunView) => isTerminal(view.phase) && view.text !== "";
 const stepped = (view: RunView) => view.steps.length > 0 || view.plan.length > 0;
 
-/** The top of the card, with the way to its steps; nothing until there is an answer. */
-export function AnswerHead({ view }: { view: RunView }) {
+/** What is under each head, for the picture its button takes: the two are apart in the list of the conversation. */
+const sheets = new Map<string, View>();
+
+/** The top of the card, with the way to its steps, to copy it and to the whole screen; nothing until there is an answer. */
+export function AnswerHead({ id, view }: { id: string; view: RunView }) {
   const t = useTranslations("answer");
+  const tr = useTranslations("shared.reading");
+  const router = useRouter();
   const theme = useTheme();
   const [open, setOpen] = useStepsOpen();
   if (view.text === "") return null;
@@ -34,8 +42,7 @@ export function AnswerHead({ view }: { view: RunView }) {
         { backgroundColor: theme.surface, borderColor: theme.line, borderBottomColor: theme.line },
       ]}
     >
-      <Text style={[styles.title, { color: theme.muted }]}>{t("title")}</Text>
-      {over(view) && stepped(view) && (
+      {over(view) && stepped(view) ? (
         <Button
           kind="plain"
           small
@@ -43,6 +50,22 @@ export function AnswerHead({ view }: { view: RunView }) {
           expanded={open}
           onPress={() => setOpen(!open)}
         />
+      ) : (
+        <Text style={[styles.title, { color: theme.muted }]}>{t("title")}</Text>
+      )}
+      {over(view) && (
+        <View style={styles.actions}>
+          <CopyAnswer id={id} sheet={() => sheets.get(id)} />
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={tr("full")}
+            hitSlop={4}
+            onPress={() => router.push({ pathname: "/answer/[id]", params: { id } })}
+            style={styles.round}
+          >
+            <Icon name="full" color={theme.muted} size={20} />
+          </Pressable>
+        </View>
       )}
     </View>
   );
@@ -63,6 +86,7 @@ export function AnswerCard({
   ask: (text: string) => void;
   asking: boolean;
 }) {
+  const theme = useTheme();
   const [open] = useStepsOpen();
   const { text, steps } = view;
   const done = isTerminal(view.phase);
@@ -71,9 +95,19 @@ export function AnswerCard({
       {text !== "" && (
         <Card style={styles.body}>
           {over(view) && stepped(view) && open && <RunSteps stages={stages} steps={steps} />}
-          <AnswerValues id={id} ask={ask} asking={asking}>
-            <Markdown source={text} writing={!done} />
-          </AnswerValues>
+          {/* Kept as a view of its own: a picture is taken of it. */}
+          <View
+            ref={(sheet) => {
+              if (sheet) sheets.set(id, sheet);
+              return () => sheets.delete(id);
+            }}
+            collapsable={false}
+            style={{ backgroundColor: theme.surface }}
+          >
+            <AnswerValues id={id} ask={ask} asking={asking}>
+              <Markdown source={text} writing={!done} />
+            </AnswerValues>
+          </View>
         </Card>
       )}
     </>
@@ -125,4 +159,6 @@ const styles = StyleSheet.create({
   // Over the line of the head: between two views, a phone may leave a gap thinner than a point.
   body: { marginTop: -1, borderTopWidth: 0, borderTopStartRadius: 0, borderTopEndRadius: 0 },
   title: { fontSize: 13, flexShrink: 1 },
+  actions: { flexDirection: "row", alignItems: "center", flexShrink: 1 },
+  round: { width: 38, height: 38, alignItems: "center", justifyContent: "center" },
 });

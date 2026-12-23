@@ -10,7 +10,7 @@ import {
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import type { Schemas } from "@bragnan/sdk";
-import { topicWays, type Way } from "@/lib/topicWays";
+import { topicWays, type Way } from "@bragnan/client/topic";
 import { DisabledReason } from "../Explain";
 
 type Topic = Schemas["TopicRequests"];

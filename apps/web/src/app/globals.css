@@ -1044,9 +1044,9 @@ body:has(.speech-line) .bar-shortcuts {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-.answer-asked + ul {
+.answer-asked ~ .sent-files {
   align-self: flex-end;
-  margin-block: 0 14px;
+  margin-block-end: 14px;
 }
 /* The answers before and after, on each side of the page. */
 .answer-side {

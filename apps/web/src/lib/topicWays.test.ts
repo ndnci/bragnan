@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { topicWays, wayOfKey } from "./topicWays";
+import { topicWays } from "@bragnan/client/topic";
+import { wayOfKey } from "./topicWays";
 
 const topic = ["a", "b", "c"].map((run_id) => ({ run_id }));
 const key = (k: string, more = {}) => ({

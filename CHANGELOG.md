@@ -25,6 +25,7 @@ its Conventional Commits.
 - **Copy an answer** in one press, with its headings, lists and tables, to paste into an email or a document. Or as a picture, charts included:
   copied, or saved where the browser does not copy pictures.
 - The first and the last question of a topic are one press away outside of full screen too.
+- On the phone too: an answer on the whole screen with the way to the others under your thumb, and both ways to copy it.
 
 ### Pictures
 - **The pictures you send are seen**, small under what you asked, and as large as the screen with a press. A video or a sound opens in
