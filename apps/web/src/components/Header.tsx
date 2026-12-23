@@ -172,9 +172,7 @@ export function Header() {
               </div>
             ))}
             <Menu.Divider />
-            <Row id="theme" name={t("settings.theme")}>
-              <ThemeSwitch />
-            </Row>
+            <ThemeSwitch />
             <Menu.Divider />
             <Row id="logout" name={t("settings.logout")}>
               {/* Never opened by the screenshot tour (apps/web/screenshots/record.ts). */}
@@ -196,34 +194,41 @@ export function Header() {
 }
 
 /**
- * A row of the menu with its eye, at the far end: open, it adds the row to the bar at the top; closed,
- * it takes it away. Shown under the pointer or the focus, always where there is no pointer to hover with.
+ * A row of the menu with its eye, at the far end. Shown under the pointer or the focus, always where
+ * there is no pointer to hover with.
  */
 function Row({ id, name, children }: { id: string; name: string; children: ReactNode }) {
+  return (
+    <div className="group relative" data-menu-row={id}>
+      {children}
+      <RowEye id={id} name={name} className="!absolute end-1.5 top-1/2 -translate-y-1/2" />
+    </div>
+  );
+}
+
+/** Open, it adds the row to the bar at the top; closed, it takes it away. */
+function RowEye({ id, name, className = "" }: { id: string; name: string; className?: string }) {
   const t = useTranslations("header");
   const [chosen, choose] = useShortcuts();
   const shown = chosen.includes(id);
   const Eye = shown ? IconEyeClosed : IconEye;
   const label = t(shown ? "hide" : "show", { name });
   return (
-    <div className="group relative" data-menu-row={id}>
-      {children}
-      <Tooltip label={label} position="left">
-        <ActionIcon
-          variant="subtle"
-          color="gray"
-          size={28}
-          radius="md"
-          aria-label={label}
-          // It changes the bar, it opens nothing: the screenshot tour leaves it alone.
-          data-tour="skip"
-          onClick={() => choose(toggled(chosen, id))}
-          className="!absolute end-1.5 top-1/2 -translate-y-1/2 opacity-0 focus-visible:opacity-100 group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100"
-        >
-          <Eye size={16} stroke={1.7} aria-hidden="true" />
-        </ActionIcon>
-      </Tooltip>
-    </div>
+    <Tooltip label={label} position="left">
+      <ActionIcon
+        variant="subtle"
+        color="gray"
+        size={28}
+        radius="md"
+        aria-label={label}
+        // It changes the bar, it opens nothing: the screenshot tour leaves it alone.
+        data-tour="skip"
+        onClick={() => choose(toggled(chosen, id))}
+        className={`${className} opacity-0 focus-visible:opacity-100 group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100`}
+      >
+        <Eye size={16} stroke={1.7} aria-hidden="true" />
+      </ActionIcon>
+    </Tooltip>
   );
 }
 
@@ -303,13 +308,17 @@ function useTheme(): [Theme, (theme: Theme) => void] {
   ];
 }
 
-/** Light, dark, or as the device: three icons in a row. */
+/**
+ * Light, dark, or as the device: three icons in a row, which end where the menu ends. The eye of this
+ * row is before them: after them, it would leave a hole when it is not shown.
+ */
 function ThemeSwitch() {
   const t = useTranslations("settings");
   const [theme, setTheme] = useTheme();
   return (
-    <div className="flex items-center justify-between gap-3 py-1.5 pe-10 ps-3">
-      <span className="text-sm">{t("theme")}</span>
+    <div className="group flex items-center gap-1.5 py-1.5 pe-1.5 ps-3" data-menu-row="theme">
+      <span className="min-w-0 flex-1 text-sm">{t("theme")}</span>
+      <RowEye id="theme" name={t("theme")} className="shrink-0" />
       <SegmentedControl
         size="xs"
         radius="xl"
