@@ -16,6 +16,7 @@
 //!
 //! - [`docker`]: a minimal Docker Engine API client over the Unix socket (controller only).
 //! - [`runner`]: one run, from request to result (controller only).
+//! - [`gate`]: whether the engine starts containers, and what stops the sandbox when it does not.
 //! - [`images`]: the images pulled when their feature is turned on, and removed when it is off.
 //! - [`fit`]: the limits that follow the server the sandbox runs on.
 //! - [`session`]: programs that stay up and answer JSON-RPC on their standard streams (MCP
@@ -28,6 +29,7 @@ pub mod archive;
 pub mod client;
 pub mod docker;
 pub mod fit;
+pub mod gate;
 pub mod images;
 pub mod kits;
 pub mod runner;

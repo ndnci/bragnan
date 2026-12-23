@@ -10,6 +10,8 @@ pub const PURGE_KIND: &str = "maintenance.purge";
 /// Retention periods (days). Documented in docs/security/data-retention.md.
 pub const SESSION_RETENTION_DAYS: i32 = 30;
 pub const JOB_RETENTION_DAYS: i32 = 14;
+/// Jobs that failed for good stay longer, to understand why.
+const DEAD_JOB_RETENTION_DAYS: i32 = 30;
 /// Read notifications, then any notification, are deleted after these periods.
 pub const READ_NOTIFICATION_RETENTION_DAYS: i32 = 90;
 pub const NOTIFICATION_RETENTION_DAYS: i32 = 365;
@@ -60,9 +62,11 @@ impl Handler for Purge {
                 .map_err(|e| JobError::Retryable(e.to_string()))?;
             let jobs = sqlx::query(
                 "DELETE FROM jobs WHERE status IN ('succeeded', 'cancelled')
-                   AND finished_at < now() - make_interval(days => $1)",
+                      AND finished_at < now() - make_interval(days => $1)
+                   OR status = 'dead' AND finished_at < now() - make_interval(days => $2)",
             )
             .bind(JOB_RETENTION_DAYS)
+            .bind(DEAD_JOB_RETENTION_DAYS)
             .execute(pool)
             .await
             .map_err(|e| JobError::Retryable(e.to_string()))?

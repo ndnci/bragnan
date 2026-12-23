@@ -598,6 +598,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/health/recheck": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Tries again, now, what Bragnan stopped trying by itself (ADR-0127): the code sandbox, for one
+         *     program, and everything the check `given_up` lists, at its next turn (administrators).
+         */
+        post: operations["recheckHealth"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/kits": {
         parameters: {
             query?: never;
@@ -11570,6 +11590,13 @@ export interface components {
             id: string;
             status: components["schemas"]["HealthStatus"];
         };
+        HealthRecheckDto: {
+            /**
+             * @description Whether programs start in the code sandbox now; absent without a sandbox, or when its
+             *     controller does not answer.
+             */
+            sandbox_starts?: boolean | null;
+        };
         HealthReport: {
             /** Format: date-time */
             checked_at: string;
@@ -18081,6 +18108,33 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["GithubTest"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    recheckHealth: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HealthRecheckDto"];
                 };
             };
             403: {

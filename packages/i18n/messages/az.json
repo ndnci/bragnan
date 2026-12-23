@@ -2343,7 +2343,8 @@
         "budget": "Avtomatlaşdırma büdcəsinə çatıldı",
         "approval": "Təsdiqlənəcək proqram",
         "wake_limit": "Avtomatlaşdırma: oyanma limitinə çatıldı",
-        "result": "Avtomatlaşdırma nəticəsi"
+        "result": "Avtomatlaşdırma nəticəsi",
+        "paused": "Avtomatlaşdırma pauzalandı"
       },
       "file": {
         "quarantined": "Fayl karantinə alındı"
@@ -2359,6 +2360,10 @@
         "assigned": "GitHub-da təyin edildi",
         "mentioned": "GitHub-da qeyd edildi",
         "installation_removed": "GitHub girişi silindi"
+      },
+      "instance": {
+        "strain": "Server əziyyət çəkir",
+        "sandbox_off": "Kod sandbox-ı söndürülüb"
       }
     },
     "allRead": "Hər şeyi oxumusunuz.",
@@ -4199,7 +4204,11 @@
         "ok": "Kod gVisor qum qutusunda, şəbəkə olmadan işləyir.",
         "container": "Kod gVisor olmadan standart konteynerlərdə işləyir, çünki BRAGNAN_SANDBOX_RUNTIME=runc bunu deyir. Onlar hostun nüvəsini paylaşır: gVisor quraşdırın (install.sh install --sandbox) və həmin sətri silin.",
         "engine": "Qum qutusu nəzarətçisi cavab verir, lakin onun konteyner mühərriki cavab vermir. Cavab verənə qədər kod işləyə bilməz.",
-        "stuck": "Sandbox nəzarətçisi cavab verir, lakin orada heç nə başlamır: köməkçi heç bir kod işlədə bilmir və brauzerində heç bir səhifə aça bilmir. Sandbox xidmətinin jurnalı bunun səbəbini göstərir; çox vaxt bu gVisor və ya çox az yaddaş olur. Bragnan hər bir neçə dəqiqədən bir özü yenidən cəhd edir.",
+        "stuck": "Sandbox nəzarətçisi cavab verir, lakin orada heç nə başlamır: köməkçi heç bir kod işlədə bilmir və brauzerində heç bir səhifə aça bilmir. Sandbox xidmətinin jurnalı bunun səbəbini göstərir.",
+        "refused": "Konteyner mühərriki sandbox-da heç bir şey işə salmaqdan imtina edir, ona görə də Bragnan serveri qorumaq üçün onu söndürdü: köməkçi heç bir kod işlədə bilməz və brauzerində heç bir səhifə aça bilməz. Adi səbəb çox köhnə və ya zədələnmiş gVisor-dur. Yenisini quraşdırın (install.sh update bunu edir və işlədiyini sübut edir), sonra burada yenidən cəhd edin.",
+        "silent": "Konteyner mühərriki sandbox-ın proqramını vaxtında işə salmadı, ona görə də Bragnan serveri qorumaq üçün sandbox-ı söndürdü: köməkçi heç bir kod işlədə bilməz və brauzerində heç bir səhifə aça bilməz. Server çox vaxt həddən artıq məşğul olur və ya yaddaşı azdır. Buna diqqət yetirin, sonra burada yenidən cəhd edin.",
+        "image": "Sandbox-ın görüntüsü endirilə bilmədi, ona görə də sandbox söndürülüb: köməkçi heç bir kod işlədə bilməz və brauzerində heç bir səhifə aça bilməz. Serverin internetə çıxışını və boş disk sahəsini yoxlayın, sonra burada yenidən cəhd edin.",
+        "no_gvisor": "Sandbox gVisor tələb edir və konteyner mühərrikində heç biri yoxdur, ona görə də sandbox söndürülüb: köməkçi heç bir kod işlədə bilməz və brauzerində heç bir səhifə aça bilməz. gVisor quraşdırın (install.sh update bunu edir və işlədiyini sübut edir), sonra burada yenidən cəhd edin.",
         "unreachable": "Qum qutusu nəzarətçisi ünvanında cavab vermir. Cavab verənə qədər kod işləyə bilməz.",
         "off": "Heç bir kod qum qutusu qurulmayıb; köməkçi kod işlədə bilmir.",
         "browser": "Brauzer alətləri aktivdir, lakin qum qutusu nəzarətçisində brauzer yoxdur: qum qutusu xidmətində BRAGNAN_SANDBOX_BROWSER_IMAGE təyin edin.",
@@ -4237,8 +4246,39 @@
         "unfit": "Bu server quraşdırılmış bəzi modellər üçün çox kiçikdir ({unfit}). Daha kiçik olanları seçin.",
         "action": "Yerli modelləri açın",
         "actionOff": "Burada nə işləyə biləcəyinə baxın"
+      },
+      "host": {
+        "title": "Server",
+        "ok": "Serverdə yer var: {load, number} yükü {cores, plural, one {# prosessor} other {# prosessor}} üzərində, yaddaşın {memory_free, number}%-i boşdur.",
+        "load": "Serverin bacardığından qat-qat çox işi var: {load, number} yükü {cores, plural, one {# prosessor} other {# prosessor}} üzərində. Oradakı hər şey yavaşlayır. Bragnan hansı proqramların məsul olduğunu görə bilmir: serverdəki top əmri onları, digər proqramların və konteyner mühərrikinin geridə qoyduqlarını da sadalayır.",
+        "memory": "Serverin yaddaşı demək olar ki, tükənib: {memory_free, number}% boşdur və proqramlar onu gözləyir. Linux onlardan bəzilərini dayandıra bilər. Bragnan hansı proqramların ondan istifadə etdiyini görə bilmir: serverdəki top əmri onları sadalayır.",
+        "worker": "Bragnanın fon işçisi öz yaddaş limitinə yaxınlaşıb və Linux ona çatdıqda onu dayandırır. İşçi xidmətinin jurnalı onun nə etdiyini göstərir. Yaddaş axtarışı üçün daha kiçik model və ya işçi üçün daha çox yaddaş kömək edir.",
+        "waits": "Bragnanın öz isteğe bağlı işi server bir neçə dəqiqə ərzində yenidən yaxşılaşana qədər gözləyir: indeksləşdirmə, idxal, öyrənmə və s. Sorğular, xatırlatmalar və avtomatlaşdırmalar davam edir.",
+        "unknown": "Bragnan bu serverin nə qədər məşğul olduğunu oxuya bilmədi. OK sayılmır."
+      },
+      "given_up": {
+        "title": "İndilik imtina edildi",
+        "ok": "Heç nə: Bragnanın yenidən cəhd etdiyi hər şey sonda işlədi.",
+        "warning": "{count, plural, one {Bragnan buna bir neçə dəfə cəhd etdi, sonra dayandı, serveri və soruşduğu xidmətləri qorumaq üçün. Siz soruşduqda və ya yeni versiya ilə yenidən cəhd edilir.} other {Bragnan bunlara bir neçə dəfə cəhd etdi, sonra dayandı, serveri və soruşduğu xidmətləri qorumaq üçün. Siz soruşduqda və ya yeni versiya ilə yenidən cəhd edilir.}}",
+        "unknown": "Bragnan bunu yoxlaya bilmədi. OK sayılmır.",
+        "item": "{what}: {tries, plural, one {# cəhd} other {# cəhd}} {since}-dən bəri.",
+        "kinds": {
+          "mail": "Poçt qutusunu oxumaq",
+          "embed": "Kiminsə yaddaşını indeksləşdirmək",
+          "python_runtime": "Proqramlar üçün Python hazırlamaq",
+          "kit": "Elm dəsti quraşdırmaq",
+          "other": "Başqa bir şey"
+        }
       }
-    }
+    },
+    "engineSays": "Mühərrikin cavabı",
+    "leftRunning": "{count, plural, one {Sandbox-ın # proqramı hələ də serverdə işləyir və konteyner mühərriki onu artıq tanımır.} other {Sandbox-ın # proqramı hələ də serverdə işləyir və konteyner mühərriki onları artıq tanımır.}} Yalnız serverin yenidən başladılması onları mütləq silir.",
+    "nextTry": "Bragnan {time}-da bir daha cəhd edir.",
+    "noNextTry": "Bragnan öz-özünə yenidən cəhd etmir, konteyner mühərriki dəyişməyincə və ya yenidən başlamayınca.",
+    "retry": "İndi yenidən cəhd edin",
+    "retryWorked": "Proqramlar sandbox-da yenidən işə başlayır.",
+    "retryFailed": "Sandbox-da hələ də heç nə işə başlamır.",
+    "retryAsked": "Bragnan bir neçə dəqiqə ərzində yenidən cəhd edir."
   },
   "stats": {
     "period": "Dövr",

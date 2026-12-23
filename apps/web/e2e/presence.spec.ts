@@ -3144,6 +3144,9 @@ test("health: checks with their status, a guided action and a redacted diagnosti
   await expect(dialog.getByTestId("health-backups")).toHaveAttribute("data-status", "warning");
   await expect(dialog.getByTestId("health-backups")).toContainText("No backup has been made yet.");
   await expect(dialog.getByTestId("health-own_sign_in")).toBeVisible();
+  // The server itself, and nothing that Bragnan stopped trying (ADR-0127).
+  await expect(dialog.getByTestId("health-host")).toContainText("processor");
+  await expect(dialog.getByTestId("health-given_up")).toHaveAttribute("data-status", "ok");
   await page.screenshot({ path: "e2e/.results/health.png" });
 
   const results = await (await still()).include('[role="dialog"]').analyze();

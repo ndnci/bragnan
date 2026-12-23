@@ -2343,7 +2343,8 @@
         "budget": "Automatiseringsbudget nådd",
         "approval": "Program att godkänna",
         "wake_limit": "Automatisering: väckningsgräns nådd",
-        "result": "Automatiseringsresultat"
+        "result": "Automatiseringsresultat",
+        "paused": "Automatisering pausad"
       },
       "file": {
         "quarantined": "Fil i karantän"
@@ -2359,6 +2360,10 @@
         "assigned": "Tilldelad på GitHub",
         "mentioned": "Nämnd på GitHub",
         "installation_removed": "GitHub-åtkomst borttagen"
+      },
+      "instance": {
+        "strain": "Servern lider",
+        "sandbox_off": "Kodsandlådan är avstängd"
       }
     },
     "allRead": "Du har läst allt.",
@@ -4199,7 +4204,11 @@
         "ok": "Kod körs i en gVisor-sandlåda, utan nätverk.",
         "container": "Kod körs i standardcontainrar utan gVisor, eftersom BRAGNAN_SANDBOX_RUNTIME=runc anger det. De delar värdens kärna: installera gVisor (install.sh install --sandbox) och ta bort den raden.",
         "engine": "Sandlådekontrollen svarar, men dess containermotor svarar inte. Kod kan inte köras förrän den svarar.",
-        "stuck": "Sandlådekontrollern svarar, men inget startar i den: assistenten kan inte köra någon kod eller öppna någon sida i sin webbläsare. Loggen för sandlådetjänsten anger varför; det är ofta gVisor, eller för lite minne. Bragnan försöker igen av sig själv varje par minuter.",
+        "stuck": "Sandlådekontrollern svarar, men inget startar i den: assistenten kan inte köra någon kod eller öppna någon sida i sin webbläsare. Loggen för sandlådetjänsten förklarar varför.",
+        "refused": "Containermotorn vägrar starta något i sandlådan, så Bragnan stängde av den för att skona servern: assistenten kan inte köra någon kod och inte öppna någon sida i sin webbläsare. Den vanliga orsaken är en gVisor som är för gammal eller skadad. Installera en ny (install.sh update gör det och bevisar att det fungerar), försök sedan igen här.",
+        "silent": "Containermotorn startade inte sandlådans program i tid, så Bragnan stängde av sandlådan för att skona servern: assistenten kan inte köra någon kod och inte öppna någon sida i sin webbläsare. Servern är ofta för upptagen eller har ont om minne. Åtgärda det, försök sedan igen här.",
+        "image": "Sandlådans bild kunde inte laddas ner, så sandlådan är avstängd: assistenten kan inte köra någon kod och inte öppna någon sida i sin webbläsare. Kontrollera serverns internetåtkomst och ledigt diskutrymme, försök sedan igen här.",
+        "no_gvisor": "Sandlådan behöver gVisor, och containermotorn har ingen, så sandlådan är avstängd: assistenten kan inte köra någon kod och inte öppna någon sida i sin webbläsare. Installera gVisor (install.sh update gör det och bevisar att det fungerar), försök sedan igen här.",
         "unreachable": "Sandlådekontrollen svarar inte på sin adress. Kod kan inte köras förrän den svarar.",
         "off": "Ingen kodsandlåda är konfigurerad; assistenten kan inte köra kod.",
         "browser": "Webbläsarverktygen är på, men sandlådekontrollen har ingen webbläsare: ställ in BRAGNAN_SANDBOX_BROWSER_IMAGE på sandlådetjänsten.",
@@ -4237,8 +4246,39 @@
         "unfit": "Denna server är för liten för vissa installerade modeller ({unfit}). Välj mindre.",
         "action": "Öppna lokala modeller",
         "actionOff": "Se vad som kan köras här"
+      },
+      "host": {
+        "title": "Servern",
+        "ok": "Servern har utrymme: en belastning på {load, number} på {cores, plural, one {# processor} other {# processorer}}, {memory_free, number}% av minnet ledigt.",
+        "load": "Servern har mycket mer arbete än den kan utföra: en belastning på {load, number} på {cores, plural, one {# processor} other {# processorer}}. Allt på den blir långsamt. Bragnan kan inte se vilka program som är ansvariga: kommandot top på servern listar dem, inklusive de från annan programvara och de som en containermotor lämnat efter sig.",
+        "memory": "Servern har nästan slut på minne: {memory_free, number}% är ledigt, och program väntar på det. Linux kan stoppa några av dem. Bragnan kan inte se vilka program som använder det: kommandot top på servern listar dem.",
+        "worker": "Bragnans bakgrundsarbetare är nära sin egen minnesgräns, och Linux stoppar den när den når den. Loggen för arbetartjänsten säger vad den gjorde. En mindre modell för minnessökningen, eller mer minne för arbetaren, hjälper.",
+        "waits": "Bragnans egna valfria arbete väntar tills servern är frisk igen i några minuter: indexering, importer, inlärning och liknande. Förfrågningar, påminnelser och automatiseringar fortsätter.",
+        "unknown": "Bragnan kunde inte läsa hur upptagen denna server är. Den räknas inte som OK."
+      },
+      "given_up": {
+        "title": "Avbrutet för nu",
+        "ok": "Inget: allt Bragnan försökte igen fungerade till slut.",
+        "warning": "{count, plural, one {Bragnan försökte detta flera gånger, slutade sedan för att skona servern och de tjänster den frågar. Det försöks igen när du frågar, eller med en ny version.} other {Bragnan försökte dessa flera gånger, slutade sedan för att skona servern och de tjänster den frågar. De försöks igen när du frågar, eller med en ny version.}}",
+        "unknown": "Bragnan kunde inte kontrollera detta. Det räknas inte som OK.",
+        "item": "{what}: {tries, plural, one {# försök} other {# försök}} sedan {since}.",
+        "kinds": {
+          "mail": "Läsning av en e-postlåda",
+          "embed": "Indexering av någons minne",
+          "python_runtime": "Förberedelse av Python för apparna",
+          "kit": "Installation av ett vetenskapskit",
+          "other": "Något annat"
+        }
       }
-    }
+    },
+    "engineSays": "Vad motorn svarade",
+    "leftRunning": "{count, plural, one {# program från sandlådan kör fortfarande på servern, och containermotorn känner inte längre till det.} other {# program från sandlådan kör fortfarande på servern, och containermotorn känner inte längre till dem.}} Endast en omstart av servern tar bort dem säkert.",
+    "nextTry": "Bragnan försöker en gång till vid {time}.",
+    "noNextTry": "Bragnan försöker inte igen av sig själv, om inte containermotorn ändras eller startas om.",
+    "retry": "Försök igen nu",
+    "retryWorked": "Program startar i sandlådan igen.",
+    "retryFailed": "Fortfarande startar inget i sandlådan.",
+    "retryAsked": "Bragnan försöker igen inom några minuter."
   },
   "stats": {
     "period": "Period",

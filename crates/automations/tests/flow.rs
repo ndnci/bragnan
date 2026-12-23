@@ -699,3 +699,68 @@ async fn an_automation_stops_with_the_role_that_allowed_it_and_a_reminder_goes_o
     engine::execute(&db, &starter, wednesday).await.unwrap();
     assert_eq!(history(&db, ada, a.id).await[0].status, RunStatus::Succeeded);
 }
+
+/// One occurrence of an automation that asks the assistant, whose request ends with `status`.
+async fn occurrence(db: &Db, scope: Scope, id: Uuid, status: &str, at: OffsetDateTime) {
+    let mut tx = db.scoped(scope).await.unwrap();
+    automations::run_now(&mut tx, id, "manual", at).await.unwrap();
+    tx.commit().await.unwrap();
+    engine::execute(db, &Starter(db.clone()), at).await.unwrap();
+    sqlx::query("UPDATE runs SET status = $1::run_status, finished_at = now() WHERE status NOT IN ('succeeded', 'failed')")
+        .bind(status)
+        .execute(db.system())
+        .await
+        .unwrap();
+    engine::reconcile(db.system(), at).await.unwrap();
+}
+
+#[tokio::test]
+async fn an_automation_that_keeps_failing_is_paused_and_its_owner_told() {
+    let db = fresh_db().await;
+    let (ada, _) = seed(&db, "ada@example.test").await;
+    let start = OffsetDateTime::now_utc();
+    let ask = |name: &str| {
+        def(
+            name,
+            Trigger::Manual,
+            Action::AgentRun,
+            json!({ "prompt": "Look at the news." }),
+        )
+    };
+    let status = async |id: Uuid| -> String {
+        sqlx::query_scalar("SELECT status::text FROM automations WHERE id = $1")
+            .bind(id)
+            .fetch_one(db.system())
+            .await
+            .unwrap()
+    };
+
+    // Four failures over a day, a success, then failures again: only those in a row count.
+    let a = create(&db, ada, &ask("News"), start).await;
+    let mut hour = 0;
+    for outcome in ["failed", "failed", "failed", "failed", "succeeded"] {
+        hour += 5;
+        occurrence(&db, ada, a.id, outcome, start + Duration::hours(hour)).await;
+    }
+    for _ in 0..4 {
+        hour += 2;
+        occurrence(&db, ada, a.id, "failed", start + Duration::hours(hour)).await;
+        assert_eq!(status(a.id).await, "active");
+    }
+    hour += 2;
+    occurrence(&db, ada, a.id, "failed", start + Duration::hours(hour)).await;
+    assert_eq!(status(a.id).await, "paused");
+    let told: i64 = sqlx::query_scalar("SELECT count(*) FROM notifications WHERE kind = 'automation.paused'")
+        .fetch_one(db.system())
+        .await
+        .unwrap();
+    assert_eq!(told, 1);
+
+    // A provider that is down for a few minutes pauses nothing, but nobody fails twenty times.
+    let b = create(&db, ada, &ask("Often"), start).await;
+    for n in 1..=20 {
+        assert_eq!(status(b.id).await, "active", "{n}");
+        occurrence(&db, ada, b.id, "failed", start + Duration::minutes(n)).await;
+    }
+    assert_eq!(status(b.id).await, "paused");
+}

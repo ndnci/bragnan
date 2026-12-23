@@ -104,7 +104,12 @@ async function closeDialogs() {
     await page.keyboard.press("Escape");
   // Escape belongs to the text in an editor: its window closes with the cross.
   const cross = page.getByRole("dialog").getByRole("button", { name: "Close", exact: true });
-  if (await cross.count()) await cross.first().click();
+  // One that is closing already can be gone before the click.
+  if (await cross.count())
+    await cross
+      .first()
+      .click({ timeout: 5_000 })
+      .catch(() => undefined);
   await expect(page.getByRole("dialog")).toHaveCount(0);
 }
 

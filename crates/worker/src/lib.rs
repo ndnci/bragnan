@@ -6,6 +6,7 @@ pub mod calendar_jobs;
 pub mod chat_jobs;
 pub mod file_jobs;
 pub mod github_jobs;
+pub mod host;
 pub mod mail_jobs;
 pub mod maintenance;
 pub mod memory_jobs;

@@ -4,7 +4,7 @@
 //! agent runs by the worker.
 
 use bragnan_core::error::Error;
-use bragnan_db::{Db, Scope, db_err, sqlx};
+use bragnan_db::{Db, Scope, db_err, sqlx, tries};
 use bragnan_vault::Envelope;
 use time::OffsetDateTime;
 use uuid::Uuid;
@@ -87,6 +87,11 @@ fn request_text(m: &parse::Message) -> String {
     text.chars().take(MAX_REQUEST).collect()
 }
 
+/// The accounts that refuse are tried less and less (ADR-0127).
+fn tried(account: Uuid) -> String {
+    format!("mail:{account}")
+}
+
 /// Looks at the unread messages of one account. Messages already decided are skipped; every
 /// message looked at is marked read.
 pub async fn poll(
@@ -129,6 +134,7 @@ pub async fn poll(
                 .unwrap_or_else(|| "protocol".into());
             accounts::set_status(&mut tx, account_id, &code, None).await?;
             tx.commit().await.map_err(db_err)?;
+            tries::failed(db.system(), &tried(account_id), &code, tries::PATIENT).await?;
             return Err(e);
         }
     };
@@ -136,6 +142,7 @@ pub async fn poll(
         let mut tx = db.scoped(scope).await?;
         accounts::set_status(&mut tx, account_id, "ok", None).await?;
         tx.commit().await.map_err(db_err)?;
+        tries::worked(db.system(), &tried(account_id)).await?;
     }
     let query = Query {
         since: Some(crate::imap::days_ago(MAX_AGE_DAYS)),
@@ -212,9 +219,14 @@ pub async fn due(db: &Db, limit: i64) -> Result<Vec<(Scope, Uuid)>, Error> {
     let rows: Vec<(Uuid, Uuid, Uuid)> = sqlx::query_as(
         "SELECT a.tenant_id, a.user_id, a.id FROM mail_accounts a JOIN users u ON u.id = a.user_id
          WHERE a.commands_enabled AND u.disabled_at IS NULL
+           -- One that refused waits, unless its settings changed or it was checked by hand since.
+           AND NOT EXISTS (SELECT 1 FROM tries t WHERE t.key = 'mail:' || a.id AND t.version = $2
+                           AND (t.next_at IS NULL OR t.next_at > now())
+                           AND t.last_at > a.updated_at AND a.status <> 'ok')
          ORDER BY a.commands_checked_at NULLS FIRST LIMIT $1",
     )
     .bind(limit)
+    .bind(tries::VERSION)
     .fetch_all(db.system())
     .await
     .map_err(db_err)?;

@@ -97,6 +97,13 @@ async fn serve() -> anyhow::Result<()> {
         bragnan_sandbox::client::SandboxClient::from_config(&cfg),
         shutdown.clone(),
     ));
+    // The state of the server: when it suffers, Bragnan's optional work waits first (ADR-0127).
+    let host = tokio::spawn(bragnan_worker::host::watch(
+        db.clone(),
+        process.worker_id.clone(),
+        bragnan_sandbox::client::SandboxClient::from_config(&cfg),
+        shutdown.clone(),
+    ));
     let schedule = tokio::spawn(run_maintenance_schedule(queue, shutdown.clone()));
     // Outside the queue: it settles what the queue lost, even when every place is taken.
     let settling = tokio::spawn(bragnan_agent::runs::settle_lost_often(
@@ -160,6 +167,7 @@ async fn serve() -> anyhow::Result<()> {
     let _ = watching.await;
     let _ = local_models.await;
     let _ = kits.await;
+    let _ = host.await;
     signal.abort();
     Ok(())
 }
