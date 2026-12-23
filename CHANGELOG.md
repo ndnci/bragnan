@@ -6,6 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.9.0 — 2026-12-23
+
 ### Hologram
 - **The sphere projects what it is doing.** While Bragnan works, a light rises from the sphere and shows it: searching,
   reading, writing, sending, filling your calendar… With several actions at once, the others are behind.
