@@ -883,6 +883,7 @@ async fn go_on(tx: &mut Tx, scope: Scope, id: Uuid) -> Result<(), Error> {
         .execute(&mut **tx)
         .await
         .map_err(db_err)?;
+    bragnan_notify::follow::settled(tx, &format!("run.limit:{id}")).await?;
     set_status(tx, scope, id, RunStatus::Queued, json!({})).await?;
     let seq: i64 = sqlx::query_scalar("SELECT last_seq FROM runs WHERE id = $1")
         .bind(id)
@@ -1479,6 +1480,9 @@ pub async fn cancel(db: &Db, scope: Scope, id: Uuid) -> Result<Run, Error> {
             .execute(&mut *tx)
             .await
             .map_err(db_err)?;
+        // Nothing of it waits for an answer any more, not even a question asked before.
+        bragnan_notify::follow::settled(&mut tx, &format!("run.limit:{id}")).await?;
+        bragnan_notify::follow::settled_run(&mut tx, id).await?;
         stop_helpers(&mut tx, scope, id).await?;
         events::append(
             &mut tx,

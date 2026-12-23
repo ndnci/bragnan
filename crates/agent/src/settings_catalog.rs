@@ -100,6 +100,7 @@ pub const CATALOG: &[Setting] = &[
     setting("notifications.quiet_urgent", "notifications", "notificationSettings.quiet.urgent", "Urgent notifications still arrive during quiet hours.", TOGGLE),
     setting("notifications.digest", "notifications", "notificationSettings.digest.enable", "One email a day instead of one per notification.", TOGGLE),
     setting("notifications.digest_hour", "notifications", "notificationSettings.digest.hour", "Local hour of the daily digest email.", Kind::Number { min: 0.0, max: 23.0, whole: true }),
+    setting("notifications.follow", "notifications", "notificationSettings.follow.enable", "Notifications are marked read by themselves once what they are about was decided or opened elsewhere.", TOGGLE),
     // Browser.
     setting("browser.recording", "agent", "browserSettings.recording", "Keep a picture of each step Bragnan takes in its browser.", Kind::Choice { values: &["off", "captures"] }),
     setting("browser.retention_days", "agent", "browserSettings.days", "Days browser pictures are kept.", Kind::Number { min: 1.0, max: 365.0, whole: true }),
@@ -273,6 +274,7 @@ impl Snapshot {
             "notifications.quiet_urgent" => json!(n.quiet_allow_urgent),
             "notifications.digest" => json!(n.digest_enabled),
             "notifications.digest_hour" => json!(n.digest_hour),
+            "notifications.follow" => json!(n.follow),
             "browser.recording" => json!(match self.browser.recording {
                 Recording::Off => "off",
                 Recording::Captures => "captures",
@@ -488,6 +490,7 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
                 "notifications.quiet_urgent" => s.quiet_allow_urgent = on,
                 "notifications.digest" => s.digest_enabled = on,
                 "notifications.digest_hour" => s.digest_hour = number as i16,
+                "notifications.follow" => s.follow = on,
                 _ => {
                     let span = text.split_once('-').map(|(a, b)| (minutes(a), minutes(b)));
                     (s.quiet_start, s.quiet_end) = match span {

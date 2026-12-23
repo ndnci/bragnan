@@ -28,6 +28,11 @@ Open a subject and choose:
 Your quiet hours (Your account → Notifications) still apply: nothing wakes you at night, and a
 digest due during quiet hours arrives when they end.
 
+A notification is read by itself once you answered it, or opened what it is about, wherever you did it:
+in the app, on the phone, in the terminal or by asking your assistant. One that waits for your decision
+stays unread until you decide. To read them all yourself, turn off **Mark them as read by themselves**
+in My Bragnan → Notifications.
+
 ## On your phone and in your chats
 
 Linking a chat app, and what each one can do: [Chat apps](chat-apps.md).

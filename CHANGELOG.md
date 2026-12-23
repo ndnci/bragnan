@@ -6,6 +6,11 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Notifications
+- **Your inbox keeps up with you.** A notification is read by itself once you answered it, or opened what it is about, wherever
+  you did it. When several administrators were asked, one answer is enough. What waits for your decision stays unread until you
+  decide. Turn it off in **My Bragnan → Notifications**, or ask Bragnan to.
+
 ### Assistant
 - **The right tool in your language.** Without a model for memory search (**Words only**), the assistant found its tools with
   English words alone. It now looks in your language too, in all 22, with the words you read in **Permissions**.

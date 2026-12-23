@@ -48,6 +48,9 @@ pub struct Settings {
     pub digest_enabled: bool,
     /// Local hour of the digest email.
     pub digest_hour: i16,
+    /// What was decided or seen elsewhere is read by itself in the inbox (`crate::follow`).
+    #[serde(default = "on")]
+    pub follow: bool,
 }
 
 fn on() -> bool {
@@ -66,6 +69,7 @@ impl Default for Settings {
             quiet_allow_urgent: true,
             digest_enabled: false,
             digest_hour: 8,
+            follow: true,
         }
     }
 }
@@ -119,6 +123,7 @@ pub(crate) type Row = (
     bool,
     i16,
     bool,
+    bool,
 );
 
 pub(crate) fn from_row(r: Row) -> Settings {
@@ -132,10 +137,11 @@ pub(crate) fn from_row(r: Row) -> Settings {
         digest_enabled: r.6,
         digest_hour: r.7,
         chat_enabled: r.8,
+        follow: r.9,
     }
 }
 
-pub(crate) const COLUMNS: &str = "email_enabled, push_enabled, kinds, quiet_start, quiet_end, quiet_allow_urgent, digest_enabled, digest_hour, chat_enabled";
+pub(crate) const COLUMNS: &str = "email_enabled, push_enabled, kinds, quiet_start, quiet_end, quiet_allow_urgent, digest_enabled, digest_hour, chat_enabled, follow";
 
 /// The caller's settings (defaults when never saved).
 pub async fn get(tx: &mut Tx) -> Result<Settings, Error> {
@@ -159,13 +165,14 @@ pub async fn put(tx: &mut Tx, s: &Settings) -> Result<Settings, Error> {
     sqlx::query(
         "INSERT INTO notification_settings
             (user_id, tenant_id, email_enabled, push_enabled, kinds, quiet_start, quiet_end,
-             quiet_allow_urgent, digest_enabled, digest_hour, chat_enabled)
-         VALUES (app_user(), app_tenant(), $1, $2, $3, $4, $5, $6, $7, $8, $9)
+             quiet_allow_urgent, digest_enabled, digest_hour, chat_enabled, follow)
+         VALUES (app_user(), app_tenant(), $1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
          ON CONFLICT (user_id) DO UPDATE SET
             email_enabled = EXCLUDED.email_enabled, push_enabled = EXCLUDED.push_enabled,
             kinds = EXCLUDED.kinds, quiet_start = EXCLUDED.quiet_start, quiet_end = EXCLUDED.quiet_end,
             quiet_allow_urgent = EXCLUDED.quiet_allow_urgent, digest_enabled = EXCLUDED.digest_enabled,
-            digest_hour = EXCLUDED.digest_hour, chat_enabled = EXCLUDED.chat_enabled, updated_at = now()",
+            digest_hour = EXCLUDED.digest_hour, chat_enabled = EXCLUDED.chat_enabled,
+            follow = EXCLUDED.follow, updated_at = now()",
     )
     .bind(s.email_enabled)
     .bind(s.push_enabled)
@@ -176,6 +183,7 @@ pub async fn put(tx: &mut Tx, s: &Settings) -> Result<Settings, Error> {
     .bind(s.digest_enabled)
     .bind(s.digest_hour)
     .bind(s.chat_enabled)
+    .bind(s.follow)
     .execute(&mut **tx)
     .await
     .map_err(db_err)?;

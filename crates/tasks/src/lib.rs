@@ -930,7 +930,15 @@ fn change(changes: &mut Map<String, Value>, field: &str, from: Value, to: Value)
     }
 }
 
+/// Whoever changes a task has seen it: what they were told about it is read.
+async fn seen(tx: &mut Tx, id: Uuid) -> Result<(), Error> {
+    notify::follow::opened(tx, "task", Some(&id.to_string()))
+        .await
+        .map(|_| ())
+}
+
 pub async fn update(tx: &mut Tx, actor: Actor, id: Uuid, f: Fields) -> Result<TaskRow, Error> {
+    seen(tx, id).await?;
     check_fields(&f)?;
     let before = get(tx, id).await?;
     if !before.can_edit {
@@ -1125,6 +1133,7 @@ pub async fn update(tx: &mut Tx, actor: Actor, id: Uuid, f: Fields) -> Result<Ta
 
 /// Deletes a task and its subtasks. The deletion is kept in the audit log (titles are not).
 pub async fn delete(tx: &mut Tx, actor: Actor, id: Uuid) -> Result<(), Error> {
+    seen(tx, id).await?;
     let task = get(tx, id).await?;
     if !task.can_edit {
         return Err(Error::forbidden());

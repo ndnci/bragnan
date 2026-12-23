@@ -43,7 +43,7 @@ import { Projection } from "@bragnan/presence/projection";
 import type { PresenceState } from "@bragnan/presence/states";
 import { signalUniverse } from "@bragnan/presence/universe";
 import { forget } from "@/attach";
-import { useCards, useInboxCount, useInFront, type Opened } from "@/board";
+import { useCards, useInboxCount, useInFront, type Opened, useSeen } from "@/board";
 import { useChoices } from "@/phone";
 import { Orb } from "@/presence/Orb";
 import { ASIDE, isTight, placesOf } from "@/presence/place";
@@ -411,6 +411,8 @@ export default function Chat() {
   }, [inFront]);
 
   const current = cards.find((c) => turns.some((x) => x.runId === c.run_id))?.id ?? null;
+
+  useSeen("run", last?.runId);
 
   // What the sphere says: the voice first, then the request, then whether the instance answers.
   const doing = last ? presenceOf(last.view) : "idle";

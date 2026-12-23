@@ -293,7 +293,7 @@ pub async fn propose_change(
     get(tx, id).await
 }
 
-/// What the notifications about a proposal to decide on begin their key with (`bragnan_notify::settled`).
+/// What the notifications about a proposal to decide on begin their key with (`bragnan_notify::follow::settled`).
 pub fn told(id: Uuid) -> String {
     format!("approval.api:{id}")
 }

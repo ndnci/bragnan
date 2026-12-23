@@ -498,6 +498,14 @@ function ChannelsForm({
             />
           )}
         </Card>
+        <Card id="notif-follow" title={t("follow.title")} intro={t("follow.intro")}>
+          <Switch
+            color="accent"
+            label={t("follow.enable")}
+            checked={s.follow ?? true}
+            onChange={(e) => set({ follow: e.currentTarget.checked })}
+          />
+        </Card>
       </div>
 
       <div>
