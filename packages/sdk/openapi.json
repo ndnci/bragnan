@@ -34111,6 +34111,15 @@
           "type": "string"
         }
       },
+      "BackupBlock": {
+        "type": "string",
+        "description": "Why a backup of the list cannot be restored from the app.",
+        "enum": [
+          "encrypted",
+          "no_checksum",
+          "no_room"
+        ]
+      },
       "BackupSettings": {
         "type": "object",
         "required": [
@@ -40354,6 +40363,39 @@
           },
           "settings": {
             "$ref": "#/components/schemas/AutonomySettings"
+          }
+        }
+      },
+      "InstanceBackup": {
+        "type": "object",
+        "description": "One backup of the instance.",
+        "required": [
+          "file",
+          "made_at",
+          "bytes"
+        ],
+        "properties": {
+          "blocked": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/BackupBlock"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "bytes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "file": {
+            "type": "string"
+          },
+          "made_at": {
+            "type": "string",
+            "format": "date-time"
           }
         }
       },
@@ -50467,6 +50509,26 @@
           },
           {
             "type": "object",
+            "description": "Puts one of the backups of [`Status::backups`] in place of what is there, which is backed up\nfirst (ADR-0136).",
+            "required": [
+              "file",
+              "kind"
+            ],
+            "properties": {
+              "file": {
+                "type": "string",
+                "description": "The name of its file, as the list gives it: never a path."
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "restore"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
             "required": [
               "component",
               "kind"
@@ -50738,6 +50800,7 @@
           "finishing",
           "backing_up",
           "downloading",
+          "restoring",
           "starting",
           "going_back"
         ]
@@ -50792,6 +50855,13 @@
           "backups_encrypted"
         ],
         "properties": {
+          "backups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InstanceBackup"
+            },
+            "description": "The backups in the install's `backups` folder, newest first. Empty from older managers."
+          },
           "backups_encrypted": {
             "type": "boolean",
             "description": "Backups are encrypted, with the vault key inside."

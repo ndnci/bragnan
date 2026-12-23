@@ -10417,6 +10417,11 @@ export interface components {
         BTreeMap: {
             [key: string]: null | number;
         };
+        /**
+         * @description Why a backup of the list cannot be restored from the app.
+         * @enum {string}
+         */
+        BackupBlock: "encrypted" | "no_checksum" | "no_room";
         BackupSettings: {
             by_host: boolean;
             nightly: boolean;
@@ -12578,6 +12583,15 @@ export interface components {
             mode?: components["schemas"]["AutonomyMode"] | null;
             modes: components["schemas"]["AutonomyPreset"][];
             settings: components["schemas"]["AutonomySettings"];
+        };
+        /** @description One backup of the instance. */
+        InstanceBackup: {
+            blocked?: components["schemas"]["BackupBlock"] | null;
+            /** Format: int64 */
+            bytes: number;
+            file: string;
+            /** Format: date-time */
+            made_at: string;
         };
         InstanceDiscovery: {
             /**
@@ -16183,6 +16197,11 @@ export interface components {
             /** @enum {string} */
             kind: "backup";
         } | {
+            /** @description The name of its file, as the list gives it: never a path. */
+            file: string;
+            /** @enum {string} */
+            kind: "restore";
+        } | {
             component: components["schemas"]["ServerComponent"];
             /** @enum {string} */
             kind: "install";
@@ -16262,7 +16281,7 @@ export interface components {
          * @description What a job is doing, or was doing when it stopped.
          * @enum {string}
          */
-        ServerJobStep: "preparing" | "verifying" | "finishing" | "backing_up" | "downloading" | "starting" | "going_back";
+        ServerJobStep: "preparing" | "verifying" | "finishing" | "backing_up" | "downloading" | "restoring" | "starting" | "going_back";
         /** @enum {string} */
         ServerPartOf: "bragnan" | "sandbox" | "other";
         /** @description One container. */
@@ -16281,6 +16300,8 @@ export interface components {
         };
         /** @description What the manager sees of the machine and the install. */
         ServerStatus: {
+            /** @description The backups in the install's `backups` folder, newest first. Empty from older managers. */
+            backups?: components["schemas"]["InstanceBackup"][];
             /** @description Backups are encrypted, with the vault key inside. */
             backups_encrypted: boolean;
             /**

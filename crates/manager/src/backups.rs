@@ -80,7 +80,7 @@ pub fn list(dir: &Path, free: u64) -> Vec<BackupFile> {
             })
         })
         .collect();
-    found.sort_by(|a, b| b.made_at.cmp(&a.made_at));
+    found.sort_by_key(|b| std::cmp::Reverse(b.made_at));
     found
 }
 
