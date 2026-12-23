@@ -110,13 +110,14 @@ async fn similarities(
             .filter(|d| !c.contains_key(&key(d)))
             .collect()
     };
-    if !missing.is_empty() {
+    // Every tool at once is far more than a model takes: a few at a time, each kept as it comes.
+    for batch in missing.chunks(e.max_batch().max(1)) {
         let vectors = e
-            .embed(missing.iter().map(|d| tool_text(d)).collect(), EmbedKind::Passage)
+            .embed(batch.iter().map(|d| tool_text(d)).collect(), EmbedKind::Passage)
             .await
             .ok()?;
         let mut c = cache.0.lock().ok()?;
-        for (d, v) in missing.iter().zip(vectors) {
+        for (d, v) in batch.iter().zip(vectors) {
             c.insert(key(d), Arc::new(v));
         }
     }
@@ -394,6 +395,49 @@ mod tests {
         assert!(names("call get_weather.", "get_weather"));
         assert!(!names("my_get_weather", "get_weather"));
         assert!(!names("get_weather2", "get_weather"));
+    }
+
+    /// A model that takes three texts at a time, and says how many it was sent.
+    #[derive(Default)]
+    struct Small {
+        sent: Mutex<Vec<usize>>,
+    }
+    impl Embedder for Small {
+        fn model(&self) -> &str {
+            "test:small"
+        }
+        fn dim(&self) -> usize {
+            1
+        }
+        fn local(&self) -> bool {
+            true
+        }
+        fn max_batch(&self) -> usize {
+            3
+        }
+        fn embed<'a>(
+            &'a self,
+            texts: Vec<String>,
+            _: EmbedKind,
+        ) -> BoxFuture<'a, Result<Vec<Vec<f32>>, bragnan_core::Error>> {
+            self.sent.lock().unwrap().push(texts.len());
+            Box::pin(async move { Ok(vec![vec![1.0]; texts.len()]) })
+        }
+    }
+
+    #[tokio::test]
+    async fn the_model_never_gets_all_the_tools_at_once() {
+        let (r, model, cache) = (registry(20), Small::default(), VectorCache::default());
+        select(&r, "Send an email", Some(&model), &cache, 5).await;
+        let sent = std::mem::take(&mut *model.sent.lock().unwrap());
+        assert!(sent.iter().all(|n| *n <= 3), "{sent:?}");
+        // The tools, then the question.
+        let ranked = cache.0.lock().unwrap().len();
+        assert!(ranked >= 20, "{ranked}");
+        assert_eq!(sent.iter().sum::<usize>(), ranked + 1);
+        // Each tool is read once.
+        select(&r, "Send an email", Some(&model), &cache, 5).await;
+        assert_eq!(*model.sent.lock().unwrap(), [1]);
     }
 
     #[test]

@@ -199,6 +199,10 @@ jobs:
       - run: >-
           cargo test --locked -p bragnan-evals --features local-embeddings --test router_local_model
           -- --ignored --nocapture
+      - name: The model stays within the memory it announces
+        run: >-
+          cargo test --locked -p bragnan-memory --features local-embeddings --test local_model
+          -- --ignored --nocapture
 
   apps-sdk:
     needs: changes

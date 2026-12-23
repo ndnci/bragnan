@@ -100,8 +100,23 @@ async fn a_model_of_the_catalog_finds_by_meaning() {
         BATCHES * model.max_batch(),
         t.elapsed().as_secs_f32()
     );
+
+    // Everything in one call, as the tools of the assistant once were: it took the worker's 2 GB, and
+    // the worker with it. One long text is enough for all the others to take as much room.
+    let mut many = vec!["Lists the tasks, open ones by default, filtered by words or date.".to_owned(); 120];
+    many[0] = long;
+    let t = Instant::now();
+    assert_eq!(model.embed(many, EmbedKind::Passage).await.unwrap().len(), 120);
+    println!("120 texts in one call in {:.1} s", t.elapsed().as_secs_f32());
+
     let (now, peak) = memory();
     println!("memory: {before} MB before, {now} MB now, {peak} MB at most");
+    // What the catalog announces, with room for the test itself and for another processor.
+    assert!(
+        peak < m.memory_mb * 3 / 2,
+        "{peak} MB, {} MB announced",
+        m.memory_mb
+    );
     if std::env::var("BRAGNAN_TEST_MODELS_DIR").is_err() {
         std::fs::remove_dir_all(dir).unwrap();
     }
