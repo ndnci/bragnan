@@ -293,6 +293,11 @@ pub async fn propose_change(
     get(tx, id).await
 }
 
+/// What the notifications about a proposal to decide on begin their key with (`bragnan_notify::settled`).
+pub fn told(id: Uuid) -> String {
+    format!("approval.api:{id}")
+}
+
 /// The person refuses a proposal: a connection never approved goes away, one in use stays as it is.
 pub async fn decline(tx: &mut Tx, scope: Scope, id: Uuid) -> Result<(), Error> {
     let current = get(tx, id).await?;
@@ -421,16 +426,17 @@ pub async fn record_check(tx: &mut Tx, id: Uuid, status: &str) -> Result<(), Err
     Ok(())
 }
 
-/// Records a use, and that the API refused the key or takes it again.
-pub async fn record_use(db: &Db, scope: Scope, id: Uuid, refused: bool) -> Result<(), Error> {
+/// Records a use, and what the HTTP status of its answer says: the API refused the key, or it works.
+pub async fn record_use(db: &Db, scope: Scope, id: Uuid, answered: u16) -> Result<(), Error> {
     let mut tx = db.scoped(scope).await?;
     sqlx::query(
         "UPDATE api_connections SET last_used_at = now(),
-             status = CASE WHEN $2 THEN 'unauthorized' WHEN status = 'unauthorized' THEN 'ok' ELSE status END
+             status = CASE WHEN $2 = 401 THEN 'unauthorized'
+                           WHEN $2 BETWEEN 200 AND 299 OR status = 'unauthorized' THEN 'ok' ELSE status END
          WHERE id = $1",
     )
     .bind(id)
-    .bind(refused)
+    .bind(i32::from(answered))
     .execute(&mut *tx)
     .await
     .map_err(db_err)?;
@@ -496,6 +502,16 @@ pub async fn replace_operations(
         .await
         .map_err(db_err)?;
     Ok(())
+}
+
+/// Whether another connection than `id` uses this item of the vault.
+pub async fn shares_key(tx: &mut Tx, id: Uuid, secret_id: Uuid) -> Result<bool, Error> {
+    sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM api_connections WHERE secret_id = $2 AND id <> $1)")
+        .bind(id)
+        .bind(secret_id)
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)
 }
 
 /// PostgreSQL keeps no NUL character.

@@ -211,7 +211,7 @@ impl Key {
                 self.hidden.extend([pair, encoded]);
             }
             Auth::Header { name, prefix } => {
-                let value = Zeroizing::new(format!("{prefix}{}", self.secret()));
+                let value = Zeroizing::new(format!("{}{}", Auth::sent_prefix(prefix), self.secret()));
                 headers.insert(key_header(name)?, sensitive(&value)?);
             }
             Auth::Query { name, username } => {

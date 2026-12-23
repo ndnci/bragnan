@@ -32,7 +32,7 @@ use serde::Serialize;
 use serde_json::{Value, json};
 use zeroize::Zeroizing;
 
-use super::{Effect, Risk, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
+use super::{Effect, Risk, Shown, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
 
 pub const FIND_CREDENTIALS: &str = "find_credentials";
 pub const CALL_API: &str = "call_api";
@@ -467,7 +467,8 @@ static CALL: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     description: "Makes one HTTPS request to a public web API and returns the status and the start of the \
                   response. To authenticate, pass a handle from find_credentials in `credential` with how to \
                   send it: bearer (Authorization: Bearer), basic (login username and password), header (a \
-                  named header) or query (a named query parameter). Never put secrets in the URL, headers \
+                  named header, with the word its documentation puts before the key in `prefix`: a Discord \
+                  bot is header, name Authorization, prefix Bot) or query (a named query parameter). Never put secrets in the URL, headers \
                   or body yourself. Redirects are not followed.",
     parameters: json!({
         "type": "object",
@@ -485,7 +486,8 @@ static CALL: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
                 "properties": {
                     "handle": { "type": "string", "maxLength": 100 },
                     "as": { "type": "string", "enum": ["bearer", "basic", "header", "query"] },
-                    "name": { "type": "string", "maxLength": 100, "description": "Header or query parameter name for header/query." }
+                    "name": { "type": "string", "maxLength": 100, "description": "Header or query parameter name for header/query." },
+                    "prefix": { "type": "string", "maxLength": 40, "description": "header: the word before the key, e.g. Bot, Token, Key." }
                 },
                 "required": ["handle", "as"],
                 "additionalProperties": false
@@ -522,7 +524,7 @@ fn auth_of(credential: &Value) -> Result<Auth, ToolError> {
         "basic" => Auth::Basic { username: None },
         "header" => Auth::Header {
             name: name("header")?,
-            prefix: String::new(),
+            prefix: prefix_of(credential)?,
         },
         "query" => Auth::Query {
             name: name("query")?,
@@ -536,9 +538,54 @@ fn auth_of(credential: &Value) -> Result<Auth, ToolError> {
     })
 }
 
+fn prefix_of(credential: &Value) -> Result<String, ToolError> {
+    let prefix = str_arg(credential, "prefix").unwrap_or_default();
+    if prefix.len() > 40 || prefix.chars().any(char::is_control) {
+        return Err(ToolError::Invalid(
+            "credential.prefix is a word, 40 characters at most".into(),
+        ));
+    }
+    Ok(prefix.to_owned())
+}
+
+/// How a key is sent, as the person reads it: everything but the key.
+fn sent_as(auth: &Auth) -> String {
+    const HIDDEN: &str = "••••";
+    match auth {
+        Auth::Header { name, prefix } => format!("{name}: {}{HIDDEN}", Auth::sent_prefix(prefix)),
+        Auth::Query { name, .. } => format!("?{name}={HIDDEN}"),
+        Auth::Basic { .. } => format!("Authorization: Basic {HIDDEN}"),
+        _ => format!("Authorization: Bearer {HIDDEN}"),
+    }
+}
+
 impl Tool for CallApi {
     fn def(&self) -> &ToolDef {
         &CALL
+    }
+
+    /// The key by the name it has in the vault: its handle says nothing to anyone.
+    fn approval_shown<'a>(&'a self, ctx: &'a ToolCtx, args: &'a Value) -> BoxFuture<'a, Option<Vec<Shown>>> {
+        Box::pin(async move {
+            let method = str_arg(args, "method").unwrap_or("GET");
+            let url = str_arg(args, "url").unwrap_or_default();
+            let mut out = vec![Shown::text("request", format!("{method} {url}"))];
+            if let Some(credential) = args.get("credential") {
+                let handle = str_arg(credential, "handle").unwrap_or_default();
+                if let Some(name) = key_name(ctx, handle).await {
+                    out.push(Shown::text("key", name));
+                }
+                if let Ok(auth) = auth_of(credential) {
+                    out.push(Shown::text("sent_as", sent_as(&auth)));
+                }
+            }
+            for name in ["headers", "body"] {
+                if let Some(v) = args.get(name).filter(|v| !v.is_null() && *v != "") {
+                    out.push(Shown::value(name, v));
+                }
+            }
+            Some(out)
+        })
     }
 
     fn outside_content(&self) -> bool {
@@ -636,10 +683,32 @@ impl Tool for CallApi {
     }
 }
 
+/// What the vault calls the item behind a handle of this request.
+async fn key_name(ctx: &ToolCtx, handle: &str) -> Option<String> {
+    let mut tx = ctx.db.scoped(ctx.scope).await.ok()?;
+    let id = broker::secret_of(&mut tx, handle, ctx.run_id).await.ok()?;
+    let name = bragnan_vault::items::get(&mut tx, id).await.ok()?.meta.name;
+    tx.commit().await.ok()?;
+    Some(name)
+}
+
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_key_is_sent_with_the_word_before_it() {
+        let auth = auth_of(&json!({ "handle": "vh_x", "as": "header", "name": "Authorization", "prefix": "Bot" }));
+        let auth = auth.unwrap();
+        assert_eq!(sent_as(&auth), "Authorization: Bot ••••");
+        let mut key = Key::new(None, "abc");
+        let mut url = bragnan_net::validate_url("https://discord.com/api/v10/users/@me").unwrap();
+        let mut headers = reqwest::header::HeaderMap::new();
+        key.apply(&auth, &mut url, &mut headers).unwrap();
+        assert_eq!(headers["authorization"], "Bot abc");
+        assert!(auth_of(&json!({ "as": "header", "name": "X", "prefix": "a\nb" })).is_err());
+    }
 
     #[test]
     fn sites_are_compared_by_host() {

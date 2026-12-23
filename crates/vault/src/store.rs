@@ -6,7 +6,7 @@ use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::ids::new_id;
 use bragnan_db::{AuditEntry, Scope, Tx, audit, db_err, sqlx};
 use serde::{Deserialize, Serialize};
-use serde_json::Value;
+use serde_json::{Map, Value};
 use time::OffsetDateTime;
 use uuid::Uuid;
 use zeroize::Zeroizing;
@@ -300,6 +300,51 @@ pub async fn reveal(
     )
     .await?;
     Ok(text)
+}
+
+/// An item of this kind that the caller owns and that holds exactly these values, to use it rather than
+/// make another: the same key twice in a vault is one to forget when it changes. For a login, only at the
+/// same site (`url`, as its metadata has it): people use a password in several places. Nothing of the
+/// items read leaves this function.
+pub async fn same_as(
+    tx: &mut Tx,
+    env: &Envelope,
+    scope: Scope,
+    kind: SecretKind,
+    fields: &Map<String, Value>,
+    url: Option<&str>,
+) -> Result<Option<Uuid>, Error> {
+    type Row = (Uuid, i32, Vec<u8>, Vec<u8>);
+    let rows: Vec<Row> = sqlx::query_as(
+        "SELECT id, key_version, wrapped_dek, ciphertext FROM secrets
+         WHERE owner_user_id = $1 AND kind = $2 AND source_id IS NULL
+           AND (expires_at IS NULL OR expires_at > now())
+           AND (kind <> 'login' OR metadata->>'url' = $3)
+         ORDER BY created_at LIMIT 200",
+    )
+    .bind(scope.user_id)
+    .bind(kind.as_str())
+    .bind(url)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    let wanted = fields.iter().filter(|(k, _)| *k != "notes");
+    for (id, version, wrapped_dek, ciphertext) in rows {
+        let sealed = Sealed {
+            key_version: version as u32,
+            wrapped_dek,
+            ciphertext,
+        };
+        // One that cannot be opened is not the one looked for.
+        let Ok(plain) = env.open(scope.tenant_id, id, PURPOSE, &sealed) else {
+            continue;
+        };
+        let held: Map<String, Value> = serde_json::from_slice(&plain).unwrap_or_default();
+        if wanted.clone().all(|(k, v)| held.get(k) == Some(v)) {
+            return Ok(Some(id));
+        }
+    }
+    Ok(None)
 }
 
 /// Replaces the encrypted fields (owner only).

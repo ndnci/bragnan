@@ -16,6 +16,7 @@ import { speaker } from "@/lib/speaker";
 import { useUi } from "@/lib/store";
 import { speechText } from "@/lib/voice";
 import { useNotify } from "./panels/ui";
+import { ApiReview } from "./panels/ApisSettings";
 import { ScriptReview } from "./panels/automations/Script";
 import { Attached } from "./run/Attached";
 import { Created } from "./run/Created";
@@ -160,6 +161,13 @@ export function RunResult({
         .map((s) => s.subject?.id ?? ""),
     ),
   ].filter(Boolean);
+  // The APIs it proposed to connect, or to change (ADR-0089).
+  const apis = new Map<string, boolean>();
+  for (const s of steps) {
+    if (s.status !== "succeeded" || s.subject?.kind !== "api" || !s.subject.id) continue;
+    if (s.tool === "api_connect") apis.set(s.subject.id, true);
+    else if (s.tool === "api_update" && !apis.has(s.subject.id)) apis.set(s.subject.id, false);
+  }
   // The live view of the run's browser, when it used one (BR-002).
   const [live, setLive] = useState<{ reason?: string } | null>(null);
   const details = useUi((s) => s.route.panel === null && s.route.request === runId && !!s.route.details);
@@ -186,7 +194,7 @@ export function RunResult({
     />
   );
   const stopped = phase === "succeeded" ? view.stopped : null;
-  const answered = text !== "" || scripts.length > 0 || view.created.length > 0;
+  const answered = text !== "" || scripts.length > 0 || apis.size > 0 || view.created.length > 0;
   const shownText = withoutChoices(text, stopped?.choices ?? []);
 
   return (
@@ -244,6 +252,9 @@ export function RunResult({
                 presents it (ADR-0066). */}
             {scripts.map((id) => (
               <ScriptReview key={id} automationId={id} inChat />
+            ))}
+            {[...apis].map(([id, proposed]) => (
+              <ApiReview key={id} id={id} proposed={proposed} />
             ))}
             {stopped && <GoOn stopped={stopped} onAsk={onAsk} asking={asking} />}
           </AnswerCard>

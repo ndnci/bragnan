@@ -9,7 +9,7 @@ use axum::{
     extract::{Path, Query, State},
     http::StatusCode,
 };
-use bragnan_apis::connect::{self, Found};
+use bragnan_apis::connect::{self, Checked, Found};
 use bragnan_apis::http::Key;
 use bragnan_apis::services::{self, Asks, ListedOperation};
 use bragnan_apis::store::{self, Connection, New, Update};
@@ -51,6 +51,8 @@ pub struct SetupDto {
     pub headers: BTreeMap<String, String>,
     pub openapi_url: Option<String>,
     pub docs_url: Option<String>,
+    /// What is read to know whether the key works, for an API described by hand.
+    pub test_path: Option<String>,
 }
 
 #[derive(Serialize, ToSchema)]
@@ -103,7 +105,8 @@ pub struct ConnectionDto {
     pub allow_changes: bool,
     pub enabled: bool,
     pub proposal: Option<ProposalDto>,
-    /// `ok`, `unchecked` (nothing can tell), `proposed`, or the code of the last failure.
+    /// `ok`, `answers` (the API answers, nothing tells whether the key is right), `unchecked`, `proposed`,
+    /// or the code of the last failure.
     pub status: String,
     /// Where the operations came from: `none`, `document`, `schema`, `listed` or `written`.
     pub source: String,
@@ -165,6 +168,10 @@ fn setup_dto(setup: &Setup, target: &Target) -> SetupDto {
         headers: target.headers.clone(),
         openapi_url: target.openapi_url.clone(),
         docs_url: target.docs_url.clone(),
+        test_path: match setup {
+            Setup::Custom(c) => c.test_path.clone(),
+            Setup::Service { .. } => None,
+        },
     }
 }
 
@@ -309,6 +316,8 @@ pub struct SetupInput {
     pub headers: Option<BTreeMap<String, String>>,
     pub openapi_url: Option<String>,
     pub docs_url: Option<String>,
+    /// A path to read to know whether the key works, `/users/@me`. Empty: the address of the API.
+    pub test_path: Option<String>,
     /// The OpenAPI document itself (JSON or YAML), instead of its address.
     pub document: Option<String>,
 }
@@ -436,6 +445,7 @@ async fn described(
         headers: input.headers.unwrap_or_default(),
         openapi_url,
         docs_url: blank(input.docs_url),
+        test_path: blank(input.test_path),
     });
     setup.target(private)?;
     Ok((setup, title, document))
@@ -461,15 +471,18 @@ async fn prepare(
 ) -> Result<Prepared, Error> {
     let private = &state.cfg.api_private;
     let target = setup.target(private)?;
+    // Where what does not answer is corrected.
     let address = match &setup {
         Setup::Service { address: Some(_), .. } => "address",
         _ => "base_url",
     };
+    let tried = match &setup {
+        Setup::Custom(c) if c.test_path.is_some() => "test_path",
+        _ => address,
+    };
     let opened = key.open(state, ctx, &target.auth).await?;
     let status = match connect::check(&target, opened, None, private).await {
-        None => "unchecked",
-        Some(Ok(())) => "ok",
-        Some(Err(code @ ("unauthorized" | "login_needed" | "empty_key" | "not_a_header"))) => {
+        Checked::Failed(code @ ("unauthorized" | "login_needed" | "empty_key" | "not_a_header")) => {
             let field = if key.typed.is_some() {
                 "key.secret"
             } else {
@@ -477,10 +490,17 @@ async fn prepare(
             };
             return Err(Error::field(field, code));
         }
-        Some(Err(code @ ("not_allowed" | "unreachable" | "timeout" | "not_found" | "not_graphql"))) => {
+        Checked::Failed("not_found") => return Err(Error::field(tried, "not_found")),
+        // Described by hand: it may not run yet. Kept, and shown with what is wrong.
+        Checked::Failed(code @ ("unreachable" | "timeout"))
+            if matches!(&setup, Setup::Custom(c) if c.kind == Kind::Rest && c.test_path.is_none()) =>
+        {
+            code
+        }
+        Checked::Failed(code @ ("not_allowed" | "unreachable" | "timeout" | "not_graphql")) => {
             return Err(Error::field(address, code));
         }
-        Some(Err(code)) => code,
+        other => other.status(),
     };
     let custom = matches!(setup, Setup::Custom(_));
     let field = document_field(&document);
@@ -512,7 +532,9 @@ async fn prepare(
     })
 }
 
-/// Saves a typed key in the vault, named after the API; returns the item to use.
+/// Keeps a typed key in the vault and returns the item to use. One the vault has already is used from there;
+/// one that replaces the key this connection made there takes its place, so that a key changed ten times is
+/// still one item; else it is a new item, named after the API. It has been tried before.
 async fn keep_key(
     state: &AppState,
     tx: &mut Tx,
@@ -520,6 +542,7 @@ async fn keep_key(
     name: &str,
     target: &Target,
     key: &Chosen<'_>,
+    current: Option<&Connection>,
 ) -> Result<Option<Uuid>, Error> {
     if target.auth == Auth::None {
         return Ok(None);
@@ -540,22 +563,62 @@ async fn keep_key(
     };
     let fields = items::check_fields(kind, &fields)?;
     let metadata = items::metadata_of(kind, Some(&target.base_url), &fields)?;
-    let workspace_id = super::vault::personal_workspace(tx).await?;
+    let url = metadata.get("url").and_then(|u| u.as_str());
+    if let Some(same) =
+        bragnan_vault::store::same_as(tx, &state.envelope, ctx.scope(), kind, &fields, url).await?
+    {
+        return Ok(Some(same));
+    }
     let sealed = serde_json::to_string(&fields)
         .map(Zeroizing::new)
         .map_err(|_| Error::field("key.secret", "invalid"))?;
+    if let Some(c) = current
+        && let Some(made) = made_here(tx, c, kind, url).await?
+    {
+        bragnan_vault::store::replace_fields(tx, &state.envelope, ctx.scope(), made, sealed).await?;
+        return Ok(Some(made));
+    }
+    let workspace_id = super::vault::personal_workspace(tx).await?;
     let new = NewSecret {
         workspace_id,
         kind,
         name: name.to_owned(),
         metadata,
-        tags: vec!["api".to_owned()],
+        tags: vec![KEY_TAG.to_owned()],
         fields: sealed,
         expires_at: None,
         rotate_after: None,
     };
     let meta = bragnan_vault::store::create(tx, &state.envelope, ctx.scope(), new).await?;
     Ok(Some(meta.id))
+}
+
+/// On the items this screen makes.
+const KEY_TAG: &str = "api";
+
+/// The item that holds the key of this connection, when it was made for it alone: for the same API, and
+/// nothing else signs in with it.
+async fn made_here(
+    tx: &mut Tx,
+    c: &Connection,
+    kind: SecretKind,
+    url: Option<&str>,
+) -> Result<Option<Uuid>, Error> {
+    let Some(id) = c.secret_id else {
+        return Ok(None);
+    };
+    let Ok(item) = items::get(tx, id).await else {
+        return Ok(None);
+    };
+    let same = !item.shared_with_me
+        && item.source_id.is_none()
+        && item.meta.kind == kind.as_str()
+        && item.meta.tags.iter().any(|t| t == KEY_TAG)
+        && item.meta.metadata.get("url").and_then(|u| u.as_str()) == url;
+    if !same || store::shares_key(tx, c.id, id).await? {
+        return Ok(None);
+    }
+    Ok(Some(id))
 }
 
 /// `before`: the rules it replaces. A document given once, or operations the assistant wrote, are
@@ -567,9 +630,7 @@ async fn record(
     p: &Prepared,
     before: Option<&Setup>,
 ) -> Result<(), Error> {
-    if p.status != "unchecked" {
-        store::record_check(tx, id, p.status).await?;
-    }
+    store::record_check(tx, id, p.status).await?;
     let host = |s: &Setup| shown_target(s).map(|t| (t.kind, t.host()));
     let silent = p.found.as_ref().is_ok_and(|f| f.operations.is_empty());
     if silent && before.is_some_and(|b| host(b) == host(&p.setup)) {
@@ -611,7 +672,7 @@ pub async fn create(
         .or(known)
         .unwrap_or_else(|| target.host());
     let mut tx = state.db.scoped(ctx.scope()).await?;
-    let secret_id = keep_key(&state, &mut tx, &ctx, &name, &target, &key).await?;
+    let secret_id = keep_key(&state, &mut tx, &ctx, &name, &target, &key, None).await?;
     let new = New {
         name: &name,
         setup: &prepared.setup,
@@ -679,7 +740,8 @@ pub async fn update(
     if let Some((p, key)) = &prepared {
         let target = p.setup.target(&state.cfg.api_private)?;
         let name = body.name.as_deref().unwrap_or(&current.name);
-        change.secret_id = Some(keep_key(&state, &mut tx, &ctx, name, &target, key).await?);
+        change.secret_id =
+            Some(keep_key(&state, &mut tx, &ctx, name, &target, key, Some(&current)).await?);
         change.setup = (p.setup != in_use).then_some(&p.setup);
     }
     store::update(&mut tx, ctx.scope(), "user", id, change).await?;
@@ -773,7 +835,7 @@ pub async fn approve(
         .into());
     }
     let name = body.name.as_deref().unwrap_or(&current.name);
-    let secret_id = keep_key(&state, &mut tx, &ctx, name, &target, &key).await?;
+    let secret_id = keep_key(&state, &mut tx, &ctx, name, &target, &key, Some(&current)).await?;
     let change = Update {
         name: body.name.as_deref(),
         setup: Some(&prepared.setup),
@@ -782,7 +844,7 @@ pub async fn approve(
         ..Update::default()
     };
     store::update(&mut tx, ctx.scope(), "user", id, change).await?;
-    store::record_check(&mut tx, id, "unchecked").await?;
+    bragnan_notify::settled(&mut tx, &store::told(id)).await?;
     record(&mut tx, &ctx, id, &prepared, in_use).await?;
     let c = store::get(&mut tx, id).await?;
     let out = dto(&mut tx, c).await?;
@@ -800,6 +862,7 @@ pub async fn decline(
 ) -> ApiResult<StatusCode> {
     let mut tx = state.db.scoped(ctx.scope()).await?;
     store::decline(&mut tx, ctx.scope(), id).await?;
+    bragnan_notify::settled(&mut tx, &store::told(id)).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(StatusCode::NO_CONTENT)
 }
@@ -828,16 +891,16 @@ pub async fn check(
         secret_id: current.secret_id,
     };
     let (status, found) = match &target {
-        Err(_) => (Some(Err("not_allowed")), None),
+        Err(_) => (Checked::Failed("not_allowed"), None),
         Ok(target) => match key.open(&state, &ctx, &target.auth).await {
-            Err(_) => (Some(Err("no_key")), None),
+            Err(_) => (Checked::Failed("no_key"), None),
             Ok(opened) => {
                 let status = connect::check(target, opened, None, private).await;
                 // A document given as a file, or operations the assistant wrote, are not read again.
                 let again = target.kind == Kind::Graphql
                     || target.openapi_url.is_some()
                     || !target.operations.is_empty();
-                let usable = !matches!(status, Some(Err(_)));
+                let usable = !matches!(status, Checked::Failed(_));
                 let found = if again && usable {
                     let opened = key.open(&state, &ctx, &target.auth).await?;
                     Some(connect::discover(target, None, opened, None, private).await)
@@ -849,12 +912,7 @@ pub async fn check(
         },
     };
     let mut tx = state.db.scoped(ctx.scope()).await?;
-    let code = match status {
-        Some(Ok(())) => "ok",
-        Some(Err(code)) => code,
-        None => "unchecked",
-    };
-    store::record_check(&mut tx, id, code).await?;
+    store::record_check(&mut tx, id, status.status()).await?;
     match found {
         Some(Ok(f)) => {
             let source = match &target {
@@ -883,6 +941,7 @@ pub async fn delete(
 ) -> ApiResult<StatusCode> {
     let mut tx = state.db.scoped(ctx.scope()).await?;
     store::delete(&mut tx, ctx.scope(), "user", id).await?;
+    bragnan_notify::settled(&mut tx, &store::told(id)).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(StatusCode::NO_CONTENT)
 }

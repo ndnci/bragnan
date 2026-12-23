@@ -78,6 +78,16 @@ pub enum Auth {
 }
 
 impl Auth {
+    /// The word before a key in a header as it is sent: a word (`Bot`) is set apart from the key by a
+    /// space, which people leave out; `key=` is not.
+    pub fn sent_prefix(prefix: &str) -> String {
+        if prefix.ends_with(char::is_alphanumeric) {
+            format!("{prefix} ")
+        } else {
+            prefix.to_owned()
+        }
+    }
+
     /// The key has two parts, a user name and a password: a login of the vault.
     pub fn needs_login(&self) -> bool {
         matches!(
@@ -158,6 +168,9 @@ pub struct Custom {
     pub openapi_url: Option<String>,
     #[serde(default)]
     pub docs_url: Option<String>,
+    /// What to read to know whether the key works (`/users/@me`), when somebody knows.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub test_path: Option<String>,
 }
 
 /// A connection's rules, ready to use.
@@ -192,7 +205,15 @@ impl Setup {
                 openapi_url: c.openapi_url.clone().filter(|u| !u.trim().is_empty()),
                 docs_url: c.docs_url.clone().filter(|u| !u.trim().is_empty()),
                 read_posts: Vec::new(),
-                check: None,
+                check: c
+                    .test_path
+                    .as_deref()
+                    .map(str::trim)
+                    .filter(|p| !p.is_empty() && c.kind == Kind::Rest)
+                    .map(|path| services::Check::Rest {
+                        method: "GET".into(),
+                        path: path.to_owned(),
+                    }),
                 operations: Vec::new(),
             },
         };
@@ -215,6 +236,11 @@ impl Target {
             if u.len() > 2000 || url.is_err() {
                 return Err(Error::field("docs_url", "invalid"));
             }
+        }
+        if let Some(services::Check::Rest { path, .. }) = &self.check
+            && (path.len() > 500 || http::address(&self.base_url, path, None, &self.auth).is_err())
+        {
+            return Err(Error::field("test_path", "invalid"));
         }
         if self.headers.len() > 20 {
             return Err(Error::field("headers", "too_many"));

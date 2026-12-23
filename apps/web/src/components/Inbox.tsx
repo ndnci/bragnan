@@ -575,6 +575,7 @@ function Approvals({ enabled }: { enabled: boolean }) {
       title: a.title,
       risk: a.risk,
       summary: a.summary,
+      shown: a.shown,
       canRemember: a.can_remember,
       reason: a.reason ?? null,
       searchMissing: a.search_missing,

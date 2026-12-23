@@ -12,7 +12,7 @@ type Texts = Record<string, unknown>;
 interface Web {
   tools: { names: Record<string, string>; groups: Record<string, string> };
   run: Texts & {
-    approval: { outsideContent: string; unknownAddress: string };
+    approval: { outsideContent: string; unknownAddress: string; fields: Texts };
     atLimit: Texts;
     stage: Texts;
     say: Texts;
@@ -43,14 +43,14 @@ function shared() {
   return Object.fromEntries(
     locales.map((locale) => {
       const web = JSON.parse(readFileSync(join(messages, `${locale}.json`), "utf8")) as Web;
-      const { outsideContent, unknownAddress } = web.run.approval;
+      const { outsideContent, unknownAddress, fields } = web.run.approval;
       const { next, back, done, leave, progress, tour } = web.guide;
       return [
         locale,
         {
           tools: web.tools.names,
           subjects: web.tools.groups,
-          approval: { outsideContent, unknownAddress },
+          approval: { outsideContent, unknownAddress, fields },
           presence: { state: web.presence.state, approvals: web.presence.speech.approvals },
           hologram: web.hologram.label,
           steered: web.run.steered,

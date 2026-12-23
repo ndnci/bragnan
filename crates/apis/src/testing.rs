@@ -111,7 +111,9 @@ async fn handle(
         let given = json!({ "access_token": GIVEN_TOKEN, "token_type": "Bearer", "expires_in": 3600 });
         return Json(given).into_response();
     }
-    if auth != format!("Bearer {}", s.key) {
+    // Like the bots of Discord: another word before the key.
+    let word = if path.starts_with("/bot") { "Bot" } else { "Bearer" };
+    if auth != format!("{word} {}", s.key) {
         return (StatusCode::UNAUTHORIZED, Json(json!({ "error": "wrong key" }))).into_response();
     }
     if path == "/openapi.json" {
@@ -138,6 +140,7 @@ async fn handle(
         }
         ("POST", "/v1/notes") => (StatusCode::CREATED, Json(json!({ "id": 2 }))).into_response(),
         ("DELETE", _) => StatusCode::NO_CONTENT.into_response(),
+        ("GET", "/bot/me") => Json(json!({ "id": 1 })).into_response(),
         ("GET", "/v1/echo") => Json(json!({ "you_sent": auth, "to": uri.to_string() })).into_response(),
         ("GET", "/v1/moved") => {
             let to = [(header::LOCATION, "https://elsewhere.example/")];

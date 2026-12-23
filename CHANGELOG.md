@@ -6,6 +6,17 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Connected APIs
+- **A word before the key.** Your assistant can now call APIs that want one, like Discord bots (`Bot`): it had no way to
+  send it, and the API answered 401. The space after the word is added when it is missing, and the form shows what is sent.
+- **Check really checks.** An API you described yourself is now asked too. It says that the key works, that it is refused,
+  or that the API answers without telling. Give a **test address** to be sure.
+- **Your key, in one place.** A connection says in which item of your vault its key is, with a link. A new key replaces the
+  old one there, and a key you already have is never saved twice.
+- **What your assistant proposes is under its answer**, to approve or decline there, and in your notifications.
+- **Requests for approval you can read**: each thing under its name, code as code, whole, and the name of your key.
+- **Used by**, on each item of the vault: the APIs, automations and other places that sign in with it.
+
 ### Phone app
 - **Try it without a server.** **Try the demo**, on the first screen, opens the app with fictional data: requests, steps,
   charts, an inbox, tasks, files and memory. **Leave the demo**, at the top of every screen, takes you back.

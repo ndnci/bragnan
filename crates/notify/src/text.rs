@@ -150,6 +150,9 @@ pub struct Texts {
     pub approval_title: &'static str,
     /// `{action}`: the tool's title.
     pub approval_body: &'static str,
+    /// `{name}`: a web API the assistant proposes to connect waits for the person's decision (ADR-0089).
+    pub api_title: &'static str,
+    pub api_body: &'static str,
     /// `{name}`: a program the assistant wrote for an automation waits for approval (ADR-0066).
     pub script_title: &'static str,
     pub script_body: &'static str,

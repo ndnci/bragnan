@@ -2,6 +2,7 @@
  * What a request looks like while the assistant works on it, built from the run's events (the same
  * events the web app follows): the streamed answer, the actions taken and the approvals asked.
  */
+import type { Shown } from "./asked";
 import type { PlanStep } from "./stages";
 
 export type RunPhase =
@@ -17,6 +18,8 @@ export interface RunStep {
   title: string;
   status: string;
   summary: string | null;
+  /** What it created or changed: `task`, `api`… with its id. */
+  subject?: { kind: string; id: string } | null;
 }
 
 export interface Approval {
@@ -25,6 +28,8 @@ export interface Approval {
   title: string;
   risk: "low" | "sensitive" | "critical";
   summary: string;
+  /** What to show, one thing after the other; empty when `summary` says everything. */
+  shown: Shown[];
   canRemember: boolean;
   /** Why it asks although it may be allowed for good: what the request read could be steering it
    *  (`outside_content`), or it is about an address nobody gave (`unknown_address`). */
@@ -203,10 +208,19 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
     case "step.updated": {
       const id = str(p.step_id);
       if (!id) return v;
+      const about = (p.subject ?? {}) as { kind?: unknown; id?: unknown };
+      const [kind, of] = [str(about.kind), str(about.id)];
       return {
         ...v,
         steps: v.steps.map((s) =>
-          s.id === id ? { ...s, status: str(p.status) ?? s.status, summary: str(p.summary) ?? s.summary } : s,
+          s.id === id
+            ? {
+                ...s,
+                status: str(p.status) ?? s.status,
+                summary: str(p.summary) ?? s.summary,
+                subject: kind && of ? { kind, id: of } : (s.subject ?? null),
+              }
+            : s,
         ),
       };
     }
@@ -224,6 +238,7 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
             title: str(p.title) ?? str(p.tool) ?? "",
             risk,
             summary: str(p.summary) ?? "",
+            shown: Array.isArray(p.shown) ? (p.shown as Shown[]) : [],
             canRemember: p.can_remember === true,
             reason: str(p.reason) ?? null,
             batchId: str(p.batch_id) ?? id,

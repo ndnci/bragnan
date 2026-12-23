@@ -24,7 +24,7 @@ use crate::autonomy;
 use crate::grants::{self, Kind, Reach};
 use crate::policy::{self, Decision, Origin, Rule};
 use crate::protocol::{EventType, RunStatus};
-use crate::tools::{Risk, Tool, ToolCtx, ToolDef};
+use crate::tools::{Risk, Shown, Tool, ToolCtx, ToolDef};
 use crate::{RUN_QUEUE, events, runs};
 
 pub const APPROVAL_TTL: Duration = Duration::hours(24);
@@ -61,6 +61,8 @@ pub struct Approval {
     pub tool_call_id: String,
     pub risk: String,
     pub summary: String,
+    /// What the card shows, one thing after the other; empty when `summary` says it all.
+    pub shown: sqlx::types::Json<Vec<Shown>>,
     pub arguments: Value,
     pub status: String,
     pub remember: Option<String>,
@@ -97,7 +99,7 @@ impl Approval {
 }
 
 const COLUMNS: &str =
-    "id, run_id, step_id, tool, tool_call_id, risk, summary, arguments, status::text AS status,
+    "id, run_id, step_id, tool, tool_call_id, risk, summary, shown, arguments, status::text AS status,
      remember, reason, site, coalesce(batch_id, id) AS batch_id, search_missing, expires_at, decided_at,
      created_at";
 
@@ -193,6 +195,8 @@ pub struct Said {
     pub about: Option<String>,
     /// Written before the arguments (ADR-0052).
     pub note: Option<String>,
+    /// Shown instead of the arguments.
+    pub shown: Option<Vec<Shown>>,
 }
 
 impl Said {
@@ -215,7 +219,19 @@ impl Said {
             Some(_) => None,
             None => tool.approval_note(ctx, args).await,
         };
-        Self { words, about, note }
+        let shown = match about {
+            Some(_) => None,
+            None => {
+                tool.approval_shown(ctx, &bragnan_core::redact::redact_json(args))
+                    .await
+            }
+        };
+        Self {
+            words,
+            about,
+            note,
+            shown,
+        }
     }
 }
 
@@ -254,11 +270,58 @@ fn readable(args: &Value) -> String {
 }
 
 fn bounded(text: String) -> String {
-    if text.chars().count() > SHOWN {
-        text.chars().take(SHOWN).collect::<String>() + "…"
+    cut(text, SHOWN)
+}
+
+fn cut(text: String, most: usize) -> String {
+    if text.chars().count() > most {
+        text.chars().take(most).collect::<String>() + "…"
     } else {
         text
     }
+}
+
+/// Longest text of one argument on a card, which scrolls.
+const SHOWN_WHOLE: usize = 8000;
+
+/// Arguments that hold a program.
+const PROGRAMS: [&str; 4] = ["code", "script", "source", "program"];
+
+/// What the card shows, for a client that lays it out: nothing when the tool has words of its own. The
+/// long texts come last, and none is cut before it is very long: a person decides on what they can read.
+pub fn shown(args: &Value, said: &Said) -> Vec<Shown> {
+    if said.words.is_some() || said.about.is_some() {
+        return Vec::new();
+    }
+    let redacted = bragnan_core::redact::redact_json(args);
+    let mut out: Vec<Shown> = match &said.shown {
+        Some(shown) => shown.clone(),
+        None => {
+            let language = redacted["language"].as_str().unwrap_or("text");
+            redacted
+                .as_object()
+                .into_iter()
+                .flatten()
+                .filter(|(_, v)| !v.is_null())
+                .map(|(name, v)| {
+                    let mut s = Shown::value(name, v);
+                    if s.code.is_none() && PROGRAMS.contains(&name.as_str()) {
+                        s.code = Some(language.to_owned());
+                    }
+                    s
+                })
+                .collect()
+        }
+    };
+    out.sort_by_key(|s| s.text.chars().count() > 120);
+    if let Some(note) = &said.note {
+        out.insert(0, Shown::text("note", note.clone()));
+    }
+    for s in &mut out {
+        let text = bragnan_core::redact::mask_secret_lines(&s.text).into_owned();
+        s.text = cut(text, SHOWN_WHOLE);
+    }
+    out
 }
 
 /// Readable description of a call for the approval card: the tool's own words when it has some,
@@ -273,7 +336,16 @@ pub fn describe(def: &ToolDef, args: &Value, said: &Said) -> (String, Value) {
     if let Some(about) = &said.about {
         return (format!("{}: {}", def.title, bounded(mask(about))), redacted);
     }
-    let shown = readable(&redacted);
+    let shown = match &said.shown {
+        Some(parts) => bounded(
+            parts
+                .iter()
+                .map(|s| format!("{}: {}", s.name.replace('_', " "), mask(&s.text)))
+                .collect::<Vec<_>>()
+                .join("\n"),
+        ),
+        None => readable(&redacted),
+    };
     let apart = if shown.contains('\n') { "\n" } else { " " };
     let what = match &said.note {
         Some(note) if shown.is_empty() => format!(": {note}"),
@@ -332,6 +404,7 @@ async fn request(
         said,
     } = *ask;
     let (summary, arguments) = describe(def, args, said);
+    let shown = shown(args, said);
     let site = match reason {
         Some(Reason::UnknownAddress(site)) => Some(site.as_str()),
         _ => None,
@@ -349,8 +422,8 @@ async fn request(
     let expires_at = OffsetDateTime::now_utc() + APPROVAL_TTL;
     let id = new_id();
     let approval = sqlx::query_as::<_, Approval>(sqlx::AssertSqlSafe(format!(
-        "INSERT INTO approvals (id, tenant_id, user_id, run_id, step_id, tool, tool_call_id, risk, summary, arguments, expires_at, reason, site, batch_id, search_missing)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15) RETURNING {COLUMNS}"
+        "INSERT INTO approvals (id, tenant_id, user_id, run_id, step_id, tool, tool_call_id, risk, summary, arguments, expires_at, reason, site, batch_id, search_missing, shown)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16) RETURNING {COLUMNS}"
     )))
     .bind(id)
     .bind(scope.tenant_id)
@@ -367,6 +440,7 @@ async fn request(
     .bind(site)
     .bind(batch.unwrap_or(id))
     .bind(search_missing)
+    .bind(sqlx::types::Json(&shown))
     .fetch_one(&mut **tx)
     .await
     .map_err(db_err)?;
@@ -379,7 +453,7 @@ async fn request(
         json!({ "approval_id": approval.id, "tool": def.name, "title": def.title, "risk": def.risk.as_str(),
                 "summary": summary, "expires_at": expires_at.unix_timestamp(),
                 "can_remember": approval.can_remember(), "reason": approval.reason, "site": site,
-                "batch_id": approval.batch_id, "search_missing": search_missing }),
+                "batch_id": approval.batch_id, "search_missing": search_missing, "shown": shown }),
     )
     .await?;
     if batch.is_none() {
@@ -779,5 +853,36 @@ mod tests {
         let long = said(Said::default(), json!({ "body": "x".repeat(5000), "to": "ada" }));
         assert!(long.starts_with("Send an email:\nto: ada\nbody: xxx"), "{long}");
         assert!(long.chars().count() < SHOWN + 30 && long.ends_with('…'));
+    }
+
+    #[test]
+    fn a_card_shows_one_thing_after_the_other() {
+        let args = json!({ "body": { "content": "hi" }, "to": ["ada", "bob"], "cc": null,
+                           "code": "print(1)", "language": "python", "raw": "[{\"a\":1}]" });
+        let all = shown(&args, &Said::default());
+        let of = |name: &str| all.iter().find(|s| s.name == name).unwrap();
+        assert_eq!(all.len(), 5, "{all:?}");
+        assert_eq!((of("to").text.as_str(), &of("to").code), ("ada, bob", &None));
+        assert_eq!(of("body").text, "{\n  \"content\": \"hi\"\n}");
+        assert_eq!(of("body").code.as_deref(), Some("json"));
+        assert_eq!(of("raw").code.as_deref(), Some("json"));
+        assert_eq!(of("code").code.as_deref(), Some("python"));
+
+        // Read before the arguments; a long one is last, and readable to its end.
+        let said = Said {
+            note: Some("From work".into()),
+            ..Said::default()
+        };
+        let long = shown(&json!({ "a": "x".repeat(3000), "b": "short" }), &said);
+        let names: Vec<_> = long.iter().map(|s| s.name.as_str()).collect();
+        assert_eq!(names, ["note", "b", "a"]);
+        assert_eq!(long[2].text.len(), 3000);
+
+        // A tool with its own words needs nothing else.
+        let words = Said {
+            words: Some("Do it".into()),
+            ..Said::default()
+        };
+        assert!(shown(&args, &words).is_empty());
     }
 }

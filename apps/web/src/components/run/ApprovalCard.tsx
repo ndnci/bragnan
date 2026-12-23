@@ -11,13 +11,14 @@ import {
   IconSearch,
   IconShieldQuestion,
 } from "@tabler/icons-react";
-import { whatIsAsked } from "@bragnan/client/asked";
+import { whatIsAsked, type Shown } from "@bragnan/client/asked";
 import { useTranslations } from "next-intl";
 import { useId, useState, type ReactNode } from "react";
 import { useCan } from "@/lib/access";
 import { useDecideApproval, type Remember } from "@/lib/api";
 import { useUi } from "@/lib/store";
 import { useToolTitle } from "@/lib/tools";
+import { CodeBlock } from "../answer/CodeBlock";
 import { InfoBadge } from "../Explain";
 import { useNotify } from "../panels/ui";
 
@@ -28,6 +29,8 @@ export interface Asked {
   title: string;
   risk: string;
   summary: string;
+  /** What to show, one thing after the other; empty when `summary` says everything. */
+  shown: Shown[];
   canRemember: boolean;
   reason: string | null;
   searchMissing: boolean;
@@ -92,18 +95,20 @@ export function ApprovalCard({
         tabIndex={0}
         role="group"
         aria-label={t("what")}
-        className="max-h-[104px] overflow-y-auto text-xs text-muted"
+        className={`overflow-y-auto text-xs text-muted ${
+          shown.some((a) => a.shown.some((s) => s.code)) ? "max-h-[260px]" : "max-h-[132px]"
+        }`}
       >
         {several ? (
           <ul className="m-0 flex list-none flex-col gap-1 p-0">
             {shown.map((a) => (
-              <li key={a.id} className="whitespace-pre-wrap break-words border-s-2 border-line ps-2">
-                {whatIsAsked(a.title, a.summary)}
+              <li key={a.id} className="border-s-2 border-line ps-2">
+                <What asked={a} />
               </li>
             ))}
           </ul>
         ) : (
-          <p className="m-0 whitespace-pre-wrap break-words">{whatIsAsked(first.title, first.summary)}</p>
+          <What asked={first} />
         )}
       </div>
       {first.reason && (
@@ -160,6 +165,40 @@ export function ApprovalCard({
           </Button>
         )}
       </div>
+    </div>
+  );
+}
+
+/** The names of arguments the app has words for; another one is shown as it is. */
+export function useShownName() {
+  const t = useTranslations("run.approval.fields");
+  return (name: string) => (t.has(name) ? t(name) : name.replaceAll("_", " "));
+}
+
+/** What an action does: each thing under its name, what is code as code; or its sentence. */
+function What({ asked: a }: { asked: Asked }) {
+  const nameOf = useShownName();
+  if (a.shown.length === 0)
+    return <p className="m-0 whitespace-pre-wrap break-words">{whatIsAsked(a.title, a.summary)}</p>;
+  return (
+    <div className="flex flex-col gap-1.5">
+      {a.shown.map((s, i) =>
+        s.name === "note" ? (
+          <p key={i} className="m-0 whitespace-pre-wrap break-words text-ink">
+            {s.text}
+          </p>
+        ) : s.code ? (
+          <div key={i} className="flex flex-col gap-1">
+            <span>{nameOf(s.name)}</span>
+            <CodeBlock text={s.text} lang={s.code} closed />
+          </div>
+        ) : (
+          <p key={i} className="m-0 whitespace-pre-wrap [overflow-wrap:anywhere]">
+            {a.shown.length > 1 && <span>{nameOf(s.name)}: </span>}
+            <span className="text-ink">{s.text}</span>
+          </p>
+        ),
+      )}
     </div>
   );
 }

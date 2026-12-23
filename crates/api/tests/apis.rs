@@ -313,14 +313,14 @@ async fn addresses_documents_and_keys_are_checked() {
             "{v}"
         );
     }
-    // A pasted document needs no network: the API is saved as not tried yet.
+    // A pasted document needs no network: the API is saved though nothing answers there yet, and says so.
     let document = testing::document().to_string();
     let (s, v) = i
         .ask("POST", "/api/v1/apis", custom(json!({ "document": document })))
         .await;
     assert_eq!(
         (s, v["operations"].as_i64(), v["status"].as_str()),
-        (StatusCode::CREATED, Some(3), Some("unchecked")),
+        (StatusCode::CREATED, Some(3), Some("unreachable")),
         "{v}"
     );
     // Another header: what its document said is still known.
@@ -355,6 +355,7 @@ async fn what_the_assistant_proposes_is_the_persons_to_decide() {
             headers: Default::default(),
             openapi_url: Some(format!("{}/openapi.json", api.origin)),
             docs_url: None,
+            test_path: None,
         }),
         reason: "To read your notes.".into(),
         allow_changes: true,
@@ -411,4 +412,102 @@ async fn what_the_assistant_proposes_is_the_persons_to_decide() {
         .ask("POST", &format!("/api/v1/apis/{id}/decline"), Value::Null)
         .await;
     assert_eq!((s, i.count("api_connections").await), (StatusCode::NO_CONTENT, 1));
+}
+
+/// A bot's key: `Authorization: Bot <key>`, at an address that says nothing by itself.
+fn bot(api: &FakeApi, prefix: &str, test_path: Option<&str>) -> Value {
+    json!({ "base_url": format!("{}/bot", api.origin), "test_path": test_path,
+            "auth": { "as": "header", "name": "Authorization", "prefix": prefix } })
+}
+
+#[tokio::test]
+async fn a_key_is_sent_with_the_word_before_it_and_really_tried() {
+    let api = testing::start(KEY).await;
+    let i = instance(api.origin.clone()).await;
+    // Copied with a new line, and the word without its space: both are what people type.
+    let key = json!({ "secret": format!(" {KEY}\n") });
+    let add = |setup: Value| json!({ "name": "Bot", "setup": setup, "key": key });
+
+    let (s, v) = i.ask("POST", "/api/v1/apis", add(bot(&api, "", Some("/me")))).await;
+    assert_eq!(
+        (s, refused(&v)),
+        (StatusCode::UNPROCESSABLE_ENTITY, ("key.secret", "unauthorized")),
+        "{v}"
+    );
+    let (s, v) = i
+        .ask("POST", "/api/v1/apis", add(bot(&api, "Bot", Some("/nothing"))))
+        .await;
+    assert_eq!(
+        (s, refused(&v)),
+        (StatusCode::UNPROCESSABLE_ENTITY, ("test_path", "not_found")),
+        "{v}"
+    );
+    let (_, v) = i.ask("POST", "/api/v1/apis", add(bot(&api, "Bot", Some("me")))).await;
+    assert_eq!(refused(&v), ("test_path", "invalid"), "{v}");
+    let (s, v) = i.ask("POST", "/api/v1/apis", add(bot(&api, "Bot", Some("/me")))).await;
+    assert_eq!((s, v["status"].as_str()), (StatusCode::CREATED, Some("ok")), "{v}");
+
+    // Without an address to try, it answers and nothing more is known, until it is used.
+    let (s, v) = i.ask("POST", "/api/v1/apis", add(bot(&api, "Bot", None))).await;
+    assert_eq!((s, v["status"].as_str()), (StatusCode::CREATED, Some("answers")), "{v}");
+    assert_eq!(i.count("secrets").await, 1, "the same key is the same item");
+    let uri = format!("/api/v1/apis/{}", v["id"].as_str().unwrap());
+    let before = api.calls().len();
+    let (_, v) = i.ask("POST", &format!("{uri}/check"), Value::Null).await;
+    assert_eq!(v["status"], "answers", "{v}");
+    assert_eq!(api.calls().len(), before + 1, "a check is a request");
+    let id = v["id"].as_str().unwrap().parse().unwrap();
+    let scope = i.scope().await;
+    bragnan_apis::store::record_use(&i.db, scope, id, 404).await.unwrap();
+    let (_, all) = i.ask("GET", "/api/v1/apis", Value::Null).await;
+    let status = |all: &Value| {
+        let one = all.as_array().unwrap().iter().find(|c| c["id"] == v["id"]);
+        one.unwrap()["status"].as_str().unwrap().to_owned()
+    };
+    assert_eq!(status(&all), "answers");
+    bragnan_apis::store::record_use(&i.db, scope, id, 200).await.unwrap();
+    let (_, all) = i.ask("GET", "/api/v1/apis", Value::Null).await;
+    assert_eq!(status(&all), "ok");
+}
+
+#[tokio::test]
+async fn a_new_key_takes_the_place_of_the_old_one_in_the_vault() {
+    let api = testing::start(KEY).await;
+    let i = instance(api.origin.clone()).await;
+    let add = |name: &str| json!({ "name": name, "setup": notes(&api), "key": { "secret": KEY } });
+    let (_, first) = i.ask("POST", "/api/v1/apis", add("First")).await;
+    let secret = first["key"]["id"].clone();
+    let uri = format!("/api/v1/apis/{}", first["id"].as_str().unwrap());
+
+    // An empty one is refused rather than passed over in silence.
+    let (s, v) = i.ask("PATCH", &uri, json!({ "key": { "secret": " " } })).await;
+    assert_eq!(
+        (s, refused(&v)),
+        (StatusCode::UNPROCESSABLE_ENTITY, ("key.secret", "required")),
+        "{v}"
+    );
+
+    api.change_key("another-key");
+    let (s, v) = i.ask("PATCH", &uri, json!({ "key": { "secret": "another-key" } })).await;
+    assert_eq!((s, &v["key"]["id"]), (StatusCode::OK, &secret), "{v}");
+    assert_eq!(i.count("secrets").await, 1);
+
+    // What uses the item, on the item.
+    let item = format!("/api/v1/vault/items/{}", secret.as_str().unwrap());
+    let (_, v) = i.ask("GET", &item, Value::Null).await;
+    assert_eq!(
+        (v["used_by"][0]["kind"].as_str(), v["used_by"][0]["name"].as_str()),
+        (Some("api"), Some("First")),
+        "{v}"
+    );
+
+    // Shared by two connections, it is not changed under the other one's feet.
+    let again = json!({ "name": "Second", "setup": notes(&api), "secret_id": secret });
+    let (s, v) = i.ask("POST", "/api/v1/apis", again).await;
+    assert_eq!(s, StatusCode::CREATED, "{v}");
+    api.change_key("a-third-key");
+    let (s, v) = i.ask("PATCH", &uri, json!({ "key": { "secret": "a-third-key" } })).await;
+    assert_eq!(s, StatusCode::OK, "{v}");
+    assert_ne!(v["key"]["id"], secret);
+    assert_eq!(i.count("secrets").await, 2);
 }

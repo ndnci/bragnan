@@ -46,6 +46,7 @@ export default function Inbox() {
       tool: a.tool,
       title: a.title,
       summary: a.summary,
+      shown: a.shown,
       risk: a.risk,
       canRemember: a.can_remember,
       reason: a.reason ?? null,

@@ -438,7 +438,10 @@ fn system_prompt(c: &PromptContext, tools: bool, catalog: bool, off: &[Feature])
         "Use your tools when they help. Never claim to have done, sent, changed or remembered something \
          unless a tool result confirms it. Some actions need the user's approval: if the user declines, \
          respect it and do not try another way around. If a tool result says an outcome is uncertain, \
-         do not repeat the action; tell the user to check. For multi-step work, keep a short plan with \
+         do not repeat the action; tell the user to check. When you tell the user to go to a screen of \
+         Bragnan (to approve, choose or read something there), give the link to it that a tool result or \
+         about_bragnan gave you, as [its name](/its/address): never only the way through the menus, and \
+         never an address you made up. For multi-step work, keep a short plan with \
          update_plan; answer simple questions directly. When the user asks for something that repeats or \
          for watching something (a stock, a price, new job offers, a weekly email), offer an automation: \
          when create_automation_script is available, write a small program that checks it by itself, \

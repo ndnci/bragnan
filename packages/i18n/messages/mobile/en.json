@@ -211,6 +211,22 @@
     "monthBefore": "Previous month",
     "monthAfter": "Next month"
   },
+  "api": {
+    "title": "Connect {name}?",
+    "address": "Address: {url}",
+    "username": "User name",
+    "key": "Key",
+    "keyKept": "It is tried, then kept in your vault. The assistant never sees it.",
+    "changes": "Let it change things there, not only read",
+    "changesAsked": "Let it change things there, not only read: your assistant asks for it",
+    "approve": "Approve and connect",
+    "decline": "Decline",
+    "onSite": "See everything on the site",
+    "added": "{name} is connected",
+    "declined": "This connection was declined, or removed since.",
+    "refusedKey": "The API refused this key.",
+    "notReached": "It could not be connected. The site says why, and lets you correct it."
+  },
   "approval": {
     "title": "Allow: {title}?",
     "allow": "Allow",

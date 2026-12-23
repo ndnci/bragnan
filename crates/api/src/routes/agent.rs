@@ -271,6 +271,16 @@ pub async fn set_instance_halted(
 }
 
 #[derive(Serialize, ToSchema)]
+#[schema(as = ApprovalShown)]
+pub struct ShownDto {
+    /// The name of an argument (`url`, `body`), or `request`, `key`, `sent_as`, `note`.
+    pub name: String,
+    pub text: String,
+    /// The language of a text that is code (`json`).
+    pub code: Option<String>,
+}
+
+#[derive(Serialize, ToSchema)]
 pub struct ApprovalDto {
     pub id: Uuid,
     pub run_id: Uuid,
@@ -280,6 +290,9 @@ pub struct ApprovalDto {
     pub risk: String,
     /// Readable description of the call (secrets redacted).
     pub summary: String,
+    /// What it shows, one thing after the other, for a client that lays it out; empty when `summary` says
+    /// everything.
+    pub shown: Vec<ShownDto>,
     /// Arguments of the call (secrets redacted).
     pub arguments: serde_json::Value,
     /// `pending`, `approved`, `denied`, `expired` or `cancelled`.
@@ -322,6 +335,16 @@ fn approval_dto(state: &AppState, a: Approval) -> ApprovalDto {
         tool: a.tool,
         risk: a.risk,
         summary: a.summary,
+        shown: a
+            .shown
+            .0
+            .into_iter()
+            .map(|s| ShownDto {
+                name: s.name,
+                text: s.text,
+                code: s.code,
+            })
+            .collect(),
         arguments: a.arguments,
         status: a.status,
         remember: a.remember,

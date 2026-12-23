@@ -3,6 +3,7 @@
 import {
   Anchor,
   Button,
+  Loader,
   Modal,
   PasswordInput,
   SegmentedControl,
@@ -50,6 +51,7 @@ import { brandLogos, type Brand } from "@/lib/brandLogos";
 import { ApiError } from "@bragnan/sdk";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import type { OptionGroup } from "@/lib/options";
+import { useUi } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
 import { InfoBadge } from "../Explain";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
@@ -175,18 +177,33 @@ function ConnectionRow({ connection: c }: { connection: ApiConnection }) {
   const check = useCheckApiConnection();
   const update = useUpdateApiConnection();
   const remove = useDeleteApiConnection();
+  const go = useUi((s) => s.go);
+  const openItem = (item: string) => go({ panel: "vault", item });
   const [editing, setEditing] = useState(false);
   const [open, setOpen] = useState(false);
   const setup = c.setup;
   if (!setup) return null;
   const state = c.key_missing
     ? "noKey"
-    : c.status === "ok"
-      ? "ok"
-      : c.status === "unchecked"
-        ? "unchecked"
-        : "error";
-  const color = { ok: "teal", unchecked: "gray", noKey: "red", error: "red" }[state];
+    : c.status === "ok" || c.status === "answers" || c.status === "unchecked"
+      ? c.status
+      : "error";
+  const color = { ok: "teal", answers: "blue", unchecked: "gray", noKey: "red", error: "red" }[state];
+  const verify = () =>
+    check.mutate(c.id, {
+      onSuccess: (now) => {
+        if (now.status === "ok") notify.saved(t("checked.ok", { name: now.name }));
+        else if (now.status === "answers") notify.saved(t("checked.answers", { name: now.name }));
+        else
+          notify.warn(
+            t("checked.failed", {
+              name: now.name,
+              reason: failure(now.status) ?? t("errors.refused"),
+            }),
+          );
+      },
+      onError: notify.error,
+    });
   const change = (body: { enabled?: boolean; allow_changes?: boolean }) =>
     update.mutate({ id: c.id, body }, { onError: notify.error });
   return (
@@ -196,9 +213,18 @@ function ConnectionRow({ connection: c }: { connection: ApiConnection }) {
         <div className="min-w-0 flex-1 basis-[220px]">
           <div className="flex flex-wrap items-center gap-2">
             <b className="text-[13px] font-medium">{c.name}</b>
-            <InfoBadge info={t(`statusInfo.${state}`)} size="sm" variant="dot" color={color}>
-              {t(`status.${state}`)}
-            </InfoBadge>
+            {check.isPending ? (
+              <InfoBadge info={t("statusInfo.checking")} size="sm" variant="light" color="gray">
+                <span className="inline-flex items-center gap-1.5" role="status">
+                  <Loader size={10} color="gray" aria-hidden="true" />
+                  {t("status.checking")}
+                </span>
+              </InfoBadge>
+            ) : (
+              <InfoBadge info={t(`statusInfo.${state}`)} size="sm" variant="dot" color={color}>
+                {t(`status.${state}`)}
+              </InfoBadge>
+            )}
             {setup.kind === "graphql" && (
               <InfoBadge info={t("graphqlInfo")} size="xs" variant="light" color="gray">
                 GraphQL
@@ -212,7 +238,16 @@ function ConnectionRow({ connection: c }: { connection: ApiConnection }) {
           {c.key && (
             <small className="flex items-center gap-1 text-[11px] text-muted">
               <IconKey size={12} aria-hidden="true" />
-              <span className="truncate">{t("keyFrom", { name: c.key.name })}</span>
+              <span className="truncate">{t("keyIn")}</span>
+              <Anchor
+                component="button"
+                type="button"
+                size="11px"
+                className="truncate"
+                onClick={() => c.key && openItem(c.key.id)}
+              >
+                {c.key.name}
+              </Anchor>
             </small>
           )}
           {state === "error" && (
@@ -244,7 +279,7 @@ function ConnectionRow({ connection: c }: { connection: ApiConnection }) {
             leftSection={<IconRefresh size={14} aria-hidden="true" />}
             loading={check.isPending}
             aria-label={t("checkOf", { name: c.name })}
-            onClick={() => check.mutate(c.id, { onError: notify.error })}
+            onClick={verify}
           >
             {t("check")}
           </Button>
@@ -371,7 +406,7 @@ const noKey: KeyChoice = { from: "new", item: null, username: "", secret: "" };
 function keyBody(auth: ApiAuth, k: KeyChoice): { secret_id?: string; key?: ApiKeyInput } {
   if (auth.as === "none") return {};
   if (k.from === "vault") return k.item ? { secret_id: k.item } : {};
-  if (!k.secret.trim()) return {};
+  // Left empty, the server says so beside the field: saying "Saved" would leave the old key in place.
   return { key: { secret: k.secret, username: needsLogin(auth) ? k.username : null } };
 }
 
@@ -384,10 +419,13 @@ function KeyFields({
   value,
   errors,
   onChange,
+  current,
 }: {
   auth: ApiAuth;
   service?: ApiService | null;
   value: KeyChoice;
+  /** The item of the vault that holds the key now. */
+  current?: { id: string; name: string } | null;
   errors: Record<string, string>;
   onChange: (k: KeyChoice) => void;
 }) {
@@ -418,6 +456,7 @@ function KeyFields({
           {t("title")}
         </b>
         <p className="m-0 mt-1 text-xs text-muted">{t("intro")}</p>
+        {current && <p className="m-0 mt-1 text-xs">{t("current", { name: current.name })}</p>}
       </div>
       <SegmentedControl
         aria-labelledby={label}
@@ -470,6 +509,7 @@ function KeyFields({
             }
             autoComplete="off"
             value={value.secret}
+            description={current ? t("replaces", { name: current.name }) : t("savedIn")}
             error={errors["key.secret"] ?? errors.secret_id}
             onChange={(e) => onChange({ ...value, secret: e.currentTarget.value })}
           />
@@ -592,6 +632,7 @@ type Custom = {
   openapi_url: string;
   document: string;
   docs_url: string;
+  test_path: string;
 };
 
 const blank: Custom = {
@@ -607,6 +648,7 @@ const blank: Custom = {
   openapi_url: "",
   document: "",
   docs_url: "",
+  test_path: "",
 };
 
 const customOf = (s: ApiSetup): Custom => ({
@@ -623,7 +665,12 @@ const customOf = (s: ApiSetup): Custom => ({
     .join("\n"),
   openapi_url: s.openapi_url ?? "",
   docs_url: s.docs_url ?? "",
+  test_path: s.test_path ?? "",
 });
+
+/** The header as it leaves, but for the key: a word before it is set apart by a space (ADR-0089). */
+export const sentHeader = (name: string, prefix: string) =>
+  `${name}: ${/[\p{L}\p{N}]$/u.test(prefix) ? `${prefix} ` : prefix}••••`;
 
 function authOf(c: Custom): ApiAuth {
   switch (c.as) {
@@ -658,6 +705,7 @@ const setupOf = (c: Custom): ApiSetupInput => ({
   openapi_url: c.kind === "rest" && c.docs === "url" ? c.openapi_url : null,
   document: c.kind === "rest" && c.docs === "file" ? c.document : null,
   docs_url: c.docs_url,
+  test_path: c.kind === "rest" ? c.test_path : null,
 });
 
 const AUTHS = ["bearer", "header", "query", "basic", "oauth2", "none"] as const;
@@ -757,10 +805,15 @@ function CustomFields({
             <TextInput
               label={t("prefix")}
               spellCheck={false}
-              placeholder="Token "
+              placeholder="Bot"
               value={c.prefix}
               onChange={(e) => set({ prefix: e.currentTarget.value })}
             />
+          )}
+          {c.as === "header" && c.name.trim() && (
+            <p className="m-0 text-xs text-muted sm:col-span-2">
+              {t("sentLike")} <code className="text-ink">{sentHeader(c.name.trim(), c.prefix)}</code>
+            </p>
           )}
         </div>
       )}
@@ -781,6 +834,18 @@ function CustomFields({
             onChange={(e) => set({ scopes: e.currentTarget.value })}
           />
         </div>
+      )}
+      {c.kind === "rest" && (
+        <TextInput
+          label={t("testPath")}
+          description={t("testPathHint")}
+          spellCheck={false}
+          autoComplete="off"
+          placeholder="/users/@me"
+          value={c.test_path}
+          error={errors.test_path}
+          onChange={(e) => set({ test_path: e.currentTarget.value })}
+        />
       )}
       <div>
         <Button size="compact-xs" variant="subtle" onClick={() => setMore((m) => !m)} aria-expanded={more}>
@@ -1001,7 +1066,14 @@ function EditApi({
         ) : (
           <CustomFields value={custom} errors={errs} onChange={setCustom} />
         )}
-        <KeyFields auth={auth} service={service} value={key} errors={errs} onChange={setKey} />
+        <KeyFields
+          auth={auth}
+          service={service}
+          value={key}
+          errors={errs}
+          onChange={setKey}
+          current={c.key}
+        />
         <div className="flex justify-end gap-2">
           <Button variant="default" onClick={onClose}>
             {tc("common.cancel")}
@@ -1016,6 +1088,38 @@ function EditApi({
 }
 
 // ── What the assistant proposes ──────────────────────────────────────────────
+
+/**
+ * Under the answer in which the assistant proposed a connection: what it proposes and the decision, then
+ * where it stands.
+ */
+export function ApiReview({ id, proposed }: { id: string; proposed: boolean }) {
+  const t = useTranslations("apis");
+  const { data } = useApiConnections();
+  const openSettings = useUi((s) => s.openSettings);
+  if (!data) return null;
+  const c = data.find((x) => x.id === id);
+  if (c?.proposal)
+    return (
+      <section aria-label={t("proposed.title")} data-testid="api-review" className="shrink-0">
+        <ul className="m-0 list-none p-0">
+          <ProposalRow connection={c} />
+        </ul>
+      </section>
+    );
+  // Changed without anything to decide (its name, on or off): the answer says it.
+  if (!proposed) return null;
+  return (
+    <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-bg px-4 py-3 text-sm">
+      <span className="min-w-0 flex-1">{c ? t("added", { name: c.name }) : t("proposed.declined")}</span>
+      {c && (
+        <Button size="compact-xs" variant="light" onClick={() => openSettings("apis")}>
+          {t("open")}
+        </Button>
+      )}
+    </div>
+  );
+}
 
 function ProposalRow({ connection: c }: { connection: ApiConnection }) {
   const t = useTranslations("apis");
@@ -1071,6 +1175,10 @@ function Approve({ connection: c, onClose }: { connection: ApiConnection; onClos
   const facts: [string, string][] = [
     [t("sentTo"), setup.base_url],
     [t("auth"), t(`auths.${auth.as}`)],
+    ...(auth.as === "header"
+      ? ([[t("sentLike"), sentHeader(auth.name, auth.prefix ?? "")]] as [string, string][])
+      : []),
+    ...(setup.test_path ? ([[t("testPath"), setup.test_path]] as [string, string][]) : []),
     ...(auth.as === "oauth2" ? ([[t("tokenUrl"), auth.token_url]] as [string, string][]) : []),
     ...(setup.openapi_url ? ([[t("document"), setup.openapi_url]] as [string, string][]) : []),
     ...(setup.docs_url ? ([[t("docsUrl"), setup.docs_url]] as [string, string][]) : []),
@@ -1145,6 +1253,7 @@ function Approve({ connection: c, onClose }: { connection: ApiConnection; onClos
           value={key}
           errors={errs}
           onChange={setKey}
+          current={c.key}
         />
         <ChangesSwitch checked={changes} onChange={setChanges} />
         {p.allow_changes && !changes && (

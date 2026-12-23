@@ -93,6 +93,21 @@ pub async fn notify(tx: &mut Tx, n: New<'_>) -> Result<Option<Uuid>, Error> {
         .map_err(db_err)
 }
 
+/// What the caller was told about has been answered or seen elsewhere: its notifications are read. `key`:
+/// their `dedup_key`, or what comes before its last part (`approval.api:{id}` for all those about one
+/// connection).
+pub async fn settled(tx: &mut Tx, key: &str) -> Result<(), Error> {
+    sqlx::query(
+        "UPDATE notifications SET read_at = now()
+         WHERE user_id = app_user() AND read_at IS NULL AND (dedup_key = $1 OR starts_with(dedup_key, $1 || ':'))",
+    )
+    .bind(key)
+    .execute(&mut **tx)
+    .await
+    .map(|_| ())
+    .map_err(db_err)
+}
+
 /// Notifies from a background job (system path). The tenant comes from the user's row.
 pub async fn notify_system<'e, E>(exec: E, n: New<'_>) -> Result<Option<Uuid>, Error>
 where
