@@ -6915,7 +6915,8 @@
       "garden": "Tee yhteenveto puutarhaprojektin tilanteesta.",
       "week": "Mitkä tehtävät erääntyvät tällä viikolla?",
       "budget": "Paljonko Lissabonin matka maksaa riippuen siitä, kuka tulee?",
-      "orbits": "Näytä minulle, miten Maa ja Kuu liikkuvat Auringon ympäri."
+      "orbits": "Näytä minulle, miten Maa ja Kuu liikkuvat Auringon ympäri.",
+      "plants": "Kuinka monta kasvia puutarha tarvitsee ja mitä ne maksavat?"
     },
     "plan": {
       "recall": {
@@ -6961,6 +6962,24 @@
       "earth": "Maa",
       "moon": "Kuu",
       "scale": "Koot ja etäisyydet <b>eivät ole mittakaavassa</b>: todellisilla mitoilla Maa olisi liian pieni nähtäväksi."
+    },
+    "plants": {
+      "intro": "Tässä on tarpeeksi kolmelle korotetulle penkille. Muuta kunkin määrää: alla oleva tilaus päivittyy, ja sen voi tallentaa PDF-tiedostoksi.",
+      "title": "Kasvit kolmelle penkille",
+      "lavender": "Laventeli",
+      "rosemary": "Rosmariini",
+      "thyme": "Kangasajuruoho",
+      "lavenderAbout": "Eteläseinustalla, yksi 40 cm välein.",
+      "rosemaryAbout": "Yksi jokaisen penkin nurkassa.",
+      "thymeAbout": "Peittää maan, joten rikkaruohoja on vähemmän.",
+      "badge": "Vähän vettä",
+      "order": "Tilaus Riverside-taimitarhalle",
+      "plant": "Kasvi",
+      "many": "Kuinka monta",
+      "price": "Hinta kappaleelta",
+      "cost": "Kustannus",
+      "total": "Yhteensä",
+      "left": "Puutarhabudjetista jää <b>{left}</b> terassille."
     },
     "offlineReply": "Offline-testimalli (yhtään tekoälypalvelua ei ole yhdistetty): Vastaanotettu viestisi “{request}”. Yhdistä mallipalvelu kohdassa Oma Bragnan <arrow></arrow> Mallit saadaksesi oikeita vastauksia.",
     "install": "Asenna Bragnan",

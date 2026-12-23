@@ -6915,7 +6915,8 @@
       "garden": "Vat samen waar het tuinproject staat.",
       "week": "Welke taken staan er deze week op de planning?",
       "budget": "Wat kost de reis naar Lissabon, afhankelijk van wie er meegaat?",
-      "orbits": "Laat me zien hoe de aarde en de maan om de zon draaien."
+      "orbits": "Laat me zien hoe de aarde en de maan om de zon draaien.",
+      "plants": "Hoeveel planten heeft de tuin nodig en wat kosten ze?"
     },
     "plan": {
       "recall": {
@@ -6961,6 +6962,24 @@
       "earth": "Aarde",
       "moon": "Maan",
       "scale": "De afmetingen en de afstanden zijn <b>niet op schaal</b>: met de echte zou de aarde te klein zijn om te zien."
+    },
+    "plants": {
+      "intro": "Hier is genoeg voor de drie verhoogde bedden. Wijzig hoeveel van elk: de bestelling hieronder volgt en kan worden opgeslagen als PDF.",
+      "title": "Planten voor de drie bedden",
+      "lavender": "Lavendel",
+      "rosemary": "Rozemarijn",
+      "thyme": "Kruiptijm",
+      "lavenderAbout": "Langs de zuidmuur, elke 40 cm één.",
+      "rosemaryAbout": "Eén op de hoek van elk bed.",
+      "thymeAbout": "Bedekt de grond, zodat er minder gewied hoeft te worden.",
+      "badge": "Weinig water",
+      "order": "Bestelling voor Riverside Nursery",
+      "plant": "Plant",
+      "many": "Hoeveel",
+      "price": "Prijs per stuk",
+      "cost": "Kosten",
+      "total": "Totaal",
+      "left": "Er blijft <b>{left}</b> van het tuinbudget over voor het terras."
     },
     "offlineReply": "Offline testmodel (geen AI-provider verbonden): Ik heb je bericht “{request}” ontvangen. Verbind een modelprovider in Mijn Bragnan <arrow></arrow> Modellen voor echte antwoorden.",
     "install": "Installeer Bragnan",
