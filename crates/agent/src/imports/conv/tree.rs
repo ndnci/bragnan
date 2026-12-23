@@ -28,11 +28,7 @@ pub fn way<'a, 'b>(nodes: &'b [Node<'a>], shown: Option<&str>) -> (Vec<&'b Node<
         return (nodes.iter().collect(), 0);
     }
     let last = shown.and_then(|s| by_id.get(s).copied()).or_else(|| {
-        let followed: HashSet<&str> = nodes
-            .iter()
-            .filter_map(|n| parent(n))
-            .map(|p| p.id.as_str())
-            .collect();
+        let followed: HashSet<&str> = nodes.iter().filter_map(&parent).map(|p| p.id.as_str()).collect();
         nodes
             .iter()
             .enumerate()

@@ -61,9 +61,10 @@ fn of_json(full: &Path, name: &str) -> Option<(Platform, Format)> {
         Some((Platform::Lobehub, Format::Lobehub))
     } else if key("conversationId") && (key("messages") || key("messagesTree")) {
         Some((Platform::Librechat, Format::Librechat))
-    } else if key("chat-sessions-list") || shape.keys.iter().any(|k| k.starts_with("session:")) {
-        Some((Platform::Chatbox, Format::ChatboxJson))
-    } else if name == "session.json" && key("messages") {
+    } else if key("chat-sessions-list")
+        || shape.keys.iter().any(|k| k.starts_with("session:"))
+        || (name == "session.json" && key("messages"))
+    {
         Some((Platform::Chatbox, Format::ChatboxJson))
     } else if name.contains("grok") && key("conversations") {
         Some((Platform::Grok, Format::Grok))
