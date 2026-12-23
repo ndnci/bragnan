@@ -27,6 +27,8 @@ its Conventional Commits.
 - **New lists and labels are made from the task**: type a name in the list, and add it. Managing them is at the end of **Show**.
 - **Leave it to Bragnan** says what it does, with **Ask it now** to have it done.
 - Every date and time of the app is picked the same way, in your language, on every browser.
+- **The week starts where it does in your language**, in every calendar: on Saturday in Arabic, on Sunday in Japanese, Korean,
+  Hindi and Portuguese.
 
 ### Support
 - **My Bragnan → Support**, and the settings of the phone app: the Discord to ask and talk, and GitHub to report a bug or propose an idea.

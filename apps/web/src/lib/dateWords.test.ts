@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
+import { weekStartOf } from "@bragnan/client/calendar";
 import { locales } from "@bragnan/i18n";
 import { describe, expect, it } from "vitest";
 import { clockOf, dateNames, fieldNames, nearDays } from "./dateWords";
@@ -21,6 +22,16 @@ describe("the words of a calendar", () => {
       expect(hour && minute, locale).toBeTruthy();
       const near = nearDays("2026-12-23", locale).map((d) => d.name);
       expect(new Set(near).size, locale).toBe(3);
+    }
+  });
+
+  it("start the week where each language does", () => {
+    type Week = { firstDay: number };
+    for (const locale of locales) {
+      // Not in the types of TypeScript yet, and a property in older engines.
+      const known = new Intl.Locale(locale) as unknown as { getWeekInfo?: () => Week; weekInfo?: Week };
+      // 7 is Sunday there.
+      expect(weekStartOf(locale), locale).toBe((known.getWeekInfo?.() ?? known.weekInfo)!.firstDay % 7);
     }
   });
 
