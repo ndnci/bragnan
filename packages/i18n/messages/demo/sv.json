@@ -95,5 +95,15 @@
     "projectReason": "De sena uppgifterna kom sist, och du bad om dem två gånger.",
     "week": "När jag frågar vad som ska göras denna vecka",
     "weekSteps": "1. Lista uppgifterna som ska göras inom de närmaste sju dagarna.\n2. Gruppera dem efter dag, och lägg det som är sent överst.\n3. Föreslå en uppgift att börja med."
+  },
+  "files": {
+    "packing": {
+      "title": "Packlista",
+      "text": "Passet och hotellbokningen. Bra promenadskor. En lätt jacka för kvällarna. Orden för resan, utskrivna."
+    }
+  },
+  "reminders": {
+    "library": "Lämna tillbaka böckerna på biblioteket",
+    "cake": "Fråga Sam om tårtan"
   }
 }

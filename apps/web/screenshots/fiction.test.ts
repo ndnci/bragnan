@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { documentText, type Fiction } from "../../../packages/demo/src/words";
 import { RELATIONSHIPS } from "../src/lib/relationship";
-import { ABOUT_ME, CARD, LEARNED, PEOPLE, TASKS, TOPICS } from "./history";
+import { ABOUT_ME, CARD, LEARNED, PACKING, PEOPLE, REMINDERS, TASKS, TOPICS } from "./history";
 
 const fiction = JSON.parse(
   readFileSync(join(__dirname, "../../../packages/i18n/messages/demo/en.json"), "utf8"),
@@ -18,6 +18,9 @@ describe("the fictional account", () => {
       ...PEOPLE.map((p) => p.relationship).filter((r) => !known.has(r)),
       ...ABOUT_ME,
       CARD,
+      PACKING.title,
+      documentText(PACKING),
+      ...Object.values(REMINDERS),
       ...Object.values(LEARNED).flatMap(({ name: _, ...texts }) => Object.values(texts)),
       ...TOPICS.flatMap(({ title, note, memories }) => [
         title,

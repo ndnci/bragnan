@@ -7,6 +7,7 @@ import { Platform } from "react-native";
 import type { Session } from "@bragnan/client";
 import { openText, type Opened } from "@bragnan/client/edit";
 import { ApiError, type components, type Problem } from "@bragnan/sdk";
+import { isDemo } from "./demo";
 
 /** The text of one version of a file, or null when it is not UTF-8 (ADR-0110). */
 export async function readText(session: Session, id: string, version: number): Promise<Opened | null> {
@@ -34,7 +35,8 @@ export async function saveText(
   const r = await session.fetch(`${session.instance.url}/api/v1/files/upload?${q.toString()}`, {
     method: "POST",
     headers: { "content-type": "application/octet-stream" },
-    body: new TextEncoder().encode(text),
+    // The demo answers on this phone, and reads a text as it is.
+    body: isDemo(session) ? text : new TextEncoder().encode(text),
   });
   if (!r.ok) throw new ApiError(r.status, (await r.json().catch(() => undefined)) as Partial<Problem>);
   return (await r.json()) as components["schemas"]["FileEntry"];
@@ -42,9 +44,17 @@ export async function saveText(
 
 /** Downloads a file to the cache and offers it to the phone's apps (open, save, send). */
 export async function openFile(session: Session, id: string, name: string): Promise<void> {
-  const token = await session.accessToken();
   const dest = new File(Paths.cache, name.replace(/[/\\]/g, "_"));
   if (dest.exists) dest.delete();
+  if (isDemo(session)) {
+    // Nothing to download: the demo has it on this phone.
+    const bytes = await readBytes(session, id, Infinity);
+    if (!bytes) throw new ApiError(404, undefined);
+    dest.write(new Uint8Array(bytes));
+    await Sharing.shareAsync(dest.uri);
+    return;
+  }
+  const token = await session.accessToken();
   const file = await File.downloadFileAsync(
     `${session.instance.url}/api/v1/files/${encodeURIComponent(id)}/content?download=true`,
     dest,

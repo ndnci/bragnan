@@ -95,5 +95,15 @@
     "projectReason": "The late tasks came last, and you asked for them twice.",
     "week": "When I ask what is due this week",
     "weekSteps": "1. List the tasks due in the next seven days.\n2. Group them by day, and put what is late on top.\n3. Propose one task to start with."
+  },
+  "files": {
+    "packing": {
+      "title": "Packing list",
+      "text": "The passport and the hotel booking. Good walking shoes. A light jacket for the evenings. The words for the trip, printed."
+    }
+  },
+  "reminders": {
+    "library": "Take the books back to the library",
+    "cake": "Ask Sam about the cake"
   }
 }

@@ -21,8 +21,8 @@ Design: ADR-0033.
 
 **Try the demo**, on the screen that pairs the phone, opens the app with fictional data, without a server or an
 account. The requests it suggests are answered as they were when they were recorded, with their steps, hologram and
-charts; any other gets an answer that says it is a demo. Changes are kept in memory: they are gone once
-people leave. What needs a real instance (sending a file, notifications) says so.
+charts; any other gets an answer that says it is a demo. Its inbox has an action to allow or to refuse, and its files open,
+can be changed and shared. Changes are kept in memory: they are gone once people leave. What needs a real instance (sending a file, notifications) says so.
 
 **Leave the demo** is at the top of every screen, always at the same place, and in Settings. It goes back to the
 instance of the phone, or to the screen that pairs one. An instance already paired is untouched, and closing the app

@@ -150,7 +150,7 @@ export function holds(filters: URLSearchParams, item: Item): boolean {
                     : name === "kind" || name === "workspace_id"
                       ? item[name] === wanted
                       : name === "folder_id"
-                        ? item.parent_id === wanted
+                        ? ("parent_id" in item ? item.parent_id : item.folder_id) === wanted
                         : true;
     if (!ok) return false;
   }

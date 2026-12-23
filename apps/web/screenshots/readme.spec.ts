@@ -5,6 +5,7 @@ import { documentText, replyTo, type DemoTexts } from "../../../packages/demo/sr
 import type { DemoAccount, RecordedRun } from "../../../packages/demo/src/types";
 import { ABOUT_ME, CARD, LEARNED, PEOPLE, TASKS, TOPICS } from "./history";
 import { fixedIds, type FixedIds } from "./ids";
+import { withFiles, withInbox } from "./lived";
 import {
   listen,
   recordRuns,
@@ -380,7 +381,6 @@ test("the static demo's recording", async ({ browser }) => {
   const stopLived = listen(lived.page);
   await visitEverything(lived.page);
   const livedAsIs = await stopLived();
-  const livedAccount = withLearned(livedAsIs, recordedAt);
 
   // A person invited a moment ago: the first visit, with the setup assistant.
   const invitation = (await api("POST", "/invitations", { email: "sam@example.test" })) as { link: string };
@@ -412,6 +412,13 @@ test("the static demo's recording", async ({ browser }) => {
     reply: replyTo(demo, name),
   }));
   const runs = await recordRuns(lived.page.request, lived.csrf, asked);
+  // The one about the tasks asks to remove those that are done.
+  const { run } = JSON.parse(runs[2]!.created) as { run: { id: string } };
+  const livedAccount = withInbox(
+    withFiles(withLearned(livedAsIs, recordedAt), recordedAt),
+    recordedAt,
+    run.id,
+  );
   const data = { version: 1, recordedAt, accounts: { fresh: freshAccount, lived: livedAccount }, runs };
   writeFileSync(out!, ids.shown(JSON.stringify(data)));
   recorded = { runs, account: livedAsIs };
