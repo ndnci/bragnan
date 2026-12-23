@@ -13,7 +13,7 @@ use bragnan_db::testing::fresh_db;
 use bragnan_db::{Db, Scope, sqlx};
 use bragnan_files::backends::Stores;
 use bragnan_files::{self as files, Limits, Upload};
-use bragnan_storage::stage_bytes;
+use bragnan_storage::stage::stage_bytes;
 use bragnan_tasks::{Actor, Fields, NewTask};
 use bragnan_vault::store::{NewSecret, SecretKind};
 use bragnan_vault::{Envelope, Keyring};
