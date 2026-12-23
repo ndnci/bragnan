@@ -4324,7 +4324,8 @@
       "single_sign_on": {
         "title": "Tek oturum açma",
         "ok": "{name} ile oturum açma ayarlandı.",
-        "off": "Bir kimlik sağlayıcı ile oturum açma ayarlanmadı."
+        "off": "Bir kimlik sağlayıcı ile oturum açma ayarlanmadı.",
+        "action": "Tek oturum açmayı ayarla"
       },
       "updates": {
         "title": "Güncellemeler",

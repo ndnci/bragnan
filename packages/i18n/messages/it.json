@@ -4324,7 +4324,8 @@
       "single_sign_on": {
         "title": "Accesso unico",
         "ok": "L'accesso con {name} è configurato.",
-        "off": "L'accesso con un provider di identità non è configurato."
+        "off": "L'accesso con un provider di identità non è configurato.",
+        "action": "Configura l'accesso unico"
       },
       "updates": {
         "title": "Aggiornamenti",

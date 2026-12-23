@@ -4324,7 +4324,8 @@
       "single_sign_on": {
         "title": "Enkel inloggning",
         "ok": "Inloggning med {name} är konfigurerad.",
-        "off": "Inloggning med en identitetsleverantör är inte konfigurerad."
+        "off": "Inloggning med en identitetsleverantör är inte konfigurerad.",
+        "action": "Konfigurera enkel inloggning"
       },
       "updates": {
         "title": "Uppdateringar",

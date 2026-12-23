@@ -4324,7 +4324,8 @@
       "single_sign_on": {
         "title": "Login único",
         "ok": "O login com {name} está configurado.",
-        "off": "O login com um provedor de identidade não está configurado."
+        "off": "O login com um provedor de identidade não está configurado.",
+        "action": "Configurar o login único"
       },
       "updates": {
         "title": "Atualizações",

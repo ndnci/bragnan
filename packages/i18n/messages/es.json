@@ -4324,7 +4324,8 @@
       "single_sign_on": {
         "title": "Inicio de sesión único",
         "ok": "El inicio de sesión con {name} está configurado.",
-        "off": "El inicio de sesión con un proveedor de identidad no está configurado."
+        "off": "El inicio de sesión con un proveedor de identidad no está configurado.",
+        "action": "Configurar inicio de sesión único"
       },
       "updates": {
         "title": "Actualizaciones",

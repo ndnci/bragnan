@@ -4324,7 +4324,8 @@
       "single_sign_on": {
         "title": "Authentification unique",
         "ok": "La connexion avec {name} est configurée.",
-        "off": "La connexion avec un fournisseur d'identité n'est pas configurée."
+        "off": "La connexion avec un fournisseur d'identité n'est pas configurée.",
+        "action": "Configurer l’authentification unique"
       },
       "updates": {
         "title": "Mises à jour",

@@ -4324,7 +4324,8 @@
       "single_sign_on": {
         "title": "Eenmalige aanmelding",
         "ok": "Aanmelden met {name} is ingesteld.",
-        "off": "Aanmelden met een identiteitsprovider is niet ingesteld."
+        "off": "Aanmelden met een identiteitsprovider is niet ingesteld.",
+        "action": "Single sign-on instellen"
       },
       "updates": {
         "title": "Updates",

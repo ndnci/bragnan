@@ -4324,7 +4324,8 @@
       "single_sign_on": {
         "title": "Single sign-on",
         "ok": "Sign-in with {name} is set up.",
-        "off": "Sign-in with an identity provider is not set up."
+        "off": "Sign-in with an identity provider is not set up.",
+        "action": "Set up single sign-on"
       },
       "updates": {
         "title": "Updates",

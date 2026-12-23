@@ -4324,7 +4324,8 @@
       "single_sign_on": {
         "title": "Single sign-on",
         "ok": "Login med {name} er opsat.",
-        "off": "Login med en identitetsudbyder er ikke opsat."
+        "off": "Login med en identitetsudbyder er ikke opsat.",
+        "action": "Opsæt single sign-on"
       },
       "updates": {
         "title": "Opdateringer",

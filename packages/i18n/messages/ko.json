@@ -4324,7 +4324,8 @@
       "single_sign_on": {
         "title": "Single Sign-On",
         "ok": "{name}으로 로그인이 설정되었습니다.",
-        "off": "ID 공급자로 로그인이 설정되지 않았습니다."
+        "off": "ID 공급자로 로그인이 설정되지 않았습니다.",
+        "action": "싱글 사인온 설정"
       },
       "updates": {
         "title": "업데이트",

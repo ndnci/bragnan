@@ -4324,7 +4324,8 @@
       "single_sign_on": {
         "title": "Enkel pålogging",
         "ok": "Pålogging med {name} er satt opp.",
-        "off": "Pålogging med en identitetsleverandør er ikke satt opp."
+        "off": "Pålogging med en identitetsleverandør er ikke satt opp.",
+        "action": "Sett opp enkeltpålogging"
       },
       "updates": {
         "title": "Oppdateringer",

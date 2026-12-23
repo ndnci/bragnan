@@ -4324,7 +4324,8 @@
       "single_sign_on": {
         "title": "Single Sign-on",
         "ok": "Die Anmeldung mit {name} ist eingerichtet.",
-        "off": "Die Anmeldung über einen Identitätsanbieter ist nicht eingerichtet."
+        "off": "Die Anmeldung über einen Identitätsanbieter ist nicht eingerichtet.",
+        "action": "Single Sign-On einrichten"
       },
       "updates": {
         "title": "Updates",

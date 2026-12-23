@@ -4324,7 +4324,8 @@
       "single_sign_on": {
         "title": "Tək giriş",
         "ok": "{name} ilə giriş qurulub.",
-        "off": "Şəxsiyyət təminatçısı ilə giriş qurulmayıb."
+        "off": "Şəxsiyyət təminatçısı ilə giriş qurulmayıb.",
+        "action": "Tək girişi qurun"
       },
       "updates": {
         "title": "Yeniləmələr",

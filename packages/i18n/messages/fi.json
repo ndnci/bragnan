@@ -4324,7 +4324,8 @@
       "single_sign_on": {
         "title": "Kertakirjautuminen",
         "ok": "Kirjautuminen {name}:llä on määritetty.",
-        "off": "Kirjautumista identiteettipalveluntarjoajalla ei ole määritetty."
+        "off": "Kirjautumista identiteettipalveluntarjoajalla ei ole määritetty.",
+        "action": "Määritä kertakirjautuminen"
       },
       "updates": {
         "title": "Päivitykset",
