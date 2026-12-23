@@ -42,6 +42,8 @@ pub struct Docker {
     pub gate: Arc<Gate>,
     /// Containers pass the gate, and what becomes of them is told to it.
     guarded: bool,
+    /// How long an answer is waited for.
+    patience: Duration,
 }
 
 impl Docker {
@@ -50,7 +52,15 @@ impl Docker {
             socket: socket.into(),
             gate: Arc::default(),
             guarded: true,
+            patience: CALL_TIMEOUT,
         }
+    }
+
+    /// The same engine, given less time to answer, for tests.
+    #[must_use]
+    pub fn answering_within(mut self, patience: Duration) -> Self {
+        self.patience = patience;
+        self
     }
 
     /// The same engine behind another gate, for tests.
@@ -132,7 +142,7 @@ impl Docker {
 
     /// A request whose success is a 2xx answer; returns its JSON (or `null`).
     pub async fn call(&self, method: Method, path: &str, body: Option<&Value>) -> Result<Value, DockerError> {
-        self.call_within(method, path, body, CALL_TIMEOUT).await
+        self.call_within(method, path, body, self.patience).await
     }
 
     async fn call_within(
@@ -304,8 +314,28 @@ impl Docker {
                 Some(spec),
             )
             .await
-            .inspect_err(|e| self.heard(Some(e)))?;
+            .inspect_err(|e| {
+                self.heard(Some(e));
+                if matches!(e, DockerError::Timeout) {
+                    tokio::spawn(self.clone().remove_late(name.to_owned()));
+                }
+            })?;
         v["Id"].as_str().map(str::to_owned).ok_or(DockerError::Protocol)
+    }
+
+    /// An engine too slow to answer may still create the container, whose ID nobody knows: it is
+    /// removed by its name, tried three times. The next start of the controller removes the rest.
+    async fn remove_late(self, name: String) {
+        for wait in [1, 2, 5] {
+            tokio::time::sleep(self.patience * wait).await;
+            if self.remove(&name).await.is_ok() {
+                return;
+            }
+        }
+        tracing::warn!(
+            name,
+            "a container the engine may have created too late was not found"
+        );
     }
 
     /// Attaches to a created container's standard streams (before it starts, so that nothing is

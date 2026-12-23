@@ -9,6 +9,7 @@ use std::time::Duration;
 
 use bragnan_core::error::ErrorKind;
 use bragnan_sandbox::client::{Health, SandboxClient};
+use bragnan_sandbox::docker::{Docker, DockerError};
 use bragnan_sandbox::gate::{Pace, Trouble};
 use bragnan_sandbox::session::SessionRequest;
 use bragnan_sandbox::testing::{FakeEngine, NEVER_ANSWERS, REFUSAL, controller_of};
@@ -186,4 +187,26 @@ async fn a_program_nobody_waits_for_any_more_closes_at_once() {
         .await
         .expect("the program closes");
     assert_eq!(engine.kept(), 0);
+}
+
+/// An overloaded engine creates the container and answers too late: nobody has its ID, and it is
+/// removed all the same.
+#[tokio::test]
+async fn a_container_created_too_late_is_removed() {
+    let engine = FakeEngine::new(false).await;
+    engine.answer_after(Duration::from_millis(400));
+    let docker = Docker::new(&engine.socket).answering_within(Duration::from_millis(100));
+    let e = docker
+        .create("late", &serde_json::json!({ "Image": "bragnan/fake:1" }))
+        .await
+        .unwrap_err();
+    assert!(matches!(e, DockerError::Timeout), "{e}");
+    assert_eq!(engine.kept(), 1);
+    for _ in 0..100 {
+        if engine.kept() == 0 {
+            return;
+        }
+        tokio::time::sleep(Duration::from_millis(50)).await;
+    }
+    panic!("the container is still there");
 }
