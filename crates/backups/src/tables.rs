@@ -54,8 +54,8 @@ use Of::{Member, Row, Workspace};
 pub const TABLES: &[Table] = &[
     t("contexts", Member),
     t("subjects", Member),
-    t("vault_sources", Workspace),
     t("secrets", Workspace),
+    t("vault_sources", Workspace),
     t("card_limits", Row("card_id", "secrets")),
     t("purchase_rules", Member),
     t("model_providers", Member),
@@ -126,11 +126,8 @@ pub const TABLES: &[Table] = &[
     },
     t("calendar_calendars", Row("account_id", "calendar_accounts")),
     t("calendar_events", Row("calendar_id", "calendar_calendars")),
-    t("teachings", Member),
-    t("teaching_examples", Row("teaching_id", "teachings")),
     t("notification_settings", Member),
     t("browser_settings", Member),
-    t("own_addresses", Member),
     t("user_pictures", Member),
 ];
 
@@ -255,7 +252,10 @@ pub const LEFT_OUT: &[(&str, &str)] = &[
     ("member_backups", OUTSIDE),
     ("member_backup_objects", OUTSIDE),
     ("member_restores", OUTSIDE),
+    ("own_addresses", OUTSIDE),
     ("robots", OUTSIDE),
+    ("teachings", OUTSIDE),
+    ("teaching_examples", OUTSIDE),
     ("trainings", OUTSIDE),
     ("training_predictions", OUTSIDE),
     ("workshops", OUTSIDE),
@@ -263,6 +263,31 @@ pub const LEFT_OUT: &[(&str, &str)] = &[
     ("workshop_removals", OUTSIDE),
     ("workshop_snapshots", OUTSIDE),
 ];
+
+/// A name or a place that only one row may have: two rows that exchanged theirs since the backup would be in
+/// each other's way. Those that change step aside first, with this, or go for an instant (`None`: nothing
+/// else names them).
+pub const ASIDE: &[(&str, Option<&str>)] = &[
+    ("api_connections", Some("slug = left(md5(id::text), 16)")),
+    ("files", Some("name = id::text")),
+    ("folders", Some("name = id::text")),
+    ("media_routes", None),
+    ("memory_items", Some("fact_key = NULL")),
+    ("model_providers", Some("is_default = false")),
+    ("model_routes", None),
+    ("skills", Some("name = id::text")),
+    ("sources", Some("content_hash = md5(id::text) || md5(id::text)")),
+    ("task_labels", Some("name = id::text")),
+];
+
+/// A column that goes with a link: one is empty when the other is.
+pub const TIED: &[(&str, &str, &str)] = &[("secrets", "source_id", "source_ref")];
+
+/// What a row cannot do without, whatever the database says of its columns.
+pub const NEEDS: &[(&str, &str)] = &[(
+    "model_providers",
+    "(b.kind <> 'chatgpt' OR EXISTS (SELECT 1 FROM public.oauth_connections f WHERE f.id = b.oauth_connection_id))",
+)];
 
 pub fn table(name: &str) -> Option<&'static Table> {
     TABLES.iter().find(|t| t.name == name)

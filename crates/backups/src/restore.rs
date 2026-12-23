@@ -17,7 +17,7 @@ use time::OffsetDateTime;
 use uuid::Uuid;
 
 use crate::dump::{FORM, HIDDEN, Head, Line, columns_of, key_of, sealed_as, theirs};
-use crate::tables::{Again, Of, TABLES, Table};
+use crate::tables::{ASIDE, Again, NEEDS, Of, TABLES, TIED, Table};
 use crate::{Backups, kept};
 
 type Conn = sqlx::PgConnection;
@@ -238,16 +238,24 @@ impl Side<'_> {
                            WHERE o.backup_id = $4 AND o.object_key = b.object_key), {plain})"
             );
         }
+        let link = self.tied(column).unwrap_or(column);
         match self
             .links
             .iter()
-            .find(|l| l.column == column && !l.needed && l.to != self.t.name)
+            .find(|l| l.column == link && !l.needed && l.to != self.t.name)
         {
             Some(l) if self.later(l) => "NULL".into(),
             // What it named may be gone with what no backup holds.
             Some(l) => format!("CASE WHEN {} THEN {plain} END", Self::there(l)),
             None => plain,
         }
+    }
+
+    /// The link that a column goes with.
+    fn tied(&self, column: &str) -> Option<&'static str> {
+        TIED.iter()
+            .find(|(t, _, with)| *t == self.t.name && *with == column)
+            .map(|(_, link, _)| *link)
     }
 
     /// Without what it cannot do without, a row stays in the backup.
@@ -257,6 +265,12 @@ impl Side<'_> {
             .iter()
             .filter(|l| l.needed && l.to != self.t.name && l.to != "storage_backends")
             .map(Self::there)
+            .chain(
+                NEEDS
+                    .iter()
+                    .filter(|(t, _)| *t == self.t.name)
+                    .map(|(_, sql)| (*sql).to_owned()),
+            )
             .collect();
         if all.is_empty() {
             "true".into()
@@ -384,17 +398,46 @@ pub(crate) async fn put_back(
                 .iter()
                 .map(|c| format!("x.{}::text IS DISTINCT FROM b.{}::text", q(c), q(c)))
                 .collect();
-            let sql = format!(
-                "UPDATE public.{} x SET {} FROM {} b WHERE {} AND ({}) AND {}",
-                s.t.name,
-                set.join(", "),
-                s.back(),
+            let change = report.entry(s.t.name.to_owned()).or_default();
+            let which = format!(
+                "{} AND ({}) AND {}",
                 s.same("x", "b"),
                 differs.join(" OR "),
                 s.possible()
             );
-            report.entry(s.t.name.to_owned()).or_default().changed =
-                run(&mut tx, &sql, scope, home, backup).await?;
+            let aside = ASIDE.iter().find(|(t, _)| *t == s.t.name).map(|(_, how)| *how);
+            let to_change = match aside {
+                // They come back below, with those that were lost.
+                Some(None) => {
+                    let sql = format!(
+                        "DELETE FROM public.{} x USING {} b WHERE {which}",
+                        s.t.name,
+                        s.back()
+                    );
+                    change.changed = run(&mut tx, &sql, scope, home, backup).await?;
+                    String::new()
+                }
+                Some(Some(how)) => {
+                    let sql = format!(
+                        "UPDATE public.{} x SET {} FROM {} b WHERE {which}",
+                        s.t.name,
+                        how.replace("id::text", "x.id::text"),
+                        s.back()
+                    );
+                    run(&mut tx, &sql, scope, home, backup).await?;
+                    which
+                }
+                None => which,
+            };
+            if !to_change.is_empty() {
+                let sql = format!(
+                    "UPDATE public.{} x SET {} FROM {} b WHERE {to_change}",
+                    s.t.name,
+                    set.join(", "),
+                    s.back()
+                );
+                change.changed = run(&mut tx, &sql, scope, home, backup).await?;
+            }
         }
         if matches!(s.t.name, "runs" | "automation_runs") {
             let sql = format!(
@@ -416,7 +459,14 @@ pub(crate) async fn put_back(
             s.possible(),
             keys.join(", ")
         );
-        report.entry(s.t.name.to_owned()).or_default().back = run(&mut tx, &sql, scope, home, backup).await?;
+        let back = run(&mut tx, &sql, scope, home, backup).await?;
+        let change = report.entry(s.t.name.to_owned()).or_default();
+        let gone_for_an_instant = ASIDE.iter().any(|(t, how)| *t == s.t.name && how.is_none());
+        change.back = if gone_for_an_instant {
+            back - change.changed
+        } else {
+            back
+        };
     }
     // The links to what came after.
     for s in &sides {
@@ -425,8 +475,13 @@ pub(crate) async fn put_back(
             .iter()
             .filter(|l| !l.needed && s.later(l) && s.columns.contains(&l.column))
         {
+            let with: String = TIED
+                .iter()
+                .filter(|(t, link, _)| *t == s.t.name && *link == l.column)
+                .map(|(_, _, with)| format!(", {0} = b.{0}", q(with)))
+                .collect();
             let sql = format!(
-                "UPDATE public.{} x SET {c} = b.{c} FROM {} b
+                "UPDATE public.{} x SET {c} = b.{c}{with} FROM {} b
                  WHERE {} AND x.{c} IS NULL AND b.{c} IS NOT NULL AND {}",
                 s.t.name,
                 s.back(),

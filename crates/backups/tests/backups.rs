@@ -6,7 +6,7 @@ use std::sync::Arc;
 
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD as B64;
-use bragnan_backups::tables::{Again, LEFT_OUT, Of, TABLES};
+use bragnan_backups::tables::{ASIDE, Again, LEFT_OUT, Of, TABLES};
 use bragnan_backups::{Backups, Reason, carry_out, delete, get, go_back, list, make_now, restores};
 use bragnan_core::error::ErrorKind;
 use bragnan_db::testing::fresh_db;
@@ -274,6 +274,44 @@ async fn no_table_is_forgotten() {
         }
     }
     assert!(TABLES.iter().any(|t| t.again == Again::Kept));
+
+    // A name that only one row may have can pass from one row to another: those rows step aside. In these it
+    // cannot: a row never changes it.
+    let steady = [
+        "app_secrets",
+        "automation_scripts",
+        "automation_sign_ins",
+        "calendar_accounts",
+        "calendar_calendars",
+        "calendar_events",
+        "card_limits",
+        "chunks",
+        "conversations",
+        "file_versions",
+        "relations",
+        "secrets",
+        "subjects",
+        "task_links",
+        "task_lists",
+        "tasks",
+    ];
+    let named: Vec<String> = sqlx::query_scalar(
+        "SELECT DISTINCT c.relname::text FROM pg_index i JOIN pg_class c ON c.oid = i.indrelid
+         WHERE i.indisunique AND NOT i.indisprimary AND c.relnamespace = 'public'::regnamespace",
+    )
+    .fetch_all(db.system())
+    .await
+    .unwrap();
+    for t in TABLES.iter().filter(|t| t.again == Again::AsItWas) {
+        if named.iter().any(|n| n == t.name) {
+            let aside = ASIDE.iter().any(|(n, _)| *n == t.name);
+            assert!(
+                aside != steady.contains(&t.name),
+                "{}: can two rows exchange what only one may have? Say it in `ASIDE`, or here",
+                t.name
+            );
+        }
+    }
 }
 
 #[tokio::test]
@@ -458,4 +496,135 @@ async fn nothing_is_put_back_under_a_request() {
     let e = go_back(&w.x, w.ada, backup).await.unwrap_err();
     assert_eq!(e.kind, ErrorKind::Conflict);
     assert!(e.message.contains("working"), "{}", e.message);
+}
+
+/// Two files exchanged their names, another model became the default one, their order changed: nothing is in
+/// the way of what it was. What came of a password manager is linked to it again.
+#[tokio::test]
+async fn what_was_exchanged_goes_back() {
+    let w = world().await;
+    let (x, ada) = (&w.x, w.ada);
+    let pool = x.db.system();
+    let a = file(x, ada, "a.md", b"a").await;
+    let b = file(x, ada, "b.md", b"b").await;
+    let (one, two) = (Uuid::now_v7(), Uuid::now_v7());
+    for (id, first) in [(one, true), (two, false)] {
+        sqlx::query(
+            "INSERT INTO model_providers (id, tenant_id, owner_user_id, kind, label, is_default)
+             VALUES ($1, $2, $3, 'openai', 'P', $4)",
+        )
+        .bind(id)
+        .bind(ada.tenant_id)
+        .bind(ada.user_id)
+        .bind(first)
+        .execute(pool)
+        .await
+        .unwrap();
+        sqlx::query(
+            "INSERT INTO media_routes (id, tenant_id, user_id, makes, position, provider_id, model)
+             VALUES ($1, $2, $3, 'image', $4, $1, 'm')",
+        )
+        .bind(id)
+        .bind(ada.tenant_id)
+        .bind(ada.user_id)
+        .bind(i16::from(!first))
+        .execute(pool)
+        .await
+        .unwrap();
+    }
+    let token = secret(x, ada, w.home, "Token", "t").await;
+    let item = secret(x, ada, w.home, "Item", "i").await;
+    let source = Uuid::now_v7();
+    sqlx::query(
+        "INSERT INTO vault_sources (id, tenant_id, workspace_id, owner_user_id, kind, name, url, vault_ids,
+                                    token_secret_id)
+         VALUES ($1, $2, $3, $4, '1password_connect', 'S', 'https://s.example', '{v}', $5)",
+    )
+    .bind(source)
+    .bind(ada.tenant_id)
+    .bind(w.home)
+    .bind(ada.user_id)
+    .bind(token)
+    .execute(pool)
+    .await
+    .unwrap();
+    sqlx::query("UPDATE secrets SET source_id = $1, source_ref = 'v/i' WHERE id = $2")
+        .bind(source)
+        .bind(item)
+        .execute(pool)
+        .await
+        .unwrap();
+    let before = everything(&x.db).await;
+    let backup = make_now(x, ada, Reason::Asked).await.unwrap();
+
+    for (sql, first, second) in [
+        (
+            "UPDATE files SET name = 'c.md' WHERE id = $1 AND $2::uuid IS NOT NULL",
+            a,
+            b,
+        ),
+        (
+            "UPDATE files SET name = 'a.md' WHERE id = $2 AND $1::uuid IS NOT NULL",
+            a,
+            b,
+        ),
+        (
+            "UPDATE files SET name = 'b.md' WHERE id = $1 AND $2::uuid IS NOT NULL",
+            a,
+            b,
+        ),
+        (
+            "UPDATE model_providers SET is_default = false WHERE id = $1 AND $2::uuid IS NOT NULL",
+            one,
+            two,
+        ),
+        (
+            "UPDATE model_providers SET is_default = true WHERE id = $2 AND $1::uuid IS NOT NULL",
+            one,
+            two,
+        ),
+        (
+            "UPDATE media_routes SET position = 2 WHERE id = $1 AND $2::uuid IS NOT NULL",
+            one,
+            two,
+        ),
+        (
+            "UPDATE media_routes SET position = 0 WHERE id = $2 AND $1::uuid IS NOT NULL",
+            one,
+            two,
+        ),
+        (
+            "UPDATE media_routes SET position = 1 WHERE id = $1 AND $2::uuid IS NOT NULL",
+            one,
+            two,
+        ),
+        (
+            "DELETE FROM vault_sources WHERE id = $1 AND $2::uuid IS NOT NULL",
+            source,
+            item,
+        ),
+    ] {
+        sqlx::query(sql)
+            .bind(first)
+            .bind(second)
+            .execute(pool)
+            .await
+            .unwrap();
+    }
+    let r = go_back(x, ada, backup).await.unwrap();
+    carry_out(x, ada, r.id).await.unwrap();
+    let after = everything(&x.db).await;
+    for (table, rows) in &before {
+        assert_eq!(rows, &after[table], "{table}");
+    }
+    let mut tx = x.db.scoped(ada).await.unwrap();
+    let done = restores(&mut tx).await.unwrap().remove(0);
+    assert_eq!((done.report["files"].changed, done.report["files"].back), (2, 0));
+    assert_eq!(
+        (
+            done.report["media_routes"].changed,
+            done.report["media_routes"].back
+        ),
+        (2, 0)
+    );
 }
