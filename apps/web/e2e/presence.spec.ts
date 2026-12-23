@@ -4892,6 +4892,9 @@ test("apis: connect one with a key of the vault, let it change things, and decid
   await add.getByRole("textbox", { name: /^Name/ }).fill("Garden");
   await add.getByRole("button", { name: "Check and connect" }).click();
   await expect(add).toHaveCount(0);
+  // The key was tried for real, at the address of the API.
+  expect(api.calls).toEqual(["GET /v1"]);
+  api.calls.length = 0;
 
   const row = region.getByRole("listitem").filter({ hasText: "Garden" }).first();
   await expect(row).toContainText(/Key kept in your vault, in\s*Garden/);
