@@ -6,6 +6,14 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Apps and skills
+- **The page of an app or a skill of the catalog opens again when the catalog is slow**: one more try, then the real reason with
+  **Try again**. "No longer available" is said only when the catalog says so.
+- **Pictures of the catalog show up**: your server asks for a few at a time and keeps them. One that is missing leaves a drawing instead of
+  a broken image.
+- **Authors are told of a decision.** When the public catalog accepts or refuses what you sent, a notification says so, with the
+  reason of a refusal.
+
 ### Connected APIs
 - **A word before the key.** Your assistant can now call APIs that want one, like Discord bots (`Bot`): it had no way to
   send it, and the API answered 401. The space after the word is added when it is missing, and the form shows what is sent.
@@ -17,13 +25,6 @@ its Conventional Commits.
   says where it goes and what it may do, and asks for the key when one is missing. Or read everything first.
 - **Requests for approval you can read**: each thing under its name, code as code, whole, and the name of your key.
 - **Used by**, on each item of the vault: the APIs, automations and other places that sign in with it.
-### Apps and skills
-- **The page of an app or a skill of the catalog opens again when the catalog is slow**: one more try, then the real reason with
-  **Try again**. "No longer available" is said only when the catalog says so.
-- **Pictures of the catalog show up**: your server asks for a few at a time and keeps them. One that is missing leaves a drawing instead of
-  a broken image.
-- **Authors are told of a decision.** When the public catalog accepts or refuses what you sent, a notification says so, with the
-  reason of a refusal.
 
 ### Phone app
 - **Try it without a server.** **Try the demo**, on the first screen, opens the app with fictional data: requests, steps,
