@@ -175,7 +175,7 @@ mod tests {
     #[test]
     fn words_are_found_in_every_script() {
         assert_eq!(split("Réunion à l’hôtel"), ["hotel", "reunion"]);
-        assert_eq!(split("メールを送信"), ["を送", "メー", "ルを", "送信", "ール"]);
+        assert_eq!(split("メールを送信"), ["を送", "メー", "ルを", "ール", "送信"]);
         assert_eq!(split("메일을 보내"), ["메일", "보내", "일을"]);
         assert_eq!(split("في التقويم"), ["تقويم"]);
         // The virama does not cut a word of Hindi.
