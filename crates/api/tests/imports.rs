@@ -370,7 +370,10 @@ async fn an_import_over_ssh_gives_a_restricted_key_and_stays_private() {
     let r: Value = serde_json::from_str(&body).unwrap();
     let id = r["id"].as_str().unwrap().to_owned();
     assert_eq!(r["path"], "~/.claude");
-    assert_eq!(r["command"], "tar -czf - '.claude'");
+    // The program itself and its libraries stay there; everything else comes.
+    let command = r["command"].as_str().unwrap();
+    assert!(command.starts_with("tar --exclude='node_modules' "), "{command}");
+    assert!(command.ends_with(" -czf - '.claude'"), "{command}");
     assert!(r["public_key"].as_str().unwrap().starts_with("ssh-ed25519 "));
     assert!(
         r["authorized_key"]
