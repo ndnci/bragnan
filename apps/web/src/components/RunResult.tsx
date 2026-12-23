@@ -212,7 +212,11 @@ export function RunResult({
   return (
     <>
       {narrow ? speech : beside && speech && createPortal(speech, beside)}
-      {helped && !quiet && !aside && beside && createPortal(<HelperCorona runId={runId} busy={!done} />, beside)}
+      {helped &&
+        !quiet &&
+        !aside &&
+        beside &&
+        createPortal(<HelperCorona runId={runId} busy={!done} />, beside)}
       {overhead &&
         !quiet &&
         !aside &&

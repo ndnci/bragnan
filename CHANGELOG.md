@@ -6,6 +6,13 @@ its Conventional Commits.
 
 ## Unreleased
 
+### On a phone
+- **The answer has the screen.** As soon as there is something to read, the sphere goes to the top corner, small, with what it is doing
+  beside it, and the top of the answer stays in sight while you scroll. In the browser of a phone and in the phone app.
+- What speech recognition does with your voice is said once, in a window, the first time you dictate, and no longer under the
+  message box each time. **My Bragnan → Voice** says it too.
+- What Bragnan says after an action starts a new paragraph while you watch it being written.
+
 ### Topics
 - **Bragnan learns from the topics you choose.** Move a request to another topic, or leave it where it is when another one is
   proposed: the next similar request goes to the right place. In **My Bragnan → Assistant**, see what it learned, remove

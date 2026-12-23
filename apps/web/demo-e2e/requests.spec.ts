@@ -317,7 +317,10 @@ test("on a phone the answer has the room: a small sphere in the corner, a head t
   await expect.poll(async () => (await orb.boundingBox())!.width).toBeLessThan(60);
   const ball = (await orb.boundingBox())!;
   const now = (await page.getByTestId("run-now").boundingBox())!;
-  const search = (await page.getByRole("button", { name: /^Search/ }).first().boundingBox())!;
+  const search = (await page
+    .getByRole("button", { name: /^Search/ })
+    .first()
+    .boundingBox())!;
   // From left to right: the sphere, what it says, the buttons.
   expect(ball.x).toBeLessThan(40);
   expect(now.x).toBeGreaterThanOrEqual(ball.x + ball.width);
