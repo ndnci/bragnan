@@ -148,7 +148,7 @@ pub trait Arbiter: Send + Sync {
     fn arbitrate<'a>(&'a self, question: &'a Question) -> BoxFuture<'a, Option<Verdict>>;
 }
 
-/// Topics found by similarity the arbiter is shown at most, beside the current one.
+/// Topics the arbiter is shown at most, beside the current one.
 pub const CONTENDERS: usize = 5;
 /// The person's last messages of each, and how much of them.
 const RECENT: i64 = 2;
@@ -185,12 +185,14 @@ pub fn apply_verdict(
     }
 }
 
-/// The current topic, those named in the message, and the best candidates.
+/// The current topic, those named in the message, and the best candidates. With `latest`, the places left go
+/// to the topics used last: by words alone, a topic is not found by a message in other words or another language.
 async fn contenders(
     tx: &mut Tx,
     current: Option<Uuid>,
     named: &[Uuid],
     scored: &[Candidate],
+    latest: bool,
 ) -> Result<Vec<Contender>, Error> {
     let mut ids: Vec<Uuid> = Vec::new();
     let found = scored.iter().take(CONTENDERS).map(|c| c.id);
@@ -202,6 +204,19 @@ async fn contenders(
         if !ids.contains(&id) {
             ids.push(id);
         }
+    }
+    if latest && ids.len() <= CONTENDERS {
+        let more: Vec<Uuid> = sqlx::query_scalar(
+            "SELECT id FROM contexts
+              WHERE user_id = app_user() AND merged_into IS NULL AND archived_at IS NULL AND NOT id = ANY($1)
+              ORDER BY last_active_at DESC, id LIMIT $2",
+        )
+        .bind(&ids)
+        .bind((CONTENDERS + 1 - ids.len()) as i64)
+        .fetch_all(&mut **tx)
+        .await
+        .map_err(db_err)?;
+        ids.extend(more);
     }
     let rows: Vec<(Uuid, String, Option<String>, Vec<String>)> = sqlx::query_as(
         "SELECT c.id, c.title, c.summary,
@@ -600,7 +615,7 @@ pub async fn route(
                         };
                         let question = Question {
                             message: input.text.clone(),
-                            contenders: contenders(tx, about, &named, &scored).await?,
+                            contenders: contenders(tx, about, &named, &scored, input.person).await?,
                             current: about,
                             last_answer,
                             asked_new: input.asked_new,
@@ -615,6 +630,12 @@ pub async fn route(
                             apply_verdict(verdict, &question.contenders, &scored)
                         {
                             (c, d, conf, ask) = (chosen, decision, score, false);
+                        } else if let (true, None, Some(on_screen)) = (input.person, method, current)
+                            && d != Decision::Mention
+                        {
+                            // No answer in time, and only words in common to judge by: "times" or "month" is no
+                            // reason to leave what the person is looking at.
+                            (c, d, conf, ask) = (Some(on_screen), Decision::Recent, 0.0, false);
                         }
                     }
                     ((c, d, conf, ask, scored.into_iter().take(3).collect()), true)

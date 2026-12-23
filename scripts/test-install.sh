@@ -253,10 +253,11 @@ tar -C "$tmp/release" -czf "$tmp/release/bragnan-deploy-$TAG.tar.gz" "bragnan-de
 check "a tarball with a wrong checksum is refused before anything changes" bash -c \
   "! '$dir/install.sh' update --bundle '$tmp/release/bragnan-deploy-$TAG.tar.gz' --sha256 0000 --yes >/dev/null 2>&1 && ! ls '$dir' | grep -q before-"
 count_before="$(find "$dir/backups" -name "*.sha256" | wc -l)"
-"$dir/install.sh" update --bundle "$tmp/release/bragnan-deploy-$TAG.tar.gz" --version "$TAG" --pull missing --yes >"$log" 2>&1
+"$dir/install.sh" update --bundle "$tmp/release/bragnan-deploy-$TAG.tar.gz" --version "$TAG" --pull missing --yes --count >"$log" 2>&1
 check "the changed file is replaced, the previous one kept" bash -c "grep -q 'changed in this release' '$dir/Caddyfile' && ls '$dir' | grep -q '^Caddyfile.before-'"
 check "a backup was taken" test "$(find "$dir/backups" -name "*.sha256" | wc -l)" -gt "$count_before"
 check "the web app answers after the update" curl -fsS -o /dev/null "$url/login"
+check "an update follows --count and --no-count too" grep -qx "BRAGNAN_INSTALL_COUNT=on" "$dir/.env"
 
 step "status"
 "$dir/install.sh" status >"$log" 2>&1 || true
