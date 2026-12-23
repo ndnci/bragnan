@@ -14,6 +14,9 @@ its Conventional Commits.
 - What speech recognition does with your voice is said once, in a window, the first time you dictate, and no longer under the
   message box each time. **My Bragnan → Voice** says it too.
 - What Bragnan says after an action starts a new paragraph while you watch it being written.
+- **The full screen of an answer can always be left.** On a phone, its buttons went away with the first lines of a long answer, and
+  the two arrows to its start and its end stopped in the middle of the text. The buttons stay at the top, below the
+  clock, and the arrows have a line of their own under the text.
 
 ### Topics
 - **Bragnan learns from the topics you choose.** Move a request to another topic, or leave it where it is when another one is

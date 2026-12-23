@@ -919,6 +919,10 @@ main:has(.answer-card) .hologram {
   margin-inline-start: 12px;
   transform: translateY(-40px);
 }
+/* A window that takes the whole screen of a phone: its title and its cross are under the clock, not behind. */
+.mantine-Modal-content[data-full-screen] .mantine-Modal-header {
+  padding-top: max(var(--mb-padding, 16px), env(safe-area-inset-top));
+}
 .answer-full .mantine-Modal-body {
   height: 100%;
   padding: 0;
@@ -929,14 +933,26 @@ main:has(.answer-card) .hologram {
   width: min(1100px, 100%);
   height: 100dvh;
   margin-inline: auto;
-  padding: 12px 12px 0;
+  /* Nothing under the clock of a phone, nor under its rounded corners. */
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+    env(safe-area-inset-bottom) max(12px, env(safe-area-inset-left));
 }
 .answer-page .run-steps {
   width: 100%;
 }
 .answer-page .run-answer {
   flex: 1;
-  --under: 40px;
+  --under: 24px;
+}
+/* A line of their own there, under the text: they cover none of it. */
+.answer-page .answer-ends {
+  position: static;
+  flex-direction: row;
+  align-self: center;
+  height: auto;
+  margin: 0;
+  padding: 6px 0 10px;
+  transform: none;
 }
 .answer-page .answer-text {
   font-size: 16px;
@@ -958,6 +974,19 @@ main:has(.answer-card) .hologram {
   }
   .run-answer .view-cards-foot {
     bottom: 12px;
+  }
+  /* Over the whole window, only the text scrolls: the way out stays at its top. */
+  .answer-page .answer-head {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 8px;
+  }
+  .answer-page .run-answer {
+    padding-top: 12px;
+    overflow-y: auto;
+    mask-image: linear-gradient(#000 calc(100% - 18px), transparent);
+  }
+  .answer-page .run-answer .view-cards-foot {
+    bottom: calc(18px - var(--under));
   }
   /* The page scrolls, not the card: they stay on screen as long as the card is. */
   .answer-card {
@@ -981,6 +1010,8 @@ main:has(.answer-card) .hologram {
     bottom: 0;
     flex-direction: column;
     justify-content: flex-end;
+    align-self: flex-end;
+    margin-inline: 0 12px;
     transform: translateY(-10px);
   }
 }
