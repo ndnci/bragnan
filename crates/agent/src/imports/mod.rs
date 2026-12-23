@@ -39,7 +39,7 @@ use zeroize::Zeroizing;
 
 use job::Job;
 pub use job::{Step, start};
-pub use scan::{Noted, Platform, Preview, Scan, SecretKind};
+pub use scan::{Noted, PLATFORMS, Platform, Preview, Scan, SecretKind};
 
 /// A preview is kept this long before it is cancelled and its files deleted.
 pub const PREVIEW_HOURS: i64 = 24;

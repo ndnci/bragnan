@@ -13,3 +13,7 @@ ALTER TABLE conversations ADD CONSTRAINT conversations_imported_from_check CHECK
     'zeroclaw', 'nullclaw', 'picoclaw', 'nanoclaw', 'open_webui', 'librechat',
     'lobehub', 'anythingllm', 'khoj', 'goose', 'jan', 'chatbox'
 ));
+ALTER TABLE agent_import_remotes DROP CONSTRAINT agent_import_remotes_folder_check;
+ALTER TABLE agent_import_remotes ADD CONSTRAINT agent_import_remotes_folder_check CHECK (folder IN (
+    'openclaw', 'hermes', 'claude_code', 'nanobot', 'zeroclaw', 'nullclaw', 'picoclaw', 'path'
+));
