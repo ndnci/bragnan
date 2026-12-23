@@ -2290,13 +2290,56 @@
       "help": "요청을 다른 주제로 이동하거나, Bragnan이 다른 주제를 제안할 때 현재 위치에 두면 다음 번에 비슷한 요청이 올바른 주제로 이동합니다.",
       "filingOff": "현재로서는 아무 변화가 없습니다. 요청이 자동으로 이동되지 않도록 선택했기 때문입니다."
     },
+    "files": {
+      "label": "Bragnan이 만드는 파일",
+      "help": "Bragnan이 만든 파일을 다른 폴더로 옮기고 비슷한 다른 파일도 그렇게 하면, Bragnan이 다음 파일부터 직접 그곳에 넣고 알려줍니다."
+    },
+    "tasks": {
+      "label": "Bragnan이 만드는 작업",
+      "help": "Bragnan이 만든 작업의 목록, 레이블 또는 우선순위를 바꾸고 비슷한 다른 작업도 그렇게 하면, 다음 작업부터 그렇게 만들어집니다."
+    },
+    "drafts": {
+      "label": "Bragnan이 쓰는 이메일 초안",
+      "help": "초안을 보내기 전에 고쳐 쓰면, Bragnan이 실제로 보낸 이메일과 비교하고 다음 초안을 쓰기 전에 차이점을 읽습니다. 며칠 동안 그 이메일을 찾다가 찾지 못하면 그만둡니다."
+    },
+    "approvals": {
+      "label": "항상 승인하는 것",
+      "help": "매번 같은 작업을 승인하면, Bragnan이 더 이상 묻지 않겠다고 제안합니다. 스스로 묻기를 그만두는 일은 없습니다."
+    },
+    "notifications": {
+      "label": "전혀 열어 보지 않는 메시지",
+      "help": "동일한 종류의 메시지를 열지 않고 삭제하면, Bragnan이 기기, 이메일 및 채팅으로 더 이상 보내지 않겠다고 제안합니다. 앱에는 그대로 남아 있으며, 승인하기 전까지는 아무것도 변경되지 않습니다."
+    },
+    "proposals": {
+      "title": "Bragnan이 이 수고를 덜어 드릴 수 있습니다",
+      "approval": "{count, plural, other {최근 요청 {count}건에서 “{name}”을(를) 승인했으며 거절한 적이 없습니다. 앞으로 묻지 않고 허용할까요?}}",
+      "allow": "앞으로 허용",
+      "ask": "계속 묻기",
+      "allowed": "Bragnan이 이에 대해 더 이상 묻지 않습니다. 되돌리려면: {place}.",
+      "notification": "{count, plural, other {“{name}” 메시지 {count}개를 연속으로 열지 않고 삭제했습니다. 앱 밖으로 그만 보낼까요?}}",
+      "stop": "그만 보내기",
+      "send": "계속 보내기",
+      "stopped": "이제 이 메시지들은 앱에만 남습니다. 되돌리려면: {place}."
+    },
     "learned": {
       "title": "Bragnan이 학습한 내용",
+      "none": "아직 없습니다. 위에 나열된 항목을 수정하면 여기에 표시됩니다.",
       "goes": "\"{title}\"(으)로 이동",
       "not": "\"{title}\"(으)로 이동하지 않음",
       "notNew": "별도의 주제로 이동하지 않음",
+      "top": "파일의 최상위로 이동",
+      "list": "목록: “{title}”",
+      "noList": "목록 없음",
+      "labels": "레이블: {names}",
+      "noLabels": "레이블 없음",
+      "priority": "우선순위: {name}",
+      "draft": "보내기 전에 고쳐 씀",
+      "both": "두 텍스트 비교",
+      "written": "Bragnan이 쓴 내용",
+      "sent": "내가 보낸 내용",
       "forget": "이 수정 사항 잊기",
       "forgetAll": "모두 잊기",
+      "forgetAllConfirm": "{count, plural, other {Bragnan이 수정 사항 {count}개를 잊습니다. 수정한 내용은 그대로 유지됩니다.}}",
       "more": "{count}개 모두 보기"
     }
   },
@@ -10533,6 +10576,7 @@
       "files_purge": "휴지통 비우기",
       "files_scan": "파일 바이러스 검사",
       "github_push_drafts": "GitHub 답변 준비 중",
+      "habits_draft": "이메일 초안과 보낸 이메일 비교",
       "installs_count": "설치 집계",
       "learning_reflect": "요청에서 학습",
       "learning_review": "검토할 항목 선택",

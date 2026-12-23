@@ -2290,13 +2290,56 @@
       "help": "Siirrät pyynnön toiseen aiheeseen tai jätät sen paikoilleen, kun Bragnan ehdottaa toista: seuraavalla kerralla samankaltainen pyyntö menee oikeaan aiheeseen.",
       "filingOff": "Tämä ei muuta mitään toistaiseksi: olet valinnut, ettei pyyntöjä siirretä koskaan itsestään."
     },
+    "files": {
+      "label": "Tiedostot, jotka se luo",
+      "help": "Laitat Bragnanin tekemän tiedoston toiseen kansioon: kun teet saman toiselle vastaavalle, Bragnan laittaa seuraavat sinne itse ja kertoo siitä."
+    },
+    "tasks": {
+      "label": "Tehtävät, jotka se luo",
+      "help": "Muutat Bragnanin luoman tehtävän listaa, tunnisteita tai prioriteettia: kun teet saman toiselle vastaavalle, seuraavat luodaan samalla tavalla."
+    },
+    "drafts": {
+      "label": "Sähköpostiluonnokset, jotka se kirjoittaa",
+      "help": "Kirjoitat luonnoksen uudelleen ennen lähettämistä: Bragnan vertaa sitä lähettämääsi sähköpostiin ja lukee eron ennen seuraavan kirjoittamista. Se etsii sitä sähköpostia muutaman päivän, ja lopettaa sitten etsimisen."
+    },
+    "approvals": {
+      "label": "Mitä aina hyväksyn",
+      "help": "Hyväksyt saman toimenpiteen joka kerta: Bragnan ehdottaa, ettei se enää kysy. Se ei koskaan lakkaa kysymästä itsestään."
+    },
+    "notifications": {
+      "label": "Viestit, joita en koskaan avaa",
+      "help": "Poistat samanlaisia viestejä avaamatta niitä: Bragnan ehdottaa, ettei se enää lähetä niitä laitteillesi, sähköpostitse eikä keskusteluihisi. Ne jäävät sovellukseen, eikä mikään muutu ennen kuin sanot kyllä."
+    },
+    "proposals": {
+      "title": "Bragnan voi säästää sinulta tämän",
+      "approval": "{count, plural, one {Hyväksyit “{name}” {count} pyynnössä viime aikoina etkä koskaan kieltäytynyt. Sallitaanko se kysymättä?} other {Hyväksyit “{name}” {count} pyynnöissä viime aikoina etkä koskaan kieltäytynyt. Sallitaanko se kysymättä?}}",
+      "allow": "Salli se tästä lähtien",
+      "ask": "Kysy minulta edelleen",
+      "allowed": "Bragnan ei enää kysy sitä. Voit perua tämän täällä: {place}.",
+      "notification": "{count, plural, one {Poistit {count} viestin “{name}” avaamatta sitä. Lopetetaanko niiden lähettäminen sovelluksen ulkopuolelle?} other {Poistit {count} viestiä “{name}” peräkkäin avaamatta niitä. Lopetetaanko niiden lähettäminen sovelluksen ulkopuolelle?}}",
+      "stop": "Lopeta niiden lähettäminen",
+      "send": "Lähetä niitä edelleen",
+      "stopped": "Nämä viestit jäävät nyt sovellukseen. Voit perua tämän täällä: {place}."
+    },
     "learned": {
       "title": "Mitä Bragnan on oppinut",
+      "none": "Ei vielä mitään. Kun korjaat jotain yllä lueteltua, näet sen täällä.",
       "goes": "Kuuluu aiheeseen “{title}”",
       "not": "ei aiheeseen “{title}”",
       "notNew": "ei erilliseen aiheeseen",
+      "top": "Menee Tiedostojen ylimmälle tasolle",
+      "list": "Lista: “{title}”",
+      "noList": "Ilman listaa",
+      "labels": "Tunnisteet: {names}",
+      "noLabels": "Ilman tunnisteita",
+      "priority": "Prioriteetti: {name}",
+      "draft": "Kirjoitettu uudelleen ennen lähettämistä",
+      "both": "Vertaa kahta tekstiä",
+      "written": "Mitä Bragnan kirjoitti",
+      "sent": "Mitä lähetit",
       "forget": "Unohda tämä korjaus",
       "forgetAll": "Unohda kaikki",
+      "forgetAllConfirm": "{count, plural, one {Bragnan unohtaa tämän korjauksen. Korjaamasi pysyy ennallaan.} other {Bragnan unohtaa nämä {count} korjausta. Korjaamasi pysyy ennallaan.}}",
       "more": "Näytä kaikki {count}"
     }
   },
@@ -10533,6 +10576,7 @@
       "files_purge": "Tyhjennetään roskakori",
       "files_scan": "Tiedoston virustarkistus",
       "github_push_drafts": "Valmistellaan vastauksia GitHubissa",
+      "habits_draft": "Sähköpostiluonnoksen vertaaminen lähetettyyn",
       "installs_count": "Asennusten määrä",
       "learning_reflect": "Oppiminen pyynnöstä",
       "learning_review": "Valitaan, mitä tarkastellaan",
