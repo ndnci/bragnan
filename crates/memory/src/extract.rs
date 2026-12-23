@@ -186,6 +186,24 @@ fn html_to_text(html: &[u8]) -> Result<String, ExtractError> {
         .map_err(|e| ExtractError::Unreadable(e.to_string()))
 }
 
+/// A piece of a page as Markdown: its emphasis, its lists, its links and its blocks of code.
+pub fn html_markdown(html: &str) -> Result<String, ExtractError> {
+    // The converter keeps the lines of a block of code and drops what says that it is one.
+    let mut marked = String::with_capacity(html.len() + 64);
+    let mut rest = html;
+    while let Some(at) = rest.to_ascii_lowercase().find("<pre") {
+        let Some(end) = rest[at..].to_ascii_lowercase().find("</pre>") else { break };
+        let block = &rest[at..at + end + "</pre>".len()];
+        marked.push_str(&rest[..at]);
+        marked.push_str("<p>```</p>");
+        marked.push_str(block);
+        marked.push_str("<p>```</p>");
+        rest = &rest[at + block.len()..];
+    }
+    marked.push_str(rest);
+    html_to_text(marked.as_bytes())
+}
+
 pub fn extract(kind: Kind, bytes: &[u8]) -> Result<Extracted, ExtractError> {
     if bytes.len() > MAX_INPUT_BYTES {
         return Err(ExtractError::TooLarge);
@@ -356,6 +374,16 @@ mod tests {
         );
         assert!(out.text.contains("See you at 8."));
         assert_eq!(out.metadata["to"][0], "me@example.org");
+    }
+
+    #[test]
+    fn a_piece_of_a_page_keeps_its_shape() {
+        let md =
+            html_markdown("<p>Use <b>this</b>:</p><pre><code>let a = 1;\n  a</code></pre><ul><li>one</li></ul>")
+                .unwrap();
+        assert!(md.contains("**this**"), "{md}");
+        assert!(md.contains("```\n\nlet a = 1;\n  a\n\n```") || md.contains("```\nlet a = 1;\n  a\n```"), "{md}");
+        assert!(md.contains("* one"), "{md}");
     }
 
     #[test]
