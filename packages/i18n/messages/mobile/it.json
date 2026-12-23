@@ -64,6 +64,11 @@
     "voiceMode": "Parla con Bragnan",
     "mic": "Detta",
     "voicePrivacy": "Il riconoscimento vocale di questo telefono può inviare ciò che dici ad Apple o a Google. Per tenere la tua voce a casa, scegli la voce della tua istanza nelle impostazioni.",
+    "voiceFirst": {
+      "title": "Prima di parlare",
+      "goOn": "Ho capito, ascolta",
+      "instance": "Usa la voce della tua istanza"
+    },
     "voiceFailed": "Il riconoscimento vocale non ha risposto. Riprova o scegli un’altra voce nelle impostazioni.",
     "cameraDenied": "Consenti la fotocamera per scattare una foto."
   },

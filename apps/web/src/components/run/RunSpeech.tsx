@@ -1,10 +1,10 @@
 "use client";
 
-import { ActionIcon, Button, Tooltip } from "@mantine/core";
+import { ActionIcon, Button, Tooltip, UnstyledButton } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconBrowser, IconPlayerPause, IconPlayerPlay, IconRefresh, IconRoute } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useClearModelChoice, useModelChoice, usePauseRun, useResumeRun, useRunBrowser } from "@/lib/api";
 import { useGuide } from "@/lib/guide";
 import { CHOICE_RUN_ERRORS } from "@/lib/modelChoice";
@@ -29,6 +29,7 @@ export function RunSpeech({
   stages,
   runId,
   inline,
+  aside,
   onLive,
   onRetry,
   asking,
@@ -36,6 +37,8 @@ export function RunSpeech({
   view: RunView;
   stages: readonly Stage[];
   runId: string;
+  /** One line beside the small sphere, on a phone where the answer is read: only what needs more is in the page. */
+  aside: boolean;
   /** In the page, under the sphere: on a narrow screen, where beside it there is no room. */
   inline: boolean;
   onLive: (reason?: string) => void;
@@ -46,6 +49,7 @@ export function RunSpeech({
 }) {
   const t = useTranslations("run");
   const label = useTranslations("presence.speech")("label");
+  const waiting = useTranslations("inbox")("approvalsTitle");
   const pending = view.approvals.filter((a) => a.status === "pending");
   const approval = pending[0];
   // Those asked at the same time make one question.
@@ -57,34 +61,71 @@ export function RunSpeech({
       : approval || view.phase === "paused" || view.phase === "waiting_user" || view.trouble
         ? "warn"
         : "accent";
+  if (aside && !approval)
+    return (
+      <div
+        role="status"
+        aria-live="polite"
+        aria-label={label}
+        className="speech-low"
+        data-tone={tone}
+        data-testid="run-speech"
+      >
+        <Now
+          view={view}
+          stages={stages}
+          runId={runId}
+          onLive={onLive}
+          onRetry={onRetry}
+          asking={asking}
+          line="speech-line"
+        />
+      </div>
+    );
   return (
-    <div
-      role="status"
-      aria-live="polite"
-      aria-label={label}
-      className="speech"
-      data-tone={tone}
-      data-tall={approval ? "" : undefined}
-      data-inline={inline || undefined}
-      data-testid="run-speech"
-    >
-      {approval ? (
-        <ApprovalCard
-          key={approval.batchId}
-          asked={[approval, ...others]}
-          onLive={approval.tool === "browser_handover" ? () => onLive(approval.summary) : undefined}
-        >
-          {later > 0 && <span className="text-[11px] text-muted">{t("say.more", { count: later })}</span>}
-        </ApprovalCard>
-      ) : (
-        <>
-          <Now view={view} stages={stages} runId={runId} onLive={onLive} onRetry={onRetry} asking={asking} />
-          {view.context && (
-            <TopicNote key={`${runId}-${view.context.id}`} filed={view.context} runId={runId} />
-          )}
-        </>
+    <>
+      {/* The question itself is read aloud from its card. */}
+      {aside && (
+        <p aria-hidden="true" className="speech-line m-0 flex items-center text-start">
+          <span className="speech-words">{waiting}</span>
+        </p>
       )}
-    </div>
+      <div
+        role="status"
+        aria-live="polite"
+        aria-label={label}
+        className="speech"
+        data-apart={aside || undefined}
+        data-tone={tone}
+        data-tall={approval ? "" : undefined}
+        data-inline={inline || undefined}
+        data-testid="run-speech"
+      >
+        {approval ? (
+          <ApprovalCard
+            key={approval.batchId}
+            asked={[approval, ...others]}
+            onLive={approval.tool === "browser_handover" ? () => onLive(approval.summary) : undefined}
+          >
+            {later > 0 && <span className="text-[11px] text-muted">{t("say.more", { count: later })}</span>}
+          </ApprovalCard>
+        ) : (
+          <>
+            <Now
+              view={view}
+              stages={stages}
+              runId={runId}
+              onLive={onLive}
+              onRetry={onRetry}
+              asking={asking}
+            />
+            {view.context && (
+              <TopicNote key={`${runId}-${view.context.id}`} filed={view.context} runId={runId} />
+            )}
+          </>
+        )}
+      </div>
+    </>
   );
 }
 
@@ -115,6 +156,7 @@ function Now({
   onLive,
   onRetry,
   asking,
+  line = "",
 }: {
   view: RunView;
   stages: readonly Stage[];
@@ -122,6 +164,8 @@ function Now({
   onLive: (reason?: string) => void;
   onRetry: () => void;
   asking: boolean;
+  /** The class of the line with the sentence, when it has a place of its own. */
+  line?: string;
 }) {
   const t = useTranslations("run");
   const title = useToolTitle();
@@ -208,13 +252,17 @@ function Now({
   const hasButtons = (phase === "paused" && !view.stopped?.limit) || browsing || (done && guide !== null);
   return (
     <>
-      <div className="flex items-center gap-2">
-        <p
-          className="m-0 line-clamp-3 min-w-0 flex-1 text-start text-[13.5px] leading-snug"
-          data-testid="run-now"
-        >
-          {text}
-        </p>
+      <div className={`flex items-center gap-2 ${line}`}>
+        {line ? (
+          <Words text={text} />
+        ) : (
+          <p
+            className="m-0 line-clamp-3 min-w-0 flex-1 text-start text-[13.5px] leading-snug"
+            data-testid="run-now"
+          >
+            {text}
+          </p>
+        )}
         {canPause && (
           <Tooltip label={t("pause")}>
             <ActionIcon
@@ -234,6 +282,44 @@ function Now({
       {(phase === "queued" || phase === "running") && !view.cancelRequested && <SlowNote runId={runId} />}
       {hasButtons && <div className="mt-2.5 flex flex-wrap items-center gap-2">{buttons}</div>}
     </>
+  );
+}
+
+/** Two lines beside the small sphere; when they are not enough, a press shows all of them. */
+function Words({ text }: { text: string }) {
+  /** The words shown whole: others that follow are short again. */
+  const [whole, setWhole] = useState<string | null>(null);
+  const [cut, setCut] = useState(false);
+  const ref = useRef<HTMLSpanElement>(null);
+  const open = whole === text;
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || open) return;
+    const seen = new ResizeObserver(() => setCut(el.scrollHeight > el.clientHeight + 1));
+    seen.observe(el);
+    return () => seen.disconnect();
+  }, [text, open, cut]);
+  const words = (
+    <span ref={ref} className="speech-words" data-whole={open || undefined}>
+      {text}
+    </span>
+  );
+  if (!cut)
+    return (
+      <p className="m-0 min-w-0 text-start" data-testid="run-now">
+        {words}
+      </p>
+    );
+  return (
+    <UnstyledButton
+      aria-expanded={open}
+      onClick={() => setWhole(open ? null : text)}
+      onBlur={() => setWhole(null)}
+      className="min-w-0 text-start"
+      data-testid="run-now"
+    >
+      {words}
+    </UnstyledButton>
   );
 }
 

@@ -64,6 +64,11 @@
     "voiceMode": "Snakk med Bragnan",
     "mic": "Dikter",
     "voicePrivacy": "Talegjenkjenningen på denne telefonen kan sende det du sier, til Apple eller Google. Vil du at stemmen din skal bli hjemme, velg stemmen til instansen din i innstillingene.",
+    "voiceFirst": {
+      "title": "Før du snakker",
+      "goOn": "Forstått, begynn å lytte",
+      "instance": "Bruk stemmen til instansen din"
+    },
     "voiceFailed": "Talegjenkjenningen svarte ikke. Prøv igjen, eller velg en annen stemme i innstillingene.",
     "cameraDenied": "Tillat kameraet for å ta et bilde."
   },

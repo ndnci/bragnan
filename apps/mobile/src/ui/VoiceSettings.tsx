@@ -18,6 +18,7 @@ export function VoiceSettings() {
   const t = useTranslations("settings");
   const tc = useTranslations("common");
   const tv = useTranslations("shared.voice");
+  const chat = useTranslations("chat");
   const theme = useTheme();
   const api = useApi();
   const { instance } = useApp();
@@ -38,10 +39,15 @@ export function VoiceSettings() {
   });
   const save = useMutation({
     mutationFn: (change: Partial<Settings>) => {
-      const { local_available: _, ...current } = voice.data!;
+      const { local_available: _, system_told: __, ...current } = voice.data!;
       return unwrap(api.PUT("/api/v1/voice/settings", { body: { ...current, ...change } }));
     },
-    onSuccess: () => void qc.invalidateQueries({ queryKey: key }),
+    onSuccess: () =>
+      Promise.all([
+        qc.invalidateQueries({ queryKey: key }),
+        // What the home screen listens with.
+        qc.invalidateQueries({ queryKey: ["voice", instance?.id] }),
+      ]),
   });
   /** `provider`, until it is said which one. */
   const [asked, setAsked] = useState(false);
@@ -62,7 +68,7 @@ export function VoiceSettings() {
     setAsked(true);
   };
   const hint = {
-    system: null,
+    system: chat("voicePrivacy"),
     local: tv("localHint"),
     provider: providers.data?.length === 0 ? tv("providerMissing") : tv("providerHint"),
   };

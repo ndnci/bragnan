@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
-import { transcribeAudio, useVoiceSettings } from "@/lib/api";
+import { transcribeAudio, useSetVoiceSettings, useTellSystemVoice, useVoiceSettings } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import {
   canMeterRecognition,
@@ -60,6 +60,16 @@ export interface Voice {
   /** The microphone's level, read by the waves at each frame; null when it cannot be read. */
   meter: RefObject<Meter | null>;
   start: (how: Listening) => void;
+  /**
+   * What the browser's recognition does with what is said, to read before the first time: `null` when there
+   * is nothing to read. Going on starts listening, with the browser or with the server.
+   */
+  toRead: {
+    /** Whether this server can listen instead. */
+    server: boolean;
+    goOn: (mode: "system" | "local") => void;
+    leave: () => void;
+  } | null;
   /** Stops listening and keeps what was said. */
   finish: () => void;
   /** Stops and drops what was said. */
@@ -80,6 +90,10 @@ export function useVoice(locale: string, onHeard: (said: string) => void): Voice
   const setPresence = useUi((s) => s.setPresence);
   const settings = useVoiceSettings();
   const mode = settings.data?.mode ?? "system";
+  const told = settings.data?.system_told ?? false;
+  const [asked, setAsked] = useState<Listening | null>(null);
+  const tell = useTellSystemVoice();
+  const change = useSetVoiceSettings();
 
   const session = useRef(0);
   const active = useRef(false);
@@ -125,7 +139,6 @@ export function useVoice(locale: string, onHeard: (said: string) => void): Voice
     (id: number, { pauses }: Listening) => {
       const Ctor = speechRecognitionCtor();
       if (!Ctor) return end(id, null, t("micUnsupported"));
-      setNote(t("micPrivacy"));
       const rec = new Ctor();
       rec.lang = locale;
       rec.interimResults = true;
@@ -225,8 +238,8 @@ export function useVoice(locale: string, onHeard: (said: string) => void): Voice
     [end, locale, setPresence, t, tc],
   );
 
-  const start = useCallback(
-    (how: Listening) => {
+  const begin = useCallback(
+    (how: Listening, by: typeof mode) => {
       if (active.current) return;
       finishing.current = false;
       // Speaking over the assistant stops it.
@@ -235,11 +248,37 @@ export function useVoice(locale: string, onHeard: (said: string) => void): Voice
       const id = ++session.current;
       setNote(null);
       setPhase("starting");
-      if (mode === "system") listenWithBrowser(id, how);
+      if (by === "system") listenWithBrowser(id, how);
       else void listenWithServer(id, how);
     },
-    [listenWithBrowser, listenWithServer, mode],
+    [listenWithBrowser, listenWithServer],
   );
+
+  const start = useCallback(
+    (how: Listening) => {
+      if (active.current) return;
+      if (mode === "system" && !told && speechRecognitionCtor()) {
+        setNote(null);
+        setAsked(how);
+      } else begin(how, mode);
+    },
+    [begin, mode, told],
+  );
+
+  const goOn = (by: "system" | "local") => {
+    const how = asked;
+    setAsked(null);
+    if (!how) return;
+    // Listening starts in the click itself: a browser gives its microphone to nothing else.
+    begin(how, by);
+    // Not kept because the server did not answer: it is said again next time.
+    if (by === "system") tell.mutate();
+    else if (settings.data)
+      change.mutate(
+        { ...settings.data, mode: "local", provider_id: null, stt_model: null, tts_model: null, voice: null },
+        { onError: (e) => setNote(errorMessage(e, tc)) },
+      );
+  };
 
   const cancel = useCallback(() => {
     const [rec, r] = [recognition.current, recording.current];
@@ -272,5 +311,10 @@ export function useVoice(locale: string, onHeard: (said: string) => void): Voice
     [release],
   );
 
-  return { phase, interim, note, meter, start, finish, cancel };
+  const toRead = asked && {
+    server: settings.data?.local_available ?? false,
+    goOn,
+    leave: () => setAsked(null),
+  };
+  return { phase, interim, note, meter, start, toRead, finish, cancel };
 }

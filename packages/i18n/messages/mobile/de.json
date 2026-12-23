@@ -64,6 +64,11 @@
     "voiceMode": "Mit Bragnan sprechen",
     "mic": "Diktieren",
     "voicePrivacy": "Die Spracherkennung dieses Telefons kann das Gesagte an Apple oder Google senden. Damit deine Stimme bei dir bleibt, wähle in den Einstellungen die Stimme deiner Instanz.",
+    "voiceFirst": {
+      "title": "Bevor du sprichst",
+      "goOn": "Verstanden, zuhören",
+      "instance": "Stimme deiner Instanz verwenden"
+    },
     "voiceFailed": "Die Spracherkennung hat nicht geantwortet. Versuche es erneut oder wähle in den Einstellungen eine andere Stimme.",
     "cameraDenied": "Erlaube die Kamera, um ein Foto aufzunehmen."
   },

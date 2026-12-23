@@ -287,3 +287,10 @@
     transform: translateY(-50%);
   }
 }
+.corona-count[data-alone] {
+  position: static;
+  display: block;
+  flex-shrink: 0;
+  max-width: 100%;
+  transform: none;
+}

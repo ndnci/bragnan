@@ -652,6 +652,7 @@ pub fn router(state: AppState) -> Router {
             "/voice/settings",
             get(routes::voice::get_settings).put(routes::voice::set_settings),
         )
+        .route("/voice/system-told", post(routes::voice::tell_system))
         .route("/voice/speak", post(routes::voice::speak))
         .route("/voice/local", get(routes::voice::local))
         .route(

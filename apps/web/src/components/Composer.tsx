@@ -44,12 +44,14 @@ import {
   type Draft,
   type DraftItem,
 } from "@bragnan/client/draft";
+import { useCssSize } from "@/lib/cssSize";
 import { keepMessage, keptMessage } from "@/lib/fileDrafts";
 import { NO_OPTIONS, type RequestOptions } from "@bragnan/client/requestLimits";
 import type { Private } from "@/lib/requestLimits";
 import { speaker, useSpeaking } from "@/lib/speaker";
 import { useUi } from "@/lib/store";
 import { Attachments } from "./composer/Attachments";
+import { BrowserVoice } from "./composer/BrowserVoice";
 import { useHold } from "./composer/useHold";
 import { LiveWords } from "./composer/LiveWords";
 import { useVoice } from "./composer/useVoice";
@@ -411,20 +413,7 @@ export function Composer({
         : null;
 
   // Toasts and the demo's note stay above the composer on narrow screens (globals.css).
-  const bar = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = bar.current;
-    if (!el) return;
-    const root = document.documentElement;
-    const observer = new ResizeObserver(() =>
-      root.style.setProperty("--composer-height", `${el.offsetHeight}px`),
-    );
-    observer.observe(el);
-    return () => {
-      observer.disconnect();
-      root.style.removeProperty("--composer-height");
-    };
-  }, []);
+  const bar = useCssSize("--composer-height", "offsetHeight");
 
   return (
     <div
@@ -463,6 +452,7 @@ export function Composer({
           )}
         </div>
       )}
+      <BrowserVoice toRead={voice.toRead} />
       {above}
       <form
         onSubmit={submit}

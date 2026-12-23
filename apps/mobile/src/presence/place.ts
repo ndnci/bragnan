@@ -34,10 +34,26 @@ const roomOf = (s: Screen) => Math.max(0, s.height - s.top - s.composer);
 /** Whether there is only room for the sphere, as above an open keyboard: nothing is projected. */
 export const isTight = (s: Screen) => roomOf(s) < TIGHT;
 
-/** `offering`: more than a greeting is under the sphere at rest, which leaves it the room. */
-export function placesOf(s: Screen, talking: boolean, projecting: boolean, offering = false): Places {
+/** While an answer is read: a small sphere at the start of a line of its own, all the rest for the words. */
+export const ASIDE = { size: 44, edge: 16, line: 56 };
+
+/**
+ * `offering`: more than a greeting is under the sphere at rest, which leaves it the room. `reading`: there is
+ * an answer to read, and `rtl` says which side the start of a line is.
+ */
+export function placesOf(
+  s: Screen,
+  talking: boolean,
+  projecting: boolean,
+  { offering = false, reading = false, rtl = false } = {},
+): Places {
   const middle = s.width / 2;
   const room = roomOf(s);
+  if (talking && reading) {
+    const from = ASIDE.edge + ASIDE.size / 2;
+    const orb = square(rtl ? s.width - from : from, s.top + (ASIDE.line - ASIDE.size) / 2, ASIDE.size);
+    return { orb, hologram: null, words: s.top + ASIDE.line };
+  }
   if (!talking) {
     const size = Math.max(72, Math.min(s.width * 0.62, room * (offering ? 0.28 : 0.48), 340));
     // A little above the middle: the greeting is under it.

@@ -9,6 +9,7 @@ import { useCallback, useEffect, useRef, useState, type ComponentRef } from "rea
 import {
   Animated,
   Easing,
+  I18nManager,
   Keyboard,
   ScrollView,
   StyleSheet,
@@ -45,13 +46,13 @@ import { forget } from "@/attach";
 import { useCards, useInboxCount, useInFront, type Opened } from "@/board";
 import { useChoices } from "@/phone";
 import { Orb } from "@/presence/Orb";
-import { isTight, placesOf } from "@/presence/place";
+import { ASIDE, isTight, placesOf } from "@/presence/place";
 import { Sky } from "@/presence/Sky";
 import { useStill } from "@/presence/still";
 import { useProjected } from "@/presence/useProjected";
 import { say, stopSpeaking, useSpeaking } from "@/speaker";
 import { useApi, useApp } from "@/state";
-import { AnswerCard } from "@/ui/AnswerCard";
+import { AnswerCard, AnswerHead } from "@/ui/AnswerCard";
 import { ApprovalCard } from "@/ui/ApprovalCard";
 import { ApiProposal } from "@/ui/ApiProposal";
 import { Composer } from "@/ui/composer/Composer";
@@ -65,7 +66,9 @@ import { PrivateChip, PrivateStart, type Private } from "@/ui/PrivateTalk";
 import { TopicNote } from "@/ui/TopicNote";
 import { AboveKeyboard, Button, Note } from "@/ui/kit";
 import { RequestPill, TopicChip } from "@/ui/RequestCards";
-import { RunNow } from "@/ui/run/RunNow";
+import { RunDone, RunNow } from "@/ui/run/RunNow";
+import { Asked } from "@/ui/run/Bubble";
+import { RunSteps } from "@/ui/run/RunSteps";
 import { Sheet } from "@/ui/Sheet";
 import { Bone, Waiting } from "@/ui/Skeleton";
 import { useTheme } from "@/ui/theme";
@@ -103,6 +106,8 @@ const asking = (text: string): Message => ({ ...emptyMessage, text });
 
 /** Requests of a topic shown when its card is opened; the others are in the web app. */
 const SHOWN = 10;
+/** A request in the conversation: what was asked, the head of its answer, the answer, and its end. */
+const PARTS = 4;
 /** What stays free under the last answer. */
 const BELOW = 14;
 
@@ -133,6 +138,8 @@ export default function Chat() {
   const question = useRef({ y: 0, held: false });
   /** The height the conversation is seen in: the last question has room to come to the top. */
   const [seenIn, setSeenIn] = useState(0);
+  /** The height of that question, over its answer. */
+  const [askedIn, setAskedIn] = useState(0);
   const land = () => {
     if (question.current.held) scroll.current?.scrollTo({ y: question.current.y, animated: false });
   };
@@ -162,6 +169,30 @@ export default function Chat() {
     queryFn: () => unwrap(api.GET("/api/v1/voice/settings")),
   });
   const mode = settings.data?.mode ?? "system";
+  /** They read what the phone's recognition does, or chose the instance's voice instead. */
+  const listenWith = (by: "system" | "local") => {
+    voice.toRead?.goOn(by);
+    const s = settings.data;
+    const kept =
+      by === "system"
+        ? unwrap(api.POST("/api/v1/voice/system-told"))
+        : s &&
+          unwrap(
+            api.PUT("/api/v1/voice/settings", {
+              body: {
+                mode: "local",
+                rate: s.rate,
+                speak_replies: s.speak_replies,
+                conversation: s.conversation,
+              },
+            }),
+          );
+    // Not kept (offline): it is said again the next time.
+    void kept?.then(
+      (now) => qc.setQueryData(["voice", instance?.id], now),
+      () => undefined,
+    );
+  };
 
   useEffect(() => {
     const all = follows.current;
@@ -352,7 +383,7 @@ export default function Chat() {
     setMessage(whole);
     if (handsFree.current) void send(whole);
   };
-  const voice = useVoice(mode, session, heard);
+  const voice = useVoice(mode, settings.data?.system_told ?? false, session, heard);
   const speaking = useSpeaking();
   const talk = (conversation: boolean) => {
     handsFree.current = conversation;
@@ -401,11 +432,22 @@ export default function Chat() {
   const [room, setRoom] = useState(0);
   const window = useWindowDimensions();
   const insets = useSafeAreaInsets();
-  // The way out of the demo is above the sphere.
-  const top = insets.top + (demo ? LEAVE_HEIGHT : 0);
-  const screen = { width: window.width, height: room || window.height * 0.8, top, composer: 0 };
-  const action = useProjected(last?.view, wished && !isTight(screen), projection);
-  const places = placesOf(screen, turns.length > 0, action !== undefined, !!demo);
+  const under = insets.top + (demo ? LEAVE_HEIGHT : 0);
+  const screen = { width: window.width, height: room || window.height * 0.8, top: under, composer: 0 };
+  // From its first words the answer needs the screen: the sphere is a small one, on the line of what it says.
+  const reading = !!last?.view.text;
+  const action = useProjected(last?.view, wished && !reading && !isTight(screen), projection);
+  /** The way out of the demo: the sphere is beside it once they talk, under it at rest and with a hologram. */
+  const [leaveWidth, setLeaveWidth] = useState(0);
+  const beside =
+    reading || (turns.length > 0 && !action && window.width / 2 + 60 < window.width - 12 - leaveWidth);
+  const top = beside ? insets.top : under;
+  const aside = { top: top + (ASIDE.line - 40) / 2, end: demo ? leaveWidth + 24 : ASIDE.edge };
+  const places = placesOf({ ...screen, top }, turns.length > 0, action !== undefined, {
+    offering: !!demo,
+    reading,
+    rtl: I18nManager.isRTL,
+  });
   const words = useGlide(places.words);
   const waiting = useInboxCount().data?.pending_approvals ?? 0;
 
@@ -427,7 +469,7 @@ export default function Chat() {
   }, [first]);
 
   /** What a request is doing; one that waits at a limit says so itself, with the ways on. */
-  const now = ({ runId, view }: Turn) =>
+  const now = ({ runId, view }: Turn, line = false) =>
     !isTerminal(view.phase) &&
     !(view.phase === "paused" && view.limit) && (
       <RunNow
@@ -436,6 +478,7 @@ export default function Chat() {
         view={view}
         stages={stagesOf(view, subjectOf)}
         stopping={stopping === runId}
+        line={line}
         onError={(e) => setError(said(e))}
       />
     );
@@ -457,127 +500,152 @@ export default function Chat() {
         <View style={styles.fill} onLayout={(e) => setRoom(e.nativeEvent.layout.height)}>
           <Animated.View style={{ height: words }} />
           {/* Under the sphere, as it says it. */}
-          {last && busy && <View style={styles.now}>{now(last)}</View>}
-          <ScrollView
-            ref={scroll}
-            contentContainerStyle={styles.list}
-            keyboardShouldPersistTaps="handled"
-            onLayout={(e) => {
-              setSeenIn(e.nativeEvent.layout.height);
-              land();
-            }}
-            onContentSizeChange={land}
-            onScrollBeginDrag={() => (question.current.held = false)}
-          >
-            {turns.length === 0 && (
-              <View style={styles.rest}>
-                {me.data ? (
-                  <Text
-                    accessibilityRole="header"
-                    textBreakStrategy="balanced"
-                    lineBreakStrategyIOS="push-out"
-                    style={[styles.hello, { color: theme.text }]}
-                  >
-                    {name ? t("hello", { name }) : ts("presence.greeting")}
-                  </Text>
-                ) : me.isError ? (
-                  <>
-                    <Text accessibilityRole="alert" style={[styles.away, { color: theme.text }]}>
-                      {me.error instanceof ApiError && me.error.status > 0
-                        ? tc("error")
-                        : tc("offline", { host: instance?.name ?? "" })}
+          {last && busy && (
+            <View style={reading ? [styles.line, aside] : styles.now}>{now(last, reading)}</View>
+          )}
+          {reading && last?.view.phase === "succeeded" && (
+            <View style={[styles.line, aside]}>
+              <RunDone view={last.view} />
+            </View>
+          )}
+          <View style={[styles.page, reading && styles.read]}>
+            <ScrollView
+              ref={scroll}
+              contentContainerStyle={styles.list}
+              keyboardShouldPersistTaps="handled"
+              onLayout={(e) => {
+                setSeenIn(e.nativeEvent.layout.height);
+                land();
+              }}
+              onContentSizeChange={land}
+              onScrollBeginDrag={() => (question.current.held = false)}
+              // The head of each answer, and its end, which takes the head away with it.
+              stickyHeaderIndices={turns.flatMap((_, i) => [i * PARTS + 1, i * PARTS + 3])}
+            >
+              {turns.length === 0 && (
+                <View style={styles.rest}>
+                  {me.data ? (
+                    <Text
+                      accessibilityRole="header"
+                      textBreakStrategy="balanced"
+                      lineBreakStrategyIOS="push-out"
+                      style={[styles.hello, { color: theme.text }]}
+                    >
+                      {name ? t("hello", { name }) : ts("presence.greeting")}
                     </Text>
+                  ) : me.isError ? (
+                    <>
+                      <Text accessibilityRole="alert" style={[styles.away, { color: theme.text }]}>
+                        {me.error instanceof ApiError && me.error.status > 0
+                          ? tc("error")
+                          : tc("offline", { host: instance?.name ?? "" })}
+                      </Text>
+                      <Button
+                        small
+                        kind="plain"
+                        label={tc("retry")}
+                        busy={me.isFetching}
+                        onPress={() => void qc.invalidateQueries()}
+                      />
+                    </>
+                  ) : (
+                    <Waiting>
+                      <View style={styles.rest}>
+                        <Bone width="68%" height={26} round={13} />
+                      </View>
+                    </Waiting>
+                  )}
+                  {waiting > 0 && (
                     <Button
                       small
                       kind="plain"
-                      label={tc("retry")}
-                      busy={me.isFetching}
-                      onPress={() => void qc.invalidateQueries()}
+                      label={tp("approvals", { count: waiting })}
+                      onPress={() => router.navigate("/inbox")}
                     />
-                  </>
-                ) : (
-                  <Waiting>
-                    <View style={styles.rest}>
-                      <Bone width="68%" height={26} round={13} />
-                    </View>
-                  </Waiting>
-                )}
-                {waiting > 0 && (
-                  <Button
-                    small
-                    kind="plain"
-                    label={tp("approvals", { count: waiting })}
-                    onPress={() => router.navigate("/inbox")}
-                  />
-                )}
-                {demo && <DemoRequests requests={demo.requests} onAsk={(text) => void send(asking(text))} />}
-              </View>
-            )}
-            {turns.map((turn) => (
-              <View
-                key={turn.runId}
-                style={[styles.turn, turn === last && { minHeight: seenIn - BELOW }]}
-                onLayout={(e) => {
-                  if (turn !== last) return;
-                  question.current.y = e.nativeEvent.layout.y;
-                  land();
-                }}
-              >
-                <Text style={[styles.mine, { backgroundColor: theme.accent, color: theme.accentText }]}>
-                  {turn.text || turn.files?.join(", ")}
-                </Text>
-                {!!turn.text && !!turn.files?.length && (
-                  <Text numberOfLines={2} style={[styles.files, { color: theme.muted }]}>
-                    {turn.files.join(", ")}
-                  </Text>
-                )}
-                {turn.loading ? (
-                  <Waiting>
-                    <View style={styles.coming}>
-                      <Bone width="92%" />
-                      <Bone width="70%" />
-                    </View>
-                  </Waiting>
-                ) : (
-                  <AnswerCard
-                    id={turn.runId}
-                    view={turn.view}
-                    stages={stagesOf(turn.view, subjectOf)}
-                    ask={(answer) => void send(asking(answer), true)}
-                    asking={sending || busy}
-                  />
-                )}
-                {turn.view.steps.some((s) => s.tool === "delegate") && (
-                  <Helpers runId={turn.runId} busy={!isTerminal(turn.view.phase)} />
-                )}
-                {approvalBatches(turn.view.approvals).map((asked) => (
-                  <ApprovalCard key={asked[0].id} asked={asked} />
-                ))}
-                {turn.view.steps
-                  .filter((s) => s.tool === "api_connect" && s.status === "succeeded" && s.subject)
-                  .map((s) => (
-                    <ApiProposal key={s.id} id={s.subject?.id ?? ""} />
+                  )}
+                  {demo && (
+                    <DemoRequests requests={demo.requests} onAsk={(text) => void send(asking(text))} />
+                  )}
+                </View>
+              )}
+              {turns.flatMap((turn) => [
+                <View
+                  key={`${turn.runId}-asked`}
+                  style={styles.asked}
+                  onLayout={(e) => {
+                    if (turn !== last) return;
+                    question.current.y = e.nativeEvent.layout.y;
+                    setAskedIn(e.nativeEvent.layout.height);
+                    land();
+                  }}
+                >
+                  <Asked>{turn.text || turn.files?.join(", ")}</Asked>
+                  {!!turn.text && !!turn.files?.length && (
+                    <Text numberOfLines={2} style={[styles.files, { color: theme.muted }]}>
+                      {turn.files.join(", ")}
+                    </Text>
+                  )}
+                  {!(isTerminal(turn.view.phase) && turn.view.text) && !turn.loading && (
+                    <RunSteps stages={stagesOf(turn.view, subjectOf)} steps={turn.view.steps} />
+                  )}
+                </View>,
+                // One view, whatever is in it: the scroll view counts them.
+                <View key={`${turn.runId}-head`}>
+                  <AnswerHead view={turn.view} />
+                </View>,
+                <View
+                  key={`${turn.runId}-answer`}
+                  style={[styles.turn, turn === last && { minHeight: seenIn - BELOW - askedIn }]}
+                >
+                  {turn.loading ? (
+                    <Waiting>
+                      <View style={styles.coming}>
+                        <Bone width="92%" />
+                        <Bone width="70%" />
+                      </View>
+                    </Waiting>
+                  ) : (
+                    <AnswerCard
+                      id={turn.runId}
+                      view={turn.view}
+                      stages={stagesOf(turn.view, subjectOf)}
+                      ask={(answer) => void send(asking(answer), true)}
+                      asking={sending || busy}
+                    />
+                  )}
+                  {turn.view.steps.some((s) => s.tool === "delegate") && (
+                    <Helpers runId={turn.runId} busy={!isTerminal(turn.view.phase)} />
+                  )}
+                  {approvalBatches(turn.view.approvals).map((asked) => (
+                    <ApprovalCard key={asked[0].id} asked={asked} />
                   ))}
-                {turn.view.phase === "paused" && turn.view.limit && (
-                  <AtLimit runId={turn.runId} limit={turn.view.limit} />
-                )}
-                {/* The last one is stopped where the person writes. */}
-                {turn !== last && !isTerminal(turn.view.phase) && (
-                  <View style={styles.status}>
-                    {now(turn)}
-                    <Button small kind="plain" label={t("stop")} onPress={() => stop(turn.runId)} />
-                  </View>
-                )}
-                {turn.view.filed && (
-                  <TopicNote runId={turn.runId} filed={turn.view.filed} onMoved={setHeld} />
-                )}
-                {turn.view.phase === "failed" && !turn.loading && (
-                  <Note tone="danger">{t("failed", { error: turn.view.error ?? "" })}</Note>
-                )}
-                {turn.view.phase === "cancelled" && <Note>{t("cancelled")}</Note>}
-              </View>
-            ))}
-          </ScrollView>
+                  {turn.view.steps
+                    .filter((s) => s.tool === "api_connect" && s.status === "succeeded" && s.subject)
+                    .map((s) => (
+                      <ApiProposal key={s.id} id={s.subject?.id ?? ""} />
+                    ))}
+                  {turn.view.phase === "paused" && turn.view.limit && (
+                    <AtLimit runId={turn.runId} limit={turn.view.limit} />
+                  )}
+                  {/* The last one is stopped where the person writes. */}
+                  {turn !== last && !isTerminal(turn.view.phase) && (
+                    <View style={styles.status}>
+                      {now(turn)}
+                      <Button small kind="plain" label={t("stop")} onPress={() => stop(turn.runId)} />
+                    </View>
+                  )}
+                  {turn.view.filed && (
+                    <TopicNote runId={turn.runId} filed={turn.view.filed} onMoved={setHeld} />
+                  )}
+                  {turn.view.phase === "failed" && !turn.loading && (
+                    <Note tone="danger">{t("failed", { error: turn.view.error ?? "" })}</Note>
+                  )}
+                  {turn.view.phase === "cancelled" && <Note>{t("cancelled")}</Note>}
+                </View>,
+                <View key={`${turn.runId}-end`} />,
+              ])}
+            </ScrollView>
+          </View>
         </View>
 
         <View style={styles.foot}>
@@ -630,8 +698,25 @@ export default function Chat() {
         busy={busy}
         onTouch={touched}
       />
+      <Sheet
+        open={voice.toRead !== null}
+        title={t("voiceFirst.title")}
+        close={tc("cancel")}
+        onClose={() => voice.toRead?.leave()}
+      >
+        <View style={styles.first}>
+          <Text style={[styles.told, { color: theme.text }]}>{t("voicePrivacy")}</Text>
+          <Button label={t("voiceFirst.goOn")} onPress={() => listenWith("system")} />
+          {settings.data?.local_available && (
+            <Button kind="plain" label={t("voiceFirst.instance")} onPress={() => listenWith("local")} />
+          )}
+        </View>
+      </Sheet>
       {demo && (
-        <View style={[styles.leave, { top: insets.top + 6 }]}>
+        <View
+          style={[styles.leave, { top: insets.top }]}
+          onLayout={(e) => setLeaveWidth(e.nativeEvent.layout.width)}
+        >
           <LeaveDemo />
         </View>
       )}
@@ -670,27 +755,30 @@ function useGlide(to: number): Animated.Value {
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
-  list: { paddingHorizontal: 16, paddingBottom: BELOW, gap: 16 },
+  // What scrolls away goes under the round corners of the head that stays. Around the scroll view: on itself, Android
+  // gives that head no height.
+  page: { flex: 1, marginHorizontal: 16 },
+  read: { overflow: "hidden", borderTopLeftRadius: 14, borderTopRightRadius: 14 },
+  list: { paddingBottom: BELOW },
   rest: { alignItems: "center", gap: 14 },
-  leave: { position: "absolute", end: 12 },
+  leave: { position: "absolute", end: 12, height: ASIDE.line, justifyContent: "center" },
+  first: { gap: 12 },
+  told: { fontSize: 15.5, lineHeight: 22 },
   away: { fontSize: 17, lineHeight: 25, textAlign: "center" },
   hello: { fontSize: 27, lineHeight: 34, fontWeight: "600", letterSpacing: -0.6, textAlign: "center" },
-  turn: { gap: 8 },
+  asked: { gap: 8, paddingBottom: 8 },
+  turn: { gap: 8, paddingBottom: 16 },
   coming: { gap: 9, paddingVertical: 8 },
-  mine: {
-    alignSelf: "flex-end",
-    borderRadius: 20,
-    borderBottomEndRadius: 6,
-    overflow: "hidden",
-    paddingHorizontal: 14,
-    paddingVertical: 9,
-    fontSize: 16,
-    lineHeight: 22,
-    maxWidth: "85%",
-  },
   files: { alignSelf: "flex-end", maxWidth: "85%", fontSize: 13, lineHeight: 18 },
   answers: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   now: { paddingHorizontal: 16, paddingBottom: 12 },
+  // Beside the small sphere.
+  line: {
+    position: "absolute",
+    // Over the answer once all of a long sentence is shown.
+    zIndex: 1,
+    start: ASIDE.edge + ASIDE.size + 14,
+  },
   status: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 8 },
   foot: { paddingHorizontal: 12, paddingBottom: 10, paddingTop: 4, gap: 8 },
   // What goes with the next message, on as many lines as a narrow phone needs.

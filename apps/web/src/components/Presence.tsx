@@ -156,6 +156,11 @@ export function Presence({ opening }: { opening?: string }) {
   const [uploading, setUploading] = useState<number | null>(null);
   const [running, setRunning] = useState(false);
   const onPhase = useCallback((terminal: boolean) => setRunning(!terminal), []);
+  // On a phone the answer needs the screen: from its first words, the sphere is a small one beside the
+  // buttons of the header, and what it says is on the same line.
+  const phone = useMediaQuery("(max-width: 639px)", false, { getInitialValueInEffect: false });
+  const [reading, setReading] = useState(false);
+  const aside = phone && reading && !menuOpen;
   // The sphere shows when an answer is being read aloud.
   const speaking = useSpeaking();
   useEffect(() => {
@@ -467,7 +472,7 @@ export function Presence({ opening }: { opening?: string }) {
           // It sits on the composer (the composer's own top padding is a fade, hence the overlap):
           // centred, a short reply left a wide gap above the composer.
           run
-            ? "h-dvh justify-end pb-[calc(var(--composer-height,150px)+var(--note-room,0px)-4px)] pt-[76px] max-sm:pt-[64px]"
+            ? `h-dvh ${aside ? "justify-start" : "justify-end"} pb-[calc(var(--composer-height,150px)+var(--note-room,0px)-4px)] pt-[76px] max-sm:pt-[64px]`
             : "min-h-dvh justify-center pb-[calc(var(--composer-height,150px)+var(--note-room,0px)+10px)] pt-[80px] max-sm:pt-[64px]"
         }`}
       >
@@ -480,11 +485,15 @@ export function Presence({ opening }: { opening?: string }) {
         <div
           ref={area}
           data-sky
-          className={`relative grid aspect-square shrink-0 place-items-center [container-type:inline-size] ${
+          className={`grid aspect-square shrink-0 place-items-center [container-type:inline-size] ${
+            aside ? "sphere-aside" : "relative"
+          } ${
             // The open menu needs the full circle: the reply makes room for it.
-            run && !menuOpen
-              ? "w-[min(220px,40vw,26dvh)] max-sm:w-[min(150px,18dvh)] max-sm:[:has(>.hologram)+&]:w-[min(116px,14dvh)] sm:[@media(max-height:760px)]:[:has(>.hologram)+&]:w-[20dvh]"
-              : OPEN_SIZE
+            aside
+              ? ""
+              : run && !menuOpen
+                ? "w-[min(220px,40vw,26dvh)] max-sm:w-[min(150px,18dvh)] max-sm:[:has(>.hologram)+&]:w-[min(116px,14dvh)] sm:[@media(max-height:760px)]:[:has(>.hologram)+&]:w-[20dvh]"
+                : OPEN_SIZE
           }`}
         >
           <div className="relative z-[2] grid aspect-square w-[61%] place-items-center">
@@ -514,6 +523,8 @@ export function Presence({ opening }: { opening?: string }) {
             question={run.question}
             files={run.files}
             onPhase={onPhase}
+            onReading={setReading}
+            aside={aside}
             speak={run.fresh}
             beside={beside}
             overhead={overhead}

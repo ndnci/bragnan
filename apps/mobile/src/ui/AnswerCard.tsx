@@ -1,7 +1,8 @@
 /**
  * The answer of a request, in its card (ADR-0092). While it works its steps are above; once it is
  * over they are at the top of the card, shown or put away as the person last chose, here or on the
- * web: the choice is kept with the account.
+ * web: the choice is kept with the account. The card is in two parts, one under the other: its head stays at
+ * the top of the screen while the rest is read.
  */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { StyleSheet, Text, View } from "react-native";
@@ -15,6 +16,36 @@ import { Markdown } from "./Markdown";
 import { RunSteps } from "./run/RunSteps";
 import type { PhoneStage } from "./run/stageWords";
 import { useTheme } from "./theme";
+
+const over = (view: RunView) => isTerminal(view.phase) && view.text !== "";
+const stepped = (view: RunView) => view.steps.length > 0 || view.plan.length > 0;
+
+/** The top of the card, with the way to its steps; nothing until there is an answer. */
+export function AnswerHead({ view }: { view: RunView }) {
+  const t = useTranslations("answer");
+  const theme = useTheme();
+  const [open, setOpen] = useStepsOpen();
+  if (view.text === "") return null;
+  return (
+    <View
+      style={[
+        styles.head,
+        { backgroundColor: theme.surface, borderColor: theme.line, borderBottomColor: theme.line },
+      ]}
+    >
+      <Text style={[styles.title, { color: theme.muted }]}>{t("title")}</Text>
+      {over(view) && stepped(view) && (
+        <Button
+          kind="plain"
+          small
+          label={t(open ? "hideSteps" : "showSteps")}
+          expanded={open}
+          onPress={() => setOpen(!open)}
+        />
+      )}
+    </View>
+  );
+}
 
 export function AnswerCard({
   id,
@@ -31,30 +62,14 @@ export function AnswerCard({
   ask: (text: string) => void;
   asking: boolean;
 }) {
-  const t = useTranslations("answer");
-  const theme = useTheme();
-  const [open, setOpen] = useStepsOpen();
+  const [open] = useStepsOpen();
   const { text, steps } = view;
   const done = isTerminal(view.phase);
-  const hasSteps = done && (steps.length > 0 || view.plan.length > 0);
-  const row = <RunSteps stages={stages} steps={steps} />;
   return (
     <>
-      {!(done && text) && row}
       {text !== "" && (
-        <Card>
-          {hasSteps && (
-            <View style={styles.head}>
-              <Text style={[styles.title, { color: theme.muted }]}>{t("title")}</Text>
-              <Button
-                kind="plain"
-                label={t(open ? "hideSteps" : "showSteps")}
-                expanded={open}
-                onPress={() => setOpen(!open)}
-              />
-            </View>
-          )}
-          {hasSteps && open && row}
+        <Card style={styles.body}>
+          {over(view) && stepped(view) && open && <RunSteps stages={stages} steps={steps} />}
           <AnswerValues id={id} ask={ask} asking={asking}>
             <Markdown source={text} writing={!done} />
           </AnswerValues>
@@ -94,6 +109,19 @@ function useStepsOpen(): [boolean, (open: boolean) => void] {
 }
 
 const styles = StyleSheet.create({
-  head: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8 },
+  head: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 8,
+    minHeight: 44,
+    paddingHorizontal: 14,
+    paddingVertical: 5,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderTopStartRadius: 14,
+    borderTopEndRadius: 14,
+  },
+  // Over the line of the head: between two views, a phone may leave a gap thinner than a point.
+  body: { marginTop: -1, borderTopWidth: 0, borderTopStartRadius: 0, borderTopEndRadius: 0 },
   title: { fontSize: 13, flexShrink: 1 },
 });

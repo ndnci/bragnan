@@ -5149,6 +5149,15 @@ export function useSetVoiceSettings() {
   });
 }
 
+/** They read what their browser's recognition does with what they say: it is not said again. */
+export function useTellSystemVoice() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => unwrap(api.POST("/api/v1/voice/system-told")),
+    onSuccess: (s) => qc.setQueryData(voiceKeys.settings, s),
+  });
+}
+
 /** The instance's voice service; checked again every few seconds while a model downloads. */
 export function useLocalVoice(enabled = true) {
   return useQuery({

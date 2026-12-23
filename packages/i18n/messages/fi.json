@@ -132,7 +132,13 @@
     "drop": "Pudota tiedostot liittääksesi ne",
     "mic": "Äänisyöttö: napsauta tai pidä painettuna puhuessasi",
     "micUnsupported": "Tämä selain ei tue äänisyötettä.",
-    "micPrivacy": "Selaimen puheentunnistus saattaa lähettää ääntä selaimen toimittajan palveluun. Käytä paikallista ääntä Oma Bragnan -osiossa täyden yksityisyyden takaamiseksi.",
+    "browserVoice": {
+      "title": "Ennen sanelua",
+      "kept": "Näet tämän vain kerran. Valinta on kohdassa Oma Bragnan, Ääni.",
+      "goOn": "Selvä, aloita kuuntelu",
+      "server": "Käytä tämän palvelimen ääntä",
+      "other": "Muut vaihtoehdot"
+    },
     "send": "Lähetä",
     "sendMore": "Muita tapoja lähettää",
     "sendApart": "Lähetä uutena aiheena",

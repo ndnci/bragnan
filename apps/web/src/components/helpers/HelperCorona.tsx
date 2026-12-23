@@ -38,6 +38,20 @@ export function HelperCorona({ runId, busy }: { runId: string; busy: boolean }) 
   );
 }
 
+/** Their number alone, in the page: beside the small sphere of a phone there is no room for flames. */
+export function HelperCount({ runId, busy }: { runId: string; busy: boolean }) {
+  const t = useTranslations("helpers");
+  const open = useUi((s) => s.openHelpers);
+  const { data } = useHelpers(runId, { limit: FLAMES }, busy);
+  if (!data || data.totals.all === 0) return null;
+  const { all, working } = data.totals;
+  return (
+    <UnstyledButton className="corona-count" data-alone="" onClick={() => open(runId)}>
+      {working > 0 ? t("working", { count: all, working }) : t("count", { count: all })}
+    </UnstyledButton>
+  );
+}
+
 function Flames({ helpers }: { helpers: readonly RequestHelper[] }) {
   return flames(helpers.length).map((flame, i) => {
     const helper = helpers[i]!;

@@ -4,7 +4,8 @@ Each person chooses, in **My Bragnan → Voice**, how the assistant hears and sp
 ADR-0031.
 
 - **Your browser** (the default): the browser's own speech recognition and voices. Free and
-  nothing to set up, but the browser may send audio to its vendor. The settings say so.
+  nothing to set up, but the browser may send audio to its vendor. A window says so the first
+  time you dictate, with "Use this server's voice" beside it, and the settings always do.
 - **This server**: the voice service described here. Audio stays on your machine.
 - **A model provider**: one of the person's providers that can transcribe or speak (OpenAI, an
   OpenAI-compatible server, Gemini, Mistral). The provider bills it, and voice use is not

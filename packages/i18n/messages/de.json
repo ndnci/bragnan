@@ -132,7 +132,13 @@
     "drop": "Dateien hier ablegen, um sie anzuhängen",
     "mic": "Spracheingabe: klicken oder gedrückt halten, während du sprichst",
     "micUnsupported": "Dieser Browser unterstützt keine Spracheingabe.",
-    "micPrivacy": "Die Spracherkennung des Browsers kann Audio an den Dienst des Browserherstellers senden. Nutze die lokale Stimme unter Mein Bragnan für volle Privatsphäre.",
+    "browserVoice": {
+      "title": "Bevor du diktierst",
+      "kept": "Du siehst das nur einmal. Die Auswahl findest du unter Mein Bragnan, Sprache.",
+      "goOn": "Verstanden, zuhören",
+      "server": "Stimme dieses Servers verwenden",
+      "other": "Andere Optionen"
+    },
     "send": "Senden",
     "sendMore": "Weitere Möglichkeiten zum Senden",
     "sendApart": "Als neues Thema senden",

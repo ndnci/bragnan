@@ -169,8 +169,12 @@ test("a long dictation keeps its last words in sight, and leaves the cursor afte
     Object.assign(window, { SpeechRecognition: Recognition, webkitSpeechRecognition: Recognition });
   });
   await open(page);
+  // The first time, what the browser does with it is read before it listens.
   await page.getByRole("button", { name: /^Voice input/ }).click();
   const live = page.getByTestId("voice-words");
+  await expect(page.getByTestId("browser-voice")).toContainText("may send what you say to its vendor");
+  await expect(live).toBeHidden();
+  await page.getByRole("button", { name: "Got it, listen" }).click();
   await expect(live).toContainText("word160");
   const fromEnd = () => live.evaluate((el) => el.scrollHeight - el.clientHeight - el.scrollTop);
   expect(await live.evaluate((el) => el.scrollHeight > el.clientHeight + 40)).toBe(true);
@@ -290,19 +294,51 @@ test("stopped before its end: the answers it offers, or going on from there", as
   await expect(ways.getByRole("button")).toHaveText(["Continue"]);
 });
 
-test("on a phone the sphere speaks in the page, and three steps fit", async ({ page }) => {
+test("on a phone the sphere speaks in the page while it works, and three steps fit", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 740 });
-  await ask(page, [...started, plan(many(5), 2), answer("Here is the plan. ".repeat(60)), succeeded]);
-  await expect(says(page)).toContainText("Done.");
-  await stepsToggle(page).click();
+  await ask(page, [...started, plan(many(5), 2), action("1", "web_search", "Search the web")]);
+  await expect(says(page)).toContainText("Search the web");
   await expect.poll(() => inSight(page)).toBe(3);
   const bubble = (await says(page).boundingBox())!;
   const row = (await steps(page).boundingBox())!;
-  const reply = (await page.getByTestId("agent-reply").boundingBox())!;
   expect(bubble.y + bubble.height).toBeLessThanOrEqual(row.y + 1);
-  expect(row.y + row.height).toBeLessThanOrEqual(reply.y + 1);
   await expect(page.getByTestId("run-now")).toHaveCSS("visibility", "visible");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+});
+
+test("on a phone the answer has the room: a small sphere in the corner, a head that stays", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 740 });
+  const long = Array.from({ length: 40 }, (_, i) => `Paragraph ${i + 1} of the answer.`).join("\n\n");
+  await ask(page, [...started, plan(many(5), 2), answer(long), succeeded]);
+  await expect(says(page)).toContainText("Done");
+  const orb = page.locator('[data-guide="sphere"]');
+  await expect.poll(async () => (await orb.boundingBox())!.width).toBeLessThan(60);
+  const ball = (await orb.boundingBox())!;
+  const now = (await page.getByTestId("run-now").boundingBox())!;
+  const search = (await page
+    .getByRole("button", { name: /^Search/ })
+    .first()
+    .boundingBox())!;
+  // From left to right: the sphere, what it says, the buttons.
+  expect(ball.x).toBeLessThan(40);
+  expect(now.x).toBeGreaterThanOrEqual(ball.x + ball.width);
+  expect(now.x + now.width).toBeLessThanOrEqual(search.x);
+  const card = page.getByTestId("answer-card");
+  expect((await card.locator(".answer-head").boundingBox())!.y).toBeGreaterThanOrEqual(ball.y + ball.height);
+
+  // The end of the answer is in sight, and its head still is.
+  await expect(card.getByText("Paragraph 40 of the answer.")).toBeInViewport();
+  await expect(card.getByRole("button", { name: "Full screen" })).toBeInViewport();
+  await stepsToggle(page).click();
+  await expect(stepsToggle(page)).toHaveAttribute("aria-expanded", "true");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+
+  // The menu still opens from it (a list at this width), and the sphere takes its room again.
+  await orb.click();
+  await expect(page.getByRole("menu", { name: "Main menu" })).toBeVisible();
+  await expect.poll(async () => (await orb.boundingBox())!.width).toBeGreaterThan(120);
 });
 
 test("see everything: the details of this request, at their own address", async ({ page }) => {

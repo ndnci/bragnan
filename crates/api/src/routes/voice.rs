@@ -14,7 +14,7 @@ use bragnan_agent::voice::{self, Engine, Settings};
 use bragnan_agent::voice_local::{self, Benchmark, LocalStatus};
 use bragnan_core::access::Capability;
 use bragnan_core::error::{Error, ErrorKind};
-use bragnan_db::{AuditEntry, audit, db_err};
+use bragnan_db::{AuditEntry, Tx, audit, db_err};
 use bragnan_identity::session::AuthContext;
 use serde::{Deserialize, Serialize};
 use serde_json::json;
@@ -32,13 +32,17 @@ pub struct VoiceSettingsDto {
     pub settings: Settings,
     /// Whether the instance's voice service is set up (the `local` mode).
     pub local_available: bool,
+    /// Whether this person read that the recognition of their browser or phone may send what they say to its
+    /// vendor (the `system` mode). It is said once, the first time they dictate.
+    pub system_told: bool,
 }
 
-fn dto(state: &AppState, settings: Settings) -> VoiceSettingsDto {
-    VoiceSettingsDto {
+async fn dto(state: &AppState, tx: &mut Tx, settings: Settings) -> Result<VoiceSettingsDto, Error> {
+    Ok(VoiceSettingsDto {
         settings,
         local_available: state.voice.is_some(),
-    }
+        system_told: voice::system_told(tx).await?,
+    })
 }
 
 #[utoipa::path(get, operation_id = "getVoiceSettings", path = "/api/v1/voice/settings", tag = "voice",
@@ -49,7 +53,23 @@ pub async fn get_settings(
 ) -> ApiResult<Json<VoiceSettingsDto>> {
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let s = voice::settings(&mut tx).await?;
-    Ok(Json(dto(&state, s)))
+    Ok(Json(dto(&state, &mut tx, s).await?))
+}
+
+/// They read what the recognition of their browser or phone does with what they say: it is not said again, on
+/// any device.
+#[utoipa::path(post, operation_id = "tellSystemVoice", path = "/api/v1/voice/system-told", tag = "voice",
+    responses((status = 200, body = VoiceSettingsDto)))]
+pub async fn tell_system(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+) -> ApiResult<Json<VoiceSettingsDto>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    voice::tell_system(&mut tx, ctx.scope()).await?;
+    let s = voice::settings(&mut tx).await?;
+    let out = dto(&state, &mut tx, s).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(out))
 }
 
 #[utoipa::path(put, operation_id = "setVoiceSettings", path = "/api/v1/voice/settings", tag = "voice",
@@ -65,8 +85,9 @@ pub async fn set_settings(
     }
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let s = voice::set(&mut tx, ctx.scope(), req).await?;
+    let out = dto(&state, &mut tx, s).await?;
     tx.commit().await.map_err(db_err)?;
-    Ok(Json(dto(&state, s)))
+    Ok(Json(out))
 }
 
 #[derive(Deserialize, IntoParams)]

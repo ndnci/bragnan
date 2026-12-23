@@ -33,8 +33,9 @@ remembers where things are. A button added to one box is added to the other, at 
 the phone and the web show the same steps, in the same state.
 
 **The phone hears by itself.** With the `system` voice, the app uses the speech recognition of iOS or Android
-(`expo-speech-recognition`), which may send what is said to Apple or Google: the app says so before the first use, as the web
-does for browsers. This amends the Voice section of ADR-0033, where only the keyboard's microphone dictated. Where the module is missing, as in Expo Go,
+(`expo-speech-recognition`), which may send what is said to Apple or Google: a window says so before the first use, as on the web
+for browsers, with the instance's own voice as the other choice. Each member reads it once (`voice_settings.system_told_at`); the voice
+settings say it too. This amends the Voice section of ADR-0033, where only the keyboard's microphone dictated. Where the module is missing, as in Expo Go,
 the keyboard is still what dictates.
 
 ## Consequences

@@ -6,7 +6,7 @@ import { useApp } from "@/state";
 import { Button } from "./kit";
 import { useTheme } from "./theme";
 
-/** The room the way out takes above the sphere. */
+/** The room the way out takes above the sphere at rest. */
 export const LEAVE_HEIGHT = 40;
 
 /** Back to the person's own instance, or to the screen that pairs this phone. */

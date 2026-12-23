@@ -689,6 +689,142 @@ main:has(.answer-card) .hologram {
   inset: -11px 0 0;
   clip-path: var(--cut-top);
 }
+/* Under the header, away from the small sphere: a card without an arrow. */
+.speech[data-apart]::before {
+  inset: 0;
+  clip-path: none;
+  border-radius: inherit;
+}
+/*
+ * On a phone, from the first words of an answer: the sphere is a small one in the corner across from
+ * the buttons of the header, what it says is between them, and all the screen under it is for reading. What needs more
+ * than a line (why it failed, buttons) is a card at the top of the page.
+ */
+.sphere-aside {
+  --aside: 64px;
+  position: fixed;
+  top: 4px;
+  inset-inline-start: 4px;
+  z-index: 3;
+  width: var(--aside);
+}
+/* A message of the sphere, as wide as its words. */
+.speech-line {
+  --bubble: color-mix(in srgb, var(--tone, var(--accent)) 8%, var(--surface));
+  position: fixed;
+  z-index: 3;
+  top: 16px;
+  inset-inline: 78px calc(var(--header-actions, 136px) + 24px);
+  width: fit-content;
+  min-height: 40px;
+  padding: 3px 14px;
+  border-radius: 20px;
+  background: var(--bubble);
+  filter: drop-shadow(0 4px 10px #00000026);
+}
+/* All of it is read under the sphere, over the page, until it is pressed again: its tail goes up. */
+.speech-line:has([data-whole]) {
+  z-index: 4;
+  top: 74px;
+  inset-inline: 24px 16px;
+  width: auto;
+  padding-block: 10px;
+  filter: drop-shadow(0 8px 24px #00000040);
+}
+.speech-words {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 13px;
+  line-height: 17px;
+}
+.speech-words[data-whole] {
+  -webkit-line-clamp: none;
+}
+/* The tail of a message, at the bottom of its right side (apps/mobile/src/ui/run/Bubble.tsx). */
+.speech-line::after,
+.run-question::after {
+  position: absolute;
+  bottom: 0;
+  width: 20px;
+  height: 18px;
+  background: inherit;
+  clip-path: path("M13 0c0 8 2 13.5 7 17.5-6 1-12.5 0-16.5-2.7L0 16.5V0Z");
+}
+.speech-line::after {
+  content: "";
+  inset-inline-start: -7px;
+}
+[dir="ltr"] .speech-line::after,
+[dir="rtl"] .run-question::after {
+  transform: scaleX(-1);
+}
+.speech-line:has([data-whole])::after {
+  top: 0;
+  bottom: auto;
+  transform: scale(-1);
+}
+[dir="rtl"] .speech-line:has([data-whole])::after {
+  transform: scaleY(-1);
+}
+/* What was asked, off the sky behind it. */
+.run-question {
+  padding: 5px 14px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+}
+/* On a phone, what was asked is a message the person sent, its tail on their side. */
+@media (max-width: 639px) {
+  .run-question {
+    position: relative;
+    align-self: flex-end;
+    max-width: 85%;
+    margin-inline-end: 7px;
+    padding: 8px 14px;
+    border-radius: 20px;
+    background: var(--accent);
+    color: var(--surface);
+    font-size: 15px;
+    line-height: 21px;
+    text-align: start;
+  }
+  .run-question::after {
+    content: "";
+    inset-inline-end: -7px;
+  }
+  .run-question + ul {
+    align-self: flex-end;
+  }
+}
+.speech-low {
+  --tone: var(--accent);
+  flex-shrink: 0;
+  max-width: 100%;
+}
+.speech-low[data-tone="danger"] {
+  --tone: var(--danger);
+}
+.speech-low[data-tone="warn"] {
+  --tone: var(--warn);
+}
+.speech-low:has(> :not(.speech-line)) {
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px 14px 12px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--tone) 9%, var(--surface));
+}
+.run-page > .speech-low {
+  margin-top: 0;
+}
+/* The card has its own space above what it holds. */
+.speech-low > :not(.speech-line):first-child,
+.speech-low > .speech-line + * {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
 @keyframes speech-in-place {
   from {
     opacity: 0;
@@ -809,7 +945,11 @@ main:has(.answer-card) .hologram {
 @media (max-width: 899px), (max-height: 700px) {
   .run-page {
     overflow-y: auto;
+    /* The fade is under a short answer, not over its last line. */
+    padding-bottom: 22px;
     mask-image: linear-gradient(#000 calc(100% - 22px), transparent);
+    /* What scrolls away goes under the round corners of the card. */
+    clip-path: inset(0 round 18px 18px 0 0);
   }
   .run-answer {
     flex-shrink: 0;
@@ -823,6 +963,18 @@ main:has(.answer-card) .hologram {
   .answer-card {
     flex-shrink: 0;
     overflow: clip;
+  }
+  /* Its name and its buttons stay at the top while it is read. */
+  .answer-card > .answer-head {
+    position: sticky;
+    z-index: 2;
+    top: 0;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .answer-card > .answer-steps,
+  .answer-card > .run-answer {
+    margin-top: 10px;
   }
   .answer-ends {
     position: sticky;

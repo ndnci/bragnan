@@ -37,6 +37,11 @@ export interface Voice {
   able: boolean;
   /** `pauses`: a silence ends it (a conversation); otherwise only the person does. */
   start: (how: { pauses: boolean }) => void;
+  /**
+   * What the phone's recognition does with what is said, to read before the first time: `null` when there is
+   * nothing to read. Going on listens, with the phone or with the instance.
+   */
+  toRead: { goOn: (by: "system" | "local") => void; leave: () => void } | null;
   /** Stops listening and keeps what was said. */
   finish: () => void;
   /** Stops and drops what was said. */
@@ -60,6 +65,8 @@ const drop = (file: File | null) => {
 /** `onEnd` gets what was said, or null when there is nothing. */
 export function useVoice(
   mode: string,
+  /** They read what the phone's recognition does with what they say. */
+  told: boolean,
   session: Session | undefined,
   onEnd: (said: string | null) => void,
 ): Voice {
@@ -95,7 +102,6 @@ export function useVoice(
   const withPhone = useCallback(
     async (id: number, pauses: boolean) => {
       const mine = () => id === turn.current;
-      setNote(t("voicePrivacy"));
       const r = await recognize(locale, pauses, {
         onStart: () => {
           if (mine()) setPhase("listening");
@@ -168,8 +174,9 @@ export function useVoice(
     [end, locale, recorder, t, ts],
   );
 
-  const start = useCallback(
-    ({ pauses }: { pauses: boolean }) => {
+  const [asked, setAsked] = useState<{ pauses: boolean } | null>(null);
+  const begin = useCallback(
+    ({ pauses }: { pauses: boolean }, by: string) => {
       if (busy.current || !session) return;
       // Speaking over the assistant stops it.
       stopSpeaking();
@@ -177,12 +184,32 @@ export function useVoice(
       const id = ++turn.current;
       setNote(null);
       setPhase("starting");
-      void (mode === "system" ? withPhone(id, pauses) : withInstance(id, pauses, session)).catch(() =>
+      void (by === "system" ? withPhone(id, pauses) : withInstance(id, pauses, session)).catch(() =>
         end(id, null, t("voiceFailed")),
       );
     },
-    [end, mode, session, t, withInstance, withPhone],
+    [end, session, t, withInstance, withPhone],
   );
+  const start = useCallback(
+    (how: { pauses: boolean }) => {
+      if (busy.current) return;
+      if (mode === "system" && !told) {
+        setNote(null);
+        setAsked(how);
+      } else begin(how, mode);
+    },
+    [begin, mode, told],
+  );
+  const toRead = asked && {
+    goOn: (by: "system" | "local") => {
+      setAsked(null);
+      begin(asked, by);
+    },
+    leave: () => {
+      setAsked(null);
+      latest.current(null);
+    },
+  };
 
   const cancel = useCallback(() => {
     const now = active.current;
@@ -206,5 +233,5 @@ export function useVoice(
   );
 
   const able = mode === "system" ? canRecognize() : !!session;
-  return { phase, interim, note, level, able, start, finish, cancel };
+  return { phase, interim, note, level, able, start, toRead, finish, cancel };
 }

@@ -64,6 +64,11 @@
     "voiceMode": "Puhu Bragnanin kanssa",
     "mic": "Sanele",
     "voicePrivacy": "Tämän puhelimen puheentunnistus voi lähettää puheesi Applelle tai Googlelle. Jos haluat pitää äänesi kotona, valitse asetuksista oman instanssisi ääni.",
+    "voiceFirst": {
+      "title": "Ennen kuin puhut",
+      "goOn": "Selvä, aloita kuuntelu",
+      "instance": "Käytä instanssisi ääntä"
+    },
     "voiceFailed": "Puheentunnistus ei vastannut. Yritä uudelleen tai valitse asetuksista toinen ääni.",
     "cameraDenied": "Salli kamera, jotta voit ottaa kuvan."
   },

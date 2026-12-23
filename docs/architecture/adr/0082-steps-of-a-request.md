@@ -24,6 +24,9 @@ nothing of the request itself.
   An approval, a pause, a browser to take over and a failure have their buttons there; the step it
   waits at takes the warning colour and breathes (still when motion is reduced). Beside the sphere
   on a wide screen, in the page on a narrow one, where it covers nothing.
+- **On a phone, from the first words of the answer, the answer has the screen**: the sphere is a small one in the top
+  corner, across from the buttons, and says what it does in one line beside it. Only what needs more (why it failed, a
+  question, buttons) is in the page. The head of the answer stays in sight while it is read. The same in the phone app.
 - **The answer is in the page**, without a box.
 - **See everything**, in the bar of the answer (ADR-0092), and each step open the details of this one request at `/requests/<id>/details`: the part of
   Activity about a run, with the question, its files, the topic, the memories used, the model and

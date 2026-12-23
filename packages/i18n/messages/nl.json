@@ -132,7 +132,13 @@
     "drop": "Sleep bestanden om ze bij te voegen",
     "mic": "Spraakinvoer: klik of houd ingedrukt terwijl je spreekt",
     "micUnsupported": "Spraakinvoer wordt niet ondersteund door deze browser.",
-    "micPrivacy": "Spraakherkenning in de browser kan audio naar de service van je browserleverancier sturen. Gebruik lokale spraak in Mijn Bragnan voor volledige privacy.",
+    "browserVoice": {
+      "title": "Voordat je dicteert",
+      "kept": "Je ziet dit maar één keer. De keuze staat in Mijn Bragnan, Spraak.",
+      "goOn": "Begrepen, luisteren",
+      "server": "De stem van deze server gebruiken",
+      "other": "Andere keuzes"
+    },
     "send": "Verzenden",
     "sendMore": "Andere manieren om te verzenden",
     "sendApart": "Verzenden als nieuw onderwerp",
