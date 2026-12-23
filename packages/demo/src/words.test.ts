@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseMarkdown } from "@bragnan/client";
 import { valueOf } from "@bragnan/client/formula";
-import { chartPoints, readView, startingScope } from "@bragnan/client/views";
+import { chartPoints, readView, startingScope, type CardsView } from "@bragnan/client/views";
 import { locales } from "@bragnan/i18n";
 import { describe, expect, it } from "vitest";
 import {
@@ -53,6 +53,20 @@ describe("the demo's requests in the page's language", () => {
       v?.state === "ready" && v.view.name === "chart" ? [v.view.data] : [],
     )[1]!;
     expect(chartPoints(bars, bars.series[0]!, scope)[1]).toEqual([1, 376]);
+  });
+
+  it.each(locales)("the quantities fill the document in %s", (locale) => {
+    const blocks = parseMarkdown(replyTo(texts(locale), "plants"));
+    const views = blocks.flatMap((b) => (b.kind === "code" ? [readView(b)] : []));
+    expect(views.map((v) => (v?.state === "ready" ? v.view.name : v))).toEqual(["cards", "document"]);
+    const [cards, document] = views.flatMap((v) => (v?.state === "ready" ? [v.view.data] : []));
+    const { items, total } = cards as CardsView;
+    const scope = Object.fromEntries(items.map((i) => [i.quantity!.name, i.quantity!.value]));
+    expect(valueOf(total!.value, scope)).toBeCloseTo(126.1);
+    // The document names each plant and counts what is left of the 3,000 euros.
+    const { text } = document as { text: string };
+    for (const item of items) expect(text).toContain(`| ${item.title} |`);
+    expect(text).toContain("{= 3000 - (");
   });
 
   it.each(locales)("the answer that moves is a scene in %s", (locale) => {

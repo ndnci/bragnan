@@ -6915,7 +6915,8 @@
       "garden": "Riassumi a che punto è il progetto del giardino.",
       "week": "Quali attività scadono questa settimana?",
       "budget": "Quanto costerà il viaggio a Lisbona, a seconda di chi viene?",
-      "orbits": "Mostrami come la Terra e la Luna si muovono attorno al Sole."
+      "orbits": "Mostrami come la Terra e la Luna si muovono attorno al Sole.",
+      "plants": "Di quante piante ha bisogno il giardino e quanto costeranno?"
     },
     "plan": {
       "recall": {
@@ -6961,6 +6962,24 @@
       "earth": "Terra",
       "moon": "Luna",
       "scale": "Le dimensioni e le distanze <b>non sono in scala</b>: con quelle reali, la Terra sarebbe troppo piccola per essere vista."
+    },
+    "plants": {
+      "intro": "Ecco abbastanza per le tre aiuole rialzate. Modifica quante di ciascuna: l'ordine qui sotto viene aggiornato e può essere salvato come PDF.",
+      "title": "Piante per le tre aiuole",
+      "lavender": "Lavanda",
+      "rosemary": "Rosmarino",
+      "thyme": "Timo serpillo",
+      "lavenderAbout": "Lungo il muro a sud, una ogni 40 cm.",
+      "rosemaryAbout": "Una all'angolo di ogni aiuola.",
+      "thymeAbout": "Copre il terreno, così c'è meno da sarchiare.",
+      "badge": "Poca acqua",
+      "order": "Ordine per Riverside Nursery",
+      "plant": "Pianta",
+      "many": "Quante",
+      "price": "Prezzo unitario",
+      "cost": "Costo",
+      "total": "Totale",
+      "left": "Rimane <b>{left}</b> del budget del giardino per la terrazza."
     },
     "offlineReply": "Modello di prova offline (nessun fornitore di IA collegato): ho ricevuto il tuo messaggio “{request}”. Collega un fornitore in Il mio Bragnan <arrow></arrow> Modelli per avere risposte vere.",
     "install": "Installa Bragnan",

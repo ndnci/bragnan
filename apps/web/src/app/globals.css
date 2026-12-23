@@ -477,6 +477,78 @@ main:has(.answer-card) .hologram {
   /* Light glass: the sky shows through, blurred, under a sheen from the upper left; the edge catches the light. */
   --glass: color-mix(in srgb, color-mix(in srgb, var(--tone) 12%, var(--surface)) 62%, transparent);
   --shine: #ffffff;
+  --edge:
+    inset 0 1px 0 color-mix(in srgb, var(--shine) 26%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, var(--tone) 22%, transparent);
+  /* The height its arrow points at. */
+  --at: 50%;
+  /*
+   * The card with its arrow on the left, or on top: the sides curve into it, and its tip is round. On the
+   * left it leaves a round end (one line) or a straight side (several): one drawing for each, laid
+   * together, and the second one shrinks to nothing where the side is not straight.
+   */
+  --flank: min(9px, var(--at) - 20px);
+  --cut: shape(
+    from 31px 0,
+    hline to calc(100% - 20px),
+    arc to 100% 20px of 20px cw,
+    vline to calc(100% - 20px),
+    arc to calc(100% - 20px) 100% of 20px cw,
+    hline to 31px,
+    arc to 11px calc(100% - 20px) of 20px cw,
+    vline to 20px,
+    arc to 31px 0 of 20px cw,
+    close,
+    move to 20px calc(var(--at) + 9px),
+    hline to 12.3px,
+    curve to 2.6px calc(var(--at) + 1.7px) with 11.2px calc(var(--at) + 6px) / 6.6px calc(var(--at) + 4.4px),
+    curve to 2.6px calc(var(--at) - 1.7px) with 0 var(--at),
+    curve to 12.3px calc(var(--at) - 9px) with 6.6px calc(var(--at) - 4.4px) / 11.2px calc(var(--at) - 6px),
+    hline to 20px,
+    close,
+    move to 20px calc(var(--at) + var(--flank)),
+    hline to 11px,
+    curve to 2.6px calc(var(--at) + 1.7px) with 11px calc(var(--at) + var(--flank) * 0.7) / 6.6px
+      calc(var(--at) + 4.4px),
+    curve to 2.6px calc(var(--at) - 1.7px) with 0 var(--at),
+    curve to 11px calc(var(--at) - var(--flank)) with 6.6px calc(var(--at) - 4.4px) / 11px
+      calc(var(--at) - var(--flank) * 0.7),
+    hline to 20px,
+    close
+  );
+  --cut-top: shape(
+    from 20px 11px,
+    hline to calc(50% - 9px),
+    curve to calc(50% - 1.7px) 2.6px with calc(50% - 6.4px) 11px / calc(50% - 4.4px) 6.6px,
+    curve to calc(50% + 1.7px) 2.6px with 50% 0,
+    curve to calc(50% + 9px) 11px with calc(50% + 4.4px) 6.6px / calc(50% + 6.4px) 11px,
+    hline to calc(100% - 20px),
+    arc to 100% 31px of 20px cw,
+    vline to calc(100% - 20px),
+    arc to calc(100% - 20px) 100% of 20px cw,
+    hline to 20px,
+    arc to 0 calc(100% - 20px) of 20px cw,
+    vline to 31px,
+    arc to 20px 11px of 20px cw,
+    close
+  );
+  box-shadow:
+    0 1px 2px #0000001f,
+    0 14px 40px -8px #0000004d;
+  color: var(--ink);
+  transform: translateY(-50%);
+  transform-origin: left center;
+  animation: speech-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/*
+ * The glass: the card and its arrow towards the sphere are one shape, so that the blur, the sheen and the
+ * colour go from one to the other. An arrow of its own never has quite the colour of its card.
+ */
+.speech::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 -11px;
   background:
     linear-gradient(
       135deg,
@@ -486,41 +558,25 @@ main:has(.answer-card) .hologram {
       color-mix(in srgb, var(--tone) 12%, transparent) 100%
     ),
     var(--glass);
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--shine) 26%, transparent),
-    inset 1px 0 0 color-mix(in srgb, var(--shine) 10%, transparent),
-    inset 0 -1px 0 color-mix(in srgb, var(--tone) 22%, transparent),
-    inset 0 0 18px color-mix(in srgb, var(--shine) 5%, transparent),
-    0 1px 2px #0000001f,
-    0 14px 40px -8px #0000004d;
   backdrop-filter: blur(20px) saturate(1.7) brightness(var(--glass-light, 0.92));
-  color: var(--ink);
-  transform: translateY(-50%);
-  transform-origin: left center;
-  animation: speech-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  clip-path: var(--cut);
 }
-/*
- * Its arrow, towards the sphere. Cut out of a box that touches the card and never covers it: the
- * background lets the page through, and would be darker where both overlap.
- */
-.speech::before {
+/* The edge catches the light, open where the arrow leaves it. */
+.speech::after {
   content: "";
   position: absolute;
-  top: calc(50% - 9px);
-  right: 100%;
-  width: 9px;
-  height: 18px;
-  background: var(--glass);
-  clip-path: polygon(100% 0, 0 50%, 100% 100%);
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--edge);
+  mask: radial-gradient(circle 13px at var(--mouth, 0 var(--at)), transparent 75%, #000);
+  pointer-events: none;
 }
 :root[data-mantine-color-scheme="light"] .speech {
   --glass: color-mix(in srgb, color-mix(in srgb, var(--tone) 8%, var(--surface)) 58%, transparent);
   --shine: #ffffff;
   --glass-light: 1.06;
+  --edge: inset 0 1px 0 #ffffffd9, inset 0 -1px 0 color-mix(in srgb, var(--tone) 16%, transparent);
   box-shadow:
-    inset 0 1px 0 #ffffffd9,
-    inset 1px 0 0 #ffffff80,
-    inset 0 -1px 0 color-mix(in srgb, var(--tone) 16%, transparent),
     0 1px 2px #0000000f,
     0 14px 36px -10px #3b2f8040;
 }
@@ -528,6 +584,13 @@ main:has(.answer-card) .hologram {
 @media (prefers-reduced-transparency: reduce) {
   .speech {
     --glass: var(--surface);
+  }
+}
+/* A browser that cannot draw the shape shows the card alone. */
+@supports not (clip-path: shape(from 0 0, hline to 1px, close)) {
+  .speech::before {
+    inset: 0;
+    border-radius: inherit;
   }
 }
 @supports not (backdrop-filter: blur(1px)) {
@@ -554,6 +617,7 @@ main:has(.answer-card) .hologram {
     visibility: hidden;
   }
   .speech {
+    --mouth: 50% 0;
     left: 50%;
     top: calc(80.5% + 10px);
     max-width: min(300px, 86vw);
@@ -562,13 +626,8 @@ main:has(.answer-card) .hologram {
     text-align: center;
   }
   .speech::before {
-    top: auto;
-    right: auto;
-    bottom: 100%;
-    left: calc(50% - 9px);
-    width: 18px;
-    height: 9px;
-    clip-path: polygon(0 100%, 50% 0, 100% 100%);
+    inset: -11px 0 0;
+    clip-path: var(--cut-top);
   }
   .speech > div {
     justify-content: center;
@@ -589,6 +648,7 @@ main:has(.answer-card) .hologram {
 @media (forced-colors: active) {
   .speech {
     border: 1px solid;
+    background: Canvas;
   }
   .speech::before {
     display: none;
@@ -605,9 +665,8 @@ main:has(.answer-card) .hologram {
   animation-name: speech-in-place;
 }
 /* Its middle may be far above the sphere: the arrow stays at the height of the sphere. */
-.speech[data-tall]:not([data-inline])::before {
-  top: auto;
-  bottom: min(calc(100% - 40px), 110px);
+.speech[data-tall]:not([data-inline]) {
+  --at: calc(100% - min(100% - 40px, 110px) - 9px);
 }
 /* In the page, under the sphere, where it covers nothing. */
 .speech[data-inline] {
@@ -620,14 +679,12 @@ main:has(.answer-card) .hologram {
   transform: none;
   animation-name: speech-in-place;
 }
+.speech[data-inline] {
+  --mouth: 50% 0;
+}
 .speech[data-inline]::before {
-  top: auto;
-  right: auto;
-  bottom: 100%;
-  left: calc(50% - 9px);
-  width: 18px;
-  height: 9px;
-  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+  inset: -11px 0 0;
+  clip-path: var(--cut-top);
 }
 @keyframes speech-in-place {
   from {

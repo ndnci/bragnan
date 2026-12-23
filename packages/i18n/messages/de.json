@@ -6915,7 +6915,8 @@
       "garden": "Fasse zusammen, wie es um das Gartenprojekt steht.",
       "week": "Welche Aufgaben sind diese Woche fällig?",
       "budget": "Was kostet die Reise nach Lissabon, je nachdem, wer mitkommt?",
-      "orbits": "Zeig mir, wie sich die Erde und der Mond um die Sonne bewegen."
+      "orbits": "Zeig mir, wie sich die Erde und der Mond um die Sonne bewegen.",
+      "plants": "Wie viele Pflanzen braucht der Garten und was werden sie kosten?"
     },
     "plan": {
       "recall": {
@@ -6961,6 +6962,24 @@
       "earth": "Erde",
       "moon": "Mond",
       "scale": "Die Größen und Entfernungen sind <b>nicht maßstabsgetreu</b>: Bei den echten Werten wäre die Erde zu klein, um gesehen zu werden."
+    },
+    "plants": {
+      "intro": "Hier ist genug für die drei Hochbeete. Ändere die Anzahl jeder Pflanze: Die Bestellung unten wird aktualisiert und kann als PDF gespeichert werden.",
+      "title": "Pflanzen für die drei Beete",
+      "lavender": "Lavendel",
+      "rosemary": "Rosmarin",
+      "thyme": "Kriechender Thymian",
+      "lavenderAbout": "Entlang der Südwand, alle 40 cm eine Pflanze.",
+      "rosemaryAbout": "Eine an der Ecke jedes Beetes.",
+      "thymeAbout": "Bedeckt den Boden, sodass weniger gejätet werden muss.",
+      "badge": "Wenig Wasser",
+      "order": "Bestellung für die Gärtnerei Riverside",
+      "plant": "Pflanze",
+      "many": "Anzahl",
+      "price": "Preis pro Stück",
+      "cost": "Kosten",
+      "total": "Gesamt",
+      "left": "Es bleiben <b>{left}</b> des Gartenbudgets für die Terrasse übrig."
     },
     "offlineReply": "Offline-Testmodell (kein KI-Anbieter verbunden): Ich habe deine Nachricht „{request}“ erhalten. Verbinde unter Mein Bragnan <arrow></arrow> Modelle einen Anbieter, um echte Antworten zu bekommen.",
     "install": "Bragnan installieren",
