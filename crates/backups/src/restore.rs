@@ -7,7 +7,7 @@ use std::io::{BufRead, BufReader};
 
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD as B64;
-use bragnan_core::error::{Error, ErrorKind};
+use bragnan_core::error::Error;
 use bragnan_db::{Scope, db_err, sqlx};
 use bragnan_queue::{NewJob, Queue};
 use flate2::read::GzDecoder;

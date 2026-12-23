@@ -41,6 +41,15 @@ impl Install {
         self.dir.join("manager")
     }
 
+    pub fn backups_dir(&self) -> PathBuf {
+        self.dir.join("backups")
+    }
+
+    /// The backups there are, newest first.
+    pub fn backups(&self) -> Vec<crate::backups::BackupFile> {
+        crate::backups::list(&self.backups_dir(), machine(&self.dir).2)
+    }
+
     /// A value of `.env`, read as the installer reads it: the last line that sets it.
     pub fn setting(&self, key: &str) -> Option<String> {
         let text = std::fs::read_to_string(self.dir.join(".env")).ok()?;

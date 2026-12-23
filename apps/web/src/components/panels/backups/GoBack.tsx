@@ -28,7 +28,7 @@ import {
 import { changesOf } from "@/lib/backups";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { useRelativeTime } from "@/lib/time";
-import { useMoment } from "../BackupsSettings";
+import { useMoment } from "@/lib/time";
 
 /** Says what going back does, asks for the password when the sign-in is not recent, then starts it. */
 export function AskGoBack({

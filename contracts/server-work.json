@@ -35,6 +35,7 @@
     "manager.main_domain": 300,
     "manager.reboot": 600,
     "manager.restart": 600,
+    "manager.restore": 3600,
     "manager.uninstall": 600,
     "manager.update": 1800,
     "memory.embed": 600,

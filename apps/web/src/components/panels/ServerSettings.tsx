@@ -26,6 +26,7 @@ import {
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { Command } from "../Copy";
 import { OptionRows } from "./OptionsSettings";
+import { InstanceBackups } from "./server/InstanceBackups";
 import { memoryOf, ServerActionModal } from "./server/ServerActionModal";
 import { Card, PanelSkeleton, useNotify } from "./ui";
 
@@ -318,6 +319,15 @@ function Backups({
           onChange={(e) => set({ by_host: e.currentTarget.checked })}
         />
       </div>
+      {st && (
+        <InstanceBackups
+          backups={st.backups ?? []}
+          installer={installer(st)}
+          folder={st.folder ?? ""}
+          busy={busy}
+          onAction={onAction}
+        />
+      )}
       {st && kept != null && (
         <p className="m-0 text-xs text-muted">
           {t("kept", { count: kept, days: st.backups_kept_days ?? 0, gb: st.backups_kept_gb ?? 0 })}

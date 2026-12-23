@@ -10,7 +10,7 @@ import {
   IconTrash,
   type Icon,
 } from "@tabler/icons-react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import {
   underWay,
@@ -21,7 +21,7 @@ import {
 } from "@/lib/api";
 import { COUNTED } from "@/lib/backups";
 import { confirmAction } from "@/lib/confirm";
-import { useRelativeTime } from "@/lib/time";
+import { useMoment, useRelativeTime } from "@/lib/time";
 import { DisabledReason, InfoBadge } from "../Explain";
 import { useFileSize } from "./agentImport/ImportCards";
 import { AskGoBack, GoingBack, LastGoBack } from "./backups/GoBack";
@@ -35,12 +35,6 @@ const LOOK: Record<MemberBackup["reason"], { icon: Icon; color: string }> = {
 };
 
 const LEFT = ["account", "rights", "connections", "money", "private", "outside"] as const;
-
-/** 23 December 2026, 21:40. */
-export function useMoment() {
-  const format = useFormatter();
-  return (at: string) => format.dateTime(new Date(at), { dateStyle: "long", timeStyle: "short" });
-}
 
 /** My Bragnan → Backups (ADR-0136): everything the person has at one moment, and going back to it. */
 export function BackupsSettings() {

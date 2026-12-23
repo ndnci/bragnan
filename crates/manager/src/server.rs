@@ -79,6 +79,7 @@ async fn status(State(m): State<Arc<Manager>>) -> Json<Status> {
         backups_kept: m.install.backups_kept(),
         backups_kept_days: m.install.number("BACKUP_KEEP_DAYS"),
         backups_kept_gb: m.install.number("BACKUP_KEEP_GB"),
+        backups: m.install.backups(),
         can_reboot: !install::rootless().await,
         job: job::current(&m.install).await,
     })
@@ -100,7 +101,10 @@ async fn start(State(m): State<Arc<Manager>>, body: axum::body::Bytes) -> Respon
         return problem(StatusCode::UNPROCESSABLE_ENTITY, "unknown action");
     };
     if !order.action.is_well_formed() {
-        return problem(StatusCode::UNPROCESSABLE_ENTITY, "not a version or a host name");
+        return problem(
+            StatusCode::UNPROCESSABLE_ENTITY,
+            "not a version, a host name or a backup",
+        );
     }
     let _one = m.starting.lock().await;
     tracing::warn!(action = ?order.action, "job asked for");

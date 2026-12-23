@@ -1541,7 +1541,10 @@
       "backup_not_ready": "This backup is not ready yet.",
       "backup_gone": "The file of this backup is no longer on the server.",
       "backup_too_new": "This backup was made by a later version of Bragnan. Update Bragnan first.",
-      "damaged_backup": "This backup is damaged: it cannot be put back."
+      "damaged_backup": "This backup is damaged: it cannot be put back.",
+      "backup_encrypted": "This backup is encrypted, and what opens it is not on this server. Restore it from the server.",
+      "backup_no_checksum": "This backup has no checksum, so nothing says that it is whole. Restore it from the server.",
+      "backup_no_room": "The disk has too little room left to restore this backup safely."
     },
     "payload_too_large": "This is larger than allowed.",
     "demo": "Not part of the demo: on your own Bragnan, this works."
@@ -7799,7 +7802,23 @@
       "byHost": "My host backs this server up",
       "byHostHelp": "Health then stops asking for backups. Test a restore from time to time.",
       "what": "The backup goes to the backups folder of the install. Bragnan keeps working meanwhile.",
-      "kept": "Kept now: the {count, plural, one {last backup} other {last # backups}}{days, plural, =0 {} one {, not older than # day} other {, not older than # days}}{gb, plural, =0 {} other {, up to # GB in all}}."
+      "kept": "Kept now: the {count, plural, one {last backup} other {last # backups}}{days, plural, =0 {} one {, not older than # day} other {, not older than # days}}{gb, plural, =0 {} other {, up to # GB in all}}.",
+      "list": "Backups on this server",
+      "none": "None in the backups folder yet.",
+      "restore": "Restore",
+      "more": "{count, plural, one {Show # older backup} other {Show # older backups}}",
+      "blocked": {
+        "encrypted": "Encrypted: what opens it is not on this server, and that is what protects it. Restore it from the server, with your key:",
+        "no_checksum": "Its checksum file is missing, so nothing says that the backup is whole. Restore it from the server:",
+        "no_room": "The disk has too little room left to restore it safely. Free some space first."
+      },
+      "restoring": {
+        "everyone": "Everyone goes back to what they had when this backup was made: conversations, memory, files, settings and accounts.",
+        "lost": "What was done since then is no longer there.",
+        "first": "What is there now is backed up first. That backup will be at the top of this list.",
+        "stops": "Bragnan stops while it is restored: a few minutes, longer with many files. You may have to sign in again.",
+        "fails": "If Bragnan does not start with it, everything comes back by itself as it is now."
+      }
     },
     "antivirus": {
       "title": "Antivirus address",
@@ -7838,11 +7857,17 @@
         "backing_up": "Backing up",
         "downloading": "Downloading the new version",
         "starting": "Starting it and checking that it answers",
-        "going_back": "It did not start: going back to the previous version"
+        "going_back": "It did not start: going back to the previous version",
+        "restoring": "Putting the database and the files back"
       },
       "mainDomain": "Make {domain} the main domain",
       "restart": "Restart Bragnan",
-      "reboot": "Restart the server"
+      "reboot": "Restart the server",
+      "restore": "Go back to the backup of {date}",
+      "restoring": {
+        "verifying": "Checking that the backup is whole",
+        "going_back": "Bragnan did not start with it: what was there before is coming back"
+      }
     },
     "restart": {
       "title": "Restart",
@@ -10893,7 +10918,8 @@
       "vault_sources_sync": "Syncing a password manager",
       "voice_install": "Installing a voice",
       "workshop_removals": "Removing workshop programs",
-      "workshop_work": "Work in the workshop"
+      "workshop_work": "Work in the workshop",
+      "manager_restore": "Restoring a backup of the server"
     }
   },
   "hologram": {
