@@ -35,6 +35,10 @@ its Conventional Commits.
 
 ## 0.9.1 — 2026-12-23
 
+### Assistant
+- **The right tool in your language.** Without a model for memory search (**Words only**), the assistant found its tools with
+  English words alone. It now looks in your language too, in all 22, with the words you read in **Permissions**.
+
 ### Requests and settings
 - **A long dictation follows your last words** instead of stopping at four lines; when you stop, the cursor is after them.
 - Five steps of a request are in sight instead of six, so that their titles have more room.

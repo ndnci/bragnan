@@ -893,7 +893,7 @@
           "server": "No memory is needed here for a model. The provider may charge for what it computes."
         },
         "off": {
-          "found": "Only the words that are written: a memory in another language, or said with other words, is missed. The assistant also picks its tools by words, which works less well outside English.",
+          "found": "Only the words that are written: a memory in another language, or said with other words, is missed. The assistant also picks its tools by words, in English and in your language: it can miss one that a request only suggests.",
           "texts": "Read on this server, and sent to nobody.",
           "server": "No model stays in memory: {name} would take {memory}."
         }

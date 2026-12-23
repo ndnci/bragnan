@@ -943,7 +943,7 @@ mod tests {
             ("Move my calendar event with Bob to Thursday", calendar::MOVE),
             ("Delete the calendar event called standup", calendar::DELETE),
         ] {
-            let offered = select(&r, request, None, &VectorCache::default(), MAX_OFFERED).await;
+            let offered = select(&r, request, "en", None, &VectorCache::default(), MAX_OFFERED).await;
             assert!(offered.contains(tool), "{request}: {offered:?}");
         }
     }
@@ -1047,7 +1047,7 @@ mod tests {
             ("Write a draft reply to the email from my landlord", mail::DRAFT),
             ("Did I get an email from the bank this week?", mail::SEARCH),
         ] {
-            let offered = select(&r, request, None, &VectorCache::default(), MAX_OFFERED).await;
+            let offered = select(&r, request, "en", None, &VectorCache::default(), MAX_OFFERED).await;
             assert!(offered.contains(tool), "{request}: {offered:?}");
         }
     }
