@@ -1920,6 +1920,35 @@
         }
       }
     },
+    "/api/v1/admin/health/recheck": {
+      "post": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Tries again, now, what Bragnan stopped trying by itself (ADR-0127): the code sandbox, for one\nprogram, and everything the check `given_up` lists, at its next turn (administrators).",
+        "operationId": "recheckHealth",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthRecheckDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/kits": {
       "get": {
         "tags": [
@@ -37993,6 +38022,18 @@
           },
           "status": {
             "$ref": "#/components/schemas/HealthStatus"
+          }
+        }
+      },
+      "HealthRecheckDto": {
+        "type": "object",
+        "properties": {
+          "sandbox_starts": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether programs start in the code sandbox now; absent without a sandbox, or when its\ncontroller does not answer."
           }
         }
       },

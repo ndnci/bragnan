@@ -13,7 +13,14 @@ import {
 } from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useCan } from "@/lib/access";
-import { useDiagnostics, useHealth, useMe, useRotateVaultKeys, type HealthCheck } from "@/lib/api";
+import {
+  useDiagnostics,
+  useHealth,
+  useMe,
+  useRecheckHealth,
+  useRotateVaultKeys,
+  type HealthCheck,
+} from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { rich } from "@/lib/rich";
 import { useUi } from "@/lib/store";
@@ -50,6 +57,17 @@ const otherActions: Partial<Record<string, { section: string; when: Status[]; la
   local_models: { section: "localModels", when: ["off"], label: "actionOff" },
 };
 
+/** Why the code sandbox turned itself off, as its controller says (ADR-0127). */
+type SandboxOff = {
+  trouble: "refused" | "silent" | "image" | "no_gvisor";
+  why: string;
+  next_try?: number;
+  left_running?: number;
+};
+type GivenUp = { kind: string; error: string | null; tries: number; since: number };
+
+const GIVEN_UP = ["mail", "embed", "python_runtime", "kit"] as const;
+
 /** Which explanation to show: the status, or a finer case the facts reveal. */
 function variant(c: HealthCheck): string {
   const f = c.facts as Record<string, unknown>;
@@ -67,7 +85,9 @@ function variant(c: HealthCheck): string {
   if (c.id === "database" && c.status === "critical") return "pending" in f ? "pending" : "down";
   if (c.id === "worker" && c.status === "critical") return f.never ? "never" : "silent";
   if (c.id === "https" && c.status === "ok" && f.local && !f.https) return "local";
-  if (c.id === "code_sandbox" && c.status === "warning" && f.starts === false) return "stuck";
+  if (c.id === "code_sandbox" && c.status === "warning" && f.starts === false)
+    return (f.off as SandboxOff | null)?.trouble ?? "stuck";
+  if (c.id === "host" && c.status === "warning") return String(f.cause);
   if (c.id === "code_sandbox" && c.status === "warning" && f.browser_missing) return "browser";
   if (c.id === "code_sandbox" && c.status === "warning")
     return f.isolation ? "container" : f.reachable ? "engine" : "unreachable";
@@ -78,6 +98,66 @@ function variant(c: HealthCheck): string {
     return f.reachable === false ? "unreachable" : f.failed ? "failed" : "unfit";
   if (c.id === "local_models" && c.status === "ok" && f.installed === 0) return "empty";
   return c.status;
+}
+
+/** What a check that Bragnan stopped trying says besides its explanation, and the button to try again. */
+function Stopped({ check }: { check: HealthCheck }) {
+  const t = useTranslations("health");
+  const format = useFormatter();
+  const recheck = useRecheckHealth();
+  const notify = useNotify();
+  const facts = check.facts as { off?: SandboxOff | null; items?: GivenUp[] };
+  const { off, items } = facts;
+  const at = (seconds: number) =>
+    format.dateTime(new Date(seconds * 1000), { dateStyle: "medium", timeStyle: "short" });
+
+  const again = () =>
+    recheck.mutate(undefined, {
+      onSuccess: (r) => {
+        if (check.id !== "code_sandbox") notify.saved(t("retryAsked"));
+        else if (r.sandbox_starts) notify.saved(t("retryWorked"));
+        else notify.warn(t("retryFailed"));
+      },
+      onError: notify.error,
+    });
+
+  return (
+    <>
+      {off && (
+        <>
+          <p className="m-0 mt-1 text-xs text-muted">{t("engineSays")}</p>
+          <pre className="m-0 max-h-40 overflow-auto rounded-lg border border-line bg-transparent p-2 font-mono text-xs break-words whitespace-pre-wrap select-text">
+            {off.why}
+          </pre>
+          {!!off.left_running && (
+            <p className="m-0 text-sm text-muted">{t("leftRunning", { count: off.left_running })}</p>
+          )}
+          <p className="m-0 text-xs text-muted">
+            {off.next_try ? t("nextTry", { time: at(off.next_try) }) : t("noNextTry")}
+          </p>
+        </>
+      )}
+      {items && (
+        <ul className="m-0 flex list-disc flex-col gap-1 pl-4 text-sm text-muted">
+          {items.map((i, n) => (
+            <li key={n}>
+              {t("checks.given_up.item", {
+                what: t(`checks.given_up.kinds.${GIVEN_UP.find((k) => k === i.kind) ?? "other"}`),
+                tries: i.tries,
+                since: at(i.since),
+              })}
+              {i.error && <code className="block text-xs break-words">{i.error}</code>}
+            </li>
+          ))}
+        </ul>
+      )}
+      <div>
+        <Button size="compact-xs" variant="default" loading={recheck.isPending} onClick={again}>
+          {t("retry")}
+        </Button>
+      </div>
+    </>
+  );
 }
 
 /** Health center (H-001, W-014): what works, what needs attention and how to fix it. */
@@ -187,6 +267,14 @@ export default function HealthPanel() {
                 <p className="m-0 text-sm text-muted">
                   {t.rich(`checks.${c.id}.${variant(c)}`, { ...rich, ...values(c) })}
                 </p>
+                {c.id === "host" && (c.facts as { waits?: boolean }).waits && (
+                  <p className="m-0 text-sm text-muted">{t("checks.host.waits")}</p>
+                )}
+                {admin &&
+                  c.status === "warning" &&
+                  (c.id === "given_up" || (c.facts as { starts?: boolean }).starts === false) && (
+                    <Stopped check={c} />
+                  )}
                 {admin &&
                   c.id === "vault_keys" &&
                   c.status === "warning" &&
