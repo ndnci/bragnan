@@ -9,6 +9,7 @@ its Conventional Commits.
 ### On a phone
 - **The answer has the screen.** As soon as there is something to read, the sphere goes to the top corner, small, with what it is doing
   beside it, and the top of the answer stays in sight while you scroll. In the browser of a phone and in the phone app.
+- What you asked is a message with its tail on your side, as in a messenger.
 - What speech recognition does with your voice is said once, in a window, the first time you dictate, and no longer under the
   message box each time. **My Bragnan → Voice** says it too.
 - What Bragnan says after an action starts a new paragraph while you watch it being written.

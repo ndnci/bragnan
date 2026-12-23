@@ -720,6 +720,38 @@ main:has(.answer-card) .hologram {
   line-height: 1.3;
   -webkit-line-clamp: 2;
 }
+/* On a phone, what was asked is a message the person sent, its tail on their side (apps/mobile/src/ui/run/Asked.tsx). */
+@media (max-width: 639px) {
+  .run-question {
+    position: relative;
+    align-self: flex-end;
+    max-width: 85%;
+    margin-inline-end: 7px;
+    padding: 8px 14px;
+    border-radius: 20px;
+    background: var(--accent);
+    color: var(--surface);
+    font-size: 15px;
+    line-height: 21px;
+    text-align: start;
+  }
+  .run-question::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    inset-inline-end: -7px;
+    width: 20px;
+    height: 18px;
+    background: inherit;
+    clip-path: path("M13 0c0 8 2 13.5 7 17.5-6 1-12.5 0-16.5-2.7L0 16.5V0Z");
+  }
+  [dir="rtl"] .run-question::after {
+    transform: scaleX(-1);
+  }
+  .run-question + ul {
+    align-self: flex-end;
+  }
+}
 .speech-low {
   --tone: var(--accent);
   flex-shrink: 0;

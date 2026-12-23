@@ -236,9 +236,11 @@ export function RunResult({
       >
         {above}
         {aside && helped && <HelperCount runId={runId} busy={!done} />}
-        <p className="m-0 line-clamp-2 max-w-[560px] shrink-0 text-center text-xs text-muted [overflow-wrap:anywhere]">
-          <span className="sr-only">{t("you")}: </span>
-          {question}
+        <p className="run-question m-0 max-w-[560px] shrink-0 text-center text-xs text-muted [overflow-wrap:anywhere]">
+          <span className="line-clamp-2" dir="auto">
+            <span className="sr-only">{t("you")}: </span>
+            {question}
+          </span>
         </p>
         <Attached files={files} />
         {aside && view.context && (
