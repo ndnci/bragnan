@@ -1000,6 +1000,12 @@ pub fn router(state: AppState) -> Router {
             "/memory/corrections/{id}",
             delete(routes::memory::forget_correction),
         )
+        .route(
+            "/habits",
+            get(routes::habits::list).delete(routes::habits::forget_all),
+        )
+        .route("/habits/{id}", delete(routes::habits::forget))
+        .route("/habits/proposals", post(routes::habits::answer))
         .route("/memory/contexts/{id}/merge", post(routes::memory::merge_context))
         .route("/memory/contexts/{id}/split", post(routes::memory::split_context))
         .route(

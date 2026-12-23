@@ -2292,13 +2292,11 @@
     },
     "learned": {
       "title": "Bragnan nə öyrənib",
-      "none": "Hələ heç nə yoxdur. Bir sorğunu başqa mövzuya köçürdükdə, onu burada görəcəksiniz.",
       "goes": "“{title}” mövzusuna gedir",
       "not": "“{title}” mövzusuna getmir",
       "notNew": "ayrıca mövzuya getmir",
       "forget": "Bu düzəlişi unut",
       "forgetAll": "Hər şeyi unut",
-      "forgetAllConfirm": "{count, plural, one {Bragnan bu düzəlişi unudur. Sorğunuz mövzusu altında qalır.} other {Bragnan bu {count} düzəlişi unudur. Sorğularınız mövzuları altında qalır.}}",
       "more": "Hamısını göstər ({count})"
     }
   },

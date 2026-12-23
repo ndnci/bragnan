@@ -74,6 +74,6 @@ export const useTopicFiling = () => usePreference("topics", "instance");
 
 /** Whether what the person corrects by hand teaches Bragnan (ADR-0134), and what of it does. */
 export const useCorrectionsOn = () => usePreference("corrections", true);
-export const CORRECTION_KINDS = ["topics"] as const;
+export const CORRECTION_KINDS = ["topics", "files", "tasks", "drafts", "approvals", "notifications"] as const;
 export type CorrectionKind = (typeof CORRECTION_KINDS)[number];
 export const useLearnsFrom = (kind: CorrectionKind) => usePreference(`corrections_${kind}`, true);

@@ -113,7 +113,9 @@ pub async fn update(
     Json(p): Json<Patch>,
 ) -> ApiResult<Json<File>> {
     let mut tx = state.db.scoped(ctx.scope()).await?;
+    let before = files::get(&mut tx, id).await?;
     let f = files::update(&mut tx, id, &p).await?;
+    bragnan_agent::habits::file_moved(&mut tx, ctx.scope(), &before, &f).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(Json(f))
 }

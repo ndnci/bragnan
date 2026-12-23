@@ -2292,13 +2292,11 @@
     },
     "learned": {
       "title": "Bragnan이 학습한 내용",
-      "none": "아직 없습니다. 요청을 다른 주제로 이동하면 여기에 표시됩니다.",
       "goes": "\"{title}\"(으)로 이동",
       "not": "\"{title}\"(으)로 이동하지 않음",
       "notNew": "별도의 주제로 이동하지 않음",
       "forget": "이 수정 사항 잊기",
       "forgetAll": "모두 잊기",
-      "forgetAllConfirm": "{count, plural, one {Bragnan이 이 수정 사항을 잊습니다. 요청은 해당 주제 아래에 유지됩니다.} other {Bragnan이 이 {count}개의 수정 사항을 잊습니다. 요청은 해당 주제 아래에 유지됩니다.}}",
       "more": "{count}개 모두 보기"
     }
   },

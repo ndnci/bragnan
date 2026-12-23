@@ -31,6 +31,7 @@ pub mod feature_requests;
 pub mod first_install;
 pub mod given;
 pub mod grants;
+pub mod habits;
 pub mod helpers;
 pub mod hub;
 pub mod imports;

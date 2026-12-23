@@ -74,6 +74,16 @@ pub struct PreferencesDto {
     pub corrections: bool,
     /// The requests they file under a topic themselves teach it.
     pub corrections_topics: bool,
+    /// The files the assistant made that they put in another folder.
+    pub corrections_files: bool,
+    /// The tasks it created that they change.
+    pub corrections_tasks: bool,
+    /// What they approve each time: it is proposed to stop asking.
+    pub corrections_approvals: bool,
+    /// The messages they remove without opening them: it is proposed to stop sending them.
+    pub corrections_notifications: bool,
+    /// The email drafts they rewrite before sending them.
+    pub corrections_drafts: bool,
 }
 
 /// What shows a person: their picture, else a drawn avatar, else their initials (neither set).
@@ -156,6 +166,11 @@ impl From<Me> for MeDto {
                     topics: m.user.preferences.topics,
                     corrections: m.user.preferences.corrections,
                     corrections_topics: m.user.preferences.corrections_topics,
+                    corrections_files: m.user.preferences.corrections_files,
+                    corrections_tasks: m.user.preferences.corrections_tasks,
+                    corrections_approvals: m.user.preferences.corrections_approvals,
+                    corrections_notifications: m.user.preferences.corrections_notifications,
+                    corrections_drafts: m.user.preferences.corrections_drafts,
                 },
                 avatar,
             },

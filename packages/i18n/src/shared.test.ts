@@ -25,6 +25,9 @@ interface Web {
   hologram: { label: string };
   demo: Texts;
   errors: { demo: string };
+  corrections: { proposals: Texts };
+  inbox: { kinds: Texts };
+  settings: { tabs: { permissions: string; notifications: string } };
   guide: Record<"next" | "back" | "done" | "leave" | "progress", string> & {
     tour: Record<"sphere" | "inbox" | "composer", { title: string; body: string }>;
   };
@@ -36,7 +39,7 @@ const only = (texts: Texts, keys: string) => Object.fromEntries(keys.split(" ").
 /**
  * The texts of the web app that the phone app says too: the names of the tools and of their subjects,
  * why an action asks, what the sphere is doing, the steps of a request, everything a message can be sent
- * with, and the steps of the guide that are the same.
+ * with, what it proposes to decide once, and the steps of the guide that are the same.
  * Their catalogs are too big for a phone, and a second translation could say something else.
  */
 function shared() {
@@ -57,6 +60,11 @@ function shared() {
             approvals: web.presence.speech.approvals,
           },
           hologram: web.hologram.label,
+          habits: {
+            ...web.corrections.proposals,
+            kinds: web.inbox.kinds,
+            places: only(web.settings.tabs, "permissions notifications"),
+          },
           steered: web.run.steered,
           demo: { ...only(web.demo, "notice tryAsking"), refused: web.errors.demo },
           run: {

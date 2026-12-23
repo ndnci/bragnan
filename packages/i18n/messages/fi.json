@@ -2292,13 +2292,11 @@
     },
     "learned": {
       "title": "Mitä Bragnan on oppinut",
-      "none": "Ei vielä mitään. Kun siirrät pyynnön toiseen aiheeseen, näet sen täällä.",
       "goes": "Kuuluu aiheeseen “{title}”",
       "not": "ei aiheeseen “{title}”",
       "notNew": "ei erilliseen aiheeseen",
       "forget": "Unohda tämä korjaus",
       "forgetAll": "Unohda kaikki",
-      "forgetAllConfirm": "{count, plural, one {Bragnan unohtaa tämän korjauksen. Pyyntösi pysyy aiheessaan.} other {Bragnan unohtaa nämä {count} korjausta. Pyyntösi pysyvät aiheissaan.}}",
       "more": "Näytä kaikki {count}"
     }
   },

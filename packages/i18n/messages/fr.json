@@ -2292,13 +2292,11 @@
     },
     "learned": {
       "title": "Ce que Bragnan a appris",
-      "none": "Rien pour l’instant. Lorsque vous déplacez une demande vers un autre sujet, vous le verrez ici.",
       "goes": "Va dans « {title} »",
       "not": "pas dans « {title} »",
       "notNew": "pas dans un sujet à part",
       "forget": "Oublier cette correction",
       "forgetAll": "Tout oublier",
-      "forgetAllConfirm": "{count, plural, one {Bragnan oublie cette correction. Votre demande reste dans son sujet.} other {Bragnan oublie ces {count} corrections. Vos demandes restent dans leurs sujets.}}",
       "more": "Tout afficher ({count})"
     }
   },

@@ -2290,15 +2290,56 @@
       "help": "You move a request to another topic, or leave it where it is when Bragnan proposes another one: next time, a similar request goes to the right topic.",
       "filingOff": "For now this changes nothing: you chose that requests are never moved by themselves."
     },
+    "files": {
+      "label": "The files it makes",
+      "help": "You put a file that Bragnan made in another folder: when you do the same with another one like it, Bragnan puts the next ones there itself, and says so."
+    },
+    "tasks": {
+      "label": "The tasks it creates",
+      "help": "You change the list, the labels or the priority of a task that Bragnan created: when you do the same with another one like it, the next ones are created that way."
+    },
+    "drafts": {
+      "label": "The email drafts it writes",
+      "help": "You rewrite a draft before sending it: Bragnan compares it with the email you sent, and reads the difference before it writes the next one. It looks for that email for a few days, then gives up."
+    },
+    "approvals": {
+      "label": "What I always approve",
+      "help": "You approve the same action each time: Bragnan proposes to stop asking. It never stops by itself."
+    },
+    "notifications": {
+      "label": "The messages I never open",
+      "help": "You remove messages of the same kind without opening them: Bragnan proposes to stop sending them to your devices, by email and in your chats. They stay in the app, and nothing changes until you say yes."
+    },
+    "proposals": {
+      "title": "Bragnan can spare you this",
+      "approval": "{count, plural, one {You approved “{name}” in {count} request lately, and never refused it. Allow it without being asked?} other {You approved “{name}” in {count} requests lately, and never refused it. Allow it without being asked?}}",
+      "allow": "Allow it from now on",
+      "ask": "Keep asking me",
+      "allowed": "Bragnan will not ask for it any more. To take it back: {place}.",
+      "notification": "{count, plural, one {You removed {count} message “{name}” without opening it. Stop sending them outside of the app?} other {You removed {count} messages “{name}” in a row without opening them. Stop sending them outside of the app?}}",
+      "stop": "Stop sending them",
+      "send": "Keep sending them",
+      "stopped": "These messages now stay in the app. To take it back: {place}."
+    },
     "learned": {
       "title": "What Bragnan learned",
-      "none": "Nothing yet. When you move a request to another topic, you will see it here.",
+      "none": "Nothing yet. When you correct something listed above, you will see it here.",
       "goes": "Goes to “{title}”",
       "not": "not to “{title}”",
       "notNew": "not to a topic of its own",
+      "top": "Goes to the top level of Files",
+      "list": "List: “{title}”",
+      "noList": "Without a list",
+      "labels": "Labels: {names}",
+      "noLabels": "Without labels",
+      "priority": "Priority: {name}",
+      "draft": "Rewritten before it was sent",
+      "both": "Compare the two texts",
+      "written": "What Bragnan wrote",
+      "sent": "What you sent",
       "forget": "Forget this correction",
       "forgetAll": "Forget everything",
-      "forgetAllConfirm": "{count, plural, one {Bragnan forgets this correction. Your request stays under its topic.} other {Bragnan forgets these {count} corrections. Your requests stay under their topics.}}",
+      "forgetAllConfirm": "{count, plural, one {Bragnan forgets this correction. What you corrected stays as it is.} other {Bragnan forgets these {count} corrections. What you corrected stays as it is.}}",
       "more": "Show all {count}"
     }
   },
@@ -10535,6 +10576,7 @@
       "files_purge": "Emptying the trash",
       "files_scan": "Virus check of a file",
       "github_push_drafts": "Preparing answers on GitHub",
+      "habits_draft": "Comparing an email draft with what was sent",
       "installs_count": "Count of installations",
       "learning_reflect": "Learning from a request",
       "learning_review": "Choosing what to review",

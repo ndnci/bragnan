@@ -780,7 +780,9 @@ impl Create {
         )
         .await;
         staged.discard().await;
-        stored.map_err(failed)
+        let file = stored.map_err(failed)?;
+        crate::habits::file_made(&ctx.db, ctx.scope, &file).await;
+        Ok(file)
     }
 
     /// The bytes of a creation, in the staging folder.

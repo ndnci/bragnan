@@ -2292,13 +2292,11 @@
     },
     "learned": {
       "title": "Bragnan'ın öğrendikleri",
-      "none": "Henüz bir şey yok. Bir isteği başka bir konuya taşıdığında burada göreceksin.",
       "goes": "“{title}” konusuna gider",
       "not": "“{title}” konusuna gitmez",
       "notNew": "ayrı bir konuya gitmez",
       "forget": "Bu düzeltmeyi unut",
       "forgetAll": "Hepsini unut",
-      "forgetAllConfirm": "{count, plural, one {Bragnan bu düzeltmeyi unutur. İsteğin konusu altında kalır.} other {Bragnan bu {count} düzeltmeyi unutur. İsteklerin konuları altında kalır.}}",
       "more": "Tümünü göster ({count})"
     }
   },

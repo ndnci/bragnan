@@ -2292,13 +2292,11 @@
     },
     "learned": {
       "title": "Wat Bragnan heeft geleerd",
-      "none": "Nog niets. Wanneer je een verzoek naar een ander topic verplaatst, zie je het hier.",
       "goes": "Hoort in “{title}”",
       "not": "niet in “{title}”",
       "notNew": "niet in een apart topic",
       "forget": "Deze correctie vergeten",
       "forgetAll": "Alles vergeten",
-      "forgetAllConfirm": "{count, plural, one {Bragnan vergeet deze correctie. Je verzoek blijft in zijn topic.} other {Bragnan vergeet deze {count} correcties. Je verzoeken blijven in hun topics.}}",
       "more": "Alles tonen ({count})"
     }
   },

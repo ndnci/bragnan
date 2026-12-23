@@ -2292,13 +2292,11 @@
     },
     "learned": {
       "title": "Bragnan 已学到的内容",
-      "none": "暂无内容。当您将请求移至其他话题时，您将在此处看到它。",
       "goes": "归入“{title}”",
       "not": "不归入“{title}”",
       "notNew": "不单独成为话题",
       "forget": "忘记此纠正",
       "forgetAll": "忘记所有内容",
-      "forgetAllConfirm": "{count, plural, one {Bragnan 将忘记此纠正。您的请求将保留在其话题下。} other {Bragnan 将忘记这 {count} 条纠正。您的请求将保留在其话题下。}}",
       "more": "显示全部（{count}）"
     }
   },

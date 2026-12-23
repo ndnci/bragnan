@@ -28,6 +28,7 @@ import { confirmAction } from "./Confirm";
 import { ApprovalCard, type Asked } from "./run/ApprovalCard";
 import { DisabledReason, InfoBadge, SubmitButton } from "./Explain";
 import { FormActions, FormModal, useFormOpen } from "./FormModal";
+import { HabitProposals } from "./HabitProposals";
 import { ListSkeleton, useNotify } from "./panels/ui";
 import {
   useCreateReminder,
@@ -193,6 +194,7 @@ function SubjectList({ enabled, onOpen }: { enabled: boolean; onOpen: (id: strin
       </div>
       <div className="flex max-h-[460px] flex-col gap-2 overflow-y-auto p-3">
         {(count.data?.pending_approvals ?? 0) > 0 && <Approvals enabled={enabled} />}
+        <HabitProposals enabled={enabled} />
         {!subjects.data ? (
           <ListSkeleton />
         ) : subjects.data.length === 0 ? (

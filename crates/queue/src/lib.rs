@@ -32,6 +32,7 @@ pub const OPTIONAL_KINDS: &[&str] = &[
     "apps.publications_check",
     "apps.python_runtime",
     "files.migrate",
+    "habits.draft",
     "installs.count",
     "learning.reflect",
     "learning.review",

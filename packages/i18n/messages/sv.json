@@ -2292,13 +2292,11 @@
     },
     "learned": {
       "title": "Vad Bragnan har lärt sig",
-      "none": "Inget än. När du flyttar en begäran till ett annat ämne kommer du att se det här.",
       "goes": "Går till “{title}”",
       "not": "inte till “{title}”",
       "notNew": "inte till ett eget ämne",
       "forget": "Glöm denna rättelse",
       "forgetAll": "Glöm allt",
-      "forgetAllConfirm": "{count, plural, one {Bragnan glömmer denna rättelse. Din begäran stannar i sitt ämne.} other {Bragnan glömmer dessa {count} rättelser. Dina begäranden stannar i sina ämnen.}}",
       "more": "Visa alla {count}"
     }
   },

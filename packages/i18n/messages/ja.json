@@ -2292,13 +2292,11 @@
     },
     "learned": {
       "title": "Bragnanが学んだこと",
-      "none": "まだ何もありません。リクエストを別のトピックに移動すると、ここに表示されます。",
       "goes": "「{title}」に入れる",
       "not": "「{title}」には入れない",
       "notNew": "独立したトピックにはしない",
       "forget": "この修正を忘れる",
       "forgetAll": "すべてを忘れる",
-      "forgetAllConfirm": "{count, plural, one {Bragnanはこの修正を忘れます。リクエストはそのトピックのままです。} other {Bragnanはこれら{count}件の修正を忘れます。リクエストはそれぞれのトピックのままです。}}",
       "more": "全{count}件を表示"
     }
   },

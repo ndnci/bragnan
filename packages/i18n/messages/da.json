@@ -2292,13 +2292,11 @@
     },
     "learned": {
       "title": "Hvad Bragnan har lært",
-      "none": "Intet endnu. Når du flytter en anmodning til et andet emne, vil du se det her.",
       "goes": "Går til “{title}”",
       "not": "ikke til “{title}”",
       "notNew": "ikke til et separat emne",
       "forget": "Glem denne rettelse",
       "forgetAll": "Glem alt",
-      "forgetAllConfirm": "{count, plural, one {Bragnan glemmer denne rettelse. Din anmodning forbliver under sit emne.} other {Bragnan glemmer disse {count} rettelser. Dine anmodninger forbliver under deres emner.}}",
       "more": "Vis alle {count}"
     }
   },

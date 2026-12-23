@@ -344,6 +344,10 @@ function ChannelsForm({
     ? null
     : t(admin ? "channels.emailUnavailableAdmin" : "channels.emailUnavailable");
   const [s, setS] = useState<NotificationSettings>(initial);
+  // And those turned off elsewhere (a proposal the person accepted, the terminal), to turn them on again.
+  const others = Object.keys(initial.kinds ?? {}).filter((k) => !(KINDS as readonly string[]).includes(k));
+  const kinds = [...KINDS, ...others] as Parameters<typeof tk>[0][];
+  const nameOf = (k: (typeof kinds)[number]) => (tk.has(k) ? tk(k) : k);
   const quiet = s.quiet_start != null && s.quiet_end != null;
   const set = (patch: Partial<NotificationSettings>) => setS((v) => ({ ...v, ...patch }));
   const columns: ChannelKey[] = chatAvailable ? ["push", "email", "chat"] : ["push", "email"];
@@ -405,9 +409,9 @@ function ChannelsForm({
             </Table.Tr>
           </Table.Thead>
           <Table.Tbody>
-            {KINDS.map((k) => (
+            {kinds.map((k) => (
               <Table.Tr key={k}>
-                <Table.Td>{tk(k)}</Table.Td>
+                <Table.Td>{nameOf(k)}</Table.Td>
                 {columns.map((c) => (
                   <Table.Td key={c}>
                     <div className="flex justify-center">
@@ -419,7 +423,7 @@ function ChannelsForm({
                         <Switch
                           size="xs"
                           color="accent"
-                          aria-label={`${tk(k)} · ${t(`channels.${c}Short`)}`}
+                          aria-label={`${nameOf(k)} · ${t(`channels.${c}Short`)}`}
                           disabled={!channelOn[c]}
                           checked={kindOn(k, c)}
                           onChange={(e) => setKind(k, c, e.currentTarget.checked)}

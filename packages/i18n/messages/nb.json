@@ -2292,13 +2292,11 @@
     },
     "learned": {
       "title": "Hva Bragnan har lært",
-      "none": "Ingenting ennå. Når du flytter en forespørsel til et annet emne, vil du se det her.",
       "goes": "Går til «{title}»",
       "not": "ikke til «{title}»",
       "notNew": "ikke til et eget emne",
       "forget": "Glem denne korrigeringen",
       "forgetAll": "Glem alt",
-      "forgetAllConfirm": "{count, plural, one {Bragnan glemmer denne korrigeringen. Forespørselen din blir værende i emnet sitt.} other {Bragnan glemmer disse {count} korrigeringene. Forespørslene dine blir værende i emnene sine.}}",
       "more": "Vis alle {count}"
     }
   },

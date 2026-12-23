@@ -2292,13 +2292,11 @@
     },
     "learned": {
       "title": "Was Bragnan gelernt hat",
-      "none": "Noch nichts. Wenn du eine Anfrage in ein anderes Thema verschiebst, siehst du es hier.",
       "goes": "Gehört in „{title}“",
       "not": "nicht in „{title}“",
       "notNew": "nicht in ein eigenes Thema",
       "forget": "Diese Korrektur vergessen",
       "forgetAll": "Alles vergessen",
-      "forgetAllConfirm": "{count, plural, one {Bragnan vergisst diese Korrektur. Deine Anfrage bleibt in ihrem Thema.} other {Bragnan vergisst diese {count} Korrekturen. Deine Anfragen bleiben in ihren Themen.}}",
       "more": "Alle {count} anzeigen"
     }
   },
