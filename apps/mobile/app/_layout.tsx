@@ -2,6 +2,7 @@ import "@/intl"; // first: the texts need it
 import { useEffect, useState, type ReactNode } from "react";
 import { View } from "react-native";
 import { Stack, useRouter } from "expo-router";
+import { NavigationBar } from "expo-navigation-bar";
 import { StatusBar } from "expo-status-bar";
 import * as Notifications from "expo-notifications";
 import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
@@ -9,6 +10,7 @@ import { useTranslations } from "use-intl";
 import { unwrap } from "@bragnan/sdk";
 import { AppProvider, useApp } from "@/state";
 import { I18n } from "@/i18n";
+import { LeaveDemo } from "@/ui/Demo";
 import { useTheme } from "@/ui/theme";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -53,7 +55,7 @@ function Navigation() {
   const t = useTranslations();
   const theme = useTheme();
   const router = useRouter();
-  const { ready, instance, instances, use } = useApp();
+  const { ready, instance, instances, use, demo } = useApp();
 
   // Opening a notification: switch to its instance and show its subject (ADR-0068), or the inbox
   // when it names none (an older instance).
@@ -78,12 +80,15 @@ function Navigation() {
   return (
     <>
       <StatusBar style="auto" />
+      <NavigationBar style="auto" />
       <Stack
         screenOptions={{
           headerStyle: { backgroundColor: theme.bg },
           headerShadowVisible: false,
           headerTintColor: theme.text,
           contentStyle: { backgroundColor: theme.bg },
+          // On every screen, at the same place.
+          headerRight: demo ? () => <LeaveDemo /> : undefined,
         }}
       >
         <Stack.Screen name="index" options={{ headerShown: false }} />

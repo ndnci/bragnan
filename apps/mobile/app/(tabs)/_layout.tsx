@@ -8,6 +8,8 @@ import { Guide } from "@/ui/Guide";
 import { places } from "@/ui/guideSteps";
 import { NoticeBanner } from "@/ui/NoticeBanner";
 import { Icon, type IconName } from "@/ui/icons";
+import { useApp } from "@/state";
+import { LeaveDemo } from "@/ui/Demo";
 import { useTheme } from "@/ui/theme";
 import { MORNING_FOOT } from "@/presence/Morning";
 
@@ -18,6 +20,7 @@ export default function TabsLayout() {
   const theme = useTheme();
   const morning = useColorScheme() !== "dark";
   const { bottom } = useSafeAreaInsets();
+  const { demo } = useApp();
   const inbox = useInboxCount().data;
   const waiting = (inbox?.pending_approvals ?? 0) + (inbox?.unread ?? 0);
   // Icons alone, unless the person wants their names (Settings). A screen reader says them anyway.
@@ -38,6 +41,13 @@ export default function TabsLayout() {
           headerStyle: { backgroundColor: theme.bg },
           headerShadowVisible: false,
           headerTintColor: theme.text,
+          headerRight: demo
+            ? () => (
+                <View style={{ marginEnd: 12 }}>
+                  <LeaveDemo />
+                </View>
+              )
+            : undefined,
           tabBarShowLabel: named,
           // The keyboard leaves little room: it is for what the person writes about.
           tabBarHideOnKeyboard: true,

@@ -211,6 +211,7 @@ gnupg
 googlemail
 googleusercontent
 GRACETIME
+gradlew
 grapharea
 greppable
 gsub
@@ -253,6 +254,7 @@ ionos
 IONOS
 iorigin
 ipath
+iphonesimulator
 isready
 italiaonline
 iurl
@@ -263,6 +265,7 @@ journalctl
 jsqr
 Jxpf
 kdevelop
+keepclassmembers
 killpg
 Kiritimati
 klass
@@ -290,6 +293,7 @@ linkding
 listdir
 listrow
 LocalAI
+logcat
 mailboxorg
 mailcom
 mailru
@@ -488,6 +492,8 @@ Scaleway
 scancode
 sccache
 SCIM
+screencap
+sdcard
 seccomp
 sectiontitle
 securecode
@@ -527,6 +533,7 @@ svix
 swapfile
 swapon
 Swatinem
+swiftshader
 swould
 Syft
 syncer
@@ -557,6 +564,7 @@ Tutanota
 tutanota
 typeform
 tzdb
+uiautomator
 Ulimits
 Unconfigured
 unionpay
@@ -607,6 +615,7 @@ wordprocessingml
 xact
 xcdn
 xclippy
+xcworkspace
 xinfo
 xmat
 xoauth

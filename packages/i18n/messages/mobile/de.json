@@ -7,7 +7,8 @@
     "error": "Etwas ist schiefgelaufen.",
     "role": "Deine Rolle auf dieser Instanz erlaubt dies nicht. Frage jemanden, der dort für die Verwaltung von Personen zuständig ist.",
     "offline": "{host} ist nicht erreichbar. Prüfe deine Verbindung.",
-    "done": "Fertig"
+    "done": "Fertig",
+    "leaveDemo": "Demo verlassen"
   },
   "connect": {
     "title": "Dieses Telefon koppeln",
@@ -17,6 +18,8 @@
     "paste": "Kopplungslink einfügen",
     "pasteLabel": "Kopplungslink",
     "manual": "Adresse und Code eingeben",
+    "demo": "Demo ausprobieren",
+    "demoHint": "Noch kein Bragnan? Sehen Sie sich mit erfundenen Daten um, ohne Server.",
     "url": "Adresse der Instanz",
     "code": "Kopplungscode",
     "check": "Instanz prüfen",

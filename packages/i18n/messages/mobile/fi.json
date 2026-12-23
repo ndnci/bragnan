@@ -7,7 +7,8 @@
     "error": "Jotain meni pieleen.",
     "role": "Roolisi tässä instanssissa ei salli tätä. Kysy joltakulta, joka hallinnoi ihmisiä siellä.",
     "offline": "Ei yhteyttä kohteeseen {host}. Tarkista verkkoyhteys.",
-    "done": "Valmis"
+    "done": "Valmis",
+    "leaveDemo": "Poistu demosta"
   },
   "connect": {
     "title": "Yhdistä tämä puhelin",
@@ -17,6 +18,8 @@
     "paste": "Liitä yhdistämislinkki",
     "pasteLabel": "Yhdistämislinkki",
     "manual": "Kirjoita osoite ja koodi",
+    "demo": "Kokeile demoa",
+    "demoHint": "Eikö sinulla ole vielä Bragnania? Tutustu keksityillä tiedoilla, ilman palvelinta.",
     "url": "Instanssin osoite",
     "code": "Yhdistämiskoodi",
     "check": "Tarkista instanssi",

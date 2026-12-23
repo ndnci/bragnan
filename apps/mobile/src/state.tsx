@@ -14,7 +14,17 @@ import {
 } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { createBragnanClient, type BragnanClient } from "@bragnan/sdk";
-import { checkAddress, Instances, Session, type Instance, type Paired } from "@bragnan/client";
+import {
+  checkAddress,
+  Instances,
+  Session,
+  type Instance,
+  type Paired,
+  type StreamingFetch,
+} from "@bragnan/client";
+import { fetch as streamingFetch } from "expo/fetch";
+import { openDemo, type Demo } from "./demo";
+import { deviceLocale } from "./i18n";
 import { secureStore } from "./secure";
 
 /** Development builds also talk to plain-HTTP test instances. */
@@ -31,6 +41,10 @@ interface AppState {
   instance?: Instance;
   session?: Session;
   api?: BragnanClient;
+  /** A `fetch` whose answer is read as it arrives, for the streams of the instance in use. */
+  streaming: StreamingFetch;
+  /** The demo, while it is open: it is then the instance in use (ADR-0129). */
+  demo?: Demo;
   notice: Notice | null;
   paired(p: Paired): Promise<void>;
   use(id: string): Promise<void>;
@@ -39,6 +53,9 @@ interface AppState {
   /** Remembers whether this phone gets notifications from the instance in use. */
   setPush(on: boolean): Promise<void>;
   dismiss(): void;
+  tryDemo(): Promise<void>;
+  /** Goes back to the person's own instance, if this phone has one. */
+  leaveDemo(): void;
 }
 
 const Ctx = createContext<AppState | null>(null);
@@ -48,7 +65,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const qc = useQueryClient();
   const [ready, setReady] = useState(false);
   const [instances, setInstances] = useState<Instance[]>([]);
-  const [instance, setInstance] = useState<Instance>();
+  const [own, setInstance] = useState<Instance>();
+  const [demo, setDemo] = useState<Demo>();
   const [notice, setNotice] = useState<Notice | null>(null);
   const checked = useRef(new Set<string>());
 
@@ -61,14 +79,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
     void reload().finally(() => setReady(true));
   }, [reload]);
 
-  const session = useMemo(
+  const paired = useMemo(
     () =>
-      instance &&
-      new Session(instance, store, fetch, () =>
-        setNotice({ kind: "signedOut", host: new URL(instance.url).host }),
-      ),
-    [instance],
+      own &&
+      new Session(own, store, fetch, () => setNotice({ kind: "signedOut", host: new URL(own.url).host })),
+    [own],
   );
+  const session = demo?.session ?? paired;
+  const instance = session?.instance;
   const api = useMemo(
     () =>
       session ? createBragnanClient({ baseUrl: session.instance.url, fetch: session.fetch }) : undefined,
@@ -77,14 +95,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   // Once per instance and launch: does it still answer with its key, and at which address?
   useEffect(() => {
-    if (!instance || checked.current.has(instance.id)) return;
-    checked.current.add(instance.id);
-    const host = new URL(instance.url).host;
-    void checkAddress(instance, fetch, allowHttp).then((r) => {
+    if (!own || checked.current.has(own.id)) return;
+    checked.current.add(own.id);
+    const host = new URL(own.url).host;
+    void checkAddress(own, fetch, allowHttp).then((r) => {
       if (r.kind === "moved") setNotice({ kind: "moved", host, url: r.url });
       if (r.kind === "untrusted") setNotice({ kind: "untrusted", host });
     });
-  }, [instance]);
+  }, [own]);
 
   const value: AppState = {
     ready,
@@ -92,16 +110,20 @@ export function AppProvider({ children }: { children: ReactNode }) {
     instance,
     session,
     api,
-    notice,
+    streaming: demo?.streaming ?? (streamingFetch as unknown as StreamingFetch),
+    demo,
+    notice: demo ? null : notice,
     async paired(p) {
       await store.add(p.instance, p.tokens);
       checked.current.add(p.instance.id);
+      setDemo(undefined);
       qc.clear();
       setNotice(null);
       await reload();
     },
     async use(id) {
       await store.setActive(id);
+      setDemo(undefined);
       qc.clear();
       setNotice(null);
       await reload();
@@ -122,18 +144,27 @@ export function AppProvider({ children }: { children: ReactNode }) {
       await reload();
     },
     async acceptMove() {
-      if (notice?.kind !== "moved" || !instance) return;
-      await store.update(instance.id, { url: notice.url, name: new URL(notice.url).host });
+      if (notice?.kind !== "moved" || !own) return;
+      await store.update(own.id, { url: notice.url, name: new URL(notice.url).host });
       setNotice(null);
       await reload();
     },
     async setPush(on) {
-      if (!instance) return;
-      await store.update(instance.id, { push: on });
+      if (!own || demo) return;
+      await store.update(own.id, { push: on });
       await reload();
     },
     dismiss() {
       setNotice(null);
+    },
+    async tryDemo() {
+      const opened = await openDemo(deviceLocale());
+      qc.clear();
+      setDemo(opened);
+    },
+    leaveDemo() {
+      setDemo(undefined);
+      qc.clear();
     },
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

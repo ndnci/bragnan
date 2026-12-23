@@ -1,13 +1,27 @@
 import type { ExpoConfig } from "expo/config";
+import * as recording from "./recording";
 
 // Builds that want remote notifications set their own Expo project (EAS) and app identifiers:
 // nothing here points at a hosted service by default.
 const projectId = process.env.BRAGNAN_EAS_PROJECT_ID;
-const bundle = process.env.BRAGNAN_APP_ID ?? "org.bragnan.app";
+const bundle = process.env.BRAGNAN_APP_ID ?? "com.bragnan.app";
 
 /** Why the app asks, as the phone says it. */
 const CAMERA = "Scan the pairing code of your Bragnan instance, and take pictures to send to your assistant.";
 const MICROPHONE = "Talk to your assistant when you touch the microphone.";
+
+/**
+ * What R8 must leave in a release build: without it, the app stops when the sphere is drawn. These are the rules
+ * expo-gl has by itself from its version 59, to be taken out here then.
+ */
+const KEEP_GL = `
+-keepclassmembers class expo.modules.gl.GLView {
+  public <init>(android.content.Context, expo.modules.kotlin.AppContext);
+}
+-keepclassmembers class expo.modules.gl.GLContext {
+  public void flush();
+}
+`;
 
 const config: ExpoConfig = {
   name: "Bragnan",
@@ -20,8 +34,12 @@ const config: ExpoConfig = {
   icon: "./assets/icon.png",
   ios: {
     bundleIdentifier: bundle,
-    supportsTablet: true,
+    // An iPad runs the app as an iPhone does. Its own layout comes first, then this: the App Store asks
+    // for pictures of what an app says it supports.
+    supportsTablet: false,
     infoPlist: {
+      // HTTPS, and the check of the instance's signature: nothing to declare at each upload.
+      ITSAppUsesNonExemptEncryption: false,
       NSCameraUsageDescription: CAMERA,
       NSMicrophoneUsageDescription: MICROPHONE,
     },
@@ -30,10 +48,17 @@ const config: ExpoConfig = {
     package: bundle,
     adaptiveIcon: { foregroundImage: "./assets/adaptive-icon.png", backgroundColor: "#05021a" },
     permissions: ["CAMERA", "RECORD_AUDIO", "POST_NOTIFICATIONS"],
-    blockedPermissions: ["ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION", "READ_CONTACTS"],
+    blockedPermissions: [
+      "ACCESS_FINE_LOCATION",
+      "ACCESS_COARSE_LOCATION",
+      "READ_CONTACTS",
+      // The project Expo makes has it, for the errors of a development build.
+      "SYSTEM_ALERT_WINDOW",
+    ],
   },
   plugins: [
     "expo-router",
+    ["expo-build-properties", { android: { extraProguardRules: KEEP_GL } }],
     "expo-secure-store",
     // Said, although it is the default: Expo Go reads it here to lay Arabic out from right to left.
     ["expo-localization", { supportsRTL: true }],
@@ -44,7 +69,9 @@ const config: ExpoConfig = {
       { backgroundColor: "#f4f3f9", dark: { backgroundColor: "#0b0d13" } },
     ],
     ["expo-camera", { cameraPermission: CAMERA }],
-    ["expo-audio", { microphonePermission: MICROPHONE }],
+    // An answer is read while the app is open. Both stores want a reason for playing in the background,
+    // which is otherwise declared by itself.
+    ["expo-audio", { microphonePermission: MICROPHONE, enableBackgroundPlayback: false }],
     [
       "expo-image-picker",
       {
@@ -63,7 +90,11 @@ const config: ExpoConfig = {
     ["expo-notifications", { icon: "./assets/notification-icon.png", color: "#5b3dff" }],
   ],
   experiments: { typedRoutes: false },
-  extra: projectId ? { eas: { projectId } } : {},
+  // Whether there is a demo to try (src/demo).
+  extra: {
+    demo: recording.there,
+    ...(projectId && { eas: { projectId } }),
+  },
 };
 
 export default config;

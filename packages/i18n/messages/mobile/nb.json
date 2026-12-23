@@ -7,7 +7,8 @@
     "error": "Noe gikk galt.",
     "role": "Rollen din på denne instansen tillater ikke dette. Spør noen som administrerer personer der.",
     "offline": "Kan ikke nå {host}. Sjekk tilkoblingen din.",
-    "done": "Ferdig"
+    "done": "Ferdig",
+    "leaveDemo": "Forlat demoen"
   },
   "connect": {
     "title": "Koble til denne telefonen",
@@ -17,6 +18,8 @@
     "paste": "Lim inn en paringslenke",
     "pasteLabel": "Paringslenke",
     "manual": "Skriv inn adressen og koden",
+    "demo": "Prøv demoen",
+    "demoHint": "Har du ikke Bragnan ennå? Se deg rundt med oppdiktede data, uten server.",
     "url": "Instansadresse",
     "code": "Paringskode",
     "check": "Sjekk instansen",

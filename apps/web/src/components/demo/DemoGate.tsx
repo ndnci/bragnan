@@ -7,7 +7,17 @@
 import { Center, Loader, Text } from "@mantine/core";
 import { notifications, notificationsStore } from "@mantine/notifications";
 import { useQueryClient } from "@tanstack/react-query";
-import { install, isDemoData, type AccountName, type ApiDocument, type DemoData } from "@bragnan/demo";
+import {
+  inLanguage,
+  install,
+  isDemoData,
+  translator,
+  type AccountName,
+  type ApiDocument,
+  type DemoData,
+  type DemoTexts,
+  type Fiction,
+} from "@bragnan/demo";
 import { direction, isLocale, negotiateLocale, type Locale } from "@bragnan/i18n";
 import { withLimits } from "@bragnan/i18n/limits";
 import {
@@ -21,7 +31,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { missingFormats } from "@/i18n/browser-formats";
 import { ADMINISTRATION, CAPABILITIES } from "@/lib/capabilities";
 import { DemoBanner } from "./DemoBanner";
-import { inLanguage, translator, type DemoTexts, type Fiction } from "./requests";
 
 const LOCALE = "bragnan-demo-locale";
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";

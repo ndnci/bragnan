@@ -150,7 +150,8 @@ function Paragraph({ content }: { content: Inline[] }) {
 export function Words({ content }: { content: Inline[] }) {
   const theme = useTheme();
   // The screens of Bragnan an answer links to open on its site.
-  const site = useApp().session?.instance.url.replace(/\/$/, "") ?? "";
+  const { session, demo } = useApp();
+  const site = session?.instance.url.replace(/\/$/, "") ?? "";
   return content.map((c, i) => {
     switch (c.kind) {
       case "text":
@@ -172,6 +173,8 @@ export function Words({ content }: { content: Inline[] }) {
           </Text>
         );
       case "link":
+        // The demo has no site.
+        if (demo && c.href.startsWith("/")) return <Words key={i} content={c.content} />;
         return (
           <Text
             key={i}

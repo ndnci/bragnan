@@ -110,7 +110,8 @@ export function Button({
 }) {
   const t = useTheme();
   const off = disabled || busy;
-  const bg = kind === "primary" ? t.accent : "transparent";
+  // Never see-through: on the home screen, planets go by behind it.
+  const bg = kind === "primary" ? t.accent : t.surface;
   const fg = kind === "primary" ? t.accentText : kind === "danger" ? t.danger : t.accent;
   return (
     <Pressable
@@ -219,7 +220,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  buttonText: { fontSize: 16, fontWeight: "600" },
+  buttonText: { fontSize: 16, fontWeight: "600", textAlign: "center" },
   small: { minHeight: 34, borderRadius: 17, paddingHorizontal: 13 },
   smallText: { fontSize: 13 },
   field: { gap: 4 },

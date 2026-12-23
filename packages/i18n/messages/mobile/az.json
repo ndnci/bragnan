@@ -7,7 +7,8 @@
     "error": "Nəsə səhv getdi.",
     "role": "Bu instansiyadakı rolunuz buna icazə vermir. Orada insanları idarə edən birindən soruşun.",
     "offline": "{host} ilə əlaqə qurmaq mümkün deyil. Bağlantınızı yoxlayın.",
-    "done": "Hazır"
+    "done": "Hazır",
+    "leaveDemo": "Demodan çıxın"
   },
   "connect": {
     "title": "Bu telefonu cütləşdirin",
@@ -17,6 +18,8 @@
     "paste": "Cütləşdirmə linkini yapışdırın",
     "pasteLabel": "Cütləşdirmə linki",
     "manual": "Ünvanı və kodu yazın",
+    "demo": "Demonu sınayın",
+    "demoHint": "Hələ Bragnan yoxdur? Uydurma məlumatlarla, serversiz nəzər salın.",
     "url": "Nüsxə ünvanı",
     "code": "Cütləşdirmə kodu",
     "check": "Nüsxəni yoxlayın",

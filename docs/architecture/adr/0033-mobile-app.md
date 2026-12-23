@@ -1,6 +1,6 @@
 # ADR-0033: The phone app
 
-Status: Accepted · Date: 2026-12-10
+Status: Accepted, amended by ADR-0068, ADR-0128 and ADR-0129 · Date: 2026-12-10
 
 ## Context
 The specification asks for an Expo app for iOS and Android. It must give access to:
@@ -100,8 +100,7 @@ cache.
   pairs a phone like anyone else.
 - **Offline storage.** The app shows what the instance returns and caches nothing on disk except
   tokens. A local SQLite store can come later if offline reading proves useful.
-- **Official builds.** Store builds need the operator's or project's Apple, Google and Expo
-  accounts. Publishing them is a release decision, outside this repository's automation.
+- **Official builds.** Decided since, in ADR-0129.
 
 ## Consequences
 - The phone app needs no server-side relay. Its push channel is the only third party, and only

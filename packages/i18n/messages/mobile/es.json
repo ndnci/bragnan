@@ -7,7 +7,8 @@
     "error": "Algo salió mal.",
     "role": "Tu rol en esta instancia no lo permite. Pregunta a alguien que gestione personas allí.",
     "offline": "No se puede conectar con {host}. Revisa tu conexión.",
-    "done": "Listo"
+    "done": "Listo",
+    "leaveDemo": "Salir de la demo"
   },
   "connect": {
     "title": "Vincular este teléfono",
@@ -17,6 +18,8 @@
     "paste": "Pegar un enlace de vinculación",
     "pasteLabel": "Enlace de vinculación",
     "manual": "Escribir la dirección y el código",
+    "demo": "Probar la demo",
+    "demoHint": "¿Aún no tienes Bragnan? Échale un vistazo con datos ficticios, sin servidor.",
     "url": "Dirección de la instancia",
     "code": "Código de vinculación",
     "check": "Comprobar la instancia",

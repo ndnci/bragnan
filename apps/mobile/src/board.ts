@@ -2,10 +2,9 @@
 import { useEffect, useState } from "react";
 import { AppState } from "react-native";
 import { useIsFocused } from "expo-router";
-import { fetch as streamingFetch } from "expo/fetch";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { unwrap } from "@bragnan/sdk";
-import { follow, type StreamingFetch } from "@bragnan/client";
+import { follow } from "@bragnan/client";
 import { CARDS_AT_MOST, CARDS_AT_ONCE, isOver, joined, type RequestCard } from "@bragnan/client/cards";
 import { useApi, useApp } from "./state";
 
@@ -33,7 +32,7 @@ export function useInboxCount() {
 /** The cards, the topic asked about last first, kept up to date while the screen is in front. */
 export function useCards(inFront: boolean): RequestCard[] {
   const api = useApi();
-  const { instance, session } = useApp();
+  const { instance, session, streaming } = useApp();
   const qc = useQueryClient();
   const id = instance?.id;
   const cards = useQuery({
@@ -57,10 +56,10 @@ export function useCards(inFront: boolean): RequestCard[] {
           // Not what was expected: the cards stay as they are until the next event.
         }
       },
-      { f: streamingFetch as unknown as StreamingFetch, signal: ctl.signal, stop: () => false },
+      { f: streaming, signal: ctl.signal, stop: () => false },
     );
     return () => ctl.abort();
-  }, [inFront, known, session, qc, id]);
+  }, [inFront, known, session, streaming, qc, id]);
   return cards.data ?? [];
 }
 

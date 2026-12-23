@@ -107,7 +107,10 @@ export function PrivateChip({
     <View style={styles.row}>
       <Text
         accessibilityHint={t(`about.${how}`)}
-        style={[styles.chip, { color: theme.accent, borderColor: theme.accent }]}
+        style={[
+          styles.chip,
+          { color: theme.accent, borderColor: theme.accent, backgroundColor: theme.surface },
+        ]}
       >
         {t(`chip.${how}`)}
       </Text>
