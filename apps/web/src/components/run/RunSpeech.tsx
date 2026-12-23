@@ -298,19 +298,27 @@ function Words({ text }: { text: string }) {
     const seen = new ResizeObserver(() => setCut(el.scrollHeight > el.clientHeight + 1));
     seen.observe(el);
     return () => seen.disconnect();
-  }, [text, open]);
+  }, [text, open, cut]);
+  const words = (
+    <span ref={ref} className="speech-words" data-whole={open || undefined}>
+      {text}
+    </span>
+  );
+  if (!cut)
+    return (
+      <p className="m-0 min-w-0 text-start" data-testid="run-now">
+        {words}
+      </p>
+    );
   return (
     <UnstyledButton
-      disabled={!cut}
-      aria-expanded={cut ? open : undefined}
+      aria-expanded={open}
       onClick={() => setWhole(open ? null : text)}
       onBlur={() => setWhole(null)}
       className="min-w-0 text-start"
       data-testid="run-now"
     >
-      <span ref={ref} className="speech-words" data-whole={open || undefined}>
-        {text}
-      </span>
+      {words}
     </UnstyledButton>
   );
 }

@@ -335,9 +335,9 @@ test("on a phone the answer has the room: a small sphere in the corner, a head t
   await expect(stepsToggle(page)).toHaveAttribute("aria-expanded", "true");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 
-  // The menu still opens from it, and takes the room it needs.
+  // The menu still opens from it (a list at this width), and the sphere takes its room again.
   await orb.click();
-  await expect(page.locator(".orbit[data-open='true']")).toBeVisible();
+  await expect(page.getByRole("menu", { name: "Main menu" })).toBeVisible();
   await expect.poll(async () => (await orb.boundingBox())!.width).toBeGreaterThan(120);
 });
 
