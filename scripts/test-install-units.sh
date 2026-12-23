@@ -45,7 +45,7 @@ case "$*" in
     if [ -n "${FAKE_STARTS_NOTHING:-}" ] || grep -q distribution "$(cat /run/runsc-registered)"; then
       # What Docker answered on the server of the incident (ADR-0127).
       echo 'docker: Error response from daemon: OCI runtime start failed: starting container: setting up network: creating interfaces from net namespace "/proc/4242/ns/net": cannot run with network enabled in root network namespace' >&2
-      printf '\nSee '"'docker run --help'"'\n' >&2
+      printf '\nRun %s for more information\n' "'docker run --help'" >&2
       exit 125
     fi ;;
 esac
