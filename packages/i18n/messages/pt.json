@@ -935,6 +935,17 @@
       "container": "Sem gVisor",
       "unreachable": "Não está a responder",
       "initial": "Estas são as definições iniciais do servidor até que altere alguma aqui.",
+      "limits": {
+        "title": "Limites",
+        "intro": "Este servidor tem {memory} de memória e {processors}. Um campo deixado vazio segue o servidor e muda com ele. Uma alteração aplica-se ao que começa a seguir: nada do que está aberto é interrompido.",
+        "processors": "{count, plural, one {# processador} other {# processadores}}",
+        "auto": "Automático: {value}",
+        "recommended": "Recomendado aqui: {value}. De {min} a {max}.",
+        "fixed": "Definido no servidor, no ambiente da sandbox: é alterado lá.",
+        "tooMuch": "Com tudo aberto ao mesmo tempo, este servidor pode ficar sem memória: os programas seriam interrompidos antes do seu fim.",
+        "save": "Guardar os limites",
+        "allAuto": "Voltar ao automático"
+      },
       "internet": {
         "label": "Acesso à internet para programas",
         "hint": "Programas e servidores MCP podem aceder aos sites que o sandbox permite. Cada uso pergunta primeiro à pessoa, a menos que ela tenha permitido.",
@@ -2628,6 +2639,7 @@
       "instance": {
         "strain": "O servidor está sobrecarregado",
         "sandbox_off": "A sandbox de código está desligada",
+        "sandbox_limits": "Limites da sandbox de código",
         "update": "Atualização do Bragnan",
         "slow_request": "Solicitação lenta",
         "feature_request": "Funcionalidade solicitada",
@@ -10079,6 +10091,46 @@
         "count": "Quantos",
         "days": "Não mais antigos que, em dias",
         "gb": "Não mais que, em GB, todos juntos"
+      },
+      "sandbox_programs": {
+        "name": "Programas e navegador",
+        "about": "O que os programas que o assistente escreve, os servidores MCP e o seu navegador podem usar deste servidor. Um limite deixado vazio segue a memória e os processadores do servidor.",
+        "runs": "Ao mesmo tempo",
+        "runsHint": "Programas e navegadores juntos. Os outros esperam a sua vez.",
+        "run_memory_mb": "Memória de um programa",
+        "run_memory_mbHint": "Um programa que precisa de mais é interrompido.",
+        "run_cpus": "Processadores de um programa",
+        "run_cpusHint": "A que velocidade um programa pode trabalhar.",
+        "run_pids": "Processos de um programa",
+        "run_pidsHint": "Quantas coisas um programa pode fazer lado a lado.",
+        "run_work_mb": "Espaço em disco de um programa",
+        "run_work_mbHint": "Para os ficheiros que lê e escreve. Esvaziado quando termina.",
+        "browser_memory_mb": "Memória de um navegador",
+        "browser_memory_mbHint": "Páginas pesadas precisam de mais."
+      },
+      "sandbox_workshops": {
+        "name": "Oficinas",
+        "about": "O que as oficinas, onde o assistente de cada pessoa instala software, podem usar deste servidor. Um limite deixado vazio segue a memória e os processadores do servidor.",
+        "workshops": "Abertas ao mesmo tempo",
+        "workshopsHint": "Uma oficina fecha sozinha quando já não é usada. As outras esperam a sua vez.",
+        "workshop_memory_mb": "Memória de uma oficina",
+        "workshop_memory_mbHint": "Usada apenas enquanto está aberta.",
+        "workshop_cpus": "Processadores de uma oficina",
+        "workshop_cpusHint": "A que velocidade instala e calcula.",
+        "workshop_disk_mb": "Espaço em disco por pessoa",
+        "workshop_disk_mbHint": "O que a oficina de cada pessoa pode conter, sem contar as cópias guardadas.",
+        "workshop_keep_free_mb": "Espaço sempre livre no disco",
+        "workshop_keep_free_mbHint": "Abaixo disso, as oficinas não instalam mais nada, para que o Bragnan nunca fique sem espaço."
+      },
+      "sandbox_builds": {
+        "name": "Aplicações em Rust",
+        "about": "O que compilar uma aplicação em Rust pode usar deste servidor. Um limite deixado vazio segue a memória e os processadores do servidor.",
+        "build_memory_mb": "Memória de uma compilação",
+        "build_memory_mbHint": "Com muito pouca, as aplicações grandes não podem ser compiladas.",
+        "build_cpus": "Processadores de uma compilação",
+        "build_cpusHint": "A que velocidade uma aplicação é compilada.",
+        "build_work_mb": "Espaço em disco de uma compilação",
+        "build_work_mbHint": "Esvaziado quando a compilação termina."
       }
     },
     "amounts": {

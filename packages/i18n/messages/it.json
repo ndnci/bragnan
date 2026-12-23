@@ -935,6 +935,17 @@
       "container": "Senza gVisor",
       "unreachable": "Non risponde",
       "initial": "Queste sono le impostazioni iniziali del server finché non ne cambi una qui.",
+      "limits": {
+        "title": "Limiti",
+        "intro": "Questo server ha {memory} di memoria e {processors}. Un campo lasciato vuoto segue il server e cambia con esso. Una modifica si applica a ciò che inizia dopo: nulla di ciò che è aperto viene fermato.",
+        "processors": "{count, plural, one {# processore} other {# processori}}",
+        "auto": "Automatico: {value}",
+        "recommended": "Consigliato qui: {value}. Da {min} a {max}.",
+        "fixed": "Impostato sul server, nell'ambiente della sandbox: viene modificato lì.",
+        "tooMuch": "Con tutto aperto contemporaneamente, questo server potrebbe esaurire la memoria: i programmi verrebbero fermati prima della loro conclusione.",
+        "save": "Salva i limiti",
+        "allAuto": "Torna ad automatico"
+      },
       "internet": {
         "label": "Accesso a internet per i programmi",
         "hint": "I programmi e i server MCP possono raggiungere i siti che la sandbox consente. Ogni uso chiede prima alla persona, a meno che non l'abbia consentito.",
@@ -2628,6 +2639,7 @@
       "instance": {
         "strain": "Il server è sotto stress",
         "sandbox_off": "Il sandbox del codice è disattivato",
+        "sandbox_limits": "Limiti della sandbox del codice",
         "update": "Aggiornamento di Bragnan",
         "slow_request": "Richiesta lenta",
         "feature_request": "Funzionalità richiesta",
@@ -10079,6 +10091,46 @@
         "count": "Quanti",
         "days": "Non più vecchi di, in giorni",
         "gb": "Non più di, in GB, tutti insieme"
+      },
+      "sandbox_programs": {
+        "name": "Programmi e browser",
+        "about": "Cosa i programmi scritti dall'assistente, i server MCP e il suo browser possono prendere da questo server. Un limite lasciato vuoto segue la memoria e i processori del server.",
+        "runs": "Contemporaneamente",
+        "runsHint": "Programmi e browser insieme. Gli altri aspettano il loro turno.",
+        "run_memory_mb": "Memoria di un programma",
+        "run_memory_mbHint": "Un programma che ne richiede di più viene fermato.",
+        "run_cpus": "Processori di un programma",
+        "run_cpusHint": "Quanto velocemente un programma può lavorare.",
+        "run_pids": "Processi di un programma",
+        "run_pidsHint": "Quante cose un programma può fare contemporaneamente.",
+        "run_work_mb": "Spazio su disco di un programma",
+        "run_work_mbHint": "Per i file che legge e scrive. Viene svuotato quando termina.",
+        "browser_memory_mb": "Memoria di un browser",
+        "browser_memory_mbHint": "Le pagine pesanti ne richiedono di più."
+      },
+      "sandbox_workshops": {
+        "name": "Officine",
+        "about": "Cosa le officine, dove l'assistente di ogni persona installa software, possono prendere da questo server. Un limite lasciato vuoto segue la memoria e i processori del server.",
+        "workshops": "Aperte contemporaneamente",
+        "workshopsHint": "Un'officina si chiude da sola quando non viene più utilizzata. Le altre aspettano il loro turno.",
+        "workshop_memory_mb": "Memoria di un'officina",
+        "workshop_memory_mbHint": "Occupata solo mentre è aperta.",
+        "workshop_cpus": "Processori di un'officina",
+        "workshop_cpusHint": "Quanto velocemente installa e calcola.",
+        "workshop_disk_mb": "Spazio su disco per persona",
+        "workshop_disk_mbHint": "Cosa può contenere l'officina di ogni persona, senza contare le copie salvate.",
+        "workshop_keep_free_mb": "Spazio sempre libero sul disco",
+        "workshop_keep_free_mbHint": "Sotto questo, le officine non installano più nulla, in modo che Bragnan non rimanga mai senza spazio."
+      },
+      "sandbox_builds": {
+        "name": "App in Rust",
+        "about": "Cosa la creazione di un'app in Rust può prendere da questo server. Un limite lasciato vuoto segue la memoria e i processori del server.",
+        "build_memory_mb": "Memoria di una build",
+        "build_memory_mbHint": "Con troppo poca, le app grandi non possono essere create.",
+        "build_cpus": "Processori di una build",
+        "build_cpusHint": "Quanto velocemente viene creata un'app.",
+        "build_work_mb": "Spazio su disco di una build",
+        "build_work_mbHint": "Viene svuotato quando la build termina."
       }
     },
     "amounts": {

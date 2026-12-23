@@ -935,6 +935,17 @@
       "container": "不使用 gVisor",
       "unreachable": "无响应",
       "initial": "这些是服务器的初始设置，直到您在此处更改某项。",
+      "limits": {
+        "title": "限制",
+        "intro": "此服务器拥有 {memory} 内存和 {processors}。留空的字段会跟随服务器设置，并随之变化。更改仅影响新启动的内容：已打开的程序不会停止。",
+        "processors": "{count, plural, one {# 个处理器} other {# 个处理器}}",
+        "auto": "自动：{value}",
+        "recommended": "此服务器的推荐值：{value}。范围从 {min} 到 {max}。",
+        "fixed": "在服务器的沙箱环境中设置：在服务器上更改。",
+        "tooMuch": "如果同时打开所有程序，此服务器可能内存不足：程序会在结束前被停止。",
+        "save": "保存限制",
+        "allAuto": "恢复自动"
+      },
       "internet": {
         "label": "程序的互联网访问",
         "hint": "程序和 MCP 服务器可以访问沙箱允许的站点。每次使用时都会先询问用户，除非用户已允许。",
@@ -2628,6 +2639,7 @@
       "instance": {
         "strain": "服务器负载过高",
         "sandbox_off": "代码沙箱已关闭",
+        "sandbox_limits": "代码沙箱的限制",
         "update": "Bragnan 的更新",
         "slow_request": "慢请求",
         "feature_request": "功能请求",
@@ -10079,6 +10091,46 @@
         "count": "数量",
         "days": "不超过多少天",
         "gb": "总计不超过多少 GB"
+      },
+      "sandbox_programs": {
+        "name": "程序和浏览器",
+        "about": "助手编写的程序、MCP 服务器和浏览器可占用的服务器资源。留空的限制将跟随服务器的内存和处理器设置。",
+        "runs": "同时运行",
+        "runsHint": "程序和浏览器合计。其余的需排队等待。",
+        "run_memory_mb": "单个程序内存",
+        "run_memory_mbHint": "需要更多内存的程序将被停止。",
+        "run_cpus": "单个程序处理器",
+        "run_cpusHint": "单个程序的工作速度。",
+        "run_pids": "单个程序进程数",
+        "run_pidsHint": "单个程序可同时执行的任务数。",
+        "run_work_mb": "单个程序磁盘空间",
+        "run_work_mbHint": "用于读写文件。程序结束时清空。",
+        "browser_memory_mb": "单个浏览器内存",
+        "browser_memory_mbHint": "大型页面需要更多内存。"
+      },
+      "sandbox_workshops": {
+        "name": "工坊",
+        "about": "工坊（每个用户的助手在此安装软件）可占用的服务器资源。留空的限制将跟随服务器的内存和处理器设置。",
+        "workshops": "同时打开",
+        "workshopsHint": "工坊在不再使用时自动关闭。其余的需排队等待。",
+        "workshop_memory_mb": "单个工坊内存",
+        "workshop_memory_mbHint": "仅在打开时占用。",
+        "workshop_cpus": "单个工坊处理器",
+        "workshop_cpusHint": "安装和计算的速度。",
+        "workshop_disk_mb": "每用户磁盘空间",
+        "workshop_disk_mbHint": "每个用户工坊可占用的空间，不包括其保存的副本。",
+        "workshop_keep_free_mb": "磁盘上始终保留的空闲空间",
+        "workshop_keep_free_mbHint": "低于此值时，工坊不再安装新内容，以确保 Bragnan 不会耗尽空间。"
+      },
+      "sandbox_builds": {
+        "name": "Rust 应用",
+        "about": "构建 Rust 应用可占用的服务器资源。留空的限制将跟随服务器的内存和处理器设置。",
+        "build_memory_mb": "单个构建内存",
+        "build_memory_mbHint": "内存过少时，大型应用无法构建。",
+        "build_cpus": "构建的处理器",
+        "build_cpusHint": "应用构建的速度。",
+        "build_work_mb": "构建的磁盘空间",
+        "build_work_mbHint": "构建结束时清空。"
       }
     },
     "amounts": {

@@ -935,6 +935,17 @@
       "container": "Uden gVisor",
       "unreachable": "Svarer ikke",
       "initial": "Dette er serverens oprindelige indstillinger, indtil du ændrer en her.",
+      "limits": {
+        "title": "Grænser",
+        "intro": "Denne server har {memory} hukommelse og {processors}. Et tomt felt følger serveren og ændres med den. En ændring gælder for det, der starter derefter: intet, der er åbent, stoppes.",
+        "processors": "{count, plural, one {# processor} other {# processorer}}",
+        "auto": "Automatisk: {value}",
+        "recommended": "Anbefalet her: {value}. Fra {min} til {max}.",
+        "fixed": "Indstillet på serveren, i sandkassens miljø: det ændres der.",
+        "tooMuch": "Med alt åbent på én gang kan denne server løbe tør for hukommelse: programmer ville blive stoppet før deres afslutning.",
+        "save": "Gem grænserne",
+        "allAuto": "Tilbage til automatisk"
+      },
       "internet": {
         "label": "Internetadgang for programmer",
         "hint": "Programmer og MCP-servere kan nå de sider, sandkassen tillader. Hver brug spørger først personen, medmindre de har tilladt det.",
@@ -2628,6 +2639,7 @@
       "instance": {
         "strain": "Serveren har det svært",
         "sandbox_off": "Kodesandboksen er slukket",
+        "sandbox_limits": "Grænser for kodesandkassen",
         "update": "Opdatering af Bragnan",
         "slow_request": "Langsom forespørgsel",
         "feature_request": "Funktion forespurgt",
@@ -10079,6 +10091,46 @@
         "count": "Hvor mange",
         "days": "Ikke ældre end, i dage",
         "gb": "Ikke mere end, i GB, samlet"
+      },
+      "sandbox_programs": {
+        "name": "Programmer og browser",
+        "about": "Hvad de programmer, assistenten skriver, MCP-serverne og dens browser må tage af denne server. En tom grænse følger serverens hukommelse og processorer.",
+        "runs": "Samtidig",
+        "runsHint": "Programmer og browsere sammen. De andre venter på deres tur.",
+        "run_memory_mb": "Hukommelse for et program",
+        "run_memory_mbHint": "Et program, der har behov for mere, stoppes.",
+        "run_cpus": "Processorer for et program",
+        "run_cpusHint": "Hvor hurtigt et program kan arbejde.",
+        "run_pids": "Processer for et program",
+        "run_pidsHint": "Hvor mange ting et program kan gøre sideløbende.",
+        "run_work_mb": "Diskplads for et program",
+        "run_work_mbHint": "For de filer, det læser og skriver. Tømmes, når det afsluttes.",
+        "browser_memory_mb": "Hukommelse for en browser",
+        "browser_memory_mbHint": "Tunge sider har brug for mere."
+      },
+      "sandbox_workshops": {
+        "name": "Værksteder",
+        "about": "Hvad værkstederne, hvor hver persons assistent installerer software, må tage af denne server. En tom grænse følger serverens hukommelse og processorer.",
+        "workshops": "Åbne på samme tid",
+        "workshopsHint": "Et værksted lukker af sig selv, når det ikke længere bruges. De andre venter på deres tur.",
+        "workshop_memory_mb": "Hukommelse for et værksted",
+        "workshop_memory_mbHint": "Bruges kun, mens det er åbent.",
+        "workshop_cpus": "Processorer for et værksted",
+        "workshop_cpusHint": "Hvor hurtigt det installerer og beregner.",
+        "workshop_disk_mb": "Diskplads pr. person",
+        "workshop_disk_mbHint": "Hvad hver persons værksted må indeholde, de gemte kopier ikke medregnet.",
+        "workshop_keep_free_mb": "Altid fri plads på disken",
+        "workshop_keep_free_mbHint": "Under dette installerer værksteder ikke mere, så Bragnan aldrig løber tør for plads."
+      },
+      "sandbox_builds": {
+        "name": "Apps i Rust",
+        "about": "Hvad bygning af en app i Rust må tage af denne server. En tom grænse følger serverens hukommelse og processorer.",
+        "build_memory_mb": "Hukommelse for en build",
+        "build_memory_mbHint": "Med for lidt kan store apps ikke bygges.",
+        "build_cpus": "Processorer for en build",
+        "build_cpusHint": "Hvor hurtigt en app bygges.",
+        "build_work_mb": "Diskplads for en build",
+        "build_work_mbHint": "Tømmes, når buildet er færdigt."
       }
     },
     "amounts": {

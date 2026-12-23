@@ -935,6 +935,17 @@
       "container": "Utan gVisor",
       "unreachable": "Svarar inte",
       "initial": "Dessa är serverns ursprungliga inställningar tills du ändrar en här.",
+      "limits": {
+        "title": "Gränser",
+        "intro": "Denna server har {memory} minne och {processors}. Ett fält som lämnas tomt följer servern och ändras med den. En ändring gäller det som startar härnäst: inget som är öppet stoppas.",
+        "processors": "{count, plural, one {# processor} other {# processorer}}",
+        "auto": "Automatiskt: {value}",
+        "recommended": "Rekommenderat här: {value}. Från {min} till {max}.",
+        "fixed": "Inställt på servern, i sandlådans miljö: det ändras där.",
+        "tooMuch": "Med allt öppet samtidigt kan denna server få ont om minne: program stoppas innan de är klara.",
+        "save": "Spara gränserna",
+        "allAuto": "Tillbaka till automatiskt"
+      },
       "internet": {
         "label": "Internetåtkomst för program",
         "hint": "Program och MCP-servrar kan nå de webbplatser som sandlådan tillåter. Varje användning frågar personen först om de inte har tillåtit det.",
@@ -2628,6 +2639,7 @@
       "instance": {
         "strain": "Servern lider",
         "sandbox_off": "Kodsandlådan är avstängd",
+        "sandbox_limits": "Gränser för kodsandlådan",
         "update": "Uppdatering av Bragnan",
         "slow_request": "Långsam begäran",
         "feature_request": "Funktion efterfrågad",
@@ -10079,6 +10091,46 @@
         "count": "Hur många",
         "days": "Inte äldre än, i dagar",
         "gb": "Inte mer än, i GB, totalt"
+      },
+      "sandbox_programs": {
+        "name": "Program och webbläsare",
+        "about": "Vad programmen som assistenten skriver, MCP-servrarna och dess webbläsare får ta av denna server. En gräns som lämnas tom följer serverns minne och processorer.",
+        "runs": "Samtidigt",
+        "runsHint": "Program och webbläsare tillsammans. De andra väntar på sin tur.",
+        "run_memory_mb": "Minne för ett program",
+        "run_memory_mbHint": "Ett program som behöver mer stoppas.",
+        "run_cpus": "Processorer för ett program",
+        "run_cpusHint": "Hur snabbt ett program får arbeta.",
+        "run_pids": "Processer för ett program",
+        "run_pidsHint": "Hur många saker ett program får göra samtidigt.",
+        "run_work_mb": "Diskutrymme för ett program",
+        "run_work_mbHint": "För filerna det läser och skriver. Töms när det avslutas.",
+        "browser_memory_mb": "Minne för en webbläsare",
+        "browser_memory_mbHint": "Tunga sidor behöver mer."
+      },
+      "sandbox_workshops": {
+        "name": "Verkstäder",
+        "about": "Vad verkstäderna, där varje persons assistent installerar programvara, får ta av denna server. En gräns som lämnas tom följer serverns minne och processorer.",
+        "workshops": "Öppna samtidigt",
+        "workshopsHint": "En verkstad stänger av sig själv när den inte längre används. De andra väntar på sin tur.",
+        "workshop_memory_mb": "Minne för en verkstad",
+        "workshop_memory_mbHint": "Används bara medan den är öppen.",
+        "workshop_cpus": "Processorer för en verkstad",
+        "workshop_cpusHint": "Hur snabbt den installerar och beräknar.",
+        "workshop_disk_mb": "Diskutrymme per person",
+        "workshop_disk_mbHint": "Vad varje persons verkstad får innehålla, de sparade kopiorna oräknade.",
+        "workshop_keep_free_mb": "Alltid ledigt på disken",
+        "workshop_keep_free_mbHint": "Under detta installerar verkstäder inget mer, så att Bragnan aldrig får slut på utrymme."
+      },
+      "sandbox_builds": {
+        "name": "Appar i Rust",
+        "about": "Vad byggandet av en app i Rust får ta av denna server. En gräns som lämnas tom följer serverns minne och processorer.",
+        "build_memory_mb": "Minne för ett bygge",
+        "build_memory_mbHint": "Med för lite kan stora appar inte byggas.",
+        "build_cpus": "Processorer för ett bygge",
+        "build_cpusHint": "Hur snabbt en app byggs.",
+        "build_work_mb": "Diskutrymme för ett bygge",
+        "build_work_mbHint": "Töms när bygget är klart."
       }
     },
     "amounts": {

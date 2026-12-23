@@ -935,6 +935,17 @@
       "container": "Uten gVisor",
       "unreachable": "Svarer ikke",
       "initial": "Dette er serverens opprinnelige innstillinger inntil du endrer en her.",
+      "limits": {
+        "title": "Grenser",
+        "intro": "Denne serveren har {memory} minne og {processors}. Et tomt felt følger serveren og endres med den. En endring gjelder for det som starter etterpå: ingenting som er åpent, stoppes.",
+        "processors": "{count, plural, one {# prosessor} other {# prosessorer}}",
+        "auto": "Automatisk: {value}",
+        "recommended": "Anbefalt her: {value}. Fra {min} til {max}.",
+        "fixed": "Satt på serveren, i sandkassens miljø: det endres der.",
+        "tooMuch": "Med alt åpent på en gang, kan denne serveren gå tom for minne: programmer vil bli stoppet før de er ferdige.",
+        "save": "Lagre grensene",
+        "allAuto": "Tilbake til automatisk"
+      },
       "internet": {
         "label": "Internettilgang for programmer",
         "hint": "Programmer og MCP-servere kan nå nettstedene sandkassen tillater. Hver bruk spør personen først med mindre de har tillatt det.",
@@ -2628,6 +2639,7 @@
       "instance": {
         "strain": "Serveren lider",
         "sandbox_off": "Kodesandkassen er av",
+        "sandbox_limits": "Grenser for kodesandkassen",
         "update": "Oppdatering av Bragnan",
         "slow_request": "Treg forespørsel",
         "feature_request": "Funksjon etterspurt",
@@ -10079,6 +10091,46 @@
         "count": "Hvor mange",
         "days": "Ikke eldre enn, i dager",
         "gb": "Ikke mer enn, i GB, totalt"
+      },
+      "sandbox_programs": {
+        "name": "Programmer og nettleser",
+        "about": "Hva programmene assistenten skriver, MCP-serverne og nettleseren dens kan ta av denne serveren. En tom grense følger serverens minne og prosessorer.",
+        "runs": "Samtidig",
+        "runsHint": "Programmer og nettlesere sammen. De andre venter på tur.",
+        "run_memory_mb": "Minne for et program",
+        "run_memory_mbHint": "Et program som trenger mer stoppes.",
+        "run_cpus": "Prosessorer for et program",
+        "run_cpusHint": "Hvor raskt ett program kan arbeide.",
+        "run_pids": "Prosesser for et program",
+        "run_pidsHint": "Hvor mange ting ett program kan gjøre samtidig.",
+        "run_work_mb": "Diskplass for et program",
+        "run_work_mbHint": "For filene det leser og skriver. Tømmes når det avsluttes.",
+        "browser_memory_mb": "Minne for en nettleser",
+        "browser_memory_mbHint": "Tunge sider trenger mer."
+      },
+      "sandbox_workshops": {
+        "name": "Verksteder",
+        "about": "Hva verkstedene, der hver persons assistent installerer programvare, kan ta av denne serveren. En tom grense følger serverens minne og prosessorer.",
+        "workshops": "Åpne samtidig",
+        "workshopsHint": "Et verksted lukker seg selv når det ikke lenger er i bruk. De andre venter på tur.",
+        "workshop_memory_mb": "Minne for et verksted",
+        "workshop_memory_mbHint": "Brukes bare mens det er åpent.",
+        "workshop_cpus": "Prosessorer for et verksted",
+        "workshop_cpusHint": "Hvor raskt det installerer og beregner.",
+        "workshop_disk_mb": "Diskplass per person",
+        "workshop_disk_mbHint": "Hva hver persons verksted kan inneholde, de lagrede kopiene ikke medregnet.",
+        "workshop_keep_free_mb": "Alltid ledig på disken",
+        "workshop_keep_free_mbHint": "Under dette installerer verkstedene ingenting mer, slik at Bragnan aldri går tom for plass."
+      },
+      "sandbox_builds": {
+        "name": "Apper i Rust",
+        "about": "Hva bygging av en app i Rust kan ta av denne serveren. En tom grense følger serverens minne og prosessorer.",
+        "build_memory_mb": "Minne for en bygging",
+        "build_memory_mbHint": "Med for lite kan store apper ikke bygges.",
+        "build_cpus": "Prosessorer for en bygging",
+        "build_cpusHint": "Hvor raskt en app bygges.",
+        "build_work_mb": "Diskplass for en bygging",
+        "build_work_mbHint": "Tømmes når byggingen er ferdig."
       }
     },
     "amounts": {

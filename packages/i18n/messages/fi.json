@@ -935,6 +935,17 @@
       "container": "Ilman gVisoria",
       "unreachable": "Ei vastaa",
       "initial": "Nämä ovat palvelimen alkuasetukset, kunnes muutat jotain tässä.",
+      "limits": {
+        "title": "Rajat",
+        "intro": "Tällä palvelimella on {memory} muistia ja {processors}. Tyhjäksi jätetty kenttä seuraa palvelinta ja muuttuu sen mukana. Muutos koskee sitä, mikä käynnistyy seuraavaksi: mitään avoinna olevaa ei pysäytetä.",
+        "processors": "{count, plural, one {# prosessori} other {# prosessoria}}",
+        "auto": "Automaattinen: {value}",
+        "recommended": "Suositus tälle palvelimelle: {value}. Väliltä {min}–{max}.",
+        "fixed": "Asetettu palvelimella, hiekkalaatikon ympäristössä: sitä muutetaan siellä.",
+        "tooMuch": "Jos kaikki on auki kerralla, tältä palvelimelta saattaa loppua muisti: ohjelmia pysäytettäisiin kesken.",
+        "save": "Tallenna rajat",
+        "allAuto": "Takaisin automaattiseen"
+      },
       "internet": {
         "label": "Internet-yhteys ohjelmille",
         "hint": "Ohjelmat ja MCP-palvelimet voivat käyttää sivustoja, jotka hiekkalaatikko sallii. Jokainen käyttö kysyy ensin henkilöltä, ellei hän ole sallinut sitä.",
@@ -2628,6 +2639,7 @@
       "instance": {
         "strain": "Palvelin on kuormittunut",
         "sandbox_off": "Koodihiekkalaatikko on pois päältä",
+        "sandbox_limits": "Koodihiekkalaatikon rajat",
         "update": "Bragnanin päivitys",
         "slow_request": "Hidas pyyntö",
         "feature_request": "Ominaisuutta pyydetty",
@@ -10079,6 +10091,46 @@
         "count": "Kuinka monta",
         "days": "Enintään, päivissä",
         "gb": "Enintään, yhteensä GB"
+      },
+      "sandbox_programs": {
+        "name": "Ohjelmat ja selain",
+        "about": "Mitä avustajan kirjoittamat ohjelmat, MCP-palvelimet ja sen selain voivat ottaa tältä palvelimelta. Tyhjäksi jätetty raja seuraa palvelimen muistia ja prosessoreita.",
+        "runs": "Samanaikaisesti",
+        "runsHint": "Ohjelmat ja selaimet yhdessä. Muut odottavat vuoroaan.",
+        "run_memory_mb": "Ohjelman muisti",
+        "run_memory_mbHint": "Ohjelma, joka tarvitsee enemmän, pysäytetään.",
+        "run_cpus": "Ohjelman prosessorit",
+        "run_cpusHint": "Kuinka nopeasti yksi ohjelma voi toimia.",
+        "run_pids": "Ohjelman prosessit",
+        "run_pidsHint": "Kuinka monta asiaa yksi ohjelma voi tehdä rinnakkain.",
+        "run_work_mb": "Ohjelman levytila",
+        "run_work_mbHint": "Tiedostoille, joita se lukee ja kirjoittaa. Tyhjennetään, kun se päättyy.",
+        "browser_memory_mb": "Selaimen muisti",
+        "browser_memory_mbHint": "Raskaat sivut tarvitsevat enemmän."
+      },
+      "sandbox_workshops": {
+        "name": "Verstaat",
+        "about": "Mitä verstaat, joissa kunkin henkilön avustaja asentaa ohjelmistoja, voivat ottaa tältä palvelimelta. Tyhjäksi jätetty raja seuraa palvelimen muistia ja prosessoreita.",
+        "workshops": "Auki samanaikaisesti",
+        "workshopsHint": "Verstas sulkeutuu itsestään, kun sitä ei enää käytetä. Muut odottavat vuoroaan.",
+        "workshop_memory_mb": "Verstaan muisti",
+        "workshop_memory_mbHint": "Käytetään vain, kun se on auki.",
+        "workshop_cpus": "Verstaan prosessorit",
+        "workshop_cpusHint": "Kuinka nopeasti se asentaa ja laskee.",
+        "workshop_disk_mb": "Levytila henkilöä kohti",
+        "workshop_disk_mbHint": "Mitä kunkin henkilön verstas voi sisältää, tallennettuja kopioita ei lasketa.",
+        "workshop_keep_free_mb": "Aina vapaana levyllä",
+        "workshop_keep_free_mbHint": "Tämän alapuolella verstaat eivät asenna enempää, jotta Bragnanilta ei koskaan lopu tila."
+      },
+      "sandbox_builds": {
+        "name": "Sovellukset Rustissa",
+        "about": "Mitä Rust-sovelluksen rakentaminen voi ottaa tältä palvelimelta. Tyhjäksi jätetty raja seuraa palvelimen muistia ja prosessoreita.",
+        "build_memory_mb": "Koonnin muisti",
+        "build_memory_mbHint": "Liian vähällä suuria sovelluksia ei voida rakentaa.",
+        "build_cpus": "Koonnin prosessorit",
+        "build_cpusHint": "Kuinka nopeasti sovellus rakennetaan.",
+        "build_work_mb": "Koonnin levytila",
+        "build_work_mbHint": "Tyhjennetään, kun koonti päättyy."
       }
     },
     "amounts": {

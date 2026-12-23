@@ -935,6 +935,17 @@
       "container": "Ohne gVisor",
       "unreachable": "Antwortet nicht",
       "initial": "Dies sind die Anfangseinstellungen des Servers, bis Sie hier eine ändern.",
+      "limits": {
+        "title": "Grenzen",
+        "intro": "Dieser Server hat {memory} Arbeitsspeicher und {processors}. Ein leeres Feld folgt dem Server und ändert sich mit ihm. Eine Änderung gilt für das, was als Nächstes startet: Nichts, was geöffnet ist, wird gestoppt.",
+        "processors": "{count, plural, one {# Prozessor} other {# Prozessoren}}",
+        "auto": "Automatisch: {value}",
+        "recommended": "Hier empfohlen: {value}. Von {min} bis {max}.",
+        "fixed": "Auf dem Server festgelegt, in der Umgebung der Sandbox: Es wird dort geändert.",
+        "tooMuch": "Wenn alles gleichzeitig geöffnet ist, könnte diesem Server der Arbeitsspeicher ausgehen: Programme würden vor ihrem Ende gestoppt.",
+        "save": "Grenzen speichern",
+        "allAuto": "Zurück zu automatisch"
+      },
       "internet": {
         "label": "Internetzugang für Programme",
         "hint": "Programme und MCP-Server dürfen die Websites erreichen, die die Sandbox erlaubt. Jede Nutzung fragt die Person zuerst, sofern sie es nicht erlaubt hat.",
@@ -2628,6 +2639,7 @@
       "instance": {
         "strain": "Der Server leidet",
         "sandbox_off": "Die Code-Sandbox ist ausgeschaltet",
+        "sandbox_limits": "Grenzen der Code-Sandbox",
         "update": "Update von Bragnan",
         "slow_request": "Langsame Anfrage",
         "feature_request": "Gewünschte Funktion",
@@ -10079,6 +10091,46 @@
         "count": "Wie viele",
         "days": "Nicht älter als, in Tagen",
         "gb": "Nicht mehr als, in GB, insgesamt"
+      },
+      "sandbox_programs": {
+        "name": "Programme und Browser",
+        "about": "Was die Programme, die der Assistent schreibt, die MCP-Server und sein Browser von diesem Server beanspruchen dürfen. Ein leeres Limit folgt dem Arbeitsspeicher und den Prozessoren des Servers.",
+        "runs": "Gleichzeitig",
+        "runsHint": "Programme und Browser zusammen. Die anderen warten, bis sie an der Reihe sind.",
+        "run_memory_mb": "Arbeitsspeicher eines Programms",
+        "run_memory_mbHint": "Ein Programm, das mehr benötigt, wird gestoppt.",
+        "run_cpus": "Prozessoren eines Programms",
+        "run_cpusHint": "Wie schnell ein Programm arbeiten darf.",
+        "run_pids": "Prozesse eines Programms",
+        "run_pidsHint": "Wie viele Dinge ein Programm gleichzeitig tun darf.",
+        "run_work_mb": "Festplattenspeicher eines Programms",
+        "run_work_mbHint": "Für die Dateien, die es liest und schreibt. Wird geleert, wenn es endet.",
+        "browser_memory_mb": "Arbeitsspeicher eines Browsers",
+        "browser_memory_mbHint": "Schwere Seiten benötigen mehr."
+      },
+      "sandbox_workshops": {
+        "name": "Werkstätten",
+        "about": "Was die Werkstätten, in denen der Assistent jeder Person Software installiert, von diesem Server beanspruchen dürfen. Ein leeres Limit folgt dem Arbeitsspeicher und den Prozessoren des Servers.",
+        "workshops": "Gleichzeitig geöffnet",
+        "workshopsHint": "Eine Werkstatt schließt sich von selbst, wenn sie nicht mehr genutzt wird. Die anderen warten, bis sie an der Reihe sind.",
+        "workshop_memory_mb": "Arbeitsspeicher einer Werkstatt",
+        "workshop_memory_mbHint": "Wird nur belegt, solange sie geöffnet ist.",
+        "workshop_cpus": "Prozessoren einer Werkstatt",
+        "workshop_cpusHint": "Wie schnell sie installiert und rechnet.",
+        "workshop_disk_mb": "Festplattenspeicher pro Person",
+        "workshop_disk_mbHint": "Was die Werkstatt jeder Person enthalten darf, ihre gespeicherten Kopien nicht mitgezählt.",
+        "workshop_keep_free_mb": "Bleibt immer frei auf der Festplatte",
+        "workshop_keep_free_mbHint": "Darunter installieren Werkstätten nichts mehr, damit Bragnan nie der Speicherplatz ausgeht."
+      },
+      "sandbox_builds": {
+        "name": "Apps in Rust",
+        "about": "Was das Erstellen einer App in Rust von diesem Server beanspruchen darf. Ein leeres Limit folgt dem Arbeitsspeicher und den Prozessoren des Servers.",
+        "build_memory_mb": "Arbeitsspeicher eines Builds",
+        "build_memory_mbHint": "Bei zu wenig können große Apps nicht erstellt werden.",
+        "build_cpus": "Prozessoren eines Builds",
+        "build_cpusHint": "Wie schnell eine App erstellt wird.",
+        "build_work_mb": "Festplattenspeicher eines Builds",
+        "build_work_mbHint": "Wird geleert, wenn der Build endet."
       }
     },
     "amounts": {

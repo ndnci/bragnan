@@ -935,6 +935,17 @@
       "container": "Sans gVisor",
       "unreachable": "Ne répond pas",
       "initial": "Ce sont les réglages initiaux du serveur, jusqu'à ce que vous en changiez un ici.",
+      "limits": {
+        "title": "Limites",
+        "intro": "Ce serveur dispose de {memory} de mémoire et de {processors}. Un champ laissé vide suit le serveur et change avec lui. Une modification s'applique à ce qui démarre ensuite : rien de ce qui est ouvert n'est arrêté.",
+        "processors": "{count, plural, one {# processeur} other {# processeurs}}",
+        "auto": "Automatique : {value}",
+        "recommended": "Recommandé ici : {value}. De {min} à {max}.",
+        "fixed": "Défini sur le serveur, dans l'environnement du bac à sable : c'est là que cela se modifie.",
+        "tooMuch": "Si tout est ouvert en même temps, ce serveur pourrait manquer de mémoire : des programmes seraient arrêtés avant leur fin.",
+        "save": "Enregistrer les limites",
+        "allAuto": "Revenir en automatique"
+      },
       "internet": {
         "label": "Accès internet pour les programmes",
         "hint": "Les programmes et les serveurs MCP peuvent joindre les sites que le bac à sable autorise. Chaque usage demande d'abord à la personne, sauf si elle l'a autorisé.",
@@ -2628,6 +2639,7 @@
       "instance": {
         "strain": "Le serveur souffre",
         "sandbox_off": "Le bac à sable de code est désactivé",
+        "sandbox_limits": "Limites du bac à sable de code",
         "update": "Mise à jour de Bragnan",
         "slow_request": "Requête lente",
         "feature_request": "Fonctionnalité demandée",
@@ -10079,6 +10091,46 @@
         "count": "Combien",
         "days": "Pas plus vieilles que, en jours",
         "gb": "Pas plus de, en Go, au total"
+      },
+      "sandbox_programs": {
+        "name": "Programmes et navigateur",
+        "about": "Ce que les programmes écrits par l'assistant, les serveurs MCP et son navigateur peuvent prendre sur ce serveur. Une limite laissée vide suit la mémoire et les processeurs du serveur.",
+        "runs": "En même temps",
+        "runsHint": "Programmes et navigateurs ensemble. Les autres attendent leur tour.",
+        "run_memory_mb": "Mémoire d'un programme",
+        "run_memory_mbHint": "Un programme qui en demande plus est arrêté.",
+        "run_cpus": "Processeurs d'un programme",
+        "run_cpusHint": "À quelle vitesse un programme peut fonctionner.",
+        "run_pids": "Processus d'un programme",
+        "run_pidsHint": "Combien de choses un programme peut faire en parallèle.",
+        "run_work_mb": "Espace disque d'un programme",
+        "run_work_mbHint": "Pour les fichiers qu'il lit et écrit. Vidé quand le programme se termine.",
+        "browser_memory_mb": "Mémoire d'un navigateur",
+        "browser_memory_mbHint": "Les pages lourdes en nécessitent davantage."
+      },
+      "sandbox_workshops": {
+        "name": "Ateliers",
+        "about": "Ce que les ateliers, où l'assistant de chaque personne installe des logiciels, peuvent prendre sur ce serveur. Une limite laissée vide suit la mémoire et les processeurs du serveur.",
+        "workshops": "Ouverts en même temps",
+        "workshopsHint": "Un atelier se ferme tout seul lorsqu'il n'est plus utilisé. Les autres attendent leur tour.",
+        "workshop_memory_mb": "Mémoire d'un atelier",
+        "workshop_memory_mbHint": "Utilisée uniquement lorsqu'il est ouvert.",
+        "workshop_cpus": "Processeurs d'un atelier",
+        "workshop_cpusHint": "À quelle vitesse il installe et calcule.",
+        "workshop_disk_mb": "Espace disque par personne",
+        "workshop_disk_mbHint": "Ce que l'atelier de chaque personne peut contenir, sans compter ses copies de sauvegarde.",
+        "workshop_keep_free_mb": "Espace toujours laissé libre sur le disque",
+        "workshop_keep_free_mbHint": "En dessous de ce seuil, les ateliers n'installent plus rien, afin que Bragnan ne manque jamais d'espace."
+      },
+      "sandbox_builds": {
+        "name": "Applications en Rust",
+        "about": "Ce que la compilation d'une application en Rust peut prendre sur ce serveur. Une limite laissée vide suit la mémoire et les processeurs du serveur.",
+        "build_memory_mb": "Mémoire d'une compilation",
+        "build_memory_mbHint": "Avec trop peu, les grandes applications ne peuvent pas être compilées.",
+        "build_cpus": "Processeurs d'une compilation",
+        "build_cpusHint": "À quelle vitesse une application est compilée.",
+        "build_work_mb": "Espace disque d'une compilation",
+        "build_work_mbHint": "Vidé à la fin de la compilation."
       }
     },
     "amounts": {

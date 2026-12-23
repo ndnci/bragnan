@@ -30,6 +30,8 @@
   "strain_memory": "Er is bijna geen geheugen meer over. Bragnan heeft zijn eigen achtergrondwerk gepauzeerd: geheugenzoekopdrachten, leren en training wachten tot de server weer hersteld is. Wat mensen vragen, draait nog wel. Gezondheid toont meer.",
   "strain_worker": "Het deel van Bragnan dat het werk doet, zit dicht bij zijn geheugenlimiet. Het heeft zijn achtergrondwerk gepauzeerd: geheugenzoekopdrachten, leren en training wachten. Wat mensen vragen, draait nog wel. Gezondheid toont meer.",
   "sandbox_off_title": "De code-sandbox heeft zichzelf uitgeschakeld",
+  "sandbox_limits_title": "Deze server is niet de server waarvoor de sandbox-limieten zijn ingesteld",
+  "sandbox_limits_body": "Het geheugen of de processors zijn gewijzigd, dus Bragnan beveelt andere limieten aan voor de code-sandbox. De handmatig ingestelde limieten blijven zoals ze zijn: vergelijk ze in Beheer.",
   "sandbox_off_body": "Het start geen programma's meer, dus Bragnan is gestopt met proberen om de server te sparen. De container-engine zegt: {reason}. Gezondheid vertelt wat te doen.",
   "domain_failing_title": "{domain} bereikt Bragnan niet langer",
   "domain_failing_body": "De DNS-records zijn gewijzigd: het verwijst niet langer naar deze server. Controleer ze in Beheer, Domeinen.",
