@@ -107,6 +107,27 @@ describe("reads", () => {
     expect(await found("passport garden")).toEqual([]);
   });
 
+  it("a search looks at what people read, not at identifiers, checksums, times or types", async () => {
+    const task = {
+      id: "0198c0de-0000-7000-8000-000000000001",
+      checksum: "ab".repeat(32),
+      created_at: "2026-04-20T10:00:00.000000Z",
+      mime: "text/markdown",
+      title: "Plan 8000 steps",
+    };
+    const listed = { status: 200, type: "application/json", body: JSON.stringify([task]) };
+    const api = new DemoApi(
+      { responses: { "GET /api/v1/tasks": listed } } as never,
+      [],
+      "2026-04-20T12:00:00Z",
+      { contract: document, unknownReply: () => "" },
+    );
+    const found = async (q: string) =>
+      ((await body(api.handle("GET", at(`/api/v1/tasks?q=${q}`), null))) as Item[]).length;
+    for (const q of ["0000", "abab", "2026", "markdown"]) expect(await found(q), q).toBe(0);
+    expect(await found("8000")).toBe(1);
+  });
+
   it("a day asked from another time zone is answered by the recording of that day", async () => {
     const api = make();
     // Midnight in Paris is 22:00 the day before in UTC.

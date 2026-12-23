@@ -23,6 +23,9 @@ const FILES = "/api/v1/files";
 /** Every topic, and the two ways to find a request (ADR-0119). */
 const TOPICS = `${RUNS}/topics`;
 const SEARCH = `${RUNS}/search`;
+/** What nobody reads on screen, which a search does not look at: identifiers, checksums, times, types of files. */
+const UNREAD =
+  /^([0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}|[0-9a-f]{32,}|\d{4}-\d\d-\d\dT[\d:.]+(Z|[+-]\d\d:?\d\d)|(text|image|audio|video|font|application)\/[\w.+-]+)$/i;
 const FIND = `${RUNS}/find`;
 /** `GET` and `POST` about one request of the board, and the removal of a card. */
 const TOPIC = /^\/api\/v1\/runs\/([^/]+)\/topic$/;
@@ -315,7 +318,7 @@ export class DemoApi {
         if (!isItem(v)) return false;
         const said = Object.values(v)
           .flat()
-          .filter((x): x is string => typeof x === "string");
+          .filter((x): x is string => typeof x === "string" && !UNREAD.test(x));
         const all = said.map(this.state.shown).join(" ").toLowerCase();
         return words.every((w) => all.includes(w));
       });
