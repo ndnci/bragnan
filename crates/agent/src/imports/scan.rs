@@ -173,22 +173,11 @@ pub fn detect(files: &[String]) -> Option<(Platform, String)> {
             }
         }
     };
-    if let Some(root) =
-        find(&at_root("conversations.json")).or_else(|| find(&at_root("conversations-000.json")))
-    {
-        return Some((Platform::Chatgpt, root));
-    }
-    if let Some(root) = find(&at_root("openclaw.json")) {
-        return Some((Platform::Openclaw, root));
-    }
     let hermes = |f: &str| {
         at_root("state.db")(f)
             .or_else(|| at_root("memories/MEMORY.md")(f))
             .or_else(|| at_root("memories/USER.md")(f))
     };
-    if let Some(root) = find(&hermes) {
-        return Some((Platform::Hermes, root));
-    }
     let claude = |f: &str| {
         at_root(".credentials.json")(f).or_else(|| {
             // projects/<project>/<session>.jsonl
@@ -198,8 +187,20 @@ pub fn detect(files: &[String]) -> Option<(Platform, String)> {
                 .then(|| parts[..n - 3].iter().map(|p| format!("{p}/")).collect())
         })
     };
-    if let Some(root) = find(&claude) {
-        return Some((Platform::ClaudeCode, root));
+    let chatgpt = |f: &str| at_root("conversations.json")(f).or_else(|| at_root("conversations-000.json")(f));
+    // The one that is the least deep: an assistant's files may hold the export or the folder of another.
+    let marked = [
+        (Platform::Openclaw, find(&at_root("openclaw.json"))),
+        (Platform::Hermes, find(&hermes)),
+        (Platform::ClaudeCode, find(&claude)),
+        (Platform::Chatgpt, find(&chatgpt)),
+    ];
+    if let Some(found) = marked
+        .into_iter()
+        .filter_map(|(platform, root)| Some((platform, root?)))
+        .min_by_key(|(_, root)| root.matches('/').count())
+    {
+        return Some(found);
     }
     // A Claude Code folder with only CLAUDE.md and settings.json.
     if let Some(root) = find(&at_root("settings.json"))
@@ -1172,6 +1173,16 @@ mod tests {
                 ".claude/",
             ),
             (paths(&["CLAUDE.md", "settings.json"]), Platform::ClaudeCode, ""),
+            // What a person keeps in the folder of their assistant does not say what it is.
+            (
+                paths(&[
+                    ".hermes/state.db",
+                    ".hermes/workspace/conversations.json",
+                    ".hermes/migration/openclaw.json",
+                ]),
+                Platform::Hermes,
+                ".hermes/",
+            ),
         ];
         for (files, platform, root) in cases {
             assert_eq!(detect(&files), Some((platform, root.to_owned())), "{files:?}");
