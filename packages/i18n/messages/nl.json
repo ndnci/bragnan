@@ -313,6 +313,7 @@
       "connections": "Verbonden accounts",
       "voice": "Spraak",
       "import": "Importeren",
+      "backups": "Back-ups",
       "providers": "Gedeelde modellen",
       "limits": "Limieten en prijzen",
       "voices": "Stemmodellen",
@@ -1525,7 +1526,25 @@
       "no_known_column": "Deze tabel heeft geen van de kolommen die het model kent.",
       "not_set_up": "Deze service is niet ingesteld op deze server.",
       "too_few": "Er zijn er nog niet genoeg.",
-      "no_room": "Deze server heeft geen ruimte meer voor dit archief. Maak wat ruimte vrij en probeer het opnieuw."
+      "no_room": "Deze server heeft geen ruimte meer voor dit archief. Maak wat ruimte vrij en probeer het opnieuw.",
+      "remembers_nothing": "“Onthoud voorlopig niets” staat aan in Geheugen. Zet het uit om te importeren.",
+      "upload_again": "Het archief van deze import is niet meer hier. Upload het opnieuw.",
+      "import_not_waiting": "Deze import wacht niet langer op je antwoord.",
+      "archive_needed": "Deze import heeft nog zijn archief nodig.",
+      "nothing_to_undo": "Deze import heeft niets gebracht dat kan worden weggehaald.",
+      "import_under_way": "Er is een import bezig. Wacht tot het klaar is.",
+      "request_under_way": "Bragnan is voor je aan het werk. Wacht tot het klaar is, of stop het.",
+      "going_back": "Je gaat terug naar een back-up. Wacht tot het klaar is.",
+      "backup_under_way": "Er wordt al een back-up gemaakt.",
+      "too_many_backups": "Je hebt het maximale aantal back-ups bereikt. Verwijder er eerst een.",
+      "backup_in_use": "Deze back-up wordt nu gebruikt.",
+      "backup_not_ready": "Deze back-up is nog niet klaar.",
+      "backup_gone": "Het bestand van deze back-up is niet meer op de server.",
+      "backup_too_new": "Deze back-up is gemaakt door een nieuwere versie van Bragnan. Werk Bragnan eerst bij.",
+      "damaged_backup": "Deze back-up is beschadigd: hij kan niet worden teruggezet.",
+      "backup_encrypted": "Deze back-up is versleuteld en wat hem opent staat niet op deze server. Herstel hem vanaf de server.",
+      "backup_no_checksum": "Deze back-up heeft geen checksum, dus het is niet zeker dat hij compleet is. Herstel hem vanaf de server.",
+      "backup_no_room": "De schijf heeft te weinig ruimte over om deze back-up veilig te herstellen."
     },
     "payload_too_large": "Dit is groter dan toegestaan.",
     "demo": "Geen onderdeel van de demo: op je eigen Bragnan werkt dit."
@@ -7290,7 +7309,9 @@
       "running": "Bezig met importeren",
       "done": "Geïmporteerd",
       "failed": "Gestopt",
-      "cancelled": "Geannuleerd"
+      "cancelled": "Geannuleerd",
+      "undoing": "Wordt ongedaan gemaakt",
+      "undone": "Ongedaan gemaakt"
     },
     "layers": {
       "profile": "Over jou",
@@ -7561,7 +7582,9 @@
       "running": "Wat je hebt gekozen wordt geïmporteerd. Je kunt deze pagina verlaten.",
       "done": "Alles wat je hebt gekozen, bevindt zich nu in Bragnan.",
       "failed": "De import is voortijdig gestopt. Wat al geïmporteerd was, blijft behouden.",
-      "cancelled": "Deze import is geannuleerd: er komt niets meer van."
+      "cancelled": "Deze import is geannuleerd: er komt niets meer van.",
+      "undoing": "Wat het heeft gebracht wordt weggehaald. Je kunt deze pagina verlaten.",
+      "undone": "Wat het had gebracht is weggehaald. Het originele archief blijft, om het opnieuw te importeren."
     },
     "platformInfo": "De assistent waarvan dit gesprek is geïmporteerd.",
     "cards": {
@@ -7610,6 +7633,7 @@
       "titleFailed": "De import uit {platform} is gestopt",
       "titleDone": "Geïmporteerd uit {platform}",
       "names": {
+        "backup": "Back-up van wat je nu hebt",
         "memory": "Instructies en geheugen",
         "skills": "Vaardigheden",
         "secrets": "Wachtwoorden en sleutels",
@@ -7626,7 +7650,8 @@
       "failed": "Wat al geïmporteerd is, staat er, en het archief wordt bewaard. Probeer het opnieuw: de import gaat verder waar hij stopte, en er wordt niets twee keer toegevoegd.",
       "progress": "Importvoortgang",
       "show": "Bekijk de stappen",
-      "see": "Bekijk het resultaat"
+      "see": "Bekijk het resultaat",
+      "backupHint": "Alles wat je in Bragnan hebt, zodat je er naar terug kunt gaan."
     },
     "check": {
       "whole": "Alles wat het archief bevat, is hier",
@@ -7647,6 +7672,23 @@
       "hint": "Versleuteld bewaard, alleen voor jou. Verwijder het zodra je zeker weet dat er niets ontbreekt.",
       "download": "Download",
       "confirm": "Het originele archief verwijderen? Wat geïmporteerd is blijft, maar wat niet is geïmporteerd kan er niet meer uit worden gehaald."
+    },
+    "undo": {
+      "button": "Import ongedaan maken",
+      "title": "Import van {platform} ongedaan maken?",
+      "message": "Alles wat het heeft gebracht verdwijnt: gesprekken, geheugen en wat Bragnan ervan heeft geleerd, automatiseringen, taken, vaardigheden, wachtwoorden en sleutels. De bestanden gaan naar de prullenbak. Wat je eerder had en wat je sindsdien hebt gedaan, blijft. Wat je nu hebt wordt eerst geback-upt en het originele archief blijft.",
+      "confirm": "Import ongedaan maken",
+      "running": "Bezig met ongedaan maken van import van {platform}",
+      "steps": {
+        "backup": "Back-up van wat je nu hebt",
+        "undo": "Weghalen wat de import heeft gebracht"
+      },
+      "closable": "Je kunt deze pagina verlaten: het gaat vanzelf verder.",
+      "done": "De import van {platform} is ongedaan gemaakt",
+      "doneHint": "Wat het had gebracht is niet meer in Bragnan. De bestanden zijn in de prullenbak en de back-up die net ervoor is gemaakt staat in Back-ups.",
+      "again": "Opnieuw importeren",
+      "backups": "Back-ups bekijken",
+      "failed": "De import kon niet ongedaan worden gemaakt. Er is niets weggehaald: probeer het opnieuw."
     }
   },
   "outgoing": {
@@ -7760,7 +7802,23 @@
       "byHost": "Mijn host back-upt deze server",
       "byHostHelp": "Gezondheid stopt dan met vragen om back-ups. Test af en toe een herstel.",
       "what": "De back-up gaat naar de back-upmap van de installatie. Bragnan blijft ondertussen werken.",
-      "kept": "Nu bewaard: {count, plural, one {laatste back-up} other {laatste # back-ups}}{days, plural, =0 {} one {, niet ouder dan # dag} other {, niet ouder dan # dagen}}{gb, plural, =0 {} other {, tot # GB in totaal}}."
+      "kept": "Nu bewaard: {count, plural, one {laatste back-up} other {laatste # back-ups}}{days, plural, =0 {} one {, niet ouder dan # dag} other {, niet ouder dan # dagen}}{gb, plural, =0 {} other {, tot # GB in totaal}}.",
+      "list": "Back-ups op deze server",
+      "none": "Nog geen in de back-upsmap.",
+      "restore": "Herstellen",
+      "more": "{count, plural, one {Toon # oudere back-up} other {Toon # oudere back-ups}}",
+      "blocked": {
+        "encrypted": "Versleuteld: wat hem opent staat niet op deze server, en dat is wat hem beschermt. Herstel hem vanaf de server, met je sleutel:",
+        "no_checksum": "Het checksumbestand ontbreekt, dus het is niet zeker dat de back-up compleet is. Herstel hem vanaf de server:",
+        "no_room": "De schijf heeft te weinig ruimte over om hem veilig te herstellen. Maak eerst wat ruimte vrij."
+      },
+      "restoring": {
+        "everyone": "Iedereen gaat terug naar wat ze hadden toen deze back-up werd gemaakt: gesprekken, geheugen, bestanden, instellingen en accounts.",
+        "lost": "Wat sindsdien is gedaan, is er niet meer.",
+        "first": "Wat er nu is, wordt eerst geback-upt. Die back-up komt bovenaan deze lijst.",
+        "stops": "Bragnan stopt terwijl het wordt hersteld: een paar minuten, langer met veel bestanden. Je moet je misschien opnieuw aanmelden.",
+        "fails": "Als Bragnan er niet mee start, komt alles vanzelf terug zoals het nu is."
+      }
     },
     "antivirus": {
       "title": "Antivirusadres",
@@ -7799,11 +7857,17 @@
         "backing_up": "Back-uppen",
         "downloading": "De nieuwe versie downloaden",
         "starting": "Starten en controleren of het antwoordt",
-        "going_back": "Het is niet gestart: teruggaan naar de vorige versie"
+        "going_back": "Het is niet gestart: teruggaan naar de vorige versie",
+        "restoring": "De database en bestanden terugzetten"
       },
       "mainDomain": "Maak {domain} het hoofddomein",
       "restart": "Bragnan herstarten",
-      "reboot": "Server herstarten"
+      "reboot": "Server herstarten",
+      "restore": "Teruggaan naar de back-up van {date}",
+      "restoring": {
+        "verifying": "Controleren of de back-up compleet is",
+        "going_back": "Bragnan is er niet mee gestart: wat er eerder was, komt terug"
+      }
     },
     "restart": {
       "title": "Herstarten",
@@ -8277,6 +8341,10 @@
       "agent_import_digest": "Gelezen wat er is geïmporteerd van een andere assistent",
       "agent_import_run": "Geïmporteerd van een andere assistent",
       "agent_import_archive_deleted": "Archief van een import verwijderd",
+      "agent_import_undo": "Heeft weggehaald wat een import had gebracht",
+      "backups_make": "Heeft een back-up van de eigen gegevens aangevraagd",
+      "backups_delete": "Heeft een back-up van de eigen gegevens verwijderd",
+      "backups_restore": "Is teruggegaan naar een back-up van de eigen gegevens",
       "app_blocked": "Een app geblokkeerd",
       "app_draft_installed": "Een app geïnstalleerd die door de assistent is geschreven",
       "app_draft_submitted": "Een app die door de assistent is geschreven naar het register gestuurd",
@@ -8413,6 +8481,7 @@
       "app": "apps",
       "apps": "apps",
       "auth": "aanmelden",
+      "backups": "back-ups",
       "bootstrap": "installatie",
       "browser": "de browser",
       "chat": "chats",
@@ -10799,6 +10868,9 @@
       "agent_import_digest": "Een import lezen",
       "apps_new_versions": "Zoeken naar nieuwe versies van apps en vaardigheden",
       "agent_import_run": "Importeren vanuit een andere assistent",
+      "agent_import_undo": "Weghalen wat een import heeft gebracht",
+      "backups_make": "Back-up maken van gegevens van een lid",
+      "backups_restore": "Back-up van een lid terugzetten",
       "apps_publications_check": "De catalogus vragen wat deze heeft besloten",
       "apps_python_runtime": "Python voor apps voorbereiden",
       "apps_review": "Beveiligingsbeoordeling van een app",
@@ -10846,7 +10918,8 @@
       "vault_sources_sync": "Een wachtwoordbeheerder synchroniseren",
       "voice_install": "Een stem installeren",
       "workshop_removals": "Werkplaatsprogramma's verwijderen",
-      "workshop_work": "Werk in de werkplaats"
+      "workshop_work": "Werk in de werkplaats",
+      "manager_restore": "Back-up van de server herstellen"
     }
   },
   "hologram": {
@@ -10858,6 +10931,85 @@
       "made": "Open wat het heeft gemaakt",
       "place": "Open {place}",
       "details": "Zie alles wat het heeft gedaan"
+    }
+  },
+  "memberBackups": {
+    "title": "Jouw back-ups",
+    "intro": "Alles wat je op een bepaald moment in Bragnan hebt, versleuteld bewaard op deze server. Je kunt naar elk moment teruggaan.",
+    "byItself": "Er wordt er ook automatisch een gemaakt vlak voor een import, voordat een import ongedaan wordt gemaakt, en voordat je teruggaat naar een andere. De laatste {$backupsByItself} daarvan worden bewaard.",
+    "now": "Nu back-uppen",
+    "full": "Je bewaart {$backupsAsked} back-ups die je hebt aangevraagd, dat is het maximum. Verwijder er een om een nieuwe te maken.",
+    "empty": "Nog geen back-up. Maak nu de eerste: het duurt een paar seconden en niets stopt ondertussen.",
+    "making": "Wordt gemaakt…",
+    "failed": "Deze back-up kon niet worden gemaakt. Verder is er niets veranderd.",
+    "reasons": {
+      "asked": "Door jou aangevraagd",
+      "before_import": "Voor een import",
+      "before_undo": "Voordat een import ongedaan werd gemaakt",
+      "before_restore": "Voor het teruggaan"
+    },
+    "reasonInfo": {
+      "asked": "Je hebt deze gemaakt met 'Nu back-uppen'. Hij blijft tot je hem verwijdert.",
+      "before_import": "Automatisch gemaakt vlak voordat een import begon.",
+      "before_undo": "Automatisch gemaakt vlak voordat een import ongedaan werd gemaakt.",
+      "before_restore": "Automatisch gemaakt vlak voordat je terugging naar een andere back-up. Zet hem terug om terug te keren naar waar je was."
+    },
+    "counts": {
+      "conversations": "{count, plural, one {# gesprek} other {# gesprekken}}",
+      "memory": "{count, plural, one {# herinnering} other {# herinneringen}}",
+      "documents": "{count, plural, one {# document in het geheugen} other {# documenten in het geheugen}}",
+      "people": "{count, plural, one {# persoon} other {# personen}}",
+      "files": "{count, plural, one {# bestand} other {# bestanden}}",
+      "tasks": "{count, plural, one {# taak} other {# taken}}",
+      "automations": "{count, plural, one {# automatisering} other {# automatiseringen}}",
+      "vault": "{count, plural, one {# item in de kluis} other {# items in de kluis}}",
+      "skills": "{count, plural, one {# vaardigheid} other {# vaardigheden}}",
+      "events": "{count, plural, one {# evenement} other {# evenementen}}",
+      "apps": "{count, plural, one {# app} other {# apps}}"
+    },
+    "nothing": "Nog niets",
+    "size": "{size} op de server",
+    "held": "{size} aan bestanden die je sindsdien hebt verwijderd, wordt ervoor bewaard",
+    "restore": "Herstellen",
+    "delete": "Deze back-up verwijderen",
+    "deleteConfirm": "Back-up van {date} verwijderen? Wat je nu hebt verandert niet, maar je kunt niet meer terug naar dat moment.",
+    "ask": {
+      "title": "Teruggaan naar {date}?",
+      "intro": "Alles wat je in Bragnan hebt, wordt weer zoals het toen was.",
+      "back": "Wat je sindsdien hebt verwijderd, komt terug.",
+      "changed": "Wat sindsdien is veranderd, is weer zoals het was.",
+      "removed": "Wat je sindsdien hebt toegevoegd, verdwijnt.",
+      "safe": "Wat je nu hebt, wordt eerst geback-upt. Herstel die back-up om ernaar terug te keren.",
+      "wait": "Tot het eindigt, neemt Bragnan geen nieuwe aanvragen aan. Het duurt van enkele seconden tot enkele minuten.",
+      "password": "Je wachtwoord",
+      "passwordWhy": "Dit vervangt alles wat je in Bragnan hebt.",
+      "signInAgain": "Log eerst uit en weer in: dit vervangt alles wat je in Bragnan hebt.",
+      "confirm": "Teruggaan"
+    },
+    "going": {
+      "title": "Teruggaan naar {date}",
+      "titleDone": "Je bent terug bij {date}",
+      "titleFailed": "Teruggaan naar {date} is niet gelukt",
+      "saving": "Back-up van wat je nu hebt",
+      "running": "Alles terugzetten",
+      "closable": "Je kunt dit venster sluiten of de pagina verlaten: het gaat vanzelf verder.",
+      "nothingChanged": "Er is niets veranderd: je hebt wat je eerder had.",
+      "same": "Er was niets veranderd sinds die back-up.",
+      "back": "{count, plural, one {# ding is teruggekomen} other {# dingen zijn teruggekomen}}",
+      "changed": "{count, plural, one {# ding is weer zoals het was} other {# dingen zijn weer zoals ze waren}}",
+      "removed": "{count, plural, one {# ding dat sindsdien is toegevoegd, is verdwenen} other {# dingen die sindsdien zijn toegevoegd, zijn verdwenen}}",
+      "comeBack": "Zet de back-up ‘{reason}’ van {time} terug om terug te keren naar waar je was.",
+      "show": "Bekijk"
+    },
+    "left": {
+      "title": "Wat er niet in zit",
+      "intro": "Teruggaan laat dit zoals het nu is:",
+      "account": "Je account: wachtwoord, aanmeldingen en apparaten.",
+      "rights": "Wat je deelt en wat je hebt toegestaan: iets dat je sindsdien hebt teruggenomen, komt niet vanzelf terug.",
+      "connections": "Verbindingen met andere diensten: e-mail, chat-apps, GitHub, online schijven, agenda's. Wat er is, blijft er.",
+      "money": "Wat is uitgegeven.",
+      "private": "Privéverzoeken.",
+      "outside": "Robots, getrainde modellen en werkplaatsen."
     }
   },
   "support": {

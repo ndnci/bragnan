@@ -130,6 +130,7 @@ export function GoingBack({
   onClose: () => void;
 }) {
   const t = useTranslations("memberBackups.going");
+  const tr = useTranslations("memberBackups.reasons");
   const tc = useTranslations("common");
   const moment = useMoment();
   const ago = useRelativeTime();
@@ -185,7 +186,9 @@ export function GoingBack({
           <Alert color="green" icon={<IconCircleCheck size={18} />}>
             <Changes last={last} />
             {last.finished_at && (
-              <p className="m-0 mt-2 text-xs">{t("comeBack", { time: ago(last.finished_at) })}</p>
+              <p className="m-0 mt-2 text-xs">
+                {t("comeBack", { reason: tr("before_restore"), time: ago(last.finished_at) })}
+              </p>
             )}
           </Alert>
         )}

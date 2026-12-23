@@ -10998,7 +10998,7 @@
       "back": "{count, plural, one {# thing came back} other {# things came back}}",
       "changed": "{count, plural, one {# thing is again as it was} other {# things are again as they were}}",
       "removed": "{count, plural, one {# thing added since went away} other {# things added since went away}}",
-      "comeBack": "To come back to where you were, restore the backup “Before going back” made {time}.",
+      "comeBack": "To come back to where you were, restore the backup “{reason}” made {time}.",
       "show": "See"
     },
     "left": {

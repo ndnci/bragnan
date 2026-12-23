@@ -274,6 +274,7 @@ function Ask({
 /** The last time, while it goes on and for a day after. */
 function Going({ last }: { last: Restore }) {
   const t = useTranslations("shared.backups.going");
+  const tr = useTranslations("shared.backups.reasons");
   const tw = useTranslations("shared.backups.why");
   const format = useFormatter();
   const moment = useMoment();
@@ -312,7 +313,10 @@ function Going({ last }: { last: Restore }) {
           ))}
           {last.finished_at && (
             <Note>
-              {t("comeBack", { time: format.relativeTime(new Date(last.finished_at), new Date(now)) })}
+              {t("comeBack", {
+                reason: tr("before_restore"),
+                time: format.relativeTime(new Date(last.finished_at), new Date(now)),
+              })}
             </Note>
           )}
         </>

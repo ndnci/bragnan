@@ -313,6 +313,7 @@
       "connections": "Verbundene Konten",
       "voice": "Sprache",
       "import": "Importieren",
+      "backups": "Backups",
       "providers": "Geteilte Modelle",
       "limits": "Limits und Preise",
       "voices": "Sprachmodelle",
@@ -1525,7 +1526,25 @@
       "no_known_column": "Diese Tabelle hat keine der Spalten, die das Modell kennt.",
       "not_set_up": "Dieser Dienst ist auf diesem Server nicht eingerichtet.",
       "too_few": "Es gibt noch nicht genug.",
-      "no_room": "Auf diesem Server ist kein Platz mehr für dieses Archiv. Gib etwas Speicherplatz frei und versuche es erneut."
+      "no_room": "Auf diesem Server ist kein Platz mehr für dieses Archiv. Gib etwas Speicherplatz frei und versuche es erneut.",
+      "remembers_nothing": "„Vorerst nichts merken“ ist unter Gedächtnis aktiviert. Schalte es aus, um zu importieren.",
+      "upload_again": "Das Archiv dieses Imports ist nicht mehr vorhanden. Lade es erneut hoch.",
+      "import_not_waiting": "Dieser Import wartet nicht mehr auf deine Antwort.",
+      "archive_needed": "Dieser Import benötigt noch sein Archiv.",
+      "nothing_to_undo": "Dieser Import hat nichts gebracht, was entfernt werden könnte.",
+      "import_under_way": "Ein Import ist im Gange. Warte, bis er beendet ist.",
+      "request_under_way": "Bragnan arbeitet für dich. Warte, bis es beendet ist, oder stopp es.",
+      "going_back": "Du kehrst zu einem Backup zurück. Warte, bis es beendet ist.",
+      "backup_under_way": "Ein Backup wird bereits erstellt.",
+      "too_many_backups": "Du hast die höchste Anzahl an Backups erreicht. Lösche zuerst eines.",
+      "backup_in_use": "Dieses Backup wird gerade verwendet.",
+      "backup_not_ready": "Dieses Backup ist noch nicht bereit.",
+      "backup_gone": "Die Datei dieses Backups befindet sich nicht mehr auf dem Server.",
+      "backup_too_new": "Dieses Backup wurde mit einer neueren Version von Bragnan erstellt. Aktualisiere zuerst Bragnan.",
+      "damaged_backup": "Dieses Backup ist beschädigt: Es kann nicht wiederhergestellt werden.",
+      "backup_encrypted": "Dieses Backup ist verschlüsselt, und was es öffnet, befindet sich nicht auf diesem Server. Stelle es vom Server aus wieder her.",
+      "backup_no_checksum": "Dieses Backup hat keine Prüfsumme, daher ist nicht sicher, dass es vollständig ist. Stelle es vom Server aus wieder her.",
+      "backup_no_room": "Die Festplatte hat zu wenig freien Speicherplatz, um dieses Backup sicher wiederherzustellen."
     },
     "payload_too_large": "Das ist größer als erlaubt.",
     "demo": "In der Demo nicht dabei: auf deinem eigenen Bragnan funktioniert es."
@@ -7290,7 +7309,9 @@
       "running": "Wird importiert",
       "done": "Importiert",
       "failed": "Abgebrochen",
-      "cancelled": "Verworfen"
+      "cancelled": "Verworfen",
+      "undoing": "Wird rückgängig gemacht",
+      "undone": "Rückgängig gemacht"
     },
     "layers": {
       "profile": "Über dich",
@@ -7561,7 +7582,9 @@
       "running": "Das von dir Ausgewählte wird importiert. Du kannst diese Seite verlassen.",
       "done": "Alles, was du ausgewählt hast, ist jetzt in Bragnan.",
       "failed": "Der Import wurde vorzeitig gestoppt. Das bereits Importierte bleibt erhalten.",
-      "cancelled": "Dieser Import wurde abgebrochen: Es kommt nichts mehr hinzu."
+      "cancelled": "Dieser Import wurde abgebrochen: Es kommt nichts mehr hinzu.",
+      "undoing": "Was es gebracht hat, wird entfernt. Du kannst diese Seite verlassen.",
+      "undone": "Was es gebracht hatte, wurde entfernt. Das ursprüngliche Archiv bleibt erhalten, um es erneut zu importieren."
     },
     "platformInfo": "Der Assistent, aus dem diese Unterhaltung importiert wurde.",
     "cards": {
@@ -7610,6 +7633,7 @@
       "titleFailed": "Der Import aus {platform} wurde gestoppt",
       "titleDone": "Aus {platform} importiert",
       "names": {
+        "backup": "Backup von dem, was du jetzt hast",
         "memory": "Anweisungen und Erinnerungen",
         "skills": "Skills",
         "secrets": "Passwörter und Schlüssel",
@@ -7626,7 +7650,8 @@
       "failed": "Was bereits importiert wurde, ist vorhanden, und das Archiv wird aufbewahrt. Versuche es erneut: Der Import wird dort fortgesetzt, wo er gestoppt wurde, und nichts wird doppelt hinzugefügt.",
       "progress": "Importfortschritt",
       "show": "Schritte anzeigen",
-      "see": "Ergebnis anzeigen"
+      "see": "Ergebnis anzeigen",
+      "backupHint": "Alles, was du in Bragnan hast, damit du darauf zurückgreifen kannst."
     },
     "check": {
       "whole": "Alles, was das Archiv enthält, ist hier",
@@ -7647,6 +7672,23 @@
       "hint": "Verschlüsselt aufbewahrt, nur für dich. Lösche es, sobald du sicher bist, dass nichts fehlt.",
       "download": "Herunterladen",
       "confirm": "Das Originalarchiv löschen? Was importiert wurde, bleibt erhalten, aber was nicht importiert wurde, kann nicht mehr daraus entnommen werden."
+    },
+    "undo": {
+      "button": "Diesen Import rückgängig machen",
+      "title": "Den Import von {platform} rückgängig machen?",
+      "message": "Alles, was es gebracht hat, verschwindet: Unterhaltungen, Gedächtnis und was Bragnan daraus gelernt hat, Automationen, Aufgaben, Skills, Passwörter und Schlüssel. Seine Dateien werden in den Papierkorb verschoben. Was du vorher hattest und was du seitdem getan hast, bleibt erhalten. Was du jetzt hast, wird zuerst gesichert, und das ursprüngliche Archiv bleibt erhalten.",
+      "confirm": "Import rückgängig machen",
+      "running": "Import von {platform} wird rückgängig gemacht",
+      "steps": {
+        "backup": "Backup von dem, was du jetzt hast",
+        "undo": "Entfernen dessen, was der Import gebracht hat"
+      },
+      "closable": "Du kannst diese Seite verlassen: Es läuft von selbst weiter.",
+      "done": "Der Import von {platform} wurde rückgängig gemacht",
+      "doneHint": "Was es gebracht hatte, ist nicht mehr in Bragnan. Seine Dateien befinden sich im Papierkorb, und das kurz zuvor erstellte Backup befindet sich in den Backups.",
+      "again": "Erneut importieren",
+      "backups": "Backups anzeigen",
+      "failed": "Der Import konnte nicht rückgängig gemacht werden. Es wurde nichts entfernt: Versuche es erneut."
     }
   },
   "outgoing": {
@@ -7760,7 +7802,23 @@
       "byHost": "Mein Hoster sichert diesen Server",
       "byHostHelp": "Zustand fragt dann nicht mehr nach Sicherungen. Teste ab und zu eine Wiederherstellung.",
       "what": "Die Sicherung landet im Ordner backups der Installation. Bragnan läuft währenddessen weiter.",
-      "kept": "Derzeit aufbewahrt: {count, plural, one {das letzte Backup} other {die letzten # Backups}}{days, plural, =0 {} one {, nicht älter als # Tag} other {, nicht älter als # Tage}}{gb, plural, =0 {} other {, insgesamt bis zu # GB}}."
+      "kept": "Derzeit aufbewahrt: {count, plural, one {das letzte Backup} other {die letzten # Backups}}{days, plural, =0 {} one {, nicht älter als # Tag} other {, nicht älter als # Tage}}{gb, plural, =0 {} other {, insgesamt bis zu # GB}}.",
+      "list": "Backups auf diesem Server",
+      "none": "Noch keine im Backups-Ordner.",
+      "restore": "Wiederherstellen",
+      "more": "{count, plural, one {Zeige # älteres Backup} other {Zeige # ältere Backups}}",
+      "blocked": {
+        "encrypted": "Verschlüsselt: Was es öffnet, befindet sich nicht auf diesem Server, und das schützt es. Stelle es vom Server aus mit deinem Schlüssel wieder her:",
+        "no_checksum": "Die Prüfsummendatei fehlt, daher ist nicht sicher, dass das Backup vollständig ist. Stelle es vom Server aus wieder her:",
+        "no_room": "Die Festplatte hat zu wenig freien Speicherplatz, um es sicher wiederherzustellen. Gib zuerst etwas Speicherplatz frei."
+      },
+      "restoring": {
+        "everyone": "Alle kehren zu dem zurück, was sie hatten, als dieses Backup erstellt wurde: Unterhaltungen, Gedächtnis, Dateien, Einstellungen und Konten.",
+        "lost": "Was seitdem getan wurde, ist nicht mehr vorhanden.",
+        "first": "Was jetzt vorhanden ist, wird zuerst gesichert. Dieses Backup wird oben in dieser Liste stehen.",
+        "stops": "Bragnan wird angehalten, während es wiederhergestellt wird: ein paar Minuten, länger bei vielen Dateien. Du musst dich möglicherweise erneut anmelden.",
+        "fails": "Wenn Bragnan nicht damit startet, kommt alles von selbst so zurück, wie es jetzt ist."
+      }
     },
     "antivirus": {
       "title": "Adresse des Virenscanners",
@@ -7799,11 +7857,17 @@
         "backing_up": "Sicherung",
         "downloading": "Neue Version herunterladen",
         "starting": "Starten und prüfen, ob sie antwortet",
-        "going_back": "Sie ist nicht gestartet: zurück zur vorherigen Version"
+        "going_back": "Sie ist nicht gestartet: zurück zur vorherigen Version",
+        "restoring": "Wiederherstellen der Datenbank und der Dateien"
       },
       "mainDomain": "{domain} zur Hauptdomain machen",
       "restart": "Bragnan neu starten",
-      "reboot": "Server neu starten"
+      "reboot": "Server neu starten",
+      "restore": "Zum Backup vom {date} zurückgehen",
+      "restoring": {
+        "verifying": "Überprüfen, ob das Backup vollständig ist",
+        "going_back": "Bragnan ist damit nicht gestartet: Was vorher da war, kommt zurück"
+      }
     },
     "restart": {
       "title": "Neustart",
@@ -8277,6 +8341,10 @@
       "agent_import_digest": "Hat gelesen, was aus einem anderen Assistenten importiert wurde",
       "agent_import_run": "Hat aus einem anderen Assistenten importiert",
       "agent_import_archive_deleted": "Archiv eines Imports gelöscht",
+      "agent_import_undo": "Hat weggenommen, was ein Import gebracht hat",
+      "backups_make": "Hat ein Backup der eigenen Daten angefordert",
+      "backups_delete": "Hat ein Backup der eigenen Daten gelöscht",
+      "backups_restore": "Ist zu einem Backup der eigenen Daten zurückgegangen",
       "app_blocked": "Hat eine App gesperrt",
       "app_draft_installed": "Hat eine vom Assistenten geschriebene App installiert",
       "app_draft_submitted": "Hat eine vom Assistenten geschriebene App an das Verzeichnis gesendet",
@@ -8413,6 +8481,7 @@
       "app": "die Apps",
       "apps": "die Apps",
       "auth": "die Anmeldung",
+      "backups": "Backups",
       "bootstrap": "die Einrichtung",
       "browser": "den Browser",
       "chat": "die Chats",
@@ -10799,6 +10868,9 @@
       "agent_import_digest": "Lesen eines Imports",
       "apps_new_versions": "Suche nach neuen Versionen von Apps und Skills",
       "agent_import_run": "Importieren von einem anderen Assistenten",
+      "agent_import_undo": "Entfernen von dem, was ein Import gebracht hat",
+      "backups_make": "Sichern der Daten eines Mitglieds",
+      "backups_restore": "Wiederherstellen eines Backups eines Mitglieds",
       "apps_publications_check": "Den Katalog fragen, was er entschieden hat",
       "apps_python_runtime": "Vorbereiten von Python für Apps",
       "apps_review": "Sicherheitsüberprüfung einer App",
@@ -10846,7 +10918,8 @@
       "vault_sources_sync": "Synchronisieren eines Passwortmanagers",
       "voice_install": "Installieren einer Stimme",
       "workshop_removals": "Entfernen von Werkstattprogrammen",
-      "workshop_work": "Arbeit in der Werkstatt"
+      "workshop_work": "Arbeit in der Werkstatt",
+      "manager_restore": "Wiederherstellen eines Backups des Servers"
     }
   },
   "hologram": {
@@ -10858,6 +10931,85 @@
       "made": "Öffnen, was es erstellt hat",
       "place": "{place} öffnen",
       "details": "Alles ansehen, was es getan hat"
+    }
+  },
+  "memberBackups": {
+    "title": "Deine Backups",
+    "intro": "Alles, was du zu einem bestimmten Zeitpunkt in Bragnan hast, verschlüsselt auf diesem Server aufbewahrt. Du kannst zu jedem Backup zurückgehen.",
+    "byItself": "Eines wird auch automatisch erstellt, kurz vor einem Import, bevor ein Import rückgängig gemacht wird, und bevor du zu einem anderen zurückgehst. Die letzten {$backupsByItself} davon werden aufbewahrt.",
+    "now": "Jetzt sichern",
+    "full": "Du behältst {$backupsAsked} Backups, die du angefordert hast, das ist das Maximum. Lösche eines, um ein weiteres zu erstellen.",
+    "empty": "Noch kein Backup. Erstelle jetzt das erste: Es dauert ein paar Sekunden, und nichts wird dabei unterbrochen.",
+    "making": "Wird erstellt…",
+    "failed": "Dieses Backup konnte nicht erstellt werden. Sonst hat sich nichts geändert.",
+    "reasons": {
+      "asked": "Von dir angefordert",
+      "before_import": "Vor einem Import",
+      "before_undo": "Bevor ein Import rückgängig gemacht wurde",
+      "before_restore": "Vor dem Zurückgehen"
+    },
+    "reasonInfo": {
+      "asked": "Du hast dieses mit „Jetzt sichern“ erstellt. Es bleibt, bis du es löschst.",
+      "before_import": "Automatisch erstellt kurz bevor ein Import gestartet wurde.",
+      "before_undo": "Automatisch erstellt kurz bevor ein Import rückgängig gemacht wurde.",
+      "before_restore": "Automatisch erstellt kurz bevor du zu einem anderen Backup zurückgegangen bist. Stelle es wieder her, um zu dem Punkt zurückzukehren, an dem du warst."
+    },
+    "counts": {
+      "conversations": "{count, plural, one {# Unterhaltung} other {# Unterhaltungen}}",
+      "memory": "{count, plural, one {# Erinnerung} other {# Erinnerungen}}",
+      "documents": "{count, plural, one {# Dokument im Gedächtnis} other {# Dokumente im Gedächtnis}}",
+      "people": "{count, plural, one {# Person} other {# Personen}}",
+      "files": "{count, plural, one {# Datei} other {# Dateien}}",
+      "tasks": "{count, plural, one {# Aufgabe} other {# Aufgaben}}",
+      "automations": "{count, plural, one {# Automation} other {# Automationen}}",
+      "vault": "{count, plural, one {# Eintrag im Tresor} other {# Einträge im Tresor}}",
+      "skills": "{count, plural, one {# Skill} other {# Skills}}",
+      "events": "{count, plural, one {# Ereignis} other {# Ereignisse}}",
+      "apps": "{count, plural, one {# App} other {# Apps}}"
+    },
+    "nothing": "Noch nichts",
+    "size": "{size} auf dem Server",
+    "held": "{size} an Dateien, die du seitdem gelöscht hast, werden dafür aufbewahrt",
+    "restore": "Wiederherstellen",
+    "delete": "Dieses Backup löschen",
+    "deleteConfirm": "Das Backup vom {date} löschen? Was du jetzt hast, ändert sich nicht, aber du wirst nicht mehr zu diesem Zeitpunkt zurückkehren können.",
+    "ask": {
+      "title": "Zum Stand vom {date} zurückgehen?",
+      "intro": "Alles, was du in Bragnan hast, wird wieder so, wie es damals war.",
+      "back": "Was du seitdem gelöscht hast, kommt zurück.",
+      "changed": "Was sich seitdem geändert hat, ist wieder so, wie es war.",
+      "removed": "Was du seitdem hinzugefügt hast, verschwindet.",
+      "safe": "Was du jetzt hast, wird zuerst gesichert. Um darauf zurückzukommen, stelle dieses Backup wieder her.",
+      "wait": "Bis es endet, nimmt Bragnan keine neuen Anfragen an. Es dauert von einigen Sekunden bis zu einigen Minuten.",
+      "password": "Dein Passwort",
+      "passwordWhy": "Dies ersetzt alles, was du in Bragnan hast.",
+      "signInAgain": "Melde dich zuerst ab und wieder an: Dies ersetzt alles, was du in Bragnan hast.",
+      "confirm": "Zurückgehen"
+    },
+    "going": {
+      "title": "Zurück zum Stand vom {date}",
+      "titleDone": "Du bist zurück beim Stand vom {date}",
+      "titleFailed": "Das Zurückgehen zum Stand vom {date} hat nicht funktioniert",
+      "saving": "Backup von dem, was du jetzt hast",
+      "running": "Alles wird wiederhergestellt",
+      "closable": "Du kannst dieses Fenster schließen oder die Seite verlassen: Es läuft von selbst weiter.",
+      "nothingChanged": "Es wurde nichts geändert: Du hast das, was du vorher hattest.",
+      "same": "Seit diesem Backup hatte sich nichts geändert.",
+      "back": "{count, plural, one {# Sache kam zurück} other {# Sachen kamen zurück}}",
+      "changed": "{count, plural, one {# Sache ist wieder so, wie sie war} other {# Sachen sind wieder so, wie sie waren}}",
+      "removed": "{count, plural, one {# seitdem hinzugefügte Sache ist verschwunden} other {# seitdem hinzugefügte Sachen sind verschwunden}}",
+      "comeBack": "Um dorthin zurückzukehren, wo du warst, stelle das Backup „{reason}“ wieder her, erstellt {time}.",
+      "show": "Ansehen"
+    },
+    "left": {
+      "title": "Was nicht darin enthalten ist",
+      "intro": "Das Zurückgehen lässt Folgendes so, wie es jetzt ist:",
+      "account": "Dein Konto: Passwort, Anmeldungen und Geräte.",
+      "rights": "Was du teilst und was du erlaubt hast: Etwas, das du seitdem zurückgenommen hast, kommt nicht von selbst zurück.",
+      "connections": "Verbindungen zu anderen Diensten: E-Mail, Chat-Apps, GitHub, Cloud-Speicher, Kalender. Was dort ist, bleibt dort.",
+      "money": "Was ausgegeben wurde.",
+      "private": "Private Anfragen.",
+      "outside": "Roboter, trainierte Modelle und Werkstätten."
     }
   },
   "support": {
