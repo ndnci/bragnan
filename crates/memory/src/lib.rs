@@ -16,6 +16,7 @@
 
 pub mod chunking;
 pub mod contexts;
+pub mod corrections;
 pub mod embed;
 pub mod export;
 pub mod extract;

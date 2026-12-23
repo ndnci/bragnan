@@ -1205,3 +1205,147 @@ async fn a_text_the_model_refuses_does_not_stop_the_others_and_is_said() {
     assert!(embed_some(&mut tx, &down, 100).await.is_err());
     assert!(down.0.load(std::sync::atomic::Ordering::SeqCst) <= 4);
 }
+
+/// Two topics about cats, and what the person filed by hand: "What should Tipou eat in winter?" is about Tipou.
+#[tokio::test]
+async fn what_was_filed_by_hand_teaches_where_the_next_ones_go() {
+    use bragnan_core::config::Filing;
+    use bragnan_memory::corrections::{self, Refused};
+    let db = fresh_db().await;
+    let (scope, ws) = seed(&db, Uuid::now_v7(), "cats@example.org").await;
+    let mut tx = db.scoped(scope).await.unwrap();
+    let mut topic = async |title: &str| {
+        contexts::create(&mut tx, scope, ws, title, "topic", "english", "user")
+            .await
+            .unwrap()
+            .id
+    };
+    let (both, one) = (topic("The two cats").await, topic("Vet and food").await);
+    tx.commit().await.unwrap();
+
+    let corrected = async |text: &str, to: Uuid, no: Option<Refused>| {
+        let (_, id) = message(&db, scope, ws, None, text).await;
+        let mut tx = db.scoped(scope).await.unwrap();
+        contexts::attach_message(&mut tx, scope, id, to, "user", serde_json::json!({}))
+            .await
+            .unwrap();
+        corrections::learn(&mut tx, scope, id, to, no).await.unwrap();
+        tx.commit().await.unwrap();
+        id
+    };
+    let go = async |text: &str, arbiter: &Says, with: RouteInput| {
+        let (conv, id) = message(&db, scope, ws, None, text).await;
+        let mut tx = db.scoped(scope).await.unwrap();
+        let input = RouteInput {
+            message_id: id,
+            conversation_id: conv,
+            text: text.into(),
+            person: true,
+            ..with
+        };
+        let r = router::route(&mut tx, scope, None, Some(arbiter), &input)
+            .await
+            .unwrap();
+        // Nothing stays: each request starts from the same place.
+        drop(tx);
+        sqlx::query("DELETE FROM messages WHERE id = $1")
+            .bind(id)
+            .execute(db.system())
+            .await
+            .unwrap();
+        r
+    };
+    let taught = |near: Option<Uuid>| RouteInput {
+        near,
+        learn: true,
+        ..Default::default()
+    };
+    let silent = || Says::topic(Some("no such topic"));
+    let next = "What should Tipou eat in summer?";
+
+    let first = corrected(
+        "What should Tipou eat in winter?",
+        one,
+        Some(Refused::Topic(both)),
+    )
+    .await;
+
+    // The arbiter is told, and its choice is kept.
+    let says = Says::topic(Some("Vet and food"));
+    let r = go(next, &says, taught(Some(both))).await;
+    assert_eq!(
+        (r.context_id, r.decision, r.learned),
+        (one, Decision::Arbitrated, true)
+    );
+    let asked = says.asked.lock().unwrap()[0].clone();
+    assert_eq!(asked.corrections.len(), 1);
+    assert_eq!(asked.corrections[0].topic, one);
+    assert_eq!(asked.corrections[0].refused, Some(Refused::Topic(both)));
+
+    // It chooses the place the person refused for nearly the same words: it is proposed, not done.
+    let r = go(next, &Says::topic(Some("The two cats")), taught(Some(one))).await;
+    assert_eq!((r.context_id, r.from), (one, None));
+    assert_eq!(r.proposed.unwrap().context_id, Some(both));
+    // Turned off: as if nothing had been moved.
+    let says = Says::topic(Some("The two cats"));
+    let off = RouteInput {
+        learn: false,
+        ..taught(Some(one))
+    };
+    let r = go(next, &says, off).await;
+    assert_eq!((r.context_id, r.proposed, r.learned), (both, None, false));
+    assert!(says.asked.lock().unwrap()[0].corrections.is_empty());
+
+    // Something else is not concerned.
+    let says = Says::topic(Some("The two cats"));
+    let r = go("Book a train to Lyon on Friday", &says, taught(Some(one))).await;
+    assert_eq!((r.context_id, r.proposed), (both, None));
+    assert!(says.asked.lock().unwrap()[0].corrections.is_empty());
+
+    // The arbiter does not answer. One correction is only a hint; two that agree are a habit.
+    let r = go(next, &silent(), taught(Some(both))).await;
+    assert_eq!(r.context_id, both, "{r:?}");
+    corrected("What should Tipou eat in spring?", one, None).await;
+    let r = go(next, &silent(), taught(Some(both))).await;
+    assert_eq!(
+        (r.context_id, r.decision, r.learned),
+        (one, Decision::Learned, true)
+    );
+    // Where the person wants it only proposed, a habit is proposed too.
+    let propose = RouteInput {
+        filing: Filing::Propose,
+        ..taught(Some(both))
+    };
+    let r = go(next, &silent(), propose).await;
+    assert_eq!((r.context_id, r.proposed.unwrap().context_id), (both, Some(one)));
+
+    // A second move of the same request replaces the first; the list says so, and one can be forgotten.
+    let mut tx = db.scoped(scope).await.unwrap();
+    corrections::learn(&mut tx, scope, first, both, Some(Refused::Topic(one)))
+        .await
+        .unwrap();
+    let all = corrections::list(&mut tx).await.unwrap();
+    assert_eq!(all.len(), 2);
+    let again = all.iter().find(|c| c.context_id == both).unwrap();
+    assert_eq!(again.request, "What should Tipou eat in winter?");
+    assert_eq!(again.refused_title, None, "they came back to it");
+    assert_eq!(corrections::forget(&mut tx, Some(again.id)).await.unwrap(), 1);
+    assert_eq!(corrections::list(&mut tx).await.unwrap().len(), 1);
+    tx.commit().await.unwrap();
+
+    // Someone else sees none of it, and forgets none of it.
+    let (other, _) = seed(&db, Uuid::now_v7(), "other-cats@example.org").await;
+    let mut tx = db.scoped(other).await.unwrap();
+    assert!(corrections::list(&mut tx).await.unwrap().is_empty());
+    assert_eq!(corrections::forget(&mut tx, None).await.unwrap(), 0);
+    drop(tx);
+
+    // Merged topics: a line drawn between them says nothing any more, the rest follows.
+    corrected("What does the vet cost?", one, Some(Refused::Topic(both))).await;
+    let mut tx = db.scoped(scope).await.unwrap();
+    contexts::merge(&mut tx, scope, one, both).await.unwrap();
+    let left = corrections::list(&mut tx).await.unwrap();
+    assert_eq!(left.len(), 1);
+    assert_eq!(left[0].context_id, both);
+    assert_eq!(corrections::forget(&mut tx, None).await.unwrap(), 1);
+}

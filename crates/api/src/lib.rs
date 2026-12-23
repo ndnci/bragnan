@@ -991,6 +991,14 @@ pub fn router(state: AppState) -> Router {
             axum::routing::patch(routes::memory::update_context).delete(routes::memory::forget_context),
         )
         .route("/memory/filing", get(routes::memory::filing))
+        .route(
+            "/memory/corrections",
+            get(routes::memory::corrections).delete(routes::memory::forget_corrections),
+        )
+        .route(
+            "/memory/corrections/{id}",
+            delete(routes::memory::forget_correction),
+        )
         .route("/memory/contexts/{id}/merge", post(routes::memory::merge_context))
         .route("/memory/contexts/{id}/split", post(routes::memory::split_context))
         .route(

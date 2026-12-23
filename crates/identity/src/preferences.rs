@@ -23,6 +23,11 @@ pub struct Preferences {
     pub learning: String,
     /// Whether this person's requests are filed under topics by themselves: one of [`TOPICS`].
     pub topics: String,
+    /// What this person corrects by hand teaches their assistant (ADR-0134). Off, nothing is learned from it
+    /// and nothing learned from it is used, whatever the ones below say.
+    pub corrections: bool,
+    /// The requests they file under a topic themselves.
+    pub corrections_topics: bool,
 }
 
 /// As the instance does, or as this person prefers (ADR-0116).
@@ -44,6 +49,8 @@ impl Default for Preferences {
             hologram: true,
             learning: LEARNING[0].into(),
             topics: TOPICS[0].into(),
+            corrections: true,
+            corrections_topics: true,
         }
     }
 }
@@ -65,6 +72,10 @@ pub struct PreferencesUpdate {
     pub learning: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub topics: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub corrections: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub corrections_topics: Option<bool>,
 }
 
 impl PreferencesUpdate {
@@ -99,6 +110,7 @@ mod tests {
         );
         let later: Preferences = serde_json::from_str(r#"{"steps_open":true,"later":1}"#).unwrap();
         assert!(later.steps_open && later.cards_open && later.cards_private && later.hologram);
+        assert!(later.corrections && later.corrections_topics);
         let nothing = serde_json::to_string(&PreferencesUpdate::default()).unwrap();
         assert_eq!(nothing, "{}", "a choice left out is not written");
     }

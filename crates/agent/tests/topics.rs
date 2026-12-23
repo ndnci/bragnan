@@ -146,3 +146,81 @@ async fn each_person_says_whether_requests_move() {
     };
     assert!(wrong.check().is_err());
 }
+
+#[tokio::test]
+async fn moving_a_request_by_hand_is_remembered_unless_it_is_turned_off() {
+    use bragnan_memory::corrections;
+    let db = fresh_db().await;
+    let ada = seed(&db, Uuid::now_v7(), "ada@example.test", false).await;
+    let first = start(&db, ada, "Plan the garden of the cabin", StartRun::default()).await;
+    let garden = work(&db, ada, &first).await.context_id.unwrap();
+    let alone = |text: &'static str| {
+        let with = StartRun {
+            new_topic: true,
+            ..Default::default()
+        };
+        start(&db, ada, text, with)
+    };
+    let second = alone("Fences last ten years").await;
+    let opened = work(&db, ada, &second).await.context_id.unwrap();
+    assert_ne!(opened, garden);
+
+    // Put back where it belongs: a topic of its own was refused.
+    let mut tx = db.scoped(ada).await.unwrap();
+    memory::refile(&mut tx, ada, second.id, Refile::Existing(garden))
+        .await
+        .unwrap();
+    let all = corrections::list(&mut tx).await.unwrap();
+    assert_eq!(all.len(), 1);
+    assert_eq!(all[0].context_id, garden);
+    assert!(all[0].refused_new && all[0].refused_title.is_none());
+    // Said again: nothing new to learn.
+    memory::refile(&mut tx, ada, second.id, Refile::Existing(garden))
+        .await
+        .unwrap();
+    assert_eq!(corrections::list(&mut tx).await.unwrap()[0].id, all[0].id);
+    tx.commit().await.unwrap();
+
+    // Another topic is proposed, and the person leaves the request where it is: that counts too.
+    let third = alone("Stones for the path").await;
+    work(&db, ada, &third).await;
+    let mut tx = db.scoped(ada).await.unwrap();
+    let here = runs::get(&mut tx, third.id).await.unwrap().context_id.unwrap();
+    sqlx::query(
+        "UPDATE run_events SET payload = payload || jsonb_build_object('proposed', jsonb_build_object('context_id', $2::text, 'title', 'Garden'))
+          WHERE run_id = $1 AND type = 'context.routed'",
+    )
+    .bind(third.id)
+    .bind(garden)
+    .execute(db.system())
+    .await
+    .unwrap();
+    memory::refile(&mut tx, ada, third.id, Refile::Existing(here))
+        .await
+        .unwrap();
+    let kept = &corrections::list(&mut tx).await.unwrap()[0];
+    assert_eq!(kept.context_id, here);
+    assert!(kept.refused_title.is_some() && !kept.refused_new);
+    tx.commit().await.unwrap();
+
+    // One switch for all, one for the topics: either is enough. What was learned stays on the list.
+    for off in ["corrections", "corrections_topics"] {
+        let mut tx = db.scoped(ada).await.unwrap();
+        assert!(memory::learns(&mut tx).await.unwrap(), "on for who chose nothing");
+        sqlx::query(
+            "UPDATE users SET preferences = preferences || jsonb_build_object($2, false) WHERE id = $1",
+        )
+        .bind(ada.user_id)
+        .bind(off)
+        .execute(&mut *tx)
+        .await
+        .unwrap();
+        assert!(!memory::learns(&mut tx).await.unwrap(), "{off}");
+        memory::refile(&mut tx, ada, third.id, Refile::Existing(garden))
+            .await
+            .unwrap();
+        let all = corrections::list(&mut tx).await.unwrap();
+        assert_eq!(all.len(), 2);
+        assert!(all.iter().any(|c| c.context_id == here), "{off}");
+    }
+}
