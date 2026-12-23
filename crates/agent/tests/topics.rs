@@ -207,7 +207,8 @@ async fn moving_a_request_by_hand_is_remembered_unless_it_is_turned_off() {
     assert!(kept.refused_title.is_some() && !kept.refused_new);
     tx.commit().await.unwrap();
 
-    // One switch for all, one for the topics: either is enough. What was learned stays on the list.
+    // One switch for all, one for the topics: either is enough. What was learned stays on the list, but
+    // for what this very request had taught: it is elsewhere now.
     for off in ["corrections", "corrections_topics"] {
         let mut tx = db.scoped(ada).await.unwrap();
         assert!(memory::learns(&mut tx).await.unwrap(), "on for who chose nothing");
@@ -224,7 +225,8 @@ async fn moving_a_request_by_hand_is_remembered_unless_it_is_turned_off() {
             .await
             .unwrap();
         let all = corrections::list(&mut tx).await.unwrap();
-        assert_eq!(all.len(), 2);
-        assert!(all.iter().any(|c| c.context_id == here), "{off}");
+        assert_eq!(all.len(), 1, "{off}");
+        assert_eq!(all[0].context_id, garden);
+        assert!(all[0].refused_new, "the first one, not a new one");
     }
 }

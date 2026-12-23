@@ -110,6 +110,17 @@ pub async fn learn(
     Ok(())
 }
 
+/// The request went elsewhere while nothing is learned: what it had taught is no longer true.
+pub async fn outdated(tx: &mut Tx, message_id: Uuid, topic: Uuid) -> Result<(), Error> {
+    sqlx::query("DELETE FROM topic_corrections WHERE message_id = $1 AND context_id <> $2")
+        .bind(message_id)
+        .bind(topic)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    Ok(())
+}
+
 /// Two topics became one: what drew a line between them says nothing any more, the rest follows.
 pub async fn merged(tx: &mut Tx, from: Uuid, into: Uuid) -> Result<(), Error> {
     for sql in [

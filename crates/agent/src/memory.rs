@@ -840,6 +840,7 @@ pub async fn refile(tx: &mut Tx, scope: Scope, run_id: Uuid, to: Refile) -> Resu
     let lesson = if learns(tx).await? {
         refused(tx, &run, context_id).await?
     } else {
+        bragnan_memory::corrections::outdated(tx, message_id, context_id).await?;
         None
     };
     let ids: Vec<Uuid> =
