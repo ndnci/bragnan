@@ -16750,7 +16750,6 @@ export interface components {
             /** @description The caller's reminders. */
             reminders: components["schemas"]["Reminder"][];
             subtasks: components["schemas"]["TaskRow"][];
-            repeat?: null | components["schemas"]["TaskRepeat"];
         };
         TaskEvent: {
             actor_name?: string | null;
@@ -16791,6 +16790,11 @@ export interface components {
             status: components["schemas"]["Status"];
             title: string;
         };
+        /**
+         * @description How often a task comes back.
+         * @enum {string}
+         */
+        TaskRepeat: "daily" | "weekdays" | "weekly" | "biweekly" | "monthly" | "yearly";
         TaskRequest: {
             assignee_agent?: boolean | null;
             /** Format: uuid */
@@ -16814,6 +16818,7 @@ export interface components {
             priority?: number | null;
             /** Format: int32 */
             progress?: number | null;
+            repeat?: components["schemas"]["TaskRepeat"] | null;
             status?: components["schemas"]["Status"] | null;
             /** @description Required when creating. */
             title?: string | null;
@@ -16822,7 +16827,6 @@ export interface components {
              * @description When creating: the workspace (default: the personal one, or the list's).
              */
             workspace_id?: string | null;
-            repeat?: null | components["schemas"]["TaskRepeat"];
         };
         TaskRow: {
             assignee_agent: boolean;
@@ -16865,6 +16869,7 @@ export interface components {
             priority: number;
             /** Format: int32 */
             progress: number;
+            repeat?: components["schemas"]["TaskRepeat"] | null;
             status: components["schemas"]["Status"];
             /** Format: int64 */
             subtasks_done: number;
@@ -16875,7 +16880,6 @@ export interface components {
             updated_at: string;
             /** Format: uuid */
             workspace_id: string;
-            repeat?: null | components["schemas"]["TaskRepeat"];
         };
         Teaching: {
             base_model?: string | null;
@@ -17941,11 +17945,6 @@ export interface components {
             /** @description Who may choose a model per message for work in this space. */
             choice: components["schemas"]["ModelChoicePolicyDto"];
         };
-        /**
-         * @description How often a task comes back.
-         * @enum {string}
-         */
-        TaskRepeat: "daily" | "weekdays" | "weekly" | "biweekly" | "monthly" | "yearly";
     };
     responses: never;
     parameters: never;

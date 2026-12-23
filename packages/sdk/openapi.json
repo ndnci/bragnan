@@ -52274,16 +52274,6 @@
                 "items": {
                   "$ref": "#/components/schemas/TaskRow"
                 }
-              },
-              "repeat": {
-                "oneOf": [
-                  {
-                    "type": "null"
-                  },
-                  {
-                    "$ref": "#/components/schemas/TaskRepeat"
-                  }
-                ]
               }
             }
           }
@@ -52419,6 +52409,18 @@
           }
         }
       },
+      "TaskRepeat": {
+        "type": "string",
+        "description": "How often a task comes back.",
+        "enum": [
+          "daily",
+          "weekdays",
+          "weekly",
+          "biweekly",
+          "monthly",
+          "yearly"
+        ]
+      },
       "TaskRequest": {
         "type": "object",
         "properties": {
@@ -52501,6 +52503,17 @@
             ],
             "format": "int32"
           },
+          "repeat": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TaskRepeat",
+                "description": "Marked done, the task comes back this often; `null` for no more. Needs a due date, and a subtask\ncomes back with its task."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "status": {
             "oneOf": [
               {
@@ -52525,16 +52538,6 @@
             ],
             "format": "uuid",
             "description": "When creating: the workspace (default: the personal one, or the list's)."
-          },
-          "repeat": {
-            "oneOf": [
-              {
-                "type": "null"
-              },
-              {
-                "$ref": "#/components/schemas/TaskRepeat"
-              }
-            ]
           }
         }
       },
@@ -52673,6 +52676,17 @@
             "type": "integer",
             "format": "int32"
           },
+          "repeat": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TaskRepeat",
+                "description": "Marked done, it comes back this often."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "status": {
             "$ref": "#/components/schemas/Status"
           },
@@ -52694,16 +52708,6 @@
           "workspace_id": {
             "type": "string",
             "format": "uuid"
-          },
-          "repeat": {
-            "oneOf": [
-              {
-                "type": "null"
-              },
-              {
-                "$ref": "#/components/schemas/TaskRepeat"
-              }
-            ]
           }
         }
       },
@@ -55883,18 +55887,6 @@
             "description": "Who may choose a model per message for work in this space."
           }
         }
-      },
-      "TaskRepeat": {
-        "type": "string",
-        "description": "How often a task comes back.",
-        "enum": [
-          "daily",
-          "weekdays",
-          "weekly",
-          "biweekly",
-          "monthly",
-          "yearly"
-        ]
       }
     }
   },
