@@ -296,7 +296,15 @@
     "complete": "Marquer {title} comme faite",
     "reopen": "Marquer {title} comme à faire",
     "showDone": "Afficher les tâches faites",
-    "hideDone": "Masquer les tâches faites"
+    "hideDone": "Masquer les tâches faites",
+    "repeats": {
+      "daily": "Tous les jours",
+      "weekdays": "Du lundi au vendredi",
+      "weekly": "Toutes les semaines",
+      "biweekly": "Toutes les deux semaines",
+      "monthly": "Tous les mois",
+      "yearly": "Tous les ans"
+    }
   },
   "files": {
     "upload": "Envoyer",

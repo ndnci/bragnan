@@ -32,6 +32,21 @@
     "currencies": {
       "common": "الأكثر استخدامًا",
       "others": "جميع العملات الأخرى"
+    },
+    "dates": {
+      "none": "بدون تاريخ",
+      "clear": "إزالة التاريخ",
+      "clearTime": "إزالة الوقت",
+      "time": "الوقت",
+      "timeOptional": "الوقت (اختياري)",
+      "months": "اختر شهرًا",
+      "years": "اختر سنة",
+      "nextMonth": "الشهر التالي",
+      "previousMonth": "الشهر السابق",
+      "nextYear": "السنة التالية",
+      "previousYear": "السنة السابقة",
+      "nextYears": "سنوات لاحقة",
+      "previousYears": "سنوات سابقة"
     }
   },
   "presence": {
@@ -2405,6 +2420,7 @@
       "dismiss": "رفض"
     },
     "lists": {
+      "manage": "إدارة القوائم والملصقات",
       "title": "القوائم والمشاريع والتسميات",
       "intro": "حذف قائمة ينقل مهامها مرة أخرى إلى صندوق الوارد.",
       "lists": "القوائم والمشاريع",
@@ -2457,6 +2473,7 @@
       "nobody": "لا أحد",
       "labels": "التصنيفات",
       "progress": "التقدم",
+      "agent": "اتركها لـ Bragnan",
       "delete": "حذف",
       "subtasks": "المهام الفرعية",
       "noSubtasks": "لا توجد مهام فرعية.",
@@ -2476,7 +2493,21 @@
       "removeReminder": "احذف التذكير",
       "addReminder": "ذكرني في",
       "newReminder": "أضف تذكيرًا",
-      "needsDate": "اختر تاريخ استحقاق أولاً."
+      "needsDate": "اختر تاريخ استحقاق أولاً.",
+      "due": "مستحق",
+      "repeat": "يتكرر",
+      "repeatHelp": "بمجرد الانتهاء من هذه المهمة، تتم إضافة المهمة التالية تلقائيًا.",
+      "newList": "قائمة جديدة…",
+      "newLabel": "ملصق جديد…",
+      "noLabels": "لا شيء",
+      "addNamed": "إضافة “{name}”",
+      "percent": "التقدم بالنسبة المئوية",
+      "agentHelp": "يضع علامة على المهمة بأنها “لـ Bragnan”، بحيث يجدها عندما تسأل عما تبقى له. لا شيء يبدأ من تلقاء نفسه: اسأله عندما تريد إنجازها.",
+      "agentAsk": "اطلبها منه الآن",
+      "agentAskHelp": "يجهز الطلب في الدردشة. تقرأه وترسله.",
+      "agentRequest": "اعمل على مهمتي “{title}”.",
+      "deleteAsk": "حذف “{title}”؟ لا يمكن استعادتها.",
+      "deleteWithSubtasks": "{count, plural, one {حذف “{title}” والمهمة الفرعية الخاصة بها؟ لا يمكن استعادتها.} other {حذف “{title}” و # مهام فرعية؟ لا يمكن استعادتها.}}"
     },
     "linkKinds": {
       "run": "محادثة",
@@ -2500,7 +2531,8 @@
         "dependency_removed": "أزال انتظارًا",
         "link_added": "أضاف رابطًا",
         "link_removed": "أزال رابطًا",
-        "reminder_added": "أضاف تذكيرًا"
+        "reminder_added": "أضاف تذكيرًا",
+        "repeated": "أضاف المهمة التالية"
       },
       "fields": {
         "title": "العنوان",
@@ -2514,7 +2546,8 @@
         "assignee_user_id": "المسند إليه",
         "assignee_agent": "Bragnan",
         "label_ids": "التصنيفات",
-        "accepted": "مقبول"
+        "accepted": "مقبول",
+        "repeat": "تكرار"
       }
     },
     "calendar": {
@@ -2535,6 +2568,15 @@
       "in_progress": "شخص ما يعمل على هذه المهمة.",
       "done": "هذه المهمة مكتملة: لا تعيق أي شيء.",
       "cancelled": "تم التخلي عن هذه المهمة."
+    },
+    "repeats": {
+      "never": "لا يتكرر",
+      "daily": "كل يوم",
+      "weekdays": "من الاثنين إلى الجمعة",
+      "weekly": "كل أسبوع",
+      "biweekly": "كل أسبوعين",
+      "monthly": "كل شهر",
+      "yearly": "كل سنة"
     }
   },
   "inbox": {
@@ -7890,7 +7932,9 @@
       "delete": "حذف",
       "deleteConfirm": "حذف هذا الحدث؟",
       "deleteSeriesConfirm": "حذف هذا الحدث وكل تكراراته؟",
-      "create": "إنشاء"
+      "create": "إنشاء",
+      "starts": "يبدأ",
+      "ends": "ينتهي"
     },
     "openDayWith": "عرض {day} ({count, plural, zero {# إدخال} one {# إدخال} two {# إدخالان} few {# إدخالات} many {# إدخالًا} other {# إدخال}})"
   },

@@ -32,6 +32,21 @@
     "currencies": {
       "common": "Meest gebruikt",
       "others": "Alle overige"
+    },
+    "dates": {
+      "none": "Geen datum",
+      "clear": "Datum verwijderen",
+      "clearTime": "Tijd verwijderen",
+      "time": "Tijd",
+      "timeOptional": "Tijd (optioneel)",
+      "months": "Kies een maand",
+      "years": "Kies een jaar",
+      "nextMonth": "Volgende maand",
+      "previousMonth": "Vorige maand",
+      "nextYear": "Volgend jaar",
+      "previousYear": "Vorig jaar",
+      "nextYears": "Latere jaren",
+      "previousYears": "Eerdere jaren"
     }
   },
   "presence": {
@@ -2405,6 +2420,7 @@
       "dismiss": "Afwijzen"
     },
     "lists": {
+      "manage": "Beheer lijsten en labels",
       "title": "Lijsten, projecten en labels",
       "intro": "Het verwijderen van een lijst verplaatst de taken terug naar het postvak IN.",
       "lists": "Lijsten en projecten",
@@ -2457,6 +2473,7 @@
       "nobody": "Niemand",
       "labels": "Labels",
       "progress": "Voortgang",
+      "agent": "Laat het aan Bragnan over",
       "delete": "Verwijderen",
       "subtasks": "Subtaken",
       "noSubtasks": "Geen subtaken.",
@@ -2476,7 +2493,21 @@
       "removeReminder": "Verwijder de herinnering",
       "addReminder": "Herinner me om",
       "newReminder": "Voeg een herinnering toe",
-      "needsDate": "Kies eerst een vervaldatum."
+      "needsDate": "Kies eerst een vervaldatum.",
+      "due": "Uiterste datum",
+      "repeat": "Herhalen",
+      "repeatHelp": "Als deze taak is voltooid, wordt de volgende automatisch toegevoegd.",
+      "newList": "Nieuwe lijst…",
+      "newLabel": "Nieuw label…",
+      "noLabels": "Geen",
+      "addNamed": "“{name}” toevoegen",
+      "percent": "Voortgang in procenten",
+      "agentHelp": "Markeert de taak als “Voor Bragnan”, zodat hij deze vindt wanneer je vraagt wat er nog voor hem is. Niets start vanzelf: vraag het wanneer je het gedaan wilt hebben.",
+      "agentAsk": "Vraag het nu",
+      "agentAskHelp": "Bereidt de vraag voor in de chat. Je leest het en verzendt het.",
+      "agentRequest": "Werk aan mijn taak “{title}”.",
+      "deleteAsk": "“{title}” verwijderen? Het kan niet worden teruggehaald.",
+      "deleteWithSubtasks": "{count, plural, one {“{title}” en de bijbehorende subtaak verwijderen? Ze kunnen niet worden teruggehaald.} other {“{title}” en de # subtaken verwijderen? Ze kunnen niet worden teruggehaald.}}"
     },
     "linkKinds": {
       "run": "gesprek",
@@ -2500,7 +2531,8 @@
         "dependency_removed": "heeft een wacht verwijderd",
         "link_added": "heeft een link toegevoegd",
         "link_removed": "heeft een link verwijderd",
-        "reminder_added": "heeft een herinnering ingesteld"
+        "reminder_added": "heeft een herinnering ingesteld",
+        "repeated": "heeft de volgende toegevoegd"
       },
       "fields": {
         "title": "titel",
@@ -2514,7 +2546,8 @@
         "assignee_user_id": "toegewezene",
         "assignee_agent": "Bragnan",
         "label_ids": "labels",
-        "accepted": "geaccepteerd"
+        "accepted": "geaccepteerd",
+        "repeat": "herhaling"
       }
     },
     "calendar": {
@@ -2535,6 +2568,15 @@
       "in_progress": "Iemand werkt aan deze taak.",
       "done": "Deze taak is voltooid: hij houdt niets tegen.",
       "cancelled": "Deze taak is opgegeven."
+    },
+    "repeats": {
+      "never": "Herhaalt niet",
+      "daily": "Elke dag",
+      "weekdays": "Maandag tot en met vrijdag",
+      "weekly": "Elke week",
+      "biweekly": "Elke twee weken",
+      "monthly": "Elke maand",
+      "yearly": "Elk jaar"
     }
   },
   "inbox": {
@@ -7890,7 +7932,9 @@
       "delete": "Verwijderen",
       "deleteConfirm": "Dit evenement verwijderen?",
       "deleteSeriesConfirm": "Dit evenement en elke herhaling ervan verwijderen?",
-      "create": "Aanmaken"
+      "create": "Aanmaken",
+      "starts": "Begint",
+      "ends": "Eindigt"
     },
     "openDayWith": "Toon {day} ({count, plural, one {# item} other {# items}})"
   },

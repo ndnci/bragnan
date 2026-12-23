@@ -32,6 +32,21 @@
     "currencies": {
       "common": "가장 많이 사용됨",
       "others": "나머지 모두"
+    },
+    "dates": {
+      "none": "날짜 없음",
+      "clear": "날짜 제거",
+      "clearTime": "시간 제거",
+      "time": "시간",
+      "timeOptional": "시간 (선택사항)",
+      "months": "월 선택",
+      "years": "연도 선택",
+      "nextMonth": "다음 달",
+      "previousMonth": "이전 달",
+      "nextYear": "다음 해",
+      "previousYear": "이전 해",
+      "nextYears": "이후 연도",
+      "previousYears": "이전 연도"
     }
   },
   "presence": {
@@ -2405,6 +2420,7 @@
       "dismiss": "무시"
     },
     "lists": {
+      "manage": "목록 및 레이블 관리",
       "title": "목록, 프로젝트 및 레이블",
       "intro": "목록을 삭제하면 해당 작업이 받은 편지함으로 이동합니다.",
       "lists": "목록 및 프로젝트",
@@ -2457,6 +2473,7 @@
       "nobody": "없음",
       "labels": "레이블",
       "progress": "진행 상황",
+      "agent": "Bragnan에게 맡기기",
       "delete": "삭제",
       "subtasks": "하위 작업",
       "noSubtasks": "하위 작업이 없습니다.",
@@ -2476,7 +2493,21 @@
       "removeReminder": "알림 제거",
       "addReminder": "알림 설정",
       "newReminder": "알림 추가",
-      "needsDate": "먼저 마감일을 선택하세요."
+      "needsDate": "먼저 마감일을 선택하세요.",
+      "due": "마감일",
+      "repeat": "반복",
+      "repeatHelp": "이 작업이 완료되면 다음 작업이 자동으로 추가됩니다.",
+      "newList": "새 목록…",
+      "newLabel": "새 레이블…",
+      "noLabels": "없음",
+      "addNamed": "“{name}” 추가",
+      "percent": "진행률(%)",
+      "agentHelp": "작업을 “Bragnan용”으로 표시하여, 남은 작업을 물을 때 찾을 수 있도록 합니다. 자동으로 시작되지 않습니다. 완료를 원할 때 요청하세요.",
+      "agentAsk": "지금 요청하기",
+      "agentAskHelp": "채팅에 요청을 준비합니다. 읽고 보내면 됩니다.",
+      "agentRequest": "내 작업 “{title}”을(를) 진행해 주세요.",
+      "deleteAsk": "“{title}”을(를) 삭제할까요? 복구할 수 없습니다.",
+      "deleteWithSubtasks": "{count, plural, one {“{title}” 및 하위 작업을 삭제할까요? 복구할 수 없습니다.} other {“{title}” 및 하위 작업 {count}개를 삭제할까요? 복구할 수 없습니다.}}"
     },
     "linkKinds": {
       "run": "대화",
@@ -2500,7 +2531,8 @@
         "dependency_removed": "대기 제거",
         "link_added": "링크 추가",
         "link_removed": "링크 제거",
-        "reminder_added": "알림 설정"
+        "reminder_added": "알림 설정",
+        "repeated": "다음 항목 추가됨"
       },
       "fields": {
         "title": "제목",
@@ -2514,7 +2546,8 @@
         "assignee_user_id": "담당자",
         "assignee_agent": "Bragnan",
         "label_ids": "레이블",
-        "accepted": "수락됨"
+        "accepted": "수락됨",
+        "repeat": "반복"
       }
     },
     "calendar": {
@@ -2535,6 +2568,15 @@
       "in_progress": "누군가 이 작업을 진행 중입니다.",
       "done": "이 작업이 완료되었습니다: 더 이상 지연되는 것이 없습니다.",
       "cancelled": "이 작업이 포기되었습니다."
+    },
+    "repeats": {
+      "never": "반복 안 함",
+      "daily": "매일",
+      "weekdays": "월요일~금요일",
+      "weekly": "매주",
+      "biweekly": "2주마다",
+      "monthly": "매월",
+      "yearly": "매년"
     }
   },
   "inbox": {
@@ -7890,7 +7932,9 @@
       "delete": "삭제",
       "deleteConfirm": "이 이벤트를 삭제하시겠습니까?",
       "deleteSeriesConfirm": "이 이벤트와 모든 반복 항목을 삭제하시겠습니까?",
-      "create": "생성"
+      "create": "생성",
+      "starts": "시작",
+      "ends": "종료"
     },
     "openDayWith": "{day} 표시 ({count, plural, one {#개 항목} other {#개 항목}})"
   },

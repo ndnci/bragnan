@@ -32,6 +32,21 @@
     "currencies": {
       "common": "Mest använda",
       "others": "Alla andra"
+    },
+    "dates": {
+      "none": "Inget datum",
+      "clear": "Ta bort datumet",
+      "clearTime": "Ta bort tiden",
+      "time": "Tid",
+      "timeOptional": "Tid (valfritt)",
+      "months": "Välj en månad",
+      "years": "Välj ett år",
+      "nextMonth": "Nästa månad",
+      "previousMonth": "Föregående månad",
+      "nextYear": "Nästa år",
+      "previousYear": "Föregående år",
+      "nextYears": "Senare år",
+      "previousYears": "Tidigare år"
     }
   },
   "presence": {
@@ -2405,6 +2420,7 @@
       "dismiss": "Avfärda"
     },
     "lists": {
+      "manage": "Hantera listor och etiketter",
       "title": "Listor, projekt och etiketter",
       "intro": "Att radera en lista flyttar dess uppgifter tillbaka till inkorgen.",
       "lists": "Listor och projekt",
@@ -2457,6 +2473,7 @@
       "nobody": "Ingen",
       "labels": "Etiketter",
       "progress": "Framsteg",
+      "agent": "Lämna det till Bragnan",
       "delete": "Ta bort",
       "subtasks": "Underuppgifter",
       "noSubtasks": "Inga underuppgifter.",
@@ -2476,7 +2493,21 @@
       "removeReminder": "Ta bort påminnelsen",
       "addReminder": "Påminn mig",
       "newReminder": "Lägg till en påminnelse",
-      "needsDate": "Välj ett förfallodatum först."
+      "needsDate": "Välj ett förfallodatum först.",
+      "due": "Förfaller",
+      "repeat": "Upprepas",
+      "repeatHelp": "När den här uppgiften är klar läggs nästa till automatiskt.",
+      "newList": "Ny lista…",
+      "newLabel": "Ny etikett…",
+      "noLabels": "Inga",
+      "addNamed": "Lägg till “{name}”",
+      "percent": "Framsteg i procent",
+      "agentHelp": "Markerar uppgiften “För Bragnan”, så att den hittar den när du frågar vad som är kvar. Inget startar av sig självt: fråga den när du vill att den ska göras.",
+      "agentAsk": "Be den göra det nu",
+      "agentAskHelp": "Förbereder förfrågan i chatten. Du läser den och skickar den.",
+      "agentRequest": "Arbeta med min uppgift “{title}”.",
+      "deleteAsk": "Ta bort “{title}”? Den kan inte återställas.",
+      "deleteWithSubtasks": "{count, plural, one {Ta bort “{title}” och dess deluppgift? De kan inte återställas.} other {Ta bort “{title}” och dess # deluppgifter? De kan inte återställas.}}"
     },
     "linkKinds": {
       "run": "konversation",
@@ -2500,7 +2531,8 @@
         "dependency_removed": "tog bort ett beroende",
         "link_added": "lade till en länk",
         "link_removed": "tog bort en länk",
-        "reminder_added": "ställde in en påminnelse"
+        "reminder_added": "ställde in en påminnelse",
+        "repeated": "lade till nästa"
       },
       "fields": {
         "title": "titel",
@@ -2514,7 +2546,8 @@
         "assignee_user_id": "tilldelad",
         "assignee_agent": "Bragnan",
         "label_ids": "etiketter",
-        "accepted": "accepterad"
+        "accepted": "accepterad",
+        "repeat": "upprepning"
       }
     },
     "calendar": {
@@ -2535,6 +2568,15 @@
       "in_progress": "Någon arbetar på denna uppgift.",
       "done": "Denna uppgift är klar: den hindrar inget.",
       "cancelled": "Denna uppgift avbröts."
+    },
+    "repeats": {
+      "never": "Upprepas inte",
+      "daily": "Varje dag",
+      "weekdays": "Måndag till fredag",
+      "weekly": "Varje vecka",
+      "biweekly": "Varannan vecka",
+      "monthly": "Varje månad",
+      "yearly": "Varje år"
     }
   },
   "inbox": {
@@ -7890,7 +7932,9 @@
       "delete": "Radera",
       "deleteConfirm": "Radera detta evenemang?",
       "deleteSeriesConfirm": "Radera detta evenemang och varje gång det upprepas?",
-      "create": "Skapa"
+      "create": "Skapa",
+      "starts": "Börjar",
+      "ends": "Slutar"
     },
     "openDayWith": "Visa {day} ({count, plural, one {# post} other {# poster}})"
   },

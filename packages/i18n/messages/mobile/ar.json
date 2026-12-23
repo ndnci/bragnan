@@ -296,7 +296,15 @@
     "complete": "تحديد {title} كمكتملة",
     "reopen": "تحديد {title} كغير مكتملة",
     "showDone": "إظهار المهام المنجزة",
-    "hideDone": "إخفاء المهام المنجزة"
+    "hideDone": "إخفاء المهام المنجزة",
+    "repeats": {
+      "daily": "كل يوم",
+      "weekdays": "من الاثنين إلى الجمعة",
+      "weekly": "كل أسبوع",
+      "biweekly": "كل أسبوعين",
+      "monthly": "كل شهر",
+      "yearly": "كل سنة"
+    }
   },
   "files": {
     "upload": "رفع",

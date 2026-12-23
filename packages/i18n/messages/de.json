@@ -32,6 +32,21 @@
     "currencies": {
       "common": "Meistgenutzte",
       "others": "Alle anderen"
+    },
+    "dates": {
+      "none": "Kein Datum",
+      "clear": "Datum entfernen",
+      "clearTime": "Uhrzeit entfernen",
+      "time": "Uhrzeit",
+      "timeOptional": "Uhrzeit (optional)",
+      "months": "Monat wählen",
+      "years": "Jahr wählen",
+      "nextMonth": "Nächster Monat",
+      "previousMonth": "Vorheriger Monat",
+      "nextYear": "Nächstes Jahr",
+      "previousYear": "Vorheriges Jahr",
+      "nextYears": "Spätere Jahre",
+      "previousYears": "Frühere Jahre"
     }
   },
   "presence": {
@@ -2405,6 +2420,7 @@
       "dismiss": "Verwerfen"
     },
     "lists": {
+      "manage": "Listen und Labels verwalten",
       "title": "Listen, Projekte und Labels",
       "intro": "Wird eine Liste gelöscht, kommen ihre Aufgaben zurück in den Eingang.",
       "lists": "Listen und Projekte",
@@ -2457,6 +2473,7 @@
       "nobody": "Niemand",
       "labels": "Labels",
       "progress": "Fortschritt",
+      "agent": "Bragnan überlassen",
       "delete": "Löschen",
       "subtasks": "Teilaufgaben",
       "noSubtasks": "Keine Teilaufgaben.",
@@ -2476,7 +2493,21 @@
       "removeReminder": "Erinnerung entfernen",
       "addReminder": "Erinnere mich am",
       "newReminder": "Erinnerung hinzufügen",
-      "needsDate": "Wähle zuerst ein Fälligkeitsdatum."
+      "needsDate": "Wähle zuerst ein Fälligkeitsdatum.",
+      "due": "Fällig",
+      "repeat": "Wiederholung",
+      "repeatHelp": "Sobald diese Aufgabe erledigt ist, wird die nächste automatisch hinzugefügt.",
+      "newList": "Neue Liste…",
+      "newLabel": "Neues Label…",
+      "noLabels": "Keine",
+      "addNamed": "„{name}“ hinzufügen",
+      "percent": "Fortschritt in Prozent",
+      "agentHelp": "Markiert die Aufgabe als „Für Bragnan“, damit es sie findet, wenn du fragst, was noch zu tun ist. Nichts startet von selbst: Frag es, wenn du es erledigt haben möchtest.",
+      "agentAsk": "Jetzt beauftragen",
+      "agentAskHelp": "Bereitet die Anfrage im Chat vor. Du liest sie und sendest sie ab.",
+      "agentRequest": "Arbeite an meiner Aufgabe „{title}“.",
+      "deleteAsk": "„{title}“ löschen? Sie kann nicht wiederhergestellt werden.",
+      "deleteWithSubtasks": "{count, plural, one {„{title}“ und ihre Unteraufgabe löschen? Sie können nicht wiederhergestellt werden.} other {„{title}“ und ihre # Unteraufgaben löschen? Sie können nicht wiederhergestellt werden.}}"
     },
     "linkKinds": {
       "run": "Unterhaltung",
@@ -2500,7 +2531,8 @@
         "dependency_removed": "hat ein Warten entfernt",
         "link_added": "hat einen Link hinzugefügt",
         "link_removed": "hat einen Link entfernt",
-        "reminder_added": "hat eine Erinnerung gesetzt"
+        "reminder_added": "hat eine Erinnerung gesetzt",
+        "repeated": "hat die nächste hinzugefügt"
       },
       "fields": {
         "title": "Titel",
@@ -2514,7 +2546,8 @@
         "assignee_user_id": "Zuweisung",
         "assignee_agent": "Bragnan",
         "label_ids": "Labels",
-        "accepted": "angenommen"
+        "accepted": "angenommen",
+        "repeat": "Wiederholung"
       }
     },
     "calendar": {
@@ -2535,6 +2568,15 @@
       "in_progress": "Jemand arbeitet an dieser Aufgabe.",
       "done": "Diese Aufgabe ist erledigt: Sie hält nichts mehr auf.",
       "cancelled": "Diese Aufgabe wurde aufgegeben."
+    },
+    "repeats": {
+      "never": "Keine Wiederholung",
+      "daily": "Täglich",
+      "weekdays": "Montag bis Freitag",
+      "weekly": "Wöchentlich",
+      "biweekly": "Alle zwei Wochen",
+      "monthly": "Monatlich",
+      "yearly": "Jährlich"
     }
   },
   "inbox": {
@@ -7890,7 +7932,9 @@
       "delete": "Löschen",
       "deleteConfirm": "Diesen Termin löschen?",
       "deleteSeriesConfirm": "Diesen Termin mit allen Wiederholungen löschen?",
-      "create": "Erstellen"
+      "create": "Erstellen",
+      "starts": "Beginnt",
+      "ends": "Endet"
     },
     "openDayWith": "{day} anzeigen ({count, plural, one {# Eintrag} other {# Einträge}})"
   },

@@ -296,7 +296,15 @@
     "complete": "Segna {title} come fatta",
     "reopen": "Segna {title} come da fare",
     "showDone": "Mostra le attività fatte",
-    "hideDone": "Nascondi le attività fatte"
+    "hideDone": "Nascondi le attività fatte",
+    "repeats": {
+      "daily": "Ogni giorno",
+      "weekdays": "Dal lunedì al venerdì",
+      "weekly": "Ogni settimana",
+      "biweekly": "Ogni due settimane",
+      "monthly": "Ogni mese",
+      "yearly": "Ogni anno"
+    }
   },
   "files": {
     "upload": "Carica",
