@@ -273,5 +273,8 @@ async fn a_request_finds_its_tool_in_every_language() {
         }
     }
     println!("all: {before} of 110 by English words, {all} with their own");
-    assert!(poor.is_empty(), "languages in which words find too little: {poor:?}");
+    assert!(
+        poor.is_empty(),
+        "languages in which words find too little: {poor:?}"
+    );
 }

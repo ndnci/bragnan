@@ -346,7 +346,15 @@ mod tests {
     async fn found_tools_become_available_from_the_transcript() {
         let r = registry(20);
         let offered: BTreeSet<String> = ["recall".to_string()].into();
-        let (text, summary) = find(&r, &offered, "calendar events", "en", None, &VectorCache::default()).await;
+        let (text, summary) = find(
+            &r,
+            &offered,
+            "calendar events",
+            "en",
+            None,
+            &VectorCache::default(),
+        )
+        .await;
         assert!(text.starts_with("Tools now available: create_event"), "{text}");
         assert!(summary.contains("create_event"));
         let transcript = vec![ChatMessage {

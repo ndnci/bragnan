@@ -20,8 +20,8 @@ fn files(dir: &Path, out: &mut Vec<PathBuf>) -> io::Result<()> {
 
 /// The name and the sentence of every tool, by language: `{"fr": {"send_email": "Envoyer un e-mail. …"}}`.
 fn tool_words(out: &Path) -> io::Result<()> {
-    let messages = Path::new(&env::var("CARGO_MANIFEST_DIR").unwrap_or_default())
-        .join("../../packages/i18n/messages");
+    let messages =
+        Path::new(&env::var("CARGO_MANIFEST_DIR").unwrap_or_default()).join("../../packages/i18n/messages");
     println!("cargo:rerun-if-changed={}", messages.display());
     let mut all = serde_json::Map::new();
     for entry in fs::read_dir(messages)? {

@@ -6,6 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Assistant
+- **The right tool in your language.** Without a model for memory search (**Words only**), the assistant found its tools with
+  English words alone. It now looks in your language too, in all 22, with the words you read in **Permissions**.
+
 ### On a phone
 - **The answer has the screen.** As soon as there is something to read, the sphere goes to the top corner, small, with what it is doing
   beside it, and the top of the answer stays in sight while you scroll. In the browser of a phone and in the phone app.
@@ -34,10 +38,6 @@ its Conventional Commits.
   topic…** or **Create a new topic…**. The phone app has them all too.
 
 ## 0.9.1 — 2026-12-23
-
-### Assistant
-- **The right tool in your language.** Without a model for memory search (**Words only**), the assistant found its tools with
-  English words alone. It now looks in your language too, in all 22, with the words you read in **Permissions**.
 
 ### Requests and settings
 - **A long dictation follows your last words** instead of stopping at four lines; when you stop, the cursor is after them.
