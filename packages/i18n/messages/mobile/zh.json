@@ -357,7 +357,17 @@
     "exists": "您已有关于此内容的主题“{title}”：您的请求已在那里。",
     "looksLike": "这看起来像是您的另一个主题：“{title}”。",
     "looksNew": "这看起来像是一个新主题。",
-    "putBack": "放回“{title}”下"
+    "putBack": "放回“{title}”下",
+    "keepApart": "为此请求创建新话题",
+    "moveThere": "移至“{title}”",
+    "makeNew": "为此请求创建新话题",
+    "stay": "留在此处",
+    "learned": "您之前曾亲自将类似的请求归入该话题。",
+    "existing": "移至现有话题",
+    "open_existing": "选择现有话题…",
+    "open_new": "创建新话题…",
+    "name": "新话题名称",
+    "create": "创建并移动"
   },
   "private": {
     "start": "私密",

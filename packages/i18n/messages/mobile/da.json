@@ -357,7 +357,17 @@
     "exists": "Du har allerede et emne om dette, “{title}”: din anmodning er der.",
     "looksLike": "Det ligner et andet af dine emner: “{title}”.",
     "looksNew": "Det ligner et nyt emne.",
-    "putBack": "Læg det tilbage under “{title}”"
+    "putBack": "Læg det tilbage under “{title}”",
+    "keepApart": "Opret et nyt emne til denne anmodning",
+    "moveThere": "Flyt til “{title}”",
+    "makeNew": "Opret et nyt emne til denne anmodning",
+    "stay": "Lad det blive her",
+    "learned": "Du havde selv allerede lagt en lignende anmodning der.",
+    "existing": "Flyt til et eksisterende emne",
+    "open_existing": "Vælg et eksisterende emne…",
+    "open_new": "Opret et nyt emne…",
+    "name": "Navn på det nye emne",
+    "create": "Opret og flyt"
   },
   "private": {
     "start": "Privat",

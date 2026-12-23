@@ -357,7 +357,17 @@
     "exists": "Bununla ilgili zaten bir konunuz var, “{title}”: talebiniz orada.",
     "looksLike": "Bu, diğer konularınızdan birine benziyor: “{title}”.",
     "looksNew": "Bu yeni bir konu gibi görünüyor.",
-    "putBack": "“{title}” altına geri koyun"
+    "putBack": "“{title}” altına geri koyun",
+    "keepApart": "Bu istek için yeni bir konu oluşturun",
+    "moveThere": "“{title}” konusuna taşıyın",
+    "makeNew": "Bu istek için yeni bir konu oluşturun",
+    "stay": "Burada bırakın",
+    "learned": "Benzer bir isteği daha önce oraya siz taşımıştınız.",
+    "existing": "Mevcut bir konuya taşıyın",
+    "open_existing": "Mevcut bir konu seçin…",
+    "open_new": "Yeni bir konu oluşturun…",
+    "name": "Yeni konunun adı",
+    "create": "Oluşturun ve taşıyın"
   },
   "private": {
     "start": "Özel",

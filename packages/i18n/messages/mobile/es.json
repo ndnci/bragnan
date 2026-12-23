@@ -357,7 +357,17 @@
     "exists": "Ya tienes un tema sobre esto, “{title}”: tu solicitud está allí.",
     "looksLike": "Esto se parece a otro de tus temas: “{title}”.",
     "looksNew": "Esto parece un asunto nuevo.",
-    "putBack": "Volver a ponerlo en “{title}”"
+    "putBack": "Volver a ponerlo en “{title}”",
+    "keepApart": "Crear un nuevo tema para esta solicitud",
+    "moveThere": "Mover a “{title}”",
+    "makeNew": "Crear un nuevo tema para esta solicitud",
+    "stay": "Dejar aquí",
+    "learned": "Ya habías puesto allí una solicitud similar.",
+    "existing": "Mover a un tema existente",
+    "open_existing": "Elegir un tema existente…",
+    "open_new": "Crear un nuevo tema…",
+    "name": "Nombre del nuevo tema",
+    "create": "Crear y mover"
   },
   "private": {
     "start": "Privado",

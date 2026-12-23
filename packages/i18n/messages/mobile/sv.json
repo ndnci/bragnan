@@ -357,7 +357,17 @@
     "exists": "Du har redan ett ämne om detta, “{title}”: din förfrågan finns där.",
     "looksLike": "Det här ser ut som ett annat av dina ämnen: “{title}”.",
     "looksNew": "Det här ser ut som ett nytt ämne.",
-    "putBack": "Lägg tillbaka det under “{title}”"
+    "putBack": "Lägg tillbaka det under “{title}”",
+    "keepApart": "Skapa ett nytt ämne för denna begäran",
+    "moveThere": "Flytta till “{title}”",
+    "makeNew": "Skapa ett nytt ämne för denna begäran",
+    "stay": "Låt den vara här",
+    "learned": "Du har själv redan lagt en liknande begäran där.",
+    "existing": "Flytta till ett befintligt ämne",
+    "open_existing": "Välj ett befintligt ämne…",
+    "open_new": "Skapa ett nytt ämne…",
+    "name": "Namn på det nya ämnet",
+    "create": "Skapa och flytta"
   },
   "private": {
     "start": "Privat",

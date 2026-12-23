@@ -29,7 +29,7 @@ say which button creates a topic and which one lists those there are.
 - Merging two topics removes what drew a line between them; the rest follows.
 
 ## Alternatives considered
-- **A rule written by a model from the corrections** ("questions about Tipou go to…"): readable, but one more thing that can be wrong,
+- **A rule written by a model from the corrections** ("questions about Felix go to…"): readable, but one more thing that can be wrong,
   that costs a call, and that nobody asked to write.
 - **Moving the thresholds of the person's router**: it changes every request to repair a few, and cannot be explained.
 - **Reading `context_events`**: it already records the moves, but it is a history: it cannot be corrected, nor forgotten line by line.

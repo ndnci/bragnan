@@ -357,7 +357,17 @@
     "exists": "Sizin artıq bu barədə bir mövzunuz var, “{title}”: sorğunuz oradadır.",
     "looksLike": "Bu, sizin digər mövzularınızdan birinə bənzəyir: “{title}”.",
     "looksNew": "Bu, yeni bir mövzu kimi görünür.",
-    "putBack": "Onu “{title}” altına geri qoy"
+    "putBack": "Onu “{title}” altına geri qoy",
+    "keepApart": "Bu sorğu üçün yeni mövzu yaradın",
+    "moveThere": "“{title}” mövzusuna köçürün",
+    "makeNew": "Bu sorğu üçün yeni mövzu yaradın",
+    "stay": "Burada saxlayın",
+    "learned": "Oxşar sorğunu əvvəllər ora özünüz yerləşdirmişdiniz.",
+    "existing": "Mövcud mövzuya köçürün",
+    "open_existing": "Mövcud mövzu seçin…",
+    "open_new": "Yeni mövzu yaradın…",
+    "name": "Yeni mövzunun adı",
+    "create": "Yaradın və köçürün"
   },
   "private": {
     "start": "Şəxsi",

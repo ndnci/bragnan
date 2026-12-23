@@ -357,7 +357,17 @@
     "exists": "Sinulla on jo aihe tästä, “{title}”: pyyntösi on siellä.",
     "looksLike": "Tämä näyttää toiselta aiheeltasi: “{title}”.",
     "looksNew": "Tämä näyttää uudelta aiheelta.",
-    "putBack": "Palauta se “{title}” alle"
+    "putBack": "Palauta se “{title}” alle",
+    "keepApart": "Luo uusi aihe tälle pyynnölle",
+    "moveThere": "Siirrä aiheeseen “{title}”",
+    "makeNew": "Luo uusi aihe tälle pyynnölle",
+    "stay": "Jätä tähän",
+    "learned": "Olet itse jo siirtänyt samankaltaisen pyynnön sinne.",
+    "existing": "Siirrä olemassa olevaan aiheeseen",
+    "open_existing": "Valitse olemassa oleva aihe…",
+    "open_new": "Luo uusi aihe…",
+    "name": "Uuden aiheen nimi",
+    "create": "Luo ja siirrä"
   },
   "private": {
     "start": "Yksityinen",

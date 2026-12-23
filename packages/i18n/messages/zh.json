@@ -1629,18 +1629,29 @@
       "exists": "您已有关于此内容的主题“{title}”：您的请求已在那里。",
       "looksLike": "这看起来像是您的另一个主题：“{title}”。",
       "looksNew": "这看起来像是一个新主题。",
-      "putBack": "放回“{title}”下"
+      "putBack": "放回“{title}”下",
+      "keepApart": "为此请求创建新话题",
+      "moveThere": "移至“{title}”",
+      "makeNew": "为此请求创建新话题",
+      "stay": "留在此处",
+      "learned": "您之前曾亲自将类似的请求归入该话题。"
     },
     "changeTopic": {
       "open": "更改主题",
       "title": "更改主题",
       "intro": "归类到错误的主题了？移动此请求及其答案，后续消息将跟随。",
+      "existing": "移至现有话题",
       "pick": "选择主题",
       "none": "没有其他主题",
       "move": "移动",
+      "new": "或创建新话题",
       "create": "创建并移动",
       "done": "已移动到“{title}”。",
-      "needs": "请先在列表中选择一个主题。"
+      "needs": "请先在列表中选择一个主题。",
+      "open_existing": "选择现有话题…",
+      "open_new": "创建新话题…",
+      "name": "新话题名称",
+      "follows": "此请求及其答案将移至该话题，后续消息也会归入其中。"
     },
     "openKind": {
       "task": "打开任务",
@@ -2256,6 +2267,31 @@
       "removeTitle": "从知识库中移除",
       "removeConfirm": "移除“{title}”及其早期版本？空间中的其他人将无法再找到它。",
       "removed": "已从知识库中移除。"
+    }
+  },
+  "corrections": {
+    "title": "从您的纠正中学习",
+    "about": "当您手动纠正某些内容时，Bragnan 可以从中学习，并在下次正确执行。一次纠正是一个提示；多次一致的纠正会形成习惯。您的私人请求不会让它学到任何东西。",
+    "from": "Bragnan 的学习来源",
+    "all": {
+      "label": "从我纠正的内容中学习",
+      "help": "关闭后，Bragnan 不再从您的纠正中学习，也不再使用已学到的内容。已学到的内容将保留在下方列表中，直到您将其移除。"
+    },
+    "topics": {
+      "label": "我请求的话题",
+      "help": "您将请求移至其他话题，或在 Bragnan 建议其他话题时将其留在原处：下次类似的请求会归入正确的话题。",
+      "filingOff": "目前这不会改变任何内容：您已选择从不自动移动请求。"
+    },
+    "learned": {
+      "title": "Bragnan 已学到的内容",
+      "none": "暂无内容。当您将请求移至其他话题时，您将在此处看到它。",
+      "goes": "归入“{title}”",
+      "not": "不归入“{title}”",
+      "notNew": "不单独成为话题",
+      "forget": "忘记此纠正",
+      "forgetAll": "忘记所有内容",
+      "forgetAllConfirm": "{count, plural, one {Bragnan 将忘记此纠正。您的请求将保留在其话题下。} other {Bragnan 将忘记这 {count} 条纠正。您的请求将保留在其话题下。}}",
+      "more": "显示全部（{count}）"
     }
   },
   "tasks": {

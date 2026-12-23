@@ -357,7 +357,17 @@
     "exists": "Je hebt al een onderwerp hierover, “{title}”: jouw verzoek staat daar.",
     "looksLike": "Dit lijkt op een ander onderwerp van jou: “{title}”.",
     "looksNew": "Dit lijkt een nieuw onderwerp.",
-    "putBack": "Zet het terug onder “{title}”"
+    "putBack": "Zet het terug onder “{title}”",
+    "keepApart": "Nieuw topic maken voor dit verzoek",
+    "moveThere": "Verplaatsen naar “{title}”",
+    "makeNew": "Nieuw topic maken voor dit verzoek",
+    "stay": "Hier laten",
+    "learned": "Je had daar zelf al een soortgelijk verzoek geplaatst.",
+    "existing": "Verplaatsen naar een bestaand topic",
+    "open_existing": "Bestaand topic kiezen…",
+    "open_new": "Nieuw topic maken…",
+    "name": "Naam van het nieuwe topic",
+    "create": "Aanmaken en verplaatsen"
   },
   "private": {
     "start": "Privé",

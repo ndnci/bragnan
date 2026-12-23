@@ -357,7 +357,17 @@
     "exists": "Hai già un argomento su questo, “{title}”: la tua richiesta è lì.",
     "looksLike": "Sembra un altro dei tuoi argomenti: “{title}”.",
     "looksNew": "Sembra un nuovo argomento.",
-    "putBack": "Rimettilo sotto “{title}”"
+    "putBack": "Rimettilo sotto “{title}”",
+    "keepApart": "Crea un nuovo argomento per questa richiesta",
+    "moveThere": "Sposta in “{title}”",
+    "makeNew": "Crea un nuovo argomento per questa richiesta",
+    "stay": "Lascia qui",
+    "learned": "Avevi già messo lì una richiesta simile.",
+    "existing": "Sposta in un argomento esistente",
+    "open_existing": "Scegli un argomento esistente…",
+    "open_new": "Crea un nuovo argomento…",
+    "name": "Nome del nuovo argomento",
+    "create": "Crea e sposta"
   },
   "private": {
     "start": "Privato",

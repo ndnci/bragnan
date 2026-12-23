@@ -1629,18 +1629,29 @@
       "exists": "Vous avez déjà un sujet à ce propos, « {title} » : votre demande s’y trouve.",
       "looksLike": "Cela ressemble à un autre de vos sujets : « {title} ».",
       "looksNew": "Cela semble être un nouveau sujet.",
-      "putBack": "Remettre sous « {title} »"
+      "putBack": "Remettre sous « {title} »",
+      "keepApart": "Créer un nouveau sujet pour cette demande",
+      "moveThere": "Déplacer vers « {title} »",
+      "makeNew": "Créer un nouveau sujet pour cette demande",
+      "stay": "Laisser ici",
+      "learned": "Vous y aviez déjà classé vous-même une demande similaire."
     },
     "changeTopic": {
       "open": "Changer de sujet",
       "title": "Changer de sujet",
       "intro": "Rangée sous le mauvais sujet ? Déplacez cette demande et sa réponse ; les messages suivants suivront.",
+      "existing": "Déplacer vers un sujet existant",
       "pick": "Choisir un sujet",
       "none": "Aucun autre sujet",
       "move": "Déplacer",
+      "new": "Ou créer un nouveau sujet",
       "create": "Créer et déplacer",
       "done": "Déplacée vers « {title} ».",
-      "needs": "Choisissez d’abord un sujet dans la liste."
+      "needs": "Choisissez d’abord un sujet dans la liste.",
+      "open_existing": "Choisir un sujet existant…",
+      "open_new": "Créer un nouveau sujet…",
+      "name": "Nom du nouveau sujet",
+      "follows": "Cette demande et sa réponse y sont déplacées, et les messages suivants iront aussi."
     },
     "openKind": {
       "task": "Ouvrir la tâche",
@@ -2256,6 +2267,31 @@
       "removeTitle": "Retirer de la base de connaissances",
       "removeConfirm": "Retirer « {title} » et ses versions précédentes ? Plus personne dans l’espace ne le trouvera.",
       "removed": "Retiré de la base de connaissances."
+    }
+  },
+  "corrections": {
+    "title": "Apprentissage par vos corrections",
+    "about": "Lorsque vous corrigez quelque chose à la main, Bragnan peut en tirer la leçon et faire juste la fois suivante. Une correction est un indice ; plusieurs qui concordent deviennent une habitude. Vos demandes privées ne lui apprennent rien.",
+    "from": "Ce qui sert de leçon à Bragnan",
+    "all": {
+      "label": "Apprendre de ce que je corrige",
+      "help": "Si vous désactivez cette option, Bragnan n’apprend plus rien de vos corrections et n’utilise plus ce qu’il en avait appris. Ce qu’il a appris reste dans la liste ci-dessous jusqu’à ce que vous le supprimiez."
+    },
+    "topics": {
+      "label": "Les sujets de mes demandes",
+      "help": "Vous déplacez une demande vers un autre sujet, ou la laissez là où elle est lorsque Bragnan en propose un autre : la prochaine fois, une demande similaire va au bon sujet.",
+      "filingOff": "Pour l’instant, cela ne change rien : vous avez choisi que les demandes ne soient jamais déplacées toutes seules."
+    },
+    "learned": {
+      "title": "Ce que Bragnan a appris",
+      "none": "Rien pour l’instant. Lorsque vous déplacez une demande vers un autre sujet, vous le verrez ici.",
+      "goes": "Va dans « {title} »",
+      "not": "pas dans « {title} »",
+      "notNew": "pas dans un sujet à part",
+      "forget": "Oublier cette correction",
+      "forgetAll": "Tout oublier",
+      "forgetAllConfirm": "{count, plural, one {Bragnan oublie cette correction. Votre demande reste dans son sujet.} other {Bragnan oublie ces {count} corrections. Vos demandes restent dans leurs sujets.}}",
+      "more": "Tout afficher ({count})"
     }
   },
   "tasks": {

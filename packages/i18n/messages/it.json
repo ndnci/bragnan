@@ -1629,18 +1629,29 @@
       "exists": "Hai già un argomento su questo, “{title}”: la tua richiesta è lì.",
       "looksLike": "Sembra un altro dei tuoi argomenti: “{title}”.",
       "looksNew": "Sembra un nuovo argomento.",
-      "putBack": "Rimettilo sotto “{title}”"
+      "putBack": "Rimettilo sotto “{title}”",
+      "keepApart": "Crea un nuovo argomento per questa richiesta",
+      "moveThere": "Sposta in “{title}”",
+      "makeNew": "Crea un nuovo argomento per questa richiesta",
+      "stay": "Lascia qui",
+      "learned": "Avevi già messo lì una richiesta simile."
     },
     "changeTopic": {
       "open": "Cambia argomento",
       "title": "Cambia argomento",
       "intro": "Archiviata nell'argomento sbagliato? Sposta questa richiesta e la sua risposta; i messaggi successivi seguiranno.",
+      "existing": "Sposta in un argomento esistente",
       "pick": "Scegli un argomento",
       "none": "Nessun altro argomento",
       "move": "Sposta",
+      "new": "Oppure crea un nuovo argomento",
       "create": "Crea e sposta",
       "done": "Spostata in «{title}».",
-      "needs": "Prima scegli un argomento nell’elenco."
+      "needs": "Prima scegli un argomento nell’elenco.",
+      "open_existing": "Scegli un argomento esistente…",
+      "open_new": "Crea un nuovo argomento…",
+      "name": "Nome del nuovo argomento",
+      "follows": "Questa richiesta e la sua risposta vengono spostate lì, e anche i messaggi successivi."
     },
     "openKind": {
       "task": "Apri l'attività",
@@ -2256,6 +2267,31 @@
       "removeTitle": "Rimuovi dalla base di conoscenza",
       "removeConfirm": "Rimuovere «{title}» e le sue versioni precedenti? Nessuno nello spazio lo troverà più.",
       "removed": "Rimosso dalla base di conoscenza."
+    }
+  },
+  "corrections": {
+    "title": "Apprendimento dalle tue correzioni",
+    "about": "Quando correggi qualcosa a mano, Bragnan può imparare e fare giusto la volta dopo. Una correzione è un indizio; più correzioni concordi diventano un’abitudine. Le tue richieste private non gli insegnano nulla.",
+    "from": "Da cosa impara Bragnan",
+    "all": {
+      "label": "Impara da ciò che correggo",
+      "help": "Se disattivato, Bragnan non impara nulla dalle tue correzioni e non utilizza più ciò che ha imparato. Quanto appreso rimane nell'elenco sottostante finché non lo rimuovi."
+    },
+    "topics": {
+      "label": "Gli argomenti delle mie richieste",
+      "help": "Sposti una richiesta in un altro argomento, o la lasci dov'è quando Bragnan ne propone un altro: la prossima volta, una richiesta simile finirà nell'argomento giusto.",
+      "filingOff": "Per ora questo non cambia nulla: hai scelto che le richieste non vengano mai spostate da sole."
+    },
+    "learned": {
+      "title": "Cosa ha imparato Bragnan",
+      "none": "Ancora nulla. Quando sposti una richiesta in un altro argomento, la vedrai qui.",
+      "goes": "Va in “{title}”",
+      "not": "non in “{title}”",
+      "notNew": "non in un argomento a parte",
+      "forget": "Dimentica questa correzione",
+      "forgetAll": "Dimentica tutto",
+      "forgetAllConfirm": "{count, plural, one {Bragnan dimentica questa correzione. La tua richiesta rimane nel suo argomento.} other {Bragnan dimentica queste {count} correzioni. Le tue richieste rimangono nei loro argomenti.}}",
+      "more": "Mostra tutto ({count})"
     }
   },
   "tasks": {

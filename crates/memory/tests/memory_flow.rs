@@ -1206,7 +1206,7 @@ async fn a_text_the_model_refuses_does_not_stop_the_others_and_is_said() {
     assert!(down.0.load(std::sync::atomic::Ordering::SeqCst) <= 4);
 }
 
-/// Two topics about cats, and what the person filed by hand: "What should Tipou eat in winter?" is about Tipou.
+/// Two topics about cats, and what the person filed by hand: "What should Felix eat in winter?" is about Felix.
 #[tokio::test]
 async fn what_was_filed_by_hand_teaches_where_the_next_ones_go() {
     use bragnan_core::config::Filing;
@@ -1261,10 +1261,10 @@ async fn what_was_filed_by_hand_teaches_where_the_next_ones_go() {
         ..Default::default()
     };
     let silent = || Says::topic(Some("no such topic"));
-    let next = "What should Tipou eat in summer?";
+    let next = "What should Felix eat in summer?";
 
     let first = corrected(
-        "What should Tipou eat in winter?",
+        "What should Felix eat in winter?",
         one,
         Some(Refused::Topic(both)),
     )
@@ -1305,7 +1305,7 @@ async fn what_was_filed_by_hand_teaches_where_the_next_ones_go() {
     // The arbiter does not answer. One correction is only a hint; two that agree are a habit.
     let r = go(next, &silent(), taught(Some(both))).await;
     assert_eq!(r.context_id, both, "{r:?}");
-    corrected("What should Tipou eat in spring?", one, None).await;
+    corrected("What should Felix eat in spring?", one, None).await;
     let r = go(next, &silent(), taught(Some(both))).await;
     assert_eq!(
         (r.context_id, r.decision, r.learned),
@@ -1327,7 +1327,7 @@ async fn what_was_filed_by_hand_teaches_where_the_next_ones_go() {
     let all = corrections::list(&mut tx).await.unwrap();
     assert_eq!(all.len(), 2);
     let again = all.iter().find(|c| c.context_id == both).unwrap();
-    assert_eq!(again.request, "What should Tipou eat in winter?");
+    assert_eq!(again.request, "What should Felix eat in winter?");
     assert_eq!(again.refused_title, None, "they came back to it");
     assert_eq!(corrections::forget(&mut tx, Some(again.id)).await.unwrap(), 1);
     assert_eq!(corrections::list(&mut tx).await.unwrap().len(), 1);
