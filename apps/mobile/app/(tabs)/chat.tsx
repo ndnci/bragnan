@@ -19,7 +19,6 @@ import {
 } from "react-native";
 import { useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { fetch as streamingFetch } from "expo/fetch";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "use-intl";
 import { unwrap } from "@bragnan/sdk";
@@ -30,10 +29,8 @@ import {
   follow,
   isTerminal,
   presenceOf,
-  refusedByRole,
   spokenText,
   type RunView,
-  type StreamingFetch,
 } from "@bragnan/client";
 import { withReferences } from "@bragnan/client/draft";
 import { stagesOf } from "@bragnan/client/stages";
@@ -59,6 +56,8 @@ import { ApprovalCard } from "@/ui/ApprovalCard";
 import { Composer } from "@/ui/composer/Composer";
 import { LimitsForm } from "@/ui/composer/LimitsForm";
 import { emptyMessage, uploadAll, type Message } from "@/ui/composer/message";
+import { DemoRequests, LEAVE_HEIGHT, LeaveDemo } from "@/ui/Demo";
+import { useFailure } from "@/ui/failure";
 import { goGuide, places as guided } from "@/ui/guideSteps";
 import { Helpers } from "@/ui/Helpers";
 import { PrivateChip, PrivateStart, type Private } from "@/ui/PrivateTalk";
@@ -98,6 +97,9 @@ function tellUniverse(event: string, data: string) {
   else if (p.nodes?.length) signalUniverse({ type: "recalled", ids: p.nodes });
 }
 
+/** Only these words, whatever was being written. */
+const asking = (text: string): Message => ({ ...emptyMessage, text });
+
 /** Requests of a topic shown when its card is opened; the others are in the web app. */
 const SHOWN = 10;
 /** What stays free under the last answer. */
@@ -113,7 +115,7 @@ export default function Chat() {
   const theme = useTheme();
   const locale = useLocale();
   const api = useApi();
-  const { session, instance } = useApp();
+  const { session, instance, streaming, demo } = useApp();
   const [turns, setTurns] = useState<Turn[]>([]);
   const [message, setMessage] = useState<Message>(emptyMessage);
   const [uploading, setUploading] = useState<number | null>(null);
@@ -187,7 +189,7 @@ export default function Chat() {
           setTurns((ts) => ts.map((x) => (x.runId === runId ? { ...x, view: next, loading: false } : x)));
         },
         {
-          f: streamingFetch as unknown as StreamingFetch,
+          f: streaming,
           signal: ctl.signal,
           stop: () => isTerminal(view.phase),
         },
@@ -199,7 +201,7 @@ export default function Chat() {
         else handsFree.current = false;
       });
     },
-    [session],
+    [session, streaming],
   );
 
   const over = turns
@@ -221,8 +223,9 @@ export default function Chat() {
     ).then(() => qc.invalidateQueries({ queryKey: ["board"] }));
   }, [api, qc, inFront, over]);
 
-  /** A failure in words: the role of the person says no in their language. */
-  const said = (e: unknown) => (refusedByRole(e) ? tc("role") : e instanceof Error ? e.message : String(e));
+  /** A failure in words: a refusal says why in their language. */
+  const failure = useFailure();
+  const said = (e: unknown) => failure(e, e instanceof Error ? e.message : String(e));
 
   /** Leaves what is on screen, which goes on by itself, for something else. */
   const leave = () => {
@@ -396,10 +399,12 @@ export default function Chat() {
   /** The room over the composer: what the sphere and the words share. */
   const [room, setRoom] = useState(0);
   const window = useWindowDimensions();
-  const { top } = useSafeAreaInsets();
+  const insets = useSafeAreaInsets();
+  // The way out of the demo is above the sphere.
+  const top = insets.top + (demo ? LEAVE_HEIGHT : 0);
   const screen = { width: window.width, height: room || window.height * 0.8, top, composer: 0 };
   const action = useProjected(last?.view, wished && !isTight(screen), projection);
-  const places = placesOf(screen, turns.length > 0, action !== undefined);
+  const places = placesOf(screen, turns.length > 0, action !== undefined, !!demo);
   const words = useGlide(places.words);
   const waiting = useInboxCount().data?.pending_approvals ?? 0;
 
@@ -489,6 +494,7 @@ export default function Chat() {
                     onPress={() => router.navigate("/inbox")}
                   />
                 )}
+                {demo && <DemoRequests requests={demo.requests} onAsk={(text) => void send(asking(text))} />}
               </View>
             )}
             {turns.map((turn) => (
@@ -521,7 +527,7 @@ export default function Chat() {
                     id={turn.runId}
                     view={turn.view}
                     stages={stagesOf(turn.view, subjectOf)}
-                    ask={(answer) => void send({ ...emptyMessage, text: answer }, true)}
+                    ask={(answer) => void send(asking(answer), true)}
                     asking={sending || busy}
                   />
                 )}
@@ -603,6 +609,11 @@ export default function Chat() {
         busy={busy}
         onTouch={touched}
       />
+      {demo && (
+        <View style={[styles.leave, { top: insets.top + 6 }]}>
+          <LeaveDemo />
+        </View>
+      )}
     </View>
   );
 }
@@ -640,6 +651,7 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   list: { paddingHorizontal: 16, paddingBottom: BELOW, gap: 16 },
   rest: { alignItems: "center", gap: 14 },
+  leave: { position: "absolute", end: 12 },
   hello: { fontSize: 27, lineHeight: 34, fontWeight: "600", letterSpacing: -0.6, textAlign: "center" },
   turn: { gap: 8 },
   coming: { gap: 9, paddingVertical: 8 },

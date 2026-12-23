@@ -17,6 +17,21 @@ your instance: no account elsewhere, no relay for content. It has these screens:
 
 Design: ADR-0033.
 
+## The demo
+
+**Try the demo**, on the screen that pairs the phone, opens the app with fictional data, without a server or an
+account. The requests it suggests are answered as they were when they were recorded, with their steps, hologram and
+charts; any other gets an answer that says it is a demo. Changes are kept in memory: they are gone once
+people leave. What needs a real instance (sending a file, notifications) says so.
+
+**Leave the demo** is at the top of every screen, always at the same place, and in Settings. It goes back to the
+instance of the phone, or to the screen that pairs one. An instance already paired is untouched, and closing the app
+leaves the demo too.
+
+It answers from the recording of the demo on the web (ADR-0047), which is not in the repository: `make mobile` and
+`make mobile-android` fetch it the first time. Without a network, the app is the same, less the demo. Delete
+`apps/mobile/assets/demo-data.json` to have the current one. Design: ADR-0129.
+
 ## Pairing a phone
 
 1. In the web app, open **My Bragnan → Devices → Pair a device**, keep **Phone** and create the code.
@@ -116,7 +131,7 @@ Push tokens come from an Expo project, so the build needs one:
 | Build variable | Meaning |
 | --- | --- |
 | `BRAGNAN_EAS_PROJECT_ID` | The Expo (EAS) project id. Without it the app still works, but it cannot receive notifications and says so in Settings. |
-| `BRAGNAN_APP_ID` | iOS bundle id and Android package. Defaults to `org.bragnan.app`; use your own for a build of your own. |
+| `BRAGNAN_APP_ID` | iOS bundle id and Android package. Defaults to `com.bragnan.app`, the one of the official app; use your own for a build of your own. |
 
 Commands:
 
@@ -124,11 +139,16 @@ Commands:
 pnpm --filter @bragnan/mobile start       # development server (Expo Go or a development build)
 pnpm --filter @bragnan/mobile typecheck
 pnpm --filter @bragnan/client test        # pairing, token refresh and streaming logic (shared)
+pnpm --filter @bragnan/mobile recording   # what the demo answers from, when it is not there yet
 npx expo export --platform android        # from apps/mobile: checks that the bundle builds
 ```
 
-Store builds use EAS Build (`eas build`) with your own Apple and Google accounts. Bragnan does not
-publish an official build from this repository.
+Store builds use EAS Build, with the profiles of `apps/mobile/eas.json` and your own Expo, Apple and Google
+accounts: [Publishing the phone app](mobile-publishing.md) goes through it. A build you give to others under another
+name and icon has its own `BRAGNAN_APP_ID` too ([trademark policy](../../TRADEMARKS.md)).
+
+A pull request that changes the app compiles it for both systems (`.github/workflows/mobile.yml`). Its Android build
+can be downloaded from the run, to try it on a phone.
 
 ## Voice
 

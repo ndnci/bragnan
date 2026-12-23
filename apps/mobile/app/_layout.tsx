@@ -9,6 +9,7 @@ import { useTranslations } from "use-intl";
 import { unwrap } from "@bragnan/sdk";
 import { AppProvider, useApp } from "@/state";
 import { I18n } from "@/i18n";
+import { LeaveDemo } from "@/ui/Demo";
 import { useTheme } from "@/ui/theme";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -53,7 +54,7 @@ function Navigation() {
   const t = useTranslations();
   const theme = useTheme();
   const router = useRouter();
-  const { ready, instance, instances, use } = useApp();
+  const { ready, instance, instances, use, demo } = useApp();
 
   // Opening a notification: switch to its instance and show its subject (ADR-0068), or the inbox
   // when it names none (an older instance).
@@ -84,6 +85,8 @@ function Navigation() {
           headerShadowVisible: false,
           headerTintColor: theme.text,
           contentStyle: { backgroundColor: theme.bg },
+          // On every screen, at the same place.
+          headerRight: demo ? () => <LeaveDemo /> : undefined,
         }}
       >
         <Stack.Screen name="index" options={{ headerShown: false }} />

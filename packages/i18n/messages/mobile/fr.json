@@ -7,7 +7,8 @@
     "error": "Une erreur s’est produite.",
     "role": "Votre rôle sur cette instance ne le permet pas. Demandez à une personne qui y gère les comptes.",
     "offline": "Impossible de joindre {host}. Vérifiez votre connexion.",
-    "done": "Terminé"
+    "done": "Terminé",
+    "leaveDemo": "Quitter la démo"
   },
   "connect": {
     "title": "Appairer ce téléphone",
@@ -17,6 +18,8 @@
     "paste": "Coller un lien d’appairage",
     "pasteLabel": "Lien d’appairage",
     "manual": "Saisir l’adresse et le code",
+    "demo": "Essayer la démo",
+    "demoHint": "Pas encore de Bragnan ? Faites le tour avec des données fictives, sans serveur.",
     "url": "Adresse de l’instance",
     "code": "Code d’appairage",
     "check": "Vérifier l’instance",

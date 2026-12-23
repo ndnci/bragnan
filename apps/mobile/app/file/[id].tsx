@@ -8,11 +8,11 @@ import { Stack, useLocalSearchParams, usePreventRemove } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
-import { refusedByRole } from "@bragnan/client";
 import { editKind, savedText, type Opened } from "@bragnan/client/edit";
 import { ApiError, unwrap } from "@bragnan/sdk";
 import { readText, saveText } from "@/native";
 import { useApi, useApp } from "@/state";
+import { useFailure } from "@/ui/failure";
 import { MONO } from "@/ui/fonts";
 import { AboveKeyboard, Button, Note } from "@/ui/kit";
 import { SkeletonText } from "@/ui/Skeleton";
@@ -82,6 +82,7 @@ function Editor({
 }) {
   const t = useTranslations("files");
   const tc = useTranslations("common");
+  const failure = useFailure();
   const theme = useTheme();
   const api = useApi();
   const qc = useQueryClient();
@@ -120,7 +121,7 @@ function Editor({
     },
     onError: (e) => {
       if (e instanceof ApiError && e.fields.some((f) => f.code === "changed")) askWhich();
-      else setNote({ text: tc(refusedByRole(e) ? "role" : "error"), tone: "danger" });
+      else setNote({ text: failure(e), tone: "danger" });
     },
   });
   const askWhich = () =>

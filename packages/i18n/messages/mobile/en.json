@@ -7,7 +7,8 @@
     "error": "Something went wrong.",
     "role": "Your role on this instance does not allow this. Ask someone who manages people there.",
     "offline": "Cannot reach {host}. Check your connection.",
-    "done": "Done"
+    "done": "Done",
+    "leaveDemo": "Leave the demo"
   },
   "connect": {
     "title": "Pair this phone",
@@ -17,6 +18,8 @@
     "paste": "Paste a pairing link",
     "pasteLabel": "Pairing link",
     "manual": "Type the address and code",
+    "demo": "Try the demo",
+    "demoHint": "No Bragnan yet? Look around with made-up data, without a server.",
     "url": "Instance address",
     "code": "Pairing code",
     "check": "Check the instance",

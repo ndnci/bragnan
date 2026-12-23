@@ -3,9 +3,9 @@ import { useState } from "react";
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "use-intl";
-import { refusedByRole } from "@bragnan/client";
 import { unwrap } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
+import { useFailure } from "@/ui/failure";
 import { Icon } from "@/ui/icons";
 import { Button, Field, Note } from "@/ui/kit";
 import { SkeletonRows } from "@/ui/Skeleton";
@@ -13,7 +13,7 @@ import { useTheme } from "@/ui/theme";
 
 export default function Tasks() {
   const t = useTranslations("tasks");
-  const tc = useTranslations("common");
+  const failure = useFailure();
   const format = useFormatter();
   const theme = useTheme();
   const api = useApi();
@@ -75,7 +75,7 @@ export default function Tasks() {
           onPress={() => add.mutate(title.trim())}
         />
       </View>
-      {failed && <Note tone="danger">{tc(refusedByRole(failed) ? "role" : "error")}</Note>}
+      {failed && <Note tone="danger">{failure(failed)}</Note>}
       {list.length === 0 && !tasks.isLoading && <Note>{t("empty")}</Note>}
       {tasks.isLoading && <SkeletonRows />}
       {list.map((task) => {

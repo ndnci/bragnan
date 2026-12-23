@@ -4,9 +4,9 @@ import { Alert, StyleSheet, View } from "react-native";
 import { Stack } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
-import { refusedByRole } from "@bragnan/client";
 import { unwrap } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
+import { useFailure } from "@/ui/failure";
 import { Button, Card, Field, Label, Note, Screen, Title } from "@/ui/kit";
 import { SkeletonRows } from "@/ui/Skeleton";
 
@@ -19,6 +19,7 @@ interface Item {
 export default function Memory() {
   const t = useTranslations("memory");
   const tc = useTranslations("common");
+  const failure = useFailure();
   const api = useApi();
   const { instance } = useApp();
   const qc = useQueryClient();
@@ -42,7 +43,7 @@ export default function Memory() {
       setNote(t("forgotten"));
       void qc.invalidateQueries({ queryKey: ["memory"] });
     },
-    onError: (e) => setNote(tc(refusedByRole(e) ? "role" : "error")),
+    onError: (e) => setNote(failure(e)),
   });
   const items: Item[] = asked
     ? (found.data?.hits ?? [])

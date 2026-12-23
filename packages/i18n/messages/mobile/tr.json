@@ -7,7 +7,8 @@
     "error": "Bir şeyler ters gitti.",
     "role": "Bu örnekteki rolünüz buna izin vermiyor. Orada insanları yöneten birine sorun.",
     "offline": "{host} adresine ulaşılamıyor. Bağlantınızı kontrol edin.",
-    "done": "Tamam"
+    "done": "Tamam",
+    "leaveDemo": "Demodan çık"
   },
   "connect": {
     "title": "Bu telefonu eşle",
@@ -17,6 +18,8 @@
     "paste": "Bir eşleme bağlantısı yapıştır",
     "pasteLabel": "Eşleme bağlantısı",
     "manual": "Adresi ve kodu yazın",
+    "demo": "Demoyu dene",
+    "demoHint": "Henüz Bragnan’ınız yok mu? Sunucu olmadan, kurgusal verilerle göz atın.",
     "url": "Örnek adresi",
     "code": "Eşleme kodu",
     "check": "Örneği kontrol et",

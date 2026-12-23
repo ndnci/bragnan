@@ -244,7 +244,7 @@ export function TopicChip({ title, onLeave }: { title: string; onLeave: () => vo
   const t = useTranslations("cards.held");
   const theme = useTheme();
   return (
-    <View style={[styles.chip, { borderColor: theme.accent }]}>
+    <View style={[styles.chip, { borderColor: theme.accent, backgroundColor: theme.surface }]}>
       <Text
         numberOfLines={1}
         accessibilityHint={t("about")}

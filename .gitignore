@@ -48,6 +48,11 @@ apps/web/screenshots/.results/
 apps/web/demo-e2e/.results/
 # The static demo's recording, copied in to build the demo (ADR-0047)
 apps/web/public/demo-data.json
+apps/mobile/assets/demo-data.json
+apps/mobile/assets/demo-data.json.part
+# The native projects of the phone app, made from its configuration (expo prebuild)
+apps/mobile/android/
+apps/mobile/ios/
 .demo-site/
 
 # Example apps: build outputs

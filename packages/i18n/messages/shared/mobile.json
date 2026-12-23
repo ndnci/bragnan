@@ -157,6 +157,11 @@
     },
     "hologram": "What Bragnan is doing: {action}",
     "steered": "Instruction added. Bragnan will take it into account.",
+    "demo": {
+      "notice": "Fictional data. What you change is gone when you leave.",
+      "tryAsking": "Try asking",
+      "refused": "Not part of the demo: on your own Bragnan, this works."
+    },
     "run": {
       "pause": "Pause",
       "resume": "Resume",
@@ -474,6 +479,11 @@
     },
     "hologram": "Ce que fait Bragnan : {action}",
     "steered": "Instruction ajoutée. Bragnan va en tenir compte.",
+    "demo": {
+      "notice": "Données fictives. Vos changements disparaissent quand vous partez.",
+      "tryAsking": "Essayez",
+      "refused": "Pas disponible dans la démo : sur votre propre Bragnan, ça marche."
+    },
     "run": {
       "pause": "Pause",
       "resume": "Reprendre",
@@ -791,6 +801,11 @@
     },
     "hologram": "Lo que Bragnan está haciendo: {action}",
     "steered": "Instrucción añadida. Bragnan la tendrá en cuenta.",
+    "demo": {
+      "notice": "Datos ficticios. Lo que cambies desaparece al salir.",
+      "tryAsking": "Prueba a preguntar",
+      "refused": "No forma parte de la demo: en tu propio Bragnan, funciona."
+    },
     "run": {
       "pause": "Pausar",
       "resume": "Reanudar",
@@ -1108,6 +1123,11 @@
     },
     "hologram": "Cosa sta facendo Bragnan: {action}",
     "steered": "Istruzione aggiunta. Bragnan ne terrà conto.",
+    "demo": {
+      "notice": "Dati fittizi. Le modifiche spariscono quando esci.",
+      "tryAsking": "Prova a chiedere",
+      "refused": "Non fa parte della demo: sul tuo Bragnan funziona."
+    },
     "run": {
       "pause": "Pausa",
       "resume": "Riprendi",
@@ -1425,6 +1445,11 @@
     },
     "hologram": "Was Bragnan tut: {action}",
     "steered": "Anweisung hinzugefügt. Bragnan berücksichtigt sie.",
+    "demo": {
+      "notice": "Fiktive Daten. Änderungen gehen verloren, wenn du die Seite verlässt.",
+      "tryAsking": "Probier mal",
+      "refused": "In der Demo nicht dabei: auf deinem eigenen Bragnan funktioniert es."
+    },
     "run": {
       "pause": "Pausieren",
       "resume": "Fortsetzen",
@@ -1742,6 +1767,11 @@
     },
     "hologram": "Wat Bragnan doet: {action}",
     "steered": "Instructie toegevoegd. Bragnan zal er rekening mee houden.",
+    "demo": {
+      "notice": "Fictieve gegevens. Wat je wijzigt, is verdwenen wanneer je weggaat.",
+      "tryAsking": "Probeer te vragen",
+      "refused": "Geen onderdeel van de demo: op je eigen Bragnan werkt dit."
+    },
     "run": {
       "pause": "Pauzeren",
       "resume": "Hervatten",
@@ -2059,6 +2089,11 @@
     },
     "hologram": "O que Bragnan está a fazer: {action}",
     "steered": "Instrução adicionada. O Bragnan terá em conta.",
+    "demo": {
+      "notice": "Dados fictícios. O que o utilizador altera desaparece quando sai.",
+      "tryAsking": "Tente perguntar",
+      "refused": "Não faz parte da demonstração: no seu próprio Bragnan, isto funciona."
+    },
     "run": {
       "pause": "Pausar",
       "resume": "Retomar",
@@ -2376,6 +2411,11 @@
     },
     "hologram": "Vad Bragnan gör: {action}",
     "steered": "Instruktion tillagd. Bragnan kommer att ta hänsyn till den.",
+    "demo": {
+      "notice": "Fiktiva data. Det du ändrar är borta när du lämnar.",
+      "tryAsking": "Prova att fråga",
+      "refused": "Ingår inte i demon: på din egen Bragnan fungerar detta."
+    },
     "run": {
       "pause": "Pausa",
       "resume": "Återuppta",
@@ -2693,6 +2733,11 @@
     },
     "hologram": "Hvad Bragnan laver: {action}",
     "steered": "Instruktion tilføjet. Bragnan tager det i betragtning.",
+    "demo": {
+      "notice": "Fiktive data. Det, du ændrer, er væk, når du forlader siden.",
+      "tryAsking": "Prøv at spørge",
+      "refused": "Ikke en del af demoen: på din egen Bragnan virker dette."
+    },
     "run": {
       "pause": "Pause",
       "resume": "Genoptag",
@@ -3010,6 +3055,11 @@
     },
     "hologram": "Hva Bragnan gjør: {action}",
     "steered": "Instruksjon lagt til. Bragnan vil ta hensyn til den.",
+    "demo": {
+      "notice": "Fiktive data. Det du endrer forsvinner når du går.",
+      "tryAsking": "Prøv å spørre",
+      "refused": "Ikke en del av demoen: på din egen Bragnan fungerer dette."
+    },
     "run": {
       "pause": "Pause",
       "resume": "Gjenoppta",
@@ -3327,6 +3377,11 @@
     },
     "hologram": "Mitä Bragnan tekee: {action}",
     "steered": "Ohje lisätty. Bragnan ottaa sen huomioon.",
+    "demo": {
+      "notice": "Kuvitteellisia tietoja. Muutokset katoavat, kun poistut.",
+      "tryAsking": "Kokeile kysyä",
+      "refused": "Ei kuulu demoon: omassa Bragnanissasi tämä toimii."
+    },
     "run": {
       "pause": "Keskeytä",
       "resume": "Jatka",
@@ -3644,6 +3699,11 @@
     },
     "hologram": "Bragnan正在做什么：{action}",
     "steered": "已添加指令。Bragnan 将予以考虑。",
+    "demo": {
+      "notice": "虚构数据。您所做的更改在离开后将消失。",
+      "tryAsking": "尝试询问",
+      "refused": "演示版不包含此功能：在您自己的 Bragnan 上，此功能可用。"
+    },
     "run": {
       "pause": "暂停",
       "resume": "继续",
@@ -3961,6 +4021,11 @@
     },
     "hologram": "Bragnanが行っていること: {action}",
     "steered": "指示が追加されました。Bragnan が考慮します。",
+    "demo": {
+      "notice": "架空のデータです。変更した内容は離脱時に失われます。",
+      "tryAsking": "質問してみる",
+      "refused": "デモの一部ではありません。自分のBragnanでは機能します。"
+    },
     "run": {
       "pause": "一時停止",
       "resume": "再開",
@@ -4278,6 +4343,11 @@
     },
     "hologram": "Bragnan이 수행 중인 작업: {action}",
     "steered": "지시가 추가되었습니다. Bragnan이 이를 고려할 것입니다.",
+    "demo": {
+      "notice": "가상 데이터입니다. 변경한 내용은 나가면 사라집니다.",
+      "tryAsking": "질문해 보세요",
+      "refused": "데모의 일부가 아닙니다: 자신의 Bragnan에서는 작동합니다."
+    },
     "run": {
       "pause": "일시 중지",
       "resume": "재개",
@@ -4595,6 +4665,11 @@
     },
     "hologram": "ما يفعله Bragnan: {action}",
     "steered": "تمت إضافة التعليمات. سيراعيها Bragnan.",
+    "demo": {
+      "notice": "بيانات خيالية. ما تغيره يختفي عندما تغادر.",
+      "tryAsking": "جرب السؤال",
+      "refused": "ليس جزءًا من العرض التوضيحي: على Bragnan الخاص بك، هذا يعمل."
+    },
     "run": {
       "pause": "إيقاف مؤقت",
       "resume": "استئناف",
@@ -4912,6 +4987,11 @@
     },
     "hologram": "Bragnan क्या कर रहा है: {action}",
     "steered": "निर्देश जोड़ा गया। Bragnan इसे ध्यान में रखेगा।",
+    "demo": {
+      "notice": "काल्पनिक डेटा। आप जो बदलते हैं वह आपके जाने पर गायब हो जाता है।",
+      "tryAsking": "पूछकर देखें",
+      "refused": "डेमो का हिस्सा नहीं: अपने स्वयं के Bragnan पर, यह काम करता है।"
+    },
     "run": {
       "pause": "रोकें",
       "resume": "जारी रखें",
@@ -5229,6 +5309,11 @@
     },
     "hologram": "Bragnan nə edir: {action}",
     "steered": "Təlimat əlavə edildi. Bragnan bunu nəzərə alacaq.",
+    "demo": {
+      "notice": "Uydurma məlumatlar. Dəyişdirdiyiniz şeylər ayrıldıqda silinir.",
+      "tryAsking": "Sınayın soruşmaq",
+      "refused": "Demonun bir hissəsi deyil: öz Bragnan-ınızda bu işləyir."
+    },
     "run": {
       "pause": "Fasilə",
       "resume": "Davam et",
@@ -5546,6 +5631,11 @@
     },
     "hologram": "Ինչ է անում Bragnan-ը՝ {action}",
     "steered": "Հրահանգն ավելացված է: Bragnan-ը հաշվի կառնի այն:",
+    "demo": {
+      "notice": "Հորինված տվյալներ: Այն, ինչ փոխում եք, կորչում է, երբ դուրս եք գալիս:",
+      "tryAsking": "Փորձեք հարցնել",
+      "refused": "Դեմոյի մաս չէ. Ձեր սեփական Bragnan-ում սա աշխատում է:"
+    },
     "run": {
       "pause": "Դադարեցնել",
       "resume": "Շարունակել",
@@ -5863,6 +5953,11 @@
     },
     "hologram": "რას აკეთებს Bragnan: {action}",
     "steered": "ინსტრუქცია დამატებულია. Bragnan გაითვალისწინებს.",
+    "demo": {
+      "notice": "ფიქტიური მონაცემები. რასაც შეცვლით, გაქრება, როცა წახვალთ.",
+      "tryAsking": "სცადეთ ჰკითხოთ",
+      "refused": "არ არის დემოს ნაწილი: თქვენს საკუთარ Bragnan-ზე ეს მუშაობს."
+    },
     "run": {
       "pause": "პაუზა",
       "resume": "განახლება",
@@ -6180,6 +6275,11 @@
     },
     "hologram": "Bragnan'ın yaptığı: {action}",
     "steered": "Talimat eklendi. Bragnan bunu dikkate alacak.",
+    "demo": {
+      "notice": "Kurgusal veriler. Değiştirdikleriniz ayrıldığınızda kaybolur.",
+      "tryAsking": "Sormayı deneyin",
+      "refused": "Demo'nun parçası değil: kendi Bragnan'ınızda bu çalışır."
+    },
     "run": {
       "pause": "Duraklat",
       "resume": "Devam et",
@@ -6497,6 +6597,11 @@
     },
     "hologram": "Что делает Bragnan: {action}",
     "steered": "Инструкция добавлена. Bragnan учтет ее.",
+    "demo": {
+      "notice": "Вымышленные данные. Всё, что вы измените, исчезнет при выходе.",
+      "tryAsking": "Попробуйте спросить",
+      "refused": "Не является частью демо: на вашем собственном Bragnan это работает."
+    },
     "run": {
       "pause": "Пауза",
       "resume": "Возобновить",
@@ -6814,6 +6919,11 @@
     },
     "hologram": "Що робить Bragnan: {action}",
     "steered": "Інструкцію додано. Bragnan врахує її.",
+    "demo": {
+      "notice": "Вигадані дані. Те, що ви змінюєте, зникає, коли ви виходите.",
+      "tryAsking": "Спробуйте запитати",
+      "refused": "Не є частиною демо: на вашому власному Bragnan це працює."
+    },
     "run": {
       "pause": "Пауза",
       "resume": "Продовжити",

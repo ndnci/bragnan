@@ -154,7 +154,9 @@ function Thumbnail({ item, small }: { item: CardData; small: boolean }) {
 
 function Action({ action }: { action: CardAction }) {
   const { ask, asking } = useAnswer();
-  const { session } = useApp();
+  const { session, demo } = useApp();
+  // The demo has no Files to open.
+  if (demo && !action.say && !action.url) return null;
   const press = () => {
     if (action.say) {
       if (!asking) ask(action.say);

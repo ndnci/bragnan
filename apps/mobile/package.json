@@ -10,12 +10,15 @@
     "android": "expo run:android",
     "ios": "expo run:ios",
     "bundle": "expo export --platform android --platform ios --output-dir dist",
+    "recording": "node scripts/fetch-recording.mjs",
+    "eas-build-pre-install": "node scripts/fetch-recording.mjs --required",
     "typecheck": "tsc --noEmit",
     "lint": "tsc --noEmit",
     "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "@bragnan/client": "workspace:*",
+    "@bragnan/demo": "workspace:*",
     "@bragnan/i18n": "workspace:*",
     "@bragnan/presence": "workspace:*",
     "@bragnan/sdk": "workspace:*",

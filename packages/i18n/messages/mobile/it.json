@@ -7,7 +7,8 @@
     "error": "Qualcosa è andato storto.",
     "role": "Il tuo ruolo su questa istanza non lo consente. Chiedi a qualcuno che gestisce le persone lì.",
     "offline": "Impossibile raggiungere {host}. Controlla la connessione.",
-    "done": "Fatto"
+    "done": "Fatto",
+    "leaveDemo": "Esci dalla demo"
   },
   "connect": {
     "title": "Abbina questo telefono",
@@ -17,6 +18,8 @@
     "paste": "Incolla un link di abbinamento",
     "pasteLabel": "Link di abbinamento",
     "manual": "Scrivi l’indirizzo e il codice",
+    "demo": "Prova la demo",
+    "demoHint": "Non hai ancora Bragnan? Dai un’occhiata con dati inventati, senza server.",
     "url": "Indirizzo dell’istanza",
     "code": "Codice di abbinamento",
     "check": "Verifica l’istanza",

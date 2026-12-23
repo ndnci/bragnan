@@ -18,6 +18,7 @@ import {
   redeem,
   type Paired,
 } from "@bragnan/client";
+import { hasDemo } from "@/demo";
 import { allowHttp, useApp } from "@/state";
 import { Button, Card, Field, Note, Screen, Title } from "@/ui/kit";
 import { useTheme } from "@/ui/theme";
@@ -29,7 +30,7 @@ export default function Connect() {
   const tc = useTranslations("common");
   const theme = useTheme();
   const router = useRouter();
-  const { paired } = useApp();
+  const { paired, demo, tryDemo } = useApp();
   const params = useLocalSearchParams<{ link?: string }>();
   const [mode, setMode] = useState<Mode>("menu");
   const [name, setName] = useState(Device.deviceName ?? Device.modelName ?? "Phone");
@@ -91,6 +92,20 @@ export default function Connect() {
     }
   };
 
+  const [opening, setOpening] = useState(false);
+  const openDemo = async () => {
+    setOpening(true);
+    setError(null);
+    try {
+      await tryDemo();
+      router.replace("/chat");
+    } catch (e) {
+      if (__DEV__) console.warn(e);
+      setError(tc("error"));
+      setOpening(false);
+    }
+  };
+
   return (
     <Screen scroll={mode !== "scan"}>
       <Image
@@ -119,6 +134,12 @@ export default function Connect() {
           />
           <Button kind="plain" label={t("paste")} onPress={() => setMode("paste")} />
           <Button kind="plain" label={t("manual")} onPress={() => setMode("manual")} />
+          {hasDemo && !demo && (
+            <View style={[styles.demo, { borderColor: theme.line }]}>
+              <Note>{t("demoHint")}</Note>
+              <Button kind="plain" label={t("demo")} busy={opening} onPress={() => void openDemo()} />
+            </View>
+          )}
         </View>
       )}
 
@@ -216,6 +237,7 @@ export default function Connect() {
 const styles = StyleSheet.create({
   logo: { width: 96, height: 96, alignSelf: "center" },
   stack: { gap: 10 },
+  demo: { gap: 10, marginTop: 10, paddingTop: 18, borderTopWidth: StyleSheet.hairlineWidth },
   camera: { height: 360, borderRadius: 16, overflow: "hidden", justifyContent: "flex-end" },
   overlay: { textAlign: "center", padding: 12, backgroundColor: "rgba(0,0,0,0.45)" },
   h: { fontSize: 17, fontWeight: "600" },

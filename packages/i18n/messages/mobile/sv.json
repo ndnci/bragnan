@@ -7,7 +7,8 @@
     "error": "Något gick fel.",
     "role": "Din roll på denna instans tillåter inte detta. Fråga någon som hanterar personer där.",
     "offline": "Kan inte nå {host}. Kontrollera din anslutning.",
-    "done": "Klar"
+    "done": "Klar",
+    "leaveDemo": "Lämna demon"
   },
   "connect": {
     "title": "Para ihop den här telefonen",
@@ -17,6 +18,8 @@
     "paste": "Klistra in en parningslänk",
     "pasteLabel": "Parningslänk",
     "manual": "Skriv adressen och koden",
+    "demo": "Prova demon",
+    "demoHint": "Har du inget Bragnan än? Se dig omkring med påhittade uppgifter, utan server.",
     "url": "Instansadress",
     "code": "Parningskod",
     "check": "Kontrollera instansen",

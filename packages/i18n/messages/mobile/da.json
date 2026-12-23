@@ -7,7 +7,8 @@
     "error": "Noget gik galt.",
     "role": "Din rolle på denne instans tillader ikke dette. Spørg en, der administrerer folk der.",
     "offline": "Kan ikke nå {host}. Tjek din forbindelse.",
-    "done": "Færdig"
+    "done": "Færdig",
+    "leaveDemo": "Forlad demoen"
   },
   "connect": {
     "title": "Par denne telefon",
@@ -17,6 +18,8 @@
     "paste": "Indsæt et parringslink",
     "pasteLabel": "Parringslink",
     "manual": "Indtast adressen og koden",
+    "demo": "Prøv demoen",
+    "demoHint": "Har du ikke Bragnan endnu? Se dig omkring med opdigtede data, uden server.",
     "url": "Instansadresse",
     "code": "Parringskode",
     "check": "Tjek instansen",

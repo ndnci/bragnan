@@ -1,6 +1,6 @@
 # ADR-0047: A static demo that answers from a recording of a real instance
 
-Status: Accepted, amended by [ADR-0058](0058-pull-request-screenshots-as-attachments.md) (a pull request's capture is reused from its run's artifact) · Date: 2026-12-12
+Status: Accepted, amended by [ADR-0058](0058-pull-request-screenshots-as-attachments.md) (a pull request's capture is reused from its run's artifact) and [ADR-0129](0129-phone-demo-and-official-builds.md) (the phone app has it too) · Date: 2026-12-12
 
 ## Context
 People want to see Bragnan before they install it. A public instance in demo mode would be the
@@ -79,7 +79,7 @@ unchanged if something in the browser answers those requests.
 - Nothing really works: a demo run never calls a model or a tool, and screens the recorder did not
   open (a file's preview, a draft's details) show the interface's usual "not found".
 - Requests are recorded in English. The card offers them in the page's language, and the offline
-  model's reply is shown in it too (`apps/web/src/components/demo/requests.ts`, the `demo.requests`
+  model's reply is shown in it too (`packages/demo/src/words.ts`, the `demo.requests`
   texts). A text the recorder adds without its catalog entry would stay in English: the unit test
   and the demo's tests in every language catch it.
 - The demo's build carries the OpenAPI document (about 100 KB compressed), loaded with the recording.

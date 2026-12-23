@@ -1,0 +1,1234 @@
+{
+  "en": {
+    "requests": {
+      "trip": "What should I prepare before the trip to Lisbon?",
+      "garden": "Summarise where the garden project stands.",
+      "week": "Which tasks are due this week?",
+      "budget": "What will the trip to Lisbon cost, depending on who comes?",
+      "orbits": "Show me how the Earth and the Moon move around the Sun."
+    },
+    "plan": {
+      "recall": {
+        "title": "Recall the trip",
+        "about": "Dates, hotel, who comes"
+      },
+      "tasks": {
+        "title": "Check the tasks",
+        "about": "What is already planned"
+      },
+      "first": {
+        "title": "Put first things first",
+        "about": "What cannot wait"
+      },
+      "list": {
+        "title": "Make the list",
+        "about": "From now to departure"
+      }
+    },
+    "budget": {
+      "intro": "With these choices, it costs <b>{each}</b> each. Move the values: everything below follows.",
+      "people": "People",
+      "nights": "Nights",
+      "hotel": "Hotel",
+      "alfama": "Alfama, old town",
+      "baixa": "Baixa, near the station",
+      "total": "In all",
+      "each": "Each person",
+      "what": "What",
+      "cost": "Cost",
+      "trains": "Train tickets",
+      "rooms": "Hotel rooms",
+      "meals": "Meals",
+      "visits": "Museums and trams",
+      "chart": "Where the money goes",
+      "sharing": "What each person pays, by group size",
+      "question": "Which hotel shall I keep in mind?"
+    },
+    "orbits": {
+      "intro": "Here is a whole year, sped up: press play, and drag the scene to look at it from another side.",
+      "title": "One year around the Sun",
+      "sun": "Sun",
+      "earth": "Earth",
+      "moon": "Moon",
+      "scale": "The sizes and the distances are <b>not to scale</b>: with the real ones, the Earth would be too small to be seen."
+    },
+    "offlineReply": "Offline test model (no AI provider is connected): I received your message “{request}”. Connect a model provider in My Bragnan <arrow></arrow> Models for real answers.",
+    "unknownReply": "This is the demo: it answers only the requests under “Try asking”. Install Bragnan on your own server to ask it anything."
+  },
+  "fr": {
+    "requests": {
+      "trip": "Que dois-je préparer avant le voyage à Lisbonne ?",
+      "garden": "Résume où en est le projet du jardin.",
+      "week": "Quelles tâches sont à rendre cette semaine ?",
+      "budget": "Combien coûtera le voyage à Lisbonne selon qui vient ?",
+      "orbits": "Montrez-moi comment la Terre et la Lune tournent autour du Soleil."
+    },
+    "plan": {
+      "recall": {
+        "title": "Revoir le voyage",
+        "about": "Dates, hôtel, qui vient"
+      },
+      "tasks": {
+        "title": "Vérifier les tâches",
+        "about": "Ce qui est déjà prévu"
+      },
+      "first": {
+        "title": "Trier les urgences",
+        "about": "Ce qui ne peut pas attendre"
+      },
+      "list": {
+        "title": "Faire la liste",
+        "about": "D’ici au départ"
+      }
+    },
+    "budget": {
+      "intro": "Avec ces choix, cela coûte <b>{each}</b> par personne. Déplacez les valeurs : tout ce qui suit s'adapte.",
+      "people": "Personnes",
+      "nights": "Nuits",
+      "hotel": "Hôtel",
+      "alfama": "Alfama, vieux quartier",
+      "baixa": "Baixa, près de la gare",
+      "total": "Au total",
+      "each": "Par personne",
+      "what": "Quoi",
+      "cost": "Coût",
+      "trains": "Billets de train",
+      "rooms": "Chambres d’hôtel",
+      "meals": "Repas",
+      "visits": "Musées et tramways",
+      "chart": "Où va l'argent",
+      "sharing": "Ce que chacun paie, selon la taille du groupe",
+      "question": "Quel hôtel dois-je retenir ?"
+    },
+    "orbits": {
+      "intro": "Voici une année entière, accélérée : appuyez sur lecture, et faites glisser la scène pour la voir sous un autre angle.",
+      "title": "Une année autour du Soleil",
+      "sun": "Soleil",
+      "earth": "Terre",
+      "moon": "Lune",
+      "scale": "Les tailles et les distances ne sont <b>pas à l’échelle</b> : avec les vraies, la Terre serait trop petite pour être vue."
+    },
+    "offlineReply": "Modèle de test hors ligne (aucun fournisseur d’IA n’est connecté) : j’ai reçu votre message « {request} ». Connectez un fournisseur dans Mon Bragnan <arrow></arrow> Modèles pour de vraies réponses.",
+    "unknownReply": "Ceci est la démo : elle ne répond qu’aux demandes de « Essayez ». Installez Bragnan sur votre serveur pour lui demander ce que vous voulez."
+  },
+  "es": {
+    "requests": {
+      "trip": "¿Qué debo preparar antes del viaje a Lisboa?",
+      "garden": "Resume cómo va el proyecto del jardín.",
+      "week": "¿Qué tareas vencen esta semana?",
+      "budget": "¿Cuánto costará el viaje a Lisboa, dependiendo de quién venga?",
+      "orbits": "Muéstrame cómo la Tierra y la Luna se mueven alrededor del Sol."
+    },
+    "plan": {
+      "recall": {
+        "title": "Repasar el viaje",
+        "about": "Fechas, hotel, quién viene"
+      },
+      "tasks": {
+        "title": "Revisar las tareas",
+        "about": "Lo que ya está previsto"
+      },
+      "first": {
+        "title": "Lo urgente primero",
+        "about": "Lo que no puede esperar"
+      },
+      "list": {
+        "title": "Hacer la lista",
+        "about": "De hoy a la salida"
+      }
+    },
+    "budget": {
+      "intro": "Con estas opciones, cuesta <b>{each}</b> cada uno. Mueve los valores: todo lo que sigue se actualiza.",
+      "people": "Personas",
+      "nights": "Noches",
+      "hotel": "Hotel",
+      "alfama": "Alfama, casco antiguo",
+      "baixa": "Baixa, cerca de la estación",
+      "total": "En total",
+      "each": "Cada persona",
+      "what": "Qué",
+      "cost": "Costo",
+      "trains": "Billetes de tren",
+      "rooms": "Habitaciones de hotel",
+      "meals": "Comidas",
+      "visits": "Museos y tranvías",
+      "chart": "A dónde va el dinero",
+      "sharing": "Lo que paga cada persona, según el tamaño del grupo",
+      "question": "¿Qué hotel debo tener en cuenta?"
+    },
+    "orbits": {
+      "intro": "Aquí tienes un año entero, acelerado: presiona play y arrastra la escena para verla desde otro lado.",
+      "title": "Un año alrededor del Sol",
+      "sun": "Sol",
+      "earth": "Tierra",
+      "moon": "Luna",
+      "scale": "Los tamaños y las distancias <b>no están a escala</b>: con los reales, la Tierra sería demasiado pequeña para ser vista."
+    },
+    "offlineReply": "Modelo de prueba sin conexión (no hay ningún proveedor de IA conectado): he recibido tu mensaje “{request}”. Conecta un proveedor en Mi Bragnan <arrow></arrow> Modelos para obtener respuestas reales.",
+    "unknownReply": "Esta es la demo: solo responde a las peticiones de “Prueba a preguntar”. Instala Bragnan en tu propio servidor para pedirle lo que quieras."
+  },
+  "it": {
+    "requests": {
+      "trip": "Cosa devo preparare prima del viaggio a Lisbona?",
+      "garden": "Riassumi a che punto è il progetto del giardino.",
+      "week": "Quali attività scadono questa settimana?",
+      "budget": "Quanto costerà il viaggio a Lisbona, a seconda di chi viene?",
+      "orbits": "Mostrami come la Terra e la Luna si muovono attorno al Sole."
+    },
+    "plan": {
+      "recall": {
+        "title": "Rivedere il viaggio",
+        "about": "Date, hotel, chi viene"
+      },
+      "tasks": {
+        "title": "Controllare le attività",
+        "about": "Ciò che è già previsto"
+      },
+      "first": {
+        "title": "Prima le urgenze",
+        "about": "Ciò che non può aspettare"
+      },
+      "list": {
+        "title": "Fare la lista",
+        "about": "Da oggi alla partenza"
+      }
+    },
+    "budget": {
+      "intro": "Con queste scelte, costa <b>{each}</b> a testa. Sposta i valori: tutto ciò che segue si aggiorna.",
+      "people": "Persone",
+      "nights": "Notti",
+      "hotel": "Hotel",
+      "alfama": "Alfama, centro storico",
+      "baixa": "Baixa, vicino alla stazione",
+      "total": "In totale",
+      "each": "A testa",
+      "what": "Cosa",
+      "cost": "Costo",
+      "trains": "Biglietti del treno",
+      "rooms": "Camere d'albergo",
+      "meals": "Pasti",
+      "visits": "Musei e tram",
+      "chart": "Dove vanno i soldi",
+      "sharing": "Quanto paga ciascuno, per dimensione del gruppo",
+      "question": "Quale hotel devo tenere a mente?"
+    },
+    "orbits": {
+      "intro": "Ecco un intero anno, accelerato: premi play e trascina la scena per vederla da un'altra angolazione.",
+      "title": "Un anno intorno al Sole",
+      "sun": "Sole",
+      "earth": "Terra",
+      "moon": "Luna",
+      "scale": "Le dimensioni e le distanze <b>non sono in scala</b>: con quelle reali, la Terra sarebbe troppo piccola per essere vista."
+    },
+    "offlineReply": "Modello di prova offline (nessun fornitore di IA collegato): ho ricevuto il tuo messaggio “{request}”. Collega un fornitore in Il mio Bragnan <arrow></arrow> Modelli per avere risposte vere.",
+    "unknownReply": "Questa è la demo: risponde solo alle richieste in “Prova a chiedere”. Installa Bragnan sul tuo server per chiedergli qualsiasi cosa."
+  },
+  "de": {
+    "requests": {
+      "trip": "Was sollte ich vor der Reise nach Lissabon vorbereiten?",
+      "garden": "Fasse zusammen, wie es um das Gartenprojekt steht.",
+      "week": "Welche Aufgaben sind diese Woche fällig?",
+      "budget": "Was kostet die Reise nach Lissabon, je nachdem, wer mitkommt?",
+      "orbits": "Zeig mir, wie sich die Erde und der Mond um die Sonne bewegen."
+    },
+    "plan": {
+      "recall": {
+        "title": "Reise ansehen",
+        "about": "Daten, Hotel, wer mitkommt"
+      },
+      "tasks": {
+        "title": "Aufgaben prüfen",
+        "about": "Was schon geplant ist"
+      },
+      "first": {
+        "title": "Dringendes zuerst",
+        "about": "Was nicht warten kann"
+      },
+      "list": {
+        "title": "Liste schreiben",
+        "about": "Von heute bis zur Abreise"
+      }
+    },
+    "budget": {
+      "intro": "Mit diesen Auswahlmöglichkeiten kostet es <b>{each}</b> pro Person. Verschiebe die Werte: alles unten folgt.",
+      "people": "Personen",
+      "nights": "Nächte",
+      "hotel": "Hotel",
+      "alfama": "Alfama, Altstadt",
+      "baixa": "Baixa, in der Nähe des Bahnhofs",
+      "total": "Insgesamt",
+      "each": "Pro Person",
+      "what": "Was",
+      "cost": "Kosten",
+      "trains": "Zugtickets",
+      "rooms": "Hotelzimmer",
+      "meals": "Mahlzeiten",
+      "visits": "Museen und Straßenbahnen",
+      "chart": "Wohin das Geld fließt",
+      "sharing": "Was jede Person zahlt, nach Gruppengröße",
+      "question": "Welches Hotel soll ich im Hinterkopf behalten?"
+    },
+    "orbits": {
+      "intro": "Hier ist ein ganzes Jahr, beschleunigt: Drücke auf Play und ziehe die Szene, um sie von einer anderen Seite zu betrachten.",
+      "title": "Ein Jahr um die Sonne",
+      "sun": "Sonne",
+      "earth": "Erde",
+      "moon": "Mond",
+      "scale": "Die Größen und Entfernungen sind <b>nicht maßstabsgetreu</b>: Bei den echten Werten wäre die Erde zu klein, um gesehen zu werden."
+    },
+    "offlineReply": "Offline-Testmodell (kein KI-Anbieter verbunden): Ich habe deine Nachricht „{request}“ erhalten. Verbinde unter Mein Bragnan <arrow></arrow> Modelle einen Anbieter, um echte Antworten zu bekommen.",
+    "unknownReply": "Das ist die Demo: Sie beantwortet nur die Anfragen unter „Probier mal“. Installiere Bragnan auf deinem eigenen Server, um alles zu fragen."
+  },
+  "nl": {
+    "requests": {
+      "trip": "Wat moet ik voorbereiden voor de reis naar Lissabon?",
+      "garden": "Vat samen waar het tuinproject staat.",
+      "week": "Welke taken staan er deze week op de planning?",
+      "budget": "Wat kost de reis naar Lissabon, afhankelijk van wie er meegaat?",
+      "orbits": "Laat me zien hoe de aarde en de maan om de zon draaien."
+    },
+    "plan": {
+      "recall": {
+        "title": "Herinner de reis",
+        "about": "Data, hotel, wie er meegaat"
+      },
+      "tasks": {
+        "title": "Controleer de taken",
+        "about": "Wat er al gepland is"
+      },
+      "first": {
+        "title": "Eerst de belangrijkste dingen",
+        "about": "Wat niet kan wachten"
+      },
+      "list": {
+        "title": "Maak de lijst",
+        "about": "Van nu tot vertrek"
+      }
+    },
+    "budget": {
+      "intro": "Met deze keuzes kost het <b>{each}</b> per persoon. Verplaats de waarden: alles hieronder volgt.",
+      "people": "Personen",
+      "nights": "Nachten",
+      "hotel": "Hotel",
+      "alfama": "Alfama, oude stad",
+      "baixa": "Baixa, vlakbij het station",
+      "total": "Totaal",
+      "each": "Per persoon",
+      "what": "Wat",
+      "cost": "Kosten",
+      "trains": "Treintickets",
+      "rooms": "Hotelkamers",
+      "meals": "Maaltijden",
+      "visits": "Musea en trams",
+      "chart": "Waar het geld naartoe gaat",
+      "sharing": "Wat elke persoon betaalt, per groepsgrootte",
+      "question": "Welk hotel zal ik in gedachten houden?"
+    },
+    "orbits": {
+      "intro": "Hier is een heel jaar, versneld: druk op play en sleep het tafereel om het van een andere kant te bekijken.",
+      "title": "Een jaar rond de zon",
+      "sun": "Zon",
+      "earth": "Aarde",
+      "moon": "Maan",
+      "scale": "De afmetingen en de afstanden zijn <b>niet op schaal</b>: met de echte zou de aarde te klein zijn om te zien."
+    },
+    "offlineReply": "Offline testmodel (geen AI-provider verbonden): Ik heb je bericht “{request}” ontvangen. Verbind een modelprovider in Mijn Bragnan <arrow></arrow> Modellen voor echte antwoorden.",
+    "unknownReply": "Dit is de demo: hij beantwoordt alleen de verzoeken onder 'Probeer te vragen'. Installeer Bragnan op je eigen server om hem alles te vragen."
+  },
+  "pt": {
+    "requests": {
+      "trip": "O que devo preparar antes da viagem para Lisboa?",
+      "garden": "Resuma onde está o projeto do jardim.",
+      "week": "Quais tarefas vencem esta semana?",
+      "budget": "Quanto custará a viagem a Lisboa, dependendo de quem vem?",
+      "orbits": "Mostre-me como a Terra e a Lua movem-se à volta do Sol."
+    },
+    "plan": {
+      "recall": {
+        "title": "Lembrar a viagem",
+        "about": "Datas, hotel, quem vem"
+      },
+      "tasks": {
+        "title": "Verificar as tarefas",
+        "about": "O que já está planeado."
+      },
+      "first": {
+        "title": "Colocar as primeiras coisas em primeiro lugar",
+        "about": "O que não pode esperar"
+      },
+      "list": {
+        "title": "Faça a lista",
+        "about": "De agora até a partida"
+      }
+    },
+    "budget": {
+      "intro": "Com estas escolhas, custa <b>{each}</b> por pessoa. Mova os valores: tudo abaixo segue.",
+      "people": "Pessoas",
+      "nights": "Noites",
+      "hotel": "Hotel",
+      "alfama": "Alfama, centro histórico",
+      "baixa": "Baixa, perto da estação",
+      "total": "No total",
+      "each": "Por pessoa",
+      "what": "O quê",
+      "cost": "Custo",
+      "trains": "Bilhetes de comboio",
+      "rooms": "Quartos de hotel",
+      "meals": "Refeições",
+      "visits": "Museus e elétricos",
+      "chart": "Onde o dinheiro é gasto",
+      "sharing": "O que cada pessoa paga, por tamanho do grupo",
+      "question": "Qual hotel devo ter em mente?"
+    },
+    "orbits": {
+      "intro": "Aqui está um ano inteiro, acelerado: carregue em play e arraste a cena para vê-la de outro lado.",
+      "title": "Um ano à volta do Sol",
+      "sun": "Sol",
+      "earth": "Terra",
+      "moon": "Lua",
+      "scale": "Os tamanhos e as distâncias <b>não estão à escala</b>: com os reais, a Terra seria pequena demais para ser vista."
+    },
+    "offlineReply": "Modelo de teste offline (nenhum provedor de IA está conectado): Recebi a sua mensagem “{request}”. Conecte um provedor de modelo em O meu Bragnan <arrow></arrow> Modelos para respostas reais.",
+    "unknownReply": "Esta é a demonstração: ela responde apenas aos pedidos em “Tente perguntar”. Instale o Bragnan no seu próprio servidor para perguntar qualquer coisa."
+  },
+  "sv": {
+    "requests": {
+      "trip": "Vad bör jag förbereda inför resan till Lissabon?",
+      "garden": "Sammanfatta var trädgårdsprojektet står.",
+      "week": "Vilka uppgifter förfaller denna vecka?",
+      "budget": "Vad kommer resan till Lissabon att kosta, beroende på vem som följer med?",
+      "orbits": "Visa mig hur jorden och månen rör sig runt solen."
+    },
+    "plan": {
+      "recall": {
+        "title": "Kom ihåg resan",
+        "about": "Datum, hotell, vem som kommer"
+      },
+      "tasks": {
+        "title": "Kolla uppgifterna",
+        "about": "Vad som redan är planerat"
+      },
+      "first": {
+        "title": "Sätt första saker först",
+        "about": "Vad som inte kan vänta"
+      },
+      "list": {
+        "title": "Gör listan",
+        "about": "Från nu till avresa"
+      }
+    },
+    "budget": {
+      "intro": "Med dessa val kostar det <b>{each}</b> per person. Flytta värdena: allt nedanför följer med.",
+      "people": "Personer",
+      "nights": "Nätter",
+      "hotel": "Hotell",
+      "alfama": "Alfama, gamla stan",
+      "baixa": "Baixa, nära stationen",
+      "total": "Totalt",
+      "each": "Per person",
+      "what": "Vad",
+      "cost": "Kostnad",
+      "trains": "Tågbiljetter",
+      "rooms": "Hotellrum",
+      "meals": "Måltider",
+      "visits": "Museer och spårvagnar",
+      "chart": "Vart pengarna går",
+      "sharing": "Vad varje person betalar, efter gruppstorlek",
+      "question": "Vilket hotell ska jag ha i åtanke?"
+    },
+    "orbits": {
+      "intro": "Här är ett helt år, snabbspolat: tryck på play och dra i scenen för att se den från en annan sida.",
+      "title": "Ett år runt solen",
+      "sun": "Solen",
+      "earth": "Jorden",
+      "moon": "Månen",
+      "scale": "Storlekarna och avstånden är <b>inte skalenliga</b>: med de verkliga skulle jorden vara för liten för att synas."
+    },
+    "offlineReply": "Offline testmodell (ingen AI-leverantör är ansluten): Jag har mottagit ditt meddelande “{request}”. Anslut en modellleverantör i Min Bragnan <arrow></arrow> Modeller för riktiga svar.",
+    "unknownReply": "Detta är demon: den svarar endast på förfrågningar under “Prova att fråga”. Installera Bragnan på din egen server för att fråga den om vad som helst."
+  },
+  "da": {
+    "requests": {
+      "trip": "Hvad skal jeg forberede inden turen til Lissabon?",
+      "garden": "Opsummer, hvor haveprojektet står.",
+      "week": "Hvilke opgaver skal afsluttes denne uge?",
+      "budget": "Hvad vil turen til Lissabon koste, afhængigt af hvem der kommer?",
+      "orbits": "Vis mig, hvordan Jorden og Månen bevæger sig omkring Solen."
+    },
+    "plan": {
+      "recall": {
+        "title": "Husk turen",
+        "about": "Datoer, hotel, hvem der kommer"
+      },
+      "tasks": {
+        "title": "Tjek opgaverne",
+        "about": "Hvad der allerede er planlagt"
+      },
+      "first": {
+        "title": "Sæt de vigtigste ting først",
+        "about": "Hvad der ikke kan vente"
+      },
+      "list": {
+        "title": "Lav listen",
+        "about": "Fra nu til afrejse"
+      }
+    },
+    "budget": {
+      "intro": "Med disse valg koster det <b>{each}</b> per person. Flyt værdierne: alt nedenfor følger med.",
+      "people": "Personer",
+      "nights": "Nætter",
+      "hotel": "Hotel",
+      "alfama": "Alfama, gamle bydel",
+      "baixa": "Baixa, nær stationen",
+      "total": "I alt",
+      "each": "Per person",
+      "what": "Hvad",
+      "cost": "Pris",
+      "trains": "Togbilletter",
+      "rooms": "Hotelværelser",
+      "meals": "Måltider",
+      "visits": "Museer og sporvogne",
+      "chart": "Hvor pengene går",
+      "sharing": "Hvad hver person betaler, efter gruppestørrelse",
+      "question": "Hvilket hotel skal jeg have i tankerne?"
+    },
+    "orbits": {
+      "intro": "Her er et helt år, speedet op: tryk på play, og træk i scenen for at se den fra en anden side.",
+      "title": "Et år omkring Solen",
+      "sun": "Solen",
+      "earth": "Jorden",
+      "moon": "Månen",
+      "scale": "Størrelserne og afstandene er <b>ikke i målestok</b>: med de rigtige ville Jorden være for lille til at blive set."
+    },
+    "offlineReply": "Offline testmodel (ingen AI-udbyder er tilsluttet): Jeg modtog din besked “{request}”. Tilslut en modeludbyder i Min Bragnan <arrow></arrow> Modeller for rigtige svar.",
+    "unknownReply": "Dette er demoen: den svarer kun på forespørgsler under “Prøv at spørge”. Installer Bragnan på din egen server for at spørge om alt."
+  },
+  "nb": {
+    "requests": {
+      "trip": "Hva bør jeg forberede før turen til Lisboa?",
+      "garden": "Oppsummer hvor hageprosjektet står.",
+      "week": "Hvilke oppgaver forfaller denne uken?",
+      "budget": "Hva vil turen til Lisboa koste, avhengig av hvem som kommer?",
+      "orbits": "Vis meg hvordan jorden og månen beveger seg rundt solen."
+    },
+    "plan": {
+      "recall": {
+        "title": "Husk turen",
+        "about": "Datoer, hotell, hvem som kommer"
+      },
+      "tasks": {
+        "title": "Sjekk oppgavene",
+        "about": "Hva som allerede er planlagt"
+      },
+      "first": {
+        "title": "Sett de viktigste tingene først",
+        "about": "Det som ikke kan vente"
+      },
+      "list": {
+        "title": "Lag listen",
+        "about": "Fra nå til avreise"
+      }
+    },
+    "budget": {
+      "intro": "Med disse valgene koster det <b>{each}</b> per person. Flytt på verdiene: alt under følger med.",
+      "people": "Personer",
+      "nights": "Netter",
+      "hotel": "Hotell",
+      "alfama": "Alfama, gamlebyen",
+      "baixa": "Baixa, nær stasjonen",
+      "total": "Totalt",
+      "each": "Per person",
+      "what": "Hva",
+      "cost": "Kostnad",
+      "trains": "Togbilletter",
+      "rooms": "Hotellrom",
+      "meals": "Måltider",
+      "visits": "Museer og trikker",
+      "chart": "Hvor pengene går",
+      "sharing": "Hva hver person betaler, etter gruppestørrelse",
+      "question": "Hvilket hotell bør jeg ha i tankene?"
+    },
+    "orbits": {
+      "intro": "Her er et helt år, i hurtigspoling: trykk på play, og dra scenen for å se den fra en annen side.",
+      "title": "Ett år rundt solen",
+      "sun": "Solen",
+      "earth": "Jorden",
+      "moon": "Månen",
+      "scale": "Størrelsene og avstandene er <b>ikke i målestokk</b>: med de virkelige ville jorden være for liten til å bli sett."
+    },
+    "offlineReply": "Offline testmodell (ingen AI-leverandør er tilkoblet): Jeg mottok meldingen din “{request}”. Koble til en modellleverandør i Min Bragnan <arrow></arrow> Modeller for ekte svar.",
+    "unknownReply": "Dette er demoen: den svarer bare på forespørslene under «Prøv å spørre». Installer Bragnan på din egen server for å spørre den om hva som helst."
+  },
+  "fi": {
+    "requests": {
+      "trip": "Mitä minun pitäisi valmistella ennen Lissabonin matkaa?",
+      "garden": "Tee yhteenveto puutarhaprojektin tilanteesta.",
+      "week": "Mitkä tehtävät erääntyvät tällä viikolla?",
+      "budget": "Paljonko Lissabonin matka maksaa riippuen siitä, kuka tulee?",
+      "orbits": "Näytä minulle, miten Maa ja Kuu liikkuvat Auringon ympäri."
+    },
+    "plan": {
+      "recall": {
+        "title": "Muistele matkaa",
+        "about": "Päivämäärät, hotelli, kuka tulee"
+      },
+      "tasks": {
+        "title": "Tarkista tehtävät",
+        "about": "Mitä on jo suunniteltu"
+      },
+      "first": {
+        "title": "Tärkeysjärjestys",
+        "about": "Mikä ei voi odottaa"
+      },
+      "list": {
+        "title": "Tee lista",
+        "about": "Tästä hetkestä lähtöön"
+      }
+    },
+    "budget": {
+      "intro": "Näillä valinnoilla se maksaa <b>{each}</b> per henkilö. Siirrä arvoja: kaikki alla oleva seuraa.",
+      "people": "Henkilöt",
+      "nights": "Yöt",
+      "hotel": "Hotelli",
+      "alfama": "Alfama, vanhakaupunki",
+      "baixa": "Baixa, lähellä asemaa",
+      "total": "Yhteensä",
+      "each": "Per henkilö",
+      "what": "Mitä",
+      "cost": "Kustannus",
+      "trains": "Junaliput",
+      "rooms": "Hotellihuoneet",
+      "meals": "Ateriat",
+      "visits": "Museot ja raitiovaunut",
+      "chart": "Mihin rahat menevät",
+      "sharing": "Mitä kukin maksaa ryhmäkoon mukaan",
+      "question": "Mikä hotelli kannattaa pitää mielessä?"
+    },
+    "orbits": {
+      "intro": "Tässä on koko vuosi nopeutettuna: paina toistoa ja vedä kohtaus nähdäksesi sen toiselta puolelta.",
+      "title": "Yksi vuosi Auringon ympäri",
+      "sun": "Aurinko",
+      "earth": "Maa",
+      "moon": "Kuu",
+      "scale": "Koot ja etäisyydet <b>eivät ole mittakaavassa</b>: todellisilla mitoilla Maa olisi liian pieni nähtäväksi."
+    },
+    "offlineReply": "Offline-testimalli (yhtään tekoälypalvelua ei ole yhdistetty): Vastaanotettu viestisi “{request}”. Yhdistä mallipalvelu kohdassa Oma Bragnan <arrow></arrow> Mallit saadaksesi oikeita vastauksia.",
+    "unknownReply": "Tämä on demo: se vastaa vain “Kokeile kysyä” -kohdan pyyntöihin. Asenna Bragnan omalle palvelimellesi kysyäksesi siltä mitä tahansa."
+  },
+  "zh": {
+    "requests": {
+      "trip": "去里斯本旅行前我应该准备什么？",
+      "garden": "总结一下花园项目的进展。",
+      "week": "本周有哪些任务到期？",
+      "budget": "去里斯本的旅行要花多少钱，取决于谁来？",
+      "orbits": "演示一下地球和月球如何围绕太阳运动。"
+    },
+    "plan": {
+      "recall": {
+        "title": "回忆旅行",
+        "about": "日期、酒店、同行人员"
+      },
+      "tasks": {
+        "title": "检查任务",
+        "about": "已计划的内容"
+      },
+      "first": {
+        "title": "要事优先",
+        "about": "什么不能等"
+      },
+      "list": {
+        "title": "列清单",
+        "about": "从现在到出发"
+      }
+    },
+    "budget": {
+      "intro": "按照这些选择，每人花费 <b>{each}</b>。调整数值：以下内容会随之变化。",
+      "people": "人数",
+      "nights": "住宿天数",
+      "hotel": "酒店",
+      "alfama": "阿尔法玛，老城区",
+      "baixa": "拜萨，靠近车站",
+      "total": "总计",
+      "each": "每人",
+      "what": "项目",
+      "cost": "费用",
+      "trains": "火车票",
+      "rooms": "酒店房间",
+      "meals": "餐食",
+      "visits": "博物馆和电车",
+      "chart": "钱花在哪里",
+      "sharing": "按团队规模，每人支付多少",
+      "question": "我应该考虑哪家酒店？"
+    },
+    "orbits": {
+      "intro": "这是一整年的加速演示：点击播放，然后拖动场景从另一侧观察。",
+      "title": "绕太阳公转一年",
+      "sun": "太阳",
+      "earth": "地球",
+      "moon": "月球",
+      "scale": "大小和距离<b>未按比例</b>：如果按实际比例，地球将小到无法看见。"
+    },
+    "offlineReply": "离线测试模式（未连接AI提供商）：我已收到您的消息“{request}”。请在“我的 Bragnan <arrow></arrow> 模型”中连接模型提供商以获取真实答案。",
+    "unknownReply": "这是演示版：仅回答“尝试提问”下的请求。请将Bragnan安装到您自己的服务器上以询问任何问题。"
+  },
+  "ja": {
+    "requests": {
+      "trip": "リスボン旅行の前に何を準備すべきですか？",
+      "garden": "ガーデンプロジェクトの現状を要約してください。",
+      "week": "今週期限のタスクはどれですか？",
+      "budget": "誰が来るかによって、リスボン旅行の費用はいくらになりますか？",
+      "orbits": "地球と月が太陽の周りをどのように動くか見せてください。"
+    },
+    "plan": {
+      "recall": {
+        "title": "旅行を思い出す",
+        "about": "日程、ホテル、参加者"
+      },
+      "tasks": {
+        "title": "タスクを確認",
+        "about": "既に計画されていること"
+      },
+      "first": {
+        "title": "優先事項を先に",
+        "about": "待てないもの"
+      },
+      "list": {
+        "title": "リストを作成する",
+        "about": "今から出発まで"
+      }
+    },
+    "budget": {
+      "intro": "これらの選択肢では、1人あたり<b>{each}</b>かかります。値を動かしてみてください：以下のすべてが連動します。",
+      "people": "人数",
+      "nights": "泊数",
+      "hotel": "ホテル",
+      "alfama": "アルファマ、旧市街",
+      "baixa": "バイシャ、駅の近く",
+      "total": "合計",
+      "each": "1人あたり",
+      "what": "項目",
+      "cost": "費用",
+      "trains": "電車の切符",
+      "rooms": "ホテルの部屋",
+      "meals": "食事",
+      "visits": "博物館とトラム",
+      "chart": "お金の使い道",
+      "sharing": "グループの人数別、1人あたりの支払額",
+      "question": "どのホテルを候補にしておきましょうか？"
+    },
+    "orbits": {
+      "intro": "ここに1年分を早送りしました：再生ボタンを押して、シーンをドラッグすると別の角度から見られます。",
+      "title": "太陽の周りの1年",
+      "sun": "太陽",
+      "earth": "地球",
+      "moon": "月",
+      "scale": "大きさと距離は<b>縮尺通りではありません</b>：実際の縮尺では、地球は小さすぎて見えなくなります。"
+    },
+    "offlineReply": "オフラインテストモデル（AIプロバイダーが接続されていません）：メッセージ「{request}」を受信しました。実際の回答を得るには、マイBragnan <arrow></arrow> モデルでモデルプロバイダーを接続してください。",
+    "unknownReply": "これはデモです：「試しに聞く」のリクエストにのみ回答します。何でも質問するには、Bragnanを自分のサーバーにインストールしてください。"
+  },
+  "ko": {
+    "requests": {
+      "trip": "리스본 여행 전에 무엇을 준비해야 하나요?",
+      "garden": "정원 프로젝트의 진행 상황을 요약해 주세요.",
+      "week": "이번 주에 마감인 작업은 무엇인가요?",
+      "budget": "리스본 여행 비용은 누가 오느냐에 따라 얼마일까요?",
+      "orbits": "지구와 달이 태양 주위를 어떻게 움직이는지 보여주세요."
+    },
+    "plan": {
+      "recall": {
+        "title": "여행 기억하기",
+        "about": "날짜, 호텔, 누가 오는지"
+      },
+      "tasks": {
+        "title": "작업 확인",
+        "about": "이미 계획된 것"
+      },
+      "first": {
+        "title": "중요한 일부터 하기",
+        "about": "기다릴 수 없는 것"
+      },
+      "list": {
+        "title": "목록 만들기",
+        "about": "지금부터 출발까지"
+      }
+    },
+    "budget": {
+      "intro": "이 선택으로, 1인당 <b>{each}</b>입니다. 값을 조정하세요: 아래의 모든 것이 따라 변합니다.",
+      "people": "인원",
+      "nights": "박",
+      "hotel": "호텔",
+      "alfama": "알파마, 구시가지",
+      "baixa": "바이샤, 역 근처",
+      "total": "총계",
+      "each": "1인당",
+      "what": "항목",
+      "cost": "비용",
+      "trains": "기차표",
+      "rooms": "호텔 객실",
+      "meals": "식사",
+      "visits": "박물관 및 트램",
+      "chart": "지출 내역",
+      "sharing": "인원수에 따른 1인당 지불 금액",
+      "question": "어느 호텔을 염두에 두어야 할까요?"
+    },
+    "orbits": {
+      "intro": "여기는 1년 전체를 빠르게 재생한 것입니다: 재생을 누르고 장면을 드래그하여 다른 쪽에서 바라보세요.",
+      "title": "태양 주위 1년",
+      "sun": "태양",
+      "earth": "지구",
+      "moon": "달",
+      "scale": "크기와 거리는 <b>실제 축척이 아닙니다</b>: 실제 크기라면 지구가 너무 작아서 보이지 않을 것입니다."
+    },
+    "offlineReply": "오프라인 테스트 모델 (연결된 AI 제공업체 없음): 메시지 “{request}”를 받았습니다. 실제 답변을 받으려면 내 Bragnan <arrow></arrow> 모델에서 모델 제공업체를 연결하세요.",
+    "unknownReply": "이것은 데모입니다: “Try asking” 아래의 요청에만 응답합니다. 무엇이든 물어보려면 자체 서버에 Bragnan을 설치하세요."
+  },
+  "ar": {
+    "requests": {
+      "trip": "ما الذي يجب أن أحضره قبل الرحلة إلى لشبونة؟",
+      "garden": "لخص أين يقف مشروع الحديقة.",
+      "week": "ما هي المهام المستحقة هذا الأسبوع؟",
+      "budget": "كم ستكون تكلفة الرحلة إلى لشبونة، حسب من سيأتي؟",
+      "orbits": "أرني كيف تتحرك الأرض والقمر حول الشمس."
+    },
+    "plan": {
+      "recall": {
+        "title": "تذكر الرحلة",
+        "about": "التواريخ، الفندق، من سيأتي"
+      },
+      "tasks": {
+        "title": "تحقق من المهام",
+        "about": "ما هو مخطط بالفعل"
+      },
+      "first": {
+        "title": "ضع الأهم أولاً",
+        "about": "ما لا يمكن أن ينتظر"
+      },
+      "list": {
+        "title": "أنشئ القائمة",
+        "about": "من الآن حتى المغادرة"
+      }
+    },
+    "budget": {
+      "intro": "مع هذه الخيارات، تبلغ التكلفة <b>{each}</b> لكل شخص. حرك القيم: كل ما يلي يتبع.",
+      "people": "الأشخاص",
+      "nights": "الليالي",
+      "hotel": "الفندق",
+      "alfama": "ألفاما، البلدة القديمة",
+      "baixa": "بايكسا، بالقرب من المحطة",
+      "total": "الإجمالي",
+      "each": "لكل شخص",
+      "what": "البيان",
+      "cost": "التكلفة",
+      "trains": "تذاكر القطار",
+      "rooms": "غرف الفندق",
+      "meals": "الوجبات",
+      "visits": "المتاحف والترام",
+      "chart": "أين تذهب الأموال",
+      "sharing": "ما يدفعه كل شخص، حسب حجم المجموعة",
+      "question": "أي فندق يجب أن أضعه في الحسبان؟"
+    },
+    "orbits": {
+      "intro": "هذه سنة كاملة، تم تسريعها: اضغط على تشغيل، واسحب المشهد لتنظر إليه من جانب آخر.",
+      "title": "سنة واحدة حول الشمس",
+      "sun": "الشمس",
+      "earth": "الأرض",
+      "moon": "القمر",
+      "scale": "الأحجام والمسافات <b>ليست بمقياس حقيقي</b>: مع الأحجام الحقيقية، ستكون الأرض صغيرة جدًا بحيث لا يمكن رؤيتها."
+    },
+    "offlineReply": "نموذج اختبار دون اتصال (لا يوجد موفر ذكاء اصطناعي متصل): تلقيت رسالتك \"{request}\". قم بتوصيل موفر نموذج في Bragnan الخاص بي <arrow></arrow> النماذج للحصول على إجابات حقيقية.",
+    "unknownReply": "هذا هو العرض التوضيحي: يجيب فقط على الطلبات الموجودة ضمن \"حاول أن تسأل\". قم بتثبيت Bragnan على خادمك الخاص لتسأله أي شيء."
+  },
+  "hi": {
+    "requests": {
+      "trip": "लिस्बन की यात्रा से पहले मुझे क्या तैयारी करनी चाहिए?",
+      "garden": "बगीचे की परियोजना कहाँ खड़ी है, इसका सारांश दें।",
+      "week": "इस सप्ताह कौन से कार्य देय हैं?",
+      "budget": "लिस्बन की यात्रा की लागत कितनी होगी, यह इस पर निर्भर करता है कि कौन आता है?",
+      "orbits": "मुझे दिखाएँ कि पृथ्वी और चंद्रमा सूर्य के चारों ओर कैसे घूमते हैं।"
+    },
+    "plan": {
+      "recall": {
+        "title": "यात्रा को याद करें",
+        "about": "तारीखें, होटल, कौन आता है"
+      },
+      "tasks": {
+        "title": "कार्यों की जाँच करें",
+        "about": "पहले से क्या योजना बनाई गई है"
+      },
+      "first": {
+        "title": "पहले प्राथमिकताएँ रखें",
+        "about": "क्या टाला नहीं जा सकता"
+      },
+      "list": {
+        "title": "सूची बनाएं",
+        "about": "अब से प्रस्थान तक"
+      }
+    },
+    "budget": {
+      "intro": "इन विकल्पों के साथ, प्रति व्यक्ति लागत <b>{each}</b> है। मानों को बदलें: नीचे सब कुछ बदल जाएगा।",
+      "people": "लोग",
+      "nights": "रातें",
+      "hotel": "होटल",
+      "alfama": "अल्फामा, पुराना शहर",
+      "baixa": "बैक्सा, स्टेशन के पास",
+      "total": "कुल",
+      "each": "प्रति व्यक्ति",
+      "what": "क्या",
+      "cost": "लागत",
+      "trains": "ट्रेन के टिकट",
+      "rooms": "होटल के कमरे",
+      "meals": "भोजन",
+      "visits": "संग्रहालय और ट्राम",
+      "chart": "पैसा कहाँ जाता है",
+      "sharing": "समूह के आकार के अनुसार प्रति व्यक्ति भुगतान",
+      "question": "कौन सा होटल मुझे ध्यान में रखना चाहिए?"
+    },
+    "orbits": {
+      "intro": "यहाँ एक पूरा वर्ष है, तेज़ किया गया: प्ले दबाएँ, और दृश्य को दूसरी ओर से देखने के लिए खींचें।",
+      "title": "सूर्य के चारों ओर एक वर्ष",
+      "sun": "सूर्य",
+      "earth": "पृथ्वी",
+      "moon": "चंद्रमा",
+      "scale": "आकार और दूरियाँ <b>पैमाने पर नहीं</b> हैं: वास्तविक आकारों और दूरियों के साथ, पृथ्वी देखने में बहुत छोटी होगी।"
+    },
+    "offlineReply": "ऑफ़लाइन परीक्षण मॉडल (कोई AI प्रदाता कनेक्ट नहीं है): मुझे आपका संदेश “{request}” प्राप्त हुआ। वास्तविक उत्तरों के लिए मेरा Bragnan <arrow></arrow> मॉडल में एक मॉडल प्रदाता कनेक्ट करें।",
+    "unknownReply": "यह डेमो है: यह केवल “Try asking” के अंतर्गत अनुरोधों का उत्तर देता है। कुछ भी पूछने के लिए अपने स्वयं के सर्वर पर Bragnan इंस्टॉल करें।"
+  },
+  "az": {
+    "requests": {
+      "trip": "Lissabon səfərindən əvvəl nə hazırlamalıyam?",
+      "garden": "Bağ layihəsinin harada olduğunu xülasə et.",
+      "week": "Bu həftə hansı tapşırıqlar vaxtıdır?",
+      "budget": "Lissabon səfərinin qiyməti kimin gəldiyinə görə nə qədər olacaq?",
+      "orbits": "Mənə Yerin və Ayın Günəş ətrafında necə hərəkət etdiyini göstər."
+    },
+    "plan": {
+      "recall": {
+        "title": "Səfəri xatırla",
+        "about": "Tarixlər, otel, kim gəlir"
+      },
+      "tasks": {
+        "title": "Tapşırıqları yoxla",
+        "about": "Artıq nə planlaşdırılıb"
+      },
+      "first": {
+        "title": "Əvvəlcə əsas şeyləri et",
+        "about": "Nəyi gözləmək olmaz"
+      },
+      "list": {
+        "title": "Siyahı hazırla",
+        "about": "İndidən yola çıxana qədər"
+      }
+    },
+    "budget": {
+      "intro": "Bu seçimlərlə, hərəyə <b>{each}</b> başa gəlir. Dəyərləri dəyişdirin: aşağıdakı hər şey dəyişir.",
+      "people": "İnsanlar",
+      "nights": "Gecələr",
+      "hotel": "Otel",
+      "alfama": "Alfama, köhnə şəhər",
+      "baixa": "Baixa, stansiyanın yaxınlığında",
+      "total": "Ümumilikdə",
+      "each": "Hər şəxs",
+      "what": "Nə",
+      "cost": "Qiymət",
+      "trains": "Qatar biletləri",
+      "rooms": "Otel otaqları",
+      "meals": "Yeməklər",
+      "visits": "Muzeylər və tramvaylar",
+      "chart": "Pulun hara getdiyi",
+      "sharing": "Hər şəxsin nə qədər ödədiyi, qrup ölçüsünə görə",
+      "question": "Hansı oteli yadımda saxlamalıyam?"
+    },
+    "orbits": {
+      "intro": "Budur, sürətləndirilmiş bir il: oynat düyməsinə basın və səhnəni başqa tərəfdən görmək üçün sürükləyin.",
+      "title": "Günəş ətrafında bir il",
+      "sun": "Günəş",
+      "earth": "Yer",
+      "moon": "Ay",
+      "scale": "Ölçülər və məsafələr <b>miqyaslı deyil</b>: real olanlarla, Yer görünməyəcək qədər kiçik olardı."
+    },
+    "offlineReply": "Oflayn test modeli (heç bir AI provayder qoşulmayıb): “{request}” mesajınızı aldım. Həqiqi cavablar üçün Bragnanımda <arrow></arrow> Modellər bölməsində bir model provayderi qoşun.",
+    "unknownReply": "Bu demodur: o yalnız “Sual verməyə çalış” altındakı sorğulara cavab verir. Hər şeyi soruşmaq üçün Bragnanı öz serverinizə quraşdırın."
+  },
+  "hy": {
+    "requests": {
+      "trip": "Ի՞նչ պետք է պատրաստեմ Լիսաբոն ուղևորությունից առաջ:",
+      "garden": "Ամփոփեք, թե որտեղ է գտնվում այգու նախագիծը:",
+      "week": "Ո՞ր առաջադրանքներն են վերջնաժամկետ ունեն այս շաբաթ:",
+      "budget": "Որքա՞ն կարժենա ուղևորությունը Լիսաբոն՝ կախված նրանից, թե ով է գալիս:",
+      "orbits": "Ցույց տվեք ինձ, թե ինչպես են Երկիրը և Լուսինը պտտվում Արեգակի շուրջը:"
+    },
+    "plan": {
+      "recall": {
+        "title": "Հիշել ուղևորությունը",
+        "about": "Ամսաթվեր, հյուրանոց, ով է գալիս"
+      },
+      "tasks": {
+        "title": "Ստուգել առաջադրանքները",
+        "about": "Ինչ է արդեն պլանավորված"
+      },
+      "first": {
+        "title": "Առաջին հերթին դնել առաջինը",
+        "about": "Ինչը չի կարող սպասել"
+      },
+      "list": {
+        "title": "Կազմել ցուցակը",
+        "about": "Այս պահից մինչև մեկնումը"
+      }
+    },
+    "budget": {
+      "intro": "Այս ընտրություններով յուրաքանչյուրի համար արժե <b>{each}</b>։ Տեղափոխեք արժեքները. ամեն ինչ ներքևում հետևում է:",
+      "people": "Մարդիկ",
+      "nights": "Գիշերներ",
+      "hotel": "Հյուրանոց",
+      "alfama": "Ալֆամա, հին քաղաք",
+      "baixa": "Բայշա, կայարանի մոտ",
+      "total": "Ընդհանուր",
+      "each": "Յուրաքանչյուր անձ",
+      "what": "Ինչ",
+      "cost": "Արժեք",
+      "trains": "Գնացքի տոմսեր",
+      "rooms": "Հյուրանոցի սենյակներ",
+      "meals": "Սնունդ",
+      "visits": "Թանգարաններ և տրամվայներ",
+      "chart": "Որտեղ են գնում գումարները",
+      "sharing": "Ինչ է վճարում յուրաքանչյուր անձ՝ ըստ խմբի չափի",
+      "question": "Ո՞ր հյուրանոցը պետք է հիշեմ:"
+    },
+    "orbits": {
+      "intro": "Ահա մի ամբողջ տարի, արագացված՝ սեղմեք play, և քաշեք տեսարանը՝ այն մյուս կողմից դիտելու համար:",
+      "title": "Մեկ տարի Արեգակի շուրջ",
+      "sun": "Արեգակ",
+      "earth": "Երկիր",
+      "moon": "Լուսին",
+      "scale": "Չափերը և հեռավորությունները <b>մասշտաբային չեն</b>. իրականների դեպքում Երկիրը չափազանց փոքր կլիներ տեսանելի լինելու համար:"
+    },
+    "offlineReply": "Անցանց թեստային մոդել (ոչ մի AI մատակարար միացված չէ). Ես ստացել եմ ձեր հաղորդագրությունը “{request}”. Միացրեք մոդելի մատակարար Իմ Bragnan-ում <arrow></arrow> Մոդելներ իրական պատասխանների համար:",
+    "unknownReply": "Սա դեմոն է. այն պատասխանում է միայն «Փորձեք հարցնել» բաժնի հարցումներին: Տեղադրեք Bragnan-ը ձեր սեփական սերվերում՝ ամեն ինչ հարցնելու համար:"
+  },
+  "ka": {
+    "requests": {
+      "trip": "რა უნდა მოვამზადო ლისაბონში მოგზაურობამდე?",
+      "garden": "შეაჯამე, სად დგას ბაღის პროექტი.",
+      "week": "რომელი დავალებებია ვადამდელი ამ კვირაში?",
+      "budget": "რა დაჯდება ლისაბონში მოგზაურობა, იმის მიხედვით, თუ ვინ მოვა?",
+      "orbits": "მაჩვენეთ, როგორ მოძრაობენ დედამიწა და მთვარე მზის გარშემო."
+    },
+    "plan": {
+      "recall": {
+        "title": "გაიხსენე მოგზაურობა",
+        "about": "თარიღები, სასტუმრო, ვინ მოდის"
+      },
+      "tasks": {
+        "title": "შეამოწმე დავალებები",
+        "about": "რა არის უკვე დაგეგმილი"
+      },
+      "first": {
+        "title": "პირველ რიგში მთავარი",
+        "about": "რა არ უნდა გადაიდოს"
+      },
+      "list": {
+        "title": "შექმენი სია",
+        "about": "ახლიდან გამგზავრებამდე"
+      }
+    },
+    "budget": {
+      "intro": "ამ არჩევანით, თითოეულს უჯდება <b>{each}</b>. გადაიტანეთ მნიშვნელობები: ყველაფერი ქვემოთ მოყვება.",
+      "people": "ადამიანები",
+      "nights": "ღამეები",
+      "hotel": "სასტუმრო",
+      "alfama": "ალფამა, ძველი ქალაქი",
+      "baixa": "ბაიშა, სადგურთან ახლოს",
+      "total": "სულ",
+      "each": "თითოეული ადამიანი",
+      "what": "რა",
+      "cost": "ღირებულება",
+      "trains": "მატარებლის ბილეთები",
+      "rooms": "სასტუმროს ოთახები",
+      "meals": "კვება",
+      "visits": "მუზეუმები და ტრამვაი",
+      "chart": "სად იხარჯება ფული",
+      "sharing": "რას იხდის თითოეული ადამიანი, ჯგუფის ზომის მიხედვით",
+      "question": "რომელი სასტუმრო უნდა გავითვალისწინო?"
+    },
+    "orbits": {
+      "intro": "აი, მთელი წელი, დაჩქარებული: დააჭირეთ დაკვრას და გადაათრიეთ სცენა, რომ სხვა მხრიდან შეხედოთ.",
+      "title": "ერთი წელი მზის გარშემო",
+      "sun": "მზე",
+      "earth": "დედამიწა",
+      "moon": "მთვარე",
+      "scale": "ზომები და მანძილები <b>არ არის მასშტაბური</b>: რეალურით, დედამიწა ძალიან პატარა იქნებოდა დასანახად."
+    },
+    "offlineReply": "ხაზგარეშე ტესტ მოდელი (AI პროვაიდერი არ არის დაკავშირებული): მე მივიღე თქვენი შეტყობინება “{request}”. დააკავშირეთ მოდელის პროვაიდერი ჩემს Bragnan-ში <arrow></arrow> მოდელები რეალური პასუხებისთვის.",
+    "unknownReply": "ეს არის დემო: ის პასუხობს მხოლოდ მოთხოვნებს “Try asking”-ის ქვეშ. დააინსტალირეთ Bragnan საკუთარ სერვერზე, რომ ჰკითხოთ მას ყველაფერი."
+  },
+  "tr": {
+    "requests": {
+      "trip": "Lizbon gezisinden önce ne hazırlamalıyım?",
+      "garden": "Bahçe projesinin durumunu özetleyin.",
+      "week": "Bu hafta hangi görevlerin süresi doluyor?",
+      "budget": "Kimin geldiğine bağlı olarak Lizbon gezisi ne kadara mal olur?",
+      "orbits": "Dünya ve Ay'ın Güneş etrafında nasıl döndüğünü bana gösterin."
+    },
+    "plan": {
+      "recall": {
+        "title": "Geziyi hatırla",
+        "about": "Tarihler, otel, kimler geliyor"
+      },
+      "tasks": {
+        "title": "Görevleri kontrol et",
+        "about": "Zaten planlanmış olanlar"
+      },
+      "first": {
+        "title": "Öncelikli işleri önce yap",
+        "about": "Acele edilmesi gereken"
+      },
+      "list": {
+        "title": "Listeyi oluştur",
+        "about": "Şimdiden kalkışa kadar"
+      }
+    },
+    "budget": {
+      "intro": "Bu seçimlerle, kişi başı <b>{each}</b> tutar. Değerleri hareket ettirin: aşağıdaki her şey buna göre değişir.",
+      "people": "Kişi sayısı",
+      "nights": "Gece sayısı",
+      "hotel": "Otel",
+      "alfama": "Alfama, eski şehir",
+      "baixa": "Baixa, istasyona yakın",
+      "total": "Toplam",
+      "each": "Kişi başı",
+      "what": "Ne",
+      "cost": "Maliyet",
+      "trains": "Tren biletleri",
+      "rooms": "Otel odaları",
+      "meals": "Yemekler",
+      "visits": "Müzeler ve tramvaylar",
+      "chart": "Paranın gittiği yerler",
+      "sharing": "Grup büyüklüğüne göre kişi başı ödeme",
+      "question": "Hangi oteli aklımda tutmalıyım?"
+    },
+    "orbits": {
+      "intro": "Burada hızlandırılmış bir yıl var: oynat'a basın ve sahneyi başka bir açıdan görmek için sürükleyin.",
+      "title": "Güneş etrafında bir yıl",
+      "sun": "Güneş",
+      "earth": "Dünya",
+      "moon": "Ay",
+      "scale": "Boyutlar ve mesafeler <b>ölçekli değildir</b>: gerçek olanlarla Dünya görülemeyecek kadar küçük olurdu."
+    },
+    "offlineReply": "Çevrimdışı test modeli (hiçbir AI sağlayıcısı bağlı değil): Mesajınızı aldım “{request}”. Gerçek cevaplar için Bragnan'ım <arrow></arrow> Modeller'de bir model sağlayıcısı bağlayın.",
+    "unknownReply": "Bu demodur: yalnızca “Sormayı dene” altındaki isteklere yanıt verir. Her şeyi sormak için Bragnan'ı kendi sunucunuza kurun."
+  },
+  "ru": {
+    "requests": {
+      "trip": "Что мне подготовить перед поездкой в Лиссабон?",
+      "garden": "Подведите итоги по проекту сада.",
+      "week": "Какие задачи нужно выполнить на этой неделе?",
+      "budget": "Сколько будет стоить поездка в Лиссабон, в зависимости от того, кто приедет?",
+      "orbits": "Покажите, как Земля и Луна движутся вокруг Солнца."
+    },
+    "plan": {
+      "recall": {
+        "title": "Вспомнить поездку",
+        "about": "Даты, отель, кто едет"
+      },
+      "tasks": {
+        "title": "Проверить задачи",
+        "about": "Что уже запланировано"
+      },
+      "first": {
+        "title": "Сначала главное",
+        "about": "Что не может ждать"
+      },
+      "list": {
+        "title": "Составьте список",
+        "about": "От сейчас до отъезда"
+      }
+    },
+    "budget": {
+      "intro": "При таком выборе это стоит <b>{each}</b> на каждого. Измените значения: всё ниже обновится.",
+      "people": "Люди",
+      "nights": "Ночи",
+      "hotel": "Отель",
+      "alfama": "Алфама, старый город",
+      "baixa": "Байша, рядом с вокзалом",
+      "total": "Итого",
+      "each": "На каждого",
+      "what": "Что",
+      "cost": "Стоимость",
+      "trains": "Билеты на поезд",
+      "rooms": "Номера",
+      "meals": "Питание",
+      "visits": "Музеи и трамваи",
+      "chart": "Куда уходят деньги",
+      "sharing": "Сколько платит каждый в зависимости от размера группы",
+      "question": "Какой отель мне иметь в виду?"
+    },
+    "orbits": {
+      "intro": "Вот целый год, ускоренный: нажмите «воспроизвести» и перетащите сцену, чтобы посмотреть на неё с другой стороны.",
+      "title": "Один год вокруг Солнца",
+      "sun": "Солнце",
+      "earth": "Земля",
+      "moon": "Луна",
+      "scale": "Размеры и расстояния <b>не в масштабе</b>: в реальности Земля была бы слишком мала, чтобы её увидеть."
+    },
+    "offlineReply": "Офлайн тестовая модель (не подключен AI-провайдер): Я получил ваше сообщение «{request}». Подключите провайдера модели в разделе «Мой Bragnan» <arrow></arrow> Модели для реальных ответов.",
+    "unknownReply": "Это демо: оно отвечает только на запросы из раздела «Попробуйте спросить». Установите Bragnan на свой сервер, чтобы задавать ему любые вопросы."
+  },
+  "uk": {
+    "requests": {
+      "trip": "Що мені підготувати перед поїздкою до Лісабона?",
+      "garden": "Підсумуйте, на якому етапі проект саду.",
+      "week": "Які завдання потрібно виконати цього тижня?",
+      "budget": "Скільки коштуватиме поїздка до Лісабона, залежно від того, хто їде?",
+      "orbits": "Покажи, як Земля та Місяць рухаються навколо Сонця."
+    },
+    "plan": {
+      "recall": {
+        "title": "Згадати поїздку",
+        "about": "Дати, готель, хто приїжджає"
+      },
+      "tasks": {
+        "title": "Перевірити завдання",
+        "about": "Що вже заплановано"
+      },
+      "first": {
+        "title": "Спочатку головне",
+        "about": "Що не може чекати"
+      },
+      "list": {
+        "title": "Склади список",
+        "about": "Від сьогодні до виїзду"
+      }
+    },
+    "budget": {
+      "intro": "З такими виборами це коштує <b>{each}</b> на кожного. Змінюйте значення: все нижче оновлюється.",
+      "people": "Люди",
+      "nights": "Ночі",
+      "hotel": "Готель",
+      "alfama": "Алфама, старе місто",
+      "baixa": "Байша, біля вокзалу",
+      "total": "Загалом",
+      "each": "На кожного",
+      "what": "Що",
+      "cost": "Вартість",
+      "trains": "Квитки на потяг",
+      "rooms": "Готельні номери",
+      "meals": "Харчування",
+      "visits": "Музеї та трамваї",
+      "chart": "Куди йдуть гроші",
+      "sharing": "Скільки платить кожен, залежно від розміру групи",
+      "question": "Який готель мені мати на увазі?"
+    },
+    "orbits": {
+      "intro": "Ось цілий рік, прискорений: натисніть «відтворити» та перетягніть сцену, щоб подивитися з іншого боку.",
+      "title": "Один рік навколо Сонця",
+      "sun": "Сонце",
+      "earth": "Земля",
+      "moon": "Місяць",
+      "scale": "Розміри та відстані <b>не в масштабі</b>: у реальному масштабі Земля була б надто маленькою, щоб її можна було побачити."
+    },
+    "offlineReply": "Офлайн-тестова модель (не підключено жодного AI-постачальника): я отримав ваше повідомлення “{request}”. Підключіть постачальника моделей у розділі «Мій Bragnan» <arrow></arrow> Моделі, щоб отримувати реальні відповіді.",
+    "unknownReply": "Це демо: воно відповідає лише на запити з розділу «Спробуйте запитати». Встановіть Bragnan на власному сервері, щоб питати його про що завгодно."
+  }
+}

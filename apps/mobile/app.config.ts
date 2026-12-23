@@ -1,9 +1,10 @@
 import type { ExpoConfig } from "expo/config";
+import * as recording from "./recording";
 
 // Builds that want remote notifications set their own Expo project (EAS) and app identifiers:
 // nothing here points at a hosted service by default.
 const projectId = process.env.BRAGNAN_EAS_PROJECT_ID;
-const bundle = process.env.BRAGNAN_APP_ID ?? "org.bragnan.app";
+const bundle = process.env.BRAGNAN_APP_ID ?? "com.bragnan.app";
 
 /** Why the app asks, as the phone says it. */
 const CAMERA = "Scan the pairing code of your Bragnan instance, and take pictures to send to your assistant.";
@@ -20,8 +21,12 @@ const config: ExpoConfig = {
   icon: "./assets/icon.png",
   ios: {
     bundleIdentifier: bundle,
-    supportsTablet: true,
+    // An iPad runs the app as an iPhone does. Its own layout comes first, then this: the App Store asks
+    // for pictures of what an app says it supports.
+    supportsTablet: false,
     infoPlist: {
+      // HTTPS, and the check of the instance's signature: nothing to declare at each upload.
+      ITSAppUsesNonExemptEncryption: false,
       NSCameraUsageDescription: CAMERA,
       NSMicrophoneUsageDescription: MICROPHONE,
     },
@@ -63,7 +68,11 @@ const config: ExpoConfig = {
     ["expo-notifications", { icon: "./assets/notification-icon.png", color: "#5b3dff" }],
   ],
   experiments: { typedRoutes: false },
-  extra: projectId ? { eas: { projectId } } : {},
+  // Whether there is a demo to try (src/demo).
+  extra: {
+    demo: recording.there,
+    ...(projectId && { eas: { projectId } }),
+  },
 };
 
 export default config;

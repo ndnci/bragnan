@@ -151,6 +151,8 @@ start_emulator() {
 }
 
 metro() { # options of the development server
+  # What the demo of the app answers from; without a network, the app is there less the demo.
+  pnpm --silent --filter @bragnan/mobile recording
   # Two workers are enough for one app, and leave room for the emulator beside make dev.
   export BRAGNAN_GUARD_MEMORY_MB="${BRAGNAN_GUARD_MEMORY_MB:-1536}"
   exec scripts/guard.sh run --alongside --name metro -- \

@@ -5,6 +5,7 @@ import * as ImagePicker from "expo-image-picker";
 import { Platform } from "react-native";
 import type { Session } from "@bragnan/client";
 import type { FileLike } from "@bragnan/client/draft";
+import { isDemo } from "./demo";
 import { ApiError, type Problem, type Schemas } from "@bragnan/sdk";
 
 /** A copy of what was picked, in the app's cache, until it is sent or taken away. */
@@ -102,7 +103,15 @@ export async function uploadFile(
 ): Promise<Schemas["FileEntry"]> {
   const q = new URLSearchParams({ name: file.name });
   if (folder) q.set("folder_id", folder);
-  const r = await new File(file.uri).upload(`${session.instance.url}/api/v1/files/upload?${q.toString()}`, {
+  const url = `${session.instance.url}/api/v1/files/upload?${q.toString()}`;
+  if (isDemo(session)) {
+    // Its file stays on the phone: the demo says what it takes.
+    const r = await session.fetch(url, { method: "POST" });
+    const said = (await r.json()) as unknown;
+    if (!r.ok) throw new ApiError(r.status, said as Partial<Problem>);
+    return said as Schemas["FileEntry"];
+  }
+  const r = await new File(file.uri).upload(url, {
     headers: {
       authorization: `Bearer ${await session.accessToken()}`,
       "content-type": "application/octet-stream",

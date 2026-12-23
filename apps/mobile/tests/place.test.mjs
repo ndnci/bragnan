@@ -14,19 +14,20 @@ const bottom = (b) => b.top + b.height;
 
 for (const [name, screen] of Object.entries(phones))
   test(`places on a phone: ${name}`, () => {
-    for (const [talking, projecting] of [
+    for (const [talking, projecting, offering] of [
       [false, false],
+      [false, false, true],
       [true, false],
       [true, true],
     ]) {
-      const { orb, hologram, words } = placesOf(screen, talking, projecting);
+      const { orb, hologram, words } = placesOf(screen, talking, projecting, offering);
       for (const box of [orb, hologram].filter(Boolean)) {
         assert.ok(box.left >= 0 && box.left + box.width <= screen.width, "within the sides");
         assert.ok(box.top >= screen.top, "under the clock");
       }
       if (hologram) assert.ok(bottom(hologram) <= orb.top, "the hologram is above the sphere");
       assert.ok(words >= bottom(orb), "the words are under the sphere");
-      if (talking) assert.ok(words < screen.height - screen.composer, "the words have room");
+      if (talking || offering) assert.ok(words < screen.height - screen.composer, "the words have room");
     }
   });
 

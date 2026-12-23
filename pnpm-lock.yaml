@@ -65,6 +65,9 @@ importers:
       '@bragnan/client':
         specifier: workspace:*
         version: link:../../packages/client
+      '@bragnan/demo':
+        specifier: workspace:*
+        version: link:../../packages/demo
       '@bragnan/i18n':
         specifier: workspace:*
         version: link:../../packages/i18n
@@ -374,9 +377,18 @@ importers:
 
   packages/demo:
     devDependencies:
+      '@bragnan/client':
+        specifier: workspace:*
+        version: link:../client
+      '@bragnan/i18n':
+        specifier: workspace:*
+        version: link:../i18n
       '@bragnan/sdk':
         specifier: workspace:*
         version: link:../sdk
+      '@types/node':
+        specifier: 26.6.12
+        version: 26.6.12
       typescript:
         specifier: 6.0.3
         version: 6.0.3

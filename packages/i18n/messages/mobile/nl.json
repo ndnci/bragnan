@@ -7,7 +7,8 @@
     "error": "Er is iets misgegaan.",
     "role": "Jouw rol op deze instantie staat dit niet toe. Vraag iemand die daar mensen beheert.",
     "offline": "Kan {host} niet bereiken. Controleer je verbinding.",
-    "done": "Gereed"
+    "done": "Gereed",
+    "leaveDemo": "Demo verlaten"
   },
   "connect": {
     "title": "Koppel deze telefoon",
@@ -17,6 +18,8 @@
     "paste": "Plak een koppelingslink",
     "pasteLabel": "Koppelingslink",
     "manual": "Typ het adres en de code",
+    "demo": "Demo proberen",
+    "demoHint": "Nog geen Bragnan? Kijk rond met verzonnen gegevens, zonder server.",
     "url": "Instantieadres",
     "code": "Koppelingscode",
     "check": "Controleer de instantie",

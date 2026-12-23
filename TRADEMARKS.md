@@ -21,6 +21,9 @@ forks: forking, modifying and hosting Bragnan are what the license is for.
 - A fork with changes in behaviour, security or data handling that you distribute to others must
   use another name and logo, so people can tell which project they are trusting. Saying "based on
   Bragnan" is welcome.
+- The same goes for a phone app you build from this repository and give to others, in a store or not, once you changed
+  how it behaves: another name, icon and identifier (`BRAGNAN_APP_ID`). A build for yourself or your own organization
+  can stay as it is.
 - Do not use the name or logo in a product, company, domain or account name in a way that suggests
   you are the Bragnan project.
 

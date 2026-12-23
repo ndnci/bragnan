@@ -5,6 +5,7 @@ import { locales } from "./index";
 
 const messages = join(__dirname, "..", "messages");
 const file = join(messages, "shared", "mobile.json");
+const demoFile = join(messages, "shared", "mobile-demo.json");
 
 type Texts = Record<string, unknown>;
 
@@ -22,6 +23,8 @@ interface Web {
   voice: Texts & { modes: Texts };
   presence: { state: Record<string, string>; speech: { approvals: string } };
   hologram: { label: string };
+  demo: Texts;
+  errors: { demo: string };
   guide: Record<"next" | "back" | "done" | "leave" | "progress", string> & {
     tour: Record<"sphere" | "inbox" | "composer", { title: string; body: string }>;
   };
@@ -51,6 +54,7 @@ function shared() {
           presence: { state: web.presence.state, approvals: web.presence.speech.approvals },
           hologram: web.hologram.label,
           steered: web.run.steered,
+          demo: { ...only(web.demo, "notice tryAsking"), refused: web.errors.demo },
           run: {
             ...only(web.run, "pause resume paused pauseRequested stopping thinking"),
             ...only(web.run.say, "queued doing answering concluding"),
@@ -98,12 +102,26 @@ function shared() {
   );
 }
 
+/** What the demo says in each language, loaded by the phone app when somebody opens it (ADR-0129). */
+function sharedDemo() {
+  return Object.fromEntries(
+    locales.map((locale) => {
+      const web = JSON.parse(readFileSync(join(messages, `${locale}.json`), "utf8")) as Web;
+      return [locale, only(web.demo, "requests plan budget orbits offlineReply unknownReply")];
+    }),
+  );
+}
+
 // After a change to one of these texts: pnpm --filter @bragnan/i18n shared:write
 it("the phone app has the same texts as the web app", () => {
-  const now = shared();
-  if (process.env.WRITE_SHARED) {
-    mkdirSync(join(messages, "shared"), { recursive: true });
-    writeFileSync(file, `${JSON.stringify(now, null, 2)}\n`);
+  for (const [path, now] of [
+    [file, shared()],
+    [demoFile, sharedDemo()],
+  ] as const) {
+    if (process.env.WRITE_SHARED) {
+      mkdirSync(join(messages, "shared"), { recursive: true });
+      writeFileSync(path, `${JSON.stringify(now, null, 2)}\n`);
+    }
+    expect(JSON.parse(readFileSync(path, "utf8"))).toEqual(now);
   }
-  expect(JSON.parse(readFileSync(file, "utf8"))).toEqual(now);
 });

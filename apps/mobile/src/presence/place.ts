@@ -34,13 +34,14 @@ const roomOf = (s: Screen) => Math.max(0, s.height - s.top - s.composer);
 /** Whether there is only room for the sphere, as above an open keyboard: nothing is projected. */
 export const isTight = (s: Screen) => roomOf(s) < TIGHT;
 
-export function placesOf(s: Screen, talking: boolean, projecting: boolean): Places {
+/** `offering`: more than a greeting is under the sphere at rest, which leaves it the room. */
+export function placesOf(s: Screen, talking: boolean, projecting: boolean, offering = false): Places {
   const middle = s.width / 2;
   const room = roomOf(s);
   if (!talking) {
-    const size = Math.max(72, Math.min(s.width * 0.62, room * 0.48, 340));
+    const size = Math.max(72, Math.min(s.width * 0.62, room * (offering ? 0.28 : 0.48), 340));
     // A little above the middle: the greeting is under it.
-    const top = s.top + Math.max(8, (room - size) * 0.42);
+    const top = s.top + Math.max(8, (room - size) * (offering ? 0.04 : 0.42));
     return { orb: square(middle, top, size), hologram: null, words: top + size + Math.min(32, room * 0.05) };
   }
   if (!projecting || isTight(s)) {

@@ -7,7 +7,8 @@
     "error": "Algo correu mal.",
     "role": "A sua função nesta instância não permite isso. Pergunte a alguém que gere pessoas lá.",
     "offline": "Não é possível contactar {host}. Verifique a sua ligação.",
-    "done": "Concluído"
+    "done": "Concluído",
+    "leaveDemo": "Sair da demonstração"
   },
   "connect": {
     "title": "Emparelhar este telemóvel",
@@ -17,6 +18,8 @@
     "paste": "Colar uma ligação de emparelhamento",
     "pasteLabel": "Ligação de emparelhamento",
     "manual": "Escreva o endereço e o código",
+    "demo": "Experimentar a demonstração",
+    "demoHint": "Ainda não tem o Bragnan? Dê uma vista de olhos com dados fictícios, sem servidor.",
     "url": "Endereço da instância",
     "code": "Código de emparelhamento",
     "check": "Verificar a instância",

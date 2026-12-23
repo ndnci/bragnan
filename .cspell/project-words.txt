@@ -210,6 +210,7 @@ gnupg
 googlemail
 googleusercontent
 GRACETIME
+gradlew
 grapharea
 greppable
 gsub
@@ -251,6 +252,7 @@ ionos
 IONOS
 iorigin
 ipath
+iphonesimulator
 isready
 italiaonline
 iurl
@@ -604,6 +606,7 @@ wordprocessingml
 xact
 xcdn
 xclippy
+xcworkspace
 xinfo
 xmat
 xoauth

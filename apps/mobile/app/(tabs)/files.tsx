@@ -4,13 +4,13 @@ import { RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "use-intl";
 import { useRouter } from "expo-router";
-import { refusedByRole } from "@bragnan/client";
 import { isEditable, MAX_EDIT_BYTES } from "@bragnan/client/edit";
 import { inUnit } from "@bragnan/client/measure";
 import { unwrap } from "@bragnan/sdk";
 import { forget, pickFiles, uploadFile } from "@/attach";
 import { openFile } from "@/native";
 import { useApi, useApp } from "@/state";
+import { useFailure } from "@/ui/failure";
 import { Icon } from "@/ui/icons";
 import { Button, Note, Row } from "@/ui/kit";
 import { SkeletonRows } from "@/ui/Skeleton";
@@ -24,6 +24,7 @@ interface Place {
 export default function Files() {
   const t = useTranslations("files");
   const tc = useTranslations("common");
+  const failure = useFailure();
   const format = useFormatter();
   const theme = useTheme();
   const api = useApi();
@@ -52,12 +53,12 @@ export default function Files() {
       if (name) setNote({ text: t("uploaded", { name }), tone: "ok" });
     },
     onSettled: refresh,
-    onError: (e) => setNote({ text: tc(refusedByRole(e) ? "role" : "error"), tone: "danger" }),
+    onError: (e) => setNote({ text: failure(e), tone: "danger" }),
   });
   const open = useMutation({
     mutationFn: (f: { id: string; name: string }) =>
       session ? openFile(session, f.id, f.name) : Promise.resolve(),
-    onError: (e) => setNote({ text: tc(refusedByRole(e) ? "role" : "error"), tone: "danger" }),
+    onError: (e) => setNote({ text: failure(e), tone: "danger" }),
   });
   const folders = listing.data?.folders ?? [];
   const files = listing.data?.files ?? [];

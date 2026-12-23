@@ -10,6 +10,7 @@ import { disablePush, enablePush, type PushState } from "@/native";
 import { choose, useChoices } from "@/phone";
 import { useApi, useApp } from "@/state";
 import { goGuide } from "@/ui/guideSteps";
+import { useLeaveDemo } from "@/ui/Demo";
 import { Button, Card, Label, Note, Row, Screen, Title, Toggle } from "@/ui/kit";
 import { useTheme } from "@/ui/theme";
 import { VoiceSettings } from "@/ui/VoiceSettings";
@@ -17,12 +18,14 @@ import { VoiceSettings } from "@/ui/VoiceSettings";
 export default function Settings() {
   const t = useTranslations("settings");
   const tc = useTranslations("common");
+  const tDemo = useTranslations("shared.demo");
   const theme = useTheme();
   const router = useRouter();
   const api = useApi();
   const app = useApp();
   const choices = useChoices();
-  const { instance, instances, session } = app;
+  const { instance, instances, session, demo } = app;
+  const leaveDemo = useLeaveDemo();
   const [push, setPush] = useState<PushState>();
 
   const channels = useQuery({
@@ -61,6 +64,12 @@ export default function Settings() {
     <Screen>
       <Stack.Screen options={{ title: t("title") }} />
 
+      {demo && (
+        <Card>
+          <Note>{tDemo("notice")}</Note>
+          <Button label={tc("leaveDemo")} onPress={leaveDemo} />
+        </Card>
+      )}
       <Title>{t("instances")}</Title>
       {instances.map((i) => (
         <Card key={i.id}>
@@ -99,8 +108,8 @@ export default function Settings() {
       />
 
       <Title>{t("notifications")}</Title>
-      {channels.data && !mobilePush ? (
-        <Note>{t("pushUnavailable")}</Note>
+      {demo || (channels.data && !mobilePush) ? (
+        <Note>{demo ? tDemo("refused") : t("pushUnavailable")}</Note>
       ) : (
         <>
           <Row>
