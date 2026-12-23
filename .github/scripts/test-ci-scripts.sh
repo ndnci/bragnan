@@ -1,6 +1,7 @@
 #!/bin/sh
 # Tests of what-runs.sh, branch-health.sh and wait-for-ci.sh: which jobs a pull request runs, what follows a
-# full run, and when a commit may be published (ADR-0131). Run by ci.yml. It needs jq.
+# full run, and when a commit may be published (ADR-0131); and of rust-test-part.sh, which shares the Rust
+# tests between the parts of their job. Run by ci.yml. It needs jq.
 #
 #   sh .github/scripts/test-ci-scripts.sh
 set -eu
@@ -103,6 +104,24 @@ verdict "the newest full run counts" \
   "$(run push completed '"failure"' 2 2026-12-23T10:00:00Z), $(run workflow_dispatch completed '"success"' 1 2026-12-23T12:00:00Z)" pass
 verdict "a pull request's success does not hide a failure" \
   "$(run push completed '"failure"' 2 2026-12-23T10:00:00Z), $(run pull_request completed '"success"' 1 2026-12-23T12:00:00Z)" fail
+
+# rust-test-part.sh: every name is in one part, and in one only, whatever the number of parts.
+printf '%s\n' zeta alpha http_flow alpha apps browser "" training about >"$tmp/names"
+for parts in 1 2 3 4; do
+  : >"$tmp/all"
+  part=1
+  while [ "$part" -le "$parts" ]; do
+    sh "$dir/rust-test-part.sh" "$part" "$parts" <"$tmp/names" >>"$tmp/all" || fail "rust-test-part, $part of $parts: no name"
+    part=$((part + 1))
+  done
+  got=$(sed 's/^--test //' "$tmp/all" | LC_ALL=C sort | tr '\n' ' ')
+  [ "$got" = "about alpha apps browser http_flow training zeta " ] || fail "rust-test-part, $parts parts: got [$got]"
+done
+grep -qv '^--test [a-z_]*$' "$tmp/all" && fail "rust-test-part prints something else than --test NAME"
+# A part without a name would make cargo run everything: it is an error, like a part that does not exist.
+if printf 'only\n' | sh "$dir/rust-test-part.sh" 2 2 >/dev/null 2>&1; then fail "rust-test-part accepts an empty part"; fi
+if sh "$dir/rust-test-part.sh" 1 2 </dev/null >/dev/null 2>&1; then fail "rust-test-part accepts no name at all"; fi
+if printf 'a\nb\n' | sh "$dir/rust-test-part.sh" 3 2 >/dev/null 2>&1; then fail "rust-test-part accepts part 3 of 2"; fi
 
 if [ "$failures" -gt 0 ]; then
   echo "$failures failed" >&2
