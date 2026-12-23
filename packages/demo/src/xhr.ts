@@ -21,9 +21,14 @@ export function demoXhr(api: DemoApi, ours: (url: URL) => boolean): typeof XMLHt
         super.send(body);
         return;
       }
-      const answer = api.handle(asked.method, asked.url, null);
-      void answer.text().then((text) => {
-        this.answer = { status: answer.status, text };
+      // Only a text saved from the editor is read: a file someone sends is refused as it is.
+      const saved = asked.url.searchParams.has("base") && body instanceof Blob ? body.text() : null;
+      const told = async () => {
+        const answer = api.handle(asked.method, asked.url, await saved);
+        return { status: answer.status, text: await answer.text() };
+      };
+      void told().then((answer) => {
+        this.answer = answer;
         this.dispatchEvent(new ProgressEvent("load"));
         this.dispatchEvent(new ProgressEvent("loadend"));
       });

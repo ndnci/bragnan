@@ -95,5 +95,15 @@
     "projectReason": "I compiti in ritardo sono arrivati per ultimi, e li hai chiesti due volte.",
     "week": "Quando chiedo cosa è in scadenza questa settimana",
     "weekSteps": "1. Elenca le attività in scadenza nei prossimi sette giorni.\n2. Raggruppale per giorno e metti in cima quelle in ritardo.\n3. Proponi un'attività con cui iniziare."
+  },
+  "files": {
+    "packing": {
+      "title": "Lista dei bagagli",
+      "text": "Il passaporto e la prenotazione dell'hotel. Scarpe comode per camminare. Una giacca leggera per la sera. Le parole per il viaggio, stampate."
+    }
+  },
+  "reminders": {
+    "library": "Riportare i libri in biblioteca",
+    "cake": "Chiedere a Sam della torta"
   }
 }

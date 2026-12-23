@@ -95,5 +95,15 @@
     "projectReason": "Las tareas tardías llegaron al final, y las pediste dos veces.",
     "week": "Cuando pregunto qué vence esta semana",
     "weekSteps": "1. Enumera las tareas que vencen en los próximos siete días.\n2. Agrúpalas por día y coloca lo que está atrasado en la parte superior.\n3. Propón una tarea con la que empezar."
+  },
+  "files": {
+    "packing": {
+      "title": "Lista de equipaje",
+      "text": "El pasaporte y la reserva del hotel. Buenos zapatos para caminar. Una chaqueta ligera para las noches. Las palabras para el viaje, impresas."
+    }
+  },
+  "reminders": {
+    "library": "Devolver los libros a la biblioteca",
+    "cake": "Preguntar a Sam por la tarta"
   }
 }

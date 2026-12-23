@@ -8,7 +8,7 @@
 import { DemoBoard } from "./board";
 import { Contract, isItem, type ApiDocument, type Item, type Operation } from "./contract";
 import { daysSince, shiftDates } from "./dates";
-import { EFFECTS, REFUSED } from "./effects";
+import { EFFECTS, REFUSED, saveText } from "./effects";
 import { blocks } from "./play";
 import { graphOf, helpersOf } from "./graph";
 import { holds, State, type Entry } from "./state";
@@ -19,9 +19,13 @@ const RUNS = "/api/v1/runs";
 const ACTIVITY = "/api/v1/activity/runs";
 const HELPERS = /^\/api\/v1\/runs\/([^/]+)\/helpers$/;
 const BOARD = `${RUNS}/board`;
+const FILES = "/api/v1/files";
 /** Every topic, and the two ways to find a request (ADR-0119). */
 const TOPICS = `${RUNS}/topics`;
 const SEARCH = `${RUNS}/search`;
+/** What nobody reads on screen, which a search does not look at: identifiers, checksums, times, types of files. */
+const UNREAD =
+  /^([0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}|[0-9a-f]{32,}|\d{4}-\d\d-\d\dT[\d:.]+(Z|[+-]\d\d:?\d\d)|(text|image|audio|video|font|application)\/[\w.+-]+)$/i;
 const FIND = `${RUNS}/find`;
 /** `GET` and `POST` about one request of the board, and the removal of a card. */
 const TOPIC = /^\/api\/v1\/runs\/([^/]+)\/topic$/;
@@ -39,8 +43,9 @@ const DATED = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{
 const PRESENTED = new Set(["sort", "order", "ascending", "limit", "offset", "depth"]);
 /** What asks for the rest of a list: the recording holds all of it. */
 const FURTHER = ["before", "after", "cursor"];
-/** The field of an item a filter looks at. */
-const FIELD = (filter: string) => (filter === "folder_id" ? "parent_id" : filter);
+/** The field of an item a filter looks at: a folder is in its parent. */
+const FIELD = (filter: string, item: Item) =>
+  filter === "folder_id" && "parent_id" in item ? "parent_id" : filter;
 
 /** The time a query value names, when it is a date or an instant. */
 function instant(v: string): number | null {
@@ -58,6 +63,13 @@ function shiftKey(k: string, days: number): string {
   for (const [n, v] of [...url.searchParams.entries()])
     url.searchParams.set(n, shiftDates(v, days) as string);
   return key(method!, url);
+}
+
+/** Files and folders are in the order of their names, which are not the same in every language. */
+function sortByName(list: unknown) {
+  if (!Array.isArray(list)) return;
+  const name = (v: unknown) => (isItem(v) ? String(v.name).toLowerCase() : "");
+  list.sort((a, b) => name(a).localeCompare(name(b)));
 }
 
 /** The key of a request: method, path and query parameters in order. */
@@ -214,6 +226,7 @@ export class DemoApi {
     }
     if (m === "POST" && path === RUNS) return this.startRun(input);
     if (m === "POST" && path === FIND) return this.find(input);
+    if (m === "POST" && path === `${FILES}/upload`) return this.save(url, body);
     const seen = m === "POST" && SEEN.exec(path)?.[1];
     if (seen) {
       this.board.seen(seen);
@@ -271,9 +284,14 @@ export class DemoApi {
       return problem(404, "Not part of the demo.", "demo");
     }
     if (typeof entry.body === "string") {
-      return new Response(entry.body, { status: entry.status, headers: { "content-type": entry.type } });
+      return new Response(shown(entry.body), {
+        status: entry.status,
+        headers: { "content-type": entry.type },
+      });
     }
-    return new Response(JSON.stringify(this.inWords(entry.body)), {
+    const body = this.inWords(entry.body);
+    if (path === FILES && isItem(body)) for (const list of [body.folders, body.files]) sortByName(list);
+    return new Response(JSON.stringify(body), {
       status: entry.status,
       headers: { "content-type": entry.type },
     });
@@ -289,6 +307,7 @@ export class DemoApi {
     const size = (e: Entry | undefined) => JSON.stringify(e?.body ?? null).length;
     // The same list unsearched; failing that, the fullest recording of it, whatever its filters.
     const entry =
+      this.everyFile(url.pathname) ??
       this.entries.get(key("GET", unasked)) ??
       [url.pathname, ...this.state.keysOf(url.pathname)]
         .map((k) => this.entries.get(k.startsWith("GET ") ? k : `GET ${k}`))
@@ -299,7 +318,7 @@ export class DemoApi {
         if (!isItem(v)) return false;
         const said = Object.values(v)
           .flat()
-          .filter((x): x is string => typeof x === "string");
+          .filter((x): x is string => typeof x === "string" && !UNREAD.test(x));
         const all = said.map(this.state.shown).join(" ").toLowerCase();
         return words.every((w) => all.includes(w));
       });
@@ -309,6 +328,20 @@ export class DemoApi {
           Object.entries(entry.body).map(([k, v]) => [k, Array.isArray(v) ? matching(v) : v]),
         );
     return { ...entry, body };
+  }
+
+  /** A search looks in every folder, for files alone, and not in the trash. */
+  private everyFile(path: string): Entry | undefined {
+    const root = path === FILES ? this.state.object(FILES) : null;
+    if (!root) return undefined;
+    const files = new Map<unknown, Item>();
+    for (const k of this.state.keysOf(FILES)) {
+      const body = this.entries.get(k)?.body;
+      const listed = isItem(body) && Array.isArray(body.files) ? (body.files as unknown[]) : [];
+      for (const f of listed) if (isItem(f) && typeof f.deleted_at !== "string") files.set(f.id, f);
+    }
+    const body = { ...root, folder: null, path: [], folders: [], files: [...files.values()] };
+    return { status: 200, type: JSON_TYPE, body };
   }
 
   /**
@@ -362,7 +395,8 @@ export class DemoApi {
       const more = params
         .filter(([n]) => !url.searchParams.has(n))
         .reduce((sum, [, v]) => sum + (v === "true" ? 10 : 1), 0);
-      if (!best || more < best.more)
+      // Of two that say as much more, the one about what was asked.
+      if (!best || more < best.more || (more === best.more && params.length > best.of.size))
         best = { entry: this.entries.get(k)!, more, of: new Set(params.map(([n]) => n)) };
     }
     if (!best) return undefined;
@@ -373,13 +407,13 @@ export class DemoApi {
     const further = FURTHER.some((n) => url.searchParams.has(n));
     const filters = asked.filter(([n]) => !FURTHER.includes(n));
     // Another question, which nothing here can answer.
-    const known = (n: string) => lists.some((l) => l.some((v) => isItem(v) && FIELD(n) in v));
+    const known = (n: string) => lists.some((l) => l.some((v) => isItem(v) && FIELD(n, v) in v));
     if (!filters.every(([n]) => best.of.has(n) || known(n))) return undefined;
     const kept = (list: unknown[]) =>
       further
         ? []
         : list.filter(
-            (v) => !isItem(v) || holds(new URLSearchParams(filters.filter(([n]) => FIELD(n) in v)), v),
+            (v) => !isItem(v) || holds(new URLSearchParams(filters.filter(([n]) => FIELD(n, v) in v)), v),
           );
     if (Array.isArray(body)) return { ...best.entry, body: kept(body) };
     if (!isItem(body)) return best.entry;
@@ -460,6 +494,14 @@ export class DemoApi {
       this.emit({ kind: "locale", locale: input.locale });
     }
     return json(op.status, op.answer ? this.inWords(answer) : undefined);
+  }
+
+  /** A text changed in the editor is kept, as a new version. Another file is not: the demo stores none. */
+  private save(url: URL, text: string | null): Response {
+    // The editor alone says which version it started from.
+    const file = url.searchParams.has("base") ? url.searchParams.get("replace") : null;
+    const saved = file && text !== null ? saveText(this.state, file, text) : REFUSED;
+    return saved === REFUSED ? this.refuse(`POST ${FILES}/upload`) : json(201, this.inWords(saved));
   }
 
   /** The page says it: a button that does nothing looks broken. */

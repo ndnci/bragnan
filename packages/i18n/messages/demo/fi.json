@@ -95,5 +95,15 @@
     "projectReason": "Myöhässä olevat tehtävät tulivat viimeisenä, ja pyysit niitä kahdesti.",
     "week": "Kun kysyn, mitä on määrä tehdä tällä viikolla",
     "weekSteps": "1. Listaa tehtävät, jotka erääntyvät seuraavan seitsemän päivän aikana.\n2. Ryhmittele ne päivittäin ja aseta myöhässä olevat ylimmäksi.\n3. Ehdota yhtä tehtävää, josta aloittaa."
+  },
+  "files": {
+    "packing": {
+      "title": "Pakkauslista",
+      "text": "Passi ja hotellivaraus. Hyvät kävelykengät. Kevyt takki iltoja varten. Matkan sanat tulostettuina."
+    }
+  },
+  "reminders": {
+    "library": "Palauta kirjat kirjastoon",
+    "cake": "Kysy Samilta kakusta"
   }
 }

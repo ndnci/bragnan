@@ -6,11 +6,19 @@
 type Kind = "person" | "project" | "topic" | "organization" | "place" | "event" | "thing";
 type About = [name: string, kind: Kind];
 
+/** A document: what a topic files, and what Files holds. */
+export interface Note {
+  title: string;
+  text: string;
+  /** The assistant wrote it. */
+  written?: boolean;
+}
+
 interface Topic {
   title: string;
   kind: "project" | "topic";
   /** A document filed under it. */
-  note?: { title: string; text: string };
+  note?: Note;
   memories: [content: string, ...about: About[]][];
 }
 
@@ -138,6 +146,29 @@ export const TOPICS: Topic[] = [
     ],
   },
 ];
+
+/** A list the assistant wrote for the trip, in Files alone. */
+export const PACKING: Note = {
+  title: "Packing list",
+  text: "The passport and the hotel booking. Good walking shoes. A light jacket for the evenings. The words for the trip, printed.",
+  written: true,
+};
+
+const noteOf = (topic: string) => TOPICS.find((t) => t.title === topic)!.note!;
+
+/** The folders of Files, and the documents in each (lived.ts). */
+export const FOLDERS: { name: string; notes: Note[] }[] = [
+  { name: "Trip to Lisbon", notes: [noteOf("Trip to Lisbon"), noteOf("Learning Portuguese"), PACKING] },
+  { name: "Garden renovation", notes: [noteOf("Garden renovation")] },
+  { name: "House repairs", notes: [noteOf("House repairs")] },
+  { name: "Reading club", notes: [noteOf("Reading club")] },
+];
+
+/** What the person asked to be reminded of, in the inbox (lived.ts). */
+export const REMINDERS = {
+  library: "Take the books back to the library",
+  cake: "Ask Sam about the cake",
+};
 
 /** What is true whatever the topic. */
 export const ABOUT_ME = [

@@ -95,5 +95,15 @@
     "projectReason": "Les tâches en retard arrivaient en dernier, et vous les avez demandées deux fois.",
     "week": "Quand je demande ce qui est à rendre cette semaine",
     "weekSteps": "1. Lister les tâches à rendre dans les sept prochains jours.\n2. Les regrouper par jour, et placer ce qui est en retard en haut.\n3. Proposer une tâche par laquelle commencer."
+  },
+  "files": {
+    "packing": {
+      "title": "Liste des bagages",
+      "text": "Le passeport et la réservation de l'hôtel. De bonnes chaussures de marche. Une veste légère pour le soir. Les mots pour le voyage, imprimés."
+    }
+  },
+  "reminders": {
+    "library": "Rapporter les livres à la bibliothèque",
+    "cake": "Demander à Sam pour le gâteau"
   }
 }

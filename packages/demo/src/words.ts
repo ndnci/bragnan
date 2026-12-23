@@ -187,6 +187,8 @@ function texts(demo: DemoTexts, fiction: Fiction): Map<string, string> {
       else {
         all.set(`${key}.title`, said.title);
         all.set(key, documentText(said));
+        // The same document in Files.
+        all.set(`${key}.file`, `${said.title}.md`);
       }
     }
   }
@@ -205,14 +207,21 @@ type Spoken = { demo: DemoTexts; fiction: Fiction };
 
 /**
  * Everything the recording says, from one language to another: a whole text, or one quoted in a
- * sentence (“Renew the passport”). What the demo does not know, such as what a visitor wrote or a
+ * sentence (“Renew the passport”), or after what is done to it (“Delete a task: Renew the passport”). What the demo does not know, such as what a visitor wrote or a
  * person's name, stays as it is.
  */
 export function translator(from: Spoken, to: Spoken): (text: string) => string {
   const said = texts(to.demo, to.fiction);
   const known = new Map<string, string>();
   for (const [name, text] of texts(from.demo, from.fiction)) known.set(text, said.get(name) ?? text);
+  /** `Delete a task: Renew the passport`: the action is named by the app, in its own words. */
+  const after = (text: string) => {
+    const at = text.indexOf(": ") + 2;
+    const about = at > 2 ? known.get(text.slice(at)) : undefined;
+    return about === undefined ? undefined : text.slice(0, at) + about;
+  };
   return (text) =>
     known.get(text) ??
+    after(text) ??
     text.replace(/“([^”]+)”/g, (whole, quoted: string) => `“${known.get(quoted) ?? quoted}”`);
 }

@@ -95,5 +95,15 @@
     "projectReason": "Geciken görevler en sona geldi ve onları iki kez istediniz.",
     "week": "Bu hafta neyin teslim edilmesi gerektiğini sorduğumda",
     "weekSteps": "1. Önümüzdeki yedi gün içinde teslim edilmesi gereken görevleri listeleyin.\n2. Bunları güne göre gruplandırın ve gecikenleri en üste koyun.\n3. Başlamak için bir görev önerin."
+  },
+  "files": {
+    "packing": {
+      "title": "Bavul listesi",
+      "text": "Pasaport ve otel rezervasyonu. Rahat yürüyüş ayakkabıları. Akşamlar için ince bir ceket. Seyahat için kelimeler, çıktı olarak."
+    }
+  },
+  "reminders": {
+    "library": "Kitapları kütüphaneye geri götür",
+    "cake": "Sam'e pastayı sor"
   }
 }

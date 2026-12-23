@@ -95,5 +95,15 @@
     "projectReason": "Gecikmiş tapşırıqlar ən sona qaldı və siz onları iki dəfə istədiniz.",
     "week": "Bu həftə nəyin vaxtı çatdığını soruşanda",
     "weekSteps": "1. Növbəti yeddi gün ərzində vaxtı çatan tapşırıqları siyahıya alın.\n2. Onları günlərə görə qruplaşdırın və gecikənləri yuxarıya qoyun.\n3. Başlamaq üçün bir tapşırıq təklif edin."
+  },
+  "files": {
+    "packing": {
+      "title": "Çamadan siyahısı",
+      "text": "Pasport və otel rezervasiyası. Rahat gəzinti ayaqqabıları. Axşamlar üçün yüngül gödəkçə. Səyahət üçün sözlər, çap olunmuş."
+    }
+  },
+  "reminders": {
+    "library": "Kitabları kitabxanaya qaytar",
+    "cake": "Samdan tortu soruş"
   }
 }

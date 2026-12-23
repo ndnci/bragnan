@@ -95,5 +95,15 @@
     "projectReason": "As tarefas atrasadas vieram por último, e pediu-as duas vezes.",
     "week": "Quando pergunto o que está previsto para esta semana",
     "weekSteps": "1. Liste as tarefas previstas para os próximos sete dias.\n2. Agrupe-as por dia e coloque o que está atrasado no topo.\n3. Proponha uma tarefa para começar."
+  },
+  "files": {
+    "packing": {
+      "title": "Lista da mala",
+      "text": "O passaporte e a reserva do hotel. Bons sapatos para caminhar. Um casaco leve para as noites. As palavras para a viagem, impressas."
+    }
+  },
+  "reminders": {
+    "library": "Devolver os livros à biblioteca",
+    "cake": "Perguntar ao Sam pelo bolo"
   }
 }
