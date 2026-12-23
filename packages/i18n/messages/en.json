@@ -2460,7 +2460,37 @@
       },
       "instance": {
         "strain": "The server suffers",
-        "sandbox_off": "The code sandbox is off"
+        "sandbox_off": "The code sandbox is off",
+        "update": "Update of Bragnan",
+        "slow_request": "Slow request",
+        "feature_request": "Feature asked for",
+        "feature_settled": "Your request for a feature",
+        "domain_failing": "Problem with a domain"
+      },
+      "apps": {
+        "request": "App or skill asked for",
+        "request_settled": "Your request for an app or a skill",
+        "publication_settled": "Decision of the catalog"
+      },
+      "app": {
+        "notification": "Message from an app"
+      },
+      "registry": {
+        "submission": "App to review",
+        "decision": "Decision on your app"
+      },
+      "skill": {
+        "learned": "Skill learned"
+      },
+      "run": {
+        "limit": "Request at a limit",
+        "stopped_by_admin": "Request stopped by an administrator"
+      },
+      "training": {
+        "finished": "Learning finished"
+      },
+      "subject": {
+        "digest": "Daily summary"
       }
     },
     "allRead": "You have read everything.",
@@ -4384,6 +4414,7 @@
           "embed": "Indexing someone's memory",
           "python_runtime": "Preparing Python for the apps",
           "kit": "Installing a science kit",
+          "publications": "Asking the catalog whether the apps and skills sent to it were accepted",
           "other": "Something else"
         }
       }
@@ -4767,7 +4798,11 @@
       "in_reviewWhy": "The catalog's reviewers are looking at this version. You will be notified of their decision."
     },
     "page": {
+      "title": "App",
       "gone": "This app is no longer available.",
+      "failed": "This page could not be loaded",
+      "localOnly": "You see what this instance has of the app. Its newest versions are in the catalog: open this page again in a moment.",
+      "pictureMissing": "This picture did not come. Open the page again in a moment.",
       "tabs": {
         "about": "About",
         "screenshotsCount": "Screenshots ({count})",
@@ -10380,6 +10415,7 @@
       "agent_research": "Deep research",
       "agent_run": "Request",
       "agent_import_digest": "Reading an import",
+      "apps_publications_check": "Asking the catalog what it decided",
       "apps_python_runtime": "Preparing Python for apps",
       "apps_review": "Security review of an app",
       "automations_tick": "Starting the automations that are due",

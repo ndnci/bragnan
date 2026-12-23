@@ -38,6 +38,8 @@
   "published_title": "{app} {version} är publicerad",
   "published_body": "Din app finns i registerindexet. Instanser som läser detta register kan nu lägga till den.",
   "rejected_title": "{app} {version} publicerades inte",
+  "catalog_accepted_body": "Den godkändes i katalogens granskning: användare kan nu installera den.",
+  "catalog_refused_body": "Katalogens granskare säger: “{reason}” Rätta till det och skicka in det igen.",
   "unpublished_title": "{app} {version} togs bort från registret",
   "app_request_title": "{name} frågar efter {app}",
   "app_request_body": "Installera den från Appar: dess kort visar begäran.",

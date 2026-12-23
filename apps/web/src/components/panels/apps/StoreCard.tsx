@@ -1,11 +1,12 @@
 "use client";
 
 import { Button } from "@mantine/core";
-import { IconPuzzle } from "@tabler/icons-react";
+import { IconPuzzle, type Icon as TablerIcon } from "@tabler/icons-react";
 import { useLocale, useTranslations } from "next-intl";
 import type { AppStoreItem } from "@/lib/api";
 import type { ReactNode } from "react";
 import { DisabledReason, InfoBadge, WordBadge } from "../../Explain";
+import { StorePicture } from "./StorePicture";
 import { localized } from "./text";
 
 /** What a button of a card or of an app's page does; the panel runs it. */
@@ -14,19 +15,35 @@ export type StoreAction = "install" | "update" | "enable" | "disable" | "request
 /** The actions the server listed that a person starts; `requested` and `in_review` only say where things stand. */
 const STARTED = new Set<string>(["install", "update", "enable", "disable", "request", "publish"]);
 
-export function StoreIcon({ url, size = 48 }: { url?: string | null; size?: number }) {
-  if (!url)
-    return (
-      <span
-        className="grid shrink-0 place-items-center rounded-xl border border-line bg-surface text-accent"
-        style={{ width: size, height: size }}
-      >
-        <IconPuzzle size={size * 0.5} stroke={1.5} aria-hidden="true" />
-      </span>
-    );
+export function StoreIcon({
+  url,
+  size = 48,
+  icon: Icon = IconPuzzle,
+}: {
+  url?: string | null;
+  size?: number;
+  /** What stands in its place without a picture. */
+  icon?: TablerIcon;
+}) {
+  const standIn = (
+    <span
+      className="grid shrink-0 place-items-center rounded-xl border border-line bg-surface text-accent"
+      style={{ width: size, height: size }}
+    >
+      <Icon size={size * 0.5} stroke={1.5} aria-hidden="true" />
+    </span>
+  );
+  if (!url) return standIn;
   return (
-    // eslint-disable-next-line @next/next/no-img-element -- served by the API, behind the session
-    <img src={url} alt="" width={size} height={size} className="shrink-0 rounded-xl object-cover" />
+    <StorePicture
+      src={url}
+      alt=""
+      width={size}
+      height={size}
+      loading="lazy"
+      className="shrink-0 rounded-xl object-cover"
+      standIn={standIn}
+    />
   );
 }
 

@@ -2460,7 +2460,37 @@
       },
       "instance": {
         "strain": "O servidor está sobrecarregado",
-        "sandbox_off": "A sandbox de código está desligada"
+        "sandbox_off": "A sandbox de código está desligada",
+        "update": "Atualização do Bragnan",
+        "slow_request": "Solicitação lenta",
+        "feature_request": "Funcionalidade solicitada",
+        "feature_settled": "A sua solicitação de funcionalidade",
+        "domain_failing": "Problema com um domínio"
+      },
+      "apps": {
+        "request": "Aplicação ou competência solicitada",
+        "request_settled": "A sua solicitação de uma aplicação ou competência",
+        "publication_settled": "Decisão do catálogo"
+      },
+      "app": {
+        "notification": "Mensagem de uma aplicação"
+      },
+      "registry": {
+        "submission": "Aplicação para rever",
+        "decision": "Decisão sobre a sua aplicação"
+      },
+      "skill": {
+        "learned": "Competência aprendida"
+      },
+      "run": {
+        "limit": "Solicitação no limite",
+        "stopped_by_admin": "Solicitação interrompida por um administrador"
+      },
+      "training": {
+        "finished": "Aprendizagem concluída"
+      },
+      "subject": {
+        "digest": "Resumo diário"
       }
     },
     "allRead": "Leu tudo.",
@@ -4384,6 +4414,7 @@
           "embed": "A indexar a memória de alguém",
           "python_runtime": "A preparar o Python para as aplicações",
           "kit": "A instalar um kit de ciência",
+          "publications": "Perguntando ao catálogo se as aplicações e competências enviadas foram aceites",
           "other": "Outra coisa"
         }
       }
@@ -4767,7 +4798,11 @@
       "in_reviewWhy": "Os revisores do catálogo estão a analisar esta versão. Será notificado da decisão deles."
     },
     "page": {
+      "title": "Aplicação",
       "gone": "Esta aplicação já não está disponível.",
+      "failed": "Esta página não pôde ser carregada",
+      "localOnly": "Vê o que esta instância tem da aplicação. As suas versões mais recentes estão no catálogo: abra esta página novamente dentro de momentos.",
+      "pictureMissing": "Esta imagem não veio. Abra a página novamente dentro de momentos.",
       "tabs": {
         "about": "Sobre",
         "screenshotsCount": "Capturas de ecrã ({count})",
@@ -10380,6 +10415,7 @@
       "agent_research": "Pesquisa aprofundada",
       "agent_run": "Solicitação",
       "agent_import_digest": "A ler uma importação",
+      "apps_publications_check": "Perguntando ao catálogo o que ele decidiu",
       "apps_python_runtime": "A preparar Python para aplicações",
       "apps_review": "Revisão de segurança de uma aplicação",
       "automations_tick": "A iniciar as automações que estão pendentes",

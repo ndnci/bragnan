@@ -6,6 +6,14 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Apps and skills
+- **The page of an app or a skill of the catalog opens again when the catalog is slow**: one more try, then the real reason with
+  **Try again**. "No longer available" is said only when the catalog says so.
+- **Pictures of the catalog show up**: your server asks for a few at a time and keeps them. One that is missing leaves a drawing instead of
+  a broken image.
+- **Authors are told of a decision.** When the public catalog accepts or refuses what you sent, a notification says so, with the
+  reason of a refusal.
+
 ### Phone app
 - **Try it without a server.** **Try the demo**, on the first screen, opens the app with fictional data: requests, steps,
   charts, an inbox, tasks, files and memory. **Leave the demo**, at the top of every screen, takes you back.

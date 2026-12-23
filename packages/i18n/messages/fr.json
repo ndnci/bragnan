@@ -2460,7 +2460,37 @@
       },
       "instance": {
         "strain": "Le serveur souffre",
-        "sandbox_off": "Le bac à sable de code est désactivé"
+        "sandbox_off": "Le bac à sable de code est désactivé",
+        "update": "Mise à jour de Bragnan",
+        "slow_request": "Requête lente",
+        "feature_request": "Fonctionnalité demandée",
+        "feature_settled": "Votre demande de fonctionnalité",
+        "domain_failing": "Problème avec un domaine"
+      },
+      "apps": {
+        "request": "Application ou skill demandé",
+        "request_settled": "Votre demande d’application ou de skill",
+        "publication_settled": "Décision du catalogue"
+      },
+      "app": {
+        "notification": "Message d’une application"
+      },
+      "registry": {
+        "submission": "Application à examiner",
+        "decision": "Décision sur votre application"
+      },
+      "skill": {
+        "learned": "Skill appris"
+      },
+      "run": {
+        "limit": "Requête à une limite",
+        "stopped_by_admin": "Requête arrêtée par un administrateur"
+      },
+      "training": {
+        "finished": "Apprentissage terminé"
+      },
+      "subject": {
+        "digest": "Résumé quotidien"
       }
     },
     "allRead": "Vous avez tout lu.",
@@ -4384,6 +4414,7 @@
           "embed": "Indexation de la mémoire de quelqu’un",
           "python_runtime": "Préparation de Python pour les applications",
           "kit": "Installation d’un kit scientifique",
+          "publications": "Demander au catalogue si les applications et les skills qui lui ont été envoyés ont été acceptés",
           "other": "Autre chose"
         }
       }
@@ -4767,7 +4798,11 @@
       "in_reviewWhy": "Les relecteurs du catalogue examinent cette version. Vous serez prévenu de leur décision."
     },
     "page": {
+      "title": "Application",
       "gone": "Cette app n'est plus disponible.",
+      "failed": "Cette page n’a pas pu être chargée",
+      "localOnly": "Vous voyez ce que cette instance a de l’application. Ses versions les plus récentes se trouvent dans le catalogue : ouvrez à nouveau cette page dans un instant.",
+      "pictureMissing": "Cette image n’est pas arrivée. Ouvrez à nouveau la page dans un instant.",
       "tabs": {
         "about": "Présentation",
         "screenshotsCount": "Captures ({count})",
@@ -10380,6 +10415,7 @@
       "agent_research": "Recherche approfondie",
       "agent_run": "Demande",
       "agent_import_digest": "Lecture d'un import",
+      "apps_publications_check": "Demander au catalogue ce qu’il a décidé",
       "apps_python_runtime": "Préparation de Python pour les applications",
       "apps_review": "Examen de sécurité d'une application",
       "automations_tick": "Lancement des automatisations prévues",

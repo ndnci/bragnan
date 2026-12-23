@@ -11,11 +11,12 @@
 //!   the members are told when it is installed or declined.
 //! - **Publishing** sends the last build of a person's draft, signed with their publisher key, to
 //!   the catalog; the request itself is signed with the instance key. The catalog's reviewers
-//!   decide; the state is read again when the person looks.
+//!   decide; the state is read again when the person looks and, less and less often, by the worker
+//!   ([`check_publications`]), and the person is told of the decision.
 
 use bragnan_core::access::Capability;
 use bragnan_core::error::{Error, ErrorKind};
-use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err, sqlx};
+use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err, sqlx, tries};
 use bragnan_notify::{New, Priority, notify_system, text};
 use bragnan_vault::Envelope;
 use serde::Serialize;
@@ -61,6 +62,11 @@ impl Policy {
 /// The code the interface translates when the catalog fails.
 pub fn remote_error(e: RemoteError) -> Error {
     let mut err = Error::field("app", &format!("catalog_{}", e.code()));
+    if e == RemoteError::Unreachable {
+        // Nothing is wrong with what was asked: the same thing works once the catalog answers.
+        err.kind = ErrorKind::Unavailable;
+        err.message = "The app catalog cannot be reached.".into();
+    }
     if let RemoteError::Refused(reason) = e {
         err.message = reason;
     }
@@ -611,15 +617,7 @@ pub async fn publications(
         let Ok(fresh) = cat.publication(signer, remote_id).await else {
             continue;
         };
-        let mut tx = db.scoped(scope).await?;
-        sqlx::query("UPDATE app_publications SET status = $2, reason = $3, checked_at = now() WHERE id = $1")
-            .bind(p.id)
-            .bind(&fresh.status)
-            .bind(&fresh.reason)
-            .execute(&mut *tx)
-            .await
-            .map_err(db_err)?;
-        tx.commit().await.map_err(db_err)?;
+        settle_publication(db, p.id, &fresh).await?;
         p.status = fresh.status;
         p.reason = fresh.reason;
         p.checked_at = now;
@@ -627,7 +625,140 @@ pub async fn publications(
     Ok(list.into_iter().map(|(p, _)| p).collect())
 }
 
-/// Errors from the catalog that only mean "not now".
-pub fn is_unavailable(e: &Error) -> bool {
-    e.kind == ErrorKind::Validation && e.fields.iter().any(|f| f.code == "catalog_unreachable")
+/// The failures in a row of the catalog, for [`check_publications`].
+const CATALOG_TRIES: &str = "publications:catalog";
+/// Asked about at each look.
+const PUBLICATIONS_PER_LOOK: i64 = 20;
+
+/// Asks the catalog about the publications that wait for a decision, and tells their authors. Rarer as
+/// one gets older: people decide, in minutes or in days. After three months it is asked only when its
+/// author opens the list. A catalog that does not answer is tried a limited number of times
+/// (ADR-0127). Returns how many were decided.
+pub async fn check_publications(
+    db: &Db,
+    cat: Catalog<'_>,
+    signer: &InstanceSigner<'_>,
+) -> Result<usize, Error> {
+    let due: Vec<(Uuid, String)> = sqlx::query_as(
+        "SELECT id, remote_id FROM app_publications
+         WHERE status = 'pending' AND registry = $1 AND created_at > now() - interval '90 days'
+           AND checked_at < now() - CASE WHEN created_at > now() - interval '1 hour' THEN interval '5 minutes'
+                                         WHEN created_at > now() - interval '1 day' THEN interval '30 minutes'
+                                         ELSE interval '3 hours' END
+         ORDER BY checked_at LIMIT $2",
+    )
+    .bind(&cat.source.url)
+    .bind(PUBLICATIONS_PER_LOOK)
+    .fetch_all(db.system())
+    .await
+    .map_err(db_err)?;
+    if due.is_empty() || !tries::may(db.system(), CATALOG_TRIES).await? {
+        return Ok(0);
+    }
+    let mut decided = 0;
+    for (id, remote_id) in due {
+        let fresh = match cat.publication(signer, &remote_id).await {
+            Ok(fresh) => fresh,
+            Err(RemoteError::Unreachable) => {
+                tries::failed(
+                    db.system(),
+                    CATALOG_TRIES,
+                    "the catalog cannot be reached",
+                    tries::PATIENT,
+                )
+                .await?;
+                return Ok(decided);
+            }
+            Err(e) => {
+                // It answers, but not about this one: asked again when its next look is due.
+                tracing::warn!(publication = %id, error = %e, "the catalog does not say where a publication stands");
+                sqlx::query("UPDATE app_publications SET checked_at = now() WHERE id = $1")
+                    .bind(id)
+                    .execute(db.system())
+                    .await
+                    .map_err(db_err)?;
+                continue;
+            }
+        };
+        if settle_publication(db, id, &fresh).await? {
+            decided += 1;
+        }
+    }
+    tries::worked(db.system(), CATALOG_TRIES).await?;
+    Ok(decided)
+}
+
+/// Whose publication it is and what was sent, to tell them.
+#[derive(sqlx::FromRow)]
+struct Settled {
+    user_id: Uuid,
+    draft_id: Option<Uuid>,
+    skill_id: Option<Uuid>,
+    app_id: String,
+    version: String,
+    skill: Option<String>,
+    locale: String,
+}
+
+/// Keeps what the catalog answered. Once it is decided, its author is told, with the reason of a refusal.
+async fn settle_publication(db: &Db, id: Uuid, fresh: &remote::Publication) -> Result<bool, Error> {
+    let decided = fresh.status != "pending";
+    let row: Option<Settled> = sqlx::query_as(
+        "WITH p AS (UPDATE app_publications SET status = $2, reason = $3, checked_at = now()
+                    WHERE id = $1 AND status = 'pending' RETURNING *)
+         SELECT p.user_id, p.draft_id, p.skill_id, p.app_id, p.version, s.name AS skill,
+                coalesce(u.locale, 'en') AS locale
+         FROM p JOIN users u ON u.id = p.user_id LEFT JOIN skills s ON s.id = p.skill_id",
+    )
+    .bind(id)
+    .bind(&fresh.status)
+    .bind(&fresh.reason)
+    .fetch_optional(db.system())
+    .await
+    .map_err(db_err)?;
+    // Somebody else asked at the same time, and told them.
+    let Some(p) = row.filter(|_| decided) else {
+        return Ok(false);
+    };
+    let name = match (&p.skill, p.draft_id) {
+        (Some(skill), _) => skill.clone(),
+        (None, Some(draft)) => drafts::name(db.system(), draft).await?.map_or_else(
+            || p.app_id.clone(),
+            |n| manifest::localized(&n, &p.locale).to_owned(),
+        ),
+        (None, None) => p.app_id.clone(),
+    };
+    let t = text::texts(&p.locale);
+    let accepted = fresh.status == "accepted";
+    let (title, body) = if accepted {
+        (t.published_title, Some(t.catalog_accepted_body.to_owned()))
+    } else {
+        (
+            t.rejected_title,
+            fresh
+                .reason
+                .as_deref()
+                .map(|r| text::fill(t.catalog_refused_body, &[("reason", r)])),
+        )
+    };
+    let subject = match (p.skill_id, p.draft_id) {
+        (Some(skill), _) => json!({"kind": "skill", "id": skill}),
+        (None, Some(draft)) => json!({"kind": "app_draft", "id": draft}),
+        (None, None) => json!({"kind": "app", "id": p.app_id}),
+    };
+    notify_system(
+        db.system(),
+        New {
+            user_id: p.user_id,
+            kind: "apps.publication_settled",
+            title: text::fill(title, &[("app", &name), ("version", &p.version)]),
+            body,
+            subject,
+            priority: Priority::Normal,
+            group_key: None,
+            dedup_key: Some(format!("apps.publication_settled:{id}")),
+        },
+    )
+    .await?;
+    Ok(true)
 }

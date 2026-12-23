@@ -38,6 +38,8 @@
   "published_title": "{app} {version}이(가) 게시되었습니다",
   "published_body": "앱이 레지스트리 색인에 있습니다. 이 레지스트리를 읽는 인스턴스에서 이제 추가할 수 있습니다.",
   "rejected_title": "{app} {version}이(가) 게시되지 않았습니다",
+  "catalog_accepted_body": "카탈로그 검토를 통과했습니다: 이제 사람들이 설치할 수 있습니다.",
+  "catalog_refused_body": "카탈로그 검토자가 말합니다: “{reason}” 수정한 후 다시 보내주세요.",
   "unpublished_title": "{app} {version}이(가) 레지스트리에서 제거되었습니다",
   "app_request_title": "{name}님이 {app}을(를) 요청합니다",
   "app_request_body": "앱에서 설치하세요: 카드에 요청이 표시됩니다.",

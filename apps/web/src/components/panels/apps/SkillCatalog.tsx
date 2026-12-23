@@ -22,6 +22,7 @@ import { LicenseBadge } from "../../LicenseSelect";
 import { Empty, PanelSkeleton, useNotify } from "../ui";
 import { Versions } from "./AppModal";
 import { CatalogCard, StoreIcon } from "./StoreCard";
+import { PageFailure } from "./StorePicture";
 import { localized } from "./text";
 
 /**
@@ -31,6 +32,7 @@ import { localized } from "./text";
 export function SkillCatalog() {
   const t = useTranslations("skills.catalog");
   const ta = useTranslations("apps");
+  const tc = useTranslations("common");
   const locale = useLocale();
   const { entry } = usePanelRoute("skills");
   const go = useUi((s) => s.go);
@@ -75,7 +77,17 @@ export function SkillCatalog() {
           </div>
           {first?.catalog.error && (
             <Alert color="yellow" variant="light" title={t("down")}>
-              {t("downBody")}
+              <div className="flex flex-col items-start gap-3">
+                {t("downBody")}
+                <Button
+                  size="compact-sm"
+                  variant="default"
+                  loading={list.isRefetching}
+                  onClick={() => void list.refetch()}
+                >
+                  {tc("retry")}
+                </Button>
+              </div>
             </Alert>
           )}
           {!list.data ? (
@@ -120,15 +132,7 @@ export function SkillCatalog() {
 }
 
 function SkillIcon({ url, size = 48 }: { url?: string | null; size?: number }) {
-  if (url) return <StoreIcon url={url} size={size} />;
-  return (
-    <span
-      className="grid shrink-0 place-items-center rounded-xl border border-line bg-surface text-accent"
-      style={{ width: size, height: size }}
-    >
-      <IconBulb size={size * 0.5} stroke={1.5} aria-hidden="true" />
-    </span>
-  );
+  return <StoreIcon url={url} size={size} icon={IconBulb} />;
 }
 
 function Badges({ item }: { item: CatalogSkill }) {
@@ -222,7 +226,12 @@ function SkillPage({ id, onClose }: { id: string; onClose: () => void }) {
       classNames={{ title: "text-base font-semibold" }}
     >
       {page.isError ? (
-        <Empty>{t("gone")}</Empty>
+        <PageFailure
+          error={page.error}
+          gone={t("gone")}
+          retrying={page.isFetching}
+          onRetry={() => void page.refetch()}
+        />
       ) : !p ? (
         <div className="flex flex-col gap-3">
           <Skeleton h={64} radius="lg" />
