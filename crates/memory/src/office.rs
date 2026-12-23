@@ -98,14 +98,14 @@ impl Out {
     }
 }
 
-fn local(name: &[u8]) -> &[u8] {
-    name.rsplit(|b| *b == b':').next().unwrap_or(name)
+fn local(name: &str) -> &str {
+    name.rsplit(':').next().unwrap_or(name)
 }
 
-fn attr(e: &BytesStart<'_>, key: &[u8]) -> Option<String> {
+fn attr(e: &BytesStart<'_>, key: &str) -> Option<String> {
     e.attributes().flatten().find_map(|a| {
-        (a.key.as_ref() == key || local(a.key.as_ref()) == key && !key.contains(&b':')).then(|| {
-            let raw = String::from_utf8_lossy(&a.value).into_owned();
+        (a.key.as_ref() == key || local(a.key.as_ref()) == key && !key.contains(':')).then(|| {
+            let raw = a.value.into_owned();
             quick_xml::escape::unescape(&raw)
                 .map(|c| c.into_owned())
                 .unwrap_or(raw)
@@ -116,7 +116,7 @@ fn attr(e: &BytesStart<'_>, key: &[u8]) -> Option<String> {
 /// Walks an XML part, calling `on` for each start, end and text event (references resolved).
 enum Xml<'a> {
     Start(&'a BytesStart<'a>),
-    End(&'a [u8]),
+    End(&'a str),
     Text(&'a str),
 }
 
@@ -131,21 +131,12 @@ fn walk(xml: &[u8], mut on: impl FnMut(Xml<'_>)) -> Result<(), ExtractError> {
                 on(Xml::End(local(e.name().as_ref())));
             }
             Ok(Event::End(e)) => on(Xml::End(local(e.name().as_ref()))),
-            Ok(Event::Text(t)) => {
-                let s = t
-                    .xml10_content()
-                    .map_err(|_| unreadable("invalid text encoding"))?;
-                on(Xml::Text(&s));
-            }
-            Ok(Event::CData(t)) => on(Xml::Text(&String::from_utf8_lossy(&t.into_inner()))),
+            Ok(Event::Text(t)) => on(Xml::Text(&t.xml10_content())),
+            Ok(Event::CData(t)) => on(Xml::Text(&t)),
             Ok(Event::GeneralRef(r)) => {
                 let resolved = match r.resolve_char_ref() {
                     Ok(Some(c)) => Some(c.to_string()),
-                    Ok(None) => r
-                        .decode()
-                        .ok()
-                        .and_then(|n| quick_xml::escape::resolve_predefined_entity(&n))
-                        .map(str::to_string),
+                    Ok(None) => quick_xml::escape::resolve_predefined_entity(&r).map(str::to_string),
                     Err(_) => None,
                 };
                 // Custom entities are never expanded.
@@ -191,11 +182,11 @@ pub fn docx(bytes: &[u8]) -> Result<(String, Option<String>), ExtractError> {
     let mut title: Option<String> = None;
     walk(&xml, |ev| match ev {
         Xml::Start(e) => match local(e.name().as_ref()) {
-            b"t" => in_text = true,
-            b"tab" => para.push('\t'),
-            b"br" | b"cr" => para.push('\n'),
-            b"pStyle" => {
-                let style = attr(e, b"w:val").or_else(|| attr(e, b"val")).unwrap_or_default();
+            "t" => in_text = true,
+            "tab" => para.push('\t'),
+            "br" | "cr" => para.push('\n'),
+            "pStyle" => {
+                let style = attr(e, "w:val").or_else(|| attr(e, "val")).unwrap_or_default();
                 let lower = style.to_ascii_lowercase();
                 level = if lower == "title" {
                     Some(1)
@@ -206,14 +197,14 @@ pub fn docx(bytes: &[u8]) -> Result<(String, Option<String>), ExtractError> {
                         .map(|n| n.clamp(1, 6))
                 };
             }
-            b"tbl" => table_depth += 1,
+            "tbl" => table_depth += 1,
             _ => {}
         },
         Xml::Text(s) if in_text => para.push_str(s),
         Xml::Text(_) => {}
         Xml::End(name) => match name {
-            b"t" => in_text = false,
-            b"p" => {
+            "t" => in_text = false,
+            "p" => {
                 let text = para.trim().to_string();
                 para.clear();
                 if table_depth > 0 {
@@ -232,11 +223,11 @@ pub fn docx(bytes: &[u8]) -> Result<(String, Option<String>), ExtractError> {
                 }
                 level = None;
             }
-            b"tc" => {
+            "tc" => {
                 row.push(cells.join(" "));
                 cells.clear();
             }
-            b"tr" => {
+            "tr" => {
                 while row.last().is_some_and(String::is_empty) {
                     row.pop();
                 }
@@ -245,7 +236,7 @@ pub fn docx(bytes: &[u8]) -> Result<(String, Option<String>), ExtractError> {
                 }
                 row.clear();
             }
-            b"tbl" => {
+            "tbl" => {
                 table_depth = table_depth.saturating_sub(1);
                 if table_depth == 0 {
                     out.push("\n");
@@ -277,14 +268,14 @@ pub fn pptx(bytes: &[u8]) -> Result<(String, Option<String>), ExtractError> {
         let mut in_text = false;
         walk(&xml, |ev| match ev {
             Xml::Start(e) => match local(e.name().as_ref()) {
-                b"t" => in_text = true,
-                b"br" => para.push('\n'),
+                "t" => in_text = true,
+                "br" => para.push('\n'),
                 _ => {}
             },
             Xml::Text(s) if in_text => para.push_str(s),
             Xml::Text(_) => {}
-            Xml::End(b"t") => in_text = false,
-            Xml::End(b"p") => {
+            Xml::End("t") => in_text = false,
+            Xml::End("p") => {
                 let t = para.trim().to_string();
                 para.clear();
                 if !t.is_empty() {
@@ -320,8 +311,8 @@ pub fn xlsx(bytes: &[u8]) -> Result<String, ExtractError> {
     let mut sheets: Vec<(String, String)> = Vec::new();
     walk(&workbook, |ev| {
         if let Xml::Start(e) = ev
-            && local(e.name().as_ref()) == b"sheet"
-            && let (Some(name), Some(rid)) = (attr(e, b"name"), attr(e, b"r:id"))
+            && local(e.name().as_ref()) == "sheet"
+            && let (Some(name), Some(rid)) = (attr(e, "name"), attr(e, "r:id"))
         {
             sheets.push((name, rid));
         }
@@ -330,8 +321,8 @@ pub fn xlsx(bytes: &[u8]) -> Result<String, ExtractError> {
     if let Some(rels) = a.part("xl/_rels/workbook.xml.rels")? {
         walk(&rels, |ev| {
             if let Xml::Start(e) = ev
-                && local(e.name().as_ref()) == b"Relationship"
-                && let (Some(id), Some(target)) = (attr(e, b"Id"), attr(e, b"Target"))
+                && local(e.name().as_ref()) == "Relationship"
+                && let (Some(id), Some(target)) = (attr(e, "Id"), attr(e, "Target"))
             {
                 let path = match target.strip_prefix('/') {
                     Some(abs) => abs.to_string(),
@@ -348,17 +339,17 @@ pub fn xlsx(bytes: &[u8]) -> Result<String, ExtractError> {
         let mut phonetic = false;
         walk(&xml, |ev| match ev {
             Xml::Start(e) => match local(e.name().as_ref()) {
-                b"si" => current.clear(),
-                b"t" => in_text = true,
-                b"rPh" => phonetic = true,
+                "si" => current.clear(),
+                "t" => in_text = true,
+                "rPh" => phonetic = true,
                 _ => {}
             },
             Xml::Text(s) if in_text && !phonetic => current.push_str(s),
             Xml::Text(_) => {}
             Xml::End(name) => match name {
-                b"t" => in_text = false,
-                b"rPh" => phonetic = false,
-                b"si" => shared.push(std::mem::take(&mut current)),
+                "t" => in_text = false,
+                "rPh" => phonetic = false,
+                "si" => shared.push(std::mem::take(&mut current)),
                 _ => {}
             },
         })?;
@@ -374,18 +365,18 @@ pub fn xlsx(bytes: &[u8]) -> Result<String, ExtractError> {
         let mut in_value = false;
         walk(&xml, |ev| match ev {
             Xml::Start(e) => match local(e.name().as_ref()) {
-                b"c" => {
-                    cell_type = attr(e, b"t").unwrap_or_default();
+                "c" => {
+                    cell_type = attr(e, "t").unwrap_or_default();
                     value.clear();
                 }
-                b"v" | b"t" => in_value = true,
+                "v" | "t" => in_value = true,
                 _ => {}
             },
             Xml::Text(s) if in_value => value.push_str(s),
             Xml::Text(_) => {}
             Xml::End(name) => match name {
-                b"v" | b"t" => in_value = false,
-                b"c" => {
+                "v" | "t" => in_value = false,
+                "c" => {
                     let v = value.trim();
                     let shown = match cell_type.as_str() {
                         "s" => v
@@ -402,7 +393,7 @@ pub fn xlsx(bytes: &[u8]) -> Result<String, ExtractError> {
                         row.push(shown.trim().to_string());
                     }
                 }
-                b"row" => {
+                "row" => {
                     if !row.is_empty() {
                         out.push(&format!("{}\n", row.join(" | ")));
                     }
