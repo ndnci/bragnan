@@ -2723,6 +2723,11 @@
       "hour": "Tidspunkt",
       "needsEmail": "Opsummeringen sendes via e-mail: slå e-mail til først under Hvor notifikationer sendes."
     },
+    "follow": {
+      "title": "En indbakke, der følger med",
+      "intro": "En notifikation har intet mere at sige, når du har besvaret den eller åbnet, hvad den handler om, i appen, i terminalen eller via din assistent. Det, der stadig venter på din beslutning, forbliver ulæst, indtil du beslutter dig.",
+      "enable": "Markér dem automatisk som læst"
+    },
     "try": {
       "title": "Ankommer de?",
       "intro": "En test sender alt, der er slået til, med det samme.",

@@ -2723,6 +2723,11 @@
       "hour": "Uhrzeit",
       "needsEmail": "Die Zusammenfassung kommt per E-Mail: Schalte zuerst E-Mail ein, oben bei den Kanälen."
     },
+    "follow": {
+      "title": "Ein Posteingang, der Schritt hält",
+      "intro": "Eine Benachrichtigung hat nichts mehr zu sagen, sobald du sie beantwortet oder das, worum es geht, in der App, im Terminal oder über deinen Assistenten geöffnet hast. Was noch auf deine Entscheidung wartet, bleibt ungelesen, bis du dich entscheidest.",
+      "enable": "Automatisch als gelesen markieren"
+    },
     "try": {
       "title": "Kommen sie an?",
       "intro": "Ein Test geht sofort über alles, was aktiviert ist.",

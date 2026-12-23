@@ -2723,6 +2723,11 @@
       "hour": "Vaxt",
       "needsEmail": "Xülasə e-poçtla göndərilir: əvvəlcə e-poçtu, Bildirişlər hara gedir bölməsində yandırın."
     },
+    "follow": {
+      "title": "Həmişə aktual gələnlər qutusu",
+      "intro": "Bir bildiriş, siz ona cavab verdikdən və ya tətbiqdə, terminalda və ya köməkçiniz vasitəsilə onun haqqında olanı açdıqdan sonra deyəcək heç nəyi qalmır. Sizin qərarınızı gözləyənlər isə qərar verənə qədər oxunmamış qalır.",
+      "enable": "Onları avtomatik oxunmuş kimi qeyd etmək"
+    },
     "try": {
       "title": "Gəlirlər?",
       "intro": "Test, yandırılmış hər şeyi dərhal yoxlayır.",

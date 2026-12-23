@@ -2726,7 +2726,7 @@
     "follow": {
       "title": "An inbox that keeps up",
       "intro": "A notification has nothing left to say once you answered it, or opened what it is about, in the app, in the terminal or through your assistant. What still waits for your decision stays unread until you decide.",
-      "enable": "Mark them as read by themselves"
+      "enable": "Mark them as read automatically"
     },
     "try": {
       "title": "Do they arrive?",

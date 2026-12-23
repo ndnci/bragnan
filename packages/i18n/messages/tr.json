@@ -2723,6 +2723,11 @@
       "hour": "Saat",
       "needsEmail": "Özet e-posta ile gönderilir: önce Bildirimlerin nereye gideceği bölümünde e-postayı açın."
     },
+    "follow": {
+      "title": "Güncel kalan bir gelen kutusu",
+      "intro": "Bir bildirimin, uygulamada, terminalde veya asistanınız aracılığıyla yanıtladığınızda veya ilgili içeriği açtığınızda söyleyecek bir şeyi kalmaz. Hâlâ kararınızı bekleyenler, karar verene kadar okunmamış olarak kalır.",
+      "enable": "Otomatik olarak okundu olarak işaretle"
+    },
     "try": {
       "title": "Geliyorlar mı?",
       "intro": "Bir test, açık olan her şeyi hemen çalıştırır.",

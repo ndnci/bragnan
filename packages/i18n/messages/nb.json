@@ -2723,6 +2723,11 @@
       "hour": "Tid",
       "needsEmail": "Sammendraget sendes på e-post: slå på e-post først, under Hvor varsler går."
     },
+    "follow": {
+      "title": "En innboks som holder tritt",
+      "intro": "En varsling har ingenting mer å si når du har svart på den, eller åpnet det den handler om, i appen, i terminalen eller via assistenten din. Det som fortsatt venter på din avgjørelse, forblir ulest til du bestemmer deg.",
+      "enable": "Marker dem automatisk som lest"
+    },
     "try": {
       "title": "Kommer de frem?",
       "intro": "En test går gjennom alt som er på, med en gang.",
