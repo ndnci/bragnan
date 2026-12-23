@@ -1,0 +1,542 @@
+//! The work of an import (ADR-0135): a job of the worker, one step after the other, each written down as it
+//! goes so that its window can be closed and opened again. The archive is kept as it came, encrypted: a job
+//! cut short starts again from it and passes over what it had already made, and what an import did not
+//! understand is never lost.
+
+use std::collections::{HashMap, HashSet};
+use std::io::{BufReader, BufWriter, Write};
+use std::path::{Path, PathBuf};
+use std::sync::{Arc, Mutex, PoisonError};
+use std::time::{Duration, Instant};
+
+use bragnan_core::error::{Error, ErrorKind};
+use bragnan_db::{AuditEntry, Scope, Tx, audit, db_err, sqlx};
+use bragnan_queue::{ClaimedJob, Handler, HandlerFuture, JobContext, JobError, NewJob, Queue};
+use bragnan_storage::Staged;
+use bragnan_vault::crypto::Sealed;
+use bragnan_vault::files::FileKey;
+use futures_util::StreamExt;
+use serde::{Deserialize, Serialize};
+use serde_json::json;
+use uuid::Uuid;
+
+use super::{AgentImport, Choice, Imports, Platform, Report, archive, digest, dir_of, remove_dir, staged_of};
+use crate::RUN_QUEUE;
+
+pub const RUN_KIND: &str = "agent_import.run";
+/// Written once an archive is unpacked whole.
+pub(super) const WHOLE: &str = ".whole";
+const KEPT: &str = "kept.file";
+/// How often a step that goes on writes where it is.
+const TELL_EVERY: Duration = Duration::from_millis(700);
+/// How many times a job cut short is taken again, by itself.
+const TRIES: i32 = 3;
+
+/// The steps, in their order.
+pub const STEPS: [&str; 7] = [
+    "memory",
+    "skills",
+    "secrets",
+    "files",
+    "conversations",
+    "projects",
+    "check",
+];
+
+/// One step of an import, as its window shows it.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, utoipa::ToSchema)]
+#[schema(as = AgentImportStep)]
+pub struct Step {
+    /// `memory`, `skills`, `secrets`, `files`, `conversations`, `projects` or `check`.
+    pub id: String,
+    /// `waiting`, `running`, `done` or `failed`.
+    pub state: String,
+    pub done: usize,
+    /// How many there are to do, 0 when there is nothing.
+    pub total: usize,
+}
+
+/// What was asked of an import: which secrets, and what to read afterwards.
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+struct Asked {
+    secrets: Vec<Choice>,
+    digest: digest::Choice,
+}
+
+#[derive(Debug, Serialize, Deserialize)]
+struct RunJob {
+    tenant_id: Uuid,
+    user_id: Uuid,
+    import_id: Uuid,
+}
+
+// ── The archive ─────────────────────────────────────────────────────────────
+
+/// Keeps the archive as it came, encrypted.
+pub(super) async fn keep(
+    x: &Imports,
+    scope: Scope,
+    id: Uuid,
+    staged: &Staged,
+    skip_links: bool,
+) -> Result<(), Error> {
+    let (key, sealed) = FileKey::new(&x.env, scope.tenant_id, id, KEPT)?;
+    let to = x.stores.staging_dir().join(format!("import-{id}.sealed"));
+    let (from, target) = (staged.path.clone(), to.clone());
+    let written = tokio::task::spawn_blocking(move || {
+        let mut read = BufReader::new(std::fs::File::open(from)?);
+        let mut write = BufWriter::new(std::fs::File::create(target)?);
+        key.encrypt(&mut read, &mut write)
+    })
+    .await
+    .map_err(Error::internal)?;
+    let kept = async {
+        written.map_err(Error::internal)?;
+        let file = staged_of(to.clone()).await?;
+        let (backend, store) = x.stores.active(x.db.system(), scope.tenant_id).await?;
+        let object = format!("{}/kept/{id}", scope.tenant_id);
+        store
+            .put(&object, &file)
+            .await
+            .map_err(bragnan_files::backends::store_err)?;
+        let mut tx = x.db.scoped(scope).await?;
+        sqlx::query(
+            "INSERT INTO kept_files (id, tenant_id, user_id, kind, backend_id, object_key, size, sha256,
+                                     plain_size, key_version, wrapped_dek, ciphertext, skip_links)
+             VALUES ($1, $2, $3, 'import_archive', $4, $5, $6, $7, $8, $9, $10, $11, $12)",
+        )
+        .bind(id)
+        .bind(scope.tenant_id)
+        .bind(scope.user_id)
+        .bind(backend)
+        .bind(&object)
+        .bind(i64::try_from(file.size).unwrap_or(i64::MAX))
+        .bind(&file.sha256)
+        .bind(i64::try_from(staged.size).unwrap_or(i64::MAX))
+        .bind(sealed.key_version as i32)
+        .bind(&sealed.wrapped_dek)
+        .bind(&sealed.ciphertext)
+        .bind(skip_links)
+        .execute(&mut *tx)
+        .await
+        .map_err(db_err)?;
+        tx.commit().await.map_err(db_err)
+    }
+    .await;
+    let _ = tokio::fs::remove_file(&to).await;
+    kept
+}
+
+/// Deletes the archive of an import; what was imported from it stays.
+pub async fn forget_archive(tx: &mut Tx, id: Uuid) -> Result<bool, Error> {
+    sqlx::query("DELETE FROM kept_files WHERE id = $1")
+        .bind(id)
+        .execute(&mut **tx)
+        .await
+        .map(|r| r.rows_affected() > 0)
+        .map_err(db_err)
+}
+
+/// The unpacked archive: what the preview left, or made again from the archive kept.
+async fn unpacked(x: &Imports, scope: Scope, id: Uuid) -> Result<PathBuf, Error> {
+    let dir = dir_of(&x.stores, id);
+    if tokio::fs::metadata(dir.join(WHOLE)).await.is_ok() {
+        return Ok(dir);
+    }
+    remove_dir(&dir).await;
+    type Kept = (Uuid, String, i32, Vec<u8>, Vec<u8>, bool);
+    let kept: Option<Kept> = {
+        let mut tx = x.db.scoped(scope).await?;
+        sqlx::query_as(
+            "SELECT backend_id, object_key, key_version, wrapped_dek, ciphertext, skip_links
+             FROM kept_files WHERE id = $1",
+        )
+        .bind(id)
+        .fetch_optional(&mut *tx)
+        .await
+        .map_err(db_err)?
+    };
+    let Some((backend, object, version, wrapped_dek, ciphertext, skip_links)) = kept else {
+        return Err(Error::new(
+            ErrorKind::Conflict,
+            "The archive's files are gone: upload it again.",
+        ));
+    };
+    let sealed = Sealed {
+        key_version: version as u32,
+        wrapped_dek,
+        ciphertext,
+    };
+    let key = FileKey::open(&x.env, scope.tenant_id, id, KEPT, &sealed)?;
+    let store = x.stores.open(x.db.system(), backend).await?;
+    let staging = x.stores.staging_dir();
+    let (closed, open) = (
+        staging.join(format!("import-{id}.sealed")),
+        staging.join(format!("import-{id}.archive")),
+    );
+    let outcome = async {
+        let mut body = store
+            .get(&object)
+            .await
+            .map_err(bragnan_files::backends::store_err)?;
+        let mut file = tokio::fs::File::create(&closed).await.map_err(Error::internal)?;
+        while let Some(part) = body.next().await {
+            tokio::io::AsyncWriteExt::write_all(&mut file, &part.map_err(Error::internal)?)
+                .await
+                .map_err(Error::internal)?;
+        }
+        tokio::io::AsyncWriteExt::flush(&mut file)
+            .await
+            .map_err(Error::internal)?;
+        drop(file);
+        let (from, to, target) = (closed.clone(), open.clone(), dir.clone());
+        tokio::task::spawn_blocking(move || {
+            let mut read = BufReader::new(std::fs::File::open(from).map_err(Error::internal)?);
+            let mut write = BufWriter::new(std::fs::File::create(&to).map_err(Error::internal)?);
+            key.decrypt(&mut read, &mut write).map_err(Error::internal)?;
+            write.flush().map_err(Error::internal)?;
+            let links = if skip_links {
+                archive::Links::Skip
+            } else {
+                archive::Links::Refuse
+            };
+            archive::unpack_with(&to, &target, links)
+        })
+        .await
+        .map_err(Error::internal)??;
+        mark_whole(&dir).await
+    }
+    .await;
+    for f in [&closed, &open] {
+        let _ = tokio::fs::remove_file(f).await;
+    }
+    if outcome.is_err() {
+        remove_dir(&dir).await;
+    }
+    outcome.map(|()| dir)
+}
+
+/// Says that everything was unpacked: a folder without it was cut short.
+pub(super) async fn mark_whole(dir: &Path) -> Result<(), Error> {
+    tokio::fs::write(dir.join(WHOLE), b"")
+        .await
+        .map_err(Error::internal)
+}
+
+// ── The work ────────────────────────────────────────────────────────────────
+
+/// An import at work: whose, from where, and what it made already.
+pub(super) struct Job<'a> {
+    pub x: &'a Imports,
+    pub scope: Scope,
+    pub id: Uuid,
+    pub platform: Platform,
+    pub dir: &'a Path,
+    /// What an earlier try of this import made, by kind and by its name there.
+    before: HashMap<(String, String), Uuid>,
+    /// A name found twice in one import is two things.
+    given: Mutex<HashSet<(String, String)>>,
+    steps: Mutex<(Vec<Step>, Instant)>,
+}
+
+impl Job<'_> {
+    /// What this import had already made of it, before it was cut short.
+    pub fn earlier(&self, kind: &str, key: &str) -> Option<Uuid> {
+        let k = (kind.to_owned(), key.chars().take(300).collect());
+        let id = self.before.get(&k).copied()?;
+        let first = self
+            .given
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .insert(k);
+        first.then_some(id)
+    }
+
+    /// Writes down what it made.
+    pub async fn made(&self, kind: &str, object: Uuid, key: &str) -> Result<(), Error> {
+        let mut tx = self.x.db.scoped(self.scope).await?;
+        super::kept::made(&mut tx, self.scope, self.id, kind, object, Some(key)).await?;
+        tx.commit().await.map_err(db_err)
+    }
+
+    async fn write(&self, steps: &[Step]) -> Result<(), Error> {
+        let mut tx = self.x.db.scoped(self.scope).await?;
+        sqlx::query("UPDATE agent_imports SET steps = $2 WHERE id = $1")
+            .bind(self.id)
+            .bind(serde_json::to_value(steps).map_err(Error::internal)?)
+            .execute(&mut *tx)
+            .await
+            .map_err(db_err)?;
+        tx.commit().await.map_err(db_err)
+    }
+
+    /// Changes a step and writes it down, now or when enough time went by.
+    async fn step(&self, id: &str, now: bool, change: impl FnOnce(&mut Step)) -> Result<(), Error> {
+        let steps = {
+            let mut s = self.steps.lock().unwrap_or_else(PoisonError::into_inner);
+            if let Some(step) = s.0.iter_mut().find(|s| s.id == id) {
+                change(step);
+            }
+            if !now && s.1.elapsed() < TELL_EVERY {
+                return Ok(());
+            }
+            s.1 = Instant::now();
+            s.0.clone()
+        };
+        self.write(&steps).await
+    }
+
+    pub async fn begin(&self, id: &str) -> Result<(), Error> {
+        self.step(id, true, |s| s.state = "running".into()).await
+    }
+
+    pub async fn one_more(&self, id: &str) -> Result<(), Error> {
+        self.step(id, false, |s| s.done += 1).await
+    }
+
+    pub async fn end(&self, id: &str) -> Result<(), Error> {
+        self.step(id, true, |s| {
+            s.state = "done".into();
+            s.total = s.total.max(s.done);
+            s.done = s.total;
+        })
+        .await
+    }
+
+    /// What was under way when it stopped.
+    async fn failed(&self) -> Result<(), Error> {
+        let steps = {
+            let mut s = self.steps.lock().unwrap_or_else(PoisonError::into_inner);
+            for step in s.0.iter_mut().filter(|s| s.state == "running") {
+                step.state = "failed".into();
+            }
+            s.0.clone()
+        };
+        self.write(&steps).await
+    }
+}
+
+fn waiting(totals: &HashMap<&'static str, usize>) -> Vec<Step> {
+    STEPS
+        .iter()
+        .map(|id| Step {
+            id: (*id).to_owned(),
+            state: "waiting".into(),
+            done: 0,
+            total: totals.get(id).copied().unwrap_or(0),
+        })
+        .collect()
+}
+
+/// Starts a previewed import, or one that failed, with the secrets the person ticked and what Bragnan reads
+/// of it afterwards (ADR-0056). The worker does it.
+pub async fn start(
+    x: &Imports,
+    scope: Scope,
+    id: Uuid,
+    secrets: &[Choice],
+    read: &digest::Choice,
+) -> Result<AgentImport, Error> {
+    let mut tx = x.db.scoped(scope).await?;
+    if bragnan_memory::store::private_mode(&mut tx).await? {
+        return Err(Error::new(
+            ErrorKind::Conflict,
+            "“Remember nothing for now” is on in Memory. Turn it off to import.",
+        ));
+    }
+    let (status, kept): (String, bool) = sqlx::query_as(
+        "SELECT status, EXISTS (SELECT 1 FROM kept_files a WHERE a.id = i.id)
+         FROM agent_imports i WHERE i.id = $1 FOR UPDATE",
+    )
+    .bind(id)
+    .fetch_optional(&mut *tx)
+    .await
+    .map_err(db_err)?
+    .ok_or_else(Error::not_found)?;
+    if !kept || !matches!(status.as_str(), "previewed" | "failed") {
+        return Err(Error::new(
+            ErrorKind::Conflict,
+            "This import is no longer waiting: upload the archive again.",
+        ));
+    }
+    let asked = Asked {
+        secrets: secrets.to_vec(),
+        digest: read.clone(),
+    };
+    sqlx::query(
+        "UPDATE agent_imports SET status = 'running', asked = $2, steps = $3, report = NULL, finished_at = NULL,
+                started_at = now()
+         WHERE id = $1",
+    )
+    .bind(id)
+    .bind(serde_json::to_value(&asked).map_err(Error::internal)?)
+    .bind(serde_json::to_value(waiting(&HashMap::new())).map_err(Error::internal)?)
+    .execute(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    let job = NewJob::new(
+        RUN_QUEUE,
+        RUN_KIND,
+        json!({ "tenant_id": scope.tenant_id, "user_id": scope.user_id, "import_id": id }),
+    )
+    .tenant(scope.tenant_id)
+    .max_attempts(TRIES)
+    .idempotency_key(format!("{RUN_KIND}:{id}:{}", Uuid::now_v7()));
+    Queue::enqueue_in(&mut tx, job).await?;
+    let out = super::get(&mut tx, id).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(out)
+}
+
+/// Does the whole of an import that [`start`] recorded. What it cannot import is in its report; an error
+/// here is one of the server, and a later try goes on from where this one stopped.
+pub async fn carry_out(x: &Imports, scope: Scope, id: Uuid) -> Result<(), Error> {
+    let (status, asked): (String, serde_json::Value) = {
+        let mut tx = x.db.scoped(scope).await?;
+        sqlx::query_as("SELECT status, coalesce(asked, '{}'::jsonb) FROM agent_imports WHERE id = $1")
+            .bind(id)
+            .fetch_optional(&mut *tx)
+            .await
+            .map_err(db_err)?
+            .ok_or_else(Error::not_found)?
+    };
+    // Done, or taken by an earlier delivery of the same job.
+    if status != "running" {
+        return Ok(());
+    }
+    let asked: Asked = serde_json::from_value(asked).map_err(Error::internal)?;
+    let dir = unpacked(x, scope, id).await?;
+    let found = super::scan_dir(dir.clone())
+        .await?
+        .ok_or_else(|| Error::new(ErrorKind::Internal, "the archive is no longer recognized"))?;
+    let before: Vec<(String, String, Uuid)> = {
+        let mut tx = x.db.scoped(scope).await?;
+        sqlx::query_as(
+            "SELECT kind, source_key, object_id FROM agent_import_items
+             WHERE import_id = $1 AND source_key IS NOT NULL ORDER BY created_at",
+        )
+        .bind(id)
+        .fetch_all(&mut *tx)
+        .await
+        .map_err(db_err)?
+    };
+    let totals = HashMap::from([
+        ("memory", found.docs.len()),
+        ("skills", found.skills.len()),
+        ("secrets", asked.secrets.len()),
+        ("files", found.copy.len()),
+        (
+            "conversations",
+            found.conversations.iter().map(|c| c.plan.all()).sum(),
+        ),
+        (
+            "projects",
+            found.kept.automations.len() + found.kept.projects.iter().map(|p| p.tasks.len()).sum::<usize>(),
+        ),
+        ("check", 0),
+    ]);
+    let job = Job {
+        x,
+        scope,
+        id,
+        platform: found.platform,
+        dir: &dir,
+        before: before.into_iter().map(|(k, s, o)| ((k, s), o)).collect(),
+        given: Mutex::new(HashSet::new()),
+        steps: Mutex::new((waiting(&totals), Instant::now())),
+    };
+    let done = super::perform(&job, found, &asked.secrets).await;
+    let (report, pieces) = match done {
+        Ok(d) => d,
+        Err(e) => {
+            job.failed().await?;
+            return Err(e);
+        }
+    };
+    let mut tx = x.db.scoped(scope).await?;
+    digest::start(&mut tx, scope, id, job.platform, &asked.digest, pieces).await?;
+    finish(&mut tx, scope, id, "done", &report).await?;
+    tx.commit().await.map_err(db_err)?;
+    remove_dir(&dir).await;
+    tracing::info!(import = %id, documents = report.memory_documents + report.documents,
+        conversations = report.conversations, files = report.files_copied, tasks = report.tasks,
+        automations = report.automations, "agent import finished");
+    Ok(())
+}
+
+async fn finish(tx: &mut Tx, scope: Scope, id: Uuid, status: &str, report: &Report) -> Result<(), Error> {
+    sqlx::query("UPDATE agent_imports SET status = $2, report = $3, finished_at = now() WHERE id = $1")
+        .bind(id)
+        .bind(status)
+        .bind(serde_json::to_value(report).map_err(Error::internal)?)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    audit(
+        tx,
+        AuditEntry {
+            tenant_id: Some(scope.tenant_id),
+            actor_type: "user",
+            actor_id: Some(scope.user_id),
+            target_type: Some("agent_import"),
+            target_id: Some(id.to_string()),
+            metadata: json!({
+                "memory_documents": report.memory_documents + report.instructions + report.documents,
+                "skills": report.skills.iter().filter(|s| s.skill_id.is_some()).count(),
+                "conversations": report.conversations,
+                "secrets": report.secrets.iter().filter(|s| s.outcome == "vault" || s.outcome == "provider").count(),
+                "files": report.files_copied,
+                "automations": report.automations,
+                "tasks": report.tasks,
+            }),
+            ..AuditEntry::new("agent_import.run", if status == "done" { "success" } else { "failure" })
+        },
+    )
+    .await
+}
+
+/// Ends an import that no try could finish. What it made stays, and it can be started again.
+pub async fn give_up(x: &Imports, scope: Scope, id: Uuid, why: &str) -> Result<(), Error> {
+    let report = Report {
+        error: Some(why.chars().take(300).collect()),
+        ..Report::default()
+    };
+    let mut tx = x.db.scoped(scope).await?;
+    finish(&mut tx, scope, id, "failed", &report).await?;
+    tx.commit().await.map_err(db_err)?;
+    remove_dir(&dir_of(&x.stores, id)).await;
+    Ok(())
+}
+
+/// The worker's side.
+#[derive(Clone)]
+pub struct Runner(pub Imports);
+
+impl Handler for Runner {
+    fn kind(&self) -> &'static str {
+        RUN_KIND
+    }
+
+    fn handle(&self, job: ClaimedJob, _ctx: JobContext) -> HandlerFuture {
+        let this = Arc::new(self.clone());
+        Box::pin(async move {
+            let p: RunJob = serde_json::from_value(job.payload.clone())
+                .map_err(|e| JobError::Permanent(format!("invalid import payload: {e}")))?;
+            let scope = Scope {
+                tenant_id: p.tenant_id,
+                user_id: p.user_id,
+            };
+            let Err(e) = carry_out(&this.0, scope, p.import_id).await else {
+                return Ok(());
+            };
+            tracing::warn!(import = %p.import_id, attempt = job.attempts, error = %e.message, "agent import stopped");
+            if job.attempts < TRIES {
+                return Err(JobError::Retryable(e.message));
+            }
+            give_up(&this.0, scope, p.import_id, &e.message)
+                .await
+                .map_err(|e| JobError::Permanent(e.message))?;
+            Err(JobError::Permanent(e.message))
+        })
+    }
+}

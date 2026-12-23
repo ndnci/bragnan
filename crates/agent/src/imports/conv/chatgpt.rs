@@ -258,7 +258,6 @@ mod tests {
     #![allow(clippy::unwrap_used, clippy::expect_used)]
     use super::super::testing::file;
     use super::super::{Format, read_all};
-    use super::*;
 
     #[test]
     fn the_branch_shown_last_is_followed() {

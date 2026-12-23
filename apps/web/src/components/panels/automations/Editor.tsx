@@ -411,7 +411,7 @@ export function AutomationEditor({
               maxRows={10}
               label={t("fields.prompt")}
               description={t("fields.promptHelp")}
-              maxLength={4000}
+              maxLength={20000}
               value={prompt}
               error={errs["action_config.prompt"]}
               onChange={(e) => setPrompt(e.currentTarget.value)}

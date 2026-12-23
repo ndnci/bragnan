@@ -27,6 +27,7 @@ pub const ENCRYPTED_TABLES: &[(&str, &str)] = &[
     ("oauth_connections", "oauth.tokens"),
     ("oauth_attempts", "oauth.attempt"),
     ("agent_import_remotes", "import.ssh_key"),
+    ("kept_files", "kept.file"),
     ("platform_connections", "platform.token"),
     ("instance_mail", "instance.mail"),
     ("instance_options", "instance.option"),

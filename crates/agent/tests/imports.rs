@@ -107,6 +107,21 @@ async fn world() -> World {
     World { db, x, me }
 }
 
+/// Starts an import, then does the worker's part.
+async fn run_import(
+    x: &Imports,
+    me: Scope,
+    id: Uuid,
+    secrets: &[Choice],
+    read: &Read,
+) -> Result<AgentImport, bragnan_core::Error> {
+    let started = imports::start(x, me, id, secrets, read).await?;
+    assert_eq!(started.status, "running");
+    imports::job::carry_out(x, me, id).await?;
+    let mut tx = x.db.scoped(me).await?;
+    imports::get(&mut tx, id).await
+}
+
 async fn upload(w: &World, name: &str) -> AgentImport {
     let staged = stage_bytes(&w.x.stores.staging_dir(), &archive(name))
         .await
@@ -270,7 +285,7 @@ async fn an_openclaw_folder_is_previewed_then_imported_where_each_part_belongs()
 
     // The run: the OpenRouter key becomes a model provider, the bot token goes to the vault,
     // the Anthropic key is left out.
-    let done = imports::run(
+    let done = run_import(
         &w.x,
         w.me,
         p.id,
@@ -407,7 +422,7 @@ async fn an_openclaw_folder_is_previewed_then_imported_where_each_part_belongs()
     );
 
     // An import runs once.
-    let again = imports::run(&w.x, w.me, p.id, &[], &Read::default())
+    let again = run_import(&w.x, w.me, p.id, &[], &Read::default())
         .await
         .unwrap_err();
     assert_eq!(again.kind, ErrorKind::Conflict);
@@ -450,7 +465,7 @@ async fn hermes_claude_code_and_chatgpt_archives_are_imported_too() {
             .any(|f| f.path == ".hermes/config.yaml"),
         "no secret in it"
     );
-    let r = imports::run(
+    let r = run_import(
         &w.x,
         w.me,
         hermes.id,
@@ -490,7 +505,7 @@ async fn hermes_claude_code_and_chatgpt_archives_are_imported_too() {
             .any(|l| l.path == ".claude/.credentials.json" && l.reason == "subscription_login")
     );
     assert_eq!(claude.preview.secrets.len(), 1);
-    let r = imports::run(&w.x, w.me, claude.id, &[], &Read::default())
+    let r = run_import(&w.x, w.me, claude.id, &[], &Read::default())
         .await
         .unwrap()
         .report
@@ -520,7 +535,7 @@ async fn hermes_claude_code_and_chatgpt_archives_are_imported_too() {
     // ChatGPT, twice: the second time adds nothing.
     let chatgpt = upload(&w, "chatgpt").await;
     assert_eq!(chatgpt.platform, Platform::Chatgpt);
-    let r = imports::run(&w.x, w.me, chatgpt.id, &[], &Read::default())
+    let r = run_import(&w.x, w.me, chatgpt.id, &[], &Read::default())
         .await
         .unwrap()
         .report
@@ -528,7 +543,7 @@ async fn hermes_claude_code_and_chatgpt_archives_are_imported_too() {
     assert_eq!((r.conversations, r.messages), (2, 5));
     assert_eq!(r.files_copied, 4);
     let again = upload(&w, "chatgpt").await;
-    let r = imports::run(&w.x, w.me, again.id, &[], &Read::default())
+    let r = run_import(&w.x, w.me, again.id, &[], &Read::default())
         .await
         .unwrap()
         .report
@@ -540,9 +555,7 @@ async fn hermes_claude_code_and_chatgpt_archives_are_imported_too() {
 async fn imported_conversations_are_read_only_and_never_continued() {
     let w = world().await;
     let p = upload(&w, "chatgpt").await;
-    imports::run(&w.x, w.me, p.id, &[], &Read::default())
-        .await
-        .unwrap();
+    run_import(&w.x, w.me, p.id, &[], &Read::default()).await.unwrap();
     let mut tx = w.db.scoped(w.me).await.unwrap();
     let imported: Uuid =
         sqlx::query_scalar("SELECT id FROM conversations WHERE imported_from = 'chatgpt' LIMIT 1")
@@ -615,7 +628,7 @@ async fn unknown_archives_are_refused_and_previews_can_be_cancelled() {
     assert_eq!(cancelled.status, "cancelled");
     assert!(!imports::dir_of(&w.x.stores, p.id).exists());
     assert_eq!(
-        imports::run(&w.x, w.me, p.id, &[], &Read::default())
+        run_import(&w.x, w.me, p.id, &[], &Read::default())
             .await
             .unwrap_err()
             .kind,

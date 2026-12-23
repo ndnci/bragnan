@@ -14,6 +14,7 @@ use time::Date;
 use zeroize::Zeroizing;
 
 use super::conv::{self, Format};
+use super::stores::{self, Store};
 use super::text;
 use crate::skill_files::{self, Folder};
 
@@ -141,6 +142,8 @@ pub struct Scan {
     pub docs: Vec<Doc>,
     pub skills: Vec<SkillDir>,
     pub conversations: Vec<ConvFile>,
+    /// What it ran by itself, its projects and its tasks.
+    pub kept: Store,
     pub secrets: Vec<Secret>,
     pub logins: Vec<Noted>,
     /// Files to copy into Files, with their sizes.
@@ -236,6 +239,7 @@ enum Role {
     /// Claude Code's memory files: one statement, with a `type` in its front matter.
     TypedMemory,
     Conversations(Format),
+    Store(stores::Kind),
     Secrets(SecretsFormat),
     Logins(&'static str),
     Skip(&'static str),
@@ -322,6 +326,12 @@ fn role(platform: Platform, rel: &str, has_workspace: bool) -> Role {
             if name.starts_with("openclaw-agent.sqlite-") {
                 return Role::Consumed;
             }
+            match rel {
+                "cron/jobs.json" => return Role::Store(stores::Kind::OpenclawJobs),
+                "state/openclaw.sqlite" => return Role::Store(stores::Kind::OpenclawDb),
+                "state/openclaw.sqlite-wal" | "state/openclaw.sqlite-shm" => return Role::Consumed,
+                _ => {}
+            }
             if parts.first() == Some(&"memory") && database(rel) {
                 return Role::Skip("derived_index");
             }
@@ -348,6 +358,17 @@ fn role(platform: Platform, rel: &str, has_workspace: bool) -> Role {
             "state.db-wal" | "state.db-shm" => return Role::Consumed,
             "config.yaml" => return Role::Secrets(SecretsFormat::Yaml),
             "auth.json" => return Role::Logins("subscription_login"),
+            "cron/jobs.json" => return Role::Store(stores::Kind::HermesJobs),
+            "projects.db" => return Role::Store(stores::Kind::HermesProjects),
+            r if r == "kanban.db" || (r.starts_with("kanban/boards/") && r.ends_with(".db")) => {
+                return Role::Store(stores::Kind::HermesTasks);
+            }
+            // Read with the database beside it.
+            r if ["kanban", "projects"].iter().any(|n| r.starts_with(n))
+                && (r.ends_with(".db-wal") || r.ends_with(".db-shm")) =>
+            {
+                return Role::Consumed;
+            }
             _ => {}
         },
         Platform::ClaudeCode => {
@@ -673,12 +694,14 @@ pub fn scan(dir: &Path, files: &[String]) -> Option<Scan> {
         docs: Vec::new(),
         skills: Vec::new(),
         conversations: Vec::new(),
+        kept: Store::default(),
         secrets: Vec::new(),
         logins: Vec::new(),
         copy: Vec::new(),
         not_imported: Vec::new(),
     };
     let mut found: Vec<Found> = Vec::new();
+    let mut kept: Vec<Store> = Vec::new();
 
     // Skill folders: every SKILL.md under a `skills/` folder; the files below it belong to it.
     let skill_dirs: Vec<String> = files
@@ -761,6 +784,16 @@ pub fn scan(dir: &Path, files: &[String]) -> Option<Scan> {
                     candidates.push(f.clone());
                 }
             },
+            Role::Store(kind) => {
+                match stores::read(kind, &full) {
+                    Ok(store) => kept.push(store),
+                    Err(_) => s.not_imported.push(noted(f, "unreadable")),
+                }
+                // The file as it was, too: it has what has no place here.
+                if !database(f) {
+                    candidates.push(f.clone());
+                }
+            }
             Role::Secrets(format) => {
                 let before = (found.len(), s.logins.len());
                 let read = read_text(&full).map(|t| secrets_of(&format, f, &t, &mut found, &mut s.logins));
@@ -829,6 +862,10 @@ pub fn scan(dir: &Path, files: &[String]) -> Option<Scan> {
         }
         s.copy.push((f, size));
     }
+    s.kept = stores::together(kept);
+    for p in &s.kept.programs {
+        s.not_imported.push(noted(p, "program"));
+    }
     s.secrets = finish_secrets(found);
     Some(s)
 }
@@ -893,6 +930,26 @@ impl ConvPlan {
     }
 }
 
+/// Something the other agent ran by itself. It arrives paused.
+#[derive(Debug, Clone, Serialize, Deserialize, utoipa::ToSchema)]
+#[schema(as = AgentImportAutomation)]
+pub struct AutomationPlan {
+    pub name: String,
+    /// Its rhythm, in the other agent's words.
+    pub rhythm: String,
+    /// It was running there.
+    pub was_on: bool,
+    /// Its rhythm is not kept here: it is started by hand.
+    pub by_hand: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, utoipa::ToSchema)]
+#[schema(as = AgentImportProject)]
+pub struct ProjectPlan {
+    pub name: String,
+    pub tasks: usize,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize, utoipa::ToSchema)]
 #[schema(as = AgentImportSecret)]
 pub struct SecretOffer {
@@ -924,6 +981,10 @@ pub struct Preview {
     pub memory: Vec<DocPlan>,
     pub skills: Vec<SkillPlan>,
     pub conversations: Vec<ConvPlan>,
+    #[serde(default)]
+    pub automations: Vec<AutomationPlan>,
+    #[serde(default)]
+    pub projects: Vec<ProjectPlan>,
     pub secrets: Vec<SecretOffer>,
     /// Subscription logins and login state: never imported.
     pub logins: Vec<Noted>,
@@ -995,6 +1056,26 @@ impl Scan {
                 })
                 .collect(),
             conversations: self.conversations.iter().map(|c| c.plan.clone()).collect(),
+            automations: self
+                .kept
+                .automations
+                .iter()
+                .map(|a| AutomationPlan {
+                    name: a.name.clone(),
+                    rhythm: a.rhythm.clone(),
+                    was_on: a.was_on,
+                    by_hand: a.when == stores::When::ByHand,
+                })
+                .collect(),
+            projects: self
+                .kept
+                .projects
+                .iter()
+                .map(|p| ProjectPlan {
+                    name: p.name.clone(),
+                    tasks: p.tasks.len(),
+                })
+                .collect(),
             secrets: self
                 .secrets
                 .iter()

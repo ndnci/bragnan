@@ -408,7 +408,20 @@ impl Process {
         .register(bragnan_agent::embedding_models::Install {
             embedders: embedders.clone(),
         })
-        // Reading what was imported (ADR-0056), one segment per job.
+        // What was imported from another assistant (ADR-0135), step by step, then its reading (ADR-0056), one
+        // segment per job.
+        .register(bragnan_agent::imports::job::Runner(
+            bragnan_agent::imports::Imports {
+                db: self.queue.db().clone(),
+                stores: stores.clone(),
+                env: envelope.clone(),
+                mode: cfg.mode,
+                limits: bragnan_files::Limits {
+                    default_quota: cfg.files.default_quota_bytes,
+                    scanning: cfg.files.clamav_addr.is_some(),
+                },
+            },
+        ))
         .register(bragnan_agent::imports::digest::Digester {
             envelope: envelope.clone(),
             mode: cfg.mode,

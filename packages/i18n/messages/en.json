@@ -10565,6 +10565,7 @@
       "agent_research": "Deep research",
       "agent_run": "Request",
       "agent_import_digest": "Reading an import",
+      "agent_import_run": "Importing from another assistant",
       "apps_publications_check": "Asking the catalog what it decided",
       "apps_python_runtime": "Preparing Python for apps",
       "apps_review": "Security review of an app",

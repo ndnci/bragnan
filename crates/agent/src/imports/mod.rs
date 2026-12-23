@@ -8,8 +8,11 @@
 pub mod archive;
 pub mod conv;
 pub mod digest;
+pub mod job;
+mod kept;
 pub mod remote;
 pub mod scan;
+pub mod stores;
 pub mod text;
 
 use std::path::{Path, PathBuf};
@@ -18,7 +21,7 @@ use std::sync::Arc;
 use bragnan_core::config::Mode;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::redact::mask_secret_lines;
-use bragnan_db::{AuditEntry, Db, Scope, Tx, audit, db_err, sqlx};
+use bragnan_db::{Db, Scope, Tx, db_err, sqlx};
 use bragnan_files::{Limits, Stores, Upload};
 use bragnan_memory::ingest::{self, Added, NewSource};
 use bragnan_storage::Staged;
@@ -31,6 +34,8 @@ use time::OffsetDateTime;
 use uuid::Uuid;
 use zeroize::Zeroizing;
 
+use job::Job;
+pub use job::{Step, start};
 pub use scan::{Noted, Platform, Preview, Scan, SecretKind};
 
 /// A preview is kept this long before it is cancelled and its files deleted.
@@ -63,7 +68,7 @@ pub fn link_for(public_url: &str, method: Option<&str>) -> String {
 
 /// A secret the person ticked: into the vault, or into a model provider when it is a key of
 /// one Bragnan supports.
-#[derive(Debug, Clone, Deserialize, utoipa::ToSchema)]
+#[derive(Debug, Clone, Deserialize, utoipa::ToSchema, Serialize)]
 #[schema(as = AgentImportChoice)]
 pub struct Choice {
     pub id: String,
@@ -96,6 +101,26 @@ pub struct SecretResult {
 /// Documents of an import that also become memory documents, at most.
 pub const MAX_DOCUMENTS: usize = 500;
 
+/// One kind of thing, counted at both ends.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, utoipa::ToSchema)]
+#[schema(as = AgentImportCounted)]
+pub struct Counted {
+    /// `conversations`, `messages`, `files`, `tasks` or `automations`.
+    pub what: String,
+    /// In the archive.
+    pub expected: usize,
+    /// In Bragnan.
+    pub there: usize,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, utoipa::ToSchema)]
+#[schema(as = AgentImportCheck)]
+pub struct Check {
+    /// Nothing is missing.
+    pub whole: bool,
+    pub lines: Vec<Counted>,
+}
+
 /// What an import did. Names, paths and counts only.
 #[derive(Debug, Clone, Default, Serialize, Deserialize, utoipa::ToSchema)]
 #[schema(as = AgentImportReport)]
@@ -119,6 +144,21 @@ pub struct Report {
     /// What was seen in them and is not among their messages, and why.
     #[serde(default)]
     pub aside: conv::Aside,
+    /// What it ran by itself, paused here.
+    #[serde(default)]
+    pub automations: usize,
+    /// Those whose rhythm is not kept here: they are started by hand.
+    #[serde(default)]
+    pub automations_by_hand: usize,
+    /// Those an earlier import made.
+    #[serde(default)]
+    pub automations_known: usize,
+    #[serde(default)]
+    pub projects: usize,
+    #[serde(default)]
+    pub tasks: usize,
+    #[serde(default)]
+    pub tasks_known: usize,
     pub secrets: Vec<SecretResult>,
     pub files_copied: usize,
     pub files_bytes: u64,
@@ -126,6 +166,9 @@ pub struct Report {
     pub folder_id: Option<Uuid>,
     pub logins: Vec<Noted>,
     pub not_imported: Vec<Noted>,
+    /// What is there once all is done, against what the archive holds.
+    #[serde(default)]
+    pub check: Option<Check>,
     /// Why the import stopped, when it failed.
     pub error: Option<String>,
 }
@@ -140,6 +183,10 @@ pub struct AgentImport {
     pub status: String,
     pub preview: Preview,
     pub report: Option<Report>,
+    /// Where it is, once started.
+    pub steps: Vec<Step>,
+    /// The archive as it came, kept encrypted: its size.
+    pub archive_bytes: Option<i64>,
     /// The reading of what was imported (ADR-0056).
     pub digest: digest::Progress,
     /// The price of the model that would read it, when known (for the estimate).
@@ -159,9 +206,12 @@ type Row = (
     Option<Value>,
     OffsetDateTime,
     Option<OffsetDateTime>,
+    Value,
+    Option<i64>,
 );
 
-const COLUMNS: &str = "id, platform, file_name, status, preview, report, created_at, finished_at";
+const COLUMNS: &str = "id, platform, file_name, status, preview, report, created_at, finished_at, steps,
+    (SELECT a.plain_size FROM kept_files a WHERE a.id = agent_imports.id)";
 
 fn from_row(r: Row) -> Result<AgentImport, Error> {
     Ok(AgentImport {
@@ -176,6 +226,8 @@ fn from_row(r: Row) -> Result<AgentImport, Error> {
             .transpose()
             .map_err(Error::internal)?,
         digest: digest::Progress::default(),
+        steps: serde_json::from_value(r.8).map_err(Error::internal)?,
+        archive_bytes: r.9,
         price: None,
         created_at: r.6,
         finished_at: r.7,
@@ -223,10 +275,17 @@ async fn sweep(x: &Imports, tx: &mut Tx) -> Result<(), Error> {
     .execute(&mut **tx)
     .await
     .map_err(db_err)?;
+    // What was never imported is not kept.
+    sqlx::query(
+        "DELETE FROM kept_files a USING agent_imports i WHERE i.id = a.id AND i.status = 'cancelled'",
+    )
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
     sqlx::query(
         "UPDATE agent_imports SET status = 'failed', finished_at = now(),
                 report = '{\"error\": \"interrupted\"}'::jsonb
-         WHERE status = 'running' AND created_at < now() - interval '1 day'",
+         WHERE status = 'running' AND coalesce(started_at, created_at) < now() - interval '1 day'",
     )
     .execute(&mut **tx)
     .await
@@ -253,6 +312,8 @@ fn list_files(dir: &Path) -> Vec<String> {
             }
         }
     }
+    // What says that it was unpacked whole is not of the archive.
+    out.retain(|f| f != job::WHOLE);
     out.sort();
     out
 }
@@ -295,9 +356,12 @@ pub(crate) async fn create_with(
     let unpacked = tokio::task::spawn_blocking(move || archive::unpack_with(&archive, &target, links))
         .await
         .map_err(Error::internal);
-    staged.discard().await;
+    if !matches!(unpacked, Ok(Ok(_))) {
+        staged.discard().await;
+    }
     unpacked??;
     let Some(found) = scan_dir(dir.clone()).await? else {
+        staged.discard().await;
         remove_dir(&dir).await;
         return Err(archive::file_error(
             ErrorKind::Validation,
@@ -324,11 +388,24 @@ pub(crate) async fn create_with(
         .map_err(db_err)?;
         let out = with_progress(&mut tx, row).await?;
         tx.commit().await.map_err(db_err)?;
-        Ok::<_, Error>(out)
+        job::keep(x, scope, id, staged, links == archive::Links::Skip).await?;
+        job::mark_whole(&dir).await?;
+        Ok::<_, Error>(AgentImport {
+            archive_bytes: Some(i64::try_from(staged.size).unwrap_or(i64::MAX)),
+            ..out
+        })
     }
     .await;
+    staged.discard().await;
     if saved.is_err() {
         remove_dir(&dir).await;
+        let mut tx = x.db.scoped(scope).await?;
+        sqlx::query("UPDATE agent_imports SET status = 'cancelled', finished_at = now() WHERE id = $1")
+            .bind(id)
+            .execute(&mut *tx)
+            .await
+            .map_err(db_err)?;
+        tx.commit().await.map_err(db_err)?;
     }
     tracing::info!(import = %id, platform = found.platform.as_str(), files = preview.files_total,
         secrets = preview.secrets.len(), "agent import previewed");
@@ -377,117 +454,20 @@ pub async fn cancel(x: &Imports, scope: Scope, id: Uuid) -> Result<AgentImport, 
         .execute(&mut *tx)
         .await
         .map_err(db_err)?;
+    job::forget_archive(&mut tx, id).await?;
     let out = get(&mut tx, id).await?;
     tx.commit().await.map_err(db_err)?;
     remove_dir(&dir_of(&x.stores, id)).await;
     Ok(out)
 }
 
-/// Runs a previewed import with the secrets the person ticked, then deletes its files and starts
-/// reading what the person chose to have read (ADR-0056).
-pub async fn run(
-    x: &Imports,
-    scope: Scope,
-    id: Uuid,
-    choices: &[Choice],
-    read: &digest::Choice,
-) -> Result<AgentImport, Error> {
-    {
-        let mut tx = x.db.scoped(scope).await?;
-        if bragnan_memory::store::private_mode(&mut tx).await? {
-            return Err(Error::new(
-                ErrorKind::Conflict,
-                "“Remember nothing for now” is on in Memory. Turn it off to import.",
-            ));
-        }
-        let (status, fresh): (String, bool) = sqlx::query_as(sqlx::AssertSqlSafe(format!(
-            "SELECT status, created_at > now() - interval '{PREVIEW_HOURS} hours' FROM agent_imports
-             WHERE id = $1 FOR UPDATE"
-        )))
-        .bind(id)
-        .fetch_optional(&mut *tx)
-        .await
-        .map_err(db_err)?
-        .ok_or_else(Error::not_found)?;
-        if status != "previewed" || !fresh {
-            return Err(Error::new(
-                ErrorKind::Conflict,
-                "This import is no longer waiting: upload the archive again.",
-            ));
-        }
-        sqlx::query("UPDATE agent_imports SET status = 'running' WHERE id = $1")
-            .bind(id)
-            .execute(&mut *tx)
-            .await
-            .map_err(db_err)?;
-        tx.commit().await.map_err(db_err)?;
-    }
-    let dir = dir_of(&x.stores, id);
-    let outcome = match scan_dir(dir.clone()).await {
-        Ok(Some(found)) => perform(x, scope, &dir, found, choices).await,
-        Ok(None) => Err(Error::new(
-            ErrorKind::Conflict,
-            "The archive's files are gone: upload it again.",
-        )),
-        Err(e) => Err(e),
-    };
-    remove_dir(&dir).await;
-    let (status, report, read_now) = match outcome {
-        Ok((r, read_now)) => ("done", r, Some(read_now)),
-        Err(e) => (
-            "failed",
-            Report {
-                error: Some(e.message.chars().take(300).collect()),
-                ..Report::default()
-            },
-            None,
-        ),
-    };
-    let mut tx = x.db.scoped(scope).await?;
-    sqlx::query("UPDATE agent_imports SET status = $2, report = $3, finished_at = now() WHERE id = $1")
-        .bind(id)
-        .bind(status)
-        .bind(serde_json::to_value(&report).map_err(Error::internal)?)
-        .execute(&mut *tx)
-        .await
-        .map_err(db_err)?;
-    if let Some((platform, pieces)) = read_now {
-        digest::start(&mut tx, scope, id, platform, read, pieces).await?;
-    }
-    audit(
-        &mut tx,
-        AuditEntry {
-            tenant_id: Some(scope.tenant_id),
-            actor_type: "user",
-            actor_id: Some(scope.user_id),
-            target_type: Some("agent_import"),
-            target_id: Some(id.to_string()),
-            metadata: json!({
-                "memory_documents": report.memory_documents + report.instructions + report.documents,
-                "skills": report.skills.iter().filter(|s| s.skill_id.is_some()).count(),
-                "conversations": report.conversations,
-                "secrets": report.secrets.iter().filter(|s| s.outcome == "vault" || s.outcome == "provider").count(),
-                "files": report.files_copied,
-            }),
-            ..AuditEntry::new("agent_import.run", if status == "done" { "success" } else { "failure" })
-        },
-    )
-    .await?;
-    let out = get(&mut tx, id).await?;
-    tx.commit().await.map_err(db_err)?;
-    tracing::info!(import = %id, status, documents = report.memory_documents + report.documents,
-        conversations = report.conversations, files = report.files_copied, "agent import finished");
-    Ok(out)
-}
-
+/// Everything an import does, in the order of its steps. What cannot be imported is noted; an error is the
+/// server's own.
 async fn perform(
-    x: &Imports,
-    scope: Scope,
-    dir: &Path,
+    j: &Job<'_>,
     found: Scan,
     choices: &[Choice],
-) -> Result<(Report, (Platform, Vec<digest::Piece>)), Error> {
-    let platform = found.platform;
+) -> Result<(Report, Vec<digest::Piece>), Error> {
     let mut report = Report {
         logins: found.logins.clone(),
         not_imported: found.not_imported.clone(),
@@ -496,25 +476,111 @@ async fn perform(
     let mut copy = found.copy.clone();
     let mut pieces = Vec::new();
 
-    import_memory(x, scope, &found, &mut report, &mut pieces).await?;
-    import_skills(x, scope, dir, &found, &mut report, &mut copy).await;
-    import_secrets(x, scope, &found, choices, &mut report).await?;
+    j.begin("memory").await?;
+    import_memory(j, &found, &mut report, &mut pieces).await?;
+    j.end("memory").await?;
+    j.begin("skills").await?;
+    import_skills(j, &found, &mut report, &mut copy).await?;
+    j.end("skills").await?;
+    j.begin("secrets").await?;
+    import_secrets(j, &found, choices, &mut report).await?;
+    j.end("secrets").await?;
     // Before the conversations: a picture of a message is one of these files.
-    let copied = copy_files(x, scope, dir, &found, &copy, &mut report, &mut pieces).await?;
-    import_conversations(x, scope, dir, &found, &copied, &mut report, &mut pieces).await?;
-    Ok((report, (platform, pieces)))
+    j.begin("files").await?;
+    let copied = copy_files(j, &found, &copy, &mut report, &mut pieces).await?;
+    let files = Counted {
+        what: "files".into(),
+        expected: copy.len(),
+        there: report.files_copied,
+    };
+    j.end("files").await?;
+    j.begin("conversations").await?;
+    import_conversations(j, &found, &copied, &mut report, &mut pieces).await?;
+    j.end("conversations").await?;
+    j.begin("projects").await?;
+    kept::import(j, &found.kept, &copied, &mut report).await?;
+    j.end("projects").await?;
+    j.begin("check").await?;
+    report.check = Some(check(j, &found, &report, files).await?);
+    j.end("check").await?;
+    Ok((report, pieces))
+}
+
+/// Counts what is there against what the archive holds.
+async fn check(j: &Job<'_>, found: &Scan, report: &Report, files: Counted) -> Result<Check, Error> {
+    let mut tx = j.x.db.scoped(j.scope).await?;
+    let there: Vec<(String, i64)> =
+        sqlx::query_as("SELECT kind, count(*) FROM agent_import_items WHERE import_id = $1 GROUP BY kind")
+            .bind(j.id)
+            .fetch_all(&mut *tx)
+            .await
+            .map_err(db_err)?;
+    let messages: i64 = sqlx::query_scalar(
+        "SELECT count(*) FROM messages m JOIN agent_import_items i ON i.object_id = m.conversation_id
+         WHERE i.import_id = $1 AND i.kind = 'conversation'",
+    )
+    .bind(j.id)
+    .fetch_one(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    let of = |kind: &str| {
+        there
+            .iter()
+            .find(|(k, _)| k == kind)
+            .and_then(|(_, n)| usize::try_from(*n).ok())
+            .unwrap_or(0)
+    };
+    let line = |what: &str, expected: usize, there: usize| Counted {
+        what: what.into(),
+        expected,
+        there,
+    };
+    let plan =
+        |f: fn(&scan::ConvPlan) -> usize| found.conversations.iter().map(|c| f(&c.plan)).sum::<usize>();
+    let known = report.conversation_duplicates;
+    let mut lines = vec![
+        line(
+            "conversations",
+            plan(scan::ConvPlan::all).saturating_sub(known),
+            of("conversation"),
+        ),
+        files,
+        line(
+            "tasks",
+            found.kept.projects.iter().map(|p| p.tasks.len()).sum(),
+            report.tasks + report.tasks_known,
+        ),
+        line(
+            "automations",
+            found.kept.automations.len(),
+            report.automations + report.automations_known,
+        ),
+    ];
+    // Those of conversations known from an earlier import are not counted again.
+    if known == 0 {
+        lines.insert(
+            1,
+            line(
+                "messages",
+                plan(|p| p.messages),
+                usize::try_from(messages).unwrap_or(0),
+            ),
+        );
+    }
+    lines.retain(|l| l.expected > 0);
+    Ok(Check {
+        whole: lines.iter().all(|l| l.there >= l.expected),
+        lines,
+    })
 }
 
 /// Adds a memory document of the import and queues its indexing; `None` when memory already
 /// had the same content.
-async fn add_document(
-    x: &Imports,
-    scope: Scope,
-    platform: Platform,
-    path: &str,
-    mime: &str,
-    bytes: Vec<u8>,
-) -> Result<Option<Uuid>, Error> {
+async fn add_document(j: &Job<'_>, path: &str, mime: &str, bytes: Vec<u8>) -> Result<Option<Uuid>, Error> {
+    if let Some(id) = j.earlier("document", path) {
+        return Ok(Some(id));
+    }
+    let (scope, platform) = (j.scope, j.platform);
     let title: String = path
         .rsplit('/')
         .next()
@@ -522,7 +588,7 @@ async fn add_document(
         .chars()
         .take(300)
         .collect();
-    let mut tx = x.db.scoped(scope).await?;
+    let mut tx = j.x.db.scoped(scope).await?;
     let added = ingest::add(
         &mut tx,
         scope,
@@ -547,6 +613,7 @@ async fn add_document(
     let id = match added {
         Added::Queued { source } => {
             crate::memory::request_ingest(&mut tx, scope, source.id).await?;
+            kept::made(&mut tx, scope, j.id, "document", source.id, Some(path)).await?;
             Some(source.id)
         }
         Added::Unchanged { .. } => None,
@@ -557,8 +624,7 @@ async fn add_document(
 
 /// Instructions and memory files become memory documents (secret lines masked), read later.
 async fn import_memory(
-    x: &Imports,
-    scope: Scope,
+    j: &Job<'_>,
     found: &Scan,
     report: &mut Report,
     pieces: &mut Vec<digest::Piece>,
@@ -566,16 +632,8 @@ async fn import_memory(
     for d in &found.docs {
         let text = mask_secret_lines(&d.text).into_owned();
         let chars = text.chars().count();
-        match add_document(
-            x,
-            scope,
-            found.platform,
-            &d.path,
-            "text/markdown",
-            text.into_bytes(),
-        )
-        .await
-        {
+        j.one_more("memory").await?;
+        match add_document(j, &d.path, "text/markdown", text.into_bytes()).await {
             Ok(Some(source_id)) => {
                 if d.instructions {
                     report.instructions += 1;
@@ -602,19 +660,24 @@ async fn import_memory(
 }
 
 async fn import_skills(
-    x: &Imports,
-    scope: Scope,
-    dir: &Path,
+    j: &Job<'_>,
     found: &Scan,
     report: &mut Report,
     copy: &mut Vec<(String, u64)>,
-) {
+) -> Result<(), Error> {
+    let (x, scope, dir) = (j.x, j.scope, j.dir);
     for k in &found.skills {
+        j.one_more("skills").await?;
+        let earlier = j.earlier("skill", &k.path);
         let mut result = SkillResult {
             path: k.path.clone(),
             ..SkillResult::default()
         };
         let outcome = match &k.folder {
+            Ok(folder) if earlier.is_some() => {
+                result.name = Some(folder.parsed.draft.name.clone());
+                earlier.ok_or_else(String::new)
+            }
             Ok(folder) => {
                 result.name = Some(folder.parsed.draft.name.clone());
                 let origin = format!("import:{}/{}", found.platform.as_str(), k.path);
@@ -622,6 +685,7 @@ async fn import_skills(
                     let mut tx = x.db.scoped(scope).await?;
                     let skill =
                         crate::skill_files::import(&mut tx, scope, folder.clone(), Some(&origin)).await?;
+                    kept::made(&mut tx, scope, j.id, "skill", skill.id, Some(&k.path)).await?;
                     tx.commit().await.map_err(db_err)?;
                     Ok::<_, Error>(skill.id)
                 }
@@ -648,6 +712,7 @@ async fn import_skills(
         }
         report.skills.push(result);
     }
+    Ok(())
 }
 
 /// Where the files of an import went, to give each message its own.
@@ -659,6 +724,15 @@ struct Copied {
 impl Copied {
     fn add(&mut self, path: &str, id: Uuid) {
         self.by_path.insert(path.to_owned(), id);
+    }
+
+    /// Where a file of the other agent is in Files, or was there when it was not copied.
+    fn place(&self, path: &str, platform: Platform) -> String {
+        let id = self.find(path);
+        self.by_path.iter().find(|(_, i)| Some(**i) == id).map_or_else(
+            || path.to_owned(),
+            |(p, _)| format!("Imports/{}/{p}", platform.label()),
+        )
     }
 
     /// The file a message shows: where the other agent had it, seen from any folder above it, or
@@ -711,9 +785,7 @@ fn conversations_of(
 }
 
 async fn import_conversations(
-    x: &Imports,
-    scope: Scope,
-    dir: &Path,
+    j: &Job<'_>,
     found: &Scan,
     copied: &Copied,
     report: &mut Report,
@@ -722,6 +794,7 @@ async fn import_conversations(
     if found.conversations.is_empty() {
         return Ok(());
     }
+    let (x, scope, dir) = (j.x, j.scope, j.dir);
     let agent: Option<(Uuid, Uuid)> = {
         let mut tx = x.db.scoped(scope).await?;
         sqlx::query_as("SELECT id, workspace_id FROM agents WHERE owner_user_id = $1")
@@ -742,10 +815,20 @@ async fn import_conversations(
     for file in &found.conversations {
         let (mut list, read) = conversations_of(file.format, dir.join(&file.path));
         while let Some(mut c) = list.recv().await {
-            attach(x, scope, dir, found.platform, copied, &mut c, report).await?;
-            let mut tx = x.db.scoped(scope).await?;
-            let id = add_conversation(&mut tx, scope, agent, found.platform, &c).await?;
-            tx.commit().await.map_err(db_err)?;
+            j.one_more("conversations").await?;
+            let id = match j.earlier("conversation", &c.key) {
+                Some(id) => Some(id),
+                None => {
+                    attach(j, copied, &mut c, report).await?;
+                    let mut tx = x.db.scoped(scope).await?;
+                    let id = add_conversation(&mut tx, scope, agent, found.platform, &c).await?;
+                    if let Some(id) = id {
+                        kept::made(&mut tx, scope, j.id, "conversation", id, Some(&c.key)).await?;
+                    }
+                    tx.commit().await.map_err(db_err)?;
+                    id
+                }
+            };
             let Some(id) = id else {
                 report.conversation_duplicates += 1;
                 continue;
@@ -779,14 +862,12 @@ async fn import_conversations(
 /// Gives the files of each message their copy in Files; one the conversation holds itself is
 /// written there now.
 async fn attach(
-    x: &Imports,
-    scope: Scope,
-    dir: &Path,
-    platform: Platform,
+    j: &Job<'_>,
     copied: &Copied,
     c: &mut conv::Conversation,
     report: &mut Report,
 ) -> Result<(), Error> {
+    let (x, scope, dir, platform) = (j.x, j.scope, j.dir, j.platform);
     let mut folder = None;
     for a in c.messages.iter_mut().flat_map(|m| &mut m.extra.attachments) {
         let Some(data) = a.data.take() else {
@@ -819,6 +900,7 @@ async fn attach(
         match bragnan_files::store_upload(&x.db, &x.stores, scope, &up, &staged, x.limits).await {
             Ok(f) => {
                 a.file_id = Some(f.id);
+                j.made("file", f.id, &format!("{}: {}", c.key, a.name)).await?;
                 report.files_copied += 1;
                 report.files_bytes += f.size.max(0) as u64;
             }
@@ -940,12 +1022,12 @@ fn vault_fields(kind: SecretKind, value: &str, note: &str) -> Zeroizing<String> 
 }
 
 async fn import_secrets(
-    x: &Imports,
-    scope: Scope,
+    j: &Job<'_>,
     found: &Scan,
     choices: &[Choice],
     report: &mut Report,
 ) -> Result<(), Error> {
+    let (x, scope) = (j.x, j.scope);
     let label = found.platform.label();
     for s in &found.secrets {
         let mut result = SecretResult {
@@ -958,6 +1040,19 @@ async fn import_secrets(
             report.secrets.push(result);
             continue;
         };
+        j.one_more("secrets").await?;
+        if let Some(id) = j.earlier("provider", &s.id) {
+            result.outcome = "provider".into();
+            result.provider_id = Some(id);
+            report.secrets.push(result);
+            continue;
+        }
+        if let Some(id) = j.earlier("secret", &s.id) {
+            result.outcome = "vault".into();
+            result.item_id = Some(id);
+            report.secrets.push(result);
+            continue;
+        }
         if choice.as_provider
             && let Some(kind) = s.provider
         {
@@ -979,6 +1074,7 @@ async fn import_secrets(
                     },
                 )
                 .await?;
+                kept::made(&mut tx, scope, j.id, "provider", p.id, Some(&s.id)).await?;
                 tx.commit().await.map_err(db_err)?;
                 Ok::<_, Error>(p.id)
             }
@@ -1030,6 +1126,7 @@ async fn import_secrets(
                 },
             )
             .await?;
+            kept::made(&mut tx, scope, j.id, "secret", meta.id, Some(&s.id)).await?;
             tx.commit().await.map_err(db_err)?;
             Ok::<_, Error>(meta.id)
         }
@@ -1123,12 +1220,8 @@ async fn staged_of(path: PathBuf) -> Result<Staged, Error> {
 }
 
 /// A copied file memory can read becomes a memory document too.
-#[allow(clippy::too_many_arguments)]
 async fn add_file_document(
-    x: &Imports,
-    scope: Scope,
-    platform: Platform,
-    dir: &Path,
+    j: &Job<'_>,
     path: &str,
     name: &str,
     report: &mut Report,
@@ -1137,7 +1230,7 @@ async fn add_file_document(
     let Some(kind) = bragnan_memory::extract::Kind::detect("", Some(name)) else {
         return;
     };
-    let bytes = tokio::fs::read(dir.join(path)).await.unwrap_or_default();
+    let bytes = tokio::fs::read(j.dir.join(path)).await.unwrap_or_default();
     if bytes.is_empty() {
         return;
     }
@@ -1146,7 +1239,7 @@ async fn add_file_document(
     } else {
         bytes.len()
     };
-    match add_document(x, scope, platform, path, kind.mime(), bytes).await {
+    match add_document(j, path, kind.mime(), bytes).await {
         Ok(Some(source_id)) => {
             report.documents += 1;
             pieces.push(digest::Piece {
@@ -1163,16 +1256,30 @@ async fn add_file_document(
     }
 }
 
+/// A document memory can read is also a memory document, cited by recall.
+async fn read_too(
+    j: &Job<'_>,
+    found: &Scan,
+    path: &str,
+    size: u64,
+    report: &mut Report,
+    pieces: &mut Vec<digest::Piece>,
+) {
+    let is_doc = found.docs.iter().any(|d| d.path == path);
+    if !is_doc && report.documents < MAX_DOCUMENTS && scan::readable(path, size) {
+        let name = path.rsplit('/').next().unwrap_or(path);
+        add_file_document(j, path, name, report, pieces).await;
+    }
+}
+
 async fn copy_files(
-    x: &Imports,
-    scope: Scope,
-    dir: &Path,
+    j: &Job<'_>,
     found: &Scan,
     copy: &[(String, u64)],
     report: &mut Report,
     pieces: &mut Vec<digest::Piece>,
 ) -> Result<Copied, Error> {
-    let platform = found.platform;
+    let (x, scope, dir, platform) = (j.x, j.scope, j.dir, j.platform);
     let mut copied = Copied::default();
     if copy.is_empty() {
         return Ok(copied);
@@ -1185,7 +1292,15 @@ async fn copy_files(
         tx.commit().await.map_err(db_err)?;
     }
     let mut full = false;
-    for (path, _) in copy {
+    for (path, size) in copy {
+        j.one_more("files").await?;
+        if let Some(id) = j.earlier("file", path) {
+            copied.add(path, id);
+            report.files_copied += 1;
+            report.files_bytes += size;
+            read_too(j, found, path, *size, report, pieces).await;
+            continue;
+        }
         if full {
             report.not_imported.push(Noted {
                 path: path.clone(),
@@ -1215,14 +1330,10 @@ async fn copy_files(
         match bragnan_files::store_upload(&x.db, &x.stores, scope, &up, &staged, x.limits).await {
             Ok(f) => {
                 copied.add(path, f.id);
+                j.made("file", f.id, path).await?;
                 report.files_copied += 1;
                 report.files_bytes += f.size.max(0) as u64;
-                // A document memory can read is also a memory document, cited by recall.
-                let size = f.size.max(0) as u64;
-                let is_doc = found.docs.iter().any(|d| &d.path == path);
-                if !is_doc && report.documents < MAX_DOCUMENTS && scan::readable(path, size) {
-                    add_file_document(x, scope, platform, dir, path, name, report, pieces).await;
-                }
+                read_too(j, found, path, f.size.max(0) as u64, report, pieces).await;
             }
             Err(e) => {
                 let quota = e.fields.iter().any(|f| f.code == "quota");

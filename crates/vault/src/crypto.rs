@@ -50,7 +50,7 @@ fn aad(tenant: Uuid, record: Uuid, purpose: &str, version: u32, part: &str) -> V
     v
 }
 
-fn seal_raw(key: &[u8; KEY_LEN], msg: &[u8], aad: &[u8]) -> Result<Vec<u8>, Error> {
+pub(crate) fn seal_raw(key: &[u8; KEY_LEN], msg: &[u8], aad: &[u8]) -> Result<Vec<u8>, Error> {
     let cipher = XChaCha20Poly1305::new(key.into());
     let nonce_bytes: [u8; NONCE_LEN] = random_bytes();
     let nonce = XNonce::from(nonce_bytes);
@@ -63,7 +63,7 @@ fn seal_raw(key: &[u8; KEY_LEN], msg: &[u8], aad: &[u8]) -> Result<Vec<u8>, Erro
     Ok(out)
 }
 
-fn open_raw(key: &[u8; KEY_LEN], blob: &[u8], aad: &[u8]) -> Result<Zeroizing<Vec<u8>>, Error> {
+pub(crate) fn open_raw(key: &[u8; KEY_LEN], blob: &[u8], aad: &[u8]) -> Result<Zeroizing<Vec<u8>>, Error> {
     if blob.len() < NONCE_LEN + 16 {
         return Err(crypto_error());
     }

@@ -713,7 +713,7 @@ mod tests {
              INSERT INTO transcript_events VALUES ('one', 1, NULL, NULL), ('gone', 1, NULL, NULL);",
         )
         .unwrap();
-        let mut put = |s: &str, seq: i64, j: Option<String>, z: Option<Vec<u8>>| {
+        let put = |s: &str, seq: i64, j: Option<String>, z: Option<Vec<u8>>| {
             c.execute(
                 "INSERT INTO transcript_events VALUES (?1, ?2, ?3, ?4)",
                 rusqlite::params![s, seq, j, z],

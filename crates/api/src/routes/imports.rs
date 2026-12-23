@@ -111,7 +111,8 @@ pub struct RunRequest {
     pub digest: digest::Choice,
 }
 
-/// Imports a previewed archive, then deletes its files and starts reading what was chosen.
+/// Starts a previewed import, or one that failed: the worker does it, step by step (`steps`), then Bragnan
+/// starts reading what was chosen.
 #[utoipa::path(post, operation_id = "runAgentImport", path = "/api/v1/imports/{id}/run", tag = "imports",
     params(("id" = Uuid, Path)), request_body = RunRequest,
     responses((status = 200, body = AgentImport), (status = 404, body = Problem), (status = 409, body = Problem)))]
@@ -122,7 +123,7 @@ pub async fn run(
     Json(req): Json<RunRequest>,
 ) -> ApiResult<Json<AgentImport>> {
     Ok(Json(
-        imports::run(&imports_of(&state), ctx.scope(), id, &req.secrets, &req.digest).await?,
+        imports::start(&imports_of(&state), ctx.scope(), id, &req.secrets, &req.digest).await?,
     ))
 }
 
