@@ -125,6 +125,8 @@ export function withInbox(
     title: "Delete a task",
     risk: "sensitive",
     summary: `Delete a task: ${title}`,
+    // Its words say it all.
+    shown: [],
     arguments: { id: task(title) },
     status: "pending",
     can_remember: true,
