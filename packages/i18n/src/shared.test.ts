@@ -107,7 +107,7 @@ function sharedDemo() {
   return Object.fromEntries(
     locales.map((locale) => {
       const web = JSON.parse(readFileSync(join(messages, `${locale}.json`), "utf8")) as Web;
-      return [locale, only(web.demo, "requests plan budget orbits offlineReply unknownReply")];
+      return [locale, only(web.demo, "requests plan budget orbits plants offlineReply unknownReply")];
     }),
   );
 }

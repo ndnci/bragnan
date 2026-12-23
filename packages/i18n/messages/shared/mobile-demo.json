@@ -5,7 +5,8 @@
       "garden": "Summarise where the garden project stands.",
       "week": "Which tasks are due this week?",
       "budget": "What will the trip to Lisbon cost, depending on who comes?",
-      "orbits": "Show me how the Earth and the Moon move around the Sun."
+      "orbits": "Show me how the Earth and the Moon move around the Sun.",
+      "plants": "How many plants does the garden need, and what will they cost?"
     },
     "plan": {
       "recall": {
@@ -52,6 +53,24 @@
       "moon": "Moon",
       "scale": "The sizes and the distances are <b>not to scale</b>: with the real ones, the Earth would be too small to be seen."
     },
+    "plants": {
+      "intro": "Here is enough for the three raised beds. Change how many of each: the order below follows, and it can be saved as a PDF.",
+      "title": "Plants for the three beds",
+      "lavender": "Lavender",
+      "rosemary": "Rosemary",
+      "thyme": "Creeping thyme",
+      "lavenderAbout": "Along the south wall, one every 40 cm.",
+      "rosemaryAbout": "One at the corner of each bed.",
+      "thymeAbout": "Covers the ground, so there is less to weed.",
+      "badge": "Little water",
+      "order": "Order for Riverside Nursery",
+      "plant": "Plant",
+      "many": "How many",
+      "price": "Price each",
+      "cost": "Cost",
+      "total": "In all",
+      "left": "It leaves <b>{left}</b> of the garden budget for the terrace."
+    },
     "offlineReply": "Offline test model (no AI provider is connected): I received your message “{request}”. Connect a model provider in My Bragnan <arrow></arrow> Models for real answers.",
     "unknownReply": "This is the demo: it answers only the requests under “Try asking”. Install Bragnan on your own server to ask it anything."
   },
@@ -61,7 +80,8 @@
       "garden": "Résume où en est le projet du jardin.",
       "week": "Quelles tâches sont à rendre cette semaine ?",
       "budget": "Combien coûtera le voyage à Lisbonne selon qui vient ?",
-      "orbits": "Montrez-moi comment la Terre et la Lune tournent autour du Soleil."
+      "orbits": "Montrez-moi comment la Terre et la Lune tournent autour du Soleil.",
+      "plants": "De combien de plantes le jardin a-t-il besoin et combien coûteront-elles ?"
     },
     "plan": {
       "recall": {
@@ -108,6 +128,24 @@
       "moon": "Lune",
       "scale": "Les tailles et les distances ne sont <b>pas à l’échelle</b> : avec les vraies, la Terre serait trop petite pour être vue."
     },
+    "plants": {
+      "intro": "Voici assez pour les trois plates-bandes surélevées. Modifiez la quantité de chacune : la commande ci-dessous suit, et elle peut être enregistrée en PDF.",
+      "title": "Plantes pour les trois plates-bandes",
+      "lavender": "Lavande",
+      "rosemary": "Romarin",
+      "thyme": "Thym rampant",
+      "lavenderAbout": "Le long du mur sud, une tous les 40 cm.",
+      "rosemaryAbout": "Un au coin de chaque plate-bande.",
+      "thymeAbout": "Couvre le sol, donc moins de désherbage.",
+      "badge": "Peu d'eau",
+      "order": "Commande pour la pépinière Riverside",
+      "plant": "Plante",
+      "many": "Combien",
+      "price": "Prix unitaire",
+      "cost": "Coût",
+      "total": "Total",
+      "left": "Il reste <b>{left}</b> du budget jardin pour la terrasse."
+    },
     "offlineReply": "Modèle de test hors ligne (aucun fournisseur d’IA n’est connecté) : j’ai reçu votre message « {request} ». Connectez un fournisseur dans Mon Bragnan <arrow></arrow> Modèles pour de vraies réponses.",
     "unknownReply": "Ceci est la démo : elle ne répond qu’aux demandes de « Essayez ». Installez Bragnan sur votre serveur pour lui demander ce que vous voulez."
   },
@@ -117,7 +155,8 @@
       "garden": "Resume cómo va el proyecto del jardín.",
       "week": "¿Qué tareas vencen esta semana?",
       "budget": "¿Cuánto costará el viaje a Lisboa, dependiendo de quién venga?",
-      "orbits": "Muéstrame cómo la Tierra y la Luna se mueven alrededor del Sol."
+      "orbits": "Muéstrame cómo la Tierra y la Luna se mueven alrededor del Sol.",
+      "plants": "¿Cuántas plantas necesita el jardín y cuánto costarán?"
     },
     "plan": {
       "recall": {
@@ -164,6 +203,24 @@
       "moon": "Luna",
       "scale": "Los tamaños y las distancias <b>no están a escala</b>: con los reales, la Tierra sería demasiado pequeña para ser vista."
     },
+    "plants": {
+      "intro": "Aquí hay suficiente para los tres bancales elevados. Cambia cuántas de cada una: el pedido a continuación se actualiza y se puede guardar como PDF.",
+      "title": "Plantas para los tres bancales",
+      "lavender": "Lavanda",
+      "rosemary": "Romero",
+      "thyme": "Tomillo rastrero",
+      "lavenderAbout": "A lo largo de la pared sur, una cada 40 cm.",
+      "rosemaryAbout": "Una en la esquina de cada bancal.",
+      "thymeAbout": "Cubre el suelo, así hay menos que desherbar.",
+      "badge": "Poca agua",
+      "order": "Pedido para Riverside Nursery",
+      "plant": "Planta",
+      "many": "Cuántas",
+      "price": "Precio unitario",
+      "cost": "Costo",
+      "total": "En total",
+      "left": "Quedan <b>{left}</b> del presupuesto del jardín para la terraza."
+    },
     "offlineReply": "Modelo de prueba sin conexión (no hay ningún proveedor de IA conectado): he recibido tu mensaje “{request}”. Conecta un proveedor en Mi Bragnan <arrow></arrow> Modelos para obtener respuestas reales.",
     "unknownReply": "Esta es la demo: solo responde a las peticiones de “Prueba a preguntar”. Instala Bragnan en tu propio servidor para pedirle lo que quieras."
   },
@@ -173,7 +230,8 @@
       "garden": "Riassumi a che punto è il progetto del giardino.",
       "week": "Quali attività scadono questa settimana?",
       "budget": "Quanto costerà il viaggio a Lisbona, a seconda di chi viene?",
-      "orbits": "Mostrami come la Terra e la Luna si muovono attorno al Sole."
+      "orbits": "Mostrami come la Terra e la Luna si muovono attorno al Sole.",
+      "plants": "Di quante piante ha bisogno il giardino e quanto costeranno?"
     },
     "plan": {
       "recall": {
@@ -220,6 +278,24 @@
       "moon": "Luna",
       "scale": "Le dimensioni e le distanze <b>non sono in scala</b>: con quelle reali, la Terra sarebbe troppo piccola per essere vista."
     },
+    "plants": {
+      "intro": "Ecco abbastanza per le tre aiuole rialzate. Modifica quante di ciascuna: l'ordine qui sotto viene aggiornato e può essere salvato come PDF.",
+      "title": "Piante per le tre aiuole",
+      "lavender": "Lavanda",
+      "rosemary": "Rosmarino",
+      "thyme": "Timo serpillo",
+      "lavenderAbout": "Lungo il muro a sud, una ogni 40 cm.",
+      "rosemaryAbout": "Una all'angolo di ogni aiuola.",
+      "thymeAbout": "Copre il terreno, così c'è meno da sarchiare.",
+      "badge": "Poca acqua",
+      "order": "Ordine per Riverside Nursery",
+      "plant": "Pianta",
+      "many": "Quante",
+      "price": "Prezzo unitario",
+      "cost": "Costo",
+      "total": "Totale",
+      "left": "Rimane <b>{left}</b> del budget del giardino per la terrazza."
+    },
     "offlineReply": "Modello di prova offline (nessun fornitore di IA collegato): ho ricevuto il tuo messaggio “{request}”. Collega un fornitore in Il mio Bragnan <arrow></arrow> Modelli per avere risposte vere.",
     "unknownReply": "Questa è la demo: risponde solo alle richieste in “Prova a chiedere”. Installa Bragnan sul tuo server per chiedergli qualsiasi cosa."
   },
@@ -229,7 +305,8 @@
       "garden": "Fasse zusammen, wie es um das Gartenprojekt steht.",
       "week": "Welche Aufgaben sind diese Woche fällig?",
       "budget": "Was kostet die Reise nach Lissabon, je nachdem, wer mitkommt?",
-      "orbits": "Zeig mir, wie sich die Erde und der Mond um die Sonne bewegen."
+      "orbits": "Zeig mir, wie sich die Erde und der Mond um die Sonne bewegen.",
+      "plants": "Wie viele Pflanzen braucht der Garten und was werden sie kosten?"
     },
     "plan": {
       "recall": {
@@ -276,6 +353,24 @@
       "moon": "Mond",
       "scale": "Die Größen und Entfernungen sind <b>nicht maßstabsgetreu</b>: Bei den echten Werten wäre die Erde zu klein, um gesehen zu werden."
     },
+    "plants": {
+      "intro": "Hier ist genug für die drei Hochbeete. Ändere die Anzahl jeder Pflanze: Die Bestellung unten wird aktualisiert und kann als PDF gespeichert werden.",
+      "title": "Pflanzen für die drei Beete",
+      "lavender": "Lavendel",
+      "rosemary": "Rosmarin",
+      "thyme": "Kriechender Thymian",
+      "lavenderAbout": "Entlang der Südwand, alle 40 cm eine Pflanze.",
+      "rosemaryAbout": "Eine an der Ecke jedes Beetes.",
+      "thymeAbout": "Bedeckt den Boden, sodass weniger gejätet werden muss.",
+      "badge": "Wenig Wasser",
+      "order": "Bestellung für die Gärtnerei Riverside",
+      "plant": "Pflanze",
+      "many": "Anzahl",
+      "price": "Preis pro Stück",
+      "cost": "Kosten",
+      "total": "Gesamt",
+      "left": "Es bleiben <b>{left}</b> des Gartenbudgets für die Terrasse übrig."
+    },
     "offlineReply": "Offline-Testmodell (kein KI-Anbieter verbunden): Ich habe deine Nachricht „{request}“ erhalten. Verbinde unter Mein Bragnan <arrow></arrow> Modelle einen Anbieter, um echte Antworten zu bekommen.",
     "unknownReply": "Das ist die Demo: Sie beantwortet nur die Anfragen unter „Probier mal“. Installiere Bragnan auf deinem eigenen Server, um alles zu fragen."
   },
@@ -285,7 +380,8 @@
       "garden": "Vat samen waar het tuinproject staat.",
       "week": "Welke taken staan er deze week op de planning?",
       "budget": "Wat kost de reis naar Lissabon, afhankelijk van wie er meegaat?",
-      "orbits": "Laat me zien hoe de aarde en de maan om de zon draaien."
+      "orbits": "Laat me zien hoe de aarde en de maan om de zon draaien.",
+      "plants": "Hoeveel planten heeft de tuin nodig en wat kosten ze?"
     },
     "plan": {
       "recall": {
@@ -332,6 +428,24 @@
       "moon": "Maan",
       "scale": "De afmetingen en de afstanden zijn <b>niet op schaal</b>: met de echte zou de aarde te klein zijn om te zien."
     },
+    "plants": {
+      "intro": "Hier is genoeg voor de drie verhoogde bedden. Wijzig hoeveel van elk: de bestelling hieronder volgt en kan worden opgeslagen als PDF.",
+      "title": "Planten voor de drie bedden",
+      "lavender": "Lavendel",
+      "rosemary": "Rozemarijn",
+      "thyme": "Kruiptijm",
+      "lavenderAbout": "Langs de zuidmuur, elke 40 cm één.",
+      "rosemaryAbout": "Eén op de hoek van elk bed.",
+      "thymeAbout": "Bedekt de grond, zodat er minder gewied hoeft te worden.",
+      "badge": "Weinig water",
+      "order": "Bestelling voor Riverside Nursery",
+      "plant": "Plant",
+      "many": "Hoeveel",
+      "price": "Prijs per stuk",
+      "cost": "Kosten",
+      "total": "Totaal",
+      "left": "Er blijft <b>{left}</b> van het tuinbudget over voor het terras."
+    },
     "offlineReply": "Offline testmodel (geen AI-provider verbonden): Ik heb je bericht “{request}” ontvangen. Verbind een modelprovider in Mijn Bragnan <arrow></arrow> Modellen voor echte antwoorden.",
     "unknownReply": "Dit is de demo: hij beantwoordt alleen de verzoeken onder 'Probeer te vragen'. Installeer Bragnan op je eigen server om hem alles te vragen."
   },
@@ -341,7 +455,8 @@
       "garden": "Resuma onde está o projeto do jardim.",
       "week": "Quais tarefas vencem esta semana?",
       "budget": "Quanto custará a viagem a Lisboa, dependendo de quem vem?",
-      "orbits": "Mostre-me como a Terra e a Lua movem-se à volta do Sol."
+      "orbits": "Mostre-me como a Terra e a Lua movem-se à volta do Sol.",
+      "plants": "De quantas plantas o jardim precisa e quanto custarão?"
     },
     "plan": {
       "recall": {
@@ -388,6 +503,24 @@
       "moon": "Lua",
       "scale": "Os tamanhos e as distâncias <b>não estão à escala</b>: com os reais, a Terra seria pequena demais para ser vista."
     },
+    "plants": {
+      "intro": "Aqui está o suficiente para os três canteiros elevados. Altere quantas de cada: o pedido abaixo é atualizado e pode ser guardado como PDF.",
+      "title": "Plantas para os três canteiros",
+      "lavender": "Lavanda",
+      "rosemary": "Alecrim",
+      "thyme": "Tomilho rasteiro",
+      "lavenderAbout": "Ao longo da parede sul, uma a cada 40 cm.",
+      "rosemaryAbout": "Um no canto de cada canteiro.",
+      "thymeAbout": "Cobre o solo, para que haja menos ervas daninhas.",
+      "badge": "Pouca água",
+      "order": "Pedido para o Viveiro Riverside",
+      "plant": "Planta",
+      "many": "Quantas",
+      "price": "Preço unitário",
+      "cost": "Custo",
+      "total": "Total",
+      "left": "Sobram <b>{left}</b> do orçamento do jardim para o terraço."
+    },
     "offlineReply": "Modelo de teste offline (nenhum provedor de IA está conectado): Recebi a sua mensagem “{request}”. Conecte um provedor de modelo em O meu Bragnan <arrow></arrow> Modelos para respostas reais.",
     "unknownReply": "Esta é a demonstração: ela responde apenas aos pedidos em “Tente perguntar”. Instale o Bragnan no seu próprio servidor para perguntar qualquer coisa."
   },
@@ -397,7 +530,8 @@
       "garden": "Sammanfatta var trädgårdsprojektet står.",
       "week": "Vilka uppgifter förfaller denna vecka?",
       "budget": "Vad kommer resan till Lissabon att kosta, beroende på vem som följer med?",
-      "orbits": "Visa mig hur jorden och månen rör sig runt solen."
+      "orbits": "Visa mig hur jorden och månen rör sig runt solen.",
+      "plants": "Hur många plantor behöver trädgården och vad kommer de att kosta?"
     },
     "plan": {
       "recall": {
@@ -444,6 +578,24 @@
       "moon": "Månen",
       "scale": "Storlekarna och avstånden är <b>inte skalenliga</b>: med de verkliga skulle jorden vara för liten för att synas."
     },
+    "plants": {
+      "intro": "Här är tillräckligt för de tre upphöjda bäddarna. Ändra hur många av varje: beställningen nedan följer med, och den kan sparas som en PDF.",
+      "title": "Plantor till de tre bäddarna",
+      "lavender": "Lavendel",
+      "rosemary": "Rosmarin",
+      "thyme": "Krypande timjan",
+      "lavenderAbout": "Längs södra väggen, en var 40:e centimeter.",
+      "rosemaryAbout": "En i hörnet av varje bädd.",
+      "thymeAbout": "Täcker marken, så det blir mindre att rensa.",
+      "badge": "Lite vatten",
+      "order": "Beställning till Riverside Nursery",
+      "plant": "Planta",
+      "many": "Hur många",
+      "price": "Pris per styck",
+      "cost": "Kostnad",
+      "total": "Totalt",
+      "left": "Det lämnar <b>{left}</b> av trädgårdsbudgeten till terrassen."
+    },
     "offlineReply": "Offline testmodell (ingen AI-leverantör är ansluten): Jag har mottagit ditt meddelande “{request}”. Anslut en modellleverantör i Min Bragnan <arrow></arrow> Modeller för riktiga svar.",
     "unknownReply": "Detta är demon: den svarar endast på förfrågningar under “Prova att fråga”. Installera Bragnan på din egen server för att fråga den om vad som helst."
   },
@@ -453,7 +605,8 @@
       "garden": "Opsummer, hvor haveprojektet står.",
       "week": "Hvilke opgaver skal afsluttes denne uge?",
       "budget": "Hvad vil turen til Lissabon koste, afhængigt af hvem der kommer?",
-      "orbits": "Vis mig, hvordan Jorden og Månen bevæger sig omkring Solen."
+      "orbits": "Vis mig, hvordan Jorden og Månen bevæger sig omkring Solen.",
+      "plants": "Hvor mange planter har haven brug for, og hvad vil de koste?"
     },
     "plan": {
       "recall": {
@@ -500,6 +653,24 @@
       "moon": "Månen",
       "scale": "Størrelserne og afstandene er <b>ikke i målestok</b>: med de rigtige ville Jorden være for lille til at blive set."
     },
+    "plants": {
+      "intro": "Her er nok til de tre højbede. Skift antallet af hver: bestillingen nedenfor følger med, og den kan gemmes som PDF.",
+      "title": "Planter til de tre bede",
+      "lavender": "Lavendel",
+      "rosemary": "Rosmarin",
+      "thyme": "Krybende timian",
+      "lavenderAbout": "Langs sydmuren, en for hver 40 cm.",
+      "rosemaryAbout": "En i hjørnet af hvert bed.",
+      "thymeAbout": "Dækker jorden, så der er mindre at luge.",
+      "badge": "Lidt vand",
+      "order": "Bestilling til Riverside Nursery",
+      "plant": "Plante",
+      "many": "Hvor mange",
+      "price": "Pris pr. stk.",
+      "cost": "Omkostning",
+      "total": "I alt",
+      "left": "Det efterlader <b>{left}</b> af havebudgettet til terrassen."
+    },
     "offlineReply": "Offline testmodel (ingen AI-udbyder er tilsluttet): Jeg modtog din besked “{request}”. Tilslut en modeludbyder i Min Bragnan <arrow></arrow> Modeller for rigtige svar.",
     "unknownReply": "Dette er demoen: den svarer kun på forespørgsler under “Prøv at spørge”. Installer Bragnan på din egen server for at spørge om alt."
   },
@@ -509,7 +680,8 @@
       "garden": "Oppsummer hvor hageprosjektet står.",
       "week": "Hvilke oppgaver forfaller denne uken?",
       "budget": "Hva vil turen til Lisboa koste, avhengig av hvem som kommer?",
-      "orbits": "Vis meg hvordan jorden og månen beveger seg rundt solen."
+      "orbits": "Vis meg hvordan jorden og månen beveger seg rundt solen.",
+      "plants": "Hvor mange planter trenger hagen, og hva vil de koste?"
     },
     "plan": {
       "recall": {
@@ -556,6 +728,24 @@
       "moon": "Månen",
       "scale": "Størrelsene og avstandene er <b>ikke i målestokk</b>: med de virkelige ville jorden være for liten til å bli sett."
     },
+    "plants": {
+      "intro": "Her er nok til de tre opphøyde bedene. Endre hvor mange av hver: bestillingen nedenfor følger, og den kan lagres som PDF.",
+      "title": "Planter til de tre bedene",
+      "lavender": "Lavendel",
+      "rosemary": "Rosmarin",
+      "thyme": "Krypende timian",
+      "lavenderAbout": "Langs sørveggen, én for hver 40 cm.",
+      "rosemaryAbout": "Én i hjørnet av hvert bed.",
+      "thymeAbout": "Dekker jorden, så det er mindre å luke.",
+      "badge": "Lite vann",
+      "order": "Bestilling til Riverside Nursery",
+      "plant": "Plante",
+      "many": "Hvor mange",
+      "price": "Pris per stk",
+      "cost": "Kostnad",
+      "total": "Totalt",
+      "left": "Det gjenstår <b>{left}</b> av hagebudsjettet til terrassen."
+    },
     "offlineReply": "Offline testmodell (ingen AI-leverandør er tilkoblet): Jeg mottok meldingen din “{request}”. Koble til en modellleverandør i Min Bragnan <arrow></arrow> Modeller for ekte svar.",
     "unknownReply": "Dette er demoen: den svarer bare på forespørslene under «Prøv å spørre». Installer Bragnan på din egen server for å spørre den om hva som helst."
   },
@@ -565,7 +755,8 @@
       "garden": "Tee yhteenveto puutarhaprojektin tilanteesta.",
       "week": "Mitkä tehtävät erääntyvät tällä viikolla?",
       "budget": "Paljonko Lissabonin matka maksaa riippuen siitä, kuka tulee?",
-      "orbits": "Näytä minulle, miten Maa ja Kuu liikkuvat Auringon ympäri."
+      "orbits": "Näytä minulle, miten Maa ja Kuu liikkuvat Auringon ympäri.",
+      "plants": "Kuinka monta kasvia puutarha tarvitsee ja mitä ne maksavat?"
     },
     "plan": {
       "recall": {
@@ -612,6 +803,24 @@
       "moon": "Kuu",
       "scale": "Koot ja etäisyydet <b>eivät ole mittakaavassa</b>: todellisilla mitoilla Maa olisi liian pieni nähtäväksi."
     },
+    "plants": {
+      "intro": "Tässä on tarpeeksi kolmelle korotetulle penkille. Muuta kunkin määrää: alla oleva tilaus päivittyy, ja sen voi tallentaa PDF-tiedostoksi.",
+      "title": "Kasvit kolmelle penkille",
+      "lavender": "Laventeli",
+      "rosemary": "Rosmariini",
+      "thyme": "Kangasajuruoho",
+      "lavenderAbout": "Eteläseinustalla, yksi 40 cm välein.",
+      "rosemaryAbout": "Yksi jokaisen penkin nurkassa.",
+      "thymeAbout": "Peittää maan, joten rikkaruohoja on vähemmän.",
+      "badge": "Vähän vettä",
+      "order": "Tilaus Riverside-taimitarhalle",
+      "plant": "Kasvi",
+      "many": "Kuinka monta",
+      "price": "Hinta kappaleelta",
+      "cost": "Kustannus",
+      "total": "Yhteensä",
+      "left": "Puutarhabudjetista jää <b>{left}</b> terassille."
+    },
     "offlineReply": "Offline-testimalli (yhtään tekoälypalvelua ei ole yhdistetty): Vastaanotettu viestisi “{request}”. Yhdistä mallipalvelu kohdassa Oma Bragnan <arrow></arrow> Mallit saadaksesi oikeita vastauksia.",
     "unknownReply": "Tämä on demo: se vastaa vain “Kokeile kysyä” -kohdan pyyntöihin. Asenna Bragnan omalle palvelimellesi kysyäksesi siltä mitä tahansa."
   },
@@ -621,7 +830,8 @@
       "garden": "总结一下花园项目的进展。",
       "week": "本周有哪些任务到期？",
       "budget": "去里斯本的旅行要花多少钱，取决于谁来？",
-      "orbits": "演示一下地球和月球如何围绕太阳运动。"
+      "orbits": "演示一下地球和月球如何围绕太阳运动。",
+      "plants": "花园需要多少植物，它们要花多少钱？"
     },
     "plan": {
       "recall": {
@@ -668,6 +878,24 @@
       "moon": "月球",
       "scale": "大小和距离<b>未按比例</b>：如果按实际比例，地球将小到无法看见。"
     },
+    "plants": {
+      "intro": "这里的植物足够三个高架苗床使用。更改每种的数量：下面的订单会随之更新，并且可以保存为 PDF。",
+      "title": "三个苗床的植物",
+      "lavender": "薰衣草",
+      "rosemary": "迷迭香",
+      "thyme": "匍匐百里香",
+      "lavenderAbout": "沿着南墙，每40厘米一株。",
+      "rosemaryAbout": "每个苗床的角落一株。",
+      "thymeAbout": "覆盖地面，从而减少除草工作。",
+      "badge": "需水少",
+      "order": "给河畔苗圃的订单",
+      "plant": "植物",
+      "many": "数量",
+      "price": "单价",
+      "cost": "费用",
+      "total": "总计",
+      "left": "花园预算中还剩 <b>{left}</b> 可用于露台。"
+    },
     "offlineReply": "离线测试模式（未连接AI提供商）：我已收到您的消息“{request}”。请在“我的 Bragnan <arrow></arrow> 模型”中连接模型提供商以获取真实答案。",
     "unknownReply": "这是演示版：仅回答“尝试提问”下的请求。请将Bragnan安装到您自己的服务器上以询问任何问题。"
   },
@@ -677,7 +905,8 @@
       "garden": "ガーデンプロジェクトの現状を要約してください。",
       "week": "今週期限のタスクはどれですか？",
       "budget": "誰が来るかによって、リスボン旅行の費用はいくらになりますか？",
-      "orbits": "地球と月が太陽の周りをどのように動くか見せてください。"
+      "orbits": "地球と月が太陽の周りをどのように動くか見せてください。",
+      "plants": "庭に必要な植物の数とその費用はいくらですか？"
     },
     "plan": {
       "recall": {
@@ -724,6 +953,24 @@
       "moon": "月",
       "scale": "大きさと距離は<b>縮尺通りではありません</b>：実際の縮尺では、地球は小さすぎて見えなくなります。"
     },
+    "plants": {
+      "intro": "3つのレイズドベッドに十分な量です。それぞれの数を変えると、下の注文書もそれに合わせて変わり、PDFとして保存できます。",
+      "title": "3つのベッド用の植物",
+      "lavender": "ラベンダー",
+      "rosemary": "ローズマリー",
+      "thyme": "クリーピングタイム",
+      "lavenderAbout": "南側の壁沿いに40cm間隔で1本ずつ。",
+      "rosemaryAbout": "各ベッドの角に1本。",
+      "thymeAbout": "地面を覆うので、雑草が少なくなります。",
+      "badge": "水やり少なめ",
+      "order": "リバーサイドナーセリーへの注文",
+      "plant": "植物",
+      "many": "数量",
+      "price": "単価",
+      "cost": "費用",
+      "total": "合計",
+      "left": "庭の予算のうち<b>{left}</b>がテラス用に残ります。"
+    },
     "offlineReply": "オフラインテストモデル（AIプロバイダーが接続されていません）：メッセージ「{request}」を受信しました。実際の回答を得るには、マイBragnan <arrow></arrow> モデルでモデルプロバイダーを接続してください。",
     "unknownReply": "これはデモです：「試しに聞く」のリクエストにのみ回答します。何でも質問するには、Bragnanを自分のサーバーにインストールしてください。"
   },
@@ -733,7 +980,8 @@
       "garden": "정원 프로젝트의 진행 상황을 요약해 주세요.",
       "week": "이번 주에 마감인 작업은 무엇인가요?",
       "budget": "리스본 여행 비용은 누가 오느냐에 따라 얼마일까요?",
-      "orbits": "지구와 달이 태양 주위를 어떻게 움직이는지 보여주세요."
+      "orbits": "지구와 달이 태양 주위를 어떻게 움직이는지 보여주세요.",
+      "plants": "정원에 필요한 식물은 몇 개이며, 비용은 얼마인가요?"
     },
     "plan": {
       "recall": {
@@ -780,6 +1028,24 @@
       "moon": "달",
       "scale": "크기와 거리는 <b>실제 축척이 아닙니다</b>: 실제 크기라면 지구가 너무 작아서 보이지 않을 것입니다."
     },
+    "plants": {
+      "intro": "높임 화단 세 개에 충분한 양입니다. 각 식물의 수량을 바꾸면 아래 주문서도 함께 바뀌며, PDF로 저장할 수 있습니다.",
+      "title": "세 화단을 위한 식물",
+      "lavender": "라벤더",
+      "rosemary": "로즈마리",
+      "thyme": "크리핑 타임",
+      "lavenderAbout": "남쪽 벽을 따라 40cm 간격으로 하나씩.",
+      "rosemaryAbout": "각 화단 모서리에 하나씩.",
+      "thymeAbout": "땅을 덮어 잡초가 덜 자랍니다.",
+      "badge": "물을 적게 줌",
+      "order": "리버사이드 묘목장 주문서",
+      "plant": "식물",
+      "many": "수량",
+      "price": "개당 가격",
+      "cost": "비용",
+      "total": "합계",
+      "left": "정원 예산에서 테라스용으로 <b>{left}</b>이 남습니다."
+    },
     "offlineReply": "오프라인 테스트 모델 (연결된 AI 제공업체 없음): 메시지 “{request}”를 받았습니다. 실제 답변을 받으려면 내 Bragnan <arrow></arrow> 모델에서 모델 제공업체를 연결하세요.",
     "unknownReply": "이것은 데모입니다: “Try asking” 아래의 요청에만 응답합니다. 무엇이든 물어보려면 자체 서버에 Bragnan을 설치하세요."
   },
@@ -789,7 +1055,8 @@
       "garden": "لخص أين يقف مشروع الحديقة.",
       "week": "ما هي المهام المستحقة هذا الأسبوع؟",
       "budget": "كم ستكون تكلفة الرحلة إلى لشبونة، حسب من سيأتي؟",
-      "orbits": "أرني كيف تتحرك الأرض والقمر حول الشمس."
+      "orbits": "أرني كيف تتحرك الأرض والقمر حول الشمس.",
+      "plants": "كم عدد النباتات التي تحتاجها الحديقة، وما تكلفتها؟"
     },
     "plan": {
       "recall": {
@@ -836,6 +1103,24 @@
       "moon": "القمر",
       "scale": "الأحجام والمسافات <b>ليست بمقياس حقيقي</b>: مع الأحجام الحقيقية، ستكون الأرض صغيرة جدًا بحيث لا يمكن رؤيتها."
     },
+    "plants": {
+      "intro": "هذا يكفي للأحواض الثلاثة المرتفعة. غيّر عدد كل منها: يتغيّر الطلب أدناه تبعًا لذلك، ويمكن حفظه كملف PDF.",
+      "title": "نباتات للأحواض الثلاثة",
+      "lavender": "خزامى",
+      "rosemary": "إكليل الجبل",
+      "thyme": "زعتر زاحف",
+      "lavenderAbout": "على طول الجدار الجنوبي، واحدة كل 40 سم.",
+      "rosemaryAbout": "واحدة في زاوية كل حوض.",
+      "thymeAbout": "يغطي الأرض، مما يقلل الحشائش التي يجب إزالتها.",
+      "badge": "ماء قليل",
+      "order": "طلب لمشتل ريفرسايد",
+      "plant": "النبات",
+      "many": "العدد",
+      "price": "السعر للواحدة",
+      "cost": "التكلفة",
+      "total": "الإجمالي",
+      "left": "يتبقى <b>{left}</b> من ميزانية الحديقة للشرفة."
+    },
     "offlineReply": "نموذج اختبار دون اتصال (لا يوجد موفر ذكاء اصطناعي متصل): تلقيت رسالتك \"{request}\". قم بتوصيل موفر نموذج في Bragnan الخاص بي <arrow></arrow> النماذج للحصول على إجابات حقيقية.",
     "unknownReply": "هذا هو العرض التوضيحي: يجيب فقط على الطلبات الموجودة ضمن \"حاول أن تسأل\". قم بتثبيت Bragnan على خادمك الخاص لتسأله أي شيء."
   },
@@ -845,7 +1130,8 @@
       "garden": "बगीचे की परियोजना कहाँ खड़ी है, इसका सारांश दें।",
       "week": "इस सप्ताह कौन से कार्य देय हैं?",
       "budget": "लिस्बन की यात्रा की लागत कितनी होगी, यह इस पर निर्भर करता है कि कौन आता है?",
-      "orbits": "मुझे दिखाएँ कि पृथ्वी और चंद्रमा सूर्य के चारों ओर कैसे घूमते हैं।"
+      "orbits": "मुझे दिखाएँ कि पृथ्वी और चंद्रमा सूर्य के चारों ओर कैसे घूमते हैं।",
+      "plants": "बगीचे को कितने पौधों की आवश्यकता है, और उनकी लागत क्या होगी?"
     },
     "plan": {
       "recall": {
@@ -892,6 +1178,24 @@
       "moon": "चंद्रमा",
       "scale": "आकार और दूरियाँ <b>पैमाने पर नहीं</b> हैं: वास्तविक आकारों और दूरियों के साथ, पृथ्वी देखने में बहुत छोटी होगी।"
     },
+    "plants": {
+      "intro": "यह तीन उठी हुई क्यारियों के लिए पर्याप्त है। हर एक की संख्या बदलें: नीचे दिया गया ऑर्डर उसी के अनुसार बदलता है, और इसे PDF के रूप में सहेजा जा सकता है।",
+      "title": "तीन क्यारियों के लिए पौधे",
+      "lavender": "लैवेंडर",
+      "rosemary": "रोज़मेरी",
+      "thyme": "रेंगने वाली थाइम",
+      "lavenderAbout": "दक्षिणी दीवार के साथ, हर 40 सेमी पर एक।",
+      "rosemaryAbout": "प्रत्येक क्यारी के कोने पर एक।",
+      "thymeAbout": "ज़मीन को ढकता है, ताकि निराई कम हो।",
+      "badge": "कम पानी",
+      "order": "रिवरसाइड नर्सरी के लिए ऑर्डर",
+      "plant": "पौधा",
+      "many": "कितने",
+      "price": "प्रति पौधा मूल्य",
+      "cost": "लागत",
+      "total": "कुल",
+      "left": "बगीचे के बजट में से छत के लिए <b>{left}</b> बचते हैं।"
+    },
     "offlineReply": "ऑफ़लाइन परीक्षण मॉडल (कोई AI प्रदाता कनेक्ट नहीं है): मुझे आपका संदेश “{request}” प्राप्त हुआ। वास्तविक उत्तरों के लिए मेरा Bragnan <arrow></arrow> मॉडल में एक मॉडल प्रदाता कनेक्ट करें।",
     "unknownReply": "यह डेमो है: यह केवल “Try asking” के अंतर्गत अनुरोधों का उत्तर देता है। कुछ भी पूछने के लिए अपने स्वयं के सर्वर पर Bragnan इंस्टॉल करें।"
   },
@@ -901,7 +1205,8 @@
       "garden": "Bağ layihəsinin harada olduğunu xülasə et.",
       "week": "Bu həftə hansı tapşırıqlar vaxtıdır?",
       "budget": "Lissabon səfərinin qiyməti kimin gəldiyinə görə nə qədər olacaq?",
-      "orbits": "Mənə Yerin və Ayın Günəş ətrafında necə hərəkət etdiyini göstər."
+      "orbits": "Mənə Yerin və Ayın Günəş ətrafında necə hərəkət etdiyini göstər.",
+      "plants": "Bağın neçə bitkiyə ehtiyacı var və onların qiyməti nə qədər olacaq?"
     },
     "plan": {
       "recall": {
@@ -948,6 +1253,24 @@
       "moon": "Ay",
       "scale": "Ölçülər və məsafələr <b>miqyaslı deyil</b>: real olanlarla, Yer görünməyəcək qədər kiçik olardı."
     },
+    "plants": {
+      "intro": "Bu, üç hündür lək üçün kifayətdir. Hər birinin sayını dəyişin: aşağıdakı sifariş buna uyğun yenilənir və PDF kimi saxlanıla bilər.",
+      "title": "Üç lək üçün bitkilər",
+      "lavender": "Lavanda",
+      "rosemary": "Rozmarin",
+      "thyme": "Sürünən kəklikotu",
+      "lavenderAbout": "Cənub divarı boyunca, hər 40 sm-dən bir.",
+      "rosemaryAbout": "Hər ləkin küncündə bir.",
+      "thymeAbout": "Yeri örtür, beləliklə alaq otları az olur.",
+      "badge": "Az su",
+      "order": "Riverside Tingliyi üçün sifariş",
+      "plant": "Bitki",
+      "many": "Neçə",
+      "price": "Hər birinin qiyməti",
+      "cost": "Xərc",
+      "total": "Cəmi",
+      "left": "Bağ büdcəsindən terras üçün <b>{left}</b> qalır."
+    },
     "offlineReply": "Oflayn test modeli (heç bir AI provayder qoşulmayıb): “{request}” mesajınızı aldım. Həqiqi cavablar üçün Bragnanımda <arrow></arrow> Modellər bölməsində bir model provayderi qoşun.",
     "unknownReply": "Bu demodur: o yalnız “Sual verməyə çalış” altındakı sorğulara cavab verir. Hər şeyi soruşmaq üçün Bragnanı öz serverinizə quraşdırın."
   },
@@ -957,7 +1280,8 @@
       "garden": "Ամփոփեք, թե որտեղ է գտնվում այգու նախագիծը:",
       "week": "Ո՞ր առաջադրանքներն են վերջնաժամկետ ունեն այս շաբաթ:",
       "budget": "Որքա՞ն կարժենա ուղևորությունը Լիսաբոն՝ կախված նրանից, թե ով է գալիս:",
-      "orbits": "Ցույց տվեք ինձ, թե ինչպես են Երկիրը և Լուսինը պտտվում Արեգակի շուրջը:"
+      "orbits": "Ցույց տվեք ինձ, թե ինչպես են Երկիրը և Լուսինը պտտվում Արեգակի շուրջը:",
+      "plants": "Քանի՞ բույս է անհրաժեշտ այգուն, և որքա՞ն կարժենան դրանք:"
     },
     "plan": {
       "recall": {
@@ -1004,6 +1328,24 @@
       "moon": "Լուսին",
       "scale": "Չափերը և հեռավորությունները <b>մասշտաբային չեն</b>. իրականների դեպքում Երկիրը չափազանց փոքր կլիներ տեսանելի լինելու համար:"
     },
+    "plants": {
+      "intro": "Սա բավարար է երեք բարձրացված մարգերի համար: Փոխեք յուրաքանչյուրի քանակը. ստորև բերված պատվերը կփոխվի, և այն կարելի է պահել որպես PDF:",
+      "title": "Բույսեր երեք մարգերի համար",
+      "lavender": "Նարդոս",
+      "rosemary": "Խնկունի",
+      "thyme": "Սողացող ուրց",
+      "lavenderAbout": "Հարավային պատի երկայնքով, մեկը յուրաքանչյուր 40 սմ-ի վրա:",
+      "rosemaryAbout": "Մեկական յուրաքանչյուր մարգի անկյունում:",
+      "thymeAbout": "Ծածկում է գետինը, այնպես որ մոլախոտերն ավելի քիչ են:",
+      "badge": "Քիչ ջուր",
+      "order": "Պատվեր Riverside Nursery-ի համար",
+      "plant": "Բույս",
+      "many": "Քանի",
+      "price": "Գինը մեկ հատի համար",
+      "cost": "Արժեք",
+      "total": "Ընդհանուր",
+      "left": "Այգու բյուջեից տեռասի համար մնում է <b>{left}</b>:"
+    },
     "offlineReply": "Անցանց թեստային մոդել (ոչ մի AI մատակարար միացված չէ). Ես ստացել եմ ձեր հաղորդագրությունը “{request}”. Միացրեք մոդելի մատակարար Իմ Bragnan-ում <arrow></arrow> Մոդելներ իրական պատասխանների համար:",
     "unknownReply": "Սա դեմոն է. այն պատասխանում է միայն «Փորձեք հարցնել» բաժնի հարցումներին: Տեղադրեք Bragnan-ը ձեր սեփական սերվերում՝ ամեն ինչ հարցնելու համար:"
   },
@@ -1013,7 +1355,8 @@
       "garden": "შეაჯამე, სად დგას ბაღის პროექტი.",
       "week": "რომელი დავალებებია ვადამდელი ამ კვირაში?",
       "budget": "რა დაჯდება ლისაბონში მოგზაურობა, იმის მიხედვით, თუ ვინ მოვა?",
-      "orbits": "მაჩვენეთ, როგორ მოძრაობენ დედამიწა და მთვარე მზის გარშემო."
+      "orbits": "მაჩვენეთ, როგორ მოძრაობენ დედამიწა და მთვარე მზის გარშემო.",
+      "plants": "რამდენი მცენარე სჭირდება ბაღს და რა იქნება მათი ღირებულება?"
     },
     "plan": {
       "recall": {
@@ -1060,6 +1403,24 @@
       "moon": "მთვარე",
       "scale": "ზომები და მანძილები <b>არ არის მასშტაბური</b>: რეალურით, დედამიწა ძალიან პატარა იქნებოდა დასანახად."
     },
+    "plants": {
+      "intro": "ეს საკმარისია სამი აწეული კვლისთვის. შეცვალეთ თითოეულის რაოდენობა: ქვემოთ მოცემული შეკვეთა შესაბამისად შეიცვლება და შეგიძლიათ შეინახოთ PDF-ად.",
+      "title": "მცენარეები სამი კვლისთვის",
+      "lavender": "ლავანდა",
+      "rosemary": "როზმარინი",
+      "thyme": "მცოცავი ბეგქონდარა",
+      "lavenderAbout": "სამხრეთ კედლის გასწვრივ, ერთი ყოველ 40 სმ-ზე.",
+      "rosemaryAbout": "თითო ყოველი კვლის კუთხეში.",
+      "thymeAbout": "ფარავს მიწას, ამიტომ სარეველა ნაკლებია.",
+      "badge": "ცოტა წყალი",
+      "order": "შეკვეთა Riverside Nursery-სთვის",
+      "plant": "მცენარე",
+      "many": "რამდენი",
+      "price": "ფასი თითოეულზე",
+      "cost": "ღირებულება",
+      "total": "სულ",
+      "left": "ბაღის ბიუჯეტიდან ტერასისთვის რჩება <b>{left}</b>."
+    },
     "offlineReply": "ხაზგარეშე ტესტ მოდელი (AI პროვაიდერი არ არის დაკავშირებული): მე მივიღე თქვენი შეტყობინება “{request}”. დააკავშირეთ მოდელის პროვაიდერი ჩემს Bragnan-ში <arrow></arrow> მოდელები რეალური პასუხებისთვის.",
     "unknownReply": "ეს არის დემო: ის პასუხობს მხოლოდ მოთხოვნებს “Try asking”-ის ქვეშ. დააინსტალირეთ Bragnan საკუთარ სერვერზე, რომ ჰკითხოთ მას ყველაფერი."
   },
@@ -1069,7 +1430,8 @@
       "garden": "Bahçe projesinin durumunu özetleyin.",
       "week": "Bu hafta hangi görevlerin süresi doluyor?",
       "budget": "Kimin geldiğine bağlı olarak Lizbon gezisi ne kadara mal olur?",
-      "orbits": "Dünya ve Ay'ın Güneş etrafında nasıl döndüğünü bana gösterin."
+      "orbits": "Dünya ve Ay'ın Güneş etrafında nasıl döndüğünü bana gösterin.",
+      "plants": "Bahçenin kaç bitkiye ihtiyacı var ve bunların maliyeti ne olacak?"
     },
     "plan": {
       "recall": {
@@ -1116,6 +1478,24 @@
       "moon": "Ay",
       "scale": "Boyutlar ve mesafeler <b>ölçekli değildir</b>: gerçek olanlarla Dünya görülemeyecek kadar küçük olurdu."
     },
+    "plants": {
+      "intro": "Bu, üç yükseltilmiş tarh için yeterli. Her birinin sayısını değiştirin: aşağıdaki sipariş buna göre güncellenir ve PDF olarak kaydedilebilir.",
+      "title": "Üç tarh için bitkiler",
+      "lavender": "Lavanta",
+      "rosemary": "Biberiye",
+      "thyme": "Sürünen kekik",
+      "lavenderAbout": "Güney duvarı boyunca, her 40 cm'de bir.",
+      "rosemaryAbout": "Her tarhın köşesinde bir tane.",
+      "thymeAbout": "Toprağı kaplar, böylece daha az ot temizliği gerekir.",
+      "badge": "Az su",
+      "order": "Riverside Fidanlığı için Sipariş",
+      "plant": "Bitki",
+      "many": "Kaç tane",
+      "price": "Birim fiyat",
+      "cost": "Maliyet",
+      "total": "Toplam",
+      "left": "Bahçe bütçesinden teras için <b>{left}</b> kalır."
+    },
     "offlineReply": "Çevrimdışı test modeli (hiçbir AI sağlayıcısı bağlı değil): Mesajınızı aldım “{request}”. Gerçek cevaplar için Bragnan'ım <arrow></arrow> Modeller'de bir model sağlayıcısı bağlayın.",
     "unknownReply": "Bu demodur: yalnızca “Sormayı dene” altındaki isteklere yanıt verir. Her şeyi sormak için Bragnan'ı kendi sunucunuza kurun."
   },
@@ -1125,7 +1505,8 @@
       "garden": "Подведите итоги по проекту сада.",
       "week": "Какие задачи нужно выполнить на этой неделе?",
       "budget": "Сколько будет стоить поездка в Лиссабон, в зависимости от того, кто приедет?",
-      "orbits": "Покажите, как Земля и Луна движутся вокруг Солнца."
+      "orbits": "Покажите, как Земля и Луна движутся вокруг Солнца.",
+      "plants": "Сколько растений нужно саду и сколько они будут стоить?"
     },
     "plan": {
       "recall": {
@@ -1172,6 +1553,24 @@
       "moon": "Луна",
       "scale": "Размеры и расстояния <b>не в масштабе</b>: в реальности Земля была бы слишком мала, чтобы её увидеть."
     },
+    "plants": {
+      "intro": "Этого достаточно для трёх приподнятых грядок. Меняйте количество каждого растения: заказ ниже пересчитается, и его можно сохранить в PDF.",
+      "title": "Растения для трёх грядок",
+      "lavender": "Лаванда",
+      "rosemary": "Розмарин",
+      "thyme": "Тимьян ползучий",
+      "lavenderAbout": "Вдоль южной стены, по одному через каждые 40 см.",
+      "rosemaryAbout": "По одному в углу каждой грядки.",
+      "thymeAbout": "Покрывает землю, поэтому меньше сорняков.",
+      "badge": "Мало воды",
+      "order": "Заказ для питомника Riverside",
+      "plant": "Растение",
+      "many": "Количество",
+      "price": "Цена за штуку",
+      "cost": "Стоимость",
+      "total": "Итого",
+      "left": "Остаётся <b>{left}</b> садового бюджета на террасу."
+    },
     "offlineReply": "Офлайн тестовая модель (не подключен AI-провайдер): Я получил ваше сообщение «{request}». Подключите провайдера модели в разделе «Мой Bragnan» <arrow></arrow> Модели для реальных ответов.",
     "unknownReply": "Это демо: оно отвечает только на запросы из раздела «Попробуйте спросить». Установите Bragnan на свой сервер, чтобы задавать ему любые вопросы."
   },
@@ -1181,7 +1580,8 @@
       "garden": "Підсумуйте, на якому етапі проект саду.",
       "week": "Які завдання потрібно виконати цього тижня?",
       "budget": "Скільки коштуватиме поїздка до Лісабона, залежно від того, хто їде?",
-      "orbits": "Покажи, як Земля та Місяць рухаються навколо Сонця."
+      "orbits": "Покажи, як Земля та Місяць рухаються навколо Сонця.",
+      "plants": "Скільки рослин потрібно саду, і скільки вони коштуватимуть?"
     },
     "plan": {
       "recall": {
@@ -1227,6 +1627,24 @@
       "earth": "Земля",
       "moon": "Місяць",
       "scale": "Розміри та відстані <b>не в масштабі</b>: у реальному масштабі Земля була б надто маленькою, щоб її можна було побачити."
+    },
+    "plants": {
+      "intro": "Цього достатньо для трьох піднятих грядок. Змінюйте кількість кожної рослини: замовлення нижче перерахується, і його можна зберегти як PDF.",
+      "title": "Рослини для трьох грядок",
+      "lavender": "Лаванда",
+      "rosemary": "Розмарин",
+      "thyme": "Повзучий чебрець",
+      "lavenderAbout": "Вздовж південної стіни, по одній кожні 40 см.",
+      "rosemaryAbout": "По одному на розі кожної грядки.",
+      "thymeAbout": "Вкриває землю, тому менше потрібно полоти.",
+      "badge": "Мало води",
+      "order": "Замовлення для Riverside Nursery",
+      "plant": "Рослина",
+      "many": "Скільки",
+      "price": "Ціна за штуку",
+      "cost": "Вартість",
+      "total": "Загалом",
+      "left": "Залишає <b>{left}</b> садового бюджету на терасу."
     },
     "offlineReply": "Офлайн-тестова модель (не підключено жодного AI-постачальника): я отримав ваше повідомлення “{request}”. Підключіть постачальника моделей у розділі «Мій Bragnan» <arrow></arrow> Моделі, щоб отримувати реальні відповіді.",
     "unknownReply": "Це демо: воно відповідає лише на запити з розділу «Спробуйте запитати». Встановіть Bragnan на власному сервері, щоб питати його про що завгодно."
