@@ -56,6 +56,12 @@ A pull request never ran the published image itself: `images.yml` builds it agai
 
 ## Consequences
 
+- Measured in the run of the pull request that made this change, on the four processors of a runner: Bragnan's
+  crates and its four programs compile in 10 min 39 s with `release-quick`, against 23 min 7 s with `release`. That
+  run also compiled the dependencies of the new profile from nothing, in 7 min 47 s, which later ones take from the
+  build cache. The installer job should then take about 23 minutes; this is computed, not measured yet.
+- Before its first test, the end-to-end job spends 197 s on the example apps, the `bragnan` command and the app
+  catalog, 79 s on the three servers and 44 s on the web app, then 15 minutes on its 93 tests.
 - Which checks a pull request runs does not change: ADR-0080 holds, except for the profile of this one image.
 - The first build after a manifest, lock file or toolchain change compiles the dependencies once for each profile.
 - The three `cargo chef cook` commands and the three `cargo build` commands of the Dockerfile take the same profile:
