@@ -422,7 +422,7 @@ export function Composer({
   return (
     <div
       ref={bar}
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-[4] flex flex-col items-center gap-2.5 bg-gradient-to-b from-transparent to-bg to-35% px-5 pb-[max(16px,env(safe-area-inset-bottom))] pt-5 max-sm:px-3"
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-[4] flex flex-col items-center gap-2.5 bg-gradient-to-b from-transparent to-[var(--sky-foot)] to-35% px-5 pb-[max(16px,env(safe-area-inset-bottom))] pt-5 max-sm:px-3"
     >
       {dragging && (
         <div className="pointer-events-none fixed inset-0 z-30 grid place-items-center bg-bg/70 backdrop-blur-sm">

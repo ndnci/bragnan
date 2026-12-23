@@ -56,6 +56,8 @@ attribute vec3 aPlace;
 attribute vec4 aLook;   // size, seed, texture, index
 attribute vec3 aColor;
 attribute vec3 aAccent;
+uniform vec4 uPane;        // where the hologram is
+uniform float uForm;
 varying vec2 vUv;
 varying vec3 vColor;
 varying vec3 vAccent;
@@ -83,7 +85,11 @@ void main() {
   vSeed = aLook.y;
   vTexture = aLook.z;
   vGlow = state.y + (1.0 - smoothstep(0.6, 1.0, state.x)) * 0.9;
-  vPresence = uReveal;
+  // What is behind the hologram fades, so that one sees what it shows.
+  vec4 seen = projectionMatrix * viewMatrix * vec4(at, 1.0);
+  vec2 radius = size / halfH * vec2(1.0 / uAspect, 1.0);
+  vec2 off = abs(seen.xy / seen.w - uPane.xy) / (uPane.zw + radius);
+  vPresence = uReveal * (1.0 - 0.9 * uForm * (1.0 - smoothstep(0.8, 1.1, max(off.x, off.y))));
   vSoft = mix(0.06, 0.5, aPlace.z);
   // The sphere is their sun.
   vec3 toOrb = uOrb - at;
@@ -95,7 +101,10 @@ void main() {
 export const planetFragment = /* glsl */ `
 uniform float uTime;
 uniform vec3 uBackground;
-uniform float uLight;      // 1 on a light background
+uniform vec4 uPlanet;      // light everywhere, light of the sphere, air in front of near and of far ones
+uniform float uVivid;      // how plain the colours are
+uniform float uGloss;      // a reflection, as on a marble
+uniform vec4 uShadow;      // colour and strength of the shadow below
 varying vec2 vUv;
 varying vec3 vColor;
 varying vec3 vAccent;
@@ -126,7 +135,7 @@ float surface(float kind, vec3 q, float seed) {
 
 void main() {
   float r = length(vUv);
-  if (r > 1.3 + 1.3 * step(0.001, vGlow)) discard;
+  if (r > 1.3 + 1.3 * step(0.001, vGlow + uShadow.a)) discard;
   float body = 1.0 - smoothstep(1.0 - vSoft, 1.0 + vSoft * 0.55, r);
 
   vec3 n = vec3(vUv, sqrt(max(0.0, 1.0 - r * r)));
@@ -137,16 +146,23 @@ void main() {
   float second = surface(vTexture, q, vSeed) * mix(0.75, 0.25, vDepth);
 
   vec3 col = mix(vColor, vAccent, second);
-  float lit = max(dot(n, vLight), 0.0);
-  col *= mix(0.34, 0.74, uLight) + mix(0.95, 0.42, uLight) * lit;
+  col = max(mix(vec3(dot(col, vec3(0.299, 0.587, 0.114))), col, uVivid), 0.0);
+  // With a reflection, the light comes from above, as that of the day.
+  vec3 day = normalize(vec3(-0.42, 0.62, 0.66));
+  float lit = max(dot(n, normalize(mix(vLight, day, min(uGloss, 1.0) * 0.8))), 0.0);
+  col *= uPlanet.x + uPlanet.y * lit;
+  col = mix(col, vec3(1.0), uGloss * (0.75 * pow(max(dot(n, day), 0.0), 26.0) + 0.22 * pow(1.0 - n.z, 3.0)) * (1.0 - 0.7 * vDepth));
   col += vGlow * (vColor * 0.45 + 0.12);
   // Air between us and it.
-  col = mix(col, uBackground, (0.2 + 0.55 * vDepth) * (1.0 - 0.6 * min(vGlow, 1.0)));
+  col = mix(col, uBackground, (uPlanet.z + uPlanet.w * vDepth) * (1.0 - 0.6 * min(vGlow, 1.0)));
 
   float halo = vGlow * 0.55 * exp(-2.6 * max(0.0, r - 0.75)) * (1.0 - smoothstep(1.6, 2.5, r));
   float alpha = body + (1.0 - body) * halo;
   vec3 shown = (col * body + vColor * (1.0 - body) * halo) / max(alpha, 1e-3);
-  alpha *= vPresence * mix(0.96, 0.72, vDepth);
+  float below = uShadow.a * (1.0 - 0.6 * vDepth) * (1.0 - smoothstep(0.35, 1.75, length((vUv - vec2(0.22, -0.52)) * vec2(1.0, 1.15))));
+  float over = alpha + below * (1.0 - alpha);
+  shown = mix(uShadow.rgb * 0.5 + vColor * 0.35, shown, alpha / max(over, 1e-3));
+  alpha = over * vPresence * mix(0.96, 0.72, vDepth);
   gl_FragColor = vec4(shown, alpha);
 }
 `;
@@ -248,7 +264,8 @@ void main() {
 
 export const haloFragment = /* glsl */ `
 uniform vec3 uState;
-uniform float uLight;
+uniform float uHalo;
+uniform vec4 uShadow;
 uniform float uFlash;
 uniform float uStrength;
 uniform float uTime;
@@ -259,11 +276,15 @@ void main() {
   float wide = exp(-1.35 * max(0.0, r - 1.0));
   float breath = 1.0 + 0.06 * sin(uTime * 1.3);
   float a = (0.42 * near + 0.30 * wide) * breath * uStrength;
-  a *= mix(1.0, 1.25, uLight) * (1.0 + 1.1 * uFlash);
+  a *= uHalo * (1.0 + 1.1 * uFlash);
   a *= 1.0 - smoothstep(2.2, 3.2, r);
   // A grain finer than one step of colour, so the fade shows no rings.
   a += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 200.0 * step(0.004, a);
-  gl_FragColor = vec4(uState, clamp(a, 0.0, 0.85));
+  a = clamp(a, 0.0, 0.85);
+  // The shadow of the sphere, below it.
+  float below = uShadow.a * (1.0 - smoothstep(0.3, 1.95, length((vUv * 3.2 - vec2(0.16, -0.5)) * vec2(1.0, 1.1))));
+  float over = a + below * (1.0 - a);
+  gl_FragColor = vec4(mix(mix(uShadow.rgb, uState, 0.35), uState, a / max(over, 1e-3)), over);
 }
 `;
 
@@ -282,10 +303,10 @@ void main() {
 `;
 
 export const dustFragment = /* glsl */ `
-uniform vec3 uThread;
+uniform vec4 uDust;
 varying float vAlpha;
 void main() {
   float r = length(gl_PointCoord - 0.5) * 2.0;
-  gl_FragColor = vec4(uThread, vAlpha * (1.0 - smoothstep(0.4, 1.0, r)));
+  gl_FragColor = vec4(uDust.rgb, min(1.0, vAlpha * uDust.a) * (1.0 - smoothstep(0.4, 1.0, r)));
 }
 `;

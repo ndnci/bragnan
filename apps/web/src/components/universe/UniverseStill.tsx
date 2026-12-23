@@ -39,11 +39,11 @@ export function UniverseStill({
     for (const p of planets) {
       const [x, y] = at(p);
       const r = (p.size * fit(width / height) * (1 - 0.58 * p.depth) * height) / 2;
-      const light = theme === "dark" ? 62 : 66;
+      const [plain, light] = theme === "dark" ? [40, 62] : [55, 64];
       const ball = ctx.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.1, x, y, r);
       ball.addColorStop(0, `hsl(${p.hue} 60% ${light + 12}%)`);
-      ball.addColorStop(1, `hsl(${p.hue} 40% ${light - 24}%)`);
-      ctx.globalAlpha = 0.75 - 0.5 * p.depth;
+      ball.addColorStop(1, `hsl(${p.hue} ${plain}% ${light - 24}%)`);
+      ctx.globalAlpha = (theme === "dark" ? 0.75 : 0.9) - 0.5 * p.depth;
       ctx.fillStyle = ball;
       ctx.beginPath();
       ctx.arc(x, y, r, 0, Math.PI * 2);

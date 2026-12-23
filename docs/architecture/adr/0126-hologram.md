@@ -36,7 +36,13 @@ screen the sphere gives it some of its size; in a very low window there is no ho
 its screen, or the details of the request.
 
 **On, and one switch to turn it off** (`preferences.hologram`), in **My Bragnan**, in the terminal and by asking the assistant. For
-who asked for less motion, or without WebGL, the most telling moment of the scene is shown, still.
+who asked for less motion, or without WebGL, the most telling moment of the scene is shown, still, with its light.
+
+**By day, matter rather than light** (added 2026-12-23). What makes the dark page is light: glows, stars, planets lit by the
+sphere. On a white page the same light is pale and dirty. The light page is therefore a morning sky, on which the sphere keeps
+the colours of its night, and the planets are matter: plain colours, a reflection, a shadow. Both are one scene with two sets of
+numbers (`palettes`, `packages/presence/src/states.ts`); the sky is behind it, in the style sheet of the web app and in
+`apps/mobile/src/presence/Morning.tsx`.
 
 ## Consequences
 

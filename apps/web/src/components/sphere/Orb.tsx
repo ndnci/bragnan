@@ -123,6 +123,8 @@ function OrbFallback({
 }) {
   const t = sphereTargets[state];
   const color = stateColors[theme][t.state];
+  // The sphere is of the night on both pages (palettes, @bragnan/presence/states).
+  const night = theme === "dark" ? "var(--bg)" : "#1a1638";
   return (
     <span
       aria-hidden="true"
@@ -130,7 +132,7 @@ function OrbFallback({
       style={{
         background: mark
           ? `radial-gradient(circle at 50% 45%, color-mix(in srgb, ${color} 30%, #15142a) 0%, #15142a 70%)`
-          : `radial-gradient(circle at 32% 30%, color-mix(in srgb, ${color} 55%, white) 0%, color-mix(in srgb, ${color} 45%, var(--bg)) 38%, color-mix(in srgb, ${color} 16%, var(--bg)) 78%)`,
+          : `radial-gradient(circle at 32% 30%, color-mix(in srgb, ${color} 55%, white) 0%, color-mix(in srgb, ${color} 45%, ${night}) 38%, color-mix(in srgb, ${color} 16%, ${night}) 78%)`,
         boxShadow: `inset 0 0 60px color-mix(in srgb, ${color} 45%, transparent), 0 0 90px 10px color-mix(in srgb, ${color} 38%, transparent)`,
         filter: t.dim > 0 ? "grayscale(0.8) brightness(0.8)" : undefined,
       }}

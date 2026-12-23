@@ -103,6 +103,8 @@ const browser: Draw = (p, t, seen) =>
     p.with({ at: [0, 34], alpha: seen.picture ? 1 : during(at, 0.7, 1.5) }, () =>
       page(p, w, h - 34, seen, 130 * (during(at, 2.6, 3.8) - during(at, 5.4, 6.4))),
     );
+    // The one who reads the page: a real one already moves by itself.
+    if (!seen.picture) p.pointer(w * 0.7 + bob(t, 14, 0.9), h * 0.6 + bob(t, 10, 1.3), 0);
   });
 
 const act: Draw = (p, t, seen) => {
@@ -675,8 +677,13 @@ const send: Draw = (p, t) => {
   }
 };
 
+/** The days it chooses, one after the other. */
+const DAYS = [16, 11, 27, 20, 8, 31] as const;
+
 const calendar: Draw = (p, t) => {
   const at = loop(t, 5);
+  const round = Math.floor(t / 5);
+  const dayOf = (n: number) => DAYS[n % DAYS.length]!;
   const [x, y, w, h] = [CX - 190, 46, 380, 310];
   p.erase(x, y, w, h, 14);
   p.box(x, y, w, h, 14, { color: p.inks.pane });
@@ -684,20 +691,28 @@ const calendar: Draw = (p, t) => {
   p.box(x, y, w, 50, 14, { alpha: 0.2 });
   p.words(x + 24, y + 22, 130, 1, { seed: 3, alpha: 1 });
   for (const d of [90, 290]) p.box(x + d - 4, y - 14, 8, 28, 4);
-  const chosen = 16;
+  const chosen = dayOf(round);
+  const place = (i: number) => [x + 38 + (i % 7) * 50.5, y + 82 + Math.floor(i / 7) * 48] as const;
   for (let i = 0; i < 35; i++) {
-    const [cx, cy] = [x + 38 + (i % 7) * 50.5, y + 82 + Math.floor(i / 7) * 48];
+    const [cx, cy] = place(i);
     p.box(cx - 5, cy - 3, 10, 6, 3, { alpha: i < 3 ? 0.18 : 0.5 });
     if ([5, 9, 23, 24].includes(i)) p.dot(cx, cy + 14, 3.4, { alpha: 0.8 });
     if (i === chosen) {
-      const k = during(at, 1.6, 2.2);
+      const left = 1 - during(at, 4.5, 4.95);
+      const k = during(at, 1.6, 2.2) * left;
       p.box(cx - 21 * k, cy - 18 * k, 42 * k, 40 * k, 9, { color: p.inks.accent });
-      p.tick(cx, cy + 2, 20, during(at, 2.3, 2.8), { color: p.inks.ink });
+      p.tick(cx, cy + 2, 20, during(at, 2.3, 2.8) * left, { color: p.inks.ink });
     }
   }
-  const [tx, ty] = [x + 38 + 2 * 50.5, y + 82 + 2 * 48];
+  const [tx, ty] = place(chosen);
+  // From the day it chose before.
+  const [fx, fy] = round === 0 ? [514, 324] : place(dayOf(round - 1));
   const k = during(at, 0.4, 1.4);
-  p.pointer(mix(520, tx + 6, k), mix(330, ty + 6, k), at > 1.4 && at < 2.3 ? (at - 1.4) / 0.9 : 0);
+  p.pointer(
+    mix(fx + 6, tx + 6, k) + bob(t, 2, 1.1),
+    mix(fy + 6, ty + 6, k) + bob(t, 2.5),
+    at > 1.4 && at < 2.3 ? (at - 1.4) / 0.9 : 0,
+  );
 };
 
 const tasks: Draw = (p, t) => {
