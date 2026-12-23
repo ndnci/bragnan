@@ -132,7 +132,13 @@
     "drop": "Slip filer for at vedhæfte dem",
     "mic": "Stemmeinput: klik, eller hold nede mens du taler",
     "micUnsupported": "Stemmeinput understøttes ikke af denne browser.",
-    "micPrivacy": "Browserens talegenkendelse kan sende lyd til din browserleverandørs tjeneste. Brug lokal stemme i Min Bragnan for fuld privatlivsbeskyttelse.",
+    "browserVoice": {
+      "title": "Før du dikterer",
+      "kept": "Du ser kun dette én gang. Valget findes i Min Bragnan, Stemme.",
+      "goOn": "Forstået, begynd at lytte",
+      "server": "Brug denne servers stemme",
+      "other": "Andre valg"
+    },
     "send": "Send",
     "sendMore": "Andre måder at sende på",
     "sendApart": "Send som et nyt emne",

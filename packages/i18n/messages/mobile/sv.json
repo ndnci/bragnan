@@ -64,6 +64,11 @@
     "voiceMode": "Prata med Bragnan",
     "mic": "Diktera",
     "voicePrivacy": "Telefonens taligenkänning kan skicka det du säger till Apple eller Google. Vill du att din röst stannar hemma, välj din instans röst i inställningarna.",
+    "voiceFirst": {
+      "title": "Innan du pratar",
+      "goOn": "Jag förstår, börja lyssna",
+      "instance": "Använd din instans röst"
+    },
     "voiceFailed": "Taligenkänningen svarade inte. Försök igen eller välj en annan röst i inställningarna.",
     "cameraDenied": "Tillåt kameran för att ta en bild."
   },

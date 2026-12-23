@@ -5,7 +5,7 @@ import { useMediaQuery } from "@mantine/hooks";
 import { useQueryClient } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useVoiceSettings } from "@/lib/api";
 import { useSeen } from "@/lib/board";
@@ -23,9 +23,10 @@ import { Created } from "./run/Created";
 import { AtLimit, Reports } from "./run/RequestLimits";
 import { RunSpeech } from "./run/RunSpeech";
 import { RunSteps } from "./run/RunSteps";
+import { TopicNote } from "./run/TopicNote";
 import { AnswerCard } from "./answer/AnswerCard";
 import { AnswerValues } from "./answer/context";
-import { HelperCorona } from "./helpers/HelperCorona";
+import { HelperCorona, HelperCount } from "./helpers/HelperCorona";
 import { Hologram } from "./hologram/Hologram";
 import type { Projection } from "@bragnan/presence/projection";
 import { Markdown } from "./Markdown";
@@ -44,6 +45,8 @@ export function RunResult({
   question,
   files = [],
   onPhase,
+  onReading,
+  aside,
   speak = false,
   beside,
   overhead,
@@ -59,6 +62,10 @@ export function RunResult({
   /** Names of the attached files. */
   files?: string[];
   onPhase: (terminal: boolean) => void;
+  /** There is an answer to read, or no longer. */
+  onReading: (reading: boolean) => void;
+  /** On a phone, the sphere is a small one in the line of the header. */
+  aside: boolean;
   /** Read the answer aloud when the voice settings say so (VO-001). */
   speak?: boolean;
   /** Where the sphere speaks from, beside it. */
@@ -188,6 +195,7 @@ export function RunResult({
       stages={stages}
       runId={runId}
       inline={narrow}
+      aside={aside}
       onLive={(reason) => setLive({ reason })}
       onRetry={onRetry}
       asking={asking}
@@ -195,14 +203,19 @@ export function RunResult({
   );
   const stopped = phase === "succeeded" ? view.stopped : null;
   const answered = text !== "" || scripts.length > 0 || apis.size > 0 || view.created.length > 0;
+  useLayoutEffect(() => {
+    onReading(answered);
+    return () => onReading(false);
+  }, [answered, onReading]);
   const shownText = withoutChoices(text, stopped?.choices ?? []);
 
   return (
     <>
       {narrow ? speech : beside && speech && createPortal(speech, beside)}
-      {helped && !quiet && beside && createPortal(<HelperCorona runId={runId} busy={!done} />, beside)}
+      {helped && !quiet && !aside && beside && createPortal(<HelperCorona runId={runId} busy={!done} />, beside)}
       {overhead &&
         !quiet &&
+        !aside &&
         createPortal(
           <Hologram
             view={view}
@@ -218,11 +231,17 @@ export function RunResult({
         className="run-page mt-4 flex min-h-0 w-[min(680px,100%)] flex-col items-center gap-3 text-start"
       >
         {above}
+        {aside && helped && <HelperCount runId={runId} busy={!done} />}
         <p className="m-0 line-clamp-2 max-w-[560px] shrink-0 text-center text-xs text-muted [overflow-wrap:anywhere]">
           <span className="sr-only">{t("you")}: </span>
           {question}
         </p>
         <Attached files={files} />
+        {aside && view.context && (
+          <div className="speech-low">
+            <TopicNote key={`${runId}-${view.context.id}`} filed={view.context} runId={runId} />
+          </div>
+        )}
         {!(done && answered) && (
           <div className="w-full shrink-0">
             <RunSteps stages={stages} onOpen={() => showDetails(true)} />

@@ -64,6 +64,11 @@
     "voiceMode": "Bragnan ilə danış",
     "mic": "Diktə et",
     "voicePrivacy": "Bu telefonun nitq tanıması dediklərinizi Apple və ya Google-a göndərə bilər. Səsinizin sizdə qalması üçün parametrlərdə nüsxənizin səsini seçin.",
+    "voiceFirst": {
+      "title": "Danışmazdan əvvəl",
+      "goOn": "Aydındır, dinləməyə başla",
+      "instance": "Nüsxənizin səsindən istifadə et"
+    },
     "voiceFailed": "Nitq tanıma cavab vermədi. Yenidən cəhd edin və ya parametrlərdə başqa səs seçin.",
     "cameraDenied": "Şəkil çəkmək üçün kameraya icazə verin."
   },

@@ -64,6 +64,11 @@
     "voiceMode": "Met Bragnan praten",
     "mic": "Dicteren",
     "voicePrivacy": "De spraakherkenning van deze telefoon kan wat je zegt naar Apple of Google sturen. Wil je je stem thuis houden, kies dan de stem van je instantie in de instellingen.",
+    "voiceFirst": {
+      "title": "Voordat je praat",
+      "goOn": "Begrepen, luisteren",
+      "instance": "De stem van je instantie gebruiken"
+    },
     "voiceFailed": "De spraakherkenning antwoordde niet. Probeer het opnieuw of kies een andere stem in de instellingen.",
     "cameraDenied": "Sta de camera toe om een foto te maken."
   },

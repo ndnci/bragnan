@@ -132,7 +132,13 @@
     "drop": "Släpp filer för att bifoga dem",
     "mic": "Röstinmatning: klicka eller håll ned medan du talar",
     "micUnsupported": "Röstinmatning stöds inte av denna webbläsare.",
-    "micPrivacy": "Webbläsarens taligenkänning kan skicka ljud till din webbläsarleverantörs tjänst. Använd lokal röst i Min Bragnan för full integritet.",
+    "browserVoice": {
+      "title": "Innan du dikterar",
+      "kept": "Du ser det här bara en gång. Valet finns i Min Bragnan, Röst.",
+      "goOn": "Jag förstår, börja lyssna",
+      "server": "Använd den här serverns röst",
+      "other": "Andra val"
+    },
     "send": "Skicka",
     "sendMore": "Andra sätt att skicka",
     "sendApart": "Skicka som ett nytt ämne",

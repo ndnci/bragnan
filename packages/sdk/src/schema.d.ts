@@ -8218,6 +8218,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/voice/system-told": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * They read what the recognition of their browser or phone does with what they say: it is not said again, on
+         *     any device.
+         */
+        post: operations["tellSystemVoice"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/voice/transcribe": {
         parameters: {
             query?: never;
@@ -17294,6 +17314,11 @@ export interface components {
         VoiceSettingsDto: components["schemas"]["VoiceSettings"] & {
             /** @description Whether the instance's voice service is set up (the `local` mode). */
             local_available: boolean;
+            /**
+             * @description Whether this person read that the recognition of their browser or phone may send what they say to its
+             *     vendor (the `system` mode). It is said once, the first time they dictate.
+             */
+            system_told: boolean;
         };
         WebhookAccepted: {
             accepted: boolean;
@@ -38150,6 +38175,25 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    tellSystemVoice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VoiceSettingsDto"];
                 };
             };
         };

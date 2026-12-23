@@ -132,7 +132,13 @@
     "drop": "Suelta archivos para adjuntarlos",
     "mic": "Entrada de voz: haz clic o mantén presionado mientras hablas",
     "micUnsupported": "Este navegador no admite la entrada de voz.",
-    "micPrivacy": "El reconocimiento de voz del navegador puede enviar el audio al servicio del fabricante del navegador. Usa la voz local en Mi Bragnan para una privacidad total.",
+    "browserVoice": {
+      "title": "Antes de dictar",
+      "kept": "Solo verás esto una vez. Puedes cambiarlo en Mi Bragnan, Voz.",
+      "goOn": "Entendido, escuchar",
+      "server": "Usar la voz de este servidor",
+      "other": "Otras opciones"
+    },
     "send": "Enviar",
     "sendMore": "Otras formas de enviar",
     "sendApart": "Enviar como un nuevo tema",

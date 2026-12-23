@@ -63,6 +63,9 @@ the last one gives the answer the whole window. While an answer is written, its 
 you point at it, select some of it or scroll away. The arrows at its corner go to its start and to its end. In a chat app, the same answer arrives with the app's own bold, lists and code. A picture from the web is shown as a link: loading it would tell its owner what you read.
 ([ADR-0092](../architecture/adr/0092-answer-card.md))
 
+On a phone, the sphere gets out of the way as soon as there is something to read: it goes to the top corner, small, with what it is
+doing beside it. The bar of the answer stays at the top while you scroll. Touch the sphere for the menu, as always.
+
 An answer also shows what words say badly: charts, tables to sort, cards, steps, calendars, maps and
 diagrams. It can be used, too: sliders that change its figures as you move them, forms and choices that
 answer it with a press. The phone app shows the same things; chat apps receive charts as pictures

@@ -132,7 +132,13 @@
     "drop": "Faylları əlavə etmək üçün buraxın",
     "mic": "Səs girişi: klikləyin və ya danışarkən saxlayın",
     "micUnsupported": "Səs girişi bu brauzer tərəfindən dəstəklənmir.",
-    "micPrivacy": "Brauzerin nitq tanıma funksiyası audionu brauzer təchizatçınızın xidmətinə göndərə bilər. Tam məxfilik üçün Mənim Bragnan-da yerli səsdən istifadə edin.",
+    "browserVoice": {
+      "title": "Diktə etməzdən əvvəl",
+      "kept": "Bunu yalnız bir dəfə görürsünüz. Seçim Mənim Bragnan, Səs bölməsindədir.",
+      "goOn": "Aydındır, dinləməyə başla",
+      "server": "Bu serverin səsindən istifadə et",
+      "other": "Digər seçimlər"
+    },
     "send": "Göndər",
     "sendMore": "Digər göndərmə üsulları",
     "sendApart": "Yeni mövzu kimi göndər",

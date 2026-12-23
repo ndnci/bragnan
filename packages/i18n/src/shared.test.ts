@@ -60,8 +60,8 @@ function shared() {
           steered: web.run.steered,
           demo: { ...only(web.demo, "notice tryAsking"), refused: web.errors.demo },
           run: {
-            ...only(web.run, "pause resume paused pauseRequested stopping thinking"),
-            ...only(web.run.say, "queued doing answering concluding"),
+            ...only(web.run, "pause resume paused pauseRequested stopping thinking success"),
+            ...only(web.run.say, "queued doing answering concluding done"),
             stage: only(web.run.stage, "label understand understandAbout answer answerAbout helper state"),
           },
           atLimit: only(web.run.atLimit, "why more change conclude hint hintOwn hintCost"),

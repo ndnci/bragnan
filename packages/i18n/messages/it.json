@@ -132,7 +132,13 @@
     "drop": "Rilascia i file per allegarli",
     "mic": "Input vocale: clicca o tieni premuto mentre parli",
     "micUnsupported": "L’input vocale non è supportato da questo browser.",
-    "micPrivacy": "Il riconoscimento vocale del browser può inviare l’audio al servizio del produttore del browser. Usa la voce locale in Il mio Bragnan per la massima riservatezza.",
+    "browserVoice": {
+      "title": "Prima di dettare",
+      "kept": "Lo vedrai solo una volta. La scelta è in Il mio Bragnan, Voce.",
+      "goOn": "Ho capito, ascolta",
+      "server": "Usa la voce di questo server",
+      "other": "Altre scelte"
+    },
     "send": "Invia",
     "sendMore": "Altri modi per inviare",
     "sendApart": "Invia come nuovo argomento",

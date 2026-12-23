@@ -64,6 +64,11 @@
     "voiceMode": "Bragnan ile konuş",
     "mic": "Dikte et",
     "voicePrivacy": "Bu telefonun konuşma tanıması söylediklerinizi Apple’a veya Google’a gönderebilir. Sesinizin sizde kalması için ayarlardan örneğinizin sesini seçin.",
+    "voiceFirst": {
+      "title": "Konuşmadan önce",
+      "goOn": "Anladım, dinlemeye başla",
+      "instance": "Örneğinizin sesini kullan"
+    },
     "voiceFailed": "Konuşma tanıma yanıt vermedi. Yeniden deneyin veya ayarlardan başka bir ses seçin.",
     "cameraDenied": "Fotoğraf çekmek için kameraya izin verin."
   },

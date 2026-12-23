@@ -36,6 +36,7 @@ export function RunNow({
   view,
   stages,
   stopping,
+  line = false,
   onError,
 }: {
   runId: string;
@@ -43,6 +44,8 @@ export function RunNow({
   stages: readonly PhoneStage[];
   /** Asked to stop from here, before the instance says so. */
   stopping: boolean;
+  /** On one line beside the small sphere, without a bubble. */
+  line?: boolean;
   onError: (error: unknown) => void;
 }) {
   const t = useTranslations("shared.run");
@@ -67,9 +70,14 @@ export function RunNow({
       style={[
         styles.bubble,
         { backgroundColor: mix(tone, theme.surface, 0.08), borderColor: mix(tone, theme.line, 0.3) },
+        line && styles.line,
       ]}
     >
-      <Text accessibilityLiveRegion="polite" numberOfLines={3} style={[styles.text, { color: theme.text }]}>
+      <Text
+        accessibilityLiveRegion="polite"
+        numberOfLines={line ? 2 : 3}
+        style={[styles.text, { color: theme.text }]}
+      >
         {text}
       </Text>
       {canPause && (
@@ -96,6 +104,18 @@ export function RunNow({
   );
 }
 
+/** Beside the small sphere once the answer is there, as on the web. */
+export function RunDone({ view }: { view: RunView }) {
+  const t = useTranslations("shared.run");
+  const theme = useTheme();
+  const count = view.steps.filter((s) => s.tool && s.tool !== "update_plan").length;
+  return (
+    <Text accessibilityLiveRegion="polite" numberOfLines={2} style={[styles.text, { color: theme.text }]}>
+      {count > 0 ? t("done", { count }) : t("success")}
+    </Text>
+  );
+}
+
 const styles = StyleSheet.create({
   bubble: {
     alignSelf: "center",
@@ -109,6 +129,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 6,
   },
+  line: { alignSelf: "flex-start", minHeight: 40, paddingVertical: 3 },
   text: { flexShrink: 1, fontSize: 14.5, lineHeight: 20 },
   pause: { width: 30, height: 30, alignItems: "center", justifyContent: "center", marginEnd: -6 },
 });

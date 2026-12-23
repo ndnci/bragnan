@@ -132,7 +132,13 @@
     "drop": "Eklemek için dosyaları sürükleyin",
     "mic": "Ses girişi: konuşurken tıklayın veya basılı tutun",
     "micUnsupported": "Ses girişi bu tarayıcı tarafından desteklenmiyor.",
-    "micPrivacy": "Tarayıcı konuşma tanıma, sesi tarayıcı sağlayıcınızın hizmetine gönderebilir. Tam gizlilik için Bragnan'ımda yerel ses kullanın.",
+    "browserVoice": {
+      "title": "Dikte etmeden önce",
+      "kept": "Bunu yalnızca bir kez görürsünüz. Seçim, Bragnan'ım, Ses bölümündedir.",
+      "goOn": "Anladım, dinlemeye başla",
+      "server": "Bu sunucunun sesini kullan",
+      "other": "Diğer seçenekler"
+    },
     "send": "Gönder",
     "sendMore": "Diğer gönderme yolları",
     "sendApart": "Yeni bir konu olarak gönder",

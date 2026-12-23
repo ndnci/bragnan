@@ -132,7 +132,13 @@
     "drop": "Déposez des fichiers pour les joindre",
     "mic": "Entrée vocale : cliquez ou maintenez enfoncé pendant que vous parlez",
     "micUnsupported": "La saisie vocale n’est pas prise en charge par ce navigateur.",
-    "micPrivacy": "La reconnaissance vocale du navigateur peut envoyer l’audio au service de l’éditeur du navigateur. Utilisez la voix locale dans Mon Bragnan pour une confidentialité totale.",
+    "browserVoice": {
+      "title": "Avant de dicter",
+      "kept": "Vous ne verrez ceci qu’une fois. Le choix se trouve dans Mon Bragnan, Voix.",
+      "goOn": "Compris, écouter",
+      "server": "Utiliser la voix de ce serveur",
+      "other": "Autres choix"
+    },
     "send": "Envoyer",
     "sendMore": "Autres façons d’envoyer",
     "sendApart": "Envoyez comme nouveau sujet",

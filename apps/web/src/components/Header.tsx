@@ -5,6 +5,7 @@ import { IconCheck, IconDeviceDesktop, IconLogout, IconMoon, IconSun } from "@ta
 import { useTranslations } from "next-intl";
 import { useLogout, useMe, useUpdateMe } from "@/lib/api";
 import { initials, showsInitials } from "@/lib/avatars";
+import { useCssSize } from "@/lib/cssSize";
 import { menuFor } from "@/lib/menu";
 import { useUi } from "@/lib/store";
 import { chooseWorkspace } from "@/lib/workspaces";
@@ -26,6 +27,8 @@ export function Header() {
   const setAvatarOpen = useUi((s) => s.setAvatarOpen);
   const current = useCurrentWorkspace();
   const label = useWorkspaceLabel();
+  // On a phone, what the sphere says stops before them while an answer is read (run/RunSpeech.tsx).
+  const actions = useCssSize("--header-actions", "offsetWidth");
   if (!me) return null;
   const places = menuFor(me.role);
   const account = t("account.menu", { name: me.user.display_name });
@@ -40,7 +43,7 @@ export function Header() {
   return (
     // The bar spans the width but only its contents take clicks: the orbital menu can reach under it.
     <header className="pointer-events-none fixed inset-x-0 top-0 z-10 flex items-center justify-end px-8 py-6 max-sm:px-4 max-sm:py-4">
-      <div className="pointer-events-auto flex items-center gap-2">
+      <div ref={actions} className="pointer-events-auto flex items-center gap-2">
         <Search />
         <Inbox />
         <Menu

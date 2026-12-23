@@ -27285,6 +27285,26 @@
         }
       }
     },
+    "/api/v1/voice/system-told": {
+      "post": {
+        "tags": [
+          "voice"
+        ],
+        "summary": "They read what the recognition of their browser or phone does with what they say: it is not said again, on\nany device.",
+        "operationId": "tellSystemVoice",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VoiceSettingsDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/voice/transcribe": {
       "post": {
         "tags": [
@@ -54089,12 +54109,17 @@
           {
             "type": "object",
             "required": [
-              "local_available"
+              "local_available",
+              "system_told"
             ],
             "properties": {
               "local_available": {
                 "type": "boolean",
                 "description": "Whether the instance's voice service is set up (the `local` mode)."
+              },
+              "system_told": {
+                "type": "boolean",
+                "description": "Whether this person read that the recognition of their browser or phone may send what they say to its\nvendor (the `system` mode). It is said once, the first time they dictate."
               }
             }
           }

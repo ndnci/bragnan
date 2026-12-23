@@ -132,7 +132,13 @@
     "drop": "Drop files to attach them",
     "mic": "Voice input: click, or hold while you speak",
     "micUnsupported": "Voice input is not supported by this browser.",
-    "micPrivacy": "Browser speech recognition may send audio to your browser vendor’s service. Use local voice in My Bragnan for full privacy.",
+    "browserVoice": {
+      "title": "Before you dictate",
+      "kept": "You only see this once. The choice is in My Bragnan, Voice.",
+      "goOn": "Got it, listen",
+      "server": "Use this server’s voice",
+      "other": "Other choices"
+    },
     "send": "Send",
     "sendMore": "Other ways to send",
     "sendApart": "Send as a new topic",

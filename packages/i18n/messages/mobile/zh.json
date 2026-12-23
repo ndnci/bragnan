@@ -64,6 +64,11 @@
     "voiceMode": "与 Bragnan 对话",
     "mic": "听写",
     "voicePrivacy": "这部手机的语音识别可能会把您说的话发送给 Apple 或 Google。若想让声音留在自己这里，请在设置中选择您实例的语音。",
+    "voiceFirst": {
+      "title": "说话之前",
+      "goOn": "知道了，开始听",
+      "instance": "使用您实例的语音"
+    },
     "voiceFailed": "语音识别没有响应。请重试，或在设置中选择其他语音。",
     "cameraDenied": "请允许使用相机以拍照。"
   },
