@@ -16,6 +16,7 @@ import { useLogout, useMe, useUpdateMe } from "@/lib/api";
 import { initials, showsInitials } from "@/lib/avatars";
 import { useCssSize } from "@/lib/cssSize";
 import { menuFor } from "@/lib/menu";
+import { useFades } from "@/lib/fades";
 import { useShortcuts } from "@/lib/preferences";
 import { inBar, toggled, workspaceRow } from "@/lib/shortcuts";
 import { useUi } from "@/lib/store";
@@ -249,15 +250,17 @@ function RowEye({
 function Shortcuts({ rows }: { rows: { id: string; button: ReactNode }[] }) {
   const t = useTranslations("header");
   const [chosen] = useShortcuts();
+  const fades = useFades<HTMLDivElement>(true);
   const shown = inBar(rows, chosen);
   if (shown.length === 0) return null;
   return (
     <div
+      ref={fades}
       role="group"
       aria-label={t("shortcuts")}
       data-tour="skip"
       // The margin leaves room for the ring of the focus, which a box that scrolls would cut.
-      className="-m-1 flex min-w-0 max-w-[50vw] items-center gap-2 overflow-x-auto p-1 [scrollbar-width:none]"
+      className="fades-across -m-1 flex min-w-0 max-w-[50vw] items-center gap-2 overflow-x-auto p-1 [scrollbar-width:none]"
     >
       {shown.map((r) => (
         <div key={r.id} className="shrink-0" data-shortcut={r.id}>
@@ -374,7 +377,9 @@ function ThemeButton() {
           <Menu.Item
             key={value}
             leftSection={<Icon size={17} stroke={1.6} className="text-muted" aria-hidden="true" />}
-            rightSection={value === theme ? <IconCheck size={15} className="text-accent" aria-hidden /> : null}
+            rightSection={
+              value === theme ? <IconCheck size={15} className="text-accent" aria-hidden /> : null
+            }
             aria-current={value === theme ? "true" : undefined}
             onClick={() => setTheme(value)}
           >

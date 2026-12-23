@@ -277,6 +277,28 @@ html:root[data-mantine-color-scheme="dark"] {
 .fades[data-below] {
   --below: 28px;
 }
+/* The same for a row that scrolls to the side, whichever way the language is read. */
+.fades-across {
+  --toward: right;
+  --before: 0px;
+  --after: 0px;
+  mask-image: linear-gradient(
+    to var(--toward),
+    transparent,
+    #000 var(--before),
+    #000 calc(100% - var(--after)),
+    transparent
+  );
+}
+[dir="rtl"] .fades-across {
+  --toward: left;
+}
+.fades-across[data-before] {
+  --before: 28px;
+}
+.fades-across[data-after] {
+  --after: 28px;
+}
 
 /* Code, commands and addresses read from left to right in every language. */
 code,
