@@ -388,6 +388,7 @@ mod tests {
             system: Some("Be brief.".into()),
             context: Some("Today is Friday.".into()),
             reuse_history: true,
+            brief: false,
             session: None,
             messages: vec![
                 ChatMessage {

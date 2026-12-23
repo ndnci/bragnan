@@ -2539,6 +2539,7 @@ impl AgentLoop<'_> {
                 system: Some(self.system.clone()),
                 context: Some(self.context.clone()).filter(|c| !c.is_empty()),
                 reuse_history: self.reuse_history,
+                brief: false,
                 session: Some(run.context_id.unwrap_or(run.conversation_id).to_string()),
                 messages: messages.clone(),
                 max_tokens: room,
