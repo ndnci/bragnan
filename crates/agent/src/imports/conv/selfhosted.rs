@@ -1021,3 +1021,36 @@ pub fn openbot(path: &Path, each: Each<'_>) -> Result<(), String> {
     }
     Ok(())
 }
+
+#[cfg(test)]
+mod tests {
+    #![allow(clippy::unwrap_used, clippy::expect_used)]
+    use super::*;
+
+    #[test]
+    fn thoughts_and_tools_leave_the_text_of_an_answer_and_nothing_else_does() {
+        let mut turns = Turns::default();
+        turns.user("Hi", None, Vec::new());
+        webui_answer(
+            &mut turns,
+            "<details type=\"reasoning\" done=\"true\">\n<summary>Thought</summary>\n&gt; One &amp; two\n</details>\n\
+             <details type=\"tool_calls\" done=\"true\" id=\"t1\" name=\"search\" \
+             arguments=\"{&quot;q&quot;: &quot;tea&quot;}\" result=\"Found\">\n<summary>Done</summary>\n</details>\n\
+             Look:\n```html\n<details><summary>Mine</summary>kept</details>\n```",
+            None,
+            Some("llama"),
+        );
+        let c = turns.finish(Conversation::default()).unwrap();
+        assert_eq!(c.messages.len(), 2);
+        let m = &c.messages[1];
+        assert_eq!(
+            m.text,
+            "Look:\n```html\n<details><summary>Mine</summary>kept</details>\n```"
+        );
+        assert_eq!(m.extra.model.as_deref(), Some("llama"));
+        let step = m.extra.steps.iter().find(|s| s.tool == "search").unwrap();
+        assert_eq!(step.output.as_deref(), Some("Found"));
+        assert!(step.input.contains("\"tea\""), "{}", step.input);
+        assert!(serde_json::to_string(&m.extra).unwrap().contains("One & two"));
+    }
+}

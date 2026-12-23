@@ -587,3 +587,99 @@ pub fn gemini(path: &Path, each: Each<'_>) -> Result<(), String> {
     }
     Ok(())
 }
+
+#[cfg(test)]
+mod tests {
+    #![allow(clippy::unwrap_used, clippy::expect_used)]
+    use serde_json::json;
+
+    use super::super::Role;
+    use super::*;
+
+    fn read(reader: fn(&Path, Each<'_>) -> Result<(), String>, content: &Value) -> Vec<Conversation> {
+        let file = std::env::temp_dir().join(format!("bragnan-hosted-{}", uuid::Uuid::now_v7()));
+        std::fs::write(&file, content.to_string()).unwrap();
+        let mut all = Vec::new();
+        let done = reader(&file, &mut |c| {
+            all.push(c);
+            true
+        });
+        std::fs::remove_file(&file).unwrap();
+        done.unwrap();
+        all
+    }
+
+    fn texts(c: &Conversation) -> Vec<&str> {
+        c.messages.iter().map(|m| m.text.as_str()).collect()
+    }
+
+    /// The export has a document Claude wrote only as the calls that made it: each state of it is a file.
+    #[test]
+    fn a_document_written_by_claude_comes_as_it_was_after_each_change() {
+        let use_of = |input: Value| json!({"type": "tool_use", "name": "artifacts", "input": input});
+        let all = read(
+            claude,
+            &json!([{"uuid": "c1", "name": "A page", "created_at": "2026-05-01T10:00:00Z", "chat_messages": [
+                {"uuid": "m1", "sender": "human", "content": [{"type": "text", "text": "Write a page"}],
+                 "attachments": [{"file_name": "notes.docx", "extracted_content": "My notes"}],
+                 "files": [{"file_name": "notes.docx"}, {"file_name": "photo.png"}]},
+                {"uuid": "m2", "parent_message_uuid": "m1", "sender": "assistant", "content": [
+                    {"type": "thinking", "thinking": "A short one"},
+                    {"type": "text", "text": "Here:\n```rust\nlet a = 1;\n    a\n```"},
+                    use_of(json!({"command": "create", "id": "page", "type": "text/html",
+                                  "title": "My page", "content": "<h1>One</h1>"})),
+                    use_of(json!({"command": "update", "id": "page", "old_str": "One", "new_str": "Two"})),
+                ]},
+                {"uuid": "m3", "parent_message_uuid": "m1", "sender": "assistant",
+                 "content": [{"type": "text", "text": "An answer asked again"}]},
+            ], "current_leaf_message_uuid": "m2"}]),
+        );
+        assert_eq!(all.len(), 1);
+        let c = &all[0];
+        assert_eq!(
+            texts(c),
+            ["Write a page", "Here:\n```rust\nlet a = 1;\n    a\n```"]
+        );
+        assert_eq!(c.aside.undone, 1, "the answer that was replaced is counted");
+        let asked: Vec<&str> = c.messages[0]
+            .extra
+            .attachments
+            .iter()
+            .map(|a| a.name.as_str())
+            .collect();
+        assert_eq!(asked, ["notes.docx.txt", "photo.png"]);
+        let made: Vec<(&str, &[u8])> = c.messages[1]
+            .extra
+            .attachments
+            .iter()
+            .map(|a| (a.name.as_str(), a.data.as_deref().unwrap()))
+            .collect();
+        assert_eq!(made.last(), Some(&("My page.html", &b"<h1>Two</h1>"[..])));
+        assert_eq!(c.messages[1].extra.steps.len(), 2);
+    }
+
+    /// Google says nothing of its conversations: questions close to each other make one.
+    #[test]
+    fn questions_to_gemini_asked_together_are_one_conversation() {
+        let entry = |time: &str, asked: &str, html: &str| {
+            json!({"header": "Gemini Apps", "title": format!("Prompted {asked}"), "time": time,
+                   "products": ["Gemini Apps"], "safeHtmlItem": [{"html": html}]})
+        };
+        let all = read(
+            gemini,
+            &json!([
+                entry("2026-05-02T09:00:00Z", "Another day", "<p>Yes</p>"),
+                entry("2026-05-01T10:10:00Z", "And then?", "<p>Then:</p><pre><code>a &lt; b\n  c</code></pre>"),
+                {"header": "YouTube", "title": "Watched a film", "time": "2026-05-01T10:05:00Z"},
+                entry("2026-05-01T10:00:00Z", "First", "<p>Use <b>this</b></p>"),
+            ]),
+        );
+        assert_eq!(all.len(), 2);
+        assert_eq!(all[0].messages.len(), 4);
+        assert_eq!(all[0].messages[0].text, "First");
+        assert_eq!(all[0].messages[1].text, "Use **this**");
+        assert_eq!(all[0].messages[3].text, "Then:\n\n```\na < b\n  c\n```");
+        assert_eq!(all[0].messages[3].role, Role::Agent);
+        assert_eq!(texts(&all[1]), ["Another day", "Yes"]);
+    }
+}
