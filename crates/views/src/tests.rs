@@ -238,3 +238,38 @@ fn cards_say_how_many_and_a_document_follows_them() {
         "{plain}"
     );
 }
+
+#[test]
+fn an_answer_is_copied_with_its_form_and_without_its_programs() {
+    let answer = "# Trains\n\nTake the **9:12**, see [the timetable](https://example.org/t) or [Files](/files).\n\n\
+                  | From | To |\n|---|---|\n| Paris | Lyon |\n\n- [x] booked\n\n\
+                  <img src=x onerror=alert(1)> [no](javascript:alert(1)) ![A map](/api/v1/files/1/content)\n";
+    let copied = copy(answer, &words(), "en");
+    assert!(copied.markdown.contains("**9:12**"));
+    for part in [
+        "<h1>Trains</h1>",
+        "<strong>9:12</strong>",
+        "<a href=\"https://example.org/t\">the timetable</a>",
+        "or Files.",
+        "<td>Paris</td>",
+        "☑ booked",
+        "&lt;img src=x onerror=alert(1)&gt;",
+        "A map",
+    ] {
+        assert!(copied.html.contains(part), "{part} in {}", copied.html);
+    }
+    for never in ["<img", "href=\"javascript", "/api/v1/files", "href=\"/files"] {
+        assert!(!copied.html.contains(never), "{never} in {}", copied.html);
+    }
+}
+
+#[test]
+fn the_views_of_an_answer_are_copied_as_text() {
+    let answer = "```view:figures\n{\"items\":[{\"label\":\"Total\",\"value\":42}]}\n```\n";
+    let copied = copy(answer, &words(), "en");
+    assert!(
+        copied.html.contains("42") && !copied.html.contains("view:"),
+        "{}",
+        copied.html
+    );
+}

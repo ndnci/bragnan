@@ -5,9 +5,10 @@ import { useMediaQuery } from "@mantine/hooks";
 import { useQueryClient } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import type { Schemas } from "@bragnan/sdk";
 import { createPortal } from "react-dom";
-import { useVoiceSettings } from "@/lib/api";
+import { useVoiceSettings, useWholeQuestion } from "@/lib/api";
 import { useSeen } from "@/lib/board";
 import { useGuide } from "@/lib/guide";
 import { stagesOf } from "@/lib/runSteps";
@@ -25,6 +26,7 @@ import { RunSpeech } from "./run/RunSpeech";
 import { RunSteps } from "./run/RunSteps";
 import { TopicNote } from "./run/TopicNote";
 import { AnswerCard } from "./answer/AnswerCard";
+import { TopicNav } from "./requests/TopicNav";
 import { AnswerValues } from "./answer/context";
 import { HelperCorona, HelperCount } from "./helpers/HelperCorona";
 import { Hologram } from "./hologram/Hologram";
@@ -55,7 +57,8 @@ export function RunResult({
   onAsk,
   onRetry,
   asking,
-  above,
+  topic,
+  onTopicRequest,
 }: {
   runId: string;
   question: string;
@@ -81,8 +84,9 @@ export function RunResult({
   onRetry: () => void;
   /** A message is being sent. */
   asking: boolean;
-  /** Above what was asked: its topic, and the way to the others. */
-  above?: ReactNode;
+  /** Its topic, and the way to the others. */
+  topic?: Schemas["TopicRequests"];
+  onTopicRequest: (request: Schemas["TopicRequests"]["requests"][number], full: boolean) => void;
 }) {
   const t = useTranslations("run");
   const notify = useNotify();
@@ -207,6 +211,7 @@ export function RunResult({
     onReading(answered);
     return () => onReading(false);
   }, [answered, onReading]);
+  const whole = useWholeQuestion(runId, question, full);
   const shownText = withoutChoices(text, stopped?.choices ?? []);
 
   return (
@@ -234,7 +239,7 @@ export function RunResult({
         aria-label={t("request")}
         className="run-page mt-4 flex min-h-0 w-[min(680px,100%)] flex-col items-center gap-3 text-start"
       >
-        {above}
+        {topic && <TopicNav topic={topic} runId={runId} onOpen={(r) => onTopicRequest(r, false)} />}
         {aside && helped && <HelperCount runId={runId} busy={!done} />}
         <p className="run-question m-0 max-w-[560px] shrink-0 text-center text-xs text-muted [overflow-wrap:anywhere]">
           <span className="sr-only">{t("you")}: </span>
@@ -256,15 +261,20 @@ export function RunResult({
         )}
         <AtLimit runId={runId} view={view} />
         <Reports view={view} />
-        {answered && (
+        {(answered || full) && (
           <AnswerCard
+            runId={runId}
             stages={stages}
             done={done}
             writing={view.writing}
             full={full}
             onFull={showAnswer}
             onDetails={() => showDetails(true)}
-            question={question}
+            question={whole}
+            answered={answered}
+            topic={topic}
+            onTopicRequest={onTopicRequest}
+            sent={<Attached runId={runId} names={files} />}
           >
             {text && (
               <div data-testid="agent-reply">
