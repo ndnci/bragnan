@@ -35,7 +35,13 @@ const config: ExpoConfig = {
     package: bundle,
     adaptiveIcon: { foregroundImage: "./assets/adaptive-icon.png", backgroundColor: "#05021a" },
     permissions: ["CAMERA", "RECORD_AUDIO", "POST_NOTIFICATIONS"],
-    blockedPermissions: ["ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION", "READ_CONTACTS"],
+    blockedPermissions: [
+      "ACCESS_FINE_LOCATION",
+      "ACCESS_COARSE_LOCATION",
+      "READ_CONTACTS",
+      // The project Expo makes has it, for the errors of a development build.
+      "SYSTEM_ALERT_WINDOW",
+    ],
   },
   plugins: [
     "expo-router",
@@ -49,7 +55,9 @@ const config: ExpoConfig = {
       { backgroundColor: "#f4f3f9", dark: { backgroundColor: "#0b0d13" } },
     ],
     ["expo-camera", { cameraPermission: CAMERA }],
-    ["expo-audio", { microphonePermission: MICROPHONE }],
+    // An answer is read while the app is open. Both stores want a reason for playing in the background,
+    // which is otherwise declared by itself.
+    ["expo-audio", { microphonePermission: MICROPHONE, enableBackgroundPlayback: false }],
     [
       "expo-image-picker",
       {
