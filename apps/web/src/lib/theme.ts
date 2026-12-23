@@ -54,7 +54,10 @@ export const theme = createTheme({
       }),
     }),
     Modal: {
-      defaultProps: { radius: "xl", overlayProps: { color: "var(--veil)", backgroundOpacity: 0.55, blur: 8 } },
+      defaultProps: {
+        radius: "xl",
+        overlayProps: { color: "var(--veil)", backgroundOpacity: 0.55, blur: 8 },
+      },
     },
   },
 });
