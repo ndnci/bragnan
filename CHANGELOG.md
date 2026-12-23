@@ -73,6 +73,11 @@ its Conventional Commits.
 - A build of the app for Android no longer stops when it opens, and asks for fewer permissions.
 - When your instance does not answer, the first screen says so, with a button to try again.
 
+### Shortcuts at the top
+- **Your own shortcuts.** In the menu of your avatar, an eye at the end of each row adds it to the bar at the top, between the
+  search and the notifications, or removes it: a screen, a workspace, the theme, signing out. Kept with your account, on every
+  device. Bragnan and the terminal can change them too.
+
 ### Demo
 - **An inbox and files to try**, on the web too: an action to allow or to refuse, reminders, and documents in folders, which open,
   can be changed, moved, and saved on your device.
