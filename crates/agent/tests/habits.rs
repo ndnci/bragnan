@@ -271,6 +271,12 @@ async fn what_is_always_approved_or_never_opened_is_proposed_once() {
         .execute(db.system())
         .await
         .unwrap();
+        // Over: only a few go on at once.
+        sqlx::query("UPDATE runs SET status = 'succeeded' WHERE id = $1")
+            .bind(run)
+            .execute(db.system())
+            .await
+            .unwrap();
     };
     let proposed = async || {
         let mut tx = db.scoped(me).await.unwrap();
