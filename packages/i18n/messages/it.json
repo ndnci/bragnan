@@ -868,6 +868,27 @@
         "provider": "Il fornitore scelto non può essere usato: non è più condiviso o le sue impostazioni sono errate.",
         "remote_refused": "Il fornitore è fuori dalla tua rete e inviargli testi privati non è consentito.",
         "failed": "Non è stato possibile caricare il modello su questo server."
+      },
+      "means": {
+        "found": "Ciò che viene trovato",
+        "texts": "I tuoi testi",
+        "server": "Questo server",
+        "serverAny": "{choice, select, off {Non è necessaria memoria per un modello.} other {Il modello rimane in memoria tutto il tempo.}}",
+        "local": {
+          "found": "I tuoi ricordi, documenti e argomenti in base al loro significato, in ogni lingua che il modello conosce. L'assistente trova anche gli strumenti giusti per una richiesta in questo modo.",
+          "texts": "Letti su questo server e non inviati a nessuno.",
+          "server": "Il modello rimane in memoria tutto il tempo: {memory} per {name}."
+        },
+        "provider": {
+          "found": "I tuoi ricordi, documenti e argomenti in base al loro significato, in ogni lingua che il modello conosce. L'assistente trova anche gli strumenti giusti per una richiesta in questo modo.",
+          "texts": "Inviati al provider: i tuoi ricordi e documenti per indicizzarli, poi ciascuno dei tuoi messaggi e delle tue ricerche.",
+          "server": "Non è necessaria memoria qui per un modello. Il provider potrebbe addebitare ciò che calcola."
+        },
+        "off": {
+          "found": "Solo le parole scritte: un ricordo in un'altra lingua, o detto con altre parole, viene perso. L'assistente sceglie anche i suoi strumenti in base alle parole, il che funziona meno bene al di fuori dell'inglese.",
+          "texts": "Letti su questo server e non inviati a nessuno.",
+          "server": "Nessun modello rimane in memoria: {name} occuperebbe {memory}."
+        }
       }
     },
     "sectionsOf": {

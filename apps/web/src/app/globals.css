@@ -879,11 +879,6 @@ main:has(.answer-card) .hologram {
     --room: 5;
   }
 }
-@container (min-width: 650px) {
-  .run-steps li {
-    --room: 6;
-  }
-}
 .run-steps li[data-state="now"],
 .run-steps li[data-state="done"] {
   --step: var(--accent);

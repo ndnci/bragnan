@@ -868,6 +868,27 @@
         "provider": "Seçilmiş provayder istifadə oluna bilməz: artıq paylaşılmır və ya onun parametrləri səhvdir.",
         "remote_refused": "Provayder şəbəkənizdən kənardadır və ona özəl mətnlər göndərməyə icazə verilmir.",
         "failed": "Model bu serverdə yüklənə bilmədi."
+      },
+      "means": {
+        "found": "Nə tapılır",
+        "texts": "Mətnləriniz",
+        "server": "Bu server",
+        "serverAny": "{choice, select, off {Model üçün yaddaş tələb olunmur.} other {Model hər zaman yaddaşda qalır.}}",
+        "local": {
+          "found": "Xatirələriniz, sənədləriniz və mövzularınız mənalarına görə, modelin bildiyi hər dildə. Köməkçi həmçinin sorğu üçün düzgün alətləri bu yolla tapır.",
+          "texts": "Bu serverdə oxunur və heç kimə göndərilmir.",
+          "server": "Model hər zaman yaddaşda qalır: {memory} {name} üçün."
+        },
+        "provider": {
+          "found": "Xatirələriniz, sənədləriniz və mövzularınız mənalarına görə, modelin bildiyi hər dildə. Köməkçi həmçinin sorğu üçün düzgün alətləri bu yolla tapır.",
+          "texts": "Təchizatçıya göndərilir: xatirələriniz və sənədləriniz indekslənmək üçün, sonra hər bir mesajınız və axtarışlarınız.",
+          "server": "Burada model üçün yaddaş tələb olunmur. Təchizatçı hesabladığı işə görə ödəniş tələb edə bilər."
+        },
+        "off": {
+          "found": "Yalnız yazılan sözlər: başqa dildəki xatirə və ya fərqli sözlərlə ifadə edilən qaçırılır. Köməkçi də alətlərini sözlərə görə seçir, bu da ingilis dilindən kənarda daha az işləyir.",
+          "texts": "Bu serverdə oxunur və heç kimə göndərilmir.",
+          "server": "Heç bir model yaddaşda qalmır: {name} {memory} tələb edərdi."
+        }
       }
     },
     "sectionsOf": {

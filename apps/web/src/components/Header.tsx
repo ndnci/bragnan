@@ -4,6 +4,7 @@ import { ActionIcon, Menu, SegmentedControl, Tooltip, useMantineColorScheme } fr
 import { IconCheck, IconDeviceDesktop, IconLogout, IconMoon, IconSun } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useLogout, useMe, useUpdateMe } from "@/lib/api";
+import { initials, showsInitials } from "@/lib/avatars";
 import { menuFor } from "@/lib/menu";
 import { useUi } from "@/lib/store";
 import { chooseWorkspace } from "@/lib/workspaces";
@@ -27,6 +28,14 @@ export function Header() {
   const label = useWorkspaceLabel();
   if (!me) return null;
   const places = menuFor(me.role);
+  const account = t("account.menu", { name: me.user.display_name });
+  // The name of a button holds the text it shows (WCAG 2.5.3): somebody who speaks to their computer
+  // says what they read, and without a picture they read initials. After a comma, a pause when it is
+  // read aloud, and not in brackets: axe leaves out what is in brackets when it compares the two.
+  // The tooltip keeps the sentence alone.
+  const accountName = showsInitials(me.user.avatar)
+    ? `${account}, ${initials(me.user.display_name)}`
+    : account;
 
   return (
     // The bar spans the width but only its contents take clicks: the orbital menu can reach under it.
@@ -46,13 +55,13 @@ export function Header() {
           // widen a phone's page, and the bar with this button would slide out of view.
           floatingStrategy="fixed"
         >
-          <Tooltip label={t("account.menu", { name: me.user.display_name })} disabled={avatarOpen}>
+          <Tooltip label={account} disabled={avatarOpen}>
             <Menu.Target>
               <ActionIcon
                 variant="default"
                 size={40}
                 radius="xl"
-                aria-label={t("account.menu", { name: me.user.display_name })}
+                aria-label={accountName}
                 data-guide="avatar"
                 className="overflow-hidden"
               >

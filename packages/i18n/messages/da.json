@@ -868,6 +868,27 @@
         "provider": "Den valgte udbyder kan ikke bruges: den deles ikke længere, eller dens indstillinger er forkerte.",
         "remote_refused": "Udbyderen er uden for dit netværk, og det er ikke tilladt at sende private tekster til den.",
         "failed": "Modellen kunne ikke indlæses på denne server."
+      },
+      "means": {
+        "found": "Hvad der findes",
+        "texts": "Dine tekster",
+        "server": "Denne server",
+        "serverAny": "{choice, select, off {Der er ikke brug for hukommelse til en model.} other {Modellen forbliver i hukommelsen hele tiden.}}",
+        "local": {
+          "found": "Dine minder, dokumenter og emner efter hvad de betyder, på alle sprog modellen kender. Assistenten finder også de rigtige værktøjer til en forespørgsel på denne måde.",
+          "texts": "Læses på denne server og sendes ikke til nogen.",
+          "server": "Modellen forbliver i hukommelsen hele tiden: {memory} for {name}."
+        },
+        "provider": {
+          "found": "Dine minder, dokumenter og emner efter hvad de betyder, på alle sprog modellen kender. Assistenten finder også de rigtige værktøjer til en forespørgsel på denne måde.",
+          "texts": "Sendt til udbyderen: dine minder og dokumenter for at indeksere dem, derefter hver af dine beskeder og søgninger.",
+          "server": "Der er ikke brug for hukommelse her til en model. Udbyderen kan opkræve betaling for det, den beregner."
+        },
+        "off": {
+          "found": "Kun de ord, der er skrevet: en hukommelse på et andet sprog eller sagt med andre ord, bliver overset. Assistenten vælger også sine værktøjer efter ord, hvilket fungerer mindre godt uden for engelsk.",
+          "texts": "Læses på denne server og sendes ikke til nogen.",
+          "server": "Ingen model forbliver i hukommelsen: {name} ville tage {memory}."
+        }
       }
     },
     "sectionsOf": {

@@ -868,6 +868,27 @@
         "provider": "The chosen provider cannot be used: it is no longer shared, or its settings are wrong.",
         "remote_refused": "The provider is outside your network, and sending private texts to it is not allowed.",
         "failed": "The model could not be loaded on this server."
+      },
+      "means": {
+        "found": "What is found",
+        "texts": "Your texts",
+        "server": "This server",
+        "serverAny": "{choice, select, off {No memory is needed for a model.} other {The model stays in memory all the time.}}",
+        "local": {
+          "found": "Your memories, documents and topics by what they mean, in every language the model knows. The assistant also finds the right tools for a request this way.",
+          "texts": "Read on this server, and sent to nobody.",
+          "server": "The model stays in memory all the time: {memory} for {name}."
+        },
+        "provider": {
+          "found": "Your memories, documents and topics by what they mean, in every language the model knows. The assistant also finds the right tools for a request this way.",
+          "texts": "Sent to the provider: your memories and documents to index them, then each of your messages and searches.",
+          "server": "No memory is needed here for a model. The provider may charge for what it computes."
+        },
+        "off": {
+          "found": "Only the words that are written: a memory in another language, or said with other words, is missed. The assistant also picks its tools by words, which works less well outside English.",
+          "texts": "Read on this server, and sent to nobody.",
+          "server": "No model stays in memory: {name} would take {memory}."
+        }
       }
     },
     "sectionsOf": {

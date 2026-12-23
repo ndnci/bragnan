@@ -163,6 +163,25 @@ test("dates in a language the browser does not know are still in that language",
   }
 });
 
+test("an icon and its word stand in the middle of a choice", async ({ page }) => {
+  await visit(page);
+  for (const place of ["tasks", "calendar"]) {
+    await openPlace(page, place);
+    const choices = page.getByRole("dialog").locator(".mantine-SegmentedControl-label:has(svg)");
+    await expect(choices.first()).toBeVisible();
+    const offsets = await choices.evaluateAll((all) =>
+      all.map((choice) => {
+        const box = choice.getBoundingClientRect();
+        const icon = choice.querySelector("svg")!.getBoundingClientRect();
+        return Math.abs(icon.top + icon.height / 2 - (box.top + box.height / 2));
+      }),
+    );
+    expect(Math.max(...offsets), place).toBeLessThan(0.6);
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  }
+});
+
 test("what a tool may do fits on a phone in every language", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   for (const locale of ["de", "fi", "hy", "ru"]) {

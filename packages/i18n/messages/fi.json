@@ -868,6 +868,27 @@
         "provider": "Valittua palveluntarjoajaa ei voi käyttää: sitä ei enää jaeta tai sen asetukset ovat väärin.",
         "remote_refused": "Palveluntarjoaja on verkkosi ulkopuolella, eikä yksityisten tekstien lähettäminen sille ole sallittua.",
         "failed": "Mallia ei voitu ladata tälle palvelimelle."
+      },
+      "means": {
+        "found": "Mitä löytyy",
+        "texts": "Tekstisi",
+        "server": "Tämä palvelin",
+        "serverAny": "{choice, select, off {Muistia ei tarvita mallille.} other {Malli pysyy muistissa koko ajan.}}",
+        "local": {
+          "found": "Muistosi, asiakirjasi ja aiheesi niiden merkityksen perusteella, jokaisella kielellä, jota malli tuntee. Avustaja löytää myös oikeat työkalut pyyntöön tällä tavalla.",
+          "texts": "Luetaan tällä palvelimella, eikä lähetetä kenellekään.",
+          "server": "Malli pysyy muistissa koko ajan: {memory} {name}:lle."
+        },
+        "provider": {
+          "found": "Muistosi, asiakirjasi ja aiheesi niiden merkityksen perusteella, jokaisella kielellä, jota malli tuntee. Avustaja löytää myös oikeat työkalut pyyntöön tällä tavalla.",
+          "texts": "Lähetetään palveluntarjoajalle: muistosi ja asiakirjasi indeksointia varten, sitten jokainen viestisi ja hakusi.",
+          "server": "Täällä ei tarvita muistia mallille. Palveluntarjoaja voi veloittaa laskemastaan."
+        },
+        "off": {
+          "found": "Vain kirjoitetut sanat: toisella kielellä oleva muisti tai toisin sanoin sanottu jää huomaamatta. Avustaja valitsee työkalunsa myös sanojen perusteella, mikä toimii huonommin englannin ulkopuolella.",
+          "texts": "Luetaan tällä palvelimella, eikä lähetetä kenellekään.",
+          "server": "Mikään malli ei pysy muistissa: {name} veisi {memory}."
+        }
       }
     },
     "sectionsOf": {

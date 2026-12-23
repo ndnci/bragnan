@@ -358,12 +358,17 @@ jobs:
           path: apps/web/demo-e2e/.results
           retention-days: 7
 
+  # The story in three parts, each on a runner and an instance of its own (apps/web/e2e/parts.ts).
   e2e:
     needs: changes
     if: needs.changes.outputs.e2e == 'true'
-    name: End-to-end (Playwright)
+    name: End-to-end (Playwright, ${{ matrix.part }} of 3)
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: rustup toolchain install
@@ -372,7 +377,7 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           shared-key: servers
-          save-if: ${{ github.ref == 'refs/heads/main' }}
+          save-if: ${{ github.ref == 'refs/heads/main' && matrix.part == 1 }}
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -411,11 +416,13 @@ jobs:
           build-args: UPDATES_OF=${{ env.TODAY }}
           cache-from: type=registry,ref=${{ env.BUILD_CACHE }}:sandbox-build-amd64
       - run: scripts/e2e.sh
+        env:
+          E2E_PART: ${{ matrix.part }}
       - name: Screenshots and traces
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: e2e-results
+          name: e2e-results-${{ matrix.part }}
           path: apps/web/e2e/.results
           include-hidden-files: true
           retention-days: 7
