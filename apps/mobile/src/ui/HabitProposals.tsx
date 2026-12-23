@@ -34,6 +34,7 @@ export function HabitProposals() {
 
 function One({ proposal: p }: { proposal: Proposal }) {
   const t = useTranslations("shared.habits");
+  const tc = useTranslations("common");
   const api = useApi();
   const qc = useQueryClient();
   const toolName = useToolName();
@@ -61,7 +62,7 @@ function One({ proposal: p }: { proposal: Proposal }) {
           onPress={() => answer.mutate(false)}
         />
       </View>
-      {answer.isError && <Note>{answer.error.message}</Note>}
+      {answer.isError && <Note tone="danger">{tc("error")}</Note>}
     </Card>
   );
 }
