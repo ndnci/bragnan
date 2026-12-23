@@ -3,7 +3,8 @@
 # Each architecture is built on a native runner (emulating arm64 makes the Rust build take hours),
 # pushed by digest, then one image under every tag lists both. Each build gets SBOM and provenance
 # attestations from BuildKit, and the image is signed with Sigstore (keyless, this workflow's
-# identity): `cosign verify` checks it.
+# identity): `cosign verify` checks it. The tags of a version wait for the full run of its commit
+# (checked.yml, ADR-0131).
 # The build cache is kept in the registry (bragnan-buildcache, one tag per image and architecture),
 # away from the 10 GB the repository's Actions caches share. Only main writes it; ci.yml and
 # security.yml read it.
@@ -249,9 +250,24 @@ jobs:
           while read -r id; do gh api -X DELETE "$versions/$id"; done < old.txt
           echo "Removed $(wc -l < old.txt) replaced versions."
 
+  # A version gets its tags only once the full run of its commit has passed (ADR-0131). The images
+  # are built meanwhile; `edge`, which follows every merge, does not wait.
+  checked:
+    if: startsWith(github.ref, 'refs/tags/v')
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/checked.yml
+    with:
+      ref: ${{ github.sha }}
+
   publish:
     name: publish (${{ matrix.image }})
-    needs: [build, aio]
+    needs: [build, aio, checked]
+    # `checked` is skipped for main: a skipped job would skip this one without the condition.
+    if: >-
+      !cancelled() && needs.build.result == 'success' && needs.aio.result == 'success'
+      && (needs.checked.result == 'success' || needs.checked.result == 'skipped')
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
@@ -331,7 +347,7 @@ jobs:
   # and the deployment files of release.yml, which it waits for. Published with the release.
   release-list:
     name: release list
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: ${{ !cancelled() && startsWith(github.ref, 'refs/tags/v') && needs.publish.result == 'success' }}
     needs: [publish]
     runs-on: ubuntu-24.04
     timeout-minutes: 60

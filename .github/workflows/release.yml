@@ -7,6 +7,7 @@
 # shows the new version: a docs build started by the release commit itself can run before the
 # tag exists and keep showing the previous one.
 # It can also be run by hand for an existing tag, e.g. to redo a release whose first run failed.
+# It publishes only once the full run of the tagged commit has passed (checked.yml, ADR-0131).
 name: Release
 
 on:
@@ -25,13 +26,22 @@ permissions:
   contents: read
 
 jobs:
+  # Nothing is published from a commit whose full run did not pass: this waits for it (ADR-0131).
+  checked:
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/checked.yml
+    with:
+      ref: ${{ inputs.tag || github.ref_name }}
+
   terminal:
     uses: ./.github/workflows/terminal.yml
     with:
       ref: ${{ inputs.tag || github.ref_name }}
 
   release:
-    needs: terminal
+    needs: [checked, terminal]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:

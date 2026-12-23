@@ -74,5 +74,6 @@ Review the changes (git diff), check that CHANGELOG.md reads well for $new, then
   git push origin main v$new
 
 The tag starts the workflows, and nothing else is needed: the signed release files and the
-published release with its notes, the images, the documentation and fresh screenshots.
+published release with its notes, the images, the documentation and fresh screenshots. They wait
+for the full run of CI on the tagged commit, and publish nothing if it did not pass.
 EOF

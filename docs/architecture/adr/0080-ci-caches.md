@@ -16,7 +16,8 @@ diverge at every merge.
 
 ## Decision
 - **Pull requests target `main` and run every check.** Speed comes from running jobs side by side
-  and from building each thing once, not from checking less.
+  and from building each thing once, not from checking less. (Since ADR-0131, a pull request from a
+  branch of the repository leaves the end-to-end story and the installer to the full run of its merge.)
 - **Only `main` writes caches; pull requests read them.** Rust caches stay in the Actions cache
   (`save-if` on `main`), and a run in progress on `main` is not cancelled.
 - **The images' build cache lives in the registry**, in the `bragnan-buildcache` package, one tag

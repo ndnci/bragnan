@@ -229,7 +229,30 @@ once its **CI ok** check passes. History keeps one squash commit per pull reques
 4. For the maintainer's own work, enable auto-merge: `gh pr merge --auto --squash`, then follow
    the checks with `gh pr checks --watch`. The pull request merges by itself once they pass.
 5. If a check fails, fix it with new commits on the same branch. Never bypass the checks.
-6. Finish every task by giving the pull request's link.
+6. Wait for the full run of the merge on `main` (below), start the next task meanwhile, and finish
+   every task by giving the pull request's link and how that run ended.
+
+### What a pull request checks, and what its merge checks
+
+ADR-0131. The first lines of a run say which of these it is.
+
+- **A pull request from a fork or from a program** (Dependabot) runs every job.
+- **A pull request from a branch of the repository** leaves the two long jobs, the end-to-end story
+  and the installer, to the full run of its merge. It runs them itself when it changes them
+  (`apps/web/e2e/`, `scripts/e2e.sh`, `deploy/`, the installer's tests, `ci.yml`), when it has the label
+  `full-ci`, and while `main` is red. Ask for the label (`gh pr create --label full-ci`) when a change
+  is risky for the screens of the app or for an installation: a red `main` costs more than a wait.
+- **Every merge has a full run on `main`, and the work is done when it has passed**, not at the merge:
+  `sh .github/scripts/wait-for-ci.sh "$(gh pr view <number> --json mergeCommit --jq .mergeCommit.oid)"`.
+- **A red `main` comes before anything else.** A full run that fails is run once more by itself. If it
+  fails again, an issue with the label `main-red` names the commit and the jobs, and every pull request
+  runs every job until a full run passes: repair it, or revert the commit, in a pull request. A check
+  that passed only the second time is written in an issue with the label `unstable-check`: it is
+  repaired, never run again until it passes.
+- **No version without a full run that passed.** Never tag a commit whose full run failed or has not
+  ended. The Release and Images workflows wait for it and publish nothing otherwise
+  (`.github/workflows/checked.yml`): there is no way around it, and none is to be added. A commit
+  without a full run gets one with `gh workflow run ci.yml --ref <branch or tag>`.
 
 Pull requests from other contributors are reviewed and merged by the maintainer by hand.
 Pushing anything other than a work branch (`main`, tags, releases, packages) still needs an

@@ -181,7 +181,10 @@ command and one push; everything after the push is automatic:
    section into the version's section. It commits, tags and pushes nothing; it prints the
    commands to run once the changes are reviewed (commit, annotated tag `v1.2.0`, push).
 2. Pushing the release commit and the tag starts the workflows, and the release is out when
-   they finish:
+   they finish. **Release** and **Images** first wait for the full run of **CI** on the tagged
+   commit, end-to-end tests and installation included, and publish nothing if it did not pass
+   ([ADR-0131](architecture/adr/0131-short-pull-requests-full-merges.md)): the tag can be pushed as
+   soon as the release commit is on `main`.
    - **Release** builds the release files with `scripts/release-assets.sh` (the installer and the
      templates with the version and addresses filled in, the deployment bundle, the browser
      extension), lists them in `SHA256SUMS`, signs that list with Sigstore, attests every file's
@@ -195,7 +198,8 @@ command and one push; everything after the push is automatic:
      to main when they changed.
 
 A release whose workflow failed can be redone without moving its tag: run **Release** by hand
-with the tag.
+with the tag. A tagged commit that has no full run of **CI** (an older tag, a commit of a branch
+that has none) gets one with `gh workflow run ci.yml --ref <tag>`.
 
 ### The project's addresses
 
