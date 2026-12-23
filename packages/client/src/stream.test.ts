@@ -97,7 +97,7 @@ describe("run view", () => {
       ev("", { step_id: "s1", status: "succeeded", summary: "Added “Milk”" }),
     );
     expect(v.steps).toEqual([
-      { id: "s1", title: "Add a task", status: "succeeded", summary: "Added “Milk”" },
+      { id: "s1", title: "Add a task", tool: null, status: "succeeded", summary: "Added “Milk”" },
     ]);
     v = applyEvent(
       v,
