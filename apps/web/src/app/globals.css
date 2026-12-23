@@ -31,6 +31,11 @@
   --danger: #f2a0a7;
   --shadow: 0 24px 80px #0006;
   --orb-glow: #7560e020;
+  /* Behind the sphere, and what it becomes at the bottom of the screen. */
+  --sky: none;
+  --sky-foot: var(--bg);
+  /* What dims the page behind a window (lib/theme.ts). */
+  --veil: #000;
   /* Mantine's dark yellow is a solid brown: a tint of our own warning ink reads better. */
   --mantine-color-yellow-light: color-mix(in srgb, var(--warn) 13%, transparent);
   --mantine-color-yellow-light-color: var(--warn);
@@ -40,7 +45,7 @@
   --surface: #ffffff;
   --surface-2: #eeedf6;
   --ink: #25223a;
-  --muted: #6b6880;
+  --muted: #585470;
   --line: #29234c17;
   --accent: #5b4bbd;
   --ok: #1f7a60;
@@ -48,6 +53,15 @@
   --danger: #b4303c;
   --shadow: 0 24px 80px #3b315b19;
   --orb-glow: #a28bff21;
+  /* A morning: the phone app has the same (apps/mobile/src/presence/Morning.tsx). */
+  --sky-foot: #ffece6;
+  --sky:
+    radial-gradient(90% 70% at 50% 18%, #fffafd 0%, #fffafd8c 24%, #fffafd2e 45%, #fffafd00 70%),
+    radial-gradient(70% 60% at 8% 0%, #cad3ff 0%, #cad3ff8c 28%, #cad3ff2e 52%, #cad3ff00 80%),
+    radial-gradient(70% 70% at 100% 10%, #e2cbfc 0%, #e2cbfc8c 28%, #e2cbfc2e 52%, #e2cbfc00 80%),
+    linear-gradient(180deg, #dfdffc 0%, #ece4fa 45%, var(--sky-foot) 100%);
+  /* Black over the morning turns brown. */
+  --veil: #2a2350cc;
   /* Mantine's light yellow and teal text are too pale on white; use our status inks instead. */
   --mantine-color-yellow-light-color: var(--warn);
   --mantine-color-teal-light-color: var(--ok);
@@ -381,11 +395,33 @@ textarea {
   margin-bottom: -10px;
   border-radius: 22px;
   animation: hologram-in 320ms ease;
+  transition: height 280ms ease;
 }
 .hologram[data-out] {
   height: 0;
   pointer-events: none;
   transition: height 280ms ease 640ms;
+}
+/* The light that carries a still picture, where the 3D scene draws none: from the top of the sphere. */
+.hologram-beam {
+  --lit: 46%;
+  position: absolute;
+  inset: 24% 0 -18px;
+  /* Light has no edge. */
+  filter: blur(7px);
+}
+.hologram-beam::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, color-mix(in srgb, var(--ok) var(--lit), transparent), transparent);
+  clip-path: polygon(0 0, 100% 0, 57% 100%, 43% 100%);
+}
+:root[data-mantine-color-scheme="light"] .hologram-beam {
+  --lit: 62%;
+}
+.hologram[data-out] .hologram-beam {
+  display: none;
 }
 .hologram:focus-visible {
   outline: 2px solid var(--accent);
@@ -400,6 +436,10 @@ textarea {
   .hologram {
     --high: clamp(96px, 19dvh, 170px);
   }
+}
+/* The words that already came are read first: the light gives them its room. */
+main:has(.answer-card) .hologram {
+  --high: clamp(80px, 13dvh, 130px);
 }
 /* On a low window the steps stay in sight: the light and the sphere (Presence.tsx) take less. */
 @media (min-width: 640px) and (max-height: 760px) {
@@ -1050,9 +1090,16 @@ li[data-state="todo"] .run-step-title {
 
 /* The universe behind the home screen (components/universe). Towards the composer it gets more and
  * more out of focus and ends in the colour of the page: the text there is always readable. */
+.universe {
+  background: var(--sky);
+}
 .universe-veil {
   height: calc(var(--composer-height, 150px) + 18dvh);
-  background: linear-gradient(to top, var(--bg) calc(var(--composer-height, 150px) * 0.55), transparent);
+  background: linear-gradient(
+    to top,
+    var(--sky-foot) calc(var(--composer-height, 150px) * 0.55),
+    transparent
+  );
   backdrop-filter: blur(7px);
   mask-image: linear-gradient(to top, #000 45%, transparent);
 }

@@ -7,6 +7,8 @@ import { boxAround } from "./scrollMemory";
 
 /** Closer than this to an end, it is reached. */
 const NEAR = 24;
+/** Lower than this, the way to its ends would cover what the box shows. */
+const ROOM = 80;
 /** How long after a gesture the box still moves because of it. */
 const GESTURE = 400;
 /** The keys that go back up. */
@@ -81,7 +83,7 @@ export function useFollowEnd(writing: boolean) {
     let last = found.scrollTop;
     const look = () =>
       setEnds((was) => {
-        const now = endsOf(found);
+        const now = found.clientHeight < ROOM ? { above: false, below: false } : endsOf(found);
         return was.above === now.above && was.below === now.below ? was : now;
       });
     // What the person last did that moves the box, the finger's or the wheel's momentum included.

@@ -59,6 +59,14 @@ function makeUniforms() {
     uBackground: { value: new THREE.Color() },
     uThread: { value: new THREE.Color() },
     uThreadAlpha: { value: 0.2 },
+    uDust: { value: new THREE.Vector4() },
+    // On a light page things are matter rather than light: reflections, shadows, plain colours.
+    uPlanet: { value: new THREE.Vector4() },
+    uVivid: { value: 1 },
+    uGloss: { value: 0 },
+    uGlass: { value: 0 },
+    uShadow: { value: new THREE.Vector4() },
+    uHalo: { value: 1 },
     uStrength: { value: 1 },
     uPixelRatio: { value: 1 },
     // The sphere.
@@ -80,6 +88,8 @@ function makeUniforms() {
     uPicture: { value: null } as Uniform<THREE.Texture | null>,
     uClock: { value: 0 },
     uForm: { value: 0 },
+    // Its middle and half its size, in shares of half the view: planets make room there.
+    uPane: { value: new THREE.Vector4(0, 0, 0.001, 0.001) },
     uBeam: { value: 0 },
     uPale: { value: 1 },
   };
@@ -294,6 +304,13 @@ function paint(u: Uniforms, theme: SphereTheme) {
   u.uBackground.value.fromArray([...pal.background]);
   u.uThread.value.fromArray([...pal.thread]);
   u.uThreadAlpha.value = pal.threadAlpha;
+  u.uDust.value.fromArray([...pal.dust]);
+  u.uPlanet.value.fromArray([...pal.planet]);
+  u.uVivid.value = pal.vivid;
+  u.uGloss.value = pal.gloss;
+  u.uGlass.value = pal.glass;
+  u.uShadow.value.fromArray([...pal.shadow]);
+  u.uHalo.value = pal.halo;
   u.uLight.value = theme === "light" ? 1 : 0;
 }
 
@@ -567,6 +584,12 @@ export class Stage {
       p.fresh = false;
       picture.refresh();
     }
+    u.uPane.value.set(
+      ((box.left + box.width / 2 - view.left) / view.width) * 2 - 1,
+      1 - ((box.top + box.height / 2 - view.top) / view.height) * 2,
+      box.width / view.width,
+      box.height / view.height,
+    );
     u.uPicture.value = picture.texture;
     u.uClock.value += dt;
     u.uForm.value = p.form;

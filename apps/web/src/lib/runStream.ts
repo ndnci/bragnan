@@ -267,6 +267,8 @@ export function useRunStream(runId: string): RunView {
   useEffect(() => {
     const source = new LiveSource(`/api/v1/runs/${runId}/events/stream`, true);
     let streamed = false;
+    /** It waits for an answer: the words before the question, sent again to a page that comes, change nothing. */
+    let waits = false;
     let settle: ReturnType<typeof setTimeout> | undefined;
     setPresence("thinking");
 
@@ -285,6 +287,10 @@ export function useRunStream(runId: string): RunView {
         whole?: boolean;
       };
       if (!text) return;
+      if (whole && waits) {
+        setView((v) => ({ ...v, text }));
+        return;
+      }
       if (!streamed) {
         streamed = true;
         setPresence("speaking");
@@ -312,6 +318,8 @@ export function useRunStream(runId: string): RunView {
         tool?: string | null;
         status?: string;
       };
+      // What it said before an action is over once it acts.
+      if (p.kind === "tool") streamed = false;
       setPresence(streamed ? "speaking" : p.kind === "tool" ? "working" : "thinking");
       if (!p.step_id || p.kind === "model") return;
       const step: RunStep = {
@@ -385,6 +393,7 @@ export function useRunStream(runId: string): RunView {
         expiresAt: p.expires_at ?? 0,
         status: "pending",
       };
+      waits = true;
       setPresence("waitingConfirmation");
       // The sphere's badge and the inbox count pending approvals.
       void qc.invalidateQueries({ queryKey: inboxKeys.count });
@@ -604,6 +613,7 @@ export function useRunStream(runId: string): RunView {
       };
       const phase = p.status;
       if (!phase) return;
+      waits = phase === "waiting_user";
       setView((v) => ({
         ...v,
         phase,

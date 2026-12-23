@@ -16,7 +16,9 @@ export function AuthShell({
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10"
-        style={{ background: "radial-gradient(ellipse at 50% 30%, var(--orb-glow), transparent 50%)" }}
+        style={{
+          background: "radial-gradient(ellipse at 50% 30%, var(--orb-glow), transparent 50%), var(--sky)",
+        }}
       />
       <div className="w-full max-w-[440px] rounded-3xl border border-line bg-surface p-7 shadow-[var(--shadow)] max-sm:p-5">
         <div className="flex items-center justify-between gap-3">
