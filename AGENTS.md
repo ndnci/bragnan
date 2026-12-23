@@ -242,6 +242,10 @@ ADR-0131. The first lines of a run say which of these it is.
   (`apps/web/e2e/`, `scripts/e2e.sh`, `deploy/`, the installer's tests, `ci.yml`), when it has the label
   `full-ci`, and while `main` is red. Ask for the label (`gh pr create --label full-ci`) when a change
   is risky for the screens of the app or for an installation: a red `main` costs more than a wait.
+- **CI tells the end-to-end story in three parts**, each on an instance of its own
+  (`apps/web/e2e/parts.ts`; `E2E_PART=2 scripts/e2e.sh` tells one). A new story belongs to the part it
+  is written in. It may use what earlier stories of its part leave behind, never those of another
+  part: name it in that file with the reason, or it passes on a workstation and fails in CI.
 - **Every merge has a full run on `main`, and the work is done when it has passed**, not at the merge:
   `sh .github/scripts/wait-for-ci.sh "$(gh pr view <number> --json mergeCommit --jq .mergeCommit.oid)"`.
 - **A red `main` comes before anything else.** A full run that fails is run once more by itself. If it

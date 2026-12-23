@@ -2,6 +2,8 @@
 # End-to-end tests: fresh database + API (:18080) + production web build (:13000) + Playwright.
 # Playwright runs in its official image so no browser or system library is installed on the host.
 # Everything created here is removed at exit (database dropped, processes stopped).
+# The whole story is told, or one of its three parts with E2E_PART=1, 2 or 3, as the runners of CI do
+# (apps/web/e2e/parts.ts).
 set -euo pipefail
 . "$(dirname "$0")/lib.sh"
 under_guard -- "$@"
@@ -250,6 +252,7 @@ docker run --rm $(docker_limits) --network host --ipc=host --user "$(id -u):$(id
   -e HOME=/tmp -e BASE_URL="http://localhost:$WEB_PORT" -e SETUP_TOKEN="$SETUP_TOKEN" -e APP_PACKAGE="$APP_PACKAGE" -e REGISTRY_PACKAGE="$REGISTRY_PACKAGE" -e MAIL_API_PORT="$MAIL_API_PORT" -e TELEGRAM_PORT="$TELEGRAM_PORT" -e API_PORT="$API_PORT" -e MCP_OAUTH_PORT="$MCP_OAUTH_PORT" -e SANDBOX="$SANDBOX" -e SITE_PORT="$SITE_PORT" -e RELAYNEST_PORT="$RELAYNEST_PORT" -e CALENDAR_PORT="$CALENDAR_PORT" -e EXTENSION_DIR="$EXTENSION_DIR" \
   -e HOME=/tmp -e BASE_URL="http://localhost:$WEB_PORT" -e SETUP_TOKEN="$SETUP_TOKEN" -e APP_PACKAGE="$APP_PACKAGE" -e REGISTRY_PACKAGE="$REGISTRY_PACKAGE" -e MAIL_API_PORT="$MAIL_API_PORT" -e TELEGRAM_PORT="$TELEGRAM_PORT" -e API_PORT="$API_PORT" -e MCP_OAUTH_PORT="$MCP_OAUTH_PORT" -e SANDBOX="$SANDBOX" -e SITE_PORT="$SITE_PORT" -e RELAYNEST_PORT="$RELAYNEST_PORT" -e WEBDAV_PORT="$WEBDAV_PORT" -e EXTENSION_DIR="$EXTENSION_DIR" \
   -e MAIL_IMAP_PORT="${BRAGNAN_TEST_IMAP_PORT:-53143}" -e MAIL_SMTP_PORT="${BRAGNAN_TEST_SMTP_PORT:-53025}" -e CI=1 \
+  -e E2E_PART="${E2E_PART:-}" \
   -v "$BRAGNAN_ROOT":/work -w /work/apps/web \
   "mcr.microsoft.com/playwright:v${PW_VERSION}-noble" \
   node node_modules/@playwright/test/cli.js test "$@"
