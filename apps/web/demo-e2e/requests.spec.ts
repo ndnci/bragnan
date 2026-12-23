@@ -110,16 +110,16 @@ test("a long plan is a row that follows the current step and stops at its ends",
   await ask(page, [...started, plan(many(12), 0), plan(many(12), 8)]);
   const now = step(page, "Part 9", "in progress");
   await expect(now).toBeInViewport({ ratio: 0.9 });
-  await expect.poll(() => inSight(page)).toBe(6);
+  await expect.poll(() => inSight(page)).toBe(5);
   const stages = page.getByTestId("run-stages");
   await stages.getByRole("button", { name: "First step" }).click();
   await expect(step(page, "Understanding", "done")).toBeInViewport({ ratio: 0.9 });
   await expect(stages.getByRole("button", { name: "Previous steps" })).toHaveCount(0);
   await stages.getByRole("button", { name: "Next steps" }).click();
-  // A whole page further: six steps later, the ones before are out of sight.
-  await expect(step(page, "Part 6", "done")).toBeInViewport({ ratio: 0.9 });
-  await expect(step(page, "Part 11", "to do")).toBeInViewport({ ratio: 0.9 });
-  await expect(step(page, "Part 5", "done")).not.toBeInViewport();
+  // A whole page further: five steps later, the ones before are out of sight.
+  await expect(step(page, "Part 5", "done")).toBeInViewport({ ratio: 0.9 });
+  await expect(step(page, "Part 9", "in progress")).toBeInViewport({ ratio: 0.9 });
+  await expect(step(page, "Part 4", "done")).not.toBeInViewport();
   await stages.getByRole("button", { name: "Last step" }).click();
   await expect(step(page, "Answer", "to do")).toBeInViewport({ ratio: 0.9 });
   await expect(stages.getByRole("button", { name: "Next steps" })).toHaveCount(0);
@@ -129,15 +129,63 @@ test("two quick clicks on the steps' button go two pages further", async ({ page
   await ask(page, [...started, plan(many(18), 0)]);
   const stages = page.getByTestId("run-stages");
   await expect(step(page, "Understanding", "done")).toBeInViewport({ ratio: 0.9 });
-  await expect.poll(() => inSight(page)).toBe(6);
+  await expect.poll(() => inSight(page)).toBe(5);
   // Both within the same moment: the row has not moved yet at the second one.
   await stages.getByRole("button", { name: "Next steps" }).evaluate((b: HTMLButtonElement) => {
     b.click();
     b.click();
   });
-  await expect(step(page, "Part 12", "to do")).toBeInViewport({ ratio: 0.9 });
-  await expect(step(page, "Part 17", "to do")).toBeInViewport({ ratio: 0.9 });
-  await expect(step(page, "Part 11", "to do")).not.toBeInViewport();
+  await expect(step(page, "Part 10", "to do")).toBeInViewport({ ratio: 0.9 });
+  await expect(step(page, "Part 14", "to do")).toBeInViewport({ ratio: 0.9 });
+  await expect(step(page, "Part 9", "to do")).not.toBeInViewport();
+});
+
+test("a long dictation keeps its last words in sight, and leaves the cursor after them", async ({ page }) => {
+  await page.addInitScript(() => {
+    type Said = { results: ({ transcript: string }[] & { isFinal: boolean })[] };
+    class Recognition {
+      onstart?: () => void;
+      onresult?: (e: Said) => void;
+      onend?: () => void;
+      private timer = 0;
+      private words = 0;
+      start() {
+        this.onstart?.();
+        this.timer = window.setInterval(() => {
+          this.words += 4;
+          const said = Array.from({ length: this.words }, (_, i) => `word${i + 1}`).join(" ");
+          this.onresult?.({ results: [Object.assign([{ transcript: said }], { isFinal: false })] });
+          if (this.words >= 160) window.clearInterval(this.timer);
+        }, 10);
+      }
+      stop() {
+        window.clearInterval(this.timer);
+        this.onend?.();
+      }
+      abort() {
+        this.stop();
+      }
+    }
+    Object.assign(window, { SpeechRecognition: Recognition, webkitSpeechRecognition: Recognition });
+  });
+  await open(page);
+  await page.getByRole("button", { name: /^Voice input/ }).click();
+  const live = page.getByTestId("voice-words");
+  await expect(live).toContainText("word160");
+  const fromEnd = () => live.evaluate((el) => el.scrollHeight - el.clientHeight - el.scrollTop);
+  expect(await live.evaluate((el) => el.scrollHeight > el.clientHeight + 40)).toBe(true);
+  await expect.poll(fromEnd).toBeLessThan(2);
+
+  await page.getByRole("button", { name: "Finish", exact: true }).click();
+  const message = page.getByRole("textbox", { name: "Message Bragnan" });
+  await expect(message).toBeFocused();
+  await expect(message).toHaveValue(/word160$/);
+  const at = await message.evaluate((el: HTMLTextAreaElement) => ({
+    cursor: el.selectionStart === el.value.length && el.selectionEnd === el.value.length,
+    fromEnd: el.scrollHeight - el.clientHeight - el.scrollTop,
+  }));
+  expect(at.cursor).toBe(true);
+  expect(at.fromEnd).toBeLessThan(2);
 });
 
 test("an action to approve is asked by the sphere, beside it, over nothing", async ({ page }) => {

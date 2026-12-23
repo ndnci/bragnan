@@ -868,6 +868,27 @@
         "provider": "Den valda leverantören kan inte användas: den delas inte längre eller dess inställningar är felaktiga.",
         "remote_refused": "Leverantören är utanför ditt nätverk och det är inte tillåtet att skicka privata texter till den.",
         "failed": "Modellen kunde inte laddas på denna server."
+      },
+      "means": {
+        "found": "Vad som hittas",
+        "texts": "Dina texter",
+        "server": "Denna server",
+        "serverAny": "{choice, select, off {Inget minne behövs för en modell.} other {Modellen stannar i minnet hela tiden.}}",
+        "local": {
+          "found": "Dina minnen, dokument och ämnen efter vad de betyder, på alla språk modellen kan. Assistenten hittar också rätt verktyg för en förfrågan på detta sätt.",
+          "texts": "Läses på denna server och skickas inte till någon.",
+          "server": "Modellen stannar i minnet hela tiden: {memory} för {name}."
+        },
+        "provider": {
+          "found": "Dina minnen, dokument och ämnen efter vad de betyder, på alla språk modellen kan. Assistenten hittar också rätt verktyg för en förfrågan på detta sätt.",
+          "texts": "Skickas till leverantören: dina minnen och dokument för att indexera dem, sedan varje meddelande och sökning du gör.",
+          "server": "Inget minne behövs här för en modell. Leverantören kan ta betalt för vad den beräknar."
+        },
+        "off": {
+          "found": "Endast orden som skrivs: ett minne på ett annat språk, eller sagt med andra ord, missas. Assistenten väljer också sina verktyg efter ord, vilket fungerar sämre utanför engelskan.",
+          "texts": "Läses på denna server och skickas inte till någon.",
+          "server": "Ingen modell stannar i minnet: {name} skulle ta {memory}."
+        }
       }
     },
     "sectionsOf": {

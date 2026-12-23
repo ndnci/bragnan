@@ -51,6 +51,7 @@ import { speaker, useSpeaking } from "@/lib/speaker";
 import { useUi } from "@/lib/store";
 import { Attachments } from "./composer/Attachments";
 import { useHold } from "./composer/useHold";
+import { LiveWords } from "./composer/LiveWords";
 import { useVoice } from "./composer/useVoice";
 import { VoicePill } from "./composer/VoicePill";
 import { ModelChip } from "./composer/ModelChip";
@@ -371,7 +372,13 @@ export function Composer({
 
   const wasTalking = useRef(false);
   useEffect(() => {
-    if (wasTalking.current && !talking && byPerson) input.current?.focus();
+    const el = input.current;
+    if (wasTalking.current && !talking && el) {
+      // What was said is at the end: the person goes on from there.
+      if (byPerson) el.focus();
+      el.setSelectionRange(el.value.length, el.value.length);
+      el.scrollTop = el.scrollHeight;
+    }
     wasTalking.current = talking;
   }, [talking, byPerson]);
 
@@ -438,11 +445,7 @@ export function Composer({
       </span>
       {talking && (
         <div className="pointer-events-auto flex w-full max-w-[680px] flex-col items-center gap-2.5">
-          {(text.trim() || voice.interim) && (
-            <p className="m-0 line-clamp-4 w-full max-w-[480px] rounded-2xl border border-line bg-surface px-4 py-2.5 text-sm whitespace-pre-wrap">
-              {text.trim()} <span className="text-muted">{voice.interim}</span>
-            </p>
-          )}
+          {(text.trim() || voice.interim) && <LiveWords written={text.trim()} interim={voice.interim} />}
           <div className="flex w-full items-center justify-center gap-2.5">
             <VoicePill
               phase={voice.phase as Exclude<typeof voice.phase, "idle">}

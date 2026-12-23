@@ -2,8 +2,8 @@
  * The microphone while someone speaks: the waves, the time, and the two ways to end. It shows what the
  * microphone measures and nothing else: no voice, no movement.
  */
-import { useEffect, useState, type RefObject } from "react";
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
+import { useEffect, useRef, useState, type ComponentRef, type RefObject } from "react";
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 import { clock, loudness } from "@bragnan/client/waveform";
 import { useStill } from "@/presence/still";
@@ -18,6 +18,35 @@ const EVERY_MS = 80;
 const REST = 3;
 const REACH = 27;
 
+/** Closer than this to the end, the last words are followed. */
+const NEAR = 24;
+
+/** What is being said, as it is understood: the last words stay in sight, unless the person goes back up. */
+function LiveWords({ written, interim }: { written: string; interim: string }) {
+  const theme = useTheme();
+  const box = useRef<ComponentRef<typeof ScrollView>>(null);
+  const following = useRef(true);
+  return (
+    <ScrollView
+      ref={box}
+      style={styles.live}
+      nestedScrollEnabled
+      keyboardShouldPersistTaps="handled"
+      scrollEventThrottle={64}
+      onScrollEndDrag={({ nativeEvent: e }) => {
+        following.current = e.contentSize.height - e.layoutMeasurement.height - e.contentOffset.y < NEAR;
+      }}
+      onContentSizeChange={() => {
+        if (following.current) box.current?.scrollToEnd({ animated: false });
+      }}
+    >
+      <Text style={[styles.words, { color: theme.text }]}>
+        {written} <Text style={{ color: theme.muted }}>{interim}</Text>
+      </Text>
+    </ScrollView>
+  );
+}
+
 export function VoicePill({ voice, written }: { voice: Voice; written: string }) {
   const t = useTranslations("shared.composer.voice");
   const theme = useTheme();
@@ -26,11 +55,7 @@ export function VoicePill({ voice, written }: { voice: Voice; written: string })
   const working = phase === "transcribing";
   return (
     <View accessibilityLabel={t("label")}>
-      {(written.trim() || interim) && (
-        <Text numberOfLines={4} style={[styles.words, { color: theme.text }]}>
-          {written.trim()} <Text style={{ color: theme.muted }}>{interim}</Text>
-        </Text>
-      )}
+      {(written.trim() || interim) && <LiveWords written={written.trim()} interim={interim} />}
       <View style={styles.pill}>
         <Pressable
           accessibilityRole="button"
@@ -125,6 +150,7 @@ function Waves({ level }: { level: RefObject<number> }) {
 }
 
 const styles = StyleSheet.create({
+  live: { maxHeight: 170, flexGrow: 0 },
   words: { fontSize: 15, lineHeight: 21, paddingHorizontal: 9, paddingBottom: 6 },
   pill: { flexDirection: "row", alignItems: "center", gap: 8, minHeight: 52 },
   round: { width: 42, height: 42, borderRadius: 21, alignItems: "center", justifyContent: "center" },

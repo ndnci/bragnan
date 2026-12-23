@@ -79,10 +79,39 @@ export function EmbeddingsSettings() {
           { value: "off", label: t("modes.off") },
         ]}
       />
+      <Meaning s={s} choice={shown} />
       {shown === "local" && <LocalModels s={s} />}
       {shown === "provider" && <ProviderForm s={s} />}
       {shown === "off" && <WordsOnly s={s} />}
     </Card>
+  );
+}
+
+/** What a choice changes: what is found, who reads the texts, and what the server gives for it. */
+function Meaning({ s, choice }: { s: Settings; choice: Tab }) {
+  const t = useTranslations("settings.embeddings.means");
+  const format = useFormatter();
+  // The one in use, or the one most servers would take.
+  const model = s.local.models.find((m) => m.in_use) ?? s.local.models.find((m) => m.tier === "recommended");
+  const memory = model?.memory_mb
+    ? format.number(model.memory_mb, { style: "unit", unit: "megabyte", maximumFractionDigits: 0 })
+    : null;
+  const server =
+    choice === "provider" || !model || !memory
+      ? t(choice === "provider" ? "provider.server" : "serverAny", { choice })
+      : t(`${choice}.server`, { memory, name: model.name });
+  return (
+    <dl
+      className="m-0 grid grid-cols-1 gap-x-4 gap-y-1 text-xs sm:grid-cols-[max-content_1fr] sm:gap-y-1.5"
+      data-testid="embeddings-meaning"
+    >
+      <dt className="text-muted">{t("found")}</dt>
+      <dd className="m-0 max-sm:mb-1.5">{t(`${choice}.found`)}</dd>
+      <dt className="text-muted">{t("texts")}</dt>
+      <dd className="m-0 max-sm:mb-1.5">{t(`${choice}.texts`)}</dd>
+      <dt className="text-muted">{t("server")}</dt>
+      <dd className="m-0">{server}</dd>
+    </dl>
   );
 }
 
