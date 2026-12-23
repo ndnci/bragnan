@@ -7,7 +7,7 @@
       "name": "Apache-2.0",
       "identifier": "Apache-2.0"
     },
-    "version": "0.9.0"
+    "version": "0.9.1"
   },
   "paths": {
     "/.well-known/bragnan": {
@@ -14088,7 +14088,7 @@
         "tags": [
           "imports"
         ],
-        "summary": "Starts a previewed import, one that failed or one that was undone: the worker does it, step by step (`steps`), then Bragnan\nstarts reading what was chosen.",
+        "summary": "Starts a previewed import, one that failed, one that was undone, or one that left something aside: the worker does it, step by step (`steps`), then Bragnan\nstarts reading what was chosen.",
         "operationId": "runAgentImport",
         "parameters": [
           {
@@ -16876,6 +16876,98 @@
             }
           },
           "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/memory/corrections": {
+      "get": {
+        "tags": [
+          "memory"
+        ],
+        "summary": "The requests they filed by hand, which teach where the next ones go; the latest first.",
+        "operationId": "listTopicCorrections",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TopicCorrection"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "memory"
+        ],
+        "summary": "Forgets all of them: the requests stay under their topics.",
+        "operationId": "forgetTopicCorrections",
+        "responses": {
+          "204": {},
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/memory/corrections/{id}": {
+      "delete": {
+        "tags": [
+          "memory"
+        ],
+        "summary": "Forgets one: the request stays under its topic.",
+        "operationId": "forgetTopicCorrection",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
             "content": {
               "application/json": {
                 "schema": {
@@ -29715,7 +29807,7 @@
       },
       "AgentImportAsked": {
         "type": "object",
-        "description": "What was asked of an import: which secrets, and what to read afterwards.",
+        "description": "What was asked of an import: which secrets, what to leave aside, and what to read afterwards.",
         "properties": {
           "digest": {
             "$ref": "#/components/schemas/AgentImportDigestChoice",
@@ -29730,6 +29822,14 @@
             "items": {
               "$ref": "#/components/schemas/AgentImportChoice"
             },
+            "default": []
+          },
+          "skip": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportPart"
+            },
+            "description": "What stays in the archive.",
             "default": []
           }
         }
@@ -30220,6 +30320,23 @@
           }
         }
       },
+      "AgentImportLeftOut": {
+        "type": "object",
+        "description": "What the person chose not to import, and how many there are in the archive.",
+        "required": [
+          "part",
+          "count"
+        ],
+        "properties": {
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "part": {
+            "$ref": "#/components/schemas/AgentImportPart"
+          }
+        }
+      },
       "AgentImportNote": {
         "type": "object",
         "description": "A file (or part of one) that is not imported, and why.",
@@ -30236,6 +30353,18 @@
             "description": "`holds_secret`, `subscription_login`, `login_state`, `database`, `damaged`, `derived_index`,\n`installed`, `git_history`, `older_copies`, `logs`, `link`, `too_large`, `too_many_files`,\n`unreadable`, `program`, …."
           }
         }
+      },
+      "AgentImportPart": {
+        "type": "string",
+        "description": "A kind of thing an import can leave aside when it is asked to: it stays in the archive. Secrets are ticked\none by one instead ([`Choice`]).",
+        "enum": [
+          "memory",
+          "skills",
+          "files",
+          "conversations",
+          "automations",
+          "tasks"
+        ]
       },
       "AgentImportPreview": {
         "type": "object",
@@ -30490,7 +30619,8 @@
           "files_copied",
           "files_bytes",
           "logins",
-          "not_imported"
+          "not_imported",
+          "left_out"
         ],
         "properties": {
           "aside": {
@@ -30575,6 +30705,13 @@
             "type": "integer",
             "description": "Instructions files that became memory documents.",
             "minimum": 0
+          },
+          "left_out": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportLeftOut"
+            },
+            "description": "What was left aside because the person asked for it: it can still be imported from the archive."
           },
           "logins": {
             "type": "array",
@@ -31115,7 +31252,7 @@
           },
           "status": {
             "type": "string",
-            "description": "`ok`, `unchecked` (nothing can tell), `proposed`, or the code of the last failure."
+            "description": "`ok`, `answers` (the API answers, nothing tells whether the key is right), `unchecked`, `proposed`,\nor the code of the last failure."
           }
         }
       },
@@ -31466,6 +31603,13 @@
               "null"
             ],
             "description": "The ready-made service, when it is one."
+          },
+          "test_path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What is read to know whether the key works, for an API described by hand."
           }
         }
       },
@@ -31543,6 +31687,13 @@
               "null"
             ],
             "description": "A ready-made service: only `address` is read then."
+          },
+          "test_path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A path to read to know whether the key works, `/users/@me`. Empty: the address of the API."
           }
         }
       },
@@ -32976,6 +33127,7 @@
           "title",
           "risk",
           "summary",
+          "shown",
           "arguments",
           "status",
           "can_remember",
@@ -33042,6 +33194,13 @@
             "type": "boolean",
             "description": "The request keeps asking for addresses, and nothing lets it search the web here."
           },
+          "shown": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApprovalShown"
+            },
+            "description": "What it shows, one thing after the other, for a client that lays it out; empty when `summary` says\neverything."
+          },
           "site": {
             "type": [
               "string",
@@ -33061,6 +33220,29 @@
             "type": "string"
           },
           "tool": {
+            "type": "string"
+          }
+        }
+      },
+      "ApprovalShown": {
+        "type": "object",
+        "required": [
+          "name",
+          "text"
+        ],
+        "properties": {
+          "code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The language of a text that is code (`json`)."
+          },
+          "name": {
+            "type": "string",
+            "description": "The name of an argument (`url`, `body`), or `request`, `key`, `sent_as`, `note`."
+          },
+          "text": {
             "type": "string"
           }
         }
@@ -46681,6 +46863,8 @@
           "hologram",
           "learning",
           "topics",
+          "corrections",
+          "corrections_topics",
           "header"
         ],
         "properties": {
@@ -46696,6 +46880,14 @@
           "cards_private": {
             "type": "boolean",
             "description": "Private conversations have a card too, until they are deleted. Administrators can hide them for\neverybody (`GET /private-requests` says so)."
+          },
+          "corrections": {
+            "type": "boolean",
+            "description": "What they correct by hand teaches their assistant; `false` turns off all the ones below."
+          },
+          "corrections_topics": {
+            "type": "boolean",
+            "description": "The requests they file under a topic themselves teach it."
           },
           "header": {
             "type": "array",
@@ -49613,6 +49805,13 @@
               "$ref": "#/components/schemas/AgentImportChoice"
             },
             "description": "The secrets to import, by their id in the preview; the others are left out."
+          },
+          "skip": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AgentImportPart"
+            },
+            "description": "What stays in the archive, to import later or never. Everything comes by default."
           }
         }
       },
@@ -53691,6 +53890,51 @@
           }
         }
       },
+      "TopicCorrection": {
+        "type": "object",
+        "description": "One correction, as its owner sees it.",
+        "required": [
+          "id",
+          "request",
+          "context_id",
+          "title",
+          "refused_new",
+          "created_at"
+        ],
+        "properties": {
+          "context_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The topic they want for it."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "refused_new": {
+            "type": "boolean",
+            "description": "They refused a topic of its own for it."
+          },
+          "refused_title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The topic they refused for it, while it exists."
+          },
+          "request": {
+            "type": "string",
+            "description": "The start of the request."
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
       "TopicFiling": {
         "type": "object",
         "required": [
@@ -54678,6 +54922,18 @@
               "null"
             ]
           },
+          "corrections": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "corrections_topics": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
           "header": {
             "type": [
               "array",
@@ -55532,6 +55788,7 @@
           "item",
           "shares",
           "candidates",
+          "used_by",
           "history"
         ],
         "properties": {
@@ -55558,6 +55815,13 @@
               "$ref": "#/components/schemas/VaultShare"
             },
             "description": "People it is shared with (owner only)."
+          },
+          "used_by": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VaultUse"
+            },
+            "description": "What of the caller's signs in with it."
           }
         }
       },
@@ -55799,6 +56063,27 @@
         "properties": {
           "id": {
             "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "VaultUse": {
+        "type": "object",
+        "required": [
+          "kind",
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "description": "`api` (a connected API), `automation`, `source` (a password manager) or `cards` (a virtual card\nissuer)."
           },
           "name": {
             "type": "string"

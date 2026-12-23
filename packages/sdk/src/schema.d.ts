@@ -4219,7 +4219,7 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Starts a previewed import, one that failed or one that was undone: the worker does it, step by step (`steps`), then Bragnan
+         * Starts a previewed import, one that failed, one that was undone, or one that left something aside: the worker does it, step by step (`steps`), then Bragnan
          *     starts reading what was chosen.
          */
         post: operations["runAgentImport"];
@@ -5075,6 +5075,41 @@ export interface paths {
         put?: never;
         post: operations["splitContext"];
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/corrections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The requests they filed by hand, which teach where the next ones go; the latest first. */
+        get: operations["listTopicCorrections"];
+        put?: never;
+        post?: never;
+        /** Forgets all of them: the requests stay under their topics. */
+        delete: operations["forgetTopicCorrections"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/memory/corrections/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Forgets one: the request stays under its topic. */
+        delete: operations["forgetTopicCorrection"];
         options?: never;
         head?: never;
         patch?: never;
@@ -8992,7 +9027,7 @@ export interface components {
             /** @description Why it could not be undone: nothing was taken away. */
             undo_error?: string | null;
         };
-        /** @description What was asked of an import: which secrets, and what to read afterwards. */
+        /** @description What was asked of an import: which secrets, what to leave aside, and what to read afterwards. */
         AgentImportAsked: {
             /**
              * @default {
@@ -9004,6 +9039,11 @@ export interface components {
             digest: components["schemas"]["AgentImportDigestChoice"];
             /** @default [] */
             secrets: components["schemas"]["AgentImportChoice"][];
+            /**
+             * @description What stays in the archive.
+             * @default []
+             */
+            skip: components["schemas"]["AgentImportPart"][];
         };
         /** @description Something the other agent ran by itself. It arrives paused. */
         AgentImportAutomation: {
@@ -9202,6 +9242,11 @@ export interface components {
             /** @description `new`, `updated` (a newer value of a known fact) or `conflict` (the person decides). */
             outcome: string;
         };
+        /** @description What the person chose not to import, and how many there are in the archive. */
+        AgentImportLeftOut: {
+            count: number;
+            part: components["schemas"]["AgentImportPart"];
+        };
         /** @description A file (or part of one) that is not imported, and why. */
         AgentImportNote: {
             path: string;
@@ -9212,6 +9257,12 @@ export interface components {
              */
             reason: string;
         };
+        /**
+         * @description A kind of thing an import can leave aside when it is asked to: it stays in the archive. Secrets are ticked
+         *     one by one instead ([`Choice`]).
+         * @enum {string}
+         */
+        AgentImportPart: "memory" | "skills" | "files" | "conversations" | "automations" | "tasks";
         AgentImportPreview: {
             automations: components["schemas"]["AgentImportAutomation"][];
             conversations: components["schemas"]["AgentImportConversations"][];
@@ -9312,6 +9363,8 @@ export interface components {
             folder_id?: string | null;
             /** @description Instructions files that became memory documents. */
             instructions: number;
+            /** @description What was left aside because the person asked for it: it can still be imported from the archive. */
+            left_out: components["schemas"]["AgentImportLeftOut"][];
             logins: components["schemas"]["AgentImportNote"][];
             /** @description Memory files that became memory documents. */
             memory_documents: number;
@@ -9462,7 +9515,10 @@ export interface components {
             source: string;
             /** @description Why the document could not be read; `cut` when it was too long to keep whole. */
             source_status?: string | null;
-            /** @description `ok`, `unchecked` (nothing can tell), `proposed`, or the code of the last failure. */
+            /**
+             * @description `ok`, `answers` (the API answers, nothing tells whether the key is right), `unchecked`, `proposed`,
+             *     or the code of the last failure.
+             */
             status: string;
         };
         ApiConnectionInput: {
@@ -9564,6 +9620,8 @@ export interface components {
             openapi_url?: string | null;
             /** @description The ready-made service, when it is one. */
             service?: string | null;
+            /** @description What is read to know whether the key works, for an API described by hand. */
+            test_path?: string | null;
         };
         /** @description Where an API is, as a person describes it. */
         ApiSetupInput: {
@@ -9581,6 +9639,8 @@ export interface components {
             openapi_url?: string | null;
             /** @description A ready-made service: only `address` is read then. */
             service?: string | null;
+            /** @description A path to read to know whether the key works, `/users/@me`. Empty: the address of the API. */
+            test_path?: string | null;
         };
         ApiToken: {
             access: components["schemas"]["ApiTokenAccess"];
@@ -10052,6 +10112,11 @@ export interface components {
             /** @description The request keeps asking for addresses, and nothing lets it search the web here. */
             search_missing: boolean;
             /**
+             * @description What it shows, one thing after the other, for a client that lays it out; empty when `summary` says
+             *     everything.
+             */
+            shown: components["schemas"]["ApprovalShown"][];
+            /**
              * @description The site of that address, for `unknown_address`: `remember: "site"` accepts it for the rest of the
              *     request.
              */
@@ -10062,6 +10127,13 @@ export interface components {
             summary: string;
             title: string;
             tool: string;
+        };
+        ApprovalShown: {
+            /** @description The language of a text that is code (`json`). */
+            code?: string | null;
+            /** @description The name of an argument (`url`, `body`), or `request`, `key`, `sent_as`, `note`. */
+            name: string;
+            text: string;
         };
         AppsDto: {
             /** @description The caller manages the catalogue. */
@@ -14804,6 +14876,10 @@ export interface components {
              *     everybody (`GET /private-requests` says so).
              */
             cards_private: boolean;
+            /** @description What they correct by hand teaches their assistant; `false` turns off all the ones below. */
+            corrections: boolean;
+            /** @description The requests they file under a topic themselves teach it. */
+            corrections_topics: boolean;
             /**
              * @description The rows of the avatar's menu that also have a button in the bar at the top: a place of the menu
              *     (`files`, `tasks`…), `theme`, `logout`, or `workspace:<id>`.
@@ -15854,6 +15930,8 @@ export interface components {
             digest?: components["schemas"]["AgentImportDigestChoice"];
             /** @description The secrets to import, by their id in the preview; the others are left out. */
             secrets?: components["schemas"]["AgentImportChoice"][];
+            /** @description What stays in the archive, to import later or never. Everything comes by default. */
+            skip?: components["schemas"]["AgentImportPart"][];
         };
         RunDto: {
             /** @description The files sent with it (ids in Files), in the same answer only: what asking again needs. */
@@ -17248,6 +17326,25 @@ export interface components {
             instance_halted: boolean;
             tools: components["schemas"]["ToolDto"][];
         };
+        /** @description One correction, as its owner sees it. */
+        TopicCorrection: {
+            /**
+             * Format: uuid
+             * @description The topic they want for it.
+             */
+            context_id: string;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: uuid */
+            id: string;
+            /** @description They refused a topic of its own for it. */
+            refused_new: boolean;
+            /** @description The topic they refused for it, while it exists. */
+            refused_title?: string | null;
+            /** @description The start of the request. */
+            request: string;
+            title: string;
+        };
         TopicFiling: {
             /**
              * @description Whether requests are filed under topics by themselves for who chose nothing: `auto`, `propose` or
@@ -17551,6 +17648,8 @@ export interface components {
             cards_hours?: number | null;
             cards_open?: boolean | null;
             cards_private?: boolean | null;
+            corrections?: boolean | null;
+            corrections_topics?: boolean | null;
             /** @description The whole list, empty for none. */
             header?: string[] | null;
             hologram?: boolean | null;
@@ -17866,6 +17965,8 @@ export interface components {
             item: components["schemas"]["VaultItem"];
             /** @description People it is shared with (owner only). */
             shares: components["schemas"]["VaultShare"][];
+            /** @description What of the caller's signs in with it. */
+            used_by: components["schemas"]["VaultUse"][];
         };
         VaultLiveImportRequest: components["schemas"]["VaultLiveSource"] & {
             /** @description Indexes from the preview to import. */
@@ -17949,6 +18050,16 @@ export interface components {
         };
         VaultSourceVault: {
             id: string;
+            name: string;
+        };
+        VaultUse: {
+            /** Format: uuid */
+            id: string;
+            /**
+             * @description `api` (a connected API), `automation`, `source` (a password manager) or `cards` (a virtual card
+             *     issuer).
+             */
+            kind: string;
             name: string;
         };
         /** @enum {string} */
@@ -31192,6 +31303,93 @@ export interface operations {
                 };
             };
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listTopicCorrections: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TopicCorrection"][];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    forgetTopicCorrections: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    forgetTopicCorrection: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
