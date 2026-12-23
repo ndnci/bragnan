@@ -239,7 +239,12 @@ async fn the_count_of_installations_shows_exactly_what_it_sends() {
         .unwrap();
     assert_eq!(
         v["sends"],
-        json!({ "id": id, "version": env!("CARGO_PKG_VERSION") })
+        json!({
+            "id": id,
+            "version": env!("CARGO_PKG_VERSION"),
+            "week": bragnan_core::install_proof::week(time::OffsetDateTime::now_utc()),
+            "proof": null,
+        })
     );
     assert!(
         v["on"].is_null() && v["address"].is_null() && v["sent_at"].is_null(),

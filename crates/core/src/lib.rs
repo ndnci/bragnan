@@ -7,6 +7,7 @@ pub mod error;
 pub mod host;
 pub mod hostname;
 pub mod ids;
+pub mod install_proof;
 pub mod isolation;
 pub mod locale;
 pub mod platform;

@@ -93,6 +93,12 @@ pub const PLACES: &[(&str, Way)] = &[
     ),
     ("/account/sessions", Api("GET /auth/sessions")),
     ("/account/people", Api("GET /invitations")),
+    (
+        "/account/support",
+        Screen(
+            "it only has two links: https://discord.gg/mxJagshw8j and https://github.com/ndnci/bragnan/issues",
+        ),
+    ),
     ("/account/agent", Api("GET /skills/learning")),
     ("/account/models", Api("GET /models/choice")),
     ("/account/voice", Api("GET /voice/settings")),
