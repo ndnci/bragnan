@@ -175,7 +175,7 @@ pub const THINGS: &[Thing] = &[
     thing("Spending limits", "/account/budgets", "Limits by day or month, with the use so far."),
     thing("Statistics", "/stats", "Tokens, costs and requests over time, by model."),
     thing("Import from another assistant", "/account/import", "Brings memories, skills and conversations of another assistant."),
-    thing("Health", "/health", "The state of the server and of each part, and what to do when one is wrong."),
+    thing("Health", "/health", "The state of the server and of each part, and what to do when one is wrong. What Bragnan tried several times and gave up is there, with a button to try it again."),
     // Administration.
     thing("Roles", "/admin/roles", "What each person may do here: the roles, and who has which.").role(Capability::Roles),
     thing("Apps for everyone", "/admin/apps", "Which apps people may install, and those everybody has.").role(Capability::Apps),

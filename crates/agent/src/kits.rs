@@ -10,7 +10,7 @@ use std::sync::LazyLock;
 use std::time::Duration;
 
 use bragnan_core::error::{Error, ErrorKind};
-use bragnan_db::{Db, db_err, sqlx};
+use bragnan_db::{Db, db_err, sqlx, tries};
 use bragnan_sandbox::client::SandboxClient;
 use bragnan_sandbox::kits::{KitsState, Recipe};
 use serde::{Deserialize, Serialize};
@@ -349,6 +349,26 @@ pub async fn advance(db: &Db, client: &SandboxClient) -> Result<bool, Error> {
         match step {
             Step::Install(kit) => {
                 let Some(k) = find(&kit) else { continue };
+                // One that the sandbox forgot, because it restarted, is started again a few times only.
+                let key = format!("kit:{}", k.folder());
+                let asked = rows.iter().any(|r| r.kit == kit && r.state == "waiting");
+                if asked {
+                    tries::forget(db.system(), &key).await?;
+                } else if !tries::may(db.system(), &key).await? {
+                    let over = tries::stopped(db.system()).await?.iter().any(|t| t.key == key);
+                    if over {
+                        sqlx::query(
+                            "UPDATE instance_kits SET state = 'failed', error = $2, updated_at = now() WHERE kit = $1",
+                        )
+                        .bind(&kit)
+                        .bind("The sandbox stopped each time this kit was being installed.")
+                        .execute(&mut *tx)
+                        .await
+                        .map_err(db_err)?;
+                    }
+                    continue;
+                }
+                tries::begin(db.system(), &key, tries::SOON).await?;
                 let started = client.install_kit(&k.recipe()).await;
                 let (state, error) = match &started {
                     Ok(()) => ("installing", None),
@@ -381,6 +401,7 @@ pub async fn advance(db: &Db, client: &SandboxClient) -> Result<bool, Error> {
                 .execute(&mut *tx)
                 .await
                 .map_err(db_err)?;
+                tries::worked(db.system(), &format!("kit:{folder}")).await?;
                 tracing::info!(kit, folder, "a kit is ready");
             }
             Step::Failed { kit, error } => {
@@ -428,18 +449,31 @@ pub async fn advance(db: &Db, client: &SandboxClient) -> Result<bool, Error> {
 /// controller or Bragnan restarted.
 pub async fn follow(db: Db, client: Option<SandboxClient>, shutdown: CancellationToken) {
     let Some(client) = client else { return };
+    // Once more after the last step, to delete what a failed installation left.
+    let mut settling = false;
+    let mut errors = 0u32;
     while !shutdown.is_cancelled() {
+        // The controller starts a container to look at the kits: only when there is something to do.
+        let work = has_work(&db).await;
+        if !work && !settling {
+            tokio::select! {
+                () = shutdown.cancelled() => {}
+                () = tokio::time::sleep(REST) => {}
+                () = asked(&db) => {}
+            }
+            continue;
+        }
+        settling = work;
         let wait = match advance(&db, &client).await {
-            Ok(true) => FOLLOW_EVERY,
-            Ok(false) => REST,
+            Ok(_) => {
+                errors = 0;
+                FOLLOW_EVERY
+            }
             // The workshop is off, or its image is being downloaded.
             Err(e) => {
                 tracing::debug!(error = %e.message, "the kits did not move");
-                if has_work(&db).await {
-                    FOLLOW_EVERY * 3
-                } else {
-                    REST
-                }
+                errors = (errors + 1).min(6);
+                (FOLLOW_EVERY * 2u32.pow(errors)).min(REST)
             }
         };
         tokio::select! {
@@ -452,8 +486,10 @@ pub async fn follow(db: Db, client: Option<SandboxClient>, shutdown: Cancellatio
 
 async fn has_work(db: &Db) -> bool {
     sqlx::query_scalar::<_, bool>(
-        "SELECT EXISTS (SELECT 1 FROM instance_kits WHERE state IN ('waiting', 'installing', 'removing'))",
+        "SELECT EXISTS (SELECT 1 FROM instance_kits WHERE state IN ('waiting', 'installing', 'removing')
+                            OR replaced_at < now() - make_interval(secs => $1))",
     )
+    .bind(KEEP_REPLACED.as_seconds_f64())
     .fetch_one(db.system())
     .await
     .unwrap_or(false)

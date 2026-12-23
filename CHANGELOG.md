@@ -46,6 +46,19 @@ its Conventional Commits.
 - **When Bragnan keeps asking for addresses because nothing lets it search the web, the card says so** and takes you to the setting.
 - An answer for a limited time no longer erases your own "Ask" rule for that action when it ends.
 
+## 0.8.2 — 2026-12-23
+
+### Your server
+- **Bragnan no longer wears out the server it runs on.** With an old gVisor, such as the one in Ubuntu's packages, each program of the
+  code sandbox failed to start and left a process behind, and Bragnan tried again without end, until the server stopped answering.
+  Now it tries a few times, turns the sandbox off, shows the exact error in **Health** with what to do, and tells administrators once.
+  If this happened to you, see [When nothing starts](https://github.com/ndnci/bragnan/blob/main/docs/operations/sandbox.md#when-nothing-starts).
+- **Everything Bragnan tries again by itself now stops at some point**: mailboxes, memory indexing, kits, downloads, automations.
+  **Health** lists what was given up, with a button to try again.
+- **The installer starts a real container with gVisor** before it turns the sandbox on, and at each update. It replaces the outdated
+  package of Ubuntu and Debian, and never takes it again.
+- **When the server is overloaded or short of memory, Bragnan's optional work waits**, and Health and a notification say so.
+
 ## 0.8.1 — 2026-12-22
 
 ### Requests

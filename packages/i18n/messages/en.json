@@ -2423,7 +2423,8 @@
         "budget": "Automation budget reached",
         "approval": "Program to approve",
         "wake_limit": "Automation: wake limit reached",
-        "result": "Automation result"
+        "result": "Automation result",
+        "paused": "Automation paused"
       },
       "file": {
         "quarantined": "File quarantined"
@@ -2439,6 +2440,10 @@
         "assigned": "Assigned on GitHub",
         "mentioned": "Mentioned on GitHub",
         "installation_removed": "GitHub access removed"
+      },
+      "instance": {
+        "strain": "The server suffers",
+        "sandbox_off": "The code sandbox is off"
       }
     },
     "allRead": "You have read everything.",
@@ -4279,7 +4284,11 @@
         "ok": "Code runs in a gVisor sandbox, with no network.",
         "container": "Code runs in standard containers without gVisor, because BRAGNAN_SANDBOX_RUNTIME=runc says so. They share the host's kernel: install gVisor (install.sh install --sandbox) and remove that line.",
         "engine": "The sandbox controller answers, but its container engine does not. Code cannot run until it does.",
-        "stuck": "The sandbox controller answers, but nothing starts in it: the assistant can run no code and open no page in its browser. The log of the sandbox service says why; it is often gVisor, or too little memory. Bragnan tries again by itself every few minutes.",
+        "stuck": "The sandbox controller answers, but nothing starts in it: the assistant can run no code and open no page in its browser. The log of the sandbox service says why.",
+        "refused": "The container engine refuses to start anything in the sandbox, so Bragnan turned it off to spare the server: the assistant can run no code and open no page in its browser. The usual reason is a gVisor that is too old or damaged. Install a recent one (install.sh update does it, and proves that it works), then try again here.",
+        "silent": "The container engine did not start the sandbox's program in time, so Bragnan turned the sandbox off to spare the server: the assistant can run no code and open no page in its browser. The server is often too busy or short of memory. See to that, then try again here.",
+        "image": "The sandbox's image could not be downloaded, so the sandbox is off: the assistant can run no code and open no page in its browser. Check the server's internet access and free disk space, then try again here.",
+        "no_gvisor": "The sandbox needs gVisor, and the container engine has none, so the sandbox is off: the assistant can run no code and open no page in its browser. Install gVisor (install.sh update does it, and proves that it works), then try again here.",
         "unreachable": "The sandbox controller does not answer at its address. Code cannot run until it does.",
         "off": "No code sandbox is set up; the assistant cannot run code.",
         "browser": "The browser tools are on, but the sandbox controller has no browser: set BRAGNAN_SANDBOX_BROWSER_IMAGE on the sandbox service.",
@@ -4317,8 +4326,39 @@
         "unfit": "This server is too small for some installed models ({unfit}). Choose smaller ones.",
         "action": "Open the local models",
         "actionOff": "See what can run here"
+      },
+      "host": {
+        "title": "The server",
+        "ok": "The server has room: a load of {load, number} on {cores, plural, one {# processor} other {# processors}}, {memory_free, number}% of the memory free.",
+        "load": "The server has far more work than it can do: a load of {load, number} on {cores, plural, one {# processor} other {# processors}}. Everything on it becomes slow. Bragnan cannot see which programs are responsible: the command top on the server lists them, those of other software and those a container engine left behind included.",
+        "memory": "The server is almost out of memory: {memory_free, number}% is free, and programs wait for it. Linux may stop some of them. Bragnan cannot see which programs use it: the command top on the server lists them.",
+        "worker": "Bragnan's background worker is close to its own memory limit, and Linux stops it when it reaches it. The log of the worker service says what it was doing. A smaller model for the memory's search, or more memory for the worker, helps.",
+        "waits": "Bragnan's own optional work waits until the server is well again for a few minutes: indexing, imports, learning and the like. Requests, reminders and automations go on.",
+        "unknown": "Bragnan could not read how busy this server is. It is not counted as OK."
+      },
+      "given_up": {
+        "title": "Given up for now",
+        "ok": "Nothing: everything Bragnan tried again worked in the end.",
+        "warning": "{count, plural, one {Bragnan tried this several times, then stopped, to spare the server and the services it asks. It is tried again when you ask, or with a new version.} other {Bragnan tried these several times, then stopped, to spare the server and the services it asks. They are tried again when you ask, or with a new version.}}",
+        "unknown": "Bragnan could not check this. It is not counted as OK.",
+        "item": "{what}: {tries, plural, one {# try} other {# tries}} since {since}.",
+        "kinds": {
+          "mail": "Reading a mailbox",
+          "embed": "Indexing someone's memory",
+          "python_runtime": "Preparing Python for the apps",
+          "kit": "Installing a science kit",
+          "other": "Something else"
+        }
       }
-    }
+    },
+    "engineSays": "What the engine answered",
+    "leftRunning": "{count, plural, one {# program of the sandbox still runs on the server, and the container engine no longer knows it.} other {# programs of the sandbox still run on the server, and the container engine no longer knows them.}} Only a restart of the server removes them for sure.",
+    "nextTry": "Bragnan tries once more at {time}.",
+    "noNextTry": "Bragnan does not try again by itself, unless the container engine changes or restarts.",
+    "retry": "Try again now",
+    "retryWorked": "Programs start in the sandbox again.",
+    "retryFailed": "Still nothing starts in the sandbox.",
+    "retryAsked": "Bragnan tries again within a few minutes."
   },
   "stats": {
     "period": "Period",

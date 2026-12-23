@@ -17,6 +17,8 @@ use uuid::Uuid;
 
 pub use sqlx;
 
+pub mod tries;
+
 /// Embedded, versioned migrations.
 pub static MIGRATOR: sqlx::migrate::Migrator = sqlx::migrate!("./migrations");
 

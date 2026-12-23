@@ -3211,6 +3211,15 @@ export function useRotateVaultKeys() {
   });
 }
 
+/** Tries again what Bragnan stopped trying by itself, the code sandbox first (administrators). */
+export function useRecheckHealth() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => unwrap(api.POST("/api/v1/admin/health/recheck")),
+    onSettled: () => void qc.invalidateQueries({ queryKey: ["health"] }),
+  });
+}
+
 /** The redacted diagnostics document (administrators only), as text ready to save. */
 export function useDiagnostics() {
   return useMutation({

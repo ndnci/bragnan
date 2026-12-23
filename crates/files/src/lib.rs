@@ -18,7 +18,7 @@ pub mod scan;
 pub mod sniff;
 
 use bragnan_core::error::{Error, ErrorKind};
-use bragnan_db::{Db, Scope, Tx, db_err, sqlx};
+use bragnan_db::{Db, Scope, Tx, db_err, sqlx, tries};
 use bragnan_storage::{SharedStore, Staged};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
@@ -1235,15 +1235,48 @@ pub async fn scan_pending(pool: &PgPool, stores: &Stores, clamd: &str) -> Result
     .await
     .map_err(db_err)?;
     let mut done = 0;
+    if pending.is_empty() {
+        return Ok(0);
+    }
+    // Files are copied for the scan: not for a scanner that is not there.
+    if !scan::alive(clamd).await {
+        tracing::debug!("the malware scanner does not answer; files wait");
+        return Ok(0);
+    }
     for (id, owner, name) in pending {
+        let key = format!("scan:{id}");
+        if !tries::may(pool, &key).await? {
+            continue;
+        }
         let d = match download_system(pool, id, None).await {
             Ok(d) => d,
             Err(_) => continue,
         };
-        let stream = open(stores, pool, &d).await?;
-        let staged = bragnan_storage::stage(&stores.staging_dir(), stream, u64::MAX)
-            .await
-            .map_err(backends::store_err)?;
+        let staged = match open(stores, pool, &d).await {
+            Ok(stream) => bragnan_storage::stage(&stores.staging_dir(), stream, u64::MAX)
+                .await
+                .map_err(backends::store_err),
+            Err(e) => Err(e),
+        };
+        let staged = match staged {
+            Ok(s) => s,
+            // This one cannot be read: the others do not wait for it.
+            Err(e) => {
+                if tries::failed(pool, &key, &e.message, tries::SOON).await? {
+                    sqlx::query(
+                        "UPDATE files SET scan_status = 'failed', scan_detail = 'unreadable'
+                         WHERE id = $1 AND sha256 = $2 AND scan_status = 'pending'",
+                    )
+                    .bind(id)
+                    .bind(&d.sha256)
+                    .execute(pool)
+                    .await
+                    .map_err(db_err)?;
+                    tries::forget(pool, &key).await?;
+                }
+                continue;
+            }
+        };
         let verdict = scan::clamd(clamd, &staged.path).await;
         staged.discard().await;
         let (status, detail) = match verdict {

@@ -19,7 +19,8 @@ impl Handler for PythonRuntime {
         PYTHON_RUNTIME_KIND
     }
 
-    fn handle(&self, _job: ClaimedJob, ctx: JobContext) -> HandlerFuture {
+    fn handle(&self, job: ClaimedJob, ctx: JobContext) -> HandlerFuture {
+        let again = job.payload["again"] == true;
         let dir = self.apps_dir.clone();
         let policy = if self.production {
             bragnan_net::Policy::PublicOnly
@@ -27,7 +28,7 @@ impl Handler for PythonRuntime {
             bragnan_net::Policy::AllowPrivate
         };
         Box::pin(async move {
-            bragnan_apps::python::instance::reconcile(ctx.db(), &dir, policy)
+            bragnan_apps::python::instance::reconcile(ctx.db(), &dir, policy, again)
                 .await
                 .map_err(|e| JobError::Retryable(e.message))
         })

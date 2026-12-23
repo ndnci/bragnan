@@ -267,12 +267,12 @@ impl Workshops {
         docker
             .create_volume(&home(id), &json!({ "bragnan.sandbox": "workshop" }))
             .await
-            .map_err(failed("home not created"))?;
+            .map_err(failed("workshop: home not created"))?;
         if !req.kits.is_empty() {
             docker
                 .create_volume(kits::VOLUME, &json!({ "bragnan.sandbox": "kits" }))
                 .await
-                .map_err(failed("kits volume not created"))?;
+                .map_err(failed("workshop: kits volume not created"))?;
         }
         let session = Uuid::new_v4().simple().to_string();
         let name = format!("bragnan-sbx-{session}");
@@ -382,7 +382,7 @@ impl Workshops {
         if !docker
             .volume_exists(&home(id))
             .await
-            .map_err(failed("home not found"))?
+            .map_err(failed("workshop: home not found"))?
         {
             return Ok(usage);
         }
@@ -461,7 +461,7 @@ impl Workshops {
             docker
                 .remove_volume(&volume)
                 .await
-                .map_err(failed("volume not removed"))?;
+                .map_err(failed("workshop: volume not removed"))?;
         }
         Ok(())
     }
@@ -542,7 +542,7 @@ impl Workshops {
         docker
             .create_volume(&snapshots(id), &json!({ "bragnan.sandbox": "workshop" }))
             .await
-            .map_err(failed("snapshots not created"))?;
+            .map_err(failed("workshop: snapshots not created"))?;
         let spec = settings.keeper_spec(w, args, mounts);
         let name = format!("bragnan-sbx-{}", Uuid::new_v4().simple());
         let (container, mut stream) = start(docker, &name, &spec).await?;
@@ -600,10 +600,7 @@ fn checked(name: &str) -> Result<&str, RunError> {
 }
 
 pub(crate) fn failed(what: &'static str) -> impl Fn(DockerError) -> RunError {
-    move |e| {
-        tracing::error!(error = %e, "workshop: {what}");
-        RunError::Failed
-    }
+    runner::refused(what)
 }
 
 /// Creates, attaches and starts a container; removes it when it does not start.
@@ -615,18 +612,19 @@ pub(crate) async fn start(
     let id = docker
         .create(name, spec)
         .await
-        .map_err(failed("container not created"))?;
+        .map_err(failed("workshop: container not created"))?;
     let started = async {
         let stream = docker.attach(&id).await?;
         docker.start(&id).await?;
-        Ok(stream)
+        Ok::<_, DockerError>(stream)
     }
     .await;
     match started {
         Ok(stream) => Ok((id, stream)),
         Err(e) => {
             let _ = docker.remove(&id).await;
-            Err(failed("container not started")(e))
+            tracing::error!(error = %e, "workshop: container not started");
+            Err(RunError::NotStarted)
         }
     }
 }

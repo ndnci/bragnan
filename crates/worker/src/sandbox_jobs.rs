@@ -24,12 +24,14 @@ impl Handler for BuildImage {
         BUILD_IMAGE_KIND
     }
 
-    fn handle(&self, _job: ClaimedJob, ctx: JobContext) -> HandlerFuture {
+    fn handle(&self, job: ClaimedJob, ctx: JobContext) -> HandlerFuture {
         let sandbox = self.sandbox.clone();
         let initial = self.initial;
         let setup = self.setup.clone();
+        // An administrator just asked: what failed before is tried at once.
+        let again = job.payload["again"] == true;
         Box::pin(async move {
-            sandbox_features::reconcile_images(ctx.db().system(), initial, sandbox.as_ref())
+            sandbox_features::reconcile_images(ctx.db().system(), initial, sandbox.as_ref(), again)
                 .await
                 .map_err(|e| JobError::Retryable(e.message))?;
             let on = sandbox_features::for_instance(ctx.db().system(), initial)

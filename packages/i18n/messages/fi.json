@@ -2423,7 +2423,8 @@
         "budget": "Automaation budjetti saavutettu",
         "approval": "Ohjelma hyväksyttäväksi",
         "wake_limit": "Automaatio: herätysraja saavutettu",
-        "result": "Automaation tulos"
+        "result": "Automaation tulos",
+        "paused": "Automaatio keskeytetty"
       },
       "file": {
         "quarantined": "Tiedosto karanteenissa"
@@ -2439,6 +2440,10 @@
         "assigned": "Määritetty GitHubissa",
         "mentioned": "Mainittu GitHubissa",
         "installation_removed": "GitHub-pääsy poistettu"
+      },
+      "instance": {
+        "strain": "Palvelin on kuormittunut",
+        "sandbox_off": "Koodihiekkalaatikko on pois päältä"
       }
     },
     "allRead": "Olet lukenut kaiken.",
@@ -4279,7 +4284,11 @@
         "ok": "Koodi suoritetaan gVisor-hiekkalaatikossa ilman verkkoa.",
         "container": "Koodi suoritetaan tavallisissa säiliöissä ilman gVisoria, koska BRAGNAN_SANDBOX_RUNTIME=runc määrää niin. Ne jakavat isännän ytimen: asenna gVisor (install.sh install --sandbox) ja poista tuo rivi.",
         "engine": "Hiekkalaatikon ohjain vastaa, mutta sen säiliömoottori ei vastaa. Koodi ei voi toimia, ennen kuin se vastaa.",
-        "stuck": "Hiekkalaatikon ohjain vastaa, mutta siinä ei käynnisty mitään: avustaja ei voi suorittaa koodia eikä avata sivua selaimessaan. Hiekkalaatikkopalvelun loki kertoo miksi; usein syynä on gVisor tai liian vähän muistia. Bragnan yrittää uudelleen itsekseen muutaman minuutin välein.",
+        "stuck": "Hiekkalaatikon ohjain vastaa, mutta siinä ei käynnisty mitään: avustaja ei voi suorittaa koodia eikä avata sivua selaimessaan. Hiekkalaatikkopalvelun loki kertoo miksi.",
+        "refused": "Säiliömoottori kieltäytyy käynnistämästä mitään hiekkalaatikossa, joten Bragnan sammutti sen säästääkseen palvelinta: avustaja ei voi suorittaa koodia eikä avata sivua selaimessaan. Yleinen syy on liian vanha tai vioittunut gVisor. Asenna uusi versio (install.sh update tekee sen ja todistaa, että se toimii), ja yritä sitten uudelleen täällä.",
+        "silent": "Säiliömoottori ei käynnistänyt hiekkalaatikon ohjelmaa ajoissa, joten Bragnan sammutti hiekkalaatikon säästääkseen palvelinta: avustaja ei voi suorittaa koodia eikä avata sivua selaimessaan. Palvelin on usein liian kiireinen tai muisti on vähissä. Tarkista tämä ja yritä sitten uudelleen täällä.",
+        "image": "Hiekkalaatikon levykuvaa ei voitu ladata, joten hiekkalaatikko on pois päältä: avustaja ei voi suorittaa koodia eikä avata sivua selaimessaan. Tarkista palvelimen internetyhteys ja vapaa levytila, ja yritä sitten uudelleen täällä.",
+        "no_gvisor": "Hiekkalaatikko tarvitsee gVisorin, eikä säiliömoottorilla ole sellaista, joten hiekkalaatikko on pois päältä: avustaja ei voi suorittaa koodia eikä avata sivua selaimessaan. Asenna gVisor (install.sh update tekee sen ja todistaa, että se toimii), ja yritä sitten uudelleen täällä.",
         "unreachable": "Hiekkalaatikon ohjain ei vastaa osoitteessaan. Koodi ei voi toimia, ennen kuin se vastaa.",
         "off": "Koodihiekkalaatikkoa ei ole määritetty; avustaja ei voi suorittaa koodia.",
         "browser": "Selaintyökalut ovat päällä, mutta hiekkalaatikon ohjaimella ei ole selainta: aseta BRAGNAN_SANDBOX_BROWSER_IMAGE hiekkalaatikkopalveluun.",
@@ -4317,8 +4326,39 @@
         "unfit": "Tämä palvelin on liian pieni joillekin asennetuille malleille ({unfit}). Valitse pienempiä.",
         "action": "Avaa paikalliset mallit",
         "actionOff": "Katso, mitä täällä voi ajaa"
+      },
+      "host": {
+        "title": "Palvelin",
+        "ok": "Palvelimella on tilaa: kuorma {load, number} {cores, plural, one {# suorittimella} other {# suorittimella}}, {memory_free, number}% muistista vapaana.",
+        "load": "Palvelimella on paljon enemmän työtä kuin se pystyy tekemään: kuorma {load, number} {cores, plural, one {# suorittimella} other {# suorittimella}}. Kaikki siinä hidastuu. Bragnan ei näe, mitkä ohjelmat ovat vastuussa: komento top palvelimella listaa ne, mukaan lukien muiden ohjelmistojen ja säiliömoottorin taakse jättämät.",
+        "memory": "Palvelimen muisti on lähes loppu: {memory_free, number}% on vapaana, ja ohjelmat odottavat sitä. Linux saattaa pysäyttää joitakin niistä. Bragnan ei näe, mitkä ohjelmat sitä käyttävät: komento top palvelimella listaa ne.",
+        "worker": "Bragnanin taustatyöntekijä on lähellä omaa muistirajaansa, ja Linux pysäyttää sen, kun se saavuttaa sen. Työntekijäpalvelun loki kertoo, mitä se teki. Pienempi malli muistihakua varten tai enemmän muistia työntekijälle auttaa.",
+        "waits": "Bragnanin omat valinnaiset työt odottavat, kunnes palvelin on taas kunnossa muutaman minuutin ajan: indeksointi, tuonnit, oppiminen ja vastaavat. Pyynnöt, muistutukset ja automaatiot jatkuvat.",
+        "unknown": "Bragnan ei pystynyt lukemaan, kuinka kiireinen tämä palvelin on. Sitä ei lasketa kunnossa olevaksi."
+      },
+      "given_up": {
+        "title": "Luovutettu toistaiseksi",
+        "ok": "Ei mitään: kaikki, mitä Bragnan yritti uudelleen, toimi lopulta.",
+        "warning": "{count, plural, one {Bragnan yritti tätä useita kertoja, sitten lopetti säästääkseen palvelinta ja sen käyttämiä palveluita. Sitä yritetään uudelleen, kun pyydät, tai uuden version myötä.} other {Bragnan yritti näitä useita kertoja, sitten lopetti säästääkseen palvelinta ja sen käyttämiä palveluita. Niitä yritetään uudelleen, kun pyydät, tai uuden version myötä.}}",
+        "unknown": "Bragnan ei pystynyt tarkistamaan tätä. Sitä ei lasketa kunnossa olevaksi.",
+        "item": "{what}: {tries, plural, one {# yritys} other {# yritystä}} {since} lähtien.",
+        "kinds": {
+          "mail": "Sähköpostilaatikon lukeminen",
+          "embed": "Jonkun muistin indeksointi",
+          "python_runtime": "Pythonin valmistelu sovelluksia varten",
+          "kit": "Tiedepaketin asentaminen",
+          "other": "Jotain muuta"
+        }
       }
-    }
+    },
+    "engineSays": "Mitä moottori vastasi",
+    "leftRunning": "{count, plural, one {# hiekkalaatikon ohjelma on edelleen käynnissä palvelimella, eikä säiliömoottori enää tiedä siitä.} other {# hiekkalaatikon ohjelmaa on edelleen käynnissä palvelimella, eikä säiliömoottori enää tiedä niistä.}} Vain palvelimen uudelleenkäynnistys poistaa ne varmasti.",
+    "nextTry": "Bragnan yrittää kerran uudelleen kello {time}.",
+    "noNextTry": "Bragnan ei yritä uudelleen itsestään, ellei säiliömoottori muutu tai käynnisty uudelleen.",
+    "retry": "Yritä uudelleen nyt",
+    "retryWorked": "Ohjelmat käynnistyvät hiekkalaatikossa uudelleen.",
+    "retryFailed": "Hiekkalaatikossa ei vieläkään käynnisty mitään.",
+    "retryAsked": "Bragnan yrittää uudelleen muutaman minuutin kuluessa."
   },
   "stats": {
     "period": "Ajanjakso",

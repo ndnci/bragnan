@@ -78,6 +78,8 @@ pub async fn instance(state: &AppState) -> Vec<Check> {
         queue(state).await,
         disk(&state.cfg.storage_dir),
         memory(),
+        host(state).await,
+        given_up(state).await,
         https(state),
         vault_keys(state).await,
         admins_sign_in(state).await,
@@ -427,6 +429,68 @@ async fn email(state: &AppState) -> Check {
     }
 }
 
+/// The server itself, whatever runs on it (ADR-0127): how busy it is, and whether Bragnan's own
+/// optional work waits because of it.
+async fn host(state: &AppState) -> Check {
+    const ID: &str = "host";
+    let strain: Option<(String, f64, i32, f64)> = sqlx::query_as(
+        "SELECT cause, load, cores, memory_free FROM host_strain WHERE seen_at > now() - interval '3 minutes'",
+    )
+    .fetch_optional(state.db.system())
+    .await
+    .unwrap_or_default();
+    let round = |n: f64| (n * 10.0).round() / 10.0;
+    let facts = |cause: Option<&str>, load: f64, cores: i64, free: f64, waits: bool| json!({ "cause": cause, "load": round(load), "cores": cores, "memory_free": free.round(), "waits": waits });
+    if let Some((cause, load, cores, free)) = strain {
+        let facts = facts(Some(&cause), load, cores.into(), free, true);
+        return check(ID, Category::Recommended, Status::Warning, facts);
+    }
+    let Some(s) = bragnan_core::host::Sample::read() else {
+        return check(ID, Category::Recommended, Status::Unknown, json!({}));
+    };
+    let cause = s.trouble(None, false);
+    check(
+        ID,
+        Category::Recommended,
+        if cause.is_some() {
+            Status::Warning
+        } else {
+            Status::Ok
+        },
+        facts(
+            cause.map(bragnan_core::host::Cause::as_str),
+            s.load,
+            s.cores.into(),
+            s.memory_free,
+            false,
+        ),
+    )
+}
+
+/// What Bragnan tried several times and stopped trying (ADR-0127), until something changes.
+async fn given_up(state: &AppState) -> Check {
+    const ID: &str = "given_up";
+    match bragnan_db::tries::stopped(state.db.system()).await {
+        Ok(stopped) if stopped.is_empty() => check(ID, Category::Recommended, Status::Ok, json!({})),
+        Ok(stopped) => {
+            let items: Vec<Value> = stopped
+                .iter()
+                .map(|t| {
+                    json!({ "kind": t.kind, "error": t.error, "tries": t.failures,
+                            "since": t.first_at.unix_timestamp() })
+                })
+                .collect();
+            check(
+                ID,
+                Category::Recommended,
+                Status::Warning,
+                json!({ "count": items.len(), "items": items }),
+            )
+        }
+        Err(_) => check(ID, Category::Recommended, Status::Unknown, json!({})),
+    }
+}
+
 /// The antivirus chosen in Administration, else the environment's.
 async fn malware_scan(state: &AppState) -> Check {
     let chosen = bragnan_files::scan::address(state.db.system(), state.cfg.files.clamav_addr.as_deref())
@@ -458,12 +522,12 @@ async fn code_sandbox(state: &AppState) -> Check {
     let on = bragnan_agent::sandbox_features::for_instance(state.db.system(), initial).await;
     let browser_on = on.unwrap_or(initial).browser;
     match client.health().await {
-        // The engine answers and starts nothing: gVisor is broken, or the server is too short of memory.
-        Ok(h) if h.engine && h.starts == Some(false) => check(
+        // It turned itself off: nothing starts in it, and it says why (ADR-0127).
+        Ok(h) if h.off.is_some() || h.engine && h.starts == Some(false) => check(
             ID,
             Category::Optional,
             Status::Warning,
-            json!({ "isolation": h.isolation, "network": h.network, "starts": false }),
+            json!({ "isolation": h.isolation, "network": h.network, "starts": false, "off": h.off }),
         ),
         // Browser tools turned on, but the controller has no browser image (ADR-0028). One that is
         // being downloaded is no trouble.

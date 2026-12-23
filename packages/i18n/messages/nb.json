@@ -2423,7 +2423,8 @@
         "budget": "Automatiseringsbudsjett nådd",
         "approval": "Program som skal godkjennes",
         "wake_limit": "Automatisering: vekkgrense nådd",
-        "result": "Automatiseringsresultat"
+        "result": "Automatiseringsresultat",
+        "paused": "Automatisering satt på pause"
       },
       "file": {
         "quarantined": "Fil satt i karantene"
@@ -2439,6 +2440,10 @@
         "assigned": "Tildelt på GitHub",
         "mentioned": "Nevnt på GitHub",
         "installation_removed": "GitHub-tilgang fjernet"
+      },
+      "instance": {
+        "strain": "Serveren lider",
+        "sandbox_off": "Kodesandkassen er av"
       }
     },
     "allRead": "Du har lest alt.",
@@ -4279,7 +4284,11 @@
         "ok": "Kode kjører i en gVisor-sandkasse, uten nettverk.",
         "container": "Kode kjører i standard containere uten gVisor, fordi BRAGNAN_SANDBOX_RUNTIME=runc sier det. De deler vertens kjerne: installer gVisor (install.sh install --sandbox) og fjern den linjen.",
         "engine": "Sandkassekontrolleren svarer, men container-motoren gjør det ikke. Kode kan ikke kjøre før den gjør det.",
-        "stuck": "Sandboks-kontrolleren svarer, men ingenting starter i den: assistenten kan ikke kjøre kode og ikke åpne noen side i nettleseren. Loggen til sandbokstjenesten forteller hvorfor; det er ofte gVisor, eller for lite minne. Bragnan prøver igjen av seg selv hvert par minutter.",
+        "stuck": "Sandboks-kontrolleren svarer, men ingenting starter i den: assistenten kan ikke kjøre noen kode eller åpne noen side i nettleseren. Loggen til sandbokstjenesten forteller hvorfor.",
+        "refused": "Container-motoren nekter å starte noe i sandkassen, så Bragnan slo den av for å skåne serveren: assistenten kan ikke kjøre kode eller åpne noen side i nettleseren sin. Den vanlige årsaken er en gVisor som er for gammel eller skadet. Installer en ny (install.sh update gjør det, og beviser at det fungerer), og prøv igjen her.",
+        "silent": "Container-motoren startet ikke sandkassens program i tide, så Bragnan slo av sandkassen for å skåne serveren: assistenten kan ikke kjøre kode eller åpne noen side i nettleseren sin. Serveren er ofte for opptatt eller har lite minne. Sørg for det, og prøv igjen her.",
+        "image": "Sandkassens bilde kunne ikke lastes ned, så sandkassen er av: assistenten kan ikke kjøre kode eller åpne noen side i nettleseren sin. Sjekk serverens internettilgang og ledig diskplass, og prøv igjen her.",
+        "no_gvisor": "Sandkassen trenger gVisor, og container-motoren har ingen, så sandkassen er av: assistenten kan ikke kjøre kode eller åpne noen side i nettleseren sin. Installer gVisor (install.sh update gjør det, og beviser at det fungerer), og prøv igjen her.",
         "unreachable": "Sandkassekontrolleren svarer ikke på adressen sin. Kode kan ikke kjøre før den gjør det.",
         "off": "Ingen kodesandkasse er satt opp; assistenten kan ikke kjøre kode.",
         "browser": "Nettleserverktøyene er på, men sandkassekontrolleren har ingen nettleser: sett BRAGNAN_SANDBOX_BROWSER_IMAGE på sandkassetjenesten.",
@@ -4317,8 +4326,39 @@
         "unfit": "Denne serveren er for liten for noen installerte modeller ({unfit}). Velg mindre.",
         "action": "Åpne de lokale modellene",
         "actionOff": "Se hva som kan kjøre her"
+      },
+      "host": {
+        "title": "Serveren",
+        "ok": "Serveren har kapasitet: en belastning på {load, number} på {cores, plural, one {# prosessor} other {# prosessorer}}, {memory_free, number}% av minnet er ledig.",
+        "load": "Serveren har langt mer arbeid enn den kan håndtere: en belastning på {load, number} på {cores, plural, one {# prosessor} other {# prosessorer}}. Alt på den blir tregt. Bragnan kan ikke se hvilke programmer som er ansvarlige: kommandoen top på serveren lister dem, inkludert de fra annen programvare og de en container-motor har etterlatt seg.",
+        "memory": "Serveren har nesten ikke minne igjen: {memory_free, number}% er ledig, og programmer venter på det. Linux kan stoppe noen av dem. Bragnan kan ikke se hvilke programmer som bruker det: kommandoen top på serveren lister dem.",
+        "worker": "Bragnans bakgrunnsarbeider er nær sin egen minnegrense, og Linux stopper den når den når den. Loggen til arbeidertjenesten forteller hva den gjorde. En mindre modell for minnesøket, eller mer minne for arbeideren, hjelper.",
+        "waits": "Bragnans eget valgfrie arbeid venter til serveren er frisk igjen i noen minutter: indeksering, importer, læring og lignende. Forespørsler, påminnelser og automatiseringer fortsetter.",
+        "unknown": "Bragnan kunne ikke lese hvor opptatt denne serveren er. Den telles ikke som OK."
+      },
+      "given_up": {
+        "title": "Gitt opp for nå",
+        "ok": "Ingenting: alt Bragnan prøvde på nytt fungerte til slutt.",
+        "warning": "{count, plural, one {Bragnan prøvde dette flere ganger, og stoppet så for å skåne serveren og tjenestene den spør. Det prøves igjen når du spør, eller med en ny versjon.} other {Bragnan prøvde disse flere ganger, og stoppet så for å skåne serveren og tjenestene den spør. De prøves igjen når du spør, eller med en ny versjon.}}",
+        "unknown": "Bragnan kunne ikke sjekke dette. Det telles ikke som OK.",
+        "item": "{what}: {tries, plural, one {# forsøk} other {# forsøk}} siden {since}.",
+        "kinds": {
+          "mail": "Lese en postkasse",
+          "embed": "Indeksere noens minne",
+          "python_runtime": "Forberede Python for appene",
+          "kit": "Installere et vitenskapskit",
+          "other": "Noe annet"
+        }
       }
-    }
+    },
+    "engineSays": "Hva motoren svarte",
+    "leftRunning": "{count, plural, one {# program fra sandkassen kjører fortsatt på serveren, og container-motoren kjenner det ikke lenger.} other {# programmer fra sandkassen kjører fortsatt på serveren, og container-motoren kjenner dem ikke lenger.}} Bare en omstart av serveren fjerner dem sikkert.",
+    "nextTry": "Bragnan prøver igjen kl. {time}.",
+    "noNextTry": "Bragnan prøver ikke igjen av seg selv, med mindre container-motoren endres eller startes på nytt.",
+    "retry": "Prøv igjen nå",
+    "retryWorked": "Programmer starter i sandkassen igjen.",
+    "retryFailed": "Fremdeles starter ingenting i sandkassen.",
+    "retryAsked": "Bragnan prøver igjen innen noen få minutter."
   },
   "stats": {
     "period": "Periode",

@@ -2423,7 +2423,8 @@
         "budget": "Otomasyon bütçesine ulaşıldı",
         "approval": "Onaylanacak program",
         "wake_limit": "Otomasyon: uyandırma limitine ulaşıldı",
-        "result": "Otomasyon sonucu"
+        "result": "Otomasyon sonucu",
+        "paused": "Otomasyon duraklatıldı"
       },
       "file": {
         "quarantined": "Dosya karantinaya alındı"
@@ -2439,6 +2440,10 @@
         "assigned": "GitHub'da atandı",
         "mentioned": "GitHub'da bahsedildi",
         "installation_removed": "GitHub erişimi kaldırıldı"
+      },
+      "instance": {
+        "strain": "Sunucu zorlanıyor",
+        "sandbox_off": "Kod korumalı alanı kapalı"
       }
     },
     "allRead": "Her şeyi okudunuz.",
@@ -4279,7 +4284,11 @@
         "ok": "Kod, ağ olmadan bir gVisor kum havuzunda çalışır.",
         "container": "Kod, BRAGNAN_SANDBOX_RUNTIME=runc böyle söylediği için gVisor olmadan standart kapsayıcılarda çalışır. Ana bilgisayarın çekirdeğini paylaşırlar: gVisor'u yükleyin (install.sh install --sandbox) ve bu satırı kaldırın.",
         "engine": "Kum havuzu denetleyicisi yanıt veriyor, ancak kapsayıcı motoru yanıt vermiyor. Yanıt verene kadar kod çalışamaz.",
-        "stuck": "Sandbox denetleyicisi yanıt veriyor, ancak içinde hiçbir şey başlamıyor: asistan hiçbir kod çalıştıramıyor ve tarayıcısında hiçbir sayfa açamıyor. Sandbox hizmetinin günlüğü nedenini söyler; genellikle gVisor veya çok az bellek kaynaklıdır. Bragnan her birkaç dakikada bir kendiliğinden tekrar dener.",
+        "stuck": "Sandbox denetleyicisi yanıt veriyor, ancak içinde hiçbir şey başlamıyor: asistan hiçbir kod çalıştıramıyor ve tarayıcısında hiçbir sayfa açamıyor. Sandbox hizmetinin günlüğü nedenini söylüyor.",
+        "refused": "Kapsayıcı motoru, korumalı alanda hiçbir şey başlatmayı reddediyor, bu nedenle Bragnan sunucuyu rahatlatmak için onu kapattı: asistan hiçbir kod çalıştıramaz ve tarayıcısında hiçbir sayfa açamaz. Bunun olağan nedeni, çok eski veya hasarlı bir gVisor'dır. Güncel bir tane kurun (install.sh update bunu yapar ve çalıştığını kanıtlar), ardından burada tekrar deneyin.",
+        "silent": "Kapsayıcı motoru, korumalı alanın programını zamanında başlatmadı, bu nedenle Bragnan sunucuyu rahatlatmak için korumalı alanı kapattı: asistan hiçbir kod çalıştıramaz ve tarayıcısında hiçbir sayfa açamaz. Sunucu genellikle çok meşgul veya belleği yetersiz. Bunu halledin, ardından burada tekrar deneyin.",
+        "image": "Korumalı alanın imajı indirilemedi, bu nedenle korumalı alan kapalı: asistan hiçbir kod çalıştıramaz ve tarayıcısında hiçbir sayfa açamaz. Sunucunun internet erişimini ve boş disk alanını kontrol edin, ardından burada tekrar deneyin.",
+        "no_gvisor": "Korumalı alanın gVisor'a ihtiyacı var ve kapsayıcı motorunda hiç yok, bu nedenle korumalı alan kapalı: asistan hiçbir kod çalıştıramaz ve tarayıcısında hiçbir sayfa açamaz. gVisor'u kurun (install.sh update bunu yapar ve çalıştığını kanıtlar), ardından burada tekrar deneyin.",
         "unreachable": "Kum havuzu denetleyicisi adresine yanıt vermiyor. Yanıt verene kadar kod çalışamaz.",
         "off": "Kod kum havuzu ayarlanmadı; asistan kod çalıştıramaz.",
         "browser": "Tarayıcı araçları açık, ancak kum havuzu denetleyicisinin tarayıcısı yok: kum havuzu hizmetinde BRAGNAN_SANDBOX_BROWSER_IMAGE ayarlayın.",
@@ -4317,8 +4326,39 @@
         "unfit": "Bu sunucu, yüklenmiş bazı modeller için çok küçük ({unfit}). Daha küçük olanları seçin.",
         "action": "Yerel modelleri aç",
         "actionOff": "Burada nelerin çalışabileceğini gör"
+      },
+      "host": {
+        "title": "Sunucu",
+        "ok": "Sunucuda yer var: {load, number} yük, {cores, plural, one {# işlemci} other {# işlemci}} üzerinde, belleğin %{memory_free, number}'ı boş.",
+        "load": "Sunucunun kaldırabileceğinden çok daha fazla işi var: {load, number} yük, {cores, plural, one {# işlemci} other {# işlemci}} üzerinde. Üzerindeki her şey yavaşlıyor. Bragnan hangi programların sorumlu olduğunu göremiyor: sunucudaki top komutu, diğer yazılımların ve bir kapsayıcı motorunun geride bıraktıklarının programlarını listeler.",
+        "memory": "Sunucunun belleği neredeyse tükendi: %{memory_free, number}'ı boş ve programlar onu bekliyor. Linux bazılarını durdurabilir. Bragnan hangi programların belleği kullandığını göremiyor: sunucudaki top komutu onları listeler.",
+        "worker": "Bragnan'ın arka plan çalışanı kendi bellek sınırına yaklaştı ve Linux ona ulaştığında onu durduruyor. Çalışan hizmetinin günlüğü ne yaptığını söyler. Bellek araması için daha küçük bir model veya çalışan için daha fazla bellek yardımcı olur.",
+        "waits": "Bragnan'ın kendi isteğe bağlı işleri, sunucu birkaç dakika boyunca tekrar iyi duruma gelene kadar bekler: dizin oluşturma, içe aktarmalar, öğrenme ve benzerleri. İstekler, hatırlatıcılar ve otomasyonlar devam eder.",
+        "unknown": "Bragnan bu sunucunun ne kadar meşgul olduğunu okuyamadı. Sorunsuz olarak sayılmaz."
+      },
+      "given_up": {
+        "title": "Şimdilik vazgeçildi",
+        "ok": "Hiçbir şey: Bragnan'ın tekrar denediği her şey sonunda çalıştı.",
+        "warning": "{count, plural, one {Bragnan bunu birkaç kez denedi, sonra durdu, sunucuyu ve sorduğu hizmetleri rahatlatmak için. Siz sorduğunuzda veya yeni bir sürümle tekrar denenir.} other {Bragnan bunları birkaç kez denedi, sonra durdu, sunucuyu ve sorduğu hizmetleri rahatlatmak için. Siz sorduğunuzda veya yeni bir sürümle tekrar denenirler.}}",
+        "unknown": "Bragnan bunu kontrol edemedi. Sorunsuz olarak sayılmaz.",
+        "item": "{what}: {tries, plural, one {# deneme} other {# deneme}} {since} tarihinden beri.",
+        "kinds": {
+          "mail": "Bir posta kutusunu okuma",
+          "embed": "Birinin anısını dizine ekleme",
+          "python_runtime": "Uygulamalar için Python'u hazırlama",
+          "kit": "Bir bilim seti yükleme",
+          "other": "Başka bir şey"
+        }
       }
-    }
+    },
+    "engineSays": "Motorun yanıtladığı",
+    "leftRunning": "{count, plural, one {Korumalı alanın # programı hala sunucuda çalışıyor ve kapsayıcı motoru artık onu bilmiyor.} other {Korumalı alanın # programı hala sunucuda çalışıyor ve kapsayıcı motoru artık onları bilmiyor.}} Bunları kesin olarak kaldırmanın tek yolu sunucuyu yeniden başlatmaktır.",
+    "nextTry": "Bragnan {time} saatinde bir kez daha dener.",
+    "noNextTry": "Bragnan, kapsayıcı motoru değişmedikçe veya yeniden başlamadıkça kendi kendine tekrar denemez.",
+    "retry": "Şimdi tekrar deneyin",
+    "retryWorked": "Korumalı alanda programlar yeniden başlıyor.",
+    "retryFailed": "Korumalı alanda hala hiçbir şey başlamıyor.",
+    "retryAsked": "Bragnan birkaç dakika içinde tekrar dener."
   },
   "stats": {
     "period": "Dönem",

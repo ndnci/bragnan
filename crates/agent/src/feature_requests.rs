@@ -479,7 +479,7 @@ pub async fn turn_on(
     tx.commit().await.map_err(db_err)?;
     tracing::warn!(feature = feature.as_str(), "code sandbox feature turned on");
     if let Some(image) = feature.image() {
-        sandbox.want_image(image, true).await?;
+        sandbox.want_image(image, true, true).await?;
     }
     // Nothing else changed: the rest is settled when it does.
     let here = Here {

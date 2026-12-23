@@ -1133,9 +1133,16 @@ GVISOR_RELEASES=https://storage.googleapis.com/gvisor/releases
 GVISOR_DOCS=https://gvisor.dev/docs/user_guide/install/
 GVISOR_WHY="" # why it is not there, for the messages
 
-gvisor_packaged() {
-  have dpkg-query && [[ "$(dpkg-query -W -f '${Status}' runsc 2>/dev/null || true)" == *" installed" ]]
+# Its versions there are dates (20261222.0). Distributions package one of their own (0.0~20240729.0-7 in
+# Ubuntu 26.04), years older, which recent kernels break: it starts nothing and leaves a process behind each
+# time (ADR-0127). It never counts as installed.
+GVISOR_VERSION='^20[0-9]{6}\.'
+gvisor_version() { # of the installed package, empty without one
+  have dpkg-query || return 0
+  dpkg-query -W -f '${Status}|${Version}' runsc 2>/dev/null | sed -n 's/^.* installed|//p' || true
 }
+gvisor_packaged() { [[ "$(gvisor_version)" =~ $GVISOR_VERSION ]]; }
+gvisor_of_the_distribution() { [ -n "$(gvisor_version)" ] && ! gvisor_packaged; }
 # A source that does not work makes every later `apt update` of the server fail: ours goes, unless the
 # package came from it. A file somebody else wrote stays.
 gvisor_source_off() {
@@ -1150,7 +1157,7 @@ gvisor_fetch() { # url file: over IPv4 when the usual way fails
   else wget -4 -q --https-only -O "$2" "$1"; fi
 }
 gvisor_apt() {
-  local log="$TMP/gvisor.log"
+  local log="$TMP/gvisor.log" version
   gvisor_packaged && return 0
   gvisor_source_off || true
   have gpg || pkg_install gnupg >/dev/null 2>&1 || { GVISOR_WHY="the gnupg package could not be installed"; return 1; }
@@ -1162,10 +1169,16 @@ gvisor_apt() {
     # apt reads both as a user of its own, whatever the umask of this script.
     as_root chmod 644 "$GVISOR_KEY" "$GVISOR_LIST" || return 1
   fi
+  # A source that does not answer is an error here: apt says it in a warning and goes on, and "runsc" is
+  # then the distribution's. So is the version named, never the name alone.
   if as_root apt-get update -qq -o "Dir::Etc::sourcelist=$GVISOR_LIST" -o Dir::Etc::sourceparts=- \
-    -o APT::Get::List-Cleanup=0 >"$log" 2>&1 &&
-    as_root env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq runsc >>"$log" 2>&1; then
-    return 0
+    -o APT::Get::List-Cleanup=0 -o APT::Update::Error-Mode=any >"$log" 2>&1; then
+    version="$(apt-cache madison runsc 2>/dev/null | awk -F'|' '{ gsub(/ /, "", $2); if ($2 ~ /^20[0-9][0-9][0-9][0-9][0-9][0-9]\./) { print $2; exit } }' || true)"
+    if [ -z "$version" ]; then
+      echo "E: the source of gvisor.dev has no package for this system" >>"$log"
+    elif as_root env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq "runsc=$version" >>"$log" 2>&1; then
+      return 0
+    fi
   fi
   if grep -qE '403 +Forbidden.*\[IP: [0-9a-f]*:' "$log"; then
     GVISOR_WHY="Google, which hosts gVisor, refuses this server's IPv6 address (403 Forbidden)"
@@ -1194,15 +1207,43 @@ gvisor_archive() {
   fi
   as_root tar "$opt" -xf "$TMP/gvisor.$ext" -C /usr/local/bin || { GVISOR_WHY="its archive could not be unpacked"; return 1; }
 }
-install_gvisor() { # yes when Docker has it afterwards
-  gvisor_ready && return 0
+# Docker lists a runtime that starts nothing just the same: one container is really started, as the sandbox
+# starts them. Once: a refused one may leave a process behind.
+gvisor_proof() {
+  local said name="bragnan-gvisor-proof-$$" image
+  # The database's image is needed anyway; on a platform's server, where it is not known, a tiny one.
+  image="$(pg_image 2>/dev/null || true)"
+  image="${image:-busybox:stable}"
+  docker image inspect "$image" >/dev/null 2>&1 || docker pull -q "$image" >/dev/null 2>&1 ||
+    { GVISOR_WHY="the image to try it with ($image) could not be downloaded"; return 1; }
+  said="$(timeout 120 docker run --rm --name "$name" --runtime runsc --network none --cap-drop ALL \
+    --security-opt no-new-privileges --read-only --memory 256m --pids-limit 64 \
+    --entrypoint /bin/true "$image" 2>&1)" && return 0
+  docker rm -f "$name" >/dev/null 2>&1 || true
+  said="$(grep -v '^$' <<<"$said" | grep -vE "^(See|Run) 'docker " | tail -n 1 | cut -c1-400)"
+  GVISOR_WHY="Docker has it, but could not start a container with it: ${said:-no answer within two minutes}"
+  return 1
+}
+GVISOR_NEW=0 # 1 once this run installed it
+install_gvisor() { # yes when a container really starts with it
+  local again=0 question="Install gVisor (runsc) from gvisor.dev now? It gives each program its own kernel."
+  if gvisor_ready; then
+    [ "$DRY" = 0 ] || return 0
+    if gvisor_of_the_distribution; then
+      GVISOR_WHY="the one installed is the distribution's ($(gvisor_version)), too old for recent kernels"
+    else
+      gvisor_proof && return 0
+    fi
+    warn "gVisor has to be replaced: $GVISOR_WHY"
+    again=1 question="Replace it with the current gVisor (runsc) from gvisor.dev now?"
+  fi
   [ "$(uname -s)" = Linux ] || { GVISOR_WHY="it needs Linux"; return 1; }
   if [ "$DRY" = 1 ]; then
     info "would install gVisor (runsc) from gvisor.dev and register it with Docker"
     return 1
   fi
-  may_install "Install gVisor (runsc) from gvisor.dev now? It gives each program its own kernel." ||
-    { GVISOR_WHY="nobody said yes to installing it (--install-deps does)"; return 1; }
+  may_install "$question" ||
+    { GVISOR_WHY="${GVISOR_WHY:+$GVISOR_WHY; }nobody said yes to installing it (--install-deps does)"; return 1; }
   [ "$(id -u)" = 0 ] || have sudo || { GVISOR_WHY="installing it needs root"; return 1; }
   tmpdir
   if have apt-get && have dpkg && gvisor_apt; then
@@ -1211,18 +1252,27 @@ install_gvisor() { # yes when Docker has it afterwards
     [ -z "$GVISOR_WHY" ] || info "gVisor's package could not be installed ($GVISOR_WHY): trying its archive"
     gvisor_archive || return 1
     info "gVisor comes from its archive, which the system's updates do not renew"
+    if gvisor_of_the_distribution; then
+      as_root env DEBIAN_FRONTEND=noninteractive apt-get remove -y -qq runsc >/dev/null 2>&1 ||
+        warn "the distribution's own runsc package could not be removed: apt remove runsc"
+    fi
   fi
-  if ! gvisor_ready && rootless; then
+  if { [ "$again" = 1 ] || ! gvisor_ready; } && rootless; then
     GVISOR_WHY="it is installed; a Docker without root needs it registered by hand: docs/operations/sandbox.md, Docker without root"
     return 1
   fi
-  if ! gvisor_ready; then
+  # Registered again when it is replaced: the program may be in another folder.
+  if [ "$again" = 1 ] || ! gvisor_ready; then
     as_root /usr/local/bin/runsc install >/dev/null 2>&1 || as_root runsc install >/dev/null 2>&1 ||
       { GVISOR_WHY="it is installed, but could not be registered with Docker (runsc install)"; return 1; }
     if have systemctl; then as_root systemctl reload docker >/dev/null 2>&1 || true; fi
+    sleep 1
     for _ in 1 2 3 4 5 6 7 8 9 10; do gvisor_ready && break; sleep 1; done
   fi
   gvisor_ready || { GVISOR_WHY="it is installed, but Docker does not list it: restart Docker, then run this again"; return 1; }
+  GVISOR_WHY=""
+  gvisor_proof || return 1
+  GVISOR_NEW=1
 }
 gvisor_by_hand() { # what to do when the installer could not
   say "    To install it by hand: $GVISOR_DOCS"
@@ -1301,12 +1351,17 @@ sandbox() { # fresh: 1 on a first install, which may ask
     runtime=runsc
   elif [ "$runtime" = runc ]; then
     warn "gVisor is not installed: programs share this server's kernel, as chosen before (BRAGNAN_SANDBOX_RUNTIME=runc)"
+  elif has_profile sandbox && { [ "$runtime" = runsc ] || gvisor_ready; }; then
+    # Never without the isolation that was chosen: the sandbox stays off by itself, and Health says why.
+    runtime=runsc
+    warn "the code sandbox starts no program: $GVISOR_WHY"
+    say "    What to do: docs/operations/sandbox.md, When nothing starts"
   elif has_profile sandbox; then
     # An install from before gVisor was required: it keeps running, and says so.
     runtime=runc
     warn "gVisor is not installed, so programs keep sharing this server's kernel. Install it: $DIR/install.sh install --sandbox"
   else
-    warn "the code sandbox stays off, because gVisor is not installed: $GVISOR_WHY"
+    warn "the code sandbox stays off, because gVisor does not work here: $GVISOR_WHY"
     gvisor_by_hand "$DIR/install.sh component add sandbox --install-deps"
     return 0
   fi
@@ -1686,6 +1741,8 @@ reload_caddy() {
 bring_up() { # pull policy, seconds: yes when every service runs, and still does a moment later
   step "Starting Bragnan"
   dc up -d --quiet-pull --pull "$1" --remove-orphans || return 1
+  # A sandbox that turned itself off looks at the engine again when it starts: now that gVisor works.
+  if [ "$GVISOR_NEW" = 1 ] && has_profile sandbox; then dc restart sandbox >/dev/null 2>&1 || true; fi
   reload_caddy
   wait_healthy "$2" || { dc ps -a >&2 || true; return 1; }
   # A service without a health check (the worker) counts as running the instant it starts.
@@ -2362,14 +2419,12 @@ cmd_host() {
   step "The code sandbox on this server"
   if [ "$NO_GVISOR" = 1 ]; then
     warn "without gVisor (--no-gvisor), programs share this server's kernel"
-  elif gvisor_ready; then
-    ok "gVisor (runsc) is installed and registered with Docker"
   elif install_gvisor; then
-    ok "gVisor (runsc) installed and registered with Docker"
+    ok "gVisor (runsc) is installed, and a container really started with it"
   elif [ "$DRY" = 1 ]; then
     :
   else
-    warn "gVisor is not installed: $GVISOR_WHY"
+    warn "gVisor does not work here: $GVISOR_WHY"
     gvisor_by_hand "$SCRIPT_PATH host --sandbox --install-deps"
     die "the code sandbox needs gVisor (or --no-gvisor, which is weaker)"
   fi

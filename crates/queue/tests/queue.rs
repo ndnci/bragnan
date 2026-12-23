@@ -137,6 +137,12 @@ async fn expired_lease_is_recovered_and_old_worker_cannot_complete() {
     tokio::time::sleep(Duration::from_millis(20)).await;
     assert_eq!(queue.reap_expired().await.expect("reap"), 1);
     assert_eq!(status(&queue, job.id).await.0, "queued");
+    // It waits a minute: it may be what killed the worker.
+    sqlx::query("UPDATE jobs SET run_at = now() WHERE id = $1")
+        .bind(job.id)
+        .execute(queue.db().system())
+        .await
+        .expect("a minute later");
     let c = queue.claim("healthy", &q("l"), 1, 60_000).await.expect("claim");
     assert_eq!(c.len(), 1);
     assert!(
@@ -389,4 +395,89 @@ async fn one_person_never_takes_every_place() {
     .await;
     shutdown.cancel();
     run.await.expect("worker");
+}
+
+/// The worker that holds the job dies: its lease ends.
+async fn worker_dies(queue: &Queue, id: Uuid) {
+    sqlx::query("UPDATE jobs SET lease_expires_at = now() - interval '1 second' WHERE id = $1")
+        .bind(id)
+        .execute(queue.db().system())
+        .await
+        .expect("expire");
+    assert_eq!(queue.reap_expired().await.expect("reap"), 1);
+}
+
+#[tokio::test]
+async fn a_job_that_kills_its_worker_is_given_up_after_the_third() {
+    let queue = Queue::new(fresh_db().await);
+    // However many attempts it has.
+    let mut job = NewJob::new("q", "heavy", json!({}));
+    job.max_attempts = 50;
+    let id = queue.enqueue(job).await.expect("enqueue").id;
+    let mut waits = Vec::new();
+    for n in 1..=3 {
+        let claimed = queue.claim("w", &q("q"), 1, 60_000).await.expect("claim");
+        assert_eq!(claimed.len(), 1, "{n}");
+        worker_dies(&queue, id).await;
+        let wait: f64 =
+            sqlx::query_scalar("SELECT extract(epoch FROM run_at - now())::float8 FROM jobs WHERE id = $1")
+                .bind(id)
+                .fetch_one(queue.db().system())
+                .await
+                .expect("wait");
+        waits.push(wait.round());
+        // The next worker does not get it at once: it would die at once.
+        assert!(
+            queue
+                .claim("w", &q("q"), 1, 60_000)
+                .await
+                .expect("claim")
+                .is_empty()
+        );
+        sqlx::query("UPDATE jobs SET run_at = now() WHERE id = $1")
+            .bind(id)
+            .execute(queue.db().system())
+            .await
+            .expect("later");
+    }
+    assert!(waits[0] >= 55.0 && waits[1] >= 235.0, "{waits:?}");
+    assert_eq!(status(&queue, id).await.0, "dead");
+    // Somebody who asks for it again gives it a new chance.
+    assert!(queue.retry_dead(id).await.expect("retry"));
+    assert_eq!(
+        queue.claim("w", &q("q"), 1, 60_000).await.expect("claim").len(),
+        1
+    );
+}
+
+#[tokio::test]
+async fn optional_work_waits_while_the_server_suffers() {
+    let queue = Queue::new(fresh_db().await);
+    let optional = bragnan_queue::OPTIONAL_KINDS[0];
+    for kind in [optional, "agent.run"] {
+        queue
+            .enqueue(NewJob::new("q", kind, json!({})))
+            .await
+            .expect("enqueue");
+    }
+    let strain = "INSERT INTO host_strain (cause, load, cores, memory_free) VALUES ('load', 320, 4, 40)";
+    sqlx::query(strain)
+        .execute(queue.db().system())
+        .await
+        .expect("strain");
+    let claimed = queue.claim("w", &q("q"), 10, 60_000).await.expect("claim");
+    assert_eq!(
+        claimed.iter().map(|j| j.kind.as_str()).collect::<Vec<_>>(),
+        ["agent.run"]
+    );
+    // A worker that no longer says anything holds nothing back.
+    sqlx::query("UPDATE host_strain SET seen_at = now() - interval '4 minutes'")
+        .execute(queue.db().system())
+        .await
+        .expect("old");
+    let claimed = queue.claim("w", &q("q"), 10, 60_000).await.expect("claim");
+    assert_eq!(
+        claimed.iter().map(|j| j.kind.as_str()).collect::<Vec<_>>(),
+        [optional]
+    );
 }

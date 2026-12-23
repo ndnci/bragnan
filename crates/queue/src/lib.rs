@@ -20,6 +20,28 @@ use serde_json::Value;
 use time::OffsetDateTime;
 use uuid::Uuid;
 
+/// How many workers may die while they run a job before it is given up: it may be what kills them.
+const MAX_LOST: i32 = 3;
+
+/// Work that nobody waits for: it stays in the queue while the server suffers (ADR-0127), and goes on
+/// where it was. What people asked for, their reminders and their automations always run.
+pub const OPTIONAL_KINDS: &[&str] = &[
+    "agent_import.digest",
+    "apps.python_runtime",
+    "files.migrate",
+    "learning.reflect",
+    "learning.review",
+    "learning.review_one",
+    "memory.embed",
+    "memory.sweep",
+    "sandbox.build_image",
+    "training.step",
+    "updates.check",
+    "vault.rewrap",
+    "vault.sources_sync",
+    "workshop.removals",
+];
+
 #[derive(Debug, Clone)]
 pub struct NewJob {
     pub tenant_id: Option<Uuid>,
@@ -203,6 +225,9 @@ impl Queue {
                  WHERE id IN (
                      SELECT id FROM jobs
                      WHERE status = 'queued' AND run_at <= now() AND queue = ANY($2)
+                       -- The server suffers: what nobody waits for waits (ADR-0127).
+                       AND (kind <> ALL($6) OR NOT EXISTS (
+                           SELECT 1 FROM host_strain WHERE seen_at > now() - interval '3 minutes'))
                        AND ($5::bigint IS NULL OR $5 > (
                            SELECT count(*) FROM jobs r
                            WHERE r.status = 'running' AND r.queue = jobs.queue
@@ -219,6 +244,7 @@ impl Queue {
         .bind(limit)
         .bind(lease_ms)
         .bind(per_person)
+        .bind(OPTIONAL_KINDS)
         .fetch_all(self.db.system())
         .await
         .map_err(db_err)
@@ -331,12 +357,16 @@ impl Queue {
     pub async fn reap_expired(&self) -> Result<u64, Error> {
         let res = sqlx::query(
             "UPDATE jobs SET
-                status = CASE WHEN attempts >= max_attempts THEN 'dead'::job_status ELSE 'queued'::job_status END,
-                finished_at = CASE WHEN attempts >= max_attempts THEN now() ELSE NULL END,
+                status = CASE WHEN attempts >= max_attempts OR lost + 1 >= $1
+                              THEN 'dead'::job_status ELSE 'queued'::job_status END,
+                finished_at = CASE WHEN attempts >= max_attempts OR lost + 1 >= $1 THEN now() ELSE NULL END,
+                run_at = now() + interval '1 minute' * power(4, least(lost, 6)),
+                lost = lost + 1,
                 last_error = 'lease expired (worker stopped or crashed)',
                 locked_by = NULL, lease_expires_at = NULL, updated_at = now()
              WHERE status = 'running' AND lease_expires_at < now()",
         )
+        .bind(MAX_LOST)
         .execute(self.db.system())
         .await
         .map_err(db_err)?;
@@ -359,7 +389,7 @@ impl Queue {
     /// Re-queues a dead-lettered job for one more attempt (operator action).
     pub async fn retry_dead(&self, id: Uuid) -> Result<bool, Error> {
         let res = sqlx::query(
-            "UPDATE jobs SET status = 'queued', max_attempts = attempts + 1, run_at = now(), finished_at = NULL,
+            "UPDATE jobs SET status = 'queued', max_attempts = attempts + 1, lost = 0, run_at = now(), finished_at = NULL,
                     updated_at = now()
              WHERE id = $1 AND status = 'dead'",
         )
