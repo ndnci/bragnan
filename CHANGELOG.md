@@ -6,6 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.8.2 — 2026-12-23
+
 ### Your server
 - **Bragnan no longer wears out the server it runs on.** With an old gVisor, such as the one in Ubuntu's packages, each program of the
   code sandbox failed to start and left a process behind, and Bragnan tried again without end, until the server stopped answering.
