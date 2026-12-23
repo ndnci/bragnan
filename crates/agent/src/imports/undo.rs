@@ -35,8 +35,9 @@ pub async fn start(x: &Imports, scope: Scope, id: Uuid) -> Result<AgentImport, E
     .map_err(db_err)?
     .ok_or_else(Error::not_found)?;
     if !matches!(status.as_str(), "done" | "failed") || !any {
-        return Err(Error::new(
-            ErrorKind::Conflict,
+        return Err(Error::conflict(
+            "import",
+            "nothing_to_undo",
             "This import brought nothing that can be taken away.",
         ));
     }

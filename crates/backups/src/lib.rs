@@ -144,6 +144,7 @@ pub struct Restore {
     /// What it did, by table of the database.
     #[schema(value_type = std::collections::HashMap<String, Change>)]
     pub report: BTreeMap<String, Change>,
+    /// Why it failed, as a code. Nothing was changed.
     pub error: Option<String>,
     #[serde(with = "time::serde::rfc3339")]
     pub created_at: OffsetDateTime,
@@ -263,11 +264,16 @@ pub async fn ask(x: &Backups, scope: Scope) -> Result<Backup, Error> {
     .await
     .map_err(db_err)?;
     if under_way {
-        return Err(Error::new(ErrorKind::Conflict, "A backup is already being made."));
+        return Err(Error::conflict(
+            "backup",
+            "backup_under_way",
+            "A backup is already being made.",
+        ));
     }
     if kept >= ASKED {
-        return Err(Error::new(
-            ErrorKind::Conflict,
+        return Err(Error::conflict(
+            "backup",
+            "too_many_backups",
             "You keep as many backups as this instance allows: delete one first.",
         ));
     }
@@ -317,7 +323,11 @@ pub async fn delete(x: &Backups, scope: Scope, id: Uuid) -> Result<(), Error> {
     .await
     .map_err(db_err)?;
     if used {
-        return Err(Error::new(ErrorKind::Conflict, "This backup is being used now."));
+        return Err(Error::conflict(
+            "backup",
+            "backup_in_use",
+            "This backup is being used now.",
+        ));
     }
     forget(&mut tx, id).await?;
     audit(&mut tx, entry(scope, "backups.delete", id)).await?;
@@ -476,14 +486,16 @@ pub(crate) async fn nothing_under_way(tx: &mut Tx, scope: Scope) -> Result<(), E
     .await
     .map_err(db_err)?;
     if imports {
-        return Err(Error::new(
-            ErrorKind::Conflict,
+        return Err(Error::conflict(
+            "import",
+            "import_under_way",
             "An import is under way: wait until it ends.",
         ));
     }
     if runs {
-        return Err(Error::new(
-            ErrorKind::Conflict,
+        return Err(Error::conflict(
+            "runs",
+            "request_under_way",
             "Bragnan is working for you: wait until it ends, or stop it.",
         ));
     }
@@ -505,8 +517,9 @@ pub async fn going_back(tx: &mut Tx, scope: Scope) -> Result<bool, Error> {
 /// Refuses what would write while the member goes back to a backup.
 pub async fn not_going_back(tx: &mut Tx, scope: Scope) -> Result<(), Error> {
     if going_back(tx, scope).await? {
-        return Err(Error::new(
-            ErrorKind::Conflict,
+        return Err(Error::conflict(
+            "backup",
+            "going_back",
             "You are going back to a backup: wait until it ends.",
         ));
     }
@@ -518,7 +531,11 @@ pub async fn go_back(x: &Backups, scope: Scope, id: Uuid) -> Result<Restore, Err
     let mut tx = x.db.scoped(scope).await?;
     let backup = get(&mut tx, id).await?;
     if backup.status != "ready" {
-        return Err(Error::new(ErrorKind::Conflict, "This backup is not ready."));
+        return Err(Error::conflict(
+            "backup",
+            "backup_not_ready",
+            "This backup is not ready.",
+        ));
     }
     nothing_under_way(&mut tx, scope).await?;
     let restore = Uuid::now_v7();
@@ -535,8 +552,9 @@ pub async fn go_back(x: &Backups, scope: Scope, id: Uuid) -> Result<Restore, Err
     .await
     .map_err(db_err)?;
     if one.rows_affected() == 0 {
-        return Err(Error::new(
-            ErrorKind::Conflict,
+        return Err(Error::conflict(
+            "backup",
+            "going_back",
             "You are already going back to a backup.",
         ));
     }
@@ -675,7 +693,7 @@ impl Handler for Restorer {
                      WHERE id = $1",
                 )
                 .bind(id)
-                .bind(&e.message)
+                .bind(e.fields.first().map_or("failed", |f| f.code.as_str()))
                 .execute(&mut *tx)
                 .await
                 .map_err(db_err)?;

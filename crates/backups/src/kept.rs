@@ -4,7 +4,7 @@
 use std::io::{BufReader, BufWriter, Read, Write};
 use std::path::PathBuf;
 
-use bragnan_core::error::{Error, ErrorKind};
+use bragnan_core::error::Error;
 use bragnan_db::{Scope, db_err, sqlx};
 use bragnan_storage::Staged;
 use bragnan_vault::crypto::Sealed;
@@ -173,7 +173,7 @@ pub(crate) async fn open(x: &Backups, scope: Scope, id: Uuid) -> Result<Opened, 
         .map_err(db_err)?
     };
     let (backend, object, version, wrapped_dek, ciphertext) =
-        kept.ok_or_else(|| Error::new(ErrorKind::Conflict, "The file of this backup is gone."))?;
+        kept.ok_or_else(|| Error::conflict("backup", "backup_gone", "The file of this backup is gone."))?;
     let sealed = Sealed {
         key_version: version as u32,
         wrapped_dek,

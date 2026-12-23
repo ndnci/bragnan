@@ -154,8 +154,9 @@ async fn bring(x: &Imports, scope: Scope, id: Uuid, to: &Path) -> Result<(), Err
         .map_err(db_err)?
     };
     let Some((backend, object, version, wrapped_dek, ciphertext)) = kept else {
-        return Err(Error::new(
-            ErrorKind::Conflict,
+        return Err(Error::conflict(
+            "archive",
+            "upload_again",
             "The archive's files are gone: upload it again.",
         ));
     };
@@ -363,8 +364,9 @@ pub async fn start(
 ) -> Result<AgentImport, Error> {
     let mut tx = x.db.scoped(scope).await?;
     if bragnan_memory::store::private_mode(&mut tx).await? {
-        return Err(Error::new(
-            ErrorKind::Conflict,
+        return Err(Error::conflict(
+            "memory",
+            "remembers_nothing",
             "“Remember nothing for now” is on in Memory. Turn it off to import.",
         ));
     }
@@ -385,8 +387,9 @@ pub async fn start(
         _ => false,
     };
     if !kept || !waits {
-        return Err(Error::new(
-            ErrorKind::Conflict,
+        return Err(Error::conflict(
+            "archive",
+            "upload_again",
             "This import is no longer waiting: upload the archive again.",
         ));
     }

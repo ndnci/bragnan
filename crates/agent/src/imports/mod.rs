@@ -521,8 +521,9 @@ pub async fn cancel(x: &Imports, scope: Scope, id: Uuid) -> Result<AgentImport, 
     let mut tx = x.db.scoped(scope).await?;
     let current = get(&mut tx, id).await?;
     if current.status != "previewed" {
-        return Err(Error::new(
-            ErrorKind::Conflict,
+        return Err(Error::conflict(
+            "import",
+            "import_not_waiting",
             "This import is no longer waiting.",
         ));
     }
@@ -1498,8 +1499,9 @@ pub async fn forget_archive(x: &Imports, scope: Scope, id: Uuid) -> Result<Agent
     let mut tx = x.db.scoped(scope).await?;
     let current = get(&mut tx, id).await?;
     if matches!(current.status.as_str(), "previewed" | "running" | "undoing") {
-        return Err(Error::new(
-            ErrorKind::Conflict,
+        return Err(Error::conflict(
+            "archive",
+            "archive_needed",
             "This import still needs its archive.",
         ));
     }

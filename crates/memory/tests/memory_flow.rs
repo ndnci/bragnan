@@ -1358,6 +1358,7 @@ async fn what_was_filed_by_hand_teaches_where_the_next_ones_go() {
     assert_eq!(left.len(), 1);
     assert_eq!(left[0].context_id, both);
     assert_eq!(corrections::forget(&mut tx, None).await.unwrap(), 1);
+}
 
 /// What a reading taught is taken back: what it had replaced counts again, and a later correction stays.
 #[tokio::test]

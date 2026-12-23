@@ -117,8 +117,9 @@ fn seal_row(x: &Backups, scope: Scope, purpose: &str, r: &mut Map<String, Value>
 }
 
 fn damaged() -> Error {
-    Error::new(
-        ErrorKind::Internal,
+    Error::conflict(
+        "backup",
+        "damaged_backup",
         "This backup is damaged. Nothing was changed.",
     )
 }
@@ -151,8 +152,9 @@ async fn bring(x: &Backups, scope: Scope, id: Uuid, c: &mut Conn) -> Result<Head
                 if head.is_none() {
                     let h: Head = serde_json::from_str(&line).map_err(Error::internal)?;
                     if h.form > FORM {
-                        return Err(Error::new(
-                            ErrorKind::Conflict,
+                        return Err(Error::conflict(
+                            "backup",
+                            "backup_too_new",
                             "This backup was made by a later version of Bragnan: update first.",
                         ));
                     }
