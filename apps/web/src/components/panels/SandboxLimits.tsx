@@ -12,6 +12,7 @@ import {
   useSaveInstanceSetting,
 } from "@/lib/api";
 import { FIELD_NEEDS, kindOf, LIMIT_GROUPS, tooMuch } from "@/lib/sandboxLimits";
+import { SubmitButton } from "../Explain";
 import { useSizes } from "./localModels/Rating";
 import { useNotify } from "./ui";
 
@@ -42,6 +43,7 @@ function Form({
 }) {
   const t = useTranslations("settings.sandbox.limits");
   const names = useTranslations("options.units");
+  const common = useTranslations("common");
   const format = useFormatter();
   const { bytes } = useSizes();
   const notify = useNotify();
@@ -153,9 +155,14 @@ function Form({
         </fieldset>
       ))}
       <div className="flex flex-wrap gap-2">
-        <Button type="submit" size="xs" loading={saving} disabled={changed.length === 0} data-reason-shown>
+        <SubmitButton
+          size="xs"
+          loading={saving}
+          disabled={changed.length === 0}
+          reason={common("nothingChanged")}
+        >
           {t("save")}
-        </Button>
+        </SubmitButton>
         {chosen && (
           <Button
             size="xs"
