@@ -511,6 +511,7 @@ use crate::{error, routes};
         routes::files::upload,
         routes::clips::create,
         routes::files::content,
+        routes::files::picture,
         routes::files::sign_url,
         routes::files::signed,
         routes::files::list_links,

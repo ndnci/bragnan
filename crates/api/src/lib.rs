@@ -915,6 +915,7 @@ pub fn router(state: AppState) -> Router {
                 .delete(routes::files::trash),
         )
         .route("/files/{id}/content", get(routes::files::content))
+        .route("/files/{id}/picture", get(routes::files::picture))
         .route("/files/{id}/url", post(routes::files::sign_url))
         .route(
             "/files/{id}/favorite",
