@@ -222,6 +222,10 @@ fn claude_message(turns: &mut Turns, written: &mut Written, m: &Value) {
         && let Some(t) = word(m, "text")
     {
         turns.agent(t, when, word(m, "model"));
+        texts.push(t);
+    }
+    if texts.iter().any(|t| !t.trim().is_empty()) {
+        turns.answer_over();
     }
 }
 
@@ -656,6 +660,7 @@ mod tests {
             .collect();
         assert_eq!(made.last(), Some(&("My page.html", &b"<h1>Two</h1>"[..])));
         assert_eq!(c.messages[1].extra.steps.len(), 2);
+        assert_eq!(c.messages[1].extra.thinking.as_deref(), Some("A short one"));
     }
 
     /// Google says nothing of its conversations: questions close to each other make one.
