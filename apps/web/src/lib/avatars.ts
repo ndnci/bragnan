@@ -18,6 +18,16 @@ export function drawnSrc(id: DrawnId): string {
   return `${base}/avatars/${id}.svg`;
 }
 
+/**
+ * Whether a person is shown by their initials: they have neither a picture nor a drawn avatar.
+ * A button that shows them alone says them in its name (`Header`).
+ */
+export function showsInitials(
+  avatar: { drawn?: string | null; picture_url?: string | null } | null | undefined,
+) {
+  return !avatar?.picture_url && !isDrawn(avatar?.drawn);
+}
+
 /** The first letters of the first and last words of a name: "Ada Lovelace" gives "AL". */
 export function initials(name: string): string {
   const words = name.trim().split(/\s+/).filter(Boolean);

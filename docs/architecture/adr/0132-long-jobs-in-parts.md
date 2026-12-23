@@ -21,6 +21,9 @@ needs the `bragnan` command, built with `cargo run -p bragnan-cli`; the tests ar
 
 The static demo spends 14 of its minutes on 122 tests, two at a time on the four processors of a runner.
 
+The end-to-end story is the longest job of all: 24 to 25 minutes, of which 16 are its 93 stories, told one after the
+other on one instance. A full run and every pull request that changes the story wait for it.
+
 ## Decision
 
 - **The Rust tests job no longer builds the `bragnan` command.** It builds the WebAssembly modules of the example apps
@@ -35,6 +38,15 @@ The static demo spends 14 of its minutes on 122 tests, two at a time on the four
   the dependencies get the same features in both, nothing is compiled twice, and one cache serves both. Asking for a
   crate alone (`-p`) would bring the two builds of tokio back.
 - **The static demo runs in two halves**, with Playwright's `--shard`. Its tests do not depend on one another.
+- **CI tells the end-to-end story in three parts, on three runners**, each on an instance of its own. `E2E_PART`
+  chooses the part; without it `scripts/e2e.sh` tells the whole story, as on a workstation before. The story's file
+  is not cut: a part is what lies between two stories named in `apps/web/e2e/parts.ts`, so a new story belongs to
+  the part it is written in. Four stories begin every part (the administrator, the setup assistant, the tour, a
+  model), and four run elsewhere than where they are written, each named there with what it leaves for a later one.
+- **What a check needs is in its own story, not in what another one left.** The first run in parts failed, rightly:
+  the account button shows the initials of somebody without a picture, and its name did not hold them (WCAG 2.5.3).
+  The whole story gave the person a drawn avatar before its accessibility check, and never asked. The button is
+  repaired, and the question is now asked in the story every part begins with, before any avatar.
 
 ## Considered
 
@@ -46,7 +58,40 @@ The static demo spends 14 of its minutes on 122 tests, two at a time on the four
 - **`test-util` for every build of tokio**, so that the command and the tests share one. The programs that are
   published would carry a feature made for tests.
 
+- **Two parts of the end-to-end story.** The third part is what brings the story under the installer's 20 to 22
+  minutes with room to spare; with two parts cut where the three are, the longer one would take about as long as the
+  installer.
+- **One job that builds the programs for the three parts.** What a part prepares (5 to 6 minutes of compiling, 1 of
+  building the web app) would be done once, but several gigabytes would go from one runner to three, and a part could
+  no longer be told with the one script a workstation runs.
+
+## Measured
+
+On the pull requests that made the change, each job on a runner of its own:
+
+| Job | Before | After | Runner minutes, before and after |
+|---|---|---|---|
+| Rust tests | 18.4 min | 10.0 and 7.8 min | 18.4, then 17.8 |
+| Static demo | 15.8 min | 9.9 and 6.9 min | 15.8, then 16.8 |
+| End-to-end story | 24 to 25 min | 12.6 to 15.9 min each | 25, then 41 to 47 |
+
+A part of the end-to-end story prepares its instance for 9 to 10 minutes before it tells 5 to 6 minutes of stories:
+that is why three parts cost 20 runner minutes more than one, and why a fourth would gain little.
+
+A full run still waits for the installer, 20 to 22 minutes: the end-to-end story is no longer what it waits for.
+
 ## Consequences
+
+- **Parts cost runners, and the repository has 20 at a time** (GitHub's limit for a free organization; 60 with the
+  Team plan). On 2026-12-23, with three sessions of agents at work, 517 runs used 10,400 runner minutes; in 15 of 59 CI
+  runs a job waited more than 5 minutes for a runner, in 10 more than 10 minutes. What ADR-0131 leaves to the merge
+  saves 26 runner minutes on average for each run of a maintainer's pull request; the three parts of the end-to-end story
+  take back 20 in each run that tells it. If jobs wait for runners more often than people wait for a long job, the
+  parts of the story are the first thing to take back: `PARTS` and the starts in `apps/web/e2e/parts.ts`, and the
+  matrix of the job.
+- Stories of the end-to-end story meet what the stories of their own part left, no longer those of every story
+  before them. The third part keeps its files on the disk, not in the bucket the second part moves them to; the
+  second and third parts run without the search model and the prices that the first one sets.
 
 - A test program still runs alone on its runner, with its tests side by side, as on a workstation: what changes is
   which runner.

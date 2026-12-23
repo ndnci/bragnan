@@ -210,6 +210,14 @@ test("presence screen: sphere, status, composer, guide", async () => {
   await page.reload();
   await expect(page.getByRole("textbox", { name: "Message Bragnan" })).toBeVisible();
   await expect(page.getByTestId("guide")).toHaveCount(0);
+  // Nobody chose an avatar yet: the account button shows initials, and its name holds what it shows
+  // (WCAG 2.5.3). Asked here, before the story of avatars gives a picture and the question goes away.
+  const account = page.getByRole("button", { name: /^Account menu for / });
+  await expect(account.locator('[data-avatar="initials"]')).toBeVisible();
+  const engine = (await still()).include('[data-guide="avatar"]');
+  const named = await engine.withRules(["label-content-name-mismatch"]).analyze();
+  expect(named.violations.map((v) => v.id)).toEqual([]);
+  expect(named.passes.map((v) => v.id)).toEqual(["label-content-name-mismatch"]);
 });
 
 test("orbital menu: every place, first at 6 o'clock, keyboard, Escape, and where a click closes it", async () => {
