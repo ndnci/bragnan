@@ -1368,8 +1368,6 @@
       "token_url": "输入提供令牌的地址。",
       "not_the_login_site": "使用登录信息所属的网站（或其子域名）。",
       "unsafe_archive": "此存档无法安全打开（路径超出范围或已损坏）。",
-      "not_an_archive": "请选择 zip 或 tar.gz 存档。",
-      "not_from_an_agent": "此存档并非来自 OpenClaw、Hermes Agent、Claude Code 或 ChatGPT 导出。",
       "invalid_card_number": "这不是有效的卡号。",
       "invalid_expiry": "请将有效期写成 MM/YY 格式。",
       "invalid_cvc": "安全码有 3 或 4 位数字。",
@@ -7291,9 +7289,6 @@
   },
   "agentImports": {
     "title": "从其他助手导入",
-    "intro": "从OpenClaw、Hermes Agent、Claude Code或ChatGPT导入您的指令、记忆、技能、对话和密钥。导入前您将看到所有内容。",
-    "sources": "停止助手，然后上传其文件夹（~/.openclaw、~/.hermes 或 ~/.claude）的 zip 或 tar.gz 文件，或 ChatGPT 发送给您的数据导出文件。您导入的存档将被加密保存，直到您删除它：过程中不会丢失任何内容。",
-    "choose": "选择存档",
     "uploading": "正在上传存档",
     "reading": "正在读取存档…",
     "history": "您的导入记录",

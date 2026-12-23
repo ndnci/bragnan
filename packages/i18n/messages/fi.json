@@ -1368,8 +1368,6 @@
       "token_url": "Anna osoite, joka antaa tunnuksia.",
       "not_the_login_site": "Käytä kirjautumisen omaa sivustoa (tai sen aliverkkotunnusta).",
       "unsafe_archive": "Tätä arkistoa ei voi avata turvallisesti (polut sen ulkopuolella tai se on vaurioitunut).",
-      "not_an_archive": "Valitse zip- tai tar.gz-arkisto.",
-      "not_from_an_agent": "Tämä arkisto ei ole peräisin OpenClaw'sta, Hermes Agentista, Claude Codesta tai ChatGPT-viennistä.",
       "invalid_card_number": "Tämä ei ole kelvollinen korttinumero.",
       "invalid_expiry": "Kirjoita voimassaolopäivä muodossa KK/VV.",
       "invalid_cvc": "Turvakoodissa on 3 tai 4 numeroa.",
@@ -7291,9 +7289,6 @@
   },
   "agentImports": {
     "title": "Tuo toisesta avustajasta",
-    "intro": "Tuo ohjeesi, muistisi, taitosi, keskustelusi ja avaimesi OpenClawista, Hermes Agentista, Claude Codesta tai ChatGPT:stä. Näet kaiken ennen kuin mitään tuodaan.",
-    "sources": "Pysäytä avustaja ja lähetä sitten zip- tai tar.gz-tiedosto sen kansiosta (~/.openclaw, ~/.hermes tai ~/.claude) tai ChatGPT:n sinulle lähettämä tietojen vienti. Tuomasi arkisto säilytetään salattuna, kunnes poistat sen: mitään ei voi kadota matkalla.",
-    "choose": "Valitse arkisto",
     "uploading": "Ladataan arkistoa",
     "reading": "Luetaan arkistoa…",
     "history": "Tuontisi",

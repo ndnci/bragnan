@@ -1368,8 +1368,6 @@
       "token_url": "Token verən ünvanı daxil edin.",
       "not_the_login_site": "Girişin öz saytından (və ya onun alt domenindən) istifadə edin.",
       "unsafe_archive": "Bu arxiv təhlükəsiz açıla bilmir (ondan kənar yollar və ya zədələnmiş).",
-      "not_an_archive": "Zip və ya tar.gz arxivi seçin.",
-      "not_from_an_agent": "Bu arxiv OpenClaw, Hermes Agent, Claude Code və ya ChatGPT ixracından deyil.",
       "invalid_card_number": "Bu etibarlı kart nömrəsi deyil.",
       "invalid_expiry": "Son istifadə tarixini AA/YY formatında yazın.",
       "invalid_cvc": "Təhlükəsizlik kodu 3 və ya 4 rəqəmdən ibarətdir.",
@@ -7291,9 +7289,6 @@
   },
   "agentImports": {
     "title": "Başqa köməkçidən idxal",
-    "intro": "OpenClaw, Hermes Agent, Claude Code və ya ChatGPT-dən təlimatlarınızı, yaddaşınızı, bacarıqlarınızı, söhbətlərinizi və açarlarınızı gətirin. Heç nə idxal olunmazdan əvvəl hər şeyi görürsünüz.",
-    "sources": "Köməkçini dayandırın, sonra onun qovluğunun (~/.openclaw, ~/.hermes və ya ~/.claude) zip və ya tar.gz faylını və ya ChatGPT-nin sizə göndərdiyi məlumat ixracını yükləyin. İdxal etdiyiniz arxiv silənə qədər şifrələnmiş şəkildə saxlanılır: heç nə itirilə bilməz.",
-    "choose": "Arxiv seçin",
     "uploading": "Arxiv yüklənir",
     "reading": "Arxiv oxunur…",
     "history": "İdxallarınız",

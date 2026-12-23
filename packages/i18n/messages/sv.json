@@ -1368,8 +1368,6 @@
       "token_url": "Ange adressen som ger tokens.",
       "not_the_login_site": "Använd inloggningens egen webbplats (eller en underdomän till den).",
       "unsafe_archive": "Detta arkiv kan inte öppnas på ett säkert sätt (sökvägar utanför det, eller skadat).",
-      "not_an_archive": "Välj ett zip- eller tar.gz-arkiv.",
-      "not_from_an_agent": "Det här arkivet kommer inte från OpenClaw, Hermes Agent, Claude Code eller en ChatGPT-export.",
       "invalid_card_number": "Det här är inte ett giltigt kortnummer.",
       "invalid_expiry": "Skriv utgångsdatum som MM/ÅÅ.",
       "invalid_cvc": "Säkerhetskoden har 3 eller 4 siffror.",
@@ -7291,9 +7289,6 @@
   },
   "agentImports": {
     "title": "Importera från en annan assistent",
-    "intro": "Ta med dina instruktioner, minne, färdigheter, konversationer och nycklar från OpenClaw, Hermes Agent, Claude Code eller ChatGPT. Du ser allt innan något importeras.",
-    "sources": "Stoppa assistenten, ladda sedan upp en zip eller tar.gz av dess mapp (~/.openclaw, ~/.hermes eller ~/.claude), eller dataexporten som ChatGPT skickar till dig. Arkivet du importerar sparas, krypterat, tills du tar bort det: ingenting kan gå förlorat på vägen.",
-    "choose": "Välj ett arkiv",
     "uploading": "Laddar upp arkivet",
     "reading": "Läser arkivet…",
     "history": "Dina importer",

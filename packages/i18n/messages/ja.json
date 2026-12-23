@@ -1368,8 +1368,6 @@
       "token_url": "トークンを発行するアドレスを入力してください。",
       "not_the_login_site": "ログインのサイト（またはそのサブドメイン）を使用してください。",
       "unsafe_archive": "このアーカイブは安全に開けません（外部パスまたは破損）。",
-      "not_an_archive": "zipまたはtar.gzアーカイブを選択してください。",
-      "not_from_an_agent": "このアーカイブはOpenClaw、Hermes Agent、Claude Code、またはChatGPTのエクスポートからのものではありません。",
       "invalid_card_number": "これは有効なカード番号ではありません。",
       "invalid_expiry": "有効期限はMM/YYの形式で入力してください。",
       "invalid_cvc": "セキュリティコードは3桁または4桁です。",
@@ -7291,9 +7289,6 @@
   },
   "agentImports": {
     "title": "別のアシスタントからインポート",
-    "intro": "OpenClaw、Hermes Agent、Claude Code、ChatGPTから、指示、記憶、スキル、会話、キーを移行します。インポート前にすべてを確認できます。",
-    "sources": "アシスタントを停止し、そのフォルダ（~/.openclaw、~/.hermes、~/.claude）のzipまたはtar.gz、またはChatGPTが送信するデータエクスポートをアップロードしてください。インポートしたアーカイブは、削除するまで暗号化されて保持されます。途中で失われるものはありません。",
-    "choose": "アーカイブを選択",
     "uploading": "アーカイブをアップロード中",
     "reading": "アーカイブを読み取り中…",
     "history": "インポート履歴",

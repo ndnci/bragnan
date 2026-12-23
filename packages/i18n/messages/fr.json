@@ -1368,8 +1368,6 @@
       "token_url": "Saisissez l'adresse qui fournit les jetons.",
       "not_the_login_site": "Utilisez le site de l’identifiant (ou un de ses sous-domaines).",
       "unsafe_archive": "Cette archive ne peut pas être ouverte sans risque : elle est endommagée, ou des chemins en sortent.",
-      "not_an_archive": "Choisissez une archive zip ou tar.gz.",
-      "not_from_an_agent": "Cette archive ne vient ni d'OpenClaw, ni de Hermes Agent, ni de Claude Code, ni d'un export ChatGPT.",
       "invalid_card_number": "Ce n’est pas un numéro de carte valide.",
       "invalid_expiry": "Écrivez l’expiration au format MM/AA.",
       "invalid_cvc": "Le code de sécurité a 3 ou 4 chiffres.",
@@ -7291,9 +7289,6 @@
   },
   "agentImports": {
     "title": "Importer depuis un autre assistant",
-    "intro": "Récupérez vos instructions, votre mémoire, vos skills, vos conversations et vos clés depuis OpenClaw, Hermes Agent, Claude Code ou ChatGPT. Vous voyez tout avant que rien ne soit importé.",
-    "sources": "Arrêtez l’assistant, puis envoyez ici un zip ou un tar.gz de son dossier (~/.openclaw, ~/.hermes ou ~/.claude), ou l’export de données que ChatGPT vous donne. L’archive que vous importez est conservée, chiffrée, jusqu’à ce que vous la supprimiez : rien ne peut se perdre en chemin.",
-    "choose": "Choisir une archive",
     "uploading": "Envoi de l'archive",
     "reading": "Lecture de l'archive…",
     "history": "Vos imports",

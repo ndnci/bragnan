@@ -1368,8 +1368,6 @@
       "token_url": "토큰을 제공하는 주소를 입력하세요.",
       "not_the_login_site": "로그인의 자체 사이트(또는 그 하위 도메인)를 사용하세요.",
       "unsafe_archive": "이 아카이브는 안전하게 열 수 없습니다(경로가 외부에 있거나 손상됨).",
-      "not_an_archive": "zip 또는 tar.gz 아카이브를 선택하세요.",
-      "not_from_an_agent": "이 아카이브는 OpenClaw, Hermes Agent, Claude Code 또는 ChatGPT 내보내기에서 가져온 것이 아닙니다.",
       "invalid_card_number": "유효한 카드 번호가 아닙니다.",
       "invalid_expiry": "만료일을 MM/YY 형식으로 입력하세요.",
       "invalid_cvc": "보안 코드는 3자리 또는 4자리 숫자입니다.",
@@ -7291,9 +7289,6 @@
   },
   "agentImports": {
     "title": "다른 어시스턴트에서 가져오기",
-    "intro": "OpenClaw, Hermes Agent, Claude Code 또는 ChatGPT에서 지침, 메모리, 스킬, 대화 및 키를 가져옵니다. 가져오기 전에 모든 내용을 확인할 수 있습니다.",
-    "sources": "어시스턴트를 중지한 후 해당 폴더(~/.openclaw, ~/.hermes 또는 ~/.claude)의 zip 또는 tar.gz 파일이나 ChatGPT가 보내는 데이터 내보내기 파일을 업로드하세요. 가져온 아카이브는 삭제할 때까지 암호화된 상태로 유지되며, 도중에 손실되는 것은 없습니다.",
-    "choose": "아카이브 선택",
     "uploading": "아카이브 업로드 중",
     "reading": "아카이브 읽는 중…",
     "history": "가져오기 내역",
