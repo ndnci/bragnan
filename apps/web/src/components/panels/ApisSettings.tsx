@@ -24,7 +24,7 @@ import {
 } from "@tabler/icons-react";
 import type en from "@bragnan/i18n/messages/en.json";
 import { useLocale, useTranslations } from "next-intl";
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { ServiceMark } from "@/components/BrandLogo";
 import { confirmAction } from "@/components/Confirm";
 import { Select } from "@/components/Select";
@@ -1143,6 +1143,13 @@ function ProposalRow({ connection: c }: { connection: ApiConnection }) {
   const [reading, setReading] = useState(false);
   const [asking, setAsking] = useState(false);
   const [key, setKey] = useState<KeyChoice>(() => firstKey(c));
+  const form = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    if (!asking) return;
+    // The key to type, with the button under it: on a small screen both open below what is seen.
+    form.current?.querySelector<HTMLInputElement>("input:not([type=radio])")?.focus({ preventScroll: true });
+    form.current?.querySelector("[type=submit]")?.scrollIntoView({ block: "nearest" });
+  }, [asking]);
   const p = c.proposal;
   if (!p) return null;
   const { auth } = p.setup;
@@ -1168,6 +1175,7 @@ function ProposalRow({ connection: c }: { connection: ApiConnection }) {
   return (
     <li className="rounded-xl border border-yellow-500/50 bg-surface px-3 py-3">
       <form
+        ref={form}
         className="flex flex-col gap-3"
         onSubmit={(e) => {
           e.preventDefault();
