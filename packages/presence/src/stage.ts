@@ -59,6 +59,14 @@ function makeUniforms() {
     uBackground: { value: new THREE.Color() },
     uThread: { value: new THREE.Color() },
     uThreadAlpha: { value: 0.2 },
+    uDust: { value: new THREE.Vector4() },
+    // On a light page things are matter rather than light: reflections, shadows, plain colours.
+    uPlanet: { value: new THREE.Vector4() },
+    uVivid: { value: 1 },
+    uGloss: { value: 0 },
+    uGlass: { value: 0 },
+    uShadow: { value: new THREE.Vector4() },
+    uHalo: { value: 1 },
     uStrength: { value: 1 },
     uPixelRatio: { value: 1 },
     // The sphere.
@@ -294,6 +302,13 @@ function paint(u: Uniforms, theme: SphereTheme) {
   u.uBackground.value.fromArray([...pal.background]);
   u.uThread.value.fromArray([...pal.thread]);
   u.uThreadAlpha.value = pal.threadAlpha;
+  u.uDust.value.fromArray([...pal.dust]);
+  u.uPlanet.value.fromArray([...pal.planet]);
+  u.uVivid.value = pal.vivid;
+  u.uGloss.value = pal.gloss;
+  u.uGlass.value = pal.glass;
+  u.uShadow.value.fromArray([...pal.shadow]);
+  u.uHalo.value = pal.halo;
   u.uLight.value = theme === "light" ? 1 : 0;
 }
 

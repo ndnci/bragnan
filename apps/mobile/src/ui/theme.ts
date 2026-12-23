@@ -21,7 +21,7 @@ const light: Theme = {
   bg: "#f4f3f9",
   surface: "#ffffff",
   text: "#25223a",
-  muted: "#6b6880",
+  muted: "#585470",
   line: "#dfdde9",
   accent: "#5b4bbd",
   accentText: "#ffffff",

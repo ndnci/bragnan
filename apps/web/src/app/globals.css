@@ -31,6 +31,9 @@
   --danger: #f2a0a7;
   --shadow: 0 24px 80px #0006;
   --orb-glow: #7560e020;
+  /* Behind the sphere, and what it becomes at the bottom of the screen. */
+  --sky: none;
+  --sky-foot: var(--bg);
   /* Mantine's dark yellow is a solid brown: a tint of our own warning ink reads better. */
   --mantine-color-yellow-light: color-mix(in srgb, var(--warn) 13%, transparent);
   --mantine-color-yellow-light-color: var(--warn);
@@ -40,7 +43,7 @@
   --surface: #ffffff;
   --surface-2: #eeedf6;
   --ink: #25223a;
-  --muted: #6b6880;
+  --muted: #585470;
   --line: #29234c17;
   --accent: #5b4bbd;
   --ok: #1f7a60;
@@ -48,6 +51,13 @@
   --danger: #b4303c;
   --shadow: 0 24px 80px #3b315b19;
   --orb-glow: #a28bff21;
+  /* A morning: the phone app has the same (apps/mobile/src/presence/Morning.tsx). */
+  --sky-foot: #ffece6;
+  --sky:
+    radial-gradient(90% 70% at 50% 18%, #fffafd 0%, #fffafd00 60%),
+    radial-gradient(70% 60% at 8% 0%, #cad3ff 0%, #cad3ff00 70%),
+    radial-gradient(70% 70% at 100% 10%, #e2cbfc 0%, #e2cbfc00 70%),
+    linear-gradient(180deg, #dfdffc 0%, #ece4fa 45%, var(--sky-foot) 100%);
   /* Mantine's light yellow and teal text are too pale on white; use our status inks instead. */
   --mantine-color-yellow-light-color: var(--warn);
   --mantine-color-teal-light-color: var(--ok);
@@ -1071,9 +1081,16 @@ li[data-state="todo"] .run-step-title {
 
 /* The universe behind the home screen (components/universe). Towards the composer it gets more and
  * more out of focus and ends in the colour of the page: the text there is always readable. */
+.universe {
+  background: var(--sky);
+}
 .universe-veil {
   height: calc(var(--composer-height, 150px) + 18dvh);
-  background: linear-gradient(to top, var(--bg) calc(var(--composer-height, 150px) * 0.55), transparent);
+  background: linear-gradient(
+    to top,
+    var(--sky-foot) calc(var(--composer-height, 150px) * 0.55),
+    transparent
+  );
   backdrop-filter: blur(7px);
   mask-image: linear-gradient(to top, #000 45%, transparent);
 }
