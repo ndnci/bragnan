@@ -186,13 +186,17 @@ async fn moving_a_request_by_hand_is_remembered_unless_it_is_turned_off() {
     work(&db, ada, &third).await;
     let mut tx = db.scoped(ada).await.unwrap();
     let here = runs::get(&mut tx, third.id).await.unwrap().context_id.unwrap();
-    sqlx::query(
-        "UPDATE run_events SET payload = payload || jsonb_build_object('proposed', jsonb_build_object('context_id', $2::text, 'title', 'Garden'))
-          WHERE run_id = $1 AND type = 'context.routed'",
+    bragnan_agent::events::append(
+        &mut tx,
+        ada.tenant_id,
+        third.id,
+        None,
+        bragnan_agent::protocol::EventType::ContextRouted,
+        serde_json::json!({
+            "context_id": here, "title": "Path", "decision": "arbitrated", "created": false,
+            "proposed": { "context_id": garden, "title": "Garden" },
+        }),
     )
-    .bind(third.id)
-    .bind(garden)
-    .execute(db.system())
     .await
     .unwrap();
     memory::refile(&mut tx, ada, third.id, Refile::Existing(here))
