@@ -1,4 +1,4 @@
-# ADR-0127: One sphere, and one message box, for the web and the phone
+# ADR-0128: One sphere, and one message box, for the web and the phone
 
 - Status: accepted
 - Date: 2026-12-22
