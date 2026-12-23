@@ -357,6 +357,9 @@ pub const REFUSAL: &str = "OCI runtime start failed: starting container: setting
                            interfaces from net namespace \"/proc/4242/ns/net\": cannot run with network \
                            enabled in root network namespace";
 
+/// A program of [`FakeEngine`] that runs until its container is removed, and says nothing.
+pub const NEVER_ANSWERS: &str = "never-answers";
+
 impl FakeEngine {
     pub async fn new(refuses: bool) -> Self {
         let socket =
@@ -502,6 +505,10 @@ impl FakeEngine {
                         let why = refusal.unwrap_or_else(|| "exec: not found in $PATH".into());
                         return (500, json!({ "message": why }), None);
                     }
+                }
+                if s.containers[*id].0.to_string().contains(NEVER_ANSWERS) {
+                    s.containers.get_mut(*id).unwrap().1 = stream;
+                    return (204, json!(null), None);
                 }
                 let text = if looks { s.left.join("\n") } else { String::new() };
                 return (204, json!(null), stream.map(|st| (st, text)));

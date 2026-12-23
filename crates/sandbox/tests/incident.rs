@@ -11,7 +11,7 @@ use bragnan_core::error::ErrorKind;
 use bragnan_sandbox::client::{Health, SandboxClient};
 use bragnan_sandbox::gate::{Pace, Trouble};
 use bragnan_sandbox::session::SessionRequest;
-use bragnan_sandbox::testing::{FakeEngine, REFUSAL, controller_of};
+use bragnan_sandbox::testing::{FakeEngine, NEVER_ANSWERS, REFUSAL, controller_of};
 use bragnan_sandbox::workshop::OpenRequest;
 use bragnan_sandbox::{Language, RunRequest};
 
@@ -166,4 +166,24 @@ async fn a_command_that_does_not_exist_turns_nothing_off() {
     let h = until(&c, |h| h.starts.is_some()).await;
     assert_eq!((h.starts, h.off), (Some(true), None));
     assert!(c.open_session(&session("another")).await.is_ok());
+}
+
+/// Whoever waits for a program and leaves (a request stopped, a training stopped) can close it at
+/// once: what is left of the wait does not hold it.
+#[tokio::test]
+async fn a_program_nobody_waits_for_any_more_closes_at_once() {
+    let engine = FakeEngine::new(false).await;
+    let c = controller_of(&engine, SLOW).await;
+    let s = c.open_session(&session(NEVER_ANSWERS)).await.unwrap();
+    let ask = serde_json::json!({ "jsonrpc": "2.0", "id": 1, "method": "run" });
+    let left = tokio::time::timeout(
+        Duration::from_millis(300),
+        s.exchange(&ask, Some(1), Duration::from_secs(60)),
+    );
+    assert!(left.await.is_err(), "the program answered");
+    assert_eq!(engine.kept(), 1);
+    tokio::time::timeout(Duration::from_secs(5), s.close())
+        .await
+        .expect("the program closes");
+    assert_eq!(engine.kept(), 0);
 }

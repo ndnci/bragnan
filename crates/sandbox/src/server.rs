@@ -106,8 +106,10 @@ pub fn router(c: Arc<Controller>) -> Router {
         .route("/v1/kits/space", get(kits_space))
         .route("/v1/kits/{folder}", axum::routing::delete(remove_kit))
         .route("/v1/sessions", post(open_session))
-        .route("/v1/sessions/{id}/messages", post(session_message))
         .route("/v1/sessions/{id}", axum::routing::delete(close_session))
+        .route_layer(axum::middleware::from_fn(to_its_end))
+        // Not to its end: it holds the session, and closing the session would wait for it.
+        .route("/v1/sessions/{id}/messages", post(session_message))
         .layer(DefaultBodyLimit::max(MAX_REQUEST))
         .layer(axum::middleware::from_fn_with_state(c.clone(), not_from_runs))
         .with_state(c)
@@ -127,7 +129,11 @@ async fn not_from_runs(
     if peer.is_some_and(|p| c.settings.from_a_run(p)) {
         return StatusCode::FORBIDDEN.into_response();
     }
-    // To its end even when who asked is gone: what a request started, it also removes.
+    next.run(req).await
+}
+
+/// Runs a request to its end even when who asked is gone: what it started, it also removes.
+async fn to_its_end(req: axum::extract::Request, next: axum::middleware::Next) -> Response {
     tokio::spawn(next.run(req))
         .await
         .unwrap_or_else(|_| StatusCode::INTERNAL_SERVER_ERROR.into_response())
