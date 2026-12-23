@@ -51,6 +51,8 @@ export const theme = createTheme({
           justifyContent: "center",
           minHeight: (FIELD_HEIGHT[size ?? "sm"] ?? 36) - 4,
         },
+        // An icon and its word stand in the middle, not on a line of text with room for a "g" below.
+        innerLabel: { display: "flex", alignItems: "center", justifyContent: "center" },
       }),
     }),
     Modal: {

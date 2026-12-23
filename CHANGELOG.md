@@ -11,6 +11,7 @@ its Conventional Commits.
 - Five steps of a request are in sight instead of six, so that their titles have more room.
 - The programs Bragnan writes are shown with their colours and a button to copy them.
 - **Memory search says what each choice changes**: what is found, who reads your texts, and the memory it takes.
+- The choices of a screen (List, Board, Calendar) stand in the middle of their button.
 
 ### Phone app
 - **Try it without a server.** **Try the demo**, on the first screen, opens the app with fictional data: requests, steps,
