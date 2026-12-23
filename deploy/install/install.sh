@@ -1220,10 +1220,11 @@ gvisor_proof() {
     --security-opt no-new-privileges --read-only --memory 256m --pids-limit 64 \
     --entrypoint /bin/true "$image" 2>&1)" && return 0
   docker rm -f "$name" >/dev/null 2>&1 || true
-  said="$(grep -v '^$' <<<"$said" | grep -vi '^see ' | tail -n 1 | cut -c1-400)"
+  said="$(grep -v '^$' <<<"$said" | grep -vE "^(See|Run) 'docker " | tail -n 1 | cut -c1-400)"
   GVISOR_WHY="Docker has it, but could not start a container with it: ${said:-no answer within two minutes}"
   return 1
 }
+GVISOR_NEW=0 # 1 once this run installed it
 install_gvisor() { # yes when a container really starts with it
   local again=0 question="Install gVisor (runsc) from gvisor.dev now? It gives each program its own kernel."
   if gvisor_ready; then
@@ -1270,7 +1271,8 @@ install_gvisor() { # yes when a container really starts with it
   fi
   gvisor_ready || { GVISOR_WHY="it is installed, but Docker does not list it: restart Docker, then run this again"; return 1; }
   GVISOR_WHY=""
-  gvisor_proof
+  gvisor_proof || return 1
+  GVISOR_NEW=1
 }
 gvisor_by_hand() { # what to do when the installer could not
   say "    To install it by hand: $GVISOR_DOCS"
@@ -1739,6 +1741,8 @@ reload_caddy() {
 bring_up() { # pull policy, seconds: yes when every service runs, and still does a moment later
   step "Starting Bragnan"
   dc up -d --quiet-pull --pull "$1" --remove-orphans || return 1
+  # A sandbox that turned itself off looks at the engine again when it starts: now that gVisor works.
+  if [ "$GVISOR_NEW" = 1 ] && has_profile sandbox; then dc restart sandbox >/dev/null 2>&1 || true; fi
   reload_caddy
   wait_healthy "$2" || { dc ps -a >&2 || true; return 1; }
   # A service without a health check (the worker) counts as running the instant it starts.
