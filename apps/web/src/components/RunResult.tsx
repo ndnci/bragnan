@@ -43,7 +43,7 @@ const RunDetails = dynamic(() => import("./run/RunDetails").then((m) => m.RunDet
 export function RunResult({
   runId,
   question,
-  files = [],
+  files,
   onPhase,
   onReading,
   aside,
@@ -59,7 +59,7 @@ export function RunResult({
 }: {
   runId: string;
   question: string;
-  /** Names of the attached files. */
+  /** Names of the files sent with it from here; unknown for a request opened later. */
   files?: string[];
   onPhase: (terminal: boolean) => void;
   /** There is an answer to read, or no longer. */
@@ -242,7 +242,7 @@ export function RunResult({
             {question}
           </span>
         </p>
-        <Attached files={files} />
+        <Attached runId={runId} names={files} />
         {aside && view.context && (
           <div className="speech-low">
             <TopicNote key={`${runId}-${view.context.id}`} filed={view.context} runId={runId} />

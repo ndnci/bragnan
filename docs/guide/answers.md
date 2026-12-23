@@ -498,13 +498,18 @@ Places on the world, or countries coloured by value.
 
 ### `view:gallery`
 
-Pictures of the person's Files.
+Pictures of the person's Files, or of pages the assistant read. `layout` is `grid` (all at a glance, when left out)
+or `carousel` (one after the other). `image` is the address of a picture exactly as `web_read` or `web_search` gave it:
+the server fetches it, checks that it is one, and makes it again; the browser never asks that address for
+anything. Any other address shows nothing. `link` is the page it comes from.
 
 ````text
 ```view:gallery
 {
+  "layout": "carousel",
   "items": [
-    { "file": "0190b5a0-0000-7000-8000-000000000001", "caption": "The station" }
+    { "file": "0190b5a0-0000-7000-8000-000000000001", "caption": "The station" },
+    { "image": "https://example.org/tram.jpg", "caption": "Tram 28", "link": "https://example.org/lisbon" }
   ]
 }
 ```
