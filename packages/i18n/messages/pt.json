@@ -6915,7 +6915,8 @@
       "garden": "Resuma onde está o projeto do jardim.",
       "week": "Quais tarefas vencem esta semana?",
       "budget": "Quanto custará a viagem a Lisboa, dependendo de quem vem?",
-      "orbits": "Mostre-me como a Terra e a Lua movem-se à volta do Sol."
+      "orbits": "Mostre-me como a Terra e a Lua movem-se à volta do Sol.",
+      "plants": "De quantas plantas o jardim precisa e quanto custarão?"
     },
     "plan": {
       "recall": {
@@ -6961,6 +6962,24 @@
       "earth": "Terra",
       "moon": "Lua",
       "scale": "Os tamanhos e as distâncias <b>não estão à escala</b>: com os reais, a Terra seria pequena demais para ser vista."
+    },
+    "plants": {
+      "intro": "Aqui está o suficiente para os três canteiros elevados. Altere quantas de cada: o pedido abaixo é atualizado e pode ser guardado como PDF.",
+      "title": "Plantas para os três canteiros",
+      "lavender": "Lavanda",
+      "rosemary": "Alecrim",
+      "thyme": "Tomilho rasteiro",
+      "lavenderAbout": "Ao longo da parede sul, uma a cada 40 cm.",
+      "rosemaryAbout": "Um no canto de cada canteiro.",
+      "thymeAbout": "Cobre o solo, para que haja menos ervas daninhas.",
+      "badge": "Pouca água",
+      "order": "Pedido para o Viveiro Riverside",
+      "plant": "Planta",
+      "many": "Quantas",
+      "price": "Preço unitário",
+      "cost": "Custo",
+      "total": "Total",
+      "left": "Sobram <b>{left}</b> do orçamento do jardim para o terraço."
     },
     "offlineReply": "Modelo de teste offline (nenhum provedor de IA está conectado): Recebi a sua mensagem “{request}”. Conecte um provedor de modelo em O meu Bragnan <arrow></arrow> Modelos para respostas reais.",
     "install": "Instalar Bragnan",

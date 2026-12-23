@@ -11,6 +11,8 @@ export interface DemoTexts {
   budget: Record<string, string>;
   /** The words of the answer that shows a 3D scene (ADR-0112). */
   orbits: Record<string, string>;
+  /** The words of the answer whose quantities fill a document to keep (ADR-0122). */
+  plants: Record<string, string>;
   /** What the offline model replies (crates/providers/src/fake.rs), around `{request}`. */
   offlineReply: string;
 }
@@ -114,7 +116,53 @@ function orbitsAnswer({ orbits: t }: DemoTexts): string {
   return [t.intro!, `\`\`\`view:scene\n${JSON.stringify(scene)}\n\`\`\``, bold(t.scale!)].join("\n\n");
 }
 
-const ANSWERS: Record<string, (texts: DemoTexts) => string> = { budget: budgetAnswer, orbits: orbitsAnswer };
+/** What to buy, how many of each, and the order that follows: a page to save as a PDF. */
+function plantsAnswer({ plants: t }: DemoTexts): string {
+  const unit = "EUR";
+  const plants = [
+    { name: "lavender", price: 6.5, value: 8 },
+    { name: "rosemary", price: 7.9, value: 3 },
+    { name: "thyme", price: 4.2, value: 12 },
+  ];
+  const all = plants.map(({ name, price }) => `${name} * ${price}`).join(" + ");
+  const rows = plants.map(
+    ({ name, price }) =>
+      `| ${t[name]} | {= ${name}} | {= ${price} | ${unit}} | {= ${name} * ${price} | ${unit}} |`,
+  );
+  return [
+    t.intro!,
+    view("cards", {
+      title: t.title,
+      items: plants.map(({ name, price, value }) => ({
+        title: t[name],
+        text: t[`${name}About`],
+        badge: t.badge,
+        tone: "good",
+        facts: [{ label: t.price, value: `{= ${price} | ${unit}}` }],
+        quantity: { name, value, min: 0, max: 40 },
+      })),
+      total: { label: t.total, value: `= ${all}`, unit },
+    }),
+    view("document", {
+      title: t.order,
+      text: [
+        `| ${t.plant} | ${t.many} | ${t.price} | ${t.cost} |`,
+        "| --- | ---: | ---: | ---: |",
+        ...rows,
+        "",
+        `**${t.total}: {= ${all} | ${unit}}**`,
+        "",
+        bold(t.left!).replace("{left}", `{= 3000 - (${all}) | ${unit}}`),
+      ].join("\n"),
+    }),
+  ].join("\n\n");
+}
+
+const ANSWERS: Record<string, (texts: DemoTexts) => string> = {
+  budget: budgetAnswer,
+  orbits: orbitsAnswer,
+  plants: plantsAnswer,
+};
 
 /** The demo's answer to one of its requests. */
 export const replyTo = (texts: DemoTexts, name: string): string =>
