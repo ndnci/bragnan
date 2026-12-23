@@ -3177,8 +3177,8 @@ test("team: a knowledge base, a shared document, an account deactivated and the 
   });
   const row = dialog.getByRole("listitem").filter({ hasText: "menu.md" });
   await expect(row.getByText("Ready", { exact: true })).toBeVisible({ timeout: 30_000 });
-  // Its label, as people do: what arrives meanwhile (a notification, the state of the document) is waited for.
-  await row.getByText("Share", { exact: true }).click();
+  // Not forced: what arrives meanwhile (a notification, the state of the document) is waited for.
+  await row.getByRole("switch", { name: "Share" }).click();
   const share = page.getByRole("form", { name: "Share a document" });
   await expect(share.getByRole("combobox", { name: "Share with" })).toHaveText("Lovelace family");
   await share.getByRole("button", { name: "Share", exact: true }).click();
