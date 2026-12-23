@@ -6,18 +6,21 @@ its Conventional Commits.
 
 ## Unreleased
 
-### Requests and settings
-- **A long dictation follows your last words** instead of stopping at four lines; when you stop, the cursor is after them.
-- Five steps of a request are in sight instead of six, so that their titles have more room.
-- The programs Bragnan writes are shown with their colours and a button to copy them.
-- **Memory search says what each choice changes**: what is found, who reads your texts, and the memory it takes.
-- The choices of a screen (List, Board, Calendar) stand in the middle of their button.
 ### Topics
 - **Bragnan learns from the topics you choose.** Move a request to another topic, or leave it where it is when another one is
   proposed: the next similar request goes to the right place. In **My Bragnan → Assistant**, see what it learned, remove
   a line, or turn it off.
 - The buttons under an answer say what they do: put it back, move it to a topic by its name, **Choose an existing
   topic…** or **Create a new topic…**. The phone app has them all too.
+
+## 0.9.1 — 2026-12-23
+
+### Requests and settings
+- **A long dictation follows your last words** instead of stopping at four lines; when you stop, the cursor is after them.
+- Five steps of a request are in sight instead of six, so that their titles have more room.
+- The programs Bragnan writes are shown with their colours and a button to copy them.
+- **Memory search says what each choice changes**: what is found, who reads your texts, and the memory it takes.
+- The choices of a screen (List, Board, Calendar) stand in the middle of their button.
 
 ### Apps and skills
 - **The page of an app or a skill of the catalog opens again when the catalog is slow**: one more try, then the real reason with
