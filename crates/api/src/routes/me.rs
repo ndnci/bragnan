@@ -252,6 +252,11 @@ pub struct UpdatePreferencesRequest {
     pub topics: Option<String>,
     pub corrections: Option<bool>,
     pub corrections_topics: Option<bool>,
+    pub corrections_files: Option<bool>,
+    pub corrections_tasks: Option<bool>,
+    pub corrections_approvals: Option<bool>,
+    pub corrections_notifications: Option<bool>,
+    pub corrections_drafts: Option<bool>,
 }
 
 #[utoipa::path(patch, path = "/api/v1/me", tag = "profile", request_body = UpdateMeRequest,
@@ -282,6 +287,11 @@ pub async fn update_me(
                 topics: p.topics,
                 corrections: p.corrections,
                 corrections_topics: p.corrections_topics,
+                corrections_files: p.corrections_files,
+                corrections_tasks: p.corrections_tasks,
+                corrections_approvals: p.corrections_approvals,
+                corrections_notifications: p.corrections_notifications,
+                corrections_drafts: p.corrections_drafts,
             }),
         },
     )
