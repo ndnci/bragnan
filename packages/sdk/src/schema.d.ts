@@ -9105,7 +9105,7 @@ export interface components {
             reason: string;
         };
         AgentImportPreview: {
-            automations?: components["schemas"]["AgentImportAutomation"][];
+            automations: components["schemas"]["AgentImportAutomation"][];
             conversations: components["schemas"]["AgentImportConversations"][];
             digest: components["schemas"]["AgentImportDigestPlan"];
             /** @description Files copied into Files, under `Imports/<platform>/` (the first 2,000 listed). */
@@ -9119,7 +9119,7 @@ export interface components {
             memory: components["schemas"]["AgentImportDoc"][];
             not_imported: components["schemas"]["AgentImportNote"][];
             platform: components["schemas"]["Platform"];
-            projects?: components["schemas"]["AgentImportProject"][];
+            projects: components["schemas"]["AgentImportProject"][];
             secrets: components["schemas"]["AgentImportSecret"][];
             skills: components["schemas"]["AgentImportSkill"][];
         };
@@ -9175,15 +9175,15 @@ export interface components {
         /** @description What an import did. Names, paths and counts only. */
         AgentImportReport: {
             /** @description What was seen in them and is not among their messages, and why. */
-            aside?: components["schemas"]["ImportedAside"];
+            aside: components["schemas"]["ImportedAside"];
             /** @description What it ran by itself, paused here. */
-            automations?: number;
+            automations: number;
             /** @description Those whose rhythm is not kept here: they are started by hand. */
-            automations_by_hand?: number;
+            automations_by_hand: number;
             /** @description Those an earlier import made. */
-            automations_known?: number;
+            automations_known: number;
             /** @description Work of helpers and automations, kept with the conversations. */
-            background?: number;
+            background: number;
             check?: components["schemas"]["AgentImportCheck"] | null;
             conversation_duplicates: number;
             /** @description Conversations with the person, those that went another way included. */
@@ -9209,11 +9209,11 @@ export interface components {
             memory_documents: number;
             messages: number;
             not_imported: components["schemas"]["AgentImportNote"][];
-            projects?: number;
+            projects: number;
             secrets: components["schemas"]["AgentImportSecretResult"][];
             skills: components["schemas"]["AgentImportSkillResult"][];
-            tasks?: number;
-            tasks_known?: number;
+            tasks: number;
+            tasks_known: number;
         };
         AgentImportSecret: {
             /** @description A chat bot token (`telegram`, `discord`, `slack`). */
