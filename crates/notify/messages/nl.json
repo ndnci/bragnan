@@ -38,6 +38,8 @@
   "published_title": "{app} {version} is gepubliceerd",
   "published_body": "Uw app staat in de registerindex. Instanties die dit register lezen, kunnen het nu toevoegen.",
   "rejected_title": "{app} {version} is niet gepubliceerd",
+  "catalog_accepted_body": "Het heeft de beoordeling van de catalogus doorstaan: mensen kunnen het nu installeren.",
+  "catalog_refused_body": "De beoordelaars van de catalogus zeggen: “{reason}” Corrigeer het en stuur het opnieuw in.",
   "unpublished_title": "{app} {version} is verwijderd uit het register",
   "app_request_title": "{name} vraagt om {app}",
   "app_request_body": "Installeer het via Apps: de kaart toont de aanvraag.",

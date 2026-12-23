@@ -2479,7 +2479,37 @@
       },
       "instance": {
         "strain": "Il server è sotto stress",
-        "sandbox_off": "Il sandbox del codice è disattivato"
+        "sandbox_off": "Il sandbox del codice è disattivato",
+        "update": "Aggiornamento di Bragnan",
+        "slow_request": "Richiesta lenta",
+        "feature_request": "Funzionalità richiesta",
+        "feature_settled": "La tua richiesta di funzionalità",
+        "domain_failing": "Problema con un dominio"
+      },
+      "apps": {
+        "request": "App o skill richiesta",
+        "request_settled": "La tua richiesta di un'app o una skill",
+        "publication_settled": "Decisione del catalogo"
+      },
+      "app": {
+        "notification": "Messaggio da un'app"
+      },
+      "registry": {
+        "submission": "App da revisionare",
+        "decision": "Decisione sulla tua app"
+      },
+      "skill": {
+        "learned": "Skill appresa"
+      },
+      "run": {
+        "limit": "Richiesta al limite",
+        "stopped_by_admin": "Richiesta interrotta da un amministratore"
+      },
+      "training": {
+        "finished": "Apprendimento completato"
+      },
+      "subject": {
+        "digest": "Riepilogo giornaliero"
       }
     },
     "allRead": "Hai letto tutto.",
@@ -4413,6 +4443,7 @@
           "embed": "Indicizzazione della memoria di qualcuno",
           "python_runtime": "Preparazione di Python per le app",
           "kit": "Installazione di un kit scientifico",
+          "publications": "Chiedere al catalogo se le app e le skill inviate sono state accettate",
           "other": "Qualcos'altro"
         }
       }
@@ -4796,7 +4827,11 @@
       "in_reviewWhy": "I revisori del catalogo stanno esaminando questa versione. Riceverai un avviso con la loro decisione."
     },
     "page": {
+      "title": "App",
       "gone": "Questa app non è più disponibile.",
+      "failed": "Impossibile caricare questa pagina",
+      "localOnly": "Vedi ciò che questa istanza ha dell'app. Le sue versioni più recenti sono nel catalogo: apri di nuovo questa pagina tra un momento.",
+      "pictureMissing": "Questa immagine non è arrivata. Apri di nuovo la pagina tra un momento.",
       "tabs": {
         "about": "Informazioni",
         "screenshotsCount": "Screenshot ({count})",
@@ -10430,6 +10465,7 @@
       "agent_research": "Ricerca approfondita",
       "agent_run": "Richiesta",
       "agent_import_digest": "Lettura di un'importazione",
+      "apps_publications_check": "Chiedere al catalogo cosa ha deciso",
       "apps_python_runtime": "Preparazione di Python per le app",
       "apps_review": "Revisione della sicurezza di un'app",
       "automations_tick": "Avvio delle automazioni in scadenza",

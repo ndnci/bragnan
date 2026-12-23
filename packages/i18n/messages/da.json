@@ -2479,7 +2479,37 @@
       },
       "instance": {
         "strain": "Serveren har det svært",
-        "sandbox_off": "Kodesandboksen er slukket"
+        "sandbox_off": "Kodesandboksen er slukket",
+        "update": "Opdatering af Bragnan",
+        "slow_request": "Langsom forespørgsel",
+        "feature_request": "Funktion forespurgt",
+        "feature_settled": "Din forespørgsel om en funktion",
+        "domain_failing": "Problem med et domæne"
+      },
+      "apps": {
+        "request": "App eller færdighed forespurgt",
+        "request_settled": "Din forespørgsel om en app eller en færdighed",
+        "publication_settled": "Katalogets afgørelse"
+      },
+      "app": {
+        "notification": "Besked fra en app"
+      },
+      "registry": {
+        "submission": "App til gennemsyn",
+        "decision": "Afgørelse om din app"
+      },
+      "skill": {
+        "learned": "Færdighed lært"
+      },
+      "run": {
+        "limit": "Forespørgsel ved en grænse",
+        "stopped_by_admin": "Forespørgsel stoppet af en administrator"
+      },
+      "training": {
+        "finished": "Læring afsluttet"
+      },
+      "subject": {
+        "digest": "Dagligt resumé"
       }
     },
     "allRead": "Du har læst alt.",
@@ -4413,6 +4443,7 @@
           "embed": "Indeksering af nogens hukommelse",
           "python_runtime": "Forberedelse af Python til apps'ene",
           "kit": "Installation af et videnskabssæt",
+          "publications": "Spørger kataloget, om de apps og færdigheder, der blev sendt til det, blev accepteret",
           "other": "Noget andet"
         }
       }
@@ -4796,7 +4827,11 @@
       "in_reviewWhy": "Katalogets anmeldere ser på denne version. Du får besked om deres beslutning."
     },
     "page": {
+      "title": "App",
       "gone": "Denne app er ikke længere tilgængelig.",
+      "failed": "Denne side kunne ikke indlæses",
+      "localOnly": "Du ser, hvad denne instans har af appen. Dens nyeste versioner er i kataloget: åbn denne side igen om et øjeblik.",
+      "pictureMissing": "Dette billede kom ikke. Åbn siden igen om et øjeblik.",
       "tabs": {
         "about": "Om",
         "screenshotsCount": "Skærmbilleder ({count})",
@@ -10430,6 +10465,7 @@
       "agent_research": "Dybdegående research",
       "agent_run": "Anmodning",
       "agent_import_digest": "Læsning af en import",
+      "apps_publications_check": "Spørger kataloget, hvad det besluttede",
       "apps_python_runtime": "Forberedelse af Python til apps",
       "apps_review": "Sikkerhedsgennemgang af en app",
       "automations_tick": "Start af de automatiseringer, der er forfaldne",

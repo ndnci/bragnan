@@ -2479,7 +2479,37 @@
       },
       "instance": {
         "strain": "Server əziyyət çəkir",
-        "sandbox_off": "Kod sandbox-ı söndürülüb"
+        "sandbox_off": "Kod sandbox-ı söndürülüb",
+        "update": "Bragnan yeniləməsi",
+        "slow_request": "Yavaş sorğu",
+        "feature_request": "İstənilən xüsusiyyət",
+        "feature_settled": "Xüsusiyyət üçün sorğunuz",
+        "domain_failing": "Domenlə bağlı problem"
+      },
+      "apps": {
+        "request": "İstənilən tətbiq və ya bacarıq",
+        "request_settled": "Tətbiq və ya bacarıq üçün sorğunuz",
+        "publication_settled": "Kataloqun qərarı"
+      },
+      "app": {
+        "notification": "Tətbiqdən mesaj"
+      },
+      "registry": {
+        "submission": "Nəzərdən keçiriləcək tətbiq",
+        "decision": "Tətbiqinizlə bağlı qərar"
+      },
+      "skill": {
+        "learned": "Öyrənilmiş bacarıq"
+      },
+      "run": {
+        "limit": "Limitdə sorğu",
+        "stopped_by_admin": "Administrator tərəfindən dayandırılmış sorğu"
+      },
+      "training": {
+        "finished": "Öyrənmə tamamlandı"
+      },
+      "subject": {
+        "digest": "Gündəlik xülasə"
       }
     },
     "allRead": "Hər şeyi oxumusunuz.",
@@ -4413,6 +4443,7 @@
           "embed": "Kiminsə yaddaşını indeksləşdirmək",
           "python_runtime": "Proqramlar üçün Python hazırlamaq",
           "kit": "Elm dəsti quraşdırmaq",
+          "publications": "Kataloqdan ona göndərilən tətbiq və bacarıqların qəbul edilib-edilmədiyini soruşmaq",
           "other": "Başqa bir şey"
         }
       }
@@ -4796,7 +4827,11 @@
       "in_reviewWhy": "Kataloqun rəyçiləri bu versiyaya baxır. Onların qərarı barədə sizə məlumat veriləcək."
     },
     "page": {
+      "title": "Tətbiq",
       "gone": "Bu tətbiq artıq mövcud deyil.",
+      "failed": "Bu səhifə yüklənə bilmədi",
+      "localOnly": "Bu nüsxənin tətbiqdən nələrə sahib olduğunu görürsünüz. Onun ən yeni versiyaları kataloqdadır: bir az sonra bu səhifəni yenidən açın.",
+      "pictureMissing": "Bu şəkil gəlmədi. Bir az sonra səhifəni yenidən açın.",
       "tabs": {
         "about": "Haqqında",
         "screenshotsCount": "Ekran görüntüləri ({count})",
@@ -10430,6 +10465,7 @@
       "agent_research": "Dərin araşdırma",
       "agent_run": "Sorğu",
       "agent_import_digest": "İdxalın oxunması",
+      "apps_publications_check": "Kataloqdan onun nə qərara gəldiyini soruşmaq",
       "apps_python_runtime": "Tətbiqlər üçün Python-un hazırlanması",
       "apps_review": "Tətbiqin təhlükəsizlik yoxlaması",
       "automations_tick": "Vaxtı çatan avtomatlaşdırmaların başladılması",

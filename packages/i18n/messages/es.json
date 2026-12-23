@@ -2479,7 +2479,37 @@
       },
       "instance": {
         "strain": "El servidor sufre",
-        "sandbox_off": "El sandbox de código está apagado"
+        "sandbox_off": "El sandbox de código está apagado",
+        "update": "Actualización de Bragnan",
+        "slow_request": "Solicitud lenta",
+        "feature_request": "Función solicitada",
+        "feature_settled": "Tu solicitud de una función",
+        "domain_failing": "Problema con un dominio"
+      },
+      "apps": {
+        "request": "Aplicación o skill solicitada",
+        "request_settled": "Tu solicitud de una aplicación o una skill",
+        "publication_settled": "Decisión del catálogo"
+      },
+      "app": {
+        "notification": "Mensaje de una aplicación"
+      },
+      "registry": {
+        "submission": "Aplicación para revisar",
+        "decision": "Decisión sobre tu aplicación"
+      },
+      "skill": {
+        "learned": "Skill aprendida"
+      },
+      "run": {
+        "limit": "Solicitud en un límite",
+        "stopped_by_admin": "Solicitud detenida por un administrador"
+      },
+      "training": {
+        "finished": "Aprendizaje finalizado"
+      },
+      "subject": {
+        "digest": "Resumen diario"
       }
     },
     "allRead": "Lo has leído todo.",
@@ -4413,6 +4443,7 @@
           "embed": "Indexando la memoria de alguien",
           "python_runtime": "Preparando Python para las aplicaciones",
           "kit": "Instalando un kit de ciencia",
+          "publications": "Preguntando al catálogo si las aplicaciones y skills enviadas fueron aceptadas",
           "other": "Algo más"
         }
       }
@@ -4796,7 +4827,11 @@
       "in_reviewWhy": "Los revisores del catálogo están examinando esta versión. Recibirás un aviso con su decisión."
     },
     "page": {
+      "title": "App",
       "gone": "Esta app ya no está disponible.",
+      "failed": "Esta página no pudo cargarse",
+      "localOnly": "Ves lo que esta instancia tiene de la aplicación. Sus versiones más recientes están en el catálogo: abre esta página de nuevo en un momento.",
+      "pictureMissing": "Esta imagen no llegó. Abre la página de nuevo en un momento.",
       "tabs": {
         "about": "Acerca de",
         "screenshotsCount": "Capturas ({count})",
@@ -10430,6 +10465,7 @@
       "agent_research": "Investigación profunda",
       "agent_run": "Solicitud",
       "agent_import_digest": "Leer una importación",
+      "apps_publications_check": "Preguntando al catálogo qué decidió",
       "apps_python_runtime": "Preparando Python para aplicaciones",
       "apps_review": "Revisión de seguridad de una aplicación",
       "automations_tick": "Iniciar las automatizaciones pendientes",

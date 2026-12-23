@@ -44,6 +44,7 @@ type Pending =
  */
 export default function AppsPanel() {
   const t = useTranslations("apps");
+  const tc = useTranslations("common");
   const locale = useLocale();
   const notify = useNotify();
   const [query, setQuery] = useState("");
@@ -126,7 +127,17 @@ export default function AppsPanel() {
 
       {catalog?.error && (
         <Alert color="yellow" variant="light" title={t("catalogDown")}>
-          {t("catalogDownBody")}
+          <div className="flex flex-col items-start gap-3">
+            {t("catalogDownBody")}
+            <Button
+              size="compact-sm"
+              variant="default"
+              loading={store.isRefetching}
+              onClick={() => void store.refetch()}
+            >
+              {tc("retry")}
+            </Button>
+          </div>
         </Alert>
       )}
       {policy && !policy.admin && !policy.may_install && catalog?.configured && (
@@ -179,6 +190,7 @@ export default function AppsPanel() {
       {focus && (
         <AppModal
           appId={focus}
+          known={items.find((i) => i.app_id === focus)}
           catalog={catalog?.configured ?? false}
           onAction={(a, page) => act(page.item, a, page)}
           onClose={() => setFocus(null)}

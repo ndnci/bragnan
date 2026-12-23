@@ -38,6 +38,8 @@
   "published_title": "{app} {version} is published",
   "published_body": "Your app is in the registry index. Instances reading this registry can now add it.",
   "rejected_title": "{app} {version} was not published",
+  "catalog_accepted_body": "It passed the review of the catalog: people can install it now.",
+  "catalog_refused_body": "The reviewers of the catalog say: “{reason}” Correct it, then send it again.",
   "unpublished_title": "{app} {version} was removed from the registry",
   "app_request_title": "{name} asks for {app}",
   "app_request_body": "Install it from Apps: its card shows the request.",

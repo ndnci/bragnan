@@ -9533,6 +9533,8 @@ export interface components {
         };
         AppStorePage: {
             author_url?: string | null;
+            /** @description Why the catalog could not be read: what is shown is what the instance has. */
+            catalog_error?: string | null;
             cover_url?: string | null;
             homepage?: string | null;
             /**

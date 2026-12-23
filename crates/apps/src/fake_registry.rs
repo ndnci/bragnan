@@ -37,6 +37,12 @@ struct Inner {
     publications: BTreeMap<String, Publication>,
     /// Apps whose attestations are spoiled, to test that downloads check them.
     spoiled: Vec<String>,
+    /// How many of the coming requests are answered 503.
+    down_for: usize,
+    /// Every request received, in order.
+    seen: Vec<String>,
+    /// Pictures being sent now, and the most there were at once.
+    pictures: (usize, usize),
 }
 
 /// A publication the fake catalog received.
@@ -90,6 +96,7 @@ impl FakeRegistry {
             .route("/v1/apps/{id}/media/{version}/{*path}", get(media))
             .route("/v1/publish", post(publish))
             .route("/v1/publish/{id}", get(status))
+            .layer(axum::middleware::from_fn_with_state(shared.clone(), may_be_down))
             .with_state(shared.clone());
         tokio::spawn(async move {
             axum::serve(listener, app).await.unwrap();
@@ -123,6 +130,21 @@ impl FakeRegistry {
     /// Makes the attestations of an app wrong.
     pub fn spoil(&self, app_id: &str) {
         self.shared.inner.lock().unwrap().spoiled.push(app_id.into());
+    }
+
+    /// The coming `requests` are answered 503, as by a catalog that restarts.
+    pub fn down_for(&self, requests: usize) {
+        self.shared.inner.lock().unwrap().down_for = requests;
+    }
+
+    /// The paths asked for since the last look.
+    pub fn take_seen(&self) -> Vec<String> {
+        std::mem::take(&mut self.shared.inner.lock().unwrap().seen)
+    }
+
+    /// The most pictures asked for at the same time.
+    pub fn pictures_at_once(&self) -> usize {
+        self.shared.inner.lock().unwrap().pictures.1
     }
 
     /// Every publication received, by id.
@@ -287,7 +309,15 @@ async fn media(
     State(s): State<Arc<Shared>>,
     Path((id, version, path)): Path<(String, String, String)>,
 ) -> Response {
-    let inner = s.inner.lock().unwrap();
+    {
+        let now = &mut s.inner.lock().unwrap().pictures;
+        now.0 += 1;
+        now.1 = now.1.max(now.0);
+    }
+    // Long enough for those asked for together to meet here.
+    tokio::time::sleep(std::time::Duration::from_millis(20)).await;
+    let mut inner = s.inner.lock().unwrap();
+    inner.pictures.0 -= 1;
     let file = inner
         .apps
         .get(&id)
@@ -300,6 +330,24 @@ async fn media(
         }
         None => error(StatusCode::NOT_FOUND, "not_found", "no such file"),
     }
+}
+
+async fn may_be_down(
+    State(s): State<Arc<Shared>>,
+    req: axum::extract::Request,
+    then: axum::middleware::Next,
+) -> Response {
+    let down = {
+        let mut inner = s.inner.lock().unwrap();
+        inner.seen.push(req.uri().path().to_owned());
+        let down = inner.down_for > 0;
+        inner.down_for = inner.down_for.saturating_sub(1);
+        down
+    };
+    if down {
+        return error(StatusCode::SERVICE_UNAVAILABLE, "down", "back in a moment");
+    }
+    then.run(req).await
 }
 
 /// Checks the instance's signature; returns its key.

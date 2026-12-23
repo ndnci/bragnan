@@ -38,6 +38,8 @@
   "published_title": "{app} {version} è pubblicata",
   "published_body": "La tua app è nell'indice del registro. Le istanze che leggono questo registro ora possono aggiungerla.",
   "rejected_title": "{app} {version} non è stata pubblicata",
+  "catalog_accepted_body": "Ha superato la revisione del catalogo: ora le persone possono installarlo.",
+  "catalog_refused_body": "I revisori del catalogo dicono: “{reason}” Correggilo e poi invialo di nuovo.",
   "unpublished_title": "{app} {version} è stata rimossa dal registro",
   "app_request_title": "{name} chiede {app}",
   "app_request_body": "Installala da App: la sua scheda mostra la richiesta.",

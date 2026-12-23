@@ -29,6 +29,7 @@ const MAX_LOST: i32 = 3;
 /// where it was. What people asked for, their reminders and their automations always run.
 pub const OPTIONAL_KINDS: &[&str] = &[
     "agent_import.digest",
+    "apps.publications_check",
     "apps.python_runtime",
     "files.migrate",
     "installs.count",

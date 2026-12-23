@@ -38,6 +38,8 @@
   "published_title": "{app} {version} dərc olundu",
   "published_body": "Tətbiqiniz reyestr indeksindədir. Bu reyestri oxuyan nüsxələr indi onu əlavə edə bilərlər.",
   "rejected_title": "{app} {version} dərc olunmadı",
+  "catalog_accepted_body": "Kataloqun baxışından keçdi: insanlar indi onu quraşdıra bilər.",
+  "catalog_refused_body": "Kataloqun rəyçiləri deyir: “{reason}” Düzəldin, sonra yenidən göndərin.",
   "unpublished_title": "{app} {version} reyestrdən silindi",
   "app_request_title": "{name} {app} tətbiqini istəyir",
   "app_request_body": "Onu Tətbiqlər bölməsindən quraşdırın: kartında istək göstərilir.",

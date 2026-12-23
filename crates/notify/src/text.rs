@@ -68,6 +68,10 @@ pub struct Texts {
     pub published_body: &'static str,
     /// `{app}`, `{version}`: to the submitter; the body is the reviewer's reason.
     pub rejected_title: &'static str,
+    /// To the author, after [`Self::published_title`]: the reviewers of the catalog accepted it (ADR-0065).
+    pub catalog_accepted_body: &'static str,
+    /// `{reason}`: to the author, after [`Self::rejected_title`]: they refused it.
+    pub catalog_refused_body: &'static str,
     /// `{app}`, `{version}`: to the submitter; the body is the reason.
     pub unpublished_title: &'static str,
     /// `{name}`, `{app}`: to administrators, a member asks for an app; the body is their note.

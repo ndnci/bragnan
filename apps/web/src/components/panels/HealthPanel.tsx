@@ -66,7 +66,7 @@ type SandboxOff = {
 };
 type GivenUp = { kind: string; error: string | null; tries: number; since: number };
 
-const GIVEN_UP = ["mail", "embed", "python_runtime", "kit"] as const;
+const GIVEN_UP = ["mail", "embed", "python_runtime", "kit", "publications"] as const;
 
 /** Which explanation to show: the status, or a finer case the facts reveal. */
 function variant(c: HealthCheck): string {
