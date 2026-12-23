@@ -53,7 +53,7 @@ const colorOf = (state: StageState, theme: Theme): string =>
   })[state];
 
 /** How many are side by side in this width, as on the web. */
-const roomIn = (width: number) => (width >= 650 ? 6 : width >= 560 ? 5 : width >= 440 ? 4 : 3);
+const roomIn = (width: number) => (width >= 560 ? 5 : width >= 440 ? 4 : 3);
 
 export function RunSteps({ stages, steps }: { stages: readonly PhoneStage[]; steps: readonly RunStep[] }) {
   const t = useTranslations("shared.run.stage");

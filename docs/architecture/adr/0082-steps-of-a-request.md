@@ -17,7 +17,7 @@ nothing of the request itself.
   function. With a plan (`update_plan`), they are the plan's steps, added and changed as it changes.
   Without one, the actions that follow each other on a subject are one step. Keeping the plan and
   looking for tools are not steps.
-- **Six at most are in sight**, never wider than the composer, fewer on a narrow screen. The others
+- **Five at most are in sight** (six until 0.9.0), never wider than the composer, fewer on a narrow screen. The others
   are in a row that scrolls, with previous, next, first and last buttons that stop at the ends. It
   follows the current step, except for eight seconds after somebody moved it.
 - **The sphere speaks for the request**: one short sentence on what it is doing, and what it needs.

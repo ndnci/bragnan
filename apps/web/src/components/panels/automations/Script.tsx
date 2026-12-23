@@ -18,6 +18,7 @@ import {
 } from "@/lib/api";
 import { DEFAULT_SIMPLE, fromRrule, toRrule, type Simple } from "@/lib/schedule";
 import { useUi } from "@/lib/store";
+import { ProgramText } from "../../answer/ProgramText";
 import { DisabledReason, InfoBadge } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, ListSkeleton, useNotify } from "../ui";
@@ -64,9 +65,7 @@ function Program({ v, open = false }: { v: AutomationScript; open?: boolean }) {
         <IconCode size={14} aria-hidden="true" />
         {t("showProgram", { language: v.language === "node" ? "Node.js" : "Python" })}
       </summary>
-      <pre className="mt-2 max-h-80 overflow-auto rounded-xl border border-line bg-surface p-3 text-xs">
-        <code>{v.code}</code>
-      </pre>
+      <ProgramText text={v.code} language={v.language} />
     </details>
   );
 }

@@ -6,6 +6,12 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Requests and settings
+- **A long dictation follows your last words** instead of stopping at four lines; when you stop, the cursor is after them.
+- Five steps of a request are in sight instead of six, so that their titles have more room.
+- The programs Bragnan writes are shown with their colours and a button to copy them.
+- **Memory search says what each choice changes**: what is found, who reads your texts, and the memory it takes.
+
 ### Phone app
 - **Try it without a server.** **Try the demo**, on the first screen, opens the app with fictional data: requests, steps,
   charts, an inbox, tasks, files and memory. **Leave the demo**, at the top of every screen, takes you back.
