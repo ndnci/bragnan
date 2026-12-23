@@ -129,6 +129,8 @@ pub const TABLES: &[Table] = &[
     t("notification_settings", Member),
     t("browser_settings", Member),
     t("user_pictures", Member),
+    // What each import brought: it says what there is to take away again.
+    t("agent_import_items", Member),
 ];
 
 const ACCOUNT: &str =
@@ -247,7 +249,6 @@ pub const LEFT_OUT: &[(&str, &str)] = &[
     ("worker_heartbeats", INSTANCE),
     ("agent_imports", IMPORTS),
     ("agent_import_pieces", IMPORTS),
-    ("agent_import_items", IMPORTS),
     ("kept_files", OUTSIDE),
     ("member_backups", OUTSIDE),
     ("member_backup_objects", OUTSIDE),

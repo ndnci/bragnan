@@ -12,6 +12,7 @@ use std::collections::HashSet;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Tx, db_err, sqlx};
 use serde::Serialize;
+use time::OffsetDateTime;
 use uuid::Uuid;
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, utoipa::ToSchema)]
@@ -49,6 +50,11 @@ async fn tombstone_and_collect(
     .execute(&mut **tx)
     .await
     .map_err(db_err)?;
+    collect(tx, item_ids).await
+}
+
+/// The topics and the people or things that items are about.
+async fn collect(tx: &mut Tx, item_ids: &[Uuid]) -> Result<(HashSet<Uuid>, HashSet<Uuid>), Error> {
     let contexts: Vec<Uuid> = sqlx::query_scalar(
         "SELECT DISTINCT context_id FROM memory_items WHERE id = ANY($1) AND context_id IS NOT NULL",
     )
@@ -215,6 +221,103 @@ pub async fn forget_source(tx: &mut Tx, id: Uuid) -> Result<Forgotten, Error> {
     Ok(Forgotten {
         items: items.len() as u64,
         sources: n,
+        chunks: chunks as u64,
+        entities,
+        messages: 0,
+    })
+}
+
+/// Takes documents and what a conversation taught away, as if they had never been: unlike forgetting, the
+/// same can be learned again, and what it had replaced counts again. `since`: when they came, so that only
+/// the people and things known from then on go with them.
+pub async fn take_back(
+    tx: &mut Tx,
+    documents: &[Uuid],
+    conversation: Option<Uuid>,
+    since: OffsetDateTime,
+) -> Result<Forgotten, Error> {
+    let items: Vec<Uuid> = sqlx::query_scalar(
+        "SELECT id FROM memory_items WHERE user_id = app_user()
+           AND (source_id = ANY ($1) OR run_id IN (SELECT id FROM runs WHERE conversation_id = $2))",
+    )
+    .bind(documents)
+    .bind(conversation)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    // Each version that stays is linked to the last one before those that go.
+    let links: Vec<(Uuid, Option<Uuid>, bool)> = sqlx::query_as(
+        "WITH RECURSIVE back(id, before, alone) AS (
+             SELECT m.id, m.previous_id, m.superseded_at IS NULL AND m.conflicts_with IS NULL
+               FROM memory_items m WHERE m.id = ANY ($1)
+             UNION ALL
+             SELECT b.id, p.previous_id, b.alone FROM back b JOIN memory_items p ON p.id = b.before
+              WHERE p.id = ANY ($1)
+         ) SELECT id, before, alone FROM back WHERE before IS NULL OR before <> ALL ($1)",
+    )
+    .bind(&items)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    for (id, before, _) in &links {
+        sqlx::query("UPDATE memory_items SET previous_id = $2 WHERE previous_id = $1 AND id <> ALL ($3)")
+            .bind(id)
+            .bind(before)
+            .bind(&items)
+            .execute(&mut **tx)
+            .await
+            .map_err(db_err)?;
+    }
+    let (contexts, known) = collect(tx, &items).await?;
+    let known: Vec<Uuid> = known.into_iter().collect();
+    let gone = sqlx::query("DELETE FROM memory_items WHERE id = ANY ($1) AND user_id = app_user()")
+        .bind(&items)
+        .execute(&mut **tx)
+        .await
+        .map_err(db_err)?
+        .rows_affected();
+    let again: Vec<Uuid> = links
+        .into_iter()
+        .filter_map(|(_, before, alone)| before.filter(|_| alone))
+        .collect();
+    sqlx::query(
+        "UPDATE memory_items SET valid_to = CASE WHEN valid_to = superseded_at THEN NULL ELSE valid_to END,
+                superseded_at = NULL, updated_at = now()
+         WHERE id = ANY ($1) AND user_id = app_user()",
+    )
+    .bind(&again)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    let chunks: i64 = sqlx::query_scalar("SELECT count(*) FROM chunks WHERE source_id = ANY ($1)")
+        .bind(documents)
+        .fetch_one(&mut **tx)
+        .await
+        .map_err(db_err)?;
+    let sources =
+        sqlx::query("DELETE FROM sources WHERE id = ANY ($1) AND user_id = app_user() AND NOT knowledge")
+            .bind(documents)
+            .execute(&mut **tx)
+            .await
+            .map_err(db_err)?
+            .rows_affected();
+    mark_stale(tx, &contexts).await?;
+    // Whom and what was only known from there. Relations go with them.
+    let entities = sqlx::query(
+        "DELETE FROM entities e WHERE e.user_id = app_user() AND e.author <> 'user' AND e.created_at >= $1
+           AND e.id = ANY ($2)
+           AND NOT EXISTS (SELECT 1 FROM memory_mentions mm WHERE mm.entity_id = e.id)
+           AND NOT EXISTS (SELECT 1 FROM memory_items m WHERE m.subject_id = e.id)",
+    )
+    .bind(since)
+    .bind(&known)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?
+    .rows_affected();
+    Ok(Forgotten {
+        items: gone,
+        sources,
         chunks: chunks as u64,
         entities,
         messages: 0,

@@ -17,6 +17,7 @@ path = "src/main.rs"
 [dependencies]
 bragnan-apis.workspace = true
 bragnan-apps.workspace = true
+bragnan-backups.workspace = true
 url.workspace = true
 semver.workspace = true
 sysinfo.workspace = true

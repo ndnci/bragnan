@@ -551,14 +551,25 @@ async fn settle(tx: &mut bragnan_db::Tx, scope: Scope, made_at: OffsetDateTime) 
         .idempotency_key(format!("memory.ingest:{id}:{}", Uuid::now_v7()));
         Queue::enqueue_in(tx, job).await?;
     }
-    // An import says whether what it brought is there.
+    // An import says whether what it brought is there. One that brought nothing has nothing to say.
     sqlx::query(
-        "UPDATE agent_imports SET status = CASE WHEN finished_at <= $2 THEN 'done' ELSE 'undone' END
-         WHERE user_id = $1 AND (status = 'done' AND finished_at > $2
-                                 OR status = 'undone' AND finished_at <= $2)",
+        "WITH there AS (SELECT i.id, EXISTS (SELECT 1 FROM agent_import_items x WHERE x.import_id = i.id) AS any
+                        FROM agent_imports i WHERE i.user_id = $1 AND i.status IN ('done', 'undone'))
+         UPDATE agent_imports i SET status = CASE WHEN there.any THEN 'done' ELSE 'undone' END
+         FROM there WHERE there.id = i.id AND there.any <> (i.status = 'done')
+           AND NOT (i.status = 'done' AND i.finished_at <= $2)",
     )
     .bind(scope.user_id)
     .bind(made_at)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    // What was still to read of it went with it.
+    sqlx::query(
+        "UPDATE agent_imports SET digest_status = 'cancelled', digest_reason = NULL
+         WHERE user_id = $1 AND status = 'undone' AND digest_status = 'paused'",
+    )
+    .bind(scope.user_id)
     .execute(&mut **tx)
     .await
     .map_err(db_err)?;

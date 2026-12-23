@@ -118,7 +118,14 @@ CREATE TRIGGER skills_keep_version BEFORE UPDATE ON skills FOR EACH ROW
           AND current_setting('app.restoring', true) IS DISTINCT FROM 'on')
     EXECUTE FUNCTION skills_keep_version();
 
--- An import whose content was taken away again: its archive stays, to import it once more.
+-- An import whose content is being taken away, then was: its archive stays, to import it once more.
 ALTER TABLE agent_imports DROP CONSTRAINT agent_imports_status_check;
 ALTER TABLE agent_imports ADD CONSTRAINT agent_imports_status_check
-    CHECK (status IN ('previewed', 'running', 'done', 'failed', 'cancelled', 'undone'));
+    CHECK (status IN ('previewed', 'running', 'done', 'failed', 'cancelled', 'undoing', 'undone'));
+ALTER TABLE agent_imports
+    -- The backups made by themselves just before it, and just before it was undone.
+    ADD COLUMN backup_id      uuid REFERENCES member_backups(id) ON DELETE SET NULL,
+    ADD COLUMN undo_backup_id uuid REFERENCES member_backups(id) ON DELETE SET NULL,
+    ADD COLUMN undone_at      timestamptz,
+    -- Why it could not be undone: nothing was taken away then.
+    ADD COLUMN undo_error     text CHECK (char_length(undo_error) <= 300);

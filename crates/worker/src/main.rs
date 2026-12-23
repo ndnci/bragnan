@@ -304,6 +304,11 @@ impl Process {
             catalog: cfg.apps.catalog.clone(),
             production: cfg.mode == bragnan_core::config::Mode::Production,
         });
+        let backups = bragnan_backups::Backups {
+            db: self.queue.db().clone(),
+            stores: stores.clone(),
+            env: envelope.clone(),
+        };
         // What is learned from requests (ADR-0095).
         let learner = bragnan_agent::learning::Learner {
             envelope: envelope.clone(),
@@ -423,6 +428,21 @@ impl Process {
                 },
             },
         ))
+        .register(bragnan_agent::imports::undo::Undoer(
+            bragnan_agent::imports::Imports {
+                db: self.queue.db().clone(),
+                stores: stores.clone(),
+                env: envelope.clone(),
+                mode: cfg.mode,
+                limits: bragnan_files::Limits {
+                    default_quota: cfg.files.default_quota_bytes,
+                    scanning: cfg.files.clamav_addr.is_some(),
+                },
+            },
+        ))
+        // The members' own backups (ADR-0136).
+        .register(bragnan_backups::Maker(backups.clone()))
+        .register(bragnan_backups::Restorer(backups.clone()))
         .register(bragnan_agent::imports::digest::Digester {
             envelope: envelope.clone(),
             mode: cfg.mode,

@@ -468,7 +468,8 @@ async fn hold(x: &Backups, scope: Scope, home: Uuid, id: Uuid) -> Result<(), Err
 pub(crate) async fn nothing_under_way(tx: &mut Tx, scope: Scope) -> Result<(), Error> {
     let (runs, imports): (bool, bool) = sqlx::query_as(
         "SELECT EXISTS (SELECT 1 FROM runs WHERE user_id = $1 AND status IN ('queued', 'running')),
-                EXISTS (SELECT 1 FROM agent_imports WHERE user_id = $1 AND status = 'running')",
+                EXISTS (SELECT 1 FROM agent_imports WHERE user_id = $1
+                               AND (status IN ('running', 'undoing') OR digest_status = 'running'))",
     )
     .bind(scope.user_id)
     .fetch_one(&mut **tx)
@@ -484,6 +485,29 @@ pub(crate) async fn nothing_under_way(tx: &mut Tx, scope: Scope) -> Result<(), E
         return Err(Error::new(
             ErrorKind::Conflict,
             "Bragnan is working for you: wait until it ends, or stop it.",
+        ));
+    }
+    Ok(())
+}
+
+/// Whether the member is going back to a backup: nothing new starts meanwhile.
+pub async fn going_back(tx: &mut Tx, scope: Scope) -> Result<bool, Error> {
+    sqlx::query_scalar(
+        "SELECT EXISTS (SELECT 1 FROM member_restores
+                        WHERE user_id = $1 AND status IN ('waiting', 'saving', 'running'))",
+    )
+    .bind(scope.user_id)
+    .fetch_one(&mut **tx)
+    .await
+    .map_err(db_err)
+}
+
+/// Refuses what would write while the member goes back to a backup.
+pub async fn not_going_back(tx: &mut Tx, scope: Scope) -> Result<(), Error> {
+    if going_back(tx, scope).await? {
+        return Err(Error::new(
+            ErrorKind::Conflict,
+            "You are going back to a backup: wait until it ends.",
         ));
     }
     Ok(())
