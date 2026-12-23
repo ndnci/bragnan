@@ -6,7 +6,11 @@ its Conventional Commits.
 
 ## Unreleased
 
-Nothing yet.
+### Phone app
+- **Try it without a server.** **Try the demo**, on the first screen, opens the app with fictional data: requests, steps,
+  charts, tasks and memory. **Leave the demo**, at the top of every screen, takes you back.
+- Ready to be built for the App Store and Google Play. It is not there yet.
+- A build of the app for Android no longer stops when it opens, and asks for fewer permissions.
 
 ## 0.9.0 — 2026-12-23
 
