@@ -2,6 +2,8 @@
 # Bragnan server image: the API (default command), the worker, the `bragnan` CLI and the code
 # sandbox controller (`bragnan-sandbox`, ADR-0025).
 #   docker build -f deploy/docker/server.Dockerfile -t bragnan-server .
+# Pull requests build it to install it and test it, with --build-arg PROFILE=release-quick: the same
+# programs without link-time optimization, which is most of the time of this build (ADR-0130).
 # The worker and the CLI run local embedding models (ADR-0062) with ONNX Runtime, loaded at run
 # time from the official release below; leave them out with --build-arg FEATURES=
 # Where this version's release is, so the server can download the Python app runtime from it
@@ -12,6 +14,9 @@
 
 ARG RUST_IMAGE=rust:1.100.1-trixie
 ARG RUNTIME_IMAGE=debian:trixie-slim
+ARG FEATURES="local-embeddings"
+# The profile of Cargo.toml the programs are compiled with: `release` for every published image.
+ARG PROFILE=release
 
 # ONNX Runtime for the models of memory search: the official release, checked against its checksum.
 FROM ${RUST_IMAGE} AS onnxruntime
@@ -62,8 +67,11 @@ FROM chef AS recipe
 COPY . .
 RUN cargo chef prepare --recipe-path /recipe.json
 
-FROM chef AS build
-ARG FEATURES="local-embeddings"
+# Everything that is compiled before Bragnan's own crates, as a stage of its own: images.yml builds
+# it alone to keep, in the build cache, the dependencies of the profile pull requests use.
+FROM chef AS deps
+ARG FEATURES
+ARG PROFILE
 # How many crates to compile at once; cargo's own choice (every processor) when it is not given.
 ARG CARGO_BUILD_JOBS
 COPY --from=recipe /recipe.json /recipe.json
@@ -74,15 +82,21 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
     set -eu; \
     features=""; \
     if [ -n "$FEATURES" ]; then features="--features bragnan-worker/$FEATURES,bragnan-cli/$FEATURES"; fi; \
-    cook() { cargo chef cook --release --locked --recipe-path /recipe.json "$@"; }; \
+    cook() { cargo chef cook --profile "$PROFILE" --locked --recipe-path /recipe.json "$@"; }; \
     cook -p bragnan-api; \
     cook -p bragnan-worker -p bragnan-cli $features; \
     cook -p bragnan-sandbox
-# The JavaScript app runtime is a workspace of its own, built by crates/apps/build.rs in this folder.
+# The JavaScript app runtime is a workspace of its own, built by crates/apps/build.rs in this folder,
+# always with its own release profile.
 COPY runtimes/js/ runtimes/js/
 RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
     cargo build --release --locked --target wasm32-wasip1 --manifest-path runtimes/js/Cargo.toml \
-      --target-dir target/release/js-runtime
+      --target-dir "target/$PROFILE/js-runtime"
+
+FROM deps AS build
+ARG FEATURES
+ARG PROFILE
+ARG CARGO_BUILD_JOBS
 # Declared after the dependencies, which do not read them: other values do not compile them again.
 ARG BRAGNAN_REPOSITORY_URL=""
 ARG BRAGNAN_DEFAULT_APP_REGISTRY_URL=""
@@ -99,12 +113,12 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
     set -eu; \
     features=""; \
     if [ -n "$FEATURES" ]; then features="--features bragnan-worker/$FEATURES,bragnan-cli/$FEATURES"; fi; \
-    cargo build --release --locked -p bragnan-api; \
-    cargo build --release --locked -p bragnan-worker -p bragnan-cli $features; \
-    cargo build --release --locked -p bragnan-sandbox; \
+    cargo build --profile "$PROFILE" --locked -p bragnan-api; \
+    cargo build --profile "$PROFILE" --locked -p bragnan-worker -p bragnan-cli $features; \
+    cargo build --profile "$PROFILE" --locked -p bragnan-sandbox; \
     mkdir -p /out; \
-    cp target/release/bragnan-api target/release/bragnan-worker target/release/bragnan \
-       target/release/bragnan-sandbox /out/
+    cp "target/$PROFILE/bragnan-api" "target/$PROFILE/bragnan-worker" "target/$PROFILE/bragnan" \
+       "target/$PROFILE/bragnan-sandbox" /out/
 
 FROM ${RUNTIME_IMAGE}
 # upgrade: the Debian security fixes published since the base image was built.

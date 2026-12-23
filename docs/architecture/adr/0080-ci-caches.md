@@ -27,7 +27,7 @@ diverge at every merge.
   than a day, so the package keeps about one cache per image and architecture.
 - **The server image compiles its dependencies in a layer of their own** with `cargo-chef` (the
   official release, pinned by version and checksum), with the same release profile as the published
-  image. The worker and the CLI, which have the same features, are compiled together; the API and
+  image (pull requests build it with a quicker profile since ADR-0130). The worker and the CLI, which have the same features, are compiled together; the API and
   the sandbox controller keep their own build, without the local models. The layer changes with the
   manifests, the lock file or the toolchain. Build arguments that differ between `main` and pull
   requests are declared after it.

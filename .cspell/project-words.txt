@@ -65,6 +65,7 @@ BYSECOND
 BYSETPOS
 BYWEEKNO
 BYYEARDAY
+cacheonly
 caddytls
 calcom
 caldav
