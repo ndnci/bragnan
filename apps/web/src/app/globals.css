@@ -482,6 +482,56 @@ main:has(.answer-card) .hologram {
     inset 0 -1px 0 color-mix(in srgb, var(--tone) 22%, transparent);
   /* The height its arrow points at. */
   --at: 50%;
+  /*
+   * The card with its arrow on the left, or on top: the sides curve into it, and its tip is round. On the
+   * left it leaves a round end (one line) or a straight side (several): one drawing for each, laid
+   * together, and the second one shrinks to nothing where the side is not straight.
+   */
+  --flank: min(9px, var(--at) - 20px);
+  --cut: shape(
+    from 31px 0,
+    hline to calc(100% - 20px),
+    arc to 100% 20px of 20px cw,
+    vline to calc(100% - 20px),
+    arc to calc(100% - 20px) 100% of 20px cw,
+    hline to 31px,
+    arc to 11px calc(100% - 20px) of 20px cw,
+    vline to 20px,
+    arc to 31px 0 of 20px cw,
+    close,
+    move to 20px calc(var(--at) + 9px),
+    hline to 12.3px,
+    curve to 2.6px calc(var(--at) + 1.7px) with 11.2px calc(var(--at) + 6px) / 6.6px calc(var(--at) + 4.4px),
+    curve to 2.6px calc(var(--at) - 1.7px) with 0 var(--at),
+    curve to 12.3px calc(var(--at) - 9px) with 6.6px calc(var(--at) - 4.4px) / 11.2px calc(var(--at) - 6px),
+    hline to 20px,
+    close,
+    move to 20px calc(var(--at) + var(--flank)),
+    hline to 11px,
+    curve to 2.6px calc(var(--at) + 1.7px) with 11px calc(var(--at) + var(--flank) * 0.7) / 6.6px
+      calc(var(--at) + 4.4px),
+    curve to 2.6px calc(var(--at) - 1.7px) with 0 var(--at),
+    curve to 11px calc(var(--at) - var(--flank)) with 6.6px calc(var(--at) - 4.4px) / 11px
+      calc(var(--at) - var(--flank) * 0.7),
+    hline to 20px,
+    close
+  );
+  --cut-top: shape(
+    from 20px 11px,
+    hline to calc(50% - 9px),
+    curve to calc(50% - 1.7px) 2.6px with calc(50% - 6.4px) 11px / calc(50% - 4.4px) 6.6px,
+    curve to calc(50% + 1.7px) 2.6px with 50% 0,
+    curve to calc(50% + 9px) 11px with calc(50% + 4.4px) 6.6px / calc(50% + 6.4px) 11px,
+    hline to calc(100% - 20px),
+    arc to 100% 31px of 20px cw,
+    vline to calc(100% - 20px),
+    arc to calc(100% - 20px) 100% of 20px cw,
+    hline to 20px,
+    arc to 0 calc(100% - 20px) of 20px cw,
+    vline to 31px,
+    arc to 20px 11px of 20px cw,
+    close
+  );
   box-shadow:
     0 1px 2px #0000001f,
     0 14px 40px -8px #0000004d;
@@ -498,7 +548,7 @@ main:has(.answer-card) .hologram {
   content: "";
   position: absolute;
   z-index: -1;
-  inset: 0 0 0 -9px;
+  inset: 0 0 0 -11px;
   background:
     linear-gradient(
       135deg,
@@ -509,22 +559,7 @@ main:has(.answer-card) .hologram {
     ),
     var(--glass);
   backdrop-filter: blur(20px) saturate(1.7) brightness(var(--glass-light, 0.92));
-  clip-path: shape(
-    from 29px 0,
-    hline to calc(100% - 20px),
-    arc to 100% 20px of 20px cw,
-    vline to calc(100% - 20px),
-    arc to calc(100% - 20px) 100% of 20px cw,
-    hline to 29px,
-    arc to 9px calc(100% - 20px) of 20px cw,
-    vline to 20px,
-    arc to 29px 0 of 20px cw,
-    close,
-    move to 0 var(--at),
-    line to 14px calc(var(--at) - 14px),
-    vline to calc(var(--at) + 14px),
-    close
-  );
+  clip-path: var(--cut);
 }
 /* The edge catches the light, open where the arrow leaves it. */
 .speech::after {
@@ -591,23 +626,8 @@ main:has(.answer-card) .hologram {
     text-align: center;
   }
   .speech::before {
-    inset: -9px 0 0;
-    clip-path: shape(
-      from 20px 9px,
-      hline to calc(100% - 20px),
-      arc to 100% 29px of 20px cw,
-      vline to calc(100% - 20px),
-      arc to calc(100% - 20px) 100% of 20px cw,
-      hline to 20px,
-      arc to 0 calc(100% - 20px) of 20px cw,
-      vline to 29px,
-      arc to 20px 9px of 20px cw,
-      close,
-      move to 50% 0,
-      line to calc(50% + 14px) 14px,
-      hline to calc(50% - 14px),
-      close
-    );
+    inset: -11px 0 0;
+    clip-path: var(--cut-top);
   }
   .speech > div {
     justify-content: center;
@@ -663,23 +683,8 @@ main:has(.answer-card) .hologram {
   --mouth: 50% 0;
 }
 .speech[data-inline]::before {
-  inset: -9px 0 0;
-  clip-path: shape(
-    from 20px 9px,
-    hline to calc(100% - 20px),
-    arc to 100% 29px of 20px cw,
-    vline to calc(100% - 20px),
-    arc to calc(100% - 20px) 100% of 20px cw,
-    hline to 20px,
-    arc to 0 calc(100% - 20px) of 20px cw,
-    vline to 29px,
-    arc to 20px 9px of 20px cw,
-    close,
-    move to 50% 0,
-    line to calc(50% + 14px) 14px,
-    hline to calc(50% - 14px),
-    close
-  );
+  inset: -11px 0 0;
+  clip-path: var(--cut-top);
 }
 @keyframes speech-in-place {
   from {

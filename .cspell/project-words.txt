@@ -220,6 +220,7 @@ healthz
 heix
 hexdigit
 Hinnant
+hline
 HNSW
 holi
 homeassistant
@@ -580,6 +581,7 @@ vikunja
 Virgilio
 virgilio
 Vixie
+vline
 voxtral
 vtimezone
 wamid
