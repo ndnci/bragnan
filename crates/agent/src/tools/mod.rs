@@ -311,7 +311,11 @@ pub trait Tool: Send + Sync {
     /// What the call does, one thing after the other, for a tool whose arguments a person would not
     /// recognize (the handle of a key): shown instead of them. `args` has its secrets removed. Default:
     /// none, the arguments themselves.
-    fn approval_shown<'a>(&'a self, _ctx: &'a ToolCtx, _args: &'a Value) -> BoxFuture<'a, Option<Vec<Shown>>> {
+    fn approval_shown<'a>(
+        &'a self,
+        _ctx: &'a ToolCtx,
+        _args: &'a Value,
+    ) -> BoxFuture<'a, Option<Vec<Shown>>> {
         Box::pin(async { None })
     }
 

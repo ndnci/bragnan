@@ -699,7 +699,8 @@ mod tests {
 
     #[test]
     fn a_key_is_sent_with_the_word_before_it() {
-        let auth = auth_of(&json!({ "handle": "vh_x", "as": "header", "name": "Authorization", "prefix": "Bot" }));
+        let auth =
+            auth_of(&json!({ "handle": "vh_x", "as": "header", "name": "Authorization", "prefix": "Bot" }));
         let auth = auth.unwrap();
         assert_eq!(sent_as(&auth), "Authorization: Bot ••••");
         let mut key = Key::new(None, "abc");

@@ -492,9 +492,7 @@ async fn prepare(
         }
         Checked::Failed("not_found") => return Err(Error::field(tried, "not_found")),
         // Described by hand: it may not run yet. Kept, and shown with what is wrong.
-        Checked::Failed(code @ ("unreachable" | "timeout"))
-            if matches!(&setup, Setup::Custom(c) if c.kind == Kind::Rest && c.test_path.is_none()) =>
-        {
+        Checked::Failed(code @ ("unreachable" | "timeout")) if matches!(&setup, Setup::Custom(c) if c.kind == Kind::Rest && c.test_path.is_none()) => {
             code
         }
         Checked::Failed(code @ ("not_allowed" | "unreachable" | "timeout" | "not_graphql")) => {
@@ -740,8 +738,7 @@ pub async fn update(
     if let Some((p, key)) = &prepared {
         let target = p.setup.target(&state.cfg.api_private)?;
         let name = body.name.as_deref().unwrap_or(&current.name);
-        change.secret_id =
-            Some(keep_key(&state, &mut tx, &ctx, name, &target, key, Some(&current)).await?);
+        change.secret_id = Some(keep_key(&state, &mut tx, &ctx, name, &target, key, Some(&current)).await?);
         change.setup = (p.setup != in_use).then_some(&p.setup);
     }
     store::update(&mut tx, ctx.scope(), "user", id, change).await?;

@@ -428,7 +428,9 @@ async fn a_key_is_sent_with_the_word_before_it_and_really_tried() {
     let key = json!({ "secret": format!(" {KEY}\n") });
     let add = |setup: Value| json!({ "name": "Bot", "setup": setup, "key": key });
 
-    let (s, v) = i.ask("POST", "/api/v1/apis", add(bot(&api, "", Some("/me")))).await;
+    let (s, v) = i
+        .ask("POST", "/api/v1/apis", add(bot(&api, "", Some("/me"))))
+        .await;
     assert_eq!(
         (s, refused(&v)),
         (StatusCode::UNPROCESSABLE_ENTITY, ("key.secret", "unauthorized")),
@@ -442,14 +444,26 @@ async fn a_key_is_sent_with_the_word_before_it_and_really_tried() {
         (StatusCode::UNPROCESSABLE_ENTITY, ("test_path", "not_found")),
         "{v}"
     );
-    let (_, v) = i.ask("POST", "/api/v1/apis", add(bot(&api, "Bot", Some("me")))).await;
+    let (_, v) = i
+        .ask("POST", "/api/v1/apis", add(bot(&api, "Bot", Some("me"))))
+        .await;
     assert_eq!(refused(&v), ("test_path", "invalid"), "{v}");
-    let (s, v) = i.ask("POST", "/api/v1/apis", add(bot(&api, "Bot", Some("/me")))).await;
-    assert_eq!((s, v["status"].as_str()), (StatusCode::CREATED, Some("ok")), "{v}");
+    let (s, v) = i
+        .ask("POST", "/api/v1/apis", add(bot(&api, "Bot", Some("/me"))))
+        .await;
+    assert_eq!(
+        (s, v["status"].as_str()),
+        (StatusCode::CREATED, Some("ok")),
+        "{v}"
+    );
 
     // Without an address to try, it answers and nothing more is known, until it is used.
     let (s, v) = i.ask("POST", "/api/v1/apis", add(bot(&api, "Bot", None))).await;
-    assert_eq!((s, v["status"].as_str()), (StatusCode::CREATED, Some("answers")), "{v}");
+    assert_eq!(
+        (s, v["status"].as_str()),
+        (StatusCode::CREATED, Some("answers")),
+        "{v}"
+    );
     assert_eq!(i.count("secrets").await, 1, "the same key is the same item");
     let uri = format!("/api/v1/apis/{}", v["id"].as_str().unwrap());
     let before = api.calls().len();
@@ -458,14 +472,18 @@ async fn a_key_is_sent_with_the_word_before_it_and_really_tried() {
     assert_eq!(api.calls().len(), before + 1, "a check is a request");
     let id = v["id"].as_str().unwrap().parse().unwrap();
     let scope = i.scope().await;
-    bragnan_apis::store::record_use(&i.db, scope, id, 404).await.unwrap();
+    bragnan_apis::store::record_use(&i.db, scope, id, 404)
+        .await
+        .unwrap();
     let (_, all) = i.ask("GET", "/api/v1/apis", Value::Null).await;
     let status = |all: &Value| {
         let one = all.as_array().unwrap().iter().find(|c| c["id"] == v["id"]);
         one.unwrap()["status"].as_str().unwrap().to_owned()
     };
     assert_eq!(status(&all), "answers");
-    bragnan_apis::store::record_use(&i.db, scope, id, 200).await.unwrap();
+    bragnan_apis::store::record_use(&i.db, scope, id, 200)
+        .await
+        .unwrap();
     let (_, all) = i.ask("GET", "/api/v1/apis", Value::Null).await;
     assert_eq!(status(&all), "ok");
 }
@@ -488,7 +506,9 @@ async fn a_new_key_takes_the_place_of_the_old_one_in_the_vault() {
     );
 
     api.change_key("another-key");
-    let (s, v) = i.ask("PATCH", &uri, json!({ "key": { "secret": "another-key" } })).await;
+    let (s, v) = i
+        .ask("PATCH", &uri, json!({ "key": { "secret": "another-key" } }))
+        .await;
     assert_eq!((s, &v["key"]["id"]), (StatusCode::OK, &secret), "{v}");
     assert_eq!(i.count("secrets").await, 1);
 
@@ -506,7 +526,9 @@ async fn a_new_key_takes_the_place_of_the_old_one_in_the_vault() {
     let (s, v) = i.ask("POST", "/api/v1/apis", again).await;
     assert_eq!(s, StatusCode::CREATED, "{v}");
     api.change_key("a-third-key");
-    let (s, v) = i.ask("PATCH", &uri, json!({ "key": { "secret": "a-third-key" } })).await;
+    let (s, v) = i
+        .ask("PATCH", &uri, json!({ "key": { "secret": "a-third-key" } }))
+        .await;
     assert_eq!(s, StatusCode::OK, "{v}");
     assert_ne!(v["key"]["id"], secret);
     assert_eq!(i.count("secrets").await, 2);
