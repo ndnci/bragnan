@@ -507,6 +507,7 @@ mod tests {
             system: None,
             context: None,
             reuse_history: false,
+            brief: false,
             session: None,
             messages: vec![ChatMessage::text(
                 Role::User,
@@ -560,6 +561,7 @@ mod tests {
             system: None,
             context: None,
             reuse_history: false,
+            brief: false,
             session: None,
             messages: vec![ChatMessage::text(
                 Role::User,

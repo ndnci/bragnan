@@ -189,6 +189,21 @@ async fn server() -> String {
                 }
             }),
         )
+        // Says how it was asked to think; one of its models always does.
+        .route(
+            "/thinks/v1/chat/completions",
+            post(|body: String| async move {
+                let v: serde_json::Value = serde_json::from_str(&body).unwrap();
+                let asked = v["reasoning"]["effort"].as_str().unwrap_or("as it likes");
+                if v["model"] == "lab/always" && asked == "none" {
+                    return Response::builder()
+                        .status(400)
+                        .body(Body::from("Reasoning is mandatory for this endpoint and cannot be disabled."))
+                        .unwrap();
+                }
+                sse(&format!("data: {{\"choices\":[{{\"delta\":{{\"content\":\"{asked}\"}},\"finish_reason\":\"stop\"}}]}}\n\ndata: [DONE]\n\n"))
+            }),
+        )
         .route("/slow/v1/chat/completions", post(|| async { StatusCode::TOO_MANY_REQUESTS }))
         .route(
             "/echo/v1/chat/completions",
@@ -216,6 +231,7 @@ fn req(model: &str) -> ChatRequest {
         system: Some("You are Nova.".into()),
         context: None,
         reuse_history: false,
+        brief: false,
         session: None,
         messages: vec![ChatMessage::text(Role::User, "Hi")],
         max_tokens: 256,
@@ -682,4 +698,26 @@ async fn opencode_is_told_which_conversation_it_is() {
     // The others are never told.
     let other = build(cfg(ProviderKind::Openrouter, base, Some(KEY)), Mode::Test).unwrap();
     assert!(other.chat(ask(Some("conversation-7"))).await.is_err());
+}
+
+#[tokio::test]
+async fn a_brief_answer_is_asked_for_without_thinking() {
+    let base = format!("{}/thinks/v1", server().await);
+    let asked = async |kind: ProviderKind, model: &str, brief: bool| {
+        let p = build(cfg(kind, base.clone(), Some(KEY)), Mode::Test).unwrap();
+        let (text, _, _) = collect(p.as_ref(), ChatRequest { brief, ..req(model) }).await;
+        text
+    };
+    assert_eq!(asked(ProviderKind::Openrouter, "lab/some", true).await, "none");
+    // A model that always thinks refuses: asked again without it, it answers.
+    assert_eq!(
+        asked(ProviderKind::Openrouter, "lab/always", true).await,
+        "as it likes"
+    );
+    // An ordinary answer, and a service that has no such setting, are left alone.
+    assert_eq!(
+        asked(ProviderKind::Openrouter, "lab/some", false).await,
+        "as it likes"
+    );
+    assert_eq!(asked(ProviderKind::Groq, "lab/some", true).await, "as it likes");
 }
