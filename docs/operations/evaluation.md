@@ -101,6 +101,18 @@ stay low. Close topics are where the light model's arbitration helps (ADR-0011);
 real model, so it is not part of these runs. A change that routes better raises the floors in
 the same commit.
 
+### With a real model
+
+`node scripts/live-check.mjs filing` sends 35 short messages in several languages to an instance of the
+development VM, as one person would: a holiday, then a car, back to the holiday, a new topic close to an
+old one. It counts those filed in the topic a person expects. It costs a few cents, and is not part of
+the checks of a pull request.
+
+With DeepSeek V4 Flash (OpenRouter), on 2026-12-23, on the code of version 0.9.0: **29 of 35, then 30 of
+35**. Two runs are few, and one message more or less means nothing. Most of the messages filed elsewhere
+could go in either topic; one was plainly wrong (a question on brake fluid filed with a trip to Portugal).
+A person moves a message with one press, on the line that says where it was filed.
+
 ## Reading the figures
 
 - The figures are valid only for the recorded environment (CPU, memory, PostgreSQL, Bragnan
