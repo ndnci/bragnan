@@ -1629,21 +1629,15 @@
       "exists": "您已有关于此内容的主题“{title}”：您的请求已在那里。",
       "looksLike": "这看起来像是您的另一个主题：“{title}”。",
       "looksNew": "这看起来像是一个新主题。",
-      "putBack": "放回“{title}”下",
-      "keepApart": "为其单独创建一个主题",
-      "moveThere": "移至那里",
-      "makeNew": "为其创建一个主题",
-      "other": "另一个主题"
+      "putBack": "放回“{title}”下"
     },
     "changeTopic": {
       "open": "更改主题",
       "title": "更改主题",
       "intro": "归类到错误的主题了？移动此请求及其答案，后续消息将跟随。",
-      "existing": "移动到主题",
       "pick": "选择主题",
       "none": "没有其他主题",
       "move": "移动",
-      "new": "或新建主题",
       "create": "创建并移动",
       "done": "已移动到“{title}”。",
       "needs": "请先在列表中选择一个主题。"

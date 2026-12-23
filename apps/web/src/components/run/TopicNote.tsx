@@ -1,7 +1,14 @@
 "use client";
 
 import { ActionIcon, Button, Tooltip } from "@mantine/core";
-import { IconArrowBackUp, IconFolder, IconFolderPlus, IconFolderSymlink, IconX } from "@tabler/icons-react";
+import {
+  IconArrowBackUp,
+  IconFolder,
+  IconFolderPlus,
+  IconFolderSymlink,
+  IconPin,
+  IconX,
+} from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useMoveRunToTopic } from "@/lib/api";
@@ -13,7 +20,8 @@ import { ChangeTopic } from "./RunDetails";
 
 /**
  * Where the request was filed by itself, or could be (ADR-0116): said beside the answer, with one button
- * to undo or accept it and one for any other topic. Nothing when it stayed where the person was.
+ * to undo or accept it, one for a topic there is and one for a new one. Nothing when it stayed where the
+ * person was. Each of them teaches where the next ones go, as saying no to a proposal does (ADR-0134).
  */
 export function TopicNote({ filed, runId }: { filed: RoutedContext; runId: string }) {
   const t = useTranslations("run.filed");
@@ -37,7 +45,7 @@ export function TopicNote({ filed, runId }: { filed: RoutedContext; runId: strin
       : t(filed.askedNew ? "exists" : "joined", { title });
   const act = proposed
     ? {
-        label: t(proposed.id ? "moveThere" : "makeNew"),
+        label: proposed.id ? t("moveThere", { title: proposed.title }) : t("makeNew"),
         icon: proposed.id ? IconFolderSymlink : IconFolderPlus,
         to: proposed.id ? { context_id: proposed.id } : { title: proposed.title },
       }
@@ -56,7 +64,10 @@ export function TopicNote({ filed, runId }: { filed: RoutedContext; runId: strin
     >
       <div className="flex items-start gap-2 text-xs text-muted">
         <IconFolder size={14} className="mt-px shrink-0 text-accent" aria-hidden="true" />
-        <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{said}</span>
+        <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+          {said}
+          {filed.learned && !proposed && <> {t("learned")}</>}
+        </span>
         <Tooltip label={tc("close")}>
           <ActionIcon
             size="xs"
@@ -80,7 +91,7 @@ export function TopicNote({ filed, runId }: { filed: RoutedContext; runId: strin
             label: { whiteSpace: "normal", textAlign: "start", overflowWrap: "anywhere" },
           }}
           leftSection={<act.icon size={13} aria-hidden="true" />}
-          loading={move.isPending}
+          loading={move.isPending && move.variables.context_id !== filed.id}
           onClick={() =>
             move.mutate(
               { id: runId, ...act.to },
@@ -90,13 +101,27 @@ export function TopicNote({ filed, runId }: { filed: RoutedContext; runId: strin
         >
           {act.label}
         </Button>
-        <ChangeTopic
-          runId={runId}
-          current={filed.id}
-          label={t("other")}
-          light
-          onMoved={(c) => moved(c.context_id)}
-        />
+        {proposed && (
+          <Button
+            size="compact-xs"
+            variant="light"
+            color="gray"
+            leftSection={<IconPin size={13} aria-hidden="true" />}
+            loading={move.isPending && move.variables.context_id === filed.id}
+            onClick={() =>
+              move.mutate(
+                { id: runId, context_id: filed.id },
+                { onSuccess: (c) => moved(c.context_id), onError: notify.error },
+              )
+            }
+          >
+            {t("stay")}
+          </Button>
+        )}
+        <ChangeTopic runId={runId} current={filed.id} way="existing" onMoved={(c) => moved(c.context_id)} />
+        {typeof act.to.title !== "string" && (
+          <ChangeTopic runId={runId} current={filed.id} way="new" onMoved={(c) => moved(c.context_id)} />
+        )}
       </div>
     </div>
   );

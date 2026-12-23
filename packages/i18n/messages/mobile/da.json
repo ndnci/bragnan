@@ -357,10 +357,7 @@
     "exists": "Du har allerede et emne om dette, “{title}”: din anmodning er der.",
     "looksLike": "Det ligner et andet af dine emner: “{title}”.",
     "looksNew": "Det ligner et nyt emne.",
-    "putBack": "Læg det tilbage under “{title}”",
-    "keepApart": "Giv det sit eget emne",
-    "moveThere": "Flyt det dertil",
-    "makeNew": "Opret et emne til det"
+    "putBack": "Læg det tilbage under “{title}”"
   },
   "private": {
     "start": "Privat",

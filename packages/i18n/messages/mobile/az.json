@@ -357,10 +357,7 @@
     "exists": "Sizin artıq bu barədə bir mövzunuz var, “{title}”: sorğunuz oradadır.",
     "looksLike": "Bu, sizin digər mövzularınızdan birinə bənzəyir: “{title}”.",
     "looksNew": "Bu, yeni bir mövzu kimi görünür.",
-    "putBack": "Onu “{title}” altına geri qoy",
-    "keepApart": "Ona öz mövzusunu ver",
-    "moveThere": "Onu ora köçür",
-    "makeNew": "Bunun üçün mövzu aç"
+    "putBack": "Onu “{title}” altına geri qoy"
   },
   "private": {
     "start": "Şəxsi",

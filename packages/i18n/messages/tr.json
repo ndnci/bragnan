@@ -1629,21 +1629,15 @@
       "exists": "Bununla ilgili zaten bir konunuz var, “{title}”: talebiniz orada.",
       "looksLike": "Bu, diğer konularınızdan birine benziyor: “{title}”.",
       "looksNew": "Bu yeni bir konu gibi görünüyor.",
-      "putBack": "“{title}” altına geri koyun",
-      "keepApart": "Kendine ait bir konu verin",
-      "moveThere": "Oraya taşıyın",
-      "makeNew": "Bunun için bir konu açın",
-      "other": "Başka bir konu"
+      "putBack": "“{title}” altına geri koyun"
     },
     "changeTopic": {
       "open": "Konuyu değiştir",
       "title": "Konuyu değiştir",
       "intro": "Yanlış konu altında mı dosyalandı? Bu isteği ve cevabını taşıyın; sonraki mesajlar takip eder.",
-      "existing": "Bir konuya taşı",
       "pick": "Bir konu seç",
       "none": "Başka konu yok",
       "move": "Taşı",
-      "new": "Veya yeni bir konu",
       "create": "Oluştur ve taşı",
       "done": "“{title}” konusuna taşındı.",
       "needs": "Önce listeden bir konu seçin."

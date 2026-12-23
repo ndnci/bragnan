@@ -1629,21 +1629,15 @@
       "exists": "Du hast bereits ein Thema dazu, „{title}“: deine Anfrage ist dort.",
       "looksLike": "Dies ähnelt einem deiner anderen Themen: „{title}“.",
       "looksNew": "Dies scheint ein neues Thema zu sein.",
-      "putBack": "Zurück unter „{title}“ legen",
-      "keepApart": "Ein eigenes Thema dafür vergeben",
-      "moveThere": "Dorthin verschieben",
-      "makeNew": "Ein Thema dafür eröffnen",
-      "other": "Ein anderes Thema"
+      "putBack": "Zurück unter „{title}“ legen"
     },
     "changeTopic": {
       "open": "Thema ändern",
       "title": "Thema ändern",
       "intro": "Unter dem falschen Thema abgelegt? Verschiebe diese Anfrage und ihre Antwort; die nächsten Nachrichten folgen.",
-      "existing": "In ein Thema verschieben",
       "pick": "Thema wählen",
       "none": "Kein anderes Thema",
       "move": "Verschieben",
-      "new": "Oder ein neues Thema",
       "create": "Erstellen und verschieben",
       "done": "Nach „{title}“ verschoben.",
       "needs": "Wähle zuerst ein Thema aus der Liste."

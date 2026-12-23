@@ -55,6 +55,7 @@ import { ConnectionsSettings } from "./ConnectionsSettings";
 import { DrivesSettings } from "./DrivesSettings";
 import { ImportSettings } from "./ImportSettings";
 import { LearningSettings } from "./LearningSettings";
+import { CorrectionsSettings } from "./CorrectionsSettings";
 import { TopicsFiling } from "./TopicsFiling";
 import { LocalModelsSettings } from "./LocalModelsSettings";
 import { ApisSettings } from "./ApisSettings";
@@ -400,6 +401,7 @@ function Agent() {
     <div className="flex flex-col gap-4">
       <GuideAndSetup />
       <TopicsFiling />
+      <CorrectionsSettings />
       <LearningSettings />
       <BrowserSettings />
     </div>

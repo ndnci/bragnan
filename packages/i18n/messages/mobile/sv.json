@@ -357,10 +357,7 @@
     "exists": "Du har redan ett ämne om detta, “{title}”: din förfrågan finns där.",
     "looksLike": "Det här ser ut som ett annat av dina ämnen: “{title}”.",
     "looksNew": "Det här ser ut som ett nytt ämne.",
-    "putBack": "Lägg tillbaka det under “{title}”",
-    "keepApart": "Ge det ett eget ämne",
-    "moveThere": "Flytta det dit",
-    "makeNew": "Öppna ett ämne för det"
+    "putBack": "Lägg tillbaka det under “{title}”"
   },
   "private": {
     "start": "Privat",

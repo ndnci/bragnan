@@ -357,10 +357,7 @@
     "exists": "Já tem um tópico sobre isso, “{title}”: o seu pedido está lá.",
     "looksLike": "Isso parece outro dos seus tópicos: “{title}”.",
     "looksNew": "Isso parece um novo assunto.",
-    "putBack": "Coloque de volta em “{title}”",
-    "keepApart": "Dê a ele um tópico próprio",
-    "moveThere": "Mova para lá",
-    "makeNew": "Abra um tópico para isso"
+    "putBack": "Coloque de volta em “{title}”"
   },
   "private": {
     "start": "Privado",

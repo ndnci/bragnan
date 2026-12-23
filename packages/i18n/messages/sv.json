@@ -1629,21 +1629,15 @@
       "exists": "Du har redan ett ämne om detta, “{title}”: din förfrågan finns där.",
       "looksLike": "Det här ser ut som ett annat av dina ämnen: “{title}”.",
       "looksNew": "Det här ser ut som ett nytt ämne.",
-      "putBack": "Lägg tillbaka det under “{title}”",
-      "keepApart": "Ge det ett eget ämne",
-      "moveThere": "Flytta det dit",
-      "makeNew": "Öppna ett ämne för det",
-      "other": "Ett annat ämne"
+      "putBack": "Lägg tillbaka det under “{title}”"
     },
     "changeTopic": {
       "open": "Byt ämne",
       "title": "Ändra ämne",
       "intro": "Hamnade under fel ämne? Flytta denna förfrågan och dess svar; nästa meddelanden följer med.",
-      "existing": "Flytta till ett ämne",
       "pick": "Välj ett ämne",
       "none": "Inget annat ämne",
       "move": "Flytta",
-      "new": "Eller ett nytt ämne",
       "create": "Skapa och flytta",
       "done": "Flyttad till “{title}”.",
       "needs": "Välj först ett ämne i listan."

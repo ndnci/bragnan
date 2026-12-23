@@ -138,6 +138,8 @@ export interface RoutedContext {
   apart: string | null;
   /** The person asked for a new topic. */
   askedNew: boolean;
+  /** The person had filed a close request there by hand. */
+  learned: boolean;
 }
 
 export interface UsedMemory {
@@ -552,6 +554,7 @@ export function useRunStream(runId: string): RunView {
         proposed?: { context_id: string | null; title: string } | null;
         apart?: string | null;
         asked_new?: boolean;
+        learned?: boolean;
       };
       // Known topic: its planet lights up. New one: it leaves the sphere once the graph has it.
       if (p.created) signalUniverse({ type: "learnt" });
@@ -567,6 +570,7 @@ export function useRunStream(runId: string): RunView {
           proposed: p.proposed ? { id: p.proposed.context_id, title: p.proposed.title } : null,
           apart: p.apart ?? null,
           askedNew: !!p.asked_new,
+          learned: !!p.learned,
         },
       }));
     });

@@ -357,10 +357,7 @@
     "exists": "Sinulla on jo aihe tästä, “{title}”: pyyntösi on siellä.",
     "looksLike": "Tämä näyttää toiselta aiheeltasi: “{title}”.",
     "looksNew": "Tämä näyttää uudelta aiheelta.",
-    "putBack": "Palauta se “{title}” alle",
-    "keepApart": "Anna sille oma aihe",
-    "moveThere": "Siirrä se sinne",
-    "makeNew": "Avaa sille aihe"
+    "putBack": "Palauta se “{title}” alle"
   },
   "private": {
     "start": "Yksityinen",

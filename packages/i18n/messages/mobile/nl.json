@@ -357,10 +357,7 @@
     "exists": "Je hebt al een onderwerp hierover, “{title}”: jouw verzoek staat daar.",
     "looksLike": "Dit lijkt op een ander onderwerp van jou: “{title}”.",
     "looksNew": "Dit lijkt een nieuw onderwerp.",
-    "putBack": "Zet het terug onder “{title}”",
-    "keepApart": "Geef het een eigen onderwerp",
-    "moveThere": "Verplaats het daarheen",
-    "makeNew": "Open er een onderwerp voor"
+    "putBack": "Zet het terug onder “{title}”"
   },
   "private": {
     "start": "Privé",

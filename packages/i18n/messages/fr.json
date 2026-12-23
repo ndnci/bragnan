@@ -1629,21 +1629,15 @@
       "exists": "Vous avez déjà un sujet à ce propos, « {title} » : votre demande s’y trouve.",
       "looksLike": "Cela ressemble à un autre de vos sujets : « {title} ».",
       "looksNew": "Cela semble être un nouveau sujet.",
-      "putBack": "Remettre sous « {title} »",
-      "keepApart": "Lui donner son propre sujet",
-      "moveThere": "Déplacer là-bas",
-      "makeNew": "Ouvrir un sujet pour cela",
-      "other": "Un autre sujet"
+      "putBack": "Remettre sous « {title} »"
     },
     "changeTopic": {
       "open": "Changer de sujet",
       "title": "Changer de sujet",
       "intro": "Rangée sous le mauvais sujet ? Déplacez cette demande et sa réponse ; les messages suivants suivront.",
-      "existing": "Déplacer vers un sujet",
       "pick": "Choisir un sujet",
       "none": "Aucun autre sujet",
       "move": "Déplacer",
-      "new": "Ou un nouveau sujet",
       "create": "Créer et déplacer",
       "done": "Déplacée vers « {title} ».",
       "needs": "Choisissez d’abord un sujet dans la liste."

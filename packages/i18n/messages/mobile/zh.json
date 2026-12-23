@@ -357,10 +357,7 @@
     "exists": "您已有关于此内容的主题“{title}”：您的请求已在那里。",
     "looksLike": "这看起来像是您的另一个主题：“{title}”。",
     "looksNew": "这看起来像是一个新主题。",
-    "putBack": "放回“{title}”下",
-    "keepApart": "为其单独创建一个主题",
-    "moveThere": "移至那里",
-    "makeNew": "为其创建一个主题"
+    "putBack": "放回“{title}”下"
   },
   "private": {
     "start": "私密",

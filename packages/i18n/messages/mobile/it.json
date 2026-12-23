@@ -357,10 +357,7 @@
     "exists": "Hai già un argomento su questo, “{title}”: la tua richiesta è lì.",
     "looksLike": "Sembra un altro dei tuoi argomenti: “{title}”.",
     "looksNew": "Sembra un nuovo argomento.",
-    "putBack": "Rimettilo sotto “{title}”",
-    "keepApart": "Dagli un argomento proprio",
-    "moveThere": "Spostalo lì",
-    "makeNew": "Apri un argomento per questo"
+    "putBack": "Rimettilo sotto “{title}”"
   },
   "private": {
     "start": "Privato",

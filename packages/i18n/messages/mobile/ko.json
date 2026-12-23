@@ -357,10 +357,7 @@
     "exists": "이에 대한 주제가 이미 있습니다, “{title}”: 귀하의 요청이 거기에 있습니다.",
     "looksLike": "이것은 귀하의 다른 주제처럼 보입니다: “{title}”.",
     "looksNew": "이것은 새로운 주제처럼 보입니다.",
-    "putBack": "“{title}” 아래로 다시 이동",
-    "keepApart": "자체 주제를 부여",
-    "moveThere": "거기로 이동",
-    "makeNew": "이에 대한 주제 열기"
+    "putBack": "“{title}” 아래로 다시 이동"
   },
   "private": {
     "start": "비공개",

@@ -357,10 +357,7 @@
     "exists": "この件についてはすでにトピック「{title}」があります。あなたのリクエストはそちらにあります。",
     "looksLike": "これはあなたの別のトピック「{title}」のように見えます。",
     "looksNew": "これは新しい話題のように見えます。",
-    "putBack": "「{title}」の下に戻す",
-    "keepApart": "独自のトピックを割り当てる",
-    "moveThere": "そこに移動する",
-    "makeNew": "トピックを開く"
+    "putBack": "「{title}」の下に戻す"
   },
   "private": {
     "start": "プライベート",

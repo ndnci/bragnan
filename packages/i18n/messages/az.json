@@ -1629,21 +1629,15 @@
       "exists": "Sizin artıq bu barədə bir mövzunuz var, “{title}”: sorğunuz oradadır.",
       "looksLike": "Bu, sizin digər mövzularınızdan birinə bənzəyir: “{title}”.",
       "looksNew": "Bu, yeni bir mövzu kimi görünür.",
-      "putBack": "Onu “{title}” altına geri qoy",
-      "keepApart": "Ona öz mövzusunu ver",
-      "moveThere": "Onu ora köçür",
-      "makeNew": "Bunun üçün mövzu aç",
-      "other": "Başqa mövzu"
+      "putBack": "Onu “{title}” altına geri qoy"
     },
     "changeTopic": {
       "open": "Mövzunu dəyiş",
       "title": "Mövzunu dəyiş",
       "intro": "Yanlış mövzu altında qeyd olunub? Bu sorğu və cavabını köçürün; sonrakı mesajlar izləyir.",
-      "existing": "Mövzuya köçür",
       "pick": "Bir mövzu seç",
       "none": "Başqa mövzu yoxdur",
       "move": "Köçür",
-      "new": "Və ya yeni mövzu",
       "create": "Yarat və köçür",
       "done": "“{title}” mövzusuna köçürüldü.",
       "needs": "Əvvəlcə siyahıda bir mövzu seçin."

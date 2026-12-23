@@ -1629,21 +1629,15 @@
       "exists": "Du har allerede et emne om dette, “{title}”: din anmodning er der.",
       "looksLike": "Det ligner et andet af dine emner: “{title}”.",
       "looksNew": "Det ligner et nyt emne.",
-      "putBack": "Læg det tilbage under “{title}”",
-      "keepApart": "Giv det sit eget emne",
-      "moveThere": "Flyt det dertil",
-      "makeNew": "Opret et emne til det",
-      "other": "Et andet emne"
+      "putBack": "Læg det tilbage under “{title}”"
     },
     "changeTopic": {
       "open": "Skift emne",
       "title": "Skift emne",
       "intro": "Placeret under det forkerte emne? Flyt denne anmodning og dens svar; de næste beskeder følger med.",
-      "existing": "Flyt til et emne",
       "pick": "Vælg et emne",
       "none": "Intet andet emne",
       "move": "Flyt",
-      "new": "Eller et nyt emne",
       "create": "Opret og flyt",
       "done": "Flyttet til “{title}”.",
       "needs": "Vælg først et emne på listen."

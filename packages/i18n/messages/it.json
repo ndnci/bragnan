@@ -1629,21 +1629,15 @@
       "exists": "Hai già un argomento su questo, “{title}”: la tua richiesta è lì.",
       "looksLike": "Sembra un altro dei tuoi argomenti: “{title}”.",
       "looksNew": "Sembra un nuovo argomento.",
-      "putBack": "Rimettilo sotto “{title}”",
-      "keepApart": "Dagli un argomento proprio",
-      "moveThere": "Spostalo lì",
-      "makeNew": "Apri un argomento per questo",
-      "other": "Un altro argomento"
+      "putBack": "Rimettilo sotto “{title}”"
     },
     "changeTopic": {
       "open": "Cambia argomento",
       "title": "Cambia argomento",
       "intro": "Archiviata nell'argomento sbagliato? Sposta questa richiesta e la sua risposta; i messaggi successivi seguiranno.",
-      "existing": "Sposta in un argomento",
       "pick": "Scegli un argomento",
       "none": "Nessun altro argomento",
       "move": "Sposta",
-      "new": "Oppure un nuovo argomento",
       "create": "Crea e sposta",
       "done": "Spostata in «{title}».",
       "needs": "Prima scegli un argomento nell’elenco."

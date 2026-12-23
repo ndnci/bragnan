@@ -1629,21 +1629,15 @@
       "exists": "Je hebt al een onderwerp hierover, “{title}”: jouw verzoek staat daar.",
       "looksLike": "Dit lijkt op een ander onderwerp van jou: “{title}”.",
       "looksNew": "Dit lijkt een nieuw onderwerp.",
-      "putBack": "Zet het terug onder “{title}”",
-      "keepApart": "Geef het een eigen onderwerp",
-      "moveThere": "Verplaats het daarheen",
-      "makeNew": "Open er een onderwerp voor",
-      "other": "Een ander onderwerp"
+      "putBack": "Zet het terug onder “{title}”"
     },
     "changeTopic": {
       "open": "Onderwerp wijzigen",
       "title": "Onderwerp wijzigen",
       "intro": "Verkeerd onderwerp? Verplaats deze aanvraag en het antwoord; de volgende berichten volgen.",
-      "existing": "Verplaats naar een onderwerp",
       "pick": "Kies een onderwerp",
       "none": "Geen ander onderwerp",
       "move": "Verplaats",
-      "new": "Of een nieuw onderwerp",
       "create": "Aanmaken en verplaatsen",
       "done": "Verplaatst naar “{title}”.",
       "needs": "Kies eerst een onderwerp uit de lijst."

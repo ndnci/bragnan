@@ -30,52 +30,76 @@ export function Pick({
   many?: boolean;
   onChange: (chosen: string[]) => void;
 }) {
+  const said = options.filter((o) => chosen.includes(o.value)).map((o) => o.label);
+  return (
+    <Opener label={label} value={said.join(", ")} done={many}>
+      {(close) => (
+        <PickList
+          options={options}
+          chosen={chosen}
+          many={many}
+          onPick={(value) => {
+            if (many)
+              return onChange(
+                chosen.includes(value) ? chosen.filter((c) => c !== value) : [...chosen, value],
+              );
+            onChange([value]);
+            close();
+          }}
+        />
+      )}
+    </Opener>
+  );
+}
+
+/** The options of a list, with its own search when they are many. */
+export function PickList({
+  options,
+  chosen,
+  many = false,
+  onPick,
+}: {
+  options: PickOption[];
+  chosen: string[];
+  many?: boolean;
+  onPick: (value: string) => void;
+}) {
   const t = useTranslations("pick");
   const theme = useTheme();
   const [search, setSearch] = useState("");
   const words = fold(search).split(/\s+/).filter(Boolean);
   const shown = options.filter((o) => words.every((w) => fold(o.label).includes(w)));
-  const said = options.filter((o) => chosen.includes(o.value)).map((o) => o.label);
   return (
-    <Opener label={label} value={said.join(", ")} onClose={() => setSearch("")} done={many}>
-      {(close) => (
-        <>
-          {options.length >= SEARCH_FROM && (
-            <TextInput
-              value={search}
-              onChangeText={setSearch}
-              placeholder={t("search")}
-              accessibilityLabel={t("search")}
-              placeholderTextColor={theme.muted}
-              style={[styles.search, { color: theme.text, borderColor: theme.line }]}
-            />
-          )}
-          <ScrollView keyboardShouldPersistTaps="handled" style={styles.options}>
-            {shown.map((o) => {
-              const on = chosen.includes(o.value);
-              return (
-                <Pressable
-                  key={o.value}
-                  accessibilityRole={many ? "checkbox" : "radio"}
-                  accessibilityState={{ checked: on }}
-                  onPress={() => {
-                    if (many)
-                      return onChange(on ? chosen.filter((c) => c !== o.value) : [...chosen, o.value]);
-                    onChange([o.value]);
-                    close();
-                  }}
-                  style={[styles.option, { borderColor: theme.line }]}
-                >
-                  <Text style={[styles.text, { color: on ? theme.accent : theme.text }]}>{o.label}</Text>
-                  {on && <Text style={[styles.text, { color: theme.accent }]}>✓</Text>}
-                </Pressable>
-              );
-            })}
-            {shown.length === 0 && <Text style={[styles.text, { color: theme.muted }]}>{t("nothing")}</Text>}
-          </ScrollView>
-        </>
+    <>
+      {options.length >= SEARCH_FROM && (
+        <TextInput
+          value={search}
+          onChangeText={setSearch}
+          placeholder={t("search")}
+          accessibilityLabel={t("search")}
+          placeholderTextColor={theme.muted}
+          style={[styles.search, { color: theme.text, borderColor: theme.line }]}
+        />
       )}
-    </Opener>
+      <ScrollView keyboardShouldPersistTaps="handled" style={styles.options}>
+        {shown.map((o) => {
+          const on = chosen.includes(o.value);
+          return (
+            <Pressable
+              key={o.value}
+              accessibilityRole={many ? "checkbox" : "radio"}
+              accessibilityState={{ checked: on }}
+              onPress={() => onPick(o.value)}
+              style={[styles.option, { borderColor: theme.line }]}
+            >
+              <Text style={[styles.text, { color: on ? theme.accent : theme.text }]}>{o.label}</Text>
+              {on && <Text style={[styles.text, { color: theme.accent }]}>✓</Text>}
+            </Pressable>
+          );
+        })}
+        {shown.length === 0 && <Text style={[styles.text, { color: theme.muted }]}>{t("nothing")}</Text>}
+      </ScrollView>
+    </>
   );
 }
 

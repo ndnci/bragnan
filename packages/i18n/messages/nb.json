@@ -1629,21 +1629,15 @@
       "exists": "Du har allerede et emne om dette, “{title}”: forespørselen din er der.",
       "looksLike": "Dette ser ut som et annet av emnene dine: “{title}”.",
       "looksNew": "Dette ser ut som et nytt emne.",
-      "putBack": "Sett det tilbake under “{title}”",
-      "keepApart": "Gi det et eget emne",
-      "moveThere": "Flytt det dit",
-      "makeNew": "Åpne et emne for det",
-      "other": "Et annet emne"
+      "putBack": "Sett det tilbake under “{title}”"
     },
     "changeTopic": {
       "open": "Bytt emne",
       "title": "Endre emne",
       "intro": "Feil emne? Flytt denne forespørselen og svaret; de neste meldingene følger med.",
-      "existing": "Flytt til et emne",
       "pick": "Velg et emne",
       "none": "Ingen andre emner",
       "move": "Flytt",
-      "new": "Eller et nytt emne",
       "create": "Opprett og flytt",
       "done": "Flyttet til «{title}».",
       "needs": "Velg først et emne i listen."

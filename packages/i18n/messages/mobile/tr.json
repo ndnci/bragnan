@@ -357,10 +357,7 @@
     "exists": "Bununla ilgili zaten bir konunuz var, “{title}”: talebiniz orada.",
     "looksLike": "Bu, diğer konularınızdan birine benziyor: “{title}”.",
     "looksNew": "Bu yeni bir konu gibi görünüyor.",
-    "putBack": "“{title}” altına geri koyun",
-    "keepApart": "Kendine ait bir konu verin",
-    "moveThere": "Oraya taşıyın",
-    "makeNew": "Bunun için bir konu açın"
+    "putBack": "“{title}” altına geri koyun"
   },
   "private": {
     "start": "Özel",

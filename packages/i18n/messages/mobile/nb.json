@@ -357,10 +357,7 @@
     "exists": "Du har allerede et emne om dette, “{title}”: forespørselen din er der.",
     "looksLike": "Dette ser ut som et annet av emnene dine: “{title}”.",
     "looksNew": "Dette ser ut som et nytt emne.",
-    "putBack": "Sett det tilbake under “{title}”",
-    "keepApart": "Gi det et eget emne",
-    "moveThere": "Flytt det dit",
-    "makeNew": "Åpne et emne for det"
+    "putBack": "Sett det tilbake under “{title}”"
   },
   "private": {
     "start": "Privat",

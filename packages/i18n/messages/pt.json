@@ -1629,21 +1629,15 @@
       "exists": "Já tem um tópico sobre isso, “{title}”: o seu pedido está lá.",
       "looksLike": "Isso parece outro dos seus tópicos: “{title}”.",
       "looksNew": "Isso parece um novo assunto.",
-      "putBack": "Coloque de volta em “{title}”",
-      "keepApart": "Dê a ele um tópico próprio",
-      "moveThere": "Mova para lá",
-      "makeNew": "Abra um tópico para isso",
-      "other": "Outro tópico"
+      "putBack": "Coloque de volta em “{title}”"
     },
     "changeTopic": {
       "open": "Mudar tópico",
       "title": "Alterar tópico",
       "intro": "Arquivado no tópico errado? Mova esta solicitação e sua resposta; as próximas mensagens seguirão.",
-      "existing": "Mover para um tópico",
       "pick": "Escolher um tópico",
       "none": "Nenhum outro tópico",
       "move": "Mover",
-      "new": "Ou um novo tópico",
       "create": "Criar e mover",
       "done": "Movido para “{title}”.",
       "needs": "Escolha um tópico na lista primeiro."

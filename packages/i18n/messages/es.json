@@ -1629,21 +1629,15 @@
       "exists": "Ya tienes un tema sobre esto, “{title}”: tu solicitud está allí.",
       "looksLike": "Esto se parece a otro de tus temas: “{title}”.",
       "looksNew": "Esto parece un asunto nuevo.",
-      "putBack": "Volver a ponerlo en “{title}”",
-      "keepApart": "Darle su propio tema",
-      "moveThere": "Moverlo allí",
-      "makeNew": "Abrir un tema para ello",
-      "other": "Otro tema"
+      "putBack": "Volver a ponerlo en “{title}”"
     },
     "changeTopic": {
       "open": "Cambiar de tema",
       "title": "Cambiar de tema",
       "intro": "¿Archivada en el tema equivocado? Mueve esta solicitud y su respuesta; los mensajes siguientes irán allí.",
-      "existing": "Mover a un tema",
       "pick": "Elige un tema",
       "none": "No hay otro tema",
       "move": "Mover",
-      "new": "O un tema nuevo",
       "create": "Crear y mover",
       "done": "Movida a «{title}».",
       "needs": "Elige primero un tema de la lista."

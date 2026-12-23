@@ -74,10 +74,14 @@ describe("run view", () => {
       kind: "keepApart",
       to: { title: "Tyres" },
     });
-    expect(at({ title: "Holidays", proposed: { context_id: "c", title: "Car" } })).toMatchObject({
+    const proposed = { context_id: "c", title: "Car" };
+    expect(at({ context_id: "h", title: "Holidays", proposed })).toMatchObject({
       what: "looksLike",
       title: "Car",
+      stay: "h",
     });
+    // Filed as the person had done with a close one.
+    expect(at({ title: "Car", apart: "Tyres", learned: true })?.learned).toBe(true);
   });
 
   it("streams the answer, lists actions and approvals, and ends with the saved message", () => {
