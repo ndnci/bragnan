@@ -566,6 +566,28 @@ fn repeats(history: &[ChatMessage], whole: bool, offered: &BTreeSet<String>) -> 
     whole && history.iter().any(|m| m.role == Role::Assistant) && !offered.contains(FIND_TOOLS)
 }
 
+/// Whether the reply to the last message already said something, before the actions whose results come
+/// last: what is written next is a paragraph of its own, not the end of that sentence.
+fn spoke_already(messages: &[ChatMessage]) -> bool {
+    messages
+        .iter()
+        .rev()
+        .take_while(|m| {
+            m.role == Role::Assistant
+                || m.parts.iter().any(|p| match p {
+                    Part::ToolResult { .. } => true,
+                    Part::Text { text } => text.starts_with(runs::STEER_PREFIX),
+                    _ => false,
+                })
+        })
+        .any(|m| {
+            m.role == Role::Assistant
+                && m.parts
+                    .iter()
+                    .any(|p| matches!(p, Part::Text { text } if !text.trim().is_empty()))
+        })
+}
+
 /// Splits text into NOTIFY-sized pieces on character boundaries.
 fn chunks(text: &str, max_bytes: usize) -> Vec<&str> {
     let mut out = Vec::new();
@@ -2489,6 +2511,7 @@ impl AgentLoop<'_> {
         let mut room = MAX_OUTPUT_TOKENS;
         // What was written before the reply was cut, and what there is if going on fails.
         let mut before = String::new();
+        let mut apart = spoke_already(&messages);
         let mut continued = 0;
         let mut kept: Option<ModelTurn> = None;
         loop {
@@ -2616,6 +2639,10 @@ impl AgentLoop<'_> {
                     item = stream.next() => match item {
                         None => break,
                         Some(Ok(ChatEvent::Delta(t))) => {
+                            if apart && !t.is_empty() {
+                                apart = false;
+                                pending.push_str("\n\n");
+                            }
                             text.push_str(&t);
                             pending.push_str(&t);
                             if before.len() + text.len() > MAX_REPLY_CHARS { break; }
@@ -4130,6 +4157,50 @@ mod tests {
         let with_memory = of(Some(Private::WithMemory));
         assert!(with_memory.contains("Ada") && !with_memory.contains("with remember"));
         assert!(with_memory.contains("is private") && blank.contains("is private"));
+    }
+
+    #[test]
+    fn what_is_said_after_an_action_is_a_paragraph_of_its_own() {
+        let user = ChatMessage::text(Role::User, "find it");
+        let earlier = ChatMessage::text(Role::Assistant, "an earlier answer");
+        let acts = |said: Option<&str>| ChatMessage {
+            role: Role::Assistant,
+            parts: said
+                .map(|text| Part::Text { text: text.into() })
+                .into_iter()
+                .chain([Part::ToolCall {
+                    id: "1".into(),
+                    name: "web_search".into(),
+                    arguments: serde_json::json!({}),
+                    signature: None,
+                }])
+                .collect(),
+        };
+        let result = ChatMessage {
+            role: Role::User,
+            parts: vec![Part::ToolResult {
+                call_id: "1".into(),
+                name: "web_search".into(),
+                content: "found".into(),
+                is_error: false,
+            }],
+        };
+        let steered = ChatMessage::text(Role::User, format!("{} also do X", runs::STEER_PREFIX));
+        let after = |more: &[ChatMessage]| {
+            let mut all = vec![user.clone(), earlier.clone(), user.clone()];
+            all.extend_from_slice(more);
+            spoke_already(&all)
+        };
+        assert!(!after(&[]), "the answer of an earlier request is not this one's");
+        assert!(!after(&[acts(None), result.clone()]));
+        assert!(after(&[acts(Some("Let me look.")), result.clone()]));
+        assert!(after(&[
+            acts(Some("Let me look.")),
+            result.clone(),
+            acts(None),
+            result.clone()
+        ]));
+        assert!(after(&[acts(Some("Let me look.")), result, steered]));
     }
 
     #[test]

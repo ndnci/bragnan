@@ -114,6 +114,31 @@ pub async fn settings(tx: &mut Tx) -> Result<Settings, Error> {
     }))
 }
 
+/// Whether the caller read that the recognition of their browser or phone may send what they say to its vendor.
+pub async fn system_told(tx: &mut Tx) -> Result<bool, Error> {
+    let told: Option<bool> = sqlx::query_scalar(
+        "SELECT system_told_at IS NOT NULL FROM voice_settings WHERE user_id = app_user()",
+    )
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    Ok(told.unwrap_or(false))
+}
+
+/// They read it: it is not said again.
+pub async fn tell_system(tx: &mut Tx, scope: Scope) -> Result<(), Error> {
+    sqlx::query(
+        "INSERT INTO voice_settings (user_id, tenant_id, system_told_at) VALUES ($1, $2, now())
+         ON CONFLICT (user_id) DO UPDATE SET system_told_at = coalesce(voice_settings.system_told_at, now())",
+    )
+    .bind(scope.user_id)
+    .bind(scope.tenant_id)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    Ok(())
+}
+
 fn clean(v: Option<String>, field: &str, max: usize) -> Result<Option<String>, Error> {
     match v.map(|s| s.trim().to_owned()).filter(|s| !s.is_empty()) {
         Some(s) if s.chars().count() > max || s.chars().any(char::is_control) => {

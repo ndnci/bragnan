@@ -228,6 +228,17 @@ async fn speech_goes_where_each_person_chose() {
     let (s, _) = json_call(&i.app, i.audio("/api/v1/voice/transcribe", "audio/webm")).await;
     assert_eq!(s, StatusCode::CONFLICT);
 
+    // What the browser does with what they say is read once, and changes nothing they chose.
+    assert_eq!(v["system_told"], false);
+    for _ in 0..2 {
+        let (s, v) = json_call(&i.app, i.web("POST", "/api/v1/voice/system-told", Value::Null)).await;
+        assert_eq!((s, &v["system_told"]), (StatusCode::OK, &Value::Bool(true)));
+        assert_eq!(
+            (v["mode"].as_str(), v["rate"].as_f64()),
+            (Some("system"), Some(1.0))
+        );
+    }
+
     for bad in [
         json!({ "mode": "system", "rate": 3.0, "speak_replies": false, "conversation": false }),
         json!({ "mode": "system", "rate": 1.0, "speak_replies": false, "conversation": true }),
@@ -248,6 +259,7 @@ async fn speech_goes_where_each_person_chose() {
     )
     .await;
     assert_eq!((s, v["mode"].as_str()), (StatusCode::OK, Some("local")));
+    assert_eq!(v["system_told"], true, "kept when the settings change");
     let (s, v) = json_call(
         &i.app,
         i.audio("/api/v1/voice/transcribe?language=fr", "audio/webm;codecs=opus"),

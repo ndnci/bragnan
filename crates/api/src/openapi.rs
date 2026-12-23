@@ -610,6 +610,7 @@ use crate::{error, routes};
         routes::browser::delete_recordings,
         routes::voice::get_settings,
         routes::voice::set_settings,
+        routes::voice::tell_system,
         routes::voice::transcribe,
         routes::voice::speak,
         routes::voice::local,
