@@ -103,7 +103,7 @@ function Learned() {
         </ul>
       )}
       {found.length > FIRST && !all && (
-        <Button size="compact-sm" variant="subtle" className="self-start" onClick={() => setAll(true)}>
+        <Button size="compact-sm" variant="subtle" className="-ms-2 self-start" onClick={() => setAll(true)}>
           {t("more", { count: found.length })}
         </Button>
       )}
