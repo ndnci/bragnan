@@ -6,12 +6,21 @@ its Conventional Commits.
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.9.0 — 2026-12-23
+
 ### Hologram
 - **The sphere projects what it is doing.** While Bragnan works, a light rises from the sphere and shows it: searching,
   reading, writing, sending, filling your calendar… With several actions at once, the others are behind.
 - **The real picture when there is one**: the page its browser is on, and the image it has just made.
 - Hover it to know what it is, click it to open the real place. Turn it off in **My Bragnan → Profile**, or ask Bragnan to.
 - Drawn by your device: it costs your server nothing, except a picture every two seconds while you watch its browser.
+
+### Light theme
+- **A morning sky.** The sphere keeps the colours of its night on a sky of blue, lilac and peach, and what Bragnan knows
+  floats around it as real little planets, with their colours, a reflection and a shadow. On the web, the sign-in pages and the phone.
+- Small grey texts are darker, and easier to read. The dark theme does not change.
 
 ### Answers
 - **Cards you can use.** Things to choose, buy or compare come with a small or a large picture, buttons, and how many of
@@ -23,6 +32,14 @@ its Conventional Commits.
 - An answer stopped in the middle of a view no longer says "Drawing…" for ever, and the map of a request's steps in **Activity**
   is no longer empty at times.
 
+### Phone app
+- **The same sphere as on the web**, which turns under your finger, with the light that shows what Bragnan is doing.
+- **The same message box**, its buttons in the same places: photos, camera, files, deep research, the model, a budget and a time
+  limit, dictation, a whole conversation by voice, and your recent requests.
+- **The steps of a request, done and to come**, each opening in full, with pause and resume.
+- Tabs with icons, their names as a setting, and a guide on the first visit.
+- It is not in the stores yet. To run it from the source: `make mobile` with your own phone, `make mobile-android` with an emulator.
+
 ### Topics
 - **Each request finds its topic by itself.** Ask about your car after your holidays, and it goes to the topic of your car, or
   opens one, even with the card of your holidays open. The bubble says where it went, with a button to put it back.
@@ -31,6 +48,7 @@ its Conventional Commits.
 - In **My Bragnan → Your assistant**, choose between moving, proposing first and never; administrators choose for those who
   chose nothing. In the terminal, `/move` undoes it or files the request elsewhere.
 - Merging or splitting topics now moves their cards on the home screen too.
+- A new topic's title is in the language of your message.
 
 ### Every request
 - **See every request**: a new window, above the cards, with all your topics as a table, cards or bubbles, whatever their age.
@@ -111,6 +129,11 @@ its Conventional Commits.
   rules) finds the one you want. It was one long list.
 - **When Bragnan keeps asking for addresses because nothing lets it search the web, the card says so** and takes you to the setting.
 - An answer for a limited time no longer erases your own "Ask" rule for that action when it ends.
+
+### Fixes
+- **The worker no longer runs out of memory** when it chooses its tools with the memory search model of your server. It read all of
+  them at once, went past its 2 GB, and was stopped again and again.
+- The bubble beside the sphere and its arrow are one shape, in one colour.
 
 ## 0.8.2 — 2026-12-23
 
