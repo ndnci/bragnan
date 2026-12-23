@@ -21801,6 +21801,45 @@
         }
       }
     },
+    "/api/v1/runs/{id}/answer": {
+      "get": {
+        "tags": [
+          "runs"
+        ],
+        "operationId": "copyAnswer",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnswerCopy"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/runs/{id}/browser": {
       "get": {
         "tags": [
@@ -30607,6 +30646,23 @@
           "main": {
             "type": "string",
             "description": "The main address: `BRAGNAN_PUBLIC_URL`."
+          }
+        }
+      },
+      "AnswerCopy": {
+        "type": "object",
+        "description": "The answer of a request, to paste somewhere else: its views (charts, tables, cards) are written out in\nthe person's language, and its links open this instance.",
+        "required": [
+          "markdown",
+          "html"
+        ],
+        "properties": {
+          "html": {
+            "type": "string",
+            "description": "The same with its headings, lists and tables, for an email or a document. No picture, no program."
+          },
+          "markdown": {
+            "type": "string"
           }
         }
       },
