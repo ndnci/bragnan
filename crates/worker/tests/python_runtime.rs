@@ -73,7 +73,7 @@ async fn administrators_switch_python_apps_and_the_worker_follows() {
     assert_eq!(audited, 1);
 
     // This test build does not say where its release is: the reason says what to do instead.
-    instance::reconcile(&db, &apps, local).await.unwrap();
+    instance::reconcile(&db, &apps, local, false).await.unwrap();
     let s = instance::status(&db).await.unwrap();
     assert!(s.enabled && !s.downloadable);
     assert_eq!(s.state, "failed");
@@ -82,12 +82,12 @@ async fn administrators_switch_python_apps_and_the_worker_follows() {
     // A file that is not the pinned runtime is never used.
     std::fs::create_dir_all(apps.join("runtimes")).unwrap();
     std::fs::write(python::path(&apps), b"\0asm tampered").unwrap();
-    instance::reconcile(&db, &apps, local).await.unwrap();
+    instance::reconcile(&db, &apps, local, false).await.unwrap();
     assert_eq!(instance::status(&db).await.unwrap().state, "failed");
 
     // Turned off: the file is deleted.
     switch(&db, admin, false).await.unwrap();
-    instance::reconcile(&db, &apps, local).await.unwrap();
+    instance::reconcile(&db, &apps, local, false).await.unwrap();
     assert_eq!(instance::status(&db).await.unwrap().state, "off");
     assert!(!python::path(&apps).exists());
     let _ = std::fs::remove_dir_all(&apps);

@@ -28,6 +28,15 @@ pub struct Texts {
     /// `{version}`
     pub update_title: &'static str,
     pub update_body: &'static str,
+    /// To administrators: the server suffers, and Bragnan's own work waits (ADR-0127).
+    pub strain_title: &'static str,
+    /// `{load}`, `{cores}`
+    pub strain_load: &'static str,
+    pub strain_memory: &'static str,
+    pub strain_worker: &'static str,
+    /// To administrators, once: the code sandbox turned itself off. `{reason}`: the engine's words.
+    pub sandbox_off_title: &'static str,
+    pub sandbox_off_body: &'static str,
     /// `{domain}`: a verified domain no longer reaches the server (ADR-0075).
     pub domain_failing_title: &'static str,
     pub domain_failing_body: &'static str,

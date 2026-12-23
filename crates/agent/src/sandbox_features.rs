@@ -123,6 +123,7 @@ pub async fn reconcile_images(
     pool: &sqlx::PgPool,
     initial: Features,
     sandbox: Option<&bragnan_sandbox::client::SandboxClient>,
+    again: bool,
 ) -> Result<(), Error> {
     let Some(sandbox) = sandbox else {
         return Ok(());
@@ -134,7 +135,7 @@ pub async fn reconcile_images(
         (Image::Build, on.app_builds),
         (Image::Workshop, on.workshop),
     ] {
-        match sandbox.want_image(image, on).await {
+        match sandbox.want_image(image, on, again).await {
             Ok(s) => tracing::info!(?image, on, state = ?s.state, "sandbox image"),
             // The controller has no such image configured: the feature cannot be used there.
             Err(e) if e.kind == ErrorKind::NotFound => {}

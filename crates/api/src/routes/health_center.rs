@@ -60,7 +60,16 @@ pub async fn diagnostics(State(state): State<AppState>, Authed(ctx): Authed) -> 
     .fetch_all(state.db.system())
     .await
     .unwrap_or_default();
-    let checks = health_center::run(&state, ctx.scope(), true).await;
+    let mut checks = health_center::run(&state, ctx.scope(), true).await;
+    // A service's own words may name an address or a person: they stay on the screen.
+    for item in checks
+        .iter_mut()
+        .filter(|c| c.id == "given_up")
+        .filter_map(|c| c.facts["items"].as_array_mut())
+        .flatten()
+    {
+        item["error"] = Value::Null;
+    }
     let smtp = state.outgoing.is_set(state.db.system()).await.unwrap_or_default();
     let doc: Value = json!({
         "generated_at": now(),
@@ -96,6 +105,41 @@ pub async fn diagnostics(State(state): State<AppState>, Authed(ctx): Authed) -> 
         ],
         serde_json::to_string_pretty(&doc).unwrap_or_default(),
     ))
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct HealthRecheckDto {
+    /// Whether programs start in the code sandbox now; absent without a sandbox, or when its
+    /// controller does not answer.
+    pub sandbox_starts: Option<bool>,
+}
+
+/// Tries again, now, what Bragnan stopped trying by itself (ADR-0127): the code sandbox, for one
+/// program, and everything the check `given_up` lists, at its next turn (administrators).
+#[utoipa::path(post, operation_id = "recheckHealth", path = "/api/v1/admin/health/recheck", tag = "health",
+    responses((status = 200, body = HealthRecheckDto), (status = 403, body = Problem)))]
+pub async fn recheck(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+) -> ApiResult<Json<HealthRecheckDto>> {
+    bragnan_db::tries::forget_all(state.db.system()).await?;
+    let sandbox_starts = match &state.sandbox {
+        Some(client) => client.recheck().await.ok().map(|r| r.starts),
+        None => None,
+    };
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    bragnan_db::audit(
+        &mut tx,
+        bragnan_db::AuditEntry {
+            tenant_id: Some(ctx.tenant_id),
+            actor_type: "user",
+            actor_id: Some(ctx.user_id),
+            ..bragnan_db::AuditEntry::new("health.recheck", "success")
+        },
+    )
+    .await?;
+    tx.commit().await.map_err(Error::internal)?;
+    Ok(Json(HealthRecheckDto { sandbox_starts }))
 }
 
 #[derive(Serialize, ToSchema)]

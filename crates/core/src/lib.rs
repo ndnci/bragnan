@@ -4,6 +4,7 @@ pub mod access;
 pub mod app_links;
 pub mod config;
 pub mod error;
+pub mod host;
 pub mod hostname;
 pub mod ids;
 pub mod isolation;
