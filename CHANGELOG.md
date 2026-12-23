@@ -86,6 +86,18 @@ its Conventional Commits.
 - No site learns that you look at its picture: your instance fetches it, checks that it is one, and makes it again without what
   it could hide.
 - The phone app shows the pictures of cards on Android again: it asked for them without its access.
+### Moving from another assistant
+- **Twenty more assistants**: Claude, Gemini, Grok, DeepSeek, Mistral, Perplexity, OpenBot, Open WebUI, LibreChat, LobeHub,
+  AnythingLLM, Jan and others, besides OpenClaw, Hermes Agent, Claude Code and ChatGPT. Choose yours in the list to see where
+  its data is.
+- **See everything before it is imported**: a card for each kind of thing found, with how many there are and where they go.
+- **Conversations come whole.** The parts that the other assistant had cut up are put back together, with their formatting, their code,
+  the steps of each answer and the files. Read and search them all under **My Bragnan → Import**.
+- **Automations, tasks and projects come too.** Automations arrive paused, so that nothing runs twice.
+- **Watch the steps**, close the window, come back to it: the import goes on by itself, and goes on from where it was if the server stops.
+- **Nothing is lost without you knowing.** Everything is counted at the end and compared with the archive, and the archive itself is
+  kept, encrypted, until you delete it.
+- **Years of use fit**: archives up to 8 GB, and links in the folder no longer refuse the whole of it.
 
 ### Apps and skills
 - **You are told when an app or a skill you use has a new version**, once for each version, if you can take it.
@@ -152,19 +164,6 @@ its Conventional Commits.
   says where it goes and what it may do, and asks for the key when one is missing. Or read everything first.
 - **Requests for approval you can read**: each thing under its name, code as code, whole, and the name of your key.
 - **Used by**, on each item of the vault: the APIs, automations and other places that sign in with it.
-
-### Moving from another assistant
-- **Twenty more assistants**: Claude, Gemini, Grok, DeepSeek, Mistral, Perplexity, OpenBot, Open WebUI, LibreChat, LobeHub,
-  AnythingLLM, Jan and others, besides OpenClaw, Hermes Agent, Claude Code and ChatGPT. Choose yours in the list to see where
-  its data is.
-- **See everything before it is imported**: a card for each kind of thing found, with how many there are and where they go.
-- **Conversations come whole.** The parts that the other assistant had cut up are put back together, with their formatting, their code,
-  the steps of each answer and the files. Read and search them all under **My Bragnan → Import**.
-- **Automations, tasks and projects come too.** Automations arrive paused, so that nothing runs twice.
-- **Watch the steps**, close the window, come back to it: the import goes on by itself, and goes on from where it was if the server stops.
-- **Nothing is lost without you knowing.** Everything is counted at the end and compared with the archive, and the archive itself is
-  kept, encrypted, until you delete it.
-- **Years of use fit**: archives up to 8 GB, and links in the folder no longer refuse the whole of it.
 
 ### Phone app
 - **Try it without a server.** **Try the demo**, on the first screen, opens the app with fictional data: requests, steps,
