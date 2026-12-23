@@ -211,6 +211,22 @@
     "monthBefore": "Forrige måned",
     "monthAfter": "Næste måned"
   },
+  "api": {
+    "title": "Forbind {name}?",
+    "address": "Adresse: {url}",
+    "username": "Brugernavn",
+    "key": "Nøgle",
+    "keyKept": "Den prøves, og gemmes derefter i din boks. Assistenten ser den aldrig.",
+    "changes": "Lad den ændre ting der, ikke kun læse",
+    "changesAsked": "Lad den ændre ting der, ikke kun læse: din assistent beder om det",
+    "approve": "Godkend og forbind",
+    "decline": "Afvis",
+    "onSite": "Se alt på siden",
+    "added": "{name} er forbundet",
+    "declined": "Denne forbindelse blev afvist eller fjernet siden.",
+    "refusedKey": "API'en nægtede denne nøgle.",
+    "notReached": "Det kunne ikke forbindes. Siden forklarer hvorfor og lader dig rette det."
+  },
   "approval": {
     "title": "Tillad: {title}?",
     "allow": "Tillad",

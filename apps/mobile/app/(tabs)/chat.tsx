@@ -440,7 +440,7 @@ export default function Chat() {
       />
     );
 
-  const name = me.data?.user.first_name ?? me.data?.user.display_name ?? "";
+  const name = me.data?.user.first_name || me.data?.user.display_name;
   return (
     <View style={[styles.fill, { backgroundColor: theme.bg }]}>
       <Sky
@@ -478,7 +478,7 @@ export default function Chat() {
                     lineBreakStrategyIOS="push-out"
                     style={[styles.hello, { color: theme.text }]}
                   >
-                    {t("hello", { name })}
+                    {name ? t("hello", { name }) : ts("presence.greeting")}
                   </Text>
                 ) : me.isError ? (
                   <>

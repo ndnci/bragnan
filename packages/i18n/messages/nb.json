@@ -1533,6 +1533,24 @@
       },
       "titleSeveral": "Tillat: {action}? (×{count})",
       "what": "Hva den vil gjøre",
+      "named": "{name}:",
+      "fields": {
+        "request": "Forespørsel",
+        "key": "Nøkkel fra hvelvet ditt",
+        "sent_as": "Sendt som",
+        "headers": "Overskrifter",
+        "body": "Innhold sendt",
+        "query": "Søk eller parametere",
+        "url": "Adresse",
+        "path": "Sti",
+        "to": "Til",
+        "subject": "Emne",
+        "text": "Tekst",
+        "title": "Tittel",
+        "name": "Navn",
+        "code": "Program",
+        "reason": "Årsak"
+      },
       "oneByOne": "Svar én etter én",
       "together": "Svar alle på én gang ({count})",
       "longer": {
@@ -2447,7 +2465,8 @@
         "quarantined": "Fil satt i karantene"
       },
       "approval": {
-        "requested": "Godkjenning nødvendig"
+        "requested": "Godkjenning nødvendig",
+        "api": "Tilkobling som skal godkjennes"
       },
       "reminder": {
         "due": "Påminnelse"
@@ -3531,6 +3550,16 @@
     "lastUsed": "brukt {when}",
     "showCode": "Vis kode",
     "codeLeft": "{seconds} sekunder igjen",
+    "usedBy": {
+      "title": "Brukt av",
+      "intro": "Hva som logger inn med dette elementet. En ny verdi når dem alle samtidig; uten elementet slutter de å fungere.",
+      "kinds": {
+        "api": "Tilkoblet API",
+        "automation": "Automatisering",
+        "source": "Passordbehandler",
+        "cards": "Virtuelle kort"
+      }
+    },
     "sharing": {
       "title": "Deling",
       "intro": "Personer du deler med kan se og kopiere den, men aldri endre eller dele den videre. Du kan tilbakekalle tilgang når som helst.",
@@ -5728,6 +5757,9 @@
     "key": {
       "title": "Nøkkel",
       "intro": "Den oppbevares i hvelvet ditt, sendes kun til denne API-en, og vises aldri til assistenten.",
+      "current": "Nøkkelen som er i bruk er i hvelvet ditt, i “{name}”.",
+      "replaces": "Prøvd først, deretter lagret i hvelvet ditt. Når “{name}” ble laget her for dette API-et alene, tar den nye nøkkelen plassen til den gamle der; ellers får den sitt eget element.",
+      "savedIn": "Prøvd først, deretter lagret i hvelvet ditt. En nøkkel som allerede er der, brukes derfra, lagres aldri to ganger.",
       "new": "Ny nøkkel",
       "vault": "Fra hvelvet mitt",
       "item": "Element i hvelvet",
@@ -5759,15 +5791,29 @@
     "remove": "Fjern {name}",
     "removeConfirm": "Fjern {name}? Assistenten din vil ikke lenger bruke den. Nøkkelen blir værende i hvelvet ditt.",
     "used": "brukt {date}",
-    "keyFrom": "Nøkkel: {name}",
+    "keyIn": "Nøkkel lagret i hvelvet ditt, i",
+    "checked": {
+      "ok": "{name} svarer og godtar nøkkelen",
+      "answers": "{name} svarer. Ingenting på denne adressen forteller om nøkkelen er riktig: oppgi en testadresse i Rediger for å finne ut",
+      "failed": "{name}: {reason}"
+    },
+    "testPath": "Testadresse (valgfri)",
+    "testedAt": "Adresse forsøkt",
+    "testPathHint": "En adresse som bare svarer med en riktig nøkkel, etter adressen til API-et. Den leses, endres aldri, for å sjekke nøkkelen din.",
+    "sentLike": "Sendt som",
+    "open": "Åpne",
     "status": {
       "ok": "Fungerer",
+      "answers": "Svarer, nøkkel ikke verifiserbar",
+      "checking": "Sjekker",
       "unchecked": "Ikke sjekket",
       "noKey": "Ingen nøkkel",
       "error": "Problem"
     },
     "statusInfo": {
       "ok": "API-en svarer og godtar nøkkelen.",
+      "answers": "API-et svarer, men ingenting på adressen forteller om nøkkelen er riktig. Første gangs bruk vil, eller en testadresse oppgitt i Rediger.",
+      "checking": "En forespørsel er på vei til API-et.",
       "unchecked": "Ingenting sier på forhånd om nøkkelen fungerer: første gangs bruk vil vise det.",
       "noKey": "Nøkkelen ble slettet fra hvelvet, eller deles ikke lenger med deg. Rediger tilkoblingen for å velge en annen.",
       "error": "Siste forsøk fungerte ikke. Årsaken står under navnet."
@@ -5786,6 +5832,7 @@
       "change": "En endring av en tilkobling du allerede bruker, som fortsetter som før til du bestemmer deg.",
       "read": "Les og bestem",
       "decline": "Avslå",
+      "declined": "Denne tilkoblingen ble avvist, eller fjernet siden.",
       "approve": "Godkjenn og koble til",
       "approveOf": "Koble til {name}?",
       "sure": "Nøkkelen din vil bli sendt til {host}. Forsikre deg om at dette er riktig adresse før du gir den.",

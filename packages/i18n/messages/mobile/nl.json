@@ -211,6 +211,22 @@
     "monthBefore": "Vorige maand",
     "monthAfter": "Volgende maand"
   },
+  "api": {
+    "title": "{name} verbinden?",
+    "address": "Adres: {url}",
+    "username": "Gebruikersnaam",
+    "key": "Sleutel",
+    "keyKept": "Het wordt geprobeerd en vervolgens bewaard in jouw kluis. De assistent ziet het nooit.",
+    "changes": "Laat het daar dingen wijzigen, niet alleen lezen",
+    "changesAsked": "Laat het daar dingen wijzigen, niet alleen lezen: je assistent vraagt erom",
+    "approve": "Goedkeuren en verbinden",
+    "decline": "Afwijzen",
+    "onSite": "Alles op de site bekijken",
+    "added": "{name} is verbonden",
+    "declined": "Deze verbinding is afgewezen of sindsdien verwijderd.",
+    "refusedKey": "De API heeft deze sleutel geweigerd.",
+    "notReached": "Het kon niet worden verbonden. De site geeft de reden en laat je het corrigeren."
+  },
   "approval": {
     "title": "Toestaan: {title}?",
     "allow": "Toestaan",

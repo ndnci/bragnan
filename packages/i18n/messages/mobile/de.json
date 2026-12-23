@@ -211,6 +211,22 @@
     "monthBefore": "Vorheriger Monat",
     "monthAfter": "Nächster Monat"
   },
+  "api": {
+    "title": "{name} verbinden?",
+    "address": "Adresse: {url}",
+    "username": "Benutzername",
+    "key": "Schlüssel",
+    "keyKept": "Es wird versucht, dann in deinem Tresor aufbewahrt. Der Assistent sieht es nie.",
+    "changes": "Änderungen dort zulassen, nicht nur lesen",
+    "changesAsked": "Änderungen dort zulassen, nicht nur lesen: dein Assistent fragt danach",
+    "approve": "Freigeben und verbinden",
+    "decline": "Ablehnen",
+    "onSite": "Alles auf der Website anzeigen",
+    "added": "{name} ist verbunden",
+    "declined": "Diese Verbindung wurde abgelehnt oder seitdem entfernt.",
+    "refusedKey": "Die API hat diesen Schlüssel abgelehnt.",
+    "notReached": "Es konnte keine Verbindung hergestellt werden. Die Website erklärt warum und ermöglicht dir die Korrektur."
+  },
   "approval": {
     "title": "Erlauben: {title}?",
     "allow": "Erlauben",

@@ -211,6 +211,22 @@
     "monthBefore": "Mês anterior",
     "monthAfter": "Próximo mês"
   },
+  "api": {
+    "title": "Ligar {name}?",
+    "address": "Endereço: {url}",
+    "username": "Nome de utilizador",
+    "key": "Chave",
+    "keyKept": "É testada e depois mantida no seu cofre. O assistente nunca a vê.",
+    "changes": "Permitir que ele altere coisas lá, não apenas ler",
+    "changesAsked": "Permitir que ele altere coisas lá, não apenas ler: o seu assistente pede-o",
+    "approve": "Aprovar e ligar",
+    "decline": "Recusar",
+    "onSite": "Ver tudo no site",
+    "added": "{name} está ligado",
+    "declined": "Esta ligação foi recusada ou removida desde então.",
+    "refusedKey": "A API recusou esta chave.",
+    "notReached": "Não foi possível ligar. O site informa o motivo e permite que o corrija."
+  },
   "approval": {
     "title": "Permitir: {title}?",
     "allow": "Permitir",

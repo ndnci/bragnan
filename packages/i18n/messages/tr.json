@@ -1533,6 +1533,24 @@
       },
       "titleSeveral": "İzin ver: {action}? (×{count})",
       "what": "Ne yapmak istiyor",
+      "named": "{name}:",
+      "fields": {
+        "request": "İstek",
+        "key": "Kasanızdan anahtar",
+        "sent_as": "Gönderilme şekli",
+        "headers": "Başlıklar",
+        "body": "Gönderilen içerik",
+        "query": "Arama veya parametreler",
+        "url": "Adres",
+        "path": "Yol",
+        "to": "Kime",
+        "subject": "Konu",
+        "text": "Metin",
+        "title": "Başlık",
+        "name": "Ad",
+        "code": "Program",
+        "reason": "Neden"
+      },
       "oneByOne": "Tek tek yanıtla",
       "together": "Hepsini bir kerede yanıtla ({count})",
       "longer": {
@@ -2447,7 +2465,8 @@
         "quarantined": "Dosya karantinaya alındı"
       },
       "approval": {
-        "requested": "Onay gerekli"
+        "requested": "Onay gerekli",
+        "api": "Onaylanacak bağlantı"
       },
       "reminder": {
         "due": "Hatırlatıcı"
@@ -3531,6 +3550,16 @@
     "lastUsed": "{when} kullanıldı",
     "showCode": "Kodu göster",
     "codeLeft": "{seconds} saniye kaldı",
+    "usedBy": {
+      "title": "Kullananlar",
+      "intro": "Bu öğeyle hangi şeyler oturum açar. Yeni bir değer hepsine aynı anda ulaşır; öğe olmadan çalışmayı durdururlar.",
+      "kinds": {
+        "api": "Bağlı API",
+        "automation": "Otomasyon",
+        "source": "Parola yöneticisi",
+        "cards": "Sanal kartlar"
+      }
+    },
     "sharing": {
       "title": "Paylaşım",
       "intro": "Paylaştığınız kişiler görebilir ve kopyalayabilir, asla değiştiremez veya yeniden paylaşamaz. İstediğiniz zaman erişimi iptal edebilirsiniz.",
@@ -5728,6 +5757,9 @@
     "key": {
       "title": "Anahtar",
       "intro": "Kasanızda saklanır, yalnızca bu API'ye gönderilir ve asistana asla gösterilmez.",
+      "current": "Kullanımdaki anahtar kasanızda, “{name}” içindedir.",
+      "replaces": "Önce denenir, sonra kasanızda saklanır. “{name}” burada yalnızca bu API için oluşturulduğunda, yeni anahtar oradaki eski anahtarın yerini alır; aksi takdirde kendi öğesini alır.",
+      "savedIn": "Önce denenir, sonra kasanızda saklanır. Zaten orada olan bir anahtar oradan kullanılır, asla iki kez kaydedilmez.",
       "new": "Yeni anahtar",
       "vault": "Kasadan",
       "item": "Kasa öğesi",
@@ -5759,15 +5791,29 @@
     "remove": "{name} kaldırın",
     "removeConfirm": "{name} kaldırılsın mı? Asistanınız artık kullanmayacak. Anahtarı kasanızda kalır.",
     "used": "{date} kullanıldı",
-    "keyFrom": "Anahtar: {name}",
+    "keyIn": "Kasanızda saklanan anahtar,",
+    "checked": {
+      "ok": "{name} yanıt verir ve anahtarı kabul eder",
+      "answers": "{name} yanıt verir. Bu adreste anahtarın doğru olup olmadığını söyleyen hiçbir şey yok: öğrenmek için Düzenle'de bir test adresi verin",
+      "failed": "{name}: {reason}"
+    },
+    "testPath": "Test adresi (isteğe bağlı)",
+    "testedAt": "Denenen adres",
+    "testPathHint": "API'nin adresinden sonra yalnızca doğru anahtarla yanıt veren bir adres. Anahtarınızı kontrol etmek için okunur, asla değiştirilmez.",
+    "sentLike": "Gönderilme şekli",
+    "open": "Açık",
     "status": {
       "ok": "Çalışıyor",
+      "answers": "Yanıt veriyor, anahtar doğrulanamıyor",
+      "checking": "Kontrol ediliyor",
       "unchecked": "Kontrol edilmedi",
       "noKey": "Anahtar yok",
       "error": "Sorun"
     },
     "statusInfo": {
       "ok": "API yanıt veriyor ve anahtarı kabul ediyor.",
+      "answers": "API yanıt veriyor, ancak adresinde anahtarın doğru olup olmadığını söyleyen hiçbir şey yok. İlk kullanım veya Düzenle'de verilen bir test adresi söyleyecektir.",
+      "checking": "API'ye bir istek yolda.",
       "unchecked": "Anahtarın çalışıp çalışmadığını önceden söyleyen bir şey yok: ilk kullanım gösterecek.",
       "noKey": "Anahtar kasadan silindi veya artık sizinle paylaşılmıyor. Başka bir tane seçmek için bağlantıyı düzenleyin.",
       "error": "Son deneme başarısız oldu. Nedeni adı altında."
@@ -5786,6 +5832,7 @@
       "change": "Zaten kullandığınız bir bağlantıda değişiklik, siz karar verene kadar olduğu gibi devam eder.",
       "read": "Okuyun ve karar verin",
       "decline": "Reddedin",
+      "declined": "Bu bağlantı reddedildi veya o zamandan beri kaldırıldı.",
       "approve": "Onaylayın ve bağlanın",
       "approveOf": "{name} bağlansın mı?",
       "sure": "Anahtarınız {host} adresine gönderilecek. Vermeden önce bunun doğru adres olduğundan emin olun.",

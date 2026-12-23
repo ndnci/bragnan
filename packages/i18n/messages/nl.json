@@ -1533,6 +1533,24 @@
       },
       "titleSeveral": "Toestaan: {action}? (×{count})",
       "what": "Wat het wil doen",
+      "named": "{name}:",
+      "fields": {
+        "request": "Verzoek",
+        "key": "Sleutel uit jouw kluis",
+        "sent_as": "Verzonden als",
+        "headers": "Headers",
+        "body": "Verzonden inhoud",
+        "query": "Zoekopdracht of parameters",
+        "url": "Adres",
+        "path": "Pad",
+        "to": "Aan",
+        "subject": "Onderwerp",
+        "text": "Tekst",
+        "title": "Titel",
+        "name": "Naam",
+        "code": "Programma",
+        "reason": "Waarom"
+      },
       "oneByOne": "Beantwoord één voor één",
       "together": "Beantwoord allemaal tegelijk ({count})",
       "longer": {
@@ -2447,7 +2465,8 @@
         "quarantined": "Bestand in quarantaine"
       },
       "approval": {
-        "requested": "Goedkeuring vereist"
+        "requested": "Goedkeuring vereist",
+        "api": "Goed te keuren verbinding"
       },
       "reminder": {
         "due": "Herinnering"
@@ -3531,6 +3550,16 @@
     "lastUsed": "gebruikt {when}",
     "showCode": "Code tonen",
     "codeLeft": "{seconds} seconden resterend",
+    "usedBy": {
+      "title": "Gebruikt door",
+      "intro": "Wat er met dit item inlogt. Een nieuwe waarde bereikt ze allemaal tegelijk; zonder het item stoppen ze met werken.",
+      "kinds": {
+        "api": "Verbonden API",
+        "automation": "Automatisering",
+        "source": "Wachtwoordbeheerder",
+        "cards": "Virtuele kaarten"
+      }
+    },
     "sharing": {
       "title": "Delen",
       "intro": "Mensen met wie je deelt, kunnen het zien en kopiëren, maar nooit wijzigen of opnieuw delen. Je kunt de toegang op elk moment intrekken.",
@@ -5728,6 +5757,9 @@
     "key": {
       "title": "Sleutel",
       "intro": "Het wordt bewaard in je kluis, alleen naar deze API gestuurd en nooit aan de assistent getoond.",
+      "current": "De gebruikte sleutel bevindt zich in jouw kluis, in “{name}”.",
+      "replaces": "Eerst geprobeerd, daarna bewaard in jouw kluis. Wanneer “{name}” hier alleen voor deze API is gemaakt, vervangt de nieuwe sleutel daar de oude; anders krijgt het een eigen item.",
+      "savedIn": "Eerst geprobeerd, daarna bewaard in jouw kluis. Een sleutel die er al is, wordt van daaruit gebruikt, nooit twee keer opgeslagen.",
       "new": "Nieuwe sleutel",
       "vault": "Uit mijn kluis",
       "item": "Item uit de kluis",
@@ -5759,15 +5791,29 @@
     "remove": "{name} verwijderen",
     "removeConfirm": "{name} verwijderen? Je assistent zal het niet meer gebruiken. De sleutel blijft in je kluis.",
     "used": "gebruikt op {date}",
-    "keyFrom": "Sleutel: {name}",
+    "keyIn": "Sleutel bewaard in jouw kluis, in",
+    "checked": {
+      "ok": "{name} antwoordt en accepteert de sleutel",
+      "answers": "{name} antwoordt. Niets op dit adres vertelt of de sleutel juist is: geef een testadres op in Bewerken om erachter te komen.",
+      "failed": "{name}: {reason}"
+    },
+    "testPath": "Testadres (optioneel)",
+    "testedAt": "Geprobeerd adres",
+    "testPathHint": "Een adres dat alleen antwoordt met een juiste sleutel, na het adres van de API. Het wordt gelezen, nooit gewijzigd, om jouw sleutel te controleren.",
+    "sentLike": "Verzonden als",
+    "open": "Openen",
     "status": {
       "ok": "Werkt",
+      "answers": "Antwoordt, sleutel niet verifieerbaar",
+      "checking": "Controleren",
       "unchecked": "Niet gecontroleerd",
       "noKey": "Geen sleutel",
       "error": "Probleem"
     },
     "statusInfo": {
       "ok": "De API antwoordt en accepteert de sleutel.",
+      "answers": "De API antwoordt, maar niets op zijn adres vertelt of de sleutel juist is. Het eerste gebruik zal dat doen, of een testadres opgegeven in Bewerken.",
+      "checking": "Er is een verzoek onderweg naar de API.",
       "unchecked": "Niets vertelt van tevoren of de sleutel werkt: het eerste gebruik zal het uitwijzen.",
       "noKey": "De sleutel is verwijderd uit de kluis, of wordt niet langer met je gedeeld. Bewerk de verbinding om een andere te kiezen.",
       "error": "De laatste poging werkte niet. De reden staat onder de naam."
@@ -5786,6 +5832,7 @@
       "change": "Een wijziging aan een verbinding die je al gebruikt, die blijft zoals hij is totdat je beslist.",
       "read": "Lees en beslis",
       "decline": "Afwijzen",
+      "declined": "Deze verbinding is geweigerd of sindsdien verwijderd.",
       "approve": "Goedkeuren en verbinden",
       "approveOf": "{name} verbinden?",
       "sure": "Je sleutel wordt naar {host} gestuurd. Zorg ervoor dat dit het juiste adres is voordat je hem geeft.",

@@ -211,6 +211,22 @@
     "monthBefore": "上个月",
     "monthAfter": "下个月"
   },
+  "api": {
+    "title": "连接 {name}？",
+    "address": "地址：{url}",
+    "username": "用户名",
+    "key": "密钥",
+    "keyKept": "密钥会经过尝试，然后保存在您的保险库中。助手永远不会看到它。",
+    "changes": "允许它在那里进行更改，而不仅仅是读取",
+    "changesAsked": "允许它在那里进行更改，而不仅仅是读取：您的助手会请求此权限",
+    "approve": "批准并连接",
+    "decline": "拒绝",
+    "onSite": "查看站点上的所有内容",
+    "added": "{name} 已连接",
+    "declined": "此连接已被拒绝，或之后已移除。",
+    "refusedKey": "API 拒绝了此密钥。",
+    "notReached": "无法连接。站点会说明原因，并允许您进行更正。"
+  },
   "approval": {
     "title": "允许：{title}？",
     "allow": "允许",

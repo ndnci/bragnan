@@ -210,7 +210,7 @@ function ConnectionRow({ connection: c }: { connection: ApiConnection }) {
     <li className="flex flex-col gap-3 rounded-xl border border-line bg-surface px-3 py-3">
       <div className="flex flex-wrap items-center gap-3">
         <Mark setup={setup} name={c.name} />
-        <div className="min-w-0 flex-1 basis-[220px]">
+        <div className="min-w-0 flex-1 basis-[200px]">
           <div className="flex flex-wrap items-center gap-2">
             <b className="text-[13px] font-medium">{c.name}</b>
             {check.isPending ? (
@@ -1121,35 +1121,109 @@ export function ApiReview({ id, proposed }: { id: string; proposed: boolean }) {
   );
 }
 
+/** The key a proposal starts with: today's, unless it would go somewhere new. */
+const firstKey = (c: ApiConnection): KeyChoice =>
+  c.proposal && !c.proposal.new_host && c.key ? { ...noKey, from: "vault", item: c.key.id } : noKey;
+
+/** What is wrong with the address of a proposal, which has no field to say it beside. */
+const wrongAddress = (errs: Record<string, string>) => errs.base_url ?? errs.address ?? errs.openapi_url;
+
+/**
+ * A proposal in short: where it goes, what it may do there, and the decision at once. The key is asked
+ * here, only when one is missing; everything else it proposes is one button away.
+ */
 function ProposalRow({ connection: c }: { connection: ApiConnection }) {
   const t = useTranslations("apis");
+  const locale = useLocale();
   const notify = useNotify();
+  const { data: services } = useApiServices();
+  const approve = useApproveApiConnection();
   const decline = useDeclineApiConnection();
+  const errs = useFieldErrors(approve.error);
   const [reading, setReading] = useState(false);
+  const [asking, setAsking] = useState(false);
+  const [key, setKey] = useState<KeyChoice>(() => firstKey(c));
   const p = c.proposal;
   if (!p) return null;
+  const { auth } = p.setup;
+  const changes = p.allow_changes || c.allow_changes;
+  const accept = () => {
+    if (auth.as !== "none" && !asking && !key.item) {
+      setAsking(true);
+      return;
+    }
+    approve.mutate(
+      { id: c.id, body: { name: c.name, allow_changes: changes, ...keyBody(auth, key) } },
+      {
+        onSuccess: () => notify.saved(t("added", { name: c.name })),
+        onError: (err) => {
+          if (!(err instanceof ApiError) || !err.fields.length) notify.error(err);
+          // A key that no longer works is corrected here.
+          else if (auth.as !== "none") setAsking(true);
+        },
+      },
+    );
+  };
+  const address = wrongAddress(errs);
   return (
-    <li className="flex flex-col gap-3 rounded-xl border border-yellow-500/50 bg-surface px-3 py-3">
-      <div className="flex flex-wrap items-center gap-3">
-        <Mark setup={p.setup} name={c.name} />
-        <div className="min-w-0 flex-1 basis-[220px]">
-          <b className="text-[13px] font-medium">{c.name}</b>
-          <small className="block truncate text-[11px] text-muted">{p.setup.base_url}</small>
-          {p.reason && <p className="m-0 mt-1 text-xs">{p.reason}</p>}
-          {c.setup && <p className="m-0 mt-1 text-xs text-muted">{t("proposed.change")}</p>}
+    <li className="rounded-xl border border-yellow-500/50 bg-surface px-3 py-3">
+      <form
+        className="flex flex-col gap-3"
+        onSubmit={(e) => {
+          e.preventDefault();
+          accept();
+        }}
+      >
+        <div className="flex items-start gap-3">
+          <Mark setup={p.setup} name={c.name} />
+          <div className="min-w-0 flex-1">
+            <b className="text-[13px] font-medium">{c.name}</b>
+            <small className="block break-all text-[11px] text-muted">{p.setup.base_url}</small>
+            {p.reason && <p className="m-0 mt-1 text-xs">{p.reason}</p>}
+            <p className="m-0 mt-1 text-xs text-muted">{t(changes ? "proposed.writes" : "proposed.reads")}</p>
+            {c.setup && <p className="m-0 mt-1 text-xs text-muted">{t("proposed.change")}</p>}
+          </div>
         </div>
-        <Button size="compact-sm" onClick={() => setReading(true)}>
-          {t("proposed.read")}
-        </Button>
-        <Button
-          size="compact-sm"
-          variant="default"
-          loading={decline.isPending}
-          onClick={() => decline.mutate(c.id, { onError: notify.error })}
-        >
-          {t("proposed.decline")}
-        </Button>
-      </div>
+        {asking && (
+          <>
+            {p.setup.key_hosts.length > 0 && (
+              <p className="m-0 text-xs text-muted">
+                {t("proposed.sure", { host: new Intl.ListFormat(locale).format(p.setup.key_hosts) })}
+              </p>
+            )}
+            <KeyFields
+              auth={auth}
+              service={services?.find((x) => x.id === p.setup.service)}
+              value={key}
+              errors={errs}
+              onChange={setKey}
+              current={c.key}
+            />
+          </>
+        )}
+        {address && (
+          <p className="m-0 text-xs text-red-600" role="alert">
+            {address}
+          </p>
+        )}
+        <div className="flex flex-wrap items-center gap-2">
+          <Button type="submit" size="compact-sm" loading={approve.isPending} disabled={decline.isPending}>
+            {t("proposed.accept")}
+          </Button>
+          <Button size="compact-sm" variant="light" onClick={() => setReading(true)}>
+            {t("proposed.read")}
+          </Button>
+          <Button
+            size="compact-sm"
+            variant="default"
+            loading={decline.isPending}
+            disabled={approve.isPending}
+            onClick={() => decline.mutate(c.id, { onError: notify.error })}
+          >
+            {t("proposed.decline")}
+          </Button>
+        </div>
+      </form>
       {reading && <Approve connection={c} onClose={() => setReading(false)} />}
     </li>
   );
@@ -1166,8 +1240,7 @@ function Approve({ connection: c, onClose }: { connection: ApiConnection; onClos
   const errs = useFieldErrors(approve.error);
   const [name, setName] = useState(c.name);
   const [changes, setChanges] = useState(c.allow_changes);
-  const same = c.proposal && !c.proposal.new_host && c.key;
-  const [key, setKey] = useState<KeyChoice>(same ? { ...noKey, from: "vault", item: same.id } : noKey);
+  const [key, setKey] = useState<KeyChoice>(() => firstKey(c));
   const p = c.proposal;
   if (!p) return null;
   const { setup } = p;
@@ -1178,7 +1251,7 @@ function Approve({ connection: c, onClose }: { connection: ApiConnection; onClos
     ...(auth.as === "header"
       ? ([[t("sentLike"), sentHeader(auth.name, auth.prefix ?? "")]] as [string, string][])
       : []),
-    ...(setup.test_path ? ([[t("testPath"), setup.test_path]] as [string, string][]) : []),
+    ...(setup.test_path ? ([[t("testedAt"), setup.test_path]] as [string, string][]) : []),
     ...(auth.as === "oauth2" ? ([[t("tokenUrl"), auth.token_url]] as [string, string][]) : []),
     ...(setup.openapi_url ? ([[t("document"), setup.openapi_url]] as [string, string][]) : []),
     ...(setup.docs_url ? ([[t("docsUrl"), setup.docs_url]] as [string, string][]) : []),
@@ -1225,9 +1298,9 @@ function Approve({ connection: c, onClose }: { connection: ApiConnection; onClos
             {t("proposed.sure", { host: new Intl.ListFormat(locale).format(setup.key_hosts) })}
           </p>
         )}
-        {(errs.base_url || errs.address || errs.openapi_url) && (
+        {wrongAddress(errs) && (
           <p className="m-0 text-xs text-red-600" role="alert">
-            {errs.base_url ?? errs.address ?? errs.openapi_url}
+            {wrongAddress(errs)}
           </p>
         )}
         {p.operations.length > 0 && (

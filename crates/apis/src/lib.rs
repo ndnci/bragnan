@@ -397,6 +397,7 @@ mod tests {
             headers: BTreeMap::new(),
             openapi_url: None,
             docs_url: None,
+            test_path: None,
         }
     }
 
@@ -448,6 +449,7 @@ mod tests {
                 headers: BTreeMap::new(),
                 openapi_url: None,
                 docs_url: None,
+                test_path: None,
             })
             .target(&[])
             .unwrap()

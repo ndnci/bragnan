@@ -414,7 +414,7 @@ function UsedBy({ uses }: { uses: Use[] }) {
                 styles={{ label: { flex: 1 } }}
                 onClick={() => open(u.id)}
               >
-                <span className="min-w-0 flex-1 truncate text-start">{u.name}</span>
+                <span className="min-w-0 flex-1 truncate text-start leading-normal">{u.name}</span>
                 <span className="ms-2 shrink-0 text-xs font-normal text-muted">{t(`kinds.${u.kind}`)}</span>
               </Button>
             </li>

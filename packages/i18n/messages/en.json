@@ -1533,6 +1533,7 @@
       },
       "titleSeveral": "Allow: {action}? (×{count})",
       "what": "What it wants to do",
+      "named": "{name}:",
       "fields": {
         "request": "Request",
         "key": "Key from your vault",
@@ -5797,6 +5798,7 @@
       "failed": "{name}: {reason}"
     },
     "testPath": "Test address (optional)",
+    "testedAt": "Address tried",
     "testPathHint": "An address that only answers with a right key, after the address of the API. It is read, never changed, to check your key.",
     "sentLike": "Sent as",
     "open": "Open",
@@ -5828,6 +5830,9 @@
       "title": "Waiting for your decision",
       "intro": "Your assistant proposes these connections. It uses none of them before you approve it.",
       "change": "A change to a connection you already use, which goes on as it is until you decide.",
+      "accept": "Accept",
+      "reads": "It will only read there, and change nothing.",
+      "writes": "It will also be able to create, change and delete things there. It asks you first.",
       "read": "Read and decide",
       "decline": "Decline",
       "declined": "This connection was declined, or removed since.",

@@ -9078,7 +9078,10 @@ export interface components {
             source: string;
             /** @description Why the document could not be read; `cut` when it was too long to keep whole. */
             source_status?: string | null;
-            /** @description `ok`, `unchecked` (nothing can tell), `proposed`, or the code of the last failure. */
+            /**
+             * @description `ok`, `answers` (the API answers, nothing tells whether the key is right), `unchecked`, `proposed`,
+             *     or the code of the last failure.
+             */
             status: string;
         };
         ApiConnectionInput: {
@@ -9180,6 +9183,8 @@ export interface components {
             openapi_url?: string | null;
             /** @description The ready-made service, when it is one. */
             service?: string | null;
+            /** @description What is read to know whether the key works, for an API described by hand. */
+            test_path?: string | null;
         };
         /** @description Where an API is, as a person describes it. */
         ApiSetupInput: {
@@ -9197,6 +9202,8 @@ export interface components {
             openapi_url?: string | null;
             /** @description A ready-made service: only `address` is read then. */
             service?: string | null;
+            /** @description A path to read to know whether the key works, `/users/@me`. Empty: the address of the API. */
+            test_path?: string | null;
         };
         ApiToken: {
             access: components["schemas"]["ApiTokenAccess"];
@@ -9661,6 +9668,11 @@ export interface components {
             /** @description The request keeps asking for addresses, and nothing lets it search the web here. */
             search_missing: boolean;
             /**
+             * @description What it shows, one thing after the other, for a client that lays it out; empty when `summary` says
+             *     everything.
+             */
+            shown: components["schemas"]["ApprovalShown"][];
+            /**
              * @description The site of that address, for `unknown_address`: `remember: "site"` accepts it for the rest of the
              *     request.
              */
@@ -9671,6 +9683,13 @@ export interface components {
             summary: string;
             title: string;
             tool: string;
+        };
+        ApprovalShown: {
+            /** @description The language of a text that is code (`json`). */
+            code?: string | null;
+            /** @description The name of an argument (`url`, `body`), or `request`, `key`, `sent_as`, `note`. */
+            name: string;
+            text: string;
         };
         AppsDto: {
             /** @description The caller manages the catalogue. */
@@ -17086,6 +17105,8 @@ export interface components {
             item: components["schemas"]["VaultItem"];
             /** @description People it is shared with (owner only). */
             shares: components["schemas"]["VaultShare"][];
+            /** @description What of the caller's signs in with it. */
+            used_by: components["schemas"]["VaultUse"][];
         };
         VaultLiveImportRequest: components["schemas"]["VaultLiveSource"] & {
             /** @description Indexes from the preview to import. */
@@ -17169,6 +17190,16 @@ export interface components {
         };
         VaultSourceVault: {
             id: string;
+            name: string;
+        };
+        VaultUse: {
+            /** Format: uuid */
+            id: string;
+            /**
+             * @description `api` (a connected API), `automation`, `source` (a password manager) or `cards` (a virtual card
+             *     issuer).
+             */
+            kind: string;
             name: string;
         };
         /** @enum {string} */

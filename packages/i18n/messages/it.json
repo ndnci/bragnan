@@ -1533,6 +1533,24 @@
       },
       "titleSeveral": "Consentire: {action}? (×{count})",
       "what": "Cosa vuole fare",
+      "named": "{name}:",
+      "fields": {
+        "request": "Richiesta",
+        "key": "Chiave dal tuo vault",
+        "sent_as": "Inviato come",
+        "headers": "Intestazioni",
+        "body": "Contenuto inviato",
+        "query": "Ricerca o parametri",
+        "url": "Indirizzo",
+        "path": "Percorso",
+        "to": "A",
+        "subject": "Oggetto",
+        "text": "Testo",
+        "title": "Titolo",
+        "name": "Nome",
+        "code": "Programma",
+        "reason": "Motivo"
+      },
       "oneByOne": "Rispondi uno per uno",
       "together": "Rispondi a tutti insieme ({count})",
       "longer": {
@@ -2447,7 +2465,8 @@
         "quarantined": "File in quarantena"
       },
       "approval": {
-        "requested": "Approvazione richiesta"
+        "requested": "Approvazione richiesta",
+        "api": "Connessione da approvare"
       },
       "reminder": {
         "due": "Promemoria"
@@ -3531,6 +3550,16 @@
     "lastUsed": "usato {when}",
     "showCode": "Mostra codice",
     "codeLeft": "Ancora {seconds} secondi",
+    "usedBy": {
+      "title": "Usato da",
+      "intro": "Cosa accede con questo elemento. Un nuovo valore raggiunge tutti contemporaneamente; senza l'elemento, smettono di funzionare.",
+      "kinds": {
+        "api": "API connessa",
+        "automation": "Automazione",
+        "source": "Gestore di password",
+        "cards": "Carte virtuali"
+      }
+    },
     "sharing": {
       "title": "Condivisione",
       "intro": "Le persone con cui condividi possono vederlo e copiarlo, mai modificarlo o ricondividerlo. Puoi revocare l’accesso in qualsiasi momento.",
@@ -5728,6 +5757,9 @@
     "key": {
       "title": "Chiave",
       "intro": "È conservata nel tuo caveau, inviata solo a questa API e mai mostrata all'assistente.",
+      "current": "La chiave in uso è nel tuo vault, in “{name}”.",
+      "replaces": "Provata prima, poi conservata nel tuo vault. Quando “{name}” è stato creato qui per questa API da sola, la nuova chiave prende il posto di quella vecchia; altrimenti ottiene un elemento proprio.",
+      "savedIn": "Provata prima, poi conservata nel tuo vault. Una chiave già presente viene usata da lì, mai salvata due volte.",
       "new": "Nuova chiave",
       "vault": "Dal mio caveau",
       "item": "Elemento del caveau",
@@ -5759,15 +5791,29 @@
     "remove": "Rimuovi {name}",
     "removeConfirm": "Rimuovere {name}? Il tuo assistente non la userà più. La sua chiave rimane nel tuo caveau.",
     "used": "Usata il {date}",
-    "keyFrom": "Chiave: {name}",
+    "keyIn": "Chiave conservata nel tuo vault, in",
+    "checked": {
+      "ok": "{name} risponde e accetta la chiave",
+      "answers": "{name} risponde. Niente a questo indirizzo dice se la chiave è corretta: fornisci un indirizzo di test in Modifica per scoprirlo",
+      "failed": "{name}: {reason}"
+    },
+    "testPath": "Indirizzo di test (opzionale)",
+    "testedAt": "Indirizzo provato",
+    "testPathHint": "Un indirizzo che risponde solo con una chiave corretta, dopo l'indirizzo dell'API. Viene letto, mai modificato, per verificare la tua chiave.",
+    "sentLike": "Inviato come",
+    "open": "Apri",
     "status": {
       "ok": "Funzionante",
+      "answers": "Risponde, chiave non verificabile",
+      "checking": "Verifica in corso",
       "unchecked": "Non verificata",
       "noKey": "Nessuna chiave",
       "error": "Problema"
     },
     "statusInfo": {
       "ok": "L'API risponde e accetta la chiave.",
+      "answers": "L'API risponde, ma niente al suo indirizzo dice se la chiave è corretta. Il primo utilizzo lo farà, o un indirizzo di test fornito in Modifica.",
+      "checking": "Una richiesta è in viaggio verso l'API.",
       "unchecked": "Nulla dice in anticipo se la chiave funziona: lo farà il primo utilizzo.",
       "noKey": "La chiave è stata eliminata dal caveau o non è più condivisa con te. Modifica la connessione per sceglierne un'altra.",
       "error": "L'ultimo tentativo non ha funzionato. Il motivo è sotto il nome."
@@ -5786,6 +5832,7 @@
       "change": "Una modifica a una connessione che già usi, che continua così com'è finché non decidi.",
       "read": "Leggi e decidi",
       "decline": "Rifiuta",
+      "declined": "Questa connessione è stata rifiutata o rimossa.",
       "approve": "Approva e connetti",
       "approveOf": "Connettere {name}?",
       "sure": "La tua chiave sarà inviata a {host}. Assicurati che questo sia l'indirizzo giusto prima di fornirla.",

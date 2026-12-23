@@ -136,9 +136,28 @@
     },
     "approval": {
       "outsideContent": "Asked because this request read content from outside (a web page, an email, another service), which could try to steer Bragnan.",
-      "unknownAddress": "Asked because this request read content from outside, and nobody gave it this address: neither you, nor what it read. An address can carry data out."
+      "unknownAddress": "Asked because this request read content from outside, and nobody gave it this address: neither you, nor what it read. An address can carry data out.",
+      "named": "{name}:",
+      "fields": {
+        "request": "Request",
+        "key": "Key from your vault",
+        "sent_as": "Sent as",
+        "headers": "Headers",
+        "body": "Content sent",
+        "query": "Search or parameters",
+        "url": "Address",
+        "path": "Path",
+        "to": "To",
+        "subject": "Subject",
+        "text": "Text",
+        "title": "Title",
+        "name": "Name",
+        "code": "Program",
+        "reason": "Why"
+      }
     },
     "presence": {
+      "greeting": "What’s on your mind?",
       "state": {
         "idle": "Ready",
         "listening": "Listening",
@@ -458,9 +477,28 @@
     },
     "approval": {
       "outsideContent": "Demandé parce que cette demande a lu un contenu extérieur (page web, e-mail, autre service), qui pourrait essayer de détourner Bragnan.",
-      "unknownAddress": "Demandé parce que cette requête a lu du contenu provenant de l'extérieur, et personne ne lui a donné cette adresse : ni vous, ni ce qu'elle a lu. Une adresse peut transporter des données vers l'extérieur."
+      "unknownAddress": "Demandé parce que cette requête a lu du contenu provenant de l'extérieur, et personne ne lui a donné cette adresse : ni vous, ni ce qu'elle a lu. Une adresse peut transporter des données vers l'extérieur.",
+      "named": "{name} :",
+      "fields": {
+        "request": "Demande",
+        "key": "Clé de votre coffre",
+        "sent_as": "Envoyé en tant que",
+        "headers": "En-têtes",
+        "body": "Contenu envoyé",
+        "query": "Recherche ou paramètres",
+        "url": "Adresse",
+        "path": "Chemin",
+        "to": "À",
+        "subject": "Objet",
+        "text": "Texte",
+        "title": "Titre",
+        "name": "Nom",
+        "code": "Programme",
+        "reason": "Pourquoi"
+      }
     },
     "presence": {
+      "greeting": "À quoi pensez-vous ?",
       "state": {
         "idle": "Prêt",
         "listening": "J’écoute",
@@ -780,9 +818,28 @@
     },
     "approval": {
       "outsideContent": "Se pregunta porque esta solicitud ha leído contenido externo (una página web, un correo, otro servicio) que podría intentar desviar a Bragnan.",
-      "unknownAddress": "Se pregunta porque esta solicitud leyó contenido externo y nadie le dio esta dirección: ni tú ni lo que leyó. Una dirección puede sacar datos."
+      "unknownAddress": "Se pregunta porque esta solicitud leyó contenido externo y nadie le dio esta dirección: ni tú ni lo que leyó. Una dirección puede sacar datos.",
+      "named": "{name}:",
+      "fields": {
+        "request": "Solicitud",
+        "key": "Clave de tu bóveda",
+        "sent_as": "Enviado como",
+        "headers": "Encabezados",
+        "body": "Contenido enviado",
+        "query": "Búsqueda o parámetros",
+        "url": "Dirección",
+        "path": "Ruta",
+        "to": "Para",
+        "subject": "Asunto",
+        "text": "Texto",
+        "title": "Título",
+        "name": "Nombre",
+        "code": "Programa",
+        "reason": "Por qué"
+      }
     },
     "presence": {
+      "greeting": "¿Qué tienes en mente?",
       "state": {
         "idle": "Listo",
         "listening": "Escuchando",
@@ -1102,9 +1159,28 @@
     },
     "approval": {
       "outsideContent": "Richiesto perché questa richiesta ha letto contenuti esterni (una pagina web, un'email, un altro servizio) che potrebbero cercare di sviare Bragnan.",
-      "unknownAddress": "Richiesta perché questa richiesta ha letto contenuti dall'esterno e nessuno le ha fornito questo indirizzo: né tu, né ciò che ha letto. Un indirizzo può trasportare dati all'esterno."
+      "unknownAddress": "Richiesta perché questa richiesta ha letto contenuti dall'esterno e nessuno le ha fornito questo indirizzo: né tu, né ciò che ha letto. Un indirizzo può trasportare dati all'esterno.",
+      "named": "{name}:",
+      "fields": {
+        "request": "Richiesta",
+        "key": "Chiave dal tuo vault",
+        "sent_as": "Inviato come",
+        "headers": "Intestazioni",
+        "body": "Contenuto inviato",
+        "query": "Ricerca o parametri",
+        "url": "Indirizzo",
+        "path": "Percorso",
+        "to": "A",
+        "subject": "Oggetto",
+        "text": "Testo",
+        "title": "Titolo",
+        "name": "Nome",
+        "code": "Programma",
+        "reason": "Motivo"
+      }
     },
     "presence": {
+      "greeting": "A cosa stai pensando?",
       "state": {
         "idle": "Pronto",
         "listening": "In ascolto",
@@ -1424,9 +1500,28 @@
     },
     "approval": {
       "outsideContent": "Nachgefragt, weil diese Anfrage Inhalte von außen gelesen hat (eine Webseite, eine E-Mail, einen anderen Dienst), die versuchen könnten, Bragnan zu lenken.",
-      "unknownAddress": "Gefragt, weil diese Anfrage Inhalte von außen gelesen hat und niemand ihr diese Adresse gegeben hat: weder du noch das, was sie gelesen hat. Eine Adresse kann Daten nach außen tragen."
+      "unknownAddress": "Gefragt, weil diese Anfrage Inhalte von außen gelesen hat und niemand ihr diese Adresse gegeben hat: weder du noch das, was sie gelesen hat. Eine Adresse kann Daten nach außen tragen.",
+      "named": "{name}:",
+      "fields": {
+        "request": "Anfrage",
+        "key": "Schlüssel aus deinem Tresor",
+        "sent_as": "Gesendet als",
+        "headers": "Kopfzeilen",
+        "body": "Gesendeter Inhalt",
+        "query": "Suche oder Parameter",
+        "url": "Adresse",
+        "path": "Pfad",
+        "to": "An",
+        "subject": "Betreff",
+        "text": "Text",
+        "title": "Titel",
+        "name": "Name",
+        "code": "Programm",
+        "reason": "Warum"
+      }
     },
     "presence": {
+      "greeting": "Was beschäftigt dich?",
       "state": {
         "idle": "Bereit",
         "listening": "Ich höre zu",
@@ -1746,9 +1841,28 @@
     },
     "approval": {
       "outsideContent": "Gevraagd omdat dit verzoek inhoud van buitenaf heeft gelezen (een webpagina, een e-mail, een andere dienst), die Bragnan zou kunnen proberen te sturen.",
-      "unknownAddress": "Gevraagd omdat dit verzoek inhoud van buitenaf heeft gelezen, en niemand het dit adres heeft gegeven: noch jij, noch wat het las. Een adres kan gegevens naar buiten brengen."
+      "unknownAddress": "Gevraagd omdat dit verzoek inhoud van buitenaf heeft gelezen, en niemand het dit adres heeft gegeven: noch jij, noch wat het las. Een adres kan gegevens naar buiten brengen.",
+      "named": "{name}:",
+      "fields": {
+        "request": "Verzoek",
+        "key": "Sleutel uit jouw kluis",
+        "sent_as": "Verzonden als",
+        "headers": "Headers",
+        "body": "Verzonden inhoud",
+        "query": "Zoekopdracht of parameters",
+        "url": "Adres",
+        "path": "Pad",
+        "to": "Aan",
+        "subject": "Onderwerp",
+        "text": "Tekst",
+        "title": "Titel",
+        "name": "Naam",
+        "code": "Programma",
+        "reason": "Waarom"
+      }
     },
     "presence": {
+      "greeting": "Waar denk je aan?",
       "state": {
         "idle": "Gereed",
         "listening": "Luisteren",
@@ -2068,9 +2182,28 @@
     },
     "approval": {
       "outsideContent": "Pergunta feita porque este pedido leu conteúdo externo (uma página web, um e-mail, outro serviço), o que poderia tentar orientar o Bragnan.",
-      "unknownAddress": "Perguntou-se porque esta solicitação leu conteúdo de fora, e ninguém deu a ela este endereço: nem o utilizador, nem o que ela leu. Um endereço pode transportar dados para fora."
+      "unknownAddress": "Perguntou-se porque esta solicitação leu conteúdo de fora, e ninguém deu a ela este endereço: nem o utilizador, nem o que ela leu. Um endereço pode transportar dados para fora.",
+      "named": "{name}:",
+      "fields": {
+        "request": "Solicitação",
+        "key": "Chave do seu cofre",
+        "sent_as": "Enviado como",
+        "headers": "Cabeçalhos",
+        "body": "Conteúdo enviado",
+        "query": "Pesquisa ou parâmetros",
+        "url": "Endereço",
+        "path": "Caminho",
+        "to": "Para",
+        "subject": "Assunto",
+        "text": "Texto",
+        "title": "Título",
+        "name": "Nome",
+        "code": "Programa",
+        "reason": "Porquê"
+      }
     },
     "presence": {
+      "greeting": "O que está na sua mente?",
       "state": {
         "idle": "Pronto",
         "listening": "A ouvir",
@@ -2390,9 +2523,28 @@
     },
     "approval": {
       "outsideContent": "Frågade eftersom denna begäran läste innehåll utifrån (en webbsida, ett e-postmeddelande, en annan tjänst), vilket kan försöka styra Bragnan.",
-      "unknownAddress": "Frågade eftersom denna begäran läste innehåll utifrån, och ingen gav den denna adress: varken du eller det den läste. En adress kan föra ut data."
+      "unknownAddress": "Frågade eftersom denna begäran läste innehåll utifrån, och ingen gav den denna adress: varken du eller det den läste. En adress kan föra ut data.",
+      "named": "{name}:",
+      "fields": {
+        "request": "Begäran",
+        "key": "Nyckel från ditt valv",
+        "sent_as": "Skickad som",
+        "headers": "Rubriker",
+        "body": "Innehåll som skickats",
+        "query": "Sökning eller parametrar",
+        "url": "Adress",
+        "path": "Sökväg",
+        "to": "Till",
+        "subject": "Ämne",
+        "text": "Text",
+        "title": "Titel",
+        "name": "Namn",
+        "code": "Program",
+        "reason": "Varför"
+      }
     },
     "presence": {
+      "greeting": "Vad tänker du på?",
       "state": {
         "idle": "Redo",
         "listening": "Lyssnar",
@@ -2712,9 +2864,28 @@
     },
     "approval": {
       "outsideContent": "Spurgt fordi denne anmodning læste indhold fra ekstern kilde (en webside, en e-mail, en anden tjeneste), som kunne forsøge at styre Bragnan.",
-      "unknownAddress": "Spurgt, fordi denne anmodning læste indhold udefra, og ingen gav den denne adresse: hverken dig eller det, den læste. En adresse kan bære data ud."
+      "unknownAddress": "Spurgt, fordi denne anmodning læste indhold udefra, og ingen gav den denne adresse: hverken dig eller det, den læste. En adresse kan bære data ud.",
+      "named": "{name}:",
+      "fields": {
+        "request": "Anmodning",
+        "key": "Nøgle fra din boks",
+        "sent_as": "Sendt som",
+        "headers": "Headere",
+        "body": "Sendt indhold",
+        "query": "Søgning eller parametre",
+        "url": "Adresse",
+        "path": "Sti",
+        "to": "Til",
+        "subject": "Emne",
+        "text": "Tekst",
+        "title": "Titel",
+        "name": "Navn",
+        "code": "Program",
+        "reason": "Hvorfor"
+      }
     },
     "presence": {
+      "greeting": "Hvad har du på hjerte?",
       "state": {
         "idle": "Klar",
         "listening": "Lytter",
@@ -3034,9 +3205,28 @@
     },
     "approval": {
       "outsideContent": "Spurt fordi denne forespørselen leste innhold utenfra (en nettside, en e-post, en annen tjeneste), som kan prøve å styre Bragnan.",
-      "unknownAddress": "Spurt fordi denne forespørselen leste innhold utenfra, og ingen ga den denne adressen: verken du eller det den leste. En adresse kan bære data ut."
+      "unknownAddress": "Spurt fordi denne forespørselen leste innhold utenfra, og ingen ga den denne adressen: verken du eller det den leste. En adresse kan bære data ut.",
+      "named": "{name}:",
+      "fields": {
+        "request": "Forespørsel",
+        "key": "Nøkkel fra hvelvet ditt",
+        "sent_as": "Sendt som",
+        "headers": "Overskrifter",
+        "body": "Innhold sendt",
+        "query": "Søk eller parametere",
+        "url": "Adresse",
+        "path": "Sti",
+        "to": "Til",
+        "subject": "Emne",
+        "text": "Tekst",
+        "title": "Tittel",
+        "name": "Navn",
+        "code": "Program",
+        "reason": "Årsak"
+      }
     },
     "presence": {
+      "greeting": "Hva tenker du på?",
       "state": {
         "idle": "Klar",
         "listening": "Lytter",
@@ -3356,9 +3546,28 @@
     },
     "approval": {
       "outsideContent": "Kysytty, koska tämä pyyntö luki sisältöä ulkopuolelta (verkkosivulta, sähköpostista, toisesta palvelusta), mikä saattaa yrittää ohjata Bragnania.",
-      "unknownAddress": "Kysytty, koska tämä pyyntö luki sisältöä ulkopuolelta, eikä kukaan antanut sille tätä osoitetta: et sinä eikä se, mitä se luki. Osoite voi viedä tietoja ulos."
+      "unknownAddress": "Kysytty, koska tämä pyyntö luki sisältöä ulkopuolelta, eikä kukaan antanut sille tätä osoitetta: et sinä eikä se, mitä se luki. Osoite voi viedä tietoja ulos.",
+      "named": "{name}:",
+      "fields": {
+        "request": "Pyyntö",
+        "key": "Avain holvistasi",
+        "sent_as": "Lähetetty muodossa",
+        "headers": "Otsikot",
+        "body": "Lähetetty sisältö",
+        "query": "Haku tai parametrit",
+        "url": "Osoite",
+        "path": "Polku",
+        "to": "Vastaanottaja",
+        "subject": "Aihe",
+        "text": "Teksti",
+        "title": "Otsikko",
+        "name": "Nimi",
+        "code": "Ohjelma",
+        "reason": "Syy"
+      }
     },
     "presence": {
+      "greeting": "Mitä mielessäsi on?",
       "state": {
         "idle": "Valmiina",
         "listening": "Kuuntelee",
@@ -3678,9 +3887,28 @@
     },
     "approval": {
       "outsideContent": "由于此请求读取了外部内容（网页、电子邮件或其他服务），可能试图引导 Bragnan，因此需要询问。",
-      "unknownAddress": "询问原因：此请求读取了外部内容，且无人提供此地址：既不是您，也不是它所读取的内容。地址可以携带数据出去。"
+      "unknownAddress": "询问原因：此请求读取了外部内容，且无人提供此地址：既不是您，也不是它所读取的内容。地址可以携带数据出去。",
+      "named": "{name}：",
+      "fields": {
+        "request": "请求",
+        "key": "来自您保险库的密钥",
+        "sent_as": "发送方式",
+        "headers": "标头",
+        "body": "发送的内容",
+        "query": "搜索或参数",
+        "url": "地址",
+        "path": "路径",
+        "to": "收件人",
+        "subject": "主题",
+        "text": "文本",
+        "title": "标题",
+        "name": "名称",
+        "code": "程序",
+        "reason": "原因"
+      }
     },
     "presence": {
+      "greeting": "你在想什么？",
       "state": {
         "idle": "就绪",
         "listening": "正在聆听",
@@ -4000,9 +4228,28 @@
     },
     "approval": {
       "outsideContent": "このリクエストが外部（Webページ、メール、他のサービス）のコンテンツを読み取ったため確認しています。外部コンテンツは Bragnan を誘導しようとする可能性があります。",
-      "unknownAddress": "このリクエストが外部からコンテンツを読み取ったため、誰もこのアドレスを与えなかったので尋ねられました。あなたも、読み取ったものも与えていません。アドレスはデータを運び出すことができます。"
+      "unknownAddress": "このリクエストが外部からコンテンツを読み取ったため、誰もこのアドレスを与えなかったので尋ねられました。あなたも、読み取ったものも与えていません。アドレスはデータを運び出すことができます。",
+      "named": "{name}:",
+      "fields": {
+        "request": "リクエスト",
+        "key": "あなたの保管庫からのキー",
+        "sent_as": "送信方法",
+        "headers": "ヘッダー",
+        "body": "送信内容",
+        "query": "検索またはパラメータ",
+        "url": "アドレス",
+        "path": "パス",
+        "to": "宛先",
+        "subject": "件名",
+        "text": "テキスト",
+        "title": "タイトル",
+        "name": "名前",
+        "code": "プログラム",
+        "reason": "理由"
+      }
     },
     "presence": {
+      "greeting": "何を考えていますか？",
       "state": {
         "idle": "準備完了",
         "listening": "聴取中",
@@ -4322,9 +4569,28 @@
     },
     "approval": {
       "outsideContent": "이 요청이 외부(웹 페이지, 이메일, 다른 서비스)의 콘텐츠를 읽었기 때문에 물었습니다. 이는 Bragnan을 조종하려 할 수 있습니다.",
-      "unknownAddress": "이 요청이 외부에서 콘텐츠를 읽었고, 아무도 이 주소를 제공하지 않았기 때문에 승인을 요청했습니다: 사용자도, 읽은 내용도 제공하지 않았습니다. 주소는 데이터를 외부로 전달할 수 있습니다."
+      "unknownAddress": "이 요청이 외부에서 콘텐츠를 읽었고, 아무도 이 주소를 제공하지 않았기 때문에 승인을 요청했습니다: 사용자도, 읽은 내용도 제공하지 않았습니다. 주소는 데이터를 외부로 전달할 수 있습니다.",
+      "named": "{name}:",
+      "fields": {
+        "request": "요청",
+        "key": "보관함의 키",
+        "sent_as": "전송 형식",
+        "headers": "헤더",
+        "body": "전송된 콘텐츠",
+        "query": "검색 또는 매개변수",
+        "url": "주소",
+        "path": "경로",
+        "to": "받는 사람",
+        "subject": "제목",
+        "text": "텍스트",
+        "title": "제목",
+        "name": "이름",
+        "code": "프로그램",
+        "reason": "이유"
+      }
     },
     "presence": {
+      "greeting": "무슨 생각을 하고 계신가요?",
       "state": {
         "idle": "대기 중",
         "listening": "듣는 중",
@@ -4644,9 +4910,28 @@
     },
     "approval": {
       "outsideContent": "تم الطلب لأن هذا الطلب قرأ محتوى من خارج (صفحة ويب، بريد إلكتروني، خدمة أخرى)، مما قد يحاول توجيه Bragnan.",
-      "unknownAddress": "تم السؤال لأن هذا الطلب قرأ محتوى من الخارج، ولم يعطه أحد هذا العنوان: لا أنت ولا ما قرأه. يمكن للعنوان أن يحمل البيانات إلى الخارج."
+      "unknownAddress": "تم السؤال لأن هذا الطلب قرأ محتوى من الخارج، ولم يعطه أحد هذا العنوان: لا أنت ولا ما قرأه. يمكن للعنوان أن يحمل البيانات إلى الخارج.",
+      "named": "{name}:",
+      "fields": {
+        "request": "طلب",
+        "key": "مفتاح من خزنتك",
+        "sent_as": "أُرسل كـ",
+        "headers": "رؤوس",
+        "body": "المحتوى المُرسل",
+        "query": "بحث أو معلمات",
+        "url": "العنوان",
+        "path": "المسار",
+        "to": "إلى",
+        "subject": "الموضوع",
+        "text": "النص",
+        "title": "العنوان",
+        "name": "الاسم",
+        "code": "البرنامج",
+        "reason": "السبب"
+      }
     },
     "presence": {
+      "greeting": "ما الذي يدور في ذهنك؟",
       "state": {
         "idle": "جاهز",
         "listening": "يستمع",
@@ -4966,9 +5251,28 @@
     },
     "approval": {
       "outsideContent": "पूछा गया क्योंकि इस अनुरोध ने बाहर से सामग्री पढ़ी (एक वेब पेज, एक ईमेल, कोई अन्य सेवा), जो Bragnan को प्रभावित करने का प्रयास कर सकती है।",
-      "unknownAddress": "पूछा गया क्योंकि इस अनुरोध ने बाहर से सामग्री पढ़ी, और किसी ने इसे यह पता नहीं दिया: न आपने, न ही उसने जो पढ़ा। एक पता डेटा बाहर ले जा सकता है।"
+      "unknownAddress": "पूछा गया क्योंकि इस अनुरोध ने बाहर से सामग्री पढ़ी, और किसी ने इसे यह पता नहीं दिया: न आपने, न ही उसने जो पढ़ा। एक पता डेटा बाहर ले जा सकता है।",
+      "named": "{name}:",
+      "fields": {
+        "request": "अनुरोध",
+        "key": "आपके वॉल्ट से कुंजी",
+        "sent_as": "के रूप में भेजा गया",
+        "headers": "हेडर्स",
+        "body": "भेजी गई सामग्री",
+        "query": "खोज या पैरामीटर",
+        "url": "पता",
+        "path": "पथ",
+        "to": "प्राप्तकर्ता",
+        "subject": "विषय",
+        "text": "पाठ",
+        "title": "शीर्षक",
+        "name": "नाम",
+        "code": "प्रोग्राम",
+        "reason": "कारण"
+      }
     },
     "presence": {
+      "greeting": "आपके मन में क्या है?",
       "state": {
         "idle": "तैयार",
         "listening": "सुन रहा है",
@@ -5288,9 +5592,28 @@
     },
     "approval": {
       "outsideContent": "Bu sorğu xaricdən (veb səhifə, e-poçt, başqa xidmət) məzmun oxuduğu üçün soruşuldu; bu, Bragnanı istiqamətləndirməyə cəhd edə bilər.",
-      "unknownAddress": "Sorğu kənardan məzmun oxuduğu üçün soruşuldu və heç kim ona bu ünvanı vermədi: nə siz, nə də oxuduğu şey. Ünvan məlumatı xaricə daşıya bilər."
+      "unknownAddress": "Sorğu kənardan məzmun oxuduğu üçün soruşuldu və heç kim ona bu ünvanı vermədi: nə siz, nə də oxuduğu şey. Ünvan məlumatı xaricə daşıya bilər.",
+      "named": "{name}:",
+      "fields": {
+        "request": "Tələb",
+        "key": "Sizin xəzinənizdən açar",
+        "sent_as": "Kimi göndərilib",
+        "headers": "Başlıqlar",
+        "body": "Göndərilən məzmun",
+        "query": "Axtarış və ya parametrlər",
+        "url": "Ünvan",
+        "path": "Yol",
+        "to": "Kimə",
+        "subject": "Mövzu",
+        "text": "Mətn",
+        "title": "Başlıq",
+        "name": "Ad",
+        "code": "Proqram",
+        "reason": "Niyə"
+      }
     },
     "presence": {
+      "greeting": "Nə düşünürsünüz?",
       "state": {
         "idle": "Hazır",
         "listening": "Dinləyir",
@@ -5610,9 +5933,28 @@
     },
     "approval": {
       "outsideContent": "Հարցումն արվել է, քանի որ այս հարցումը կարդացել է արտաքին բովանդակություն (վեբ էջ, էլ. նամակ, այլ ծառայություն), որը կարող էր փորձել ուղղորդել Bragnan-ին:",
-      "unknownAddress": "Հարցվել է, քանի որ այս հարցումը կարդացել է բովանդակություն դրսից, և ոչ ոք նրան չի տվել այս հասցեն՝ ո՛չ դուք, ո՛չ էլ այն, ինչ կարդացել է: Հասցեն կարող է տվյալներ դուրս տանել:"
+      "unknownAddress": "Հարցվել է, քանի որ այս հարցումը կարդացել է բովանդակություն դրսից, և ոչ ոք նրան չի տվել այս հասցեն՝ ո՛չ դուք, ո՛չ էլ այն, ինչ կարդացել է: Հասցեն կարող է տվյալներ դուրս տանել:",
+      "named": "{name}:",
+      "fields": {
+        "request": "Հարցում",
+        "key": "Բանալի ձեր պահոցից",
+        "sent_as": "Ուղարկվել է որպես",
+        "headers": "Վերնագրեր",
+        "body": "Ուղարկված բովանդակություն",
+        "query": "Որոնում կամ պարամետրեր",
+        "url": "Հասցե",
+        "path": "Ուղի",
+        "to": "Ստացող",
+        "subject": "Թեմա",
+        "text": "Տեքստ",
+        "title": "Վերնագիր",
+        "name": "Անուն",
+        "code": "Ծրագիր",
+        "reason": "Ինչու"
+      }
     },
     "presence": {
+      "greeting": "Ի՞նչ կա ձեր մտքում:",
       "state": {
         "idle": "Պատրաստ է",
         "listening": "Լսում է",
@@ -5932,9 +6274,28 @@
     },
     "approval": {
       "outsideContent": "იკითხა, რადგან ამ მოთხოვნამ წაიკითხა კონტენტი გარედან (ვებ-გვერდი, ელ.ფოსტა, სხვა სერვისი), რომელიც შეიძლება ცდილობდეს Bragnan-ის მართვას.",
-      "unknownAddress": "იკითხა, რადგან ამ მოთხოვნამ წაიკითხა შინაარსი გარედან და არავინ მისცა მას ეს მისამართი: არც თქვენ, არც ის, რაც მან წაიკითხა. მისამართს შეუძლია მონაცემების გატანა."
+      "unknownAddress": "იკითხა, რადგან ამ მოთხოვნამ წაიკითხა შინაარსი გარედან და არავინ მისცა მას ეს მისამართი: არც თქვენ, არც ის, რაც მან წაიკითხა. მისამართს შეუძლია მონაცემების გატანა.",
+      "named": "{name}:",
+      "fields": {
+        "request": "მოთხოვნა",
+        "key": "გასაღები თქვენი საცავიდან",
+        "sent_as": "გაგზავნილი როგორც",
+        "headers": "სათაურები",
+        "body": "გაგზავნილი შინაარსი",
+        "query": "ძებნა ან პარამეტრები",
+        "url": "მისამართი",
+        "path": "გზა",
+        "to": "მიმღები",
+        "subject": "თემა",
+        "text": "ტექსტი",
+        "title": "სათაური",
+        "name": "სახელი",
+        "code": "პროგრამა",
+        "reason": "რატომ"
+      }
     },
     "presence": {
+      "greeting": "რაზე ფიქრობ?",
       "state": {
         "idle": "მზადაა",
         "listening": "უსმენს",
@@ -6254,9 +6615,28 @@
     },
     "approval": {
       "outsideContent": "Bu istek dışarıdan içerik okuduğu için soruldu (bir web sayfası, e-posta, başka bir servis), Bragnan'ı yönlendirmeye çalışabilir.",
-      "unknownAddress": "Bu istek dışarıdan içerik okuduğu için soruldu ve kimse bu adresi vermedi: ne siz, ne de okuduğu şey. Bir adres veri taşıyabilir."
+      "unknownAddress": "Bu istek dışarıdan içerik okuduğu için soruldu ve kimse bu adresi vermedi: ne siz, ne de okuduğu şey. Bir adres veri taşıyabilir.",
+      "named": "{name}:",
+      "fields": {
+        "request": "İstek",
+        "key": "Kasanızdan anahtar",
+        "sent_as": "Gönderilme şekli",
+        "headers": "Başlıklar",
+        "body": "Gönderilen içerik",
+        "query": "Arama veya parametreler",
+        "url": "Adres",
+        "path": "Yol",
+        "to": "Kime",
+        "subject": "Konu",
+        "text": "Metin",
+        "title": "Başlık",
+        "name": "Ad",
+        "code": "Program",
+        "reason": "Neden"
+      }
     },
     "presence": {
+      "greeting": "Ne düşünüyorsunuz?",
       "state": {
         "idle": "Hazır",
         "listening": "Dinliyor",
@@ -6576,9 +6956,28 @@
     },
     "approval": {
       "outsideContent": "Запрос вызван тем, что этот запрос читает содержимое извне (веб-страница, электронное письмо, другой сервис), что может попытаться повлиять на Bragnan.",
-      "unknownAddress": "Запрошено, потому что этот запрос прочитал содержимое извне, и никто не дал ему этот адрес: ни вы, ни то, что он прочитал. Адрес может выносить данные."
+      "unknownAddress": "Запрошено, потому что этот запрос прочитал содержимое извне, и никто не дал ему этот адрес: ни вы, ни то, что он прочитал. Адрес может выносить данные.",
+      "named": "{name}:",
+      "fields": {
+        "request": "Запрос",
+        "key": "Ключ из вашего хранилища",
+        "sent_as": "Отправлено как",
+        "headers": "Заголовки",
+        "body": "Отправленное содержимое",
+        "query": "Поиск или параметры",
+        "url": "Адрес",
+        "path": "Путь",
+        "to": "Кому",
+        "subject": "Тема",
+        "text": "Текст",
+        "title": "Название",
+        "name": "Имя",
+        "code": "Программа",
+        "reason": "Почему"
+      }
     },
     "presence": {
+      "greeting": "О чем думаете?",
       "state": {
         "idle": "Готов",
         "listening": "Слушаю",
@@ -6898,9 +7297,28 @@
     },
     "approval": {
       "outsideContent": "Запитано, тому що цей запит прочитав вміст ззовні (веб-сторінку, електронний лист, інший сервіс), який може спробувати вплинути на Bragnan.",
-      "unknownAddress": "Запитано, оскільки цей запит читав вміст ззовні, і ніхто не надав йому цю адресу: ні ви, ні те, що він прочитав. Адреса може виносити дані назовні."
+      "unknownAddress": "Запитано, оскільки цей запит читав вміст ззовні, і ніхто не надав йому цю адресу: ні ви, ні те, що він прочитав. Адреса може виносити дані назовні.",
+      "named": "{name}:",
+      "fields": {
+        "request": "Запит",
+        "key": "Ключ із вашого сховища",
+        "sent_as": "Надіслано як",
+        "headers": "Заголовки",
+        "body": "Надісланий вміст",
+        "query": "Пошук або параметри",
+        "url": "Адреса",
+        "path": "Шлях",
+        "to": "Кому",
+        "subject": "Тема",
+        "text": "Текст",
+        "title": "Назва",
+        "name": "Ім'я",
+        "code": "Програма",
+        "reason": "Чому"
+      }
     },
     "presence": {
+      "greeting": "Що у вас на думці?",
       "state": {
         "idle": "Готовий",
         "listening": "Слухаю",

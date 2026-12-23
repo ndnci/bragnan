@@ -200,7 +200,8 @@ export function Toggle({
       onValueChange={onChange}
       trackColor={{ false: t.muted, true: t.accent }}
       ios_backgroundColor={t.muted}
-      thumbColor={t.surface}
+      // White on both themes: the surface of the dark one is the colour of the card under it.
+      thumbColor="#ffffff"
     />
   );
 }

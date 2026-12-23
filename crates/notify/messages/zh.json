@@ -103,6 +103,8 @@
   "approval_body": "{action}：Bragnan 等待您的答复。",
   "limit_title": "请求已达到其限制",
   "limit_body": "“{request}”已暂停，并保留了其找到的所有内容。请您提供更多信息，或询问其目前已有的内容。",
+  "api_title": "{name}：一个连接正在等待您的批准",
+  "api_body": "您的助手建议建立连接。请查看您的密钥将用于何处，选择它，然后批准或拒绝。",
   "script_title": "{name}：一个程序等待您的批准",
   "script_body": "请在“自动化”中阅读它，以及它可能访问的站点，然后批准或不批准。",
   "views": {

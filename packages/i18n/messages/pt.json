@@ -1533,6 +1533,24 @@
       },
       "titleSeveral": "Permitir: {action}? (×{count})",
       "what": "O que ele quer fazer",
+      "named": "{name}:",
+      "fields": {
+        "request": "Solicitação",
+        "key": "Chave do seu cofre",
+        "sent_as": "Enviado como",
+        "headers": "Cabeçalhos",
+        "body": "Conteúdo enviado",
+        "query": "Pesquisa ou parâmetros",
+        "url": "Endereço",
+        "path": "Caminho",
+        "to": "Para",
+        "subject": "Assunto",
+        "text": "Texto",
+        "title": "Título",
+        "name": "Nome",
+        "code": "Programa",
+        "reason": "Porquê"
+      },
       "oneByOne": "Responder um por um",
       "together": "Responder todos de uma vez ({count})",
       "longer": {
@@ -2447,7 +2465,8 @@
         "quarantined": "Ficheiro em quarentena"
       },
       "approval": {
-        "requested": "Aprovação necessária"
+        "requested": "Aprovação necessária",
+        "api": "Conexão a aprovar"
       },
       "reminder": {
         "due": "Lembrete"
@@ -3531,6 +3550,16 @@
     "lastUsed": "utilizado {when}",
     "showCode": "Mostrar código",
     "codeLeft": "{seconds} segundos restantes",
+    "usedBy": {
+      "title": "Usado por",
+      "intro": "O que faz login com este item. Um novo valor chega a todos de uma vez; sem o item, eles param de funcionar.",
+      "kinds": {
+        "api": "API conectada",
+        "automation": "Automação",
+        "source": "Gestor de palavras-passe",
+        "cards": "Cartões virtuais"
+      }
+    },
     "sharing": {
       "title": "Partilha",
       "intro": "As pessoas com quem partilha podem ver e copiar, mas nunca alterar ou voltar a partilhar. Pode revogar o acesso a qualquer momento.",
@@ -5728,6 +5757,9 @@
     "key": {
       "title": "Chave",
       "intro": "Ela é mantida no seu cofre, enviada apenas para esta API e nunca mostrada ao assistente.",
+      "current": "A chave em uso está no seu cofre, em “{name}”.",
+      "replaces": "Testada primeiro, depois mantida no seu cofre. Quando “{name}” foi criada aqui apenas para esta API, a nova chave substitui a antiga ali; caso contrário, ganha um item próprio.",
+      "savedIn": "Testada primeiro, depois mantida no seu cofre. Uma chave que já está lá é usada de lá, nunca salva duas vezes.",
       "new": "Nova chave",
       "vault": "Do meu cofre",
       "item": "Item do cofre",
@@ -5759,15 +5791,29 @@
     "remove": "Remover {name}",
     "removeConfirm": "Remover {name}? O seu assistente não a usará mais. A chave permanece no seu cofre.",
     "used": "usado {date}",
-    "keyFrom": "Chave: {name}",
+    "keyIn": "Chave mantida no seu cofre, em",
+    "checked": {
+      "ok": "{name} responde e aceita a chave",
+      "answers": "{name} responde. Nada neste endereço indica se a chave está correta: forneça um endereço de teste em Editar para descobrir",
+      "failed": "{name}: {reason}"
+    },
+    "testPath": "Endereço de teste (opcional)",
+    "testedAt": "Endereço testado",
+    "testPathHint": "Um endereço que só responde com a chave correta, após o endereço da API. É lido, nunca alterado, para verificar a sua chave.",
+    "sentLike": "Enviado como",
+    "open": "Abrir",
     "status": {
       "ok": "Funcionando",
+      "answers": "Responde, chave não verificável",
+      "checking": "A verificar",
       "unchecked": "Não verificado",
       "noKey": "Sem chave",
       "error": "Problema"
     },
     "statusInfo": {
       "ok": "A API responde e aceita a chave.",
+      "answers": "A API responde, mas nada no seu endereço indica se a chave está correta. O primeiro uso dirá, ou um endereço de teste fornecido em Editar.",
+      "checking": "Um pedido está a caminho da API.",
       "unchecked": "Nada informa antecipadamente se a chave funciona: o primeiro uso dirá.",
       "noKey": "A chave foi eliminada do cofre ou já não está partilhada consigo. Edite a conexão para escolher outra.",
       "error": "A última tentativa não funcionou. O motivo está abaixo do nome."
@@ -5786,6 +5832,7 @@
       "change": "Uma alteração numa conexão que já usa, que continua como está até decidir.",
       "read": "Ler e decidir",
       "decline": "Recusar",
+      "declined": "Esta conexão foi recusada ou removida desde então.",
       "approve": "Aprovar e conectar",
       "approveOf": "Conectar {name}?",
       "sure": "A sua chave será enviada para {host}. Certifique-se de que este é o endereço correto antes de fornecê-la.",

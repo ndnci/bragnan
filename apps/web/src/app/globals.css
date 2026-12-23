@@ -226,24 +226,27 @@ html:root[data-mantine-color-scheme] {
   overflow-y: auto;
   scrollbar-gutter: stable;
 }
-/* Its scrollbar is not shown: the list fades on the side where it goes on. */
+/* Its scrollbar is not shown: `fades` says on which side it goes on. */
 .panel-sections {
-  --above: 0px;
-  --below: 0px;
   flex-wrap: nowrap;
   height: 100%;
   overflow-y: auto;
   scroll-padding-block: 36px;
   scrollbar-width: none;
-  mask-image: linear-gradient(transparent, #000 var(--above), #000 calc(100% - var(--below)), transparent);
 }
 .panel-sections::-webkit-scrollbar {
   display: none;
 }
-.panel-sections[data-above] {
+/* What scrolls fades on the side where it goes on (`useFades`). */
+.fades {
+  --above: 0px;
+  --below: 0px;
+  mask-image: linear-gradient(transparent, #000 var(--above), #000 calc(100% - var(--below)), transparent);
+}
+.fades[data-above] {
   --above: 28px;
 }
-.panel-sections[data-below] {
+.fades[data-below] {
   --below: 28px;
 }
 

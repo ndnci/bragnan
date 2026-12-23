@@ -3,8 +3,8 @@
 import { useCallback, type RefCallback } from "react";
 
 /**
- * For a list whose scrollbar is hidden: `data-above` and `data-below` say on which side it goes on,
- * so that its style can fade there (`.panel-sections` in globals.css).
+ * For what scrolls without saying it: `data-above` and `data-below` say on which side it goes on,
+ * so that it fades there. The element has the class `fades` (globals.css).
  */
 export function useFades<T extends HTMLElement>(): RefCallback<T> {
   return useCallback((box: T | null) => {

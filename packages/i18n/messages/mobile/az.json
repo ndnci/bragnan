@@ -211,6 +211,22 @@
     "monthBefore": "Əvvəlki ay",
     "monthAfter": "Növbəti ay"
   },
+  "api": {
+    "title": "{name} bağlantısı qurulsun?",
+    "address": "Ünvan: {url}",
+    "username": "İstifadəçi adı",
+    "key": "Açar",
+    "keyKept": "Sınanır, sonra anbarınızda saxlanılır. Köməkçi onu heç vaxt görmür.",
+    "changes": "Orada yalnız oxuma deyil, dəyişikliklərə də icazə verin",
+    "changesAsked": "Orada yalnız oxuma deyil, dəyişikliklərə də icazə verin: köməkçiniz bunu tələb edir",
+    "approve": "Təsdiq et və qoşul",
+    "decline": "İmtina et",
+    "onSite": "Saytdakı hər şeyə bax",
+    "added": "{name} qoşuldu",
+    "declined": "Bu bağlantı imtina edildi və ya sonradan silindi.",
+    "refusedKey": "API bu açarı rədd etdi.",
+    "notReached": "Qoşulmaq mümkün olmadı. Sayt səbəbini göstərir və düzəltməyə imkan verir."
+  },
   "approval": {
     "title": "İcazə ver: {title}?",
     "allow": "İcazə ver",

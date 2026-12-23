@@ -31,6 +31,7 @@ export interface ApprovalLike {
 /** What an action does: each thing under its name, what is code as code; or its sentence. */
 function What({ asked: a }: { asked: ApprovalLike }) {
   const t = useTranslations("shared.approval.fields");
+  const ts = useTranslations("shared.approval");
   const theme = useTheme();
   if (a.shown.length === 0) {
     const what = whatIsAsked(a.title, a.summary);
@@ -41,7 +42,15 @@ function What({ asked: a }: { asked: ApprovalLike }) {
       {a.shown.map((s, i) => {
         const name = t.has(s.name) ? t(s.name) : s.name.replaceAll("_", " ");
         if (s.name === "note") return <Note key={i}>{s.text}</Note>;
-        if (!s.code) return <Note key={i}>{a.shown.length > 1 ? `${name}: ${s.text}` : s.text}</Note>;
+        if (!s.code)
+          return (
+            <Note key={i}>
+              {a.shown.length > 1 && `${ts("named", { name })} `}
+              <Text selectable style={{ color: theme.text }}>
+                {s.text}
+              </Text>
+            </Note>
+          );
         return (
           <View key={i} style={styles.what}>
             <Note>{name}</Note>

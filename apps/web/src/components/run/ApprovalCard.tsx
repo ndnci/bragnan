@@ -16,6 +16,7 @@ import { useTranslations } from "next-intl";
 import { useId, useState, type ReactNode } from "react";
 import { useCan } from "@/lib/access";
 import { useDecideApproval, type Remember } from "@/lib/api";
+import { useFades } from "@/lib/fades";
 import { useUi } from "@/lib/store";
 import { useToolTitle } from "@/lib/tools";
 import { CodeBlock } from "../answer/CodeBlock";
@@ -56,6 +57,7 @@ export function ApprovalCard({
   const decide = useDecideApproval();
   const title = useToolTitle();
   const label = useId();
+  const fades = useFades<HTMLDivElement>();
   const [oneByOne, setOneByOne] = useState(false);
   const [first] = asked;
   const shown = oneByOne ? [first] : asked;
@@ -95,7 +97,8 @@ export function ApprovalCard({
         tabIndex={0}
         role="group"
         aria-label={t("what")}
-        className={`overflow-y-auto text-xs text-muted ${
+        ref={fades}
+        className={`fades overflow-y-auto text-xs text-muted ${
           shown.some((a) => a.shown.some((s) => s.code)) ? "max-h-[260px]" : "max-h-[132px]"
         }`}
       >
@@ -177,6 +180,7 @@ export function useShownName() {
 
 /** What an action does: each thing under its name, what is code as code; or its sentence. */
 function What({ asked: a }: { asked: Asked }) {
+  const t = useTranslations("run.approval");
   const nameOf = useShownName();
   if (a.shown.length === 0)
     return <p className="m-0 whitespace-pre-wrap break-words">{whatIsAsked(a.title, a.summary)}</p>;
@@ -190,11 +194,13 @@ function What({ asked: a }: { asked: Asked }) {
         ) : s.code ? (
           <div key={i} className="flex flex-col gap-1">
             <span>{nameOf(s.name)}</span>
-            <CodeBlock text={s.text} lang={s.code} closed />
+            <div className="markdown text-xs">
+              <CodeBlock text={s.text} lang={s.code} closed />
+            </div>
           </div>
         ) : (
           <p key={i} className="m-0 whitespace-pre-wrap [overflow-wrap:anywhere]">
-            {a.shown.length > 1 && <span>{nameOf(s.name)}: </span>}
+            {a.shown.length > 1 && <span>{t("named", { name: nameOf(s.name) })} </span>}
             <span className="text-ink">{s.text}</span>
           </p>
         ),

@@ -103,6 +103,8 @@
   "approval_body": "{action}: Bragnan aguarda a sua resposta.",
   "limit_title": "Um pedido atingiu o seu limite",
   "limit_body": "“{request}” está pausada com tudo o que encontrou. Dê-lhe mais, ou peça o que tem até agora.",
+  "api_title": "{name}: uma conexão aguarda a sua aprovação",
+  "api_body": "O seu assistente propõe conectá-la. Leia onde a sua chave seria usada, escolha-a e depois aprove ou recuse.",
   "script_title": "{name}: um programa aguarda a sua aprovação",
   "script_body": "Leia-o em Automações, com os sites que pode aceder, e então aprove ou não.",
   "views": {

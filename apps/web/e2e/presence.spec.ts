@@ -4948,7 +4948,25 @@ test("apis: connect one with a key of the vault, let it change things, and decid
   await expect(decide).toHaveCount(0);
   await expect(waiting).toHaveCount(0);
 
-  for (const name of ["Greenhouse", "Garden"]) {
+  // Without reading everything: the card says what it may do, asks for the key it misses, and connects.
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await send(`Connect the orchard [[tool:api_connect ${JSON.stringify({ ...proposal, name: "Orchard" })}]]`);
+  await did("Proposed to connect Orchard.");
+  await expect(idle).toBeVisible({ timeout: 30_000 });
+  const card = page.getByTestId("api-review").last();
+  await expect(card).toContainText("It will only read there, and change nothing.");
+  await card.getByRole("button", { name: "Accept", exact: true }).click();
+  await expect(card).toContainText(`Your key will be sent to ${new URL(api.origin).host}.`);
+  await card.getByText("From my vault", { exact: true }).click();
+  await card.getByRole("combobox", { name: "Item of the vault" }).click();
+  await page.getByRole("option").filter({ hasText: "Garden" }).first().click();
+  await card.getByRole("button", { name: "Accept", exact: true }).click();
+  await expect(page.getByText("Orchard is connected").first()).toBeVisible();
+  await openAccount("My Bragnan");
+  await page.getByRole("tab", { name: "APIs", exact: true }).click();
+
+  for (const name of ["Orchard", "Greenhouse", "Garden"]) {
     await region.getByRole("button", { name: `Remove ${name}` }).click();
     await confirmWith(`Remove ${name}`);
   }

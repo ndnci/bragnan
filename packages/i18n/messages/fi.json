@@ -1533,6 +1533,24 @@
       },
       "titleSeveral": "Salli: {action}? (×{count})",
       "what": "Mitä se haluaa tehdä",
+      "named": "{name}:",
+      "fields": {
+        "request": "Pyyntö",
+        "key": "Avain holvistasi",
+        "sent_as": "Lähetetty muodossa",
+        "headers": "Otsikot",
+        "body": "Lähetetty sisältö",
+        "query": "Haku tai parametrit",
+        "url": "Osoite",
+        "path": "Polku",
+        "to": "Vastaanottaja",
+        "subject": "Aihe",
+        "text": "Teksti",
+        "title": "Otsikko",
+        "name": "Nimi",
+        "code": "Ohjelma",
+        "reason": "Syy"
+      },
       "oneByOne": "Vastaa yksi kerrallaan",
       "together": "Vastaa kaikki kerralla ({count})",
       "longer": {
@@ -2447,7 +2465,8 @@
         "quarantined": "Tiedosto karanteenissa"
       },
       "approval": {
-        "requested": "Hyväksyntä tarvitaan"
+        "requested": "Hyväksyntä tarvitaan",
+        "api": "Yhteys hyväksyttäväksi"
       },
       "reminder": {
         "due": "Muistutus"
@@ -3531,6 +3550,16 @@
     "lastUsed": "käytetty {when}",
     "showCode": "Näytä koodi",
     "codeLeft": "{seconds} sekuntia jäljellä",
+    "usedBy": {
+      "title": "Käyttäjät",
+      "intro": "Mikä kirjautuu tällä kohteella. Uusi arvo saavuttaa ne kaikki kerralla; ilman kohdetta ne lakkaavat toimimasta.",
+      "kinds": {
+        "api": "Yhdistetty API",
+        "automation": "Automaatio",
+        "source": "Salasananhallinta",
+        "cards": "Virtuaalikortit"
+      }
+    },
     "sharing": {
       "title": "Jakaminen",
       "intro": "Henkilöt, joiden kanssa jaat, voivat nähdä ja kopioida sen, mutta eivät koskaan muuttaa tai jakaa sitä uudelleen. Voit peruuttaa pääsyn milloin tahansa.",
@@ -5728,6 +5757,9 @@
     "key": {
       "title": "Avain",
       "intro": "Se säilytetään holvissasi, lähetetään vain tälle API:lle, eikä sitä koskaan näytetä avustajalle.",
+      "current": "Käytössä oleva avain on holvissasi kohteessa “{name}”.",
+      "replaces": "Kokeiltu ensin, sitten säilytetty holvissasi. Kun “{name}” luotiin tänne yksinomaan tälle API:lle, uusi avain korvaa vanhan siellä; muuten se saa oman kohteen.",
+      "savedIn": "Kokeiltu ensin, sitten säilytetty holvissasi. Avain, joka on jo siellä, käytetään sieltä, eikä sitä tallenneta kahdesti.",
       "new": "Uusi avain",
       "vault": "Holvistani",
       "item": "Holvin kohde",
@@ -5759,15 +5791,29 @@
     "remove": "Poista {name}",
     "removeConfirm": "Poistetaanko {name}? Avustajasi ei enää käytä sitä. Sen avain pysyy holvissasi.",
     "used": "käytetty {date}",
-    "keyFrom": "Avain: {name}",
+    "keyIn": "Avain säilytetty holvissasi, kohteessa",
+    "checked": {
+      "ok": "{name} vastaa ja hyväksyy avaimen",
+      "answers": "{name} vastaa. Mikään tässä osoitteessa ei kerro, onko avain oikea: anna testiosoite muokkauksessa saadaksesi selville",
+      "failed": "{name}: {reason}"
+    },
+    "testPath": "Testiosoite (valinnainen)",
+    "testedAt": "Osoite yritettiin",
+    "testPathHint": "Osoite, joka vastaa vain oikealla avaimella, API-osoitteen jälkeen. Sitä luetaan, ei koskaan muuteta, avaimen tarkistamiseksi.",
+    "sentLike": "Lähetetty muodossa",
+    "open": "Avaa",
     "status": {
       "ok": "Toimii",
+      "answers": "Vastaa, avainta ei voida vahvistaa",
+      "checking": "Tarkistetaan",
       "unchecked": "Ei tarkistettu",
       "noKey": "Ei avainta",
       "error": "Ongelma"
     },
     "statusInfo": {
       "ok": "API vastaa ja hyväksyy avaimen.",
+      "answers": "API vastaa, mutta mikään sen osoitteessa ei kerro, onko avain oikea. Ensimmäinen käyttö kertoo, tai muokkauksessa annettu testiosoite.",
+      "checking": "Pyyntö on matkalla API:lle.",
       "unchecked": "Mikään ei kerro etukäteen, toimiiko avain: ensimmäinen käyttö näyttää.",
       "noKey": "Avain poistettiin holvista tai sitä ei enää jaeta kanssasi. Muokkaa yhteyttä valitaksesi toinen.",
       "error": "Viimeisin yritys ei onnistunut. Syy on nimen alla."
@@ -5786,6 +5832,7 @@
       "change": "Muutos jo käyttämääsi yhteyteen, joka jatkuu ennallaan, kunnes päätät.",
       "read": "Lue ja päätä",
       "decline": "Hylkää",
+      "declined": "Tämä yhteys hylättiin tai se on poistettu sen jälkeen.",
       "approve": "Hyväksy ja yhdistä",
       "approveOf": "Yhdistä {name}?",
       "sure": "Avain lähetetään {host}. Varmista, että tämä on oikea osoite ennen kuin annat sen.",

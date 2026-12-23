@@ -103,6 +103,8 @@
   "approval_body": "{action}: Bragnan odottaa vastaustasi.",
   "limit_title": "Pyyntö saavutti rajansa",
   "limit_body": "“{request}” on keskeytetty kaikkien löytyneiden tulosten kanssa. Anna sille lisää, tai kysy, mitä se on tähän mennessä löytänyt.",
+  "api_title": "{name}: yhteys odottaa hyväksyntääsi",
+  "api_body": "Avustajasi ehdottaa yhteyden muodostamista. Lue, minne avaimesi menisi, valitse se ja hyväksy tai hylkää.",
   "script_title": "{name}: ohjelma odottaa hyväksyntääsi",
   "script_body": "Lue se kohdasta Automaatiot, yhdessä sivustojen kanssa, joihin se voi päästä, ja hyväksy tai hylkää se.",
   "views": {
