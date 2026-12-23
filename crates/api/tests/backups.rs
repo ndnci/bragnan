@@ -233,10 +233,10 @@ async fn a_member_goes_back_to_their_own_backup() {
     let back = format!("{one}/restore");
     let (status, v) = i.json(req("POST", all, &i.ada, Value::Null)).await;
     assert_eq!(status, StatusCode::CONFLICT);
-    assert_eq!(v["errors"][0]["code"], "backup_under_way", "{v}");
+    assert_eq!(v["fields"][0]["code"], "backup_under_way", "{v}");
     let (status, v) = i.json(req("POST", &back, &i.ada, json!({}))).await;
     assert_eq!(status, StatusCode::CONFLICT);
-    assert_eq!(v["errors"][0]["code"], "backup_not_ready", "{v}");
+    assert_eq!(v["fields"][0]["code"], "backup_not_ready", "{v}");
     i.work().await;
     let (_, v) = i.json(get(all, &i.ada)).await;
     assert_eq!(v["backups"][0]["status"], "ready", "{v}");
@@ -278,7 +278,7 @@ async fn a_member_goes_back_to_their_own_backup() {
     ] {
         let (status, v) = i.json(req("POST", &back, &i.ada, body)).await;
         assert_eq!(status, StatusCode::UNPROCESSABLE_ENTITY);
-        assert_eq!(v["errors"][0]["code"], code, "{v}");
+        assert_eq!(v["fields"][0]["code"], code, "{v}");
     }
     assert_eq!(i.tasks(&i.ada).await, ["A mistake"], "nothing went back");
 
@@ -291,12 +291,12 @@ async fn a_member_goes_back_to_their_own_backup() {
         .json(req("POST", &back, &i.ada, json!({ "password": PASSWORD })))
         .await;
     assert_eq!(
-        (status, &v["errors"][0]["code"]),
+        (status, &v["fields"][0]["code"]),
         (StatusCode::CONFLICT, &json!("going_back"))
     );
     let (status, v) = i.json(req("DELETE", &one, &i.ada, Value::Null)).await;
     assert_eq!(
-        (status, &v["errors"][0]["code"]),
+        (status, &v["fields"][0]["code"]),
         (StatusCode::CONFLICT, &json!("backup_in_use"))
     );
     i.work().await;
