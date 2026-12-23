@@ -2531,6 +2531,7 @@ cmd_update() {
   manager
   sandbox 0
   search 0
+  count_installs 0
   if [ "$DRY" = 1 ]; then
     start "$(pull_policy always)"
     return

@@ -1015,6 +1015,16 @@ async fn a_request_leaves_the_open_card_for_what_it_is_about() {
     assert_eq!(asked.current, Some(trip));
     assert_eq!(asked.contenders[0].recent, ["Find a hotel in Crete for July"]);
 
+    // In another language, no word is shared with the topic: it is shown all the same, being a recent one.
+    let french = "Quand faut-il changer les pneus ?"; // cspell:disable-line
+    let r = go(french, &Says::topic(Some("My car")), open()).await;
+    assert_eq!((r.context_id, r.decision), (car, Decision::Arbitrated));
+
+    // No answer in time: a few words shared with another topic do not take the request away.
+    let silent = Says::topic(Some("no such topic"));
+    let r = go("Is there a car park?", &silent, open()).await;
+    assert_eq!((r.context_id, r.from, silent.asked()), (trip, None, 1));
+
     // A subject nobody spoke of opens a topic; the same subject stays, and there is nothing to say.
     let r = go("Explain how a volcano is born", &Says::topic(None), open()).await;
     assert!(r.created && r.from.is_some(), "{r:?}");

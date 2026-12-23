@@ -308,7 +308,13 @@ const MEASURES = {
       const known = topics.get(topic);
       const other = [...topics].find(([name, id]) => id === near && name !== topic)?.[0];
       if (!known && !other) topics.set(topic, near);
-      else if (known !== near) wrong.push(`${topic}: "${text}" went to ${other ?? "a topic of its own"}`);
+      else if (known !== near) {
+        const routed = (await call("GET", `/runs/${last.run.id}/events?limit=500`)).find(
+          (e) => e.type === "context.routed",
+        );
+        const where = routed?.payload.created ? "a topic of its own" : `"${routed?.payload.title}"`;
+        wrong.push(`${topic}: "${text}" went to ${other ?? where}`);
+      }
     }
     return [last, SAID.length, wrong];
   },

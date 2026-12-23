@@ -15,7 +15,8 @@ the router put 72 % of messages in the right place among distinct topics, and 42
   words that answer the assistant's question, within five minutes. It is the light model, or the main one without
   it. It has four seconds. Requests of automations ask it only when the scores hesitate, as before.
 - **It sees more than titles**: the current topic, the end of the last answer in it, up to five topics found by meaning,
-  those whose title is written, and the person's last words in each. All of it is data between quotes; it answers a
+  those whose title is written, and the person's last words in each. The places left go to the topics used last: an
+  instance without a model for memory search finds a topic by its words only, so never from another language. All of it is data between quotes; it answers a
   number of the list or `new`, and anything else is ignored.
 - **What is on screen is a hint** (`near_context_id`), and so is "new topic": a request about something else leaves the
   open card, and a "new topic" about one that exists joins it. An explicit choice (`context_id`), a `#tag` and a
@@ -29,7 +30,7 @@ the router put 72 % of messages in the right place among distinct topics, and 42
 - **Three ways** (`BRAGNAN_TOPICS`, in Administration; each person may choose otherwise in My Bragnan): `auto` (default),
   `propose` (it stays, and the other topic is proposed) and `off`.
 - Without an answer from the model, the scores decide as before. They never take a request out of the open card
-  unless one topic wins clearly.
+  unless one topic wins clearly, and never when they come from words alone.
 
 ## Alternatives considered
 - **Better thresholds only**: the scores of close subjects overlap in every embedding model that was measured.
