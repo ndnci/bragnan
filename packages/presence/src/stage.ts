@@ -88,6 +88,8 @@ function makeUniforms() {
     uPicture: { value: null } as Uniform<THREE.Texture | null>,
     uClock: { value: 0 },
     uForm: { value: 0 },
+    // Its middle and half its size, in shares of half the view: planets make room there.
+    uPane: { value: new THREE.Vector4(0, 0, 0.001, 0.001) },
     uBeam: { value: 0 },
     uPale: { value: 1 },
   };
@@ -582,6 +584,12 @@ export class Stage {
       p.fresh = false;
       picture.refresh();
     }
+    u.uPane.value.set(
+      ((box.left + box.width / 2 - view.left) / view.width) * 2 - 1,
+      1 - ((box.top + box.height / 2 - view.top) / view.height) * 2,
+      box.width / view.width,
+      box.height / view.height,
+    );
     u.uPicture.value = picture.texture;
     u.uClock.value += dt;
     u.uForm.value = p.form;

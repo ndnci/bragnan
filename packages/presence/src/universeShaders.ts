@@ -56,6 +56,8 @@ attribute vec3 aPlace;
 attribute vec4 aLook;   // size, seed, texture, index
 attribute vec3 aColor;
 attribute vec3 aAccent;
+uniform vec4 uPane;        // where the hologram is
+uniform float uForm;
 varying vec2 vUv;
 varying vec3 vColor;
 varying vec3 vAccent;
@@ -83,7 +85,11 @@ void main() {
   vSeed = aLook.y;
   vTexture = aLook.z;
   vGlow = state.y + (1.0 - smoothstep(0.6, 1.0, state.x)) * 0.9;
-  vPresence = uReveal;
+  // What is behind the hologram fades, so that one sees what it shows.
+  vec4 seen = projectionMatrix * viewMatrix * vec4(at, 1.0);
+  vec2 radius = size / halfH * vec2(1.0 / uAspect, 1.0);
+  vec2 off = abs(seen.xy / seen.w - uPane.xy) / (uPane.zw + radius);
+  vPresence = uReveal * (1.0 - 0.9 * uForm * (1.0 - smoothstep(0.8, 1.1, max(off.x, off.y))));
   vSoft = mix(0.06, 0.5, aPlace.z);
   // The sphere is their sun.
   vec3 toOrb = uOrb - at;

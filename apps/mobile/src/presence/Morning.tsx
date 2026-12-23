@@ -7,9 +7,9 @@ export const MORNING_FOOT = "#ffece6";
 
 /** Lights laid over it: their colour, where they are and how far they reach, in shares of the screen. */
 const LIGHTS = [
-  { id: "glow", color: "#fffafd", cx: "50%", cy: "24%", rx: "90%", ry: "42%", to: 0.6 },
-  { id: "blue", color: "#cad3ff", cx: "0%", cy: "0%", rx: "80%", ry: "45%", to: 0.7 },
-  { id: "lilac", color: "#e2cbfc", cx: "100%", cy: "8%", rx: "80%", ry: "55%", to: 0.7 },
+  { id: "glow", color: "#fffafd", cx: "50%", cy: "24%", rx: "90%", ry: "42%", to: 0.7 },
+  { id: "blue", color: "#cad3ff", cx: "0%", cy: "0%", rx: "80%", ry: "45%", to: 0.8 },
+  { id: "lilac", color: "#e2cbfc", cx: "100%", cy: "8%", rx: "80%", ry: "55%", to: 0.8 },
 ] as const;
 
 export function Morning() {
@@ -24,6 +24,9 @@ export function Morning() {
         {LIGHTS.map(({ id, color, to, ...place }) => (
           <RadialGradient key={id} id={id} {...place}>
             <Stop offset="0" stopColor={color} stopOpacity={1} />
+            {/* It goes out slowly: a straight fall shows where it ends. */}
+            <Stop offset={to * 0.35} stopColor={color} stopOpacity={0.55} />
+            <Stop offset={to * 0.65} stopColor={color} stopOpacity={0.18} />
             <Stop offset={to} stopColor={color} stopOpacity={0} />
           </RadialGradient>
         ))}

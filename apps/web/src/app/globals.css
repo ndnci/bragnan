@@ -54,9 +54,9 @@
   /* A morning: the phone app has the same (apps/mobile/src/presence/Morning.tsx). */
   --sky-foot: #ffece6;
   --sky:
-    radial-gradient(90% 70% at 50% 18%, #fffafd 0%, #fffafd00 60%),
-    radial-gradient(70% 60% at 8% 0%, #cad3ff 0%, #cad3ff00 70%),
-    radial-gradient(70% 70% at 100% 10%, #e2cbfc 0%, #e2cbfc00 70%),
+    radial-gradient(90% 70% at 50% 18%, #fffafd 0%, #fffafd8c 24%, #fffafd2e 45%, #fffafd00 70%),
+    radial-gradient(70% 60% at 8% 0%, #cad3ff 0%, #cad3ff8c 28%, #cad3ff2e 52%, #cad3ff00 80%),
+    radial-gradient(70% 70% at 100% 10%, #e2cbfc 0%, #e2cbfc8c 28%, #e2cbfc2e 52%, #e2cbfc00 80%),
     linear-gradient(180deg, #dfdffc 0%, #ece4fa 45%, var(--sky-foot) 100%);
   /* Mantine's light yellow and teal text are too pale on white; use our status inks instead. */
   --mantine-color-yellow-light-color: var(--warn);
@@ -391,6 +391,7 @@ textarea {
   margin-bottom: -10px;
   border-radius: 22px;
   animation: hologram-in 320ms ease;
+  transition: height 280ms ease;
 }
 .hologram[data-out] {
   height: 0;
@@ -431,6 +432,10 @@ textarea {
   .hologram {
     --high: clamp(96px, 19dvh, 170px);
   }
+}
+/* The words that already came are read first: the light gives them its room. */
+main:has(.answer-card) .hologram {
+  --high: clamp(80px, 13dvh, 130px);
 }
 /* On a low window the steps stay in sight: the light and the sphere (Presence.tsx) take less. */
 @media (min-width: 640px) and (max-height: 760px) {

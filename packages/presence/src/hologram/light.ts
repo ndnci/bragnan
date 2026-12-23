@@ -72,7 +72,8 @@ void main() {
   c.a = max(c.a, veil * mix(0.6, 1.0, uLight));
 
   float breath = 0.965 + 0.035 * sin(uClock * 2.3) * sin(uClock * 5.1);
-  c *= line * breath * here * uPale;
+  // Pale while it waits, less so by day, where it is ink.
+  c *= line * breath * here * mix(uPale, sqrt(uPale), uLight);
   // The grains that settle shine.
   float grain = front * edge.x * edge.y * (0.20 + 0.45 * n);
   c.rgb += uState * grain;
