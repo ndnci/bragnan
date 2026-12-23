@@ -126,6 +126,13 @@
     },
     "turn": "Onu sürükləyin və ya ox düymələri ilə çevirin"
   },
+  "header": {
+    "shortcuts": "Qısayollar yuxarıda",
+    "show": "“{name}” başlıq çubuğunda göstərin",
+    "hide": "“{name}” başlıq çubuğundan silin",
+    "themeNow": "Mövzu: {theme}",
+    "workspace": "{name} iş sahəsini açın"
+  },
   "composer": {
     "label": "Bragnana mesaj göndər",
     "placeholder": "Hər şeyi soruşun və ya nə edəcəyimi deyin…",

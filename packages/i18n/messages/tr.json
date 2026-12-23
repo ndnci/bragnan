@@ -126,6 +126,13 @@
     },
     "turn": "Sürükleyin veya döndürmek için ok tuşlarına basın"
   },
+  "header": {
+    "shortcuts": "Üstteki kısayollar",
+    "show": "“{name}” üst çubukta göster",
+    "hide": "“{name}” üst çubuktan kaldır",
+    "themeNow": "Tema: {theme}",
+    "workspace": "{name} çalışma alanını aç"
+  },
   "composer": {
     "label": "Bragnan'a Mesaj Gönder",
     "placeholder": "Herhangi bir şey sorun veya ne yapmamı söyleyin…",

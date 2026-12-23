@@ -126,6 +126,13 @@
     },
     "turn": "Dra den eller trykk på piltastene for å snu den"
   },
+  "header": {
+    "shortcuts": "Snarveier øverst",
+    "show": "Vis “{name}” i linjen øverst",
+    "hide": "Fjern “{name}” fra linjen øverst",
+    "themeNow": "Tema: {theme}",
+    "workspace": "Åpne arbeidsområdet {name}"
+  },
   "composer": {
     "label": "Melding til Bragnan",
     "placeholder": "Spør om hva som helst, eller fortell meg hva jeg skal gjøre…",

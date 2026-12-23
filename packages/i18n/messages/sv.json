@@ -126,6 +126,13 @@
     },
     "turn": "Dra den eller tryck på piltangenterna för att vända den"
   },
+  "header": {
+    "shortcuts": "Genvägar överst",
+    "show": "Visa “{name}” i fältet överst",
+    "hide": "Ta bort “{name}” från fältet överst",
+    "themeNow": "Tema: {theme}",
+    "workspace": "Öppna verkstaden {name}"
+  },
   "composer": {
     "label": "Meddela Bragnan",
     "placeholder": "Fråga vad som helst, eller säg vad jag ska göra…",
