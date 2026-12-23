@@ -392,7 +392,7 @@ fn add(t: &mut Turns, seen: &mut Seen, r: &Row, model: Option<&str>) {
         .as_deref()
         .and_then(|m| serde_json::from_str::<Value>(m).ok())
         .and_then(|m| m.get("model_only").cloned())
-        .is_some_and(|v| v != Value::Bool(false) && v != Value::from(0));
+        .is_some_and(|v| v != Value::Bool(false) && v != 0);
     if model_only {
         t.aside.internal += 1;
         return;
