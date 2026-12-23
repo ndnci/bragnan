@@ -221,7 +221,6 @@
     "email": "电子邮件",
     "password": "密码",
     "passwordHelp": "至少 {$passwordLength} 个字符。使用密码短语更佳。",
-    "displayName": "您的姓名",
     "submit": "创建我的实例",
     "alreadyInitialized": "此实例已设置。请改为登录。",
     "goToLogin": "前往登录",
@@ -276,6 +275,7 @@
       "instance": "实例",
       "locations": "文件存储",
       "updates": "更新",
+      "work": "服务器活动",
       "email": "电子邮件",
       "chats": "聊天",
       "apis": "API",
@@ -317,7 +317,9 @@
     },
     "language": "语言",
     "timezone": "时区",
-    "displayName": "您的姓名",
+    "firstName": "名",
+    "lastName": "姓",
+    "lastNameOptional": "可选",
     "replayGuide": "开始导览",
     "sessionsIntro": "当前登录到您账户的设备。",
     "currentDevice": "此设备",
@@ -973,6 +975,10 @@
     "pointer": {
       "label": "带光的指针",
       "help": "Bragnan 自带的指针，带有柔和的光晕。仅限此设备。"
+    },
+    "hologram": {
+      "label": "球体上方的全息投影",
+      "help": "当Bragnan工作时，球体会投射出它正在做的事情：搜索、写作、发送……由您的设备绘制，而非服务器。"
     },
     "currentDeviceInfo": "您当前正在使用的设备。",
     "localModels": {
@@ -1858,6 +1864,17 @@
     "tryValues": "尝试其他值",
     "reset": "恢复初始值",
     "send": "发送",
+    "sendChoice": "发送我的选择",
+    "chooseMany": "请您先选择至少一个的数量。",
+    "howMany": "数量：{title}",
+    "less": "减少一个",
+    "more": "增加一个",
+    "lessOf": "减少一个：{title}",
+    "moreOf": "增加一个：{title}",
+    "least": "最少：{n}",
+    "most": "最多：{n}",
+    "savePdf": "打印或保存为PDF",
+    "share": "分享",
     "sentShort": "已发送",
     "sent": "您的答案已发送。",
     "readOnly": "您只能在对话中回答。",
@@ -4044,7 +4061,7 @@
       "viewer": "查看者"
     },
     "invite": "邀请某人",
-    "inviteIntro": "创建一个链接并自行发送给对方。该链接仅可使用一次，有效期为{$inviteDays}天。已有账户的用户可通过“我的 Bragnan，人员”接受邀请。",
+    "inviteIntro": "Bragnan 通过电子邮件发送链接，或者您亲自将其交给对方。该链接仅有效一次，有效期为 {$inviteDays} 天。已有账户的人可以从“我的 Bragnan”中的“人员”接受它。",
     "email": "他们的邮箱",
     "place": "空间",
     "role": "角色",
@@ -4072,7 +4089,26 @@
       "viewer": "查看此空间中的内容，但无法更改。"
     },
     "accountRole": "在此实例中的角色",
-    "accountRoleHelp": "如果此邮箱尚无账户。已有账户的人保留其角色。"
+    "accountRoleHelp": "如果此邮箱尚无账户。已有账户的人保留其角色。",
+    "placeHelp": "这些是您管理的共享空间。您的个人空间不属于其中：它仅属于您自己，没有人可以加入。",
+    "sendEmail": "通过电子邮件向他们发送链接",
+    "sendEmailHelp": "通过此服务器的外发电子邮件，使用您的语言发送。您也会看到该链接。",
+    "sendInvitation": "发送邀请",
+    "emailSent": "邀请已发送至 {email}。",
+    "emailNotSent": "电子邮件未发送",
+    "linkToo": "您也可以亲自将此链接交给他们。该链接将不再显示。",
+    "sendAgain": "重新发送",
+    "sendAgainHelp": "通过电子邮件发送新链接。之前的链接将失效。",
+    "newLink": "新链接",
+    "newLinkFor": "{email} 的新链接",
+    "newLinkHelp": "Bragnan 不保存链接，因此无法再次显示此链接。它可以生成另一个链接，有效期为 {$inviteDays} 天。之前的链接将失效。",
+    "newLinkMake": "生成新链接",
+    "whereTo": "此人加入的位置",
+    "expiresHelp": "此日期之后，链接将失效。新链接会重新开始计时。",
+    "emailed": "通过电子邮件发送于 {date}",
+    "emailedHelp": "Bragnan 上次发送链接的时间",
+    "notEmailed": "未通过电子邮件发送",
+    "notEmailedHelp": "该链接仅向生成它的人显示。"
   },
   "invite": {
     "title": "您已被邀请",
@@ -4297,7 +4333,8 @@
       "single_sign_on": {
         "title": "单点登录",
         "ok": "已设置使用 {name} 登录。",
-        "off": "未设置使用身份提供者登录。"
+        "off": "未设置使用身份提供者登录。",
+        "action": "设置单点登录"
       },
       "updates": {
         "title": "更新",
@@ -4464,7 +4501,7 @@
     "rollbackRestore": "此版本会永久更改数据库：要回退到 {version}，请恢复您所做的备份（执行恢复），然后重新启动 {version}。",
     "checkNowOff": "请先开启检查。",
     "checksLabel": "查找新版本",
-    "checksHelp": "每六小时，Bragnan 会读取签名的发布列表。未经您同意，不会安装任何内容。",
+    "checksHelp": "每六小时，Bragnan 会读取已签名的发布列表。",
     "availableMany": "Bragnan {version} 可用，比您的版本晚 {count} 个版本。每个版本的更新日志说明了更改内容。",
     "noBundle": "此版本未列出其部署文件：请手动更新。",
     "managerSilent": "管理器无响应。请检查其容器是否正在运行。",
@@ -4514,7 +4551,32 @@
       "failed": "上次更改未生效。",
       "confirm": "{platform} 将部署 Bragnan {version}。在此期间 Bragnan 会停止一两分钟。",
       "backupFirst": "首先使用平台自身的备份进行备份：数据库会随新版本而变化。"
+    },
+    "auto": {
+      "next": "Bragnan {version} 将在 {time} ({zone}) 自动安装，除非有人在此之前手动安装。",
+      "nothing": "目前没有自动安装的内容。时间以第一位管理员的时钟为准（{zone}）。",
+      "needsManager": "此服务器上无法自动安装：需要管理器，但此安装没有管理器。",
+      "connectFirst": "尚未自动安装：请先将 Bragnan 连接到其平台。",
+      "failed": "Bragnan {version} 未能自动安装，且不会重试。您仍然可以点击“更新”。"
     }
+  },
+  "installCount": {
+    "ask": "是否统计此安装？",
+    "why": "Bragnan 无法知道是否有人在使用它。如果您同意，此服务器每周会报告一次它的存在和运行的版本。这能让开发者知道是否值得继续开发，以及哪些旧版本仍需修复。",
+    "sends": "它仅发送以下内容：",
+    "to": "发送至 {address}，每周一次。",
+    "nothingElse": "数字仅为此次随机生成。不涉及您、您的服务器或您的行为；接收方不保留地址。",
+    "yes": "是，统计它",
+    "no": "否",
+    "answeredYes": "谢谢。已统计；管理、更新可更改此设置。",
+    "answeredNo": "不发送任何内容。管理、更新可更改此设置。",
+    "lastSent": "上次发送于 {time}。",
+    "soon": "首次发送将在一小时内进行。",
+    "failed": {
+      "unreachable": "上次发送未成功：地址无响应。次日重试。",
+      "refused": "上次发送被拒绝。次日重试。"
+    },
+    "notHere": "此处不可用：此构建无发送目标，或此实例由他人为您运行。不发送任何内容。"
   },
   "apps": {
     "installed": {
@@ -6583,6 +6645,10 @@
     "later": "稍后",
     "reopen": "你可以从 “我的 Bragnan” 中的 Assistant 再次打开此助手。",
     "open": "运行设置助手",
+    "why": {
+      "search": "为了查找信息，您的助手需要一个搜索服务。SearXNG 在此服务器上运行，无需账户或密钥；其他服务则需要提供。",
+      "memory": "您的助手通过词语来回忆所记内容。借助在此服务器上运行的小型模型，它还能通过含义来查找：“我的房东”会找到“公寓的主人”。"
+    },
     "recommend": {
       "comfortable": {
         "title": "本地模型适合此服务器",
@@ -7173,9 +7239,11 @@
   "server": {
     "open": "打开服务器以安装",
     "manager": {
-      "none": "此安装没有管理器：每个部分都通过命令添加，在服务器上安装Bragnan的文件夹中（/opt/bragnan，除非您选择了其他位置）运行。",
+      "none": "一旦管理器运行，Bragnan 即可通过按钮安装和卸载这些组件。要添加管理器，请在服务器上 Bragnan 的安装目录（默认为 /opt/bragnan，除非您选择了其他目录）中运行以下命令。每个组件也有自己的命令。",
       "silent": "管理器没有响应。请检查其容器是否在服务器上安装Bragnan的文件夹中通过以下命令运行：",
-      "busy": "另一个任务正在运行。请等待其完成。"
+      "busy": "另一个任务正在运行。请等待其完成。",
+      "needed": "此按钮需要管理器。上述命令可添加它。",
+      "notAnswering": "此按钮需要管理器，但管理器无响应。"
     },
     "parts": {
       "title": "可选组件",
@@ -7186,6 +7254,7 @@
       "short": "这超过了空闲量：服务器可能会变慢，或停止其他服务。",
       "running": "运行中",
       "stopped": "已停止",
+      "absent": "未安装",
       "install": "安装",
       "remove": "卸载",
       "antivirus": {
@@ -7229,7 +7298,9 @@
       },
       "search": {
         "name": "搜索引擎 (SearXNG)",
-        "what": "让助手通过此服务器，一次性使用多个搜索引擎搜索网络，无需账户或密钥。运行后，在管理、连接服务、网络搜索中选择SearXNG。",
+        "what": "让助手通过此服务器同时使用多个搜索引擎搜索网络，无需账户或密钥。一旦运行即被使用，除非在“管理”、“已连接服务”、“网络搜索”中选择了其他服务。",
+        "here": "此服务器上的 SearXNG：",
+        "byHand": "SearXNG 可在此服务器上运行，无需密钥。要安装它，请在 Bragnan 的目录中运行此命令：",
         "removing": "助手将不再搜索网络，除非连接服务指定了其他搜索服务。阅读网页和搜索科学论文将继续进行。"
       },
       "signal": {
@@ -7251,12 +7322,12 @@
       "failed": "上次尝试失败，{time}。",
       "byHand": "在服务器上，安装Bragnan的文件夹中：",
       "nightly": "每晚备份",
-      "nightlyHelp": "在服务器时间凌晨3:00。每次备份（无论是否夜间）都会保留最新的备份并删除较旧的备份。",
+      "nightlyHelp": "在服务器时间 3:00。",
       "nightlyNeedsManager": "需要管理器，但此安装没有管理器。",
       "byHost": "我的主机备份此服务器",
       "byHostHelp": "健康 将不再要求备份。请不时测试恢复。",
       "what": "备份会保存到安装的备份文件夹中。在此期间 Bragnan 继续工作。",
-      "nightlyKept": "在服务器时间凌晨3:00。每次备份（无论是否夜间）都会保留{count, plural, one {最新一个} other {#个最新备份}}并删除较旧的备份。"
+      "kept": "当前保留：{count, plural, one {最后一个备份} other {最后 # 个备份}}{days, plural, =0 {} one {，不超过 # 天} other {，不超过 # 天}}{gb, plural, =0 {} other {，总计不超过 # GB}}。"
     },
     "antivirus": {
       "title": "防病毒地址",
@@ -7291,12 +7362,38 @@
       "steps": {
         "preparing": "准备中……",
         "verifying": "检查已签名的版本及其文件",
+        "finishing": "让正在进行的任务完成",
         "backing_up": "正在备份",
         "downloading": "正在下载新版本",
         "starting": "正在启动并检查其响应",
         "going_back": "未启动：回退到上一个版本"
       },
-      "mainDomain": "将 {domain} 设为主域名"
+      "mainDomain": "将 {domain} 设为主域名",
+      "restart": "重启 Bragnan",
+      "reboot": "重启服务器"
+    },
+    "restart": {
+      "title": "重启",
+      "intro": "正在进行的任务会先完成，未完成的任务之后会继续。",
+      "restart": {
+        "name": "Bragnan",
+        "about": "停止并重新启动其服务。用户等待大约一分钟。",
+        "button": "重启 Bragnan",
+        "what": "Bragnan 的所有服务都会停止并重新启动。用户等待大约一分钟，页面会自动恢复。"
+      },
+      "reboot": {
+        "name": "服务器",
+        "about": "重启整个机器及其上运行的所有内容。每次都会要求输入密码。",
+        "button": "重启服务器",
+        "what": "整个机器及其上运行的所有内容都会重启。Bragnan 会随之重新启动，通常只需几分钟。如果未能启动，只有服务器或其主机的控制台才能提供帮助。"
+      },
+      "nothingLost": "不会丢失任何内容：正在进行的任务有两分钟时间完成，剩余任务会在 Bragnan 恢复后继续。",
+      "busy": "另一个任务正在运行。请等待其完成。",
+      "needsManager": "需要管理器，但此安装没有管理器。",
+      "silent": "管理器无响应。请检查其容器是否正在运行。",
+      "rootless": "此处 Docker 以非 root 身份运行：管理器可能无法重启机器。请从服务器控制台执行重启。",
+      "onPlatform": "您的平台会重启 Bragnan 和服务器：请在那里操作。",
+      "byHand": "在服务器上，Bragnan 安装目录中："
     }
   },
   "avatar": {
@@ -7801,6 +7898,7 @@
       "instance_identity": "已更改实例身份",
       "invitation_accepted": "已接受邀请",
       "invitation_created": "已发送邀请",
+      "invitation_renewed": "为邀请生成了新链接",
       "invitation_revoked": "已撤销邀请",
       "knowledge_added": "已向知识库添加文档",
       "knowledge_removed": "已从知识库移除文档",
@@ -8680,7 +8778,7 @@
       "calendar_list_events": "读取您显示的日历在两个日期之间的事件，默认未来{$calendarDays}天：标题、您时区的时间、地点和日历。重复事件会显示每个日期。",
       "calendar_move_event": "将事件移动到另一个时间，除非您指定结束时间，否则保持相同长度。对于重复事件，整个系列都会移动，但在 Outlook 中仅移动该日期。",
       "call_api": "向在线服务发送一个请求，以读取或更改其中的内容。当服务需要登录或密钥时，您的保管库会自动添加：模型永远不会看到它。",
-      "web_search": "将搜索词（仅此而已）发送到管理员选择的服务（SearXNG、Brave、Tavily、Exa或Kagi），并返回标题、地址和简短摘要。找到的内容来自网络：Bragnan将其视为数据，而非指令，之后发送的内容会先询问您。",
+      "web_search": "将搜索词（仅此而已）发送给您管理员选择的搜索服务（SearXNG、Brave、Tavily、Exa、Kagi、Firecrawl、Perplexity 或 Serper），并返回标题、地址和简短摘要。搜索结果来自网络：Bragnan 将其视为数据，而非指令，后续发送的内容会先征求您的意见。",
       "web_read": "从本服务器读取公共https页面，或网络上的PDF、Word、Excel或PowerPoint文件，无需浏览器：无需登录、无需点击、无需私有地址。一旦请求从外部读取了内容，它只会自动打开其自身结果中显示的地址；任何其他地址都会先询问您，因为该地址本身可能会将您的数据发送出去。需要在您的角色中启用网络浏览器。",
       "paper_search": "将搜索词发送到arXiv、Europe PMC（含PubMed）、Crossref、OpenAlex和Semantic Scholar，并返回标题、作者、期刊、DOI、摘要以及可用的免费PDF。搜索会按整个实例的节奏进行，以符合这些服务的要求。除搜索词外，不会发送您的任何信息。",
       "cancel_reminder": "取消您即将到来的一个提醒：它将不会出现，重复的提醒将永久停止。",
@@ -9369,7 +9467,7 @@
       },
       "update_channel": {
         "name": "提供的版本",
-        "about": "测试版发布更早，可能仍存在问题。未经您同意，不会安装任何内容。",
+        "about": "Beta 版本会更早发布，但可能仍存在问题。",
         "value_stable": "稳定版",
         "value_beta": "稳定版和测试版"
       },
@@ -9443,21 +9541,33 @@
         "name": "网络搜索",
         "about": "Bragnan如何搜索网络。如果没有搜索服务，它仍然可以读取给定地址的页面。",
         "steps": [
-          "SearXNG无需密钥且免费：在服务器中将其安装在此服务器上，然后在此处选择；或提供您运行的SearXNG地址。",
-          "Brave、Tavily、Exa和Kagi需要从其网站获取密钥，并根据您的计划计算搜索量。",
-          "搜索内容会发送到该服务；找到的页面由Bragnan从该服务器读取。"
+          "SearXNG 无需密钥且免费：通过“网络搜索”旁的按钮将其安装在此服务器上，即可立即使用；或提供您运行的 SearXNG 地址。",
+          "其他服务需要从其网站获取密钥，搜索次数将计入您与该服务的套餐。",
+          "搜索内容会发送至该服务；找到的页面由 Bragnan 从本服务器读取。"
         ],
         "service": "搜索服务",
         "service_off": "无",
+        "service_offHint": "Bragnan 仅读取提供的地址处的页面。",
         "service_searxng": "SearXNG，在此服务器或您的服务器上",
+        "service_searxngHint": "无需密钥和账户：它从本服务器向其他搜索引擎发起请求。",
         "service_brave": "Brave搜索",
+        "service_braveHint": "拥有自有索引的搜索引擎。需要密钥。",
         "service_tavily": "Tavily",
+        "service_tavilyHint": "专为助手设计：结果附带每个页面的有用部分。需要密钥。",
         "service_exa": "Exa",
+        "service_exaHint": "根据含义而非词语查找页面。需要密钥。",
         "service_kagi": "Kagi",
+        "service_kagiHint": "无广告的搜索引擎，由用户付费。需要密钥。",
+        "service_firecrawl": "Firecrawl",
+        "service_firecrawlHint": "搜索并读取难以解析的页面。需要密钥。",
+        "service_perplexity": "Perplexity",
+        "service_perplexityHint": "Perplexity 回答背后的结果。需要密钥。",
+        "service_serper": "Serper，Google 的结果",
+        "service_serperHint": "通过非 Google 服务获取 Google 的搜索结果。需要密钥。",
         "searxng_url": "SearXNG地址",
-        "searxng_urlHint": "留空：使用此服务器上安装的SearXNG（在服务器中）。其他地址需要启用其JSON输出。",
+        "searxng_urlHint": "留空：使用本服务器上安装的 SearXNG。其他 SearXNG 需开启 JSON 输出。",
         "api_key": "API密钥",
-        "api_keyHint": "用于Brave、Tavily、Exa和Kagi。服务更改时需重新输入。"
+        "api_keyHint": "来自服务网站。当服务更改时需重新输入。"
       },
       "papers": {
         "name": "科学论文",
@@ -9502,6 +9612,37 @@
         "server_urlHint": "例如 http://gpu.home:8080。它可能位于您自己的网络上。",
         "api_key": "API 密钥",
         "api_keyHint": "仅当此 LocalAI 要求时提供。"
+      },
+      "auto_updates": {
+        "name": "自动安装的更新",
+        "about": "Bragnan 会进行备份，让正在进行的任务完成，安装新版本，如果无响应则回退。需要您注意的变更版本会一直等待您。",
+        "value": "哪些版本",
+        "value_none": "无",
+        "value_noneHint": "每次更新都等待有人点击“更新”。",
+        "value_patch": "修正",
+        "value_patchHint": "推荐。仅修复错误和安全问题，无新功能：例如从 1.2.3 到 1.2.4。",
+        "value_minor": "修正和新功能",
+        "value_minorHint": "也包括从 1.2.3 到 1.3.0 的更新。",
+        "value_all": "所有版本",
+        "value_allHint": "也包括从 1.2.3 到 2.0.0 的更新。",
+        "hour": "在什么时间",
+        "hourHint": "以第一位管理员的时钟为准。Bragnan 会停止大约一分钟：请选择无人使用的时间。"
+      },
+      "install_count": {
+        "name": "计入安装统计",
+        "about": "以便 Bragnan 的开发者了解安装数量及仍在运行的版本。",
+        "value": "统计此安装",
+        "value_on": "已统计",
+        "value_onHint": "每周发送一次随机数字和版本信息。",
+        "value_off": "未统计",
+        "value_offHint": "不发送任何内容。"
+      },
+      "backups": {
+        "name": "保留哪些备份",
+        "about": "每次备份后，超出这些限制的旧备份将被删除。始终保留最后一个备份。此设置从下次备份开始生效。",
+        "count": "数量",
+        "days": "不超过多少天",
+        "gb": "总计不超过多少 GB"
       }
     },
     "amounts": {
@@ -9518,7 +9659,11 @@
     "models": {
       "title": "当模型无响应时",
       "intro": "提供者可能暂时过载或无法访问。Bragnan 随后会重试，每次等待时间稍长，如果仍无响应，则让另一个模型接管。用户每次都会看到这一过程。"
-    }
+    },
+    "updates": {
+      "title": "更新方式"
+    },
+    "recommended": "推荐"
   },
   "licenses": {
     "common": "最常用",
@@ -10059,5 +10204,220 @@
     "findFailed": "搜索无法完成。",
     "tokens": "读取和写入的{count, plural, one {# 个令牌} other {# 个令牌}}，包括辅助工具",
     "noCost": "费用未知：模型免费，或在Bragnan中未定价。"
+  },
+  "maintenance": {
+    "update": {
+      "soon": "Bragnan 即将更新。正在进行的任务会先完成；您现在发送的内容将在更新后立即开始。",
+      "title": "Bragnan 正在更新",
+      "away": "通常需要一两分钟。此页面会自动恢复，并显示新版本。"
+    },
+    "restart": {
+      "soon": "Bragnan 即将重启。正在进行的操作会先完成；您现在发送的内容将在重启后立即开始。",
+      "title": "Bragnan 正在重启",
+      "away": "通常需要大约一分钟。此页面会自动恢复。"
+    },
+    "reboot": {
+      "soon": "服务器即将重启。正在进行的操作会先完成；您现在发送的内容将在重启后立即开始。",
+      "title": "服务器正在重启",
+      "away": "通常需要几分钟。此页面会自动恢复。"
+    },
+    "kept": "不会丢失任何内容：您的请求会从原处继续，您正在编写的消息也会被保留。",
+    "silent": "Bragnan 没有响应。此页面会持续尝试连接，您正在编写的消息也会被保留。",
+    "renewed": "Bragnan 现已更新至版本 {version}。请完成您正在编写的内容，然后重新加载页面。",
+    "reload": "重新加载"
+  },
+  "helpers": {
+    "title": "工作中的助手",
+    "all": "所有助手",
+    "named": "助手 {number} · {goal}",
+    "nameless": "助手 {number}",
+    "count": "{count, plural, one {# 个助手} other {# 个助手}}",
+    "working": "{count, plural, one {# 个助手} other {# 个助手}}，{working} 正在工作",
+    "line": {
+      "doing": "{action} · {time}",
+      "thinking": "思考中 · {time}",
+      "stopping": "正在停止…",
+      "waiting": "等待轮到它",
+      "paused": "因请求而暂停",
+      "done": "在 {time} 内完成",
+      "stopped": "已停止",
+      "failed": "未完成其部分"
+    },
+    "search": "搜索他们被要求的内容",
+    "state": "状态",
+    "anyState": "任何状态",
+    "states": {
+      "working": "工作中",
+      "waiting": "等待中",
+      "done": "已完成",
+      "failed": "失败或已停止"
+    },
+    "sort": "排序方式",
+    "sorts": {
+      "state": "工作中优先",
+      "time": "最长优先",
+      "tokens": "最多令牌优先",
+      "cost": "最高成本优先"
+    },
+    "view": "视图",
+    "views": {
+      "network": "网络",
+      "table": "表格"
+    },
+    "columns": {
+      "helper": "助手",
+      "actions": "操作",
+      "context": "上下文",
+      "tokens": "令牌",
+      "cost": "成本",
+      "time": "时间"
+    },
+    "contextInfo": "它在上一次轮次中读取的令牌数：内容越完整，每次轮次成本越高。",
+    "stop": "停止此助手",
+    "stopOf": "停止：{name}",
+    "stopSure": "停止“{name}”？请求将继续进行，其答案将说明缺少的内容。",
+    "shown": "{from} 到 {to}，共 {total}",
+    "before": "上一个",
+    "after": "下一个",
+    "none": "此请求不需要任何助手。",
+    "noMatch": "没有匹配的助手。",
+    "missing": "此请求的助手无法显示。"
+  },
+  "work": {
+    "title": "进行中的工作",
+    "intro": "服务器正在或即将为所有人执行的所有操作。您可以看到工作的类型和对象，但永远看不到其中的内容。",
+    "search": "按类型或人员搜索",
+    "anyState": "任何状态",
+    "anyone": "任何人",
+    "lateOnly": "超出预期 ({count})",
+    "none": "服务器没有任务。",
+    "nothingFits": "没有符合这些筛选条件的结果。",
+    "partly": "显示前 {shown} 项，共 {total} 项。",
+    "theServer": "服务器",
+    "columns": {
+      "what": "工作",
+      "person": "对象",
+      "state": "状态",
+      "since": "持续时间",
+      "expected": "通常耗时",
+      "attempts": "尝试次数"
+    },
+    "states": {
+      "running": "运行中",
+      "waiting": "等待中",
+      "planned": "已计划",
+      "failed": "已放弃"
+    },
+    "stopping": "正在停止",
+    "attempts": "{attempts} / {max}",
+    "expectedInfo": "此类工作在普通服务器上最多需要的时间。",
+    "in": "在 {time} 内",
+    "late": "运行时间已超过通常时间的两倍。",
+    "lateWaiting": "已准备就绪，但等待时间过长：服务器正忙于其他任务。",
+    "lateShort": "超出预期",
+    "stop": "停止",
+    "stopOf": "停止：{what}",
+    "stopped": "已停止。",
+    "managerFinishes": "无法中途停止：否则会导致服务器故障。",
+    "stopSure": "立即停止？{what} 将在当前位置结束。",
+    "stopSureOf": "立即停止？{what}（针对 {person}）将在当前位置结束。将通知 {person}。",
+    "stopSureFor": "立即停止？{what}（针对 {person}）将在当前位置结束。",
+    "stopSureServer": "立即停止？{what} 将在当前位置结束。服务器的常规任务将在下次运行时重新开始。",
+    "told": {
+      "title": "{what} 耗时较长",
+      "titleOf": "{person} 的 {what} 耗时较长",
+      "many": "{count, plural, one {# 项工作耗时} other {# 项工作耗时}}远超预期",
+      "manyBody": "服务器可能空间不足，或者有任务卡住。",
+      "see": "查看"
+    },
+    "slow": {
+      "waiting": "您的请求已等待一段时间：服务器正忙于其他任务。",
+      "long": "此操作耗时远超平时。",
+      "tell": "通知管理员",
+      "told": "已通知服务器管理员。",
+      "look": "查看服务器正在做什么"
+    },
+    "use": {
+      "title": "服务器资源使用情况",
+      "intro": "此页面打开时，每两秒读取一次。",
+      "processor": "处理器",
+      "processors": "{count, plural, one {# 核心} other {# 核心}}",
+      "memory": "内存",
+      "disk": "磁盘",
+      "of": "{used} / {total}",
+      "busiest": "什么占用最多",
+      "part": "部件",
+      "silent": "无法读取服务器的部件信息。",
+      "noManager": "每个部件的使用情况只有在管理器中安装后才知道，路径为：管理 -> 服务器。",
+      "whose": {
+        "sandbox": "程序",
+        "sandboxInfo": "您的助手为他人运行的程序或浏览器。",
+        "other": "非 Bragnan",
+        "otherInfo": "该服务器的另一个程序。Bragnan 无法运行或停止它。"
+      }
+    },
+    "kinds": {
+      "agent_approval_expire": "关闭无人回答的问题",
+      "agent_research": "深度研究",
+      "agent_run": "请求",
+      "agent_import_digest": "读取导入内容",
+      "apps_python_runtime": "为应用准备 Python",
+      "apps_review": "应用安全审查",
+      "automations_tick": "启动到期的自动化任务",
+      "browser": "助手浏览器",
+      "calendar_sync": "日历同步",
+      "domains_recheck": "检查域名",
+      "files_migrate": "移动文件到其他存储",
+      "files_purge": "清空回收站",
+      "files_scan": "文件病毒检查",
+      "github_push_drafts": "在 GitHub 上准备回答",
+      "installs_count": "安装统计",
+      "learning_reflect": "从请求中学习",
+      "learning_review": "选择要审查的内容",
+      "learning_review_one": "审查已学内容",
+      "mail_commands": "通过电子邮件提出的请求",
+      "maintenance_private": "删除私人对话",
+      "maintenance_purge": "删除过期内容",
+      "manager_backup": "备份",
+      "manager_install": "安装服务器部件",
+      "manager_main_domain": "更改主域名",
+      "manager_reboot": "重启服务器",
+      "manager_restart": "重启 Bragnan",
+      "manager_uninstall": "移除服务器部件",
+      "manager_update": "更新 Bragnan",
+      "memory_embed": "准备记忆搜索",
+      "memory_ingest": "为记忆读取文件",
+      "memory_install_model": "安装记忆搜索模型",
+      "memory_sweep": "整理记忆",
+      "notify_deliver": "发送通知",
+      "people_birthdays": "查找生日",
+      "robot_step": "训练机器人",
+      "sandbox_build_image": "准备工具包",
+      "server_backup_nightly": "启动夜间备份",
+      "tasks_reminders": "任务提醒",
+      "teaching_follow": "跟踪正在学习的小模型",
+      "teaching_write": "为小模型编写示例",
+      "training_predict": "询问已训练的模型",
+      "training_step": "训练模型",
+      "updates_auto": "开始自动更新",
+      "updates_check": "查找新版本",
+      "vault_cards_close": "关闭已使用的虚拟卡",
+      "vault_rewrap": "更改保险库密钥",
+      "vault_sources_sync": "同步密码管理器",
+      "voice_install": "安装语音",
+      "workshop_removals": "移除工坊程序",
+      "workshop_work": "在工坊中工作"
+    }
+  },
+  "hologram": {
+    "label": "Bragnan正在做什么：{action}",
+    "more": "{count, plural, one {还有 # 个其他操作} other {还有 # 个其他操作}}",
+    "open": {
+      "browser": "查看其浏览器",
+      "helpers": "查看其助手",
+      "made": "打开它制作的内容",
+      "place": "打开 {place}",
+      "details": "查看它所做的所有事情"
+    }
   }
 }

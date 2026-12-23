@@ -47,7 +47,8 @@ export function useMe() {
 }
 
 export type MeUpdate = {
-  display_name?: string;
+  first_name?: string;
+  last_name?: string;
   locale?: string;
   theme?: string;
   timezone?: string;
@@ -476,6 +477,36 @@ export function useActivityGraph(id: string | null) {
     // Helpers report on their own streams: poll gently as well while the run is going.
     refetchInterval: (query) =>
       query.state.data && liveStatuses.has(query.state.data.run.status) ? 5000 : false,
+  });
+}
+
+/** The helpers of a request (ADR-0123): what each does, and what they used together. */
+export type RequestHelper = Schemas["RequestHelper"];
+export type RequestHelpers = Schemas["RequestHelpers"];
+export type HelperState = Schemas["HelperState"];
+export interface HelpersAsked {
+  state?: HelperState | null;
+  q?: string;
+  sort?: string;
+  offset?: number;
+  limit?: number;
+}
+
+/** Read again while the request works (`busy`): its helpers do not report on its stream. */
+export function useHelpers(id: string, { state, q, sort, offset, limit }: HelpersAsked, busy: boolean) {
+  return useQuery({
+    queryKey: ["runs", "helpers", id, state ?? null, q ?? "", sort ?? "", offset ?? 0, limit ?? 0],
+    queryFn: () =>
+      unwrap(
+        api.GET("/api/v1/runs/{id}/helpers", {
+          params: {
+            path: { id },
+            query: { state: state ?? undefined, q: q || undefined, sort, offset, limit },
+          },
+        }),
+      ),
+    placeholderData: (before, query) => (query?.queryKey[2] === id ? before : undefined),
+    refetchInterval: busy ? 2000 : false,
   });
 }
 
@@ -946,6 +977,16 @@ export function useCreateInvitation() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (body: Schemas["CreateInvitation"]) => unwrap(api.POST("/api/v1/invitations", { body })),
+    onSuccess: () => void qc.invalidateQueries({ queryKey: peopleKeys.sent }),
+  });
+}
+
+/** Another link for an invitation that waits, by email if asked; the one before stops working. */
+export function useRenewInvitation() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, ...body }: Schemas["RenewInvitation"] & { id: string }) =>
+      unwrap(api.POST("/api/v1/invitations/{id}/link", { params: { path: { id } }, body })),
     onSuccess: () => void qc.invalidateQueries({ queryKey: peopleKeys.sent }),
   });
 }
@@ -2557,9 +2598,10 @@ export type InstanceSettingField = Schemas["InstanceSettingField"];
 
 const instanceSettingsKey = ["instance-settings"] as const;
 
-export function useInstanceSettings() {
+export function useInstanceSettings(enabled = true) {
   return useQuery({
     queryKey: instanceSettingsKey,
+    enabled,
     queryFn: () => unwrap(api.GET("/api/v1/admin/settings")),
   });
 }
@@ -3250,6 +3292,18 @@ export function useExportStats() {
 // ---- Updates (H-003)
 
 export type Release = Schemas["Release"];
+export type Updates = Schemas["UpdatesDto"];
+
+export type InstallCount = Schemas["InstallCount"];
+
+/** Whether this installation is counted, and what that sends (ADR-0125). */
+export function useInstallCount(enabled = true) {
+  return useQuery({
+    queryKey: ["install-count"],
+    enabled,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/install-count")),
+  });
+}
 
 export function useUpdates() {
   return useQuery({
@@ -3296,6 +3350,59 @@ export function useServer() {
     queryKey: serverKey,
     queryFn: () => unwrap(api.GET("/api/v1/admin/server")),
     refetchInterval: (q) => (q.state.data?.status?.job?.state === "running" ? 2000 : false),
+  });
+}
+
+export type ServerUse = Schemas["ServerUse"];
+export type ServerWork = Schemas["ServerWork"];
+export type ServerWorkState = Schemas["WorkState"];
+
+const workKey = ["server", "work"] as const;
+
+/** What the machine uses, read every two seconds while a screen shows it. */
+export function useServerUse() {
+  return useQuery({
+    queryKey: ["server", "use"],
+    queryFn: () => unwrap(api.GET("/api/v1/admin/server/use")),
+    refetchInterval: 2000,
+  });
+}
+
+/** Everything the server works on (ADR-0124). */
+export function useServerWork() {
+  return useQuery({
+    queryKey: workKey,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/work")),
+    refetchInterval: 3000,
+  });
+}
+
+/** What takes far longer than it should, looked for every minute wherever the person is in the app. */
+export function useLateWork() {
+  return useQuery({
+    queryKey: ["server", "late-work"],
+    queryFn: () => unwrap(api.GET("/api/v1/admin/work")),
+    select: (all) => all.work.filter((w) => w.late),
+    refetchInterval: 60_000,
+  });
+}
+
+export function useStopWork() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ source, id }: Pick<ServerWork, "source" | "id">) =>
+      unwrap(api.POST("/api/v1/admin/work/{source}/{id}/stop", { params: { path: { source, id } } })),
+    onSuccess: (now) => {
+      qc.setQueryData(workKey, now);
+      qc.setQueryData(["server", "late-work"], now);
+    },
+  });
+}
+
+/** Tells the people who run the server that this request is too slow. */
+export function useReportSlow() {
+  return useMutation({
+    mutationFn: (id: string) => unwrap(api.POST("/api/v1/runs/{id}/slow", { params: { path: { id } } })),
   });
 }
 

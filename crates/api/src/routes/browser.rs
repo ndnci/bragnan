@@ -14,7 +14,7 @@ use std::time::Duration;
 
 use axum::{
     Json,
-    extract::{Path, State},
+    extract::{Path, Query, State},
     http::{HeaderName, header},
     response::{
         IntoResponse,
@@ -42,6 +42,8 @@ use crate::{
 
 /// How often the stream asks the driver for a newer picture.
 const FRAME_EVERY: Duration = Duration::from_millis(250);
+/// The same for a glance: what the sphere projects of it (ADR-0126).
+const GLANCE_EVERY: Duration = Duration::from_secs(2);
 /// How often the stream rereads who has control (and whether the browser is still there).
 const STATE_EVERY: Duration = Duration::from_secs(1);
 /// Watching keeps the browser counted as in use this often.
@@ -143,18 +145,28 @@ struct FrameDto {
     title: String,
 }
 
+#[derive(Deserialize)]
+pub struct FramesQuery {
+    /// A picture every two seconds at most, and the browser is not kept open for it.
+    #[serde(default)]
+    glance: bool,
+}
+
 /// Pictures of the page as Server-Sent Events: `frame` (a JPEG in Base64 with the page's address
 /// and title, sent when the page changed), `control` (who drives it, as in `getRunBrowser`) and
 /// `end` when the browser is gone.
-#[utoipa::path(get, operation_id = "streamRunBrowser", path = "/api/v1/runs/{id}/browser/frames", tag = "runs", params(("id" = Uuid, Path)),
+#[utoipa::path(get, operation_id = "streamRunBrowser", path = "/api/v1/runs/{id}/browser/frames", tag = "runs",
+    params(("id" = Uuid, Path), ("glance" = Option<bool>, Query, description = "A picture every two seconds at most, and the browser is not kept open for it.")),
     responses((status = 200, description = "text/event-stream of pictures of the page", content_type = "text/event-stream"),
               (status = 404, body = Problem)))]
 pub async fn frames(
     State(state): State<AppState>,
     Authed(ctx): Authed,
     Path(id): Path<Uuid>,
+    Query(how): Query<FramesQuery>,
 ) -> ApiResult<impl IntoResponse> {
     let scope = ctx.scope();
+    let every = if how.glance { GLANCE_EVERY } else { FRAME_EVERY };
     let first = row(&state, scope, id).await?.ok_or_else(no_browser)?;
     let mut session = session_of(&state, &first)?;
     let stream = async_stream::stream! {
@@ -188,7 +200,7 @@ pub async fn frames(
                     }
                     Ok(None) | Err(_) => break,
                 }
-                if last_touch.elapsed() >= WATCH_TOUCH {
+                if !how.glance && last_touch.elapsed() >= WATCH_TOUCH {
                     last_touch = tokio::time::Instant::now();
                     if let Ok(mut tx) = state.db.scoped(scope).await
                         && sessions::touch(&mut tx, id).await.is_ok()
@@ -222,7 +234,7 @@ pub async fn frames(
                 // Busy with a long action, or no page yet: try again.
                 Err(_) => {}
             }
-            tokio::time::sleep(FRAME_EVERY).await;
+            tokio::time::sleep(every).await;
         }
         yield Ok(Event::default().event("end").data("{}"));
     };

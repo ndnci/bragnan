@@ -18,9 +18,12 @@ export function Providers({ dir, children }: { dir: "ltr" | "rtl"; children: Rea
   return (
     <DirectionProvider initialDirection={dir}>
       <MantineProvider theme={theme} defaultColorScheme="auto">
-        <Notifications position="bottom-right" containerWidth={360} zIndex={1000} />
-        <ConfirmHost />
-        <QueryClientProvider client={client}>{children}</QueryClientProvider>
+        {/* What a notice or a question shows may ask the server: they are inside too. */}
+        <QueryClientProvider client={client}>
+          <Notifications position="bottom-right" containerWidth={360} zIndex={1000} />
+          <ConfirmHost />
+          {children}
+        </QueryClientProvider>
       </MantineProvider>
     </DirectionProvider>
   );

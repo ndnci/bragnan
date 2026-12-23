@@ -76,5 +76,12 @@ function Before({ action, onChange }: { action: ServerAction; onChange: (a: Serv
         )}
       </div>
     );
+  if (action.kind === "restart" || action.kind === "reboot")
+    return (
+      <div className="flex flex-col gap-2 text-sm">
+        <p className="m-0">{t(`restart.${action.kind}.what`)}</p>
+        <p className="m-0 text-muted">{t("restart.nothingLost")}</p>
+      </div>
+    );
   return <p className="m-0 text-sm">{t("backups.what")}</p>;
 }

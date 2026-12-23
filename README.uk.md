@@ -1,4 +1,4 @@
-<!-- from b6e8d801cbc9 -->
+<!-- from ebd69c544405 -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
@@ -8,7 +8,8 @@
 
 <p align="center">
   <strong>Не черговий чат-бот. Ваш власний інтелект.</strong><br>
-  Приватний асистент із пам'яттю, файлами, завданнями, поштою, голосом і додатками, який працює на вашому сервері з мовними моделями, які ви обираєте.
+  Приватний помічник із пам'яттю, файлами, завданнями, поштою, голосом і застосунками, який працює на вашому сервері
+  з мовними моделями на ваш вибір.
 </p>
 
 <!-- languages -->
@@ -43,7 +44,7 @@
   <a href="https://github.com/ndnci/bragnan/releases"><img src="https://img.shields.io/github/v/release/ndnci/bragnan?include_prereleases&color=6d4fd8" alt="Реліз"></a>
   <a href="https://github.com/ndnci/bragnan/pkgs/container/bragnan-server"><img src="https://img.shields.io/badge/ghcr.io-ndnci%2Fbragnan--server-6d4fd8" alt="Контейнерні образи"></a>
   <a href="https://docs.bragnan.com"><img src="https://img.shields.io/badge/docs-docs.bragnan.com-6d4fd8" alt="Документація"></a>
-  <a href="https://docs.bragnan.com/demo/"><img src="https://img.shields.io/badge/demo-try%20it-6d4fd8" alt="Спробувати демо"></a>
+  <a href="https://docs.bragnan.com/demo/"><img src="https://img.shields.io/badge/demo-try%20it-6d4fd8" alt="Спробуйте демо"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-6d4fd8" alt="Ліцензія Apache-2.0"></a>
 </p>
 
@@ -53,7 +54,7 @@
 
 ---
 
-Bragnan — це асистент, якого ви розміщуєте самостійно. Він пам'ятає те, що для вас важливо, працює з вашими файлами, завданнями, календарем і поштою, і запитує перед тим, як зробити щось, що має зовнішній вплив. Він працює на одному сервері Linux із Docker, зберігає ваші дані у вашій PostgreSQL та ваших томах, і спілкується з постачальниками моделей, яких ви підключаєте: хостинговими з вашими власними ключами або Ollama на вашому власному обладнанні. Він не надсилає нічого про вас або ваш екземпляр тим, хто його створює.
+Bragnan — це помічник, якого ви розміщуєте самостійно. Він пам'ятає те, що для вас важливо, працює з вашими файлами, завданнями, календарем і поштою, а перед тим, як зробити щось, що впливає на зовнішній світ, запитує ваш дозвіл. Він працює на одному сервері Linux з Docker, зберігає ваші дані у вашому PostgreSQL та ваших томах, і спілкується з тими постачальниками моделей, яких ви під'єднуєте: хмарними з вашими власними ключами або Ollama на вашому власному обладнанні. Він не передає нічого про вас або про те, що ви робите, тим, хто його створив. Якщо ви погоджуєтеся, коли він запитує, він повідомляє їм раз на тиждень, що існує ще одна інсталяція: [випадкове число та її версія](docs/operations/install-count.md), і більше нічого.
 
 <!-- from a87c3da18d78 -->
 ## Швидкий старт

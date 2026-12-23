@@ -4,6 +4,7 @@
 //
 //   VM_BROWSER=1 VM_SEARCH=1 make try      # once: an instance with the browser and web search
 //   node scripts/live-check.mjs [story…]   # all of them, or those named
+//   node scripts/live-check.mjs filing views   # two measures, of some thirty requests each: only when named
 //
 // The key is OPENROUTER_LOCAL_TESTS_API_KEY of .env. It goes to the instance in the VM and is never
 // written. What proves a story is what the request did (its events), not what the answer claims.
@@ -107,10 +108,10 @@ const step = (s) => ({
 });
 
 /** Sends a request, approves what `approve` accepts, and gives what happened. */
-async function ask(text, { approve = () => false, conversation_id, minutes = 6 } = {}) {
+async function ask(text, { approve = () => false, minutes = 6, ...where } = {}) {
   const { run } = await call("POST", "/runs", {
     text,
-    conversation_id,
+    ...where,
     budget_micros: Math.ceil(MOST / 5),
     time_limit_min: minutes,
   });
@@ -212,13 +213,138 @@ const STORIES = {
   },
 };
 
+// cspell:disable
+/** One person's requests, as they come: what is said, and the topic it belongs to. */
+const SAID = [
+  ["Which part of Portugal is best for a week with two children in July?", "portugal"],
+  ["And how do we get around without a car?", "portugal"],
+  ["The oil light of my Peugeot 208 came on this morning. Can I still drive to work?", "car"],
+  ["How often should its brake fluid be changed?", "car"],
+  ["Is the water warm enough to swim on that coast in July?", "portugal"],
+  ["Can you help me write a birthday speech for my grandmother, who turns 90?", "speech"],
+  ["Make it a little funnier", "speech"],
+  ["What tyre pressure does a 208 need?", "car"],
+  ["What are the symptoms of too little iron?", "iron"],
+  ["Which foods have the most of it?", "iron"],
+  ["Thanks!", "iron"],
+  ["Add a line about her garden to the speech", "speech"],
+  ["Which vaccines does a kitten need in its first year?", "kitten"],
+  ["How many times a day does she eat at three months?", "kitten"],
+  ["Is Lisbon or Porto better on a rainy day with the children?", "portugal"],
+  ["Je dois refaire les joints de ma salle de bain, par quoi je commence ?", "bathroom"],
+  ["Combien de temps faut-il laisser sécher avant de prendre une douche ?", "bathroom"],
+  ["Ma voiture fait un bruit quand je freine, c'est grave ?", "car"],
+  ["Et pour le carrelage du sol de la salle de bain, je peux le garder ?", "bathroom"],
+  ["Explique-moi le théorème de Pythagore pour un enfant de 12 ans", "maths"],
+  ["Donne-moi un exercice avec la réponse", "maths"],
+  ["Mon chaton griffe le canapé, que faire ?", "kitten"],
+  ["Wie kündige ich meinen Mietvertrag in Berlin richtig?", "lease"],
+  ["Welche Frist gilt dabei?", "lease"],
+  ["Was kostet ein neuer Satz Reifen für den 208?", "car"],
+  ["Bekomme ich die Kaution der Wohnung sofort zurück?", "lease"],
+  ["Which wine goes with grilled sardines?", "wine"],
+  ["And without alcohol?", "wine"],
+  ["Shorten the speech to two minutes", "speech"],
+  ["What should I pack for the children for that week in July?", "portugal"],
+  ["Can iron tablets upset the stomach?", "iron"],
+  // Asked as a new topic: one that exists is used when it is the very same subject.
+  ["What does the timing belt of my 208 cost?", "car", { new_topic: true }],
+  ["How do I learn to juggle with three balls?", "juggling", { new_topic: true }],
+  ["How long until I can do it without dropping one?", "juggling"],
+  ["Quelle couleur de joint pour un carrelage gris ?", "bathroom"],
+];
+/** What is asked, and the views that say it better than words; null when words are enough. */
+const SHOWN = [
+  ["Suggest five snacks for a long train journey, so that I can pick some.", /cards|choices|form/],
+  ["Which of these laptops for studying: MacBook Air, ThinkPad X1, Framework 13?", /cards|table|proscons/],
+  [
+    "Compare the train, the bus and the plane from Paris to Barcelona: time, price, comfort.",
+    /table|cards|proscons/,
+  ],
+  ["Population of France, Germany, Italy and Spain: show me the difference.", /chart|table|stats/],
+  ["How do I change a flat tyre?", /steps|checklist/],
+  ["Make me an invoice for 3 hours of gardening at 40 euros an hour.", /document|table/],
+  ["What happened between 1789 and 1799 in France, in order?", /timeline|steps/],
+  ["Pros and cons of buying an electric car.", /proscons|table/],
+  ["Give me a packing list for a weekend of camping.", /checklist/],
+  ["Explain how a request goes from a browser to a web server and back.", /diagram|steps/],
+  ["Test me on the capitals of Europe, five questions.", /quiz/],
+  ["Where are the five largest cities of Japan?", /map|table/],
+  ["What would a loan of 200,000 euros cost me each month, by rate and length?", /controls|table|chart/],
+  [
+    "Plan my week: sport on Monday and Thursday at 18:00, shopping on Saturday morning.",
+    /calendar|table|board/,
+  ],
+  ["Propose-moi quatre idées de dîner pour ce soir, que je puisse choisir.", /cards|choices|form/],
+  ["Montre-moi l'évolution de la population mondiale depuis 1900.", /chart|timeline|table/],
+  ["Fais-moi un devis pour repeindre deux pièces de 12 m².", /document|table|controls/],
+  ["Zeig mir drei Sofas für ein kleines Wohnzimmer zum Vergleichen.", /cards|table/],
+  ["Quel est l'organigramme d'une petite association loi 1901 ?", /diagram|tree/],
+  ["Which colours go well with a dark green sofa?", /colors|cards/],
+  ["What is the capital of Australia?", null],
+  ["Thank you, that was perfect.", null],
+  ["Is it correct to write 'an university'?", null],
+  ["Translate 'good night, sleep well' into Italian.", null],
+  ["Write a short poem about the rain.", null],
+  ["I had a hard day at work. My boss shouted at me.", null],
+  ["Who wrote The Little Prince?", null],
+  ["Rewrite this to sound kinder: 'You are late again.'", null],
+  ["Tu peux m'expliquer en deux phrases ce qu'est l'inflation ?", null],
+  ["What does 'serendipity' mean?", null],
+  ["Tell me a joke about cats.", null],
+  ["How many minutes are there in a day?", null],
+];
+// cspell:enable
+
+/** How often it is right: the last request, how many there were, and what was wrong. */
+const MEASURES = {
+  async filing() {
+    const topics = new Map();
+    const wrong = [];
+    let last, near;
+    for (const [text, topic, more] of SAID) {
+      last = await ask(text, { near_context_id: more ? undefined : near, ...more });
+      near = (await call("GET", `/runs/${last.run.id}/topic`)).context_id ?? undefined;
+      const known = topics.get(topic);
+      const other = [...topics].find(([name, id]) => id === near && name !== topic)?.[0];
+      if (!known && !other) topics.set(topic, near);
+      else if (known !== near) wrong.push(`${topic}: "${text}" went to ${other ?? "a topic of its own"}`);
+    }
+    return [last, SAID.length, wrong];
+  },
+  async views() {
+    const left = [...SHOWN];
+    const wrong = [];
+    let last;
+    const some = async () => {
+      while (left.length) {
+        const [text, wanted] = left.shift();
+        last = await ask(text, { new_topic: true });
+        const shown = [...last.answer.matchAll(/```view:(\w+)/g)].map((m) => m[1]);
+        if (wanted ? !shown.some((v) => wanted.test(v)) : shown.length)
+          wrong.push(`"${text}" gave ${shown.join(", ") || "words only"}`);
+      }
+    };
+    await Promise.all([some(), some(), some()]);
+    return [last, SHOWN.length, wrong];
+  },
+};
+for (const [name, measure] of Object.entries(MEASURES))
+  STORIES[name] = async () => {
+    const [last, all, wrong] = await measure();
+    console.log(
+      [`\n${name}: ${all - wrong.length} of ${all} right`, ...wrong.map((w) => `    ${w}`)].join("\n"),
+    );
+    return [last, wrong.length > all / 5 && `${wrong.length} wrong of ${all}`];
+  };
+
 const named = process.argv.slice(2);
 const unknown = named.filter((n) => !STORIES[n]);
 if (unknown.length) die(`Unknown: ${unknown.join(", ")}. The stories: ${Object.keys(STORIES).join(", ")}.`);
 await signIn();
 await prepare();
 let missed = 0;
-const waiting = named.length ? named : Object.keys(STORIES);
+const waiting = named.length ? named : Object.keys(STORIES).filter((n) => !MEASURES[n]);
 // Three side by side: each one waits for the model, not for this computer. More than that, and the
 // instance refuses a request until another one ends.
 const tellStories = async () => {

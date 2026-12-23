@@ -37,6 +37,7 @@ import { speak, startRecording, transcribe } from "@/native";
 import { useApi, useApp } from "@/state";
 import { AnswerCard } from "@/ui/AnswerCard";
 import { ApprovalCard } from "@/ui/ApprovalCard";
+import { Helpers } from "@/ui/Helpers";
 import { PrivateChip, PrivateStart, type Private } from "@/ui/PrivateTalk";
 import { TopicNote } from "@/ui/TopicNote";
 import { Button, Note } from "@/ui/kit";
@@ -248,7 +249,7 @@ export default function Chat() {
         <ScrollView ref={scroll} contentContainerStyle={styles.list} keyboardShouldPersistTaps="handled">
           {turns.length === 0 && (
             <Text accessibilityRole="header" style={[styles.hello, { color: theme.text }]}>
-              {t("hello", { name: me.data?.user.display_name ?? "" })}
+              {t("hello", { name: me.data?.user.first_name ?? me.data?.user.display_name ?? "" })}
             </Text>
           )}
           {turns.map((turn) => (
@@ -257,12 +258,16 @@ export default function Chat() {
                 {turn.text}
               </Text>
               <AnswerCard
+                id={turn.runId}
                 text={turn.view.text}
                 steps={turn.view.steps}
                 done={isTerminal(turn.view.phase)}
                 ask={(answer) => void send(answer)}
                 asking={sending || !!busy}
               />
+              {turn.view.steps.some((s) => s.tool === "delegate") && (
+                <Helpers runId={turn.runId} busy={!isTerminal(turn.view.phase)} />
+              )}
               {approvalBatches(turn.view.approvals).map((asked) => (
                 <ApprovalCard key={asked[0].id} asked={asked} />
               ))}

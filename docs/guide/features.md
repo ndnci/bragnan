@@ -45,6 +45,11 @@ Bragnan knows: topics, people and documents, always at the same place. What it r
 request lights up, and a new topic appears when it learns one.
 ([ADR-0060](../architecture/adr/0060-living-home-and-two-spaces.md))
 
+While it works, a light rises from the sphere and shows what it is doing, as a small animated scene: a search, a page
+it reads, an email that leaves. Hover it for its name, click it to open the real place: its browser, the file it made, your
+calendar. When its browser is open, you see the page itself, and an image it creates appears there. The switch is in **My
+Bragnan → Profile**, and Bragnan turns it off if you ask.
+
 When you ask for something, its steps appear above the message box: understanding, what Bragnan
 does, the answer. They change as its plan changes. Beside the sphere, a sentence says what it is
 doing now; when it needs you (an approval, a page to sign in to), the buttons are there, and the

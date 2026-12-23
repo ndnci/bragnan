@@ -264,6 +264,53 @@ pub async fn request(client: &mut Client, said: Option<&str>) -> Result<String> 
     Ok(text(one, "run_id").to_owned())
 }
 
+/// Every helper of a request, those at work first, or a stop for one of them.
+pub async fn helpers(client: &mut Client, said: Option<&str>, stop: Option<u32>, out: Out) -> Result<()> {
+    let run = request(client, said).await?;
+    let path = format!("/api/v1/runs/{}/helpers", part(&run));
+    if let Some(number) = stop {
+        let mut offset = 0;
+        loop {
+            let page = client.get(&format!("{path}?limit=200&offset={offset}")).await?;
+            let there = rows(&page["helpers"]);
+            if let Some(one) = there.iter().find(|h| h["number"] == number) {
+                return act(client, text(one, "id"), "cancel", out).await;
+            }
+            ensure!(there.len() == 200, "this request has no helper {number}");
+            offset += 200;
+        }
+    }
+    let all = client.get(&format!("{path}?limit=200")).await?;
+    let table: Vec<_> = rows(&all["helpers"])
+        .iter()
+        .map(|h| {
+            vec![
+                h["number"].to_string(),
+                clean(text(h, "status")).replace('_', " "),
+                short(text(h, "goal"), 50),
+                clean(text(h, "tool")),
+                h["actions"].to_string(),
+                h["tokens"].to_string(),
+                format!("{:.4}", h["cost_micros"].as_f64().unwrap_or_default() / 1e6),
+                format!("{} s", h["elapsed_ms"].as_i64().unwrap_or_default() / 1000),
+            ]
+        })
+        .collect();
+    let (shown, total) = (table.len(), all["found"].as_u64().unwrap_or_default());
+    out.list(
+        &all,
+        &[
+            "NUMBER", "STATE", "ASKED", "DOING", "ACTIONS", "TOKENS", "COST", "TIME",
+        ],
+        table,
+        "No helper was needed for this request.",
+    );
+    if !out.json && (shown as u64) < total {
+        eprintln!("{shown} of {total}: those at work first.");
+    }
+    Ok(())
+}
+
 pub async fn act(client: &mut Client, id: &str, what: &str, out: Out) -> Result<()> {
     let run = client
         .call(Method::POST, &format!("/api/v1/runs/{}/{what}", part(id)), None)
@@ -277,6 +324,62 @@ pub async fn act(client: &mut Client, id: &str, what: &str, out: Out) -> Result<
         _ => state,
     };
     out.done(&run, &format!("Request {}: {state}", tail(id)));
+    Ok(())
+}
+
+// ── The server ──────────────────────────────────────────────────────────────
+
+/// `1.5 GB`, as people say a memory.
+fn gigabytes(bytes: &Value) -> String {
+    format!(
+        "{:.1} GB",
+        bytes.as_f64().unwrap_or_default() / f64::from(1 << 30)
+    )
+}
+
+pub async fn server_work(client: &mut Client, stop: Option<&str>, late: bool, out: Out) -> Result<()> {
+    let all = client.get("/api/v1/admin/work").await?;
+    if let Some(said) = stop {
+        let one = pick(rows(&all["work"]), said, "id", "kind")?;
+        let (source, id, kind) = (text(one, "source"), text(one, "id"), clean(text(one, "kind")));
+        let path = format!("/api/v1/admin/work/{}/{}/stop", part(source), part(id));
+        let now = client.call(Method::POST, &path, None).await?;
+        out.done(&now, &format!("Stopped: {kind} {}", tail(id)));
+        return Ok(());
+    }
+    let used = client.get("/api/v1/admin/server/use").await?;
+    if out.json {
+        println!("{}", json_text(&json!({ "use": used, "work": all })));
+        return Ok(());
+    }
+    println!(
+        "Processor {:.0} %, memory {} of {}, disk {} of {}",
+        used["cpu_percent"].as_f64().unwrap_or_default(),
+        gigabytes(&used["memory_bytes"]),
+        gigabytes(&used["memory_total_bytes"]),
+        gigabytes(&used["disk_bytes"]),
+        gigabytes(&used["disk_total_bytes"]),
+    );
+    let table = rows(&all["work"])
+        .iter()
+        .filter(|w| !late || w["late"] == true)
+        .map(|w| {
+            vec![
+                tail(text(w, "id")),
+                clean(text(w, "kind")),
+                clean(w["person"].as_str().unwrap_or("the server")),
+                clean(text(w, "state")),
+                when(w, "since"),
+                if w["late"] == true { "late" } else { "" }.to_owned(),
+            ]
+        })
+        .collect();
+    out.list(
+        &all["work"],
+        &["ID", "WHAT", "FOR", "STATE", "SINCE", ""],
+        table,
+        "Nothing is under way.",
+    );
     Ok(())
 }
 

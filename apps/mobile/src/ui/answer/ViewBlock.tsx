@@ -5,6 +5,7 @@ import type { Block } from "@bragnan/client";
 import { readView, type ViewName, type Views } from "@bragnan/client/views";
 import { useTheme } from "../theme";
 import { Checklist, Choices, Controls, Form, Quiz } from "./asks";
+import { Cards, DocumentOf } from "./Cards";
 import { Chart } from "./Chart";
 import { Colors, Diagram, Gallery, MapOf } from "./drawn";
 import { Facts, ProgressOf, Stats } from "./figures";
@@ -16,7 +17,6 @@ import {
   Board,
   CalendarOf,
   Callout,
-  Cards,
   Diff,
   ProsCons,
   Sources,
@@ -38,6 +38,7 @@ const components: { [N in ViewName]: ComponentType<Views[N]> } = {
   accordion: AccordionOf,
   callout: Callout,
   cards: Cards,
+  document: DocumentOf,
   facts: Facts,
   checklist: Checklist,
   proscons: ProsCons,

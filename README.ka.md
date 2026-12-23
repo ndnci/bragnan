@@ -1,4 +1,4 @@
-<!-- from b6e8d801cbc9 -->
+<!-- from ebd69c544405 -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
@@ -41,11 +41,11 @@
 
 <p align="center">
   <a href="https://github.com/ndnci/bragnan/actions/workflows/ci.yml"><img src="https://github.com/ndnci/bragnan/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/ndnci/bragnan/releases"><img src="https://img.shields.io/github/v/release/ndnci/bragnan?include_prereleases&color=6d4fd8" alt="Release"></a>
-  <a href="https://github.com/ndnci/bragnan/pkgs/container/bragnan-server"><img src="https://img.shields.io/badge/ghcr.io-ndnci%2Fbragnan--server-6d4fd8" alt="Container images"></a>
-  <a href="https://docs.bragnan.com"><img src="https://img.shields.io/badge/docs-docs.bragnan.com-6d4fd8" alt="Documentation"></a>
-  <a href="https://docs.bragnan.com/demo/"><img src="https://img.shields.io/badge/demo-try%20it-6d4fd8" alt="Try the demo"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-6d4fd8" alt="Apache-2.0 license"></a>
+  <a href="https://github.com/ndnci/bragnan/releases"><img src="https://img.shields.io/github/v/release/ndnci/bragnan?include_prereleases&color=6d4fd8" alt="გამოშვება"></a>
+  <a href="https://github.com/ndnci/bragnan/pkgs/container/bragnan-server"><img src="https://img.shields.io/badge/ghcr.io-ndnci%2Fbragnan--server-6d4fd8" alt="კონტეინერის სურათები"></a>
+  <a href="https://docs.bragnan.com"><img src="https://img.shields.io/badge/docs-docs.bragnan.com-6d4fd8" alt="დოკუმენტაცია"></a>
+  <a href="https://docs.bragnan.com/demo/"><img src="https://img.shields.io/badge/demo-try%20it-6d4fd8" alt="სცადეთ დემო"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-6d4fd8" alt="Apache-2.0 ლიცენზია"></a>
 </p>
 
 <p align="center">
@@ -55,10 +55,12 @@
 ---
 
 Bragnan არის ასისტენტი, რომელსაც თქვენ თავად მასპინძლობთ. ის იმახსოვრებს იმას, რაც თქვენთვის მნიშვნელოვანია, მუშაობს თქვენს
-ფაილებთან, ამოცანებთან, კალენდართან და ფოსტასთან, და იკითხავს, სანამ რაიმეს გააკეთებს, რასაც გარე გავლენა ექნება. ის მუშაობს
-ერთ Linux სერვერზე Docker-ით, ინახავს თქვენს მონაცემებს თქვენს PostgreSQL-ში და თქვენს მოცულობებში, და უკავშირდება
-მოდელების პროვაიდერებს, რომლებსაც თქვენ უერთდებით: მასპინძლობილს თქვენი საკუთარი გასაღებებით, ან Ollama-ს თქვენს საკუთარ
-აპარატურაზე. ის არაფერს აგზავნის თქვენს ან თქვენი ინსტანციის შესახებ მის შემქმნელებთან.
+ფაილებთან, ამოცანებთან, კალენდართან და ფოსტასთან, და იკითხავს, სანამ რაიმეს გააკეთებს, რასაც გარე გავლენა აქვს. ის მუშაობს
+ერთ Linux სერვერზე Docker-ით, ინახავს თქვენს მონაცემებს თქვენს PostgreSQL-სა და თქვენს მოცულობებში, და უკავშირდება
+მოდელების პროვაიდერებს, რომლებსაც თქვენ უერთდებით: მასპინძლებს თქვენი საკუთარი გასაღებებით, ან Ollama-ს თქვენს საკუთარ
+აპარატურაზე. ის არაფერს გადასცემს თქვენს შესახებ ან იმის შესახებ, რასაც აკეთებთ, მის შემქმნელებს. თუ თანახმა ხართ, როცა ის იკითხავს, ის
+მათ კვირაში ერთხელ ატყობინებს, რომ კიდევ ერთი ინსტალაცია არსებობს: [შემთხვევითი რიცხვი და მისი
+ვერსია](docs/operations/install-count.md), სხვა არაფერი.
 
 <!-- from a87c3da18d78 -->
 ## სწრაფი დაწყება

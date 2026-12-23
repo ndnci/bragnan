@@ -37,7 +37,28 @@ export function forgetDraft(file: string): void {
   }
 }
 
+const MESSAGE = "bragnan-message-draft";
+
+/** What was being written in the message box when the page went away. */
+export function keptMessage(): string {
+  try {
+    return sessionStorage.getItem(MESSAGE) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+export function keepMessage(text: string): void {
+  try {
+    if (text) sessionStorage.setItem(MESSAGE, text);
+    else sessionStorage.removeItem(MESSAGE);
+  } catch {
+    // No room left, or storage is off: the text is still on the screen.
+  }
+}
+
 export function forgetDrafts(): void {
+  keepMessage("");
   try {
     for (const name of Object.keys(sessionStorage))
       if (name.startsWith(key(""))) sessionStorage.removeItem(name);

@@ -4,6 +4,7 @@ import { Alert, Button, Loader, PasswordInput, Switch, TextInput } from "@mantin
 import {
   IconAlertTriangle,
   IconCircleCheck,
+  IconClockCheck,
   IconExternalLink,
   IconInfoCircle,
   IconListDetails,
@@ -19,6 +20,7 @@ import {
   useCheckUpdates,
   useConnectPlatform,
   useDisconnectPlatform,
+  useInstanceSettings,
   usePlatform,
   useServer,
   useSetUpdateChecks,
@@ -28,10 +30,12 @@ import {
   type PlatformSettings,
   type Release,
   type ServerAction,
+  type Updates,
 } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 import { ReleaseNotes } from "@/lib/releaseNotes";
 import { ServerJobModal } from "./server/ServerJob";
+import { InstallCountCard } from "./InstallCount";
 import { OptionCard } from "./OptionsSettings";
 import { Card, PanelSkeleton, useNotify } from "./ui";
 
@@ -152,6 +156,8 @@ export function UpdatesSettings() {
           </div>
         )}
       </Card>
+      {s.enabled && <OptionCard id="updates" />}
+      {on && <ByItself auto={s.auto} onPlatform={p !== null} />}
       {p && <PlatformCard platform={p} />}
       {s.releases.map((r) => (
         <VersionCard
@@ -164,7 +170,48 @@ export function UpdatesSettings() {
         />
       ))}
       {latest && !s.manager && !p && <HowTo release={latest} current={s.current_version} />}
-      {s.enabled && <OptionCard id="updates" />}
+      <InstallCountCard />
+    </div>
+  );
+}
+
+/** What installs itself, and when; or why nothing does (ADR-0121). */
+function ByItself({ auto, onPlatform }: { auto: Updates["auto"]; onPlatform: boolean }) {
+  const t = useTranslations("updates.auto");
+  const format = useFormatter();
+  const mode = useInstanceSettings()
+    .data?.groups.flatMap((g) => g.settings)
+    .find((s) => s.id === "auto_updates")
+    ?.fields.find((f) => f.name === "value")?.value;
+  if (!mode) return null;
+  const at = auto.at && new Date(auto.at);
+  const said =
+    mode === "none"
+      ? null
+      : !auto.by
+        ? t(onPlatform ? "connectFirst" : "needsManager")
+        : auto.version && at
+          ? t("next", {
+              version: auto.version,
+              time: format.dateTime(at, { dateStyle: "full", timeStyle: "short", timeZone: auto.time_zone }),
+              zone: auto.time_zone,
+            })
+          : t("nothing", { zone: auto.time_zone });
+  if (!said && !auto.failed) return null;
+  return (
+    <div className="flex flex-col gap-2 px-1 text-sm text-muted" role="status" data-testid="auto-updates">
+      {said && (
+        <p className="m-0 flex items-start gap-2">
+          <IconClockCheck size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
+          {said}
+        </p>
+      )}
+      {auto.failed && (
+        <p className="m-0 flex items-start gap-2">
+          <IconAlertTriangle size={16} className="mt-0.5 shrink-0 text-warn" aria-hidden="true" />
+          {t("failed", { version: auto.failed })}
+        </p>
+      )}
     </div>
   );
 }

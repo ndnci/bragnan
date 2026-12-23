@@ -9,6 +9,7 @@ pub mod avatar;
 pub mod bootstrap;
 pub mod invitations;
 pub mod mfa;
+pub mod name;
 pub mod oidc;
 pub mod pairing;
 pub mod passkeys;
@@ -20,4 +21,5 @@ pub mod session;
 pub mod validate;
 pub mod workspace;
 
+pub use name::PersonName;
 pub use session::{AuthContext, IssuedSession, SessionKind, SessionMeta};

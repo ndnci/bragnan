@@ -151,6 +151,17 @@
     "tryValues": "Diğer değerleri deneyin",
     "reset": "İlk değerlere dönün",
     "send": "Gönderin",
+    "sendChoice": "Seçimimi gönder",
+    "chooseMany": "Önce en az bir tanesinin kaç tane olduğunu seçin.",
+    "howMany": "Kaç tane: {title}",
+    "less": "Bir tane az",
+    "more": "Bir tane daha",
+    "lessOf": "Bir tane az: {title}",
+    "moreOf": "Bir tane daha: {title}",
+    "least": "En az: {n}",
+    "most": "En çok: {n}",
+    "savePdf": "Yazdır veya PDF olarak kaydet",
+    "share": "Paylaş",
     "sentShort": "Gönderildi",
     "sent": "Cevabınız zaten gönderildi.",
     "readOnly": "Sadece konuşmanın içinde cevap verebilirsiniz.",
@@ -344,5 +355,25 @@
     "leave": "Bu özel konuşmadan ayrıl",
     "deleteNow": "Şimdi sil",
     "deleteSure": "Mesajlar, adımlar ve yanıtlar kalıcı olarak silinir. Hâlâ çalışan şeyler durdurulur."
+  },
+  "helpers": {
+    "title": "Yardımcılar iş başında",
+    "count": "{count, plural, one {# yardımcı} other {# yardımcı}}",
+    "working": "{count, plural, one {# yardımcı} other {# yardımcı}}, {working} iş başında",
+    "named": "Yardımcı {number} · {goal}",
+    "nameless": "Yardımcı {number}",
+    "state": {
+      "queued": "Sırasını bekliyor",
+      "running": "İş başında",
+      "waiting_user": "Bekliyor",
+      "paused": "İsteğiyle duraklatıldı",
+      "succeeded": "Tamamlandı",
+      "failed": "Kısmını tamamlamadı",
+      "cancelled": "Durduruldu",
+      "stopping": "Durduruluyor…"
+    },
+    "stop": "Durdurun",
+    "stopOf": "Yardımcı {number}'yi durdurun",
+    "shown": "{shown} / {total}, iş başında olanlar önce"
   }
 }

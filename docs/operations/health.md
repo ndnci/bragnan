@@ -26,7 +26,7 @@ Each check has a category and a status.
 | Your sign-in | everyone | two-step sign-in or a passkey on your account | My Bragnan → Security |
 | Database | admins | the database answers, no migration is pending | `bragnan db migrate`, then restart |
 | Background worker | admins | a worker reported in the last two minutes | start the worker service (`docker compose up -d worker`) |
-| Background jobs | admins | failed jobs, jobs waiting for more than five minutes | check the worker and its logs |
+| Background jobs | admins | failed jobs, jobs waiting for more than five minutes | [Server activity](server-activity.md) says which; then the worker and its logs |
 | Disk space | admins | free space where the storage directory lives: critical under 2 GiB or 2 %, warning under 10 GiB or 10 % | free space or grow the disk |
 | Memory | admins | free memory, within the container limit when there is one | give the container more memory |
 | The server | admins | the load, the memory and the worker's own limit, for the whole server. When they stay bad for two minutes, Bragnan's optional work waits (ADR-0127) | `top` on the server says which programs are responsible |

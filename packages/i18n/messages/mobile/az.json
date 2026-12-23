@@ -151,6 +151,17 @@
     "tryValues": "Başqa dəyərlər sınayın",
     "reset": "İlk dəyərlərə qayıdın",
     "send": "Göndərin",
+    "sendChoice": "Seçimimi göndərin",
+    "chooseMany": "Əvvəlcə ən azı birinin neçə olduğunu seçin.",
+    "howMany": "Neçə: {title}",
+    "less": "Bir ədəd az",
+    "more": "Bir ədəd çox",
+    "lessOf": "Bir ədəd az: {title}",
+    "moreOf": "Bir ədəd çox: {title}",
+    "least": "Minimum: {n}",
+    "most": "Maksimum: {n}",
+    "savePdf": "Çap edin və ya PDF kimi saxlayın",
+    "share": "Paylaşın",
     "sentShort": "Göndərildi",
     "sent": "Cavabınız artıq göndərilib.",
     "readOnly": "Yalnız söhbətin özündə cavab verə bilərsiniz.",
@@ -344,5 +355,25 @@
     "leave": "Bu şəxsi söhbəti tərk edin",
     "deleteNow": "İndi silin",
     "deleteSure": "Mesajlar, addımlar və cavablar birdəfəlik silinir. Hələ də işləyən şeylər dayandırılır."
+  },
+  "helpers": {
+    "title": "Köməkçilər işdə",
+    "count": "{count, plural, one {# köməkçi} other {# köməkçilər}}",
+    "working": "{count, plural, one {# köməkçi} other {# köməkçilər}}, {working} işdə",
+    "named": "Köməkçi {number} · {goal}",
+    "nameless": "Köməkçi {number}",
+    "state": {
+      "queued": "Növbəsini gözləyir",
+      "running": "İşdə",
+      "waiting_user": "Gözləyir",
+      "paused": "Sorğusu ilə pauzada",
+      "succeeded": "Tamamlandı",
+      "failed": "Öz hissəsini tamamlamadı",
+      "cancelled": "Dayandırıldı",
+      "stopping": "Dayandırılır…"
+    },
+    "stop": "Dayandırın",
+    "stopOf": "Köməkçi {number}-i dayandırın",
+    "shown": "{shown} / {total}, işdə olanlar birinci"
   }
 }

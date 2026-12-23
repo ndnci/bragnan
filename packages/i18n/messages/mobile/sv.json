@@ -151,6 +151,17 @@
     "tryValues": "Prova andra värden",
     "reset": "Tillbaka till första värdena",
     "send": "Skicka",
+    "sendChoice": "Skicka mitt val",
+    "chooseMany": "Välj hur många av minst en först.",
+    "howMany": "Hur många: {title}",
+    "less": "En mindre",
+    "more": "En till",
+    "lessOf": "En mindre: {title}",
+    "moreOf": "En till: {title}",
+    "least": "Minst: {n}",
+    "most": "Högst: {n}",
+    "savePdf": "Skriv ut eller spara som PDF",
+    "share": "Dela",
     "sentShort": "Skickat",
     "sent": "Ditt svar är redan skickat.",
     "readOnly": "Du kan bara svara i själva konversationen.",
@@ -344,5 +355,25 @@
     "leave": "Lämna denna privata konversation",
     "deleteNow": "Radera nu",
     "deleteSure": "Meddelandena, stegen och svaren raderas permanent. Det som fortfarande arbetar stoppas."
+  },
+  "helpers": {
+    "title": "Hjälpare på jobbet",
+    "count": "{count, plural, one {# hjälpare} other {# hjälpare}}",
+    "working": "{count, plural, one {# hjälpare} other {# hjälpare}}, {working} på jobbet",
+    "named": "Hjälpare {number} · {goal}",
+    "nameless": "Hjälpare {number}",
+    "state": {
+      "queued": "Väntar på sin tur",
+      "running": "På jobbet",
+      "waiting_user": "Väntar",
+      "paused": "Pausad med sin begäran",
+      "succeeded": "Klar",
+      "failed": "Slutförde inte sin del",
+      "cancelled": "Stoppad",
+      "stopping": "Stoppar…"
+    },
+    "stop": "Stoppa",
+    "stopOf": "Stoppa hjälpare {number}",
+    "shown": "{shown} av {total}, de som arbetar först"
   }
 }

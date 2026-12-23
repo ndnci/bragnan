@@ -12,6 +12,10 @@ export interface Series {
 export const chartColors: { light: readonly string[]; dark: readonly string[] } = colors;
 export const CHART_COLORS = colors.light.length;
 
+/** Always the same colour for the same name: which of them, from 0. */
+export const chartColorOf = (name: string) =>
+  [...name].reduce((sum, letter) => (sum * 31 + letter.codePointAt(0)!) % 9973, 7) % CHART_COLORS;
+
 /** The series with a name each and their formulas computed. */
 export function seriesOf(
   chart: ChartView,

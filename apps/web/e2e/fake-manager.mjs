@@ -16,11 +16,15 @@ const parts = new Map([
   ["sandbox", { installed: true, running: true }],
   ["relaynest", { installed: false, running: false }],
   ["models", { installed: true, running: true }],
+  ["search", { installed: false, running: false }],
 ]);
 let job = null;
 let log = [];
 
-const steps = { update: ["verifying", "backing_up", "downloading", "starting"], other: ["preparing"] };
+const steps = {
+  update: ["verifying", "finishing", "backing_up", "downloading", "starting"],
+  other: ["preparing"],
+};
 
 function start(action) {
   const id = randomUUID();
@@ -78,6 +82,9 @@ createServer((req, res) => {
       folder: "/opt/bragnan",
       folder_of_root: true,
       backups_kept: 5,
+      backups_kept_days: 30,
+      backups_kept_gb: 0,
+      can_reboot: true,
       job,
     });
   if (req.method === "GET" && url.pathname === "/v1/jobs/log")
@@ -88,11 +95,16 @@ createServer((req, res) => {
     req.on("end", () => {
       let action;
       try {
-        action = JSON.parse(body);
+        // An order: the action, and the limits of the backup it may make.
+        action = JSON.parse(body).action;
       } catch {
         return send(res, 422, { detail: "unknown action" });
       }
-      if (!["update", "backup", "install", "uninstall", "main_domain"].includes(action?.kind))
+      if (
+        !["update", "backup", "install", "uninstall", "main_domain", "restart", "reboot"].includes(
+          action?.kind,
+        )
+      )
         return send(res, 422, { detail: "unknown action" });
       if (job?.state === "running") return send(res, 409, { detail: "another job is running" });
       send(res, 202, start(action));

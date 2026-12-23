@@ -25,9 +25,29 @@ pub struct Texts {
     /// The test email of Administration, Outgoing email.
     pub outgoing_title: &'static str,
     pub outgoing_body: &'static str,
+    /// The email of an invitation. `{name}`: who invites; `{space}`: the shared space it is for.
+    pub invitation_title: &'static str,
+    pub invitation_body: &'static str,
+    pub invitation_space_title: &'static str,
+    pub invitation_space_body: &'static str,
+    /// Before the link, on a line of its own.
+    pub invitation_link: &'static str,
+    /// `{days}`
+    pub invitation_days: &'static str,
+    /// `{name}`
+    pub invitation_footer: &'static str,
     /// `{version}`
     pub update_title: &'static str,
     pub update_body: &'static str,
+    /// Updates install themselves (ADR-0121): said once, a day before the first one can. `{time}`
+    pub auto_updates_title: &'static str,
+    pub auto_updates_body: &'static str,
+    /// `{version}`
+    pub auto_updated_title: &'static str,
+    pub auto_updated_body: &'static str,
+    /// `{version}`, `{current}`
+    pub auto_failed_title: &'static str,
+    pub auto_failed_body: &'static str,
     /// To administrators: the server suffers, and Bragnan's own work waits (ADR-0127).
     pub strain_title: &'static str,
     /// `{load}`, `{cores}`
@@ -65,6 +85,12 @@ pub struct Texts {
     /// starts with what it is for.
     pub feature_request_title: &'static str,
     pub feature_request_body: &'static str,
+    /// `{name}`: to who runs the server, someone finds their request too slow (ADR-0124).
+    pub slow_request_title: &'static str,
+    pub slow_request_body: &'static str,
+    /// To its owner, an administrator stopped it from the server's activity.
+    pub request_stopped_title: &'static str,
+    pub request_stopped_body: &'static str,
     /// `{feature}`: to who asked, an administrator turned it on.
     pub feature_on_title: &'static str,
     pub feature_on_body: &'static str,

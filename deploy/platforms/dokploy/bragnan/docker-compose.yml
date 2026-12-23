@@ -76,6 +76,7 @@ services:
   worker:
     image: "@IMAGE_PREFIX@/bragnan-server:${BRAGNAN_VERSION:-@VERSION@}"
     command: [bragnan-worker]
+    stop_grace_period: 45s
     environment:
       - "BRAGNAN_MODE=production"
       - "BRAGNAN_PUBLIC_URL=${BRAGNAN_PUBLIC_URL}"

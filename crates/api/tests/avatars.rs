@@ -1,6 +1,6 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 //! Avatars of people and icons of workspaces (ADR-0067): who may change them, who may see an
-//! uploaded picture, and what is accepted as a picture.
+//! uploaded picture, and what is accepted as a picture. And the pictures an answer shows (ADR-0122).
 
 use std::{io::Cursor, sync::Arc};
 
@@ -528,4 +528,74 @@ async fn only_the_owners_and_administrators_of_a_workspace_rename_it_and_choose_
         .send("PATCH", &format!("/workspaces/{home}"), json!({ "name": "Home" }))
         .await;
     assert_eq!(s, StatusCode::NO_CONTENT);
+}
+
+/// Pictures of web pages in an answer (ADR-0122): kept with the request, for the person who asked,
+/// and fetched only at an address a page or a search gave.
+#[tokio::test]
+async fn a_picture_in_an_answer_is_read_from_the_request_by_the_person_who_asked() {
+    use sha2::{Digest, Sha256};
+    let (db, _, ada, bob, _, eve) = instance().await;
+    let (s, run) = ada
+        .send("POST", "/runs", json!({ "text": "Find me a lamp" }))
+        .await;
+    assert!(s.is_success(), "{run}");
+    let run = run["run"]["id"].as_str().unwrap().to_owned();
+    let at = |url: &str| {
+        format!(
+            "/runs/{run}/picture?url={}",
+            url.replace(':', "%3A").replace('/', "%2F")
+        )
+    };
+
+    // A page of this computer: the server never asks it, even when a search gave its address.
+    let local = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let inside = format!("http://{}/lamp.jpg", local.local_addr().unwrap());
+    let given = "https://shop.example.test/lamp.jpg";
+    let message = json!({ "role": "user", "parts": [{
+        "type": "tool_result", "call_id": "1", "name": "web_search", "is_error": false,
+        "content": format!("1. A lamp\n   https://shop.example.test/\n   Picture: {inside}\n"),
+    }] });
+    sqlx::query(
+        "INSERT INTO run_turns (run_id, seq, tenant_id, message) SELECT id, 90, tenant_id, $2 FROM runs WHERE id = $1",
+    )
+    .bind(run.parse::<Uuid>().unwrap())
+    .bind(message)
+    .execute(db.system())
+    .await
+    .unwrap();
+    let (s, ..) = ada.fetch(&at(&inside)).await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+    let asked = tokio::time::timeout(std::time::Duration::from_millis(300), local.accept()).await;
+    assert!(asked.is_err(), "the server called an address of its own network");
+
+    // One nobody gave is not found, and nothing is kept about it.
+    let (s, ..) = ada.fetch(&at(given)).await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+    let kept: i64 = sqlx::query_scalar("SELECT count(*) FROM answer_pictures")
+        .fetch_one(db.system())
+        .await
+        .unwrap();
+    assert_eq!(kept, 1, "only the one that was given and could not be fetched");
+
+    let lamp = photo(image::ImageFormat::Jpeg);
+    sqlx::query(
+        "INSERT INTO answer_pictures (run_id, address, tenant_id, content_type, bytes)
+         SELECT id, $2, tenant_id, 'image/jpeg', $3 FROM runs WHERE id = $1",
+    )
+    .bind(run.parse::<Uuid>().unwrap())
+    .bind(Sha256::digest(given.as_bytes()).to_vec())
+    .bind(&lamp)
+    .execute(db.system())
+    .await
+    .unwrap();
+    let (s, headers, bytes) = ada.fetch(&at(given)).await;
+    assert_eq!(s, StatusCode::OK);
+    assert_eq!(headers[header::CONTENT_TYPE], "image/jpeg");
+    assert_eq!(headers[header::CACHE_CONTROL], "no-store, no-transform");
+    assert_eq!(headers["x-content-type-options"], "nosniff");
+    assert_eq!(bytes, lamp);
+    for other in [&bob, &eve] {
+        assert_eq!(other.fetch(&at(given)).await.0, StatusCode::NOT_FOUND);
+    }
 }

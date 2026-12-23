@@ -89,6 +89,7 @@ pub const PLACES: &[(&str, &str)] = &[
     ("section.addressDomain", "the domain of people's own addresses and its DNS records"),
     ("section.domains", "the domains that open this Bragnan, their DNS records, the main domain"),
     ("section.server", "the server's optional parts, backups and antivirus"),
+    ("section.work", "what the server is doing now and what uses it: jobs and requests, stopping one"),
     ("section.updates", "new versions"),
     ("section.members", "accounts of the instance: give one a role, deactivate or reactivate it"),
     ("section.roles", "roles: what each person may do and use, and how much they may spend"),

@@ -13,6 +13,7 @@ import { isTerminal, type ModelTrouble, type RunView } from "@/lib/runStream";
 import { useUi } from "@/lib/store";
 import { useToolTitle } from "@/lib/tools";
 import { choicePlace } from "../composer/ModelPicker";
+import { SlowNote } from "./SlowNote";
 import { useNotify } from "../panels/ui";
 import { useCurrentWorkspace } from "../WorkspaceIcon";
 import { ApprovalCard } from "./ApprovalCard";
@@ -230,6 +231,7 @@ function Now({
         )}
       </div>
       {phase === "failed" && <Failure error={view.error} onRetry={onRetry} asking={asking} />}
+      {(phase === "queued" || phase === "running") && !view.cancelRequested && <SlowNote runId={runId} />}
       {hasButtons && <div className="mt-2.5 flex flex-wrap items-center gap-2">{buttons}</div>}
     </>
   );

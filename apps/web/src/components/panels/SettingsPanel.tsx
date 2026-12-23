@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Switch, Tabs, TextInput, useMantineColorScheme } from "@mantine/core";
+import { Button, Switch, Tabs, useMantineColorScheme } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { useMediaQuery, useMergedRef } from "@mantine/hooks";
 import { IconDeviceDesktop, IconLogout, IconMoon, IconSun } from "@tabler/icons-react";
@@ -12,7 +12,7 @@ import { errorMessage, fieldErrors } from "@/lib/errors";
 import { setLocaleCookie } from "@/lib/locale";
 import { setPointerLight, usePointerLight } from "@/lib/pointerLight";
 import { tour, useGuide } from "@/lib/guide";
-import { CARD_HOURS, useCardHours } from "@/lib/preferences";
+import { CARD_HOURS, useCardHours, useHologram } from "@/lib/preferences";
 import { opens } from "@/lib/access";
 import { firstSection } from "@/lib/routes";
 import { settingsTabs, type SectionsPanelId } from "@/lib/settingsTabs";
@@ -20,6 +20,7 @@ import { useFades } from "@/lib/fades";
 import { usePanelPage, usePanelPlace, useScrollMemoryAround } from "@/lib/scrollMemory";
 import { useUi, usePanelRoute } from "@/lib/store";
 import { useRelativeTime } from "@/lib/time";
+import { NameFields, type PersonName } from "../NameFields";
 import { DeviceIcon } from "../DeviceIcon";
 import { InfoBadge } from "../Explain";
 import { RoleNotice } from "../RoleNotice";
@@ -42,6 +43,7 @@ import { AuditLog } from "./AuditLog";
 import { AppsSettings } from "./AppsSettings";
 import { Passkeys } from "./Passkeys";
 import { SingleSignOn } from "./SingleSignOn";
+import { InstallCountAsk } from "./InstallCount";
 import { InstanceSettings } from "./InstanceSettings";
 import { MailSettings } from "./MailSettings";
 import { CalendarSettings } from "./CalendarSettings";
@@ -71,6 +73,7 @@ import {
 import { OutgoingSettings } from "./OutgoingSettings";
 import { StorageLocations, StorageSettings } from "./StorageSettings";
 import { ServerSettings } from "./ServerSettings";
+import { ServerWorkSettings } from "./ServerWorkSettings";
 import { UpdatesSettings } from "./UpdatesSettings";
 import { GithubAppSettings, GithubSettings } from "./GithubSettings";
 import { PanelSkeleton } from "./ui";
@@ -125,6 +128,7 @@ export const sections: Record<string, React.ComponentType> = {
   domains: DomainsSettings,
   addressDomain: AddressesAdmin,
   server: ServerSettings,
+  work: ServerWorkSettings,
   retention: RetentionSettings,
   network: NetworkSettings,
   updates: UpdatesSettings,
@@ -223,6 +227,7 @@ export function SectionsPanel({ panel }: { panel: SectionsPanelId }) {
         return (
           <Tabs.Panel key={id} value={id}>
             <span hidden ref={place} />
+            {panel === "admin" && <InstallCountAsk />}
             <RoleNotice capability={uses} />
             <Section />
           </Tabs.Panel>
@@ -308,18 +313,35 @@ function General() {
           onChange={(e) => setPointerLight(e.currentTarget.checked)}
           mb="sm"
         />
+        <HologramSwitch />
         <CardHours />
       </section>
       <ProfileForm
-        key={`${me.user.display_name}|${me.user.timezone}`}
-        initialName={me.user.display_name}
+        key={`${me.user.first_name}|${me.user.last_name}|${me.user.timezone}`}
+        initialName={{ first: me.user.first_name, last: me.user.last_name }}
         initialTz={me.user.timezone}
         errors={errs}
         pending={update.isPending}
-        onSave={(display_name, timezone) => save({ display_name, timezone })}
+        onSave={(name, timezone) => save({ first_name: name.first, last_name: name.last, timezone })}
       />
       <MyRole />
     </div>
+  );
+}
+
+/** Whether the sphere projects what the assistant is doing, above it. */
+function HologramSwitch() {
+  const t = useTranslations("settings.hologram");
+  const [on, setOn] = useHologram();
+  return (
+    <Switch
+      label={t("label")}
+      description={t("help")}
+      checked={on}
+      onChange={(e) => setOn(e.currentTarget.checked)}
+      mb="sm"
+      data-testid="hologram-switch"
+    />
   );
 }
 
@@ -340,11 +362,11 @@ function CardHours() {
 }
 
 function ProfileForm(props: {
-  initialName: string;
+  initialName: PersonName;
   initialTz: string;
   errors: Record<string, string>;
   pending: boolean;
-  onSave: (name: string, tz: string) => void;
+  onSave: (name: PersonName, tz: string) => void;
 }) {
   const t = useTranslations();
   const [name, setName] = useState(props.initialName);
@@ -352,13 +374,9 @@ function ProfileForm(props: {
   return (
     <section className="rounded-2xl border border-line bg-bg p-4">
       <AvatarSettings />
-      <TextInput
-        label={t("settings.displayName")}
-        value={name}
-        onChange={(e) => setName(e.currentTarget.value)}
-        error={props.errors.display_name}
-        mb="sm"
-      />
+      <div className="mb-3">
+        <NameFields name={name} onChange={setName} errors={props.errors} />
+      </div>
       <TimeZoneSelect
         label={t("settings.timezone")}
         value={tz}

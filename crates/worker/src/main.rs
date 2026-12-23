@@ -34,6 +34,11 @@ async fn serve() -> anyhow::Result<()> {
     .await
     .context("database connection failed")?;
     db.migrate().await.context("database migration failed")?;
+    // The update or the restart is over: this worker takes work again (ADR-0121).
+    sqlx::query("DELETE FROM maintenance")
+        .execute(db.system())
+        .await
+        .context("the end of the maintenance could not be recorded")?;
     // The vault keyring is required: refuse to start rather than run without encryption keys.
     let keyring =
         bragnan_vault::Keyring::load(&cfg.master_key_file).map_err(|e| anyhow::anyhow!(e.message))?;
@@ -351,6 +356,8 @@ impl Process {
         })
         .register(bragnan_worker::updates::Check::from_config(cfg))
         .register(bragnan_worker::server_jobs::NightlyBackup::from_config(cfg))
+        .register(bragnan_worker::auto_updates::Auto::from_config(cfg, envelope))
+        .register(bragnan_worker::install_count::Count::from_config(cfg))
         .register(bragnan_worker::server_jobs::DomainsRecheck::from_config(cfg))
         .register(bragnan_worker::notify_jobs::Deliver { channels })
         .register(bragnan_worker::notify_jobs::Birthdays)

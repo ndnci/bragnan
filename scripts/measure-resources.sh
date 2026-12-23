@@ -56,7 +56,7 @@ url="http://127.0.0.1:$port"
 
 note "installing (production compose, local images)"
 deploy/install/install.sh install --dir "$dir" --project "$project" --http-port "$port" --url "$url" \
-  --server-image "$SERVER_IMAGE" --web-image "$WEB_IMAGE" --version "$TAG" --no-backup --yes >"$log" 2>&1
+  --server-image "$SERVER_IMAGE" --web-image "$WEB_IMAGE" --version "$TAG" --no-search --no-backup --yes >"$log" 2>&1
 setup_token="$(grep -o 'setup#token=[A-Za-z0-9_-]*' "$log" | head -n 1 | cut -d= -f2)"
 [ -n "$setup_token" ] || die "no setup link in the installer output"
 cat >"$dir/measure.yml" <<'EOF'

@@ -346,6 +346,8 @@ struct Seen {
     /// A program that no container has.
     unknown_command: Option<String>,
     version: u32,
+    /// How long it takes to say that it created a container.
+    slow: std::time::Duration,
     containers: std::collections::BTreeMap<String, (serde_json::Value, Option<tokio::net::UnixStream>)>,
     created: usize,
     started: usize,
@@ -393,6 +395,11 @@ impl FakeEngine {
         self.seen().unknown_command = Some(command.to_owned());
     }
 
+    /// It creates containers at once, and says so only after this long.
+    pub fn answer_after(&self, slow: std::time::Duration) {
+        self.seen().slow = slow;
+    }
+
     /// Another version of the engine.
     pub fn upgrade(&self) {
         self.seen().version += 1;
@@ -426,10 +433,13 @@ impl FakeEngine {
             .map_or(0, |(_, v)| v.trim().parse().unwrap());
         let mut body = vec![0u8; length];
         s.read_exact(&mut body).await.unwrap();
-        let body: serde_json::Value = serde_json::from_slice(&body).unwrap_or_default();
+        let mut body: serde_json::Value = serde_json::from_slice(&body).unwrap_or_default();
         let mut line = head.lines().next().unwrap().split(' ');
         let (method, path) = (line.next().unwrap(), line.next().unwrap());
-        let path = path.split('?').next().unwrap();
+        let (path, query) = path.split_once('?').unwrap_or((path, ""));
+        if let Some(name) = query.strip_prefix("name=") {
+            body["Name"] = name.into();
+        }
         let parts: Vec<&str> = path.split('/').skip(1).collect();
         if let ["containers", id, "attach"] = parts[..] {
             s.write_all(b"HTTP/1.1 101 UPGRADED\r\n\r\n").await.unwrap();
@@ -444,6 +454,10 @@ impl FakeEngine {
             frame.extend((text.len() as u32).to_be_bytes());
             frame.extend(text.as_bytes());
             let _ = stream.write_all(&frame).await;
+        }
+        if parts == ["containers", "create"] {
+            let slow = self.seen().slow;
+            tokio::time::sleep(slow).await;
         }
         let answer = answer.to_string();
         let _ = s
@@ -515,7 +529,9 @@ impl FakeEngine {
             }
             ("POST", ["containers", _, "wait"]) => json!({ "StatusCode": 0 }),
             ("DELETE", ["containers", id]) => {
-                s.containers.remove(*id);
+                // By its ID or its name.
+                s.containers
+                    .retain(|known, (spec, _)| known != id && spec["Name"] != **id);
                 json!(null)
             }
             _ => json!({}),

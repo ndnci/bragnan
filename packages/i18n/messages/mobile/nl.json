@@ -151,6 +151,17 @@
     "tryValues": "Probeer andere waarden",
     "reset": "Terug naar de eerste waarden",
     "send": "Verzenden",
+    "sendChoice": "Verzend mijn keuze",
+    "chooseMany": "Kies eerst hoeveel van minstens één.",
+    "howMany": "Hoeveel: {title}",
+    "less": "Eén minder",
+    "more": "Eén meer",
+    "lessOf": "Eén minder: {title}",
+    "moreOf": "Eén meer: {title}",
+    "least": "Minimum: {n}",
+    "most": "Maximum: {n}",
+    "savePdf": "Printen of opslaan als PDF",
+    "share": "Delen",
     "sentShort": "Verzonden",
     "sent": "Je antwoord is al verzonden.",
     "readOnly": "Je kunt alleen antwoorden in het gesprek zelf.",
@@ -344,5 +355,25 @@
     "leave": "Verlaat dit privégesprek",
     "deleteNow": "Nu verwijderen",
     "deleteSure": "De berichten, de stappen en de antwoorden worden definitief verwijderd. Wat nog werkt, wordt gestopt."
+  },
+  "helpers": {
+    "title": "Helpers aan het werk",
+    "count": "{count, plural, one {# helper} other {# helpers}}",
+    "working": "{count, plural, one {# helper} other {# helpers}}, {working} aan het werk",
+    "named": "Helper {number} · {goal}",
+    "nameless": "Helper {number}",
+    "state": {
+      "queued": "Wacht op zijn beurt",
+      "running": "Aan het werk",
+      "waiting_user": "Wachtend",
+      "paused": "Gepauzeerd met zijn verzoek",
+      "succeeded": "Klaar",
+      "failed": "Heeft zijn deel niet voltooid",
+      "cancelled": "Gestopt",
+      "stopping": "Stoppen…"
+    },
+    "stop": "Stop",
+    "stopOf": "Stop helper {number}",
+    "shown": "{shown} van {total}, degenen die aan het werk zijn eerst"
   }
 }

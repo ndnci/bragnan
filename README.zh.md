@@ -1,14 +1,14 @@
-<!-- from b6e8d801cbc9 -->
+<!-- from ebd69c544405 -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
-    <img src="docs/assets/brand/wordmark-light.png" alt="Bragnan — 您自己的智能" width="520">
+    <img src="docs/assets/brand/wordmark-light.png" alt="Bragnan — 属于您自己的智能" width="520">
   </picture>
 </p>
 
 <p align="center">
-  <strong>不是又一个聊天机器人。这是您自己的智能。</strong><br>
-  一个拥有记忆、文件、任务、邮件、语音和应用的私人助理，运行在您的服务器上，
+  <strong>不是又一个聊天机器人。是您自己的智能。</strong><br>
+  一个具备记忆、文件、任务、邮件、语音和应用的私人助手，运行在您自己的服务器上，
   使用您选择的语言模型。
 </p>
 
@@ -41,10 +41,10 @@
 
 <p align="center">
   <a href="https://github.com/ndnci/bragnan/actions/workflows/ci.yml"><img src="https://github.com/ndnci/bragnan/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/ndnci/bragnan/releases"><img src="https://img.shields.io/github/v/release/ndnci/bragnan?include_prereleases&color=6d4fd8" alt="发布"></a>
+  <a href="https://github.com/ndnci/bragnan/releases"><img src="https://img.shields.io/github/v/release/ndnci/bragnan?include_prereleases&color=6d4fd8" alt="发布版本"></a>
   <a href="https://github.com/ndnci/bragnan/pkgs/container/bragnan-server"><img src="https://img.shields.io/badge/ghcr.io-ndnci%2Fbragnan--server-6d4fd8" alt="容器镜像"></a>
   <a href="https://docs.bragnan.com"><img src="https://img.shields.io/badge/docs-docs.bragnan.com-6d4fd8" alt="文档"></a>
-  <a href="https://docs.bragnan.com/demo/"><img src="https://img.shields.io/badge/demo-try%20it-6d4fd8" alt="尝试演示"></a>
+  <a href="https://docs.bragnan.com/demo/"><img src="https://img.shields.io/badge/demo-try%20it-6d4fd8" alt="试用演示"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-6d4fd8" alt="Apache-2.0 许可证"></a>
 </p>
 
@@ -54,7 +54,7 @@
 
 ---
 
-Bragnan 是一个您自行托管的助理。它会记住对您重要的事情，处理您的文件、任务、日历和邮件，并且在采取任何会影响外部的操作之前都会征求您的意见。它运行在一台配备 Docker 的 Linux 服务器上，将您的数据保存在您的 PostgreSQL 和卷中，并与您连接的模型服务商通信——无论是使用您自己的密钥连接托管模型，还是使用您自己硬件上的 Ollama。它不会将关于您或您的实例的任何信息发送给它的开发者。
+Bragnan 是您自行托管的助手。它能记住对您重要的事情，处理您的文件、任务、日历和邮件，并在执行任何可能影响外部环境的操作前征求您的同意。它运行在一台装有 Docker 的 Linux 服务器上，将您的数据保存在您自己的 PostgreSQL 和卷中，并与您连接的模型提供商对话：可以是使用您自己密钥的托管服务，也可以是您自己硬件上的 Ollama。它不会向开发者发送任何关于您或您行为的信息。如果您同意它的请求，它每周会向开发者报告一次存在一个新的安装实例：[一个随机数字及其版本](docs/operations/install-count.md)，仅此而已。
 
 <!-- from a87c3da18d78 -->
 ## 快速开始

@@ -1,10 +1,11 @@
-//! Updates (H-003): what the last check of the signed release manifest found, and "check now".
-//! Administrators only. Nothing is installed from here; on a self-hosting platform, see `platform`.
+//! Updates (H-003): what the last check of the signed release manifest found, "check now", and what
+//! installs itself (ADR-0121). For administrators, except the state every screen follows.
 
 use std::collections::BTreeMap;
 
 use axum::{Json, extract::State, http::StatusCode};
 use bragnan_core::Error;
+use bragnan_core::config::AutoMode;
 use bragnan_db::{db_err, sqlx};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -68,6 +69,137 @@ pub struct UpdatesDto {
     pub error: Option<String>,
     /// Releases newer than this one, newest first, from the last verified manifest.
     pub releases: Vec<ReleaseDto>,
+    pub auto: AutoDto,
+}
+
+/// What installs itself.
+#[derive(Serialize, ToSchema)]
+#[schema(as = AutomaticUpdates)]
+pub struct AutoDto {
+    /// What would install a version: `manager`, `platform` (connected), or nothing here.
+    pub by: Option<&'static str>,
+    /// The clock the hour is read on (IANA name): the first administrator's.
+    pub time_zone: String,
+    /// The version that installs itself at `at`, among those found.
+    pub version: Option<String>,
+    #[schema(value_type = Option<String>, format = DateTime)]
+    pub at: Option<String>,
+    /// The one that did not work here, and is not tried again by itself.
+    pub failed: Option<String>,
+}
+
+/// What every screen follows: the version that answers, and what is about to stop it.
+#[derive(Serialize, ToSchema)]
+#[schema(as = InstanceState)]
+pub struct StateDto {
+    pub version: &'static str,
+    pub maintenance: Option<MaintenanceDto>,
+}
+
+/// The server is about to stop: what is under way finishes, and nothing else starts.
+#[derive(Serialize, ToSchema)]
+#[schema(as = InstanceMaintenance)]
+pub struct MaintenanceDto {
+    /// `update`, `restart` (Bragnan) or `reboot` (the server itself).
+    pub kind: String,
+    /// The version that comes, for an update.
+    pub version: Option<String>,
+}
+
+#[utoipa::path(get, operation_id = "getInstanceState", path = "/api/v1/instance/state", tag = "health",
+    description = "The version that answers, and whether the server is about to restart.",
+    responses((status = 200, body = StateDto)))]
+pub async fn instance_state(State(state): State<AppState>, _: Authed) -> ApiResult<Json<StateDto>> {
+    let maintenance: Option<(String, Option<String>)> =
+        sqlx::query_as("SELECT kind, version FROM maintenance WHERE until > now()")
+            .fetch_optional(state.db.system())
+            .await
+            .map_err(db_err)?;
+    Ok(Json(StateDto {
+        version: CURRENT,
+        maintenance: maintenance.map(|(kind, version)| MaintenanceDto { kind, version }),
+    }))
+}
+
+/// The first administrators' message comes a day before anything installs itself.
+const NOTICE: time::Duration = time::Duration::hours(24);
+
+async fn auto(state: &AppState, releases: &[ReleaseDto], checks_on: bool) -> Result<AutoDto, Error> {
+    let pool = state.db.system();
+    let (told, failed): (Option<OffsetDateTime>, Option<String>) =
+        sqlx::query_as("SELECT auto_told_at, auto_failed FROM update_status")
+            .fetch_one(pool)
+            .await
+            .map_err(db_err)?;
+    let by = if state.manager.is_some() {
+        Some("manager")
+    } else if let Some(i) = state.cfg.platform.as_ref().filter(|i| i.can_update()) {
+        sqlx::query_scalar::<_, bool>(
+            "SELECT EXISTS (SELECT 1 FROM platform_connections WHERE platform = $1)",
+        )
+        .bind(i.platform.as_str())
+        .fetch_one(pool)
+        .await
+        .map_err(db_err)?
+        .then_some("platform")
+    } else {
+        None
+    };
+    let time_zone = bragnan_db::clock_of_the_instance(pool).await?;
+    let choice = state.cfg.auto_updates;
+    let version = if by.is_none() || !checks_on {
+        None
+    } else {
+        next_by_itself(releases, choice.mode, by == Some("manager"))
+            .filter(|v| failed.as_deref() != Some(v.as_str()))
+    };
+    let now = OffsetDateTime::now_utc();
+    let from = told.unwrap_or(now) + NOTICE;
+    let at = version
+        .is_some()
+        .then(|| at_hour(now.max(from), &time_zone, choice.hour))
+        .flatten();
+    Ok(AutoDto {
+        by,
+        time_zone,
+        version,
+        at,
+        failed,
+    })
+}
+
+fn next_by_itself(releases: &[ReleaseDto], mode: AutoMode, through_manager: bool) -> Option<String> {
+    let found: Vec<bragnan_releases::Release> = releases
+        .iter()
+        .filter_map(|r| serde_json::from_value(serde_json::to_value(r).ok()?).ok())
+        .collect();
+    bragnan_releases::by_itself(&found, CURRENT, mode, through_manager).map(|r| r.version.clone())
+}
+
+/// The first time it is `hour` on that clock, from `t` on.
+fn at_hour(t: OffsetDateTime, zone: &str, hour: u8) -> Option<String> {
+    let zone = jiff::tz::TimeZone::get(zone).unwrap_or(jiff::tz::TimeZone::UTC);
+    let now = jiff::Timestamp::from_second(t.unix_timestamp())
+        .ok()?
+        .to_zoned_datetime(zone);
+    let hour = i8::try_from(hour).ok()?;
+    let on = |day: jiff::ZonedDateTime| {
+        day.with()
+            .hour(hour)
+            .minute(0)
+            .second(0)
+            .subsec_nanosecond(0)
+            .build()
+            .ok()
+    };
+    // Within the hour, it is now.
+    let today = on(now.clone())?;
+    let at = if now.hour() <= hour {
+        today
+    } else {
+        on(now.tomorrow().ok()?)?
+    };
+    Some(at.timestamp().to_string())
 }
 
 /// The releases offered now, from the last verified manifest.
@@ -162,7 +294,9 @@ async fn view(state: &AppState) -> Result<UpdatesDto, Error> {
     } else {
         error
     };
+    let releases = offered(state).await?;
     Ok(UpdatesDto {
+        auto: auto(state, &releases, enabled && checks_on).await?,
         enabled,
         checks_on,
         checking: enabled && checks_on && checking,
@@ -171,7 +305,7 @@ async fn view(state: &AppState) -> Result<UpdatesDto, Error> {
         channel: state.cfg.updates.as_ref().map(|u| u.channel.clone()),
         checked_at: checked_at.and_then(|t| t.format(&time::format_description::well_known::Rfc3339).ok()),
         error,
-        releases: offered(state).await?,
+        releases,
     })
 }
 

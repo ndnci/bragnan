@@ -10,13 +10,14 @@ import { Contract, isItem, type ApiDocument, type Item, type Operation } from ".
 import { daysSince, shiftDates } from "./dates";
 import { EFFECTS, REFUSED } from "./effects";
 import { blocks } from "./events";
-import { graphOf } from "./graph";
+import { graphOf, helpersOf } from "./graph";
 import { State, type Entry } from "./state";
 import type { DemoAccount, DemoEvent, RecordedRun } from "./types";
 
 const JSON_TYPE = "application/json";
 const RUNS = "/api/v1/runs";
 const ACTIVITY = "/api/v1/activity/runs";
+const HELPERS = /^\/api\/v1\/runs\/([^/]+)\/helpers$/;
 const BOARD = `${RUNS}/board`;
 /** Every topic, and the two ways to find a request (ADR-0119). */
 const TOPICS = `${RUNS}/topics`;
@@ -247,6 +248,7 @@ export class DemoApi {
       this.searched(url) ??
       this.entries.get(`GET ${path}`) ??
       this.nearest(url) ??
+      this.helped(path) ??
       this.derived(path);
     if (!entry) {
       // Said where the demo's own tests look (apps/web/demo-e2e): a screen that reads something the
@@ -347,6 +349,15 @@ export class DemoApi {
       }
     }
     return undefined;
+  }
+
+  /** The helpers of a request nobody opened while recording: Activity knows them. */
+  private helped(path: string): Entry | undefined {
+    const id = HELPERS.exec(path)?.[1];
+    if (id === undefined) return undefined;
+    const activity = this.entries.get(`GET ${ACTIVITY}/${id}`)?.body;
+    const blank = this.contract.blank(this.contract.schema("RequestHelper")) as Item;
+    return { status: 200, type: JSON_TYPE, body: helpersOf(isItem(activity) ? activity : {}, blank) };
   }
 
   /** The event stream of a run, or `null` when the URL is not one. */

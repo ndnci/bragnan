@@ -12,6 +12,8 @@ pub use client::ManagerClient;
 pub mod install;
 pub mod job;
 pub mod server;
+pub mod usage;
+pub use usage::Use;
 
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
@@ -96,6 +98,10 @@ pub enum Action {
     MainDomain {
         domain: String,
     },
+    /// Stops and starts every service of the install, once what is under way has finished.
+    Restart,
+    /// Restarts the machine itself. Docker starts Bragnan again with it.
+    Reboot,
 }
 
 impl Action {
@@ -109,8 +115,48 @@ impl Action {
                 component,
                 delete_models,
             } => !delete_models || *component == Component::Models,
-            Self::Backup | Self::Install { .. } => true,
+            Self::Backup | Self::Install { .. } | Self::Restart | Self::Reboot => true,
         }
+    }
+}
+
+/// Which backups stay, as chosen in Administration. A limit of 0 is no limit, and the last backup
+/// always stays.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+#[schema(as = BackupLimits)]
+pub struct Keep {
+    pub count: u32,
+    pub days: u32,
+    pub gb: u32,
+}
+
+impl Keep {
+    /// The limits chosen in Administration, if anyone did.
+    pub fn from_config(cfg: &bragnan_core::config::Config) -> Option<Self> {
+        cfg.backup_limits.map(|l| Self {
+            count: l.count,
+            days: l.days,
+            gb: l.gb,
+        })
+    }
+}
+
+/// What the API and the worker send: an action, and the limits of the backup it may make.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Order {
+    pub action: Action,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub keep: Option<Keep>,
+}
+
+impl Order {
+    /// An action alone is one too: a version before this one sends it, while an update replaces the
+    /// manager first.
+    pub fn read(body: &[u8]) -> Option<Self> {
+        serde_json::from_slice(body).ok().or_else(|| {
+            let action = serde_json::from_slice(body).ok()?;
+            Some(Self { action, keep: None })
+        })
     }
 }
 
@@ -131,6 +177,8 @@ pub enum Step {
     Preparing,
     /// Reading the signed release list and checking the files of the new version.
     Verifying,
+    /// Workers end what they have in hand; nothing else starts.
+    Finishing,
     BackingUp,
     Downloading,
     Starting,
@@ -144,6 +192,10 @@ pub enum Step {
 pub struct Job {
     pub id: uuid::Uuid,
     pub action: Action,
+    /// The limits of the backup it may make, when they were chosen in the app.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[schema(ignore)]
+    pub keep: Option<Keep>,
     pub state: State,
     pub step: Step,
     #[serde(with = "time::serde::rfc3339")]
@@ -193,6 +245,15 @@ pub struct Status {
     /// How many backups are kept (`BACKUP_KEEP`); unknown from managers older than this field.
     #[serde(default)]
     pub backups_kept: Option<u32>,
+    /// The oldest backups kept, in days, and their total size, in GB; 0 for no limit.
+    #[serde(default)]
+    pub backups_kept_days: u32,
+    #[serde(default)]
+    pub backups_kept_gb: u32,
+    /// The manager can restart the machine: not where Docker runs without root. Older managers
+    /// cannot either.
+    #[serde(default)]
+    pub can_reboot: bool,
     /// The job that runs, or the last one.
     pub job: Option<Job>,
 }
@@ -205,6 +266,19 @@ mod tests {
     #![allow(clippy::unwrap_used)]
 
     use super::*;
+
+    #[test]
+    fn an_order_is_an_action_with_or_without_the_limits_of_the_backups() {
+        let alone = Order::read(br#"{"kind":"update","version":"1.2.3"}"#).unwrap();
+        assert_eq!(alone.keep, None);
+        let whole = br#"{"action":{"kind":"reboot"},"keep":{"count":3,"days":0,"gb":20}}"#;
+        let whole = Order::read(whole).unwrap();
+        assert_eq!(
+            (whole.action, whole.keep.map(|k| k.gb)),
+            (Action::Reboot, Some(20))
+        );
+        assert!(Order::read(br#"{"kind":"shell","command":"id"}"#).is_none());
+    }
 
     #[test]
     fn relaynest_is_an_optional_part_like_the_others() {

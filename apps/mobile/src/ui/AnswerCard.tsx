@@ -15,12 +15,15 @@ import { Markdown } from "./Markdown";
 import { useTheme } from "./theme";
 
 export function AnswerCard({
+  id,
   text,
   steps,
   done,
   ask,
   asking,
 }: {
+  /** The request it answers. */
+  id: string;
   text: string;
   steps: RunStep[];
   done: boolean;
@@ -49,8 +52,8 @@ export function AnswerCard({
             </View>
           )}
           {hasSteps && open && <Steps steps={steps} />}
-          <AnswerValues ask={ask} asking={asking}>
-            <Markdown source={text} />
+          <AnswerValues id={id} ask={ask} asking={asking}>
+            <Markdown source={text} writing={!done} />
           </AnswerValues>
         </Card>
       )}

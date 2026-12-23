@@ -11,6 +11,7 @@
 
 pub mod about;
 pub mod activity;
+pub mod answer_pictures;
 pub mod app_build;
 pub mod app_review;
 pub mod approvals;
@@ -27,8 +28,10 @@ pub mod embedding_models;
 pub mod events;
 pub mod executor;
 pub mod feature_requests;
+pub mod first_install;
 pub mod given;
 pub mod grants;
+pub mod helpers;
 pub mod hub;
 pub mod imports;
 pub mod kits;

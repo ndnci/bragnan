@@ -1,4 +1,4 @@
-<!-- from b6e8d801cbc9 -->
+<!-- from ebd69c544405 -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
@@ -8,7 +8,7 @@
 
 <p align="center">
   <strong>Kein weiterer Chatbot. Deine eigene Intelligenz.</strong><br>
-  Ein privater Assistent mit Gedächtnis, Dateien, Aufgaben, E-Mail, Sprache und Apps, der auf deinem Server läuft – mit den Sprachmodellen, die du wählst.
+  Ein privater Assistent mit Gedächtnis, Dateien, Aufgaben, E‑Mail, Sprache und Apps, der auf deinem Server läuft – mit den Sprachmodellen, die du wählst.
 </p>
 
 <!-- languages -->
@@ -53,7 +53,7 @@
 
 ---
 
-Bragnan ist ein Assistent, den du selbst hostest. Er merkt sich, was dir wichtig ist, arbeitet mit deinen Dateien, deinen Aufgaben, deinem Kalender und deinen E-Mails und fragt, bevor er etwas mit Außenwirkung tut. Er läuft auf einem Linux-Server mit Docker, bewahrt deine Daten in deiner PostgreSQL und deinen Volumes auf und spricht mit den Modellanbietern, die du anbindest: gehostete mit deinen eigenen Schlüsseln oder Ollama auf deiner eigenen Hardware. Er sendet nichts über dich oder deine Instanz an die Leute, die ihn entwickeln.
+Bragnan ist ein Assistent, den du selbst hostest. Er merkt sich, was dir wichtig ist, arbeitet mit deinen Dateien, Aufgaben, Kalender und E‑Mails und fragt nach, bevor er etwas mit Außenwirkung tut. Er läuft auf einem Linux‑Server mit Docker, bewahrt deine Daten in deiner PostgreSQL und deinen Volumes auf und spricht mit den Modellanbietern, die du anbindest: gehostete mit deinen eigenen Schlüsseln oder Ollama auf deiner eigenen Hardware. Er sendet nichts über dich oder dein Tun an die Leute, die ihn entwickeln. Wenn du zustimmst, wenn er fragt, teilt er ihnen einmal pro Woche mit, dass eine weitere Installation existiert: [eine Zufallszahl und ihre Version](docs/operations/install-count.md), sonst nichts.
 
 <!-- from a87c3da18d78 -->
 ## Schnellstart

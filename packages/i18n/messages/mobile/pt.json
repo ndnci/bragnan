@@ -151,6 +151,17 @@
     "tryValues": "Tentar outros valores",
     "reset": "Voltar aos primeiros valores",
     "send": "Enviar",
+    "sendChoice": "Enviar a minha escolha",
+    "chooseMany": "Escolha primeiro a quantidade de pelo menos um.",
+    "howMany": "Quantos: {title}",
+    "less": "Menos um",
+    "more": "Mais um",
+    "lessOf": "Menos um: {title}",
+    "moreOf": "Mais um: {title}",
+    "least": "Mínimo: {n}",
+    "most": "Máximo: {n}",
+    "savePdf": "Imprimir ou guardar como PDF",
+    "share": "Partilhar",
     "sentShort": "Enviado",
     "sent": "A sua resposta já foi enviada.",
     "readOnly": "Só pode responder na própria conversa.",
@@ -344,5 +355,25 @@
     "leave": "Sair desta conversa privada",
     "deleteNow": "Eliminar agora",
     "deleteSure": "As mensagens, as etapas e as respostas são eliminadas permanentemente. O que ainda funciona é interrompido."
+  },
+  "helpers": {
+    "title": "Ajudantes a trabalhar",
+    "count": "{count, plural, one {# ajudante} other {# ajudantes}}",
+    "working": "{count, plural, one {# ajudante} other {# ajudantes}}, {working} a trabalhar",
+    "named": "Ajudante {number} · {goal}",
+    "nameless": "Ajudante {number}",
+    "state": {
+      "queued": "A aguardar a sua vez",
+      "running": "A trabalhar",
+      "waiting_user": "A aguardar",
+      "paused": "Pausado com a sua solicitação",
+      "succeeded": "Concluído",
+      "failed": "Não concluiu a sua parte",
+      "cancelled": "Parado",
+      "stopping": "A parar…"
+    },
+    "stop": "Parar",
+    "stopOf": "Parar ajudante {number}",
+    "shown": "{shown} de {total}, os que estão a trabalhar primeiro"
   }
 }

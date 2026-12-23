@@ -498,7 +498,7 @@ pub async fn send_due(pool: &PgPool, ch: &Channels, now: OffsetDateTime) -> Resu
         }
         if channel == Channel::Chat {
             // A test goes on its own, so what it reports is about it alone.
-            let test = d.kind == test_send::KIND;
+            let test = d.kind == test_send::NOTIFICATION;
             chats.entry((d.user_id, d.subject_id, test)).or_default().push(d);
             continue;
         }
@@ -548,7 +548,7 @@ async fn finish(
 ) -> Result<(), Error> {
     // Someone waits for the truth about a test: it is not tried again later.
     let result = match result {
-        Result_::Retry(r) if d.kind == test_send::KIND => Result_::Failed(r),
+        Result_::Retry(r) if d.kind == test_send::NOTIFICATION => Result_::Failed(r),
         r => r,
     };
     let (status, reason, next) = match result {
@@ -608,7 +608,7 @@ async fn skip_reason(
         return Ok(Some(Result_::Skipped("disabled")));
     }
     // Someone waits for the truth about a test: it goes even once read.
-    if d.read && d.kind != test_send::KIND {
+    if d.read && d.kind != test_send::NOTIFICATION {
         return Ok(Some(Result_::Skipped("read")));
     }
     let s = settings::from_row((

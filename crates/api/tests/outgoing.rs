@@ -353,3 +353,74 @@ async fn private_servers_need_the_operators_permission() {
         (StatusCode::UNPROCESSABLE_ENTITY, ("server", "not_allowed"))
     );
 }
+
+fn token_of(new: &Value) -> String {
+    let link = new["link"].as_str().unwrap();
+    link.split("token=").nth(1).unwrap().to_owned()
+}
+
+#[tokio::test]
+async fn an_invitation_leaves_by_email_and_a_new_link_replaces_the_one_before() {
+    const INVITE: &str = "/api/v1/invitations";
+    const PREVIEW: &str = "/api/v1/invitations/preview";
+    let db = fresh_db().await;
+    let allowed = format!("127.0.0.1:{}", smtp_port());
+    let app = server(&db, config(&[("BRAGNAN_MAIL_PRIVATE_HOSTS", &allowed)]));
+    let (ada_address, _) = mailbox("ada").await;
+    let (sender, password) = mailbox("sender").await;
+    let (carol_address, _) = mailbox("carol").await;
+    let ada = administrator(&app, &db, &ada_address).await;
+    let bob = member(&app, &ada).await;
+    let preview = async |token: &str| call(&app, public(PREVIEW, &json!({ "token": token }))).await.0;
+
+    // Without an outgoing email, the invitation is made all the same and says why nothing left.
+    let to_carol = json!({ "email": carol_address, "send_email": true });
+    let (s, first) = ask(&app, &ada, "POST", INVITE, to_carol).await;
+    assert_eq!(s, StatusCode::CREATED, "{first}");
+    assert_eq!(first["email"], json!({ "sent": false, "reason": "unavailable" }));
+    assert_eq!(first["invitation"]["emailed_at"], Value::Null);
+    assert_eq!(preview(&token_of(&first)).await, StatusCode::OK);
+
+    let (s, view) = ask(&app, &ada, "PUT", ACCOUNT, account(&sender, &password)).await;
+    assert_eq!(s, StatusCode::OK, "{view}");
+
+    // Sent again: another link, in her mailbox; the first one opens nothing any more.
+    let renew = format!("{INVITE}/{}/link", first["invitation"]["id"].as_str().unwrap());
+    let (s, second) = ask(&app, &ada, "POST", &renew, json!({ "send_email": true })).await;
+    assert_eq!(s, StatusCode::OK, "{second}");
+    assert_eq!(second["email"], json!({ "sent": true, "reason": null }));
+    assert!(second["invitation"]["emailed_at"].is_string(), "{second}");
+    assert_eq!(second["invitation"]["id"], first["invitation"]["id"]);
+    assert_eq!(received(&carol_address).await, vec!["Ada invites you to Bragnan"]);
+    assert_eq!(preview(&token_of(&first)).await, StatusCode::NOT_FOUND);
+    assert_eq!(preview(&token_of(&second)).await, StatusCode::OK);
+
+    // Without asking for an email, none leaves, and the list no longer says that one did.
+    let (_, third) = ask(&app, &ada, "POST", &renew, json!({})).await;
+    assert_eq!(third["email"], Value::Null);
+    let (_, sent) = ask(&app, &ada, "GET", INVITE, Value::Null).await;
+    assert_eq!(sent[0]["emailed_at"], Value::Null, "{sent}");
+    assert_eq!(received(&carol_address).await.len(), 1);
+
+    // Nobody else makes a link that opens an account: not a member, and not the person invited to a
+    // space, who sees the invitation in their own list.
+    let (s, _) = ask(&app, &bob, "POST", &renew, json!({})).await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+    let space = json!({ "name": "Home", "kind": "family" });
+    let (s, space) = ask(&app, &ada, "POST", "/api/v1/workspaces", space).await;
+    assert!(s.is_success(), "{space}");
+    let to_bob = json!({ "email": "bob@example.test", "workspace_id": space["id"] });
+    let (s, for_bob) = ask(&app, &ada, "POST", INVITE, to_bob).await;
+    assert_eq!(s, StatusCode::CREATED, "{for_bob}");
+    let (_, mine) = ask(&app, &bob, "GET", "/api/v1/me/invitations", Value::Null).await;
+    assert_eq!(mine[0]["id"], for_bob["invitation"]["id"]);
+    let his = format!("{INVITE}/{}/link", for_bob["invitation"]["id"].as_str().unwrap());
+    let (s, _) = ask(&app, &bob, "POST", &his, json!({})).await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+
+    // A revoked invitation has no new link.
+    let revoked = format!("{INVITE}/{}", first["invitation"]["id"].as_str().unwrap());
+    ask(&app, &ada, "DELETE", &revoked, Value::Null).await;
+    let (s, _) = ask(&app, &ada, "POST", &renew, json!({})).await;
+    assert_eq!(s, StatusCode::NOT_FOUND);
+}

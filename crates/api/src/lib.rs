@@ -288,6 +288,7 @@ pub fn router(state: AppState) -> Router {
             axum::routing::delete(routes::apps::unblock),
         )
         .route("/admin/updates", get(routes::updates::status))
+        .route("/instance/state", get(routes::updates::instance_state))
         .route(
             "/admin/apps/python",
             get(routes::python_apps::status).put(routes::python_apps::set),
@@ -324,6 +325,13 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/domains/allowed", get(routes::domains::allowed))
         .route("/admin/server", get(routes::server::get_server))
+        .route("/admin/server/use", get(routes::work::get_use))
+        .route(
+            "/admin/install-count",
+            get(routes::install_count::get_install_count),
+        )
+        .route("/admin/work", get(routes::work::list_work))
+        .route("/admin/work/{source}/{id}/stop", post(routes::work::stop_work))
         .route("/admin/server/jobs", post(routes::server::start_job))
         .route("/admin/server/jobs/log", get(routes::server::job_log))
         .route(
@@ -410,6 +418,7 @@ pub fn router(state: AppState) -> Router {
             get(routes::invitations::list_sent).post(routes::invitations::create),
         )
         .route("/invitations/{id}", delete(routes::invitations::revoke))
+        .route("/invitations/{id}/link", post(routes::invitations::renew))
         .route("/invitations/preview", post(routes::invitations::preview))
         .route("/invitations/accept", post(routes::invitations::accept_new))
         .route("/me/invitations", get(routes::invitations::list_mine))
@@ -477,8 +486,10 @@ pub fn router(state: AppState) -> Router {
             delete(routes::vault::unshare),
         )
         .route("/activity/runs/{id}", get(routes::activity::graph))
+        .route("/runs/{id}/helpers", get(routes::activity::helpers))
         .route("/runs/recent", get(routes::runs::recent))
         .route("/runs/{id}", get(routes::runs::get))
+        .route("/runs/{id}/picture", get(routes::runs::answer_picture))
         .route("/runs/topics", get(routes::requests::topics))
         .route("/runs/search", get(routes::requests::search))
         .route("/runs/find", post(routes::requests::find))
@@ -491,6 +502,7 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/runs/{id}/seen", post(routes::board::seen))
         .route("/runs/{id}/cancel", post(routes::runs::cancel))
+        .route("/runs/{id}/slow", post(routes::work::report_slow))
         .route("/runs/{id}/pause", post(routes::runs::pause))
         .route("/runs/{id}/resume", post(routes::runs::resume))
         .route("/runs/{id}/conclude", post(routes::runs::conclude))

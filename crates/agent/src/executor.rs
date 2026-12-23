@@ -29,8 +29,8 @@
 use std::borrow::Cow;
 use std::collections::BTreeSet;
 use std::fmt::Write as _;
-use std::sync::LazyLock;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
+use std::sync::{Arc, LazyLock};
 use std::time::{Duration, Instant};
 
 use bragnan_core::access::Capability;
@@ -202,7 +202,8 @@ impl Handler for RunExecutor {
                     Ok(())
                 }
                 Err(e) => {
-                    if last_attempt {
+                    // Stopped with the worker, it goes on with the next one: this attempt does not count.
+                    if last_attempt && !ctx.cancel.is_cancelled() {
                         // Never leave a run "running" forever once the queue gives up.
                         let _ = runs::finish(
                             ctx.db(),
@@ -234,6 +235,8 @@ fn retry_db(e: sqlx::Error) -> JobError {
 
 struct PromptContext {
     display_name: String,
+    /// How to call them, when it is not the whole name.
+    first_name: String,
     locale: String,
     timezone: String,
     history: Vec<ChatMessage>,
@@ -264,8 +267,8 @@ async fn load_context(
         tracing::warn!(error = %e.message, "the shipped skills could not be brought up to date");
     }
     let mut tx = db.scoped(scope).await?;
-    let (display_name, locale, timezone): (String, String, String) =
-        sqlx::query_as("SELECT display_name, locale, timezone FROM users WHERE id = $1")
+    let (display_name, first_name, locale, timezone): (String, String, String, String) =
+        sqlx::query_as("SELECT display_name, first_name, locale, timezone FROM users WHERE id = $1")
             .bind(scope.user_id)
             .fetch_one(&mut *tx)
             .await
@@ -360,6 +363,7 @@ async fn load_context(
     }
     Ok(PromptContext {
         display_name,
+        first_name,
         locale,
         timezone,
         history,
@@ -390,11 +394,18 @@ struct Prompt {
 /// How an answer shows more than text (ADR-0093). The same for everybody: part of what is cached.
 static VIEWS: LazyLock<String> = LazyLock::new(|| {
     format!(
-        "When it says more than words (numbers to compare or follow, options, steps, dates, places, a \
-         calculation to play with, a question to ask back), show it with a view: a fenced block whose \
+        "Show with a view what a view says better than words, without being asked. Things to choose, buy \
+         or compare: cards, or table when what counts is figures. A list to shop, pack or order from: \
+         cards in a list, each with a quantity, and a total. Figures that change over time or that add up: \
+         chart; two to four that matter: stats. Something to do in order: steps. Dates: timeline or \
+         calendar. Places: map. A calculation with something to vary: controls. A question back with a \
+         few answers: choices. A page to keep: document. No view for small talk, for one fact or for what \
+         one or two sentences say, and rarely more than two in an answer. A view is a fenced block whose \
          language is view:NAME and whose body is one JSON object, such as\n\
          ```view:facts\n{{\"items\": [{{\"label\": \"Platform\", \"value\": \"4\"}}]}}\n```\n\
-         Mix views with text, and repeat nothing in both; a short answer needs none. Never show numbers you \
+         Mix views with text, and repeat nothing in both. A card shows a picture only from its image: an \
+         address web_read or web_search gave as a picture, copied as it is, never one you made up. Never \
+         show numbers you \
          made up as facts. A number may be a formula (\"= price * people\") of the values of controls, which \
          recalculates as the user moves them; in any text, write {{= price * people | EUR}}. Text inside a \
          view is Markdown; the text of tabs, accordions and callouts may hold views. Where nothing can be \
@@ -491,10 +502,16 @@ fn system_prompt(c: &PromptContext, tools: bool, catalog: bool, off: &[Feature])
              Answer in the language the user writes in."
             .to_owned(),
         _ => format!(
-            "You are Bragnan, the personal AI of {}, running on their own Bragnan instance.\n\
+            "You are Bragnan, the personal AI of {}, running on their own Bragnan instance.{}\n\
              The user's time zone is {}.\n\
              Answer in {language} unless the user writes in another language or asks otherwise.",
-            c.display_name, c.timezone
+            c.display_name,
+            if c.first_name == c.display_name {
+                String::new()
+            } else {
+                format!(" Call them {}.", c.first_name)
+            },
+            c.timezone
         ),
     };
     let stable = format!(
@@ -885,6 +902,10 @@ pub async fn execute_with_files(
     done
 }
 
+/// What the main agent is told of a helper the person stopped.
+const HELPER_STOPPED: &str = "The user stopped this sub-task. Go on without it: do not start it again, and say in \
+                              your answer what is missing because of it.";
+
 /// How long a stopped request has to end by itself (keep what it wrote, close its steps) before what
 /// it does is given up.
 const STOP_GRACE: Duration = Duration::from_secs(10);
@@ -892,22 +913,39 @@ const STOP_GRACE: Duration = Duration::from_secs(10);
 /// Interrupts what a run waits for (a tool, a model), when the person stops it or the worker does.
 struct Stop {
     /// The person asked: set before `heard` fires.
-    asked: AtomicBool,
+    asked: Arc<AtomicBool>,
+    /// Of the request a helper works for: stopping it stops the helper.
+    above: Option<Arc<AtomicBool>>,
     heard: CancellationToken,
 }
 
 impl Stop {
     fn new(worker: &CancellationToken) -> Self {
         Self {
-            asked: AtomicBool::new(false),
+            asked: Arc::default(),
+            above: None,
             heard: worker.child_token(),
         }
+    }
+
+    /// For one helper: the person may stop it alone, and it stops with its request.
+    fn of_helper(&self) -> Self {
+        Self {
+            asked: Arc::default(),
+            above: Some(self.asked.clone()),
+            heard: self.heard.child_token(),
+        }
+    }
+
+    /// The person stopped this run, or the request it works for.
+    fn asked(&self) -> bool {
+        self.asked.load(Ordering::SeqCst) || self.above.as_ref().is_some_and(|a| a.load(Ordering::SeqCst))
     }
 
     /// What to do once `heard` fired: `Ok` when the person stopped the run, else the worker stops
     /// and another one takes the run up.
     fn by_person(&self) -> Result<(), JobError> {
-        if self.asked.load(Ordering::SeqCst) {
+        if self.asked() {
             return Ok(());
         }
         Err(JobError::Retryable(
@@ -1979,7 +2017,7 @@ impl AgentLoop<'_> {
             let controls = runs::controls(self.db, self.scope, self.control_run)
                 .await
                 .map_err(retry)?;
-            if controls.cancel {
+            if controls.cancel || self.stop.asked() {
                 return Ok(LoopEnd::Cancelled(String::new()));
             }
             if controls.pause && (self.can_ask || self.holds) {
@@ -2228,6 +2266,11 @@ impl AgentLoop<'_> {
             tokio::select! {
                 _ = self.cancel.cancelled() => {
                     return Err(JobError::Retryable("worker shutting down; the run resumes on another worker".into()));
+                }
+                // This run itself, when it is a helper stopped alone.
+                () = self.stop.heard.cancelled() => {
+                    self.stop.by_person()?;
+                    return Ok(true);
                 }
                 _ = tokio::time::sleep(left.min(CONTROL_CHECK)) => {}
             }
@@ -2795,7 +2838,7 @@ impl AgentLoop<'_> {
                 let controls = runs::controls(self.db, self.scope, self.control_run)
                     .await
                     .map_err(retry)?;
-                if controls.cancel {
+                if controls.cancel || self.stop.asked() {
                     return Ok(CallsOutcome::Cancelled);
                 }
                 if controls.pause && (self.can_ask || self.holds) {
@@ -2859,8 +2902,11 @@ impl AgentLoop<'_> {
                 seen.push(action.clone());
                 planned.push((id, name, arguments, action, verdict, refused));
             }
-            let outcomes =
-                futures_util::future::join_all(planned.iter().map(|(id, name, arguments, _, _, refused)| {
+            // Helpers started together keep the order of their calls, whichever is written down first.
+            let asked = OffsetDateTime::now_utc();
+            let in_order = (0i64..).map(|i| asked + time::Duration::microseconds(i));
+            let outcomes = futures_util::future::join_all(planned.iter().zip(in_order).map(
+                |((id, name, arguments, _, _, refused), asked)| {
                     let slots = &slots;
                     let offered = &offered;
                     let later = &calls[at + group..];
@@ -2872,13 +2918,14 @@ impl AgentLoop<'_> {
                             }
                             None => {
                                 let _slot = slots.acquire().await.ok();
-                                self.run_call(run, offered, id, name, (*arguments).clone(), later)
+                                self.run_call(run, offered, id, name, (*arguments).clone(), later, asked)
                                     .await
                             }
                         }
                     }
-                }))
-                .await;
+                },
+            ))
+            .await;
             let mut held = None;
             let mut parked = false;
             for ((id, name, _, mut action, verdict, _), outcome) in planned.into_iter().zip(outcomes) {
@@ -3001,6 +3048,7 @@ impl AgentLoop<'_> {
         Ok(CallResult::Parked)
     }
 
+    #[allow(clippy::too_many_arguments)]
     async fn run_call(
         &self,
         run: &Run,
@@ -3009,6 +3057,7 @@ impl AgentLoop<'_> {
         name: &str,
         args: Value,
         later: &[(String, String, Value)],
+        asked: OffsetDateTime,
     ) -> Result<CallResult, JobError> {
         let registered = self.registry.get(name).cloned();
         let title = registered.as_ref().map_or("Unknown action", |t| t.def().title);
@@ -3243,7 +3292,7 @@ impl AgentLoop<'_> {
 
         if def.name == DELEGATE {
             // A helper that stopped where it is leaves its step running: it goes on from there.
-            return match self.delegate(run, step.id, offered, &args).await? {
+            return match self.delegate(run, step.id, offered, &args, asked).await? {
                 Ok((status, summary, record)) => {
                     self.finish_call(run, step.id, status, &summary, record).await
                 }
@@ -3582,6 +3631,7 @@ impl AgentLoop<'_> {
         step: uuid::Uuid,
         parent_offered: &BTreeSet<String>,
         args: &Value,
+        asked: OffsetDateTime,
     ) -> Result<Result<(StepStatus, String, ToolResultRecord), Option<StopRule>>, JobError> {
         if run.depth >= MAX_DEPTH {
             return Ok(Ok((
@@ -3595,6 +3645,7 @@ impl AgentLoop<'_> {
             .and_then(Value::as_str)
             .unwrap_or_default()
             .to_string();
+        let goal = crate::helpers::goal(args.get("title").and_then(Value::as_str), &task);
         let requested: BTreeSet<String> = args
             .get("tools")
             .and_then(Value::as_array)
@@ -3623,7 +3674,7 @@ impl AgentLoop<'_> {
                 (child, false)
             }
             None => (
-                runs::create_child(self.db, self.scope, run, step)
+                runs::create_child(self.db, self.scope, run, step, goal.as_deref(), asked)
                     .await
                     .map_err(retry)?,
                 true,
@@ -3645,6 +3696,7 @@ impl AgentLoop<'_> {
         } else {
             self.base_context.clone()
         };
+        let own_stop = self.stop.of_helper();
         let mut helper = AgentLoop {
             db: self.db,
             scope: self.scope,
@@ -3668,7 +3720,7 @@ impl AgentLoop<'_> {
             embedder: self.embedder.clone(),
             envelope: self.envelope,
             cancel: self.cancel,
-            stop: self.stop,
+            stop: &own_stop,
             control_run: self.control_run,
             can_ask: false,
             waits: self.waits,
@@ -3689,7 +3741,16 @@ impl AgentLoop<'_> {
         {
             own.store(p, Ordering::Relaxed);
         }
-        let end = Box::pin(helper.run(&child)).await?;
+        let end = tokio::select! {
+            end = Box::pin(helper.run(&child)) => end?,
+            // The person stopped this helper, and it did not end by itself in time.
+            () = own_stop.watch(self.db, self.scope, child.id) => {
+                let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
+                steps::close_stopped(&mut tx, self.scope, child.id).await.map_err(retry)?;
+                tx.commit().await.map_err(retry_db)?;
+                LoopEnd::Cancelled(String::new())
+            }
+        };
         let (status, outcome, record) = match end {
             LoopEnd::Held(rule) => return Ok(Err(rule)),
             LoopEnd::Answered(text) => (
@@ -3704,7 +3765,7 @@ impl AgentLoop<'_> {
             LoopEnd::Cancelled(_) => (
                 StepStatus::Cancelled,
                 Outcome::Cancelled,
-                error_record("The sub-task was stopped."),
+                error_record(HELPER_STOPPED),
             ),
             LoopEnd::Parked => (
                 StepStatus::Failed,
@@ -3759,7 +3820,7 @@ impl AgentLoop<'_> {
                 "The delegated sub-task did not complete.".into(),
                 error_record(match &child.error_message {
                     Some(m) => format!("The sub-task failed: {m}"),
-                    None => "The sub-task was stopped.".into(),
+                    None => HELPER_STOPPED.into(),
                 }),
             ),
         })
@@ -4037,6 +4098,7 @@ mod tests {
             let p = system_prompt(
                 &PromptContext {
                     display_name: "Ada Lovelace".into(),
+                    first_name: "Ada".into(),
                     locale: "fr".into(),
                     timezone: "Europe/Paris".into(),
                     history: Vec::new(),

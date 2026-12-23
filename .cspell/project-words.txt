@@ -488,6 +488,7 @@ sectiontitle
 securecode
 secureimap
 securesmtp
+Segoe
 serror
 serviceworker
 setcookie
@@ -794,3 +795,7 @@ checkip
 icanhazip
 sourcelist
 sourceparts
+firecrawl
+btrim
+noheader
+nounits

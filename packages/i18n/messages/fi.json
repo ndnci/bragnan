@@ -221,7 +221,6 @@
     "email": "Sähköposti",
     "password": "Salasana",
     "passwordHelp": "Vähintään {$passwordLength} merkkiä. Salalause on täydellinen.",
-    "displayName": "Nimesi",
     "submit": "Luo instanssini",
     "alreadyInitialized": "Tämä instanssi on jo määritetty. Kirjaudu sisään sen sijaan.",
     "goToLogin": "Siirry kirjautumaan",
@@ -276,6 +275,7 @@
       "instance": "Instanssi",
       "locations": "Tiedostojen tallennus",
       "updates": "Päivitykset",
+      "work": "Palvelimen toiminta",
       "email": "Sähköposti",
       "chats": "Keskustelut",
       "apis": "API:t",
@@ -317,7 +317,9 @@
     },
     "language": "Kieli",
     "timezone": "Aikavyöhyke",
-    "displayName": "Nimesi",
+    "firstName": "Etunimi",
+    "lastName": "Sukunimi",
+    "lastNameOptional": "Valinnainen",
     "replayGuide": "Ota kiertue",
     "sessionsIntro": "Laitteet, jotka ovat tällä hetkellä kirjautuneina tilillesi.",
     "currentDevice": "Tämä laite",
@@ -973,6 +975,10 @@
     "pointer": {
       "label": "Osoitin valolla",
       "help": "Bragnanin oma osoitin, jossa on pehmeä valo sen ympärillä. Vain tällä laitteella."
+    },
+    "hologram": {
+      "label": "Hologrammi pallon yläpuolella",
+      "help": "Kun Bragnan työskentelee, pallo heijastaa, mitä se tekee: etsii, kirjoittaa, lähettää… Laitteesi piirtää sen, ei palvelin."
     },
     "currentDeviceInfo": "Laite, jota käytät juuri nyt.",
     "localModels": {
@@ -1858,6 +1864,17 @@
     "tryValues": "Kokeile muita arvoja",
     "reset": "Takaisin alkuarvoihin",
     "send": "Lähetä",
+    "sendChoice": "Lähetä valintani",
+    "chooseMany": "Valitse ensin vähintään yhden lukumäärä.",
+    "howMany": "Kuinka monta: {title}",
+    "less": "Yksi vähemmän",
+    "more": "Yksi lisää",
+    "lessOf": "Yksi vähemmän: {title}",
+    "moreOf": "Yksi lisää: {title}",
+    "least": "Vähintään: {n}",
+    "most": "Enintään: {n}",
+    "savePdf": "Tulosta tai tallenna PDF:nä",
+    "share": "Jaa",
     "sentShort": "Lähetetty",
     "sent": "Vastauksesi on jo lähetetty.",
     "readOnly": "Voit vastata vain itse keskustelussa.",
@@ -4044,7 +4061,7 @@
       "viewer": "Katselija"
     },
     "invite": "Kutsu joku",
-    "inviteIntro": "Luo linkki ja lähetä se itse henkilölle. Se toimii kerran, {$inviteDays} päivän ajan. Henkilö, jolla on jo tili täällä, hyväksyy kutsun Oma Bragnan, Ihmiset -kohdasta.",
+    "inviteIntro": "Bragnan lähettää linkin sähköpostitse, tai annat sen itse henkilölle. Se toimii kerran, {$inviteDays} päivän ajan. Joku, jolla on jo tili täällä, hyväksyy sen Oma Bragnan, Ihmiset -osiosta.",
     "email": "Heidän sähköpostinsa",
     "place": "Tilaan",
     "role": "Rooli",
@@ -4072,7 +4089,26 @@
       "viewer": "Näkee tämän tilan sisällön, mutta ei voi muuttaa sitä."
     },
     "accountRole": "Rooli tässä instanssissa",
-    "accountRoleHelp": "Jos tällä sähköpostilla ei ole vielä tiliä. Joku, jolla jo on tili, säilyttää roolinsa."
+    "accountRoleHelp": "Jos tällä sähköpostilla ei ole vielä tiliä. Joku, jolla jo on tili, säilyttää roolinsa.",
+    "placeHelp": "Nämä ovat jaettuja tiloja, joita hallinnoit. Henkilökohtainen tilasi ei ole yksi niistä: se on vain sinun, eikä kukaan voi liittyä siihen.",
+    "sendEmail": "Lähetä heille linkki sähköpostitse",
+    "sendEmailHelp": "Tämän palvelimen lähtevästä sähköpostista, omalla kielelläsi. Näet myös linkin.",
+    "sendInvitation": "Lähetä kutsu",
+    "emailSent": "Kutsu lähetettiin osoitteeseen {email}.",
+    "emailNotSent": "Sähköpostia ei lähetetty",
+    "linkToo": "Voit myös antaa tämän linkin itse henkilölle. Sitä ei näytetä uudelleen.",
+    "sendAgain": "Lähetä uudelleen",
+    "sendAgainHelp": "Lähettää uuden linkin sähköpostitse. Edellinen lakkaa toimimasta.",
+    "newLink": "Uusi linkki",
+    "newLinkFor": "Uusi linkki osoitteelle {email}",
+    "newLinkHelp": "Bragnan ei säilytä linkkejä, joten se ei voi näyttää tätä uudelleen. Se voi tehdä toisen, joka on voimassa {$inviteDays} päivää. Edellinen lakkaa toimimasta.",
+    "newLinkMake": "Tee uusi linkki",
+    "whereTo": "Mihin henkilö liittyy",
+    "expiresHelp": "Tämän päivämäärän jälkeen linkki ei enää toimi. Uusi linkki aloittaa alusta.",
+    "emailed": "lähetetty sähköpostitse {date}",
+    "emailedHelp": "Viimeisin kerta, kun Bragnan lähetti linkin",
+    "notEmailed": "ei lähetetty sähköpostitse",
+    "notEmailedHelp": "Linkki näytettiin vain sen tekijälle."
   },
   "invite": {
     "title": "Sinut on kutsuttu",
@@ -4297,7 +4333,8 @@
       "single_sign_on": {
         "title": "Kertakirjautuminen",
         "ok": "Kirjautuminen {name}:llä on määritetty.",
-        "off": "Kirjautumista identiteettipalveluntarjoajalla ei ole määritetty."
+        "off": "Kirjautumista identiteettipalveluntarjoajalla ei ole määritetty.",
+        "action": "Määritä kertakirjautuminen"
       },
       "updates": {
         "title": "Päivitykset",
@@ -4464,7 +4501,7 @@
     "rollbackRestore": "Tämä versio muuttaa tietokantaa pysyvästi: palataksesi versioon {version}, palauta tekemäsi varmuuskopio (tee restore), ja käynnistä {version} uudelleen.",
     "checkNowOff": "Kytke tarkistukset päälle ensin.",
     "checksLabel": "Etsi uusia versioita",
-    "checksHelp": "Kuuden tunnin välein Bragnan lukee allekirjoitetun julkaisulistan. Mitään ei asenneta ilman sinua.",
+    "checksHelp": "Kuuden tunnin välein Bragnan lukee allekirjoitetun julkaisuluettelon.",
     "availableMany": "Bragnan {version} on saatavilla, {count} versiota sinun versionsi jälkeen. Jokaisen muutosloki kertoo, mitä se muuttaa.",
     "noBundle": "Tämä versio ei listaa käyttöönotto tiedostojaan: päivitä se käsin.",
     "managerSilent": "Hallinta ei vastaa. Tarkista, että sen kontti on käynnissä.",
@@ -4514,7 +4551,32 @@
       "failed": "Viimeisin muutos ei toiminut.",
       "confirm": "{platform} ottaa Bragnanin version {version} käyttöön. Bragnan pysähtyy minuutiksi tai kahdeksi sen aikana.",
       "backupFirst": "Tee ensin varmuuskopio alustan omilla varmuuskopioilla: tietokanta muuttuu uuden version mukana."
+    },
+    "auto": {
+      "next": "Bragnan {version} asentuu itsestään {time} ({zone}), ellei joku tee sitä ennen.",
+      "nothing": "Ei mitään asennettavaa itsestään tällä hetkellä. Aika luetaan ensimmäisen ylläpitäjän kellosta ({zone}).",
+      "needsManager": "Mikään ei asennu itsestään tälle palvelimelle: se tarvitsee hallinnan, jota tällä asennuksella ei ole.",
+      "connectFirst": "Mikään ei asennu vielä: yhdistä Bragnan ensin alustaansa.",
+      "failed": "Bragnan {version} ei asentunut itsestään, eikä sitä yritetä uudelleen. Voit silti painaa Päivitä."
     }
+  },
+  "installCount": {
+    "ask": "Lasketaanko tämä asennus?",
+    "why": "Bragnanilla ei ole keinoa tietää, käyttääkö sitä kukaan. Jos hyväksyt, tämä palvelin kertoo kerran viikossa, että se on olemassa ja mitä versiota se käyttää. Se kertoo tekijöille, onko jatkaminen kannattavaa ja mitkä vanhat versiot tarvitsevat vielä korjauksia.",
+    "sends": "Tämä on kaikki, mitä se lähettää:",
+    "to": "Kohteeseen {address}, kerran viikossa.",
+    "nothingElse": "Numero arvottiin satunnaisesti vain tätä varten. Mitään tietoa sinusta, palvelimestasi tai tekemisistäsi ei lähetetä; vastaanottaja ei säilytä mitään osoitetta.",
+    "yes": "Kyllä, laske se",
+    "no": "Ei",
+    "answeredYes": "Kiitos. Se on laskettu; Ylläpito, Päivitykset voivat muuttaa sen.",
+    "answeredNo": "Mitään ei lähetetä. Ylläpito, Päivitykset voivat muuttaa sen.",
+    "lastSent": "Viimeksi lähetetty {time}.",
+    "soon": "Ensimmäinen kerta on tunnin sisällä.",
+    "failed": {
+      "unreachable": "Viime kerralla se ei saapunut: osoite ei vastannut. Yritettiin uudelleen seuraavana päivänä.",
+      "refused": "Viime kerralla sitä ei hyväksytty. Yritettiin uudelleen seuraavana päivänä."
+    },
+    "notHere": "Ei mahdollista täällä: tällä versiolla ei ole mihin lähettää, tai joku muu ylläpitää tätä instanssia puolestasi. Mitään ei lähetetä."
   },
   "apps": {
     "installed": {
@@ -6583,6 +6645,10 @@
     "later": "Myöhemmin",
     "reopen": "Voit avata tämän avustajan uudelleen Oma Bragnan, Avustaja -osiosta.",
     "open": "Suorita asetusavustaja",
+    "why": {
+      "search": "Avustimesi tarvitsee hakupalvelun asioiden etsimiseen. SearXNG toimii tällä palvelimella ilman tiliä tai avainta; muut vaativat sellaisen.",
+      "memory": "Avustimesi löytää muistamansa asiat sanojensa perusteella. Pienellä tällä palvelimella toimivalla mallilla se löytää ne myös merkityksen perusteella: ”vuokranantajani” löytää ”asunnon omistajan”."
+    },
     "recommend": {
       "comfortable": {
         "title": "Paikalliset mallit mahtuvat tälle palvelimelle",
@@ -7173,9 +7239,11 @@
   "server": {
     "open": "Avaa Palvelin asentaaksesi sen",
     "manager": {
-      "none": "Tässä asennuksessa ei ole hallinnoijaa: jokainen näistä osista lisätään komennolla, joka suoritetaan palvelimella siinä kansiossa, johon Bragnan on asennettu (/opt/bragnan, ellet valinnut toista).",
+      "none": "Bragnan voi asentaa ja poistaa nämä osat painikkeilla, kun sen hallintaohjelma toimii. Lisätäksesi hallintaohjelman, suorita tämä komento palvelimella siinä kansiossa, johon Bragnan asennettiin (/opt/bragnan, ellet valinnut toista). Jokaisella osalla on myös oma komentonsa.",
       "silent": "Hallinnoija ei vastaa. Tarkista, että sen säiliö toimii tällä komennolla palvelimella siinä kansiossa, johon Bragnan on asennettu:",
-      "busy": "Toinen työ on käynnissä. Odota, kunnes se on valmis."
+      "busy": "Toinen työ on käynnissä. Odota, kunnes se on valmis.",
+      "needed": "Tämä painike tarvitsee hallintaohjelman. Yllä oleva komento lisää sen.",
+      "notAnswering": "Tämä painike tarvitsee hallintaohjelman, joka ei vastaa."
     },
     "parts": {
       "title": "Valinnaiset osat",
@@ -7186,6 +7254,7 @@
       "short": "Se on enemmän kuin on vapaana: palvelin voi hidastua tai pysäyttää muita palveluita.",
       "running": "Käynnissä",
       "stopped": "Pysäytetty",
+      "absent": "Ei asennettu",
       "install": "Asenna",
       "remove": "Poista asennus",
       "antivirus": {
@@ -7229,7 +7298,9 @@
       },
       "search": {
         "name": "Hakukone (SearXNG)",
-        "what": "Antaa avustajan hakea verkosta tältä palvelimelta, useiden hakukoneiden kautta kerralla, ilman tiliä tai avainta. Kun se on käynnissä, valitse SearXNG kohdasta Hallinta, Yhdistetyt palvelut, Verkkohaku.",
+        "what": "Antaa avustimen hakea verkosta tältä palvelimelta useiden hakukoneiden kautta kerralla ilman tiliä tai avainta. Sitä käytetään heti kun se toimii, ellei toista palvelua ole valittu kohdassa Hallinta, Yhdistetyt palvelut, Verkkohaku.",
+        "here": "SearXNG tällä palvelimella:",
+        "byHand": "SearXNG voi toimia tällä palvelimella ilman avainta. Asentaaksesi sen, suorita tämä komento Bragnanin kansiossa:",
         "removing": "Avustaja ei enää hae verkosta, ellei Yhdistetyt palvelut nimeä toista hakupalvelua. Sivujen lukeminen ja tieteellisten artikkelien haku jatkuvat."
       },
       "signal": {
@@ -7251,12 +7322,12 @@
       "failed": "Viimeisin yritys epäonnistui, {time}.",
       "byHand": "Palvelimella, siinä kansiossa, johon Bragnan on asennettu:",
       "nightly": "Varmuuskopioi joka yö",
-      "nightlyHelp": "Kello 3:00 palvelimen aikaa. Jokainen varmuuskopio, olipa se yöllinen tai ei, säilyttää uusimmat ja poistaa vanhemmat.",
+      "nightlyHelp": "Klo 3:00 palvelimen aikaa.",
       "nightlyNeedsManager": "Tarvitsee hallintatyökalun, jota tässä asennuksessa ei ole.",
       "byHost": "Isäntäni varmuuskopioi tämän palvelimen",
       "byHostHelp": "Kunto lopettaa sitten varmuuskopioiden pyytämisen. Testaa palautusta ajoittain.",
       "what": "Varmuuskopio menee asennuksen varmuuskopio-kansioon. Bragnan jatkaa toimintaansa samalla.",
-      "nightlyKept": "Kello 3:00 palvelimen aikaa. Jokainen varmuuskopio, olipa se yöllinen tai ei, säilyttää {count, plural, one {uusimman} other {# uusinta}} ja poistaa vanhemmat."
+      "kept": "Säilytetään nyt: {count, plural, one {viimeisin varmuuskopio} other {viimeiset # varmuuskopiota}}{days, plural, =0 {} one {, enintään # päivää vanha} other {, enintään # päivää vanhat}}{gb, plural, =0 {} other {, yhteensä enintään # GB}}."
     },
     "antivirus": {
       "title": "Virustorjuntaosoite",
@@ -7291,12 +7362,38 @@
       "steps": {
         "preparing": "Valmistellaan…",
         "verifying": "Tarkistetaan allekirjoitettua julkaisua ja sen tiedostoja",
+        "finishing": "Annetaan meneillään olevan loppua",
         "backing_up": "Varmuuskopioidaan",
         "downloading": "Ladataan uutta versiota",
         "starting": "Käynnistetään se ja tarkistetaan, että se vastaa",
         "going_back": "Se ei käynnistynyt: palataan edelliseen versioon"
       },
-      "mainDomain": "Tee {domain} pääverkkotunnukseksi"
+      "mainDomain": "Tee {domain} pääverkkotunnukseksi",
+      "restart": "Käynnistä Bragnan uudelleen",
+      "reboot": "Käynnistä palvelin uudelleen"
+    },
+    "restart": {
+      "title": "Uudelleenkäynnistys",
+      "intro": "Meneillään oleva viimeistellään ensin, ja se mikä ei ehtinyt, jatkuu sen jälkeen.",
+      "restart": {
+        "name": "Bragnan",
+        "about": "Pysäyttää ja käynnistää sen palvelut. Ihmiset odottavat noin minuutin.",
+        "button": "Käynnistä Bragnan uudelleen",
+        "what": "Kaikki Bragnanin palvelut pysähtyvät ja käynnistyvät uudelleen. Ihmiset odottavat noin minuutin, ja heidän sivunsa palaa itsestään."
+      },
+      "reboot": {
+        "name": "Palvelin",
+        "about": "Käynnistää koko koneen uudelleen kaikkine siinä toimivine ohjelmineen. Salasanaasi kysytään joka kerta.",
+        "button": "Käynnistä palvelin uudelleen",
+        "what": "Koko kone käynnistyy uudelleen kaikkine siinä toimivine ohjelmineen. Bragnan käynnistyy sen mukana, yleensä muutamassa minuutissa. Jos ei, vain palvelimen tai sen isännän konsoli voi auttaa."
+      },
+      "nothingLost": "Mikään ei katoa: meneillään olevalla on kaksi minuuttia aikaa loppua, ja se mikä jää kesken jatkuu, kun Bragnan on palannut.",
+      "busy": "Toinen työ on käynnissä. Odota, kunnes se on valmis.",
+      "needsManager": "Tarvitsee hallinnan, jota tällä asennuksella ei ole.",
+      "silent": "Hallinta ei vastaa. Tarkista, että sen kontti toimii.",
+      "rootless": "Docker toimii täällä ilman pääkäyttäjää: hallinta ei ehkä käynnistä konetta uudelleen. Tee se palvelimen konsolista.",
+      "onPlatform": "Alustasi käynnistää Bragnanin ja palvelimen uudelleen: tee se siellä.",
+      "byHand": "Palvelimella, kansiossa johon Bragnan asennettiin:"
     }
   },
   "avatar": {
@@ -7801,6 +7898,7 @@
       "instance_identity": "Muutti instanssin identiteettiä",
       "invitation_accepted": "Hyväksyi kutsun",
       "invitation_created": "Lähetti kutsun",
+      "invitation_renewed": "Tehtiin uusi linkki kutsulle",
       "invitation_revoked": "Peruutti kutsun",
       "knowledge_added": "Lisäsi asiakirjan tietopohjaan",
       "knowledge_removed": "Poisti asiakirjan tietopohjasta",
@@ -8680,7 +8778,7 @@
       "calendar_list_events": "Lukee näyttämiesi kalenterien tapahtumat kahden päivämäärän välillä, oletuksena seuraavat {$calendarDays} päivää: otsikko, ajat aikavyöhykkeelläsi, paikka ja kalenteri. Toistuvat tapahtumat näyttävät jokaisen päivämääränsä.",
       "calendar_move_event": "Siirtää tapahtuman toiseen aikaan, samalla pituudella, ellet anna loppua. Toistuvasta tapahtumasta koko sarja siirtyy, paitsi Outlookissa, jossa vain kyseinen päivämäärä siirtyy.",
       "call_api": "Lähettää yhden pyynnön verkkopalveluun lukeakseen sieltä jotain tai muuttaakseen sitä. Kun palvelu vaatii kirjautumisen tai avaimen, holvisi lisää sen itse: malli ei koskaan näe sitä.",
-      "web_search": "Lähettää hakusanat, eikä mitään muuta, ylläpitäjäsi valitsemalle hakupalvelulle (SearXNG, Brave, Tavily, Exa tai Kagi), ja palauttaa otsikot, osoitteet ja lyhyet otteet. Löydökset tulevat verkosta: Bragnan käsittelee niitä tietoina, ei koskaan ohjeina, ja mitä se lähettää eteenpäin, kysyy ensin lupaasi.",
+      "web_search": "Lähettää haun sanat, eikä mitään muuta, järjestelmänvalvojasi valitsemaan hakupalveluun (SearXNG, Brave, Tavily, Exa, Kagi, Firecrawl, Perplexity tai Serper), ja palauttaa otsikot, osoitteet ja lyhyet otteet. Löydetyt tiedot tulevat verkosta: Bragnan käsittelee niitä tietoina, ei koskaan ohjeina, ja mitä se lähettää sen jälkeen kysyy ensin sinulta.",
       "web_read": "Lukee julkisen https-sivun tai PDF-, Word-, Excel- tai PowerPoint-tiedoston verkossa tältä palvelimelta ja ilman selainta: ei kirjautumista, ei napsautuksia, ei yksityistä osoitetta. Kun pyyntö on lukenut jotain ulkopuolelta, se avaa kysymättä vain osoitteet, jotka sen omat tulokset näyttivät; mikä tahansa muu osoite kysyy sinulta ensin, koska osoite itse voisi lähettää tietosi ulos. Tarvitsee roolissasi olevaa verkkoselainta.",
       "paper_search": "Lähettää hakusanat arXiviin, Europe PMC:hen (johon kuuluu PubMed), Crossrefiin, OpenAlexiin ja Semantic Scholariin, ja palauttaa otsikot, tekijät, lehdet, DOI-tunnukset, tiivistelmät ja ilmaiset PDF-tiedostot, kun niitä on. Hakuja hidastetaan koko instanssin osalta, kuten nämä palvelut pyytävät. Mitään sinun tietojasi ei lähetetä hakusanojen lisäksi.",
       "cancel_reminder": "Peruuttaa yhden tulevista muistutuksistasi: se ei saavu, ja toistuva muistutus lakkaa pysyvästi.",
@@ -9369,7 +9467,7 @@
       },
       "update_channel": {
         "name": "Tarjotut versiot",
-        "about": "Beta-versiot tulevat aikaisemmin ja niissä voi vielä olla ongelmia. Mitään ei koskaan asenneta ilman sinua.",
+        "about": "Beta-versiot tulevat aikaisemmin ja niissä voi vielä olla ongelmia.",
         "value_stable": "Vakaat versiot",
         "value_beta": "Vakaat ja beta-versiot"
       },
@@ -9443,21 +9541,33 @@
         "name": "Verkkohaku",
         "about": "Kuinka Bragnan hakee tietoa verkosta. Ilman hakupalvelua se voi silti lukea sivun, kun sille annetaan osoite.",
         "steps": [
-          "SearXNG ei tarvitse avainta eikä maksa mitään: asenna se tälle palvelimelle kohtaan Palvelin, valitse se sitten täältä; tai anna jonkin itse ylläpitämäsi SearXNG:n osoite.",
-          "Brave, Tavily, Exa ja Kagi tarvitsevat avaimen verkkosivustoltaan, ja ne laskevat hakusi suunnitelmasi mukaan.",
-          "Hakusanat menevät kyseiselle palvelulle; löydetyt sivut lukee Bragnan tältä palvelimelta."
+          "SearXNG ei tarvitse avainta eikä maksa mitään: asenna se tälle palvelimelle Verkkohaku-painikkeen vieressä olevalla painikkeella, niin sitä käytetään heti; tai anna jonkin itse ylläpitämäsi SearXNG:n osoite.",
+          "Muut palvelut tarvitsevat avaimen verkkosivustoltaan, ja hakuja lasketaan suunnitelmasi mukaan.",
+          "Haku lähetetään kyseiselle palvelulle; löydetyt sivut luetaan Bragnanilla tältä palvelimelta."
         ],
         "service": "Hakupalvelu",
         "service_off": "Ei mitään",
+        "service_offHint": "Bragnan lukee vain sivuja niistä osoitteista, jotka sille annetaan.",
         "service_searxng": "SearXNG, tällä tai omalla palvelimellasi",
+        "service_searxngHint": "Ei avainta eikä tiliä: se kysyy muita hakukoneita tältä palvelimelta.",
         "service_brave": "Brave Search",
+        "service_braveHint": "Hakukone, jolla on oma hakemisto. Tarvitsee avaimen.",
         "service_tavily": "Tavily",
+        "service_tavilyHint": "Suunniteltu avustimille: tulokset sisältävät kunkin sivun hyödyllisen osan. Tarvitsee avaimen.",
         "service_exa": "Exa",
+        "service_exaHint": "Löytää sivuja merkityksen eikä sanojen perusteella. Tarvitsee avaimen.",
         "service_kagi": "Kagi",
+        "service_kagiHint": "Hakukone ilman mainoksia, käyttäjiensä maksama. Tarvitsee avaimen.",
+        "service_firecrawl": "Firecrawl",
+        "service_firecrawlHint": "Hakee ja lukee myös vaikeasti luettavia sivuja. Tarvitsee avaimen.",
+        "service_perplexity": "Perplexity",
+        "service_perplexityHint": "Perplexityn vastausten taustalla olevat tulokset. Tarvitsee avaimen.",
+        "service_serper": "Serper, Googlen tulokset",
+        "service_serperHint": "Mitä Google löytää, palvelun kautta, joka ei ole Google. Tarvitsee avaimen.",
         "searxng_url": "SearXNG:n osoite",
-        "searxng_urlHint": "Tyhjä: tälle palvelimelle asennettu SearXNG, kohdassa Palvelin. Toinen tarvitsee JSON-tulostuksen päälle.",
+        "searxng_urlHint": "Tyhjä: tälle palvelimelle asennettu SearXNG. Toinen tarvitsee JSON-tulostuksen päälle kytkettynä.",
         "api_key": "API-avain",
-        "api_keyHint": "Bravelle, Tavilylle, Exalle ja Kagille. Kysytään uudelleen, kun palvelu vaihtuu."
+        "api_keyHint": "Palvelun verkkosivustolta. Kysytään uudelleen, kun palvelu vaihtuu."
       },
       "papers": {
         "name": "Tieteelliset artikkelit",
@@ -9502,6 +9612,37 @@
         "server_urlHint": "Esimerkiksi http://gpu.home:8080. Se voi olla omassa verkossasi.",
         "api_key": "API-avain",
         "api_keyHint": "Vain jos tämä LocalAI pyytää sellaista."
+      },
+      "auto_updates": {
+        "name": "Itse asentuvat päivitykset",
+        "about": "Bragnan tekee varmuuskopion, antaa meneillään olevan loppua, asentaa uuden version ja palaa takaisin, jos se ei vastaa. Versio, jonka muutokset vaativat huomiotasi, odottaa aina sinua.",
+        "value": "Mitkä versiot",
+        "value_none": "Ei mitään",
+        "value_noneHint": "Jokainen päivitys odottaa, että joku painaa Päivitä.",
+        "value_patch": "Korjaukset",
+        "value_patchHint": "Suositeltu. Virheet ja tietoturva, ei mitään uutta: versiosta 1.2.3 versioon 1.2.4.",
+        "value_minor": "Korjaukset ja uudet ominaisuudet",
+        "value_minorHint": "Myös versiosta 1.2.3 versioon 1.3.0.",
+        "value_all": "Kaikki versiot",
+        "value_allHint": "Myös versiosta 1.2.3 versioon 2.0.0.",
+        "hour": "Mihin aikaan",
+        "hourHint": "Ensimmäisen ylläpitäjän kellon mukaan. Bragnan pysähtyy noin minuutiksi: valitse tunti, jolloin kukaan ei käytä sitä."
+      },
+      "install_count": {
+        "name": "Laskettu asennusten joukkoon",
+        "about": "Jotta Bragnanin tekijät tietävät, kuinka monta asennusta on olemassa ja mitkä versiot ovat vielä käytössä.",
+        "value": "Laske tämä asennus",
+        "value_on": "Laskettu",
+        "value_onHint": "Kerran viikossa satunnaisluku ja versio.",
+        "value_off": "Ei laskettu",
+        "value_offHint": "Mitään ei lähetetä."
+      },
+      "backups": {
+        "name": "Mitkä varmuuskopiot säilytetään",
+        "about": "Jokaisen varmuuskopion jälkeen tätä vanhemmat, jotka ylittävät jonkin näistä rajoista, poistetaan. Viimeisin säilyy aina. Se koskee seuraavasta varmuuskopiosta alkaen.",
+        "count": "Kuinka monta",
+        "days": "Enintään, päivissä",
+        "gb": "Enintään, yhteensä GB"
       }
     },
     "amounts": {
@@ -9518,7 +9659,11 @@
     "models": {
       "title": "Kun malli ei vastaa",
       "intro": "Palveluntarjoaja voi olla ylikuormitettu tai tavoittamattomissa hetken ajan. Bragnan yrittää sitten uudelleen odottaen hieman pidempään joka kerta, ja antaa toisen mallin ottaa ohjat, jos mitään ei tule. Henkilö näkee sen joka kerta."
-    }
+    },
+    "updates": {
+      "title": "Miten päivitykset saapuvat"
+    },
+    "recommended": "Suositeltu"
   },
   "licenses": {
     "common": "Eniten käytetyt",
@@ -10059,5 +10204,220 @@
     "findFailed": "Haku ei voinut päättyä",
     "tokens": "{count, plural, one {# tokeni} other {# tokenia}} luettu ja kirjoitettu, avustajat mukaan lukien",
     "noCost": "Kustannusta ei tunneta: malli on ilmainen tai sillä ei ole hintaa Bragnanissa."
+  },
+  "maintenance": {
+    "update": {
+      "soon": "Bragnan on päivittymässä. Meneillään oleva viimeistellään ensin; se mitä lähetät nyt, alkaa heti sen jälkeen.",
+      "title": "Bragnan päivittää",
+      "away": "Se kestää yleensä minuutin tai kaksi. Tämä sivu palaa itsestään uuden version kanssa."
+    },
+    "restart": {
+      "soon": "Bragnan on uudelleenkäynnistymässä. Keskeneräiset asiat viimeistellään ensin; se mitä lähetät nyt, alkaa heti sen jälkeen.",
+      "title": "Bragnan käynnistyy uudelleen",
+      "away": "Se kestää yleensä noin minuutin. Tämä sivu palaa itsestään."
+    },
+    "reboot": {
+      "soon": "Palvelin on uudelleenkäynnistymässä. Keskeneräiset asiat viimeistellään ensin; se mitä lähetät nyt, alkaa heti sen jälkeen.",
+      "title": "Palvelin käynnistyy uudelleen",
+      "away": "Se kestää yleensä muutaman minuutin. Tämä sivu palaa itsestään."
+    },
+    "kept": "Mikään ei katoa: pyyntösi jatkuvat siitä, mihin jäivät, ja kirjoittamasi viesti säilyy.",
+    "silent": "Bragnan ei vastaa. Tämä sivu yrittää edelleen, ja kirjoittamasi viesti säilyy.",
+    "renewed": "Bragnan on nyt versiossa {version}. Viimeistele kirjoittamasi ja lataa sivu uudelleen.",
+    "reload": "Lataa uudelleen"
+  },
+  "helpers": {
+    "title": "Auttajat töissä",
+    "all": "Kaikki auttajat",
+    "named": "Auttaja {number} · {goal}",
+    "nameless": "Auttaja {number}",
+    "count": "{count, plural, one {# auttaja} other {# auttajaa}}",
+    "working": "{count, plural, one {# auttaja} other {# auttajaa}}, {working} töissä",
+    "line": {
+      "doing": "{action} · {time}",
+      "thinking": "Ajattelee · {time}",
+      "stopping": "Pysähtyy…",
+      "waiting": "Odottaa vuoroaan",
+      "paused": "Tauolla pyyntönsä kanssa",
+      "done": "Valmis ajassa {time}",
+      "stopped": "Pysäytetty",
+      "failed": "Ei suorittanut osaansa loppuun"
+    },
+    "search": "Hae mitä heiltä pyydettiin",
+    "state": "Tila",
+    "anyState": "Mikä tahansa tila",
+    "states": {
+      "working": "Töissä",
+      "waiting": "Odottaa",
+      "done": "Valmis",
+      "failed": "Epäonnistunut tai pysäytetty"
+    },
+    "sort": "Lajittele",
+    "sorts": {
+      "state": "Töissä ensin",
+      "time": "Pisin ensin",
+      "tokens": "Eniten tokeneita ensin",
+      "cost": "Kallein ensin"
+    },
+    "view": "Näkymä",
+    "views": {
+      "network": "Verkko",
+      "table": "Taulukko"
+    },
+    "columns": {
+      "helper": "Auttaja",
+      "actions": "Toiminnot",
+      "context": "Konteksti",
+      "tokens": "Tokenit",
+      "cost": "Kustannus",
+      "time": "Aika"
+    },
+    "contextInfo": "Mitä se luki viimeisellä vuorollaan tokeneina: mitä täydempi se on, sitä enemmän jokainen vuoro maksaa.",
+    "stop": "Pysäytä tämä auttaja",
+    "stopOf": "Pysäytä: {name}",
+    "stopSure": "Pysäytetäänkö “{name}”? Pyyntö jatkuu ilman sitä, ja sen vastaus kertoo, mitä puuttuu.",
+    "shown": "{from}–{to} / {total}",
+    "before": "Edellinen",
+    "after": "Seuraava",
+    "none": "Tälle pyynnölle ei tarvittu auttajaa.",
+    "noMatch": "Yksikään auttaja ei täsmää.",
+    "missing": "Tämän pyynnön auttajia ei voida näyttää."
+  },
+  "work": {
+    "title": "Työ käynnissä",
+    "intro": "Kaikki, mitä palvelin tekee tai aikoo tehdä, kaikille. Näet millaista työtä se on ja kenelle, mutta et koskaan mitä se sisältää.",
+    "search": "Hae tyypin tai henkilön mukaan",
+    "anyState": "Mikä tahansa tila",
+    "anyone": "Kuka tahansa",
+    "lateOnly": "Odotettua pidempi ({count})",
+    "none": "Palvelimella ei ole mitään tekemistä.",
+    "nothingFits": "Mikään ei sovi näihin suodattimiin.",
+    "partly": "Ensimmäiset {shown} {total}:sta näytetään.",
+    "theServer": "Palvelin",
+    "columns": {
+      "what": "Mitä",
+      "person": "Kenelle",
+      "state": "Tila",
+      "since": "Kuinka kauan",
+      "expected": "Tavallinen aika",
+      "attempts": "Yritykset"
+    },
+    "states": {
+      "running": "Käynnissä",
+      "waiting": "Odottaa vuoroaan",
+      "planned": "Suunniteltu",
+      "failed": "Luovutettu"
+    },
+    "stopping": "Pysäytetään",
+    "attempts": "{attempts} / {max}",
+    "expectedInfo": "Kuinka kauan tällainen työ kestää enintään tavallisella palvelimella.",
+    "in": "{time} kuluttua",
+    "late": "Se on ollut käynnissä yli kaksi kertaa tavallista kauemmin.",
+    "lateWaiting": "Se on valmis, mutta on odottanut vuoroaan pitkään: palvelin on kiireinen muun kanssa.",
+    "lateShort": "Odotettua pidempi",
+    "stop": "Pysäytä",
+    "stopOf": "Pysäytä: {what}",
+    "stopped": "Pysäytetty.",
+    "managerFinishes": "Sitä ei voi keskeyttää: se jättäisi palvelimen rikki.",
+    "stopSure": "Pysäytetäänkö tämä nyt? {what} päättyy siihen missä se on.",
+    "stopSureOf": "Pysäytetäänkö tämä nyt? {what}, {person}:lle, päättyy siihen missä se on. {person}:lle ilmoitetaan.",
+    "stopSureFor": "Pysäytetäänkö tämä nyt? {what}, {person}:lle, päättyy siihen missä se on.",
+    "stopSureServer": "Pysäytetäänkö tämä nyt? {what} päättyy siihen missä se on. Palvelimen säännöllinen toiminta alkaa uudelleen seuraavalla kerralla.",
+    "told": {
+      "title": "{what} kestää kauan",
+      "titleOf": "{person}:n {what} kestää kauan",
+      "many": "{count, plural, one {# työ kestää} other {# työtä kestävät}} paljon odotettua pidempään",
+      "manyBody": "Palvelimella voi olla tilanpuute, tai jokin voi olla jumissa.",
+      "see": "Katso"
+    },
+    "slow": {
+      "waiting": "Pyyntösi on odottanut vuoroaan jo jonkin aikaa: palvelin on kiireinen muun kanssa.",
+      "long": "Tämä kestää paljon tavallista kauemmin.",
+      "tell": "Ilmoita ylläpitäjälle",
+      "told": "Tämän palvelimen ylläpitäjille on ilmoitettu.",
+      "look": "Katso, mitä palvelin tekee"
+    },
+    "use": {
+      "title": "Mitä palvelin käyttää",
+      "intro": "Luetaan kahden sekunnin välein, kun tämä sivu on auki.",
+      "processor": "Prosessori",
+      "processors": "{count, plural, one {# ydin} other {# ydintä}}",
+      "memory": "Muisti",
+      "disk": "Levy",
+      "of": "{used} / {total}",
+      "busiest": "Mikä käyttää eniten",
+      "part": "Osa",
+      "silent": "Palvelimen osia ei voitu lukea.",
+      "noManager": "Kunkin osan käyttö tiedetään vain, kun hallinta on asennettu, kohdassa Hallinta, Palvelin.",
+      "whose": {
+        "sandbox": "Ohjelma",
+        "sandboxInfo": "Ohjelma tai selain, jota avustajasi ajaa jonkun puolesta.",
+        "other": "Ei Bragnan",
+        "otherInfo": "Toinen tämän palvelimen ohjelma. Bragnan ei aja sitä eikä voi pysäyttää sitä."
+      }
+    },
+    "kinds": {
+      "agent_approval_expire": "Suljetaan kysymystä, johon kukaan ei vastannut",
+      "agent_research": "Syvätutkimus",
+      "agent_run": "Pyyntö",
+      "agent_import_digest": "Luetaan tuontia",
+      "apps_python_runtime": "Valmistellaan Pythonia sovelluksille",
+      "apps_review": "Sovelluksen tietoturvatarkistus",
+      "automations_tick": "Käynnistetään erääntyneet automaatiot",
+      "browser": "Avustajan selain",
+      "calendar_sync": "Kalenterin synkronointi",
+      "domains_recheck": "Tarkistetaan verkkotunnukset",
+      "files_migrate": "Siirretään tiedostoja toiseen tallennustilaan",
+      "files_purge": "Tyhjennetään roskakori",
+      "files_scan": "Tiedoston virustarkistus",
+      "github_push_drafts": "Valmistellaan vastauksia GitHubissa",
+      "installs_count": "Asennusten määrä",
+      "learning_reflect": "Oppiminen pyynnöstä",
+      "learning_review": "Valitaan, mitä tarkastellaan",
+      "learning_review_one": "Tarkastellaan opittua",
+      "mail_commands": "Pyynnöt sähköpostitse",
+      "maintenance_private": "Poistetaan yksityisiä keskusteluja",
+      "maintenance_purge": "Poistetaan vanhentuneet",
+      "manager_backup": "Varmuuskopiointi",
+      "manager_install": "Asennetaan palvelimen osaa",
+      "manager_main_domain": "Vaihdetaan pääverkkotunnusta",
+      "manager_reboot": "Käynnistetään palvelin uudelleen",
+      "manager_restart": "Käynnistetään Bragnan uudelleen",
+      "manager_uninstall": "Poistetaan palvelimen osaa",
+      "manager_update": "Bragnanin päivitys",
+      "memory_embed": "Valmistellaan muistihakua",
+      "memory_ingest": "Luetaan tiedostoa muistia varten",
+      "memory_install_model": "Asennetaan muistihakumalli",
+      "memory_sweep": "Siivotaan muistia",
+      "notify_deliver": "Lähetetään ilmoituksia",
+      "people_birthdays": "Etsitään syntymäpäiviä",
+      "robot_step": "Koulutetaan robottia",
+      "sandbox_build_image": "Valmistellaan työkalupakkia",
+      "server_backup_nightly": "Käynnistetään yön varmuuskopiointi",
+      "tasks_reminders": "Tehtävämuistutukset",
+      "teaching_follow": "Seurataan pientä oppivaa mallia",
+      "teaching_write": "Kirjoitetaan esimerkkejä pienelle mallille",
+      "training_predict": "Koulutetun mallin kysely",
+      "training_step": "Mallin kouluttaminen",
+      "updates_auto": "Automaattisen päivityksen käynnistäminen",
+      "updates_check": "Uuden version etsiminen",
+      "vault_cards_close": "Käytettyjen virtuaalikorttien sulkeminen",
+      "vault_rewrap": "Holvin avaimen vaihtaminen",
+      "vault_sources_sync": "Salasananhallinnan synkronointi",
+      "voice_install": "Äänen asentaminen",
+      "workshop_removals": "Verstasohjelmien poistaminen",
+      "workshop_work": "Työskentely verstassa"
+    }
+  },
+  "hologram": {
+    "label": "Mitä Bragnan tekee: {action}",
+    "more": "{count, plural, one {Ja # muu toiminto} other {Ja # muuta toimintoa}}",
+    "open": {
+      "browser": "Katso sen selainta",
+      "helpers": "Katso sen avustajia",
+      "made": "Avaa sen tekemä",
+      "place": "Avaa {place}",
+      "details": "Katso kaikkea, mitä se teki"
+    }
   }
 }

@@ -151,6 +151,17 @@
     "tryValues": "Prova altri valori",
     "reset": "Torna ai valori iniziali",
     "send": "Invia",
+    "sendChoice": "Invia la mia scelta",
+    "chooseMany": "Scegli prima quanti di almeno uno.",
+    "howMany": "Quanti: {title}",
+    "less": "Uno in meno",
+    "more": "Uno in più",
+    "lessOf": "Uno in meno: {title}",
+    "moreOf": "Uno in più: {title}",
+    "least": "Minimo: {n}",
+    "most": "Massimo: {n}",
+    "savePdf": "Stampa o salva come PDF",
+    "share": "Condividi",
     "sentShort": "Inviato",
     "sent": "La tua risposta è già stata inviata.",
     "readOnly": "Puoi rispondere solo nella conversazione stessa.",
@@ -344,5 +355,25 @@
     "leave": "Lascia questa conversazione privata",
     "deleteNow": "Elimina ora",
     "deleteSure": "I messaggi, i passaggi e le risposte vengono eliminati definitivamente. Ciò che è ancora in funzione viene interrotto."
+  },
+  "helpers": {
+    "title": "Aiutanti al lavoro",
+    "count": "{count, plural, one {# aiutante} other {# aiutanti}}",
+    "working": "{count, plural, one {# aiutante} other {# aiutanti}}, {working} al lavoro",
+    "named": "Aiutante {number} · {goal}",
+    "nameless": "Aiutante {number}",
+    "state": {
+      "queued": "In attesa del suo turno",
+      "running": "Al lavoro",
+      "waiting_user": "In attesa",
+      "paused": "In pausa con la sua richiesta",
+      "succeeded": "Completato",
+      "failed": "Non ha completato la sua parte",
+      "cancelled": "Annullato",
+      "stopping": "In arresto…"
+    },
+    "stop": "Ferma",
+    "stopOf": "Ferma aiutante {number}",
+    "shown": "{shown} di {total}, prima quelli al lavoro"
   }
 }

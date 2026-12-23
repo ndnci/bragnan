@@ -6,6 +6,23 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Hologram
+- **The sphere projects what it is doing.** While Bragnan works, a light rises from the sphere and shows it: searching,
+  reading, writing, sending, filling your calendar… With several actions at once, the others are behind.
+- **The real picture when there is one**: the page its browser is on, and the image it has just made.
+- Hover it to know what it is, click it to open the real place. Turn it off in **My Bragnan → Profile**, or ask Bragnan to.
+- Drawn by your device: it costs your server nothing, except a picture every two seconds while you watch its browser.
+
+### Answers
+- **Cards you can use.** Things to choose, buy or compare come with a small or a large picture, buttons, and how many of
+  each with **- 2 +**; the total and the rest of the answer follow at once, and **Send my choice** sends it back.
+- **A page to keep.** An invoice, a quote or a list is shown as a page that follows what you change, to print or save as PDF.
+- **Shown when it helps, without asking**: the assistant is told which situation calls for cards, a chart, steps or a map,
+  and which for none.
+- Pictures of web pages are fetched once by your server, checked and kept with the request: your browser never calls the site.
+- An answer stopped in the middle of a view no longer says "Drawing…" for ever, and the map of a request's steps in **Activity**
+  is no longer empty at times.
+
 ### Topics
 - **Each request finds its topic by itself.** Ask about your car after your holidays, and it goes to the topic of your car, or
   opens one, even with the card of your holidays open. The bubble says where it went, with a button to put it back.
@@ -23,6 +40,26 @@ its Conventional Commits.
   time, now up to three months. Older ones load as you go down.
 - On the phone, a search and the older requests are in the list. In the terminal: `bragnan requests topics`, `search` and `find`.
 
+### Helpers
+- **See the helpers of a request around the sphere**: a flame for each, which moves while it works and says what it does when you point
+  at it. Past twelve, they become one crown with their number.
+- **A window for all of them**, as a network or a table: what each was asked, its actions, context, tokens, cost and time.
+- **Stop one helper alone.** The request goes on without it, and its answer says what is missing.
+- In the terminal: `bragnan requests helpers`, and `--stop 3` for the third one.
+
+### Server activity
+- **What the server works on**, in Administration → Server activity: requests, jobs, browsers, updates and backups, for whom,
+  since when and how long that usually takes, with a button to stop each. What is in them is never shown.
+- **What uses the machine**: processor, memory, disk and graphics cards, with the containers that use the most.
+- **Told when something drags on.** Past twice the usual time, a notice in the corner offers to stop it or to look. Anyone
+  whose own request is that slow can tell the administrators from its bubble.
+- A stopped job always gives its place back, even when it no longer answers. In the terminal: `bragnan admin work`.
+
+### The count of installations
+- Bragnan now asks whether your installation may be counted: once a week, a random number made for this only and the version,
+  nothing else. **Nothing is sent until someone answers**, and an update never turns it on: Administration asks you once.
+- Administration → Updates shows exactly what is sent, where and when, and turns it off. The installer has `--no-count`.
+
 ### Private requests
 - **Ask privately, like in a private window of a browser.** The menu beside the send button has two more ways to send: with what
   Bragnan knows of you, or without anything about you. Nothing is remembered.
@@ -34,6 +71,35 @@ its Conventional Commits.
 - The Memory screen lists those that are still there. On the phone, the button is under the message; in the terminal, `--private`,
   `--private=blank` and `bragnan private`.
 - **Private mode**, in Memory, is now called **Remember nothing for now**: that is what it does, for the whole account. It now deletes the steps and the log of a request with its messages. The answer stayed in the log.
+
+### Your name
+- **First name and last name are apart.** Bragnan calls you by the first. Existing names are split at the first space, without losing
+  anything: correct yours in **My Bragnan → Profile** if needed. The last name is optional.
+
+### Updates
+- **Corrections install themselves at 3:00**, after a backup, where the Update button works. In **Administration → Updates**, choose
+  which versions and the time, or none. Instances that already exist are told a day before.
+- **Nothing under way is lost by an update or a restart.** What runs has time to finish, and the rest goes on afterwards
+  without having lost an attempt.
+- **Every page says what is going on**, waits, and comes back by itself on the new version. The message you were writing is kept.
+- **Restart Bragnan or the whole server** from **Administration → Server**.
+- **Backups are kept by number, age and total size**: choose the three in **Administration → Server**.
+
+### Search
+- **Three more services for searching the web**: Firecrawl, Perplexity and Serper, with your key.
+- **The search engine is there from the start**: an install without questions brings SearXNG, which needs no account. With questions, the
+  installer still asks. `--no-search` leaves it out.
+- **Search in memories by meaning can be chosen in the installer**, which downloads its model in the background.
+- **The first steps in the browser ask for both**, when the installer did not.
+- Install or remove the search engine where you choose the service, in **Administration → Connected services**.
+- **The science kits chosen in the installer are installed** when the first account is made in the browser. They were forgotten.
+
+### Invitations
+- **Bragnan sends the invitation by email**, when the server has an outgoing email. You still see the link, to give it yourself.
+- **Send again** and **New link**, beside each waiting invitation. A link could not be shown twice, so a lost one meant inviting the
+  person all over again.
+- Each waiting invitation says what the person joins, until when, and whether it was sent by email. The form says why your personal space is
+  not in the list, and takes you to a new shared space.
 
 ### Approvals
 - **Similar requests come together**: five pages to open make one card, to answer at once or one by one. They came one after the other,

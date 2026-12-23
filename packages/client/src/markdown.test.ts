@@ -41,6 +41,12 @@ describe("blocks", () => {
     expect(only("~~~~\n```\n~~~\n~~~~")).toEqual({ kind: "code", lang: "", text: "```\n~~~", closed: true });
   });
 
+  it("ends a block that was left open with a text that is finished", () => {
+    expect(parseMarkdown('```view:cards\n{"title":', { whole: true })).toEqual([
+      { kind: "code", lang: "view:cards", text: '{"title":', closed: true },
+    ]);
+  });
+
   it("nests lists, numbers them from where they start and ticks boxes", () => {
     const list = only("3. three\n   - [x] done\n   - [ ] left\n4. four\n\n   more about four");
     expect(list).toMatchObject({ kind: "list", ordered: true, start: 3 });

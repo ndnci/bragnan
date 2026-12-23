@@ -1949,6 +1949,34 @@
         }
       }
     },
+    "/api/v1/admin/install-count": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "operationId": "getInstallCount",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstallCount"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/kits": {
       "get": {
         "tags": [
@@ -3720,6 +3748,34 @@
         }
       }
     },
+    "/api/v1/admin/server/use": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "operationId": "getServerUse",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServerUse"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/admin/settings": {
       "get": {
         "tags": [
@@ -4692,6 +4748,99 @@
             }
           },
           "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/work": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "operationId": "listServerWork",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServerWorkList"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/work/{source}/{id}/stop": {
+      "post": {
+        "tags": [
+          "health"
+        ],
+        "operationId": "stopServerWork",
+        "parameters": [
+          {
+            "name": "source",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/WorkSource"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServerWorkList"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
             "content": {
               "application/json": {
                 "schema": {
@@ -13545,6 +13694,26 @@
         }
       }
     },
+    "/api/v1/instance/state": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "description": "The version that answers, and whether the server is about to restart.",
+        "operationId": "getInstanceState",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstanceState"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/invitations": {
       "get": {
         "tags": [
@@ -13748,6 +13917,83 @@
         "responses": {
           "204": {},
           "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/invitations/{id}/link": {
+      "post": {
+        "tags": [
+          "workspaces"
+        ],
+        "summary": "Another link for an invitation that waits. The link before it stops working.",
+        "operationId": "renewInvitation",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RenewInvitation"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NewInvitation"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
             "content": {
               "application/json": {
                 "schema": {
@@ -21118,6 +21364,15 @@
               "type": "string",
               "format": "uuid"
             }
+          },
+          {
+            "name": "glance",
+            "in": "query",
+            "description": "A picture every two seconds at most, and the browser is not kept open for it.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -21435,6 +21690,110 @@
         }
       }
     },
+    "/api/v1/runs/{id}/helpers": {
+      "get": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "The helpers of a request: what each was asked, what it does now, and what it used. One of them is\nstopped like a request (`cancelRun`); the request goes on without it.",
+        "operationId": "listHelpers",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/HelperState"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "description": "Words of what they were asked.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "description": "`state` (those at work first, the default), `cost`, `time` or `tokens`.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int64"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "1–200, default 60.",
+            "required": false,
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestHelpers"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/runs/{id}/limits": {
       "patch": {
         "tags": [
@@ -21560,6 +21919,60 @@
         }
       }
     },
+    "/api/v1/runs/{id}/picture": {
+      "get": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "A picture of a web page shown in the answer of a request: the server fetches it once and keeps it,\nthe caller's device never calls the site. Only an address a page or a search gave in the same\nconversation is fetched; any other is not found.",
+        "operationId": "getAnswerPicture",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "url",
+            "in": "query",
+            "description": "The address of the picture, exactly as the answer has it.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "format": "int32",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/runs/{id}/resume": {
       "post": {
         "tags": [
@@ -21629,6 +22042,46 @@
         "responses": {
           "204": {},
           "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/runs/{id}/slow": {
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "operationId": "reportSlowRun",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
             "content": {
               "application/json": {
                 "schema": {
@@ -27788,14 +28241,30 @@
         "type": "object",
         "required": [
           "token",
-          "display_name",
           "password",
           "locale",
           "timezone"
         ],
         "properties": {
           "display_name": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The whole name, from a client that does not know the two others: its first word is the first name."
+          },
+          "first_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Required, unless `display_name` is sent."
+          },
+          "last_name": {
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "locale": {
             "type": "string"
@@ -31685,6 +32154,47 @@
           }
         }
       },
+      "AutomaticUpdates": {
+        "type": "object",
+        "description": "What installs itself.",
+        "required": [
+          "time_zone"
+        ],
+        "properties": {
+          "at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What would install a version: `manager`, `platform` (connected), or nothing here."
+          },
+          "failed": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The one that did not work here, and is not tried again by itself."
+          },
+          "time_zone": {
+            "type": "string",
+            "description": "The clock the hour is read on (IANA name): the first administrator's."
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The version that installs itself at `at`, among those found."
+          }
+        }
+      },
       "Automation": {
         "type": "object",
         "required": [
@@ -32659,15 +33169,31 @@
         "required": [
           "token",
           "email",
-          "password",
-          "display_name"
+          "password"
         ],
         "properties": {
           "display_name": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The whole name, from a client that does not know the two others: its first word is the first name."
           },
           "email": {
             "type": "string"
+          },
+          "first_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Required, unless `display_name` is sent."
+          },
+          "last_name": {
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "locale": {
             "type": "string"
@@ -35029,6 +35555,10 @@
               "null"
             ],
             "description": "`admin`, `member` (default) or `viewer`."
+          },
+          "send_email": {
+            "type": "boolean",
+            "description": "Also send the link to the person, from the instance's outgoing email."
           },
           "workspace_id": {
             "type": [
@@ -38075,6 +38605,58 @@
           "ok"
         ]
       },
+      "HelperState": {
+        "type": "string",
+        "description": "Where a helper stands, as people group them.",
+        "enum": [
+          "working",
+          "waiting",
+          "done",
+          "failed"
+        ]
+      },
+      "HelperTotals": {
+        "type": "object",
+        "required": [
+          "all",
+          "working",
+          "waiting",
+          "done",
+          "failed",
+          "tokens",
+          "cost_micros"
+        ],
+        "properties": {
+          "all": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "cost_micros": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "done": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "failed": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "tokens": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "waiting": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "working": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
       "Hit": {
         "type": "object",
         "required": [
@@ -38228,6 +38810,63 @@
             "description": "The permission list the person saw and accepted."
           },
           "checksum": {
+            "type": "string"
+          }
+        }
+      },
+      "InstallCount": {
+        "type": "object",
+        "required": [
+          "sends"
+        ],
+        "properties": {
+          "address": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Where it goes. Null when this instance cannot be counted: a build of one's own, a demo, or one\nthat a hosting service runs."
+          },
+          "failed": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the last try did not arrive: `unreachable` or `refused`."
+          },
+          "on": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "What an administrator answered; null as long as nobody did, and nothing is sent then."
+          },
+          "sends": {
+            "$ref": "#/components/schemas/InstallCountSent"
+          },
+          "sent_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "InstallCountSent": {
+        "type": "object",
+        "description": "What leaves, and nothing else.",
+        "required": [
+          "id",
+          "version"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Drawn at random for this only; another one is drawn when an administrator says no."
+          },
+          "version": {
             "type": "string"
           }
         }
@@ -38535,6 +39174,26 @@
           }
         }
       },
+      "InstanceMaintenance": {
+        "type": "object",
+        "description": "The server is about to stop: what is under way finishes, and nothing else starts.",
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "description": "`update`, `restart` (Bragnan) or `reboot` (the server itself)."
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The version that comes, for an update."
+          }
+        }
+      },
       "InstanceSetting": {
         "type": "object",
         "description": "What is set together: a service, or one limit.",
@@ -38801,6 +39460,28 @@
           "models"
         ]
       },
+      "InstanceState": {
+        "type": "object",
+        "description": "What every screen follows: the version that answers, and what is about to stop it.",
+        "required": [
+          "version"
+        ],
+        "properties": {
+          "maintenance": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/InstanceMaintenance"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      },
       "Invitation": {
         "type": "object",
         "required": [
@@ -38825,6 +39506,14 @@
           },
           "email": {
             "type": "string"
+          },
+          "emailed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "When its link was last sent by email."
           },
           "expires_at": {
             "type": "string",
@@ -38856,6 +39545,25 @@
               "string",
               "null"
             ]
+          }
+        }
+      },
+      "InvitationEmail": {
+        "type": "object",
+        "required": [
+          "sent"
+        ],
+        "properties": {
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why not: `unavailable` (the instance cannot send email), `auth_failed`, `unreachable`,\n`tls`, `rejected`, `not_allowed`…"
+          },
+          "sent": {
+            "type": "boolean",
+            "description": "The mail server took the message."
           }
         }
       },
@@ -40303,6 +41011,65 @@
               "null"
             ],
             "description": "Bearer token, only for non-web clients. Web clients receive HttpOnly cookies instead."
+          }
+        }
+      },
+      "MachineUse": {
+        "type": "object",
+        "required": [
+          "cpu_percent",
+          "processors",
+          "memory_bytes",
+          "memory_total_bytes",
+          "disk_bytes",
+          "disk_total_bytes",
+          "gpus",
+          "parts"
+        ],
+        "properties": {
+          "cpu_percent": {
+            "type": "number",
+            "format": "float",
+            "description": "Of all the processors, 0 to 100."
+          },
+          "disk_bytes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "disk_total_bytes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "gpus": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServerGpuUse"
+            },
+            "description": "The graphics cards a container of the install was given; empty without one."
+          },
+          "memory_bytes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "memory_total_bytes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServerPartUse"
+            },
+            "description": "The containers, the busiest first; empty when nobody reads them."
+          },
+          "processors": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
           }
         }
       },
@@ -42145,6 +42912,17 @@
           "link"
         ],
         "properties": {
+          "email": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/InvitationEmail",
+                "description": "What became of the email, when one was asked for. The link works whether it left or not."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "invitation": {
             "$ref": "#/components/schemas/Invitation"
           },
@@ -44223,6 +45001,7 @@
           "cards_open",
           "cards_hours",
           "cards_private",
+          "hologram",
           "learning",
           "topics"
         ],
@@ -44239,6 +45018,10 @@
           "cards_private": {
             "type": "boolean",
             "description": "Private conversations have a card too, until they are deleted. Administrators can hide them for\neverybody (`GET /private-requests` says so)."
+          },
+          "hologram": {
+            "type": "boolean",
+            "description": "The sphere projects what the assistant is doing, above it."
           },
           "learning": {
             "type": "string",
@@ -46059,6 +46842,15 @@
           }
         }
       },
+      "RenewInvitation": {
+        "type": "object",
+        "properties": {
+          "send_email": {
+            "type": "boolean",
+            "description": "Also send the new link to the person, from the instance's outgoing email."
+          }
+        }
+      },
       "RequestCard": {
         "type": "object",
         "description": "A topic with a request worth keeping in sight.",
@@ -46184,6 +46976,131 @@
               "string",
               "null"
             ]
+          }
+        }
+      },
+      "RequestHelper": {
+        "type": "object",
+        "required": [
+          "id",
+          "number",
+          "status",
+          "cancel_requested",
+          "actions",
+          "tokens",
+          "cost_micros",
+          "context_tokens",
+          "elapsed_ms",
+          "created_at"
+        ],
+        "properties": {
+          "actions": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Actions so far: tools, not the turns of the model."
+          },
+          "cancel_requested": {
+            "type": "boolean"
+          },
+          "context_tokens": {
+            "type": "integer",
+            "format": "int64",
+            "description": "What it read at its latest turn: how full its context is."
+          },
+          "cost_micros": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "doing": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Its latest action, redacted for display."
+          },
+          "elapsed_ms": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Since it started, until it ended, in milliseconds."
+          },
+          "error_message": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "finished_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "goal": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What it was asked, in a few words; nothing for one started before this was kept."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "number": {
+            "type": "integer",
+            "format": "int64",
+            "description": "From 1, in the order they were started."
+          },
+          "status": {
+            "type": "string",
+            "description": "`queued`, `running`, `waiting_user`, `paused`, `succeeded`, `failed` or `cancelled`."
+          },
+          "tokens": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "tool": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The tool of its latest action, while it works."
+          }
+        }
+      },
+      "RequestHelpers": {
+        "type": "object",
+        "required": [
+          "totals",
+          "found",
+          "helpers"
+        ],
+        "properties": {
+          "found": {
+            "type": "integer",
+            "format": "int64",
+            "description": "How many fit what is asked for."
+          },
+          "helpers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RequestHelper"
+            }
+          },
+          "totals": {
+            "$ref": "#/components/schemas/HelperTotals",
+            "description": "Of every helper of the request, whatever is asked for."
           }
         }
       },
@@ -47693,6 +48610,36 @@
                 ]
               }
             }
+          },
+          {
+            "type": "object",
+            "description": "Stops and starts every service of the install, once what is under way has finished.",
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "restart"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "description": "Restarts the machine itself. Docker starts Bragnan again with it.",
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "reboot"
+                ]
+              }
+            }
           }
         ],
         "description": "Everything the manager can do."
@@ -47728,6 +48675,34 @@
           "running": {
             "type": "boolean",
             "description": "Its container runs (and is healthy, when it says so)."
+          }
+        }
+      },
+      "ServerGpuUse": {
+        "type": "object",
+        "required": [
+          "name",
+          "percent",
+          "memory_bytes",
+          "memory_total_bytes"
+        ],
+        "properties": {
+          "memory_bytes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "memory_total_bytes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "name": {
+            "type": "string"
+          },
+          "percent": {
+            "type": "number",
+            "format": "float"
           }
         }
       },
@@ -47847,11 +48822,50 @@
         "enum": [
           "preparing",
           "verifying",
+          "finishing",
           "backing_up",
           "downloading",
           "starting",
           "going_back"
         ]
+      },
+      "ServerPartOf": {
+        "type": "string",
+        "enum": [
+          "bragnan",
+          "sandbox",
+          "other"
+        ]
+      },
+      "ServerPartUse": {
+        "type": "object",
+        "description": "One container.",
+        "required": [
+          "name",
+          "of",
+          "cpu_percent",
+          "memory_bytes"
+        ],
+        "properties": {
+          "cpu_percent": {
+            "type": "number",
+            "format": "float",
+            "description": "Of the whole machine, 0 to 100."
+          },
+          "memory_bytes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "name": {
+            "type": "string",
+            "description": "The service of the install (`api`, `worker`…), else the container's name."
+          },
+          "of": {
+            "$ref": "#/components/schemas/ServerPartOf",
+            "description": "`bragnan`, `sandbox` (a program or a browser of the assistant) or `other` (not Bragnan's)."
+          }
+        }
       },
       "ServerStatus": {
         "type": "object",
@@ -47877,6 +48891,21 @@
             "format": "int32",
             "description": "How many backups are kept (`BACKUP_KEEP`); unknown from managers older than this field.",
             "minimum": 0
+          },
+          "backups_kept_days": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The oldest backups kept, in days, and their total size, in GB; 0 for no limit.",
+            "minimum": 0
+          },
+          "backups_kept_gb": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "can_reboot": {
+            "type": "boolean",
+            "description": "The manager can restart the machine: not where Docker runs without root. Older managers\ncannot either."
           },
           "components": {
             "type": "array",
@@ -47926,6 +48955,135 @@
           "tls": {
             "type": "boolean",
             "description": "Caddy is in front (the `tls` profile): it gets certificates for the verified domains by\nitself (ADR-0075). Absent from managers older than this field."
+          }
+        }
+      },
+      "ServerUse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/MachineUse"
+          },
+          {
+            "type": "object",
+            "required": [
+              "by_manager"
+            ],
+            "properties": {
+              "by_manager": {
+                "type": "boolean",
+                "description": "Read by the manager, which also sees each container; else only the machine is known."
+              }
+            }
+          }
+        ],
+        "description": "What the machine uses now."
+      },
+      "ServerWork": {
+        "type": "object",
+        "required": [
+          "source",
+          "id",
+          "kind",
+          "state",
+          "stopping",
+          "since",
+          "late",
+          "attempts",
+          "max_attempts",
+          "can_stop"
+        ],
+        "properties": {
+          "attempts": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "can_stop": {
+            "type": "boolean"
+          },
+          "expected_secs": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "How long it usually takes at most, in seconds.",
+            "minimum": 0
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "description": "What kind of work (`contracts/server-work.json`)."
+          },
+          "late": {
+            "type": "boolean",
+            "description": "Longer than expected: twice the usual, or ready for ten minutes without a place to run."
+          },
+          "max_attempts": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "person": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "person_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Whose, when it is somebody's."
+          },
+          "since": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Since it is in that state; for what is planned, when it starts."
+          },
+          "source": {
+            "$ref": "#/components/schemas/WorkSource"
+          },
+          "state": {
+            "$ref": "#/components/schemas/WorkState"
+          },
+          "stopping": {
+            "type": "boolean",
+            "description": "Asked to stop, and ending."
+          }
+        }
+      },
+      "ServerWorkList": {
+        "type": "object",
+        "required": [
+          "work",
+          "total",
+          "running",
+          "late"
+        ],
+        "properties": {
+          "late": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "running": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64",
+            "description": "How many there are, listed or not."
+          },
+          "work": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServerWork"
+            },
+            "description": "What runs first, then what waits, the longest on top."
           }
         }
       },
@@ -51415,7 +52573,21 @@
             "type": [
               "string",
               "null"
+            ],
+            "description": "The whole name, from a client that does not know the two others: its first word is the first name."
+          },
+          "first_name": {
+            "type": [
+              "string",
+              "null"
             ]
+          },
+          "last_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Empty for none."
           },
           "locale": {
             "type": [
@@ -51484,6 +52656,12 @@
             ]
           },
           "cards_private": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "hologram": {
             "type": [
               "boolean",
               "null"
@@ -51635,9 +52813,13 @@
           "manager",
           "current_version",
           "checking",
-          "releases"
+          "releases",
+          "auto"
         ],
         "properties": {
+          "auto": {
+            "$ref": "#/components/schemas/AutomaticUpdates"
+          },
           "channel": {
             "type": [
               "string",
@@ -51841,6 +53023,8 @@
           "id",
           "email",
           "display_name",
+          "first_name",
+          "last_name",
           "locale",
           "theme",
           "timezone",
@@ -51855,9 +53039,13 @@
             "$ref": "#/components/schemas/Avatar"
           },
           "display_name": {
-            "type": "string"
+            "type": "string",
+            "description": "The whole name: the first one, then the last one."
           },
           "email": {
+            "type": "string"
+          },
+          "first_name": {
             "type": "string"
           },
           "has_password": {
@@ -51867,6 +53055,10 @@
           "id": {
             "type": "string",
             "format": "uuid"
+          },
+          "last_name": {
+            "type": "string",
+            "description": "Empty when they gave none."
           },
           "locale": {
             "type": "string"
@@ -52695,6 +53887,25 @@
             "description": "Where to POST, signed with the secret."
           }
         }
+      },
+      "WorkSource": {
+        "type": "string",
+        "description": "Where something the server works on comes from: what stops it depends on that.",
+        "enum": [
+          "request",
+          "job",
+          "browser",
+          "manager"
+        ]
+      },
+      "WorkState": {
+        "type": "string",
+        "enum": [
+          "running",
+          "waiting",
+          "planned",
+          "failed"
+        ]
       },
       "Workshop": {
         "type": "object",

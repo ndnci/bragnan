@@ -1,4 +1,4 @@
-<!-- from b6e8d801cbc9 -->
+<!-- from ebd69c544405 -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
@@ -7,8 +7,8 @@
 </p>
 
 <p align="center">
-  <strong>Inte ytterligare en chatbot. Din egen intelligens.</strong><br>
-  En privat assistent med minne, filer, uppgifter, e-post, röst och appar, som körs på din server
+  <strong>Inte ännu en chattrobot. Din egen intelligens.</strong><br>
+  En privat assistent med minne, filer, uppgifter, e-post, röst och appar – som körs på din server
   med de språkmodeller du väljer.
 </p>
 
@@ -44,7 +44,7 @@
   <a href="https://github.com/ndnci/bragnan/releases"><img src="https://img.shields.io/github/v/release/ndnci/bragnan?include_prereleases&color=6d4fd8" alt="Release"></a>
   <a href="https://github.com/ndnci/bragnan/pkgs/container/bragnan-server"><img src="https://img.shields.io/badge/ghcr.io-ndnci%2Fbragnan--server-6d4fd8" alt="Container images"></a>
   <a href="https://docs.bragnan.com"><img src="https://img.shields.io/badge/docs-docs.bragnan.com-6d4fd8" alt="Dokumentation"></a>
-  <a href="https://docs.bragnan.com/demo/"><img src="https://img.shields.io/badge/demo-try%20it-6d4fd8" alt="Prova demon"></a>
+  <a href="https://docs.bragnan.com/demo/"><img src="https://img.shields.io/badge/demo-try%20it-6d4fd8" alt="Prova demo"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-6d4fd8" alt="Apache-2.0-licens"></a>
 </p>
 
@@ -54,11 +54,13 @@
 
 ---
 
-Bragnan är en assistent du själv är värd för. Den kommer ihåg vad som är viktigt för dig, arbetar med dina
+Bragnan är en assistent som du själv är värd för. Den kommer ihåg det som är viktigt för dig, arbetar med dina
 filer, uppgifter, kalender och e-post, och frågar innan den gör något som påverkar omvärlden. Den körs
 på en Linux-server med Docker, lagrar dina data i din PostgreSQL och dina volymer, och pratar
-med de modellleverantörer du ansluter: värdbaserade med dina egna nycklar, eller Ollama på din egen
-hårdvara. Den skickar inget om dig eller din instans till de som skapar den.
+med de modellleverantörer du kopplar in: värdbaserade med dina egna nycklar, eller Ollama på din egen
+hårdvara. Den skickar inget om dig eller vad du gör till dem som skapat den. Om du godkänner när den frågar, så
+berättar den en gång i veckan att ytterligare en installation finns: [ett slumpmässigt nummer och dess
+version](docs/operations/install-count.md), inget annat.
 
 <!-- from a87c3da18d78 -->
 ## Snabbstart

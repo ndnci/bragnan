@@ -211,22 +211,150 @@
 .view-cards {
   grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
 }
+.view-cards[data-layout="list"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+/* Two on a line where there is room for two. */
+.view-cards[data-layout="grid"] {
+  grid-template-columns: repeat(auto-fill, minmax(min(max(210px, 50% - 5px), 100%), 1fr));
+}
 .view-cards > li {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   margin: 0;
-  padding: 14px;
+  padding: 12px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 16px;
   background: color-mix(in srgb, var(--surface-2) 45%, var(--surface));
 }
-.view-cards .markdown-picture {
+.view-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+/* The place of a picture is there before it, and when there is none. */
+.view-card-picture {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 10px;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, currentColor 26%, var(--surface)),
+    color-mix(in srgb, currentColor 9%, var(--surface))
+  );
+  font-size: 26px;
+  font-weight: 650;
+}
+.view-card-picture > img {
+  width: 100%;
+  height: 100%;
   margin: 0;
-  border-radius: 9px;
   object-fit: cover;
+}
+.view-cards[data-layout="large"] > li {
+  padding: 0 0 14px;
+  overflow: hidden;
+}
+.view-cards[data-layout="large"] > li > :not(.view-card-picture) {
+  margin-inline: 14px;
+}
+.view-cards[data-layout="large"] .view-card-picture {
+  aspect-ratio: 16 / 10;
+  border-radius: 0;
+  font-size: 40px;
+}
+.view-cards[data-layout="large"] > li > :first-child:not(.view-card-picture) {
+  margin-top: 14px;
+}
+/* One on a line: a small picture, the words, then what acts on it. */
+.view-cards[data-layout="list"] {
+  gap: 8px;
+}
+.view-cards[data-layout="list"] > li {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 12px;
+}
+.view-cards[data-layout="list"] .view-card-picture {
+  width: 56px;
+  aspect-ratio: 1;
+  font-size: 20px;
+}
+.view-cards[data-layout="list"] .view-card-body {
+  flex: 1 1 170px;
+  gap: 2px;
+}
+.view-card-ends {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.view-card-ends > .view-many {
+  margin-inline-start: auto;
+}
+.view-many {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--surface);
+}
+.view-many output {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+}
+.view-many output[data-none] {
+  color: var(--muted);
+}
+/* What it comes to stays in view while the list is gone through. */
+.view-cards-foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  /* At the end: the buttons to the start and to the end of the answer float over its beginning. */
+  justify-content: flex-end;
+  gap: 8px 16px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+/* A page to keep: paper in both themes. */
+.view-page {
+  padding: clamp(18px, 5cqi, 40px);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 6px 24px #0002;
+  font-variant-numeric: tabular-nums;
+}
+.view-page > h1 {
+  margin: 0 0 0.7em;
+  font-size: 22px;
+  font-weight: 650;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 .view-accordion .mantine-Accordion-item {
   border: 1px solid var(--line);

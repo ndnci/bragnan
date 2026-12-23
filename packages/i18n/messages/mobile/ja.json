@@ -151,6 +151,17 @@
     "tryValues": "他の値を試します",
     "reset": "最初の値に戻します",
     "send": "送信",
+    "sendChoice": "選択を送信します",
+    "chooseMany": "まず少なくとも1つの数を選択してください。",
+    "howMany": "数量: {title}",
+    "less": "1つ減らします",
+    "more": "1つ増やします",
+    "lessOf": "1つ減らします: {title}",
+    "moreOf": "1つ増やします: {title}",
+    "least": "最小: {n}",
+    "most": "最大: {n}",
+    "savePdf": "印刷またはPDFとして保存します",
+    "share": "共有します",
     "sentShort": "送信済み",
     "sent": "回答は既に送信されています。",
     "readOnly": "回答は会話内でのみ可能です。",
@@ -344,5 +355,25 @@
     "leave": "このプライベート会話を退出してください",
     "deleteNow": "今すぐ削除してください",
     "deleteSure": "メッセージ、手順、回答は完全に削除されます。まだ動作しているものは停止されます。"
+  },
+  "helpers": {
+    "title": "作業中のヘルパー",
+    "count": "{count, plural, one {# ヘルパー} other {# ヘルパー}}",
+    "working": "{count, plural, one {# ヘルパー} other {# ヘルパー}}、{working} が作業中",
+    "named": "ヘルパー {number} · {goal}",
+    "nameless": "ヘルパー {number}",
+    "state": {
+      "queued": "順番待ち",
+      "running": "作業中",
+      "waiting_user": "待機中",
+      "paused": "リクエストにより一時停止中",
+      "succeeded": "完了",
+      "failed": "担当部分を完了できませんでした",
+      "cancelled": "停止済み",
+      "stopping": "停止中…"
+    },
+    "stop": "停止",
+    "stopOf": "ヘルパー {number} を停止",
+    "shown": "{total} 中 {shown} 件、作業中のものを優先表示"
   }
 }

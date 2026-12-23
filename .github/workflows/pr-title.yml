@@ -40,10 +40,10 @@ jobs:
         run: sh .github/scripts/test-commit-scripts.sh
       - name: AI assistance disclosed in the description
         if: github.event.pull_request.user.login != 'dependabot[bot]'
-        env:
-          BODY: ${{ github.event.pull_request.body }}
+        # Read from the file of the event: with the pictures of every screen (screenshots-publish.yml),
+        # it is longer than a variable can be.
         run: |
-          printf '%s\n' "$BODY" > "$RUNNER_TEMP/body"
+          jq -r '.pull_request.body // ""' "$GITHUB_EVENT_PATH" > "$RUNNER_TEMP/body"
           sh .github/scripts/check-ai-disclosure.sh "$RUNNER_TEMP/body"
       # The commit-msg hook turns these trailers into Assisted-by, but not in commits made with
       # --no-verify, on github.com or in a clone without the hook.

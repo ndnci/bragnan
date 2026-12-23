@@ -9,7 +9,9 @@ import { FormActions, FormModal } from "@/components/FormModal";
 import { useServer, useServerJobLog, useStartServerJob, type ServerAction, type ServerJob } from "@/lib/api";
 import { errorMessage, fieldErrors } from "@/lib/errors";
 
-const updateSteps = ["verifying", "backing_up", "downloading", "starting"] as const;
+const updateSteps = ["verifying", "downloading", "finishing", "backing_up", "starting"] as const;
+/** What stops Bragnan: its page follows it to the end by itself (ServerState). */
+const restartSteps = ["finishing", "starting"] as const;
 
 /** A job's own title: "Update to 0.3.0", "Back up", "Install the antivirus"… */
 export function useJobTitle() {
@@ -27,6 +29,10 @@ export function useJobTitle() {
         return t("uninstall", { part: tp(`${a.component}.name`) });
       case "main_domain":
         return t("mainDomain", { domain: a.domain });
+      case "restart":
+        return t("restart");
+      case "reboot":
+        return t("reboot");
     }
   };
 }
@@ -74,7 +80,9 @@ function JobFlow({
   const [password, setPassword] = useState("");
   const [started, setStarted] = useState<ServerJob | null>(null);
   const info = server.data;
-  const asks = Boolean(info?.needs_password && info.has_password);
+  // The machine may do more than run Bragnan: its restart asks every time.
+  const always = action.kind === "reboot";
+  const asks = Boolean(info?.has_password && (info.needs_password || always));
   const errs = fieldErrors(start.error, tc);
 
   if (started) {
@@ -124,7 +132,8 @@ export function JobProgress({ job, onClose }: { job: ServerJob; onClose: () => v
   const t = useTranslations("server.job");
   const running = job.state === "running";
   const log = useServerJobLog(true);
-  const steps: string[] = job.action.kind === "update" ? [...updateSteps] : [];
+  const restarts = job.action.kind === "restart" || job.action.kind === "reboot";
+  const steps: string[] = job.action.kind === "update" ? [...updateSteps] : restarts ? [...restartSteps] : [];
   if (job.step === "going_back") steps.push("going_back");
   const at = steps.indexOf(job.step);
   const tail = (log.data ?? "").trimEnd().split("\n").slice(-8).join("\n");
@@ -166,7 +175,7 @@ export function JobProgress({ job, onClose }: { job: ServerJob; onClose: () => v
           {tail}
         </pre>
       )}
-      {running && job.action.kind === "update" && (
+      {running && (restarts || job.action.kind === "update") && (
         <p className="m-0 text-xs text-muted">{t("restartNote")}</p>
       )}
       <div className="flex justify-end gap-2">

@@ -2,7 +2,8 @@
 //! production mode, and its answers say plainly that no real model was used.
 //!
 //! Every capability is covered so the rest of the system can be exercised offline:
-//! - chat: echoes the last user message, or writes N words for `[[words:N]]`, to be watched while it
+//! - chat: echoes the last user message, writes what follows `[[say]]`, or N words for
+//!   `[[words:N]]`, to be watched while it
 //!   writes; a `[[tool:NAME {json}]]` directive in that message makes
 //!   it call tool NAME (when offered) with the given arguments, several directives one after the
 //!   other, those that follow `[[together]]` in one turn; after the last tool results it reports them;
@@ -192,6 +193,9 @@ fn long_reply(text: &str) -> Option<String> {
 fn reply_text(last: &str) -> String {
     if let Some(long) = long_reply(last) {
         return long;
+    }
+    if let Some((_, said)) = last.split_once("[[say]]") {
+        return said.trim().to_owned();
     }
     let excerpt: String = last.chars().take(200).collect();
     format!(
@@ -598,6 +602,7 @@ mod tests {
         assert_eq!(directive_at("[[tool:now]]").unwrap().1, json!({}));
         assert!(directive_at("[[tool:now {broken").is_none());
         assert_eq!(reply_text("please [[words:3]]"), "word1 word2 word3");
+        assert_eq!(reply_text("please [[say]] this\nand that"), "this\nand that");
         assert!(reply_text("[[words:many]]").contains("I received your message"));
     }
 

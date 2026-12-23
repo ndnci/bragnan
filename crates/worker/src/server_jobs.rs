@@ -3,7 +3,7 @@
 
 use bragnan_core::config::Config;
 use bragnan_db::sqlx;
-use bragnan_manager::{Action, ManagerClient};
+use bragnan_manager::{Action, Keep, ManagerClient};
 use bragnan_queue::{ClaimedJob, Handler, HandlerFuture, JobContext, JobError};
 
 pub const NIGHTLY_BACKUP_KIND: &str = "server.backup.nightly";
@@ -13,12 +13,14 @@ pub const NIGHTLY_HOUR: u8 = 3;
 
 pub struct NightlyBackup {
     pub manager: Option<ManagerClient>,
+    pub keep: Option<Keep>,
 }
 
 impl NightlyBackup {
     pub fn from_config(cfg: &Config) -> Self {
         Self {
             manager: ManagerClient::from_config(cfg),
+            keep: Keep::from_config(cfg),
         }
     }
 }
@@ -29,7 +31,7 @@ impl Handler for NightlyBackup {
     }
 
     fn handle(&self, _job: ClaimedJob, ctx: JobContext) -> HandlerFuture {
-        let manager = self.manager.clone();
+        let (manager, keep) = (self.manager.clone(), self.keep);
         Box::pin(async move {
             let Some(manager) = manager else {
                 return Ok(());
@@ -42,7 +44,7 @@ impl Handler for NightlyBackup {
             if !on {
                 return Ok(());
             }
-            match manager.start(&Action::Backup).await {
+            match manager.start(&Action::Backup, keep).await {
                 Ok(job) => {
                     tracing::info!(job = %job.id, "nightly backup started");
                     Ok(())

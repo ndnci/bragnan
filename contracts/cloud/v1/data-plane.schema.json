@@ -93,6 +93,10 @@
         "BRAGNAN_TRASH_DAYS": { "type": "string", "pattern": "^[0-9]{1,4}$" },
         "BRAGNAN_METRICS_ENABLED": { "enum": ["true", "false"] },
         "BRAGNAN_UPDATE_CHANNEL": { "enum": ["stable", "beta"] },
+        "BRAGNAN_INSTALL_COUNT": {
+          "description": "An instance that the control plane runs is not counted among the installations people make themselves (ADR-0125).",
+          "enum": ["off"]
+        },
         "BRAGNAN_SMTP_HOST": { "type": "string", "maxLength": 255 },
         "BRAGNAN_SMTP_PORT": { "type": "string", "pattern": "^[0-9]{1,5}$" },
         "BRAGNAN_SMTP_SECURITY": { "enum": ["starttls", "tls", "none"] },

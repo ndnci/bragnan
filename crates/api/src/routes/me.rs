@@ -31,7 +31,11 @@ pub struct MeDto {
 pub struct UserDto {
     pub id: Uuid,
     pub email: String,
+    /// The whole name: the first one, then the last one.
     pub display_name: String,
+    pub first_name: String,
+    /// Empty when they gave none.
+    pub last_name: String,
     pub locale: String,
     pub theme: String,
     pub timezone: String,
@@ -58,6 +62,8 @@ pub struct PreferencesDto {
     /// Private conversations have a card too, until they are deleted. Administrators can hide them for
     /// everybody (`GET /private-requests` says so).
     pub cards_private: bool,
+    /// The sphere projects what the assistant is doing, above it.
+    pub hologram: bool,
     /// What the assistant does with what it learns from their requests: `instance` (as the instance
     /// does), `propose` or `off`.
     pub learning: String,
@@ -128,6 +134,8 @@ impl From<Me> for MeDto {
                 id: m.user.id,
                 email: m.user.email,
                 display_name: m.user.display_name,
+                first_name: m.user.first_name,
+                last_name: m.user.last_name,
                 locale: m.user.locale,
                 theme: m.user.theme,
                 timezone: m.user.timezone,
@@ -139,6 +147,7 @@ impl From<Me> for MeDto {
                     cards_open: m.user.preferences.cards_open,
                     cards_hours: m.user.preferences.cards_hours,
                     cards_private: m.user.preferences.cards_private,
+                    hologram: m.user.preferences.hologram,
                     learning: m.user.preferences.learning,
                     topics: m.user.preferences.topics,
                 },
@@ -196,6 +205,10 @@ pub async fn get_me(State(state): State<AppState>, Authed(ctx): Authed) -> ApiRe
 
 #[derive(Deserialize, ToSchema, Default)]
 pub struct UpdateMeRequest {
+    pub first_name: Option<String>,
+    /// Empty for none.
+    pub last_name: Option<String>,
+    /// The whole name, from a client that does not know the two others: its first word is the first name.
     pub display_name: Option<String>,
     pub locale: Option<String>,
     pub theme: Option<String>,
@@ -212,6 +225,7 @@ pub struct UpdatePreferencesRequest {
     /// 1, 6, 24, 72 or 168.
     pub cards_hours: Option<i32>,
     pub cards_private: Option<bool>,
+    pub hologram: Option<bool>,
     /// `instance`, `propose` or `off`.
     pub learning: Option<String>,
     pub topics: Option<String>,
@@ -228,6 +242,8 @@ pub async fn update_me(
         &state.db,
         ctx.scope(),
         ProfileUpdate {
+            first_name: req.first_name,
+            last_name: req.last_name,
             display_name: req.display_name,
             locale: req.locale,
             theme: req.theme,
@@ -238,6 +254,7 @@ pub async fn update_me(
                 cards_open: p.cards_open,
                 cards_hours: p.cards_hours,
                 cards_private: p.cards_private,
+                hologram: p.hologram,
                 learning: p.learning,
                 topics: p.topics,
             }),

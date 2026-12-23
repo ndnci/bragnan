@@ -151,6 +151,17 @@
     "tryValues": "Essayer d'autres valeurs",
     "reset": "Revenir aux premières valeurs",
     "send": "Envoyer",
+    "sendChoice": "Envoyer mon choix",
+    "chooseMany": "Choisissez d’abord combien (au moins un).",
+    "howMany": "Combien : {title}",
+    "less": "Un de moins",
+    "more": "Un de plus",
+    "lessOf": "Un de moins : {title}",
+    "moreOf": "Un de plus : {title}",
+    "least": "Minimum : {n}",
+    "most": "Maximum : {n}",
+    "savePdf": "Imprimer ou enregistrer en PDF",
+    "share": "Partager",
     "sentShort": "Envoyé",
     "sent": "Votre réponse a déjà été envoyée.",
     "readOnly": "Vous ne pouvez répondre que dans la conversation elle-même.",
@@ -344,5 +355,25 @@
     "leave": "Quitter cette conversation privée",
     "deleteNow": "Supprimer maintenant",
     "deleteSure": "Les messages, les étapes et les réponses sont définitivement supprimés. Ce qui fonctionne encore est arrêté."
+  },
+  "helpers": {
+    "title": "Aides au travail",
+    "count": "{count, plural, one {# aide} other {# aides}}",
+    "working": "{count, plural, one {# aide} other {# aides}}, {working} au travail",
+    "named": "Aide {number} · {goal}",
+    "nameless": "Aide {number}",
+    "state": {
+      "queued": "En attente de son tour",
+      "running": "Au travail",
+      "waiting_user": "En attente",
+      "paused": "En pause avec sa requête",
+      "succeeded": "Terminé",
+      "failed": "N’a pas terminé sa partie",
+      "cancelled": "Arrêté",
+      "stopping": "Arrêt…"
+    },
+    "stop": "Arrêter",
+    "stopOf": "Arrêter l’aide {number}",
+    "shown": "{shown} sur {total}, ceux au travail en premier"
   }
 }

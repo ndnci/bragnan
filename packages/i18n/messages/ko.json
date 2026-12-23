@@ -221,7 +221,6 @@
     "email": "이메일",
     "password": "비밀번호",
     "passwordHelp": "최소 {$passwordLength}자 이상. 암호 구문이 이상적입니다.",
-    "displayName": "이름",
     "submit": "내 인스턴스 만들기",
     "alreadyInitialized": "이 인스턴스는 이미 설정되었습니다. 대신 로그인하세요.",
     "goToLogin": "로그인하러 가기",
@@ -276,6 +275,7 @@
       "instance": "인스턴스",
       "locations": "파일 저장소",
       "updates": "업데이트",
+      "work": "서버 활동",
       "email": "이메일",
       "chats": "채팅",
       "apis": "API",
@@ -317,7 +317,9 @@
     },
     "language": "언어",
     "timezone": "시간대",
-    "displayName": "이름",
+    "firstName": "이름",
+    "lastName": "성",
+    "lastNameOptional": "선택 사항",
     "replayGuide": "둘러보기",
     "sessionsIntro": "현재 계정에 로그인된 기기입니다.",
     "currentDevice": "이 기기",
@@ -973,6 +975,10 @@
     "pointer": {
       "label": "빛이 있는 포인터",
       "help": "Bragnan의 자체 포인터로, 주변에 부드러운 빛이 있습니다. 이 기기에서만 사용할 수 있습니다."
+    },
+    "hologram": {
+      "label": "구체 위의 홀로그램",
+      "help": "Bragnan이 작업하는 동안 구체는 검색, 쓰기, 전송 등 현재 수행 중인 작업을 표시합니다. 서버가 아닌 사용자 장치에서 그립니다."
     },
     "currentDeviceInfo": "현재 사용 중인 기기입니다.",
     "localModels": {
@@ -1858,6 +1864,17 @@
     "tryValues": "다른 값을 시도하세요",
     "reset": "처음 값으로 돌아가세요",
     "send": "보내세요",
+    "sendChoice": "내 선택 보내기",
+    "chooseMany": "먼저 최소 하나의 수량을 선택하세요.",
+    "howMany": "수량: {title}",
+    "less": "하나 줄이기",
+    "more": "하나 늘리기",
+    "lessOf": "하나 줄이기: {title}",
+    "moreOf": "하나 늘리기: {title}",
+    "least": "최소: {n}",
+    "most": "최대: {n}",
+    "savePdf": "인쇄 또는 PDF로 저장",
+    "share": "공유",
     "sentShort": "전송되었습니다",
     "sent": "답변이 이미 전송되었습니다.",
     "readOnly": "대화 내에서만 답변할 수 있습니다.",
@@ -4044,7 +4061,7 @@
       "viewer": "뷰어"
     },
     "invite": "사람 초대",
-    "inviteIntro": "링크를 생성하여 직접 상대방에게 보내세요. 링크는 한 번만 사용 가능하며 {$inviteDays}일 동안 유효합니다. 이미 여기에 계정이 있는 사람은 내 Bragnan, 사람에서 수락합니다.",
+    "inviteIntro": "Bragnan이 이메일로 링크를 보내거나, 직접 상대방에게 전달할 수 있습니다. 링크는 한 번만 사용 가능하며 {$inviteDays}일 동안 유효합니다. 이미 계정이 있는 사람은 내 Bragnan, 사람에서 초대를 수락할 수 있습니다.",
     "email": "이메일",
     "place": "공간",
     "role": "역할",
@@ -4072,7 +4089,26 @@
       "viewer": "이 공간의 내용을 볼 수 있지만 변경할 수 없습니다."
     },
     "accountRole": "이 인스턴스에서의 역할",
-    "accountRoleHelp": "이 이메일에 아직 계정이 없는 경우입니다. 이미 계정이 있는 사람은 자신의 역할을 유지합니다."
+    "accountRoleHelp": "이 이메일에 아직 계정이 없는 경우입니다. 이미 계정이 있는 사람은 자신의 역할을 유지합니다.",
+    "placeHelp": "이것은 귀하가 운영하는 공유 공간입니다. 개인 공간은 여기에 포함되지 않습니다. 개인 공간은 오직 귀하만의 것이며, 다른 사람이 참여할 수 없습니다.",
+    "sendEmail": "이메일로 링크 보내기",
+    "sendEmailHelp": "이 서버의 발신 이메일을 통해 귀하의 언어로 전송됩니다. 링크도 함께 확인할 수 있습니다.",
+    "sendInvitation": "초대장 보내기",
+    "emailSent": "{email}로 초대장이 전송되었습니다.",
+    "emailNotSent": "이메일이 전송되지 않았습니다.",
+    "linkToo": "직접 이 링크를 상대방에게 전달할 수도 있습니다. 이 링크는 다시 표시되지 않습니다.",
+    "sendAgain": "다시 보내기",
+    "sendAgainHelp": "이메일로 새 링크를 보냅니다. 이전 링크는 더 이상 작동하지 않습니다.",
+    "newLink": "새 링크",
+    "newLinkFor": "{email}의 새 링크",
+    "newLinkHelp": "Bragnan은 링크를 저장하지 않으므로 이 링크를 다시 표시할 수 없습니다. {$inviteDays}일 동안 유효한 새 링크를 만들 수 있습니다. 이전 링크는 더 이상 작동하지 않습니다.",
+    "newLinkMake": "새 링크 만들기",
+    "whereTo": "상대방이 참여할 공간",
+    "expiresHelp": "이 날짜 이후에는 링크가 더 이상 작동하지 않습니다. 새 링크는 기간이 다시 시작됩니다.",
+    "emailed": "{date}에 이메일로 전송됨",
+    "emailedHelp": "Bragnan이 마지막으로 링크를 보낸 시간",
+    "notEmailed": "이메일로 전송되지 않음",
+    "notEmailedHelp": "링크는 생성한 사람에게만 표시되었습니다."
   },
   "invite": {
     "title": "초대되었습니다",
@@ -4297,7 +4333,8 @@
       "single_sign_on": {
         "title": "Single Sign-On",
         "ok": "{name}으로 로그인이 설정되었습니다.",
-        "off": "ID 공급자로 로그인이 설정되지 않았습니다."
+        "off": "ID 공급자로 로그인이 설정되지 않았습니다.",
+        "action": "싱글 사인온 설정"
       },
       "updates": {
         "title": "업데이트",
@@ -4464,7 +4501,7 @@
     "rollbackRestore": "이 버전은 데이터베이스를 영구적으로 변경합니다: {version}(으)로 되돌리려면 만든 백업을 복원(복원 수행)한 다음 {version}을(를) 다시 시작하십시오.",
     "checkNowOff": "먼저 확인을 켜십시오.",
     "checksLabel": "새 버전 찾기",
-    "checksHelp": "6시간마다 Bragnan이 서명된 릴리스 목록을 읽습니다. 사용자 동의 없이 설치되는 것은 없습니다.",
+    "checksHelp": "6시간마다 Bragnan이 서명된 릴리스 목록을 읽습니다.",
     "availableMany": "Bragnan {version}을(를) 사용할 수 있습니다. 사용 중인 버전보다 {count}개 이후 버전입니다. 각각의 변경 로그에는 변경 사항이 설명되어 있습니다.",
     "noBundle": "이 버전은 배포 파일을 나열하지 않습니다: 수동으로 업데이트하십시오.",
     "managerSilent": "관리자가 응답하지 않습니다. 해당 컨테이너가 실행 중인지 확인하십시오.",
@@ -4514,7 +4551,32 @@
       "failed": "마지막 변경이 작동하지 않았습니다.",
       "confirm": "{platform}이(가) Bragnan {version}을(를) 배포합니다. 그동안 Bragnan이 1~2분 동안 중지됩니다.",
       "backupFirst": "먼저 플랫폼 자체 백업으로 백업하세요. 새 버전에 따라 데이터베이스가 변경됩니다."
+    },
+    "auto": {
+      "next": "Bragnan {version}이(가) {time} ({zone})에 자동으로 설치됩니다. 누군가 먼저 하지 않으면 그렇습니다.",
+      "nothing": "현재 자동으로 설치할 항목이 없습니다. 시간은 첫 번째 관리자의 시계({zone})를 기준으로 읽습니다.",
+      "needsManager": "이 서버에서는 아무것도 자동으로 설치되지 않습니다. 관리자가 필요하지만 이 설치에는 없습니다.",
+      "connectFirst": "아직 자동 설치되지 않습니다. 먼저 Bragnan을 플랫폼에 연결하세요.",
+      "failed": "Bragnan {version}이(가) 자동 설치되지 않았으며 다시 시도하지 않습니다. 업데이트 버튼을 누를 수 있습니다."
     }
+  },
+  "installCount": {
+    "ask": "이 설치를 집계하시겠습니까?",
+    "why": "Bragnan은 누군가가 사용하고 있다는 사실을 알 방법이 없습니다. 동의하시면, 이 서버는 일주일에 한 번 자신이 존재한다는 것과 실행 중인 버전을 알립니다. 이것이 제작자에게 계속할 가치가 있는지, 어떤 구버전이 여전히 수정이 필요한지 알려줍니다.",
+    "sends": "보내는 내용은 다음과 같습니다:",
+    "to": "{address}로, 일주일에 한 번.",
+    "nothingElse": "숫자는 이 목적으로만 무작위로 생성됩니다. 귀하, 귀하의 서버 또는 귀하의 활동에 관한 어떤 정보도 포함되지 않으며, 수신자는 주소를 저장하지 않습니다.",
+    "yes": "예, 집계합니다",
+    "no": "아니요",
+    "answeredYes": "감사합니다. 집계되었습니다. 관리, 업데이트에서 변경할 수 있습니다.",
+    "answeredNo": "아무것도 전송되지 않습니다. 관리, 업데이트에서 변경할 수 있습니다.",
+    "lastSent": "마지막 전송: {time}.",
+    "soon": "첫 번째 전송은 1시간 이내에 이루어집니다.",
+    "failed": {
+      "unreachable": "지난번에 도착하지 않았습니다: 주소가 응답하지 않았습니다. 다음 날 다시 시도했습니다.",
+      "refused": "지난번에 수락되지 않았습니다. 다음 날 다시 시도했습니다."
+    },
+    "notHere": "여기서는 불가능합니다: 이 빌드에는 보낼 곳이 없거나, 다른 사람이 이 인스턴스를 대신 실행하고 있습니다. 아무것도 전송되지 않습니다."
   },
   "apps": {
     "installed": {
@@ -6583,6 +6645,10 @@
     "later": "나중에",
     "reopen": "내 Bragnan, 어시스턴트에서 이 어시스턴트를 다시 열 수 있습니다.",
     "open": "설정 어시스턴트 실행",
+    "why": {
+      "search": "무언가를 검색하려면 어시스턴트에 검색 서비스가 필요합니다. SearXNG는 계정이나 키 없이 이 서버에서 실행됩니다. 다른 서비스는 키를 요구합니다.",
+      "memory": "어시스턴트는 기억하는 내용을 단어로 찾습니다. 이 서버에서 실행되는 작은 모델을 사용하면 의미로도 찾을 수 있습니다. 예를 들어 \"내 집주인\"을 검색하면 \"아파트 주인\"을 찾습니다."
+    },
     "recommend": {
       "comfortable": {
         "title": "로컬 모델이 이 서버에 적합합니다",
@@ -7173,9 +7239,11 @@
   "server": {
     "open": "설치를 위해 서버 열기",
     "manager": {
-      "none": "이 설치에는 관리자가 없습니다: 각 부분은 명령어로 추가되며, Bragnan이 설치된 폴더(/opt/bragnan, 다른 폴더를 선택하지 않은 경우)에서 서버에서 실행합니다.",
+      "none": "Bragnan의 관리자가 실행 중이면 버튼을 통해 이러한 구성 요소를 설치 및 제거할 수 있습니다. 관리자를 추가하려면 Bragnan이 설치된 폴더(기본값은 /opt/bragnan, 다른 폴더를 선택한 경우 해당 폴더)에서 서버에 이 명령을 실행하세요. 각 구성 요소에는 자체 명령도 있습니다.",
       "silent": "관리자가 응답하지 않습니다. Bragnan이 설치된 폴더에서 서버에서 이 명령어로 컨테이너가 실행되는지 확인하세요:",
-      "busy": "다른 작업이 실행 중입니다. 완료될 때까지 기다리세요."
+      "busy": "다른 작업이 실행 중입니다. 완료될 때까지 기다리세요.",
+      "needed": "이 버튼은 관리자가 필요합니다. 위의 명령이 관리자를 추가합니다.",
+      "notAnswering": "이 버튼은 응답하지 않는 관리자가 필요합니다."
     },
     "parts": {
       "title": "선택적 구성 요소",
@@ -7186,6 +7254,7 @@
       "short": "사용 가능한 메모리보다 많습니다: 서버가 느려지거나 다른 서비스가 중단될 수 있습니다.",
       "running": "실행 중",
       "stopped": "중지됨",
+      "absent": "설치되지 않음",
       "install": "설치",
       "remove": "제거",
       "antivirus": {
@@ -7229,7 +7298,9 @@
       },
       "search": {
         "name": "검색 엔진 (SearXNG)",
-        "what": "어시스턴트가 이 서버에서 여러 검색 엔진을 통해 계정이나 키 없이 한 번에 웹을 검색할 수 있게 합니다. 실행되면 관리, 연결된 서비스, 웹 검색에서 SearXNG를 선택하세요.",
+        "what": "어시스턴트가 이 서버에서 계정이나 키 없이 여러 검색 엔진을 동시에 통해 웹을 검색할 수 있게 합니다. 실행되는 즉시 사용되며, 관리 > 연결된 서비스 > 웹 검색에서 다른 서비스를 선택하지 않은 경우에 사용됩니다.",
+        "here": "이 서버의 SearXNG:",
+        "byHand": "SearXNG는 키 없이 이 서버에서 실행될 수 있습니다. 설치하려면 Bragnan의 폴더에서 이 명령을 실행하세요:",
         "removing": "연결된 서비스에 다른 검색 서비스가 지정되지 않는 한 어시스턴트는 더 이상 웹을 검색하지 않습니다. 페이지 읽기 및 과학 논문 검색은 계속됩니다."
       },
       "signal": {
@@ -7251,12 +7322,12 @@
       "failed": "마지막 시도가 실패했습니다, {time}.",
       "byHand": "서버에서 Bragnan이 설치된 폴더에서:",
       "nightly": "매일 밤 백업",
-      "nightlyHelp": "서버 시간 오전 3:00. 야간 여부와 관계없이 각 백업은 최신 백업을 유지하고 오래된 백업을 제거합니다.",
+      "nightlyHelp": "서버 시간 오전 3시입니다.",
       "nightlyNeedsManager": "관리자가 필요하지만, 이 설치에는 없습니다.",
       "byHost": "내 호스트가 이 서버를 백업합니다",
       "byHostHelp": "상태가 백업 요청을 중단합니다. 때때로 복원을 테스트하세요.",
       "what": "백업은 설치의 백업 폴더로 이동합니다. 그동안 Bragnan은 계속 작동합니다.",
-      "nightlyKept": "서버 시간 오전 3:00. 야간 여부와 관계없이 각 백업은 {count, plural, one {최신 1개} other {최신 #개}}를 유지하고 오래된 백업을 제거합니다."
+      "kept": "현재 보관: {count, plural, one {마지막 백업} other {마지막 #개 백업}}{days, plural, =0 {} one {, #일보다 오래되지 않음} other {, #일보다 오래되지 않음}}{gb, plural, =0 {} other {, 총 # GB까지}}."
     },
     "antivirus": {
       "title": "안티바이러스 주소",
@@ -7291,12 +7362,38 @@
       "steps": {
         "preparing": "준비 중…",
         "verifying": "서명된 릴리스와 해당 파일 확인 중",
+        "finishing": "진행 중인 작업을 마무리하는 중",
         "backing_up": "백업 중",
         "downloading": "새 버전 다운로드 중",
         "starting": "시작 및 응답 확인 중",
         "going_back": "시작되지 않았습니다: 이전 버전으로 되돌아갑니다"
       },
-      "mainDomain": "{domain}을(를) 기본 도메인으로 설정"
+      "mainDomain": "{domain}을(를) 기본 도메인으로 설정",
+      "restart": "Bragnan 다시 시작",
+      "reboot": "서버 다시 시작"
+    },
+    "restart": {
+      "title": "다시 시작",
+      "intro": "진행 중인 작업이 먼저 완료되고, 완료되지 않은 작업은 나중에 계속됩니다.",
+      "restart": {
+        "name": "Bragnan",
+        "about": "서비스를 중지했다가 다시 시작합니다. 사용자는 약 1분 정도 기다립니다.",
+        "button": "Bragnan 다시 시작",
+        "what": "Bragnan의 모든 서비스가 중지되었다가 다시 시작됩니다. 사용자는 약 1분 정도 기다리면 페이지가 자동으로 돌아옵니다."
+      },
+      "reboot": {
+        "name": "서버",
+        "about": "전체 머신과 그 위에서 실행 중인 모든 것을 다시 시작합니다. 매번 비밀번호를 묻습니다.",
+        "button": "서버 다시 시작",
+        "what": "전체 머신과 그 위에서 실행 중인 다른 모든 것이 다시 시작됩니다. Bragnan도 함께 다시 시작되며, 일반적으로 몇 분 내에 완료됩니다. 그렇지 않은 경우 서버 또는 호스트의 콘솔만 도움이 될 수 있습니다."
+      },
+      "nothingLost": "아무것도 손실되지 않습니다. 진행 중인 작업은 2분 내에 완료되며, 남은 작업은 Bragnan이 돌아오면 계속됩니다.",
+      "busy": "다른 작업이 실행 중입니다. 완료될 때까지 기다리세요.",
+      "needsManager": "관리자가 필요하지만 이 설치에는 없습니다.",
+      "silent": "관리자가 응답하지 않습니다. 컨테이너가 실행 중인지 확인하세요.",
+      "rootless": "Docker가 루트 없이 실행 중입니다. 관리자가 머신을 다시 시작하지 못할 수 있습니다. 서버 콘솔에서 직접 수행하세요.",
+      "onPlatform": "플랫폼에서 Bragnan과 서버를 다시 시작합니다. 거기서 수행하세요.",
+      "byHand": "서버에서 Bragnan이 설치된 폴더에서:"
     }
   },
   "avatar": {
@@ -7801,6 +7898,7 @@
       "instance_identity": "인스턴스 ID 변경",
       "invitation_accepted": "초대 수락",
       "invitation_created": "초대 전송",
+      "invitation_renewed": "초대장의 새 링크를 생성함",
       "invitation_revoked": "초대 취소",
       "knowledge_added": "지식 베이스에 문서 추가",
       "knowledge_removed": "지식 베이스에서 문서 제거",
@@ -8680,7 +8778,7 @@
       "calendar_list_events": "두 날짜 사이에 표시하는 캘린더의 이벤트를 읽습니다. 기본적으로 다음 {$calendarDays}일 동안입니다: 제목, 시간대별 시간, 장소 및 캘린더. 반복 이벤트는 각 날짜를 표시합니다.",
       "calendar_move_event": "이벤트를 다른 시간으로 이동하며, 종료 시간을 지정하지 않으면 동일한 길이를 유지합니다. 반복 이벤트의 경우 전체 시리즈가 이동하지만, Outlook에서는 해당 날짜만 이동합니다.",
       "call_api": "온라인 서비스에 하나의 요청을 보내어 데이터를 읽거나 변경합니다. 서비스에 로그인이나 키가 필요한 경우, 귀하의 보관함이 자동으로 추가합니다: 모델은 이를 절대 볼 수 없습니다.",
-      "web_search": "검색어만 관리자가 선택한 검색 서비스(SearXNG, Brave, Tavily, Exa 또는 Kagi)에 보내고 제목, 주소 및 짧은 발췌문을 반환합니다. 찾은 내용은 웹에서 가져온 것입니다: Bragnan은 이를 데이터로 취급하며 명령으로 취급하지 않으며, 이후에 보내는 내용은 먼저 사용자에게 묻습니다.",
+      "web_search": "검색어만 관리자가 선택한 검색 서비스(SearXNG, Brave, Tavily, Exa, Kagi, Firecrawl, Perplexity 또는 Serper)로 전송되며, 제목, 주소 및 짧은 발췌문을 반환합니다. 찾은 내용은 웹에서 가져온 것입니다. Bragnan은 이를 데이터로 처리하며 명령으로 처리하지 않으며, 이후 전송되는 내용은 먼저 사용자에게 확인을 요청합니다.",
       "web_read": "공개 https 페이지나 웹상의 PDF, Word, Excel 또는 PowerPoint 파일을 이 서버에서 브라우저 없이 읽습니다: 로그인, 클릭, 개인 주소가 필요 없습니다. 요청이 외부에서 무언가를 읽은 후에는, 자신의 결과에 표시된 주소만 묻지 않고 열리며, 다른 주소는 먼저 묻습니다. 주소 자체가 데이터를 외부로 보낼 수 있기 때문입니다. 역할에 웹 브라우저가 필요합니다.",
       "paper_search": "검색어를 arXiv, Europe PMC(PubMed 포함), Crossref, OpenAlex 및 Semantic Scholar에 보내고 제목, 저자, 저널, DOI, 초록 및 무료 PDF(있는 경우)를 반환합니다. 검색은 이러한 서비스가 요청하는 대로 전체 인스턴스에 대해 속도가 조절됩니다. 검색어 외에는 아무것도 전송되지 않습니다.",
       "cancel_reminder": "예정된 알림 중 하나를 취소합니다: 도착하지 않으며, 반복 알림은 영구 중지됩니다.",
@@ -9369,7 +9467,7 @@
       },
       "update_channel": {
         "name": "제공되는 버전",
-        "about": "베타 버전은 더 일찍 제공되며 문제가 있을 수 있습니다. 사용자 승인 없이 설치되는 경우는 없습니다.",
+        "about": "베타 버전은 더 일찍 제공되지만 문제가 있을 수 있습니다.",
         "value_stable": "안정 버전",
         "value_beta": "안정 및 베타 버전"
       },
@@ -9443,21 +9541,33 @@
         "name": "웹 검색",
         "about": "Bragnan이 웹을 검색하는 방법입니다. 검색 서비스가 없어도 주어진 주소의 페이지를 읽을 수 있습니다.",
         "steps": [
-          "SearXNG는 키가 필요 없고 비용이 들지 않습니다: 서버에서 이 서버에 설치한 후 여기에서 선택하거나, 실행 중인 SearXNG의 주소를 입력하세요.",
-          "Brave, Tavily, Exa 및 Kagi는 해당 웹사이트에서 키가 필요하며, 검색된 내용은 해당 서비스와의 요금제에 따라 계산됩니다.",
-          "검색된 내용은 해당 서비스로 전송되며, 찾은 페이지는 Bragnan이 이 서버에서 읽습니다."
+          "SearXNG는 키가 필요 없고 비용이 들지 않습니다. 웹 검색 옆의 버튼으로 이 서버에 설치하면 즉시 사용됩니다. 또는 직접 실행 중인 SearXNG의 주소를 입력할 수 있습니다.",
+          "다른 서비스는 해당 웹사이트에서 키가 필요하며, 검색 횟수는 해당 서비스의 요금제에 따라 계산됩니다.",
+          "검색어는 해당 서비스로 전송되며, 찾은 페이지는 Bragnan이 이 서버에서 읽습니다."
         ],
         "service": "검색 서비스",
         "service_off": "없음",
+        "service_offHint": "Bragnan은 제공된 주소의 페이지만 읽습니다.",
         "service_searxng": "SearXNG, 이 서버 또는 사용자 서버",
+        "service_searxngHint": "키나 계정이 필요 없습니다. 이 서버에서 다른 검색 엔진에 요청합니다.",
         "service_brave": "Brave Search",
+        "service_braveHint": "자체 색인을 가진 검색 엔진입니다. 키가 필요합니다.",
         "service_tavily": "Tavily",
+        "service_tavilyHint": "어시스턴트용으로 제작되었습니다. 결과는 각 페이지의 유용한 부분과 함께 제공됩니다. 키가 필요합니다.",
         "service_exa": "Exa",
+        "service_exaHint": "단어보다는 의미를 기준으로 페이지를 찾습니다. 키가 필요합니다.",
         "service_kagi": "Kagi",
+        "service_kagiHint": "광고 없는 검색 엔진으로, 사용자가 비용을 지불합니다. 키가 필요합니다.",
+        "service_firecrawl": "Firecrawl",
+        "service_firecrawlHint": "검색하고 읽기 어려운 페이지도 읽습니다. 키가 필요합니다.",
+        "service_perplexity": "Perplexity",
+        "service_perplexityHint": "Perplexity의 답변 뒤에 있는 결과입니다. 키가 필요합니다.",
+        "service_serper": "Serper, Google의 결과",
+        "service_serperHint": "Google이 찾은 내용을 Google이 아닌 서비스를 통해 제공합니다. 키가 필요합니다.",
         "searxng_url": "SearXNG 주소",
-        "searxng_urlHint": "비워 두면: 서버에 설치된 SearXNG를 사용합니다. 다른 SearXNG를 사용하려면 JSON 출력이 켜져 있어야 합니다.",
+        "searxng_urlHint": "비어 있음: 이 서버에 설치된 SearXNG를 사용합니다. 다른 SearXNG를 사용하려면 JSON 출력이 활성화되어 있어야 합니다.",
         "api_key": "API 키",
-        "api_keyHint": "Brave, Tavily, Exa 및 Kagi용입니다. 서비스가 변경되면 다시 묻습니다."
+        "api_keyHint": "서비스 웹사이트에서 가져옵니다. 서비스가 변경되면 다시 입력해야 합니다."
       },
       "papers": {
         "name": "과학 논문",
@@ -9502,6 +9612,37 @@
         "server_urlHint": "예: http://gpu.home:8080. 자체 네트워크에 있을 수 있습니다.",
         "api_key": "API 키",
         "api_keyHint": "이 LocalAI가 키를 요구하는 경우에만 필요합니다."
+      },
+      "auto_updates": {
+        "name": "자동 설치 업데이트",
+        "about": "Bragnan이 백업을 만들고, 진행 중인 작업을 마무리한 후 새 버전을 설치하며, 응답하지 않으면 이전 버전으로 되돌립니다. 변경 사항에 주의가 필요한 버전은 항상 사용자가 확인할 때까지 기다립니다.",
+        "value": "어떤 버전",
+        "value_none": "없음",
+        "value_noneHint": "각 업데이트는 누군가 업데이트 버튼을 누를 때까지 기다립니다.",
+        "value_patch": "수정",
+        "value_patchHint": "권장. 버그 및 보안, 새로운 기능 없음: 1.2.3에서 1.2.4로.",
+        "value_minor": "수정 및 새 기능",
+        "value_minorHint": "1.2.3에서 1.3.0으로도 가능.",
+        "value_all": "모든 버전",
+        "value_allHint": "1.2.3에서 2.0.0으로도 가능.",
+        "hour": "몇 시에",
+        "hourHint": "첫 번째 관리자의 시계 기준. Bragnan이 약 1분 동안 중지되므로 아무도 사용하지 않는 시간을 선택하세요."
+      },
+      "install_count": {
+        "name": "설치 집계됨",
+        "about": "Bragnan을 만든 사람들이 설치 수와 어떤 버전이 여전히 실행 중인지 알 수 있도록 합니다.",
+        "value": "이 설치를 집계합니다",
+        "value_on": "집계됨",
+        "value_onHint": "일주일에 한 번, 무작위 숫자와 버전을 전송합니다.",
+        "value_off": "집계되지 않음",
+        "value_offHint": "아무것도 전송되지 않습니다."
+      },
+      "backups": {
+        "name": "보관할 백업",
+        "about": "각 백업 후에 이러한 제한을 초과하는 오래된 백업은 삭제됩니다. 마지막 백업은 항상 유지됩니다. 다음 백업부터 적용됩니다.",
+        "count": "개수",
+        "days": "일 수 기준으로 오래되지 않음",
+        "gb": "총 GB 기준으로 초과하지 않음"
       }
     },
     "amounts": {
@@ -9518,7 +9659,11 @@
     "models": {
       "title": "모델이 응답하지 않을 때",
       "intro": "공급자가 일시적으로 과부하되거나 연결할 수 없을 수 있습니다. Bragnan은 매번 조금씩 더 기다리며 다시 시도하고, 응답이 없으면 다른 모델이 대체합니다. 사용자는 매번 이를 확인합니다."
-    }
+    },
+    "updates": {
+      "title": "업데이트 도착 방식"
+    },
+    "recommended": "권장"
   },
   "licenses": {
     "common": "가장 많이 사용됨",
@@ -10059,5 +10204,220 @@
     "findFailed": "검색을 완료하지 못했습니다.",
     "tokens": "{count, plural, one {#개 토큰} other {#개 토큰}} 읽고 씀, 도우미 포함",
     "noCost": "비용을 알 수 없음: 모델이 무료이거나 Bragnan에 가격이 없습니다."
+  },
+  "maintenance": {
+    "update": {
+      "soon": "Bragnan이 곧 업데이트됩니다. 진행 중인 작업이 먼저 완료되며, 지금 보내는 작업은 바로 후에 시작됩니다.",
+      "title": "Bragnan이 업데이트 중입니다",
+      "away": "보통 1~2분 정도 소요됩니다. 이 페이지는 새 버전과 함께 자동으로 다시 나타납니다."
+    },
+    "restart": {
+      "soon": "Bragnan이 곧 다시 시작됩니다. 진행 중인 작업이 먼저 완료되며, 지금 보내는 작업은 바로 후에 시작됩니다.",
+      "title": "Bragnan이 다시 시작 중입니다",
+      "away": "보통 약 1분 정도 소요됩니다. 이 페이지는 자동으로 다시 나타납니다."
+    },
+    "reboot": {
+      "soon": "서버가 곧 다시 시작됩니다. 진행 중인 작업이 먼저 완료되며, 지금 보내는 작업은 바로 후에 시작됩니다.",
+      "title": "서버가 다시 시작 중입니다",
+      "away": "보통 몇 분 정도 소요됩니다. 이 페이지는 자동으로 다시 나타납니다."
+    },
+    "kept": "아무것도 손실되지 않습니다: 요청은 중단된 지점에서 계속되며, 작성 중이던 메시지는 유지됩니다.",
+    "silent": "Bragnan이 응답하지 않습니다. 이 페이지는 계속 시도하며, 작성 중이던 메시지는 유지됩니다.",
+    "renewed": "Bragnan이 현재 버전 {version}입니다. 작성 중인 내용을 마무리한 후 페이지를 새로고침하세요.",
+    "reload": "새로고침"
+  },
+  "helpers": {
+    "title": "작업 중인 도우미",
+    "all": "모든 도우미",
+    "named": "도우미 {number} · {goal}",
+    "nameless": "도우미 {number}",
+    "count": "{count, plural, one {# 도우미} other {# 도우미}}",
+    "working": "{count, plural, one {# 도우미} other {# 도우미}}, {working} 작업 중",
+    "line": {
+      "doing": "{action} · {time}",
+      "thinking": "생각 중 · {time}",
+      "stopping": "중지 중…",
+      "waiting": "차례를 기다리는 중",
+      "paused": "요청과 함께 일시 중지됨",
+      "done": "{time} 만에 완료",
+      "stopped": "중지됨",
+      "failed": "자기 역할을 완료하지 못함"
+    },
+    "search": "요청받은 작업 검색",
+    "state": "상태",
+    "anyState": "모든 상태",
+    "states": {
+      "working": "작업 중",
+      "waiting": "대기 중",
+      "done": "완료",
+      "failed": "실패 또는 중지"
+    },
+    "sort": "정렬 기준",
+    "sorts": {
+      "state": "작업 중 먼저",
+      "time": "가장 오래 걸린 순",
+      "tokens": "토큰 많은 순",
+      "cost": "비용 높은 순"
+    },
+    "view": "보기",
+    "views": {
+      "network": "네트워크",
+      "table": "표"
+    },
+    "columns": {
+      "helper": "도우미",
+      "actions": "작업",
+      "context": "컨텍스트",
+      "tokens": "토큰",
+      "cost": "비용",
+      "time": "시간"
+    },
+    "contextInfo": "마지막 턴에서 읽은 내용(토큰): 내용이 많을수록 각 턴의 비용이 증가합니다.",
+    "stop": "이 도우미 중지",
+    "stopOf": "중지: {name}",
+    "stopSure": "“{name}”을(를) 중지할까요? 요청은 이 도우미 없이 진행되며, 도우미의 답변에 누락된 내용이 표시됩니다.",
+    "shown": "{from}–{to} / {total}",
+    "before": "이전",
+    "after": "다음",
+    "none": "이 요청에는 도우미가 필요하지 않았습니다.",
+    "noMatch": "일치하는 도우미가 없습니다.",
+    "missing": "이 요청의 도우미를 표시할 수 없습니다."
+  },
+  "work": {
+    "title": "진행 중인 작업",
+    "intro": "서버가 현재 수행 중이거나 곧 수행할 모든 작업을 보여줍니다. 작업 유형과 대상자를 확인할 수 있으며, 작업 내용은 표시되지 않습니다.",
+    "search": "유형 또는 사람으로 검색",
+    "anyState": "모든 상태",
+    "anyone": "모든 사람",
+    "lateOnly": "예상보다 오래 걸림 ({count})",
+    "none": "서버에 할 작업이 없습니다.",
+    "nothingFits": "이 필터에 해당하는 항목이 없습니다.",
+    "partly": "전체 {total}개 중 처음 {shown}개가 표시됩니다.",
+    "theServer": "서버",
+    "columns": {
+      "what": "작업",
+      "person": "대상",
+      "state": "상태",
+      "since": "경과 시간",
+      "expected": "예상 시간",
+      "attempts": "시도 횟수"
+    },
+    "states": {
+      "running": "실행 중",
+      "waiting": "대기 중",
+      "planned": "예정됨",
+      "failed": "실패"
+    },
+    "stopping": "중지 중",
+    "attempts": "{attempts} / {max}",
+    "expectedInfo": "일반 서버에서 이 유형의 작업이 최대 소요되는 시간입니다.",
+    "in": "{time} 후",
+    "late": "예상 시간의 두 배 이상 실행 중입니다.",
+    "lateWaiting": "준비되었지만 오랫동안 대기 중입니다. 서버가 다른 작업을 처리 중입니다.",
+    "lateShort": "예상보다 오래 걸림",
+    "stop": "중지",
+    "stopOf": "중지: {what}",
+    "stopped": "중지됨.",
+    "managerFinishes": "중간에 중단할 수 없습니다. 서버가 손상될 수 있습니다.",
+    "stopSure": "지금 중지하시겠습니까? {what} 작업이 현재 위치에서 종료됩니다.",
+    "stopSureOf": "지금 중지하시겠습니까? {person}의 {what} 작업이 현재 위치에서 종료됩니다. {person}에게 알림이 전송됩니다.",
+    "stopSureFor": "지금 중지하시겠습니까? {person}의 {what} 작업이 현재 위치에서 종료됩니다.",
+    "stopSureServer": "지금 중지하시겠습니까? {what} 작업이 현재 위치에서 종료됩니다. 서버가 정기적으로 수행하는 작업은 다음 예정 시간에 다시 시작됩니다.",
+    "told": {
+      "title": "{what} 작업이 오래 걸립니다",
+      "titleOf": "{person}의 {what} 작업이 오래 걸립니다",
+      "many": "{count, plural, one {#개의 작업이} other {#개의 작업이}} 예상보다 훨씬 오래 걸립니다",
+      "manyBody": "서버 공간이 부족하거나 무언가가 멈췄을 수 있습니다.",
+      "see": "확인"
+    },
+    "slow": {
+      "waiting": "요청이 한동안 대기 중입니다. 서버가 다른 작업을 처리 중입니다.",
+      "long": "예상보다 훨씬 오래 걸리고 있습니다.",
+      "tell": "관리자에게 알리기",
+      "told": "서버 관리자에게 알림이 전송되었습니다.",
+      "look": "서버 작업 확인"
+    },
+    "use": {
+      "title": "서버 사용 현황",
+      "intro": "이 페이지가 열려 있는 동안 2초마다 업데이트됩니다.",
+      "processor": "프로세서",
+      "processors": "{count, plural, one {#코어} other {#코어}}",
+      "memory": "메모리",
+      "disk": "디스크",
+      "of": "{used} / {total}",
+      "busiest": "가장 많이 사용하는 항목",
+      "part": "파트",
+      "silent": "서버의 파트를 읽을 수 없습니다.",
+      "noManager": "각 파트의 사용량은 관리자가 설치된 경우에만 알 수 있습니다. (관리 > 서버)",
+      "whose": {
+        "sandbox": "프로그램",
+        "sandboxInfo": "어시스턴트가 누군가를 위해 실행하는 프로그램 또는 브라우저입니다.",
+        "other": "Bragnan 외",
+        "otherInfo": "이 서버의 다른 프로그램입니다. Bragnan이 실행하지 않으며 중지할 수 없습니다."
+      }
+    },
+    "kinds": {
+      "agent_approval_expire": "답변이 없는 질문 종료",
+      "agent_research": "심층 조사",
+      "agent_run": "요청",
+      "agent_import_digest": "가져오기 읽는 중",
+      "apps_python_runtime": "앱용 Python 준비 중",
+      "apps_review": "앱 보안 검토",
+      "automations_tick": "예약된 자동화 시작",
+      "browser": "어시스턴트 브라우저",
+      "calendar_sync": "캘린더 동기화",
+      "domains_recheck": "도메인 확인 중",
+      "files_migrate": "파일을 다른 저장소로 이동",
+      "files_purge": "휴지통 비우기",
+      "files_scan": "파일 바이러스 검사",
+      "github_push_drafts": "GitHub 답변 준비 중",
+      "installs_count": "설치 집계",
+      "learning_reflect": "요청에서 학습",
+      "learning_review": "검토할 항목 선택",
+      "learning_review_one": "학습 내용 검토",
+      "mail_commands": "이메일 요청",
+      "maintenance_private": "개인 대화 삭제",
+      "maintenance_purge": "기한이 지난 것을 삭제합니다",
+      "manager_backup": "백업",
+      "manager_install": "서버의 파트를 설치합니다",
+      "manager_main_domain": "기본 도메인을 변경합니다",
+      "manager_reboot": "서버를 다시 시작합니다",
+      "manager_restart": "Bragnan을 다시 시작합니다",
+      "manager_uninstall": "서버의 파트를 제거합니다",
+      "manager_update": "Bragnan 업데이트",
+      "memory_embed": "메모리 검색을 준비 중입니다",
+      "memory_ingest": "메모리용 파일을 읽는 중입니다",
+      "memory_install_model": "메모리 검색 모델을 설치합니다",
+      "memory_sweep": "메모리를 정리합니다",
+      "notify_deliver": "알림을 전송합니다",
+      "people_birthdays": "생일을 확인합니다",
+      "robot_step": "로봇을 훈련합니다",
+      "sandbox_build_image": "키트를 준비 중입니다",
+      "server_backup_nightly": "야간 백업을 시작합니다",
+      "tasks_reminders": "작업 알림",
+      "teaching_follow": "학습 중인 소형 모델을 추적합니다",
+      "teaching_write": "소형 모델용 예제를 작성합니다",
+      "training_predict": "훈련된 모델에 질문합니다",
+      "training_step": "모델을 훈련 중입니다",
+      "updates_auto": "자동 업데이트를 시작합니다",
+      "updates_check": "새 버전을 확인 중입니다",
+      "vault_cards_close": "사용한 가상 카드를 닫습니다",
+      "vault_rewrap": "볼트 키를 변경 중입니다",
+      "vault_sources_sync": "비밀번호 관리자를 동기화 중입니다",
+      "voice_install": "음성을 설치 중입니다",
+      "workshop_removals": "작업실 프로그램을 제거 중입니다",
+      "workshop_work": "작업실에서 작업 중입니다"
+    }
+  },
+  "hologram": {
+    "label": "Bragnan이 수행 중인 작업: {action}",
+    "more": "{count, plural, one {그리고 다른 작업 #개} other {그리고 다른 작업 #개}}",
+    "open": {
+      "browser": "브라우저 보기",
+      "helpers": "도우미 보기",
+      "made": "생성한 항목 열기",
+      "place": "{place} 열기",
+      "details": "모든 작업 보기"
+    }
   }
 }

@@ -151,6 +151,17 @@
     "tryValues": "Andere Werte ausprobieren",
     "reset": "Zurück zu den Anfangswerten",
     "send": "Senden",
+    "sendChoice": "Meine Auswahl senden",
+    "chooseMany": "Wähle zuerst die Anzahl von mindestens einem aus.",
+    "howMany": "Wie viele: {title}",
+    "less": "Einen weniger",
+    "more": "Einen mehr",
+    "lessOf": "Einen weniger: {title}",
+    "moreOf": "Einen mehr: {title}",
+    "least": "Minimum: {n}",
+    "most": "Maximum: {n}",
+    "savePdf": "Drucken oder als PDF speichern",
+    "share": "Teilen",
     "sentShort": "Gesendet",
     "sent": "Deine Antwort wurde bereits gesendet.",
     "readOnly": "Du kannst nur in der Unterhaltung selbst antworten.",
@@ -344,5 +355,25 @@
     "leave": "Diese private Unterhaltung verlassen",
     "deleteNow": "Jetzt löschen",
     "deleteSure": "Die Nachrichten, die Schritte und die Antworten werden endgültig gelöscht. Was noch funktioniert, wird gestoppt."
+  },
+  "helpers": {
+    "title": "Helfer bei der Arbeit",
+    "count": "{count, plural, one {# Helfer} other {# Helfer}}",
+    "working": "{count, plural, one {# Helfer} other {# Helfer}}, {working} bei der Arbeit",
+    "named": "Helfer {number} · {goal}",
+    "nameless": "Helfer {number}",
+    "state": {
+      "queued": "Wartet auf seinen Einsatz",
+      "running": "Bei der Arbeit",
+      "waiting_user": "Wartet",
+      "paused": "Angehalten mit seiner Anfrage",
+      "succeeded": "Erledigt",
+      "failed": "Hat seinen Teil nicht abgeschlossen",
+      "cancelled": "Gestoppt",
+      "stopping": "Wird gestoppt…"
+    },
+    "stop": "Stopp",
+    "stopOf": "Helfer {number} stoppen",
+    "shown": "{shown} von {total}, zuerst die bei der Arbeit"
   }
 }

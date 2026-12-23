@@ -196,6 +196,13 @@ enum RequestCmd {
     Find { words: Vec<String> },
     /// See it work, then its answer; the last one without an id
     Follow { request: Option<String> },
+    /// The helpers of a request, and what each does; the last request without an id
+    Helpers {
+        request: Option<String>,
+        /// Stop this one alone, by its number: the request goes on without it
+        #[arg(long, value_name = "NUMBER")]
+        stop: Option<u32>,
+    },
     /// Stop it for good
     Cancel { request: String },
     /// Make it wait
@@ -292,6 +299,15 @@ enum AdminCmd {
         /// Without asking
         #[arg(long)]
         yes: bool,
+    },
+    /// What the server uses, and everything it works on
+    Work {
+        /// Stop this one, by the end of its id
+        #[arg(long, value_name = "ID")]
+        stop: Option<String>,
+        /// Only what takes longer than it should
+        #[arg(long, conflicts_with = "stop")]
+        late: bool,
     },
 }
 
@@ -418,6 +434,9 @@ async fn run(cli: Cli) -> Result<u8> {
                 let id = things::request(c, request.as_deref()).await?;
                 return talk::watch(c, &id, true, out).await;
             }
+            Some(RequestCmd::Helpers { request, stop }) => {
+                things::helpers(c, request.as_deref(), stop, out).await?;
+            }
             Some(RequestCmd::Cancel { request }) => act(c, &request, "cancel", out).await?,
             Some(RequestCmd::Pause { request }) => act(c, &request, "pause", out).await?,
             Some(RequestCmd::Resume { request }) => act(c, &request, "resume", out).await?,
@@ -463,6 +482,7 @@ async fn run(cli: Cli) -> Result<u8> {
             AdminCmd::Settings { words } => settings::instance(c, Some(&words.join(" ")), out).await?,
             AdminCmd::Set { setting, changes } => settings::set(c, &setting, &changes, out).await?,
             AdminCmd::Reset { setting, yes } => settings::reset(c, &setting, yes, out).await?,
+            AdminCmd::Work { stop, late } => things::server_work(c, stop.as_deref(), late, out).await?,
         },
         Cmd::Api { words, data } => match (api::method(&words[0]), words.as_slice()) {
             (Some(method), [_, path]) if path.starts_with('/') => {

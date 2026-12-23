@@ -8,7 +8,7 @@ use axum::{
     extract::{Path, Query, State},
     http::{HeaderMap, HeaderName, StatusCode, header},
     response::{
-        IntoResponse,
+        IntoResponse, Response,
         sse::{Event, KeepAlive, Sse},
     },
 };
@@ -21,6 +21,7 @@ use bragnan_agent::{
 };
 use bragnan_core::Error;
 use bragnan_db::Scope;
+use bragnan_identity::avatar::StoredPicture;
 use serde::{Deserialize, Serialize};
 use tokio::sync::broadcast::error::RecvError;
 use utoipa::{IntoParams, ToSchema};
@@ -841,4 +842,30 @@ pub async fn messages(
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let rows = runs::messages(&mut tx, id, q.limit.unwrap_or(100)).await?;
     Ok(Json(rows.into_iter().map(Into::into).collect()))
+}
+
+#[derive(Deserialize, IntoParams)]
+pub struct AnswerPictureQuery {
+    /// The address of the picture, exactly as the answer has it.
+    pub url: String,
+}
+
+/// A picture of a web page shown in the answer of a request: the server fetches it once and keeps it,
+/// the caller's device never calls the site. Only an address a page or a search gave in the same
+/// conversation is fetched; any other is not found.
+#[utoipa::path(get, operation_id = "getAnswerPicture", path = "/api/v1/runs/{id}/picture", tag = "runs",
+    params(("id" = Uuid, Path), AnswerPictureQuery),
+    responses((status = 200, content_type = "image/jpeg", body = Vec<u8>), (status = 404, body = Problem)))]
+pub async fn answer_picture(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Path(id): Path<Uuid>,
+    Query(q): Query<AnswerPictureQuery>,
+) -> ApiResult<Response> {
+    let p = bragnan_agent::answer_pictures::get(&state.db, ctx.scope(), id, &q.url).await?;
+    // Like the whole API, never kept by the browser: nothing of a private request outlives it there.
+    Ok(super::avatars::serve(StoredPicture {
+        content_type: p.content_type.to_owned(),
+        bytes: p.bytes,
+    })?)
 }

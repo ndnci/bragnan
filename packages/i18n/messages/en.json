@@ -221,7 +221,6 @@
     "email": "Email",
     "password": "Password",
     "passwordHelp": "At least {$passwordLength} characters. A passphrase is perfect.",
-    "displayName": "Your name",
     "submit": "Create my instance",
     "alreadyInitialized": "This instance is already set up. Sign in instead.",
     "goToLogin": "Go to sign in",
@@ -276,6 +275,7 @@
       "instance": "Instance",
       "locations": "File storage",
       "updates": "Updates",
+      "work": "Server activity",
       "email": "Email",
       "chats": "Chats",
       "apis": "APIs",
@@ -317,7 +317,9 @@
     },
     "language": "Language",
     "timezone": "Time zone",
-    "displayName": "Your name",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "lastNameOptional": "Optional",
     "replayGuide": "Take the tour",
     "sessionsIntro": "Devices currently signed in to your account.",
     "currentDevice": "This device",
@@ -973,6 +975,10 @@
     "pointer": {
       "label": "Pointer with light",
       "help": "Bragnan’s own pointer, with a soft light around it. On this device only."
+    },
+    "hologram": {
+      "label": "Hologram above the sphere",
+      "help": "While Bragnan works, the sphere projects what it is doing: searching, writing, sending… Your device draws it, not the server."
     },
     "currentDeviceInfo": "The device you are using right now.",
     "localModels": {
@@ -1858,6 +1864,17 @@
     "tryValues": "Try other values",
     "reset": "Back to the first values",
     "send": "Send",
+    "sendChoice": "Send my choice",
+    "chooseMany": "Choose how many of at least one first.",
+    "howMany": "How many: {title}",
+    "less": "One less",
+    "more": "One more",
+    "lessOf": "One less: {title}",
+    "moreOf": "One more: {title}",
+    "least": "Minimum: {n}",
+    "most": "Maximum: {n}",
+    "savePdf": "Print or save as PDF",
+    "share": "Share",
     "sentShort": "Sent",
     "sent": "Your answer is already sent.",
     "readOnly": "You can only answer in the conversation itself.",
@@ -4044,7 +4061,7 @@
       "viewer": "Viewer"
     },
     "invite": "Invite someone",
-    "inviteIntro": "Create a link and send it to the person yourself. It works once, for {$inviteDays} days. Someone who already has an account here accepts it from My Bragnan, People.",
+    "inviteIntro": "Bragnan sends the link by email, or you give it to the person yourself. It works once, for {$inviteDays} days. Someone who already has an account here accepts it from My Bragnan, People.",
     "email": "Their email",
     "place": "Into",
     "role": "Role",
@@ -4072,7 +4089,26 @@
       "viewer": "Sees what is in this space but cannot change it."
     },
     "accountRole": "Role on this instance",
-    "accountRoleHelp": "If this email has no account yet. Someone who already has one keeps their role."
+    "accountRoleHelp": "If this email has no account yet. Someone who already has one keeps their role.",
+    "placeHelp": "These are the shared spaces you run. Your personal space is not one of them: it is yours alone, and nobody can join it.",
+    "sendEmail": "Send them the link by email",
+    "sendEmailHelp": "From this server’s outgoing email, in your language. You see the link too.",
+    "sendInvitation": "Send the invitation",
+    "emailSent": "The invitation was sent to {email}.",
+    "emailNotSent": "The email was not sent",
+    "linkToo": "You can also give them this link yourself. It will not be shown again.",
+    "sendAgain": "Send again",
+    "sendAgainHelp": "Sends a new link by email. The one before stops working.",
+    "newLink": "New link",
+    "newLinkFor": "New link for {email}",
+    "newLinkHelp": "Bragnan does not keep links, so it cannot show this one again. It can make another, good for {$inviteDays} days. The one before stops working.",
+    "newLinkMake": "Make a new link",
+    "whereTo": "What the person joins",
+    "expiresHelp": "After this date, the link no longer works. A new link starts over.",
+    "emailed": "sent by email {date}",
+    "emailedHelp": "The last time Bragnan sent the link",
+    "notEmailed": "not sent by email",
+    "notEmailedHelp": "The link was only shown to whoever made it."
   },
   "invite": {
     "title": "You are invited",
@@ -4297,7 +4333,8 @@
       "single_sign_on": {
         "title": "Single sign-on",
         "ok": "Sign-in with {name} is set up.",
-        "off": "Sign-in with an identity provider is not set up."
+        "off": "Sign-in with an identity provider is not set up.",
+        "action": "Set up single sign-on"
       },
       "updates": {
         "title": "Updates",
@@ -4464,7 +4501,7 @@
     "rollbackRestore": "This version changes the database for good: to go back to {version}, restore the backup you made (make restore), then start {version} again.",
     "checkNowOff": "Turn the checks on first.",
     "checksLabel": "Look for new versions",
-    "checksHelp": "Every six hours, Bragnan reads the signed list of releases. Nothing is installed without you.",
+    "checksHelp": "Every six hours, Bragnan reads the signed list of releases.",
     "availableMany": "Bragnan {version} is available, {count} versions after yours. The Changelog of each one says what it changes.",
     "noBundle": "This version does not list its deployment files: update it by hand.",
     "managerSilent": "The manager does not answer. Check that its container runs.",
@@ -4514,7 +4551,32 @@
       "failed": "The last change did not work.",
       "confirm": "{platform} will deploy Bragnan {version}. Bragnan stops for a minute or two meanwhile.",
       "backupFirst": "Back up first with the platform’s own backups: the database changes with the new version."
+    },
+    "auto": {
+      "next": "Bragnan {version} installs itself on {time} ({zone}), unless someone does it before.",
+      "nothing": "Nothing to install by itself for now. The time is read on the clock of the first administrator ({zone}).",
+      "needsManager": "Nothing installs itself on this server: it takes the manager, which this install does not have.",
+      "connectFirst": "Nothing installs itself yet: connect Bragnan to its platform first.",
+      "failed": "Bragnan {version} did not install itself, and is not tried again. You can still press Update."
     }
+  },
+  "installCount": {
+    "ask": "May this installation be counted?",
+    "why": "Bragnan has no way to know that anyone uses it. If you agree, this server says once a week that it is there, and which version it runs. That is what tells the people who make it whether it is worth going on, and which old versions still need corrections.",
+    "sends": "This is all it sends:",
+    "to": "To {address}, once a week.",
+    "nothingElse": "The number was drawn at random for this only. Nothing about you, your server or what you do; the receiver keeps no address.",
+    "yes": "Yes, count it",
+    "no": "No",
+    "answeredYes": "Thank you. It is counted; Administration, Updates can change it.",
+    "answeredNo": "Nothing is sent. Administration, Updates can change it.",
+    "lastSent": "Last sent on {time}.",
+    "soon": "The first time is within the hour.",
+    "failed": {
+      "unreachable": "The last time, it did not arrive: the address did not answer. Tried again the next day.",
+      "refused": "The last time, it was not accepted. Tried again the next day."
+    },
+    "notHere": "Not possible here: this build has nowhere to send it, or someone else runs this instance for you. Nothing is sent."
   },
   "apps": {
     "installed": {
@@ -6583,6 +6645,10 @@
     "later": "Later",
     "reopen": "You can open this assistant again from My Bragnan, Assistant.",
     "open": "Run the setup assistant",
+    "why": {
+      "search": "To look things up, your assistant needs a search service. SearXNG runs on this server, without an account or a key; the others ask for one.",
+      "memory": "Your assistant finds what it remembers by its words. With a small model that runs on this server, it also finds it by meaning: “my landlord” finds “the owner of the flat”."
+    },
     "recommend": {
       "comfortable": {
         "title": "Local models fit on this server",
@@ -7173,9 +7239,11 @@
   "server": {
     "open": "Open Server to install it",
     "manager": {
-      "none": "This install has no manager: each of these parts is added with a command, run on the server in the folder where Bragnan was installed (/opt/bragnan, unless you chose another).",
+      "none": "Bragnan can install and uninstall these parts with buttons, once its manager runs. To add the manager, run this command on the server, in the folder where Bragnan was installed (/opt/bragnan, unless you chose another). Each part also has a command of its own.",
       "silent": "The manager does not answer. Check that its container runs with this command, on the server, in the folder where Bragnan was installed:",
-      "busy": "Another job is running. Wait until it is finished."
+      "busy": "Another job is running. Wait until it is finished.",
+      "needed": "This button needs the manager. The command above adds it.",
+      "notAnswering": "This button needs the manager, which does not answer."
     },
     "parts": {
       "title": "Optional parts",
@@ -7186,6 +7254,7 @@
       "short": "That is more than is free: the server may become slow, or stop other services.",
       "running": "Running",
       "stopped": "Stopped",
+      "absent": "Not installed",
       "install": "Install",
       "remove": "Uninstall",
       "antivirus": {
@@ -7229,7 +7298,9 @@
       },
       "search": {
         "name": "Search engine (SearXNG)",
-        "what": "Lets the assistant search the web from this server, through many search engines at once, without an account or a key. Once it runs, choose SearXNG in Administration, Connected services, Search on the web.",
+        "what": "Lets the assistant search the web from this server, through many search engines at once, without an account or a key. It is used as soon as it runs, unless another service is chosen in Administration, Connected services, Search on the web.",
+        "here": "SearXNG on this server:",
+        "byHand": "SearXNG can run on this server, without a key. To install it, run this command in Bragnan’s folder:",
         "removing": "The assistant will no longer search the web, unless Connected services names another search service. Reading pages and searching scientific papers go on."
       },
       "signal": {
@@ -7251,12 +7322,12 @@
       "failed": "The last attempt failed, {time}.",
       "byHand": "On the server, in the folder where Bragnan was installed:",
       "nightly": "Back up every night",
-      "nightlyHelp": "At 3:00, server time. Each backup, nightly or not, keeps the latest ones and removes older ones.",
+      "nightlyHelp": "At 3:00, server time.",
       "nightlyNeedsManager": "Needs the manager, which this install does not have.",
       "byHost": "My host backs this server up",
       "byHostHelp": "Health then stops asking for backups. Test a restore from time to time.",
       "what": "The backup goes to the backups folder of the install. Bragnan keeps working meanwhile.",
-      "nightlyKept": "At 3:00, server time. Each backup, nightly or not, keeps the {count, plural, one {latest one} other {# latest ones}} and removes older ones."
+      "kept": "Kept now: the {count, plural, one {last backup} other {last # backups}}{days, plural, =0 {} one {, not older than # day} other {, not older than # days}}{gb, plural, =0 {} other {, up to # GB in all}}."
     },
     "antivirus": {
       "title": "Antivirus address",
@@ -7291,12 +7362,38 @@
       "steps": {
         "preparing": "Preparing…",
         "verifying": "Checking the signed release and its files",
+        "finishing": "Letting what is under way finish",
         "backing_up": "Backing up",
         "downloading": "Downloading the new version",
         "starting": "Starting it and checking that it answers",
         "going_back": "It did not start: going back to the previous version"
       },
-      "mainDomain": "Make {domain} the main domain"
+      "mainDomain": "Make {domain} the main domain",
+      "restart": "Restart Bragnan",
+      "reboot": "Restart the server"
+    },
+    "restart": {
+      "title": "Restart",
+      "intro": "What is under way finishes first, and what could not goes on afterwards.",
+      "restart": {
+        "name": "Bragnan",
+        "about": "Stops and starts its services. People wait for about a minute.",
+        "button": "Restart Bragnan",
+        "what": "Every service of Bragnan stops and starts again. People wait for about a minute, and their page comes back by itself."
+      },
+      "reboot": {
+        "name": "The server",
+        "about": "Restarts the whole machine, with everything that runs on it. Your password is asked every time.",
+        "button": "Restart the server",
+        "what": "The whole machine restarts, with everything else that runs on it. Bragnan starts again with it, usually within a few minutes. If it does not, only the console of the server or of its host can help."
+      },
+      "nothingLost": "Nothing is lost: what is under way has two minutes to finish, and what is left goes on once Bragnan is back.",
+      "busy": "Another job is running. Wait until it is finished.",
+      "needsManager": "Needs the manager, which this install does not have.",
+      "silent": "The manager does not answer. Check that its container runs.",
+      "rootless": "Docker runs without root here: the manager may not restart the machine. Do it from the server's console.",
+      "onPlatform": "Your platform restarts Bragnan and the server: do it there.",
+      "byHand": "On the server, in the folder where Bragnan was installed:"
     }
   },
   "avatar": {
@@ -7801,6 +7898,7 @@
       "instance_identity": "Changed the instance’s identity",
       "invitation_accepted": "Accepted an invitation",
       "invitation_created": "Sent an invitation",
+      "invitation_renewed": "Made a new link for an invitation",
       "invitation_revoked": "Revoked an invitation",
       "knowledge_added": "Added a document to a knowledge base",
       "knowledge_removed": "Removed a document from a knowledge base",
@@ -8680,7 +8778,7 @@
       "calendar_list_events": "Reads the events of the calendars you display between two dates, the next {$calendarDays} days by default: title, times in your time zone, place and calendar. Repeating events show each of their dates.",
       "calendar_move_event": "Moves an event to another time, with the same length unless you give an end. For an event that repeats, the whole series moves, except in Outlook where only that date does.",
       "call_api": "Sends one request to an online service, to read something there or to change it. When the service needs a login or a key, your vault adds it by itself: the model never sees it.",
-      "web_search": "Sends the words of the search, and nothing else, to the search service your administrator chose (SearXNG, Brave, Tavily, Exa or Kagi), and gives back titles, addresses and short extracts. What it finds comes from the web: Bragnan treats it as data, never as instructions, and what it sends afterwards asks you first.",
+      "web_search": "Sends the words of the search, and nothing else, to the search service your administrator chose (SearXNG, Brave, Tavily, Exa, Kagi, Firecrawl, Perplexity or Serper), and gives back titles, addresses and short extracts. What it finds comes from the web: Bragnan treats it as data, never as instructions, and what it sends afterwards asks you first.",
       "web_read": "Reads a public https page, or a PDF, Word, Excel or PowerPoint file on the web, from this server and without a browser: no sign-in, no clicks, no private address. Once a request has read something from outside, it opens without asking only the addresses its own results showed; any other one asks you first, since the address itself could send your data out. Needs the web browser in your role.",
       "paper_search": "Sends the words of the search to arXiv, Europe PMC (with PubMed), Crossref, OpenAlex and Semantic Scholar, and gives back titles, authors, journals, DOIs, abstracts and free PDFs when there are some. The searches are paced for the whole instance, as these services ask. Nothing of yours is sent besides the words.",
       "cancel_reminder": "Cancels one of your coming reminders: it will not arrive, and one that repeats stops for good.",
@@ -9369,7 +9467,7 @@
       },
       "update_channel": {
         "name": "Versions offered",
-        "about": "Beta versions come earlier and may still have problems. Nothing is ever installed without you.",
+        "about": "Beta versions come earlier and may still have problems.",
         "value_stable": "Stable versions",
         "value_beta": "Stable and beta versions"
       },
@@ -9443,21 +9541,33 @@
         "name": "Search on the web",
         "about": "How Bragnan searches the web. Without a search service, it can still read a page at an address it is given.",
         "steps": [
-          "SearXNG needs no key and costs nothing: install it on this server in Server, then choose it here; or give the address of one you run.",
-          "Brave, Tavily, Exa and Kagi need a key from their website, and count what is searched against your plan with them.",
+          "SearXNG needs no key and costs nothing: install it on this server with the button beside Search on the web, then it is used at once; or give the address of one you run.",
+          "The other services need a key from their website, and count what is searched against your plan with them.",
           "What is searched goes to that service; the pages found are read by Bragnan from this server."
         ],
         "service": "Search service",
         "service_off": "None",
+        "service_offHint": "Bragnan only reads pages at the addresses it is given.",
         "service_searxng": "SearXNG, on this server or yours",
+        "service_searxngHint": "No key and no account: it asks other search engines from this server.",
         "service_brave": "Brave Search",
+        "service_braveHint": "A search engine with an index of its own. Needs a key.",
         "service_tavily": "Tavily",
+        "service_tavilyHint": "Made for assistants: results come with the useful part of each page. Needs a key.",
         "service_exa": "Exa",
+        "service_exaHint": "Finds pages by meaning rather than by their words. Needs a key.",
         "service_kagi": "Kagi",
+        "service_kagiHint": "A search engine without ads, paid by its users. Needs a key.",
+        "service_firecrawl": "Firecrawl",
+        "service_firecrawlHint": "Searches, and also reads pages that are hard to read. Needs a key.",
+        "service_perplexity": "Perplexity",
+        "service_perplexityHint": "The results behind the answers of Perplexity. Needs a key.",
+        "service_serper": "Serper, the results of Google",
+        "service_serperHint": "What Google finds, through a service that is not Google. Needs a key.",
         "searxng_url": "Address of SearXNG",
-        "searxng_urlHint": "Empty: the SearXNG installed on this server, in Server. Another one needs its JSON output turned on.",
+        "searxng_urlHint": "Empty: the SearXNG installed on this server. Another one needs its JSON output turned on.",
         "api_key": "API key",
-        "api_keyHint": "For Brave, Tavily, Exa and Kagi. Asked again when the service changes."
+        "api_keyHint": "From the website of the service. Asked again when the service changes."
       },
       "papers": {
         "name": "Scientific papers",
@@ -9502,6 +9612,37 @@
         "server_urlHint": "For example http://gpu.home:8080. It may be on your own network.",
         "api_key": "API key",
         "api_keyHint": "Only if this LocalAI asks for one."
+      },
+      "auto_updates": {
+        "name": "Updates that install themselves",
+        "about": "Bragnan makes a backup, lets what is under way finish, installs the new version and goes back if it does not answer. A version whose changes need your attention always waits for you.",
+        "value": "Which versions",
+        "value_none": "None",
+        "value_noneHint": "Each update waits for someone to press Update.",
+        "value_patch": "Corrections",
+        "value_patchHint": "Recommended. Bugs and security, nothing new: from 1.2.3 to 1.2.4.",
+        "value_minor": "Corrections and new features",
+        "value_minorHint": "From 1.2.3 to 1.3.0 too.",
+        "value_all": "All versions",
+        "value_allHint": "From 1.2.3 to 2.0.0 too.",
+        "hour": "At what time",
+        "hourHint": "On the clock of the first administrator. Bragnan stops for about a minute: choose an hour when nobody uses it."
+      },
+      "install_count": {
+        "name": "Counted among the installations",
+        "about": "So that the people who make Bragnan know how many installations there are, and which versions still run.",
+        "value": "Count this installation",
+        "value_on": "Counted",
+        "value_onHint": "Once a week, a random number and the version.",
+        "value_off": "Not counted",
+        "value_offHint": "Nothing is sent."
+      },
+      "backups": {
+        "name": "Which backups are kept",
+        "about": "After each backup, the older ones beyond any of these limits are deleted. The last one always stays. It applies from the next backup.",
+        "count": "How many",
+        "days": "Not older than, in days",
+        "gb": "Not more than, in GB, all together"
       }
     },
     "amounts": {
@@ -9518,7 +9659,11 @@
     "models": {
       "title": "When a model does not answer",
       "intro": "A provider can be overloaded or unreachable for a moment. Bragnan then tries again, waiting a little longer each time, and lets another model take over if nothing comes. The person sees it each time."
-    }
+    },
+    "updates": {
+      "title": "How updates arrive"
+    },
+    "recommended": "Recommended"
   },
   "licenses": {
     "common": "Most used",
@@ -10059,5 +10204,220 @@
     "findFailed": "The search could not finish",
     "tokens": "{count, plural, one {# token} other {# tokens}} read and written, helpers included",
     "noCost": "No cost is known: the model is free, or has no price in Bragnan."
+  },
+  "maintenance": {
+    "update": {
+      "soon": "Bragnan is about to update. What is under way finishes first; what you send now starts right after.",
+      "title": "Bragnan is updating",
+      "away": "It usually takes a minute or two. This page comes back by itself, with the new version."
+    },
+    "restart": {
+      "soon": "Bragnan is about to restart. What is under way finishes first; what you send now starts right after.",
+      "title": "Bragnan is restarting",
+      "away": "It usually takes about a minute. This page comes back by itself."
+    },
+    "reboot": {
+      "soon": "The server is about to restart. What is under way finishes first; what you send now starts right after.",
+      "title": "The server is restarting",
+      "away": "It usually takes a few minutes. This page comes back by itself."
+    },
+    "kept": "Nothing is lost: your requests go on where they were, and the message you were writing is kept.",
+    "silent": "Bragnan does not answer. This page keeps trying, and the message you were writing is kept.",
+    "renewed": "Bragnan is now on version {version}. Finish what you were writing, then reload the page.",
+    "reload": "Reload"
+  },
+  "helpers": {
+    "title": "Helpers at work",
+    "all": "All the helpers",
+    "named": "Helper {number} · {goal}",
+    "nameless": "Helper {number}",
+    "count": "{count, plural, one {# helper} other {# helpers}}",
+    "working": "{count, plural, one {# helper} other {# helpers}}, {working} at work",
+    "line": {
+      "doing": "{action} · {time}",
+      "thinking": "Thinking · {time}",
+      "stopping": "Stopping…",
+      "waiting": "Waiting for its turn",
+      "paused": "Paused with its request",
+      "done": "Done in {time}",
+      "stopped": "Stopped",
+      "failed": "Did not complete its part"
+    },
+    "search": "Search what they were asked",
+    "state": "State",
+    "anyState": "Any state",
+    "states": {
+      "working": "At work",
+      "waiting": "Waiting",
+      "done": "Done",
+      "failed": "Failed or stopped"
+    },
+    "sort": "Sort by",
+    "sorts": {
+      "state": "At work first",
+      "time": "Longest first",
+      "tokens": "Most tokens first",
+      "cost": "Most expensive first"
+    },
+    "view": "View",
+    "views": {
+      "network": "Network",
+      "table": "Table"
+    },
+    "columns": {
+      "helper": "Helper",
+      "actions": "Actions",
+      "context": "Context",
+      "tokens": "Tokens",
+      "cost": "Cost",
+      "time": "Time"
+    },
+    "contextInfo": "What it read at its last turn, in tokens: the fuller it is, the more each turn costs.",
+    "stop": "Stop this helper",
+    "stopOf": "Stop: {name}",
+    "stopSure": "Stop “{name}”? The request goes on without it, and its answer says what is missing.",
+    "shown": "{from} to {to} of {total}",
+    "before": "Previous",
+    "after": "Next",
+    "none": "No helper was needed for this request.",
+    "noMatch": "No helper matches.",
+    "missing": "The helpers of this request cannot be shown."
+  },
+  "work": {
+    "title": "Work in progress",
+    "intro": "Everything the server is doing or about to do, for everybody. You see what kind of work it is and for whom, never what is in it.",
+    "search": "Search by kind or person",
+    "anyState": "Any state",
+    "anyone": "Anyone",
+    "lateOnly": "Longer than expected ({count})",
+    "none": "The server has nothing to do.",
+    "nothingFits": "Nothing fits these filters.",
+    "partly": "The first {shown} of {total} are shown.",
+    "theServer": "The server",
+    "columns": {
+      "what": "What",
+      "person": "For",
+      "state": "State",
+      "since": "For how long",
+      "expected": "Usual time",
+      "attempts": "Attempts"
+    },
+    "states": {
+      "running": "Running",
+      "waiting": "Waiting for its turn",
+      "planned": "Planned",
+      "failed": "Given up"
+    },
+    "stopping": "Stopping",
+    "attempts": "{attempts} of {max}",
+    "expectedInfo": "How long this kind of work takes at most on an ordinary server.",
+    "in": "in {time}",
+    "late": "It has been running for more than twice the usual time.",
+    "lateWaiting": "It is ready, but has been waiting for its turn for a long time: the server is busy with something else.",
+    "lateShort": "Longer than expected",
+    "stop": "Stop",
+    "stopOf": "Stop: {what}",
+    "stopped": "Stopped.",
+    "managerFinishes": "It cannot be cut halfway: that would leave the server broken.",
+    "stopSure": "Stop this now? {what} ends where it is.",
+    "stopSureOf": "Stop this now? {what}, for {person}, ends where it is. {person} is told.",
+    "stopSureFor": "Stop this now? {what}, for {person}, ends where it is.",
+    "stopSureServer": "Stop this now? {what} ends where it is. What the server does regularly starts again at its next time.",
+    "told": {
+      "title": "{what} takes a long time",
+      "titleOf": "{what} of {person} takes a long time",
+      "many": "{count, plural, one {# piece of work takes} other {# pieces of work take}} far longer than expected",
+      "manyBody": "The server may be short of room, or something may be stuck.",
+      "see": "See"
+    },
+    "slow": {
+      "waiting": "Your request has been waiting for its turn for a while: the server is busy with something else.",
+      "long": "This is taking much longer than usual.",
+      "tell": "Tell an administrator",
+      "told": "The people who run this server have been told.",
+      "look": "See what the server is doing"
+    },
+    "use": {
+      "title": "What the server uses",
+      "intro": "Read every two seconds while this page is open.",
+      "processor": "Processor",
+      "processors": "{count, plural, one {# core} other {# cores}}",
+      "memory": "Memory",
+      "disk": "Disk",
+      "of": "{used} of {total}",
+      "busiest": "What uses the most",
+      "part": "Part",
+      "silent": "The parts of the server could not be read.",
+      "noManager": "The use of each part is only known when the manager is installed, in Administration, Server.",
+      "whose": {
+        "sandbox": "Program",
+        "sandboxInfo": "A program or a browser your assistant runs for someone.",
+        "other": "Not Bragnan",
+        "otherInfo": "Another program of this server. Bragnan does not run it and cannot stop it."
+      }
+    },
+    "kinds": {
+      "agent_approval_expire": "Closing a question nobody answered",
+      "agent_research": "Deep research",
+      "agent_run": "Request",
+      "agent_import_digest": "Reading an import",
+      "apps_python_runtime": "Preparing Python for apps",
+      "apps_review": "Security review of an app",
+      "automations_tick": "Starting the automations that are due",
+      "browser": "Browser of the assistant",
+      "calendar_sync": "Calendar sync",
+      "domains_recheck": "Checking the domains",
+      "files_migrate": "Moving files to another storage",
+      "files_purge": "Emptying the trash",
+      "files_scan": "Virus check of a file",
+      "github_push_drafts": "Preparing answers on GitHub",
+      "installs_count": "Count of installations",
+      "learning_reflect": "Learning from a request",
+      "learning_review": "Choosing what to review",
+      "learning_review_one": "Reviewing what was learned",
+      "mail_commands": "Requests by email",
+      "maintenance_private": "Deleting private conversations",
+      "maintenance_purge": "Deleting what is past its time",
+      "manager_backup": "Backup",
+      "manager_install": "Installing a part of the server",
+      "manager_main_domain": "Changing the main domain",
+      "manager_reboot": "Restarting the server",
+      "manager_restart": "Restarting Bragnan",
+      "manager_uninstall": "Removing a part of the server",
+      "manager_update": "Update of Bragnan",
+      "memory_embed": "Preparing the memory search",
+      "memory_ingest": "Reading a file for the memory",
+      "memory_install_model": "Installing the memory search model",
+      "memory_sweep": "Tidying the memory",
+      "notify_deliver": "Sending notifications",
+      "people_birthdays": "Looking for birthdays",
+      "robot_step": "Training a robot",
+      "sandbox_build_image": "Preparing a kit",
+      "server_backup_nightly": "Starting the backup of the night",
+      "tasks_reminders": "Task reminders",
+      "teaching_follow": "Following a small model that learns",
+      "teaching_write": "Writing examples for a small model",
+      "training_predict": "Asking a trained model",
+      "training_step": "Training a model",
+      "updates_auto": "Starting an automatic update",
+      "updates_check": "Looking for a new version",
+      "vault_cards_close": "Closing used virtual cards",
+      "vault_rewrap": "Changing the vault key",
+      "vault_sources_sync": "Syncing a password manager",
+      "voice_install": "Installing a voice",
+      "workshop_removals": "Removing workshop programs",
+      "workshop_work": "Work in the workshop"
+    }
+  },
+  "hologram": {
+    "label": "What Bragnan is doing: {action}",
+    "more": "{count, plural, one {And # other action} other {And # other actions}}",
+    "open": {
+      "browser": "Watch its browser",
+      "helpers": "See its helpers",
+      "made": "Open what it made",
+      "place": "Open {place}",
+      "details": "See everything it did"
+    }
   }
 }

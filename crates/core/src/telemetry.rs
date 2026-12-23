@@ -1,4 +1,4 @@
-//! Structured logging initialisation. No external telemetry is ever sent by default.
+//! Structured logging initialisation. Logs and metrics never leave the instance by themselves.
 
 use std::path::Path;
 

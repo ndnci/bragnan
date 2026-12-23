@@ -74,6 +74,11 @@ export function TopicNote({ filed, runId }: { filed: RoutedContext; runId: strin
           size="compact-xs"
           variant="light"
           className="max-w-full"
+          // A long title goes to the next line: cut, nobody knows where it goes back.
+          styles={{
+            root: { height: "auto", minHeight: "var(--button-height)", paddingBlock: 2 },
+            label: { whiteSpace: "normal", textAlign: "start", overflowWrap: "anywhere" },
+          }}
           leftSection={<act.icon size={13} aria-hidden="true" />}
           loading={move.isPending}
           onClick={() =>

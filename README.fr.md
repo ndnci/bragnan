@@ -1,4 +1,4 @@
-<!-- from b6e8d801cbc9 -->
+<!-- from ebd69c544405 -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/wordmark-dark.png">
@@ -7,9 +7,9 @@
 </p>
 
 <p align="center">
-  <strong>Pas un chatbot de plus. Votre propre intelligence.</strong><br>
-  Un assistant privé avec mémoire, fichiers, tâches, e-mail, voix et applications, qui fonctionne sur votre serveur
-  avec les modèles de langage que vous choisissez.
+  <strong>Pas un énième chatbot. Votre propre intelligence.</strong><br>
+  Un assistant privé avec mémoire, fichiers, tâches, e-mail, voix et applications, qui tourne sur votre serveur
+  avec les modèles de langage de votre choix.
 </p>
 
 <!-- languages -->
@@ -54,7 +54,13 @@
 
 ---
 
-Bragnan est un assistant que vous hébergez vous-même. Il se souvient de ce qui compte pour vous, travaille avec vos fichiers, tâches, calendrier et e-mail, et demande avant de faire quoi que ce soit ayant un effet à l’extérieur. Il fonctionne sur un serveur Linux avec Docker, conserve vos données dans votre PostgreSQL et vos volumes, et dialogue avec les fournisseurs de modèles que vous connectez : ceux hébergés avec vos propres clés, ou Ollama sur votre propre matériel. Il n’envoie rien vous concernant ou concernant votre instance aux personnes qui le fabriquent.
+Bragnan est un assistant que vous hébergez vous-même. Il retient ce qui compte pour vous, travaille avec vos
+fichiers, tâches, agenda et e-mail, et demande avant toute action ayant un effet à l’extérieur. Il tourne
+sur un serveur Linux avec Docker, conserve vos données dans votre PostgreSQL et vos volumes, et dialogue
+avec les fournisseurs de modèles que vous connectez : ceux hébergés avec vos propres clés, ou Ollama sur votre propre
+matériel. Il n’envoie rien sur vous ou ce que vous faites à ses créateurs. Si vous acceptez quand il le demande, il
+leur indique une fois par semaine qu’une installation supplémentaire existe : [un nombre aléatoire et sa
+version](docs/operations/install-count.md), rien d’autre.
 
 <!-- from a87c3da18d78 -->
 ## Démarrage rapide
