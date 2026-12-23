@@ -711,31 +711,23 @@ async fn interfaces_call_their_own_tools_under_the_users_rules() {
     assert_eq!(s, StatusCode::NOT_FOUND);
 }
 
-/// The real example app, when it was built (`make apps-examples`): its tools work end to end.
+/// The real example app, from its folder: its tools work end to end. Its module is there whenever these
+/// tests compile (`scripts/build-example-apps.sh --modules`, which `app_drafts.rs` needs too).
 #[tokio::test]
 async fn the_habits_example_runs_through_the_api() {
-    let path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../examples/apps/dist/habits.bragnan");
-    let Ok(bytes) = std::fs::read(&path) else {
-        eprintln!("skipped: {} not built", path.display());
-        return;
-    };
-    // Re-sign the example with a key this instance trusts.
-    let pkg = bragnan_apps::package::read(&bytes).unwrap();
-    let dir = std::env::temp_dir().join(format!("bragnan-habits-{}", uuid::Uuid::now_v7()));
-    for (name, data) in &pkg.files {
-        if name.starts_with("META/") {
-            continue;
-        }
-        let p = dir.join(name);
-        std::fs::create_dir_all(p.parent().unwrap()).unwrap();
-        std::fs::write(p, data).unwrap();
-    }
+    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
+    // What `make apps-examples` packages: the folder, with the SDK's script beside its page.
+    let (_, example) = bragnan_apps::package::build(&root.join("examples/apps/habits/app"), None).unwrap();
+    let mut files = example.files;
+    files.retain(|name, _| !name.starts_with("META/"));
+    let script = std::fs::read(root.join("sdk/js/bragnan-app.js")).unwrap();
+    files.insert("ui/bragnan-app.js".to_owned(), script);
+    // Signed with a key this instance trusts.
     let (key, public_key) = bragnan_apps::package::generate_key().unwrap();
     let (signed, checksum) = {
-        let (b, p) = bragnan_apps::package::build(&dir, Some(&key)).unwrap();
+        let (b, p) = bragnan_apps::package::pack(files, Some(&key)).unwrap();
         (b, p.checksum)
     };
-    std::fs::remove_dir_all(&dir).unwrap();
     let i = instance(&public_key).await;
     assert_eq!(call(&i.app, upload(&i.ada, signed)).await.0, StatusCode::CREATED);
     let all = list(&i, &i.bob).await["apps"][0]["latest"]["permissions"].clone();
