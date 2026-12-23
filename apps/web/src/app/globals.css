@@ -34,6 +34,8 @@
   /* Behind the sphere, and what it becomes at the bottom of the screen. */
   --sky: none;
   --sky-foot: var(--bg);
+  /* What dims the page behind a window (lib/theme.ts). */
+  --veil: #000;
   /* Mantine's dark yellow is a solid brown: a tint of our own warning ink reads better. */
   --mantine-color-yellow-light: color-mix(in srgb, var(--warn) 13%, transparent);
   --mantine-color-yellow-light-color: var(--warn);
@@ -58,6 +60,8 @@
     radial-gradient(70% 60% at 8% 0%, #cad3ff 0%, #cad3ff8c 28%, #cad3ff2e 52%, #cad3ff00 80%),
     radial-gradient(70% 70% at 100% 10%, #e2cbfc 0%, #e2cbfc8c 28%, #e2cbfc2e 52%, #e2cbfc00 80%),
     linear-gradient(180deg, #dfdffc 0%, #ece4fa 45%, var(--sky-foot) 100%);
+  /* Black over the morning turns brown. */
+  --veil: #2a2350cc;
   /* Mantine's light yellow and teal text are too pale on white; use our status inks instead. */
   --mantine-color-yellow-light-color: var(--warn);
   --mantine-color-teal-light-color: var(--ok);
