@@ -3589,6 +3589,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/files/{id}/picture": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A small copy of a picture (PNG, JPEG or WebP), for a message or a gallery: decoded within limits and
+         *     encoded again, so that nothing else the file holds comes with it. 404 for anything else.
+         */
+        get: operations["getFilePicture"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/files/{id}/restore": {
         parameters: {
             query?: never;
@@ -15333,6 +15353,8 @@ export interface components {
             created_at: string;
             error_code?: string | null;
             error_message?: string | null;
+            /** @description Those of them the person can still open, as they are shown with what was asked. */
+            files?: components["schemas"]["SentFileDto"][] | null;
             /** Format: date-time */
             finished_at?: string | null;
             /** Format: uuid */
@@ -15612,6 +15634,16 @@ export interface components {
              */
             limit_usd?: number | null;
             service: components["schemas"]["TeachingServiceName"];
+        };
+        /** @description A file sent with a request. */
+        SentFileDto: {
+            /** Format: uuid */
+            id: string;
+            /** @description Read from its bytes: a picture (`image/…`) has a small copy at `/files/{id}/picture`. */
+            mime: string;
+            name: string;
+            /** Format: int64 */
+            size: number;
         };
         /** @description Everything the manager can do. */
         ServerAction: {
@@ -26958,6 +26990,43 @@ export interface operations {
                 };
             };
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getFilePicture: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/jpeg": number[];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
