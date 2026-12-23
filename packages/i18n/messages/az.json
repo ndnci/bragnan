@@ -6915,7 +6915,8 @@
       "garden": "Bağ layihəsinin harada olduğunu xülasə et.",
       "week": "Bu həftə hansı tapşırıqlar vaxtıdır?",
       "budget": "Lissabon səfərinin qiyməti kimin gəldiyinə görə nə qədər olacaq?",
-      "orbits": "Mənə Yerin və Ayın Günəş ətrafında necə hərəkət etdiyini göstər."
+      "orbits": "Mənə Yerin və Ayın Günəş ətrafında necə hərəkət etdiyini göstər.",
+      "plants": "Bağın neçə bitkiyə ehtiyacı var və onların qiyməti nə qədər olacaq?"
     },
     "plan": {
       "recall": {
@@ -6961,6 +6962,24 @@
       "earth": "Yer",
       "moon": "Ay",
       "scale": "Ölçülər və məsafələr <b>miqyaslı deyil</b>: real olanlarla, Yer görünməyəcək qədər kiçik olardı."
+    },
+    "plants": {
+      "intro": "Bu, üç hündür lək üçün kifayətdir. Hər birinin sayını dəyişin: aşağıdakı sifariş buna uyğun yenilənir və PDF kimi saxlanıla bilər.",
+      "title": "Üç lək üçün bitkilər",
+      "lavender": "Lavanda",
+      "rosemary": "Rozmarin",
+      "thyme": "Sürünən kəklikotu",
+      "lavenderAbout": "Cənub divarı boyunca, hər 40 sm-dən bir.",
+      "rosemaryAbout": "Hər ləkin küncündə bir.",
+      "thymeAbout": "Yeri örtür, beləliklə alaq otları az olur.",
+      "badge": "Az su",
+      "order": "Riverside Tingliyi üçün sifariş",
+      "plant": "Bitki",
+      "many": "Neçə",
+      "price": "Hər birinin qiyməti",
+      "cost": "Xərc",
+      "total": "Cəmi",
+      "left": "Bağ büdcəsindən terras üçün <b>{left}</b> qalır."
     },
     "offlineReply": "Oflayn test modeli (heç bir AI provayder qoşulmayıb): “{request}” mesajınızı aldım. Həqiqi cavablar üçün Bragnanımda <arrow></arrow> Modellər bölməsində bir model provayderi qoşun.",
     "install": "Bragnanı quraşdır",

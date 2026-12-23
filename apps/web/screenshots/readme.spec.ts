@@ -33,6 +33,7 @@ const REQUESTS = [
   "Which tasks are due this week?",
   "What will the trip to Lisbon cost, depending on who comes?",
   "Show me how the Earth and the Moon move around the Sun.",
+  "How many plants does the garden need, and what will they cost?",
 ];
 const { demo } = JSON.parse(readFileSync("../../packages/i18n/messages/en.json", "utf8")) as {
   demo: DemoTexts;
@@ -476,6 +477,62 @@ test("an answer in 3D", async () => {
     // The Earth beside the Sun, neither before nor behind it.
     await moveTo(0.13, page.getByTestId("answer-full"));
   });
+});
+
+test("quantities that fill a document", async () => {
+  const address = await answered("plants", "/answer");
+  await shoot("document", async () => {
+    await page.goto(address);
+    const answer = page.getByTestId("answer-full");
+    await expect(answer.getByRole("table")).toBeVisible();
+    // One more than it proposed: the order follows.
+    await answer
+      .getByRole("button", { name: /lavender/i })
+      .last()
+      .click();
+  });
+});
+
+/** What the sphere projects while it works: the newest action in front. */
+test("the hologram of a request under way", async () => {
+  const address = await answered("trip");
+  const id = address.split("/").pop()!;
+  const event = (name: string, payload: object) => `event: ${name}\ndata: ${JSON.stringify({ payload })}\n\n`;
+  const { events } = recorded!.runs.find((r) => r.request === demo.requests.trip)!;
+  // Its beginning as it was recorded, then what it has under way.
+  const begun = events.slice(0, events.indexOf("event: step.created"));
+  await page.unroute(`**/api/v1/runs/${id}/events/stream*`);
+  await page.route(`**/api/v1/runs/${id}/events/stream*`, (route) =>
+    route.fulfill({
+      contentType: "text/event-stream",
+      body: [
+        // No second try: it would tell the same again.
+        "retry: 600000\n\n",
+        begun,
+        event("run.status", { status: "running" }),
+        ...["web_search", "calendar_list_events"].map((tool, i) =>
+          event("step.created", {
+            step_id: `00000000-0000-7000-8000-00000000000${i}`,
+            kind: "tool",
+            tool,
+            title: tool,
+            status: "running",
+          }),
+        ),
+      ].join(""),
+    }),
+  );
+  // Its real light, which moves: where motion is reduced a plain picture takes its place. The only picture
+  // here that is not the same twice.
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await shoot("hologram", async () => {
+    await page.goto(address);
+    await expect(page.getByTestId("hologram")).toHaveAttribute("data-scene", "calendar");
+    await expect(page.locator(".hologram-beam")).toHaveCount(0);
+    // It opens, and the sky and the sphere take their places: slowly where a processor draws them.
+    await page.waitForTimeout(8_000);
+  });
+  await page.emulateMedia({ reducedMotion: "reduce" });
 });
 
 test("the memory map", async () => {

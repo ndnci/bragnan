@@ -6915,7 +6915,8 @@
       "garden": "Summarise where the garden project stands.",
       "week": "Which tasks are due this week?",
       "budget": "What will the trip to Lisbon cost, depending on who comes?",
-      "orbits": "Show me how the Earth and the Moon move around the Sun."
+      "orbits": "Show me how the Earth and the Moon move around the Sun.",
+      "plants": "How many plants does the garden need, and what will they cost?"
     },
     "plan": {
       "recall": {
@@ -6961,6 +6962,24 @@
       "earth": "Earth",
       "moon": "Moon",
       "scale": "The sizes and the distances are <b>not to scale</b>: with the real ones, the Earth would be too small to be seen."
+    },
+    "plants": {
+      "intro": "Here is enough for the three raised beds. Change how many of each: the order below follows, and it can be saved as a PDF.",
+      "title": "Plants for the three beds",
+      "lavender": "Lavender",
+      "rosemary": "Rosemary",
+      "thyme": "Creeping thyme",
+      "lavenderAbout": "Along the south wall, one every 40 cm.",
+      "rosemaryAbout": "One at the corner of each bed.",
+      "thymeAbout": "Covers the ground, so there is less to weed.",
+      "badge": "Little water",
+      "order": "Order for Riverside Nursery",
+      "plant": "Plant",
+      "many": "How many",
+      "price": "Price each",
+      "cost": "Cost",
+      "total": "In all",
+      "left": "It leaves <b>{left}</b> of the garden budget for the terrace."
     },
     "offlineReply": "Offline test model (no AI provider is connected): I received your message “{request}”. Connect a model provider in My Bragnan <arrow></arrow> Models for real answers.",
     "install": "Install Bragnan",

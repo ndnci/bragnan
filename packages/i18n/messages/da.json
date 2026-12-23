@@ -6915,7 +6915,8 @@
       "garden": "Opsummer, hvor haveprojektet står.",
       "week": "Hvilke opgaver skal afsluttes denne uge?",
       "budget": "Hvad vil turen til Lissabon koste, afhængigt af hvem der kommer?",
-      "orbits": "Vis mig, hvordan Jorden og Månen bevæger sig omkring Solen."
+      "orbits": "Vis mig, hvordan Jorden og Månen bevæger sig omkring Solen.",
+      "plants": "Hvor mange planter har haven brug for, og hvad vil de koste?"
     },
     "plan": {
       "recall": {
@@ -6961,6 +6962,24 @@
       "earth": "Jorden",
       "moon": "Månen",
       "scale": "Størrelserne og afstandene er <b>ikke i målestok</b>: med de rigtige ville Jorden være for lille til at blive set."
+    },
+    "plants": {
+      "intro": "Her er nok til de tre højbede. Skift antallet af hver: bestillingen nedenfor følger med, og den kan gemmes som PDF.",
+      "title": "Planter til de tre bede",
+      "lavender": "Lavendel",
+      "rosemary": "Rosmarin",
+      "thyme": "Krybende timian",
+      "lavenderAbout": "Langs sydmuren, en for hver 40 cm.",
+      "rosemaryAbout": "En i hjørnet af hvert bed.",
+      "thymeAbout": "Dækker jorden, så der er mindre at luge.",
+      "badge": "Lidt vand",
+      "order": "Bestilling til Riverside Nursery",
+      "plant": "Plante",
+      "many": "Hvor mange",
+      "price": "Pris pr. stk.",
+      "cost": "Omkostning",
+      "total": "I alt",
+      "left": "Det efterlader <b>{left}</b> af havebudgettet til terrassen."
     },
     "offlineReply": "Offline testmodel (ingen AI-udbyder er tilsluttet): Jeg modtog din besked “{request}”. Tilslut en modeludbyder i Min Bragnan <arrow></arrow> Modeller for rigtige svar.",
     "install": "Installer Bragnan",

@@ -6915,7 +6915,8 @@
       "garden": "Bahçe projesinin durumunu özetleyin.",
       "week": "Bu hafta hangi görevlerin süresi doluyor?",
       "budget": "Kimin geldiğine bağlı olarak Lizbon gezisi ne kadara mal olur?",
-      "orbits": "Dünya ve Ay'ın Güneş etrafında nasıl döndüğünü bana gösterin."
+      "orbits": "Dünya ve Ay'ın Güneş etrafında nasıl döndüğünü bana gösterin.",
+      "plants": "Bahçenin kaç bitkiye ihtiyacı var ve bunların maliyeti ne olacak?"
     },
     "plan": {
       "recall": {
@@ -6961,6 +6962,24 @@
       "earth": "Dünya",
       "moon": "Ay",
       "scale": "Boyutlar ve mesafeler <b>ölçekli değildir</b>: gerçek olanlarla Dünya görülemeyecek kadar küçük olurdu."
+    },
+    "plants": {
+      "intro": "Bu, üç yükseltilmiş tarh için yeterli. Her birinin sayısını değiştirin: aşağıdaki sipariş buna göre güncellenir ve PDF olarak kaydedilebilir.",
+      "title": "Üç tarh için bitkiler",
+      "lavender": "Lavanta",
+      "rosemary": "Biberiye",
+      "thyme": "Sürünen kekik",
+      "lavenderAbout": "Güney duvarı boyunca, her 40 cm'de bir.",
+      "rosemaryAbout": "Her tarhın köşesinde bir tane.",
+      "thymeAbout": "Toprağı kaplar, böylece daha az ot temizliği gerekir.",
+      "badge": "Az su",
+      "order": "Riverside Fidanlığı için Sipariş",
+      "plant": "Bitki",
+      "many": "Kaç tane",
+      "price": "Birim fiyat",
+      "cost": "Maliyet",
+      "total": "Toplam",
+      "left": "Bahçe bütçesinden teras için <b>{left}</b> kalır."
     },
     "offlineReply": "Çevrimdışı test modeli (hiçbir AI sağlayıcısı bağlı değil): Mesajınızı aldım “{request}”. Gerçek cevaplar için Bragnan'ım <arrow></arrow> Modeller'de bir model sağlayıcısı bağlayın.",
     "install": "Bragnan'ı yükle",

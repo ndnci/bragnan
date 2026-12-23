@@ -6915,7 +6915,8 @@
       "garden": "Résume où en est le projet du jardin.",
       "week": "Quelles tâches sont à rendre cette semaine ?",
       "budget": "Combien coûtera le voyage à Lisbonne selon qui vient ?",
-      "orbits": "Montrez-moi comment la Terre et la Lune tournent autour du Soleil."
+      "orbits": "Montrez-moi comment la Terre et la Lune tournent autour du Soleil.",
+      "plants": "De combien de plantes le jardin a-t-il besoin et combien coûteront-elles ?"
     },
     "plan": {
       "recall": {
@@ -6961,6 +6962,24 @@
       "earth": "Terre",
       "moon": "Lune",
       "scale": "Les tailles et les distances ne sont <b>pas à l’échelle</b> : avec les vraies, la Terre serait trop petite pour être vue."
+    },
+    "plants": {
+      "intro": "Voici assez pour les trois plates-bandes surélevées. Modifiez la quantité de chacune : la commande ci-dessous suit, et elle peut être enregistrée en PDF.",
+      "title": "Plantes pour les trois plates-bandes",
+      "lavender": "Lavande",
+      "rosemary": "Romarin",
+      "thyme": "Thym rampant",
+      "lavenderAbout": "Le long du mur sud, une tous les 40 cm.",
+      "rosemaryAbout": "Un au coin de chaque plate-bande.",
+      "thymeAbout": "Couvre le sol, donc moins de désherbage.",
+      "badge": "Peu d'eau",
+      "order": "Commande pour la pépinière Riverside",
+      "plant": "Plante",
+      "many": "Combien",
+      "price": "Prix unitaire",
+      "cost": "Coût",
+      "total": "Total",
+      "left": "Il reste <b>{left}</b> du budget jardin pour la terrasse."
     },
     "offlineReply": "Modèle de test hors ligne (aucun fournisseur d’IA n’est connecté) : j’ai reçu votre message « {request} ». Connectez un fournisseur dans Mon Bragnan <arrow></arrow> Modèles pour de vraies réponses.",
     "install": "Installer Bragnan",
