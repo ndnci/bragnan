@@ -1,6 +1,6 @@
 /** The files of the message being written, as small squares above the words. */
 import { useRef, useState, type ComponentRef } from "react";
-import { Image, Modal, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Image, Modal, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslations } from "use-intl";
 import { characters, viewOf, type DraftItem } from "@bragnan/client/draft";
@@ -9,6 +9,7 @@ import { Icon } from "../icons";
 import { Button } from "../kit";
 import { Sheet } from "../Sheet";
 import { useTheme } from "../theme";
+import { Text } from "@/ui/Text";
 
 type Item = DraftItem<PhoneFile>;
 

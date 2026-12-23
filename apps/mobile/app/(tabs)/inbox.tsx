@@ -2,7 +2,7 @@
  * Actions waiting for an answer, then the inbox one subject per line (ADR-0068): an automation or
  * a theme, with its unread count. Everything is fetched from the instance, never from a push.
  */
-import { RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
+import { RefreshControl, ScrollView, StyleSheet, View } from "react-native";
 import { useRouter } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "use-intl";
@@ -16,6 +16,7 @@ import { hourLabel, subjectName, subjectPreview } from "@/subjects";
 import { Button, Label, Note, Row, Title } from "@/ui/kit";
 import { SkeletonRows } from "@/ui/Skeleton";
 import { useTheme } from "@/ui/theme";
+import { Text } from "@/ui/Text";
 
 export default function Inbox() {
   const t = useTranslations("inbox");

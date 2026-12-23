@@ -3,7 +3,7 @@
  * compare the instance key by eye. The code is only sent once the instance proved its key.
  */
 import { useEffect, useRef, useState } from "react";
-import { Image, StyleSheet, Text, View } from "react-native";
+import { Image, StyleSheet, View } from "react-native";
 import { CameraView, useCameraPermissions } from "expo-camera";
 import * as Device from "expo-device";
 import { useLocalSearchParams, useRouter } from "expo-router";
@@ -22,6 +22,7 @@ import { hasDemo } from "@/demo";
 import { allowHttp, useApp } from "@/state";
 import { Button, Card, Field, Note, Screen, Title } from "@/ui/kit";
 import { useTheme } from "@/ui/theme";
+import { Text } from "@/ui/Text";
 
 type Mode = "menu" | "scan" | "paste" | "manual";
 

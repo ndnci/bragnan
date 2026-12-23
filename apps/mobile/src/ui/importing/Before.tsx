@@ -1,6 +1,6 @@
 /** Before an import: what the archive holds, what comes, and what the assistant reads of it. */
 import { useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { useFormatter, useTranslations } from "use-intl";
 import { cardsOfPreview, costOf, IMPORT_PARTS, isPart, priceOf } from "@bragnan/client/imports";
 import type { Schemas } from "@bragnan/sdk";
@@ -8,6 +8,7 @@ import { Button, Card, Label, Note, Row, Title, Toggle } from "../kit";
 import { Pick } from "../Pick";
 import { useTheme } from "../theme";
 import { ImportCards, Tick } from "./Cards";
+import { Text } from "@/ui/Text";
 
 export type Asked = Schemas["RunAgentImport"];
 type Part = Schemas["AgentImportPart"];

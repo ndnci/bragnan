@@ -1,7 +1,7 @@
 /** What the assistant is doing now, in a few words, with the way to pause it and to go on (the web's
  *  bubble beside the sphere). */
 import { useMutation } from "@tanstack/react-query";
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Pressable, StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 import type { RunView } from "@bragnan/client";
 import { currentStage, doing } from "@bragnan/client/stages";
@@ -13,6 +13,7 @@ import { mix, useTheme } from "../theme";
 import { useToolName } from "../toolName";
 import { Said } from "./Bubble";
 import type { PhoneStage } from "./stageWords";
+import { Text } from "@/ui/Text";
 
 function useNow(view: RunView, stages: readonly PhoneStage[], stopping: boolean): string {
   const t = useTranslations("shared.run");

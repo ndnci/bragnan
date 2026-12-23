@@ -17,6 +17,35 @@ hr { border: 0; border-top: 0.5pt solid #c9c6d8; }
 button { display: none; }
 `;
 
+/** Where the page takes its fonts, for a page that has none of its own. */
+function fontFaces(): string {
+  const found: string[] = [];
+  const read = (rules: CSSRuleList, base: string) => {
+    for (const rule of rules) {
+      if (rule instanceof CSSFontFaceRule)
+        found.push(
+          rule.cssText.replace(
+            /url\("([^"]+)"\)/g,
+            (_, url: string) => `url(${JSON.stringify(new URL(url, base).href)})`,
+          ),
+        );
+      else if (rule instanceof CSSLayerBlockRule) read(rule.cssRules, base);
+    }
+  };
+  for (const sheet of document.styleSheets) {
+    // Another site's sheet (an extension's) does not let itself be read.
+    try {
+      read(sheet.cssRules, sheet.href ?? document.baseURI);
+    } catch {
+      continue;
+    }
+  }
+  return found.join("\n");
+}
+
+/** How long the fonts may take before it is printed without them. */
+const FONTS_MS = 1500;
+
 /**
  * Prints one part of the page, or saves it as a PDF: the browser offers both, in every language and
  * with its fonts. What is printed is a copy, as it is now, alone in a frame of its own.
@@ -37,7 +66,7 @@ export function printed(part: HTMLElement, title: string): void {
   page.title = title;
   document.title = title;
   const style = page.createElement("style");
-  style.textContent = PAPER;
+  style.textContent = fontFaces() + PAPER;
   page.head.append(style);
   page.body.append(...[...part.childNodes].map((node) => page.importNode(node, true)));
   const done = () => {
@@ -46,6 +75,11 @@ export function printed(part: HTMLElement, title: string): void {
     setTimeout(() => frame.remove(), 1000);
   };
   view.addEventListener("afterprint", done, { once: true });
-  view.focus();
-  view.print();
+  // The fonts of the letters that are there are asked for once the page is laid out.
+  page.body.getBoundingClientRect();
+  const fonts = page.fonts.ready.then(() => undefined);
+  void Promise.race([fonts, new Promise<void>((late) => setTimeout(late, FONTS_MS))]).then(() => {
+    view.focus();
+    view.print();
+  });
 }

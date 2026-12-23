@@ -5,7 +5,7 @@
  * the top of the screen while the rest is read.
  */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 import { unwrap, type Schemas } from "@bragnan/sdk";
 import { isTerminal, type RunView } from "@bragnan/client";
@@ -16,6 +16,7 @@ import { Markdown } from "./Markdown";
 import { RunSteps } from "./run/RunSteps";
 import type { PhoneStage } from "./run/stageWords";
 import { useTheme } from "./theme";
+import { Text } from "@/ui/Text";
 
 const over = (view: RunView) => isTerminal(view.phase) && view.text !== "";
 const stepped = (view: RunView) => view.steps.length > 0 || view.plan.length > 0;

@@ -34,6 +34,8 @@
     "./listening": "./src/listening.ts",
     "./imports": "./src/imports.ts",
     "./world.json": "./src/world.json"
+    "./world.json": "./src/world.json",
+    "./fonts/*": "./fonts/*"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

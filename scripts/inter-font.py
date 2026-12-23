@@ -9,7 +9,7 @@ the phone, without asking for it in each style. The browser takes only the files
 Needs fontTools and brotli:
 
     python3 -m venv /tmp/fonts && /tmp/fonts/bin/pip install fonttools==4.69.1 brotli==1.2.1
-    /tmp/fonts/bin/python scripts/inter-font.py
+    /tmp/fonts/bin/python scripts/inter-font.py && pnpm prettier --write packages/client/fonts/inter.css
 """
 
 import base64
