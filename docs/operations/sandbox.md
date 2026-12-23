@@ -21,7 +21,11 @@ The sandbox is optional. Without it, the assistant simply has no tool to run cod
 
 A plain container shares the host's kernel. gVisor (`runsc`) adds a kernel of its own between the
 program and the host, which is what makes running untrusted code reasonable. The controller
-requires it (ADR-0044): without it, it does not start and says why.
+requires it (ADR-0044): without it, the sandbox stays off and Health says why.
+
+**Never use the `runsc` package of Ubuntu or Debian.** It is years older than gvisor.dev's and starts nothing on
+recent kernels. The installer replaces it. It also starts a real container with gVisor before it turns the sandbox
+on, and at each update, instead of trusting Docker's list of runtimes.
 
 **From the app**, Administration, Server, Optional parts shows the command to copy when gVisor is
 missing; once it is there, the same screen installs and removes the sandbox.
@@ -433,10 +437,8 @@ Instance → Code sandbox) and its API's host in `BRAGNAN_SANDBOX_EGRESS_ALLOW`.
 
 - **"The sandbox controller does not answer"**: `docker compose logs sandbox`. A wrong
   `BRAGNAN_DOCKER_GID` shows as a permission error on the socket.
-- **"Nothing starts in it"**, or a request that says the sandbox could not start: the container engine answers
-  and refuses every container. `docker compose logs sandbox` has its reason, on a line with "not started";
-  `docker run --rm --runtime=runsc hello-world` tries gVisor by hand. The controller tries an empty program
-  when it starts, then every five minutes until one works, so the health center says it before anyone needs it.
+- **"The container engine refuses to start anything"**, or a request that says the sandbox is off: see
+  [When nothing starts](#when-nothing-starts).
 - **Runs fail with "busy"**: raise `BRAGNAN_SANDBOX_MAX_RUNS` if the host has room.
 - **"killed" results**: the program used more than `BRAGNAN_SANDBOX_MEMORY_MB`.
 - The controller removes its containers and run networks after every run and any leftovers
@@ -454,7 +456,7 @@ Instance → Code sandbox) and its API's host in `BRAGNAN_SANDBOX_EGRESS_ALLOW`.
   `BRAGNAN_SANDBOX_BUILD_MEMORY_MB`.
 - **"The image could not be downloaded"** under a feature: the reason is the container
   engine's (no space left, registry not reachable, image not found). Fix it, then turn the option
-  off and on again; the worker also tries every hour.
+  off and on again. Bragnan also tries by itself after an hour, six hours and a day, then stops.
 - **Not enough room for an image**: 5 GB must stay free on the disk. Free some space; the download
   starts by itself within the hour.
 - **"The sandbox offers no workshop"**: the controller runs without gVisor, or has no
@@ -470,6 +472,48 @@ Instance → Code sandbox) and its API's host in `BRAGNAN_SANDBOX_EGRESS_ALLOW`.
   printf '{"jsonrpc":"2.0","id":1,"method":"read"}\n' \
     | docker run --rm -i --network none "$BROWSER_IMAGE"
   ```
+
+## When nothing starts
+
+Health shows **Code sandbox** with the engine's own message, and administrators are told once. Bragnan has turned the
+sandbox off: it tried a program at once, 15 minutes later and 2 hours later, then no more, and no request creates a
+container meanwhile (ADR-0127). It looks again when the container engine changes or restarts, or when an
+administrator presses **Try again now** in Health.
+
+**The message with an old gVisor**, on a recent kernel:
+
+```text
+OCI runtime start failed: starting container: setting up network: creating interfaces from net namespace
+"/proc/4242/ns/net": cannot run with network enabled in root network namespace
+```
+
+gVisor before August 2024 answers this, and so does the `runsc` package of Ubuntu (`runsc --version` shows
+`0.0~20240729.0`). **Each start it refuses leaves a `runsc-sandbox` process** that uses a processor for ever and
+that `docker ps` does not show. Versions of Bragnan without this limit tried without end, and a server could end up with hundreds.
+
+To repair the server, in Bragnan's folder:
+
+1. **Stop the controller**, so that nothing is tried meanwhile: `docker compose stop sandbox`.
+2. **See what is left**: `pgrep -af runsc-sandbox`. With no program of the sandbox running,
+   each line is a leftover.
+3. **Restart the server**: `sudo reboot`. It is the only sure way to remove them all, with what the engine keeps
+   for them. The controller stays stopped.
+4. **Install a recent gVisor**: `./install.sh component add sandbox --install-deps`. It removes the distribution's
+   package, installs gvisor.dev's, starts a container with it, and turns the sandbox on again only if that works.
+   With gVisor from elsewhere, or by hand, follow [gVisor](#gvisor-required).
+5. **Check**: `docker run --rm --runtime=runsc hello-world`, then **Health**, **Try again now**.
+
+Health also counts these leftovers, when the controller could list them. Bragnan does not remove them: that takes root
+on the server, which it does not have.
+
+Other messages:
+
+| Health says | Usual cause |
+|---|---|
+| the engine refuses to start anything | gVisor is too old or damaged, or the kernel does not suit it: `docker run --rm --runtime=runsc hello-world` shows it by hand |
+| the program did not start in time | the server is overloaded or short of memory: `top` |
+| the image could not be downloaded | no access to the registry, or a full disk: `df -h`, `docker compose logs sandbox` |
+| the container engine has no gVisor | `runsc` is not installed, or Docker was not reloaded since: `docker info --format '{{json .Runtimes}}'` |
 
 ## Outside Docker Compose
 
