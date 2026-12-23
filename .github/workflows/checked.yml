@@ -1,0 +1,38 @@
+# No version without a full run that passed (ADR-0131). A pull request from a branch of the repository
+# leaves the end-to-end story and the installer to the full run of its merge: the Release and Images
+# workflows call this before they publish anything of a version. It waits for the full run of the
+# tagged commit, and fails when that run did not pass. There is no way around it: a commit that has no
+# full run gets one with "Run workflow" on the CI workflow.
+name: Checked
+
+on:
+  workflow_call:
+    inputs:
+      ref:
+        description: The tag or the commit to be published
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  checked:
+    name: The full run of this commit passed
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      # The script of the commit the workflow runs from: an older tag published again by hand has none.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REF: ${{ inputs.ref }}
+        run: |
+          commit=$(gh api "repos/$GITHUB_REPOSITORY/commits/$REF" --jq .sha)
+          sh .github/scripts/wait-for-ci.sh "$commit" 100

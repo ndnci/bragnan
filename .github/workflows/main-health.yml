@@ -1,0 +1,50 @@
+# What follows the full run of main, or of a release branch (ADR-0131). A pull request from a branch of
+# the repository leaves the end-to-end story and the installer to that run, so somebody has to read it:
+# - it failed for the first time: its failed jobs are run once more, and only once;
+# - it failed again: an issue with the label `main-red` says which commit and which jobs. Until a full
+#   run passes, every pull request runs every job (ci.yml reads the runs, not the issue) and no version
+#   is published from a commit that failed (checked.yml);
+# - it passed: the issue is closed. If it passed only the second time, the jobs that failed first are
+#   written in an issue with the label `unstable-check`, to be repaired.
+# The rules are in .github/scripts/branch-health.sh, with their tests.
+name: Main health
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main, "release/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  health:
+    name: After the full run of a branch
+    # The run of a merge, not the pull request of a fork whose branch has the same name.
+    if: >-
+      github.event.workflow_run.event == 'push'
+      && github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      # Runs the failed jobs once more.
+      actions: write
+      issues: write
+    steps:
+      # The scripts of the default branch, never those of the commit that was checked.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+          SUBJECT: ${{ github.event.workflow_run.display_title }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+        run: sh .github/scripts/branch-health.sh apply

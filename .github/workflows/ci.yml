@@ -4,16 +4,20 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, "release/**"]
   pull_request:
+  # A full run of any commit, by hand: what a version waits for (.github/scripts/wait-for-ci.sh).
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 # A new commit replaces the run of its pull request. A run of main always finishes: it is the only
-# one that saves the Rust caches, which every pull request reads.
+# one that saves the Rust caches, which every pull request reads. Each merge has a run of its own (a
+# group for each commit): with one group for the branch, a merge that waited behind a run was replaced
+# by the next merge and never ran, and nobody could say which of them broke main (ADR-0131).
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
@@ -21,35 +25,50 @@ env:
   CARGO_INCREMENTAL: "0"
 
 jobs:
-  # Documentation-only pull requests skip the build and test jobs.
+  # Which jobs this run has (.github/scripts/what-runs.sh, ADR-0131). Documentation-only pull requests
+  # skip the build and test jobs. A pull request from a branch of the repository leaves the two long
+  # jobs, the end-to-end story and the installer, to the full run of its merge, unless it changes them,
+  # has the label `full-ci`, or the branch it goes to does not pass. A pull request from a fork or from
+  # a program, and every run of a branch, has every job.
   changes:
     runs-on: ubuntu-latest
     permissions:
       contents: read
       pull-requests: read
+      actions: read
     outputs:
       code: ${{ steps.files.outputs.code }}
       kits: ${{ steps.files.outputs.kits }}
+      e2e: ${{ steps.files.outputs.e2e }}
+      install: ${{ steps.files.outputs.install }}
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: .github/scripts
+          persist-credentials: false
       - id: files
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
+          HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
+          REPOSITORY: ${{ github.repository }}
+          AUTHOR_KIND: ${{ github.event.pull_request.user.type }}
+          BASE: ${{ github.base_ref }}
         run: |
           if [ -z "$PR" ]; then
-            printf 'code=true\nkits=true\n' >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --jq '.[].filename' > files.txt
-          if grep -Ev '^(docs/|scripts/screenshots/|\.github/workflows/(docs|screenshots[^/]*)\.yml$)|\.md$' files.txt; then
-            echo "code=true" >> "$GITHUB_OUTPUT"
+            sh .github/scripts/what-runs.sh > "$RUNNER_TEMP/runs.txt"
           else
-            echo "Only documentation and screenshot files changed."
-            echo "code=false" >> "$GITHUB_OUTPUT"
+            gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --jq '.[].filename' > "$RUNNER_TEMP/files.txt"
+            # Read now, not from the event: a label added since counts when the jobs are run again.
+            # What cannot be read counts as a reason to run everything.
+            LABELS=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq '.labels[].name') || LABELS=full-ci
+            BASE_STATE=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?branch=$BASE&event=push&status=completed&per_page=20" \
+              --jq '[.workflow_runs[].conclusion | select(. == "success" or . == "failure" or . == "timed_out")][0] // "unknown"') || BASE_STATE=unknown
+            export LABELS BASE_STATE
+            sh .github/scripts/what-runs.sh "$RUNNER_TEMP/files.txt" > "$RUNNER_TEMP/runs.txt"
           fi
-          if grep -E '^(kits/kits\.json|scripts/check-kits\.mjs|deploy/docker/sandbox-workshop\.Dockerfile)$' files.txt; then
-            echo "kits=true" >> "$GITHUB_OUTPUT"
-          fi
+          grep -v '^why=' "$RUNNER_TEMP/runs.txt" | tee -a "$GITHUB_OUTPUT"
+          sed -n 's/^why=//p' "$RUNNER_TEMP/runs.txt" | tee -a "$GITHUB_STEP_SUMMARY"
 
   # Caches of the Rust jobs: saved by main only (save-if), read by pull requests. A cache saved by a
   # pull request serves that one alone and pushes main's out of the repository's 10 GB.
@@ -310,7 +329,7 @@ jobs:
 
   e2e:
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.e2e == 'true'
     name: End-to-end (Playwright)
     runs-on: ubuntu-24.04
     timeout-minutes: 60
@@ -393,12 +412,14 @@ jobs:
           build-args: UPDATES_OF=${{ env.TODAY }}
           cache-from: type=registry,ref=${{ env.BUILD_CACHE }}:${{ matrix.image }}-amd64
 
-  install:
+  # Quick, and in every pull request: these were steps of the installer job, which a pull request from
+  # a branch of the repository leaves to the run of its merge (ADR-0131).
+  shell:
     needs: changes
     if: needs.changes.outputs.code == 'true'
-    name: Installer and platform templates
+    name: Shell scripts, hooks and the guard
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Lint the shell scripts (the same ShellCheck version as on a workstation)
@@ -412,6 +433,17 @@ jobs:
         run: scripts/test-guard.sh && .claude/hooks/heavy-work-guarded.test.sh
       - name: The dev VM's template, with the pinned Lima (its checksum checked)
         run: scripts/vm.sh validate
+      - name: Which jobs a run has, what follows a full run, and when a version may be published
+        run: sh .github/scripts/test-ci-scripts.sh
+
+  install:
+    needs: changes
+    if: needs.changes.outputs.install == 'true'
+    name: Installer and platform templates
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/image-cache
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       # The release profile without link-time optimization (ADR-0130): what is installed and tested
@@ -528,6 +560,7 @@ jobs:
         demo,
         e2e,
         images,
+        shell,
         install,
         training,
         kits,

@@ -24,7 +24,9 @@ make dev     # API, worker and web app in watch mode
 
 `main` is protected: every change goes through a pull request, which must pass the **CI ok**
 check and is squash-merged by the maintainer, so the pull request title becomes the commit
-message.
+message. A pull request from a fork runs every job, the browser end-to-end tests and a real
+installation included: count about 25 minutes. The maintainers' own branches leave those two to
+the run of their merge, and no version is published before that run has passed.
 
 ```sh
 make fmt
