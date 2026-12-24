@@ -17,6 +17,7 @@ use tokio::net::{TcpListener, TcpStream};
 use tokio::task::JoinSet;
 use tokio::time::timeout;
 
+use crate::way_out::{Failure, Sites, WayOut};
 use crate::{Policy, check_ip};
 
 /// Largest request head read from a client.
@@ -63,6 +64,8 @@ pub enum Refusal {
     Limit,
     /// Not a request the proxy understands.
     BadRequest,
+    /// The way out the person chose let nothing through. Nothing went directly instead.
+    WayOut(Failure),
 }
 
 impl Refusal {
@@ -75,6 +78,9 @@ impl Refusal {
             Self::Unreachable => "unreachable",
             Self::Limit => "limit",
             Self::BadRequest => "bad_request",
+            Self::WayOut(Failure::Login) => "way_out_login",
+            Self::WayOut(Failure::Site) => "way_out_site",
+            Self::WayOut(_) => "way_out",
         }
     }
 }
@@ -88,6 +94,14 @@ pub struct Destination {
     /// Bytes sent and received so far.
     pub sent: u64,
     pub received: u64,
+}
+
+/// Where the traffic of a proxy goes out.
+#[derive(Debug, Clone)]
+pub struct Out {
+    pub way: WayOut,
+    /// The others go directly.
+    pub sites: Sites,
 }
 
 /// What a proxy saw, shared with its owner.
@@ -239,8 +253,9 @@ impl Rules {
     }
 }
 
-/// Resolves and checks a destination, then connects to an address that passed.
-async fn connect(rules: &Rules, host: &str, port: u16) -> Result<TcpStream, Refusal> {
+/// Resolves and checks a destination, then connects to an address that passed, through the way out when
+/// there is one.
+async fn connect(rules: &Rules, host: &str, port: u16, out: Option<&Out>) -> Result<TcpStream, Refusal> {
     let policy = rules.decide(host, port)?;
     let host = normalize(host);
     let addrs: Vec<SocketAddr> = match host.parse::<IpAddr>() {
@@ -257,6 +272,12 @@ async fn connect(rules: &Rules, host: &str, port: u16) -> Result<TcpStream, Refu
     // Every address must pass, as for the core's own requests.
     for a in &addrs {
         check_ip(a.ip(), policy).map_err(|_| Refusal::Address)?;
+    }
+    // A service of the private network is reached from here: no way out leads to it.
+    if policy == Policy::PublicOnly
+        && let Some(out) = out.filter(|o| o.sites.hold(&host))
+    {
+        return out.way.connect(&addrs).await.map_err(Refusal::WayOut);
     }
     for a in addrs {
         if let Ok(Ok(s)) = timeout(CONNECT_TIMEOUT, TcpStream::connect(a)).await {
@@ -365,7 +386,7 @@ fn status(code: u16, reason: &str) -> Vec<u8> {
 fn refusal_response(r: Refusal) -> Vec<u8> {
     match r {
         Refusal::BadRequest => status(400, "Bad Request"),
-        Refusal::Unresolvable | Refusal::Unreachable => status(502, "Bad Gateway"),
+        Refusal::Unresolvable | Refusal::Unreachable | Refusal::WayOut(_) => status(502, "Bad Gateway"),
         Refusal::Limit => status(429, "Too Many Requests"),
         Refusal::NotAllowed | Refusal::Port | Refusal::Address => status(403, "Forbidden"),
     }
@@ -393,7 +414,7 @@ fn update(log: &Log, i: usize, f: impl FnOnce(&mut Destination)) {
     }
 }
 
-async fn handle(mut client: TcpStream, rules: Arc<Rules>, log: Log) {
+async fn handle(mut client: TcpStream, rules: Arc<Rules>, log: Log, out: Option<Arc<Out>>) {
     let Ok(Some((head, rest))) = timeout(HEAD_TIMEOUT, read_head(&mut client)).await else {
         let _ = client.write_all(&refusal_response(Refusal::BadRequest)).await;
         return;
@@ -406,7 +427,7 @@ async fn handle(mut client: TcpStream, rules: Arc<Rules>, log: Log) {
         let _ = client.write_all(&refusal_response(Refusal::Limit)).await;
         return;
     };
-    let mut upstream = match connect(&rules, &req.host, req.port).await {
+    let mut upstream = match connect(&rules, &req.host, req.port, out.as_deref()).await {
         Ok(s) => s,
         Err(r) => {
             update(&log, i, |d| d.refused = Some(r));
@@ -464,12 +485,17 @@ async fn pipe(
 /// Serves the proxy on `listener` until the future is dropped, which also ends every connection
 /// it opened.
 pub async fn serve(listener: TcpListener, rules: Arc<Rules>, log: Log) {
+    serve_by(listener, rules, log, None).await;
+}
+
+/// [`serve`], where what the rules let through goes out by `out`.
+pub async fn serve_by(listener: TcpListener, rules: Arc<Rules>, log: Log, out: Option<Arc<Out>>) {
     let mut conns = JoinSet::new();
     loop {
         tokio::select! {
             accepted = listener.accept() => {
                 let Ok((stream, _)) = accepted else { continue };
-                conns.spawn(handle(stream, rules.clone(), log.clone()));
+                conns.spawn(handle(stream, rules.clone(), log.clone(), out.clone()));
             }
             Some(_) = conns.join_next(), if !conns.is_empty() => {}
         }

@@ -11,6 +11,7 @@
 pub mod download;
 pub mod proxy;
 pub mod tcp;
+pub mod way_out;
 pub mod ws;
 
 use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr};
