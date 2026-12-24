@@ -1,0 +1,69 @@
+{
+  "home": {
+    "title": "Din Bragnan på denne computer",
+    "intro": "Indtast adressen på din Bragnan. Din browser åbner på den, hvor du bekræfter, at denne computer må oprette forbindelse.",
+    "address": "Adresse på din Bragnan",
+    "addressHelp": "Den du skriver i din browser, f.eks. bragnan.example.org.",
+    "connect": "Fortsæt i min browser",
+    "waiting": "Din browser er åben på {host}. Tryk på “Forbind denne computer” der, og dette vindue fortsætter af sig selv.",
+    "again": "Åbn min browser igen",
+    "code": "Eller indtast den kode, siden viser",
+    "useCode": "Brug denne kode",
+    "cancel": "Annuller",
+    "offered": "Et link beder om at forbinde denne computer til {host}.",
+    "offeredCareful": "Accepter kun, hvis du selv har oprettet dette link i Min Bragnan, Enheder. Kontrollér, at begge viser den samme nøgle:",
+    "accept": "Forbind til {host}",
+    "yours": "Forbundet",
+    "open": "Åbn",
+    "disconnect": "Afbryd",
+    "disconnectSure": "Afbryd denne computer fra {host}? Intet slettes på din Bragnan. Du kan oprette forbindelse igen når som helst.",
+    "another": "Forbind en anden Bragnan"
+  },
+  "options": {
+    "title": "På denne computer",
+    "notifications": "Vis notifikationer",
+    "notificationsHelp": "De samme som på din telefon, som valgt i Min Bragnan, Notifikationer.",
+    "autostart": "Start med computeren",
+    "autostartHelp": "Uden vindue, kun ikonet ved uret.",
+    "keep": "Bliv ved uret, når vinduet lukkes",
+    "keepHelp": "Notifikationer og genvejen fortsætter med at fungere.",
+    "shortcut": "Genvej til at tale med Bragnan",
+    "shortcutHelp": "Virker fra ethvert program.",
+    "shortcutSystem": "Dit system bestemmer tasterne: det spørger dig én gang, og du kan ændre dem i dets indstillinger.",
+    "shortcutOff": "Ingen",
+    "shortcutTaken": "Et andet program bruger allerede disse taster. Vælg andre.",
+    "shortcutMissing": "Dit system tillader ikke programmer at have en genvej. Dets egne indstillinger kan give en til Bragnan.",
+    "version": "Version {version}",
+    "newer": "Version {version} af denne app er ude.",
+    "update": "Se, hvordan du opdaterer"
+  },
+  "tray": {
+    "open": "Åbn Bragnan",
+    "talk": "Tal med Bragnan",
+    "unread": "Ulæste notifikationer: {count}",
+    "settings": "Forbindelser og indstillinger…",
+    "quit": "Afslut Bragnan"
+  },
+  "notes": {
+    "stays": "Bragnan er stadig her",
+    "staysBody": "Den bliver ved uret. For at stoppe den, vælg “Afslut Bragnan” der.",
+    "more": "Andre nye notifikationer: {count}",
+    "signedOut": "Denne computer blev afbrudt",
+    "signedOutBody": "{host} lukkede sessionen for denne computer. Forbind den igen for at fortsætte.",
+    "saved": "Fil gemt",
+    "notSaved": "Filen kunne ikke gemmes"
+  },
+  "errors": {
+    "address": "Dette er ikke en adresse. Indtast adressen på din Bragnan, f.eks. bragnan.example.org.",
+    "insecure": "Adressen skal starte med https://, ellers ville denne computer sende sine nøgler i klartekst.",
+    "unreachable": "Denne Bragnan svarer ikke. Kontrollér adressen og din forbindelse.",
+    "not_bragnan": "Denne adresse svarer ikke som en Bragnan.",
+    "impostor": "Denne server kunne ikke bevise, at den er din Bragnan. Intet blev sendt til den.",
+    "code": "Denne kode accepteres ikke. Den virker én gang i ti minutter: tryk på “Fortsæt i min browser” igen.",
+    "too_many": "For mange forsøg. Vent et par minutter, og prøv igen.",
+    "other_kind": "Denne kode er til en anden type enhed. I My Bragnan, Enheder, vælg “Computer”.",
+    "browser": "Din browser kunne ikke åbnes. Åbn denne adresse selv:",
+    "signed_out": "Denne Bragnan lukkede sessionen på denne computer. Tilslut den igen.",
+    "unknown": "Noget gik galt. Prøv igen."
+  }
+}

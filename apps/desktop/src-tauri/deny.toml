@@ -1,0 +1,61 @@
+# cargo-deny for the desktop app, which has its own lock file (.github/workflows/security.yml). The rules of
+# ../../../deny.toml, with what the window libraries of Tauri need.
+
+[graph]
+all-features = false
+# Those it is built for.
+targets = [
+  "x86_64-unknown-linux-gnu",
+  "aarch64-unknown-linux-gnu",
+  "x86_64-pc-windows-msvc",
+  "aarch64-apple-darwin",
+  "x86_64-apple-darwin",
+]
+
+[advisories]
+version = 2
+yanked = "deny"
+# A vulnerability is refused wherever it is. A crate that is no longer maintained is refused when we ask for it
+# ourselves: on Linux, Tauri 2 shows its windows with the GTK 3 bindings (RUSTSEC-2024-0411 to 0420), and nothing
+# replaces them before its next major version. Review: 2027-06-30.
+unmaintained = "workspace"
+ignore = []
+
+[licenses]
+version = 2
+confidence-threshold = 0.9
+allow = [
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "MIT",
+  "MIT-0",
+  "0BSD",
+  "BSD-3-Clause",
+  "ISC",
+  "Zlib",
+  "Unicode-3.0",
+  # Used as they are, never changed: what the MPL asks for is their source, which crates.io has.
+  "MPL-2.0",
+]
+# Given to the public domain, as far as each country allows: nothing is asked of who uses it. Only this one, that
+# the links of the app (`bragnan://`) need while they are built.
+exceptions = [{ name = "tiny-keccak", allow = ["CC0-1.0"] }]
+
+[licenses.private]
+ignore = true
+
+[bans]
+multiple-versions = "allow"
+wildcards = "deny"
+allow-wildcard-paths = true
+deny = [
+  { name = "openssl-sys", reason = "use rustls / aws-lc-rs" },
+  { name = "native-tls", reason = "use rustls" },
+  # GHSA-w28w-mhc8-qvjv: a page without a capability could read what was meant for others.
+  { name = "tauri", version = "<2.11.6", reason = "GHSA-w28w-mhc8-qvjv" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

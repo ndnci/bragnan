@@ -198,14 +198,16 @@ Qalan hər şey isteğe bağlıdır və sonradan ora əlavə edilə bilər: tək
 [`.env.example`](.env.example) faylında təsvir edilmişdir; sirlər fayl kimi də verilə bilər (`*_FILE`). Model
 təminatçıları, gedən e-poçt, büdcələr, saxlama, istifadəçilər və icazələr tətbiq daxilində, administrator tərəfindən təyin edilir.
 
-<!-- from 844b96714c27 -->
+<!-- from 5fc3ab3cda36 -->
 ## API və komanda sətri
 
-Tətbiqin etdiyi hər şey `/api/v1` altında sənədləşdirilmiş HTTP API vasitəsilə işləyir; hər bir nüsxə öz OpenAPI sənədini `/api/openapi.json` ünvanında təqdim edir. Şəxsi API tokenləri skriptlərin sizin kimi hərəkət etməsinə imkan verir:
+Tətbiqin etdiyi hər şey `/api/v1` altında sənədləşdirilmiş HTTP API vasitəsilə işləyir; hər bir nüsxə öz OpenAPI sənədini `/api/openapi.json` ünvanında təqdim edir. Şəxsi API tokenləri skriptlərin sizin adınızdan işləməsinə imkan verir:
 
 ```sh
 curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
 ```
+
+Kompüterinizdə, Linux, Windows və macOS üçün [bir tətbiq](docs/guide/desktop.md) Bragnan-ı öz pəncərəsində, bildirişləri və istənilən proqramdan qısayolu ilə açır.
 
 Kompüterinizin terminalından `bragnan` köməkçinizlə danışır, borunun verdiyini ona göndərir, suallarını cavablandırır və fayllarınıza, tapşırıqlarınıza və parametrlərinizə çatır:
 
@@ -213,9 +215,9 @@ Kompüterinizin terminalından `bragnan` köməkçinizlə danışır, borunun ve
 journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
 ```
 
-Baxın: [Terminalda Bragnan](docs/guide/terminal.md).
+[Bragnan terminalda](docs/guide/terminal.md) baxın.
 
-Tipli TypeScript müştərisi [`packages/sdk`](packages/sdk) qovluğundadır. API konteynerinin içindəki `bragnan` əmri isə başqa biridir və operatorun ehtiyac duyduğu hər şeyi əhatə edir: `doctor`, miqrasiyalar, quraşdırma linkləri, hesablar, fon işləri, açar rotasiyası. Baxın: [API](docs/reference/api.md) və [bragnan əmri](docs/operations/cli.md).
+Yazılmış TypeScript müştərisi [`packages/sdk`](packages/sdk) qovluğundadır. API konteynerinin içindəki `bragnan` əmri başqa biridir və operatorun ehtiyac duyduğu hər şeyi əhatə edir: `doctor`, miqrasiyalar, quraşdırma keçidləri, hesablar, arxa plan işləri, açar dövriyyəsi. [API](docs/reference/api.md) və [bragnan əmri](docs/operations/cli.md) bölmələrinə baxın.
 
 <!-- from a399e0c7781b -->
 ## Problemlərin həlli

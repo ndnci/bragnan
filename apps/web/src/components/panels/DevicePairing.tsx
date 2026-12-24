@@ -1,7 +1,7 @@
 "use client";
 
 import { Alert, Button, SegmentedControl, TextInput, Tooltip } from "@mantine/core";
-import { IconCircleCheck, IconCopy, IconDeviceMobilePlus } from "@tabler/icons-react";
+import { IconCircleCheck, IconCopy, IconDeviceMobilePlus, IconExternalLink } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import QRCode from "qrcode";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
@@ -12,9 +12,9 @@ import { GuideLink } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { useNotify } from "./ui";
 
-type Kind = "mobile" | "extension" | "cli";
+type Kind = "mobile" | "extension" | "cli" | "desktop";
 
-/** Pair a phone, browser extension or terminal with a one-time code (B-013). */
+/** Pair a phone, computer, browser extension or terminal with a one-time code (B-013). */
 export function DevicePairing() {
   const t = useTranslations("pairing");
   const [open, setOpen] = useState(false);
@@ -77,8 +77,17 @@ function Start({ onCreated, onCancel }: { onCreated: (c: NewDevicePairing) => vo
         value={kind}
         onChange={(v) => setKind(v as Kind)}
         aria-label={t("kind")}
-        data={(["mobile", "extension", "cli"] as const).map((k) => ({ value: k, label: t(`kinds.${k}`) }))}
+        data={(["mobile", "desktop", "extension", "cli"] as const).map((k) => ({
+          value: k,
+          label: t(`kinds.${k}`),
+        }))}
       />
+      {kind === "desktop" && (
+        <>
+          <p className="m-0 text-sm text-ink">{t("desktopHelp")}</p>
+          <GuideLink page="docs/guide/desktop#install-it" />
+        </>
+      )}
       <TextInput
         label={t("label")}
         description={t("labelHelp")}
@@ -109,15 +118,19 @@ function useSecondsLeft(until: string) {
   return Math.max(0, Math.round((new Date(until).getTime() - now) / 1000));
 }
 
-function Waiting({
+/** Shows the code until the device has used it, or it runs out. */
+export function Waiting({
   created,
   onEnded,
   onClose,
+  paired,
 }: {
   created: NewDevicePairing;
   /** The code was used or ran out: there is nothing left to cancel. */
   onEnded: () => void;
   onClose: () => void;
+  /** Said once the device is paired, when the list of devices is not on the screen. */
+  paired?: string;
 }) {
   const t = useTranslations("pairing");
   const tc = useTranslations();
@@ -128,6 +141,7 @@ function Waiting({
   const done = Boolean(status.data?.consumed_at);
   const expired = left === 0;
   const terminal = created.pairing.kind === "cli";
+  const desktop = created.pairing.kind === "desktop";
 
   useEffect(() => {
     if (done || expired) onEnded();
@@ -147,7 +161,7 @@ function Waiting({
     return (
       <div className="flex flex-col gap-3">
         <Alert variant="light" color="teal" icon={<IconCircleCheck size={16} aria-hidden="true" />}>
-          {t("paired")}
+          {paired ?? t("paired")}
         </Alert>
         <Button className="self-end" onClick={onClose}>
           {tc("common.done")}
@@ -172,8 +186,17 @@ function Waiting({
               <GuideLink page="docs/guide/terminal#install-it" />
             </>
           )}
+          {desktop && (
+            <Button
+              component="a"
+              href={created.link}
+              leftSection={<IconExternalLink size={16} aria-hidden="true" />}
+            >
+              {t("openApp")}
+            </Button>
+          )}
           <div className="flex flex-wrap items-start gap-4">
-            {qr && !terminal && (
+            {qr && !terminal && !desktop && (
               // A data URL generated in the browser; nothing is fetched.
               // eslint-disable-next-line @next/next/no-img-element
               <img src={qr} alt={t("qrAlt")} width={200} height={200} className="rounded-lg bg-white" />

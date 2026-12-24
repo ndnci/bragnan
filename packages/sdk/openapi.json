@@ -7269,6 +7269,27 @@
         }
       }
     },
+    "/api/v1/auth/window": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "The desktop app opens its window (ADR-0143): a web session for it, in cookies, that ends with this device's.",
+        "operationId": "openDesktopWindow",
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/automations": {
       "get": {
         "tags": [
@@ -18695,6 +18716,38 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Inbox"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/notifications/computer": {
+      "get": {
+        "tags": [
+          "notifications"
+        ],
+        "summary": "What the desktop app shows as notifications of the computer (ADR-0143), as the settings of push\nnotifications say. Asked every half minute.",
+        "operationId": "getComputerNotifications",
+        "parameters": [
+          {
+            "name": "after",
+            "in": "query",
+            "description": "`next` of the last answer; the moment the app started, the first time.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ComputerNotifications"
                 }
               }
             }
@@ -36463,6 +36516,65 @@
           }
         }
       },
+      "ComputerNotification": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "path"
+        ],
+        "properties": {
+          "body": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "path": {
+            "type": "string",
+            "description": "The address in the app, from its root."
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
+      "ComputerNotifications": {
+        "type": "object",
+        "required": [
+          "version",
+          "unread",
+          "next",
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ComputerNotification"
+            },
+            "description": "To show now, oldest first."
+          },
+          "next": {
+            "type": "string",
+            "format": "date-time",
+            "description": "What to ask from next time. The same notification may come twice, while quiet hours hold another."
+          },
+          "unread": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Every unread notification of the inbox."
+          },
+          "version": {
+            "type": "string",
+            "description": "The version of the instance: the app comes with each one, and says when it is behind."
+          }
+        }
+      },
       "ConnectCardIssuer": {
         "type": "object",
         "description": "What the person typed: the issuer's credentials, as its catalog entry names them, and the\nbilling details a checkout may ask for. Wiped after the request.",
@@ -36901,9 +37013,16 @@
           "kind"
         ],
         "properties": {
+          "challenge": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Given by a program that asks for its own pairing: the SHA-256 of a secret it keeps, in base64url\nwithout padding. The code then works only with that secret."
+          },
           "kind": {
             "type": "string",
-            "description": "`mobile`, `extension` or `cli`."
+            "description": "`mobile`, `extension`, `cli` or `desktop`."
           },
           "label": {
             "type": [
@@ -37356,7 +37475,7 @@
           },
           "kind": {
             "type": "string",
-            "description": "`mobile`, `extension` or `cli`."
+            "description": "`mobile`, `extension`, `cli` or `desktop`."
           },
           "label": {
             "type": [
@@ -46046,7 +46165,7 @@
           },
           "kind": {
             "type": "string",
-            "description": "`mobile`, `extension` or `cli`."
+            "description": "`mobile`, `extension`, `cli` or `desktop`."
           },
           "refresh_token": {
             "type": "string",
@@ -47904,6 +48023,13 @@
               "null"
             ],
             "description": "How the device calls itself (e.g. \"Ada's phone\")."
+          },
+          "verifier": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The secret whose hash was given as `challenge` when the code was made."
           }
         }
       },
@@ -51289,7 +51415,7 @@
           },
           "current": {
             "type": "boolean",
-            "description": "`true` for the session making this request."
+            "description": "`true` for the session making this request; from the window of the desktop app, for that app."
           },
           "device_name": {
             "type": [

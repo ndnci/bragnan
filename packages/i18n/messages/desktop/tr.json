@@ -1,0 +1,69 @@
+{
+  "home": {
+    "title": "Bragnan'ınız bu bilgisayarda",
+    "intro": "Bragnan'ınızın adresini yazın. Tarayıcınız onu açar, bu bilgisayarın bağlanmasına izin verdiğinizi onaylarsınız.",
+    "address": "Bragnan'ınızın adresi",
+    "addressHelp": "Tarayıcınıza yazdığınız adres, örneğin bragnan.example.org.",
+    "connect": "Tarayıcımda devam et",
+    "waiting": "Tarayıcınız {host} üzerinde açık. Orada “Bu bilgisayarı bağla”ya basın, bu pencere kendi kendine devam eder.",
+    "again": "Tarayıcımı tekrar aç",
+    "code": "Veya sayfanın gösterdiği kodu yazın",
+    "useCode": "Bu kodu kullan",
+    "cancel": "İptal",
+    "offered": "Bir bağlantı, bu bilgisayarı {host} adresine bağlamak istiyor.",
+    "offeredCareful": "Yalnızca bu bağlantıyı kendiniz oluşturduysanız kabul edin, My Bragnan, Cihazlar bölümünde. Her ikisinin de aynı anahtarı gösterdiğini kontrol edin:",
+    "accept": "{host} adresine bağlan",
+    "yours": "Bağlandı",
+    "open": "Aç",
+    "disconnect": "Bağlantıyı kes",
+    "disconnectSure": "Bu bilgisayarın {host} ile bağlantısı kesilsin mi? Bragnan'ınızda hiçbir şey silinmez. İstediğiniz zaman tekrar bağlanabilirsiniz.",
+    "another": "Başka bir Bragnan bağla"
+  },
+  "options": {
+    "title": "Bu bilgisayarda",
+    "notifications": "Bildirimleri göster",
+    "notificationsHelp": "Telefonunuzdakilerle aynı, My Bragnan, Bildirimler bölümünde seçildiği gibi.",
+    "autostart": "Bilgisayarla başlat",
+    "autostartHelp": "Pencere olmadan, yalnızca saatin yanındaki simge.",
+    "keep": "Pencere kapatıldığında saatin yanında kal",
+    "keepHelp": "Bildirimler ve kısayol çalışmaya devam eder.",
+    "shortcut": "Bragnan ile konuşmak için kısayol",
+    "shortcutHelp": "Herhangi bir programdan çalışır.",
+    "shortcutSystem": "Sisteminiz tuşlara karar verir: sizden bir kez ister ve ayarlarından değiştirebilirsiniz.",
+    "shortcutOff": "Yok",
+    "shortcutTaken": "Başka bir program bu tuşları zaten kullanıyor. Başkalarını seçin.",
+    "shortcutMissing": "Sisteminiz programların kısayol sahibi olmasına izin vermiyor. Kendi ayarları Bragnan'a bir tane verebilir.",
+    "version": "Sürüm {version}",
+    "newer": "Bu uygulamanın {version} sürümü çıktı.",
+    "update": "Nasıl güncelleneceğini görün"
+  },
+  "tray": {
+    "open": "Bragnan'ı aç",
+    "talk": "Bragnan ile konuş",
+    "unread": "Okunmamış bildirimler: {count}",
+    "settings": "Bağlantılar ve seçenekler…",
+    "quit": "Bragnan'dan çık"
+  },
+  "notes": {
+    "stays": "Bragnan hala burada",
+    "staysBody": "Saatin yanında kalır. Durdurmak için orada “Bragnan'dan çık”ı seçin.",
+    "more": "Diğer yeni bildirimler: {count}",
+    "signedOut": "Bu bilgisayarın bağlantısı kesildi",
+    "signedOutBody": "{host} bu bilgisayarın oturumunu kapattı. Devam etmek için tekrar bağlayın.",
+    "saved": "Dosya kaydedildi",
+    "notSaved": "Dosya kaydedilemedi"
+  },
+  "errors": {
+    "address": "Bu bir adres değil. Bragnan'ınızın adresini yazın, örneğin bragnan.example.org.",
+    "insecure": "Adres https:// ile başlamalıdır, aksi takdirde bu bilgisayar anahtarlarını açık olarak gönderir.",
+    "unreachable": "Bu Bragnan yanıt vermiyor. Adresi ve bağlantınızı kontrol edin.",
+    "not_bragnan": "Bu adres bir Bragnan olarak yanıt vermiyor.",
+    "impostor": "Bu sunucu, sizin Bragnan'ınız olduğunu kanıtlayamadı. Ona hiçbir şey gönderilmedi.",
+    "code": "Bu kod kabul edilmiyor. Bir kez, on dakika için geçerlidir: “Tarayıcımda devam et”e tekrar basın.",
+    "too_many": "Çok fazla deneme. Birkaç dakika bekleyin, ardından tekrar deneyin.",
+    "other_kind": "Bu kod başka bir cihaz türü içindir. My Bragnan, Cihazlar bölümünde “Bilgisayar”ı seçin.",
+    "browser": "Tarayıcınız açılamadı. Bu adresi kendiniz açın:",
+    "signed_out": "Bu Bragnan, bu bilgisayarın oturumunu kapattı. Tekrar bağlayın.",
+    "unknown": "Bir şeyler ters gitti. Tekrar deneyin."
+  }
+}

@@ -200,18 +200,21 @@ Al het andere is optioneel en kan later worden toegevoegd: OpenID Connect voor e
 beschreven in [`.env.example`](.env.example); geheimen kunnen ook als bestanden worden gegeven (`*_FILE`). Model
 providers, uitgaande e-mail, budgetten, opslag, personen en machtigingen worden in de app ingesteld door een beheerder.
 
-<!-- from 844b96714c27 -->
-## API en commandoregel
+<!-- from 5fc3ab3cda36 -->
+## API en opdrachtregel
 
 Alles wat de app doet, verloopt via een gedocumenteerde HTTP API onder `/api/v1`; elke instantie serveert
-zijn OpenAPI-document op `/api/openapi.json`. Persoonlijke API-tokens laten scripts namens jou optreden:
+zijn OpenAPI-document op `/api/openapi.json`. Persoonlijke API-tokens laten scripts namens jou handelen:
 
 ```sh
 curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
 ```
 
-Vanaf een terminal op jouw computer praat `bragnan` met jouw assistent, stuurt het wat een pipe geeft, beantwoordt zijn
-vragen, en krijgt toegang tot jouw bestanden, taken en instellingen:
+Op jouw computer opent [een app](docs/guide/desktop.md) voor Linux, Windows en macOS jouw Bragnan in een eigen venster, met
+zijn meldingen en een snelkoppeling vanuit elk programma.
+
+Vanuit een terminal op jouw computer praat `bragnan` met jouw assistent, stuurt het wat een pipe geeft, beantwoordt zijn
+vragen, en bereikt jouw bestanden, taken en instellingen:
 
 ```sh
 journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
@@ -219,8 +222,8 @@ journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
 
 Zie [Bragnan in een terminal](docs/guide/terminal.md).
 
-De getypte TypeScript-client bevindt zich in [`packages/sdk`](packages/sdk). Het `bragnan`-commando in
-de API-container is een ander, en dekt wat een operator nodig heeft: `doctor`, migraties, setup-links, accounts,
+De getypte TypeScript-client zit in [`packages/sdk`](packages/sdk). Het `bragnan`-commando in
+de API-container is een andere, en dekt wat een operator nodig heeft: `doctor`, migraties, setup-links, accounts,
 achtergrondtaken, sleutelrotatie. Zie [De API](docs/reference/api.md) en
 [Het bragnan-commando](docs/operations/cli.md).
 

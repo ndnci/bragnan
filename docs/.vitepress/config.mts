@@ -109,6 +109,7 @@ const sidebar: DefaultTheme.Sidebar = {
       items: [
         { text: "Phone app", link: "/operations/mobile" },
         { text: "Publishing the phone app", link: "/operations/mobile-publishing" },
+        { text: "Computer", link: "/guide/desktop" },
         { text: "Terminal", link: "/guide/terminal" },
         { text: "Browser extension", link: "/operations/extension" },
       ],

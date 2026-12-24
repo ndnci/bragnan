@@ -1,0 +1,69 @@
+{
+  "home": {
+    "title": "Din Bragnan på den här datorn",
+    "intro": "Skriv adressen till din Bragnan. Din webbläsare öppnas på den, där du bekräftar att den här datorn får ansluta.",
+    "address": "Adress till din Bragnan",
+    "addressHelp": "Den du skriver i din webbläsare, till exempel bragnan.example.org.",
+    "connect": "Fortsätt i min webbläsare",
+    "waiting": "Din webbläsare är öppen på {host}. Tryck på \"Anslut den här datorn\" där, så fortsätter det här fönstret automatiskt.",
+    "again": "Öppna min webbläsare igen",
+    "code": "Eller skriv koden som sidan visar",
+    "useCode": "Använd den här koden",
+    "cancel": "Avbryt",
+    "offered": "En länk ber om att ansluta den här datorn till {host}.",
+    "offeredCareful": "Acceptera endast om du själv skapade den här länken, i Min Bragnan, Enheter. Kontrollera att båda visar samma nyckel:",
+    "accept": "Anslut till {host}",
+    "yours": "Ansluten",
+    "open": "Öppna",
+    "disconnect": "Koppla från",
+    "disconnectSure": "Koppla från den här datorn från {host}? Ingenting raderas på din Bragnan. Du kan ansluta igen när som helst.",
+    "another": "Anslut en annan Bragnan"
+  },
+  "options": {
+    "title": "På den här datorn",
+    "notifications": "Visa aviseringar",
+    "notificationsHelp": "Samma som på din telefon, enligt val i Min Bragnan, Aviseringar.",
+    "autostart": "Starta med datorn",
+    "autostartHelp": "Utan fönster, endast ikonen vid klockan.",
+    "keep": "Stanna vid klockan när fönstret stängs",
+    "keepHelp": "Aviseringar och genvägen fortsätter att fungera.",
+    "shortcut": "Genväg för att prata med Bragnan",
+    "shortcutHelp": "Fungerar från vilket program som helst.",
+    "shortcutSystem": "Ditt system bestämmer tangenterna: det frågar dig en gång, och du kan ändra dem i dess inställningar.",
+    "shortcutOff": "Ingen",
+    "shortcutTaken": "Ett annat program använder redan dessa tangenter. Välj andra.",
+    "shortcutMissing": "Ditt system tillåter inte program att ha en genväg. Dess egna inställningar kan ge en till Bragnan.",
+    "version": "Version {version}",
+    "newer": "Version {version} av den här appen är ute.",
+    "update": "Se hur du uppdaterar"
+  },
+  "tray": {
+    "open": "Öppna Bragnan",
+    "talk": "Prata med Bragnan",
+    "unread": "Olästa aviseringar: {count}",
+    "settings": "Anslutningar och alternativ…",
+    "quit": "Avsluta Bragnan"
+  },
+  "notes": {
+    "stays": "Bragnan finns fortfarande här",
+    "staysBody": "Den stannar vid klockan. För att stoppa den, välj \"Avsluta Bragnan\" där.",
+    "more": "Andra nya aviseringar: {count}",
+    "signedOut": "Den här datorn kopplades från",
+    "signedOutBody": "{host} avslutade sessionen för den här datorn. Anslut den igen för att fortsätta.",
+    "saved": "Fil sparad",
+    "notSaved": "Filen kunde inte sparas"
+  },
+  "errors": {
+    "address": "Det här är inte en adress. Skriv adressen till din Bragnan, till exempel bragnan.example.org.",
+    "insecure": "Adressen måste börja med https://, annars skulle den här datorn skicka sina nycklar i klartext.",
+    "unreachable": "Denna Bragnan svarar inte. Kontrollera adressen och din anslutning.",
+    "not_bragnan": "Denna adress svarar inte som en Bragnan.",
+    "impostor": "Denna server kunde inte bevisa att den är din Bragnan. Ingenting skickades till den.",
+    "code": "Denna kod accepteras inte. Den fungerar en gång, i tio minuter: tryck på \"Fortsätt i min webbläsare\" igen.",
+    "too_many": "För många försök. Vänta några minuter och försök sedan igen.",
+    "other_kind": "Denna kod är för en annan typ av enhet. I Min Bragnan, Enheter, välj \"Dator\".",
+    "browser": "Din webbläsare kunde inte öppnas. Öppna denna adress själv:",
+    "signed_out": "Denna Bragnan stängde sessionen för denna dator. Anslut den igen.",
+    "unknown": "Något gick fel. Försök igen."
+  }
+}
