@@ -6,7 +6,7 @@ use serde_json::{Map, Value, json};
 
 use crate::contract;
 use crate::live;
-use crate::text::find;
+use crate::text::{Problem, find};
 
 /// How deep views are looked for inside the texts of others.
 const DEPTH: usize = 4;
@@ -92,6 +92,26 @@ pub fn apis(markdown: &str) -> Vec<String> {
     let mut all: Vec<String> = asked(markdown).into_iter().map(|a| a.api).collect();
     all.dedup();
     all
+}
+
+/// The views of an answer that read or send to an API nobody connected: `known` are the names there are.
+pub fn misnamed(markdown: &str, known: &[&str]) -> Vec<Problem> {
+    let found = find(markdown).0.into_iter();
+    found
+        .filter_map(|f| {
+            let unknown = apis(&markdown[f.range.clone()])
+                .into_iter()
+                .find(|api| !known.contains(&api.as_str()))?;
+            Some(Problem {
+                range: f.range,
+                name: f.name,
+                why: format!(
+                    "no connected API is named \"{unknown}\"; the names are: {}",
+                    known.join(", ")
+                ),
+            })
+        })
+        .collect()
 }
 
 /// The first title of a page: a heading of its text, or that of its first view with one.

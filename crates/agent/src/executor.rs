@@ -254,9 +254,14 @@ struct PromptContext {
     private: Option<Private>,
     /// It only looks for past requests (ADR-0119).
     finding: bool,
-    /// The first conversation: it gets to know the person.
-    introducing: bool,
+    /// The first conversation, where it gets to know the person: how many answers it already gave there.
+    introducing: Option<i64>,
+    /// The APIs they connected: the name calls and views give each, and the one people read.
+    apis: Vec<(String, String)>,
 }
+
+/// Connected APIs named to the model; it finds the others with `api_list`.
+const APIS_NAMED: usize = 30;
 
 /// Messages always kept from the conversation, whatever their topic (the immediate exchange).
 const RECENT_MESSAGES: usize = 4;
@@ -282,11 +287,25 @@ async fn load_context(
             .map_err(db_err)?;
     let messages = runs::history(&mut tx, run, recall.context_id, HISTORY_MESSAGES).await?;
     let others = runs::unanswered(&mut tx, run, recall.context_id).await?;
+    let introducing = match run.purpose.as_deref() {
+        Some(crate::introduction::INTRODUCTION) => Some(runs::answers_before(&mut tx, run).await?),
+        _ => None,
+    };
     let private = run.private.as_deref().and_then(Private::parse);
     // A skill may be about the person, or learned from what they do.
     let skills = match private {
         Some(Private::Blank) => crate::skills::Index::default(),
         _ => crate::skills::index(&mut tx).await?,
+    };
+    let apis = match private {
+        Some(Private::Blank) => Vec::new(),
+        _ => bragnan_apis::store::list(&mut tx)
+            .await?
+            .into_iter()
+            .filter(|c| c.setup.is_some() && c.enabled)
+            .take(APIS_NAMED)
+            .map(|c| (c.slug, c.name))
+            .collect(),
     };
     tx.commit().await.map_err(db_err)?;
     let mut whole = (messages.len() as i64) < HISTORY_MESSAGES;
@@ -379,7 +398,8 @@ async fn load_context(
         skills,
         private,
         finding: run.purpose.as_deref() == Some(crate::requests::FIND),
-        introducing: run.purpose.as_deref() == Some(crate::introduction::INTRODUCTION),
+        introducing,
+        apis,
     })
 }
 
@@ -583,8 +603,19 @@ fn system_prompt(c: &PromptContext, tools: bool, catalog: bool, bragnan: &str) -
     if c.finding {
         context.push_str(crate::requests::FINDING);
     }
-    if c.introducing {
-        context.push_str(crate::introduction::GUIDE);
+    if tools && !c.apis.is_empty() {
+        let named: Vec<String> = c
+            .apis
+            .iter()
+            .map(|(slug, name)| format!("{slug} ({name})"))
+            .collect();
+        context.push_str(&format!(
+            "\nAPIs the user connected, by the name your calls and views give them: {}.",
+            named.join(", ")
+        ));
+    }
+    if let Some(answers) = c.introducing {
+        context.push_str(&crate::introduction::guide(answers));
     }
     if !c.recall.ask_between.is_empty() {
         context.push_str(&format!(
@@ -1131,7 +1162,7 @@ async fn work(
     // Nothing about the person is saved before the assistant said a word to them.
     let answered = introducing && {
         let mut tx = db.scoped(scope).await.map_err(retry)?;
-        let answered = runs::answered_before(&mut tx, &run).await.map_err(retry)?;
+        let answered = runs::answers_before(&mut tx, &run).await.map_err(retry)? > 0;
         tx.commit().await.map_err(retry_db)?;
         answered
     };
@@ -2363,10 +2394,13 @@ impl AgentLoop<'_> {
     /// The answer, its views that could not be drawn written again: asked once, of the same model,
     /// with those blocks alone. Whatever comes of it, there is an answer.
     async fn with_views_mended(&mut self, run: &Run, text: &str) -> Result<String, JobError> {
+        let (text, misnamed) = &self.with_known_apis(text).await;
         let mut wrong = bragnan_views::problems(text);
+        wrong.extend(misnamed.iter().cloned());
         // What it shows of an API is read now: whoever opens the answer finds it there (ADR-0138).
         wrong.extend(self.first_reading(run, text).await);
         wrong.sort_by_key(|w| w.range.start);
+        wrong.dedup_by_key(|w| w.range.start);
         if wrong.is_empty() || !self.publish_deltas {
             return Ok(text.to_owned());
         }
@@ -2382,10 +2416,17 @@ impl AgentLoop<'_> {
                 text[w.range.clone()].trim_end(),
                 w.why
             );
-            if told.insert(&w.name)
+            if told.insert(w.name.as_str())
                 && let Some(help) = bragnan_views::help(&w.name)
             {
                 let _ = write!(ask, "\nHow {} is written: {help}", w.name);
+            }
+            // A view of the same name is not enough of an explanation: its source would be left out.
+            if bragnan_views::live::meant_live(&text[w.range.clone()])
+                && told.insert(bragnan_views::LIVE)
+                && let Some(help) = bragnan_views::help(bragnan_views::LIVE)
+            {
+                let _ = write!(ask, "\nIt reads an API, and has to keep its source: {help}");
             }
         }
         // What is being written is not the answer: nobody sees it go by.
@@ -2398,11 +2439,22 @@ impl AgentLoop<'_> {
         Ok(match again? {
             Ok(turn) if !turn.cancelled => {
                 let mended = bragnan_views::mend(text, &wrong, &turn.text);
+                let (mended, _) = self.with_known_apis(&mended).await;
                 self.first_reading(run, &mended).await;
                 mended
             }
             _ => text.to_owned(),
         })
+    }
+
+    /// The answer with the names its APIs have, and its views that name none of them.
+    async fn with_known_apis(&self, text: &str) -> (String, Vec<bragnan_views::Problem>) {
+        crate::live::names_put_right(self.db, self.scope, text)
+            .await
+            .unwrap_or_else(|e| {
+                tracing::warn!(error = %e.message, "the APIs an answer names were not checked");
+                (text.to_owned(), Vec::new())
+            })
     }
 
     /// The live views of an answer, read once; those that cannot be shown.
@@ -4623,7 +4675,8 @@ mod tests {
                     skills: crate::skills::Index::default(),
                     private,
                     finding: false,
-                    introducing: false,
+                    introducing: None,
+                    apis: Vec::new(),
                 },
                 true,
                 false,

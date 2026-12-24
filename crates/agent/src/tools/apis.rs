@@ -95,13 +95,24 @@ fn explain(e: Error) -> ToolError {
     ToolError::Invalid(what.join("; "))
 }
 
+/// The names there are, for a call or a view that gave another.
+pub(crate) fn named_as(all: &[Connection]) -> String {
+    if all.is_empty() {
+        return "None is connected.".into();
+    }
+    let names: Vec<&str> = all.iter().take(30).map(|c| c.slug.as_str()).collect();
+    format!("The names are: {}.", names.join(", "))
+}
+
 /// The connection the assistant names, or why there is none.
 async fn named(ctx: &ToolCtx, args: &Value) -> Result<Connection, ToolError> {
-    let slug = text(args, "api").unwrap_or_default().to_lowercase();
+    let name = text(args, "api").unwrap_or_default();
     let mut tx = ctx.db.scoped(ctx.scope).await?;
-    let found = store::by_slug(&mut tx, &slug).await?;
+    let all = store::list(&mut tx).await?;
     tx.commit().await.map_err(db_err)?;
-    found.ok_or_else(|| ToolError::Invalid(format!("No connected API is named {slug}. See {LIST}.")))
+    store::meant(&all, name)
+        .cloned()
+        .ok_or_else(|| ToolError::Invalid(format!("No connected API is named {name}. {}", named_as(&all))))
 }
 
 /// Why a connection cannot be called now: a stable code, and words for the assistant.
@@ -1029,9 +1040,20 @@ impl Tool for ConnectTool {
                 .or(known)
                 .ok_or_else(|| ToolError::Invalid("name is required".into()))?;
             let mut tx = ctx.db.scoped(ctx.scope).await?;
+            let all = store::list(&mut tx).await?;
+            // A call that failed for another reason is no reason to connect the same thing twice.
+            if let Some(c) = store::meant(&all, &name)
+                && c.setup
+                    .as_ref()
+                    .is_some_and(|there| bragnan_apps::page::same_api(there, &setup))
+            {
+                return Err(ToolError::Invalid(format!(
+                    "{} is already connected: your calls and views name it {}.",
+                    c.name, c.slug
+                )));
+            }
             // The same proposal again (a retry) is the one already waiting.
-            let waiting = store::list(&mut tx)
-                .await?
+            let waiting = all
                 .into_iter()
                 .find(|c| c.setup.is_none() && c.proposal.as_ref().is_some_and(|p| p.setup == setup));
             let c = match waiting {

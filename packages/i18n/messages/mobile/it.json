@@ -78,24 +78,24 @@
     "close": "Chiudi le richieste",
     "topics": "{count, plural, one {# richiesta} other {# richieste}}",
     "count": "{count, plural, one {# domanda} other {# domande}}",
-    "openLabel": "Apri “{title}”: {state}",
+    "openLabel": "Apri «{title}»: {state}",
     "new": "Nuova richiesta",
-    "putAway": "Metti via “{title}”",
+    "putAway": "Metti via «{title}»",
     "gone": "Sarà eliminata {time}",
-    "step": "Passo {at} di {count}: {title}",
+    "step": "Passaggio {at} di {count}: {title}",
     "state": {
-      "queued": "In attesa del tuo turno",
-      "running": "In elaborazione",
+      "queued": "In attesa del suo turno",
+      "running": "In lavorazione",
       "waiting": "In attesa di te",
       "paused": "In pausa",
-      "blocked": "Bloccata: non è potuta terminare",
+      "blocked": "Bloccata: non è stato possibile terminarla",
       "stopped": "Fermata da te",
       "unread": "Completata: nuova risposta",
       "done": "Completata"
     },
     "held": {
-      "label": "Continua “{title}”",
-      "about": "Il tuo prossimo messaggio prosegue con questo argomento, qualunque cosa dica.",
+      "label": "Continua «{title}»",
+      "about": "Il tuo prossimo messaggio prosegue su questo argomento, a meno che non sia chiaramente su qualcos'altro.",
       "leave": "Lascia che Bragnan scelga l'argomento del tuo prossimo messaggio"
     },
     "search": "Trova una richiesta dalle sue parole",
@@ -112,7 +112,7 @@
     "table": "Tabella",
     "ticked": "Fatto",
     "notTicked": "Non fatto",
-    "appMade": "“{name}” è pronta, in bozza. Sul sito, guarda cosa può fare, poi installala.",
+    "appMade": "«{name}» è pronta, in bozza. Sul sito, guarda cosa può fare, poi installala.",
     "openDraft": "Aprire la bozza"
   },
   "views": {
@@ -234,8 +234,8 @@
       "permissions": "Apri Permessi",
       "waysOut": "Apri Vie d'uscita",
       "fix": "Chiedi a Bragnan di correggerlo",
-      "fixSay": "“{title}” non può essere letto da {api}. Correggilo.",
-      "fixSaySend": "Il pulsante “{title}” non ha potuto inviare a {api}. Correggilo.",
+      "fixSay": "«{title}» non può essere letto da {api}. Correggilo.",
+      "fixSaySend": "Il pulsante «{title}» non ha potuto inviare a {api}. Correggilo.",
       "unfinished": "Attendi la fine della risposta.",
       "sendTitle": "Inviare a {api}?",
       "sendFields": "Viene inviato ciò che hai compilato: {fields}.",
@@ -243,7 +243,7 @@
       "sendOnce": "Per questo pulsante non ti verrà più chiesto.",
       "sendEach": "Questo cancella qualcosa: ti viene chiesto ogni volta.",
       "sentTo": "Inviato a {api}.",
-      "said": "{api} ha risposto: “{said}”",
+      "said": "{api} ha risposto: «{said}»",
       "changed": "Ciò che è mostrato è appena cambiato. Controlla, poi premi di nuovo.",
       "again": "Compila di nuovo",
       "problems": {
@@ -282,7 +282,7 @@
     "address": "Indirizzo: {url}",
     "username": "Nome utente",
     "key": "Chiave",
-    "keyKept": "Viene provata, poi conservata nel tuo caveau. L'assistente non la vede mai.",
+    "keyKept": "Viene provata, poi conservata nella tua cassaforte. L'assistente non la vede mai.",
     "changes": "Consenti di modificare le cose, non solo di leggere",
     "changesAsked": "Consenti di modificare le cose, non solo di leggere: il tuo assistente lo richiede",
     "approve": "Approva e collega",
@@ -349,7 +349,7 @@
   },
   "tasks": {
     "add": "Aggiungi un’attività",
-    "placeholder": "Comprare il pane",
+    "placeholder": "Compra il pane",
     "empty": "Nessuna attività da fare.",
     "due": "Scadenza {date}",
     "complete": "Segna {title} come fatta",
@@ -432,15 +432,15 @@
     }
   },
   "filed": {
-    "moved": "Riguarda qualcos'altro, quindi Bragnan l'ha archiviato sotto il tuo argomento “{title}”.",
-    "openedNew": "Riguarda qualcos'altro, quindi Bragnan ha aperto un argomento per questo: “{title}”.",
-    "joined": "Archiviato sotto il tuo argomento “{title}”.",
-    "exists": "Hai già un argomento su questo, “{title}”: la tua richiesta è lì.",
-    "looksLike": "Sembra un altro dei tuoi argomenti: “{title}”.",
+    "moved": "Riguarda qualcos'altro, quindi Bragnan l'ha archiviato sotto il tuo argomento «{title}».",
+    "openedNew": "Riguarda qualcos'altro, quindi Bragnan ha aperto un argomento per questo: «{title}».",
+    "joined": "Archiviato sotto il tuo argomento «{title}».",
+    "exists": "Hai già un argomento su questo, «{title}»: la tua richiesta è lì.",
+    "looksLike": "Sembra un altro dei tuoi argomenti: «{title}».",
     "looksNew": "Sembra un nuovo argomento.",
-    "putBack": "Rimettilo sotto “{title}”",
+    "putBack": "Rimettilo sotto «{title}»",
     "keepApart": "Crea un nuovo argomento per questa richiesta",
-    "moveThere": "Sposta in “{title}”",
+    "moveThere": "Sposta in «{title}»",
     "makeNew": "Crea un nuovo argomento per questa richiesta",
     "stay": "Lascia qui",
     "learned": "Avevi già messo lì una richiesta simile.",
@@ -454,13 +454,13 @@
     "start": "Privato",
     "about": {
       "with_memory": "Bragnan risponde con ciò che sa di te e non ricorda nulla di questa conversazione.",
-      "blank": "Il modello non sa nulla di te: nessun nome, nessuna memoria, nessun file, nessun calendario. Bragnan non ricorda nulla di questa conversazione."
+      "blank": "Il modello non riceve nulla su di te: nessun nome, nessun memoria, nessun file, nessun calendario. Bragnan non ricorda nulla di questa conversazione."
     },
-    "goes": "La conversazione viene eliminata {time} dopo il suo ultimo messaggio.",
+    "goes": "La conversazione viene eliminata {time} dopo l'ultimo messaggio.",
     "limits": "Il fornitore del modello riceve comunque i tuoi messaggi. Ciò che Bragnan crea o invia su tua richiesta rimane, così come i file che alleghi.",
     "chip": {
-      "with_memory": "Privato",
-      "blank": "Privato, senza memoria"
+      "with_memory": "Privata",
+      "blank": "Privata, senza memoria"
     },
     "leave": "Lascia questa conversazione privata",
     "deleteNow": "Elimina ora",

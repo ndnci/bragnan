@@ -40,6 +40,8 @@ its Conventional Commits.
   others have. One is made by itself before every import, and before you go back to another one.
 - **The backups of the server are listed in Administration → Server**, and an administrator restores one with a click. What is there now is
   backed up first, and comes back by itself if Bragnan does not start.
+- An update, a backup or a restore asked right after another one waits for its turn instead of failing, and when the server refuses
+  one, the app says the real reason.
 - `install.sh restore` refuses a backup made by a newer version, and `--tidy` removes what it had kept aside.
 
 ### Reading answers
@@ -213,6 +215,15 @@ its Conventional Commits.
   computer, and downloads nothing from another site. Arabic, Hindi, Armenian, Georgian, Chinese, Japanese and Korean keep the
   device's own font.
 - **Zeros are slashed everywhere**, so that a 0 is never read as an O.
+
+### Languages
+
+- **One word for one thing, in all 21 translations.** More than 5,000 texts were corrected. A text that says
+  where to go now gives the screen the name its menu has, and the web, the phone and the emails say the same thing with the
+  same words. In French, online drives are no longer called disks.
+- In Arabic, the arrows of a few screens point the right way: the pictures, the helpers, the editor of files.
+- Every language is written with its own signs: quotation marks, the apostrophes of French and Ukrainian, the spaces of
+  French, the full stop of Armenian. Counts take the right form in Arabic, Russian and Ukrainian.
 
 ## 0.9.1 — 2026-12-23
 

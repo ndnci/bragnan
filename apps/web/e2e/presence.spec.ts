@@ -5982,6 +5982,7 @@ test("settings: sections, theme and language", async () => {
     "Calendars",
     "My addresses",
     "Chats",
+    "My computers",
     "Connected accounts",
     "APIs",
     "Ways out",

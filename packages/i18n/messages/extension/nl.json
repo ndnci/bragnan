@@ -39,18 +39,18 @@
     "screenshot": "Schermafbeelding van het zichtbare deel",
     "chars": "{count} tekens",
     "noSelection": "Er is niets geselecteerd op de pagina.",
-    "restricted": "Extensies kunnen deze pagina niet lezen. U kunt nog steeds het adres delen.",
+    "restricted": "Extensies kunnen deze pagina niet lezen. Je kunt nog steeds het adres delen.",
     "unsupported": "Alleen webpagina's (http of https) kunnen worden gedeeld.",
     "workspace": "Bewaar het in",
-    "note": "Wat moet uw assistent ermee doen?",
+    "note": "Wat moet je assistent ermee doen?",
     "notePlaceholder": "Vat het samen, voeg de datums toe aan mijn agenda…",
     "ask": "Verzenden naar mijn assistent",
     "keep": "Alleen bewaren in Bestanden",
     "sending": "Bezig met verzenden…",
-    "sent": "Verzonden. Uw assistent is ermee bezig.",
+    "sent": "Verzonden. Je assistent is ermee bezig.",
     "kept": "Bewaard in Bestanden, in 'Vanuit de browser'.",
     "open": "Open Bragnan",
-    "privacy": "Er verlaat niets deze browser totdat u kiest. Alleen deze pagina wordt gelezen, nooit uw geschiedenis of cookies."
+    "privacy": "Er verlaat niets deze browser totdat je kiest. Alleen deze pagina wordt gelezen, nooit je geschiedenis of cookies."
   },
   "settings": {
     "title": "Instanties",
@@ -61,6 +61,6 @@
     "signedOut": "Deze browser is uitgelogd bij {host}. Koppel het opnieuw om door te gaan.",
     "moved": "{host} antwoordt nu op {url}. De sleutel bewijst dat het dezelfde instantie is. Het nieuwe adres gebruiken?",
     "useAddress": "Het nieuwe adres gebruiken",
-    "untrusted": "De server op {host} kan niet bewijzen dat het uw instantie is. Er wordt niets naar verzonden totdat het dat kan."
+    "untrusted": "De server op {host} kan niet bewijzen dat het je instantie is. Er wordt niets naar verzonden totdat het dat kan."
   }
 }

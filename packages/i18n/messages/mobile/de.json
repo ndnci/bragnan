@@ -20,7 +20,7 @@
     "pasteLabel": "Kopplungslink",
     "manual": "Adresse und Code eingeben",
     "demo": "Demo ausprobieren",
-    "demoHint": "Noch kein Bragnan? Sehen Sie sich mit erfundenen Daten um, ohne Server.",
+    "demoHint": "Noch kein Bragnan? Sieh dich mit erfundenen Daten um, ohne Server.",
     "url": "Adresse der Instanz",
     "code": "Kopplungscode",
     "check": "Instanz prüfen",
@@ -84,7 +84,7 @@
     "gone": "Wird {time} gelöscht",
     "step": "Schritt {at} von {count}: {title}",
     "state": {
-      "queued": "Wartet auf ihre Reihe",
+      "queued": "Wartet auf seine Reihe",
       "running": "In Bearbeitung",
       "waiting": "Wartet auf dich",
       "paused": "Pausiert",
@@ -95,7 +95,7 @@
     },
     "held": {
       "label": "Setzt „{title}“ fort",
-      "about": "Deine nächste Nachricht wird mit diesem Thema fortgesetzt, egal was sie sagt.",
+      "about": "Deine nächste Nachricht setzt dieses Thema fort, es sei denn, sie handelt eindeutig von etwas anderem.",
       "leave": "Lass Bragnan das Thema deiner nächsten Nachricht wählen"
     },
     "search": "Finde eine Anfrage anhand ihrer Wörter",
@@ -104,10 +104,10 @@
   },
   "answer": {
     "title": "Antwort",
-    "showSteps": "Zeig die Schritte",
-    "hideSteps": "Blend die Schritte aus",
+    "showSteps": "Schritte anzeigen",
+    "hideSteps": "Schritte ausblenden",
     "code": "Code",
-    "copyCode": "Kopier den Code",
+    "copyCode": "Code kopieren",
     "copied": "Kopiert",
     "table": "Tabelle",
     "ticked": "Erledigt",
@@ -337,9 +337,9 @@
     "delivery": {
       "label": "Wie dich diese Nachrichten erreichen",
       "immediate": "Sofort",
-      "digest": "Übersicht",
+      "digest": "Tägliche Übersicht",
       "silent": "Lautlos",
-      "digestAt": "Tagesübersicht um {hour}",
+      "digestAt": "Tägliche Übersicht um {hour}",
       "immediateInfo": "Jede Nachricht kommt sofort an, auch auf dieses Telefon und in deine Chats. Ruhezeiten gelten weiter.",
       "digestInfo": "Eine Nachricht pro Tag um {hour} mit allem Neuen statt einer pro Ereignis.",
       "silentInfo": "Nur in diesem Posteingang: keine Benachrichtigung auf diesem Telefon, in Chats oder per E-Mail.",
@@ -357,12 +357,12 @@
     "showDone": "Erledigte Aufgaben anzeigen",
     "hideDone": "Erledigte Aufgaben ausblenden",
     "repeats": {
-      "daily": "Jeden Tag",
+      "daily": "Täglich",
       "weekdays": "Montag bis Freitag",
-      "weekly": "Jede Woche",
+      "weekly": "Wöchentlich",
       "biweekly": "Alle zwei Wochen",
-      "monthly": "Jeden Monat",
-      "yearly": "Jedes Jahr"
+      "monthly": "Monatlich",
+      "yearly": "Jährlich"
     }
   },
   "files": {
@@ -453,8 +453,8 @@
   "private": {
     "start": "Privat",
     "about": {
-      "with_memory": "Bragnan antwortet mit dem, was es über dich weiß, und erinnert sich an nichts von diesem Gespräch.",
-      "blank": "Das Modell erhält nichts über dich: keinen Namen, keine Erinnerung, keine Dateien, keinen Kalender. Bragnan erinnert sich an nichts von diesem Gespräch."
+      "with_memory": "Bragnan antwortet mit dem, was es von dir weiß, und merkt sich nichts von dieser Unterhaltung.",
+      "blank": "Das Modell erhält nichts über dich: keinen Namen, keine Erinnerungen, keine Dateien, keinen Kalender. Bragnan erinnert sich an nichts von dieser Unterhaltung."
     },
     "goes": "Die Unterhaltung wird {time} nach ihrer letzten Nachricht gelöscht.",
     "limits": "Der Anbieter des Modells erhält weiterhin deine Nachrichten. Was Bragnan auf dein Wort hin erstellt oder sendet, bleibt erhalten, ebenso wie die von dir angehängten Dateien.",
