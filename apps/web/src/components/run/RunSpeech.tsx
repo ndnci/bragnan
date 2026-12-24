@@ -37,6 +37,12 @@ import { useCurrentWorkspace } from "../WorkspaceIcon";
 import { ApprovalCard } from "./ApprovalCard";
 import { TopicNote } from "./TopicNote";
 
+/** The bubble is narrow, and some languages are long: a button shows its whole text, on two lines if it must. */
+const WRAPS = {
+  className: "h-auto max-w-full py-1",
+  styles: { label: { whiteSpace: "normal", lineHeight: 1.25, textAlign: "start" } },
+} as const;
+
 /**
  * What the sphere says of the request on screen, in a few words: what it is doing now, what it
  * needs from the person with the buttons to answer, what went wrong and what to do about it. All of
@@ -262,6 +268,7 @@ function Now({
           size="compact-sm"
           radius="xl"
           variant="light"
+          {...WRAPS}
           leftSection={<IconBrowser size={14} aria-hidden="true" />}
           onClick={() => onLive()}
         >
@@ -270,9 +277,10 @@ function Now({
       )}
       {looked && (
         <Button
-          size="compact-sm"
+          size="compact-xs"
           radius="xl"
           variant="light"
+          {...WRAPS}
           leftSection={<IconDeviceDesktop size={14} aria-hidden="true" />}
           onClick={onScreen}
         >
@@ -284,6 +292,7 @@ function Now({
           size="compact-sm"
           radius="xl"
           variant="light"
+          {...WRAPS}
           leftSection={<IconRoute size={14} aria-hidden="true" />}
           onClick={() => startGuide(guide.steps)}
         >

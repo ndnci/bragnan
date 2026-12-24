@@ -525,6 +525,7 @@ fn outcome(word: &str) -> &'static str {
         "done" => "done",
         "begins" => "begins",
         "stopped in the app" => "stopped",
+        w if w == format!("failed: {}", Failed::Stopped) => "stopped",
         w if w.starts_with("failed") => "failed",
         _ => "refused",
     }
@@ -767,6 +768,7 @@ pub fn work_pause(app: AppHandle, on: bool) {
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]
 mod tests {
+    use bragnan_computer::answer::Outcome;
     use bragnan_computer::order::PROTOCOL;
     use time::OffsetDateTime;
 
@@ -838,6 +840,12 @@ mod tests {
         ] {
             assert!(texts["work"]["outcomes"][outcome(word)].is_string(), "{word}");
         }
+        let stopped = Outcome::Failed { why: Failed::Stopped };
+        assert_eq!(
+            outcome(&stopped.word()),
+            "stopped",
+            "by its person: nothing went wrong"
+        );
         for code in [
             "administrator",
             "busy",
