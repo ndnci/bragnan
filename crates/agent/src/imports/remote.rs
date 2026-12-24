@@ -60,6 +60,14 @@ pub enum Folder {
     Hermes,
     /// `~/.claude`
     ClaudeCode,
+    /// `~/.nanobot`
+    Nanobot,
+    /// `~/.zeroclaw`
+    Zeroclaw,
+    /// `~/.nullclaw`
+    Nullclaw,
+    /// `~/.picoclaw`
+    Picoclaw,
     /// A path the person gives.
     Path,
 }
@@ -70,6 +78,10 @@ impl Folder {
             Folder::Openclaw => "openclaw",
             Folder::Hermes => "hermes",
             Folder::ClaudeCode => "claude_code",
+            Folder::Nanobot => "nanobot",
+            Folder::Zeroclaw => "zeroclaw",
+            Folder::Nullclaw => "nullclaw",
+            Folder::Picoclaw => "picoclaw",
             Folder::Path => "path",
         }
     }
@@ -79,6 +91,10 @@ impl Folder {
             "openclaw" => Folder::Openclaw,
             "hermes" => Folder::Hermes,
             "claude_code" => Folder::ClaudeCode,
+            "nanobot" => Folder::Nanobot,
+            "zeroclaw" => Folder::Zeroclaw,
+            "nullclaw" => Folder::Nullclaw,
+            "picoclaw" => Folder::Picoclaw,
             "path" => Folder::Path,
             _ => return None,
         })
@@ -183,6 +199,10 @@ pub fn folder_command(folder: Folder, path: Option<&str>) -> Result<(String, Str
         Folder::Openclaw => "~/.openclaw",
         Folder::Hermes => "~/.hermes",
         Folder::ClaudeCode => "~/.claude",
+        Folder::Nanobot => "~/.nanobot",
+        Folder::Zeroclaw => "~/.zeroclaw",
+        Folder::Nullclaw => "~/.nullclaw",
+        Folder::Picoclaw => "~/.picoclaw",
         Folder::Path => path.map(str::trim).unwrap_or_default(),
     };
     let invalid = || Error::field("path", "invalid");

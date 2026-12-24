@@ -189,10 +189,13 @@ async function draw() {
       ),
     );
 
-  if (look.instances.every(({ id }) => id !== mine.working) || look.offered || look.waiting) mine.working = "";
+  if (look.instances.every(({ id }) => id !== mine.working) || look.offered || look.waiting)
+    mine.working = "";
   if (mine.working) {
     const back = () => ((mine.working = ""), (mine.trouble = ""), void draw());
-    page.replaceChildren(...(await work({ id: mine.working, trouble: mine.trouble, busy: mine.busy, t, button, run, back })));
+    page.replaceChildren(
+      ...(await work({ id: mine.working, trouble: mine.trouble, busy: mine.busy, t, button, run, back })),
+    );
     return;
   }
 

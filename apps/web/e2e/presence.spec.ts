@@ -2959,10 +2959,14 @@ test("my computers: connect one, see what it allows there, and disconnect it", a
   await dialog.getByRole("button", { name: "Create a pairing code" }).click();
   await expect(dialog.getByText("bragnan computer connect", { exact: false }).first()).toBeVisible();
   const code = (await dialog.getByTestId("pairing-code").textContent()) ?? "";
-  const paired = await page.request.post("/api/v1/auth/pair", { data: { code, device_name: "Ada's server" } });
+  const paired = await page.request.post("/api/v1/auth/pair", {
+    data: { code, device_name: "Ada's server" },
+  });
   expect(paired.ok()).toBe(true);
   const { token } = (await paired.json()) as { token: string };
-  await expect(dialog.getByText("The computer is connected.", { exact: false })).toBeVisible({ timeout: 10_000 });
+  await expect(dialog.getByText("The computer is connected.", { exact: false })).toBeVisible({
+    timeout: 10_000,
+  });
 
   // The computer says what its person chose there. Its session opens nothing else.
   const headers = { authorization: `Bearer ${token}`, cookie: "" };
@@ -4046,6 +4050,23 @@ test("server: add the antivirus through the manager, back up, and keep a ClamAV 
   await expect(job.getByText("Done.")).toBeVisible({ timeout: 20_000 });
   await job.getByRole("button", { name: "Close" }).filter({ hasText: "Close" }).click();
   await expect(antivirus).toContainText("Running", { timeout: 10_000 });
+
+  // Its limit is chosen beside what it uses: never less than it starts with, and it starts again with the new one.
+  const worker = dialog.getByTestId("memory-worker");
+  await expect(worker).toContainText("2 GB");
+  await worker.getByRole("button", { name: "Change the memory of: Work in the background (worker)" }).click();
+  const change = page.getByRole("dialog", { name: "Change the memory: Work in the background (worker)" });
+  const most = change.getByLabel("Memory at most");
+  await most.fill("100");
+  await expect(change.getByRole("button", { name: "Save" })).toBeDisabled();
+  await most.fill("3072");
+  const again = change.getByLabel("Your password");
+  if (await again.isVisible()) await again.fill(password);
+  await change.getByRole("button", { name: "Save" }).click();
+  await expect(change.getByText("Done.")).toBeVisible({ timeout: 20_000 });
+  await change.getByRole("button", { name: "Close" }).filter({ hasText: "Close" }).click();
+  await expect(worker).toContainText("3 GB", { timeout: 10_000 });
+  await expect(worker).toContainText("Chosen here.");
 
   // A backup changes nothing that runs: no password.
   await dialog.getByRole("button", { name: "Back up now" }).click();

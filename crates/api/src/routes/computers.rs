@@ -472,7 +472,8 @@ enum Then {
     Ends,
     Waits,
     LetsGo(u64),
-    Gives(Taken),
+    /// With the number of the order before it, when that one is let go.
+    Gives(Taken, Option<u64>),
 }
 
 impl Connection {
@@ -496,15 +497,29 @@ impl Connection {
             tx.commit().await.map_err(db_err)?;
         }
         Ok(
-            match computers::take(&self.db, &state.envelope, self.scope, self.computer).await? {
+            match computers::take(
+                &self.db,
+                &state.envelope,
+                self.scope,
+                self.computer,
+                current.map(|(order, _)| order),
+            )
+            .await?
+            {
                 Some(taken) => {
-                    *current = Some((taken.id, taken.number));
-                    Then::Gives(taken)
+                    let before = current.replace((taken.id, taken.number));
+                    let let_go = before.filter(|_| taken.lets_go).map(|(_, number)| number);
+                    Then::Gives(taken, let_go)
                 }
                 None => Then::Waits,
             },
         )
     }
+}
+
+fn let_go(number: u64) -> Event {
+    let data = serde_json::json!({ "number": number }).to_string();
+    Event::default().event("let_go").data(data)
 }
 
 /// Server-Sent Events for a computer. `order`: `document`, the exact text of an order, its `signature` by
@@ -541,11 +556,13 @@ pub async fn orders(
             match connection.look(&state, &mut current).await {
                 Ok(Then::Ends) => break,
                 Ok(Then::LetsGo(number)) => {
-                    let data = serde_json::json!({ "number": number }).to_string();
-                    yield Ok::<Event, Infallible>(Event::default().event("let_go").data(data));
+                    yield Ok::<Event, Infallible>(let_go(number));
                     continue;
                 }
-                Ok(Then::Gives(taken)) => {
+                Ok(Then::Gives(taken, before)) => {
+                    if let Some(number) = before {
+                        yield Ok(let_go(number));
+                    }
                     let data = serde_json::to_string(&taken.signed).unwrap_or_default();
                     yield Ok(Event::default().event("order").data(data));
                     continue;

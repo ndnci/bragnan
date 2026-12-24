@@ -12,8 +12,9 @@
 //! - `BRAGNAN_SANDBOX_MEMORY_MB` (512), `BRAGNAN_SANDBOX_CPUS` (1), `BRAGNAN_SANDBOX_PIDS` (128),
 //!   `BRAGNAN_SANDBOX_WORK_MB` (256), `BRAGNAN_SANDBOX_MAX_RUNS` (follows the server).
 //!
-//! A limit that "follows the server" is worked out from its memory and processors until it is set
-//! (`bragnan_sandbox::fit`); processors are never more than the server has.
+//! Limits need nothing here: they follow the server, worked out from its memory and processors
+//! (`bragnan_sandbox::fit`), until an administrator chooses one in the app. One set here wins, and the app
+//! says so (`bragnan_sandbox::limits`); processors are never more than the server has.
 //!
 //! - `BRAGNAN_SANDBOX_EGRESS_ALLOW`: hosts runs may reach when they ask for network (ADR-0026),
 //!   comma-separated: `pypi.org`, `*.pythonhosted.org` (subdomains), or `*` (any public host);
@@ -48,9 +49,9 @@
 use std::sync::Arc;
 
 use bragnan_sandbox::docker::{Docker, valid_image};
-use bragnan_sandbox::fit::{self, Machine};
 use bragnan_sandbox::gate;
 use bragnan_sandbox::images::OnDemandImage;
+use bragnan_sandbox::limits::Decided;
 use bragnan_sandbox::runner::{self, Browser, Builds, Egress, Settings};
 use bragnan_sandbox::server::{Controller, router};
 use bragnan_sandbox::workshop::Workshop;
@@ -61,18 +62,6 @@ const REGISTRIES: &str = "pypi.org, files.pythonhosted.org, registry.npmjs.org, 
 
 fn var(name: &str) -> Option<String> {
     std::env::var(name).ok().filter(|v| !v.trim().is_empty())
-}
-
-fn number<T: std::str::FromStr + PartialOrd>(name: &str, default: T, min: T, max: T) -> Result<T, String> {
-    match var(name) {
-        None => Ok(default),
-        Some(v) => v
-            .trim()
-            .parse::<T>()
-            .ok()
-            .filter(|n| *n >= min && *n <= max)
-            .ok_or_else(|| format!("{name} is out of range")),
-    }
 }
 
 fn token() -> Result<Zeroizing<String>, String> {
@@ -100,17 +89,6 @@ async fn own_container(docker: &Docker) -> Option<String> {
     })?;
     let v = docker.inspect(&id).await.ok()?;
     (v["Id"].as_str() == Some(id.as_str())).then_some(id)
-}
-
-/// A limit on processors, in the engine's unit: what is set, never more than the server has (the
-/// engine would refuse every container).
-fn processors(name: &str, default: f64, min: f64, max: f64, machine: Machine) -> Result<i64, String> {
-    let wanted = number(name, default, min, max)?;
-    let given = fit::cpus(wanted, machine);
-    if given < wanted {
-        tracing::warn!(name, wanted, given, "this server has fewer processors");
-    }
-    Ok((given * 1e9) as i64)
 }
 
 /// An image pulled only when its feature is turned on (ADR-0045).
@@ -153,9 +131,6 @@ async fn start() -> Result<(), String> {
     }
     let bind = var("BRAGNAN_SANDBOX_BIND").unwrap_or_else(|| "127.0.0.1:8095".into());
     let socket = var("BRAGNAN_SANDBOX_DOCKER_SOCKET").unwrap_or_else(|| "/var/run/docker.sock".into());
-    let memory_mb: i64 = number("BRAGNAN_SANDBOX_MEMORY_MB", 512, 64, 16384)?;
-    let pids: i64 = number("BRAGNAN_SANDBOX_PIDS", 128, 16, 4096)?;
-    let work_mb: i64 = number("BRAGNAN_SANDBOX_WORK_MB", 256, 16, 4096)?;
     let rules = bragnan_net::proxy::Rules::parse(
         &var("BRAGNAN_SANDBOX_EGRESS_ALLOW").unwrap_or_default(),
         &var("BRAGNAN_SANDBOX_EGRESS_PRIVATE").unwrap_or_default(),
@@ -173,10 +148,9 @@ async fn start() -> Result<(), String> {
         });
     }
     let machine = docker.machine().await.map_err(|e| e.to_string())?;
-    let limits = fit::limits(machine);
-    tracing::info!(?machine, ?limits, "limits that follow the server");
-    let nano_cpus = processors("BRAGNAN_SANDBOX_CPUS", 1.0, 0.1, 16.0, machine)?;
-    let max_runs: usize = number("BRAGNAN_SANDBOX_MAX_RUNS", limits.runs, 1, 64)?;
+    // Those set here win over the app's, which the worker brings once this is up.
+    let decided = Decided::read(machine, var)?;
+    tracing::info!(?machine, limits = ?decided.report().limits, "limits");
     let has_gvisor = docker.has_runtime("runsc").await.map_err(|e| e.to_string())?;
     let runtime = match var("BRAGNAN_SANDBOX_RUNTIME").as_deref().unwrap_or("runsc") {
         "runsc" => {
@@ -206,16 +180,10 @@ async fn start() -> Result<(), String> {
                 return Err("BRAGNAN_SANDBOX_BROWSER_IMAGE is not a valid image reference".into());
             }
             let on_demand = on_demand(&docker, &image).await?;
-            let memory_mb: i64 = number(
-                "BRAGNAN_SANDBOX_BROWSER_MEMORY_MB",
-                limits.browser_memory_mb,
-                512,
-                16384,
-            )?;
             Some(Browser {
                 image,
                 on_demand,
-                memory_bytes: memory_mb << 20,
+                memory_bytes: 0,
             })
         }
     };
@@ -228,26 +196,12 @@ async fn start() -> Result<(), String> {
             // Large, and needed only for apps in Rust: pulled when an administrator turns them
             // on, not here (ADR-0045).
             let on_demand = on_demand(&docker, &image).await?;
-            let memory_mb: i64 = number(
-                "BRAGNAN_SANDBOX_BUILD_MEMORY_MB",
-                limits.build_memory_mb,
-                768,
-                16384,
-            )?;
-            let nano_cpus = processors(
-                "BRAGNAN_SANDBOX_BUILD_CPUS",
-                limits.build_cpus,
-                0.5,
-                16.0,
-                machine,
-            )?;
-            let work_mb: i64 = number("BRAGNAN_SANDBOX_BUILD_WORK_MB", 1024, 512, 8192)?;
             Some(Builds {
                 image,
                 on_demand,
-                memory_bytes: memory_mb << 20,
-                nano_cpus,
-                work_bytes: work_mb << 20,
+                memory_bytes: 0,
+                nano_cpus: 0,
+                work_bytes: 0,
             })
         }
     };
@@ -257,7 +211,6 @@ async fn start() -> Result<(), String> {
         "",
     )
     .map_err(|e| format!("BRAGNAN_SANDBOX_WORKSHOP_REGISTRIES: {e}"))?;
-    let max_workshops: usize = number("BRAGNAN_SANDBOX_WORKSHOP_MAX", limits.workshops, 1, 64)?;
     let me = own_container(&docker).await;
     runner::clean_leftovers(&docker, me.as_deref()).await;
     if !rules.is_empty() && me.is_none() && var("BRAGNAN_SANDBOX_PROXY_ON_HOST").as_deref() != Some("true") {
@@ -287,28 +240,13 @@ async fn start() -> Result<(), String> {
                 return Err("BRAGNAN_SANDBOX_WORKSHOP_IMAGE is not a valid image reference".into());
             }
             let on_demand = on_demand(&docker, &image).await?;
-            let memory_mb: i64 = number(
-                "BRAGNAN_SANDBOX_WORKSHOP_MEMORY_MB",
-                limits.workshop_memory_mb,
-                512,
-                65536,
-            )?;
-            let nano_cpus = processors(
-                "BRAGNAN_SANDBOX_WORKSHOP_CPUS",
-                limits.workshop_cpus,
-                0.5,
-                64.0,
-                machine,
-            )?;
-            let disk_mb: u64 = number("BRAGNAN_SANDBOX_WORKSHOP_DISK_MB", 4096, 256, 1_048_576)?;
-            let free_mb: u64 = number("BRAGNAN_SANDBOX_WORKSHOP_KEEP_FREE_MB", 5120, 512, 1_048_576)?;
             Some(Workshop {
                 image,
                 on_demand,
-                memory_bytes: memory_mb << 20,
-                nano_cpus,
-                home_bytes: disk_mb << 20,
-                keep_free_bytes: free_mb << 20,
+                memory_bytes: 0,
+                nano_cpus: 0,
+                home_bytes: 0,
+                keep_free_bytes: 0,
                 registries: Egress {
                     rules: Arc::new(registries),
                     container: me.clone(),
@@ -333,33 +271,36 @@ async fn start() -> Result<(), String> {
         );
     }
 
+    // Every size here is set by `limited`.
     let settings = Settings {
         image,
         runtime,
-        memory_bytes: memory_mb << 20,
-        nano_cpus,
-        pids,
-        work_bytes: work_mb << 20,
+        memory_bytes: 0,
+        nano_cpus: 0,
+        pids: 0,
+        work_bytes: 0,
         egress,
         browser,
         builds,
         workshop,
     };
-    tracing::info!(isolation = settings.isolation(), %bind, max_runs, "sandbox controller ready");
-    let controller = Arc::new(Controller::new(docker, settings, token, max_runs, max_workshops));
+    tracing::info!(isolation = settings.isolation(), %bind, "sandbox controller ready");
+    let controller = Arc::new(Controller::new(docker, settings, token, 1, 1).limited(decided));
     let listener = tokio::net::TcpListener::bind(&bind)
         .await
         .map_err(|e| format!("binding {bind}: {e}"))?;
     let trying = {
         let c = controller.clone();
         tokio::spawn(async move {
+            // It only tries a container: a limit that changes later is nothing to it.
+            let settings = c.settings();
             let first = async {
                 if !incomplete {
                     tokio::time::sleep(gate::FIRST_LOOK).await;
                 }
                 c.docker.gate.first_look();
             };
-            tokio::join!(first, gate::guard(&c.docker, &c.settings));
+            tokio::join!(first, gate::guard(&c.docker, &settings));
         })
     };
     let served = axum::serve(

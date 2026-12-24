@@ -938,6 +938,17 @@
       "container": "Utan gVisor",
       "unreachable": "Svarar inte",
       "initial": "Dessa är serverns ursprungliga inställningar tills du ändrar en här.",
+      "limits": {
+        "title": "Gränser",
+        "intro": "Denna server har {memory} minne och {processors}. Ett fält som lämnas tomt följer servern och ändras med den. En ändring gäller det som startar härnäst: inget som är öppet stoppas.",
+        "processors": "{count, plural, one {# processor} other {# processorer}}",
+        "auto": "Automatiskt: {value}",
+        "recommended": "Rekommenderat här: {value}. Från {min} till {max}.",
+        "fixed": "Inställt på servern, i sandlådans miljö: det ändras där.",
+        "tooMuch": "Med allt öppet samtidigt kan denna server få ont om minne: program stoppas innan de är klara.",
+        "save": "Spara gränserna",
+        "allAuto": "Tillbaka till automatiskt"
+      },
       "internet": {
         "label": "Internetåtkomst för program",
         "hint": "Program och MCP-servrar kan nå de webbplatser som sandlådan tillåter. Varje användning frågar personen först om de inte har tillåtit det.",
@@ -1369,8 +1380,8 @@
       "token_url": "Ange adressen som ger tokens.",
       "not_the_login_site": "Använd inloggningens egen webbplats (eller en underdomän till den).",
       "unsafe_archive": "Detta arkiv kan inte öppnas på ett säkert sätt (sökvägar utanför det, eller skadat).",
-      "not_an_archive": "Välj ett zip- eller tar.gz-arkiv.",
-      "not_from_an_agent": "Det här arkivet kommer inte från OpenClaw, Hermes Agent, Claude Code eller en ChatGPT-export.",
+      "not_an_archive": "Välj en zip, en tar.gz eller filen som din assistent exporterar.",
+      "not_from_an_agent": "Ingen assistent som Bragnan kan läsa kändes igen i den här filen. Kontrollera i listan ovan hur du får dess data.",
       "invalid_card_number": "Det här är inte ett giltigt kortnummer.",
       "invalid_expiry": "Skriv utgångsdatum som MM/ÅÅ.",
       "invalid_cvc": "Säkerhetskoden har 3 eller 4 siffror.",
@@ -2668,6 +2679,7 @@
       "instance": {
         "strain": "Servern lider",
         "sandbox_off": "Kodsandlådan är avstängd",
+        "sandbox_limits": "Gränser för kodsandlådan",
         "update": "Uppdatering av Bragnan",
         "slow_request": "Långsam begäran",
         "feature_request": "Funktion efterfrågad",
@@ -7449,9 +7461,37 @@
   },
   "agentImports": {
     "title": "Importera från en annan assistent",
-    "intro": "Ta med dina instruktioner, minne, färdigheter, konversationer och nycklar från OpenClaw, Hermes Agent, Claude Code eller ChatGPT. Du ser allt innan något importeras.",
-    "sources": "Stoppa assistenten, ladda sedan upp en zip eller tar.gz av dess mapp (~/.openclaw, ~/.hermes eller ~/.claude), eller dataexporten som ChatGPT skickar till dig. Arkivet du importerar sparas, krypterat, tills du tar bort det: ingenting kan gå förlorat på vägen.",
-    "choose": "Välj ett arkiv",
+    "intro": "Ta med dina instruktioner, minne, konversationer, automatiseringar, uppgifter, färdigheter, filer och nycklar från en annan assistent. Du ser allt innan något importeras.",
+    "sources": "Ladda upp en zip eller tar.gz av dess mapp, eller filen den exporterar, precis som den är: Bragnan ser själv vilken assistent den kommer ifrån. Arkivet du importerar sparas, krypterat, tills du tar bort det: ingenting kan gå förlorat på vägen.",
+    "from": "Vilken assistent kommer du ifrån?",
+    "fromHint": "För att se var dess data finns. Bragnan känner igen det själv.",
+    "how": {
+      "openclaw": "Stoppa den, gör sedan en zip eller tar.gz av hela ~/.openclaw-mappen. Dess eget backupkommando utelämnar äldre konversationer. Bragnan kan också hämta mappen från dess server (SSH).",
+      "hermes": "Stoppa den, gör sedan en zip eller tar.gz av hela ~/.hermes-mappen. Att exportera en profil utelämnar konversationerna. Bragnan kan också hämta mappen från dess server (SSH).",
+      "claude_code": "Gör en zip eller tar.gz av ~/.claude-mappen, eller låt Bragnan hämta den från dess server (SSH).",
+      "chatgpt": "I ChatGPT: Inställningar, Datakontroller, Exportera data. En länk till en zip kommer via e-post. Om det finns flera zip-filer, importera dem en efter en.",
+      "claude": "I Claude: Inställningar, Integritet, Exportera data. Om det finns flera zip-filer (konversationer, projekt, minne), importera dem en efter en. Filerna du har skickat finns inte med.",
+      "gemini": "På takeout.google.com: välj Min aktivitet, endast Gemini-appar, och JSON som format. Google anger inte vilken konversation en fråga var i: de som ställts nära varandra sätts ihop.",
+      "grok": "I Grok: Inställningar, Datakontroller, Ladda ner din data. Importera zip-filen som den är.",
+      "deepseek": "I DeepSeek: Inställningar, Data, Exportera data. Importera zip-filen som den är.",
+      "mistral": "På admin.mistral.ai, Konto: exportera din data. Importera zip-filen som den är.",
+      "perplexity": "I Perplexity: Inställningar, exportera din data. Den har frågorna och svaren, inte deras källor.",
+      "openbot": "I OpenBot: skapa en överföringsfil, med historik och filer ikryssade. Lösenord och nycklar finns aldrig med.",
+      "nanobot": "Stoppa den, gör sedan en zip eller tar.gz av hela ~/.nanobot-mappen, eller låt Bragnan hämta den från dess server (SSH).",
+      "zeroclaw": "Stoppa den, gör sedan en zip eller tar.gz av hela ~/.zeroclaw-mappen, eller låt Bragnan hämta den från dess server (SSH).",
+      "nullclaw": "Stoppa den, gör sedan en zip eller tar.gz av hela ~/.nullclaw-mappen, eller låt Bragnan hämta den från dess server (SSH).",
+      "picoclaw": "Stoppa den, gör sedan en zip eller tar.gz av hela ~/.picoclaw-mappen, eller låt Bragnan hämta den från dess server (SSH).",
+      "nanoclaw": "Stoppa den, gör sedan en zip eller tar.gz av dess data- och groups-mappar tillsammans, eller låt Bragnan hämta dem från dess server (SSH).",
+      "open_webui": "Bäst är dess datamapp, med webui.db och uppladdningarna. Utan den har exporten av alla chattar i dess inställningar bara konversationerna.",
+      "librechat": "Den exporterar en konversation i taget, som JSON: lägg flera i en zip för att importera dem tillsammans.",
+      "lobehub": "I dess inställningar, exportera all din data: en JSON-fil. Dina filer och kunskapsbaser finns inte med.",
+      "anythingllm": "Dess lagringsmapp, med anythingllm.db, i en zip. Dess chattexport utelämnar det mesta.",
+      "khoj": "I dess inställningar, exportera dina chattar: en JSON-fil.",
+      "goose": "Mappen ~/.local/share/goose i en zip, med sessions/sessions.db.",
+      "jan": "Dess datamapp i en zip: inställningarna anger var den finns. Mappen threads finns i den.",
+      "chatbox": "I dess inställningar, Datasäkerhetskopiering: exportera allt, konversationer inkluderade."
+    },
+    "choose": "Välj en fil",
     "uploading": "Laddar upp arkivet",
     "reading": "Läser arkivet…",
     "history": "Dina importer",
@@ -7461,7 +7501,27 @@
       "openclaw": "OpenClaw",
       "hermes": "Hermes Agent",
       "claude_code": "Claude Code",
-      "chatgpt": "ChatGPT"
+      "chatgpt": "ChatGPT",
+      "claude": "Claude",
+      "gemini": "Gemini",
+      "grok": "Grok",
+      "deepseek": "DeepSeek",
+      "mistral": "Mistral",
+      "perplexity": "Perplexity",
+      "openbot": "OpenBot",
+      "nanobot": "nanobot",
+      "zeroclaw": "ZeroClaw",
+      "nullclaw": "NullClaw",
+      "picoclaw": "PicoClaw",
+      "nanoclaw": "NanoClaw",
+      "open_webui": "Open WebUI",
+      "librechat": "LibreChat",
+      "lobehub": "LobeHub",
+      "anythingllm": "AnythingLLM",
+      "khoj": "Khoj",
+      "goose": "Goose",
+      "jan": "Jan",
+      "chatbox": "Chatbox"
     },
     "status": {
       "previewed": "Väntar på dig",
@@ -7692,6 +7752,10 @@
         "openclaw": "OpenClaw (~/.openclaw)",
         "hermes": "Hermes Agent (~/.hermes)",
         "claude_code": "Claude Code (~/.claude)",
+        "nanobot": "nanobot (~/.nanobot)",
+        "zeroclaw": "ZeroClaw (~/.zeroclaw)",
+        "nullclaw": "NullClaw (~/.nullclaw)",
+        "picoclaw": "PicoClaw (~/.picoclaw)",
         "path": "En annan mapp"
       },
       "path": "Mapp",
@@ -7920,6 +7984,42 @@
         "removing": "Assistenten slutar svara på Signal. Kontots nycklar finns kvar på disken och kommer tillbaka om du installerar det igen."
       }
     },
+    "memory": {
+      "title": "Minne för varje tjänst",
+      "intro": "Det mesta varje tjänst får ta av denna server. Utan en gräns kan en av dem lämna inget till de andra.",
+      "needsManager": "Bragnan kan ändra dessa gränser med en knapp, när dess manager körs. Tills dess, på servern, i mappen där Bragnan installerades, till exempel för 3 GB:",
+      "silent": "Managern svarar inte. Kontrollera att dess container körs med detta kommando, på servern, i mappen där Bragnan installerades:",
+      "onPlatform": "Din plattform ställer in minnet för varje tjänst: ändra det där.",
+      "uses": "Använder {used} av {most}.",
+      "usesUnlimited": "Använder {used}, utan gräns.",
+      "limit": "{most} som mest.",
+      "unlimited": "Utan gräns.",
+      "chosen": "Valt här.",
+      "busy": "Ett annat jobb körs. Vänta tills det är klart.",
+      "change": "Ändra",
+      "changeOf": "Ändra minnet för: {name}",
+      "most": "Högst så mycket minne",
+      "range": "Från {min} till {max}, vilket är allt minne på denna server.",
+      "auto": "Automatisk: {value}",
+      "empty": "När fältet är tomt väljer Bragnan mängden.",
+      "belowUse": "Den använder {used} nu: med mindre kan den stanna mitt i sitt arbete.",
+      "restarts": "Endast denna tjänst startar om, när det som är igång har avslutats. Om den inte körs med så mycket minne, ger Bragnan tillbaka det den hade.",
+      "api": {
+        "name": "Bragnan själv (API)",
+        "about": "Svarar på skärmarna, telefonen och terminalen. Mer minne hjälper när många personer använder Bragnan samtidigt."
+      },
+      "worker": {
+        "name": "Arbete i bakgrunden (worker)",
+        "about": "Svarar på förfrågningar, läser filer och söker i minnena efter betydelse. Mer minne hjälper med stora filer, flera förfrågningar samtidigt och den precisa sökmodellen."
+      },
+      "web": {
+        "name": "Skärmar (webb)",
+        "about": "Skickar skärmarna till webbläsare. Den behöver sällan mer."
+      },
+      "part": {
+        "about": "Denna valfria del har en egen gräns, separat från resten av Bragnan."
+      }
+    },
     "backups": {
       "title": "Säkerhetskopior",
       "intro": "Databasen, filerna och, när säkerhetskopior är krypterade, valvnyckeln.",
@@ -7981,7 +8081,8 @@
       },
       "mainDomain": "Gör {domain} till huvuddomän",
       "restart": "Starta om Bragnan",
-      "reboot": "Starta om servern"
+      "reboot": "Starta om servern",
+      "memory": "Ändra minnet: {part}"
     },
     "restart": {
       "title": "Omstart",
@@ -10273,6 +10374,46 @@
         "count": "Hur många",
         "days": "Inte äldre än, i dagar",
         "gb": "Inte mer än, i GB, totalt"
+      },
+      "sandbox_programs": {
+        "name": "Program och webbläsare",
+        "about": "Vad programmen som assistenten skriver, MCP-servrarna och dess webbläsare får ta av denna server. En gräns som lämnas tom följer serverns minne och processorer.",
+        "runs": "Samtidigt",
+        "runsHint": "Program och webbläsare tillsammans. De andra väntar på sin tur.",
+        "run_memory_mb": "Minne för ett program",
+        "run_memory_mbHint": "Ett program som behöver mer stoppas.",
+        "run_cpus": "Processorer för ett program",
+        "run_cpusHint": "Hur snabbt ett program får arbeta.",
+        "run_pids": "Processer för ett program",
+        "run_pidsHint": "Hur många saker ett program får göra samtidigt.",
+        "run_work_mb": "Diskutrymme för ett program",
+        "run_work_mbHint": "För filerna det läser och skriver. Töms när det avslutas.",
+        "browser_memory_mb": "Minne för en webbläsare",
+        "browser_memory_mbHint": "Tunga sidor behöver mer."
+      },
+      "sandbox_workshops": {
+        "name": "Verkstäder",
+        "about": "Vad verkstäderna, där varje persons assistent installerar programvara, får ta av denna server. En gräns som lämnas tom följer serverns minne och processorer.",
+        "workshops": "Öppna samtidigt",
+        "workshopsHint": "En verkstad stänger av sig själv när den inte längre används. De andra väntar på sin tur.",
+        "workshop_memory_mb": "Minne för en verkstad",
+        "workshop_memory_mbHint": "Används bara medan den är öppen.",
+        "workshop_cpus": "Processorer för en verkstad",
+        "workshop_cpusHint": "Hur snabbt den installerar och beräknar.",
+        "workshop_disk_mb": "Diskutrymme per person",
+        "workshop_disk_mbHint": "Vad varje persons verkstad får innehålla, de sparade kopiorna oräknade.",
+        "workshop_keep_free_mb": "Alltid ledigt på disken",
+        "workshop_keep_free_mbHint": "Under detta installerar verkstäder inget mer, så att Bragnan aldrig får slut på utrymme."
+      },
+      "sandbox_builds": {
+        "name": "Appar i Rust",
+        "about": "Vad byggandet av en app i Rust får ta av denna server. En gräns som lämnas tom följer serverns minne och processorer.",
+        "build_memory_mb": "Minne för ett bygge",
+        "build_memory_mbHint": "Med för lite kan stora appar inte byggas.",
+        "build_cpus": "Processorer för ett bygge",
+        "build_cpusHint": "Hur snabbt en app byggs.",
+        "build_work_mb": "Diskutrymme för ett bygge",
+        "build_work_mbHint": "Töms när bygget är klart."
       }
     },
     "amounts": {
@@ -11015,6 +11156,7 @@
       "manager_backup": "Säkerhetskopiering",
       "manager_install": "Installerar en del av servern",
       "manager_main_domain": "Ändrar huvuddomänen",
+      "manager_memory": "Ändrar minnet för en tjänst",
       "manager_reboot": "Startar om servern",
       "manager_restart": "Startar om Bragnan",
       "manager_uninstall": "Tar bort en del av servern",

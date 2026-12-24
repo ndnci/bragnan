@@ -1,3 +1,4 @@
+// A part of a character code. cspell:ignore fffb
 //! What an order does, as it is put to its person: nothing hidden, nothing that looks like something else. The
 //! app, the desktop app and the terminal ask from here.
 

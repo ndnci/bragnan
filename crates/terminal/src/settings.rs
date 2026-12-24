@@ -212,8 +212,8 @@ fn accepts(field: &Value) -> String {
                 .collect();
             all.join(", ")
         }
-        "number" => {
-            let bound = |name: &str| field[name].as_i64().map(|n| n.to_string()).unwrap_or_default();
+        "number" | "decimal" => {
+            let bound = |name: &str| field[name].as_f64().map(|n| n.to_string()).unwrap_or_default();
             let zero = if field["zero"] == true {
                 ", 0: no limit"
             } else {

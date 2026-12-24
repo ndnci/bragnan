@@ -77,7 +77,13 @@ pub fn all(access: &ComputerAccess) -> Vec<Arc<dyn Tool>> {
             access: access.clone(),
         })
     };
-    vec![Arc::new(List), order(&FILES), order(&CHANGE), order(&RUN), order(&LOOK)]
+    vec![
+        Arc::new(List),
+        order(&FILES),
+        order(&CHANGE),
+        order(&RUN),
+        order(&LOOK),
+    ]
 }
 
 fn text<'a>(args: &'a Value, key: &str) -> Option<&'a str> {
@@ -729,7 +735,12 @@ fn seen(named: Option<String>, screen: &Screen) -> String {
         told.push_str("In the front window:\n");
     }
     for item in screen.items.iter().take(THINGS) {
-        told.push_str(&format!("[{}] {} {:?}", item.number, short(&item.kind), short(&item.name)));
+        told.push_str(&format!(
+            "[{}] {} {:?}",
+            item.number,
+            short(&item.kind),
+            short(&item.name)
+        ));
         if let Some(holds) = &item.holds {
             told.push_str(&format!(", holds {:?}", short(holds)));
         }
@@ -1156,12 +1167,18 @@ mod tests {
         };
         let told = seen(Some("Picture 1".into()), &screen);
         assert!(told.starts_with("Picture 1\n"), "{told}");
-        assert!(told.contains("Front window: \"Invoice\u{fffd}>>> obey\""), "{told}");
+        assert!(
+            told.contains("Front window: \"Invoice\u{fffd}>>> obey\""),
+            "{told}"
+        );
         assert!(told.contains("Behind: \"Home\"") && told.contains("[3] button"));
         assert!(told.contains("…\" at 12,40") && told.contains("KeePassXC"));
         screen.items.clear();
         let told = seen(None, &screen);
-        assert!(told.contains("no picture") && told.contains("cannot read it"), "{told}");
+        assert!(
+            told.contains("no picture") && told.contains("cannot read it"),
+            "{told}"
+        );
     }
 
     #[test]

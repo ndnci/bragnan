@@ -382,7 +382,8 @@ mod tests {
         Reach::on(rights, &root.join("bragnan/computer"), None, vec![])
     }
 
-    const GOES: AtomicBool = AtomicBool::new(false);
+    /// Nobody stops these searches.
+    static GOES: AtomicBool = AtomicBool::new(false);
 
     fn text(encoded: Done<String>) -> String {
         String::from_utf8(STANDARD.decode(encoded.unwrap()).unwrap()).unwrap()

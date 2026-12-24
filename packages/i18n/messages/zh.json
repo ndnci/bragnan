@@ -938,6 +938,17 @@
       "container": "不使用 gVisor",
       "unreachable": "无响应",
       "initial": "这些是服务器的初始设置，直到您在此处更改某项。",
+      "limits": {
+        "title": "限制",
+        "intro": "此服务器拥有 {memory} 内存和 {processors}。留空的字段会跟随服务器设置，并随之变化。更改仅影响新启动的内容：已打开的程序不会停止。",
+        "processors": "{count, plural, one {# 个处理器} other {# 个处理器}}",
+        "auto": "自动：{value}",
+        "recommended": "此服务器的推荐值：{value}。范围从 {min} 到 {max}。",
+        "fixed": "在服务器的沙箱环境中设置：在服务器上更改。",
+        "tooMuch": "如果同时打开所有程序，此服务器可能内存不足：程序会在结束前被停止。",
+        "save": "保存限制",
+        "allAuto": "恢复自动"
+      },
       "internet": {
         "label": "程序的互联网访问",
         "hint": "程序和 MCP 服务器可以访问沙箱允许的站点。每次使用时都会先询问用户，除非用户已允许。",
@@ -1369,8 +1380,8 @@
       "token_url": "输入提供令牌的地址。",
       "not_the_login_site": "使用登录信息所属的网站（或其子域名）。",
       "unsafe_archive": "此存档无法安全打开（路径超出范围或已损坏）。",
-      "not_an_archive": "请选择 zip 或 tar.gz 存档。",
-      "not_from_an_agent": "此存档并非来自 OpenClaw、Hermes Agent、Claude Code 或 ChatGPT 导出。",
+      "not_an_archive": "请选择一个 zip、tar.gz 或您的助手导出的文件。",
+      "not_from_an_agent": "此文件中未识别出 Bragnan 可读取的助手。请查看上方列表以了解如何获取其数据。",
       "invalid_card_number": "这不是有效的卡号。",
       "invalid_expiry": "请将有效期写成 MM/YY 格式。",
       "invalid_cvc": "安全码有 3 或 4 位数字。",
@@ -2668,6 +2679,7 @@
       "instance": {
         "strain": "服务器负载过高",
         "sandbox_off": "代码沙箱已关闭",
+        "sandbox_limits": "代码沙箱的限制",
         "update": "Bragnan 的更新",
         "slow_request": "慢请求",
         "feature_request": "功能请求",
@@ -7449,9 +7461,37 @@
   },
   "agentImports": {
     "title": "从其他助手导入",
-    "intro": "从OpenClaw、Hermes Agent、Claude Code或ChatGPT导入您的指令、记忆、技能、对话和密钥。导入前您将看到所有内容。",
-    "sources": "停止助手，然后上传其文件夹（~/.openclaw、~/.hermes 或 ~/.claude）的 zip 或 tar.gz 文件，或 ChatGPT 发送给您的数据导出文件。您导入的存档将被加密保存，直到您删除它：过程中不会丢失任何内容。",
-    "choose": "选择存档",
+    "intro": "从另一个助手导入您的指令、记忆、对话、自动化、任务、技能、文件和密钥。在导入任何内容之前，您可以看到所有内容。",
+    "sources": "上传其文件夹的 zip 或 tar.gz 文件，或它导出的文件，原样上传：Bragnan 会自动识别它来自哪个助手。您导入的存档会被加密保存，直到您删除它：途中不会丢失任何内容。",
+    "from": "您来自哪个助手？",
+    "fromHint": "用于查看其数据所在位置。Bragnan 会自动识别。",
+    "how": {
+      "openclaw": "停止它，然后对整个 ~/.openclaw 文件夹进行 zip 或 tar.gz 打包。它自己的备份命令会遗漏较旧的对话。Bragnan 也可以从其服务器（SSH）获取该文件夹。",
+      "hermes": "停止它，然后对整个 ~/.hermes 文件夹进行 zip 或 tar.gz 打包。导出配置文件会遗漏对话。Bragnan 也可以从其服务器（SSH）获取该文件夹。",
+      "claude_code": "对 ~/.claude 文件夹进行 zip 或 tar.gz 打包，或者让 Bragnan 从其服务器（SSH）获取。",
+      "chatgpt": "在 ChatGPT 中：设置、数据控制、导出数据。一个 zip 链接会通过电子邮件发送。如果有多个 zip，请逐一导入。",
+      "claude": "在 Claude 中：设置、隐私、导出数据。如果有多个 zip（对话、项目、记忆），请逐一导入。您发送的文件不在其中。",
+      "gemini": "在 takeout.google.com 上：选择“我的活动”，仅限 Gemini 应用，格式选择 JSON。Google 不会说明某个问题属于哪个对话：时间相近的问题会被放在一起。",
+      "grok": "在 Grok 中：设置、数据控制、下载您的数据。原样导入 zip。",
+      "deepseek": "在 DeepSeek 中：设置、数据、导出数据。原样导入 zip。",
+      "mistral": "在 admin.mistral.ai 上，账户：导出您的数据。原样导入 zip。",
+      "perplexity": "在 Perplexity 中：设置，导出您的数据。它包含问题和答案，但不包含来源。",
+      "openbot": "在 OpenBot 中：创建一个传输文件，勾选历史记录和文件。密码和密钥永远不会包含在内。",
+      "nanobot": "停止它，然后对整个 ~/.nanobot 文件夹进行 zip 或 tar.gz 打包，或者让 Bragnan 从其服务器（SSH）获取。",
+      "zeroclaw": "停止它，然后对整个 ~/.zeroclaw 文件夹进行 zip 或 tar.gz 打包，或者让 Bragnan 从其服务器（SSH）获取。",
+      "nullclaw": "停止它，然后对整个 ~/.nullclaw 文件夹进行 zip 或 tar.gz 打包，或者让 Bragnan 从其服务器（SSH）获取。",
+      "picoclaw": "停止它，然后对整个 ~/.picoclaw 文件夹进行 zip 或 tar.gz 打包，或者让 Bragnan 从其服务器（SSH）获取。",
+      "nanoclaw": "停止它，然后将其 data 和 groups 文件夹一起进行 zip 或 tar.gz 打包，或者让 Bragnan 从其服务器（SSH）获取它们。",
+      "open_webui": "最好是它的 data 文件夹，包含 webui.db 和上传文件。如果没有它，在其设置中导出所有聊天只会包含对话。",
+      "librechat": "它一次导出一个对话，格式为 JSON：将多个放入一个 zip 中以便一起导入。",
+      "lobehub": "在其设置中，导出您的所有数据：一个 JSON 文件。您的文件和知识库不在其中。",
+      "anythingllm": "它的 storage 文件夹，包含 anythingllm.db，打包成 zip。它的聊天导出会遗漏大部分内容。",
+      "khoj": "在其设置中，导出您的聊天：一个 JSON 文件。",
+      "goose": "将 ~/.local/share/goose 文件夹打包成 zip，包含 sessions/sessions.db。",
+      "jan": "将其 data 文件夹打包成 zip：设置中会说明其位置。threads 文件夹包含在内。",
+      "chatbox": "在其设置中，数据备份：导出所有内容，包括对话。"
+    },
+    "choose": "选择一个文件",
     "uploading": "正在上传存档",
     "reading": "正在读取存档…",
     "history": "您的导入记录",
@@ -7461,7 +7501,27 @@
       "openclaw": "OpenClaw",
       "hermes": "Hermes Agent",
       "claude_code": "Claude Code",
-      "chatgpt": "ChatGPT"
+      "chatgpt": "ChatGPT",
+      "claude": "Claude",
+      "gemini": "Gemini",
+      "grok": "Grok",
+      "deepseek": "DeepSeek",
+      "mistral": "Mistral",
+      "perplexity": "Perplexity",
+      "openbot": "OpenBot",
+      "nanobot": "nanobot",
+      "zeroclaw": "ZeroClaw",
+      "nullclaw": "NullClaw",
+      "picoclaw": "PicoClaw",
+      "nanoclaw": "NanoClaw",
+      "open_webui": "Open WebUI",
+      "librechat": "LibreChat",
+      "lobehub": "LobeHub",
+      "anythingllm": "AnythingLLM",
+      "khoj": "Khoj",
+      "goose": "Goose",
+      "jan": "Jan",
+      "chatbox": "Chatbox"
     },
     "status": {
       "previewed": "等待您确认",
@@ -7692,6 +7752,10 @@
         "openclaw": "OpenClaw (~/.openclaw)",
         "hermes": "Hermes Agent (~/.hermes)",
         "claude_code": "Claude Code (~/.claude)",
+        "nanobot": "nanobot (~/.nanobot)",
+        "zeroclaw": "ZeroClaw (~/.zeroclaw)",
+        "nullclaw": "NullClaw (~/.nullclaw)",
+        "picoclaw": "PicoClaw (~/.picoclaw)",
         "path": "其他文件夹"
       },
       "path": "文件夹",
@@ -7920,6 +7984,42 @@
         "removing": "助手停止在 Signal 上回复。账号密钥保留在磁盘上，如果重新安装，密钥会恢复。"
       }
     },
+    "memory": {
+      "title": "每个服务的内存",
+      "intro": "每个服务可能占用此服务器的最大内存。如果没有限制，其中一个服务可能会耗尽其他服务的内存。",
+      "needsManager": "一旦管理器运行，Bragnan 就可以通过一个按钮更改这些限制。在此之前，请在服务器上 Bragnan 安装的文件夹中操作，例如设置为 3 GB：",
+      "silent": "管理器没有响应。请检查其容器是否在服务器上 Bragnan 安装的文件夹中运行，使用以下命令：",
+      "onPlatform": "您的平台会设置每个服务的内存：请在那里更改。",
+      "uses": "已使用 {used}，上限 {most}。",
+      "usesUnlimited": "已使用 {used}，无限制。",
+      "limit": "最多 {most}。",
+      "unlimited": "无限制。",
+      "chosen": "在此处选择的。",
+      "busy": "另一个任务正在运行。请等待其完成。",
+      "change": "更改",
+      "changeOf": "更改内存：{name}",
+      "most": "最大内存",
+      "range": "从 {min} 到 {max}，即此服务器的全部内存。",
+      "auto": "自动：{value}",
+      "empty": "当此字段为空时，Bragnan 会自动选择内存量。",
+      "belowUse": "当前使用 {used}：如果减少，它可能会在工作中途停止。",
+      "restarts": "只有此服务会重新启动，并且会等到正在进行的工作完成。如果它无法以这么多内存运行，Bragnan 会恢复它原来的内存。",
+      "api": {
+        "name": "Bragnan 本身（API）",
+        "about": "响应屏幕、手机和终端。当多人同时使用 Bragnan 时，更多内存有助于提升性能。"
+      },
+      "worker": {
+        "name": "后台工作（worker）",
+        "about": "处理请求、读取文件，并按含义搜索记忆。更多内存有助于处理大文件、同时处理多个请求以及使用精确的搜索模型。"
+      },
+      "web": {
+        "name": "屏幕（web）",
+        "about": "将屏幕内容发送到浏览器。它很少需要更多内存。"
+      },
+      "part": {
+        "about": "此可选部分有自己独立的限制，与 Bragnan 的其他部分分开。"
+      }
+    },
     "backups": {
       "title": "备份",
       "intro": "数据库、文件，以及当备份加密时的保险库密钥。",
@@ -7981,7 +8081,8 @@
       },
       "mainDomain": "将 {domain} 设为主域名",
       "restart": "重启 Bragnan",
-      "reboot": "重启服务器"
+      "reboot": "重启服务器",
+      "memory": "更改内存：{part}"
     },
     "restart": {
       "title": "重启",
@@ -10273,6 +10374,46 @@
         "count": "数量",
         "days": "不超过多少天",
         "gb": "总计不超过多少 GB"
+      },
+      "sandbox_programs": {
+        "name": "程序和浏览器",
+        "about": "助手编写的程序、MCP 服务器和浏览器可占用的服务器资源。留空的限制将跟随服务器的内存和处理器设置。",
+        "runs": "同时运行",
+        "runsHint": "程序和浏览器合计。其余的需排队等待。",
+        "run_memory_mb": "单个程序内存",
+        "run_memory_mbHint": "需要更多内存的程序将被停止。",
+        "run_cpus": "单个程序处理器",
+        "run_cpusHint": "单个程序的工作速度。",
+        "run_pids": "单个程序进程数",
+        "run_pidsHint": "单个程序可同时执行的任务数。",
+        "run_work_mb": "单个程序磁盘空间",
+        "run_work_mbHint": "用于读写文件。程序结束时清空。",
+        "browser_memory_mb": "单个浏览器内存",
+        "browser_memory_mbHint": "大型页面需要更多内存。"
+      },
+      "sandbox_workshops": {
+        "name": "工坊",
+        "about": "工坊（每个用户的助手在此安装软件）可占用的服务器资源。留空的限制将跟随服务器的内存和处理器设置。",
+        "workshops": "同时打开",
+        "workshopsHint": "工坊在不再使用时自动关闭。其余的需排队等待。",
+        "workshop_memory_mb": "单个工坊内存",
+        "workshop_memory_mbHint": "仅在打开时占用。",
+        "workshop_cpus": "单个工坊处理器",
+        "workshop_cpusHint": "安装和计算的速度。",
+        "workshop_disk_mb": "每用户磁盘空间",
+        "workshop_disk_mbHint": "每个用户工坊可占用的空间，不包括其保存的副本。",
+        "workshop_keep_free_mb": "磁盘上始终保留的空闲空间",
+        "workshop_keep_free_mbHint": "低于此值时，工坊不再安装新内容，以确保 Bragnan 不会耗尽空间。"
+      },
+      "sandbox_builds": {
+        "name": "Rust 应用",
+        "about": "构建 Rust 应用可占用的服务器资源。留空的限制将跟随服务器的内存和处理器设置。",
+        "build_memory_mb": "单个构建内存",
+        "build_memory_mbHint": "内存过少时，大型应用无法构建。",
+        "build_cpus": "构建的处理器",
+        "build_cpusHint": "应用构建的速度。",
+        "build_work_mb": "构建的磁盘空间",
+        "build_work_mbHint": "构建结束时清空。"
       }
     },
     "amounts": {
@@ -11015,6 +11156,7 @@
       "manager_backup": "备份",
       "manager_install": "安装服务器部件",
       "manager_main_domain": "更改主域名",
+      "manager_memory": "更改服务的内存",
       "manager_reboot": "重启服务器",
       "manager_restart": "重启 Bragnan",
       "manager_uninstall": "移除服务器部件",

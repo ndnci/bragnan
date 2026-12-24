@@ -30,6 +30,8 @@
   "strain_memory": "内存几乎耗尽。Bragnan 已暂停自身的后台工作：内存搜索、学习和训练将等待服务器恢复正常。用户请求仍可继续运行。查看健康状态了解更多。",
   "strain_worker": "Bragnan 的工作组件已接近内存上限。它已暂停后台工作：内存搜索、学习和训练将等待。用户请求仍可继续运行。查看健康状态了解更多。",
   "sandbox_off_title": "代码沙盒已自动关闭",
+  "sandbox_limits_title": "此服务器并非沙箱限制所针对的服务器",
+  "sandbox_limits_body": "其内存或处理器已更改，因此 Bragnan 建议为代码沙箱设置其他限制。手动设置的限制保持不变：请在管理中进行比较。",
   "sandbox_off_body": "沙盒不再启动任何程序，因此 Bragnan 已停止尝试以节省服务器资源。容器引擎报告：{reason}。查看健康状态了解应对措施。",
   "domain_failing_title": "{domain} 不再能访问 Bragnan",
   "domain_failing_body": "其 DNS 记录已更改：它不再指向此服务器。请在“管理”的“域名”中检查。",

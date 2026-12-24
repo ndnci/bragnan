@@ -156,8 +156,11 @@ export const NetworkSettings = () => (
   </div>
 );
 
+/** Those of the code sandbox have their own form (`SandboxLimits`). */
+type CardId = Exclude<OptionCardId, "sandbox">;
+
 interface OptionsOf {
-  id: OptionCardId;
+  id: CardId;
   /** One of its settings alone, under its own name: a step of the setup assistant. */
   only?: string;
 }
@@ -165,7 +168,7 @@ interface OptionsOf {
 /** A card of settings of the instance, each with what it is now and who decided it. */
 export function OptionCard({ id, only }: OptionsOf) {
   const t = useTranslations("options");
-  const titles: Record<OptionCardId, { title: string; intro?: string }> = {
+  const titles: Record<CardId, { title: string; intro?: string }> = {
     services: { title: t("services.title"), intro: t("services.intro") },
     signOn: { title: t("signOn.title"), intro: t("signOn.intro") },
     chatApps: { title: t("chatApps.title"), intro: t("chatApps.intro") },
