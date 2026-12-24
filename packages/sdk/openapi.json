@@ -57017,6 +57017,10 @@
       "description": "Procedures the agent follows: written, proposed by the agent or imported, reviewed"
     },
     {
+      "name": "backups",
+      "description": "A member's own backups: everything they have at one moment, and going back to it"
+    },
+    {
       "name": "imports",
       "description": "Imports from other agents: an archive of OpenClaw, Hermes Agent, Claude Code or a ChatGPT export, uploaded or fetched by the instance over SSH, previewed, then imported with the secrets ticked one by one"
     },
