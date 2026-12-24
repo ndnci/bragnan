@@ -9226,7 +9226,7 @@ export interface components {
          * @description The folder read on the old server.
          * @enum {string}
          */
-        AgentImportFolder: "openclaw" | "hermes" | "claude_code" | "path";
+        AgentImportFolder: "openclaw" | "hermes" | "claude_code" | "nanobot" | "zeroclaw" | "nullclaw" | "picoclaw" | "path";
         /** @description The key the server presents, for the person to compare with the old server's. */
         AgentImportHostKey: {
             /** @description `ssh-ed25519`, `ecdsa-sha2-nistp256`, … */
@@ -11374,8 +11374,8 @@ export interface components {
             /** Format: uuid */
             id: string;
             /**
-             * @description The agent it was imported from (`openclaw`, `hermes`, `claude_code`, `chatgpt`); an
-             *     imported conversation is read only.
+             * @description The agent it was imported from (`openclaw`, `chatgpt`…, and the others an import reads);
+             *     an imported conversation is read only.
              */
             imported_from?: string | null;
             title?: string | null;
@@ -14685,7 +14685,7 @@ export interface components {
             token: string;
         };
         /** @enum {string} */
-        Platform: "openclaw" | "hermes" | "claude_code" | "chatgpt";
+        Platform: "openclaw" | "hermes" | "claude_code" | "chatgpt" | "claude" | "gemini" | "grok" | "deepseek" | "mistral" | "perplexity" | "openbot" | "nanobot" | "zeroclaw" | "nullclaw" | "picoclaw" | "nanoclaw" | "open_webui" | "librechat" | "lobehub" | "anythingllm" | "khoj" | "goose" | "jan" | "chatbox";
         /** @description The last change Bragnan asked the platform for. */
         PlatformChange: {
             /**
