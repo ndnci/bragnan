@@ -367,6 +367,7 @@ pub fn router(state: AppState) -> Router {
             get(routes::pairing::get).delete(routes::pairing::cancel),
         )
         .route("/auth/logout", post(routes::auth::logout))
+        .route("/auth/window", post(routes::auth::window))
         .route("/auth/sessions", get(routes::auth::list_sessions))
         .route("/auth/sessions/{id}", delete(routes::auth::revoke_session))
         .route("/me", get(routes::me::get_me).patch(routes::me::update_me))
@@ -758,6 +759,7 @@ pub fn router(state: AppState) -> Router {
         )
         .route("/notifications", get(routes::tasks::list_notifications))
         .route("/notifications/count", get(routes::tasks::count_notifications))
+        .route("/notifications/computer", get(routes::notifications::computer))
         .route("/notifications/read", post(routes::tasks::mark_read))
         .route("/notifications/seen", post(routes::notifications::seen))
         .route(

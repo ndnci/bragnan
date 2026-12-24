@@ -44,6 +44,8 @@ pub enum SessionKind {
     Mobile,
     Extension,
     Cli,
+    /// The desktop app (ADR-0143): only by pairing, its window signs in as a browser does.
+    Desktop,
 }
 
 impl SessionKind {
@@ -53,6 +55,7 @@ impl SessionKind {
             SessionKind::Mobile => "mobile",
             SessionKind::Extension => "extension",
             SessionKind::Cli => "cli",
+            SessionKind::Desktop => "desktop",
         }
     }
 }
@@ -282,6 +285,9 @@ pub async fn authenticate(db: &Db, token_plain: &str) -> Result<Option<AuthConte
          WHERE s.token_hash = $1 AND s.revoked_at IS NULL AND s.expires_at > now()
            AND (s.access_expires_at IS NULL OR s.access_expires_at > now())
            AND u.id = s.user_id AND u.disabled_at IS NULL
+           AND (s.device_session_id IS NULL OR EXISTS (
+                SELECT 1 FROM sessions d WHERE d.id = s.device_session_id
+                   AND d.revoked_at IS NULL AND d.expires_at > now()))
          RETURNING s.id, s.tenant_id, s.user_id, r.capabilities",
     )
     .bind(hash)
@@ -310,14 +316,25 @@ pub struct SessionInfo {
     pub last_seen_at: OffsetDateTime,
     #[serde(with = "time::serde::rfc3339")]
     pub expires_at: OffsetDateTime,
+    /// The one that asks, or the device its window belongs to.
+    pub current: bool,
 }
 
-pub async fn list(db: &Db, scope: Scope) -> Result<Vec<SessionInfo>, Error> {
+/// The caller's devices and browsers, seen from their session `current`. The window of the desktop app is
+/// not one more: it goes with its device.
+pub async fn list(db: &Db, scope: Scope, current: Uuid) -> Result<Vec<SessionInfo>, Error> {
     let mut tx = db.scoped(scope).await?;
     let rows = sqlx::query_as::<_, SessionInfo>(
-        "SELECT id, kind::text AS kind, device_name, user_agent, created_at, last_seen_at, expires_at
-         FROM sessions WHERE revoked_at IS NULL AND expires_at > now() ORDER BY last_seen_at DESC",
+        "SELECT s.id, s.kind::text AS kind, s.device_name, s.user_agent, s.created_at, s.expires_at,
+                greatest(s.last_seen_at, (SELECT max(w.last_seen_at) FROM sessions w
+                                           WHERE w.device_session_id = s.id)) AS last_seen_at,
+                s.id = $1 OR EXISTS (SELECT 1 FROM sessions w WHERE w.id = $1 AND w.device_session_id = s.id)
+                    AS current
+         FROM sessions s
+         WHERE s.revoked_at IS NULL AND s.expires_at > now() AND s.device_session_id IS NULL
+         ORDER BY last_seen_at DESC",
     )
+    .bind(current)
     .fetch_all(&mut *tx)
     .await
     .map_err(db_err)?;
@@ -356,11 +373,78 @@ pub async fn revoke(db: &Db, scope: Scope, session_id: Uuid) -> Result<bool, Err
     Ok(res.rows_affected() == 1)
 }
 
+/// Signs the caller out of the session they use. In the window of the desktop app, that is the whole app:
+/// it would open the window again.
+pub async fn sign_out(db: &Db, scope: Scope, session_id: Uuid) -> Result<(), Error> {
+    let mut tx = db.scoped(scope).await?;
+    let device: Option<Uuid> = sqlx::query_scalar("SELECT device_session_id FROM sessions WHERE id = $1")
+        .bind(session_id)
+        .fetch_optional(&mut *tx)
+        .await
+        .map_err(db_err)?
+        .flatten();
+    tx.commit().await.map_err(db_err)?;
+    if let Some(device) = device {
+        revoke(db, scope, device).await?;
+    }
+    revoke(db, scope, session_id).await.map(|_| ())
+}
+
+/// The web session of the window of the desktop app (ADR-0143), for the device session `device`. There is one
+/// window: the session of an earlier one ends.
+pub async fn for_window(
+    db: &Db,
+    scope: Scope,
+    device: Uuid,
+    ttl: time::Duration,
+    meta: &SessionMeta,
+) -> Result<IssuedSession, Error> {
+    let mut tx = db.system().begin().await.map_err(db_err)?;
+    // Held until the end: two windows asked at once are made one after the other.
+    let desktop: Option<bool> = sqlx::query_scalar(
+        "SELECT kind::text = 'desktop' FROM sessions WHERE id = $1 AND user_id = $2 AND revoked_at IS NULL FOR UPDATE",
+    )
+    .bind(device)
+    .bind(scope.user_id)
+    .fetch_optional(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    if desktop != Some(true) {
+        return Err(Error::new(
+            bragnan_core::ErrorKind::Forbidden,
+            "Only the desktop app opens a window this way.",
+        ));
+    }
+    sqlx::query("UPDATE sessions SET revoked_at = now() WHERE device_session_id = $1 AND revoked_at IS NULL")
+        .bind(device)
+        .execute(&mut *tx)
+        .await
+        .map_err(db_err)?;
+    let issued = issue_in(
+        &mut tx,
+        scope.tenant_id,
+        scope.user_id,
+        SessionKind::Web,
+        ttl,
+        meta,
+    )
+    .await?;
+    sqlx::query("UPDATE sessions SET device_session_id = $2 WHERE id = $1")
+        .bind(issued.id)
+        .bind(device)
+        .execute(&mut *tx)
+        .await
+        .map_err(db_err)?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(issued)
+}
+
 /// Revokes every session of the caller except `keep`.
 pub async fn revoke_all_except(db: &Db, scope: Scope, keep: Option<Uuid>) -> Result<u64, Error> {
     let mut tx = db.scoped(scope).await?;
     let res = sqlx::query(
-        "UPDATE sessions SET revoked_at = now() WHERE revoked_at IS NULL AND ($1::uuid IS NULL OR id <> $1)",
+        "UPDATE sessions SET revoked_at = now() WHERE revoked_at IS NULL AND ($1::uuid IS NULL
+            OR id <> $1 AND id IS DISTINCT FROM (SELECT device_session_id FROM sessions WHERE id = $1))",
     )
     .bind(keep)
     .execute(&mut *tx)

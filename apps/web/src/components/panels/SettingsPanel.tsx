@@ -467,7 +467,8 @@ function Sessions() {
                 {s.device_name ?? s.user_agent ?? t("settings.unknownDevice")}
               </b>
               <small className="block text-[11px] text-muted">
-                {s.kind} · {t("settings.lastSeen", { date: ago(s.last_seen_at) })}
+                {t.has(`pairing.kinds.${s.kind}`) ? t(`pairing.kinds.${s.kind}`) : s.kind} ·{" "}
+                {t("settings.lastSeen", { date: ago(s.last_seen_at) })}
               </small>
             </div>
             {s.current ? (

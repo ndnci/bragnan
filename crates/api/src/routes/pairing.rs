@@ -49,7 +49,7 @@ pub async fn discovery(State(state): State<AppState>) -> ApiResult<impl IntoResp
 #[schema(as = DevicePairing)]
 pub struct PairingDto {
     pub id: Uuid,
-    /// `mobile`, `extension` or `cli`.
+    /// `mobile`, `extension`, `cli` or `desktop`.
     pub kind: String,
     pub label: Option<String>,
     #[schema(value_type = String, format = DateTime)]
@@ -78,11 +78,15 @@ impl From<pairing::Pairing> for PairingDto {
 #[derive(Deserialize, ToSchema)]
 #[schema(as = CreatePairing)]
 pub struct CreateRequest {
-    /// `mobile`, `extension` or `cli`.
+    /// `mobile`, `extension`, `cli` or `desktop`.
     pub kind: String,
     /// Shown in the device list until the device names itself.
     #[serde(default)]
     pub label: Option<String>,
+    /// Given by a program that asks for its own pairing: the SHA-256 of a secret it keeps, in base64url
+    /// without padding. The code then works only with that secret.
+    #[serde(default)]
+    pub challenge: Option<String>,
 }
 
 #[derive(Serialize, ToSchema)]
@@ -110,6 +114,7 @@ pub async fn create(
         "mobile" => SessionKind::Mobile,
         "extension" => SessionKind::Extension,
         "cli" => SessionKind::Cli,
+        "desktop" => SessionKind::Desktop,
         _ => return Err(Error::field("kind", "invalid").into()),
     };
     let id = pairing::identity(&state.db, &state.envelope).await?;
@@ -121,6 +126,7 @@ pub async fn create(
         &state.cfg.public_url,
         kind,
         req.label.as_deref(),
+        req.challenge.as_deref(),
     )
     .await?;
     tx.commit().await.map_err(bragnan_db::db_err)?;
@@ -182,12 +188,15 @@ pub struct RedeemRequest {
     /// How the device calls itself (e.g. "Ada's phone").
     #[serde(default)]
     pub device_name: Option<String>,
+    /// The secret whose hash was given as `challenge` when the code was made.
+    #[serde(default)]
+    pub verifier: Option<String>,
 }
 
 #[derive(Serialize, ToSchema)]
 #[schema(as = PairedDevice)]
 pub struct RedeemDto {
-    /// `mobile`, `extension` or `cli`.
+    /// `mobile`, `extension`, `cli` or `desktop`.
     pub kind: String,
     /// Access token (15 minutes).
     pub token: String,
@@ -215,6 +224,7 @@ pub async fn redeem(
     let (s, kind) = pairing::redeem(
         &state.db,
         &req.code,
+        req.verifier.as_deref(),
         req.device_name.as_deref(),
         state.cfg.device_ttl,
         &meta,

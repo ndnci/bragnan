@@ -1,0 +1,69 @@
+{
+  "home": {
+    "title": "Votre Bragnan sur cet ordinateur",
+    "intro": "Tapez l’adresse de votre Bragnan. Votre navigateur s’ouvre à cette adresse, où vous confirmez que cet ordinateur peut se connecter.",
+    "address": "Adresse de votre Bragnan",
+    "addressHelp": "Celle que vous tapez dans votre navigateur, comme bragnan.example.org.",
+    "connect": "Continuer dans mon navigateur",
+    "waiting": "Votre navigateur est ouvert sur {host}. Appuyez-y sur « Connecter cet ordinateur », et cette fenêtre continue toute seule.",
+    "again": "Rouvrir mon navigateur",
+    "code": "Ou tapez le code que la page affiche",
+    "useCode": "Utiliser ce code",
+    "cancel": "Annuler",
+    "offered": "Un lien demande de connecter cet ordinateur à {host}.",
+    "offeredCareful": "N’acceptez que si vous avez créé ce lien vous-même, dans Mon Bragnan, Appareils. Vérifiez que les deux affichent la même clé :",
+    "accept": "Se connecter à {host}",
+    "yours": "Connecté",
+    "open": "Ouvrir",
+    "disconnect": "Déconnecter",
+    "disconnectSure": "Déconnecter cet ordinateur de {host} ? Rien n’est supprimé sur votre Bragnan. Vous pouvez vous reconnecter à tout moment.",
+    "another": "Connecter un autre Bragnan"
+  },
+  "options": {
+    "title": "Sur cet ordinateur",
+    "notifications": "Afficher les notifications",
+    "notificationsHelp": "Les mêmes que sur votre téléphone, comme choisi dans Mon Bragnan, Notifications.",
+    "autostart": "Démarrer avec l’ordinateur",
+    "autostartHelp": "Sans fenêtre, seulement l’icône près de l’horloge.",
+    "keep": "Rester près de l’horloge lorsque la fenêtre est fermée",
+    "keepHelp": "Les notifications et le raccourci continuent de fonctionner.",
+    "shortcut": "Raccourci pour parler à Bragnan",
+    "shortcutHelp": "Fonctionne depuis n’importe quel programme.",
+    "shortcutSystem": "Votre système décide des touches : il vous les demande une fois, et vous pouvez les modifier dans ses paramètres.",
+    "shortcutOff": "Aucun",
+    "shortcutTaken": "Un autre programme utilise déjà ces touches. Choisissez-en d’autres.",
+    "shortcutMissing": "Votre système ne permet pas aux programmes d’avoir un raccourci. Ses propres paramètres peuvent en attribuer un à Bragnan.",
+    "version": "Version {version}",
+    "newer": "La version {version} de cette application est disponible.",
+    "update": "Voir comment mettre à jour"
+  },
+  "tray": {
+    "open": "Ouvrir Bragnan",
+    "talk": "Parler à Bragnan",
+    "unread": "Notifications non lues : {count}",
+    "settings": "Connexions et options…",
+    "quit": "Quitter Bragnan"
+  },
+  "notes": {
+    "stays": "Bragnan est toujours là",
+    "staysBody": "Il reste près de l’horloge. Pour l’arrêter, choisissez « Quitter Bragnan » dans le menu de son icône.",
+    "more": "Autres nouvelles notifications : {count}",
+    "signedOut": "Cet ordinateur a été déconnecté",
+    "signedOutBody": "{host} a fermé la session de cet ordinateur. Reconnectez-le pour continuer.",
+    "saved": "Fichier enregistré",
+    "notSaved": "Le fichier n’a pas pu être enregistré"
+  },
+  "errors": {
+    "address": "Ce n’est pas une adresse. Tapez celle de votre Bragnan, comme bragnan.example.org.",
+    "insecure": "L’adresse doit commencer par https://, sinon cet ordinateur enverrait ses clés en clair.",
+    "unreachable": "Ce Bragnan ne répond pas. Vérifiez l’adresse et votre connexion.",
+    "not_bragnan": "Cette adresse ne répond pas comme un Bragnan.",
+    "impostor": "Ce serveur n’a pas pu prouver qu’il est votre Bragnan. Rien ne lui a été envoyé.",
+    "code": "Ce code n’est pas accepté. Il fonctionne une fois, pendant dix minutes : appuyez à nouveau sur « Continuer dans mon navigateur ».",
+    "too_many": "Trop de tentatives. Attendez quelques minutes, puis réessayez.",
+    "other_kind": "Ce code est destiné à un autre type d’appareil. Dans Mon Bragnan, Appareils, choisissez « Ordinateur ».",
+    "browser": "Votre navigateur n’a pas pu être ouvert. Ouvrez vous-même cette adresse :",
+    "signed_out": "Ce Bragnan a fermé la session de cet ordinateur. Reconnectez-le.",
+    "unknown": "Une erreur s’est produite. Réessayez."
+  }
+}

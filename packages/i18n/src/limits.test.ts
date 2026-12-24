@@ -63,7 +63,7 @@ describe("the numbers the texts give", () => {
     expect([...used].sort()).toEqual(named.map(([name]) => name).sort());
   });
 
-  for (const app of ["", "mobile", "extension", "demo"]) {
+  for (const app of ["", "mobile", "extension", "desktop", "demo"]) {
     it.each([...locales])(`${app || "web"}, %s names the same ones as English`, (locale) => {
       expect(Object.fromEntries(namedIn(catalog(locale, app)))).toEqual(
         Object.fromEntries(namedIn(catalog("en", app))),

@@ -4182,7 +4182,9 @@
     "kinds": {
       "mobile": "Telefon",
       "extension": "Browser-Erweiterung",
-      "cli": "Terminal"
+      "cli": "Terminal",
+      "desktop": "Computer",
+      "web": "Browser"
     },
     "label": "Name (optional)",
     "labelHelp": "Wird in deinen Geräten angezeigt, bis sich das Gerät selbst benennt.",
@@ -4190,7 +4192,8 @@
     "steps": {
       "mobile": "Wähle in der Bragnan-App „Code scannen“ und scanne diesen QR-Code. Prüfe dann, ob die App denselben Instanzschlüssel anzeigt.",
       "extension": "Gib in der Bragnan-Erweiterung diese Adresse und den Code ein und prüfe dann, ob sie denselben Instanzschlüssel anzeigt.",
-      "cli": "Führe auf deinem Computer diesen Befehl aus. Er überprüft den Schlüssel dieses Servers, bevor er den Code sendet."
+      "cli": "Führe auf deinem Computer diesen Befehl aus. Er überprüft den Schlüssel dieses Servers, bevor er den Code sendet.",
+      "desktop": "Dein Browser fragt, ob er Bragnan öffnen darf: bestätige, und die App verbindet sich von selbst. Wenn nichts passiert, drücke den Knopf oder gib diesen Code in der App ein."
     },
     "qrAlt": "QR-Code, um ein Gerät mit diesem Bragnan zu koppeln",
     "install": "Das bragnan-Programm ist noch nicht auf diesem Computer? Die Anleitung erklärt, wie man es unter Linux und macOS installiert.",
@@ -4205,7 +4208,20 @@
     "paired": "Das Gerät ist gekoppelt. Es erscheint in der Liste unten.",
     "cancel": "Abbrechen",
     "close": "Schließen",
-    "devices": "Angemeldete Geräte"
+    "devices": "Angemeldete Geräte",
+    "openApp": "Öffne die Bragnan-App",
+    "connect": {
+      "title": "Diesen Computer verbinden",
+      "asks": "Die Bragnan-App auf „{name}“ bittet darum, mit deinem Konto verbunden zu werden.",
+      "asksUnnamed": "Die Bragnan-App auf diesem Computer bittet darum, mit deinem Konto verbunden zu werden.",
+      "account": "Konto: {email}",
+      "gives": "Es wird dein Bragnan in einem eigenen Fenster öffnen, als du angemeldet, und deine Benachrichtigungen anzeigen. Du kannst es jederzeit unter Mein Bragnan, Geräte trennen.",
+      "careful": "Fahre nur fort, wenn du dies gerade in der App auf diesem Computer angefordert hast. Wenn eine Seite oder eine Nachricht dich hierher geschickt hat, schließe diese Seite.",
+      "connect": "Diesen Computer verbinden",
+      "done": "Dieser Computer ist verbunden. Du kannst diese Seite schließen und zur App zurückkehren.",
+      "invalid": "Diese Adresse ist nicht vollständig. Öffne die Bragnan-App auf deinem Computer, gib die Adresse deines Bragnan ein, und sie öffnet diese Seite von selbst wieder."
+    },
+    "desktopHelp": "Die Bragnan-App für Linux, Windows und macOS öffnet dein Bragnan in einem eigenen Fenster, mit Benachrichtigungen und einer Verknüpfung. Installiere sie, gib dann die Adresse deines Bragnan ein: das reicht. Bereits installiert? Ein Code verbindet sie von hier aus."
   },
   "people": {
     "forMe": "Einladungen für dich",
