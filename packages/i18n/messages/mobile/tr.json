@@ -111,7 +111,9 @@
     "copied": "Kopyalandı",
     "table": "Tablo",
     "ticked": "Yapıldı",
-    "notTicked": "Yapılmadı"
+    "notTicked": "Yapılmadı",
+    "appMade": "“{name}” taslak olarak hazır. Sitede neler yapabileceğine bakın, ardından yükleyin.",
+    "openDraft": "Taslağı aç"
   },
   "views": {
     "drawing": "Çizim…",

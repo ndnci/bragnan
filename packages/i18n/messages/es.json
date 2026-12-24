@@ -1527,6 +1527,9 @@
       "no_known_column": "Esta tabla no tiene ninguna de las columnas que el modelo conoce.",
       "not_set_up": "Este servicio no está configurado en este servidor.",
       "too_few": "Todavía no hay suficientes.",
+      "nothing_to_keep": "Esta respuesta no tiene nada que conservar como app: sin ajustes, sin cantidades y sin API.",
+      "api_gone": "Una API que usa esta respuesta ya no está conectada. Vuelve a conectarla primero.",
+      "personal_data": "Esta app contiene algo personal: haz que la corrijan o indica que la envías tal cual.",
       "no_room": "Este servidor no tiene espacio para este archivo. Libera algo de espacio e inténtalo de nuevo."
     },
     "payload_too_large": "Supera el tamaño permitido.",
@@ -1896,6 +1899,16 @@
     "table": "Tabla",
     "ticked": "Hecho",
     "notTicked": "No hecho",
+    "app": {
+      "title": "Crear una app con esto",
+      "intro": "Esta respuesta se convierte en una app tuya, para abrirla de nuevo cuando la necesites.",
+      "keeps": "Sus ajustes, tablas y botones funcionan como aquí.",
+      "keys": "Tus claves permanecen en tu bóveda: la app solo sabe qué API necesita.",
+      "private": "Permanece como borrador que solo tú puedes ver hasta que la instales o publiques.",
+      "name": "Nombre",
+      "nameHint": "Déjalo vacío para tomar el título de la respuesta.",
+      "make": "Crear la app"
+    },
     "asked": "Preguntaste:",
     "none": "Esta solicitud no tiene respuesta.",
     "copy": {
@@ -4930,7 +4943,9 @@
       "secret": "Usar un secreto que le das: {name} (nunca ve el valor)",
       "notifications": "Enviarte notificaciones",
       "toolWrite": "Cambiar sus datos con «{tool}»",
-      "toolExternal": "Actuar fuera de Bragnan con «{tool}» (te pregunta antes)"
+      "toolExternal": "Actuar fuera de Bragnan con «{tool}» (te pregunta antes)",
+      "apiRead": "Leer {asks} de {api}, a través de la conexión que elijas",
+      "apiSend": "Enviar {asks} a {api}, cuando pulses su botón"
     },
     "secrets": {
       "isSet": "Guardado.",
@@ -5127,6 +5142,37 @@
         "hint": "Las aplicaciones y skills escritas aquí permanecen en esta instancia."
       },
       "quotas": "En cualquier caso, cada persona envía como máximo {$personPerDay} aplicaciones o skills al día, con {$personPending} esperando revisión, y toda la instancia {$instancePerDay} al día, con {$instancePending} esperando."
+    },
+    "connect": {
+      "gone": "Esta app ya no está instalada o está desactivada.",
+      "through": "Pasa a través de: {connections}",
+      "missing": "{name} espera una conexión con {apis}.",
+      "setUp": "Configurar",
+      "askSetUp": "Pedir a Bragnan que la configure por mí",
+      "askSetUpSay": "Configura la app “{name}” ({id}) por mí: busca cuáles de mis conexiones de API necesita y conéctala.",
+      "title": "Configurar {name}",
+      "intro": "Elige a través de cuál de tus conexiones pasa la app. Tus claves permanecen en tu bóveda: la app nunca las ve.",
+      "listLabel": "API que necesita esta app",
+      "reads": "Lee",
+      "sends": "Sus botones envían",
+      "connection": "Conexión",
+      "connectionHint": "Una de tus conexiones con {api}.",
+      "noneFits": "Aún no tienes ninguna conexión con {api}: añade una, con una clave tuya.",
+      "choose": "Elegir una conexión",
+      "sameApi": "Con esta API",
+      "otherApis": "Tus otras API",
+      "add": "Añadir una conexión",
+      "otherTitle": "¿Usar otra API?",
+      "otherBody": "Esta app se hizo para {api}. Con “{connection}”, puede que lo que lee no se muestre, y sus botones enviarán allí.",
+      "otherConfirm": "Usarla de todos modos",
+      "openApis": "Abrir mis API",
+      "turnOn": "Activar",
+      "allowChanges": "Permitir cambios",
+      "problems": {
+        "off": "“{connection}” está desactivada.",
+        "waiting": "“{connection}” está esperando tu aprobación.",
+        "read_only": "“{connection}” puede leerse, no modificarse: los botones de esta app no pueden enviar nada."
+      }
     }
   },
   "skills": {
@@ -7242,12 +7288,27 @@
         "hidden": "Código oculto",
         "instructions": "Órdenes dadas a un asistente",
         "injection": "Uso inseguro de lo que alguien escribió",
+        "personal": "Algo personal",
         "other": "Otro"
       },
       "codes": {
         "hidden_characters": "Caracteres invisibles, o caracteres que cambian el orden en que se muestra el código.",
         "packed_code": "Código escrito en una línea muy larga, que nadie puede leer.",
-        "unused_host": "La aplicación solicita acceder a {value}, pero ninguno de sus archivos usa esta dirección."
+        "unused_host": "La aplicación solicita acceder a {value}, pero ninguno de sus archivos usa esta dirección.",
+        "personal_email": "Una dirección de correo electrónico: {value}",
+        "personal_phone": "Un número de teléfono: {value}",
+        "personal_iban": "Una cuenta bancaria: {value}",
+        "personal_name": "Tu nombre completo: {value}",
+        "personal_link": "Un enlace a uno de tus archivos o a alguien en Personas."
+      },
+      "personal": {
+        "title": "Contiene algo personal",
+        "body": "Todos los que instalen esta app lo verían. Bragnan puede quitarlo por ti, o puedes enviar la app tal cual.",
+        "fix": "Pedir a Bragnan que lo corrija",
+        "fixSay": "El borrador de app “{name}” ({id}) contiene algo personal, según su revisión de seguridad. Quítalo, vuelve a compilarla y dime qué has cambiado.",
+        "first": "Haz que la corrijan, o indica que la envías tal cual.",
+        "keep": "Enviar sin cambiar nada",
+        "keepHint": "Lo que encontró la revisión permanece en la app, para que todos lo vean."
       }
     }
   },
@@ -8478,7 +8539,8 @@
       "admin_user_role_changed": "Se le dio otro rol a una cuenta",
       "admin_autonomy_changed": "Cambió cuánto hace Bragnan sin preguntar",
       "admin_kits_install": "Solicitaste la instalación de un kit científico",
-      "admin_kits_remove": "Desinstalaste un kit científico"
+      "admin_kits_remove": "Desinstalaste un kit científico",
+      "app_connection_chosen": "Eligió la conexión por la que pasa una app"
     },
     "areas": {
       "admin": "la administración",
@@ -9139,7 +9201,10 @@
       "change_instance_setting": "Cambiar una configuración de la instancia",
       "propose_setting": "Proponer una configuración",
       "teach_model": "Enseñar una tarea a un modelo pequeño",
-      "train_robot": "Entrenar un robot en una simulación"
+      "train_robot": "Entrenar un robot en una simulación",
+      "app_from_answer": "Crear una app a partir de una respuesta",
+      "app_page_apis": "Ver las API que necesita una app",
+      "app_page_connect": "Conectar una app a una API"
     },
     "about": {
       "addresses_create": "Crea un alias o una dirección temporal que te llega a ti.",
@@ -9256,7 +9321,10 @@
       "change_instance_setting": "Cambia una configuración para todos en este Bragnan, una vez que un administrador esté de acuerdo.",
       "propose_setting": "Te muestra una tarjeta con una configuración rellenada cuando algo interfiere con lo que solicitaste; nada cambia hasta que aceptes.",
       "teach_model": "Tiene ejemplos escritos para enseñar una tarea a un modelo pequeño, e indica en qué punto se encuentra cada uno.",
-      "train_robot": "Hace que un robot simulado aprenda mediante prueba y error, e indica qué tan bien lo hace."
+      "train_robot": "Hace que un robot simulado aprenda mediante prueba y error, e indica qué tan bien lo hace.",
+      "app_from_answer": "Convierte una respuesta con ajustes o botones en una app tuya.",
+      "app_page_apis": "Examina qué API necesitan tus apps y cuáles de tus conexiones encajan.",
+      "app_page_connect": "Elige por cuál de tus conexiones de API pasa una app."
     },
     "details": {
       "addresses_create": "Crea una dirección en el dominio de este servidor que llega a tu dirección principal: un alias con el nombre que quieras o una dirección temporal con un nombre aleatorio, para un registro por ejemplo. Una dirección temporal deja de recibir tras el tiempo indicado, de una hora a {$addressDays} días. Apruebas cada dirección antes de que exista.",
@@ -9373,7 +9441,10 @@
       "change_instance_setting": "Para administradores: tamaños de archivo, espacio por persona, retención, duraciones de inicio de sesión, límites de peticiones, reintentos de modelo y aprendizaje. Pregunta cada vez, en cada modo, con el valor actual y el nuevo. Lo que solicita tu contraseña o una clave (inicio de sesión, red, confianza, servicios, aplicaciones de chat) nunca se cambia desde una conversación: te da el enlace a la pantalla. Cada cambio queda en el registro de auditoría.",
       "propose_setting": "Cuando algo está desactivado, no configurado o configurado demasiado bajo impide que haga lo que solicitaste, muestra una tarjeta debajo de su respuesta con la configuración rellenada, el valor actual y el nuevo. Nada cambia hasta que aceptes, con las mismas comprobaciones que en la pantalla: tu contraseña para lo sensible, y la pantalla misma, rellenada, cuando se necesita una clave. Lo que tu rol no cubre se envía a tus administradores, si lo deseas. Nunca propone una clave, ni lo que decide quién inicia sesión o cuyo código es de confianza. Después de leer una página web o un correo electrónico, no rellena ninguna dirección ni nada que solicite una contraseña.",
       "teach_model": "El asistente hace que tu modelo principal escriba los ejemplos, lo que cuenta en tu uso, y te avisa cuando se pueden leer. No puede leerlos por ti, elegir el servicio o su precio, ni enviar nada: solo tú lo haces, en la página del modelo.",
-      "train_robot": "El robot se simula en este servidor, en un taller sin internet, durante {$robotMinutes} a {$robotMostMinutes} minutos, uno a la vez. El resultado, una escena y una tabla de números, va a tus Archivos. No conduce ningún robot real."
+      "train_robot": "El robot se simula en este servidor, en un taller sin internet, durante {$robotMinutes} a {$robotMostMinutes} minutos, uno a la vez. El resultado, una escena y una tabla de números, va a tus Archivos. No conduce ningún robot real.",
+      "app_from_answer": "Guarda una respuesta anterior de la conversación como página de una app, palabra por palabra, cuando lo pides. Es un borrador que solo tú puedes ver: antes de instalarlo te pide permiso, y tus claves nunca están en él.",
+      "app_page_apis": "Enumera las API que las páginas de tus apps instaladas leen o a las que envían, lo que les piden, y tus conexiones con las mismas API. Nunca ve tus claves y no cambia nada.",
+      "app_page_connect": "Configura una app instalada con una de tus propias conexiones, solo con la API para la que se hizo esa app. Primero lo apruebas, a menos que hayas decidido lo contrario; tu clave permanece en tu bóveda, y puedes elegir otra conexión en la pantalla de la app."
     }
   },
   "notFound": {

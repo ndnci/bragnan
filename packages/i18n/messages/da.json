@@ -1527,6 +1527,9 @@
       "no_known_column": "Denne tabel har ingen af de kolonner, modellen kender.",
       "not_set_up": "Denne tjeneste er ikke opsat på denne server.",
       "too_few": "Der er ikke nok endnu.",
+      "nothing_to_keep": "Dette svar har intet at beholde som en app: ingen indstillinger, ingen mængder og intet API.",
+      "api_gone": "Et API, som dette svar bruger, er ikke længere tilsluttet. Tilslut det igen først.",
+      "personal_data": "Denne app indeholder noget personligt: få det rettet, eller sig, at du sender den, som den er.",
       "no_room": "Denne server har ikke plads til dette arkiv. Frigør noget plads, og prøv igen."
     },
     "payload_too_large": "Dette er større end tilladt.",
@@ -1896,6 +1899,16 @@
     "table": "Tabel",
     "ticked": "Udført",
     "notTicked": "Ikke udført",
+    "app": {
+      "title": "Lav en app af dette",
+      "intro": "Dette svar bliver en af dine apps, som du kan åbne igen, når du har brug for den.",
+      "keeps": "Dets indstillinger, tabeller og knapper fungerer, som de gør her.",
+      "keys": "Dine nøgler forbliver i din boks: appen ved kun, hvilke API'er den har brug for.",
+      "private": "Den forbliver et udkast, som kun du kan se, indtil du installerer eller offentliggør den.",
+      "name": "Navn",
+      "nameHint": "Lad feltet være tomt for at bruge svarets titel.",
+      "make": "Lav appen"
+    },
     "asked": "Du spurgte:",
     "none": "Denne anmodning har intet svar.",
     "copy": {
@@ -4930,7 +4943,9 @@
       "secret": "Brug en hemmelighed du giver den: {name} (den ser aldrig værdien)",
       "notifications": "Send dig notifikationer",
       "toolWrite": "Ændr sine data med “{tool}”",
-      "toolExternal": "Handle udenfor Bragnan med “{tool}” (spørger dig først)"
+      "toolExternal": "Handle udenfor Bragnan med “{tool}” (spørger dig først)",
+      "apiRead": "Læs {asks} fra {api} via den forbindelse, du vælger",
+      "apiSend": "Send {asks} til {api}, når du trykker på knappen"
     },
     "secrets": {
       "isSet": "Gemt.",
@@ -5127,6 +5142,37 @@
         "hint": "Apps og færdigheder skrevet her forbliver på denne instans."
       },
       "quotas": "Under alle omstændigheder sender hver person højst {$personPerDay} apps eller færdigheder om dagen, med {$personPending} ventende på gennemgang, og hele instansen {$instancePerDay} om dagen, med {$instancePending} ventende."
+    },
+    "connect": {
+      "gone": "Denne app er ikke længere installeret, eller den er slået fra.",
+      "through": "Går igennem: {connections}",
+      "missing": "{name} venter på en forbindelse til {apis}.",
+      "setUp": "Konfigurer",
+      "askSetUp": "Bed Bragnan om at konfigurere den for mig",
+      "askSetUpSay": "Konfigurer appen “{name}” ({id}) for mig: find ud af, hvilke af mine API-forbindelser den har brug for, og tilslut den.",
+      "title": "Konfigurer {name}",
+      "intro": "Vælg, hvilke af dine forbindelser appen skal gå igennem. Dine nøgler forbliver i din boks: appen ser dem aldrig.",
+      "listLabel": "API'er, som denne app har brug for",
+      "reads": "Den læser",
+      "sends": "Knapperne sender",
+      "connection": "Forbindelse",
+      "connectionHint": "En af dine forbindelser til {api}.",
+      "noneFits": "Du har endnu ingen forbindelse til {api}: tilføj en med en af dine nøgler.",
+      "choose": "Vælg en forbindelse",
+      "sameApi": "Til dette API",
+      "otherApis": "Dine andre API'er",
+      "add": "Tilføj en forbindelse",
+      "otherTitle": "Bruge et andet API?",
+      "otherBody": "Denne app blev lavet til {api}. Med “{connection}” vises det, den læser, måske ikke, og knapperne sender dertil.",
+      "otherConfirm": "Brug den alligevel",
+      "openApis": "Åbn mine API'er",
+      "turnOn": "Slå til",
+      "allowChanges": "Tillad ændringer",
+      "problems": {
+        "off": "“{connection}” er slået fra.",
+        "waiting": "“{connection}” venter på din godkendelse.",
+        "read_only": "“{connection}” kan læses, men ikke ændres: knapperne i denne app kan ikke sende noget."
+      }
     }
   },
   "skills": {
@@ -7242,12 +7288,27 @@
         "hidden": "Skjult kode",
         "instructions": "Ordrer givet til en assistent",
         "injection": "Usikker brug af, hvad nogen har skrevet",
+        "personal": "Noget personligt",
         "other": "Andet"
       },
       "codes": {
         "hidden_characters": "Usynlige tegn eller tegn, der ændrer rækkefølgen, koden vises i.",
         "packed_code": "Kode skrevet på én meget lang linje, som ingen kan læse.",
-        "unused_host": "Appen beder om at nå {value}, men ingen af dens filer bruger denne adresse."
+        "unused_host": "Appen beder om at nå {value}, men ingen af dens filer bruger denne adresse.",
+        "personal_email": "En e-mailadresse: {value}",
+        "personal_phone": "Et telefonnummer: {value}",
+        "personal_iban": "En bankkonto: {value}",
+        "personal_name": "Dit fulde navn: {value}",
+        "personal_link": "Et link til en af dine filer eller til nogen i Personer."
+      },
+      "personal": {
+        "title": "Den indeholder noget personligt",
+        "body": "Alle, der installerer denne app, ville se det. Bragnan kan fjerne det for dig, eller du kan sende appen, som den er.",
+        "fix": "Bed Bragnan om at rette det",
+        "fixSay": "App-udkastet “{name}” ({id}) indeholder noget personligt ifølge sikkerhedsgennemgangen. Fjern det, byg appen igen, og fortæl mig, hvad du ændrede.",
+        "first": "Få det rettet, eller sig, at du sender appen, som den er.",
+        "keep": "Send uden at ændre noget",
+        "keepHint": "Det, som gennemgangen fandt, bliver i appen, så alle kan se det."
       }
     }
   },
@@ -8478,7 +8539,8 @@
       "admin_user_role_changed": "Gav en konto en anden rolle",
       "admin_autonomy_changed": "Ændrede hvor meget Bragnan gør uden at spørge",
       "admin_kits_install": "Bad om at få installeret et videnskabssæt",
-      "admin_kits_remove": "Afinstallerede et videnskabssæt"
+      "admin_kits_remove": "Afinstallerede et videnskabssæt",
+      "app_connection_chosen": "Valgte den forbindelse, en app går igennem"
     },
     "areas": {
       "admin": "administration",
@@ -9139,7 +9201,10 @@
       "change_instance_setting": "Ændre en indstilling for instansen",
       "propose_setting": "Foreslå en indstilling",
       "teach_model": "Lær en lille model en opgave",
-      "train_robot": "Træn en robot i en simulering"
+      "train_robot": "Træn en robot i en simulering",
+      "app_from_answer": "Lav en app ud fra et svar",
+      "app_page_apis": "Se de API'er, en app har brug for",
+      "app_page_connect": "Forbind en app til et API"
     },
     "about": {
       "addresses_create": "Opretter et alias eller en midlertidig adresse, der leverer til dig.",
@@ -9256,7 +9321,10 @@
       "change_instance_setting": "Ændrer en indstilling for alle på denne Bragnan, når en administrator accepterer.",
       "propose_setting": "Viser dig et kort med en indstilling udfyldt, når en er i vejen for, hvad du bad om; intet ændres, før du accepterer.",
       "teach_model": "Har eksempler skrevet for at lære en lille model én opgave, og fortæller, hvor hver enkelt står.",
-      "train_robot": "Har en simuleret robot, der lærer ved at prøve, og fortæller, hvor godt den klarer sig."
+      "train_robot": "Har en simuleret robot, der lærer ved at prøve, og fortæller, hvor godt den klarer sig.",
+      "app_from_answer": "Omdanner et svar med indstillinger eller knapper til en af dine apps.",
+      "app_page_apis": "Ser på, hvilke API'er dine apps har brug for, og hvilke af dine forbindelser der passer.",
+      "app_page_connect": "Vælger, hvilken af dine API-forbindelser en app går igennem."
     },
     "details": {
       "addresses_create": "Opretter en adresse på denne servers domæne, der leverer til din hovedadresse: et alias med det navn, du ønsker, eller en midlertidig adresse med et tilfældigt navn, f.eks. til en tilmelding. En midlertidig adresse stopper med at modtage efter den angivne tid, fra en time til {$addressDays} dage. Du godkender hver adresse, før den oprettes.",
@@ -9373,7 +9441,10 @@
       "change_instance_setting": "For administratorer: filstørrelser, plads pr. person, opbevaring, login-varigheder, anmodningsgrænser, modelgenforsøg og læring. Den spørger hver gang, i alle tilstande, med den nuværende værdi og den nye. Det, der spørger efter din adgangskode eller en nøgle (login, netværk, tillid, tjenester, chat-apps), ændres aldrig fra en samtale: den giver dig linket til skærmen. Hver ændring er i revisionsloggen.",
       "propose_setting": "Når noget, der er slået fra, ikke indstillet eller indstillet for lavt, forhindrer det i at gøre, hvad du bad om, viser det et kort under dets svar med indstillingen udfyldt, værdien nu og den nye. Intet ændres, før du accepterer, med samme kontroller som skærmen: din adgangskode for følsomme ting, og selve skærmen, udfyldt, når en nøgle er nødvendig. Hvad din rolle ikke dækker, sendes til dine administratorer, hvis du vil. Det foreslår aldrig en nøgle, heller ikke hvad der bestemmer, hvem der logger ind, eller hvis kode er betroet. Efter at have læst en webside eller en e-mail, udfylder den ingen adresse og intet, der beder om en adgangskode.",
       "teach_model": "Assistenten får din hovedmodel til at skrive eksemplerne, hvilket tæller i dit forbrug, og fortæller dig, hvornår de kan læses. Den kan ikke læse dem for dig, vælge tjenesten eller dens pris eller sende noget: det gør kun du, på modellens side.",
-      "train_robot": "Robotten simuleres på denne server, i et værksted uden internet, i {$robotMinutes} til {$robotMostMinutes} minutter, én ad gangen. Resultatet, en scene og en talletabel, går til dine Filer. Den kører ingen rigtig robot."
+      "train_robot": "Robotten simuleres på denne server, i et værksted uden internet, i {$robotMinutes} til {$robotMostMinutes} minutter, én ad gangen. Resultatet, en scene og en talletabel, går til dine Filer. Den kører ingen rigtig robot.",
+      "app_from_answer": "Bevarer et tidligere svar fra samtalen som siden i en app, ord for ord, når du beder om det. Det er et udkast, som kun du kan se: du bliver spurgt, før det installeres, og dine nøgler er aldrig i det.",
+      "app_page_apis": "Lister de API'er, som siderne i dine installerede apps læser fra eller sender til, med hvad de beder om, og dine forbindelser til de samme API'er. Det ser aldrig dine nøgler og ændrer intet.",
+      "app_page_connect": "Opsætter en installeret app med en af dine egne forbindelser, kun til det API, som appen blev lavet til. Du godkender det først, medmindre du har besluttet andet; din nøgle forbliver i din boks, og du kan vælge en anden forbindelse på appens skærm."
     }
   },
   "notFound": {

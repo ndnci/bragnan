@@ -111,7 +111,9 @@
     "copied": "Kopiert",
     "table": "Tabelle",
     "ticked": "Erledigt",
-    "notTicked": "Nicht erledigt"
+    "notTicked": "Nicht erledigt",
+    "appMade": "„{name}“ ist als Entwurf fertig. Sieh auf der Website nach, was die App darf, und installiere sie dann.",
+    "openDraft": "Entwurf öffnen"
   },
   "views": {
     "drawing": "Zeichnen…",

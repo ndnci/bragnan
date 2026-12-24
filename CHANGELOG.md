@@ -87,6 +87,15 @@ its Conventional Commits.
 - Your key never leaves your server, a view can only read, and only what you filled in is sent.
 - On the phone too; in the terminal and in chats, an answer shows what it read.
 
+### Apps made from an answer
+- **An answer with settings, quantities or an API can become an app of yours**: the button at the top of the answer keeps it as it is, sliders,
+  tables and buttons included, in **Apps**. Ask your assistant, or use the phone app, too.
+- **Configure** chooses which of your connections an app goes through, or adds one; **Ask Bragnan to configure it for me** has your
+  assistant do it. Your keys stay in your vault, whoever made the app.
+- Installing such an app says what it reads and what its buttons send, line by line.
+- **Before an app is published, what is personal in it is shown**: an address, a phone number, your name. Have it corrected, or send it
+  as it is.
+
 ### Pictures
 - **The pictures you send are seen**, small under what you asked, and as large as the screen with a press. A video or a sound opens in
   Files. In the browser and in the phone app.

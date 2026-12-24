@@ -111,7 +111,9 @@
     "copied": "Kopiert",
     "table": "Tabell",
     "ticked": "Utført",
-    "notTicked": "Ikke utført"
+    "notTicked": "Ikke utført",
+    "appMade": "«{name}» er klar som utkast. Se på nettstedet hva appen kan gjøre, og installer den deretter.",
+    "openDraft": "Åpne utkastet"
   },
   "views": {
     "drawing": "Tegning…",

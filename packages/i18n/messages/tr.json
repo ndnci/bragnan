@@ -1527,6 +1527,9 @@
       "no_known_column": "Bu tabloda modelin bildiği sütunlardan hiçbiri yok.",
       "not_set_up": "Bu hizmet bu sunucuda kurulmamış.",
       "too_few": "Henüz yeterli değil.",
+      "nothing_to_keep": "Bu yanıtta uygulama olarak saklanacak bir şey yok: ayar, miktar veya API içermiyor.",
+      "api_gone": "Bu yanıtın kullandığı bir API artık bağlı değil. Önce onu yeniden bağlayın.",
+      "personal_data": "Bu uygulama kişisel bir şey içeriyor: düzeltilmesini isteyin veya olduğu gibi gönderdiğinizi söyleyin.",
       "no_room": "Bu sunucuda bu arşiv için yer yok. Biraz yer açın, ardından tekrar deneyin."
     },
     "payload_too_large": "Bu, izin verilenden daha büyük.",
@@ -1896,6 +1899,16 @@
     "table": "Tablo",
     "ticked": "Tamamlandı",
     "notTicked": "Tamamlanmadı",
+    "app": {
+      "title": "Bundan bir uygulama yap",
+      "intro": "Bu yanıt, ihtiyaç duyduğunuzda yeniden açabileceğiniz bir uygulamanız olur.",
+      "keeps": "Ayarları, tabloları ve düğmeleri burada olduğu gibi çalışır.",
+      "keys": "Anahtarlarınız kasanızda kalır: uygulama yalnızca hangi API'lere ihtiyacı olduğunu bilir.",
+      "private": "Siz yükleyene veya yayınlayana kadar yalnızca sizin görebileceğiniz bir taslak olarak kalır.",
+      "name": "Ad",
+      "nameHint": "Yanıtın başlığını almak için boş bırakın.",
+      "make": "Uygulamayı oluştur"
+    },
     "asked": "Sorduğunuz:",
     "none": "Bu isteğin cevabı yok.",
     "copy": {
@@ -4930,7 +4943,9 @@
       "secret": "Verdiğiniz bir sırrı kullan: {name} (değeri asla görmez)",
       "notifications": "Size bildirim gönder",
       "toolWrite": "“{tool}” ile verilerini değiştir",
-      "toolExternal": "“{tool}” ile Bragnan dışında hareket et (önce size sorar)"
+      "toolExternal": "“{tool}” ile Bragnan dışında hareket et (önce size sorar)",
+      "apiRead": "Seçtiğiniz bağlantı üzerinden {api} API'sinden {asks} okuma",
+      "apiSend": "Düğmesine bastığınızda {api} API'sine {asks} gönderme"
     },
     "secrets": {
       "isSet": "Kaydedildi.",
@@ -5127,6 +5142,37 @@
         "hint": "Burada yazılan uygulama ve beceriler bu örnekte kalır."
       },
       "quotas": "Her durumda, her kişi günde en fazla {$personPerDay} uygulama veya beceri gönderir, {$personPending}'ü incelemeyi bekler ve tüm örnek günde {$instancePerDay}, {$instancePending}'u bekler."
+    },
+    "connect": {
+      "gone": "Bu uygulama artık yüklü değil veya kapalı.",
+      "through": "Kullandığı bağlantılar: {connections}",
+      "missing": "{name} şu API için bir bağlantı bekliyor: {apis}.",
+      "setUp": "Yapılandır",
+      "askSetUp": "Benim için yapılandırmasını Bragnan'dan iste",
+      "askSetUpSay": "“{name}” ({id}) uygulamasını benim için yapılandır: hangi API bağlantılarıma ihtiyacı olduğunu bul ve bağla.",
+      "title": "{name}: yapılandırma",
+      "intro": "Uygulamanın hangi bağlantılarınızı kullanacağını seçin. Anahtarlarınız kasanızda kalır: uygulama onları asla görmez.",
+      "listLabel": "Bu uygulamanın ihtiyaç duyduğu API'ler",
+      "reads": "Okur",
+      "sends": "Düğmeleri gönderir",
+      "connection": "Bağlantı",
+      "connectionHint": "{api} için bağlantılarınızdan biri.",
+      "noneFits": "Henüz {api} için bir bağlantınız yok: kendi anahtarınızla bir tane ekleyin.",
+      "choose": "Bir bağlantı seç",
+      "sameApi": "Bu API'ye",
+      "otherApis": "Diğer API'leriniz",
+      "add": "Bağlantı ekle",
+      "otherTitle": "Başka bir API kullanılsın mı?",
+      "otherBody": "Bu uygulama {api} için yapıldı. “{connection}” ile okudukları gösterilmeyebilir ve düğmeleri oraya gönderir.",
+      "otherConfirm": "Yine de kullan",
+      "openApis": "API'lerimi aç",
+      "turnOn": "Aç",
+      "allowChanges": "Değişikliklere izin ver",
+      "problems": {
+        "off": "“{connection}” kapalı.",
+        "waiting": "“{connection}” onayınızı bekliyor.",
+        "read_only": "“{connection}” okunabilir, değiştirilemez: bu uygulamanın düğmeleri hiçbir şey gönderemez."
+      }
     }
   },
   "skills": {
@@ -7242,12 +7288,27 @@
         "hidden": "Gizli kod",
         "instructions": "Bir asistana verilen emirler",
         "injection": "Birinin yazdıklarının güvensiz kullanımı",
+        "personal": "Kişisel bir şey",
         "other": "Diğer"
       },
       "codes": {
         "hidden_characters": "Görünmez karakterler veya kodun görüntülenme sırasını değiştiren karakterler.",
         "packed_code": "Kimsenin okuyamayacağı, çok uzun tek bir satıra yazılmış kod.",
-        "unused_host": "Uygulama {value} adresine ulaşmak istiyor ancak dosyalarından hiçbiri bu adresi kullanmıyor."
+        "unused_host": "Uygulama {value} adresine ulaşmak istiyor ancak dosyalarından hiçbiri bu adresi kullanmıyor.",
+        "personal_email": "Bir e-posta adresi: {value}",
+        "personal_phone": "Bir telefon numarası: {value}",
+        "personal_iban": "Bir banka hesabı: {value}",
+        "personal_name": "Tam adınız: {value}",
+        "personal_link": "Dosyalarınızdan birine veya Kişiler'deki birine bir bağlantı."
+      },
+      "personal": {
+        "title": "Kişisel bir şey içeriyor",
+        "body": "Bu uygulamayı yükleyen herkes onu görecektir. Bragnan sizin için onu çıkarabilir veya uygulamayı olduğu gibi gönderebilirsiniz.",
+        "fix": "Düzeltmesini Bragnan'dan iste",
+        "fixSay": "“{name}” ({id}) uygulama taslağı, güvenlik incelemesine göre kişisel bir şey içeriyor. Onu çıkar, uygulamayı yeniden derle ve neyi değiştirdiğini bana söyle.",
+        "first": "Düzeltilmesini isteyin ya da olduğu gibi gönderdiğinizi söyleyin.",
+        "keep": "Hiçbir şeyi değiştirmeden gönder",
+        "keepHint": "İncelemenin buldukları, herkesin görmesi için uygulamada kalır."
       }
     }
   },
@@ -8478,7 +8539,8 @@
       "admin_user_role_changed": "Bir hesaba başka bir rol verildi",
       "admin_autonomy_changed": "Bragnan'ın sormadan ne kadar yaptığı değiştirildi",
       "admin_kits_install": "Bir bilim kitinin kurulmasını istedi",
-      "admin_kits_remove": "Bir bilim kitini kaldırdı"
+      "admin_kits_remove": "Bir bilim kitini kaldırdı",
+      "app_connection_chosen": "Bir uygulamanın kullandığı bağlantıyı seçti"
     },
     "areas": {
       "admin": "yönetim",
@@ -9139,7 +9201,10 @@
       "change_instance_setting": "Örnek ayarını değiştirin",
       "propose_setting": "Ayar önerin",
       "teach_model": "Küçük bir modele bir görev öğret",
-      "train_robot": "Bir simülasyonda robot eğit"
+      "train_robot": "Bir simülasyonda robot eğit",
+      "app_from_answer": "Bir yanıttan uygulama yap",
+      "app_page_apis": "Bir uygulamanın ihtiyaç duyduğu API'leri gör",
+      "app_page_connect": "Bir uygulamayı bir API'ye bağla"
     },
     "about": {
       "addresses_create": "Size ulaşan bir takma ad veya geçici adres oluşturur.",
@@ -9256,7 +9321,10 @@
       "change_instance_setting": "Bir yönetici onayladığında bu Bragnan'daki herkes için bir ayarı değiştirir.",
       "propose_setting": "İstediğiniz şeyin önünde bir ayar olduğunda, size doldurulmuş bir ayar kartı gösterir; kabul etmeden önce hiçbir şey değişmez.",
       "teach_model": "Küçük bir modele bir görev öğretmek için yazılmış örnekler içerir ve her birinin durumunu belirtir.",
-      "train_robot": "Simüle edilmiş bir robotun deneyerek öğrenmesini sağlar ve ne kadar iyi yaptığını belirtir."
+      "train_robot": "Simüle edilmiş bir robotun deneyerek öğrenmesini sağlar ve ne kadar iyi yaptığını belirtir.",
+      "app_from_answer": "Ayarları veya düğmeleri olan bir yanıtı uygulamanıza dönüştürür.",
+      "app_page_apis": "Uygulamalarınızın hangi API'lere ihtiyaç duyduğunu ve hangi bağlantılarınızın uygun olduğunu inceler.",
+      "app_page_connect": "Bir uygulamanın hangi API bağlantınızı kullanacağını seçer."
     },
     "details": {
       "addresses_create": "Bu sunucunun alan adında, ana adresinize ileten bir adres oluşturur: istediğiniz isimde bir takma ad veya örneğin bir kayıt için rastgele isimli geçici bir adres. Geçici olan, verilen süreden sonra (bir saatten {$addressDays} güne kadar) almayı durdurur. Her adresi var olmadan önce onaylarsınız.",
@@ -9373,7 +9441,10 @@
       "change_instance_setting": "Yöneticiler için: dosya boyutları, kişi başına alan, saklama süresi, oturum açma süreleri, istek limitleri, model yeniden denemeleri ve öğrenme. Her seferinde, her modda, şimdiki ve yeni değerle sorar. Şifrenizi veya anahtarınızı (oturum açma, ağ, güven, hizmetler, sohbet uygulamaları) isteyen şeyler asla bir konuşmadan değiştirilmez: size ekranın bağlantısını verir. Her değişiklik denetim günlüğündedir.",
       "propose_setting": "Bir şey kapalıyken, ayarlanmamışken veya çok düşük ayarlanmışken istediğiniz şeyi yapmasını engelliyorsa, cevabının altında ayarın doldurulduğu, mevcut değer ve yeni değerin olduğu bir kart gösterir. Kabul edene kadar hiçbir şey değişmez, ekranla aynı kontrollerle: hassas olanlar için şifreniz ve bir anahtar gerektiğinde doldurulmuş ekranın kendisi. Rolünüzün kapsamadığı şeyler, isterseniz yöneticilerinize gönderilir. Asla bir anahtar, kimin oturum açacağını veya kimin koduna güvenileceğini belirleyen bir şey önermez. Bir web sayfası veya e-posta okuduktan sonra, hiçbir adres ve şifre isteyen hiçbir şey doldurmaz.",
       "teach_model": "Asistan, ana modelinizin örnekleri yazmasını sağlar, bu kullanımınıza dahildir ve ne zaman okunabilir olduklarını size söyler. Örnekleri sizin için okuyamaz, hizmeti veya ücretini seçemez veya bir şey gönderemez: bunları yalnızca siz, model sayfasında yaparsınız.",
-      "train_robot": "Robot, internet bağlantısı olmayan bir atölyede, bu sunucuda simüle edilir, {$robotMinutes} ila {$robotMostMinutes} dakika arası, bir seferde bir robot. Sonuç (bir sahne ve bir sayı tablosu) Dosyalarınıza gider. Gerçek bir robotu sürmez."
+      "train_robot": "Robot, internet bağlantısı olmayan bir atölyede, bu sunucuda simüle edilir, {$robotMinutes} ila {$robotMostMinutes} dakika arası, bir seferde bir robot. Sonuç (bir sahne ve bir sayı tablosu) Dosyalarınıza gider. Gerçek bir robotu sürmez.",
+      "app_from_answer": "İstediğinizde, konuşmanın önceki bir yanıtını kelimesi kelimesine bir uygulamanın sayfası olarak saklar. Yalnızca sizin görebildiğiniz bir taslaktır: yüklemeden önce sizden izin istenir ve anahtarlarınız asla içinde yer almaz.",
+      "app_page_apis": "Yüklü uygulamalarınızın sayfalarının okuduğu veya gönderim yaptığı API'leri, onlardan ne istediklerini ve aynı API'lere olan bağlantılarınızı listeler. Anahtarlarınızı asla görmez ve hiçbir şeyi değiştirmez.",
+      "app_page_connect": "Yüklü bir uygulamayı kendi bağlantılarınızdan biriyle, yalnızca o uygulamanın yapıldığı API için yapılandırır. Aksine karar vermediyseniz önce siz onaylarsınız; anahtarınız kasanızda kalır ve uygulamanın ekranında başka bir bağlantı seçebilirsiniz."
     }
   },
   "notFound": {

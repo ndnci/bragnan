@@ -111,7 +111,9 @@
     "copied": "Copié",
     "table": "Tableau",
     "ticked": "Fait",
-    "notTicked": "Non fait"
+    "notTicked": "Non fait",
+    "appMade": "« {name} » est prête, en brouillon. Sur le site, regardez ce qu’elle peut faire, puis installez-la.",
+    "openDraft": "Ouvrir le brouillon"
   },
   "views": {
     "drawing": "Dessin…",

@@ -111,7 +111,9 @@
     "copied": "已复制",
     "table": "表格",
     "ticked": "已完成",
-    "notTicked": "未完成"
+    "notTicked": "未完成",
+    "appMade": "“{name}”已作为草稿准备就绪。请在网站上查看它可以做什么，然后安装。",
+    "openDraft": "打开草稿"
   },
   "views": {
     "drawing": "绘图…",

@@ -111,7 +111,9 @@
     "copied": "Kopyalandı",
     "table": "Cədvəl",
     "ticked": "Tamamlandı",
-    "notTicked": "Tamamlanmadı"
+    "notTicked": "Tamamlanmadı",
+    "appMade": "“{name}” qaralama şəklində hazırdır. Saytda onun nə edə biləcəyinə baxın, sonra quraşdırın.",
+    "openDraft": "Qaralamanı aç"
   },
   "views": {
     "drawing": "Çəkilir…",

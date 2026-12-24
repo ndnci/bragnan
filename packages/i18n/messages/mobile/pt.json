@@ -111,7 +111,9 @@
     "copied": "Copiado",
     "table": "Tabela",
     "ticked": "Concluído",
-    "notTicked": "Não concluído"
+    "notTicked": "Não concluído",
+    "appMade": "“{name}” está pronta, em rascunho. No site, veja o que ela pode fazer e depois instale-a.",
+    "openDraft": "Abrir o rascunho"
   },
   "views": {
     "drawing": "A desenhar…",

@@ -18,6 +18,7 @@ import { CLOSED, useUi } from "./store";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { inboxKeys, keys, providerKeys } from "./queryKeys";
+import { appPlace } from "@bragnan/client/answerApp";
 import { providerName } from "@bragnan/client/providers";
 import { finished } from "./testDelivery";
 import { pollEvery } from "./embeddingModels";
@@ -3941,11 +3942,52 @@ export function useDeclineAppRequests() {
 }
 
 export function usePublishAppDraft() {
-  return useStoreMutation((b: { id: string; notes: string; license: string | null }) =>
+  return useStoreMutation(
+    (b: { id: string; notes: string; license: string | null; keep_personal: boolean }) =>
+      unwrap(
+        api.POST("/api/v1/apps/drafts/{id}/publish", {
+          params: { path: { id: b.id } },
+          body: { notes: b.notes, license: b.license, keep_personal: b.keep_personal, confirm: true },
+        }),
+      ),
+  );
+}
+
+// ---- Apps made from an answer (ADR-0139)
+
+export type AppPage = Schemas["AppPage"];
+export type AppPageConnection = Schemas["AppPageConnection"];
+
+/** The page of an installed app: read again when its connections or the app change. */
+export function useAppPage(app_id: string) {
+  return useQuery({
+    queryKey: [...appsKey, app_id, "page"],
+    queryFn: () => unwrap(api.GET("/api/v1/apps/{app_id}/page", { params: { path: { app_id } } })),
+    retry: false,
+  });
+}
+
+export function useChooseAppConnection(app_id: string) {
+  const qc = useQueryClient();
+  return useAppsMutation(async (b: { name: string; connection_id: string | null }) => {
+    await unwrap(
+      api.PUT("/api/v1/apps/{app_id}/connections/{name}", {
+        params: { path: { app_id, name: b.name } },
+        body: { connection_id: b.connection_id },
+      }),
+    );
+    // What its views showed came through the connection of before.
+    void qc.resetQueries({ queryKey: ["live", appPlace(app_id)] });
+  });
+}
+
+/** A draft of an app whose page is the answer to this request. */
+export function useAppFromAnswer() {
+  return useAppsMutation((b: { run: string; title: string }) =>
     unwrap(
-      api.POST("/api/v1/apps/drafts/{id}/publish", {
-        params: { path: { id: b.id } },
-        body: { notes: b.notes, license: b.license, confirm: true },
+      api.POST("/api/v1/runs/{id}/app", {
+        params: { path: { id: b.run } },
+        body: { title: b.title.trim() || null },
       }),
     ),
   );

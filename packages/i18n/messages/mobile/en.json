@@ -111,7 +111,9 @@
     "copied": "Copied",
     "table": "Table",
     "ticked": "Done",
-    "notTicked": "Not done"
+    "notTicked": "Not done",
+    "appMade": "“{name}” is ready, as a draft. On the site, look at what it may do, then install it.",
+    "openDraft": "Open the draft"
   },
   "views": {
     "drawing": "Drawing…",

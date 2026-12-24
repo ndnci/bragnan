@@ -5,16 +5,19 @@
  * the top of the screen while the rest is read.
  */
 import { useRouter } from "expo-router";
+import { useMemo } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Pressable, StyleSheet, View, type HostInstance } from "react-native";
 import { useTranslations } from "use-intl";
 import { unwrap, type Schemas } from "@bragnan/sdk";
 import { isTerminal, type RunView } from "@bragnan/client";
+import { canBeApp } from "@bragnan/client/answerApp";
 import { useApi, useApp } from "@/state";
 import { AnswerValues } from "./answer/context";
 import { CopyAnswer } from "./answer/CopyAnswer";
 import { Icon } from "./icons";
 import { Button, Card } from "./kit";
+import { MakeApp } from "./MakeApp";
 import { Markdown } from "./Markdown";
 import { RunSteps } from "./run/RunSteps";
 import type { PhoneStage } from "./run/stageWords";
@@ -90,6 +93,7 @@ export function AnswerCard({
   const [open] = useStepsOpen();
   const { text, steps } = view;
   const done = isTerminal(view.phase);
+  const appable = useMemo(() => done && canBeApp(text), [done, text]);
   return (
     <>
       {text !== "" && (
@@ -108,6 +112,7 @@ export function AnswerCard({
               <Markdown source={text} writing={!done} />
             </AnswerValues>
           </View>
+          {appable && <MakeApp runId={id} />}
         </Card>
       )}
     </>

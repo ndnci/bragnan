@@ -111,7 +111,9 @@
     "copied": "Kopierad",
     "table": "Tabell",
     "ticked": "Klar",
-    "notTicked": "Inte klar"
+    "notTicked": "Inte klar",
+    "appMade": "”{name}” är klar, som ett utkast. Se på webbplatsen vad appen får göra och installera den sedan.",
+    "openDraft": "Öppna utkastet"
   },
   "views": {
     "drawing": "Ritar…",

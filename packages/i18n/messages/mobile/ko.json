@@ -111,7 +111,9 @@
     "copied": "복사됨",
     "table": "표",
     "ticked": "완료",
-    "notTicked": "미완료"
+    "notTicked": "미완료",
+    "appMade": "“{name}”이(가) 초안으로 준비되었습니다. 사이트에서 어떤 기능을 하는지 확인한 후 설치하세요.",
+    "openDraft": "초안 열기"
   },
   "views": {
     "drawing": "그림 중…",

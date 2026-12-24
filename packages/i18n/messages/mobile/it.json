@@ -111,7 +111,9 @@
     "copied": "Copiato",
     "table": "Tabella",
     "ticked": "Fatto",
-    "notTicked": "Non fatto"
+    "notTicked": "Non fatto",
+    "appMade": "“{name}” è pronta, in bozza. Sul sito, guarda cosa può fare, poi installala.",
+    "openDraft": "Aprire la bozza"
   },
   "views": {
     "drawing": "Disegno…",

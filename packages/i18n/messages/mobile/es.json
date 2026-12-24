@@ -111,7 +111,9 @@
     "copied": "Copiado",
     "table": "Tabla",
     "ticked": "Hecho",
-    "notTicked": "No hecho"
+    "notTicked": "No hecho",
+    "appMade": "“{name}” está lista, como borrador. En el sitio, mira lo que puede hacer y luego instálala.",
+    "openDraft": "Abrir el borrador"
   },
   "views": {
     "drawing": "Dibujando…",

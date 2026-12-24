@@ -1527,6 +1527,9 @@
       "no_known_column": "Bu cədvəldə modelin tanıdığı sütunlardan heç biri yoxdur.",
       "not_set_up": "Bu xidmət bu serverdə qurulmayıb.",
       "too_few": "Hələ kifayət qədər deyil.",
+      "nothing_to_keep": "Bu cavabda tətbiq kimi saxlanacaq heç nə yoxdur: nə parametr, nə miqdar, nə də API var.",
+      "api_gone": "Bu cavabın istifadə etdiyi API artıq qoşulu deyil. Əvvəlcə onu yenidən qoşun.",
+      "personal_data": "Bu tətbiqdə şəxsi bir şey var: onun düzəldilməsini istəyin və ya olduğu kimi göndərdiyinizi bildirin.",
       "no_room": "Bu serverdə bu arxiv üçün yer qalmayıb. Bir az yer boşaldın, sonra yenidən cəhd edin."
     },
     "payload_too_large": "Bu icazə veriləndən daha böyükdür.",
@@ -1896,6 +1899,16 @@
     "table": "Cədvəl",
     "ticked": "Tamamlandı",
     "notTicked": "Tamamlanmadı",
+    "app": {
+      "title": "Bundan tətbiq yarat",
+      "intro": "Bu cavab sizin tətbiqiniz olur, nə vaxt lazım olsa, yenidən aça bilərsiniz.",
+      "keeps": "Onun parametrləri, cədvəlləri və düymələri burada olduğu kimi işləyir.",
+      "keys": "Açarlarınız anbarınızda qalır: tətbiq yalnız hansı API-lərə ehtiyacı olduğunu bilir.",
+      "private": "Siz onu quraşdırana və ya dərc edənə qədər yalnız sizin görə biləcəyiniz qaralama olaraq qalır.",
+      "name": "Ad",
+      "nameHint": "Cavabın başlığını götürmək üçün boş buraxın.",
+      "make": "Tətbiqi yarat"
+    },
     "asked": "Siz soruşdunuz:",
     "none": "Bu sorğunun cavabı yoxdur.",
     "copy": {
@@ -4930,7 +4943,9 @@
       "secret": "Verdiyiniz bir sirrdən istifadə edin: {name} (dəyəri heç vaxt görmür)",
       "notifications": "Sizə bildirişlər göndər",
       "toolWrite": "“{tool}” ilə məlumatlarını dəyiş",
-      "toolExternal": "“{tool}” ilə Bragnan xaricində hərəkət et (əvvəlcə sizdən soruşur)"
+      "toolExternal": "“{tool}” ilə Bragnan xaricində hərəkət et (əvvəlcə sizdən soruşur)",
+      "apiRead": "Seçdiyiniz əlaqə vasitəsilə {api} API-dən {asks} oxumaq",
+      "apiSend": "Düyməsini basdığınız zaman {api} API-yə {asks} göndərmək"
     },
     "secrets": {
       "isSet": "Saxlanıldı.",
@@ -5127,6 +5142,37 @@
         "hint": "Burada yazılan tətbiq və bacarıqlar bu nümunədə qalır."
       },
       "quotas": "Hər halda, hər bir şəxs gündə ən çox {$personPerDay} tətbiq və ya bacarıq göndərə bilər, {$personPending}-ü nəzərdən keçirilməyi gözləyir və bütün nümunə gündə {$instancePerDay} göndərə bilər, {$instancePending}-u nəzərdən keçirilməyi gözləyir."
+    },
+    "connect": {
+      "gone": "Bu tətbiq artıq quraşdırılmayıb və ya söndürülüb.",
+      "through": "İstifadə etdiyi əlaqələr: {connections}",
+      "missing": "{name} bu API ilə əlaqə gözləyir: {apis}.",
+      "setUp": "Konfiqurasiya et",
+      "askSetUp": "Mənim üçün konfiqurasiya etməsini Bragnan’dan xahiş et",
+      "askSetUpSay": "Mənim üçün “{name}” ({id}) tətbiqini konfiqurasiya et: hansı API əlaqələrimə ehtiyacı olduğunu tap və onu qoş.",
+      "title": "{name}: konfiqurasiya",
+      "intro": "Tətbiqın hansı əlaqələrinizdən keçəcəyini seçin. Açarlarınız anbarınızda qalır: tətbiq onları heç vaxt görmür.",
+      "listLabel": "Bu tətbiqın ehtiyac duyduğu API-lər",
+      "reads": "Oxuyur",
+      "sends": "Düymələri göndərir",
+      "connection": "Əlaqə",
+      "connectionHint": "{api} API-yə olan əlaqələrinizdən biri.",
+      "noneFits": "{api} API-yə hələ heç bir əlaqəniz yoxdur: öz açarınızla birini əlavə edin.",
+      "choose": "Əlaqə seçin",
+      "sameApi": "Bu API-yə",
+      "otherApis": "Digər API-ləriniz",
+      "add": "Əlaqə əlavə et",
+      "otherTitle": "Başqa API istifadə edilsin?",
+      "otherBody": "Bu tətbiq {api} üçün yaradılıb. “{connection}” ilə oxuduqları göstərilməyə bilər və düymələri ora göndərəcək.",
+      "otherConfirm": "Yenə də istifadə et",
+      "openApis": "API-lərimi aç",
+      "turnOn": "Yandır",
+      "allowChanges": "Dəyişikliklərə icazə ver",
+      "problems": {
+        "off": "“{connection}” söndürülüb.",
+        "waiting": "“{connection}” təsdiqinizi gözləyir.",
+        "read_only": "“{connection}” oxuna bilər, dəyişdirilə bilməz: bu tətbiqın düymələri heç nə göndərə bilməz."
+      }
     }
   },
   "skills": {
@@ -7242,12 +7288,27 @@
         "hidden": "Gizli kod",
         "instructions": "Köməkçiyə verilən əmrlər",
         "injection": "Kiminsə yazdığının təhlükəsiz istifadə edilməməsi",
+        "personal": "Şəxsi bir şey",
         "other": "Digər"
       },
       "codes": {
         "hidden_characters": "Görünməz simvollar və ya kodun göstərilmə sırasını dəyişən simvollar.",
         "packed_code": "Heç kimin oxuya bilmədiyi çox uzun bir sətirdə yazılmış kod.",
-        "unused_host": "Tətbiq {value} ünvanına çatmağı tələb edir, lakin onun fayllarından heç biri bu ünvandan istifadə etmir."
+        "unused_host": "Tətbiq {value} ünvanına çatmağı tələb edir, lakin onun fayllarından heç biri bu ünvandan istifadə etmir.",
+        "personal_email": "E-poçt ünvanı: {value}",
+        "personal_phone": "Telefon nömrəsi: {value}",
+        "personal_iban": "Bank hesabı: {value}",
+        "personal_name": "Tam adınız: {value}",
+        "personal_link": "Fayllarınızdan birinə və ya İnsanlar bölməsindəki birinə keçid."
+      },
+      "personal": {
+        "title": "Tətbiqdə şəxsi bir şey var",
+        "body": "Bu tətbiqı quraşdıran hər kəs onu görəcək. Bragnan sizin üçün onu çıxara bilər və ya tətbiqı olduğu kimi göndərə bilərsiniz.",
+        "fix": "Düzəltməsini Bragnan’dan xahiş et",
+        "fixSay": "“{name}” ({id}) tətbiq qaralaması təhlükəsizlik yoxlamasına görə şəxsi məlumat saxlayır. Onu çıxar, yenidən qur və nəyi dəyişdiyini mənə söylə.",
+        "first": "Düzəldilməsini istəyin və ya olduğu kimi göndərdiyinizi deyin.",
+        "keep": "Heç nəyi dəyişmədən göndər",
+        "keepHint": "Yoxlamanın tapdıqları tətbiqdə qalır, hər kəsin görməsi üçün."
       }
     }
   },
@@ -8478,7 +8539,8 @@
       "admin_user_role_changed": "Hesaba başqa rol verildi",
       "admin_autonomy_changed": "Bragnanın soruşmadan nə qədər iş gördüyü dəyişdirildi",
       "admin_kits_install": "Elmi dəstin quraşdırılmasını istədi",
-      "admin_kits_remove": "Elmi dəsti sildi"
+      "admin_kits_remove": "Elmi dəsti sildi",
+      "app_connection_chosen": "Tətbiqin keçdiyi əlaqəni seçdi"
     },
     "areas": {
       "admin": "administrasiya",
@@ -9139,7 +9201,10 @@
       "change_instance_setting": "Instansiyanın parametrini dəyişin",
       "propose_setting": "Parametr təklif et",
       "teach_model": "Kiçik bir modelə tapşırıq öyrət",
-      "train_robot": "Simulyasiyada robot öyrət"
+      "train_robot": "Simulyasiyada robot öyrət",
+      "app_from_answer": "Cavabdan tətbiq yarat",
+      "app_page_apis": "Tətbiqə lazım olan API-lərə bax",
+      "app_page_connect": "Tətbiqi API-yə qoş"
     },
     "about": {
       "addresses_create": "Sizə çatdıran ləqəb və ya müvəqqəti ünvan yaradır.",
@@ -9256,7 +9321,10 @@
       "change_instance_setting": "Bir administrator razılaşdıqdan sonra bu Bragnandakı hər kəs üçün bir parametr dəyişir.",
       "propose_setting": "Sizə sorğunuzun qarşısında olan bir parametr doldurulmuş kart göstərir; qəbul etməzdən əvvəl heç nə dəyişmir.",
       "teach_model": "Kiçik bir modelə bir tapşırığı öyrətmək üçün yazılmış nümunələr var və hər birinin harada olduğunu göstərir.",
-      "train_robot": "Simulyasiya edilmiş bir robotun sınaqla öyrənməsini təmin edir və nə qədər yaxşı iş gördüyünü göstərir."
+      "train_robot": "Simulyasiya edilmiş bir robotun sınaqla öyrənməsini təmin edir və nə qədər yaxşı iş gördüyünü göstərir.",
+      "app_from_answer": "Parametrləri və ya düymələri olan cavabı sizin tətbiqinizə çevirir.",
+      "app_page_apis": "Tətbiqlərinizin hansı API-lərə ehtiyacı olduğuna və hansı əlaqələrinizin uyğun olduğuna baxır.",
+      "app_page_connect": "Tətbiqin hansı API əlaqənizdən keçdiyini seçir."
     },
     "details": {
       "addresses_create": "Bu serverin domenində əsas ünvanınıza çatdıran bir ünvan yaradır: istədiyiniz adla bir ləqəb və ya qeydiyyat üçün təsadüfi adla müvəqqəti ünvan. Müvəqqəti ünvan verilən vaxtdan sonra, bir saatdan {$addressDays} günə qədər, qəbul etməyi dayandırır. Hər bir ünvanı mövcud olmamışdan əvvəl təsdiq edirsiniz.",
@@ -9373,7 +9441,10 @@
       "change_instance_setting": "Administratorlar üçün: fayl ölçüləri, adam başına yer, saxlama müddəti, giriş müddətləri, sorğu limitləri, model yenidən cəhdləri və öyrənmə. Hər dəfə, hər rejimdə, indiki və yeni dəyər ilə soruşur. Şifrə və ya açar tələb edənlər (giriş, şəbəkə, etibar, xidmətlər, söhbət tətbiqləri) heç vaxt söhbətdən dəyişdirilmir: sizə ekranın linkini verir. Hər dəyişiklik audit jurnalındadır.",
       "propose_setting": "Bir şey söndürüldükdə, qurulmadıqda və ya çox aşağı qurulduqda, sorğunuzu yerinə yetirməsinə mane olur, cavabının altında parametr doldurulmuş, indiki dəyər və yeni dəyər olan bir kart göstərir. Qəbul edənə qədər heç nə dəyişmir, ekranla eyni yoxlamalarla: həssas şeylər üçün şifrəniz və açar lazım olduqda doldurulmuş ekranın özü. Rolunuzun əhatə etmədiyi şeylər, istəsəniz, administratorlarınıza göndərilir. Heç vaxt açar, kimin daxil olduğunu və ya kimin kodunun etibarlı olduğunu müəyyən edən şeyi təklif etmir. Veb səhifə və ya e-poçt oxuduqdan sonra heç bir ünvan və şifrə tələb edən heç bir şey doldurmur.",
       "teach_model": "Köməkçi əsas modelinizə nümunələri yazdırır, bu da istifadənizə daxildir və nə vaxt oxuna biləcəyini bildirir. O, sizin üçün nümunələri oxuya, xidməti və ya onun qiymətini seçə və ya heç nə göndərə bilməz: bunları yalnız siz, modelin səhifəsində edirsiniz.",
-      "train_robot": "Robot bu serverdə, interneti olmayan bir emalatxanada, bir dəfəyə {$robotMinutes}-dən {$robotMostMinutes} dəqiqəyə qədər simulyasiya olunur. Nəticə, bir səhnə və rəqəmlər cədvəli, Fayllarınıza gedir. Heç bir real robotu idarə etmir."
+      "train_robot": "Robot bu serverdə, interneti olmayan bir emalatxanada, bir dəfəyə {$robotMinutes}-dən {$robotMostMinutes} dəqiqəyə qədər simulyasiya olunur. Nəticə, bir səhnə və rəqəmlər cədvəli, Fayllarınıza gedir. Heç bir real robotu idarə etmir.",
+      "app_from_answer": "İstədiyiniz zaman söhbətin əvvəlki cavabını söz-söz tətbiqin səhifəsi kimi saxlayır. Bu, yalnız sizin görə biləcəyiniz qaralamadır: quraşdırmazdan əvvəl sizdən icazə istənilir və açarlarınız heç vaxt orada olmur.",
+      "app_page_apis": "Quraşdırılmış tətbiqlərinizin səhifələrinin oxuduğu və ya göndərdiyi API-ləri, onlardan nə tələb etdiklərini və eyni API-lərə olan əlaqələrinizi sadalayır. Açarlarınızı heç vaxt görmür və heç nəyi dəyişmir.",
+      "app_page_connect": "Quraşdırılmış tətbiqi öz əlaqələrinizdən biri ilə, yalnız həmin tətbiqin yaradıldığı API üçün qurur. Başqa cür qərar verməmisinizsə, əvvəlcə siz təsdiq edirsiniz; açarınız anbarınızda qalır və tətbiqin ekranında başqa əlaqə seçə bilərsiniz."
     }
   },
   "notFound": {

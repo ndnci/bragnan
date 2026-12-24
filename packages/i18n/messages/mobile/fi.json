@@ -111,7 +111,9 @@
     "copied": "Kopioitu",
     "table": "Taulukko",
     "ticked": "Tehty",
-    "notTicked": "Ei tehty"
+    "notTicked": "Ei tehty",
+    "appMade": "“{name}” on valmis luonnoksena. Katso sivustolta, mitä sovellus saa tehdä, ja asenna se sitten.",
+    "openDraft": "Avaa luonnos"
   },
   "views": {
     "drawing": "Piirros…",

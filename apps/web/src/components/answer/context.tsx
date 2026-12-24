@@ -12,7 +12,8 @@ interface Answer {
   /** Sends the next message of this conversation; absent where an answer is only read. */
   ask?: (text: string) => void;
   asking: boolean;
-  /** The request it answers: what is ticked in it is kept under this name, in this browser. */
+  /** The request it answers, or the app it is the page of (`appPlace`): what is ticked in it is kept under
+   *  this name, in this browser. */
   id: string;
   /** The answer is whole and kept: the server knows what it holds. */
   written: boolean;

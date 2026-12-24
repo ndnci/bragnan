@@ -111,7 +111,9 @@
     "copied": "コピー済み",
     "table": "表",
     "ticked": "完了",
-    "notTicked": "未完了"
+    "notTicked": "未完了",
+    "appMade": "「{name}」の下書きができました。サイトで何ができるかを確認してから、インストールしてください。",
+    "openDraft": "下書きを開く"
   },
   "views": {
     "drawing": "描画中…",

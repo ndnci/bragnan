@@ -111,7 +111,9 @@
     "copied": "Gekopieerd",
     "table": "Tabel",
     "ticked": "Gedaan",
-    "notTicked": "Niet gedaan"
+    "notTicked": "Niet gedaan",
+    "appMade": "“{name}” is klaar, als concept. Bekijk op de site wat de app mag doen en installeer hem dan.",
+    "openDraft": "Concept openen"
   },
   "views": {
     "drawing": "Tekening…",

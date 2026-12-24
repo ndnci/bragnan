@@ -1527,6 +1527,9 @@
       "no_known_column": "Denna tabell har inga av de kolumner som modellen känner till.",
       "not_set_up": "Den här tjänsten är inte konfigurerad på den här servern.",
       "too_few": "Det finns inte tillräckligt många än.",
+      "nothing_to_keep": "Det här svaret har inget att behålla som en app: inga inställningar, inga mängder och inget API.",
+      "api_gone": "Ett API som det här svaret använder är inte längre anslutet. Anslut det igen först.",
+      "personal_data": "Den här appen innehåller något personligt: låt det rättas, eller säg att du skickar den som den är.",
       "no_room": "Denna server har inte plats för detta arkiv. Frigör lite utrymme och försök igen."
     },
     "payload_too_large": "Detta är större än tillåtet.",
@@ -1896,6 +1899,16 @@
     "table": "Tabell",
     "ticked": "Klar",
     "notTicked": "Inte klar",
+    "app": {
+      "title": "Gör en app av det här",
+      "intro": "Det här svaret blir en egen app, som du öppnar igen när du behöver den.",
+      "keeps": "Dess inställningar, tabeller och knappar fungerar som de gör här.",
+      "keys": "Dina nycklar stannar i ditt valv: appen vet bara vilka API:er den behöver.",
+      "private": "Den förblir ett utkast som bara du kan se tills du installerar eller publicerar den.",
+      "name": "Namn",
+      "nameHint": "Lämna tomt för att ta svarets titel.",
+      "make": "Skapa appen"
+    },
     "asked": "Du frågade:",
     "none": "Denna begäran har inget svar.",
     "copy": {
@@ -4930,7 +4943,9 @@
       "secret": "Använd en hemlighet du ger den: {name} (den ser aldrig värdet)",
       "notifications": "Skicka dig aviseringar",
       "toolWrite": "Ändra sina data med “{tool}”",
-      "toolExternal": "Agera utanför Bragnan med “{tool}” (frågar dig först)"
+      "toolExternal": "Agera utanför Bragnan med “{tool}” (frågar dig först)",
+      "apiRead": "Läsa {asks} från {api}, via den anslutning du väljer",
+      "apiSend": "Skicka {asks} till {api}, när du trycker på knappen"
     },
     "secrets": {
       "isSet": "Sparad.",
@@ -5127,6 +5142,37 @@
         "hint": "Appar och färdigheter som skrivs här stannar på denna instans."
       },
       "quotas": "I vilket fall som helst skickar varje person högst {$personPerDay} appar eller färdigheter per dag, med {$personPending} som väntar på granskning, och hela instansen {$instancePerDay} per dag, med {$instancePending} som väntar."
+    },
+    "connect": {
+      "gone": "Den här appen är inte längre installerad, eller så är den avstängd.",
+      "through": "Går via: {connections}",
+      "missing": "{name} väntar på en anslutning till {apis}.",
+      "setUp": "Konfigurera",
+      "askSetUp": "Be Bragnan konfigurera den åt mig",
+      "askSetUpSay": "Konfigurera appen ”{name}” ({id}) åt mig: ta reda på vilka av mina API-anslutningar den behöver och anslut den.",
+      "title": "Konfigurera {name}",
+      "intro": "Välj vilka av dina anslutningar appen går via. Dina nycklar stannar i ditt valv: appen ser dem aldrig.",
+      "listLabel": "API:er som den här appen behöver",
+      "reads": "Den läser",
+      "sends": "Knapparna skickar",
+      "connection": "Anslutning",
+      "connectionHint": "En av dina anslutningar till {api}.",
+      "noneFits": "Du har ingen anslutning till {api} än: lägg till en, med en av dina nycklar.",
+      "choose": "Välj en anslutning",
+      "sameApi": "Till det här API:et",
+      "otherApis": "Dina andra API:er",
+      "add": "Lägg till en anslutning",
+      "otherTitle": "Använda ett annat API?",
+      "otherBody": "Den här appen gjordes för {api}. Med ”{connection}” kanske det den läser inte visas, och knapparna skickar dit.",
+      "otherConfirm": "Använd den ändå",
+      "openApis": "Öppna mina API:er",
+      "turnOn": "Slå på",
+      "allowChanges": "Tillåt ändringar",
+      "problems": {
+        "off": "”{connection}” är avstängd.",
+        "waiting": "”{connection}” väntar på ditt godkännande.",
+        "read_only": "”{connection}” får läsas, inte ändras: knapparna i den här appen kan inte skicka något."
+      }
     }
   },
   "skills": {
@@ -7242,12 +7288,27 @@
         "hidden": "Dold kod",
         "instructions": "Order som ges till en assistent",
         "injection": "Osäker användning av vad någon skrev",
+        "personal": "Något personligt",
         "other": "Annat"
       },
       "codes": {
         "hidden_characters": "Osynliga tecken, eller tecken som ändrar ordningen koden visas i.",
         "packed_code": "Kod skriven på en mycket lång rad, som ingen kan läsa.",
-        "unused_host": "Appen begär att nå {value}, men ingen av dess filer använder denna adress."
+        "unused_host": "Appen begär att nå {value}, men ingen av dess filer använder denna adress.",
+        "personal_email": "En e-postadress: {value}",
+        "personal_phone": "Ett telefonnummer: {value}",
+        "personal_iban": "Ett bankkonto: {value}",
+        "personal_name": "Ditt fullständiga namn: {value}",
+        "personal_link": "En länk till en av dina filer eller till någon i Personer."
+      },
+      "personal": {
+        "title": "Den innehåller något personligt",
+        "body": "Alla som installerar den här appen skulle se det. Bragnan kan ta bort det åt dig, eller så skickar du appen som den är.",
+        "fix": "Be Bragnan rätta det",
+        "fixSay": "Apputkastet ”{name}” ({id}) innehåller något personligt, enligt säkerhetsgranskningen. Ta bort det, bygg om appen och berätta vad du ändrade.",
+        "first": "Låt det rättas, eller säg att du skickar appen som den är.",
+        "keep": "Skicka utan att ändra något",
+        "keepHint": "Det som granskningen hittade finns kvar i appen, så att alla kan se det."
       }
     }
   },
@@ -8478,7 +8539,8 @@
       "admin_user_role_changed": "Gav ett konto en annan roll",
       "admin_autonomy_changed": "Ändrade hur mycket Bragnan gör utan att fråga",
       "admin_kits_install": "Begärde att ett vetenskapskit skulle installeras",
-      "admin_kits_remove": "Avinstallerade ett vetenskapskit"
+      "admin_kits_remove": "Avinstallerade ett vetenskapskit",
+      "app_connection_chosen": "Valde anslutningen som en app går via"
     },
     "areas": {
       "admin": "administration",
@@ -9139,7 +9201,10 @@
       "change_instance_setting": "Ändra en inställning för instansen",
       "propose_setting": "Föreslå en inställning",
       "teach_model": "Lär en liten modell en uppgift",
-      "train_robot": "Träna en robot i en simulering"
+      "train_robot": "Träna en robot i en simulering",
+      "app_from_answer": "Skapa en app från ett svar",
+      "app_page_apis": "Se API:erna som en app behöver",
+      "app_page_connect": "Anslut en app till ett API"
     },
     "about": {
       "addresses_create": "Skapar ett alias eller en tillfällig adress som levererar till dig.",
@@ -9256,7 +9321,10 @@
       "change_instance_setting": "Ändrar en inställning för alla på denna Bragnan, när en administratör godkänner.",
       "propose_setting": "Visar dig ett kort med en ifylld inställning när en är i vägen för det du bad om; inget ändras innan du accepterar.",
       "teach_model": "Har exempel skrivna för att lära en liten modell en uppgift, och anger var var och en står.",
-      "train_robot": "Har en simulerad robot som lär sig genom att försöka, och anger hur bra den klarar sig."
+      "train_robot": "Har en simulerad robot som lär sig genom att försöka, och anger hur bra den klarar sig.",
+      "app_from_answer": "Gör om ett svar med inställningar eller knappar till en app som är din.",
+      "app_page_apis": "Tittar på vilka API:er dina appar behöver, och vilka av dina anslutningar som passar.",
+      "app_page_connect": "Väljer vilken av dina API-anslutningar en app går via."
     },
     "details": {
       "addresses_create": "Skapar en adress på denna servers domän som levererar till din huvudadress: ett alias med det namn du vill ha, eller en tillfällig adress med ett slumpmässigt namn, till exempel för en registrering. En tillfällig adress slutar ta emot efter angiven tid, från en timme till {$addressDays} dagar. Du godkänner varje adress innan den skapas.",
@@ -9373,7 +9441,10 @@
       "change_instance_setting": "För administratörer: filstorlekar, utrymme per person, lagringstid, inloggningstider, begränsningar av förfrågningar, modellförsök och inlärning. Den frågar varje gång, i varje läge, med nuvarande värde och det nya. Det som ber om ditt lösenord eller en nyckel (inloggning, nätverk, förtroende, tjänster, chattappar) ändras aldrig från en konversation: den ger dig länken till skärmen. Varje ändring finns i granskningsloggen.",
       "propose_setting": "När något som är avstängt, inte inställt eller inställt för lågt hindrar den från att göra det du bad om, visar den ett kort under sitt svar med inställningen ifylld, värdet nu och det nya. Inget ändras förrän du accepterar, med samma kontroller som skärmen: ditt lösenord för känsliga saker, och själva skärmen, ifylld, när en nyckel behövs. Det som din roll inte täcker skickas till dina administratörer, om du vill. Den föreslår aldrig en nyckel, inte heller det som bestämmer vem som loggar in eller vems kod som är betrodd. Efter att ha läst en webbsida eller ett e-postmeddelande fyller den inte i någon adress och inget som ber om ett lösenord.",
       "teach_model": "Assistenten låter din huvudmodell skriva exemplen, vilket räknas i din användning, och meddelar dig när de kan läsas. Den kan inte läsa dem åt dig, välja tjänsten eller dess pris, eller skicka något: bara du gör det, på modellens sida.",
-      "train_robot": "Roboten simuleras på denna server, i en verkstad utan internet, i {$robotMinutes} till {$robotMostMinutes} minuter, en i taget. Resultatet, en scen och en tabell med siffror, går till dina Filer. Den styr ingen riktig robot."
+      "train_robot": "Roboten simuleras på denna server, i en verkstad utan internet, i {$robotMinutes} till {$robotMostMinutes} minuter, en i taget. Resultatet, en scen och en tabell med siffror, går till dina Filer. Den styr ingen riktig robot.",
+      "app_from_answer": "Behåller ett tidigare svar i konversationen som sidan i en app, ord för ord, när du ber om det. Det är ett utkast som bara du kan se: innan det installeras blir du tillfrågad, och dina nycklar finns aldrig i det.",
+      "app_page_apis": "Listar API:erna som sidorna i dina installerade appar läser eller skickar till, vad de begär där, och dina anslutningar till samma API:er. Det ser aldrig dina nycklar och ändrar ingenting.",
+      "app_page_connect": "Sätter upp en installerad app med en av dina egna anslutningar, endast till det API som appen skapades för. Du godkänner det först om du inte bestämt annat; din nyckel finns kvar i ditt valv, och du kan välja en annan anslutning på appens skärm."
     }
   },
   "notFound": {
