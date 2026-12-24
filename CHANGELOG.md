@@ -50,6 +50,7 @@ its Conventional Commits.
 - No site learns that you look at its picture: your instance fetches it, checks that it is one, and makes it again without what
   it could hide.
 - The phone app shows the pictures of cards on Android again: it asked for them without its access.
+
 ### Apps and skills
 - **You are told when an app or a skill you use has a new version**, once for each version, if you can take it.
 - **The window of an update says what changes**: the notes of every version it goes through, and only what the app may do in addition.
