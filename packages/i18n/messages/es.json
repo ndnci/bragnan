@@ -25,6 +25,8 @@
     "nothingChanged": "Todavía no ha cambiado nada.",
     "noMatch": "Ningún resultado.",
     "searchList": "Buscar en la lista",
+    "showMore": "Mostrar más",
+    "showLess": "Mostrar menos",
     "useTyped": "Usar «{text}»",
     "regionHelp": "Las regiones de Amazon S3. Con otro servicio, escribe la que te proporcione.",
     "currencies": {

@@ -88,7 +88,7 @@ export function FileRow({ file: f, trash, onOpen }: { file: FileEntry; trash: bo
       <span className="text-accent">
         <FileIcon mime={f.mime} />
       </span>
-      <button type="button" className="min-w-0 flex-1 cursor-pointer text-start" onClick={onOpen}>
+      <button type="button" className="words cursor-pointer text-start" onClick={onOpen}>
         <span className="block truncate text-sm">{f.name}</span>
         <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
           <span>

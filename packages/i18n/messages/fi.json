@@ -25,6 +25,8 @@
     "nothingChanged": "Ei mitään ole vielä muuttunut.",
     "noMatch": "Ei osumia.",
     "searchList": "Etsi tästä listasta",
+    "showMore": "Näytä lisää",
+    "showLess": "Näytä vähemmän",
     "useTyped": "Käytä “{text}”",
     "regionHelp": "Amazon S3:n alueet. Jos käytät toista palvelua, kirjoita se, jonka se antaa sinulle.",
     "currencies": {

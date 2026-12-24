@@ -114,7 +114,7 @@ function ChannelRow({ app, link }: { app: ChatApp; link?: ChatLink }) {
     <li className="flex flex-col gap-3 rounded-xl border border-line bg-surface px-3 py-3">
       <div className="flex flex-wrap items-center gap-3">
         <Icon size={20} className="text-accent" aria-hidden="true" />
-        <div className="min-w-0 flex-1">
+        <div className="words">
           <span className="flex flex-wrap items-center gap-2">
             <b className="text-[13px] font-medium">{name}</b>
             {!app.confirmed && (
@@ -298,7 +298,7 @@ function DestinationRow({ app, link }: { app: ChatApp; link?: ChatLink }) {
     <li className="flex flex-col gap-3 rounded-xl border border-line bg-surface px-3 py-3">
       <div className="flex flex-wrap items-center gap-3">
         <Icon size={20} className="text-accent" aria-hidden="true" />
-        <div className="min-w-0 flex-1">
+        <div className="words">
           <span className="flex flex-wrap items-center gap-2">
             <b className="text-[13px] font-medium">{name}</b>
             {!app.confirmed && (

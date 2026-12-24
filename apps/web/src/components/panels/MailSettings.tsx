@@ -97,7 +97,7 @@ function AccountRow({ account: a, onEdit }: { account: MailAccount; onEdit: () =
   return (
     <li className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2">
       <ProviderLogo provider={providerOfAccount(a)} />
-      <div className="min-w-0 flex-1">
+      <div className="words">
         <b className="block truncate text-[13px] font-medium">{a.label}</b>
         <small className="block truncate text-[11px] text-muted">
           {a.address}
@@ -419,7 +419,7 @@ function AddAccount({ onClose }: { onClose: () => void }) {
         </>
       ) : (
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-line px-3 py-2 text-xs">
-          <dl className="m-0 grid min-w-0 flex-1 gap-x-3 gap-y-0.5 sm:grid-cols-[auto_1fr]">
+          <dl className="m-0 grid words gap-x-3 gap-y-0.5 sm:grid-cols-[auto_1fr]">
             <dt className="text-muted">{t("incoming")}</dt>
             <dd className="m-0 truncate">
               {form.imap_host}:{form.imap_port} ·{" "}

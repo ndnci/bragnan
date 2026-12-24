@@ -291,7 +291,7 @@ function Grants({ grants, onError }: { grants: readonly ToolGrant[]; onError: (e
           const name = g.kind === "addresses" ? t("addresses") : title(g.tool ?? "", g.title ?? "");
           return (
             <li key={g.id} className="flex flex-wrap items-center gap-2 py-2.5">
-              <div className="min-w-0 flex-1">
+              <div className="words">
                 <p className="m-0 text-sm font-medium">{name}</p>
                 <p className="m-0 text-[11px] text-muted">
                   {g.expires_at
@@ -334,10 +334,10 @@ export function KillSwitch(props: {
 }) {
   return (
     <section
-      className={`flex items-start gap-3 rounded-2xl border p-4 ${props.on ? "border-danger bg-danger/5" : "border-line bg-bg"}`}
+      className={`flex flex-wrap items-start gap-3 rounded-2xl border p-4 ${props.on ? "border-danger bg-danger/5" : "border-line bg-bg"}`}
     >
       <span className="mt-0.5 shrink-0 text-danger">{props.icon}</span>
-      <div className="min-w-0 flex-1">
+      <div className="words">
         <h3 className="m-0 text-[15px] font-semibold">{props.title}</h3>
         <p className="m-0 mt-1 text-xs text-muted">{props.help}</p>
         {props.notice && (
@@ -347,7 +347,7 @@ export function KillSwitch(props: {
         )}
       </div>
       <Switch
-        className="shrink-0"
+        className="ms-auto shrink-0"
         color="red"
         checked={props.on}
         disabled={props.busy}

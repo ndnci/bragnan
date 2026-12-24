@@ -184,7 +184,7 @@ function Setup({ onDone, onCancel }: { onDone: (codes: string[]) => void; onCanc
         ) : (
           <Skeleton height={180} width={180} radius="md" />
         )}
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
+        <div className="flex words flex-col gap-1">
           <span className="text-xs text-muted">{t("manual")}</span>
           <code
             className="break-all rounded-lg border border-line bg-surface px-2 py-1 text-sm"

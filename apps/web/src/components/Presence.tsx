@@ -468,13 +468,13 @@ export function Presence({ opening }: { opening?: string }) {
       />
       <main
         data-sky
-        className={`relative isolate z-[1] flex flex-col items-center px-5 max-sm:px-4 ${
+        className={`relative isolate z-[1] flex flex-col items-center px-5 max-sm:px-4 low:px-[max(20px,var(--safe-side))] ${
           // A conversation fits the viewport exactly: the answer takes the room left and scrolls.
           // It sits on the composer (the composer's own top padding is a fade, hence the overlap):
           // centred, a short reply left a wide gap above the composer.
           run
-            ? `h-dvh ${aside ? "justify-start" : "justify-end"} pb-[calc(var(--composer-height,150px)+var(--note-room,0px)-4px)] pt-[76px] max-sm:pt-[64px] low:pt-[64px]`
-            : "min-h-dvh justify-center pb-[calc(var(--composer-height,150px)+var(--note-room,0px)+10px)] pt-[80px] max-sm:pt-[64px]"
+            ? `h-dvh ${aside ? "justify-start" : "justify-end"} pb-[calc(var(--composer-height,150px)+var(--note-room,0px)-4px)] pt-[calc(var(--bar-top)+52px)] max-sm:pt-[calc(var(--bar-top)+48px)] low:pt-[calc(var(--bar-top)+48px)]`
+            : "min-h-dvh justify-center pb-[calc(var(--composer-height,150px)+var(--note-room,0px)+10px)] pt-[calc(var(--bar-top)+56px)] max-sm:pt-[calc(var(--bar-top)+48px)]"
         }`}
       >
         <div

@@ -142,3 +142,33 @@ test.describe("in its card", () => {
     }
   });
 });
+
+test.describe("the window of a request", () => {
+  test.use(SCREENS.phone);
+
+  test("a long question has the width of the window, above its buttons, and is unfolded", async ({
+    page,
+  }) => {
+    const question = Array.from({ length: 12 }, () => "Rename the channels, keep what is pinned.").join(" ");
+    await ask(page, [...started, answer(WORDS.join("\n\n")), succeeded], undefined, question);
+    await page
+      .getByTestId("answer-card")
+      .getByRole("button", { name: "See everything about this request" })
+      .click();
+    const details = page.getByTestId("run-details");
+    const words = details.getByRole("heading", { name: question });
+    const all = (await details.boundingBox())!;
+    await expect.poll(async () => (await words.boundingBox())!.width / all.width).toBeGreaterThan(0.9);
+    const folded = (await details.boundingBox())!.height;
+    const more = details.getByRole("button", { name: "Show more" });
+    await reached(more);
+    // It has a line of its own: what follows starts under it.
+    const { y, height } = (await more.boundingBox())!;
+    const state = details.getByText("Working", { exact: true });
+    expect((await state.boundingBox())!.y).toBeGreaterThanOrEqual(y + height - 2);
+    await more.click();
+    await expect(details.getByRole("button", { name: "Show less" })).toBeVisible();
+    await expect.poll(async () => (await details.boundingBox())!.height).toBeGreaterThan(folded);
+    await fits(page);
+  });
+});

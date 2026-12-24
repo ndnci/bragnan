@@ -25,6 +25,8 @@
     "nothingChanged": "Ingenting er endret ennå.",
     "noMatch": "Ingenting samsvarer.",
     "searchList": "Søk i denne listen",
+    "showMore": "Vis mer",
+    "showLess": "Vis mindre",
     "useTyped": "Bruk “{text}”",
     "regionHelp": "Regionene til Amazon S3. Med en annen tjeneste skriver du inn den den gir deg.",
     "currencies": {

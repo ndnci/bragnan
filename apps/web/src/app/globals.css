@@ -14,11 +14,32 @@
 @custom-variant low (@media (max-height: 480px));
 
 /*
+ * The words of a line that also has buttons. They take what is left of it, and are never squeezed into a narrow column
+ * beside them: where there is no room for both, the buttons go under. The line is a `flex flex-wrap`.
+ */
+@utility words {
+  flex: 1 1 0%;
+  min-width: min(100%, 180px);
+}
+
+/*
  * Design tokens: defined once as CSS variables, consumed by Mantine's theme (src/lib/theme.ts)
  * and by Tailwind utilities (@theme below). Values follow docs/assets/reference/bragnan-demo.html.
  */
 :root {
   --font-sans: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /*
+   * What a phone keeps for itself when Bragnan is on its home screen: the clock at the top, its camera on a side when
+   * it lies down. Nothing to press or to read goes there. `--bar-top` is where the line of the buttons starts.
+   */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-side: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --bar-top: max(24px, calc(var(--safe-top) + 4px));
+}
+@media (max-width: 639px), (max-height: 480px) {
+  :root {
+    --bar-top: max(16px, calc(var(--safe-top) + 4px));
+  }
 }
 :root,
 [data-mantine-color-scheme="dark"] {
@@ -200,7 +221,7 @@ html:root[data-mantine-color-scheme] {
 .panel-modal .mantine-Modal-content {
   display: flex;
   flex-direction: column;
-  height: min(780px, calc(100dvh - 6dvh));
+  height: min(780px, calc(100dvh - 2 * max(3dvh, var(--safe-top) + 8px)));
   max-height: none;
   overflow: hidden;
 }
@@ -706,8 +727,8 @@ main:has(.answer-card) .hologram {
 .sphere-aside {
   --aside: 64px;
   position: fixed;
-  top: 4px;
-  inset-inline-start: 4px;
+  top: calc(var(--bar-top) - 12px);
+  inset-inline-start: calc(var(--safe-side) + 4px);
   z-index: 3;
   width: var(--aside);
 }
@@ -716,8 +737,9 @@ main:has(.answer-card) .hologram {
   --bubble: color-mix(in srgb, var(--tone, var(--accent)) 8%, var(--surface));
   position: fixed;
   z-index: 3;
-  top: 16px;
-  inset-inline: 78px calc(var(--header-actions, 136px) + 24px);
+  top: var(--bar-top);
+  inset-inline: calc(var(--safe-side) + 78px)
+    calc(max(var(--safe-side), 16px) + var(--header-actions, 136px) + 8px);
   width: fit-content;
   min-height: 40px;
   padding: 3px 14px;
@@ -728,7 +750,7 @@ main:has(.answer-card) .hologram {
 /* All of it is read under the sphere, over the page, until it is pressed again: its tail goes up. */
 .speech-line:has([data-whole]) {
   z-index: 4;
-  top: 74px;
+  top: calc(var(--bar-top) + 58px);
   inset-inline: 24px 16px;
   width: auto;
   padding-block: 10px;
@@ -948,7 +970,10 @@ main:has(.answer-card) .hologram {
 }
 /* A window that takes the whole screen of a phone: its title and its cross are under the clock, not behind. */
 .mantine-Modal-content[data-full-screen] .mantine-Modal-header {
-  padding-top: max(var(--mb-padding, 16px), env(safe-area-inset-top));
+  padding-top: max(var(--mb-padding, 16px), var(--safe-top));
+}
+.mantine-Modal-root:not([data-full-screen]) {
+  --modal-y-offset: max(5dvh, var(--safe-top) + 8px);
 }
 .answer-full .mantine-Modal-body {
   height: 100%;
@@ -961,8 +986,7 @@ main:has(.answer-card) .hologram {
   height: 100dvh;
   margin-inline: auto;
   /* Nothing under the clock of a phone, nor under its rounded corners. */
-  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
-    env(safe-area-inset-bottom) max(12px, env(safe-area-inset-left));
+  padding: max(12px, var(--safe-top)) max(12px, var(--safe-side)) env(safe-area-inset-bottom);
 }
 .answer-page .run-steps {
   width: 100%;
@@ -1019,6 +1043,13 @@ main:has(.answer-card) .hologram {
   .answer-card {
     flex-shrink: 0;
     overflow: clip;
+  }
+  /*
+   * As soon as it needs more than the room left while it is written, it takes the whole page (lib/followEnd.ts): the
+   * steps and the question are just above it, whole, and never cut in the middle.
+   */
+  .run-page[data-filled] > .answer-card {
+    min-height: calc(var(--filled) - 22px);
   }
   /* Its name and its buttons stay at the top while it is read. */
   .answer-card > .answer-head {

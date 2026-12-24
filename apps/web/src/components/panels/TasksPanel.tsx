@@ -75,7 +75,7 @@ export default function TasksPanel() {
           onChange={(v) => show({ list: v && v !== "all" ? v : undefined })}
         />
         <TextInput
-          className="min-w-0 flex-1"
+          className="words"
           size="xs"
           label={t("search")}
           leftSection={<IconSearch size={14} aria-hidden="true" />}

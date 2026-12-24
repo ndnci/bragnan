@@ -42,7 +42,7 @@ export function Header() {
 
   return (
     // The bar spans the width but only its contents take clicks: the orbital menu can reach under it.
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-10 flex items-center justify-end px-8 py-6 max-sm:px-4 max-sm:py-4">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-10 flex items-center justify-end px-[max(32px,var(--safe-side))] pt-[var(--bar-top)] max-sm:px-4 low:px-[max(16px,var(--safe-side))]">
       <div ref={actions} className="pointer-events-auto flex items-center gap-2">
         <Search />
         <Inbox />
