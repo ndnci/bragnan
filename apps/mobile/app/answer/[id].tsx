@@ -3,7 +3,7 @@
  * of its topic, under the thumb.
  */
 import { useEffect, useRef, useState } from "react";
-import { I18nManager, Pressable, ScrollView, StyleSheet, Text, View, type HostInstance } from "react-native";
+import { I18nManager, Pressable, ScrollView, StyleSheet, View, type HostInstance } from "react-native";
 import { Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useQuery } from "@tanstack/react-query";
@@ -21,6 +21,7 @@ import { Sent } from "@/ui/pictures";
 import { Asked } from "@/ui/run/Bubble";
 import { SkeletonRows } from "@/ui/Skeleton";
 import { useTheme } from "@/ui/theme";
+import { Text } from "@/ui/Text";
 
 export default function AnswerScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
