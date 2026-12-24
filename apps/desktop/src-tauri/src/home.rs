@@ -14,7 +14,7 @@ use crate::texts::TEXTS;
 use crate::{notes, shortcut, tray, window};
 
 /// A code of `errors` in the page's texts.
-type Trouble = &'static str;
+pub type Trouble = &'static str;
 
 fn code_of(e: &anyhow::Error) -> Trouble {
     match pair::kind_of(e) {
@@ -239,7 +239,7 @@ pub async fn open(app: AppHandle, id: String) -> Result<(), Trouble> {
     window::open(&app, &id, None).await.map_err(|_| "unreachable")
 }
 
-/// Opens the page of the guide with the files of the latest version.
+/// Opens the page of the guide with the files of the latest version, for whom `update_now` does not work.
 #[tauri::command]
 pub fn update(app: AppHandle) -> Result<(), Trouble> {
     let docs = option_env!("BRAGNAN_DOCS_URL").unwrap_or("https://docs.bragnan.com");

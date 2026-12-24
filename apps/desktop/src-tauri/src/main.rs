@@ -8,6 +8,7 @@ mod notes;
 mod shortcut;
 mod texts;
 mod tray;
+mod update;
 mod window;
 
 use std::sync::atomic::Ordering;
@@ -65,6 +66,7 @@ fn main() {
             }
         }))
         .plugin(tauri_plugin_deep_link::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(
             tauri_plugin_opener::Builder::new()
                 .open_js_links_on_click(false)
@@ -95,6 +97,7 @@ fn main() {
             home::forget,
             home::set_option,
             home::update,
+            update::update_now,
         ])
         .setup(|app| Ok(start(app.handle())?))
         .build(tauri::generate_context!());

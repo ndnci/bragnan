@@ -35,13 +35,17 @@
     "shortcutMissing": "Il tuo sistema non consente ai programmi di avere una scorciatoia. Le sue impostazioni possono assegnarne una a Bragnan.",
     "version": "Versione {version}",
     "newer": "La versione {version} di questa app è disponibile.",
-    "update": "Scopri come aggiornare"
+    "updateNow": "Aggiorna ora",
+    "updateHelp": "L'app prende il file dalle release del progetto, verifica che sia firmato dal progetto, poi si riavvia. Il sistema potrebbe chiedere la tua password.",
+    "updating": "Aggiornamento in corso. L'app si riavvia automaticamente.",
+    "update": "Scarica manualmente"
   },
   "tray": {
     "open": "Apri Bragnan",
     "talk": "Parla con Bragnan",
     "unread": "Notifiche non lette: {count}",
     "settings": "Connessioni e opzioni…",
+    "update": "Aggiorna alla versione {version}…",
     "quit": "Esci da Bragnan"
   },
   "notes": {
@@ -64,6 +68,11 @@
     "other_kind": "Questo codice è per un altro tipo di dispositivo. In My Bragnan, Dispositivi, scegli “Computer”.",
     "browser": "Impossibile aprire il browser. Apri manualmente questo indirizzo:",
     "signed_out": "Questo Bragnan ha chiuso la sessione di questo computer. Ricollegalo.",
-    "unknown": "Qualcosa è andato storto. Riprova."
+    "unknown": "Qualcosa è andato storto. Riprova.",
+    "update": "Impossibile installare l'aggiornamento. Non è cambiato nulla. Puoi scaricarlo tu stesso.",
+    "update_unreachable": "Le release del progetto non rispondono. Controlla la tua connessione, poi riprova.",
+    "update_not_yet": "Questa versione è ancora in fase di pubblicazione. Riprova tra un'ora.",
+    "update_not_ours": "Questo file non è firmato dal progetto. Non è stato installato.",
+    "update_declined": "Non è stato installato nulla: il sistema non ha ricevuto il tuo consenso."
   }
 }

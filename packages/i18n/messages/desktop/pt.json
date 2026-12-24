@@ -35,13 +35,17 @@
     "shortcutMissing": "O seu sistema não permite que programas tenham um atalho. As próprias configurações dele podem dar um ao Bragnan.",
     "version": "Versão {version}",
     "newer": "A versão {version} desta aplicação está disponível.",
-    "update": "Veja como atualizar"
+    "updateNow": "Atualizar agora",
+    "updateHelp": "A aplicação obtém a atualização dos lançamentos do projeto, verifica se o projeto a assinou e, em seguida, reinicia. O seu sistema pode solicitar a sua senha.",
+    "updating": "A atualizar. A aplicação reinicia automaticamente.",
+    "update": "Transferir manualmente"
   },
   "tray": {
     "open": "Abrir Bragnan",
     "talk": "Falar com Bragnan",
     "unread": "Notificações não lidas: {count}",
     "settings": "Conexões e opções…",
+    "update": "Atualizar para a versão {version}…",
     "quit": "Sair do Bragnan"
   },
   "notes": {
@@ -64,6 +68,11 @@
     "other_kind": "Este código é para outro tipo de dispositivo. No meu Bragnan, Dispositivos, escolha “Computador”.",
     "browser": "Não foi possível abrir o seu navegador. Abra este endereço manualmente:",
     "signed_out": "Este Bragnan encerrou a sessão deste computador. Ligue-o novamente.",
-    "unknown": "Algo correu mal. Tente novamente."
+    "unknown": "Algo correu mal. Tente novamente.",
+    "update": "A atualização não pôde ser instalada. Nada foi alterado. Pode transferi-la manualmente.",
+    "update_unreachable": "Os lançamentos do projeto não respondem. Verifique a sua conexão e tente novamente.",
+    "update_not_yet": "Esta versão ainda está a ser publicada. Tente novamente dentro de uma hora.",
+    "update_not_ours": "Este ficheiro não está assinado pelo projeto. Ele não foi instalado.",
+    "update_declined": "Nada foi instalado: o seu sistema não obteve a sua concordância."
   }
 }

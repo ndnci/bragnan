@@ -900,3 +900,5 @@ Subsetter
 unicodes
 HVAR
 keccak
+minisign
+pkexec

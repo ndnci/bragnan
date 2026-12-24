@@ -10,6 +10,8 @@ its Conventional Commits.
 - **An app for Linux, Windows and macOS.** Your Bragnan in a window of its own, with an icon by the clock, the notifications of
   your computer and a shortcut from any program. Type the address of your Bragnan, press **Connect this computer** in your
   browser, and it is ready. Several Bragnan fit in the same app. The page has no access to your computer.
+- **The app updates itself when you ask.** When your Bragnan has a later version, press **Update now**: the app takes it from the
+  releases of the project, checks its signature, and starts again.
 - The files for Windows and macOS are not signed by Microsoft or Apple yet: the guide says what the system shows, and what to do.
 - **Devices** names what each device is, in your language.
 

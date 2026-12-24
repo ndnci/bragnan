@@ -212,16 +212,22 @@ async function draw() {
       make("img", { src: "/logo.png", alt: "", width: 40, height: 40 }),
       make("h1", {}, t("home.title")),
     ),
-    ask ? connecting() : yours(),
-    options(),
     look.newer !== null
       ? make(
           "section",
           {},
-          make("p", { role: "status" }, t("options.newer", { version: look.newer })),
+          make(
+            "p",
+            { role: "status" },
+            t(mine.busy === "update_now" ? "options.updating" : "options.newer", { version: look.newer }),
+          ),
+          make("small", {}, t("options.updateHelp")),
+          button(t("options.updateNow"), () => void run("update_now"), "main", "update_now"),
           button(t("options.update"), () => void run("update")),
         )
       : "",
+    ask ? connecting() : yours(),
+    options(),
     make("footer", {}, t("options.version", { version: look.version })),
   );
   // Drawn again under the person's fingers: they go on where they were.

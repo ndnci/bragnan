@@ -35,13 +35,17 @@
     "shortcutMissing": "Ditt system tillåter inte program att ha en genväg. Dess egna inställningar kan ge en till Bragnan.",
     "version": "Version {version}",
     "newer": "Version {version} av den här appen är ute.",
-    "update": "Se hur du uppdaterar"
+    "updateNow": "Uppdatera nu",
+    "updateHelp": "Appen hämtar från projektets releaser, kontrollerar att projektet har signerat den, startar sedan om. Ditt system kan begära ditt lösenord.",
+    "updating": "Uppdaterar. Appen startar om av sig själv.",
+    "update": "Ladda ner den själv"
   },
   "tray": {
     "open": "Öppna Bragnan",
     "talk": "Prata med Bragnan",
     "unread": "Olästa aviseringar: {count}",
     "settings": "Anslutningar och alternativ…",
+    "update": "Uppdatera till version {version}…",
     "quit": "Avsluta Bragnan"
   },
   "notes": {
@@ -64,6 +68,11 @@
     "other_kind": "Denna kod är för en annan typ av enhet. I Min Bragnan, Enheter, välj \"Dator\".",
     "browser": "Din webbläsare kunde inte öppnas. Öppna denna adress själv:",
     "signed_out": "Denna Bragnan stängde sessionen för denna dator. Anslut den igen.",
-    "unknown": "Något gick fel. Försök igen."
+    "unknown": "Något gick fel. Försök igen.",
+    "update": "Uppdateringen kunde inte installeras. Ingenting ändrades. Du kan ladda ner den själv.",
+    "update_unreachable": "Projektets releaser svarar inte. Kontrollera din anslutning och försök igen.",
+    "update_not_yet": "Denna version håller fortfarande på att publiceras. Försök igen om en timme.",
+    "update_not_ours": "Denna fil är inte signerad av projektet. Den installerades inte.",
+    "update_declined": "Ingenting installerades: ditt system fick inte ditt godkännande."
   }
 }

@@ -35,13 +35,17 @@
     "shortcutMissing": "Votre système ne permet pas aux programmes d’avoir un raccourci. Ses propres paramètres peuvent en attribuer un à Bragnan.",
     "version": "Version {version}",
     "newer": "La version {version} de cette application est disponible.",
-    "update": "Voir comment mettre à jour"
+    "updateNow": "Mettre à jour maintenant",
+    "updateHelp": "L’application la prend dans les versions publiées par le projet, vérifie que le projet l’a signée, puis redémarre. Votre système peut demander votre mot de passe.",
+    "updating": "Mise à jour en cours. L’application redémarre toute seule.",
+    "update": "La télécharger moi-même"
   },
   "tray": {
     "open": "Ouvrir Bragnan",
     "talk": "Parler à Bragnan",
     "unread": "Notifications non lues : {count}",
     "settings": "Connexions et options…",
+    "update": "Mettre à jour vers la version {version}…",
     "quit": "Quitter Bragnan"
   },
   "notes": {
@@ -64,6 +68,11 @@
     "other_kind": "Ce code est destiné à un autre type d’appareil. Dans Mon Bragnan, Appareils, choisissez « Ordinateur ».",
     "browser": "Votre navigateur n’a pas pu être ouvert. Ouvrez vous-même cette adresse :",
     "signed_out": "Ce Bragnan a fermé la session de cet ordinateur. Reconnectez-le.",
-    "unknown": "Une erreur s’est produite. Réessayez."
+    "unknown": "Une erreur s’est produite. Réessayez.",
+    "update": "La mise à jour n’a pas pu être installée. Rien n’a changé. Vous pouvez la télécharger vous-même.",
+    "update_unreachable": "Les versions du projet ne répondent pas. Vérifiez votre connexion, puis réessayez.",
+    "update_not_yet": "Cette version est encore en cours de publication. Réessayez dans une heure.",
+    "update_not_ours": "Ce fichier n’est pas signé par le projet. Il n’a pas été installé.",
+    "update_declined": "Rien n’a été installé : votre système n’a pas obtenu votre accord."
   }
 }
