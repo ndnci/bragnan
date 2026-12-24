@@ -90,12 +90,27 @@ async fn world() -> World {
     World { db, x, me, reader }
 }
 
+/// Starts an import, then does the worker's part.
+async fn run_import(
+    x: &Imports,
+    me: Scope,
+    id: Uuid,
+    secrets: &[imports::Choice],
+    read: &Read,
+) -> Result<AgentImport, bragnan_core::Error> {
+    let started = imports::start(x, me, id, secrets, read, &[]).await?;
+    assert_eq!(started.status, "running");
+    imports::job::carry_out(x, me, id).await?;
+    let mut tx = x.db.scoped(me).await?;
+    imports::get(&mut tx, id).await
+}
+
 async fn import(w: &World, read: &Read) -> AgentImport {
     let staged = stage_bytes(&w.x.stores.staging_dir(), &openclaw()).await.unwrap();
     let p = imports::create(&w.x, w.me, &staged, Some("openclaw.zip".into()))
         .await
         .unwrap();
-    imports::run(&w.x, w.me, p.id, &[], read).await.unwrap()
+    run_import(&w.x, w.me, p.id, &[], read).await.unwrap()
 }
 
 /// What the worker's ingestion job does: extract and index the memory documents waiting.
@@ -268,7 +283,7 @@ async fn private_mode_pauses_the_reading_and_the_person_can_pause_resume_and_can
     }
     let staged = stage_bytes(&w.x.stores.staging_dir(), &openclaw()).await.unwrap();
     let p = imports::create(&w.x, w.me, &staged, None).await.unwrap();
-    let refused = imports::run(&w.x, w.me, p.id, &[], &Read::default())
+    let refused = run_import(&w.x, w.me, p.id, &[], &Read::default())
         .await
         .unwrap_err();
     assert_eq!(refused.kind, ErrorKind::Conflict);
@@ -282,7 +297,7 @@ async fn private_mode_pauses_the_reading_and_the_person_can_pause_resume_and_can
         documents: true,
         ..Read::default()
     };
-    let done = imports::run(&w.x, w.me, p.id, &[], &only_docs).await.unwrap();
+    let done = run_import(&w.x, w.me, p.id, &[], &only_docs).await.unwrap();
     assert_eq!(done.digest.total, 2, "the conversation was not chosen");
 
     // Private mode turned on meanwhile: the reading pauses and cannot resume until it is off.

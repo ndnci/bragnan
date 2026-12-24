@@ -817,3 +817,8 @@ noheader
 nounits
 msaa
 ellipsize
+ruzstd
+unzstd
+statsig
+btrim
+BRGNFIL

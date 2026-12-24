@@ -1349,7 +1349,7 @@
       "login_needed": "Esto necesita un nombre de usuario y una contraseña: elige un inicio de sesión.",
       "token_url": "Ingresa la dirección que proporciona tokens.",
       "not_the_login_site": "Usa el sitio propio de la credencial (o un subdominio).",
-      "unsafe_archive": "Este archivo comprimido no se puede abrir con seguridad (enlaces, rutas que salen de él o está dañado).",
+      "unsafe_archive": "Este archivo no se puede abrir de forma segura (rutas fuera de él o dañado).",
       "not_an_archive": "Elige un archivo zip o tar.gz.",
       "not_from_an_agent": "Este archivo no es de OpenClaw, Hermes Agent, Claude Code ni una exportación de ChatGPT.",
       "invalid_card_number": "No es un número de tarjeta válido.",
@@ -1508,7 +1508,8 @@
       "model_gone": "El archivo del modelo ya no está en Archivos: no se puede usar más. Su informe permanece.",
       "no_known_column": "Esta tabla no tiene ninguna de las columnas que el modelo conoce.",
       "not_set_up": "Este servicio no está configurado en este servidor.",
-      "too_few": "Todavía no hay suficientes."
+      "too_few": "Todavía no hay suficientes.",
+      "no_room": "Este servidor no tiene espacio para este archivo. Libera algo de espacio e inténtalo de nuevo."
     },
     "payload_too_large": "Supera el tamaño permitido.",
     "demo": "No forma parte de la demo: en tu propio Bragnan, funciona."
@@ -7194,7 +7195,7 @@
   "agentImports": {
     "title": "Importar desde otro asistente",
     "intro": "Trae tus instrucciones, tu memoria, tus skills, tus conversaciones y tus claves desde OpenClaw, Hermes Agent, Claude Code o ChatGPT. Lo ves todo antes de que se importe nada.",
-    "sources": "Sube un zip o tar.gz de la carpeta del asistente (~/.openclaw, ~/.hermes o ~/.claude), o la exportación de datos que te envía ChatGPT. El archivo se borra cuando termina la importación.",
+    "sources": "Detén el asistente y sube un zip o tar.gz de su carpeta (~/.openclaw, ~/.hermes o ~/.claude), o la exportación de datos que te envía ChatGPT. El archivo comprimido que importas se conserva, cifrado, hasta que lo elimines: nada puede perderse por el camino.",
     "choose": "Elegir un archivo",
     "uploading": "Subiendo el archivo",
     "reading": "Leyendo el archivo…",
@@ -7240,7 +7241,7 @@
     },
     "preview": {
       "title": "Antes de importar desde {platform}",
-      "intro": "Todavía no se importa nada. Revisa adónde va cada cosa, marca los secretos que quieres conservar y luego importa.",
+      "intro": "Aún no se ha importado nada. Revisa qué va dónde y luego importa.",
       "instructions": "Instrucciones, leídas como tu forma de trabajar",
       "memory": "Memoria",
       "skills": "Skills, a la espera de tu revisión",
@@ -7253,24 +7254,48 @@
       "logins": "Inicios de sesión que se quedan atrás",
       "loginsIntro": "Los inicios de sesión en la suscripción de otro producto nunca se importan. Vuelve a iniciar sesión en ese servicio donde lo necesites.",
       "files": "Copiados en Archivos, Imports, {platform}",
-      "filesSize": "{count, plural, one {# archivo} other {# archivos}}, {size}",
       "filesMore": "y {count} más",
       "notImported": "No importado",
-      "empty": "Ningún otro archivo.",
       "run": "Importar",
-      "cancel": "Cancelar"
+      "cancel": "Cancelar",
+      "conversationsIntro": "Cada conversación llega completa, en su orden, con su formato, su código, sus pasos y sus archivos. Las partes de una conversación larga que el otro asistente había cortado se vuelven a unir.",
+      "joined": "{count, plural, one {unida de nuevo a partir de # parte} other {unida de nuevo a partir de # partes}}",
+      "helpers": "{count, plural, one {# de un ayudante, dentro de su conversación} other {# de ayudantes, dentro de sus conversaciones}}",
+      "itself": "{count, plural, one {# iniciada por una automatización} other {# iniciadas por automatizaciones}}",
+      "people": "Nadie puede contarlas antes de que se lean las conversaciones y las notas. Con la lectura de abajo activada, Bragnan añade las personas que encuentra a Memoria, Personas.",
+      "automationsIntro": "Llegan en pausa, para que nada se ejecute dos veces. Activa cada una cuando el otro asistente ya no lo haga.",
+      "byHand": "su horario no tiene equivalente aquí: la inicias tú",
+      "tasks": "{count, plural, one {# tarea} other {# tareas}}",
+      "vault": "Las contraseñas y claves encontradas se enumeran a continuación: marca las que quieras conservar.",
+      "behindIntro": "Estas partes no sirven fuera del otro asistente o no se pudieron leer. Siguen en el archivo comprimido original, que Bragnan conserva.",
+      "allSecrets": "Conservarlas todas",
+      "kept": "El archivo comprimido original se conserva, cifrado, hasta que lo elimines.",
+      "choose": "Desmarca lo que no quieras: permanece en el archivo comprimido original y puedes importarlo más tarde.",
+      "all": "Marcar todo",
+      "none": "Desmarcar todo",
+      "nothing": "No hay nada marcado."
     },
     "report": {
       "title": "Importado desde {platform}",
-      "failed": "La importación se detuvo antes de terminar. Vuelve a subir el archivo para intentarlo de nuevo.",
-      "instructions": "{count, plural, one {# archivo de instrucciones} other {# archivos de instrucciones}} en tus documentos de memoria",
-      "memory": "{count, plural, one {# archivo de memoria} other {# archivos de memoria}} en tus documentos de memoria",
-      "skills": "{count, plural, one {# skill} other {# skills}} a la espera de tu revisión",
-      "conversations": "{count, plural, one {# conversación} other {# conversaciones}} ({messages, plural, one {# mensaje} other {# mensajes}})",
-      "files": "{count, plural, one {# archivo copiado} other {# archivos copiados}} en Archivos, Imports, {platform}",
+      "failed": "La importación se detuvo antes del final y su archivo comprimido ya no está aquí. Vuelve a subirlo para reintentarlo: nada se añade dos veces.",
       "duplicates": "{count, plural, one {# ya estaba aquí} other {# ya estaban aquí}}",
       "skillErrors": "Skills no importadas",
-      "documents": "{count, plural, one {# otro documento} other {# otros documentos}} que Bragnan puede citar"
+      "intro": "Cada tarjeta abre el lugar donde ahora están las cosas.",
+      "paused": "{count, plural, one {# automatización está en pausa: actívala cuando el otro asistente ya no lo haga.} other {# automatizaciones están en pausa: activa cada una cuando el otro asistente ya no lo haga.}}",
+      "byHand": "{count, plural, one {# automatización tiene un horario sin equivalente aquí: la inicias tú, y su descripción dice cuándo se ejecutaba.} other {# automatizaciones tienen un horario sin equivalente aquí: las inicias tú, y sus descripciones dicen cuándo se ejecutaban.}}",
+      "aside": {
+        "copies": "{count, plural, one {# mensaje estaba dos veces: se importó una sola vez.} other {# mensajes estaban dos veces: se importaron una sola vez.}}",
+        "undone": "{count, plural, one {Se omitió # mensaje que habías deshecho o cuya respuesta habías vuelto a pedir.} other {Se omitieron # mensajes que habías deshecho o cuya respuesta habías vuelto a pedir.}}",
+        "internal": "{count, plural, one {# nota que el otro asistente escribió para sí mismo fue omitida.} other {# notas que el otro asistente escribió para sí mismo fueron omitidas.}}",
+        "masked": "{count, plural, one {# línea que parecía una contraseña o clave está oculta.} other {# líneas que parecían una contraseña o clave están ocultas.}}",
+        "missing": "{count, plural, one {El otro asistente menciona # mensaje cuyo texto no está en el archivo comprimido.} other {El otro asistente menciona # mensajes cuyo texto no está en el archivo comprimido.}}"
+      },
+      "left": {
+        "title": "No importado, como pediste",
+        "hint": "Todavía está en el archivo comprimido original.",
+        "gone": "El archivo comprimido original fue eliminado: súbelo de nuevo para importar esto.",
+        "run": "Importar ahora"
+      }
     },
     "outcomes": {
       "vault": "En tu bóveda",
@@ -7283,22 +7308,50 @@
       "subscription_login": "Inicio de sesión en una suscripción",
       "login_state": "Estado de sesiones y apps de mensajería",
       "database": "Base de datos",
-      "session_database": "Base de datos de sesiones, aún no se lee",
       "derived_index": "Índice de búsqueda, Bragnan lo reconstruye",
       "too_large": "Demasiado grande",
-      "too_many_files": "Demasiados archivos",
+      "too_many_files": "Demasiados archivos para Archivos",
       "unreadable": "No se pudo leer",
       "quota": "Tu almacenamiento está lleno",
       "failed": "No se pudo copiar",
-      "agent_not_set_up": "Tu asistente aún no está configurado"
+      "agent_not_set_up": "Tu asistente aún no está configurado",
+      "program": "Se ejecutaba sin el modelo del asistente: su archivo está en Archivos",
+      "automation_refused": "Automatización que no se pudo crear",
+      "project_refused": "Proyecto que no se pudo crear",
+      "notes_cut": "Notas demasiado largas para una tarea: el principio está en la tarea y el texto completo en Archivos",
+      "installed": "Parte del programa propio del asistente o bibliotecas que instaló",
+      "git_history": "Historial de versiones de un proyecto de código; sus archivos sí se importan",
+      "older_copies": "Copias más antiguas de los mismos datos",
+      "logs": "Registros y archivos temporales",
+      "link": "Un enlace a otro lugar: nunca se sigue",
+      "damaged": "Se copió mientras el asistente escribía en él: puede faltar el final. Detén el asistente y vuelve a crear el archivo comprimido."
     },
     "conversations": {
       "title": "Conversaciones importadas",
-      "intro": "Solo lectura. Para retomar un tema, empieza una conversación nueva: la memoria que importaste te acompaña.",
+      "intro": "Todo lo que os dijisteis tú y el otro asistente, para leer y buscar. Para retomar un tema, inicia una nueva conversación: la memoria que importaste te acompaña.",
       "none": "Aún no hay conversaciones importadas.",
       "untitled": "Sin título",
       "you": "Tú",
-      "assistant": "Asistente"
+      "assistant": "Asistente",
+      "views": {
+        "chats": "Contigo",
+        "itself": "Por su cuenta"
+      },
+      "search": "Buscar en estas conversaciones",
+      "notFound": "Ninguna conversación contiene estas palabras.",
+      "noneItself": "Nada aquí: estas son las conversaciones que iniciaron las automatizaciones del otro asistente.",
+      "total": "{count, plural, one {# conversación} other {# conversaciones}}",
+      "more": "Mostrar más conversaciones",
+      "moreMessages": "Mostrar el resto",
+      "messages": "{count, plural, one {# mensaje} other {# mensajes}}",
+      "beside": "{count, plural, one {# otra va con ella} other {# otras van con ella}}",
+      "gone": "No se pudo abrir esta conversación. Puede que haya sido eliminada.",
+      "thinking": "Su razonamiento",
+      "steps": "{count, plural, one {# paso} other {# pasos}}",
+      "stepFailed": "falló",
+      "stepCut": "Demasiado largo para mostrarlo entero: el resto está en el archivo comprimido original.",
+      "attachmentAt": "Este archivo estaba en {path}. No se importó.",
+      "attachmentMissing": "De este archivo solo se conserva el nombre."
     },
     "digest": {
       "choose": "Lo que Bragnan lee para aprender de ello",
@@ -7408,7 +7461,7 @@
       },
       "fetch": {
         "title": "Traer la carpeta",
-        "intro": "La carpeta se archiva en el servidor, se envía aquí por SSH y se muestra antes de importar nada.",
+        "intro": "Detén primero el otro asistente, para que sus últimos mensajes estén en su carpeta. Luego la carpeta se comprime en el servidor, se envía aquí por SSH y se previsualiza antes de importar nada. Su propio programa y sus copias de seguridad anteriores se quedan en el servidor.",
         "go": "Traer y ver",
         "running": "Trayendo…",
         "needs": "Muestra primero la huella del servidor y marca que es la misma."
@@ -7427,13 +7480,97 @@
       }
     },
     "statusInfo": {
-      "previewed": "Se ha leído el archivo. No se importa nada hasta que elijas qué conservar.",
-      "running": "Se está copiando lo que elegiste. Puedes salir de esta página.",
+      "previewed": "Se ha leído el archivo comprimido. No se importa nada hasta que elijas qué conservar.",
+      "running": "Lo que elegiste se está importando. Puedes salir de esta página.",
       "done": "Todo lo que elegiste ya está en Bragnan.",
-      "failed": "Un error detuvo la importación antes de terminar.",
+      "failed": "La importación se detuvo antes de terminar. Lo que ya se importó permanece.",
       "cancelled": "Esta importación se canceló: no traerá nada más."
     },
-    "platformInfo": "El asistente del que se importó esta conversación."
+    "platformInfo": "El asistente del que se importó esta conversación.",
+    "cards": {
+      "names": {
+        "memory": "Memoria",
+        "conversations": "Conversaciones",
+        "people": "Personas",
+        "automations": "Automatizaciones",
+        "tasks": "Tareas",
+        "vault": "Bóveda",
+        "skills": "Skills",
+        "files": "Archivos",
+        "behind": "No importado"
+      },
+      "goes": {
+        "memory": "a tus documentos de memoria",
+        "conversations": "a Conversaciones importadas",
+        "people": "a Memoria, Personas",
+        "automations": "en pausa, a Automatizaciones",
+        "tasks": "a Tareas",
+        "vault": "solo lo que marques",
+        "skills": "a Skills, para que las revises",
+        "files": "a Archivos, Imports",
+        "behind": "ver por qué"
+      },
+      "there": {
+        "memory": "en tus documentos de memoria",
+        "conversations": "para leer y buscar más abajo",
+        "people": "en Memoria, Personas",
+        "automations": "en pausa, en Automatizaciones",
+        "tasks": "en Tareas",
+        "vault": "en tu bóveda",
+        "skills": "en Skills, para que las revises",
+        "files": "en Archivos, Imports",
+        "behind": "ver por qué"
+      },
+      "peopleLater": "se encuentran mientras Bragnan lee",
+      "messages": "{count, plural, one {# mensaje} other {# mensajes}}",
+      "background": "{count, plural, one {# hecha solo por el asistente} other {# hechas solo por el asistente}}",
+      "projects": "{count, plural, one {# proyecto} other {# proyectos}}",
+      "short": "Falta algo aquí",
+      "choose": "Importar: {what}"
+    },
+    "steps": {
+      "title": "Importando desde {platform}",
+      "titleFailed": "La importación desde {platform} se detuvo",
+      "titleDone": "Importado desde {platform}",
+      "names": {
+        "memory": "Instrucciones y memoria",
+        "skills": "Skills",
+        "secrets": "Contraseñas y claves",
+        "files": "Archivos",
+        "conversations": "Conversaciones",
+        "projects": "Automatizaciones, proyectos y tareas",
+        "check": "Comprobación"
+      },
+      "checkHint": "Todo se cuenta de nuevo y se compara con el archivo comprimido.",
+      "nothing": "Nada que importar aquí",
+      "of": "{done} de {total}",
+      "stoppedHere": "La importación se detuvo en este paso.",
+      "closable": "Puedes cerrar esta ventana o salir de la página: la importación continúa y puedes volver a ella aquí.",
+      "failed": "Lo que ya se importó está ahí y el archivo comprimido se conserva. Inténtalo de nuevo: la importación sigue desde donde se detuvo y nada se añade dos veces.",
+      "progress": "Progreso de la importación",
+      "show": "Ver los pasos",
+      "see": "Ver el resultado"
+    },
+    "check": {
+      "whole": "Todo lo que contiene el archivo comprimido está aquí",
+      "chosen": "Todo lo que elegiste está aquí",
+      "missing": "Falta algo",
+      "line": "{what}: {there} de {expected}",
+      "what": {
+        "conversations": "Conversaciones",
+        "messages": "Mensajes",
+        "files": "Archivos",
+        "tasks": "Tareas",
+        "automations": "Automatizaciones"
+      },
+      "missingHint": "Sigue en el archivo comprimido: «No importado» dice qué falta y por qué."
+    },
+    "archive": {
+      "title": "El archivo comprimido original, {size}",
+      "hint": "Se conserva cifrado, solo para ti. Elimínalo cuando compruebes que no falta nada.",
+      "download": "Descargar",
+      "confirm": "¿Eliminar el archivo comprimido original? Lo importado se queda, pero lo que no se importó ya no se podrá recuperar de él."
+    }
   },
   "outgoing": {
     "title": "Correo saliente",
@@ -8063,6 +8200,7 @@
       "admin_user_reactivated": "Reactivó una cuenta",
       "agent_import_digest": "Leyó lo importado de otro asistente",
       "agent_import_run": "Importó desde otro asistente",
+      "agent_import_archive_deleted": "Eliminó el archivo comprimido de una importación",
       "app_blocked": "Bloqueó una app",
       "app_draft_installed": "Instaló una app escrita por el asistente",
       "app_draft_submitted": "Envió al registro una app escrita por el asistente",
@@ -10580,6 +10718,7 @@
       "agent_research": "Investigación profunda",
       "agent_run": "Solicitud",
       "agent_import_digest": "Leer una importación",
+      "agent_import_run": "Importando desde otro asistente",
       "apps_publications_check": "Preguntando al catálogo qué decidió",
       "apps_python_runtime": "Preparando Python para aplicaciones",
       "apps_review": "Revisión de seguridad de una aplicación",

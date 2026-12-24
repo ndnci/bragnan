@@ -26,6 +26,11 @@ fn fixture() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/imports/openclaw")
 }
 
+/// The command of the line: the folder, without the assistant's own program and its older copies.
+fn archives(command: &str, folder: &str) -> bool {
+    command.starts_with("tar --exclude='node_modules' ") && command.ends_with(&format!(" -czf - {folder}"))
+}
+
 /// `tar -czf - .openclaw` of the fixture, with a link as a live home folder has.
 fn folder_targz() -> Vec<u8> {
     fn walk(dir: &Path, base: &Path, b: &mut tar::Builder<flate2::write::GzEncoder<Vec<u8>>>) {
@@ -109,7 +114,7 @@ impl ssh::Handler for OldServer {
         self.seen.lock().unwrap().commands.push(command.clone());
         session.channel_success(channel)?;
         // The forced command of the line: only this folder, whatever is asked.
-        if command == "tar -czf - '.openclaw'" {
+        if archives(&command, "'.openclaw'") {
             for chunk in self.folder.chunks(16 * 1024) {
                 session.data(channel, bytes::Bytes::copy_from_slice(chunk))?;
             }
@@ -207,7 +212,8 @@ async fn a_folder_is_fetched_over_ssh_with_a_key_made_for_it_from_the_confirmed_
     assert!(
         r.authorized_key.starts_with("restrict,expiry-time=\"")
             && r.authorized_key
-                .contains(",command=\"tar -czf - '.openclaw'\" ssh-ed25519 ")
+                .contains(&format!(",command=\"{}\" ssh-ed25519 ", r.command))
+            && archives(&r.command, "'.openclaw'")
             && r.authorized_key.ends_with(&r.public_key),
         "{}",
         r.authorized_key
@@ -285,7 +291,11 @@ async fn a_folder_is_fetched_over_ssh_with_a_key_made_for_it_from_the_confirmed_
             .all(|f| !f.path.contains("latest-session")),
         "links are left out"
     );
-    assert_eq!(seen.lock().unwrap().commands, vec!["tar -czf - '.openclaw'"]);
+    let commands = seen.lock().unwrap().commands.clone();
+    assert!(
+        commands.len() == 1 && archives(&commands[0], "'.openclaw'"),
+        "{commands:?}"
+    );
 
     // The key is gone; the import is linked; a second fetch is refused.
     let (version, sealed, status) = key_columns(&w.db, r.id).await;
@@ -388,7 +398,11 @@ async fn what_the_person_types_is_checked_before_a_key_is_made() {
     .await
     .unwrap();
     assert_eq!(r.host, "old.example.com");
-    assert_eq!(r.command, "tar -czf - -C '/srv/agents' '.hermes'");
+    assert!(
+        archives(&r.command, "-C '/srv/agents' '.hermes'"),
+        "{}",
+        r.command
+    );
     let count: i64 = sqlx::query_scalar("SELECT count(*) FROM agent_import_remotes")
         .fetch_one(w.db.system())
         .await

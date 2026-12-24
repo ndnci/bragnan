@@ -4203,13 +4203,14 @@ export type AgentImport = Schemas["AgentImport"];
 export type AgentImportPreview = Schemas["AgentImportPreview"];
 export type AgentImportReport = Schemas["AgentImportReport"];
 export type AgentImportChoice = Schemas["AgentImportChoice"];
+export type AgentImportPart = Schemas["AgentImportPart"];
 export type AgentImportDigestChoice = Schemas["AgentImportDigestChoice"];
 export type AgentImportCost = Schemas["AgentImportCost"];
 export type AgentImportRemote = Schemas["AgentImportRemote"];
 export type NewAgentImportRemote = Schemas["NewAgentImportRemote"];
 export type AgentImportHostKey = Schemas["AgentImportHostKey"];
-export type ImportedConversation = Schemas["ConversationDto"];
-export type ConversationMessage = Schemas["MessageDto"];
+export type ImportedConversation = Schemas["ImportedConversation"];
+export type ImportedMessage = Schemas["ImportedMessage"];
 
 const importsKey = ["agent-imports"] as const;
 
@@ -4217,8 +4218,13 @@ export function useAgentImports() {
   return useQuery({
     queryKey: importsKey,
     queryFn: () => unwrap(api.GET("/api/v1/imports")),
-    // While Bragnan reads an import (ADR-0056), its progress moves.
-    refetchInterval: (q) => (q.state.data?.some((i) => i.digest.status === "running") ? 4000 : false),
+    // While the worker imports (ADR-0135) or Bragnan reads it (ADR-0056), it moves.
+    refetchInterval: (q) =>
+      q.state.data?.some((i) => i.status === "running")
+        ? 1000
+        : q.state.data?.some((i) => i.digest.status === "running")
+          ? 4000
+          : false,
   });
 }
 
@@ -4261,18 +4267,29 @@ export function useUploadAgentImport() {
 export function useRunAgentImport() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (b: { id: string; secrets: AgentImportChoice[]; digest: AgentImportDigestChoice }) =>
+    mutationFn: (b: {
+      id: string;
+      secrets: AgentImportChoice[];
+      digest: AgentImportDigestChoice;
+      skip: AgentImportPart[];
+    }) =>
       unwrap(
         api.POST("/api/v1/imports/{id}/run", {
           params: { path: { id: b.id } },
-          body: { secrets: b.secrets, digest: b.digest },
+          body: { secrets: b.secrets, digest: b.digest, skip: b.skip },
         }),
       ),
-    onSuccess: () => {
-      void qc.invalidateQueries({ queryKey: importsKey });
-      void qc.invalidateQueries({ queryKey: ["imported-conversations"] });
-      void qc.invalidateQueries({ queryKey: skillsKey });
-    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: importsKey }),
+  });
+}
+
+/** Deletes the archive kept of an import; what it brought stays. */
+export function useDeleteAgentImportArchive() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      unwrap(api.DELETE("/api/v1/imports/{id}/archive", { params: { path: { id } } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: importsKey }),
   });
 }
 
@@ -4350,27 +4367,40 @@ export function useCancelAgentImportRemote() {
   });
 }
 
-/** Conversations imported from other agents (read only). */
-export function useImportedConversations() {
-  return useQuery({
-    queryKey: ["imported-conversations"],
-    queryFn: async () =>
-      (await unwrap(api.GET("/api/v1/conversations", { params: { query: { limit: 200 } } }))).filter(
-        (c) => c.imported_from != null,
+/** Those that came from other assistants: the conversations, what ran by itself, or what goes with one. */
+export function useImportedConversations(asked: { search?: string; byItself?: boolean; beside?: string }) {
+  return useInfiniteQuery({
+    queryKey: ["imported-conversations", asked],
+    initialPageParam: undefined as string | undefined,
+    queryFn: ({ pageParam }) =>
+      unwrap(
+        api.GET("/api/v1/imports/conversations", {
+          params: {
+            query: {
+              search: asked.search || undefined,
+              by_itself: asked.byItself ?? false,
+              beside: asked.beside,
+              before: pageParam,
+            },
+          },
+        }),
       ),
+    getNextPageParam: (last) => (last.more ? last.conversations.at(-1)?.id : undefined),
   });
 }
 
-export function useConversationMessages(id: string | null) {
-  return useQuery({
-    queryKey: ["conversation-messages", id],
-    enabled: id !== null,
-    queryFn: () =>
+/** The messages of one of them, from the first. */
+export function useImportedMessages(id: string) {
+  return useInfiniteQuery({
+    queryKey: ["imported-messages", id],
+    initialPageParam: undefined as string | undefined,
+    queryFn: ({ pageParam }) =>
       unwrap(
-        api.GET("/api/v1/conversations/{id}/messages", {
-          params: { path: { id: id ?? "" }, query: { limit: 500 } },
+        api.GET("/api/v1/imports/conversations/{id}/messages", {
+          params: { path: { id }, query: { after: pageParam } },
         }),
       ),
+    getNextPageParam: (last) => (last.more ? last.messages.at(-1)?.id : undefined),
   });
 }
 

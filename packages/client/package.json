@@ -32,6 +32,7 @@
     "./speech": "./src/speech.ts",
     "./providers": "./src/providers.ts",
     "./listening": "./src/listening.ts",
+    "./imports": "./src/imports.ts",
     "./world.json": "./src/world.json"
   },
   "scripts": {

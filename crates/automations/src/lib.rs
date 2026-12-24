@@ -280,6 +280,9 @@ fn str_field(cfg: &Value, key: &str) -> Option<String> {
 }
 
 /// Checks an action's configuration and returns its normalized form.
+/// The longest request an automation makes. Those of other agents are long.
+pub const MAX_PROMPT: usize = 20_000;
+
 fn check_action(errors: &mut Vec<FieldError>, action: Action, cfg: &Value) -> Value {
     let field = |k: &str| format!("action_config.{k}");
     match action {
@@ -287,7 +290,7 @@ fn check_action(errors: &mut Vec<FieldError>, action: Action, cfg: &Value) -> Va
             let prompt = str_field(cfg, "prompt");
             match &prompt {
                 None => errors.push(fe(&field("prompt"), "required")),
-                Some(p) if p.chars().count() > 4000 => errors.push(fe(&field("prompt"), "too_long")),
+                Some(p) if p.chars().count() > MAX_PROMPT => errors.push(fe(&field("prompt"), "too_long")),
                 _ => {}
             }
             json!({ "prompt": prompt })

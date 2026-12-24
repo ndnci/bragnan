@@ -16,6 +16,7 @@ pub mod broker;
 pub mod cards;
 pub mod created;
 pub mod crypto;
+pub mod files;
 pub mod generate;
 pub mod issued;
 pub mod issuers;

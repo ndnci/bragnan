@@ -13,12 +13,14 @@ use serde_json::Value;
 use time::Date;
 use zeroize::Zeroizing;
 
+use super::aside::{self, Left};
 use super::conv::{self, Format};
+use super::stores::{self, Store};
 use super::text;
 use crate::skill_files::{self, Folder};
 
 /// Files copied into Files, at most.
-pub const MAX_COPIED: usize = 10_000;
+pub const MAX_COPIED: usize = 50_000;
 /// Larger text files are not checked for secrets, so not copied.
 const MAX_CHECKED: u64 = 20 * 1024 * 1024;
 /// Files listed by name in a preview (the rest are counted).
@@ -82,9 +84,9 @@ pub struct SkillDir {
 pub struct ConvFile {
     pub path: String,
     pub format: Format,
-    pub conversations: usize,
-    pub messages: usize,
-    /// Each conversation's last time and length in characters, to estimate reading it.
+    pub plan: ConvPlan,
+    /// The last time and the length in characters of each conversation a person took part in, to
+    /// estimate reading it.
     pub sizes: Vec<(Option<time::OffsetDateTime>, usize)>,
 }
 
@@ -123,8 +125,9 @@ impl std::fmt::Debug for Secret {
 #[schema(as = AgentImportNote)]
 pub struct Noted {
     pub path: String,
-    /// `holds_secret`, `subscription_login`, `login_state`, `database`, `session_database`,
-    /// `derived_index`, `too_large`, `too_many_files`, `unreadable`, `skill_invalid`, ….
+    /// `holds_secret`, `subscription_login`, `login_state`, `database`, `damaged`, `derived_index`,
+    /// `installed`, `git_history`, `older_copies`, `logs`, `link`, `too_large`, `too_many_files`,
+    /// `unreadable`, `program`, ….
     pub reason: String,
 }
 
@@ -141,6 +144,8 @@ pub struct Scan {
     pub docs: Vec<Doc>,
     pub skills: Vec<SkillDir>,
     pub conversations: Vec<ConvFile>,
+    /// What it ran by itself, its projects and its tasks.
+    pub kept: Store,
     pub secrets: Vec<Secret>,
     pub logins: Vec<Noted>,
     /// Files to copy into Files, with their sizes.
@@ -168,20 +173,11 @@ pub fn detect(files: &[String]) -> Option<(Platform, String)> {
             }
         }
     };
-    if let Some(root) = find(&at_root("conversations.json")) {
-        return Some((Platform::Chatgpt, root));
-    }
-    if let Some(root) = find(&at_root("openclaw.json")) {
-        return Some((Platform::Openclaw, root));
-    }
     let hermes = |f: &str| {
         at_root("state.db")(f)
             .or_else(|| at_root("memories/MEMORY.md")(f))
             .or_else(|| at_root("memories/USER.md")(f))
     };
-    if let Some(root) = find(&hermes) {
-        return Some((Platform::Hermes, root));
-    }
     let claude = |f: &str| {
         at_root(".credentials.json")(f).or_else(|| {
             // projects/<project>/<session>.jsonl
@@ -191,8 +187,20 @@ pub fn detect(files: &[String]) -> Option<(Platform, String)> {
                 .then(|| parts[..n - 3].iter().map(|p| format!("{p}/")).collect())
         })
     };
-    if let Some(root) = find(&claude) {
-        return Some((Platform::ClaudeCode, root));
+    let chatgpt = |f: &str| at_root("conversations.json")(f).or_else(|| at_root("conversations-000.json")(f));
+    // The one that is the least deep: an assistant's files may hold the export or the folder of another.
+    let marked = [
+        (Platform::Openclaw, find(&at_root("openclaw.json"))),
+        (Platform::Hermes, find(&hermes)),
+        (Platform::ClaudeCode, find(&claude)),
+        (Platform::Chatgpt, find(&chatgpt)),
+    ];
+    if let Some(found) = marked
+        .into_iter()
+        .filter_map(|(platform, root)| Some((platform, root?)))
+        .min_by_key(|(_, root)| root.matches('/').count())
+    {
+        return Some(found);
     }
     // A Claude Code folder with only CLAUDE.md and settings.json.
     if let Some(root) = find(&at_root("settings.json"))
@@ -234,6 +242,7 @@ enum Role {
     /// Claude Code's memory files: one statement, with a `type` in its front matter.
     TypedMemory,
     Conversations(Format),
+    Store(stores::Kind),
     Secrets(SecretsFormat),
     Logins(&'static str),
     Skip(&'static str),
@@ -262,7 +271,33 @@ fn database(rel: &str) -> bool {
     .any(|e| n.ends_with(e))
 }
 
+/// The conversations of a ChatGPT export: one file, or several when there are many.
+fn chatgpt_list(rel: &str) -> bool {
+    rel == "conversations.json"
+        || rel
+            .strip_prefix("conversations-")
+            .and_then(|r| r.strip_suffix(".json"))
+            .is_some_and(|n| !n.is_empty() && n.chars().all(|c| c.is_ascii_digit()))
+}
+
+/// Hermes keeps one more agent in each `profiles/<name>/`, laid out like the first one.
+fn in_profile(rel: &str) -> &str {
+    rel.strip_prefix("profiles/")
+        .and_then(|r| r.split_once('/'))
+        .map_or(rel, |(_, r)| r)
+}
+
+/// An OpenClaw transcript, whatever became of it: kept, compressed, deleted or reset.
+fn transcript(name: &str) -> bool {
+    name.ends_with(".jsonl") || (name.contains(".jsonl") && name.ends_with(".zst"))
+}
+
 fn role(platform: Platform, rel: &str, has_workspace: bool) -> Role {
+    let rel = if platform == Platform::Hermes {
+        in_profile(rel)
+    } else {
+        rel
+    };
     let name = name_of(rel);
     if name == ".env" || name.starts_with(".env.") {
         return Role::Secrets(SecretsFormat::Env);
@@ -285,12 +320,20 @@ fn role(platform: Platform, rel: &str, has_workspace: bool) -> Role {
             {
                 return Role::Secrets(SecretsFormat::Json);
             }
-            if parts.len() == 4 && parts[0] == "agents" && parts[2] == "sessions" && name.ends_with(".jsonl")
-            {
+            if parts.len() >= 4 && parts[0] == "agents" && parts[2] == "sessions" && transcript(name) {
                 return Role::Conversations(Format::OpenclawJsonl);
             }
-            if name.starts_with("openclaw-agent.sqlite") {
-                return Role::Skip("session_database");
+            if name == "openclaw-agent.sqlite" {
+                return Role::Conversations(Format::OpenclawDb);
+            }
+            if name.starts_with("openclaw-agent.sqlite-") {
+                return Role::Consumed;
+            }
+            match rel {
+                "cron/jobs.json" => return Role::Store(stores::Kind::OpenclawJobs),
+                "state/openclaw.sqlite" => return Role::Store(stores::Kind::OpenclawDb),
+                "state/openclaw.sqlite-wal" | "state/openclaw.sqlite-shm" => return Role::Consumed,
+                _ => {}
             }
             if parts.first() == Some(&"memory") && database(rel) {
                 return Role::Skip("derived_index");
@@ -318,6 +361,17 @@ fn role(platform: Platform, rel: &str, has_workspace: bool) -> Role {
             "state.db-wal" | "state.db-shm" => return Role::Consumed,
             "config.yaml" => return Role::Secrets(SecretsFormat::Yaml),
             "auth.json" => return Role::Logins("subscription_login"),
+            "cron/jobs.json" => return Role::Store(stores::Kind::HermesJobs),
+            "projects.db" => return Role::Store(stores::Kind::HermesProjects),
+            r if r == "kanban.db" || (r.starts_with("kanban/boards/") && r.ends_with(".db")) => {
+                return Role::Store(stores::Kind::HermesTasks);
+            }
+            // Read with the database beside it.
+            r if ["kanban", "projects"].iter().any(|n| r.starts_with(n))
+                && (r.ends_with(".db-wal") || r.ends_with(".db-shm")) =>
+            {
+                return Role::Consumed;
+            }
             _ => {}
         },
         Platform::ClaudeCode => {
@@ -343,7 +397,7 @@ fn role(platform: Platform, rel: &str, has_workspace: bool) -> Role {
             }
         }
         Platform::Chatgpt => {
-            if rel == "conversations.json" {
+            if chatgpt_list(rel) {
                 return Role::Conversations(Format::ChatgptJson);
             }
         }
@@ -602,6 +656,38 @@ fn holds_secret(text: &str) -> bool {
     looks_like_secret(&cleaned)
 }
 
+/// What a file of conversations holds, without keeping any of it.
+fn count(format: Format, full: &Path, path: &str) -> Result<ConvFile, String> {
+    let mut out = ConvFile {
+        path: path.to_owned(),
+        format,
+        plan: ConvPlan {
+            path: path.to_owned(),
+            ..ConvPlan::default()
+        },
+        sizes: Vec::new(),
+    };
+    conv::read(format, full, &mut |c| {
+        let plan = &mut out.plan;
+        match c.kind {
+            conv::Kind::Chat => plan.conversations += 1,
+            conv::Kind::Branch => plan.branches += 1,
+            conv::Kind::Helper => plan.helpers += 1,
+            conv::Kind::Automation => plan.automations += 1,
+        }
+        plan.messages += c.messages.len();
+        plan.records += c.records;
+        plan.aside += c.aside;
+        if c.kind.is_of_a_person() {
+            let last = c.messages.iter().filter_map(|m| m.at).max().or(c.started);
+            let chars = c.messages.iter().map(|m| m.text.chars().count() + 40).sum();
+            out.sizes.push((last, chars));
+        }
+        true
+    })?;
+    Ok(out)
+}
+
 /// Reads the unpacked archive in `dir`. `files` are its files' paths, relative to `dir`.
 pub fn scan(dir: &Path, files: &[String]) -> Option<Scan> {
     let (platform, root) = detect(files)?;
@@ -611,12 +697,16 @@ pub fn scan(dir: &Path, files: &[String]) -> Option<Scan> {
         docs: Vec::new(),
         skills: Vec::new(),
         conversations: Vec::new(),
+        kept: Store::default(),
         secrets: Vec::new(),
         logins: Vec::new(),
         copy: Vec::new(),
         not_imported: Vec::new(),
     };
     let mut found: Vec<Found> = Vec::new();
+    let mut kept: Vec<Store> = Vec::new();
+    // Folders that are not the person's, or that hold more than can be copied: named once.
+    let mut left = Left::default();
 
     // Skill folders: every SKILL.md under a `skills/` folder; the files below it belong to it.
     let skill_dirs: Vec<String> = files
@@ -635,6 +725,18 @@ pub fn scan(dir: &Path, files: &[String]) -> Option<Scan> {
 
     for f in files {
         let full = dir.join(f);
+        if let Some(rel) = f.strip_prefix(root.as_str()) {
+            let inside = if platform == Platform::Hermes {
+                in_profile(rel)
+            } else {
+                rel
+            };
+            if let Some((folder, why)) = aside::of(platform, inside) {
+                let before = f.len() - inside.len();
+                left.add(&f[..before + folder.len()], why);
+                continue;
+            }
+        }
         if let Some(d) = skill_of(f) {
             let rel = f[d.len()..].to_owned();
             let size = std::fs::metadata(&full).map(|m| m.len()).unwrap_or(0);
@@ -650,7 +752,23 @@ pub fn scan(dir: &Path, files: &[String]) -> Option<Scan> {
             candidates.push(f.clone());
             continue;
         };
-        match role(platform, rel, has_workspace) {
+        // The database of the agent reads its own cold archives.
+        if let Some((agent, _)) = rel.split_once("/sessions/cold/")
+            && files
+                .iter()
+                .any(|x| *x == format!("{root}{agent}/agent/openclaw-agent.sqlite"))
+        {
+            continue;
+        }
+        let role_of_it = role(platform, rel, has_workspace);
+        // Copied while it was being written: what can be read is imported, and the person is told.
+        if matches!(role_of_it, Role::Conversations(_) | Role::Store(_))
+            && database(rel)
+            && !conv::sqlite::whole(&full)
+        {
+            s.not_imported.push(noted(f, "damaged"));
+        }
+        match role_of_it {
             Role::Instructions | Role::Memory(..) | Role::TypedMemory => {
                 let Some(text) = read_text(&full) else {
                     candidates.push(f.clone());
@@ -681,22 +799,26 @@ pub fn scan(dir: &Path, files: &[String]) -> Option<Scan> {
                     text,
                 });
             }
-            Role::Conversations(format) => match conv::read(format, &full) {
-                Ok(list) if !list.is_empty() => s.conversations.push(ConvFile {
-                    path: f.clone(),
-                    format,
-                    conversations: list.len(),
-                    messages: list.iter().map(|c| c.messages.len()).sum(),
-                    sizes: list
-                        .iter()
-                        .map(|c| {
-                            let last = c.messages.iter().filter_map(|m| m.at).max().or(c.started);
-                            (last, c.messages.iter().map(|m| m.text.chars().count() + 40).sum())
-                        })
-                        .collect(),
-                }),
-                _ => candidates.push(f.clone()),
+            Role::Conversations(format) => match count(format, &full, f) {
+                Ok(c) if c.plan.all() > 0 => s.conversations.push(c),
+                // Nothing was said in it.
+                Ok(_) => {}
+                // Not lost: the person has the file.
+                Err(_) => {
+                    s.not_imported.push(noted(f, "unreadable"));
+                    candidates.push(f.clone());
+                }
             },
+            Role::Store(kind) => {
+                match stores::read(kind, &full) {
+                    Ok(store) => kept.push(store),
+                    Err(_) => s.not_imported.push(noted(f, "unreadable")),
+                }
+                // The file as it was, too: it has what has no place here.
+                if !database(f) {
+                    candidates.push(f.clone());
+                }
+            }
             Role::Secrets(format) => {
                 let before = (found.len(), s.logins.len());
                 let read = read_text(&full).map(|t| secrets_of(&format, f, &t, &mut found, &mut s.logins));
@@ -760,10 +882,15 @@ pub fn scan(dir: &Path, files: &[String]) -> Option<Scan> {
             }
         }
         if s.copy.len() >= MAX_COPIED {
-            s.not_imported.push(noted(&f, "too_many_files"));
+            left.add(f.rsplit_once('/').map_or("", |(d, _)| d), "too_many_files");
             continue;
         }
         s.copy.push((f, size));
+    }
+    s.not_imported.extend(left.into_notes());
+    s.kept = stores::together(kept);
+    for p in &s.kept.programs {
+        s.not_imported.push(noted(p, "program"));
     }
     s.secrets = finish_secrets(found);
     Some(s)
@@ -803,12 +930,50 @@ pub struct SkillPlan {
     pub error: Option<String>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, utoipa::ToSchema)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize, utoipa::ToSchema)]
 #[schema(as = AgentImportConversations)]
+#[serde(default)]
 pub struct ConvPlan {
     pub path: String,
+    /// Conversations with the person.
     pub conversations: usize,
+    /// Those that went another way from a point of another one.
+    pub branches: usize,
+    /// Work the other agent gave to helpers of its own.
+    pub helpers: usize,
+    /// What it ran by itself.
+    pub automations: usize,
     pub messages: usize,
+    /// The records of the other agent they are put together from: a long conversation is several.
+    pub records: usize,
+    /// What is seen and not shown among the messages, and why.
+    pub aside: conv::Aside,
+}
+
+impl ConvPlan {
+    pub fn all(&self) -> usize {
+        self.conversations + self.branches + self.helpers + self.automations
+    }
+}
+
+/// Something the other agent ran by itself. It arrives paused.
+#[derive(Debug, Clone, Serialize, Deserialize, utoipa::ToSchema)]
+#[schema(as = AgentImportAutomation)]
+pub struct AutomationPlan {
+    pub name: String,
+    /// Its rhythm, in the other agent's words.
+    pub rhythm: String,
+    /// It was running there.
+    pub was_on: bool,
+    /// Its rhythm is not kept here: it is started by hand.
+    pub by_hand: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, utoipa::ToSchema)]
+#[schema(as = AgentImportProject)]
+pub struct ProjectPlan {
+    pub name: String,
+    pub tasks: usize,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, utoipa::ToSchema)]
@@ -842,6 +1007,12 @@ pub struct Preview {
     pub memory: Vec<DocPlan>,
     pub skills: Vec<SkillPlan>,
     pub conversations: Vec<ConvPlan>,
+    #[serde(default)]
+    #[schema(required = true)]
+    pub automations: Vec<AutomationPlan>,
+    #[serde(default)]
+    #[schema(required = true)]
+    pub projects: Vec<ProjectPlan>,
     pub secrets: Vec<SecretOffer>,
     /// Subscription logins and login state: never imported.
     pub logins: Vec<Noted>,
@@ -912,13 +1083,25 @@ impl Scan {
                     error: k.folder.as_ref().err().cloned(),
                 })
                 .collect(),
-            conversations: self
-                .conversations
+            conversations: self.conversations.iter().map(|c| c.plan.clone()).collect(),
+            automations: self
+                .kept
+                .automations
                 .iter()
-                .map(|c| ConvPlan {
-                    path: c.path.clone(),
-                    conversations: c.conversations,
-                    messages: c.messages,
+                .map(|a| AutomationPlan {
+                    name: a.name.clone(),
+                    rhythm: a.rhythm.clone(),
+                    was_on: a.was_on,
+                    by_hand: a.when == stores::When::ByHand,
+                })
+                .collect(),
+            projects: self
+                .kept
+                .projects
+                .iter()
+                .map(|p| ProjectPlan {
+                    name: p.name.clone(),
+                    tasks: p.tasks.len(),
                 })
                 .collect(),
             secrets: self
@@ -992,6 +1175,16 @@ mod tests {
                 ".claude/",
             ),
             (paths(&["CLAUDE.md", "settings.json"]), Platform::ClaudeCode, ""),
+            // What a person keeps in the folder of their assistant does not say what it is.
+            (
+                paths(&[
+                    ".hermes/state.db",
+                    ".hermes/workspace/conversations.json",
+                    ".hermes/migration/openclaw.json",
+                ]),
+                Platform::Hermes,
+                ".hermes/",
+            ),
         ];
         for (files, platform, root) in cases {
             assert_eq!(detect(&files), Some((platform, root.to_owned())), "{files:?}");

@@ -56,8 +56,8 @@ pub struct Backend {
 const COLUMNS: &str =
     "b.id, b.kind, b.label, b.config, b.allow_private, b.key_hint, b.is_active, b.last_test_at,
     b.last_test_ok, b.last_test_error,
-    (SELECT count(*) FROM file_versions v WHERE v.backend_id = b.id) AS objects,
-    (SELECT coalesce(sum(v.size), 0)::bigint FROM file_versions v WHERE v.backend_id = b.id) AS bytes,
+    (SELECT s.objects FROM app_stored_on(b.id) s) AS objects,
+    (SELECT s.bytes FROM app_stored_on(b.id) s) AS bytes,
     b.created_at";
 
 #[derive(Debug, Clone, Deserialize, utoipa::ToSchema)]

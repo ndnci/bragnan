@@ -1,0 +1,225 @@
+/** Before an import: what the archive holds, what comes, and what the assistant reads of it. */
+import { useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
+import { useFormatter, useTranslations } from "use-intl";
+import { cardsOfPreview, costOf, IMPORT_PARTS, isPart, priceOf } from "@bragnan/client/imports";
+import type { Schemas } from "@bragnan/sdk";
+import { Button, Card, Label, Note, Row, Title, Toggle } from "../kit";
+import { Pick } from "../Pick";
+import { useTheme } from "../theme";
+import { ImportCards, Tick } from "./Cards";
+
+export type Asked = Schemas["RunAgentImport"];
+type Part = Schemas["AgentImportPart"];
+type Choice = Schemas["AgentImportChoice"];
+
+/** How many of the last conversations are read, unless they say otherwise. */
+const RECENT = 20;
+
+export function Before({
+  item,
+  starting,
+  cancelling,
+  onStart,
+  onCancel,
+}: {
+  item: Schemas["AgentImport"];
+  starting: boolean;
+  cancelling: boolean;
+  onStart: (asked: Asked) => void;
+  onCancel: () => void;
+}) {
+  const t = useTranslations("shared.imports");
+  const theme = useTheme();
+  const format = useFormatter();
+  const p = item.preview;
+  const cards = cardsOfPreview(p);
+  const parts = IMPORT_PARTS.filter((part) => cards.some((c) => c.place === part));
+  const [skip, setSkip] = useState<Part[]>([]);
+  // Everything comes unless they say otherwise, as on the web.
+  const everyKey = () =>
+    Object.fromEntries(p.secrets.map((s): [string, Choice] => [s.id, { id: s.id, as_provider: false }]));
+  const [keys, setKeys] = useState<Record<string, Choice>>(everyKey);
+  const kept = Object.keys(keys).length;
+  const comes = (part: Part) => !skip.includes(part);
+  const total = p.digest.conversations.length;
+  const [documents, setDocuments] = useState(true);
+  const [files, setFiles] = useState(false);
+  const [last, setLast] = useState<"none" | "recent" | "all">("recent");
+  const recent = Math.min(RECENT, total);
+  const digest = {
+    documents: documents && comes("memory"),
+    files: files && comes("files"),
+    conversations: !comes("conversations") || last === "none" ? 0 : last === "all" ? total : recent,
+  };
+  const cost = costOf([
+    digest.documents ? p.digest.documents : null,
+    digest.files ? p.digest.files : null,
+    ...p.digest.conversations.slice(0, digest.conversations),
+  ]);
+  const price = priceOf(cost, item.price);
+  const nothing = kept === 0 && parts.every((part) => !comes(part));
+
+  return (
+    <>
+      <Title>{t("preview.title", { platform: t(`platforms.${item.platform}`) })}</Title>
+      <Note>{t("preview.intro")}</Note>
+      {parts.length > 0 && <Note>{t("preview.choose")}</Note>}
+      {parts.length > 4 && (
+        <Button
+          small
+          kind="plain"
+          label={t(skip.length > 0 ? "preview.all" : "preview.none")}
+          onPress={() => setSkip(skip.length > 0 ? [] : [...parts])}
+        />
+      )}
+      <ImportCards
+        cards={cards}
+        chosen={(place) =>
+          isPart(place)
+            ? comes(place)
+            : place === "vault"
+              ? kept === p.secrets.length || (kept > 0 ? "mixed" : false)
+              : null
+        }
+        onChoose={(place, on) => {
+          if (place === "vault") setKeys(on ? everyKey() : {});
+          else if (isPart(place)) setSkip((s) => (on ? s.filter((x) => x !== place) : [...s, place]));
+        }}
+      />
+
+      {p.secrets.length > 0 && (
+        <Card>
+          <Label>{t("preview.secrets")}</Label>
+          <Note>{t("preview.secretsIntro")}</Note>
+          {p.secrets.map((s) => {
+            const mine = keys[s.id];
+            return (
+              <View key={s.id}>
+                <Row
+                  accessibilityLabel={`${s.name} ${s.masked}`}
+                  accessibilityRole="checkbox"
+                  accessibilityState={{ checked: !!mine }}
+                  onPress={() =>
+                    setKeys(({ [s.id]: was, ...others }) =>
+                      was ? others : { ...others, [s.id]: { id: s.id, as_provider: false } },
+                    )
+                  }
+                >
+                  <View style={styles.fill}>
+                    <Label>{s.name}</Label>
+                    <Note>{s.masked}</Note>
+                  </View>
+                  <Tick on={!!mine} />
+                </Row>
+                {s.provider && mine && (
+                  <Choose
+                    label={t("preview.asProvider", { provider: t(`providers.${s.provider}`) })}
+                    value={mine.as_provider ?? false}
+                    onChange={(as_provider) =>
+                      setKeys((all) => ({ ...all, [s.id]: { id: s.id, as_provider } }))
+                    }
+                  />
+                )}
+              </View>
+            );
+          })}
+        </Card>
+      )}
+
+      <Card>
+        <Label>{t("digest.choose")}</Label>
+        <Note>{t("digest.chooseIntro")}</Note>
+        {comes("memory") && p.digest.documents.pieces > 0 && (
+          <Choose
+            label={t("digest.documents", { count: p.digest.documents.pieces })}
+            value={documents}
+            onChange={setDocuments}
+          />
+        )}
+        {comes("files") && p.digest.files.pieces > 0 && (
+          <Choose
+            label={t("digest.files", { count: p.digest.files.pieces })}
+            value={files}
+            onChange={setFiles}
+          />
+        )}
+        {comes("conversations") && total > 0 && (
+          <View style={{ gap: 6 }}>
+            <Label>{t("digest.conversations")}</Label>
+            <Pick
+              label={t("digest.conversations")}
+              options={[
+                { value: "none", label: t("digest.none") },
+                // The last twenty are all of them when there are no more.
+                ...(recent < total
+                  ? [{ value: "recent", label: `${t("digest.recent")} (${format.number(recent)})` }]
+                  : []),
+                { value: "all", label: t("digest.all", { count: total }) },
+              ]}
+              chosen={[last === "recent" && recent === total ? "all" : last]}
+              onChange={([v]) => setLast(v as typeof last)}
+            />
+          </View>
+        )}
+        <Text accessibilityLiveRegion="polite" style={{ color: theme.text, fontSize: 13, lineHeight: 18 }}>
+          {cost.pieces === 0
+            ? t("digest.nothing")
+            : t("digest.estimate", {
+                tokens: format.number(cost.tokens_in + cost.tokens_out),
+                cost:
+                  item.price && price !== null
+                    ? format.number(price, { style: "currency", currency: item.price.currency })
+                    : "none",
+              })}
+        </Text>
+      </Card>
+
+      <Note>{t("preview.kept")}</Note>
+      {nothing && <Note tone="warn">{t("preview.nothing")}</Note>}
+      <Button
+        label={t("preview.run")}
+        busy={starting}
+        disabled={nothing || cancelling}
+        onPress={() =>
+          onStart({
+            secrets: Object.values(keys),
+            digest,
+            skip: skip.filter((s) => parts.some((x) => x === s)),
+          })
+        }
+      />
+      <Button
+        kind="plain"
+        label={t("preview.cancel")}
+        busy={cancelling}
+        disabled={starting}
+        onPress={onCancel}
+      />
+    </>
+  );
+}
+
+function Choose({
+  label,
+  value,
+  onChange,
+}: {
+  label: string;
+  value: boolean;
+  onChange: (on: boolean) => void;
+}) {
+  return (
+    <View style={styles.choose}>
+      <View style={styles.fill}>
+        <Label>{label}</Label>
+      </View>
+      <Toggle label={label} value={value} onChange={onChange} />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  fill: { flex: 1, gap: 2 },
+  choose: { flexDirection: "row", alignItems: "center", gap: 10, minHeight: 44 },
+});

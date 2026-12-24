@@ -419,5 +419,9 @@
     "composer": "Peça o que quiser aqui. O clipe adiciona fotos e ficheiros, o microfone escreve o que diz, e com o + escolhe a pesquisa aprofundada, o modelo ou o orçamento. Enquanto trabalha, o que está a fazer aparece por cima da esfera.",
     "tabsTitle": "E tudo o resto",
     "tabs": "A sua caixa de entrada, as suas tarefas e os seus ficheiros. O último ícone abre a memória e as definições, onde pode mostrar os nomes destes ícones."
+  },
+  "imports": {
+    "server": "De um servidor (SSH), na aplicação web",
+    "notRead": "Não foi possível ler este ficheiro: não parece o arquivo comprimido de um assistente."
   }
 }

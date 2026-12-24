@@ -1,0 +1,182 @@
+/** Bringing what another assistant knows: an archive of the phone, what comes of it, and how far it is. */
+import { useRef, useState, type ComponentRef } from "react";
+import { Linking, ScrollView, View } from "react-native";
+import { Stack } from "expo-router";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useFormatter, useTranslations } from "use-intl";
+import { ApiError, unwrap, type Schemas } from "@bragnan/sdk";
+import { forget, pickFiles, uploadImport } from "@/attach";
+import { useApi, useApp } from "@/state";
+import { useFailure } from "@/ui/failure";
+import { After } from "@/ui/importing/After";
+import { Before, type Asked } from "@/ui/importing/Before";
+import { Button, Label, Note, Row, Screen, Title } from "@/ui/kit";
+import { SkeletonRows } from "@/ui/Skeleton";
+
+type Item = Schemas["AgentImport"];
+type Part = Schemas["AgentImportPart"];
+
+const NOT_READ = { documents: false, files: false, conversations: 0 };
+
+export default function Import() {
+  const t = useTranslations("shared.imports");
+  const tm = useTranslations("imports");
+  const format = useFormatter();
+  const failure = useFailure();
+  const api = useApi();
+  const { instance, session } = useApp();
+  const qc = useQueryClient();
+  const [shown, setShown] = useState<string>();
+  const [said, setSaid] = useState<string>();
+  /** How much of the archive is sent. */
+  const [sent, setSent] = useState<number>();
+  /** The import that is shown is above the list it is chosen in: choosing one goes up to it. */
+  const screen = useRef<ComponentRef<typeof ScrollView>>(null);
+  const top = useRef(0);
+  const show = (id: string) => {
+    setShown(id);
+    screen.current?.scrollTo({ y: top.current, animated: true });
+  };
+  const key = ["imports", instance?.id];
+  const fail = (e: unknown) =>
+    setSaid(failure(e, e instanceof ApiError && e.status === 422 ? tm("notRead") : undefined));
+  const refresh = () => qc.invalidateQueries({ queryKey: key });
+
+  const all = useQuery({
+    queryKey: key,
+    queryFn: () => unwrap(api.GET("/api/v1/imports")),
+    refetchInterval: ({ state: { data } }) =>
+      data?.some((i) => i.status === "running")
+        ? 1500
+        : data?.some((i) => i.digest.status === "running")
+          ? 5000
+          : false,
+  });
+  const upload = useMutation({
+    mutationFn: async () => {
+      const picked = await pickFiles(false);
+      const file = picked[0];
+      if (!file || !session) return null;
+      setSent(0);
+      try {
+        return await uploadImport(session, file, setSent);
+      } finally {
+        forget(picked);
+      }
+    },
+    onMutate: () => setSaid(undefined),
+    onSuccess: (item) => {
+      if (item) show(item.id);
+      return refresh();
+    },
+    onError: fail,
+    onSettled: () => setSent(undefined),
+  });
+  const run = useMutation({
+    mutationFn: ({ id, asked }: { id: string; asked: Asked }) =>
+      unwrap(api.POST("/api/v1/imports/{id}/run", { params: { path: { id } }, body: asked })),
+    onMutate: () => setSaid(undefined),
+    onSuccess: refresh,
+    onError: fail,
+  });
+  const cancel = useMutation({
+    mutationFn: (id: string) => unwrap(api.DELETE("/api/v1/imports/{id}", { params: { path: { id } } })),
+    onSuccess: refresh,
+    onError: fail,
+  });
+
+  const items = all.data ?? [];
+  const now = items.find((i) => i.id === shown) ?? items[0];
+  const again = (item: Item) =>
+    run.mutate({
+      id: item.id,
+      asked: {
+        secrets: item.asked?.secrets ?? [],
+        digest: item.asked?.digest ?? NOT_READ,
+        skip: item.asked?.skip ?? [],
+      },
+    });
+  /** One of the things left aside. A reading that was stopped stays so. */
+  const also = (item: Item, part: Part) =>
+    run.mutate({
+      id: item.id,
+      asked: {
+        secrets: item.asked?.secrets ?? [],
+        digest: item.digest.status === "cancelled" ? NOT_READ : (item.asked?.digest ?? NOT_READ),
+        skip: (item.report?.left_out ?? []).map((l) => l.part).filter((p) => p !== part),
+      },
+    });
+
+  return (
+    <Screen scroller={screen}>
+      <Stack.Screen options={{ title: t("title") }} />
+      <Note>{t("intro")}</Note>
+      <Note>{t("sources")}</Note>
+      <Button label={t("choose")} busy={upload.isPending} onPress={() => upload.mutate()} />
+      {sent !== undefined && (
+        <Note>
+          {sent < 1
+            ? `${t("uploading")} · ${format.number(sent, { style: "percent", maximumFractionDigits: 0 })}`
+            : t("reading")}
+        </Note>
+      )}
+      <Button
+        kind="plain"
+        label={tm("server")}
+        onPress={() => void Linking.openURL(`${instance?.url}/account/import/ssh`).catch(() => undefined)}
+      />
+      {said && <Note tone="danger">{said}</Note>}
+      {all.isLoading && <SkeletonRows />}
+
+      {now && now.status !== "cancelled" && (
+        <View style={{ gap: 12 }} onLayout={(e) => (top.current = e.nativeEvent.layout.y)}>
+          {now?.status === "previewed" && (
+            <Before
+              key={now.id}
+              item={now}
+              starting={run.isPending}
+              cancelling={cancel.isPending}
+              onStart={(asked) => run.mutate({ id: now.id, asked })}
+              onCancel={() => cancel.mutate(now.id)}
+            />
+          )}
+          {now && ["running", "failed", "done"].includes(now.status) && (
+            <After
+              item={now}
+              starting={run.isPending}
+              onRetry={() => again(now)}
+              onAlso={(part) => also(now, part)}
+            />
+          )}
+        </View>
+      )}
+
+      {items.length > 1 && (
+        <>
+          <Title>{t("history")}</Title>
+          {items.map((i) => {
+            const name = t(`platforms.${i.platform}`);
+            const when = format.dateTime(new Date(i.created_at), { dateStyle: "medium", timeStyle: "short" });
+            const state = t(`status.${i.status}`);
+            const other = i.id !== now?.id && i.status !== "cancelled";
+            return (
+              <Row
+                key={i.id}
+                accessibilityLabel={[name, state, when].join(", ")}
+                onPress={other ? () => show(i.id) : undefined}
+              >
+                <View style={{ flex: 1, gap: 2 }}>
+                  <Label>{name}</Label>
+                  <Note>{when}</Note>
+                </View>
+                <Note tone={i.status === "done" ? "ok" : i.status === "failed" ? "danger" : undefined}>
+                  {state}
+                </Note>
+              </Row>
+            );
+          })}
+        </>
+      )}
+    </Screen>
+  );
+}
