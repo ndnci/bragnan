@@ -35,13 +35,17 @@
     "shortcutMissing": "Systemet ditt lar ikke programmer ha en hurtigtast. I systemets egne innstillinger kan du gi Bragnan en.",
     "version": "Versjon {version}",
     "newer": "Versjon {version} av denne appen er klar.",
-    "update": "Se hvordan du oppdaterer"
+    "updateNow": "Oppdater nå",
+    "updateHelp": "Appen henter den fra prosjektets utgivelser, sjekker at prosjektet har signert den, og starter deretter på nytt. Systemet ditt kan be om passordet ditt.",
+    "updating": "Oppdaterer. Appen starter på nytt av seg selv.",
+    "update": "Last ned selv"
   },
   "tray": {
     "open": "Åpne Bragnan",
     "talk": "Snakk med Bragnan",
     "unread": "Uleste varsler: {count}",
     "settings": "Tilkoblinger og alternativer…",
+    "update": "Oppdater til versjon {version}…",
     "quit": "Avslutt Bragnan"
   },
   "notes": {
@@ -64,6 +68,11 @@
     "other_kind": "Denne koden er for en annen type enhet. Velg «Datamaskin» i Min Bragnan, Enheter.",
     "browser": "Nettleseren din kunne ikke åpnes. Åpne denne adressen selv:",
     "signed_out": "Denne Bragnan avsluttet økten til denne datamaskinen. Koble den til igjen.",
-    "unknown": "Noe gikk galt. Prøv igjen."
+    "unknown": "Noe gikk galt. Prøv igjen.",
+    "update": "Oppdateringen kunne ikke installeres. Ingenting ble endret. Du kan laste den ned selv.",
+    "update_unreachable": "Siden med prosjektets utgivelser svarer ikke. Sjekk tilkoblingen, og prøv igjen.",
+    "update_not_yet": "Denne versjonen er fortsatt under publisering. Prøv igjen om en time.",
+    "update_not_ours": "Denne filen er ikke signert av prosjektet. Den ble ikke installert.",
+    "update_declined": "Ingenting ble installert: systemet ditt fikk ikke samtykket ditt."
   }
 }

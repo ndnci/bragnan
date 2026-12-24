@@ -35,13 +35,17 @@
     "shortcutMissing": "Sisteminiz proqramlara klaviatura qısayolu verməyə icazə vermir. Sistemin öz parametrlərində Bragnan üçün qısayol təyin edə bilərsiniz.",
     "version": "Versiya {version}",
     "newer": "Bu tətbiqin {version} versiyası çıxıb.",
-    "update": "Necə yeniləmək olar"
+    "updateNow": "İndi yeniləyin",
+    "updateHelp": "Tətbiq yeniləməni layihənin buraxılışlarından götürür, layihənin onu imzaladığını yoxlayır, sonra yenidən başlayır. Sisteminiz şifrənizi soruşa bilər.",
+    "updating": "Yenilənir. Tətbiq öz-özünə yenidən başlayacaq.",
+    "update": "Özüm yükləyim"
   },
   "tray": {
     "open": "Bragnanı aç",
     "talk": "Bragnan ilə danış",
     "unread": "Oxunmamış bildirişlər: {count}",
     "settings": "Qoşulmalar və seçimlər…",
+    "update": "{version} versiyasına yenilə…",
     "quit": "Bragnanı bağla"
   },
   "notes": {
@@ -64,6 +68,11 @@
     "other_kind": "Bu kod başqa bir cihaz növü üçündür. Mənim Bragnan, Cihazlar bölməsində “Kompüter” seçin.",
     "browser": "Brauzeriniz açıla bilmədi. Bu ünvanı özünüz açın:",
     "signed_out": "Bu Bragnan bu kompüterin sessiyasını bağladı. Onu yenidən qoşun.",
-    "unknown": "Nəsə səhv getdi. Yenidən cəhd edin."
+    "unknown": "Nəsə səhv getdi. Yenidən cəhd edin.",
+    "update": "Yeniləmə quraşdırıla bilmədi. Heç nə dəyişmədi. Özünüz yükləyə bilərsiniz.",
+    "update_unreachable": "Layihənin buraxılışlar səhifəsi cavab vermir. Bağlantınızı yoxlayın, sonra yenidən cəhd edin.",
+    "update_not_yet": "Bu versiya hələ dərc olunur. Bir saat sonra yenidən cəhd edin.",
+    "update_not_ours": "Bu fayl layihə tərəfindən imzalanmayıb. Quraşdırılmadı.",
+    "update_declined": "Heç nə quraşdırılmadı: sistem razılığınızı ala bilmədi."
   }
 }

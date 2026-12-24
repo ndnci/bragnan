@@ -35,13 +35,17 @@
     "shortcutMissing": "您的系统不允许程序使用快捷键。您可以在系统自己的设置中为 Bragnan 指定一个。",
     "version": "版本 {version}",
     "newer": "此应用的 {version} 版本已发布。",
-    "update": "查看如何更新"
+    "updateNow": "立即更新",
+    "updateHelp": "应用从项目发布的版本中获取更新，确认有项目的签名，然后重新启动。系统可能会要求您输入密码。",
+    "updating": "正在更新。应用将自动重新启动。",
+    "update": "自行下载"
   },
   "tray": {
     "open": "打开 Bragnan",
     "talk": "与 Bragnan 对话",
     "unread": "未读通知：{count}",
     "settings": "连接和选项…",
+    "update": "更新到版本 {version}…",
     "quit": "退出 Bragnan"
   },
   "notes": {
@@ -64,6 +68,11 @@
     "other_kind": "此代码适用于另一种设备。在“我的 Bragnan”的“设备”中，选择“电脑”。",
     "browser": "无法打开您的浏览器。请自行打开此地址：",
     "signed_out": "此Bragnan已关闭此电脑的会话。请重新连接。",
-    "unknown": "出了点问题。请重试。"
+    "unknown": "出了点问题。请重试。",
+    "update": "无法安装更新。未发生任何更改。您可以自行下载。",
+    "update_unreachable": "项目的版本发布页面没有响应。请检查您的网络连接，然后重试。",
+    "update_not_yet": "此版本仍在发布中。请一小时后重试。",
+    "update_not_ours": "此文件没有项目的签名，因此未安装。",
+    "update_declined": "未安装任何内容：系统未获得您的同意。"
   }
 }

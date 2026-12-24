@@ -35,13 +35,17 @@
     "shortcutMissing": "Dit system lader ikke programmer have en tastaturgenvej. I systemets egne indstillinger kan du give Bragnan en.",
     "version": "Version {version}",
     "newer": "Version {version} af denne app er klar.",
-    "update": "Se, hvordan du opdaterer"
+    "updateNow": "Opdater nu",
+    "updateHelp": "Appen henter den fra projektets udgivelser, kontrollerer, at projektet har signeret den, og starter derefter igen. Dit system kan bede om din adgangskode.",
+    "updating": "Opdaterer. Appen starter selv igen.",
+    "update": "Download den selv"
   },
   "tray": {
     "open": "Åbn Bragnan",
     "talk": "Tal med Bragnan",
     "unread": "Ulæste notifikationer: {count}",
     "settings": "Forbindelser og indstillinger…",
+    "update": "Opdater til version {version}…",
     "quit": "Afslut Bragnan"
   },
   "notes": {
@@ -64,6 +68,11 @@
     "other_kind": "Denne kode er til en anden type enhed. Vælg “Computer” i Min Bragnan, Enheder.",
     "browser": "Din browser kunne ikke åbnes. Åbn denne adresse selv:",
     "signed_out": "Denne Bragnan lukkede sessionen for denne computer. Forbind den igen.",
-    "unknown": "Noget gik galt. Prøv igen."
+    "unknown": "Noget gik galt. Prøv igen.",
+    "update": "Opdateringen kunne ikke installeres. Intet er ændret. Du kan downloade den selv.",
+    "update_unreachable": "Siden med projektets udgivelser svarer ikke. Tjek din forbindelse, og prøv igen.",
+    "update_not_yet": "Denne version er stadig ved at blive udgivet. Prøv igen om en time.",
+    "update_not_ours": "Denne fil er ikke signeret af projektet. Den blev ikke installeret.",
+    "update_declined": "Intet blev installeret: dit system fik ikke din godkendelse."
   }
 }

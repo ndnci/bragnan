@@ -35,13 +35,17 @@
     "shortcutMissing": "Tu sistema no permite que los programas tengan un atajo de teclado. En su propia configuración puedes asignar uno a Bragnan.",
     "version": "Versión {version}",
     "newer": "La versión {version} de esta app ya está disponible.",
-    "update": "Ver cómo actualizar"
+    "updateNow": "Actualizar ahora",
+    "updateHelp": "La app la toma de las versiones publicadas por el proyecto, comprueba que el proyecto la ha firmado y se reinicia. Puede que tu sistema te pida la contraseña.",
+    "updating": "Actualizando. La app se reinicia sola.",
+    "update": "Descargarla manualmente"
   },
   "tray": {
     "open": "Abrir Bragnan",
     "talk": "Hablar con Bragnan",
     "unread": "Notificaciones no leídas: {count}",
     "settings": "Conexiones y opciones…",
+    "update": "Actualizar a la versión {version}…",
     "quit": "Salir de Bragnan"
   },
   "notes": {
@@ -64,6 +68,11 @@
     "other_kind": "Este código es para otro tipo de dispositivo. En Mi Bragnan, Dispositivos, elige «Ordenador».",
     "browser": "No se pudo abrir tu navegador. Abre esta dirección tú mismo:",
     "signed_out": "Este Bragnan ha cerrado la sesión de este ordenador. Conéctalo de nuevo.",
-    "unknown": "Algo ha salido mal. Inténtalo de nuevo."
+    "unknown": "Algo ha ido mal. Vuelve a intentarlo.",
+    "update": "No se pudo instalar la actualización. No ha cambiado nada. Puedes descargarla manualmente.",
+    "update_unreachable": "La página de versiones del proyecto no responde. Comprueba tu conexión y vuelve a intentarlo.",
+    "update_not_yet": "Esta versión aún se está publicando. Vuelve a intentarlo dentro de una hora.",
+    "update_not_ours": "Este archivo no está firmado por el proyecto. No se instaló.",
+    "update_declined": "No se instaló nada: tu sistema no obtuvo tu permiso."
   }
 }

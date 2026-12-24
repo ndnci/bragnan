@@ -35,13 +35,17 @@
     "shortcutMissing": "Järjestelmäsi ei anna ohjelmille pikanäppäintä. Voit antaa Bragnanille sellaisen järjestelmän omissa asetuksissa.",
     "version": "Versio {version}",
     "newer": "Tämän sovelluksen versio {version} on julkaistu.",
-    "update": "Katso, miten päivität"
+    "updateNow": "Päivitä nyt",
+    "updateHelp": "Sovellus hakee päivityksen projektin julkaisuista, tarkistaa, että projekti on allekirjoittanut sen, ja käynnistyy sitten uudelleen. Järjestelmäsi saattaa pyytää salasanaasi.",
+    "updating": "Päivitetään. Sovellus käynnistyy uudelleen itsestään.",
+    "update": "Lataan sen itse"
   },
   "tray": {
     "open": "Avaa Bragnan",
     "talk": "Puhu Bragnanin kanssa",
     "unread": "Lukemattomat ilmoitukset: {count}",
     "settings": "Yhteydet ja asetukset…",
+    "update": "Päivitä versioon {version}…",
     "quit": "Lopeta Bragnan"
   },
   "notes": {
@@ -64,6 +68,11 @@
     "other_kind": "Tämä koodi on toisenlaiselle laitteelle. Valitse kohdassa Oma Bragnan, Laitteet ”Tietokone”.",
     "browser": "Selaintasi ei voitu avata. Avaa tämä osoite itse:",
     "signed_out": "Tämä Bragnan sulki tämän tietokoneen istunnon. Yhdistä se uudelleen.",
-    "unknown": "Jotain meni pieleen. Yritä uudelleen."
+    "unknown": "Jotain meni pieleen. Yritä uudelleen.",
+    "update": "Päivitystä ei voitu asentaa. Mikään ei muuttunut. Voit ladata sen itse.",
+    "update_unreachable": "Projektin julkaisusivu ei vastaa. Tarkista yhteytesi ja yritä uudelleen.",
+    "update_not_yet": "Tätä versiota julkaistaan parhaillaan. Yritä uudelleen tunnin kuluttua.",
+    "update_not_ours": "Projekti ei ole allekirjoittanut tätä tiedostoa. Sitä ei asennettu.",
+    "update_declined": "Mitään ei asennettu: järjestelmäsi ei saanut suostumustasi."
   }
 }

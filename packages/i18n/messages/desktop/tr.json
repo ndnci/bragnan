@@ -35,13 +35,17 @@
     "shortcutMissing": "Sisteminiz programların klavye kısayolu olmasına izin vermiyor. Sistemin kendi ayarlarından Bragnan'a bir kısayol verebilirsiniz.",
     "version": "Sürüm {version}",
     "newer": "Bu uygulamanın {version} sürümü çıktı.",
-    "update": "Nasıl güncellenir"
+    "updateNow": "Şimdi güncelle",
+    "updateHelp": "Uygulama güncellemeyi projenin yayınladığı sürümlerden alır, projenin onu imzaladığını kontrol eder ve yeniden başlar. Sisteminiz parolanızı isteyebilir.",
+    "updating": "Güncelleniyor. Uygulama kendiliğinden yeniden başlar.",
+    "update": "Kendim indir"
   },
   "tray": {
     "open": "Bragnan'ı aç",
     "talk": "Bragnan ile konuş",
     "unread": "Okunmamış bildirimler: {count}",
     "settings": "Bağlantılar ve seçenekler…",
+    "update": "{version} sürümüne güncelle…",
     "quit": "Bragnan'dan çık"
   },
   "notes": {
@@ -64,6 +68,11 @@
     "other_kind": "Bu kod başka türde bir cihaz için. Bragnan'ım, Cihazlar bölümünde “Bilgisayar” seçeneğini seçin.",
     "browser": "Tarayıcınız açılamadı. Bu adresi kendiniz açın:",
     "signed_out": "Bu Bragnan, bu bilgisayarın oturumunu kapattı. Tekrar bağlayın.",
-    "unknown": "Bir şeyler ters gitti. Tekrar deneyin."
+    "unknown": "Bir şeyler ters gitti. Tekrar deneyin.",
+    "update": "Güncelleme yüklenemedi. Hiçbir şey değişmedi. Kendiniz indirebilirsiniz.",
+    "update_unreachable": "Projenin sürümler sayfası yanıt vermiyor. Bağlantınızı kontrol edin, ardından tekrar deneyin.",
+    "update_not_yet": "Bu sürüm hâlâ yayınlanıyor. Bir saat sonra tekrar deneyin.",
+    "update_not_ours": "Bu dosya proje tarafından imzalanmamış. Yüklenmedi.",
+    "update_declined": "Hiçbir şey yüklenmedi: sisteminiz onayınızı almadı."
   }
 }

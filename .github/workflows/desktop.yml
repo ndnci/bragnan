@@ -33,7 +33,7 @@ jobs:
           # The oldest Ubuntu with the libraries: the program then starts on the later ones too.
           - { name: Linux, runner: ubuntu-22.04, bundles: "appimage,deb,rpm", files: 3 }
           - { name: Windows, runner: windows-2025, bundles: nsis, files: 1 }
-          - { name: macOS, runner: macos-15, bundles: "app,dmg", target: universal-apple-darwin, files: 1 }
+          - { name: macOS, runner: macos-15, bundles: "app,dmg", target: universal-apple-darwin, files: 2 }
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     defaults:
@@ -91,6 +91,11 @@ jobs:
           one 'rpm/Bragnan-*.rpm' bragnan-desktop-linux.rpm
           one 'nsis/Bragnan_*-setup.exe' bragnan-desktop-windows-setup.exe
           one 'dmg/Bragnan_*.dmg' bragnan-desktop-macos.dmg
+          # What an app that is installed takes to replace itself. Without the files that macOS adds beside each one.
+          if [ "$RUNNER_OS" = macOS ]; then
+            COPYFILE_DISABLE=1 tar -czf "$out/bragnan-desktop-macos.app.tar.gz" \
+              -C "$GITHUB_WORKSPACE/target/desktop/${{ matrix.target }}/release/bundle/macos" Bragnan.app
+          fi
           [ "$(find "$out" -type f | wc -l)" -eq ${{ matrix.files }} ] || { ls -l "$out"; exit 1; }
           ls -l "$out"
       - name: The AppImage starts, and stays
