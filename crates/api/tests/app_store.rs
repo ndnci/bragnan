@@ -1245,6 +1245,13 @@ async fn people_are_told_once_of_a_new_version_and_a_silent_catalog_is_left_alon
     )
     .await;
     assert_eq!(s, StatusCode::NO_CONTENT, "{v}");
+    let unread: i64 = sqlx::query_scalar(
+        "SELECT count(*) FROM notifications WHERE kind = 'apps.new_version' AND read_at IS NULL",
+    )
+    .fetch_one(i.db.system())
+    .await
+    .unwrap();
+    assert_eq!(unread, 0, "Ada has it: nothing is left to say");
     assert_eq!(look().await.unwrap(), 1);
     assert_eq!(told().await[1].0, "bob@example.test");
 

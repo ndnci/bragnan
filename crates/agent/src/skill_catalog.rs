@@ -273,6 +273,8 @@ pub async fn install(db: &Db, scope: Scope, cat: Catalog<'_>, id: &str) -> Resul
         },
     )
     .await?;
+    // They have the version they were told about.
+    bragnan_notify::follow::settled(&mut tx, &format!("apps.new_version:{}", pkg.manifest.id)).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(skill)
 }

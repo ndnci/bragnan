@@ -576,10 +576,16 @@ pub async fn switch_version(
         json!({"from": old.version, "to": new.version}),
     )
     .await?;
+    new_version_taken(&mut tx, app_id).await?;
     migrate(db, &new, data).await?;
     let out = install_of(&mut tx, app_id).await?.ok_or_else(Error::not_found)?;
     tx.commit().await.map_err(db_err)?;
     Ok(out)
+}
+
+/// They have the version they were told about: that notification has nothing left to say.
+async fn new_version_taken(tx: &mut Tx, app_id: &str) -> Result<(), Error> {
+    bragnan_notify::follow::settled(tx, &format!("apps.new_version:{app_id}")).await
 }
 
 /// Puts `new` in the place of `old`, the same app under its former name: its settings, its secrets
@@ -647,6 +653,7 @@ async fn rename(
         json!({"from": old.version, "to": new.version, "replaces": old.app_id}),
     )
     .await?;
+    new_version_taken(&mut tx, &new.app_id).await?;
     let out = install_of(&mut tx, &new.app_id)
         .await?
         .ok_or_else(Error::not_found)?;

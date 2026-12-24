@@ -31,6 +31,7 @@ export function subjectOf(route: Route): Subject | null {
       if (route.app) return { kind: "app", id: route.app };
       return route.draft ? { kind: "app_draft", id: route.draft } : null;
     case "skills":
+      if (route.view === "catalog" && route.entry) return { kind: "catalog_skill", id: route.entry };
       return route.skill ? { kind: "skill", id: route.skill } : null;
     case "health":
       return { kind: "health" };
