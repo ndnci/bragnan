@@ -104,7 +104,10 @@ function sounds(said: Float32Array): string {
   while (recognizer.isReady(s)) recognizer.decode(s);
   const { tokens } = recognizer.getResult(s);
   s.free();
-  return tokens.map((t) => t.trim()).filter(Boolean).join(" ");
+  return tokens
+    .map((t) => t.trim())
+    .filter(Boolean)
+    .join(" ");
 }
 
 function lookFor(lines: string[], sensitivity: Sensitivity) {
@@ -163,7 +166,7 @@ function obey(order: Order) {
   if (order.kind === "open") {
     rate = order.rate;
     order.port.onmessage = (e: MessageEvent<Float32Array>) => guarded(() => hear(e.data));
-    load().then(() => tell({ kind: "ready" }), failed);
+    load().then(() => tell({ kind: "ready", model: engine.model.id }), failed);
     return;
   }
   mode = order.kind;

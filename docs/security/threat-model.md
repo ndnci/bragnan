@@ -921,6 +921,9 @@ address was checked by nobody. Install this part only if you need it.
 - The engine and its model are files of the instance, checked against their SHA-256 when the web
   app is built. The sounds of a phrase are given to it as text with a syntax of its own: the page
   and the server refuse the characters that would give it an order.
+- In the phone app, the sound goes to a page of the paired instance that the app opens for this, which may load nothing but
+  the engine. It stops with the app off the screen. An instance somebody took over could serve another page and listen while
+  the app is on the screen, as it could with the web app: the phone shows that the microphone is open.
 - In the app for computers, the page listens in a hidden window, and the icon by the clock says so and pauses it. The page
   says four words to the app and nothing else, with a secret its frames do not have (`apps/desktop/src-tauri/src/phrase.rs`).
 

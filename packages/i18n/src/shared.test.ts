@@ -27,6 +27,7 @@ interface Web {
   hologram: { label: string };
   cards: Texts;
   answer: Texts & { copy: Texts };
+  wake: Texts & { state: Texts };
   demo: Texts;
   errors: { demo: string };
   corrections: { proposals: Texts };
@@ -110,6 +111,13 @@ function shared() {
           voice: {
             ...only(web.voice, "conversation conversationHint conversationNeeds provider"),
             ...only(web.voice.modes, "localHint providerHint providerMissing"),
+          },
+          wake: {
+            ...only(
+              web.wake,
+              "title intro quoted choose another forget forgetConfirm onDevice privacy notAllowed settings pause resume tryAgain sensitivity setup",
+            ),
+            state: only(web.wake.state, "starting watching resting paused trouble"),
           },
           imports: {
             ...only(

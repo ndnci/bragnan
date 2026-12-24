@@ -164,6 +164,11 @@ The app follows the person's voice setting:
 The microphone of the message box dictates. **Talk with Bragnan**, or a touch on the sphere, starts a conversation:
 a silence sends what was said, and the answer is read aloud.
 
+**Your phrase** ([voice.md](voice.md#a-phrase-that-wakes-bragnan)) works here too: choose it, or turn it on for this phone,
+in **Settings**. The phone listens while the app is on its screen, and stops when it goes behind or the phone locks. The
+home screen shows it and pauses it. The app opens a page of your instance, `/wake/phone.html`, which nobody sees: a proxy in
+front of the instance has to let it through.
+
 Recordings are deleted from the phone after sending. The instance does not store them
 ([voice.md](voice.md)).
 

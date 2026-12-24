@@ -32,6 +32,15 @@ export async function proxy(request: NextRequest) {
     );
     return response;
   }
+  // The page of the phone app that listens for it: its script, that worker, and nothing else.
+  if (request.nextUrl.pathname === "/wake/phone.html") {
+    const response = NextResponse.next();
+    response.headers.set(
+      "content-security-policy",
+      "default-src 'none'; script-src 'self'; worker-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+    );
+    return response;
+  }
   const nonce = btoa(crypto.randomUUID());
   const dev = process.env.NODE_ENV === "development";
   const csp = [

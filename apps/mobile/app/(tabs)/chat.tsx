@@ -75,6 +75,8 @@ import { useTheme } from "@/ui/theme";
 import { useToolName } from "@/ui/toolName";
 import { useVoice } from "@/voice";
 import { Text, TextInput } from "@/ui/Text";
+import { WakeChip } from "@/ui/wake/WakeChip";
+import { setWake, useWake } from "@/wake";
 
 interface Turn {
   runId: string;
@@ -395,8 +397,11 @@ export default function Chat() {
   };
   const voice = useVoice(mode, settings.data?.system_told ?? false, session, heard);
   const speaking = useSpeaking();
-  const talk = (conversation: boolean) => {
+  /** It began with the phrase: one request and its answer, then this phone listens for the phrase again. */
+  const once = useRef(false);
+  const talk = (conversation: boolean, byPhrase = false) => {
     handsFree.current = conversation;
+    once.current = byPhrase;
     Keyboard.dismiss();
     voice.start({ pauses: conversation });
   };
@@ -411,9 +416,20 @@ export default function Chat() {
         rate: s.rate ?? 1,
       });
       // It goes on until the person says nothing, stops it, or leaves.
-      if (whole && inFrontNow.current && voice.able && (handsFree.current || s.conversation)) talk(true);
+      const goOn = (handsFree.current && !once.current) || s.conversation;
+      if (whole && inFrontNow.current && voice.able && goOn) talk(true);
       else handsFree.current = false;
     };
+  });
+  const wake = useWake();
+  const talking = voice.phase !== "idle" || voice.toRead !== null;
+  useEffect(() => setWake({ talking }), [talking]);
+  const answered = useRef(wake.heard);
+  useEffect(() => {
+    if (answered.current === wake.heard) return;
+    answered.current = wake.heard;
+    if (voice.able) talk(true, true);
+    else setError(t("voiceFailed"));
   });
   const inFrontNow = useRef(inFront);
   useEffect(() => {
@@ -438,7 +454,9 @@ export default function Chat() {
           ? "success"
           : me.isError
             ? "offline"
-            : "idle";
+            : wake.state === "watching"
+              ? "watching"
+              : "idle";
   const wished = me.data?.user.preferences?.hologram ?? true;
   /** The room over the composer: what the sphere and the words share. */
   const [room, setRoom] = useState(0);
@@ -679,6 +697,7 @@ export default function Chat() {
           <View style={styles.ways}>
             <RequestPill cards={cards} current={current} onOpen={(c) => void openCard(c)} onNew={leave} />
             {turns.length > 0 && <Button small kind="plain" label={t("newTopic")} onPress={leave} />}
+            <WakeChip />
             {!secret && (
               <PrivateStart
                 onStart={(how) => {

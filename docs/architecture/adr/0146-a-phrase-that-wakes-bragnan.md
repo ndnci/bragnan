@@ -51,6 +51,12 @@ Bragnan". A microphone that stays open is a matter of trust before it is one of 
   slow down, only the timers do). It opens hidden with the computer when the phrase was turned on, comes to the front when it
   hears it, and the icon by the clock pauses it. A second engine in Rust would be lighter in memory, for the same model to
   carry, learn and keep up to date twice.
+- **The phone app listens while it is on the screen**, and never behind it: both systems keep that for calls and music. It
+  runs the same engine, in a page of the instance that it opens and never shows (`/wake/phone.html`), because the JavaScript
+  of the app cannot run WebAssembly. The app opens the microphone itself and gives the sound to that page, so it also works
+  with an instance without HTTPS. A native engine would add about 20 MB to the app for each kind of processor, and a second
+  copy of the model. The instance that serves the page is the one the phone was paired with: it hears what the web app of the
+  same instance would.
 - It uses about 4 % of one core of a laptop while it listens.
 - Someone else who says the phrase wakes it too: it knows a phrase, not a voice. What is sensitive still asks.
 - In languages far from English, some phrases are never recognized: the trial says so before anything is kept.

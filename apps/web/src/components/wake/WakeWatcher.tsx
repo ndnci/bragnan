@@ -5,7 +5,8 @@ import { useMe, useWakePhrase } from "@/lib/api";
 import { tellDesktop } from "@/lib/desktopApp";
 import { canMeterRecognition, MicrophoneError } from "@/lib/microphone";
 import { useUi } from "@/lib/store";
-import { choose, nextTry, readChosen, useWake } from "@/lib/wake";
+import { nextTry } from "@bragnan/wake";
+import { choose, readChosen, useWake } from "@/lib/wake";
 import { openEar, type Ear } from "@/lib/wakeEar";
 
 /** One tab of a browser listens: two would answer together. */

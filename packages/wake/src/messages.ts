@@ -14,7 +14,8 @@ export type Order =
   | { kind: "watch"; lines: string[]; sensitivity: Sensitivity };
 
 export type News =
-  | { kind: "ready" }
+  /** The engine is there; `model`: whose sounds it knows. */
+  | { kind: "ready"; model: string }
   | { kind: "failed"; why: string }
   | { kind: "talking"; now: boolean }
   | { kind: "said"; sounds: string; spotted: boolean }

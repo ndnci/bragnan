@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nextTry } from "./wake";
+import { nextTry } from "./tries";
 
 describe("listening for the phrase", () => {
   it("gives up after a few failures, later each time", () => {

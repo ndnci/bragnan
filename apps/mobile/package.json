@@ -22,6 +22,7 @@
     "@bragnan/i18n": "workspace:*",
     "@bragnan/presence": "workspace:*",
     "@bragnan/sdk": "workspace:*",
+    "@bragnan/wake": "workspace:*",
     "@formatjs/intl-locale": "5.5.3",
     "@formatjs/intl-pluralrules": "7.2.1",
     "@formatjs/intl-relativetimeformat": "13.0.6",
@@ -58,6 +59,7 @@
     "react-native-screens": "4.31.0",
     "react-native-svg": "15.16.0",
     "react-native-view-shot": "6.1.1",
+    "react-native-webview": "14.0.1",
     "three": "0.187.0",
     "use-intl": "4.16.2"
   },

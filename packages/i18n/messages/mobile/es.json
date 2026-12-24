@@ -439,5 +439,12 @@
   "imports": {
     "server": "Desde un servidor (SSH), en la aplicación web",
     "notRead": "No se pudo leer este archivo: no parece la copia comprimida de un asistente."
+  },
+  "wake": {
+    "here": "Escuchar en este teléfono",
+    "hereHint": "El micrófono permanece abierto mientras Bragnan está en la pantalla. Se cierra cuando sales de la aplicación o el teléfono se bloquea. Cada dispositivo tiene su propio interruptor.",
+    "denied": "El micrófono está bloqueado para Bragnan en la configuración de este teléfono.",
+    "openSettings": "Abrir la configuración de este teléfono",
+    "failed": "El detector de la frase no se inició. Verifica que este teléfono alcance tu instancia y luego inténtalo de nuevo."
   }
 }

@@ -8,7 +8,8 @@ const bundle = process.env.BRAGNAN_APP_ID ?? "com.bragnan.app";
 
 /** Why the app asks, as the phone says it. */
 const CAMERA = "Scan the pairing code of your Bragnan instance, and take pictures to send to your assistant.";
-const MICROPHONE = "Talk to your assistant when you touch the microphone.";
+const MICROPHONE =
+  "Talk to your assistant when you touch the microphone, or say the phrase that wakes it if you turned that on.";
 
 /**
  * What R8 must leave in a release build: without it, the app stops when the sphere is drawn. These are the rules

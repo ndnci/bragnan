@@ -439,5 +439,12 @@
   "imports": {
     "server": "Palvelimelta (SSH), verkkosovelluksessa",
     "notRead": "Tätä tiedostoa ei voitu lukea assistentin arkistona."
+  },
+  "wake": {
+    "here": "Kuuntele tällä puhelimella",
+    "hereHint": "Mikrofoni pysyy auki, kun Bragnan on näytöllä. Se sulkeutuu, kun poistut sovelluksesta tai puhelin lukittuu. Jokaisella laitteella on oma kytkin.",
+    "denied": "Mikrofoni on estetty Bragnanilta tämän puhelimen asetuksissa.",
+    "openSettings": "Avaa tämän puhelimen asetukset",
+    "failed": "Lausetta kuunteleva toiminto ei käynnistynyt. Tarkista, että tämä puhelin tavoittaa instanssisi, ja yritä uudelleen."
   }
 }

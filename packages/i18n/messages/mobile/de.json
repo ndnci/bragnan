@@ -439,5 +439,12 @@
   "imports": {
     "server": "Von einem Server (SSH), in der Web-App",
     "notRead": "Diese Datei konnte nicht als Archiv eines Assistenten gelesen werden."
+  },
+  "wake": {
+    "here": "Hör auf diesem Telefon zu",
+    "hereHint": "Das Mikrofon bleibt geöffnet, solange Bragnan auf dem Bildschirm ist. Es schließt, wenn du die App verlässt oder das Telefon gesperrt wird. Jedes Gerät hat seinen eigenen Schalter.",
+    "denied": "Das Mikrofon ist in den Einstellungen dieses Telefons für Bragnan blockiert.",
+    "openSettings": "Öffne die Einstellungen dieses Telefons",
+    "failed": "Die Erkennung des Ausdrucks wurde nicht gestartet. Überprüfe, ob dieses Telefon deine Instanz erreicht, und versuche es erneut."
   }
 }

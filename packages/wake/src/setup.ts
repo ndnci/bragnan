@@ -82,8 +82,7 @@ export function advance(s: Setup, heard: Heard): Setup {
   }
   if (s.step === "other") {
     if (heard.kind === "said") return { ...s, spoke: true };
-    if (heard.kind === "over")
-      return s.spoke ? { ...s, step: "done", note: null } : { ...s, note: "silent" };
+    if (heard.kind === "over") return s.spoke ? { ...s, step: "done", note: null } : { ...s, note: "silent" };
     // The way of saying it that something else sounds like is given up; what is left is proved again.
     const lines = s.lines.filter((_, i) => i !== heard.line);
     return { ...s, lines, count: 0, step: lines.length > 0 ? "try" : "learn", note: "confused" };

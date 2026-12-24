@@ -5644,6 +5644,19 @@ test("voice: a phrase chosen by saying it wakes Bragnan, on the device that list
     await expect(ear).toHaveAttribute("data-wake", "watching", { timeout: 30_000 });
     await device.screenshot({ path: "e2e/.results/wake-watching.png" });
 
+    // The phone app has the same engine, in a page of its own that may load nothing else.
+    const phone = await context.newPage();
+    const news: string[] = [];
+    await phone.exposeFunction("told", (said: string) => news.push((JSON.parse(said) as { kind: string }).kind));
+    await phone.addInitScript("window.ReactNativeWebView = { postMessage: (said) => window.told(said) }");
+    const served = await phone.goto("/wake/phone.html");
+    expect(served?.headers()["cache-control"]).toBe("no-cache");
+    expect(served?.headers()["content-security-policy"]).toContain("default-src 'none'; script-src 'self'");
+    await expect.poll(() => news).toContain("page");
+    await phone.evaluate("window.bragnan.open(16000)");
+    await expect.poll(() => news, { timeout: 60_000 }).toContain("ready");
+    await phone.close();
+
     // It hears the phrase: it listens, sends what is said after it, and reads the answer aloud.
     const spoken = device.waitForResponse(
       (r) => r.url().includes("/api/v1/voice/speak") && r.status() === 200,

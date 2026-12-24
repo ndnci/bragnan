@@ -8,7 +8,15 @@
 // memory. A new version of the package that moves them stops the build.
 import { build } from "esbuild";
 import { createHash } from "node:crypto";
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -80,8 +88,27 @@ const bundle = await build({
   },
 });
 
+const page = await build({
+  entryPoints: [join(here, "src/phone.ts")],
+  bundle: true,
+  write: false,
+  minify: true,
+  format: "iife",
+  target: "es2022",
+});
+/** Its address does not change with the version: an app installed long ago finds it. */
+const html = `<!doctype html>
+<html lang="en">
+<meta charset="utf-8" />
+<title>Bragnan</title>
+<script src="${engine.version}/phone.js"></script>
+</html>
+`;
+
 mkdirSync(out, { recursive: true });
 for (const old of readdirSync(root)) if (old !== engine.version) rmSync(join(root, old), { recursive: true });
+writeFileSync(join(root, "phone.html"), html);
+writeFileSync(join(out, "phone.js"), page.outputFiles[0].text);
 writeFileSync(done, bundle.outputFiles[0].text);
 copyFileSync(join(here, "src/tap.js"), join(out, "tap.js"));
 const wasm = "sherpa-onnx-wasm-nodejs.wasm";

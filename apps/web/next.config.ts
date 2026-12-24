@@ -27,7 +27,13 @@ const demoConfig: NextConfig = {
   basePath,
   trailingSlash: true,
   images: { unoptimized: true },
-  transpilePackages: ["@bragnan/client", "@bragnan/i18n", "@bragnan/presence", "@bragnan/sdk", "@bragnan/wake"],
+  transpilePackages: [
+    "@bragnan/client",
+    "@bragnan/i18n",
+    "@bragnan/presence",
+    "@bragnan/sdk",
+    "@bragnan/wake",
+  ],
   env: { NEXT_PUBLIC_BRAGNAN_DEMO: "1", NEXT_PUBLIC_BASE_PATH: basePath },
 };
 
@@ -35,7 +41,13 @@ const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   output: "standalone",
-  transpilePackages: ["@bragnan/client", "@bragnan/i18n", "@bragnan/presence", "@bragnan/sdk", "@bragnan/wake"],
+  transpilePackages: [
+    "@bragnan/client",
+    "@bragnan/i18n",
+    "@bragnan/presence",
+    "@bragnan/sdk",
+    "@bragnan/wake",
+  ],
   async rewrites() {
     return [
       { source: "/api/:path*", destination: `${apiUrl}/api/:path*` },
@@ -55,6 +67,8 @@ const config: NextConfig = {
         source: "/wake/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
+      // This one is not: it names the version.
+      { source: "/wake/phone.html", headers: [{ key: "Cache-Control", value: "no-cache" }] },
     ];
   },
 };

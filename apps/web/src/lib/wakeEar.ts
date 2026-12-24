@@ -3,6 +3,7 @@
  * thread to a worker, which says when it heard the phrase: this page never holds it, and nothing of it
  * leaves the device. Whoever opens it closes it: the browser's indicator goes off.
  */
+import { chime } from "@bragnan/wake";
 import engine from "@bragnan/wake/engine.json";
 import type { News, Order } from "@bragnan/wake/messages";
 import { MicrophoneError, openMicrophone } from "./microphone";
@@ -69,21 +70,7 @@ export async function openEar(onNews: (news: News) => void, onLost: () => void):
   const [open, listener] = [context, worker];
   return {
     order: (order) => listener.postMessage(order),
-    chime: () => {
-      if (open.state !== "running") return;
-      for (const [i, pitch] of [660, 990].entries()) {
-        const at = open.currentTime + i * 0.09;
-        const note = open.createOscillator();
-        const loudness = open.createGain();
-        note.frequency.value = pitch;
-        loudness.gain.setValueAtTime(0, at);
-        loudness.gain.linearRampToValueAtTime(0.12, at + 0.015);
-        loudness.gain.exponentialRampToValueAtTime(0.001, at + 0.2);
-        note.connect(loudness).connect(open.destination);
-        note.start(at);
-        note.stop(at + 0.22);
-      }
-    },
+    chime: () => chime(open),
     close,
   };
 }

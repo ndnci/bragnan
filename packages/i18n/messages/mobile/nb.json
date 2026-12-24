@@ -439,5 +439,12 @@
   "imports": {
     "server": "Fra en server (SSH), i webappen",
     "notRead": "Denne filen kunne ikke leses som et arkiv av en assistent."
+  },
+  "wake": {
+    "here": "Lytt på denne telefonen",
+    "hereHint": "Mikrofonen forblir åpen mens Bragnan er på skjermen. Den lukkes når du forlater appen eller telefonen låses. Hver enhet har sin egen bryter.",
+    "denied": "Mikrofonen er blokkert for Bragnan i denne telefonens innstillinger.",
+    "openSettings": "Åpne denne telefonens innstillinger",
+    "failed": "Det som lytter etter frasen startet ikke. Sjekk at denne telefonen når instansen din, og prøv igjen."
   }
 }

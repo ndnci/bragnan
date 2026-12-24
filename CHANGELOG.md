@@ -11,7 +11,8 @@ its Conventional Commits.
   Voice** by saying it a few times: it is kept only once it is recognized three times in a row and nothing else wakes it. It is
   off until you turn it on, on each device, while Bragnan is open there. Your device listens by itself: nothing you say leaves it
   before the phrase. One press at the top of the screen pauses it. The app for computers
-  listens with its window closed too, and comes to the front when you call it.
+  listens with its window closed too, and comes to the front when you call it. The phone app listens while it is on the screen:
+  turn it on in its **Settings**.
 
 ### On your computer
 - **An app for Linux, Windows and macOS.** Your Bragnan in a window of its own, with an icon by the clock, the notifications of
