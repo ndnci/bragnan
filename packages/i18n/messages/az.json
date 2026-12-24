@@ -893,7 +893,7 @@
           "server": "Burada model üçün yaddaş tələb olunmur. Təchizatçı hesabladığı işə görə ödəniş tələb edə bilər."
         },
         "off": {
-          "found": "Yalnız yazılan sözlər: başqa dildəki xatirə və ya fərqli sözlərlə ifadə edilən qaçırılır. Köməkçi də alətlərini sözlərə görə seçir, bu da ingilis dilindən kənarda daha az işləyir.",
+          "found": "Yalnız yazılan sözlər: başqa dildəki xatirə və ya fərqli sözlərlə ifadə edilən qaçırılır. Köməkçi də alətlərini sözlərə görə seçir, ingilis dilində və sizin dilinizdə: sorğunun yalnız işarə etdiyi aləti gözdən qaçıra bilər.",
           "texts": "Bu serverdə oxunur və heç kimə göndərilmir.",
           "server": "Heç bir model yaddaşda qalmır: {name} {memory} tələb edərdi."
         }

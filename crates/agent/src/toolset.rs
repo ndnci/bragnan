@@ -3,8 +3,9 @@
 //! Every tool definition costs input tokens on every call, and a long list makes models choose
 //! worse. When the registry holds more than [`MAX_OFFERED`] tools, a run is offered:
 //! - the core tools (`ToolDef::core`), always;
-//! - the tools most relevant to the request: word overlap with the tool's name and description,
-//!   plus vector similarity when the instance has an embedder (works across languages);
+//! - the tools most relevant to the request: word overlap with the tool's name and description, in
+//!   English and in the person's language ([`words`]), plus vector similarity when the instance has an
+//!   embedder;
 //! - `find_tools`, so the model can ask for what is missing. A search makes the matching tools
 //!   available for the rest of the run.
 //!
@@ -24,6 +25,10 @@ use crate::tools::features::REQUEST;
 use crate::tools::skills::{IMPROVE_SKILL, USE_SKILL};
 use crate::tools::{Registry, ToolDef};
 
+#[cfg(test)]
+mod languages;
+pub mod words;
+
 /// At most this many tools are offered at once (discovered ones come on top). The core tools count: one
 /// more of them takes a place from the tools chosen for the request, unless this grows with it.
 pub const MAX_OFFERED: usize = 16;
@@ -37,51 +42,21 @@ pub(crate) const FOUND_PREFIX: &str = "Tools now available: ";
 #[derive(Clone, Default)]
 pub struct VectorCache(Arc<Mutex<HashMap<String, Arc<Vec<f32>>>>>);
 
-const STOP_WORDS: [&str; 24] = [
-    "the", "and", "for", "with", "this", "that", "you", "your", "from", "are", "can", "use", "uses", "when",
-    "what", "who", "how", "not", "all", "any", "its", "into", "one", "about",
-];
-
-fn words(text: &str) -> BTreeSet<String> {
-    text.to_lowercase()
-        .split(|c: char| !c.is_alphanumeric())
-        .filter(|w| w.chars().count() >= 3 && !STOP_WORDS.contains(w))
-        .map(str::to_string)
-        .collect()
-}
-
-/// Same word, allowing for inflection: equal first five characters (or the whole shorter word).
-fn same_stem(a: &str, b: &str) -> bool {
-    let n = a.chars().count().min(b.chars().count()).min(5);
-    n >= 3 && a.chars().take(n).eq(b.chars().take(n))
-}
-
-/// Share of the query's words that the tool's name or description mentions, in `[0, 1]`.
-pub fn lexical(query: &BTreeSet<String>, def: &ToolDef) -> f32 {
-    if query.is_empty() {
-        return 0.0;
-    }
-    let tool = words(&format!("{} {}", def.name.replace('_', " "), def.description));
-    let hits = query
-        .iter()
-        .filter(|q| tool.iter().any(|t| same_stem(q, t)))
-        .count();
-    hits as f32 / query.len() as f32
-}
-
 fn tool_text(def: &ToolDef) -> String {
     format!("{}: {}", def.name.replace('_', " "), def.description)
 }
 
-/// Scores candidate tools against `query`, best first (ties by name, for stable prompts).
+/// Scores candidate tools against `query`, best first (ties by name, for stable prompts). `locale`: the
+/// language of the person who asks.
 pub async fn rank<'a>(
     candidates: Vec<&'a ToolDef>,
     query: &str,
+    locale: &str,
     embedder: Option<&dyn Embedder>,
     cache: &VectorCache,
 ) -> Vec<(&'a ToolDef, f32)> {
-    let q = words(query);
-    let mut scored: Vec<(&ToolDef, f32)> = candidates.into_iter().map(|d| (d, lexical(&q, d))).collect();
+    let scores = words::scores(&candidates, query, locale);
+    let mut scored: Vec<(&ToolDef, f32)> = candidates.into_iter().zip(scores).collect();
     if let Some(e) = embedder
         && let Some(similarity) = similarities(e, query, &scored, cache).await
     {
@@ -140,6 +115,7 @@ async fn similarities(
 pub async fn select(
     registry: &Registry,
     query: &str,
+    locale: &str,
     embedder: Option<&dyn Embedder>,
     cache: &VectorCache,
     max: usize,
@@ -166,7 +142,7 @@ pub async fn select(
         .filter(|d| !d.core && !offered.contains(d.name))
         .collect();
     let with_vectors = embedder.is_some();
-    for (d, score) in rank(rest, query, embedder, cache).await {
+    for (d, score) in rank(rest, query, locale, embedder, cache).await {
         if offered.len() >= max {
             break;
         }
@@ -224,6 +200,7 @@ pub async fn find(
     registry: &Registry,
     offered: &BTreeSet<String>,
     need: &str,
+    locale: &str,
     embedder: Option<&dyn Embedder>,
     cache: &VectorCache,
 ) -> (String, String) {
@@ -232,7 +209,7 @@ pub async fn find(
         .filter(|d| !d.internal && !offered.contains(d.name))
         .collect();
     let with_vectors = embedder.is_some();
-    let found: Vec<&ToolDef> = rank(candidates, need, embedder, cache)
+    let found: Vec<&ToolDef> = rank(candidates, need, locale, embedder, cache)
         .await
         .into_iter()
         .filter(|(_, s)| with_vectors || *s > 0.0)
@@ -324,7 +301,7 @@ mod tests {
     #[tokio::test]
     async fn small_registries_offer_everything() {
         let r = registry(0);
-        let s = select(&r, "hello", None, &VectorCache::default(), MAX_OFFERED).await;
+        let s = select(&r, "hello", "en", None, &VectorCache::default(), MAX_OFFERED).await;
         assert_eq!(s.len(), 4);
         assert!(!s.contains(FIND_TOOLS), "no discovery when nothing is hidden");
     }
@@ -352,6 +329,7 @@ mod tests {
         let s = select(
             &r,
             "Please send an email to Anna",
+            "en",
             None,
             &VectorCache::default(),
             5,
@@ -368,7 +346,15 @@ mod tests {
     async fn found_tools_become_available_from_the_transcript() {
         let r = registry(20);
         let offered: BTreeSet<String> = ["recall".to_string()].into();
-        let (text, summary) = find(&r, &offered, "calendar events", None, &VectorCache::default()).await;
+        let (text, summary) = find(
+            &r,
+            &offered,
+            "calendar events",
+            "en",
+            None,
+            &VectorCache::default(),
+        )
+        .await;
         assert!(text.starts_with("Tools now available: create_event"), "{text}");
         assert!(summary.contains("create_event"));
         let transcript = vec![ChatMessage {
@@ -382,7 +368,7 @@ mod tests {
         }];
         let d = discovered(&transcript);
         assert!(d.contains("create_event"), "{d:?}");
-        let (none, _) = find(&r, &offered, "zzzz qqqq", None, &VectorCache::default()).await;
+        let (none, _) = find(&r, &offered, "zzzz qqqq", "en", None, &VectorCache::default()).await;
         assert!(none.starts_with("No other tool"));
     }
 
@@ -390,7 +376,7 @@ mod tests {
     async fn tools_named_in_the_request_come_first() {
         let r = registry(20);
         let query = "Spreadsheets, spreadsheets: use get_weather, not other_tool_1x or my_get_weather";
-        let s = select(&r, query, None, &VectorCache::default(), 4).await;
+        let s = select(&r, query, "en", None, &VectorCache::default(), 4).await;
         assert!(s.contains("get_weather"), "{s:?}");
         assert!(names("call get_weather.", "get_weather"));
         assert!(!names("my_get_weather", "get_weather"));
@@ -428,7 +414,7 @@ mod tests {
     #[tokio::test]
     async fn the_model_never_gets_all_the_tools_at_once() {
         let (r, model, cache) = (registry(20), Small::default(), VectorCache::default());
-        select(&r, "Send an email", Some(&model), &cache, 5).await;
+        select(&r, "Send an email", "en", Some(&model), &cache, 5).await;
         let sent = std::mem::take(&mut *model.sent.lock().unwrap());
         assert!(sent.iter().all(|n| *n <= 3), "{sent:?}");
         // The tools, then the question.
@@ -436,14 +422,7 @@ mod tests {
         assert!(ranked >= 20, "{ranked}");
         assert_eq!(sent.iter().sum::<usize>(), ranked + 1);
         // Each tool is read once.
-        select(&r, "Send an email", Some(&model), &cache, 5).await;
+        select(&r, "Send an email", "en", Some(&model), &cache, 5).await;
         assert_eq!(*model.sent.lock().unwrap(), [1]);
-    }
-
-    #[test]
-    fn stems_tolerate_inflection() {
-        assert!(same_stem("emails", "email"));
-        assert!(same_stem("calendar", "calendars"));
-        assert!(!same_stem("send", "sell"));
     }
 }

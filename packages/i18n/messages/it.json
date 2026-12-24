@@ -893,7 +893,7 @@
           "server": "Non è necessaria memoria qui per un modello. Il provider potrebbe addebitare ciò che calcola."
         },
         "off": {
-          "found": "Solo le parole scritte: un ricordo in un'altra lingua, o detto con altre parole, viene perso. L'assistente sceglie anche i suoi strumenti in base alle parole, il che funziona meno bene al di fuori dell'inglese.",
+          "found": "Solo le parole scritte: un ricordo in un'altra lingua, o detto con altre parole, viene perso. L'assistente sceglie anche i suoi strumenti in base alle parole, in inglese e nella tua lingua: può sfuggirgli quello che una richiesta suggerisce soltanto.",
           "texts": "Letti su questo server e non inviati a nessuno.",
           "server": "Nessun modello rimane in memoria: {name} occuperebbe {memory}."
         }

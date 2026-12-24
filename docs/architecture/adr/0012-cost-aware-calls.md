@@ -33,6 +33,10 @@ right**, with no hidden trade-off and no untested magic thresholds.
   relevant to the request, and `find_tools`. Relevance is the request's word overlap with each
   tool's name and description, plus vector similarity when the instance has an embedder, so that
   it also works across languages. Tool vectors are computed once per process.
+  Since 2026-12-23 the words are also compared with the tool's name and sentence in the person's
+  language, from the catalogs of the screens, and the better of the two counts. A word weighs what it tells
+  apart, so that no language needs a list of small words; Chinese, Japanese and Korean are compared by pairs of
+  characters.
 - `find_tools` returns the best tools that are not yet offered, and they become available for the
   rest of the run. The offered set is rebuilt from the transcript, so a resumed run sees the same
   tools. Discovery grants nothing: every call still goes through the permission policy

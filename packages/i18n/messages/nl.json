@@ -893,7 +893,7 @@
           "server": "Hier is geen geheugen nodig voor een model. De provider kan kosten in rekening brengen voor wat hij berekent."
         },
         "off": {
-          "found": "Alleen de woorden die zijn geschreven: een herinnering in een andere taal, of met andere woorden gezegd, wordt gemist. De assistent kiest ook zijn tools op basis van woorden, wat buiten het Engels minder goed werkt.",
+          "found": "Alleen de woorden die zijn geschreven: een herinnering in een andere taal, of met andere woorden gezegd, wordt gemist. De assistent kiest ook zijn tools op basis van woorden, in het Engels en in jouw taal: hij kan er een missen waar een verzoek alleen op zinspeelt.",
           "texts": "Wordt op deze server gelezen en naar niemand verzonden.",
           "server": "Geen model blijft in het geheugen: {name} zou {memory} innemen."
         }
