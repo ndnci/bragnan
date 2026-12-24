@@ -48,8 +48,10 @@ export function LiveView({
   const seen = entry?.isIntersecting ?? false;
   const { query, again, settle } = useLiveView(id, { name, body }, seen, !!id && written);
   const now = query.data;
-  const view = useMemo(() => (now?.data ? viewOf(name, now.data) : null), [name, now?.data]);
-  const here = useMemo(() => ({ name, body, readAt: now?.read_at ?? null }), [name, body, now?.read_at]);
+  const data = now?.data;
+  const view = useMemo(() => (data ? viewOf(name, data) : null), [name, data]);
+  const readAt = now?.read_at ?? null;
+  const here = useMemo(() => ({ name, body, readAt }), [name, body, readAt]);
 
   // Not an answer of this person, or not one any more: what was written says at least what it was.
   if (!id || query.isError) return instead;
