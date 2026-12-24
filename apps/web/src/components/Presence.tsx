@@ -49,6 +49,7 @@ import { FirstWays } from "./FirstWays";
 import { Guide } from "./Guide";
 import { Header } from "./Header";
 import { PanelHost } from "./panels/PanelHost";
+import { useNotify } from "./panels/ui";
 import { LateWork } from "./LateWork";
 import { ServerState } from "./ServerState";
 import { SubscriptionReturn } from "./panels/Subscriptions";
@@ -175,12 +176,15 @@ export function Presence({ opening }: { opening?: string }) {
     else if (presence === "speaking") setPresence("idle");
   }, [speaking]);
 
-  const fail = (e: unknown) =>
+  const notify = useNotify();
+  const fail = (e: unknown) => {
+    if (e instanceof ApiError && e.blocked) return notify.error(e);
     notifications.show({
       message: errorMessage(e, t),
       color: "red",
       closeButtonProps: { "aria-label": t("common.close") },
     });
+  };
 
   const qc = useQueryClient();
   const place = choicePlace(useCurrentWorkspace());

@@ -112,6 +112,8 @@ describe("run view", () => {
         title: "Add a task",
         status: "succeeded",
         summary: "Added “Milk”",
+        blocked: null,
+        since: null,
       },
     ]);
     // What the step made, when it says so: its card is shown under the answer

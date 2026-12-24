@@ -50,8 +50,6 @@ pub const MAX_WAIT: u32 = 300;
 const DEFAULT_WAIT: u32 = 60;
 /// Standard error kept, from the end, to explain a program that stopped.
 const STDERR_TAIL: usize = 4096;
-/// How long a new session waits for a free slot.
-const QUEUE_WAIT: Duration = Duration::from_secs(30);
 
 /// Start a program for a session.
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -244,6 +242,7 @@ impl Sessions {
         settings: &Settings,
         slots: &Arc<Semaphore>,
         req: &SessionRequest,
+        wait: Duration,
     ) -> Result<String, RunError> {
         let env = validate(req)?;
         if req.browser {
@@ -254,7 +253,7 @@ impl Sessions {
                 return Err(RunError::Invalid(why));
             }
         }
-        let permit = tokio::time::timeout(QUEUE_WAIT, slots.clone().acquire_owned())
+        let permit = tokio::time::timeout(wait, slots.clone().acquire_owned())
             .await
             .map_err(|_| RunError::Busy)?
             .map_err(|_| RunError::Busy)?;

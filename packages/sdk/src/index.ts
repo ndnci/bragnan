@@ -16,6 +16,8 @@ export class ApiError extends Error {
   readonly status: number;
   readonly code: string;
   readonly fields: { field: string; code: string }[];
+  /** What is full, when that is why it was refused (ADR-0142). */
+  readonly blocked: Problem["blocked"];
 
   constructor(status: number, problem: Partial<Problem> | undefined) {
     super(problem?.title ?? `HTTP ${status}`);
@@ -25,6 +27,7 @@ export class ApiError extends Error {
     this.code =
       problem?.code ?? (status === 0 ? "network" : status === 413 ? "payload_too_large" : "generic");
     this.fields = problem?.fields ?? [];
+    this.blocked = problem?.blocked ?? null;
   }
 }
 

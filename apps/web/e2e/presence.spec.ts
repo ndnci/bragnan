@@ -284,9 +284,13 @@ test("orbital menu: every place, first at 6 o'clock, keyboard, Escape, and where
   await expect(orb).toHaveAttribute("aria-expanded", "false");
   await expect(orb).toBeFocused();
 
-  // A click just beside a button is a miss; one far from all closes the menu.
+  // A click just beside a button is a miss; one far from all closes the menu. Its buttons come from the
+  // sphere one after the other: beside one is known once they are all in their place.
   await orb.click();
-  await page.mouse.click(first.x + first.width / 2, first.y + first.height + 20);
+  await expect(items.first()).toBeFocused();
+  await still();
+  const placed = (await items.first().boundingBox())!;
+  await page.mouse.click(placed.x + placed.width / 2, placed.y + placed.height + 20);
   await expect(orb).toHaveAttribute("aria-expanded", "true");
   await page.mouse.click(30, 300);
   await expect(orb).toHaveAttribute("aria-expanded", "false");

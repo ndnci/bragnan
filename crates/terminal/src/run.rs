@@ -6,6 +6,7 @@
 use std::io::Write as _;
 
 use anyhow::Result;
+use bragnan_core::blocks::Blocked;
 use bragnan_views::live;
 use reqwest::Method;
 use serde_json::{Value, json};
@@ -126,6 +127,8 @@ pub enum News {
         summary: String,
         failed: bool,
     },
+    /// A step waits for a place: for what, and what can be done (ADR-0142).
+    Waits(String),
     /// The answer grew, or was replaced.
     Text,
     /// It waits for the person, or is over.
@@ -188,7 +191,8 @@ impl Run {
                         summary: text(&p["summary"]).unwrap_or_default(),
                         failed,
                     },
-                    _ => News::Nothing,
+                    _ => serde_json::from_value::<Blocked>(p["blocked"].clone())
+                        .map_or(News::Nothing, |b| News::Waits(b.plainly())),
                 }
             }
             "approval.requested" => {
@@ -360,6 +364,12 @@ pub async fn follow(client: &mut Client, id: &str, look: &Look<'_>) -> Result<(R
                 if look.steps && failed {
                     let line = format!("  {}: {}", short(&title, 60), short(&summary, 160));
                     eprintln!("{}", look.ink.warning(&line));
+                }
+                false
+            }
+            News::Waits(why) => {
+                if look.steps {
+                    eprintln!("  {}", look.ink.warning(&why));
                 }
                 false
             }
@@ -673,6 +683,12 @@ mod tests {
             ),
             News::Ended { failed: true, .. }
         ));
+        // It waits for a place, then has it.
+        let waits = json!({ "step_id": "1", "status": "running",
+                            "blocked": { "kind": "sandbox_programs", "used": 2, "limit": 2 } });
+        assert!(matches!(heard(&mut run, "step.updated", waits), News::Waits(w) if w.contains("2 of 2")));
+        let works = json!({ "step_id": "1", "status": "running", "blocked": null });
+        assert_eq!(heard(&mut run, "step.updated", works), News::Nothing);
         // What the person adds is not the answer.
         heard(
             &mut run,

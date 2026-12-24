@@ -8,6 +8,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./highlight": "./src/highlight.ts",
+    "./blocks": "./src/blocks.ts",
     "./formula": "./src/formula.ts",
     "./measure": "./src/measure.ts",
     "./views": "./src/views.ts",

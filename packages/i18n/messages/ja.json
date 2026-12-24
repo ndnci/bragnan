@@ -1807,6 +1807,7 @@
     },
     "say": {
       "queued": "メッセージを読み込んでいます。",
+      "held": "空きを待っています。",
       "doing": "{what}…",
       "answering": "回答を作成しています。",
       "done": "{count, plural, one {#アクションで完了しました。} other {#アクションで完了しました。}}",
@@ -1873,6 +1874,42 @@
       "over": "このリクエストは終了しました。",
       "researchNotAllowed": "あなたのロールにはディープリサーチは含まれていません。"
     }
+  },
+  "blocks": {
+    "kinds": {
+      "sandbox_programs": "{limit, plural, =0 {プログラムを実行する枠に空きがありません。} other {プログラムを実行する枠が#つともすべて使用中です。}}",
+      "sandbox_workshops": "{limit, plural, =0 {現在開ける他の工房はありません。} one {開ける唯一の工房が使用中です。} other {開ける工房が#つすべて使用中です。}}",
+      "requests_at_once": "{limit, plural, =0 {進行中のリクエストが上限に達しています。} one {同時に進行できるリクエストは1つだけです。} other {進行中のリクエストが{used}件ありますが、同時に処理できる最大数は#です。}}",
+      "worker_full": "サーバーは、同時に処理できる上限までリクエストを処理しています。",
+      "server_strained": "サーバーが現在処理できる以上の作業が発生しており、すべての処理が遅くなっています。",
+      "storage_quota": "ストレージがいっぱいです。",
+      "file_size": "{limit, plural, =0 {このファイルは、このBragnanが受け入れ可能なサイズを超えています。} other {このファイルは、このBragnanが受け入れる最大サイズである# MBを超えています。}}",
+      "service_unreachable": "これに必要なサーバーの一部が応答していません。"
+    },
+    "names": {
+      "sandbox_programs": "プログラムを実行する枠",
+      "sandbox_workshops": "開いている工房",
+      "requests_at_once": "1人あたりの進行中リクエスト",
+      "worker_full": "サーバー上の進行中リクエスト",
+      "server_strained": "サーバーの負荷",
+      "storage_quota": "1人あたりのストレージ",
+      "file_size": "ファイルサイズ",
+      "service_unreachable": "サーバーの一部"
+    },
+    "buttons": {
+      "sandbox_workshops": "工房を見る",
+      "requests_at_once": "自分のリクエストを見る",
+      "worker_full": "サーバーの動作を確認",
+      "server_strained": "サーバーの動作を確認",
+      "storage_quota": "ファイルを開く",
+      "service_unreachable": "ヘルスを開く"
+    },
+    "wait": "可能になり次第、自動的に再開します。",
+    "waited": "待機時間: {time}",
+    "raise": "上限を変更",
+    "room": "{count, plural, one {このサーバーは同時に#つ処理できます。} other {このサーバーは同時に最大#つまで処理できます。}}",
+    "noRoom": "このサーバーにはこれ以上の余裕がありません。より大きなサーバーが必要です。",
+    "ask": "このBragnanの管理者が上限を引き上げられます。"
   },
   "cards": {
     "title": "リクエスト",
@@ -2773,6 +2810,7 @@
         "strain": "サーバーに負荷がかかっています",
         "sandbox_off": "コードサンドボックスがオフです",
         "sandbox_limits": "コードサンドボックスの制限",
+        "limit_reached": "よく上限に達しています",
         "update": "Bragnanの更新",
         "slow_request": "低速リクエスト",
         "feature_request": "リクエストされた機能",
@@ -4856,6 +4894,13 @@
           "publications": "カタログに送信したアプリやスキルが受け入れられたかどうかを確認中",
           "other": "その他"
         }
+      },
+      "limits": {
+        "title": "よく達する上限",
+        "ok": "過去7日間で該当なし: 誰も場所を待つ必要はありませんでした。",
+        "warning": "{count, plural, one {過去7日間、この制限のために人々が頻繁に待機しました。} other {過去7日間、これらの制限のために人々が頻繁に待機しました。}}",
+        "unknown": "Bragnan はこれを確認できませんでした。OK としてカウントされません。",
+        "item": "{what}: {since} 以降、上限に {times, plural, one {#回} other {#回}} 達しました。"
       },
       "web_search": {
         "title": "ウェブ検索",

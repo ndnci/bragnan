@@ -1807,6 +1807,7 @@
     },
     "say": {
       "queued": "Sto leggendo il tuo messaggio.",
+      "held": "Sto aspettando un posto.",
       "doing": "{what}…",
       "answering": "Sto scrivendo la risposta.",
       "done": "{count, plural, one {Fatto in un’azione.} other {Fatto in # azioni.}}",
@@ -1873,6 +1874,42 @@
       "over": "Questa richiesta è terminata.",
       "researchNotAllowed": "Il tuo ruolo non include la ricerca approfondita."
     }
+  },
+  "blocks": {
+    "kinds": {
+      "sandbox_programs": "{limit, plural, =0 {Nessun posto è libero per eseguire un programma.} one {L’unico posto per eseguire un programma è occupato.} other {I # posti per eseguire un programma sono tutti occupati.}}",
+      "sandbox_workshops": "{limit, plural, =0 {Nessun altro workshop può essere aperto ora.} one {L'unico workshop che può essere aperto è in uso.} other {Tutti e # i workshop che possono essere aperti sono in uso.}}",
+      "requests_at_once": "{limit, plural, =0 {Hai già tutte le richieste in corso che puoi avere.} one {Puoi avere una sola richiesta in corso alla volta.} other {Hai {used} richieste in corso, e # è il massimo nello stesso momento.}}",
+      "worker_full": "Il server sta già lavorando al massimo delle richieste che può gestire contemporaneamente.",
+      "server_strained": "Il server ha più lavoro di quanto possa gestire in questo momento: tutto è più lento.",
+      "storage_quota": "Il tuo spazio di archiviazione è pieno.",
+      "file_size": "{limit, plural, =0 {Questo file è più grande di quanto questo Bragnan accetti.} other {Questo file è più grande di # MB, il massimo che questo Bragnan accetta.}}",
+      "service_unreachable": "Una parte del server necessaria per questa operazione non risponde."
+    },
+    "names": {
+      "sandbox_programs": "Posti per eseguire programmi",
+      "sandbox_workshops": "Officine aperte",
+      "requests_at_once": "Richieste in corso per una persona",
+      "worker_full": "Richieste in corso sul server",
+      "server_strained": "Carico del server",
+      "storage_quota": "Spazio di archiviazione di una persona",
+      "file_size": "Dimensione di un file",
+      "service_unreachable": "Parti del server"
+    },
+    "buttons": {
+      "sandbox_workshops": "Vedi l'officina",
+      "requests_at_once": "Vedi le mie richieste",
+      "worker_full": "Vedi cosa sta facendo il server",
+      "server_strained": "Vedi cosa sta facendo il server",
+      "storage_quota": "Apri File",
+      "service_unreachable": "Apri Salute"
+    },
+    "wait": "Riprende da solo appena possibile.",
+    "waited": "Tempo di attesa: {time}",
+    "raise": "Modifica il limite",
+    "room": "{count, plural, one {Questo server può gestire # contemporaneamente.} other {Questo server può gestire fino a # contemporaneamente.}}",
+    "noRoom": "Questo server non ha spazio per altro: ne servirebbe uno più grande.",
+    "ask": "Chi gestisce questo Bragnan può consentire di più."
   },
   "cards": {
     "title": "Richieste",
@@ -2773,6 +2810,7 @@
         "strain": "Il server è sotto stress",
         "sandbox_off": "Il sandbox del codice è disattivato",
         "sandbox_limits": "Limiti della sandbox del codice",
+        "limit_reached": "Limite raggiunto spesso",
         "update": "Aggiornamento di Bragnan",
         "slow_request": "Richiesta lenta",
         "feature_request": "Funzionalità richiesta",
@@ -4856,6 +4894,13 @@
           "publications": "Chiedere al catalogo se le app e le skill inviate sono state accettate",
           "other": "Qualcos'altro"
         }
+      },
+      "limits": {
+        "title": "Limiti spesso raggiunti",
+        "ok": "Nessuno negli ultimi sette giorni: nessuno ha dovuto aspettare un posto.",
+        "warning": "{count, plural, one {Negli ultimi sette giorni le persone hanno spesso aspettato a causa di questo limite.} other {Negli ultimi sette giorni le persone hanno spesso aspettato a causa di questi limiti.}}",
+        "unknown": "Bragnan non è riuscito a verificarlo. Non conta come OK.",
+        "item": "{what}: limite raggiunto {times, plural, one {# volta} other {# volte}} dal {since}."
       },
       "web_search": {
         "title": "Ricerca web",

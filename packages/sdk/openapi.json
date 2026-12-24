@@ -12346,7 +12346,6 @@
         "tags": [
           "files"
         ],
-        "summary": "Uploads a file as the raw request body (at most `BRAGNAN_MAX_UPLOAD_MB`).",
         "operationId": "uploadFile",
         "parameters": [
           {
@@ -36024,6 +36023,44 @@
           }
         }
       },
+      "Blocked": {
+        "type": "object",
+        "description": "Something that is full, or that waits for a place.",
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "description": "`sandbox_programs`, `sandbox_workshops`, `requests_at_once`, `worker_full`, `server_strained`,\n`storage_quota`, `file_size` or `service_unreachable`."
+          },
+          "limit": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "minimum": 0
+          },
+          "recommended": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "What this server could take, when that is known.",
+            "minimum": 0
+          },
+          "used": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "minimum": 0
+          }
+        }
+      },
       "BootstrapRequest": {
         "type": "object",
         "required": [
@@ -49416,6 +49453,17 @@
           "code"
         ],
         "properties": {
+          "blocked": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Blocked",
+                "description": "What is full, when that is why it was refused, and what the app proposes (ADR-0142)."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "code": {
             "type": "string",
             "description": "Stable machine-readable code (e.g. `validation_failed`). Clients translate it."
@@ -52355,6 +52403,17 @@
           "tokens_out": {
             "type": "integer",
             "format": "int64"
+          },
+          "waits": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Blocked",
+                "description": "Why it has not started yet, in the answer to `GET /runs/{id}` only (ADR-0142)."
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "worked_min": {
             "type": "integer",

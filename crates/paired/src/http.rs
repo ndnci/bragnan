@@ -3,6 +3,7 @@
 use std::time::Duration;
 
 use anyhow::{Context as _, Result, anyhow, bail};
+use bragnan_core::blocks::Blocked;
 use futures_util::StreamExt as _;
 use reqwest::{Method, RequestBuilder, Response, StatusCode};
 use serde_json::{Value, json};
@@ -19,10 +20,15 @@ pub struct Refused {
     /// `field: code`, for what does not fit.
     fields: Vec<(String, String)>,
     title: String,
+    /// What is full, when that is why (ADR-0142).
+    blocked: Option<Blocked>,
 }
 
 impl std::fmt::Display for Refused {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        if let Some(b) = &self.blocked {
+            return write!(f, "{}", b.plainly());
+        }
         write!(f, "{}", clean(&self.title))?;
         for (field, code) in &self.fields {
             write!(f, "\n  {}: {}", clean(field), clean(code))?;
@@ -271,6 +277,7 @@ async fn checked(program: &Program, answer: Response) -> Result<Response> {
             .flatten()
             .map(|f| (text(&f["field"]), text(&f["code"])))
             .collect(),
+        blocked: serde_json::from_value(problem["blocked"].clone()).ok(),
         title: problem["title"]
             .as_str()
             .map_or_else(|| said(status, if html { "" } else { &body }), str::to_owned),
