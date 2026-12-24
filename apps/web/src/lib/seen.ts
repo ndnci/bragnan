@@ -66,7 +66,9 @@ export function useSeen() {
       document.removeEventListener("visibilitychange", tell);
       // Read later, when they open it again: nothing here is worth an error on screen.
       tellSeen({ kind, id })
-        .then((some) => some && qc.invalidateQueries({ queryKey: inboxKeys.all }))
+        .then((some) => {
+          if (some) void qc.invalidateQueries({ queryKey: inboxKeys.all });
+        })
         .catch(() => undefined);
     };
     tell();

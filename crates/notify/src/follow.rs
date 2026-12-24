@@ -169,6 +169,7 @@ where
 }
 
 #[cfg(test)]
+#[allow(clippy::unwrap_used)]
 mod tests {
     use std::collections::BTreeSet;
     use std::path::{Path, PathBuf};
@@ -208,7 +209,7 @@ mod tests {
         for file in files {
             // The tests of a file come last, with made-up kinds.
             let text = std::fs::read_to_string(&file).unwrap();
-            let code = text.split("#[cfg(test)]\nmod tests").next().unwrap_or_default();
+            let code = text.split("#[cfg(test)]\n").next().unwrap_or_default();
             for after in code.split("New {").skip(1) {
                 let head: String = after.lines().take(6).collect();
                 let Some(kind) = head.split("kind: \"").nth(1).and_then(|k| k.split('"').next()) else {

@@ -41,7 +41,9 @@ export function useSeen(kind: string, id: string | null | undefined) {
   useEffect(() => {
     if (!inFront || !id || unread === 0) return;
     unwrap(api.POST("/api/v1/notifications/seen", { body: { kind, id } }))
-      .then((r) => r.updated > 0 && qc.invalidateQueries({ queryKey: ["inbox"] }))
+      .then((r) => {
+        if (r.updated > 0) void qc.invalidateQueries({ queryKey: ["inbox"] });
+      })
       .catch(() => undefined);
   }, [inFront, kind, id, unread, api, qc]);
 }
