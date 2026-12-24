@@ -3,7 +3,7 @@
  * the same rules as the web, from `@bragnan/client/live`.
  */
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
-import { ActivityIndicator, Alert, Linking, Pressable, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Alert, Linking, Pressable, StyleSheet, View } from "react-native";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "use-intl";
 import {
@@ -30,6 +30,7 @@ import { Sheet } from "../Sheet";
 import { useTheme } from "../theme";
 import { useAnswer } from "./context";
 import { Frame, FrameActions, Small } from "./parts";
+import { Text } from "@/ui/Text";
 
 /** The view around, as the answer holds it: the server finds there what a button sends. */
 export const WrittenAs = createContext<{ name: string; body: string; readAt: string | null } | null>(null);
