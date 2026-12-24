@@ -184,7 +184,7 @@ impl Blocked {
         }
         if let Some(r) = self.raise() {
             said.push_str(&format!(
-                " An administrator can change `{}` with `bragnan settings`",
+                " An administrator can change it with `bragnan admin settings {}`",
                 r.setting
             ));
             match self.room() {
