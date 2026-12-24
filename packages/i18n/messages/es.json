@@ -52,6 +52,8 @@
   "presence": {
     "greeting": "¿Qué tienes en mente?",
     "greetingNamed": "¿Qué tienes en mente, {name}?",
+    "start": "No sé por dónde empezar",
+    "startAsk": "No sé por dónde empezar. Conóceme un poco para poder ayudarme.",
     "state": {
       "idle": "Listo",
       "listening": "Escuchando",
@@ -2231,6 +2233,10 @@
       "age": "{age} años",
       "mentions": "{count, plural, one {mencionado una vez} other {mencionado # veces}}",
       "fromAgent": "En parte aprendido",
+      "self": "Tú",
+      "selfInfo": "Tu propia ficha: Bragnan sabe que habla de ti. La rellena cuando le dices quién eres.",
+      "isSelf": "Soy yo",
+      "isSelfHelp": "Solo una ficha es la tuya. Si otra tenía esta marca, la pierde y sigue en la lista.",
       "name": "Nombre",
       "relationship": "Relación",
       "nickname": "Apodo",

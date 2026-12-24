@@ -52,6 +52,8 @@
   "presence": {
     "greeting": "Waar denk je aan?",
     "greetingNamed": "Waar denk je aan, {name}?",
+    "start": "Ik weet niet waar ik moet beginnen",
+    "startAsk": "Ik weet niet waar ik moet beginnen. Leer mij kennen, zodat je me kunt helpen.",
     "state": {
       "idle": "Gereed",
       "listening": "Luisteren",
@@ -2231,6 +2233,10 @@
       "age": "{age} jaar oud",
       "mentions": "{count, plural, one {een keer genoemd} other {# keer genoemd}}",
       "fromAgent": "Gedeeltelijk geleerd",
+      "self": "Jij",
+      "selfInfo": "Je eigen kaart: Bragnan weet dat die over jou gaat en vult hem in als je vertelt wie je bent.",
+      "isSelf": "Dit ben ik",
+      "isSelfHelp": "Maar één kaart is van jou. Had een andere kaart dit label, dan verliest die het en blijft in de lijst staan.",
       "name": "Naam",
       "relationship": "Relatie",
       "nickname": "Bijnaam",

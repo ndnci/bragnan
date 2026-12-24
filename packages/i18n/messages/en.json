@@ -2236,7 +2236,7 @@
       "self": "You",
       "selfInfo": "Your own card: Bragnan knows that it is about you. It fills it in when you tell it who you are.",
       "isSelf": "This is me",
-      "isSelfHelp": "You have one card of your own. If another one was, it no longer is.",
+      "isSelfHelp": "Only one card is yours. If another one had this mark, it loses it and stays in the list.",
       "name": "Name",
       "relationship": "Relationship",
       "nickname": "Nickname",

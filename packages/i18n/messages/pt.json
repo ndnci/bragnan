@@ -52,6 +52,8 @@
   "presence": {
     "greeting": "O que está na sua mente?",
     "greetingNamed": "O que está na sua mente, {name}?",
+    "start": "Não sei por onde começar",
+    "startAsk": "Não sei por onde começar. Conheça-me, para que me possa ajudar.",
     "state": {
       "idle": "Pronto",
       "listening": "A ouvir",
@@ -2231,6 +2233,10 @@
       "age": "{age} anos de idade",
       "mentions": "{count, plural, one {mencionado uma vez} other {mencionados # vezes}}",
       "fromAgent": "Parcialmente aprendido",
+      "self": "Eu",
+      "selfInfo": "O seu próprio cartão: o Bragnan sabe que é sobre si. Preenche-o quando lhe diz quem é.",
+      "isSelf": "Sou eu",
+      "isSelfHelp": "Só um cartão é o seu. Se outro tinha esta marca, perde-a e continua na lista.",
       "name": "Nome",
       "relationship": "Relação",
       "nickname": "Apelido",

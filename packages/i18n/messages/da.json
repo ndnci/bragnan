@@ -52,6 +52,8 @@
   "presence": {
     "greeting": "Hvad har du på hjerte?",
     "greetingNamed": "Hvad har du på hjerte, {name}?",
+    "start": "Jeg ved ikke, hvor jeg skal starte",
+    "startAsk": "Jeg ved ikke, hvor jeg skal starte. Lær mig at kende, så du kan hjælpe mig.",
     "state": {
       "idle": "Klar",
       "listening": "Lytter",
@@ -2231,6 +2233,10 @@
       "age": "{age} år gammel",
       "mentions": "{count, plural, one {nævnt én gang} other {nævnt # gange}}",
       "fromAgent": "Delvist lært",
+      "self": "Dig",
+      "selfInfo": "Dit eget kort: Bragnan ved, at det handler om dig, og udfylder det, når du fortæller, hvem du er.",
+      "isSelf": "Det er mig",
+      "isSelfHelp": "Kun ét kort er dit. Havde et andet dette mærke, mister det mærket og bliver på listen.",
       "name": "Navn",
       "relationship": "Relation",
       "nickname": "Kaldenavn",

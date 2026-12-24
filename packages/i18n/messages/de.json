@@ -52,6 +52,8 @@
   "presence": {
     "greeting": "Was beschäftigt dich?",
     "greetingNamed": "Was beschäftigt dich, {name}?",
+    "start": "Ich weiß nicht, wo ich anfangen soll",
+    "startAsk": "Ich weiß nicht, wo ich anfangen soll. Lern mich kennen, damit du mir helfen kannst.",
     "state": {
       "idle": "Bereit",
       "listening": "Ich höre zu",
@@ -2231,6 +2233,10 @@
       "age": "{age} Jahre",
       "mentions": "{count, plural, one {einmal erwähnt} other {# Mal erwähnt}}",
       "fromAgent": "Teilweise gelernt",
+      "self": "Du",
+      "selfInfo": "Deine eigene Karte: Bragnan weiß, dass es darin um dich geht. Es füllt sie aus, wenn du ihm sagst, wer du bist.",
+      "isSelf": "Das bin ich",
+      "isSelfHelp": "Nur eine Karte ist deine. Hatte eine andere diese Markierung, verliert sie sie und bleibt in der Liste.",
       "name": "Name",
       "relationship": "Beziehung",
       "nickname": "Spitzname",
