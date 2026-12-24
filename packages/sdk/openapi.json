@@ -37602,6 +37602,13 @@
           "provider_label": {
             "type": "string"
           },
+          "sees": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether it reads pictures; null when its provider does not say."
+          },
           "shared": {
             "type": "boolean",
             "description": "Lent to everyone by an administrator."

@@ -31,6 +31,7 @@
     "./waveform": "./src/waveform.ts",
     "./draft": "./src/draft.ts",
     "./modelChoice": "./src/modelChoice.ts",
+    "./modelTrouble": "./src/modelTrouble.ts",
     "./requestLimits": "./src/requestLimits.ts",
     "./speech": "./src/speech.ts",
     "./support": "./src/support.ts",

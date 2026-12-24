@@ -1855,7 +1855,8 @@
       "researchOff": "Slå dybdegående research fra",
       "over": "Denne anmodning er slut.",
       "researchNotAllowed": "Din rolle inkluderer ikke dybdegående research."
-    }
+    },
+    "readsPictures": "Skiftede til {model}, som læser billeder"
   },
   "blocks": {
     "kinds": {
@@ -9337,6 +9338,35 @@
         "all": "Enhver model",
         "list": "{count, plural, one {# model} other {# modeller}}"
       }
+    },
+    "readsPictures": "Læser billeder.",
+    "textOnly": "Læser kun tekst, ikke billeder."
+  },
+  "modelTrouble": {
+    "original": "Se den oprindelige fejl",
+    "hideOriginal": "Skjul den oprindelige fejl",
+    "failed": {
+      "auth_failed": "Udbyderen af denne model afviste nøglen. Kontroller den i modelindstillingerne, eller vælg en anden model.",
+      "rate_limited": "Udbyderen af denne model får for mange anmodninger. Prøv igen om et minut, eller vælg en anden model.",
+      "quota_exceeded": "Der er ingen kredit tilbage hos udbyderen af denne model. Tilføj kredit på udbyderens websted, eller vælg en anden model.",
+      "bad_request": "Udbyderen af denne model afviste anmodningen. Prøv igen, eller vælg en anden model.",
+      "model_not_found": "Udbyderen tilbyder ikke længere denne model, eller ikke med denne nøgle. Vælg en anden model.",
+      "unavailable": "Udbyderen af denne model har et problem lige nu. Prøv igen om et par minutter, eller vælg en anden model.",
+      "network_error": "Serveren kunne ikke nå udbyderen af denne model. Prøv igen om et øjeblik, eller vælg en anden model.",
+      "destination_blocked": "Denne server må ikke oprette forbindelse til modellens adresse. En administrator kan tillade det.",
+      "protocol_error": "Udbyderen af denne model sendte et svar, der ikke kunne forstås. Prøv igen, eller vælg en anden model.",
+      "capability_unsupported": "Denne model kan ikke det, anmodningen kræver. Vælg en anden model.",
+      "model_without_tools": "Denne model kan ikke bruge værktøjer, og anmodningen har brug for dem. Vælg en anden model.",
+      "model_without_pictures": "Denne model læser ikke billeder. Vælg en, der gør."
+    },
+    "pictures": {
+      "blind": "{model} læser ikke billeder",
+      "refused": "Billederne kunne ikke læses",
+      "about": "Dette svar blev skrevet uden dine billeder.",
+      "again": "Du har en model, der læser dem: stil den det samme spørgsmål.",
+      "choose": "Vælg en model, der læser billeder, og spørg igen.",
+      "settings": "Vælg en model, der læser billeder, i modelindstillingerne, og spørg igen.",
+      "with": "Spørg {model}"
     }
   },
   "tools": {

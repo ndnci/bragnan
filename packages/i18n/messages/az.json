@@ -1855,7 +1855,8 @@
       "researchOff": "Dərin araşdırmanı bağla",
       "over": "Bu sorğu bitdi.",
       "researchNotAllowed": "Rolunuz dərin araşdırmanı əhatə etmir."
-    }
+    },
+    "readsPictures": "Şəkilləri oxuyan {model} modelinə keçildi"
   },
   "blocks": {
     "kinds": {
@@ -9337,6 +9338,35 @@
         "all": "İstənilən model",
         "list": "{count, plural, one {# model} other {# model}}"
       }
+    },
+    "readsPictures": "Şəkilləri oxuyur.",
+    "textOnly": "Yalnız mətn oxuyur, şəkilləri oxumur."
+  },
+  "modelTrouble": {
+    "original": "İlkin xətanı göstər",
+    "hideOriginal": "İlkin xətanı gizlət",
+    "failed": {
+      "auth_failed": "Bu modelin təminatçısı açarı rədd etdi. Açarı model parametrlərində yoxlayın və ya başqa model seçin.",
+      "rate_limited": "Bu modelin təminatçısı həddindən artıq sorğu alır. Bir dəqiqədən sonra yenidən cəhd edin və ya başqa model seçin.",
+      "quota_exceeded": "Bu modelin təminatçısında kredit qalmayıb. Onun saytında kredit əlavə edin və ya başqa model seçin.",
+      "bad_request": "Bu modelin təminatçısı sorğunu rədd etdi. Yenidən cəhd edin və ya başqa model seçin.",
+      "model_not_found": "Təminatçı bu modeli artıq təklif etmir və ya bu açarla təklif etmir. Başqa model seçin.",
+      "unavailable": "Bu modelin təminatçısında hazırda problem var. Bir neçə dəqiqədən sonra yenidən cəhd edin və ya başqa model seçin.",
+      "network_error": "Server bu modelin təminatçısına qoşula bilmədi. Bir az sonra yenidən cəhd edin və ya başqa model seçin.",
+      "destination_blocked": "Bu serverin həmin modelin ünvanına qoşulmasına icazə verilmir. Administrator buna icazə verə bilər.",
+      "protocol_error": "Bu modelin təminatçısı anlaşılmayan cavab göndərdi. Yenidən cəhd edin və ya başqa model seçin.",
+      "capability_unsupported": "Bu model sorğunun tələb etdiyini edə bilmir. Başqa model seçin.",
+      "model_without_tools": "Bu model alətlərdən istifadə edə bilmir, sorğuya isə onlar lazımdır. Başqa model seçin.",
+      "model_without_pictures": "Bu model şəkilləri oxumur. Oxuyan bir model seçin."
+    },
+    "pictures": {
+      "blind": "{model} şəkilləri oxumur",
+      "refused": "Şəkilləri oxumaq mümkün olmadı",
+      "about": "Bu cavab şəkilləriniz olmadan yazılıb.",
+      "again": "Onları oxuyan modeliniz var: eyni sualı ona verin.",
+      "choose": "Şəkilləri oxuyan model seçin, sonra yenidən soruşun.",
+      "settings": "Model parametrlərində şəkilləri oxuyan model seçin, sonra yenidən soruşun.",
+      "with": "Bu modeldən soruş: {model}"
     }
   },
   "tools": {

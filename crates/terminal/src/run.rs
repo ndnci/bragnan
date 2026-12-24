@@ -107,6 +107,10 @@ pub struct Run {
     pub status: String,
     pub text: String,
     pub error: Option<String>,
+    /// What the model failed at, in plain words, when it is why.
+    pub trouble: Option<&'static str>,
+    /// The pictures its model could not read, and which one reads them (ADR-0145).
+    pub unseen: Option<String>,
     /// The limit it waits at, with what it found.
     pub limit: Option<String>,
     steps: Vec<(String, String)>,
@@ -214,6 +218,10 @@ impl Run {
                 self.filed = Filed::read(p);
                 News::Nothing
             }
+            "pictures.unseen" => {
+                self.unseen = Some(crate::trouble::unseen(p));
+                News::Nothing
+            }
             "run.choices" if p["limit"] == true => {
                 self.limit = text(&p["reason"]);
                 News::Nothing
@@ -225,6 +233,7 @@ impl Run {
                 self.status = status;
                 if let Some(message) = text(&p["error"]["message"]) {
                     self.error = Some(message);
+                    self.trouble = p["error"]["code"].as_str().and_then(crate::trouble::plainly);
                 }
                 if self.status != "paused" {
                     self.limit = None;
@@ -393,7 +402,20 @@ pub async fn follow(client: &mut Client, id: &str, look: &Look<'_>) -> Result<(R
             };
             print(&mut printed, &run.text, true, &read);
             if let Some(why) = run.error.as_deref().filter(|_| run.status == "failed") {
-                eprintln!("{}", look.ink.warning(&clean(why)));
+                match run.trouble {
+                    Some(plain) => {
+                        eprintln!("{}", look.ink.warning(plain));
+                        eprintln!("{}", look.ink.quiet(crate::trouble::ANOTHER));
+                        eprintln!(
+                            "{}",
+                            look.ink.quiet(&format!("The original error: {}", clean(why)))
+                        );
+                    }
+                    None => eprintln!("{}", look.ink.warning(&clean(why))),
+                }
+            }
+            if let Some(unseen) = &run.unseen {
+                eprintln!("{}", look.ink.warning(&clean(unseen)));
             }
             if run.status == "cancelled" {
                 eprintln!("{}", look.ink.warning("This request was cancelled."));

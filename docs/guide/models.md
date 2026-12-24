@@ -13,9 +13,9 @@
 | This server | models Bragnan downloads and runs for you: see [Models that run on this server](../operations/local-models.md) |
 | ChatGPT plan | your ChatGPT plan, after you sign in with ChatGPT: see [Use a subscription you already have](subscriptions.md) |
 
-Each kind declares what it can do (tools, images, embeddings, audio). A request that needs
-something a model cannot do is refused before it is sent, with the reason. Calls go through the
-egress guard. A server on a private address is reached only if an administrator allowed it.
+Each kind declares what it can do (tools, images, embeddings, audio), and the list of its models which
+ones read pictures: see [Pictures and models that read text alone](#pictures-and-models-that-read-text-alone).
+Calls go through the egress guard. A server on a private address is reached only if an administrator allowed it.
 
 ### Adding one
 
@@ -104,8 +104,26 @@ In the local and private profile, only models of your own infrastructure take ov
 nothing answers, the sphere says why and offers **Try again**, which sends the same message and files
 again, and **Choose another model**.
 
+What went wrong is said in a sentence, with what you can do: the key was refused, there is no credit
+left, the provider has a problem… **See the original error** shows what the provider answered, word for
+word, to copy into a message to its support.
+
 An administrator sets the number of attempts, from none to ten, and turns step 3 off in
 **Administration → Shared models → When a model does not answer**.
+
+## Pictures and models that read text alone
+
+Many models read text alone, sometimes under nearly the same name as one that reads pictures. When you
+send a photo:
+- if the model does not read pictures and another model of your list does, that one answers, and the
+  details of the request say so;
+- otherwise your model answers without the picture and tells you so. Under its answer, a card says why,
+  with a button to ask the same thing to a model of yours that reads pictures. Nothing is sent
+  again: neither the words nor the files.
+
+The list of **Choose a model** says which models read pictures, when their provider tells it. A
+model you chose for a message is never replaced for this. PDF, Word, Excel, PowerPoint and text files
+work with every model: their text is read on your server. The pages of a scan are pictures.
 
 ## When a request goes round in circles
 

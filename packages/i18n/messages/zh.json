@@ -1855,7 +1855,8 @@
       "researchOff": "关闭深度研究",
       "over": "此请求已结束。",
       "researchNotAllowed": "您的角色不包括深度研究。"
-    }
+    },
+    "readsPictures": "已切换到能读取图片的 {model}"
   },
   "blocks": {
     "kinds": {
@@ -9337,6 +9338,35 @@
         "all": "任何模型",
         "list": "{count} 个模型"
       }
+    },
+    "readsPictures": "能读取图片。",
+    "textOnly": "仅读取文本，不读取图片。"
+  },
+  "modelTrouble": {
+    "original": "查看原始错误",
+    "hideOriginal": "隐藏原始错误",
+    "failed": {
+      "auth_failed": "此模型的提供商拒绝了密钥。请在模型设置中检查密钥，或选择其他模型。",
+      "rate_limited": "此模型的提供商收到的请求过多。请一分钟后重试，或选择其他模型。",
+      "quota_exceeded": "此模型的提供商账户余额不足。请在其网站上充值，或选择其他模型。",
+      "bad_request": "此模型的提供商拒绝了该请求。请重试，或选择其他模型。",
+      "model_not_found": "提供商已不再提供此模型，或此密钥无法使用它。请选择其他模型。",
+      "unavailable": "此模型的提供商目前出现问题。请几分钟后重试，或选择其他模型。",
+      "network_error": "服务器无法连接到此模型的提供商。请稍后重试，或选择其他模型。",
+      "destination_blocked": "此服务器未获准连接到此模型的地址。管理员可以允许连接。",
+      "protocol_error": "此模型的提供商返回了无法理解的响应。请重试，或选择其他模型。",
+      "capability_unsupported": "此模型无法完成该请求所需的操作。请选择其他模型。",
+      "model_without_tools": "此模型无法使用工具，而该请求需要工具。请选择其他模型。",
+      "model_without_pictures": "此模型无法读取图片。请选择能读取图片的模型。"
+    },
+    "pictures": {
+      "blind": "{model} 无法读取图片",
+      "refused": "无法读取图片",
+      "about": "此回答是在没有您的图片的情况下写成的。",
+      "again": "您有一个能读取图片的模型：可以向它提出同样的问题。",
+      "choose": "请选择能读取图片的模型，然后再次提问。",
+      "settings": "请在模型设置中选择能读取图片的模型，然后再次提问。",
+      "with": "询问 {model}"
     }
   },
   "tools": {

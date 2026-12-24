@@ -1855,7 +1855,8 @@
       "researchOff": "Slå av dyp forskning",
       "over": "Denne forespørselen er over.",
       "researchNotAllowed": "Rollen din inkluderer ikke dyp forskning."
-    }
+    },
+    "readsPictures": "Byttet til {model}, som leser bilder"
   },
   "blocks": {
     "kinds": {
@@ -9337,6 +9338,35 @@
         "all": "Enhver modell",
         "list": "{count, plural, one {# modell} other {# modeller}}"
       }
+    },
+    "readsPictures": "Leser bilder.",
+    "textOnly": "Leser bare tekst, ikke bilder."
+  },
+  "modelTrouble": {
+    "original": "Se den opprinnelige feilen",
+    "hideOriginal": "Skjul den opprinnelige feilen",
+    "failed": {
+      "auth_failed": "Leverandøren av denne modellen avviste nøkkelen. Sjekk den i modellinnstillingene, eller velg en annen modell.",
+      "rate_limited": "Leverandøren av denne modellen får for mange forespørsler. Prøv igjen om et minutt, eller velg en annen modell.",
+      "quota_exceeded": "Det er ingen kreditt igjen hos leverandøren av denne modellen. Legg til kreditt på nettstedet deres, eller velg en annen modell.",
+      "bad_request": "Leverandøren av denne modellen avviste forespørselen. Prøv igjen, eller velg en annen modell.",
+      "model_not_found": "Leverandøren tilbyr ikke lenger denne modellen, eller ikke med denne nøkkelen. Velg en annen modell.",
+      "unavailable": "Leverandøren av denne modellen har et problem akkurat nå. Prøv igjen om noen minutter, eller velg en annen modell.",
+      "network_error": "Serveren nådde ikke leverandøren av denne modellen. Prøv igjen om et øyeblikk, eller velg en annen modell.",
+      "destination_blocked": "Denne serveren har ikke lov til å koble til adressen til denne modellen. En administrator kan tillate det.",
+      "protocol_error": "Leverandøren av denne modellen sendte et svar som ikke kunne forstås. Prøv igjen, eller velg en annen modell.",
+      "capability_unsupported": "Denne modellen kan ikke gjøre det forespørselen krever. Velg en annen modell.",
+      "model_without_tools": "Denne modellen kan ikke bruke verktøy, og forespørselen trenger det. Velg en annen modell.",
+      "model_without_pictures": "Denne modellen leser ikke bilder. Velg en som gjør det."
+    },
+    "pictures": {
+      "blind": "{model} leser ikke bilder",
+      "refused": "Bildene kunne ikke leses",
+      "about": "Dette svaret ble skrevet uten bildene dine.",
+      "again": "Du har en modell som leser dem: still den det samme spørsmålet.",
+      "choose": "Velg en modell som leser bilder, og spør igjen.",
+      "settings": "Velg en modell som leser bilder, i modellinnstillingene, og spør igjen.",
+      "with": "Spør {model}"
     }
   },
   "tools": {
