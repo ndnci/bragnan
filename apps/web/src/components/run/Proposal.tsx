@@ -98,6 +98,7 @@ export function ProposalCard({ proposal: p }: { proposal: Proposal }) {
     <section
       aria-label={t("title")}
       data-testid="proposal"
+      data-decide=""
       className="shrink-0 rounded-2xl border border-accent/40 bg-bg px-4 py-3"
     >
       <form

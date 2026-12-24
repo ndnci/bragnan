@@ -1563,6 +1563,8 @@ test("settings proposed: accepted under the answer, filled in for a key, or left
   await expect(card).toContainText("To send your film", { timeout: 30_000 });
   await expect(card).toContainText("2048");
   await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
+  // Following the end of the answer never hides what the decision is about.
+  await expect(card.getByText("Largest file", { exact: true })).toBeInViewport();
   await page.screenshot({ path: "e2e/.results/proposal-setting.png" });
   await card.getByRole("button", { name: "Accept", exact: true }).click();
   await expect(card).toContainText("Accepted: Largest file");

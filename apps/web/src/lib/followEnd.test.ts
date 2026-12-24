@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { endsOf, follows } from "./followEnd";
+import { endsOf, follows, restOf } from "./followEnd";
 
 describe("what there is more of around what a box shows", () => {
   const box = { scrollHeight: 1000, clientHeight: 400 };
@@ -31,5 +31,19 @@ describe("whether the end of an answer being written is followed", () => {
     // Asked to go to the start, still at the end: it has not moved yet.
     expect(follows(false, 600, { ...box, scrollTop: 600 }, false)).toBe(false);
     expect(follows(false, 600, { ...box, scrollTop: 598 }, false)).toBe(false);
+  });
+});
+
+describe("where the end of an answer is shown from", () => {
+  const box = { scrollHeight: 1000, clientHeight: 400 };
+  it("is the end of the text", () => {
+    expect(restOf(box, null)).toBe(600);
+    expect(restOf({ scrollHeight: 300, clientHeight: 400 }, null)).toBe(0);
+  });
+  it("keeps the top of a card that waits for a decision in sight", () => {
+    expect(restOf(box, 500)).toBe(492);
+    expect(restOf(box, 4)).toBe(0);
+    // All of it fits: the text above it shows too.
+    expect(restOf(box, 800)).toBe(600);
   });
 });

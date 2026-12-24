@@ -1101,7 +1101,7 @@ export function ApiReview({ id, proposed }: { id: string; proposed: boolean }) {
   const c = data.find((x) => x.id === id);
   if (c?.proposal)
     return (
-      <section aria-label={t("proposed.title")} data-testid="api-review" className="shrink-0">
+      <section aria-label={t("proposed.title")} data-testid="api-review" data-decide="" className="shrink-0">
         <ul className="m-0 list-none p-0">
           <ProposalRow connection={c} />
         </ul>

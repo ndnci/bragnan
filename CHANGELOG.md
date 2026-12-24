@@ -30,6 +30,8 @@ its Conventional Commits.
 - **Not an administrator? Ask one in one click.** They get the same card in their inbox, and you are told of the answer, with a
   button to go on with your request. In the web app, on the phone and in the terminal (`bragnan inbox --answer`).
 - Requests for a feature that is off now reach the people who may set it up, and wait in their inbox.
+- A card that waits for your decision under an answer is shown from its top: you see what you accept, also in a small window.
+- The inbox of the phone app reads what is new each time you open it.
 
 ### Topics
 - **Bragnan learns from the topics you choose.** Move a request to another topic, or leave it where it is when another one is

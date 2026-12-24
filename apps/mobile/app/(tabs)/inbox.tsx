@@ -2,8 +2,9 @@
  * Actions waiting for an answer, then the inbox one subject per line (ADR-0068): an automation or
  * a theme, with its unread count. Everything is fetched from the instance, never from a push.
  */
+import { useCallback, useState } from "react";
 import { RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
-import { useRouter } from "expo-router";
+import { useFocusEffect, useRouter } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "use-intl";
 import { approvalBatches } from "@bragnan/client";
@@ -61,7 +62,14 @@ export default function Inbox() {
       status: a.status,
     }));
   const items = subjects.data ?? [];
-  const refreshing = approvals.isFetching || subjects.isFetching || proposals.isFetching;
+  // The tab stays open behind the others: what waits for an answer is read again each time it is shown.
+  const readAgain = useCallback(() => qc.invalidateQueries({ queryKey: ["inbox"] }), [qc]);
+  useFocusEffect(
+    useCallback(() => {
+      void readAgain();
+    }, [readAgain]),
+  );
+  const [pulled, setPulled] = useState(false);
 
   return (
     <ScrollView
@@ -69,8 +77,11 @@ export default function Inbox() {
       contentContainerStyle={styles.body}
       refreshControl={
         <RefreshControl
-          refreshing={refreshing}
-          onRefresh={() => void qc.invalidateQueries({ queryKey: ["inbox"] })}
+          refreshing={pulled}
+          onRefresh={() => {
+            setPulled(true);
+            void readAgain().finally(() => setPulled(false));
+          }}
         />
       }
     >

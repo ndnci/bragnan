@@ -11,6 +11,8 @@ const NEAR = 24;
 const ROOM = 80;
 /** How long after a gesture the box still moves because of it. */
 const GESTURE = 400;
+/** What stays in sight above a card that waits for a decision. */
+const ABOVE = 8;
 /** The keys that go back up. */
 const UP = ["ArrowUp", "PageUp", "Home"];
 /** How long the end is still followed once all of it is written. */
@@ -44,6 +46,15 @@ export function follows(
 ): boolean {
   if (box.scrollTop < last) return was && !byPerson;
   return was || (box.scrollTop > last && !endsOf(box).below);
+}
+
+/**
+ * Where a box goes to show its end: never past the top of what waits for a decision (`data-decide`), whose
+ * buttons would be there without what they decide. `card`: how far below the start of the box it begins.
+ */
+export function restOf(box: { scrollHeight: number; clientHeight: number }, card: number | null): number {
+  const end = Math.max(0, box.scrollHeight - box.clientHeight);
+  return card === null ? end : Math.min(end, Math.max(0, card - ABOVE));
 }
 
 /** A text selected in there. */
@@ -125,7 +136,9 @@ export function useFollowEnd(writing: boolean) {
     const onGrowth = () => {
       if (isWriting.current || found.hasAttribute("data-filled")) fill();
       if (isWriting.current && following.current && !pointed() && !selected(body)) {
-        found.scrollTop = found.scrollHeight;
+        const card = body.querySelector("[data-decide]");
+        const start = found.getBoundingClientRect().top - found.scrollTop;
+        found.scrollTop = restOf(found, card && card.getBoundingClientRect().top - start);
         last = found.scrollTop;
       }
       look();
