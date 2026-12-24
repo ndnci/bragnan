@@ -513,6 +513,7 @@ dependencies = [
  "bragnan-tasks",
  "bragnan-vault",
  "bragnan-views",
+ "bragnan-ways-out",
  "bytes",
  "csv",
  "flate2",
@@ -1118,6 +1119,7 @@ dependencies = [
 name = "bragnan-net"
 version = "0.9.1"
 dependencies = [
+ "base64 0.23.1",
  "reqwest",
  "rustls-platform-verifier",
  "thiserror 2.0.21",
@@ -1125,6 +1127,7 @@ dependencies = [
  "tokio-rustls",
  "tokio-tungstenite",
  "url",
+ "uuid",
 ]
 
 [[package]]
@@ -1400,6 +1403,25 @@ dependencies = [
  "serde",
  "serde_json",
  "tracing",
+]
+
+[[package]]
+name = "bragnan-ways-out"
+version = "0.9.1"
+dependencies = [
+ "bragnan-core",
+ "bragnan-db",
+ "bragnan-net",
+ "bragnan-vault",
+ "serde",
+ "serde_json",
+ "sqlx",
+ "time",
+ "tokio",
+ "tracing",
+ "utoipa",
+ "uuid",
+ "zeroize",
 ]
 
 [[package]]
