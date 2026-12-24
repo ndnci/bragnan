@@ -14,6 +14,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 use crate::AppError;
+use crate::page::Connection;
 
 /// Version of the host API apps are written against. Apps declare a semver range (`"api": "^1"`).
 pub const HOST_API: semver::Version = semver::Version::new(1, 0, 0);
@@ -133,6 +134,9 @@ pub struct Manifest {
     pub tools: Vec<ToolManifest>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ui: Option<Ui>,
+    /// A page made of an answer and its views, drawn by Bragnan itself (ADR-0139, schema 2).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub page: Option<Page>,
     /// SQL files for the app's own SQLite database, applied in order and never edited once shipped.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub migrations: Vec<String>,
@@ -268,6 +272,17 @@ pub struct Ui {
     pub entry: String,
 }
 
+/// The page of an app that has no interface of its own: Markdown with the views of an answer.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Page {
+    /// The Markdown file inside the package.
+    pub entry: String,
+    /// The APIs its views read and its buttons send to. Each person connects their own.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub connections: Vec<Connection>,
+}
+
 fn bad(msg: impl Into<String>) -> AppError {
     AppError::Manifest(msg.into())
 }
@@ -346,7 +361,7 @@ pub fn host_allowed(allowed: &[String], host: &str) -> bool {
     })
 }
 
-fn check_localized(field: &str, text: &Localized, max: usize) -> Result<(), AppError> {
+pub(crate) fn check_localized(field: &str, text: &Localized, max: usize) -> Result<(), AppError> {
     let en = text.get("en").map(|s| s.trim()).unwrap_or_default();
     if en.is_empty() {
         return Err(bad(format!("{field} needs an English (\"en\") text")));
@@ -411,6 +426,7 @@ impl Manifest {
         files.extend(self.module.as_deref());
         files.extend(self.script.as_deref());
         files.extend(self.ui.as_ref().map(|u| u.entry.as_str()));
+        files.extend(self.page.as_ref().map(|p| p.entry.as_str()));
         files.extend(self.migrations.iter().map(String::as_str));
         files.extend(self.screenshots.iter().map(String::as_str));
         files.extend(self.cover.as_deref());
@@ -517,6 +533,15 @@ impl Manifest {
         {
             return Err(bad("\"ui.entry\" must be an .html file"));
         }
+        if let Some(page) = &self.page {
+            if !page.entry.ends_with(".md") || page.entry == README {
+                return Err(bad("\"page.entry\" must be a .md file of its own"));
+            }
+            if self.ui.is_some() {
+                return Err(bad("an app has a \"ui\" or a \"page\", not both"));
+            }
+            crate::page::check(&page.connections)?;
+        }
         if let Some(m) = &self.module
             && !m.ends_with(".wasm")
         {
@@ -558,6 +583,7 @@ impl Manifest {
             ("module", self.module.is_some()),
             ("script", self.script.is_some()),
             ("ui", self.ui.is_some()),
+            ("page", self.page.is_some()),
             ("tools", !self.tools.is_empty()),
             ("migrations", !self.migrations.is_empty()),
             ("permissions", !self.permission_list().is_empty()),
@@ -579,6 +605,7 @@ impl Manifest {
                 ("cover", self.cover.is_some()),
                 ("changelog", self.changelog.is_some()),
                 ("replaces", self.replaces.is_some()),
+                ("page", self.page.is_some()),
             ];
             if let Some((field, _)) = v2.iter().find(|(_, set)| *set) {
                 return Err(bad(format!("\"{field}\" needs \"schema\": 2")));
@@ -769,11 +796,15 @@ impl Manifest {
         if self.categories.is_empty() {
             return Err(bad("publishing to the catalog needs at least one category"));
         }
+        if let Some(page) = &self.page {
+            crate::page::check_public(&page.connections)?;
+        }
         self.check_publishable()
     }
 
     /// Everything the app may do, as stable strings the user confirms: `network:<host>`,
-    /// `storage:<MB>`, `secret:<name>`, `notifications`, `tool:<name>:<write|external>`.
+    /// `storage:<MB>`, `secret:<name>`, `notifications`, `tool:<name>:<write|external>`, and for each
+    /// API of its page `api_read:<name>:<what>` and `api_send:<name>:<what>`.
     pub fn permission_list(&self) -> Vec<String> {
         let p = &self.permissions;
         let mut out: Vec<String> = p.network.iter().map(|h| format!("network:{h}")).collect();
@@ -788,6 +819,10 @@ impl Manifest {
                 Effect::Write => out.push(format!("tool:{}:write", t.name)),
                 Effect::External => out.push(format!("tool:{}:external", t.name)),
             }
+        }
+        for c in self.page.iter().flat_map(|p| &p.connections) {
+            out.extend(c.reads.iter().map(|asks| format!("api_read:{}:{asks}", c.name)));
+            out.extend(c.sends.iter().map(|asks| format!("api_send:{}:{asks}", c.name)));
         }
         out
     }

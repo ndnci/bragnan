@@ -77,7 +77,7 @@ impl RunStarter for Waking {
         })
     }
 
-    fn run_script<'a>(&'a self, req: RunRequest) -> ScriptFuture<'a> {
+    fn run_script<'a>(&'a self, _scope: Scope, req: RunRequest) -> ScriptFuture<'a> {
         Box::pin(async move {
             assert_eq!(req.allow.as_deref(), Some(&["jobs.example".to_owned()][..]));
             let result = json!({

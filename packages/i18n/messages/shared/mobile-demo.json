@@ -76,12 +76,12 @@
   },
   "fr": {
     "requests": {
-      "trip": "Que dois-je préparer avant le voyage à Lisbonne ?",
+      "trip": "Que dois-je préparer avant le voyage à Lisbonne ?",
       "garden": "Résume où en est le projet du jardin.",
-      "week": "Quelles tâches sont à rendre cette semaine ?",
-      "budget": "Combien coûtera le voyage à Lisbonne selon qui vient ?",
+      "week": "Quelles tâches sont à rendre cette semaine ?",
+      "budget": "Combien coûtera le voyage à Lisbonne selon qui vient ?",
       "orbits": "Montrez-moi comment la Terre et la Lune tournent autour du Soleil.",
-      "plants": "De combien de plantes le jardin a-t-il besoin et combien coûteront-elles ?"
+      "plants": "De combien de plantes le jardin a-t-il besoin et combien coûteront-elles ?"
     },
     "plan": {
       "recall": {
@@ -102,7 +102,7 @@
       }
     },
     "budget": {
-      "intro": "Avec ces choix, cela coûte <b>{each}</b> par personne. Déplacez les valeurs : tout ce qui suit s'adapte.",
+      "intro": "Avec ces choix, cela coûte <b>{each}</b> par personne. Déplacez les valeurs : tout ce qui suit s’adapte.",
       "people": "Personnes",
       "nights": "Nuits",
       "hotel": "Hôtel",
@@ -116,20 +116,20 @@
       "rooms": "Chambres d’hôtel",
       "meals": "Repas",
       "visits": "Musées et tramways",
-      "chart": "Où va l'argent",
+      "chart": "Où va l’argent",
       "sharing": "Ce que chacun paie, selon la taille du groupe",
-      "question": "Quel hôtel dois-je retenir ?"
+      "question": "Quel hôtel dois-je retenir ?"
     },
     "orbits": {
-      "intro": "Voici une année entière, accélérée : appuyez sur lecture, et faites glisser la scène pour la voir sous un autre angle.",
+      "intro": "Voici une année entière, accélérée : appuyez sur lecture, et faites glisser la scène pour la voir sous un autre angle.",
       "title": "Une année autour du Soleil",
       "sun": "Soleil",
       "earth": "Terre",
       "moon": "Lune",
-      "scale": "Les tailles et les distances ne sont <b>pas à l’échelle</b> : avec les vraies, la Terre serait trop petite pour être vue."
+      "scale": "Les tailles et les distances ne sont <b>pas à l’échelle</b> : avec les vraies, la Terre serait trop petite pour être vue."
     },
     "plants": {
-      "intro": "Voici assez pour les trois plates-bandes surélevées. Modifiez la quantité de chacune : la commande ci-dessous suit, et elle peut être enregistrée en PDF.",
+      "intro": "Voici assez pour les trois plates-bandes surélevées. Modifiez la quantité de chacune : la commande ci-dessous suit, et elle peut être enregistrée en PDF.",
       "title": "Plantes pour les trois plates-bandes",
       "lavender": "Lavande",
       "rosemary": "Romarin",
@@ -137,7 +137,7 @@
       "lavenderAbout": "Le long du mur sud, une tous les 40 cm.",
       "rosemaryAbout": "Un au coin de chaque plate-bande.",
       "thymeAbout": "Couvre le sol, donc moins de désherbage.",
-      "badge": "Peu d'eau",
+      "badge": "Peu d’eau",
       "order": "Commande pour la pépinière Riverside",
       "plant": "Plante",
       "many": "Combien",
@@ -146,8 +146,8 @@
       "total": "Total",
       "left": "Il reste <b>{left}</b> du budget jardin pour la terrasse."
     },
-    "offlineReply": "Modèle de test hors ligne (aucun fournisseur d’IA n’est connecté) : j’ai reçu votre message « {request} ». Connectez un fournisseur dans Mon Bragnan <arrow></arrow> Modèles pour de vraies réponses.",
-    "unknownReply": "Ceci est la démo : elle ne répond qu’aux demandes de « Essayez ». Installez Bragnan sur votre serveur pour lui demander ce que vous voulez."
+    "offlineReply": "Modèle de test hors ligne (aucun fournisseur d’IA n’est connecté) : j’ai reçu votre message « {request} ». Connectez un fournisseur dans Mon Bragnan <arrow></arrow> Modèles pour de vraies réponses.",
+    "unknownReply": "Ceci est la démo : elle ne répond qu’aux demandes de « Essayez ». Installez Bragnan sur votre serveur pour lui demander ce que vous voulez."
   },
   "es": {
     "requests": {
@@ -186,7 +186,7 @@
       "total": "En total",
       "each": "Cada persona",
       "what": "Qué",
-      "cost": "Costo",
+      "cost": "Coste",
       "trains": "Billetes de tren",
       "rooms": "Habitaciones de hotel",
       "meals": "Comidas",
@@ -221,8 +221,8 @@
       "total": "En total",
       "left": "Quedan <b>{left}</b> del presupuesto del jardín para la terraza."
     },
-    "offlineReply": "Modelo de prueba sin conexión (no hay ningún proveedor de IA conectado): he recibido tu mensaje “{request}”. Conecta un proveedor en Mi Bragnan <arrow></arrow> Modelos para obtener respuestas reales.",
-    "unknownReply": "Esta es la demo: solo responde a las peticiones de “Prueba a preguntar”. Instala Bragnan en tu propio servidor para pedirle lo que quieras."
+    "offlineReply": "Modelo de prueba sin conexión (no hay ningún proveedor de IA conectado): he recibido tu mensaje «{request}». Conecta un proveedor en Mi Bragnan <arrow></arrow> Modelos para obtener respuestas reales.",
+    "unknownReply": "Esta es la demo: solo responde a las solicitudes de «Prueba a preguntar». Instala Bragnan en tu propio servidor para pedirle lo que quieras."
   },
   "it": {
     "requests": {
@@ -296,8 +296,8 @@
       "total": "Totale",
       "left": "Rimane <b>{left}</b> del budget del giardino per la terrazza."
     },
-    "offlineReply": "Modello di prova offline (nessun fornitore di IA collegato): ho ricevuto il tuo messaggio “{request}”. Collega un fornitore in Il mio Bragnan <arrow></arrow> Modelli per avere risposte vere.",
-    "unknownReply": "Questa è la demo: risponde solo alle richieste in “Prova a chiedere”. Installa Bragnan sul tuo server per chiedergli qualsiasi cosa."
+    "offlineReply": "Modello di prova offline (nessun fornitore di IA collegato): ho ricevuto il tuo messaggio «{request}». Collega un fornitore in Il mio Bragnan <arrow></arrow> Modelli per avere risposte vere.",
+    "unknownReply": "Questa è la demo: risponde solo alle richieste in «Prova a chiedere». Installa Bragnan sul tuo server per chiedergli qualsiasi cosa."
   },
   "de": {
     "requests": {
@@ -403,7 +403,7 @@
     },
     "budget": {
       "intro": "Met deze keuzes kost het <b>{each}</b> per persoon. Verplaats de waarden: alles hieronder volgt.",
-      "people": "Personen",
+      "people": "Mensen",
       "nights": "Nachten",
       "hotel": "Hotel",
       "alfama": "Alfama, oude stad",
@@ -472,8 +472,8 @@
         "about": "O que não pode esperar"
       },
       "list": {
-        "title": "Faça a lista",
-        "about": "De agora até a partida"
+        "title": "Fazer a lista",
+        "about": "Daqui até à partida"
       }
     },
     "budget": {
@@ -491,12 +491,12 @@
       "rooms": "Quartos de hotel",
       "meals": "Refeições",
       "visits": "Museus e elétricos",
-      "chart": "Onde o dinheiro é gasto",
+      "chart": "Onde vai o dinheiro",
       "sharing": "O que cada pessoa paga, por tamanho do grupo",
       "question": "Qual hotel devo ter em mente?"
     },
     "orbits": {
-      "intro": "Aqui está um ano inteiro, acelerado: carregue em play e arraste a cena para vê-la de outro lado.",
+      "intro": "Aqui está um ano inteiro, acelerado: carregue em play e arraste a cena para a ver de outro lado.",
       "title": "Um ano à volta do Sol",
       "sun": "Sol",
       "earth": "Terra",
@@ -521,7 +521,7 @@
       "total": "Total",
       "left": "Sobram <b>{left}</b> do orçamento do jardim para o terraço."
     },
-    "offlineReply": "Modelo de teste offline (nenhum provedor de IA está conectado): Recebi a sua mensagem “{request}”. Conecte um provedor de modelo em O meu Bragnan <arrow></arrow> Modelos para respostas reais.",
+    "offlineReply": "Modelo de teste offline (nenhum fornecedor de IA está ligado): Recebi a sua mensagem “{request}”. Ligue um fornecedor de modelo em O meu Bragnan <arrow></arrow> Modelos para respostas reais.",
     "unknownReply": "Esta é a demonstração: ela responde apenas aos pedidos em “Tente perguntar”. Instale o Bragnan no seu próprio servidor para perguntar qualquer coisa."
   },
   "sv": {
@@ -596,8 +596,8 @@
       "total": "Totalt",
       "left": "Det lämnar <b>{left}</b> av trädgårdsbudgeten till terrassen."
     },
-    "offlineReply": "Offline testmodell (ingen AI-leverantör är ansluten): Jag har mottagit ditt meddelande “{request}”. Anslut en modellleverantör i Min Bragnan <arrow></arrow> Modeller för riktiga svar.",
-    "unknownReply": "Detta är demon: den svarar endast på förfrågningar under “Prova att fråga”. Installera Bragnan på din egen server för att fråga den om vad som helst."
+    "offlineReply": "Offline testmodell (ingen AI-leverantör är ansluten): Jag har mottagit ditt meddelande ”{request}”. Anslut en modellleverantör i Min Bragnan <arrow></arrow> Modeller för riktiga svar.",
+    "unknownReply": "Detta är demon: den svarar endast på förfrågningar under ”Prova att fråga”. Installera Bragnan på din egen server för att fråga den om vad som helst."
   },
   "da": {
     "requests": {
@@ -746,7 +746,7 @@
       "total": "Totalt",
       "left": "Det gjenstår <b>{left}</b> av hagebudsjettet til terrassen."
     },
-    "offlineReply": "Offline testmodell (ingen AI-leverandør er tilkoblet): Jeg mottok meldingen din “{request}”. Koble til en modellleverandør i Min Bragnan <arrow></arrow> Modeller for ekte svar.",
+    "offlineReply": "Offline testmodell (ingen AI-leverandør er tilkoblet): Jeg mottok meldingen din «{request}». Koble til en modellleverandør i Min Bragnan <arrow></arrow> Modeller for ekte svar.",
     "unknownReply": "Dette er demoen: den svarer bare på forespørslene under «Prøv å spørre». Installer Bragnan på din egen server for å spørre den om hva som helst."
   },
   "fi": {
@@ -821,8 +821,8 @@
       "total": "Yhteensä",
       "left": "Puutarhabudjetista jää <b>{left}</b> terassille."
     },
-    "offlineReply": "Offline-testimalli (yhtään tekoälypalvelua ei ole yhdistetty): Vastaanotettu viestisi “{request}”. Yhdistä mallipalvelu kohdassa Oma Bragnan <arrow></arrow> Mallit saadaksesi oikeita vastauksia.",
-    "unknownReply": "Tämä on demo: se vastaa vain “Kokeile kysyä” -kohdan pyyntöihin. Asenna Bragnan omalle palvelimellesi kysyäksesi siltä mitä tahansa."
+    "offlineReply": "Offline-testimalli (yhtään tekoälypalvelua ei ole yhdistetty): Vastaanotettu viestisi ”{request}”. Yhdistä mallipalvelu kohdassa Oma Bragnan <arrow></arrow> Mallit saadaksesi oikeita vastauksia.",
+    "unknownReply": "Tämä on demo: se vastaa vain ”Kokeile kysyä” -kohdan pyyntöihin. Asenna Bragnan omalle palvelimellesi kysyäksesi siltä mitä tahansa."
   },
   "zh": {
     "requests": {
@@ -1029,7 +1029,7 @@
       "scale": "크기와 거리는 <b>실제 축척이 아닙니다</b>: 실제 크기라면 지구가 너무 작아서 보이지 않을 것입니다."
     },
     "plants": {
-      "intro": "높임 화단 세 개에 충분한 양입니다. 각 식물의 수량을 바꾸면 아래 주문서도 함께 바뀌며, PDF로 저장할 수 있습니다.",
+      "intro": "높은 화단 세 개에 충분한 양입니다. 각 식물의 수량을 바꾸면 아래 주문서도 함께 바뀌며, PDF로 저장할 수 있습니다.",
       "title": "세 화단을 위한 식물",
       "lavender": "라벤더",
       "rosemary": "로즈마리",
@@ -1121,8 +1121,8 @@
       "total": "الإجمالي",
       "left": "يتبقى <b>{left}</b> من ميزانية الحديقة للشرفة."
     },
-    "offlineReply": "نموذج اختبار دون اتصال (لا يوجد موفر ذكاء اصطناعي متصل): تلقيت رسالتك \"{request}\". قم بتوصيل موفر نموذج في Bragnan الخاص بي <arrow></arrow> النماذج للحصول على إجابات حقيقية.",
-    "unknownReply": "هذا هو العرض التوضيحي: يجيب فقط على الطلبات الموجودة ضمن \"حاول أن تسأل\". قم بتثبيت Bragnan على خادمك الخاص لتسأله أي شيء."
+    "offlineReply": "نموذج اختبار دون اتصال (لا يوجد موفر ذكاء اصطناعي متصل): تلقيت رسالتك “{request}”. قم بتوصيل موفر نموذج في Bragnan الخاص بي <arrow></arrow> النماذج للحصول على إجابات حقيقية.",
+    "unknownReply": "هذا هو العرض التوضيحي: يجيب فقط على الطلبات الموجودة ضمن “حاول أن تسأل”. قم بتثبيت Bragnan على خادمك الخاص لتسأله أي شيء."
   },
   "hi": {
     "requests": {
@@ -1276,12 +1276,12 @@
   },
   "hy": {
     "requests": {
-      "trip": "Ի՞նչ պետք է պատրաստեմ Լիսաբոն ուղևորությունից առաջ:",
-      "garden": "Ամփոփեք, թե որտեղ է գտնվում այգու նախագիծը:",
-      "week": "Ո՞ր առաջադրանքներն են վերջնաժամկետ ունեն այս շաբաթ:",
-      "budget": "Որքա՞ն կարժենա ուղևորությունը Լիսաբոն՝ կախված նրանից, թե ով է գալիս:",
-      "orbits": "Ցույց տվեք ինձ, թե ինչպես են Երկիրը և Լուսինը պտտվում Արեգակի շուրջը:",
-      "plants": "Քանի՞ բույս է անհրաժեշտ այգուն, և որքա՞ն կարժենան դրանք:"
+      "trip": "Ի՞նչ պետք է պատրաստեմ Լիսաբոն ուղևորությունից առաջ։",
+      "garden": "Ամփոփեք, թե որտեղ է գտնվում այգու նախագիծը։",
+      "week": "Ո՞ր առաջադրանքներն են վերջնաժամկետ ունեն այս շաբաթ։",
+      "budget": "Որքա՞ն կարժենա ուղևորությունը Լիսաբոն՝ կախված նրանից, թե ով է գալիս։",
+      "orbits": "Ցույց տվեք ինձ, թե ինչպես են Երկիրը և Լուսինը պտտվում Արեգակի շուրջը։",
+      "plants": "Քանի՞ բույս է անհրաժեշտ այգուն, և որքա՞ն կարժենան դրանք։"
     },
     "plan": {
       "recall": {
@@ -1297,12 +1297,12 @@
         "about": "Ինչը չի կարող սպասել"
       },
       "list": {
-        "title": "Կազմել ցուցակը",
+        "title": "Կազմել ցանկը",
         "about": "Այս պահից մինչև մեկնումը"
       }
     },
     "budget": {
-      "intro": "Այս ընտրություններով յուրաքանչյուրի համար արժե <b>{each}</b>։ Տեղափոխեք արժեքները. ամեն ինչ ներքևում հետևում է:",
+      "intro": "Այս ընտրություններով յուրաքանչյուրի համար արժե <b>{each}</b>։ Տեղափոխեք արժեքները. ամեն ինչ ներքևում հետևում է։",
       "people": "Մարդիկ",
       "nights": "Գիշերներ",
       "hotel": "Հյուրանոց",
@@ -1318,25 +1318,25 @@
       "visits": "Թանգարաններ և տրամվայներ",
       "chart": "Որտեղ են գնում գումարները",
       "sharing": "Ինչ է վճարում յուրաքանչյուր անձ՝ ըստ խմբի չափի",
-      "question": "Ո՞ր հյուրանոցը պետք է հիշեմ:"
+      "question": "Ո՞ր հյուրանոցը պետք է հիշեմ։"
     },
     "orbits": {
-      "intro": "Ահա մի ամբողջ տարի, արագացված՝ սեղմեք play, և քաշեք տեսարանը՝ այն մյուս կողմից դիտելու համար:",
+      "intro": "Ահա մի ամբողջ տարի, արագացված՝ սեղմեք play, և քաշեք տեսարանը՝ այն մյուս կողմից դիտելու համար։",
       "title": "Մեկ տարի Արեգակի շուրջ",
       "sun": "Արեգակ",
       "earth": "Երկիր",
       "moon": "Լուսին",
-      "scale": "Չափերը և հեռավորությունները <b>մասշտաբային չեն</b>. իրականների դեպքում Երկիրը չափազանց փոքր կլիներ տեսանելի լինելու համար:"
+      "scale": "Չափերը և հեռավորությունները <b>մասշտաբային չեն</b>. իրականների դեպքում Երկիրը չափազանց փոքր կլիներ տեսանելի լինելու համար։"
     },
     "plants": {
-      "intro": "Սա բավարար է երեք բարձրացված մարգերի համար: Փոխեք յուրաքանչյուրի քանակը. ստորև բերված պատվերը կփոխվի, և այն կարելի է պահել որպես PDF:",
+      "intro": "Սա բավարար է երեք բարձրացված մարգերի համար։ Փոխեք յուրաքանչյուրի քանակը. ստորև բերված պատվերը կփոխվի, և այն կարելի է պահել որպես PDF:",
       "title": "Բույսեր երեք մարգերի համար",
       "lavender": "Նարդոս",
       "rosemary": "Խնկունի",
       "thyme": "Սողացող ուրց",
-      "lavenderAbout": "Հարավային պատի երկայնքով, մեկը յուրաքանչյուր 40 սմ-ի վրա:",
-      "rosemaryAbout": "Մեկական յուրաքանչյուր մարգի անկյունում:",
-      "thymeAbout": "Ծածկում է գետինը, այնպես որ մոլախոտերն ավելի քիչ են:",
+      "lavenderAbout": "Հարավային պատի երկայնքով, մեկը յուրաքանչյուր 40 սմ-ի վրա։",
+      "rosemaryAbout": "Մեկական յուրաքանչյուր մարգի անկյունում։",
+      "thymeAbout": "Ծածկում է գետինը, այնպես որ մոլախոտերն ավելի քիչ են։",
       "badge": "Քիչ ջուր",
       "order": "Պատվեր Riverside Nursery-ի համար",
       "plant": "Բույս",
@@ -1346,8 +1346,8 @@
       "total": "Ընդհանուր",
       "left": "Այգու բյուջեից տեռասի համար մնում է <b>{left}</b>:"
     },
-    "offlineReply": "Անցանց թեստային մոդել (ոչ մի AI մատակարար միացված չէ). Ես ստացել եմ ձեր հաղորդագրությունը “{request}”. Միացրեք մոդելի մատակարար Իմ Bragnan-ում <arrow></arrow> Մոդելներ իրական պատասխանների համար:",
-    "unknownReply": "Սա դեմոն է. այն պատասխանում է միայն «Փորձեք հարցնել» բաժնի հարցումներին: Տեղադրեք Bragnan-ը ձեր սեփական սերվերում՝ ամեն ինչ հարցնելու համար:"
+    "offlineReply": "Անցանց թեստային մոդել (ոչ մի AI մատակարար միացված չէ). Ես ստացել եմ ձեր հաղորդագրությունը «{request}». Միացրեք մոդելի մատակարար Իմ Bragnan-ում <arrow></arrow> Մոդելներ իրական պատասխանների համար։",
+    "unknownReply": "Սա դեմոն է. այն պատասխանում է միայն «Փորձեք հարցնել» բաժնի հարցումներին։ Տեղադրեք Bragnan-ը ձեր սեփական սերվերում՝ ամեն ինչ հարցնելու համար։"
   },
   "ka": {
     "requests": {
@@ -1410,7 +1410,7 @@
       "rosemary": "როზმარინი",
       "thyme": "მცოცავი ბეგქონდარა",
       "lavenderAbout": "სამხრეთ კედლის გასწვრივ, ერთი ყოველ 40 სმ-ზე.",
-      "rosemaryAbout": "თითო ყოველი კვლის კუთხეში.",
+      "rosemaryAbout": "თითო თითოეული კვლის კუთხეში.",
       "thymeAbout": "ფარავს მიწას, ამიტომ სარეველა ნაკლებია.",
       "badge": "ცოტა წყალი",
       "order": "შეკვეთა Riverside Nursery-სთვის",
@@ -1421,8 +1421,8 @@
       "total": "სულ",
       "left": "ბაღის ბიუჯეტიდან ტერასისთვის რჩება <b>{left}</b>."
     },
-    "offlineReply": "ხაზგარეშე ტესტ მოდელი (AI პროვაიდერი არ არის დაკავშირებული): მე მივიღე თქვენი შეტყობინება “{request}”. დააკავშირეთ მოდელის პროვაიდერი ჩემს Bragnan-ში <arrow></arrow> მოდელები რეალური პასუხებისთვის.",
-    "unknownReply": "ეს არის დემო: ის პასუხობს მხოლოდ მოთხოვნებს “Try asking”-ის ქვეშ. დააინსტალირეთ Bragnan საკუთარ სერვერზე, რომ ჰკითხოთ მას ყველაფერი."
+    "offlineReply": "ხაზგარეშე ტესტ მოდელი (AI პროვაიდერი არ არის დაკავშირებული): მე მივიღე თქვენი შეტყობინება „{request}“. დააკავშირეთ მოდელის პროვაიდერი ჩემს Bragnan-ში <arrow></arrow> მოდელები რეალური პასუხებისთვის.",
+    "unknownReply": "ეს არის დემო: ის პასუხობს მხოლოდ მოთხოვნებს „Try asking“-ის ქვეშ. დააინსტალირეთ Bragnan საკუთარ სერვერზე, რომ ჰკითხოთ მას ყველაფერი."
   },
   "tr": {
     "requests": {
@@ -1444,7 +1444,7 @@
       },
       "first": {
         "title": "Öncelikli işleri önce yap",
-        "about": "Acele edilmesi gereken"
+        "about": "Acele edilmesi gerekenler"
       },
       "list": {
         "title": "Listeyi oluştur",
@@ -1452,7 +1452,7 @@
       }
     },
     "budget": {
-      "intro": "Bu seçimlerle, kişi başı <b>{each}</b> tutar. Değerleri hareket ettirin: aşağıdaki her şey buna göre değişir.",
+      "intro": "Bu seçimlerle, kişi başı <b>{each}</b> tutar. Değerleri değiştirin: aşağıdaki her şey buna göre güncellenir.",
       "people": "Kişi sayısı",
       "nights": "Gece sayısı",
       "hotel": "Otel",
@@ -1571,7 +1571,7 @@
       "total": "Итого",
       "left": "Остаётся <b>{left}</b> садового бюджета на террасу."
     },
-    "offlineReply": "Офлайн тестовая модель (не подключен AI-провайдер): Я получил ваше сообщение «{request}». Подключите провайдера модели в разделе «Мой Bragnan» <arrow></arrow> Модели для реальных ответов.",
+    "offlineReply": "Офлайн тестовая модель (не подключён AI-провайдер): Я получил ваше сообщение «{request}». Подключите провайдера модели в разделе «Мой Bragnan» <arrow></arrow> Модели для реальных ответов.",
     "unknownReply": "Это демо: оно отвечает только на запросы из раздела «Попробуйте спросить». Установите Bragnan на свой сервер, чтобы задавать ему любые вопросы."
   },
   "uk": {
@@ -1646,7 +1646,7 @@
       "total": "Загалом",
       "left": "Залишає <b>{left}</b> садового бюджету на терасу."
     },
-    "offlineReply": "Офлайн-тестова модель (не підключено жодного AI-постачальника): я отримав ваше повідомлення “{request}”. Підключіть постачальника моделей у розділі «Мій Bragnan» <arrow></arrow> Моделі, щоб отримувати реальні відповіді.",
+    "offlineReply": "Офлайн-тестова модель (не підключено жодного AI-постачальника): я отримав ваше повідомлення «{request}». Підключіть постачальника моделей у розділі «Мій Bragnan» <arrow></arrow> Моделі, щоб отримувати реальні відповіді.",
     "unknownReply": "Це демо: воно відповідає лише на запити з розділу «Спробуйте запитати». Встановіть Bragnan на власному сервері, щоб питати його про що завгодно."
   }
 }

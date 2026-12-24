@@ -118,6 +118,20 @@ Templates for **Coolify**, **Dokploy** and **OpenShip** are in
 At rest the four services use about 150 MiB of memory together; see
 [Resource use](docs/operations/resources.md) for measurements at rest and under load.
 
+## Moving from another assistant
+
+What you built elsewhere comes with you: conversations, memory, instructions, skills, automations, tasks, files and keys.
+
+1. Give Bragnan the file the other assistant exports, or let it fetch the folder from your server over SSH.
+2. It sees by itself which assistant it comes from, and shows what it found and where each thing will go.
+3. Untick what you do not want, then press **Import**.
+
+It reads 24 of them: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini**, Grok, DeepSeek, Mistral, Perplexity,
+OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan and
+Chatbox. What you have is backed up just before, an import can be undone, and automations arrive paused. The original archive
+is kept, encrypted, until you delete it. The [guide](docs/guide/import-from-another-assistant.md) says how to get the file
+from each one, and what some of them leave out of it.
+
 ## What it does
 
 - **Memory you can see.** What it learns is filed under topics and projects, with where it came
@@ -297,8 +311,10 @@ and architecture. The sources are in [`docs/`](docs); `make docs-dev` serves the
 - **[Discord](https://discord.gg/mxJagshw8j)**: ask a question, get help with an installation, show what you made.
 - **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: report a bug or propose an idea. A security problem goes through
   [SECURITY.md](SECURITY.md), never a public issue.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: give once or every month to NDNCI, the organization that makes
+  Bragnan, if it is useful to you.
 
-In the app, both are in **My Bragnan → Support**.
+In the app, all three are in **My Bragnan → Support**.
 
 ## Contributing
 

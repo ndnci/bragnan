@@ -18,6 +18,8 @@ fn words() -> Words {
         picture: "Picture",
         change_in_app: "Change these values in the app.",
         play_in_app: "Turn it around and play it in the app.",
+        live_in_app: "Open it in the app.",
+        send_in_app: "Send it in the app.",
         answer_form: "Answer in one message.",
         answer_choice: "Answer with a number.",
         answer_choices: "Answer with one or more numbers.",
@@ -102,12 +104,30 @@ fn what_does_not_fit_stays_as_written_and_is_told() {
     assert!(source[wrong[0].range.clone()].starts_with("```view:chart"));
     let good = block("chart", r#"{"type": "line", "series": [{"values": [1, 2]}]}"#);
     assert_eq!(
-        mend(&source, &format!("Here it is:\n\n{good}")),
+        mend(&source, &problems(&source), &format!("Here it is:\n\n{good}")),
         format!("Before.\n\n{good}\n\nAfter.")
     );
     // Nothing better, nothing changed.
-    assert_eq!(mend(&source, "Sorry."), source);
-    assert_eq!(mend(&source, &block("chart", "{}")), source);
+    assert_eq!(mend(&source, &problems(&source), "Sorry."), source);
+    assert_eq!(mend(&source, &problems(&source), &block("chart", "{}")), source);
+}
+
+#[test]
+fn a_live_view_written_again_keeps_what_it_reads() {
+    let source = block(
+        "table",
+        r#"{"source": {"api": "shop", "path": "/x"}, "columns": "Order"}"#,
+    );
+    let wrong = problems(&source);
+    assert_eq!(wrong.len(), 1);
+    let empty = block("table", r#"{"columns": [{"label": "Order"}], "rows": [[":id"]]}"#);
+    assert_eq!(mend(&source, &wrong, &empty), source);
+    let live = block(
+        "table",
+        r#"{"source": {"api": "shop", "path": "/x"}, "columns": [{"label": "Order"}],
+            "rows": {"each": "", "give": ["{{/id}}"]}}"#,
+    );
+    assert_eq!(mend(&source, &wrong, &live), live);
 }
 
 #[test]
@@ -272,4 +292,32 @@ fn the_views_of_an_answer_are_copied_as_text() {
         "{}",
         copied.html
     );
+}
+
+#[test]
+fn a_call_is_told_without_its_values() {
+    use serde_json::json;
+    for (call, told) in [
+        (
+            json!({ "path": "/people/{{email}}?x=1", "body": {} }),
+            "POST /people/{email}",
+        ),
+        (json!({ "path": "/people" }), "GET /people"),
+        (
+            json!({ "path": "/people/1", "method": "PATCH", "body": {} }),
+            "PATCH /people/1",
+        ),
+        (json!({ "graphql": "{ me { name } }" }), "GraphQL: me"),
+        (
+            json!({ "graphql": "mutation Add($t: String!) { # one\n note: addNote(text: $t, in: {a: 1}) @skip(if: false) { id } closeDay }" }),
+            "GraphQL: addNote, closeDay",
+        ),
+        (json!({ "graphql": "nothing" }), "GraphQL"),
+    ] {
+        assert_eq!(crate::live::asks(&call), told);
+        // Sent with the method the person was told, whether it is written or not.
+        if let Some(method) = crate::live::as_told(&call)["method"].as_str() {
+            assert!(told.starts_with(method));
+        }
+    }
 }

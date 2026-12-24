@@ -50,6 +50,8 @@ export function Composer({
   voice,
   onTalk,
   onOpen,
+  pane,
+  onPane: setPane,
 }: {
   ref?: Ref<HostInstance>;
   input: RefObject<ComponentRef<typeof TextInput> | null>;
@@ -71,13 +73,15 @@ export function Composer({
   onTalk: (conversation: boolean) => void;
   /** One of the last requests, to see again. */
   onOpen: (request: Opened) => void;
+  /** What is open of the +: a request that failed opens its list of models. */
+  pane: Pane | null;
+  onPane: (pane: Pane | null) => void;
 }) {
   const t = useTranslations("chat");
   const tc = useTranslations("common");
   const ts = useTranslations("shared.composer");
   const theme = useTheme();
   const speaking = useSpeaking();
-  const [pane, setPane] = useState<Pane | null>(null);
   const [recent, setRecent] = useState(false);
   const [cursor, setCursor] = useState({ start: 0, end: 0 });
   /** Something to tell the person, until they write again. */

@@ -1,8 +1,10 @@
 "use client";
 
+import { blockedOf, type Blocked } from "@bragnan/client/blocks";
 import type { Shown } from "@bragnan/client/asked";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
+import { picturesUnseen, type PicturesUnseen } from "@bragnan/client/modelTrouble";
 import type { PlanStep } from "@bragnan/client/stages";
 import { findPlace, type GuideStep } from "./guide";
 import { LiveSource } from "./liveSource";
@@ -24,6 +26,10 @@ export interface RunStep {
   summary: string | null;
   /** What the step created or changed (a task, an automation…), to open from the result. */
   subject: { kind: string; id: string } | null;
+  /** What it waits for while it runs, or what was full when it failed (ADR-0142). */
+  blocked?: Blocked | null;
+  /** Since when it waits. */
+  since?: string | null;
 }
 
 export interface PendingApproval {
@@ -223,6 +229,8 @@ export interface RunView {
   memory: UsedMemory[];
   created: CreatedMedia[];
   routing: ModelRouting | null;
+  /** The pictures its model could not read: it answered without them (ADR-0145). */
+  unseen: PicturesUnseen | null;
   /** Places the agent wants to show (the last guide it prepared). */
   guide: { id: string; steps: GuideStep[] } | null;
 }
@@ -263,6 +271,7 @@ export function useRunStream(runId: string): RunView {
     memory: [],
     created: [],
     routing: null,
+    unseen: null,
     guide: null,
   });
   const setPresence = useUi((s) => s.setPresence);
@@ -345,6 +354,8 @@ export function useRunStream(runId: string): RunView {
         status?: string;
         summary?: string | null;
         subject?: { kind?: string; id?: string } | null;
+        blocked?: unknown;
+        since?: string | null;
       };
       if (!p.step_id) return;
       const subject = p.subject?.kind && p.subject.id ? { kind: p.subject.kind, id: p.subject.id } : null;
@@ -359,6 +370,8 @@ export function useRunStream(runId: string): RunView {
                 status: p.status ?? s.status,
                 summary: p.summary ?? s.summary,
                 subject: subject ?? s.subject,
+                blocked: blockedOf(p.blocked),
+                since: p.since ?? null,
               }
             : s,
         ),
@@ -455,6 +468,10 @@ export function useRunStream(runId: string): RunView {
           chosenBy: p.chosen_by ?? null,
         },
       }));
+    });
+    source.addEventListener("pictures.unseen", (e) => {
+      const p = (parse(e as MessageEvent<string>).payload ?? {}) as Record<string, unknown>;
+      setView((v) => ({ ...v, unseen: picturesUnseen(p) }));
     });
     source.addEventListener("model.fallback", (e) => {
       const p = (parse(e as MessageEvent<string>).payload ?? {}) as {

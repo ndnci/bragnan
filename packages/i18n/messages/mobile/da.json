@@ -84,18 +84,18 @@
     "gone": "Slettes {time}",
     "step": "Trin {at} af {count}: {title}",
     "state": {
-      "queued": "Venter på sin tur",
+      "queued": "Venter på tur",
       "running": "Arbejder",
       "waiting": "Venter på dig",
-      "paused": "Pauset",
-      "blocked": "Blokeret: den kunne ikke afslutte",
+      "paused": "Pauseret",
+      "blocked": "Blokeret: kunne ikke afslutte",
       "stopped": "Stoppet af dig",
       "unread": "Afsluttet: nyt svar",
       "done": "Afsluttet"
     },
     "held": {
       "label": "Fortsætter “{title}”",
-      "about": "Din næste besked fortsætter med dette emne, uanset hvad den siger.",
+      "about": "Din næste besked fortsætter med dette emne, medmindre den tydeligvis handler om noget andet.",
       "leave": "Lad Bragnan vælge emnet for din næste besked"
     },
     "search": "Find en anmodning ud fra dens ord",
@@ -111,7 +111,9 @@
     "copied": "Kopieret",
     "table": "Tabel",
     "ticked": "Udført",
-    "notTicked": "Ikke udført"
+    "notTicked": "Ikke udført",
+    "appMade": "“{name}” er klar som udkast. Se på webstedet, hvad appen må, og installer den derefter.",
+    "openDraft": "Åbn udkastet"
   },
   "views": {
     "drawing": "Tegning…",
@@ -209,6 +211,61 @@
       "onAnother": "Denne model er for detaljeret til telefonens egen visning. Åbn den med en anden app, eller i Bragnan på en computer.",
       "open": "Åbn med en anden app",
       "turn": "Stryg med fingeren for at dreje den rundt."
+    },
+    "live": {
+      "settings": "Opdatering af dataene",
+      "refresh": "Læs igen nu",
+      "stale": "Kunne ikke læses igen: dette er hvad det viste før.",
+      "empty": "{api} har intet at vise her.",
+      "ask": "Denne del læser {asks} fra {api}. Du valgte at blive spurgt først.",
+      "allow": "Læs",
+      "readsOnly": "Kun læsning: din nøgle bliver på serveren.",
+      "keep": "Behold det læste",
+      "keepHelp": "Åbner du svaret igen inden for den tid, spørges {api} ikke.",
+      "keepNone": "Behold ikke",
+      "every": "Læs igen automatisk",
+      "everyHelp": "Kun mens svaret er på skærmen.",
+      "everyNone": "Aldrig",
+      "seconds": "{n, plural, one {# sekund} other {# sekunder}}",
+      "minutes": "{n, plural, one {# minut} other {# minutter}}",
+      "hours": "{n, plural, one {# time} other {# timer}}",
+      "days": "{n, plural, one {# dag} other {# dage}}",
+      "apis": "Åbn mine API'er",
+      "permissions": "Åbn Tilladelser",
+      "waysOut": "Åbn Internetudgange",
+      "fix": "Bed Bragnan om at rette det",
+      "fixSay": "“{title}” kunne ikke læses fra {api}. Ret det.",
+      "fixSaySend": "Knappen “{title}” kunne ikke sende til {api}. Ret det.",
+      "unfinished": "Vent, til svaret er færdigt.",
+      "sendTitle": "Send til {api}?",
+      "sendFields": "Det, du har udfyldt, sendes: {fields}.",
+      "sendWritten": "Kun det, som svaret indeholder, sendes, intet andet om dig.",
+      "sendOnce": "Du bliver ikke spurgt igen for denne knap.",
+      "sendEach": "Dette sletter noget: du bliver spurgt hver gang.",
+      "sentTo": "Sendt til {api}.",
+      "said": "{api} svarede: “{said}”",
+      "changed": "Det, der vises, er lige blevet ændret. Tjek det, og tryk igen.",
+      "again": "Udfyld igen",
+      "problems": {
+        "invalid": "Denne del er ikke skrevet korrekt.",
+        "waiting": "{api} venter på din godkendelse.",
+        "off": "{api} er slået fra.",
+        "no_key": "{api} har ingen nøgle, der virker.",
+        "read_only": "{api} kan læses, ikke ændres. Du kan tillade ændringer i dens indstillinger.",
+        "no_connection": "Ingen API ved navn {api} er tilsluttet.",
+        "not_allowed": "Dine tilladelser tillader ikke Bragnan at bruge denne API.",
+        "unauthorized": "{api} afviste nøglen, eller nøglen giver ikke adgang til dette.",
+        "not_found": "{api} har intet på denne adresse.",
+        "rate_limited": "{api} blev spurgt for ofte. Prøv igen senere.",
+        "unreachable": "{api} svarer ikke lige nu.",
+        "timeout": "{api} brugte for lang tid på at svare.",
+        "refused": "{api} afviste anmodningen.",
+        "too_large": "{api} sendte for meget til at vise det her.",
+        "not_json": "{api} svarede med noget, der ikke er data.",
+        "misfit": "Svaret fra {api} passer ikke her.",
+        "way_out": "Den internetudgang, der er valgt til API'er, lod intet slippe igennem. Kontrollér den, eller slå den fra, under Internetudgange.",
+        "address_refused": "Denne API afviser serverens adresse. En internetudgang kan hjælpe: vælg en til API'er under Internetudgange."
+      }
     }
   },
   "pick": {
@@ -301,7 +358,7 @@
     "hideDone": "Skjul udførte opgaver",
     "repeats": {
       "daily": "Hver dag",
-      "weekdays": "mandag til fredag",
+      "weekdays": "Mandag til fredag",
       "weekly": "Hver uge",
       "biweekly": "Hver anden uge",
       "monthly": "Hver måned",
@@ -396,18 +453,18 @@
   "private": {
     "start": "Privat",
     "about": {
-      "with_memory": "Bragnan svarer med det, den ved om dig, og husker intet fra denne samtale.",
-      "blank": "Modellen får intet at vide om dig: intet navn, ingen hukommelse, ingen filer, ingen kalender. Bragnan husker intet fra denne samtale."
+      "with_memory": "Bragnan svarer med, hvad det ved om dig, og husker intet fra denne samtale.",
+      "blank": "Modellen får intet om dig: intet navn, ingen hukommelse, ingen filer, ingen kalender. Bragnan husker intet fra denne samtale."
     },
     "goes": "Samtalen slettes {time} efter dens sidste besked.",
-    "limits": "Udbyderen af modellen modtager stadig dine beskeder. Hvad Bragnan laver eller sender på dit ord, forbliver, og det samme gør de filer, du vedhæfter.",
+    "limits": "Udbyderen af modellen modtager stadig dine beskeder. Hvad Bragnan laver eller sender på dit ord forbliver, og det samme gør de filer, du vedhæfter.",
     "chip": {
       "with_memory": "Privat",
       "blank": "Privat, uden hukommelse"
     },
     "leave": "Forlad denne private samtale",
     "deleteNow": "Slet nu",
-    "deleteSure": "Beskederne, trinene og svarene slettes for altid. Det, der stadig virker, stoppes."
+    "deleteSure": "Beskederne, trinene og svarene slettes for altid. Hvad der stadig virker, stoppes."
   },
   "helpers": {
     "title": "Hjælpere i arbejde",

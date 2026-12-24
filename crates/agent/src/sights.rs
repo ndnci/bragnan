@@ -103,17 +103,19 @@ fn named(messages: &[ChatMessage]) -> Option<(usize, Uuid)> {
     })
 }
 
-/// The messages with the picture they name last, for a model that reads pictures. The words of the earlier ones
+/// What a model that does not read pictures is told in place of one.
+pub const WORDS_ONLY: &str = "[The picture of the screen is not included: this model does not read pictures. The words above say what is on it.]";
+
+/// The messages with the picture they name last. The words of the earlier ones
 /// stay without theirs: what a screen showed before is of little use, and each picture costs.
 pub async fn shown(
     db: &Db,
     scope: Scope,
     run: Uuid,
     messages: &[ChatMessage],
-    sees: bool,
 ) -> Result<Vec<ChatMessage>, Error> {
     let mut messages = messages.to_vec();
-    let Some((at, id)) = named(&messages).filter(|_| sees) else {
+    let Some((at, id)) = named(&messages) else {
         return Ok(messages);
     };
     let mut tx = db.scoped(scope).await?;

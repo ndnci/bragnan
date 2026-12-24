@@ -7,6 +7,7 @@ use std::io;
 use std::path::{Component, Path, PathBuf};
 
 use crate::answer::Failed;
+use crate::order::What;
 use crate::rights::{Folder, Rights};
 
 /// The rights, and the places of this computer that they never open.
@@ -60,6 +61,28 @@ impl Reach {
             return Err(Failed::NotAllowed);
         }
         Ok(())
+    }
+
+    /// Whether the files of an order can be opened at all, as far as their paths say: nobody is asked about
+    /// what would be refused after a yes. Of several files, one that can is enough: the others are told one by
+    /// one. Nothing is touched, and all of it is checked again when it is done.
+    pub fn check_order(&self, what: &What) -> Result<(), Failed> {
+        let one = |path: &Path| {
+            let folder = self.rights.folder_of(path).ok_or(Failed::NotAllowed)?;
+            self.check(folder, path, what.changes())
+        };
+        let each: Vec<Result<(), Failed>> = match what {
+            What::Rights {} | What::Run { .. } => return Ok(()),
+            What::Move { moves } => moves
+                .iter()
+                .map(|m| one(&m.from).and_then(|()| one(&m.to)))
+                .collect(),
+            _ => what.paths().iter().map(|(path, _)| one(path)).collect(),
+        };
+        match each.iter().any(Result::is_ok) {
+            true => Ok(()),
+            false => each.into_iter().next().unwrap_or(Ok(())),
+        }
     }
 
     /// Whether a name may be shown in what a folder holds.

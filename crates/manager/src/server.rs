@@ -79,6 +79,7 @@ async fn status(State(m): State<Arc<Manager>>) -> Json<Status> {
         backups_kept: m.install.backups_kept(),
         backups_kept_days: m.install.number("BACKUP_KEEP_DAYS"),
         backups_kept_gb: m.install.number("BACKUP_KEEP_GB"),
+        backups: m.install.backups(),
         can_reboot: !install::rootless().await,
         memory: m.install.memory(memory_bytes),
         job: job::current(&m.install).await,
@@ -103,7 +104,7 @@ async fn start(State(m): State<Arc<Manager>>, body: axum::body::Bytes) -> Respon
     if !order.action.is_well_formed() {
         return problem(
             StatusCode::UNPROCESSABLE_ENTITY,
-            "not a version, a host name or a limit of memory",
+            "not a version, a host name, a backup or a limit of memory",
         );
     }
     let _one = m.starting.lock().await;

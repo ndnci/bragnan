@@ -1,5 +1,6 @@
 "use client";
 
+import { apiPermission } from "@bragnan/client/answerApp";
 import { Alert, Button, SegmentedControl, Textarea, TextInput } from "@mantine/core";
 import { useDebouncedValue } from "@mantine/hooks";
 import { IconArrowLeft, IconSearch } from "@tabler/icons-react";
@@ -24,6 +25,7 @@ import { useUi, usePanelRoute } from "@/lib/store";
 import { SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { AppFrame } from "./apps/AppFrame";
+import { AppPageView } from "./apps/AppPageView";
 import { AppModal } from "./apps/AppModal";
 import { DraftDetails, PublishModal } from "./apps/DraftDetails";
 import { PermissionReview } from "./apps/PermissionReview";
@@ -231,6 +233,8 @@ function Running({ appId, onBack }: { appId: string; onBack: () => void }) {
       </Button>
       {!apps.data ? (
         <PanelSkeleton rows={3} />
+      ) : version?.has_page ? (
+        <AppPageView appId={appId} name={name} />
       ) : version?.ui_entry ? (
         <AppFrame appId={appId} checksum={version.checksum} entry={version.ui_entry} title={name} />
       ) : (
@@ -284,10 +288,13 @@ function Review({
             onSuccess: () => {
               notify.saved(t(update_ ? "toast.updated" : "toast.installed", { name, version }));
               // The app goes on under another identifier: so does its page.
-              const { route, openApp } = useUi.getState();
+              const { route, openApp, go } = useUi.getState();
               if (page.item.replaced_by && route.panel === "apps" && route.app === page.item.app_id)
                 openApp(page.item.replaced_by);
               onClose();
+              // The page of an answer is there to be used, and says by itself what it still needs.
+              if (!update_ && permissions.some((p) => apiPermission(p)))
+                go({ panel: "apps", app: page.item.app_id, open: true });
             },
             onError: notify.error,
           },

@@ -6,6 +6,7 @@
 
 mod common;
 
+use std::collections::{BTreeMap, BTreeSet};
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
@@ -816,6 +817,20 @@ async fn what_is_left_aside_comes_later_from_the_same_archive() {
         .await
         .unwrap();
     assert_eq!(all.total, 2);
+    tx.commit().await.unwrap();
+
+    // Each time had its own backup before it, and undoing takes away what all of them brought.
+    let saved = [first.backup_id, second.backup_id, third.backup_id];
+    assert!(saved.iter().all(Option::is_some));
+    assert!(saved[0] != saved[1] && saved[1] != saved[2]);
+    imports::undo::start(&w.x, w.me, p.id).await.unwrap();
+    imports::undo::carry_out(&w.x, w.me, p.id).await.unwrap();
+    assert!(automations_of(&w).await.is_empty());
+    assert_eq!(count(&w, "SELECT count(*) FROM conversations").await, 0);
+    assert_eq!(
+        count(&w, "SELECT count(*) FROM files WHERE deleted_at IS NULL").await,
+        0
+    );
 }
 
 #[tokio::test]
@@ -840,4 +855,158 @@ async fn a_picture_that_comes_after_its_conversation_is_shown_in_it() {
         assert!(!pictures.is_empty());
         assert!(pictures.iter().all(|id| id.is_some() == there), "{pictures:?}");
     }
+}
+
+/// What the person has, by table, as it is; files aside, which go to the trash.
+async fn all_they_have(w: &World) -> BTreeMap<&'static str, BTreeSet<String>> {
+    let mut out = BTreeMap::new();
+    for t in bragnan_backups::tables::TABLES {
+        if matches!(t.name, "files" | "folders" | "file_versions") {
+            continue;
+        }
+        let rows: Vec<String> = sqlx::query_scalar(sqlx::AssertSqlSafe(format!(
+            "SELECT to_jsonb(x)::text FROM {} x",
+            t.name
+        )))
+        .fetch_all(w.db.system())
+        .await
+        .unwrap();
+        out.insert(t.name, rows.into_iter().collect());
+    }
+    out
+}
+
+async fn count(w: &World, sql: &'static str) -> i64 {
+    sqlx::query_scalar(sql).fetch_one(w.db.system()).await.unwrap()
+}
+
+/// Everything is backed up before an import, and all it brought can be taken away again, and nothing else.
+#[tokio::test]
+async fn an_import_is_undone_whole_and_can_be_done_again() {
+    let w = world().await;
+    let backups = bragnan_backups::Backups {
+        db: w.db.clone(),
+        stores: w.x.stores.clone(),
+        env: w.x.env.clone(),
+    };
+    let mut tx = w.db.scoped(w.me).await.unwrap();
+    bragnan_tasks::create(
+        &mut tx,
+        bragnan_tasks::Actor::user(w.me.user_id),
+        bragnan_tasks::NewTask {
+            workspace_id: None,
+            title: "Mine from before".into(),
+            fields: bragnan_tasks::Fields::default(),
+            proposed: false,
+        },
+    )
+    .await
+    .unwrap();
+    tx.commit().await.unwrap();
+    let before = all_they_have(&w).await;
+
+    let p = upload(&w, "hermes").await;
+    let secrets: Vec<Choice> = p
+        .preview
+        .secrets
+        .iter()
+        .map(|s| Choice {
+            id: s.id.clone(),
+            as_provider: true,
+        })
+        .collect();
+    assert!(!secrets.is_empty());
+    let done = run_import(&w.x, w.me, p.id, &secrets, &Read::default())
+        .await
+        .unwrap();
+    assert_eq!(
+        (done.steps[0].id.as_str(), done.steps[0].state.as_str()),
+        ("backup", "done")
+    );
+    let first = all_they_have(&w).await;
+    assert_ne!(before, first);
+    let mut tx = w.db.scoped(w.me).await.unwrap();
+    let saved = bragnan_backups::get(&mut tx, done.backup_id.unwrap())
+        .await
+        .unwrap();
+    assert_eq!(saved.reason, bragnan_backups::Reason::BeforeImport);
+    assert_eq!(
+        (saved.counts.tasks, saved.counts.conversations),
+        (1, 0),
+        "of before the import"
+    );
+    tx.commit().await.unwrap();
+    let files = count(&w, "SELECT count(*) FROM files WHERE deleted_at IS NULL").await;
+    assert!(files > 0);
+
+    let started = imports::undo::start(&w.x, w.me, p.id).await.unwrap();
+    assert_eq!(started.status, "undoing");
+    imports::undo::carry_out(&w.x, w.me, p.id).await.unwrap();
+    // The same job, delivered twice, does nothing more.
+    imports::undo::carry_out(&w.x, w.me, p.id).await.unwrap();
+    let mut tx = w.db.scoped(w.me).await.unwrap();
+    let undone = imports::get(&mut tx, p.id).await.unwrap();
+    tx.commit().await.unwrap();
+    assert_eq!(undone.status, "undone");
+    assert!(undone.archive_bytes.is_some(), "the archive stays");
+    for (table, rows) in &before {
+        assert_eq!(rows, &all_they_have(&w).await[table], "{table}");
+    }
+    assert_eq!(
+        count(&w, "SELECT count(*) FROM files WHERE deleted_at IS NULL").await
+            + count(&w, "SELECT count(*) FROM folders WHERE deleted_at IS NULL").await,
+        0,
+        "in the trash, with their folders"
+    );
+    let e = imports::undo::start(&w.x, w.me, p.id).await.unwrap_err();
+    assert_eq!(e.kind, ErrorKind::Conflict);
+
+    // The same import once more, from the archive that stayed.
+    let again = run_import(&w.x, w.me, p.id, &secrets, &Read::default())
+        .await
+        .unwrap();
+    let (a, b) = (done.report.unwrap(), again.report.unwrap());
+    assert_eq!(
+        (
+            a.conversations,
+            a.messages,
+            a.files_copied,
+            a.automations,
+            a.documents
+        ),
+        (
+            b.conversations,
+            b.messages,
+            b.files_copied,
+            b.automations,
+            b.documents
+        )
+    );
+    assert!(b.check.unwrap().whole);
+
+    // Going back to before it was undone: the import is there again, and can be undone.
+    let r = bragnan_backups::go_back(&backups, w.me, undone.undo_backup_id.unwrap())
+        .await
+        .unwrap();
+    let refused = runs::start(
+        &w.db,
+        w.me,
+        StartRun {
+            text: "Hello".into(),
+            ..Default::default()
+        },
+    )
+    .await
+    .unwrap_err();
+    assert_eq!(refused.kind, ErrorKind::Conflict, "nothing starts meanwhile");
+    bragnan_backups::carry_out(&backups, w.me, r.id).await.unwrap();
+    let now = all_they_have(&w).await;
+    for (table, rows) in &first {
+        if !matches!(*table, "secrets" | "model_providers") {
+            assert_eq!(rows, &now[table], "{table}");
+        }
+    }
+    imports::undo::start(&w.x, w.me, p.id).await.unwrap();
+    imports::undo::carry_out(&w.x, w.me, p.id).await.unwrap();
+    assert_eq!(before, all_they_have(&w).await);
 }

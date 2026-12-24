@@ -37,7 +37,7 @@ events and sends each answer with a request. Nothing listens on the computer. On
 ### A session that can do nothing else
 
 A computer has a session of its own kind, `computer`. The authentication of every other route does not know it: it is
-refused before any rule about roles is read, and a test asks every operation of the API with it. It reaches the five
+refused before any rule about roles is read, and a test asks every operation of the API with it. It reaches the four
 operations under `/api/v1/computer`. Whoever steals it can read the orders of that computer and answer them, and
 nothing of the person. A computer that has no other program of Bragnan is paired with a code of the kind `computer`;
 one that has asks for that second session with the first, and both end together. Connected again, the session it had

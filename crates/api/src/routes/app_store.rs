@@ -1218,6 +1218,9 @@ pub struct PublishBody {
     pub notes: String,
     /// Another license than the manifest's (SPDX): the draft takes it before it is sent.
     pub license: Option<String>,
+    /// The review found something personal in it, and the person wants it sent as it is.
+    #[serde(default)]
+    pub keep_personal: bool,
 }
 
 #[utoipa::path(post, operation_id = "publishAppDraft", path = "/api/v1/apps/drafts/{id}/publish", tag = "apps",
@@ -1250,6 +1253,7 @@ pub async fn publish(
         &signer,
         id,
         &body.notes,
+        body.keep_personal,
     )
     .await?;
     Ok((StatusCode::CREATED, Json(publication_dto(p))))

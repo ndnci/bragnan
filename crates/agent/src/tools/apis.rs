@@ -16,15 +16,20 @@ use std::time::Duration;
 
 use bragnan_apis::connect::{self, Request};
 use bragnan_apis::graphql::{self, Does};
-use bragnan_apis::http::{Answer, Failure};
+use bragnan_apis::http::{Answer, Failure, Key, Net};
 use bragnan_apis::services::{self, ListedOperation};
 use bragnan_apis::store::{self, Connection, Proposal, Update};
 use bragnan_apis::{Auth, Custom, Kind, Setup, Target};
 use bragnan_core::error::Error;
-use bragnan_db::{Tx, db_err, sqlx};
+use bragnan_db::{Db, Scope, Tx, db_err, sqlx};
+use bragnan_net::Policy;
 use bragnan_net::reqwest::Method;
 use bragnan_providers::BoxFuture;
+use bragnan_vault::Envelope;
+use bragnan_ways_out::{Picked, Tunnels, Use};
 use serde_json::{Value, json};
+
+use crate::ways;
 
 use super::{Effect, Refusal, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
 
@@ -46,17 +51,19 @@ const MAX_BODY: usize = 1024 * 1024;
 /// The private addresses an administrator allowed for APIs.
 type Private = Arc<Vec<String>>;
 
-pub fn all(private: Private) -> Vec<Arc<dyn Tool>> {
+pub fn all(private: Private, tunnels: Option<Tunnels>) -> Vec<Arc<dyn Tool>> {
     vec![
         Arc::new(ListTool(private.clone())),
         Arc::new(SearchTool),
         Arc::new(CallTool {
             private: private.clone(),
             writes: false,
+            tunnels: tunnels.clone(),
         }),
         Arc::new(CallTool {
             private: private.clone(),
             writes: true,
+            tunnels,
         }),
         Arc::new(ConnectTool(private.clone())),
         Arc::new(UpdateTool(private)),
@@ -88,24 +95,42 @@ fn explain(e: Error) -> ToolError {
     ToolError::Invalid(what.join("; "))
 }
 
-/// The connection the assistant names, or why there is none.
-async fn named(ctx: &ToolCtx, args: &Value) -> Result<Connection, ToolError> {
-    let slug = text(args, "api").unwrap_or_default().to_lowercase();
-    let mut tx = ctx.db.scoped(ctx.scope).await?;
-    let found = store::by_slug(&mut tx, &slug).await?;
-    tx.commit().await.map_err(db_err)?;
-    found.ok_or_else(|| ToolError::Invalid(format!("No connected API is named {slug}. See {LIST}.")))
+/// The names there are, for a call or a view that gave another.
+pub(crate) fn named_as(all: &[Connection]) -> String {
+    if all.is_empty() {
+        return "None is connected.".into();
+    }
+    let names: Vec<&str> = all.iter().take(30).map(|c| c.slug.as_str()).collect();
+    format!("The names are: {}.", names.join(", "))
 }
 
-/// Why a connection cannot be called now.
-fn unusable(c: &Connection) -> Option<String> {
+/// The connection the assistant names, or why there is none.
+async fn named(ctx: &ToolCtx, args: &Value) -> Result<Connection, ToolError> {
+    let name = text(args, "api").unwrap_or_default();
+    let mut tx = ctx.db.scoped(ctx.scope).await?;
+    let all = store::list(&mut tx).await?;
+    tx.commit().await.map_err(db_err)?;
+    store::meant(&all, name)
+        .cloned()
+        .ok_or_else(|| ToolError::Invalid(format!("No connected API is named {name}. {}", named_as(&all))))
+}
+
+/// Why a connection cannot be called now: a stable code, and words for the assistant.
+fn unusable(c: &Connection) -> Option<(&'static str, String)> {
     if c.setup.is_none() {
-        Some(format!(
-            "{} waits for the person's approval in My Bragnan → APIs. Tell them, and do not try again before.",
-            c.name
+        Some((
+            "waiting",
+            format!(
+                "{} waits for the person's approval in My Bragnan → APIs. Tell them, and do not try again \
+                 before.",
+                c.name
+            ),
         ))
     } else if !c.enabled {
-        Some(format!("The person turned {} off in My Bragnan → APIs.", c.name))
+        Some((
+            "off",
+            format!("The person turned {} off in My Bragnan → APIs.", c.name),
+        ))
     } else {
         None
     }
@@ -145,7 +170,7 @@ fn described(c: &Connection, private: &[String]) -> String {
         };
         line.push_str(&format!(" ({kind}, {})", t.base_url));
     }
-    if let Some(why) = unusable(c) {
+    if let Some((_, why)) = unusable(c) {
         return format!("{line}: {why}");
     }
     line.push_str(if c.allow_changes {
@@ -259,7 +284,7 @@ impl Tool for SearchTool {
     fn call(&self, ctx: ToolCtx, args: Value) -> BoxFuture<'_, Result<ToolOutput, ToolError>> {
         Box::pin(async move {
             let c = named(&ctx, &args).await?;
-            if let Some(why) = unusable(&c) {
+            if let Some((_, why)) = unusable(&c) {
                 return Err(ToolError::Failed(why));
             }
             let mut tx = ctx.db.scoped(ctx.scope).await?;
@@ -313,6 +338,7 @@ impl Tool for SearchTool {
 struct CallTool {
     private: Private,
     writes: bool,
+    tunnels: Option<Tunnels>,
 }
 
 fn call_parameters(methods: &[&str]) -> Value {
@@ -334,7 +360,7 @@ fn call_parameters(methods: &[&str]) -> Value {
     })
 }
 
-static READ_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
+pub(crate) static READ_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     name: READ,
     title: "Read from an API",
     description: "Reads data from an API the person connected: GET and HEAD requests, the few POST that only \
@@ -348,7 +374,7 @@ static READ_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     core: false,
 });
 
-static WRITE_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
+pub(crate) static WRITE_DEF: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     name: WRITE,
     title: "Change something through an API",
     description: "Creates, changes or deletes something in a service through an API the person connected: \
@@ -386,7 +412,7 @@ fn reads(target: &Target, args: &Value) -> Result<bool, ToolError> {
 }
 
 /// What a call asks, in a few words for people: never its values.
-fn shown(c: &Connection, args: &Value) -> String {
+pub(crate) fn shown(c: &Connection, args: &Value) -> String {
     let what = match text(args, "path") {
         Some(path) => format!(
             "{} {}",
@@ -398,28 +424,70 @@ fn shown(c: &Connection, args: &Value) -> String {
     format!("{}: {}", c.name, what.chars().take(160).collect::<String>())
 }
 
-impl CallTool {
-    async fn run(&self, ctx: &ToolCtx, args: &Value) -> Result<ToolOutput, ToolError> {
-        let c = named(ctx, args).await?;
-        if let Some(why) = unusable(&c) {
-            return Err(ToolError::Failed(why));
+/// Why a call was not sent, or got no answer.
+pub(crate) enum Unsent {
+    /// What was asked cannot be sent.
+    Invalid(String),
+    /// A stable code for the apps, and the same in words for the assistant.
+    NotReady(&'static str, String),
+    /// The API did not answer, with its host.
+    Unanswered(Failure, String),
+    /// Something between this server and the API (ADR-0137): a way out that let nothing through, or an API
+    /// that refuses the address it is called from. A stable code, and the same for the assistant.
+    OnTheWay(&'static str, ToolError),
+    Error(Error),
+}
+
+impl From<Error> for Unsent {
+    fn from(e: Error) -> Self {
+        Unsent::Error(e)
+    }
+}
+
+impl From<Unsent> for ToolError {
+    fn from(why: Unsent) -> Self {
+        match why {
+            Unsent::Invalid(m) | Unsent::Unanswered(Failure::Invalid(m), _) => ToolError::Invalid(m),
+            Unsent::NotReady(_, m) => ToolError::Failed(m),
+            Unsent::Unanswered(f, host) => ToolError::Failed(f.message(&host)),
+            Unsent::OnTheWay(_, e) => e,
+            Unsent::Error(e) => e.into(),
         }
-        let setup = c.setup.as_ref().map(|s| &s.0);
-        let target = match setup {
-            Some(s) => s.target(&self.private).map_err(explain)?,
-            None => return Err(ToolError::Failed("This API is not ready.".into())),
-        };
-        let reads = reads(&target, args)?;
-        if reads && self.writes {
-            return Err(ToolError::Invalid(format!("This call only reads: use {READ}.")));
+    }
+}
+
+/// Calls the APIs a person connected, for them: the assistant's tools, and what an answer shows or
+/// sends (`crate::live`). One way in, with the same rules.
+pub(crate) struct Caller<'a> {
+    pub db: &'a Db,
+    pub scope: Scope,
+    pub envelope: &'a Envelope,
+    pub private: &'a [String],
+    pub tunnels: Option<&'a Tunnels>,
+}
+
+impl Caller<'_> {
+    pub fn target(&self, c: &Connection) -> Result<Target, Unsent> {
+        if let Some((code, why)) = unusable(c) {
+            return Err(Unsent::NotReady(code, why));
         }
-        if !reads && !self.writes {
-            return Err(ToolError::Invalid(format!(
-                "This call changes something: use {WRITE}."
-            )));
+        match c.setup.as_ref().map(|s| &s.0) {
+            Some(s) => s
+                .target(self.private)
+                .map_err(|e| Unsent::Invalid(explain(e).told())),
+            None => Err(Unsent::NotReady("waiting", "This API is not ready.".into())),
         }
-        if !reads && !c.allow_changes {
-            return Err(ToolError::Failed(read_only(&c)));
+    }
+
+    /// Whether a call only reads.
+    pub fn reads(&self, target: &Target, args: &Value) -> Result<bool, Unsent> {
+        reads(target, args).map_err(|e| Unsent::Invalid(e.told()))
+    }
+
+    /// Sends `args` (`method`, `path`, `query`, `body`, `headers`, or `graphql` and `variables`).
+    pub async fn send(&self, c: &Connection, target: &Target, args: &Value) -> Result<Answer, Unsent> {
+        if !self.reads(target, args)? && !c.allow_changes {
+            return Err(Unsent::NotReady("read_only", read_only(c)));
         }
         let graphql_body;
         let body = if target.kind == Kind::Graphql {
@@ -432,7 +500,7 @@ impl CallTool {
             args.get("body").filter(|b| !b.is_null())
         };
         if body.is_some_and(|b| b.to_string().len() > MAX_BODY) {
-            return Err(ToolError::Invalid("the body is too large".into()));
+            return Err(Unsent::Invalid("the body is too large".into()));
         }
         let headers = args["headers"]
             .as_object()
@@ -443,31 +511,7 @@ impl CallTool {
         let method = match (target.kind, text(args, "method")) {
             (Kind::Graphql, _) => Method::POST,
             (_, m) => Method::from_bytes(m.unwrap_or("GET").as_bytes())
-                .map_err(|_| ToolError::Invalid("unsupported method".into()))?,
-        };
-        // Opened last, just before the call, and never out of it.
-        let key = match (&target.auth, c.secret_id) {
-            (Auth::None, _) => None,
-            (_, None) => {
-                return Err(ToolError::Failed(format!(
-                    "{} has no key. The person has to choose one in My Bragnan → APIs.",
-                    c.name
-                )));
-            }
-            (auth, Some(id)) => {
-                let mut tx = ctx.db.scoped(ctx.scope).await?;
-                let reason = format!("api:{}", c.slug);
-                let key =
-                    store::key(&mut tx, &ctx.envelope, ctx.scope, id, auth.needs_login(), &reason).await;
-                tx.commit().await.map_err(db_err)?;
-                Some(key.map_err(|_| {
-                    ToolError::Failed(format!(
-                        "The saved key of {} cannot be used any more. The person has to choose another in My \
-                         Bragnan → APIs.",
-                        c.name
-                    ))
-                })?)
-            }
+                .map_err(|_| Unsent::Invalid("unsupported method".into()))?,
         };
         let request = Request {
             method: Some(method),
@@ -477,17 +521,139 @@ impl CallTool {
             body,
             max: MAX_ANSWER,
         };
-        let answer = tokio::select! {
-            r = connect::request(&target, key, c.secret_id, request, &self.private) => r,
-            () = ctx.cancel.cancelled() => return Err(ToolError::Failed("cancelled".into())),
-        }
-        .map_err(|f| match f {
-            Failure::Invalid(m) => ToolError::Invalid(m),
-            f => ToolError::Failed(f.message(&target.host())),
-        })?;
-        if let Err(e) = store::record_use(&ctx.db, ctx.scope, c.id, answer.status).await {
+        let answer = self.by_the_way_out(c, target, request).await?;
+        if let Err(e) = store::record_use(self.db, self.scope, c.id, answer.status).await {
             tracing::warn!(error = %e.message, "could not record the use of an API connection");
         }
+        Ok(answer)
+    }
+
+    /// The call, by the way out the person chose for APIs. When the API refuses the address it is called
+    /// from, once more by the one kept for that.
+    async fn by_the_way_out(
+        &self,
+        c: &Connection,
+        target: &Target,
+        request: Request<'_>,
+    ) -> Result<Answer, Unsent> {
+        // An address of the person's own network is always reached directly.
+        let public = matches!(
+            bragnan_apis::endpoint(&target.base_url, self.private),
+            Ok((_, Policy::PublicOnly))
+        );
+        let host = target.host();
+        let picked = if public {
+            ways::of_person(self.db, self.scope, self.envelope, Use::Apis)
+                .await?
+                .filter(|p| p.sites.hold(&host))
+        } else {
+            None
+        };
+        let open = async |p: &Picked| {
+            ways::open(p, self.tunnels)
+                .await
+                .map_err(|e| Unsent::OnTheWay("way_out", e))
+        };
+        let (mut by, mut spare) = match picked {
+            Some(p) if p.only_when_refused => (None, Some(p)),
+            Some(p) => (Some(open(&p).await?), None),
+            None => (None, None),
+        };
+        loop {
+            let key = self.key(c, &target.auth).await?;
+            let net = Net {
+                private: self.private,
+                out: by.as_ref().map(|t| &t.out),
+            };
+            let answer = connect::request(target, key, c.secret_id, request.clone(), net)
+                .await
+                .map_err(|f| match (f, &by) {
+                    (Failure::WayOut(why), Some(t)) => {
+                        Unsent::OnTheWay("way_out", ways::broken(&t.label, why))
+                    }
+                    (f, _) => Unsent::Unanswered(f, host.clone()),
+                })?;
+            let Some(refusal) = answer.refused else {
+                return Ok(answer);
+            };
+            // The API never read the call: it is sent once more, by the way out kept for this.
+            match spare.take() {
+                Some(p) => by = Some(open(&p).await?),
+                None => {
+                    let tried = by.as_ref().map(|t| t.label.as_str());
+                    return Err(Unsent::OnTheWay(
+                        "address_refused",
+                        ways::refused(refusal, tried, &host),
+                    ));
+                }
+            }
+        }
+    }
+
+    /// Opened last, just before the call, and never out of it.
+    async fn key(&self, c: &Connection, auth: &Auth) -> Result<Option<Key>, Unsent> {
+        let id = match (auth, c.secret_id) {
+            (Auth::None, _) => return Ok(None),
+            (_, None) => {
+                return Err(Unsent::NotReady(
+                    "no_key",
+                    format!(
+                        "{} has no key. The person has to choose one in My Bragnan → APIs.",
+                        c.name
+                    ),
+                ));
+            }
+            (_, Some(id)) => id,
+        };
+        let mut tx = self.db.scoped(self.scope).await?;
+        let reason = format!("api:{}", c.slug);
+        let key = store::key(
+            &mut tx,
+            self.envelope,
+            self.scope,
+            id,
+            auth.needs_login(),
+            &reason,
+        )
+        .await;
+        tx.commit().await.map_err(db_err)?;
+        key.map(Some).map_err(|_| {
+            Unsent::NotReady(
+                "no_key",
+                format!(
+                    "The saved key of {} cannot be used any more. The person has to choose another in My \
+                     Bragnan → APIs.",
+                    c.name
+                ),
+            )
+        })
+    }
+}
+
+impl CallTool {
+    async fn run(&self, ctx: &ToolCtx, args: &Value) -> Result<ToolOutput, ToolError> {
+        let c = named(ctx, args).await?;
+        let caller = Caller {
+            db: &ctx.db,
+            scope: ctx.scope,
+            envelope: &ctx.envelope,
+            private: &self.private,
+            tunnels: self.tunnels.as_ref(),
+        };
+        let target = caller.target(&c)?;
+        let reads = caller.reads(&target, args)?;
+        if reads && self.writes {
+            return Err(ToolError::Invalid(format!("This call only reads: use {READ}.")));
+        }
+        if !reads && !self.writes {
+            return Err(ToolError::Invalid(format!(
+                "This call changes something: use {WRITE}."
+            )));
+        }
+        let answer = tokio::select! {
+            r = caller.send(&c, &target, args) => r?,
+            () = ctx.cancel.cancelled() => return Err(ToolError::Failed("cancelled".into())),
+        };
         Ok(ToolOutput {
             content: written(&c, &answer, text(args, "pick"))?,
             summary: format!("{} ({}).", shown(&c, args), answer.status),
@@ -586,7 +752,9 @@ impl Tool for CallTool {
                 return None;
             }
             let c = named(ctx, args).await.ok()?;
-            let told = unusable(&c).or_else(|| (!c.allow_changes).then(|| read_only(&c)))?;
+            let told = unusable(&c)
+                .map(|(_, words)| words)
+                .or_else(|| (!c.allow_changes).then(|| read_only(&c)))?;
             Some(Refusal {
                 summary: "This API connection may not change anything.",
                 told,
@@ -872,9 +1040,20 @@ impl Tool for ConnectTool {
                 .or(known)
                 .ok_or_else(|| ToolError::Invalid("name is required".into()))?;
             let mut tx = ctx.db.scoped(ctx.scope).await?;
+            let all = store::list(&mut tx).await?;
+            // A call that failed for another reason is no reason to connect the same thing twice.
+            if let Some(c) = store::meant(&all, &name)
+                && c.setup
+                    .as_ref()
+                    .is_some_and(|there| bragnan_apps::page::same_api(there, &setup))
+            {
+                return Err(ToolError::Invalid(format!(
+                    "{} is already connected: your calls and views name it {}.",
+                    c.name, c.slug
+                )));
+            }
             // The same proposal again (a retry) is the one already waiting.
-            let waiting = store::list(&mut tx)
-                .await?
+            let waiting = all
                 .into_iter()
                 .find(|c| c.setup.is_none() && c.proposal.as_ref().is_some_and(|p| p.setup == setup));
             let c = match waiting {

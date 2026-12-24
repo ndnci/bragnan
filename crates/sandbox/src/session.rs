@@ -50,8 +50,6 @@ pub const MAX_WAIT: u32 = 300;
 const DEFAULT_WAIT: u32 = 60;
 /// Standard error kept, from the end, to explain a program that stopped.
 const STDERR_TAIL: usize = 4096;
-/// How long a new session waits for a free slot.
-const QUEUE_WAIT: Duration = Duration::from_secs(30);
 
 /// Start a program for a session.
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -67,6 +65,9 @@ pub struct SessionRequest {
     /// With `network`, the sites the instance allows, as for a run.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub allow: Option<Vec<String>>,
+    /// With `network`, the way out everything goes by (ADR-0137). Nothing goes directly in its place.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub out: Option<bragnan_net::way_out::Written>,
     /// Start the browser driver (ADR-0028) instead of a command: `command` and `env` stay empty.
     #[serde(default)]
     pub browser: bool,
@@ -241,6 +242,7 @@ impl Sessions {
         settings: &Settings,
         slots: &Arc<Semaphore>,
         req: &SessionRequest,
+        wait: Duration,
     ) -> Result<String, RunError> {
         let env = validate(req)?;
         if req.browser {
@@ -251,7 +253,7 @@ impl Sessions {
                 return Err(RunError::Invalid(why));
             }
         }
-        let permit = tokio::time::timeout(QUEUE_WAIT, slots.clone().acquire_owned())
+        let permit = tokio::time::timeout(wait, slots.clone().acquire_owned())
             .await
             .map_err(|_| RunError::Busy)?
             .map_err(|_| RunError::Busy)?;
@@ -262,7 +264,7 @@ impl Sessions {
             (true, None) => return Err(RunError::Invalid("This sandbox has no network access.".into())),
             (true, Some(egress)) => {
                 let rules = egress.rules_for(req.allow.as_deref())?;
-                Some(runner::open_network(docker, egress, rules, &name).await?)
+                Some(runner::open_network(docker, egress, rules, req.out.clone(), &name).await?)
             }
         };
         let spec = if req.browser {
@@ -551,6 +553,7 @@ mod tests {
                 .collect(),
             network: false,
             allow: None,
+            out: None,
             browser: false,
         }
     }

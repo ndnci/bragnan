@@ -54,6 +54,7 @@ import { DisabledReason, InfoBadge } from "../Explain";
 import { ImportCards, useFileSize } from "./agentImport/ImportCards";
 import { ImportedConversations } from "./agentImport/ImportedConversations";
 import { Counted, ImportProgress, ProgressLine } from "./agentImport/ImportProgress";
+import { NotUndone, UndoButton, UndoneImport } from "./agentImport/UndoImport";
 import { SshImport } from "./ImportSsh";
 import { Select } from "../Select";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
@@ -64,6 +65,8 @@ const STATUS_COLOR: Record<string, string> = {
   done: "green",
   failed: "red",
   cancelled: "gray",
+  undoing: "yellow",
+  undone: "gray",
 };
 
 const NOT_READ: AgentImportDigestChoice = { documents: false, files: false, conversations: 0 };
@@ -136,7 +139,10 @@ export function ImportSettings() {
           retrying={run.isPending}
         />
       )}
-      {current && current.steps.length > 0 && (
+      {current && (current.status === "undoing" || current.status === "undone") && (
+        <UndoneImport item={current} onAgain={() => again(current)} starting={run.isPending} />
+      )}
+      {current && current.steps.length > 0 && !["undoing", "undone"].includes(current.status) && (
         <ImportProgress
           item={current}
           opened={steps}
@@ -145,7 +151,9 @@ export function ImportSettings() {
           retrying={run.isPending}
         />
       )}
-      {current && current.digest.status !== "none" && <DigestCard item={current} />}
+      {current && current.digest.status !== "none" && !["undoing", "undone"].includes(current.status) && (
+        <DigestCard item={current} />
+      )}
       {imports.data && imports.data.length > 0 && (
         <Card id="agent-import-history" title={t("history")}>
           <ul className="m-0 flex list-none flex-col gap-2 p-0">
@@ -708,7 +716,12 @@ function ReportCard({
   const r = item.report;
   const platform = t(`platforms.${item.platform}`);
   if (!r) return null;
-  const actions = item.steps.length > 0 ? <StepsButton onClick={onSteps} /> : undefined;
+  const actions = (
+    <>
+      {item.steps.length > 0 && <StepsButton onClick={onSteps} />}
+      <UndoButton item={item} />
+    </>
+  );
   if (r.error)
     return (
       <Card id="agent-import-report" title={t("steps.titleFailed", { platform })} actions={actions}>
@@ -720,6 +733,7 @@ function ReportCard({
             {tc("retry")}
           </Button>
         )}
+        <NotUndone item={item} />
         <KeptArchive item={item} />
       </Card>
     );
@@ -733,6 +747,7 @@ function ReportCard({
       intro={t("report.intro")}
       actions={actions}
     >
+      <NotUndone item={item} />
       {r.check && <Counted check={r.check} some={r.left_out.length > 0} />}
       <ImportCards
         done

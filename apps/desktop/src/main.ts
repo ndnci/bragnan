@@ -47,14 +47,18 @@ async function draw() {
       onclick,
     });
   const trouble = mine.trouble || look.trouble;
-  const alert =
-    trouble &&
+  const shown =
+    trouble !== null &&
+    trouble !== "" &&
     make(
       "div",
       { class: "alert", role: "alert" },
       make("p", {}, t(`errors.${trouble}`)),
       trouble === "browser" && look.waiting && make("code", {}, look.waiting.page),
     );
+  // An update that failed says so where it was asked for, not among the instances.
+  const ofUpdate = look.newer !== null && (trouble ?? "").startsWith("update");
+  const alert = !ofUpdate && shown;
 
   const form = (label: string, help: string, value: "address" | "code", submit: string, command: string) => {
     const input = make("input", {
@@ -95,7 +99,7 @@ async function draw() {
         make("p", {}, t("home.offered", { host: look.offered.host })),
         look.offered.fingerprint !== null && make("p", { class: "careful" }, t("home.offeredCareful")),
         look.offered.fingerprint !== null && make("code", {}, look.offered.fingerprint),
-        alert || null,
+        alert,
         button(t("home.accept", { host: look.offered.host }), () => void run("accept"), "main", "accept"),
         button(t("home.cancel"), () => void run("cancel")),
       );
@@ -104,7 +108,7 @@ async function draw() {
         "section",
         {},
         make("p", { role: "status" }, t("home.waiting", { host: look.waiting.host })),
-        alert || null,
+        alert,
         form(t("home.code"), "", "code", t("home.useCode"), "use_code"),
         button(t("home.again"), () => void run("connect", { address: mine.address }), "", "connect"),
         button(t("home.cancel"), () => void run("cancel")),
@@ -113,7 +117,7 @@ async function draw() {
       "section",
       {},
       make("p", {}, t("home.intro")),
-      alert || null,
+      alert,
       form(t("home.address"), t("home.addressHelp"), "address", t("home.connect"), "connect"),
       look.instances.length > 0 && button(t("home.cancel"), () => ((mine.another = false), void draw())),
     );
@@ -123,7 +127,7 @@ async function draw() {
     make(
       "section",
       {},
-      alert || null,
+      alert,
       make(
         "ul",
         { ariaLabel: t("home.yours") },
@@ -210,16 +214,23 @@ async function draw() {
       make("img", { src: "/logo.png", alt: "", width: 40, height: 40 }),
       make("h1", {}, t("home.title")),
     ),
-    ask ? connecting() : yours(),
-    options(),
     look.newer !== null
       ? make(
           "section",
           {},
-          make("p", { role: "status" }, t("options.newer", { version: look.newer })),
+          make(
+            "p",
+            { role: "status" },
+            t(mine.busy === "update_now" ? "options.updating" : "options.newer", { version: look.newer }),
+          ),
+          make("small", {}, t("options.updateHelp")),
+          ofUpdate && shown,
+          button(t("options.updateNow"), () => void run("update_now"), "main", "update_now"),
           button(t("options.update"), () => void run("update")),
         )
       : "",
+    ask ? connecting() : yours(),
+    options(),
     make("footer", {}, t("options.version", { version: look.version })),
   );
   // Drawn again under the person's fingers: they go on where they were.

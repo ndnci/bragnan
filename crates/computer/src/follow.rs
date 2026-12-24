@@ -271,6 +271,11 @@ impl<P: Person> Computer<P> {
             return Outcome::NotAllowed;
         };
         let decision = self.says(&rights, order);
+        if decision == Decision::AskHere
+            && let Err(why) = Reach::new(rights, &self.folder).check_order(&order.what)
+        {
+            return Outcome::Failed { why };
+        }
         match decision {
             Decision::Go => {}
             Decision::Refused => return Outcome::NotAllowed,
@@ -615,6 +620,33 @@ mod tests {
             assert_eq!(matches!(outcome, Outcome::Done { .. }), done, "{outcome:?}");
             assert_eq!(lab.asked.load(Ordering::Relaxed), 1);
         }
+    }
+
+    #[tokio::test]
+    async fn nobody_is_asked_about_what_is_never_opened() {
+        let mut lab = Lab::new("never", Ask::Here, true);
+        let (files, asked) = (lab.root.join("files"), lab.asked.clone());
+        fs::write(files.join(".env"), "KEY=1").unwrap();
+        let read = |path: PathBuf| What::Read { path };
+        let climbs = read(files.join("../files/a.txt"));
+        assert_eq!(lab.gives(climbs, |_| {}).await, Outcome::NotAllowed);
+        let kept = Outcome::Failed { why: Failed::Kept };
+        assert_eq!(lab.gives(read(files.join(".env")), |_| {}).await, kept);
+        let paths = vec![files.join(".env"), files.join(".ssh/id_rsa")];
+        assert_eq!(lab.gives(What::Delete { paths }, |_| {}).await, kept);
+        assert_eq!(asked.load(Ordering::Relaxed), 0);
+        // One of them can: it is asked, and the other one is told.
+        let to = |from: &str, to: &str| Move {
+            from: files.join(from),
+            to: files.join(to),
+        };
+        let moves = vec![to(".env", "env.txt"), to("a.txt", "b.txt")];
+        let outcome = lab.gives(What::Move { moves }, |_| {}).await;
+        assert!(
+            matches!(&outcome, Outcome::Done { result: Done::Several { done: 1, not_done } } if not_done.len() == 1),
+            "{outcome:?}"
+        );
+        assert_eq!(asked.load(Ordering::Relaxed), 1);
     }
 
     #[tokio::test]

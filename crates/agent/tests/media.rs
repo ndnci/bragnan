@@ -196,6 +196,7 @@ impl World {
                 display_name: None,
                 context_window: None,
                 uses: vec![],
+                sees: None,
             })
             .collect();
         providers::store_models(tx, id, &models).await.unwrap();

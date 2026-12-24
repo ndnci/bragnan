@@ -924,6 +924,7 @@ impl Desk<'_> {
         OpenRequest {
             reach: Reach::Nothing,
             allow: None,
+            out: None,
             kits: vec![folder.to_owned()],
         }
     }

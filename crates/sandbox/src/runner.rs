@@ -398,7 +398,7 @@ async fn attempt(docker: &Docker, s: &Settings, req: &RunRequest) -> Result<Atte
         (true, None) => return Err(RunError::Invalid("This sandbox has no network access.".into())),
         (true, Some(egress)) => {
             let rules = egress.rules_for(req.allow.as_deref())?;
-            Some(open_network(docker, egress, rules, &name).await?)
+            Some(open_network(docker, egress, rules, req.out.clone(), &name).await?)
         }
     };
     let spec = if build {
@@ -504,8 +504,14 @@ pub(crate) async fn open_network(
     docker: &Docker,
     egress: &Egress,
     rules: Arc<Rules>,
+    out: Option<bragnan_net::way_out::Written>,
     name: &str,
 ) -> Result<RunNet, RunError> {
+    let out = out
+        .map(bragnan_net::way_out::Out::try_from)
+        .transpose()
+        .map_err(|_| RunError::Invalid("This way out cannot be used.".into()))?
+        .map(Arc::new);
     let id = docker
         .create_network(
             name,
@@ -569,7 +575,13 @@ pub(crate) async fn open_network(
         Err(_) => return Err(RunError::Failed),
     };
     let log = Log::default();
-    let task = tokio::spawn(proxy::serve(listener, rules, log.clone()));
+    let service = proxy::Service {
+        rules,
+        out,
+        login: None,
+        log: Some(log.clone()),
+    };
+    let task = tokio::spawn(proxy::serve_by(listener, service));
     Ok(RunNet {
         id,
         name: name.to_owned(),

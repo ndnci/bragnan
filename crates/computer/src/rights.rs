@@ -1,7 +1,7 @@
 //! What Bragnan may do on this computer. It is chosen here, kept here, and nothing the instance sends
 //! changes it.
 
-use std::path::{Path, PathBuf};
+use std::path::{Component, Path, PathBuf};
 
 use std::time::Duration;
 
@@ -76,8 +76,11 @@ pub enum Decision {
 
 impl Rights {
     /// The deepest allowed folder that `path` is in: what is said of a folder counts for what is in it,
-    /// until something else is said of a folder inside.
+    /// until something else is said of a folder inside. A path that climbs (`..`) is in none.
     pub fn folder_of(&self, path: &Path) -> Option<&Folder> {
+        if path.components().any(|c| c == Component::ParentDir) {
+            return None;
+        }
         self.folders
             .iter()
             .filter(|f| path.starts_with(&f.path))
@@ -221,6 +224,8 @@ mod tests {
             (write("/home/ada/notes.txt"), Decision::Refused),
             (read("/home/adam/notes.txt"), Decision::Refused),
             (read("/etc/passwd"), Decision::Refused),
+            (read("/home/ada/work/../../eve/notes.txt"), Decision::Refused),
+            (read("/home/ada/work/../notes.txt"), Decision::Refused),
             (run("/usr/bin/git", "/home/ada/work"), Decision::Go),
             (run("/usr/bin/git", "/home/ada"), Decision::Refused),
             (run("/usr/bin/git", "/tmp"), Decision::Refused),

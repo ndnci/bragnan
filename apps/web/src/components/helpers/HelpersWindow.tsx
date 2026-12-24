@@ -74,7 +74,7 @@ export function HelpersWindow({
               size="compact-sm"
               variant="subtle"
               className="self-start"
-              leftSection={<IconArrowLeft size={15} className="rtl:-scale-x-100" aria-hidden="true" />}
+              leftSection={<IconArrowLeft size={15} aria-hidden="true" />}
               onClick={() => open(runId)}
             >
               {t("all")}
@@ -230,7 +230,7 @@ function All({ runId, busy, onOpen }: { runId: string; busy: boolean; onOpen: (i
               disabled={page === 0}
               // “1 to 50 of 120” is written beside it.
               data-reason-shown
-              leftSection={<IconChevronLeft size={13} className="rtl:-scale-x-100" aria-hidden="true" />}
+              leftSection={<IconChevronLeft size={13} aria-hidden="true" />}
               onClick={() => setPage(page - 1)}
             >
               {t("before")}
@@ -241,7 +241,7 @@ function All({ runId, busy, onOpen }: { runId: string; busy: boolean; onOpen: (i
               disabled={page >= last}
               // “1 to 50 of 120” is written beside it.
               data-reason-shown
-              rightSection={<IconChevronRight size={13} className="rtl:-scale-x-100" aria-hidden="true" />}
+              rightSection={<IconChevronRight size={13} aria-hidden="true" />}
               onClick={() => setPage(page + 1)}
             >
               {t("after")}

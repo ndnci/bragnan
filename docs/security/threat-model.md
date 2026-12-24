@@ -957,6 +957,27 @@ signature test vector.
 LocalAI's registries: Bragnan pins the image and the index, not those engines. A model added by its
 address was checked by nobody. Install this part only if you need it.
 
+### Ways out to the internet
+
+A member or an administrator makes requests leave by a proxy or a VPN (ADR-0137), so that a site sees another
+address than the server's.
+
+- The egress guard decides first. The core resolves and checks the name of the site, and gives the way out the
+  address it checked, never the name: at the other end of a tunnel to a home, a name could be a printer. Private
+  addresses never go through one, and the address of a proxy must be public itself.
+- Nothing goes directly in place of one that fails. Tailscale goes out directly, without a word, when its device is
+  gone: the tunnels ask for its state before and after each connection, and refuse it then. A way out by which
+  sites still see the server's address is not used.
+- A member's own is seen and used by them alone (row-level security). Its password, its file or its key is
+  sealed with the envelope encryption, never sent back, and asked again when its address changes.
+- The tunnels run in a container of their own: not root, no capability, read-only, no port published. The commands
+  a WireGuard file can hold are never run: only the fields Bragnan knows are kept.
+- The model cannot add, change or turn one on. It is told of a refusal only on a sign that means the address and
+  nothing else, and no test for people is ever answered.
+
+**Residual:** whoever runs a way out sees the names of the sites and how much is exchanged. The person answers
+for what leaves by their home.
+
 ### Eavesdropping and voice
 
 - In the instance's voice mode, recordings go from the browser to the API and from the API to the

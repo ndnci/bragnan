@@ -7,6 +7,7 @@ use std::sync::Arc;
 
 use axum::{Router, body::Body};
 use bragnan_api::{AppState, router};
+use bragnan_core::blocks::{Blocked, Kind};
 use bragnan_core::config::Config;
 use bragnan_db::testing::fresh_db;
 use bragnan_identity::bootstrap::{self, BootstrapState};
@@ -223,6 +224,43 @@ async fn health_checks_per_role_workers_and_redacted_diagnostics() {
         host["facts"],
         json!({ "cause": "load", "load": 320.4, "cores": 4, "memory_free": 41.0, "waits": true })
     );
+
+    // A limit met once says nothing; three times in a day, administrators are told, once, and Health lists it.
+    let full = Blocked::new(Kind::SandboxPrograms).at(2, 2).could_take(4);
+    bragnan_notify::blocks::met(&db, &full).await;
+    let limits = |body: &str| {
+        let report: Value = serde_json::from_str(body).unwrap();
+        let checks = report["checks"].as_array().unwrap().clone();
+        checks.into_iter().find(|c| c["id"] == "limits").unwrap()
+    };
+    let (_, _, body) = call(&app, req("GET", "/api/v1/health", &ada, Value::Null)).await;
+    assert_eq!(limits(&body)["status"], "ok");
+    for _ in 0..4 {
+        bragnan_notify::blocks::met(&db, &full).await;
+    }
+    // A limit of one person is not counted.
+    bragnan_notify::blocks::met(&db, &Blocked::new(Kind::StorageQuota)).await;
+    let (_, _, body) = call(&app, req("GET", "/api/v1/health", &ada, Value::Null)).await;
+    let check = limits(&body);
+    assert_eq!(check["status"], "warning");
+    assert_eq!(check["facts"]["count"], 1);
+    let item = &check["facts"]["items"][0];
+    assert_eq!(
+        (
+            &item["kind"],
+            &item["times"],
+            &item["limit"],
+            &item["recommended"]
+        ),
+        (&json!("sandbox_programs"), &json!(5), &json!(2), &json!(4))
+    );
+    let told: i64 = bragnan_db::sqlx::query_scalar(
+        "SELECT count(*) FROM notifications WHERE kind = 'instance.limit_reached'",
+    )
+    .fetch_one(db.system())
+    .await
+    .unwrap();
+    assert_eq!(told, 1);
 
     // Someone else sees only what concerns their own account.
     let (_, _, inv) = call(

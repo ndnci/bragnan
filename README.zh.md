@@ -102,6 +102,17 @@ get.bragnan.com 仅重定向到该文件，并且安装程序无论如何都会�
 
 空闲时，四个服务总共使用约 150 MiB 内存；请参阅[资源使用](docs/operations/resources.md)了解空闲和负载下的测量数据。
 
+<!-- from 404e9eb7a8f8 -->
+## 从其他助手迁移
+
+您在其他地方构建的内容会随您一起迁移：对话、记忆、指令、技能、自动化流程、任务、文件以及密钥。
+
+1. 给 Bragnan 提供其他助手导出的文件，或者让它通过 SSH 从您的服务器拉取文件夹。
+2. 它会自动识别来自哪个助手，并展示找到的内容以及每一项将被放置的位置。
+3. 取消勾选您不需要的项目，然后点击 **导入**。
+
+它能读取 24 种助手的数据：**OpenClaw、Hermes Agent、Claude Code、ChatGPT、Claude、Gemini**、Grok、DeepSeek、Mistral、Perplexity、OpenBot、nanobot、ZeroClaw、NullClaw、PicoClaw、NanoClaw、Open WebUI、LibreChat、LobeHub、AnythingLLM、Khoj、Goose、Jan 和 Chatbox。在导入之前，系统会自动对当前内容进行备份，导入操作可以撤销，且自动化流程会以暂停状态导入。原始归档文件会被加密保留，直到您主动删除。这份[指南](docs/guide/import-from-another-assistant.md)说明了如何从每种工具获取文件，以及其中某些工具会遗漏哪些内容。
+
 <!-- from 1f497189a5c1 -->
 ## 功能概览
 
@@ -229,13 +240,14 @@ Bragnan 掌握着您的邮件、文件和资金的密钥，因此其设计遵循
 
 **<https://docs.bragnan.com>**：安装指南、设置助手、各功能详解、模型与成本、备份与恢复、设备配对、应用开发、API 接口、安全机制及架构说明。文档源码位于 [`docs/`](docs) 目录；运行 `make docs-dev` 可在本地启动文档服务。
 
-<!-- from 3c8a163c9674 -->
+<!-- from adb58dea2bde -->
 ## 社区
 
 - **[Discord](https://discord.gg/mxJagshw8j)**：提问、获取安装帮助、展示您的作品。
 - **[GitHub Issues](https://github.com/ndnci/bragnan/issues)**：报告错误或提出建议。安全问题请通过 [SECURITY.md](SECURITY.md) 提交，切勿公开提交 Issue。
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**：如果 Bragnan 对您有用，可以向开发它的组织 NDNCI 一次性或按月捐助。
 
-在应用中，这两项均位于 **我的 Bragnan → 支持** 中。
+在应用中，这三项均位于 **我的 Bragnan → 支持** 中。
 
 <!-- from 0d743703ccfd -->
 ## 贡献

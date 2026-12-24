@@ -118,11 +118,31 @@ async fn was_shown(db: &Db, scope: Scope, run_id: Uuid, url: &str) -> Result<boo
     .fetch_all(&mut *tx)
     .await
     .map_err(db_err)?;
+    // Or an API the person connected gave it, for a live view of this answer (ADR-0138).
+    let live: Vec<serde_json::Value> =
+        sqlx::query_scalar("SELECT data FROM answer_live WHERE run_id = $1 AND strpos(data::text, $2) > 0")
+            .bind(run_id)
+            .bind(url)
+            .fetch_all(&mut *tx)
+            .await
+            .map_err(db_err)?;
     tx.commit().await.map_err(db_err)?;
+    if live.iter().any(|data| holds(data, url)) {
+        return Ok(true);
+    }
     Ok(messages
         .into_iter()
         .filter_map(|m| serde_json::from_value::<ChatMessage>(m).ok())
         .any(|m| gives(&m, url)))
+}
+
+fn holds(data: &serde_json::Value, url: &str) -> bool {
+    match data {
+        serde_json::Value::String(s) => s == url,
+        serde_json::Value::Array(all) => all.iter().any(|v| holds(v, url)),
+        serde_json::Value::Object(all) => all.values().any(|v| holds(v, url)),
+        _ => false,
+    }
 }
 
 fn gives(message: &ChatMessage, url: &str) -> bool {

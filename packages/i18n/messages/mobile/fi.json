@@ -8,7 +8,7 @@
     "wrongPassword": "Tämä salasana ei ole oikein.",
     "role": "Roolisi tässä instanssissa ei salli tätä. Kysy joltakulta, joka hallinnoi ihmisiä siellä.",
     "offline": "Ei yhteyttä kohteeseen {host}. Tarkista verkkoyhteys.",
-    "done": "Valmis",
+    "done": "Tehty",
     "leaveDemo": "Poistu demosta"
   },
   "connect": {
@@ -78,24 +78,24 @@
     "close": "Sulje pyynnöt",
     "topics": "{count, plural, one {# pyyntö} other {# pyyntöä}}",
     "count": "{count, plural, one {# kysymys} other {# kysymystä}}",
-    "openLabel": "Avaa “{title}”: {state}",
+    "openLabel": "Avaa ”{title}”: {state}",
     "new": "Uusi pyyntö",
-    "putAway": "Laita “{title}” pois",
+    "putAway": "Laita ”{title}” sivuun",
     "gone": "Poistetaan {time}",
     "step": "Vaihe {at}/{count}: {title}",
     "state": {
       "queued": "Odottaa vuoroaan",
-      "running": "Käynnissä",
+      "running": "Työn alla",
       "waiting": "Odottaa sinua",
       "paused": "Keskeytetty",
       "blocked": "Estetty: se ei voinut valmistua",
-      "stopped": "Pysäytetty",
+      "stopped": "Pysäytit tämän",
       "unread": "Valmis: uusi vastaus",
       "done": "Valmis"
     },
     "held": {
-      "label": "Jatkaa “{title}”",
-      "about": "Seuraava viestisi jatkaa tätä aihetta, olipa se mitä tahansa.",
+      "label": "Jatkaa ”{title}”",
+      "about": "Seuraava viestisi jatkaa tätä aihetta, ellei se selvästi koske jotain muuta.",
       "leave": "Anna Bragnanin valita seuraavan viestisi aihe"
     },
     "search": "Etsi pyyntöä sen sanoilla",
@@ -111,10 +111,12 @@
     "copied": "Kopioitu",
     "table": "Taulukko",
     "ticked": "Tehty",
-    "notTicked": "Ei tehty"
+    "notTicked": "Ei tehty",
+    "appMade": "”{name}” on valmis luonnoksena. Katso sivustolta, mitä sovellus saa tehdä, ja asenna se sitten.",
+    "openDraft": "Avaa luonnos"
   },
   "views": {
-    "drawing": "Piirros…",
+    "drawing": "Piirretään…",
     "table": "Taulukko",
     "chart": "Kaavio",
     "diagram": "Diagrammi",
@@ -209,6 +211,61 @@
       "onAnother": "Tämä malli on liian yksityiskohtainen puhelimen omaan näkymään. Avaa se toisella sovelluksella tai Bragnanissa tietokoneella.",
       "open": "Avaa toisella sovelluksella",
       "turn": "Liu'uta sormea kääntääksesi sitä."
+    },
+    "live": {
+      "settings": "Tietojen päivitys",
+      "refresh": "Lue uudelleen nyt",
+      "stale": "Uudelleenluku ei onnistunut: tässä on aiemmin näytetty sisältö.",
+      "empty": "Palvelulla {api} ei ole tässä mitään näytettävää.",
+      "ask": "Tämä osa lukee {asks} palvelusta {api}. Valitsit, että sinulta kysytään ensin.",
+      "allow": "Lue",
+      "readsOnly": "Vain luku: avaimesi pysyy palvelimella.",
+      "keep": "Säilytä luettu",
+      "keepHelp": "Jos avaat vastauksen uudelleen tämän ajan kuluessa, palvelusta {api} ei kysytä mitään.",
+      "keepNone": "Älä säilytä",
+      "every": "Lue uudelleen automaattisesti",
+      "everyHelp": "Vain, kun vastaus on näytöllä.",
+      "everyNone": "Ei koskaan",
+      "seconds": "{n, plural, one {# sekunti} other {# sekuntia}}",
+      "minutes": "{n, plural, one {# minuutti} other {# minuuttia}}",
+      "hours": "{n, plural, one {# tunti} other {# tuntia}}",
+      "days": "{n, plural, one {# päivä} other {# päivää}}",
+      "apis": "Avaa omat API:t",
+      "permissions": "Avaa Käyttöoikeudet",
+      "waysOut": "Avaa Internet-reitit",
+      "fix": "Pyydä Bragnania korjaamaan se",
+      "fixSay": "Kohdetta ”{title}” ei voitu lukea palvelusta {api}. Korjaa se.",
+      "fixSaySend": "Painiketta ”{title}” ei voitu lähettää kohteeseen {api}. Korjaa se.",
+      "unfinished": "Odota, että vastaus on valmis.",
+      "sendTitle": "Lähetetäänkö palveluun {api}?",
+      "sendFields": "Täyttämäsi tiedot lähetetään: {fields}.",
+      "sendWritten": "Vain tämän vastauksen sisältö lähetetään, ei mitään muuta sinusta.",
+      "sendOnce": "Tästä painikkeesta ei kysytä uudelleen.",
+      "sendEach": "Tämä poistaa jotain: sinulta kysytään joka kerta.",
+      "sentTo": "Lähetetty palveluun {api}.",
+      "said": "{api} vastasi: ”{said}”",
+      "changed": "Tämän näyttämä sisältö on juuri muuttunut. Tarkista se ja paina sitten uudelleen.",
+      "again": "Täytä uudelleen",
+      "problems": {
+        "invalid": "Tämä osa ei ole kirjoitettu oikein.",
+        "waiting": "{api} odottaa hyväksyntääsi.",
+        "off": "{api} on pois päältä.",
+        "no_key": "Palvelulla {api} ei ole toimivaa avainta.",
+        "read_only": "Palvelua {api} saa lukea, mutta ei muuttaa. Voit sallia muutokset sen asetuksissa.",
+        "no_connection": "Yhtään API:a nimeltä {api} ei ole yhdistetty.",
+        "not_allowed": "Käyttöoikeutesi eivät salli Bragnanin käyttää tätä API:a.",
+        "unauthorized": "{api} hylkäsi avaimen, tai avain ei anna pääsyä tähän.",
+        "not_found": "Palvelulla {api} ei ole mitään tässä osoitteessa.",
+        "rate_limited": "Palvelulta {api} kysyttiin liian usein. Yritä myöhemmin uudelleen.",
+        "unreachable": "{api} ei vastaa tällä hetkellä.",
+        "timeout": "{api} vastasi liian hitaasti.",
+        "refused": "{api} hylkäsi pyynnön.",
+        "too_large": "{api} lähetti liikaa tässä näytettäväksi.",
+        "not_json": "{api} vastasi jollakin, joka ei ole dataa.",
+        "misfit": "Palvelun {api} vastaus ei sovi tähän.",
+        "way_out": "API:ille valittu internet-reitti ei päästänyt mitään läpi. Tarkista se tai poista se käytöstä kohdassa Internet-reitit.",
+        "address_refused": "Tämä API torjuu palvelimen osoitteen. Internet-reitti voi auttaa: valitse API:ille sellainen kohdassa Internet-reitit."
+      }
     }
   },
   "pick": {
@@ -375,15 +432,15 @@
     }
   },
   "filed": {
-    "moved": "Tämä koskee jotain muuta, joten Bragnan arkistoi sen aiheesi “{title}” alle.",
-    "openedNew": "Tämä koskee jotain muuta, joten Bragnan avasi sille aiheen: “{title}”.",
-    "joined": "Arkistoitu aiheesi “{title}” alle.",
-    "exists": "Sinulla on jo aihe tästä, “{title}”: pyyntösi on siellä.",
-    "looksLike": "Tämä näyttää toiselta aiheeltasi: “{title}”.",
+    "moved": "Tämä koskee jotain muuta, joten Bragnan arkistoi sen aiheesi ”{title}” alle.",
+    "openedNew": "Tämä koskee jotain muuta, joten Bragnan avasi sille aiheen: ”{title}”.",
+    "joined": "Arkistoitu aiheesi ”{title}” alle.",
+    "exists": "Sinulla on jo aihe tästä, ”{title}”: pyyntösi on siellä.",
+    "looksLike": "Tämä näyttää toiselta aiheeltasi: ”{title}”.",
     "looksNew": "Tämä näyttää uudelta aiheelta.",
-    "putBack": "Palauta se “{title}” alle",
+    "putBack": "Palauta se ”{title}” alle",
     "keepApart": "Luo uusi aihe tälle pyynnölle",
-    "moveThere": "Siirrä aiheeseen “{title}”",
+    "moveThere": "Siirrä aiheeseen ”{title}”",
     "makeNew": "Luo uusi aihe tälle pyynnölle",
     "stay": "Jätä tähän",
     "learned": "Olet itse jo siirtänyt samankaltaisen pyynnön sinne.",
@@ -396,23 +453,23 @@
   "private": {
     "start": "Yksityinen",
     "about": {
-      "with_memory": "Bragnan vastaa sillä, mitä se tietää sinusta, eikä muista mitään tästä keskustelusta.",
+      "with_memory": "Bragnan vastaa tietämiensä perusteella sinusta, eikä muista mitään tästä keskustelusta.",
       "blank": "Malli ei saa mitään tietoa sinusta: ei nimeä, ei muistia, ei tiedostoja, ei kalenteria. Bragnan ei muista mitään tästä keskustelusta."
     },
     "goes": "Keskustelu poistetaan {time} viimeisen viestin jälkeen.",
-    "limits": "Mallin tarjoaja vastaanottaa edelleen viestisi. Se, mitä Bragnan tekee tai lähettää käskystäsi, säilyy, samoin kuin liittämäsi tiedostot.",
+    "limits": "Mallin tarjoaja saa edelleen viestisi. Se mitä Bragnan luo tai lähettää käskystäsi säilyy, samoin kuin liittämäsi tiedostot.",
     "chip": {
       "with_memory": "Yksityinen",
       "blank": "Yksityinen, ilman muistia"
     },
     "leave": "Poistu tästä yksityisestä keskustelusta",
     "deleteNow": "Poista nyt",
-    "deleteSure": "Viestit, vaiheet ja vastaukset poistetaan pysyvästi. Se, mikä vielä toimii, pysäytetään."
+    "deleteSure": "Viestit, vaiheet ja vastaukset poistetaan pysyvästi. Mikä vielä toimii, pysäytetään."
   },
   "helpers": {
-    "title": "Auttajat työssä",
+    "title": "Auttajat töissä",
     "count": "{count, plural, one {# auttaja} other {# auttajaa}}",
-    "working": "{count, plural, one {# auttaja} other {# auttajaa}}, {working} työssä",
+    "working": "{count, plural, one {# auttaja} other {# auttajaa}}, {working} töissä",
     "named": "Auttaja {number} · {goal}",
     "nameless": "Auttaja {number}",
     "state": {

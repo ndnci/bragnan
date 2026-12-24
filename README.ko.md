@@ -102,6 +102,17 @@ get.bragnan.com은 해당 파일로 리디렉션만 하며, 설치 프로그램�
 
 대기 상태에서 네 서비스가 함께 약 150MiB의 메모리를 사용합니다. 대기 및 부하 상태의 측정값은 [리소스 사용량](docs/operations/resources.md)을 참고하세요.
 
+<!-- from 404e9eb7a8f8 -->
+## 다른 어시스턴트에서 옮겨 오기
+
+다른 곳에서 쌓아 온 것이 그대로 함께 옵니다: 대화, 메모리, 지침, 스킬, 자동화, 작업, 파일 및 키.
+
+1. Bragnan에 다른 어시스턴트가 내보낸 파일을 제공하거나, SSH를 통해 서버에서 폴더를 가져오게 하세요.
+2. 어떤 어시스턴트에서 왔는지 스스로 알아내고, 찾은 내용과 각 항목이 어디로 이동할지 표시합니다.
+3. 원하지 않는 항목은 체크 해제한 후 **가져오기**를 누르세요.
+
+24개 어시스턴트의 데이터를 읽습니다: **OpenClaw, Hermes Agent, Claude Code, ChatGPT, Claude, Gemini**, Grok, DeepSeek, Mistral, Perplexity, OpenBot, nanobot, ZeroClaw, NullClaw, PicoClaw, NanoClaw, Open WebUI, LibreChat, LobeHub, AnythingLLM, Khoj, Goose, Jan 및 Chatbox. 지금 있는 데이터는 가져오기 직전에 백업되며, 가져오기는 취소할 수 있고, 자동화는 일시 중지된 상태로 들어옵니다. 원본 아카이브는 삭제할 때까지 암호화된 상태로 보관됩니다. [가이드](docs/guide/import-from-another-assistant.md)에는 각각에서 파일을 가져오는 방법과 일부에서 누락되는 내용이 설명되어 있습니다.
+
 <!-- from 1f497189a5c1 -->
 ## 기능
 
@@ -246,13 +257,14 @@ SSRF에 대한 이그레스 가드, 비밀에 대한 봉투 암호화, API 또�
 
 **<https://docs.bragnan.com>**: 설치, 설정 도우미, 각 기능별 가이드, 모델 및 비용, 백업 및 복원, 기기 페어링, 앱 작성, API, 보안 및 아키텍처에 대한 내용을 다룹니다. 소스는 [`docs/`](docs)에 있으며, `make docs-dev` 명령어로 로컬에서 문서를 제공할 수 있습니다.
 
-<!-- from 3c8a163c9674 -->
+<!-- from adb58dea2bde -->
 ## 커뮤니티
 
 - **[Discord](https://discord.gg/mxJagshw8j)**: 질문을 하거나, 설치 관련 도움을 받거나, 만든 작품을 공유할 수 있습니다.
 - **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: 버그를 신고하거나 아이디어를 제안할 수 있습니다. 보안 문제는 공개 이슈가 아닌 [SECURITY.md](SECURITY.md)를 통해 제출해 주세요.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: Bragnan이 도움이 되었다면 Bragnan을 만드는 조직인 NDNCI에 한 번 또는 매달 후원할 수 있습니다.
 
-앱에서는 두 항목 모두 **내 Bragnan → 지원**에서 확인할 수 있습니다.
+앱에서는 세 항목 모두 **내 Bragnan → 지원**에서 확인할 수 있습니다.
 
 <!-- from 0d743703ccfd -->
 ## 기여하기
