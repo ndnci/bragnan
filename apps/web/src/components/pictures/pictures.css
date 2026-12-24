@@ -1,0 +1,120 @@
+/* Pictures: in a message, in a row that moves, and as large as the screen. */
+.picture-open {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+}
+.picture-gone {
+  display: grid;
+  place-items: center;
+  min-height: 90px;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+.picture-under {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+/* At an end: it stays where it is, so that nothing moves under the pointer. */
+.picture-under [data-off] {
+  opacity: 0.35;
+}
+.picture-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.picture-viewer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.picture-large {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-width: min(320px, 80vw);
+  touch-action: pan-y pinch-zoom;
+}
+.picture-large .markdown-picture {
+  width: auto;
+  max-width: 100%;
+  /* The window takes nine tenths of the screen: its title and the arrows stay inside. */
+  max-height: calc(100dvh - 2 * max(5dvh, var(--safe-top) + 8px) - 136px);
+  margin: 0;
+  object-fit: contain;
+}
+
+.picture-carousel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.picture-carousel > ul {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  list-style: none;
+}
+.picture-carousel li {
+  display: flex;
+  flex: 0 0 min(88%, 460px);
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  scroll-snap-align: center;
+}
+.picture-carousel .markdown-picture,
+.picture-carousel .picture-gone {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  margin: 0;
+  border-radius: 14px;
+  object-fit: cover;
+}
+@media (prefers-reduced-motion: reduce) {
+  .picture-carousel > ul {
+    scroll-behavior: auto;
+  }
+}
+
+/* What was sent with a request, under its words. */
+.sent-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sent-files .picture-open,
+.sent-files .markdown-picture,
+.sent-files .picture-gone {
+  width: 84px;
+  height: 84px;
+  min-height: 0;
+  margin: 0;
+  border-radius: 14px;
+  object-fit: cover;
+}
+/* One picture alone is worth seeing. */
+.sent-files[data-alone] .picture-open,
+.sent-files[data-alone] .markdown-picture {
+  width: auto;
+  height: 150px;
+  max-width: 260px;
+}

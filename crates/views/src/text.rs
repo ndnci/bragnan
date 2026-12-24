@@ -554,9 +554,16 @@ impl Writer<'_> {
                     changes(str(data, "before"), str(data, "after"))
                 )
             }
-            "gallery" => self.items(data, |i| match some(i, "caption") {
-                Some(c) => format!("{}: {c}", words.picture),
-                None => words.picture.to_owned(),
+            // A picture of a page says where it comes from; one of Files has no address to give.
+            "gallery" => self.items(data, |i| {
+                let name = match some(i, "caption") {
+                    Some(c) => format!("{}: {c}", words.picture),
+                    None => words.picture.to_owned(),
+                };
+                match some(i, "link").or_else(|| some(i, "image")) {
+                    Some(link) => format!("[{name}]({link})"),
+                    None => name,
+                }
             }),
             "scene" => self.scene(data),
             "sources" => {

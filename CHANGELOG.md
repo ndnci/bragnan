@@ -37,6 +37,15 @@ its Conventional Commits.
 - **Long texts have room.** In about thirty places, a question, a name or an explanation was squeezed into a narrow column beside its
   buttons: the buttons go under it when both do not fit. A very long question is folded in the window of its request, with **Show more**.
 
+### Pictures
+- **The pictures you send are seen**, small under what you asked, and as large as the screen with a press. A video or a sound opens in
+  Files. In the browser and in the phone app.
+- **Bragnan shows pictures of web pages in galleries too**, all at a glance or one after the other, with the page each one comes
+  from. Large, they follow one another with arrows, the keyboard or a finger, and a counter says where you are.
+- No site learns that you look at its picture: your instance fetches it, checks that it is one, and makes it again without what
+  it could hide.
+- The phone app shows the pictures of cards on Android again: it asked for them without its access.
+
 ### Topics
 - **Bragnan learns from the topics you choose.** Move a request to another topic, or leave it where it is when another one is
   proposed: the next similar request goes to the right place. In **My Bragnan → Assistant**, see what it learned, remove

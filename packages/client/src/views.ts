@@ -177,7 +177,16 @@ export interface DiffView extends Titled {
   after: string;
 }
 export interface GalleryView extends Titled {
-  items: { file: string; caption?: string }[];
+  /** `grid` when left out. */
+  layout?: "grid" | "carousel";
+  items: {
+    file?: string;
+    /** The address of a picture of a page, as a tool gave it: only the server asks for it. */
+    image?: string;
+    caption?: string;
+    /** The page it comes from. */
+    link?: string;
+  }[];
 }
 export type Shape = "box" | "sphere" | "cylinder" | "capsule" | "cone" | "plane";
 export interface SceneBody {

@@ -1,6 +1,6 @@
 /** Phone features: files read, saved and offered to other apps, and content-free notifications. */
 import Constants from "expo-constants";
-import { File, Paths } from "expo-file-system";
+import { Directory, File, Paths } from "expo-file-system";
 import * as Notifications from "expo-notifications";
 import * as Sharing from "expo-sharing";
 import { Platform } from "react-native";
@@ -40,6 +40,30 @@ export async function saveText(
   });
   if (!r.ok) throw new ApiError(r.status, (await r.json().catch(() => undefined)) as Partial<Problem>);
   return (await r.json()) as components["schemas"]["FileEntry"];
+}
+
+const pictures = new Directory(Paths.cache, "pictures");
+let kept = 0;
+
+/** Removes every picture kept on this phone. */
+export function forgetPictures(): void {
+  if (pictures.exists) pictures.delete();
+}
+
+/**
+ * Asks the instance for a picture and keeps it on this phone until the app starts again: where it is.
+ * `Image` cannot ask for it itself: on Android, React Native 0.88 loses the headers of its address, and with them
+ * this phone's access.
+ */
+export async function keepPicture(session: Session, path: string): Promise<string> {
+  const r = await session.fetch(`${session.instance.url}/api/v1/${path}`);
+  if (!r.ok) throw new ApiError(r.status, undefined);
+  const bytes = new Uint8Array(await r.arrayBuffer());
+  if (kept === 0) forgetPictures();
+  pictures.create({ intermediates: true, idempotent: true });
+  const file = new File(pictures, String(++kept));
+  file.write(bytes);
+  return file.uri;
 }
 
 /** Downloads a file to the cache and offers it to the phone's apps (open, save, send). */

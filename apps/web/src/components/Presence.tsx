@@ -524,7 +524,7 @@ export function Presence({ opening }: { opening?: string }) {
             key={run.id}
             runId={run.id}
             question={run.question}
-            files={run.files}
+            files={run.files ?? (run.fresh ? [] : undefined)}
             onPhase={onPhase}
             onReading={setReading}
             aside={aside}

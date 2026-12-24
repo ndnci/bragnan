@@ -43,7 +43,7 @@ const RunDetails = dynamic(() => import("./run/RunDetails").then((m) => m.RunDet
 export function RunResult({
   runId,
   question,
-  files = [],
+  files,
   onPhase,
   onReading,
   aside,
@@ -59,7 +59,7 @@ export function RunResult({
 }: {
   runId: string;
   question: string;
-  /** Names of the attached files. */
+  /** Names of the files sent with it from here; unknown for a request opened later. */
   files?: string[];
   onPhase: (terminal: boolean) => void;
   /** There is an answer to read, or no longer. */
@@ -237,12 +237,13 @@ export function RunResult({
         {above}
         {aside && helped && <HelperCount runId={runId} busy={!done} />}
         <p className="run-question m-0 max-w-[560px] shrink-0 text-center text-xs text-muted [overflow-wrap:anywhere]">
+          <span className="sr-only">{t("you")}: </span>
+          {/* Its own first letter says its direction, not the word before it. */}
           <span className="line-clamp-2" dir="auto">
-            <span className="sr-only">{t("you")}: </span>
             {question}
           </span>
         </p>
-        <Attached files={files} />
+        <Attached runId={runId} names={files} />
         {aside && view.context && (
           <div className="speech-low">
             <TopicNote key={`${runId}-${view.context.id}`} filed={view.context} runId={runId} />

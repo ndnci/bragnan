@@ -10,7 +10,7 @@ import { inlineText, parseMarkdown, readableMath, type Block, type Inline } from
 import { highlight } from "@bragnan/client/highlight";
 import { Filled } from "./answer/context";
 import { ViewBlock } from "./answer/ViewBlock";
-import { FilePicture } from "./FilePicture";
+import { Enlargeable } from "./pictures";
 import { useApp } from "../state";
 import { MONO } from "./fonts";
 import { useTheme, type Theme } from "./theme";
@@ -140,7 +140,7 @@ function Paragraph({ content }: { content: Inline[] }) {
         </Text>
       )}
       {pictures.map((p, i) => (
-        <FilePicture key={i} id={p.file} alt={p.alt} />
+        <Enlargeable key={i} file={p.file} alt={p.alt} />
       ))}
     </>
   );

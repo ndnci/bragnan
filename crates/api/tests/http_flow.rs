@@ -1899,6 +1899,78 @@ async fn files_upload_download_share_and_storage_admin() {
             .starts_with("attachment")
     );
 
+    // The small copy of a picture is made again from its pixels: what else the file held is gone. What only
+    // calls itself a picture, or can carry a script, has none.
+    let mut photo = std::io::Cursor::new(Vec::new());
+    image::RgbImage::from_pixel(1400, 700, image::Rgb([200, 40, 90]))
+        .write_to(&mut photo, image::ImageFormat::Png)
+        .unwrap();
+    let mut photo = photo.into_inner();
+    photo.extend_from_slice(b"<script>alert(1)</script>");
+    let mut sent = Vec::new();
+    for (name, bytes, expected) in [
+        ("beach.png", photo.leak() as &'static [u8], StatusCode::OK),
+        (
+            "fake.png",
+            b"<!DOCTYPE html><script>alert(1)</script>",
+            StatusCode::NOT_FOUND,
+        ),
+        (
+            "drawing.svg",
+            b"<svg xmlns=\"http://www.w3.org/2000/svg\"><script>alert(1)</script></svg>",
+            StatusCode::NOT_FOUND,
+        ),
+        ("cut.png", b"\x89PNG\r\n\x1a\nnothing", StatusCode::NOT_FOUND),
+    ] {
+        let (_, _, f) = call(
+            &app,
+            put_bytes(&format!("/api/v1/files/upload?name={name}"), bytes),
+        )
+        .await;
+        let id = f["id"].as_str().unwrap().to_owned();
+        let (s, h, small) = raw(&format!("/api/v1/files/{id}/picture")).await;
+        assert_eq!(s, expected, "{name}");
+        if s == StatusCode::OK {
+            assert_eq!(h[header::CONTENT_TYPE], "image/jpeg");
+            assert_eq!(h[header::X_CONTENT_TYPE_OPTIONS], "nosniff");
+            assert!(!small.windows(8).any(|w| w == b"<script>"));
+            let small = image::load_from_memory(&small).unwrap();
+            assert_eq!((small.width(), small.height()), (640, 320));
+        }
+        sent.push(id);
+    }
+    // They are shown with the request they were sent with, in their order, less those deleted since.
+    let (s, _, created) = call(
+        &app,
+        send(
+            "POST",
+            "/api/v1/runs",
+            json!({ "text": "Which beach is it?", "attachments": sent }),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::CREATED, "{created}");
+    for (way, expected) in [("", StatusCode::OK), ("/forever", StatusCode::NO_CONTENT)] {
+        let delete = send("DELETE", &format!("/api/v1/files/{}{way}", sent[1]), json!({}));
+        assert_eq!(call(&app, delete).await.0, expected);
+    }
+    let run = format!("/api/v1/runs/{}", created["run"]["id"].as_str().unwrap());
+    let (_, _, run) = call(&app, get(&run)).await;
+    let names: Vec<_> = run["files"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|f| (f["name"].as_str().unwrap(), f["mime"].as_str().unwrap()))
+        .collect();
+    assert_eq!(
+        names,
+        [
+            ("beach.png", "image/png"),
+            ("drawing.svg", "image/svg+xml"),
+            ("cut.png", "image/png")
+        ]
+    );
+
     // Listing, rename and a new version.
     let (_, _, l) = call(&app, get(&format!("/api/v1/files?folder_id={fid}"))).await;
     assert_eq!(l["files"].as_array().unwrap().len(), 1);

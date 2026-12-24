@@ -638,6 +638,30 @@ pub async fn recent(tx: &mut Tx, search: Option<&str>, limit: i64) -> Result<Vec
     .map_err(db_err)
 }
 
+/// A file that came with a message, as it is shown there.
+#[derive(Debug, Clone, sqlx::FromRow)]
+pub struct SentFile {
+    pub id: Uuid,
+    pub name: String,
+    pub mime: String,
+    pub size: i64,
+}
+
+/// These files, in this order: those the person can still open.
+pub async fn sent_files(tx: &mut Tx, ids: &[Uuid]) -> Result<Vec<SentFile>, Error> {
+    sqlx::query_as(
+        "SELECT f.id, f.name, v.mime, v.size
+         FROM unnest($1::uuid[]) WITH ORDINALITY AS asked (id, place)
+         JOIN files f ON f.id = asked.id AND f.deleted_at IS NULL AND f.scan_status <> 'infected'
+         JOIN file_versions v ON v.file_id = f.id AND v.version = f.current_version
+         ORDER BY asked.place",
+    )
+    .bind(ids)
+    .fetch_all(&mut **tx)
+    .await
+    .map_err(db_err)
+}
+
 /// Whether files came with a message of the conversation.
 pub async fn has_attachments(tx: &mut Tx, conversation_id: Uuid) -> Result<bool, Error> {
     sqlx::query_scalar(

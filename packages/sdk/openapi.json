@@ -12132,6 +12132,60 @@
         }
       }
     },
+    "/api/v1/files/{id}/picture": {
+      "get": {
+        "tags": [
+          "files"
+        ],
+        "summary": "A small copy of a picture (PNG, JPEG or WebP), for a message or a gallery: decoded within limits and\nencoded again, so that nothing else the file holds comes with it. 404 for anything else.",
+        "operationId": "getFilePicture",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "format": "int32",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/files/{id}/restore": {
       "post": {
         "tags": [
@@ -48316,6 +48370,16 @@
               "null"
             ]
           },
+          "files": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/SentFileDto"
+            },
+            "description": "Those of them the person can still open, as they are shown with what was asked."
+          },
           "finished_at": {
             "type": [
               "string",
@@ -49053,6 +49117,33 @@
           },
           "service": {
             "$ref": "#/components/schemas/TeachingServiceName"
+          }
+        }
+      },
+      "SentFileDto": {
+        "type": "object",
+        "description": "A file sent with a request.",
+        "required": [
+          "id",
+          "name",
+          "mime",
+          "size"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "mime": {
+            "type": "string",
+            "description": "Read from its bytes: a picture (`image/…`) has a small copy at `/files/{id}/picture`."
+          },
+          "name": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer",
+            "format": "int64"
           }
         }
       },

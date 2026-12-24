@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { Image, Linking, Pressable, Share, StyleSheet, Text, View } from "react-native";
 import { useTranslations } from "use-intl";
 import { chartColorOf } from "@bragnan/client/chart";
@@ -17,6 +17,7 @@ import {
 } from "@bragnan/client/views";
 import { useApp } from "@/state";
 import { Button } from "../kit";
+import { useSource, webPicture } from "../pictures";
 import { useTheme } from "../theme";
 import { useAnswer, useWrite } from "./context";
 import { FactList } from "./figures";
@@ -113,32 +114,21 @@ function Card({ item, picture, beside }: { item: CardData; picture: boolean; bes
 function Thumbnail({ item, small }: { item: CardData; small: boolean }) {
   const theme = useTheme();
   const { id } = useAnswer();
-  const { session } = useApp();
-  const [access, setAccess] = useState<string | null>(null);
+  const { source, refused } = useSource(
+    item.picture
+      ? `files/${item.picture}/picture`
+      : item.image && id
+        ? webPicture(id, item.image)
+        : undefined,
+  );
   const [gone, setGone] = useState(false);
-  useEffect(() => {
-    let here = true;
-    void session?.accessToken().then(
-      (token) => here && setAccess(token),
-      () => here && setGone(true),
-    );
-    return () => {
-      here = false;
-    };
-  }, [session]);
-  const path = item.picture
-    ? `files/${item.picture}/content`
-    : item.image && `runs/${id}/picture?url=${encodeURIComponent(item.image)}`;
   const ink = theme.chart[chartColorOf(item.title)]!;
   return (
     <View style={[small ? styles.small : styles.large, { backgroundColor: `${ink}26` }]}>
-      {session && access && path && !gone ? (
+      {source && !refused && !gone ? (
         <Image
           accessible={false}
-          source={{
-            uri: `${session.instance.url}/api/v1/${path}`,
-            headers: { authorization: `Bearer ${access}` },
-          }}
+          source={source}
           resizeMode="cover"
           style={styles.whole}
           onError={() => setGone(true)}

@@ -1,0 +1,56 @@
+"use client";
+
+import { UnstyledButton } from "@mantine/core";
+import { useTranslations } from "next-intl";
+import { useState } from "react";
+import { FilePicture } from "../answer/FilePicture";
+
+/** A picture of Files, or one of a page the assistant read: the server fetches it, never this browser. */
+export interface Shown {
+  file?: string;
+  /** Its address on this instance. */
+  src?: string;
+  caption?: string;
+  /** The page it comes from. */
+  link?: string;
+}
+
+/** The address, on this instance, of a picture of a web page shown in the answer of a request. */
+export const webPicture = (runId: string, address: string) =>
+  `/api/v1/runs/${runId}/picture?url=${encodeURIComponent(address)}`;
+
+export function Picture({
+  picture: { file, src, caption = "" },
+  small = false,
+  onOpen,
+}: {
+  picture: Shown;
+  small?: boolean;
+  onOpen?: () => void;
+}) {
+  const t = useTranslations("views");
+  const [gone, setGone] = useState(false);
+  if (file) return <FilePicture id={file} alt={caption} small={small} onOpen={onOpen} />;
+  if (!src || gone) return <span className="picture-gone">{caption || t("picture")}</span>;
+  const picture = (
+    // eslint-disable-next-line @next/next/no-img-element -- served by the API, not optimizable
+    <img
+      src={src}
+      alt={caption}
+      loading="lazy"
+      decoding="async"
+      onError={() => setGone(true)}
+      className="markdown-picture"
+    />
+  );
+  if (!onOpen) return picture;
+  return (
+    <UnstyledButton
+      onClick={onOpen}
+      aria-label={caption ? `${t("enlarge")}: ${caption}` : t("enlarge")}
+      className="picture-open"
+    >
+      {picture}
+    </UnstyledButton>
+  );
+}
