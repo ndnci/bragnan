@@ -354,12 +354,8 @@ pub async fn send(
             Some(why) => Failure::WayOut(why),
             None => send_failure(&e),
         })?;
-    let header = |name: &str| {
-        res.headers()
-            .get(name)
-            .and_then(|v| v.to_str().ok())
-            .map(str::to_owned)
-    };
+    let headers = res.headers().clone();
+    let header = |name: &str| headers.get(name).and_then(|v| v.to_str().ok()).map(str::to_owned);
     let hide = |text: String| match key.as_deref() {
         Some(key) => key.redact(&text),
         None => text,
