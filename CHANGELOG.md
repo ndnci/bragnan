@@ -6,6 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Assistant
+- **The right tool in your language.** Without a model for memory search (**Words only**), the assistant found its tools with
+  English words alone. It now looks in your language too, in all 22, with the words you read in **Permissions**.
+
 ### On a phone
 - **The answer has the screen.** As soon as there is something to read, the sphere goes to the top corner, small, with what it is doing
   beside it, and the top of the answer stays in sight while you scroll. In the browser of a phone and in the phone app.

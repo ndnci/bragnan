@@ -893,7 +893,7 @@
           "server": "Burada bir model için belleğe gerek yoktur. Sağlayıcı, hesapladığı şey için ücret talep edebilir."
         },
         "off": {
-          "found": "Yalnızca yazılan sözcükler: başka bir dildeki bir anı veya başka sözcüklerle söylenen bir şey kaçırılır. Asistan ayrıca araçlarını sözcüklere göre seçer, bu da İngilizce dışında daha az iyi çalışır.",
+          "found": "Yalnızca yazılan sözcükler: başka bir dildeki bir anı veya başka sözcüklerle söylenen bir şey kaçırılır. Asistan ayrıca araçlarını sözcüklere göre seçer, İngilizce ve sizin dilinizde: bir isteğin yalnızca ima ettiği aracı kaçırabilir.",
           "texts": "Bu sunucuda okunur ve kimseye gönderilmez.",
           "server": "Hiçbir model bellekte kalmaz: {name} {memory} kullanırdı."
         }

@@ -893,7 +893,7 @@
           "server": "Ingen modell trenger minne her. Leverandøren kan kreve betaling for det den beregner."
         },
         "off": {
-          "found": "Bare ordene som er skrevet: et minne på et annet språk, eller sagt med andre ord, blir oversett. Assistenten velger også verktøyene sine etter ord, noe som fungerer dårligere utenfor engelsk.",
+          "found": "Bare ordene som er skrevet: et minne på et annet språk, eller sagt med andre ord, blir oversett. Assistenten velger også verktøyene sine etter ord, på engelsk og på språket ditt: den kan overse et som en forespørsel bare antyder.",
           "texts": "Leses på denne serveren, og sendes til ingen.",
           "server": "Ingen modell forblir i minnet: {name} ville ta {memory}."
         }
