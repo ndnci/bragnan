@@ -289,7 +289,32 @@
     },
     "ImportPlatform": {
       "description": "Another agent a person moves from (ADR-0055).",
-      "enum": ["openclaw", "hermes", "claude_code", "chatgpt"]
+      "enum": [
+        "openclaw",
+        "hermes",
+        "claude_code",
+        "chatgpt",
+        "claude",
+        "gemini",
+        "grok",
+        "deepseek",
+        "mistral",
+        "perplexity",
+        "openbot",
+        "nanobot",
+        "zeroclaw",
+        "nullclaw",
+        "picoclaw",
+        "nanoclaw",
+        "open_webui",
+        "librechat",
+        "lobehub",
+        "anythingllm",
+        "khoj",
+        "goose",
+        "jan",
+        "chatbox"
+      ]
     },
     "ImportMethod": {
       "description": "How the person brings the other agent's data to the instance: an archive uploaded from their browser, or the instance fetching the folder over SSH with a key made for the import (ADR-0057). Either way the data goes to the instance only.",

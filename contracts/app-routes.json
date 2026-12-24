@@ -125,7 +125,8 @@
     "/login",
     "/setup",
     "/invite",
-    "/import"
+    "/import",
+    "/connect"
   ],
   "sections": {
     "general": "/account/general",

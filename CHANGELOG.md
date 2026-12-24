@@ -6,6 +6,13 @@ its Conventional Commits.
 
 ## Unreleased
 
+### On your computer
+- **An app for Linux, Windows and macOS.** Your Bragnan in a window of its own, with an icon by the clock, the notifications of
+  your computer and a shortcut from any program. Type the address of your Bragnan, press **Connect this computer** in your
+  browser, and it is ready. Several Bragnan fit in the same app. The page has no access to your computer.
+- The files for Windows and macOS are not signed by Microsoft or Apple yet: the guide says what the system shows, and what to do.
+- **Devices** names what each device is, in your language.
+
 ### Notifications
 - **Your inbox keeps up with you.** A notification is read by itself once you answered it, or opened what it is about, wherever
   you did it. When several administrators were asked, one answer is enough. What waits for your decision stays unread until you
@@ -128,6 +135,9 @@ its Conventional Commits.
   topic…** or **Create a new topic…**. The phone app has them all too.
 
 ### Moving from another assistant
+- **Twenty more assistants**: Claude, Gemini, Grok, DeepSeek, Mistral, Perplexity, OpenBot, Open WebUI, LibreChat, LobeHub,
+  AnythingLLM, Jan and others, besides OpenClaw, Hermes Agent, Claude Code and ChatGPT. Choose yours in the list to see where
+  its data is.
 - **See everything before it is imported**: a card for each kind of thing found, with how many there are and where they go.
 - **Choose what comes**: untick a card, and import it later from the same archive if you change your mind.
 - **Conversations come whole.** The parts that the other assistant had cut up are put back together, with their formatting, their code,

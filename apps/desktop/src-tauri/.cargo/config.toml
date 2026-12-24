@@ -1,0 +1,3 @@
+# With the rest of what is built, where `make prune-build` and `make doctor` look.
+[build]
+target-dir = "../../../target/desktop"

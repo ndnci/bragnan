@@ -15,6 +15,7 @@ use zeroize::Zeroizing;
 
 use super::aside::{self, Left};
 use super::conv::{self, Format};
+use super::others::{self, Known};
 use super::stores::{self, Store};
 use super::text;
 use crate::skill_files::{self, Folder};
@@ -33,7 +34,55 @@ pub enum Platform {
     Hermes,
     ClaudeCode,
     Chatgpt,
+    Claude,
+    Gemini,
+    Grok,
+    Deepseek,
+    Mistral,
+    Perplexity,
+    Openbot,
+    Nanobot,
+    Zeroclaw,
+    Nullclaw,
+    Picoclaw,
+    Nanoclaw,
+    OpenWebui,
+    Librechat,
+    Lobehub,
+    Anythingllm,
+    Khoj,
+    Goose,
+    Jan,
+    Chatbox,
 }
+
+/// Every one of them.
+pub const PLATFORMS: [Platform; 24] = [
+    Platform::Openclaw,
+    Platform::Hermes,
+    Platform::ClaudeCode,
+    Platform::Chatgpt,
+    Platform::Claude,
+    Platform::Gemini,
+    Platform::Grok,
+    Platform::Deepseek,
+    Platform::Mistral,
+    Platform::Perplexity,
+    Platform::Openbot,
+    Platform::Nanobot,
+    Platform::Zeroclaw,
+    Platform::Nullclaw,
+    Platform::Picoclaw,
+    Platform::Nanoclaw,
+    Platform::OpenWebui,
+    Platform::Librechat,
+    Platform::Lobehub,
+    Platform::Anythingllm,
+    Platform::Khoj,
+    Platform::Goose,
+    Platform::Jan,
+    Platform::Chatbox,
+];
 
 impl Platform {
     pub fn as_str(self) -> &'static str {
@@ -42,13 +91,31 @@ impl Platform {
             Platform::Hermes => "hermes",
             Platform::ClaudeCode => "claude_code",
             Platform::Chatgpt => "chatgpt",
+            Platform::Claude => "claude",
+            Platform::Gemini => "gemini",
+            Platform::Grok => "grok",
+            Platform::Deepseek => "deepseek",
+            Platform::Mistral => "mistral",
+            Platform::Perplexity => "perplexity",
+            Platform::Openbot => "openbot",
+            Platform::Nanobot => "nanobot",
+            Platform::Zeroclaw => "zeroclaw",
+            Platform::Nullclaw => "nullclaw",
+            Platform::Picoclaw => "picoclaw",
+            Platform::Nanoclaw => "nanoclaw",
+            Platform::OpenWebui => "open_webui",
+            Platform::Librechat => "librechat",
+            Platform::Lobehub => "lobehub",
+            Platform::Anythingllm => "anythingllm",
+            Platform::Khoj => "khoj",
+            Platform::Goose => "goose",
+            Platform::Jan => "jan",
+            Platform::Chatbox => "chatbox",
         }
     }
 
     pub fn parse(s: &str) -> Option<Self> {
-        [Self::Openclaw, Self::Hermes, Self::ClaudeCode, Self::Chatgpt]
-            .into_iter()
-            .find(|p| p.as_str() == s)
+        PLATFORMS.into_iter().find(|p| p.as_str() == s)
     }
 
     /// The folder name under `Imports/` in Files.
@@ -58,6 +125,26 @@ impl Platform {
             Platform::Hermes => "Hermes Agent",
             Platform::ClaudeCode => "Claude Code",
             Platform::Chatgpt => "ChatGPT",
+            Platform::Claude => "Claude",
+            Platform::Gemini => "Gemini",
+            Platform::Grok => "Grok",
+            Platform::Deepseek => "DeepSeek",
+            Platform::Mistral => "Mistral",
+            Platform::Perplexity => "Perplexity",
+            Platform::Openbot => "OpenBot",
+            Platform::Nanobot => "nanobot",
+            Platform::Zeroclaw => "ZeroClaw",
+            Platform::Nullclaw => "NullClaw",
+            Platform::Picoclaw => "PicoClaw",
+            Platform::Nanoclaw => "NanoClaw",
+            Platform::OpenWebui => "Open WebUI",
+            Platform::Librechat => "LibreChat",
+            Platform::Lobehub => "LobeHub",
+            Platform::Anythingllm => "AnythingLLM",
+            Platform::Khoj => "Khoj",
+            Platform::Goose => "Goose",
+            Platform::Jan => "Jan",
+            Platform::Chatbox => "Chatbox",
         }
     }
 }
@@ -156,7 +243,24 @@ pub struct Scan {
 // ── Detection ───────────────────────────────────────────────────────────────
 
 /// The platform and the folder of the archive that is its home (`""` for the archive's root).
-pub fn detect(files: &[String]) -> Option<(Platform, String)> {
+pub fn detect(dir: &Path, files: &[String]) -> Option<Known> {
+    let named = |(platform, root)| Known {
+        platform,
+        root,
+        formats: BTreeMap::new(),
+    };
+    match by_name(files, true) {
+        // The same name for several of them: what the file holds says which one.
+        Some((Platform::Chatgpt, root)) => {
+            others::look(dir, files).or_else(|| Some(named((Platform::Chatgpt, root))))
+        }
+        Some(found) => Some(named(found)),
+        None => others::look(dir, files).or_else(|| by_name(files, false).map(named)),
+    }
+}
+
+/// From the names of its files: those that belong to one assistant only, or (`sure` off) those several have.
+fn by_name(files: &[String], sure: bool) -> Option<(Platform, String)> {
     let dir_of = |p: &str, marker: &str| p.strip_suffix(marker).map(str::to_owned);
     let shallow = |d: &String| d.matches('/').count() <= 3;
     let find = |pred: &dyn Fn(&str) -> Option<String>| -> Option<String> {
@@ -201,6 +305,9 @@ pub fn detect(files: &[String]) -> Option<(Platform, String)> {
         .min_by_key(|(_, root)| root.matches('/').count())
     {
         return Some(found);
+    }
+    if sure {
+        return None;
     }
     // A Claude Code folder with only CLAUDE.md and settings.json.
     if let Some(root) = find(&at_root("settings.json"))
@@ -401,6 +508,44 @@ fn role(platform: Platform, rel: &str, has_workspace: bool) -> Role {
                 return Role::Conversations(Format::ChatgptJson);
             }
         }
+        // They keep an agent's folder as OpenClaw does.
+        Platform::Nanobot
+        | Platform::Zeroclaw
+        | Platform::Nullclaw
+        | Platform::Picoclaw
+        | Platform::Nanoclaw => {
+            let inside = rel.strip_prefix("workspace/").unwrap_or(rel);
+            match (rel, inside, name) {
+                ("config.json", ..) => return Role::Secrets(SecretsFormat::Json),
+                ("config.toml", ..) => return Role::Secrets(SecretsFormat::Env),
+                (
+                    _,
+                    "SOUL.md" | "AGENTS.md" | "IDENTITY.md" | "TOOLS.md" | "HEARTBEAT.md" | "AGENT.md",
+                    _,
+                ) => {
+                    return Role::Instructions;
+                }
+                (_, "USER.md", _) => return Role::Memory("profile"),
+                (_, "MEMORY.md" | "memory/MEMORY.md", _) => return Role::Memory("semantic"),
+                (_, i, _) if i.starts_with("memory/") && i.ends_with(".md") => {
+                    return Role::Memory(if date_of(i).is_some() {
+                        "episodic"
+                    } else {
+                        "semantic"
+                    });
+                }
+                // One folder for each group.
+                (r, _, "CLAUDE.md") if r.starts_with("groups/") => return Role::Instructions,
+                (r, ..) if r.starts_with("groups/") && r.contains("/memory/") && r.ends_with(".md") => {
+                    return Role::Memory("semantic");
+                }
+                (_, "cron/jobs.json", _) => return Role::Store(stores::Kind::OpenclawJobs),
+                (_, "cron/jobs.db", _) => return Role::Store(stores::Kind::ZeroclawJobs),
+                _ => {}
+            }
+        }
+        // Theirs are told by what the files hold.
+        _ => {}
     }
     if database(rel) {
         return Role::Skip("database");
@@ -690,7 +835,11 @@ fn count(format: Format, full: &Path, path: &str) -> Result<ConvFile, String> {
 
 /// Reads the unpacked archive in `dir`. `files` are its files' paths, relative to `dir`.
 pub fn scan(dir: &Path, files: &[String]) -> Option<Scan> {
-    let (platform, root) = detect(files)?;
+    let Known {
+        platform,
+        root,
+        formats,
+    } = detect(dir, files)?;
     let has_workspace = files.iter().any(|f| f.starts_with(&format!("{root}workspace/")));
     let mut s = Scan {
         platform,
@@ -760,7 +909,12 @@ pub fn scan(dir: &Path, files: &[String]) -> Option<Scan> {
         {
             continue;
         }
-        let role_of_it = role(platform, rel, has_workspace);
+        let role_of_it = match formats.get(f) {
+            Some(format) => Role::Conversations(*format),
+            None => role(platform, rel, has_workspace),
+        };
+        s.docs.extend(others::remembered(platform, &full, f));
+        kept.extend(others::kept(platform, &full, rel));
         // Copied while it was being written: what can be read is imported, and the person is told.
         if matches!(role_of_it, Role::Conversations(_) | Role::Store(_))
             && database(rel)
@@ -1187,9 +1341,10 @@ mod tests {
             ),
         ];
         for (files, platform, root) in cases {
-            assert_eq!(detect(&files), Some((platform, root.to_owned())), "{files:?}");
+            let found = by_name(&files, true).or_else(|| by_name(&files, false));
+            assert_eq!(found, Some((platform, root.to_owned())), "{files:?}");
         }
-        assert_eq!(detect(&paths(&["notes.txt", "a/b.md"])), None);
+        assert_eq!(by_name(&paths(&["notes.txt", "a/b.md"]), false), None);
     }
 
     #[test]

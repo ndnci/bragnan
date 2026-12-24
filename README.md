@@ -245,6 +245,9 @@ its OpenAPI document at `/api/openapi.json`. Personal API tokens let scripts act
 curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
 ```
 
+On your computer, [an app](docs/guide/desktop.md) for Linux, Windows and macOS opens your Bragnan in a window of its own, with
+its notifications and a shortcut from any program.
+
 From a terminal of your computer, `bragnan` talks to your assistant, sends it what a pipe gives, answers its
 questions, and reaches your files, tasks and settings:
 

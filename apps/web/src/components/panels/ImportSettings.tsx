@@ -55,6 +55,7 @@ import { ImportCards, useFileSize } from "./agentImport/ImportCards";
 import { ImportedConversations } from "./agentImport/ImportedConversations";
 import { Counted, ImportProgress, ProgressLine } from "./agentImport/ImportProgress";
 import { SshImport } from "./ImportSsh";
+import { Select } from "../Select";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
 
 const STATUS_COLOR: Record<string, string> = {
@@ -238,10 +239,11 @@ function Upload({ onUploaded }: { onUploaded: (id: string) => void }) {
       ) : (
         <>
           <p className="m-0 text-xs text-muted">{t("sources")}</p>
+          <WhereItIs />
           <div className="flex flex-wrap items-center gap-3">
             <FileButton
               onChange={choose}
-              accept=".zip,.tar.gz,.tgz,.tar,application/zip,application/gzip,application/x-tar"
+              accept=".zip,.tar.gz,.tgz,.tar,.json,.jsonl,.db,.sqlite,.sqlite3,application/zip,application/gzip,application/x-tar,application/json"
             >
               {(props) => (
                 <Button {...props} leftSection={<IconFileImport size={16} />} loading={upload.isPending}>
@@ -266,6 +268,34 @@ function Upload({ onUploaded }: { onUploaded: (id: string) => void }) {
         </>
       )}
     </Card>
+  );
+}
+
+/** Where the assistant one comes from keeps its data, or gives it. Only to help: an archive says itself what it is. */
+function WhereItIs() {
+  const t = useTranslations("agentImports");
+  const [from, setFrom] = useState<string | null>(null);
+  const platforms = Object.entries(assistantBrands);
+  return (
+    <div className="flex max-w-xl flex-col gap-2">
+      <Select
+        label={t("from")}
+        description={t("fromHint")}
+        value={from}
+        onChange={setFrom}
+        clearable
+        data={platforms.map(([id, brand]) => ({
+          value: id,
+          label: t(`platforms.${id}`),
+          icon: <ServiceMark brand={brand} name={t(`platforms.${id}`)} size={18} />,
+        }))}
+      />
+      {from && (
+        <p className="m-0 rounded-xl border border-line bg-surface px-3 py-2 text-[13px]" aria-live="polite">
+          {t(`how.${from}`)}
+        </p>
+      )}
+    </div>
   );
 }
 

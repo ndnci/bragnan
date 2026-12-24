@@ -1,6 +1,6 @@
 // Sample text in other languages, on purpose. cspell:ignore Ouvrir appareil déconnecter Fermer Français Paramètres pensez quoi votre vous Écrire
 import AxeBuilder from "@axe-core/playwright";
-import { createHmac } from "node:crypto";
+import { createHash, createHmac, randomBytes } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
@@ -2901,6 +2901,50 @@ test("devices: pair a terminal with a one-time code", async () => {
   // A code works once.
   expect((await page.request.post("/api/v1/auth/pair", { data: { code } })).status()).toBe(401);
   await dialog.getByRole("button", { name: "Done", exact: true }).click();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("devices: the desktop app is connected from the browser", async () => {
+  const verifier = randomBytes(32).toString("base64url");
+  const challenge = createHash("sha256").update(verifier).digest("base64url");
+  await page.goto(`/connect?${new URLSearchParams({ challenge, name: "Ada's laptop" })}`);
+  await expect(page.getByRole("heading", { name: "Connect this computer" })).toBeVisible();
+  await expect(page.getByText("The Bragnan app on “Ada's laptop”", { exact: false })).toBeVisible();
+  await expect(page.getByText(`Account: ${email}`)).toBeVisible();
+  await page.screenshot({ path: "e2e/.results/connect.png" });
+  const results = await (await still()).analyze();
+  const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
+  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
+
+  await page.getByRole("button", { name: "Connect this computer" }).click();
+  await expect(page.getByRole("link", { name: "Open the Bragnan app" })).toHaveAttribute(
+    "href",
+    /^bragnan:\/\/pair\?url=/,
+  );
+  const code = (await page.getByTestId("pairing-code").textContent()) ?? "";
+  // Another program that saw the link can do nothing with it.
+  const stolen = await page.request.post("/api/v1/auth/pair", { data: { code } });
+  expect(stolen.status()).toBe(401);
+  const paired = await page.request.post("/api/v1/auth/pair", {
+    data: { code, verifier, device_name: "Ada's laptop" },
+  });
+  expect(paired.ok()).toBe(true);
+  expect(((await paired.json()) as { kind: string }).kind).toBe("desktop");
+  await expect(page.getByText("This computer is connected.", { exact: false })).toBeVisible({
+    timeout: 10_000,
+  });
+  await page.getByRole("button", { name: "Done", exact: true }).click();
+
+  await openAccount("My Bragnan");
+  await page.getByRole("tab", { name: "Devices" }).click();
+  const device = page
+    .getByRole("list", { name: "Signed-in devices" })
+    .getByRole("listitem")
+    .filter({ hasText: "Ada's laptop" });
+  await expect(device).toContainText("Computer");
+  await device.getByRole("button", { name: "Sign out" }).click();
+  await expect(device).toHaveCount(0);
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
