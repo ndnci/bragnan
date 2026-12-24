@@ -4549,6 +4549,26 @@
           "publications": "Perguntando ao catálogo se as aplicações e competências enviadas foram aceites",
           "other": "Outra coisa"
         }
+      },
+      "web_search": {
+        "title": "Pesquisa na web",
+        "ok": "Bragnan pesquisa na web com {service}.",
+        "off": "Nenhum serviço de pesquisa está configurado. O Bragnan ainda lê uma página quando tem o seu endereço, mas não pode procurar por uma.",
+        "warning": "O serviço de pesquisa deste servidor não responde no seu endereço. O Bragnan não pode pesquisar na web até que isso aconteça.",
+        "action": "Configurar pesquisa na web"
+      },
+      "memory_search": {
+        "title": "Pesquisa de memória",
+        "ok": "Memórias e ficheiros são encontrados pelo que significam, não apenas pelas suas palavras.",
+        "preparing": "O modelo está lá, e o que o Bragnan sabe está a ser preparado para ele. Até lá, a pesquisa usa apenas palavras.",
+        "off": "Nenhum modelo está instalado para isso: memórias e ficheiros são encontrados apenas pelas suas palavras.",
+        "action": "Configurar pesquisa na memória"
+      },
+      "chat_apps": {
+        "title": "Aplicações de chat",
+        "ok": "As pessoas podem falar com o Bragnan a partir de: {apps}.",
+        "off": "Nenhuma aplicação de chat está configurada, então ninguém pode falar com o Bragnan pelo Telegram, WhatsApp ou outra.",
+        "action": "Configurar uma aplicação de chat"
       }
     },
     "engineSays": "O que o mecanismo respondeu",

@@ -4549,6 +4549,26 @@
           "publications": "Chiedere al catalogo se le app e le skill inviate sono state accettate",
           "other": "Qualcos'altro"
         }
+      },
+      "web_search": {
+        "title": "Ricerca web",
+        "ok": "Bragnan cerca sul web con {service}.",
+        "off": "Nessun servizio di ricerca è configurato. Bragnan può ancora leggere una pagina quando ne ha l'indirizzo, ma non può cercarne una.",
+        "warning": "Il servizio di ricerca di questo server non risponde al suo indirizzo. Bragnan non può cercare sul web finché non lo fa.",
+        "action": "Configura la ricerca web"
+      },
+      "memory_search": {
+        "title": "Ricerca nella memoria",
+        "ok": "I ricordi e i file vengono trovati per il loro significato, non solo per le parole.",
+        "preparing": "Il modello è presente e ciò che Bragnan sa viene preparato per esso. Fino ad allora, la ricerca usa solo le parole.",
+        "off": "Nessun modello è installato per questo: i ricordi e i file vengono trovati solo per le parole.",
+        "action": "Configura la ricerca nella memoria"
+      },
+      "chat_apps": {
+        "title": "App di chat",
+        "ok": "Le persone possono parlare con Bragnan da: {apps}.",
+        "off": "Nessuna app di chat è configurata, quindi nessuno può parlare con Bragnan da Telegram, WhatsApp o un'altra.",
+        "action": "Configura un'app di chat"
       }
     },
     "engineSays": "Cosa ha risposto il motore",

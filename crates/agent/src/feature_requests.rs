@@ -213,6 +213,12 @@ pub struct Setup {
     pub voice: bool,
     /// The chat apps people can talk to their assistant from, by name.
     pub chat_apps: Vec<&'static str>,
+    /// The environment gives the email account the server sends from; else it is in the database.
+    pub outgoing: bool,
+    /// The environment gives an antivirus; administrators may have chosen another, or none.
+    pub antivirus: bool,
+    /// The service that runs models on this server.
+    pub local_models: bool,
 }
 
 impl Setup {
@@ -226,6 +232,9 @@ impl Setup {
                 .filter(|a| a.two_way)
                 .map(|a| a.title)
                 .collect(),
+            outgoing: cfg.smtp.is_some(),
+            antivirus: cfg.files.clamav_addr.is_some(),
+            local_models: cfg.local_models.is_some(),
         }
     }
 }

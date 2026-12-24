@@ -4549,6 +4549,26 @@
           "publications": "Asking the catalog whether the apps and skills sent to it were accepted",
           "other": "Something else"
         }
+      },
+      "web_search": {
+        "title": "Web search",
+        "ok": "Bragnan searches the web with {service}.",
+        "off": "No search service is set up. Bragnan still reads a page when it has its address, but cannot look for one.",
+        "warning": "The search service of this server does not answer at its address. Bragnan cannot search the web until it does.",
+        "action": "Set up web search"
+      },
+      "memory_search": {
+        "title": "Memory search",
+        "ok": "Memories and files are found by what they mean, not only by their words.",
+        "preparing": "The model is there, and what Bragnan knows is being prepared for it. Until then, search uses words only.",
+        "off": "No model is installed for it: memories and files are found by their words only.",
+        "action": "Set up memory search"
+      },
+      "chat_apps": {
+        "title": "Chat apps",
+        "ok": "People can talk to Bragnan from: {apps}.",
+        "off": "No chat app is set up, so nobody can talk to Bragnan from Telegram, WhatsApp or another one.",
+        "action": "Set up a chat app"
       }
     },
     "engineSays": "What the engine answered",

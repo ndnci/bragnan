@@ -49,6 +49,9 @@ const actions: Partial<Record<string, { section: string; when: Status[]; label?:
   backups: { section: "server", when: ["warning"] },
   malware_scan: { section: "server", when: ["warning", "off"] },
   code_sandbox: { section: "server", when: ["off"] },
+  web_search: { section: "services", when: ["warning", "off"] },
+  memory_search: { section: "memory", when: ["off"] },
+  chat_apps: { section: "chatApps", when: ["off"] },
 };
 
 /** A second fix for another status of the same check. */
@@ -97,6 +100,7 @@ function variant(c: HealthCheck): string {
   if (c.id === "local_models" && c.status === "warning")
     return f.reachable === false ? "unreachable" : f.failed ? "failed" : "unfit";
   if (c.id === "local_models" && c.status === "ok" && f.installed === 0) return "empty";
+  if (c.id === "memory_search" && f.preparing) return "preparing";
   return c.status;
 }
 
