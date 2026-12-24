@@ -15,7 +15,8 @@ import {
   type ViewStyle,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useTheme } from "./theme";
+import { Icon } from "./icons";
+import { mix, useTheme } from "./theme";
 import { Text, TextInput } from "@/ui/Text";
 
 export function Screen({
@@ -86,6 +87,33 @@ export function Note({ children, tone }: { children: ReactNode; tone?: "danger" 
     <Text accessibilityLiveRegion={tone ? "polite" : "none"} style={[styles.note, { color }]}>
       {children}
     </Text>
+  );
+}
+
+/**
+ * What went wrong or needs care, on a background of its own with its mark, as the Alert of the web app: never only
+ * words in a colour.
+ */
+export function Notice({
+  children,
+  tone = "warn",
+}: {
+  children: ReactNode;
+  tone?: "danger" | "warn" | "ok";
+}) {
+  const t = useTheme();
+  return (
+    <View
+      accessibilityRole="alert"
+      accessibilityLiveRegion="polite"
+      style={[
+        styles.alert,
+        { backgroundColor: mix(t[tone], t.surface, 0.12), borderColor: mix(t[tone], t.surface, 0.3) },
+      ]}
+    >
+      <Icon name={tone === "ok" ? "check" : "alert"} color={t[tone]} size={18} />
+      <Text style={[styles.note, { flex: 1, color: t.text }]}>{children}</Text>
+    </View>
   );
 }
 
@@ -226,6 +254,14 @@ const styles = StyleSheet.create({
   body: { padding: 16, gap: 12 },
   title: { fontSize: 22, fontWeight: "600" },
   label: { fontSize: 16 },
+  alert: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    gap: 10,
+    borderWidth: 1,
+    borderRadius: 12,
+    padding: 12,
+  },
   note: { fontSize: 13, lineHeight: 18 },
   card: { borderWidth: StyleSheet.hairlineWidth, borderRadius: 14, padding: 14, gap: 10 },
   button: {

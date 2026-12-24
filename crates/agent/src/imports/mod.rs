@@ -17,6 +17,7 @@ pub mod remote;
 pub mod scan;
 pub mod stores;
 pub mod text;
+pub mod undo;
 
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
@@ -52,6 +53,16 @@ pub struct Imports {
     pub env: Envelope,
     pub mode: Mode,
     pub limits: Limits,
+}
+
+impl Imports {
+    pub(crate) fn backups(&self) -> bragnan_backups::Backups {
+        bragnan_backups::Backups {
+            db: self.db.clone(),
+            stores: self.stores.clone(),
+            env: self.env.clone(),
+        }
+    }
 }
 
 /// The instance's import page, given to the control plane by the data plane's
@@ -216,7 +227,7 @@ pub struct AgentImport {
     pub id: Uuid,
     pub platform: Platform,
     pub file_name: Option<String>,
-    /// `previewed`, `running`, `done`, `failed` or `cancelled`.
+    /// `previewed`, `running`, `done`, `failed`, `cancelled`, `undoing` or `undone`.
     pub status: String,
     pub preview: Preview,
     pub report: Option<Report>,
@@ -234,6 +245,12 @@ pub struct AgentImport {
     pub created_at: OffsetDateTime,
     #[serde(with = "time::serde::rfc3339::option")]
     pub finished_at: Option<OffsetDateTime>,
+    /// The backup made by itself just before it.
+    pub backup_id: Option<Uuid>,
+    /// The one made just before it was undone.
+    pub undo_backup_id: Option<Uuid>,
+    /// Why it could not be undone: nothing was taken away.
+    pub undo_error: Option<String>,
 }
 
 type Row = (
@@ -248,10 +265,13 @@ type Row = (
     Value,
     Option<i64>,
     Option<Value>,
+    Option<Uuid>,
+    Option<Uuid>,
+    Option<String>,
 );
 
 const COLUMNS: &str = "id, platform, file_name, status, preview, report, created_at, finished_at, steps,
-    (SELECT a.plain_size FROM kept_files a WHERE a.id = agent_imports.id), asked";
+    (SELECT a.plain_size FROM kept_files a WHERE a.id = agent_imports.id), asked, backup_id, undo_backup_id, undo_error";
 
 fn from_row(r: Row) -> Result<AgentImport, Error> {
     Ok(AgentImport {
@@ -276,6 +296,9 @@ fn from_row(r: Row) -> Result<AgentImport, Error> {
         price: None,
         created_at: r.6,
         finished_at: r.7,
+        backup_id: r.11,
+        undo_backup_id: r.12,
+        undo_error: r.13,
     })
 }
 
@@ -331,6 +354,14 @@ async fn sweep(x: &Imports, tx: &mut Tx) -> Result<(), Error> {
         "UPDATE agent_imports SET status = 'failed', finished_at = now(),
                 report = '{\"error\": \"interrupted\"}'::jsonb
          WHERE status = 'running' AND coalesce(started_at, created_at) < now() - interval '1 day'",
+    )
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    sqlx::query(
+        "UPDATE agent_imports SET undo_error = 'interrupted', undone_at = NULL,
+                status = CASE WHEN report->>'error' IS NULL THEN 'done' ELSE 'failed' END
+         WHERE status = 'undoing' AND undone_at < now() - interval '1 day'",
     )
     .execute(&mut **tx)
     .await
@@ -491,8 +522,9 @@ pub async fn cancel(x: &Imports, scope: Scope, id: Uuid) -> Result<AgentImport, 
     let mut tx = x.db.scoped(scope).await?;
     let current = get(&mut tx, id).await?;
     if current.status != "previewed" {
-        return Err(Error::new(
-            ErrorKind::Conflict,
+        return Err(Error::conflict(
+            "import",
+            "import_not_waiting",
             "This import is no longer waiting.",
         ));
     }
@@ -1467,9 +1499,10 @@ async fn copy_files(
 pub async fn forget_archive(x: &Imports, scope: Scope, id: Uuid) -> Result<AgentImport, Error> {
     let mut tx = x.db.scoped(scope).await?;
     let current = get(&mut tx, id).await?;
-    if matches!(current.status.as_str(), "previewed" | "running") {
-        return Err(Error::new(
-            ErrorKind::Conflict,
+    if matches!(current.status.as_str(), "previewed" | "running" | "undoing") {
+        return Err(Error::conflict(
+            "archive",
+            "archive_needed",
             "This import still needs its archive.",
         ));
     }

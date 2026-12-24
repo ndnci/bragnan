@@ -315,6 +315,7 @@
       "connections": "Cuentas conectadas",
       "voice": "Voz",
       "import": "Importar",
+      "backups": "Copias de seguridad",
       "providers": "Modelos compartidos",
       "limits": "Límites y precios",
       "voices": "Modelos de voz",
@@ -1538,7 +1539,25 @@
       "no_known_column": "Esta tabla no tiene ninguna de las columnas que el modelo conoce.",
       "not_set_up": "Este servicio no está configurado en este servidor.",
       "too_few": "Todavía no hay suficientes.",
-      "no_room": "Este servidor no tiene espacio para este archivo. Libera algo de espacio e inténtalo de nuevo."
+      "no_room": "Este servidor no tiene espacio para este archivo. Libera algo de espacio e inténtalo de nuevo.",
+      "remembers_nothing": "“No recordar nada por ahora” está activado en Memoria. Desactívalo para importar.",
+      "upload_again": "El archivo comprimido de esta importación ya no está aquí. Vuelve a subirlo.",
+      "import_not_waiting": "Esta importación ya no espera tu respuesta.",
+      "archive_needed": "Esta importación aún necesita su archivo comprimido.",
+      "nothing_to_undo": "Esta importación no trajo nada que se pueda deshacer.",
+      "import_under_way": "Hay una importación en curso. Espera a que termine.",
+      "request_under_way": "Bragnan está trabajando para ti. Espera a que termine o detenlo.",
+      "going_back": "Estás volviendo a una copia de seguridad. Espera a que termine.",
+      "backup_under_way": "Ya se está haciendo una copia de seguridad.",
+      "too_many_backups": "Tienes tantas copias de seguridad como es posible. Elimina una primero.",
+      "backup_in_use": "Esta copia de seguridad se está usando ahora mismo.",
+      "backup_not_ready": "Esta copia de seguridad aún no está lista.",
+      "backup_gone": "El archivo de esta copia de seguridad ya no está en el servidor.",
+      "backup_too_new": "Esta copia de seguridad fue hecha con una versión posterior de Bragnan. Actualiza Bragnan primero.",
+      "damaged_backup": "Esta copia de seguridad está dañada: no se puede restaurar.",
+      "backup_encrypted": "Esta copia de seguridad está cifrada, y lo que la abre no está en este servidor. Restáurala desde el servidor.",
+      "backup_no_checksum": "Esta copia de seguridad no tiene suma de verificación, por lo que nada garantiza que esté completa. Restáurala desde el servidor.",
+      "backup_no_room": "El disco tiene muy poco espacio libre para restaurar esta copia de seguridad de forma segura."
     },
     "payload_too_large": "Supera el tamaño permitido.",
     "demo": "No forma parte de la demo: en tu propio Bragnan, funciona."
@@ -7406,7 +7425,9 @@
       "running": "Importando",
       "done": "Importado",
       "failed": "Detenido",
-      "cancelled": "Cancelado"
+      "cancelled": "Cancelado",
+      "undoing": "Deshaciendo",
+      "undone": "Deshecho"
     },
     "layers": {
       "profile": "Sobre ti",
@@ -7681,7 +7702,9 @@
       "running": "Lo que elegiste se está importando. Puedes salir de esta página.",
       "done": "Todo lo que elegiste ya está en Bragnan.",
       "failed": "La importación se detuvo antes de terminar. Lo que ya se importó permanece.",
-      "cancelled": "Esta importación se canceló: no traerá nada más."
+      "cancelled": "Esta importación se canceló: no traerá nada más.",
+      "undoing": "Se está deshaciendo lo que trajo. Puedes salir de esta página.",
+      "undone": "Lo que había traído se ha deshecho. El archivo comprimido original permanece para volver a importarlo."
     },
     "platformInfo": "El asistente del que se importó esta conversación.",
     "cards": {
@@ -7730,6 +7753,7 @@
       "titleFailed": "La importación desde {platform} se detuvo",
       "titleDone": "Importado desde {platform}",
       "names": {
+        "backup": "Copia de seguridad de lo que tienes ahora",
         "memory": "Instrucciones y memoria",
         "skills": "Skills",
         "secrets": "Contraseñas y claves",
@@ -7746,7 +7770,8 @@
       "failed": "Lo que ya se importó está ahí y el archivo comprimido se conserva. Inténtalo de nuevo: la importación sigue desde donde se detuvo y nada se añade dos veces.",
       "progress": "Progreso de la importación",
       "show": "Ver los pasos",
-      "see": "Ver el resultado"
+      "see": "Ver el resultado",
+      "backupHint": "Todo lo que tienes en Bragnan, para que puedas volver a ello."
     },
     "check": {
       "whole": "Todo lo que contiene el archivo comprimido está aquí",
@@ -7767,6 +7792,23 @@
       "hint": "Se conserva cifrado, solo para ti. Elimínalo cuando compruebes que no falta nada.",
       "download": "Descargar",
       "confirm": "¿Eliminar el archivo comprimido original? Lo importado se queda, pero lo que no se importó ya no se podrá recuperar de él."
+    },
+    "undo": {
+      "button": "Deshacer esta importación",
+      "title": "¿Deshacer la importación de {platform}?",
+      "message": "Todo lo que trajo desaparece: conversaciones, memoria y lo que Bragnan aprendió de ello, automatizaciones, tareas, skills, contraseñas y claves. Sus archivos van a la papelera. Lo que tenías antes, y lo que has hecho desde entonces, permanece. Lo que tienes ahora se respalda primero, y el archivo comprimido original permanece.",
+      "confirm": "Deshacer la importación",
+      "running": "Deshaciendo la importación de {platform}",
+      "steps": {
+        "backup": "Copia de seguridad de lo que tienes ahora",
+        "undo": "Eliminando lo que trajo la importación"
+      },
+      "closable": "Puedes salir de esta página: continúa por sí sola.",
+      "done": "La importación de {platform} se ha deshecho",
+      "doneHint": "Lo que había traído ya no está en Bragnan. Sus archivos están en la papelera, y la copia de seguridad hecha justo antes está en Copias de seguridad.",
+      "again": "Importar de nuevo",
+      "backups": "Ver las copias de seguridad",
+      "failed": "No se pudo deshacer la importación. No se eliminó nada: inténtalo de nuevo."
     }
   },
   "outgoing": {
@@ -7916,7 +7958,23 @@
       "byHost": "Mi proveedor hace copias de este servidor",
       "byHostHelp": "Salud deja entonces de pedir copias. Prueba una restauración de vez en cuando.",
       "what": "La copia va a la carpeta backups de la instalación. Bragnan sigue funcionando mientras tanto.",
-      "kept": "Se conservan ahora: {count, plural, one {la última copia de seguridad} other {las últimas # copias de seguridad}}{days, plural, =0 {} one {, no más antiguas de # día} other {, no más antiguas de # días}}{gb, plural, =0 {} other {, hasta # GB en total}}."
+      "kept": "Se conservan ahora: {count, plural, one {la última copia de seguridad} other {las últimas # copias de seguridad}}{days, plural, =0 {} one {, no más antiguas de # día} other {, no más antiguas de # días}}{gb, plural, =0 {} other {, hasta # GB en total}}.",
+      "list": "Copias de seguridad en este servidor",
+      "none": "Aún no hay ninguna en la carpeta de copias de seguridad.",
+      "restore": "Restaurar",
+      "more": "{count, plural, one {Mostrar # copia de seguridad anterior} other {Mostrar # copias de seguridad anteriores}}",
+      "blocked": {
+        "encrypted": "Cifrada: lo que la abre no está en este servidor, y eso es lo que la protege. Restáurala desde el servidor, con tu clave:",
+        "no_checksum": "Falta su archivo de suma de verificación, por lo que nada garantiza que la copia de seguridad esté completa. Restáurala desde el servidor:",
+        "no_room": "El disco tiene muy poco espacio libre para restaurarla de forma segura. Libera algo de espacio primero."
+      },
+      "restoring": {
+        "everyone": "Todos vuelven a lo que tenían cuando se hizo esta copia de seguridad: conversaciones, memoria, archivos, ajustes y cuentas.",
+        "lost": "Lo que se hizo desde entonces ya no está.",
+        "first": "Lo que hay ahora se respalda primero. Esa copia de seguridad estará al principio de esta lista.",
+        "stops": "Bragnan se detiene mientras se restaura: unos minutos, más tiempo con muchos archivos. Es posible que tengas que iniciar sesión de nuevo.",
+        "fails": "Si Bragnan no se inicia con ella, todo vuelve por sí solo a como está ahora."
+      }
     },
     "antivirus": {
       "title": "Dirección del antivirus",
@@ -7955,12 +8013,18 @@
         "backing_up": "Haciendo la copia",
         "downloading": "Descargando la nueva versión",
         "starting": "Arrancándola y comprobando que responde",
-        "going_back": "No arrancó: volviendo a la versión anterior"
+        "going_back": "No arrancó: volviendo a la versión anterior",
+        "restoring": "Restaurando la base de datos y los archivos"
       },
       "mainDomain": "Convertir {domain} en el dominio principal",
       "restart": "Reiniciar Bragnan",
       "reboot": "Reiniciar el servidor",
-      "memory": "Cambiar la memoria: {part}"
+      "memory": "Cambiar la memoria: {part}",
+      "restore": "Volver a la copia de seguridad de {date}",
+      "restoring": {
+        "verifying": "Verificando que la copia de seguridad esté completa",
+        "going_back": "Bragnan no se inició con ella: lo que había antes está volviendo"
+      }
     },
     "restart": {
       "title": "Reiniciar",
@@ -8434,6 +8498,10 @@
       "agent_import_digest": "Leyó lo importado de otro asistente",
       "agent_import_run": "Importó desde otro asistente",
       "agent_import_archive_deleted": "Eliminó el archivo comprimido de una importación",
+      "agent_import_undo": "Eliminó lo que una importación había traído",
+      "backups_make": "Solicitó una copia de seguridad de sus propios datos",
+      "backups_delete": "Eliminó una copia de seguridad de sus propios datos",
+      "backups_restore": "Volvió a una copia de seguridad de sus propios datos",
       "app_blocked": "Bloqueó una app",
       "app_draft_installed": "Instaló una app escrita por el asistente",
       "app_draft_submitted": "Envió al registro una app escrita por el asistente",
@@ -8570,6 +8638,7 @@
       "app": "las apps",
       "apps": "las apps",
       "auth": "el inicio de sesión",
+      "backups": "copias de seguridad",
       "bootstrap": "la configuración",
       "browser": "el navegador",
       "chat": "los chats",
@@ -10996,6 +11065,9 @@
       "agent_import_digest": "Leer una importación",
       "apps_new_versions": "Buscando nuevas versiones de aplicaciones y skills",
       "agent_import_run": "Importando desde otro asistente",
+      "agent_import_undo": "Eliminando lo que una importación trajo",
+      "backups_make": "Haciendo una copia de seguridad de los datos de un miembro",
+      "backups_restore": "Restaurando la copia de seguridad de un miembro",
       "apps_publications_check": "Preguntando al catálogo qué decidió",
       "apps_python_runtime": "Preparando Python para aplicaciones",
       "apps_review": "Revisión de seguridad de una aplicación",
@@ -11044,7 +11116,8 @@
       "vault_sources_sync": "Sincronizando un gestor de contraseñas",
       "voice_install": "Instalando una voz",
       "workshop_removals": "Eliminando programas del taller",
-      "workshop_work": "Trabajando en el taller"
+      "workshop_work": "Trabajando en el taller",
+      "manager_restore": "Restaurando una copia de seguridad del servidor"
     }
   },
   "hologram": {
@@ -11056,6 +11129,85 @@
       "made": "Abrir lo que hizo",
       "place": "Abrir {place}",
       "details": "Ver todo lo que hizo"
+    }
+  },
+  "memberBackups": {
+    "title": "Tus copias de seguridad",
+    "intro": "Todo lo que tienes en Bragnan en un momento dado, guardado cifrado en este servidor. Puedes volver a cualquiera de ellas.",
+    "byItself": "También se hace una automáticamente justo antes de una importación, antes de deshacer una importación, y antes de volver a otra. Las últimas {$backupsByItself} de esas se conservan.",
+    "now": "Hacer una copia ahora",
+    "full": "Mantienes {$backupsAsked} copias de seguridad que solicitaste, que es el máximo. Elimina una para hacer otra.",
+    "empty": "Aún no hay copia de seguridad. Haz la primera ahora: toma unos segundos y nada se detiene mientras tanto.",
+    "making": "Haciéndose…",
+    "failed": "No se pudo hacer esta copia de seguridad. Nada más cambió.",
+    "reasons": {
+      "asked": "Solicitada por ti",
+      "before_import": "Antes de una importación",
+      "before_undo": "Antes de que se deshiciera una importación",
+      "before_restore": "Antes de volver"
+    },
+    "reasonInfo": {
+      "asked": "Hiciste esta con “Hacer una copia ahora”. Se mantiene hasta que la elimines.",
+      "before_import": "Hecha automáticamente justo antes de que comenzara una importación.",
+      "before_undo": "Hecha automáticamente justo antes de que se deshiciera una importación.",
+      "before_restore": "Hecha automáticamente justo antes de que volvieras a otra copia de seguridad. Restáurala para volver a donde estabas."
+    },
+    "counts": {
+      "conversations": "{count, plural, one {# conversación} other {# conversaciones}}",
+      "memory": "{count, plural, one {# recuerdo} other {# recuerdos}}",
+      "documents": "{count, plural, one {# documento en la memoria} other {# documentos en la memoria}}",
+      "people": "{count, plural, one {# persona} other {# personas}}",
+      "files": "{count, plural, one {# archivo} other {# archivos}}",
+      "tasks": "{count, plural, one {# tarea} other {# tareas}}",
+      "automations": "{count, plural, one {# automatización} other {# automatizaciones}}",
+      "vault": "{count, plural, one {# elemento en la bóveda} other {# elementos en la bóveda}}",
+      "skills": "{count, plural, one {# skill} other {# skills}}",
+      "events": "{count, plural, one {# evento} other {# eventos}}",
+      "apps": "{count, plural, one {# aplicación} other {# aplicaciones}}"
+    },
+    "nothing": "Nada aún",
+    "size": "{size} en el servidor",
+    "held": "{size} de archivos que eliminaste desde entonces se conservan para ella",
+    "restore": "Restaurar",
+    "delete": "Eliminar esta copia de seguridad",
+    "deleteConfirm": "¿Eliminar la copia de seguridad de {date}? Lo que tienes ahora no cambia, pero ya no podrás volver a ese momento.",
+    "ask": {
+      "title": "¿Volver a {date}?",
+      "intro": "Todo lo que tienes en Bragnan vuelve a ser lo que era entonces.",
+      "back": "Lo que eliminaste desde entonces vuelve.",
+      "changed": "Lo que cambió desde entonces vuelve a ser como era.",
+      "removed": "Lo que añadiste desde entonces desaparece.",
+      "safe": "Lo que tienes ahora se respalda primero. Para volver a ello, restaura esa copia de seguridad.",
+      "wait": "Hasta que termine, Bragnan no acepta nuevas solicitudes. Dura desde unos segundos hasta unos minutos.",
+      "password": "Tu contraseña",
+      "passwordWhy": "Esto reemplaza todo lo que tienes en Bragnan.",
+      "signInAgain": "Primero cierra sesión y vuelve a iniciarla: esto reemplaza todo lo que tienes en Bragnan.",
+      "confirm": "Volver atrás"
+    },
+    "going": {
+      "title": "Volviendo a {date}",
+      "titleDone": "Has vuelto a {date}",
+      "titleFailed": "Volver a {date} no funcionó",
+      "saving": "Copia de seguridad de lo que tienes ahora",
+      "running": "Restaurando todo",
+      "closable": "Puedes cerrar esta ventana o salir de la página: continúa por sí sola.",
+      "nothingChanged": "No se cambió nada: tienes lo que tenías antes.",
+      "same": "Nada había cambiado desde esa copia de seguridad.",
+      "back": "{count, plural, one {# cosa volvió} other {# cosas volvieron}}",
+      "changed": "{count, plural, one {# cosa está de nuevo como estaba} other {# cosas están de nuevo como estaban}}",
+      "removed": "{count, plural, one {# cosa añadida desde entonces desapareció} other {# cosas añadidas desde entonces desaparecieron}}",
+      "comeBack": "Para volver a donde estabas, restaura la copia de seguridad “{reason}”, hecha {time}.",
+      "show": "Ver"
+    },
+    "left": {
+      "title": "Lo que no está incluido",
+      "intro": "Volver atrás deja esto como está ahora:",
+      "account": "Tu cuenta: contraseña, inicios de sesión y dispositivos.",
+      "rights": "Lo que compartes y lo que permitiste: algo que retiraste desde entonces no vuelve por sí solo.",
+      "connections": "Conexiones a otros servicios: correo, aplicaciones de chat, GitHub, unidades en línea, calendarios. Lo que está allí permanece allí.",
+      "money": "Lo que se gastó.",
+      "private": "Solicitudes privadas.",
+      "outside": "Robots, modelos entrenados y talleres."
     }
   },
   "support": {

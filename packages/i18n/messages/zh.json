@@ -315,6 +315,7 @@
       "connections": "已关联账户",
       "voice": "语音",
       "import": "导入",
+      "backups": "备份",
       "providers": "共享模型",
       "limits": "限制与价格",
       "voices": "语音模型",
@@ -1538,7 +1539,25 @@
       "no_known_column": "此表格不包含模型所知的任何列。",
       "not_set_up": "此服务未在此服务器上设置。",
       "too_few": "数量还不够。",
-      "no_room": "此服务器没有空间存放此存档。请释放一些空间，然后重试。"
+      "no_room": "此服务器没有空间存放此存档。请释放一些空间，然后重试。",
+      "remembers_nothing": "“暂时不记住任何内容”已在记忆中开启。请关闭它以导入。",
+      "upload_again": "此导入的归档文件已不存在。请重新上传。",
+      "import_not_waiting": "此导入不再等待您的答复。",
+      "archive_needed": "此导入仍需要其归档文件。",
+      "nothing_to_undo": "此导入未带来任何可移除的内容。",
+      "import_under_way": "导入正在进行中。请等待其结束。",
+      "request_under_way": "Bragnan 正在为您工作。请等待其结束，或将其停止。",
+      "going_back": "您正在恢复到一个备份。请等待其结束。",
+      "backup_under_way": "备份正在进行中。",
+      "too_many_backups": "您的备份数量已达上限。请先删除一个。",
+      "backup_in_use": "此备份当前正在使用中。",
+      "backup_not_ready": "此备份尚未就绪。",
+      "backup_gone": "此备份的文件已不在服务器上。",
+      "backup_too_new": "此备份由更高版本的 Bragnan 创建。请先更新 Bragnan。",
+      "damaged_backup": "此备份已损坏，无法恢复。",
+      "backup_encrypted": "此备份已加密，且解密密钥不在本服务器上。请直接在服务器上恢复它。",
+      "backup_no_checksum": "此备份没有校验和，无法确认其完整性。请直接在服务器上恢复它。",
+      "backup_no_room": "磁盘剩余空间不足，无法安全恢复此备份。"
     },
     "payload_too_large": "此内容超出允许大小。",
     "demo": "演示版不包含此功能：在您自己的 Bragnan 上，此功能可用。"
@@ -7406,7 +7425,9 @@
       "running": "正在导入",
       "done": "已导入",
       "failed": "已停止",
-      "cancelled": "已取消"
+      "cancelled": "已取消",
+      "undoing": "正在撤销",
+      "undone": "已撤销"
     },
     "layers": {
       "profile": "关于您",
@@ -7681,7 +7702,9 @@
       "running": "您选择的内容正在导入中。您可以离开此页面。",
       "done": "您选择的所有内容现在已存入Bragnan。",
       "failed": "导入在完成前已停止。已导入的内容将保留。",
-      "cancelled": "此导入已取消，不再导入任何内容。"
+      "cancelled": "此导入已取消，不再导入任何内容。",
+      "undoing": "其带来的内容正在被移除。您可以离开此页面。",
+      "undone": "其带来的内容已被移除。原始归档文件保留，以便再次导入。"
     },
     "platformInfo": "此对话所导入的助手。",
     "cards": {
@@ -7730,6 +7753,7 @@
       "titleFailed": "从 {platform} 的导入已停止",
       "titleDone": "已从 {platform} 导入",
       "names": {
+        "backup": "当前内容的备份",
         "memory": "指令和记忆",
         "skills": "技能",
         "secrets": "密码和密钥",
@@ -7746,7 +7770,8 @@
       "failed": "已导入的内容会保留，存档也会保留。请重试：导入将从停止处继续，不会重复添加任何内容。",
       "progress": "导入进度",
       "show": "查看步骤",
-      "see": "查看结果"
+      "see": "查看结果",
+      "backupHint": "您在 Bragnan 中的所有内容，以便您可以恢复到该状态。"
     },
     "check": {
       "whole": "存档中的所有内容均已导入",
@@ -7767,6 +7792,23 @@
       "hint": "加密保存，仅供您个人使用。确认没有遗漏后，即可删除。",
       "download": "下载",
       "confirm": "删除原始存档？已导入的内容会保留，但未导入的内容将无法再从中提取。"
+    },
+    "undo": {
+      "button": "撤销此导入",
+      "title": "撤销从 {platform} 的导入？",
+      "message": "它带来的所有内容都将消失：对话、记忆以及 Bragnan 从中学习到的内容、自动化、任务、技能、密码和密钥。其文件将被移至回收站。您之前拥有的内容以及之后所做的更改将保留。当前内容将首先备份，原始归档文件也将保留。",
+      "confirm": "撤销导入",
+      "running": "正在撤销从 {platform} 的导入",
+      "steps": {
+        "backup": "当前内容的备份",
+        "undo": "移除导入带来的内容"
+      },
+      "closable": "您可以离开此页面：它会自动继续。",
+      "done": "从 {platform} 的导入已撤销",
+      "doneHint": "其带来的内容已不再存在于 Bragnan。其文件在回收站中，在此之前刚创建的备份位于“备份”中。",
+      "again": "再次导入",
+      "backups": "查看备份",
+      "failed": "无法撤销导入。未移除任何内容：请重试。"
     }
   },
   "outgoing": {
@@ -7916,7 +7958,23 @@
       "byHost": "我的主机备份此服务器",
       "byHostHelp": "健康 将不再要求备份。请不时测试恢复。",
       "what": "备份会保存到安装的备份文件夹中。在此期间 Bragnan 继续工作。",
-      "kept": "当前保留：{count, plural, one {最后一个备份} other {最后 # 个备份}}{days, plural, =0 {} one {，不超过 # 天} other {，不超过 # 天}}{gb, plural, =0 {} other {，总计不超过 # GB}}。"
+      "kept": "当前保留：{count, plural, one {最后一个备份} other {最后 # 个备份}}{days, plural, =0 {} one {，不超过 # 天} other {，不超过 # 天}}{gb, plural, =0 {} other {，总计不超过 # GB}}。",
+      "list": "此服务器上的备份",
+      "none": "备份文件夹中尚无备份。",
+      "restore": "恢复",
+      "more": "{count, plural, one {显示 # 个较早的备份} other {显示 # 个较早的备份}}",
+      "blocked": {
+        "encrypted": "已加密：解密密钥不在本服务器上，这正是对它的保护。请直接在服务器上使用您的密钥恢复：",
+        "no_checksum": "其校验和文件缺失，无法确认备份的完整性。请直接在服务器上恢复：",
+        "no_room": "磁盘剩余空间不足，无法安全恢复。请先释放一些空间。"
+      },
+      "restoring": {
+        "everyone": "所有人将恢复到创建此备份时的状态：对话、记忆、文件、设置和帐户。",
+        "lost": "此后所做的更改将不再存在。",
+        "first": "当前内容将首先备份。该备份将位于此列表的顶部。",
+        "stops": "恢复过程中 Bragnan 将停止运行：可能需要几分钟，如果文件较多则时间更长。您可能需要重新登录。",
+        "fails": "如果 Bragnan 无法通过该备份启动，所有内容将自动恢复到当前状态。"
+      }
     },
     "antivirus": {
       "title": "防病毒地址",
@@ -7955,12 +8013,18 @@
         "backing_up": "正在备份",
         "downloading": "正在下载新版本",
         "starting": "正在启动并检查其响应",
-        "going_back": "未启动：回退到上一个版本"
+        "going_back": "未启动：回退到上一个版本",
+        "restoring": "正在恢复数据库和文件"
       },
       "mainDomain": "将 {domain} 设为主域名",
       "restart": "重启 Bragnan",
       "reboot": "重启服务器",
-      "memory": "更改内存：{part}"
+      "memory": "更改内存：{part}",
+      "restore": "恢复到 {date} 的备份",
+      "restoring": {
+        "verifying": "正在验证备份完整性",
+        "going_back": "Bragnan 未能使用该备份启动：正在恢复之前的内容"
+      }
     },
     "restart": {
       "title": "重启",
@@ -8434,6 +8498,10 @@
       "agent_import_digest": "读取了从其他助手导入的内容",
       "agent_import_run": "从其他助手导入",
       "agent_import_archive_deleted": "删除了导入的存档",
+      "agent_import_undo": "移除了导入带来的内容",
+      "backups_make": "请求了自己数据的备份",
+      "backups_delete": "删除了自己数据的备份",
+      "backups_restore": "恢复到了自己数据的备份",
       "app_blocked": "阻止了一个应用",
       "app_draft_installed": "安装了助手编写的应用",
       "app_draft_submitted": "将助手编写的应用提交到注册表",
@@ -8570,6 +8638,7 @@
       "app": "应用",
       "apps": "应用",
       "auth": "登录",
+      "backups": "备份",
       "bootstrap": "设置",
       "browser": "浏览器",
       "chat": "聊天",
@@ -10996,6 +11065,9 @@
       "agent_import_digest": "读取导入内容",
       "apps_new_versions": "正在查找应用和技能的新版本",
       "agent_import_run": "从其他助手导入",
+      "agent_import_undo": "移除导入带来的内容",
+      "backups_make": "备份成员数据",
+      "backups_restore": "恢复成员备份",
       "apps_publications_check": "询问目录它决定了什么",
       "apps_python_runtime": "为应用准备 Python",
       "apps_review": "应用安全审查",
@@ -11044,7 +11116,8 @@
       "vault_sources_sync": "同步密码管理器",
       "voice_install": "安装语音",
       "workshop_removals": "移除工坊程序",
-      "workshop_work": "在工坊中工作"
+      "workshop_work": "在工坊中工作",
+      "manager_restore": "恢复服务器备份"
     }
   },
   "hologram": {
@@ -11056,6 +11129,85 @@
       "made": "打开它制作的内容",
       "place": "打开 {place}",
       "details": "查看它所做的所有事情"
+    }
+  },
+  "memberBackups": {
+    "title": "您的备份",
+    "intro": "您在 Bragnan 中某一时刻的所有内容，均在此服务器上加密保存。您可以恢复到任意一个备份。",
+    "byItself": "系统还会在导入前、撤销导入前以及恢复其他备份前自动创建备份。系统会保留最近 {$backupsByItself} 个此类自动备份。",
+    "now": "立即备份",
+    "full": "您已保留 {$backupsAsked} 个手动备份，已达上限。请删除一个后再创建新备份。",
+    "empty": "暂无备份。立即创建第一个备份：只需几秒钟，期间一切照常运行。",
+    "making": "正在创建…",
+    "failed": "此备份创建失败。其他内容未受影响。",
+    "reasons": {
+      "asked": "应您的要求",
+      "before_import": "导入之前",
+      "before_undo": "撤销导入之前",
+      "before_restore": "恢复之前"
+    },
+    "reasonInfo": {
+      "asked": "您通过“立即备份”创建了此备份。它将保留直至您手动删除。",
+      "before_import": "在导入开始前自动创建。",
+      "before_undo": "在撤销导入前自动创建。",
+      "before_restore": "在您恢复其他备份前自动创建。恢复此备份可回到之前的状态。"
+    },
+    "counts": {
+      "conversations": "{count, plural, one {# 条对话} other {# 条对话}}",
+      "memory": "{count, plural, one {# 条记忆} other {# 条记忆}}",
+      "documents": "{count, plural, one {记忆中的 # 个文档} other {记忆中的 # 个文档}}",
+      "people": "{count, plural, one {# 人} other {# 人}}",
+      "files": "{count, plural, one {# 个文件} other {# 个文件}}",
+      "tasks": "{count, plural, one {# 个任务} other {# 个任务}}",
+      "automations": "{count, plural, one {# 个自动化} other {# 个自动化}}",
+      "vault": "{count, plural, one {保险库中的 # 个项目} other {保险库中的 # 个项目}}",
+      "skills": "{count, plural, one {# 项技能} other {# 项技能}}",
+      "events": "{count, plural, one {# 个事件} other {# 个事件}}",
+      "apps": "{count, plural, one {# 个应用} other {# 个应用}}"
+    },
+    "nothing": "暂无内容",
+    "size": "服务器上占用 {size}",
+    "held": "为此备份保留了 {size} 您之后删除的文件",
+    "restore": "恢复",
+    "delete": "删除此备份",
+    "deleteConfirm": "删除 {date} 的备份？当前数据不会改变，但您将无法再恢复到该时刻。",
+    "ask": {
+      "title": "恢复到 {date}？",
+      "intro": "您在 Bragnan 中的所有数据将恢复至该时刻的状态。",
+      "back": "之后删除的内容将恢复。",
+      "changed": "之后修改的内容将恢复原状。",
+      "removed": "您之后添加的内容将会移除。",
+      "safe": "您当前的内容会先被备份。要恢复它，请还原该备份。",
+      "wait": "在此过程结束前，Bragnan 不会接受新请求。过程持续几秒到几分钟。",
+      "password": "您的密码",
+      "passwordWhy": "这将替换您在 Bragnan 中的所有内容。",
+      "signInAgain": "请先退出并重新登录：这将替换您在 Bragnan 中的所有内容。",
+      "confirm": "恢复"
+    },
+    "going": {
+      "title": "正在恢复到 {date}",
+      "titleDone": "您已恢复到 {date}",
+      "titleFailed": "恢复到 {date} 失败",
+      "saving": "当前内容的备份",
+      "running": "正在恢复所有内容",
+      "closable": "您可以关闭此窗口或离开页面：过程会自动继续。",
+      "nothingChanged": "未发生任何更改：您的内容与之前相同。",
+      "same": "自该备份以来没有任何变化。",
+      "back": "{count, plural, one {# 项内容已恢复} other {# 项内容已恢复}}",
+      "changed": "{count, plural, one {# 项内容已恢复原状} other {# 项内容已恢复原状}}",
+      "removed": "{count, plural, one {之后添加的 # 项内容已移除} other {之后添加的 # 项内容已移除}}",
+      "comeBack": "要回到之前的状态，请恢复{time}创建的备份“{reason}”。",
+      "show": "查看"
+    },
+    "left": {
+      "title": "不包含的内容",
+      "intro": "恢复操作会保留以下内容的当前状态：",
+      "account": "您的账户：密码、登录方式和设备。",
+      "rights": "您分享的内容和授权：您之后收回的授权不会自动恢复。",
+      "connections": "与其他服务的连接：邮件、聊天应用、GitHub、在线网盘、日历。这些内容保持不变。",
+      "money": "已消费的金额。",
+      "private": "私人请求。",
+      "outside": "机器人、训练好的模型和工坊。"
     }
   },
   "support": {

@@ -89,6 +89,11 @@ async fn stand_in_manager() -> (String, Arc<Mutex<Vec<Value>>>) {
                     ],
                     "memory_bytes": 8u64 << 30, "memory_available_bytes": 4u64 << 30,
                     "disk_free_bytes": 100u64 << 30, "gvisor": false, "backups_encrypted": true,
+                    "backups": [
+                        { "file": "bragnan-20270112T031500Z.tar", "made_at": "2027-01-12T03:15:00Z", "bytes": 10 },
+                        { "file": "bragnan-20270111T031500Z.tar.age", "made_at": "2027-01-11T03:15:00Z",
+                          "bytes": 10, "blocked": "encrypted" }
+                    ],
                     "job": null
                 }))
             }),
@@ -493,4 +498,36 @@ async fn the_manager_is_asked_only_after_the_password_and_for_a_listed_version()
         .await
         .unwrap();
     assert_eq!(audited, 4);
+}
+
+/// ADR-0136: a restore replaces what everyone has. The password is asked however recent the sign-in,
+/// and only a backup of the manager's list, that nothing blocks, reaches it.
+#[tokio::test]
+async fn a_backup_of_the_instance_is_restored_with_the_password_and_from_the_list_alone() {
+    let (url, asked) = stand_in_manager().await;
+    let (_, app, ada, bob) = instance(Some(&url)).await;
+    let job = |file: &str, password: Value| json!({ "action": { "kind": "restore", "file": file }, "password": password });
+    let uri = "/api/v1/admin/server/jobs";
+    let plain = "bragnan-20270112T031500Z.tar";
+
+    let (s, _) = json_of(&app, req("POST", uri, &bob, job(plain, json!(PASSWORD)))).await;
+    assert_eq!(s, StatusCode::FORBIDDEN);
+    let (s, v) = json_of(&app, req("POST", uri, &ada, job(plain, Value::Null))).await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY, "Ada just signed in: {v}");
+    for (file, code) in [
+        ("bragnan-20270111T031500Z.tar.age", "backup_encrypted"),
+        ("bragnan-20270101T031500Z.tar", "backup_gone"),
+        ("../.env", "backup_gone"),
+    ] {
+        let (s, v) = json_of(&app, req("POST", uri, &ada, job(file, json!(PASSWORD)))).await;
+        assert_eq!(s, StatusCode::CONFLICT, "{v}");
+        assert!(v.to_string().contains(code), "{file}: {v}");
+    }
+    assert!(asked.lock().unwrap().is_empty());
+
+    let (s, v) = json_of(&app, req("POST", uri, &ada, job(plain, json!(PASSWORD)))).await;
+    assert_eq!(s, StatusCode::ACCEPTED, "{v}");
+    assert_eq!(asked.lock().unwrap()[0]["file"], plain);
+    let (_, v) = json_of(&app, get("/api/v1/admin/server", &ada)).await;
+    assert_eq!(v["status"]["backups"][1]["blocked"], "encrypted", "{v}");
 }

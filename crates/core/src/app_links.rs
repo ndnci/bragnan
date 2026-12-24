@@ -93,6 +93,7 @@ const SECTIONS: &[(&str, &str)] = &[
     ("drives", "/account/drives"),
     ("github", "/account/github"),
     ("import", "/account/import"),
+    ("backups", "/account/backups"),
     ("members", "/admin/members"),
     ("roles", "/admin/roles"),
     ("autonomy", "/admin/autonomy"),

@@ -6,6 +6,7 @@ use axum::{Json, extract::State};
 use bragnan_core::Error;
 use bragnan_core::error::ErrorKind;
 use bragnan_db::{AuditEntry, audit, db_err, sqlx};
+use bragnan_manager::backups::Block;
 use bragnan_manager::{Action, Job, Keep, Status};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
@@ -227,7 +228,8 @@ pub(super) async fn start(
     match req.action {
         Action::Backup => {}
         // The machine may do more than run Bragnan: signing in ten minutes ago is not enough.
-        Action::Reboot => with_password(state, ctx, req.password).await?,
+        // A restore replaces what everyone has.
+        Action::Reboot | Action::Restore { .. } => with_password(state, ctx, req.password).await?,
         _ => confirm(state, ctx, req.password).await?,
     }
     if let Action::Memory {
@@ -251,6 +253,23 @@ pub(super) async fn start(
             .any(|r| r.version == *version && r.bundle.is_some())
         {
             return Err(Error::field("version", "not_offered"));
+        }
+    }
+    if let Action::Restore { file } = &req.action {
+        let listed = manager.status().await?.backups;
+        let refused = match listed.iter().find(|b| b.file == *file).map(|b| b.blocked) {
+            Some(None) => None,
+            None => Some("backup_gone"),
+            Some(Some(Block::Encrypted)) => Some("backup_encrypted"),
+            Some(Some(Block::NoChecksum)) => Some("backup_no_checksum"),
+            Some(Some(Block::NoRoom)) => Some("backup_no_room"),
+        };
+        if let Some(code) = refused {
+            return Err(Error::conflict(
+                "file",
+                code,
+                "This backup cannot be restored from here.",
+            ));
         }
     }
     let job = manager.start(&req.action, Keep::from_config(&state.cfg)).await?;

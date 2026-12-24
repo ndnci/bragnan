@@ -159,6 +159,7 @@ fn is_late(state: WorkState, for_how_long: time::Duration, expected: Option<u32>
 fn manager_kind(action: &Action) -> &'static str {
     match action {
         Action::Backup => "manager.backup",
+        Action::Restore { .. } => "manager.restore",
         Action::Update { .. } => "manager.update",
         Action::Install { .. } => "manager.install",
         Action::Uninstall { .. } => "manager.uninstall",
@@ -453,6 +454,9 @@ mod tests {
         use bragnan_manager::Component;
         for action in [
             Action::Backup,
+            Action::Restore {
+                file: "bragnan-20270110T031500Z.tar".into(),
+            },
             Action::Restart,
             Action::Reboot,
             Action::Update {

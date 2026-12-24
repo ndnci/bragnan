@@ -520,7 +520,9 @@
         "running": "Importing",
         "done": "Imported",
         "failed": "Stopped",
-        "cancelled": "Cancelled"
+        "cancelled": "Cancelled",
+        "undoing": "Being undone",
+        "undone": "Undone"
       },
       "cards": {
         "names": {
@@ -577,6 +579,23 @@
         },
         "missingHint": "The archive still has it: “Not imported” says what and why."
       },
+      "undo": {
+        "button": "Undo this import",
+        "title": "Undo the import from {platform}?",
+        "message": "Everything it brought goes away: conversations, memory and what Bragnan learned from it, automations, tasks, skills, passwords and keys. Its files go to the trash. What you had before, and what you did since, stays. What you have now is backed up first, and the original archive stays.",
+        "confirm": "Undo the import",
+        "running": "Undoing the import from {platform}",
+        "steps": {
+          "backup": "Backup of what you have now",
+          "undo": "Taking away what the import brought"
+        },
+        "closable": "You can leave this page: it goes on by itself.",
+        "done": "The import from {platform} was undone",
+        "doneHint": "What it had brought is no longer in Bragnan. Its files are in the trash, and the backup made just before is in Backups.",
+        "again": "Import it again",
+        "backups": "See the backups",
+        "failed": "The import could not be undone. Nothing was taken away: try again."
+      },
       "preview": {
         "title": "Before importing from {platform}",
         "intro": "Nothing is imported yet. Check what goes where, then import.",
@@ -628,6 +647,7 @@
         "title": "Importing from {platform}",
         "titleFailed": "The import from {platform} stopped",
         "names": {
+          "backup": "Backup of what you have now",
           "memory": "Instructions and memory",
           "skills": "Skills",
           "secrets": "Passwords and keys",
@@ -655,6 +675,91 @@
       "composerTitle": "Your turn",
       "inboxTitle": "When it needs you",
       "inbox": "Before anything sensitive, Bragnan asks first. Its questions and its news arrive here."
+    },
+    "backups": {
+      "title": "Your backups",
+      "intro": "Everything you have in Bragnan at one moment, kept encrypted on this server. You can go back to any of them.",
+      "byItself": "One is also made by itself just before an import, before an import is undone, and before you go back to another one. The last 5 of those are kept.",
+      "now": "Back up now",
+      "full": "You keep 10 backups that you asked for, which is the most. Delete one to make another.",
+      "empty": "No backup yet. Make the first one now: it takes a few seconds, and nothing stops meanwhile.",
+      "making": "Being made…",
+      "failed": "This backup could not be made. Nothing else changed.",
+      "reasons": {
+        "asked": "Asked for by you",
+        "before_import": "Before an import",
+        "before_undo": "Before an import was undone",
+        "before_restore": "Before going back"
+      },
+      "counts": {
+        "conversations": "{count, plural, one {# conversation} other {# conversations}}",
+        "memory": "{count, plural, one {# memory} other {# memories}}",
+        "documents": "{count, plural, one {# document in memory} other {# documents in memory}}",
+        "people": "{count, plural, one {# person} other {# people}}",
+        "files": "{count, plural, one {# file} other {# files}}",
+        "tasks": "{count, plural, one {# task} other {# tasks}}",
+        "automations": "{count, plural, one {# automation} other {# automations}}",
+        "vault": "{count, plural, one {# item in the vault} other {# items in the vault}}",
+        "skills": "{count, plural, one {# skill} other {# skills}}",
+        "events": "{count, plural, one {# event} other {# events}}",
+        "apps": "{count, plural, one {# app} other {# apps}}"
+      },
+      "nothing": "Nothing yet",
+      "size": "{size} on the server",
+      "held": "{size} of files you deleted since are kept for it",
+      "restore": "Restore",
+      "delete": "Delete this backup",
+      "deleteConfirm": "Delete the backup of {date}? What you have now does not change, but you will no longer be able to go back to that moment.",
+      "ask": {
+        "title": "Go back to {date}?",
+        "intro": "Everything you have in Bragnan becomes again what it was then.",
+        "back": "What you deleted since comes back.",
+        "changed": "What changed since is again as it was.",
+        "removed": "What you added since goes away.",
+        "safe": "What you have now is backed up first. To come back to it, restore that backup.",
+        "wait": "Until it ends, Bragnan takes no new request. It lasts from a few seconds to a few minutes.",
+        "password": "Your password",
+        "passwordWhy": "This replaces everything you have in Bragnan.",
+        "signInAgain": "Sign out and in again first: this replaces everything you have in Bragnan.",
+        "confirm": "Go back"
+      },
+      "going": {
+        "title": "Going back to {date}",
+        "titleDone": "You are back to {date}",
+        "titleFailed": "Going back to {date} did not work",
+        "saving": "Backup of what you have now",
+        "running": "Putting everything back",
+        "closable": "You can close this window or leave the page: it goes on by itself.",
+        "nothingChanged": "Nothing was changed: you have what you had before.",
+        "same": "Nothing had changed since that backup.",
+        "back": "{count, plural, one {# thing came back} other {# things came back}}",
+        "changed": "{count, plural, one {# thing is again as it was} other {# things are again as they were}}",
+        "removed": "{count, plural, one {# thing added since went away} other {# things added since went away}}",
+        "comeBack": "To come back to where you were, restore the backup “{reason}” made {time}.",
+        "show": "See"
+      },
+      "left": {
+        "title": "What is not in it",
+        "intro": "Going back leaves these as they are now:",
+        "account": "Your account: password, sign-ins and devices.",
+        "rights": "What you share and what you allowed: something you took back since does not come back by itself.",
+        "connections": "Connections to other services: mail, chat apps, GitHub, online drives, calendars. What is there stays there.",
+        "money": "What was spent.",
+        "private": "Private requests.",
+        "outside": "Robots, trained models and workshops."
+      },
+      "why": {
+        "incorrect": "This password is incorrect.",
+        "going_back": "You are going back to a backup. Wait until it ends.",
+        "import_under_way": "An import is under way. Wait until it ends.",
+        "request_under_way": "Bragnan is working for you. Wait until it ends, or stop it.",
+        "backup_under_way": "A backup is already being made.",
+        "too_many_backups": "You keep as many backups as possible. Delete one first.",
+        "backup_in_use": "This backup is being used right now.",
+        "backup_not_ready": "This backup is not ready yet.",
+        "damaged_backup": "This backup is damaged: it cannot be put back.",
+        "backup_too_new": "This backup was made by a later version of Bragnan. Update Bragnan first."
+      }
     }
   },
   "fr": {
@@ -1178,7 +1283,9 @@
         "running": "Import en cours",
         "done": "Importé",
         "failed": "Interrompu",
-        "cancelled": "Annulé"
+        "cancelled": "Annulé",
+        "undoing": "En cours d’annulation",
+        "undone": "Annulé"
       },
       "cards": {
         "names": {
@@ -1235,6 +1342,23 @@
         },
         "missingHint": "Il est toujours dans l’archive : « Non importé » dit quoi et pourquoi."
       },
+      "undo": {
+        "button": "Annuler cette importation",
+        "title": "Annuler l’importation depuis {platform} ?",
+        "message": "Tout ce qu’elle a apporté disparaît : conversations, mémoire et ce que Bragnan en a appris, automatisations, tâches, skills, mots de passe et clés. Ses fichiers vont à la corbeille. Ce que vous aviez avant, et ce que vous avez fait depuis, reste. Ce que vous avez maintenant est d’abord sauvegardé, et l’archive originale reste.",
+        "confirm": "Annuler l’importation",
+        "running": "Annulation de l’importation depuis {platform}",
+        "steps": {
+          "backup": "Sauvegarde de ce que vous avez maintenant",
+          "undo": "Retrait de ce que l’importation a apporté"
+        },
+        "closable": "Vous pouvez quitter cette page : cela continue tout seul.",
+        "done": "L’importation depuis {platform} a été annulée",
+        "doneHint": "Ce qu’elle avait apporté n’est plus dans Bragnan. Ses fichiers sont dans la corbeille, et la sauvegarde faite juste avant est dans Sauvegardes.",
+        "again": "Importer à nouveau",
+        "backups": "Voir les sauvegardes",
+        "failed": "L’importation n’a pas pu être annulée. Rien n’a été retiré : réessayez."
+      },
       "preview": {
         "title": "Avant d'importer depuis {platform}",
         "intro": "Rien n’est encore importé. Vérifiez ce qui va où, puis importez.",
@@ -1286,6 +1410,7 @@
         "title": "Import depuis {platform}",
         "titleFailed": "L’import depuis {platform} s’est arrêté",
         "names": {
+          "backup": "Sauvegarde de ce que vous avez maintenant",
           "memory": "Instructions et mémoire",
           "skills": "Skills",
           "secrets": "Mots de passe et clés",
@@ -1313,6 +1438,91 @@
       "composerTitle": "À vous",
       "inboxTitle": "Quand il a besoin de vous",
       "inbox": "Avant toute action sensible, Bragnan demande votre accord. Ses questions et ses nouvelles arrivent ici."
+    },
+    "backups": {
+      "title": "Vos sauvegardes",
+      "intro": "Tout ce que vous avez dans Bragnan à un moment donné, conservé chiffré sur ce serveur. Vous pouvez revenir à n’importe laquelle.",
+      "byItself": "Une sauvegarde est également faite automatiquement juste avant une importation, avant l’annulation d’une importation, et avant de revenir à une autre sauvegarde. Les 5 dernières sont conservées.",
+      "now": "Sauvegarder maintenant",
+      "full": "Vous conservez 10 sauvegardes demandées, ce qui est le maximum. Supprimez-en une pour en faire une autre.",
+      "empty": "Pas encore de sauvegarde. Faites la première maintenant : cela prend quelques secondes, et rien ne s’arrête entre-temps.",
+      "making": "En cours de création…",
+      "failed": "Cette sauvegarde n’a pas pu être créée. Rien d’autre n’a changé.",
+      "reasons": {
+        "asked": "Demandée par vous",
+        "before_import": "Avant une importation",
+        "before_undo": "Avant l’annulation d’une importation",
+        "before_restore": "Avant un retour en arrière"
+      },
+      "counts": {
+        "conversations": "{count, plural, one {# conversation} other {# conversations}}",
+        "memory": "{count, plural, one {# souvenir} other {# souvenirs}}",
+        "documents": "{count, plural, one {# document en mémoire} other {# documents en mémoire}}",
+        "people": "{count, plural, one {# personne} other {# personnes}}",
+        "files": "{count, plural, one {# fichier} other {# fichiers}}",
+        "tasks": "{count, plural, one {# tâche} other {# tâches}}",
+        "automations": "{count, plural, one {# automatisation} other {# automatisations}}",
+        "vault": "{count, plural, one {# élément dans le coffre} other {# éléments dans le coffre}}",
+        "skills": "{count, plural, one {# skill} other {# skills}}",
+        "events": "{count, plural, one {# événement} other {# événements}}",
+        "apps": "{count, plural, one {# application} other {# applications}}"
+      },
+      "nothing": "Rien encore",
+      "size": "{size} sur le serveur",
+      "held": "{size} de fichiers que vous avez supprimés depuis sont conservés pour celle-ci",
+      "restore": "Restaurer",
+      "delete": "Supprimer cette sauvegarde",
+      "deleteConfirm": "Supprimer la sauvegarde du {date} ? Ce que vous avez maintenant ne change pas, mais vous ne pourrez plus revenir à ce moment.",
+      "ask": {
+        "title": "Revenir au {date} ?",
+        "intro": "Tout ce que vous avez dans Bragnan redevient ce qu’il était à ce moment.",
+        "back": "Ce que vous avez supprimé depuis revient.",
+        "changed": "Ce qui a changé depuis redevient comme avant.",
+        "removed": "Ce que vous avez ajouté depuis disparaît.",
+        "safe": "Ce que vous avez maintenant est d’abord sauvegardé. Pour y revenir, restaurez cette sauvegarde.",
+        "wait": "Jusqu’à la fin, Bragnan n’accepte aucune nouvelle demande. Cela dure de quelques secondes à quelques minutes.",
+        "password": "Votre mot de passe",
+        "passwordWhy": "Cela remplace tout ce que vous avez dans Bragnan.",
+        "signInAgain": "Déconnectez-vous et reconnectez-vous d’abord : cela remplace tout ce que vous avez dans Bragnan.",
+        "confirm": "Revenir en arrière"
+      },
+      "going": {
+        "title": "Retour au {date}",
+        "titleDone": "Vous êtes de retour au {date}",
+        "titleFailed": "Le retour au {date} n’a pas fonctionné",
+        "saving": "Sauvegarde de ce que vous avez maintenant",
+        "running": "Remise en place de tout",
+        "closable": "Vous pouvez fermer cette fenêtre ou quitter la page : cela continue tout seul.",
+        "nothingChanged": "Rien n’a été modifié : vous avez ce que vous aviez avant.",
+        "same": "Rien n’avait changé depuis cette sauvegarde.",
+        "back": "{count, plural, one {# chose est revenue} other {# choses sont revenues}}",
+        "changed": "{count, plural, one {# chose est à nouveau comme avant} other {# choses sont à nouveau comme avant}}",
+        "removed": "{count, plural, one {# chose ajoutée depuis a disparu} other {# choses ajoutées depuis ont disparu}}",
+        "comeBack": "Pour revenir là où vous étiez, restaurez la sauvegarde « {reason} », faite {time}.",
+        "show": "Voir"
+      },
+      "left": {
+        "title": "Ce qui n’en fait pas partie",
+        "intro": "Le retour en arrière laisse ces éléments tels qu’ils sont maintenant :",
+        "account": "Votre compte : mot de passe, connexions et appareils.",
+        "rights": "Ce que vous partagez et ce que vous avez autorisé : quelque chose que vous avez retiré depuis ne revient pas tout seul.",
+        "connections": "Connexions à d’autres services : courrier, applications de chat, GitHub, stockages en ligne, calendriers. Ce qui est là reste là.",
+        "money": "Ce qui a été dépensé.",
+        "private": "Demandes privées.",
+        "outside": "Robots, modèles entraînés et ateliers."
+      },
+      "why": {
+        "incorrect": "Ce mot de passe est incorrect.",
+        "going_back": "Vous revenez à une sauvegarde. Attendez que cela se termine.",
+        "import_under_way": "Une importation est en cours. Attendez qu’elle se termine.",
+        "request_under_way": "Bragnan travaille pour vous. Attendez qu’il termine, ou arrêtez-le.",
+        "backup_under_way": "Une sauvegarde est déjà en cours.",
+        "too_many_backups": "Vous conservez autant de sauvegardes que possible. Supprimez-en d’abord une.",
+        "backup_in_use": "Cette sauvegarde est utilisée actuellement.",
+        "backup_not_ready": "Cette sauvegarde n’est pas encore prête.",
+        "damaged_backup": "Cette sauvegarde est endommagée : elle ne peut pas être restaurée.",
+        "backup_too_new": "Cette sauvegarde a été faite par une version ultérieure de Bragnan. Mettez d’abord Bragnan à jour."
+      }
     }
   },
   "es": {
@@ -1836,7 +2046,9 @@
         "running": "Importando",
         "done": "Importado",
         "failed": "Detenido",
-        "cancelled": "Cancelado"
+        "cancelled": "Cancelado",
+        "undoing": "Deshaciendo",
+        "undone": "Deshecho"
       },
       "cards": {
         "names": {
@@ -1893,6 +2105,23 @@
         },
         "missingHint": "Sigue en el archivo comprimido: «No importado» dice qué falta y por qué."
       },
+      "undo": {
+        "button": "Deshacer esta importación",
+        "title": "¿Deshacer la importación de {platform}?",
+        "message": "Todo lo que trajo desaparece: conversaciones, memoria y lo que Bragnan aprendió de ello, automatizaciones, tareas, skills, contraseñas y claves. Sus archivos van a la papelera. Lo que tenías antes, y lo que has hecho desde entonces, permanece. Lo que tienes ahora se respalda primero, y el archivo comprimido original permanece.",
+        "confirm": "Deshacer la importación",
+        "running": "Deshaciendo la importación de {platform}",
+        "steps": {
+          "backup": "Copia de seguridad de lo que tienes ahora",
+          "undo": "Eliminando lo que trajo la importación"
+        },
+        "closable": "Puedes salir de esta página: continúa por sí sola.",
+        "done": "La importación de {platform} se ha deshecho",
+        "doneHint": "Lo que había traído ya no está en Bragnan. Sus archivos están en la papelera, y la copia de seguridad hecha justo antes está en Copias de seguridad.",
+        "again": "Importar de nuevo",
+        "backups": "Ver las copias de seguridad",
+        "failed": "No se pudo deshacer la importación. No se eliminó nada: inténtalo de nuevo."
+      },
       "preview": {
         "title": "Antes de importar desde {platform}",
         "intro": "Aún no se ha importado nada. Revisa qué va dónde y luego importa.",
@@ -1944,6 +2173,7 @@
         "title": "Importando desde {platform}",
         "titleFailed": "La importación desde {platform} se detuvo",
         "names": {
+          "backup": "Copia de seguridad de lo que tienes ahora",
           "memory": "Instrucciones y memoria",
           "skills": "Skills",
           "secrets": "Contraseñas y claves",
@@ -1971,6 +2201,91 @@
       "composerTitle": "Tu turno",
       "inboxTitle": "Cuando te necesita",
       "inbox": "Antes de cualquier acción delicada, Bragnan te pide permiso. Sus preguntas y novedades llegan aquí."
+    },
+    "backups": {
+      "title": "Tus copias de seguridad",
+      "intro": "Todo lo que tienes en Bragnan en un momento dado, guardado cifrado en este servidor. Puedes volver a cualquiera de ellas.",
+      "byItself": "También se hace una automáticamente justo antes de una importación, antes de deshacer una importación, y antes de volver a otra. Las últimas 5 de esas se conservan.",
+      "now": "Hacer una copia ahora",
+      "full": "Mantienes 10 copias de seguridad que solicitaste, que es el máximo. Elimina una para hacer otra.",
+      "empty": "Aún no hay copia de seguridad. Haz la primera ahora: toma unos segundos y nada se detiene mientras tanto.",
+      "making": "Haciéndose…",
+      "failed": "No se pudo hacer esta copia de seguridad. Nada más cambió.",
+      "reasons": {
+        "asked": "Solicitada por ti",
+        "before_import": "Antes de una importación",
+        "before_undo": "Antes de que se deshiciera una importación",
+        "before_restore": "Antes de volver"
+      },
+      "counts": {
+        "conversations": "{count, plural, one {# conversación} other {# conversaciones}}",
+        "memory": "{count, plural, one {# recuerdo} other {# recuerdos}}",
+        "documents": "{count, plural, one {# documento en la memoria} other {# documentos en la memoria}}",
+        "people": "{count, plural, one {# persona} other {# personas}}",
+        "files": "{count, plural, one {# archivo} other {# archivos}}",
+        "tasks": "{count, plural, one {# tarea} other {# tareas}}",
+        "automations": "{count, plural, one {# automatización} other {# automatizaciones}}",
+        "vault": "{count, plural, one {# elemento en la bóveda} other {# elementos en la bóveda}}",
+        "skills": "{count, plural, one {# skill} other {# skills}}",
+        "events": "{count, plural, one {# evento} other {# eventos}}",
+        "apps": "{count, plural, one {# aplicación} other {# aplicaciones}}"
+      },
+      "nothing": "Nada aún",
+      "size": "{size} en el servidor",
+      "held": "{size} de archivos que eliminaste desde entonces se conservan para ella",
+      "restore": "Restaurar",
+      "delete": "Eliminar esta copia de seguridad",
+      "deleteConfirm": "¿Eliminar la copia de seguridad de {date}? Lo que tienes ahora no cambia, pero ya no podrás volver a ese momento.",
+      "ask": {
+        "title": "¿Volver a {date}?",
+        "intro": "Todo lo que tienes en Bragnan vuelve a ser lo que era entonces.",
+        "back": "Lo que eliminaste desde entonces vuelve.",
+        "changed": "Lo que cambió desde entonces vuelve a ser como era.",
+        "removed": "Lo que añadiste desde entonces desaparece.",
+        "safe": "Lo que tienes ahora se respalda primero. Para volver a ello, restaura esa copia de seguridad.",
+        "wait": "Hasta que termine, Bragnan no acepta nuevas solicitudes. Dura desde unos segundos hasta unos minutos.",
+        "password": "Tu contraseña",
+        "passwordWhy": "Esto reemplaza todo lo que tienes en Bragnan.",
+        "signInAgain": "Primero cierra sesión y vuelve a iniciarla: esto reemplaza todo lo que tienes en Bragnan.",
+        "confirm": "Volver atrás"
+      },
+      "going": {
+        "title": "Volviendo a {date}",
+        "titleDone": "Has vuelto a {date}",
+        "titleFailed": "Volver a {date} no funcionó",
+        "saving": "Copia de seguridad de lo que tienes ahora",
+        "running": "Restaurando todo",
+        "closable": "Puedes cerrar esta ventana o salir de la página: continúa por sí sola.",
+        "nothingChanged": "No se cambió nada: tienes lo que tenías antes.",
+        "same": "Nada había cambiado desde esa copia de seguridad.",
+        "back": "{count, plural, one {# cosa volvió} other {# cosas volvieron}}",
+        "changed": "{count, plural, one {# cosa está de nuevo como estaba} other {# cosas están de nuevo como estaban}}",
+        "removed": "{count, plural, one {# cosa añadida desde entonces desapareció} other {# cosas añadidas desde entonces desaparecieron}}",
+        "comeBack": "Para volver a donde estabas, restaura la copia de seguridad “{reason}”, hecha {time}.",
+        "show": "Ver"
+      },
+      "left": {
+        "title": "Lo que no está incluido",
+        "intro": "Volver atrás deja esto como está ahora:",
+        "account": "Tu cuenta: contraseña, inicios de sesión y dispositivos.",
+        "rights": "Lo que compartes y lo que permitiste: algo que retiraste desde entonces no vuelve por sí solo.",
+        "connections": "Conexiones a otros servicios: correo, aplicaciones de chat, GitHub, unidades en línea, calendarios. Lo que está allí permanece allí.",
+        "money": "Lo que se gastó.",
+        "private": "Solicitudes privadas.",
+        "outside": "Robots, modelos entrenados y talleres."
+      },
+      "why": {
+        "incorrect": "Esta contraseña es incorrecta.",
+        "going_back": "Estás volviendo a una copia de seguridad. Espera a que termine.",
+        "import_under_way": "Hay una importación en curso. Espera a que termine.",
+        "request_under_way": "Bragnan está trabajando para ti. Espera a que termine o detenlo.",
+        "backup_under_way": "Ya se está haciendo una copia de seguridad.",
+        "too_many_backups": "Tienes tantas copias de seguridad como es posible. Elimina una primero.",
+        "backup_in_use": "Esta copia de seguridad se está usando ahora mismo.",
+        "backup_not_ready": "Esta copia de seguridad aún no está lista.",
+        "damaged_backup": "Esta copia de seguridad está dañada: no se puede restaurar.",
+        "backup_too_new": "Esta copia de seguridad fue hecha con una versión posterior de Bragnan. Actualiza Bragnan primero."
+      }
     }
   },
   "it": {
@@ -2494,7 +2809,9 @@
         "running": "Importazione in corso",
         "done": "Importato",
         "failed": "Interrotto",
-        "cancelled": "Annullato"
+        "cancelled": "Annullato",
+        "undoing": "In fase di annullamento",
+        "undone": "Annullato"
       },
       "cards": {
         "names": {
@@ -2551,6 +2868,23 @@
         },
         "missingHint": "L'archivio lo contiene ancora: “Non importato” indica cosa e perché."
       },
+      "undo": {
+        "button": "Annulla questa importazione",
+        "title": "Annullare l'importazione da {platform}?",
+        "message": "Tutto ciò che ha portato viene rimosso: conversazioni, memoria e ciò che Bragnan ha imparato, automazioni, attività, skill, password e chiavi. I suoi file vanno nel cestino. Ciò che avevi prima e ciò che hai fatto dopo rimane. Ciò che hai ora viene prima sottoposto a backup e l'archivio originale rimane.",
+        "confirm": "Annulla l'importazione",
+        "running": "Annullamento dell'importazione da {platform}",
+        "steps": {
+          "backup": "Backup di ciò che hai ora",
+          "undo": "Rimozione di ciò che l'importazione ha portato"
+        },
+        "closable": "Puoi lasciare questa pagina: continua da sola.",
+        "done": "L'importazione da {platform} è stata annullata",
+        "doneHint": "Ciò che aveva portato non è più in Bragnan. I suoi file sono nel cestino e il backup appena effettuato si trova in Backup.",
+        "again": "Importalo di nuovo",
+        "backups": "Vedi i backup",
+        "failed": "Impossibile annullare l'importazione. Non è stato rimosso nulla: riprova."
+      },
       "preview": {
         "title": "Prima di importare da {platform}",
         "intro": "Niente è ancora stato importato. Controlla cosa va dove, poi importa.",
@@ -2602,6 +2936,7 @@
         "title": "Importazione da {platform}",
         "titleFailed": "L'importazione da {platform} si è fermata",
         "names": {
+          "backup": "Backup di ciò che hai ora",
           "memory": "Istruzioni e memoria",
           "skills": "Competenze",
           "secrets": "Password e chiavi",
@@ -2629,6 +2964,91 @@
       "composerTitle": "Tocca a te",
       "inboxTitle": "Quando ha bisogno di te",
       "inbox": "Prima di ogni azione delicata, Bragnan chiede il tuo consenso. Le sue domande e le novità arrivano qui."
+    },
+    "backups": {
+      "title": "I tuoi backup",
+      "intro": "Tutto ciò che hai in Bragnan in un dato momento, conservato crittografato su questo server. Puoi tornare a ognuno di essi.",
+      "byItself": "Ne viene creato uno anche automaticamente appena prima di un'importazione, prima che un'importazione venga annullata e prima che tu torni a un altro backup. Gli ultimi 5 vengono conservati.",
+      "now": "Esegui backup ora",
+      "full": "Conservi 10 backup che hai richiesto, che è il massimo. Eliminane uno per crearne un altro.",
+      "empty": "Ancora nessun backup. Crea il primo ora: richiede pochi secondi e nulla si ferma nel frattempo.",
+      "making": "In creazione…",
+      "failed": "Impossibile creare questo backup. Nient'altro è cambiato.",
+      "reasons": {
+        "asked": "Richiesto da te",
+        "before_import": "Prima di un'importazione",
+        "before_undo": "Prima che un'importazione venisse annullata",
+        "before_restore": "Prima del ripristino"
+      },
+      "counts": {
+        "conversations": "{count, plural, one {# conversazione} other {# conversazioni}}",
+        "memory": "{count, plural, one {# ricordo} other {# ricordi}}",
+        "documents": "{count, plural, one {# documento in memoria} other {# documenti in memoria}}",
+        "people": "{count, plural, one {# persona} other {# persone}}",
+        "files": "{count, plural, one {# file} other {# file}}",
+        "tasks": "{count, plural, one {# attività} other {# attività}}",
+        "automations": "{count, plural, one {# automazione} other {# automazioni}}",
+        "vault": "{count, plural, one {# elemento nella cassaforte} other {# elementi nella cassaforte}}",
+        "skills": "{count, plural, one {# skill} other {# skill}}",
+        "events": "{count, plural, one {# evento} other {# eventi}}",
+        "apps": "{count, plural, one {# app} other {# app}}"
+      },
+      "nothing": "Ancora nulla",
+      "size": "{size} sul server",
+      "held": "{size} di file che hai eliminato da allora sono conservati per questo",
+      "restore": "Ripristina",
+      "delete": "Elimina questo backup",
+      "deleteConfirm": "Eliminare il backup del {date}? Ciò che hai ora non cambia, ma non potrai più tornare a quel momento.",
+      "ask": {
+        "title": "Tornare al {date}?",
+        "intro": "Tutto ciò che hai in Bragnan diventa di nuovo com'era allora.",
+        "back": "Ciò che hai eliminato da allora torna.",
+        "changed": "Ciò che è cambiato da allora torna com'era.",
+        "removed": "Quello che hai aggiunto da allora scompare.",
+        "safe": "Quello che hai ora viene prima salvato. Per tornarci, ripristina quel backup.",
+        "wait": "Fino a quando non finisce, Bragnan non accetta nuove richieste. Dura da pochi secondi a pochi minuti.",
+        "password": "La tua password",
+        "passwordWhy": "Questo sostituisce tutto ciò che hai in Bragnan.",
+        "signInAgain": "Prima esci e rientra: questo sostituisce tutto ciò che hai in Bragnan.",
+        "confirm": "Torna indietro"
+      },
+      "going": {
+        "title": "Ritorno al {date}",
+        "titleDone": "Sei tornato al {date}",
+        "titleFailed": "Tornare al {date} non ha funzionato",
+        "saving": "Backup di ciò che hai ora",
+        "running": "Ripristino di tutto",
+        "closable": "Puoi chiudere questa finestra o lasciare la pagina: continua da sola.",
+        "nothingChanged": "Niente è stato cambiato: hai ciò che avevi prima.",
+        "same": "Niente era cambiato da quel backup.",
+        "back": "{count, plural, one {# cosa è tornata} other {# cose sono tornate}}",
+        "changed": "{count, plural, one {# cosa è di nuovo come era} other {# cose sono di nuovo come erano}}",
+        "removed": "{count, plural, one {# cosa aggiunta da allora è scomparsa} other {# cose aggiunte da allora sono scomparse}}",
+        "comeBack": "Per tornare a dove eri, ripristina il backup “{reason}”, creato {time}.",
+        "show": "Vedi"
+      },
+      "left": {
+        "title": "Cosa non è incluso",
+        "intro": "Tornare indietro lascia tutto questo com'è ora:",
+        "account": "Il tuo account: password, accessi e dispositivi.",
+        "rights": "Cosa condividi e cosa hai permesso: qualcosa che hai revocato da allora non torna da solo.",
+        "connections": "Connessioni ad altri servizi: email, app di chat, GitHub, archivi cloud, calendari. Quello che è lì rimane lì.",
+        "money": "Quello che è stato speso.",
+        "private": "Richieste private.",
+        "outside": "Robot, modelli addestrati e officine."
+      },
+      "why": {
+        "incorrect": "Questa password non è corretta.",
+        "going_back": "Stai tornando a un backup. Attendi che termini.",
+        "import_under_way": "Un'importazione è in corso. Attendi che termini.",
+        "request_under_way": "Bragnan sta lavorando per te. Attendi che termini o interrompilo.",
+        "backup_under_way": "Un backup è già in fase di creazione.",
+        "too_many_backups": "Mantieni il numero massimo di backup. Eliminane prima uno.",
+        "backup_in_use": "Questo backup è attualmente in uso.",
+        "backup_not_ready": "Questo backup non è ancora pronto.",
+        "damaged_backup": "Questo backup è danneggiato: non può essere ripristinato.",
+        "backup_too_new": "Questo backup è stato creato da una versione successiva di Bragnan. Aggiorna prima Bragnan."
+      }
     }
   },
   "de": {
@@ -3152,7 +3572,9 @@
         "running": "Wird importiert",
         "done": "Importiert",
         "failed": "Abgebrochen",
-        "cancelled": "Verworfen"
+        "cancelled": "Verworfen",
+        "undoing": "Wird rückgängig gemacht",
+        "undone": "Rückgängig gemacht"
       },
       "cards": {
         "names": {
@@ -3209,6 +3631,23 @@
         },
         "missingHint": "Das Archiv enthält es noch: „Nicht importiert“ sagt, was und warum."
       },
+      "undo": {
+        "button": "Diesen Import rückgängig machen",
+        "title": "Den Import von {platform} rückgängig machen?",
+        "message": "Alles, was es gebracht hat, verschwindet: Unterhaltungen, Gedächtnis und was Bragnan daraus gelernt hat, Automationen, Aufgaben, Skills, Passwörter und Schlüssel. Seine Dateien werden in den Papierkorb verschoben. Was du vorher hattest und was du seitdem getan hast, bleibt erhalten. Was du jetzt hast, wird zuerst gesichert, und das ursprüngliche Archiv bleibt erhalten.",
+        "confirm": "Import rückgängig machen",
+        "running": "Import von {platform} wird rückgängig gemacht",
+        "steps": {
+          "backup": "Backup von dem, was du jetzt hast",
+          "undo": "Entfernen dessen, was der Import gebracht hat"
+        },
+        "closable": "Du kannst diese Seite verlassen: Es läuft von selbst weiter.",
+        "done": "Der Import von {platform} wurde rückgängig gemacht",
+        "doneHint": "Was es gebracht hatte, ist nicht mehr in Bragnan. Seine Dateien befinden sich im Papierkorb, und das kurz zuvor erstellte Backup befindet sich in den Backups.",
+        "again": "Erneut importieren",
+        "backups": "Backups anzeigen",
+        "failed": "Der Import konnte nicht rückgängig gemacht werden. Es wurde nichts entfernt: Versuche es erneut."
+      },
       "preview": {
         "title": "Vor dem Import aus {platform}",
         "intro": "Es wurde noch nichts importiert. Überprüfe, was wohin gehört, und importiere dann.",
@@ -3260,6 +3699,7 @@
         "title": "Import aus {platform}",
         "titleFailed": "Der Import aus {platform} wurde gestoppt",
         "names": {
+          "backup": "Backup von dem, was du jetzt hast",
           "memory": "Anweisungen und Erinnerungen",
           "skills": "Skills",
           "secrets": "Passwörter und Schlüssel",
@@ -3287,6 +3727,91 @@
       "composerTitle": "Jetzt du",
       "inboxTitle": "Wenn er dich braucht",
       "inbox": "Vor jeder heiklen Aktion fragt Bragnan zuerst. Seine Fragen und Neuigkeiten kommen hier an."
+    },
+    "backups": {
+      "title": "Deine Backups",
+      "intro": "Alles, was du zu einem bestimmten Zeitpunkt in Bragnan hast, verschlüsselt auf diesem Server aufbewahrt. Du kannst zu jedem Backup zurückgehen.",
+      "byItself": "Eines wird auch automatisch erstellt, kurz vor einem Import, bevor ein Import rückgängig gemacht wird, und bevor du zu einem anderen zurückgehst. Die letzten 5 davon werden aufbewahrt.",
+      "now": "Jetzt sichern",
+      "full": "Du behältst 10 Backups, die du angefordert hast, das ist das Maximum. Lösche eines, um ein weiteres zu erstellen.",
+      "empty": "Noch kein Backup. Erstelle jetzt das erste: Es dauert ein paar Sekunden, und nichts wird dabei unterbrochen.",
+      "making": "Wird erstellt…",
+      "failed": "Dieses Backup konnte nicht erstellt werden. Sonst hat sich nichts geändert.",
+      "reasons": {
+        "asked": "Von dir angefordert",
+        "before_import": "Vor einem Import",
+        "before_undo": "Bevor ein Import rückgängig gemacht wurde",
+        "before_restore": "Vor dem Zurückgehen"
+      },
+      "counts": {
+        "conversations": "{count, plural, one {# Unterhaltung} other {# Unterhaltungen}}",
+        "memory": "{count, plural, one {# Erinnerung} other {# Erinnerungen}}",
+        "documents": "{count, plural, one {# Dokument im Gedächtnis} other {# Dokumente im Gedächtnis}}",
+        "people": "{count, plural, one {# Person} other {# Personen}}",
+        "files": "{count, plural, one {# Datei} other {# Dateien}}",
+        "tasks": "{count, plural, one {# Aufgabe} other {# Aufgaben}}",
+        "automations": "{count, plural, one {# Automation} other {# Automationen}}",
+        "vault": "{count, plural, one {# Eintrag im Tresor} other {# Einträge im Tresor}}",
+        "skills": "{count, plural, one {# Skill} other {# Skills}}",
+        "events": "{count, plural, one {# Ereignis} other {# Ereignisse}}",
+        "apps": "{count, plural, one {# App} other {# Apps}}"
+      },
+      "nothing": "Noch nichts",
+      "size": "{size} auf dem Server",
+      "held": "{size} an Dateien, die du seitdem gelöscht hast, werden dafür aufbewahrt",
+      "restore": "Wiederherstellen",
+      "delete": "Dieses Backup löschen",
+      "deleteConfirm": "Das Backup vom {date} löschen? Was du jetzt hast, ändert sich nicht, aber du wirst nicht mehr zu diesem Zeitpunkt zurückkehren können.",
+      "ask": {
+        "title": "Zum Stand vom {date} zurückgehen?",
+        "intro": "Alles, was du in Bragnan hast, wird wieder so, wie es damals war.",
+        "back": "Was du seitdem gelöscht hast, kommt zurück.",
+        "changed": "Was sich seitdem geändert hat, ist wieder so, wie es war.",
+        "removed": "Was du seitdem hinzugefügt hast, verschwindet.",
+        "safe": "Was du jetzt hast, wird zuerst gesichert. Um darauf zurückzukommen, stelle dieses Backup wieder her.",
+        "wait": "Bis es endet, nimmt Bragnan keine neuen Anfragen an. Es dauert von einigen Sekunden bis zu einigen Minuten.",
+        "password": "Dein Passwort",
+        "passwordWhy": "Dies ersetzt alles, was du in Bragnan hast.",
+        "signInAgain": "Melde dich zuerst ab und wieder an: Dies ersetzt alles, was du in Bragnan hast.",
+        "confirm": "Zurückgehen"
+      },
+      "going": {
+        "title": "Zurück zum Stand vom {date}",
+        "titleDone": "Du bist zurück beim Stand vom {date}",
+        "titleFailed": "Das Zurückgehen zum Stand vom {date} hat nicht funktioniert",
+        "saving": "Backup von dem, was du jetzt hast",
+        "running": "Alles wird wiederhergestellt",
+        "closable": "Du kannst dieses Fenster schließen oder die Seite verlassen: Es läuft von selbst weiter.",
+        "nothingChanged": "Es wurde nichts geändert: Du hast das, was du vorher hattest.",
+        "same": "Seit diesem Backup hatte sich nichts geändert.",
+        "back": "{count, plural, one {# Sache kam zurück} other {# Sachen kamen zurück}}",
+        "changed": "{count, plural, one {# Sache ist wieder so, wie sie war} other {# Sachen sind wieder so, wie sie waren}}",
+        "removed": "{count, plural, one {# seitdem hinzugefügte Sache ist verschwunden} other {# seitdem hinzugefügte Sachen sind verschwunden}}",
+        "comeBack": "Um dorthin zurückzukehren, wo du warst, stelle das Backup „{reason}“ wieder her, erstellt {time}.",
+        "show": "Ansehen"
+      },
+      "left": {
+        "title": "Was nicht darin enthalten ist",
+        "intro": "Das Zurückgehen lässt Folgendes so, wie es jetzt ist:",
+        "account": "Dein Konto: Passwort, Anmeldungen und Geräte.",
+        "rights": "Was du teilst und was du erlaubt hast: Etwas, das du seitdem zurückgenommen hast, kommt nicht von selbst zurück.",
+        "connections": "Verbindungen zu anderen Diensten: E-Mail, Chat-Apps, GitHub, Cloud-Speicher, Kalender. Was dort ist, bleibt dort.",
+        "money": "Was ausgegeben wurde.",
+        "private": "Private Anfragen.",
+        "outside": "Roboter, trainierte Modelle und Werkstätten."
+      },
+      "why": {
+        "incorrect": "Dieses Passwort ist falsch.",
+        "going_back": "Du kehrst zu einem Backup zurück. Warte, bis es beendet ist.",
+        "import_under_way": "Ein Import ist im Gange. Warte, bis er beendet ist.",
+        "request_under_way": "Bragnan arbeitet für dich. Warte, bis es beendet ist, oder stopp es.",
+        "backup_under_way": "Ein Backup wird bereits erstellt.",
+        "too_many_backups": "Du hast die höchste Anzahl an Backups erreicht. Lösche zuerst eines.",
+        "backup_in_use": "Dieses Backup wird gerade verwendet.",
+        "backup_not_ready": "Dieses Backup ist noch nicht bereit.",
+        "damaged_backup": "Dieses Backup ist beschädigt: Es kann nicht wiederhergestellt werden.",
+        "backup_too_new": "Dieses Backup wurde mit einer neueren Version von Bragnan erstellt. Aktualisiere zuerst Bragnan."
+      }
     }
   },
   "nl": {
@@ -3810,7 +4335,9 @@
         "running": "Bezig met importeren",
         "done": "Geïmporteerd",
         "failed": "Gestopt",
-        "cancelled": "Geannuleerd"
+        "cancelled": "Geannuleerd",
+        "undoing": "Wordt ongedaan gemaakt",
+        "undone": "Ongedaan gemaakt"
       },
       "cards": {
         "names": {
@@ -3867,6 +4394,23 @@
         },
         "missingHint": "Het archief heeft het nog: ‘Niet geïmporteerd’ zegt wat en waarom."
       },
+      "undo": {
+        "button": "Import ongedaan maken",
+        "title": "Import van {platform} ongedaan maken?",
+        "message": "Alles wat het heeft gebracht verdwijnt: gesprekken, geheugen en wat Bragnan ervan heeft geleerd, automatiseringen, taken, vaardigheden, wachtwoorden en sleutels. De bestanden gaan naar de prullenbak. Wat je eerder had en wat je sindsdien hebt gedaan, blijft. Wat je nu hebt wordt eerst geback-upt en het originele archief blijft.",
+        "confirm": "Import ongedaan maken",
+        "running": "Bezig met ongedaan maken van import van {platform}",
+        "steps": {
+          "backup": "Back-up van wat je nu hebt",
+          "undo": "Weghalen wat de import heeft gebracht"
+        },
+        "closable": "Je kunt deze pagina verlaten: het gaat vanzelf verder.",
+        "done": "De import van {platform} is ongedaan gemaakt",
+        "doneHint": "Wat het had gebracht is niet meer in Bragnan. De bestanden zijn in de prullenbak en de back-up die net ervoor is gemaakt staat in Back-ups.",
+        "again": "Opnieuw importeren",
+        "backups": "Back-ups bekijken",
+        "failed": "De import kon niet ongedaan worden gemaakt. Er is niets weggehaald: probeer het opnieuw."
+      },
       "preview": {
         "title": "Voor het importeren van {platform}",
         "intro": "Er is nog niets geïmporteerd. Controleer wat waar naartoe gaat en importeer dan.",
@@ -3918,6 +4462,7 @@
         "title": "Importeren uit {platform}",
         "titleFailed": "De import uit {platform} is gestopt",
         "names": {
+          "backup": "Back-up van wat je nu hebt",
           "memory": "Instructies en geheugen",
           "skills": "Vaardigheden",
           "secrets": "Wachtwoorden en sleutels",
@@ -3945,6 +4490,91 @@
       "composerTitle": "Jouw beurt",
       "inboxTitle": "Wanneer het je nodig heeft",
       "inbox": "Voordat er iets gevoeligs gebeurt, vraagt Bragnan eerst. Zijn vragen en nieuws komen hier binnen."
+    },
+    "backups": {
+      "title": "Jouw back-ups",
+      "intro": "Alles wat je op een bepaald moment in Bragnan hebt, versleuteld bewaard op deze server. Je kunt naar elk moment teruggaan.",
+      "byItself": "Er wordt er ook automatisch een gemaakt vlak voor een import, voordat een import ongedaan wordt gemaakt, en voordat je teruggaat naar een andere. De laatste 5 daarvan worden bewaard.",
+      "now": "Nu back-uppen",
+      "full": "Je bewaart 10 back-ups die je hebt aangevraagd, dat is het maximum. Verwijder er een om een nieuwe te maken.",
+      "empty": "Nog geen back-up. Maak nu de eerste: het duurt een paar seconden en niets stopt ondertussen.",
+      "making": "Wordt gemaakt…",
+      "failed": "Deze back-up kon niet worden gemaakt. Verder is er niets veranderd.",
+      "reasons": {
+        "asked": "Door jou aangevraagd",
+        "before_import": "Voor een import",
+        "before_undo": "Voordat een import ongedaan werd gemaakt",
+        "before_restore": "Voor het teruggaan"
+      },
+      "counts": {
+        "conversations": "{count, plural, one {# gesprek} other {# gesprekken}}",
+        "memory": "{count, plural, one {# herinnering} other {# herinneringen}}",
+        "documents": "{count, plural, one {# document in het geheugen} other {# documenten in het geheugen}}",
+        "people": "{count, plural, one {# persoon} other {# personen}}",
+        "files": "{count, plural, one {# bestand} other {# bestanden}}",
+        "tasks": "{count, plural, one {# taak} other {# taken}}",
+        "automations": "{count, plural, one {# automatisering} other {# automatiseringen}}",
+        "vault": "{count, plural, one {# item in de kluis} other {# items in de kluis}}",
+        "skills": "{count, plural, one {# vaardigheid} other {# vaardigheden}}",
+        "events": "{count, plural, one {# evenement} other {# evenementen}}",
+        "apps": "{count, plural, one {# app} other {# apps}}"
+      },
+      "nothing": "Nog niets",
+      "size": "{size} op de server",
+      "held": "{size} aan bestanden die je sindsdien hebt verwijderd, wordt ervoor bewaard",
+      "restore": "Herstellen",
+      "delete": "Deze back-up verwijderen",
+      "deleteConfirm": "Back-up van {date} verwijderen? Wat je nu hebt verandert niet, maar je kunt niet meer terug naar dat moment.",
+      "ask": {
+        "title": "Teruggaan naar {date}?",
+        "intro": "Alles wat je in Bragnan hebt, wordt weer zoals het toen was.",
+        "back": "Wat je sindsdien hebt verwijderd, komt terug.",
+        "changed": "Wat sindsdien is veranderd, is weer zoals het was.",
+        "removed": "Wat je sindsdien hebt toegevoegd, verdwijnt.",
+        "safe": "Wat je nu hebt, wordt eerst geback-upt. Herstel die back-up om ernaar terug te keren.",
+        "wait": "Tot het eindigt, neemt Bragnan geen nieuwe aanvragen aan. Het duurt van enkele seconden tot enkele minuten.",
+        "password": "Je wachtwoord",
+        "passwordWhy": "Dit vervangt alles wat je in Bragnan hebt.",
+        "signInAgain": "Log eerst uit en weer in: dit vervangt alles wat je in Bragnan hebt.",
+        "confirm": "Teruggaan"
+      },
+      "going": {
+        "title": "Teruggaan naar {date}",
+        "titleDone": "Je bent terug bij {date}",
+        "titleFailed": "Teruggaan naar {date} is niet gelukt",
+        "saving": "Back-up van wat je nu hebt",
+        "running": "Alles terugzetten",
+        "closable": "Je kunt dit venster sluiten of de pagina verlaten: het gaat vanzelf verder.",
+        "nothingChanged": "Er is niets veranderd: je hebt wat je eerder had.",
+        "same": "Er was niets veranderd sinds die back-up.",
+        "back": "{count, plural, one {# ding is teruggekomen} other {# dingen zijn teruggekomen}}",
+        "changed": "{count, plural, one {# ding is weer zoals het was} other {# dingen zijn weer zoals ze waren}}",
+        "removed": "{count, plural, one {# ding dat sindsdien is toegevoegd, is verdwenen} other {# dingen die sindsdien zijn toegevoegd, zijn verdwenen}}",
+        "comeBack": "Zet de back-up ‘{reason}’ van {time} terug om terug te keren naar waar je was.",
+        "show": "Bekijk"
+      },
+      "left": {
+        "title": "Wat er niet in zit",
+        "intro": "Teruggaan laat dit zoals het nu is:",
+        "account": "Je account: wachtwoord, aanmeldingen en apparaten.",
+        "rights": "Wat je deelt en wat je hebt toegestaan: iets dat je sindsdien hebt teruggenomen, komt niet vanzelf terug.",
+        "connections": "Verbindingen met andere diensten: e-mail, chat-apps, GitHub, online schijven, agenda's. Wat er is, blijft er.",
+        "money": "Wat is uitgegeven.",
+        "private": "Privéverzoeken.",
+        "outside": "Robots, getrainde modellen en werkplaatsen."
+      },
+      "why": {
+        "incorrect": "Dit wachtwoord is onjuist.",
+        "going_back": "Je gaat terug naar een back-up. Wacht tot het klaar is.",
+        "import_under_way": "Er is een import bezig. Wacht tot het klaar is.",
+        "request_under_way": "Bragnan is voor je aan het werk. Wacht tot het klaar is, of stop het.",
+        "backup_under_way": "Er wordt al een back-up gemaakt.",
+        "too_many_backups": "Je hebt het maximale aantal back-ups bereikt. Verwijder er eerst een.",
+        "backup_in_use": "Deze back-up wordt nu gebruikt.",
+        "backup_not_ready": "Deze back-up is nog niet klaar.",
+        "damaged_backup": "Deze back-up is beschadigd: hij kan niet worden teruggezet.",
+        "backup_too_new": "Deze back-up is gemaakt door een nieuwere versie van Bragnan. Werk Bragnan eerst bij."
+      }
     }
   },
   "pt": {
@@ -4468,7 +5098,9 @@
         "running": "A importar",
         "done": "Importado",
         "failed": "Parado",
-        "cancelled": "Cancelado"
+        "cancelled": "Cancelado",
+        "undoing": "A ser desfeito",
+        "undone": "Desfeito"
       },
       "cards": {
         "names": {
@@ -4525,6 +5157,23 @@
         },
         "missingHint": "Continua no arquivo comprimido: “Não importado” diz o quê e porquê."
       },
+      "undo": {
+        "button": "Desfazer esta importação",
+        "title": "Desfazer a importação de {platform}?",
+        "message": "Tudo o que trouxe desaparece: conversas, memória e o que o Bragnan aprendeu com ela, automações, tarefas, competências, palavras-passe e chaves. Os seus ficheiros vão para o lixo. O que tinha antes, e o que fez desde então, permanece. O que tem agora é guardado primeiro numa cópia de segurança e o arquivo comprimido original permanece.",
+        "confirm": "Desfazer a importação",
+        "running": "A desfazer a importação de {platform}",
+        "steps": {
+          "backup": "Cópia de segurança do que tem agora",
+          "undo": "A remover o que a importação trouxe"
+        },
+        "closable": "Pode sair desta página: continua por si só.",
+        "done": "A importação de {platform} foi desfeita",
+        "doneHint": "O que tinha trazido já não está no Bragnan. Os seus ficheiros estão no lixo e a cópia de segurança feita antes está em Cópias de segurança.",
+        "again": "Importar novamente",
+        "backups": "Ver as cópias de segurança",
+        "failed": "Não foi possível desfazer a importação. Nada foi removido: tente novamente."
+      },
       "preview": {
         "title": "Antes de importar de {platform}",
         "intro": "Nada foi importado ainda. Verifique o que vai para onde e depois importe.",
@@ -4576,6 +5225,7 @@
         "title": "A importar de {platform}",
         "titleFailed": "A importação de {platform} parou",
         "names": {
+          "backup": "Cópia de segurança do que tem agora",
           "memory": "Instruções e memória",
           "skills": "Competências",
           "secrets": "Palavras-passe e chaves",
@@ -4603,6 +5253,91 @@
       "composerTitle": "A sua vez",
       "inboxTitle": "Quando precisa do senhor",
       "inbox": "Antes de algo sensível, o Bragnan pergunta primeiro. Suas perguntas e novidades chegam aqui."
+    },
+    "backups": {
+      "title": "As suas cópias de segurança",
+      "intro": "Tudo o que tem no Bragnan num dado momento, guardado encriptado neste servidor. Pode voltar a qualquer uma delas.",
+      "byItself": "Também é feita uma automaticamente pouco antes de uma importação, antes de uma importação ser desfeita e antes de voltar a outra. As últimas 5 dessas são mantidas.",
+      "now": "Fazer uma cópia agora",
+      "full": "Mantém 10 cópias de segurança que pediu, que é o máximo. Elimine uma para fazer outra.",
+      "empty": "Ainda não há nenhuma cópia de segurança. Faça a primeira agora: demora alguns segundos e nada para entretanto.",
+      "making": "A ser feita…",
+      "failed": "Não foi possível fazer esta cópia de segurança. Nada mais mudou.",
+      "reasons": {
+        "asked": "Pedida por si",
+        "before_import": "Antes de uma importação",
+        "before_undo": "Antes de uma importação ser desfeita",
+        "before_restore": "Antes de voltar"
+      },
+      "counts": {
+        "conversations": "{count, plural, one {# conversa} other {# conversas}}",
+        "memory": "{count, plural, one {# memória} other {# memórias}}",
+        "documents": "{count, plural, one {# documento na memória} other {# documentos na memória}}",
+        "people": "{count, plural, one {# pessoa} other {# pessoas}}",
+        "files": "{count, plural, one {# ficheiro} other {# ficheiros}}",
+        "tasks": "{count, plural, one {# tarefa} other {# tarefas}}",
+        "automations": "{count, plural, one {# automação} other {# automações}}",
+        "vault": "{count, plural, one {# item no cofre} other {# itens no cofre}}",
+        "skills": "{count, plural, one {# competência} other {# competências}}",
+        "events": "{count, plural, one {# evento} other {# eventos}}",
+        "apps": "{count, plural, one {# aplicação} other {# aplicações}}"
+      },
+      "nothing": "Ainda nada",
+      "size": "{size} no servidor",
+      "held": "{size} de ficheiros que eliminou desde então são mantidos para ela",
+      "restore": "Restaurar",
+      "delete": "Eliminar esta cópia de segurança",
+      "deleteConfirm": "Eliminar a cópia de segurança de {date}? O que tem agora não muda, mas já não poderá voltar a esse momento.",
+      "ask": {
+        "title": "Voltar a {date}?",
+        "intro": "Tudo o que tem no Bragnan volta a ser o que era naquela altura.",
+        "back": "O que eliminou desde então volta.",
+        "changed": "O que mudou desde então volta a ser como era.",
+        "removed": "O que adicionou desde então desaparece.",
+        "safe": "O que tem agora é guardado primeiro. Para voltar a ele, restaure essa cópia de segurança.",
+        "wait": "Até terminar, o Bragnan não aceita novos pedidos. Dura de alguns segundos a alguns minutos.",
+        "password": "A sua palavra-passe",
+        "passwordWhy": "Isto substitui tudo o que tem no Bragnan.",
+        "signInAgain": "Saia e entre novamente primeiro: isto substitui tudo o que tem no Bragnan.",
+        "confirm": "Voltar"
+      },
+      "going": {
+        "title": "A voltar a {date}",
+        "titleDone": "Voltou a {date}",
+        "titleFailed": "Não foi possível voltar a {date}",
+        "saving": "Cópia de segurança do que tem agora",
+        "running": "A colocar tudo de volta",
+        "closable": "Pode fechar esta janela ou sair da página: continua por si só.",
+        "nothingChanged": "Nada foi alterado: tem o que tinha antes.",
+        "same": "Nada tinha mudado desde essa cópia de segurança.",
+        "back": "{count, plural, one {# coisa voltou} other {# coisas voltaram}}",
+        "changed": "{count, plural, one {# coisa está novamente como era} other {# coisas estão novamente como eram}}",
+        "removed": "{count, plural, one {# coisa adicionada desde então desapareceu} other {# coisas adicionadas desde então desapareceram}}",
+        "comeBack": "Para voltar aonde estava, restaure a cópia de segurança “{reason}”, feita {time}.",
+        "show": "Ver"
+      },
+      "left": {
+        "title": "O que não está incluído",
+        "intro": "Voltar atrás deixa isto como está agora:",
+        "account": "A sua conta: palavra-passe, inícios de sessão e dispositivos.",
+        "rights": "O que partilha e o que permitiu: algo que retirou desde então não volta sozinho.",
+        "connections": "Conexões com outros serviços: e-mail, aplicações de chat, GitHub, unidades online, calendários. O que está lá permanece lá.",
+        "money": "O que foi gasto.",
+        "private": "Pedidos privados.",
+        "outside": "Robôs, modelos treinados e oficinas."
+      },
+      "why": {
+        "incorrect": "Esta palavra-passe está incorreta.",
+        "going_back": "Está a voltar a uma cópia de segurança. Aguarde até que termine.",
+        "import_under_way": "Uma importação está em curso. Aguarde até que termine.",
+        "request_under_way": "O Bragnan está a trabalhar para si. Aguarde até que termine ou pare-o.",
+        "backup_under_way": "Já está a ser feita uma cópia de segurança.",
+        "too_many_backups": "Já tem o número máximo de cópias de segurança. Elimine uma primeiro.",
+        "backup_in_use": "Esta cópia de segurança está a ser usada neste momento.",
+        "backup_not_ready": "Esta cópia de segurança ainda não está pronta.",
+        "damaged_backup": "Esta cópia de segurança está danificada: não pode ser restaurada.",
+        "backup_too_new": "Esta cópia de segurança foi feita por uma versão mais recente do Bragnan. Atualize o Bragnan primeiro."
+      }
     }
   },
   "sv": {
@@ -5126,7 +5861,9 @@
         "running": "Importerar",
         "done": "Importerad",
         "failed": "Stoppad",
-        "cancelled": "Avbruten"
+        "cancelled": "Avbruten",
+        "undoing": "Ångras",
+        "undone": "Ångrad"
       },
       "cards": {
         "names": {
@@ -5183,6 +5920,23 @@
         },
         "missingHint": "Arkivet har det fortfarande: ”Inte importerat” säger vad och varför."
       },
+      "undo": {
+        "button": "Ångra denna import",
+        "title": "Ångra importen från {platform}?",
+        "message": "Allt den förde med sig försvinner: konversationer, minne och vad Bragnan lärde sig av det, automatiseringar, uppgifter, färdigheter, lösenord och nycklar. Dess filer går till papperskorgen. Det du hade innan, och det du gjort sedan, finns kvar. Det du har nu säkerhetskopieras först, och det ursprungliga arkivet finns kvar.",
+        "confirm": "Ångra importen",
+        "running": "Ångrar importen från {platform}",
+        "steps": {
+          "backup": "Säkerhetskopia av vad du har nu",
+          "undo": "Tar bort det importen förde med sig"
+        },
+        "closable": "Du kan lämna denna sida: det fortsätter av sig själv.",
+        "done": "Importen från {platform} ångrades",
+        "doneHint": "Det den hade fört med sig finns inte längre i Bragnan. Dess filer finns i papperskorgen, och säkerhetskopian som gjordes precis innan finns i Säkerhetskopior.",
+        "again": "Importera det igen",
+        "backups": "Se säkerhetskopiorna",
+        "failed": "Importen kunde inte ångras. Inget togs bort: försök igen."
+      },
       "preview": {
         "title": "Innan import från {platform}",
         "intro": "Inget har importerats än. Kontrollera vad som hamnar var och importera sedan.",
@@ -5234,6 +5988,7 @@
         "title": "Importerar från {platform}",
         "titleFailed": "Importen från {platform} stoppades",
         "names": {
+          "backup": "Säkerhetskopia av vad du har nu",
           "memory": "Instruktioner och minne",
           "skills": "Färdigheter",
           "secrets": "Lösenord och nycklar",
@@ -5261,6 +6016,91 @@
       "composerTitle": "Din tur",
       "inboxTitle": "När den behöver dig",
       "inbox": "Innan något känsligt frågar Bragnan först. Dess frågor och nyheter anländer här."
+    },
+    "backups": {
+      "title": "Dina säkerhetskopior",
+      "intro": "Allt du har i Bragnan vid en tidpunkt, lagrat krypterat på denna server. Du kan gå tillbaka till vilken som helst.",
+      "byItself": "En görs också automatiskt precis före en import, innan en import ångras, och innan du går tillbaka till en annan. De senaste 5 av dessa sparas.",
+      "now": "Säkerhetskopiera nu",
+      "full": "Du har 10 begärda säkerhetskopior, vilket är max. Ta bort en för att göra en annan.",
+      "empty": "Ingen säkerhetskopia än. Gör den första nu: det tar några sekunder, och inget stannar under tiden.",
+      "making": "Skapar…",
+      "failed": "Denna säkerhetskopia kunde inte skapas. Inget annat ändrades.",
+      "reasons": {
+        "asked": "Begärd av dig",
+        "before_import": "Före en import",
+        "before_undo": "Innan en import ångrades",
+        "before_restore": "Innan återställning"
+      },
+      "counts": {
+        "conversations": "{count, plural, one {# konversation} other {# konversationer}}",
+        "memory": "{count, plural, one {# minne} other {# minnen}}",
+        "documents": "{count, plural, one {# dokument i minnet} other {# dokument i minnet}}",
+        "people": "{count, plural, one {# person} other {# personer}}",
+        "files": "{count, plural, one {# fil} other {# filer}}",
+        "tasks": "{count, plural, one {# uppgift} other {# uppgifter}}",
+        "automations": "{count, plural, one {# automatisering} other {# automatiseringar}}",
+        "vault": "{count, plural, one {# objekt i valvet} other {# objekt i valvet}}",
+        "skills": "{count, plural, one {# färdighet} other {# färdigheter}}",
+        "events": "{count, plural, one {# händelse} other {# händelser}}",
+        "apps": "{count, plural, one {# app} other {# appar}}"
+      },
+      "nothing": "Inget än",
+      "size": "{size} på servern",
+      "held": "{size} av filer du raderat sedan dess sparas för den",
+      "restore": "Återställ",
+      "delete": "Ta bort denna säkerhetskopia",
+      "deleteConfirm": "Ta bort säkerhetskopian från {date}? Det du har nu ändras inte, men du kommer inte längre att kunna gå tillbaka till det ögonblicket.",
+      "ask": {
+        "title": "Gå tillbaka till {date}?",
+        "intro": "Allt du har i Bragnan blir åter som det var då.",
+        "back": "Det du raderat sedan dess kommer tillbaka.",
+        "changed": "Det som ändrats sedan dess blir åter som det var.",
+        "removed": "Det du lagt till sedan dess försvinner.",
+        "safe": "Det du har nu säkerhetskopieras först. För att komma tillbaka till det, återställ den säkerhetskopian.",
+        "wait": "Tills det är klart tar Bragnan inte emot några nya förfrågningar. Det varar från några sekunder till några minuter.",
+        "password": "Ditt lösenord",
+        "passwordWhy": "Detta ersätter allt du har i Bragnan.",
+        "signInAgain": "Logga ut och in igen först: detta ersätter allt du har i Bragnan.",
+        "confirm": "Gå tillbaka"
+      },
+      "going": {
+        "title": "Går tillbaka till {date}",
+        "titleDone": "Du är tillbaka till {date}",
+        "titleFailed": "Att gå tillbaka till {date} fungerade inte",
+        "saving": "Säkerhetskopia av det du har nu",
+        "running": "Återställer allt",
+        "closable": "Du kan stänga det här fönstret eller lämna sidan: det fortsätter av sig självt.",
+        "nothingChanged": "Inget ändrades: du har det du hade innan.",
+        "same": "Inget hade ändrats sedan den säkerhetskopian.",
+        "back": "{count, plural, one {# sak kom tillbaka} other {# saker kom tillbaka}}",
+        "changed": "{count, plural, one {# sak är åter som den var} other {# saker är åter som de var}}",
+        "removed": "{count, plural, one {# sak som lagts till sedan dess försvann} other {# saker som lagts till sedan dess försvann}}",
+        "comeBack": "För att komma tillbaka till där du var, återställ säkerhetskopian ”{reason}” som gjordes {time}.",
+        "show": "Se"
+      },
+      "left": {
+        "title": "Vad som inte ingår",
+        "intro": "När du går tillbaka blir detta kvar som det är nu:",
+        "account": "Ditt konto: lösenord, inloggningar och enheter.",
+        "rights": "Vad du delar och vad du har tillåtit: något du har tagit tillbaka sedan dess kommer inte tillbaka av sig självt.",
+        "connections": "Anslutningar till andra tjänster: e-post, chattappar, GitHub, onlinelagring, kalendrar. Det som finns där stannar där.",
+        "money": "Det som har spenderats.",
+        "private": "Privata förfrågningar.",
+        "outside": "Robotar, tränade modeller och verkstäder."
+      },
+      "why": {
+        "incorrect": "Det här lösenordet är felaktigt.",
+        "going_back": "Du går tillbaka till en säkerhetskopia. Vänta tills det är klart.",
+        "import_under_way": "En import är igång. Vänta tills den är klar.",
+        "request_under_way": "Bragnan arbetar för dig. Vänta tills det är klart, eller stoppa det.",
+        "backup_under_way": "En säkerhetskopia görs redan.",
+        "too_many_backups": "Du har redan så många säkerhetskopior som du kan ha. Ta bort en först.",
+        "backup_in_use": "Denna säkerhetskopia används just nu.",
+        "backup_not_ready": "Denna säkerhetskopia är inte klar än.",
+        "damaged_backup": "Denna säkerhetskopia är skadad: den kan inte återställas.",
+        "backup_too_new": "Denna säkerhetskopia gjordes med en senare version av Bragnan. Uppdatera Bragnan först."
+      }
     }
   },
   "da": {
@@ -5784,7 +6624,9 @@
         "running": "Importerer",
         "done": "Importeret",
         "failed": "Stoppet",
-        "cancelled": "Annulleret"
+        "cancelled": "Annulleret",
+        "undoing": "Bliver fortrydt",
+        "undone": "Fortrydt"
       },
       "cards": {
         "names": {
@@ -5841,6 +6683,23 @@
         },
         "missingHint": "Arkivet har det stadig: “Ikke importeret” siger hvad og hvorfor."
       },
+      "undo": {
+        "button": "Fortryd denne import",
+        "title": "Fortryd importen fra {platform}?",
+        "message": "Alt, hvad den bragte, forsvinder: samtaler, hukommelse og hvad Bragnan lærte af det, automatiseringer, opgaver, færdigheder, adgangskoder og nøgler. Dens filer går til papirkurven. Det, du havde før, og det, du har gjort siden, bliver. Det, du har nu, sikkerhedskopieres først, og det originale arkiv bliver.",
+        "confirm": "Fortryd importen",
+        "running": "Fortryder importen fra {platform}",
+        "steps": {
+          "backup": "Sikkerhedskopi af det, du har nu",
+          "undo": "Fjerner det, importen bragte"
+        },
+        "closable": "Du kan forlade denne side: det fortsætter af sig selv.",
+        "done": "Importen fra {platform} blev fortrydt",
+        "doneHint": "Det, den havde bragt, er ikke længere i Bragnan. Dens filer er i papirkurven, og sikkerhedskopien lavet lige før er i Sikkerhedskopier.",
+        "again": "Importer det igen",
+        "backups": "Se sikkerhedskopierne",
+        "failed": "Importen kunne ikke fortrydes. Intet blev fjernet. Prøv igen."
+      },
       "preview": {
         "title": "Før import fra {platform}",
         "intro": "Intet er importeret endnu. Tjek hvad der går hvor, og importer derefter.",
@@ -5892,6 +6751,7 @@
         "title": "Importerer fra {platform}",
         "titleFailed": "Importen fra {platform} stoppede",
         "names": {
+          "backup": "Sikkerhedskopi af det, du har nu",
           "memory": "Instruktioner og hukommelse",
           "skills": "Færdigheder",
           "secrets": "Adgangskoder og nøgler",
@@ -5919,6 +6779,91 @@
       "composerTitle": "Din tur",
       "inboxTitle": "Når den har brug for dig",
       "inbox": "Før noget følsomt spørger Bragnan først. Dens spørgsmål og nyheder ankommer her."
+    },
+    "backups": {
+      "title": "Dine sikkerhedskopier",
+      "intro": "Alt, hvad du har i Bragnan på ét tidspunkt, opbevaret krypteret på denne server. Du kan gå tilbage til enhver af dem.",
+      "byItself": "Der laves også automatisk en lige før en import, før en import fortrydes, og før du går tilbage til en anden. De sidste 5 af disse beholdes.",
+      "now": "Sikkerhedskopier nu",
+      "full": "Du beholder 10 sikkerhedskopier, som du har bedt om, hvilket er maksimum. Slet en for at lave en ny.",
+      "empty": "Ingen sikkerhedskopi endnu. Lav den første nu: det tager et par sekunder, og intet stopper i mellemtiden.",
+      "making": "Bliver lavet…",
+      "failed": "Denne sikkerhedskopi kunne ikke laves. Intet andet er ændret.",
+      "reasons": {
+        "asked": "Anmodet af dig",
+        "before_import": "Før en import",
+        "before_undo": "Før en import blev fortrudt",
+        "before_restore": "Før gendannelse"
+      },
+      "counts": {
+        "conversations": "{count, plural, one {# samtale} other {# samtaler}}",
+        "memory": "{count, plural, one {# erindring} other {# erindringer}}",
+        "documents": "{count, plural, one {# dokument i hukommelsen} other {# dokumenter i hukommelsen}}",
+        "people": "{count, plural, one {# person} other {# personer}}",
+        "files": "{count, plural, one {# fil} other {# filer}}",
+        "tasks": "{count, plural, one {# opgave} other {# opgaver}}",
+        "automations": "{count, plural, one {# automatisering} other {# automatiseringer}}",
+        "vault": "{count, plural, one {# element i boksen} other {# elementer i boksen}}",
+        "skills": "{count, plural, one {# færdighed} other {# færdigheder}}",
+        "events": "{count, plural, one {# begivenhed} other {# begivenheder}}",
+        "apps": "{count, plural, one {# app} other {# apps}}"
+      },
+      "nothing": "Intet endnu",
+      "size": "{size} på serveren",
+      "held": "{size} af filer, du har slettet siden, beholdes for den",
+      "restore": "Gendan",
+      "delete": "Slet denne sikkerhedskopi",
+      "deleteConfirm": "Slet sikkerhedskopien fra {date}? Det, du har nu, ændres ikke, men du vil ikke længere kunne gå tilbage til det tidspunkt.",
+      "ask": {
+        "title": "Gå tilbage til {date}?",
+        "intro": "Alt, hvad du har i Bragnan, bliver igen, som det var dengang.",
+        "back": "Det, du har slettet siden, kommer tilbage.",
+        "changed": "Det, der er ændret siden, er igen, som det var.",
+        "removed": "Det, du har tilføjet siden, forsvinder.",
+        "safe": "Det, du har nu, bliver først sikkerhedskopieret. For at vende tilbage til det, gendan den sikkerhedskopi.",
+        "wait": "Indtil det er slut, tager Bragnan ikke imod nye anmodninger. Det varer fra et par sekunder til et par minutter.",
+        "password": "Din adgangskode",
+        "passwordWhy": "Dette erstatter alt, du har i Bragnan.",
+        "signInAgain": "Log ud og ind igen først: dette erstatter alt, du har i Bragnan.",
+        "confirm": "Gå tilbage"
+      },
+      "going": {
+        "title": "Vender tilbage til {date}",
+        "titleDone": "Du er tilbage til {date}",
+        "titleFailed": "Det lykkedes ikke at vende tilbage til {date}",
+        "saving": "Sikkerhedskopi af det, du har nu",
+        "running": "Sætter alt tilbage",
+        "closable": "Du kan lukke dette vindue eller forlade siden: det fortsætter af sig selv.",
+        "nothingChanged": "Intet blev ændret: du har det, du havde før.",
+        "same": "Intet havde ændret sig siden den sikkerhedskopi.",
+        "back": "{count, plural, one {# ting kom tilbage} other {# ting kom tilbage}}",
+        "changed": "{count, plural, one {# ting er igen, som det var} other {# ting er igen, som de var}}",
+        "removed": "{count, plural, one {# ting, der er tilføjet siden, forsvandt} other {# ting, der er tilføjet siden, forsvandt}}",
+        "comeBack": "For at vende tilbage til, hvor du var, gendan sikkerhedskopien “{reason}”, som blev lavet {time}.",
+        "show": "Se"
+      },
+      "left": {
+        "title": "Hvad der ikke er i den",
+        "intro": "Når du går tilbage, bliver dette, som det er nu:",
+        "account": "Din konto: adgangskode, login og enheder.",
+        "rights": "Hvad du deler, og hvad du har tilladt: noget, du har trukket tilbage siden, kommer ikke tilbage af sig selv.",
+        "connections": "Forbindelser til andre tjenester: mail, chat-apps, GitHub, onlinelager, kalendere. Det, der er der, bliver der.",
+        "money": "Hvad der blev brugt.",
+        "private": "Private anmodninger.",
+        "outside": "Robotter, trænede modeller og værksteder."
+      },
+      "why": {
+        "incorrect": "Denne adgangskode er forkert.",
+        "going_back": "Du går tilbage til en sikkerhedskopi. Vent, indtil det er færdigt.",
+        "import_under_way": "En import er i gang. Vent, indtil den er færdig.",
+        "request_under_way": "Bragnan arbejder for dig. Vent, indtil det er færdigt, eller stop det.",
+        "backup_under_way": "Der laves allerede en sikkerhedskopi.",
+        "too_many_backups": "Du har allerede så mange sikkerhedskopier, som du kan have. Slet en først.",
+        "backup_in_use": "Denne sikkerhedskopi bliver brugt lige nu.",
+        "backup_not_ready": "Denne sikkerhedskopi er ikke klar endnu.",
+        "damaged_backup": "Denne sikkerhedskopi er beskadiget: den kan ikke gendannes.",
+        "backup_too_new": "Denne sikkerhedskopi blev lavet af en nyere version af Bragnan. Opdater Bragnan først."
+      }
     }
   },
   "nb": {
@@ -6442,7 +7387,9 @@
         "running": "Importerer",
         "done": "Importert",
         "failed": "Stoppet",
-        "cancelled": "Avbrutt"
+        "cancelled": "Avbrutt",
+        "undoing": "Blir angret",
+        "undone": "Angret"
       },
       "cards": {
         "names": {
@@ -6499,6 +7446,23 @@
         },
         "missingHint": "Arkivet har det fortsatt: «Ikke importert» forteller hva og hvorfor."
       },
+      "undo": {
+        "button": "Angre denne importen",
+        "title": "Angre importen fra {platform}?",
+        "message": "Alt den brakte forsvinner: samtaler, minne og det Bragnan lærte fra den, automatiseringer, oppgaver, ferdigheter, passord og nøkler. Filene dens går til papirkurven. Det du hadde før, og det du har gjort siden, blir værende. Det du har nå blir sikkerhetskopiert først, og det opprinnelige arkivet blir værende.",
+        "confirm": "Angre importen",
+        "running": "Angrer importen fra {platform}",
+        "steps": {
+          "backup": "Sikkerhetskopi av det du har nå",
+          "undo": "Fjerner det importen brakte"
+        },
+        "closable": "Du kan forlate denne siden: det fortsetter av seg selv.",
+        "done": "Importen fra {platform} ble angret",
+        "doneHint": "Det den hadde brakt er ikke lenger i Bragnan. Filene dens er i papirkurven, og sikkerhetskopien som ble laget rett før er i Sikkerhetskopier.",
+        "again": "Importer den igjen",
+        "backups": "Se sikkerhetskopiene",
+        "failed": "Importen kunne ikke angres. Ingenting ble fjernet: prøv igjen."
+      },
       "preview": {
         "title": "Før import fra {platform}",
         "intro": "Ingenting er importert ennå. Sjekk hva som går hvor, og importer deretter.",
@@ -6550,6 +7514,7 @@
         "title": "Importerer fra {platform}",
         "titleFailed": "Importen fra {platform} stoppet",
         "names": {
+          "backup": "Sikkerhetskopi av det du har nå",
           "memory": "Instruksjoner og minne",
           "skills": "Ferdigheter",
           "secrets": "Passord og nøkler",
@@ -6577,6 +7542,91 @@
       "composerTitle": "Din tur",
       "inboxTitle": "Når den trenger deg",
       "inbox": "Før noe sensitivt, spør Bragnan først. Spørsmålene og nyhetene kommer hit."
+    },
+    "backups": {
+      "title": "Dine sikkerhetskopier",
+      "intro": "Alt du har i Bragnan på et gitt tidspunkt, lagret kryptert på denne serveren. Du kan gå tilbake til hvilken som helst.",
+      "byItself": "En blir også laget automatisk rett før en import, før en import angres, og før du går tilbake til en annen. De siste 5 av disse beholdes.",
+      "now": "Sikkerhetskopier nå",
+      "full": "Du beholder 10 sikkerhetskopier som du har bedt om, som er maks. Slett en for å lage en annen.",
+      "empty": "Ingen sikkerhetskopi ennå. Lag den første nå: det tar noen sekunder, og ingenting stopper i mellomtiden.",
+      "making": "Lages…",
+      "failed": "Denne sikkerhetskopien kunne ikke lages. Ingenting annet er endret.",
+      "reasons": {
+        "asked": "Bedt om av deg",
+        "before_import": "Før en import",
+        "before_undo": "Før en import ble angret",
+        "before_restore": "Før tilbakeføring"
+      },
+      "counts": {
+        "conversations": "{count, plural, one {# samtale} other {# samtaler}}",
+        "memory": "{count, plural, one {# minne} other {# minner}}",
+        "documents": "{count, plural, one {# dokument i minnet} other {# dokumenter i minnet}}",
+        "people": "{count, plural, one {# person} other {# personer}}",
+        "files": "{count, plural, one {# fil} other {# filer}}",
+        "tasks": "{count, plural, one {# oppgave} other {# oppgaver}}",
+        "automations": "{count, plural, one {# automatisering} other {# automatiseringer}}",
+        "vault": "{count, plural, one {# element i hvelvet} other {# elementer i hvelvet}}",
+        "skills": "{count, plural, one {# ferdighet} other {# ferdigheter}}",
+        "events": "{count, plural, one {# hendelse} other {# hendelser}}",
+        "apps": "{count, plural, one {# app} other {# apper}}"
+      },
+      "nothing": "Ingenting ennå",
+      "size": "{size} på serveren",
+      "held": "{size} av filer du har slettet siden beholdes for den",
+      "restore": "Gjenopprett",
+      "delete": "Slett denne sikkerhetskopien",
+      "deleteConfirm": "Slette sikkerhetskopien fra {date}? Det du har nå endres ikke, men du vil ikke lenger kunne gå tilbake til det tidspunktet.",
+      "ask": {
+        "title": "Gå tilbake til {date}?",
+        "intro": "Alt du har i Bragnan blir igjen som det var da.",
+        "back": "Det du har slettet siden kommer tilbake.",
+        "changed": "Det som endret seg siden er igjen som det var.",
+        "removed": "Det du har lagt til siden forsvinner.",
+        "safe": "Det du har nå blir først sikkerhetskopiert. For å komme tilbake til det, gjenopprett den sikkerhetskopien.",
+        "wait": "Inntil det er ferdig, tar Bragnan imot ingen nye forespørsler. Det varer fra noen sekunder til noen minutter.",
+        "password": "Passordet ditt",
+        "passwordWhy": "Dette erstatter alt du har i Bragnan.",
+        "signInAgain": "Logg ut og inn igjen først: dette erstatter alt du har i Bragnan.",
+        "confirm": "Gå tilbake"
+      },
+      "going": {
+        "title": "Går tilbake til {date}",
+        "titleDone": "Du er tilbake til {date}",
+        "titleFailed": "Å gå tilbake til {date} fungerte ikke",
+        "saving": "Sikkerhetskopi av det du har nå",
+        "running": "Setter alt tilbake",
+        "closable": "Du kan lukke dette vinduet eller forlate siden: det fortsetter av seg selv.",
+        "nothingChanged": "Ingenting ble endret: du har det du hadde før.",
+        "same": "Ingenting hadde endret seg siden den sikkerhetskopien.",
+        "back": "{count, plural, one {# ting kom tilbake} other {# ting kom tilbake}}",
+        "changed": "{count, plural, one {# ting er igjen som det var} other {# ting er igjen som de var}}",
+        "removed": "{count, plural, one {# ting lagt til siden forsvant} other {# ting lagt til siden forsvant}}",
+        "comeBack": "For å komme tilbake til der du var, gjenopprett sikkerhetskopien «{reason}», som ble laget {time}.",
+        "show": "Se"
+      },
+      "left": {
+        "title": "Hva som ikke er i den",
+        "intro": "Når du går tilbake, blir dette som det er nå:",
+        "account": "Kontoen din: passord, pålogginger og enheter.",
+        "rights": "Hva du deler og hva du har tillatt: noe du har trukket tilbake siden kommer ikke tilbake av seg selv.",
+        "connections": "Tilkoblinger til andre tjenester: e-post, chatteapper, GitHub, nettlagring, kalendere. Det som er der blir der.",
+        "money": "Det som ble brukt.",
+        "private": "Private forespørsler.",
+        "outside": "Roboter, trente modeller og verksteder."
+      },
+      "why": {
+        "incorrect": "Dette passordet er feil.",
+        "going_back": "Du går tilbake til en sikkerhetskopi. Vent til det er ferdig.",
+        "import_under_way": "En import pågår. Vent til den er ferdig.",
+        "request_under_way": "Bragnan jobber for deg. Vent til det er ferdig, eller stopp det.",
+        "backup_under_way": "En sikkerhetskopi blir allerede laget.",
+        "too_many_backups": "Du har allerede så mange sikkerhetskopier som du kan ha. Slett en først.",
+        "backup_in_use": "Denne sikkerhetskopien blir brukt akkurat nå.",
+        "backup_not_ready": "Denne sikkerhetskopien er ikke klar ennå.",
+        "damaged_backup": "Denne sikkerhetskopien er skadet: den kan ikke gjenopprettes.",
+        "backup_too_new": "Denne sikkerhetskopien ble laget av en nyere versjon av Bragnan. Oppdater Bragnan først."
+      }
     }
   },
   "fi": {
@@ -7100,7 +8150,9 @@
         "running": "Tuodaan",
         "done": "Tuotu",
         "failed": "Pysäytetty",
-        "cancelled": "Peruutettu"
+        "cancelled": "Peruutettu",
+        "undoing": "Perutaan",
+        "undone": "Peruttu"
       },
       "cards": {
         "names": {
@@ -7157,6 +8209,23 @@
         },
         "missingHint": "Se on yhä arkistossa: ”Ei tuotu” kertoo, mitä puuttuu ja miksi."
       },
+      "undo": {
+        "button": "Peru tämä tuonti",
+        "title": "Perutaanko tuonti palvelusta {platform}?",
+        "message": "Kaikki sen tuoma poistetaan: keskustelut, muisti ja mitä Bragnan oppi siitä, automaatiot, tehtävät, taidot, salasanat ja avaimet. Sen tiedostot menevät roskakoriin. Se, mitä sinulla oli ennen, ja mitä olet tehnyt sen jälkeen, säilyy. Nykyisestä tilanteesta tehdään ensin varmuuskopio, ja alkuperäinen arkisto säilyy.",
+        "confirm": "Peru tuonti",
+        "running": "Perutaan tuontia palvelusta {platform}",
+        "steps": {
+          "backup": "Varmuuskopio nykyisestä tilanteesta",
+          "undo": "Poistetaan tuonnin tuomaa"
+        },
+        "closable": "Voit poistua tältä sivulta: se jatkuu itsestään.",
+        "done": "Tuonti palvelusta {platform} on peruttu",
+        "doneHint": "Sen tuomaa ei ole enää Bragnanissa. Sen tiedostot ovat roskakorissa, ja juuri ennen tehty varmuuskopio on kohdassa Varmuuskopiot.",
+        "again": "Tuo se uudelleen",
+        "backups": "Näytä varmuuskopiot",
+        "failed": "Tuontia ei voitu perua. Mitään ei poistettu: yritä uudelleen."
+      },
       "preview": {
         "title": "Ennen tuontia kohteesta {platform}",
         "intro": "Mitään ei ole vielä tuotu. Tarkista, mitä menee minne, ja tuo sitten.",
@@ -7208,6 +8277,7 @@
         "title": "Tuodaan kohteesta {platform}",
         "titleFailed": "Tuonti kohteesta {platform} pysähtyi",
         "names": {
+          "backup": "Varmuuskopio nykyisestä tilanteesta",
           "memory": "Ohjeet ja muisti",
           "skills": "Taidot",
           "secrets": "Salasanat ja avaimet",
@@ -7235,6 +8305,91 @@
       "composerTitle": "Sinun vuorosi",
       "inboxTitle": "Kun se tarvitsee sinua",
       "inbox": "Ennen mitään arkaluontoista Bragnan kysyy ensin. Sen kysymykset ja uutiset saapuvat tänne."
+    },
+    "backups": {
+      "title": "Omat varmuuskopiot",
+      "intro": "Kaikki mitä sinulla on Bragnanissa tietyllä hetkellä, säilytettynä salattuna tällä palvelimella. Voit palata mihin tahansa niistä.",
+      "byItself": "Yksi tehdään myös automaattisesti juuri ennen tuontia, ennen tuonnin peruutusta ja ennen toiseen varmuuskopioon palaamista. Viimeiset 5 niistä säilytetään.",
+      "now": "Varmuuskopioi nyt",
+      "full": "Säilytät 10 pyytämääsi varmuuskopiota, mikä on enimmäismäärä. Poista yksi tehdäksesi toisen.",
+      "empty": "Ei vielä varmuuskopiota. Tee ensimmäinen nyt: se kestää muutaman sekunnin, eikä mikään keskeytä sillä välin.",
+      "making": "Tehdään…",
+      "failed": "Tätä varmuuskopiota ei voitu tehdä. Mikään muu ei muuttunut.",
+      "reasons": {
+        "asked": "Pyytämäsi varmuuskopio",
+        "before_import": "Ennen tuontia",
+        "before_undo": "Ennen tuonnin peruutusta",
+        "before_restore": "Ennen palautusta"
+      },
+      "counts": {
+        "conversations": "{count, plural, one {# keskustelu} other {# keskustelua}}",
+        "memory": "{count, plural, one {# muisto} other {# muistoa}}",
+        "documents": "{count, plural, one {# asiakirja muistissa} other {# asiakirjaa muistissa}}",
+        "people": "{count, plural, one {# henkilö} other {# henkilöä}}",
+        "files": "{count, plural, one {# tiedosto} other {# tiedostoa}}",
+        "tasks": "{count, plural, one {# tehtävä} other {# tehtävää}}",
+        "automations": "{count, plural, one {# automaatio} other {# automaatiota}}",
+        "vault": "{count, plural, one {# kohde holvissa} other {# kohdetta holvissa}}",
+        "skills": "{count, plural, one {# taito} other {# taitoa}}",
+        "events": "{count, plural, one {# tapahtuma} other {# tapahtumaa}}",
+        "apps": "{count, plural, one {# sovellus} other {# sovellusta}}"
+      },
+      "nothing": "Ei vielä mitään",
+      "size": "{size} palvelimella",
+      "held": "{size} poistamiasi tiedostoja säilytetään tätä varten",
+      "restore": "Palauta",
+      "delete": "Poista tämä varmuuskopio",
+      "deleteConfirm": "Poistetaanko varmuuskopio {date}? Nykyinen sisältösi ei muutu, mutta et voi enää palata siihen hetkeen.",
+      "ask": {
+        "title": "Palataanko varmuuskopioon {date}?",
+        "intro": "Kaikki mitä sinulla on Bragnanissa, tulee jälleen sellaiseksi kuin se oli silloin.",
+        "back": "Se, minkä olet poistanut sen jälkeen, palaa takaisin.",
+        "changed": "Se, mikä on muuttunut sen jälkeen, on jälleen ennallaan.",
+        "removed": "Se, mitä olet lisännyt sen jälkeen, katoaa.",
+        "safe": "Se, mitä sinulla nyt on, varmuuskopioidaan ensin. Palataksesi siihen, palauta se varmuuskopio.",
+        "wait": "Kunnes se päättyy, Bragnan ei ota uusia pyyntöjä. Se kestää muutamasta sekunnista muutamaan minuuttiin.",
+        "password": "Salasanasi",
+        "passwordWhy": "Tämä korvaa kaiken, mitä sinulla on Bragnanissa.",
+        "signInAgain": "Kirjaudu ensin ulos ja takaisin sisään: tämä korvaa kaiken, mitä sinulla on Bragnanissa.",
+        "confirm": "Palaa"
+      },
+      "going": {
+        "title": "Palataan varmuuskopioon {date}",
+        "titleDone": "Olet palannut varmuuskopioon {date}",
+        "titleFailed": "Paluu varmuuskopioon {date} ei onnistunut",
+        "saving": "Varmuuskopio nykyisestä tilanteesta",
+        "running": "Palautetaan kaikki",
+        "closable": "Voit sulkea tämän ikkunan tai poistua sivulta: se jatkuu itsestään.",
+        "nothingChanged": "Mikään ei muuttunut: sinulla on se, mitä sinulla oli ennen.",
+        "same": "Mikään ei ollut muuttunut tuon varmuuskopion jälkeen.",
+        "back": "{count, plural, one {# asia palasi} other {# asiaa palasi}}",
+        "changed": "{count, plural, one {# asia on taas kuten ennen} other {# asiaa on taas kuten ennen}}",
+        "removed": "{count, plural, one {# sen jälkeen lisätty asia katosi} other {# sen jälkeen lisättyä asiaa katosi}}",
+        "comeBack": "Pääset takaisin siihen, missä olit, palauttamalla varmuuskopion ”{reason}”, joka tehtiin {time}.",
+        "show": "Katso"
+      },
+      "left": {
+        "title": "Mitä siinä ei ole",
+        "intro": "Palaaminen jättää nämä ennalleen:",
+        "account": "Tilisi: salasana, kirjautumiset ja laitteet.",
+        "rights": "Se, mitä jaat ja mitä olet sallinut: se, minkä olet sen jälkeen perunut, ei palaa itsestään takaisin.",
+        "connections": "Yhteydet muihin palveluihin: sähköposti, chat-sovellukset, GitHub, pilvitallennustilat, kalenterit. Se, mikä on siellä, pysyy siellä.",
+        "money": "Käytetty raha.",
+        "private": "Yksityiset pyynnöt.",
+        "outside": "Robotit, koulutetut mallit ja verstaat."
+      },
+      "why": {
+        "incorrect": "Tämä salasana on väärä.",
+        "going_back": "Olet palaamassa varmuuskopioon. Odota, kunnes se päättyy.",
+        "import_under_way": "Tuonti on käynnissä. Odota, kunnes se päättyy.",
+        "request_under_way": "Bragnan työskentelee puolestasi. Odota, kunnes se päättyy, tai pysäytä se.",
+        "backup_under_way": "Varmuuskopiota tehdään jo.",
+        "too_many_backups": "Sinulla on jo enimmäismäärä varmuuskopioita. Poista ensin yksi.",
+        "backup_in_use": "Tätä varmuuskopiota käytetään parhaillaan.",
+        "backup_not_ready": "Tämä varmuuskopio ei ole vielä valmis.",
+        "damaged_backup": "Tämä varmuuskopio on vaurioitunut: sitä ei voida palauttaa.",
+        "backup_too_new": "Tämä varmuuskopio on tehty Bragnanin uudemmalla versiolla. Päivitä Bragnan ensin."
+      }
     }
   },
   "zh": {
@@ -7758,7 +8913,9 @@
         "running": "正在导入",
         "done": "已导入",
         "failed": "已停止",
-        "cancelled": "已取消"
+        "cancelled": "已取消",
+        "undoing": "正在撤销",
+        "undone": "已撤销"
       },
       "cards": {
         "names": {
@@ -7815,6 +8972,23 @@
         },
         "missingHint": "存档中仍有此内容：“未导入”会说明具体内容和原因。"
       },
+      "undo": {
+        "button": "撤销此导入",
+        "title": "撤销从 {platform} 的导入？",
+        "message": "它带来的所有内容都将消失：对话、记忆以及 Bragnan 从中学习到的内容、自动化、任务、技能、密码和密钥。其文件将被移至回收站。您之前拥有的内容以及之后所做的更改将保留。当前内容将首先备份，原始归档文件也将保留。",
+        "confirm": "撤销导入",
+        "running": "正在撤销从 {platform} 的导入",
+        "steps": {
+          "backup": "当前内容的备份",
+          "undo": "移除导入带来的内容"
+        },
+        "closable": "您可以离开此页面：它会自动继续。",
+        "done": "从 {platform} 的导入已撤销",
+        "doneHint": "其带来的内容已不再存在于 Bragnan。其文件在回收站中，在此之前刚创建的备份位于“备份”中。",
+        "again": "再次导入",
+        "backups": "查看备份",
+        "failed": "无法撤销导入。未移除任何内容：请重试。"
+      },
       "preview": {
         "title": "从{platform}导入前",
         "intro": "尚未导入任何内容。请检查各项的对应位置，然后进行导入。",
@@ -7866,6 +9040,7 @@
         "title": "正在从 {platform} 导入",
         "titleFailed": "从 {platform} 的导入已停止",
         "names": {
+          "backup": "当前内容的备份",
           "memory": "指令和记忆",
           "skills": "技能",
           "secrets": "密码和密钥",
@@ -7893,6 +9068,91 @@
       "composerTitle": "轮到您了",
       "inboxTitle": "当它需要您时",
       "inbox": "在处理任何敏感事项之前，Bragnan 会先询问。它的提问和消息会到达这里。"
+    },
+    "backups": {
+      "title": "您的备份",
+      "intro": "您在 Bragnan 中某一时刻的所有内容，均在此服务器上加密保存。您可以恢复到任意一个备份。",
+      "byItself": "系统还会在导入前、撤销导入前以及恢复其他备份前自动创建备份。系统会保留最近 5 个此类自动备份。",
+      "now": "立即备份",
+      "full": "您已保留 10 个手动备份，已达上限。请删除一个后再创建新备份。",
+      "empty": "暂无备份。立即创建第一个备份：只需几秒钟，期间一切照常运行。",
+      "making": "正在创建…",
+      "failed": "此备份创建失败。其他内容未受影响。",
+      "reasons": {
+        "asked": "应您的要求",
+        "before_import": "导入之前",
+        "before_undo": "撤销导入之前",
+        "before_restore": "恢复之前"
+      },
+      "counts": {
+        "conversations": "{count, plural, one {# 条对话} other {# 条对话}}",
+        "memory": "{count, plural, one {# 条记忆} other {# 条记忆}}",
+        "documents": "{count, plural, one {记忆中的 # 个文档} other {记忆中的 # 个文档}}",
+        "people": "{count, plural, one {# 人} other {# 人}}",
+        "files": "{count, plural, one {# 个文件} other {# 个文件}}",
+        "tasks": "{count, plural, one {# 个任务} other {# 个任务}}",
+        "automations": "{count, plural, one {# 个自动化} other {# 个自动化}}",
+        "vault": "{count, plural, one {保险库中的 # 个项目} other {保险库中的 # 个项目}}",
+        "skills": "{count, plural, one {# 项技能} other {# 项技能}}",
+        "events": "{count, plural, one {# 个事件} other {# 个事件}}",
+        "apps": "{count, plural, one {# 个应用} other {# 个应用}}"
+      },
+      "nothing": "暂无内容",
+      "size": "服务器上占用 {size}",
+      "held": "为此备份保留了 {size} 您之后删除的文件",
+      "restore": "恢复",
+      "delete": "删除此备份",
+      "deleteConfirm": "删除 {date} 的备份？当前数据不会改变，但您将无法再恢复到该时刻。",
+      "ask": {
+        "title": "恢复到 {date}？",
+        "intro": "您在 Bragnan 中的所有数据将恢复至该时刻的状态。",
+        "back": "之后删除的内容将恢复。",
+        "changed": "之后修改的内容将恢复原状。",
+        "removed": "您之后添加的内容将会移除。",
+        "safe": "您当前的内容会先被备份。要恢复它，请还原该备份。",
+        "wait": "在此过程结束前，Bragnan 不会接受新请求。过程持续几秒到几分钟。",
+        "password": "您的密码",
+        "passwordWhy": "这将替换您在 Bragnan 中的所有内容。",
+        "signInAgain": "请先退出并重新登录：这将替换您在 Bragnan 中的所有内容。",
+        "confirm": "恢复"
+      },
+      "going": {
+        "title": "正在恢复到 {date}",
+        "titleDone": "您已恢复到 {date}",
+        "titleFailed": "恢复到 {date} 失败",
+        "saving": "当前内容的备份",
+        "running": "正在恢复所有内容",
+        "closable": "您可以关闭此窗口或离开页面：过程会自动继续。",
+        "nothingChanged": "未发生任何更改：您的内容与之前相同。",
+        "same": "自该备份以来没有任何变化。",
+        "back": "{count, plural, one {# 项内容已恢复} other {# 项内容已恢复}}",
+        "changed": "{count, plural, one {# 项内容已恢复原状} other {# 项内容已恢复原状}}",
+        "removed": "{count, plural, one {之后添加的 # 项内容已移除} other {之后添加的 # 项内容已移除}}",
+        "comeBack": "要回到之前的状态，请恢复{time}创建的备份“{reason}”。",
+        "show": "查看"
+      },
+      "left": {
+        "title": "不包含的内容",
+        "intro": "恢复操作会保留以下内容的当前状态：",
+        "account": "您的账户：密码、登录方式和设备。",
+        "rights": "您分享的内容和授权：您之后收回的授权不会自动恢复。",
+        "connections": "与其他服务的连接：邮件、聊天应用、GitHub、在线网盘、日历。这些内容保持不变。",
+        "money": "已消费的金额。",
+        "private": "私人请求。",
+        "outside": "机器人、训练好的模型和工坊。"
+      },
+      "why": {
+        "incorrect": "密码不正确。",
+        "going_back": "您正在恢复到一个备份。请等待其结束。",
+        "import_under_way": "导入正在进行中。请等待其结束。",
+        "request_under_way": "Bragnan 正在为您工作。请等待其结束，或将其停止。",
+        "backup_under_way": "备份正在进行中。",
+        "too_many_backups": "您的备份数量已达上限。请先删除一个。",
+        "backup_in_use": "此备份当前正在使用中。",
+        "backup_not_ready": "此备份尚未就绪。",
+        "damaged_backup": "此备份已损坏，无法恢复。",
+        "backup_too_new": "此备份由更高版本的 Bragnan 创建。请先更新 Bragnan。"
+      }
     }
   },
   "ja": {
@@ -8416,7 +9676,9 @@
         "running": "インポート中",
         "done": "インポート済み",
         "failed": "停止",
-        "cancelled": "キャンセル済み"
+        "cancelled": "キャンセル済み",
+        "undoing": "取り消し中",
+        "undone": "取り消し済み"
       },
       "cards": {
         "names": {
@@ -8473,6 +9735,23 @@
         },
         "missingHint": "アーカイブにはまだ残っています。「未インポート」に、何がなぜインポートされなかったかが表示されます。"
       },
+      "undo": {
+        "button": "このインポートを取り消す",
+        "title": "{platform}からのインポートを取り消しますか？",
+        "message": "インポートで取り込んだすべて（会話、メモリ、Bragnanが学習した内容、自動化、タスク、スキル、パスワード、キー）が削除されます。ファイルはゴミ箱に移動します。以前のデータとそれ以降に行った操作は保持されます。現在のデータは先にバックアップされ、元のアーカイブも残ります。",
+        "confirm": "インポートを取り消す",
+        "running": "{platform}からのインポートを取り消し中",
+        "steps": {
+          "backup": "現在の状態のバックアップ",
+          "undo": "インポートで取り込んだものを削除中"
+        },
+        "closable": "このページを離れても構いません：処理は自動で続行されます。",
+        "done": "{platform}からのインポートは取り消されました",
+        "doneHint": "インポートで取り込んだものはBragnanから削除されました。ファイルはゴミ箱にあり、直前に作成されたバックアップは「バックアップ」にあります。",
+        "again": "再度インポートする",
+        "backups": "バックアップを表示",
+        "failed": "インポートを取り消せませんでした。何も削除されていません：もう一度お試しください。"
+      },
       "preview": {
         "title": "{platform}からインポートする前に",
         "intro": "まだ何もインポートされていません。何がどこに行くのか確認してから、インポートしてください。",
@@ -8524,6 +9803,7 @@
         "title": "{platform} からインポート中",
         "titleFailed": "{platform} からのインポートが停止しました",
         "names": {
+          "backup": "現在の状態のバックアップ",
           "memory": "指示とメモリ",
           "skills": "スキル",
           "secrets": "パスワードとキー",
@@ -8551,6 +9831,91 @@
       "composerTitle": "あなたの番",
       "inboxTitle": "Bragnanが必要なとき",
       "inbox": "重要なことの前に、Bragnanがまず尋ねます。その質問やお知らせはここに届きます。"
+    },
+    "backups": {
+      "title": "あなたのバックアップ",
+      "intro": "ある時点でBragnanに持っているすべてのものが、このサーバー上で暗号化されて保存されています。どのバックアップにも戻ることができます。",
+      "byItself": "インポートの直前、インポートの取り消しの直前、および別のバックアップに戻る直前にも自動的に作成されます。これらのうち、最新の5個が保持されます。",
+      "now": "今すぐバックアップ",
+      "full": "あなたが要求したバックアップを10個保持していますが、これは最大数です。別のバックアップを作成するには、1つ削除してください。",
+      "empty": "まだバックアップがありません。今すぐ最初のバックアップを作成してください：数秒かかりますが、その間も何も止まりません。",
+      "making": "作成中…",
+      "failed": "このバックアップを作成できませんでした。他の変更はありません。",
+      "reasons": {
+        "asked": "あなたの依頼",
+        "before_import": "インポート前",
+        "before_undo": "インポートの取り消し前",
+        "before_restore": "戻る前"
+      },
+      "counts": {
+        "conversations": "{count, plural, one {会話#件} other {会話#件}}",
+        "memory": "{count, plural, one {記憶#件} other {記憶#件}}",
+        "documents": "{count, plural, one {メモリ内の#件のドキュメント} other {メモリ内の#件のドキュメント}}",
+        "people": "{count, plural, one {#人} other {#人}}",
+        "files": "{count, plural, one {ファイル#件} other {ファイル#件}}",
+        "tasks": "{count, plural, one {タスク#件} other {タスク#件}}",
+        "automations": "{count, plural, one {自動化#件} other {自動化#件}}",
+        "vault": "{count, plural, one {保管庫のアイテム#件} other {保管庫のアイテム#件}}",
+        "skills": "{count, plural, one {スキル#件} other {スキル#件}}",
+        "events": "{count, plural, one {イベント#件} other {イベント#件}}",
+        "apps": "{count, plural, one {アプリ#件} other {アプリ#件}}"
+      },
+      "nothing": "まだありません",
+      "size": "サーバー上で{size}",
+      "held": "その後削除したファイル{size}が、このバックアップのために保持されています",
+      "restore": "復元",
+      "delete": "このバックアップを削除",
+      "deleteConfirm": "{date}のバックアップを削除しますか？現在の状態は変わりませんが、その時点に戻れなくなります。",
+      "ask": {
+        "title": "{date}に戻しますか？",
+        "intro": "Bragnanにあるすべてのものが、その時点の状態に戻ります。",
+        "back": "その後削除したものが戻ってきます。",
+        "changed": "その後変更したものも、元の状態に戻ります。",
+        "removed": "それ以降に追加したものはなくなります。",
+        "safe": "現在のものは最初にバックアップされます。それに戻るには、そのバックアップを復元してください。",
+        "wait": "終了するまで、Bragnanは新しいリクエストを受け付けません。数秒から数分かかります。",
+        "password": "あなたのパスワード",
+        "passwordWhy": "これはBragnan内のすべてを置き換えます。",
+        "signInAgain": "最初にサインアウトして再度サインインしてください：これによりBragnan内のすべてが置き換えられます。",
+        "confirm": "戻る"
+      },
+      "going": {
+        "title": "{date}に戻っています",
+        "titleDone": "{date}に戻りました",
+        "titleFailed": "{date}への復元に失敗しました",
+        "saving": "現在の状態のバックアップ",
+        "running": "すべてを元に戻しています",
+        "closable": "このウィンドウを閉じるか、ページを離れても構いません：自動的に処理が続行されます。",
+        "nothingChanged": "何も変更されていません：以前の状態のままです。",
+        "same": "そのバックアップ以降、何も変更されていませんでした。",
+        "back": "{count, plural, one {#個のアイテムが戻りました} other {#個のアイテムが戻りました}}",
+        "changed": "{count, plural, one {#個のアイテムが元の状態に戻りました} other {#個のアイテムが元の状態に戻りました}}",
+        "removed": "{count, plural, one {その後追加された#個のアイテムがなくなりました} other {その後追加された#個のアイテムがなくなりました}}",
+        "comeBack": "元の状態に戻るには、{time}に作成されたバックアップ「{reason}」を復元してください。",
+        "show": "表示"
+      },
+      "left": {
+        "title": "含まれないもの",
+        "intro": "復元してもこれらは現在のままです：",
+        "account": "あなたのアカウント：パスワード、サインイン、デバイス。",
+        "rights": "共有しているものと許可したもの：バックアップ以降に取り消したものは自動的に戻りません。",
+        "connections": "他のサービスへの接続：メール、チャットアプリ、GitHub、オンラインストレージ、カレンダー。それらの内容はそのまま残ります。",
+        "money": "使用した金額。",
+        "private": "プライベートリクエスト。",
+        "outside": "ロボット、トレーニング済みモデル、工房。"
+      },
+      "why": {
+        "incorrect": "このパスワードは正しくありません。",
+        "going_back": "バックアップに戻っています。終了するまでお待ちください。",
+        "import_under_way": "インポートが進行中です。終了するまでお待ちください。",
+        "request_under_way": "Bragnanが作業中です。終了するまで待つか、停止してください。",
+        "backup_under_way": "バックアップはすでに作成中です。",
+        "too_many_backups": "バックアップの最大数に達しています。まず1つ削除してください。",
+        "backup_in_use": "このバックアップは現在使用中です。",
+        "backup_not_ready": "このバックアップはまだ準備ができていません。",
+        "damaged_backup": "このバックアップは破損しています：復元できません。",
+        "backup_too_new": "このバックアップは新しいバージョンのBragnanで作成されました。先にBragnanを更新してください。"
+      }
     }
   },
   "ko": {
@@ -9074,7 +10439,9 @@
         "running": "가져오는 중",
         "done": "가져옴",
         "failed": "중단됨",
-        "cancelled": "취소됨"
+        "cancelled": "취소됨",
+        "undoing": "실행 취소 중",
+        "undone": "실행 취소됨"
       },
       "cards": {
         "names": {
@@ -9131,6 +10498,23 @@
         },
         "missingHint": "아카이브에는 그대로 있습니다. ‘가져오지 않음’에서 무엇이 왜 빠졌는지 확인하세요."
       },
+      "undo": {
+        "button": "이 가져오기 실행 취소",
+        "title": "{platform}에서 가져오기를 실행 취소하시겠습니까?",
+        "message": "가져온 모든 것이 사라집니다: 대화, 메모리 및 Bragnan이 학습한 내용, 자동화, 작업, 스킬, 비밀번호 및 키. 해당 파일은 휴지통으로 이동합니다. 이전에 있던 내용과 이후에 한 작업은 유지됩니다. 현재 상태는 먼저 백업되며 원본 아카이브는 그대로 남습니다.",
+        "confirm": "가져오기 실행 취소",
+        "running": "{platform}에서 가져오기 실행 취소 중",
+        "steps": {
+          "backup": "현재 상태의 백업",
+          "undo": "가져온 내용 제거 중"
+        },
+        "closable": "이 페이지를 떠나도 됩니다: 자동으로 진행됩니다.",
+        "done": "{platform}에서 가져오기가 실행 취소되었습니다",
+        "doneHint": "가져온 내용이 더 이상 Bragnan에 없습니다. 해당 파일은 휴지통에 있으며, 직전에 생성된 백업은 “백업”에 있습니다.",
+        "again": "다시 가져오기",
+        "backups": "백업 보기",
+        "failed": "가져오기를 실행 취소할 수 없습니다. 제거된 내용이 없습니다: 다시 시도하십시오."
+      },
       "preview": {
         "title": "{platform}에서 가져오기 전",
         "intro": "아직 가져온 항목이 없습니다. 어디에 무엇이 들어가는지 확인한 후 가져오세요.",
@@ -9182,6 +10566,7 @@
         "title": "{platform}에서 가져오는 중",
         "titleFailed": "{platform}에서 가져오기가 중단됨",
         "names": {
+          "backup": "현재 상태의 백업",
           "memory": "지침 및 메모리",
           "skills": "스킬",
           "secrets": "비밀번호 및 키",
@@ -9209,6 +10594,91 @@
       "composerTitle": "이제 당신 차례입니다",
       "inboxTitle": "Bragnan이 필요할 때",
       "inbox": "민감한 작업 전에 Bragnan이 먼저 묻습니다. 질문과 알림이 여기에 도착합니다."
+    },
+    "backups": {
+      "title": "내 백업",
+      "intro": "어느 한 시점에 Bragnan에 있던 모든 것이 이 서버에 암호화되어 보관됩니다. 그중 어느 백업으로든 되돌아갈 수 있습니다.",
+      "byItself": "가져오기 직전, 가져오기 실행 취소 직전, 그리고 다른 백업으로 되돌아가기 직전에도 자동으로 하나가 만들어집니다. 그 중 마지막 5개가 보관됩니다.",
+      "now": "지금 백업",
+      "full": "요청한 백업 10개를 보관 중이며, 이는 최대치입니다. 다른 백업을 만들려면 하나를 삭제하세요.",
+      "empty": "아직 백업이 없습니다. 지금 첫 번째 백업을 만드세요: 몇 초 걸리며, 그동안 아무것도 중단되지 않습니다.",
+      "making": "만드는 중…",
+      "failed": "이 백업을 만들 수 없었습니다. 다른 것은 변경되지 않았습니다.",
+      "reasons": {
+        "asked": "사용자가 요청함",
+        "before_import": "가져오기 전",
+        "before_undo": "가져오기 실행 취소 전",
+        "before_restore": "되돌아가기 전"
+      },
+      "counts": {
+        "conversations": "{count, plural, one {대화 #개} other {대화 #개}}",
+        "memory": "{count, plural, one {기억 #개} other {기억 #개}}",
+        "documents": "{count, plural, one {메모리의 문서 #개} other {메모리의 문서 #개}}",
+        "people": "{count, plural, one {#명} other {#명}}",
+        "files": "{count, plural, one {파일 #개} other {파일 #개}}",
+        "tasks": "{count, plural, one {작업 #개} other {작업 #개}}",
+        "automations": "{count, plural, one {자동화 #개} other {자동화 #개}}",
+        "vault": "{count, plural, one {보관함 항목 #개} other {보관함 항목 #개}}",
+        "skills": "{count, plural, one {스킬 #개} other {스킬 #개}}",
+        "events": "{count, plural, one {이벤트 #개} other {이벤트 #개}}",
+        "apps": "{count, plural, one {앱 #개} other {앱 #개}}"
+      },
+      "nothing": "아직 없습니다",
+      "size": "서버에서 {size}",
+      "held": "그 이후 삭제한 파일 {size}가 이 백업을 위해 보관됩니다",
+      "restore": "복원하세요",
+      "delete": "이 백업 삭제",
+      "deleteConfirm": "{date}의 백업을 삭제하시겠습니까? 현재 상태는 변경되지 않지만, 그 시점으로 되돌아갈 수 없게 됩니다.",
+      "ask": {
+        "title": "{date}(으)로 되돌아가시겠습니까?",
+        "intro": "Bragnan에 있는 모든 것이 그때의 상태로 다시 돌아갑니다.",
+        "back": "그 이후로 삭제한 것이 다시 돌아옵니다.",
+        "changed": "그 이후로 변경된 것이 다시 원래대로 돌아갑니다.",
+        "removed": "그 이후에 추가한 내용은 사라집니다.",
+        "safe": "현재 가지고 있는 내용이 먼저 백업됩니다. 다시 돌아가려면 해당 백업을 복원하세요.",
+        "wait": "종료될 때까지 Bragnan은 새 요청을 받지 않습니다. 몇 초에서 몇 분 정도 소요됩니다.",
+        "password": "비밀번호",
+        "passwordWhy": "이 작업은 Bragnan에 있는 모든 내용을 대체합니다.",
+        "signInAgain": "먼저 로그아웃 후 다시 로그인하세요: 이 작업은 Bragnan에 있는 모든 내용을 대체합니다.",
+        "confirm": "되돌아가기"
+      },
+      "going": {
+        "title": "{date}(으)로 되돌아가는 중",
+        "titleDone": "{date}(으)로 돌아왔습니다",
+        "titleFailed": "{date}(으)로 돌아가는 데 실패했습니다",
+        "saving": "현재 상태의 백업",
+        "running": "모든 것을 되돌리는 중",
+        "closable": "이 창을 닫거나 페이지를 떠나도 됩니다: 작업은 자동으로 계속됩니다.",
+        "nothingChanged": "변경된 사항이 없습니다: 이전과 동일한 상태입니다.",
+        "same": "해당 백업 이후 변경된 사항이 없습니다.",
+        "back": "{count, plural, one {항목 #개가 돌아왔습니다} other {항목 #개가 돌아왔습니다}}",
+        "changed": "{count, plural, one {항목 #개가 원래대로 돌아갔습니다} other {항목 #개가 원래대로 돌아갔습니다}}",
+        "removed": "{count, plural, one {그 이후 추가된 항목 #개가 사라졌습니다} other {그 이후 추가된 항목 #개가 사라졌습니다}}",
+        "comeBack": "원래 상태로 돌아가려면 {time}에 생성된 백업 “{reason}”을(를) 복원하세요.",
+        "show": "보기"
+      },
+      "left": {
+        "title": "포함되지 않은 항목",
+        "intro": "되돌리기 시 다음 항목은 현재 상태로 유지됩니다:",
+        "account": "계정: 비밀번호, 로그인 및 기기.",
+        "rights": "공유 및 허용한 항목: 그 이후에 거둬들인 내용은 자동으로 복원되지 않습니다.",
+        "connections": "다른 서비스와의 연결: 메일, 채팅 앱, GitHub, 온라인 저장소, 캘린더. 해당 내용은 그대로 유지됩니다.",
+        "money": "사용된 금액.",
+        "private": "비공개 요청.",
+        "outside": "로봇, 훈련된 모델 및 작업실."
+      },
+      "why": {
+        "incorrect": "이 비밀번호가 올바르지 않습니다.",
+        "going_back": "백업으로 되돌아가고 있습니다. 끝날 때까지 기다리십시오.",
+        "import_under_way": "가져오기가 진행 중입니다. 끝날 때까지 기다리십시오.",
+        "request_under_way": "Bragnan이 작업 중입니다. 끝날 때까지 기다리거나 중지하십시오.",
+        "backup_under_way": "이미 백업이 진행 중입니다.",
+        "too_many_backups": "이미 최대 개수의 백업을 보관하고 있습니다. 먼저 하나를 삭제하십시오.",
+        "backup_in_use": "이 백업이 현재 사용 중입니다.",
+        "backup_not_ready": "이 백업이 아직 준비되지 않았습니다.",
+        "damaged_backup": "이 백업이 손상되었습니다: 복원할 수 없습니다.",
+        "backup_too_new": "이 백업은 더 새로운 버전의 Bragnan으로 생성되었습니다. 먼저 Bragnan을 업데이트하십시오."
+      }
     }
   },
   "ar": {
@@ -9732,7 +11202,9 @@
         "running": "جارٍ الاستيراد",
         "done": "تم الاستيراد",
         "failed": "متوقف",
-        "cancelled": "ملغي"
+        "cancelled": "ملغي",
+        "undoing": "جارٍ التراجع",
+        "undone": "تم التراجع"
       },
       "cards": {
         "names": {
@@ -9789,6 +11261,23 @@
         },
         "missingHint": "لا يزال في الأرشيف: يوضّح «غير مستورد» ما الذي ينقص ولماذا."
       },
+      "undo": {
+        "button": "التراجع عن هذا الاستيراد",
+        "title": "التراجع عن الاستيراد من {platform}؟",
+        "message": "يزول كل ما جلبه: المحادثات، الذاكرة، ما تعلمه Bragnan منها، الأتمتة، المهام، المهارات، كلمات المرور والمفاتيح. ملفاته تذهب إلى سلة المهملات. ما كان لديك قبل الاستيراد وما قمت به بعد ذلك يبقى. ما لديك الآن سيتم نسخه احتياطيًا أولاً، والأرشيف الأصلي يبقى.",
+        "confirm": "التراجع عن الاستيراد",
+        "running": "جارٍ التراجع عن الاستيراد من {platform}",
+        "steps": {
+          "backup": "نسخة احتياطية مما لديك الآن",
+          "undo": "إزالة ما جلبه الاستيراد"
+        },
+        "closable": "يمكنك مغادرة هذه الصفحة: ستستمر العملية تلقائيًا.",
+        "done": "تم التراجع عن الاستيراد من {platform}",
+        "doneHint": "ما جلبه لم يعد موجودًا في Bragnan. ملفاته في سلة المهملات، والنسخة الاحتياطية التي أُنشئت قبل ذلك مباشرة موجودة في قسم \"النسخ الاحتياطية\".",
+        "again": "استيراده مرة أخرى",
+        "backups": "عرض النسخ الاحتياطية",
+        "failed": "تعذر التراجع عن الاستيراد. لم تتم إزالة أي شيء: حاول مرة أخرى."
+      },
       "preview": {
         "title": "قبل الاستيراد من {platform}",
         "intro": "لم يتم استيراد أي شيء بعد. تحقق من أين يذهب كل شيء، ثم قم بالاستيراد.",
@@ -9840,6 +11329,7 @@
         "title": "جارٍ الاستيراد من {platform}",
         "titleFailed": "توقف الاستيراد من {platform}",
         "names": {
+          "backup": "نسخة احتياطية مما لديك الآن",
           "memory": "التعليمات والذاكرة",
           "skills": "المهارات",
           "secrets": "كلمات المرور والمفاتيح",
@@ -9867,6 +11357,91 @@
       "composerTitle": "دورك",
       "inboxTitle": "عندما يحتاجك",
       "inbox": "قبل أي شيء حساس، يسأل Bragnan أولاً. أسئلته وأخباره تصل هنا."
+    },
+    "backups": {
+      "title": "النسخ الاحتياطية الخاصة بك",
+      "intro": "كل ما لديك في Bragnan في لحظة معينة، محفوظ بشكل مشفر على هذا الخادم. يمكنك العودة إلى أي نسخة منها.",
+      "byItself": "يتم أيضًا عمل نسخة تلقائيًا قبل الاستيراد مباشرة، وقبل التراجع عن استيراد، وقبل العودة إلى نسخة أخرى. يتم الاحتفاظ بآخر 5 من هذه النسخ.",
+      "now": "نسخ احتياطي الآن",
+      "full": "تحتفظ بالحد الأقصى من النسخ الاحتياطية التي طلبتها، وهو 10. احذف واحدة لإنشاء أخرى.",
+      "empty": "لا توجد نسخة احتياطية بعد. قم بعمل الأولى الآن: يستغرق الأمر بضع ثوانٍ، ولا شيء يتوقف في هذه الأثناء.",
+      "making": "جارٍ الإنشاء…",
+      "failed": "تعذر إنشاء هذه النسخة الاحتياطية. لم يتغير شيء آخر.",
+      "reasons": {
+        "asked": "طلبتها أنت",
+        "before_import": "قبل الاستيراد",
+        "before_undo": "قبل التراجع عن استيراد",
+        "before_restore": "قبل العودة"
+      },
+      "counts": {
+        "conversations": "{count, plural, one {محادثة واحدة (#)} two {محادثتان (#)} few {# محادثات} many {# محادثة} other {# محادثة}}",
+        "memory": "{count, plural, one {ذكرى واحدة (#)} two {ذكريان (#)} few {# ذكريات} many {# ذكرى} other {# ذكرى}}",
+        "documents": "{count, plural, one {مستند واحد في الذاكرة (#)} two {مستندان في الذاكرة (#)} few {# مستندات في الذاكرة} many {# مستندًا في الذاكرة} other {# مستند في الذاكرة}}",
+        "people": "{count, plural, one {شخص واحد (#)} two {شخصان (#)} few {# أشخاص} many {# شخصًا} other {# شخص}}",
+        "files": "{count, plural, one {ملف واحد (#)} two {ملفان (#)} few {# ملفات} many {# ملفًا} other {# ملف}}",
+        "tasks": "{count, plural, one {مهمة واحدة (#)} two {مهمتان (#)} few {# مهام} many {# مهمة} other {# مهمة}}",
+        "automations": "{count, plural, one {أتمتة واحدة (#)} two {أتمتتان (#)} few {# أتمتات} many {# أتمتة} other {# أتمتة}}",
+        "vault": "{count, plural, one {عنصر واحد في الخزنة (#)} two {عنصران في الخزنة (#)} few {# عناصر في الخزنة} many {# عنصرًا في الخزنة} other {# عنصر في الخزنة}}",
+        "skills": "{count, plural, one {مهارة واحدة (#)} two {مهارتان (#)} few {# مهارات} many {# مهارة} other {# مهارة}}",
+        "events": "{count, plural, one {حدث واحد (#)} two {حدثان (#)} few {# أحداث} many {# حدثًا} other {# حدث}}",
+        "apps": "{count, plural, one {تطبيق واحد (#)} two {تطبيقان (#)} few {# تطبيقات} many {# تطبيقًا} other {# تطبيق}}"
+      },
+      "nothing": "لا شيء بعد",
+      "size": "{size} على الخادم",
+      "held": "{size} من الملفات التي حذفتها منذ ذلك الحين محفوظة لهذه النسخة",
+      "restore": "استعادة",
+      "delete": "حذف هذه النسخة الاحتياطية",
+      "deleteConfirm": "حذف النسخة الاحتياطية من {date}؟ ما لديك الآن لا يتغير، لكنك لن تتمكن بعد الآن من العودة إلى تلك اللحظة.",
+      "ask": {
+        "title": "العودة إلى {date}؟",
+        "intro": "كل ما لديك في Bragnan يصبح مرة أخرى كما كان في ذلك الوقت.",
+        "back": "ما حذفته منذ ذلك الحين يعود.",
+        "changed": "ما تغير منذ ذلك الحين يعود كما كان.",
+        "removed": "ما أضفته منذ ذلك الحين يختفي.",
+        "safe": "ما لديك الآن يتم نسخه احتياطيًا أولاً. للعودة إليه، استعد تلك النسخة الاحتياطية.",
+        "wait": "حتى ينتهي، لا يقبل Bragnan أي طلب جديد. يستمر من بضع ثوانٍ إلى بضع دقائق.",
+        "password": "كلمة المرور الخاصة بك",
+        "passwordWhy": "هذا يستبدل كل ما لديك في Bragnan.",
+        "signInAgain": "قم بتسجيل الخروج والدخول مرة أخرى أولاً: هذا يستبدل كل ما لديك في Bragnan.",
+        "confirm": "العودة"
+      },
+      "going": {
+        "title": "العودة إلى {date}",
+        "titleDone": "لقد عدت إلى {date}",
+        "titleFailed": "العودة إلى {date} لم تنجح",
+        "saving": "نسخة احتياطية مما لديك الآن",
+        "running": "إعادة كل شيء",
+        "closable": "يمكنك إغلاق هذه النافذة أو مغادرة الصفحة: سيستمر من تلقاء نفسه.",
+        "nothingChanged": "لم يتغير شيء: لديك ما كان لديك من قبل.",
+        "same": "لم يكن شيء قد تغير منذ تلك النسخة الاحتياطية.",
+        "back": "{count, plural, one {عاد عنصر واحد (#)} two {عاد عنصران (#)} few {عادت # عناصر} many {عاد # عنصرًا} other {عاد # عنصر}}",
+        "changed": "{count, plural, one {عنصر واحد عاد كما كان (#)} two {عنصران عادا كما كانا (#)} few {# عناصر عادت كما كانت} many {# عنصرًا عاد كما كان} other {# عنصر عاد كما كان}}",
+        "removed": "{count, plural, one {اختفى عنصر واحد أضيف منذ ذلك الحين (#)} two {اختفى عنصران أضيفا منذ ذلك الحين (#)} few {اختفت # عناصر أضيفت منذ ذلك الحين} many {اختفى # عنصرًا أضيف منذ ذلك الحين} other {اختفى # عنصر أضيف منذ ذلك الحين}}",
+        "comeBack": "للعودة إلى حيث كنت، استعد النسخة الاحتياطية \"{reason}\" التي أُنشئت {time}.",
+        "show": "عرض"
+      },
+      "left": {
+        "title": "ما ليس فيها",
+        "intro": "العودة تترك ما يلي كما هو الآن:",
+        "account": "حسابك: كلمة المرور، عمليات تسجيل الدخول والأجهزة.",
+        "rights": "ما تشاركه وما سمحت به: ما سحبته منذ ذلك الحين لا يعود من تلقاء نفسه.",
+        "connections": "الاتصالات بالخدمات الأخرى: البريد، تطبيقات الدردشة، GitHub، خدمات التخزين السحابي، التقويمات. ما هو موجود هناك يبقى هناك.",
+        "money": "ما تم إنفاقه.",
+        "private": "الطلبات الخاصة.",
+        "outside": "الروبوتات، النماذج المدربة والورش."
+      },
+      "why": {
+        "incorrect": "كلمة المرور هذه غير صحيحة.",
+        "going_back": "أنت تعود إلى نسخة احتياطية. انتظر حتى ينتهي.",
+        "import_under_way": "استيراد قيد التنفيذ. انتظر حتى ينتهي.",
+        "request_under_way": "Bragnan يعمل من أجلك. انتظر حتى ينتهي، أو أوقفه.",
+        "backup_under_way": "يتم إنشاء نسخة احتياطية بالفعل.",
+        "too_many_backups": "لديك الحد الأقصى من النسخ الاحتياطية. احذف واحدة أولاً.",
+        "backup_in_use": "هذه النسخة الاحتياطية مستخدمة الآن.",
+        "backup_not_ready": "هذه النسخة الاحتياطية ليست جاهزة بعد.",
+        "damaged_backup": "هذه النسخة الاحتياطية تالفة: لا يمكن استعادتها.",
+        "backup_too_new": "تم إنشاء هذه النسخة الاحتياطية بواسطة إصدار أحدث من Bragnan. قم بتحديث Bragnan أولاً."
+      }
     }
   },
   "hi": {
@@ -10390,7 +11965,9 @@
         "running": "आयात किया जा रहा है",
         "done": "आयातित",
         "failed": "रोक दिया गया",
-        "cancelled": "रद्द"
+        "cancelled": "रद्द",
+        "undoing": "पूर्ववत किया जा रहा है",
+        "undone": "पूर्ववत"
       },
       "cards": {
         "names": {
@@ -10447,6 +12024,23 @@
         },
         "missingHint": "यह अभी भी संग्रह में है: “आयात नहीं किया गया” बताता है कि क्या छूटा और क्यों।"
       },
+      "undo": {
+        "button": "इस आयात को पूर्ववत करें",
+        "title": "{platform} से आयात पूर्ववत करें?",
+        "message": "जो कुछ भी यह लाया था वह चला जाता है: बातचीत, मेमोरी और Bragnan ने इससे जो सीखा, स्वचालन, कार्य, कौशल, पासवर्ड और कुंजियाँ। इसकी फ़ाइलें कचरे में चली जाती हैं। आपके पास पहले जो था, और आपने तब से जो किया, वह रहता है। अब आपके पास जो है उसका पहले बैकअप लिया जाता है, और मूल संग्रह रहता है।",
+        "confirm": "आयात पूर्ववत करें",
+        "running": "{platform} से आयात पूर्ववत किया जा रहा है",
+        "steps": {
+          "backup": "अब आपके पास जो कुछ है उसका बैकअप",
+          "undo": "आयात जो लाया था उसे हटाया जा रहा है"
+        },
+        "closable": "आप इस पृष्ठ को छोड़ सकते हैं: यह अपने आप चलता रहता है।",
+        "done": "{platform} से आयात पूर्ववत कर दिया गया",
+        "doneHint": "जो कुछ यह लाया था वह अब Bragnan में नहीं है। इसकी फ़ाइलें कचरे में हैं, और ठीक पहले बनाया गया बैकअप “बैकअप” अनुभाग में है।",
+        "again": "इसे फिर से आयात करें",
+        "backups": "बैकअप देखें",
+        "failed": "आयात पूर्ववत नहीं किया जा सका। कुछ भी नहीं हटाया गया: पुनः प्रयास करें।"
+      },
       "preview": {
         "title": "{platform} से आयात करने से पहले",
         "intro": "अभी तक कुछ भी आयात नहीं किया गया है। देखें कि क्या कहाँ जाता है, फिर आयात करें।",
@@ -10498,6 +12092,7 @@
         "title": "{platform} से आयात किया जा रहा है",
         "titleFailed": "{platform} से आयात रुक गया",
         "names": {
+          "backup": "अब आपके पास जो कुछ है उसका बैकअप",
           "memory": "निर्देश और मेमोरी",
           "skills": "कौशल",
           "secrets": "पासवर्ड और कुंजियाँ",
@@ -10525,6 +12120,91 @@
       "composerTitle": "आपकी बारी",
       "inboxTitle": "जब इसे आपकी आवश्यकता हो",
       "inbox": "किसी भी संवेदनशील चीज़ से पहले, Bragnan पहले पूछता है। इसके प्रश्न और इसकी खबरें यहाँ आती हैं।"
+    },
+    "backups": {
+      "title": "आपके बैकअप",
+      "intro": "किसी एक समय पर Bragnan में आपके पास जो कुछ भी है, इस सर्वर पर एन्क्रिप्ट करके रखा जाता है। आप इनमें से किसी पर भी वापस जा सकते हैं।",
+      "byItself": "एक बैकअप आयात से ठीक पहले, एक आयात को पूर्ववत करने से पहले, और दूसरे पर वापस जाने से पहले भी अपने आप बनाया जाता है। उनमें से अंतिम 5 रखे जाते हैं।",
+      "now": "अब बैकअप लें",
+      "full": "आप 10 बैकअप रखते हैं जो आपने मांगे थे, जो सबसे अधिक है। दूसरा बनाने के लिए एक को हटाएं।",
+      "empty": "अभी तक कोई बैकअप नहीं। अब पहला बनाएं: इसमें कुछ सेकंड लगते हैं, और इस बीच कुछ भी नहीं रुकता।",
+      "making": "बनाया जा रहा है…",
+      "failed": "यह बैकअप नहीं बनाया जा सका। और कुछ नहीं बदला।",
+      "reasons": {
+        "asked": "आपके द्वारा मांगा गया",
+        "before_import": "एक आयात से पहले",
+        "before_undo": "एक आयात को पूर्ववत करने से पहले",
+        "before_restore": "वापस जाने से पहले"
+      },
+      "counts": {
+        "conversations": "{count, plural, one {# बातचीत} other {# बातचीतें}}",
+        "memory": "{count, plural, one {# स्मृति} other {# स्मृतियाँ}}",
+        "documents": "{count, plural, one {मेमोरी में # दस्तावेज़} other {मेमोरी में # दस्तावेज़}}",
+        "people": "{count, plural, one {# व्यक्ति} other {# लोग}}",
+        "files": "{count, plural, one {# फ़ाइल} other {# फ़ाइलें}}",
+        "tasks": "{count, plural, one {# कार्य} other {# कार्य}}",
+        "automations": "{count, plural, one {# स्वचालन} other {# स्वचालन}}",
+        "vault": "{count, plural, one {तिजोरी में # वस्तु} other {तिजोरी में # वस्तुएँ}}",
+        "skills": "{count, plural, one {# कौशल} other {# कौशल}}",
+        "events": "{count, plural, one {# घटना} other {# घटनाएँ}}",
+        "apps": "{count, plural, one {# ऐप} other {# ऐप्स}}"
+      },
+      "nothing": "अभी तक कुछ नहीं",
+      "size": "सर्वर पर {size}",
+      "held": "आपके द्वारा तब से हटाई गई फ़ाइलों में से {size} इसके लिए रखा गया है",
+      "restore": "पुनर्स्थापित करें",
+      "delete": "यह बैकअप हटाएं",
+      "deleteConfirm": "{date} का बैकअप हटाएं? अब आपके पास जो है वह नहीं बदलता, लेकिन आप उस समय पर वापस नहीं जा पाएंगे।",
+      "ask": {
+        "title": "{date} पर वापस जाएं?",
+        "intro": "Bragnan में आपके पास जो कुछ भी है, वह फिर से वैसा हो जाता है जैसा तब था।",
+        "back": "आपने जो तब से हटाया है वह वापस आ जाता है।",
+        "changed": "जो तब से बदला है वह फिर से वैसा हो जाता है जैसा था।",
+        "removed": "आपने तब से जो कुछ भी जोड़ा है वह चला जाता है।",
+        "safe": "अब आपके पास जो कुछ है, उसका पहले बैकअप लिया जाता है। उस पर वापस जाने के लिए, उस बैकअप को पुनर्स्थापित करें।",
+        "wait": "जब तक यह समाप्त नहीं हो जाता, Bragnan कोई नया अनुरोध स्वीकार नहीं करता। यह कुछ सेकंड से लेकर कुछ मिनट तक रहता है।",
+        "password": "आपका पासवर्ड",
+        "passwordWhy": "यह Bragnan में आपके पास मौजूद सब कुछ बदल देता है।",
+        "signInAgain": "पहले साइन आउट करें और फिर से साइन इन करें: यह Bragnan में आपके पास मौजूद सब कुछ बदल देता है।",
+        "confirm": "वापस जाएं"
+      },
+      "going": {
+        "title": "{date} पर वापस जा रहे हैं",
+        "titleDone": "आप {date} पर वापस आ गए हैं",
+        "titleFailed": "{date} पर वापस जाना सफल नहीं हुआ",
+        "saving": "अब आपके पास जो कुछ है उसका बैकअप",
+        "running": "सब कुछ वापस रखा जा रहा है",
+        "closable": "आप इस विंडो को बंद कर सकते हैं या पेज छोड़ सकते हैं: यह अपने आप चलता रहेगा।",
+        "nothingChanged": "कुछ भी नहीं बदला: आपके पास वही है जो पहले था।",
+        "same": "उस बैकअप के बाद से कुछ भी नहीं बदला था।",
+        "back": "{count, plural, one {# चीज़ वापस आ गई} other {# चीज़ें वापस आ गईं}}",
+        "changed": "{count, plural, one {# चीज़ फिर से वैसी हो गई जैसी थी} other {# चीज़ें फिर से वैसी हो गईं जैसी थीं}}",
+        "removed": "{count, plural, one {बाद में जोड़ी गई # चीज़ चली गई} other {बाद में जोड़ी गई # चीज़ें चली गईं}}",
+        "comeBack": "जहाँ आप थे वहाँ वापस आने के लिए, {time} बनाया गया बैकअप “{reason}” पुनर्स्थापित करें।",
+        "show": "देखें"
+      },
+      "left": {
+        "title": "इसमें क्या नहीं है",
+        "intro": "वापस जाने पर ये वैसे ही रहते हैं जैसे अब हैं:",
+        "account": "आपका खाता: पासवर्ड, साइन-इन और डिवाइस।",
+        "rights": "आप क्या साझा करते हैं और आपने क्या अनुमति दी है: आपके द्वारा बाद में वापस ली गई कोई चीज़ अपने आप वापस नहीं आती।",
+        "connections": "अन्य सेवाओं से कनेक्शन: मेल, चैट ऐप, GitHub, क्लाउड स्टोरेज, कैलेंडर। जो वहाँ है वह वहीं रहता है।",
+        "money": "जो खर्च किया गया था।",
+        "private": "निजी अनुरोध।",
+        "outside": "रोबोट, प्रशिक्षित मॉडल और कार्यशालाएँ।"
+      },
+      "why": {
+        "incorrect": "यह पासवर्ड गलत है।",
+        "going_back": "आप एक बैकअप पर वापस जा रहे हैं। इसके समाप्त होने तक प्रतीक्षा करें।",
+        "import_under_way": "एक आयात चल रहा है। इसके समाप्त होने तक प्रतीक्षा करें।",
+        "request_under_way": "Bragnan आपके लिए काम कर रहा है। इसके समाप्त होने तक प्रतीक्षा करें, या इसे रोकें।",
+        "backup_under_way": "एक बैकअप पहले से ही बनाया जा रहा है।",
+        "too_many_backups": "आपके पास पहले से ही अधिकतम बैकअप हैं। पहले एक हटाएँ।",
+        "backup_in_use": "यह बैकअप अभी उपयोग में है।",
+        "backup_not_ready": "यह बैकअप अभी तैयार नहीं है।",
+        "damaged_backup": "यह बैकअप क्षतिग्रस्त है: इसे पुनर्स्थापित नहीं किया जा सकता।",
+        "backup_too_new": "यह बैकअप Bragnan के बाद के संस्करण द्वारा बनाया गया था। पहले Bragnan को अपडेट करें।"
+      }
     }
   },
   "az": {
@@ -11048,7 +12728,9 @@
         "running": "İdxal edilir",
         "done": "İdxal edildi",
         "failed": "Dayandırıldı",
-        "cancelled": "Ləğv edildi"
+        "cancelled": "Ləğv edildi",
+        "undoing": "Ləğv edilir",
+        "undone": "Ləğv edildi"
       },
       "cards": {
         "names": {
@@ -11105,6 +12787,23 @@
         },
         "missingHint": "O, hələ də arxivdədir: “İdxal edilməyib” nəyin və niyə çatışmadığını göstərir."
       },
+      "undo": {
+        "button": "Bu idxalı ləğv et",
+        "title": "{platform} idxalını ləğv etmək istəyirsiniz?",
+        "message": "Onun gətirdiyi hər şey yox olur: söhbətlər, yaddaş və Bragnan-ın ondan öyrəndikləri, avtomatlaşdırmalar, tapşırıqlar, bacarıqlar, parollar və açarlar. Onun faylları zibil qutusuna gedir. Əvvəllər sahib olduqlarınız və o vaxtdan bəri etdikləriniz qalır. İndi sahib olduqlarınız əvvəlcə ehtiyat nüsxəyə alınır və orijinal arxiv qalır.",
+        "confirm": "İdxalı ləğv et",
+        "running": "{platform} idxalı ləğv edilir",
+        "steps": {
+          "backup": "İndi sahib olduqlarınızın ehtiyat nüsxəsi",
+          "undo": "İdxalın gətirdikləri götürülür"
+        },
+        "closable": "Bu səhifəni tərk edə bilərsiniz: öz-özünə davam edir.",
+        "done": "{platform} idxalı ləğv edildi",
+        "doneHint": "Onun gətirdikləri artıq Bragnan-da deyil. Onun faylları zibil qutusundadır və az əvvəl hazırlanmış ehtiyat nüsxə “Ehtiyat nüsxələri” bölməsindədir.",
+        "again": "Onu yenidən idxal et",
+        "backups": "Ehtiyat nüsxələrə bax",
+        "failed": "İdxal ləğv edilə bilmədi. Heç nə götürülmədi: yenidən cəhd edin."
+      },
       "preview": {
         "title": "{platform} platformundan idxal etməzdən əvvəl",
         "intro": "Hələ heç nə idxal edilməyib. Nəyin hara getdiyini yoxlayın, sonra idxal edin.",
@@ -11156,6 +12855,7 @@
         "title": "{platform} platformasından idxal",
         "titleFailed": "{platform} platformasından idxal dayandı",
         "names": {
+          "backup": "İndi sahib olduqlarınızın ehtiyat nüsxəsi",
           "memory": "Təlimatlar və yaddaş",
           "skills": "Bacarıqlar",
           "secrets": "Parollar və açarlar",
@@ -11183,6 +12883,91 @@
       "composerTitle": "Sizin növbəniz",
       "inboxTitle": "Sizə ehtiyacı olanda",
       "inbox": "Hər hansı həssas şeydən əvvəl Bragnan əvvəlcə soruşur. Onun sualları və xəbərləri buraya gəlir."
+    },
+    "backups": {
+      "title": "Sizin ehtiyat nüsxələriniz",
+      "intro": "Bragnan-da müəyyən bir anda sahib olduğunuz hər şey, bu serverdə şifrələnmiş şəkildə saxlanılır. Onlardan hər hansı birinə qayıda bilərsiniz.",
+      "byItself": "İdxaldan əvvəl, idxalın geri alınmasından əvvəl və başqa birinə qayıtmazdan əvvəl avtomatik olaraq da bir nüsxə yaradılır. Bunlardan son 5 nüsxə saxlanılır.",
+      "now": "İndi ehtiyat nüsxə yaradın",
+      "full": "Siz istədiyiniz 10 ehtiyat nüsxəni saxlayırsınız, bu maksimumdur. Başqa birini yaratmaq üçün birini silin.",
+      "empty": "Hələ ehtiyat nüsxə yoxdur. İlkini indi yaradın: bu bir neçə saniyə çəkir və bu müddətdə heç nə dayanmır.",
+      "making": "Yaradılır…",
+      "failed": "Bu ehtiyat nüsxə yaradıla bilmədi. Başqa heç nə dəyişmədi.",
+      "reasons": {
+        "asked": "Sizin tərəfinizdən istənilib",
+        "before_import": "İdxaldan əvvəl",
+        "before_undo": "İdxal geri alınmazdan əvvəl",
+        "before_restore": "Geri qayıtmazdan əvvəl"
+      },
+      "counts": {
+        "conversations": "{count, plural, one {# söhbət} other {# söhbət}}",
+        "memory": "{count, plural, one {# xatirə} other {# xatirə}}",
+        "documents": "{count, plural, one {Yaddaşda # sənəd} other {Yaddaşda # sənəd}}",
+        "people": "{count, plural, one {# şəxs} other {# şəxslər}}",
+        "files": "{count, plural, one {# fayl} other {# fayllar}}",
+        "tasks": "{count, plural, one {# tapşırıq} other {# tapşırıqlar}}",
+        "automations": "{count, plural, one {# avtomatlaşdırma} other {# avtomatlaşdırmalar}}",
+        "vault": "{count, plural, one {# anbarda maddə} other {# anbarda maddələr}}",
+        "skills": "{count, plural, one {# bacarıq} other {# bacarıqlar}}",
+        "events": "{count, plural, one {# hadisə} other {# hadisələr}}",
+        "apps": "{count, plural, one {# tətbiq} other {# tətbiqlər}}"
+      },
+      "nothing": "Hələ heç nə yoxdur",
+      "size": "Serverdə {size}",
+      "held": "O vaxtdan bəri sildiyiniz faylların {size} qədəri onun üçün saxlanılır",
+      "restore": "Bərpa edin",
+      "delete": "Bu ehtiyat nüsxəni silin",
+      "deleteConfirm": "{date} tarixli ehtiyat nüsxə silinsin? Hazırda nəyiniz varsa, dəyişmir, ancaq artıq o ana qayıda bilməyəcəksiniz.",
+      "ask": {
+        "title": "{date} tarixinə qayıdılsın?",
+        "intro": "Bragnan-da sahib olduğunuz hər şey yenidən o zamankı kimi olur.",
+        "back": "O vaxtdan bəri sildiyiniz şeylər geri qayıdır.",
+        "changed": "O vaxtdan bəri dəyişən şeylər yenidən əvvəlki kimi olur.",
+        "removed": "O vaxtdan bəri əlavə etdiyiniz şeylər gedir.",
+        "safe": "Hazırda olanların əvvəlcə ehtiyat nüsxəsi yaradılır. Onlara qayıtmaq üçün həmin nüsxəni bərpa edin.",
+        "wait": "Bitənə qədər Bragnan yeni sorğu qəbul etmir. Bu, bir neçə saniyədən bir neçə dəqiqəyə qədər davam edir.",
+        "password": "Parolunuz",
+        "passwordWhy": "Bu, Bragnan-dakı hər şeyi əvəz edir.",
+        "signInAgain": "Əvvəlcə çıxın və yenidən daxil olun: bu, Bragnan-dakı hər şeyi əvəz edir.",
+        "confirm": "Geri qayıdın"
+      },
+      "going": {
+        "title": "{date} tarixinə qayıdılır",
+        "titleDone": "{date} tarixinə qayıtdınız",
+        "titleFailed": "{date} tarixinə qayıtmaq alınmadı",
+        "saving": "Hazırda olanların ehtiyat nüsxəsi",
+        "running": "Hər şey geri qaytarılır",
+        "closable": "Bu pəncərəni bağlaya və ya səhifəni tərk edə bilərsiniz: öz-özünə davam edir.",
+        "nothingChanged": "Heç nə dəyişmədi: əvvəlki kimi qalır.",
+        "same": "Həmin ehtiyat nüsxədən bəri heç nə dəyişməmişdi.",
+        "back": "{count, plural, one {# şey geri qayıtdı} other {# şey geri qayıtdı}}",
+        "changed": "{count, plural, one {# şey yenidən əvvəlki kimi oldu} other {# şey yenidən əvvəlki kimi oldu}}",
+        "removed": "{count, plural, one {O vaxtdan bəri əlavə edilmiş # şey getdi} other {O vaxtdan bəri əlavə edilmiş # şey getdi}}",
+        "comeBack": "Əvvəlki vəziyyətinizə qayıtmaq üçün {time} yaradılmış “{reason}” ehtiyat nüsxəsini bərpa edin.",
+        "show": "Baxın"
+      },
+      "left": {
+        "title": "Nə daxil deyil",
+        "intro": "Geri qayıtmaq bunları olduğu kimi buraxır:",
+        "account": "Hesabınız: parol, girişlər və cihazlar.",
+        "rights": "Paylaşdıqlarınız və icazə verdikləriniz: o vaxtdan bəri geri götürdüyünüz bir şey öz-özünə qayıtmır.",
+        "connections": "Digər xidmətlərə qoşulmalar: poçt, söhbət proqramları, GitHub, onlayn yaddaş xidmətləri, təqvimlər. Oradakılar orada qalır.",
+        "money": "Xərclənənlər.",
+        "private": "Şəxsi sorğular.",
+        "outside": "Robotlar, təlim keçmiş modellər və emalatxanalar."
+      },
+      "why": {
+        "incorrect": "Bu şifrə səhvdir.",
+        "going_back": "Siz ehtiyat nüsxəyə qayıdırsınız. Bitənə qədər gözləyin.",
+        "import_under_way": "İdxal davam edir. Bitənə qədər gözləyin.",
+        "request_under_way": "Bragnan sizin üçün işləyir. Bitənə qədər gözləyin və ya dayandırın.",
+        "backup_under_way": "Artıq ehtiyat nüsxə hazırlanır.",
+        "too_many_backups": "Artıq mümkün olan ən çox sayda ehtiyat nüsxəniz var. Əvvəlcə birini silin.",
+        "backup_in_use": "Bu ehtiyat nüsxə hazırda istifadə olunur.",
+        "backup_not_ready": "Bu ehtiyat nüsxə hələ hazır deyil.",
+        "damaged_backup": "Bu ehtiyat nüsxə zədələnmişdir: onu bərpa etmək mümkün deyil.",
+        "backup_too_new": "Bu ehtiyat nüsxə Bragnan-ın daha yeni versiyası ilə hazırlanmışdır. Əvvəlcə Bragnan-ı yeniləyin."
+      }
     }
   },
   "hy": {
@@ -11706,7 +13491,9 @@
         "running": "Ներմուծվում է",
         "done": "Ներմուծված",
         "failed": "Դադարեցված",
-        "cancelled": "Չեղարկված"
+        "cancelled": "Չեղարկված",
+        "undoing": "Հետարկվում է",
+        "undone": "Հետարկված"
       },
       "cards": {
         "names": {
@@ -11763,6 +13550,23 @@
         },
         "missingHint": "Այն դեռ արխիվում է. «Չի ներմուծվել» բաժինը ցույց է տալիս, թե ինչն է պակասում և ինչու:"
       },
+      "undo": {
+        "button": "Հետարկել այս ներմուծումը",
+        "title": "Հետարկել ներմուծումը {platform}-ից?",
+        "message": "Այն ամենը, ինչ այն բերել է, հեռանում է. զրույցներ, հիշողություն և այն, ինչ Bragnan-ը սովորել է դրանից, ավտոմատացումներ, առաջադրանքներ, հմտություններ, գաղտնաբառեր և բանալիներ: Նրա ֆայլերը գնում են աղբարկղ: Այն, ինչ ունեիք նախկինում, և այն, ինչ արել եք դրանից հետո, մնում է: Այն, ինչ ունեք հիմա, նախ պահուստավորվում է, և բնօրինակ արխիվը մնում է:",
+        "confirm": "Հետարկել ներմուծումը",
+        "running": "Հետարկվում է ներմուծումը {platform}-ից",
+        "steps": {
+          "backup": "Այն ամենի պահուստը, ինչ ունեք հիմա",
+          "undo": "Հեռացվում է ներմուծման բերածը"
+        },
+        "closable": "Դուք կարող եք լքել այս էջը. ամեն ինչ ինքնուրույն կշարունակվի:",
+        "done": "Ներմուծումը {platform}-ից հետարկվել է",
+        "doneHint": "Այն, ինչ այն բերել էր, այլևս Bragnan-ում չէ: Նրա ֆայլերը աղբարկղում են, և անմիջապես առաջ ստեղծված պահուստը գտնվում է Պահուստներ բաժնում:",
+        "again": "Ներմուծել այն կրկին",
+        "backups": "Տեսնել պահուստները",
+        "failed": "Ներմուծումը չհաջողվեց հետարկել: Ոչինչ չի հեռացվել. փորձեք կրկին:"
+      },
       "preview": {
         "title": "Նախքան {platform}-ից ներմուծելը",
         "intro": "Դեռ ոչինչ ներմուծված չէ։ Ստուգեք, թե ինչն ուր է գնում, այնուհետև ներմուծեք։",
@@ -11814,6 +13618,7 @@
         "title": "Ներմուծում {platform}-ից",
         "titleFailed": "{platform}-ից ներմուծումը դադարեց",
         "names": {
+          "backup": "Այն ամենի պահուստը, ինչ ունեք հիմա",
           "memory": "Հրահանգներ և հիշողություն",
           "skills": "Հմտություններ",
           "secrets": "Գաղտնաբառեր և բանալիներ",
@@ -11841,6 +13646,91 @@
       "composerTitle": "Ձեր հերթն է",
       "inboxTitle": "Երբ նա ձեր կարիքն ունի",
       "inbox": "Ցանկացած զգայուն բանից առաջ Bragnan-ը նախ հարցնում է: Նրա հարցերն ու նորությունները գալիս են այստեղ:"
+    },
+    "backups": {
+      "title": "Ձեր պահուստները",
+      "intro": "Այն ամենը, ինչ ունեք Bragnan-ում մեկ պահի դրությամբ, պահվում է գաղտնագրված այս սերվերում: Դուք կարող եք վերադառնալ դրանցից որևէ մեկին:",
+      "byItself": "Մեկը նաև ինքնաբերաբար ստեղծվում է ներմուծումից անմիջապես առաջ, ներմուծումը հետարկելուց առաջ և մեկ այլ պահուստի վերադառնալուց առաջ: Դրանցից պահպանվում են վերջին 5 պահուստները:",
+      "now": "Պահուստավորել հիմա",
+      "full": "Դուք պահում եք ձեր խնդրած 10 պահուստ, ինչը առավելագույնն է: Ջնջեք մեկը՝ մյուսը ստեղծելու համար:",
+      "empty": "Դեռ պահուստ չկա: Ստեղծեք առաջինը հիմա. դա տևում է մի քանի վայրկյան, և այդ ընթացքում ոչինչ կանգ չի առնում:",
+      "making": "Ստեղծվում է…",
+      "failed": "Այս պահուստը չհաջողվեց ստեղծել: Ուրիշ ոչինչ չի փոխվել:",
+      "reasons": {
+        "asked": "Ձեր խնդրանքով",
+        "before_import": "Ներմուծումից առաջ",
+        "before_undo": "Ներմուծումը հետարկելուց առաջ",
+        "before_restore": "Վերադառնալուց առաջ"
+      },
+      "counts": {
+        "conversations": "{count, plural, one {# զրույց} other {# զրույցներ}}",
+        "memory": "{count, plural, one {# հիշողություն} other {# հիշողություններ}}",
+        "documents": "{count, plural, one {# փաստաթուղթ հիշողության մեջ} other {# փաստաթղթեր հիշողության մեջ}}",
+        "people": "{count, plural, one {# մարդ} other {# մարդիկ}}",
+        "files": "{count, plural, one {# ֆայլ} other {# ֆայլեր}}",
+        "tasks": "{count, plural, one {# առաջադրանք} other {# առաջադրանքներ}}",
+        "automations": "{count, plural, one {# ավտոմատացում} other {# ավտոմատացումներ}}",
+        "vault": "{count, plural, one {# առարկա պահոցում} other {# առարկաներ պահոցում}}",
+        "skills": "{count, plural, one {# հմտություն} other {# հմտություններ}}",
+        "events": "{count, plural, one {# իրադարձություն} other {# իրադարձություններ}}",
+        "apps": "{count, plural, one {# հավելված} other {# հավելվածներ}}"
+      },
+      "nothing": "Դեռ ոչինչ",
+      "size": "{size} սերվերում",
+      "held": "Դրանից հետո ձեր ջնջած ֆայլերից {size} պահպանվում է դրա համար",
+      "restore": "Վերականգնել",
+      "delete": "Ջնջել այս պահուստը",
+      "deleteConfirm": "Ջնջե՞լ {date}-ի պահուստը: Այն, ինչ ունեք հիմա, չի փոխվում, բայց այլևս չեք կարողանա վերադառնալ այդ պահին:",
+      "ask": {
+        "title": "Վերադառնա՞լ {date}-ին",
+        "intro": "Այն ամենը, ինչ ունեք Bragnan-ում, կրկին դառնում է այն, ինչ էր այդ ժամանակ:",
+        "back": "Այն, ինչ ջնջել եք դրանից հետո, վերադառնում է:",
+        "changed": "Այն, ինչ փոխվել է դրանից հետո, կրկին այնպիսին է, ինչպիսին էր:",
+        "removed": "Այն, ինչ ավելացրել եք դրանից հետո, անհետանում է:",
+        "safe": "Այն, ինչ ունեք հիմա, նախ պահուստավորվում է: Դրան վերադառնալու համար վերականգնեք այդ պահուստը:",
+        "wait": "Մինչև այն ավարտվի, Bragnan-ը նոր հարցումներ չի ընդունում: Այն տևում է մի քանի վայրկյանից մինչև մի քանի րոպե:",
+        "password": "Ձեր գաղտնաբառը",
+        "passwordWhy": "Սա փոխարինում է այն ամենին, ինչ ունեք Bragnan-ում:",
+        "signInAgain": "Նախ դուրս եկեք և նորից մուտք գործեք. սա փոխարինում է այն ամենին, ինչ ունեք Bragnan-ում:",
+        "confirm": "Վերադառնալ"
+      },
+      "going": {
+        "title": "Վերադարձ {date}-ին",
+        "titleDone": "Դուք վերադարձել եք {date}-ին",
+        "titleFailed": "Չհաջողվեց վերադառնալ {date}-ին",
+        "saving": "Այն ամենի պահուստը, ինչ ունեք հիմա",
+        "running": "Ամեն ինչ վերականգնվում է",
+        "closable": "Կարող եք փակել այս պատուհանը կամ լքել էջը. այն ինքնուրույն կշարունակվի:",
+        "nothingChanged": "Ոչինչ չի փոխվել. դուք ունեք այն, ինչ ունեիք նախկինում:",
+        "same": "Այդ պահուստից հետո ոչինչ չէր փոխվել:",
+        "back": "{count, plural, one {# տարր վերադարձավ} other {# տարր վերադարձավ}}",
+        "changed": "{count, plural, one {# տարր կրկին այնպիսին է, ինչպիսին էր} other {# տարր կրկին այնպիսին է, ինչպիսին էր}}",
+        "removed": "{count, plural, one {Դրանից հետո ավելացված # տարր անհետացավ} other {Դրանից հետո ավելացված # տարր անհետացավ}}",
+        "comeBack": "Այնտեղ վերադառնալու համար, որտեղ էիք, վերականգնեք «{reason}» պահուստը, որը ստեղծվել է {time}:",
+        "show": "Տեսնել"
+      },
+      "left": {
+        "title": "Ինչը ներառված չէ",
+        "intro": "Վերադարձը սա թողնում է այնպես, ինչպես հիմա է:",
+        "account": "Ձեր հաշիվը՝ գաղտնաբառ, մուտքեր և սարքեր:",
+        "rights": "Այն, ինչ կիսում եք և ինչ թույլատրել եք. այն, ինչ դրանից հետո հետ եք վերցրել, ինքնուրույն չի վերադառնում:",
+        "connections": "Կապեր այլ ծառայությունների հետ՝ փոստ, զրուցարաններ, GitHub, ամպային պահոցներ, օրացույցներ: Այն, ինչ կա այնտեղ, մնում է այնտեղ:",
+        "money": "Ծախսված գումարը:",
+        "private": "Գաղտնի հարցումներ:",
+        "outside": "Ռոբոտներ, ուսուցանված մոդելներ և արհեստանոցներ:"
+      },
+      "why": {
+        "incorrect": "Այս գաղտնաբառը սխալ է:",
+        "going_back": "Դուք վերադառնում եք պահուստին: Սպասեք, մինչև այն ավարտվի:",
+        "import_under_way": "Ներմուծումն ընթացքի մեջ է: Սպասեք, մինչև այն ավարտվի:",
+        "request_under_way": "Bragnan-ը աշխատում է ձեզ համար: Սպասեք, մինչև այն ավարտվի, կամ կանգնեցրեք այն:",
+        "backup_under_way": "Պահուստն արդեն կատարվում է:",
+        "too_many_backups": "Դուք արդեն ունեք առավելագույն թվով պահուստներ: Նախ ջնջեք մեկը:",
+        "backup_in_use": "Այս պահուստն այժմ օգտագործվում է:",
+        "backup_not_ready": "Այս պահուստը դեռ պատրաստ չէ:",
+        "damaged_backup": "Այս պահուստը վնասված է. այն չի կարող վերականգնվել:",
+        "backup_too_new": "Այս պահուստը կատարվել է Bragnan-ի ավելի ուշ տարբերակով: Նախ թարմացրեք Bragnan-ը:"
+      }
     }
   },
   "ka": {
@@ -12364,7 +14254,9 @@
         "running": "იმპორტირება",
         "done": "იმპორტირებულია",
         "failed": "შეჩერებულია",
-        "cancelled": "გაუქმებულია"
+        "cancelled": "გაუქმებულია",
+        "undoing": "უქმდება",
+        "undone": "გაუქმებულია"
       },
       "cards": {
         "names": {
@@ -12421,6 +14313,23 @@
         },
         "missingHint": "ის ჯერ კიდევ არქივშია: „არ არის იმპორტირებული“ გვიჩვენებს, რა და რატომ."
       },
+      "undo": {
+        "button": "ამ იმპორტის გაუქმება",
+        "title": "გააუქმოთ იმპორტი {platform}-დან?",
+        "message": "ყველაფერი, რაც მან მოიტანა, ქრება: საუბრები, მეხსიერება და რაც Bragnan-მა მისგან ისწავლა, ავტომატიზაციები, ამოცანები, უნარები, პაროლები და გასაღებები. მისი ფაილები გადადის ნაგავში. რაც გქონდათ ადრე, და რაც მას შემდეგ გააკეთეთ, რჩება. ჯერ იქმნება იმის სარეზერვო ასლი, რაც ახლა გაქვთ, და ორიგინალური არქივი რჩება.",
+        "confirm": "იმპორტის გაუქმება",
+        "running": "იმპორტის გაუქმება {platform}-დან",
+        "steps": {
+          "backup": "იმის სარეზერვო ასლი, რაც ახლა გაქვთ",
+          "undo": "იმის მოშორება, რაც იმპორტმა მოიტანა"
+        },
+        "closable": "შეგიძლიათ დატოვოთ ეს გვერდი: ის თავისით გრძელდება.",
+        "done": "იმპორტი {platform}-დან გაუქმდა",
+        "doneHint": "რაც მან მოიტანა, აღარ არის Bragnan-ში. მისი ფაილები ნაგავშია, ხოლო უშუალოდ მანამდე შექმნილი სარეზერვო ასლი არის განყოფილებაში „სარეზერვო ასლები“.",
+        "again": "ხელახლა იმპორტი",
+        "backups": "სარეზერვო ასლების ნახვა",
+        "failed": "იმპორტის გაუქმება ვერ მოხერხდა. არაფერი მოშორებულა: სცადეთ თავიდან."
+      },
       "preview": {
         "title": "იმპორტამდე {platform}-დან",
         "intro": "ჯერ არაფერია იმპორტირებული. შეამოწმეთ რა სად მიდის, შემდეგ იმპორტი გააკეთეთ.",
@@ -12472,6 +14381,7 @@
         "title": "იმპორტი {platform}-დან",
         "titleFailed": "იმპორტი {platform}-დან შეჩერდა",
         "names": {
+          "backup": "იმის სარეზერვო ასლი, რაც ახლა გაქვთ",
           "memory": "ინსტრუქციები და მეხსიერება",
           "skills": "უნარები",
           "secrets": "პაროლები და გასაღებები",
@@ -12499,6 +14409,91 @@
       "composerTitle": "თქვენი ჯერი",
       "inboxTitle": "როცა მას სჭირდებით",
       "inbox": "ნებისმიერი მგრძნობიარე რამის წინ, Bragnan ჯერ იკითხავს. მისი კითხვები და სიახლეები აქ მოდის."
+    },
+    "backups": {
+      "title": "თქვენი სარეზერვო ასლები",
+      "intro": "ყველაფერი, რაც გაქვთ Bragnan-ში ერთ მომენტში, დაშიფრულად ინახება ამ სერვერზე. შეგიძლიათ დაუბრუნდეთ ნებისმიერ ასლს.",
+      "byItself": "ასევე, ერთი ავტომატურად იქმნება იმპორტის წინ, იმპორტის გაუქმებამდე და სხვა ასლზე დაბრუნებამდე. აქედან ბოლო 5 ინახება.",
+      "now": "სარეზერვო ასლის შექმნა ახლა",
+      "full": "თქვენ ინახავთ 10 სარეზერვო ასლს, რომელიც თქვენ მოითხოვეთ, რაც მაქსიმუმია. წაშალეთ ერთი, რომ შექმნათ მეორე.",
+      "empty": "ჯერ არ არის სარეზერვო ასლი. შექმენით პირველი ახლა: ამას რამდენიმე წამი სჭირდება და ამასობაში არაფერი შეჩერდება.",
+      "making": "მზადდება…",
+      "failed": "ეს სარეზერვო ასლი ვერ შეიქმნა. სხვა არაფერი შეცვლილა.",
+      "reasons": {
+        "asked": "თქვენ მიერ მოთხოვნილი",
+        "before_import": "იმპორტამდე",
+        "before_undo": "იმპორტის გაუქმებამდე",
+        "before_restore": "დაბრუნებამდე"
+      },
+      "counts": {
+        "conversations": "{count, plural, one {# საუბარი} other {# საუბრები}}",
+        "memory": "{count, plural, one {# მოგონება} other {# მოგონება}}",
+        "documents": "{count, plural, one {# დოკუმენტი მეხსიერებაში} other {# დოკუმენტი მეხსიერებაში}}",
+        "people": "{count, plural, one {# ადამიანი} other {# ადამიანი}}",
+        "files": "{count, plural, one {# ფაილი} other {# ფაილი}}",
+        "tasks": "{count, plural, one {# დავალება} other {# დავალება}}",
+        "automations": "{count, plural, one {# ავტომატიზაცია} other {# ავტომატიზაცია}}",
+        "vault": "{count, plural, one {# ელემენტი საცავში} other {# ელემენტი საცავში}}",
+        "skills": "{count, plural, one {# უნარი} other {# უნარი}}",
+        "events": "{count, plural, one {# მოვლენა} other {# მოვლენა}}",
+        "apps": "{count, plural, one {# აპლიკაცია} other {# აპლიკაცია}}"
+      },
+      "nothing": "ჯერ არაფერი",
+      "size": "{size} სერვერზე",
+      "held": "მას შემდეგ წაშლილი ფაილებიდან {size} ინახება ამ ასლისთვის",
+      "restore": "აღდგენა",
+      "delete": "ამ სარეზერვო ასლის წაშლა",
+      "deleteConfirm": "წაიშალოს {date}-ის სარეზერვო ასლი? რაც ახლა გაქვთ, არ იცვლება, მაგრამ იმ მომენტში ვეღარ დაბრუნდებით.",
+      "ask": {
+        "title": "დავბრუნდეთ თარიღზე {date}?",
+        "intro": "ყველაფერი, რაც გაქვთ Bragnan-ში, კვლავ ისე გახდება, როგორც მაშინ იყო.",
+        "back": "რაც მას შემდეგ წაშალეთ, ბრუნდება.",
+        "changed": "რაც მას შემდეგ შეიცვალა, კვლავ ისეა, როგორც იყო.",
+        "removed": "რაც მას შემდეგ დაამატეთ, ქრება.",
+        "safe": "ჯერ იქმნება იმის სარეზერვო ასლი, რაც ახლა გაქვთ. მასთან დასაბრუნებლად აღადგინეთ ეს ასლი.",
+        "wait": "სანამ არ დასრულდება, Bragnan არ იღებს ახალ მოთხოვნას. ეს გრძელდება რამდენიმე წამიდან რამდენიმე წუთამდე.",
+        "password": "თქვენი პაროლი",
+        "passwordWhy": "ეს ცვლის ყველაფერს, რაც გაქვთ Bragnan-ში.",
+        "signInAgain": "ჯერ გამოდით და შედით ისევ: ეს ცვლის ყველაფერს, რაც გაქვთ Bragnan-ში.",
+        "confirm": "დაბრუნება"
+      },
+      "going": {
+        "title": "დაბრუნება თარიღზე {date}",
+        "titleDone": "თქვენ დაბრუნდით თარიღზე {date}",
+        "titleFailed": "თარიღზე {date} დაბრუნება ვერ მოხერხდა",
+        "saving": "იმის სარეზერვო ასლი, რაც ახლა გაქვთ",
+        "running": "ყველაფერი ბრუნდება თავის ადგილზე",
+        "closable": "შეგიძლიათ დახუროთ ეს ფანჯარა ან დატოვოთ გვერდი: ის თავისით გრძელდება.",
+        "nothingChanged": "არაფერი შეცვლილა: გაქვთ ის, რაც ადრე გქონდათ.",
+        "same": "იმ სარეზერვო ასლის შემდეგ არაფერი შეცვლილა.",
+        "back": "{count, plural, one {დაბრუნდა # ელემენტი} other {დაბრუნდა # ელემენტი}}",
+        "changed": "{count, plural, one {# ელემენტი ისევ ისეთია, როგორიც იყო} other {# ელემენტი ისევ ისეთია, როგორიც იყო}}",
+        "removed": "{count, plural, one {გაქრა მას შემდეგ დამატებული # ელემენტი} other {გაქრა მას შემდეგ დამატებული # ელემენტი}}",
+        "comeBack": "იქ დასაბრუნებლად, სადაც იყავით, აღადგინეთ სარეზერვო ასლი „{reason}“, რომელიც შეიქმნა {time}.",
+        "show": "ნახვა"
+      },
+      "left": {
+        "title": "რა არ არის მასში",
+        "intro": "დაბრუნება ამას ისე ტოვებს, როგორც ახლაა:",
+        "account": "თქვენი ანგარიში: პაროლი, შესვლები და მოწყობილობები.",
+        "rights": "რას აზიარებთ და რა დაუშვით: ის, რაც მას შემდეგ გააუქმეთ, თავისით არ ბრუნდება.",
+        "connections": "კავშირები სხვა სერვისებთან: ფოსტა, ჩატ აპლიკაციები, GitHub, ღრუბლოვანი საცავები, კალენდრები. რაც იქ არის, იქ რჩება.",
+        "money": "რაც დაიხარჯა.",
+        "private": "პირადი მოთხოვნები.",
+        "outside": "რობოტები, გაწვრთნილი მოდელები და სახელოსნოები."
+      },
+      "why": {
+        "incorrect": "ეს პაროლი არასწორია.",
+        "going_back": "თქვენ ბრუნდებით სარეზერვო ასლზე. დაელოდეთ მის დასრულებას.",
+        "import_under_way": "იმპორტი მიმდინარეობს. დაელოდეთ მის დასრულებას.",
+        "request_under_way": "Bragnan მუშაობს თქვენთვის. დაელოდეთ მის დასრულებას, ან შეაჩერეთ.",
+        "backup_under_way": "სარეზერვო ასლი უკვე მზადდება.",
+        "too_many_backups": "თქვენ უკვე გაქვთ სარეზერვო ასლების მაქსიმალური რაოდენობა. ჯერ წაშალეთ ერთი.",
+        "backup_in_use": "ეს სარეზერვო ასლი ახლა გამოიყენება.",
+        "backup_not_ready": "ეს სარეზერვო ასლი ჯერ მზად არ არის.",
+        "damaged_backup": "ეს სარეზერვო ასლი დაზიანებულია: მისი აღდგენა შეუძლებელია.",
+        "backup_too_new": "ეს სარეზერვო ასლი შექმნილია Bragnan-ის უფრო ახალი ვერსიით. ჯერ განაახლეთ Bragnan."
+      }
     }
   },
   "tr": {
@@ -13022,7 +15017,9 @@
         "running": "İçe aktarılıyor",
         "done": "İçe aktarıldı",
         "failed": "Durduruldu",
-        "cancelled": "İptal edildi"
+        "cancelled": "İptal edildi",
+        "undoing": "Geri alınıyor",
+        "undone": "Geri alındı"
       },
       "cards": {
         "names": {
@@ -13079,6 +15076,23 @@
         },
         "missingHint": "Arşivde hâlâ var: “İçe aktarılmadı” neyin ve neden eksik olduğunu gösterir."
       },
+      "undo": {
+        "button": "Bu içe aktarmayı geri alın",
+        "title": "{platform} kaynağından içe aktarma geri alınsın mı?",
+        "message": "Getirdiği her şey gider: konuşmalar, bellek ve Bragnan'ın ondan öğrendikleri, otomasyonlar, görevler, beceriler, parolalar ve anahtarlar. Dosyaları çöp kutusuna gider. Daha önce sahip olduklarınız ve o zamandan beri yaptıklarınız kalır. Şu an sahip olduklarınız önce yedeklenir ve orijinal arşiv kalır.",
+        "confirm": "İçe aktarmayı geri alın",
+        "running": "{platform} kaynağından içe aktarma geri alınıyor",
+        "steps": {
+          "backup": "Şu an sahip olduklarınızın yedeği",
+          "undo": "İçe aktarmanın getirdikleri geri alınıyor"
+        },
+        "closable": "Bu sayfadan ayrılabilirsiniz: kendi kendine devam eder.",
+        "done": "{platform} kaynağından içe aktarma geri alındı",
+        "doneHint": "Getirdikleri artık Bragnan'da değil. Dosyaları çöp kutusunda ve hemen önce alınan yedek Yedekler bölümünde.",
+        "again": "Tekrar içe aktarın",
+        "backups": "Yedekleri görün",
+        "failed": "İçe aktarma geri alınamadı. Hiçbir şey geri alınmadı: tekrar deneyin."
+      },
       "preview": {
         "title": "{platform}'dan içe aktarmadan önce",
         "intro": "Henüz hiçbir şey içe aktarılmadı. Neyin nereye gittiğini kontrol edin, ardından içe aktarın.",
@@ -13130,6 +15144,7 @@
         "title": "{platform} içe aktarılıyor",
         "titleFailed": "{platform} içe aktarımı durdu",
         "names": {
+          "backup": "Şu an sahip olduklarınızın yedeği",
           "memory": "Talimatlar ve bellek",
           "skills": "Beceriler",
           "secrets": "Parolalar ve anahtarlar",
@@ -13157,6 +15172,91 @@
       "composerTitle": "Sıra sizde",
       "inboxTitle": "Size ihtiyacı olduğunda",
       "inbox": "Hassas bir şeyden önce Bragnan önce sorar. Soruları ve haberleri buraya gelir."
+    },
+    "backups": {
+      "title": "Yedekleriniz",
+      "intro": "Bragnan'da belirli bir anda sahip olduğunuz her şey, bu sunucuda şifreli olarak saklanır. Yedeklerden herhangi birine geri dönebilirsiniz.",
+      "byItself": "Bir içe aktarmadan hemen önce, bir içe aktarma geri alınmadan önce ve başka bir yedeğe geri dönmeden önce kendiliğinden de bir yedek alınır. Bunlardan son 5 tanesi tutulur.",
+      "now": "Şimdi yedekleyin",
+      "full": "İstediğiniz 10 yedeği saklıyorsunuz, bu en yüksek sayı. Yenisini almak için birini silin.",
+      "empty": "Henüz yedek yok. Şimdi ilkini alın: birkaç saniye sürer ve bu sırada hiçbir şey durmaz.",
+      "making": "Oluşturuluyor…",
+      "failed": "Bu yedek alınamadı. Başka bir şey değişmedi.",
+      "reasons": {
+        "asked": "Sizin tarafınızdan istendi",
+        "before_import": "Bir içe aktarmadan önce",
+        "before_undo": "Bir içe aktarma geri alınmadan önce",
+        "before_restore": "Geri dönmeden önce"
+      },
+      "counts": {
+        "conversations": "{count, plural, one {# sohbet} other {# sohbet}}",
+        "memory": "{count, plural, one {# anı} other {# anı}}",
+        "documents": "{count, plural, one {Bellekte # belge} other {Bellekte # belge}}",
+        "people": "{count, plural, one {# kişi} other {# kişi}}",
+        "files": "{count, plural, one {# dosya} other {# dosya}}",
+        "tasks": "{count, plural, one {# görev} other {# görev}}",
+        "automations": "{count, plural, one {# otomasyon} other {# otomasyon}}",
+        "vault": "{count, plural, one {# kasadaki öğe} other {# kasadaki öğe}}",
+        "skills": "{count, plural, one {# beceri} other {# beceri}}",
+        "events": "{count, plural, one {# etkinlik} other {# etkinlik}}",
+        "apps": "{count, plural, one {# uygulama} other {# uygulama}}"
+      },
+      "nothing": "Henüz bir şey yok",
+      "size": "Sunucuda {size}",
+      "held": "O zamandan beri sildiğiniz {size} dosya bu yedek için saklanıyor",
+      "restore": "Geri yükle",
+      "delete": "Bu yedeği sil",
+      "deleteConfirm": "{date} tarihli yedek silinsin mi? Şu an sahip olduklarınız değişmez, ancak artık o ana geri dönemezsiniz.",
+      "ask": {
+        "title": "{date} tarihine geri dönülsün mü?",
+        "intro": "Bragnan'da sahip olduğunuz her şey, o zamanki haline geri döner.",
+        "back": "O zamandan beri sildiğiniz şeyler geri gelir.",
+        "changed": "O zamandan beri değişen şeyler yeniden eski haline döner.",
+        "removed": "O zamandan beri ekledikleriniz gider.",
+        "safe": "Şu an sahip olduklarınız önce yedeklenir. Onlara geri dönmek için bu yedeği geri yükleyin.",
+        "wait": "Bitene kadar Bragnan yeni istek almaz. Birkaç saniyeden birkaç dakikaya kadar sürer.",
+        "password": "Parolanız",
+        "passwordWhy": "Bu, Bragnan'da sahip olduğunuz her şeyin yerine geçer.",
+        "signInAgain": "Önce çıkış yapıp tekrar giriş yapın: bu, Bragnan'da sahip olduğunuz her şeyin yerine geçer.",
+        "confirm": "Geri dön"
+      },
+      "going": {
+        "title": "{date} tarihine geri dönülüyor",
+        "titleDone": "{date} tarihine geri döndünüz",
+        "titleFailed": "{date} tarihine geri dönme işlemi başarısız oldu",
+        "saving": "Şu an sahip olduklarınızın yedeği",
+        "running": "Her şey geri yükleniyor",
+        "closable": "Bu pencereyi kapatabilir veya sayfadan ayrılabilirsiniz: işlem kendi kendine devam eder.",
+        "nothingChanged": "Hiçbir şey değişmedi: daha önce neye sahipseniz ona sahipsiniz.",
+        "same": "Bu yedekten bu yana hiçbir şey değişmemişti.",
+        "back": "{count, plural, one {# şey geri geldi} other {# şey geri geldi}}",
+        "changed": "{count, plural, one {# şey eski haline döndü} other {# şey eski haline döndü}}",
+        "removed": "{count, plural, one {Eklenen # şey kayboldu} other {Eklenen # şey kayboldu}}",
+        "comeBack": "Önceki halinize dönmek için {time} alınan “{reason}” yedeğini geri yükleyin.",
+        "show": "Gör"
+      },
+      "left": {
+        "title": "İçinde olmayanlar",
+        "intro": "Geri dönme işlemi bunları olduğu gibi bırakır:",
+        "account": "Hesabınız: parola, oturum açma bilgileri ve cihazlar.",
+        "rights": "Paylaştıklarınız ve izin verdikleriniz: o zamandan beri geri aldığınız bir şey kendiliğinden geri gelmez.",
+        "connections": "Diğer hizmetlere bağlantılar: e-posta, sohbet uygulamaları, GitHub, çevrimiçi depolama alanları, takvimler. Orada olan orada kalır.",
+        "money": "Harcananlar.",
+        "private": "Özel istekler.",
+        "outside": "Robotlar, eğitilmiş modeller ve atölyeler."
+      },
+      "why": {
+        "incorrect": "Bu parola yanlış.",
+        "going_back": "Bir yedeğe geri dönüyorsunuz. Bitene kadar bekleyin.",
+        "import_under_way": "Bir içe aktarma devam ediyor. Bitene kadar bekleyin.",
+        "request_under_way": "Bragnan sizin için çalışıyor. Bitene kadar bekleyin veya durdurun.",
+        "backup_under_way": "Zaten bir yedekleme yapılıyor.",
+        "too_many_backups": "Zaten en fazla sayıda yedeğiniz var. Önce birini silin.",
+        "backup_in_use": "Bu yedek şu anda kullanılıyor.",
+        "backup_not_ready": "Bu yedek henüz hazır değil.",
+        "damaged_backup": "Bu yedek hasarlı: geri yüklenemiyor.",
+        "backup_too_new": "Bu yedek, Bragnan'ın daha yeni bir sürümü tarafından oluşturuldu. Önce Bragnan'ı güncelleyin."
+      }
     }
   },
   "ru": {
@@ -13680,7 +15780,9 @@
         "running": "Импортируется",
         "done": "Импортировано",
         "failed": "Остановлено",
-        "cancelled": "Отменено"
+        "cancelled": "Отменено",
+        "undoing": "Отменяется",
+        "undone": "Отменено"
       },
       "cards": {
         "names": {
@@ -13737,6 +15839,23 @@
         },
         "missingHint": "В архиве это всё ещё есть: «Не импортировано» показывает, что и почему."
       },
+      "undo": {
+        "button": "Отменить этот импорт",
+        "title": "Отменить импорт из {platform}?",
+        "message": "Всё, что было импортировано, будет удалено: разговоры, память и то, чему Bragnan научился, автоматизации, задачи, навыки, пароли и ключи. Файлы будут перемещены в корзину. То, что было у вас до импорта, а также то, что вы сделали после, останется. Текущее состояние будет сначала сохранено в резервной копии, а исходный архив останется.",
+        "confirm": "Отменить импорт",
+        "running": "Отмена импорта из {platform}",
+        "steps": {
+          "backup": "Резервная копия текущего состояния",
+          "undo": "Удаление импортированных данных"
+        },
+        "closable": "Вы можете покинуть эту страницу: процесс продолжится автоматически.",
+        "done": "Импорт из {platform} отменён",
+        "doneHint": "Импортированные данные больше не находятся в Bragnan. Их файлы в корзине, а резервная копия, созданная перед отменой, находится в разделе «Резервные копии».",
+        "again": "Импортировать снова",
+        "backups": "Посмотреть резервные копии",
+        "failed": "Не удалось отменить импорт. Никакие данные не были удалены: попробуйте снова."
+      },
       "preview": {
         "title": "Перед импортом из {platform}",
         "intro": "Пока ничего не импортировано. Проверьте, что куда попадает, затем импортируйте.",
@@ -13788,6 +15907,7 @@
         "title": "Импорт из {platform}",
         "titleFailed": "Импорт из {platform} остановился",
         "names": {
+          "backup": "Резервная копия текущего состояния",
           "memory": "Инструкции и память",
           "skills": "Навыки",
           "secrets": "Пароли и ключи",
@@ -13815,6 +15935,91 @@
       "composerTitle": "Ваша очередь",
       "inboxTitle": "Когда вы ему нужны",
       "inbox": "Прежде чем сделать что-то важное, Bragnan сначала спрашивает. Его вопросы и новости приходят сюда."
+    },
+    "backups": {
+      "title": "Ваши резервные копии",
+      "intro": "Всё, что у вас есть в Bragnan на определённый момент, хранится в зашифрованном виде на этом сервере. Вы можете вернуться к любой из копий.",
+      "byItself": "Одна также создаётся автоматически прямо перед импортом, перед отменой импорта и перед возвратом к другой. Последние 5 из них сохраняются.",
+      "now": "Создать резервную копию сейчас",
+      "full": "Вы храните максимум запрошенных вами резервных копий: 10. Удалите одну, чтобы создать другую.",
+      "empty": "Пока нет резервных копий. Создайте первую сейчас: это займёт несколько секунд, и ничего при этом не останавливается.",
+      "making": "Создаётся…",
+      "failed": "Не удалось создать эту резервную копию. Ничего другого не изменилось.",
+      "reasons": {
+        "asked": "Запрошено вами",
+        "before_import": "Перед импортом",
+        "before_undo": "Перед отменой импорта",
+        "before_restore": "Перед возвратом"
+      },
+      "counts": {
+        "conversations": "{count, plural, one {# беседа} few {# беседы} many {# бесед} other {# бесед}}",
+        "memory": "{count, plural, one {# воспоминание} few {# воспоминания} many {# воспоминаний} other {# воспоминаний}}",
+        "documents": "{count, plural, one {# документ в памяти} few {# документа в памяти} many {# документов в памяти} other {# документов в памяти}}",
+        "people": "{count, plural, one {# человек} few {# человека} many {# человек} other {# человек}}",
+        "files": "{count, plural, one {# файл} few {# файла} many {# файлов} other {# файлов}}",
+        "tasks": "{count, plural, one {# задача} few {# задачи} many {# задач} other {# задач}}",
+        "automations": "{count, plural, one {# автоматизация} few {# автоматизации} many {# автоматизаций} other {# автоматизаций}}",
+        "vault": "{count, plural, one {# элемент в хранилище} few {# элемента в хранилище} many {# элементов в хранилище} other {# элементов в хранилище}}",
+        "skills": "{count, plural, one {# навык} few {# навыка} many {# навыков} other {# навыков}}",
+        "events": "{count, plural, one {# событие} few {# события} many {# событий} other {# событий}}",
+        "apps": "{count, plural, one {# приложение} few {# приложения} many {# приложений} other {# приложений}}"
+      },
+      "nothing": "Пока ничего",
+      "size": "{size} на сервере",
+      "held": "{size} удалённых вами с тех пор файлов хранятся для неё",
+      "restore": "Восстановить",
+      "delete": "Удалить эту резервную копию",
+      "deleteConfirm": "Удалить резервную копию от {date}? То, что у вас есть сейчас, не изменится, но вы больше не сможете вернуться к этому моменту.",
+      "ask": {
+        "title": "Вернуться к {date}?",
+        "intro": "Всё, что у вас есть в Bragnan, снова станет таким, каким было тогда.",
+        "back": "То, что вы удалили с тех пор, вернётся.",
+        "changed": "То, что изменилось с тех пор, снова станет таким, каким было.",
+        "removed": "То, что вы добавили с тех пор, исчезнет.",
+        "safe": "То, что у вас есть сейчас, сначала сохраняется в резервную копию. Чтобы вернуться к этому, восстановите эту резервную копию.",
+        "wait": "Пока это не закончится, Bragnan не принимает новые запросы. Это занимает от нескольких секунд до нескольких минут.",
+        "password": "Ваш пароль",
+        "passwordWhy": "Это заменяет всё, что у вас есть в Bragnan.",
+        "signInAgain": "Сначала выйдите и войдите снова: это заменяет всё, что у вас есть в Bragnan.",
+        "confirm": "Вернуться"
+      },
+      "going": {
+        "title": "Возврат к {date}",
+        "titleDone": "Вы вернулись к {date}",
+        "titleFailed": "Возврат к {date} не удался",
+        "saving": "Резервная копия того, что у вас есть сейчас",
+        "running": "Возвращаем всё на место",
+        "closable": "Вы можете закрыть это окно или покинуть страницу: процесс продолжится сам.",
+        "nothingChanged": "Ничего не изменилось: у вас то, что было раньше.",
+        "same": "С момента той резервной копии ничего не изменилось.",
+        "back": "{count, plural, one {# элемент вернулся} few {# элемента вернулись} many {# элементов вернулись} other {# элемента вернулись}}",
+        "changed": "{count, plural, one {# элемент снова такой, каким был} few {# элемента снова такие, какими были} many {# элементов снова такие, какими были} other {# элемента снова такие, какими были}}",
+        "removed": "{count, plural, one {# добавленный с тех пор элемент исчез} few {# добавленных с тех пор элемента исчезли} many {# добавленных с тех пор элементов исчезли} other {# добавленных с тех пор элемента исчезли}}",
+        "comeBack": "Чтобы вернуться туда, где вы были, восстановите резервную копию «{reason}», созданную {time}.",
+        "show": "Посмотреть"
+      },
+      "left": {
+        "title": "Что в неё не входит",
+        "intro": "Возврат оставляет это таким, как сейчас:",
+        "account": "Ваша учётная запись: пароль, входы и устройства.",
+        "rights": "То, чем вы делитесь, и то, что разрешили: то, что вы отозвали с тех пор, не возвращается само по себе.",
+        "connections": "Подключения к другим сервисам: почта, чаты, GitHub, облачные хранилища, календари. То, что там, остаётся там.",
+        "money": "Потраченные средства.",
+        "private": "Приватные запросы.",
+        "outside": "Роботы, обученные модели и мастерские."
+      },
+      "why": {
+        "incorrect": "Этот пароль неверен.",
+        "going_back": "Выполняется восстановление из резервной копии. Дождитесь завершения.",
+        "import_under_way": "Выполняется импорт. Дождитесь его завершения.",
+        "request_under_way": "Bragnan работает для вас. Дождитесь завершения или остановите процесс.",
+        "backup_under_way": "Резервная копия уже создаётся.",
+        "too_many_backups": "У вас максимально возможное количество резервных копий. Сначала удалите одну.",
+        "backup_in_use": "Эта резервная копия используется в данный момент.",
+        "backup_not_ready": "Эта резервная копия ещё не готова.",
+        "damaged_backup": "Эта резервная копия повреждена: её невозможно восстановить.",
+        "backup_too_new": "Эта резервная копия создана более новой версией Bragnan. Сначала обновите Bragnan."
+      }
     }
   },
   "uk": {
@@ -14338,7 +16543,9 @@
         "running": "Імпортується",
         "done": "Імпортовано",
         "failed": "Зупинено",
-        "cancelled": "Скасовано"
+        "cancelled": "Скасовано",
+        "undoing": "Скасовується",
+        "undone": "Скасовано"
       },
       "cards": {
         "names": {
@@ -14395,6 +16602,23 @@
         },
         "missingHint": "В архіві це все ще є: «Не імпортовано» каже, що й чому."
       },
+      "undo": {
+        "button": "Скасувати цей імпорт",
+        "title": "Скасувати імпорт з {platform}?",
+        "message": "Все, що він приніс, зникає: розмови, пам'ять і те, чого Bragnan навчився з цього, автоматизації, завдання, навички, паролі та ключі. Його файли потрапляють у кошик. Те, що у вас було раніше, і те, що ви зробили з того часу, залишається. Те, що у вас зараз, спочатку зберігається в резервній копії, а оригінальний архів залишається.",
+        "confirm": "Скасувати імпорт",
+        "running": "Скасування імпорту з {platform}",
+        "steps": {
+          "backup": "Резервна копія того, що у вас зараз",
+          "undo": "Прибирання того, що приніс імпорт"
+        },
+        "closable": "Ви можете залишити цю сторінку: усе продовжиться саме.",
+        "done": "Імпорт з {platform} було скасовано",
+        "doneHint": "Те, що він приніс, більше не в Bragnan. Його файли в кошику, а резервна копія, зроблена безпосередньо перед цим, знаходиться в розділі «Резервні копії».",
+        "again": "Імпортувати знову",
+        "backups": "Переглянути резервні копії",
+        "failed": "Не вдалося скасувати імпорт. Нічого не було прибрано: спробуйте ще раз."
+      },
       "preview": {
         "title": "Перед імпортом з {platform}",
         "intro": "Поки що нічого не імпортовано. Перевірте, що куди йде, а потім імпортуйте.",
@@ -14446,6 +16670,7 @@
         "title": "Імпорт з {platform}",
         "titleFailed": "Імпорт з {platform} зупинено",
         "names": {
+          "backup": "Резервна копія того, що у вас зараз",
           "memory": "Інструкції та пам'ять",
           "skills": "Навички",
           "secrets": "Паролі та ключі",
@@ -14473,6 +16698,91 @@
       "composerTitle": "Ваша черга",
       "inboxTitle": "Коли ви йому потрібні",
       "inbox": "Перш ніж робити щось чутливе, Bragnan спочатку запитує. Його запитання та новини надходять сюди."
+    },
+    "backups": {
+      "title": "Ваші резервні копії",
+      "intro": "Все, що ви маєте у Bragnan на певний момент, зберігається зашифрованим на цьому сервері. Ви можете повернутися до будь-якої з копій.",
+      "byItself": "Одна також створюється автоматично безпосередньо перед імпортом, перед скасуванням імпорту та перед поверненням до іншої копії. Зберігаються останні 5 з них.",
+      "now": "Створити резервну копію зараз",
+      "full": "Ви зберігаєте максимум резервних копій, про які просили: 10. Видаліть одну, щоб створити іншу.",
+      "empty": "Ще немає резервних копій. Створіть першу зараз: це триває кілька секунд, і нічого не зупиняється тим часом.",
+      "making": "Створюється…",
+      "failed": "Цю резервну копію не вдалося створити. Нічого іншого не змінилося.",
+      "reasons": {
+        "asked": "Створена на ваше прохання",
+        "before_import": "Перед імпортом",
+        "before_undo": "Перед скасуванням імпорту",
+        "before_restore": "Перед поверненням"
+      },
+      "counts": {
+        "conversations": "{count, plural, one {# розмова} few {# розмови} many {# розмов} other {# розмов}}",
+        "memory": "{count, plural, one {# спогад} few {# спогади} many {# спогадів} other {# спогаду}}",
+        "documents": "{count, plural, one {# документ у пам'яті} few {# документи у пам'яті} many {# документів у пам'яті} other {# документа у пам'яті}}",
+        "people": "{count, plural, one {# людина} few {# люди} many {# людей} other {# людей}}",
+        "files": "{count, plural, one {# файл} few {# файли} many {# файлів} other {# файлів}}",
+        "tasks": "{count, plural, one {# завдання} few {# завдання} many {# завдань} other {# завдань}}",
+        "automations": "{count, plural, one {# автоматизація} few {# автоматизації} many {# автоматизацій} other {# автоматизацій}}",
+        "vault": "{count, plural, one {# елемент у сховищі} few {# елементи у сховищі} many {# елементів у сховищі} other {# елементів у сховищі}}",
+        "skills": "{count, plural, one {# навичка} few {# навички} many {# навичок} other {# навичок}}",
+        "events": "{count, plural, one {# подія} few {# події} many {# подій} other {# подій}}",
+        "apps": "{count, plural, one {# застосунок} few {# застосунки} many {# застосунків} other {# застосунків}}"
+      },
+      "nothing": "Поки нічого",
+      "size": "{size} на сервері",
+      "held": "{size} файлів, які ви видалили з того часу, зберігаються для неї",
+      "restore": "Відновити",
+      "delete": "Видалити цю резервну копію",
+      "deleteConfirm": "Видалити резервну копію від {date}? Те, що ви маєте зараз, не зміниться, але ви більше не зможете повернутися до того моменту.",
+      "ask": {
+        "title": "Повернутися до {date}?",
+        "intro": "Все, що ви маєте в Bragnan, знову стає таким, яким було тоді.",
+        "back": "Те, що ви видалили з того часу, повертається.",
+        "changed": "Те, що змінилося з того часу, знову стає таким, як було.",
+        "removed": "Те, що ви додали після цього, зникне.",
+        "safe": "Те, що у вас є зараз, спочатку зберігається в резервній копії. Щоб повернутися до цього, відновіть цю резервну копію.",
+        "wait": "Поки це не закінчиться, Bragnan не приймає нових запитів. Це триває від кількох секунд до кількох хвилин.",
+        "password": "Ваш пароль",
+        "passwordWhy": "Це замінює все, що у вас є в Bragnan.",
+        "signInAgain": "Спочатку вийдіть і увійдіть знову: це замінює все, що у вас є в Bragnan.",
+        "confirm": "Повернутися"
+      },
+      "going": {
+        "title": "Повернення до {date}",
+        "titleDone": "Ви повернулися до {date}",
+        "titleFailed": "Не вдалося повернутися до {date}",
+        "saving": "Резервна копія того, що у вас є зараз",
+        "running": "Повертаємо все на місце",
+        "closable": "Ви можете закрити це вікно або залишити сторінку: усе продовжиться саме.",
+        "nothingChanged": "Нічого не змінилося: у вас те, що було раніше.",
+        "same": "Нічого не змінилося з моменту тієї резервної копії.",
+        "back": "{count, plural, one {# елемент повернувся} few {# елементи повернулися} many {# елементів повернулося} other {# елемента повернулося}}",
+        "changed": "{count, plural, one {# елемент знову такий, як був} few {# елементи знову такі, як були} many {# елементів знову такі, як були} other {# елемента знову такі, як були}}",
+        "removed": "{count, plural, one {# доданий з того часу елемент зник} few {# додані з того часу елементи зникли} many {# доданих з того часу елементів зникло} other {# доданого з того часу елемента зникло}}",
+        "comeBack": "Щоб повернутися туди, де ви були, відновіть резервну копію «{reason}», створену {time}.",
+        "show": "Переглянути"
+      },
+      "left": {
+        "title": "Чого в ній немає",
+        "intro": "Повернення залишає це таким, як зараз:",
+        "account": "Ваш обліковий запис: пароль, входи та пристрої.",
+        "rights": "Те, чим ви ділитеся, і те, що ви дозволили: те, що ви відкликали після цього, не повернеться самостійно.",
+        "connections": "Підключення до інших сервісів: пошта, чати, GitHub, хмарні сховища, календарі. Те, що там є, залишається там.",
+        "money": "Витрачені кошти.",
+        "private": "Приватні запити.",
+        "outside": "Роботи, навчені моделі та майстерні."
+      },
+      "why": {
+        "incorrect": "Цей пароль неправильний.",
+        "going_back": "Ви повертаєтеся до резервної копії. Зачекайте, поки це завершиться.",
+        "import_under_way": "Імпорт триває. Зачекайте, поки він завершиться.",
+        "request_under_way": "Bragnan працює для вас. Зачекайте, поки він завершиться, або зупиніть його.",
+        "backup_under_way": "Резервна копія вже створюється.",
+        "too_many_backups": "У вас уже максимальна кількість резервних копій. Спочатку видаліть одну.",
+        "backup_in_use": "Ця резервна копія зараз використовується.",
+        "backup_not_ready": "Ця резервна копія ще не готова.",
+        "damaged_backup": "Ця резервна копія пошкоджена: її неможливо відновити.",
+        "backup_too_new": "Ця резервна копія була створена новішою версією Bragnan. Спочатку оновіть Bragnan."
+      }
     }
   }
 }

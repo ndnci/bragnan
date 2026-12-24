@@ -121,6 +121,10 @@
   background: var(--surface);
   border-color: var(--line);
 }
+/* On a phone, a long title takes two lines. */
+.mantine-Modal-title {
+  line-height: 1.35;
+}
 
 @theme inline {
   --color-bg: var(--bg);

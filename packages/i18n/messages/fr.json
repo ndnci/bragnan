@@ -315,6 +315,7 @@
       "connections": "Comptes connectés",
       "voice": "Voix",
       "import": "Importer",
+      "backups": "Sauvegardes",
       "providers": "Modèles partagés",
       "limits": "Limites et prix",
       "voices": "Modèles vocaux",
@@ -1538,7 +1539,25 @@
       "no_known_column": "Ce tableau n’a aucune des colonnes que le modèle connaît.",
       "not_set_up": "Ce service n’est pas configuré sur ce serveur.",
       "too_few": "Il n’y en a pas encore assez.",
-      "no_room": "Ce serveur n’a plus assez de place pour cette archive. Libérez de l’espace, puis réessayez."
+      "no_room": "Ce serveur n’a plus assez de place pour cette archive. Libérez de l’espace, puis réessayez.",
+      "remembers_nothing": "« Ne rien retenir pour l'instant » est activé dans Mémoire. Désactivez-le pour importer.",
+      "upload_again": "L’archive de cette importation n’est plus là. Envoyez-la de nouveau.",
+      "import_not_waiting": "Cette importation n’attend plus votre réponse.",
+      "archive_needed": "Cette importation a toujours besoin de son archive.",
+      "nothing_to_undo": "Cette importation n’a rien apporté qui puisse être retiré.",
+      "import_under_way": "Une importation est en cours. Attendez qu’elle se termine.",
+      "request_under_way": "Bragnan travaille pour vous. Attendez qu’il termine, ou arrêtez-le.",
+      "going_back": "Vous revenez à une sauvegarde. Attendez que cela se termine.",
+      "backup_under_way": "Une sauvegarde est déjà en cours.",
+      "too_many_backups": "Vous conservez autant de sauvegardes que possible. Supprimez-en d’abord une.",
+      "backup_in_use": "Cette sauvegarde est utilisée actuellement.",
+      "backup_not_ready": "Cette sauvegarde n’est pas encore prête.",
+      "backup_gone": "Le fichier de cette sauvegarde n’est plus sur le serveur.",
+      "backup_too_new": "Cette sauvegarde a été faite par une version ultérieure de Bragnan. Mettez d’abord Bragnan à jour.",
+      "damaged_backup": "Cette sauvegarde est endommagée : elle ne peut pas être restaurée.",
+      "backup_encrypted": "Cette sauvegarde est chiffrée, et ce qui l’ouvre n’est pas sur ce serveur. Restaurez-la depuis le serveur.",
+      "backup_no_checksum": "Cette sauvegarde n’a pas de somme de contrôle, donc rien ne dit qu’elle est intacte. Restaurez-la depuis le serveur.",
+      "backup_no_room": "Le disque a trop peu d’espace libre pour restaurer cette sauvegarde en toute sécurité."
     },
     "payload_too_large": "C’est plus volumineux que la limite autorisée.",
     "demo": "Pas disponible dans la démo : sur votre propre Bragnan, ça marche."
@@ -7406,7 +7425,9 @@
       "running": "Import en cours",
       "done": "Importé",
       "failed": "Interrompu",
-      "cancelled": "Annulé"
+      "cancelled": "Annulé",
+      "undoing": "En cours d’annulation",
+      "undone": "Annulé"
     },
     "layers": {
       "profile": "À propos de vous",
@@ -7681,7 +7702,9 @@
       "running": "Ce que vous avez choisi est en cours d’import. Vous pouvez quitter cette page.",
       "done": "Tout ce que vous avez choisi est maintenant dans Bragnan.",
       "failed": "L’import s’est arrêté avant la fin. Ce qui a déjà été importé reste.",
-      "cancelled": "Cet import a été annulé : il n’apportera plus rien."
+      "cancelled": "Cet import a été annulé : il n’apportera plus rien.",
+      "undoing": "Ce qu’elle a apporté est en train d’être retiré. Vous pouvez quitter cette page.",
+      "undone": "Ce qu’elle avait apporté a été retiré. L’archive originale reste, pour l’importer à nouveau."
     },
     "platformInfo": "L’assistant depuis lequel cette conversation a été importée.",
     "cards": {
@@ -7730,6 +7753,7 @@
       "titleFailed": "L’import depuis {platform} s’est arrêté",
       "titleDone": "Importé depuis {platform}",
       "names": {
+        "backup": "Sauvegarde de ce que vous avez maintenant",
         "memory": "Instructions et mémoire",
         "skills": "Skills",
         "secrets": "Mots de passe et clés",
@@ -7746,7 +7770,8 @@
       "failed": "Ce qui a déjà été importé est là, et l’archive est conservée. Réessayez : l’import reprend là où il s’est arrêté, et rien n’est ajouté deux fois.",
       "progress": "Progression de l’import",
       "show": "Voir les étapes",
-      "see": "Voir le résultat"
+      "see": "Voir le résultat",
+      "backupHint": "Tout ce que vous avez dans Bragnan, afin que vous puissiez y revenir."
     },
     "check": {
       "whole": "Tout ce que contient l’archive est là",
@@ -7767,6 +7792,23 @@
       "hint": "Conservée chiffrée, pour vous uniquement. Supprimez-la quand vous avez vérifié que rien ne manque.",
       "download": "Télécharger",
       "confirm": "Supprimer l’archive d’origine ? Ce qui a été importé reste, mais ce qui ne l’a pas été ne pourra plus en être tiré."
+    },
+    "undo": {
+      "button": "Annuler cette importation",
+      "title": "Annuler l’importation depuis {platform} ?",
+      "message": "Tout ce qu’elle a apporté disparaît : conversations, mémoire et ce que Bragnan en a appris, automatisations, tâches, skills, mots de passe et clés. Ses fichiers vont à la corbeille. Ce que vous aviez avant, et ce que vous avez fait depuis, reste. Ce que vous avez maintenant est d’abord sauvegardé, et l’archive originale reste.",
+      "confirm": "Annuler l’importation",
+      "running": "Annulation de l’importation depuis {platform}",
+      "steps": {
+        "backup": "Sauvegarde de ce que vous avez maintenant",
+        "undo": "Retrait de ce que l’importation a apporté"
+      },
+      "closable": "Vous pouvez quitter cette page : cela continue tout seul.",
+      "done": "L’importation depuis {platform} a été annulée",
+      "doneHint": "Ce qu’elle avait apporté n’est plus dans Bragnan. Ses fichiers sont dans la corbeille, et la sauvegarde faite juste avant est dans Sauvegardes.",
+      "again": "Importer à nouveau",
+      "backups": "Voir les sauvegardes",
+      "failed": "L’importation n’a pas pu être annulée. Rien n’a été retiré : réessayez."
     }
   },
   "outgoing": {
@@ -7916,7 +7958,23 @@
       "byHost": "Mon hébergeur sauvegarde ce serveur",
       "byHostHelp": "Santé ne réclame alors plus de sauvegardes. Testez une restauration de temps en temps.",
       "what": "La sauvegarde va dans le dossier backups de l’installation. Bragnan continue de fonctionner pendant ce temps.",
-      "kept": "Conservées maintenant : {count, plural, one {la dernière sauvegarde} other {les # dernières sauvegardes}}{days, plural, =0 {} one {, pas plus vieux que # jour} other {, pas plus vieux que # jours}}{gb, plural, =0 {} other {, jusqu’à # Go au total}}."
+      "kept": "Conservées maintenant : {count, plural, one {la dernière sauvegarde} other {les # dernières sauvegardes}}{days, plural, =0 {} one {, pas plus vieux que # jour} other {, pas plus vieux que # jours}}{gb, plural, =0 {} other {, jusqu’à # Go au total}}.",
+      "list": "Sauvegardes sur ce serveur",
+      "none": "Aucune dans le dossier de sauvegardes pour l’instant.",
+      "restore": "Restaurer",
+      "more": "{count, plural, one {Afficher # sauvegarde plus ancienne} other {Afficher # sauvegardes plus anciennes}}",
+      "blocked": {
+        "encrypted": "Chiffrée : ce qui l’ouvre n’est pas sur ce serveur, et c’est ce qui la protège. Restaurez-la depuis le serveur, avec votre clé :",
+        "no_checksum": "Son fichier de somme de contrôle est manquant, donc rien ne dit que la sauvegarde est intacte. Restaurez-la depuis le serveur :",
+        "no_room": "Le disque a trop peu d’espace libre pour la restaurer en toute sécurité. Libérez d’abord de l’espace."
+      },
+      "restoring": {
+        "everyone": "Tout le monde revient à ce qu’il avait lorsque cette sauvegarde a été faite : conversations, mémoire, fichiers, paramètres et comptes.",
+        "lost": "Ce qui a été fait depuis n’est plus là.",
+        "first": "Ce qui est là maintenant est d’abord sauvegardé. Cette sauvegarde sera en haut de cette liste.",
+        "stops": "Bragnan s’arrête pendant qu’elle est restaurée : quelques minutes, plus longtemps avec beaucoup de fichiers. Vous devrez peut-être vous reconnecter.",
+        "fails": "Si Bragnan ne démarre pas avec elle, tout revient tout seul comme maintenant."
+      }
     },
     "antivirus": {
       "title": "Adresse de l’antivirus",
@@ -7955,12 +8013,18 @@
         "backing_up": "Sauvegarde",
         "downloading": "Téléchargement de la nouvelle version",
         "starting": "Démarrage et vérification qu’elle répond",
-        "going_back": "Elle n’a pas démarré : retour à la version précédente"
+        "going_back": "Elle n’a pas démarré : retour à la version précédente",
+        "restoring": "Remise en place de la base de données et des fichiers"
       },
       "mainDomain": "Faire de {domain} le domaine principal",
       "restart": "Redémarrer Bragnan",
       "reboot": "Redémarrer le serveur",
-      "memory": "Modifier la mémoire : {part}"
+      "memory": "Modifier la mémoire : {part}",
+      "restore": "Revenir à la sauvegarde du {date}",
+      "restoring": {
+        "verifying": "Vérification de l’intégrité de la sauvegarde",
+        "going_back": "Bragnan n’a pas démarré avec cette sauvegarde : ce qui était avant revient"
+      }
     },
     "restart": {
       "title": "Redémarrage",
@@ -8434,6 +8498,10 @@
       "agent_import_digest": "A lu ce qui a été importé d’un autre assistant",
       "agent_import_run": "A importé depuis un autre assistant",
       "agent_import_archive_deleted": "A supprimé l’archive d’un import",
+      "agent_import_undo": "A annulé ce qu’une importation avait apporté",
+      "backups_make": "A demandé une sauvegarde de ses propres données",
+      "backups_delete": "A supprimé une sauvegarde de ses propres données",
+      "backups_restore": "Est revenu à une sauvegarde de ses propres données",
       "app_blocked": "A bloqué une app",
       "app_draft_installed": "A installé une app écrite par l’assistant",
       "app_draft_submitted": "A envoyé au registre une app écrite par l’assistant",
@@ -8570,6 +8638,7 @@
       "app": "les apps",
       "apps": "les apps",
       "auth": "la connexion",
+      "backups": "sauvegardes",
       "bootstrap": "l’installation",
       "browser": "le navigateur",
       "chat": "les messageries",
@@ -10996,6 +11065,9 @@
       "agent_import_digest": "Lecture d'un import",
       "apps_new_versions": "Recherche de nouvelles versions des applications et des skills",
       "agent_import_run": "Import depuis un autre assistant",
+      "agent_import_undo": "Annulation de ce qu’une importation a apporté",
+      "backups_make": "Sauvegarde des données d’un membre",
+      "backups_restore": "Restauration de la sauvegarde d’un membre",
       "apps_publications_check": "Demander au catalogue ce qu’il a décidé",
       "apps_python_runtime": "Préparation de Python pour les applications",
       "apps_review": "Examen de sécurité d'une application",
@@ -11044,7 +11116,8 @@
       "vault_sources_sync": "Synchronisation d'un gestionnaire de mots de passe",
       "voice_install": "Installation d'une voix",
       "workshop_removals": "Retrait de programmes de l'atelier",
-      "workshop_work": "Travail dans l'atelier"
+      "workshop_work": "Travail dans l'atelier",
+      "manager_restore": "Restauration d’une sauvegarde du serveur"
     }
   },
   "hologram": {
@@ -11056,6 +11129,85 @@
       "made": "Ouvrir ce qu’il a créé",
       "place": "Ouvrir {place}",
       "details": "Voir tout ce qu’il a fait"
+    }
+  },
+  "memberBackups": {
+    "title": "Vos sauvegardes",
+    "intro": "Tout ce que vous avez dans Bragnan à un moment donné, conservé chiffré sur ce serveur. Vous pouvez revenir à n’importe laquelle.",
+    "byItself": "Une sauvegarde est également faite automatiquement juste avant une importation, avant l’annulation d’une importation, et avant de revenir à une autre sauvegarde. Les {$backupsByItself} dernières sont conservées.",
+    "now": "Sauvegarder maintenant",
+    "full": "Vous conservez {$backupsAsked} sauvegardes demandées, ce qui est le maximum. Supprimez-en une pour en faire une autre.",
+    "empty": "Pas encore de sauvegarde. Faites la première maintenant : cela prend quelques secondes, et rien ne s’arrête entre-temps.",
+    "making": "En cours de création…",
+    "failed": "Cette sauvegarde n’a pas pu être créée. Rien d’autre n’a changé.",
+    "reasons": {
+      "asked": "Demandée par vous",
+      "before_import": "Avant une importation",
+      "before_undo": "Avant l’annulation d’une importation",
+      "before_restore": "Avant un retour en arrière"
+    },
+    "reasonInfo": {
+      "asked": "Vous avez fait celle-ci avec « Sauvegarder maintenant ». Elle reste jusqu’à ce que vous la supprimiez.",
+      "before_import": "Faite automatiquement juste avant le début d’une importation.",
+      "before_undo": "Faite automatiquement juste avant l’annulation d’une importation.",
+      "before_restore": "Faite automatiquement juste avant que vous ne reveniez à une autre sauvegarde. Restaurez-la pour revenir là où vous étiez."
+    },
+    "counts": {
+      "conversations": "{count, plural, one {# conversation} other {# conversations}}",
+      "memory": "{count, plural, one {# souvenir} other {# souvenirs}}",
+      "documents": "{count, plural, one {# document en mémoire} other {# documents en mémoire}}",
+      "people": "{count, plural, one {# personne} other {# personnes}}",
+      "files": "{count, plural, one {# fichier} other {# fichiers}}",
+      "tasks": "{count, plural, one {# tâche} other {# tâches}}",
+      "automations": "{count, plural, one {# automatisation} other {# automatisations}}",
+      "vault": "{count, plural, one {# élément dans le coffre} other {# éléments dans le coffre}}",
+      "skills": "{count, plural, one {# skill} other {# skills}}",
+      "events": "{count, plural, one {# événement} other {# événements}}",
+      "apps": "{count, plural, one {# application} other {# applications}}"
+    },
+    "nothing": "Rien encore",
+    "size": "{size} sur le serveur",
+    "held": "{size} de fichiers que vous avez supprimés depuis sont conservés pour celle-ci",
+    "restore": "Restaurer",
+    "delete": "Supprimer cette sauvegarde",
+    "deleteConfirm": "Supprimer la sauvegarde du {date} ? Ce que vous avez maintenant ne change pas, mais vous ne pourrez plus revenir à ce moment.",
+    "ask": {
+      "title": "Revenir au {date} ?",
+      "intro": "Tout ce que vous avez dans Bragnan redevient ce qu’il était à ce moment.",
+      "back": "Ce que vous avez supprimé depuis revient.",
+      "changed": "Ce qui a changé depuis redevient comme avant.",
+      "removed": "Ce que vous avez ajouté depuis disparaît.",
+      "safe": "Ce que vous avez maintenant est d’abord sauvegardé. Pour y revenir, restaurez cette sauvegarde.",
+      "wait": "Jusqu’à la fin, Bragnan n’accepte aucune nouvelle demande. Cela dure de quelques secondes à quelques minutes.",
+      "password": "Votre mot de passe",
+      "passwordWhy": "Cela remplace tout ce que vous avez dans Bragnan.",
+      "signInAgain": "Déconnectez-vous et reconnectez-vous d’abord : cela remplace tout ce que vous avez dans Bragnan.",
+      "confirm": "Revenir en arrière"
+    },
+    "going": {
+      "title": "Retour au {date}",
+      "titleDone": "Vous êtes de retour au {date}",
+      "titleFailed": "Le retour au {date} n’a pas fonctionné",
+      "saving": "Sauvegarde de ce que vous avez maintenant",
+      "running": "Remise en place de tout",
+      "closable": "Vous pouvez fermer cette fenêtre ou quitter la page : cela continue tout seul.",
+      "nothingChanged": "Rien n’a été modifié : vous avez ce que vous aviez avant.",
+      "same": "Rien n’avait changé depuis cette sauvegarde.",
+      "back": "{count, plural, one {# chose est revenue} other {# choses sont revenues}}",
+      "changed": "{count, plural, one {# chose est à nouveau comme avant} other {# choses sont à nouveau comme avant}}",
+      "removed": "{count, plural, one {# chose ajoutée depuis a disparu} other {# choses ajoutées depuis ont disparu}}",
+      "comeBack": "Pour revenir là où vous étiez, restaurez la sauvegarde « {reason} », faite {time}.",
+      "show": "Voir"
+    },
+    "left": {
+      "title": "Ce qui n’en fait pas partie",
+      "intro": "Le retour en arrière laisse ces éléments tels qu’ils sont maintenant :",
+      "account": "Votre compte : mot de passe, connexions et appareils.",
+      "rights": "Ce que vous partagez et ce que vous avez autorisé : quelque chose que vous avez retiré depuis ne revient pas tout seul.",
+      "connections": "Connexions à d’autres services : courrier, applications de chat, GitHub, stockages en ligne, calendriers. Ce qui est là reste là.",
+      "money": "Ce qui a été dépensé.",
+      "private": "Demandes privées.",
+      "outside": "Robots, modèles entraînés et ateliers."
     }
   },
   "support": {

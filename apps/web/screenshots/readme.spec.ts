@@ -332,8 +332,15 @@ test("every screen and tab", async () => {
     const components = (
       ["antivirus", "voice", "models", "sandbox", "relaynest", "search", "signal"] as const
     ).map((component) => ({ component, installed: on.includes(component), running: on.includes(component) }));
+    const night = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString().slice(0, 10);
+    const backups = [1, 2, 3].map((n) => ({
+      file: `bragnan-${night(n).replaceAll("-", "")}T030000Z.tar`,
+      made_at: `${night(n)}T03:00:00Z`,
+      bytes: 1.4e9 - n * 2e7,
+    }));
     const status: Schemas["ServerStatus"] = {
-      backups_encrypted: true,
+      backups,
+      backups_encrypted: false,
       backups_kept: 7,
       components,
       disk_free_bytes: 90e9,

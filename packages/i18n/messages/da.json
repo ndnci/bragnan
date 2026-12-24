@@ -315,6 +315,7 @@
       "connections": "Tilknyttede konti",
       "voice": "Stemme",
       "import": "Import",
+      "backups": "Sikkerhedskopier",
       "providers": "Delte modeller",
       "limits": "Grænser & priser",
       "voices": "Stemmemodeller",
@@ -1538,7 +1539,25 @@
       "no_known_column": "Denne tabel har ingen af de kolonner, modellen kender.",
       "not_set_up": "Denne tjeneste er ikke opsat på denne server.",
       "too_few": "Der er ikke nok endnu.",
-      "no_room": "Denne server har ikke plads til dette arkiv. Frigør noget plads, og prøv igen."
+      "no_room": "Denne server har ikke plads til dette arkiv. Frigør noget plads, og prøv igen.",
+      "remembers_nothing": "“Husk intet for nu” er slået til i Hukommelse. Slå det fra for at importere.",
+      "upload_again": "Arkivet for denne import er ikke længere her. Upload det igen.",
+      "import_not_waiting": "Denne import venter ikke længere på dit svar.",
+      "archive_needed": "Denne import har stadig brug for sit arkiv.",
+      "nothing_to_undo": "Denne import bragte intet, der kunne fjernes.",
+      "import_under_way": "En import er i gang. Vent, indtil den er færdig.",
+      "request_under_way": "Bragnan arbejder for dig. Vent, indtil det er færdigt, eller stop det.",
+      "going_back": "Du går tilbage til en sikkerhedskopi. Vent, indtil det er færdigt.",
+      "backup_under_way": "Der laves allerede en sikkerhedskopi.",
+      "too_many_backups": "Du har allerede så mange sikkerhedskopier, som du kan have. Slet en først.",
+      "backup_in_use": "Denne sikkerhedskopi bliver brugt lige nu.",
+      "backup_not_ready": "Denne sikkerhedskopi er ikke klar endnu.",
+      "backup_gone": "Filen for denne sikkerhedskopi er ikke længere på serveren.",
+      "backup_too_new": "Denne sikkerhedskopi blev lavet af en nyere version af Bragnan. Opdater Bragnan først.",
+      "damaged_backup": "Denne sikkerhedskopi er beskadiget: den kan ikke gendannes.",
+      "backup_encrypted": "Denne sikkerhedskopi er krypteret, og det, der åbner den, er ikke på denne server. Gendan den fra serveren.",
+      "backup_no_checksum": "Denne sikkerhedskopi har ingen kontrolsum, så det er ikke sikkert, at den er hel. Gendan den fra serveren.",
+      "backup_no_room": "Disken har for lidt plads tilbage til at gendanne denne sikkerhedskopi sikkert."
     },
     "payload_too_large": "Dette er større end tilladt.",
     "demo": "Ikke en del af demoen: på din egen Bragnan virker dette."
@@ -7406,7 +7425,9 @@
       "running": "Importerer",
       "done": "Importeret",
       "failed": "Stoppet",
-      "cancelled": "Annulleret"
+      "cancelled": "Annulleret",
+      "undoing": "Bliver fortrydt",
+      "undone": "Fortrydt"
     },
     "layers": {
       "profile": "Om dig",
@@ -7681,7 +7702,9 @@
       "running": "Det, du valgte, bliver importeret. Du kan forlade denne side.",
       "done": "Alt hvad du valgte er nu i Bragnan.",
       "failed": "Importen stoppede, før den var færdig. Det, der allerede er importeret, forbliver.",
-      "cancelled": "Denne import blev annulleret: intet mere kommer fra den."
+      "cancelled": "Denne import blev annulleret: intet mere kommer fra den.",
+      "undoing": "Det, den bragte, bliver fjernet. Du kan forlade denne side.",
+      "undone": "Det, den havde bragt, blev fjernet. Det originale arkiv bliver, så du kan importere det igen."
     },
     "platformInfo": "Assistenten, som denne samtale blev importeret fra.",
     "cards": {
@@ -7730,6 +7753,7 @@
       "titleFailed": "Importen fra {platform} stoppede",
       "titleDone": "Importeret fra {platform}",
       "names": {
+        "backup": "Sikkerhedskopi af det, du har nu",
         "memory": "Instruktioner og hukommelse",
         "skills": "Færdigheder",
         "secrets": "Adgangskoder og nøgler",
@@ -7746,7 +7770,8 @@
       "failed": "Det, der allerede er importeret, er der, og arkivet bevares. Prøv igen: importen fortsætter, hvor den stoppede, og intet tilføjes to gange.",
       "progress": "Importfremskridt",
       "show": "Se trinene",
-      "see": "Se resultatet"
+      "see": "Se resultatet",
+      "backupHint": "Alt, hvad du har i Bragnan, så du kan gå tilbage til det."
     },
     "check": {
       "whole": "Alt, hvad arkivet indeholder, er her",
@@ -7767,6 +7792,23 @@
       "hint": "Opbevares krypteret, kun for dig. Slet det, når du er sikker på, at intet mangler.",
       "download": "Download",
       "confirm": "Slet det originale arkiv? Det, der blev importeret, forbliver, men resten kan ikke længere hentes fra det."
+    },
+    "undo": {
+      "button": "Fortryd denne import",
+      "title": "Fortryd importen fra {platform}?",
+      "message": "Alt, hvad den bragte, forsvinder: samtaler, hukommelse og hvad Bragnan lærte af det, automatiseringer, opgaver, færdigheder, adgangskoder og nøgler. Dens filer går til papirkurven. Det, du havde før, og det, du har gjort siden, bliver. Det, du har nu, sikkerhedskopieres først, og det originale arkiv bliver.",
+      "confirm": "Fortryd importen",
+      "running": "Fortryder importen fra {platform}",
+      "steps": {
+        "backup": "Sikkerhedskopi af det, du har nu",
+        "undo": "Fjerner det, importen bragte"
+      },
+      "closable": "Du kan forlade denne side: det fortsætter af sig selv.",
+      "done": "Importen fra {platform} blev fortrydt",
+      "doneHint": "Det, den havde bragt, er ikke længere i Bragnan. Dens filer er i papirkurven, og sikkerhedskopien lavet lige før er i Sikkerhedskopier.",
+      "again": "Importer det igen",
+      "backups": "Se sikkerhedskopierne",
+      "failed": "Importen kunne ikke fortrydes. Intet blev fjernet. Prøv igen."
     }
   },
   "outgoing": {
@@ -7916,7 +7958,23 @@
       "byHost": "Min vært sikkerhedskopierer denne server",
       "byHostHelp": "Sundhed stopper så med at bede om sikkerhedskopier. Test en gendannelse fra tid til anden.",
       "what": "Sikkerhedskopien går til installationsmappen for sikkerhedskopier. Bragnan fortsætter med at arbejde imens.",
-      "kept": "Beholdt nu: {count, plural, one {den sidste sikkerhedskopi} other {de sidste # sikkerhedskopier}}{days, plural, =0 {} one {, ikke ældre end # dag} other {, ikke ældre end # dage}}{gb, plural, =0 {} other {, op til # GB i alt}}."
+      "kept": "Beholdt nu: {count, plural, one {den sidste sikkerhedskopi} other {de sidste # sikkerhedskopier}}{days, plural, =0 {} one {, ikke ældre end # dag} other {, ikke ældre end # dage}}{gb, plural, =0 {} other {, op til # GB i alt}}.",
+      "list": "Sikkerhedskopier på denne server",
+      "none": "Ingen i sikkerhedskopimappen endnu.",
+      "restore": "Gendan",
+      "more": "{count, plural, one {Vis # ældre sikkerhedskopi} other {Vis # ældre sikkerhedskopier}}",
+      "blocked": {
+        "encrypted": "Krypteret: det, der åbner den, er ikke på denne server, og det er det, der beskytter den. Gendan den fra serveren med din nøgle:",
+        "no_checksum": "Dens kontrolsumfil mangler, så det er ikke sikkert, at sikkerhedskopien er hel. Gendan den fra serveren:",
+        "no_room": "Disken har for lidt plads tilbage til at gendanne den sikkert. Frigør noget plads først."
+      },
+      "restoring": {
+        "everyone": "Alle går tilbage til, hvad de havde, da denne sikkerhedskopi blev lavet: samtaler, hukommelse, filer, indstillinger og konti.",
+        "lost": "Det, der er gjort siden da, er der ikke længere.",
+        "first": "Det, der er der nu, sikkerhedskopieres først. Den sikkerhedskopi vil være øverst på denne liste.",
+        "stops": "Bragnan stopper, mens den gendannes: et par minutter, længere med mange filer. Du skal muligvis logge ind igen.",
+        "fails": "Hvis Bragnan ikke starter med den, kommer alt tilbage af sig selv, som det er nu."
+      }
     },
     "antivirus": {
       "title": "Antivirus-adresse",
@@ -7955,12 +8013,18 @@
         "backing_up": "Sikkerhedskopierer",
         "downloading": "Downloader den nye version",
         "starting": "Starter den og kontrollerer, at den svarer",
-        "going_back": "Det startede ikke: går tilbage til den forrige version"
+        "going_back": "Det startede ikke: går tilbage til den forrige version",
+        "restoring": "Gendanner databasen og filerne"
       },
       "mainDomain": "Gør {domain} til hoveddomænet",
       "restart": "Genstart Bragnan",
       "reboot": "Genstart serveren",
-      "memory": "Ændr hukommelsen: {part}"
+      "memory": "Ændr hukommelsen: {part}",
+      "restore": "Gå tilbage til sikkerhedskopien fra {date}",
+      "restoring": {
+        "verifying": "Kontrollerer, at sikkerhedskopien er komplet",
+        "going_back": "Bragnan startede ikke med den: det, der var før, kommer tilbage"
+      }
     },
     "restart": {
       "title": "Genstart",
@@ -8434,6 +8498,10 @@
       "agent_import_digest": "Læste, hvad der blev importeret fra en anden assistent",
       "agent_import_run": "Importerede fra en anden assistent",
       "agent_import_archive_deleted": "Slettede arkivet for en import",
+      "agent_import_undo": "Fjernede, hvad en import havde bragt",
+      "backups_make": "Bad om en sikkerhedskopi af egne data",
+      "backups_delete": "Slettede en sikkerhedskopi af egne data",
+      "backups_restore": "Gik tilbage til en sikkerhedskopi af egne data",
       "app_blocked": "Blokerede en app",
       "app_draft_installed": "Installerede en app skrevet af assistenten",
       "app_draft_submitted": "Sendte en app skrevet af assistenten til registret",
@@ -8570,6 +8638,7 @@
       "app": "apps",
       "apps": "apps",
       "auth": "login",
+      "backups": "sikkerhedskopier",
       "bootstrap": "opsætning",
       "browser": "browseren",
       "chat": "chat",
@@ -10996,6 +11065,9 @@
       "agent_import_digest": "Læsning af en import",
       "apps_new_versions": "Søger efter nye versioner af apps og færdigheder",
       "agent_import_run": "Importerer fra en anden assistent",
+      "agent_import_undo": "Fjerner, hvad en import bragte",
+      "backups_make": "Sikkerhedskopierer et medlems data",
+      "backups_restore": "Gendanner et medlems sikkerhedskopi",
       "apps_publications_check": "Spørger kataloget, hvad det besluttede",
       "apps_python_runtime": "Forberedelse af Python til apps",
       "apps_review": "Sikkerhedsgennemgang af en app",
@@ -11044,7 +11116,8 @@
       "vault_sources_sync": "Synkronisering af en adgangskodeadministrator",
       "voice_install": "Installation af en stemme",
       "workshop_removals": "Fjernelse af værkstedsprogrammer",
-      "workshop_work": "Arbejde i værkstedet"
+      "workshop_work": "Arbejde i værkstedet",
+      "manager_restore": "Gendanner en sikkerhedskopi af serveren"
     }
   },
   "hologram": {
@@ -11056,6 +11129,85 @@
       "made": "Åbn, hvad den lavede",
       "place": "Åbn {place}",
       "details": "Se alt, hvad den gjorde"
+    }
+  },
+  "memberBackups": {
+    "title": "Dine sikkerhedskopier",
+    "intro": "Alt, hvad du har i Bragnan på ét tidspunkt, opbevaret krypteret på denne server. Du kan gå tilbage til enhver af dem.",
+    "byItself": "Der laves også automatisk en lige før en import, før en import fortrydes, og før du går tilbage til en anden. De sidste {$backupsByItself} af disse beholdes.",
+    "now": "Sikkerhedskopier nu",
+    "full": "Du beholder {$backupsAsked} sikkerhedskopier, som du har bedt om, hvilket er maksimum. Slet en for at lave en ny.",
+    "empty": "Ingen sikkerhedskopi endnu. Lav den første nu: det tager et par sekunder, og intet stopper i mellemtiden.",
+    "making": "Bliver lavet…",
+    "failed": "Denne sikkerhedskopi kunne ikke laves. Intet andet er ændret.",
+    "reasons": {
+      "asked": "Anmodet af dig",
+      "before_import": "Før en import",
+      "before_undo": "Før en import blev fortrudt",
+      "before_restore": "Før gendannelse"
+    },
+    "reasonInfo": {
+      "asked": "Du lavede denne med “Sikkerhedskopier nu”. Den bliver, indtil du sletter den.",
+      "before_import": "Lavet automatisk lige før en import startede.",
+      "before_undo": "Lavet automatisk lige før en import blev fortrudt.",
+      "before_restore": "Lavet automatisk lige før du gik tilbage til en anden sikkerhedskopi. Gendan den for at komme tilbage til, hvor du var."
+    },
+    "counts": {
+      "conversations": "{count, plural, one {# samtale} other {# samtaler}}",
+      "memory": "{count, plural, one {# erindring} other {# erindringer}}",
+      "documents": "{count, plural, one {# dokument i hukommelsen} other {# dokumenter i hukommelsen}}",
+      "people": "{count, plural, one {# person} other {# personer}}",
+      "files": "{count, plural, one {# fil} other {# filer}}",
+      "tasks": "{count, plural, one {# opgave} other {# opgaver}}",
+      "automations": "{count, plural, one {# automatisering} other {# automatiseringer}}",
+      "vault": "{count, plural, one {# element i boksen} other {# elementer i boksen}}",
+      "skills": "{count, plural, one {# færdighed} other {# færdigheder}}",
+      "events": "{count, plural, one {# begivenhed} other {# begivenheder}}",
+      "apps": "{count, plural, one {# app} other {# apps}}"
+    },
+    "nothing": "Intet endnu",
+    "size": "{size} på serveren",
+    "held": "{size} af filer, du har slettet siden, beholdes for den",
+    "restore": "Gendan",
+    "delete": "Slet denne sikkerhedskopi",
+    "deleteConfirm": "Slet sikkerhedskopien fra {date}? Det, du har nu, ændres ikke, men du vil ikke længere kunne gå tilbage til det tidspunkt.",
+    "ask": {
+      "title": "Gå tilbage til {date}?",
+      "intro": "Alt, hvad du har i Bragnan, bliver igen, som det var dengang.",
+      "back": "Det, du har slettet siden, kommer tilbage.",
+      "changed": "Det, der er ændret siden, er igen, som det var.",
+      "removed": "Det, du har tilføjet siden, forsvinder.",
+      "safe": "Det, du har nu, bliver først sikkerhedskopieret. For at vende tilbage til det, gendan den sikkerhedskopi.",
+      "wait": "Indtil det er slut, tager Bragnan ikke imod nye anmodninger. Det varer fra et par sekunder til et par minutter.",
+      "password": "Din adgangskode",
+      "passwordWhy": "Dette erstatter alt, du har i Bragnan.",
+      "signInAgain": "Log ud og ind igen først: dette erstatter alt, du har i Bragnan.",
+      "confirm": "Gå tilbage"
+    },
+    "going": {
+      "title": "Vender tilbage til {date}",
+      "titleDone": "Du er tilbage til {date}",
+      "titleFailed": "Det lykkedes ikke at vende tilbage til {date}",
+      "saving": "Sikkerhedskopi af det, du har nu",
+      "running": "Sætter alt tilbage",
+      "closable": "Du kan lukke dette vindue eller forlade siden: det fortsætter af sig selv.",
+      "nothingChanged": "Intet blev ændret: du har det, du havde før.",
+      "same": "Intet havde ændret sig siden den sikkerhedskopi.",
+      "back": "{count, plural, one {# ting kom tilbage} other {# ting kom tilbage}}",
+      "changed": "{count, plural, one {# ting er igen, som det var} other {# ting er igen, som de var}}",
+      "removed": "{count, plural, one {# ting, der er tilføjet siden, forsvandt} other {# ting, der er tilføjet siden, forsvandt}}",
+      "comeBack": "For at vende tilbage til, hvor du var, gendan sikkerhedskopien “{reason}”, som blev lavet {time}.",
+      "show": "Se"
+    },
+    "left": {
+      "title": "Hvad der ikke er i den",
+      "intro": "Når du går tilbage, bliver dette, som det er nu:",
+      "account": "Din konto: adgangskode, login og enheder.",
+      "rights": "Hvad du deler, og hvad du har tilladt: noget, du har trukket tilbage siden, kommer ikke tilbage af sig selv.",
+      "connections": "Forbindelser til andre tjenester: mail, chat-apps, GitHub, onlinelager, kalendere. Det, der er der, bliver der.",
+      "money": "Hvad der blev brugt.",
+      "private": "Private anmodninger.",
+      "outside": "Robotter, trænede modeller og værksteder."
     }
   },
   "support": {
