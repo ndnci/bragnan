@@ -19,7 +19,7 @@ use crate::policy::{self, Decision};
 use crate::protocol::StepStatus;
 use crate::runs::{self, Outcome};
 use crate::steps::{self, ToolResultRecord};
-use crate::tools::{Effect, Registry, Risk, ToolCtx, ToolDef, ToolError, mcp::is_mcp_tool};
+use crate::tools::{Effect, Registry, Risk, ToolCtx, ToolDef, mcp::is_mcp_tool};
 
 /// What the caller's credentials allow.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

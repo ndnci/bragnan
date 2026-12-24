@@ -296,6 +296,7 @@ mod tests {
             used_at: now,
             opened_hosts: Vec::new(),
             current_host: None,
+            way_out: None,
         };
         assert_eq!(s.control(now), Control::Person);
         s.control_until = Some(now - time::Duration::seconds(1));

@@ -263,7 +263,11 @@ async fn what_is_wrong_is_said_field_by_field() {
     };
     assert_eq!(w.add(me, sites).await.unwrap().sites, ["shop.example"]);
 
-    let file = "[Interface]\nPrivateKey = a\nAddress = 10.0.0.2/32\n[Peer]\nPublicKey = b\nEndpoint = home.example:51820\n";
+    // A key of 32 bytes, made up.
+    let key = "a2tra2tra2tra2tra2tra2tra2tra2tra2tra2tra2s=";
+    let file = format!(
+        "[Interface]\nPrivateKey = {key}\nAddress = 10.0.0.2/32\n[Peer]\nPublicKey = {key}\nEndpoint = home.example:51820\n"
+    );
     let home = |secret: Option<&str>| New {
         kind: Kind::Wireguard,
         service: "home_router".into(),
@@ -275,7 +279,7 @@ async fn what_is_wrong_is_said_field_by_field() {
         wrong(home(Some("a photo"))).await,
         said("secret", "wireguard_file")
     );
-    assert!(w.add(me, home(Some(file))).await.unwrap().host.is_none());
+    assert!(w.add(me, home(Some(&file))).await.unwrap().host.is_none());
 
     // Why a check saw nothing has the word the screens know.
     let made = w.add(me, n).await.unwrap();
