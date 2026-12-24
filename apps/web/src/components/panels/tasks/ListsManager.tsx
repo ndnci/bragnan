@@ -16,32 +16,21 @@ import {
 import { fieldErrors } from "@/lib/errors";
 import { InfoBadge, SubmitButton, WordBadge } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
-import { Card, Empty, useNotify } from "../ui";
+import { Empty, useNotify } from "../ui";
 import { COLORS, mantineColor } from "./meta";
 import { Select } from "../../Select";
 
 /** Lists, projects and labels. Deleting a list sends its tasks back to the inbox. */
-export function ListsManager({ onClose }: { onClose: () => void }) {
+export function ListsManager({ opened, onClose }: { opened: boolean; onClose: () => void }) {
   const t = useTranslations("tasks");
-  const tc = useTranslations("common");
   return (
-    <Card
-      id="lists-manager-title"
-      title={t("lists.title")}
-      intro={t("lists.intro")}
-      actions={
-        <Tooltip label={tc("close")}>
-          <ActionIcon variant="subtle" color="gray" aria-label={tc("close")} onClick={onClose}>
-            <IconX size={16} />
-          </ActionIcon>
-        </Tooltip>
-      }
-    >
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+    <FormModal opened={opened} onClose={onClose} title={t("lists.title")} size="xl">
+      <p className="m-0 mb-4 text-xs text-muted">{t("lists.intro")}</p>
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <Lists />
         <Labels />
       </div>
-    </Card>
+    </FormModal>
   );
 }
 
@@ -215,12 +204,21 @@ function Labels() {
   );
 }
 
-function NewList({ onDone }: { onDone: () => void }) {
+/** Makes one, in `workspace` or in the person's own; `onDone` gets it once it is made. */
+export function NewList({
+  name: typed = "",
+  workspace,
+  onDone,
+}: {
+  name?: string;
+  workspace?: string;
+  onDone: (made?: string) => void;
+}) {
   const t = useTranslations("tasks");
   const create = useCreateTaskList();
   const notify = useNotify();
   const errs = fieldErrors(create.error, useTranslations());
-  const [name, setName] = useState("");
+  const [name, setName] = useState(typed);
   const [kind, setKind] = useState<"list" | "project">("list");
   const [color, setColor] = useState("violet");
   return (
@@ -230,12 +228,12 @@ function NewList({ onDone }: { onDone: () => void }) {
       onSubmit={(e) => {
         e.preventDefault();
         create.mutate(
-          { name: name.trim(), kind, color },
+          { name: name.trim(), kind, color, workspace_id: workspace },
           {
             onError: notify.error,
-            onSuccess: () => {
+            onSuccess: (made) => {
               notify.saved();
-              onDone();
+              onDone(made.id);
             },
           },
         );
@@ -262,7 +260,7 @@ function NewList({ onDone }: { onDone: () => void }) {
         />
         <ColorSelect value={color} onChange={setColor} />
       </div>
-      <FormActions onCancel={onDone}>
+      <FormActions onCancel={() => onDone()}>
         <SubmitButton disabled={!name.trim()} loading={create.isPending}>
           {t("add")}
         </SubmitButton>
@@ -271,12 +269,21 @@ function NewList({ onDone }: { onDone: () => void }) {
   );
 }
 
-function NewLabel({ onDone }: { onDone: () => void }) {
+/** Makes one, in `workspace` or in the person's own; `onDone` gets it once it is made. */
+export function NewLabel({
+  name: typed = "",
+  workspace,
+  onDone,
+}: {
+  name?: string;
+  workspace?: string;
+  onDone: (made?: string) => void;
+}) {
   const t = useTranslations("tasks");
   const create = useCreateTaskLabel();
   const notify = useNotify();
   const errs = fieldErrors(create.error, useTranslations());
-  const [name, setName] = useState("");
+  const [name, setName] = useState(typed);
   const [color, setColor] = useState("grey");
   return (
     <form
@@ -285,12 +292,12 @@ function NewLabel({ onDone }: { onDone: () => void }) {
       onSubmit={(e) => {
         e.preventDefault();
         create.mutate(
-          { name: name.trim(), color },
+          { name: name.trim(), color, workspace_id: workspace },
           {
             onError: notify.error,
-            onSuccess: () => {
+            onSuccess: (made) => {
               notify.saved();
-              onDone();
+              onDone(made.id);
             },
           },
         );
@@ -305,7 +312,7 @@ function NewLabel({ onDone }: { onDone: () => void }) {
         onChange={(e) => setName(e.currentTarget.value)}
       />
       <ColorSelect value={color} onChange={setColor} />
-      <FormActions onCancel={onDone}>
+      <FormActions onCancel={() => onDone()}>
         <SubmitButton disabled={!name.trim()} loading={create.isPending}>
           {t("add")}
         </SubmitButton>

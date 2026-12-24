@@ -5,7 +5,10 @@ import {
   ActionIcon,
   Anchor,
   Button,
+  ColorSwatch,
+  Input,
   Loader,
+  NumberInput,
   Slider,
   Switch,
   Textarea,
@@ -15,9 +18,12 @@ import {
 import {
   IconBell,
   IconExternalLink,
+  IconInbox,
   IconLink,
   IconLock,
   IconPlus,
+  IconRepeat,
+  IconRobot,
   IconTrash,
   IconX,
 } from "@tabler/icons-react";
@@ -44,10 +50,14 @@ import {
 } from "@/lib/api";
 import { fieldErrors } from "@/lib/errors";
 import { useTimeZone, zonedParts, zonedToIso } from "@/lib/zoned";
+import { useUi } from "@/lib/store";
+import { confirmAction } from "../../Confirm";
+import { DateTimeField } from "../../DateField";
 import { DisabledReason, InfoBadge, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
 import { Card, Empty, PanelSkeleton, useNotify } from "../ui";
-import { STATUSES } from "./meta";
+import { NewLabel, NewList } from "./ListsManager";
+import { mantineColor, PriorityIcon, REPEATS, type Repeat, StatusIcon, STATUSES } from "./meta";
 import { TaskRow } from "./TaskRows";
 import { MultiSelect, Select } from "../../Select";
 
@@ -91,23 +101,49 @@ function Editor({
 }) {
   const t = useTranslations("tasks");
   const tc = useTranslations("common");
+  const remove = useDeleteTask();
+  const notify = useNotify();
+  const askDelete = async () => {
+    const ok = await confirmAction({
+      message: d.subtasks.length
+        ? t("editor.deleteWithSubtasks", { title: d.title, count: d.subtasks.length })
+        : t("editor.deleteAsk", { title: d.title }),
+      confirmLabel: t("editor.delete"),
+    });
+    if (ok) remove.mutate(d.id, { onError: notify.error, onSuccess: onClose });
+  };
   return (
     <Card
       id="task-editor-title"
       title={d.title}
       intro={!d.can_edit ? t("editor.readOnly") : d.needs_review ? t("editor.proposed") : undefined}
       actions={
-        <Tooltip label={tc("close")}>
-          <ActionIcon variant="subtle" color="gray" aria-label={tc("close")} onClick={onClose}>
-            <IconX size={16} />
-          </ActionIcon>
-        </Tooltip>
+        <>
+          {d.can_edit && (
+            <Tooltip label={t("editor.delete")}>
+              <ActionIcon
+                variant="subtle"
+                color="red"
+                aria-label={t("editor.delete")}
+                loading={remove.isPending}
+                onClick={() => void askDelete()}
+              >
+                <IconTrash size={16} />
+              </ActionIcon>
+            </Tooltip>
+          )}
+          <Tooltip label={tc("close")}>
+            <ActionIcon variant="subtle" color="gray" aria-label={tc("close")} onClick={onClose}>
+              <IconX size={16} />
+            </ActionIcon>
+          </Tooltip>
+        </>
       }
     >
       {/* The fields start again from the saved task each time it changes; the sections below
           keep what is being typed in them (a subtask, a link) while the task is saved. */}
-      <Fields key={d.updated_at} detail={d} onClose={onClose} onOpen={onOpen} />
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <Fields key={d.updated_at} detail={d} onOpen={onOpen} />
+      <div className="grid grid-cols-1 gap-4 border-t border-line pt-4 md:grid-cols-2">
         <Subtasks detail={d} onOpen={onOpen} />
         <Dependencies detail={d} onOpen={onOpen} />
         <Links detail={d} />
@@ -118,71 +154,76 @@ function Editor({
   );
 }
 
-/** The task's own fields, with Save and Delete. */
-function Fields({
-  detail: d,
-  onClose,
-  onOpen,
-}: {
-  detail: Detail;
-  onClose: () => void;
-  onOpen: (id: string) => void;
-}) {
+/** The task's own fields, saved together. */
+function Fields({ detail: d, onOpen }: { detail: Detail; onOpen: (id: string) => void }) {
   const t = useTranslations("tasks");
   const tc = useTranslations("common");
   const update = useUpdateTask();
-  const remove = useDeleteTask();
   const notify = useNotify();
   const errs = fieldErrors(update.error, useTranslations());
   const lists = useTaskLists();
   const labels = useTaskLabels();
   const people = useAssignables();
+  const draftRequest = useUi((s) => s.draftRequest);
   const readOnly = !d.can_edit;
   const tz = useTimeZone();
 
   const due = d.due_at ? zonedParts(d.due_at, tz) : null;
-  const [title, setTitle] = useState(d.title);
-  const [notes, setNotes] = useState(d.notes ?? "");
-  const [status, setStatus] = useState<string>(d.status);
-  const [priority, setPriority] = useState(String(d.priority));
-  const [dueDate, setDueDate] = useState(due?.date ?? "");
-  const [dueTime, setDueTime] = useState(d.due_has_time && due ? due.time : "");
-  const [listId, setListId] = useState<string | null>(d.list_id ?? null);
-  const [assignee, setAssignee] = useState<string | null>(d.assignee_user_id ?? null);
-  const [agent, setAgent] = useState(d.assignee_agent);
-  const [labelIds, setLabelIds] = useState<string[]>(d.label_ids);
-  const [progress, setProgress] = useState(d.progress);
-  const [confirmDelete, setConfirmDelete] = useState(false);
+  const initial = {
+    title: d.title,
+    notes: d.notes ?? "",
+    status: d.status as (typeof STATUSES)[number],
+    priority: d.priority,
+    dueDate: due?.date ?? "",
+    dueTime: d.due_has_time && due ? due.time : "",
+    repeat: d.repeat ?? null,
+    listId: d.list_id ?? "",
+    assignee: d.assignee_user_id ?? null,
+    agent: d.assignee_agent,
+    labelIds: d.label_ids,
+    progress: d.progress,
+  };
+  const [v, setV] = useState(initial);
+  const set = <K extends keyof typeof initial>(k: K, value: (typeof initial)[K]) =>
+    setV((x) => ({ ...x, [k]: value }));
+  /** What is being made from a list, with the name searched there. */
+  const [making, setMaking] = useState<{ what: "list" | "label"; name: string } | null>(null);
+  const changed = JSON.stringify(v) !== JSON.stringify(initial);
 
   const save = () => {
-    let dueValue: string | null = null;
-    if (dueDate) dueValue = dueTime ? zonedToIso(dueDate, dueTime, tz) : dueDate;
+    const at = v.dueDate && v.dueTime ? zonedToIso(v.dueDate, v.dueTime, tz) : v.dueDate || null;
     const body: TaskInput & { id: string } = {
       id: d.id,
-      title: title.trim(),
-      notes: notes.trim() || null,
-      status: status as TaskInput["status"],
-      priority: Number(priority),
-      due: dueValue,
-      list_id: d.parent_id ? undefined : listId,
-      assignee_user_id: assignee,
-      assignee_agent: agent,
-      label_ids: labelIds,
-      progress,
+      title: v.title.trim(),
+      notes: v.notes.trim() || null,
+      status: v.status,
+      priority: v.priority,
+      due: at,
+      repeat: d.parent_id ? undefined : v.repeat,
+      list_id: d.parent_id ? undefined : v.listId || null,
+      assignee_user_id: v.assignee,
+      assignee_agent: v.agent,
+      label_ids: v.labelIds,
+      progress: v.progress,
     };
     update.mutate(body, { onError: notify.error, onSuccess: () => notify.saved() });
   };
 
-  const sameWorkspace = (ws: string) => ws === d.workspace_id;
-  const listOptions = [
-    { value: "", label: t("places.inbox") },
-    ...(lists.data ?? [])
-      .filter((l) => sameWorkspace(l.workspace_id))
-      .map((l) => ({ value: l.id, label: l.name })),
-  ];
-  const peopleOptions = (people.data ?? [])
-    .filter((p) => sameWorkspace(p.workspace_id))
-    .map((p) => ({ value: p.user_id, label: p.display_name }));
+  const here = (x: { workspace_id: string }) => x.workspace_id === d.workspace_id;
+  const swatch = (color: string) => (
+    <ColorSwatch
+      color={`var(--mantine-color-${mantineColor(color)}-6)`}
+      size={12}
+      withShadow={false}
+      aria-hidden="true"
+    />
+  );
+  const make = (what: "list" | "label") => ({
+    label: what === "list" ? t("editor.newList") : t("editor.newLabel"),
+    icon: <IconPlus size={14} aria-hidden="true" />,
+    run: (name: string) => setMaking({ what, name }),
+  });
+  const missing = !v.title.trim();
 
   return (
     <>
@@ -195,7 +236,7 @@ function Fields({
         </p>
       )}
       <form
-        className="flex flex-col gap-3"
+        className="flex flex-col gap-4"
         onSubmit={(e) => {
           e.preventDefault();
           save();
@@ -204,12 +245,12 @@ function Fields({
         <TextInput
           size="xs"
           label={t("editor.title")}
-          value={title}
+          value={v.title}
           maxLength={300}
           disabled={readOnly}
           data-reason-shown
           error={errs.title}
-          onChange={(e) => setTitle(e.currentTarget.value)}
+          onChange={(e) => set("title", e.currentTarget.value)}
         />
         <Textarea
           size="xs"
@@ -217,163 +258,236 @@ function Fields({
           minRows={2}
           maxRows={10}
           label={t("editor.notes")}
-          value={notes}
+          value={v.notes}
           disabled={readOnly}
           data-reason-shown
           error={errs.notes}
-          onChange={(e) => setNotes(e.currentTarget.value)}
+          onChange={(e) => set("notes", e.currentTarget.value)}
         />
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="grid grid-cols-2 items-start gap-3">
           <Select
             size="xs"
             label={t("editor.status")}
-            data={STATUSES.map((s) => ({ value: s, label: t(`statuses.${s}`) }))}
-            value={status}
+            data={STATUSES.map((s) => ({
+              value: s,
+              label: t(`statuses.${s}`),
+              icon: <StatusIcon status={s} />,
+            }))}
+            value={v.status}
             allowDeselect={false}
             disabled={readOnly}
             data-reason-shown
-            onChange={(v) => setStatus(v ?? "todo")}
+            onChange={(s) => set("status", (s ?? "todo") as (typeof STATUSES)[number])}
           />
           <Select
             size="xs"
             label={t("editor.priority")}
-            data={[0, 1, 2, 3, 4].map((p) => ({ value: String(p), label: t(`priorities.${p}`) }))}
-            value={priority}
+            data={([0, 1, 2, 3, 4] as const).map((p) => ({
+              value: String(p),
+              label: t(`priorities.${p}`),
+              icon: <PriorityIcon priority={p} />,
+            }))}
+            value={String(v.priority)}
             allowDeselect={false}
             disabled={readOnly}
             data-reason-shown
-            onChange={(v) => setPriority(v ?? "0")}
+            onChange={(p) => set("priority", Number(p ?? 0))}
           />
-          <TextInput
+          <DateTimeField
+            className="col-span-2 sm:col-span-1"
             size="xs"
-            type="date"
-            label={t("editor.dueDate")}
-            value={dueDate}
+            label={t("editor.due")}
+            date={v.dueDate}
+            time={v.dueTime}
+            timeOptional
+            clearable
+            near
             disabled={readOnly}
             data-reason-shown
             error={errs.due}
-            onChange={(e) => setDueDate(e.currentTarget.value)}
+            onChange={(dueDate, dueTime) =>
+              setV((x) => ({ ...x, dueDate, dueTime, repeat: dueDate ? x.repeat : null }))
+            }
           />
-          <DisabledReason className="block" reason={!readOnly && !dueDate ? t("editor.needsDate") : null}>
-            <TextInput
-              size="xs"
-              type="time"
-              label={t("editor.dueTime")}
-              value={dueTime}
-              disabled={readOnly || !dueDate}
-              onChange={(e) => setDueTime(e.currentTarget.value)}
-            />
-          </DisabledReason>
+          {!d.parent_id && (
+            <DisabledReason
+              className="col-span-2 block sm:col-span-1"
+              reason={!readOnly && !v.dueDate ? t("editor.needsDate") : null}
+            >
+              <Select
+                size="xs"
+                label={t("editor.repeat")}
+                description={v.repeat ? t("editor.repeatHelp") : undefined}
+                inputWrapperOrder={["label", "input", "description", "error"]}
+                data={(["never", ...REPEATS] as const).map((r) => ({ value: r, label: t(`repeats.${r}`) }))}
+                value={v.repeat ?? "never"}
+                allowDeselect={false}
+                leftSection={<IconRepeat size={14} aria-hidden="true" />}
+                disabled={readOnly || !v.dueDate}
+                error={errs.repeat}
+                onChange={(r) => set("repeat", !r || r === "never" ? null : (r as Repeat))}
+              />
+            </DisabledReason>
+          )}
           {!d.parent_id && (
             <Select
               size="xs"
               label={t("editor.list")}
-              data={listOptions}
-              value={listId ?? ""}
+              data={[
+                {
+                  value: "",
+                  label: t("places.inbox"),
+                  icon: <IconInbox size={14} className="text-muted" aria-hidden="true" />,
+                },
+                ...(lists.data ?? [])
+                  .filter(here)
+                  .map((l) => ({ value: l.id, label: l.name, icon: swatch(l.color) })),
+              ]}
+              value={v.listId}
               allowDeselect={false}
               disabled={readOnly}
               data-reason-shown
-              onChange={(v) => setListId(v || null)}
+              error={errs.list_id}
+              actions={[make("list")]}
+              onChange={(id) => set("listId", id ?? "")}
             />
           )}
           <Select
             size="xs"
             label={t("editor.assignee")}
-            data={peopleOptions}
-            value={assignee}
+            data={(people.data ?? []).filter(here).map((p) => ({ value: p.user_id, label: p.display_name }))}
+            value={v.assignee}
             clearable
             placeholder={t("editor.nobody")}
             disabled={readOnly}
             data-reason-shown
             error={errs.assignee_user_id}
-            onChange={setAssignee}
+            onChange={(id) => set("assignee", id)}
           />
           <MultiSelect
-            className="col-span-2"
+            className="col-span-2 sm:col-span-1"
             size="xs"
             label={t("editor.labels")}
+            placeholder={t("editor.noLabels")}
             data={(labels.data ?? [])
-              .filter((l) => sameWorkspace(l.workspace_id))
-              .map((l) => ({ value: l.id, label: l.name }))}
-            value={labelIds}
+              .filter(here)
+              .map((l) => ({ value: l.id, label: l.name, icon: swatch(l.color) }))}
+            value={v.labelIds}
             disabled={readOnly}
             data-reason-shown
             error={errs.label_ids}
-            onChange={setLabelIds}
+            actions={[make("label")]}
+            onChange={(ids) => set("labelIds", ids)}
           />
+          <Input.Wrapper
+            className="col-span-2 sm:col-span-1"
+            size="xs"
+            label={t("editor.progress")}
+            labelElement="div"
+          >
+            <div className="flex items-center gap-3">
+              <Slider
+                className="min-w-0 flex-1"
+                size="sm"
+                color="accent"
+                value={v.progress}
+                step={5}
+                disabled={readOnly}
+                data-reason-shown
+                label={null}
+                onChange={(p) => set("progress", p)}
+                thumbLabel={t("editor.progress")}
+              />
+              <NumberInput
+                size="xs"
+                w={76}
+                aria-label={t("editor.percent")}
+                min={0}
+                max={100}
+                clampBehavior="strict"
+                allowDecimal={false}
+                suffix="%"
+                value={v.progress}
+                disabled={readOnly}
+                data-reason-shown
+                error={errs.progress}
+                onChange={(p) => set("progress", Number(p) || 0)}
+              />
+            </div>
+          </Input.Wrapper>
         </div>
-        <div className="grid grid-cols-1 items-center gap-3 sm:grid-cols-2">
-          <div className="flex flex-col gap-1">
-            <span className="text-xs font-medium">
-              {t("editor.progress")} · {progress}%
-            </span>
-            <Slider
-              size="sm"
-              color="accent"
-              value={progress}
-              step={5}
-              disabled={readOnly}
-              data-reason-shown
-              label={(v) => `${v}%`}
-              onChange={setProgress}
-              thumbLabel={t("editor.progress")}
-            />
-          </div>
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface px-3 py-2">
           <Switch
+            className="min-w-0 sm:flex-[1_1_320px]"
             size="xs"
             color="accent"
             label={t("editor.agent")}
-            checked={agent}
+            description={t("editor.agentHelp")}
+            checked={v.agent}
             disabled={readOnly}
             data-reason-shown
-            onChange={(e) => setAgent(e.currentTarget.checked)}
+            onChange={(e) => set("agent", e.currentTarget.checked)}
           />
+          <Tooltip label={t("editor.agentAskHelp")} multiline maw={280}>
+            <Button
+              size="xs"
+              variant="default"
+              leftSection={<IconRobot size={14} aria-hidden="true" />}
+              onClick={() => draftRequest(t("editor.agentRequest", { title: d.title }))}
+            >
+              {t("editor.agentAsk")}
+            </Button>
+          </Tooltip>
         </div>
         {!readOnly && (
-          <div className="flex flex-wrap items-center gap-2">
-            <SubmitButton
-              size="compact-sm"
-              loading={update.isPending}
-              disabled={!title.trim()}
-              reason={t("needsTitle")}
-            >
-              {tc("save")}
-            </SubmitButton>
+          <div className="flex flex-wrap justify-end gap-2">
             {d.needs_review && (
               <Button
-                size="compact-sm"
+                size="xs"
                 variant="default"
                 onClick={() => update.mutate({ id: d.id, needs_review: false }, { onError: notify.error })}
               >
                 {t("proposals.accept")}
               </Button>
             )}
-            <span className="flex-1" />
-            {confirmDelete ? (
-              <Button
-                size="compact-sm"
-                color="red"
-                loading={remove.isPending}
-                onClick={() => remove.mutate(d.id, { onError: notify.error, onSuccess: onClose })}
-              >
-                {d.subtasks.length > 0
-                  ? t("editor.confirmDeleteWithSubtasks", { count: d.subtasks.length })
-                  : t("editor.confirmDelete")}
-              </Button>
-            ) : (
-              <Button
-                size="compact-sm"
-                variant="subtle"
-                color="red"
-                leftSection={<IconTrash size={14} />}
-                onClick={() => setConfirmDelete(true)}
-              >
-                {t("editor.delete")}
-              </Button>
-            )}
+            <SubmitButton
+              size="xs"
+              loading={update.isPending}
+              disabled={missing || !changed}
+              reason={missing ? t("needsTitle") : tc("nothingChanged")}
+            >
+              {tc("save")}
+            </SubmitButton>
           </div>
         )}
       </form>
+      <FormModal
+        opened={making !== null}
+        onClose={() => setMaking(null)}
+        title={making?.what === "label" ? t("labels.new") : t("lists.new")}
+        size="md"
+      >
+        {making?.what === "list" && (
+          <NewList
+            name={making.name}
+            workspace={d.workspace_id}
+            onDone={(id) => {
+              if (id) set("listId", id);
+              setMaking(null);
+            }}
+          />
+        )}
+        {making?.what === "label" && (
+          <NewLabel
+            name={making.name}
+            workspace={d.workspace_id}
+            onDone={(id) => {
+              if (id) setV((x) => ({ ...x, labelIds: [...x.labelIds, id] }));
+              setMaking(null);
+            }}
+          />
+        )}
+      </FormModal>
     </>
   );
 }
@@ -697,7 +811,7 @@ function AddReminder({ task, onDone }: { task: string; onDone: () => void }) {
   const notify = useNotify();
   const errs = fieldErrors(add.error, useTranslations());
   const tz = useTimeZone();
-  const [at, setAt] = useState("");
+  const [at, setAt] = useState({ date: "", time: "" });
   return (
     <form
       className="flex flex-col gap-3"
@@ -705,7 +819,7 @@ function AddReminder({ task, onDone }: { task: string; onDone: () => void }) {
       onSubmit={(e) => {
         e.preventDefault();
         add.mutate(
-          { id: task, remind_at: zonedToIso(at.slice(0, 10), at.slice(11, 16), tz) },
+          { id: task, remind_at: zonedToIso(at.date, at.time, tz) },
           {
             onError: notify.error,
             onSuccess: () => {
@@ -716,16 +830,17 @@ function AddReminder({ task, onDone }: { task: string; onDone: () => void }) {
         );
       }}
     >
-      <TextInput
+      <DateTimeField
         data-autofocus
-        type="datetime-local"
         label={t("editor.addReminder")}
-        value={at}
+        date={at.date}
+        time={at.time}
+        near
         error={errs.remind_at}
-        onChange={(e) => setAt(e.currentTarget.value)}
+        onChange={(date, time) => setAt({ date, time })}
       />
       <FormActions onCancel={onDone}>
-        <SubmitButton disabled={!at} loading={add.isPending}>
+        <SubmitButton disabled={!at.date} loading={add.isPending}>
           {t("add")}
         </SubmitButton>
       </FormActions>
@@ -767,6 +882,7 @@ function History({ id }: { id: string }) {
               "link_added",
               "link_removed",
               "reminder_added",
+              "repeated",
             ];
             const what = known.includes(e.kind) ? t(`history.kinds.${e.kind}`) : e.kind;
             const changes = e.kind === "updated" || e.kind === "status" ? Object.keys(e.data as object) : [];

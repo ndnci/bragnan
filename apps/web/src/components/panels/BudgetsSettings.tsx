@@ -26,6 +26,7 @@ import { DisabledReason, InfoBadge, SubmitButton } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { useWorkspaceLabel } from "../WorkspaceIcon";
 import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
+import { DateField } from "../DateField";
 import { Select } from "../Select";
 import { CurrencySelect } from "../CurrencySelect";
 import { ModelSelect } from "../ModelSelect";
@@ -687,13 +688,7 @@ function NewPrice({
             />
           </>
         )}
-        <TextInput
-          type="date"
-          label={t("from")}
-          value={from}
-          onChange={(e) => setFrom(e.currentTarget.value)}
-          error={errs.effective_from}
-        />
+        <DateField label={t("from")} value={from} clearable onChange={setFrom} error={errs.effective_from} />
         <TextInput
           label={t("note")}
           placeholder={t("notePlaceholder")}

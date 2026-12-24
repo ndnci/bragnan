@@ -2,7 +2,19 @@
 
 import type { Schemas } from "@bragnan/sdk";
 import { Tooltip } from "@mantine/core";
-import { IconBell, IconLock, IconRobot, IconSubtask } from "@tabler/icons-react";
+import {
+  IconBell,
+  IconCircle,
+  IconCircleCheck,
+  IconCircleHalf2,
+  IconCircleX,
+  IconFlag,
+  IconFlagOff,
+  IconLock,
+  IconRepeat,
+  IconRobot,
+  IconSubtask,
+} from "@tabler/icons-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useTaskLabels } from "@/lib/api";
 import { useTimeZone, zonedParts } from "@/lib/zoned";
@@ -12,6 +24,34 @@ export type Task = Schemas["TaskRow"];
 export const STATUSES = ["todo", "in_progress", "done", "cancelled"] as const;
 export const PRIORITY_COLORS = ["gray", "blue", "teal", "orange", "red"] as const;
 export const COLORS = ["violet", "blue", "green", "amber", "red", "grey"] as const;
+
+/** How often a task can come back (`crates/tasks/src/repeat.rs`). */
+export const REPEATS = ["daily", "weekdays", "weekly", "biweekly", "monthly", "yearly"] as const;
+export type Repeat = (typeof REPEATS)[number];
+
+const STATUS_ICONS = {
+  todo: IconCircle,
+  in_progress: IconCircleHalf2,
+  done: IconCircleCheck,
+  cancelled: IconCircleX,
+};
+
+export function StatusIcon({ status }: { status: (typeof STATUSES)[number] }) {
+  const Icon = STATUS_ICONS[status];
+  return <Icon size={14} aria-hidden="true" />;
+}
+
+export function PriorityIcon({ priority }: { priority: number }) {
+  if (!priority) return <IconFlagOff size={14} className="text-muted" aria-hidden="true" />;
+  return (
+    <IconFlag
+      size={14}
+      fill="currentColor"
+      style={{ color: `var(--mantine-color-${PRIORITY_COLORS[priority]}-6)` }}
+      aria-hidden="true"
+    />
+  );
+}
 
 /** Mantine colour for one of the task colour names. */
 export function mantineColor(c: string) {
@@ -50,6 +90,12 @@ export function TaskMeta({ task }: { task: Task }) {
   return (
     <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-muted">
       <DueLabel task={task} />
+      {task.repeat && (
+        <span className="inline-flex items-center gap-1">
+          <IconRepeat size={12} aria-hidden="true" />
+          {t(`repeats.${task.repeat}`)}
+        </span>
+      )}
       {task.priority > 0 && (
         <InfoBadge info={t("priorityInfo")} size="xs" variant="light" color={PRIORITY_COLORS[task.priority]}>
           {t(`priorities.${task.priority}`)}

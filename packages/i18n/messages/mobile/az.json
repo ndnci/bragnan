@@ -296,7 +296,15 @@
     "complete": "{title} tapşırığını tamamlanmış kimi qeyd et",
     "reopen": "{title} tapşırığını tamamlanmamış kimi qeyd et",
     "showDone": "Tamamlanmış tapşırıqları göstər",
-    "hideDone": "Tamamlanmış tapşırıqları gizlət"
+    "hideDone": "Tamamlanmış tapşırıqları gizlət",
+    "repeats": {
+      "daily": "Hər gün",
+      "weekdays": "Bazar ertəsindən cüməyə qədər",
+      "weekly": "Hər həftə",
+      "biweekly": "Hər iki həftədən bir",
+      "monthly": "Hər ay",
+      "yearly": "Hər il"
+    }
   },
   "files": {
     "upload": "Yüklə",

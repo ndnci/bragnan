@@ -296,7 +296,15 @@
     "complete": "{title} als erledigt markieren",
     "reopen": "{title} als offen markieren",
     "showDone": "Erledigte Aufgaben anzeigen",
-    "hideDone": "Erledigte Aufgaben ausblenden"
+    "hideDone": "Erledigte Aufgaben ausblenden",
+    "repeats": {
+      "daily": "Jeden Tag",
+      "weekdays": "Montag bis Freitag",
+      "weekly": "Jede Woche",
+      "biweekly": "Alle zwei Wochen",
+      "monthly": "Jeden Monat",
+      "yearly": "Jedes Jahr"
+    }
   },
   "files": {
     "upload": "Hochladen",

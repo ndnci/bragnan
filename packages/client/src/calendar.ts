@@ -22,7 +22,16 @@ export function addMonths(month: string, n: number) {
   return iso(d).slice(0, 7);
 }
 
-/** Whole weeks covering `month` (`YYYY-MM`), starting on `weekStart` (0 Sunday, 1 Monday). */
+/** Where the week does not start on Monday (CLDR, for the main country of each language). */
+const WEEK_STARTS: Record<string, 0 | 6> = { ar: 6, en: 0, hi: 0, ja: 0, ko: 0, pt: 0 };
+
+/**
+ * The first day of the week in a language: 0 Sunday, 1 Monday, 6 Saturday. Written here because not
+ * every browser, nor the phone, tells it (`Intl.Locale.getWeekInfo`); a test compares both.
+ */
+export const weekStartOf = (locale: string): 0 | 1 | 6 => WEEK_STARTS[locale] ?? 1;
+
+/** Whole weeks covering `month` (`YYYY-MM`), starting on `weekStart` (0 Sunday, 1 Monday, 6 Saturday). */
 export function weeksOf(month: string, weekStart: number): string[][] {
   const first = `${month}-01`;
   const lead = (utc(first).getUTCDay() - weekStart + 7) % 7;

@@ -32,6 +32,21 @@
     "currencies": {
       "common": "Les plus utilisées",
       "others": "Toutes les autres"
+    },
+    "dates": {
+      "none": "Aucune date",
+      "clear": "Effacer la date",
+      "clearTime": "Effacer l’heure",
+      "time": "Heure",
+      "timeOptional": "Heure (facultative)",
+      "months": "Choisir un mois",
+      "years": "Choisir une année",
+      "nextMonth": "Mois suivant",
+      "previousMonth": "Mois précédent",
+      "nextYear": "Année suivante",
+      "previousYear": "Année précédente",
+      "nextYears": "Années ultérieures",
+      "previousYears": "Années antérieures"
     }
   },
   "presence": {
@@ -2419,7 +2434,7 @@
       "dismiss": "Écarter"
     },
     "lists": {
-      "manage": "Listes et étiquettes",
+      "manage": "Gérer les listes et les étiquettes",
       "title": "Listes, projets et étiquettes",
       "intro": "Supprimer une liste renvoie ses tâches dans la boîte de réception.",
       "lists": "Listes et projets",
@@ -2467,17 +2482,13 @@
       "notes": "Notes",
       "status": "Statut",
       "priority": "Priorité",
-      "dueDate": "Échéance",
-      "dueTime": "Heure (facultatif)",
       "list": "Liste",
       "assignee": "Assignée à",
       "nobody": "Personne",
       "labels": "Étiquettes",
       "progress": "Avancement",
-      "agent": "Bragnan s’en occupe",
+      "agent": "Confier à Bragnan",
       "delete": "Supprimer",
-      "confirmDelete": "Supprimer définitivement",
-      "confirmDeleteWithSubtasks": "{count, plural, one {Supprimer avec sa sous-tâche} other {Supprimer avec ses # sous-tâches}}",
       "subtasks": "Sous-tâches",
       "noSubtasks": "Aucune sous-tâche.",
       "addSubtask": "Ajouter une sous-tâche",
@@ -2496,7 +2507,21 @@
       "removeReminder": "Retirer le rappel",
       "addReminder": "Me le rappeler le",
       "newReminder": "Ajouter un rappel",
-      "needsDate": "Choisissez d’abord une échéance."
+      "needsDate": "Choisissez d’abord une échéance.",
+      "due": "Échéance",
+      "repeat": "Répétition",
+      "repeatHelp": "Une fois cette tâche terminée, la suivante s’ajoute automatiquement.",
+      "newList": "Nouvelle liste…",
+      "newLabel": "Nouvelle étiquette…",
+      "noLabels": "Aucune",
+      "addNamed": "Ajouter « {name} »",
+      "percent": "Progression en pourcentage",
+      "agentHelp": "Marque la tâche « Pour Bragnan », afin qu’il la trouve lorsque vous lui demandez ce qu’il lui reste. Rien ne se lance tout seul : demandez-lui quand vous voulez qu’il le fasse.",
+      "agentAsk": "Demander maintenant",
+      "agentAskHelp": "Prépare la demande dans le chat. Vous la lisez et l’envoyez.",
+      "agentRequest": "Travaille sur ma tâche « {title} ».",
+      "deleteAsk": "Supprimer « {title} » ? Elle ne pourra pas être récupérée.",
+      "deleteWithSubtasks": "{count, plural, one {Supprimer « {title} » et sa sous-tâche ? Elles ne pourront pas être récupérées.} other {Supprimer « {title} » et ses # sous-tâches ? Elles ne pourront pas être récupérées.}}"
     },
     "linkKinds": {
       "run": "conversation",
@@ -2520,7 +2545,8 @@
         "dependency_removed": "a retiré une attente",
         "link_added": "a ajouté un lien",
         "link_removed": "a retiré un lien",
-        "reminder_added": "a programmé un rappel"
+        "reminder_added": "a programmé un rappel",
+        "repeated": "a ajouté la suivante"
       },
       "fields": {
         "title": "titre",
@@ -2534,7 +2560,8 @@
         "assignee_user_id": "assignation",
         "assignee_agent": "Bragnan",
         "label_ids": "étiquettes",
-        "accepted": "acceptée"
+        "accepted": "acceptée",
+        "repeat": "répétition"
       }
     },
     "calendar": {
@@ -2555,6 +2582,15 @@
       "in_progress": "Quelqu’un travaille sur cette tâche.",
       "done": "Cette tâche est terminée : elle ne bloque plus rien.",
       "cancelled": "Cette tâche a été abandonnée."
+    },
+    "repeats": {
+      "never": "Ne se répète pas",
+      "daily": "Tous les jours",
+      "weekdays": "Du lundi au vendredi",
+      "weekly": "Toutes les semaines",
+      "biweekly": "Toutes les deux semaines",
+      "monthly": "Tous les mois",
+      "yearly": "Tous les ans"
     }
   },
   "inbox": {
@@ -7892,9 +7928,6 @@
       "calendarFixed": "Un événement reste dans l’agenda où il a été créé.",
       "allDay": "Toute la journée",
       "startDate": "Date de début",
-      "startTime": "Heure de début",
-      "endDate": "Date de fin",
-      "endTime": "Heure de fin",
       "lastDay": "Dernier jour",
       "series": "Cet événement se répète : le modifier modifie toutes ses occurrences.",
       "seriesOutlook": "Cet événement se répète : dans Outlook, seule cette occurrence est modifiée.",
@@ -7913,7 +7946,9 @@
       "delete": "Supprimer",
       "deleteConfirm": "Supprimer cet événement ?",
       "deleteSeriesConfirm": "Supprimer cet événement et toutes ses répétitions ?",
-      "create": "Créer"
+      "create": "Créer",
+      "starts": "Début",
+      "ends": "Fin"
     },
     "openDayWith": "Afficher le {day} ({count, plural, one {# élément} other {# éléments}})"
   },

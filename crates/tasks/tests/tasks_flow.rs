@@ -7,7 +7,7 @@ use bragnan_db::testing::fresh_db;
 use bragnan_db::{Db, Scope, sqlx};
 use bragnan_notify as notify;
 use bragnan_tasks::{
-    self as tasks, Actor, Due, Fields, Filter, LinkKind, NewLink, NewTask, Place, Status, reminders,
+    self as tasks, Actor, Due, Fields, Filter, LinkKind, NewLink, NewTask, Place, Repeat, Status, reminders,
 };
 use time::{Duration, OffsetDateTime};
 use uuid::Uuid;
@@ -607,5 +607,139 @@ async fn sharing_roles_assignment_and_reminders() {
     .unwrap();
     let events = tasks::events(&mut tx, proposed.id).await.unwrap();
     assert_eq!(events.last().unwrap().data["accepted"], true);
+    tx.commit().await.unwrap();
+}
+
+#[tokio::test]
+async fn a_repeating_task_comes_back_with_all_it_has() {
+    let db = fresh_db().await;
+    let tenant = Uuid::now_v7();
+    let (ada, _) = user(&db, tenant, "Ada").await;
+    let (bob, _) = user(&db, tenant, "Bob").await;
+    let home = shared_workspace(&db, tenant, &[(ada.user_id, "owner"), (bob.user_id, "member")]).await;
+    let me = Actor::user(ada.user_id);
+    let today = OffsetDateTime::now_utc();
+    let done = |status| Fields {
+        status: Some(status),
+        ..Default::default()
+    };
+
+    let mut tx = db.scoped(ada).await.unwrap();
+    // It needs a date, and a subtask comes back with its task.
+    let dateless = Fields {
+        repeat: Some(Some(Repeat::Weekly)),
+        ..Default::default()
+    };
+    let refused = tasks::create(
+        &mut tx,
+        me,
+        NewTask {
+            fields: dateless,
+            ..titled("Bins")
+        },
+    )
+    .await
+    .unwrap_err();
+    assert_eq!(refused.fields[0].field, "due");
+    tx.rollback().await.unwrap();
+
+    let mut tx = db.scoped(ada).await.unwrap();
+    let due = today + Duration::days(2);
+    let task = tasks::create(
+        &mut tx,
+        me,
+        NewTask {
+            workspace_id: Some(home),
+            fields: Fields {
+                due: Some(Some(Due::At(due))),
+                repeat: Some(Some(Repeat::Weekly)),
+                assignee_user_id: Some(Some(bob.user_id)),
+                ..Default::default()
+            },
+            ..titled("Take out the bins")
+        },
+    )
+    .await
+    .unwrap();
+    let sub = tasks::create(
+        &mut tx,
+        me,
+        NewTask {
+            fields: Fields {
+                parent_id: Some(Some(task.id)),
+                ..Default::default()
+            },
+            ..titled("Glass")
+        },
+    )
+    .await
+    .unwrap();
+    tasks::update(&mut tx, me, sub.id, done(Status::Done))
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    // Someone else's reminder comes back too.
+    let mut tx = db.scoped(bob).await.unwrap();
+    reminders::add(
+        &mut tx,
+        Actor::user(bob.user_id),
+        task.id,
+        due - Duration::hours(3),
+    )
+    .await
+    .unwrap();
+    tx.commit().await.unwrap();
+
+    let mut tx = db.scoped(ada).await.unwrap();
+    let finished = tasks::update(&mut tx, me, task.id, done(Status::Done))
+        .await
+        .unwrap();
+    assert_eq!((finished.status, finished.repeat), (Status::Done, None));
+    let next = tasks::repeat::next_of(&mut tx, task.id).await.unwrap().unwrap();
+    tx.commit().await.unwrap();
+    assert_eq!((next.status, next.repeat), (Status::Todo, Some(Repeat::Weekly)));
+    assert_eq!(next.assignee_user_id, Some(bob.user_id));
+    let zone = jiff::tz::TimeZone::get("Europe/Paris").unwrap();
+    let clock =
+        |at: OffsetDateTime| zone.to_datetime(jiff::Timestamp::from_second(at.unix_timestamp()).unwrap());
+    let (then, first) = (clock(next.due_at.unwrap()), clock(due));
+    assert_eq!(then.date().since(first.date()).unwrap().get_days(), 7);
+    assert_eq!(
+        then.time().hour(),
+        first.time().hour(),
+        "the hour stays, by the clock"
+    );
+    assert_eq!((next.subtasks_total, next.subtasks_done), (1, 0), "to do again");
+    let mut tx = db.scoped(bob).await.unwrap();
+    assert_eq!(tasks::detail(&mut tx, next.id).await.unwrap().reminders.len(), 1);
+    tx.commit().await.unwrap();
+
+    // Done by mistake: the next one goes, and it repeats again.
+    let mut tx = db.scoped(ada).await.unwrap();
+    let again = tasks::update(&mut tx, me, task.id, done(Status::Todo))
+        .await
+        .unwrap();
+    assert_eq!(again.repeat, Some(Repeat::Weekly));
+    assert!(tasks::get(&mut tx, next.id).await.is_err());
+    // A next one that was changed since stays.
+    tasks::update(&mut tx, me, task.id, done(Status::Done))
+        .await
+        .unwrap();
+    let next = tasks::repeat::next_of(&mut tx, task.id).await.unwrap().unwrap();
+    tasks::update(&mut tx, me, next.id, done(Status::InProgress))
+        .await
+        .unwrap();
+    let kept = tasks::update(&mut tx, me, task.id, done(Status::Todo))
+        .await
+        .unwrap();
+    assert_eq!(kept.repeat, None);
+    assert!(tasks::get(&mut tx, next.id).await.is_ok());
+    // Without its date, it no longer comes back; cancelled, it does not either.
+    let dateless = Fields {
+        due: Some(None),
+        ..Default::default()
+    };
+    let one = tasks::update(&mut tx, me, next.id, dateless).await.unwrap();
+    assert_eq!(one.repeat, None);
     tx.commit().await.unwrap();
 }

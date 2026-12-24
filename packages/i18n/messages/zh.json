@@ -32,6 +32,21 @@
     "currencies": {
       "common": "最常用",
       "others": "其他所有"
+    },
+    "dates": {
+      "none": "无日期",
+      "clear": "移除日期",
+      "clearTime": "移除时间",
+      "time": "时间",
+      "timeOptional": "时间（可选）",
+      "months": "选择月份",
+      "years": "选择年份",
+      "nextMonth": "下个月",
+      "previousMonth": "上个月",
+      "nextYear": "下一年",
+      "previousYear": "上一年",
+      "nextYears": "后续年份",
+      "previousYears": "更早年份"
     }
   },
   "presence": {
@@ -2419,7 +2434,7 @@
       "dismiss": "忽略"
     },
     "lists": {
-      "manage": "列表和标签",
+      "manage": "管理列表和标签",
       "title": "列表、项目和标签",
       "intro": "删除列表会将其任务移回收件箱。",
       "lists": "列表和项目",
@@ -2467,17 +2482,13 @@
       "notes": "备注",
       "status": "状态",
       "priority": "优先级",
-      "dueDate": "截止日期",
-      "dueTime": "时间（可选）",
       "list": "列表",
       "assignee": "分配给",
       "nobody": "无人",
       "labels": "标签",
       "progress": "进度",
-      "agent": "Bragnan 正在处理",
+      "agent": "交给 Bragnan",
       "delete": "删除",
-      "confirmDelete": "永久删除",
-      "confirmDeleteWithSubtasks": "{count, plural, one {删除它及其子任务} other {删除它及其 # 个子任务}}",
       "subtasks": "子任务",
       "noSubtasks": "无子任务。",
       "addSubtask": "添加子任务",
@@ -2496,7 +2507,21 @@
       "removeReminder": "移除提醒",
       "addReminder": "在以下时间提醒我",
       "newReminder": "添加提醒",
-      "needsDate": "请先选择截止日期。"
+      "needsDate": "请先选择截止日期。",
+      "due": "截止日期",
+      "repeat": "重复",
+      "repeatHelp": "此任务完成后，下一个任务会自动添加。",
+      "newList": "新建列表…",
+      "newLabel": "新建标签…",
+      "noLabels": "无",
+      "addNamed": "添加“{name}”",
+      "percent": "进度百分比",
+      "agentHelp": "将任务标记为“交给 Bragnan”，以便当您询问剩余任务时它能找到。不会自动开始：当您需要时请主动要求。",
+      "agentAsk": "立即让它处理",
+      "agentAskHelp": "在聊天中准备请求。您阅读后发送。",
+      "agentRequest": "处理我的任务“{title}”。",
+      "deleteAsk": "删除“{title}”？此操作不可撤销。",
+      "deleteWithSubtasks": "{count, plural, one {删除“{title}”及其子任务？此操作不可撤销。} other {删除“{title}”及其 # 个子任务？此操作不可撤销。}}"
     },
     "linkKinds": {
       "run": "对话",
@@ -2520,7 +2545,8 @@
         "dependency_removed": "移除了等待",
         "link_added": "添加了链接",
         "link_removed": "移除了链接",
-        "reminder_added": "设置了提醒"
+        "reminder_added": "设置了提醒",
+        "repeated": "已添加下一个"
       },
       "fields": {
         "title": "标题",
@@ -2534,7 +2560,8 @@
         "assignee_user_id": "负责人",
         "assignee_agent": "Bragnan",
         "label_ids": "标签",
-        "accepted": "已接受"
+        "accepted": "已接受",
+        "repeat": "重复"
       }
     },
     "calendar": {
@@ -2555,6 +2582,15 @@
       "in_progress": "有人正在处理这个任务。",
       "done": "这个任务已完成：它不会阻碍任何事。",
       "cancelled": "这个任务已被放弃。"
+    },
+    "repeats": {
+      "never": "不重复",
+      "daily": "每天",
+      "weekdays": "周一至周五",
+      "weekly": "每周",
+      "biweekly": "每两周",
+      "monthly": "每月",
+      "yearly": "每年"
     }
   },
   "inbox": {
@@ -7892,9 +7928,6 @@
       "calendarFixed": "事件将保留在其创建的日历中。",
       "allDay": "全天",
       "startDate": "开始日期",
-      "startTime": "开始时间",
-      "endDate": "结束日期",
-      "endTime": "结束时间",
       "lastDay": "最后一天",
       "series": "此事件重复：更改它将更改所有重复事件。",
       "seriesOutlook": "此事件重复：在Outlook中，仅更改此事件。",
@@ -7913,7 +7946,9 @@
       "delete": "删除",
       "deleteConfirm": "删除此事件？",
       "deleteSeriesConfirm": "删除此事件及其所有重复事件？",
-      "create": "创建"
+      "create": "创建",
+      "starts": "开始",
+      "ends": "结束"
     },
     "openDayWith": "显示{day}（{count, plural, one {# 个条目} other {# 个条目}}）"
   },

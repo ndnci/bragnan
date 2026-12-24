@@ -296,7 +296,15 @@
     "complete": "将 {title} 标记为已完成",
     "reopen": "将 {title} 标记为未完成",
     "showDone": "显示已完成任务",
-    "hideDone": "隐藏已完成任务"
+    "hideDone": "隐藏已完成任务",
+    "repeats": {
+      "daily": "每天",
+      "weekdays": "周一至周五",
+      "weekly": "每周",
+      "biweekly": "每两周",
+      "monthly": "每月",
+      "yearly": "每年"
+    }
   },
   "files": {
     "upload": "上传",

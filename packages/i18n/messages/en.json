@@ -32,6 +32,21 @@
     "currencies": {
       "common": "Most used",
       "others": "All the others"
+    },
+    "dates": {
+      "none": "No date",
+      "clear": "Remove the date",
+      "clearTime": "Remove the time",
+      "time": "Time",
+      "timeOptional": "Time (optional)",
+      "months": "Choose a month",
+      "years": "Choose a year",
+      "nextMonth": "Next month",
+      "previousMonth": "Previous month",
+      "nextYear": "Next year",
+      "previousYear": "Previous year",
+      "nextYears": "Later years",
+      "previousYears": "Earlier years"
     }
   },
   "presence": {
@@ -2419,7 +2434,7 @@
       "dismiss": "Dismiss"
     },
     "lists": {
-      "manage": "Lists and labels",
+      "manage": "Manage lists and labels",
       "title": "Lists, projects and labels",
       "intro": "Deleting a list moves its tasks back to the inbox.",
       "lists": "Lists and projects",
@@ -2467,17 +2482,13 @@
       "notes": "Notes",
       "status": "Status",
       "priority": "Priority",
-      "dueDate": "Due date",
-      "dueTime": "Time (optional)",
       "list": "List",
       "assignee": "Assigned to",
       "nobody": "Nobody",
       "labels": "Labels",
       "progress": "Progress",
-      "agent": "Bragnan works on it",
+      "agent": "Leave it to Bragnan",
       "delete": "Delete",
-      "confirmDelete": "Delete for good",
-      "confirmDeleteWithSubtasks": "{count, plural, one {Delete it and its subtask} other {Delete it and its # subtasks}}",
       "subtasks": "Subtasks",
       "noSubtasks": "No subtasks.",
       "addSubtask": "Add a subtask",
@@ -2496,7 +2507,21 @@
       "removeReminder": "Remove the reminder",
       "addReminder": "Remind me at",
       "newReminder": "Add a reminder",
-      "needsDate": "Choose a due date first."
+      "needsDate": "Choose a due date first.",
+      "due": "Due",
+      "repeat": "Repeats",
+      "repeatHelp": "Once this task is done, the next one is added by itself.",
+      "newList": "New list…",
+      "newLabel": "New label…",
+      "noLabels": "None",
+      "addNamed": "Add “{name}”",
+      "percent": "Progress in percent",
+      "agentHelp": "Marks the task “For Bragnan”, so that it finds it when you ask what is left to it. Nothing starts by itself: ask it when you want it done.",
+      "agentAsk": "Ask it now",
+      "agentAskHelp": "Prepares the request in the chat. You read it and send it.",
+      "agentRequest": "Work on my task “{title}”.",
+      "deleteAsk": "Delete “{title}”? It cannot be brought back.",
+      "deleteWithSubtasks": "{count, plural, one {Delete “{title}” and its subtask? They cannot be brought back.} other {Delete “{title}” and its # subtasks? They cannot be brought back.}}"
     },
     "linkKinds": {
       "run": "conversation",
@@ -2520,7 +2545,8 @@
         "dependency_removed": "removed a wait",
         "link_added": "added a link",
         "link_removed": "removed a link",
-        "reminder_added": "set a reminder"
+        "reminder_added": "set a reminder",
+        "repeated": "added the next one"
       },
       "fields": {
         "title": "title",
@@ -2534,7 +2560,8 @@
         "assignee_user_id": "assignee",
         "assignee_agent": "Bragnan",
         "label_ids": "labels",
-        "accepted": "accepted"
+        "accepted": "accepted",
+        "repeat": "repetition"
       }
     },
     "calendar": {
@@ -2555,6 +2582,15 @@
       "in_progress": "Someone is working on this task.",
       "done": "This task is finished: it holds nothing up.",
       "cancelled": "This task was given up."
+    },
+    "repeats": {
+      "never": "Does not repeat",
+      "daily": "Every day",
+      "weekdays": "Monday to Friday",
+      "weekly": "Every week",
+      "biweekly": "Every two weeks",
+      "monthly": "Every month",
+      "yearly": "Every year"
     }
   },
   "inbox": {
@@ -7892,9 +7928,6 @@
       "calendarFixed": "An event stays in the calendar it was made in.",
       "allDay": "All day",
       "startDate": "Start date",
-      "startTime": "Start time",
-      "endDate": "End date",
-      "endTime": "End time",
       "lastDay": "Last day",
       "series": "This event repeats: changing it changes every occurrence.",
       "seriesOutlook": "This event repeats: in Outlook, only this occurrence changes.",
@@ -7913,7 +7946,9 @@
       "delete": "Delete",
       "deleteConfirm": "Delete this event?",
       "deleteSeriesConfirm": "Delete this event and every time it repeats?",
-      "create": "Create"
+      "create": "Create",
+      "starts": "Starts",
+      "ends": "Ends"
     },
     "openDayWith": "Show {day} ({count, plural, one {# entry} other {# entries}})"
   },

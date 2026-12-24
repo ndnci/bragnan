@@ -32,6 +32,21 @@
     "currencies": {
       "common": "Más usadas",
       "others": "Todas las demás"
+    },
+    "dates": {
+      "none": "Sin fecha",
+      "clear": "Eliminar la fecha",
+      "clearTime": "Eliminar la hora",
+      "time": "Hora",
+      "timeOptional": "Hora (opcional)",
+      "months": "Elegir un mes",
+      "years": "Elegir un año",
+      "nextMonth": "Mes siguiente",
+      "previousMonth": "Mes anterior",
+      "nextYear": "Año siguiente",
+      "previousYear": "Año anterior",
+      "nextYears": "Años posteriores",
+      "previousYears": "Años anteriores"
     }
   },
   "presence": {
@@ -2419,7 +2434,7 @@
       "dismiss": "Descartar"
     },
     "lists": {
-      "manage": "Listas y etiquetas",
+      "manage": "Gestionar listas y etiquetas",
       "title": "Listas, proyectos y etiquetas",
       "intro": "Al borrar una lista, sus tareas vuelven a la bandeja de entrada.",
       "lists": "Listas y proyectos",
@@ -2467,17 +2482,13 @@
       "notes": "Notas",
       "status": "Estado",
       "priority": "Prioridad",
-      "dueDate": "Fecha límite",
-      "dueTime": "Hora (opcional)",
       "list": "Lista",
       "assignee": "Asignada a",
       "nobody": "Nadie",
       "labels": "Etiquetas",
       "progress": "Progreso",
-      "agent": "Bragnan se encarga",
+      "agent": "Dejárselo a Bragnan",
       "delete": "Borrar",
-      "confirmDelete": "Borrar definitivamente",
-      "confirmDeleteWithSubtasks": "{count, plural, one {Borrar con su subtarea} other {Borrar con sus # subtareas}}",
       "subtasks": "Subtareas",
       "noSubtasks": "Sin subtareas.",
       "addSubtask": "Añadir una subtarea",
@@ -2496,7 +2507,21 @@
       "removeReminder": "Quitar el recordatorio",
       "addReminder": "Recuérdamelo el",
       "newReminder": "Añadir un recordatorio",
-      "needsDate": "Elige primero una fecha límite."
+      "needsDate": "Elige primero una fecha límite.",
+      "due": "Vence",
+      "repeat": "Se repite",
+      "repeatHelp": "Una vez que esta tarea esté hecha, la siguiente se añade sola.",
+      "newList": "Nueva lista…",
+      "newLabel": "Nueva etiqueta…",
+      "noLabels": "Ninguna",
+      "addNamed": "Añadir “{name}”",
+      "percent": "Progreso en porcentaje",
+      "agentHelp": "Marca la tarea como “Para Bragnan”, para que la encuentre cuando le preguntes qué le queda. Nada comienza por sí solo: pregúntale cuando quieras que se haga.",
+      "agentAsk": "Pedírselo ahora",
+      "agentAskHelp": "Prepara la solicitud en el chat. La lees y la envías.",
+      "agentRequest": "Trabaja en mi tarea “{title}”.",
+      "deleteAsk": "¿Eliminar “{title}”? No se puede recuperar.",
+      "deleteWithSubtasks": "{count, plural, one {¿Eliminar “{title}” y su subtarea? No se pueden recuperar.} other {¿Eliminar “{title}” y sus # subtareas? No se pueden recuperar.}}"
     },
     "linkKinds": {
       "run": "conversación",
@@ -2520,7 +2545,8 @@
         "dependency_removed": "quitó una espera",
         "link_added": "añadió un enlace",
         "link_removed": "quitó un enlace",
-        "reminder_added": "puso un recordatorio"
+        "reminder_added": "puso un recordatorio",
+        "repeated": "añadió la siguiente"
       },
       "fields": {
         "title": "título",
@@ -2534,7 +2560,8 @@
         "assignee_user_id": "asignación",
         "assignee_agent": "Bragnan",
         "label_ids": "etiquetas",
-        "accepted": "aceptada"
+        "accepted": "aceptada",
+        "repeat": "repetición"
       }
     },
     "calendar": {
@@ -2555,6 +2582,15 @@
       "in_progress": "Alguien está trabajando en esta tarea.",
       "done": "Esta tarea está terminada: ya no bloquea nada.",
       "cancelled": "Esta tarea se abandonó."
+    },
+    "repeats": {
+      "never": "No se repite",
+      "daily": "Cada día",
+      "weekdays": "De lunes a viernes",
+      "weekly": "Cada semana",
+      "biweekly": "Cada dos semanas",
+      "monthly": "Cada mes",
+      "yearly": "Cada año"
     }
   },
   "inbox": {
@@ -7892,9 +7928,6 @@
       "calendarFixed": "Un evento se queda en el calendario donde se creó.",
       "allDay": "Todo el día",
       "startDate": "Fecha de inicio",
-      "startTime": "Hora de inicio",
-      "endDate": "Fecha de fin",
-      "endTime": "Hora de fin",
       "lastDay": "Último día",
       "series": "Este evento se repite: cambiarlo cambia todas sus repeticiones.",
       "seriesOutlook": "Este evento se repite: en Outlook solo cambia esta repetición.",
@@ -7913,7 +7946,9 @@
       "delete": "Eliminar",
       "deleteConfirm": "¿Eliminar este evento?",
       "deleteSeriesConfirm": "¿Eliminar este evento y todas sus repeticiones?",
-      "create": "Crear"
+      "create": "Crear",
+      "starts": "Comienza",
+      "ends": "Termina"
     },
     "openDayWith": "Mostrar {day} ({count, plural, one {# elemento} other {# elementos}})"
   },

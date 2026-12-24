@@ -16815,6 +16815,11 @@ export interface components {
             status: components["schemas"]["Status"];
             title: string;
         };
+        /**
+         * @description How often a task comes back.
+         * @enum {string}
+         */
+        TaskRepeat: "daily" | "weekdays" | "weekly" | "biweekly" | "monthly" | "yearly";
         TaskRequest: {
             assignee_agent?: boolean | null;
             /** Format: uuid */
@@ -16838,6 +16843,7 @@ export interface components {
             priority?: number | null;
             /** Format: int32 */
             progress?: number | null;
+            repeat?: components["schemas"]["TaskRepeat"] | null;
             status?: components["schemas"]["Status"] | null;
             /** @description Required when creating. */
             title?: string | null;
@@ -16888,6 +16894,7 @@ export interface components {
             priority: number;
             /** Format: int32 */
             progress: number;
+            repeat?: components["schemas"]["TaskRepeat"] | null;
             status: components["schemas"]["Status"];
             /** Format: int64 */
             subtasks_done: number;

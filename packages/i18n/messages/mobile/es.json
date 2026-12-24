@@ -296,7 +296,15 @@
     "complete": "Marcar {title} como hecha",
     "reopen": "Marcar {title} como pendiente",
     "showDone": "Mostrar las tareas hechas",
-    "hideDone": "Ocultar las tareas hechas"
+    "hideDone": "Ocultar las tareas hechas",
+    "repeats": {
+      "daily": "Cada día",
+      "weekdays": "De lunes a viernes",
+      "weekly": "Cada semana",
+      "biweekly": "Cada dos semanas",
+      "monthly": "Cada mes",
+      "yearly": "Cada año"
+    }
   },
   "files": {
     "upload": "Subir",

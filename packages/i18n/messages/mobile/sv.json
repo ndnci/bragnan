@@ -296,7 +296,15 @@
     "complete": "Markera {title} som klar",
     "reopen": "Markera {title} som inte klar",
     "showDone": "Visa klara uppgifter",
-    "hideDone": "Dölj klara uppgifter"
+    "hideDone": "Dölj klara uppgifter",
+    "repeats": {
+      "daily": "Varje dag",
+      "weekdays": "Måndag till fredag",
+      "weekly": "Varje vecka",
+      "biweekly": "Varannan vecka",
+      "monthly": "Varje månad",
+      "yearly": "Varje år"
+    }
   },
   "files": {
     "upload": "Ladda upp",
