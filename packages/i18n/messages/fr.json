@@ -2730,6 +2730,11 @@
       "hour": "Heure",
       "needsEmail": "Le résumé part par e-mail : activez d’abord l’e-mail, dans la carte des canaux ci-dessus."
     },
+    "follow": {
+      "title": "Une boîte de réception toujours à jour",
+      "intro": "Une notification n’a plus rien à dire une fois que vous y avez répondu, ou que vous avez ouvert ce qu’elle concerne, dans l’application, dans le terminal ou via votre assistant. Ce qui attend encore votre décision reste non lu jusqu’à ce que vous décidiez.",
+      "enable": "Les marquer automatiquement comme lues"
+    },
     "try": {
       "title": "Arrivent-elles ?",
       "intro": "Un test passe tout de suite par tout ce qui est activé.",

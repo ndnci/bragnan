@@ -423,6 +423,7 @@ use crate::{error, routes};
         routes::tasks::delete_notification,
         routes::notifications::get_settings,
         routes::notifications::put_settings,
+        routes::notifications::seen,
         routes::notifications::list_devices,
         routes::notifications::add_device,
         routes::notifications::delete_device,

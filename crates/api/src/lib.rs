@@ -754,6 +754,7 @@ pub fn router(state: AppState) -> Router {
         .route("/notifications", get(routes::tasks::list_notifications))
         .route("/notifications/count", get(routes::tasks::count_notifications))
         .route("/notifications/read", post(routes::tasks::mark_read))
+        .route("/notifications/seen", post(routes::notifications::seen))
         .route(
             "/notifications/settings",
             get(routes::notifications::get_settings).put(routes::notifications::put_settings),

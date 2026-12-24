@@ -2730,6 +2730,11 @@
       "hour": "Horário",
       "needsEmail": "O resumo é enviado por e-mail: ative o e-mail primeiro, em Para onde vão as notificações."
     },
+    "follow": {
+      "title": "Uma caixa de entrada que acompanha o ritmo",
+      "intro": "Uma notificação não tem mais nada a dizer depois de a ter respondido ou aberto o conteúdo relacionado, na aplicação, no terminal ou através do seu assistente. O que ainda aguarda a sua decisão permanece não lido até que decida.",
+      "enable": "Marcá-las como lidas automaticamente"
+    },
     "try": {
       "title": "Chegam?",
       "intro": "Um teste passa por tudo o que está ativo, imediatamente.",

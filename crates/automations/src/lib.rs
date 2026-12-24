@@ -801,6 +801,7 @@ pub async fn create_for(
 /// Replaces the definition. The next run is computed again from now.
 pub async fn update(tx: &mut Tx, id: Uuid, d: &Definition, now: OffsetDateTime) -> Result<Automation, Error> {
     let current = get(tx, id).await?;
+    seen(tx, id).await?;
     // A script automation stays one (its program is approved apart), and nothing becomes one here.
     if (current.action == Action::Script) != (d.action == Action::Script) {
         return Err(Error::field("action", "invalid"));
@@ -845,6 +846,8 @@ pub async fn update(tx: &mut Tx, id: Uuid, d: &Definition, now: OffsetDateTime) 
 }
 
 pub async fn delete(tx: &mut Tx, id: Uuid) -> Result<(), Error> {
+    seen(tx, id).await?;
+    bragnan_notify::follow::settled_about(tx, "automation.approval", id).await?;
     let r = sqlx::query("DELETE FROM automations WHERE id = $1 AND user_id = app_user()")
         .bind(id)
         .execute(&mut **tx)
@@ -881,6 +884,13 @@ pub(crate) fn definition_of(a: &Automation) -> Definition {
     }
 }
 
+/// Whoever changes an automation has seen it: what they were told about it is read.
+async fn seen(tx: &mut Tx, id: Uuid) -> Result<(), Error> {
+    bragnan_notify::follow::opened(tx, "automation", Some(&id.to_string()))
+        .await
+        .map(|_| ())
+}
+
 /// Pauses: nothing runs, queued runs are cancelled. Resuming computes the next run from now
 /// (missed occurrences while paused are not caught up).
 pub async fn set_paused(
@@ -889,6 +899,7 @@ pub async fn set_paused(
     paused: bool,
     now: OffsetDateTime,
 ) -> Result<Automation, Error> {
+    seen(tx, id).await?;
     let a = get(tx, id).await?;
     let next = if paused {
         None

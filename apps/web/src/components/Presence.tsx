@@ -28,6 +28,7 @@ import { useLiveCards, useTopic } from "@/lib/board";
 import { errorMessage } from "@/lib/errors";
 import { setLocaleCookie } from "@/lib/locale";
 import { useAddress } from "@/lib/address";
+import { useSeen } from "@/lib/seen";
 import { useGrowSmoothly } from "@/lib/growSmoothly";
 import { takeFragment } from "@/lib/fragment";
 import { takeNext } from "@/lib/nextPage";
@@ -79,6 +80,7 @@ export function Presence({ opening }: { opening?: string }) {
   const me = useMe();
   const setup = useSetupStatus();
   useAddress();
+  useSeen();
   const presence = useUi((s) => s.presence);
   const setPresence = useUi((s) => s.setPresence);
   const menuOpen = useUi((s) => s.menuOpen);

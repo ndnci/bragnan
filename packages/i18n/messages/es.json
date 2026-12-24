@@ -2730,6 +2730,11 @@
       "hour": "Hora",
       "needsEmail": "El resumen se envía por correo: activa primero el correo, en la tarjeta de canales de arriba."
     },
+    "follow": {
+      "title": "Una bandeja de entrada que se mantiene al día",
+      "intro": "Una notificación ya no tiene nada que decir una vez que la has respondido, o abierto su contenido, en la aplicación, en la terminal o mediante tu asistente. Lo que aún espera tu decisión permanece sin leer hasta que decidas.",
+      "enable": "Marcarlas como leídas automáticamente"
+    },
     "try": {
       "title": "¿Llegan?",
       "intro": "Una prueba pasa enseguida por todo lo que está activado.",

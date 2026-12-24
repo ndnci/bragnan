@@ -2730,6 +2730,11 @@
       "hour": "Aika",
       "needsEmail": "Kooste lähetetään sähköpostitse: ota sähköposti ensin käyttöön kohdasta Minne ilmoitukset menevät."
     },
+    "follow": {
+      "title": "Saapuneet, jotka pysyvät mukana",
+      "intro": "Ilmoituksella ei ole enää mitään sanottavaa, kun olet vastannut siihen tai avannut sen sisällön sovelluksessa, päätteellä tai avustajasi kautta. Se, mikä vielä odottaa päätöstäsi, pysyy lukemattomana, kunnes päätät.",
+      "enable": "Merkitse ne automaattisesti luetuiksi"
+    },
     "try": {
       "title": "Saapuvatko ne?",
       "intro": "Testi käy läpi kaiken, mikä on päällä, heti.",

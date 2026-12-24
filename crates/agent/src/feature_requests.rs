@@ -400,6 +400,7 @@ async fn answer(db: &Db, scope: Scope, feature: Feature, on: bool) -> Result<(),
         .await?;
     }
     tx.commit().await.map_err(db_err)?;
+    answered(db, asked.iter().map(|(id, _)| *id)).await?;
     for (id, user) in asked {
         tell(db, id, user, feature, on).await?;
     }
@@ -423,12 +424,21 @@ pub async fn settle(db: &Db, by: Option<Scope>, here: &Here) -> Result<(), Error
     .fetch_all(db.system())
     .await
     .map_err(db_err)?;
+    answered(db, asked.iter().map(|(id, ..)| *id)).await?;
     for (id, user, feature) in asked {
         if let Some(feature) = Feature::parse(&feature) {
             tell(db, id, user, feature, true).await?;
         }
     }
     Ok(())
+}
+
+/// Every administrator was told of these requests: they are decided, nobody else has to look.
+async fn answered(db: &Db, requests: impl Iterator<Item = Uuid>) -> Result<(), Error> {
+    let told: Vec<String> = requests
+        .map(|id| format!("instance.feature_request:{id}"))
+        .collect();
+    bragnan_notify::follow::settled_for_everyone(db.system(), &told).await
 }
 
 /// Tells the person who asked what the administrators decided.

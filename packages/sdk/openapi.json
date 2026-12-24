@@ -18654,6 +18654,45 @@
         }
       }
     },
+    "/api/v1/notifications/seen": {
+      "post": {
+        "tags": [
+          "notifications"
+        ],
+        "summary": "The caller opened something: what they were told about it is read, unless it waits for a decision or\nthey turned this off.",
+        "operationId": "seenElsewhere",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Seen"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SeenResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/notifications/settings": {
       "get": {
         "tags": [
@@ -44011,6 +44050,10 @@
           "email_enabled": {
             "type": "boolean"
           },
+          "follow": {
+            "type": "boolean",
+            "description": "What was decided or seen elsewhere is read by itself in the inbox (`crate::follow`)."
+          },
           "kinds": {
             "type": "object",
             "additionalProperties": {
@@ -48952,6 +48995,40 @@
           "login",
           "note"
         ]
+      },
+      "Seen": {
+        "type": "object",
+        "description": "What was just opened, as the `subject` of a notification says it.",
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What it names; none when there is only one (`health`)."
+          },
+          "kind": {
+            "type": "string",
+            "description": "`task`, `automation`, `settings`…"
+          }
+        }
+      },
+      "SeenResult": {
+        "type": "object",
+        "required": [
+          "updated"
+        ],
+        "properties": {
+          "updated": {
+            "type": "integer",
+            "format": "int64",
+            "description": "How many notifications are read now.",
+            "minimum": 0
+          }
+        }
       },
       "SendTeaching": {
         "type": "object",

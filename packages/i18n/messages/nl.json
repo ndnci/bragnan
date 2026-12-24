@@ -2730,6 +2730,11 @@
       "hour": "Tijd",
       "needsEmail": "De samenvatting wordt per e-mail verzonden: zet e-mail eerst aan, onder 'Waar meldingen naartoe gaan'."
     },
+    "follow": {
+      "title": "Een inbox die bijblijft",
+      "intro": "Een melding heeft niets meer te zeggen zodra je deze hebt beantwoord, of geopend waar het over gaat, in de app, in de terminal of via jouw assistent. Wat nog wacht op jouw beslissing blijft ongelezen tot je beslist.",
+      "enable": "Automatisch als gelezen markeren"
+    },
     "try": {
       "title": "Komen ze aan?",
       "intro": "Een test doorloopt alles wat aan staat, meteen.",

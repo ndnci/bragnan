@@ -2730,6 +2730,11 @@
       "hour": "Tid",
       "needsEmail": "Sammanfattningen skickas via e-post: slå på e-post först, under Var notifieringar hamnar."
     },
+    "follow": {
+      "title": "En inkorg som håller jämna steg",
+      "intro": "En notis har inget mer att säga när du har svarat på den, eller öppnat det den handlar om, i appen, i terminalen eller via din assistent. Det som fortfarande väntar på ditt beslut förblir oläst tills du bestämmer dig.",
+      "enable": "Markera dem automatiskt som lästa"
+    },
     "try": {
       "title": "Kommer de fram?",
       "intro": "Ett test skickas via allt som är på, direkt.",

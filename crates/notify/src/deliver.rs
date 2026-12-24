@@ -334,6 +334,7 @@ pub async fn dispatch(pool: &PgPool, ch: &Channels, now: OffsetDateTime) -> Resu
             r.digest_enabled,
             r.digest_hour,
             r.chat_enabled,
+            true,
         ));
         let stale = now - r.created_at > STALE_AFTER;
         for (channel, available, name) in [
@@ -621,6 +622,7 @@ async fn skip_reason(
         false,
         8,
         d.chat_enabled,
+        true,
     ));
     if !s.wants(channel, &d.kind) {
         return Ok(Some(Result_::Skipped("disabled")));

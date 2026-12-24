@@ -5670,6 +5670,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/notifications/seen": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * The caller opened something: what they were told about it is read, unless it waits for a decision or
+         *     they turned this off.
+         */
+        post: operations["seenElsewhere"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/notifications/settings": {
         parameters: {
             query?: never;
@@ -13848,6 +13868,8 @@ export interface components {
              */
             digest_hour: number;
             email_enabled: boolean;
+            /** @description What was decided or seen elsewhere is read by itself in the inbox (`crate::follow`). */
+            follow?: boolean;
             kinds?: {
                 [key: string]: components["schemas"]["NotificationKindChannels"];
             };
@@ -15607,6 +15629,20 @@ export interface components {
         };
         /** @enum {string} */
         SecretKind: "api_key" | "login" | "note";
+        /** @description What was just opened, as the `subject` of a notification says it. */
+        Seen: {
+            /** @description What it names; none when there is only one (`health`). */
+            id?: string | null;
+            /** @description `task`, `automation`, `settings`… */
+            kind: string;
+        };
+        SeenResult: {
+            /**
+             * Format: int64
+             * @description How many notifications are read now.
+             */
+            updated: number;
+        };
         /** @description Where the examples go, asked by the person from the screen. */
         SendTeaching: {
             /** @description The small model to start from. */
@@ -31969,6 +32005,37 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MarkedRead"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    seenElsewhere: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Seen"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SeenResult"];
                 };
             };
             422: {

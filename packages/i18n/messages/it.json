@@ -2730,6 +2730,11 @@
       "hour": "Ora",
       "needsEmail": "Il riepilogo arriva per email: attiva prima l’email, nella scheda dei canali qui sopra."
     },
+    "follow": {
+      "title": "Una casella sempre aggiornata",
+      "intro": "Una notifica non ha più nulla da dire una volta che le hai risposto o hai aperto ciò di cui parla, nell'app, nel terminale o tramite il tuo assistente. Ciò che attende ancora la tua decisione rimane non letto finché non decidi.",
+      "enable": "Contrassegnale come lette automaticamente"
+    },
     "try": {
       "title": "Arrivano?",
       "intro": "Una prova passa subito da tutto ciò che è attivo.",
