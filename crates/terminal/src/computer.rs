@@ -1,3 +1,4 @@
+// The text of a test, encoded. cspell:ignore Ckxld
 //! `bragnan computer`: Bragnan on this computer, without a window (ADR-0144). What is allowed is chosen here
 //! and kept here; the app shows it, and cannot change it.
 

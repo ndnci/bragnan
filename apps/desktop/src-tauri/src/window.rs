@@ -243,7 +243,7 @@ fn build(app: &AppHandle, id: &str, base: &Url) -> Result<WebviewWindow> {
         });
     // macOS keeps what a window stores under a name, not in a folder.
     #[cfg(target_os = "macos")]
-    let builder = builder.data_store_identifier(name_of_store(id));
+    let builder = builder.profile_identifier(name_of_store(id));
     let window = builder.build()?;
     let (app, seen) = (app.clone(), window.clone());
     window.on_window_event(move |event| {

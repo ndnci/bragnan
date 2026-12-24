@@ -277,10 +277,8 @@ fn an_import_link_is_the_instances_own_page_and_carries_no_content() {
         json!(["archive", "ssh"]),
         "the person uploads an archive or lets the instance fetch the folder over SSH (ADR-0057)"
     );
-    for platform in schema["$defs"]["ImportPlatform"]["enum"].as_array().unwrap() {
-        let p = platform.as_str().unwrap();
-        assert!(bragnan_agent::imports::Platform::parse(p).is_some(), "{p}");
-    }
+    let platforms = bragnan_agent::imports::PLATFORMS.map(|p| json!(p));
+    assert_eq!(schema["$defs"]["ImportPlatform"]["enum"], json!(platforms));
     for public_url in ["https://ada.bragnan.example", "https://ada.bragnan.example/"] {
         let link = json!({
             "instance_id": Uuid::now_v7(),

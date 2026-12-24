@@ -99,7 +99,11 @@ function List({ onOpen }: { onOpen: (id: string) => void }) {
                   </span>
                 </span>
                 <State computer={c} />
-                <IconChevronRight size={16} className="shrink-0 text-muted rtl:rotate-180" aria-hidden="true" />
+                <IconChevronRight
+                  size={16}
+                  className="shrink-0 text-muted rtl:rotate-180"
+                  aria-hidden="true"
+                />
               </button>
             </li>
           ))}
@@ -166,7 +170,8 @@ function One({ computer: c, onGone }: { computer: Computer; onGone: () => void }
   const name = c.name ?? t("unnamed");
   const system = SYSTEMS[c.system];
   const ask = async () => {
-    if (!(await confirmAction({ message: t("disconnectAsk", { name }), confirmLabel: t("disconnect") }))) return;
+    if (!(await confirmAction({ message: t("disconnectAsk", { name }), confirmLabel: t("disconnect") })))
+      return;
     disconnect.mutate(c.id, {
       onSuccess: () => {
         notify.saved(t("disconnected", { name }));
@@ -370,7 +375,9 @@ function Ways({ onCancel, onCreated }: { onCancel: () => void; onCreated: (c: Ne
         data={(["desktop", "terminal"] as const).map((w) => ({ value: w, label: t(`ways.${w}`) }))}
       />
       <p className="m-0 text-sm text-ink">{t(`waysHelp.${way}`)}</p>
-      <GuideLink page={way === "desktop" ? "docs/guide/desktop#install-it" : "docs/guide/terminal#install-it"} />
+      <GuideLink
+        page={way === "desktop" ? "docs/guide/desktop#install-it" : "docs/guide/terminal#install-it"}
+      />
       {way === "terminal" && (
         <TextInput
           label={tc("pairing.label")}

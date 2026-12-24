@@ -31,9 +31,9 @@ jobs:
       matrix:
         include:
           # The oldest Ubuntu with the libraries: the program then starts on the later ones too.
-          - { name: Linux, runner: ubuntu-22.04, bundles: "appimage,deb,rpm" }
-          - { name: Windows, runner: windows-2025, bundles: nsis }
-          - { name: macOS, runner: macos-15, bundles: "app,dmg", target: universal-apple-darwin }
+          - { name: Linux, runner: ubuntu-22.04, bundles: "appimage,deb,rpm", files: 3 }
+          - { name: Windows, runner: windows-2025, bundles: nsis, files: 1 }
+          - { name: macOS, runner: macos-15, bundles: "app,dmg", target: universal-apple-darwin, files: 1 }
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     defaults:
@@ -77,13 +77,30 @@ jobs:
           # Names without the version: the guide links to those of the latest release.
           out="$GITHUB_WORKSPACE/out"
           mkdir -p "$out"
-          one() { find "$GITHUB_WORKSPACE/target/desktop" -path '*/bundle/*' -type f -name "$1" -exec cp {} "$out/$2" \;; }
-          one '*.AppImage' bragnan-desktop-linux.AppImage
-          one '*.deb' bragnan-desktop-linux.deb
-          one '*.rpm' bragnan-desktop-linux.rpm
-          one '*-setup.exe' bragnan-desktop-windows-setup.exe
-          one '*.dmg' bragnan-desktop-macos.dmg
+          # Counted with -eq: on macOS, wc puts spaces before the number.
+          # One file for each, and no other: the tools that make an AppImage are some themselves, in the same folder.
+          one() {
+            local found
+            found=$(find "$GITHUB_WORKSPACE/target/desktop" -path "*/bundle/$1" -type f)
+            [ -n "$found" ] || return 0
+            [ "$(wc -l <<< "$found")" -eq 1 ] || { echo "Several files for $2: $found"; exit 1; }
+            cp "$found" "$out/$2"
+          }
+          one 'appimage/Bragnan_*.AppImage' bragnan-desktop-linux.AppImage
+          one 'deb/Bragnan_*.deb' bragnan-desktop-linux.deb
+          one 'rpm/Bragnan-*.rpm' bragnan-desktop-linux.rpm
+          one 'nsis/Bragnan_*-setup.exe' bragnan-desktop-windows-setup.exe
+          one 'dmg/Bragnan_*.dmg' bragnan-desktop-macos.dmg
+          [ "$(find "$out" -type f | wc -l)" -eq ${{ matrix.files }} ] || { ls -l "$out"; exit 1; }
           ls -l "$out"
+      - name: The AppImage starts, and stays
+        if: runner.os == 'Linux'
+        run: |
+          status=0
+          dbus-run-session -- xvfb-run -a timeout 20 "$GITHUB_WORKSPACE/out/bragnan-desktop-linux.AppImage" \
+            --appimage-extract-and-run || status=$?
+          # Stopped by us, not by itself.
+          [ "$status" = 124 ]
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: desktop-${{ matrix.name }}

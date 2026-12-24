@@ -262,6 +262,12 @@ async fn perform(
             vec!["main-domain".into(), domain.clone()]
         }
         Action::MainDomain { .. } => return Err("not a host name".into()),
+        Action::Memory { service, mb } if mb.is_none_or(|n| service.accepts(n)) => vec![
+            "memory".into(),
+            service.name().into(),
+            mb.map_or_else(|| "default".to_owned(), |n| n.to_string()),
+        ],
+        Action::Memory { .. } => return Err("not a limit of memory this service starts with".into()),
         Action::Update { version } => {
             let version = version.clone();
             return update(install, job, log, updates, &version).await;

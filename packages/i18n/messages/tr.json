@@ -938,6 +938,17 @@
       "container": "gVisor olmadan",
       "unreachable": "Yanıt vermiyor",
       "initial": "Burada birini değiştirene kadar bunlar sunucunun başlangıç ayarlarıdır.",
+      "limits": {
+        "title": "Sınırlar",
+        "intro": "Bu sunucuda {memory} bellek ve {processors} var. Boş bırakılan bir alan sunucuyu takip eder ve onunla birlikte değişir. Değişiklikler bundan sonra başlayanlar için geçerlidir: açık olan hiçbir şey durdurulmaz.",
+        "processors": "{count, plural, one {# işlemci} other {# işlemci}}",
+        "auto": "Otomatik: {value}",
+        "recommended": "Burada önerilen: {value}. {min} ile {max} arasında.",
+        "fixed": "Sunucuda, kum havuzunun ortamında ayarlanmış: orada değiştirilir.",
+        "tooMuch": "Her şey aynı anda açıkken, bu sunucunun belleği yetmeyebilir: programlar bitmeden durdurulur.",
+        "save": "Sınırları kaydet",
+        "allAuto": "Otomatiğe dön"
+      },
       "internet": {
         "label": "Programlar için internet erişimi",
         "hint": "Programlar ve MCP sunucuları, kum havuzunun izin verdiği sitelere erişebilir. Her kullanım, kişi izin vermedikçe önce kişiye sorar.",
@@ -1369,8 +1380,8 @@
       "token_url": "Token veren adresi girin.",
       "not_the_login_site": "Girişin kendi sitesini (veya onun bir alt alan adını) kullanın.",
       "unsafe_archive": "Bu arşiv güvenli bir şekilde açılamıyor: dışarıya giden yollar içeriyor veya hasarlı.",
-      "not_an_archive": "Bir zip veya tar.gz arşivi seçin.",
-      "not_from_an_agent": "Bu arşiv OpenClaw, Hermes Agent, Claude Code veya bir ChatGPT dışa aktarmasından değil.",
+      "not_an_archive": "Bir zip, tar.gz veya asistanınızın dışa aktardığı dosyayı seçin.",
+      "not_from_an_agent": "Bu dosyada Bragnan'ın okuyabileceği bir asistan tanınmadı. Verilerini nasıl alacağınızı yukarıdaki listeden kontrol edin.",
       "invalid_card_number": "Bu geçerli bir kart numarası değil.",
       "invalid_expiry": "Son kullanma tarihini AA/YY olarak yazın.",
       "invalid_cvc": "Güvenlik kodu 3 veya 4 hanelidir.",
@@ -2674,6 +2685,7 @@
       "instance": {
         "strain": "Sunucu zorlanıyor",
         "sandbox_off": "Kod korumalı alanı kapalı",
+        "sandbox_limits": "Kod kum havuzunun sınırları",
         "update": "Bragnan Güncellemesi",
         "slow_request": "Yavaş istek",
         "feature_request": "Özellik talebi",
@@ -7458,9 +7470,37 @@
   },
   "agentImports": {
     "title": "Başka bir asistandan içe aktar",
-    "intro": "OpenClaw, Hermes Agent, Claude Code veya ChatGPT'den talimatlarınızı, hafızanızı, becerilerinizi, konuşmalarınızı ve anahtarlarınızı getirin. Hiçbir şey içe aktarılmadan önce her şeyi görürsünüz.",
-    "sources": "Asistanı durdurun, ardından klasörünün (~/.openclaw, ~/.hermes veya ~/.claude) zip ya da tar.gz arşivini veya ChatGPT'nin size gönderdiği veri dışa aktarımını yükleyin. İçe aktardığınız arşiv, siz silene kadar şifreli olarak saklanır: yolda hiçbir şey kaybolamaz.",
-    "choose": "Bir arşiv seç",
+    "intro": "Başka bir asistandan talimatlarınızı, belleğinizi, konuşmalarınızı, otomasyonlarınızı, görevlerinizi, becerilerinizi, dosyalarınızı ve anahtarlarınızı getirin. Hiçbir şey içe aktarılmadan önce her şeyi görürsünüz.",
+    "sources": "Klasörünün bir zip veya tar.gz dosyasını ya da dışa aktardığı dosyayı olduğu gibi yükleyin: Bragnan hangi asistandan geldiğini kendi başına görür. İçe aktardığınız arşiv, siz silene kadar şifreli olarak saklanır: yolda hiçbir şey kaybolamaz.",
+    "from": "Hangi asistandan geliyorsunuz?",
+    "fromHint": "Verilerinin nerede olduğunu görmek için. Bragnan onu kendi başına tanır.",
+    "how": {
+      "openclaw": "Durdurun, ardından tüm ~/.openclaw klasörünü zip veya tar.gz yapın. Kendi yedekleme komutu eski konuşmaları atlar. Bragnan ayrıca klasörü sunucusundan (SSH) da alabilir.",
+      "hermes": "Durdurun, ardından tüm ~/.hermes klasörünü zip veya tar.gz yapın. Bir profili dışa aktarmak konuşmaları atlar. Bragnan ayrıca klasörü sunucusundan (SSH) da alabilir.",
+      "claude_code": "~/.claude klasörünü zip veya tar.gz yapın ya da bırakın, Bragnan bulunduğu sunucudan (SSH) alsın.",
+      "chatgpt": "ChatGPT'de: Ayarlar, Veri kontrolleri, Verileri dışa aktar. E-postayla bir zip bağlantısı gelir. Birden fazla zip varsa, bunları birbiri ardına içe aktarın.",
+      "claude": "Claude'da: Ayarlar, Gizlilik, Verileri dışa aktar. Birden fazla zip (konuşmalar, projeler, bellek) varsa, bunları birbiri ardına içe aktarın. Gönderdiğiniz dosyalar bunun içinde değildir.",
+      "gemini": "takeout.google.com'da: Etkinliğim'i seçin, yalnızca Gemini Uygulamaları'nı ve format olarak JSON'u seçin. Google, bir sorunun hangi konuşmada olduğunu söylemez: yakın zamanda sorulanlar bir araya getirilir.",
+      "grok": "Grok'ta: Ayarlar, Veri kontrolleri, Verilerinizi indirin. Zip'i olduğu gibi içe aktarın.",
+      "deepseek": "DeepSeek'te: Ayarlar, Veri, Verileri dışa aktar. Zip'i olduğu gibi içe aktarın.",
+      "mistral": "admin.mistral.ai'de, Hesap: verilerinizi dışa aktarın. Zip'i olduğu gibi içe aktarın.",
+      "perplexity": "Perplexity'de: Ayarlar, verilerinizi dışa aktarın. Soruları ve cevapları içerir, kaynaklarını değil.",
+      "openbot": "OpenBot'ta: geçmiş ve dosyalar işaretliyken bir aktarım dosyası oluşturun. Parolalar ve anahtarlar asla bunun içinde değildir.",
+      "nanobot": "Durdurun, ardından tüm ~/.nanobot klasörünü zip veya tar.gz yapın ya da bırakın, Bragnan bulunduğu sunucudan (SSH) alsın.",
+      "zeroclaw": "Durdurun, ardından tüm ~/.zeroclaw klasörünü zip veya tar.gz yapın ya da bırakın, Bragnan bulunduğu sunucudan (SSH) alsın.",
+      "nullclaw": "Durdurun, ardından tüm ~/.nullclaw klasörünü zip veya tar.gz yapın ya da bırakın, Bragnan bulunduğu sunucudan (SSH) alsın.",
+      "picoclaw": "Durdurun, ardından tüm ~/.picoclaw klasörünü zip veya tar.gz yapın ya da bırakın, Bragnan bulunduğu sunucudan (SSH) alsın.",
+      "nanoclaw": "Durdurun, ardından data ve groups klasörlerini birlikte zip veya tar.gz yapın ya da bırakın, Bragnan bulundukları sunucudan (SSH) alsın.",
+      "open_webui": "En iyisi, webui.db ve yüklemeleri içeren veri klasörüdür. O olmadan, ayarlarındaki tüm sohbetlerin dışa aktarımı yalnızca konuşmaları içerir.",
+      "librechat": "Her seferinde bir konuşmayı JSON olarak dışa aktarır: birkaçını bir zip'e koyarak birlikte içe aktarın.",
+      "lobehub": "Ayarlarında, tüm verilerinizi dışa aktarın: bir JSON dosyası. Dosyalarınız ve bilgi tabanlarınız bunun içinde değildir.",
+      "anythingllm": "anythingllm.db içeren depolama klasörü, bir zip içinde. Sohbet dışa aktarımı çoğunu atlar.",
+      "khoj": "Ayarlarında, sohbetlerinizi dışa aktarın: bir JSON dosyası.",
+      "goose": "~/.local/share/goose klasörü, sessions/sessions.db ile birlikte bir zip içinde.",
+      "jan": "Veri klasörü bir zip içinde: ayarlar nerede olduğunu söyler. Threads klasörü bunun içindedir.",
+      "chatbox": "Ayarlarında, Veri yedekleme: konuşmalar dahil her şeyi dışa aktarın."
+    },
+    "choose": "Bir dosya seçin",
     "uploading": "Arşiv yükleniyor",
     "reading": "Arşiv okunuyor…",
     "history": "İçe aktarımlarınız",
@@ -7470,7 +7510,27 @@
       "openclaw": "OpenClaw",
       "hermes": "Hermes Agent",
       "claude_code": "Claude Code",
-      "chatgpt": "ChatGPT"
+      "chatgpt": "ChatGPT",
+      "claude": "Claude",
+      "gemini": "Gemini",
+      "grok": "Grok",
+      "deepseek": "DeepSeek",
+      "mistral": "Mistral",
+      "perplexity": "Perplexity",
+      "openbot": "OpenBot",
+      "nanobot": "nanobot",
+      "zeroclaw": "ZeroClaw",
+      "nullclaw": "NullClaw",
+      "picoclaw": "PicoClaw",
+      "nanoclaw": "NanoClaw",
+      "open_webui": "Open WebUI",
+      "librechat": "LibreChat",
+      "lobehub": "LobeHub",
+      "anythingllm": "AnythingLLM",
+      "khoj": "Khoj",
+      "goose": "Goose",
+      "jan": "Jan",
+      "chatbox": "Chatbox"
     },
     "status": {
       "previewed": "Sizi bekliyor",
@@ -7701,6 +7761,10 @@
         "openclaw": "OpenClaw (~/.openclaw)",
         "hermes": "Hermes Agent (~/.hermes)",
         "claude_code": "Claude Code (~/.claude)",
+        "nanobot": "nanobot (~/.nanobot)",
+        "zeroclaw": "ZeroClaw (~/.zeroclaw)",
+        "nullclaw": "NullClaw (~/.nullclaw)",
+        "picoclaw": "PicoClaw (~/.picoclaw)",
         "path": "Başka bir klasör"
       },
       "path": "Klasör",
@@ -7929,6 +7993,42 @@
         "removing": "Asistan Signal'de yanıtlamayı durdurur. Hesabın anahtarları diskte kalır ve hizmeti yeniden kurarsanız geri gelir."
       }
     },
+    "memory": {
+      "title": "Her hizmetin belleği",
+      "intro": "Her hizmetin bu sunucudan alabileceği en fazla miktar. Bir sınır olmazsa, biri diğerlerine hiçbir şey bırakmayabilir.",
+      "needsManager": "Bragnan, yöneticisi çalıştığında bu sınırları bir düğmeyle değiştirebilir. O zamana kadar, sunucuda, Bragnan'ın kurulu olduğu klasörde, örneğin 3 GB için:",
+      "silent": "Yönetici yanıt vermiyor. Sunucuda, Bragnan'ın kurulu olduğu klasörde şu komutla kapsayıcısının çalıştığını kontrol edin:",
+      "onPlatform": "Platformunuz her hizmetin belleğini ayarlar: orada değiştirin.",
+      "uses": "{most} belleğin {used} kadarını kullanıyor.",
+      "usesUnlimited": "{used} kullanıyor, sınırsız.",
+      "limit": "En fazla {most}.",
+      "unlimited": "Sınırsız.",
+      "chosen": "Burada seçildi.",
+      "busy": "Başka bir iş çalışıyor. Bitene kadar bekleyin.",
+      "change": "Değiştir",
+      "changeOf": "Belleğini değiştir: {name}",
+      "most": "En fazla bellek",
+      "range": "{min} ile {max} arası, bu sunucunun tüm belleği.",
+      "auto": "Otomatik: {value}",
+      "empty": "Alan boş olduğunda, Bragnan miktarı seçer.",
+      "belowUse": "Şu anda {used} kullanıyor: daha azıyla, işinin ortasında durabilir.",
+      "restarts": "Yalnızca bu hizmet yeniden başlar, devam eden işlem tamamlandığında. O kadar bellek ile çalışmazsa, Bragnan ona eskiden sahip olduğu belleği geri verir.",
+      "api": {
+        "name": "Bragnan'ın kendisi (API)",
+        "about": "Ekranlara, telefona ve terminale yanıt verir. Daha fazla bellek, aynı anda birçok kişi Bragnan'ı kullandığında yardımcı olur."
+      },
+      "worker": {
+        "name": "Arka planda çalışma (worker)",
+        "about": "İstekleri yanıtlar, dosyaları okur ve anılarda anlama göre arama yapar. Daha fazla bellek; büyük dosyalar, aynı anda birden çok istek ve aramanın hassas modeli için yardımcı olur."
+      },
+      "web": {
+        "name": "Ekranlar (web)",
+        "about": "Ekranları tarayıcılara gönderir. Nadiren daha fazlasına ihtiyaç duyar."
+      },
+      "part": {
+        "about": "Bu isteğe bağlı bölümün, Bragnan'ın geri kalanından ayrı olarak kendi sınırı vardır."
+      }
+    },
     "backups": {
       "title": "Yedekler",
       "intro": "Veritabanı, dosyalar ve yedekler şifrelendiğinde kasa anahtarı.",
@@ -7990,7 +8090,8 @@
       },
       "mainDomain": "{domain} ana alan adı yap",
       "restart": "Bragnan'ı yeniden başlat",
-      "reboot": "Sunucuyu yeniden başlat"
+      "reboot": "Sunucuyu yeniden başlat",
+      "memory": "Belleği değiştir: {part}"
     },
     "restart": {
       "title": "Yeniden Başlat",
@@ -10285,6 +10386,46 @@
         "count": "Kaç tane",
         "days": "Gün olarak, bundan eski değil",
         "gb": "GB olarak, hepsi birlikte, bundan fazla değil"
+      },
+      "sandbox_programs": {
+        "name": "Programlar ve tarayıcı",
+        "about": "Asistanın yazdığı programların, MCP sunucularının ve tarayıcısının bu sunucudan alabileceği kaynaklar. Boş bırakılan bir sınır, sunucunun belleğini ve işlemcilerini takip eder.",
+        "runs": "Aynı anda",
+        "runsHint": "Programlar ve tarayıcılar birlikte. Diğerleri sıralarını bekler.",
+        "run_memory_mb": "Bir programın belleği",
+        "run_memory_mbHint": "Daha fazlasına ihtiyaç duyan bir program durdurulur.",
+        "run_cpus": "Bir programın işlemcileri",
+        "run_cpusHint": "Bir programın ne kadar hızlı çalışabileceği.",
+        "run_pids": "Bir programın süreçleri",
+        "run_pidsHint": "Bir programın aynı anda kaç şey yapabileceği.",
+        "run_work_mb": "Bir programın disk alanı",
+        "run_work_mbHint": "Okuduğu ve yazdığı dosyalar için. Bittiğinde boşaltılır.",
+        "browser_memory_mb": "Bir tarayıcının belleği",
+        "browser_memory_mbHint": "Ağır sayfalar daha fazlasına ihtiyaç duyar."
+      },
+      "sandbox_workshops": {
+        "name": "Atölyeler",
+        "about": "Her kişinin asistanının yazılım kurduğu atölyelerin bu sunucudan alabileceği kaynaklar. Boş bırakılan bir sınır, sunucunun belleğini ve işlemcilerini takip eder.",
+        "workshops": "Aynı anda açık",
+        "workshopsHint": "Bir atölye kullanılmadığında kendi kendine kapanır. Diğerleri sıralarını bekler.",
+        "workshop_memory_mb": "Bir atölyenin belleği",
+        "workshop_memory_mbHint": "Yalnızca açıkken kullanılır.",
+        "workshop_cpus": "Bir atölyenin işlemcileri",
+        "workshop_cpusHint": "Ne kadar hızlı kurduğu ve hesapladığı.",
+        "workshop_disk_mb": "Kişi başına disk alanı",
+        "workshop_disk_mbHint": "Her kişinin atölyesinin tutabileceği miktar, kaydedilmiş kopyaları sayılmaz.",
+        "workshop_keep_free_mb": "Diskte her zaman boş kalan alan",
+        "workshop_keep_free_mbHint": "Bunun altında, atölyeler daha fazla bir şey kurmaz, böylece Bragnan'ın alanı asla tükenmez."
+      },
+      "sandbox_builds": {
+        "name": "Rust uygulamaları",
+        "about": "Rust'ta bir uygulama oluşturmanın bu sunucudan alabileceği kaynaklar. Boş bırakılan bir sınır, sunucunun belleğini ve işlemcilerini takip eder.",
+        "build_memory_mb": "Bir derlemenin belleği",
+        "build_memory_mbHint": "Çok az olursa, büyük uygulamalar oluşturulamaz.",
+        "build_cpus": "Bir derlemenin işlemcileri",
+        "build_cpusHint": "Bir uygulamanın ne kadar hızlı oluşturulduğu.",
+        "build_work_mb": "Bir derlemenin disk alanı",
+        "build_work_mbHint": "Derleme bittiğinde boşaltılır."
       }
     },
     "amounts": {
@@ -11027,6 +11168,7 @@
       "manager_backup": "Yedekleme",
       "manager_install": "Sunucunun bir bölümünü yükleme",
       "manager_main_domain": "Ana alan adını değiştirme",
+      "manager_memory": "Bir hizmetin belleğini değiştirme",
       "manager_reboot": "Sunucuyu yeniden başlatma",
       "manager_restart": "Bragnan'ı yeniden başlatma",
       "manager_uninstall": "Sunucunun bir bölümünü kaldırma",

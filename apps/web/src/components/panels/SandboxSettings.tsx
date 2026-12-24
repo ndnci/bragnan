@@ -17,6 +17,7 @@ import {
 import { useUi } from "@/lib/store";
 import { DisabledReason, GuideLink, InfoBadge } from "../Explain";
 import { useSizes } from "./localModels/Rating";
+import { SandboxLimits } from "./SandboxLimits";
 import { Card, PanelSkeleton, useNotify } from "./ui";
 
 type Feature = keyof SandboxFeatures;
@@ -99,7 +100,7 @@ export function SandboxSettings() {
         {controller !== null && FEATURES.some((f) => !controller[f.needs]) && (
           <GuideLink page="docs/operations/sandbox#settings" />
         )}
-        {s.features.workshop && controller?.capacity && controller.workshop_image && (
+        {s.features.workshop && controller?.capacity && controller.workshop_image && !s.limits && (
           <Capacity
             workshops={controller.capacity.workshops}
             memory={controller.capacity.workshop_memory_mb}
@@ -107,6 +108,7 @@ export function SandboxSettings() {
           />
         )}
         {!s.chosen && <p className="m-0 text-xs text-muted">{t("initial")}</p>}
+        {s.limits && <SandboxLimits report={s.limits} features={s.features} />}
         {s.features.internet && (
           <Sites
             key={(s.sites ?? ["*all*"]).join("\n")}

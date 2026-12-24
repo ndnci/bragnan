@@ -3,11 +3,16 @@
 //! agent did to answer (tools, reasoning, files) goes with the answer it led to, to be shown
 //! folded. What it only wrote for its model (summaries, scaffolding) is left out, and counted.
 
+mod blocks;
 mod chatgpt;
 mod claude_code;
 mod hermes;
+mod hosted;
+pub mod json;
 pub mod openclaw;
+mod selfhosted;
 pub mod sqlite;
+mod tree;
 mod turns;
 
 use std::path::Path;
@@ -37,6 +42,30 @@ pub enum Format {
     ClaudeJsonl,
     HermesDb,
     ChatgptJson,
+    Claude,
+    Deepseek,
+    Grok,
+    /// Mistral's.
+    Vibe,
+    Perplexity,
+    Gemini,
+    WebuiJson,
+    WebuiDb,
+    Librechat,
+    Lobehub,
+    Khoj,
+    ChatboxJson,
+    ChatboxLines,
+    Goose,
+    JanLines,
+    JanDb,
+    Anythingllm,
+    Nanobot,
+    Zeroclaw,
+    Nullclaw,
+    Picoclaw,
+    Nanoclaw,
+    Openbot,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -384,6 +413,34 @@ pub fn read(format: Format, path: &Path, each: &mut dyn FnMut(Conversation) -> b
         Format::ClaudeJsonl => claude_code::read(path, each),
         Format::HermesDb => hermes::read(path, each),
         Format::ChatgptJson => chatgpt::read(path, each),
+        Format::Claude => hosted::claude(path, each),
+        Format::Deepseek => hosted::deepseek(path, each),
+        Format::Grok => hosted::grok(path, each),
+        Format::Vibe => hosted::vibe(path, each),
+        Format::Perplexity => hosted::perplexity(path, each),
+        Format::Gemini => hosted::gemini(path, each),
+        Format::WebuiJson => selfhosted::webui_json(path, each),
+        Format::WebuiDb => selfhosted::webui_db(path, each),
+        Format::Librechat => selfhosted::librechat(path, each),
+        Format::Lobehub => selfhosted::lobehub(path, each),
+        Format::Khoj => selfhosted::khoj(path, each),
+        Format::ChatboxJson => selfhosted::chatbox_json(path, each),
+        Format::ChatboxLines => selfhosted::chatbox_lines(path, each),
+        Format::Goose => selfhosted::goose(path, each),
+        Format::JanLines => selfhosted::jan_lines(path, each),
+        Format::JanDb => selfhosted::jan_db(path, each),
+        Format::Anythingllm => selfhosted::anythingllm(path, each),
+        Format::Nanobot => selfhosted::nanobot(path, each),
+        Format::Zeroclaw => {
+            let names = Some(("session_metadata", "session_key"));
+            selfhosted::rows_of_messages(path, "zeroclaw", "sessions", "session_key", names, each)
+        }
+        Format::Nullclaw => {
+            selfhosted::rows_of_messages(path, "nullclaw", "messages", "session_id", None, each)
+        }
+        Format::Picoclaw => selfhosted::picoclaw(path, each),
+        Format::Nanoclaw => selfhosted::nanoclaw(path, each),
+        Format::Openbot => selfhosted::openbot(path, each),
     }
 }
 

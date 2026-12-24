@@ -938,6 +938,17 @@
       "container": "gVisor 없음",
       "unreachable": "응답 없음",
       "initial": "여기서 변경하기 전까지는 서버의 초기 설정입니다.",
+      "limits": {
+        "title": "제한",
+        "intro": "이 서버의 메모리는 {memory}, 프로세서는 {processors}입니다. 비워 둔 필드는 서버에 맞춰지고 서버와 함께 바뀝니다. 변경 사항은 이후에 시작되는 항목부터 적용되며, 열려 있는 항목은 중단되지 않습니다.",
+        "processors": "{count, plural, other {#개}}",
+        "auto": "자동: {value}",
+        "recommended": "권장: {value}. {min}에서 {max}까지.",
+        "fixed": "서버의 샌드박스 환경에서 설정되었습니다. 변경도 그곳에서 합니다.",
+        "tooMuch": "모든 것을 한 번에 열면 이 서버의 메모리가 부족할 수 있습니다: 프로그램이 종료되기 전에 중단될 수 있습니다.",
+        "save": "제한 저장",
+        "allAuto": "자동으로 돌아가기"
+      },
       "internet": {
         "label": "프로그램의 인터넷 접근",
         "hint": "프로그램과 MCP 서버는 샌드박스가 허용하는 사이트에만 접근할 수 있습니다. 각 사용 시 허용하지 않은 경우 먼저 사용자에게 묻습니다.",
@@ -1369,8 +1380,8 @@
       "token_url": "토큰을 제공하는 주소를 입력하세요.",
       "not_the_login_site": "로그인의 자체 사이트(또는 그 하위 도메인)를 사용하세요.",
       "unsafe_archive": "이 아카이브는 안전하게 열 수 없습니다(경로가 외부에 있거나 손상됨).",
-      "not_an_archive": "zip 또는 tar.gz 아카이브를 선택하세요.",
-      "not_from_an_agent": "이 아카이브는 OpenClaw, Hermes Agent, Claude Code 또는 ChatGPT 내보내기에서 가져온 것이 아닙니다.",
+      "not_an_archive": "zip, tar.gz 또는 어시스턴트가 내보낸 파일을 선택하세요.",
+      "not_from_an_agent": "이 파일에서 Bragnan이 읽을 수 있는 어시스턴트를 인식하지 못했습니다. 위 목록에서 데이터를 가져오는 방법을 확인하세요.",
       "invalid_card_number": "유효한 카드 번호가 아닙니다.",
       "invalid_expiry": "만료일을 MM/YY 형식으로 입력하세요.",
       "invalid_cvc": "보안 코드는 3자리 또는 4자리 숫자입니다.",
@@ -2674,6 +2685,7 @@
       "instance": {
         "strain": "서버에 부하가 있습니다",
         "sandbox_off": "코드 샌드박스가 꺼져 있습니다",
+        "sandbox_limits": "코드 샌드박스 제한",
         "update": "Bragnan 업데이트",
         "slow_request": "느린 요청",
         "feature_request": "요청된 기능",
@@ -7458,9 +7470,37 @@
   },
   "agentImports": {
     "title": "다른 어시스턴트에서 가져오기",
-    "intro": "OpenClaw, Hermes Agent, Claude Code 또는 ChatGPT에서 지침, 메모리, 스킬, 대화 및 키를 가져옵니다. 가져오기 전에 모든 내용을 확인할 수 있습니다.",
-    "sources": "어시스턴트를 중지한 후 해당 폴더(~/.openclaw, ~/.hermes 또는 ~/.claude)의 zip 또는 tar.gz 파일이나 ChatGPT가 보내는 데이터 내보내기 파일을 업로드하세요. 가져온 아카이브는 삭제할 때까지 암호화된 상태로 유지되며, 도중에 손실되는 것은 없습니다.",
-    "choose": "아카이브 선택",
+    "intro": "다른 어시스턴트의 지침, 메모리, 대화, 자동화, 작업, 스킬, 파일 및 키를 가져옵니다. 가져오기 전에 모든 내용을 확인할 수 있습니다.",
+    "sources": "해당 폴더의 zip 또는 tar.gz 파일, 또는 내보낸 파일을 그대로 업로드하세요. Bragnan이 어떤 어시스턴트인지 스스로 인식합니다. 가져온 아카이브는 삭제할 때까지 암호화된 상태로 보관되며, 과정 중에 손실되지 않습니다.",
+    "from": "어느 어시스턴트에서 오셨나요?",
+    "fromHint": "데이터 위치를 확인하기 위함입니다. Bragnan이 스스로 인식합니다.",
+    "how": {
+      "openclaw": "중지한 후 전체 ~/.openclaw 폴더를 zip 또는 tar.gz로 만드세요. 자체 백업 명령은 오래된 대화를 제외합니다. Bragnan은 서버(SSH)에서 폴더를 가져올 수도 있습니다.",
+      "hermes": "중지한 후 전체 ~/.hermes 폴더를 zip 또는 tar.gz로 만드세요. 프로필 내보내기는 대화를 제외합니다. Bragnan은 서버(SSH)에서 폴더를 가져올 수도 있습니다.",
+      "claude_code": "~/.claude 폴더를 zip 또는 tar.gz로 만들거나 Bragnan이 서버(SSH)에서 가져오도록 하세요.",
+      "chatgpt": "ChatGPT에서: 설정, 데이터 제어, 데이터 내보내기. zip 파일 링크가 이메일로 전송됩니다. 여러 개의 zip 파일이 있는 경우 하나씩 가져오세요.",
+      "claude": "Claude에서: 설정, 개인정보 보호, 데이터 내보내기. 여러 개의 zip 파일(대화, 프로젝트, 메모리)이 있는 경우 하나씩 가져오세요. 보냈던 파일은 포함되지 않습니다.",
+      "gemini": "takeout.google.com에서: 내 활동, Gemini 앱만 선택하고 형식은 JSON으로 선택하세요. Google은 질문이 어떤 대화에 속했는지 알려주지 않으므로, 가까운 시간에 한 질문들은 함께 묶입니다.",
+      "grok": "Grok에서: 설정, 데이터 제어, 데이터 다운로드. zip 파일을 그대로 가져오세요.",
+      "deepseek": "DeepSeek에서: 설정, 데이터, 데이터 내보내기. zip 파일을 그대로 가져오세요.",
+      "mistral": "admin.mistral.ai에서 계정: 데이터 내보내기. zip 파일을 그대로 가져오세요.",
+      "perplexity": "Perplexity에서: 설정, 데이터 내보내기. 질문과 답변은 포함되지만 출처는 포함되지 않습니다.",
+      "openbot": "OpenBot에서: 기록과 파일을 체크하여 전송 파일을 만드세요. 비밀번호와 키는 절대 포함되지 않습니다.",
+      "nanobot": "중지한 후 전체 ~/.nanobot 폴더를 zip 또는 tar.gz로 만들거나 Bragnan이 서버(SSH)에서 가져오도록 하세요.",
+      "zeroclaw": "중지한 후 전체 ~/.zeroclaw 폴더를 zip 또는 tar.gz로 만들거나 Bragnan이 서버(SSH)에서 가져오도록 하세요.",
+      "nullclaw": "중지한 후 전체 ~/.nullclaw 폴더를 zip 또는 tar.gz로 만들거나 Bragnan이 서버(SSH)에서 가져오도록 하세요.",
+      "picoclaw": "중지한 후 전체 ~/.picoclaw 폴더를 zip 또는 tar.gz로 만들거나 Bragnan이 서버(SSH)에서 가져오도록 하세요.",
+      "nanoclaw": "중지한 후 data 폴더와 groups 폴더를 함께 zip 또는 tar.gz로 만들거나 Bragnan이 서버(SSH)에서 가져오도록 하세요.",
+      "open_webui": "가장 좋은 방법은 data 폴더(webui.db와 uploads 포함)입니다. 이것이 없으면 설정에서 모든 채팅 내보내기를 해도 대화만 포함됩니다.",
+      "librechat": "한 번에 하나의 대화를 JSON으로 내보냅니다. 여러 개를 zip에 넣어 함께 가져오세요.",
+      "lobehub": "설정에서 모든 데이터를 내보내세요: JSON 파일입니다. 파일과 지식 베이스는 포함되지 않습니다.",
+      "anythingllm": "storage 폴더(anythingllm.db 포함)를 zip으로 만드세요. 채팅 내보내기는 대부분의 내용을 제외합니다.",
+      "khoj": "설정에서 채팅을 내보내세요: JSON 파일입니다.",
+      "goose": "~/.local/share/goose 폴더를 zip으로 만들고 sessions/sessions.db를 포함하세요.",
+      "jan": "data 폴더를 zip으로 만드세요: 설정에서 위치를 확인할 수 있습니다. threads 폴더가 포함됩니다.",
+      "chatbox": "설정에서 데이터 백업: 대화를 포함한 모든 것을 내보내세요."
+    },
+    "choose": "파일 선택",
     "uploading": "아카이브 업로드 중",
     "reading": "아카이브 읽는 중…",
     "history": "가져오기 내역",
@@ -7470,7 +7510,27 @@
       "openclaw": "OpenClaw",
       "hermes": "Hermes Agent",
       "claude_code": "Claude Code",
-      "chatgpt": "ChatGPT"
+      "chatgpt": "ChatGPT",
+      "claude": "Claude",
+      "gemini": "Gemini",
+      "grok": "Grok",
+      "deepseek": "DeepSeek",
+      "mistral": "Mistral",
+      "perplexity": "Perplexity",
+      "openbot": "OpenBot",
+      "nanobot": "nanobot",
+      "zeroclaw": "ZeroClaw",
+      "nullclaw": "NullClaw",
+      "picoclaw": "PicoClaw",
+      "nanoclaw": "NanoClaw",
+      "open_webui": "Open WebUI",
+      "librechat": "LibreChat",
+      "lobehub": "LobeHub",
+      "anythingllm": "AnythingLLM",
+      "khoj": "Khoj",
+      "goose": "Goose",
+      "jan": "Jan",
+      "chatbox": "Chatbox"
     },
     "status": {
       "previewed": "대기 중",
@@ -7701,6 +7761,10 @@
         "openclaw": "OpenClaw (~/.openclaw)",
         "hermes": "Hermes Agent (~/.hermes)",
         "claude_code": "Claude Code (~/.claude)",
+        "nanobot": "nanobot (~/.nanobot)",
+        "zeroclaw": "ZeroClaw (~/.zeroclaw)",
+        "nullclaw": "NullClaw (~/.nullclaw)",
+        "picoclaw": "PicoClaw (~/.picoclaw)",
         "path": "다른 폴더"
       },
       "path": "폴더",
@@ -7929,6 +7993,42 @@
         "removing": "어시스턴트가 시그널에서 응답을 중단합니다. 계정 키는 디스크에 남아 있으며 다시 설치하면 복원됩니다."
       }
     },
+    "memory": {
+      "title": "각 서비스의 메모리",
+      "intro": "각 서비스가 이 서버에서 사용할 수 있는 최대 메모리입니다. 제한이 없으면 한 서비스가 다른 서비스의 메모리를 모두 차지할 수 있습니다.",
+      "needsManager": "Bragnan의 관리자가 실행되면 버튼 하나로 이 제한을 변경할 수 있습니다. 그 전까지는 서버에서 Bragnan이 설치된 폴더에서 예를 들어 3GB로 설정하려면:",
+      "silent": "관리자가 응답하지 않습니다. 서버에서 Bragnan이 설치된 폴더에서 다음 명령어로 컨테이너가 실행 중인지 확인하세요:",
+      "onPlatform": "플랫폼에서 각 서비스의 메모리를 설정합니다: 해당 플랫폼에서 변경하세요.",
+      "uses": "{used} / {most} 사용 중.",
+      "usesUnlimited": "{used} 사용 중, 제한 없음.",
+      "limit": "최대 {most}.",
+      "unlimited": "제한 없음.",
+      "chosen": "여기서 선택됨.",
+      "busy": "다른 작업이 실행 중입니다. 완료될 때까지 기다리세요.",
+      "change": "변경",
+      "changeOf": "{name}의 메모리 변경",
+      "most": "최대 메모리",
+      "range": "{min}에서 {max}까지, 이 서버의 모든 메모리입니다.",
+      "auto": "자동: {value}",
+      "empty": "필드가 비어 있으면 Bragnan이 양을 선택합니다.",
+      "belowUse": "현재 {used}를 사용 중입니다: 이보다 적게 설정하면 작업 중간에 중단될 수 있습니다.",
+      "restarts": "진행 중인 작업이 끝나면 이 서비스만 다시 시작됩니다. 해당 메모리로 실행되지 않으면 Bragnan이 서비스가 이전에 가지고 있던 메모리를 되돌려줍니다.",
+      "api": {
+        "name": "Bragnan 자체 (API)",
+        "about": "화면, 전화 및 터미널에 응답합니다. 많은 사람이 동시에 Bragnan을 사용할 때 더 많은 메모리가 도움이 됩니다."
+      },
+      "worker": {
+        "name": "백그라운드 작업 (worker)",
+        "about": "요청에 응답하고, 파일을 읽고, 기억을 의미로 검색합니다. 메모리가 더 많으면 큰 파일, 여러 동시 요청, 정밀한 검색 모델에 도움이 됩니다."
+      },
+      "web": {
+        "name": "화면 (web)",
+        "about": "브라우저에 화면을 전송합니다. 추가 메모리가 거의 필요하지 않습니다."
+      },
+      "part": {
+        "about": "이 선택적 부분은 Bragnan의 나머지와 별도로 자체 제한이 있습니다."
+      }
+    },
     "backups": {
       "title": "백업",
       "intro": "데이터베이스, 파일, 그리고 백업이 암호화된 경우 볼트 키입니다.",
@@ -7990,7 +8090,8 @@
       },
       "mainDomain": "{domain}을(를) 기본 도메인으로 설정",
       "restart": "Bragnan 다시 시작",
-      "reboot": "서버 다시 시작"
+      "reboot": "서버 다시 시작",
+      "memory": "메모리 변경: {part}"
     },
     "restart": {
       "title": "다시 시작",
@@ -10285,6 +10386,46 @@
         "count": "개수",
         "days": "일 수 기준으로 오래되지 않음",
         "gb": "총 GB 기준으로 초과하지 않음"
+      },
+      "sandbox_programs": {
+        "name": "프로그램 및 브라우저",
+        "about": "어시스턴트가 작성하는 프로그램, MCP 서버 및 브라우저가 이 서버에서 사용할 수 있는 리소스입니다. 비워 둔 제한은 서버의 메모리와 프로세서를 따릅니다.",
+        "runs": "동시 실행",
+        "runsHint": "프로그램과 브라우저를 합친 수입니다. 나머지는 차례를 기다립니다.",
+        "run_memory_mb": "프로그램 메모리",
+        "run_memory_mbHint": "더 많은 메모리가 필요한 프로그램은 중단됩니다.",
+        "run_cpus": "프로그램 프로세서",
+        "run_cpusHint": "하나의 프로그램이 얼마나 빠르게 작동할 수 있는지입니다.",
+        "run_pids": "프로그램 프로세스",
+        "run_pidsHint": "하나의 프로그램이 동시에 수행할 수 있는 작업 수입니다.",
+        "run_work_mb": "프로그램 디스크 공간",
+        "run_work_mbHint": "읽고 쓰는 파일을 위한 공간입니다. 종료되면 비워집니다.",
+        "browser_memory_mb": "브라우저 메모리",
+        "browser_memory_mbHint": "무거운 페이지는 더 많은 메모리가 필요합니다."
+      },
+      "sandbox_workshops": {
+        "name": "워크샵",
+        "about": "각 사용자의 어시스턴트가 소프트웨어를 설치하는 워크샵이 이 서버에서 사용할 수 있는 리소스입니다. 비워 둔 제한은 서버의 메모리와 프로세서를 따릅니다.",
+        "workshops": "동시에 열 수 있는 수",
+        "workshopsHint": "워크샵은 더 이상 사용되지 않으면 자동으로 닫힙니다. 나머지는 차례를 기다립니다.",
+        "workshop_memory_mb": "워크샵 메모리",
+        "workshop_memory_mbHint": "열려 있는 동안에만 사용됩니다.",
+        "workshop_cpus": "워크샵 프로세서",
+        "workshop_cpusHint": "설치 및 계산 속도입니다.",
+        "workshop_disk_mb": "사용자당 디스크 공간",
+        "workshop_disk_mbHint": "각 사용자의 워크샵이 보유할 수 있는 공간이며, 저장된 복사본은 포함되지 않습니다.",
+        "workshop_keep_free_mb": "디스크에 항상 남겨둘 공간",
+        "workshop_keep_free_mbHint": "이 이하로 내려가면 워크샵이 더 이상 설치하지 않아 Bragnan의 공간이 부족해지지 않습니다."
+      },
+      "sandbox_builds": {
+        "name": "Rust 앱",
+        "about": "Rust 앱 빌드가 이 서버에서 사용할 수 있는 리소스입니다. 비워 둔 제한은 서버의 메모리와 프로세서를 따릅니다.",
+        "build_memory_mb": "빌드 메모리",
+        "build_memory_mbHint": "너무 적으면 대규모 앱을 빌드할 수 없습니다.",
+        "build_cpus": "빌드 프로세서",
+        "build_cpusHint": "앱이 빌드되는 속도입니다.",
+        "build_work_mb": "빌드 디스크 공간",
+        "build_work_mbHint": "빌드가 종료되면 비워집니다."
       }
     },
     "amounts": {
@@ -11027,6 +11168,7 @@
       "manager_backup": "백업",
       "manager_install": "서버의 파트를 설치합니다",
       "manager_main_domain": "기본 도메인을 변경합니다",
+      "manager_memory": "서비스 메모리를 변경합니다",
       "manager_reboot": "서버를 다시 시작합니다",
       "manager_restart": "Bragnan을 다시 시작합니다",
       "manager_uninstall": "서버의 파트를 제거합니다",

@@ -17,7 +17,7 @@ use bragnan_agent::tools::computer::{
 };
 use bragnan_agent::tools::{Registry, ToolCtx, ToolError};
 use bragnan_api::{AppState, router};
-use bragnan_computer::answer::{Failed, Item, Screen, Window};
+use bragnan_computer::answer::{Answer, Failed, Item, Outcome, Screen, Window};
 use bragnan_computer::follow::{Computer, Person};
 use bragnan_computer::link::{self, Ended};
 use bragnan_computer::order::{Act, Order, What};
@@ -797,6 +797,70 @@ async fn a_request_that_is_stopped_ends_what_it_runs_there() {
     .unwrap();
     assert!(listed.contains("began") && !ended.exists(), "{listed}");
     assert_eq!(lab.told(there.id).await[1]["outcome"], "stopped");
+}
+
+/// Stopped right after its connection looked: the next order says that the one before is let go. Without it, what
+/// was stopped went on there, and everything after it waited.
+#[tokio::test]
+async fn an_order_stopped_when_the_next_is_given_is_let_go() {
+    let lab = lab().await;
+    let store = lab.paired("Desk").await;
+    let session = store.load().unwrap();
+    let id: Uuid = session.id.unwrap().parse().unwrap();
+    // It says what it allows, and does not listen: the test takes the orders in its place.
+    let says =
+        json!({ "system": "linux", "version": "1.0.0", "rights": lab.rights(Ask::Never), "paused": false });
+    let known = lab
+        .http
+        .put(format!("{}/api/v1/computer", lab.url))
+        .bearer_auth(session.token)
+        .json(&says)
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(known.status(), StatusCode::NO_CONTENT);
+    let give = async || {
+        let origin = computers::Origin {
+            run: lab.run,
+            approved: false,
+            outside: false,
+        };
+        let mut tx = lab.db.scoped(lab.me).await.unwrap();
+        let what = What::Rights {};
+        let order = computers::give(&mut tx, lab.me, id, &what, origin).await.unwrap();
+        tx.commit().await.unwrap();
+        order
+    };
+    let take = async |before| {
+        computers::take(&lab.db, &lab.envelope, lab.me, id, before)
+            .await
+            .unwrap()
+    };
+
+    let first = give().await;
+    let taken = take(None).await.unwrap();
+    assert_eq!((taken.id, taken.lets_go), (first, false));
+    let second = give().await;
+    assert!(take(Some(first)).await.is_none(), "one at a time");
+    let mut tx = lab.db.scoped(lab.me).await.unwrap();
+    computers::close(&mut tx, first, computers::STOPPED)
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    let taken = take(Some(first)).await.unwrap();
+    assert_eq!((taken.id, taken.lets_go), (second, true));
+
+    // One that was answered has nothing to let go.
+    let answer = Answer {
+        number: taken.number,
+        outcome: Outcome::Declined,
+    };
+    let mut tx = lab.db.scoped(lab.me).await.unwrap();
+    assert!(computers::answer(&mut tx, id, &answer).await.unwrap());
+    tx.commit().await.unwrap();
+    let third = give().await;
+    let taken = take(Some(second)).await.unwrap();
+    assert_eq!((taken.id, taken.lets_go), (third, false));
 }
 
 /// A request that is stopped drops the call where it is: nothing after its next pause is done.
