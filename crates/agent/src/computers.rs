@@ -313,15 +313,18 @@ pub struct Taken {
     pub id: Uuid,
     pub number: u64,
     pub signed: Signed,
+    /// The order before it ended without an answer: its computer is told first, or it would go on with it.
+    pub lets_go: bool,
 }
 
 /// The oldest order that waits for this computer, signed now. None while it has one to finish: what the
-/// person sees there is what is done.
+/// person sees there is what is done. `before` is the last one that was given to it.
 pub async fn take(
     db: &Db,
     envelope: &Envelope,
     scope: Scope,
     computer: Uuid,
+    before: Option<Uuid>,
 ) -> Result<Option<Taken>, Error> {
     let mut tx = db.scoped(scope).await?;
     // Also holds the others back: numbers go up in the order they are given.
@@ -349,6 +352,12 @@ pub async fn take(
     let (Some(last), Some((id, Json(what), approved, outside))) = (last, waiting) else {
         tx.commit().await.map_err(db_err)?;
         return Ok(None);
+    };
+    // Asked here and not only before: it may have been stopped between the two, and that is what let this
+    // one be next.
+    let lets_go = match before {
+        Some(before) => was_let_go(&mut tx, before).await?,
+        None => false,
     };
     // The clock keeps the numbers going up when the database comes back from a backup.
     let now = OffsetDateTime::now_utc();
@@ -389,6 +398,7 @@ pub async fn take(
             signature,
             number: order.number,
         },
+        lets_go,
     }))
 }
 
