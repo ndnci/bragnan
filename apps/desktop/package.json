@@ -13,6 +13,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@bragnan/client": "workspace:*",
     "@tauri-apps/api": "2.13.0"
   },
   "devDependencies": {
