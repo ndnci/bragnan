@@ -74,8 +74,10 @@ pub struct Asked {
 pub enum ShortcutState {
     Works,
     /// The system chooses the keys, and asks the person.
+    #[cfg_attr(not(target_os = "linux"), expect(dead_code, reason = "only Wayland says it"))]
     System,
     Taken,
+    #[cfg_attr(not(target_os = "linux"), expect(dead_code, reason = "only Wayland says it"))]
     Missing,
     Off,
 }
@@ -130,7 +132,11 @@ pub fn host(url: &str) -> String {
 
 /// What the window of a forgotten instance wrote while it closed: nothing of it stays.
 fn clear(folder: &Path) {
-    for entry in fs::read_dir(folder.join("instances")).into_iter().flatten().flatten() {
+    for entry in fs::read_dir(folder.join("instances"))
+        .into_iter()
+        .flatten()
+        .flatten()
+    {
         let place = entry.path();
         if entry.file_name().to_str().is_some_and(is_id) && !place.join("session.json").exists() {
             fs::remove_dir_all(place).ok();
