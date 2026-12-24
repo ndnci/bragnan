@@ -197,7 +197,7 @@ fn tool_error(e: Error) -> ToolError {
             .collect();
         ToolError::Invalid(format!("invalid program ({})", fields.join(", ")))
     } else {
-        ToolError::Failed(e.message)
+        e.into()
     }
 }
 
@@ -476,7 +476,7 @@ impl Tool for TestScript {
             let r = match result {
                 Ok(r) => r,
                 Err(e) if e.kind == ErrorKind::Validation => return Err(ToolError::Invalid(e.message)),
-                Err(e) => return Err(ToolError::Failed(e.message)),
+                Err(e) => return Err(e.into()),
             };
             let reading = scripts::read(&r);
             let (ok, ending, verdict) = match &reading {

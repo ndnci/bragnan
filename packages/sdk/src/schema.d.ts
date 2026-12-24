@@ -2040,6 +2040,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/apps/{app_id}/connections/{name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Chooses which of the person's connections an API of the page goes through. */
+        put: operations["chooseAppConnection"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/apps/{app_id}/data": {
         parameters: {
             query?: never;
@@ -2050,6 +2067,60 @@ export interface paths {
         get: operations["exportAppData"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apps/{app_id}/live": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** How long a live view of an app's page keeps what it read, and how often it is read again. */
+        put: operations["settleAppLiveView"];
+        /** What a view of the page of an installed app shows of an API, through the connection its person chose. */
+        post: operations["readAppLiveView"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apps/{app_id}/page": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getAppPage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apps/{app_id}/press": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * The person presses a button of the page of an app that sends to an API. What it sends was accepted
+         *     when the app was installed; deleting is asked every time.
+         */
+        post: operations["pressAppButton"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2577,6 +2648,61 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["rotateAutomationWebhookSecret"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backups": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Your backups: everything you have in Bragnan at one moment. */
+        get: operations["listMemberBackups"];
+        put?: never;
+        /** Backs up everything you have, now. It is made by the worker: read the list again to follow it. */
+        post: operations["createMemberBackup"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backups/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Deletes a backup. What you have does not change. */
+        delete: operations["deleteMemberBackup"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backups/{id}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Goes back to a backup: everything you have becomes what it was then. The present is backed up first, to
+         *     come back from it.
+         */
+        post: operations["restoreMemberBackup"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3594,7 +3720,6 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Uploads a file as the raw request body (at most `BRAGNAN_MAX_UPLOAD_MB`). */
         post: operations["uploadFile"];
         delete?: never;
         options?: never;
@@ -4328,10 +4453,30 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Starts a previewed import, one that failed, or one that left something aside: the worker does it, step by step (`steps`), then Bragnan
+         * Starts a previewed import, one that failed, one that was undone, or one that left something aside: the worker does it, step by step (`steps`), then Bragnan
          *     starts reading what was chosen.
          */
         post: operations["runAgentImport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/imports/{id}/undo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Takes away everything an import brought, and nothing else: its files go to the trash. The present is backed
+         *     up first, and the archive stays, to import it again. The worker does it.
+         */
+        post: operations["undoAgentImport"];
         delete?: never;
         options?: never;
         head?: never;
@@ -6915,6 +7060,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/runs/{id}/app": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Makes a draft of an app from an answer that does something once it is written (settings, quantities,
+         *     an API), and builds it. Nothing is installed: the person reads what it may do first.
+         */
+        post: operations["createAppFromAnswer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/runs/{id}/browser": {
         parameters: {
             query?: never;
@@ -7101,6 +7266,27 @@ export interface paths {
         patch: operations["setRunLimits"];
         trace?: never;
     };
+    "/api/v1/runs/{id}/live": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** How long a live view keeps what it read, and how often it is read again while it is on screen. */
+        put: operations["settleLiveView"];
+        /**
+         * What a view of an answer shows of an API: kept since the last time, or read now. Only a view the
+         *     answer holds is read; any other is not found.
+         */
+        post: operations["readLiveView"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/runs/{id}/pause": {
         parameters: {
             query?: never;
@@ -7132,6 +7318,26 @@ export interface paths {
         get: operations["getAnswerPicture"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/runs/{id}/press": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * The person presses a button of an answer that sends to an API they connected. Asked first where it
+         *     goes, once for each button, every time to delete; only the values of the form's own fields leave.
+         */
+        post: operations["pressAnswerButton"];
         delete?: never;
         options?: never;
         head?: never;
@@ -8641,6 +8847,55 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/ways-out": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listWaysOut"];
+        put?: never;
+        post: operations["addWayOut"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/ways-out/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["deleteWayOut"];
+        options?: never;
+        head?: never;
+        patch: operations["updateWayOut"];
+        trace?: never;
+    };
+    "/api/v1/ways-out/{id}/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Goes out by it once, to see the address sites see. Takes up to a minute the first time with a tunnel. */
+        post: operations["checkWayOut"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/workshop": {
         parameters: {
             query?: never;
@@ -9142,6 +9397,11 @@ export interface components {
              */
             archive_bytes?: number | null;
             asked?: components["schemas"]["AgentImportAsked"] | null;
+            /**
+             * Format: uuid
+             * @description The backup made by itself just before it.
+             */
+            backup_id?: string | null;
             /** Format: date-time */
             created_at: string;
             /** @description The reading of what was imported (ADR-0056). */
@@ -9155,10 +9415,17 @@ export interface components {
             preview: components["schemas"]["AgentImportPreview"];
             price?: components["schemas"]["AgentImportPrice"] | null;
             report?: components["schemas"]["AgentImportReport"] | null;
-            /** @description `previewed`, `running`, `done`, `failed` or `cancelled`. */
+            /** @description `previewed`, `running`, `done`, `failed`, `cancelled`, `undoing` or `undone`. */
             status: string;
             /** @description Where it is, once started. */
             steps: components["schemas"]["AgentImportStep"][];
+            /**
+             * Format: uuid
+             * @description The one made just before it was undone.
+             */
+            undo_backup_id?: string | null;
+            /** @description Why it could not be undone: nothing was taken away. */
+            undo_error?: string | null;
         };
         /** @description What was asked of an import: which secrets, what to leave aside, and what to read afterwards. */
         AgentImportAsked: {
@@ -9551,7 +9818,7 @@ export interface components {
         /** @description One step of an import, as its window shows it. */
         AgentImportStep: {
             done: number;
-            /** @description `memory`, `skills`, `secrets`, `files`, `conversations`, `projects` or `check`. */
+            /** @description `backup`, `memory`, `skills`, `secrets`, `files`, `conversations`, `projects` or `check`. */
             id: string;
             /** @description `waiting`, `running`, `done` or `failed`. */
             state: string;
@@ -9562,6 +9829,22 @@ export interface components {
         AllowedDomain: {
             /** @description The main address: `BRAGNAN_PUBLIC_URL`. */
             main: string;
+        };
+        AnswerButtonPressed: {
+            api?: components["schemas"]["LiveApi"] | null;
+            /** @description What is sent there: `POST /bookings`. */
+            asks: string;
+            /** @description What to tell the person once it is done. */
+            done?: string | null;
+            /** @description It is asked every time, not once. */
+            every_time: boolean;
+            /** @description The labels of the fields whose values leave. */
+            fields: string[];
+            /** @description Why nothing came of it: the codes of `LiveView`, or `read_only`. */
+            problem?: string | null;
+            /** @description What the API said of its refusal. */
+            said?: string | null;
+            state: components["schemas"]["PressState"];
         };
         /**
          * @description The answer of a request, to paste somewhere else: its views (charts, tables, cards) are written out in
@@ -9577,6 +9860,13 @@ export interface components {
             accept: boolean;
             key: string;
             kind: components["schemas"]["HabitProposalKind"];
+        };
+        /** @description A view of an answer, as it is written there. */
+        AnswerView: {
+            /** @description The body of its block. */
+            body: string;
+            /** @description `table`, `chart`… */
+            name: string;
         };
         AntivirusChoice: {
             /** @description `host:port` of an existing ClamAV daemon; `null` to scan nothing. */
@@ -9826,6 +10116,13 @@ export interface components {
             /** @description Newest first. */
             versions: components["schemas"]["AppVersion"][];
         };
+        /** @description An API the page of an app needs, as its permissions name it. */
+        AppApiNeed: {
+            name: string;
+            title: {
+                [key: string]: string;
+            };
+        };
         AppBlock: {
             app_id?: string | null;
             checksum?: string | null;
@@ -9858,7 +10155,20 @@ export interface components {
             /** @description Why it could not be read just now: `unreachable`, `too_large`, `invalid_response`... */
             error?: string | null;
         };
+        /** @description The connection chosen for an API of the page. */
+        AppChosenConnection: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            /**
+             * @description Why nothing goes through it now: `off`, `waiting` (never approved) or `read_only` (the page sends,
+             *     and the connection only lets one read).
+             */
+            problem?: string | null;
+        };
         AppDraft: {
+            /** @description The APIs its page needs, as its permissions name them. */
+            apis: components["schemas"]["AppApiNeed"][];
             app_id?: string | null;
             build?: components["schemas"]["AppDraftBuild"] | null;
             /** @description The current revision built and passed: it can be installed or submitted. */
@@ -9915,16 +10225,19 @@ export interface components {
             path: string;
         };
         AppDraftFinding: {
-            /** @description What Bragnan found by itself: `hidden_characters`, `packed_code` or `unused_host`. */
+            /**
+             * @description What Bragnan found by itself: `hidden_characters`, `packed_code`, `unused_host`,
+             *     `personal_email`, `personal_phone`, `personal_iban`, `personal_name` or `personal_link`.
+             */
             code?: string | null;
-            /** @description The explanation; for `unused_host`, the address. */
+            /** @description The explanation; for `unused_host`, the address; for something personal, what it is. */
             detail: string;
             /** Format: int32 */
             line?: number | null;
             path?: string | null;
             /** @description `critical`, `high`, `medium` or `low`. */
             severity: string;
-            /** @description `permissions`, `network`, `secrets`, `hidden`, `instructions`, `injection` or `other`. */
+            /** @description `permissions`, `network`, `secrets`, `hidden`, `instructions`, `injection`, `personal` or `other`. */
             topic: string;
         };
         AppDraftInstall: {
@@ -9941,6 +10254,8 @@ export interface components {
             files: number;
             /** @description The most serious first. */
             findings: components["schemas"]["AppDraftFinding"][];
+            /** @description Something personal was found: it is published as it is only when the person says so. */
+            personal: boolean;
             /**
              * @description Why it failed: `no_model`, `model_without_tools`, `budget`, `cancelled`, `no_answer`,
              *     `interrupted` or `failed`.
@@ -9952,6 +10267,8 @@ export interface components {
         AppDraftSubmit: {
             /** @description The person confirmed they reviewed the app and want it published. */
             confirm: boolean;
+            /** @description The review found something personal in it, and the person wants it sent as it is. */
+            keep_personal?: boolean;
             /** @description Another license than the manifest's (SPDX): the draft takes it before it is sent. */
             license?: string | null;
             /** @description For the reviewers (up to 4000 characters). */
@@ -9970,6 +10287,10 @@ export interface components {
             enabled?: boolean | null;
             pinned?: boolean | null;
         };
+        AppFromAnswer: {
+            /** @description What to call it; without one, the title of the answer. */
+            title?: string | null;
+        };
         AppInstall: {
             /** @description Set when this version may not run. */
             blocked?: string | null;
@@ -9986,6 +10307,8 @@ export interface components {
             pinned: boolean;
             rollback?: components["schemas"]["AppUpdate"] | null;
             secrets: components["schemas"]["AppSecret"][];
+            /** @description APIs of its page without a connection yet, by their names. */
+            to_connect: string[];
             update?: components["schemas"]["AppUpdate"] | null;
             version: string;
         };
@@ -10020,6 +10343,30 @@ export interface components {
             /** @description Who may send apps to the catalog: `admins`, `everyone` or `nobody`. Unchanged when absent. */
             publishers?: string | null;
         };
+        AppPage: {
+            checksum: string;
+            connections: components["schemas"]["AppPageConnection"][];
+            /** @description The answer, with its views as they were written. */
+            markdown: string;
+        };
+        /** @description An API the page needs. */
+        AppPageConnection: {
+            chosen?: components["schemas"]["AppChosenConnection"] | null;
+            /** @description The person's own connections to the same API. */
+            fitting: string[];
+            /** @description How the page names it. */
+            name: string;
+            /** @description What its views read: `GET /orders`. */
+            reads: string[];
+            /** @description What its buttons send: `POST /orders/{id}/sent`. */
+            sends: string[];
+            /** @description The ready-made service, when it is one. */
+            service?: string | null;
+            setup?: components["schemas"]["ApiSetup"] | null;
+            title: {
+                [key: string]: string;
+            };
+        };
         AppPublication: {
             app_id: string;
             /** Format: date-time */
@@ -10037,6 +10384,8 @@ export interface components {
         AppPublishBody: {
             /** @description The person read the draft's files and wants it public once reviewed. */
             confirm: boolean;
+            /** @description The review found something personal in it, and the person wants it sent as it is. */
+            keep_personal?: boolean;
             /** @description Another license than the manifest's (SPDX): the draft takes it before it is sent. */
             license?: string | null;
             /** @description For the catalog's reviewers: what the app does and how to try it. */
@@ -10192,8 +10541,12 @@ export interface components {
         AppVersion: {
             /** Format: date-time */
             added_at: string;
+            /** @description The APIs its page needs; each person connects their own. */
+            apis: components["schemas"]["AppApiNeed"][];
             blocked?: string | null;
             checksum: string;
+            /** @description It is a page made from an answer, read with `getAppPage` once installed (ADR-0139). */
+            has_page: boolean;
             has_ui: boolean;
             /**
              * Format: int64
@@ -10637,6 +10990,11 @@ export interface components {
         BTreeMap: {
             [key: string]: null | number;
         };
+        /**
+         * @description Why a backup of the list cannot be restored from the app.
+         * @enum {string}
+         */
+        BackupBlock: "encrypted" | "no_checksum" | "no_room";
         BackupSettings: {
             by_host: boolean;
             nightly: boolean;
@@ -10692,6 +11050,23 @@ export interface components {
             checksum?: string | null;
             reason: string;
             signer?: string | null;
+        };
+        /** @description Something that is full, or that waits for a place. */
+        Blocked: {
+            /**
+             * @description `sandbox_programs`, `sandbox_workshops`, `requests_at_once`, `worker_full`, `server_strained`,
+             *     `storage_quota`, `file_size` or `service_unreachable`.
+             */
+            kind: string;
+            /** Format: int32 */
+            limit?: number | null;
+            /**
+             * Format: int32
+             * @description What this server could take, when that is known.
+             */
+            recommended?: number | null;
+            /** Format: int32 */
+            used?: number | null;
         };
         BootstrapRequest: {
             /** @description The whole name, from a client that does not know the two others: its first word is the first name. */
@@ -11331,8 +11706,17 @@ export interface components {
             provider_id: string;
             provider_kind: string;
             provider_label: string;
+            /** @description Whether it reads pictures; null when its provider does not say. */
+            sees?: boolean | null;
             /** @description Lent to everyone by an administrator. */
             shared: boolean;
+        };
+        ChooseAppConnection: {
+            /**
+             * Format: uuid
+             * @description One of the person's own connections; null: none any more.
+             */
+            connection_id: string | null;
         };
         ChosenModelRequest: {
             model: string;
@@ -12968,6 +13352,15 @@ export interface components {
             modes: components["schemas"]["AutonomyPreset"][];
             settings: components["schemas"]["AutonomySettings"];
         };
+        /** @description One backup of the instance. */
+        InstanceBackup: {
+            blocked?: components["schemas"]["BackupBlock"] | null;
+            /** Format: int64 */
+            bytes: number;
+            file: string;
+            /** Format: date-time */
+            made_at: string;
+        };
         InstanceDiscovery: {
             /**
              * @description The signed JSON document, exactly as signed: `protocol`, `instance_id`, `url`, `api`,
@@ -13391,6 +13784,42 @@ export interface components {
         };
         /** @enum {string} */
         ListKind: "list" | "project";
+        /** @description The connection something goes to. */
+        LiveApi: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+        };
+        /** @enum {string} */
+        LiveState: "ready" | "empty" | "ask" | "reading" | "failed";
+        LiveView: {
+            api?: components["schemas"]["LiveApi"] | null;
+            /** @description What is read there: `GET /orders`. */
+            asks: string;
+            /** @description What the view shows, as if the answer held it. */
+            data?: unknown;
+            /**
+             * Format: int32
+             * @description Seconds between two readings while it is on screen; 0: never by itself.
+             */
+            every: number;
+            /**
+             * Format: int32
+             * @description Seconds during which opening the answer again asks nothing.
+             */
+            keep: number;
+            /**
+             * @description Why the last reading failed: `no_connection`, `waiting`, `off`, `no_key`, `unauthorized`,
+             *     `not_allowed`, `not_found`, `rate_limited`, `unreachable`, `timeout`, `refused`, `too_large`,
+             *     `not_json`, `misfit` or `invalid`.
+             */
+            problem?: string | null;
+            /** Format: date-time */
+            read_at?: string | null;
+            state: components["schemas"]["LiveState"];
+        };
+        /** @enum {string} */
+        LiveWhy: "opened" | "again" | "pressed";
         Liveness: {
             status: string;
         };
@@ -13988,6 +14417,155 @@ export interface components {
             user: components["schemas"]["UserDto"];
             workspaces: components["schemas"]["WorkspaceDto"][];
         };
+        MemberBackup: {
+            /**
+             * Format: int64
+             * @description What it takes on the server, without the files it shares with yours.
+             */
+            bytes: number;
+            counts: components["schemas"]["MemberBackupCounts"];
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            finished_at?: string | null;
+            /**
+             * Format: int64
+             * @description What it alone keeps on the server: files deleted since.
+             */
+            held_bytes: number;
+            /** Format: uuid */
+            id: string;
+            reason: components["schemas"]["MemberBackupReason"];
+            /** @description `waiting`, `running`, `ready` or `failed`. */
+            status: string;
+        };
+        /** @description What a backup holds, for its card. */
+        MemberBackupCounts: {
+            /**
+             * Format: int64
+             * @default 0
+             */
+            apps: number;
+            /**
+             * Format: int64
+             * @default 0
+             */
+            automations: number;
+            /**
+             * Format: int64
+             * @default 0
+             */
+            conversations: number;
+            /**
+             * Format: int64
+             * @default 0
+             */
+            documents: number;
+            /**
+             * Format: int64
+             * @default 0
+             */
+            events: number;
+            /**
+             * Format: int64
+             * @default 0
+             */
+            files: number;
+            /**
+             * Format: int64
+             * @default 0
+             */
+            memory: number;
+            /**
+             * Format: int64
+             * @default 0
+             */
+            people: number;
+            /**
+             * Format: int64
+             * @default 0
+             */
+            skills: number;
+            /**
+             * Format: int64
+             * @default 0
+             */
+            tasks: number;
+            /**
+             * Format: int64
+             * @default 0
+             */
+            vault: number;
+        };
+        /**
+         * @description Why a backup was made.
+         * @enum {string}
+         */
+        MemberBackupReason: "asked" | "before_import" | "before_undo" | "before_restore";
+        MemberBackups: {
+            /**
+             * Format: int64
+             * @description How many of those you ask for are kept at once.
+             */
+            at_most: number;
+            /** @description Newest first. */
+            backups: components["schemas"]["MemberBackup"][];
+            has_password: boolean;
+            /**
+             * @description Going back needs the password typed again (the sign-in is not recent). Accounts without a password
+             *     sign in again instead.
+             */
+            needs_password: boolean;
+            /** @description The last times you went back to one, newest first. */
+            restores: components["schemas"]["MemberRestore"][];
+        };
+        /** @description Going back to a backup. */
+        MemberRestore: {
+            /**
+             * Format: date-time
+             * @description When what it goes back to was made.
+             */
+            backup_at: string;
+            /** Format: uuid */
+            backup_id?: string | null;
+            /**
+             * Format: uuid
+             * @description The backup of the present made just before, to come back from it.
+             */
+            before_id?: string | null;
+            /** Format: date-time */
+            created_at: string;
+            /** @description Why it failed, as a code. Nothing was changed. */
+            error?: string | null;
+            /** Format: date-time */
+            finished_at?: string | null;
+            /** Format: uuid */
+            id: string;
+            /** @description What it did, by table of the database. */
+            report: {
+                [key: string]: components["schemas"]["MemberRestoreChange"];
+            };
+            /** @description `waiting`, `saving` (the present is being backed up), `running`, `done` or `failed`. */
+            status: string;
+        };
+        /** @description What going back did, by table. */
+        MemberRestoreChange: {
+            /**
+             * Format: int64
+             * @description What was no longer there and came back.
+             */
+            back: number;
+            /**
+             * Format: int64
+             * @description What had changed and became again what it was.
+             */
+            changed: number;
+            /**
+             * Format: int64
+             * @description What came since the backup, and is only in the one made just before.
+             */
+            removed: number;
+        };
         MemoryItem: {
             /** @description `user`, `agent`, `document` or `import`. */
             author: string;
@@ -14473,6 +15051,24 @@ export interface components {
             order?: string | null;
             /** @description The column to foresee. */
             target: string;
+        };
+        NewWayOut: {
+            enabled?: boolean;
+            exit_node?: string | null;
+            host?: string | null;
+            /** @description For everyone: asks for the right to manage the server. */
+            instance?: boolean;
+            kind: components["schemas"]["WayOutKind"];
+            label: string;
+            /** Format: int32 */
+            port?: number | null;
+            rule: components["schemas"]["WayOutRule"];
+            /** @description The password of a proxy, the WireGuard file, or the key of Tailscale. */
+            secret?: string | null;
+            service: string;
+            sites?: string[];
+            username?: string | null;
+            uses: components["schemas"]["WayOutUse"][];
         };
         NewWebDavDrive: {
             /** @description A private-network address (instance administrators only). */
@@ -14983,6 +15579,8 @@ export interface components {
             antivirus: boolean;
             /** @description Models that run on this server (ADR-0087). */
             models?: boolean;
+            /** @description The WireGuard and Tailscale tunnels of the ways out (ADR-0137). */
+            tunnels?: boolean;
             /** @description Speech on this server. */
             voice: boolean;
         };
@@ -14995,6 +15593,8 @@ export interface components {
             known_resource_id?: string | null;
             /** @description The template has the service that runs models on this server; older ones do not. */
             offers_models: boolean;
+            /** @description The template has the service that keeps tunnels open; older ones do not. */
+            offers_tunnels: boolean;
             /**
              * @description `coolify`, `dokploy` or `openship`; absent on every other kind of install, where nothing
              *     else here applies.
@@ -15073,6 +15673,22 @@ export interface components {
              */
             topics: string;
         };
+        PressAnswerButton: components["schemas"]["AnswerView"] & {
+            action: number;
+            /** @description The person was told where it goes, and agrees. */
+            approve?: boolean;
+            /** @description The card the button is on, from 0; none for a form. */
+            item?: number | null;
+            /**
+             * Format: date-time
+             * @description `read_at` of the data on screen, for a live view.
+             */
+            read_at?: string | null;
+            /** @description The values of the form's fields, by their names. */
+            values?: Record<string, never>;
+        };
+        /** @enum {string} */
+        PressState: "done" | "ask" | "failed";
         PriceDto: {
             /**
              * Format: int64
@@ -15163,6 +15779,7 @@ export interface components {
             listed: boolean;
         };
         Problem: {
+            blocked?: components["schemas"]["Blocked"] | null;
             /** @description Stable machine-readable code (e.g. `validation_failed`). Clients translate it. */
             code: string;
             fields?: components["schemas"]["ProblemField"][];
@@ -15432,6 +16049,11 @@ export interface components {
         };
         PythonAppsSwitch: {
             enabled: boolean;
+        };
+        ReadLiveView: components["schemas"]["AnswerView"] & {
+            /** @description The person lets this view read its API from now on. */
+            approve?: boolean;
+            why: components["schemas"]["LiveWhy"];
         };
         Readiness: {
             database: string;
@@ -15887,6 +16509,10 @@ export interface components {
             /** @description Keep this (newer) statement and drop the one it contradicts; `false` drops this one. */
             keep_new: boolean;
         };
+        RestoreMemberBackup: {
+            /** @description Your password, when the sign-in is not recent (`needs_password`). */
+            password?: string | null;
+        };
         Robot: {
             /** Format: date-time */
             created_at: string;
@@ -16202,6 +16828,7 @@ export interface components {
             tokens_in: number;
             /** Format: int64 */
             tokens_out: number;
+            waits?: components["schemas"]["Blocked"] | null;
             /**
              * Format: int64
              * @description Minutes it worked so far, pauses and waits not counted.
@@ -16482,6 +17109,11 @@ export interface components {
             /** @enum {string} */
             kind: "backup";
         } | {
+            /** @description The name of its file, as the list gives it: never a path. */
+            file: string;
+            /** @enum {string} */
+            kind: "restore";
+        } | {
             component: components["schemas"]["ServerComponent"];
             /** @enum {string} */
             kind: "install";
@@ -16515,7 +17147,7 @@ export interface components {
          * @description Optional parts of an install, turned on and off with a click.
          * @enum {string}
          */
-        ServerComponent: "antivirus" | "voice" | "models" | "sandbox" | "relaynest" | "search" | "signal";
+        ServerComponent: "antivirus" | "voice" | "models" | "sandbox" | "relaynest" | "search" | "signal" | "tunnels";
         /** @description Where an optional part stands. */
         ServerComponentStatus: {
             component: components["schemas"]["ServerComponent"];
@@ -16570,7 +17202,7 @@ export interface components {
          * @description What a job is doing, or was doing when it stopped.
          * @enum {string}
          */
-        ServerJobStep: "preparing" | "verifying" | "finishing" | "backing_up" | "downloading" | "starting" | "going_back";
+        ServerJobStep: "preparing" | "verifying" | "finishing" | "backing_up" | "downloading" | "restoring" | "starting" | "going_back";
         /** @enum {string} */
         ServerPartOf: "bragnan" | "sandbox" | "other";
         /** @description One container. */
@@ -16611,6 +17243,8 @@ export interface components {
         };
         /** @description What the manager sees of the machine and the install. */
         ServerStatus: {
+            /** @description The backups in the install's `backups` folder, newest first. Empty from older managers. */
+            backups?: components["schemas"]["InstanceBackup"][];
             /** @description Backups are encrypted, with the vault key inside. */
             backups_encrypted: boolean;
             /**
@@ -16780,6 +17414,12 @@ export interface components {
              *     of the name. A picture the workspace had is deleted.
              */
             symbol?: string | null;
+        };
+        SettleLiveView: components["schemas"]["AnswerView"] & {
+            /** Format: int32 */
+            every: number;
+            /** Format: int32 */
+            keep: number;
         };
         SetupStatus: {
             /** @description `false` until the first administrator has been created. */
@@ -18336,6 +18976,85 @@ export interface components {
              */
             system_told: boolean;
         };
+        /** @description A way out as the screens show it: never its secret. */
+        WayOut: {
+            /** Format: date-time */
+            checked_at: string | null;
+            enabled: boolean;
+            /** @description The device the traffic goes out by, with Tailscale. */
+            exit_node: string | null;
+            has_secret: boolean;
+            /** @description Of a proxy. */
+            host: string | null;
+            /** Format: uuid */
+            id: string;
+            /** @description Of the instance: it serves everyone. Otherwise the caller's own. */
+            instance: boolean;
+            kind: components["schemas"]["WayOutKind"];
+            label: string;
+            /** Format: int32 */
+            port: number | null;
+            rule: components["schemas"]["WayOutRule"];
+            /** @description The address and the country sites see, at the last check. */
+            seen_address: string | null;
+            seen_country: string | null;
+            /** @description What was chosen in the list, for its name and its guide. */
+            service: string;
+            sites: string[];
+            /**
+             * @description `unchecked`, `ok`, `same_address` (sites still see the server's), or why nothing came through:
+             *     `unreachable`, `login`, `site`, `address`, `protocol`.
+             */
+            status: string;
+            username: string | null;
+            uses: components["schemas"]["WayOutUse"][];
+        };
+        /** @description What is given is changed. A new secret takes the place of the one kept; without one, that one stays. */
+        WayOutChanges: {
+            enabled?: boolean | null;
+            exit_node?: string | null;
+            host?: string | null;
+            label?: string | null;
+            /** Format: int32 */
+            port?: number | null;
+            rule?: components["schemas"]["WayOutRule"] | null;
+            secret?: string | null;
+            sites?: string[] | null;
+            username?: string | null;
+            uses?: components["schemas"]["WayOutUse"][] | null;
+        };
+        WayOutCheck: {
+            /** @description To choose from, when `way.status` is `device`: none means that no device lets others out yet. */
+            devices: components["schemas"]["WayOutDevice"][];
+            way: components["schemas"]["WayOut"];
+        };
+        /** @description A device of the person's Tailscale network that lets others go out by it. */
+        WayOutDevice: {
+            /** @description What `exit_node` takes. */
+            address: string;
+            name: string;
+            online: boolean;
+            /** @description `windows`, `macOS`, `tvOS`, `linux`… */
+            system: string;
+        };
+        /**
+         * @description How the traffic goes out.
+         * @enum {string}
+         */
+        WayOutKind: "http" | "socks5" | "wireguard" | "tailscale";
+        WayOutList: {
+            /** @description Whether this instance keeps tunnels open: a WireGuard file and Tailscale need it. */
+            tunnels: boolean;
+            /** @description The caller's own first, then those of the instance. */
+            ways: components["schemas"]["WayOut"][];
+        };
+        /** @enum {string} */
+        WayOutRule: "always" | "sites" | "refused";
+        /**
+         * @description What can go through a way out.
+         * @enum {string}
+         */
+        WayOutUse: "pages" | "browser" | "apis" | "code";
         WebhookAccepted: {
             accepted: boolean;
         };
@@ -23780,6 +24499,54 @@ export interface operations {
             };
         };
     };
+    chooseAppConnection: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                app_id: string;
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChooseAppConnection"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     exportAppData: {
         parameters: {
             query?: never;
@@ -23801,6 +24568,188 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    settleAppLiveView: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                app_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SettleLiveView"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    readAppLiveView: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                app_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReadLiveView"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LiveView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getAppPage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                app_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppPage"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    pressAppButton: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                app_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PressAnswerButton"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnswerButtonPressed"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -25005,6 +25954,144 @@ export interface operations {
                 };
             };
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listMemberBackups: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemberBackups"];
+                };
+            };
+        };
+    };
+    createMemberBackup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemberBackup"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteMemberBackup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    restoreMemberBackup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RestoreMemberBackup"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemberRestore"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -29515,6 +30602,43 @@ export interface operations {
         };
         responses: {
             200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentImport"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    undoAgentImport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            202: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -35639,6 +36763,55 @@ export interface operations {
             };
         };
     };
+    createAppFromAnswer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppFromAnswer"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppDraft"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     getRunBrowser: {
         parameters: {
             query?: never;
@@ -36021,6 +37194,78 @@ export interface operations {
             };
         };
     };
+    settleLiveView: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SettleLiveView"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    readLiveView: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReadLiveView"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LiveView"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     pauseRun: {
         parameters: {
             query?: never;
@@ -36081,6 +37326,55 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    pressAnswerButton: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PressAnswerButton"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnswerButtonPressed"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -40078,6 +41372,202 @@ export interface operations {
                 };
             };
             503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listWaysOut: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WayOutList"];
+                };
+            };
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    addWayOut: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NewWayOut"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WayOut"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteWayOut: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    updateWayOut: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WayOutChanges"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WayOut"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    checkWayOut: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description What was seen, in `way.status` */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WayOutCheck"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };

@@ -118,7 +118,13 @@ function PickerBody({ place, onDone }: { place: string | null; onDone: () => voi
               value: modelKey(m),
               label: m.model,
               icon: <ProviderMark kind={g.kind} size={16} />,
-              hint: modelKey(m) === current ? t("currentInfo") : undefined,
+              hint:
+                [
+                  modelKey(m) === current && t("currentInfo"),
+                  m.sees != null && t(m.sees ? "readsPictures" : "textOnly"),
+                ]
+                  .filter(Boolean)
+                  .join(" ") || undefined,
             })),
           }))}
         />

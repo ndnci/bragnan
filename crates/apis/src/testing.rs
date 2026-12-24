@@ -135,6 +135,13 @@ async fn handle(
         ("POST", "/graphql") => {
             Json(json!({ "data": { "notes": [{ "text": "buy milk" }] } })).into_response()
         }
+        // As a site behind Cloudflare that refuses the address it is called from.
+        ("GET", "/v1/walled") => (
+            StatusCode::FORBIDDEN,
+            [("cf-ray", "8f0c-CDG")],
+            "error code: 1006",
+        )
+            .into_response(),
         ("GET", "/v1/notes") => {
             Json(json!({ "results": [{ "id": 1, "text": "buy milk" }], "next": null })).into_response()
         }

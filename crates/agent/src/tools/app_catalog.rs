@@ -349,7 +349,7 @@ impl Tool for PublishTool {
             let id = Uuid::parse_str(args["draft_id"].as_str()?.trim()).ok()?;
             // A draft that is not there, or not built, is told by the call itself.
             let d = drafts::get(&ctx.db, ctx.scope, id).await.ok()?;
-            let why = review::gate(&d).err()?;
+            let why = review::gate(&d, false).err()?;
             let start = match why.fields.first().map(|f| f.code.as_str()) {
                 Some("review_needed" | "review_failed") => app_review::start(&ctx.db, ctx.scope, id).await,
                 _ => Ok(d),
@@ -361,6 +361,10 @@ impl Tool for PublishTool {
                     match &d.review {
                         Some(r) if r.critical() =>
                             "Fix it with app_draft_write, build again, then publish: the new version is reviewed.",
+                        Some(r) if r.state == review::State::Done && r.holds_personal() =>
+                            "Take what is personal out with app_draft_write (put examples or fields the person fills \
+                             in instead), build again, then publish: the new version is reviewed. Only the person can \
+                             send it as it is, from the draft in Apps.",
                         _ =>
                             "It takes a few minutes, and the person can follow it on the draft in Apps. Tell them; \
                              once it is finished (app_draft_read shows it), publish again.",
@@ -391,7 +395,7 @@ impl Tool for PublishTool {
                 public_key: identity.public_key(),
                 sign: &sign,
             };
-            let p = market::publish(&ctx.db, &ctx.envelope, ctx.scope, cat, &signer, id, notes)
+            let p = market::publish(&ctx.db, &ctx.envelope, ctx.scope, cat, &signer, id, notes, false)
                 .await
                 .map_err(|e| {
                     if e.kind == bragnan_core::ErrorKind::NotFound {

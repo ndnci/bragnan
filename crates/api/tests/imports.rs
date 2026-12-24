@@ -237,7 +237,7 @@ async fn an_export_is_previewed_imported_and_kept_private() {
     // It is the worker's from there: the answer comes at once, with its steps.
     let started: Value = serde_json::from_str(&body).unwrap();
     assert_eq!(started["status"], "running");
-    assert_eq!(started["steps"].as_array().unwrap().len(), 7);
+    assert_eq!(started["steps"].as_array().unwrap().len(), 8);
     let (user_id, tenant_id): (uuid::Uuid, uuid::Uuid) =
         bragnan_db::sqlx::query_as("SELECT user_id, tenant_id FROM agent_imports")
             .fetch_one(i.db.system())

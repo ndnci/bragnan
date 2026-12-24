@@ -33,6 +33,7 @@ import { RunDetail } from "../panels/activity/RunDetail";
 import { useNotify } from "../panels/ui";
 import { Select } from "../Select";
 import { Attached } from "./Attached";
+import { BlockedNote } from "./BlockedNote";
 import { LimitsSection } from "./RequestLimits";
 
 /**
@@ -154,7 +155,9 @@ function Notices({ view }: { view: RunView }) {
   // Told when a light model answered or handed over to act, when the person chose the model, and
   // when the run moved to the performance models for code (ADR-0076).
   const routed =
-    routing && (routing.tier !== "main" || ["escalated", "chosen"].includes(routing.reason)) ? routing : null;
+    routing && (routing.tier !== "main" || ["escalated", "chosen", "pictures"].includes(routing.reason))
+      ? routing
+      : null;
   // The cost is with the model and the tokens above: here, what makes it less than exact.
   const cost = [view.costUnknown && t("costUnknown"), view.estimated && t("estimated")].filter(Boolean);
   if (!routed && view.fallbacks.length === 0 && view.budgets.length === 0 && cost.length === 0) return null;
@@ -205,7 +208,7 @@ function routingIcon({ reason, tier }: Routing): ReactNode {
       ? IconCpu
       : tier === "performance"
         ? PROFILE_ICONS.performance
-        : reason === "escalated"
+        : reason === "escalated" || reason === "pictures"
           ? IconArrowsExchange
           : IconFeather;
   return <Icon size={14} className="text-accent" />;
@@ -226,6 +229,8 @@ function routingText(
       return t("stuck", { model });
     case "escalated":
       return t("escalated", { model });
+    case "pictures":
+      return t("readsPictures", { model });
     default:
       return t("light", { model });
   }
@@ -258,13 +263,16 @@ function StepList({
   const t = useTranslations("run");
   const title = useToolTitle();
   const subjects = new Map(view.steps.map((s) => [s.id, s.subject]));
+  const blocked = new Map(view.steps.map((s) => [s.id, s.blocked]));
   return (
     <ul className="m-0 flex list-none flex-col gap-0.5 p-0" aria-label={t("actions")} data-testid="run-steps">
       {steps.map((step) => {
         const name = title(step.tool, step.title);
         const subject = subjects.get(step.id);
+        // It waited for a place, and there was none in the end.
+        const full = step.status === "failed" ? blocked.get(step.id) : null;
         return (
-          <li key={step.id} className="flex items-start gap-2 text-[13px]">
+          <li key={step.id} className="flex flex-wrap items-start gap-x-2 text-[13px]">
             <button
               type="button"
               onClick={() => onSelect(step.id)}
@@ -276,7 +284,7 @@ function StepList({
               <span className="min-w-0 [overflow-wrap:anywhere]">
                 <span className="font-medium">{name}</span>
                 <span className="sr-only"> · {t(`stepStatus.${step.status}`)}</span>
-                {step.summary && <span className="text-muted"> · {step.summary}</span>}
+                {step.summary && !full && <span className="text-muted"> · {step.summary}</span>}
               </span>
             </button>
             {subject && step.status === "succeeded" && OPENABLE.has(subject.kind) && (
@@ -290,6 +298,7 @@ function StepList({
                 {t(`openKind.${subject.kind}`)}
               </Button>
             )}
+            {full && <BlockedNote blocked={full} className="basis-full ps-7.5 pe-2 pb-2" />}
           </li>
         );
       })}

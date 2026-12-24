@@ -76,14 +76,14 @@
     "plumber": "idraulico"
   },
   "tasks": {
-    "plan": "Preparare il progetto del giardino",
-    "train": "Prenotare il treno per Lisbona",
-    "passport": "Rinnovare il passaporto",
-    "quotes": "Confrontare tre preventivi per il tetto",
-    "plumber": "Richiamare l'idraulico",
-    "receipts": "Ordinare le ricevute dell'anno scorso",
-    "seeds": "Ordinare i semi per la primavera",
-    "bill": "Pagare la bolletta della luce"
+    "plan": "Prepara il progetto del giardino",
+    "train": "Prenota il treno per Lisbona",
+    "passport": "Rinnova il passaporto",
+    "quotes": "Confronta tre preventivi per il tetto",
+    "plumber": "Richiama l'idraulico",
+    "receipts": "Ordina le ricevute dell'anno scorso",
+    "seeds": "Ordina i semi per la primavera",
+    "bill": "Paga la bolletta della luce"
   },
   "vault": {
     "card": "Carta per la spesa"
@@ -103,7 +103,7 @@
     }
   },
   "reminders": {
-    "library": "Riportare i libri in biblioteca",
-    "cake": "Chiedere a Sam della torta"
+    "library": "Riporta i libri in biblioteca",
+    "cake": "Chiedi a Sam della torta"
   }
 }

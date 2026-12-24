@@ -78,24 +78,24 @@
     "close": "Cerrar las solicitudes",
     "topics": "{count, plural, one {# solicitud} other {# solicitudes}}",
     "count": "{count, plural, one {# pregunta} other {# preguntas}}",
-    "openLabel": "Abrir “{title}”: {state}",
+    "openLabel": "Abrir «{title}»: {state}",
     "new": "Nueva solicitud",
-    "putAway": "Guardar “{title}”",
+    "putAway": "Guardar «{title}»",
     "gone": "Se eliminará {time}",
     "step": "Paso {at} de {count}: {title}",
     "state": {
       "queued": "Esperando su turno",
       "running": "En proceso",
-      "waiting": "Esperando por ti",
-      "paused": "Pausado",
-      "blocked": "Bloqueado: no pudo finalizar",
-      "stopped": "Detenido por ti",
-      "unread": "Finalizado: nueva respuesta",
-      "done": "Finalizado"
+      "waiting": "Esperándote",
+      "paused": "En pausa",
+      "blocked": "Bloqueada: no pudo terminar",
+      "stopped": "Detenida por ti",
+      "unread": "Finalizada: nueva respuesta",
+      "done": "Finalizada"
     },
     "held": {
-      "label": "Continúa “{title}”",
-      "about": "Tu próximo mensaje continúa con este tema, sin importar lo que diga.",
+      "label": "Continúa «{title}»",
+      "about": "Tu próximo mensaje continúa con este tema, a menos que trate claramente de otra cosa.",
       "leave": "Deja que Bragnan elija el tema de tu próximo mensaje"
     },
     "search": "Buscar una solicitud por sus palabras",
@@ -104,14 +104,16 @@
   },
   "answer": {
     "title": "Respuesta",
-    "showSteps": "Muestra los pasos",
-    "hideSteps": "Oculta los pasos",
+    "showSteps": "Mostrar los pasos",
+    "hideSteps": "Ocultar los pasos",
     "code": "Código",
-    "copyCode": "Copia el código",
+    "copyCode": "Copiar el código",
     "copied": "Copiado",
     "table": "Tabla",
     "ticked": "Hecho",
-    "notTicked": "No hecho"
+    "notTicked": "No hecho",
+    "appMade": "«{name}» está lista, como borrador. En el sitio, mira lo que puede hacer y luego instálala.",
+    "openDraft": "Abrir el borrador"
   },
   "views": {
     "drawing": "Dibujando…",
@@ -206,9 +208,64 @@
       "broken": "Este archivo no se puede mostrar en 3D.",
       "tooLarge": "Este archivo es demasiado grande para mostrarse aquí. Descárgalo para abrirlo en un programa 3D.",
       "noWebGL": "Este navegador no puede dibujar esta escena en 3D. Activa tu aceleración gráfica o abre Bragnan en otro navegador.",
-      "onAnother": "Este modelo es demasiado detallado para la vista del teléfono. Ábrelo con otra aplicación o en Bragnan en un ordenador.",
-      "open": "Abrir con otra aplicación",
+      "onAnother": "Este modelo es demasiado detallado para la vista del teléfono. Ábrelo con otra app, o en Bragnan en un ordenador.",
+      "open": "Abrir con otra app",
       "turn": "Desliza un dedo para girarlo."
+    },
+    "live": {
+      "settings": "Actualización de los datos",
+      "refresh": "Leer de nuevo ahora",
+      "stale": "No se pudo volver a leer: esto es lo que mostraba antes.",
+      "empty": "{api} no tiene nada que mostrar aquí.",
+      "ask": "Esta parte lee {asks} de {api}. Elegiste que te pregunten antes.",
+      "allow": "Leer",
+      "readsOnly": "Solo lectura: tu clave permanece en el servidor.",
+      "keep": "Conservar lo leído",
+      "keepHelp": "Si vuelves a abrir esta respuesta dentro de ese tiempo, no se consulta {api}.",
+      "keepNone": "No conservar",
+      "every": "Leer de nuevo automáticamente",
+      "everyHelp": "Solo mientras esté en pantalla.",
+      "everyNone": "Nunca",
+      "seconds": "{n, plural, one {# segundo} other {# segundos}}",
+      "minutes": "{n, plural, one {# minuto} other {# minutos}}",
+      "hours": "{n, plural, one {# hora} other {# horas}}",
+      "days": "{n, plural, one {# día} other {# días}}",
+      "apis": "Abrir mis APIs",
+      "permissions": "Abrir Permisos",
+      "waysOut": "Abrir Vías de salida",
+      "fix": "Pedir a Bragnan que lo corrija",
+      "fixSay": "No se pudo leer «{title}» de {api}. Corrígelo.",
+      "fixSaySend": "El botón «{title}» no pudo enviar a {api}. Corrígelo.",
+      "unfinished": "Espera a que termine la respuesta.",
+      "sendTitle": "¿Enviar a {api}?",
+      "sendFields": "Lo que has rellenado se envía: {fields}.",
+      "sendWritten": "Solo se envía lo que contiene esta respuesta, nada más sobre ti.",
+      "sendOnce": "No se te volverá a preguntar por este botón.",
+      "sendEach": "Esto elimina algo: se te pregunta cada vez.",
+      "sentTo": "Enviado a {api}.",
+      "said": "{api} respondió: «{said}»",
+      "changed": "Lo que se muestra acaba de cambiar. Revísalo y pulsa de nuevo.",
+      "again": "Rellenar de nuevo",
+      "problems": {
+        "invalid": "Esta parte no está escrita correctamente.",
+        "waiting": "{api} está esperando tu aprobación.",
+        "off": "{api} está desactivada.",
+        "no_key": "{api} no tiene una clave que funcione.",
+        "read_only": "{api} se puede leer, pero no modificar. Puedes permitir los cambios en sus ajustes.",
+        "no_connection": "No hay ninguna API llamada {api} conectada.",
+        "not_allowed": "Tus permisos no permiten que Bragnan use esta API.",
+        "unauthorized": "{api} rechazó la clave, o la clave no da acceso a esto.",
+        "not_found": "{api} no tiene nada en esta dirección.",
+        "rate_limited": "{api} ha recibido demasiadas consultas. Inténtalo más tarde.",
+        "unreachable": "{api} no responde por ahora.",
+        "timeout": "{api} tardó demasiado en responder.",
+        "refused": "{api} rechazó la solicitud.",
+        "too_large": "{api} envió demasiado para mostrarlo aquí.",
+        "not_json": "{api} respondió con algo que no contiene datos.",
+        "misfit": "La respuesta de {api} no encaja aquí.",
+        "way_out": "La vía de salida elegida para las API no dejó pasar nada. Revísala, o desactívala, en Vías de salida.",
+        "address_refused": "Esta API rechaza la dirección del servidor. Una vía de salida puede ayudar: elige una para las APIs en Vías de salida."
+      }
     }
   },
   "pick": {
@@ -273,7 +330,7 @@
       "tasks": "Tareas",
       "people": "Personas",
       "files": "Archivos",
-      "apps": "Aplicaciones",
+      "apps": "Apps",
       "system": "Administración",
       "general": "Otros"
     },
@@ -375,15 +432,15 @@
     }
   },
   "filed": {
-    "moved": "Esto trata sobre otra cosa, así que Bragnan lo archivó en tu tema “{title}”.",
-    "openedNew": "Esto trata sobre otra cosa, así que Bragnan abrió un tema para ello: “{title}”.",
-    "joined": "Archivado en tu tema “{title}”.",
-    "exists": "Ya tienes un tema sobre esto, “{title}”: tu solicitud está allí.",
-    "looksLike": "Esto se parece a otro de tus temas: “{title}”.",
+    "moved": "Esto trata sobre otra cosa, así que Bragnan lo archivó en tu tema «{title}».",
+    "openedNew": "Esto trata sobre otra cosa, así que Bragnan abrió un tema para ello: «{title}».",
+    "joined": "Archivado en tu tema «{title}».",
+    "exists": "Ya tienes un tema sobre esto, «{title}»: tu solicitud está allí.",
+    "looksLike": "Esto se parece a otro de tus temas: «{title}».",
     "looksNew": "Esto parece un asunto nuevo.",
-    "putBack": "Volver a ponerlo en “{title}”",
+    "putBack": "Volver a ponerlo en «{title}»",
     "keepApart": "Crear un nuevo tema para esta solicitud",
-    "moveThere": "Mover a “{title}”",
+    "moveThere": "Mover a «{title}»",
     "makeNew": "Crear un nuevo tema para esta solicitud",
     "stay": "Dejar aquí",
     "learned": "Ya habías puesto allí una solicitud similar.",
@@ -400,7 +457,7 @@
       "blank": "El modelo no obtiene nada sobre ti: ni nombre, ni memoria, ni archivos, ni calendario. Bragnan no recuerda nada de esta conversación."
     },
     "goes": "La conversación se elimina {time} después de su último mensaje.",
-    "limits": "El proveedor del modelo aún recibe tus mensajes. Lo que Bragnan crea o envía según tu indicación permanece, al igual que los archivos que adjuntas.",
+    "limits": "El proveedor del modelo aún recibe tus mensajes. Lo que Bragnan crea o envíe siguiendo tus instrucciones permanece, al igual que los archivos que adjuntes.",
     "chip": {
       "with_memory": "Privado",
       "blank": "Privado, sin memoria"
@@ -437,7 +494,7 @@
     "tabs": "Tu bandeja, tus tareas y tus archivos. El último icono abre la memoria y los ajustes, donde puedes mostrar los nombres de estos iconos."
   },
   "imports": {
-    "server": "Desde un servidor (SSH), en la aplicación web",
+    "server": "Desde un servidor (SSH), en la app web",
     "notRead": "No se pudo leer este archivo: no parece la copia comprimida de un asistente."
   }
 }

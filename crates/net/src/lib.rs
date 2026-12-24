@@ -11,6 +11,7 @@
 pub mod download;
 pub mod proxy;
 pub mod tcp;
+pub mod way_out;
 pub mod ws;
 
 use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr};
@@ -35,6 +36,9 @@ pub enum NetError {
     Forbidden,
     #[error("HTTP client error")]
     Client,
+    /// The way out let nothing through, and nothing went directly instead.
+    #[error(transparent)]
+    WayOut(#[from] way_out::Failure),
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -203,7 +207,18 @@ pub async fn download(
     timeout: Duration,
     max: usize,
 ) -> Result<Vec<u8>, DownloadError> {
-    let mut res = download::follow(url, policy, timeout)
+    download_by(url, policy, timeout, max, None).await
+}
+
+/// [`download`], by a way out.
+pub async fn download_by(
+    url: &str,
+    policy: Policy,
+    timeout: Duration,
+    max: usize,
+    out: Option<&way_out::Out>,
+) -> Result<Vec<u8>, DownloadError> {
+    let mut res = download::follow(url, policy, timeout, out)
         .await
         .map_err(|e| match e {
             download::FollowError::Address(e) | download::FollowError::Net(e) => DownloadError::Net(e),

@@ -109,7 +109,14 @@ setup() {
 
   step "adb, the emulator and Android $ANDROID_API"
   # Without the usage figures it otherwise sends to Google.
-  "$ANDROID_CLI" --no-metrics --sdk="$ANDROID_HOME" sdk install platform-tools emulator "$IMAGE"
+  # More than a gigabyte: a connection that closes on the way is tried again, twice.
+  local try
+  for try in 1 2 3; do
+    "$ANDROID_CLI" --no-metrics --sdk="$ANDROID_HOME" sdk install platform-tools emulator "$IMAGE" && break
+    [ "$try" -lt 3 ] || die "the emulator could not be downloaded: check the connection, then run this again"
+    c_info "the download stopped, once more in $((try * 10)) seconds"
+    sleep $((try * 10))
+  done
   c_ok "adb, emulator, Android $ANDROID_API"
 
   if ! avd_exists; then

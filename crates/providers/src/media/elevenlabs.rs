@@ -34,6 +34,7 @@ pub(super) async fn models(w: &Wire<'_>) -> Result<Vec<ModelInfo>, ProviderError
                 display_name: text_at(m, "/name").map(str::to_owned),
                 context_window: None,
                 uses: vec![ModelUse::Speech],
+                sees: None,
             });
         }
     }

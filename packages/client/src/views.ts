@@ -96,13 +96,20 @@ export interface Quantity {
   step?: number;
   unit?: string;
 }
-/** A button of a card: one of the three says what it does. */
+/** What a button sends to an API the person connected; only the server reads where it goes (ADR-0138). */
+export interface ApiCall {
+  /** The name of the connection. */
+  api: string;
+  method?: string;
+}
+/** A button of a card: one of the four says what it does. */
 export interface CardAction {
   label: string;
   /** Sent as the person's next message. */
   say?: string;
   url?: string;
   file?: string;
+  call?: ApiCall;
 }
 export interface Card {
   title: string;
@@ -227,6 +234,8 @@ export interface ControlsView extends Titled {
   inputs: ControlInput[];
 }
 export interface FormField {
+  /** What the calls of the form's buttons name its value by. */
+  name?: string;
   label: string;
   type: "text" | "long" | "number" | "select" | "radio" | "many" | "switch" | "date" | "rating";
   options?: string[];
@@ -240,6 +249,8 @@ export interface FormField {
 export interface FormView extends Titled {
   text?: string;
   submit?: string;
+  /** Its buttons, instead of `submit`; one without a call sends the answers to the assistant. */
+  actions?: { label: string; call?: ApiCall }[];
   fields: FormField[];
 }
 export interface ChoicesView {
@@ -389,6 +400,8 @@ export type ReadView =
   | { state: "ready"; view: View }
   /** Still being written. */
   | { state: "writing"; name: ViewName }
+  /** Its data comes from an API: the server has it (ADR-0138). */
+  | { state: "live"; name: ViewName; title?: string; api: string }
   /** Not one we know, or it does not fit: to show as it was written. */
   | { state: "unknown" };
 
@@ -399,12 +412,28 @@ export function readView(block: Extract<Block, { kind: "code" }>): ReadView | nu
   if (!Object.hasOwn(viewContract, name)) return { state: "unknown" };
   if (!block.closed) return { state: "writing", name };
   try {
-    const data = settled(viewContract[name].schema, JSON.parse(block.text));
-    if (misfit(viewContract[name].schema, data)) return { state: "unknown" };
-    return { state: "ready", view: { name, data } as View };
+    const written: unknown = JSON.parse(block.text);
+    const live = liveView(name, written);
+    if (live) return live;
+    const view = viewOf(name, written);
+    return view ? { state: "ready", view } : { state: "unknown" };
   } catch {
     return { state: "unknown" };
   }
+}
+
+/** The view that `data` is, when it is one of that name. */
+export function viewOf(name: ViewName, data: unknown): View | null {
+  const said = settled(viewContract[name].schema, data);
+  return misfit(viewContract[name].schema, said) ? null : ({ name, data: said } as View);
+}
+
+function liveView(name: ViewName, written: unknown): ReadView | null {
+  if (typeOf(written) !== "object") return null;
+  const { source, title } = written as { source?: { api: string }; title?: unknown };
+  if (typeOf(source) !== "object") return null;
+  if (!contract.live.views.includes(name) || misfit(defs.source!, source)) return { state: "unknown" };
+  return { state: "live", name, api: source!.api, ...(typeof title === "string" && { title }) };
 }
 
 /** The values its controls start with, for the formulas of the whole answer. */
@@ -556,6 +585,7 @@ export function spokenView(view: View): string[] {
 export function spokenCode(block: Extract<Block, { kind: "code" }>): string[] | null {
   const read = readView(block);
   if (!read) return null;
+  if (read.state === "live") return read.title ? [read.title] : [];
   return read.state === "ready" ? spokenView(read.view) : [];
 }
 

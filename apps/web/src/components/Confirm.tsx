@@ -7,7 +7,7 @@ import { useHoldsEscape } from "./FormModal";
 
 export { confirmAction, type ConfirmOptions } from "@/lib/confirm";
 
-/** The one confirmation window of the app, mounted once in the providers. */
+/** The one confirmation window of the app, mounted once (`Hosts`). */
 export function ConfirmHost() {
   const t = useTranslations("common");
   const pending = useConfirmStore((s) => s.pending);

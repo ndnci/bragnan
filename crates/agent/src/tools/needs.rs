@@ -31,6 +31,8 @@ pub fn needs(tool: &str) -> &'static [Capability] {
         | "calendar_move_event"
         | "calendar_delete_event" => &[Write],
         "app_draft_write" | "app_draft_build" | "app_draft_install" => &[Write, Code],
+        "app_from_answer" => &[Write],
+        "app_page_connect" => &[Connect],
         "app_draft_publish" | "skill_publish" => &[Publish],
         "create_automation" => &[Automations],
         "research_mode" => &[DeepResearch],

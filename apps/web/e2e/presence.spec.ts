@@ -248,6 +248,18 @@ test("presence screen: sphere, status, composer, guide", async () => {
   const named = await engine.withRules(["label-content-name-mismatch"]).analyze();
   expect(named.violations.map((v) => v.id)).toEqual([]);
   expect(named.passes.map((v) => v.id)).toEqual(["label-content-name-mismatch"]);
+  // Nobody asked anything yet: who comes from another assistant finds the way in, before any model.
+  const another = page.getByRole("button", { name: "I come from another assistant" });
+  await expect(another).toBeVisible();
+  // The sphere leaves it its room: nothing is under the composer, so the screen has nothing to scroll.
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight))
+    .toBe(0);
+  await another.click();
+  await expect(page).toHaveURL(/\/account\/import$/);
+  await expect(page.getByRole("heading", { name: "Import from another assistant" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog", { name: "My Bragnan" })).toHaveCount(0);
 });
 
 test("orbital menu: every place, first at 6 o'clock, keyboard, Escape, and where a click closes it", async () => {
@@ -272,9 +284,13 @@ test("orbital menu: every place, first at 6 o'clock, keyboard, Escape, and where
   await expect(orb).toHaveAttribute("aria-expanded", "false");
   await expect(orb).toBeFocused();
 
-  // A click just beside a button is a miss; one far from all closes the menu.
+  // A click just beside a button is a miss; one far from all closes the menu. Its buttons come from the
+  // sphere one after the other: beside one is known once they are all in their place.
   await orb.click();
-  await page.mouse.click(first.x + first.width / 2, first.y + first.height + 20);
+  await expect(items.first()).toBeFocused();
+  await still();
+  const placed = (await items.first().boundingBox())!;
+  await page.mouse.click(placed.x + placed.width / 2, placed.y + placed.height + 20);
   await expect(orb).toHaveAttribute("aria-expanded", "true");
   await page.mouse.click(30, 300);
   await expect(orb).toHaveAttribute("aria-expanded", "false");
@@ -5968,13 +5984,16 @@ test("settings: sections, theme and language", async () => {
     "Calendars",
     "My addresses",
     "Chats",
+    "My computers",
     "Connected accounts",
     "APIs",
+    "Ways out",
     "Other apps (MCP)",
     "Storage",
     "Drives",
     "GitHub",
     "Import",
+    "Backups",
   ]);
   // The panel keeps its size and its place whatever the tab shows: nothing jumps.
   const frame = page.locator(".mantine-Modal-content").first();
@@ -6032,6 +6051,7 @@ test("settings: sections, theme and language", async () => {
     "File storage",
     "Limits and retention",
     "Network and trust",
+    "Ways out",
     "Updates",
   ]);
   await page.mouse.move(0, 0);

@@ -11,6 +11,7 @@ import {
   IconRefresh,
   type Icon,
 } from "@tabler/icons-react";
+import { blockedOf, type BlockKind } from "@bragnan/client/blocks";
 import { useFormatter, useTranslations } from "next-intl";
 import { useCan } from "@/lib/access";
 import {
@@ -24,6 +25,7 @@ import {
 import { errorMessage } from "@/lib/errors";
 import { rich } from "@/lib/rich";
 import { useUi } from "@/lib/store";
+import { BlockedNote } from "../run/BlockedNote";
 import { PanelSkeleton, useNotify } from "./ui";
 
 type Status = HealthCheck["status"];
@@ -68,6 +70,15 @@ type SandboxOff = {
   left_running?: number;
 };
 type GivenUp = { kind: string; error: string | null; tries: number; since: number };
+
+/** A limit that people often met, with what this server could take (ADR-0142). */
+type LimitMet = {
+  kind: string;
+  times: number;
+  limit: number | null;
+  recommended: number | null;
+  since: number;
+};
 
 const GIVEN_UP = ["mail", "embed", "python_runtime", "kit", "publications", "app_updates"] as const;
 
@@ -161,6 +172,30 @@ function Stopped({ check }: { check: HealthCheck }) {
         </Button>
       </div>
     </>
+  );
+}
+
+/** Each limit that was often reached, and what can be done about it. */
+function LimitsMet({ items }: { items: LimitMet[] }) {
+  const t = useTranslations();
+  const format = useFormatter();
+  return (
+    <ul className="m-0 flex list-none flex-col gap-3 p-0">
+      {items.map((i) => {
+        const blocked = blockedOf(i);
+        if (!blocked) return null;
+        return (
+          <li key={i.kind} className="text-sm text-muted">
+            {t("health.checks.limits.item", {
+              what: t(`blocks.names.${blocked.kind as BlockKind}`),
+              times: i.times,
+              since: format.dateTime(new Date(i.since * 1000), { dateStyle: "medium", timeStyle: "short" }),
+            })}
+            <BlockedNote blocked={{ ...blocked, used: blocked.limit }} said className="mt-1" />
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -279,6 +314,9 @@ export default function HealthPanel() {
                   (c.id === "given_up" || (c.facts as { starts?: boolean }).starts === false) && (
                     <Stopped check={c} />
                   )}
+                {admin && c.id === "limits" && c.status === "warning" && (
+                  <LimitsMet items={(c.facts as { items: LimitMet[] }).items} />
+                )}
                 {admin &&
                   c.id === "vault_keys" &&
                   c.status === "warning" &&

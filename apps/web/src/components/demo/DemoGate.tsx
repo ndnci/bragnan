@@ -30,6 +30,7 @@ import {
 import { useCallback, useEffect, useRef, useState } from "react";
 import { missingFormats } from "@/i18n/browser-formats";
 import { ADMINISTRATION, CAPABILITIES } from "@/lib/capabilities";
+import { Hosts } from "../Hosts";
 import { DemoBanner } from "./DemoBanner";
 
 const LOCALE = "bragnan-demo-locale";
@@ -173,6 +174,7 @@ export function DemoGate({ children }: { children: React.ReactNode }) {
       messages={intl?.messages ?? english}
       timeZone={timeZone}
     >
+      <Hosts />
       {children}
       <DemoBanner data={loaded.data} account={loaded.account} english={source.demo} />
     </NextIntlClientProvider>

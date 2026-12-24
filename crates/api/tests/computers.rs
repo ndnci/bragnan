@@ -549,7 +549,7 @@ async fn a_look_gives_its_picture_to_the_model_and_to_its_person_until_the_reque
     );
     assert!(told.contains("KeePassXC") && !told.contains(PICTURE), "{told}");
 
-    // A model that reads pictures gets this one, and only after the words that name it.
+    // The model gets this one, and only after the words that name it.
     let turn = |content: &str| ChatMessage {
         role: Role::User,
         parts: vec![Part::ToolResult {
@@ -559,18 +559,14 @@ async fn a_look_gives_its_picture_to_the_model_and_to_its_person_until_the_reque
         }],
     };
     let messages = [turn(&told), turn("another result")];
-    let shown = async |messages: &[ChatMessage], sees| {
-        sights::shown(&lab.db, lab.me, lab.run, messages, sees)
-            .await
-            .unwrap()
-    };
-    let with = shown(&messages, true).await;
+    let shown =
+        async |messages: &[ChatMessage]| sights::shown(&lab.db, lab.me, lab.run, messages).await.unwrap();
+    let with = shown(&messages).await;
     assert!(
         matches!(&with[0].parts[1], Part::Image { mime, data } if mime == "image/jpeg" && data == PICTURE),
         "{with:?}"
     );
     assert_eq!(with[1].parts.len(), 1);
-    assert_eq!(shown(&messages, false).await[0].parts.len(), 1);
 
     // Its person sees the same one, once.
     let (s, seen) = lab.call(Method::GET, &sight, Value::Null).await;
@@ -589,7 +585,7 @@ async fn a_look_gives_its_picture_to_the_model_and_to_its_person_until_the_reque
     lab.ask(COMPUTER_LOOK, json!({})).await.unwrap();
     let (s, other) = lab.call(Method::GET, &after, Value::Null).await;
     assert!(s == StatusCode::OK && other["id"] != seen["id"]);
-    let with = shown(&messages, true).await;
+    let with = shown(&messages).await;
     assert!(matches!(&with[0].parts[1], Part::Text { text } if text.contains("look again")));
 
     // The journal of the app says that it looked, and nothing of what it saw.

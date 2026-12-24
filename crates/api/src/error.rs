@@ -21,6 +21,36 @@ pub struct Problem {
     pub code: String,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub fields: Vec<ProblemField>,
+    /// What is full, when that is why it was refused, and what the app proposes (ADR-0142).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blocked: Option<BlockedDto>,
+}
+
+/// Something that is full, or that waits for a place.
+#[derive(Debug, Serialize, ToSchema)]
+#[schema(as = Blocked)]
+pub struct BlockedDto {
+    /// `sandbox_programs`, `sandbox_workshops`, `requests_at_once`, `worker_full`, `server_strained`,
+    /// `storage_quota`, `file_size` or `service_unreachable`.
+    pub kind: &'static str,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub used: Option<u32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub limit: Option<u32>,
+    /// What this server could take, when that is known.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub recommended: Option<u32>,
+}
+
+impl From<bragnan_core::blocks::Blocked> for BlockedDto {
+    fn from(b: bragnan_core::blocks::Blocked) -> Self {
+        Self {
+            kind: b.kind.as_str(),
+            used: b.used,
+            limit: b.limit,
+            recommended: b.recommended,
+        }
+    }
 }
 
 #[derive(Debug, Serialize, ToSchema)]
@@ -53,6 +83,7 @@ impl IntoResponse for ApiError {
             title: e.message,
             status: status.as_u16(),
             code: e.kind.code().to_owned(),
+            blocked: e.blocked.map(|b| (*b).into()),
             fields: e
                 .fields
                 .into_iter()

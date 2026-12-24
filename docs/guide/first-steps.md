@@ -42,6 +42,14 @@ Type a request in the composer and send it. The agent shows its steps as it work
 to do something with an effect outside (send a mail, delete a file, spend money), it stops and asks
 you; the request waits in **Inbox** until you decide.
 
+## Coming from another assistant?
+
+Until your first request, a button under the greeting takes you there: **I come from another assistant**.
+
+**My Bragnan → Import** brings your conversations, memory, skills, automations and files from ChatGPT, Claude, Gemini,
+OpenClaw, Hermes Agent and 19 others. Do it early: Bragnan knows you from the first day.
+See [Moving from another assistant](import-from-another-assistant.md).
+
 ## You do not know where to start?
 
 Until your first request, a button under the greeting says so for you: **I don't know where to start**. Bragnan
@@ -76,4 +84,5 @@ flags administrators who have neither.
 
 - [A tour of the features](features.md)
 - [Back up the instance](../operations/install.md#backups), and try a restore once
+- Know where [your own backups](backups.md) are
 - Pair your [phone](../operations/mobile.md) or the [browser extension](../operations/extension.md)

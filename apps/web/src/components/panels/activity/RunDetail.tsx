@@ -1,7 +1,9 @@
 "use client";
 
-import { Button, SegmentedControl } from "@mantine/core";
+import { modelFailure } from "@bragnan/client/modelTrouble";
+import { Alert, Button, SegmentedControl } from "@mantine/core";
 import {
+  IconAlertTriangle,
   IconListDetails,
   IconPlayerPause,
   IconPlayerPlay,
@@ -22,6 +24,7 @@ import {
   useResumeRun,
 } from "@/lib/api";
 import { formatMoney } from "@bragnan/client/money";
+import { OriginalError } from "../../run/ModelTrouble";
 import { DisabledReason, InfoBadge } from "../../Explain";
 import { ProfileIcon } from "../../ProfileSelect";
 import { Empty, PanelSkeleton, useNotify } from "../ui";
@@ -139,6 +142,8 @@ function RunHeader({
     onSuccess: () => void qc.invalidateQueries({ queryKey: activityKeys.all }),
     onError: notify.error,
   };
+  const tm = useTranslations("modelTrouble");
+  const failure = modelFailure(run.error_code);
   const running = run.status === "running" || run.status === "queued" || run.status === "waiting_user";
 
   return (
@@ -243,12 +248,23 @@ function RunHeader({
         )}
       </div>
       {run.error_message && (
-        <p
-          className="m-0 rounded-xl border border-line bg-bg px-3 py-2 text-xs"
-          style={{ color: "var(--danger)" }}
+        <Alert
+          color="red"
+          variant="light"
+          radius="lg"
+          icon={<IconAlertTriangle size={18} aria-hidden="true" />}
         >
-          {run.error_message}
-        </p>
+          <div className="flex flex-col gap-1.5 text-xs [overflow-wrap:anywhere]">
+            {failure ? (
+              <>
+                {tm(`failed.${failure}`)}
+                <OriginalError text={run.error_message} />
+              </>
+            ) : (
+              run.error_message
+            )}
+          </div>
+        </Alert>
       )}
     </div>
   );

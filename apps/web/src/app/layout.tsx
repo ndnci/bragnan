@@ -6,6 +6,7 @@ import { getLocale } from "next-intl/server";
 import { headers } from "next/headers";
 import { BrowserFormats } from "@/components/BrowserFormats";
 import { DemoGate } from "@/components/demo/DemoGate";
+import { Hosts } from "@/components/Hosts";
 import { cursorPreloads, cursorImages, pointerScript } from "@/lib/pointer";
 import { Providers } from "./providers";
 import "./globals.css";
@@ -52,7 +53,16 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body>
         <BrowserFormats locale={locale}>
           <NextIntlClientProvider>
-            <Providers dir={direction(locale)}>{demo ? <DemoGate>{children}</DemoGate> : children}</Providers>
+            <Providers dir={direction(locale)}>
+              {demo ? (
+                <DemoGate>{children}</DemoGate>
+              ) : (
+                <>
+                  <Hosts />
+                  {children}
+                </>
+              )}
+            </Providers>
           </NextIntlClientProvider>
         </BrowserFormats>
       </body>

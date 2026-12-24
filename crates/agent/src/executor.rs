@@ -16,7 +16,8 @@
 //!    the model grows long, its older part is replaced by notes the model writes (the transcript
 //!    itself stays whole). Deep research gives larger limits and its own instructions.
 //! 5. A model call that fails before saying anything is made again when the failure is a passing
-//!    one, then made to the next model ([`crate::reliability`]).
+//!    one, then made to the next model ([`crate::reliability`]). One that fails for the pictures it was
+//!    sent goes to a model that sees them, else is made without them ([`crate::sight`]).
 //!
 //! Checkpoints: the transcript and every tool result are persisted before moving on. A redelivered
 //! job (worker crash) replays the transcript: finished turns are not re-asked, finished calls are
@@ -27,13 +28,15 @@
 //! run parks in `waiting_user`; the user's answer (or its expiry) schedules the run again.
 
 use std::borrow::Cow;
-use std::collections::BTreeSet;
+use std::collections::{BTreeSet, HashMap};
 use std::fmt::Write as _;
+use std::pin::pin;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
-use std::sync::{Arc, LazyLock};
+use std::sync::{Arc, LazyLock, Mutex, PoisonError};
 use std::time::{Duration, Instant};
 
 use bragnan_core::access::Capability;
+use bragnan_core::blocks::Blocked;
 use bragnan_core::config::{Mode, RunLimits};
 use bragnan_core::error::Error;
 use bragnan_db::{Db, Scope, db_err, sqlx};
@@ -65,6 +68,7 @@ use crate::reliability::{self, Reliability, Verdict};
 use crate::runs::{self, Outcome, Run, RunJob, Unanswered};
 use crate::sandbox_features as features;
 use crate::script_grants;
+use crate::sight;
 use crate::sign_ins;
 use crate::steps::{self, NewStep, StepUsage, ToolResultRecord};
 use crate::tiering::{self, Tier};
@@ -250,9 +254,14 @@ struct PromptContext {
     private: Option<Private>,
     /// It only looks for past requests (ADR-0119).
     finding: bool,
-    /// The first conversation: it gets to know the person.
-    introducing: bool,
+    /// The first conversation, where it gets to know the person: how many answers it already gave there.
+    introducing: Option<i64>,
+    /// The APIs they connected: the name calls and views give each, and the one people read.
+    apis: Vec<(String, String)>,
 }
+
+/// Connected APIs named to the model; it finds the others with `api_list`.
+const APIS_NAMED: usize = 30;
 
 /// Messages always kept from the conversation, whatever their topic (the immediate exchange).
 const RECENT_MESSAGES: usize = 4;
@@ -278,11 +287,25 @@ async fn load_context(
             .map_err(db_err)?;
     let messages = runs::history(&mut tx, run, recall.context_id, HISTORY_MESSAGES).await?;
     let others = runs::unanswered(&mut tx, run, recall.context_id).await?;
+    let introducing = match run.purpose.as_deref() {
+        Some(crate::introduction::INTRODUCTION) => Some(runs::answers_before(&mut tx, run).await?),
+        _ => None,
+    };
     let private = run.private.as_deref().and_then(Private::parse);
     // A skill may be about the person, or learned from what they do.
     let skills = match private {
         Some(Private::Blank) => crate::skills::Index::default(),
         _ => crate::skills::index(&mut tx).await?,
+    };
+    let apis = match private {
+        Some(Private::Blank) => Vec::new(),
+        _ => bragnan_apis::store::list(&mut tx)
+            .await?
+            .into_iter()
+            .filter(|c| c.setup.is_some() && c.enabled)
+            .take(APIS_NAMED)
+            .map(|c| (c.slug, c.name))
+            .collect(),
     };
     tx.commit().await.map_err(db_err)?;
     let mut whole = (messages.len() as i64) < HISTORY_MESSAGES;
@@ -375,7 +398,8 @@ async fn load_context(
         skills,
         private,
         finding: run.purpose.as_deref() == Some(crate::requests::FIND),
-        introducing: run.purpose.as_deref() == Some(crate::introduction::INTRODUCTION),
+        introducing,
+        apis,
     })
 }
 
@@ -412,7 +436,9 @@ static VIEWS: LazyLock<String> = LazyLock::new(|| {
          show numbers you \
          made up as facts. A number may be a formula (\"= price * people\") of the values of controls, which \
          recalculates as the user moves them; in any text, write {{= price * people | EUR}}. Text inside a \
-         view is Markdown; the text of tabs, accordions and callouts may hold views. Where nothing can be \
+         view is Markdown; the text of tabs, accordions and callouts may hold views. Data of a connected API \
+         that changes is not copied: give the view a source, and it stays up to date; a form or the button \
+         of a card can send to one with a call. Read view_help “live” before either. Where nothing can be \
          drawn (a chat app, an email), the same is written as text for you. The views (? may be left out; \
          what has no type is text):\n{}",
         bragnan_views::index()
@@ -577,8 +603,19 @@ fn system_prompt(c: &PromptContext, tools: bool, catalog: bool, bragnan: &str) -
     if c.finding {
         context.push_str(crate::requests::FINDING);
     }
-    if c.introducing {
-        context.push_str(crate::introduction::GUIDE);
+    if tools && !c.apis.is_empty() {
+        let named: Vec<String> = c
+            .apis
+            .iter()
+            .map(|(slug, name)| format!("{slug} ({name})"))
+            .collect();
+        context.push_str(&format!(
+            "\nAPIs the user connected, by the name your calls and views give them: {}.",
+            named.join(", ")
+        ));
+    }
+    if let Some(answers) = c.introducing {
+        context.push_str(&crate::introduction::guide(answers));
     }
     if !c.recall.ask_between.is_empty() {
         context.push_str(&format!(
@@ -1125,7 +1162,7 @@ async fn work(
     // Nothing about the person is saved before the assistant said a word to them.
     let answered = introducing && {
         let mut tx = db.scoped(scope).await.map_err(retry)?;
-        let answered = runs::answered_before(&mut tx, &run).await.map_err(retry)?;
+        let answered = runs::answers_before(&mut tx, &run).await.map_err(retry)? > 0;
         tx.commit().await.map_err(retry_db)?;
         answered
     };
@@ -1201,11 +1238,7 @@ async fn work(
     // What was said of the choice of the model is not said twice.
     let taken_up = before.is_some();
     let opened = before.and_then(|b| b.opened).or_else(|| recall.opened.clone());
-    let capabilities = models.candidates[models.main_from].provider.capabilities();
-    let inline = attachments::Inline {
-        stores: files,
-        vision: capabilities.vision,
-    };
+    let inline = attachments::Inline { stores: files };
     let can_read = models.candidates[models.main_from].takes_tools() && tools.get(READ_FILE).is_some();
     let ctx = load_context(db, scope, &run, recall, inline, can_read)
         .await
@@ -1356,6 +1389,7 @@ async fn work(
         publish_deltas: true,
         max_turns: None,
         reliability,
+        sight: Sight::new(mode),
     };
     let answering = async {
         let end = agent.run(&run).await;
@@ -1520,6 +1554,7 @@ pub async fn read(
         publish_deltas: false,
         max_turns: Some(reading.max_turns),
         reliability,
+        sight: Sight::new(mode),
     };
     let end = tokio::select! {
         end = agent.run(run) => end?,
@@ -1783,6 +1818,43 @@ struct AgentLoop<'a> {
     /// Model turns before the step limit stops the loop; `None`: the request's limits.
     max_turns: Option<usize>,
     reliability: Reliability,
+    sight: Sight,
+}
+
+/// What is known of the pictures of a request, and of who sees them (ADR-0145).
+struct Sight {
+    mode: Mode,
+    /// By provider, the models that do and do not see: read once, when the request has a picture.
+    known: tokio::sync::OnceCell<HashMap<uuid::Uuid, HashMap<String, bool>>>,
+    /// These pictures were refused, whatever the model sees.
+    refused: AtomicBool,
+    /// The words of the provider that refused them.
+    error: Mutex<Option<String>>,
+    /// They are left out, and why; `true` once the person was told.
+    unseen: Mutex<Option<(sight::Unseen, bool)>>,
+}
+
+impl Sight {
+    fn new(mode: Mode) -> Self {
+        Self {
+            mode,
+            known: tokio::sync::OnceCell::new(),
+            refused: AtomicBool::new(false),
+            error: Mutex::default(),
+            unseen: Mutex::default(),
+        }
+    }
+
+    fn sees(&self, c: &Candidate) -> Option<bool> {
+        self.known.get()?.get(&c.provider_id?)?.get(&c.model).copied()
+    }
+
+    /// Whether a model sees pictures, as far as is known: one nothing is said of is sent them.
+    fn takes(&self, c: &Candidate) -> bool {
+        c.provider.capabilities().vision
+            && self.sees(c) != Some(false)
+            && !reliability::refuses_pictures(c.provider_id, &c.model)
+    }
 }
 
 /// What follows a call that failed before saying anything.
@@ -1878,6 +1950,7 @@ fn error_record(content: impl Into<String>) -> ToolResultRecord {
         content: content.into(),
         is_error: true,
         subject: None,
+        blocked: None,
     }
 }
 
@@ -2321,7 +2394,13 @@ impl AgentLoop<'_> {
     /// The answer, its views that could not be drawn written again: asked once, of the same model,
     /// with those blocks alone. Whatever comes of it, there is an answer.
     async fn with_views_mended(&mut self, run: &Run, text: &str) -> Result<String, JobError> {
-        let wrong = bragnan_views::problems(text);
+        let (text, misnamed) = &self.with_known_apis(text).await;
+        let mut wrong = bragnan_views::problems(text);
+        wrong.extend(misnamed.iter().cloned());
+        // What it shows of an API is read now: whoever opens the answer finds it there (ADR-0138).
+        wrong.extend(self.first_reading(run, text).await);
+        wrong.sort_by_key(|w| w.range.start);
+        wrong.dedup_by_key(|w| w.range.start);
         if wrong.is_empty() || !self.publish_deltas {
             return Ok(text.to_owned());
         }
@@ -2337,10 +2416,17 @@ impl AgentLoop<'_> {
                 text[w.range.clone()].trim_end(),
                 w.why
             );
-            if told.insert(&w.name)
+            if told.insert(w.name.as_str())
                 && let Some(help) = bragnan_views::help(&w.name)
             {
                 let _ = write!(ask, "\nHow {} is written: {help}", w.name);
+            }
+            // A view of the same name is not enough of an explanation: its source would be left out.
+            if bragnan_views::live::meant_live(&text[w.range.clone()])
+                && told.insert(bragnan_views::LIVE)
+                && let Some(help) = bragnan_views::help(bragnan_views::LIVE)
+            {
+                let _ = write!(ask, "\nIt reads an API, and has to keep its source: {help}");
             }
         }
         // What is being written is not the answer: nobody sees it go by.
@@ -2351,9 +2437,42 @@ impl AgentLoop<'_> {
             .await;
         self.publish_deltas = true;
         Ok(match again? {
-            Ok(turn) if !turn.cancelled => bragnan_views::mend(text, &turn.text),
+            Ok(turn) if !turn.cancelled => {
+                let mended = bragnan_views::mend(text, &wrong, &turn.text);
+                let (mended, _) = self.with_known_apis(&mended).await;
+                self.first_reading(run, &mended).await;
+                mended
+            }
             _ => text.to_owned(),
         })
+    }
+
+    /// The answer with the names its APIs have, and its views that name none of them.
+    async fn with_known_apis(&self, text: &str) -> (String, Vec<bragnan_views::Problem>) {
+        crate::live::names_put_right(self.db, self.scope, text)
+            .await
+            .unwrap_or_else(|e| {
+                tracing::warn!(error = %e.message, "the APIs an answer names were not checked");
+                (text.to_owned(), Vec::new())
+            })
+    }
+
+    /// The live views of an answer, read once; those that cannot be shown.
+    async fn first_reading(&self, run: &Run, text: &str) -> Vec<bragnan_views::Problem> {
+        let live = crate::live::Live {
+            db: self.db,
+            scope: self.scope,
+            envelope: self.envelope,
+            private: self.registry.apis_private(),
+            tunnels: self.registry.tunnels(),
+        };
+        crate::live::first_reading(live, run.id, text)
+            .await
+            .unwrap_or_else(|e| {
+                // The page reads them itself, and says what is wrong.
+                tracing::warn!(error = %e.message, "the live views of an answer were not read");
+                Vec::new()
+            })
     }
 
     fn current(&self) -> &Candidate {
@@ -2396,8 +2515,14 @@ impl AgentLoop<'_> {
         took: Duration,
         again: &mut Again,
         needs_tools: bool,
+        pictures: bool,
     ) -> Result<AfterFailure, JobError> {
         let cand = self.current();
+        if pictures && sight::may_be_the_pictures(error.kind) {
+            self.refused_pictures(run, step, cand, error).await?;
+            *again = Again::default();
+            return Ok(AfterFailure::Again);
+        }
         if error.kind == ErrorKind::NoTools {
             reliability::refused_tools(cand.provider_id, &cand.model);
             // The model that was chosen answers, without them: the request is taken up again that way,
@@ -2426,6 +2551,172 @@ impl AgentLoop<'_> {
         } else {
             AfterFailure::Over
         })
+    }
+
+    /// The call failed, and its pictures may be why: it is made again to a model that sees them, else
+    /// without them. Once per model that does not see, once for pictures that were refused.
+    async fn refused_pictures(
+        &self,
+        run: &Run,
+        step: uuid::Uuid,
+        cand: &Candidate,
+        error: &ProviderError,
+    ) -> Result<(), JobError> {
+        if error.kind == ErrorKind::NoPictures && cand.provider_id.is_some() {
+            reliability::refused_pictures(cand.provider_id, &cand.model);
+        } else {
+            self.sight.refused.store(true, Ordering::Relaxed);
+        }
+        *self.sight.error.lock().unwrap_or_else(PoisonError::into_inner) = Some(sight::words(error));
+        let said = format!("{} could not read the picture.", cand.model);
+        steps::finish(
+            self.db,
+            self.scope,
+            run.id,
+            step,
+            StepStatus::Failed,
+            Some(&said),
+            StepUsage::default(),
+        )
+        .await
+        .map_err(retry)
+    }
+
+    /// A request with pictures goes to a model that sees them, when the person set one up and the one in
+    /// use does not. Whether it does is read once in the lists of their providers.
+    async fn toward_sight(&self, run: &Run, needs_tools: bool) -> Result<(), JobError> {
+        self.sight
+            .known
+            .get_or_init(|| async {
+                let mut known = HashMap::new();
+                for id in self.candidates.iter().filter_map(|c| c.provider_id) {
+                    if let std::collections::hash_map::Entry::Vacant(place) = known.entry(id) {
+                        place.insert(
+                            sight::known(self.db, self.envelope, self.sight.mode, self.scope, id).await,
+                        );
+                    }
+                }
+                known
+            })
+            .await;
+        if self.sight.refused.load(Ordering::Relaxed) || self.sight.takes(self.current()) {
+            return Ok(());
+        }
+        let active = self.active.load(Ordering::Relaxed);
+        let performance = self.perf_from.is_some_and(|perf| active >= perf);
+        let end = self
+            .perf_from
+            .filter(|_| !performance)
+            .unwrap_or(self.candidates.len());
+        let seeing = (active + 1..end).find(|&i| {
+            let c = &self.candidates[i];
+            self.sight.takes(c)
+                && self.sight.sees(c) == Some(true)
+                && (!needs_tools || c.takes_tools())
+                && !self.is_resting(i)
+        });
+        let Some(seeing) = seeing else {
+            return Ok(());
+        };
+        let to = &self.candidates[seeing];
+        let tier = if performance {
+            "performance"
+        } else {
+            Tier::Main.as_str()
+        };
+        let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
+        events::append(
+            &mut tx,
+            self.scope.tenant_id,
+            run.id,
+            None,
+            EventType::ModelRouted,
+            json!({ "tier": tier, "reason": "pictures", "model": to.model, "provider": to.label }),
+        )
+        .await
+        .map_err(retry)?;
+        tx.commit().await.map_err(retry_db)?;
+        self.active.store(seeing, Ordering::Relaxed);
+        Ok(())
+    }
+
+    /// What the model in use is told in place of the pictures it cannot be sent.
+    async fn unseen(&self, run: &Run, cand: &Candidate) -> String {
+        let of = || self.sight.unseen.lock().unwrap_or_else(PoisonError::into_inner);
+        let kept = of()
+            .as_ref()
+            .filter(|(u, _)| u.model == cand.model)
+            .map(|(u, _)| u.told());
+        if let Some(told) = kept {
+            return told;
+        }
+        let none = HashMap::new();
+        let known = self
+            .sight
+            .known
+            .get()
+            .zip(cand.provider_id)
+            .and_then(|(known, id)| known.get(&id))
+            .unwrap_or(&none);
+        // A model that sees had these very pictures refused: another one would not read them either.
+        let offers = if self.sight.takes(cand) && self.sight.sees(cand) == Some(true) {
+            Vec::new()
+        } else {
+            sight::offers(
+                self.db,
+                self.scope,
+                run.workspace_id,
+                cand.provider_id,
+                &cand.model,
+                known,
+            )
+            .await
+        };
+        let error = self
+            .sight
+            .error
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .clone();
+        let unseen = sight::Unseen {
+            model: cand.model.clone(),
+            provider: cand.label.clone(),
+            blind: !self.sight.takes(cand),
+            error,
+            offers,
+        };
+        let told = unseen.told();
+        let mut kept = of();
+        let said = kept.as_ref().is_some_and(|(_, said)| *said);
+        *kept = Some((unseen, said));
+        told
+    }
+
+    /// The model answers without the pictures: whoever follows the run is told so, once.
+    async fn say_unseen(&self, run: &Run) -> Result<(), JobError> {
+        let unseen = {
+            let mut kept = self.sight.unseen.lock().unwrap_or_else(PoisonError::into_inner);
+            match kept.as_mut() {
+                Some((unseen, said)) if !*said => {
+                    *said = true;
+                    unseen.clone()
+                }
+                _ => return Ok(()),
+            }
+        };
+        let mut tx = self.db.scoped(self.scope).await.map_err(retry)?;
+        events::append(
+            &mut tx,
+            self.scope.tenant_id,
+            run.id,
+            None,
+            EventType::PicturesUnseen,
+            json!({ "model": unseen.model, "provider": unseen.provider, "blind": unseen.blind,
+                    "error": unseen.error, "offers": unseen.offers }),
+        )
+        .await
+        .map_err(retry)?;
+        tx.commit().await.map_err(retry_db)
     }
 
     /// Tells whoever follows the run that the same model is asked again, and when.
@@ -2706,12 +2997,25 @@ impl AgentLoop<'_> {
             {
                 return Ok(Err(self.cost_unknown(run).await?));
             }
-            let cand = self.current();
-            // What a computer showed last goes with it, when this model reads pictures.
-            let sees = cand.provider.capabilities().vision;
-            let sent = crate::sights::shown(self.db, self.scope, run.id, &messages, sees)
+            // What a computer showed last goes with its words.
+            let seen = crate::sights::shown(self.db, self.scope, run.id, &messages)
                 .await
                 .map_err(retry)?;
+            let with_pictures = sight::has_pictures(&seen);
+            if with_pictures {
+                self.toward_sight(run, !tools.is_empty()).await?;
+            }
+            let cand = self.current();
+            let left_out =
+                with_pictures && (self.sight.refused.load(Ordering::Relaxed) || !self.sight.takes(cand));
+            let sent = if !left_out {
+                seen
+            } else if sight::has_pictures(&messages) {
+                sight::without_pictures(&seen, &self.unseen(run, cand).await)
+            } else {
+                // A screen alone: its words say what is on it, and nobody has to be told of a picture.
+                sight::without_pictures(&seen, crate::sights::WORDS_ONLY)
+            };
             let (micros, tokens) = self.worst_case(cand, &sent, room).await?;
             let reservation = match usage::reserve(self.db, self.scope, run.id, micros, tokens)
                 .await
@@ -2769,7 +3073,15 @@ impl AgentLoop<'_> {
                         .await
                         .map_err(retry)?;
                     match self
-                        .after_failure(run, step, &e, called.elapsed(), &mut again, !tools.is_empty())
+                        .after_failure(
+                            run,
+                            step,
+                            &e,
+                            called.elapsed(),
+                            &mut again,
+                            !tools.is_empty(),
+                            with_pictures && !left_out,
+                        )
                         .await?
                     {
                         AfterFailure::Again => continue,
@@ -2801,6 +3113,9 @@ impl AgentLoop<'_> {
                 }
             };
 
+            if left_out {
+                self.say_unseen(run).await?;
+            }
             let (mut text, mut pending) = (String::new(), String::new());
             let mut calls = Vec::new();
             let mut reported = CallUsage::default();
@@ -2871,7 +3186,15 @@ impl AgentLoop<'_> {
                     .await
                     .map_err(retry)?;
                 match self
-                    .after_failure(run, step, e, called.elapsed(), &mut again, !tools.is_empty())
+                    .after_failure(
+                        run,
+                        step,
+                        e,
+                        called.elapsed(),
+                        &mut again,
+                        !tools.is_empty(),
+                        with_pictures && !left_out,
+                    )
                     .await?
                 {
                     AfterFailure::Again => continue,
@@ -3101,6 +3424,7 @@ impl AgentLoop<'_> {
                         content: reliability::given_back(content),
                         is_error: false,
                         subject: None,
+                        blocked: None,
                     })
                 } else if name == DELEGATE {
                     delegations += 1;
@@ -3320,6 +3644,7 @@ impl AgentLoop<'_> {
                         content: bounded(&out.content),
                         is_error: false,
                         subject: out.subject.clone(),
+                        blocked: None,
                     };
                     self.finish_call(run, step.id, StepStatus::Succeeded, &out.summary, record)
                         .await
@@ -3528,28 +3853,51 @@ impl AgentLoop<'_> {
                 content: bounded(&content),
                 is_error: false,
                 subject: None,
+                blocked: None,
             };
             return self
                 .finish_call(run, step.id, StepStatus::Succeeded, &summary, record)
                 .await;
         }
 
-        let outcome = tokio::select! {
-            () = self.stop.heard.cancelled() => {
-                // Worker shutdown: the step stays `running`; the next attempt replays or reconciles it.
-                self.stop.by_person()?;
-                let (status, summary, told) = if def.effect == Effect::Read {
-                    (StepStatus::Cancelled, "Stopped at your request.", "The user stopped this action.")
-                } else {
-                    (
-                        StepStatus::Uncertain,
-                        "Stopped at your request: whether this action took effect is unknown.",
-                        "The user stopped this action; whether it took effect is uncertain.",
-                    )
-                };
-                return self.finish_call(run, step.id, status, summary, error_record(told)).await;
+        // What waits for a place says so with its step, and when it has it.
+        let (told, mut heard) = tokio::sync::mpsc::unbounded_channel();
+        let mut calling = pin!(tokio::time::timeout(
+            def.timeout,
+            bragnan_sandbox::waiting::listened(told, tool.call(ctx, args)),
+        ));
+        let mut waits: Option<Blocked> = None;
+        let mut since = OffsetDateTime::now_utc();
+        let outcome = loop {
+            tokio::select! {
+                Some(blocked) = heard.recv() => {
+                    if blocked != waits {
+                        if let (None, Some(b)) = (&waits, &blocked) {
+                            since = OffsetDateTime::now_utc();
+                            bragnan_notify::blocks::met(self.db, b).await;
+                        }
+                        if let Err(e) = steps::waits(self.db, self.scope, run.id, step.id, blocked.as_ref(), since).await {
+                            tracing::warn!(error = %e, "a step that waits could not say so");
+                        }
+                        waits = blocked;
+                    }
+                }
+                () = self.stop.heard.cancelled() => {
+                    // Worker shutdown: the step stays `running`; the next attempt replays or reconciles it.
+                    self.stop.by_person()?;
+                    let (status, summary, told) = if def.effect == Effect::Read {
+                        (StepStatus::Cancelled, "Stopped at your request.", "The user stopped this action.")
+                    } else {
+                        (
+                            StepStatus::Uncertain,
+                            "Stopped at your request: whether this action took effect is unknown.",
+                            "The user stopped this action; whether it took effect is uncertain.",
+                        )
+                    };
+                    return self.finish_call(run, step.id, status, summary, error_record(told)).await;
+                }
+                r = &mut calling => break r,
             }
-            r = tokio::time::timeout(def.timeout, tool.call(ctx, args)) => r,
         };
         match outcome {
             Ok(Ok(out)) => {
@@ -3562,19 +3910,20 @@ impl AgentLoop<'_> {
                     content: bounded(&out.content),
                     is_error: false,
                     subject: out.subject.clone(),
+                    blocked: None,
                 };
                 self.finish_call(run, step.id, StepStatus::Succeeded, &out.summary, record)
                     .await
             }
             Ok(Err(e)) => {
-                self.finish_call(
-                    run,
-                    step.id,
-                    StepStatus::Failed,
-                    e.shown(),
-                    error_record(e.told()),
-                )
-                .await
+                let (shown, told) = (e.shown().to_owned(), e.told());
+                let record = ToolResultRecord {
+                    blocked: e.blocked(),
+                    subject: e.into_subject(),
+                    ..error_record(told)
+                };
+                self.finish_call(run, step.id, StepStatus::Failed, &shown, record)
+                    .await
             }
             Err(_) if def.effect == Effect::Read => {
                 self.finish_call(
@@ -3953,6 +4302,7 @@ impl AgentLoop<'_> {
             publish_deltas: false,
             max_turns: None,
             reliability: self.reliability,
+            sight: Sight::new(self.sight.mode),
         };
         if let Some(p) = perf {
             if new {
@@ -3983,6 +4333,7 @@ impl AgentLoop<'_> {
                     content: bounded(&text),
                     is_error: false,
                     subject: None,
+                    blocked: None,
                 },
             ),
             LoopEnd::Cancelled(_) => (
@@ -4036,6 +4387,7 @@ impl AgentLoop<'_> {
                     content: bounded(&text),
                     is_error: false,
                     subject: None,
+                    blocked: None,
                 },
             ),
             _ => (
@@ -4330,7 +4682,8 @@ mod tests {
                     skills: crate::skills::Index::default(),
                     private,
                     finding: false,
-                    introducing: false,
+                    introducing: None,
+                    apis: Vec::new(),
                 },
                 true,
                 false,

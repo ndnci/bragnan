@@ -15,6 +15,7 @@ pub mod addresses;
 pub mod apis;
 pub mod app_catalog;
 pub mod app_drafts;
+pub mod app_pages;
 pub mod apps;
 pub mod automation_scripts;
 pub mod automations;
@@ -59,6 +60,7 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use bragnan_core::access::Capabilities;
+use bragnan_core::blocks::Blocked;
 use bragnan_core::config::{Filing, Learning, LearningRule};
 use bragnan_core::error::Error;
 use bragnan_db::{Db, Scope};
@@ -242,31 +244,55 @@ pub enum ToolError {
     Invalid(String),
     /// The tool failed; the message is safe to show and to give to the model.
     Failed(String),
+    /// Something the person can act on is in the way: the same, and what it is, for a card under the answer.
+    Blocked(String, Subject),
     /// What it needs is off, not set up or not connected: the model is told how to get it (ADR-0141).
     Missing(Missing),
+    /// Something is full: the model is told what can be done, and the step shows it (ADR-0142).
+    Full(String, Blocked),
 }
 
 impl ToolError {
     /// What is shown with the step.
     pub fn shown(&self) -> &str {
         match self {
-            Self::Invalid(m) | Self::Failed(m) => m,
+            Self::Invalid(m) | Self::Failed(m) | Self::Blocked(m, _) | Self::Full(m, _) => m,
             Self::Missing(m) => m.why(),
+        }
+    }
+
+    /// What it is about, for the card under the answer.
+    pub fn into_subject(self) -> Option<Subject> {
+        match self {
+            Self::Blocked(_, subject) => Some(subject),
+            _ => None,
         }
     }
 
     /// What the model is told.
     pub fn told(&self) -> String {
         match self {
-            Self::Invalid(m) | Self::Failed(m) => m.clone(),
+            Self::Invalid(m) | Self::Failed(m) | Self::Blocked(m, _) => m.clone(),
             Self::Missing(m) => m.told(),
+            Self::Full(m, b) => format!("{m} {}", b.told()),
+        }
+    }
+
+    /// What is full, when that is why.
+    pub fn blocked(&self) -> Option<Blocked> {
+        match self {
+            Self::Full(_, b) => Some(b.clone()),
+            _ => None,
         }
     }
 }
 
 impl From<Error> for ToolError {
     fn from(e: Error) -> Self {
-        ToolError::Failed(e.message)
+        match e.blocked {
+            Some(b) => Self::Full(e.message, *b),
+            None => Self::Failed(e.message),
+        }
     }
 }
 
@@ -411,11 +437,15 @@ pub struct Registry {
     sandbox: Option<bragnan_sandbox::client::SandboxClient>,
     /// Where the browsers of requests run, when there is a browser (ADR-0028).
     browsers: Option<bragnan_sandbox::client::SandboxClient>,
+    /// The tunnels of the ways out, when the instance has the service (ADR-0137).
+    tunnels: Option<bragnan_ways_out::Tunnels>,
     /// What the instance does with what is learned (ADR-0095).
     learning: Option<LearningRule>,
     filing: Filing,
     /// What the instance has besides the sandbox (ADR-0111).
     setup: crate::feature_requests::Setup,
+    /// The addresses on private networks allowed for the APIs people connect (ADR-0089).
+    apis_private: Arc<Vec<String>>,
 }
 
 impl Registry {
@@ -570,12 +600,21 @@ impl Registry {
     /// Adds the tools for the web APIs people connect (ADR-0089). `private`: the addresses on
     /// private networks an administrator allowed.
     pub fn with_apis(mut self, private: Arc<Vec<String>>) -> Self {
-        for t in apis::all(private) {
+        self.apis_private = private.clone();
+        for t in apis::all(private, self.tunnels.clone()) {
             if let Err(e) = self.register(t) {
                 tracing::error!(error = %e, "API tool rejected");
             }
         }
         self
+    }
+
+    pub(crate) fn apis_private(&self) -> &[String] {
+        &self.apis_private
+    }
+
+    pub(crate) fn tunnels(&self) -> Option<&bragnan_ways_out::Tunnels> {
+        self.tunnels.as_ref()
     }
 
     /// Adds the GitHub tools (ADR-0078). They work once an administrator set up the GitHub App and
@@ -611,8 +650,9 @@ impl Registry {
             self.sandbox_initial.internet = c.internet();
         }
         self.sandbox = client.clone();
+        let tunnels = self.tunnels.clone();
         let all = client.map(|c| {
-            let mut tools = code::all(c.clone().with_internet(true));
+            let mut tools = code::all(c.clone().with_internet(true), tunnels);
             // Script automations run their programs in the same sandbox (ADR-0066).
             tools.extend(automation_scripts::all(c.clone()));
             tools.extend(skill_scripts::all(c));
@@ -640,7 +680,8 @@ impl Registry {
             self.browsers = Some(a.client.clone());
             self.sandbox_initial.internet |= a.client.internet();
         }
-        for t in access.into_iter().flat_map(browser::all) {
+        let tunnels = self.tunnels.clone();
+        for t in access.into_iter().flat_map(|a| browser::all(a, tunnels.clone())) {
             if let Err(e) = self.register(t) {
                 tracing::error!(error = %e, "browser tool rejected");
             }
@@ -654,9 +695,15 @@ impl Registry {
         if let Some(a) = &access {
             self.sandbox_initial.workshop = a.client.workshop();
         }
-        let tools = access
-            .into_iter()
-            .flat_map(|a| [training::all(&a), robots::all(&a), workshop::all(a)].concat());
+        let tunnels = self.tunnels.clone();
+        let tools = access.into_iter().flat_map(|a| {
+            [
+                training::all(&a),
+                robots::all(&a),
+                workshop::all(a, tunnels.clone()),
+            ]
+            .concat()
+        });
         for t in tools {
             if let Err(e) = self.register(t) {
                 tracing::error!(error = %e, "workshop tool rejected");
@@ -780,6 +827,17 @@ impl Registry {
         self
     }
 
+    /// The service that keeps the tunnels of the ways out open (ADR-0137): given before the tools that go out.
+    pub fn with_tunnels(mut self, tunnels: Option<bragnan_ways_out::Tunnels>) -> Self {
+        // Registered with the built-in tools, before the tunnels are known.
+        let call = credentials::CallApi {
+            tunnels: tunnels.clone(),
+        };
+        self.tools.insert(credentials::CALL_API, Arc::new(call));
+        self.tunnels = tunnels;
+        self
+    }
+
     /// Adds the tools that search the web and scientific papers and read pages (ADR-0099).
     pub fn with_web(
         mut self,
@@ -791,6 +849,7 @@ impl Registry {
             search: sources.web.clone(),
             documents,
             seen: seen.clone(),
+            tunnels: self.tunnels.clone(),
         };
         for t in web::all(access)
             .into_iter()

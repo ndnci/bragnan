@@ -402,7 +402,7 @@ fn require_accepted(needed: &[String], accepted: &[String]) -> Result<(), Error>
     }
 }
 
-async fn audit_user(
+pub(crate) async fn audit_user(
     tx: &mut Tx,
     scope: Scope,
     action: &str,
@@ -636,6 +636,15 @@ async fn rename(
         .bind(&old.app_id)
         .bind(&new.app_id)
         .bind(&secrets)
+        .execute(&mut *tx)
+        .await
+        .map_err(db_err)?;
+    let apis = new.manifest.page.iter().flat_map(|p| &p.connections);
+    let apis: Vec<&str> = apis.map(|c| c.name.as_str()).collect();
+    sqlx::query("UPDATE app_connections SET app_id = $2 WHERE app_id = $1 AND name = ANY($3)")
+        .bind(&old.app_id)
+        .bind(&new.app_id)
+        .bind(&apis)
         .execute(&mut *tx)
         .await
         .map_err(db_err)?;

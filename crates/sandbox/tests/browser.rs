@@ -87,6 +87,7 @@ async fn a_browser_session_reads_acts_and_downloads_through_the_proxy() {
         env: Default::default(),
         network: true,
         allow: None,
+        out: None,
         browser: true,
     };
     assert_eq!(
@@ -100,6 +101,7 @@ async fn a_browser_session_reads_acts_and_downloads_through_the_proxy() {
             env: Default::default(),
             network: true,
             allow: None,
+            out: None,
             browser: true,
         })
         .await
@@ -182,6 +184,7 @@ async fn a_browser_session_reads_acts_and_downloads_through_the_proxy() {
             env: Default::default(),
             network: false,
             allow: None,
+            out: None,
             browser: true,
         })
         .await

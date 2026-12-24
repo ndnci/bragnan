@@ -10,6 +10,7 @@ mod settings;
 mod show;
 mod talk;
 mod things;
+mod trouble;
 
 use std::path::PathBuf;
 use std::process::ExitCode;

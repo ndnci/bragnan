@@ -197,6 +197,9 @@ pub struct ModelInfo {
     /// What it is for. A list kept from before this was known has none: see [`uses::by_name`].
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub uses: Vec<ModelUse>,
+    /// Whether it sees the pictures it is sent, when the list says it ([`uses::sees_listed`]).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sees: Option<bool>,
 }
 
 impl ModelInfo {
@@ -289,6 +292,8 @@ pub enum ErrorKind {
     Unsupported,
     /// This very model cannot use tools, whatever its provider can: it answers without them (ADR-0141).
     NoTools,
+    /// This very model does not see pictures, whatever its provider can: it answers without them (ADR-0145).
+    NoPictures,
 }
 
 impl ErrorKind {
@@ -314,6 +319,7 @@ impl ErrorKind {
             ErrorKind::Protocol => "provider_protocol_error",
             ErrorKind::Unsupported => "provider_capability_unsupported",
             ErrorKind::NoTools => "provider_model_without_tools",
+            ErrorKind::NoPictures => "provider_model_without_pictures",
         }
     }
 }
@@ -353,6 +359,7 @@ impl ProviderError {
         let detail = bragnan_core::redact::scrub_known_secrets(&detail, &[]);
         let kind = match status {
             _ if refuses_tools(body) => ErrorKind::NoTools,
+            _ if refuses_pictures(body) => ErrorKind::NoPictures,
             401 | 403 => ErrorKind::Auth,
             402 => ErrorKind::Quota,
             404 => ErrorKind::ModelNotFound,
@@ -383,8 +390,38 @@ fn refuses_tools(body: &str) -> bool {
         "tool calling is not supported with this model",
         "does not support function calling",
     ];
+    says(body, &SAID)
+}
+
+/// Whether an error says that the model does not see pictures. A server that says it otherwise is not
+/// known here: a request refused with its pictures is then asked again without them all the same.
+fn refuses_pictures(body: &str) -> bool {
+    const SAID: [&str; 11] = [
+        // OpenRouter
+        "no endpoints found that support image input",
+        // OpenAI
+        "image_url is only supported by certain models",
+        // Ollama
+        "missing data required for image input",
+        "does not support image",
+        // vLLM
+        "is not a multimodal model",
+        "at most 0 image(s) may be provided",
+        // llama.cpp
+        "image input is not supported",
+        // Mistral
+        "image input is not enabled for this model",
+        // Services that read the message as text alone
+        "unknown variant image_url",
+        "does not support vision",
+        "model does not support multimodal",
+    ];
+    says(body, &SAID)
+}
+
+fn says(body: &str, words: &[&str]) -> bool {
     let body = body.replace('`', "").to_lowercase();
-    SAID.iter().any(|said| body.contains(said))
+    words.iter().any(|said| body.contains(said))
 }
 
 impl From<bragnan_net::NetError> for ProviderError {
@@ -805,6 +842,38 @@ mod tests {
         }
     }
 
+    #[test]
+    fn a_model_that_does_not_see_pictures_is_told_apart() {
+        let kind = |status, body: &str| ProviderError::from_status(status, body, None).kind;
+        for (status, body) in [
+            // OpenRouter, as a person got it.
+            (
+                404,
+                r#"{"error":{"message":"No endpoints found that support image input","code":404,"metadata":{"failed_routing_step":"Filter by Image Support"}}}"#,
+            ),
+            (
+                400,
+                "Invalid content type. image_url is only supported by certain models.",
+            ),
+            (
+                400,
+                r#"{"error":"this model is missing data required for image input"}"#,
+            ),
+            (
+                400,
+                r#"{"message":"At most 0 image(s) may be provided in one prompt."}"#,
+            ),
+            (422, "messages[0]: unknown variant `image_url`, expected `text`"),
+            (
+                500,
+                r#"{"error":{"message":"image input is not supported - hint: provide the mmproj"}}"#,
+            ),
+        ] {
+            assert_eq!(kind(status, body), ErrorKind::NoPictures, "{body}");
+        }
+        assert_eq!(kind(400, "Could not process image"), ErrorKind::BadRequest);
+    }
+
     fn deepseek() -> Box<dyn ChatProvider> {
         build(
             ProviderConfig {
@@ -867,25 +936,6 @@ mod tests {
     #[tokio::test]
     async fn unsupported_capabilities_fail_before_any_request() {
         let p = deepseek();
-        let req = ChatRequest {
-            model: "deepseek-chat".into(),
-            system: None,
-            context: None,
-            reuse_history: false,
-            brief: false,
-            session: None,
-            messages: vec![ChatMessage {
-                role: Role::User,
-                parts: vec![Part::Image {
-                    mime: "image/png".into(),
-                    data: "AAAA".into(),
-                }],
-            }],
-            max_tokens: 10,
-            temperature: None,
-            tools: vec![],
-        };
-        assert_eq!(p.chat(req).await.err().unwrap().kind, ErrorKind::Unsupported);
         let e = p
             .embed(EmbedRequest {
                 model: "x".into(),

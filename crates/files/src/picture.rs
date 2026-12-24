@@ -50,8 +50,8 @@ fn decode_error(e: &ImageError) -> Error {
 }
 
 /// Reads a picture within limits, upright.
-fn decoded_from(raw: &[u8]) -> Result<DynamicImage, Error> {
-    if raw.len() > MAX_UPLOAD_BYTES {
+fn decoded_from(raw: &[u8], most: usize) -> Result<DynamicImage, Error> {
+    if raw.len() > most {
         return Err(refused("too_large"));
     }
     let format = match sniff::sniff(raw, "") {
@@ -79,7 +79,12 @@ fn decoded_from(raw: &[u8]) -> Result<DynamicImage, Error> {
 /// A picture of a web page as it is kept for an answer: whole, at most `side` pixels wide and high,
 /// encoded again like an uploaded one. CPU-bound: run it on a blocking thread.
 pub fn fitted(raw: &[u8], side: u32) -> Result<Picture, Error> {
-    let mut img = decoded_from(raw)?;
+    fitted_from(raw, side, MAX_UPLOAD_BYTES)
+}
+
+/// [`fitted`], for a picture of a person's own files, which may weigh up to `most`.
+pub fn fitted_from(raw: &[u8], side: u32, most: usize) -> Result<Picture, Error> {
+    let mut img = decoded_from(raw, most)?;
     if img.width() > side * 4 || img.height() > side * 4 {
         img = img.thumbnail(side * 4, side * 4);
     }
@@ -92,7 +97,7 @@ pub fn fitted(raw: &[u8], side: u32) -> Result<Picture, Error> {
 /// Checks an uploaded picture and makes the version that is stored. CPU-bound: run it on a
 /// blocking thread.
 pub fn normalize(raw: &[u8]) -> Result<Picture, Error> {
-    let img = decoded_from(raw)?;
+    let img = decoded_from(raw, MAX_UPLOAD_BYTES)?;
     let side = img.width().min(img.height());
     let mut square = img.crop_imm((img.width() - side) / 2, (img.height() - side) / 2, side, side);
     if side > ROUGH_SIDE {

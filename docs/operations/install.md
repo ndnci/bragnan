@@ -286,9 +286,19 @@ It checks the `.sha256`, decrypts, shows the date and version of the backup, and
    `secrets/master.key.before-restore-<time>` if they differ;
 6. starts everything and waits for the health checks.
 
-If the restore fails, the current database is left as it was and Bragnan starts again. Once you
-are satisfied, remove what was kept aside with the two commands it prints. A plain backup has no
+If the restore fails, the current database is left as it was and Bragnan starts again. If Bragnan does not
+start with the backup, the database, the files and the master key of before come back by themselves. A
+backup made by a newer version is refused before anything changes: update Bragnan first.
+
+Once you are satisfied, remove what was kept aside with the commands it prints, or restore with `--tidy`,
+which removes it once Bragnan has started; what was there is then in the backup taken at step 1. With an encrypted
+backup at step 1, or `--no-backup`, `--tidy` keeps it. A plain backup has no
 master key: the current one must be the one the backup was made with.
+
+With the [manager](manager.md), **Administration → Server** lists the backups and restores a plain one with a
+click. An encrypted one is restored from here, because its key is not on the server.
+
+One person can also go back alone, without the others: see [Your backups](../guide/backups.md).
 
 To move to another machine: install there with the same version, copy the backup and the age
 identity, and restore.
