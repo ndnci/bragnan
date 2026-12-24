@@ -97,6 +97,7 @@ export function DiskUse({ disk, size }: { disk: ServerDisk; size: (bytes: number
                       variant="transparent"
                       color="gray"
                       px={0}
+                      bd={0}
                       c="inherit"
                       fz="inherit"
                       fw="inherit"
