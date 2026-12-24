@@ -91,9 +91,7 @@ export function CheckResult({
     <>
       <Label>{way ? (works ? seen(way, true) : why(way.status)) : failure(error)}</Label>
       {works && <Note>{t("never")}</Note>}
-      {way && toChoose && (
-        <Devices key={way.id} way={way} devices={devices} onChosen={onAgain} />
-      )}
+      {way && toChoose && <Devices key={way.id} way={way} devices={devices} onChosen={onAgain} />}
       {works ? (
         <Button label={t("close")} onPress={onClose} />
       ) : (

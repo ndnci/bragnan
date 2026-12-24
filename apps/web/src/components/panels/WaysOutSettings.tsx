@@ -444,9 +444,7 @@ function CheckResult({
           {works && <p className="m-0 mt-1 text-xs text-muted">{t("never")}</p>}
         </div>
       </div>
-      {way && toChoose && (
-        <Devices key={way.id} way={way} devices={devices} onChosen={onAgain} />
-      )}
+      {way && toChoose && <Devices key={way.id} way={way} devices={devices} onChosen={onAgain} />}
       <div className="flex flex-wrap justify-end gap-2">
         {works ? (
           <Button onClick={onClose}>{t("close")}</Button>
