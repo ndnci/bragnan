@@ -6263,6 +6263,8 @@
     "thenWrite": "聊天会在几秒钟内显示为已链接。然后在{channel}中向您的助手发送消息。",
     "expires": "该代码一次性有效，有效期至 {time}。",
     "open": "打开 {channel}",
+    "qr": "打开 {channel} 的二维码",
+    "scan": "或者用装有 {channel} 的手机扫描此二维码。",
     "notifyOnly": "仅通知",
     "notifyOnlyIntro": "这些应用仅接收您的通知：说明每个应用将通知发送到哪里。您的助手不会读取其中的内容。",
     "notSet": "未设置",

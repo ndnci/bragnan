@@ -6263,6 +6263,8 @@
     "thenWrite": "The chat shows here as linked within a few seconds. Then write to your assistant in {channel}.",
     "expires": "The code works once, until {time}.",
     "open": "Open {channel}",
+    "qr": "QR code that opens {channel}",
+    "scan": "Or scan this code with the phone that has {channel}.",
     "notifyOnly": "Notifications only",
     "notifyOnlyIntro": "These apps only receive your notifications: say where each one sends them. Your assistant reads nothing there.",
     "notSet": "Not set",

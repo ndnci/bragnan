@@ -3,11 +3,11 @@
 import { Alert, Button, Loader } from "@mantine/core";
 import { IconCircleCheck } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import QRCode from "qrcode";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect } from "react";
 import { useFinishSignalLink, useStartSignalLink, type InstanceSetting } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { FormActions, FormModal } from "../../FormModal";
+import { QrCode } from "../../QrCode";
 
 /** Links the Signal service of the server to a phone, as one of its devices (ADR-0104). */
 export function SignalLink({
@@ -32,7 +32,6 @@ function Linking({ setting, onClose }: { setting: InstanceSetting; onClose: () =
   const tc = useTranslations();
   const start = useStartSignalLink();
   const finish = useFinishSignalLink();
-  const [qr, setQr] = useState<{ uri: string; url: string } | null>(null);
   const account = setting.fields.find((f) => f.name === "account")?.value ?? "";
   const { mutate: begin } = start;
   const { mutate: wait, reset } = finish;
@@ -40,17 +39,6 @@ function Linking({ setting, onClose }: { setting: InstanceSetting; onClose: () =
 
   const link = useCallback(() => begin(undefined, { onSuccess: (made) => wait(made.uri) }), [begin, wait]);
   useEffect(link, [link]);
-  useEffect(() => {
-    if (!uri) return;
-    let live = true;
-    void QRCode.toDataURL(uri, { margin: 1, width: 220 }).then((url) => {
-      if (live) setQr({ uri, url });
-    });
-    return () => {
-      live = false;
-    };
-  }, [uri]);
-  const shown = qr && qr.uri === uri ? qr.url : null;
 
   const linked = finish.data;
   const error = start.error ?? finish.error;
@@ -72,14 +60,14 @@ function Linking({ setting, onClose }: { setting: InstanceSetting; onClose: () =
       ) : (
         <div className="flex flex-col items-center gap-2">
           <p className="m-0 self-start text-sm">{t("scan")}</p>
-          {shown ? (
-            // A data URL generated in the browser; nothing is fetched.
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={shown} alt={t("qr")} width={220} height={220} className="rounded-lg bg-white" />
+          {uri ? (
+            <>
+              <QrCode value={uri} alt={t("qr")} size={220} />
+              <small className="text-xs text-muted">{t("waiting")}</small>
+            </>
           ) : (
             <Loader size="sm" />
           )}
-          {shown && <small className="text-xs text-muted">{t("waiting")}</small>}
         </div>
       )}
       <FormActions onCancel={onClose}>

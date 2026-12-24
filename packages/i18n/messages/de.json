@@ -6263,6 +6263,8 @@
     "thenWrite": "Der Chat wird hier innerhalb weniger Sekunden als verknüpft angezeigt. Schreib dann deinem Assistenten in {channel}.",
     "expires": "Der Code funktioniert einmal, bis {time}.",
     "open": "{channel} öffnen",
+    "qr": "QR-Code, der {channel} öffnet",
+    "scan": "Oder scanne diesen Code mit dem Telefon, auf dem {channel} installiert ist.",
     "notifyOnly": "Nur Benachrichtigungen",
     "notifyOnlyIntro": "Diese Apps erhalten nur deine Benachrichtigungen: Gib an, wohin jede sie sendet. Dein Assistent liest dort nichts.",
     "notSet": "Nicht festgelegt",

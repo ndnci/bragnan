@@ -1,6 +1,7 @@
 "use client";
 
 import { Alert, Button, NumberInput, PasswordInput, Switch, Textarea, TextInput } from "@mantine/core";
+import { useMediaQuery } from "@mantine/hooks";
 import { IconExternalLink, IconWorldOff } from "@tabler/icons-react";
 import { ApiError } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
@@ -28,8 +29,10 @@ import {
   SERVICES,
   valuesOf,
 } from "@/lib/instanceOptions";
+import { PHONE } from "@/lib/screen";
 import { GuideLink, SubmitButton } from "../../Explain";
 import { FormActions, FormModal } from "../../FormModal";
+import { QrCode } from "../../QrCode";
 import { Select } from "../../Select";
 import { useNotify } from "../ui";
 
@@ -239,7 +242,9 @@ function callbackOf(id: string, s: InstanceSettings): string | null {
 function Steps({ setting: { id } }: { setting: InstanceSetting }) {
   const t = useTranslations("options");
   const settings = useInstanceSettings().data;
-  const { console, guide } = SERVICES[id]!;
+  const tc = useTranslations("chats");
+  const phone = useMediaQuery(PHONE);
+  const { console, guide, onPhone } = SERVICES[id]!;
   const callback = settings ? callbackOf(id, settings) : null;
   const steps = t.has(`units.${id}.steps`) ? (t.raw(`units.${id}.steps`) as string[]) : [];
   return (
@@ -283,6 +288,12 @@ function Steps({ setting: { id } }: { setting: InstanceSetting }) {
         )}
         <GuideLink page={guide} />
       </div>
+      {onPhone && console && !phone && (
+        <div className="flex flex-wrap items-center gap-3">
+          <QrCode value={console} alt={tc("qr", { channel: onPhone })} size={112} />
+          <p className="m-0 words text-xs text-muted">{tc("scan", { channel: onPhone })}</p>
+        </div>
+      )}
     </div>
   );
 }
