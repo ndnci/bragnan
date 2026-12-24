@@ -42,3 +42,5 @@ network, the model provider), says nothing when it fails, and is out of reach of
 - A site can still refuse the address of a VPN. The screen says so before the person pays for one.
 - A tunnel to a home needs something that stays on there.
 - Whoever runs the way out sees the names of the sites and the amount of traffic, never what HTTPS protects. The screen says it.
+- What goes out by itself still goes out directly: the programs of an MCP server that Bragnan starts in the sandbox, and the emails,
+  calendars and models. The screen lists what a way out is for.
