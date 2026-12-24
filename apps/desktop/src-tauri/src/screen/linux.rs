@@ -41,13 +41,7 @@ pub async fn look() -> Result<Seen, Failed> {
         return on_wayland().await;
     }
     let mut seen = tokio::task::spawn_blocking(on_x11).await.map_err(system)??;
-<<<<<<< HEAD
     let front = super::front(&seen.windows)
-=======
-    let front = seen
-        .windows
-        .first()
->>>>>>> feat/computer-screen
         .filter(|w| !w.secret())
         .map(|w| w.title.clone());
     if let Some(title) = front {
@@ -278,15 +272,11 @@ fn display() -> Result<Display, Failed> {
         .get(screen)
         .ok_or_else(|| system("no screen"))?
         .root;
-<<<<<<< HEAD
     Ok(Display { x, root })
 }
 
 fn on_x11() -> Result<Seen, Failed> {
     let display = display()?;
-=======
-    let display = Display { x, root };
->>>>>>> feat/computer-screen
     let windows = display.windows();
     let area = display.screen(super::front(&windows))?;
     let picture = display.picture(area)?;

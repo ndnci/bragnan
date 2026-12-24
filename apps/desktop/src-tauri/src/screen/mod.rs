@@ -42,7 +42,6 @@ pub async fn look() -> Result<(Screen, Last), Failed> {
     Err(Failed::NoScreen)
 }
 
-<<<<<<< HEAD
 /// Uses the mouse or the keyboard on what was seen last.
 pub async fn act(last: Last, act: &bragnan_computer::order::Act) -> Result<(), Failed> {
     #[cfg(any(target_os = "linux", windows))]
@@ -88,8 +87,6 @@ impl Last {
     }
 }
 
-=======
->>>>>>> feat/computer-screen
 #[cfg_attr(
     not(any(target_os = "linux", windows)),
     expect(dead_code, reason = "nothing is seen there")
@@ -344,7 +341,6 @@ fn plain(name: &str) -> String {
     name.chars()
         .filter(|c| c.is_alphanumeric())
         .flat_map(char::to_lowercase)
-<<<<<<< HEAD
         .collect()
 }
 
@@ -390,13 +386,6 @@ fn out_of_hand(app: &str) -> bool {
             .to_lowercase()
             .split(|c: char| !c.is_alphanumeric())
             .any(|word| OUT_OF_HAND_WHOLE.contains(&word))
-=======
-        .collect();
-    KEEPERS.iter().any(|k| plain.contains(k))
-        || plain == "secrets"
-        || plain == "passwords"
-        || plain == "keeper"
->>>>>>> feat/computer-screen
 }
 
 #[cfg(all(test, any(target_os = "linux", windows)))]
@@ -461,11 +450,7 @@ mod tests {
 
     #[test]
     fn a_picture_is_smaller_and_things_are_where_it_shows_them() {
-<<<<<<< HEAD
         let (given, _) = seen(vec![window("editor", "notes.txt", 1100, 50)])
-=======
-        let given = seen(vec![window("editor", "notes.txt", 1100, 50)])
->>>>>>> feat/computer-screen
             .given()
             .unwrap();
         assert_eq!((given.width, given.height), (1400, 500));
