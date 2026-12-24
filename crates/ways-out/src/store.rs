@@ -405,7 +405,7 @@ pub async fn update(
     let sites = check(&n, now.has_secret)?;
     // The password of one proxy is never sent to another one somebody names after it.
     let before = row(tx, id).await?;
-    if now.has_secret && n.secret.is_none() && (n.host, n.port) != (before.text("host"), before.port()) {
+    if now.has_secret && n.secret.is_none() && (n.host != before.text("host") || n.port != before.port()) {
         return Err(Error::field("secret", "again"));
     }
     let done = sqlx::query(
