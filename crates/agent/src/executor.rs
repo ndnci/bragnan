@@ -1120,6 +1120,7 @@ async fn work(
         toolset::select(
             tools,
             &request,
+            &ctx.locale,
             embedder.as_deref(),
             tools.vectors(),
             toolset::MAX_OFFERED,
@@ -1199,6 +1200,7 @@ async fn work(
         context: prompt.context,
         history: ctx.history,
         notes: None,
+        locale: ctx.locale,
         embedder,
         cancel,
         stop,
@@ -1350,6 +1352,8 @@ pub async fn read(
         context: reading.context,
         history: vec![ChatMessage::text(Role::User, reading.input)],
         notes: None,
+        // It is given its tools, and looks for no other.
+        locale: "en".into(),
         embedder: embedders.for_search(db, scope).await,
         cancel,
         stop: &stop,
@@ -1601,6 +1605,8 @@ struct AgentLoop<'a> {
     notes: Option<turns::Notes>,
     /// See [`repeats`].
     reuse_history: bool,
+    /// The language of the person, in which tools are looked for too.
+    locale: String,
     /// For memory tools (search vectors); `None`: words only.
     embedder: Option<SharedEmbedder>,
     cancel: &'a CancellationToken,
@@ -3336,6 +3342,7 @@ impl AgentLoop<'_> {
                 &self.registry,
                 offered,
                 need,
+                &self.locale,
                 self.embedder.as_deref(),
                 self.registry.vectors(),
             )
@@ -3748,6 +3755,7 @@ impl AgentLoop<'_> {
             offered,
             history: vec![ChatMessage::text(Role::User, task)],
             notes: None,
+            locale: self.locale.clone(),
             embedder: self.embedder.clone(),
             envelope: self.envelope,
             cancel: self.cancel,

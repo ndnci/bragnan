@@ -893,7 +893,7 @@
           "server": "Hier wird für ein Modell kein Speicher benötigt. Der Anbieter kann für die Berechnungen Gebühren erheben."
         },
         "off": {
-          "found": "Nur die geschriebenen Wörter: Eine Erinnerung in einer anderen Sprache oder mit anderen Worten ausgedrückt, wird übersehen. Der Assistent wählt seine Werkzeuge ebenfalls nach Wörtern aus, was außerhalb des Englischen weniger gut funktioniert.",
+          "found": "Nur die geschriebenen Wörter: Eine Erinnerung in einer anderen Sprache oder mit anderen Worten ausgedrückt, wird übersehen. Der Assistent wählt seine Werkzeuge ebenfalls nach Wörtern aus, auf Englisch und in deiner Sprache: Er kann eines übersehen, das eine Anfrage nur andeutet.",
           "texts": "Auf diesem Server gelesen und an niemanden gesendet.",
           "server": "Kein Modell bleibt im Speicher: {name} würde {memory} benötigen."
         }

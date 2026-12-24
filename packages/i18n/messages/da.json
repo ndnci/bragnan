@@ -893,7 +893,7 @@
           "server": "Der er ikke brug for hukommelse her til en model. Udbyderen kan opkræve betaling for det, den beregner."
         },
         "off": {
-          "found": "Kun de ord, der er skrevet: en hukommelse på et andet sprog eller sagt med andre ord, bliver overset. Assistenten vælger også sine værktøjer efter ord, hvilket fungerer mindre godt uden for engelsk.",
+          "found": "Kun de ord, der er skrevet: en hukommelse på et andet sprog eller sagt med andre ord, bliver overset. Assistenten vælger også sine værktøjer efter ord, på engelsk og på dit sprog: den kan overse et, som en anmodning kun antyder.",
           "texts": "Læses på denne server og sendes ikke til nogen.",
           "server": "Ingen model forbliver i hukommelsen: {name} ville tage {memory}."
         }

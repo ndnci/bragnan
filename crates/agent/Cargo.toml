@@ -69,6 +69,9 @@ tar.workspace = true
 flate2.workspace = true
 rusqlite.workspace = true
 
+[build-dependencies]
+serde_json.workspace = true
+
 [dev-dependencies]
 bragnan-channels = { workspace = true, features = ["testing"] }
 bragnan-cards = { workspace = true, features = ["testing"] }
