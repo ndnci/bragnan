@@ -278,14 +278,15 @@ Bragnan hallitsee sähköpostisi, tiedostojesi ja rahojesi avaimia, joten se on 
 ominaisuudelle, mallit ja kustannukset, varmuuskopiot ja palautukset, laitteiden yhdistäminen, sovellusten kirjoittaminen, API, turvallisuus
 ja arkkitehtuuri. Lähdetiedostot ovat kansiossa [`docs/`](docs); `make docs-dev` tarjoilee ne paikallisesti.
 
-<!-- from 3c8a163c9674 -->
+<!-- from adb58dea2bde -->
 ## Yhteisö
 
 - **[Discord](https://discord.gg/mxJagshw8j)**: kysy kysymys, saa apua asennukseen, näytä mitä olet tehnyt.
 - **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: ilmoita bugista tai ehdota ideaa. Turvallisuusongelma hoidetaan
   [SECURITY.md](SECURITY.md):n kautta, ei koskaan julkisena ongelmana.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: lahjoita kerran tai joka kuukausi NDNCI:lle, Bragnania tekevälle organisaatiolle, jos siitä on sinulle hyötyä.
 
-Sovelluksessa molemmat löytyvät kohdasta **Oma Bragnan → Tuki**.
+Sovelluksessa kaikki kolme löytyvät kohdasta **Oma Bragnan → Tuki**.
 
 <!-- from 0d743703ccfd -->
 ## Osallistuminen

@@ -42,6 +42,8 @@ its Conventional Commits.
 
 ### Support
 - **My Bragnan → Support**, and the settings of the phone app: the Discord to ask and talk, and GitHub to report a bug or propose an idea.
+- **Sponsor Bragnan.** **My Bragnan → Support** says where to give to the project, once or every month: GitHub Sponsors, on the
+  page of NDNCI, the organization that makes it. The repository has its **Sponsor** button, and Bragnan and the terminal know the address.
 - **The count of installations is harder to inflate.** For those who said yes, the weekly message carries the week and a small
   proof of calculation, a few seconds once a week. **Administration → Updates** still shows everything that is sent.
 

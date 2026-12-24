@@ -243,14 +243,15 @@ O Bragnan detém as chaves do seu correio, dos seus ficheiros e do seu dinheiro,
 funcionalidade, modelos e custos, cópias de segurança e restauros, emparelhamento de dispositivos, criação de aplicações, a API, segurança
 e arquitetura. Os ficheiros fonte estão em [`docs/`](docs); `make docs-dev` serve-os localmente.
 
-<!-- from 3c8a163c9674 -->
+<!-- from adb58dea2bde -->
 ## Comunidade
 
 - **[Discord](https://discord.gg/mxJagshw8j)**: faça uma pergunta, obtenha ajuda com uma instalação, mostre o que fez.
 - **[Issues do GitHub](https://github.com/ndnci/bragnan/issues)**: reporte um erro ou proponha uma ideia. Um problema de segurança passa pelo
   [SECURITY.md](SECURITY.md), nunca por um issue público.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: doe uma vez ou todos os meses à NDNCI, a organização que desenvolve o Bragnan, se lhe for útil.
 
-Na aplicação, ambos estão em **O meu Bragnan → Suporte**.
+Na aplicação, os três estão em **O meu Bragnan → Suporte**.
 
 <!-- from 0d743703ccfd -->
 ## Contribuir

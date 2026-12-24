@@ -242,14 +242,15 @@ Bragnan detiene le chiavi della tua posta, dei tuoi file e del tuo denaro, quind
 
 **<https://docs.bragnan.com>**: installazione, l'assistente di configurazione, guide per ogni funzionalità, modelli e costi, backup e ripristini, abbinamento dei dispositivi, creazione di app, l'API, sicurezza e architettura. I sorgenti sono in [`docs/`](docs); `make docs-dev` li serve in locale.
 
-<!-- from 3c8a163c9674 -->
+<!-- from adb58dea2bde -->
 ## Community
 
 - **[Discord](https://discord.gg/mxJagshw8j)**: fai una domanda, ottieni aiuto con un'installazione, mostra cosa hai creato.
 - **[GitHub issues](https://github.com/ndnci/bragnan/issues)**: segnala un bug o proponi un'idea. Un problema di sicurezza passa attraverso
   [SECURITY.md](SECURITY.md), mai un issue pubblico.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: dona una volta o ogni mese a NDNCI, l'organizzazione che sviluppa Bragnan, se ti è utile.
 
-Nell'app, entrambi sono in **Il mio Bragnan → Supporto**.
+Nell'app, tutti e tre sono in **Il mio Bragnan → Supporto**.
 
 <!-- from 0d743703ccfd -->
 ## Contribuire

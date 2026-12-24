@@ -240,13 +240,14 @@ journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
 
 **<https://docs.bragnan.com>**: التثبيت، مساعد الإعداد، أدلة لكل ميزة، النماذج والتكاليف، النسخ الاحتياطي والاستعادة، إقران الأجهزة، كتابة التطبيقات، API، الأمان والبنية. المصادر موجودة في [`docs/`](docs)؛ `make docs-dev` يعرضها محليًا.
 
-<!-- from 3c8a163c9674 -->
+<!-- from adb58dea2bde -->
 ## المجتمع
 
 - **[Discord](https://discord.gg/mxJagshw8j)**: اطرح سؤالاً، احصل على مساعدة في التثبيت، اعرض ما صنعته.
 - **[مشكلات GitHub](https://github.com/ndnci/bragnan/issues)**: أبلغ عن خطأ أو اقترح فكرة. أي مشكلة أمنية تُعالج عبر [SECURITY.md](SECURITY.md)، وليس عبر مشكلة عامة.
+- **[GitHub Sponsors](https://github.com/sponsors/ndnci)**: تبرّع مرة واحدة أو كل شهر لمنظمة NDNCI التي تطوّر Bragnan، إن كان مفيدًا لك.
 
-في التطبيق، كلاهما موجود في **Bragnan الخاص بي → الدعم**.
+في التطبيق، الثلاثة موجودة في **Bragnan الخاص بي → الدعم**.
 
 <!-- from 0d743703ccfd -->
 ## المساهمة
