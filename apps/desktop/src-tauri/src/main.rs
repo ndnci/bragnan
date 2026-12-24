@@ -5,6 +5,7 @@
 mod desk;
 mod home;
 mod notes;
+#[cfg_attr(not(any(target_os = "linux", windows)), path = "screen/none.rs")]
 mod screen;
 mod shortcut;
 mod texts;

@@ -8,7 +8,6 @@ mod linux;
 #[cfg(windows)]
 mod windows;
 
-#[cfg(any(target_os = "linux", windows))]
 use image::{DynamicImage, RgbImage, codecs::jpeg::JpegEncoder, imageops::FilterType};
 
 /// The longest side of the picture that is given: enough to read a window, and what models take whole.
@@ -19,9 +18,7 @@ const WINDOWS: usize = 30;
 const THINGS: usize = 250;
 const WORDS: usize = 300;
 
-/// Whether this system lets Bragnan see the screen. macOS forgets the permission of an app that is not signed at
-/// each of its updates.
-pub const POSSIBLE: bool = cfg!(any(target_os = "linux", windows));
+pub const POSSIBLE: bool = true;
 
 pub async fn look() -> Result<Screen, Failed> {
     #[cfg(target_os = "linux")]
@@ -31,14 +28,8 @@ pub async fn look() -> Result<Screen, Failed> {
         .await
         .map_err(|e| Failed::System { said: e.to_string() })??
         .given();
-    #[cfg(not(any(target_os = "linux", windows)))]
-    Err(Failed::NoScreen)
 }
 
-#[cfg_attr(
-    not(any(target_os = "linux", windows)),
-    expect(dead_code, reason = "nothing is seen there")
-)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 struct Area {
     x: i32,
@@ -47,8 +38,8 @@ struct Area {
     height: u32,
 }
 
-#[cfg(any(target_os = "linux", windows))]
 impl Area {
+    #[cfg(target_os = "linux")]
     fn middle(self) -> (i32, i32) {
         (
             self.x.saturating_add((self.width / 2).cast_signed()),
@@ -65,7 +56,6 @@ impl Area {
 }
 
 /// A window as its system tells it.
-#[cfg(any(target_os = "linux", windows))]
 #[derive(Debug, Clone)]
 struct Shown {
     app: String,
@@ -75,7 +65,6 @@ struct Shown {
     area: Area,
 }
 
-#[cfg(any(target_os = "linux", windows))]
 impl Shown {
     fn secret(&self) -> bool {
         [&self.app, &self.file, &self.title]
@@ -85,7 +74,6 @@ impl Shown {
 }
 
 /// Something in the front window, where it is on the screen.
-#[cfg(any(target_os = "linux", windows))]
 #[derive(Debug, Clone, Default)]
 struct Thing {
     kind: String,
@@ -95,7 +83,6 @@ struct Thing {
 }
 
 /// What was seen, before it is made ready to leave.
-#[cfg(any(target_os = "linux", windows))]
 struct Seen {
     picture: RgbImage,
     /// Where the picture is on the whole screen.
@@ -109,7 +96,6 @@ struct Seen {
     more: bool,
 }
 
-#[cfg(any(target_os = "linux", windows))]
 impl Seen {
     fn given(mut self) -> Result<Screen, Failed> {
         let mut covered: Vec<String> = Vec::new();
@@ -169,13 +155,11 @@ impl Seen {
     }
 }
 
-#[cfg(any(target_os = "linux", windows))]
 fn cut(text: &str) -> String {
     text.trim().chars().take(WORDS).collect()
 }
 
 /// Nothing is left of what is there.
-#[cfg(any(target_os = "linux", windows))]
 fn cover(picture: &mut RgbImage, of: Area, area: Area) {
     let (width, height) = picture.dimensions();
     let within = |at: i32, long: u32, origin: i32, most: u32| {
@@ -190,7 +174,6 @@ fn cover(picture: &mut RgbImage, of: Area, area: Area) {
     }
 }
 
-#[cfg(any(target_os = "linux", windows))]
 fn smaller(picture: RgbImage) -> (RgbImage, f64) {
     let (width, height) = picture.dimensions();
     let longest = width.max(height).max(1);
@@ -335,7 +318,7 @@ fn plain(name: &str) -> String {
         .collect()
 }
 
-#[cfg(all(test, any(target_os = "linux", windows)))]
+#[cfg(test)]
 #[allow(clippy::unwrap_used)]
 mod tests {
     use base64::Engine as _;
