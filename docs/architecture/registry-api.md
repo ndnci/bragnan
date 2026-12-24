@@ -64,7 +64,7 @@ The catalog's apps or skills, newest first, or by relevance when `q` is given.
 | `q`        | Words to find in the name, description or id (optional).                    |
 | `category` | One category code (optional).                                               |
 | `kind`     | `app` (the default) or `skill`.                                             |
-| `ids`      | Comma-separated app ids: only these (the instance learns the newest version of apps it has). |
+| `ids`      | Comma-separated app ids: only these, and the apps that `replaces` one of them (the instance learns the newest version of apps it has). |
 | `bragnan`  | The instance's Bragnan version, for example `0.2.0`. The catalog may use it to rank or hide apps that do not fit; the instance checks again. |
 | `page`     | From 1.                                                                     |
 | `per_page` | At most 100; the instance asks for 24.                                      |
@@ -83,7 +83,8 @@ The catalog's apps or skills, newest first, or by relevance when `q` is given.
       "author": {"name": "Example", "url": "https://example.org"},
       "categories": ["travel", "utilities"],
       "icon": "v1/apps/org.example.weather/media/1.3.0/icon.svg",
-      "latest": {"version": "1.3.0", "bragnan": ">=0.2", "published_at": "2026-12-01T10:00:00Z"}
+      "latest": {"version": "1.3.0", "bragnan": ">=0.2", "published_at": "2026-12-01T10:00:00Z"},
+      "replaces": null
     }
   ]
 }
@@ -91,6 +92,11 @@ The catalog's apps or skills, newest first, or by relevance when `q` is given.
 
 At most 100 items; every `id` is a valid app id (`org.example.app`), or the instance refuses the
 answer.
+
+`replaces` is the identifier the app had before (`replaces` in its manifest). The catalog accepts it
+only from the publisher key that signed the app under that identifier, no longer lists that one in
+searches without `ids`, and goes on answering its page and its packages for the instances that have
+it. The instance compares the two signers again before it changes anything.
 
 ### `GET v1/apps/{id}`
 

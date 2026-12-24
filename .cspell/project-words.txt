@@ -821,7 +821,6 @@ ellipsize
 ruzstd
 unzstd
 statsig
-btrim
 BRGNFIL
 appimage
 appindicator
@@ -838,3 +837,12 @@ nsis
 patchelf
 toolkits
 unminimize
+fkey
+CLDR
+instancer
+hmtx
+gvar
+notdef
+Subsetter
+unicodes
+HVAR

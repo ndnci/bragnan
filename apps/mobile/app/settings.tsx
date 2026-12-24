@@ -1,6 +1,6 @@
 /** Paired instances, notifications on this phone, voice, and the app's version. */
 import { useState } from "react";
-import { Alert, Linking, Text, View } from "react-native";
+import { Alert, Linking, View } from "react-native";
 import Constants from "expo-constants";
 import { Stack, useRouter } from "expo-router";
 import { useMutation, useQuery } from "@tanstack/react-query";
@@ -16,6 +16,7 @@ import { useLeaveDemo } from "@/ui/Demo";
 import { Button, Card, Label, Note, Row, Screen, Title, Toggle } from "@/ui/kit";
 import { useTheme } from "@/ui/theme";
 import { VoiceSettings } from "@/ui/VoiceSettings";
+import { Text } from "@/ui/Text";
 
 export default function Settings() {
   const t = useTranslations("settings");

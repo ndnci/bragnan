@@ -3,7 +3,7 @@
  * (`@bragnan/client`), so both say the same thing; only how it looks is decided here.
  */
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
-import { Linking, Pressable, ScrollView, StyleSheet, Text, View, type TextStyle } from "react-native";
+import { Linking, Pressable, ScrollView, StyleSheet, View, type TextStyle } from "react-native";
 import * as Clipboard from "expo-clipboard";
 import { useTranslations } from "use-intl";
 import { inlineText, parseMarkdown, readableMath, type Block, type Inline } from "@bragnan/client";
@@ -14,6 +14,7 @@ import { Enlargeable } from "./pictures";
 import { useApp } from "../state";
 import { MONO } from "./fonts";
 import { useTheme, type Theme } from "./theme";
+import { Text } from "@/ui/Text";
 
 /** How many views this text is inside of. */
 const Inside = createContext(-1);

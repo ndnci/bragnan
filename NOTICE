@@ -11,3 +11,7 @@ runtimes/js/Cargo.lock and pnpm-lock.yaml list them with their exact versions.
 The server contains Noto Sans fonts (Copyright The Noto Project Authors), under the SIL Open Font
 License 1.1 (crates/views/fonts/OFL.txt). The shapes of countries come from Natural Earth, in the
 public domain.
+
+The web app, the browser extension, the phone app and the app for computers contain the Inter font (Copyright The
+Inter Project Authors), cut to the letters they use and with its zero slashed (scripts/inter-font.py), under the SIL
+Open Font License 1.1 (packages/client/fonts/LICENSE.txt).

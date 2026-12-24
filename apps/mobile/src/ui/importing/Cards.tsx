@@ -1,10 +1,11 @@
 /** What an import brings and where each thing goes, a card each: its number first (the web's ImportCards). */
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
 import { useFormatter, useTranslations } from "use-intl";
 import type { ImportCard, ImportPlace } from "@bragnan/client/imports";
 import { inUnit } from "@bragnan/client/measure";
 import { Icon, type IconName } from "../icons";
 import { mix, useTheme } from "../theme";
+import { Text } from "@/ui/Text";
 
 const ICONS: Record<ImportPlace, IconName> = {
   memory: "memory",

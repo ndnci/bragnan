@@ -3,12 +3,13 @@
  * those who may decide. What needs a key opens on the site, where its form is filled in.
  */
 import { useState } from "react";
-import { Linking, StyleSheet, Text, View } from "react-native";
+import { Linking, StyleSheet, View } from "react-native";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
 import { ApiError, unwrap, type components } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
 import { Button, Card, Field, Label, Note } from "./kit";
+import { Text } from "./Text";
 import { useTheme } from "./theme";
 
 type Proposed = components["schemas"]["Proposal"];

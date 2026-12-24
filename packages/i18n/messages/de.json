@@ -32,6 +32,21 @@
     "currencies": {
       "common": "Meistgenutzte",
       "others": "Alle anderen"
+    },
+    "dates": {
+      "none": "Kein Datum",
+      "clear": "Datum entfernen",
+      "clearTime": "Uhrzeit entfernen",
+      "time": "Uhrzeit",
+      "timeOptional": "Uhrzeit (optional)",
+      "months": "Monat wählen",
+      "years": "Jahr wählen",
+      "nextMonth": "Nächster Monat",
+      "previousMonth": "Vorheriger Monat",
+      "nextYear": "Nächstes Jahr",
+      "previousYear": "Vorheriges Jahr",
+      "nextYears": "Spätere Jahre",
+      "previousYears": "Frühere Jahre"
     }
   },
   "presence": {
@@ -1873,7 +1888,9 @@
       "gone": "Wird {time} gelöscht",
       "show": "Private Unterhaltungen hier anzeigen",
       "hide": "Private Unterhaltungen hier ausblenden"
-    }
+    },
+    "first": "Erste Frage zu diesem Thema",
+    "last": "Letzte Frage zu diesem Thema"
   },
   "answer": {
     "title": "Antwort",
@@ -1891,7 +1908,19 @@
     "copied": "Kopiert",
     "table": "Tabelle",
     "ticked": "Erledigt",
-    "notTicked": "Nicht erledigt"
+    "notTicked": "Nicht erledigt",
+    "asked": "Du hast gefragt:",
+    "none": "Diese Anfrage hat keine Antwort.",
+    "copy": {
+      "label": "Antwort kopieren",
+      "text": "Antwort kopieren",
+      "more": "Weitere Kopieroptionen",
+      "picture": "Als Bild kopieren",
+      "save": "Als Bild speichern",
+      "copied": "Kopiert.",
+      "saved": "Das Bild ist in deinen Downloads.",
+      "failed": "Kopieren nicht möglich. Markiere den Text und kopiere ihn von Hand."
+    }
   },
   "views": {
     "drawing": "Zeichnen…",
@@ -2420,7 +2449,7 @@
       "dismiss": "Verwerfen"
     },
     "lists": {
-      "manage": "Listen und Labels",
+      "manage": "Listen und Labels verwalten",
       "title": "Listen, Projekte und Labels",
       "intro": "Wird eine Liste gelöscht, kommen ihre Aufgaben zurück in den Eingang.",
       "lists": "Listen und Projekte",
@@ -2468,17 +2497,13 @@
       "notes": "Notizen",
       "status": "Status",
       "priority": "Priorität",
-      "dueDate": "Fälligkeit",
-      "dueTime": "Uhrzeit (optional)",
       "list": "Liste",
       "assignee": "Zugewiesen an",
       "nobody": "Niemand",
       "labels": "Labels",
       "progress": "Fortschritt",
-      "agent": "Bragnan kümmert sich darum",
+      "agent": "Bragnan überlassen",
       "delete": "Löschen",
-      "confirmDelete": "Endgültig löschen",
-      "confirmDeleteWithSubtasks": "{count, plural, one {Mit ihrer Teilaufgabe löschen} other {Mit ihren # Teilaufgaben löschen}}",
       "subtasks": "Teilaufgaben",
       "noSubtasks": "Keine Teilaufgaben.",
       "addSubtask": "Teilaufgabe hinzufügen",
@@ -2497,7 +2522,21 @@
       "removeReminder": "Erinnerung entfernen",
       "addReminder": "Erinnere mich am",
       "newReminder": "Erinnerung hinzufügen",
-      "needsDate": "Wähle zuerst ein Fälligkeitsdatum."
+      "needsDate": "Wähle zuerst ein Fälligkeitsdatum.",
+      "due": "Fällig",
+      "repeat": "Wiederholung",
+      "repeatHelp": "Sobald diese Aufgabe erledigt ist, wird die nächste automatisch hinzugefügt.",
+      "newList": "Neue Liste…",
+      "newLabel": "Neues Label…",
+      "noLabels": "Keine",
+      "addNamed": "„{name}“ hinzufügen",
+      "percent": "Fortschritt in Prozent",
+      "agentHelp": "Markiert die Aufgabe als „Für Bragnan“, damit es sie findet, wenn du fragst, was noch zu tun ist. Nichts startet von selbst: Frag es, wenn du es erledigt haben möchtest.",
+      "agentAsk": "Jetzt beauftragen",
+      "agentAskHelp": "Bereitet die Anfrage im Chat vor. Du liest sie und sendest sie ab.",
+      "agentRequest": "Arbeite an meiner Aufgabe „{title}“.",
+      "deleteAsk": "„{title}“ löschen? Sie kann nicht wiederhergestellt werden.",
+      "deleteWithSubtasks": "{count, plural, one {„{title}“ und ihre Unteraufgabe löschen? Sie können nicht wiederhergestellt werden.} other {„{title}“ und ihre # Unteraufgaben löschen? Sie können nicht wiederhergestellt werden.}}"
     },
     "linkKinds": {
       "run": "Unterhaltung",
@@ -2521,7 +2560,8 @@
         "dependency_removed": "hat ein Warten entfernt",
         "link_added": "hat einen Link hinzugefügt",
         "link_removed": "hat einen Link entfernt",
-        "reminder_added": "hat eine Erinnerung gesetzt"
+        "reminder_added": "hat eine Erinnerung gesetzt",
+        "repeated": "hat die nächste hinzugefügt"
       },
       "fields": {
         "title": "Titel",
@@ -2535,7 +2575,8 @@
         "assignee_user_id": "Zuweisung",
         "assignee_agent": "Bragnan",
         "label_ids": "Labels",
-        "accepted": "angenommen"
+        "accepted": "angenommen",
+        "repeat": "Wiederholung"
       }
     },
     "calendar": {
@@ -2556,6 +2597,15 @@
       "in_progress": "Jemand arbeitet an dieser Aufgabe.",
       "done": "Diese Aufgabe ist erledigt: Sie hält nichts mehr auf.",
       "cancelled": "Diese Aufgabe wurde aufgegeben."
+    },
+    "repeats": {
+      "never": "Keine Wiederholung",
+      "daily": "Täglich",
+      "weekdays": "Montag bis Freitag",
+      "weekly": "Wöchentlich",
+      "biweekly": "Alle zwei Wochen",
+      "monthly": "Monatlich",
+      "yearly": "Jährlich"
     }
   },
   "inbox": {
@@ -2618,7 +2668,8 @@
       "apps": {
         "request": "Gewünschte App oder Skill",
         "request_settled": "Deine Anfrage für eine App oder Skill",
-        "publication_settled": "Entscheidung des Katalogs"
+        "publication_settled": "Entscheidung des Katalogs",
+        "new_version": "Neue Version einer App oder eines Skills"
       },
       "app": {
         "notification": "Nachricht von einer App"
@@ -4685,6 +4736,7 @@
           "embed": "Jemandes Gedächtnis indizieren",
           "python_runtime": "Python für die Apps vorbereiten",
           "kit": "Ein Wissenschaftskit installieren",
+          "app_updates": "Den Katalog nach neuen Versionen der genutzten Apps und Skills fragen",
           "publications": "Den Katalog fragen, ob die gesendeten Apps und Skills akzeptiert wurden",
           "other": "Etwas anderes"
         }
@@ -4945,6 +4997,9 @@
       "intro": "Diese App darf dann:",
       "listLabel": "Berechtigungen",
       "nothing": "Nichts außer ihren eigenen Werkzeugen: kein Netzwerk, kein Speicher, keine Geheimnisse.",
+      "nothingNew": "Die App verlangt nichts, was du nicht schon akzeptiert hast.",
+      "changes": "Was sich ändert",
+      "renamed": "Der Herausgeber hat dieser App eine neue Kennung gegeben. Deine Daten, Schlüssel und Einstellungen bleiben erhalten.",
       "always": "Deine Werkzeugregeln unter Mein Bragnan <arrow></arrow> Berechtigungen gelten weiterhin, und du kannst sie jederzeit deinstallieren.",
       "install": "Installieren",
       "update": "Aktualisieren",
@@ -8054,9 +8109,6 @@
       "calendarFixed": "Ein Termin bleibt in dem Kalender, in dem er erstellt wurde.",
       "allDay": "Ganztägig",
       "startDate": "Startdatum",
-      "startTime": "Startzeit",
-      "endDate": "Enddatum",
-      "endTime": "Endzeit",
       "lastDay": "Letzter Tag",
       "series": "Dieser Termin wiederholt sich: Eine Änderung gilt für alle Wiederholungen.",
       "seriesOutlook": "Dieser Termin wiederholt sich: In Outlook ändert sich nur dieser eine.",
@@ -8075,7 +8127,9 @@
       "delete": "Löschen",
       "deleteConfirm": "Diesen Termin löschen?",
       "deleteSeriesConfirm": "Diesen Termin mit allen Wiederholungen löschen?",
-      "create": "Erstellen"
+      "create": "Erstellen",
+      "starts": "Beginnt",
+      "ends": "Endet"
     },
     "openDayWith": "{day} anzeigen ({count, plural, one {# Eintrag} other {# Einträge}})"
   },
@@ -10912,6 +10966,7 @@
       "agent_research": "Tiefenrecherche",
       "agent_run": "Anfrage",
       "agent_import_digest": "Lesen eines Imports",
+      "apps_new_versions": "Suche nach neuen Versionen von Apps und Skills",
       "agent_import_run": "Importieren von einem anderen Assistenten",
       "apps_publications_check": "Den Katalog fragen, was er entschieden hat",
       "apps_python_runtime": "Vorbereiten von Python für Apps",

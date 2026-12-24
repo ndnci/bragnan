@@ -298,7 +298,15 @@
     "complete": "Merkitse {title} tehdyksi",
     "reopen": "Merkitse {title} tekemättömäksi",
     "showDone": "Näytä tehdyt tehtävät",
-    "hideDone": "Piilota tehdyt tehtävät"
+    "hideDone": "Piilota tehdyt tehtävät",
+    "repeats": {
+      "daily": "Joka päivä",
+      "weekdays": "Maanantaista perjantaihin",
+      "weekly": "Joka viikko",
+      "biweekly": "Joka toinen viikko",
+      "monthly": "Joka kuukausi",
+      "yearly": "Joka vuosi"
+    }
   },
   "files": {
     "upload": "Lataa",

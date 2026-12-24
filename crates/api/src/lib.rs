@@ -500,6 +500,7 @@ pub fn router(state: AppState) -> Router {
         .route("/runs/{id}/helpers", get(routes::activity::helpers))
         .route("/runs/recent", get(routes::runs::recent))
         .route("/runs/{id}", get(routes::runs::get))
+        .route("/runs/{id}/answer", get(routes::runs::copy_answer))
         .route("/runs/{id}/picture", get(routes::runs::answer_picture))
         .route("/runs/topics", get(routes::requests::topics))
         .route("/runs/search", get(routes::requests::search))

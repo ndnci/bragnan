@@ -40,6 +40,8 @@
   "rejected_title": "{app} {version} blev ikke udgivet",
   "catalog_accepted_body": "Den bestod gennemgangen af kataloget: folk kan installere det nu.",
   "catalog_refused_body": "Katalogets anmeldere siger: “{reason}” Ret det, og send det igen.",
+  "new_version_title": "{app} {version} er tilgængelig",
+  "new_version_body": "Åbn den for at læse, hvad der er ændret, og opdater den derefter. Hvis den kan gøre mere end før, bliver du spurgt først.",
   "unpublished_title": "{app} {version} blev fjernet fra registeret",
   "app_request_title": "{name} spørger efter {app}",
   "app_request_body": "Installer det fra Apps: dets kort viser anmodningen.",

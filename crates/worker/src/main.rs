@@ -355,6 +355,7 @@ impl Process {
             production: cfg.mode == bragnan_core::config::Mode::Production,
         })
         .register(bragnan_worker::app_jobs::Publications::from_config(cfg, envelope))
+        .register(bragnan_worker::app_jobs::NewVersions::from_config(cfg))
         .register(bragnan_worker::updates::Check::from_config(cfg))
         .register(bragnan_worker::server_jobs::NightlyBackup::from_config(cfg))
         .register(bragnan_worker::auto_updates::Auto::from_config(cfg, envelope))

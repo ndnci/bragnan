@@ -298,7 +298,15 @@
     "complete": "Merk {title} som fullført",
     "reopen": "Merk {title} som ikke fullført",
     "showDone": "Vis fullførte oppgaver",
-    "hideDone": "Skjul fullførte oppgaver"
+    "hideDone": "Skjul fullførte oppgaver",
+    "repeats": {
+      "daily": "Hver dag",
+      "weekdays": "Mandag til fredag",
+      "weekly": "Hver uke",
+      "biweekly": "Hver annen uke",
+      "monthly": "Hver måned",
+      "yearly": "Hvert år"
+    }
   },
   "files": {
     "upload": "Last opp",

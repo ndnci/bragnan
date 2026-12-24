@@ -1,3 +1,5 @@
+@import "@bragnan/client/fonts/inter.css";
+
 :root {
   color-scheme: light dark;
   --bg: #f4f3f9;
@@ -10,7 +12,8 @@
   --ok: #1d7a46;
   --danger: #b3261e;
   font:
-    14px/1.45 system-ui,
+    14px/1.45 Inter,
+    system-ui,
     -apple-system,
     "Segoe UI",
     sans-serif;

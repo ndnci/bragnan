@@ -3,17 +3,18 @@
  * there is and one for a new one. Each teaches where the next ones go, as saying no to a proposal does.
  */
 import { useState } from "react";
-import { Pressable, StyleSheet, TextInput, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 import type { Filed } from "@bragnan/client";
 import { unwrap } from "@bragnan/sdk";
 import { closeNote, useChoices } from "@/phone";
 import { useApi } from "@/state";
 import { Icon } from "./icons";
-import { Button, Note } from "./kit";
+import { Button, Card, Note } from "./kit";
 import { PickList } from "./Pick";
 import { Sheet } from "./Sheet";
 import { useTheme } from "./theme";
+import { TextInput } from "@/ui/Text";
 
 export function TopicNote({
   runId,
@@ -68,7 +69,7 @@ export function TopicNote({
     }
   };
   return (
-    <View style={styles.note}>
+    <Card style={styles.note}>
       <View style={styles.said}>
         <View style={styles.words}>
           <Note>
@@ -142,14 +143,15 @@ export function TopicNote({
           onPress={() => void move({ title: name.trim() })}
         />
       </Sheet>
-    </View>
+    </Card>
   );
 }
 
 const styles = StyleSheet.create({
-  note: { alignItems: "flex-start", gap: 6 },
+  // A card of its own: on the sky alone, the planets pass behind its words.
+  note: { alignItems: "flex-start" },
   said: { flexDirection: "row", alignItems: "flex-start", gap: 10, alignSelf: "stretch" },
-  words: { flexShrink: 1 },
+  words: { flex: 1 },
   ways: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   name: { minHeight: 44, borderWidth: 1, borderRadius: 12, paddingHorizontal: 12, fontSize: 16 },
 });

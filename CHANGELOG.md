@@ -33,6 +33,26 @@ its Conventional Commits.
   search and the notifications, or removes it: a screen, a workspace, the theme, signing out. Kept with your account, on every
   device. Bragnan and the terminal can change them too.
 
+### Reading answers
+- **In full screen, go from one answer to the next.** Arrows on each side of the page, the first and the last question of the topic, and
+  the arrow keys of the keyboard. Your question is there too, as a message above its answer.
+- **Copy an answer** in one press, with its headings, lists and tables, to paste into an email or a document. Or as a picture, charts included:
+  copied, or saved where the browser does not copy pictures.
+- The first and the last question of a topic are one press away outside of full screen too.
+- The buttons under “Filed under your topic” show their whole text in every language.
+- On the phone too: an answer on the whole screen with the way to the others under your thumb, and both ways to copy it.
+
+### Tasks
+- **A task can come back**: every day, Monday to Friday, every week, every two weeks, every month or every year. Once it is done,
+  the next one is added with its subtasks, labels, links and reminders. Say it to your assistant, or choose it under **Repeats**.
+- **A clearer form.** The due date and its time are one field, with a calendar and **Today**, **Tomorrow**, **Next week**; the
+  progress can be typed; statuses, priorities, lists and labels have their icon or colour. **Save** and **Delete** are where you expect them.
+- **New lists and labels are made from the task**: type a name in the list, and add it. Managing them is at the end of **Show**.
+- **Leave it to Bragnan** says what it does, with **Ask it now** to have it done.
+- Every date and time of the app is picked the same way, in your language, on every browser.
+- **The week starts where it does in your language**, in every calendar: on Saturday in Arabic, on Sunday in Japanese, Korean,
+  Hindi and Portuguese.
+
 ### Support
 - **My Bragnan → Support**, and the settings of the phone app: the Discord to ask and talk, and GitHub to report a bug or propose an idea.
 - **The count of installations is harder to inflate.** For those who said yes, the weekly message carries the week and a small
@@ -80,6 +100,13 @@ its Conventional Commits.
   it could hide.
 - The phone app shows the pictures of cards on Android again: it asked for them without its access.
 
+### Apps and skills
+- **You are told when an app or a skill you use has a new version**, once for each version, if you can take it.
+- **The window of an update says what changes**: the notes of every version it goes through, and only what the app may do in addition.
+- **An app can change its identifier.** You see it as an update: your data, your keys and your settings follow. The example apps
+  go from `org.bragnan.examples.*` to `com.bragnan.examples.*` this way.
+- An app without a screen has pictures too: an answer that uses it.
+
 ### Topics
 - **Bragnan learns from the topics you choose.** Move a request to another topic, or leave it where it is when another one is
   proposed: the next similar request goes to the right place. In **My Bragnan → Assistant**, see what it learned, remove
@@ -103,6 +130,12 @@ its Conventional Commits.
   kept, encrypted, until you delete it.
 - **On your phone too**: open the archive in the phone app, choose what comes and follow the steps.
 - **Years of use fit**: archives up to 8 GB, and links in the folder no longer refuse the whole of it.
+
+### Font
+- **Inter comes with Bragnan**, on the web, in the browser extension, on the phone and on paper: the app looks the same on every
+  computer, and downloads nothing from another site. Arabic, Hindi, Armenian, Georgian, Chinese, Japanese and Korean keep the
+  device's own font.
+- **Zeros are slashed everywhere**, so that a 0 is never read as an O.
 
 ## 0.9.1 — 2026-12-23
 

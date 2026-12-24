@@ -6804,6 +6804,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/runs/{id}/answer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["copyAnswer"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/runs/{id}/browser": {
         parameters: {
             query?: never;
@@ -9452,6 +9468,15 @@ export interface components {
             /** @description The main address: `BRAGNAN_PUBLIC_URL`. */
             main: string;
         };
+        /**
+         * @description The answer of a request, to paste somewhere else: its views (charts, tables, cards) are written out in
+         *     the person's language, and its links open this instance.
+         */
+        AnswerCopy: {
+            /** @description The same with its headings, lists and tables, for an email or a document. No picture, no program. */
+            html: string;
+            markdown: string;
+        };
         AnswerProposal: {
             /** @description `false`: it goes on as before, and is never proposed again. */
             accept: boolean;
@@ -9984,6 +10009,11 @@ export interface components {
             on_instance: boolean;
             /** @description Where the caller's last publication of this app stands: `pending`, `accepted`, `refused`. */
             publication?: string | null;
+            /**
+             * @description The identifier the app has from that version on, when its publisher changed it: once updated, the
+             *     app is there, with its data, its secrets and its settings.
+             */
+            replaced_by?: string | null;
             /** @description The caller asked the administrators for it. */
             requested: boolean;
             /**
@@ -17018,6 +17048,11 @@ export interface components {
             status: components["schemas"]["Status"];
             title: string;
         };
+        /**
+         * @description How often a task comes back.
+         * @enum {string}
+         */
+        TaskRepeat: "daily" | "weekdays" | "weekly" | "biweekly" | "monthly" | "yearly";
         TaskRequest: {
             assignee_agent?: boolean | null;
             /** Format: uuid */
@@ -17041,6 +17076,7 @@ export interface components {
             priority?: number | null;
             /** Format: int32 */
             progress?: number | null;
+            repeat?: components["schemas"]["TaskRepeat"] | null;
             status?: components["schemas"]["Status"] | null;
             /** @description Required when creating. */
             title?: string | null;
@@ -17091,6 +17127,7 @@ export interface components {
             priority: number;
             /** Format: int32 */
             progress: number;
+            repeat?: components["schemas"]["TaskRepeat"] | null;
             status: components["schemas"]["Status"];
             /** Format: int64 */
             subtasks_done: number;
@@ -35066,6 +35103,35 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["RunDto"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    copyAnswer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnswerCopy"];
                 };
             };
             404: {

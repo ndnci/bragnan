@@ -72,6 +72,9 @@ pub struct Texts {
     pub catalog_accepted_body: &'static str,
     /// `{reason}`: to the author, after [`Self::rejected_title`]: they refused it.
     pub catalog_refused_body: &'static str,
+    /// `{app}`, `{version}`: to somebody who has an earlier version of an app or of a skill.
+    pub new_version_title: &'static str,
+    pub new_version_body: &'static str,
     /// `{app}`, `{version}`: to the submitter; the body is the reason.
     pub unpublished_title: &'static str,
     /// `{name}`, `{app}`: to administrators, a member asks for an app; the body is their note.

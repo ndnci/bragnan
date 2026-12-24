@@ -40,6 +40,8 @@
   "rejected_title": "لم يتم نشر {app} {version}",
   "catalog_accepted_body": "لقد اجتاز مراجعة الكتالوج: يمكن للأشخاص تثبيته الآن.",
   "catalog_refused_body": "يقول مراجعو الكتالوج: “{reason}” قم بتصحيحه، ثم أرسله مرة أخرى.",
+  "new_version_title": "{app} {version} متاح",
+  "new_version_body": "افتحه لقراءة ما تغيّر، ثم حدّثه. إذا كان بإمكانه فعل أكثر من ذي قبل، تُسأل أولاً.",
   "unpublished_title": "تمت إزالة {app} {version} من السجل",
   "app_request_title": "{name} يطلب {app}",
   "app_request_body": "قم بتثبيته من التطبيقات: تظهر بطاقته الطلب.",

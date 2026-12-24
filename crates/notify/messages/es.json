@@ -40,6 +40,8 @@
   "rejected_title": "{app} {version} no se ha publicado",
   "catalog_accepted_body": "Pasó la revisión del catálogo: ahora la gente puede instalarla.",
   "catalog_refused_body": "Los revisores del catálogo dicen: “{reason}” Corrígela y luego envíala de nuevo.",
+  "new_version_title": "{app} {version} está disponible",
+  "new_version_body": "Ábrela para leer qué cambió y luego actualízala. Si puede hacer más que antes, primero se te pregunta.",
   "unpublished_title": "{app} {version} se ha retirado del registro",
   "app_request_title": "{name} pide {app}",
   "app_request_body": "Instálala desde Apps: su tarjeta muestra la solicitud.",

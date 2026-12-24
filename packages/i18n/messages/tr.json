@@ -32,6 +32,21 @@
     "currencies": {
       "common": "En çok kullanılan",
       "others": "Diğerlerinin tümü"
+    },
+    "dates": {
+      "none": "Tarih yok",
+      "clear": "Tarihi kaldırın",
+      "clearTime": "Saati kaldırın",
+      "time": "Saat",
+      "timeOptional": "Saat (isteğe bağlı)",
+      "months": "Bir ay seçin",
+      "years": "Bir yıl seçin",
+      "nextMonth": "Sonraki ay",
+      "previousMonth": "Önceki ay",
+      "nextYear": "Sonraki yıl",
+      "previousYear": "Önceki yıl",
+      "nextYears": "Sonraki yıllar",
+      "previousYears": "Önceki yıllar"
     }
   },
   "presence": {
@@ -1873,7 +1888,9 @@
       "gone": "{time} silinecek",
       "show": "Özel konuşmaları burada göster",
       "hide": "Özel konuşmaları burada gizle"
-    }
+    },
+    "first": "Bu konudaki ilk soru",
+    "last": "Bu konudaki son soru"
   },
   "answer": {
     "title": "Cevap",
@@ -1891,7 +1908,19 @@
     "copied": "Kopyalandı",
     "table": "Tablo",
     "ticked": "Tamamlandı",
-    "notTicked": "Tamamlanmadı"
+    "notTicked": "Tamamlanmadı",
+    "asked": "Sorduğunuz:",
+    "none": "Bu isteğin cevabı yok.",
+    "copy": {
+      "label": "Cevabı kopyala",
+      "text": "Cevabı kopyala",
+      "more": "Diğer kopyalama yolları",
+      "picture": "Resim olarak kopyala",
+      "save": "Resim olarak kaydet",
+      "copied": "Kopyalandı.",
+      "saved": "Resim indirilenlerinizde.",
+      "failed": "Kopyalanamadı. Metni seçip kendiniz kopyalayın."
+    }
   },
   "views": {
     "drawing": "Çizim…",
@@ -2420,7 +2449,7 @@
       "dismiss": "Reddet"
     },
     "lists": {
-      "manage": "Listeler ve etiketler",
+      "manage": "Listeleri ve etiketleri yönetin",
       "title": "Listeler, projeler ve etiketler",
       "intro": "Bir listeyi silmek, görevlerini gelen kutusuna geri taşır.",
       "lists": "Listeler ve projeler",
@@ -2468,17 +2497,13 @@
       "notes": "Notlar",
       "status": "Durum",
       "priority": "Öncelik",
-      "dueDate": "Bitiş tarihi",
-      "dueTime": "Saat (isteğe bağlı)",
       "list": "Liste",
       "assignee": "Atanan kişi",
       "nobody": "Hiç kimse",
       "labels": "Etiketler",
       "progress": "İlerleme",
-      "agent": "Bragnan üzerinde çalışıyor",
+      "agent": "Bragnan'a bırak",
       "delete": "Sil",
-      "confirmDelete": "Kalıcı olarak sil",
-      "confirmDeleteWithSubtasks": "{count, plural, one {Onu ve alt görevini sil} other {Onu ve # alt görevini sil}}",
       "subtasks": "Alt görevler",
       "noSubtasks": "Alt görev yok.",
       "addSubtask": "Alt görev ekle",
@@ -2497,7 +2522,21 @@
       "removeReminder": "Hatırlatıcıyı kaldır",
       "addReminder": "Şu saatte hatırlat",
       "newReminder": "Hatırlatıcı ekle",
-      "needsDate": "Önce bir son tarih seçin."
+      "needsDate": "Önce bir son tarih seçin.",
+      "due": "Son tarih",
+      "repeat": "Tekrarlar",
+      "repeatHelp": "Bu görev tamamlandığında, bir sonraki otomatik olarak eklenir.",
+      "newList": "Yeni liste…",
+      "newLabel": "Yeni etiket…",
+      "noLabels": "Hiçbiri",
+      "addNamed": "“{name}” ekleyin",
+      "percent": "Yüzde olarak ilerleme",
+      "agentHelp": "Görevi “Bragnan için” olarak işaretler, böylece ona ne kaldığını sorduğunuzda bulur. Hiçbir şey kendiliğinden başlamaz: bitmesini istediğinizde ona sorun.",
+      "agentAsk": "Şimdi yapmasını iste",
+      "agentAskHelp": "Sohbette isteği hazırlar. Siz okur ve gönderirsiniz.",
+      "agentRequest": "“{title}” görevim üzerinde çalışın",
+      "deleteAsk": "“{title}” silinsin mi? Geri getirilemez.",
+      "deleteWithSubtasks": "{count, plural, one {“{title}” ve alt görevi silinsin mi? Geri getirilemezler.} other {“{title}” ve # alt görevi silinsin mi? Geri getirilemezler.}}"
     },
     "linkKinds": {
       "run": "konuşma",
@@ -2521,7 +2560,8 @@
         "dependency_removed": "beklemeyi kaldırdı",
         "link_added": "bağlantı ekledi",
         "link_removed": "bağlantı kaldırdı",
-        "reminder_added": "hatırlatıcı ayarladı"
+        "reminder_added": "hatırlatıcı ayarladı",
+        "repeated": "bir sonrakini ekledi"
       },
       "fields": {
         "title": "başlık",
@@ -2535,7 +2575,8 @@
         "assignee_user_id": "atanan kişi",
         "assignee_agent": "Bragnan",
         "label_ids": "etiketler",
-        "accepted": "kabul edildi"
+        "accepted": "kabul edildi",
+        "repeat": "tekrarlama"
       }
     },
     "calendar": {
@@ -2556,6 +2597,15 @@
       "in_progress": "Birisi bu görev üzerinde çalışıyor.",
       "done": "Bu görev tamamlandı: hiçbir şeyi engellemiyor.",
       "cancelled": "Bu görevden vazgeçildi."
+    },
+    "repeats": {
+      "never": "Tekrarlanmaz",
+      "daily": "Her gün",
+      "weekdays": "Pazartesiden Cumaya",
+      "weekly": "Her hafta",
+      "biweekly": "İki haftada bir",
+      "monthly": "Her ay",
+      "yearly": "Her yıl"
     }
   },
   "inbox": {
@@ -2618,7 +2668,8 @@
       "apps": {
         "request": "Uygulama veya beceri talebi",
         "request_settled": "Uygulama veya beceri talebiniz",
-        "publication_settled": "Katalog kararı"
+        "publication_settled": "Katalog kararı",
+        "new_version": "Bir uygulama veya becerinin yeni sürümü"
       },
       "app": {
         "notification": "Bir uygulamadan mesaj"
@@ -4685,6 +4736,7 @@
           "embed": "Birinin anısını dizine ekleme",
           "python_runtime": "Uygulamalar için Python'u hazırlama",
           "kit": "Bir bilim seti yükleme",
+          "app_updates": "Kullanılan uygulama ve becerilerin yeni sürümlerini kataloğa sorma",
           "publications": "Kataloğa gönderilen uygulama ve becerilerin kabul edilip edilmediğini sorma",
           "other": "Başka bir şey"
         }
@@ -4945,6 +4997,9 @@
       "intro": "Bu uygulama şunları yapabilecek:",
       "listLabel": "İzinler",
       "nothing": "Kendi araçlarının ötesinde hiçbir şey: ağ yok, depolama yok, sır yok.",
+      "nothingNew": "Kabul ettiğinizden fazlasını istemez.",
+      "changes": "Değişenler",
+      "renamed": "Yayıncısı bu uygulamaya yeni bir tanımlayıcı verdi. Verileriniz, anahtarlarınız ve ayarlarınız onunla kalır.",
       "always": "Bragnan'ımdaki araç kurallarınız <arrow></arrow> İzinler hâlâ geçerlidir ve istediğiniz zaman kaldırabilirsiniz.",
       "install": "Yükle",
       "update": "Güncelle",
@@ -8054,9 +8109,6 @@
       "calendarFixed": "Bir etkinlik, oluşturulduğu takvimde kalır.",
       "allDay": "Tüm gün",
       "startDate": "Başlangıç tarihi",
-      "startTime": "Başlangıç saati",
-      "endDate": "Bitiş tarihi",
-      "endTime": "Bitiş saati",
       "lastDay": "Son gün",
       "series": "Bu etkinlik tekrarlanıyor: değiştirmek her tekrarı değiştirir.",
       "seriesOutlook": "Bu etkinlik tekrarlanıyor: Outlook'ta yalnızca bu tekrar değişir.",
@@ -8075,7 +8127,9 @@
       "delete": "Sil",
       "deleteConfirm": "Bu etkinlik silinsin mi?",
       "deleteSeriesConfirm": "Bu etkinlik ve tüm tekrarları silinsin mi?",
-      "create": "Oluştur"
+      "create": "Oluştur",
+      "starts": "Başlangıç",
+      "ends": "Bitiş"
     },
     "openDayWith": "{day} göster ({count, plural, one {# giriş} other {# giriş}})"
   },
@@ -10912,6 +10966,7 @@
       "agent_research": "Derin araştırma",
       "agent_run": "İstek",
       "agent_import_digest": "Bir içe aktarmayı okuma",
+      "apps_new_versions": "Uygulama ve becerilerin yeni sürümleri aranıyor",
       "agent_import_run": "Başka bir asistandan içe aktarma",
       "apps_publications_check": "Kataloğa ne karar verdiğini sorma",
       "apps_python_runtime": "Uygulamalar için Python hazırlama",

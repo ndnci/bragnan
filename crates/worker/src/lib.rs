@@ -201,6 +201,13 @@ pub async fn run_maintenance_schedule(queue: Queue, shutdown: CancellationToken)
         if let Err(e) = queue.enqueue(publications).await {
             tracing::warn!(error = %e, "could not schedule the check of publications");
         }
+        // The new versions of the apps and skills people use, twice a day.
+        let versions = NewJob::new(DEFAULT_QUEUE, app_jobs::NEW_VERSIONS_KIND, serde_json::json!({}))
+            .idempotency_key(format!("apps.new_versions:{}", now.unix_timestamp() / 43_200))
+            .max_attempts(1);
+        if let Err(e) = queue.enqueue(versions).await {
+            tracing::warn!(error = %e, "could not schedule the look at new versions of apps");
+        }
         // Malware scans of new files, every minute (a no-op without a scanner).
         let scan = NewJob::new(DEFAULT_QUEUE, file_jobs::SCAN_KIND, serde_json::json!({}))
             .idempotency_key(format!("files.scan:{}", now.unix_timestamp() / 60))

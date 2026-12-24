@@ -19,6 +19,7 @@ use common::seed;
 
 const MANIFEST: &str = include_str!("../../../examples/apps/shopping/manifest.json");
 const README: &str = include_str!("../../../examples/apps/shopping/README.md");
+const CHANGELOG: &str = include_str!("../../../examples/apps/shopping/CHANGELOG.md");
 const SCRIPT: &str = include_str!("../../../examples/apps/shopping/app.js");
 const MIGRATION: &str = include_str!("../../../examples/apps/shopping/migrations/0001_items.sql");
 const LICENSE: &str = include_str!("../../../examples/apps/shopping/LICENSE");
@@ -37,6 +38,7 @@ fn files(tests: &str) -> BTreeMap<String, Option<String>> {
     [
         ("manifest.json", MANIFEST),
         ("README.md", README),
+        ("CHANGELOG.md", CHANGELOG),
         ("app.js", SCRIPT),
         ("migrations/0001_items.sql", MIGRATION),
         ("LICENSE", LICENSE),

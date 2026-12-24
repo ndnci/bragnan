@@ -1,6 +1,6 @@
 /** The helpers of a request (ADR-0123): how many work, then what each does, with a stop for each. */
 import { useState } from "react";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet, View } from "react-native";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
 import { unwrap } from "@bragnan/sdk";
@@ -8,6 +8,7 @@ import { useApi } from "@/state";
 import { Button, Note } from "./kit";
 import { Sheet } from "./Sheet";
 import { useTheme } from "./theme";
+import { Text } from "@/ui/Text";
 
 const LIVE = ["running", "queued", "paused", "waiting_user"];
 

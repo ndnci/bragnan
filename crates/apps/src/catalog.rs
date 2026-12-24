@@ -72,6 +72,15 @@ pub struct PackageInfo {
     pub blocked: Option<String>,
 }
 
+impl PackageInfo {
+    /// Whether `new` is this app under another name: it says so, and the same publisher signed both.
+    pub fn replaced_by(&self, new: &PackageInfo) -> bool {
+        new.manifest.replaces.as_ref() == Some(&self.app_id)
+            && self.signer.is_some()
+            && self.signer == new.signer
+    }
+}
+
 #[derive(Debug, Clone, Serialize)]
 pub struct Install {
     pub app_id: String,
@@ -468,6 +477,14 @@ pub async fn install(
     if install_of(&mut tx, &p.app_id).await?.is_some() {
         return Err(conflict("This app is already installed; update it instead."));
     }
+    // The person has it under its former name: that one becomes this one, with its data.
+    if let Some(old) = &p.manifest.replaces
+        && let Some(had) = install_of(&mut tx, old).await?
+        && package(&mut tx, &had.checksum).await?.replaced_by(&p)
+    {
+        tx.commit().await.map_err(db_err)?;
+        return switch_version(db, scope, old, checksum, accepted, data).await;
+    }
     check_names(&mut tx, &p.manifest).await?;
     sqlx::query(
         "INSERT INTO app_installs (tenant_id, user_id, app_id, checksum, granted) VALUES ($1, $2, $3, $4, $5)",
@@ -532,7 +549,11 @@ pub async fn switch_version(
     let old = package(&mut tx, &current.checksum).await?;
     let new = usable(&mut tx, checksum).await?;
     if new.app_id != app_id {
-        return Err(bad("This package is another app."));
+        if !old.replaced_by(&new) {
+            return Err(bad("This package is another app."));
+        }
+        require_accepted(&new.manifest.new_permissions(&old.manifest), accepted)?;
+        return rename(db, tx, scope, &old, &new, data).await;
     }
     require_accepted(&new.manifest.new_permissions(&old.manifest), accepted)?;
     check_names(&mut tx, &new.manifest).await?;
@@ -555,9 +576,104 @@ pub async fn switch_version(
         json!({"from": old.version, "to": new.version}),
     )
     .await?;
+    new_version_taken(&mut tx, app_id).await?;
     migrate(db, &new, data).await?;
     let out = install_of(&mut tx, app_id).await?.ok_or_else(Error::not_found)?;
     tx.commit().await.map_err(db_err)?;
+    Ok(out)
+}
+
+/// They have the version they were told about: that notification has nothing left to say.
+async fn new_version_taken(tx: &mut Tx, app_id: &str) -> Result<(), Error> {
+    bragnan_notify::follow::settled(tx, &format!("apps.new_version:{app_id}")).await
+}
+
+/// Puts `new` in the place of `old`, the same app under its former name: its settings, its secrets
+/// and its data follow. There is no way back to the former name.
+async fn rename(
+    db: &Db,
+    mut tx: Tx,
+    scope: Scope,
+    old: &PackageInfo,
+    new: &PackageInfo,
+    data: Option<&crate::store::AppDb>,
+) -> Result<Install, Error> {
+    let blocked: Option<String> =
+        sqlx::query_scalar("SELECT reason FROM app_blocks WHERE app_id = $1 LIMIT 1")
+            .bind(&old.app_id)
+            .fetch_optional(&mut *tx)
+            .await
+            .map_err(db_err)?;
+    if let Some(reason) = blocked {
+        return Err(Error::new(
+            ErrorKind::Forbidden,
+            format!("This app is blocked: {reason}"),
+        ));
+    }
+    if install_of(&mut tx, &new.app_id).await?.is_some() {
+        return Err(conflict("This app is already installed; update it instead."));
+    }
+    sqlx::query(
+        "INSERT INTO app_installs (tenant_id, user_id, app_id, checksum, granted, enabled, pinned, installed_at)
+         SELECT tenant_id, user_id, $2, $3, $4, enabled, pinned, installed_at FROM app_installs WHERE app_id = $1",
+    )
+    .bind(&old.app_id)
+    .bind(&new.app_id)
+    .bind(&new.checksum)
+    .bind(json!(new.manifest.permission_list()))
+    .execute(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    // Only the secrets this version still asks for: the others leave with the former name.
+    let secrets: Vec<&str> = new
+        .manifest
+        .permissions
+        .secrets
+        .iter()
+        .map(|s| s.name.as_str())
+        .collect();
+    sqlx::query("UPDATE app_secrets SET app_id = $2 WHERE app_id = $1 AND name = ANY($3)")
+        .bind(&old.app_id)
+        .bind(&new.app_id)
+        .bind(&secrets)
+        .execute(&mut *tx)
+        .await
+        .map_err(db_err)?;
+    sqlx::query("DELETE FROM app_installs WHERE app_id = $1")
+        .bind(&old.app_id)
+        .execute(&mut *tx)
+        .await
+        .map_err(db_err)?;
+    check_names(&mut tx, &new.manifest).await?;
+    audit_user(
+        &mut tx,
+        scope,
+        "app.version_changed",
+        &new.app_id,
+        json!({"from": old.version, "to": new.version, "replaces": old.app_id}),
+    )
+    .await?;
+    new_version_taken(&mut tx, &new.app_id).await?;
+    let out = install_of(&mut tx, &new.app_id)
+        .await?
+        .ok_or_else(Error::not_found)?;
+    let internal = |e| Error::new(ErrorKind::Internal, e);
+    let from = data.map(|d| d.of(&old.app_id)).transpose().map_err(internal)?;
+    let moved = match (data, &from) {
+        (Some(d), Some(from)) => d.take(from).map_err(internal)?,
+        _ => false,
+    };
+    let done = async {
+        migrate(db, new, data).await?;
+        tx.commit().await.map_err(db_err)
+    }
+    .await;
+    if let Err(e) = done {
+        if let (true, Some(d), Some(from)) = (moved, data, &from) {
+            from.take(d).map_err(internal)?;
+        }
+        return Err(e);
+    }
     Ok(out)
 }
 
