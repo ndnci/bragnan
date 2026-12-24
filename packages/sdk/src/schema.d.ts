@@ -16201,6 +16201,15 @@ export interface components {
             kind: "main_domain";
         } | {
             /** @enum {string} */
+            kind: "memory";
+            /**
+             * Format: int32
+             * @description In MB; `null` for the limit Bragnan gives by itself.
+             */
+            mb?: number | null;
+            service: components["schemas"]["ServerService"];
+        } | {
+            /** @enum {string} */
             kind: "restart";
         } | {
             /** @enum {string} */
@@ -16282,6 +16291,28 @@ export interface components {
             /** @description `bragnan`, `sandbox` (a program or a browser of the assistant) or `other` (not Bragnan's). */
             of: components["schemas"]["ServerPartOf"];
         };
+        /**
+         * @description A service whose memory can be chosen.
+         * @enum {string}
+         */
+        ServerService: "api" | "worker" | "web" | "voice" | "models" | "antivirus" | "search" | "signal";
+        /** @description What a service may use, and what it could. */
+        ServerServiceMemory: {
+            /** @description The limit differs from what Bragnan gives by itself. */
+            chosen: boolean;
+            /** Format: int32 */
+            default_mb: number;
+            /** @description It is part of this install now; the choice of one that is not counts once it is added. */
+            installed: boolean;
+            /** Format: int32 */
+            least_mb: number;
+            /**
+             * Format: int32
+             * @description Its limit, in MB; `null` when it has none.
+             */
+            mb: number | null;
+            service: components["schemas"]["ServerService"];
+        };
         /** @description What the manager sees of the machine and the install. */
         ServerStatus: {
             /** @description Backups are encrypted, with the vault key inside. */
@@ -16316,6 +16347,8 @@ export interface components {
             /** @description gVisor is on the machine, so the code sandbox can be installed. */
             gvisor: boolean;
             job?: components["schemas"]["ServerJob"] | null;
+            /** @description The memory each service may use. Empty from managers older than this field, which cannot change it. */
+            memory?: components["schemas"]["ServerServiceMemory"][];
             /** Format: int64 */
             memory_available_bytes: number;
             /**

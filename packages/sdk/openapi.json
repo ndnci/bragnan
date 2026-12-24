@@ -50605,6 +50605,34 @@
           },
           {
             "type": "object",
+            "description": "Gives a service another limit of memory, or the one Bragnan gives by itself: `install.sh memory`, which\nwrites one variable and recreates that service alone (ADR-0133).",
+            "required": [
+              "service",
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "memory"
+                ]
+              },
+              "mb": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "format": "int32",
+                "description": "In MB; `null` for the limit Bragnan gives by itself.",
+                "minimum": 0
+              },
+              "service": {
+                "$ref": "#/components/schemas/ServerService"
+              }
+            }
+          },
+          {
+            "type": "object",
             "description": "Stops and starts every service of the install, once what is under way has finished.",
             "required": [
               "kind"
@@ -50859,6 +50887,64 @@
           }
         }
       },
+      "ServerService": {
+        "type": "string",
+        "description": "A service whose memory can be chosen.",
+        "enum": [
+          "api",
+          "worker",
+          "web",
+          "voice",
+          "models",
+          "antivirus",
+          "search",
+          "signal"
+        ]
+      },
+      "ServerServiceMemory": {
+        "type": "object",
+        "description": "What a service may use, and what it could.",
+        "required": [
+          "service",
+          "installed",
+          "mb",
+          "chosen",
+          "default_mb",
+          "least_mb"
+        ],
+        "properties": {
+          "chosen": {
+            "type": "boolean",
+            "description": "The limit differs from what Bragnan gives by itself."
+          },
+          "default_mb": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "installed": {
+            "type": "boolean",
+            "description": "It is part of this install now; the choice of one that is not counts once it is added."
+          },
+          "least_mb": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          },
+          "mb": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "Its limit, in MB; `null` when it has none.",
+            "minimum": 0
+          },
+          "service": {
+            "$ref": "#/components/schemas/ServerService"
+          }
+        }
+      },
       "ServerStatus": {
         "type": "object",
         "description": "What the manager sees of the machine and the install.",
@@ -50932,6 +51018,13 @@
                 "type": "null"
               }
             ]
+          },
+          "memory": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ServerServiceMemory"
+            },
+            "description": "The memory each service may use. Empty from managers older than this field, which cannot change it."
           },
           "memory_available_bytes": {
             "type": "integer",
