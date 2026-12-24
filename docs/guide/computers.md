@@ -89,6 +89,8 @@ allowed it under **This computer → Screen**. It is off at first.
   never read. Bragnan knows them by their names (1Password, Bitwarden, KeePassXC and others): one it does not know, or a password
   written in a note, shows. **Close first what it should not see.** The whole place of such a window is covered, even what is
   in front of it: minimize it if it hides what you want to show.
+- A password manager is recognized by its name. The small panel that an **extension** opens in your browser is not: close it
+  before Bragnan looks.
 - When your screen is **locked**, it sees nothing.
 - While it works, **See what it saw of my screen**, on the request, shows the very picture it got. It is deleted when the
   request ends. The words it read stay in the steps of the request, like those of a file.

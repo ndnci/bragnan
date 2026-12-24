@@ -3,7 +3,7 @@
 //! The words of a window come from the bus that screen readers use (AT-SPI), on both.
 
 use std::future::Future;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
 use ashpd::desktop::screenshot::Screenshot;
@@ -14,7 +14,8 @@ use image::RgbImage;
 use x11rb::connection::Connection as _;
 use x11rb::protocol::randr::ConnectionExt as _;
 use x11rb::protocol::xproto::{
-    Atom, AtomEnum, ConnectionExt as _, ImageFormat, ImageOrder, MapState, Window,
+    Atom, AtomEnum, ConnectionExt as _, GrabMode, GrabStatus, ImageFormat, ImageOrder, MapState, Window,
+    WindowClass,
 };
 use x11rb::rust_connection::RustConnection;
 
@@ -38,6 +39,10 @@ pub async fn look() -> Result<Seen, Failed> {
         return on_wayland().await;
     }
     let mut seen = tokio::task::spawn_blocking(on_x11).await.map_err(system)??;
+    // Locked while the picture was taken: what follows is read behind the lock.
+    if locked().await {
+        return Err(Failed::Locked);
+    }
     let front = seen
         .windows
         .first()
@@ -46,11 +51,15 @@ pub async fn look() -> Result<Seen, Failed> {
     if let Some(title) = front {
         let told = words(Some(&title)).await;
         (seen.things, seen.more) = (told.things, told.more);
+        if locked().await {
+            return Err(Failed::Locked);
+        }
     }
     Ok(seen)
 }
 
-/// Whether the session is locked, as far as the system says it.
+/// Whether the session is locked. Each desktop says it in its own way; a program that only covers the screen says it
+/// to nobody, and is known by what it does.
 async fn locked() -> bool {
     let hint = async {
         let bus = Connection::system().await?;
@@ -63,21 +72,51 @@ async fn locked() -> bool {
         .await?;
         session.get_property::<bool>("LockedHint").await
     };
-    let saver = async {
+    let savers = async {
         let bus = Connection::session().await?;
-        let answer = bus
-            .call_method(
-                Some("org.freedesktop.ScreenSaver"),
-                "/org/freedesktop/ScreenSaver",
-                Some("org.freedesktop.ScreenSaver"),
-                "GetActive",
-                &(),
-            )
-            .await?;
-        answer.body().deserialize::<bool>()
+        // cspell:ignore cinnamon xfce
+        for desktop in ["freedesktop", "gnome", "cinnamon", "mate", "xfce"] {
+            let asks = async {
+                let answer = bus
+                    .call_method(
+                        Some(format!("org.{desktop}.ScreenSaver").as_str()),
+                        format!("/org/{desktop}/ScreenSaver").as_str(),
+                        Some(format!("org.{desktop}.ScreenSaver").as_str()),
+                        "GetActive",
+                        &(),
+                    )
+                    .await?;
+                answer.body().deserialize::<bool>()
+            };
+            // One that is not there answers at once that it is not.
+            if within(asks).await == Some(true) {
+                return Ok(true);
+            }
+        }
+        Ok(false)
     };
-    let (hint, saver) = tokio::join!(within(hint), within(saver));
-    hint == Some(true) || saver == Some(true)
+    let covered = tokio::task::spawn_blocking(|| std::env::var_os("WAYLAND_DISPLAY").is_none() && covered());
+    let savers = tokio::time::timeout(LONG, savers);
+    let (hint, savers, covered) = tokio::join!(within(hint), savers, covered);
+    hint == Some(true)
+        || matches!(savers, Ok(Ok::<bool, zbus::Error>(true)))
+        || covered.is_ok_and(|covered| covered)
+}
+
+/// Whether a window that no desktop manages is over a whole screen and holds the keyboard: what a program that locks
+/// an X11 screen does, whichever it is.
+fn covered() -> bool {
+    let Ok(display) = Display::open() else {
+        return false;
+    };
+    let whole = display.monitors();
+    let over = |w: &Shown| {
+        whole.iter().any(|m| {
+            let (right, bottom) = (m.x + m.width.cast_signed(), m.y + m.height.cast_signed());
+            w.area.holds((m.x, m.y)) && w.area.holds((right - 1, bottom - 1))
+        })
+    };
+    display.loose().iter().any(over) && display.keyboard_held()
 }
 
 async fn within<T>(asks: impl Future<Output = zbus::Result<T>>) -> Option<T> {
@@ -92,6 +131,17 @@ struct Display {
 }
 
 impl Display {
+    fn open() -> Result<Self, Failed> {
+        let (x, screen) = x11rb::connect(None).map_err(system)?;
+        let root = x
+            .setup()
+            .roots
+            .get(screen)
+            .ok_or_else(|| system("no screen"))?
+            .root;
+        Ok(Self { x, root })
+    }
+
     fn atom(&self, name: &str) -> Option<Atom> {
         let reply = self.x.intern_atom(true, name.as_bytes()).ok()?.reply().ok()?;
         (reply.atom != x11rb::NONE).then_some(reply.atom)
@@ -126,6 +176,49 @@ impl Display {
         tree.map(|t| t.children).unwrap_or_default()
     }
 
+    /// The windows that the desktop does not manage, and tells to nobody: menus, hints, panels, what locks the screen.
+    /// One that says nothing of itself says it by the program it belongs to.
+    fn loose(&self) -> Vec<Shown> {
+        let tree = self.x.query_tree(self.root).ok().and_then(|c| c.reply().ok());
+        let all = tree.map(|t| t.children).unwrap_or_default();
+        all.into_iter()
+            .filter(|w| {
+                let state = self.x.get_window_attributes(*w).ok().and_then(|c| c.reply().ok());
+                state.is_some_and(|s| s.override_redirect && s.class == WindowClass::INPUT_OUTPUT)
+            })
+            .filter_map(|w| {
+                let mut shown = self.shown(w)?;
+                let over = self.numbers(w, "WM_TRANSIENT_FOR").first().copied();
+                if shown.app.is_empty()
+                    && let Some(over) = over.and_then(|o| self.shown(o))
+                {
+                    shown.app = over.app;
+                    shown.file = over.file;
+                }
+                Some(shown)
+            })
+            .collect()
+    }
+
+    /// Whether a program keeps the keyboard for itself: another one that asks for it is refused. It is given back at
+    /// once when it is not.
+    fn keyboard_held(&self) -> bool {
+        let asked = self
+            .x
+            .grab_keyboard(
+                false,
+                self.root,
+                x11rb::CURRENT_TIME,
+                GrabMode::ASYNC,
+                GrabMode::ASYNC,
+            )
+            .ok()
+            .and_then(|c| c.reply().ok());
+        self.x.ungrab_keyboard(x11rb::CURRENT_TIME).ok();
+        self.x.flush().ok();
+        asked.is_some_and(|a| a.status != GrabStatus::SUCCESS)
+    }
+
     fn shown(&self, window: Window) -> Option<Shown> {
         let state = self.x.get_window_attributes(window).ok()?.reply().ok()?;
         if state.map_state != MapState::VIEWABLE {
@@ -152,6 +245,11 @@ impl Display {
             .or_else(|| self.text(window, AtomEnum::WM_NAME.into()));
         Some(Shown {
             app: class.trim_matches('\0').replace('\0', " "),
+            file: self
+                .numbers(window, "_NET_WM_PID")
+                .first()
+                .map(|pid| program(&PathBuf::from(format!("/proc/{pid}"))))
+                .unwrap_or_default(),
             title: title.unwrap_or_default(),
             area: Area {
                 x: i32::from(at.dst_x) - edge(0).cast_signed(),
@@ -178,6 +276,24 @@ impl Display {
         all.into_iter().map(|(_, s)| s).collect()
     }
 
+    fn monitors(&self) -> Vec<Area> {
+        let monitors = self
+            .x
+            .randr_get_monitors(self.root, true)
+            .ok()
+            .and_then(|c| c.reply().ok());
+        monitors
+            .iter()
+            .flat_map(|m| &m.monitors)
+            .map(|m| Area {
+                x: i32::from(m.x),
+                y: i32::from(m.y),
+                width: u32::from(m.width),
+                height: u32::from(m.height),
+            })
+            .collect()
+    }
+
     /// The screen that the front window is on: several of them side by side would be too small to read.
     fn screen(&self, front: Option<&Shown>) -> Result<Area, Failed> {
         let whole = self
@@ -192,20 +308,9 @@ impl Display {
             width: u32::from(whole.width),
             height: u32::from(whole.height),
         };
-        let monitors = self
-            .x
-            .randr_get_monitors(self.root, true)
-            .ok()
-            .and_then(|c| c.reply().ok());
-        let areas: Vec<Area> = monitors
-            .iter()
-            .flat_map(|m| &m.monitors)
-            .map(|m| Area {
-                x: i32::from(m.x),
-                y: i32::from(m.y),
-                width: u32::from(m.width),
-                height: u32::from(m.height),
-            })
+        let areas: Vec<Area> = self
+            .monitors()
+            .into_iter()
             // The display gives nothing outside of itself.
             .filter(|a| a.x >= 0 && a.y >= 0 && a.width > 0 && a.height > 0)
             .filter(|a| {
@@ -245,7 +350,9 @@ impl Display {
         let first = setup.image_byte_order == ImageOrder::LSB_FIRST;
         let rgb = image
             .data
-            .chunks_exact(4)
+            .as_chunks::<4>()
+            .0
+            .iter()
             .flat_map(|p| {
                 if first {
                     [p[2], p[1], p[0]]
@@ -259,22 +366,18 @@ impl Display {
 }
 
 fn on_x11() -> Result<Seen, Failed> {
-    let (x, screen) = x11rb::connect(None).map_err(system)?;
-    let root = x
-        .setup()
-        .roots
-        .get(screen)
-        .ok_or_else(|| system("no screen"))?
-        .root;
-    let display = Display { x, root };
+    let display = Display::open()?;
     let windows = display.windows();
+    let mut also = display.loose();
     let area = display.screen(windows.first())?;
     let picture = display.picture(area)?;
+    also.extend(display.windows());
+    also.extend(display.loose());
     Ok(Seen {
         picture,
         area,
         windows,
-        also: display.windows(),
+        also,
         things: Vec::new(),
         more: false,
     })
@@ -300,18 +403,28 @@ async fn on_wayland() -> Result<Seen, Failed> {
     if told.windows.iter().any(Shown::secret) {
         return Err(Failed::Secret);
     }
-    let answer = Screenshot::request()
-        .interactive(false)
-        .send()
-        .await
-        .map_err(system)?
-        .response()
-        .map_err(system)?;
-    let uri = tauri::Url::parse(answer.uri().as_str()).map_err(system)?;
-    let taken = Taken(
-        uri.to_file_path()
-            .map_err(|()| system("the system gave no picture"))?,
-    );
+    // On its own: stopped meanwhile, the system still writes its file, and it is deleted all the same.
+    let taken = tokio::spawn(async {
+        let answer = Screenshot::request()
+            .interactive(false)
+            .send()
+            .await
+            .map_err(system)?
+            .response()
+            .map_err(system)?;
+        let uri = tauri::Url::parse(answer.uri().as_str()).map_err(system)?;
+        let file = uri.to_file_path();
+        file.map(Taken).map_err(|()| system("the system gave no picture"))
+    })
+    .await
+    .map_err(system)??;
+    // The system may have asked the person first, and waited for them.
+    if tokio::task::spawn_blocking(keeper_runs).await.unwrap_or(true) {
+        return Err(Failed::Secret);
+    }
+    if locked().await {
+        return Err(Failed::Locked);
+    }
     let picture = tokio::task::spawn_blocking(move || image::open(&taken.0))
         .await
         .map_err(system)?
@@ -352,10 +465,17 @@ fn keeper_runs() -> bool {
         })
         .any(|p| {
             let name = std::fs::read_to_string(p.path().join("comm")).unwrap_or_default();
-            let program = std::fs::read_link(p.path().join("exe")).unwrap_or_default();
-            let program = program.file_name().unwrap_or_default().to_string_lossy();
-            keeps_passwords(&name) || keeps_passwords(&program)
+            keeps_passwords(&name) || keeps_passwords(&program(&p.path()))
         })
+}
+
+/// The file of a program, from its folder in /proc.
+fn program(folder: &Path) -> String {
+    let file = std::fs::read_link(folder.join("exe")).unwrap_or_default();
+    file.file_name()
+        .unwrap_or_default()
+        .to_string_lossy()
+        .into_owned()
 }
 
 // ── The words of a window ───────────────────────────────────────────────────
@@ -521,6 +641,7 @@ async fn words(title: Option<&str>) -> Told {
             }
             let shown = Shown {
                 app: app.clone(),
+                file: String::new(),
                 title: bus.name(&window).await,
                 area: Area {
                     x: 0,

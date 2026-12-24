@@ -25,7 +25,8 @@ mkdir -p backups
 chmod 700 backups
 
 echo "Dumping database"
-compose_dev exec -T postgres pg_dump -U postgres -d bragnan -Fc --no-owner > "$work/database.dump"
+# Never the pictures of people's screens: they are of the moment only (ADR-0147).
+compose_dev exec -T postgres pg_dump -U postgres -d bragnan -Fc --no-owner --exclude-table-data=computer_sights > "$work/database.dump"
 [ -s "$work/database.dump" ] || die "empty database dump"
 storage="${BRAGNAN_STORAGE_DIR:-./data/objects}"
 if [ -d "$storage" ]; then

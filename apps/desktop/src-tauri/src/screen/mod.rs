@@ -69,6 +69,8 @@ impl Area {
 #[derive(Debug, Clone)]
 struct Shown {
     app: String,
+    /// The file of its program, where the name of the program says something else.
+    file: String,
     title: String,
     area: Area,
 }
@@ -76,7 +78,9 @@ struct Shown {
 #[cfg(any(target_os = "linux", windows))]
 impl Shown {
     fn secret(&self) -> bool {
-        keeps_passwords(&self.app) || keeps_passwords(&self.title)
+        [&self.app, &self.file, &self.title]
+            .into_iter()
+            .any(|n| keeps_passwords(n))
     }
 }
 
@@ -98,7 +102,8 @@ struct Seen {
     area: Area,
     /// Those that show, the front one first.
     windows: Vec<Shown>,
-    /// Areas to cover besides: a window may have moved while the picture was taken.
+    /// Areas to cover besides: a window may have moved while the picture was taken, and some that are not told among
+    /// the windows, as a menu or a panel, may belong to a program that keeps passwords.
     also: Vec<Shown>,
     things: Vec<Thing>,
     more: bool,
@@ -110,8 +115,10 @@ impl Seen {
         let mut covered: Vec<String> = Vec::new();
         for w in self.windows.iter().chain(&self.also).filter(|w| w.secret()) {
             cover(&mut self.picture, self.area, w.area);
-            let name = cut(&w.app);
-            if !covered.contains(&name) {
+            let name = cut(if w.app.is_empty() { &w.title } else { &w.app });
+            // Known by its name first, then by its file for a menu or a panel of it.
+            let known = |c: &String| plain(c).contains(&plain(&name)) || plain(&name).contains(&plain(c));
+            if !covered.iter().any(known) {
                 covered.push(name);
             }
         }
@@ -197,7 +204,8 @@ fn smaller(picture: RgbImage) -> (RgbImage, f64) {
     (small, scale)
 }
 
-/// Words that name a program that keeps passwords or the codes that go with them, wherever they are.
+/// Words that name a program that keeps passwords or the codes that go with them, or the page of a browser that
+/// does, wherever they are.
 // cspell:disable
 const KEEPERS: &[&str] = &[
     "1password",
@@ -225,21 +233,106 @@ const KEEPERS: &[&str] = &[
     "myki",
     "gopass",
     "qtpass",
+    "passwordsafe",
+    "pwsafe",
+    "zohovault",
+    "protonauthenticator",
+    "enteauth",
+    // What Linux keeps of a longer name.
+    "gnomeauthentic",
+    // The page of Chrome and of its relatives, in the languages of Bragnan.
+    "passwordmanager",
+    "gestionnairedemotsdepasse",
+    "gestordecontrasenas",
+    "administradordecontrasenas",
+    "gestoredellepassword",
+    "passwortmanager",
+    "wachtwoordmanager",
+    "wachtwoordbeheer",
+    "gestordepalavraspasse",
+    "gestordesenhas",
+    "gerenciadordesenhas",
+    "losenordshanterar",
+    "adgangskodeadministration",
+    "passordbehandling",
+    "passordadministrering",
+    "salasanojenhallinta",
+    "密码管理",
+    "パスワードマネージャ",
+    "비밀번호관리",
+    "مديركلماتالمرور",
+    "पासवरडमैनेजर",
+    "parolmeneceri",
+    "գաղտնաբառերիկառավարիչ",
+    "პაროლებისმმართველი",
+    "sifreyoneticisi",
+    "менеджерпаролей",
+    "менеджерпаролів",
+    "диспетчерпаролів",
+];
+
+/// How a browser names its own list of passwords, which begins the title of its window: Firefox adds its name after.
+const LISTS: &[&str] = &[
+    "passwords",
+    "savedpasswords",
+    "aboutlogins",
+    "motsdepasse",
+    "contrasenas",
+    "password",
+    "passworter",
+    "wachtwoorden",
+    "palavraspasse",
+    "senhas",
+    "losenord",
+    "adgangskoder",
+    "passord",
+    "salasanat",
+    "密码",
+    "パスワード",
+    "비밀번호",
+    "كلماتالمرور",
+    "पासवरड",
+    "parollar",
+    "գաղտնաբառեր",
+    "პაროლები",
+    "parolalar",
+    "sifreler",
+    "пароли",
+    "паролі",
 ];
 // cspell:enable
 
 /// Whether a program, a window or a page keeps passwords, from its name. One that only speaks of them is covered too:
 /// that costs a look, the other mistake costs a password.
 fn keeps_passwords(name: &str) -> bool {
-    let plain: String = name
-        .chars()
-        .filter(|c| c.is_alphanumeric())
-        .flat_map(char::to_lowercase)
-        .collect();
+    let plain = plain(name);
     KEEPERS.iter().any(|k| plain.contains(k))
-        || plain == "secrets"
-        || plain == "passwords"
-        || plain == "keeper"
+        || ["secrets", "passwords", "keeper", "authenticator"].contains(&plain.as_str())
+        // “Passwords — Mozilla Firefox”: alone before the name of the browser.
+        || name
+            .split(['-', '—', '–'])
+            .next()
+            .is_some_and(|first| LISTS.contains(&self::plain(first).as_str()))
+}
+
+/// The letters and digits of a name, without case nor accents.
+fn plain(name: &str) -> String {
+    name.chars()
+        .flat_map(char::to_lowercase)
+        .filter(|c| c.is_alphanumeric())
+        .map(|c| match c {
+            // cspell:disable-next-line
+            'á' | 'à' | 'â' | 'ä' | 'å' | 'ã' => 'a',
+            'é' | 'è' | 'ê' | 'ë' => 'e',
+            'í' | 'ì' | 'î' | 'ï' | 'ı' => 'i',
+            'ó' | 'ò' | 'ô' | 'ö' | 'õ' => 'o',
+            'ú' | 'ù' | 'û' | 'ü' => 'u',
+            'ç' => 'c',
+            'ñ' => 'n',
+            'ş' => 's',
+            other => other,
+        })
+        .collect()
 }
 
 #[cfg(all(test, any(target_os = "linux", windows)))]
@@ -252,6 +345,7 @@ mod tests {
     fn window(app: &str, title: &str, x: i32, y: i32) -> Shown {
         Shown {
             app: app.into(),
+            file: String::new(),
             title: title.into(),
             area: Area {
                 x,
@@ -337,6 +431,14 @@ mod tests {
     }
 
     #[test]
+    fn a_program_is_known_by_its_file_when_its_name_says_something_else() {
+        let mut w = window("Vault", "Bank", 1000, 0);
+        w.file = "KeePass".into();
+        let given = seen(vec![w]).given().unwrap();
+        assert!(pixel(&given, 25, 25) < 60 && given.windows.is_empty());
+    }
+
+    #[test]
     fn a_program_that_keeps_passwords_is_known_by_its_name() {
         // cspell:ignore keepassxc belmoussaoui
         for name in [
@@ -347,10 +449,32 @@ mod tests {
             "org.gnome.World.Secrets",
             "Passwords",
             "com.belmoussaoui.gnome-authenticator",
+            "gnome-authentic",
+            "authenticator",
+            "Keeper Password Manager",
+            "Password Safe",
+            "Proton Authenticator",
+            "Google Password Manager - Google Chrome",
+            "Gestionnaire de mots de passe de Google - Google Chrome",
+            "Passwords — Mozilla Firefox",
+            "Mots de passe — Mozilla Firefox",
+            "Contraseñas — Mozilla Firefox",
+            "Parolalar — Mozilla Firefox",
         ] {
             assert!(keeps_passwords(name), "{name}");
         }
-        for name in ["firefox", "Bookkeeper 3", "Compass", "secrets of the sea.pdf", ""] {
+        for word in KEEPERS.iter().chain(LISTS) {
+            assert_eq!(plain(word), *word, "never found as it is written");
+        }
+        for name in [
+            "firefox",
+            "Bookkeeper 3",
+            "Compass",
+            "secrets of the sea.pdf",
+            "How to change a password - Google Chrome",
+            "Passwords of the ancients.pdf",
+            "",
+        ] {
             assert!(!keeps_passwords(name), "{name}");
         }
     }

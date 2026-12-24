@@ -68,5 +68,6 @@ x11rb = { version = "0.13.2", features = ["randr"] }
 image = { version = "0.25.10", default-features = false, features = ["jpeg", "png"] }
 
 [target.'cfg(windows)'.dependencies]
+sysinfo = { version = "0.40.5", default-features = false, features = ["system"] }
 uiautomation = { version = "0.26.0", default-features = false, features = ["pattern"] }
 xcap = "0.11.0"

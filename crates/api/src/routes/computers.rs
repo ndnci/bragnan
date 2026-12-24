@@ -432,7 +432,7 @@ pub async fn answer(
     let answer: Answer = serde_json::from_value(answer).map_err(|_| Error::field("outcome", "invalid"))?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
     // One that nobody waits for any more is left aside: there is nothing for the computer to do about it.
-    computers::answer(&mut tx, ctx.session_id, &answer).await?;
+    computers::answer(&mut tx, ctx.scope(), ctx.session_id, answer).await?;
     tx.commit().await.map_err(db_err)?;
     Ok(StatusCode::NO_CONTENT)
 }

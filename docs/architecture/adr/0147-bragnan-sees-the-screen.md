@@ -32,18 +32,26 @@ never stands for one that the computer must ask for.
   and what tells the others where things are without guessing.
 - What is in a password field is never read.
 
-The windows of **password managers are covered** in the picture and left out of the text, before anything leaves. They are
-known by the name of their program or of their window, wrongly rather than not: a page that speaks of Bitwarden is covered
-too. The places of the windows are read before and after the picture, and both are covered: a window may move. Under
-Wayland, no program can know where the windows of others are: while a password manager runs, nothing is seen. A **locked
-screen** shows nothing.
+The windows of **password managers are covered** in the picture and left out of the text, before anything leaves. They
+are known by the name of their program, of its file or of their window, wrongly rather than not: a page that speaks of
+Bitwarden is covered too, and so is the list of passwords of a browser. The menus and panels of these programs, which a
+system does not count among the windows, are covered as well. The places of the windows are read before and after the
+picture, and both are covered: a window may move. Under Wayland, no program can know where the windows of others are:
+while a password manager runs, nothing is seen, and this is looked at again once the portal has answered.
+
+A **locked screen** shows nothing: this is asked before the picture and after it, and once the words are read. On Linux
+the session and the desktops say it; a program that locks an X11 screen by itself (i3lock, slock) says it to nobody, and
+is known by a window that no desktop manages, over a whole screen, while the keyboard is held. On Windows, it is the
+program of the sign-in screen that runs then and not otherwise.
 
 ### What is kept
 
-One picture for each request, the last one, in a table of its own that the logs of the database never hold (`UNLOGGED`).
-A trigger deletes it when the request ends, however it ends; one that waits for its person for more than 20 minutes loses
-it too. The model gets the last picture only: the earlier ones are paid for again at each turn and say little. The journals
-hold that Bragnan looked, never what it saw. The text of a look stays in the steps of the request, as that of a file does.
+One picture for each request, the last one, in a table of its own that the logs of the database never hold (`UNLOGGED`),
+and that the backups leave out. It goes there as it arrives: the answer of the computer is kept without it. A trigger
+deletes it when the request ends, however it ends, and one that arrives later is not kept. When a request waits for its
+person, its picture is given to nobody after 20 minutes, and deleted within the five minutes that follow. The model gets
+the last picture only: the earlier ones are paid for again at each turn and say little. The journals hold that Bragnan
+looked, never what it saw. The text of a look stays in the steps of the request, as that of a file does.
 
 The person sees, from the request, **the same picture the model got**, with what was covered. An API token cannot.
 
@@ -53,7 +61,7 @@ The person sees, from the request, **the same picture the model got**, with what
 |---|---|---|
 | Linux, X11 | the X server | AT-SPI |
 | Linux, Wayland | the portal of the desktop, which asks the person too | AT-SPI, without positions |
-| Windows | Windows Graphics Capture (`xcap`) | UI Automation |
+| Windows | the desktop, by GDI (`xcap`) | UI Automation |
 | macOS | off, with its reason | |
 
 macOS gives this permission to a signed app; it forgets that of an app that is not at each update. It comes with the
@@ -63,6 +71,8 @@ signature (ADR-0143). `bragnan computer`, in a terminal, has no screen to show.
 
 - What is not a password manager and shows a secret is in the picture: a page of a bank, a password written in a note. The
   question says to close first what Bragnan should not see.
+- A password manager that Bragnan does not know shows. So does the small panel that an extension opens in a browser: to
+  the system it is a part of the browser, with nothing that names the extension.
 - The picture goes to the model that answers, at its provider, like a file one gives it.
 - What is on a screen is written by others: a page, a message. It is outside content (ADR-0039), and what the request
   does afterwards asks accordingly.

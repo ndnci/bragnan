@@ -17,7 +17,7 @@ use bragnan_agent::tools::computer::{
 };
 use bragnan_agent::tools::{Registry, ToolCtx, ToolError};
 use bragnan_api::{AppState, router};
-use bragnan_computer::answer::{Answer, Failed, Item, Outcome, Screen, Window};
+use bragnan_computer::answer::{Answer, Done, Failed, Item, Outcome, Screen, Window};
 use bragnan_computer::follow::{Computer, Person};
 use bragnan_computer::link::{self, Ended};
 use bragnan_computer::order::{Order, What};
@@ -227,6 +227,22 @@ impl Lab {
             programs: vec![Allowed { path: shell(), ask }],
             screen: Some(ask),
         }
+    }
+
+    /// A computer that says what it allows and does not listen: the test takes its orders in its place.
+    async fn known(&self) -> Uuid {
+        let session = self.paired("Desk").await.load().unwrap();
+        let says = json!({ "system": "linux", "version": "1.0.0", "rights": self.rights(Ask::Never), "paused": false });
+        let known = self
+            .http
+            .put(format!("{}/api/v1/computer", self.url))
+            .bearer_auth(session.token)
+            .json(&says)
+            .send()
+            .await
+            .unwrap();
+        assert_eq!(known.status(), StatusCode::NO_CONTENT);
+        session.id.unwrap().parse().unwrap()
     }
 
     /// Pairs a computer with a code, as `bragnan computer connect` does.
@@ -553,7 +569,8 @@ async fn a_look_gives_its_picture_to_the_model_and_to_its_person_until_the_reque
     let turn = |content: &str| ChatMessage {
         role: Role::User,
         parts: vec![Part::ToolResult {
-            id: "c".into(),
+            call_id: "c".into(),
+            name: COMPUTER_LOOK.into(),
             content: content.into(),
             is_error: false,
         }],
@@ -610,10 +627,77 @@ async fn a_look_gives_its_picture_to_the_model_and_to_its_person_until_the_reque
     );
 }
 
+/// The orders are in the logs and the backups of the database: a picture never goes through them. Nor does one
+/// that comes after its request ended stay anywhere.
+#[tokio::test]
+async fn a_picture_is_kept_apart_from_the_answer_and_only_while_its_request_works() {
+    let lab = lab().await;
+    let id = lab.known().await;
+    let look = async || {
+        let origin = computers::Origin {
+            run: lab.run,
+            approved: false,
+            outside: false,
+        };
+        let mut tx = lab.db.scoped(lab.me).await.unwrap();
+        let order = computers::give(&mut tx, lab.me, id, &What::Look {}, origin)
+            .await
+            .unwrap();
+        tx.commit().await.unwrap();
+        let taken = computers::take(&lab.db, &lab.envelope, lab.me, id, None)
+            .await
+            .unwrap()
+            .unwrap();
+        let answer = Answer {
+            number: taken.number,
+            outcome: Outcome::Done {
+                result: Done::Screen(Screen {
+                    picture: PICTURE.into(),
+                    width: 10,
+                    height: 10,
+                    ..Screen::default()
+                }),
+            },
+        };
+        let mut tx = lab.db.scoped(lab.me).await.unwrap();
+        assert!(computers::answer(&mut tx, lab.me, id, answer).await.unwrap());
+        tx.commit().await.unwrap();
+        let written: String = sqlx::query_scalar("SELECT answer::text FROM computer_orders WHERE id = $1")
+            .bind(order)
+            .fetch_one(lab.db.system())
+            .await
+            .unwrap();
+        assert!(
+            written.contains("screen") && !written.contains(PICTURE),
+            "{written}"
+        );
+        let mut tx = lab.db.scoped(lab.me).await.unwrap();
+        let line = sights::line(&mut tx, lab.run, order).await.unwrap();
+        computers::close(&mut tx, order, computers::STOPPED)
+            .await
+            .unwrap();
+        tx.commit().await.unwrap();
+        (order, line)
+    };
+    let (order, line) = look().await;
+    assert_eq!(line, Some(format!("Picture {order}")));
+    sqlx::query("UPDATE runs SET status = 'cancelled' WHERE id = $1")
+        .bind(lab.run)
+        .execute(lab.db.system())
+        .await
+        .unwrap();
+    assert_eq!(look().await.1, None);
+    let kept: i64 = sqlx::query_scalar("SELECT count(*) FROM computer_sights")
+        .fetch_one(lab.db.system())
+        .await
+        .unwrap();
+    assert_eq!(kept, 0);
+}
+
 #[tokio::test]
 async fn a_look_is_approved_once_for_its_request() {
     let lab = lab().await;
-    let _there = lab
+    let there = lab
         .serve(lab.paired("Desk").await, &lab.rights(Ask::App), true)
         .await;
     assert!(!lab.settled(false, COMPUTER_LOOK, &json!({})).await);
@@ -630,6 +714,17 @@ async fn a_look_is_approved_once_for_its_request() {
     // It opens nothing else.
     let write = json!({ "action": "write", "path": lab.file("a.txt"), "text": "a" });
     assert!(!lab.settled(false, COMPUTER_CHANGE, &write).await);
+    // Paused and started again, the computer forgot it: it says so once, and the person is asked again.
+    there.computer.stop().unwrap();
+    there.computer.start_again().unwrap();
+    let why = lab.ask_in(lab.ctx("three", true), COMPUTER_LOOK, json!({})).await;
+    assert!(why.unwrap_err().contains("wants an approval"));
+    assert!(!lab.settled(true, COMPUTER_LOOK, &json!({})).await);
+    lab.approve("four", COMPUTER_LOOK).await;
+    lab.ask_in(lab.ctx("four", true), COMPUTER_LOOK, json!({}))
+        .await
+        .unwrap();
+    assert!(lab.settled(true, COMPUTER_LOOK, &json!({})).await);
     // Neither does it hold for another request, nor for ever.
     let start = StartRun {
         text: "And now?".into(),
@@ -721,21 +816,7 @@ async fn a_request_that_is_stopped_ends_what_it_runs_there() {
 #[tokio::test]
 async fn an_order_stopped_when_the_next_is_given_is_let_go() {
     let lab = lab().await;
-    let store = lab.paired("Desk").await;
-    let session = store.load().unwrap();
-    let id: Uuid = session.id.unwrap().parse().unwrap();
-    // It says what it allows, and does not listen: the test takes the orders in its place.
-    let says =
-        json!({ "system": "linux", "version": "1.0.0", "rights": lab.rights(Ask::Never), "paused": false });
-    let known = lab
-        .http
-        .put(format!("{}/api/v1/computer", lab.url))
-        .bearer_auth(session.token)
-        .json(&says)
-        .send()
-        .await
-        .unwrap();
-    assert_eq!(known.status(), StatusCode::NO_CONTENT);
+    let id = lab.known().await;
     let give = async || {
         let origin = computers::Origin {
             run: lab.run,
@@ -773,7 +854,7 @@ async fn an_order_stopped_when_the_next_is_given_is_let_go() {
         outcome: Outcome::Declined,
     };
     let mut tx = lab.db.scoped(lab.me).await.unwrap();
-    assert!(computers::answer(&mut tx, id, &answer).await.unwrap());
+    assert!(computers::answer(&mut tx, lab.me, id, answer).await.unwrap());
     tx.commit().await.unwrap();
     let third = give().await;
     let taken = take(Some(second)).await.unwrap();

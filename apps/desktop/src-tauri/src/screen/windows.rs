@@ -4,6 +4,7 @@
 use std::time::{Duration, Instant};
 
 use bragnan_computer::answer::Failed;
+use sysinfo::{Pid, ProcessRefreshKind, ProcessesToUpdate, System};
 use uiautomation::patterns::{UITextPattern, UIValuePattern};
 use uiautomation::types::{ControlType, Handle};
 use uiautomation::{UIAutomation, UIElement, UITreeWalker};
@@ -18,8 +19,71 @@ fn system(e: impl std::fmt::Display) -> Failed {
     Failed::System { said: e.to_string() }
 }
 
+/// The programs that run, by their file: what a window calls its program may be another name, or be translated.
+struct Programs(System);
+
+impl Programs {
+    fn now() -> Self {
+        let mut all = System::new();
+        all.refresh_processes_specifics(ProcessesToUpdate::All, true, ProcessRefreshKind::nothing());
+        Self(all)
+    }
+
+    fn file(&self, pid: u32) -> String {
+        let program = self.0.process(Pid::from_u32(pid));
+        program
+            .map(|p| p.name().to_string_lossy().into_owned())
+            .unwrap_or_default()
+    }
+
+    /// While a session is locked, Windows shows its sign-in screen on a desktop that no window tells of: the program
+    /// that draws it runs then, and not otherwise.
+    fn locked(&self) -> bool {
+        let own = sysinfo::get_current_pid().ok().and_then(|p| self.0.process(p));
+        let own = own.and_then(sysinfo::Process::session_id);
+        self.0.processes().values().any(|p| {
+            // cspell:ignore logonui
+            p.name().eq_ignore_ascii_case("logonui.exe")
+                && (own.is_none() || p.session_id().is_none() || p.session_id() == own)
+        })
+    }
+}
+
+/// Everything that is over the desktop, menus and panels without a title included: only to cover what belongs to a
+/// program that keeps passwords.
+fn everything(programs: &Programs) -> uiautomation::Result<Vec<Shown>> {
+    let automation = UIAutomation::new()?;
+    let walker = automation.get_raw_view_walker()?;
+    let began = Instant::now();
+    let mut all = Vec::new();
+    let mut next = walker.get_first_child(&automation.get_root_element()?).ok();
+    while let Some(w) = next.filter(|_| began.elapsed() < LONG) {
+        if let Ok(area) = w.get_bounding_rectangle()
+            && let (Ok(width), Ok(height)) = (area.get_width().try_into(), area.get_height().try_into())
+        {
+            let file = w
+                .get_process_id()
+                .map(|pid| programs.file(pid))
+                .unwrap_or_default();
+            all.push(Shown {
+                app: file.clone(),
+                file,
+                title: w.get_name().unwrap_or_default(),
+                area: Area {
+                    x: area.get_left(),
+                    y: area.get_top(),
+                    width,
+                    height,
+                },
+            });
+        }
+        next = walker.get_next_sibling(&w).ok();
+    }
+    Ok(all)
+}
+
 /// Those that show, the front one first, with the front one itself.
-fn windows() -> Result<(Vec<Shown>, Option<xcap::Window>), Failed> {
+fn windows(programs: &Programs) -> Result<(Vec<Shown>, Option<xcap::Window>), Failed> {
     let mut all: Vec<(i32, Shown, xcap::Window)> = Vec::new();
     for w in xcap::Window::all().map_err(system)? {
         if w.is_minimized().unwrap_or(false) {
@@ -32,7 +96,17 @@ fn windows() -> Result<(Vec<Shown>, Option<xcap::Window>), Failed> {
             continue;
         };
         let area = Area { x, y, width, height };
-        all.push((w.z().unwrap_or(0), Shown { app, title, area }, w));
+        let file = w.pid().map(|pid| programs.file(pid)).unwrap_or_default();
+        all.push((
+            w.z().unwrap_or(0),
+            Shown {
+                app,
+                file,
+                title,
+                area,
+            },
+            w,
+        ));
     }
     all.sort_by_key(|(z, _, _)| std::cmp::Reverse(*z));
     // Parts of the system that are always above everything are not what the person works in.
@@ -48,17 +122,16 @@ fn windows() -> Result<(Vec<Shown>, Option<xcap::Window>), Failed> {
     Ok((all.into_iter().map(|(_, s, _)| s).collect(), first))
 }
 
-fn locked(windows: &[Shown]) -> bool {
-    windows.iter().any(|w| {
-        let app = w.app.to_lowercase();
-        // cspell:ignore lockapp logonui
-        ["lockapp", "logonui"].iter().any(|l| app.contains(l))
-    })
+fn locked(programs: &Programs, windows: &[Shown]) -> bool {
+    // cspell:ignore lockapp
+    let curtain = |w: &Shown| w.file.eq_ignore_ascii_case("lockapp.exe");
+    programs.locked() || windows.iter().any(curtain)
 }
 
 pub fn look() -> Result<Seen, Failed> {
-    let (before, front) = windows()?;
-    if locked(&before) {
+    let programs = Programs::now();
+    let (before, front) = windows(&programs)?;
+    if locked(&programs, &before) {
         return Err(Failed::Locked);
     }
     let monitor = match &front {
@@ -66,6 +139,7 @@ pub fn look() -> Result<Seen, Failed> {
         None => xcap::Monitor::from_point(0, 0),
     }
     .map_err(system)?;
+    let mut also = everything(&programs).map_err(system)?;
     let picture = monitor.capture_image().map_err(system)?;
     let area = Area {
         x: monitor.x().map_err(system)?,
@@ -73,11 +147,18 @@ pub fn look() -> Result<Seen, Failed> {
         width: picture.width(),
         height: picture.height(),
     };
-    let (also, _) = windows()?;
+    let programs = Programs::now();
+    let (after, _) = windows(&programs)?;
+    also.extend(after);
+    also.extend(everything(&programs).map_err(system)?);
     let (things, more) = match front.as_ref().and_then(|w| w.id().ok()) {
         Some(id) if !before.first().is_some_and(Shown::secret) => things(id).unwrap_or_default(),
         _ => Default::default(),
     };
+    // Locked meanwhile: what was read may be behind the lock.
+    if locked(&Programs::now(), &also) {
+        return Err(Failed::Locked);
+    }
     Ok(Seen {
         picture: image::DynamicImage::ImageRgba8(picture).to_rgb8(),
         area,

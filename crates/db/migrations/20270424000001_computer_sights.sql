@@ -3,7 +3,7 @@
 -- Unlogged: nothing of it goes to the logs of the database, and losing it in a crash only means looking again.
 CREATE UNLOGGED TABLE computer_sights (
     run_id      uuid PRIMARY KEY REFERENCES runs(id) ON DELETE CASCADE,
-    -- Of this picture: the words the model was given name it.
+    -- Of the order it answers: the words the model was given name it.
     id          uuid NOT NULL,
     tenant_id   uuid NOT NULL REFERENCES tenants(id) ON DELETE CASCADE,
     user_id     uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,

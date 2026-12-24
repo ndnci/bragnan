@@ -6,7 +6,6 @@ use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
 use bragnan_computer::answer::Screen;
 use bragnan_core::error::Error;
-use bragnan_core::ids::new_id;
 use bragnan_db::{Db, Scope, Tx, db_err, sqlx};
 use bragnan_providers::{ChatMessage, Part, Role};
 use time::OffsetDateTime;
@@ -16,7 +15,8 @@ use uuid::Uuid;
 const LARGEST: usize = 3_000_000;
 /// The longest side a computer gives.
 const LONGEST_SIDE: u32 = 4096;
-/// A request may wait for its person for days: what it saw is looked at again rather than kept.
+/// A request may wait for its person for days: what it saw is looked at again rather than kept. Not given to anyone
+/// after this, and deleted within the five minutes that follow.
 const KEPT_MINUTES: i32 = 20;
 
 /// How the words of a look begin: they name the picture that goes with them.
@@ -31,18 +31,29 @@ fn read(screen: &Screen) -> Option<Vec<u8>> {
     (sound && bytes.len() <= LARGEST).then_some(bytes)
 }
 
-/// Keeps what a computer showed, in place of what it showed before. Gives the line that names it to the model.
+/// Keeps what a computer showed for this order, in place of what it showed before. Only while its request works: the
+/// request cannot end between the two, and what deletes the picture when it ends would otherwise come too early.
 pub async fn keep(
     tx: &mut Tx,
     scope: Scope,
     run: Uuid,
+    order: Uuid,
     computer: Uuid,
     screen: &Screen,
-) -> Result<Option<String>, Error> {
+) -> Result<(), Error> {
     let Some(picture) = read(screen) else {
-        return Ok(None);
+        return Ok(());
     };
-    let id = new_id();
+    let works: Option<i32> = sqlx::query_scalar(
+        "SELECT 1 FROM runs WHERE id = $1 AND status NOT IN ('succeeded', 'failed', 'cancelled') FOR SHARE",
+    )
+    .bind(run)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    if works.is_none() {
+        return Ok(());
+    }
     sqlx::query(
         "INSERT INTO computer_sights (run_id, id, tenant_id, user_id, computer_id, picture, width, height)
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
@@ -50,7 +61,7 @@ pub async fn keep(
                                             seen_at = now()",
     )
     .bind(run)
-    .bind(id)
+    .bind(order)
     .bind(scope.tenant_id)
     .bind(scope.user_id)
     .bind(computer)
@@ -60,7 +71,19 @@ pub async fn keep(
     .execute(&mut **tx)
     .await
     .map_err(db_err)?;
-    Ok(Some(format!("{NAMED}{id}")))
+    Ok(())
+}
+
+/// The line that names the picture of an order to the model, when it was kept.
+pub async fn line(tx: &mut Tx, run: Uuid, order: Uuid) -> Result<Option<String>, Error> {
+    let kept: bool =
+        sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM computer_sights WHERE run_id = $1 AND id = $2)")
+            .bind(run)
+            .bind(order)
+            .fetch_one(&mut **tx)
+            .await
+            .map_err(db_err)?;
+    Ok(kept.then(|| format!("{NAMED}{order}")))
 }
 
 /// What a person sees of it.
@@ -153,6 +176,8 @@ pub async fn sweep(db: &Db) -> Result<u64, Error> {
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]
 mod tests {
+    use bragnan_core::ids::new_id;
+
     use super::*;
 
     fn result(content: String) -> ChatMessage {
