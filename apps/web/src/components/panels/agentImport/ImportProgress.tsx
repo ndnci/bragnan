@@ -73,7 +73,6 @@ export function ImportProgress({
           orientation="vertical"
           size="sm"
           iconSize={34}
-          color={failed ? "red" : undefined}
           allowNextStepsSelect={false}
           classNames={{ step: "cursor-default" }}
         >

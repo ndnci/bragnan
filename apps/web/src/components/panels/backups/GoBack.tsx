@@ -163,19 +163,20 @@ export function GoingBack({
           orientation="vertical"
           size="sm"
           iconSize={34}
-          color={failed ? "red" : undefined}
           allowNextStepsSelect={false}
-          classNames={{ step: "cursor-default" }}
+          classNames={{ step: "cursor-default", stepLabel: "flex min-h-[34px] items-center" }}
         >
           <Stepper.Step
             label={t("saving")}
             loading={running && at === 0}
+            color={failed && at === 0 ? "red" : undefined}
             icon={mark(0, IconDeviceFloppy)}
             allowStepSelect={false}
           />
           <Stepper.Step
             label={t("running")}
             loading={running && at === 1}
+            color={failed && at === 1 ? "red" : undefined}
             icon={mark(1, IconRestore)}
             allowStepSelect={false}
           />

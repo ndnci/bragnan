@@ -81,7 +81,7 @@ export function UndoneImport({
           size="sm"
           iconSize={34}
           allowNextStepsSelect={false}
-          classNames={{ step: "cursor-default" }}
+          classNames={{ step: "cursor-default", stepLabel: "flex min-h-[34px] items-center" }}
         >
           <Stepper.Step
             label={t("undo.steps.backup")}
