@@ -3625,7 +3625,6 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Uploads a file as the raw request body (at most `BRAGNAN_MAX_UPLOAD_MB`). */
         post: operations["uploadFile"];
         delete?: never;
         options?: never;
@@ -10957,6 +10956,23 @@ export interface components {
             reason: string;
             signer?: string | null;
         };
+        /** @description Something that is full, or that waits for a place. */
+        Blocked: {
+            /**
+             * @description `sandbox_programs`, `sandbox_workshops`, `requests_at_once`, `worker_full`, `server_strained`,
+             *     `storage_quota`, `file_size` or `service_unreachable`.
+             */
+            kind: string;
+            /** Format: int32 */
+            limit?: number | null;
+            /**
+             * Format: int32
+             * @description What this server could take, when that is known.
+             */
+            recommended?: number | null;
+            /** Format: int32 */
+            used?: number | null;
+        };
         BootstrapRequest: {
             /** @description The whole name, from a client that does not know the two others: its first word is the first name. */
             display_name?: string | null;
@@ -15570,6 +15586,7 @@ export interface components {
             listed: boolean;
         };
         Problem: {
+            blocked?: components["schemas"]["Blocked"] | null;
             /** @description Stable machine-readable code (e.g. `validation_failed`). Clients translate it. */
             code: string;
             fields?: components["schemas"]["ProblemField"][];
@@ -16618,6 +16635,7 @@ export interface components {
             tokens_in: number;
             /** Format: int64 */
             tokens_out: number;
+            waits?: components["schemas"]["Blocked"] | null;
             /**
              * Format: int64
              * @description Minutes it worked so far, pauses and waits not counted.

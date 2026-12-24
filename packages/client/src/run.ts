@@ -3,6 +3,7 @@
  * events the web app follows): the streamed answer, the actions taken and the approvals asked.
  */
 import type { Shown } from "./asked";
+import { blockedOf, type Blocked } from "./blocks";
 import type { PlanStep } from "./stages";
 
 export type RunPhase =
@@ -20,6 +21,10 @@ export interface RunStep {
   summary: string | null;
   /** What it created or changed: `task`, `api`… with its id. */
   subject?: { kind: string; id: string } | null;
+  /** What it waits for while it runs, or what was full when it failed (ADR-0142). */
+  blocked?: Blocked | null;
+  /** Since when it waits. */
+  since?: string | null;
 }
 
 export interface Approval {
@@ -228,6 +233,8 @@ export function applyEvent(v: RunView, event: string, data: string): RunView {
                 status: str(p.status) ?? s.status,
                 summary: str(p.summary) ?? s.summary,
                 ...(kind && of ? { subject: { kind, id: of } } : {}),
+                blocked: blockedOf(p.blocked),
+                since: str(p.since) ?? null,
               }
             : s,
         ),

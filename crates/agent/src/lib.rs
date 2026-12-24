@@ -83,4 +83,8 @@ pub mod workshops;
 
 /// Queue and job kind used to execute runs.
 pub const RUN_QUEUE: &str = "agent";
+/// Requests and what the agent does aside, at the same time: they mostly wait for models and sites.
+pub const RUN_PLACES: usize = 12;
+/// How many of them one person takes at most: their long researches never hold up the others.
+pub const RUN_PLACES_PER_PERSON: i64 = 4;
 pub const RUN_JOB_KIND: &str = "agent.run";

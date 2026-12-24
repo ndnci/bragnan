@@ -1789,6 +1789,7 @@
     },
     "say": {
       "queued": "Mesajınızı okuyorum.",
+      "held": "Bir yer bekliyorum.",
       "doing": "{what}…",
       "answering": "Cevabı yazıyorum.",
       "done": "{count, plural, one {Bir eylemde tamamlandı.} other {# eylemde tamamlandı.}}",
@@ -1855,6 +1856,42 @@
       "over": "Bu istek bitti.",
       "researchNotAllowed": "Rolünüz derin araştırma içermiyor."
     }
+  },
+  "blocks": {
+    "kinds": {
+      "sandbox_programs": "{limit, plural, =0 {Program çalıştırmak için boş yer yok.} one {Program çalıştırmak için tek yer dolu.} other {Program çalıştırmak için # yerin tamamı dolu.}}",
+      "sandbox_workshops": "{limit, plural, =0 {Şu anda başka bir atölye açılamaz.} one {Açılabilecek tek atölye kullanımda.} other {Açılabilecek # atölyenin tamamı kullanımda.}}",
+      "requests_at_once": "{limit, plural, =0 {Şu anda yapabileceğiniz kadar çok isteğiniz devam ediyor.} one {Aynı anda yalnızca bir isteğiniz devam edebilir.} other {Devam eden {used} isteğiniz var ve aynı anda en fazla # istek olabilir.}}",
+      "worker_full": "Sunucu aynı anda üstesinden gelebileceği kadar istek üzerinde zaten çalışıyor.",
+      "server_strained": "Sunucunun şu anda yapabileceğinden daha fazla işi var: her şey daha yavaş.",
+      "storage_quota": "Depolama alanınız dolu.",
+      "file_size": "{limit, plural, =0 {Bu dosya, bu Bragnan'ın kabul ettiğinden daha büyük.} other {Bu dosya, bu Bragnan'ın kabul ettiği en fazla # MB'den daha büyük.}}",
+      "service_unreachable": "Bunun için gereken bir sunucu bölümü yanıt vermiyor."
+    },
+    "names": {
+      "sandbox_programs": "Program çalıştırma yerleri",
+      "sandbox_workshops": "Açık atölyeler",
+      "requests_at_once": "Bir kişi için devam eden istekler",
+      "worker_full": "Sunucuda devam eden istekler",
+      "server_strained": "Sunucunun yükü",
+      "storage_quota": "Bir kişinin depolama alanı",
+      "file_size": "Bir dosyanın boyutu",
+      "service_unreachable": "Sunucunun bölümleri"
+    },
+    "buttons": {
+      "sandbox_workshops": "Atölyeyi gör",
+      "requests_at_once": "İsteklerimi gör",
+      "worker_full": "Sunucunun ne yaptığını gör",
+      "server_strained": "Sunucunun ne yaptığını gör",
+      "storage_quota": "Dosyalar’ı aç",
+      "service_unreachable": "Sağlık’ı aç"
+    },
+    "wait": "Mümkün olduğunda kendi kendine devam eder.",
+    "waited": "Bekleme süresi: {time}",
+    "raise": "Sınırı değiştir",
+    "room": "{count, plural, one {Bu sunucu aynı anda # tane alabilir.} other {Bu sunucu aynı anda en fazla # tane alabilir.}}",
+    "noRoom": "Bu sunucuda daha fazlası için yer yok: yalnızca daha büyük bir sunucu buna izin verir.",
+    "ask": "Bu Bragnan'ı yöneten kişiler daha fazlasına izin verebilir."
   },
   "cards": {
     "title": "İstekler",
@@ -2755,6 +2792,7 @@
         "strain": "Sunucu zorlanıyor",
         "sandbox_off": "Kod korumalı alanı kapalı",
         "sandbox_limits": "Kod kum havuzunun sınırları",
+        "limit_reached": "Sık ulaşılan sınır",
         "update": "Bragnan Güncellemesi",
         "slow_request": "Yavaş istek",
         "feature_request": "Özellik talebi",
@@ -4747,6 +4785,13 @@
           "publications": "Kataloğa gönderilen uygulama ve becerilerin kabul edilip edilmediğini sorma",
           "other": "Başka bir şey"
         }
+      },
+      "limits": {
+        "title": "Sıkça ulaşılan sınırlar",
+        "ok": "Son yedi günde hiçbiri: kimse bir yer için beklemek zorunda kalmadı.",
+        "warning": "{count, plural, one {Son yedi günde insanlar bu sınır nedeniyle sık sık bekledi.} other {Son yedi günde insanlar bu sınırlar nedeniyle sık sık bekledi.}}",
+        "unknown": "Bragnan bunu kontrol edemedi. Tamam olarak sayılmaz.",
+        "item": "{what}: {since} tarihinden beri sınıra {times, plural, one {# kez} other {# kez}} ulaşıldı."
       },
       "web_search": {
         "title": "Web arama",

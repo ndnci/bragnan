@@ -1789,6 +1789,7 @@
     },
     "say": {
       "queued": "Ik lees je bericht.",
+      "held": "Ik wacht op een plek.",
       "doing": "{what}…",
       "answering": "Ik schrijf het antwoord.",
       "done": "{count, plural, one {Gedaan in één actie.} other {Gedaan in # acties.}}",
@@ -1855,6 +1856,42 @@
       "over": "Dit verzoek is afgelopen.",
       "researchNotAllowed": "Jouw rol omvat geen diepgaand onderzoek."
     }
+  },
+  "blocks": {
+    "kinds": {
+      "sandbox_programs": "{limit, plural, =0 {Er is geen plek vrij om een programma uit te voeren.} =2 {Beide plekken om een programma uit te voeren zijn bezet.} one {De enige plek om een programma uit te voeren is bezet.} other {Alle # plekken om een programma uit te voeren zijn bezet.}}",
+      "sandbox_workshops": "{limit, plural, =0 {Er kan nu geen andere werkplaats geopend worden.} =2 {Beide werkplaatsen die geopend kunnen worden, zijn in gebruik.} one {De enige werkplaats die geopend kan worden, is in gebruik.} other {Alle # werkplaatsen die geopend kunnen worden, zijn in gebruik.}}",
+      "requests_at_once": "{limit, plural, =0 {Je hebt al zoveel verzoeken in behandeling als je kunt.} one {Je kunt maar één verzoek tegelijk in behandeling hebben.} other {Je hebt {used} verzoeken in behandeling, en # is het maximum tegelijk.}}",
+      "worker_full": "De server werkt al aan zoveel verzoeken als hij tegelijk aankan.",
+      "server_strained": "De server heeft nu meer werk dan hij aankan: alles is trager.",
+      "storage_quota": "Je opslagruimte is vol.",
+      "file_size": "{limit, plural, =0 {Dit bestand is groter dan deze Bragnan accepteert.} other {Dit bestand is groter dan # MB, het maximum dat deze Bragnan accepteert.}}",
+      "service_unreachable": "Een deel van de server dat hiervoor nodig is, reageert niet."
+    },
+    "names": {
+      "sandbox_programs": "Plekken om programma’s uit te voeren",
+      "sandbox_workshops": "Open werkplaatsen",
+      "requests_at_once": "Verzoeken in behandeling voor één persoon",
+      "worker_full": "Verzoeken in behandeling op de server",
+      "server_strained": "Belasting van de server",
+      "storage_quota": "Opslag van één persoon",
+      "file_size": "Grootte van een bestand",
+      "service_unreachable": "Delen van de server"
+    },
+    "buttons": {
+      "sandbox_workshops": "Bekijk de werkplaats",
+      "requests_at_once": "Bekijk mijn verzoeken",
+      "worker_full": "Bekijk wat de server doet",
+      "server_strained": "Bekijk wat de server doet",
+      "storage_quota": "Open Bestanden",
+      "service_unreachable": "Open Gezondheid"
+    },
+    "wait": "Het gaat vanzelf verder zodra het kan.",
+    "waited": "Wachttijd: {time}",
+    "raise": "Wijzig de limiet",
+    "room": "{count, plural, one {Deze server kan # tegelijk aan.} other {Deze server kan tot # tegelijk aan.}}",
+    "noRoom": "Deze server heeft geen ruimte voor meer: daar is een grotere voor nodig.",
+    "ask": "De mensen die deze Bragnan beheren, kunnen meer toestaan."
   },
   "cards": {
     "title": "Verzoeken",
@@ -2755,6 +2792,7 @@
         "strain": "De server heeft het zwaar",
         "sandbox_off": "De code sandbox is uitgeschakeld",
         "sandbox_limits": "Limieten van de code-sandbox",
+        "limit_reached": "Vaak bereikte limiet",
         "update": "Update van Bragnan",
         "slow_request": "Langzame aanvraag",
         "feature_request": "Gevraagde functie",
@@ -4747,6 +4785,13 @@
           "publications": "De catalogus vragen of de apps en vaardigheden die ernaartoe zijn gestuurd, zijn geaccepteerd",
           "other": "Iets anders"
         }
+      },
+      "limits": {
+        "title": "Vaak bereikte limieten",
+        "ok": "Geen in de afgelopen zeven dagen: niemand hoefde te wachten op een plek.",
+        "warning": "{count, plural, one {Mensen hebben vaak gewacht vanwege deze limiet in de afgelopen zeven dagen.} other {Mensen hebben vaak gewacht vanwege deze limieten in de afgelopen zeven dagen.}}",
+        "unknown": "Bragnan kon dit niet controleren. Het wordt niet als OK geteld.",
+        "item": "{what}: limiet {times, plural, one {# keer} other {# keer}} bereikt sinds {since}."
       },
       "web_search": {
         "title": "Web zoeken",

@@ -1789,6 +1789,7 @@
     },
     "say": {
       "queued": "我正在读取您的消息。",
+      "held": "我在等空位。",
       "doing": "{what}…",
       "answering": "我正在撰写回答。",
       "done": "{count, plural, one {一个动作完成。} other {#个动作完成。}}",
@@ -1855,6 +1856,42 @@
       "over": "此请求已结束。",
       "researchNotAllowed": "您的角色不包括深度研究。"
     }
+  },
+  "blocks": {
+    "kinds": {
+      "sandbox_programs": "{limit, plural, =0 {没有空位可以运行程序。} other {可以运行程序的 # 个位置都已被占用。}}",
+      "sandbox_workshops": "{limit, plural, =0 {现在没有其他工坊可以开放。} one {唯一可以开放的工坊正在使用中。} other {所有 # 个可以开放的工坊都正在使用中。}}",
+      "requests_at_once": "{limit, plural, =0 {您正在进行的请求已达上限。} other {您有 {used} 个请求正在进行，同时最多 # 个。}}",
+      "worker_full": "服务器已经在同时处理尽可能多的请求了。",
+      "server_strained": "服务器当前的工作量超过了它的处理能力：一切都会变慢。",
+      "storage_quota": "您的存储空间已满。",
+      "file_size": "{limit, plural, =0 {这个文件超过了此 Bragnan 可接受的大小。} other {这个文件超过了 # MB，这是此 Bragnan 可接受的最大大小。}}",
+      "service_unreachable": "服务器中此操作所需的部分没有响应。"
+    },
+    "names": {
+      "sandbox_programs": "运行程序的位置",
+      "sandbox_workshops": "打开的工坊",
+      "requests_at_once": "每人正在进行的请求",
+      "worker_full": "服务器正在进行的请求",
+      "server_strained": "服务器负载",
+      "storage_quota": "单人的存储空间",
+      "file_size": "文件大小",
+      "service_unreachable": "服务器的各部分"
+    },
+    "buttons": {
+      "sandbox_workshops": "查看工坊",
+      "requests_at_once": "查看我的请求",
+      "worker_full": "查看服务器正在做什么",
+      "server_strained": "查看服务器正在做什么",
+      "storage_quota": "打开“文件”",
+      "service_unreachable": "打开“健康”"
+    },
+    "wait": "一有可能就会自动继续。",
+    "waited": "等待时间：{time}",
+    "raise": "更改限制",
+    "room": "{count, plural, one {此服务器可以同时处理 # 个。} other {此服务器最多可以同时处理 # 个。}}",
+    "noRoom": "此服务器没有余地再多：需要更大的服务器。",
+    "ask": "管理此 Bragnan 的人员可以放宽限制。"
   },
   "cards": {
     "title": "请求",
@@ -2755,6 +2792,7 @@
         "strain": "服务器负载过高",
         "sandbox_off": "代码沙箱已关闭",
         "sandbox_limits": "代码沙箱的限制",
+        "limit_reached": "经常达到的限制",
         "update": "Bragnan 的更新",
         "slow_request": "慢请求",
         "feature_request": "功能请求",
@@ -4747,6 +4785,13 @@
           "publications": "询问目录发送给它的应用和技能是否被接受",
           "other": "其他"
         }
+      },
+      "limits": {
+        "title": "经常达到的限制",
+        "ok": "过去七天内没有：没有人需要等待位置。",
+        "warning": "{count, plural, one {过去七天内，人们经常因为这个限制而等待。} other {过去七天内，人们经常因为这些限制而等待。}}",
+        "unknown": "Bragnan 无法检查此项。不计为正常。",
+        "item": "{what}：自 {since} 以来已 {times, plural, one {# 次} other {# 次}} 达到上限。"
       },
       "web_search": {
         "title": "网络搜索",

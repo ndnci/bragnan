@@ -83,6 +83,7 @@ pub async fn instance(state: &AppState) -> Vec<Check> {
         memory(),
         host(state).await,
         given_up(state).await,
+        limits(state).await,
         https(state),
         vault_keys(state).await,
         admins_sign_in(state).await,
@@ -490,6 +491,36 @@ async fn given_up(state: &AppState) -> Check {
                 ID,
                 Category::Recommended,
                 Status::Warning,
+                json!({ "count": items.len(), "items": items }),
+            )
+        }
+        Err(_) => check(ID, Category::Recommended, Status::Unknown, json!({})),
+    }
+}
+
+/// What was often full in the last week (ADR-0142).
+async fn limits(state: &AppState) -> Check {
+    const ID: &str = "limits";
+    match bragnan_notify::blocks::lately(&state.db).await {
+        Ok(met) => {
+            let often = i32::try_from(bragnan_core::blocks::often()).unwrap_or(i32::MAX);
+            let items: Vec<Value> = met
+                .iter()
+                .filter(|m| m.times >= often)
+                .map(|m| {
+                    json!({ "kind": m.kind, "times": m.times, "limit": m.at_limit,
+                            "recommended": m.recommended, "since": m.since.unix_timestamp() })
+                })
+                .collect();
+            let status = if items.is_empty() {
+                Status::Ok
+            } else {
+                Status::Warning
+            };
+            check(
+                ID,
+                Category::Recommended,
+                status,
                 json!({ "count": items.len(), "items": items }),
             )
         }

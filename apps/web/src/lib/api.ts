@@ -403,8 +403,9 @@ export function useResumeRun() {
 }
 
 /** A request as the server has it now: what it spent, and what it was given (ADR-0098). */
-export function useRunLimits(id: string, live: boolean) {
+export function useRunLimits(id: string, live: boolean, enabled = true) {
   return useQuery({
+    enabled,
     queryKey: ["runs", "limits", id],
     staleTime: 0,
     refetchInterval: live ? 15_000 : false,

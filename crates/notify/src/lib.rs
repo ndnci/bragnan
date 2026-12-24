@@ -6,6 +6,7 @@
 //! the inbox fold a burst of the same kind into one line.
 
 pub mod birthdays;
+pub mod blocks;
 pub mod deliver;
 pub mod desktop;
 pub mod email;

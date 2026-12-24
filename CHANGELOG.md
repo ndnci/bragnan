@@ -78,6 +78,13 @@ its Conventional Commits.
   understood, and remembers it once you agree. Then it offers what to begin with.
 - **Your own card** in **Memory → People**, first in the list and marked **You**.
 
+### When something is full
+- **Bragnan says what it waits for.** All the places to run a program taken, the server busy with other requests, your storage
+  full: it is written under the request, with the time it has waited, and with buttons for what can be done: make room, change
+  the limit, or see what the server is doing. In the web app, on the phone and in the terminal.
+- A program waits for its place, up to half a minute, instead of failing at once.
+- Whoever runs the server is told once when a limit is often reached. **Health** lists these limits, with what the server could take.
+
 ### Ways out
 - **Sites that refuse your server can see another address.** Some shops and services turn away everything that comes from a server. Under
   **My Bragnan → Ways out**, let your assistant go out by your home: with Tailscale, or with the WireGuard file of your internet box or of a

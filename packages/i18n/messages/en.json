@@ -1789,6 +1789,7 @@
     },
     "say": {
       "queued": "I’m reading your message.",
+      "held": "I’m waiting for a place.",
       "doing": "{what}…",
       "answering": "I’m writing the answer.",
       "done": "{count, plural, one {Done in one action.} other {Done in # actions.}}",
@@ -1855,6 +1856,42 @@
       "over": "This request is over.",
       "researchNotAllowed": "Your role does not include deep research."
     }
+  },
+  "blocks": {
+    "kinds": {
+      "sandbox_programs": "{limit, plural, =0 {No place is free to run a program.} =2 {Both places to run a program are taken.} one {The only place to run a program is taken.} other {All # places to run a program are taken.}}",
+      "sandbox_workshops": "{limit, plural, =0 {No other workshop can be open now.} =2 {Both workshops that can be open are in use.} one {The only workshop that can be open is in use.} other {All # workshops that can be open are in use.}}",
+      "requests_at_once": "{limit, plural, =0 {You have as many requests in progress as you can.} one {You can have one request in progress at a time.} other {You have {used} requests in progress, and # is the most at the same time.}}",
+      "worker_full": "The server is already working on as many requests as it can at the same time.",
+      "server_strained": "The server has more work than it can do right now: everything is slower.",
+      "storage_quota": "Your storage is full.",
+      "file_size": "{limit, plural, =0 {This file is larger than this Bragnan accepts.} other {This file is larger than # MB, the most this Bragnan accepts.}}",
+      "service_unreachable": "A part of the server that this needs does not answer."
+    },
+    "names": {
+      "sandbox_programs": "Places to run programs",
+      "sandbox_workshops": "Open workshops",
+      "requests_at_once": "Requests in progress for one person",
+      "worker_full": "Requests in progress on the server",
+      "server_strained": "Load of the server",
+      "storage_quota": "Storage of one person",
+      "file_size": "Size of a file",
+      "service_unreachable": "Parts of the server"
+    },
+    "buttons": {
+      "sandbox_workshops": "See the workshop",
+      "requests_at_once": "See my requests",
+      "worker_full": "See what the server is doing",
+      "server_strained": "See what the server is doing",
+      "storage_quota": "Open Files",
+      "service_unreachable": "Open Health"
+    },
+    "wait": "It goes on by itself as soon as it can.",
+    "waited": "Waiting time: {time}",
+    "raise": "Change the limit",
+    "room": "{count, plural, one {This server can take # at the same time.} other {This server can take up to # at the same time.}}",
+    "noRoom": "This server has no room for more: only a larger one would allow it.",
+    "ask": "The people who run this Bragnan can allow more."
   },
   "cards": {
     "title": "Requests",
@@ -2755,6 +2792,7 @@
         "strain": "The server suffers",
         "sandbox_off": "The code sandbox is off",
         "sandbox_limits": "Limits of the code sandbox",
+        "limit_reached": "Limit often reached",
         "update": "Update of Bragnan",
         "slow_request": "Slow request",
         "feature_request": "Feature asked for",
@@ -4747,6 +4785,13 @@
           "publications": "Asking the catalog whether the apps and skills sent to it were accepted",
           "other": "Something else"
         }
+      },
+      "limits": {
+        "title": "Limits often reached",
+        "ok": "None in the last seven days: nobody had to wait for a place.",
+        "warning": "{count, plural, one {People often waited because of this limit in the last seven days.} other {People often waited because of these limits in the last seven days.}}",
+        "unknown": "Bragnan could not check this. It is not counted as OK.",
+        "item": "{what}: limit reached {times, plural, one {# time} other {# times}} since {since}."
       },
       "web_search": {
         "title": "Web search",

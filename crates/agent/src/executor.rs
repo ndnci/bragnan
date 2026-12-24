@@ -29,11 +29,13 @@
 use std::borrow::Cow;
 use std::collections::BTreeSet;
 use std::fmt::Write as _;
+use std::pin::pin;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{Arc, LazyLock};
 use std::time::{Duration, Instant};
 
 use bragnan_core::access::Capability;
+use bragnan_core::blocks::Blocked;
 use bragnan_core::config::{Mode, RunLimits};
 use bragnan_core::error::Error;
 use bragnan_db::{Db, Scope, db_err, sqlx};
@@ -1880,6 +1882,7 @@ fn error_record(content: impl Into<String>) -> ToolResultRecord {
         content: content.into(),
         is_error: true,
         subject: None,
+        blocked: None,
     }
 }
 
@@ -3123,6 +3126,7 @@ impl AgentLoop<'_> {
                         content: reliability::given_back(content),
                         is_error: false,
                         subject: None,
+                        blocked: None,
                     })
                 } else if name == DELEGATE {
                     delegations += 1;
@@ -3342,6 +3346,7 @@ impl AgentLoop<'_> {
                         content: bounded(&out.content),
                         is_error: false,
                         subject: out.subject.clone(),
+                        blocked: None,
                     };
                     self.finish_call(run, step.id, StepStatus::Succeeded, &out.summary, record)
                         .await
@@ -3550,28 +3555,51 @@ impl AgentLoop<'_> {
                 content: bounded(&content),
                 is_error: false,
                 subject: None,
+                blocked: None,
             };
             return self
                 .finish_call(run, step.id, StepStatus::Succeeded, &summary, record)
                 .await;
         }
 
-        let outcome = tokio::select! {
-            () = self.stop.heard.cancelled() => {
-                // Worker shutdown: the step stays `running`; the next attempt replays or reconciles it.
-                self.stop.by_person()?;
-                let (status, summary, told) = if def.effect == Effect::Read {
-                    (StepStatus::Cancelled, "Stopped at your request.", "The user stopped this action.")
-                } else {
-                    (
-                        StepStatus::Uncertain,
-                        "Stopped at your request: whether this action took effect is unknown.",
-                        "The user stopped this action; whether it took effect is uncertain.",
-                    )
-                };
-                return self.finish_call(run, step.id, status, summary, error_record(told)).await;
+        // What waits for a place says so with its step, and when it has it.
+        let (told, mut heard) = tokio::sync::mpsc::unbounded_channel();
+        let mut calling = pin!(tokio::time::timeout(
+            def.timeout,
+            bragnan_sandbox::waiting::listened(told, tool.call(ctx, args)),
+        ));
+        let mut waits: Option<Blocked> = None;
+        let mut since = OffsetDateTime::now_utc();
+        let outcome = loop {
+            tokio::select! {
+                Some(blocked) = heard.recv() => {
+                    if blocked != waits {
+                        if let (None, Some(b)) = (&waits, &blocked) {
+                            since = OffsetDateTime::now_utc();
+                            bragnan_notify::blocks::met(self.db, b).await;
+                        }
+                        if let Err(e) = steps::waits(self.db, self.scope, run.id, step.id, blocked.as_ref(), since).await {
+                            tracing::warn!(error = %e, "a step that waits could not say so");
+                        }
+                        waits = blocked;
+                    }
+                }
+                () = self.stop.heard.cancelled() => {
+                    // Worker shutdown: the step stays `running`; the next attempt replays or reconciles it.
+                    self.stop.by_person()?;
+                    let (status, summary, told) = if def.effect == Effect::Read {
+                        (StepStatus::Cancelled, "Stopped at your request.", "The user stopped this action.")
+                    } else {
+                        (
+                            StepStatus::Uncertain,
+                            "Stopped at your request: whether this action took effect is unknown.",
+                            "The user stopped this action; whether it took effect is uncertain.",
+                        )
+                    };
+                    return self.finish_call(run, step.id, status, summary, error_record(told)).await;
+                }
+                r = &mut calling => break r,
             }
-            r = tokio::time::timeout(def.timeout, tool.call(ctx, args)) => r,
         };
         match outcome {
             Ok(Ok(out)) => {
@@ -3584,6 +3612,7 @@ impl AgentLoop<'_> {
                     content: bounded(&out.content),
                     is_error: false,
                     subject: out.subject.clone(),
+                    blocked: None,
                 };
                 self.finish_call(run, step.id, StepStatus::Succeeded, &out.summary, record)
                     .await
@@ -3591,6 +3620,7 @@ impl AgentLoop<'_> {
             Ok(Err(e)) => {
                 let (shown, told) = (e.shown().to_owned(), e.told());
                 let record = ToolResultRecord {
+                    blocked: e.blocked(),
                     subject: e.into_subject(),
                     ..error_record(told)
                 };
@@ -4004,6 +4034,7 @@ impl AgentLoop<'_> {
                     content: bounded(&text),
                     is_error: false,
                     subject: None,
+                    blocked: None,
                 },
             ),
             LoopEnd::Cancelled(_) => (
@@ -4057,6 +4088,7 @@ impl AgentLoop<'_> {
                     content: bounded(&text),
                     is_error: false,
                     subject: None,
+                    blocked: None,
                 },
             ),
             _ => (

@@ -59,6 +59,7 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use bragnan_core::access::Capabilities;
+use bragnan_core::blocks::Blocked;
 use bragnan_core::config::{Filing, Learning, LearningRule};
 use bragnan_core::error::Error;
 use bragnan_db::{Db, Scope};
@@ -246,13 +247,15 @@ pub enum ToolError {
     Blocked(String, Subject),
     /// What it needs is off, not set up or not connected: the model is told how to get it (ADR-0141).
     Missing(Missing),
+    /// Something is full: the model is told what can be done, and the step shows it (ADR-0142).
+    Full(String, Blocked),
 }
 
 impl ToolError {
     /// What is shown with the step.
     pub fn shown(&self) -> &str {
         match self {
-            Self::Invalid(m) | Self::Failed(m) | Self::Blocked(m, _) => m,
+            Self::Invalid(m) | Self::Failed(m) | Self::Blocked(m, _) | Self::Full(m, _) => m,
             Self::Missing(m) => m.why(),
         }
     }
@@ -270,13 +273,25 @@ impl ToolError {
         match self {
             Self::Invalid(m) | Self::Failed(m) | Self::Blocked(m, _) => m.clone(),
             Self::Missing(m) => m.told(),
+            Self::Full(m, b) => format!("{m} {}", b.told()),
+        }
+    }
+
+    /// What is full, when that is why.
+    pub fn blocked(&self) -> Option<Blocked> {
+        match self {
+            Self::Full(_, b) => Some(b.clone()),
+            _ => None,
         }
     }
 }
 
 impl From<Error> for ToolError {
     fn from(e: Error) -> Self {
-        ToolError::Failed(e.message)
+        match e.blocked {
+            Some(b) => Self::Full(e.message, *b),
+            None => Self::Failed(e.message),
+        }
     }
 }
 

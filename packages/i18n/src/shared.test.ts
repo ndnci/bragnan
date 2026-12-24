@@ -31,6 +31,7 @@ interface Web {
   demo: Texts;
   errors: { demo: string; fields: Record<string, string> };
   memberBackups: Texts;
+  blocks: Texts;
   waysOut: Texts;
   corrections: { proposals: Texts };
   inbox: { kinds: Texts };
@@ -90,7 +91,7 @@ function shared() {
             demo: { ...only(web.demo, "notice tryAsking"), refused: web.errors.demo },
             run: {
               ...only(web.run, "pause resume paused pauseRequested stopping thinking success"),
-              ...only(web.run.say, "queued doing answering concluding done"),
+              ...only(web.run.say, "queued held doing answering concluding done"),
               stage: only(web.run.stage, "label understand understandAbout answer answerAbout helper state"),
             },
             atLimit: only(web.run.atLimit, "why more change conclude hint hintOwn hintCost"),
@@ -110,6 +111,7 @@ function shared() {
               web.requestLimits,
               "title help amount amountIn amountHelp noBudget invalidAmount time timeHelp noTime save chip",
             ),
+            blocks: only(web.blocks, "kinds buttons wait waited raise room noRoom ask"),
             proposals: { ...web.proposals, ...only(web.options, "password passwordWhy signInAgain") },
             models: only(
               web.modelChoice,

@@ -233,6 +233,7 @@
           "strain": "The server suffers",
           "sandbox_off": "The code sandbox is off",
           "sandbox_limits": "Limits of the code sandbox",
+          "limit_reached": "Limit often reached",
           "update": "Update of Bragnan",
           "slow_request": "Slow request",
           "feature_request": "Feature asked for",
@@ -314,6 +315,7 @@
       "thinking": "Thinking…",
       "success": "Done.",
       "queued": "I’m reading your message.",
+      "held": "I’m waiting for a place.",
       "doing": "{what}…",
       "answering": "I’m writing the answer.",
       "concluding": "I’m writing what I found.",
@@ -426,6 +428,32 @@
         "budgetAbout": "What this request may spend and how long it may work. Press to change it.",
         "budgetRemove": "Without a budget of its own"
       }
+    },
+    "blocks": {
+      "kinds": {
+        "sandbox_programs": "{limit, plural, =0 {No place is free to run a program.} =2 {Both places to run a program are taken.} one {The only place to run a program is taken.} other {All # places to run a program are taken.}}",
+        "sandbox_workshops": "{limit, plural, =0 {No other workshop can be open now.} =2 {Both workshops that can be open are in use.} one {The only workshop that can be open is in use.} other {All # workshops that can be open are in use.}}",
+        "requests_at_once": "{limit, plural, =0 {You have as many requests in progress as you can.} one {You can have one request in progress at a time.} other {You have {used} requests in progress, and # is the most at the same time.}}",
+        "worker_full": "The server is already working on as many requests as it can at the same time.",
+        "server_strained": "The server has more work than it can do right now: everything is slower.",
+        "storage_quota": "Your storage is full.",
+        "file_size": "{limit, plural, =0 {This file is larger than this Bragnan accepts.} other {This file is larger than # MB, the most this Bragnan accepts.}}",
+        "service_unreachable": "A part of the server that this needs does not answer."
+      },
+      "buttons": {
+        "sandbox_workshops": "See the workshop",
+        "requests_at_once": "See my requests",
+        "worker_full": "See what the server is doing",
+        "server_strained": "See what the server is doing",
+        "storage_quota": "Open Files",
+        "service_unreachable": "Open Health"
+      },
+      "wait": "It goes on by itself as soon as it can.",
+      "waited": "Waiting time: {time}",
+      "raise": "Change the limit",
+      "room": "{count, plural, one {This server can take # at the same time.} other {This server can take up to # at the same time.}}",
+      "noRoom": "This server has no room for more: only a larger one would allow it.",
+      "ask": "The people who run this Bragnan can allow more."
     },
     "proposals": {
       "title": "Setting proposed by your assistant",
@@ -1166,6 +1194,7 @@
           "strain": "Le serveur souffre",
           "sandbox_off": "Le bac à sable de code est désactivé",
           "sandbox_limits": "Limites du bac à sable de code",
+          "limit_reached": "Limite souvent atteinte",
           "update": "Mise à jour de Bragnan",
           "slow_request": "Requête lente",
           "feature_request": "Fonctionnalité demandée",
@@ -1247,6 +1276,7 @@
       "thinking": "Réflexion…",
       "success": "C’est fait.",
       "queued": "Je lis votre message.",
+      "held": "J’attends une place.",
       "doing": "{what}…",
       "answering": "J’écris la réponse.",
       "concluding": "J’écris ce que j’ai trouvé.",
@@ -1359,6 +1389,32 @@
         "budgetAbout": "Ce que cette demande peut dépenser, et combien de temps elle peut travailler. Appuyez pour le changer.",
         "budgetRemove": "Sans budget propre"
       }
+    },
+    "blocks": {
+      "kinds": {
+        "sandbox_programs": "{limit, plural, =0 {Aucune place n’est libre pour exécuter un programme.} one {La seule place pour exécuter un programme est prise.} other {Les # places pour exécuter un programme sont prises.}}",
+        "sandbox_workshops": "{limit, plural, =0 {Aucun autre atelier ne peut être ouvert maintenant.} one {Le seul atelier qui peut être ouvert est déjà utilisé.} other {Les # ateliers qui peuvent être ouverts sont déjà utilisés.}}",
+        "requests_at_once": "{limit, plural, =0 {Vous avez déjà autant de demandes en cours que possible.} one {Vous pouvez avoir une seule demande en cours à la fois.} other {Vous avez {used} demandes en cours, et # est le maximum en même temps.}}",
+        "worker_full": "Le serveur travaille déjà sur autant de demandes qu’il peut en même temps.",
+        "server_strained": "Le serveur a plus de travail qu’il ne peut en faire en ce moment : tout est plus lent.",
+        "storage_quota": "Votre stockage est plein.",
+        "file_size": "{limit, plural, =0 {Ce fichier est plus volumineux que ce que ce Bragnan accepte.} other {Ce fichier est plus volumineux que # Mo, le maximum que ce Bragnan accepte.}}",
+        "service_unreachable": "Une partie du serveur, nécessaire ici, ne répond pas."
+      },
+      "buttons": {
+        "sandbox_workshops": "Voir l’atelier",
+        "requests_at_once": "Voir mes demandes",
+        "worker_full": "Voir ce que fait le serveur",
+        "server_strained": "Voir ce que fait le serveur",
+        "storage_quota": "Ouvrir Fichiers",
+        "service_unreachable": "Ouvrir Santé"
+      },
+      "wait": "Cela reprend tout seul dès que possible.",
+      "waited": "Temps d’attente : {time}",
+      "raise": "Modifier la limite",
+      "room": "{count, plural, one {Ce serveur peut prendre # à la fois.} other {Ce serveur peut prendre jusqu’à # à la fois.}}",
+      "noRoom": "Ce serveur n’a pas la place pour plus : il en faudrait un plus grand.",
+      "ask": "Les personnes qui gèrent ce Bragnan peuvent autoriser davantage."
     },
     "proposals": {
       "title": "Réglage proposé par votre assistant",
@@ -2099,6 +2155,7 @@
           "strain": "El servidor sufre",
           "sandbox_off": "El sandbox de código está apagado",
           "sandbox_limits": "Límites del sandbox de código",
+          "limit_reached": "Límite alcanzado a menudo",
           "update": "Actualización de Bragnan",
           "slow_request": "Solicitud lenta",
           "feature_request": "Función solicitada",
@@ -2180,6 +2237,7 @@
       "thinking": "Pensando…",
       "success": "Hecho.",
       "queued": "Estoy leyendo tu mensaje.",
+      "held": "Estoy esperando un lugar.",
       "doing": "{what}…",
       "answering": "Estoy escribiendo la respuesta.",
       "concluding": "Estoy escribiendo lo que encontré.",
@@ -2292,6 +2350,32 @@
         "budgetAbout": "Lo que esta solicitud puede gastar y cuánto tiempo puede trabajar. Presiona para cambiarlo.",
         "budgetRemove": "Sin presupuesto propio"
       }
+    },
+    "blocks": {
+      "kinds": {
+        "sandbox_programs": "{limit, plural, =0 {No hay ningún lugar libre para ejecutar un programa.} one {El único lugar para ejecutar un programa está ocupado.} other {Los # lugares para ejecutar un programa están ocupados.}}",
+        "sandbox_workshops": "{limit, plural, =0 {No se puede abrir ningún otro taller ahora.} one {El único taller que se puede abrir está en uso.} other {Los # talleres que se pueden abrir están en uso.}}",
+        "requests_at_once": "{limit, plural, =0 {Ya tienes tantas solicitudes en curso como puedes.} one {Puedes tener una solicitud en curso a la vez.} other {Tienes {used} solicitudes en curso, y # es el máximo al mismo tiempo.}}",
+        "worker_full": "El servidor ya está trabajando en tantas solicitudes como puede al mismo tiempo.",
+        "server_strained": "El servidor tiene más trabajo del que puede hacer ahora: todo va más lento.",
+        "storage_quota": "Tu almacenamiento está lleno.",
+        "file_size": "{limit, plural, =0 {Este archivo es más grande de lo que acepta este Bragnan.} other {Este archivo supera los # MB, el máximo que acepta este Bragnan.}}",
+        "service_unreachable": "Una parte del servidor, necesaria para esto, no responde."
+      },
+      "buttons": {
+        "sandbox_workshops": "Ver el taller",
+        "requests_at_once": "Ver mis solicitudes",
+        "worker_full": "Ver qué está haciendo el servidor",
+        "server_strained": "Ver qué está haciendo el servidor",
+        "storage_quota": "Abrir Archivos",
+        "service_unreachable": "Abrir Salud"
+      },
+      "wait": "Continúa solo en cuanto puede.",
+      "waited": "Tiempo de espera: {time}",
+      "raise": "Cambiar el límite",
+      "room": "{count, plural, one {Este servidor puede tomar # al mismo tiempo.} other {Este servidor puede tomar hasta # al mismo tiempo.}}",
+      "noRoom": "Este servidor no tiene espacio para más: solo uno más grande lo permitiría.",
+      "ask": "Las personas que gestionan este Bragnan pueden permitir más."
     },
     "proposals": {
       "title": "Configuración propuesta por tu asistente",
@@ -3032,6 +3116,7 @@
           "strain": "Il server è sotto stress",
           "sandbox_off": "Il sandbox del codice è disattivato",
           "sandbox_limits": "Limiti della sandbox del codice",
+          "limit_reached": "Limite raggiunto spesso",
           "update": "Aggiornamento di Bragnan",
           "slow_request": "Richiesta lenta",
           "feature_request": "Funzionalità richiesta",
@@ -3113,6 +3198,7 @@
       "thinking": "Sto pensando…",
       "success": "Fatto.",
       "queued": "Sto leggendo il tuo messaggio.",
+      "held": "Sto aspettando un posto.",
       "doing": "{what}…",
       "answering": "Sto scrivendo la risposta.",
       "concluding": "Sto scrivendo ciò che ho trovato.",
@@ -3225,6 +3311,32 @@
         "budgetAbout": "Quanto questa richiesta può spendere e per quanto tempo può lavorare. Premi per modificarlo.",
         "budgetRemove": "Senza un budget proprio"
       }
+    },
+    "blocks": {
+      "kinds": {
+        "sandbox_programs": "{limit, plural, =0 {Nessun posto è libero per eseguire un programma.} one {L’unico posto per eseguire un programma è occupato.} other {I # posti per eseguire un programma sono tutti occupati.}}",
+        "sandbox_workshops": "{limit, plural, =0 {Nessun altro workshop può essere aperto ora.} one {L'unico workshop che può essere aperto è in uso.} other {Tutti e # i workshop che possono essere aperti sono in uso.}}",
+        "requests_at_once": "{limit, plural, =0 {Hai già tutte le richieste in corso che puoi avere.} one {Puoi avere una sola richiesta in corso alla volta.} other {Hai {used} richieste in corso, e # è il massimo nello stesso momento.}}",
+        "worker_full": "Il server sta già lavorando al massimo delle richieste che può gestire contemporaneamente.",
+        "server_strained": "Il server ha più lavoro di quanto possa gestire in questo momento: tutto è più lento.",
+        "storage_quota": "Il tuo spazio di archiviazione è pieno.",
+        "file_size": "{limit, plural, =0 {Questo file è più grande di quanto questo Bragnan accetti.} other {Questo file è più grande di # MB, il massimo che questo Bragnan accetta.}}",
+        "service_unreachable": "Una parte del server necessaria per questa operazione non risponde."
+      },
+      "buttons": {
+        "sandbox_workshops": "Vedi l'officina",
+        "requests_at_once": "Vedi le mie richieste",
+        "worker_full": "Vedi cosa sta facendo il server",
+        "server_strained": "Vedi cosa sta facendo il server",
+        "storage_quota": "Apri File",
+        "service_unreachable": "Apri Salute"
+      },
+      "wait": "Riprende da solo appena possibile.",
+      "waited": "Tempo di attesa: {time}",
+      "raise": "Modifica il limite",
+      "room": "{count, plural, one {Questo server può gestire # contemporaneamente.} other {Questo server può gestire fino a # contemporaneamente.}}",
+      "noRoom": "Questo server non ha spazio per altro: ne servirebbe uno più grande.",
+      "ask": "Chi gestisce questo Bragnan può consentire di più."
     },
     "proposals": {
       "title": "Impostazione proposta dal tuo assistente",
@@ -3965,6 +4077,7 @@
           "strain": "Der Server leidet",
           "sandbox_off": "Die Code-Sandbox ist ausgeschaltet",
           "sandbox_limits": "Grenzen der Code-Sandbox",
+          "limit_reached": "Oft erreichte Grenze",
           "update": "Update von Bragnan",
           "slow_request": "Langsame Anfrage",
           "feature_request": "Gewünschte Funktion",
@@ -4046,6 +4159,7 @@
       "thinking": "Denke nach…",
       "success": "Fertig.",
       "queued": "Ich lese deine Nachricht.",
+      "held": "Ich warte auf einen Platz.",
       "doing": "{what}…",
       "answering": "Ich schreibe die Antwort.",
       "concluding": "Ich schreibe, was ich gefunden habe.",
@@ -4158,6 +4272,32 @@
         "budgetAbout": "Was diese Anfrage ausgeben darf und wie lange sie arbeiten darf. Drücke, um es zu ändern.",
         "budgetRemove": "Ohne ein eigenes Budget"
       }
+    },
+    "blocks": {
+      "kinds": {
+        "sandbox_programs": "{limit, plural, =0 {Kein Platz ist frei, um ein Programm auszuführen.} =2 {Beide Plätze zum Ausführen eines Programms sind belegt.} one {Der einzige Platz zum Ausführen eines Programms ist belegt.} other {Alle # Plätze zum Ausführen eines Programms sind belegt.}}",
+        "sandbox_workshops": "{limit, plural, =0 {Es kann jetzt kein weiterer Workshop geöffnet werden.} =2 {Beide Workshops, die geöffnet werden können, sind in Benutzung.} one {Der einzige Workshop, der geöffnet werden kann, ist in Benutzung.} other {Alle # Workshops, die geöffnet werden können, sind in Benutzung.}}",
+        "requests_at_once": "{limit, plural, =0 {Bei dir laufen schon so viele Anfragen wie möglich.} one {Du kannst immer nur eine Anfrage gleichzeitig laufen lassen.} other {Bei dir laufen {used} Anfragen, und # sind gleichzeitig höchstens möglich.}}",
+        "worker_full": "Der Server arbeitet schon an so vielen Anfragen, wie er gleichzeitig kann.",
+        "server_strained": "Der Server hat derzeit mehr Arbeit, als er bewältigen kann: alles läuft langsamer.",
+        "storage_quota": "Dein Speicher ist voll.",
+        "file_size": "{limit, plural, =0 {Diese Datei ist größer, als dieses Bragnan annimmt.} other {Diese Datei ist größer als # MB, mehr nimmt dieses Bragnan nicht an.}}",
+        "service_unreachable": "Ein Teil des Servers, der dafür nötig ist, antwortet nicht."
+      },
+      "buttons": {
+        "sandbox_workshops": "Werkstatt anzeigen",
+        "requests_at_once": "Meine Anfragen anzeigen",
+        "worker_full": "Anzeigen, was der Server tut",
+        "server_strained": "Anzeigen, was der Server tut",
+        "storage_quota": "Dateien öffnen",
+        "service_unreachable": "Zustand öffnen"
+      },
+      "wait": "Es geht von selbst weiter, sobald es möglich ist.",
+      "waited": "Wartezeit: {time}",
+      "raise": "Limit ändern",
+      "room": "{count, plural, one {Dieser Server kann # gleichzeitig verarbeiten.} other {Dieser Server kann bis zu # gleichzeitig verarbeiten.}}",
+      "noRoom": "Dieser Server hat keinen Platz für mehr: Das ginge nur mit einem größeren.",
+      "ask": "Wer dieses Bragnan betreibt, kann mehr erlauben."
     },
     "proposals": {
       "title": "Vorschlag deines Assistenten",
@@ -4898,6 +5038,7 @@
           "strain": "De server heeft het zwaar",
           "sandbox_off": "De code sandbox is uitgeschakeld",
           "sandbox_limits": "Limieten van de code-sandbox",
+          "limit_reached": "Vaak bereikte limiet",
           "update": "Update van Bragnan",
           "slow_request": "Langzame aanvraag",
           "feature_request": "Gevraagde functie",
@@ -4979,6 +5120,7 @@
       "thinking": "Denkt…",
       "success": "Klaar.",
       "queued": "Ik lees je bericht.",
+      "held": "Ik wacht op een plek.",
       "doing": "{what}…",
       "answering": "Ik schrijf het antwoord.",
       "concluding": "Ik schrijf wat ik heb gevonden.",
@@ -5091,6 +5233,32 @@
         "budgetAbout": "Wat dit verzoek mag uitgeven en hoe lang het mag werken. Druk om te wijzigen.",
         "budgetRemove": "Zonder eigen budget"
       }
+    },
+    "blocks": {
+      "kinds": {
+        "sandbox_programs": "{limit, plural, =0 {Er is geen plek vrij om een programma uit te voeren.} =2 {Beide plekken om een programma uit te voeren zijn bezet.} one {De enige plek om een programma uit te voeren is bezet.} other {Alle # plekken om een programma uit te voeren zijn bezet.}}",
+        "sandbox_workshops": "{limit, plural, =0 {Er kan nu geen andere werkplaats geopend worden.} =2 {Beide werkplaatsen die geopend kunnen worden, zijn in gebruik.} one {De enige werkplaats die geopend kan worden, is in gebruik.} other {Alle # werkplaatsen die geopend kunnen worden, zijn in gebruik.}}",
+        "requests_at_once": "{limit, plural, =0 {Je hebt al zoveel verzoeken in behandeling als je kunt.} one {Je kunt maar één verzoek tegelijk in behandeling hebben.} other {Je hebt {used} verzoeken in behandeling, en # is het maximum tegelijk.}}",
+        "worker_full": "De server werkt al aan zoveel verzoeken als hij tegelijk aankan.",
+        "server_strained": "De server heeft nu meer werk dan hij aankan: alles is trager.",
+        "storage_quota": "Je opslagruimte is vol.",
+        "file_size": "{limit, plural, =0 {Dit bestand is groter dan deze Bragnan accepteert.} other {Dit bestand is groter dan # MB, het maximum dat deze Bragnan accepteert.}}",
+        "service_unreachable": "Een deel van de server dat hiervoor nodig is, reageert niet."
+      },
+      "buttons": {
+        "sandbox_workshops": "Bekijk de werkplaats",
+        "requests_at_once": "Bekijk mijn verzoeken",
+        "worker_full": "Bekijk wat de server doet",
+        "server_strained": "Bekijk wat de server doet",
+        "storage_quota": "Open Bestanden",
+        "service_unreachable": "Open Gezondheid"
+      },
+      "wait": "Het gaat vanzelf verder zodra het kan.",
+      "waited": "Wachttijd: {time}",
+      "raise": "Wijzig de limiet",
+      "room": "{count, plural, one {Deze server kan # tegelijk aan.} other {Deze server kan tot # tegelijk aan.}}",
+      "noRoom": "Deze server heeft geen ruimte voor meer: daar is een grotere voor nodig.",
+      "ask": "De mensen die deze Bragnan beheren, kunnen meer toestaan."
     },
     "proposals": {
       "title": "Instelling voorgesteld door je assistent",
@@ -5831,6 +5999,7 @@
           "strain": "O servidor está sobrecarregado",
           "sandbox_off": "A sandbox de código está desligada",
           "sandbox_limits": "Limites da sandbox de código",
+          "limit_reached": "Limite atingido com frequência",
           "update": "Atualização do Bragnan",
           "slow_request": "Solicitação lenta",
           "feature_request": "Funcionalidade solicitada",
@@ -5912,6 +6081,7 @@
       "thinking": "A pensar…",
       "success": "Feito.",
       "queued": "Estou a ler a sua mensagem.",
+      "held": "Estou à espera de um lugar.",
       "doing": "{what}…",
       "answering": "Estou a escrever a resposta.",
       "concluding": "Estou a escrever o que encontrei.",
@@ -6024,6 +6194,32 @@
         "budgetAbout": "O que esta requisição pode gastar e quanto tempo pode trabalhar. Pressione para alterar.",
         "budgetRemove": "Sem orçamento próprio"
       }
+    },
+    "blocks": {
+      "kinds": {
+        "sandbox_programs": "{limit, plural, =0 {Nenhum lugar está livre para executar um programa.} =2 {Os dois lugares para executar um programa estão ocupados.} one {O único lugar para executar um programa está ocupado.} other {Todos os # lugares para executar um programa estão ocupados.}}",
+        "sandbox_workshops": "{limit, plural, =0 {Nenhum outro workshop pode estar aberto agora.} =2 {Os dois workshops que podem estar abertos estão em uso.} one {O único workshop que pode estar aberto está em uso.} other {Todos os # workshops que podem estar abertos estão em uso.}}",
+        "requests_at_once": "{limit, plural, =0 {Já tem tantos pedidos em curso quantos pode.} one {Só pode ter um pedido em curso de cada vez.} other {Tem {used} pedidos em curso, e # é o máximo ao mesmo tempo.}}",
+        "worker_full": "O servidor já está a trabalhar em tantos pedidos quantos consegue ao mesmo tempo.",
+        "server_strained": "O servidor tem mais trabalho do que pode fazer agora: tudo está mais lento.",
+        "storage_quota": "O seu armazenamento está cheio.",
+        "file_size": "{limit, plural, =0 {Este ficheiro é maior do que este Bragnan aceita.} other {Este ficheiro é maior do que # MB, o máximo que este Bragnan aceita.}}",
+        "service_unreachable": "Uma parte do servidor de que isto precisa não responde."
+      },
+      "buttons": {
+        "sandbox_workshops": "Ver a oficina",
+        "requests_at_once": "Ver os meus pedidos",
+        "worker_full": "Ver o que o servidor está a fazer",
+        "server_strained": "Ver o que o servidor está a fazer",
+        "storage_quota": "Abrir Ficheiros",
+        "service_unreachable": "Abrir Saúde"
+      },
+      "wait": "Continua sozinho assim que puder.",
+      "waited": "Tempo de espera: {time}",
+      "raise": "Alterar o limite",
+      "room": "{count, plural, one {Este servidor pode aceitar # ao mesmo tempo.} other {Este servidor pode aceitar até # ao mesmo tempo.}}",
+      "noRoom": "Este servidor não tem espaço para mais: seria preciso um maior.",
+      "ask": "Quem gere este Bragnan pode permitir mais."
     },
     "proposals": {
       "title": "Configuração proposta pelo seu assistente",
@@ -6764,6 +6960,7 @@
           "strain": "Servern lider",
           "sandbox_off": "Kodsandlådan är avstängd",
           "sandbox_limits": "Gränser för kodsandlådan",
+          "limit_reached": "Gräns som ofta nås",
           "update": "Uppdatering av Bragnan",
           "slow_request": "Långsam begäran",
           "feature_request": "Funktion efterfrågad",
@@ -6845,6 +7042,7 @@
       "thinking": "Tänker…",
       "success": "Klar.",
       "queued": "Jag läser ditt meddelande.",
+      "held": "Jag väntar på en plats.",
       "doing": "{what}…",
       "answering": "Jag skriver svaret.",
       "concluding": "Jag skriver vad jag hittade.",
@@ -6957,6 +7155,32 @@
         "budgetAbout": "Vad denna begäran får spendera och hur länge den får arbeta. Tryck för att ändra det.",
         "budgetRemove": "Utan en egen budget"
       }
+    },
+    "blocks": {
+      "kinds": {
+        "sandbox_programs": "{limit, plural, =0 {Ingen plats är ledig för att köra ett program.} =2 {Båda platserna för att köra program är upptagna.} one {Den enda platsen för att köra ett program är upptagen.} other {Alla # platser för att köra program är upptagna.}}",
+        "sandbox_workshops": "{limit, plural, =0 {Ingen annan verkstad kan vara öppen just nu.} =2 {Båda verkstäderna som kan vara öppna är i användning.} one {Den enda verkstad som kan vara öppen är i användning.} other {Alla # verkstäder som kan vara öppna är i användning.}}",
+        "requests_at_once": "{limit, plural, =0 {Du har redan så många pågående förfrågningar som du kan ha.} one {Du kan bara ha en pågående förfrågan åt gången.} other {Du har {used} pågående förfrågningar, och # är det högsta antalet samtidigt.}}",
+        "worker_full": "Servern arbetar redan med så många förfrågningar som den kan samtidigt.",
+        "server_strained": "Servern har mer arbete än den kan hantera just nu: allt går långsammare.",
+        "storage_quota": "Ditt lagringsutrymme är fullt.",
+        "file_size": "{limit, plural, =0 {Den här filen är större än vad denna Bragnan tar emot.} other {Den här filen är större än # MB, det största som denna Bragnan tar emot.}}",
+        "service_unreachable": "En del av servern som behövs för detta svarar inte."
+      },
+      "buttons": {
+        "sandbox_workshops": "Se verkstaden",
+        "requests_at_once": "Se mina förfrågningar",
+        "worker_full": "Se vad servern gör",
+        "server_strained": "Se vad servern gör",
+        "storage_quota": "Öppna Filer",
+        "service_unreachable": "Öppna Hälsa"
+      },
+      "wait": "Det fortsätter av sig självt så snart det går.",
+      "waited": "Väntetid: {time}",
+      "raise": "Ändra gränsen",
+      "room": "{count, plural, one {Denna server kan ta # samtidigt.} other {Denna server kan ta upp till # samtidigt.}}",
+      "noRoom": "Denna server har inte plats för fler: bara en större skulle tillåta det.",
+      "ask": "Personerna som driver denna Bragnan kan tillåta mer."
     },
     "proposals": {
       "title": "Inställning föreslagen av din assistent",
@@ -7697,6 +7921,7 @@
           "strain": "Serveren har det svært",
           "sandbox_off": "Kodesandboksen er slukket",
           "sandbox_limits": "Grænser for kodesandkassen",
+          "limit_reached": "Grænse, der ofte nås",
           "update": "Opdatering af Bragnan",
           "slow_request": "Langsom forespørgsel",
           "feature_request": "Funktion forespurgt",
@@ -7778,6 +8003,7 @@
       "thinking": "Tænker…",
       "success": "Udført.",
       "queued": "Jeg læser din besked.",
+      "held": "Jeg venter på en plads.",
       "doing": "{what}…",
       "answering": "Jeg skriver svaret.",
       "concluding": "Jeg skriver, hvad jeg fandt.",
@@ -7890,6 +8116,32 @@
         "budgetAbout": "Hvad denne forespørgsel må bruge, og hvor længe den må arbejde. Tryk for at ændre det.",
         "budgetRemove": "Uden eget budget"
       }
+    },
+    "blocks": {
+      "kinds": {
+        "sandbox_programs": "{limit, plural, =0 {Ingen plads er ledig til at køre et program.} =2 {Begge pladser til at køre et program er optaget.} one {Den eneste plads til at køre et program er optaget.} other {Alle # pladser til at køre et program er optaget.}}",
+        "sandbox_workshops": "{limit, plural, =0 {Der kan ikke åbnes flere værksteder lige nu.} =2 {Begge værksteder, der kan være åbne, er i brug.} one {Det eneste værksted, der kan være åbent, er i brug.} other {Alle # værksteder, der kan være åbne, er i brug.}}",
+        "requests_at_once": "{limit, plural, =0 {Du har så mange anmodninger i gang, som du kan.} one {Du kan have én anmodning i gang ad gangen.} other {Du har {used} anmodninger i gang, og # er det maksimale på samme tid.}}",
+        "worker_full": "Serveren arbejder allerede på så mange anmodninger, som den kan på samme tid.",
+        "server_strained": "Serveren har mere arbejde, end den kan klare lige nu: alt er langsommere.",
+        "storage_quota": "Din opbevaring er fuld.",
+        "file_size": "{limit, plural, =0 {Denne fil er større, end denne Bragnan accepterer.} other {Denne fil er større end # MB, det maksimale denne Bragnan accepterer.}}",
+        "service_unreachable": "En del af serveren, som er nødvendig her, svarer ikke."
+      },
+      "buttons": {
+        "sandbox_workshops": "Se værkstedet",
+        "requests_at_once": "Se mine anmodninger",
+        "worker_full": "Se hvad serveren laver",
+        "server_strained": "Se hvad serveren laver",
+        "storage_quota": "Åbn Filer",
+        "service_unreachable": "Åbn Sundhed"
+      },
+      "wait": "Det fortsætter af sig selv, så snart det kan lade sig gøre.",
+      "waited": "Ventetid: {time}",
+      "raise": "Ændr grænsen",
+      "room": "{count, plural, one {Denne server kan tage # ad gangen.} other {Denne server kan tage op til # ad gangen.}}",
+      "noRoom": "Denne server har ikke plads til flere: kun en større ville tillade det.",
+      "ask": "Folkene, der driver denne Bragnan, kan tillade mere."
     },
     "proposals": {
       "title": "Indstilling foreslået af din assistent",
@@ -8630,6 +8882,7 @@
           "strain": "Serveren lider",
           "sandbox_off": "Kodesandkassen er av",
           "sandbox_limits": "Grenser for kodesandkassen",
+          "limit_reached": "Grense som ofte nås",
           "update": "Oppdatering av Bragnan",
           "slow_request": "Treg forespørsel",
           "feature_request": "Funksjon etterspurt",
@@ -8711,6 +8964,7 @@
       "thinking": "Tenker…",
       "success": "Utført.",
       "queued": "Jeg leser meldingen din.",
+      "held": "Jeg venter på en plass.",
       "doing": "{what}…",
       "answering": "Jeg skriver svaret.",
       "concluding": "Jeg skriver det jeg fant.",
@@ -8823,6 +9077,32 @@
         "budgetAbout": "Hva denne forespørselen kan bruke og hvor lenge den kan jobbe. Trykk for å endre.",
         "budgetRemove": "Uten eget budsjett"
       }
+    },
+    "blocks": {
+      "kinds": {
+        "sandbox_programs": "{limit, plural, =0 {Ingen plass er ledig for å kjøre et program.} =2 {Begge plassene for å kjøre et program er opptatt.} one {Den eneste plassen for å kjøre et program er opptatt.} other {Alle de # plassene for å kjøre et program er opptatt.}}",
+        "sandbox_workshops": "{limit, plural, =0 {Ingen annen workshop kan være åpen nå.} =2 {Begge workshopene som kan være åpne, er i bruk.} one {Den eneste workshopen som kan være åpen, er i bruk.} other {Alle # workshoper som kan være åpne, er i bruk.}}",
+        "requests_at_once": "{limit, plural, =0 {Du har så mange forespørsler under arbeid som mulig.} one {Du kan ha én forespørsel under arbeid om gangen.} other {Du har {used} forespørsler under arbeid, og # er maks samtidig.}}",
+        "worker_full": "Serveren jobber allerede med så mange forespørsler som den kan samtidig.",
+        "server_strained": "Serveren har mer arbeid enn den kan håndtere akkurat nå: alt går tregere.",
+        "storage_quota": "Lagringsplassen din er full.",
+        "file_size": "{limit, plural, =0 {Denne filen er større enn denne Bragnan godtar.} other {Denne filen er større enn # MB, maksimum denne Bragnan godtar.}}",
+        "service_unreachable": "En del av serveren som trengs til dette, svarer ikke."
+      },
+      "buttons": {
+        "sandbox_workshops": "Se verkstedet",
+        "requests_at_once": "Se mine forespørsler",
+        "worker_full": "Se hva serveren gjør",
+        "server_strained": "Se hva serveren gjør",
+        "storage_quota": "Åpne Filer",
+        "service_unreachable": "Åpne Helse"
+      },
+      "wait": "Det fortsetter av seg selv så snart det går.",
+      "waited": "Ventetid: {time}",
+      "raise": "Endre grensen",
+      "room": "{count, plural, one {Denne serveren kan ta # om gangen.} other {Denne serveren kan ta opptil # om gangen.}}",
+      "noRoom": "Denne serveren har ikke plass til flere: bare en større server ville tillate det.",
+      "ask": "Personene som driver denne Bragnan, kan tillate mer."
     },
     "proposals": {
       "title": "Innstilling foreslått av din assistent",
@@ -9563,6 +9843,7 @@
           "strain": "Palvelin on kuormittunut",
           "sandbox_off": "Koodihiekkalaatikko on pois päältä",
           "sandbox_limits": "Koodihiekkalaatikon rajat",
+          "limit_reached": "Usein täyttyvä raja",
           "update": "Bragnanin päivitys",
           "slow_request": "Hidas pyyntö",
           "feature_request": "Ominaisuutta pyydetty",
@@ -9644,6 +9925,7 @@
       "thinking": "Ajattelee…",
       "success": "Valmis.",
       "queued": "Luen viestiäsi.",
+      "held": "Odotan paikkaa.",
       "doing": "{what}…",
       "answering": "Kirjoitan vastausta.",
       "concluding": "Kirjoitan, mitä löysin.",
@@ -9756,6 +10038,32 @@
         "budgetAbout": "Mitä tämä pyyntö saa kuluttaa ja kuinka kauan se saa työskennellä. Paina vaihtaaksesi sitä.",
         "budgetRemove": "Ilman omaa budjettia"
       }
+    },
+    "blocks": {
+      "kinds": {
+        "sandbox_programs": "{limit, plural, =0 {Yhtään paikkaa ohjelman suorittamiseen ei ole vapaana.} =2 {Molemmat paikat ohjelman suorittamiseen ovat varattuja.} one {Ainoa paikka ohjelman suorittamiseen on varattu.} other {Kaikki # paikkaa ohjelman suorittamiseen ovat varattuja.}}",
+        "sandbox_workshops": "{limit, plural, =0 {Yhtään muuta verstasta ei voi nyt olla auki.} =2 {Molemmat verstaat, jotka voivat olla auki, ovat käytössä.} one {Ainoa verstas, joka voi olla auki, on käytössä.} other {Kaikki # verstasta, jotka voivat olla auki, ovat käytössä.}}",
+        "requests_at_once": "{limit, plural, =0 {Sinulla on niin monta pyyntöä käynnissä kuin mahdollista.} one {Sinulla voi olla yksi pyyntö käynnissä kerrallaan.} other {Sinulla on {used} pyyntöä käynnissä, ja # on enimmäismäärä samanaikaisesti.}}",
+        "worker_full": "Palvelin käsittelee jo niin monta pyyntöä kuin se samaan aikaan pystyy.",
+        "server_strained": "Palvelimella on enemmän työtä kuin se pystyy tekemään juuri nyt: kaikki on hitaampaa.",
+        "storage_quota": "Tallennustilasi on täynnä.",
+        "file_size": "{limit, plural, =0 {Tämä tiedosto on suurempi kuin tämä Bragnan hyväksyy.} other {Tämä tiedosto on yli # Mt, joka on suurin tämän Bragnanin hyväksymä koko.}}",
+        "service_unreachable": "Tähän tarvittava palvelimen osa ei vastaa."
+      },
+      "buttons": {
+        "sandbox_workshops": "Katso verstas",
+        "requests_at_once": "Katso pyyntöni",
+        "worker_full": "Katso, mitä palvelin tekee",
+        "server_strained": "Katso, mitä palvelin tekee",
+        "storage_quota": "Avaa Tiedostot",
+        "service_unreachable": "Avaa Kunto"
+      },
+      "wait": "Se jatkuu itsestään heti kun mahdollista.",
+      "waited": "Odotusaika: {time}",
+      "raise": "Muuta rajaa",
+      "room": "{count, plural, one {Tämä palvelin voi ottaa # samanaikaisesti.} other {Tämä palvelin voi ottaa enintään # samanaikaisesti.}}",
+      "noRoom": "Tällä palvelimella ei ole tilaa enemmälle: siihen tarvittaisiin suurempi.",
+      "ask": "Tätä Bragnania ylläpitävät henkilöt voivat sallia enemmän."
     },
     "proposals": {
       "title": "Avustajasi ehdottama asetus",
@@ -10496,6 +10804,7 @@
           "strain": "服务器负载过高",
           "sandbox_off": "代码沙箱已关闭",
           "sandbox_limits": "代码沙箱的限制",
+          "limit_reached": "经常达到的限制",
           "update": "Bragnan 的更新",
           "slow_request": "慢请求",
           "feature_request": "功能请求",
@@ -10577,6 +10886,7 @@
       "thinking": "思考中…",
       "success": "完成。",
       "queued": "我正在读取您的消息。",
+      "held": "我在等空位。",
       "doing": "{what}…",
       "answering": "我正在撰写回答。",
       "concluding": "我正在写下我的发现。",
@@ -10689,6 +10999,32 @@
         "budgetAbout": "此请求可以花费的金额和工作时长。点击更改。",
         "budgetRemove": "无自有预算"
       }
+    },
+    "blocks": {
+      "kinds": {
+        "sandbox_programs": "{limit, plural, =0 {没有空位可以运行程序。} other {可以运行程序的 # 个位置都已被占用。}}",
+        "sandbox_workshops": "{limit, plural, =0 {现在没有其他工坊可以开放。} one {唯一可以开放的工坊正在使用中。} other {所有 # 个可以开放的工坊都正在使用中。}}",
+        "requests_at_once": "{limit, plural, =0 {您正在进行的请求已达上限。} other {您有 {used} 个请求正在进行，同时最多 # 个。}}",
+        "worker_full": "服务器已经在同时处理尽可能多的请求了。",
+        "server_strained": "服务器当前的工作量超过了它的处理能力：一切都会变慢。",
+        "storage_quota": "您的存储空间已满。",
+        "file_size": "{limit, plural, =0 {这个文件超过了此 Bragnan 可接受的大小。} other {这个文件超过了 # MB，这是此 Bragnan 可接受的最大大小。}}",
+        "service_unreachable": "服务器中此操作所需的部分没有响应。"
+      },
+      "buttons": {
+        "sandbox_workshops": "查看工坊",
+        "requests_at_once": "查看我的请求",
+        "worker_full": "查看服务器正在做什么",
+        "server_strained": "查看服务器正在做什么",
+        "storage_quota": "打开“文件”",
+        "service_unreachable": "打开“健康”"
+      },
+      "wait": "一有可能就会自动继续。",
+      "waited": "等待时间：{time}",
+      "raise": "更改限制",
+      "room": "{count, plural, one {此服务器可以同时处理 # 个。} other {此服务器最多可以同时处理 # 个。}}",
+      "noRoom": "此服务器没有余地再多：需要更大的服务器。",
+      "ask": "管理此 Bragnan 的人员可以放宽限制。"
     },
     "proposals": {
       "title": "助手建议的设置",
@@ -11429,6 +11765,7 @@
           "strain": "サーバーに負荷がかかっています",
           "sandbox_off": "コードサンドボックスがオフです",
           "sandbox_limits": "コードサンドボックスの制限",
+          "limit_reached": "よく上限に達しています",
           "update": "Bragnanの更新",
           "slow_request": "低速リクエスト",
           "feature_request": "リクエストされた機能",
@@ -11510,6 +11847,7 @@
       "thinking": "考え中…",
       "success": "完了しました。",
       "queued": "メッセージを読み込んでいます。",
+      "held": "空きを待っています。",
       "doing": "{what}…",
       "answering": "回答を作成しています。",
       "concluding": "見つけた内容をまとめています。",
@@ -11622,6 +11960,32 @@
         "budgetAbout": "このリクエストが使用できる金額と作業時間。押しますと変更できます。",
         "budgetRemove": "独自の予算なし"
       }
+    },
+    "blocks": {
+      "kinds": {
+        "sandbox_programs": "{limit, plural, =0 {プログラムを実行する枠に空きがありません。} other {プログラムを実行する枠が#つともすべて使用中です。}}",
+        "sandbox_workshops": "{limit, plural, =0 {現在開ける他の工房はありません。} one {開ける唯一の工房が使用中です。} other {開ける工房が#つすべて使用中です。}}",
+        "requests_at_once": "{limit, plural, =0 {進行中のリクエストが上限に達しています。} one {同時に進行できるリクエストは1つだけです。} other {進行中のリクエストが{used}件ありますが、同時に処理できる最大数は#です。}}",
+        "worker_full": "サーバーは、同時に処理できる上限までリクエストを処理しています。",
+        "server_strained": "サーバーが現在処理できる以上の作業が発生しており、すべての処理が遅くなっています。",
+        "storage_quota": "ストレージがいっぱいです。",
+        "file_size": "{limit, plural, =0 {このファイルは、このBragnanが受け入れ可能なサイズを超えています。} other {このファイルは、このBragnanが受け入れる最大サイズである# MBを超えています。}}",
+        "service_unreachable": "これに必要なサーバーの一部が応答していません。"
+      },
+      "buttons": {
+        "sandbox_workshops": "工房を見る",
+        "requests_at_once": "自分のリクエストを見る",
+        "worker_full": "サーバーの動作を確認",
+        "server_strained": "サーバーの動作を確認",
+        "storage_quota": "ファイルを開く",
+        "service_unreachable": "ヘルスを開く"
+      },
+      "wait": "可能になり次第、自動的に再開します。",
+      "waited": "待機時間: {time}",
+      "raise": "上限を変更",
+      "room": "{count, plural, one {このサーバーは同時に#つ処理できます。} other {このサーバーは同時に最大#つまで処理できます。}}",
+      "noRoom": "このサーバーにはこれ以上の余裕がありません。より大きなサーバーが必要です。",
+      "ask": "このBragnanの管理者が上限を引き上げられます。"
     },
     "proposals": {
       "title": "アシスタントが提案した設定",
@@ -12362,6 +12726,7 @@
           "strain": "서버에 부하가 있습니다",
           "sandbox_off": "코드 샌드박스가 꺼져 있습니다",
           "sandbox_limits": "코드 샌드박스 제한",
+          "limit_reached": "자주 도달하는 한도",
           "update": "Bragnan 업데이트",
           "slow_request": "느린 요청",
           "feature_request": "요청된 기능",
@@ -12443,6 +12808,7 @@
       "thinking": "생각 중…",
       "success": "완료했습니다.",
       "queued": "메시지를 읽는 중입니다.",
+      "held": "빈자리를 기다리고 있습니다.",
       "doing": "{what}…",
       "answering": "답변을 작성하는 중입니다.",
       "concluding": "찾은 내용을 작성 중입니다.",
@@ -12555,6 +12921,32 @@
         "budgetAbout": "이 요청이 사용할 수 있는 금액과 작업 시간입니다. 누르면 변경할 수 있습니다.",
         "budgetRemove": "자체 예산 없이"
       }
+    },
+    "blocks": {
+      "kinds": {
+        "sandbox_programs": "{limit, plural, =0 {프로그램을 실행할 빈자리가 없습니다.} other {프로그램을 실행할 자리 #개가 모두 사용 중입니다.}}",
+        "sandbox_workshops": "{limit, plural, =0 {지금은 워크샵을 더 열 수 없습니다.} other {열 수 있는 워크샵 #개가 모두 사용 중입니다.}}",
+        "requests_at_once": "{limit, plural, =0 {진행 중인 요청이 이미 최대치입니다.} one {한 번에 하나의 요청만 진행할 수 있습니다.} other {진행 중인 요청이 {used}개이며, 동시에 최대 #개까지 가능합니다.}}",
+        "worker_full": "서버가 이미 동시에 처리할 수 있는 최대 요청 수를 처리하고 있습니다.",
+        "server_strained": "서버가 현재 처리할 수 있는 것보다 더 많은 작업이 있어 모든 것이 느려지고 있습니다.",
+        "storage_quota": "저장 공간이 가득 찼습니다.",
+        "file_size": "{limit, plural, =0 {이 파일은 이 Bragnan이 허용하는 크기보다 큽니다.} other {이 파일은 이 Bragnan이 허용하는 최대 #MB보다 큽니다.}}",
+        "service_unreachable": "여기에 필요한 서버의 일부가 응답하지 않습니다."
+      },
+      "buttons": {
+        "sandbox_workshops": "워크샵 보기",
+        "requests_at_once": "내 요청 보기",
+        "worker_full": "서버가 하는 일 보기",
+        "server_strained": "서버가 하는 일 보기",
+        "storage_quota": "파일 열기",
+        "service_unreachable": "상태 열기"
+      },
+      "wait": "가능해지면 저절로 계속됩니다.",
+      "waited": "대기 시간: {time}",
+      "raise": "한도 변경",
+      "room": "{count, plural, one {이 서버는 동시에 #개를 처리할 수 있습니다.} other {이 서버는 동시에 최대 #개까지 처리할 수 있습니다.}}",
+      "noRoom": "이 서버에는 여유가 더 없습니다. 더 큰 서버가 필요합니다.",
+      "ask": "이 Bragnan을 관리하는 사람이 한도를 늘릴 수 있습니다."
     },
     "proposals": {
       "title": "어시스턴트가 제안한 설정",
@@ -13295,6 +13687,7 @@
           "strain": "الخادم يعاني",
           "sandbox_off": "صندوق الحماية للكود معطل",
           "sandbox_limits": "حدود صندوق الرمل للكود",
+          "limit_reached": "حد يُبلَغ كثيرًا",
           "update": "تحديث Bragnan",
           "slow_request": "طلب بطيء",
           "feature_request": "ميزة مطلوبة",
@@ -13376,6 +13769,7 @@
       "thinking": "جارٍ التفكير…",
       "success": "تم.",
       "queued": "أقرأ رسالتك.",
+      "held": "أنتظر مكانًا شاغرًا.",
       "doing": "{what}…",
       "answering": "أكتب الإجابة.",
       "concluding": "أنا أكتب ما وجدته.",
@@ -13488,6 +13882,32 @@
         "budgetAbout": "ما يمكن أن ينفقه هذا الطلب ومدة عمله. اضغط لتغييره.",
         "budgetRemove": "بدون ميزانية خاصة به"
       }
+    },
+    "blocks": {
+      "kinds": {
+        "sandbox_programs": "{limit, plural, zero {لا يوجد مكان شاغر لتشغيل برنامج.} one {المكان الوحيد لتشغيل برنامج مشغول.} two {المكانان المتاحان لتشغيل البرامج مشغولان.} few {جميع الأماكن الـ # لتشغيل البرامج مشغولة.} many {جميع الأماكن الـ # لتشغيل البرامج مشغولة.} other {جميع الأماكن الـ # لتشغيل البرامج مشغولة.}}",
+        "sandbox_workshops": "{limit, plural, zero {لا يمكن فتح ورشة عمل أخرى الآن.} one {ورشة العمل الوحيدة التي يمكن فتحها قيد الاستخدام.} two {ورشتا العمل اللتان يمكن فتحهما قيد الاستخدام.} few {جميع ورش العمل الـ # التي يمكن فتحها قيد الاستخدام.} many {جميع ورش العمل الـ # التي يمكن فتحها قيد الاستخدام.} other {جميع ورش العمل الـ # التي يمكن فتحها قيد الاستخدام.}}",
+        "requests_at_once": "{limit, plural, zero {لديك أكبر عدد ممكن من الطلبات قيد التنفيذ.} one {يمكن تنفيذ طلب واحد لك في كل مرة.} two {لديك {used} من الطلبات قيد التنفيذ، والحد الأقصى طلبان في الوقت نفسه.} few {لديك {used} من الطلبات قيد التنفيذ، والحد الأقصى هو # في الوقت نفسه.} many {لديك {used} من الطلبات قيد التنفيذ، والحد الأقصى هو # في الوقت نفسه.} other {لديك {used} من الطلبات قيد التنفيذ، والحد الأقصى هو # في الوقت نفسه.}}",
+        "worker_full": "يعمل الخادم بالفعل على أكبر عدد من الطلبات يمكنه تنفيذها في الوقت نفسه.",
+        "server_strained": "الخادم لديه عمل أكثر مما يستطيع فعله الآن: كل شيء أبطأ.",
+        "storage_quota": "مساحة التخزين ممتلئة.",
+        "file_size": "{limit, plural, =0 {هذا الملف أكبر مما تقبله نسخة Bragnan هذه.} other {هذا الملف أكبر من # ميغابايت، وهو الحد الأقصى الذي تقبله نسخة Bragnan هذه.}}",
+        "service_unreachable": "جزء من الخادم يلزم لهذا لا يستجيب."
+      },
+      "buttons": {
+        "sandbox_workshops": "عرض الورشة",
+        "requests_at_once": "عرض طلباتي",
+        "worker_full": "معرفة ما يفعله الخادم",
+        "server_strained": "معرفة ما يفعله الخادم",
+        "storage_quota": "فتح الملفات",
+        "service_unreachable": "فتح الصحة"
+      },
+      "wait": "يستمر تلقائيًا حالما يصبح ذلك ممكنًا.",
+      "waited": "وقت الانتظار: {time}",
+      "raise": "تغيير الحد",
+      "room": "{count, plural, zero {يمكن لهذا الخادم استيعاب ما يصل إلى # في الوقت نفسه.} one {يمكن لهذا الخادم استيعاب واحد فقط في كل مرة.} two {يمكن لهذا الخادم استيعاب ما يصل إلى اثنين في الوقت نفسه.} few {يمكن لهذا الخادم استيعاب ما يصل إلى # في الوقت نفسه.} many {يمكن لهذا الخادم استيعاب ما يصل إلى # في الوقت نفسه.} other {يمكن لهذا الخادم استيعاب ما يصل إلى # في الوقت نفسه.}}",
+      "noRoom": "لا يتسع هذا الخادم للمزيد: يلزم خادم أكبر.",
+      "ask": "يمكن لمن يديرون هذا الـ Bragnan السماح بالمزيد."
     },
     "proposals": {
       "title": "إعداد مقترح من مساعدك",
@@ -14228,6 +14648,7 @@
           "strain": "सर्वर पर दबाव है",
           "sandbox_off": "कोड सैंडबॉक्स बंद है",
           "sandbox_limits": "कोड सैंडबॉक्स की सीमाएं",
+          "limit_reached": "अक्सर पहुंची जाने वाली सीमा",
           "update": "Bragnan का अपडेट",
           "slow_request": "धीमा अनुरोध",
           "feature_request": "सुविधा का अनुरोध किया गया",
@@ -14309,6 +14730,7 @@
       "thinking": "सोच रहा है…",
       "success": "पूर्ण।",
       "queued": "मैं आपका संदेश पढ़ रहा हूँ।",
+      "held": "मुझे खाली जगह का इंतज़ार है।",
       "doing": "{what}…",
       "answering": "मैं उत्तर लिख रहा हूँ।",
       "concluding": "मैं जो पाया वह लिख रहा हूँ।",
@@ -14421,6 +14843,32 @@
         "budgetAbout": "यह अनुरोध कितना खर्च कर सकता है और कितनी देर काम कर सकता है। इसे बदलने के लिए दबाएँ।",
         "budgetRemove": "अपने बजट के बिना"
       }
+    },
+    "blocks": {
+      "kinds": {
+        "sandbox_programs": "{limit, plural, =0 {प्रोग्राम चलाने के लिए कोई स्थान खाली नहीं है।} one {प्रोग्राम चलाने का एकमात्र स्थान भरा हुआ है।} other {प्रोग्राम चलाने के सभी # स्थान भरे हुए हैं।}}",
+        "sandbox_workshops": "{limit, plural, =0 {अब कोई अन्य कार्यशाला खोली नहीं जा सकती।} one {एकमात्र कार्यशाला जो खोली जा सकती है, वह उपयोग में है।} other {सभी # कार्यशालाएँ जो खोली जा सकती हैं, उपयोग में हैं।}}",
+        "requests_at_once": "{limit, plural, =0 {आप जितने अनुरोध एक साथ कर सकते हैं, उतने ही प्रगति पर हैं।} one {आप एक बार में केवल एक अनुरोध प्रगति पर रख सकते हैं।} other {आपके {used} अनुरोध प्रगति पर हैं, और एक साथ अधिकतम # अनुरोध हो सकते हैं।}}",
+        "worker_full": "सर्वर पहले से ही उतने अनुरोधों पर काम कर रहा है जितने एक साथ संभव हैं।",
+        "server_strained": "सर्वर के पास अभी जितना काम है, उससे अधिक है: सब कुछ धीमा है।",
+        "storage_quota": "आपका भंडारण भर गया है।",
+        "file_size": "{limit, plural, =0 {यह फ़ाइल इस Bragnan द्वारा स्वीकार की जाने वाली अधिकतम सीमा से बड़ी है।} other {यह फ़ाइल # MB से बड़ी है, जो इस Bragnan द्वारा स्वीकार की जाने वाली अधिकतम सीमा है।}}",
+        "service_unreachable": "इसके लिए ज़रूरी सर्वर का एक भाग जवाब नहीं दे रहा है।"
+      },
+      "buttons": {
+        "sandbox_workshops": "कार्यशाला देखें",
+        "requests_at_once": "मेरे अनुरोध देखें",
+        "worker_full": "देखें सर्वर क्या कर रहा है",
+        "server_strained": "देखें सर्वर क्या कर रहा है",
+        "storage_quota": "फ़ाइलें खोलें",
+        "service_unreachable": "स्वास्थ्य खोलें"
+      },
+      "wait": "जैसे ही संभव होगा, यह अपने आप आगे बढ़ेगा।",
+      "waited": "प्रतीक्षा समय: {time}",
+      "raise": "सीमा बदलें",
+      "room": "{count, plural, one {यह सर्वर एक बार में # ले सकता है।} other {यह सर्वर एक बार में अधिकतम # ले सकता है।}}",
+      "noRoom": "इस सर्वर में और जगह नहीं है: इसके लिए बड़ा सर्वर चाहिए।",
+      "ask": "इस Bragnan को चलाने वाले लोग अधिक अनुमति दे सकते हैं।"
     },
     "proposals": {
       "title": "आपके सहायक द्वारा प्रस्तावित सेटिंग",
@@ -15161,6 +15609,7 @@
           "strain": "Server əziyyət çəkir",
           "sandbox_off": "Kod sandbox-ı söndürülüb",
           "sandbox_limits": "Kod qum qutusunun limitləri",
+          "limit_reached": "Tez-tez çatılan limit",
           "update": "Bragnan yeniləməsi",
           "slow_request": "Yavaş sorğu",
           "feature_request": "İstənilən xüsusiyyət",
@@ -15242,6 +15691,7 @@
       "thinking": "Düşünür…",
       "success": "Tamamlandı.",
       "queued": "Mesajınızı oxuyuram.",
+      "held": "Mən bir yer gözləyirəm.",
       "doing": "{what}…",
       "answering": "Cavabı yazıram.",
       "concluding": "Tapdıqlarımı yazıram.",
@@ -15354,6 +15804,32 @@
         "budgetAbout": "Bu sorğunun nə qədər xərcləyə biləcəyi və nə qədər işləyə biləcəyi. Dəyişdirmək üçün basın.",
         "budgetRemove": "Öz büdcəsi olmadan"
       }
+    },
+    "blocks": {
+      "kinds": {
+        "sandbox_programs": "{limit, plural, =0 {Proqramı işə salmaq üçün heç bir yer boş deyil.} one {Proqramı işə salmaq üçün yeganə yer tutulub.} other {Proqramı işə salmaq üçün bütün # yerlər tutulub.}}",
+        "sandbox_workshops": "{limit, plural, =0 {İndi başqa heç bir emalatxana açıq ola bilməz.} one {Açıq ola biləcək yeganə emalatxana istifadə olunur.} other {Açıq ola biləcək bütün # emalatxanalar istifadə olunur.}}",
+        "requests_at_once": "{limit, plural, =0 {Mümkün qədər çox sorğunuz davam edir.} one {Bir anda yalnız bir sorğu davam edə bilər.} other {Sizin {used} sorğunuz davam edir və eyni anda ən çox # ola bilər.}}",
+        "worker_full": "Server artıq eyni anda bacardığı qədər çox sorğu üzərində işləyir.",
+        "server_strained": "Serverin hazırda bacardığından daha çox işi var: hər şey daha yavaşdır.",
+        "storage_quota": "Yaddaşınız doludur.",
+        "file_size": "{limit, plural, =0 {Bu fayl bu Bragnanın qəbul etdiyindən böyükdür.} other {Bu fayl # MB-dan böyükdür: bu Bragnan daha böyüyünü qəbul etmir.}}",
+        "service_unreachable": "Serverin bunun üçün lazım olan hissəsi cavab vermir."
+      },
+      "buttons": {
+        "sandbox_workshops": "Emalatxanaya bax",
+        "requests_at_once": "Sorğularıma bax",
+        "worker_full": "Serverin nə etdiyinə bax",
+        "server_strained": "Serverin nə etdiyinə bax",
+        "storage_quota": "Faylları aç",
+        "service_unreachable": "Sağlamlığı aç"
+      },
+      "wait": "Mümkün olduğu kimi öz-özünə davam edir.",
+      "waited": "Gözləmə vaxtı: {time}",
+      "raise": "Limiti dəyiş",
+      "room": "{count, plural, one {Bu server eyni anda # qəbul edə bilər.} other {Bu server eyni anda #-ə qədər qəbul edə bilər.}}",
+      "noRoom": "Bu serverdə daha çoxu üçün yer yoxdur: bunun üçün daha böyük server lazımdır.",
+      "ask": "Bu Bragnanı idarə edən insanlar daha çoxuna icazə verə bilər."
     },
     "proposals": {
       "title": "Köməkçiniz tərəfindən təklif olunan parametr",
@@ -16094,6 +16570,7 @@
           "strain": "Սերվերը ծանրաբեռնված է",
           "sandbox_off": "Կոդի sandbox-ն անջատված է",
           "sandbox_limits": "Կոդի ավազարկղի սահմանները",
+          "limit_reached": "Հաճախ լրացող սահման",
           "update": "Bragnan-ի թարմացում",
           "slow_request": "Դանդաղ հարցում",
           "feature_request": "Պահանջված հատկություն",
@@ -16175,6 +16652,7 @@
       "thinking": "Մտածում…",
       "success": "Ավարտված:",
       "queued": "Ես կարդում եմ ձեր հաղորդագրությունը:",
+      "held": "Ես սպասում եմ տեղի:",
       "doing": "{what}…",
       "answering": "Ես գրում եմ պատասխանը:",
       "concluding": "Ես գրում եմ այն, ինչ գտա:",
@@ -16287,6 +16765,32 @@
         "budgetAbout": "Ինչ կարող է ծախսել այս հարցումը և որքան ժամանակ կարող է աշխատել: Սեղմեք՝ այն փոխելու համար:",
         "budgetRemove": "Առանց սեփական բյուջեի"
       }
+    },
+    "blocks": {
+      "kinds": {
+        "sandbox_programs": "{limit, plural, =0 {Ծրագիր գործարկելու համար ոչ մի տեղ ազատ չէ:} one {Ծրագիր գործարկելու միակ տեղը զբաղված է:} other {Ծրագիր գործարկելու բոլոր # տեղերը զբաղված են:}}",
+        "sandbox_workshops": "{limit, plural, =0 {Հիմա ոչ մի այլ արհեստանոց չի կարող բաց լինել:} one {Բաց լինել կարող միակ արհեստանոցը զբաղված է:} other {Բաց լինել կարող բոլոր # արհեստանոցները զբաղված են:}}",
+        "requests_at_once": "{limit, plural, =0 {Դուք ունեք այնքան ընթացիկ հարցում, որքան կարող եք:} one {Դուք կարող եք միաժամանակ ունենալ մեկ ընթացիկ հարցում:} other {Դուք ունեք {used} ընթացիկ հարցում, և #-ը միաժամանակ առավելագույնն է:}}",
+        "worker_full": "Սերվերն արդեն աշխատում է այնքան հարցումներով, որքան կարող է միաժամանակ:",
+        "server_strained": "Սերվերն ավելի շատ աշխատանք ունի, քան կարող է անել հիմա. ամեն ինչ ավելի դանդաղ է:",
+        "storage_quota": "Ձեր պահեստը լցված է:",
+        "file_size": "{limit, plural, =0 {Այս ֆայլն ավելի մեծ է, քան այս Bragnan-ը ընդունում է:} other {Այս ֆայլն ավելի մեծ է, քան # ՄԲ, որը այս Bragnan-ի ընդունած առավելագույնն է:}}",
+        "service_unreachable": "Սրա համար անհրաժեշտ սերվերի մասը չի պատասխանում։"
+      },
+      "buttons": {
+        "sandbox_workshops": "Տեսնել արհեստանոցը",
+        "requests_at_once": "Տեսնել իմ հարցումները",
+        "worker_full": "Տեսնել, թե ինչ է անում սերվերը",
+        "server_strained": "Տեսնել, թե ինչ է անում սերվերը",
+        "storage_quota": "Բացել ֆայլերը",
+        "service_unreachable": "Բացել առողջությունը"
+      },
+      "wait": "Այն ինքն իրեն կշարունակվի, հենց որ հնարավոր լինի։",
+      "waited": "Սպասման ժամանակը: {time}",
+      "raise": "Փոխել սահմանը",
+      "room": "{count, plural, one {Այս սերվերը կարող է միաժամանակ ընդունել #:} other {Այս սերվերը կարող է միաժամանակ ընդունել մինչև #:}}",
+      "noRoom": "Այս սերվերն ավելիի տեղ չունի․ դրա համար ավելի մեծն է պետք։",
+      "ask": "Այս Bragnan-ը ղեկավարող մարդիկ կարող են ավելին թույլ տալ:"
     },
     "proposals": {
       "title": "Կարգավորում՝ առաջարկված ձեր օգնականի կողմից",
@@ -17027,6 +17531,7 @@
           "strain": "სერვერი იტანჯება",
           "sandbox_off": "კოდის სანდბოქსი გამორთულია",
           "sandbox_limits": "კოდის სანდბოქსის ლიმიტები",
+          "limit_reached": "ხშირად მიღწეული ლიმიტი",
           "update": "Bragnan-ის განახლება",
           "slow_request": "ნელი მოთხოვნა",
           "feature_request": "მოთხოვნილი ფუნქცია",
@@ -17108,6 +17613,7 @@
       "thinking": "ფიქრობს…",
       "success": "შესრულდა.",
       "queued": "ვკითხულობ თქვენს შეტყობინებას.",
+      "held": "ველოდები ადგილს.",
       "doing": "{what}…",
       "answering": "ვწერ პასუხს.",
       "concluding": "ვწერ, რაც ვიპოვე.",
@@ -17220,6 +17726,32 @@
         "budgetAbout": "რისი დახარჯვა შეუძლია ამ მოთხოვნას და რამდენ ხანს შეუძლია იმუშაოს. დააჭირეთ შესაცვლელად.",
         "budgetRemove": "საკუთარი ბიუჯეტის გარეშე"
       }
+    },
+    "blocks": {
+      "kinds": {
+        "sandbox_programs": "{limit, plural, =0 {არც ერთი ადგილი არ არის თავისუფალი პროგრამის გასაშვებად.} one {ერთადერთი ადგილი პროგრამის გასაშვებად დაკავებულია.} other {ყველა # ადგილი პროგრამის გასაშვებად დაკავებულია.}}",
+        "sandbox_workshops": "{limit, plural, =0 {ახლა სხვა სახელოსნოს გახსნა შეუძლებელია.} one {ერთადერთი სახელოსნო, რომელიც შეიძლება გაიხსნას, გამოყენებაშია.} other {ყველა # სახელოსნო, რომელიც შეიძლება გაიხსნას, გამოყენებაშია.}}",
+        "requests_at_once": "{limit, plural, =0 {თქვენ გაქვთ იმდენი მოთხოვნა მიმდინარეობაში, რამდენიც შეგიძლიათ.} one {თქვენ შეგიძლიათ გქონდეთ ერთი მოთხოვნა მიმდინარეობაში ერთდროულად.} other {თქვენ გაქვთ {used} მოთხოვნა მიმდინარეობაში, ხოლო # არის მაქსიმუმი ერთდროულად.}}",
+        "worker_full": "სერვერი უკვე მუშაობს იმდენ მოთხოვნაზე, რამდენზეც შეუძლია ერთდროულად.",
+        "server_strained": "სერვერს აქვს იმაზე მეტი სამუშაო, ვიდრე შეუძლია ახლა: ყველაფერი ნელდება.",
+        "storage_quota": "თქვენი საცავი სავსეა.",
+        "file_size": "{limit, plural, =0 {ეს ფაილი უფრო დიდია, ვიდრე ეს Bragnan იღებს.} other {ეს ფაილი # მბ-ზე დიდია: ეს Bragnan უფრო დიდს არ იღებს.}}",
+        "service_unreachable": "სერვერის ნაწილი, რომელიც ამას სჭირდება, არ პასუხობს."
+      },
+      "buttons": {
+        "sandbox_workshops": "სახელოსნოს ნახვა",
+        "requests_at_once": "ჩემი მოთხოვნების ნახვა",
+        "worker_full": "ნახეთ, რას აკეთებს სერვერი",
+        "server_strained": "ნახეთ, რას აკეთებს სერვერი",
+        "storage_quota": "ფაილების გახსნა",
+        "service_unreachable": "ჯანმრთელობის გახსნა"
+      },
+      "wait": "ის თავისით გაგრძელდება, როგორც კი შეძლებს.",
+      "waited": "ლოდინის დრო: {time}",
+      "raise": "ლიმიტის შეცვლა",
+      "room": "{count, plural, one {ამ სერვერს შეუძლია #-ის მიღება ერთდროულად.} other {ამ სერვერს შეუძლია მიიღოს #-მდე ერთდროულად.}}",
+      "noRoom": "ამ სერვერს მეტის ადგილი არ აქვს: ამისთვის უფრო დიდია საჭირო.",
+      "ask": "ადამიანებს, რომლებიც მართავენ ამ Bragnan-ს, შეუძლიათ მეტის დაშვება."
     },
     "proposals": {
       "title": "თქვენი ასისტენტის მიერ შემოთავაზებული პარამეტრი",
@@ -17960,6 +18492,7 @@
           "strain": "Sunucu zorlanıyor",
           "sandbox_off": "Kod korumalı alanı kapalı",
           "sandbox_limits": "Kod kum havuzunun sınırları",
+          "limit_reached": "Sık ulaşılan sınır",
           "update": "Bragnan Güncellemesi",
           "slow_request": "Yavaş istek",
           "feature_request": "Özellik talebi",
@@ -18041,6 +18574,7 @@
       "thinking": "Düşünüyor…",
       "success": "Tamamlandı.",
       "queued": "Mesajınızı okuyorum.",
+      "held": "Bir yer bekliyorum.",
       "doing": "{what}…",
       "answering": "Cevabı yazıyorum.",
       "concluding": "Bulduklarımı yazıyorum.",
@@ -18153,6 +18687,32 @@
         "budgetAbout": "Bu isteğin ne harcayabileceği ve ne kadar süre çalışabileceği. Değiştirmek için basın.",
         "budgetRemove": "Kendi bütçesi olmadan"
       }
+    },
+    "blocks": {
+      "kinds": {
+        "sandbox_programs": "{limit, plural, =0 {Program çalıştırmak için boş yer yok.} one {Program çalıştırmak için tek yer dolu.} other {Program çalıştırmak için # yerin tamamı dolu.}}",
+        "sandbox_workshops": "{limit, plural, =0 {Şu anda başka bir atölye açılamaz.} one {Açılabilecek tek atölye kullanımda.} other {Açılabilecek # atölyenin tamamı kullanımda.}}",
+        "requests_at_once": "{limit, plural, =0 {Şu anda yapabileceğiniz kadar çok isteğiniz devam ediyor.} one {Aynı anda yalnızca bir isteğiniz devam edebilir.} other {Devam eden {used} isteğiniz var ve aynı anda en fazla # istek olabilir.}}",
+        "worker_full": "Sunucu aynı anda üstesinden gelebileceği kadar istek üzerinde zaten çalışıyor.",
+        "server_strained": "Sunucunun şu anda yapabileceğinden daha fazla işi var: her şey daha yavaş.",
+        "storage_quota": "Depolama alanınız dolu.",
+        "file_size": "{limit, plural, =0 {Bu dosya, bu Bragnan'ın kabul ettiğinden daha büyük.} other {Bu dosya, bu Bragnan'ın kabul ettiği en fazla # MB'den daha büyük.}}",
+        "service_unreachable": "Bunun için gereken bir sunucu bölümü yanıt vermiyor."
+      },
+      "buttons": {
+        "sandbox_workshops": "Atölyeyi gör",
+        "requests_at_once": "İsteklerimi gör",
+        "worker_full": "Sunucunun ne yaptığını gör",
+        "server_strained": "Sunucunun ne yaptığını gör",
+        "storage_quota": "Dosyalar’ı aç",
+        "service_unreachable": "Sağlık’ı aç"
+      },
+      "wait": "Mümkün olduğunda kendi kendine devam eder.",
+      "waited": "Bekleme süresi: {time}",
+      "raise": "Sınırı değiştir",
+      "room": "{count, plural, one {Bu sunucu aynı anda # tane alabilir.} other {Bu sunucu aynı anda en fazla # tane alabilir.}}",
+      "noRoom": "Bu sunucuda daha fazlası için yer yok: yalnızca daha büyük bir sunucu buna izin verir.",
+      "ask": "Bu Bragnan'ı yöneten kişiler daha fazlasına izin verebilir."
     },
     "proposals": {
       "title": "Asistanınız tarafından önerilen ayar",
@@ -18893,6 +19453,7 @@
           "strain": "Сервер перегружен",
           "sandbox_off": "Песочница кода отключена",
           "sandbox_limits": "Лимиты песочницы кода",
+          "limit_reached": "Часто достигаемый лимит",
           "update": "Обновление Bragnan",
           "slow_request": "Медленный запрос",
           "feature_request": "Запрос функции",
@@ -18974,6 +19535,7 @@
       "thinking": "Думает…",
       "success": "Готово.",
       "queued": "Я читаю ваше сообщение.",
+      "held": "Я жду свободного места.",
       "doing": "{what}…",
       "answering": "Я пишу ответ.",
       "concluding": "Я пишу то, что нашёл.",
@@ -19086,6 +19648,32 @@
         "budgetAbout": "Что может потратить этот запрос и как долго он может работать. Нажмите, чтобы изменить.",
         "budgetRemove": "Без собственного бюджета"
       }
+    },
+    "blocks": {
+      "kinds": {
+        "sandbox_programs": "{limit, plural, =0 {Нет свободного места для запуска программы.} one {Единственное место для запуска программы занято.} few {Все # места для запуска программ заняты.} many {Все # мест для запуска программ заняты.} other {Все # мест для запуска программ заняты.}}",
+        "sandbox_workshops": "{limit, plural, =0 {Сейчас нельзя открыть ещё одну мастерскую.} one {Единственная мастерская, которую можно открыть, занята.} few {Все # мастерские, которые можно открыть, заняты.} many {Все # мастерских, которые можно открыть, заняты.} other {Все # мастерских, которые можно открыть, заняты.}}",
+        "requests_at_once": "{limit, plural, =0 {У вас уже выполняется столько запросов, сколько можно.} one {Одновременно может выполняться только один ваш запрос.} few {У вас выполняется запросов: {used}. Одновременно можно не больше #.} many {У вас выполняется запросов: {used}. Одновременно можно не больше #.} other {У вас выполняется запросов: {used}. Одновременно можно не больше #.}}",
+        "worker_full": "Сервер уже работает над таким числом запросов, какое может выполнять одновременно.",
+        "server_strained": "Сервер перегружен: сейчас всё работает медленнее.",
+        "storage_quota": "Ваше хранилище переполнено.",
+        "file_size": "{limit, plural, =0 {Этот файл больше, чем может принять данный Bragnan.} other {Этот файл больше # МБ — максимального размера, который может принять данный Bragnan.}}",
+        "service_unreachable": "Нужная для этого часть сервера не отвечает."
+      },
+      "buttons": {
+        "sandbox_workshops": "Посмотреть мастерскую",
+        "requests_at_once": "Посмотреть мои запросы",
+        "worker_full": "Посмотреть, что делает сервер",
+        "server_strained": "Посмотреть, что делает сервер",
+        "storage_quota": "Открыть «Файлы»",
+        "service_unreachable": "Открыть «Состояние»"
+      },
+      "wait": "Всё продолжится само, как только станет возможно.",
+      "waited": "Время ожидания: {time}",
+      "raise": "Изменить лимит",
+      "room": "{count, plural, one {Этот сервер может обработать # одновременно.} few {Этот сервер может обработать до # одновременно.} many {Этот сервер может обработать до # одновременно.} other {Этот сервер может обработать до # одновременно.}}",
+      "noRoom": "На этом сервере нет места для большего: нужен сервер мощнее.",
+      "ask": "Те, кто управляет этим Bragnan, могут увеличить лимит."
     },
     "proposals": {
       "title": "Настройка, предложенная вашим ассистентом",
@@ -19826,6 +20414,7 @@
           "strain": "Сервер страждає",
           "sandbox_off": "Пісочниця коду вимкнена",
           "sandbox_limits": "Обмеження пісочниці коду",
+          "limit_reached": "Обмеження, якого часто досягають",
           "update": "Оновлення Bragnan",
           "slow_request": "Повільний запит",
           "feature_request": "Запит функції",
@@ -19907,6 +20496,7 @@
       "thinking": "Думаю…",
       "success": "Готово.",
       "queued": "Я читаю ваше повідомлення.",
+      "held": "Чекаю на вільне місце.",
       "doing": "{what}…",
       "answering": "Я пишу відповідь.",
       "concluding": "Я пишу те, що знайшов.",
@@ -20019,6 +20609,32 @@
         "budgetAbout": "Скільки цей запит може витратити та як довго може працювати. Натисніть, щоб змінити.",
         "budgetRemove": "Без власного бюджету"
       }
+    },
+    "blocks": {
+      "kinds": {
+        "sandbox_programs": "{limit, plural, =0 {Немає вільного місця для запуску програми.} one {Єдине місце для запуску програми зайняте.} few {Усі # місця для запуску програми зайняті.} many {Усі # місць для запуску програми зайняті.} other {Усі # місць для запуску програми зайняті.}}",
+        "sandbox_workshops": "{limit, plural, =0 {Жодна інша майстерня зараз не може бути відкрита.} one {Єдина майстерня, яка може бути відкрита, зайнята.} few {Усі # майстерні, які можуть бути відкриті, зайняті.} many {Усі # майстерень, які можуть бути відкритими, зайняті.} other {Усі # майстерень, які можуть бути відкритими, зайняті.}}",
+        "requests_at_once": "{limit, plural, =0 {У вас уже виконується стільки запитів, скільки можна.} one {Одночасно може виконуватися лише один ваш запит.} few {У вас виконується запитів: {used}. Одночасно можна не більше #.} many {У вас виконується запитів: {used}. Одночасно можна не більше #.} other {У вас виконується запитів: {used}. Одночасно можна не більше #.}}",
+        "worker_full": "Сервер уже працює над такою кількістю запитів, яку може виконувати одночасно.",
+        "server_strained": "Сервер має більше роботи, ніж може виконати зараз: усе працює повільніше.",
+        "storage_quota": "Ваше сховище заповнене.",
+        "file_size": "{limit, plural, =0 {Цей файл більший, ніж приймає цей Bragnan.} other {Цей файл більший за # МБ: більших цей Bragnan не приймає.}}",
+        "service_unreachable": "Потрібна для цього частина сервера не відповідає."
+      },
+      "buttons": {
+        "sandbox_workshops": "Переглянути майстерню",
+        "requests_at_once": "Переглянути мої запити",
+        "worker_full": "Подивитися, що робить сервер",
+        "server_strained": "Подивитися, що робить сервер",
+        "storage_quota": "Відкрити «Файли»",
+        "service_unreachable": "Відкрити «Стан»"
+      },
+      "wait": "Усе продовжиться само, щойно стане можливо.",
+      "waited": "Час очікування: {time}",
+      "raise": "Змінити ліміт",
+      "room": "{count, plural, one {Цей сервер може прийняти # одночасно.} few {Цей сервер може прийняти до # одночасно.} many {Цей сервер може прийняти до # одночасно.} other {Цей сервер може прийняти до # одночасно.}}",
+      "noRoom": "На цьому сервері немає місця для більшого: потрібен потужніший.",
+      "ask": "Люди, які керують цим Bragnan, можуть дозволити більше."
     },
     "proposals": {
       "title": "Налаштування, запропоноване вашим помічником",

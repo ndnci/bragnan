@@ -1789,6 +1789,7 @@
     },
     "say": {
       "queued": "Ich lese deine Nachricht.",
+      "held": "Ich warte auf einen Platz.",
       "doing": "{what}…",
       "answering": "Ich schreibe die Antwort.",
       "done": "{count, plural, one {Fertig nach einer Aktion.} other {Fertig nach # Aktionen.}}",
@@ -1855,6 +1856,42 @@
       "over": "Diese Anfrage ist beendet.",
       "researchNotAllowed": "Deine Rolle beinhaltet kein Deep Research."
     }
+  },
+  "blocks": {
+    "kinds": {
+      "sandbox_programs": "{limit, plural, =0 {Kein Platz ist frei, um ein Programm auszuführen.} =2 {Beide Plätze zum Ausführen eines Programms sind belegt.} one {Der einzige Platz zum Ausführen eines Programms ist belegt.} other {Alle # Plätze zum Ausführen eines Programms sind belegt.}}",
+      "sandbox_workshops": "{limit, plural, =0 {Es kann jetzt kein weiterer Workshop geöffnet werden.} =2 {Beide Workshops, die geöffnet werden können, sind in Benutzung.} one {Der einzige Workshop, der geöffnet werden kann, ist in Benutzung.} other {Alle # Workshops, die geöffnet werden können, sind in Benutzung.}}",
+      "requests_at_once": "{limit, plural, =0 {Bei dir laufen schon so viele Anfragen wie möglich.} one {Du kannst immer nur eine Anfrage gleichzeitig laufen lassen.} other {Bei dir laufen {used} Anfragen, und # sind gleichzeitig höchstens möglich.}}",
+      "worker_full": "Der Server arbeitet schon an so vielen Anfragen, wie er gleichzeitig kann.",
+      "server_strained": "Der Server hat derzeit mehr Arbeit, als er bewältigen kann: alles läuft langsamer.",
+      "storage_quota": "Dein Speicher ist voll.",
+      "file_size": "{limit, plural, =0 {Diese Datei ist größer, als dieses Bragnan annimmt.} other {Diese Datei ist größer als # MB, mehr nimmt dieses Bragnan nicht an.}}",
+      "service_unreachable": "Ein Teil des Servers, der dafür nötig ist, antwortet nicht."
+    },
+    "names": {
+      "sandbox_programs": "Plätze zum Ausführen von Programmen",
+      "sandbox_workshops": "Offene Werkstätten",
+      "requests_at_once": "Laufende Anfragen einer Person",
+      "worker_full": "Laufende Anfragen auf dem Server",
+      "server_strained": "Auslastung des Servers",
+      "storage_quota": "Speicher einer Person",
+      "file_size": "Größe einer Datei",
+      "service_unreachable": "Teile des Servers"
+    },
+    "buttons": {
+      "sandbox_workshops": "Werkstatt anzeigen",
+      "requests_at_once": "Meine Anfragen anzeigen",
+      "worker_full": "Anzeigen, was der Server tut",
+      "server_strained": "Anzeigen, was der Server tut",
+      "storage_quota": "Dateien öffnen",
+      "service_unreachable": "Zustand öffnen"
+    },
+    "wait": "Es geht von selbst weiter, sobald es möglich ist.",
+    "waited": "Wartezeit: {time}",
+    "raise": "Limit ändern",
+    "room": "{count, plural, one {Dieser Server kann # gleichzeitig verarbeiten.} other {Dieser Server kann bis zu # gleichzeitig verarbeiten.}}",
+    "noRoom": "Dieser Server hat keinen Platz für mehr: Das ginge nur mit einem größeren.",
+    "ask": "Wer dieses Bragnan betreibt, kann mehr erlauben."
   },
   "cards": {
     "title": "Anfragen",
@@ -2755,6 +2792,7 @@
         "strain": "Der Server leidet",
         "sandbox_off": "Die Code-Sandbox ist ausgeschaltet",
         "sandbox_limits": "Grenzen der Code-Sandbox",
+        "limit_reached": "Oft erreichte Grenze",
         "update": "Update von Bragnan",
         "slow_request": "Langsame Anfrage",
         "feature_request": "Gewünschte Funktion",
@@ -4747,6 +4785,13 @@
           "publications": "Den Katalog fragen, ob die gesendeten Apps und Skills akzeptiert wurden",
           "other": "Etwas anderes"
         }
+      },
+      "limits": {
+        "title": "Häufig erreichte Limits",
+        "ok": "Keine in den letzten sieben Tagen: niemand musste auf einen Platz warten.",
+        "warning": "{count, plural, one {In den letzten sieben Tagen mussten Leute oft wegen dieses Limits warten.} other {In den letzten sieben Tagen mussten Leute oft wegen dieser Limits warten.}}",
+        "unknown": "Bragnan konnte das nicht prüfen. Es zählt nicht als OK.",
+        "item": "{what}: Grenze seit {since} {times, plural, one {# Mal} other {# Mal}} erreicht."
       },
       "web_search": {
         "title": "Websuche",

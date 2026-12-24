@@ -210,10 +210,6 @@ async fn next_settings(
     }
 }
 
-/// Requests and what the agent does aside, at the same time: they mostly wait for models and sites.
-const AGENT_PLACES: usize = 12;
-/// How many of them one person takes at most: their long researches never hold up the others.
-const AGENT_PLACES_PER_PERSON: i64 = 4;
 /// Everything else at the same time.
 const OTHER_PLACES: usize = 4;
 /// Each request asks the database for a connection now and then, so the worker keeps enough.
@@ -221,7 +217,8 @@ const DB_CONNECTIONS: u32 = 20;
 
 fn lanes() -> Vec<Lane> {
     vec![
-        Lane::new(vec![bragnan_agent::RUN_QUEUE.into()], AGENT_PLACES).per_person(AGENT_PLACES_PER_PERSON),
+        Lane::new(vec![bragnan_agent::RUN_QUEUE.into()], bragnan_agent::RUN_PLACES)
+            .per_person(bragnan_agent::RUN_PLACES_PER_PERSON),
         Lane::new(
             vec![
                 DEFAULT_QUEUE.into(),

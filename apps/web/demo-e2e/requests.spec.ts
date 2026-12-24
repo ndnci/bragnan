@@ -93,6 +93,28 @@ test("without a plan, the actions on a subject are one step", async ({ page }) =
   await expect(says(page).getByRole("button", { name: "Pause" })).toBeVisible();
 });
 
+test("a step that waits says for what, since when, and what can be done", async ({ page }) => {
+  await ask(page, [
+    ...started,
+    action("1", "run_code", "Run code"),
+    [
+      "step.updated",
+      {
+        step_id: "1",
+        status: "running",
+        blocked: { kind: "sandbox_programs", used: 2, limit: 2, recommended: 4 },
+        since: new Date(Date.now() - 12_000).toISOString(),
+      },
+    ],
+  ]);
+  const note = says(page).getByTestId("blocked-note");
+  await expect(note).toContainText("Both places to run a program are taken. It goes on by itself");
+  await expect(note).toContainText(/Waiting time: \d+ sec/);
+  await expect(note).toContainText("up to 4 at the same time");
+  await note.getByRole("button", { name: "Change the limit" }).click();
+  await expect(page).toHaveURL(/\/admin\/instance/);
+});
+
 test("the plan is followed, and what is added to it shows up", async ({ page }) => {
   await ask(page, [
     ...started,

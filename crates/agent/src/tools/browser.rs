@@ -99,7 +99,7 @@ struct Shared {
 }
 
 fn failed(e: bragnan_core::Error) -> ToolError {
-    ToolError::Failed(e.message)
+    e.into()
 }
 
 /// Whether the site refused the address the page was asked from, as the driver saw it.
@@ -644,7 +644,7 @@ impl Shared {
                 Err(DriverError::Timeout) => {
                     Err(ToolError::Failed("The browser did not answer in time.".into()))
                 }
-                Err(DriverError::Unavailable(e)) => Err(ToolError::Failed(e.message)),
+                Err(DriverError::Unavailable(e)) => Err(e.into()),
                 Err(DriverError::Refused { message, reason }) => Err(
                     if reason.starts_with("invalid") || matches!(reason.as_str(), "not_found" | "ambiguous") {
                         ToolError::Invalid(message)

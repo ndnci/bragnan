@@ -7,6 +7,7 @@ import { useReportSlow, useRunLimits } from "@/lib/api";
 import { isSlow } from "@/lib/serverWork";
 import { useUi } from "@/lib/store";
 import { useNotify } from "../panels/ui";
+import { BlockedNote } from "./BlockedNote";
 
 /** A request that takes far longer than it should: whom to tell, or where to look for who runs the server. */
 export function SlowNote({ runId, phase }: { runId: string; phase: string }) {
@@ -17,6 +18,9 @@ export function SlowNote({ runId, phase }: { runId: string; phase: string }) {
   const openSettings = useUi((s) => s.openSettings);
   const report = useReportSlow();
   const notify = useNotify();
+  // It says what it waits for as soon as that is known, without waiting to be late.
+  if (run?.status === "queued" && phase === "queued" && run.waits)
+    return <BlockedNote blocked={run.waits} since={run.created_at} className="mt-2" />;
   // Asked for every few seconds: once it has started, an older answer that says it waits is not told.
   if (!run || run.status !== phase || !isSlow({ ...run, research: researching(run.research) }, now.getTime()))
     return null;
