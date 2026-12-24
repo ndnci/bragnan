@@ -584,6 +584,7 @@ dependencies = [
  "bragnan-storage",
  "bragnan-tasks",
  "bragnan-vault",
+ "bragnan-views",
  "ciborium",
  "csv",
  "dotenvy",

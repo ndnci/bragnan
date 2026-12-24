@@ -347,7 +347,7 @@ pub async fn transcribe_local(
     let model = crate::voice_local::pick_stt(&status, s.stt_model.as_deref()).ok_or_else(|| {
         Error::new(
             ErrorKind::Unavailable,
-            "No speech-to-text model is installed on this instance: an administrator can add one in My Bragnan → Voice.",
+            "No speech-to-text model is installed on this instance: an administrator adds one in Administration → Voice models.",
         )
     })?;
     service.transcribe(&model, audio, language).await
@@ -364,7 +364,7 @@ pub async fn speak_local(
     let voice = crate::voice_local::pick_voice(&status, s.voice.as_deref(), language).ok_or_else(|| {
         Error::new(
             ErrorKind::Unavailable,
-            "No voice is installed on this instance: an administrator can add one in My Bragnan → Voice.",
+            "No voice is installed on this instance: an administrator adds one in Administration → Voice models.",
         )
     })?;
     service.speak(&voice, text, s.rate).await

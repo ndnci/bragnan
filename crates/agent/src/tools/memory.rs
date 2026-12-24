@@ -658,11 +658,13 @@ static SAVE_PERSON: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
     title: "Update a contact card",
     description: "Creates or updates the card of someone the user knows: relationship, birthday, \
                   nickname, notes. Fields the user confirmed themselves are never overwritten. \
-                  Birthday as day and month, with the year only when known.",
+                  Birthday as day and month, with the year only when known. For the user's own card, give \
+                  \"me\": true and no name.",
     parameters: json!({
         "type": "object",
         "properties": {
             "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+            "me": { "type": "boolean", "description": "The card of the user themselves, not of someone they know." },
             "first_name": { "type": "string", "maxLength": 100 },
             "last_name": { "type": "string", "maxLength": 100 },
             "nickname": { "type": "string", "maxLength": 100 },
@@ -679,7 +681,6 @@ static SAVE_PERSON: LazyLock<ToolDef> = LazyLock::new(|| ToolDef {
             },
             "notes": { "type": "string", "maxLength": 2000 }
         },
-        "required": ["name"],
         "additionalProperties": false
     }),
     effect: Effect::Write,
@@ -727,12 +728,27 @@ impl Tool for SavePerson {
                     subject: None,
                 });
             }
-            let existing = people::list(&mut tx, Some(&name), 5)
-                .await?
-                .into_iter()
-                .find(|p| p.row.owned && p.row.name.eq_ignore_ascii_case(&name));
             let who = if self.reading { "import" } else { "agent" };
+            // An import tells of the people somebody knew: which of them the person is, they say themselves.
+            let me = !self.reading && args.get("me").and_then(Value::as_bool) == Some(true);
+            if !me && name.is_empty() {
+                return Err(ToolError::Invalid(
+                    "give the person's name, or \"me\": true for the user".into(),
+                ));
+            }
+            let existing = if me {
+                None
+            } else {
+                people::list(&mut tx, Some(&name), 5)
+                    .await?
+                    .into_iter()
+                    .find(|p| p.row.owned && p.row.name.eq_ignore_ascii_case(&name))
+            };
             let (person, verb) = match existing {
+                None if me => {
+                    let (p, made) = people::myself(&mut tx, ctx.scope, fields, who).await?;
+                    (p, if made { "Created" } else { "Updated" })
+                }
                 Some(p) => (
                     people::apply(&mut tx, p.row.entity_id, fields, who).await?,
                     "Updated",

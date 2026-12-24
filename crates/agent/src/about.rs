@@ -7,9 +7,9 @@
 use bragnan_core::access::{Capabilities, Capability};
 use bragnan_core::app_links;
 use bragnan_core::error::Error;
-use bragnan_db::{Tx, db_err, sqlx};
+use bragnan_db::{Db, Tx, db_err, sqlx};
 
-use crate::feature_requests::{Feature, Here};
+use crate::feature_requests::{self, Feature, Here, Setup};
 
 /// What a feature needs before it works.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -24,6 +24,69 @@ pub enum Needs {
     Tool(&'static str),
     /// A chat app an administrator set up, and the person's own chat linked to it.
     ChatApp,
+    /// A part of the instance that no request asks for by itself, but that changes what Bragnan does.
+    Part(Part),
+}
+
+/// A part of the instance an administrator sets up or installs, besides [`Feature`].
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Part {
+    /// Memory and files found by what they mean.
+    Meaning,
+    /// The email account the server sends from.
+    Outgoing,
+    Antivirus,
+    /// Models that run on this server.
+    LocalModels,
+}
+
+impl Part {
+    /// What `propose_setting` calls it, for what is installed.
+    const fn proposed_as(self) -> Option<&'static str> {
+        match self {
+            Self::Meaning | Self::Outgoing => None,
+            Self::Antivirus => Some("part.antivirus"),
+            Self::LocalModels => Some("part.models"),
+        }
+    }
+}
+
+/// Which parts are there.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct Parts {
+    pub meaning: bool,
+    pub outgoing: bool,
+    pub antivirus: bool,
+    pub local_models: bool,
+}
+
+impl Parts {
+    /// `meaning`: the model that searches by meaning answers.
+    pub async fn read(db: &Db, setup: &Setup, meaning: bool) -> Result<Self, Error> {
+        let outgoing = setup.outgoing
+            || sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM instance_mail)")
+                .fetch_one(db.system())
+                .await
+                .map_err(db_err)?;
+        let antivirus = bragnan_files::scan::address(db.system(), setup.antivirus.then_some("set"))
+            .await?
+            .is_some();
+        Ok(Self {
+            meaning,
+            outgoing,
+            antivirus,
+            local_models: setup.local_models,
+        })
+    }
+
+    const fn has(self, part: Part) -> bool {
+        match part {
+            Part::Meaning => self.meaning,
+            Part::Outgoing => self.outgoing,
+            Part::Antivirus => self.antivirus,
+            Part::LocalModels => self.local_models,
+        }
+    }
 }
 
 /// What a person connects.
@@ -36,6 +99,18 @@ pub enum Account {
     Api,
     Github,
     CardIssuer,
+}
+
+impl Account {
+    pub const ALL: [Self; 7] = [
+        Self::Email,
+        Self::Calendar,
+        Self::Drive,
+        Self::Mcp,
+        Self::Api,
+        Self::Github,
+        Self::CardIssuer,
+    ];
 }
 
 /// What this person connected.
@@ -141,6 +216,7 @@ pub const THINGS: &[Thing] = &[
     thing("Training", "/account/training", "Models of the person's own, trained by train_model on a table (CSV) of their Files to foresee one of its columns: who leaves, a price, a duration. Measured on rows kept aside and compared with a guess; the result is an ONNX file. Needs the workshop and its machine learning kit.").needs(Needs::Feature(Feature::Workshop)).role(Capability::Workshop),
     thing("Robots in a simulation", "/account/training", "A simulated robot learns by trying (reinforcement learning) to balance a pole, swim, run, hop or walk, for 5 to 45 minutes on this server. train_robot starts it; its page shows how it progresses, what it is worth and one of its tries in 3D. It needs the workshop and the simulation kit. No real robot is driven.").needs(Needs::Tool("train_robot")).role(Capability::Workshop),
     thing("Small models taught a task", "/account/training", "A small model that does one precise task always the same way (a tone, a format, sorting messages). teach_model has examples written; the person reads them and sends them to a training service, Together AI or a LocalAI of the administrator, set up in Administration, Connected services. It may cost money: the person gives a limit first.").needs(Needs::Tool("teach_model")).role(Capability::OwnModels),
+    thing("First conversation", "/", "For someone who does not know where to begin: the button under the greeting, as long as they have no topic (`/start` in the terminal's chat). Bragnan asks a few short questions, says what it understood, saves it once they agree, puts what identifies them on their own card in Memory, People, and offers what to start with. Later, they only have to say it: get to know me."),
     // What is kept.
     thing("Files", "/files", "Folders, versions, trash, favourites, automatic sorting, links to share a file. Text files (notes, Markdown, code, .env) are edited in place."),
     thing("Storage", "/account/storage", "How much of their space the person's files take. Administrators choose where everyone's files are kept in Administration, File storage."),
@@ -181,12 +257,15 @@ pub const THINGS: &[Thing] = &[
     thing("Import from another assistant", "/account/import", "Brings memories, conversations, automations (paused), tasks, skills, files and keys of another assistant, shows them before, counts them after, and keeps the original archive."),
     thing("Health", "/health", "The state of the server and of each part, and what to do when one is wrong. What Bragnan tried several times and gave up is there, with a button to try it again."),
     // Administration.
+    thing("Search by meaning", "/admin/memory", "Memories, files and past requests are found by what they mean, not only by their words, with a small model on this server or a provider's.").needs(Needs::Part(Part::Meaning)),
+    thing("Email sent by this server", "/admin/outgoing", "Invitations, password links, notifications and digests by email. Not the person's own email accounts.").needs(Needs::Part(Part::Outgoing)),
+    thing("Antivirus", "/admin/server", "New files are checked for viruses.").needs(Needs::Part(Part::Antivirus)),
     thing("Roles", "/admin/roles", "What each person may do here: the roles, and who has which.").role(Capability::Roles),
     thing("Apps for everyone", "/admin/apps", "Which apps people may install, and those everybody has.").role(Capability::Apps),
     thing("The server's GitHub app", "/admin/github-app", "Lets people connect their GitHub account to Bragnan.").role(Capability::Connections),
     thing("Administration", "/admin", "Accounts, roles, shared models, limits, the server's parts.").role(Capability::Server),
     thing("How free Bragnan is", "/admin/autonomy", "Careful, free for administrators, or free: what it does without asking, for whom, and what always asks.").role(Capability::Features),
-    thing("Models on this server", "/admin/local-models", "Installs, downloads and removes models that run on this server, without a provider.").role(Capability::Models),
+    thing("Models on this server", "/admin/local-models", "Installs, downloads and removes models that run on this server, without a provider.").needs(Needs::Part(Part::LocalModels)).role(Capability::Models),
     thing("Backups and optional parts", "/admin/server", "Backups now or every night and which ones are kept, antivirus, voice, code sandbox, email addresses, how much memory each service of Bragnan may take, restarting Bragnan or the server itself. Only a person can change that memory or restart either, from that screen.").role(Capability::Server),
     thing("Server activity", "/admin/work", "What the server uses (processor, memory, disk, graphics cards, each part) and everything it works on, for everybody, with what takes longer than it should; only a person can stop something, from that screen.").role(Capability::Server),
     thing("Updates", "/admin/updates", "New versions, what they change, installing one; which ones install themselves, and at what time.").role(Capability::Server),
@@ -199,6 +278,8 @@ pub enum State {
     Ready,
     /// Off or not set up on this instance: asked for with `request_feature`.
     Off(Feature),
+    /// A part an administrator has not set up or installed.
+    NotSetUp(Part),
     /// Nothing of theirs is connected.
     NotConnected,
     /// This instance does not have it.
@@ -210,6 +291,7 @@ pub enum State {
 /// What is needed to say where everything stands.
 pub struct Person<'a> {
     pub here: &'a Here,
+    pub parts: Parts,
     pub accounts: Accounts,
     pub has: Capabilities,
     /// Every tool of the instance.
@@ -234,6 +316,8 @@ impl Person<'_> {
             Needs::ChatApp if self.accounts.chat => State::Ready,
             Needs::ChatApp if self.here.setup.chat_apps.is_empty() => State::Off(Feature::ChatApp),
             Needs::ChatApp => State::NotConnected,
+            Needs::Part(p) if self.parts.has(p) => State::Ready,
+            Needs::Part(p) => State::NotSetUp(p),
         }
     }
 
@@ -251,6 +335,13 @@ impl Person<'_> {
                     f.as_str()
                 ),
                 None => format!("off; ask for it with request_feature `{}`", f.as_str()),
+            },
+            State::NotSetUp(p) => match p.proposed_as() {
+                Some(id) => format!("not installed; propose it with propose_setting `{id}`"),
+                None if known_to(t.path, self.has) => {
+                    format!("not set up; the person can do it, on [its screen]({})", t.path)
+                }
+                None => "not set up; an administrator does it in Administration".to_owned(),
             },
             State::NotConnected => match t.needs {
                 Needs::ChatApp => format!(
@@ -273,6 +364,132 @@ impl Person<'_> {
         } else {
             format!("- {}: {state}.{place}", t.name)
         }
+    }
+}
+
+/// What the instructions may say of the person.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum About {
+    Person,
+    /// Nothing of theirs: a private request without memory.
+    Instance,
+}
+
+impl Person<'_> {
+    /// What they cannot have now, in a few words, for the instructions of a request whose model uses
+    /// tools: only what changes an answer. `about_bragnan` says the rest.
+    pub fn without(&self) -> String {
+        let refused = self.refused();
+        let mut off = feature_requests::off(self.here);
+        off.extend(
+            [Feature::Voice, Feature::ChatApp]
+                .into_iter()
+                .filter(|f| match f {
+                    Feature::ChatApp => self.here.setup.chat_apps.is_empty(),
+                    f => !f.is_on(self.here),
+                }),
+        );
+        // What their role does not allow is not worth asking for.
+        off.retain(|f| !refused.iter().any(|t| t.needs == Needs::Feature(*f)));
+        let mut said = String::new();
+        if !off.is_empty() {
+            let list: Vec<String> = off
+                .iter()
+                .map(|f| {
+                    let how = if f.set_up_in().is_some() {
+                        "not set up"
+                    } else {
+                        "off"
+                    };
+                    format!("{} ({}; {how})", f.as_str(), f.gives())
+                })
+                .collect();
+            said.push_str(&format!(
+                "\nNot there on this instance now: {}. When a request needs one of them, do not answer that \
+                 you cannot: ask for it with request_feature. Never ask for one your tools can do without.",
+                list.join(", ")
+            ));
+        }
+        if !self.parts.meaning {
+            said.push_str(
+                "\nMemory and files are searched by their words only, not by meaning: when nothing is found, \
+                 try other words before you say that there is nothing.",
+            );
+        }
+        let unconnected: Vec<String> = THINGS
+            .iter()
+            .filter(|t| self.state(t) == State::NotConnected)
+            .map(link)
+            .collect();
+        if !unconnected.is_empty() {
+            said.push_str(&format!(
+                "\nThe person has connected none of these: {}. When a request needs one, say so and give \
+                 its link.",
+                unconnected.join(", ")
+            ));
+        }
+        if !refused.is_empty() {
+            let names: Vec<&str> = refused.iter().map(|t| t.name).collect();
+            said.push_str(&format!(
+                "\nTheir role does not allow: {}. Only an administrator changes a role.",
+                names.join(", ")
+            ));
+        }
+        said
+    }
+
+    /// Everything Bragnan does and where it stands, in short, for a model that cannot use tools: it could
+    /// not look it up, and would answer that Bragnan does not do it.
+    pub fn whole(&self, about: About) -> String {
+        let (mut ready, mut not) = (Vec::new(), Vec::new());
+        let refused = self.refused();
+        for t in THINGS {
+            match self.state(t) {
+                State::Ready => ready.push(link(t)),
+                State::NotConnected if about == About::Instance => ready.push(link(t)),
+                State::NotConnected => not.push(format!("{} (nothing connected yet)", link(t))),
+                State::Off(_) | State::NotSetUp(_) | State::Absent => {
+                    let known = known_to(t.path, self.has);
+                    let how = if known && t.path.starts_with("/admin") {
+                        "not set up yet, on that screen"
+                    } else {
+                        "not set up yet, by an administrator"
+                    };
+                    let name = if known { link(t) } else { t.name.to_owned() };
+                    not.push(format!("{name} ({how})"));
+                }
+                State::NotAllowed if refused.iter().any(|r| r.name == t.name) => {
+                    not.push(format!("{} (their role does not allow it)", t.name));
+                }
+                State::NotAllowed => {}
+            }
+        }
+        format!(
+            "\nYou answer without tools, because the model that writes now cannot use them. Bragnan itself \
+             does much more, and another model does it when asked: the person chooses one in the + menu of \
+             the message box. When a request needs something below, never say that Bragnan cannot: say in a \
+             sentence that this model cannot, and give the link as written, [words](/address). It opens in \
+             the app. Never invent an address.\nThere now: {}.\nNot there now: {}.",
+            ready.join(", "),
+            not.join(", ")
+        )
+    }
+
+    /// What people use that their role does not allow. The screens of Administration are nobody's to miss.
+    fn refused(&self) -> Vec<&'static Thing> {
+        THINGS
+            .iter()
+            .filter(|t| t.role.is_some_and(|c| !c.administration() && !self.has.has(c)))
+            .collect()
+    }
+}
+
+/// Its name, as a link when it has a screen of its own.
+fn link(t: &Thing) -> String {
+    if t.path == "/" {
+        t.name.to_owned()
+    } else {
+        format!("[{}]({})", t.name, t.path)
     }
 }
 
@@ -378,6 +595,7 @@ mod tests {
         let member: Capabilities = [Capability::Browser, Capability::Code].into_iter().collect();
         let person = |has| Person {
             here: &here,
+            parts: Parts::default(),
             accounts: Accounts::default(),
             has,
             tools: &[],
@@ -400,6 +618,133 @@ mod tests {
         let admin: Capabilities = Capability::ALL.iter().copied().collect();
         let line = person(admin).line(of("Web search"), true);
         assert!(line.contains("(/admin/services)"), "{line}");
+        // A part: proposed when it is installed, on its screen when it is set up there.
+        assert!(
+            p.line(of("Antivirus"), false)
+                .contains("propose_setting `part.antivirus`")
+        );
+        assert!(
+            p.line(of("Search by meaning"), false)
+                .contains("an administrator does it")
+        );
+        assert!(
+            person(admin)
+                .line(of("Search by meaning"), false)
+                .contains("[its screen](/admin/memory)")
+        );
+    }
+
+    #[test]
+    fn the_instructions_say_what_is_not_there() {
+        let here = Here {
+            features: Features::default(),
+            sandbox: true,
+            setup: Setup::default(),
+        };
+        let none = |has, accounts| Person {
+            here: &here,
+            parts: Parts::default(),
+            accounts,
+            has,
+            tools: &[],
+        };
+        let member: Capabilities = [Capability::Code, Capability::Connect].into_iter().collect();
+        let said = none(member, Accounts::default()).without();
+        for word in [
+            "search (searching the web; not set up)",
+            "voice (",
+            "chat_app (",
+            "[Email](/account/email)",
+            "by their words only",
+            "role does not allow: Deep research",
+        ] {
+            assert!(said.contains(word), "{word}: {said}");
+        }
+        // Not worth asking for: their role would still refuse it. Nor is Administration something to miss.
+        assert!(
+            !said.contains("browser (") && !said.contains("Roles") && !said.contains("/admin"),
+            "{said}"
+        );
+        // Nothing is missing: nothing is said.
+        let all: Capabilities = Capability::ALL.iter().copied().collect();
+        let full = Here {
+            features: Features {
+                internet: true,
+                browser: true,
+                app_builds: true,
+                workshop: true,
+            },
+            sandbox: true,
+            setup: Setup {
+                search: true,
+                voice: true,
+                chat_apps: vec!["Telegram"],
+                ..Setup::default()
+            },
+        };
+        let everything = Person {
+            here: &full,
+            parts: Parts {
+                meaning: true,
+                outgoing: true,
+                antivirus: true,
+                local_models: true,
+            },
+            accounts: Accounts {
+                email: true,
+                calendar: true,
+                drive: true,
+                chat: true,
+                mcp: true,
+                api: true,
+                github: true,
+                card_issuer: true,
+            },
+            has: all,
+            tools: &[],
+        };
+        assert_eq!(everything.without(), "");
+    }
+
+    #[test]
+    fn a_model_without_tools_knows_what_bragnan_does() {
+        let here = Here::default();
+        let person = |has| Person {
+            here: &here,
+            parts: Parts::default(),
+            accounts: Accounts::default(),
+            has,
+            tools: &[],
+        };
+        let member: Capabilities = [Capability::Connect, Capability::Media].into_iter().collect();
+        let said = person(member).whole(About::Person);
+        let (there, not) = said.split_once("Not there now:").unwrap();
+        assert!(there.contains("[Files](/files)") && there.contains("[Tasks and reminders](/tasks)"));
+        assert!(
+            not.contains("[Calendar](/calendar) (nothing connected yet)"),
+            "{not}"
+        );
+        assert!(
+            not.contains("Web search (not set up yet, by an administrator)"),
+            "{not}"
+        );
+        assert!(
+            not.contains("Deep research (their role does not allow it)"),
+            "{not}"
+        );
+        // Only the screens they can open are linked, and Administration is not listed to them.
+        assert!(!said.contains("/admin") && !said.contains("Updates"), "{said}");
+        // A private request without memory says nothing of what they connected.
+        let blank = person(member).whole(About::Instance);
+        assert!(!blank.contains("nothing connected yet") && blank.contains("[Calendar](/calendar)"));
+        let admin: Capabilities = Capability::ALL.iter().copied().collect();
+        let said = person(admin).whole(About::Person);
+        assert!(
+            said.contains("[Web search](/admin/services) (not set up yet, on that screen)"),
+            "{said}"
+        );
+        // Every address is one the app opens; the test of the table checks them.
+        assert!(said.len() < 6000, "{} characters at each request", said.len());
     }
 
     #[test]

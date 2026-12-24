@@ -52,6 +52,8 @@
   "presence": {
     "greeting": "Ne düşünüyorsunuz?",
     "greetingNamed": "Ne düşünüyorsunuz, {name}?",
+    "start": "Nereden başlayacağımı bilmiyorum",
+    "startAsk": "Nereden başlayacağımı bilmiyorum. Bana yardım edebilmek için beni tanı.",
     "state": {
       "idle": "Hazır",
       "listening": "Dinliyor",
@@ -1884,7 +1886,9 @@
       "gone": "{time} silinecek",
       "show": "Özel konuşmaları burada göster",
       "hide": "Özel konuşmaları burada gizle"
-    }
+    },
+    "first": "Bu konudaki ilk soru",
+    "last": "Bu konudaki son soru"
   },
   "answer": {
     "title": "Cevap",
@@ -1902,7 +1906,19 @@
     "copied": "Kopyalandı",
     "table": "Tablo",
     "ticked": "Tamamlandı",
-    "notTicked": "Tamamlanmadı"
+    "notTicked": "Tamamlanmadı",
+    "asked": "Sorduğunuz:",
+    "none": "Bu isteğin cevabı yok.",
+    "copy": {
+      "label": "Cevabı kopyala",
+      "text": "Cevabı kopyala",
+      "more": "Diğer kopyalama yolları",
+      "picture": "Resim olarak kopyala",
+      "save": "Resim olarak kaydet",
+      "copied": "Kopyalandı.",
+      "saved": "Resim indirilenlerinizde.",
+      "failed": "Kopyalanamadı. Metni seçip kendiniz kopyalayın."
+    }
   },
   "views": {
     "drawing": "Çizim…",
@@ -2242,6 +2258,10 @@
       "age": "{age} yaşında",
       "mentions": "{count, plural, one {bir kez bahsedildi} other {# kez bahsedildi}}",
       "fromAgent": "Kısmen öğrenildi",
+      "self": "Siz",
+      "selfInfo": "Kendi kartınız: Bragnan bunun sizinle ilgili olduğunu bilir ve kim olduğunuzu söylediğinizde doldurur.",
+      "isSelf": "Bu benim",
+      "isSelfHelp": "Yalnızca bir kart sizindir. Bu işaret başka bir karttaysa ondan kaldırılır; o kart listede kalır.",
       "name": "Ad",
       "relationship": "İlişki",
       "nickname": "Takma ad",
@@ -4616,6 +4636,26 @@
           "publications": "Kataloğa gönderilen uygulama ve becerilerin kabul edilip edilmediğini sorma",
           "other": "Başka bir şey"
         }
+      },
+      "web_search": {
+        "title": "Web arama",
+        "ok": "Bragnan, web'de {service} ile arama yapar.",
+        "off": "Hiçbir arama hizmeti ayarlanmamış. Bragnan, adresi olduğunda bir sayfayı okuyabilir ancak bir sayfa arayamaz.",
+        "warning": "Bu sunucunun arama hizmeti adresinde yanıt vermiyor. Bragnan, yanıt verene kadar web'de arama yapamaz.",
+        "action": "Web aramayı ayarlayın"
+      },
+      "memory_search": {
+        "title": "Bellek araması",
+        "ok": "Anılar ve dosyalar, sadece sözcükleriyle değil, anlamlarıyla da bulunur.",
+        "preparing": "Model mevcut ve Bragnan'ın bildikleri onun için hazırlanıyor. O zamana kadar arama yalnızca sözcükleri kullanır.",
+        "off": "Bunun için bir model kurulmamış: anılar ve dosyalar yalnızca sözcükleriyle bulunur.",
+        "action": "Bellek aramayı ayarlayın"
+      },
+      "chat_apps": {
+        "title": "Sohbet uygulamaları",
+        "ok": "İnsanlar Bragnan ile şuradan konuşabilir: {apps}.",
+        "off": "Hiçbir sohbet uygulaması ayarlanmamış, bu nedenle kimse Bragnan ile Telegram, WhatsApp veya başka bir uygulamadan konuşamaz.",
+        "action": "Bir sohbet uygulaması ayarlayın"
       }
     },
     "engineSays": "Motorun yanıtladığı",

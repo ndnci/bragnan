@@ -194,6 +194,13 @@ export default function Chat() {
       () => undefined,
     );
   };
+  // Someone who never asked anything is offered a way to begin.
+  const topics = useQuery({
+    queryKey: ["topics", "any", instance?.id],
+    enabled: turns.length === 0 && !demo,
+    queryFn: () => unwrap(api.GET("/api/v1/runs/topics", { params: { query: { limit: 1 } } })),
+  });
+  const lost = !demo && topics.data?.total === 0;
 
   useEffect(() => {
     const all = follows.current;
@@ -320,8 +327,9 @@ export default function Chat() {
     }
   };
 
-  /** Sends what is written with all that goes with it, or an answer picked in a card (`apart`). */
-  const send = async (m: Message, apart = false) => {
+  /** Sends what is written with all that goes with it, or an answer picked in a card (`apart`).
+   *  `introduction`: the first conversation, where the assistant gets to know the person. */
+  const send = async (m: Message, apart = false, introduction = false) => {
     const text = m.text.trim();
     const { items } = m.draft;
     if (!session || sending) return;
@@ -347,6 +355,7 @@ export default function Chat() {
             research: m.options.research || undefined,
             budget_micros: m.options.budgetMicros ?? undefined,
             time_limit_min: m.options.minutes ?? undefined,
+            introduction: introduction || undefined,
           },
         }),
       );
@@ -566,6 +575,15 @@ export default function Chat() {
                       onPress={() => router.navigate("/inbox")}
                     />
                   )}
+                  {lost && (
+                    <Button
+                      small
+                      kind="plain"
+                      label={tp("start")}
+                      busy={sending}
+                      onPress={() => void send(asking(tp("startAsk")), true, true)}
+                    />
+                  )}
                   {demo && (
                     <DemoRequests requests={demo.requests} onAsk={(text) => void send(asking(text))} />
                   )}
@@ -590,7 +608,7 @@ export default function Chat() {
                 </View>,
                 // One view, whatever is in it: the scroll view counts them.
                 <View key={`${turn.runId}-head`}>
-                  <AnswerHead view={turn.view} />
+                  <AnswerHead id={turn.runId} view={turn.view} />
                 </View>,
                 <View
                   key={`${turn.runId}-answer`}

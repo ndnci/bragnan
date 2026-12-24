@@ -52,6 +52,8 @@
   "presence": {
     "greeting": "Waar denk je aan?",
     "greetingNamed": "Waar denk je aan, {name}?",
+    "start": "Ik weet niet waar ik moet beginnen",
+    "startAsk": "Ik weet niet waar ik moet beginnen. Leer mij kennen, zodat je me kunt helpen.",
     "state": {
       "idle": "Gereed",
       "listening": "Luisteren",
@@ -1884,7 +1886,9 @@
       "gone": "Wordt {time} verwijderd",
       "show": "Toon de privégesprekken hier",
       "hide": "Verberg de privégesprekken hier"
-    }
+    },
+    "first": "Eerste vraag over dit onderwerp",
+    "last": "Laatste vraag over dit onderwerp"
   },
   "answer": {
     "title": "Antwoord",
@@ -1902,7 +1906,19 @@
     "copied": "Gekopieerd",
     "table": "Tabel",
     "ticked": "Gedaan",
-    "notTicked": "Niet gedaan"
+    "notTicked": "Niet gedaan",
+    "asked": "Je vroeg:",
+    "none": "Dit verzoek heeft geen antwoord.",
+    "copy": {
+      "label": "Kopieer het antwoord",
+      "text": "Kopieer het antwoord",
+      "more": "Andere manieren om te kopiëren",
+      "picture": "Kopiëren als afbeelding",
+      "save": "Opslaan als afbeelding",
+      "copied": "Gekopieerd.",
+      "saved": "De afbeelding staat in je downloads.",
+      "failed": "Kopiëren is niet gelukt. Selecteer de tekst en kopieer die zelf."
+    }
   },
   "views": {
     "drawing": "Tekening…",
@@ -2242,6 +2258,10 @@
       "age": "{age} jaar oud",
       "mentions": "{count, plural, one {een keer genoemd} other {# keer genoemd}}",
       "fromAgent": "Gedeeltelijk geleerd",
+      "self": "Jij",
+      "selfInfo": "Je eigen kaart: Bragnan weet dat die over jou gaat en vult hem in als je vertelt wie je bent.",
+      "isSelf": "Dit ben ik",
+      "isSelfHelp": "Maar één kaart is van jou. Had een andere kaart dit label, dan verliest die het en blijft in de lijst staan.",
       "name": "Naam",
       "relationship": "Relatie",
       "nickname": "Bijnaam",
@@ -4616,6 +4636,26 @@
           "publications": "De catalogus vragen of de apps en vaardigheden die ernaartoe zijn gestuurd, zijn geaccepteerd",
           "other": "Iets anders"
         }
+      },
+      "web_search": {
+        "title": "Web zoeken",
+        "ok": "Bragnan doorzoekt het web met {service}.",
+        "off": "Er is geen zoekdienst ingesteld. Bragnan leest nog steeds een pagina wanneer het het adres heeft, maar kan er geen zoeken.",
+        "warning": "De zoekdienst van deze server reageert niet op het adres. Bragnan kan het web niet doorzoeken totdat hij weer reageert.",
+        "action": "Stel web zoeken in"
+      },
+      "memory_search": {
+        "title": "Geheugen zoeken",
+        "ok": "Herinneringen en bestanden worden gevonden door wat ze betekenen, niet alleen door hun woorden.",
+        "preparing": "Het model is er, en wat Bragnan weet wordt ervoor voorbereid. Tot die tijd gebruikt het zoeken alleen woorden.",
+        "off": "Er is geen model voor geïnstalleerd: herinneringen en bestanden worden alleen door hun woorden gevonden.",
+        "action": "Stel geheugen zoeken in"
+      },
+      "chat_apps": {
+        "title": "Chat-apps",
+        "ok": "Mensen kunnen met Bragnan praten via: {apps}.",
+        "off": "Er is geen chat-app ingesteld, dus niemand kan met Bragnan praten via Telegram, WhatsApp of een andere.",
+        "action": "Stel een chat-app in"
       }
     },
     "engineSays": "Wat de engine antwoordde",

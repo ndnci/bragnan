@@ -52,6 +52,8 @@
   "presence": {
     "greeting": "你在想什么？",
     "greetingNamed": "你在想什么，{name}？",
+    "start": "我不知道从哪里开始",
+    "startAsk": "我不知道从哪里开始。先了解一下我，这样你才能帮助我。",
     "state": {
       "idle": "就绪",
       "listening": "正在聆听",
@@ -1884,7 +1886,9 @@
       "gone": "{time}删除",
       "show": "在此显示私密对话",
       "hide": "在此隐藏私密对话"
-    }
+    },
+    "first": "关于此主题的第一个问题",
+    "last": "关于此主题的最后一个问题"
   },
   "answer": {
     "title": "答案",
@@ -1902,7 +1906,19 @@
     "copied": "已复制",
     "table": "表格",
     "ticked": "已完成",
-    "notTicked": "未完成"
+    "notTicked": "未完成",
+    "asked": "您问的是：",
+    "none": "此请求没有答案。",
+    "copy": {
+      "label": "复制答案",
+      "text": "复制答案",
+      "more": "其他复制方式",
+      "picture": "以图片形式复制",
+      "save": "保存为图片",
+      "copied": "已复制。",
+      "saved": "图片已在您的下载中。",
+      "failed": "无法复制。请选中文字并手动复制。"
+    }
   },
   "views": {
     "drawing": "绘图…",
@@ -2242,6 +2258,10 @@
       "age": "{age}岁",
       "mentions": "{count, plural, one {提及一次} other {提及#次}}",
       "fromAgent": "部分了解",
+      "self": "您",
+      "selfInfo": "您自己的卡片：Bragnan 知道它是关于您的，并在您介绍自己时填写。",
+      "isSelf": "这是我",
+      "isSelfHelp": "只有一张卡片是您自己的。如果另一张带有此标记，标记会被移除，卡片仍保留在列表中。",
       "name": "姓名",
       "relationship": "关系",
       "nickname": "昵称",
@@ -4616,6 +4636,26 @@
           "publications": "询问目录发送给它的应用和技能是否被接受",
           "other": "其他"
         }
+      },
+      "web_search": {
+        "title": "网络搜索",
+        "ok": "Bragnan 使用 {service} 进行网络搜索。",
+        "off": "未设置搜索服务。Bragnan 仍可读取已知地址的页面，但无法主动查找。",
+        "warning": "此服务器的搜索服务未响应其地址。Bragnan 无法进行网络搜索，直到服务恢复。",
+        "action": "设置网络搜索"
+      },
+      "memory_search": {
+        "title": "记忆搜索",
+        "ok": "记忆和文件不仅通过关键词，还通过其含义被找到。",
+        "preparing": "模型已就绪，Bragnan 的知识正在为其准备中。在此之前，搜索仅使用关键词。",
+        "off": "未安装相关模型：记忆和文件仅通过关键词被找到。",
+        "action": "设置记忆搜索"
+      },
+      "chat_apps": {
+        "title": "聊天应用",
+        "ok": "人们可以通过以下应用与 Bragnan 对话：{apps}。",
+        "off": "未设置任何聊天应用，因此无法通过 Telegram、WhatsApp 或其他应用与 Bragnan 对话。",
+        "action": "设置聊天应用"
       }
     },
     "engineSays": "引擎的回复",

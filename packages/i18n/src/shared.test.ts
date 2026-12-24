@@ -23,8 +23,10 @@ interface Web {
   options: Texts;
   modelChoice: Texts;
   voice: Texts & { modes: Texts };
-  presence: { greeting: string; state: Record<string, string>; speech: { approvals: string } };
+  presence: Texts & { state: Record<string, string>; speech: { approvals: string } };
   hologram: { label: string };
+  cards: Texts;
+  answer: Texts & { copy: Texts };
   demo: Texts;
   errors: { demo: string };
   corrections: { proposals: Texts };
@@ -43,7 +45,8 @@ const only = (texts: Texts, keys: string) => Object.fromEntries(keys.split(" ").
 /**
  * The texts of the web app that the phone app says too: the names of the tools and of their subjects,
  * why an action asks, what the sphere is doing, the steps of a request, everything a message can be sent
- * with, what it proposes to decide once, and the steps of the guide that are the same.
+ * with, what it proposes to decide once, how an answer is read and copied, and the steps of the guide that
+ * are the same.
  * Their catalogs are too big for a phone, and a second translation could say something else.
  */
 function shared() {
@@ -59,7 +62,7 @@ function shared() {
           subjects: web.tools.groups,
           approval: { outsideContent, unknownAddress, named, fields },
           presence: {
-            greeting: web.presence.greeting,
+            ...only(web.presence, "greeting start startAsk"),
             state: web.presence.state,
             approvals: web.presence.speech.approvals,
           },
@@ -68,6 +71,12 @@ function shared() {
             ...web.corrections.proposals,
             kinds: web.inbox.kinds,
             places: only(web.settings.tabs, "permissions notifications"),
+          },
+          reading: {
+            ...only(web.cards, "first previous next last noPrevious noNext position"),
+            ...only(web.answer.copy, "text picture copied failed"),
+            none: web.answer.none,
+            full: web.answer.fullScreen,
           },
           steered: web.run.steered,
           demo: { ...only(web.demo, "notice tryAsking"), refused: web.errors.demo },

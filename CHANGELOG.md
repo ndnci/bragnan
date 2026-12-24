@@ -20,6 +20,15 @@ its Conventional Commits.
   search and the notifications, or removes it: a screen, a workspace, the theme, signing out. Kept with your account, on every
   device. Bragnan and the terminal can change them too.
 
+### Reading answers
+- **In full screen, go from one answer to the next.** Arrows on each side of the page, the first and the last question of the topic, and
+  the arrow keys of the keyboard. Your question is there too, as a message above its answer.
+- **Copy an answer** in one press, with its headings, lists and tables, to paste into an email or a document. Or as a picture, charts included:
+  copied, or saved where the browser does not copy pictures.
+- The first and the last question of a topic are one press away outside of full screen too.
+- The buttons under “Filed under your topic” show their whole text in every language.
+- On the phone too: an answer on the whole screen with the way to the others under your thumb, and both ways to copy it.
+
 ### Tasks
 - **A task can come back**: every day, Monday to Friday, every week, every two weeks, every month or every year. Once it is done,
   the next one is added with its subtasks, labels, links and reminders. Say it to your assistant, or choose it under **Repeats**.
@@ -45,6 +54,12 @@ its Conventional Commits.
   button to change it. That service alone starts again, and goes back to what it had when it does not run with the new limit.
   In a terminal of the server: `./install.sh memory worker 3072`.
 
+### First conversation
+- **"I don't know where to start"**, under the greeting until your first request, on the web and on the phone (`/start` in
+  the terminal): Bragnan gets to know you with a few short questions, looks at the site you give it, says what it
+  understood, and remembers it once you agree. Then it offers what to begin with.
+- **Your own card** in **Memory → People**, first in the list and marked **You**.
+
 ### On a phone
 - **The answer has the screen.** As soon as there is something to read, the sphere goes to the top corner, small, with what it is doing
   beside it, and the top of the answer stays in sight while you scroll. In the browser of a phone and in the phone app.
@@ -69,6 +84,12 @@ its Conventional Commits.
 - **Not an administrator? Ask one in one click.** They get the same card in their inbox, and you are told of the answer, with a
   button to go on with your request. In the web app, on the phone and in the terminal (`bragnan inbox --answer`).
 - Requests for a feature that is off now reach the people who may set it up, and wait in their inbox.
+- **Bragnan knows what it can do, whatever the model.** It knows what is off, not set up or not connected here, says so with the
+  screen to open, and proposes it, instead of answering that it cannot. A model that cannot use tools says that another one can,
+  with the link, instead of denying what Bragnan does.
+- **Models without tools answer.** A small local model that refuses tools (Ollama, vLLM, llama.cpp, some models of OpenRouter) made
+  every request fail; it now answers without them.
+- **Health** also says whether web search, memory search and a chat app are set up, with a button to do it.
 - A card that waits for your decision under an answer is shown from its top: you see what you accept, also in a small window.
 - The inbox of the phone app reads what is new each time you open it.
 

@@ -52,6 +52,8 @@
   "presence": {
     "greeting": "Hvad har du på hjerte?",
     "greetingNamed": "Hvad har du på hjerte, {name}?",
+    "start": "Jeg ved ikke, hvor jeg skal starte",
+    "startAsk": "Jeg ved ikke, hvor jeg skal starte. Lær mig at kende, så du kan hjælpe mig.",
     "state": {
       "idle": "Klar",
       "listening": "Lytter",
@@ -1884,7 +1886,9 @@
       "gone": "Slettes {time}",
       "show": "Vis de private samtaler her",
       "hide": "Skjul de private samtaler her"
-    }
+    },
+    "first": "Første spørgsmål om dette emne",
+    "last": "Sidste spørgsmål om dette emne"
   },
   "answer": {
     "title": "Svar",
@@ -1902,7 +1906,19 @@
     "copied": "Kopieret",
     "table": "Tabel",
     "ticked": "Udført",
-    "notTicked": "Ikke udført"
+    "notTicked": "Ikke udført",
+    "asked": "Du spurgte:",
+    "none": "Denne anmodning har intet svar.",
+    "copy": {
+      "label": "Kopier svaret",
+      "text": "Kopier svaret",
+      "more": "Andre måder at kopiere på",
+      "picture": "Kopier som billede",
+      "save": "Gem som billede",
+      "copied": "Kopieret.",
+      "saved": "Billedet er i dine downloads.",
+      "failed": "Kunne ikke kopiere. Markér teksten, og kopiér den selv."
+    }
   },
   "views": {
     "drawing": "Tegning…",
@@ -2242,6 +2258,10 @@
       "age": "{age} år gammel",
       "mentions": "{count, plural, one {nævnt én gang} other {nævnt # gange}}",
       "fromAgent": "Delvist lært",
+      "self": "Dig",
+      "selfInfo": "Dit eget kort: Bragnan ved, at det handler om dig, og udfylder det, når du fortæller, hvem du er.",
+      "isSelf": "Det er mig",
+      "isSelfHelp": "Kun ét kort er dit. Havde et andet dette mærke, mister det mærket og bliver på listen.",
       "name": "Navn",
       "relationship": "Relation",
       "nickname": "Kaldenavn",
@@ -4616,6 +4636,26 @@
           "publications": "Spørger kataloget, om de apps og færdigheder, der blev sendt til det, blev accepteret",
           "other": "Noget andet"
         }
+      },
+      "web_search": {
+        "title": "Websøgning",
+        "ok": "Bragnan søger på nettet med {service}.",
+        "off": "Der er ikke konfigureret nogen søgetjeneste. Bragnan kan stadig læse en side, når den har dens adresse, men kan ikke søge efter en.",
+        "warning": "Søgetjenesten på denne server svarer ikke på dens adresse. Bragnan kan ikke søge på nettet, før den gør.",
+        "action": "Opsæt websøgning"
+      },
+      "memory_search": {
+        "title": "Hukommelsessøgning",
+        "ok": "Erindringer og filer findes ved, hvad de betyder, ikke kun ved deres ord.",
+        "preparing": "Modellen er der, og det, Bragnan ved, bliver forberedt til den. Indtil da bruger søgning kun ord.",
+        "off": "Der er ikke installeret nogen model til det: erindringer og filer findes kun ved deres ord.",
+        "action": "Opsæt hukommelsessøgning"
+      },
+      "chat_apps": {
+        "title": "Chat-apps",
+        "ok": "Folk kan tale med Bragnan fra: {apps}.",
+        "off": "Der er ikke opsat nogen chat-app, så ingen kan tale med Bragnan fra Telegram, WhatsApp eller en anden.",
+        "action": "Opsæt en chat-app"
       }
     },
     "engineSays": "Hvad motoren svarede",

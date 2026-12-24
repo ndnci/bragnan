@@ -52,6 +52,8 @@
   "presence": {
     "greeting": "What’s on your mind?",
     "greetingNamed": "What’s on your mind, {name}?",
+    "start": "I don’t know where to start",
+    "startAsk": "I don’t know where to start. Get to know me, so that you can help me.",
     "state": {
       "idle": "Ready",
       "listening": "Listening",
@@ -1884,7 +1886,9 @@
       "gone": "Will be deleted {time}",
       "show": "Show the private conversations here",
       "hide": "Hide the private conversations here"
-    }
+    },
+    "first": "First question on this topic",
+    "last": "Last question on this topic"
   },
   "answer": {
     "title": "Answer",
@@ -1902,7 +1906,19 @@
     "copied": "Copied",
     "table": "Table",
     "ticked": "Done",
-    "notTicked": "Not done"
+    "notTicked": "Not done",
+    "asked": "You asked:",
+    "none": "This request has no answer.",
+    "copy": {
+      "label": "Copy the answer",
+      "text": "Copy the answer",
+      "more": "Other ways to copy",
+      "picture": "Copy as a picture",
+      "save": "Save as a picture",
+      "copied": "Copied.",
+      "saved": "The picture is in your downloads.",
+      "failed": "Could not copy. Select the text and copy it by hand."
+    }
   },
   "views": {
     "drawing": "Drawing…",
@@ -2242,6 +2258,10 @@
       "age": "{age} years old",
       "mentions": "{count, plural, one {mentioned once} other {mentioned # times}}",
       "fromAgent": "Partly learned",
+      "self": "You",
+      "selfInfo": "Your own card: Bragnan knows that it is about you. It fills it in when you tell it who you are.",
+      "isSelf": "This is me",
+      "isSelfHelp": "Only one card is yours. If another one had this mark, it loses it and stays in the list.",
       "name": "Name",
       "relationship": "Relationship",
       "nickname": "Nickname",
@@ -4616,6 +4636,26 @@
           "publications": "Asking the catalog whether the apps and skills sent to it were accepted",
           "other": "Something else"
         }
+      },
+      "web_search": {
+        "title": "Web search",
+        "ok": "Bragnan searches the web with {service}.",
+        "off": "No search service is set up. Bragnan still reads a page when it has its address, but cannot look for one.",
+        "warning": "The search service of this server does not answer at its address. Bragnan cannot search the web until it does.",
+        "action": "Set up web search"
+      },
+      "memory_search": {
+        "title": "Memory search",
+        "ok": "Memories and files are found by what they mean, not only by their words.",
+        "preparing": "The model is there, and what Bragnan knows is being prepared for it. Until then, search uses words only.",
+        "off": "No model is installed for it: memories and files are found by their words only.",
+        "action": "Set up memory search"
+      },
+      "chat_apps": {
+        "title": "Chat apps",
+        "ok": "People can talk to Bragnan from: {apps}.",
+        "off": "No chat app is set up, so nobody can talk to Bragnan from Telegram, WhatsApp or another one.",
+        "action": "Set up a chat app"
       }
     },
     "engineSays": "What the engine answered",

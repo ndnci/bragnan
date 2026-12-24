@@ -224,7 +224,10 @@ async fn the_assistant_reads_and_changes_its_persons_drive_only() {
 
     // Bob's assistant gets nothing from Ada's drive.
     let none = w.call(w.bob, drives::DRIVE_LIST, json!({})).await.unwrap();
-    assert!(none.starts_with("The person has no connected drive"), "{none}");
+    assert!(
+        none.starts_with("The person has connected no drive.") && none.contains("(/account/drives)"),
+        "{none}"
+    );
     for (name, args) in [
         (drives::DRIVE_LIST, json!({ "drive_id": id })),
         (drives::DRIVE_SEARCH, json!({ "drive_id": id, "query": "todo" })),

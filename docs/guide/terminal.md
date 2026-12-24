@@ -45,6 +45,7 @@ The computer then has a session of its own. You see it in **Devices**, where you
 | `/topic The trip` | talk about this topic |
 | `/attach report.pdf` | send a file with the next message |
 | `/model <name>` | choose the model of the next messages |
+| `/start` | you do not know where to begin: your assistant gets to know you in a few questions |
 | `/deep` | make the next message a deep research |
 | `/stop` | stop the last request |
 | `/open files` | open a screen of the app |

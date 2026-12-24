@@ -471,14 +471,21 @@ test("home: the sphere projects what it is doing, which opens the real place, an
 
   await page.goto("/account/general");
   const wanted = page.getByRole("switch", { name: "Hologram above the sphere" });
+  // The switch moves at once; the page that comes next asks the server.
+  const kept = () =>
+    page.waitForResponse((r) => r.url().endsWith("/api/v1/me") && r.request().method() === "PATCH" && r.ok());
+  const off = kept();
   await wanted.click({ force: true });
   await expect(wanted).not.toBeChecked();
+  await off;
   await page.goto(`/requests/${id}`);
   await expect(page.getByTestId("run-now")).toBeVisible();
   await expect(hologram).toHaveCount(0);
   await page.goto("/account/general");
+  const on = kept();
   await wanted.click({ force: true });
   await expect(wanted).toBeChecked();
+  await on;
   await page.unrouteAll({ behavior: "ignoreErrors" });
   await page.goto("/");
 });
@@ -3789,7 +3796,14 @@ test("health: checks with their status, a guided action and a redacted diagnosti
   // The server itself, and nothing that Bragnan stopped trying (ADR-0127).
   await expect(dialog.getByTestId("health-host")).toContainText("processor");
   await expect(dialog.getByTestId("health-given_up")).toHaveAttribute("data-status", "ok");
+  // What makes Bragnan more useful, set up or not (ADR-0141).
+  await expect(dialog.getByTestId("health-web_search")).toHaveAttribute("data-status", /^(ok|off)$/);
+  await expect(dialog.getByTestId("health-memory_search")).toHaveAttribute("data-status", /^(ok|off)$/);
+  await expect(dialog.getByTestId("health-chat_apps")).toHaveAttribute("data-status", "ok");
+  await expect(dialog.getByTestId("health-chat_apps")).toContainText("Telegram");
   await page.screenshot({ path: "e2e/.results/health.png" });
+  await dialog.getByTestId("health-chat_apps").scrollIntoViewIfNeeded();
+  await page.screenshot({ path: "e2e/.results/health-optional.png" });
 
   const results = await (await still()).include('[role="dialog"]').analyze();
   const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");

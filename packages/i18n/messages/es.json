@@ -52,6 +52,8 @@
   "presence": {
     "greeting": "¿Qué tienes en mente?",
     "greetingNamed": "¿Qué tienes en mente, {name}?",
+    "start": "No sé por dónde empezar",
+    "startAsk": "No sé por dónde empezar. Conóceme un poco para poder ayudarme.",
     "state": {
       "idle": "Listo",
       "listening": "Escuchando",
@@ -1884,7 +1886,9 @@
       "gone": "Se eliminará {time}",
       "show": "Mostrar las conversaciones privadas aquí",
       "hide": "Ocultar las conversaciones privadas aquí"
-    }
+    },
+    "first": "Primera pregunta sobre este tema",
+    "last": "Última pregunta sobre este tema"
   },
   "answer": {
     "title": "Respuesta",
@@ -1902,7 +1906,19 @@
     "copied": "Copiado",
     "table": "Tabla",
     "ticked": "Hecho",
-    "notTicked": "No hecho"
+    "notTicked": "No hecho",
+    "asked": "Preguntaste:",
+    "none": "Esta solicitud no tiene respuesta.",
+    "copy": {
+      "label": "Copiar la respuesta",
+      "text": "Copiar la respuesta",
+      "more": "Otras formas de copiar",
+      "picture": "Copiar como imagen",
+      "save": "Guardar como imagen",
+      "copied": "Copiado.",
+      "saved": "La imagen está en tus descargas.",
+      "failed": "No se ha podido copiar. Selecciona el texto y cópialo a mano."
+    }
   },
   "views": {
     "drawing": "Dibujando…",
@@ -2242,6 +2258,10 @@
       "age": "{age} años",
       "mentions": "{count, plural, one {mencionado una vez} other {mencionado # veces}}",
       "fromAgent": "En parte aprendido",
+      "self": "Tú",
+      "selfInfo": "Tu propia ficha: Bragnan sabe que habla de ti. La rellena cuando le dices quién eres.",
+      "isSelf": "Soy yo",
+      "isSelfHelp": "Solo una ficha es la tuya. Si otra tenía esta marca, la pierde y sigue en la lista.",
       "name": "Nombre",
       "relationship": "Relación",
       "nickname": "Apodo",
@@ -4616,6 +4636,26 @@
           "publications": "Preguntando al catálogo si las aplicaciones y skills enviadas fueron aceptadas",
           "other": "Algo más"
         }
+      },
+      "web_search": {
+        "title": "Búsqueda web",
+        "ok": "Bragnan busca en la web con {service}.",
+        "off": "No hay ningún servicio de búsqueda configurado. Bragnan aún puede leer una página cuando tiene su dirección, pero no puede buscar una.",
+        "warning": "El servicio de búsqueda de este servidor no responde en su dirección. Bragnan no puede buscar en la web hasta que lo haga.",
+        "action": "Configurar búsqueda web"
+      },
+      "memory_search": {
+        "title": "Búsqueda en la memoria",
+        "ok": "Los recuerdos y archivos se encuentran por lo que significan, no solo por sus palabras.",
+        "preparing": "El modelo está ahí, y lo que Bragnan sabe se está preparando para él. Hasta entonces, la búsqueda usa solo palabras.",
+        "off": "No hay ningún modelo instalado para ello: los recuerdos y archivos se encuentran solo por sus palabras.",
+        "action": "Configurar búsqueda en memoria"
+      },
+      "chat_apps": {
+        "title": "Aplicaciones de chat",
+        "ok": "Las personas pueden hablar con Bragnan desde: {apps}.",
+        "off": "No hay ninguna aplicación de chat configurada, por lo que nadie puede hablar con Bragnan desde Telegram, WhatsApp u otra.",
+        "action": "Configurar una aplicación de chat"
       }
     },
     "engineSays": "Lo que respondió el motor",

@@ -52,6 +52,8 @@
   "presence": {
     "greeting": "Was beschäftigt dich?",
     "greetingNamed": "Was beschäftigt dich, {name}?",
+    "start": "Ich weiß nicht, wo ich anfangen soll",
+    "startAsk": "Ich weiß nicht, wo ich anfangen soll. Lern mich kennen, damit du mir helfen kannst.",
     "state": {
       "idle": "Bereit",
       "listening": "Ich höre zu",
@@ -1884,7 +1886,9 @@
       "gone": "Wird {time} gelöscht",
       "show": "Private Unterhaltungen hier anzeigen",
       "hide": "Private Unterhaltungen hier ausblenden"
-    }
+    },
+    "first": "Erste Frage zu diesem Thema",
+    "last": "Letzte Frage zu diesem Thema"
   },
   "answer": {
     "title": "Antwort",
@@ -1902,7 +1906,19 @@
     "copied": "Kopiert",
     "table": "Tabelle",
     "ticked": "Erledigt",
-    "notTicked": "Nicht erledigt"
+    "notTicked": "Nicht erledigt",
+    "asked": "Du hast gefragt:",
+    "none": "Diese Anfrage hat keine Antwort.",
+    "copy": {
+      "label": "Antwort kopieren",
+      "text": "Antwort kopieren",
+      "more": "Weitere Kopieroptionen",
+      "picture": "Als Bild kopieren",
+      "save": "Als Bild speichern",
+      "copied": "Kopiert.",
+      "saved": "Das Bild ist in deinen Downloads.",
+      "failed": "Kopieren nicht möglich. Markiere den Text und kopiere ihn von Hand."
+    }
   },
   "views": {
     "drawing": "Zeichnen…",
@@ -2242,6 +2258,10 @@
       "age": "{age} Jahre",
       "mentions": "{count, plural, one {einmal erwähnt} other {# Mal erwähnt}}",
       "fromAgent": "Teilweise gelernt",
+      "self": "Du",
+      "selfInfo": "Deine eigene Karte: Bragnan weiß, dass es darin um dich geht. Es füllt sie aus, wenn du ihm sagst, wer du bist.",
+      "isSelf": "Das bin ich",
+      "isSelfHelp": "Nur eine Karte ist deine. Hatte eine andere diese Markierung, verliert sie sie und bleibt in der Liste.",
       "name": "Name",
       "relationship": "Beziehung",
       "nickname": "Spitzname",
@@ -4616,6 +4636,26 @@
           "publications": "Den Katalog fragen, ob die gesendeten Apps und Skills akzeptiert wurden",
           "other": "Etwas anderes"
         }
+      },
+      "web_search": {
+        "title": "Websuche",
+        "ok": "Bragnan durchsucht das Web mit {service}.",
+        "off": "Es ist kein Suchdienst eingerichtet. Bragnan kann eine Seite lesen, wenn ihre Adresse bekannt ist, aber nicht danach suchen.",
+        "warning": "Der Suchdienst dieses Servers antwortet nicht unter seiner Adresse. Bragnan kann das Web nicht durchsuchen, bis er es tut.",
+        "action": "Websuche einrichten"
+      },
+      "memory_search": {
+        "title": "Gedächtnissuche",
+        "ok": "Erinnerungen und Dateien werden nach ihrer Bedeutung gefunden, nicht nur nach ihren Wörtern.",
+        "preparing": "Das Modell ist vorhanden, und das Wissen von Bragnan wird dafür vorbereitet. Bis dahin verwendet die Suche nur Wörter.",
+        "off": "Es ist kein Modell dafür installiert: Erinnerungen und Dateien werden nur nach ihren Wörtern gefunden.",
+        "action": "Speichersuche einrichten"
+      },
+      "chat_apps": {
+        "title": "Chat-Apps",
+        "ok": "Leute können mit Bragnan von {apps} aus sprechen.",
+        "off": "Es ist keine Chat-App eingerichtet, daher kann niemand mit Bragnan über Telegram, WhatsApp oder eine andere sprechen.",
+        "action": "Eine Chat-App einrichten"
       }
     },
     "engineSays": "Was die Engine antwortete",
