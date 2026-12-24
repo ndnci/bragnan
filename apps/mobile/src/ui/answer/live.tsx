@@ -291,7 +291,16 @@ export function useSend() {
       unwrap(
         client.POST("/api/v1/runs/{id}/press", {
           ...at(id),
-          body: { name: view.name, body: view.body, read_at: view.readAt, item, action, values, approve },
+          // What the generator writes for an object of any fields.
+          body: {
+            name: view.name,
+            body: view.body,
+            read_at: view.readAt,
+            item,
+            action,
+            values: values as Record<string, never>,
+            approve,
+          },
         }),
       );
     setOutcome(null);
