@@ -51,7 +51,7 @@ pub fn needs(tool: &str) -> &'static [Capability] {
         _ => match tool.split_once('_').map(|(family, _)| family) {
             Some("browser") => &[Browser],
             Some("workshop") => &[Workshop],
-            Some("mail" | "drive" | "api" | "github" | "addresses") => &[Connect],
+            Some("mail" | "drive" | "api" | "github" | "addresses" | "computer") => &[Connect],
             _ => &[],
         },
     }
@@ -72,6 +72,7 @@ mod tests {
         assert_eq!(missing("run_code", code), None);
         assert_eq!(missing("run_code_online", code), Some(CodeOnline));
         assert_eq!(missing("browser_open", code), Some(Browser));
+        assert_eq!(missing("computer_run", code), Some(Connect));
         assert_eq!(missing("read_file", Capabilities::default()), None);
         assert_eq!(missing("show_in_app", Capabilities::default()), None);
     }

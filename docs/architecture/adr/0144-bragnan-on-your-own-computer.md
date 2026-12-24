@@ -40,7 +40,8 @@ A computer has a session of its own kind, `computer`. The authentication of ever
 refused before any rule about roles is read, and a test asks every operation of the API with it. It reaches the five
 operations under `/api/v1/computer`. Whoever steals it can read the orders of that computer and answer them, and
 nothing of the person. A computer that has no other program of Bragnan is paired with a code of the kind `computer`;
-one that has asks for that second session with the first, and both end together.
+one that has asks for that second session with the first, and both end together. Connected again, the session it had
+before ends.
 
 ### Orders are signed
 
@@ -56,6 +57,10 @@ The tools `computer_files`, `computer_change` and `computer_run` put at stake so
 (`Stake::Person` in ADR-0097). The app asks unless the computer will ask by itself, or its person chose "not each time"
 there. The computer checks again: without the approval it wants, it refuses.
 
+A question holds the whole order, or it is not asked: a path with a new line in it is refused, a character that shows
+nothing is replaced by a mark, and a list too long to be read is several orders. The app, the desktop app and the
+terminal make their question from the same place.
+
 "Not each time" does not hold for an order that **changes** something once the request has read outside content
 (ADR-0039): a page could have asked for it. Reading goes on: it changes nothing, and what is read on a computer is
 itself outside content. Without that difference, the first file read would make every other one ask, and people would
@@ -68,24 +73,34 @@ instruction, and its size is limited.
 
 - `stop` ends what runs, with every process it started, and refuses everything until the person starts it again, on the
   computer.
-- A request stopped in the app lets go of its order, and the computer stops it.
+- A request stopped in the app lets go of its order, and the computer stops it. Whoever waits for an order says so
+  every few seconds: without that, it is not given, and one that was given is let go. A worker that dies leaves nothing
+  to be done later on somebody's computer.
 - The app says what each computer allows, whether it answers, and what was asked of it for 90 days, without the content
   of files. It disconnects it, from the phone too: ending the session closes the stream at once.
-- The computer keeps a journal of its own. Each line holds the hash of the one before: a line changed or removed shows.
-  An order whose line cannot be written is not followed.
+- The computer keeps a journal of its own. Each line holds the hash of the one before and the end is kept apart: a line
+  changed or removed shows. An order whose line cannot be written is not followed. Refusals beyond thirty in ten
+  minutes are counted, not written: an instance cannot push out of the journal what it did.
 
 ### Never as an administrator, never a shell
 
 The program refuses to start as root or as an administrator. A program is started without a shell: a whole path and its
-arguments, an allowed folder, an environment without the secrets of the person, a limit of time and of output. A
-program that runs whatever it is given (a shell, an interpreter, `ssh`, `sudo`) can be allowed, after a warning that
-says so. Bragnan's own program cannot: it chooses what is allowed.
+arguments, an allowed folder, an environment without the secrets of the person, a limit of time and of output. What it
+leaves running ends with it. It is not held inside the allowed folders, which is said when it is allowed: a sandbox
+would need rights of its own on each system, and would break most programs. One that is known to run whatever it is
+given (a shell, an interpreter, `ssh`, `git`, `make`) can be allowed after a warning. Bragnan's own program cannot: it
+chooses what is allowed.
 
 ### Files
 
 A path is resolved whole, links included, and must be inside an allowed folder when it is opened, not only when it is
-checked. What is deleted goes to the bin of the system. Folders and files that hold keys or passwords, or that start
-programs by themselves, are refused inside an allowed folder too.
+checked. What is deleted goes to the bin of the system.
+
+Some places are refused inside an allowed folder too. A review showed that names are not enough: with the whole
+home folder allowed, renaming `.config` was a way to the file of the rights. So the places count first: what Bragnan
+keeps for itself, the settings of programs straight in the person's folder (unless that very folder is allowed), the
+allowed programs. Nothing that is one of them or holds one is moved or deleted. Names come second, for keys and for
+what starts by itself elsewhere; that list cannot be whole.
 
 ### Two programs
 
@@ -95,8 +110,8 @@ Both use `crates/computer`, and the page of the instance still has no command in
 ### What this does not protect from
 
 An instance that is broken into, or whose administrator is hostile, can do what the person allowed "not each time",
-and can lie in what the app shows, an approval included. It can do nothing that was not allowed on the computer. The
-threat model and the guide say it.
+and can lie in what the app shows, an approval included. It can do nothing that was not allowed on the computer; an
+allowed program, though, can do much more than its name says. The threat model and the guide say it.
 
 ## Stages
 

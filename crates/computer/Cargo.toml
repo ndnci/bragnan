@@ -12,7 +12,7 @@ workspace = true
 
 [features]
 # What acts on a computer: files, programs, the journal. Never in the server.
-here = ["dep:anyhow", "dep:bragnan-paired", "dep:cap-std", "dep:rustix", "dep:tokio", "dep:trash"]
+here = ["dep:anyhow", "dep:bragnan-paired", "dep:cap-std", "dep:rustix", "dep:tokio", "dep:trash", "dep:win32job"]
 
 [dependencies]
 anyhow = { workspace = true, optional = true }
@@ -30,3 +30,6 @@ uuid.workspace = true
 
 [target.'cfg(unix)'.dependencies]
 rustix = { workspace = true, features = ["process"], optional = true }
+
+[target.'cfg(windows)'.dependencies]
+win32job = { version = "2.1.0", optional = true }

@@ -27,6 +27,10 @@ pub const BEATS: Duration = Duration::from_secs(15);
 const AWAY: f64 = 45.0;
 /// An order still open after this long lost whoever waited for it.
 const FORGOTTEN: f64 = 20.0 * 60.0;
+/// Whoever waits for an order says so this often. Without a word for longer, nobody does: a worker that was
+/// cut off leaves nothing to be done on somebody's computer.
+const WANTED: f64 = 5.0;
+const UNWANTED: f64 = 45.0;
 /// What was done on a computer is kept this long.
 const KEPT_DAYS: i32 = 90;
 
@@ -88,7 +92,10 @@ impl Computer {
         let mut what = what.clone();
         match &mut what {
             What::Rights {} => {}
-            What::List { path } | What::Find { path, .. } | What::Read { path } | What::MakeFolder { path } => {
+            What::List { path }
+            | What::Find { path, .. }
+            | What::Read { path }
+            | What::MakeFolder { path } => {
                 *path = self.path(path);
             }
             What::Write { path, content, .. } => {
@@ -105,9 +112,9 @@ impl Computer {
                     *path = self.path(path);
                 }
             }
-            What::Run {
-                program, folder, ..
-            } => (*program, *folder) = (self.path(program), self.path(folder)),
+            What::Run { program, folder, .. } => {
+                (*program, *folder) = (self.path(program), self.path(folder))
+            }
         }
         what
     }
@@ -241,6 +248,27 @@ async fn notify(tx: &mut Tx, computer: Uuid) -> Result<(), Error> {
     Ok(())
 }
 
+/// Forgets what the orders held that nobody waits for any more, and the lines that are too old. For everyone.
+pub async fn sweep(db: &Db) -> Result<u64, Error> {
+    let forgotten = sqlx::query(
+        "UPDATE computer_orders SET what = NULL, answer = NULL, outcome = $3, closed_at = now()
+          WHERE closed_at IS NULL AND (created_at < now() - make_interval(secs => $1)
+                                       OR wanted_at < now() - make_interval(secs => $2))",
+    )
+    .bind(FORGOTTEN)
+    .bind(UNWANTED)
+    .bind(FORGOT)
+    .execute(db.system())
+    .await
+    .map_err(db_err)?;
+    let old = sqlx::query("DELETE FROM computer_orders WHERE created_at < now() - make_interval(days => $1)")
+        .bind(KEPT_DAYS)
+        .execute(db.system())
+        .await
+        .map_err(db_err)?;
+    Ok(forgotten.rows_affected() + old.rows_affected())
+}
+
 /// Where an order comes from.
 #[derive(Debug, Clone, Copy)]
 pub struct Origin {
@@ -258,20 +286,6 @@ pub async fn give(
     what: &What,
     origin: Origin,
 ) -> Result<Uuid, Error> {
-    sqlx::query(
-        "UPDATE computer_orders SET what = NULL, answer = NULL, outcome = $2, closed_at = now()
-          WHERE closed_at IS NULL AND created_at < now() - make_interval(secs => $1)",
-    )
-    .bind(FORGOTTEN)
-    .bind(FORGOT)
-    .execute(&mut **tx)
-    .await
-    .map_err(db_err)?;
-    sqlx::query("DELETE FROM computer_orders WHERE created_at < now() - make_interval(days => $1)")
-        .bind(KEPT_DAYS)
-        .execute(&mut **tx)
-        .await
-        .map_err(db_err)?;
     let id = new_id();
     sqlx::query(
         "INSERT INTO computer_orders (id, tenant_id, user_id, computer_id, run_id, line, what, approved, outside)
@@ -319,14 +333,16 @@ pub async fn take(
     let waiting: Option<(Uuid, Json<What>, bool, bool)> = sqlx::query_as(
         "SELECT id, what, approved, outside FROM computer_orders
           WHERE computer_id = $1 AND closed_at IS NULL AND taken_at IS NULL
-            AND created_at > now() - make_interval(secs => $2)
+            AND created_at > now() - make_interval(secs => $2) AND wanted_at > now() - make_interval(secs => $3)
             AND NOT EXISTS (SELECT 1 FROM computer_orders b WHERE b.computer_id = $1 AND b.closed_at IS NULL
                                AND b.taken_at IS NOT NULL AND b.answer IS NULL
+                               AND b.wanted_at > now() - make_interval(secs => $3)
                                AND b.created_at > now() - make_interval(secs => $2))
           ORDER BY created_at, id LIMIT 1",
     )
     .bind(computer)
     .bind(FORGOTTEN)
+    .bind(UNWANTED)
     .fetch_optional(&mut *tx)
     .await
     .map_err(db_err)?;
@@ -368,19 +384,22 @@ pub async fn take(
     Ok(Some(Taken {
         id,
         number: order.number,
-        signed: Signed { document, signature },
+        signed: Signed {
+            document,
+            signature,
+            number: order.number,
+        },
     }))
 }
 
 /// Keeps what a computer answers. Only for an order it took and that is still waited for: anything else is
 /// left aside.
 pub async fn answer(tx: &mut Tx, computer: Uuid, answer: &Answer) -> Result<bool, Error> {
-    // Without a number, the order could not be read there: it is the one it took.
-    let number = answer.number.map(|n| i64::try_from(n).unwrap_or(-1));
+    let number = i64::try_from(answer.number).unwrap_or(-1);
     let kept = sqlx::query(
         "UPDATE computer_orders SET answer = $3
           WHERE computer_id = $1 AND closed_at IS NULL AND taken_at IS NOT NULL AND answer IS NULL
-            AND ($2::bigint IS NULL OR number = $2)",
+            AND number = $2",
     )
     .bind(computer)
     .bind(number)
@@ -406,7 +425,17 @@ pub enum At {
     Answered(Outcome),
 }
 
+/// Asked by whoever waits for the order, which keeps it wanted.
 pub async fn at(tx: &mut Tx, order: Uuid) -> Result<At, Error> {
+    sqlx::query(
+        "UPDATE computer_orders SET wanted_at = now()
+          WHERE id = $1 AND closed_at IS NULL AND wanted_at < now() - make_interval(secs => $2)",
+    )
+    .bind(order)
+    .bind(WANTED)
+    .execute(&mut **tx)
+    .await
+    .map_err(db_err)?;
     let row: Option<(bool, Option<Json<Answer>>)> =
         sqlx::query_as("SELECT taken_at IS NOT NULL, answer FROM computer_orders WHERE id = $1")
             .bind(order)
@@ -444,18 +473,40 @@ pub const STOPPED: &str = "stopped";
 pub const NO_ANSWER: &str = "no_answer";
 const FORGOT: &str = "forgotten";
 
-/// Whether an order ended before its computer answered.
+/// Whether an order ended before its computer answered, or nobody waits for it any more.
 pub async fn was_let_go(tx: &mut Tx, order: Uuid) -> Result<bool, Error> {
-    let outcome: Option<Option<String>> =
-        sqlx::query_scalar("SELECT outcome FROM computer_orders WHERE id = $1")
-            .bind(order)
-            .fetch_optional(&mut **tx)
-            .await
-            .map_err(db_err)?;
-    Ok(match outcome {
+    let row: Option<(Option<String>, bool)> = sqlx::query_as(
+        "SELECT outcome, closed_at IS NULL AND answer IS NULL AND wanted_at < now() - make_interval(secs => $2)
+           FROM computer_orders WHERE id = $1",
+    )
+    .bind(order)
+    .bind(UNWANTED)
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    Ok(match row {
         None => true,
-        Some(outcome) => outcome.is_some_and(|o| [STOPPED, NO_ANSWER, FORGOT].contains(&o.as_str())),
+        Some((_, true)) => true,
+        Some((outcome, _)) => outcome.is_some_and(|o| [STOPPED, NO_ANSWER, FORGOT].contains(&o.as_str())),
     })
+}
+
+/// The last order that a computer took and did not answer: a new connection goes on from there, and says
+/// when nobody wants it any more.
+pub async fn at_work(tx: &mut Tx, computer: Uuid) -> Result<Option<(Uuid, u64)>, Error> {
+    let row: Option<(Uuid, i64)> = sqlx::query_as(
+        "SELECT id, number FROM computer_orders
+          WHERE computer_id = $1 AND taken_at > now() - make_interval(secs => $2)
+            AND (closed_at IS NULL AND answer IS NULL OR outcome = ANY($3))
+          ORDER BY number DESC LIMIT 1",
+    )
+    .bind(computer)
+    .bind(FORGOTTEN)
+    .bind([STOPPED, NO_ANSWER, FORGOT].as_slice())
+    .fetch_optional(&mut **tx)
+    .await
+    .map_err(db_err)?;
+    Ok(row.map(|(id, number)| (id, number.unsigned_abs())))
 }
 
 /// One line of what was done on a computer.

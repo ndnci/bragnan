@@ -20,6 +20,7 @@ type Asked = {
     args: string[];
     starts_in: string | null;
     text: string | null;
+    lines: number | null;
     size: number | null;
     outside: boolean;
     minutes: number;
@@ -54,6 +55,9 @@ async function draw() {
   setTimeout(() => {
     if (shown === number) yes_.disabled = false;
   }, WAITS);
+  const count = (n: number) => new Intl.NumberFormat(asked.locale).format(n);
+  // How many things it is about comes before them.
+  const many = q.paths.length > 1;
   const part = (label: string, ...lines: string[]) =>
     lines.length > 0 &&
     make(
@@ -73,13 +77,21 @@ async function draw() {
       "section",
       { class: "asked" },
       make("h2", {}, t(`ask.${q.kind}`)),
+      many && make("small", {}, t("ask.count", { count: count(q.paths.length) })),
       ...q.paths.map((path) => make("bdi", { class: "path" }, path)),
       q.words !== null && part(t("ask.words"), q.words),
-      part(t("ask.args"), ...q.args),
+      part(t("ask.args"), ...q.args.map((arg) => `"${arg}"`)),
       q.starts_in !== null && part(t("ask.startsIn"), q.starts_in),
-      q.text !== null && make("div", {}, make("small", {}, t("ask.text")), make("pre", { tabIndex: 0 }, q.text)),
-      q.size !== null &&
-        make("small", {}, t("ask.size", { size: new Intl.NumberFormat(asked.locale).format(q.size) })),
+      // How many lines there are: a text that scrolls does not show its end.
+      q.text !== null &&
+        make(
+          "div",
+          {},
+          make("small", {}, t("ask.text")),
+          q.lines !== null && make("small", {}, t("ask.lines", { lines: count(q.lines) })),
+          make("pre", { tabIndex: 0 }, q.text),
+        ),
+      q.text === null && q.size !== null && make("small", {}, t("ask.size", { size: count(q.size) })),
     ),
     q.outside ? make("p", { class: "careful" }, t("ask.outside")) : "",
     make("div", { class: "answers" }, no, yes_),

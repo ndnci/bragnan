@@ -203,7 +203,7 @@ impl Lab {
 
     /// Pairs a computer with a code, as `bragnan computer connect` does.
     async fn paired(&self, name: &str) -> Store {
-        let store = Store::new(self.root.join(name), &COMPUTER);
+        let store = Store::new(self.root.join("bragnan").join(name), &COMPUTER);
         let http = bragnan_paired::http::plain_client(&COMPUTER).unwrap();
         let who = pair::inspect(&http, &self.url, None).await.unwrap();
         let code = self.code("computer").await;
@@ -233,8 +233,10 @@ impl Lab {
             asked,
             serves,
         };
-        self.until("the computer answers", async || self.seen(there.id).await["there"] == true)
-            .await;
+        self.until("the computer answers", async || {
+            self.seen(there.id).await["there"] == true
+        })
+        .await;
         there
     }
 
@@ -395,11 +397,12 @@ async fn an_order_goes_to_the_computer_and_its_answer_comes_back() {
     assert_eq!(lines[4]["outcome"], "done");
     assert_eq!(lines[3]["outcome"], "failed");
     assert!(!json!(lines).to_string().contains("private line"));
-    let kept: i64 =
-        sqlx::query_scalar("SELECT count(*) FROM computer_orders WHERE what IS NOT NULL OR answer IS NOT NULL")
-            .fetch_one(lab.db.system())
-            .await
-            .unwrap();
+    let kept: i64 = sqlx::query_scalar(
+        "SELECT count(*) FROM computer_orders WHERE what IS NOT NULL OR answer IS NOT NULL",
+    )
+    .fetch_one(lab.db.system())
+    .await
+    .unwrap();
     assert_eq!(kept, 0);
     assert_eq!(there.asked.load(Ordering::SeqCst), 0);
 }
@@ -525,7 +528,12 @@ async fn a_right_that_asks_on_the_computer_is_answered_there() {
     let tool = lab.tools.get(COMPUTER_CHANGE).unwrap();
     let refused = tool.refusal(&lab.ctx("c", false), &write).await.unwrap();
     assert!(refused.told.contains("paused"), "{}", refused.told);
-    assert!(lab.ask(COMPUTER_CHANGE, write).await.unwrap_err().contains("paused"));
+    assert!(
+        lab.ask(COMPUTER_CHANGE, write)
+            .await
+            .unwrap_err()
+            .contains("paused")
+    );
 }
 
 #[tokio::test]
@@ -561,6 +569,73 @@ async fn a_request_that_is_stopped_ends_what_it_runs_there() {
     .unwrap();
     assert!(listed.contains("began") && !ended.exists(), "{listed}");
     assert_eq!(lab.told(there.id).await[1]["outcome"], "stopped");
+}
+
+/// A request that is stopped drops the call where it is: nothing after its next pause is done.
+#[tokio::test]
+async fn a_call_that_is_dropped_ends_what_it_runs_there() {
+    let lab = Arc::new(lab().await);
+    let there = lab
+        .serve(lab.paired("Desk").await, &lab.rights(Ask::Never), true)
+        .await;
+    let (began, ended) = (lab.file("began"), lab.file("ended"));
+    let args = json!({
+        "program": shell(),
+        "args": ["-c", "touch began; sleep 20; touch ended"],
+        "folder": lab.root.join("files"),
+    });
+    tokio::select! {
+        _ = lab.ask(COMPUTER_RUN, args) => panic!("it ended before it was stopped"),
+        () = lab.until("the program runs", async || began.exists()) => {}
+    }
+    lab.until("the order is closed", async || {
+        lab.told(there.id).await[0]["outcome"] == "stopped"
+    })
+    .await;
+    let list = json!({ "action": "list", "path": lab.root.join("files") });
+    let listed = tokio::time::timeout(Duration::from_secs(10), lab.ask(COMPUTER_FILES, list))
+        .await
+        .expect("the program was not stopped")
+        .unwrap();
+    assert!(listed.contains("began") && !ended.exists(), "{listed}");
+}
+
+/// A worker that is cut off closes nothing: its order is not done later, and what it held is forgotten.
+#[tokio::test]
+async fn an_order_that_nobody_waits_for_is_not_followed() {
+    let lab = lab().await;
+    let there = lab
+        .serve(lab.paired("Desk").await, &lab.rights(Ask::Never), true)
+        .await;
+    let what = What::MakeFolder {
+        path: lab.file("late"),
+    };
+    let origin = computers::Origin {
+        run: lab.run,
+        approved: true,
+        outside: false,
+    };
+    let mut tx = lab.db.scoped(lab.me).await.unwrap();
+    let id = computers::give(&mut tx, lab.me, there.id, &what, origin)
+        .await
+        .unwrap();
+    sqlx::query("UPDATE computer_orders SET wanted_at = now() - interval '2 minutes' WHERE id = $1")
+        .bind(id)
+        .execute(&mut *tx)
+        .await
+        .unwrap();
+    tx.commit().await.unwrap();
+    // The next one goes before it, and it never goes.
+    let list = json!({ "action": "list", "path": lab.root.join("files") });
+    lab.ask(COMPUTER_FILES, list).await.unwrap();
+    assert!(!lab.file("late").exists());
+    assert_eq!(computers::sweep(&lab.db).await.unwrap(), 1);
+    let held: Option<Value> = sqlx::query_scalar("SELECT what FROM computer_orders WHERE id = $1")
+        .bind(id)
+        .fetch_one(lab.db.system())
+        .await
+        .unwrap();
+    assert_eq!(held, None);
 }
 
 #[tokio::test]
@@ -601,9 +676,7 @@ async fn the_session_of_a_computer_opens_nothing_else() {
             let method = method.to_uppercase();
             if own {
                 // A person is not a computer either.
-                let (s, _) = lab
-                    .call(method.parse().unwrap(), template, json!({}))
-                    .await;
+                let (s, _) = lab.call(method.parse().unwrap(), template, json!({})).await;
                 assert_eq!(s, StatusCode::UNAUTHORIZED, "{method} {template}");
                 continue;
             }
@@ -674,7 +747,10 @@ async fn a_computer_connected_by_the_desktop_app_ends_with_it() {
         .call(Method::POST, "/api/v1/computers", json!({ "name": "Desk" }))
         .await;
     assert_eq!(s, StatusCode::FORBIDDEN);
-    assert!(why.to_string().contains("the desktop app and the terminal"), "{why}");
+    assert!(
+        why.to_string().contains("the desktop app and the terminal"),
+        "{why}"
+    );
 
     static DESKTOP: Program = Program {
         agent: "bragnan-desktop/test",
@@ -689,12 +765,22 @@ async fn a_computer_connected_by_the_desktop_app_ends_with_it() {
     let session = pair::redeem(&http, &lab.url, &code, None, "Desk", &who, &DESKTOP)
         .await
         .unwrap();
-    let device = Store::new(lab.root.join("desktop"), &DESKTOP);
+    let device = Store::new(lab.root.join("bragnan/desktop"), &DESKTOP);
     device.save(&session).unwrap();
     let mut person = bragnan_paired::http::Client::open(device).unwrap();
-    let own = Store::new(lab.root.join("own"), &COMPUTER);
+    let own = Store::new(lab.root.join("bragnan/own"), &COMPUTER);
     link::connect(&mut person, &own, "Desk").await.unwrap();
     let mut there = lab.serve(own, &lab.rights(Ask::Never), true).await;
+
+    // Connected again, the session of before is worth nothing any more.
+    let again = Store::new(lab.root.join("bragnan/again"), &COMPUTER);
+    link::connect(&mut person, &again, "Desk").await.unwrap();
+    let ended = tokio::time::timeout(Duration::from_secs(15), &mut there.serves)
+        .await
+        .expect("the session of before still follows orders")
+        .unwrap();
+    assert!(matches!(ended, Ended::Closed(_)), "{ended}");
+    let mut there = lab.serve(again, &lab.rights(Ask::Never), true).await;
 
     // Opening the window of the app closes the window of before, never the computer.
     for _ in 0..2 {

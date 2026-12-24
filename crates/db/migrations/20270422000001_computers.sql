@@ -38,6 +38,8 @@ CREATE TABLE computer_orders (
     -- Given when the computer takes it, with its signature.
     number      bigint,
     taken_at    timestamptz,
+    -- The last time that the request it comes from said it waits for it.
+    wanted_at   timestamptz NOT NULL DEFAULT now(),
     -- How it ended, in one word.
     outcome     text CHECK (char_length(outcome) <= 40),
     closed_at   timestamptz,

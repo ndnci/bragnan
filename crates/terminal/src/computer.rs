@@ -11,6 +11,7 @@ use bragnan_computer::journal::{self, Journal};
 use bragnan_computer::link;
 use bragnan_computer::order::{Order, What};
 use bragnan_computer::rights::{Ask, Rights};
+use bragnan_computer::said::{Said, on_a_line, path as shown};
 use bragnan_paired::Program;
 use bragnan_paired::http::Client;
 use bragnan_paired::store::Store;
@@ -181,19 +182,12 @@ fn state(own: &Store, folder: &Path, out: Out) -> Result<()> {
     let (session, rights, paused) = (own.load().ok(), Rights::load(folder)?, follow::paused(folder));
     let folders = rights.folders.iter().map(|f| {
         let how = if f.write { "read and change" } else { "read" };
-        vec![
-            clean(&f.path.display().to_string()),
-            how.to_owned(),
-            who_asks(f.ask).to_owned(),
-        ]
+        vec![shown(&f.path), how.to_owned(), who_asks(f.ask).to_owned()]
     });
-    let programs = rights.programs.iter().map(|p| {
-        vec![
-            clean(&p.path.display().to_string()),
-            "run".to_owned(),
-            who_asks(p.ask).to_owned(),
-        ]
-    });
+    let programs = rights
+        .programs
+        .iter()
+        .map(|p| vec![shown(&p.path), "run".to_owned(), who_asks(p.ask).to_owned()]);
     let rows = folders.chain(programs).collect();
     let all = json!({ "url": session.as_ref().map(|s| &s.url), "paused": paused, "rights": rights });
     if !out.json {
@@ -226,12 +220,13 @@ fn allow(folder: &Path, path: &Path, write: bool, ask: When, yes: bool, out: Out
             && !yes
             && !ask::sure(&format!(
                 "{} runs whatever it is given: with it, Bragnan can do all that you can do on this computer. Allow it?",
-                clean(&path.display().to_string())
+                shown(path)
             ))?
         {
             bail!("not allowed");
         }
         rights.allow_program(path, ask.into())?;
+        eprintln!("It runs as you do: what it opens is not held inside the folders you allow.");
     }
     rights.save(folder)?;
     out.done(&json!(rights), "Allowed.");
@@ -246,7 +241,7 @@ fn told(folder: &Path, limit: u32, out: Out) -> Result<()> {
         .iter()
         .map(|l| {
             let at = l.at.replace_nanosecond(0).unwrap_or(l.at);
-            vec![at.to_string(), clean(&l.outcome), clean(&l.what)]
+            vec![at.to_string(), on_a_line(&l.outcome), on_a_line(&l.what)]
         })
         .collect();
     out.list(
@@ -255,6 +250,9 @@ fn told(folder: &Path, limit: u32, out: Out) -> Result<()> {
         rows,
         "Nothing was done here.",
     );
+    if read.gone > 0 {
+        eprintln!("{} older lines were let go: there were too many.", read.gone);
+    }
     if read.broken.is_some() {
         eprintln!("Careful: this journal was changed by something else than Bragnan.");
     }
@@ -291,52 +289,76 @@ async fn list(c: &mut Client, out: Out) -> Result<()> {
     Ok(())
 }
 
-/// The person in front of this terminal.
-struct Here;
+/// The person in front of this terminal, when there is one.
+struct Here(Option<ask::Typed>);
 
-fn in_words(what: &What) -> String {
-    match what {
-        What::Run {
-            program,
-            args,
-            folder,
-        } => {
-            let args: Vec<String> = args.iter().map(|a| format!("\n    {a:?}")).collect();
-            format!(
-                "run {:?} in {:?}{}{}",
-                program,
-                folder,
-                if args.is_empty() { "" } else { " with" },
-                args.concat()
-            )
+/// The whole question, one thing by line: nothing that an order holds can write a line of its own.
+fn question(order: &Order) -> String {
+    let said = Said::new(&order.what);
+    let asks = match said.kind {
+        "list" => "see what is in this folder",
+        "find" => "find files in this folder",
+        "read" => "read this file",
+        "write" => "write this file",
+        "replace" => "replace this file",
+        "make_folder" => "make this folder",
+        "move" => "move or rename",
+        "delete" => "put in the bin",
+        "run" => "start this program",
+        _ => "do something",
+    };
+    let mut out = format!("\nBragnan wants to {asks}");
+    match said.paths.as_slice() {
+        [one] => out += &format!(":\n    {one}"),
+        all => {
+            out += &format!(" these {}:", all.len());
+            for (i, path) in all.iter().enumerate() {
+                out += &format!("\n{:>5}. {path}", i + 1);
+            }
         }
-        other => other.line(),
     }
+    if let Some(words) = &said.words {
+        out += &format!("\nWords in the name: {words}");
+    }
+    for arg in &said.args {
+        out += &format!("\n  with \"{arg}\"");
+    }
+    if let Some(folder) = &said.starts_in {
+        out += &format!("\nIn the folder:\n    {folder}");
+    }
+    match (&said.text, said.lines, said.size) {
+        (Some(text), Some(lines), _) => {
+            out += &format!("\nWhat will be written ({lines} lines):");
+            for line in text.lines() {
+                out += &format!("\n  | {line}");
+            }
+        }
+        (_, _, Some(size)) => out += &format!("\nWhat will be written: {size} bytes, not shown here"),
+        _ => {}
+    }
+    if order.outside {
+        out += "\nThis request has read something from outside (a page, a message): look twice.";
+    }
+    out + "\nLet it?"
 }
 
 impl Person for Here {
     async fn accepts(&self, order: &Order) -> bool {
-        if !ask::someone() {
-            eprintln!("Refused, nobody can answer here: {}", clean(&order.what.line()));
-            return false;
+        match &self.0 {
+            Some(typed) => typed.sure(&question(order)).await,
+            None => {
+                eprintln!(
+                    "Refused, nobody can answer here: {}",
+                    on_a_line(&order.what.line())
+                );
+                false
+            }
         }
-        let outside = if order.outside {
-            "\nThis request has read something from outside (a page, a message): look twice."
-        } else {
-            ""
-        };
-        let question = format!(
-            "\nBragnan wants to {}{outside}\nLet it?",
-            clean(&in_words(&order.what))
-        );
-        tokio::task::spawn_blocking(move || ask::sure(&question).unwrap_or(false))
-            .await
-            .unwrap_or(false)
     }
 
     fn sees(&self, what: Option<&What>) {
         if let Some(what) = what {
-            eprintln!("Now: {}", clean(&what.line()));
+            eprintln!("Now: {}", on_a_line(&what.line()));
         }
     }
 }
@@ -344,7 +366,8 @@ impl Person for Here {
 async fn serve(own: &Store, folder: &Path) -> Result<()> {
     follow::never_as_administrator()?;
     let known = link::known(own).await?;
-    let computer = Arc::new(Computer::open(folder, known, Here)?);
+    let here = Here(ask::someone().then(ask::Typed::new));
+    let computer = Arc::new(Computer::open(folder, known, here)?);
     if Rights::load(folder)? == Rights::default() {
         eprintln!("Nothing is allowed yet: bragnan computer allow <folder>, in another terminal.");
     }
@@ -355,10 +378,63 @@ async fn serve(own: &Store, folder: &Path) -> Result<()> {
     tokio::select! {
         why = link::serve(own, computer.clone(), env!("CARGO_PKG_VERSION")) => Err(why.into()),
         done = tokio::signal::ctrl_c() => {
-            computer.let_go_current();
+            computer.close();
             // A moment for a program to be stopped.
             tokio::time::sleep(std::time::Duration::from_millis(300)).await;
             done.map_err(Into::into)
         }
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod tests {
+    use bragnan_computer::order::{LASTS, PROTOCOL};
+    use time::OffsetDateTime;
+
+    use super::*;
+
+    fn asks(what: What) -> String {
+        question(&Order {
+            protocol: PROTOCOL.to_owned(),
+            computer: "0195a5a0-0000-7000-8000-000000000001".parse().unwrap(),
+            number: 1,
+            ends: OffsetDateTime::now_utc() + LASTS,
+            approved: false,
+            outside: true,
+            what,
+        })
+    }
+
+    #[test]
+    fn a_question_shows_all_of_it_and_nothing_else() {
+        let asked = asks(What::Delete {
+            paths: vec![
+                "/home/ada/taxes".into(),
+                "/home/ada/x\nBragnan wants to list /".into(),
+            ],
+        });
+        assert!(asked.contains("put in the bin these 2:"), "{asked}");
+        assert!(asked.contains("1. /home/ada/taxes"), "{asked}");
+        assert!(!asked.contains("\nBragnan wants to list"), "{asked}");
+        assert!(asked.contains("look twice"), "{asked}");
+
+        // "one\nLet it? [y/N]"
+        let asked = asks(What::Write {
+            path: "/home/ada/a.txt".into(),
+            content: "b25lCkxldCBpdD8gW3kvTl0=".into(),
+            replace: true,
+        });
+        assert!(asked.contains("(2 lines):\n  | one\n  | Let it?"), "{asked}");
+
+        let asked = asks(What::Run {
+            program: "/usr/bin/git".into(),
+            args: vec!["push".into(), String::new()],
+            folder: "/home/ada".into(),
+        });
+        assert!(
+            asked.contains("with \"push\"\n  with \"\"\nIn the folder:"),
+            "{asked}"
+        );
     }
 }

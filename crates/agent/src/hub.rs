@@ -96,7 +96,9 @@ async fn listen(
     shutdown: &CancellationToken,
 ) -> Result<(), sqlx::Error> {
     let mut listener = PgListener::connect_with(pool).await?;
-    listener.listen_all([EVENTS_CHANNEL, DELTAS_CHANNEL, crate::computers::CHANNEL]).await?;
+    listener
+        .listen_all([EVENTS_CHANNEL, DELTAS_CHANNEL, crate::computers::CHANNEL])
+        .await?;
     let _ = tx.send(HubMessage::Resync);
     loop {
         tokio::select! {

@@ -11,8 +11,8 @@ use crate::rights::Rights;
 /// What goes back to the instance.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Answer {
-    /// Absent when the order could not be read: nothing it said is repeated.
-    pub number: Option<u64>,
+    /// Of the order, as it was given beside it: one that could not be read is named too.
+    pub number: u64,
     #[serde(flatten)]
     pub outcome: Outcome,
 }
@@ -108,6 +108,8 @@ pub enum Failed {
     TooLarge { size: u64, limit: u64 },
     #[error("the content cannot be read")]
     Content,
+    #[error("it was stopped before")]
+    Stopped,
     #[error("{said}")]
     System { said: String },
 }

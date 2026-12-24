@@ -15,6 +15,10 @@ pub const PROTOCOL: &str = "bragnan-computer/1";
 /// The longest life of an order. One that says more is refused.
 pub const LASTS: Duration = Duration::minutes(2);
 
+/// The largest order: the largest file, and what goes with it.
+const LARGEST: usize = 15 * 1024 * 1024;
+/// The longest path of an order, and the longest words of a search.
+const LONGEST: usize = 4096;
 /// The most files one order moves or deletes.
 pub const MANY: usize = 200;
 
@@ -93,6 +97,36 @@ impl What {
         self.paths().iter().any(|(_, write)| *write)
     }
 
+    /// One word for what it does.
+    pub fn kind(&self) -> &'static str {
+        match self {
+            Self::Rights {} => "rights",
+            Self::List { .. } => "list",
+            Self::Find { .. } => "find",
+            Self::Read { .. } => "read",
+            Self::Write { replace: false, .. } => "write",
+            Self::Write { replace: true, .. } => "replace",
+            Self::MakeFolder { .. } => "make_folder",
+            Self::Move { .. } => "move",
+            Self::Delete { .. } => "delete",
+            Self::Run { .. } => "run",
+        }
+    }
+
+    /// Whether it can be shown to its person as it is: no path that is endless or that writes on other lines.
+    pub fn sound(&self) -> bool {
+        let sound = |p: &Path| {
+            p.as_os_str().len() <= LONGEST && p.to_str().is_some_and(|p| !p.chars().any(char::is_control))
+        };
+        let paths = self.paths();
+        let itself = match self {
+            Self::Run { program, .. } => sound(program),
+            Self::Find { words, .. } => words.len() <= LONGEST,
+            _ => true,
+        };
+        itself && paths.len() <= 2 * MANY && paths.iter().all(|(p, _)| sound(p))
+    }
+
     /// The paths it touches, and whether it changes them. A program can change all that is around it.
     pub fn paths(&self) -> Vec<(&Path, bool)> {
         match self {
@@ -168,6 +202,10 @@ pub fn kind(line: &str) -> (&'static str, &str) {
 pub struct Signed {
     pub document: String,
     pub signature: String,
+    /// The number of the order, beside what was signed: only to name in the answer an order that cannot be
+    /// read. Nothing is decided by it.
+    #[serde(default)]
+    pub number: u64,
 }
 
 /// Why an order is not one. Said to the instance as a code, and nothing is done.
@@ -197,6 +235,9 @@ pub struct Known {
 impl Known {
     /// Reads an order. Its number still has to be kept with [`Numbers::take`].
     pub fn read(&self, signed: &Signed, now: OffsetDateTime) -> Result<Order, Invalid> {
+        if signed.document.len() > LARGEST {
+            return Err(Invalid::Unknown);
+        }
         let proof = URL_SAFE_NO_PAD
             .decode(&signed.signature)
             .map_err(|_| Invalid::Signature)?;
@@ -207,7 +248,7 @@ impl Known {
         if order.protocol != PROTOCOL {
             return Err(Invalid::Unknown);
         }
-        if order.what.paths().len() > 2 * MANY {
+        if !order.what.sound() {
             return Err(Invalid::Unknown);
         }
         if order.computer != self.computer {
@@ -253,7 +294,11 @@ pub(crate) mod tests {
 
     pub fn sign(key: &Ed25519KeyPair, document: String) -> Signed {
         let signature = URL_SAFE_NO_PAD.encode(key.sign(document.as_bytes()));
-        Signed { document, signature }
+        Signed {
+            document,
+            signature,
+            number: 7,
+        }
     }
 
     fn signed(key: &Ed25519KeyPair, order: &Order) -> Signed {
@@ -300,6 +345,15 @@ pub(crate) mod tests {
         // The same key signs who the instance is: that document is not an order.
         for other in ["{\"protocol\":\"bragnan/1\"}", "{}", "rights"] {
             assert_eq!(refused(&sign(&key, other.to_owned())), Invalid::Unknown);
+        }
+        for path in [
+            "/home/ada/x\nBragnan wants to list /home/ada",
+            &format!("/{}", "x".repeat(LONGEST)),
+        ] {
+            let odd = order(What::Delete {
+                paths: vec!["/home/ada/taxes".into(), path.into()],
+            });
+            assert_eq!(refused(&signed(&key, &odd)), Invalid::Unknown);
         }
         let mut more: serde_json::Value = serde_json::to_value(&good).unwrap();
         more["what"] = serde_json::json!({ "do": "rights", "widen": "/" });

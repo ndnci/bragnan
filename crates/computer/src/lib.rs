@@ -7,6 +7,7 @@
 pub mod answer;
 pub mod order;
 pub mod rights;
+pub mod said;
 
 #[cfg(feature = "here")]
 pub mod choose;
@@ -20,6 +21,8 @@ pub mod journal;
 pub mod link;
 #[cfg(feature = "here")]
 pub mod numbers;
+#[cfg(feature = "here")]
+pub mod reach;
 #[cfg(feature = "here")]
 pub mod run;
 

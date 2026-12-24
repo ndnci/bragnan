@@ -9,6 +9,7 @@ use serde_json::{Value, json};
 use url::Url;
 
 use crate::Program;
+use crate::http::{SHORT, whole};
 use crate::store::Session;
 
 /// Why a computer is not paired, for a program that says it in the person's language. The sentence is for
@@ -201,7 +202,8 @@ pub async fn inspect(http: &reqwest::Client, url: &str, pinned: Option<&str>) ->
     if !answer.status().is_success() {
         return Err(other());
     }
-    let signed: Value = answer.json().await.map_err(|_| other())?;
+    let signed = whole(answer, SHORT).await.map_err(|_| other())?;
+    let signed: Value = serde_json::from_slice(&signed).map_err(|_| other())?;
     verify(&signed, pinned)
 }
 
@@ -255,7 +257,7 @@ pub async fn redeem(
             ));
         }
     }
-    let got: Value = answer.json().await?;
+    let got: Value = serde_json::from_slice(&whole(answer, SHORT).await?)?;
     let part = |name: &str| {
         got[name]
             .as_str()

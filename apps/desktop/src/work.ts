@@ -16,6 +16,7 @@ type Work = {
   broken: boolean;
   lines: { at: string; kind: string; about: string; outcome: string }[];
   changed: boolean;
+  gone: number;
 };
 
 export interface Tools {
@@ -141,6 +142,7 @@ export async function work({ id, trouble, busy, t, button, run, back }: Tools): 
       make("h2", {}, t("work.journal")),
       make("small", {}, t("work.journalHelp")),
       look.changed && make("p", { class: "alert", role: "alert" }, t("work.changed")),
+      look.gone > 0 && make("small", {}, t("work.gone", { count: String(look.gone) })),
       look.lines.length > 0
         ? make(
             "ol",

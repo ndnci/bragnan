@@ -2,7 +2,7 @@
 //! listens here. It says what is allowed, receives its orders on a stream of events, and answers them.
 
 use std::sync::Arc;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use anyhow::{Context as _, Result};
 use bragnan_paired::http::Client;
@@ -18,8 +18,13 @@ use crate::rights::Rights;
 
 /// The rights and the pause are looked at this often: another program of this computer may have changed them.
 const LOOKS: Duration = Duration::from_secs(2);
+/// The orders that may wait here while one is followed. The instance gives them one at a time: more is not its
+/// usual behaviour, and the connection is opened again.
+const AHEAD: usize = 2;
 /// An answer that does not arrive is sent again this many times: after that, nobody waits for it.
 const TRIES: u32 = 5;
+/// What changed here is said again this many times: about an hour in all.
+const TELLS: u32 = 10;
 
 /// Connects this computer through a program of it that is signed in already. The session it gets reaches its
 /// orders and nothing else.
@@ -81,10 +86,29 @@ struct Tells {
     client: Client,
     version: &'static str,
     last: Option<Says>,
+    /// What did not arrive, how many times, and when it is said again.
+    late: Option<(Says, u32, Instant)>,
 }
 
 impl Tells {
-    /// Only when something changed.
+    /// Only when something changed. What does not arrive is said again, less and less often, then not any
+    /// more until something changes: the stream of orders says by itself when the instance is gone.
+    async fn tell_changes(&mut self, says: Says) {
+        let tries = match &self.late {
+            Some((late, tries, next)) if *late == says => {
+                if *tries >= TELLS || Instant::now() < *next {
+                    return;
+                }
+                *tries
+            }
+            _ => 0,
+        };
+        self.late = match self.tell(says.clone()).await {
+            Ok(()) => None,
+            Err(_) => Some((says, tries + 1, Instant::now() + LOOKS * 2_u32.pow(tries + 1))),
+        };
+    }
+
     async fn tell(&mut self, says: Says) -> Result<()> {
         if self.last.as_ref() == Some(&says) {
             return Ok(());
@@ -133,8 +157,8 @@ pub async fn serve<P: Person + 'static>(
     match follow(store, &computer, version).await {
         Ok(never) => match never {},
         Err(why) => {
-            // Nobody will read what is being done now.
-            computer.let_go_current();
+            // Nobody will read what is being done now, nor what was received and not begun.
+            computer.close();
             why
         }
     }
@@ -145,7 +169,9 @@ async fn follow<P: Person + 'static>(
     computer: &Arc<Computer<P>>,
     version: &'static str,
 ) -> Result<std::convert::Infallible, Ended> {
-    let alone = std::fs::File::create(store.beside("serving")).context("the folder of Bragnan cannot be written")?;
+    computer.open_again();
+    let alone =
+        std::fs::File::create(store.beside("serving")).context("the folder of Bragnan cannot be written")?;
     if alone.try_lock().is_err() {
         return Err(Ended::Busy);
     }
@@ -155,6 +181,7 @@ async fn follow<P: Person + 'static>(
         client: Client::open(store.clone())?,
         version,
         last: None,
+        late: None,
     };
     let mut pause = Duration::from_secs(1);
     while let Err(why) = tells.tell(says(computer)).await {
@@ -165,11 +192,12 @@ async fn follow<P: Person + 'static>(
         pause = (pause * 2).min(Duration::from_secs(60));
     }
 
-    let (given, orders) = mpsc::unbounded_channel();
+    let (given, orders) = mpsc::channel(AHEAD);
     let works = tokio::spawn(work(computer.clone(), answers, orders));
     let hears = async {
         let (mut after, mut pause) = (None, Duration::from_secs(1));
         loop {
+            let mut too_many = false;
             let ended = listens
                 .follow("/api/v1/computer/orders", &mut after, |name, data| {
                     match name {
@@ -178,8 +206,9 @@ async fn follow<P: Person + 'static>(
                             let signed = serde_json::from_value(data.clone()).unwrap_or(Signed {
                                 document: String::new(),
                                 signature: String::new(),
+                                number: data["number"].as_u64().unwrap_or_default(),
                             });
-                            given.send(signed).ok();
+                            too_many = given.try_send(signed).is_err();
                         }
                         "let_go" => {
                             if let Some(number) = data["number"].as_u64() {
@@ -188,24 +217,22 @@ async fn follow<P: Person + 'static>(
                         }
                         _ => {}
                     }
-                    false
+                    too_many
                 })
                 .await;
-            if let Err(why) = ended {
-                if listens.gone() {
-                    break Ended::Closed(why);
-                }
-                // A server that restarts, or that is asked too often: it is asked again, less and less often.
-                tokio::time::sleep(pause).await;
-                pause = (pause * 2).min(Duration::from_secs(60));
+            if let (true, Err(why)) = (listens.gone(), ended) {
+                break Ended::Closed(why);
             }
+            // A server that restarts, that is asked too often, or that gave too many orders at once: it is asked
+            // again, less and less often.
+            tokio::time::sleep(pause).await;
+            pause = (pause * 2).min(Duration::from_secs(60));
         }
     };
     let watches = async {
         loop {
             tokio::time::sleep(LOOKS).await;
-            // One that fails is said again: only what arrived counts as said.
-            tells.tell(says(computer)).await.ok();
+            tells.tell_changes(says(computer)).await;
         }
     };
     let ended = tokio::select! {
@@ -219,11 +246,7 @@ async fn follow<P: Person + 'static>(
 }
 
 /// One order after the other, in the order they came.
-async fn work<P: Person>(
-    computer: Arc<Computer<P>>,
-    mut client: Client,
-    mut orders: mpsc::UnboundedReceiver<Signed>,
-) {
+async fn work<P: Person>(computer: Arc<Computer<P>>, mut client: Client, mut orders: mpsc::Receiver<Signed>) {
     while let Some(signed) = orders.recv().await {
         let answer = computer.follow(&signed).await;
         let Ok(body) = serde_json::to_value(&answer) else {

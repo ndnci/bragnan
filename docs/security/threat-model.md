@@ -670,19 +670,37 @@ takes the instance and gives orders to the computers connected to it.
 - The tools ask in every mode of autonomy, free included. A folder or a program allowed "not each time" asks again for
   every change once the request has read outside content.
 - What comes from a computer is outside content, with a limit of size.
-- Paths are resolved with their links and opened inside the allowed folder; `..`, a link, or a link changed between the
-  check and the opening do not leave it. Files that hold keys or passwords, or that start programs by themselves, stay
-  out of reach. Deleting uses the bin of the system.
+- Paths are resolved with their links, as the disk writes them, and opened inside the allowed folder; `..`, a link, or
+  a link changed between the check and the opening do not leave it (`crates/computer/src/files.rs`). Deleting uses the
+  bin of the system.
+- Some places stay closed inside an allowed folder, by where they are and not only by their names
+  (`crates/computer/src/reach.rs`): the rights, the journal and the sessions of Bragnan; the settings of programs in
+  the person's folder (`.config`, `.mozilla`, `AppData`, `Library`…), unless the person allows that very folder; the
+  allowed programs and the folders where programs are looked for, which are never changed. None of them, nor a folder
+  that holds one, can be moved or deleted: a folder that is renamed opens nothing.
+- A question shows the whole order (`crates/computer/src/said.rs`): a path that holds a new line is refused, a character
+  that shows nothing is replaced by a mark, and what cannot be read in one question is not asked.
 - Programs start without a shell, from a list of whole paths, never as an administrator, with a cleaned environment, a
-  limit of time and of output. Stopping ends every process they started. Bragnan's own program cannot be allowed.
+  limit of time and of output. When one ends or is stopped, what it started ends too. Bragnan's own program cannot be
+  allowed.
+- A request that is stopped closes its order, and an order that nobody waits for any more is neither given nor
+  finished: a worker that is cut off leaves nothing to be done later.
 - A computer's session is of its own kind: every route but those of the computer refuses it, so its theft gives nothing
   of the person. Ending it closes the stream at once.
-- The computer keeps a journal whose lines are chained, and does nothing it could not write there.
+- The computer keeps a journal whose lines are chained and whose end is kept apart, and does nothing it could not write
+  there. Refusals that are too many are counted, so that they do not push out what was done.
+- What the instance sends has a limit of size, and orders do not pile up on the computer.
 
 **What is left.** An instance that is broken into can use what was allowed "not each time", and can write what it wants in
-the question it shows. A program that runs whatever it is given, once allowed, can do all that the person can: the
-computer says so before it is allowed. A program of the person's own account on that computer can change the file of the
-rights, as it can change everything else of theirs.
+the question it shows. A program that is allowed is not held inside the allowed folders: it opens what the person can
+open, and many ordinary programs, `git` among them, run other commands when they are asked to. The computer says it
+when a program is allowed, and warns about those it knows; that list cannot be whole, nor can the list of the files
+that hold keys or that start by themselves outside of the person's settings. On Linux and macOS, a program that leaves
+its process group on purpose is not ended with the one that started it. Another program that writes in an allowed folder
+at the same moment could put a link in the place of a file just before it goes to the bin, or of the folder a program
+starts in. "Has read outside content" is known for one request: a sentence that an earlier answer took from a page is
+in the conversation of the next one. A program of the person's own account on that computer can change the file of the
+rights and rewrite the journal, as it can change everything else of theirs.
 
 ### Stolen platform token
 

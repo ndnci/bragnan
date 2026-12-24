@@ -198,6 +198,8 @@ code {
 .path {
   display: block;
   overflow-wrap: anywhere;
+  /* Two spaces are not one: a path is shown as it is. */
+  white-space: pre-wrap;
   font:
     13px/1.5 ui-monospace,
     monospace;

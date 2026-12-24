@@ -4,7 +4,8 @@ use std::collections::BTreeSet;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
-use std::time::Duration;
+use std::sync::{Arc, Mutex, PoisonError};
+use std::time::{Duration, Instant};
 
 use anyhow::{Result, bail};
 use time::OffsetDateTime;
@@ -13,12 +14,27 @@ use tokio::sync::watch;
 use crate::answer::{Answer, Done, Failed, NotDone, Outcome};
 use crate::journal::Journal;
 use crate::numbers::Numbers;
-use crate::order::{Known, Order, Signed, What};
+use crate::order::{Known, Move, Order, Signed, What};
+use crate::reach::Reach;
 use crate::rights::{Decision, Rights};
 use crate::{create, files, run, write_whole};
 
 /// How long a question of this computer stays on the screen. Without an answer, it is no.
 pub const QUESTION: Duration = Duration::from_secs(300);
+
+/// The orders the app let go that are remembered: it lets go of the one that is here, seldom of others.
+const LET_GO: usize = 64;
+
+/// Refusals written one by one in the journal in this time; more of them are counted. An instance that asks
+/// for what is not allowed, again and again, must not push out what was done.
+const REFUSALS: (u32, Duration) = (30, Duration::from_secs(600));
+
+#[derive(Debug, Default)]
+struct Refusals {
+    since: Option<Instant>,
+    written: u32,
+    counted: u32,
+}
 
 /// The person at this computer, as the program that shows things reaches them.
 pub trait Person: Send + Sync {
@@ -41,6 +57,9 @@ pub struct Computer<P> {
     let_go: watch::Sender<BTreeSet<u64>>,
     /// The order that is here now.
     current: AtomicU64,
+    /// This computer was turned off or disconnected: orders that are here already are not followed.
+    closed: watch::Sender<bool>,
+    refusals: Mutex<Refusals>,
     /// One order at a time: what the person sees is what is done.
     turn: tokio::sync::Mutex<()>,
 }
@@ -61,13 +80,16 @@ impl<P: Person> Computer<P> {
             kept: AtomicBool::new(paused),
             let_go: watch::Sender::default(),
             current: AtomicU64::default(),
+            closed: watch::Sender::new(false),
+            refusals: Mutex::default(),
             turn: tokio::sync::Mutex::default(),
         })
     }
 
     /// Stops what runs now, and refuses everything until the person starts again on this computer.
     pub fn stop(&self) -> Result<()> {
-        // First what runs: a full disk must not keep it going.
+        // First what runs: a full disk must not keep it going. Until the pause is on the disk, it holds here.
+        self.kept.store(false, Ordering::SeqCst);
         self.stopped.send_replace(true);
         self.write(0, "stop", "done");
         pause(&self.folder)?;
@@ -78,6 +100,7 @@ impl<P: Person> Computer<P> {
     pub fn start_again(&self) -> Result<()> {
         unpause(&self.folder)?;
         self.write(0, "start again", "done");
+        self.kept.store(false, Ordering::SeqCst);
         self.stopped.send_replace(false);
         Ok(())
     }
@@ -86,18 +109,28 @@ impl<P: Person> Computer<P> {
     pub fn let_go(&self, number: u64) {
         self.let_go.send_modify(|gone| {
             gone.insert(number);
+            if gone.len() > LET_GO {
+                gone.pop_first();
+            }
         });
     }
 
-    /// The instance does not know this computer any more.
-    pub fn let_go_current(&self) {
-        self.let_go(self.current.load(Ordering::SeqCst));
+    /// The instance does not know this computer any more, or its person turned this off: what is done ends, and
+    /// nothing that was received is followed.
+    pub fn close(&self) {
+        self.closed.send_replace(true);
+    }
+
+    pub(crate) fn open_again(&self) {
+        self.closed.send_replace(false);
     }
 
     /// Ends when the person stops everything, or the app does not want this order any more.
     async fn interrupted(&self, number: u64) -> Outcome {
         let (mut stopped, mut let_go) = (self.stopped.subscribe(), self.let_go.subscribe());
+        let mut closed = self.closed.subscribe();
         tokio::select! {
+            _ = closed.wait_for(|c| *c) => Outcome::LetGo,
             _ = stopped.wait_for(|s| *s) => Outcome::Paused,
             _ = let_go.wait_for(|gone| gone.contains(&number)) => Outcome::LetGo,
         }
@@ -116,7 +149,8 @@ impl<P: Person> Computer<P> {
             // One that could not be written holds here.
             return *self.stopped.borrow();
         }
-        self.stopped.send_if_modified(|stopped| std::mem::replace(stopped, there) != there);
+        self.stopped
+            .send_if_modified(|stopped| std::mem::replace(stopped, there) != there);
         there
     }
 
@@ -127,9 +161,9 @@ impl<P: Person> Computer<P> {
             Ok(order) => order,
             Err(why) => {
                 let outcome = Outcome::Invalid { why };
-                self.write(0, "an order", &outcome.word());
+                self.refused(0, "an order", &outcome.word());
                 return Answer {
-                    number: None,
+                    number: signed.number,
                     outcome,
                 };
             }
@@ -137,9 +171,14 @@ impl<P: Person> Computer<P> {
         self.current.store(order.number, Ordering::SeqCst);
         let outcome = self.decide(&order).await;
         self.let_go.send_modify(|gone| gone.retain(|n| *n > order.number));
-        self.write(order.number, &order.what.line(), &outcome.word());
+        match outcome {
+            Outcome::Done { .. } | Outcome::Failed { .. } | Outcome::Declined => {
+                self.write(order.number, &order.what.line(), &outcome.word());
+            }
+            _ => self.refused(order.number, &order.what.line(), &outcome.word()),
+        }
         Answer {
-            number: Some(order.number),
+            number: order.number,
             outcome,
         }
     }
@@ -153,7 +192,7 @@ impl<P: Person> Computer<P> {
         if self.paused() {
             return Outcome::Paused;
         }
-        if self.let_go.borrow().contains(&order.number) {
+        if *self.closed.borrow() || self.let_go.borrow().contains(&order.number) {
             return Outcome::LetGo;
         }
         let Ok(rights) = Rights::load(&self.folder) else {
@@ -180,6 +219,9 @@ impl<P: Person> Computer<P> {
         if rights.decide(order) == Decision::Refused {
             return Outcome::NotAllowed;
         }
+        if self.paused() {
+            return Outcome::Paused;
+        }
         // Written before it is done: a program that ends everything leaves its line.
         if self
             .journal
@@ -189,7 +231,7 @@ impl<P: Person> Computer<P> {
             return Outcome::Trouble;
         }
         self.person.sees(Some(&order.what));
-        let done = self.act(rights, order).await;
+        let done = self.act(Reach::new(rights, &self.folder), order).await;
         self.person.sees(None);
         match done {
             Ok(result) => Outcome::Done { result },
@@ -197,7 +239,7 @@ impl<P: Person> Computer<P> {
         }
     }
 
-    async fn act(&self, rights: Rights, order: &Order) -> Result<Done, Failed> {
+    async fn act(&self, reach: Reach, order: &Order) -> Result<Done, Failed> {
         if let What::Run {
             program,
             args,
@@ -205,33 +247,52 @@ impl<P: Person> Computer<P> {
         } = &order.what
         {
             let stopped = self.interrupted(order.number);
-            return run::run(&rights, program, args, folder, run::TIME, stopped)
+            return run::run(&reach, program, args, folder, run::TIME, stopped)
                 .await
                 .map(Done::Output);
         }
         let what = order.what.clone();
+        let stops = Arc::new(AtomicBool::new(false));
+        let seen = stops.clone();
         // Disks wait: this is not done on a thread that serves everything else.
-        tokio::task::spawn_blocking(move || match what {
-            What::Rights {} => Ok(Done::Rights { rights }),
-            What::List { path } => files::list(&rights, &path).map(Done::Entries),
-            What::Find { path, words } => files::find(&rights, &path, &words).map(Done::Entries),
-            What::Read { path } => files::read(&rights, &path).map(|content| Done::File { content }),
-            What::Write {
-                path,
-                content,
-                replace,
-            } => files::write(&rights, &path, &content, replace).map(|()| Done::Nothing),
-            What::MakeFolder { path } => files::make_folder(&rights, &path).map(|()| Done::Nothing),
-            What::Move { moves } => Ok(several(
-                moves
-                    .iter()
-                    .map(|m| (&m.from, files::move_to(&rights, &m.from, &m.to))),
-            )),
-            What::Delete { paths } => Ok(several(paths.iter().map(|p| (p, files::delete(&rights, p))))),
-            What::Run { .. } => Err(Failed::NotAllowed),
-        })
-        .await
-        .unwrap_or_else(|e| Err(Failed::System { said: e.to_string() }))
+        let mut works = tokio::task::spawn_blocking(move || files_of(&reach, what, &seen));
+        let done = tokio::select! {
+            done = &mut works => done,
+            _ = self.interrupted(order.number) => {
+                // Between two files, never in the middle of one.
+                stops.store(true, Ordering::Relaxed);
+                works.await
+            }
+        };
+        done.unwrap_or_else(|e| Err(Failed::System { said: e.to_string() }))
+    }
+
+    /// A refusal, or how many there were when they are too many to be written one by one.
+    fn refused(&self, number: u64, what: &str, outcome: &str) {
+        let (most, time) = REFUSALS;
+        let counted = {
+            let mut r = self.refusals.lock().unwrap_or_else(PoisonError::into_inner);
+            let mut counted = 0;
+            if r.since.is_none_or(|since| since.elapsed() > time) {
+                counted = std::mem::take(&mut *r).counted;
+                r.since = Some(Instant::now());
+            }
+            if r.written >= most {
+                r.counted += 1;
+                // Said once when it begins: what follows is only counted.
+                if r.counted > 1 {
+                    return;
+                }
+                drop(r);
+                return self.write(0, "many orders", "refused: they are only counted from here");
+            }
+            r.written += 1;
+            counted
+        };
+        if counted > 0 {
+            self.write(0, &format!("{counted} more orders"), "refused");
+        }
+        self.write(number, what, outcome);
     }
 
     fn write(&self, number: u64, what: &str, outcome: &str) {
@@ -239,10 +300,45 @@ impl<P: Person> Computer<P> {
     }
 }
 
-/// One after the other: what did not work is said, and the rest is done.
-fn several<'a>(each: impl Iterator<Item = (&'a PathBuf, Result<(), Failed>)>) -> Done {
+/// What an order does with files.
+fn files_of(reach: &Reach, what: What, stopped: &AtomicBool) -> Result<Done, Failed> {
+    match what {
+        What::Rights {} => Ok(Done::Rights {
+            rights: reach.rights.clone(),
+        }),
+        What::List { path } => files::list(reach, &path).map(Done::Entries),
+        What::Find { path, words } => files::find(reach, &path, &words, stopped).map(Done::Entries),
+        What::Read { path } => files::read(reach, &path).map(|content| Done::File { content }),
+        What::Write {
+            path,
+            content,
+            replace,
+        } => files::write(reach, &path, &content, replace).map(|()| Done::Nothing),
+        What::MakeFolder { path } => files::make_folder(reach, &path).map(|()| Done::Nothing),
+        What::Move { moves } => {
+            let each = |m: &Move| files::move_to(reach, &m.from, &m.to);
+            Ok(several(stopped, moves.iter().map(|m| (&m.from, m)), each))
+        }
+        What::Delete { paths } => {
+            let each = |p: &PathBuf| files::delete(reach, p);
+            Ok(several(stopped, paths.iter().map(|p| (p, p)), each))
+        }
+        What::Run { .. } => Err(Failed::NotAllowed),
+    }
+}
+
+/// One after the other, until it is stopped: what did not work is said, and the rest is done.
+fn several<'a, T>(
+    stopped: &AtomicBool,
+    all: impl Iterator<Item = (&'a PathBuf, T)>,
+    each: impl Fn(T) -> Result<(), Failed>,
+) -> Done {
     let (mut done, mut not_done) = (0, Vec::new());
-    for (path, outcome) in each {
+    for (path, one) in all {
+        let outcome = match stopped.load(Ordering::Relaxed) {
+            true => Err(Failed::Stopped),
+            false => each(one),
+        };
         match outcome {
             Ok(()) => done += 1,
             Err(why) => not_done.push(NotDone {
@@ -281,7 +377,11 @@ pub fn never_as_administrator() -> Result<()> {
         .arg("/groups")
         .output()
         .map_or(true, |o| {
-            String::from_utf8_lossy(&o.stdout).contains("S-1-16-12288")
+            // High, and the system itself.
+            let groups = String::from_utf8_lossy(&o.stdout).into_owned();
+            ["S-1-16-12288", "S-1-16-16384"]
+                .iter()
+                .any(|level| groups.contains(level))
         });
     if administrator {
         bail!("start this program as yourself, not as an administrator");
@@ -292,13 +392,12 @@ pub fn never_as_administrator() -> Result<()> {
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]
 mod tests {
-    use std::sync::Arc;
     use std::sync::atomic::AtomicUsize;
 
     use aws_lc_rs::signature::Ed25519KeyPair;
 
     use super::*;
-    use crate::order::{Invalid, Move};
+    use crate::order::Invalid;
     use crate::order::tests::{key, known, order, sign};
     use crate::rights::Ask;
 
@@ -332,10 +431,10 @@ mod tests {
             fs::write(root.join("files/a.txt"), "hello").unwrap();
             let mut rights = Rights::default();
             rights.allow_folder(&root.join("files"), true, ask).unwrap();
-            rights.save(&root.join("own")).unwrap();
+            rights.save(&root.join("bragnan/own")).unwrap();
             let (key, asked) = (key(), Arc::new(AtomicUsize::new(0)));
             let person = Says(says, asked.clone());
-            let computer = Computer::open(&root.join("own"), known(&key), person).unwrap();
+            let computer = Computer::open(&root.join("bragnan/own"), known(&key), person).unwrap();
             Self {
                 root,
                 key,
@@ -376,7 +475,7 @@ mod tests {
         let mut lab = Lab::new("once", Ask::Never, false);
         let signed = lab.signed(lab.read(), |_| {});
         let first = lab.computer.follow(&signed).await;
-        assert_eq!(first.number, Some(1));
+        assert_eq!(first.number, 1);
         assert!(
             matches!(
                 first.outcome,
@@ -390,7 +489,7 @@ mod tests {
         assert_eq!(again.outcome, Outcome::Invalid { why: Invalid::Again });
         // Nor by the program that starts after this one.
         let other = Computer::open(
-            &lab.root.join("own"),
+            &lab.root.join("bragnan/own"),
             known(&lab.key),
             lab.computer.person.clone(),
         )
@@ -422,10 +521,7 @@ mod tests {
             Outcome::Unapproved
         );
         let approved = |o: &mut Order| (o.outside, o.approved) = (true, true);
-        assert!(matches!(
-            lab.gives(folder, approved).await,
-            Outcome::Done { .. }
-        ));
+        assert!(matches!(lab.gives(folder, approved).await, Outcome::Done { .. }));
     }
 
     #[tokio::test]
@@ -437,7 +533,11 @@ mod tests {
             from: files.join(from),
             to: files.join(to),
         };
-        let moves = vec![to("a.txt", "1.txt"), to("none.txt", "2.txt"), to("b.txt", "3.txt")];
+        let moves = vec![
+            to("a.txt", "1.txt"),
+            to("none.txt", "2.txt"),
+            to("b.txt", "3.txt"),
+        ];
         let outcome = lab.gives(What::Move { moves }, |_| {}).await;
         let Outcome::Done {
             result: Done::Several { done, not_done },
@@ -463,10 +563,71 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn once_turned_off_nothing_that_was_received_is_followed() {
+        let mut lab = Lab::new("closed", Ask::Never, true);
+        lab.computer.close();
+        assert_eq!(lab.gives(lab.read(), |_| {}).await, Outcome::LetGo);
+        lab.computer.open_again();
+        assert!(matches!(
+            lab.gives(lab.read(), |_| {}).await,
+            Outcome::Done { .. }
+        ));
+    }
+
+    #[tokio::test]
+    async fn a_second_stop_holds_without_the_disk() {
+        let lab = Lab::new("twice", Ask::Never, true);
+        lab.computer.stop().unwrap();
+        lab.computer.start_again().unwrap();
+        assert!(!lab.computer.paused());
+        // The place of the file is taken: the pause cannot be written.
+        let own = lab.root.join("bragnan/own");
+        fs::remove_file(own.join(format!("paused.{}.tmp", std::process::id()))).ok();
+        fs::create_dir(own.join(format!("paused.{}.tmp", std::process::id()))).unwrap();
+        assert!(lab.computer.stop().is_err());
+        assert!(lab.computer.paused() && lab.computer.paused(), "it holds here");
+    }
+
+    #[tokio::test]
+    async fn refusals_do_not_push_out_what_was_done() {
+        let mut lab = Lab::new("flood", Ask::Never, true);
+        for _ in 0..REFUSALS.0 + 50 {
+            let outside = What::Read {
+                path: lab.root.join("elsewhere"),
+            };
+            assert_eq!(lab.gives(outside, |_| {}).await, Outcome::NotAllowed);
+        }
+        let told = crate::journal::read(&lab.root.join("bragnan/own")).unwrap();
+        assert_eq!(told.lines.len() as u32, REFUSALS.0 + 1);
+        assert!(told.lines.last().unwrap().outcome.contains("counted"));
+        // What is done is always written.
+        assert!(matches!(
+            lab.gives(lab.read(), |_| {}).await,
+            Outcome::Done { .. }
+        ));
+        let told = crate::journal::read(&lab.root.join("bragnan/own")).unwrap();
+        assert_eq!(told.lines.last().unwrap().outcome, "done");
+    }
+
+    #[test]
+    fn a_stop_leaves_what_was_not_begun() {
+        let paths: Vec<PathBuf> = vec!["/a".into(), "/b".into()];
+        let stopped = AtomicBool::new(false);
+        let done = several(&stopped, paths.iter().map(|p| (p, p)), |_| {
+            stopped.store(true, Ordering::Relaxed);
+            Ok(())
+        });
+        let Done::Several { done, not_done } = done else {
+            panic!()
+        };
+        assert_eq!((done, not_done[0].why.clone()), (1, Failed::Stopped));
+    }
+
+    #[tokio::test]
     async fn the_instance_widens_nothing() {
         let mut lab = Lab::new("widen", Ask::Never, true);
         let outside = What::Read {
-            path: lab.root.join("own/rights.json"),
+            path: lab.root.join("bragnan/own/rights.json"),
         };
         let all = |o: &mut Order| o.approved = true;
         assert_eq!(lab.gives(outside, all).await, Outcome::NotAllowed);
@@ -490,9 +651,9 @@ mod tests {
             lab.gives(lab.read(), |_| {}).await,
             Outcome::Done { .. }
         ));
-        Rights::default().save(&lab.root.join("own")).unwrap();
+        Rights::default().save(&lab.root.join("bragnan/own")).unwrap();
         assert_eq!(lab.gives(lab.read(), |_| {}).await, Outcome::NotAllowed);
-        fs::write(lab.root.join("own/rights.json"), "{").unwrap();
+        fs::write(lab.root.join("bragnan/own/rights.json"), "{").unwrap();
         assert_eq!(lab.gives(lab.read(), |_| {}).await, Outcome::NotAllowed);
     }
 
@@ -502,7 +663,7 @@ mod tests {
         lab.computer.stop().unwrap();
         assert_eq!(lab.gives(lab.read(), |_| {}).await, Outcome::Paused);
         let other = Computer::open(
-            &lab.root.join("own"),
+            &lab.root.join("bragnan/own"),
             known(&lab.key),
             lab.computer.person.clone(),
         )
@@ -528,8 +689,12 @@ mod tests {
         };
         assert!(matches!(lab.gives(write, |_| {}).await, Outcome::Done { .. }));
         let bad = sign(&key(), "{}".to_owned());
-        assert_eq!(lab.computer.follow(&bad).await.number, None);
-        let told = crate::journal::read(&lab.root.join("own")).unwrap();
+        assert_eq!(
+            lab.computer.follow(&bad).await.number,
+            7,
+            "as it was given beside it"
+        );
+        let told = crate::journal::read(&lab.root.join("bragnan/own")).unwrap();
         let words: Vec<&str> = told.lines.iter().map(|l| l.outcome.as_str()).collect();
         assert_eq!(words[..2], ["begins", "done"]);
         assert!(words[2].starts_with("refused"), "{words:?}");

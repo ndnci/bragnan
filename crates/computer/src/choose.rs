@@ -6,7 +6,8 @@ use std::path::{Path, PathBuf};
 
 use anyhow::{Context as _, Result, bail};
 
-use crate::rights::{Ask, Folder, Program, Rights};
+use crate::reach::{real, sayable, secret};
+use crate::rights::{Ask, Folder, LONGEST, MOST, Program, Rights};
 
 impl Rights {
     fn file(folder: &Path) -> PathBuf {
@@ -16,10 +17,22 @@ impl Rights {
     /// A file that cannot be read gives no right: never more than what the person chose.
     pub fn load(folder: &Path) -> Result<Self> {
         match fs::read_to_string(Self::file(folder)) {
-            Ok(text) => serde_json::from_str(&text).context("the rights of this computer cannot be read"),
+            Ok(text) => serde_json::from_str::<Self>(&text)
+                .context("the rights of this computer cannot be read")?
+                .sound(),
             Err(e) if e.kind() == ErrorKind::NotFound => Ok(Self::default()),
             Err(e) => Err(e).context("the rights of this computer cannot be read"),
         }
+    }
+
+    /// What could not have been chosen here was not: the whole file is refused.
+    fn sound(self) -> Result<Self> {
+        let folder = |p: &Path| p.is_absolute() && p.parent().is_some() && !secret(p) && sayable(p);
+        let program = |p: &Path| p.is_absolute() && !own(p) && sayable(p);
+        if !self.folders.iter().all(|f| folder(&f.path)) || !self.programs.iter().all(|p| program(&p.path)) {
+            bail!("the rights of this computer hold something that cannot be allowed");
+        }
+        Ok(self)
     }
 
     pub fn save(&self, folder: &Path) -> Result<()> {
@@ -31,16 +44,15 @@ impl Rights {
 
     /// Lets Bragnan in a folder, or changes what it may do there.
     pub fn allow_folder(&mut self, path: &Path, write: bool, ask: Ask) -> Result<()> {
-        let path = path
-            .canonicalize()
-            .with_context(|| format!("{} is not here", path.display()))?;
+        let path = real(path).with_context(|| format!("{} is not here", path.display()))?;
         if !path.is_dir() {
             bail!("{} is not a folder", path.display());
         }
         if path.parent().is_none() {
             bail!("the whole computer cannot be allowed: choose a folder");
         }
-        if crate::files::secret(&path) {
+        fits(&path, self.folders.len())?;
+        if secret(&path) {
             bail!("{} holds keys or passwords: it cannot be allowed", path.display());
         }
         self.folders.retain(|f| f.path != path);
@@ -58,6 +70,7 @@ impl Rights {
         if !is_program(path) {
             bail!("{} is not a program", path.display());
         }
+        fits(path, self.programs.len())?;
         if own(path) {
             bail!("Bragnan's own program chooses what is allowed here: it cannot be allowed itself");
         }
@@ -79,6 +92,17 @@ impl Rights {
     }
 }
 
+/// What the instance takes when this computer says what it allows.
+fn fits(path: &Path, already: usize) -> Result<()> {
+    if already >= MOST {
+        bail!("{MOST} are allowed already: take one back first");
+    }
+    if path.as_os_str().len() > LONGEST || !sayable(path) {
+        bail!("this path is too long, or holds characters that cannot be shown");
+    }
+    Ok(())
+}
+
 /// Bragnan itself, whatever name leads to it.
 fn own(path: &Path) -> bool {
     let named = |p: &Path| {
@@ -91,49 +115,101 @@ fn own(path: &Path) -> bool {
         || real.is_some() && real == std::env::current_exe().ok().and_then(|p| p.canonicalize().ok())
 }
 
-/// A program that runs whatever it is given: the person is told so before allowing it.
+/// A program that is known to run whatever it is given: the person is told so before allowing it. No list is
+/// whole, and any program reaches what its person reaches: that is said of each one.
 pub fn runs_anything(path: &Path) -> bool {
     const THEM: &[&str] = &[
+        "ansible",
+        "ansible-playbook",
         "ash",
+        "at",
         "awk",
         "bash",
+        "batch",
         "bun",
         "busybox",
+        "cargo",
         "cmd",
-        "csh",
+        "code",
+        "codium",
+        "crontab",
         "cscript",
+        "csh",
         "dash",
         "deno",
-        "docker",
         "doas",
+        "docker",
+        "emacs",
         "env",
-        "fish",
+        "expect",
         "find",
+        "fish",
+        "flatpak-spawn",
         "gawk",
+        "gdb",
+        "git",
+        "go",
+        "gradle",
+        "java",
+        "just",
         "ksh",
         "lua",
+        "make",
         "mshta",
+        "mvn",
+        "nice",
         "nix-shell",
         "node",
+        "nohup",
+        "npm",
+        "npx",
         "nu",
+        "nvim",
         "osascript",
         "perl",
         "php",
+        "pip",
+        "pipx",
         "pkexec",
+        "pnpm",
         "podman",
         "powershell",
         "pwsh",
         "python",
-        "rundll32",
+        "rsync",
         "ruby",
+        "runas",
+        "rundll32",
+        "schtasks",
+        "scp",
+        "screen",
+        "script",
+        "sed",
+        "setsid",
+        "sftp",
         "sh",
         "ssh",
+        "stdbuf",
+        "strace",
         "su",
         "sudo",
+        "systemd-run",
+        "tar",
         "tclsh",
+        "time",
+        "timeout",
+        "tmux",
+        "uv",
+        "uvx",
+        "vi",
+        "vim",
+        "vscode",
+        "watch",
         "wscript",
         "wsl",
         "xargs",
+        "yarn",
+        "zip",
         "zsh",
     ];
     let names = [Some(path.to_owned()), path.canonicalize().ok()];
@@ -170,6 +246,12 @@ mod tests {
         assert!(Rights::load(&folder).is_err());
         fs::write(folder.join("rights.json"), "{\"everything\":true}").unwrap();
         assert!(Rights::load(&folder).is_err());
+        // Written by something else than a choice made here.
+        for bad in ["/", "docs", "/home/ada/.ssh"] {
+            let text = serde_json::json!({ "folders": [{ "path": bad, "write": true, "ask": "never" }] });
+            fs::write(folder.join("rights.json"), text.to_string()).unwrap();
+            assert!(Rights::load(&folder).is_err(), "{bad}");
+        }
         let mut chosen = Rights::default();
         chosen.allow_folder(&folder, true, Ask::App).unwrap();
         chosen.save(&folder).unwrap();
@@ -207,10 +289,12 @@ mod tests {
             "/usr/bin/python3.14",
             "C:/Windows/System32/cmd.exe",
             "/usr/bin/env",
+            // `git -c alias.x='!anything' x`
+            "/usr/bin/git",
         ] {
             assert!(runs_anything(Path::new(path)), "{path}");
         }
-        for path in ["/usr/bin/git", "/usr/bin/libreoffice", "/opt/shotwell"] {
+        for path in ["/usr/bin/libreoffice", "/opt/shotwell", "/usr/bin/pdftotext"] {
             assert!(!runs_anything(Path::new(path)), "{path}");
         }
     }

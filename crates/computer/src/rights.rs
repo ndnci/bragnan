@@ -7,6 +7,11 @@ use serde::{Deserialize, Serialize};
 
 use crate::order::{Order, What};
 
+/// The most folders, and the most programs, that a computer allows; the instance takes no more.
+pub const MOST: usize = 200;
+/// The longest path of one of them.
+pub const LONGEST: usize = 1024;
+
 /// When a right asks.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]

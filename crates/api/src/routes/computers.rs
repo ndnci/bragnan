@@ -230,7 +230,14 @@ pub async fn connect(
         device_name: Some(name.to_owned()),
         ..meta
     };
-    let s = session::for_computer(&state.db, ctx.scope(), ctx.session_id, state.cfg.device_ttl, &meta).await?;
+    let s = session::for_computer(
+        &state.db,
+        ctx.scope(),
+        ctx.session_id,
+        state.cfg.device_ttl,
+        &meta,
+    )
+    .await?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
     audit(
         &mut tx,
@@ -362,8 +369,7 @@ pub async fn answer(
     AsComputer(ctx): AsComputer,
     Json(answer): Json<serde_json::Value>,
 ) -> ApiResult<StatusCode> {
-    let answer: Answer =
-        serde_json::from_value(answer).map_err(|_| Error::field("outcome", "invalid"))?;
+    let answer: Answer = serde_json::from_value(answer).map_err(|_| Error::field("outcome", "invalid"))?;
     let mut tx = state.db.scoped(ctx.scope()).await?;
     // One that nobody waits for any more is left aside: there is nothing for the computer to do about it.
     computers::answer(&mut tx, ctx.session_id, &answer).await?;
@@ -441,8 +447,8 @@ impl Connection {
     }
 }
 
-/// Server-Sent Events for a computer. `order`: `document`, the exact text of an order, and its `signature` by
-/// the key of this instance. `let_go`: the `number` of an order that nobody waits for any more. The stream
+/// Server-Sent Events for a computer. `order`: `document`, the exact text of an order, its `signature` by
+/// the key of this instance, and its `number`, to give back in the answer. `let_go`: the `number` of an order that nobody waits for any more. The stream
 /// ends after ten minutes, or when the computer opens another one: connect again to go on.
 #[utoipa::path(get, operation_id = "streamComputerOrders", path = "/api/v1/computer/orders", tag = "computers",
     responses((status = 200, description = "text/event-stream of the orders", content_type = "text/event-stream"),
@@ -463,10 +469,10 @@ pub async fn orders(
     };
     let mut tx = state.db.scoped(ctx.scope()).await?;
     computers::connect(&mut tx, mine, connection.id).await?;
+    let mut current = computers::at_work(&mut tx, mine).await?;
     tx.commit().await.map_err(db_err)?;
     let end = Instant::now() + LASTS;
     let stream = async_stream::stream! {
-        let mut current = None;
         'all: loop {
             if Instant::now() >= end {
                 connection.ends_to_open_again();

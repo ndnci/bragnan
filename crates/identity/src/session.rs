@@ -487,6 +487,15 @@ pub async fn for_computer(
             "Only the desktop app and the terminal connect their computer this way.",
         ));
     }
+    // Connected again: the session it had is lost to it, and must not go on elsewhere.
+    sqlx::query(
+        "UPDATE sessions SET revoked_at = now()
+          WHERE device_session_id = $1 AND kind::text = 'computer' AND revoked_at IS NULL",
+    )
+    .bind(device)
+    .execute(&mut *tx)
+    .await
+    .map_err(db_err)?;
     let issued = issue_in(
         &mut tx,
         scope.tenant_id,

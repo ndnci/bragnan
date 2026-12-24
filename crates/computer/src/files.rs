@@ -3,6 +3,7 @@
 
 use std::io::{self, Read as _, Write as _};
 use std::path::{Component, Path, PathBuf};
+use std::sync::atomic::{AtomicBool, Ordering};
 
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
@@ -11,7 +12,8 @@ use cap_std::fs::{Dir, OpenOptions};
 use uuid::Uuid;
 
 use crate::answer::{Entries, Entry, Failed, Kind};
-use crate::rights::{Folder, Rights};
+use crate::reach::{Reach, another_spelling, real, sayable};
+use crate::rights::Folder;
 
 /// The largest file that travels.
 pub const LARGEST: u64 = 10 * 1024 * 1024;
@@ -35,135 +37,6 @@ impl From<io::Error> for Failed {
 
 type Done<T> = Result<T, Failed>;
 
-/// Holds keys, passwords or the sessions of a browser: never read, never written, wherever it is.
-pub fn secret(path: &Path) -> bool {
-    const ANYWHERE: &[&str] = &[
-        ".ssh",
-        ".gnupg",
-        ".aws",
-        ".azure",
-        ".kube",
-        ".docker",
-        ".password-store",
-        ".pki",
-        ".mozilla",
-        ".thunderbird",
-        ".netrc",
-        "_netrc",
-        ".git-credentials",
-        ".npmrc",
-        ".pypirc",
-        ".pgpass",
-        ".my.cnf",
-        ".vault-token",
-        ".env",
-        ".envrc",
-        ".bragnan",
-        "com.bragnan.desktop",
-        "keychains",
-        "keyrings",
-        "id_rsa",
-        "id_dsa",
-        "id_ecdsa",
-        "id_ed25519",
-    ];
-    const IN_SETTINGS: &[&str] = &[
-        "1password",
-        "bitwarden",
-        "bitwarden cli",
-        "bragnan",
-        "bravesoftware",
-        "chromium",
-        "firefox",
-        "gcloud",
-        "gh",
-        "google",
-        "google-chrome",
-        "keepassxc",
-        "librewolf",
-        "microsoft-edge",
-        "mozilla",
-        "opera",
-        "protonpass",
-        "rclone",
-        "safari",
-        "cookies",
-        "thunderbird",
-        "vivaldi",
-        "credentials",
-        "protect",
-        "vault",
-    ];
-    const SETTINGS: &[&str] = &[
-        ".config",
-        ".local",
-        ".var",
-        "snap",
-        "appdata",
-        "application support",
-        "library",
-    ];
-    let mut settings = false;
-    for name in names(path) {
-        let key_file = [".kdbx", ".pem", ".p12", ".pfx", ".ppk", ".keystore", ".jks"]
-            .iter()
-            .any(|end| name.ends_with(end));
-        if key_file || ANYWHERE.contains(&name.as_str()) || settings && IN_SETTINGS.contains(&name.as_str()) {
-            return true;
-        }
-        settings |= SETTINGS.contains(&name.as_str());
-    }
-    false
-}
-
-/// Runs by itself, at the next start of the computer or of a program: never written.
-fn starts_by_itself(path: &Path) -> bool {
-    const ANYWHERE: &[&str] = &[
-        ".bashrc",
-        ".bash_profile",
-        ".bash_login",
-        ".bash_logout",
-        ".bash_aliases",
-        ".profile",
-        ".zshrc",
-        ".zshenv",
-        ".zprofile",
-        ".zlogin",
-        ".xprofile",
-        ".xinitrc",
-        ".xsession",
-        ".xsessionrc",
-        ".vimrc",
-        ".git",
-        ".gitconfig",
-        ".husky",
-        ".vscode",
-        "autostart",
-        "launchagents",
-        "launchdaemons",
-        "startup",
-        "profile.ps1",
-        "microsoft.powershell_profile.ps1",
-    ];
-    let names: Vec<String> = names(path).collect();
-    names.iter().any(|n| ANYWHERE.contains(&n.as_str()))
-        || names.windows(2).any(|two| {
-            matches!(
-                (two[0].as_str(), two[1].as_str()),
-                (".config", "systemd" | "fish" | "nvim" | "environment.d" | "git")
-                    | (".local", "bin")
-                    | ("share", "applications" | "systemd")
-            )
-        })
-}
-
-fn names(path: &Path) -> impl Iterator<Item = String> + '_ {
-    path.components().filter_map(|c| match c {
-        Component::Normal(name) => Some(name.to_string_lossy().to_lowercase()),
-        _ => None,
-    })
-}
-
 /// A path that was found to be inside an allowed folder, links followed.
 #[derive(Debug)]
 struct Place<'a> {
@@ -175,7 +48,10 @@ struct Place<'a> {
 
 impl Place<'_> {
     fn whole(&self) -> PathBuf {
-        self.folder.path.join(&self.rest)
+        match self.rest == Path::new(".") {
+            true => self.folder.path.clone(),
+            false => self.folder.path.join(&self.rest),
+        }
     }
 
     fn same(&self, other: &Self) -> bool {
@@ -183,26 +59,29 @@ impl Place<'_> {
     }
 }
 
-/// What a link leads to must be in the same allowed folder: the question that was asked was about it.
-fn check(rights: &Rights, folder: &Folder, rest: &Path, write: bool) -> Done<()> {
-    let whole = folder.path.join(rest);
-    if secret(&whole) || write && starts_by_itself(&whole) {
-        return Err(Failed::Kept);
-    }
-    if rights.folder_of(&whole) != Some(folder) || write && !folder.write {
+fn open<'a>(reach: &'a Reach, path: &Path) -> Done<(&'a Folder, Dir, PathBuf)> {
+    if !path.is_absolute() || path.components().any(|c| c == Component::ParentDir) || !sayable(path) {
         return Err(Failed::NotAllowed);
     }
-    Ok(())
-}
-
-fn open<'a>(rights: &'a Rights, path: &Path) -> Done<(&'a Folder, Dir, PathBuf)> {
-    if !path.is_absolute() || path.components().any(|c| c == Component::ParentDir) {
-        return Err(Failed::NotAllowed);
-    }
-    let folder = rights.folder_of(path).ok_or(Failed::NotAllowed)?;
+    let folder = reach.rights.folder_of(path).ok_or(Failed::NotAllowed)?;
     let rest = path.strip_prefix(&folder.path).map_err(|_| Failed::NotAllowed)?;
+    if cfg!(windows) && another_spelling(rest) {
+        return Err(Failed::NotAllowed);
+    }
     let dir = Dir::open_ambient_dir(&folder.path, ambient_authority())?;
     Ok((folder, dir, rest.to_owned()))
+}
+
+/// The path from the folder, as the disk writes it: where capitals do not count, another spelling must not
+/// go around what was said of a folder inside. It is checked once more as it is.
+fn as_written(reach: &Reach, folder: &Folder, rest: &Path, write: bool) -> Done<PathBuf> {
+    let whole = real(&folder.path.join(rest))?;
+    reach.check(folder, &whole, write)?;
+    let rest = whole.strip_prefix(&folder.path).map_err(|_| Failed::NotAllowed)?;
+    Ok(match rest.as_os_str().is_empty() {
+        true => PathBuf::from("."),
+        false => rest.to_owned(),
+    })
 }
 
 /// Leaving the folder is an error of its own for the system: it is said as what it is.
@@ -216,38 +95,65 @@ fn left(dir: &Dir, rest: &Path, e: io::Error) -> Failed {
     }
 }
 
-/// Something that is there.
-fn existing<'a>(rights: &'a Rights, path: &Path, write: bool) -> Done<Place<'a>> {
-    let (folder, dir, rest) = open(rights, path)?;
-    check(rights, folder, &rest, write)?;
+/// Something that is there. What a link leads to must be in the same allowed folder: the question that was
+/// asked was about it.
+fn existing<'a>(reach: &'a Reach, path: &Path, write: bool) -> Done<Place<'a>> {
+    let (folder, dir, rest) = open(reach, path)?;
+    reach.check(folder, path, write)?;
     let rest = match rest.as_os_str().is_empty() {
         true => PathBuf::from("."),
         false => dir.canonicalize(&rest).map_err(|e| left(&dir, &rest, e))?,
     };
-    check(rights, folder, &rest, write)?;
+    let rest = as_written(reach, folder, &rest, write)?;
     Ok(Place { folder, dir, rest })
 }
 
 /// A name in a folder that is there: what it leads to, when it is a link, is not looked at.
-fn name_in<'a>(rights: &'a Rights, path: &Path) -> Done<Place<'a>> {
+fn name_in<'a>(reach: &'a Reach, path: &Path) -> Done<Place<'a>> {
     let (Some(parent), Some(name)) = (path.parent(), path.file_name()) else {
         return Err(Failed::NotAllowed);
     };
-    let (folder, _, rest) = open(rights, path)?;
-    check(rights, folder, &rest, true)?;
+    let (folder, _, rest) = open(reach, path)?;
+    reach.check(folder, path, true)?;
     // The allowed folder itself is never moved, deleted or written in the place of.
     if rest.as_os_str().is_empty() {
         return Err(Failed::NotAllowed);
     }
-    let mut place = existing(rights, parent, true)?;
+    let mut place = existing(reach, parent, true)?;
+    if place.rest == Path::new(".") {
+        place.rest.clear();
+    }
     place.rest.push(name);
-    check(rights, place.folder, &place.rest, true)?;
+    reach.check(place.folder, &place.whole(), true)?;
+    if place
+        .dir
+        .symlink_metadata(&place.rest)
+        .is_ok_and(|m| !m.is_symlink())
+    {
+        place.rest = as_written(reach, place.folder, &place.rest, true)?;
+    }
     Ok(place)
 }
 
-/// Another allowed folder is inside: moving or deleting it all would go around what was said of it.
-fn holds_another(rights: &Rights, whole: &Path) -> bool {
-    rights.folders.iter().any(|f| f.path.starts_with(whole))
+/// The same thing is still at the end of a path that is given to the system whole. Someone else who writes in
+/// that folder could still be quicker: the threat model says so.
+fn still_there(place: &Place<'_>) -> Done<()> {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::MetadataExt as _;
+
+        use cap_std::fs::MetadataExt as _;
+        let (there, seen) = (
+            std::fs::symlink_metadata(place.whole())?,
+            place.dir.symlink_metadata(&place.rest)?,
+        );
+        if (there.dev(), there.ino()) != (seen.dev(), seen.ino()) {
+            return Err(Failed::NotAllowed);
+        }
+    }
+    #[cfg(not(unix))]
+    place.dir.symlink_metadata(&place.rest)?;
+    Ok(())
 }
 
 fn entry(path: PathBuf, about: &cap_std::fs::Metadata) -> Entry {
@@ -265,14 +171,14 @@ fn entry(path: PathBuf, about: &cap_std::fs::Metadata) -> Entry {
     }
 }
 
-pub fn list(rights: &Rights, path: &Path) -> Done<Entries> {
-    let place = existing(rights, path, false)?;
+pub fn list(reach: &Reach, path: &Path) -> Done<Entries> {
+    let place = existing(reach, path, false)?;
     let mut entries = Vec::new();
     for found in place.dir.read_dir(&place.rest)? {
         let found = found?;
         let whole = path.join(found.file_name());
-        // A name that is not text cannot be said, nor asked for.
-        if secret(&whole) || whole.to_str().is_none() {
+        // A name that cannot be said cannot be asked for.
+        if !reach.shows(&place.whole().join(found.file_name())) || !sayable(&whole) {
             continue;
         }
         if let Ok(about) = place.dir.symlink_metadata(place.rest.join(found.file_name())) {
@@ -286,12 +192,12 @@ pub fn list(rights: &Rights, path: &Path) -> Done<Entries> {
 }
 
 /// By name, without following links.
-pub fn find(rights: &Rights, path: &Path, words: &str) -> Done<Entries> {
+pub fn find(reach: &Reach, path: &Path, words: &str, stopped: &AtomicBool) -> Done<Entries> {
     let words: Vec<String> = words.split_whitespace().map(str::to_lowercase).collect();
     if words.is_empty() {
         return Err(Failed::Content);
     }
-    let place = existing(rights, path, false)?;
+    let place = existing(reach, path, false)?;
     let (mut entries, mut looked, mut more) = (Vec::new(), 0, false);
     let mut todo = vec![(place.rest.clone(), 0)];
     'all: while let Some((folder, depth)) = todo.pop() {
@@ -301,7 +207,7 @@ pub fn find(rights: &Rights, path: &Path, words: &str) -> Done<Entries> {
         };
         for found in inside.flatten() {
             looked += 1;
-            if looked > LOOKED_AT || entries.len() == NAMES {
+            if looked > LOOKED_AT || entries.len() == NAMES || stopped.load(Ordering::Relaxed) {
                 more = true;
                 break 'all;
             }
@@ -309,7 +215,8 @@ pub fn find(rights: &Rights, path: &Path, words: &str) -> Done<Entries> {
             let Ok(about) = place.dir.symlink_metadata(&rest) else {
                 continue;
             };
-            if rest.to_str().is_none() || check(rights, place.folder, &rest, false).is_err() {
+            let whole = place.folder.path.join(rest.strip_prefix(".").unwrap_or(&rest));
+            if !sayable(&whole) || reach.check(place.folder, &whole, false).is_err() {
                 continue;
             }
             let name = found.file_name().to_string_lossy().to_lowercase();
@@ -321,7 +228,6 @@ pub fn find(rights: &Rights, path: &Path, words: &str) -> Done<Entries> {
                 }
             }
             if words.iter().all(|w| name.contains(w)) {
-                let whole = place.folder.path.join(rest.strip_prefix(".").unwrap_or(&rest));
                 entries.push(entry(whole, &about));
             }
         }
@@ -331,8 +237,8 @@ pub fn find(rights: &Rights, path: &Path, words: &str) -> Done<Entries> {
 }
 
 /// The whole file, in Base64.
-pub fn read(rights: &Rights, path: &Path) -> Done<String> {
-    let place = existing(rights, path, false)?;
+pub fn read(reach: &Reach, path: &Path) -> Done<String> {
+    let place = existing(reach, path, false)?;
     // Looked at before it is opened: opening a pipe would wait for its other end.
     if !place.dir.metadata(&place.rest)?.is_file() {
         return Err(Failed::NotAFile);
@@ -350,7 +256,7 @@ pub fn read(rights: &Rights, path: &Path) -> Done<String> {
     Ok(STANDARD.encode(bytes))
 }
 
-pub fn write(rights: &Rights, path: &Path, content: &str, replace: bool) -> Done<()> {
+pub fn write(reach: &Reach, path: &Path, content: &str, replace: bool) -> Done<()> {
     let bytes = STANDARD.decode(content).map_err(|_| Failed::Content)?;
     if bytes.len() as u64 > LARGEST {
         return Err(Failed::TooLarge {
@@ -358,12 +264,12 @@ pub fn write(rights: &Rights, path: &Path, content: &str, replace: bool) -> Done
             limit: LARGEST,
         });
     }
-    let mut place = name_in(rights, path)?;
+    let mut place = name_in(reach, path)?;
     let before = match place.dir.symlink_metadata(&place.rest) {
         Ok(_) if !replace => return Err(Failed::Exists),
         // What a link leads to is what is replaced, where it is allowed.
         Ok(m) if m.is_symlink() => {
-            place = existing(rights, path, true)?;
+            place = existing(reach, path, true)?;
             Some(place.dir.metadata(&place.rest)?)
         }
         Ok(m) => Some(m),
@@ -375,6 +281,11 @@ pub fn write(rights: &Rights, path: &Path, content: &str, replace: bool) -> Done
     }
     let mut new = OpenOptions::new();
     new.write(true).create_new(true);
+    // What replaces a private file is never open to others, not even while it is written.
+    #[cfg(unix)]
+    if before.is_some() {
+        cap_std::fs::OpenOptionsExt::mode(&mut new, 0o600);
+    }
     let beside = place
         .rest
         .with_file_name(format!(".bragnan-{}.tmp", Uuid::new_v4().simple()));
@@ -403,18 +314,16 @@ pub fn write(rights: &Rights, path: &Path, content: &str, replace: bool) -> Done
     Ok(done?)
 }
 
-pub fn make_folder(rights: &Rights, path: &Path) -> Done<()> {
-    let place = name_in(rights, path)?;
+pub fn make_folder(reach: &Reach, path: &Path) -> Done<()> {
+    let place = name_in(reach, path)?;
     Ok(place.dir.create_dir(&place.rest)?)
 }
 
 /// Never over something else.
-pub fn move_to(rights: &Rights, from: &Path, to: &Path) -> Done<()> {
-    let (from, to) = (name_in(rights, from)?, name_in(rights, to)?);
-    from.dir.symlink_metadata(&from.rest)?;
-    if holds_another(rights, &from.whole()) {
-        return Err(Failed::NotAllowed);
-    }
+pub fn move_to(reach: &Reach, from: &Path, to: &Path) -> Done<()> {
+    let (from, to) = (name_in(reach, from)?, name_in(reach, to)?);
+    let about = from.dir.symlink_metadata(&from.rest)?;
+    reach.check_leaves(&from.whole(), about.is_dir())?;
     if to.dir.symlink_metadata(&to.rest).is_ok() {
         return Err(Failed::Exists);
     }
@@ -425,21 +334,22 @@ pub fn move_to(rights: &Rights, from: &Path, to: &Path) -> Done<()> {
 }
 
 /// To the bin of the system, from where the person takes it back.
-pub fn delete(rights: &Rights, path: &Path) -> Done<()> {
-    let place = name_in(rights, path)?;
-    place.dir.symlink_metadata(&place.rest)?;
-    let whole = place.whole();
-    if holds_another(rights, &whole) {
-        return Err(Failed::NotAllowed);
-    }
-    trash::delete(whole).map_err(|e| Failed::System { said: e.to_string() })
+pub fn delete(reach: &Reach, path: &Path) -> Done<()> {
+    let place = name_in(reach, path)?;
+    let about = place.dir.symlink_metadata(&place.rest)?;
+    reach.check_leaves(&place.whole(), about.is_dir())?;
+    still_there(&place)?;
+    trash::delete(place.whole()).map_err(|e| Failed::System { said: e.to_string() })
 }
 
 /// Where a program starts: the real path of an allowed folder.
-pub fn start_in(rights: &Rights, path: &Path) -> Done<PathBuf> {
-    let place = existing(rights, path, true)?;
+pub fn start_in(reach: &Reach, path: &Path) -> Done<PathBuf> {
+    let place = existing(reach, path, true)?;
     if !place.dir.metadata(&place.rest)?.is_dir() {
         return Err(Failed::NotAFolder);
+    }
+    if place.rest != Path::new(".") {
+        still_there(&place)?;
     }
     Ok(place.whole())
 }
@@ -451,10 +361,11 @@ mod tests {
     use std::os::unix::fs::symlink;
 
     use super::*;
-    use crate::rights::Ask;
+    use crate::reach::secret;
+    use crate::rights::{Ask, Rights};
 
     /// `<temporary>/in` is allowed, `<temporary>/out` is not.
-    fn home(what: &str, write: bool) -> (PathBuf, Rights) {
+    fn home(what: &str, write: bool) -> (PathBuf, Reach) {
         let root = crate::tests::folder(what).canonicalize().unwrap();
         for f in ["in/sub", "out"] {
             fs::create_dir_all(root.join(f)).unwrap();
@@ -463,8 +374,15 @@ mod tests {
         fs::write(root.join("out/b.txt"), "outside").unwrap();
         let mut rights = Rights::default();
         rights.allow_folder(&root.join("in"), write, Ask::App).unwrap();
-        (root, rights)
+        let reach = reach_of(rights, &root);
+        (root, reach)
     }
+
+    fn reach_of(rights: Rights, root: &Path) -> Reach {
+        Reach::on(rights, &root.join("bragnan/computer"), None, vec![])
+    }
+
+    const GOES: AtomicBool = AtomicBool::new(false);
 
     fn text(encoded: Done<String>) -> String {
         String::from_utf8(STANDARD.decode(encoded.unwrap()).unwrap()).unwrap()
@@ -506,11 +424,13 @@ mod tests {
 
     #[test]
     fn a_link_does_not_go_around_what_is_said_of_a_folder_inside() {
-        let (root, mut rights) = home("inner", true);
+        let (root, reach) = home("inner", true);
+        let mut rights = reach.rights;
         fs::write(root.join("in/sub/c.txt"), "asked").unwrap();
         rights
             .allow_folder(&root.join("in/sub"), false, Ask::Here)
             .unwrap();
+        let rights = reach_of(rights, &root);
         symlink("sub/c.txt", root.join("in/link")).unwrap();
         assert_eq!(read(&rights, &root.join("in/link")), Err(Failed::NotAllowed));
         assert_eq!(
@@ -523,7 +443,7 @@ mod tests {
             Err(Failed::NotAllowed)
         );
         assert!(
-            find(&rights, &root.join("in"), "c.txt")
+            find(&rights, &root.join("in"), "c.txt", &GOES)
                 .unwrap()
                 .entries
                 .is_empty()
@@ -545,7 +465,7 @@ mod tests {
         let seen = list(&rights, &root.join("in")).unwrap().entries;
         assert!(!seen.iter().any(|e| secret(&e.path)), "{seen:?}");
         assert!(
-            find(&rights, &root.join("in"), "config")
+            find(&rights, &root.join("in"), "config", &GOES)
                 .unwrap()
                 .entries
                 .is_empty()
@@ -565,22 +485,170 @@ mod tests {
         fs::remove_dir_all(root).unwrap();
     }
 
-    #[test]
-    fn browsers_are_known_by_where_they_keep_things() {
-        assert!(secret(Path::new(
-            "/home/ada/.config/google-chrome/Default/Cookies"
-        )));
-        assert!(secret(Path::new(
-            "/Users/ada/Library/Application Support/Firefox/Profiles"
-        )));
-        assert!(secret(Path::new("/home/ada/passwords.kdbx")));
-        for fine in [
-            "/home/ada/Documents/Firefox/notes.txt",
-            "/home/ada/.config/app.toml",
-            "/home/ada/.env.example",
+    /// The person's folder is allowed whole, to change, and nothing asks: what an instance that was broken
+    /// into would dream of.
+    fn whole_home(what: &str, program: Option<&str>) -> (PathBuf, Reach) {
+        let root = real(&crate::tests::folder(what)).unwrap();
+        for f in [
+            ".config/bragnan/computer",
+            ".config/google-chrome",
+            ".local/share/applications",
+            "tools",
+            "Documents",
         ] {
-            assert!(!secret(Path::new(fine)), "{fine}");
+            fs::create_dir_all(root.join(f)).unwrap();
         }
+        fs::write(root.join(".config/bragnan/computer/rights.json"), "{}").unwrap();
+        fs::write(root.join(".config/google-chrome/Cookies"), "x").unwrap();
+        fs::write(root.join("mine.json"), "x").unwrap();
+        let mut rights = Rights::default();
+        rights.allow_folder(&root, true, Ask::Never).unwrap();
+        if let Some(program) = program {
+            use std::os::unix::fs::PermissionsExt as _;
+            let path = root.join(program);
+            fs::write(&path, "x").unwrap();
+            fs::set_permissions(&path, fs::Permissions::from_mode(0o755)).unwrap();
+            rights.allow_program(&path, Ask::Never).unwrap();
+        }
+        let own = root.join(".config/bragnan/computer");
+        let reach = Reach::on(rights, &own, Some(&root), vec![root.join("Documents/path")]);
+        (root, reach)
+    }
+
+    #[test]
+    fn a_folder_that_is_renamed_opens_nothing() {
+        let (root, reach) = whole_home("renamed", None);
+        let at = |p: &str| root.join(p);
+        for (from, to) in [
+            (".config", "c"),
+            (".config/google-chrome", "chrome"),
+            (".config/bragnan", "b"),
+            ("mine.json", ".config/bragnan/computer/rights.json"),
+            (".local/share", "s"),
+            ("mine.json", ".tmux.conf"),
+        ] {
+            assert_eq!(
+                move_to(&reach, &at(from), &at(to)),
+                Err(Failed::Kept),
+                "{from} to {to}"
+            );
+        }
+        for kept in [".config", ".config/bragnan", ".local"] {
+            assert_eq!(delete(&reach, &at(kept)), Err(Failed::Kept), "{kept}");
+        }
+        for kept in [
+            ".config/bragnan/computer/rights.json",
+            ".config/google-chrome/Cookies",
+            ".config/other/x",
+        ] {
+            assert_eq!(read(&reach, &at(kept)), Err(Failed::Kept), "{kept}");
+            assert_eq!(
+                write(&reach, &at(kept), "eA==", true),
+                Err(Failed::Kept),
+                "{kept}"
+            );
+        }
+        // Without its usual names either: the place counts.
+        let own = at("tool/state/own");
+        fs::create_dir_all(&own).unwrap();
+        fs::write(own.join("rights.json"), "{}").unwrap();
+        fs::write(at("tool/state/session.json"), "{}").unwrap();
+        let reach = Reach::on(reach.rights, &own, Some(&root), vec![]);
+        for kept in ["tool/state/own/rights.json", "tool/state/session.json"] {
+            assert_eq!(read(&reach, &at(kept)), Err(Failed::Kept), "{kept}");
+        }
+        assert_eq!(move_to(&reach, &at("tool"), &at("t")), Err(Failed::Kept));
+        assert_eq!(delete(&reach, &at("tool/state")), Err(Failed::Kept));
+        // What is only the person's own work goes on.
+        move_to(&reach, &at("mine.json"), &at("Documents/mine.json")).unwrap();
+        move_to(&reach, &at("Documents"), &at("Papers")).unwrap();
+        fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn the_settings_of_a_program_open_when_they_are_what_was_chosen() {
+        let (root, reach) = whole_home("settings", None);
+        let mut rights = reach.rights;
+        fs::create_dir_all(root.join(".config/app/themes")).unwrap();
+        rights
+            .allow_folder(&root.join(".config/app"), true, Ask::Never)
+            .unwrap();
+        let reach = Reach::on(
+            rights,
+            &root.join(".config/bragnan/computer"),
+            Some(&root),
+            vec![],
+        );
+        write(&reach, &root.join(".config/app/theme.toml"), "eA==", false).unwrap();
+        assert_eq!(text(read(&reach, &root.join(".config/app/theme.toml"))), "x");
+        assert_eq!(
+            delete(&reach, &root.join(".config/app/themes")),
+            Err(Failed::Kept),
+            "a folder of settings may hold what starts by itself"
+        );
+        fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn an_allowed_program_is_never_replaced() {
+        let (root, reach) = whole_home("replaced", Some("tools/convert"));
+        let program = root.join("tools/convert");
+        assert_eq!(write(&reach, &program, "eA==", true), Err(Failed::Kept));
+        assert_eq!(move_to(&reach, &program, &root.join("old")), Err(Failed::Kept));
+        assert_eq!(
+            move_to(&reach, &root.join("tools"), &root.join("old")),
+            Err(Failed::Kept)
+        );
+        assert_eq!(delete(&reach, &root.join("tools")), Err(Failed::Kept));
+        assert_eq!(
+            write(&reach, &root.join("Documents/path/git"), "eA==", false),
+            Err(Failed::Kept),
+            "a folder where programs are looked for"
+        );
+        assert!(read(&reach, &program).is_ok(), "reading it changes nothing");
+        // Through a link: neither it nor what it leads to.
+        symlink("tools/convert", root.join("link")).unwrap();
+        let mut rights = reach.rights;
+        rights.take_back(&program);
+        rights.allow_program(&root.join("link"), Ask::Never).unwrap();
+        let reach = Reach::on(
+            rights,
+            &root.join(".config/bragnan/computer"),
+            Some(&root),
+            vec![],
+        );
+        for path in ["link", "tools/convert"] {
+            assert_eq!(
+                write(&reach, &root.join(path), "eA==", true),
+                Err(Failed::Kept),
+                "{path}"
+            );
+            assert_eq!(delete(&reach, &root.join(path)), Err(Failed::Kept), "{path}");
+        }
+        fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn a_name_that_cannot_be_shown_is_not_followed() {
+        let (root, reach) = home("shown", true);
+        let odd = root.join("in/a\nb");
+        fs::write(&odd, "x").unwrap();
+        assert_eq!(read(&reach, &odd), Err(Failed::NotAllowed));
+        assert_eq!(delete(&reach, &odd), Err(Failed::NotAllowed));
+        let seen = list(&reach, &root.join("in")).unwrap().entries;
+        assert!(!seen.iter().any(|e| e.path == odd), "{seen:?}");
+        fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn a_private_file_stays_private() {
+        use std::os::unix::fs::PermissionsExt as _;
+        let (root, reach) = home("private", true);
+        let a = root.join("in/a.txt");
+        fs::set_permissions(&a, fs::Permissions::from_mode(0o600)).unwrap();
+        write(&reach, &a, "eA==", true).unwrap();
+        assert_eq!(fs::metadata(&a).unwrap().permissions().mode() & 0o777, 0o600);
+        fs::remove_dir_all(root).unwrap();
     }
 
     #[test]
@@ -653,11 +721,11 @@ mod tests {
         let (root, rights) = home("find", false);
         fs::write(root.join("in/sub/Invoice March.pdf"), "x").unwrap();
         symlink("..", root.join("in/sub/loop")).unwrap();
-        let found = find(&rights, &root.join("in"), "march invoice").unwrap();
+        let found = find(&rights, &root.join("in"), "march invoice", &GOES).unwrap();
         assert_eq!(found.entries.len(), 1);
         assert_eq!(found.entries[0].path, root.join("in/sub/Invoice March.pdf"));
         assert!(!found.more);
-        assert!(find(&rights, &root.join("in"), " ").is_err());
+        assert!(find(&rights, &root.join("in"), " ", &GOES).is_err());
         fs::remove_dir_all(root).unwrap();
     }
 }

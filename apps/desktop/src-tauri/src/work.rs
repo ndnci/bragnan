@@ -9,14 +9,13 @@ use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 use anyhow::Result;
-use base64::Engine as _;
-use base64::engine::general_purpose::STANDARD;
 use bragnan_computer::choose::runs_anything;
 use bragnan_computer::follow::{self, Computer, Person, QUESTION};
 use bragnan_computer::journal;
 use bragnan_computer::link::{self, Ended};
 use bragnan_computer::order::{Order, What, kind};
 use bragnan_computer::rights::{Ask, Rights};
+use bragnan_computer::said::{Said, on_a_line, path};
 use bragnan_paired::Program;
 use bragnan_paired::http::Client;
 use bragnan_paired::store::Store;
@@ -44,14 +43,14 @@ pub static COMPUTER: Program = Program {
 pub const QUESTIONS: &str = "question";
 /// It is said once that Bragnan works here, then not again until it was quiet for this long.
 const QUIET: Duration = Duration::from_secs(600);
-/// The text of a file to write is shown up to here: beyond, its size is said.
-const SHOWN: usize = 20_000;
 /// Lines of the journal shown in the window.
 const LINES: usize = 50;
 
 /// Bragnan working for one instance.
 struct Served {
     task: JoinHandle<()>,
+    /// Its rights and its journal; also those of an instance that does not answer yet.
+    folder: PathBuf,
     computer: Option<Arc<Computer<Here>>>,
 }
 
@@ -99,84 +98,21 @@ pub struct Here {
 #[derive(Debug, Clone, Serialize)]
 pub struct Question {
     host: String,
-    /// One word, that the page has a text for.
-    kind: &'static str,
-    /// The paths, one by one.
-    paths: Vec<String>,
-    words: Option<String>,
-    args: Vec<String>,
-    starts_in: Option<String>,
-    /// The text to write, or how large it is when it is something else.
-    text: Option<String>,
-    size: Option<usize>,
+    #[serde(flatten)]
+    said: Said,
     /// The request has read something from outside.
     outside: bool,
     minutes: u64,
 }
 
-/// Nothing hidden: a character that shows nothing, or that turns the text around it, is replaced by a mark.
-fn seen(text: &str) -> String {
-    text.chars()
-        .map(|c| match c {
-            '\n' | '\t' => c,
-            '\u{200b}'..='\u{200f}' | '\u{2028}'..='\u{202e}' | '\u{2060}'..='\u{206f}' | '\u{feff}' => '\u{fffd}',
-            c if c.is_control() => '\u{fffd}',
-            c => c,
-        })
-        .collect()
-}
-
-/// A path or an argument is one line: a new line in it must not look like another one.
-fn on_a_line(text: &str) -> String {
-    seen(text).replace(['\n', '\t'], "\u{fffd}")
-}
-
-fn path(path: &Path) -> String {
-    on_a_line(&path.display().to_string())
-}
-
 impl Question {
     fn new(host: &str, order: &Order) -> Self {
-        let line = order.what.line();
-        let mut q = Self {
+        Self {
             host: host.to_owned(),
-            kind: kind(&line).0,
-            paths: Vec::new(),
-            words: None,
-            args: Vec::new(),
-            starts_in: None,
-            text: None,
-            size: None,
+            said: Said::new(&order.what),
             outside: order.outside,
             minutes: QUESTION.as_secs() / 60,
-        };
-        match &order.what {
-            What::Rights {} => {}
-            What::List { path: p } | What::Read { path: p } | What::MakeFolder { path: p } => q.paths.push(path(p)),
-            What::Find { path: p, words } => {
-                q.paths.push(path(p));
-                q.words = Some(on_a_line(words));
-            }
-            What::Write { path: p, content, .. } => {
-                q.paths.push(path(p));
-                let bytes = STANDARD.decode(content).unwrap_or_default();
-                match String::from_utf8(bytes) {
-                    Ok(text) if text.len() <= SHOWN => q.text = Some(seen(&text)),
-                    Ok(text) => q.size = Some(text.len()),
-                    Err(e) => q.size = Some(e.as_bytes().len()),
-                }
-            }
-            What::Move { moves } => {
-                q.paths = moves.iter().map(|m| format!("{} → {}", path(&m.from), path(&m.to))).collect();
-            }
-            What::Delete { paths } => q.paths = paths.iter().map(|p| path(p)).collect(),
-            What::Run { program, args, folder } => {
-                q.paths.push(path(program));
-                q.args = args.iter().map(|a| on_a_line(a)).collect();
-                q.starts_in = Some(path(folder));
-            }
         }
-        q
     }
 }
 
@@ -312,8 +248,9 @@ pub fn start(app: &AppHandle, id: &str) {
     if store.load().is_err() || served.contains_key(id) {
         return;
     }
-    let task = tauri::async_runtime::spawn(serve(app.clone(), id.to_owned(), store, folder));
-    served.insert(id.to_owned(), Served { task, computer: None });
+    let task = tauri::async_runtime::spawn(serve(app.clone(), id.to_owned(), store, folder.clone()));
+    let computer = None;
+    served.insert(id.to_owned(), Served { task, folder, computer });
 }
 
 async fn serve(app: AppHandle, id: String, store: Store, folder: PathBuf) {
@@ -376,7 +313,7 @@ pub fn end(app: &AppHandle, id: &str) {
     let works = works(app);
     if let Some(served) = held(&works.served).remove(id) {
         if let Some(computer) = served.computer {
-            computer.let_go_current();
+            computer.close();
         }
         served.task.abort();
     }
@@ -393,34 +330,43 @@ pub struct State {
 pub fn state(app: &AppHandle) -> Option<State> {
     let works = works(app);
     let served = held(&works.served);
-    let computers: Vec<_> = served.values().filter_map(|s| s.computer.as_ref()).collect();
-    if computers.is_empty() {
+    if served.is_empty() {
         return None;
     }
+    let paused = |s: &Served| s.computer.as_ref().map_or_else(|| follow::paused(&s.folder), |c| c.paused());
     Some(State {
-        paused: computers.iter().all(|c| c.paused()),
+        paused: served.values().all(paused),
         now: held(&works.now).values().next().map(|line| kind(line).0),
     })
 }
 
-/// Stops everything Bragnan does on this computer, for every instance.
+/// Stops everything Bragnan does on this computer, for every instance: also one that does not answer yet, whose
+/// orders would come later.
 pub fn stop(app: &AppHandle) {
-    each(app, |computer| computer.stop());
+    each(app, Computer::stop, follow::pause);
 }
 
 pub fn start_again(app: &AppHandle) {
-    each(app, |computer| computer.start_again());
+    each(app, Computer::start_again, follow::unpause);
 }
 
-fn each(app: &AppHandle, act: impl Fn(&Computer<Here>) -> Result<()>) {
-    let computers: Vec<_> = held(&works(app).served)
+fn each(app: &AppHandle, there: impl Fn(&Computer<Here>) -> Result<()>, away: impl Fn(&Path) -> Result<()>) {
+    let all: Vec<_> = held(&works(app).served)
         .values()
-        .filter_map(|s| s.computer.clone())
+        .map(|s| (s.computer.clone(), s.folder.clone()))
         .collect();
-    let failed = computers.iter().any(|c| act(c).is_err());
+    // Every one of them, whatever became of the one before.
+    let failed: Vec<_> = all
+        .iter()
+        .map(|(computer, folder)| match computer {
+            Some(computer) => there(computer),
+            None => away(folder),
+        })
+        .filter(Result::is_err)
+        .collect();
     tray::refresh(app);
     window::changed(app);
-    if failed {
+    if !failed.is_empty() {
         window::trouble(app, "unknown");
     }
 }
@@ -444,6 +390,8 @@ pub struct Look {
     lines: Vec<Line>,
     /// The journal was changed by something else than Bragnan.
     changed: bool,
+    /// Older lines that were let go.
+    gone: u64,
 }
 
 #[derive(Serialize)]
@@ -492,6 +440,7 @@ pub fn work(app: AppHandle, id: String) -> Result<Look, Trouble> {
     let rights = rights.unwrap_or_default();
     let journal = journal::read(&folder).ok();
     let changed = journal.as_ref().is_none_or(|j| j.broken.is_some());
+    let gone = journal.as_ref().map_or(0, |j| j.gone);
     Ok(Look {
         host: host(&session.url),
         on: store.load().is_ok(),
@@ -536,6 +485,7 @@ pub fn work(app: AppHandle, id: String) -> Result<Look, Trouble> {
             })
             .collect(),
         changed,
+        gone,
     })
 }
 
@@ -655,7 +605,7 @@ pub fn work_pause(app: AppHandle, on: bool) {
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]
 mod tests {
-    use bragnan_computer::order::{Move, PROTOCOL};
+    use bragnan_computer::order::PROTOCOL;
     use time::OffsetDateTime;
 
     use super::*;
@@ -673,41 +623,19 @@ mod tests {
     }
 
     #[test]
-    fn a_question_hides_nothing() {
+    fn the_window_is_given_the_question_in_one_piece() {
         let asked = Question::new(
             "bragnan.example",
             &order(What::Run {
                 program: "/usr/bin/git".into(),
-                args: vec!["a\nb".into(), "\u{202e}txt.exe".into()],
+                args: vec!["a\nb".into()],
                 folder: "/home/ada".into(),
             }),
         );
-        assert_eq!(asked.kind, "run");
-        assert_eq!(asked.args, ["a\u{fffd}b", "\u{fffd}txt.exe"]);
-        assert_eq!(asked.starts_in.as_deref(), Some("/home/ada"));
-        assert!(asked.outside);
-
-        let asked = Question::new(
-            "bragnan.example",
-            &order(What::Write {
-                path: "/home/ada/a.txt".into(),
-                content: STANDARD.encode("one\ntwo\u{200b}"),
-                replace: true,
-            }),
-        );
-        assert_eq!(asked.kind, "replace");
-        assert_eq!(asked.text.as_deref(), Some("one\ntwo\u{fffd}"));
-
-        let asked = Question::new(
-            "bragnan.example",
-            &order(What::Move {
-                moves: vec![Move {
-                    from: "/a".into(),
-                    to: "/b".into(),
-                }],
-            }),
-        );
-        assert_eq!(asked.paths, ["/a → /b"]);
+        let given = serde_json::to_value(&asked).unwrap();
+        assert_eq!(given["kind"], "run");
+        assert_eq!(given["args"][0], "a\u{fffd}b");
+        assert_eq!((&given["host"], &given["outside"]), (&"bragnan.example".into(), &true.into()));
     }
 
     #[test]

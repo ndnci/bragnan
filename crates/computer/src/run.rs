@@ -11,7 +11,7 @@ use tokio::process::{Child, Command};
 use crate::answer::{Ended, Failed, Output};
 use crate::choose::is_program;
 use crate::files;
-use crate::rights::Rights;
+use crate::reach::Reach;
 
 pub const TIME: Duration = Duration::from_secs(300);
 /// Of each of its two outputs.
@@ -50,20 +50,20 @@ const VARIABLES: &[&str] = &[
 ];
 
 pub async fn run(
-    rights: &Rights,
+    reach: &Reach,
     program: &Path,
     args: &[String],
     folder: &Path,
     time: Duration,
     stopped: impl Future,
 ) -> Result<Output, Failed> {
-    if !rights.programs.iter().any(|p| p.path == program) {
+    if !reach.rights.programs.iter().any(|p| p.path == program) {
         return Err(Failed::NotAllowed);
     }
     if !is_program(program) {
         return Err(Failed::Missing);
     }
-    let folder = files::start_in(rights, folder)?;
+    let folder = files::start_in(reach, folder)?;
     let mut command = Command::new(program);
     command
         .args(args)
@@ -73,6 +73,12 @@ pub async fn run(
             name.to_str()
                 .is_some_and(|n| VARIABLES.contains(&n) || n.starts_with("LC_"))
         }))
+        // A folder made to look like a repository gives git no commands of its own.
+        .envs([
+            ("GIT_CONFIG_COUNT", "1"),
+            ("GIT_CONFIG_KEY_0", "safe.bareRepository"),
+            ("GIT_CONFIG_VALUE_0", "explicit"),
+        ])
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
@@ -81,6 +87,7 @@ pub async fn run(
     #[cfg(unix)]
     command.process_group(0);
     let mut child = command.spawn()?;
+    let whole = Whole::of(&child)?;
     let out = tokio::spawn(kept(child.stdout.take()));
     let err = tokio::spawn(kept(child.stderr.take()));
     let ended = tokio::select! {
@@ -88,9 +95,9 @@ pub async fn run(
         () = tokio::time::sleep(time) => Ended::Time,
         _ = stopped => Ended::Stopped,
     };
-    if ended != Ended::ByItself {
-        kill(&mut child).await;
-    }
+    // Also what it left behind when it ended by itself: nothing goes on that nobody can stop.
+    whole.end();
+    child.start_kill().ok();
     let code = child.wait().await?.code().filter(|_| ended == Ended::ByItself);
     let ((out, cut), (err, cut_too)) = (finish(out).await, finish(err).await);
     Ok(Output {
@@ -128,25 +135,56 @@ async fn finish(reading: tokio::task::JoinHandle<(Vec<u8>, bool)>) -> (String, b
     }
 }
 
-async fn kill(child: &mut Child) {
-    #[cfg(unix)]
-    if let Some(group) = child
-        .id()
-        .and_then(|id| rustix::process::Pid::from_raw(id.cast_signed()))
-    {
-        rustix::process::kill_process_group(group, rustix::process::Signal::KILL).ok();
+/// A program and all that it starts. On Linux and macOS, one that leaves its group on purpose is not in it.
+#[cfg(unix)]
+struct Whole(Option<rustix::process::Pid>);
+
+#[cfg(unix)]
+impl Whole {
+    #[allow(clippy::unnecessary_wraps)]
+    fn of(child: &Child) -> std::io::Result<Self> {
+        let id = child.id().map(u32::cast_signed);
+        Ok(Self(id.and_then(rustix::process::Pid::from_raw)))
     }
-    #[cfg(windows)]
-    if let Some(id) = child.id() {
-        Command::new("taskkill")
-            .args(["/T", "/F", "/PID", &id.to_string()])
-            .stdout(Stdio::null())
-            .stderr(Stdio::null())
-            .status()
-            .await
-            .ok();
+
+    fn end(self) {
+        drop(self);
     }
-    child.start_kill().ok();
+}
+
+/// The call may be dropped: all of it ends then too.
+#[cfg(unix)]
+impl Drop for Whole {
+    fn drop(&mut self) {
+        if let Some(group) = self.0.take() {
+            rustix::process::kill_process_group(group, rustix::process::Signal::KILL).ok();
+        }
+    }
+}
+
+#[cfg(windows)]
+struct Whole(win32job::Job);
+
+#[cfg(windows)]
+impl Whole {
+    fn of(child: &Child) -> std::io::Result<Self> {
+        let job = (|| {
+            let mut limits = win32job::ExtendedLimitInfo::new();
+            // Closed, it ends all that is in it.
+            limits.limit_kill_on_job_close();
+            let job = win32job::Job::create_with_limit_info(&limits)?;
+            if let Some(handle) = child.raw_handle() {
+                job.assign_process(handle as isize)?;
+            }
+            Ok(job)
+        })();
+        job.map(Self)
+            .map_err(|e: win32job::JobError| std::io::Error::other(e.to_string()))
+    }
+
+    fn end(self) {
+        drop(self.0);
+    }
 }
 
 #[cfg(all(test, unix))]
@@ -162,9 +200,9 @@ mod tests {
     async fn on(mut stopped: watch::Receiver<bool>) {
         stopped.wait_for(|s| *s).await.ok();
     }
-    use crate::rights::Ask;
+    use crate::rights::{Ask, Rights};
 
-    fn setup(what: &str) -> (PathBuf, Rights) {
+    fn setup(what: &str) -> (PathBuf, Reach) {
         let root = crate::tests::folder(what).canonicalize().unwrap();
         let mut rights = Rights::default();
         rights.allow_folder(&root, true, Ask::App).unwrap();
@@ -172,10 +210,11 @@ mod tests {
         for p in ["/bin/sh", "/bin/echo"] {
             rights.allow_program(Path::new(p), Ask::App).unwrap();
         }
-        (root, rights)
+        let reach = Reach::on(rights, &root.join("bragnan/computer"), None, vec![]);
+        (root, reach)
     }
 
-    async fn sh(rights: &Rights, folder: &Path, script: &str, time: u64) -> Output {
+    async fn sh(rights: &Reach, folder: &Path, script: &str, time: u64) -> Output {
         let (_go, stopped) = watch::channel(false);
         let args = ["-c".to_owned(), script.to_owned()];
         run(
@@ -212,7 +251,15 @@ mod tests {
             ("/bin/../bin/sh", &root),
             ("/bin/sh", Path::new("/")),
         ] {
-            let done = run(&rights, Path::new(program), &[], folder, TIME, on(stopped.clone())).await;
+            let done = run(
+                &rights,
+                Path::new(program),
+                &[],
+                folder,
+                TIME,
+                on(stopped.clone()),
+            )
+            .await;
             assert!(done.is_err(), "{program} in {}", folder.display());
         }
         fs::remove_dir_all(root).unwrap();
@@ -224,8 +271,8 @@ mod tests {
         let seen = sh(&rights, &root, "env", 5000).await.out;
         for line in seen.lines() {
             let name = line.split('=').next().unwrap_or_default();
-            // The shell makes these three by itself.
-            let own = ["PWD", "OLDPWD", "SHLVL", "_"].contains(&name);
+            // The shell makes these by itself, and those of git are ours.
+            let own = ["PWD", "OLDPWD", "SHLVL", "_"].contains(&name) || name.starts_with("GIT_CONFIG_");
             assert!(
                 own || VARIABLES.contains(&name) || name.starts_with("LC_"),
                 "{name}"
@@ -247,6 +294,22 @@ mod tests {
         assert!(start.elapsed() < Duration::from_secs(3));
         tokio::time::sleep(Duration::from_millis(3200)).await;
         assert!(!root.join("late").exists(), "a program it started went on");
+        fs::remove_dir_all(root).unwrap();
+    }
+
+    #[tokio::test]
+    async fn what_it_leaves_behind_ends_with_it() {
+        let (root, rights) = setup("behind");
+        let done = sh(
+            &rights,
+            &root,
+            "(sleep 1; echo late > late) >/dev/null 2>&1 & exit 0",
+            20_000,
+        )
+        .await;
+        assert_eq!((done.ended, done.code), (Ended::ByItself, Some(0)));
+        tokio::time::sleep(Duration::from_millis(1500)).await;
+        assert!(!root.join("late").exists(), "a program it left behind went on");
         fs::remove_dir_all(root).unwrap();
     }
 
