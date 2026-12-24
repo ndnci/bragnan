@@ -567,7 +567,7 @@ export function Presence({ opening }: { opening?: string }) {
               <Button
                 variant="default"
                 radius="xl"
-                className="mt-4"
+                className="first-talk mt-4"
                 leftSection={<IconCompass size={17} stroke={1.6} aria-hidden="true" />}
                 loading={startRun.isPending}
                 onClick={() => void send(t("presence.startAsk"), [], true, NO_OPTIONS, undefined, true)}

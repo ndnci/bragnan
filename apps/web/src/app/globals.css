@@ -671,6 +671,12 @@ main:has(.answer-card) .hologram {
   main:has(.speech) > [role="status"]:not(.speech) {
     visibility: hidden;
   }
+  /* A phone on its side has no room for both: the way to a first conversation is back once it is closed. */
+  @media (max-height: 560px) {
+    main:has(.speech) > .first-talk {
+      visibility: hidden;
+    }
+  }
   .speech {
     --mouth: 50% 0;
     left: 50%;
