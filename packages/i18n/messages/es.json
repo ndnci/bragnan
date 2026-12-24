@@ -321,7 +321,8 @@
       "chatApps": "Mensajería y teléfonos",
       "retention": "Límites y conservación",
       "network": "Red y confianza",
-      "localModels": "Modelos locales"
+      "localModels": "Modelos locales",
+      "support": "Soporte"
     },
     "appearance": "Apariencia",
     "theme": "Tema",
@@ -4743,7 +4744,8 @@
       "unreachable": "La última vez no llegó: la dirección no respondió. Se intentó de nuevo al día siguiente.",
       "refused": "La última vez no fue aceptado. Se intentó de nuevo al día siguiente."
     },
-    "notHere": "No es posible aquí: esta compilación no tiene a dónde enviarlo, o alguien más ejecuta esta instancia por ti. No se envía nada."
+    "notHere": "No es posible aquí: esta compilación no tiene a dónde enviarlo, o alguien más ejecuta esta instancia por ti. No se envía nada.",
+    "proof": "La prueba es un pequeño cálculo que tu servidor hace una vez a la semana, durante unos segundos: así, falsear el recuento sale caro."
   },
   "apps": {
     "installed": {
@@ -10632,5 +10634,20 @@
       "place": "Abrir {place}",
       "details": "Ver todo lo que hizo"
     }
+  },
+  "support": {
+    "title": "Soporte",
+    "intro": "Bragnan es software de código abierto, hecho por personas con las que puedes hablar.",
+    "discord": {
+      "name": "Discord",
+      "about": "Haz una pregunta, obtén ayuda con tu instalación y muestra lo que has creado.",
+      "open": "Unirse a Discord"
+    },
+    "issues": {
+      "name": "GitHub Issues",
+      "about": "Informa de un error o propón una idea. Indica qué versión usas y qué hiciste justo antes.",
+      "open": "Abrir GitHub"
+    },
+    "careful": "Ambos son públicos: nunca publiques allí una contraseña, una clave o una conversación privada. ¿Has encontrado un problema de seguridad? <private>Infórmanos en privado</private>."
   }
 }

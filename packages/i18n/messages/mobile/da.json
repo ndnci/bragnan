@@ -353,7 +353,13 @@
     "moved": "{host} svarer nu på {url}. Dets nøgle beviser, at det er den samme instans. Brug den nye adresse?",
     "useAddress": "Brug den nye adresse",
     "untrusted": "Serveren på {host} kan ikke bevise, at det er din instans. Intet sendes til den, før den kan.",
-    "signedOut": "Denne telefon blev logget ud af {host}. Par den igen for at fortsætte."
+    "signedOut": "Denne telefon blev logget ud af {host}. Par den igen for at fortsætte.",
+    "support": {
+      "title": "Support",
+      "about": "Stil et spørgsmål på Discord, eller rapporter en fejl eller en idé på GitHub. Begge er offentlige: post aldrig en adgangskode eller en privat samtale der.",
+      "discord": "Kom med på Discord",
+      "issues": "Åbn GitHub"
+    }
   },
   "filed": {
     "moved": "Det handler om noget andet, så Bragnan har arkiveret det under dit emne “{title}”.",

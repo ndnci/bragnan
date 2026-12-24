@@ -321,7 +321,8 @@
       "chatApps": "Söhbət tətbiqləri və telefonlar",
       "retention": "Limitlər və saxlama",
       "network": "Şəbəkə və etibar",
-      "localModels": "Yerli modellər"
+      "localModels": "Yerli modellər",
+      "support": "Dəstək"
     },
     "appearance": "Görünüş",
     "theme": "Mövzu",
@@ -4743,7 +4744,8 @@
       "unreachable": "Sonuncu dəfə çatmadı: ünvan cavab vermədi. Növbəti gün yenidən cəhd edildi.",
       "refused": "Sonuncu dəfə qəbul edilmədi. Növbəti gün yenidən cəhd edildi."
     },
-    "notHere": "Burada mümkün deyil: bu versiyanın göndərmək üçün yeri yoxdur və ya kimsə bu nümunəni sizin üçün idarə edir. Heç nə göndərilmir."
+    "notHere": "Burada mümkün deyil: bu versiyanın göndərmək üçün yeri yoxdur və ya kimsə bu nümunəni sizin üçün idarə edir. Heç nə göndərilmir.",
+    "proof": "Sübut serverinizin həftədə bir dəfə, bir neçə saniyəyə etdiyi kiçik hesablamadır: sayı saxtalaşdırmaq baha başa gəlir."
   },
   "apps": {
     "installed": {
@@ -10632,5 +10634,20 @@
       "place": "{place} bölməsini aç",
       "details": "Etdiyi hər şeyə bax"
     }
+  },
+  "support": {
+    "title": "Dəstək",
+    "intro": "Bragnan danışa biləcəyiniz insanların hazırladığı açıq mənbəli proqramdır.",
+    "discord": {
+      "name": "Discord",
+      "about": "Sual verin, quraşdırmanızla bağlı kömək alın və hazırladıqlarınızı göstərin.",
+      "open": "Discord-a qoşul"
+    },
+    "issues": {
+      "name": "GitHub Issues",
+      "about": "Səhv barədə bildirin və ya fikir təklif edin. Hansı versiyanı işlətdiyinizi və bundan dərhal əvvəl nə etdiyinizi yazın.",
+      "open": "GitHub-ı aç"
+    },
+    "careful": "Hər ikisi hamıya açıqdır: orada heç vaxt parol, açar və ya şəxsi söhbət yerləşdirməyin. Təhlükəsizlik problemi tapmısınız? <private>Onu gizli şəkildə bildirin</private>."
   }
 }

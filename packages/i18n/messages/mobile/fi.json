@@ -353,7 +353,13 @@
     "moved": "{host} vastaa nyt osoitteessa {url}. Sen avain todistaa, että se on sama instanssi. Käytä uutta osoitetta?",
     "useAddress": "Käytä uutta osoitetta",
     "untrusted": "Palvelin osoitteessa {host} ei voi todistaa olevansa instanssisi. Sille ei lähetetä mitään, ennen kuin se voi.",
-    "signedOut": "Tämä puhelin on kirjattu ulos {host}-palvelimelta. Yhdistä se uudelleen jatkaaksesi."
+    "signedOut": "Tämä puhelin on kirjattu ulos {host}-palvelimelta. Yhdistä se uudelleen jatkaaksesi.",
+    "support": {
+      "title": "Tuki",
+      "about": "Kysy kysymys Discordissa tai ilmoita bugista tai ideasta GitHubissa. Molemmat ovat julkisia: älä koskaan lähetä salasanaa tai yksityistä keskustelua sinne.",
+      "discord": "Liity Discordiin",
+      "issues": "Avaa GitHub"
+    }
   },
   "filed": {
     "moved": "Tämä koskee jotain muuta, joten Bragnan arkistoi sen aiheesi “{title}” alle.",

@@ -353,7 +353,13 @@
     "moved": "{host} répond maintenant à {url}. Sa clé prouve que c’est la même instance. Utiliser la nouvelle adresse ?",
     "useAddress": "Utiliser la nouvelle adresse",
     "untrusted": "Le serveur à {host} ne peut pas prouver qu’il est votre instance. Rien ne lui est envoyé tant qu’il ne le peut pas.",
-    "signedOut": "Ce téléphone a été déconnecté de {host}. Appairez-le de nouveau pour continuer."
+    "signedOut": "Ce téléphone a été déconnecté de {host}. Appairez-le de nouveau pour continuer.",
+    "support": {
+      "title": "Support",
+      "about": "Posez une question sur Discord, ou signalez un bug ou une idée sur GitHub. Les deux sont publics : n’y publiez jamais un mot de passe ou une conversation privée.",
+      "discord": "Rejoindre le Discord",
+      "issues": "Ouvrir GitHub"
+    }
   },
   "filed": {
     "moved": "Cela concerne autre chose, donc Bragnan l’a classé sous votre sujet « {title} ».",
