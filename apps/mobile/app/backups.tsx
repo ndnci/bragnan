@@ -1,6 +1,6 @@
 /** The person's own backups (ADR-0136): make one, go back to one, follow it. */
 import { useEffect, useRef, useState } from "react";
-import { ActivityIndicator, Alert, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Alert, StyleSheet, View } from "react-native";
 import { Stack } from "expo-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useFormatter, useTranslations } from "use-intl";
@@ -13,6 +13,7 @@ import { Button, Card, Field, Label, Note, Screen, Title } from "@/ui/kit";
 import { Sheet } from "@/ui/Sheet";
 import { SkeletonRows } from "@/ui/Skeleton";
 import { useTheme } from "@/ui/theme";
+import { Text } from "@/ui/Text";
 
 type Backup = Schemas["MemberBackup"];
 type Restore = Schemas["MemberRestore"];
