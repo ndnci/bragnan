@@ -1,3 +1,4 @@
+// cspell:ignore Écoute окей Брагнан
 import { describe, expect, it } from "vitest";
 import { keywordsOf, LEVELS, phraseProblem, SENSITIVITIES, soundsOf, USUAL_PHRASE } from "./phrase";
 

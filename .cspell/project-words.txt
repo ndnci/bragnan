@@ -832,3 +832,12 @@ notdef
 Subsetter
 unicodes
 HVAR
+zipformer
+libritts
+FLEURS
+NODERAWFS
+paraformer
+nemo
+hotwords
+Fsts
+Fars
