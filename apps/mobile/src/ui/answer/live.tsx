@@ -24,7 +24,7 @@ import { useInFront } from "@/board";
 import { useApi, useApp } from "@/state";
 import { useFailure } from "../failure";
 import { Icon, type IconName } from "../icons";
-import { Button } from "../kit";
+import { Button, Notice } from "../kit";
 import { Pick } from "../Pick";
 import { Sheet } from "../Sheet";
 import { useTheme } from "../theme";
@@ -140,7 +140,7 @@ export function LiveView({
             </>
           ) : problem ? (
             <>
-              <Said tone="warn">{t(`problems.${problem}`, { api })}</Said>
+              <Notice>{t(`problems.${problem}`, { api })}</Notice>
               {fix}
             </>
           ) : (
@@ -153,7 +153,7 @@ export function LiveView({
       )}
       {view && problem && (
         <>
-          <Said tone="warn">{`${t(`problems.${problem}`, { api })} ${t("stale")}`}</Said>
+          <Notice>{`${t(`problems.${problem}`, { api })} ${t("stale")}`}</Notice>
           {fix}
         </>
       )}
@@ -217,17 +217,6 @@ function Times({
       <Small>{t("everyHelp")}</Small>
       <Small>{t("readsOnly")}</Small>
     </Sheet>
-  );
-}
-
-/** What came of a press, or why nothing can be read: a sign in its tone, and words. */
-function Said({ tone, children }: { tone: "ok" | "warn"; children: string }) {
-  const theme = useTheme();
-  return (
-    <View style={styles.said} accessibilityLiveRegion="polite">
-      <Icon name={tone === "ok" ? "check" : "alert"} color={theme[tone]} size={16} />
-      <Text style={[styles.saidText, { color: theme.text }]}>{children}</Text>
-    </View>
   );
 }
 
@@ -338,12 +327,12 @@ export function useSend() {
 export function Came({ outcome }: { outcome: Outcome | null }) {
   const t = useTranslations("views.live");
   if (!outcome) return null;
-  if ("done" in outcome) return <Said tone="ok">{outcome.done}</Said>;
+  if ("done" in outcome) return <Notice tone="ok">{outcome.done}</Notice>;
   const { problem, api, said, title } = outcome;
   const words = [t(`problems.${problem}`, { api }), ...(said ? [t("said", { api, said })] : [])];
   return (
     <>
-      <Said tone="warn">{words.join(" ")}</Said>
+      <Notice>{words.join(" ")}</Notice>
       <Repair problem={problem} say={t("fixSaySend", { title, api })} />
     </>
   );
@@ -352,6 +341,4 @@ export function Came({ outcome }: { outcome: Outcome | null }) {
 const styles = StyleSheet.create({
   whole: { gap: 6 },
   tap: { width: 32, height: 32, alignItems: "center", justifyContent: "center" },
-  said: { flexDirection: "row", alignItems: "flex-start", gap: 6 },
-  saidText: { flex: 1, fontSize: 14, lineHeight: 19 },
 });

@@ -3,7 +3,7 @@
 import { liveProblem, repairedBy, type LiveProblem } from "@bragnan/client/live";
 import type { FormValue } from "@bragnan/client/views";
 import { ApiError, type Schemas } from "@bragnan/sdk";
-import { Button } from "@mantine/core";
+import { Alert, Button } from "@mantine/core";
 import { IconAlertTriangle, IconCheck } from "@tabler/icons-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
@@ -104,22 +104,28 @@ export function Came({ outcome }: { outcome: Outcome | null }) {
   if (!outcome) return null;
   if ("done" in outcome)
     return (
-      <p role="status" className="view-live-note" data-tone="good">
-        <IconCheck size={15} aria-hidden="true" />
-        <span dir="auto">{outcome.done}</span>
-      </p>
+      <Alert
+        color="teal"
+        variant="light"
+        role="status"
+        p="xs"
+        icon={<IconCheck size={16} aria-hidden="true" />}
+      >
+        <span dir="auto" className="[overflow-wrap:anywhere]">
+          {outcome.done}
+        </span>
+      </Alert>
     );
   return (
-    <div role="alert" className="flex flex-col items-start gap-1">
-      <p className="view-live-note" data-tone="warning">
-        <IconAlertTriangle size={15} aria-hidden="true" />
+    <Alert color="yellow" variant="light" p="xs" icon={<IconAlertTriangle size={16} aria-hidden="true" />}>
+      <div className="flex flex-col items-start gap-2 [overflow-wrap:anywhere]">
         <span>
           {t(`problems.${outcome.problem}`, { api: outcome.api })}
           {outcome.said && <> {t("said", { api: outcome.api, said: outcome.said })}</>}
         </span>
-      </p>
-      <Repair problem={outcome.problem} say={t("fixSaySend", { title: outcome.title, api: outcome.api })} />
-    </div>
+        <Repair problem={outcome.problem} say={t("fixSaySend", { title: outcome.title, api: outcome.api })} />
+      </div>
+    </Alert>
   );
 }
 

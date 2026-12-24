@@ -9,7 +9,7 @@ import {
   type Followed,
 } from "@bragnan/client/live";
 import { viewOf, type ViewName } from "@bragnan/client/views";
-import { ActionIcon, Button, Popover, Tooltip } from "@mantine/core";
+import { ActionIcon, Alert, Button, Popover, Tooltip } from "@mantine/core";
 import { useIntersection } from "@mantine/hooks";
 import { IconAlertTriangle, IconPlugConnected, IconRefresh, IconSettings } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
@@ -94,13 +94,7 @@ export function LiveView({
               </Button>
             </div>
           ) : problem ? (
-            <div role="status" className="flex flex-col items-start gap-2">
-              <p className="view-live-note text-sm" data-tone="warning">
-                <IconAlertTriangle size={16} aria-hidden="true" />
-                <span>{t(`problems.${problem}`, { api })}</span>
-              </p>
-              {fix}
-            </div>
+            <Problem fix={fix}>{t(`problems.${problem}`, { api })}</Problem>
           ) : (
             <p className="m-0 text-sm text-muted">{t("empty", { api })}</p>
           )}
@@ -109,20 +103,33 @@ export function LiveView({
       {now.state !== "ask" && now.read_at && (
         <div className="view-live-foot">
           <From api={api} at={now.read_at} />
-          {view && problem && (
-            <>
-              <span className="view-live-note" data-tone="warning" role="status">
-                <IconAlertTriangle size={14} aria-hidden="true" />
-                <span>
-                  {t(`problems.${problem}`, { api })} {t("stale")}
-                </span>
-              </span>
-              {fix}
-            </>
-          )}
         </div>
       )}
+      {view && problem && now.read_at && (
+        <Problem fix={fix}>
+          {t(`problems.${problem}`, { api })} {t("stale")}
+        </Problem>
+      )}
     </div>
+  );
+}
+
+/** Why it could not be read, and what repairs it. */
+function Problem({ fix, children }: { fix: ReactNode; children: ReactNode }) {
+  return (
+    <Alert
+      color="yellow"
+      variant="light"
+      role="status"
+      p="xs"
+      className="w-full"
+      icon={<IconAlertTriangle size={16} aria-hidden="true" />}
+    >
+      <div className="flex flex-col items-start gap-2 [overflow-wrap:anywhere]">
+        {children}
+        {fix}
+      </div>
+    </Alert>
   );
 }
 
