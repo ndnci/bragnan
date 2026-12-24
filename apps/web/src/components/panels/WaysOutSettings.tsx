@@ -428,6 +428,7 @@ function CheckResult({
       </div>
     );
   const works = way?.status === "ok";
+  const toChoose = way?.kind === "tailscale" && way.status.startsWith("device");
   return (
     <div className="flex flex-col gap-4">
       <div role="status" className="flex items-start gap-3">
@@ -443,12 +444,17 @@ function CheckResult({
           {works && <p className="m-0 mt-1 text-xs text-muted">{t("never")}</p>}
         </div>
       </div>
-      {way && !works && way.kind === "tailscale" && way.status.startsWith("device") && (
+      {way && toChoose && (
         <Devices key={way.id} way={way} devices={devices} onChosen={onAgain} />
       )}
       <div className="flex flex-wrap justify-end gap-2">
-        {!works && (
+        {works ? (
+          <Button onClick={onClose}>{t("close")}</Button>
+        ) : (
           <>
+            <Button variant="subtle" color="gray" onClick={onClose}>
+              {tc("common.close")}
+            </Button>
             <Button
               variant="default"
               leftSection={<IconArrowBack size={14} aria-hidden="true" />}
@@ -456,16 +462,14 @@ function CheckResult({
             >
               {t("edit")}
             </Button>
-            <Button
-              variant="default"
-              leftSection={<IconRefresh size={14} aria-hidden="true" />}
-              onClick={onAgain}
-            >
-              {t("again")}
-            </Button>
+            {/* Choosing a device checks again by itself. */}
+            {!(toChoose && devices.length > 0) && (
+              <Button leftSection={<IconRefresh size={14} aria-hidden="true" />} onClick={onAgain}>
+                {t("again")}
+              </Button>
+            )}
           </>
         )}
-        <Button onClick={onClose}>{t("close")}</Button>
       </div>
     </div>
   );
@@ -474,6 +478,7 @@ function CheckResult({
 /** The devices at home that let others go out by them, to choose one. */
 function Devices({ way, devices, onChosen }: { way: WayOut; devices: WayOutDevice[]; onChosen: () => void }) {
   const t = useTranslations("waysOut");
+  const tc = useTranslations();
   const notify = useNotify();
   const update = useUpdateWayOut();
   const [device, setDevice] = useState<string | null>(
@@ -486,6 +491,7 @@ function Devices({ way, devices, onChosen }: { way: WayOut; devices: WayOutDevic
       <Select
         label={t("device")}
         description={t("deviceHint")}
+        placeholder={tc("views.choose")}
         value={device}
         onChange={setDevice}
         allowDeselect={false}

@@ -72,6 +72,7 @@ export function CheckResult({
   onClose: () => void;
 }) {
   const t = useTranslations("shared.waysOut");
+  const tp = useTranslations("pick");
   const why = useWhy();
   const seen = useSeen();
   const failure = useFailure();
@@ -85,18 +86,22 @@ export function CheckResult({
       </Waiting>
     );
   const works = way?.status === "ok";
+  const toChoose = way?.kind === "tailscale" && way.status.startsWith("device");
   return (
     <>
       <Label>{way ? (works ? seen(way, true) : why(way.status)) : failure(error)}</Label>
       {works && <Note>{t("never")}</Note>}
-      {way && !works && way.kind === "tailscale" && way.status.startsWith("device") && (
+      {way && toChoose && (
         <Devices key={way.id} way={way} devices={devices} onChosen={onAgain} />
       )}
-      <Button label={t("close")} onPress={onClose} />
-      {!works && (
+      {works ? (
+        <Button label={t("close")} onPress={onClose} />
+      ) : (
         <>
-          <Button kind="plain" label={t("check")} onPress={onAgain} />
+          {/* Choosing a device checks again by itself. */}
+          {!(toChoose && devices.length > 0) && <Button label={t("check")} onPress={onAgain} />}
           <Button kind="plain" label={t("edit")} onPress={onEdit} />
+          <Button kind="plain" label={tp("close")} onPress={onClose} />
         </>
       )}
     </>
