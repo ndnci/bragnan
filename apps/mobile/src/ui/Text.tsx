@@ -2,7 +2,7 @@
  * The texts of the app, in Inter: every screen takes `Text` and `TextInput` from here, never from React
  * Native. A phone does not make a weight out of another: each has its own file, by its name.
  */
-import { createContext, useContext } from "react";
+import { createContext, useContext, type Ref } from "react";
 import {
   StyleSheet,
   Text as Plain,
@@ -32,6 +32,9 @@ export function Text({ style, ...rest }: TextProps) {
   );
 }
 
-export function TextInput({ style, ...rest }: TextInputProps) {
+/** What a `ref` on it gives. */
+export type TextInput = PlainInput;
+
+export function TextInput({ style, ...rest }: TextInputProps & { ref?: Ref<PlainInput> }) {
   return <PlainInput {...rest} style={inInter(style, false)} />;
 }
