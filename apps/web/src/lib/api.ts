@@ -3490,6 +3490,27 @@ export function useServerUse() {
   });
 }
 
+export type ServerDisk = Schemas["ServerDisk"];
+
+const diskKey = ["server", "disk"] as const;
+
+/** What fills the disk, as it was last measured; read again while it is being measured. */
+export function useServerDisk() {
+  return useQuery({
+    queryKey: diskKey,
+    queryFn: () => unwrap(api.GET("/api/v1/admin/server/disk")),
+    refetchInterval: (q) => (q.state.data?.reading ? 2000 : false),
+  });
+}
+
+export function useReadServerDisk() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: () => unwrap(api.POST("/api/v1/admin/server/disk")),
+    onSuccess: (disk) => client.setQueryData(diskKey, disk),
+  });
+}
+
 /** Everything the server works on (ADR-0124). */
 export function useServerWork() {
   return useQuery({

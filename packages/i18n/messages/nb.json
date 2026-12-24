@@ -11466,6 +11466,33 @@
         "otherInfo": "Et annet program på denne serveren. Bragnan kjører det ikke og kan ikke stoppe det."
       }
     },
+    "disk": {
+      "title": "Hva fyller disken",
+      "readAt": "Målt {ago}",
+      "reading": "Måler…",
+      "never": "Ikke målt ennå",
+      "again": "Mål nå",
+      "parts": {
+        "files": "Filer",
+        "trash": "Papirkurv",
+        "database": "Database",
+        "backups": "Sikkerhetskopier",
+        "models": "Modeller på denne serveren",
+        "images": "Programmer",
+        "rest": "Alt annet"
+      },
+      "about": {
+        "images": "Bildene Docker holder for å kjøre programmer: de til Bragnan og alt annet på denne serveren.",
+        "rest": "Systemet, hva andre programmer holder, og hva Bragnan ikke kan skille."
+      },
+      "noManager": "Sikkerhetskopier, modeller og programmer telles bare når manageren er installert, i Administrasjon, Server.",
+      "month": "De siste 30 dagene",
+      "used": "Brukt",
+      "chart": "Brukt de siste 30 dagene: fra {from} til {to}",
+      "tomorrow": "Disken måles hver dag: fra i morgen vises et diagram her som viser hvor det går.",
+      "full": "{count, plural, one {I dette tempoet, full om omtrent # dag} other {I dette tempoet, full om omtrent # dager}}",
+      "soon": "{count, plural, =0 {I dette tempoet er disken full i dag.} one {I dette tempoet er disken full om omtrent # dag.} other {I dette tempoet er disken full om omtrent # dager.}} Tøm søpla, behold færre sikkerhetskopier, eller gi serveren en større disk."
+    },
     "kinds": {
       "agent_approval_expire": "Lukker et spørsmål ingen svarte på",
       "agent_research": "Dyp forskning",
@@ -11512,6 +11539,7 @@
       "robot_step": "Trener en robot",
       "sandbox_build_image": "Forbereder et sett",
       "server_backup_nightly": "Starter nattens sikkerhetskopi",
+      "server_disk": "Måler hva som fyller disken",
       "tasks_reminders": "Oppgavepåminnelser",
       "teaching_follow": "Følger en liten modell som lærer",
       "teaching_write": "Skriver eksempler for en liten modell",

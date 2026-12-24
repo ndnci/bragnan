@@ -11466,6 +11466,33 @@
         "otherInfo": "Toinen tämän palvelimen ohjelma. Bragnan ei aja sitä eikä voi pysäyttää sitä."
       }
     },
+    "disk": {
+      "title": "Mikä täyttää levyn",
+      "readAt": "Mitattu {ago}",
+      "reading": "Mittaus käynnissä…",
+      "never": "Ei vielä mitattu",
+      "again": "Mittaa nyt",
+      "parts": {
+        "files": "Tiedostot",
+        "trash": "Roskakori",
+        "database": "Tietokanta",
+        "backups": "Varmuuskopiot",
+        "models": "Tämän palvelimen mallit",
+        "images": "Ohjelmat",
+        "rest": "Kaikki muu"
+      },
+      "about": {
+        "images": "Dockerin ohjelmien suorittamiseen säilyttämät kuvat: Bragnanin ja kaiken muun tällä palvelimella.",
+        "rest": "Järjestelmä, mitä muut ohjelmat säilyttävät, ja mitä Bragnan ei pysty erottamaan."
+      },
+      "noManager": "Varmuuskopiot, mallit ja ohjelmat lasketaan vain, kun hallinta on asennettu kohdassa Hallinta, Palvelin.",
+      "month": "Viimeiset 30 päivää",
+      "used": "Käytetty",
+      "chart": "Käyttö viimeisten 30 päivän aikana: {from} – {to}",
+      "tomorrow": "Levy mitataan joka päivä: huomisesta alkaen tässä näkyy kaavio, johon se on menossa.",
+      "full": "{count, plural, one {Tällä vauhdilla täynnä noin # päivässä} other {Tällä vauhdilla täynnä noin # päivässä}}",
+      "soon": "{count, plural, =0 {Tällä vauhdilla levy on täynnä tänään.} one {Tällä vauhdilla levy on täynnä noin # päivässä.} other {Tällä vauhdilla levy on täynnä noin # päivässä.}} Tyhjennä roskakori, pidä vähemmän varmuuskopioita tai anna palvelimelle suurempi levy."
+    },
     "kinds": {
       "agent_approval_expire": "Suljetaan kysymystä, johon kukaan ei vastannut",
       "agent_research": "Syvätutkimus",
@@ -11512,6 +11539,7 @@
       "robot_step": "Koulutetaan robottia",
       "sandbox_build_image": "Valmistellaan työkalupakkia",
       "server_backup_nightly": "Käynnistetään yön varmuuskopiointi",
+      "server_disk": "Mittaus, mikä täyttää levyn",
       "tasks_reminders": "Tehtävämuistutukset",
       "teaching_follow": "Seurataan pientä oppivaa mallia",
       "teaching_write": "Kirjoitetaan esimerkkejä pienelle mallille",

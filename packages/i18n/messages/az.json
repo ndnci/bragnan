@@ -11466,6 +11466,33 @@
         "otherInfo": "Bu serverin başqa proqramı. Bragnan onu işlətmir və dayandıra bilməz."
       }
     },
+    "disk": {
+      "title": "Diski nə doldurur",
+      "readAt": "{ago} ölçüldü",
+      "reading": "Ölçülür…",
+      "never": "Hələ ölçülməyib",
+      "again": "İndi ölç",
+      "parts": {
+        "files": "Fayllar",
+        "trash": "Zibil qutusu",
+        "database": "Verilənlər bazası",
+        "backups": "Ehtiyat nüsxələr",
+        "models": "Bu serverdəki modellər",
+        "images": "Proqramlar",
+        "rest": "Qalan hər şey"
+      },
+      "about": {
+        "images": "Docker-in proqramları işə salmaq üçün saxladığı şəkillər: Bragnan və bu serverdəki digər hər şey üçün olanlar.",
+        "rest": "Sistem, digər proqramların saxladıqları və Bragnan-ın ayırd edə bilmədikləri."
+      },
+      "noManager": "Ehtiyat nüsxələr, modellər və proqramlar yalnız menecer quraşdırıldıqda, İdarəetmə, Server bölməsində sayılır.",
+      "month": "Son 30 gün",
+      "used": "İstifadə olunub",
+      "chart": "Son 30 gün ərzində istifadə: {from} -dən {to} -dək",
+      "tomorrow": "Disk hər gün ölçülür: sabahdan etibarən burada hara getdiyini göstərən bir qrafik görünəcək.",
+      "full": "{count, plural, one {Bu templə, təxminən # günə dolacaq} other {Bu templə, təxminən # günə dolacaq}}",
+      "soon": "{count, plural, =0 {Bu templə, disk bu gün dolur.} one {Bu templə, disk təxminən # günə dolur.} other {Bu templə, disk təxminən # günə dolur.}} Zibili boşaldın, daha az ehtiyat nüsxə saxlayın və ya serverə daha böyük disk verin."
+    },
     "kinds": {
       "agent_approval_expire": "Heç kimin cavab vermədiyi sualın bağlanması",
       "agent_research": "Dərin araşdırma",
@@ -11512,6 +11539,7 @@
       "robot_step": "Robotun təlimi",
       "sandbox_build_image": "Dəstin hazırlanması",
       "server_backup_nightly": "Gecə ehtiyat nüsxəsinin başladılması",
+      "server_disk": "Diski nə doldurduğunu ölçmək",
       "tasks_reminders": "Tapşırıq xatırlatmaları",
       "teaching_follow": "Öyrənən kiçik modelin izlənilməsi",
       "teaching_write": "Kiçik model üçün nümunələrin yazılması",

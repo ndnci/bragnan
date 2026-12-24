@@ -11466,6 +11466,33 @@
         "otherInfo": "Un autre programme de ce serveur. Bragnan ne le gère pas et ne peut pas l’arrêter."
       }
     },
+    "disk": {
+      "title": "Ce qui remplit le disque",
+      "readAt": "Mesuré {ago}",
+      "reading": "Mesure en cours…",
+      "never": "Pas encore mesuré",
+      "again": "Mesurer maintenant",
+      "parts": {
+        "files": "Fichiers",
+        "trash": "Corbeille",
+        "database": "Base de données",
+        "backups": "Sauvegardes",
+        "models": "Modèles sur ce serveur",
+        "images": "Programmes",
+        "rest": "Tout le reste"
+      },
+      "about": {
+        "images": "Les images que Docker conserve pour exécuter les programmes : celles de Bragnan et de tout autre chose sur ce serveur.",
+        "rest": "Le système, ce que les autres programmes conservent, et ce que Bragnan ne peut pas distinguer."
+      },
+      "noManager": "Les sauvegardes, les modèles et les programmes ne sont comptés que lorsque le manager est installé, dans Administration, Serveur.",
+      "month": "Les 30 derniers jours",
+      "used": "Utilisé",
+      "chart": "Utilisé au cours des 30 derniers jours : de {from} à {to}",
+      "tomorrow": "Le disque est mesuré tous les jours : à partir de demain, un graphique montre ici comment il se remplit.",
+      "full": "{count, plural, one {À ce rythme, le disque sera plein dans environ # jour} other {À ce rythme, le disque sera plein dans environ # jours}}",
+      "soon": "{count, plural, =0 {À ce rythme, le disque est plein aujourd’hui.} one {À ce rythme, le disque est plein dans environ # jour.} other {À ce rythme, le disque est plein dans environ # jours.}} Videz la corbeille, conservez moins de sauvegardes, ou donnez au serveur un disque plus grand."
+    },
     "kinds": {
       "agent_approval_expire": "Clôture d’une question restée sans réponse",
       "agent_research": "Recherche approfondie",
@@ -11512,6 +11539,7 @@
       "robot_step": "Entraînement d’un robot",
       "sandbox_build_image": "Préparation d’un kit",
       "server_backup_nightly": "Lancement de la sauvegarde de la nuit",
+      "server_disk": "Mesure de ce qui remplit le disque",
       "tasks_reminders": "Rappels des tâches",
       "teaching_follow": "Suivi d’un petit modèle qui apprend",
       "teaching_write": "Écriture d’exemples pour un petit modèle",

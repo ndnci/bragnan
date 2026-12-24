@@ -11466,6 +11466,33 @@
         "otherInfo": "Outro programa deste servidor. O Bragnan não o executa e não pode pará-lo."
       }
     },
+    "disk": {
+      "title": "O que ocupa o disco",
+      "readAt": "Medido {ago}",
+      "reading": "A medir…",
+      "never": "Ainda não medido",
+      "again": "Medir agora",
+      "parts": {
+        "files": "Ficheiros",
+        "trash": "Lixo",
+        "database": "Banco de dados",
+        "backups": "Cópias de segurança",
+        "models": "Modelos neste servidor",
+        "images": "Programas",
+        "rest": "Todo o resto"
+      },
+      "about": {
+        "images": "As imagens que o Docker mantém para executar programas: as do Bragnan e de qualquer outra coisa neste servidor.",
+        "rest": "O sistema, o que outros programas mantêm, e o que o Bragnan não consegue distinguir."
+      },
+      "noManager": "Cópias de segurança, modelos e programas só são contados quando o gestor está instalado, em Administração, Servidor.",
+      "month": "Os últimos 30 dias",
+      "used": "Usado",
+      "chart": "Usado nos últimos 30 dias: de {from} a {to}",
+      "tomorrow": "O disco é medido todos os dias: a partir de amanhã, um gráfico mostra aqui para onde está a ir.",
+      "full": "{count, plural, one {Nesse ritmo, cheio em cerca de # dia} other {Nesse ritmo, cheio em cerca de # dias}}",
+      "soon": "{count, plural, =0 {Nesse ritmo, o disco está cheio hoje.} one {Nesse ritmo, o disco estará cheio em cerca de # dia.} other {Nesse ritmo, o disco estará cheio em cerca de # dias.}} Esvazie o lixo, mantenha menos cópias de segurança ou dê ao servidor um disco maior."
+    },
     "kinds": {
       "agent_approval_expire": "A fechar uma pergunta que ninguém respondeu",
       "agent_research": "Pesquisa aprofundada",
@@ -11512,6 +11539,7 @@
       "robot_step": "A treinar um robô",
       "sandbox_build_image": "A preparar um kit",
       "server_backup_nightly": "A iniciar a cópia de segurança da noite",
+      "server_disk": "A medir o que ocupa o disco",
       "tasks_reminders": "Lembretes de tarefas",
       "teaching_follow": "A seguir um modelo pequeno que aprende",
       "teaching_write": "A escrever exemplos para um modelo pequeno",

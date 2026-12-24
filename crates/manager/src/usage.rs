@@ -136,7 +136,7 @@ impl Usage {
 }
 
 /// `12.3MiB` as Docker writes it, in bytes.
-fn bytes(text: &str) -> u64 {
+pub(crate) fn bytes(text: &str) -> u64 {
     let text = text.trim();
     let split = text
         .find(|c: char| !c.is_ascii_digit() && c != '.')
@@ -150,6 +150,7 @@ fn bytes(text: &str) -> u64 {
         "kB" | "KB" => 1_000,
         "MB" => 1_000_000,
         "GB" => 1_000_000_000,
+        "TB" => 1_000_000_000_000,
         _ => 1,
     };
     (number.parse::<f64>().unwrap_or(0.0) * times as f64) as u64

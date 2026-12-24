@@ -11466,6 +11466,33 @@
         "otherInfo": "Bu sunucunun başka bir programı. Bragnan onu çalıştırmaz ve durduramaz."
       }
     },
+    "disk": {
+      "title": "Diski dolduran şeyler",
+      "readAt": "{ago} ölçüldü",
+      "reading": "Ölçülüyor…",
+      "never": "Henüz ölçülmedi",
+      "again": "Şimdi ölç",
+      "parts": {
+        "files": "Dosyalar",
+        "trash": "Çöp kutusu",
+        "database": "Veritabanı",
+        "backups": "Yedekler",
+        "models": "Bu sunucudaki modeller",
+        "images": "Programlar",
+        "rest": "Geri kalan her şey"
+      },
+      "about": {
+        "images": "Docker'ın programları çalıştırmak için tuttuğu imajlar: Bragnan'ın ve bu sunucudaki diğer her şeyin imajları.",
+        "rest": "Sistem, diğer programların tuttukları ve Bragnan'ın ayırt edemediği şeyler."
+      },
+      "noManager": "Yedekler, modeller ve programlar yalnızca yönetici yüklendiğinde sayılır, Yönetim, Sunucu bölümünde.",
+      "month": "Son 30 gün",
+      "used": "Kullanılan",
+      "chart": "Son 30 günde kullanılan: {from} - {to}",
+      "tomorrow": "Disk her gün ölçülür: yarından itibaren burada nasıl dolduğunu gösteren bir grafik görünecek.",
+      "full": "{count, plural, one {Bu hızla, yaklaşık # gün içinde dolar} other {Bu hızla, yaklaşık # gün içinde dolar}}",
+      "soon": "{count, plural, =0 {Bu hızla, disk bugün dolu.} one {Bu hızla, disk yaklaşık # gün içinde dolu olacak.} other {Bu hızla, disk yaklaşık # gün içinde dolu olacak.}} Çöpü boşaltın, daha az yedek tutun veya sunucuya daha büyük bir disk takın."
+    },
     "kinds": {
       "agent_approval_expire": "Kimsenin yanıtlamadığı bir soruyu kapatma",
       "agent_research": "Derin araştırma",
@@ -11512,6 +11539,7 @@
       "robot_step": "Bir robotu eğitme",
       "sandbox_build_image": "Bir kit hazırlama",
       "server_backup_nightly": "Gece yedeklemesini başlatma",
+      "server_disk": "Diski dolduran şeyleri ölçme",
       "tasks_reminders": "Görev hatırlatıcıları",
       "teaching_follow": "Öğrenen küçük bir modeli takip etme",
       "teaching_write": "Küçük bir model için örnekler yazma",

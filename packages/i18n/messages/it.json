@@ -11466,6 +11466,33 @@
         "otherInfo": "Un altro programma di questo server. Bragnan non lo esegue e non può fermarlo."
       }
     },
+    "disk": {
+      "title": "Cosa riempie il disco",
+      "readAt": "Misurato {ago}",
+      "reading": "Misurazione in corso…",
+      "never": "Non ancora misurato",
+      "again": "Misura ora",
+      "parts": {
+        "files": "File",
+        "trash": "Cestino",
+        "database": "Database",
+        "backups": "Backup",
+        "models": "Modelli su questo server",
+        "images": "Programmi",
+        "rest": "Tutto il resto"
+      },
+      "about": {
+        "images": "Le immagini che Docker conserva per eseguire i programmi: quelle di Bragnan e di qualsiasi altra cosa su questo server.",
+        "rest": "Il sistema, ciò che altri programmi conservano e ciò che Bragnan non può distinguere."
+      },
+      "noManager": "Backup, modelli e programmi vengono contati solo quando il manager è installato, in Amministrazione, Server.",
+      "month": "Gli ultimi 30 giorni",
+      "used": "Utilizzato",
+      "chart": "Utilizzo negli ultimi 30 giorni: da {from} a {to}",
+      "tomorrow": "Il disco viene misurato ogni giorno: da domani, un grafico mostrerà qui come si riempie.",
+      "full": "{count, plural, one {A questo ritmo, pieno tra circa # giorno} other {A questo ritmo, pieno tra circa # giorni}}",
+      "soon": "{count, plural, =0 {A questo ritmo, il disco è pieno oggi.} one {A questo ritmo, il disco sarà pieno tra circa # giorno.} other {A questo ritmo, il disco sarà pieno tra circa # giorni.}} Svuota il cestino, conserva meno backup o fornisci al server un disco più grande."
+    },
     "kinds": {
       "agent_approval_expire": "Chiusura di una domanda senza risposta",
       "agent_research": "Ricerca approfondita",
@@ -11512,6 +11539,7 @@
       "robot_step": "Addestramento di un robot",
       "sandbox_build_image": "Preparazione di un kit",
       "server_backup_nightly": "Avvio del backup notturno",
+      "server_disk": "Misurazione di cosa riempie il disco",
       "tasks_reminders": "Promemoria attività",
       "teaching_follow": "Seguito di un piccolo modello che apprende",
       "teaching_write": "Scrittura di esempi per un piccolo modello",

@@ -11466,6 +11466,33 @@
         "otherInfo": "이 서버의 다른 프로그램입니다. Bragnan이 실행하지 않으며 중지할 수 없습니다."
       }
     },
+    "disk": {
+      "title": "디스크를 채우는 것",
+      "readAt": "{ago} 측정되었습니다",
+      "reading": "측정 중…",
+      "never": "아직 측정되지 않았습니다",
+      "again": "지금 측정하세요",
+      "parts": {
+        "files": "파일",
+        "trash": "휴지통",
+        "database": "데이터베이스",
+        "backups": "백업",
+        "models": "이 서버의 모델",
+        "images": "프로그램",
+        "rest": "기타 모든 것"
+      },
+      "about": {
+        "images": "Docker가 프로그램 실행을 위해 유지하는 이미지: Bragnan 및 이 서버의 다른 모든 것의 이미지.",
+        "rest": "시스템, 다른 프로그램이 유지하는 것, 그리고 Bragnan이 구분할 수 없는 것."
+      },
+      "noManager": "백업, 모델 및 프로그램은 관리자가 설치된 경우에만 계산됩니다(관리 > 서버).",
+      "month": "최근 30일",
+      "used": "사용되었습니다",
+      "chart": "최근 30일 동안 사용량: {from}부터 {to}까지",
+      "tomorrow": "디스크는 매일 측정됩니다: 내일부터 여기에 추세 차트가 표시됩니다.",
+      "full": "{count, plural, one {이 속도라면 약 #일 후에 가득 찰 것입니다} other {이 속도라면 약 #일 후에 가득 찰 것입니다}}",
+      "soon": "{count, plural, =0 {이 속도라면 오늘 디스크가 가득 찰 것입니다.} one {이 속도라면 약 #일 후에 디스크가 가득 찰 것입니다.} other {이 속도라면 약 #일 후에 디스크가 가득 찰 것입니다.}} 휴지통을 비우거나, 백업을 줄이거나, 서버에 더 큰 디스크를 제공하세요."
+    },
     "kinds": {
       "agent_approval_expire": "답변이 없는 질문 종료",
       "agent_research": "심층 조사",
@@ -11512,6 +11539,7 @@
       "robot_step": "로봇 훈련",
       "sandbox_build_image": "키트 준비 중",
       "server_backup_nightly": "야간 백업을 시작합니다",
+      "server_disk": "디스크를 채우는 것을 측정합니다",
       "tasks_reminders": "작업 알림",
       "teaching_follow": "학습 중인 소형 모델을 추적합니다",
       "teaching_write": "소형 모델용 예제를 작성합니다",

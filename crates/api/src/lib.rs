@@ -336,6 +336,10 @@ pub fn router(state: AppState) -> Router {
         .route("/admin/server", get(routes::server::get_server))
         .route("/admin/server/use", get(routes::work::get_use))
         .route(
+            "/admin/server/disk",
+            get(routes::disk::get_disk).post(routes::disk::read_disk),
+        )
+        .route(
             "/admin/install-count",
             get(routes::install_count::get_install_count),
         )

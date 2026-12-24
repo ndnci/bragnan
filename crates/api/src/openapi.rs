@@ -56,6 +56,8 @@ use crate::{error, routes};
         routes::work::list_work,
         routes::work::stop_work,
         routes::work::get_use,
+        routes::disk::get_disk,
+        routes::disk::read_disk,
         routes::work::report_slow,
         routes::platform::get_platform,
         routes::platform::connect,
