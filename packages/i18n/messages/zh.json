@@ -4643,6 +4643,26 @@
           "publications": "询问目录发送给它的应用和技能是否被接受",
           "other": "其他"
         }
+      },
+      "web_search": {
+        "title": "网络搜索",
+        "ok": "Bragnan 使用 {service} 进行网络搜索。",
+        "off": "未设置搜索服务。Bragnan 仍可读取已知地址的页面，但无法主动查找。",
+        "warning": "此服务器的搜索服务未响应其地址。Bragnan 无法进行网络搜索，直到服务恢复。",
+        "action": "设置网络搜索"
+      },
+      "memory_search": {
+        "title": "记忆搜索",
+        "ok": "记忆和文件不仅通过关键词，还通过其含义被找到。",
+        "preparing": "模型已就绪，Bragnan 的知识正在为其准备中。在此之前，搜索仅使用关键词。",
+        "off": "未安装相关模型：记忆和文件仅通过关键词被找到。",
+        "action": "设置记忆搜索"
+      },
+      "chat_apps": {
+        "title": "聊天应用",
+        "ok": "人们可以通过以下应用与 Bragnan 对话：{apps}。",
+        "off": "未设置任何聊天应用，因此无法通过 Telegram、WhatsApp 或其他应用与 Bragnan 对话。",
+        "action": "设置聊天应用"
       }
     },
     "engineSays": "引擎的回复",

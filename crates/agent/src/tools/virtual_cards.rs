@@ -18,6 +18,8 @@ use bragnan_vault::issued::{self, IssuedCard, Outcome, Request};
 use serde_json::{Value, json};
 
 use super::{Effect, Risk, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
+use crate::about::Account;
+use crate::missing::{Missing, What};
 use crate::purchases;
 
 pub const CARD_ISSUE: &str = "card_issue";
@@ -182,9 +184,11 @@ impl Tool for CardIssue {
 fn refused(w: &Wanted, e: bragnan_core::error::Error) -> Result<ToolOutput, ToolError> {
     let content = match (e.kind, e.message.as_str()) {
         (ErrorKind::NotFound, "no_issuer") => {
-            "No card issuer is connected. Use a saved card (find_credentials for payment), or the user \
-             can connect one in Vault → Payments."
-                .to_owned()
+            let missing = Missing::new(What::Account(Account::CardIssuer), "No card issuer is connected.");
+            format!(
+                "{} Or use a saved card (find_credentials for payment).",
+                missing.told()
+            )
         }
         (_, "issuer_not_ready") => "The user's card issuer is not ready: they should check it in Vault → \
                                      Payments. Use a saved card instead, or hand over the checkout."

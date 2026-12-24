@@ -38,6 +38,9 @@ Each check has a category and a status.
 | Spending limits | admins | at least one budget | Administration → Limits & prices |
 | Backups | admins | whether the last backup is recent and worked, unless your host makes them | Administration → Server, or `./install.sh backup` on a schedule; test `./install.sh restore` ([Installing](install.md)) |
 | Code sandbox | admins | whether programs start in it, with the container engine's own message when they do not | [When nothing starts](sandbox.md#when-nothing-starts), then **Try again now** |
+| Web search | admins | whether a search service is set up; SearXNG is asked whether it answers, the others are not, since each search counts | Administration → Connected services |
+| Memory search | admins | whether memories and files are also found by what they mean | Administration → Memory search |
+| Chat apps | admins | the chat apps people can talk to Bragnan from | Administration → Chat apps and phones |
 | Email, malware scan, single sign-on | admins | whether they are set up (and, for ClamAV, whether it answers) | Administration → Outgoing email (or `BRAGNAN_SMTP_*`), `BRAGNAN_CLAMAV_ADDR`, Administration → Single sign-on |
 
 The worker reports every time it looks for expired jobs; reports older than a day are deleted.

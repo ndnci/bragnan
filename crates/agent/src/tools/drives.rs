@@ -23,6 +23,8 @@ use uuid::Uuid;
 
 use super::files::{PART_BYTES, is_text};
 use super::{Effect, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
+use crate::about::Account;
+use crate::missing::{Missing, What};
 
 pub const DRIVE_LIST: &str = "drive_list";
 pub const DRIVE_SEARCH: &str = "drive_search";
@@ -168,9 +170,11 @@ impl Tool for List {
                 tx.commit().await.map_err(db_err)?;
                 if drives.is_empty() {
                     return Ok(ToolOutput {
-                        content:
-                            "The person has no connected drive. They can connect one in Settings, Drives."
-                                .into(),
+                        content: Missing::new(
+                            What::Account(Account::Drive),
+                            "The person has connected no drive.",
+                        )
+                        .told(),
                         summary: "Listed the drives.".into(),
                         subject: None,
                     });

@@ -82,6 +82,12 @@ its Conventional Commits.
 - **Not an administrator? Ask one in one click.** They get the same card in their inbox, and you are told of the answer, with a
   button to go on with your request. In the web app, on the phone and in the terminal (`bragnan inbox --answer`).
 - Requests for a feature that is off now reach the people who may set it up, and wait in their inbox.
+- **Bragnan knows what it can do, whatever the model.** It knows what is off, not set up or not connected here, says so with the
+  screen to open, and proposes it, instead of answering that it cannot. A model that cannot use tools says that another one can,
+  with the link, instead of denying what Bragnan does.
+- **Models without tools answer.** A small local model that refuses tools (Ollama, vLLM, llama.cpp, some models of OpenRouter) made
+  every request fail; it now answers without them.
+- **Health** also says whether web search, memory search and a chat app are set up, with a button to do it.
 - A card that waits for your decision under an answer is shown from its top: you see what you accept, also in a small window.
 - The inbox of the phone app reads what is new each time you open it.
 

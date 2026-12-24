@@ -1189,9 +1189,7 @@ fn pay_request(args: &Value) -> Result<PayRequest, ToolError> {
 
 /// A short code for a failed payment, from the driver's refusal.
 fn pay_failure(e: &ToolError) -> &'static str {
-    let m = match e {
-        ToolError::Invalid(m) | ToolError::Failed(m) => m.as_str(),
-    };
+    let m = e.shown();
     if m.contains("does not show this amount") {
         "amount_not_shown"
     } else if m.contains("does not show this currency") {

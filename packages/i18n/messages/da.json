@@ -4643,6 +4643,26 @@
           "publications": "Spørger kataloget, om de apps og færdigheder, der blev sendt til det, blev accepteret",
           "other": "Noget andet"
         }
+      },
+      "web_search": {
+        "title": "Websøgning",
+        "ok": "Bragnan søger på nettet med {service}.",
+        "off": "Der er ikke konfigureret nogen søgetjeneste. Bragnan kan stadig læse en side, når den har dens adresse, men kan ikke søge efter en.",
+        "warning": "Søgetjenesten på denne server svarer ikke på dens adresse. Bragnan kan ikke søge på nettet, før den gør.",
+        "action": "Opsæt websøgning"
+      },
+      "memory_search": {
+        "title": "Hukommelsessøgning",
+        "ok": "Erindringer og filer findes ved, hvad de betyder, ikke kun ved deres ord.",
+        "preparing": "Modellen er der, og det, Bragnan ved, bliver forberedt til den. Indtil da bruger søgning kun ord.",
+        "off": "Der er ikke installeret nogen model til det: erindringer og filer findes kun ved deres ord.",
+        "action": "Opsæt hukommelsessøgning"
+      },
+      "chat_apps": {
+        "title": "Chat-apps",
+        "ok": "Folk kan tale med Bragnan fra: {apps}.",
+        "off": "Der er ikke opsat nogen chat-app, så ingen kan tale med Bragnan fra Telegram, WhatsApp eller en anden.",
+        "action": "Opsæt en chat-app"
       }
     },
     "engineSays": "Hvad motoren svarede",

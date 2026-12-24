@@ -4643,6 +4643,26 @@
           "publications": "Kysytään luettelosta, hyväksyttiinkö sille lähetetyt sovellukset ja taidot",
           "other": "Jotain muuta"
         }
+      },
+      "web_search": {
+        "title": "Verkkohaku",
+        "ok": "Bragnan hakee verkkotietoa palvelulla {service}.",
+        "off": "Hakupalvelua ei ole määritetty. Bragnan lukee kyllä sivun, kun sillä on sen osoite, mutta ei pysty hakemaan uusia.",
+        "warning": "Tämän palvelimen hakupalvelu ei vastaa osoitteessaan. Bragnan ei pysty hakemaan verkosta ennen kuin se vastaa.",
+        "action": "Määritä verkkohaku"
+      },
+      "memory_search": {
+        "title": "Muistihaku",
+        "ok": "Muistot ja tiedostot löytyvät merkityksen perusteella, eivät pelkästään sanojen avulla.",
+        "preparing": "Malli on olemassa, ja Bragnanin tietoa valmistellaan sitä varten. Siihen asti haku käyttää vain sanoja.",
+        "off": "Sille ei ole asennettu mallia: muistot ja tiedostot löytyvät vain sanojensa perusteella.",
+        "action": "Määritä muistihaku"
+      },
+      "chat_apps": {
+        "title": "Chat-sovellukset",
+        "ok": "Ihmiset voivat keskustella Bragnanin kanssa seuraavien sovellusten kautta: {apps}.",
+        "off": "Yhtään chat-sovellusta ei ole määritetty, joten kukaan ei voi keskustella Bragnanin kanssa Telegramin, WhatsAppin tai muun sovelluksen kautta.",
+        "action": "Määritä chat-sovellus"
       }
     },
     "engineSays": "Mitä moottori vastasi",

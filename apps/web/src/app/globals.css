@@ -116,14 +116,14 @@
 [data-mantine-color-scheme] .mantine-Notification-root,
 [data-mantine-color-scheme] .mantine-Popover-dropdown,
 [data-mantine-color-scheme] .mantine-Combobox-dropdown,
-/* On a phone, a long title takes two lines. */
-.mantine-Modal-title {
-  line-height: 1.35;
-}
 [data-mantine-color-scheme] .mantine-Modal-content,
 [data-mantine-color-scheme] .mantine-Modal-header {
   background: var(--surface);
   border-color: var(--line);
+}
+/* On a phone, a long title takes two lines. */
+.mantine-Modal-title {
+  line-height: 1.35;
 }
 
 @theme inline {

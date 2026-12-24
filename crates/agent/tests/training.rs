@@ -438,10 +438,10 @@ async fn the_assistant_trains_and_asks() {
         |target: &str| json!({ "name": "Rents", "file_id": table, "target": target, "goal": "number" });
 
     // Without the kit, it says what to ask for.
-    let Err(ToolError::Failed(why)) = call(tools::TRAIN, train("rent")).await else {
+    let Err(ToolError::Missing(kit)) = call(tools::TRAIN, train("rent")).await else {
         panic!("the kit is missing");
     };
-    assert!(why.contains("request_feature"), "{why}");
+    assert!(kit.told().contains("request_feature `kit`"), "{}", kit.told());
     lab.install(&lab.kit.folder).await;
     // A misspelled column: the right ones are given.
     let Err(ToolError::Invalid(why)) = call(tools::TRAIN, train("Rent")).await else {
