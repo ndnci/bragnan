@@ -36,7 +36,7 @@ interface Web {
   waysOut: Texts;
   corrections: { proposals: Texts };
   inbox: { kinds: Texts };
-  settings: { tabs: { permissions: string; notifications: string } };
+  settings: { tabs: { permissions: string; notifications: string; import: string } };
   agentImports: Texts &
     Record<"preview" | "report" | "digest" | "steps", Texts> & { report: { left: Texts } };
   guide: Record<"next" | "back" | "done" | "leave" | "progress", string> & {
