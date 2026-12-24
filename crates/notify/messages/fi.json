@@ -40,6 +40,8 @@
   "rejected_title": "{app} {version} ei julkaistu",
   "catalog_accepted_body": "Se läpäisi katalogin tarkastuksen: ihmiset voivat nyt asentaa sen.",
   "catalog_refused_body": "Katalogin tarkastajat sanovat: “{reason}” Korjaa se ja lähetä se uudelleen.",
+  "new_version_title": "{app} {version} on saatavilla",
+  "new_version_body": "Avaa se, lue mikä on muuttunut, ja päivitä sitten. Jos se saa tehdä enemmän kuin ennen, sinulta kysytään ensin.",
   "unpublished_title": "{app} {version} poistettiin rekisteristä",
   "app_request_title": "{name} pyytää sovellusta {app}",
   "app_request_body": "Asenna se kohdasta Sovellukset: sen kortilla näkyy pyyntö.",

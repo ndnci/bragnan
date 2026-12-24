@@ -40,6 +40,8 @@
   "rejected_title": "{app} {version} wurde nicht veröffentlicht",
   "catalog_accepted_body": "Es hat die Überprüfung des Katalogs bestanden: Benutzer können es jetzt installieren.",
   "catalog_refused_body": "Die Prüfer des Katalogs sagen: “{reason}” Korrigiere es und sende es erneut.",
+  "new_version_title": "{app} {version} ist verfügbar",
+  "new_version_body": "Öffne die Meldung, um zu lesen, was sich geändert hat, und aktualisiere dann. Kommen neue Berechtigungen dazu, wirst du zuerst gefragt.",
   "unpublished_title": "{app} {version} wurde aus der Registry entfernt",
   "app_request_title": "{name} wünscht sich {app}",
   "app_request_body": "Installieren Sie sie unter Apps: Ihre Karte zeigt die Anfrage.",

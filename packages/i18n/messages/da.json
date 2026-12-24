@@ -2601,7 +2601,8 @@
       "apps": {
         "request": "App eller færdighed forespurgt",
         "request_settled": "Din forespørgsel om en app eller en færdighed",
-        "publication_settled": "Katalogets afgørelse"
+        "publication_settled": "Katalogets afgørelse",
+        "new_version": "Ny version af en app eller en færdighed"
       },
       "app": {
         "notification": "Besked fra en app"
@@ -4560,6 +4561,7 @@
           "embed": "Indeksering af nogens hukommelse",
           "python_runtime": "Forberedelse af Python til apps'ene",
           "kit": "Installation af et videnskabssæt",
+          "app_updates": "Spørger kataloget efter nye versioner af de apps og færdigheder, folk bruger",
           "publications": "Spørger kataloget, om de apps og færdigheder, der blev sendt til det, blev accepteret",
           "other": "Noget andet"
         }
@@ -4800,6 +4802,9 @@
       "intro": "Denne app vil kunne:",
       "listLabel": "Tilladelser",
       "nothing": "Intet ud over sine egne værktøjer: intet netværk, ingen opbevaring, ingen hemmeligheder.",
+      "nothingNew": "Den beder ikke om mere, end hvad du allerede har accepteret.",
+      "changes": "Hvad der ændres",
+      "renamed": "Dens udgiver har givet denne app en ny identifikator. Dine data, dine nøgler og dine indstillinger følger med.",
       "always": "Dine værktøjsregler i Min Bragnan <arrow></arrow> Tilladelser gælder stadig, og du kan afinstallere det når som helst.",
       "install": "Installer",
       "update": "Opdater",
@@ -10720,6 +10725,7 @@
       "agent_research": "Dybdegående research",
       "agent_run": "Anmodning",
       "agent_import_digest": "Læsning af en import",
+      "apps_new_versions": "Søger efter nye versioner af apps og færdigheder",
       "agent_import_run": "Importerer fra en anden assistent",
       "apps_publications_check": "Spørger kataloget, hvad det besluttede",
       "apps_python_runtime": "Forberedelse af Python til apps",

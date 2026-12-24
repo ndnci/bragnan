@@ -40,6 +40,8 @@
   "rejected_title": "{app} {version} dərc olunmadı",
   "catalog_accepted_body": "Kataloqun baxışından keçdi: insanlar indi onu quraşdıra bilər.",
   "catalog_refused_body": "Kataloqun rəyçiləri deyir: “{reason}” Düzəldin, sonra yenidən göndərin.",
+  "new_version_title": "{app} {version} mövcuddur",
+  "new_version_body": "Nəyin dəyişdiyini oxumaq üçün açın, sonra yeniləyin. Əvvəlkindən çox şey edə biləcəksə, əvvəlcə sizdən soruşulur.",
   "unpublished_title": "{app} {version} reyestrdən silindi",
   "app_request_title": "{name} {app} tətbiqini istəyir",
   "app_request_body": "Onu Tətbiqlər bölməsindən quraşdırın: kartında istək göstərilir.",

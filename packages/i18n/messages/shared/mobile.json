@@ -234,7 +234,8 @@
         "apps": {
           "request": "App or skill asked for",
           "request_settled": "Your request for an app or a skill",
-          "publication_settled": "Decision of the catalog"
+          "publication_settled": "Decision of the catalog",
+          "new_version": "New version of an app or a skill"
         },
         "app": {
           "notification": "Message from an app"
@@ -816,7 +817,8 @@
         "apps": {
           "request": "Application ou skill demandé",
           "request_settled": "Votre demande d’application ou de skill",
-          "publication_settled": "Décision du catalogue"
+          "publication_settled": "Décision du catalogue",
+          "new_version": "Nouvelle version d’une application ou d’un skill"
         },
         "app": {
           "notification": "Message d’une application"
@@ -1398,7 +1400,8 @@
         "apps": {
           "request": "Aplicación o skill solicitada",
           "request_settled": "Tu solicitud de una aplicación o una skill",
-          "publication_settled": "Decisión del catálogo"
+          "publication_settled": "Decisión del catálogo",
+          "new_version": "Nueva versión de una aplicación o una skill"
         },
         "app": {
           "notification": "Mensaje de una aplicación"
@@ -1980,7 +1983,8 @@
         "apps": {
           "request": "App o skill richiesta",
           "request_settled": "La tua richiesta di un'app o una skill",
-          "publication_settled": "Decisione del catalogo"
+          "publication_settled": "Decisione del catalogo",
+          "new_version": "Nuova versione di un'app o di una skill"
         },
         "app": {
           "notification": "Messaggio da un'app"
@@ -2562,7 +2566,8 @@
         "apps": {
           "request": "Gewünschte App oder Skill",
           "request_settled": "Deine Anfrage für eine App oder Skill",
-          "publication_settled": "Entscheidung des Katalogs"
+          "publication_settled": "Entscheidung des Katalogs",
+          "new_version": "Neue Version einer App oder eines Skills"
         },
         "app": {
           "notification": "Nachricht von einer App"
@@ -3144,7 +3149,8 @@
         "apps": {
           "request": "Gevraagde app of vaardigheid",
           "request_settled": "Jouw aanvraag voor een app of vaardigheid",
-          "publication_settled": "Beslissing van de catalogus"
+          "publication_settled": "Beslissing van de catalogus",
+          "new_version": "Nieuwe versie van een app of een vaardigheid"
         },
         "app": {
           "notification": "Bericht van een app"
@@ -3726,7 +3732,8 @@
         "apps": {
           "request": "Aplicação ou competência solicitada",
           "request_settled": "A sua solicitação de uma aplicação ou competência",
-          "publication_settled": "Decisão do catálogo"
+          "publication_settled": "Decisão do catálogo",
+          "new_version": "Nova versão de uma aplicação ou competência"
         },
         "app": {
           "notification": "Mensagem de uma aplicação"
@@ -4308,7 +4315,8 @@
         "apps": {
           "request": "App eller färdighet efterfrågad",
           "request_settled": "Din begäran om en app eller en färdighet",
-          "publication_settled": "Beslut från katalogen"
+          "publication_settled": "Beslut från katalogen",
+          "new_version": "Ny version av en app eller en färdighet"
         },
         "app": {
           "notification": "Meddelande från en app"
@@ -4890,7 +4898,8 @@
         "apps": {
           "request": "App eller færdighed forespurgt",
           "request_settled": "Din forespørgsel om en app eller en færdighed",
-          "publication_settled": "Katalogets afgørelse"
+          "publication_settled": "Katalogets afgørelse",
+          "new_version": "Ny version af en app eller en færdighed"
         },
         "app": {
           "notification": "Besked fra en app"
@@ -5472,7 +5481,8 @@
         "apps": {
           "request": "App eller ferdighet etterspurt",
           "request_settled": "Din forespørsel om en app eller en ferdighet",
-          "publication_settled": "Avgjørelse fra katalogen"
+          "publication_settled": "Avgjørelse fra katalogen",
+          "new_version": "Ny versjon av en app eller en ferdighet"
         },
         "app": {
           "notification": "Melding fra en app"
@@ -6054,7 +6064,8 @@
         "apps": {
           "request": "Sovellusta tai taitoa pyydetty",
           "request_settled": "Pyyntösi sovelluksesta tai taidosta",
-          "publication_settled": "Luettelon päätös"
+          "publication_settled": "Luettelon päätös",
+          "new_version": "Sovelluksen tai taidon uusi versio"
         },
         "app": {
           "notification": "Viesti sovelluksesta"
@@ -6636,7 +6647,8 @@
         "apps": {
           "request": "请求的应用或技能",
           "request_settled": "您的应用或技能请求",
-          "publication_settled": "目录的决定"
+          "publication_settled": "目录的决定",
+          "new_version": "应用或技能的新版本"
         },
         "app": {
           "notification": "应用消息"
@@ -7218,7 +7230,8 @@
         "apps": {
           "request": "リクエストされたアプリまたはスキル",
           "request_settled": "あなたのアプリまたはスキルのリクエスト",
-          "publication_settled": "カタログの決定"
+          "publication_settled": "カタログの決定",
+          "new_version": "アプリまたはスキルの新バージョン"
         },
         "app": {
           "notification": "アプリからのメッセージ"
@@ -7800,7 +7813,8 @@
         "apps": {
           "request": "요청된 앱 또는 스킬",
           "request_settled": "앱 또는 스킬 요청",
-          "publication_settled": "카탈로그 결정"
+          "publication_settled": "카탈로그 결정",
+          "new_version": "앱 또는 스킬의 새 버전"
         },
         "app": {
           "notification": "앱에서 온 메시지"
@@ -8382,7 +8396,8 @@
         "apps": {
           "request": "تطبيق أو مهارة مطلوبة",
           "request_settled": "طلبك لتطبيق أو مهارة",
-          "publication_settled": "قرار الكتالوج"
+          "publication_settled": "قرار الكتالوج",
+          "new_version": "إصدار جديد من تطبيق أو مهارة"
         },
         "app": {
           "notification": "رسالة من تطبيق"
@@ -8964,7 +8979,8 @@
         "apps": {
           "request": "ऐप या कौशल का अनुरोध किया गया",
           "request_settled": "ऐप या कौशल के लिए आपका अनुरोध",
-          "publication_settled": "कैटलॉग का निर्णय"
+          "publication_settled": "कैटलॉग का निर्णय",
+          "new_version": "एप या कौशल का नया संस्करण"
         },
         "app": {
           "notification": "ऐप से संदेश"
@@ -9546,7 +9562,8 @@
         "apps": {
           "request": "İstənilən tətbiq və ya bacarıq",
           "request_settled": "Tətbiq və ya bacarıq üçün sorğunuz",
-          "publication_settled": "Kataloqun qərarı"
+          "publication_settled": "Kataloqun qərarı",
+          "new_version": "Tətbiqin və ya bacarığın yeni versiyası"
         },
         "app": {
           "notification": "Tətbiqdən mesaj"
@@ -10128,7 +10145,8 @@
         "apps": {
           "request": "Պահանջված հավելված կամ հմտություն",
           "request_settled": "Ձեր հարցումը հավելվածի կամ հմտության համար",
-          "publication_settled": "Կատալոգի որոշում"
+          "publication_settled": "Կատալոգի որոշում",
+          "new_version": "Հավելվածի կամ հմտության նոր տարբերակ"
         },
         "app": {
           "notification": "Հաղորդագրություն հավելվածից"
@@ -10710,7 +10728,8 @@
         "apps": {
           "request": "მოთხოვნილი აპი ან უნარი",
           "request_settled": "თქვენი მოთხოვნა აპზე ან უნარზე",
-          "publication_settled": "კატალოგის გადაწყვეტილება"
+          "publication_settled": "კატალოგის გადაწყვეტილება",
+          "new_version": "აპლიკაციის ან უნარის ახალი ვერსია"
         },
         "app": {
           "notification": "შეტყობინება აპიდან"
@@ -11292,7 +11311,8 @@
         "apps": {
           "request": "Uygulama veya beceri talebi",
           "request_settled": "Uygulama veya beceri talebiniz",
-          "publication_settled": "Katalog kararı"
+          "publication_settled": "Katalog kararı",
+          "new_version": "Bir uygulama veya becerinin yeni sürümü"
         },
         "app": {
           "notification": "Bir uygulamadan mesaj"
@@ -11874,7 +11894,8 @@
         "apps": {
           "request": "Запрос приложения или навыка",
           "request_settled": "ваш запрос приложения или навыка",
-          "publication_settled": "Решение каталога"
+          "publication_settled": "Решение каталога",
+          "new_version": "Новая версия приложения или навыка"
         },
         "app": {
           "notification": "Сообщение от приложения"
@@ -12456,7 +12477,8 @@
         "apps": {
           "request": "Запит додатка або навички",
           "request_settled": "Ваш запит на додаток або навичку",
-          "publication_settled": "Рішення каталогу"
+          "publication_settled": "Рішення каталогу",
+          "new_version": "Нова версія застосунку або навички"
         },
         "app": {
           "notification": "Повідомлення від додатка"

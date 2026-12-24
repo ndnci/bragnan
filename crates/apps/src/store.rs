@@ -239,6 +239,45 @@ impl AppDb {
         .await
     }
 
+    /// The database of another app of the same person.
+    pub fn of(&self, app_id: &str) -> Result<Self, String> {
+        if !safe_segment(app_id) {
+            return Err("invalid app data location".into());
+        }
+        let person = self.path.parent().and_then(Path::parent);
+        Ok(Self {
+            path: person
+                .ok_or("invalid app data location")?
+                .join(app_id)
+                .join("data.sqlite"),
+            max_bytes: self.max_bytes,
+        })
+    }
+
+    /// Moves here the data of an app that took this name. Data that is already here, left by an app
+    /// that was uninstalled, is kept beside it. Returns whether there was something to move.
+    pub fn take(&self, from: &Self) -> Result<bool, String> {
+        let (Some(here), Some(there)) = (self.path.parent(), from.path.parent()) else {
+            return Err("invalid app data location".into());
+        };
+        if !from.path.exists() {
+            return Ok(false);
+        }
+        let failed = |e: std::io::Error| format!("cannot move the app data: {e}");
+        if self.path.exists() {
+            let now = time::OffsetDateTime::now_utc().unix_timestamp();
+            let aside = here.with_file_name(format!(
+                "{}.kept-{now}",
+                here.file_name().and_then(|n| n.to_str()).unwrap_or("app")
+            ));
+            std::fs::rename(here, aside).map_err(failed)?;
+        } else if here.exists() {
+            std::fs::remove_dir_all(here).map_err(failed)?;
+        }
+        std::fs::rename(there, here).map_err(failed)?;
+        Ok(true)
+    }
+
     /// Deletes the app's data for this tenant.
     pub fn erase(&self) -> Result<(), String> {
         match self.path.parent() {

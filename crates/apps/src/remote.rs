@@ -165,6 +165,9 @@ pub struct RemoteApp {
     #[serde(default)]
     pub icon: Option<String>,
     pub latest: Latest,
+    /// The identifier it had before: a search by `ids` finds it under both.
+    #[serde(default)]
+    pub replaces: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -519,6 +522,24 @@ impl Catalog<'_> {
             return Err(RemoteError::InvalidResponse);
         }
         Ok(listing)
+    }
+
+    /// The newest version of these apps or skills, and of those that took their place under another
+    /// identifier (`replaces`).
+    pub async fn newest(&self, kind: manifest::Kind, ids: &[String]) -> Result<Vec<RemoteApp>, RemoteError> {
+        let mut out = Vec::new();
+        // Each one may come with the app that replaces it: together they fit on a page.
+        for some in ids.chunks(PER_PAGE as usize / 2) {
+            let found = self
+                .search(&Search {
+                    kind,
+                    ids: some.to_vec(),
+                    ..Search::default()
+                })
+                .await?;
+            out.extend(found.items);
+        }
+        Ok(out)
     }
 
     /// An app's page, with every published version.

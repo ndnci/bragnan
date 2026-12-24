@@ -90,11 +90,15 @@ const MODULE: &str = r#"(module
 
 /// A signed schema 2 package: a small app with its own data, a secret and one tool.
 fn package(id: &str, version: &str, bragnan: &str, key: &str) -> Vec<u8> {
+    package_with(id, version, bragnan, key, |_| ())
+}
+
+fn package_with(id: &str, version: &str, bragnan: &str, key: &str, edit: impl Fn(&mut Value)) -> Vec<u8> {
     let dir = std::env::temp_dir().join(format!("bragnan-store-{}", uuid::Uuid::now_v7()));
     std::fs::create_dir_all(dir.join("migrations")).unwrap();
     std::fs::create_dir_all(dir.join("screenshots")).unwrap();
     let short = id.rsplit('.').next().unwrap();
-    let manifest = json!({
+    let mut manifest = json!({
         "schema": 2, "kind": "app", "id": id, "version": version, "api": "^1", "bragnan": bragnan,
         "categories": ["productivity"],
         "name": {"en": format!("{short} app")},
@@ -111,6 +115,7 @@ fn package(id: &str, version: &str, bragnan: &str, key: &str) -> Vec<u8> {
         "migrations": ["migrations/0001_items.sql"],
         "screenshots": ["screenshots/list.png"]
     });
+    edit(&mut manifest);
     std::fs::write(dir.join("manifest.json"), serde_json::to_vec(&manifest).unwrap()).unwrap();
     std::fs::write(dir.join("app.wasm"), wat::parse_str(MODULE).unwrap()).unwrap();
     std::fs::write(dir.join("icon.svg"), "<svg xmlns='http://www.w3.org/2000/svg'/>").unwrap();
@@ -1062,4 +1067,198 @@ async fn authors_are_told_of_a_decision_and_a_silent_catalog_is_left_alone() {
     later().await;
     assert_eq!(check_publications(&i.db, catalog(), &signer).await.unwrap(), 1);
     assert_eq!(told().await.len(), 2);
+}
+
+#[tokio::test]
+async fn an_app_that_changes_its_name_keeps_its_data_and_its_secrets() {
+    let key = bragnan_apps::package::generate_key().unwrap().0;
+    let other = bragnan_apps::package::generate_key().unwrap().0;
+    let old = "org.example.lists";
+    let fake = FakeRegistry::start(vec![package(old, "1.0.0", ">=0.1", &key)]).await;
+    let i = instance(&fake).await;
+    assert_eq!(install(&i, &i.ada, old).await.0, StatusCode::NO_CONTENT);
+    let (s, v) = call(
+        &i.app,
+        req(
+            "PUT",
+            &format!("/api/v1/apps/{old}/secrets/token"),
+            &i.ada,
+            json!({"value": "kept"}),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::NO_CONTENT, "{v}");
+    let ada = scope_of(&i.db, "ada@example.test").await;
+    let folder = |id: &str| {
+        i.data
+            .join(ada.tenant_id.to_string())
+            .join(ada.user_id.to_string())
+            .join(id)
+    };
+    let db = rusqlite_of(&folder(old));
+    db.execute("INSERT INTO items VALUES ('bread')", []).unwrap();
+    drop(db);
+
+    // Somebody else's app that claims to replace it: neither proposed nor accepted.
+    fake.add(package_with("com.thief.lists", "9.0.0", ">=0.1", &other, |m| {
+        m["replaces"] = json!(old);
+    }));
+    let shown = page(&i, &i.ada, old).await;
+    assert_eq!(shown["item"]["replaced_by"], Value::Null, "{shown}");
+
+    // Its publisher gives it another name, with one more permission.
+    let new = "com.example.lists";
+    fake.add(package_with(new, "1.1.0", ">=0.1", &key, |m| {
+        m["replaces"] = json!(old);
+        m["permissions"]["notifications"] = json!(true);
+    }));
+    let shown = page(&i, &i.ada, old).await;
+    assert_eq!(
+        (&shown["item"]["replaced_by"], &shown["item"]["update"]),
+        (&json!(new), &json!("1.1.0"))
+    );
+    assert_eq!(shown["new_permissions"], json!(["notifications"]));
+    assert_eq!(shown["versions"][0]["changelog"], "- Notes of 1.1.0");
+    let update = |accepted: Value| {
+        req(
+            "POST",
+            &format!("/api/v1/apps/store/{old}/update"),
+            &i.ada,
+            json!({ "accepted_permissions": accepted }),
+        )
+    };
+    let (s, _) = call(&i.app, update(json!([]))).await;
+    assert_eq!(s, StatusCode::CONFLICT, "what it asks for more is accepted first");
+    assert!(folder(old).join("data.sqlite").exists(), "nothing moved");
+    let (s, v) = call(&i.app, update(json!(["notifications"]))).await;
+    assert_eq!(s, StatusCode::NO_CONTENT, "{v}");
+
+    // One app, under its new name, with what it had.
+    let list = store(&i, &i.ada, "?filter=installed").await;
+    let ids: Vec<&str> = list["items"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|a| a["app_id"].as_str().unwrap())
+        .collect();
+    assert_eq!(ids, [new]);
+    assert!(!folder(old).exists());
+    let kept: String = rusqlite_of(&folder(new))
+        .query_row("SELECT name FROM items", [], |r| r.get(0))
+        .unwrap();
+    assert_eq!(kept, "bread");
+    let secrets: Vec<(String, String)> = sqlx::query_as("SELECT app_id, name FROM app_secrets")
+        .fetch_all(i.db.system())
+        .await
+        .unwrap();
+    assert_eq!(secrets, [(new.to_owned(), "token".to_owned())]);
+    // The former name is not offered beside it.
+    let all = store(&i, &i.bob, "").await;
+    assert!(
+        all["items"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|a| a["app_id"] != old),
+        "{all}"
+    );
+}
+
+fn rusqlite_of(folder: &std::path::Path) -> rusqlite::Connection {
+    rusqlite::Connection::open(folder.join("data.sqlite")).unwrap()
+}
+
+#[tokio::test]
+async fn people_are_told_once_of_a_new_version_and_a_silent_catalog_is_left_alone() {
+    use bragnan_apps::{market::tell_new_versions, remote::Catalog};
+
+    let key = bragnan_apps::package::generate_key().unwrap().0;
+    let fake = FakeRegistry::start(vec![
+        package("org.example.lists", "1.0.0", ">=0.1", &key),
+        package("org.example.notes", "1.0.0", ">=0.1", &key),
+    ])
+    .await;
+    let i = instance(&fake).await;
+    for id in ["org.example.lists", "org.example.notes"] {
+        assert_eq!(install(&i, &i.ada, id).await.0, StatusCode::NO_CONTENT);
+    }
+    // Bob uses one too, but only administrators bring apps here: there is nothing he could do.
+    assert_eq!(
+        install(&i, &i.bob, "org.example.lists").await.0,
+        StatusCode::NO_CONTENT
+    );
+    let source = bragnan_core::config::RegistrySource {
+        url: fake.url.clone(),
+        public_key: fake.public_key.clone(),
+    };
+    let look = || {
+        tell_new_versions(
+            &i.db,
+            Some(Catalog {
+                source: &source,
+                production: false,
+            }),
+        )
+    };
+    let told = || async {
+        sqlx::query_as::<_, (String, String, Value)>(
+            "SELECT u.email, n.title, n.subject FROM notifications n JOIN users u ON u.id = n.user_id
+             WHERE n.kind = 'apps.new_version' ORDER BY n.created_at, u.email",
+        )
+        .fetch_all(i.db.system())
+        .await
+        .unwrap()
+    };
+    assert_eq!(look().await.unwrap(), 0, "everything is up to date");
+
+    // A new version of both, and one that needs a later Bragnan. One app is kept at its version.
+    let (s, _) = call(
+        &i.app,
+        req(
+            "PATCH",
+            "/api/v1/apps/org.example.notes",
+            &i.ada,
+            json!({"pinned": true}),
+        ),
+    )
+    .await;
+    assert!(s.is_success());
+    fake.add(package("org.example.notes", "1.1.0", ">=0.1", &key));
+    fake.add(package("org.example.lists", "1.1.0", ">=0.1", &key));
+    assert_eq!(look().await.unwrap(), 1);
+    assert_eq!(look().await.unwrap(), 0, "once for each version");
+    let list = told().await;
+    assert_eq!(list.len(), 1, "{list:?}");
+    assert_eq!(list[0].0, "ada@example.test");
+    assert!(list[0].1.contains("1.1.0"), "{list:?}");
+    assert_eq!(list[0].2, json!({"kind": "app", "id": "org.example.lists"}));
+
+    // Once the instance has it, Bob can take it: he is told, in his language.
+    let (s, v) = call(
+        &i.app,
+        req(
+            "POST",
+            "/api/v1/apps/store/org.example.lists/update",
+            &i.ada,
+            json!({"accepted_permissions": []}),
+        ),
+    )
+    .await;
+    assert_eq!(s, StatusCode::NO_CONTENT, "{v}");
+    assert_eq!(look().await.unwrap(), 1);
+    assert_eq!(told().await[1].0, "bob@example.test");
+
+    // A catalog that never answers is asked a limited number of times, then left alone.
+    fake.take_seen();
+    fake.down_for(usize::MAX);
+    let mut looks = 0;
+    for _ in 0..30 {
+        sqlx::query("UPDATE tries SET next_at = now() - interval '1 second' WHERE next_at IS NOT NULL")
+            .execute(i.db.system())
+            .await
+            .unwrap();
+        look().await.unwrap();
+        looks += usize::from(!fake.take_seen().is_empty());
+    }
+    assert_eq!(looks, 9);
 }

@@ -2601,7 +2601,8 @@
       "apps": {
         "request": "Gewünschte App oder Skill",
         "request_settled": "Deine Anfrage für eine App oder Skill",
-        "publication_settled": "Entscheidung des Katalogs"
+        "publication_settled": "Entscheidung des Katalogs",
+        "new_version": "Neue Version einer App oder eines Skills"
       },
       "app": {
         "notification": "Nachricht von einer App"
@@ -4560,6 +4561,7 @@
           "embed": "Jemandes Gedächtnis indizieren",
           "python_runtime": "Python für die Apps vorbereiten",
           "kit": "Ein Wissenschaftskit installieren",
+          "app_updates": "Den Katalog nach neuen Versionen der genutzten Apps und Skills fragen",
           "publications": "Den Katalog fragen, ob die gesendeten Apps und Skills akzeptiert wurden",
           "other": "Etwas anderes"
         }
@@ -4800,6 +4802,9 @@
       "intro": "Diese App darf dann:",
       "listLabel": "Berechtigungen",
       "nothing": "Nichts außer ihren eigenen Werkzeugen: kein Netzwerk, kein Speicher, keine Geheimnisse.",
+      "nothingNew": "Die App verlangt nichts, was du nicht schon akzeptiert hast.",
+      "changes": "Was sich ändert",
+      "renamed": "Der Herausgeber hat dieser App eine neue Kennung gegeben. Deine Daten, Schlüssel und Einstellungen bleiben erhalten.",
       "always": "Deine Werkzeugregeln unter Mein Bragnan <arrow></arrow> Berechtigungen gelten weiterhin, und du kannst sie jederzeit deinstallieren.",
       "install": "Installieren",
       "update": "Aktualisieren",
@@ -10720,6 +10725,7 @@
       "agent_research": "Tiefenrecherche",
       "agent_run": "Anfrage",
       "agent_import_digest": "Lesen eines Imports",
+      "apps_new_versions": "Suche nach neuen Versionen von Apps und Skills",
       "agent_import_run": "Importieren von einem anderen Assistenten",
       "apps_publications_check": "Den Katalog fragen, was er entschieden hat",
       "apps_python_runtime": "Vorbereiten von Python für Apps",

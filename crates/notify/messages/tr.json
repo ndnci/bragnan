@@ -40,6 +40,8 @@
   "rejected_title": "{app} {version} yayınlanmadı",
   "catalog_accepted_body": "Katalog incelemesini geçti: kişiler artık yükleyebilir.",
   "catalog_refused_body": "Katalog inceleyicileri şunu söylüyor: “{reason}” Düzeltin ve tekrar gönderin.",
+  "new_version_title": "{app} {version} yayımlandı",
+  "new_version_body": "Nelerin değiştiğini okumak için açın, ardından güncelleyin. Öncekinden fazlasını yapabilecekse önce size sorulur.",
   "unpublished_title": "{app} {version} kayıttan kaldırıldı",
   "app_request_title": "{name}, {app} uygulamasını istiyor",
   "app_request_body": "Uygulamalar'dan yükleyin: kartında istek gösterilir.",

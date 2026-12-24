@@ -9859,6 +9859,11 @@ export interface components {
             on_instance: boolean;
             /** @description Where the caller's last publication of this app stands: `pending`, `accepted`, `refused`. */
             publication?: string | null;
+            /**
+             * @description The identifier the app has from that version on, when its publisher changed it: once updated, the
+             *     app is there, with its data, its secrets and its settings.
+             */
+            replaced_by?: string | null;
             /** @description The caller asked the administrators for it. */
             requested: boolean;
             /**

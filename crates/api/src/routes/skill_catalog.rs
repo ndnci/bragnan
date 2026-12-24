@@ -199,6 +199,7 @@ pub async fn page(
             bragnan: latest.and_then(|v| v.bragnan.clone()),
             published_at: String::new(),
         },
+        replaces: None,
     };
     Ok(Json(PageDto {
         item: item(&summary, &mine),

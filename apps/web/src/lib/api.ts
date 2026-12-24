@@ -3778,6 +3778,7 @@ export function appFileUrl(checksum: string, path: string) {
 export type AppStore = Schemas["AppStore"];
 export type AppStoreItem = Schemas["AppStoreItem"];
 export type AppStorePage = Schemas["AppStorePage"];
+export type AppStoreVersion = Schemas["AppStoreVersion"];
 export type AppInstallPolicy = Schemas["AppInstallPolicy"];
 export type AppPublication = Schemas["AppPublication"];
 export type AppStoreFilter = "all" | "installed" | "updates";

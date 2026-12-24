@@ -2601,7 +2601,8 @@
       "apps": {
         "request": "Application ou skill demandé",
         "request_settled": "Votre demande d’application ou de skill",
-        "publication_settled": "Décision du catalogue"
+        "publication_settled": "Décision du catalogue",
+        "new_version": "Nouvelle version d’une application ou d’un skill"
       },
       "app": {
         "notification": "Message d’une application"
@@ -4560,6 +4561,7 @@
           "embed": "Indexation de la mémoire de quelqu’un",
           "python_runtime": "Préparation de Python pour les applications",
           "kit": "Installation d’un kit scientifique",
+          "app_updates": "Demander au catalogue s’il existe de nouvelles versions des applications et des skills utilisés",
           "publications": "Demander au catalogue si les applications et les skills qui lui ont été envoyés ont été acceptés",
           "other": "Autre chose"
         }
@@ -4800,6 +4802,9 @@
       "intro": "Cette app pourra :",
       "listLabel": "Permissions",
       "nothing": "Rien d’autre que ses propres outils : pas de réseau, pas de stockage, pas de secrets.",
+      "nothingNew": "Elle ne demande rien de plus que ce que vous avez accepté.",
+      "changes": "Ce qui change",
+      "renamed": "Son éditeur a donné un nouvel identifiant à cette application. Vos données, vos clés et vos paramètres la suivent.",
       "always": "Vos règles d’outils (Mon Bragnan <arrow></arrow> Permissions) s’appliquent toujours, et vous pouvez la désinstaller à tout moment.",
       "install": "Installer",
       "update": "Mettre à jour",
@@ -10720,6 +10725,7 @@
       "agent_research": "Recherche approfondie",
       "agent_run": "Demande",
       "agent_import_digest": "Lecture d'un import",
+      "apps_new_versions": "Recherche de nouvelles versions des applications et des skills",
       "agent_import_run": "Import depuis un autre assistant",
       "apps_publications_check": "Demander au catalogue ce qu’il a décidé",
       "apps_python_runtime": "Préparation de Python pour les applications",

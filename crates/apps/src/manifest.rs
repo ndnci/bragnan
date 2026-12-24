@@ -145,6 +145,11 @@ pub struct Manifest {
     /// A Markdown file of the changes in each version, newest first (schema 2).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub changelog: Option<String>,
+    /// The identifier this app had before (schema 2). Who has the app under that name is proposed
+    /// this one as an update, with its data, its secrets and its settings: only between two
+    /// packages signed by the same publisher.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub replaces: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -280,6 +285,17 @@ fn is_name(s: &str, max: usize) -> bool {
 }
 
 /// `org.example.weather`: 2 to 8 labels of `[a-z0-9-]`, no leading or trailing hyphen.
+/// The part of an identifier the names of its tools carry.
+fn short_name(id: &str) -> String {
+    id.rsplit('.')
+        .next()
+        .unwrap_or_default()
+        .replace('-', "_")
+        .chars()
+        .take(20)
+        .collect()
+}
+
 pub fn valid_id(id: &str) -> bool {
     let labels: Vec<&str> = id.split('.').collect();
     id.len() <= 100
@@ -370,14 +386,7 @@ impl Manifest {
 
     /// `weather` for `org.example.weather`: names the app's tools for agents.
     pub fn short_name(&self) -> String {
-        self.id
-            .rsplit('.')
-            .next()
-            .unwrap_or_default()
-            .replace('-', "_")
-            .chars()
-            .take(20)
-            .collect()
+        short_name(&self.id)
     }
 
     /// The name agents see for one of the app's tools (at most 57 characters).
@@ -552,6 +561,7 @@ impl Manifest {
             ("tools", !self.tools.is_empty()),
             ("migrations", !self.migrations.is_empty()),
             ("permissions", !self.permission_list().is_empty()),
+            ("replaces", self.replaces.is_some()),
         ];
         match set.iter().find(|(_, set)| *set) {
             Some((field, _)) => Err(bad(format!("a skill has no \"{field}\""))),
@@ -568,6 +578,7 @@ impl Manifest {
                 ("categories", !self.categories.is_empty()),
                 ("cover", self.cover.is_some()),
                 ("changelog", self.changelog.is_some()),
+                ("replaces", self.replaces.is_some()),
             ];
             if let Some((field, _)) = v2.iter().find(|(_, set)| *set) {
                 return Err(bad(format!("\"{field}\" needs \"schema\": 2")));
@@ -579,6 +590,17 @@ impl Manifest {
         })?;
         semver::VersionReq::parse(range)
             .map_err(|_| bad(format!("\"bragnan\" {range} is not a version requirement")))?;
+        if let Some(old) = &self.replaces {
+            if !valid_id(old) || *old == self.id {
+                return Err(bad("\"replaces\" is the other identifier this app had before"));
+            }
+            // Permissions and automations name the tools, and the tools carry the last part.
+            if short_name(old) != self.short_name() {
+                return Err(bad(
+                    "\"replaces\": the last part of the identifier stays the same, so that the tools keep their names",
+                ));
+            }
+        }
         if self.categories.len() > MAX_CATEGORIES {
             return Err(bad(format!("at most {MAX_CATEGORIES} categories")));
         }

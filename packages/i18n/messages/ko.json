@@ -2601,7 +2601,8 @@
       "apps": {
         "request": "요청된 앱 또는 스킬",
         "request_settled": "앱 또는 스킬 요청",
-        "publication_settled": "카탈로그 결정"
+        "publication_settled": "카탈로그 결정",
+        "new_version": "앱 또는 스킬의 새 버전"
       },
       "app": {
         "notification": "앱에서 온 메시지"
@@ -4560,6 +4561,7 @@
           "embed": "기억 인덱싱",
           "python_runtime": "앱을 위한 Python 준비",
           "kit": "과학 키트 설치",
+          "app_updates": "사용 중인 앱과 스킬의 새 버전을 카탈로그에 문의",
           "publications": "카탈로그에 전송된 앱과 스킬이 수락되었는지 묻고 있습니다",
           "other": "기타"
         }
@@ -4800,6 +4802,9 @@
       "intro": "이 앱이 할 수 있는 작업:",
       "listLabel": "권한",
       "nothing": "자체 도구 외에는 아무것도 없음: 네트워크, 저장소, 비밀 정보 없음.",
+      "nothingNew": "수락한 것 이상을 요구하지 않습니다.",
+      "changes": "변경 사항",
+      "renamed": "게시자가 이 앱에 새 식별자를 부여했습니다. 데이터, 키, 설정은 그대로 유지됩니다.",
       "always": "내 Bragnan의 도구 규칙 <arrow></arrow> 권한이 계속 적용되며, 언제든지 제거할 수 있습니다.",
       "install": "설치",
       "update": "업데이트",
@@ -10720,6 +10725,7 @@
       "agent_research": "심층 조사",
       "agent_run": "요청",
       "agent_import_digest": "가져오기 읽는 중",
+      "apps_new_versions": "앱과 스킬의 새 버전 확인",
       "agent_import_run": "다른 어시스턴트에서 가져오기",
       "apps_publications_check": "카탈로그에 결정 사항을 묻고 있습니다",
       "apps_python_runtime": "앱용 Python 준비 중",

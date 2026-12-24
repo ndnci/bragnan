@@ -2601,7 +2601,8 @@
       "apps": {
         "request": "App eller färdighet efterfrågad",
         "request_settled": "Din begäran om en app eller en färdighet",
-        "publication_settled": "Beslut från katalogen"
+        "publication_settled": "Beslut från katalogen",
+        "new_version": "Ny version av en app eller en färdighet"
       },
       "app": {
         "notification": "Meddelande från en app"
@@ -4560,6 +4561,7 @@
           "embed": "Indexering av någons minne",
           "python_runtime": "Förberedelse av Python för apparna",
           "kit": "Installation av ett vetenskapskit",
+          "app_updates": "Frågar katalogen efter nya versioner av apparna och färdigheterna som folk använder",
           "publications": "Frågar katalogen om apparna och färdigheterna som skickades till den accepterades",
           "other": "Något annat"
         }
@@ -4800,6 +4802,9 @@
       "intro": "Denna app kommer att kunna:",
       "listLabel": "Behörigheter",
       "nothing": "Inget utöver sina egna verktyg: inget nätverk, ingen lagring, inga hemligheter.",
+      "nothingNew": "Den ber inte om mer än vad du har accepterat.",
+      "changes": "Vad som ändras",
+      "renamed": "Dess utgivare gav denna app en ny identifierare. Dina data, dina nycklar och dina inställningar följer med.",
       "always": "Dina verktygsregler i Min Bragnan <arrow></arrow> Behörigheter gäller fortfarande, och du kan avinstallera den när som helst.",
       "install": "Installera",
       "update": "Uppdatera",
@@ -10720,6 +10725,7 @@
       "agent_research": "Djup forskning",
       "agent_run": "Begäran",
       "agent_import_digest": "Läser en import",
+      "apps_new_versions": "Letar efter nya versioner av appar och färdigheter",
       "agent_import_run": "Importerar från en annan assistent",
       "apps_publications_check": "Frågar katalogen vad den beslutade",
       "apps_python_runtime": "Förbereder Python för appar",

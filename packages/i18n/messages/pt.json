@@ -2601,7 +2601,8 @@
       "apps": {
         "request": "Aplicação ou competência solicitada",
         "request_settled": "A sua solicitação de uma aplicação ou competência",
-        "publication_settled": "Decisão do catálogo"
+        "publication_settled": "Decisão do catálogo",
+        "new_version": "Nova versão de uma aplicação ou competência"
       },
       "app": {
         "notification": "Mensagem de uma aplicação"
@@ -4560,6 +4561,7 @@
           "embed": "A indexar a memória de alguém",
           "python_runtime": "A preparar o Python para as aplicações",
           "kit": "A instalar um kit de ciência",
+          "app_updates": "Perguntar ao catálogo por novas versões das aplicações e competências em uso",
           "publications": "Perguntando ao catálogo se as aplicações e competências enviadas foram aceites",
           "other": "Outra coisa"
         }
@@ -4800,6 +4802,9 @@
       "intro": "Este app poderá:",
       "listLabel": "Permissões",
       "nothing": "Nada além das suas próprias ferramentas: sem rede, sem armazenamento, sem segredos.",
+      "nothingNew": "Não pede nada além do que aceitou.",
+      "changes": "O que muda",
+      "renamed": "O editor deu a esta aplicação um novo identificador. Os seus dados, as suas chaves e as suas definições seguem com ela.",
       "always": "As suas regras de ferramentas em O meu Bragnan <arrow></arrow> Permissões ainda se aplicam, e pode desinstalá-lo a qualquer momento.",
       "install": "Instalar",
       "update": "Atualizar",
@@ -10720,6 +10725,7 @@
       "agent_research": "Pesquisa aprofundada",
       "agent_run": "Solicitação",
       "agent_import_digest": "A ler uma importação",
+      "apps_new_versions": "Procura de novas versões de aplicações e competências",
       "agent_import_run": "Importação de outro assistente",
       "apps_publications_check": "Perguntando ao catálogo o que ele decidiu",
       "apps_python_runtime": "A preparar Python para aplicações",

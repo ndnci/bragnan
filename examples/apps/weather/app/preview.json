@@ -1,0 +1,13 @@
+{
+  "screens": [
+    {
+      "name": "weekend",
+      "height": 520,
+      "answer": {
+        "question": "What is the weather in Saint-Malo this weekend?",
+        "tool": "forecast",
+        "text": "Take a jacket for Sunday: rain is likely in the afternoon.\n\n| Day | Sky | Temperature | Rain |\n|---|---|---|---|\n| Saturday | Partly cloudy | 9 to 17 °C | 10% |\n| Sunday | Rain | 8 to 15 °C | 80% |\n| Monday | Clear | 10 to 19 °C | 5% |"
+      }
+    }
+  ]
+}

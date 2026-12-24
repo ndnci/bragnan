@@ -4158,7 +4158,7 @@ test("apps: add a package, review its permissions, install it and use its interf
   );
   await review.getByRole("button", { name: "Install", exact: true }).click();
   await expect(review).toHaveCount(0);
-  await expect(page.getByText("Habits 1.0.0 is installed.")).toBeVisible();
+  await expect(page.getByText("Habits 1.1.0 is installed.")).toBeVisible();
 
   // The interface runs sandboxed and reaches its tools only through the bridge.
   await about.getByRole("button", { name: "Open" }).click();
@@ -4200,7 +4200,7 @@ test("apps: add a package, review its permissions, install it and use its interf
 
 test("apps catalog: an update from the catalog, its notes, and who may install", async () => {
   test.skip(!process.env.REGISTRY_PACKAGE, "example apps were not built (no wasm32 toolchain)");
-  // The local test catalog (scripts/e2e.sh) has Habits 1.1.0: the installed 1.0.0 offers it.
+  // The local test catalog (scripts/e2e.sh) has Habits 1.2.0: the installed 1.1.0 offers it.
   await openMenuItem("Apps");
   const dialog = page.getByRole("dialog");
   await dialog
@@ -4208,16 +4208,16 @@ test("apps catalog: an update from the catalog, its notes, and who may install",
     .filter({ hasText: /^Updates$/ })
     .click();
   const cards = dialog.getByRole("list", { name: "Apps" });
-  await expect(cards.getByText("Update 1.1.0")).toBeVisible();
+  await expect(cards.getByText("Update 1.2.0")).toBeVisible();
   await cards.getByRole("button", { name: "About Habits" }).click();
   const about = page.getByRole("dialog", { name: "Habits", exact: true });
   await about.getByRole("tab", { name: "Versions" }).click();
-  await expect(about.getByRole("list", { name: "Versions", exact: true })).toContainText("1.1.0");
+  await expect(about.getByRole("list", { name: "Versions", exact: true })).toContainText("1.2.0");
   await about.getByRole("button", { name: "Update · Habits" }).click();
-  const review = page.getByRole("dialog", { name: "Update Habits to 1.1.0" });
+  const review = page.getByRole("dialog", { name: "Update Habits to 1.2.0" });
   await review.getByRole("button", { name: "Update", exact: true }).click();
   await expect(review).toHaveCount(0);
-  await expect(page.getByText("Habits is now at version 1.1.0.")).toBeVisible();
+  await expect(page.getByText("Habits is now at version 1.2.0.")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(dialog.getByText("Your apps are up to date.")).toBeVisible();
   await dialog.locator("label").filter({ hasText: /^All$/ }).click();

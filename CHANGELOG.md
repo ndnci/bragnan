@@ -50,6 +50,12 @@ its Conventional Commits.
 - No site learns that you look at its picture: your instance fetches it, checks that it is one, and makes it again without what
   it could hide.
 - The phone app shows the pictures of cards on Android again: it asked for them without its access.
+### Apps and skills
+- **You are told when an app or a skill you use has a new version**, once for each version, if you can take it.
+- **The window of an update says what changes**: the notes of every version it goes through, and only what the app may do in addition.
+- **An app can change its identifier.** You see it as an update: your data, your keys and your settings follow. The example apps
+  go from `org.bragnan.examples.*` to `com.bragnan.examples.*` this way.
+- An app without a screen has pictures too: an answer that uses it.
 
 ### Topics
 - **Bragnan learns from the topics you choose.** Move a request to another topic, or leave it where it is when another one is

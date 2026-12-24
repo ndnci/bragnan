@@ -256,7 +256,7 @@ async fn drafts_are_private_installed_by_their_author_and_published_only_on_requ
     assert_eq!(s, StatusCode::NOT_FOUND);
     let (s, v) = json_call(&i.app, get(&format!("/api/v1/apps/drafts/{id}"), &i.bob)).await;
     assert_eq!(s, StatusCode::OK, "{v}");
-    assert_eq!(v["app_id"], "org.bragnan.examples.habits");
+    assert_eq!(v["app_id"], "com.bragnan.examples.habits");
     assert_eq!(v["built"], false);
     assert!(
         v["contents"]
@@ -306,10 +306,10 @@ async fn drafts_are_private_installed_by_their_author_and_published_only_on_requ
     assert_eq!(s, StatusCode::CONFLICT);
     let (s, v) = json_call(&i.app, install(&i.bob, &permissions)).await;
     assert_eq!(s, StatusCode::NO_CONTENT, "{v}");
-    let mine = app_of(&i, &i.bob, "org.bragnan.examples.habits").await.unwrap();
-    assert_eq!(mine["installed"]["version"], "1.0.0-draft.1");
+    let mine = app_of(&i, &i.bob, "com.bragnan.examples.habits").await.unwrap();
+    assert_eq!(mine["installed"]["version"], "1.1.0-draft.1");
     assert_eq!(mine["latest"]["source"], "draft");
-    assert!(app_of(&i, &i.ada, "org.bragnan.examples.habits").await.is_none());
+    assert!(app_of(&i, &i.ada, "com.bragnan.examples.habits").await.is_none());
     // Its files are Bob's alone too.
     let checksum = mine["installed"]["checksum"].as_str().unwrap().to_owned();
     let page = format!("/api/v1/apps/files/{checksum}/ui/index.html");
@@ -331,8 +331,8 @@ async fn drafts_are_private_installed_by_their_author_and_published_only_on_requ
     built(&i.db, bob_scope, &d2).await;
     let (s, _) = json_call(&i.app, install(&i.bob, &permissions)).await;
     assert_eq!(s, StatusCode::NO_CONTENT);
-    let mine = app_of(&i, &i.bob, "org.bragnan.examples.habits").await.unwrap();
-    assert_eq!(mine["installed"]["version"], "1.0.0-draft.2");
+    let mine = app_of(&i, &i.bob, "com.bragnan.examples.habits").await.unwrap();
+    assert_eq!(mine["installed"]["version"], "1.1.0-draft.2");
     let kept: i64 = sqlx::query_scalar("SELECT count(*) FROM app_packages WHERE source = 'draft'")
         .fetch_one(i.db.system())
         .await
@@ -375,7 +375,7 @@ async fn drafts_are_private_installed_by_their_author_and_published_only_on_requ
     let (s, v) = json_call(&i.app, submit(true)).await;
     assert_eq!(s, StatusCode::CREATED, "{v}");
     assert_eq!(v["status"], "pending", "{v}");
-    assert_eq!(v["version"], "1.0.0");
+    assert_eq!(v["version"], "1.1.0");
     let (_, list) = json_call(&i.app, get("/api/v1/apps/drafts", &i.bob)).await;
     let key = list["publisher_key"].as_str().unwrap().to_owned();
     assert_eq!(v["signer"], key.as_str());
@@ -388,7 +388,7 @@ async fn drafts_are_private_installed_by_their_author_and_published_only_on_requ
         h[header::CONTENT_DISPOSITION]
             .to_str()
             .unwrap()
-            .contains("org.bragnan.examples.habits-1.0.0.bragnan")
+            .contains("com.bragnan.examples.habits-1.1.0.bragnan")
     );
     let pkg = bragnan_apps::package::read(&bytes).unwrap();
     assert_eq!(pkg.signer.as_deref(), Some(key.as_str()));
@@ -419,5 +419,5 @@ async fn drafts_are_private_installed_by_their_author_and_published_only_on_requ
     )
     .await;
     assert_eq!(s, StatusCode::NO_CONTENT);
-    assert!(app_of(&i, &i.bob, "org.bragnan.examples.habits").await.is_some());
+    assert!(app_of(&i, &i.bob, "com.bragnan.examples.habits").await.is_some());
 }
