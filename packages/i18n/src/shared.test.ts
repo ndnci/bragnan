@@ -23,6 +23,7 @@ interface Web {
   options: Texts;
   modelChoice: Texts;
   voice: Texts & { modes: Texts };
+  computers: Texts & { state: Texts };
   presence: { greeting: string; state: Record<string, string>; speech: { approvals: string } };
   hologram: { label: string };
   demo: Texts;
@@ -101,6 +102,13 @@ function shared() {
           voice: {
             ...only(web.voice, "conversation conversationHint conversationNeeds provider"),
             ...only(web.voice.modes, "localHint providerHint providerMissing"),
+          },
+          computers: {
+            ...only(
+              web.computers,
+              "title unnamed nothingAllowed allows chosenThere disconnect disconnectAsk",
+            ),
+            state: only(web.computers.state, "there paused away"),
           },
           imports: {
             ...only(

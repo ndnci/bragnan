@@ -17,6 +17,7 @@ path = "src/main.rs"
 
 [dependencies]
 bragnan-core.workspace = true
+bragnan-computer = { workspace = true, features = ["here"] }
 bragnan-paired.workspace = true
 bragnan-views.workspace = true
 anyhow.workspace = true

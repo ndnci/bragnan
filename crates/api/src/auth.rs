@@ -33,6 +33,7 @@ const TOKEN_FORBIDDEN: &[&str] = &[
     "/me/invitations",
     "/vault",
     "/apis",
+    "/computers",
     "/mcp/servers",
     "/oauth",
     "/mail/accounts/oauth",
@@ -116,6 +117,25 @@ async fn signed_in(parts: &Parts, state: &AppState) -> Result<AuthContext, ApiEr
     match bragnan_identity::session::authenticate(&state.db, &session).await? {
         Some(ctx) => Ok(ctx),
         None => Err(Error::unauthenticated().into()),
+    }
+}
+
+/// A computer that follows orders (ADR-0144), on its own routes: they know nobody else, and no other route
+/// knows it.
+pub struct AsComputer(pub AuthContext);
+
+impl FromRequestParts<AppState> for AsComputer {
+    type Rejection = ApiError;
+
+    async fn from_request_parts(parts: &mut Parts, state: &AppState) -> Result<Self, Self::Rejection> {
+        let bearer = parts
+            .headers
+            .get(header::AUTHORIZATION)
+            .and_then(|v| v.to_str().ok())
+            .and_then(|v| v.strip_prefix("Bearer "))
+            .ok_or_else(Error::unauthenticated)?;
+        let found = bragnan_identity::session::authenticate_computer(&state.db, bearer.trim()).await?;
+        Ok(AsComputer(found.ok_or_else(Error::unauthenticated)?))
     }
 }
 

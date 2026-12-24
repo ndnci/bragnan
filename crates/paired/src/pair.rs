@@ -144,6 +144,15 @@ pub struct Discovery {
     pub fingerprint: String,
 }
 
+impl Discovery {
+    /// The raw Ed25519 key that proved it.
+    pub fn key(&self) -> Result<Vec<u8>> {
+        URL_SAFE_NO_PAD
+            .decode(&self.public_key)
+            .context("the server's answer cannot be read")
+    }
+}
+
 /// The document, once it is proven to come from the holder of the key it names, which must be `pinned`
 /// when that is known.
 pub fn verify(signed: &Value, pinned: Option<&str>) -> Result<Discovery> {
@@ -263,6 +272,8 @@ pub async fn redeem(
         url: url.to_owned(),
         instance_id: who.instance_id.clone(),
         fingerprint: who.fingerprint.clone(),
+        // An instance of before does not say it.
+        id: part("id").ok(),
         token: part("token")?,
         expires_at: part("expires_at")?,
         refresh_token: part("refresh_token")?,

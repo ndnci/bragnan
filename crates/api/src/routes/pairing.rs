@@ -49,7 +49,7 @@ pub async fn discovery(State(state): State<AppState>) -> ApiResult<impl IntoResp
 #[schema(as = DevicePairing)]
 pub struct PairingDto {
     pub id: Uuid,
-    /// `mobile`, `extension`, `cli` or `desktop`.
+    /// `mobile`, `extension`, `cli`, `desktop` or `computer`.
     pub kind: String,
     pub label: Option<String>,
     #[schema(value_type = String, format = DateTime)]
@@ -78,7 +78,7 @@ impl From<pairing::Pairing> for PairingDto {
 #[derive(Deserialize, ToSchema)]
 #[schema(as = CreatePairing)]
 pub struct CreateRequest {
-    /// `mobile`, `extension`, `cli` or `desktop`.
+    /// `mobile`, `extension`, `cli`, `desktop` or `computer`.
     pub kind: String,
     /// Shown in the device list until the device names itself.
     #[serde(default)]
@@ -115,6 +115,11 @@ pub async fn create(
         "extension" => SessionKind::Extension,
         "cli" => SessionKind::Cli,
         "desktop" => SessionKind::Desktop,
+        // What a role lets connect, whichever way it is connected.
+        "computer" => {
+            ctx.require(bragnan_core::access::Capability::Connect)?;
+            SessionKind::Computer
+        }
         _ => return Err(Error::field("kind", "invalid").into()),
     };
     let id = pairing::identity(&state.db, &state.envelope).await?;
@@ -196,7 +201,9 @@ pub struct RedeemRequest {
 #[derive(Serialize, ToSchema)]
 #[schema(as = PairedDevice)]
 pub struct RedeemDto {
-    /// `mobile`, `extension`, `cli` or `desktop`.
+    /// The session of this device: what the instance calls it.
+    pub id: Uuid,
+    /// `mobile`, `extension`, `cli`, `desktop` or `computer`.
     pub kind: String,
     /// Access token (15 minutes).
     pub token: String,
@@ -231,6 +238,7 @@ pub async fn redeem(
     )
     .await?;
     Ok(Json(RedeemDto {
+        id: s.id,
         kind: kind.as_str().into(),
         token: s.token.expose().clone(),
         expires_at: rfc3339(s.expires_at),

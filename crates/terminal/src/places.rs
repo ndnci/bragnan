@@ -92,6 +92,8 @@ pub const PLACES: &[(&str, Way)] = &[
         Screen("a passkey and the codes of a second factor are made with a browser"),
     ),
     ("/account/sessions", Api("GET /auth/sessions")),
+    ("/account/computers", Command("computer list")),
+    ("/account/computers/{id}", Api("GET /computers/{id}/orders")),
     ("/account/people", Api("GET /invitations")),
     (
         "/account/support",

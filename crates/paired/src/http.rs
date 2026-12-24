@@ -121,18 +121,37 @@ impl Client {
             .bearer_auth(&self.session.token))
     }
 
-    async fn send(&mut self, method: Method, path: &str, body: Option<&Value>) -> Result<Response> {
-        let mut request = self.request(method, path).await?;
-        if let Some(body) = body {
-            request = request.json(body);
+    /// Another part of this program renewed the tokens just before: what was refused is asked once more.
+    fn renewed(&mut self) -> bool {
+        match self.store.load() {
+            Ok(session) if session.token != self.session.token => {
+                self.session = session;
+                self.gone = false;
+                true
+            }
+            _ => false,
         }
-        let answer = request
-            .timeout(Duration::from_secs(120))
-            .send()
-            .await
-            .with_context(|| format!("{} does not answer", self.session.url))?;
-        self.gone = answer.status() == StatusCode::UNAUTHORIZED;
-        self.checked(answer).await
+    }
+
+    /// What the instance answered. After an error, [`Client::gone`] says whether it closed the session.
+    pub async fn send(&mut self, method: Method, path: &str, body: Option<&Value>) -> Result<Response> {
+        let mut again = true;
+        loop {
+            let mut request = self.request(method.clone(), path).await?;
+            if let Some(body) = body {
+                request = request.json(body);
+            }
+            let answer = request
+                .timeout(Duration::from_secs(120))
+                .send()
+                .await
+                .with_context(|| format!("{} does not answer", self.session.url))?;
+            self.gone = answer.status() == StatusCode::UNAUTHORIZED;
+            if self.gone && std::mem::take(&mut again) && self.renewed() {
+                continue;
+            }
+            return self.checked(answer).await;
+        }
     }
 
     /// The answer as JSON; null when there is none.
@@ -150,6 +169,14 @@ impl Client {
 
     pub async fn post(&mut self, path: &str, body: &Value) -> Result<Value> {
         self.call(Method::POST, path, Some(body)).await
+    }
+
+    pub async fn put(&mut self, path: &str, body: &Value) -> Result<Value> {
+        self.call(Method::PUT, path, Some(body)).await
+    }
+
+    pub async fn delete(&mut self, path: &str) -> Result<Value> {
+        self.call(Method::DELETE, path, None).await
     }
 
     /// What the instance answered, or why it refused.
@@ -173,6 +200,10 @@ impl Client {
             }
             match request.header("accept", "text/event-stream").send().await {
                 Ok(answer) if answer.status().is_client_error() => {
+                    self.gone = answer.status() == StatusCode::UNAUTHORIZED;
+                    if self.gone && self.renewed() {
+                        continue;
+                    }
                     self.checked(answer).await?;
                 }
                 Ok(answer) if answer.status().is_success() => {

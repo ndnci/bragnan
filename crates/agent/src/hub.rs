@@ -18,6 +18,8 @@ pub enum HubMessage {
     Event { run_id: Uuid, seq: i64 },
     /// Ephemeral streamed data (not persisted).
     Delta { run_id: Uuid, data: Value },
+    /// Something waits for a computer, or ended, or it was disconnected (ADR-0144).
+    Computer(Uuid),
     /// The listener reconnected: subscribers should re-read from their cursor (notifications may
     /// have been missed while disconnected).
     Resync,
@@ -27,7 +29,7 @@ impl HubMessage {
     pub fn run_id(&self) -> Option<Uuid> {
         match self {
             HubMessage::Event { run_id, .. } | HubMessage::Delta { run_id, .. } => Some(*run_id),
-            HubMessage::Resync => None,
+            HubMessage::Computer(_) | HubMessage::Resync => None,
         }
     }
 }
@@ -54,6 +56,7 @@ fn parse(channel: &str, payload: &str) -> Option<HubMessage> {
                 data: v.get("data")?.clone(),
             })
         }
+        crate::computers::CHANNEL => Some(HubMessage::Computer(payload.parse().ok()?)),
         _ => None,
     }
 }
@@ -93,7 +96,7 @@ async fn listen(
     shutdown: &CancellationToken,
 ) -> Result<(), sqlx::Error> {
     let mut listener = PgListener::connect_with(pool).await?;
-    listener.listen_all([EVENTS_CHANNEL, DELTAS_CHANNEL]).await?;
+    listener.listen_all([EVENTS_CHANNEL, DELTAS_CHANNEL, crate::computers::CHANNEL]).await?;
     let _ = tx.send(HubMessage::Resync);
     loop {
         tokio::select! {
@@ -127,6 +130,10 @@ mod tests {
             }
             other => panic!("{other:?}"),
         }
+        assert!(matches!(
+            parse(crate::computers::CHANNEL, &id.to_string()),
+            Some(HubMessage::Computer(computer)) if computer == id
+        ));
         assert!(parse(EVENTS_CHANNEL, "garbage").is_none());
         assert!(parse("other", "x").is_none());
     }

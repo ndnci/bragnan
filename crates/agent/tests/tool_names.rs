@@ -66,6 +66,13 @@ fn every_tool() -> Registry {
             }),
         })
         .with_drives(drives, stores.clone())
+        .with_computers(&bragnan_agent::tools::computer::ComputerAccess {
+            stores: stores.clone(),
+            limits: bragnan_files::Limits {
+                default_quota: None,
+                scanning: false,
+            },
+        })
         .with_mail(Default::default())
         .with_calendar(Default::default())
         .with_apis(Arc::default())

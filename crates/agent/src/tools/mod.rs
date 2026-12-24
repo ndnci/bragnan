@@ -22,6 +22,7 @@ pub mod browser;
 pub mod builtin;
 pub mod calendar;
 pub mod code;
+pub mod computer;
 pub mod credentials;
 pub mod documents;
 pub mod drives;
@@ -799,6 +800,16 @@ impl Registry {
         for t in media::all(access) {
             if let Err(e) = self.register(t) {
                 tracing::error!(error = %e, "creating tool rejected");
+            }
+        }
+        self
+    }
+
+    /// Adds the tools that reach the person's own computers (ADR-0144).
+    pub fn with_computers(mut self, access: &computer::ComputerAccess) -> Self {
+        for t in computer::all(access) {
+            if let Err(e) = self.register(t) {
+                tracing::error!(error = %e, "computer tool rejected");
             }
         }
         self

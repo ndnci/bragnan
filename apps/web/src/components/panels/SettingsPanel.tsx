@@ -51,6 +51,7 @@ import { AddressesAdmin } from "./AddressesAdmin";
 import { DomainsSettings } from "./DomainsSettings";
 import { MyAddresses } from "./MyAddresses";
 import { ChatsSettings } from "./ChatsSettings";
+import { ComputersSettings } from "./ComputersSettings";
 import { ConnectionsSettings } from "./ConnectionsSettings";
 import { DrivesSettings } from "./DrivesSettings";
 import { ImportSettings } from "./ImportSettings";
@@ -96,6 +97,7 @@ export const sections: Record<string, React.ComponentType> = {
   sessions: Sessions,
   notifications: NotificationsSettings,
   chats: ChatsSettings,
+  computers: ComputersSettings,
   connections: ConnectionsSettings,
   apis: ApisSettings,
   workshop: WorkshopSettings,

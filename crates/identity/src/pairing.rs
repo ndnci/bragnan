@@ -394,6 +394,7 @@ pub async fn redeem(
         "mobile" => SessionKind::Mobile,
         "extension" => SessionKind::Extension,
         "desktop" => SessionKind::Desktop,
+        "computer" => SessionKind::Computer,
         _ => SessionKind::Cli,
     };
     let name = device_name

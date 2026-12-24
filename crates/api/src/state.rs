@@ -203,6 +203,13 @@ impl Configured {
                     files.clone(),
                 ))
                 .with_drives(drives.clone(), files.clone())
+                .with_computers(&bragnan_agent::tools::computer::ComputerAccess {
+                    stores: files.clone(),
+                    limits: bragnan_files::Limits {
+                        default_quota: cfg.files.default_quota_bytes,
+                        scanning: cfg.files.clamav_addr.is_some(),
+                    },
+                })
                 .with_mail(bragnan_mail::Settings {
                     private_hosts: cfg.mail_private_hosts.clone(),
                     oauth: oauth.clone(),

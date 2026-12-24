@@ -1,6 +1,6 @@
 # Threat model
 
-Version 20 · 2026-12-10. Update this page whenever a change adds an entry point, a trust boundary
+Version 21 · 2026-12-24. Update this page whenever a change adds an entry point, a trust boundary
 or a mitigation, and bump the version.
 
 This page says what Bragnan protects, from whom, how, and what is left. It describes the code as
@@ -64,6 +64,8 @@ zero-knowledge.
 11. **Core → local models service.** When an administrator installed it, the API and the worker send
     LocalAI what people ask its models, with a token. It sits on the internal network and has a way
     out, to download models and their engines (ADR-0087).
+10. **Instance → a person's computer.** A computer somebody connects opens a stream to the instance and follows
+    signed orders, inside what was chosen on that computer (ADR-0144).
 
 ## Threats and mitigations
 
@@ -654,6 +656,33 @@ reach everyone, and a person who could write to a kit could change what the othe
 
 **Residual:** the packages of a kit are as trustworthy as conda-forge and Bioconda at the time of the
 release; a package compromised there before the release would be in the kit for everyone who installs it.
+
+### A person's computer turned against them
+
+A page, an email or a file tells the assistant to read, change or run something on the person's computer; or somebody
+takes the instance and gives orders to the computers connected to it.
+
+- What is allowed (folders, programs, who asks) is chosen on the computer, kept there, and checked there at each order
+  (`crates/computer/src/rights.rs`). Nothing the instance sends widens it. Everything is off at first.
+- An order is signed by the key of the instance that the computer pinned when it was paired, is for that computer only,
+  ends after a short time, and has a number above the last one, kept on disk before anything is done
+  (`crates/computer/src/order.rs`): a proxy, a copy or a replay do nothing.
+- The tools ask in every mode of autonomy, free included. A folder or a program allowed "not each time" asks again for
+  every change once the request has read outside content.
+- What comes from a computer is outside content, with a limit of size.
+- Paths are resolved with their links and opened inside the allowed folder; `..`, a link, or a link changed between the
+  check and the opening do not leave it. Files that hold keys or passwords, or that start programs by themselves, stay
+  out of reach. Deleting uses the bin of the system.
+- Programs start without a shell, from a list of whole paths, never as an administrator, with a cleaned environment, a
+  limit of time and of output. Stopping ends every process they started. Bragnan's own program cannot be allowed.
+- A computer's session is of its own kind: every route but those of the computer refuses it, so its theft gives nothing
+  of the person. Ending it closes the stream at once.
+- The computer keeps a journal whose lines are chained, and does nothing it could not write there.
+
+**What is left.** An instance that is broken into can use what was allowed "not each time", and can write what it wants in
+the question it shows. A program that runs whatever it is given, once allowed, can do all that the person can: the
+computer says so before it is allowed. A program of the person's own account on that computer can change the file of the
+rights, as it can change everything else of theirs.
 
 ### Stolen platform token
 

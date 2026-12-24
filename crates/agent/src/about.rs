@@ -99,10 +99,12 @@ pub enum Account {
     Api,
     Github,
     CardIssuer,
+    /// The person's own computer (ADR-0144).
+    Computer,
 }
 
 impl Account {
-    pub const ALL: [Self; 7] = [
+    pub const ALL: [Self; 8] = [
         Self::Email,
         Self::Calendar,
         Self::Drive,
@@ -110,6 +112,7 @@ impl Account {
         Self::Api,
         Self::Github,
         Self::CardIssuer,
+        Self::Computer,
     ];
 }
 
@@ -124,6 +127,7 @@ pub struct Accounts {
     api: bool,
     github: bool,
     card_issuer: bool,
+    computer: bool,
 }
 
 impl Accounts {
@@ -136,7 +140,9 @@ impl Accounts {
                     EXISTS (SELECT 1 FROM mcp_servers) AS mcp,
                     EXISTS (SELECT 1 FROM api_connections) AS api,
                     EXISTS (SELECT 1 FROM github_accounts) AS github,
-                    EXISTS (SELECT 1 FROM card_issuers) AS card_issuer",
+                    EXISTS (SELECT 1 FROM card_issuers) AS card_issuer,
+                    EXISTS (SELECT 1 FROM computers c JOIN sessions s ON s.id = c.id
+                             WHERE s.revoked_at IS NULL AND s.expires_at > now()) AS computer",
         )
         .fetch_one(&mut **tx)
         .await
@@ -152,6 +158,7 @@ impl Accounts {
             Account::Api => self.api,
             Account::Github => self.github,
             Account::CardIssuer => self.card_issuer,
+            Account::Computer => self.computer,
         }
     }
 }
@@ -241,9 +248,10 @@ pub const THINGS: &[Thing] = &[
     thing("API connections", "/account/apis", "Any REST or GraphQL service with its key in the vault: Notion, Linear, Stripe and others.").needs(Needs::Account(Account::Api)).role(Capability::Connect),
     thing("MCP servers", "/account/mcp", "Tools of other programs through the Model Context Protocol.").needs(Needs::Account(Account::Mcp)).role(Capability::Connect),
     thing("Chat apps", "/account/chats", "Talk to Bragnan from Telegram, WhatsApp, Discord, Slack, Signal, Matrix, Teams, SMS and others, and get notifications there.").needs(Needs::ChatApp),
+    thing("My computers", "/account/computers", "Files and programs of the person's own computer, through the desktop app or `bragnan computer`. What is allowed, and when it asks, is chosen on that computer only: folders to read or change, programs to run. The screen says what each one allows and what was done there, and disconnects it.").needs(Needs::Account(Account::Computer)).role(Capability::Connect),
     // Other ways in.
     thing("Phone app and browser extension", "/account/sessions", "Paired with a code: the phone for messages, files and approvals, the extension for the page being read."),
-    thing("Desktop app", "/account/sessions", "Bragnan in a window of its own on Linux, Windows and macOS: an icon by the clock, the notifications of the computer, a shortcut from any program. It is installed from the guide (Bragnan on your computer), then given the address of this Bragnan. It gives no access to the computer's files."),
+    thing("Desktop app", "/account/sessions", "Bragnan in a window of its own on Linux, Windows and macOS: an icon by the clock, the notifications of the computer, a shortcut from any program. It is installed from the guide (Bragnan on your computer), then given the address of this Bragnan. Its window gives no access to the computer; what the person allows there, folder by folder, is another thing: My computers."),
     thing("Voice", "/account/voice", "Speak instead of typing, answers read aloud, a hands-free conversation. The voice service runs on this server.").needs(Needs::Feature(Feature::Voice)),
     thing("Terminal", "/account/sessions", "`bragnan` on the person's own computer (Linux, macOS), paired with a code: talk, `bragnan ask` with what a pipe gives, approvals, files (`bragnan files edit` opens their editor), tasks, memory, their settings and, for administrators, those of the instance (`bragnan admin set`). `bragnan places` says what does the same as each screen, `bragnan api` reaches all the rest. Guide: Bragnan in a terminal."),
     thing("API and server commands", "/account/security", "API tokens let a program use Bragnan as the person; another `bragnan`, inside the server's container, administers the server."),
@@ -699,6 +707,7 @@ mod tests {
                 api: true,
                 github: true,
                 card_issuer: true,
+                computer: true,
             },
             has: all,
             tools: &[],
