@@ -1054,17 +1054,18 @@ pub async fn reconcile(pool: &PgPool, now: OffsetDateTime) -> Result<u64, Error>
         .map_err(db_err)?;
         if status == "succeeded" {
             // What the assistant answered is a message of the automation's subject (ADR-0068).
-            let answer: Option<(String, String)> = sqlx::query_as(
-                "SELECT m.content, u.locale FROM messages m JOIN automation_runs ar ON ar.run_id = m.run_id
+            let answer: Option<(Uuid, String, String)> = sqlx::query_as(
+                "SELECT ar.run_id, m.content, u.locale FROM messages m JOIN automation_runs ar ON ar.run_id = m.run_id
                  JOIN users u ON u.id = m.user_id WHERE ar.id = $1 AND m.role = 'agent' ORDER BY m.created_at DESC LIMIT 1",
             )
             .bind(id)
             .fetch_optional(pool)
             .await
             .map_err(db_err)?;
-            if let Some((answer, locale)) = answer.filter(|(a, _)| !a.trim().is_empty()) {
+            if let Some((run, answer, locale)) = answer.filter(|(_, a, _)| !a.trim().is_empty()) {
                 // It is read in a notification, an email or a chat: its views are written as text.
                 let words = &bragnan_notify::text::texts(&locale).views;
+                let answer = bragnan_notify::readings::with_last_reading(pool, run, &answer).await?;
                 let answer = bragnan_views::plain(&answer, words, &locale, Shows::default()).markdown;
                 bragnan_notify::notify_system(
                     pool,

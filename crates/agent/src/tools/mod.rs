@@ -15,6 +15,7 @@ pub mod addresses;
 pub mod apis;
 pub mod app_catalog;
 pub mod app_drafts;
+pub mod app_pages;
 pub mod apps;
 pub mod automation_scripts;
 pub mod automations;
@@ -427,6 +428,8 @@ pub struct Registry {
     filing: Filing,
     /// What the instance has besides the sandbox (ADR-0111).
     setup: crate::feature_requests::Setup,
+    /// The addresses on private networks allowed for the APIs people connect (ADR-0089).
+    apis_private: Arc<Vec<String>>,
 }
 
 impl Registry {
@@ -581,12 +584,21 @@ impl Registry {
     /// Adds the tools for the web APIs people connect (ADR-0089). `private`: the addresses on
     /// private networks an administrator allowed.
     pub fn with_apis(mut self, private: Arc<Vec<String>>) -> Self {
+        self.apis_private = private.clone();
         for t in apis::all(private, self.tunnels.clone()) {
             if let Err(e) = self.register(t) {
                 tracing::error!(error = %e, "API tool rejected");
             }
         }
         self
+    }
+
+    pub(crate) fn apis_private(&self) -> &[String] {
+        &self.apis_private
+    }
+
+    pub(crate) fn tunnels(&self) -> Option<&bragnan_ways_out::Tunnels> {
+        self.tunnels.as_ref()
     }
 
     /// Adds the GitHub tools (ADR-0078). They work once an administrator set up the GitHub App and

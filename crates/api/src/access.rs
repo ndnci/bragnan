@@ -116,6 +116,13 @@ const LINES: &[(On, &str, Needs)] = &[
     (All, "/runs/{id}/conclude", Nothing),
     (All, "/runs/{id}/limits", One(C::Ask)),
     (All, "/runs/{id}/seen", Nothing),
+    // What the assistant may read or change through an API is decided there, for what its answers do too.
+    (All, "/runs/{id}/live", Nothing),
+    (All, "/runs/{id}/press", One(C::Write)),
+    (All, "/runs/{id}/app", Nothing),
+    (All, "/apps/{app_id}/live", Nothing),
+    (All, "/apps/{app_id}/press", One(C::Write)),
+    (Write, "/apps/{app_id}/connections/{name}", One(C::Connect)),
     (All, "/runs/board/{card}", Nothing),
     (All, "/private-requests", Nothing),
     // ── Reading, whatever the method ──

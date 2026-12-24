@@ -1547,6 +1547,9 @@
       "wireguard_endpoint": "此文件未说明连接位置（其“Endpoint”）。",
       "way_out": "为 API 选择的出口没有让任何流量通过。请在“上网出口”中检查或关闭它。",
       "again": "请重新输入：没有您的操作，Bragnan 不会把它发送到其他地址。",
+      "nothing_to_keep": "此回答中没有可以保留为应用的内容：没有设置、数量，也没有 API。",
+      "api_gone": "此回答使用的某个 API 已不再连接。请先重新连接。",
+      "personal_data": "此应用包含个人内容：请让人修正，或说明您按原样发送。",
       "no_room": "此服务器没有空间存放此存档。请释放一些空间，然后重试。",
       "remembers_nothing": "“暂时不记住任何内容”已在记忆中开启。请关闭它以导入。",
       "upload_again": "此导入的归档文件已不存在。请重新上传。",
@@ -1934,6 +1937,16 @@
     "table": "表格",
     "ticked": "已完成",
     "notTicked": "未完成",
+    "app": {
+      "title": "将其制作成应用",
+      "intro": "此回答将成为您的应用，需要时可随时再次打开。",
+      "keeps": "其设置、表格和按钮的用法与这里相同。",
+      "keys": "您的密钥保留在保险库中：应用仅知道需要哪些API。",
+      "private": "在您安装或发布之前，它一直是只有您能看到的草稿。",
+      "name": "名称",
+      "nameHint": "留空则使用回答的标题。",
+      "make": "制作应用"
+    },
     "asked": "您问的是：",
     "none": "此请求没有答案。",
     "copy": {
@@ -2043,6 +2056,61 @@
       "onAnother": "此模型过于精细，无法在手机自带视图中显示。请使用其他应用打开，或在电脑上的Bragnan中打开。",
       "open": "使用其他应用打开",
       "turn": "滑动手指以旋转视图。"
+    },
+    "live": {
+      "settings": "数据更新",
+      "refresh": "立即重新读取",
+      "stale": "无法重新读取：这是之前显示的内容。",
+      "empty": "{api} 在此没有可显示的内容。",
+      "ask": "此部分从 {api} 读取 {asks}。您选择了先询问您。",
+      "allow": "读取",
+      "readsOnly": "只读：您的密钥保留在服务器上。",
+      "keep": "保留已读取的内容",
+      "keepHelp": "在此时间内再次打开此回答，不会向 {api} 发出请求。",
+      "keepNone": "不保留",
+      "every": "自动重新读取",
+      "everyHelp": "仅当回答显示在屏幕上时。",
+      "everyNone": "从不",
+      "seconds": "{n, plural, one {# 秒} other {# 秒}}",
+      "minutes": "{n, plural, one {# 分钟} other {# 分钟}}",
+      "hours": "{n, plural, one {# 小时} other {# 小时}}",
+      "days": "{n, plural, one {# 天} other {# 天}}",
+      "apis": "打开我的 API",
+      "permissions": "打开权限",
+      "waysOut": "打开上网出口",
+      "fix": "请 Bragnan 修正",
+      "fixSay": "无法从 {api} 读取“{title}”。请修正。",
+      "fixSaySend": "按钮“{title}”无法发送到 {api}。请修正。",
+      "unfinished": "请等待回答结束。",
+      "sendTitle": "发送到 {api}？",
+      "sendFields": "将发送您填写的内容：{fields}。",
+      "sendWritten": "仅发送此回答包含的内容，不会发送您的其他信息。",
+      "sendOnce": "此按钮不会再次询问您。",
+      "sendEach": "这会删除某些内容：每次都会询问您。",
+      "sentTo": "已发送到 {api}。",
+      "said": "{api} 回复：“{said}”",
+      "changed": "显示的内容刚刚发生变化。请检查后再次按下。",
+      "again": "重新填写",
+      "problems": {
+        "invalid": "此部分编写不正确。",
+        "waiting": "{api} 正在等待您的批准。",
+        "off": "{api} 已关闭。",
+        "no_key": "{api} 没有可用的密钥。",
+        "read_only": "{api} 可以读取，但不能更改。您可以在其设置中允许更改。",
+        "no_connection": "未连接名为 {api} 的 API。",
+        "not_allowed": "您的权限不允许 Bragnan 使用此 API。",
+        "unauthorized": "{api} 拒绝了密钥，或者密钥无权访问此内容。",
+        "not_found": "{api} 在此地址没有内容。",
+        "rate_limited": "对 {api} 的请求过于频繁。请您稍后重试。",
+        "unreachable": "{api} 暂时无响应。",
+        "timeout": "{api} 响应超时。",
+        "refused": "{api} 拒绝了请求。",
+        "too_large": "{api} 发送的内容过多，无法在此显示。",
+        "not_json": "{api} 的响应不是数据格式。",
+        "misfit": "{api} 的响应与此处的预期不符。",
+        "way_out": "为 API 选择的出口没有让任何流量通过。请在“上网出口”中检查或关闭它。",
+        "address_refused": "此 API 拒绝服务器的地址。换一个出口可能有用：请在“上网出口”中为 API 选择一个。"
+      }
     }
   },
   "memory": {
@@ -4953,7 +5021,9 @@
       "secret": "使用你提供的秘密：{name}（它永远不会看到该值）",
       "notifications": "向你发送通知",
       "toolWrite": "使用“{tool}”更改其数据",
-      "toolExternal": "使用“{tool}”在Bragnan外部操作（先询问你）"
+      "toolExternal": "使用“{tool}”在Bragnan外部操作（先询问你）",
+      "apiRead": "通过您选择的连接，从{api}读取{asks}",
+      "apiSend": "当您按下按钮时，向{api}发送{asks}"
     },
     "secrets": {
       "isSet": "已保存。",
@@ -5150,6 +5220,37 @@
         "hint": "此处编写的应用和技能仅保留在此实例上。"
       },
       "quotas": "无论如何，每人每天最多发送{$personPerDay}个应用或技能，且最多{$personPending}个等待审核；整个实例每天最多{$instancePerDay}个，且最多{$instancePending}个等待审核。"
+    },
+    "connect": {
+      "gone": "此应用已不再安装，或已关闭。",
+      "through": "使用的连接：{connections}",
+      "missing": "{name}正在等待与{apis}的连接。",
+      "setUp": "配置",
+      "askSetUp": "请Bragnan为我配置",
+      "askSetUpSay": "请为我配置应用“{name}”（{id}）：找出它需要我的哪些 API 连接，并将其连接。",
+      "title": "配置{name}",
+      "intro": "选择应用使用您的哪些连接。您的密钥保留在保险库中：应用永远不会看到它们。",
+      "listLabel": "此应用需要的API",
+      "reads": "它读取",
+      "sends": "其按钮发送",
+      "connection": "连接",
+      "connectionHint": "您与{api}的一个连接。",
+      "noneFits": "您还没有与{api}的连接：请添加一个，使用您的密钥。",
+      "choose": "选择连接",
+      "sameApi": "连接到此 API",
+      "otherApis": "您的其他API",
+      "add": "添加连接",
+      "otherTitle": "使用其他 API？",
+      "otherBody": "此应用是为{api}制作的。使用“{connection}”时，它读取的内容可能无法显示，其按钮也会发送到那里。",
+      "otherConfirm": "仍然使用",
+      "openApis": "打开我的API",
+      "turnOn": "开启",
+      "allowChanges": "允许更改",
+      "problems": {
+        "off": "“{connection}”已关闭。",
+        "waiting": "“{connection}”正在等待您的批准。",
+        "read_only": "“{connection}”只能读取，不能更改：此应用的按钮无法发送任何内容。"
+      }
     }
   },
   "skills": {
@@ -7267,12 +7368,27 @@
         "hidden": "隐藏代码",
         "instructions": "给助手的指令",
         "injection": "不安全地使用用户输入",
+        "personal": "个人内容",
         "other": "其他"
       },
       "codes": {
         "hidden_characters": "不可见字符，或改变代码显示顺序的字符。",
         "packed_code": "代码写在一行非常长的行上，无人能阅读。",
-        "unused_host": "应用请求访问 {value}，但其文件中没有使用此地址。"
+        "unused_host": "应用请求访问 {value}，但其文件中没有使用此地址。",
+        "personal_email": "电子邮件地址：{value}",
+        "personal_phone": "电话号码：{value}",
+        "personal_iban": "银行账户：{value}",
+        "personal_name": "您的全名：{value}",
+        "personal_link": "指向您的某个文件或“人物”中某人的链接。"
+      },
+      "personal": {
+        "title": "包含个人内容",
+        "body": "所有安装此应用的人都会看到它。Bragnan 可以为您移除，您也可以按原样发送应用。",
+        "fix": "请Bragnan修正",
+        "fixSay": "应用草稿“{name}”（{id}）包含个人内容，正如其安全审查所述。请将其移除，重新构建，并告诉我你更改了什么。",
+        "first": "请让人修正，或说明您按原样发送。",
+        "keep": "不做任何更改直接发送",
+        "keepHint": "审查发现的内容会留在应用中，所有人都能看到。"
       }
     }
   },
@@ -8634,6 +8750,7 @@
       "admin_models_choice": "更改了谁可以为每条消息选择模型",
       "admin_models_code_on_performance": "开启或关闭用于代码的性能模型",
       "workspace_models_choice": "更改了谁可以在空间中选择模型",
+      "answer_sent": "从答案向 API 发送了内容",
       "api_connection_added": "连接了一个 API",
       "api_connection_proposed": "建议连接一个 API",
       "api_connection_declined": "拒绝了提议的API",
@@ -8648,7 +8765,8 @@
       "admin_kits_remove": "卸载了科学工具包",
       "way_out_added": "添加了一个出口",
       "way_out_changed": "更改了一个出口",
-      "way_out_removed": "移除了一个出口"
+      "way_out_removed": "移除了一个出口",
+      "app_connection_chosen": "选择了应用使用的连接"
     },
     "areas": {
       "admin": "管理",
@@ -9310,7 +9428,10 @@
       "change_instance_setting": "更改实例设置",
       "propose_setting": "建议设置",
       "teach_model": "教小模型执行任务",
-      "train_robot": "在模拟中训练机器人"
+      "train_robot": "在模拟中训练机器人",
+      "app_from_answer": "从回答创建应用",
+      "app_page_apis": "查看应用所需的API",
+      "app_page_connect": "将应用连接到API"
     },
     "about": {
       "addresses_create": "创建一个别名或临时地址，邮件将投递给您。",
@@ -9427,7 +9548,10 @@
       "change_instance_setting": "更改此 Bragnan 上所有用户的设置，需管理员同意。",
       "propose_setting": "当某项设置阻碍了您的请求时，会显示一张已填写设置的卡片；在您接受之前不会发生任何更改。",
       "teach_model": "包含用于教小模型执行一个任务的示例，并说明每个示例的进展。",
-      "train_robot": "让模拟机器人通过尝试学习，并说明其表现如何。"
+      "train_robot": "让模拟机器人通过尝试学习，并说明其表现如何。",
+      "app_from_answer": "将带有设置或按钮的回答转化为您自己的应用。",
+      "app_page_apis": "查看您的应用需要哪些API，以及您的哪些连接与之匹配。",
+      "app_page_connect": "选择应用使用您的哪个 API 连接。"
     },
     "details": {
       "addresses_create": "在此服务器的域名上创建一个地址，邮件将投递到你的主地址：可以是自定义名称的别名，也可以是随机名称的临时地址（例如用于注册）。临时地址在指定时间后停止接收邮件，时间范围从一小时到{$addressDays}天。每个地址在创建前需经你批准。",
@@ -9544,7 +9668,10 @@
       "change_instance_setting": "针对管理员：文件大小、每人空间、保留期限、登录时长、请求限制、模型重试和学习。每次都会询问，在所有模式下，显示当前值和新值。涉及您的密码或密钥的设置（登录、网络、信任、服务、聊天应用）不会通过对话更改：会为您提供相应功能的屏幕链接。每次更改都会记录在审计日志中。",
       "propose_setting": "当某项设置关闭、未配置或设置过低导致无法执行您的请求时，会在其回答下方显示一张卡片，其中包含已填写的设置、当前值和新值。在您接受之前不会发生任何更改，且会进行与屏幕相同的检查：敏感内容需要您的密码，需要密钥时会显示已填写的屏幕。您角色无法覆盖的内容将发送给您的管理员（如果您愿意）。它永远不会建议密钥，也不会决定谁登录或谁的代码受信任。在读取网页或电子邮件后，它不会填写任何地址或需要密码的内容。",
       "teach_model": "助手让您的主模型编写示例，这会计入您的使用量，并在示例可读时通知您。它不能为您读取示例、选择服务或价格，也不能发送任何内容：只有您可以在模型页面上执行这些操作。",
-      "train_robot": "机器人在此服务器上的工坊中模拟，没有互联网，每次一个，持续 {$robotMinutes} 到 {$robotMostMinutes} 分钟。结果（一个场景和一个数字表格）会保存到您的文件中。它不驱动真实机器人。"
+      "train_robot": "机器人在此服务器上的工坊中模拟，没有互联网，每次一个，持续 {$robotMinutes} 到 {$robotMostMinutes} 分钟。结果（一个场景和一个数字表格）会保存到您的文件中。它不驱动真实机器人。",
+      "app_from_answer": "当您要求时，将对话中之前的回答逐字保留为应用的页面。这是只有您能看到的草稿：安装前会先征求您的同意，其中绝不会包含您的密钥。",
+      "app_page_apis": "列出已安装应用的页面所读取或发送到的 API、它们向这些 API 请求的内容，以及您与相同 API 的连接。它永远不会看到您的密钥，也不会更改任何内容。",
+      "app_page_connect": "将已安装的应用设置为使用您自己的一个连接，仅限该应用所针对的API。除非您另有决定，否则您需要先批准；您的密钥保留在您的保险库中，您可以在应用屏幕上选择另一个连接。"
     }
   },
   "notFound": {

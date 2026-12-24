@@ -12,6 +12,8 @@ interface Answer {
   asking: boolean;
   /** The request it answers: the server keeps the pictures of its pages under it. */
   id: string;
+  /** The answer is whole and kept: the server knows what it holds. */
+  written: boolean;
 }
 
 const AnswerContext = createContext<Answer>({
@@ -20,6 +22,7 @@ const AnswerContext = createContext<Answer>({
   ask: () => undefined,
   asking: false,
   id: "",
+  written: false,
 });
 export const useAnswer = () => useContext(AnswerContext);
 
@@ -28,11 +31,13 @@ export function AnswerValues({
   id,
   ask,
   asking,
+  written,
   children,
 }: {
   id: string;
   ask: (text: string) => void;
   asking: boolean;
+  written: boolean;
   children: ReactNode;
 }) {
   const [scope, setScope] = useState<Scope>({});
@@ -40,7 +45,10 @@ export function AnswerValues({
     (name: string, value: number) => setScope((s) => (s[name] === value ? s : { ...s, [name]: value })),
     [],
   );
-  const answer = useMemo(() => ({ scope, set, ask, asking, id }), [scope, set, ask, asking, id]);
+  const answer = useMemo(
+    () => ({ scope, set, ask, asking, id, written }),
+    [scope, set, ask, asking, id, written],
+  );
   return <AnswerContext.Provider value={answer}>{children}</AnswerContext.Provider>;
 }
 

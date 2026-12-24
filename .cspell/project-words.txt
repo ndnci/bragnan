@@ -890,6 +890,7 @@ patchelf
 toolkits
 unminimize
 fkey
+pkey
 CLDR
 instancer
 hmtx

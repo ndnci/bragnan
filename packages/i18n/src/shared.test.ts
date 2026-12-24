@@ -27,9 +27,9 @@ interface Web {
   presence: Texts & { state: Record<string, string>; speech: { approvals: string } };
   hologram: { label: string };
   cards: Texts;
-  answer: Texts & { copy: Texts };
+  answer: Texts & { copy: Texts; app: Texts };
   demo: Texts;
-  errors: { demo: string; fields: Texts };
+  errors: { demo: string; fields: Record<string, string> };
   memberBackups: Texts;
   waysOut: Texts;
   corrections: { proposals: Texts };
@@ -48,8 +48,8 @@ const only = (texts: Texts, keys: string) => Object.fromEntries(keys.split(" ").
 /**
  * The texts of the web app that the phone app says too: the names of the tools and of their subjects,
  * why an action asks, what the sphere is doing, the steps of a request, everything a message can be sent
- * with, what it proposes to decide once, how an answer is read and copied, the person's own backups, and the
- * steps of the guide that are the same.
+ * with, what it proposes to decide once, how an answer is read and copied, an app made of an answer, the
+ * person's own backups, and the steps of the guide that are the same.
  * Their catalogs are too big for a phone, and a second translation could say something else.
  */
 function shared() {
@@ -83,6 +83,10 @@ function shared() {
               full: web.answer.fullScreen,
             },
             steered: web.run.steered,
+            makeApp: {
+              ...only(web.answer.app, "title intro keeps keys private name nameHint make"),
+              gone: web.errors.fields.api_gone,
+            },
             demo: { ...only(web.demo, "notice tryAsking"), refused: web.errors.demo },
             run: {
               ...only(web.run, "pause resume paused pauseRequested stopping thinking success"),

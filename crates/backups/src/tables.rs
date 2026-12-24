@@ -123,6 +123,8 @@ pub const TABLES: &[Table] = &[
     t("skill_shipped", Member),
     t("app_installs", Member),
     t("app_secrets", Member),
+    // Which of their connections each installed app uses.
+    t("app_connections", Member),
     t("app_drafts", Member),
     // The calendar kept here only: those of other services stay as they are there.
     Table {
@@ -147,6 +149,8 @@ const LIVE: &str =
     "a connection to another service: its keys change with use, so an older copy no longer works";
 const MONEY: &str = "what was spent, which happened";
 const PASSING: &str = "of the moment only";
+const READ_AGAIN: &str =
+    "what an API answered last, which is read again, and a yes that must not come back by itself";
 const INSTANCE: &str = "of the instance, which its own backup holds";
 const IMPORTS: &str =
     "an import keeps its archive: it says whether what it brought is there, before or after going back";
@@ -216,6 +220,7 @@ pub const LEFT_OUT: &[(&str, &str)] = &[
     ("budget_alerts", MONEY),
     ("budget_reservations", MONEY),
     ("run_writing", PASSING),
+    ("answer_live", READ_AGAIN),
     ("proposals", PASSING),
     ("browser_sessions", PASSING),
     ("notifications", PASSING),

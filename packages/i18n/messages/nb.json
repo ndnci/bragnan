@@ -1547,6 +1547,9 @@
       "wireguard_endpoint": "Denne filen sier ikke hvor den skal koble til (dens «Endpoint»).",
       "way_out": "Internettutgangen som er valgt for API-er, slapp ingenting gjennom. Sjekk den, eller slå den av, i Internettutganger.",
       "again": "Skriv det på nytt: Bragnan sender det ikke til en annen adresse uten deg.",
+      "nothing_to_keep": "Dette svaret har ingenting å beholde som en app: ingen innstillinger, ingen mengder og ingen API.",
+      "api_gone": "En API som dette svaret bruker, er ikke lenger tilkoblet. Koble den til igjen først.",
+      "personal_data": "Denne appen inneholder noe personlig: få det rettet, eller si at du sender den som den er.",
       "no_room": "Denne serveren har ikke plass til dette arkivet. Frigjør litt plass, og prøv igjen.",
       "remembers_nothing": "“Husk ingenting foreløpig” er på i Minne. Slå det av for å importere.",
       "upload_again": "Arkivet for denne importen er ikke lenger her. Last det opp igjen.",
@@ -1934,6 +1937,16 @@
     "table": "Tabell",
     "ticked": "Fullført",
     "notTicked": "Ikke fullført",
+    "app": {
+      "title": "Lag en app av dette",
+      "intro": "Dette svaret blir en av appene dine, som du kan åpne igjen når du trenger den.",
+      "keeps": "Innstillingene, tabellene og knappene fungerer som de gjør her.",
+      "keys": "Nøklene dine forblir i hvelvet ditt: appen vet bare hvilke API-er den trenger.",
+      "private": "Den forblir et utkast som bare du kan se til du installerer eller publiserer den.",
+      "name": "Navn",
+      "nameHint": "La det stå tomt for å bruke tittelen på svaret.",
+      "make": "Lag appen"
+    },
     "asked": "Du spurte:",
     "none": "Denne forespørselen har ikke noe svar.",
     "copy": {
@@ -2043,6 +2056,61 @@
       "onAnother": "Denne modellen er for detaljert for telefonens egen visning. Åpne den med en annen app, eller i Bragnan på en datamaskin.",
       "open": "Åpne med en annen app",
       "turn": "Sveip med fingeren for å snu den."
+    },
+    "live": {
+      "settings": "Oppdatering av dataene",
+      "refresh": "Les på nytt nå",
+      "stale": "Kunne ikke leses på nytt: dette er hva den viste før.",
+      "empty": "{api} har ingenting å vise her.",
+      "ask": "Denne delen leser {asks} fra {api}. Du valgte å bli spurt først.",
+      "allow": "Les",
+      "readsOnly": "Bare lesing: nøkkelen din blir på serveren.",
+      "keep": "Behold det som ble lest",
+      "keepHelp": "Åpner du svaret igjen innen den tiden, blir ikke {api} spurt.",
+      "keepNone": "Ikke behold det",
+      "every": "Les på nytt automatisk",
+      "everyHelp": "Bare mens svaret er på skjermen.",
+      "everyNone": "Aldri",
+      "seconds": "{n, plural, one {# sekund} other {# sekunder}}",
+      "minutes": "{n, plural, one {# minutt} other {# minutter}}",
+      "hours": "{n, plural, one {# time} other {# timer}}",
+      "days": "{n, plural, one {# dag} other {# dager}}",
+      "apis": "Åpne API-ene mine",
+      "permissions": "Åpne Tillatelser",
+      "waysOut": "Åpne Internettutganger",
+      "fix": "Be Bragnan om å rette det",
+      "fixSay": "“{title}” kunne ikke leses fra {api}. Rett det.",
+      "fixSaySend": "Knappen “{title}” kunne ikke sende til {api}. Rett det.",
+      "unfinished": "Vent til svaret er ferdig.",
+      "sendTitle": "Send til {api}?",
+      "sendFields": "Det du har fylt inn, sendes: {fields}.",
+      "sendWritten": "Bare det svaret inneholder, sendes, ingenting annet om deg.",
+      "sendOnce": "Du blir ikke spurt igjen for denne knappen.",
+      "sendEach": "Dette sletter noe: du blir spurt hver gang.",
+      "sentTo": "Sendt til {api}.",
+      "said": "{api} svarte: “{said}”",
+      "changed": "Det som vises, har nettopp endret seg. Sjekk det, og trykk igjen.",
+      "again": "Fyll inn på nytt",
+      "problems": {
+        "invalid": "Denne delen er ikke skrevet riktig.",
+        "waiting": "{api} venter på godkjenningen din.",
+        "off": "{api} er slått av.",
+        "no_key": "{api} har ingen nøkkel som fungerer.",
+        "read_only": "{api} kan leses, ikke endres. Du kan tillate endringer i innstillingene.",
+        "no_connection": "Ingen API kalt {api} er tilkoblet.",
+        "not_allowed": "Tillatelsene dine lar ikke Bragnan bruke dette API-et.",
+        "unauthorized": "{api} avviste nøkkelen, eller nøkkelen gir ikke tilgang til dette.",
+        "not_found": "{api} har ingenting på denne adressen.",
+        "rate_limited": "{api} ble spurt for ofte. Prøv igjen senere.",
+        "unreachable": "{api} svarer ikke for øyeblikket.",
+        "timeout": "{api} brukte for lang tid på å svare.",
+        "refused": "{api} avviste forespørselen.",
+        "too_large": "{api} sendte for mye til å vises her.",
+        "not_json": "{api} svarte med noe som ikke er data.",
+        "misfit": "Det {api} svarte passer ikke her.",
+        "way_out": "Internettutgangen som er valgt for API-er, slapp ingenting gjennom. Sjekk den, eller slå den av, i Internettutganger.",
+        "address_refused": "Denne API-en avviser adressen til serveren. En internettutgang kan hjelpe: velg en for API-er i Internettutganger."
+      }
     }
   },
   "memory": {
@@ -4953,7 +5021,9 @@
       "secret": "Bruke en hemmelighet du gir den: {name} (den ser aldri verdien)",
       "notifications": "Sende deg varsler",
       "toolWrite": "Endre sine data med “{tool}”",
-      "toolExternal": "Handle utenfor Bragnan med “{tool}” (spør deg først)"
+      "toolExternal": "Handle utenfor Bragnan med “{tool}” (spør deg først)",
+      "apiRead": "Les {asks} fra {api}, gjennom tilkoblingen du velger",
+      "apiSend": "Send {asks} til {api}, når du trykker på knappen"
     },
     "secrets": {
       "isSet": "Lagret.",
@@ -5150,6 +5220,37 @@
         "hint": "Apper og ferdigheter skrevet her forblir på denne instansen."
       },
       "quotas": "Uansett sender hver person maksimalt {$personPerDay} apper eller ferdigheter per dag, med {$personPending} som venter på gjennomgang, og hele instansen {$instancePerDay} per dag, med {$instancePending} som venter."
+    },
+    "connect": {
+      "gone": "Denne appen er ikke lenger installert, eller den er slått av.",
+      "through": "Går gjennom: {connections}",
+      "missing": "{name} venter på en tilkobling til {apis}.",
+      "setUp": "Konfigurer",
+      "askSetUp": "Be Bragnan om å konfigurere den for meg",
+      "askSetUpSay": "Konfigurer appen «{name}» ({id}) for meg: finn ut hvilke av API-tilkoblingene mine den trenger, og koble den til.",
+      "title": "Konfigurer {name}",
+      "intro": "Velg hvilke av tilkoblingene dine appen skal gå gjennom. Nøklene dine forblir i hvelvet ditt: appen ser dem aldri.",
+      "listLabel": "API-er denne appen trenger",
+      "reads": "Den leser",
+      "sends": "Knappene sender",
+      "connection": "Tilkobling",
+      "connectionHint": "En av tilkoblingene dine til {api}.",
+      "noneFits": "Du har ingen tilkobling til {api} ennå: legg til en, med en av nøklene dine.",
+      "choose": "Velg en tilkobling",
+      "sameApi": "Til denne API-en",
+      "otherApis": "De andre API-ene dine",
+      "add": "Legg til en tilkobling",
+      "otherTitle": "Bruke en annen API?",
+      "otherBody": "Denne appen ble laget for {api}. Med «{connection}» kan det hende at det den leser ikke vises, og knappene sender dit.",
+      "otherConfirm": "Bruk den likevel",
+      "openApis": "Åpne API-ene mine",
+      "turnOn": "Slå på",
+      "allowChanges": "Tillat endringer",
+      "problems": {
+        "off": "«{connection}» er slått av.",
+        "waiting": "«{connection}» venter på godkjenningen din.",
+        "read_only": "«{connection}» kan leses, men ikke endres: knappene i denne appen kan ikke sende noe."
+      }
     }
   },
   "skills": {
@@ -7267,12 +7368,27 @@
         "hidden": "Skjult kode",
         "instructions": "Ordre gitt til en assistent",
         "injection": "Usikker bruk av det noen skrev",
+        "personal": "Noe personlig",
         "other": "Annet"
       },
       "codes": {
         "hidden_characters": "Usynlige tegn, eller tegn som endrer rekkefølgen koden vises i.",
         "packed_code": "Kode skrevet på én veldig lang linje, som ingen kan lese.",
-        "unused_host": "Appen ber om å nå {value}, men ingen av filene bruker denne adressen."
+        "unused_host": "Appen ber om å nå {value}, men ingen av filene bruker denne adressen.",
+        "personal_email": "En e-postadresse: {value}",
+        "personal_phone": "Et telefonnummer: {value}",
+        "personal_iban": "En bankkonto: {value}",
+        "personal_name": "Ditt fulle navn: {value}",
+        "personal_link": "En lenke til en av filene dine eller til noen i Personer."
+      },
+      "personal": {
+        "title": "Den inneholder noe personlig",
+        "body": "Alle som installerer denne appen, ville sett det. Bragnan kan fjerne det for deg, eller du kan sende appen som den er.",
+        "fix": "Be Bragnan om å rette det",
+        "fixSay": "Apputkastet «{name}» ({id}) inneholder noe personlig, ifølge sikkerhetsgjennomgangen. Ta det ut, bygg appen på nytt og fortell meg hva du endret.",
+        "first": "Få det rettet, eller si at du sender appen som den er.",
+        "keep": "Send uten å endre noe",
+        "keepHint": "Det gjennomgangen fant blir værende i appen, slik at alle kan se det."
       }
     }
   },
@@ -8634,6 +8750,7 @@
       "admin_models_choice": "Endret hvem som kan velge en modell per melding",
       "admin_models_code_on_performance": "Slå på eller av ytelsesmodeller for kode",
       "workspace_models_choice": "Endret hvem som kan velge en modell i et område",
+      "answer_sent": "Sendte noe til et API fra et svar",
       "api_connection_added": "Koblet til et API",
       "api_connection_proposed": "Foreslo et API for tilkobling",
       "api_connection_declined": "Avslo et foreslått API",
@@ -8648,7 +8765,8 @@
       "admin_kits_remove": "Avinstallerte et vitenskapskit",
       "way_out_added": "La til en internettutgang",
       "way_out_changed": "Endret en internettutgang",
-      "way_out_removed": "Fjernet en internettutgang"
+      "way_out_removed": "Fjernet en internettutgang",
+      "app_connection_chosen": "Valgte tilkoblingen en app går gjennom"
     },
     "areas": {
       "admin": "administrasjon",
@@ -9310,7 +9428,10 @@
       "change_instance_setting": "Endre en innstilling for instansen",
       "propose_setting": "Foreslå en innstilling",
       "teach_model": "Lær en liten modell en oppgave",
-      "train_robot": "Tren en robot i en simulering"
+      "train_robot": "Tren en robot i en simulering",
+      "app_from_answer": "Lag en app fra et svar",
+      "app_page_apis": "Se API-ene en app trenger",
+      "app_page_connect": "Koble en app til en API"
     },
     "about": {
       "addresses_create": "Lager et alias eller en midlertidig adresse som leverer til deg.",
@@ -9427,7 +9548,10 @@
       "change_instance_setting": "Endrer en innstilling for alle på denne Bragnan, når en administrator godkjenner.",
       "propose_setting": "Viser deg et kort med en innstilling fylt inn når en er i veien for det du ba om; ingenting endres før du godtar.",
       "teach_model": "Har eksempler skrevet for å lære en liten modell én oppgave, og sier hvor hver enkelt står.",
-      "train_robot": "Har en simulert robot som lærer ved å prøve, og sier hvor godt den gjør det."
+      "train_robot": "Har en simulert robot som lærer ved å prøve, og sier hvor godt den gjør det.",
+      "app_from_answer": "Gjør et svar med innstillinger eller knapper om til en av appene dine.",
+      "app_page_apis": "Ser på hvilke API-er appene dine trenger, og hvilke av tilkoblingene dine som passer.",
+      "app_page_connect": "Velger hvilken av API-tilkoblingene dine en app går gjennom."
     },
     "details": {
       "addresses_create": "Oppretter en adresse på denne serverens domene som leverer til din hovedadresse: et alias med navnet du ønsker, eller en midlertidig adresse med et tilfeldig navn, for eksempel for en registrering. En midlertidig adresse slutter å motta etter den angitte tiden, fra én time til {$addressDays} dager. Du godkjenner hver adresse før den opprettes.",
@@ -9544,7 +9668,10 @@
       "change_instance_setting": "For administratorer: filstørrelser, plass per person, oppbevaring, innloggingsvarigheter, forespørselsgrenser, modellforsøk og læring. Den spør hver gang, i alle moduser, med nåværende verdi og den nye. Det som ber om passordet ditt eller en nøkkel (innlogging, nettverk, tillit, tjenester, chatteapper) endres aldri fra en samtale: den gir deg lenken til skjermen. Hver endring er i revisjonsloggen.",
       "propose_setting": "Når noe er av, ikke satt opp eller satt for lavt hindrer den i å gjøre det du ba om, viser den et kort under svaret med innstillingen fylt inn, verdien nå og den nye. Ingenting endres før du godtar, med samme kontroller som skjermen: passordet ditt for det som er sensitivt, og selve skjermen, fylt inn, når en nøkkel er nødvendig. Det rollen din ikke dekker sendes til dine administratorer, hvis du vil. Den foreslår aldri en nøkkel, eller det som bestemmer hvem som logger inn eller hvis kode er pålitelig. Etter å ha lest en nettside eller en e-post, fyller den ikke inn noen adresse og ingenting som ber om et passord.",
       "teach_model": "Assistenten får hovedmodellen din til å skrive eksemplene, noe som teller i bruken din, og forteller deg når de kan leses. Den kan ikke lese dem for deg, velge tjenesten eller prisen, eller sende noe: det gjør bare du, på modellens side.",
-      "train_robot": "Roboten simuleres på denne serveren, i et verksted uten internett, i {$robotMinutes} til {$robotMostMinutes} minutter, én om gangen. Resultatet, en scene og en talltabell, går til Filer. Den kjører ingen ekte robot."
+      "train_robot": "Roboten simuleres på denne serveren, i et verksted uten internett, i {$robotMinutes} til {$robotMostMinutes} minutter, én om gangen. Resultatet, en scene og en talltabell, går til Filer. Den kjører ingen ekte robot.",
+      "app_from_answer": "Bevarer et tidligere svar i samtalen som siden til en app, ord for ord, når du ber om det. Det er et utkast bare du kan se: du blir spurt før det installeres, og nøklene dine er aldri i det.",
+      "app_page_apis": "Lister opp API-ene som sidene til de installerte appene dine leser eller sender til, med hva de ber om, og tilkoblingene dine til de samme API-ene. Det ser aldri nøklene dine, og endrer ingenting.",
+      "app_page_connect": "Setter opp en installert app med en av dine egne tilkoblinger, bare til API-en den appen ble laget for. Du godkjenner det først, med mindre du har bestemt noe annet; nøkkelen din forblir i hvelvet ditt, og du kan velge en annen tilkobling på skjermen til appen."
     }
   },
   "notFound": {

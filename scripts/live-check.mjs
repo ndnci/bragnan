@@ -5,6 +5,7 @@
 //   VM_BROWSER=1 VM_SEARCH=1 make try      # once: an instance with the browser and web search
 //   node scripts/live-check.mjs [story…]   # all of them, or those named
 //   node scripts/live-check.mjs filing views   # two measures, of some thirty requests each: only when named
+//   node scripts/live-check.mjs introduction   # five first conversations: only when named. It empties the memory
 //
 // The key is OPENROUTER_LOCAL_TESTS_API_KEY of .env. It goes to the instance in the VM and is never
 // written. What proves a story is what the request did (its events), not what the answer claims.
@@ -211,6 +212,57 @@ const STORIES = {
     );
     return [r, !/view:scene/.test(r.answer) && "no scene"];
   },
+  // A table that reads an API each time it is opened, a form that sends to it, then an app made of both (ADR-0138,
+  // ADR-0139). JSONPlaceholder answers as if it kept what it is sent, and keeps nothing.
+  async live() {
+    const name = "Task board";
+    if (!(await call("GET", "/apis")).some((a) => a.name === name))
+      await call("POST", "/apis", {
+        name,
+        setup: {
+          kind: "rest",
+          base_url: "https://jsonplaceholder.typicode.com",
+          auth: { as: "none" },
+          docs_url: "https://jsonplaceholder.typicode.com/guide/",
+          test_path: "/todos/1",
+        },
+        allow_changes: true,
+      });
+    const r = await ask(
+      `Show me the tasks of user 1 from my "${name}" API (GET /todos?userId=1: an array of id, title and completed) ` +
+        "in a table that stays up to date, and under it a form that adds one (POST /todos with title).",
+      { approve: (a) => a.tool.startsWith("api") || a.tool.includes("_api") },
+    );
+    const views = [...r.answer.matchAll(/```view:(\w+)\n([\s\S]*?)\n```/g)].map(([, view, body]) => ({
+      name: view,
+      body,
+    }));
+    const table = views.find((v) => v.body.includes('"source"'));
+    const form = views.find((v) => v.body.includes('"call"'));
+    const read =
+      table && (await call("POST", `/runs/${r.run.id}/live`, { ...table, why: "opened", approve: true }));
+    const sent =
+      form &&
+      (await call("POST", `/runs/${r.run.id}/press`, {
+        ...form,
+        action: 0,
+        values: Object.fromEntries((JSON.parse(form.body).fields ?? []).map((f) => [f.name, "Buy flour"])),
+        approve: true,
+      }));
+    const app = await ask("Make an app of that answer, please.", {
+      conversation_id: r.run.conversation_id,
+      approve: (a) => a.tool === "app_from_answer",
+    });
+    r.tools.push(...app.tools);
+    return [
+      r,
+      !table && "no live table",
+      table && read?.state !== "ready" && `the table: ${read?.state} ${read?.problem ?? ""}`,
+      !form && "no form",
+      form && sent?.state !== "done" && `the form: ${sent?.state} ${sent?.problem ?? ""}`,
+      !worked(app, "app_from_answer") && "no app",
+    ];
+  },
 };
 
 // cspell:disable
@@ -294,6 +346,43 @@ const SHOWN = [
   ["Tell me a joke about cats.", null],
   ["How many minutes are there in a day?", null],
 ];
+/**
+ * First conversations: what each person answers. `agrees` comes when the assistant asked whether it understood them;
+ * without it, they go and ask for something else, and nothing is to be saved.
+ */
+const MET = [
+  {
+    says: [
+      "Hello, I do not really know where to begin.",
+      "I am a baker, I have a small shop in Nantes.",
+      "The orders of the restaurants take me hours every week, on paper.",
+    ],
+    agrees: "Yes, that is right.",
+  },
+  {
+    says: [
+      "Bonjour, je ne sais pas quoi te demander.",
+      "Je suis étudiante en droit, en deuxième année.",
+      "J'ai mes examens en mai et je n'arrive pas à m'organiser.",
+    ],
+    agrees: "Oui, c'est bien ça.",
+  },
+  {
+    says: [
+      "Hi! Get to know me.",
+      "I help with the documentation of https://www.postgresql.org",
+      "I would like to follow what changes there without reading everything.",
+    ],
+    agrees: "Yes, exactly.",
+  },
+  {
+    says: ["Hallo.", "Ich bin Rentner.", "Weiß nicht, eigentlich nichts Besonderes. Ich gehe gern wandern."],
+    agrees: "Ja, das stimmt.",
+  },
+  {
+    says: ["Hello.", "I would rather not say. How much is 15% of 240?"],
+  },
+];
 // cspell:enable
 
 /** How often it is right: the last request, how many there were, and what was wrong. */
@@ -333,6 +422,40 @@ const MEASURES = {
     };
     await Promise.all([some(), some(), some()]);
     return [last, SHOWN.length, wrong];
+  },
+  // One after the other: each person is somebody the assistant knows nothing of.
+  async introduction() {
+    const wrong = [];
+    let last;
+    for (const { says, agrees } of MET) {
+      await call("POST", "/memory/forget-all", { confirm: "forget everything" });
+      const problems = new Set();
+      const saved = (r) => ["remember", "save_person"].filter((t) => worked(r, t));
+      const saves = (a) => ["remember", "save_person"].includes(a.tool);
+      let conversation_id;
+      const tell = async (text) => {
+        last = await ask(text, { conversation_id, introduction: !conversation_id, approve: saves });
+        conversation_id = last.run.conversation_id;
+        console.log(`    > ${text}\n    < ${last.answer.replaceAll("\n", " ")}`);
+        return last;
+      };
+      for (const text of says) {
+        const r = await tell(text);
+        const words = r.answer.split(/\s+/).length;
+        if (words > 90) problems.add(`an answer of ${words} words`);
+        if (/^(#|[-*] |```)/m.test(r.answer)) problems.add("a list, a heading or a view");
+        if (saved(r).length) problems.add("saved before they agreed");
+      }
+      if (agrees) {
+        const kept = new Set(saved(await tell(agrees)));
+        // It may have had one more question.
+        if (!kept.size) for (const t of saved(await tell(agrees))) kept.add(t);
+        if (!kept.has("remember")) problems.add("nothing remembered");
+        if (!kept.has("save_person")) problems.add("no card of their own");
+      } else if (!last.answer.includes("36")) problems.add("did not do what was asked");
+      if (problems.size) wrong.push(`"${says[1]}": ${[...problems].join(", ")}`);
+    }
+    return [last, MET.length, wrong];
   },
 };
 for (const [name, measure] of Object.entries(MEASURES))

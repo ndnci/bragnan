@@ -1,6 +1,87 @@
 {
   "$comment": "What an answer can show besides text (ADR-0093): the body of a fenced block named view:<name>. The only description of them: the assistant, the web app, the phone and the chat apps all read this file.",
   "$defs": {
+    "call": {
+      "type": "object",
+      "required": ["api"],
+      "properties": {
+        "api": {
+          "type": "string",
+          "maxLength": 16,
+          "description": "its name in api_list"
+        },
+        "method": {
+          "type": "string",
+          "enum": ["GET", "POST", "PUT", "PATCH", "DELETE"]
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "query": {
+          "type": "object"
+        },
+        "body": {
+          "type": ["object", "array", "string"]
+        },
+        "graphql": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "variables": {
+          "type": "object"
+        },
+        "done": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "what the person reads once it is sent"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["api"],
+      "properties": {
+        "api": {
+          "type": "string",
+          "maxLength": 16,
+          "description": "its name in api_list"
+        },
+        "method": {
+          "type": "string",
+          "enum": ["GET", "POST"]
+        },
+        "path": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "query": {
+          "type": "object"
+        },
+        "body": {
+          "type": ["object", "array", "string"]
+        },
+        "graphql": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "variables": {
+          "type": "object"
+        },
+        "keep": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 604800,
+          "description": "seconds during which opening the answer again asks nothing; 0: asked each time"
+        },
+        "every": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 86400,
+          "description": "seconds between two readings while the answer is on screen, 30 or more; 0: never by itself"
+        }
+      }
+    },
     "amount": {
       "type": ["number", "string"],
       "description": "a number, or a formula: \"= price * people\""
@@ -708,9 +789,15 @@
                       },
                       {
                         "required": ["file"]
+                      },
+                      {
+                        "required": ["call"]
                       }
                     ],
                     "properties": {
+                      "call": {
+                        "$ref": "#/$defs/call"
+                      },
                       "label": {
                         "type": "string",
                         "maxLength": 60
@@ -1668,6 +1755,25 @@
             "type": "string",
             "maxLength": 40
           },
+          "actions": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 3,
+            "description": "its buttons, instead of submit; one without a call sends the answers to you",
+            "items": {
+              "type": "object",
+              "required": ["label"],
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                "call": {
+                  "$ref": "#/$defs/call"
+                }
+              }
+            }
+          },
           "fields": {
             "type": "array",
             "minItems": 1,
@@ -1676,6 +1782,9 @@
               "type": "object",
               "required": ["label", "type"],
               "properties": {
+                "name": {
+                  "$ref": "#/$defs/name"
+                },
                 "label": {
                   "type": "string",
                   "maxLength": 200
@@ -1847,6 +1956,52 @@
             "why": "Since 1255."
           }
         ]
+      }
+    }
+  },
+  "live": {
+    "about": "a view whose data comes from a connected API and stays up to date: source says what to read, {{/pointer}} where each value is in the answer",
+    "views": [
+      "table",
+      "chart",
+      "stats",
+      "progress",
+      "steps",
+      "timeline",
+      "cards",
+      "facts",
+      "checklist",
+      "tree",
+      "calendar",
+      "board",
+      "map",
+      "gallery"
+    ],
+    "example": {
+      "source": {
+        "api": "shop",
+        "path": "/orders",
+        "query": {
+          "status": "open"
+        },
+        "keep": 300,
+        "every": 60
+      },
+      "title": "Open orders",
+      "columns": [
+        {
+          "label": "Order"
+        },
+        {
+          "label": "Total",
+          "type": "number",
+          "unit": "EUR"
+        }
+      ],
+      "rows": {
+        "each": "/orders",
+        "most": 20,
+        "give": ["No. {{/number}}", "{{/total}}"]
       }
     }
   }

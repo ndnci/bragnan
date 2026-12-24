@@ -1547,6 +1547,9 @@
       "wireguard_endpoint": "Tämä tiedosto ei kerro, mihin yhdistää (sen “Endpoint”-kenttä).",
       "way_out": "API:ille valittu internet-reitti ei päästänyt mitään läpi. Tarkista se tai poista se käytöstä kohdassa Internet-reitit.",
       "again": "Kirjoita se uudelleen: Bragnan ei lähetä sitä toiseen osoitteeseen ilman sinua.",
+      "nothing_to_keep": "Tässä vastauksessa ei ole mitään, mitä säilyttää sovelluksena: ei asetuksia, ei määriä eikä API:a.",
+      "api_gone": "Tämän vastauksen käyttämä API ei ole enää yhdistetty. Yhdistä se ensin uudelleen.",
+      "personal_data": "Tämä sovellus sisältää jotain henkilökohtaista: korjauta se tai ilmoita, että lähetät sovelluksen sellaisenaan.",
       "no_room": "Tällä palvelimella ei ole tilaa tälle arkistolle. Vapauta tilaa ja yritä uudelleen.",
       "remembers_nothing": "Muistissa on päällä \"Ei muisteta mitään toistaiseksi\". Poista se käytöstä tuodaksesi.",
       "upload_again": "Tämän tuonnin arkistoa ei enää ole. Lähetä se uudelleen.",
@@ -1934,6 +1937,16 @@
     "table": "Taulukko",
     "ticked": "Tehty",
     "notTicked": "Ei tehty",
+    "app": {
+      "title": "Tee tästä sovellus",
+      "intro": "Tästä vastauksesta tulee sinun sovelluksesi, jonka voit avata uudelleen aina kun tarvitset sitä.",
+      "keeps": "Sen asetukset, taulukot ja painikkeet toimivat kuten täälläkin.",
+      "keys": "Avaimesi pysyvät holvissasi: sovellus tietää vain, mitä API:ja se tarvitsee.",
+      "private": "Se pysyy luonnoksena, jota vain sinä voit nähdä, kunnes asennat tai julkaiset sen.",
+      "name": "Nimi",
+      "nameHint": "Jätä tyhjäksi, niin se ottaa vastauksen otsikon.",
+      "make": "Tee sovellus"
+    },
     "asked": "Kysyit:",
     "none": "Tähän pyyntöön ei ole vastausta.",
     "copy": {
@@ -2043,6 +2056,61 @@
       "onAnother": "Tämä malli on liian yksityiskohtainen puhelimen omaan näkymään. Avaa se toisella sovelluksella tai Bragnanissa tietokoneella.",
       "open": "Avaa toisella sovelluksella",
       "turn": "Liu'uta sormea kääntääksesi sitä."
+    },
+    "live": {
+      "settings": "Tietojen päivitys",
+      "refresh": "Lue uudelleen nyt",
+      "stale": "Uudelleenluku ei onnistunut: tässä on aiemmin näytetty sisältö.",
+      "empty": "Palvelulla {api} ei ole tässä mitään näytettävää.",
+      "ask": "Tämä osa lukee {asks} palvelusta {api}. Valitsit, että sinulta kysytään ensin.",
+      "allow": "Lue",
+      "readsOnly": "Vain luku: avaimesi pysyy palvelimella.",
+      "keep": "Säilytä luettu",
+      "keepHelp": "Jos avaat vastauksen uudelleen tämän ajan kuluessa, palvelusta {api} ei kysytä mitään.",
+      "keepNone": "Älä säilytä",
+      "every": "Lue uudelleen automaattisesti",
+      "everyHelp": "Vain, kun vastaus on näytöllä.",
+      "everyNone": "Ei koskaan",
+      "seconds": "{n, plural, one {# sekunti} other {# sekuntia}}",
+      "minutes": "{n, plural, one {# minuutti} other {# minuuttia}}",
+      "hours": "{n, plural, one {# tunti} other {# tuntia}}",
+      "days": "{n, plural, one {# päivä} other {# päivää}}",
+      "apis": "Avaa omat API:t",
+      "permissions": "Avaa Käyttöoikeudet",
+      "waysOut": "Avaa Internet-reitit",
+      "fix": "Pyydä Bragnania korjaamaan se",
+      "fixSay": "Kohdetta “{title}” ei voitu lukea palvelusta {api}. Korjaa se.",
+      "fixSaySend": "Painiketta “{title}” ei voitu lähettää kohteeseen {api}. Korjaa se.",
+      "unfinished": "Odota, että vastaus on valmis.",
+      "sendTitle": "Lähetetäänkö palveluun {api}?",
+      "sendFields": "Täyttämäsi tiedot lähetetään: {fields}.",
+      "sendWritten": "Vain tämän vastauksen sisältö lähetetään, ei mitään muuta sinusta.",
+      "sendOnce": "Tästä painikkeesta ei kysytä uudelleen.",
+      "sendEach": "Tämä poistaa jotain: sinulta kysytään joka kerta.",
+      "sentTo": "Lähetetty palveluun {api}.",
+      "said": "{api} vastasi: “{said}”",
+      "changed": "Tämän näyttämä sisältö on juuri muuttunut. Tarkista se ja paina sitten uudelleen.",
+      "again": "Täytä uudelleen",
+      "problems": {
+        "invalid": "Tämä osa ei ole kirjoitettu oikein.",
+        "waiting": "{api} odottaa hyväksyntääsi.",
+        "off": "{api} on pois päältä.",
+        "no_key": "Palvelulla {api} ei ole toimivaa avainta.",
+        "read_only": "Palvelua {api} saa lukea, mutta ei muuttaa. Voit sallia muutokset sen asetuksissa.",
+        "no_connection": "Yhtään API:a nimeltä {api} ei ole yhdistetty.",
+        "not_allowed": "Käyttöoikeutesi eivät salli Bragnanin käyttää tätä API:a.",
+        "unauthorized": "{api} hylkäsi avaimen, tai avain ei anna pääsyä tähän.",
+        "not_found": "Palvelulla {api} ei ole mitään tässä osoitteessa.",
+        "rate_limited": "Palvelulta {api} kysyttiin liian usein. Yritä myöhemmin uudelleen.",
+        "unreachable": "{api} ei vastaa tällä hetkellä.",
+        "timeout": "{api} vastasi liian hitaasti.",
+        "refused": "{api} hylkäsi pyynnön.",
+        "too_large": "{api} lähetti liikaa tässä näytettäväksi.",
+        "not_json": "{api} vastasi jollakin, joka ei ole dataa.",
+        "misfit": "Palvelun {api} vastaus ei sovi tähän.",
+        "way_out": "API:ille valittu internet-reitti ei päästänyt mitään läpi. Tarkista se tai poista se käytöstä kohdassa Internet-reitit.",
+        "address_refused": "Tämä API torjuu palvelimen osoitteen. Internet-reitti voi auttaa: valitse API:ille sellainen kohdassa Internet-reitit."
+      }
     }
   },
   "memory": {
@@ -4953,7 +5021,9 @@
       "secret": "Käytä sille antamaasi salaista tietoa: {name} (se ei koskaan näe arvoa)",
       "notifications": "Lähetä sinulle ilmoituksia",
       "toolWrite": "Muuta tietojaan työkalulla “{tool}”",
-      "toolExternal": "Toimi Bragnanin ulkopuolella työkalulla “{tool}” (kysyy ensin lupaasi)"
+      "toolExternal": "Toimi Bragnanin ulkopuolella työkalulla “{tool}” (kysyy ensin lupaasi)",
+      "apiRead": "Lue {asks} kohteesta {api} valitsemasi yhteyden kautta",
+      "apiSend": "Lähetä {asks} kohteeseen {api}, kun painat sen painiketta"
     },
     "secrets": {
       "isSet": "Tallennettu.",
@@ -5150,6 +5220,37 @@
         "hint": "Täällä kirjoitetut sovellukset ja taidot pysyvät tässä instanssissa."
       },
       "quotas": "Joka tapauksessa kukin henkilö lähettää enintään {$personPerDay} sovellusta tai taitoa päivässä, {$personPending} odottaa arviointia, ja koko instanssi {$instancePerDay} päivässä, {$instancePending} odottaa."
+    },
+    "connect": {
+      "gone": "Tätä sovellusta ei ole enää asennettu tai se on pois päältä.",
+      "through": "Yhteydet: {connections}",
+      "missing": "{name} odottaa yhteyttä: {apis}.",
+      "setUp": "Määritä",
+      "askSetUp": "Pyydä Bragnania määrittämään se puolestani",
+      "askSetUpSay": "Määritä sovellus “{name}” ({id}) puolestani: etsi, mitä API-yhteyksiäni se tarvitsee, ja yhdistä se.",
+      "title": "Määritä {name}",
+      "intro": "Valitse, minkä yhteyksiesi kautta sovellus toimii. Avaimesi pysyvät holvissasi: sovellus ei koskaan näe niitä.",
+      "listLabel": "API:t, joita tämä sovellus tarvitsee",
+      "reads": "Se lukee",
+      "sends": "Sen painikkeet lähettävät",
+      "connection": "Yhteys",
+      "connectionHint": "Yksi yhteyksistäsi kohteeseen {api}.",
+      "noneFits": "Sinulla ei ole vielä yhteyttä kohteeseen {api}: lisää sellainen omalla avaimellasi.",
+      "choose": "Valitse yhteys",
+      "sameApi": "Tähän API:iin",
+      "otherApis": "Muut API:si",
+      "add": "Lisää yhteys",
+      "otherTitle": "Käytetäänkö toista API:a?",
+      "otherBody": "Tämän sovelluksen API on {api}. Yhteydellä “{connection}” sen lukemat tiedot eivät välttämättä näy, ja sen painikkeet lähettävät sinne.",
+      "otherConfirm": "Käytä silti",
+      "openApis": "Avaa omat API:t",
+      "turnOn": "Ota käyttöön",
+      "allowChanges": "Salli muutokset",
+      "problems": {
+        "off": "“{connection}” on pois päältä.",
+        "waiting": "“{connection}” odottaa hyväksyntääsi.",
+        "read_only": "“{connection}” voidaan lukea, mutta ei muuttaa: tämän sovelluksen painikkeet eivät voi lähettää mitään."
+      }
     }
   },
   "skills": {
@@ -7267,12 +7368,27 @@
         "hidden": "Piilotettu koodi",
         "instructions": "Avustajalle annetut käskyt",
         "injection": "Jonkun kirjoittaman turvaton käyttö",
+        "personal": "Jotain henkilökohtaista",
         "other": "Muu"
       },
       "codes": {
         "hidden_characters": "Näkymättömiä merkkejä tai merkkejä, jotka muuttavat koodin näyttöjärjestystä.",
         "packed_code": "Koodi kirjoitettu yhdelle erittäin pitkälle riville, jota kukaan ei voi lukea.",
-        "unused_host": "Sovellus pyytää pääsyä osoitteeseen {value}, mutta mikään sen tiedostoista ei käytä tätä osoitetta."
+        "unused_host": "Sovellus pyytää pääsyä osoitteeseen {value}, mutta mikään sen tiedostoista ei käytä tätä osoitetta.",
+        "personal_email": "Sähköpostiosoite: {value}",
+        "personal_phone": "Puhelinnumero: {value}",
+        "personal_iban": "Pankkitili: {value}",
+        "personal_name": "Koko nimesi: {value}",
+        "personal_link": "Linkki johonkin tiedostoosi tai johonkuhun Ihmiset-osiossa."
+      },
+      "personal": {
+        "title": "Se sisältää jotain henkilökohtaista",
+        "body": "Kaikki, jotka asentavat tämän sovelluksen, näkisivät sen. Bragnan voi poistaa sen puolestasi, tai voit lähettää sovelluksen sellaisenaan.",
+        "fix": "Pyydä Bragnania korjaamaan se",
+        "fixSay": "Sovellusluonnos “{name}” ({id}) sisältää turvatarkastuksen mukaan jotain henkilökohtaista. Poista se, rakenna sovellus uudelleen ja kerro, mitä muutit.",
+        "first": "Korjauta se tai ilmoita, että lähetät sovelluksen sellaisenaan.",
+        "keep": "Lähetä muuttamatta mitään",
+        "keepHint": "Se, mitä tarkastus löysi, jää sovellukseen kaikkien nähtäväksi."
       }
     }
   },
@@ -8634,6 +8750,7 @@
       "admin_models_choice": "Muutti kuka voi valita mallin viestiä kohden",
       "admin_models_code_on_performance": "Otti käyttöön tai pois käytöstä koodin suorituskykymallit",
       "workspace_models_choice": "Muutti kuka voi valita mallin tilassa",
+      "answer_sent": "Lähetti jotain API:lle vastauksesta",
       "api_connection_added": "Yhdisti API:n",
       "api_connection_proposed": "Ehdotti yhdistettävää API:a",
       "api_connection_declined": "Hylkäsi ehdotetun API:n",
@@ -8648,7 +8765,8 @@
       "admin_kits_remove": "Poisti tietopaketin",
       "way_out_added": "Internet-reitti lisätty",
       "way_out_changed": "Internet-reittiä muutettu",
-      "way_out_removed": "Internet-reitti poistettu"
+      "way_out_removed": "Internet-reitti poistettu",
+      "app_connection_chosen": "Valitsi yhteyden, jonka kautta sovellus toimii"
     },
     "areas": {
       "admin": "hallinto",
@@ -9310,7 +9428,10 @@
       "change_instance_setting": "Muuta instanssin asetusta",
       "propose_setting": "Ehdota asetusta",
       "teach_model": "Opeta pienelle mallille tehtävä",
-      "train_robot": "Kouluta robottia simulaatiossa"
+      "train_robot": "Kouluta robottia simulaatiossa",
+      "app_from_answer": "Tee sovellus vastauksesta",
+      "app_page_apis": "Katso sovelluksen tarvitsemat API:t",
+      "app_page_connect": "Yhdistä sovellus API:iin"
     },
     "about": {
       "addresses_create": "Luo aliaksen tai väliaikaisen osoitteen, joka toimittaa sinulle.",
@@ -9427,7 +9548,10 @@
       "change_instance_setting": "Muuttaa asetusta kaikille tässä Bragnanissa, kun ylläpitäjä hyväksyy.",
       "propose_setting": "Näyttää kortin, jossa on täytetty asetus, kun jokin on tiellä pyyntösi toteutumiselle; mikään ei muutu ennen kuin hyväksyt.",
       "teach_model": "Sisältää esimerkkejä, jotka on kirjoitettu opettamaan pienelle mallille yksi tehtävä, ja kertoo missä kukin on.",
-      "train_robot": "Sisältää simuloidun robotin, joka oppii yrittämällä, ja kertoo kuinka hyvin se pärjää."
+      "train_robot": "Sisältää simuloidun robotin, joka oppii yrittämällä, ja kertoo kuinka hyvin se pärjää.",
+      "app_from_answer": "Muuttaa vastauksen, jossa on asetuksia tai painikkeita, omaksi sovellukseksesi.",
+      "app_page_apis": "Tarkastelee, mitä API:ja sovelluksesi tarvitsevat ja mitkä yhteyksistäsi sopivat.",
+      "app_page_connect": "Valitsee, minkä API-yhteytesi kautta sovellus toimii."
     },
     "details": {
       "addresses_create": "Luo osoitteen tämän palvelimen verkkotunnuksella, joka toimittaa viestit pääosoitteeseesi: aliaksen haluamallasi nimellä tai tilapäisen osoitteen satunnaisella nimellä, esimerkiksi rekisteröitymistä varten. Tilapäinen osoite lakkaa vastaanottamasta viestejä annetun ajan jälkeen, yhdestä tunnista {$addressDays} päivään. Hyväksyt jokaisen osoitteen ennen sen luomista.",
@@ -9544,7 +9668,10 @@
       "change_instance_setting": "Ylläpitäjille: tiedostokoot, tila henkilöä kohden, säilytysaika, kirjautumisen kestot, pyyntöjen rajoitukset, mallin uudelleenyritykset ja oppiminen. Se kysyy joka kerta, jokaisessa tilassa, nykyisen ja uuden arvon kanssa. Se, mikä vaatii salasanasi tai avaimen (kirjautuminen, verkko, luottamus, palvelut, keskustelusovellukset), ei koskaan muutu keskustelusta: se antaa sinulle linkin näyttöön. Jokainen muutos on tarkastuslokiin.",
       "propose_setting": "Kun jokin on pois päältä, ei asetettu tai liian alhainen estää sitä tekemästä mitä pyysit, se näyttää kortin vastauksensa alla, jossa asetus on täytetty, nykyinen arvo ja uusi arvo. Mikään ei muutu ennen kuin hyväksyt, samoilla tarkistuksilla kuin näyttö: salasanasi arkaluonteisille asioille, ja itse näyttö täytettynä, kun avainta tarvitaan. Mitä roolisi ei kata, lähetetään ylläpitäjillesi, jos haluat. Se ei koskaan ehdota avainta, eikä sitä, mikä päättää kuka kirjautuu sisään tai kenen koodiin luotetaan. Luettuaan verkkosivun tai sähköpostin, se ei täytä mitään osoitetta eikä mitään, mikä kysyy salasanaa.",
       "teach_model": "Avustaja antaa päämallisi kirjoittaa esimerkit, mikä lasketaan käyttöösi, ja kertoo kun ne ovat luettavissa. Se ei voi lukea niitä puolestasi, valita palvelua tai sen hintaa, tai lähettää mitään: vain sinä teet sen mallin sivulla.",
-      "train_robot": "Robottia simuloidaan tällä palvelimella, internetittömässä verstaassa, {$robotMinutes} – {$robotMostMinutes} minuuttia, yksi kerrallaan. Tulos, kohtaus ja numerotaulukko, menee Tiedostoihisi. Se ei ohjaa oikeaa robottia."
+      "train_robot": "Robottia simuloidaan tällä palvelimella, internetittömässä verstaassa, {$robotMinutes} – {$robotMostMinutes} minuuttia, yksi kerrallaan. Tulos, kohtaus ja numerotaulukko, menee Tiedostoihisi. Se ei ohjaa oikeaa robottia.",
+      "app_from_answer": "Säilyttää keskustelun aiemman vastauksen sovelluksen sivuna sanasta sanaan, kun pyydät sitä. Se on luonnos, jonka vain sinä näet: ennen asennusta sinulta kysytään lupa, eivätkä avaimesi ole koskaan siinä.",
+      "app_page_apis": "Listaa API:t, joita asennettujen sovellustesi sivut lukevat tai joihin ne lähettävät tietoja, mitä ne niiltä pyytävät, ja sinun yhteytesi samoihin API:hin. Se ei koskaan näe avaimiasi eikä muuta mitään.",
+      "app_page_connect": "Määrittää asennetun sovelluksen käyttämään omaa yhteyttäsi, vain siihen API:iin, jota varten sovellus on tehty. Hyväksyt sen ensin, ellet ole päättänyt toisin; avaimesi pysyy holvissasi, ja voit valita toisen yhteyden sovelluksen näytöllä."
     }
   },
   "notFound": {

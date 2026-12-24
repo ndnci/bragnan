@@ -134,6 +134,8 @@
     "picture": "Resim",
     "change_in_app": "Bu değerleri Bragnan uygulamasında değiştirin: her şey yeniden hesaplanır.",
     "play_in_app": "Çevirin ve Bragnan uygulamasında oynatın.",
+    "live_in_app": "Bu canlı okunuyor: görmek için Bragnan uygulamasında yanıtı açın.",
+    "send_in_app": "Doldurun ve Bragnan uygulamasında gönderin.",
     "answer_form": "Buraya tek bir mesajla cevap verin.",
     "answer_choice": "Bir sayıyla veya kendi kelimelerinizle cevap verin.",
     "answer_choices": "Bir veya daha fazla sayıyla veya kendi kelimelerinizle cevap verin.",

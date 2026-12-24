@@ -1,5 +1,6 @@
 "use client";
 
+import { canBeApp } from "@bragnan/client/answerApp";
 import { Button } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
 import { useQueryClient } from "@tanstack/react-query";
@@ -30,6 +31,7 @@ import { TopicNote } from "./run/TopicNote";
 import { AnswerCard } from "./answer/AnswerCard";
 import { TopicNav } from "./requests/TopicNav";
 import { AnswerValues } from "./answer/context";
+import { MakeApp } from "./answer/MakeApp";
 import { HelperCorona, HelperCount } from "./helpers/HelperCorona";
 import { Hologram } from "./hologram/Hologram";
 import type { Projection } from "@bragnan/presence/projection";
@@ -225,6 +227,8 @@ export function RunResult({
     />
   );
   const stopped = phase === "succeeded" ? view.stopped : null;
+  const canMakeApp = useMemo(() => done && canBeApp(text), [done, text]);
+  const [making, setMaking] = useState(false);
   const answered =
     text !== "" || scripts.length > 0 || apis.size > 0 || proposals.length > 0 || view.created.length > 0;
   useLayoutEffect(() => {
@@ -290,6 +294,7 @@ export function RunResult({
             full={full}
             onFull={showAnswer}
             onDetails={() => showDetails(true)}
+            onApp={canMakeApp ? () => setMaking(true) : undefined}
             question={whole}
             answered={answered}
             text={text}
@@ -299,7 +304,7 @@ export function RunResult({
           >
             {text && (
               <div data-testid="agent-reply">
-                <AnswerValues id={runId} ask={onAsk} asking={asking}>
+                <AnswerValues id={runId} ask={onAsk} asking={asking} written={done}>
                   <Markdown views writing={!done} source={shownText} className="answer-text" />
                 </AnswerValues>
               </div>
@@ -324,6 +329,7 @@ export function RunResult({
           </AnswerCard>
         )}
       </section>
+      {making && <MakeApp runId={runId} onClose={() => setMaking(false)} />}
       {live && <LiveBrowser runId={runId} opened onClose={() => setLive(null)} reason={live.reason} />}
       {helpers && <HelpersWindow runId={runId} helper={helpers === true ? null : helpers} busy={!done} />}
       {details && (

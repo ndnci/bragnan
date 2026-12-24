@@ -115,7 +115,10 @@
       "change_instance_setting": "Change a setting of the instance",
       "propose_setting": "Propose a setting",
       "teach_model": "Teach a small model a task",
-      "train_robot": "Train a robot in a simulation"
+      "train_robot": "Train a robot in a simulation",
+      "app_from_answer": "Make an app from an answer",
+      "app_page_apis": "See the APIs an app needs",
+      "app_page_connect": "Connect an app to an API"
     },
     "subjects": {
       "memory": "Memory",
@@ -286,6 +289,17 @@
       "full": "Full screen"
     },
     "steered": "Instruction added. Bragnan will take it into account.",
+    "makeApp": {
+      "title": "Make an app of this",
+      "intro": "This answer becomes an app of yours, to open again whenever you need it.",
+      "keeps": "Its settings, tables and buttons work as they do here.",
+      "keys": "Your keys stay in your vault: the app only knows which APIs it needs.",
+      "private": "It stays a draft that only you can see until you install or publish it.",
+      "name": "Name",
+      "nameHint": "Leave it empty to take the title of the answer.",
+      "make": "Make the app",
+      "gone": "An API this answer uses is no longer connected. Connect it again first."
+    },
     "demo": {
       "notice": "Fictional data. What you change is gone when you leave.",
       "tryAsking": "Try asking",
@@ -1034,7 +1048,10 @@
       "change_instance_setting": "Modifier un paramètre de l'instance",
       "propose_setting": "Proposer un réglage",
       "teach_model": "Enseigner une tâche à un petit modèle",
-      "train_robot": "Entraîner un robot dans une simulation"
+      "train_robot": "Entraîner un robot dans une simulation",
+      "app_from_answer": "Créer une app à partir d’une réponse",
+      "app_page_apis": "Voir les API dont une app a besoin",
+      "app_page_connect": "Connecter une app à une API"
     },
     "subjects": {
       "memory": "Mémoire",
@@ -1205,6 +1222,17 @@
       "full": "Plein écran"
     },
     "steered": "Instruction ajoutée. Bragnan va en tenir compte.",
+    "makeApp": {
+      "title": "En faire une app",
+      "intro": "Cette réponse devient une de vos apps, que vous pouvez rouvrir quand vous en avez besoin.",
+      "keeps": "Ses paramètres, tableaux et boutons fonctionnent comme ici.",
+      "keys": "Vos clés restent dans votre coffre : l’app sait seulement de quelles API elle a besoin.",
+      "private": "Elle reste un brouillon que vous seul pouvez voir, jusqu’à ce que vous l’installiez ou la publiiez.",
+      "name": "Nom",
+      "nameHint": "Laissez vide pour reprendre le titre de la réponse.",
+      "make": "Créer l’app",
+      "gone": "Une API utilisée par cette réponse n’est plus connectée. Reconnectez-la d’abord."
+    },
     "demo": {
       "notice": "Données fictives. Vos changements disparaissent quand vous partez.",
       "tryAsking": "Essayez",
@@ -1953,7 +1981,10 @@
       "change_instance_setting": "Cambiar una configuración de la instancia",
       "propose_setting": "Proponer una configuración",
       "teach_model": "Enseñar una tarea a un modelo pequeño",
-      "train_robot": "Entrenar un robot en una simulación"
+      "train_robot": "Entrenar un robot en una simulación",
+      "app_from_answer": "Crear una app a partir de una respuesta",
+      "app_page_apis": "Ver las API que necesita una app",
+      "app_page_connect": "Conectar una app a una API"
     },
     "subjects": {
       "memory": "Memoria",
@@ -2124,6 +2155,17 @@
       "full": "Pantalla completa"
     },
     "steered": "Instrucción añadida. Bragnan la tendrá en cuenta.",
+    "makeApp": {
+      "title": "Crear una app con esto",
+      "intro": "Esta respuesta se convierte en una app tuya, para abrirla de nuevo cuando la necesites.",
+      "keeps": "Sus ajustes, tablas y botones funcionan como aquí.",
+      "keys": "Tus claves permanecen en tu bóveda: la app solo sabe qué API necesita.",
+      "private": "Permanece como borrador que solo tú puedes ver hasta que la instales o publiques.",
+      "name": "Nombre",
+      "nameHint": "Déjalo vacío para tomar el título de la respuesta.",
+      "make": "Crear la app",
+      "gone": "Una API que usa esta respuesta ya no está conectada. Vuelve a conectarla primero."
+    },
     "demo": {
       "notice": "Datos ficticios. Lo que cambies desaparece al salir.",
       "tryAsking": "Prueba a preguntar",
@@ -2872,7 +2914,10 @@
       "change_instance_setting": "Modifica un'impostazione dell'istanza",
       "propose_setting": "Proponi un'impostazione",
       "teach_model": "Insegna un compito a un piccolo modello",
-      "train_robot": "Addestra un robot in una simulazione"
+      "train_robot": "Addestra un robot in una simulazione",
+      "app_from_answer": "Creare un'app da una risposta",
+      "app_page_apis": "Vedere le API di cui un'app ha bisogno",
+      "app_page_connect": "Collegare un'app a un'API"
     },
     "subjects": {
       "memory": "Memoria",
@@ -3043,6 +3088,17 @@
       "full": "Schermo intero"
     },
     "steered": "Istruzione aggiunta. Bragnan ne terrà conto.",
+    "makeApp": {
+      "title": "Farne un'app",
+      "intro": "Questa risposta diventa una tua app, da riaprire ogni volta che ti serve.",
+      "keeps": "Le sue impostazioni, tabelle e pulsanti funzionano come qui.",
+      "keys": "Le tue chiavi rimangono nella tua cassaforte: l'app sa solo quali API le servono.",
+      "private": "Rimane una bozza che solo tu puoi vedere finché non la installi o pubblichi.",
+      "name": "Nome",
+      "nameHint": "Lascia vuoto per usare il titolo della risposta.",
+      "make": "Creare l'app",
+      "gone": "Un'API utilizzata da questa risposta non è più collegata. Ricollegala prima."
+    },
     "demo": {
       "notice": "Dati fittizi. Le modifiche spariscono quando esci.",
       "tryAsking": "Prova a chiedere",
@@ -3791,7 +3847,10 @@
       "change_instance_setting": "Eine Einstellung der Instanz ändern",
       "propose_setting": "Einstellung vorschlagen",
       "teach_model": "Einem kleinen Modell eine Aufgabe beibringen",
-      "train_robot": "Einen Roboter in einer Simulation trainieren"
+      "train_robot": "Einen Roboter in einer Simulation trainieren",
+      "app_from_answer": "App aus einer Antwort erstellen",
+      "app_page_apis": "APIs anzeigen, die eine App benötigt",
+      "app_page_connect": "App mit einer API verbinden"
     },
     "subjects": {
       "memory": "Gedächtnis",
@@ -3962,6 +4021,17 @@
       "full": "Vollbild"
     },
     "steered": "Anweisung hinzugefügt. Bragnan berücksichtigt sie.",
+    "makeApp": {
+      "title": "Daraus eine App machen",
+      "intro": "Diese Antwort wird zu einer deiner Apps, die du jederzeit wieder öffnen kannst, wenn du sie brauchst.",
+      "keeps": "Ihre Einstellungen, Tabellen und Schaltflächen funktionieren wie hier.",
+      "keys": "Deine Schlüssel bleiben in deinem Tresor: Die App weiß nur, welche APIs sie benötigt.",
+      "private": "Sie bleibt ein Entwurf, den nur du sehen kannst, bis du sie installierst oder veröffentlichst.",
+      "name": "Name",
+      "nameHint": "Leer lassen, um den Titel der Antwort zu übernehmen.",
+      "make": "App erstellen",
+      "gone": "Eine API, die diese Antwort verwendet, ist nicht mehr verbunden. Verbinde sie zuerst wieder."
+    },
     "demo": {
       "notice": "Fiktive Daten. Änderungen gehen verloren, wenn du die Seite verlässt.",
       "tryAsking": "Probier mal",
@@ -4710,7 +4780,10 @@
       "change_instance_setting": "Een instelling van de instantie wijzigen",
       "propose_setting": "Stel een instelling voor",
       "teach_model": "Een klein model een taak leren",
-      "train_robot": "Train een robot in een simulatie"
+      "train_robot": "Train een robot in een simulatie",
+      "app_from_answer": "Een app maken van een antwoord",
+      "app_page_apis": "De API's bekijken die een app nodig heeft",
+      "app_page_connect": "Een app met een API verbinden"
     },
     "subjects": {
       "memory": "Geheugen",
@@ -4881,6 +4954,17 @@
       "full": "Volledig scherm"
     },
     "steered": "Instructie toegevoegd. Bragnan zal er rekening mee houden.",
+    "makeApp": {
+      "title": "Hier een app van maken",
+      "intro": "Dit antwoord wordt een app van jou, die je weer opent wanneer je hem nodig hebt.",
+      "keeps": "De instellingen, tabellen en knoppen werken zoals ze hier doen.",
+      "keys": "Je sleutels blijven in je kluis: de app weet alleen welke API's hij nodig heeft.",
+      "private": "Het blijft een concept dat alleen jij kunt zien totdat je het installeert of publiceert.",
+      "name": "Naam",
+      "nameHint": "Laat leeg om de titel van het antwoord over te nemen.",
+      "make": "App maken",
+      "gone": "Een API die dit antwoord gebruikt, is niet meer verbonden. Verbind deze eerst opnieuw."
+    },
     "demo": {
       "notice": "Fictieve gegevens. Wat je wijzigt, is verdwenen wanneer je weggaat.",
       "tryAsking": "Probeer te vragen",
@@ -5629,7 +5713,10 @@
       "change_instance_setting": "Alterar uma configuração da instância",
       "propose_setting": "Propor uma configuração",
       "teach_model": "Ensinar uma tarefa a um modelo pequeno",
-      "train_robot": "Treinar um robô numa simulação"
+      "train_robot": "Treinar um robô numa simulação",
+      "app_from_answer": "Criar uma aplicação a partir de uma resposta",
+      "app_page_apis": "Ver as API de que uma aplicação precisa",
+      "app_page_connect": "Ligar uma aplicação a uma API"
     },
     "subjects": {
       "memory": "Memória",
@@ -5800,6 +5887,17 @@
       "full": "Ecrã inteiro"
     },
     "steered": "Instrução adicionada. O Bragnan terá em conta.",
+    "makeApp": {
+      "title": "Criar uma aplicação a partir disto",
+      "intro": "Esta resposta torna-se uma aplicação sua, para abrir novamente sempre que precisar.",
+      "keeps": "As suas definições, tabelas e botões funcionam como aqui.",
+      "keys": "As suas chaves permanecem no seu cofre: a aplicação só sabe de que APIs precisa.",
+      "private": "Continua a ser um rascunho que só o seu dono vê, até ser instalada ou publicada.",
+      "name": "Nome",
+      "nameHint": "Deixe em branco para usar o título da resposta.",
+      "make": "Criar a aplicação",
+      "gone": "Uma API que esta resposta usa já não está ligada. Ligue-a novamente primeiro."
+    },
     "demo": {
       "notice": "Dados fictícios. O que o utilizador altera desaparece quando sai.",
       "tryAsking": "Tente perguntar",
@@ -6548,7 +6646,10 @@
       "change_instance_setting": "Ändra en inställning för instansen",
       "propose_setting": "Föreslå en inställning",
       "teach_model": "Lär en liten modell en uppgift",
-      "train_robot": "Träna en robot i en simulering"
+      "train_robot": "Träna en robot i en simulering",
+      "app_from_answer": "Skapa en app från ett svar",
+      "app_page_apis": "Se API:erna som en app behöver",
+      "app_page_connect": "Anslut en app till ett API"
     },
     "subjects": {
       "memory": "Minne",
@@ -6719,6 +6820,17 @@
       "full": "Fullskärm"
     },
     "steered": "Instruktion tillagd. Bragnan kommer att ta hänsyn till den.",
+    "makeApp": {
+      "title": "Gör en app av det här",
+      "intro": "Det här svaret blir en egen app, som du öppnar igen när du behöver den.",
+      "keeps": "Dess inställningar, tabeller och knappar fungerar som de gör här.",
+      "keys": "Dina nycklar stannar i ditt valv: appen vet bara vilka API:er den behöver.",
+      "private": "Den förblir ett utkast som bara du kan se tills du installerar eller publicerar den.",
+      "name": "Namn",
+      "nameHint": "Lämna tomt för att ta svarets titel.",
+      "make": "Skapa appen",
+      "gone": "Ett API som det här svaret använder är inte längre anslutet. Anslut det igen först."
+    },
     "demo": {
       "notice": "Fiktiva data. Det du ändrar är borta när du lämnar.",
       "tryAsking": "Prova att fråga",
@@ -7467,7 +7579,10 @@
       "change_instance_setting": "Ændre en indstilling for instansen",
       "propose_setting": "Foreslå en indstilling",
       "teach_model": "Lær en lille model en opgave",
-      "train_robot": "Træn en robot i en simulering"
+      "train_robot": "Træn en robot i en simulering",
+      "app_from_answer": "Lav en app ud fra et svar",
+      "app_page_apis": "Se de API'er, en app har brug for",
+      "app_page_connect": "Forbind en app til et API"
     },
     "subjects": {
       "memory": "Hukommelse",
@@ -7638,6 +7753,17 @@
       "full": "Fuld skærm"
     },
     "steered": "Instruktion tilføjet. Bragnan tager det i betragtning.",
+    "makeApp": {
+      "title": "Lav en app af dette",
+      "intro": "Dette svar bliver en af dine apps, som du kan åbne igen, når du har brug for den.",
+      "keeps": "Dets indstillinger, tabeller og knapper fungerer, som de gør her.",
+      "keys": "Dine nøgler forbliver i din boks: appen ved kun, hvilke API'er den har brug for.",
+      "private": "Den forbliver et udkast, som kun du kan se, indtil du installerer eller offentliggør den.",
+      "name": "Navn",
+      "nameHint": "Lad feltet være tomt for at bruge svarets titel.",
+      "make": "Lav appen",
+      "gone": "Et API, som dette svar bruger, er ikke længere tilsluttet. Tilslut det igen først."
+    },
     "demo": {
       "notice": "Fiktive data. Det, du ændrer, er væk, når du forlader siden.",
       "tryAsking": "Prøv at spørge",
@@ -8386,7 +8512,10 @@
       "change_instance_setting": "Endre en innstilling for instansen",
       "propose_setting": "Foreslå en innstilling",
       "teach_model": "Lær en liten modell en oppgave",
-      "train_robot": "Tren en robot i en simulering"
+      "train_robot": "Tren en robot i en simulering",
+      "app_from_answer": "Lag en app fra et svar",
+      "app_page_apis": "Se API-ene en app trenger",
+      "app_page_connect": "Koble en app til en API"
     },
     "subjects": {
       "memory": "Minne",
@@ -8557,6 +8686,17 @@
       "full": "Fullskjerm"
     },
     "steered": "Instruksjon lagt til. Bragnan vil ta hensyn til den.",
+    "makeApp": {
+      "title": "Lag en app av dette",
+      "intro": "Dette svaret blir en av appene dine, som du kan åpne igjen når du trenger den.",
+      "keeps": "Innstillingene, tabellene og knappene fungerer som de gjør her.",
+      "keys": "Nøklene dine forblir i hvelvet ditt: appen vet bare hvilke API-er den trenger.",
+      "private": "Den forblir et utkast som bare du kan se til du installerer eller publiserer den.",
+      "name": "Navn",
+      "nameHint": "La det stå tomt for å bruke tittelen på svaret.",
+      "make": "Lag appen",
+      "gone": "En API som dette svaret bruker, er ikke lenger tilkoblet. Koble den til igjen først."
+    },
     "demo": {
       "notice": "Fiktive data. Det du endrer forsvinner når du går.",
       "tryAsking": "Prøv å spørre",
@@ -9305,7 +9445,10 @@
       "change_instance_setting": "Muuta instanssin asetusta",
       "propose_setting": "Ehdota asetusta",
       "teach_model": "Opeta pienelle mallille tehtävä",
-      "train_robot": "Kouluta robottia simulaatiossa"
+      "train_robot": "Kouluta robottia simulaatiossa",
+      "app_from_answer": "Tee sovellus vastauksesta",
+      "app_page_apis": "Katso sovelluksen tarvitsemat API:t",
+      "app_page_connect": "Yhdistä sovellus API:iin"
     },
     "subjects": {
       "memory": "Muisti",
@@ -9476,6 +9619,17 @@
       "full": "Koko näyttö"
     },
     "steered": "Ohje lisätty. Bragnan ottaa sen huomioon.",
+    "makeApp": {
+      "title": "Tee tästä sovellus",
+      "intro": "Tästä vastauksesta tulee sinun sovelluksesi, jonka voit avata uudelleen aina kun tarvitset sitä.",
+      "keeps": "Sen asetukset, taulukot ja painikkeet toimivat kuten täälläkin.",
+      "keys": "Avaimesi pysyvät holvissasi: sovellus tietää vain, mitä API:ja se tarvitsee.",
+      "private": "Se pysyy luonnoksena, jota vain sinä voit nähdä, kunnes asennat tai julkaiset sen.",
+      "name": "Nimi",
+      "nameHint": "Jätä tyhjäksi, niin se ottaa vastauksen otsikon.",
+      "make": "Tee sovellus",
+      "gone": "Tämän vastauksen käyttämä API ei ole enää yhdistetty. Yhdistä se ensin uudelleen."
+    },
     "demo": {
       "notice": "Kuvitteellisia tietoja. Muutokset katoavat, kun poistut.",
       "tryAsking": "Kokeile kysyä",
@@ -10224,7 +10378,10 @@
       "change_instance_setting": "更改实例设置",
       "propose_setting": "建议设置",
       "teach_model": "教小模型执行任务",
-      "train_robot": "在模拟中训练机器人"
+      "train_robot": "在模拟中训练机器人",
+      "app_from_answer": "从回答创建应用",
+      "app_page_apis": "查看应用所需的API",
+      "app_page_connect": "将应用连接到API"
     },
     "subjects": {
       "memory": "记忆",
@@ -10395,6 +10552,17 @@
       "full": "全屏"
     },
     "steered": "已添加指令。Bragnan 将予以考虑。",
+    "makeApp": {
+      "title": "将其制作成应用",
+      "intro": "此回答将成为您的应用，需要时可随时再次打开。",
+      "keeps": "其设置、表格和按钮的用法与这里相同。",
+      "keys": "您的密钥保留在保险库中：应用仅知道需要哪些API。",
+      "private": "在您安装或发布之前，它一直是只有您能看到的草稿。",
+      "name": "名称",
+      "nameHint": "留空则使用回答的标题。",
+      "make": "制作应用",
+      "gone": "此回答使用的某个 API 已不再连接。请先重新连接。"
+    },
     "demo": {
       "notice": "虚构数据。您所做的更改在离开后将消失。",
       "tryAsking": "尝试询问",
@@ -11143,7 +11311,10 @@
       "change_instance_setting": "インスタンスの設定を変更する",
       "propose_setting": "設定を提案する",
       "teach_model": "小さなモデルにタスクを教える",
-      "train_robot": "シミュレーションでロボットを訓練する"
+      "train_robot": "シミュレーションでロボットを訓練する",
+      "app_from_answer": "回答からアプリを作成",
+      "app_page_apis": "アプリが必要とするAPIを確認",
+      "app_page_connect": "アプリをAPIに接続"
     },
     "subjects": {
       "memory": "メモリー",
@@ -11314,6 +11485,17 @@
       "full": "全画面"
     },
     "steered": "指示が追加されました。Bragnan が考慮します。",
+    "makeApp": {
+      "title": "これをアプリにする",
+      "intro": "この回答があなたのアプリになり、必要なときにいつでも開けます。",
+      "keeps": "設定、テーブル、ボタンはここと同じように動作します。",
+      "keys": "あなたのキーはボールトに残ります。アプリが知っているのは、必要なAPIだけです。",
+      "private": "インストールまたは公開するまでは、あなただけが見られる下書きのままです。",
+      "name": "名前",
+      "nameHint": "空欄のままにすると、回答のタイトルが使用されます。",
+      "make": "アプリを作成",
+      "gone": "この回答が使用するAPIの接続が切れています。最初に再接続してください。"
+    },
     "demo": {
       "notice": "架空のデータです。変更した内容は離脱時に失われます。",
       "tryAsking": "質問してみる",
@@ -12062,7 +12244,10 @@
       "change_instance_setting": "인스턴스 설정 변경",
       "propose_setting": "설정 제안",
       "teach_model": "소형 모델에 작업 가르치기",
-      "train_robot": "시뮬레이션에서 로봇 훈련"
+      "train_robot": "시뮬레이션에서 로봇 훈련",
+      "app_from_answer": "답변에서 앱 만들기",
+      "app_page_apis": "앱에 필요한 API 보기",
+      "app_page_connect": "앱을 API에 연결"
     },
     "subjects": {
       "memory": "메모리",
@@ -12233,6 +12418,17 @@
       "full": "전체 화면"
     },
     "steered": "지시가 추가되었습니다. Bragnan이 이를 고려할 것입니다.",
+    "makeApp": {
+      "title": "이것으로 앱 만들기",
+      "intro": "이 답변이 내 앱이 되어 필요할 때마다 다시 열 수 있습니다.",
+      "keeps": "설정, 테이블, 버튼이 여기서처럼 작동합니다.",
+      "keys": "키는 보관함에 그대로 있습니다: 앱은 어떤 API가 필요한지만 압니다.",
+      "private": "설치하거나 게시할 때까지 나만 볼 수 있는 초안으로 남습니다.",
+      "name": "이름",
+      "nameHint": "비워두면 답변의 제목을 사용합니다.",
+      "make": "앱 만들기",
+      "gone": "이 답변이 사용하는 API가 더 이상 연결되지 않았습니다. 먼저 다시 연결하세요."
+    },
     "demo": {
       "notice": "가상 데이터입니다. 변경한 내용은 나가면 사라집니다.",
       "tryAsking": "질문해 보세요",
@@ -12981,7 +13177,10 @@
       "change_instance_setting": "تغيير إعداد في المثيل",
       "propose_setting": "اقتراح إعداد",
       "teach_model": "تعليم نموذج صغير مهمة",
-      "train_robot": "تدريب روبوت في محاكاة"
+      "train_robot": "تدريب روبوت في محاكاة",
+      "app_from_answer": "إنشاء تطبيق من إجابة",
+      "app_page_apis": "عرض واجهات برمجة التطبيقات التي يحتاجها التطبيق",
+      "app_page_connect": "ربط تطبيق بواجهة برمجة تطبيقات"
     },
     "subjects": {
       "memory": "الذاكرة",
@@ -13152,6 +13351,17 @@
       "full": "ملء الشاشة"
     },
     "steered": "تمت إضافة التعليمات. سيراعيها Bragnan.",
+    "makeApp": {
+      "title": "إنشاء تطبيق من هذا",
+      "intro": "تصبح هذه الإجابة تطبيقًا خاصًا بك، لتفتحه مرة أخرى كلما احتجت إليه.",
+      "keeps": "تعمل إعداداته وجداوله وأزراره كما تعمل هنا.",
+      "keys": "مفاتيحك تبقى في خزنتك: التطبيق يعرف فقط واجهات برمجة التطبيقات التي يحتاجها.",
+      "private": "يبقى مسودة لا يراها أحد غيرك حتى تثبته أو تنشره.",
+      "name": "الاسم",
+      "nameHint": "اتركه فارغًا لاستخدام عنوان الإجابة.",
+      "make": "إنشاء التطبيق",
+      "gone": "لم تعد إحدى واجهات برمجة التطبيقات التي تستخدمها هذه الإجابة متصلة. أعد توصيلها أولاً."
+    },
     "demo": {
       "notice": "بيانات خيالية. ما تغيره يختفي عندما تغادر.",
       "tryAsking": "جرب السؤال",
@@ -13900,7 +14110,10 @@
       "change_instance_setting": "इंस्टेंस की सेटिंग बदलें",
       "propose_setting": "एक सेटिंग प्रस्तावित करें",
       "teach_model": "एक छोटे मॉडल को कोई कार्य सिखाएं",
-      "train_robot": "सिमुलेशन में एक रोबोट को प्रशिक्षित करें"
+      "train_robot": "सिमुलेशन में एक रोबोट को प्रशिक्षित करें",
+      "app_from_answer": "उत्तर से ऐप बनाएं",
+      "app_page_apis": "ऐप को आवश्यक API देखें",
+      "app_page_connect": "ऐप को API से जोड़ें"
     },
     "subjects": {
       "memory": "मेमोरी",
@@ -14071,6 +14284,17 @@
       "full": "पूर्ण स्क्रीन"
     },
     "steered": "निर्देश जोड़ा गया। Bragnan इसे ध्यान में रखेगा।",
+    "makeApp": {
+      "title": "इससे ऐप बनाएँ",
+      "intro": "यह उत्तर आपका अपना ऐप बन जाता है, जिसे ज़रूरत पड़ने पर फिर से खोल सकते हैं।",
+      "keeps": "इसकी सेटिंग्स, तालिकाएँ और बटन यहाँ की तरह ही काम करते हैं।",
+      "keys": "आपकी कुंजियाँ आपके वॉल्ट में रहती हैं: ऐप केवल यह जानता है कि उसे किन API की आवश्यकता है।",
+      "private": "यह एक ड्राफ्ट बना रहता है जिसे केवल आप देख सकते हैं जब तक आप इसे इंस्टॉल या प्रकाशित नहीं करते।",
+      "name": "नाम",
+      "nameHint": "उत्तर का शीर्षक लेने के लिए इसे खाली छोड़ दें।",
+      "make": "ऐप बनाएँ",
+      "gone": "यह उत्तर जिस API का उपयोग करता है वह अब कनेक्ट नहीं है। पहले इसे फिर से कनेक्ट करें।"
+    },
     "demo": {
       "notice": "काल्पनिक डेटा। आप जो बदलते हैं वह आपके जाने पर गायब हो जाता है।",
       "tryAsking": "पूछकर देखें",
@@ -14819,7 +15043,10 @@
       "change_instance_setting": "Instansiyanın parametrini dəyişin",
       "propose_setting": "Parametr təklif et",
       "teach_model": "Kiçik bir modelə tapşırıq öyrət",
-      "train_robot": "Simulyasiyada robot öyrət"
+      "train_robot": "Simulyasiyada robot öyrət",
+      "app_from_answer": "Cavabdan tətbiq yarat",
+      "app_page_apis": "Tətbiqə lazım olan API-lərə bax",
+      "app_page_connect": "Tətbiqi API-yə qoş"
     },
     "subjects": {
       "memory": "Yaddaş",
@@ -14990,6 +15217,17 @@
       "full": "Tam ekran"
     },
     "steered": "Təlimat əlavə edildi. Bragnan bunu nəzərə alacaq.",
+    "makeApp": {
+      "title": "Bundan tətbiq yarat",
+      "intro": "Bu cavab sizin tətbiqiniz olur, nə vaxt lazım olsa, yenidən aça bilərsiniz.",
+      "keeps": "Onun parametrləri, cədvəlləri və düymələri burada olduğu kimi işləyir.",
+      "keys": "Açarlarınız anbarınızda qalır: tətbiq yalnız hansı API-lərə ehtiyacı olduğunu bilir.",
+      "private": "Siz onu quraşdırana və ya dərc edənə qədər yalnız sizin görə biləcəyiniz qaralama olaraq qalır.",
+      "name": "Ad",
+      "nameHint": "Cavabın başlığını götürmək üçün boş buraxın.",
+      "make": "Tətbiqi yarat",
+      "gone": "Bu cavabın istifadə etdiyi API artıq qoşulu deyil. Əvvəlcə onu yenidən qoşun."
+    },
     "demo": {
       "notice": "Uydurma məlumatlar. Dəyişdirdiyiniz şeylər ayrıldıqda silinir.",
       "tryAsking": "Sınayın soruşmaq",
@@ -15738,7 +15976,10 @@
       "change_instance_setting": "Փոխել օրինակի կարգավորումը",
       "propose_setting": "Առաջարկել կարգավորում",
       "teach_model": "Սովորեցնել փոքր մոդելին մի առաջադրանք",
-      "train_robot": "Վարժեցնել ռոբոտին սիմուլյացիայում"
+      "train_robot": "Վարժեցնել ռոբոտին սիմուլյացիայում",
+      "app_from_answer": "Հավելված ստեղծել պատասխանից",
+      "app_page_apis": "Տեսնել հավելվածին անհրաժեշտ API-ները",
+      "app_page_connect": "Հավելվածը միացնել API-ին"
     },
     "subjects": {
       "memory": "Հիշողություն",
@@ -15909,6 +16150,17 @@
       "full": "Լիաէկրան"
     },
     "steered": "Հրահանգն ավելացված է: Bragnan-ը հաշվի կառնի այն:",
+    "makeApp": {
+      "title": "Սրանից հավելված ստեղծել",
+      "intro": "Այս պատասխանը դառնում է ձեր հավելվածը, որը կարող եք նորից բացել, երբ անհրաժեշտ լինի:",
+      "keeps": "Նրա կարգավորումները, աղյուսակները և կոճակները աշխատում են այնպես, ինչպես այստեղ:",
+      "keys": "Ձեր բանալիները մնում են ձեր պահոցում. հավելվածը միայն գիտի, թե որ API-ներն է անհրաժեշտ:",
+      "private": "Այն մնում է սևագիր, որը կարող եք տեսնել միայն դուք, մինչև տեղադրեք կամ հրապարակեք այն:",
+      "name": "Անուն",
+      "nameHint": "Թողեք դատարկ՝ պատասխանի վերնագիրն օգտագործելու համար:",
+      "make": "Ստեղծել հավելվածը",
+      "gone": "API-ն, որն օգտագործում է այս պատասխանը, այլևս միացված չէ։ Նախ նորից միացրեք այն։"
+    },
     "demo": {
       "notice": "Հորինված տվյալներ: Այն, ինչ փոխում եք, կորչում է, երբ դուրս եք գալիս:",
       "tryAsking": "Փորձեք հարցնել",
@@ -16657,7 +16909,10 @@
       "change_instance_setting": "ინსტანციის პარამეტრის შეცვლა",
       "propose_setting": "პარამეტრის შემოთავაზება",
       "teach_model": "ასწავლეთ პატარა მოდელს დავალება",
-      "train_robot": "ავარჯიშეთ რობოტი სიმულაციაში"
+      "train_robot": "ავარჯიშეთ რობოტი სიმულაციაში",
+      "app_from_answer": "აპის შექმნა პასუხიდან",
+      "app_page_apis": "აპისთვის საჭირო API-ების ნახვა",
+      "app_page_connect": "აპის API-სთან დაკავშირება"
     },
     "subjects": {
       "memory": "მეხსიერება",
@@ -16828,6 +17083,17 @@
       "full": "სრული ეკრანი"
     },
     "steered": "ინსტრუქცია დამატებულია. Bragnan გაითვალისწინებს.",
+    "makeApp": {
+      "title": "ამისგან აპის შექმნა",
+      "intro": "ეს პასუხი გახდება თქვენი აპი, რომელიც შეგიძლიათ ხელახლა გახსნათ, როცა დაგჭირდებათ.",
+      "keeps": "მისი პარამეტრები, ცხრილები და ღილაკები მუშაობენ ისე, როგორც აქ.",
+      "keys": "თქვენი გასაღებები რჩება თქვენს საცავში: აპმა მხოლოდ ის იცის, რომელი API-ები სჭირდება.",
+      "private": "ის რჩება მონახაზად, რომელსაც მხოლოდ თქვენ ხედავთ, სანამ არ დააინსტალირებთ ან არ გამოაქვეყნებთ.",
+      "name": "სახელი",
+      "nameHint": "დატოვეთ ცარიელი, რომ პასუხის სათაური გამოიყენოს.",
+      "make": "აპის შექმნა",
+      "gone": "API, რომელსაც ეს პასუხი იყენებს, აღარ არის დაკავშირებული. ჯერ კვლავ დააკავშირეთ."
+    },
     "demo": {
       "notice": "ფიქტიური მონაცემები. რასაც შეცვლით, გაქრება, როცა წახვალთ.",
       "tryAsking": "სცადეთ ჰკითხოთ",
@@ -17576,7 +17842,10 @@
       "change_instance_setting": "Örnek ayarını değiştirin",
       "propose_setting": "Ayar önerin",
       "teach_model": "Küçük bir modele bir görev öğret",
-      "train_robot": "Bir simülasyonda robot eğit"
+      "train_robot": "Bir simülasyonda robot eğit",
+      "app_from_answer": "Bir yanıttan uygulama yap",
+      "app_page_apis": "Bir uygulamanın ihtiyaç duyduğu API'leri gör",
+      "app_page_connect": "Bir uygulamayı bir API'ye bağla"
     },
     "subjects": {
       "memory": "Bellek",
@@ -17747,6 +18016,17 @@
       "full": "Tam ekran"
     },
     "steered": "Talimat eklendi. Bragnan bunu dikkate alacak.",
+    "makeApp": {
+      "title": "Bundan bir uygulama yap",
+      "intro": "Bu yanıt, ihtiyaç duyduğunuzda yeniden açabileceğiniz bir uygulamanız olur.",
+      "keeps": "Ayarları, tabloları ve düğmeleri burada olduğu gibi çalışır.",
+      "keys": "Anahtarlarınız kasanızda kalır: uygulama yalnızca hangi API'lere ihtiyacı olduğunu bilir.",
+      "private": "Siz yükleyene veya yayınlayana kadar yalnızca sizin görebileceğiniz bir taslak olarak kalır.",
+      "name": "Ad",
+      "nameHint": "Yanıtın başlığını almak için boş bırakın.",
+      "make": "Uygulamayı oluştur",
+      "gone": "Bu yanıtın kullandığı bir API artık bağlı değil. Önce onu yeniden bağlayın."
+    },
     "demo": {
       "notice": "Kurgusal veriler. Değiştirdikleriniz ayrıldığınızda kaybolur.",
       "tryAsking": "Sormayı deneyin",
@@ -18495,7 +18775,10 @@
       "change_instance_setting": "Изменить настройку экземпляра",
       "propose_setting": "Предложить настройку",
       "teach_model": "Обучить маленькую модель задаче",
-      "train_robot": "Обучить робота в симуляции"
+      "train_robot": "Обучить робота в симуляции",
+      "app_from_answer": "Создать приложение из ответа",
+      "app_page_apis": "Посмотреть API, которые нужны приложению",
+      "app_page_connect": "Подключить приложение к API"
     },
     "subjects": {
       "memory": "Память",
@@ -18666,6 +18949,17 @@
       "full": "Полный экран"
     },
     "steered": "Инструкция добавлена. Bragnan учтет ее.",
+    "makeApp": {
+      "title": "Сделать из этого приложение",
+      "intro": "Этот ответ станет вашим приложением, которое можно открывать снова, когда понадобится.",
+      "keeps": "Его настройки, таблицы и кнопки работают так же, как здесь.",
+      "keys": "Ваши ключи остаются в хранилище: приложение знает только, какие API ему нужны.",
+      "private": "Оно останется черновиком, который видите только вы, пока не установите или не опубликуете его.",
+      "name": "Название",
+      "nameHint": "Оставьте пустым, чтобы взять заголовок ответа.",
+      "make": "Создать приложение",
+      "gone": "API, которое использует этот ответ, больше не подключено. Сначала подключите его снова."
+    },
     "demo": {
       "notice": "Вымышленные данные. Всё, что вы измените, исчезнет при выходе.",
       "tryAsking": "Попробуйте спросить",
@@ -19414,7 +19708,10 @@
       "change_instance_setting": "Змінити налаштування інстансу",
       "propose_setting": "Запропонувати налаштування",
       "teach_model": "Навчити малу модель завданню",
-      "train_robot": "Натренувати робота в симуляції"
+      "train_robot": "Натренувати робота в симуляції",
+      "app_from_answer": "Створити застосунок із відповіді",
+      "app_page_apis": "Переглянути API, потрібні застосунку",
+      "app_page_connect": "Підключити застосунок до API"
     },
     "subjects": {
       "memory": "Пам'ять",
@@ -19585,6 +19882,17 @@
       "full": "Повний екран"
     },
     "steered": "Інструкцію додано. Bragnan врахує її.",
+    "makeApp": {
+      "title": "Створити застосунок із цього",
+      "intro": "Ця відповідь стане вашим застосунком, який можна відкривати знову, коли потрібно.",
+      "keeps": "Його налаштування, таблиці та кнопки працюють так само, як тут.",
+      "keys": "Ваші ключі залишаються у вашому сховищі: застосунок знає лише, які API йому потрібні.",
+      "private": "Він залишається чернеткою, яку бачите лише ви, доки не встановите або не опублікуєте його.",
+      "name": "Назва",
+      "nameHint": "Залиште порожнім, щоб використати заголовок відповіді.",
+      "make": "Створити застосунок",
+      "gone": "API, яке використовує ця відповідь, більше не підключено. Спочатку підключіть його знову."
+    },
     "demo": {
       "notice": "Вигадані дані. Те, що ви змінюєте, зникає, коли ви виходите.",
       "tryAsking": "Спробуйте запитати",

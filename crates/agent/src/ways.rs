@@ -1,6 +1,9 @@
 //! The way out a tool takes (ADR-0137), and what the model is told when a site refuses the server's address.
 
+use bragnan_core::Error;
+use bragnan_db::{Db, Scope};
 use bragnan_net::way_out::{Failure, Out, Written};
+use bragnan_vault::Envelope;
 use bragnan_ways_out::{Picked, Refused, Tunnels, Use};
 
 use crate::tools::{Subject, ToolCtx, ToolError};
@@ -12,11 +15,18 @@ pub const REFUSED_SITE: &str = "refused_site";
 
 /// The way out of the caller for `what`. An error is never "none": what the person wanted to hide would show.
 pub async fn of(ctx: &ToolCtx, what: Use) -> Result<Option<Picked>, ToolError> {
-    let failed = |e: bragnan_core::Error| ToolError::Failed(e.message);
-    let mut tx = ctx.db.scoped(ctx.scope).await.map_err(failed)?;
-    bragnan_ways_out::pick(&mut tx, &ctx.envelope, what)
-        .await
-        .map_err(failed)
+    Ok(of_person(&ctx.db, ctx.scope, &ctx.envelope, what).await?)
+}
+
+/// The same outside of a request: what an answer reads from an API while it is on screen.
+pub async fn of_person(
+    db: &Db,
+    scope: Scope,
+    envelope: &Envelope,
+    what: Use,
+) -> Result<Option<Picked>, Error> {
+    let mut tx = db.scoped(scope).await?;
+    bragnan_ways_out::pick(&mut tx, envelope, what).await
 }
 
 /// A way out that is open.
