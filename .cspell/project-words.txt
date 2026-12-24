@@ -22,6 +22,7 @@ alikes
 altzone
 amazonses
 anchore
+anythingllm
 apikey
 appdb
 appendonly
@@ -87,6 +88,7 @@ cdots
 cdylib
 CGNAT
 chacha
+chatbox
 checkins
 checkpointed
 chrono
@@ -281,6 +283,7 @@ jsqr
 Jxpf
 kdevelop
 keepclassmembers
+khoj
 killpg
 Kiritimati
 klass
@@ -301,6 +304,7 @@ libatomic
 libexec
 libgomp
 libonnxruntime
+librechat
 Libri
 libstdcxx
 LIMACTL
@@ -360,6 +364,7 @@ multistatus
 mynotes
 mynotion
 MZXW
+nanoclaw
 navicon
 navitem
 nbody
@@ -390,6 +395,7 @@ nostdin
 nosuid
 notesplain
 notif
+nullclaw
 numnode
 NXDOMAIN
 oaiapp
@@ -407,6 +413,7 @@ onhold
 onmicrosoft
 oomd
 OPENBLAS
+openbot
 openclaw
 opendocument
 openrouter
@@ -426,6 +433,7 @@ pgdata
 PGHOST
 PGPASSWORD
 pgvector
+picoclaw
 pipedrive
 plainto
 plpgsql
@@ -519,6 +527,7 @@ securecode
 secureimap
 securesmtp
 Segoe
+selfhosted
 serror
 serviceworker
 setcookie
@@ -622,6 +631,7 @@ webdav
 webde
 webmock
 webpush
+webui
 whsec
 wizardback
 wizardfoot
@@ -646,6 +656,7 @@ xyflow
 ymail
 YTBOI
 YYYYMMDDTHHMMSSZ
+zeroclaw
 zipmap
 zohomail
 zoomable

@@ -153,7 +153,7 @@ provider, or [local embeddings](../operations/local-embeddings.md) on the server
 ([ADR-0011](../architecture/adr/0011-memory-contexts-and-retrieval.md),
 [evaluation](../operations/evaluation.md))
 
-Coming from OpenClaw, Hermes Agent, Claude Code or ChatGPT? **My Bragnan → Import** brings their
+Coming from OpenClaw, Hermes Agent, Claude, ChatGPT, Gemini, OpenBot or another assistant? **My Bragnan → Import** brings their
 instructions, memory, skills, conversations and the keys you choose, after a preview, then reads
 what you choose to learn from it like it learns from you. It can also fetch the folder itself from
 the server the other assistant runs on, over SSH, with a key made for that import only.
