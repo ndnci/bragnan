@@ -10,9 +10,9 @@ import {
   IconX,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
 import { useMoveRunToTopic } from "@/lib/api";
 import { useTopic } from "@/lib/board";
+import { useClosedNotes } from "@/lib/closedNotes";
 import type { RoutedContext } from "@/lib/runStream";
 import { useUi } from "@/lib/store";
 import { useNotify } from "../panels/ui";
@@ -31,7 +31,9 @@ export function TopicNote({ filed, runId }: { filed: RoutedContext; runId: strin
   const holdTopic = useUi((s) => s.holdTopic);
   // The assistant gives a new topic its name a moment later.
   const topic = useTopic(runId).data;
-  const [over, setOver] = useState(false);
+  const note = `${runId}-${filed.id}`;
+  const over = useClosedNotes((s) => s.closed.includes(note));
+  const close = useClosedNotes((s) => s.close);
   const { from, proposed, apart } = filed;
   // Moved since, here or on another device: there is nothing left to undo or to accept.
   const elsewhere = !!topic?.context_id && topic.context_id !== filed.id;
@@ -55,7 +57,7 @@ export function TopicNote({ filed, runId }: { filed: RoutedContext; runId: strin
   const moved = (id: string) => {
     // The next message goes on with the topic they chose.
     holdTopic(id);
-    setOver(true);
+    close(note);
   };
   return (
     <div
@@ -74,7 +76,7 @@ export function TopicNote({ filed, runId }: { filed: RoutedContext; runId: strin
             variant="subtle"
             color="gray"
             aria-label={tc("close")}
-            onClick={() => setOver(true)}
+            onClick={() => close(note)}
           >
             <IconX size={12} aria-hidden="true" />
           </ActionIcon>

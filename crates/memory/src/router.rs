@@ -324,6 +324,9 @@ pub struct Routed {
     pub ask: bool,
     /// The person had filed a close request there by hand.
     pub learned: bool,
+    /// It joined a topic there was, by itself. Not when it goes on with the one it was in, whoever said so
+    /// and however long after: an answer to a question of the assistant has nothing to be told.
+    pub joined: bool,
 }
 
 #[derive(Debug, Clone, Default)]
@@ -751,12 +754,21 @@ pub async fn route(
         .await
         .map_err(db_err)?;
     let learned = near.iter().any(|n| n.close && n.topic == context_id);
+    let joined = input.person
+        && !created
+        && from.is_none()
+        && prev.is_none_or(|(id, _)| id != context_id)
+        && !matches!(
+            decision,
+            Decision::Explicit | Decision::Pinned | Decision::Continuation | Decision::Recent
+        );
     Ok(Routed {
         context_id,
         title,
         from,
         proposed,
         learned,
+        joined,
         decision,
         confidence,
         created,
@@ -837,6 +849,7 @@ pub async fn route_text(
         candidates,
         ask: false,
         learned: false,
+        joined: false,
     })
 }
 

@@ -7,6 +7,8 @@ const DEFAULTS = {
   tabNames: false,
   /** The first visit was shown around. */
   shownAround: false,
+  /** The requests whose note about their topic was closed, the last ones. */
+  closedNotes: [] as string[],
 };
 type Choices = typeof DEFAULTS;
 
@@ -30,6 +32,13 @@ export async function choose(change: Partial<Choices>) {
   tell();
   // Not kept (a full phone): it lasts until the app is closed.
   await secureStore.set(KEY, JSON.stringify(choices)).catch(() => undefined);
+}
+
+/** Few are kept: the keychain holds small things, and older requests are hardly opened again. */
+export async function closeNote(runId: string) {
+  await loading;
+  const closed = (choices ?? DEFAULTS).closedNotes.filter((id) => id !== runId);
+  await choose({ closedNotes: [...closed, runId].slice(-20) });
 }
 
 /** Null until the phone has read them, an instant after the app opens. */
