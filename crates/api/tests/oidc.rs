@@ -258,7 +258,7 @@ async fn link_then_sign_in_with_the_provider() {
     .await;
     assert_eq!(
         st,
-        json!({ "enabled": true, "name": "Example ID", "owner_sign_in": false })
+        json!({ "enabled": true, "name": "Example ID", "owner_sign_in": false, "first": false })
     );
     let (ada_cookie, csrf) = ada(&app, &db).await;
     let authed = |method: &str, uri: &str, body: Value| {

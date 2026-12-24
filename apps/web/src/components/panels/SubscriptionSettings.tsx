@@ -21,7 +21,7 @@ type Price = HostedSubscription["price"];
 type Limits = HostedSubscription["limits"];
 
 const colors: Record<HostedSubscription["status"], string> = {
-  active: "green",
+  active: "teal",
   payment_failed: "red",
   ending: "yellow",
 };
@@ -145,7 +145,7 @@ function Plan({
       title={t("title")}
       intro={t("intro")}
       actions={
-        <InfoBadge size="sm" variant="light" color={colors[s.status]} info={t(`status.${s.status}.about`)}>
+        <InfoBadge size="sm" variant="dot" color={colors[s.status]} info={t(`status.${s.status}.about`)}>
           {t(`status.${s.status}.name`)}
         </InfoBadge>
       }
@@ -263,7 +263,7 @@ function Credit({
       intro={t("intro")}
       badge={
         credit.cents === 0 && (
-          <InfoBadge size="sm" variant="light" color="red" info={t("emptyAbout")}>
+          <InfoBadge size="sm" variant="dot" color="red" info={t("emptyAbout")}>
             {t("empty")}
           </InfoBadge>
         )

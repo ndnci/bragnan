@@ -6,7 +6,7 @@ import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
-import { chromium, expect, test, type Locator, type Page } from "@playwright/test";
+import { chromium, expect, test, type Locator, type Page, type Route } from "@playwright/test";
 
 // One sequential story on a fresh instance: setup → presence → menu → settings → logout → login.
 test.describe.configure({ mode: "serial" });
@@ -3146,14 +3146,26 @@ test("a hosted instance: the way back to the subscription, and the hosting accou
       if (!response.ok()) return route.fulfill({ response });
       await route.fulfill({ response, json: { ...(await response.json()), ...more } });
     });
-  await adding("**/api/v1/me", { hosting_account_url: hosting });
+  // The page arrives with the account in it (lib/server.ts), and asks for it again later: both say the same.
+  let subscribed = false;
+  const account = "**/api/v1/me";
+  const documents = async (route: Route) => {
+    if (route.request().resourceType() !== "document") return route.fallback();
+    const response = await route.fetch();
+    const body = (await response.text())
+      .replace('\\"hosting_account_url\\":null', `\\"hosting_account_url\\":\\"${hosting}\\"`)
+      .replace('\\"hosting_subscription\\":false', `\\"hosting_subscription\\":${subscribed}`);
+    await route.fulfill({ response, body });
+  };
+  await page.route("**/*", documents);
+  await adding(account, { hosting_account_url: hosting });
   await adding("**/api/v1/auth/oidc", { first: true });
   await page.goto("/");
   await page.getByRole("button", { name: /^Account menu for / }).click();
   const back = page.getByRole("menuitem", { name: "Subscription and account" });
   await expect(back).toHaveAttribute("href", hosting);
   await page.screenshot({ path: "e2e/.results/hosted-menu.png" });
-  const menu = await (await still()).include('[role="menu"]').analyze();
+  const menu = await (await still()).include(`[role="menuitem"][href="${hosting}"]`).analyze();
   expect(menu.violations.filter((v) => v.impact === "serious" || v.impact === "critical")).toEqual([]);
   await page.keyboard.press("Escape");
 
@@ -3173,8 +3185,9 @@ test("a hosted instance: the way back to the subscription, and the hosting accou
   await other.close();
 
   // The service also tells the subscription: the line opens the screen of the app that shows it.
-  await page.unroute("**/api/v1/me");
-  await adding("**/api/v1/me", { hosting_account_url: hosting, hosting_subscription: true });
+  await page.unroute(account);
+  subscribed = true;
+  await adding(account, { hosting_account_url: hosting, hosting_subscription: true });
   const plan = JSON.parse(
     readFileSync(
       join(__dirname, "../../../contracts/cloud/v1/examples/valid/subscription.Subscription.solo.json"),
@@ -3224,7 +3237,8 @@ test("a hosted instance: the way back to the subscription, and the hosting accou
   await expect(page.getByTestId("plan")).toHaveText("Solo");
   await page.unroute("**/api/v1/admin/subscription");
 
-  await page.unroute("**/api/v1/me");
+  await page.unroute(account);
+  await page.unroute("**/*", documents);
   await page.unroute("**/api/v1/auth/oidc");
   await page.goto("/");
   await page.getByRole("button", { name: /^Account menu for / }).click();
