@@ -7754,6 +7754,42 @@
         "removing": "The assistant stops answering on Signal. The account’s keys stay on the disk and come back if you install it again."
       }
     },
+    "memory": {
+      "title": "Memory of each service",
+      "intro": "The most each service may take of this server. Without a limit, one of them could leave nothing to the others.",
+      "needsManager": "Bragnan can change these limits with a button, once its manager runs. Until then, on the server, in the folder where Bragnan was installed, for example for 3 GB:",
+      "silent": "The manager does not answer. Check that its container runs with this command, on the server, in the folder where Bragnan was installed:",
+      "onPlatform": "Your platform sets the memory of each service: change it there.",
+      "uses": "Uses {used} of {most}.",
+      "usesUnlimited": "Uses {used}, without a limit.",
+      "limit": "{most} at most.",
+      "unlimited": "Without a limit.",
+      "chosen": "Chosen here.",
+      "busy": "Another job is running. Wait until it is finished.",
+      "change": "Change",
+      "changeOf": "Change the memory of: {name}",
+      "most": "Memory at most",
+      "range": "From {min} to {max}, which is all the memory of this server.",
+      "auto": "Automatic: {value}",
+      "empty": "When the field is empty, Bragnan chooses the amount.",
+      "belowUse": "It uses {used} now: with less, it could stop in the middle of its work.",
+      "restarts": "Only this service starts again, once what is under way has finished. If it does not run with that much memory, Bragnan gives it back what it had.",
+      "api": {
+        "name": "Bragnan itself (API)",
+        "about": "Answers the screens, the phone and the terminal. More memory helps when many people use Bragnan at the same time."
+      },
+      "worker": {
+        "name": "Work in the background (worker)",
+        "about": "Answers requests, reads files, and searches the memories by meaning. More memory helps with large files, several requests at once, and the precise model of the search."
+      },
+      "web": {
+        "name": "Screens (web)",
+        "about": "Sends the screens to browsers. It rarely needs more."
+      },
+      "part": {
+        "about": "This optional part has a limit of its own, apart from the rest of Bragnan."
+      }
+    },
     "backups": {
       "title": "Backups",
       "intro": "The database, the files and, when backups are encrypted, the vault key.",
@@ -7815,7 +7851,8 @@
       },
       "mainDomain": "Make {domain} the main domain",
       "restart": "Restart Bragnan",
-      "reboot": "Restart the server"
+      "reboot": "Restart the server",
+      "memory": "Change the memory: {part}"
     },
     "restart": {
       "title": "Restart",

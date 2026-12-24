@@ -18,6 +18,18 @@ const parts = new Map([
   ["models", { installed: true, running: true }],
   ["search", { installed: false, running: false }],
 ]);
+// The memory of the services: [default, least], in MB, and what was chosen.
+const memory = {
+  api: [1024, 256],
+  worker: [2048, 512],
+  web: [512, 256],
+  voice: [2048, 1024],
+  models: [12288, 1024],
+  antivirus: [3072, 2048],
+  search: [512, 256],
+  signal: [768, 384],
+};
+const chosen = new Map();
 let job = null;
 let log = [];
 
@@ -50,6 +62,7 @@ function start(action) {
     () => {
       if (job?.id !== id) return;
       const part = parts.get(action.component);
+      if (action.kind === "memory") chosen.set(action.service, action.mb);
       if (action.kind === "install" && part) Object.assign(part, { installed: true, running: true });
       if (action.kind === "uninstall" && part) Object.assign(part, { installed: false, running: false });
       job = { ...job, state: "done", finished_at: new Date().toISOString() };
@@ -85,6 +98,14 @@ createServer((req, res) => {
       backups_kept_days: 30,
       backups_kept_gb: 0,
       can_reboot: true,
+      memory: Object.entries(memory).map(([service, [default_mb, least_mb]]) => ({
+        service,
+        installed: ["api", "worker", "web"].includes(service) || Boolean(parts.get(service)?.installed),
+        mb: chosen.get(service) ?? default_mb,
+        chosen: chosen.get(service) != null,
+        default_mb,
+        least_mb,
+      })),
       job,
     });
   if (req.method === "GET" && url.pathname === "/v1/jobs/log")
@@ -101,7 +122,7 @@ createServer((req, res) => {
         return send(res, 422, { detail: "unknown action" });
       }
       if (
-        !["update", "backup", "install", "uninstall", "main_domain", "restart", "reboot"].includes(
+        !["update", "backup", "install", "uninstall", "main_domain", "memory", "restart", "reboot"].includes(
           action?.kind,
         )
       )

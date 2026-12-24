@@ -3400,6 +3400,7 @@ export type ServerStatus = Schemas["ServerStatus"];
 export type ServerJob = Schemas["ServerJob"];
 export type ServerAction = Schemas["ServerAction"];
 export type ServerComponent = Schemas["ServerComponent"];
+export type ServerServiceMemory = Schemas["ServerServiceMemory"];
 
 const serverKey = ["server"] as const;
 

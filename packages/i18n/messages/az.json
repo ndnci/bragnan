@@ -7754,6 +7754,42 @@
         "removing": "Köməkçi Signal-da cavab verməyi dayandırır. Hesabın açarları diskdə qalır və yenidən quraşdırsanız geri qayıdır."
       }
     },
+    "memory": {
+      "title": "Hər xidmətin yaddaşı",
+      "intro": "Hər xidmətin bu serverdən götürə biləcəyi ən çox yaddaş. Limit olmasa, biri digərlərinə heç nə saxlamaya bilər.",
+      "needsManager": "Bragnan meneceri işləyəndən sonra bu limitləri bir düymə ilə dəyişə bilər. O vaxta qədər, serverdə, Bragnanın quraşdırıldığı qovluqda, məsələn 3 GB üçün:",
+      "silent": "Menecer cavab vermir. Onun konteynerinin işlədiyini bu əmr ilə yoxlayın, serverdə, Bragnanın quraşdırıldığı qovluqda:",
+      "onPlatform": "Platformanız hər xidmətin yaddaşını təyin edir: onu orada dəyişdirin.",
+      "uses": "{most} yaddaşın {used} hissəsini istifadə edir.",
+      "usesUnlimited": "{used} istifadə edir, limit olmadan.",
+      "limit": "Ən çox {most}.",
+      "unlimited": "Limitsiz.",
+      "chosen": "Burada seçilmiş.",
+      "busy": "Başqa bir iş işləyir. Tamamlanmasını gözləyin.",
+      "change": "Dəyişdir",
+      "changeOf": "Yaddaşı dəyişdir: {name}",
+      "most": "Maksimum yaddaş",
+      "range": "{min}-dən {max}-ə qədər, bu serverin bütün yaddaşıdır.",
+      "auto": "Avtomatik: {value}",
+      "empty": "Sahə boş olduqda, Bragnan miqdarı seçir.",
+      "belowUse": "İndi {used} istifadə edir: daha az olsa, işinin ortasında dayana bilər.",
+      "restarts": "Yalnız bu xidmət yenidən başlayır, davam edən iş bitdikdən sonra. Əgər o qədər yaddaşla işləmirsə, Bragnan ona əvvəlki yaddaşını qaytarır.",
+      "api": {
+        "name": "Bragnan özü (API)",
+        "about": "Ekranlara, telefona və terminala cavab verir. Çox yaddaş eyni zamanda çox insan Bragnan istifadə etdikdə kömək edir."
+      },
+      "worker": {
+        "name": "Arxa planda iş (worker)",
+        "about": "Sorğulara cavab verir, faylları oxuyur və xatirələrdə mənasına görə axtarır. Daha çox yaddaş böyük fayllar, eyni anda bir neçə sorğu və axtarışın dəqiq modeli ilə kömək edir."
+      },
+      "web": {
+        "name": "Ekranlar (web)",
+        "about": "Ekranları brauzerlərə göndərir. Nadir hallarda daha çox ehtiyac duyur."
+      },
+      "part": {
+        "about": "Bu isteğe bağlı hissənin öz limiti var, Bragnanın qalanından ayrı."
+      }
+    },
     "backups": {
       "title": "Ehtiyat nüsxələr",
       "intro": "Verilənlər bazası, fayllar və ehtiyat nüsxələr şifrələndikdə, anbar açarı.",
@@ -7815,7 +7851,8 @@
       },
       "mainDomain": "{domain} əsas domen et",
       "restart": "Bragnanı yenidən başladın",
-      "reboot": "Serveri yenidən başladın"
+      "reboot": "Serveri yenidən başladın",
+      "memory": "Yaddaşı dəyişdir: {part}"
     },
     "restart": {
       "title": "Yenidən başlatma",

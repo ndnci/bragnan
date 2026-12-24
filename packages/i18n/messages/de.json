@@ -7754,6 +7754,42 @@
         "removing": "Der Assistent antwortet nicht mehr über Signal. Die Schlüssel des Kontos bleiben auf der Festplatte und werden wiederhergestellt, wenn du den Dienst erneut installierst."
       }
     },
+    "memory": {
+      "title": "Arbeitsspeicher jedes Dienstes",
+      "intro": "Das Maximum, das jeder Dienst von diesem Server belegen darf. Ohne Begrenzung könnte einer den anderen nichts übrig lassen.",
+      "needsManager": "Bragnan kann diese Grenzen mit einem Knopf ändern, sobald sein Manager läuft. Bis dahin, auf dem Server, im Ordner, in dem Bragnan installiert wurde, zum Beispiel für 3 GB:",
+      "silent": "Der Manager antwortet nicht. Überprüfe, ob sein Container mit diesem Befehl läuft, auf dem Server, im Ordner, in dem Bragnan installiert wurde:",
+      "onPlatform": "Deine Plattform legt den Arbeitsspeicher jedes Dienstes fest: Ändere ihn dort.",
+      "uses": "Nutzt {used} von {most}.",
+      "usesUnlimited": "Verwendet {used}, ohne Begrenzung.",
+      "limit": "Höchstens {most}.",
+      "unlimited": "Ohne Begrenzung.",
+      "chosen": "Hier gewählt.",
+      "busy": "Ein anderer Auftrag läuft. Warte, bis er abgeschlossen ist.",
+      "change": "Ändern",
+      "changeOf": "Arbeitsspeicher ändern: {name}",
+      "most": "Höchstens",
+      "range": "Von {min} bis {max}, das ist der gesamte Arbeitsspeicher dieses Servers.",
+      "auto": "Automatisch: {value}",
+      "empty": "Wenn das Feld leer ist, wählt Bragnan die Menge.",
+      "belowUse": "Er nutzt gerade {used}: Mit weniger könnte er mitten in der Arbeit anhalten.",
+      "restarts": "Nur dieser Dienst startet neu, sobald das, was gerade läuft, abgeschlossen ist. Wenn er mit so viel Arbeitsspeicher nicht läuft, gibt Bragnan ihm zurück, was er hatte.",
+      "api": {
+        "name": "Bragnan selbst (API)",
+        "about": "Beantwortet die Bildschirme, das Telefon und das Terminal. Mehr Speicher hilft, wenn viele Leute Bragnan gleichzeitig verwenden."
+      },
+      "worker": {
+        "name": "Arbeit im Hintergrund (Worker)",
+        "about": "Beantwortet Anfragen, liest Dateien und durchsucht die Erinnerungen nach ihrer Bedeutung. Mehr Arbeitsspeicher hilft bei großen Dateien, mehreren gleichzeitigen Anfragen und dem präzisen Suchmodell."
+      },
+      "web": {
+        "name": "Bildschirme (Web)",
+        "about": "Sendet die Bildschirme an Browser. Es braucht selten mehr."
+      },
+      "part": {
+        "about": "Dieser optionale Teil hat eine eigene Begrenzung, getrennt vom Rest von Bragnan."
+      }
+    },
     "backups": {
       "title": "Sicherungen",
       "intro": "Die Datenbank, die Dateien und, wenn Sicherungen verschlüsselt sind, der Tresorschlüssel.",
@@ -7815,7 +7851,8 @@
       },
       "mainDomain": "{domain} zur Hauptdomain machen",
       "restart": "Bragnan neu starten",
-      "reboot": "Server neu starten"
+      "reboot": "Server neu starten",
+      "memory": "Arbeitsspeicher ändern: {part}"
     },
     "restart": {
       "title": "Neustart",

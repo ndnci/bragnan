@@ -7754,6 +7754,42 @@
         "removing": "Assistenten stopper med at svare på Signal. Kontonøglerne bliver på disken og kommer tilbage, hvis du installerer det igen."
       }
     },
+    "memory": {
+      "title": "Hukommelse for hver tjeneste",
+      "intro": "Det meste hver tjeneste må tage af denne server. Uden en grænse kunne én af dem efterlade intet til de andre.",
+      "needsManager": "Bragnan kan ændre disse grænser med en knap, når dens manager kører. Indtil da, på serveren, i mappen hvor Bragnan blev installeret, for eksempel for 3 GB:",
+      "silent": "Manageren svarer ikke. Tjek at dens container kører med denne kommando, på serveren, i mappen hvor Bragnan blev installeret:",
+      "onPlatform": "Din platform sætter hukommelsen for hver tjeneste: ændr den der.",
+      "uses": "Bruger {used} af {most}.",
+      "usesUnlimited": "Bruger {used}, uden en grænse.",
+      "limit": "{most} højst.",
+      "unlimited": "Uden en grænse.",
+      "chosen": "Valgt her.",
+      "busy": "Et andet job kører. Vent til det er færdigt.",
+      "change": "Ændr",
+      "changeOf": "Ændr hukommelsen for: {name}",
+      "most": "Hukommelse højst",
+      "range": "Fra {min} til {max}, hvilket er al hukommelsen på denne server.",
+      "auto": "Automatisk: {value}",
+      "empty": "Når feltet er tomt, vælger Bragnan mængden.",
+      "belowUse": "Den bruger {used} nu: med mindre hukommelse, kunne den stoppe midt i sit arbejde.",
+      "restarts": "Kun denne tjeneste starter igen, når det, der er i gang, er færdigt. Hvis den ikke kører med så meget hukommelse, giver Bragnan den det tilbage, den havde.",
+      "api": {
+        "name": "Bragnan selv (API)",
+        "about": "Svarer på skærmene, telefonen og terminalen. Mere hukommelse hjælper når mange mennesker bruger Bragnan på samme tid."
+      },
+      "worker": {
+        "name": "Arbejde i baggrunden (worker)",
+        "about": "Besvarer anmodninger, læser filer og søger i erindringerne efter betydning. Mere hukommelse hjælper med store filer, flere anmodninger på én gang og den præcise søgemodel."
+      },
+      "web": {
+        "name": "Skærme (web)",
+        "about": "Sender skærmene til browsere. Den har sjældent brug for mere."
+      },
+      "part": {
+        "about": "Denne valgfrie del har en egen grænse, adskilt fra resten af Bragnan."
+      }
+    },
     "backups": {
       "title": "Sikkerhedskopier",
       "intro": "Databasen, filerne og, når sikkerhedskopier er krypterede, vault-nøglen.",
@@ -7815,7 +7851,8 @@
       },
       "mainDomain": "Gør {domain} til hoveddomænet",
       "restart": "Genstart Bragnan",
-      "reboot": "Genstart serveren"
+      "reboot": "Genstart serveren",
+      "memory": "Ændr hukommelsen: {part}"
     },
     "restart": {
       "title": "Genstart",

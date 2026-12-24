@@ -7754,6 +7754,42 @@
         "removing": "Assistenten slutar svara på Signal. Kontots nycklar finns kvar på disken och kommer tillbaka om du installerar det igen."
       }
     },
+    "memory": {
+      "title": "Minne för varje tjänst",
+      "intro": "Det mesta varje tjänst får ta av denna server. Utan en gräns kan en av dem lämna inget till de andra.",
+      "needsManager": "Bragnan kan ändra dessa gränser med en knapp, när dess manager körs. Tills dess, på servern, i mappen där Bragnan installerades, till exempel för 3 GB:",
+      "silent": "Managern svarar inte. Kontrollera att dess container körs med detta kommando, på servern, i mappen där Bragnan installerades:",
+      "onPlatform": "Din plattform ställer in minnet för varje tjänst: ändra det där.",
+      "uses": "Använder {used} av {most}.",
+      "usesUnlimited": "Använder {used}, utan gräns.",
+      "limit": "{most} som mest.",
+      "unlimited": "Utan gräns.",
+      "chosen": "Valt här.",
+      "busy": "Ett annat jobb körs. Vänta tills det är klart.",
+      "change": "Ändra",
+      "changeOf": "Ändra minnet för: {name}",
+      "most": "Högst så mycket minne",
+      "range": "Från {min} till {max}, vilket är allt minne på denna server.",
+      "auto": "Automatisk: {value}",
+      "empty": "När fältet är tomt väljer Bragnan mängden.",
+      "belowUse": "Den använder {used} nu: med mindre kan den stanna mitt i sitt arbete.",
+      "restarts": "Endast denna tjänst startar om, när det som är igång har avslutats. Om den inte körs med så mycket minne, ger Bragnan tillbaka det den hade.",
+      "api": {
+        "name": "Bragnan själv (API)",
+        "about": "Svarar på skärmarna, telefonen och terminalen. Mer minne hjälper när många personer använder Bragnan samtidigt."
+      },
+      "worker": {
+        "name": "Arbete i bakgrunden (worker)",
+        "about": "Svarar på förfrågningar, läser filer och söker i minnena efter betydelse. Mer minne hjälper med stora filer, flera förfrågningar samtidigt och den precisa sökmodellen."
+      },
+      "web": {
+        "name": "Skärmar (webb)",
+        "about": "Skickar skärmarna till webbläsare. Den behöver sällan mer."
+      },
+      "part": {
+        "about": "Denna valfria del har en egen gräns, separat från resten av Bragnan."
+      }
+    },
     "backups": {
       "title": "Säkerhetskopior",
       "intro": "Databasen, filerna och, när säkerhetskopior är krypterade, valvnyckeln.",
@@ -7815,7 +7851,8 @@
       },
       "mainDomain": "Gör {domain} till huvuddomän",
       "restart": "Starta om Bragnan",
-      "reboot": "Starta om servern"
+      "reboot": "Starta om servern",
+      "memory": "Ändra minnet: {part}"
     },
     "restart": {
       "title": "Omstart",

@@ -7754,6 +7754,42 @@
         "removing": "L'assistente smette di rispondere su Signal. Le chiavi dell'account rimangono sul disco e tornano se lo reinstalli."
       }
     },
+    "memory": {
+      "title": "Memoria di ogni servizio",
+      "intro": "Il massimo che ogni servizio può occupare di questo server. Senza un limite, uno di essi potrebbe non lasciare nulla agli altri.",
+      "needsManager": "Bragnan può modificare questi limiti con un pulsante, una volta avviato il suo manager. Fino ad allora, sul server, nella cartella in cui è stato installato Bragnan, ad esempio per 3 GB:",
+      "silent": "Il manager non risponde. Verifica che il suo container sia in esecuzione con questo comando, sul server, nella cartella in cui è stato installato Bragnan:",
+      "onPlatform": "La tua piattaforma imposta la memoria di ogni servizio: modificala lì.",
+      "uses": "Usa {used} di {most}.",
+      "usesUnlimited": "Usa {used}, senza limite.",
+      "limit": "Al massimo {most}.",
+      "unlimited": "Senza limite.",
+      "chosen": "Scelto qui.",
+      "busy": "Un altro lavoro è in esecuzione. Attendi che sia terminato.",
+      "change": "Modifica",
+      "changeOf": "Modifica la memoria di: {name}",
+      "most": "Memoria massima",
+      "range": "Da {min} a {max}, che è tutta la memoria di questo server.",
+      "auto": "Automatico: {value}",
+      "empty": "Quando il campo è vuoto, Bragnan sceglie la quantità.",
+      "belowUse": "Al momento utilizza {used}: con meno, potrebbe fermarsi a metà del suo lavoro.",
+      "restarts": "Solo questo servizio si riavvia, una volta che ciò che è in corso è terminato. Se non funziona con così tanta memoria, Bragnan gli restituisce quella che aveva.",
+      "api": {
+        "name": "Bragnan stesso (API)",
+        "about": "Risponde agli schermi, al telefono e al terminale. Più memoria aiuta quando molte persone usano Bragnan contemporaneamente."
+      },
+      "worker": {
+        "name": "Lavoro in background (worker)",
+        "about": "Risponde alle richieste, legge i file e cerca nei ricordi in base al significato. Più memoria aiuta con file di grandi dimensioni, più richieste contemporanee e il modello preciso della ricerca."
+      },
+      "web": {
+        "name": "Schermi (web)",
+        "about": "Invia gli schermi ai browser. Raramente necessita di più."
+      },
+      "part": {
+        "about": "Questa parte opzionale ha un limite proprio, separato dal resto di Bragnan."
+      }
+    },
     "backups": {
       "title": "Backup",
       "intro": "Il database, i file e, quando i backup sono cifrati, la chiave della cassaforte.",
@@ -7815,7 +7851,8 @@
       },
       "mainDomain": "Rendi {domain} il dominio principale",
       "restart": "Riavvia Bragnan",
-      "reboot": "Riavvia il server"
+      "reboot": "Riavvia il server",
+      "memory": "Modifica la memoria: {part}"
     },
     "restart": {
       "title": "Riavvio",

@@ -17,6 +17,7 @@ const restartSteps = ["finishing", "starting"] as const;
 export function useJobTitle() {
   const t = useTranslations("server.job");
   const tp = useTranslations("server.parts");
+  const tm = useTranslations("server.memory");
   return (a: ServerAction) => {
     switch (a.kind) {
       case "update":
@@ -29,6 +30,13 @@ export function useJobTitle() {
         return t("uninstall", { part: tp(`${a.component}.name`) });
       case "main_domain":
         return t("mainDomain", { domain: a.domain });
+      case "memory":
+        return t("memory", {
+          part:
+            a.service === "api" || a.service === "worker" || a.service === "web"
+              ? tm(`${a.service}.name`)
+              : tp(`${a.service}.name`),
+        });
       case "restart":
         return t("restart");
       case "reboot":
@@ -44,11 +52,14 @@ export function useJobTitle() {
 export function ServerJobModal({
   action,
   onClose,
+  blocked,
   children,
 }: {
   /** The action to confirm; null: closed. */
   action: ServerAction | null;
   onClose: () => void;
+  /** Why it cannot start as it is chosen, when the action has a choice. */
+  blocked?: string | null;
   /** What will happen, shown before it starts. */
   children?: ReactNode;
 }) {
@@ -56,7 +67,7 @@ export function ServerJobModal({
   return (
     <FormModal opened={action !== null} onClose={onClose} title={action ? title(action) : ""} guarded>
       {action && (
-        <JobFlow action={action} onClose={onClose}>
+        <JobFlow action={action} onClose={onClose} blocked={blocked}>
           {children}
         </JobFlow>
       )}
@@ -67,10 +78,12 @@ export function ServerJobModal({
 function JobFlow({
   action,
   onClose,
+  blocked,
   children,
 }: {
   action: ServerAction;
   onClose: () => void;
+  blocked?: string | null;
   children?: ReactNode;
 }) {
   const t = useTranslations("server.job");
@@ -119,7 +132,11 @@ function JobFlow({
       )}
       {start.isError && !errs.password && <Alert color="red">{errorMessage(start.error, tc)}</Alert>}
       <FormActions onCancel={onClose}>
-        <SubmitButton loading={start.isPending} disabled={asks && !password}>
+        <SubmitButton
+          loading={start.isPending}
+          disabled={Boolean(blocked) || (asks && !password)}
+          reason={blocked ?? undefined}
+        >
           {t("start")}
         </SubmitButton>
       </FormActions>
@@ -132,7 +149,11 @@ export function JobProgress({ job, onClose }: { job: ServerJob; onClose: () => v
   const t = useTranslations("server.job");
   const running = job.state === "running";
   const log = useServerJobLog(true);
-  const restarts = job.action.kind === "restart" || job.action.kind === "reboot";
+  // The API and the worker hold what is under way: it finishes first, as when all of Bragnan restarts.
+  const restarts =
+    job.action.kind === "restart" ||
+    job.action.kind === "reboot" ||
+    (job.action.kind === "memory" && (job.action.service === "api" || job.action.service === "worker"));
   const steps: string[] = job.action.kind === "update" ? [...updateSteps] : restarts ? [...restartSteps] : [];
   if (job.step === "going_back") steps.push("going_back");
   const at = steps.indexOf(job.step);

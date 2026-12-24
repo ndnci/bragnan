@@ -41,6 +41,9 @@ its Conventional Commits.
   **Administration → Instance**. What is recommended for your server is always beside the field; left empty, a limit follows the server.
 - A field says when everything open at once would take more memory than the server has, and you are told once when your server
   changes and another limit is recommended. Limits already set on the server stay, and the app says so.
+- **The memory of each service of Bragnan too**, in **Administration → Server**: what it uses now, the most it may take, and a
+  button to change it. That service alone starts again, and goes back to what it had when it does not run with the new limit.
+  In a terminal of the server: `./install.sh memory worker 3072`.
 
 ### On a phone
 - **The answer has the screen.** As soon as there is something to read, the sphere goes to the top corner, small, with what it is doing

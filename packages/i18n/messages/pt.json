@@ -7754,6 +7754,42 @@
         "removing": "O assistente para de responder no Signal. As chaves da conta permanecem no disco e voltam se o instalar novamente."
       }
     },
+    "memory": {
+      "title": "Memória de cada serviço",
+      "intro": "O máximo que cada serviço pode ocupar deste servidor. Sem um limite, um deles poderia não deixar nada para os outros.",
+      "needsManager": "O Bragnan pode alterar esses limites com um botão, assim que o seu gestor for executado. Até lá, no servidor, na pasta onde o Bragnan foi instalado, por exemplo para 3 GB:",
+      "silent": "O gestor não responde. Verifique se o seu contentor está em execução com este comando, no servidor, na pasta onde o Bragnan foi instalado:",
+      "onPlatform": "A sua plataforma define a memória de cada serviço: altere-a lá.",
+      "uses": "Usa {used} de {most}.",
+      "usesUnlimited": "Usa {used}, sem limite.",
+      "limit": "No máximo {most}.",
+      "unlimited": "Sem limite.",
+      "chosen": "Escolhido aqui.",
+      "busy": "Outra tarefa está em execução. Aguarde até que termine.",
+      "change": "Alterar",
+      "changeOf": "Alterar a memória de: {name}",
+      "most": "Memória máxima",
+      "range": "De {min} a {max}, que é toda a memória deste servidor.",
+      "auto": "Automático: {value}",
+      "empty": "Quando o campo está vazio, Bragnan escolhe a quantidade.",
+      "belowUse": "Ele usa {used} agora: com menos, poderia parar no meio do seu trabalho.",
+      "restarts": "Apenas este serviço reinicia, assim que o que está em curso terminar. Se não funcionar com essa quantidade de memória, o Bragnan devolve-lhe a que tinha.",
+      "api": {
+        "name": "O próprio Bragnan (API)",
+        "about": "Responde aos ecrãs, ao telefone e ao terminal. Mais memória ajuda quando muitas pessoas usam o Bragnan ao mesmo tempo."
+      },
+      "worker": {
+        "name": "Trabalho em segundo plano (worker)",
+        "about": "Responde a pedidos, lê ficheiros e pesquisa nas memórias pelo significado. Mais memória ajuda com ficheiros grandes, vários pedidos ao mesmo tempo e o modelo preciso da pesquisa."
+      },
+      "web": {
+        "name": "Ecrãs (web)",
+        "about": "Envia os ecrãs para os navegadores. Raramente precisa de mais."
+      },
+      "part": {
+        "about": "Esta parte opcional tem um limite próprio, separado do resto do Bragnan."
+      }
+    },
     "backups": {
       "title": "Cópias de segurança",
       "intro": "A base de dados, os ficheiros e, quando as cópias de segurança são encriptadas, a chave do cofre.",
@@ -7815,7 +7851,8 @@
       },
       "mainDomain": "Tornar {domain} o domínio principal",
       "restart": "Reiniciar o Bragnan",
-      "reboot": "Reiniciar o servidor"
+      "reboot": "Reiniciar o servidor",
+      "memory": "Alterar a memória: {part}"
     },
     "restart": {
       "title": "Reiniciar",

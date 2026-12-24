@@ -7754,6 +7754,42 @@
         "removing": "De assistent stopt met antwoorden op Signal. De sleutels van het account blijven op de schijf staan en komen terug als je het opnieuw installeert."
       }
     },
+    "memory": {
+      "title": "Geheugen van elke service",
+      "intro": "Het maximum dat elke service van deze server mag gebruiken. Zonder limiet kan een van hen niets overlaten voor de anderen.",
+      "needsManager": "Bragnan kan deze limieten met een knop wijzigen zodra de manager draait. Tot die tijd, op de server, in de map waar Bragnan is geïnstalleerd, bijvoorbeeld voor 3 GB:",
+      "silent": "De manager reageert niet. Controleer of de container draait met dit commando, op de server, in de map waar Bragnan is geïnstalleerd:",
+      "onPlatform": "Je platform stelt het geheugen van elke service in: wijzig het daar.",
+      "uses": "Gebruikt {used} van {most}.",
+      "usesUnlimited": "Gebruikt {used}, zonder limiet.",
+      "limit": "{most} maximaal.",
+      "unlimited": "Zonder limiet.",
+      "chosen": "Hier gekozen.",
+      "busy": "Er draait een andere taak. Wacht tot deze is voltooid.",
+      "change": "Wijzigen",
+      "changeOf": "Wijzig het geheugen van: {name}",
+      "most": "Geheugen maximaal",
+      "range": "Van {min} tot {max}, dat is al het geheugen van deze server.",
+      "auto": "Automatisch: {value}",
+      "empty": "Wanneer het veld leeg is, kiest Bragnan de hoeveelheid.",
+      "belowUse": "Hij gebruikt nu {used}: met minder kan hij midden in zijn werk stoppen.",
+      "restarts": "Alleen deze service start opnieuw, zodra het lopende werk is afgerond. Als hij niet met zoveel geheugen draait, geeft Bragnan hem terug wat hij had.",
+      "api": {
+        "name": "Bragnan zelf (API)",
+        "about": "Beantwoordt de schermen, de telefoon en de terminal. Meer geheugen helpt wanneer veel mensen tegelijkertijd Bragnan gebruiken."
+      },
+      "worker": {
+        "name": "Werk op de achtergrond (worker)",
+        "about": "Beantwoordt verzoeken, leest bestanden en doorzoekt de herinneringen op betekenis. Meer geheugen helpt bij grote bestanden, meerdere verzoeken tegelijk en het precieze model van de zoekfunctie."
+      },
+      "web": {
+        "name": "Schermen (web)",
+        "about": "Stuurt de schermen naar browsers. Het heeft zelden meer nodig."
+      },
+      "part": {
+        "about": "Dit optionele onderdeel heeft een eigen limiet, los van de rest van Bragnan."
+      }
+    },
     "backups": {
       "title": "Back-ups",
       "intro": "De database, de bestanden en, wanneer back-ups versleuteld zijn, de kluissleutel.",
@@ -7815,7 +7851,8 @@
       },
       "mainDomain": "Maak {domain} het hoofddomein",
       "restart": "Bragnan herstarten",
-      "reboot": "Server herstarten"
+      "reboot": "Server herstarten",
+      "memory": "Wijzig het geheugen: {part}"
     },
     "restart": {
       "title": "Herstarten",

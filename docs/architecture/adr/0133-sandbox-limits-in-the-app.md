@@ -41,8 +41,11 @@ number of places or an amount of memory decides nothing of the kind: the worst i
 
 - A larger server is used without touching a file, and a smaller one is protected by the same recommendation.
 - An installation whose environment sets a limit keeps it, and the app says where it is set.
-- The memory of Bragnan's own services stays in the environment for now: changing it recreates containers, which only
-  the manager can do.
+- **The memory of Bragnan's own services** is in Administration → Server. Changing it recreates a container, which only
+  the manager can do: it has one more closed action, `memory`, with a service of a fixed list and a number between what
+  that service starts with and what the machine has. `install.sh memory` writes the one variable `compose.yml` reads,
+  recreates that service alone, and puts the previous value back when it does not run. Where there is no manager, the
+  screen gives the command; on a platform, the platform sets it. The assistant finds the screen and never changes it.
 
 ## Alternatives considered
 
