@@ -224,16 +224,21 @@ flowchart LR
 Installasjonsprogrammet skriver `.env` ved siden av `compose.yml` med tilfeldige hemmeligheter og adressen du oppga.
 Alt annet er valgfritt og kan legges til der senere: OpenID Connect for enkel pålogging, kodesandkassen, tale, ClamAV, Telegram. Hver innstilling er beskrevet i [`.env.example`](.env.example); hemmeligheter kan også gis som filer (`*_FILE`). Modellleverandører, utgående e-post, budsjetter, lagring, personer og tillatelser settes i appen av en administrator.
 
-<!-- from 844b96714c27 -->
+<!-- from 5fc3ab3cda36 -->
 ## API og kommandolinje
 
-Alt appen gjør går gjennom et dokumentert HTTP API under `/api/v1`; hver instans serverer OpenAPI-dokumentet sitt på `/api/openapi.json`. Personlige API-tokens lar skript opptre som deg:
+Alt appen gjør går gjennom et dokumentert HTTP API under `/api/v1`; hver instans serverer
+OpenAPI-dokumentet sitt på `/api/openapi.json`. Personlige API-tokens lar skript opptre som deg:
 
 ```sh
 curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
 ```
 
-Fra en terminal på datamaskinen din snakker `bragnan` med assistenten din, sender den det en pipe gir, svarer på spørsmålene dens, og får tilgang til filene, oppgavene og innstillingene dine:
+På datamaskinen din åpner [en app](docs/guide/desktop.md) for Linux, Windows og macOS din Bragnan i et eget vindu, med
+Bragnans varsler og en snarvei fra ethvert program.
+
+Fra en terminal på datamaskinen din snakker `bragnan` med assistenten din, sender den det en pipe gir, svarer på
+spørsmålene dens, og når filene, oppgavene og innstillingene dine:
 
 ```sh
 journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"

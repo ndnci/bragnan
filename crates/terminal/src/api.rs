@@ -6,9 +6,9 @@ use anyhow::{Context as _, Result, ensure};
 use reqwest::Method;
 use serde_json::{Map, Value, json};
 
-use crate::http::{Client, checked};
 use crate::show::{clean, columns, short};
 use crate::things::{Out, json_text, rows, text};
+use bragnan_paired::http::Client;
 
 /// A word that is a way to call, whatever its case.
 pub fn method(word: &str) -> Option<Method> {
@@ -54,7 +54,7 @@ pub async fn call(client: &mut Client, method: Method, path: &str, said: Option<
     if let Some(said) = said {
         request = request.json(&body(said)?);
     }
-    let bytes = checked(request.send().await?).await?.bytes().await?;
+    let bytes = client.checked(request.send().await?).await?.bytes().await?;
     match serde_json::from_slice::<Value>(&bytes) {
         Ok(answer) => println!("{}", json_text(&answer)),
         Err(_) if bytes.is_empty() => {}

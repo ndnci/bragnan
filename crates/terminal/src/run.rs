@@ -12,8 +12,8 @@ use reqwest::Method;
 use serde_json::{Value, json};
 
 use crate::ask;
-use crate::http::{Client, part};
 use crate::show::{self, Ink, clean, short};
+use bragnan_paired::http::{Client, part};
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Approval {
@@ -576,7 +576,7 @@ async fn decide(client: &mut Client, asked: &[Approval], ink: Ink) -> Result<Opt
             Ok(_) => Ok(Some(*said)),
             // Answered in the app meanwhile, or out of time: the request says what came of it.
             Err(e)
-                if e.downcast_ref::<crate::http::Refused>()
+                if e.downcast_ref::<bragnan_paired::http::Refused>()
                     .is_some_and(|r| r.status == 409) =>
             {
                 eprintln!("  It was already answered elsewhere.");

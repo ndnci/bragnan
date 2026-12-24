@@ -3,17 +3,19 @@
 
 use axum::{
     Json,
-    extract::{Path, State},
+    extract::{Path, Query, State},
     http::StatusCode,
 };
 use base64::{Engine, engine::general_purpose::URL_SAFE_NO_PAD as B64};
 use bragnan_core::Error;
 use bragnan_db::db_err;
+use bragnan_notify::desktop::{News, news};
 use bragnan_notify::settings::{self, PushDevice, Settings};
 use bragnan_notify::test_send::{self, Available, Delivery, Reach};
 use bragnan_queue::NewJob;
 use serde::{Deserialize, Serialize};
-use utoipa::ToSchema;
+use time::OffsetDateTime;
+use utoipa::{IntoParams, ToSchema};
 use uuid::Uuid;
 
 use crate::{
@@ -44,6 +46,29 @@ pub struct NotificationSettingsView {
     pub email_address: String,
     /// The instance's VAPID public key (base64url), for `PushManager.subscribe`.
     pub push_public_key: String,
+}
+
+#[derive(Deserialize, IntoParams)]
+pub struct ComputerQuery {
+    /// `next` of the last answer; the moment the app started, the first time.
+    #[serde(with = "time::serde::rfc3339")]
+    #[param(value_type = String, format = DateTime)]
+    pub after: OffsetDateTime,
+}
+
+/// What the desktop app shows as notifications of the computer (ADR-0143), as the settings of push
+/// notifications say. Asked every half minute.
+#[utoipa::path(get, operation_id = "getComputerNotifications", path = "/api/v1/notifications/computer",
+    tag = "notifications", params(ComputerQuery), responses((status = 200, body = News)))]
+pub async fn computer(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    Query(q): Query<ComputerQuery>,
+) -> ApiResult<Json<News>> {
+    let mut tx = state.db.scoped(ctx.scope()).await?;
+    let news = news(&mut tx, q.after, OffsetDateTime::now_utc()).await?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(Json(news))
 }
 
 async fn available(state: &AppState) -> Result<Available, Error> {

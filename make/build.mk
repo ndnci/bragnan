@@ -14,10 +14,12 @@ check: ## Fast feedback: cargo check + TypeScript typecheck
 
 fmt: ## Format Rust and TS/JSON/MD sources
 	@$(CARGO) fmt --all
+	@$(CARGO) fmt --manifest-path apps/desktop/src-tauri/Cargo.toml
 	@if [ -f pnpm-lock.yaml ]; then $(GUARD) pnpm exec prettier --write --log-level warn .; fi
 
 fmt-check: ## Verify formatting without changing files
 	@$(CARGO) fmt --all -- --check
+	@$(CARGO) fmt --manifest-path apps/desktop/src-tauri/Cargo.toml -- --check
 	@if [ -f pnpm-lock.yaml ]; then $(GUARD) pnpm exec prettier --check --log-level warn .; fi
 
 lint: ## Clippy (deny warnings) + ESLint + requirements matrix paths
