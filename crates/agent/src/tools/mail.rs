@@ -17,7 +17,9 @@ use bragnan_mail::{Credentials, Settings, parse};
 use bragnan_providers::BoxFuture;
 use serde_json::{Value, json};
 
+use crate::about::Account as Mine;
 use crate::habits;
+use crate::missing::{Missing, What};
 
 use super::{Effect, Risk, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
 
@@ -58,6 +60,12 @@ fn list_arg(args: &Value, key: &str) -> Vec<String> {
 /// The account and its sign-in, read in the person's scope.
 async fn open(ctx: &ToolCtx, settings: &Settings, args: &Value) -> Result<(Account, Credentials), ToolError> {
     let mut tx = ctx.db.scoped(ctx.scope).await?;
+    if accounts::list(&mut tx).await?.is_empty() {
+        return Err(ToolError::Missing(Missing::new(
+            What::Account(Mine::Email),
+            "The person has connected no email account.",
+        )));
+    }
     let account = accounts::pick(&mut tx, str_arg(args, "account")).await?;
     tx.commit().await.map_err(db_err)?;
     let creds = accounts::credentials(&ctx.db, &ctx.envelope, settings, ctx.scope, &account).await?;

@@ -15,6 +15,8 @@ use uuid::Uuid;
 
 use super::workshop::WorkshopAccess;
 use super::{Effect, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
+use crate::feature_requests::Feature;
+use crate::missing::{self, What};
 use crate::training::{self, Ask, Better, Missing, New, Prediction, Report, Status, Training, UseStatus};
 
 pub const TRAIN: &str = "train_model";
@@ -76,20 +78,21 @@ fn reason(code: &str) -> &'static str {
 }
 
 fn missing(m: Missing) -> ToolError {
-    ToolError::Failed(
-        match m {
-            Missing::Workshop => "Training needs the workshop, which is off: use request_feature with `workshop`.",
-            Missing::Kit => {
-                "Training needs the machine learning kit, which is not installed: use request_feature with `kit` and \
-                 name the machine learning kit."
-            }
-            Missing::KitUpdate => {
-                "Training needs a newer version of the machine learning kit: an administrator updates it in \
-                 Administration, Science kits. request_feature with `kit` asks them."
-            }
-        }
-        .into(),
-    )
+    let kit = What::Kit("machine learning");
+    ToolError::Missing(match m {
+        Missing::Workshop => missing::Missing::new(
+            What::Feature(Feature::Workshop),
+            "Training needs the workshop, which is off.",
+        ),
+        Missing::Kit => missing::Missing::new(
+            kit,
+            "Training needs the machine learning kit, which is not installed.",
+        ),
+        Missing::KitUpdate => missing::Missing::new(
+            kit,
+            "Training needs a newer version of the machine learning kit, which an administrator installs.",
+        ),
+    })
 }
 
 /// A refusal with its reason, so that the model can correct itself.

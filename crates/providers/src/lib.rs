@@ -287,6 +287,8 @@ pub enum ErrorKind {
     Protocol,
     /// The provider kind does not offer this capability (tools, vision, embeddings, audio).
     Unsupported,
+    /// This very model cannot use tools, whatever its provider can: it answers without them (ADR-0141).
+    NoTools,
 }
 
 impl ErrorKind {
@@ -311,6 +313,7 @@ impl ErrorKind {
             ErrorKind::Blocked => "provider_destination_blocked",
             ErrorKind::Protocol => "provider_protocol_error",
             ErrorKind::Unsupported => "provider_capability_unsupported",
+            ErrorKind::NoTools => "provider_model_without_tools",
         }
     }
 }
@@ -349,6 +352,7 @@ impl ProviderError {
         }
         let detail = bragnan_core::redact::scrub_known_secrets(&detail, &[]);
         let kind = match status {
+            _ if refuses_tools(body) => ErrorKind::NoTools,
             401 | 403 => ErrorKind::Auth,
             402 => ErrorKind::Quota,
             404 => ErrorKind::ModelNotFound,
@@ -359,6 +363,28 @@ impl ProviderError {
         };
         Self::new(kind, format!("HTTP {status}: {detail}"))
     }
+}
+
+/// Whether an error says that the model cannot use tools. Nothing but the words tells it: each of these
+/// is how one server says it, never a part of a sentence that could be about one wrong tool.
+fn refuses_tools(body: &str) -> bool {
+    const SAID: [&str; 7] = [
+        // Ollama
+        "does not support tools",
+        // OpenRouter
+        "no endpoints found that support tool use",
+        // vLLM
+        "requires --enable-auto-tool-choice",
+        // llama.cpp
+        "tools param requires --jinja",
+        // Google, for its open models
+        "function calling is not enabled for",
+        // Groq
+        "tool calling is not supported with this model",
+        "does not support function calling",
+    ];
+    let body = body.replace('`', "").to_lowercase();
+    SAID.iter().any(|said| body.contains(said))
 }
 
 impl From<bragnan_net::NetError> for ProviderError {
@@ -734,6 +760,50 @@ mod tests {
     use super::*;
     use bragnan_core::config::Mode;
     use serde_json::json;
+
+    #[test]
+    fn a_model_that_cannot_use_tools_says_so_in_its_own_words() {
+        let kind = |status, body: &str| ProviderError::from_status(status, body, None).kind;
+        for (status, body) in [
+            (
+                400,
+                r#"{"error":{"message":"registry.ollama.ai/library/gemma:2b does not support tools"}}"#,
+            ),
+            (
+                404,
+                r#"{"error":{"message":"No endpoints found that support tool use. To learn more…","code":404}}"#,
+            ),
+            (
+                400,
+                r#"{"message":"\"auto\" tool choice requires --enable-auto-tool-choice and --tool-call-parser to be set"}"#,
+            ),
+            (
+                500,
+                r#"{"error":{"code":500,"message":"tools param requires --jinja flag"}}"#,
+            ),
+            (
+                400,
+                r#"{"error":{"message":"`tool calling` is not supported with this model"}}"#,
+            ),
+        ] {
+            assert_eq!(kind(status, body), ErrorKind::NoTools, "{body}");
+        }
+        // One wrong tool, or a model that is not there, is something else.
+        for (status, body, other) in [
+            (
+                400,
+                "Invalid schema for function 'x': 'anyOf' is not supported in tools[0]",
+                ErrorKind::BadRequest,
+            ),
+            (
+                404,
+                "No endpoints found for some/model.",
+                ErrorKind::ModelNotFound,
+            ),
+        ] {
+            assert_eq!(kind(status, body), other, "{body}");
+        }
+    }
 
     fn deepseek() -> Box<dyn ChatProvider> {
         build(

@@ -67,6 +67,8 @@ use serde_json::Value;
 use tokio_util::sync::CancellationToken;
 use uuid::Uuid;
 
+use crate::missing::Missing;
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Effect {
@@ -239,6 +241,26 @@ pub enum ToolError {
     Invalid(String),
     /// The tool failed; the message is safe to show and to give to the model.
     Failed(String),
+    /// What it needs is off, not set up or not connected: the model is told how to get it (ADR-0141).
+    Missing(Missing),
+}
+
+impl ToolError {
+    /// What is shown with the step.
+    pub fn shown(&self) -> &str {
+        match self {
+            Self::Invalid(m) | Self::Failed(m) => m,
+            Self::Missing(m) => m.why(),
+        }
+    }
+
+    /// What the model is told.
+    pub fn told(&self) -> String {
+        match self {
+            Self::Invalid(m) | Self::Failed(m) => m.clone(),
+            Self::Missing(m) => m.told(),
+        }
+    }
 }
 
 impl From<Error> for ToolError {
@@ -477,16 +499,14 @@ impl Registry {
         r
     }
 
-    /// The features that are off for a request, when its assistant may ask for them (ADR-0091).
-    pub fn off_features(
-        &self,
-        on: crate::sandbox_features::Features,
-    ) -> Vec<crate::feature_requests::Feature> {
-        if self.tools.contains_key(features::REQUEST) {
-            crate::feature_requests::off(&self.here(on))
-        } else {
-            Vec::new()
-        }
+    /// Whether the assistant may ask for what is off (ADR-0091).
+    pub fn asks_for_features(&self) -> bool {
+        self.tools.contains_key(features::REQUEST)
+    }
+
+    /// The name of every tool.
+    pub fn names(&self) -> Vec<&'static str> {
+        self.tools.keys().copied().collect()
     }
 
     /// What is on for the instance while the features `on` of its sandbox are.
@@ -502,7 +522,7 @@ impl Registry {
     /// (ADR-0045), and asking for one is offered at once only when something is off.
     pub fn for_features(&self, on: crate::sandbox_features::Features) -> Self {
         let mut r = self.without(&on.off_tools());
-        if self.tools.contains_key(features::REQUEST) && self.off_features(on).is_empty() {
+        if self.asks_for_features() && crate::feature_requests::off(&self.here(on)).is_empty() {
             r.tools.insert(features::REQUEST, r.asking(false));
         }
         r
@@ -684,11 +704,14 @@ impl Registry {
     /// each thing stands (ADR-0111): last, once every other tool is there.
     pub fn with_setup(mut self, setup: crate::feature_requests::Setup) -> Self {
         self.setup = setup;
-        if self.tools.contains_key(features::REQUEST) {
+        if self.asks_for_features() {
             self.tools.insert(features::REQUEST, self.asking(true));
         }
-        let tools: Vec<&'static str> = self.tools.keys().copied().collect();
-        let about = about::tool(self.sandbox_initial, self.here(self.sandbox_initial), tools);
+        let about = about::tool(
+            self.sandbox_initial,
+            self.here(self.sandbox_initial),
+            self.names(),
+        );
         if let Err(e) = self.register(about) {
             tracing::error!(error = %e, "tool about Bragnan rejected");
         }
