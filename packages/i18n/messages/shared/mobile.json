@@ -1522,7 +1522,7 @@
         "blind": "{model} ne lit pas les images",
         "refused": "Les images n’ont pas pu être lues",
         "about": "Cette réponse a été écrite sans vos images.",
-        "again": "Vous avez un modèle qui les lit : posez-lui la même question.",
+        "again": "Vous avez un modèle qui les lit : posez-lui la même question.",
         "choose": "Choisissez un modèle qui lit les images, puis redemandez.",
         "settings": "Choisissez un modèle qui lit les images dans les réglages des modèles, puis redemandez.",
         "with": "Demander à {model}"
