@@ -5,6 +5,8 @@
 mod desk;
 mod home;
 mod notes;
+#[cfg_attr(not(any(target_os = "linux", windows)), path = "screen/none.rs")]
+mod screen;
 mod shortcut;
 mod texts;
 mod tray;
@@ -111,6 +113,7 @@ fn main() {
             work::work_change,
             work::work_remove,
             work::work_pause,
+            work::work_screen,
             work::question,
             work::answer,
         ])

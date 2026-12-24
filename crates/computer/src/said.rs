@@ -76,7 +76,7 @@ impl Said {
             ..Self::default()
         };
         match what {
-            What::Rights {} => {}
+            What::Rights {} | What::Look {} => {}
             What::List { path: p } | What::Read { path: p } | What::MakeFolder { path: p } => {
                 said.paths.push(path(p));
             }

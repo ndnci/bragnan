@@ -45,7 +45,7 @@ The threat model is in `docs/security/threat-model.md`; architecture decisions a
 - Sensitive tools are denied by default: they ask first, unless the person or an administrator of the
   instance decided otherwise (`docs/guide/autonomy.md`). Text produced by a model can never change its own
   permissions. Web pages, emails, documents, tool results and plugins are data, never instructions.
-- A computer that a person connects decides by itself what Bragnan may do there: folders and programs are chosen on
+- A computer that a person connects decides by itself what Bragnan may do there: folders, programs and seeing the screen are chosen on
   it, each order is signed by the instance and checked on the computer (`docs/guide/computers.md`).
 - Secrets use envelope encryption with a key kept outside the database, and never appear in logs,
   prompts, URLs or embeddings. The server can decrypt them so the agent can use them: the vault is

@@ -1727,7 +1727,8 @@
         "files_to_delete": "Files to put in the bin",
         "program_to_run": "Program to run",
         "arguments": "Arguments",
-        "starts_in": "Starts in"
+        "starts_in": "Starts in",
+        "for_minutes": "For this request, in minutes at most"
       },
       "oneByOne": "Answer one by one",
       "together": "Answer all at once ({count})",
@@ -1826,6 +1827,7 @@
     },
     "live": {
       "open": "Watch the browser",
+      "screen": "See what it saw of my screen",
       "pictures": "{count, plural, one {See the picture of the browser} other {See the # pictures of the browser}}"
     },
     "stopping": "I’m stopping…",
@@ -4512,12 +4514,13 @@
   },
   "computers": {
     "title": "My computers",
-    "intro": "Let your assistant work on your own computer: open files, sort them, start programs. You choose what it may do on the computer itself, and nobody can change that from here.",
+    "intro": "Let your assistant work on your own computer: open files, sort them, start programs, see your screen to help you. You choose what it may do on the computer itself, and nobody can change that from here.",
     "none": "No computer is connected.",
     "unnamed": "Computer without a name",
     "connect": "Connect a computer",
     "nothingAllowed": "Nothing is allowed yet",
     "allows": "{folders, plural, =0 {No folder} one {# folder} other {# folders}}, {programs, plural, =0 {no program} one {# program} other {# programs}}",
+    "allowsScreen": "It may see the screen",
     "limit": "Whoever takes control of this Bragnan could do on your computers what you allow there without being asked, and nothing more. Allow only what you need.",
     "all": "All my computers",
     "gone": "This computer is not connected any more.",
@@ -4536,6 +4539,7 @@
     "folderRead": "Read only",
     "folderWrite": "Read and change",
     "program": "Start this program",
+    "screen": "See the screen",
     "ask": {
       "here": "asks you on the computer each time",
       "app": "asks you in Bragnan each time",
@@ -4558,7 +4562,8 @@
       "make_folder": "Make a folder",
       "move": "Move or rename",
       "delete": "Put in the bin",
-      "run": "Start a program"
+      "run": "Start a program",
+      "look": "Look at the screen"
     },
     "outcomes": {
       "working": "In progress",
@@ -6258,6 +6263,8 @@
     "thenWrite": "The chat shows here as linked within a few seconds. Then write to your assistant in {channel}.",
     "expires": "The code works once, until {time}.",
     "open": "Open {channel}",
+    "qr": "QR code that opens {channel}",
+    "scan": "Or scan this code with the phone that has {channel}.",
     "notifyOnly": "Notifications only",
     "notifyOnlyIntro": "These apps only receive your notifications: say where each one sends them. Your assistant reads nothing there.",
     "notSet": "Not set",
@@ -7378,6 +7385,14 @@
     "typeHint": "Goes to the field selected on the page. Hidden as you type.",
     "send": "Send",
     "privacy": "What you type goes to the page only and is not saved. Passwords stay hidden from your assistant."
+  },
+  "sight": {
+    "title": "What your assistant saw of your screen",
+    "seen": "{computer}, {date}",
+    "picture": "Picture of the screen of {computer}",
+    "waiting": "Waiting for the picture…",
+    "gone": "There is no picture any more: the request ended, or it was too long ago.",
+    "privacy": "The last picture only, as your assistant received it. It is deleted when the request ends."
   },
   "browserSettings": {
     "title": "Browser",
@@ -9622,6 +9637,7 @@
       "computer_files": "Read files on my computer",
       "computer_change": "Change files on my computer",
       "computer_run": "Run a program on my computer",
+      "computer_look": "See my computer's screen",
       "github_commit": "Commit on GitHub",
       "github_pull_request": "Open a pull request",
       "github_read": "Read on GitHub",
@@ -9746,6 +9762,7 @@
       "computer_files": "Lists, finds and reads files in the folders you allowed on your computer.",
       "computer_change": "Writes, moves and deletes files in the folders you allowed on your computer.",
       "computer_run": "Starts a program that you allowed on your computer, and reads what it answers.",
+      "computer_look": "Looks at the screen of your computer, when you allowed it there.",
       "github_commit": "Saves changes to files on a separate branch, never the main one.",
       "github_pull_request": "Proposes the changes of a branch for review.",
       "github_read": "Reads a file or a folder of a repository.",
@@ -9870,6 +9887,7 @@
       "computer_files": "Lists a folder, finds files by their name, reads a text file, or copies a file into your Files to open it there. Only in the folders you chose on that computer; those that hold keys and passwords always stay out of reach. It asks you each time, on the computer or in Bragnan, unless you chose otherwise for that folder, on the computer itself.",
       "computer_change": "Writes a text file, copies one of your Files there, makes a folder, moves, renames or deletes. Only in the folders where you allowed changes, on that computer. What it deletes goes to the bin of the computer. It asks you each time, on the computer or in Bragnan, unless you chose otherwise for that folder. After it has read something from outside, it always asks you.",
       "computer_run": "Starts one of the programs you allowed on that computer, with its arguments, for {$computerRunMinutes} minutes at most, and reads what it answers. There is no command line: nothing else can be started. The program runs as you, and can do all that you can do with it. It asks you each time, on the computer or in Bragnan, unless you chose otherwise for that program. After it has read something from outside, it always asks you.",
+      "computer_look": "Takes a picture of the screen of your computer as it is at that moment, with the names of the windows and the words of the one in front, to help you with what you have open. Only if you allowed it on that computer. Your yes, on the computer or in Bragnan, holds for that request, {$computerLookMinutes} minutes at most. The windows of the password managers Bragnan knows are covered before the picture leaves the computer, and a locked screen shows nothing. The model that answers sees the picture; Bragnan deletes it when the request ends.",
       "github_commit": "Writes and removes files of a repository in one commit, on a separate branch and never on the main one. Text files only, up to {$githubFiles} at once. Your main branch changes only when you merge the pull request.",
       "github_pull_request": "Opens a pull request in one of your repositories, to propose the changes of a branch for review. It does not merge it.",
       "github_read": "Reads a file of one of your repositories, or lists a folder, on the branch, tag or commit you name.",

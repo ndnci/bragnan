@@ -14,11 +14,23 @@ its Conventional Commits.
   is asked too much.
 - Pictures of a page no longer cover ordinary sentences taken for two-step keys.
 
+### Windows and QR codes
+- **Large windows open on the whole screen.** Administration, My Bragnan, Files, the details of an answer and the other large
+  windows have a bar of their own at the top, with two dots at its right: green for the whole screen and back, red to close. A
+  double click on the bar does the same as green. This browser remembers your choice. On a phone, these windows take the whole
+  screen.
+- **Link a chat app with your phone.** Beside **Open Telegram**, WhatsApp, Messenger and the others, a QR code opens the same
+  link on your phone. Administration → Chat apps also has one for BotFather.
+
 ### On your computer
 - **Bragnan works on your own computer, where you let it.** Turn it on under **This computer** in the app, or with
   `bragnan computer` on a server, then choose the folders and the programs: it lists, finds, reads, writes, moves files, puts
   them in the bin, and starts a program. For each one, you choose who asks you: the computer, Bragnan, or not each time. Nothing
   is allowed at first, and nothing in Bragnan can change what you chose. **Stop everything** is by the clock.
+- **Bragnan can look at your screen when you ask for help with it**: “what does this error mean?”, “where do I click?”. Off at
+  first, chosen in the app under **This computer → Screen**, on Linux and Windows. One yes holds for one request, 15 minutes at
+  most. The windows of password managers are covered before the picture leaves your computer, you can open the very picture it
+  got, and it is deleted when the request ends.
 - **My Bragnan → My computers**, also on the phone: which ones are connected, what each one allows, what was done there, and
   **Disconnect**.
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Loader, Modal, Popover, Spoiler, TextInput } from "@mantine/core";
+import { Button, Loader, Popover, Spoiler, TextInput } from "@mantine/core";
 import {
   IconArrowsExchange,
   IconBrain,
@@ -8,6 +8,7 @@ import {
   IconCheck,
   IconCoins,
   IconCpu,
+  IconDeviceDesktop,
   IconFeather,
   IconFolderPlus,
   IconFolders,
@@ -22,11 +23,13 @@ import { useContexts, useMoveRunToTopic, useRunBrowser } from "@/lib/api";
 import { useTopic } from "@/lib/board";
 import { longLabel } from "@/lib/longLabel";
 import { PROFILE_ICONS } from "@/lib/profiles";
-import type { RunView } from "@/lib/runStream";
+import { lookedAtScreen } from "@/lib/runSteps";
+import { isTerminal, type RunView } from "@/lib/runStream";
 import { openSubject, useUi } from "@/lib/store";
 import { useToolTitle } from "@/lib/tools";
 import { DisabledReason, SubmitButton } from "../Explain";
 import { useFormOpen } from "../FormModal";
+import { LargeWindow } from "../LargeWindow";
 import { RunDetail } from "../panels/activity/RunDetail";
 import { useNotify } from "../panels/ui";
 import { Select } from "../Select";
@@ -47,6 +50,7 @@ export function RunDetails({
   files,
   view,
   onLive,
+  onScreen,
 }: {
   opened: boolean;
   onClose: () => void;
@@ -56,9 +60,9 @@ export function RunDetails({
   files?: string[];
   view: RunView;
   onLive: () => void;
+  onScreen: () => void;
 }) {
   const t = useTranslations("run");
-  const tc = useTranslations("common");
   // The live view opens over this window: Escape closes it first, then this one.
   const formOpen = useFormOpen();
   const openFile = useUi((s) => s.openFile);
@@ -66,15 +70,12 @@ export function RunDetails({
   const { data: browser } = useRunBrowser(runId, opened && browsed);
   const picture = browser?.first_picture;
   return (
-    <Modal
+    <LargeWindow
       opened={opened}
       onClose={onClose}
       size={900}
-      className="panel-modal"
-      centered
       closeOnEscape={!formOpen}
       title={<span className="text-[19px] font-semibold tracking-[-0.4px]">{t("details.title")}</span>}
-      closeButtonProps={{ "aria-label": tc("close") }}
     >
       <div className="flex flex-col gap-5" data-testid="run-details">
         <RunDetail
@@ -96,6 +97,17 @@ export function RunDetails({
               {t("live.pictures", { count: browser.pictures })}
             </Button>
           )}
+          {!isTerminal(view.phase) && lookedAtScreen(view.steps) && (
+            <Button
+              size="compact-sm"
+              variant="light"
+              className="self-start"
+              leftSection={<IconDeviceDesktop size={16} aria-hidden="true" />}
+              onClick={onScreen}
+            >
+              {t("live.screen")}
+            </Button>
+          )}
           {browsed && browser?.open && (
             <Button
               size="compact-sm"
@@ -109,7 +121,7 @@ export function RunDetails({
           )}
         </RunDetail>
       </div>
-    </Modal>
+    </LargeWindow>
   );
 }
 

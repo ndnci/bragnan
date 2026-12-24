@@ -154,6 +154,12 @@
     "file": "crates/computer/src/run.rs",
     "find": "TIME: Duration = Duration::from_secs("
   },
+  "computerLookMinutes": {
+    "value": 15,
+    "per": 60,
+    "file": "crates/computer/src/rights.rs",
+    "find": "HOLDS: Duration = Duration::from_secs("
+  },
   "computerHistoryDays": {
     "value": 90,
     "file": "crates/agent/src/computers.rs",

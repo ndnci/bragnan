@@ -563,6 +563,7 @@ Sigstore
 siwc
 siwis
 skiptoken
+slock
 smtppro
 SMTPS
 SPDY
@@ -909,6 +910,11 @@ notdef
 Subsetter
 unicodes
 HVAR
+zbus
+randr
+atspi
+uiautomation
+xcap
 bravesoftware
 cscript
 doas

@@ -7,9 +7,9 @@ use std::time::Duration;
 
 use base64::Engine as _;
 use base64::engine::general_purpose::URL_SAFE_NO_PAD;
-use bragnan_computer::answer::{Answer, Outcome};
+use bragnan_computer::answer::{Answer, Done, Outcome, Screen};
 use bragnan_computer::order::{LASTS, Move, Order, PROTOCOL, Signed, What};
-use bragnan_computer::rights::{Decision, Rights};
+use bragnan_computer::rights::{Decision, HOLDS, Rights};
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_core::ids::new_id;
 use bragnan_db::sqlx::{self, types::Json};
@@ -17,6 +17,8 @@ use bragnan_db::{Db, Scope, Tx, db_err};
 use bragnan_vault::Envelope;
 use time::OffsetDateTime;
 use uuid::Uuid;
+
+use crate::sights;
 
 /// Tells the instance that something waits for a computer: `<id of the computer>`.
 pub const CHANNEL: &str = "bragnan_computers";
@@ -63,6 +65,7 @@ impl Computer {
             number: 0,
             ends: OffsetDateTime::UNIX_EPOCH,
             approved: false,
+            request: Uuid::nil(),
             outside,
             what: self.compared(what),
         })
@@ -91,7 +94,7 @@ impl Computer {
     fn compared(&self, what: &What) -> What {
         let mut what = what.clone();
         match &mut what {
-            What::Rights {} => {}
+            What::Rights {} | What::Look {} => {}
             What::List { path }
             | What::Find { path, .. }
             | What::Read { path }
@@ -166,7 +169,9 @@ pub async fn tell(tx: &mut Tx, scope: Scope, id: Uuid, told: &Told) -> Result<()
     if told.version.chars().count() > 60 {
         return Err(Error::field("version", "too_long"));
     }
-    let Rights { folders, programs } = &told.rights;
+    let Rights {
+        folders, programs, ..
+    } = &told.rights;
     let mut paths = folders
         .iter()
         .map(|f| &f.path)
@@ -307,6 +312,30 @@ pub async fn give(
     Ok(id)
 }
 
+/// Whether the person approved such an order in the app, for this very request, a moment ago: its computer goes on
+/// without another approval ([`What::holds`]). A little less than there, so that the app never forgets to ask.
+pub async fn holds(tx: &mut Tx, computer: Uuid, run: Uuid, what: &What) -> Result<bool, Error> {
+    if !what.holds() {
+        return Ok(false);
+    }
+    sqlx::query_scalar(
+        "SELECT EXISTS (SELECT 1 FROM computer_orders
+                         WHERE computer_id = $1 AND run_id = $2 AND line = $3 AND approved
+                           AND outcome IN ('done', 'failed') AND taken_at > now() - make_interval(secs => $4)
+                           -- Paused since, or started again: the computer forgot it, and said so.
+                           AND created_at > coalesce((SELECT max(created_at) FROM computer_orders
+                                 WHERE computer_id = $1 AND run_id = $2 AND line = $3 AND outcome = 'unapproved'),
+                               '-infinity'))",
+    )
+    .bind(computer)
+    .bind(run)
+    .bind(what.line())
+    .bind(HOLDS.as_secs_f64() - 60.0)
+    .fetch_one(&mut **tx)
+    .await
+    .map_err(db_err)
+}
+
 /// An order on its way to its computer.
 #[derive(Debug, Clone)]
 pub struct Taken {
@@ -316,6 +345,10 @@ pub struct Taken {
     /// The order before it ended without an answer: its computer is told first, or it would go on with it.
     pub lets_go: bool,
 }
+
+/// An order that waits: its id, what it does, whether it was approved, whether something from outside was read,
+/// and its request.
+type Waiting = (Uuid, Json<What>, bool, bool, Option<Uuid>);
 
 /// The oldest order that waits for this computer, signed now. None while it has one to finish: what the
 /// person sees there is what is done. `before` is the last one that was given to it.
@@ -333,8 +366,8 @@ pub async fn take(
         .fetch_optional(&mut *tx)
         .await
         .map_err(db_err)?;
-    let waiting: Option<(Uuid, Json<What>, bool, bool)> = sqlx::query_as(
-        "SELECT id, what, approved, outside FROM computer_orders
+    let waiting: Option<Waiting> = sqlx::query_as(
+        "SELECT id, what, approved, outside, run_id FROM computer_orders
           WHERE computer_id = $1 AND closed_at IS NULL AND taken_at IS NULL
             AND created_at > now() - make_interval(secs => $2) AND wanted_at > now() - make_interval(secs => $3)
             AND NOT EXISTS (SELECT 1 FROM computer_orders b WHERE b.computer_id = $1 AND b.closed_at IS NULL
@@ -349,7 +382,7 @@ pub async fn take(
     .fetch_optional(&mut *tx)
     .await
     .map_err(db_err)?;
-    let (Some(last), Some((id, Json(what), approved, outside))) = (last, waiting) else {
+    let (Some(last), Some((id, Json(what), approved, outside, run))) = (last, waiting) else {
         tx.commit().await.map_err(db_err)?;
         return Ok(None);
     };
@@ -370,6 +403,8 @@ pub async fn take(
         number: number.unsigned_abs(),
         ends: now + LASTS,
         approved,
+        // One whose request is gone is a request of its own.
+        request: run.unwrap_or(id),
         outside,
         what,
     };
@@ -403,27 +438,41 @@ pub async fn take(
 }
 
 /// Keeps what a computer answers. Only for an order it took and that is still waited for: anything else is
-/// left aside.
-pub async fn answer(tx: &mut Tx, computer: Uuid, answer: &Answer) -> Result<bool, Error> {
+/// left aside. A picture of the screen goes to a place of its own, and is not written in the answer: this table is
+/// in the logs and the backups of the database.
+pub async fn answer(tx: &mut Tx, scope: Scope, computer: Uuid, mut answer: Answer) -> Result<bool, Error> {
+    let screen = match &mut answer.outcome {
+        Outcome::Done {
+            result: Done::Screen(screen),
+        } => Some(Screen {
+            picture: std::mem::take(&mut screen.picture),
+            width: screen.width,
+            height: screen.height,
+            ..Screen::default()
+        }),
+        _ => None,
+    };
     let number = i64::try_from(answer.number).unwrap_or(-1);
-    let kept = sqlx::query(
+    let kept: Option<(Uuid, Option<Uuid>)> = sqlx::query_as(
         "UPDATE computer_orders SET answer = $3
           WHERE computer_id = $1 AND closed_at IS NULL AND taken_at IS NOT NULL AND answer IS NULL
-            AND number = $2",
+            AND number = $2 RETURNING id, run_id",
     )
     .bind(computer)
     .bind(number)
     .bind(Json(answer))
-    .execute(&mut **tx)
+    .fetch_optional(&mut **tx)
     .await
-    .map_err(db_err)?
-    .rows_affected()
-        > 0;
-    if kept {
-        // Another order can go.
-        notify(tx, computer).await?;
+    .map_err(db_err)?;
+    let Some((order, run)) = kept else {
+        return Ok(false);
+    };
+    if let (Some(run), Some(screen)) = (run, screen) {
+        sights::keep(tx, scope, run, order, computer, &screen).await?;
     }
-    Ok(kept)
+    // Another order can go.
+    notify(tx, computer).await?;
+    Ok(true)
 }
 
 /// Where an order is.
@@ -582,6 +631,7 @@ mod tests {
                     path: program.into(),
                     ask,
                 }],
+                screen: None,
             },
             paused: false,
             there: true,

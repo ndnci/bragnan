@@ -3,13 +3,13 @@
 import { Alert, Button, SegmentedControl, TextInput, Tooltip } from "@mantine/core";
 import { IconCircleCheck, IconCopy, IconDeviceMobilePlus, IconExternalLink } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import QRCode from "qrcode";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { useCancelPairing, useCreatePairing, usePairing, type NewDevicePairing } from "@/lib/api";
 import { errorMessage } from "@/lib/errors";
 import { Command } from "../Copy";
 import { GuideLink } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
+import { QrCode } from "../QrCode";
 import { useNotify } from "./ui";
 
 type Kind = "mobile" | "extension" | "cli" | "desktop" | "computer";
@@ -136,7 +136,6 @@ export function Waiting({
   const tc = useTranslations();
   const notify = useNotify();
   const status = usePairing(created.pairing.id);
-  const [qr, setQr] = useState<string | null>(null);
   const left = useSecondsLeft(created.pairing.expires_at);
   const done = Boolean(status.data?.consumed_at);
   const expired = left === 0;
@@ -146,16 +145,6 @@ export function Waiting({
   useEffect(() => {
     if (done || expired) onEnded();
   }, [done, expired, onEnded]);
-
-  useEffect(() => {
-    let live = true;
-    void QRCode.toDataURL(created.link, { margin: 1, width: 200 }).then((url) => {
-      if (live) setQr(url);
-    });
-    return () => {
-      live = false;
-    };
-  }, [created.link]);
 
   if (done)
     return (
@@ -196,11 +185,7 @@ export function Waiting({
             </Button>
           )}
           <div className="flex flex-wrap items-start gap-4">
-            {qr && !command && !desktop && (
-              // A data URL generated in the browser; nothing is fetched.
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={qr} alt={t("qrAlt")} width={200} height={200} className="rounded-lg bg-white" />
-            )}
+            {!command && !desktop && <QrCode value={created.link} alt={t("qrAlt")} />}
             <dl className="m-0 flex words flex-col gap-2 text-sm">
               <dt className="text-xs text-muted">{t("server")}</dt>
               <dd className="m-0 break-all">{created.url}</dd>

@@ -5,6 +5,7 @@ import {
   IconArrowLeft,
   IconChevronRight,
   IconDeviceDesktop,
+  IconEye,
   IconFolder,
   IconPlugConnectedX,
   IconPlus,
@@ -31,6 +32,16 @@ import { DisabledReason, GuideLink, InfoBadge } from "../Explain";
 import { FormActions, FormModal } from "../FormModal";
 import { Waiting } from "./DevicePairing";
 import { Card, Empty, ListSkeleton, PanelSkeleton, useNotify } from "./ui";
+
+/** What a computer allows, on one line. */
+function onALine(rights: Computer["rights"], t: ReturnType<typeof useTranslations<"computers">>) {
+  const [folders, programs] = [rights.folders.length, rights.programs.length];
+  const said = [
+    folders + programs > 0 && t("allows", { folders, programs }),
+    rights.screen && t("allowsScreen"),
+  ];
+  return said.filter(Boolean).join(" · ") || t("nothingAllowed");
+}
 
 /** My Bragnan → My computers (ADR-0144): what each one allows, chosen there, and what was done there. */
 export function ComputersSettings() {
@@ -83,14 +94,7 @@ function List({ onOpen }: { onOpen: (id: string) => void }) {
                   <span className="block text-sm font-medium [overflow-wrap:anywhere]">
                     {c.name ?? t("unnamed")}
                   </span>
-                  <span className="block text-xs text-muted">
-                    {c.rights.folders.length + c.rights.programs.length === 0
-                      ? t("nothingAllowed")
-                      : t("allows", {
-                          folders: c.rights.folders.length,
-                          programs: c.rights.programs.length,
-                        })}
-                  </span>
+                  <span className="block text-xs text-muted">{onALine(c.rights, t)}</span>
                 </span>
                 <State computer={c} />
                 <IconChevronRight size={16} className="shrink-0 text-muted" aria-hidden="true" />
@@ -199,11 +203,11 @@ function One({ computer: c, onGone }: { computer: Computer; onGone: () => void }
 
 function Rights({ computer: c }: { computer: Computer }) {
   const t = useTranslations("computers");
-  const { folders, programs } = c.rights;
+  const { folders, programs, screen } = c.rights;
   return (
     <div className="flex flex-col gap-3">
       <h4 className="m-0 text-[13px] font-semibold">{t("allowed")}</h4>
-      {folders.length + programs.length === 0 ? (
+      {folders.length + programs.length === 0 && !screen ? (
         <Empty>{t("nothingAllowedHelp")}</Empty>
       ) : (
         <ul className="m-0 flex list-none flex-col gap-2 p-0" aria-label={t("allowed")}>
@@ -225,6 +229,7 @@ function Rights({ computer: c }: { computer: Computer }) {
               ask={t(`ask.${p.ask}`)}
             />
           ))}
+          {screen && <Right icon={IconEye} what={t("screen")} ask={t(`ask.${screen}`)} />}
         </ul>
       )}
       <p className="m-0 text-xs text-muted">{t("chosenThere")}</p>
@@ -248,7 +253,7 @@ function Right({
   ask,
 }: {
   icon: typeof IconFolder;
-  path: string;
+  path?: string;
   what: string;
   ask: string;
 }) {
@@ -256,10 +261,8 @@ function Right({
     <li className="flex items-start gap-3 rounded-xl border border-line px-3 py-2">
       <Icon size={16} className="mt-0.5 shrink-0 text-muted" aria-hidden="true" />
       <span className="min-w-0">
-        <Path>{path}</Path>
-        <span className="block text-xs text-muted">
-          {what} · {ask}
-        </span>
+        {path ? <Path>{path}</Path> : <span className="block text-sm">{what}</span>}
+        <span className="block text-xs text-muted">{path ? `${what} · ${ask}` : ask}</span>
       </span>
     </li>
   );

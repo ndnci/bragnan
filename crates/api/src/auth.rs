@@ -43,9 +43,10 @@ const TOKEN_FORBIDDEN: &[&str] = &[
 
 fn token_allowed(path: &str, method: &Method, access: api_tokens::Access) -> Result<(), ApiError> {
     let path = path.strip_prefix("/api/v1").unwrap_or(path);
-    // The live view of a run's browser shows and drives pages a person may be signed in to.
-    let live_browser = path.starts_with("/runs/") && path.split('/').nth(3) == Some("browser");
-    let forbidden = live_browser
+    // The live view of a run's browser shows and drives pages a person may be signed in to; that of their
+    // computer shows their screen.
+    let live = path.starts_with("/runs/") && matches!(path.split('/').nth(3), Some("browser" | "computer"));
+    let forbidden = live
         || TOKEN_FORBIDDEN
             .iter()
             .any(|p| path == p.trim_end_matches('/') || path.starts_with(p));

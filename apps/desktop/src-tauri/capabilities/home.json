@@ -25,6 +25,7 @@
     "allow-work-sure",
     "allow-work-change",
     "allow-work-remove",
-    "allow-work-pause"
+    "allow-work-pause",
+    "allow-work-screen"
   ]
 }
