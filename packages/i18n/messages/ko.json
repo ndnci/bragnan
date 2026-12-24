@@ -126,6 +126,13 @@
     },
     "turn": "드래그하거나 화살표 키를 눌러 회전"
   },
+  "header": {
+    "shortcuts": "상단 바로가기",
+    "show": "상단 바에 “{name}” 표시",
+    "hide": "상단 바에서 “{name}” 제거",
+    "themeNow": "테마: {theme}",
+    "workspace": "작업공간 {name} 열기"
+  },
   "composer": {
     "label": "Bragnan에게 메시지 보내기",
     "placeholder": "무엇이든 물어보거나 지시해 주세요...",

@@ -126,6 +126,13 @@
     },
     "turn": "Vedä tai paina nuolinäppäimiä kääntääksesi"
   },
+  "header": {
+    "shortcuts": "Pikakuvakkeet ylhäällä",
+    "show": "Näytä “{name}” yläpalkissa",
+    "hide": "Poista “{name}” yläpalkista",
+    "themeNow": "Teema: {theme}",
+    "workspace": "Avaa työtila {name}"
+  },
   "composer": {
     "label": "Viesti Bragnanille",
     "placeholder": "Kysy mitä tahansa tai kerro mitä tehdä…",

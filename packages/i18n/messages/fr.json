@@ -126,6 +126,13 @@
     },
     "turn": "Faites-la glisser ou utilisez les flèches pour la tourner"
   },
+  "header": {
+    "shortcuts": "Raccourcis en haut",
+    "show": "Afficher « {name} » dans la barre en haut",
+    "hide": "Retirer « {name} » de la barre en haut",
+    "themeNow": "Thème : {theme}",
+    "workspace": "Ouvrir l'espace de travail {name}"
+  },
   "composer": {
     "label": "Écrire à Bragnan",
     "placeholder": "Demandez n’importe quoi, ou dites-moi quoi faire…",

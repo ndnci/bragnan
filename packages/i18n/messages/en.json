@@ -126,6 +126,13 @@
     },
     "turn": "Drag it or press the arrow keys to turn it"
   },
+  "header": {
+    "shortcuts": "Shortcuts at the top",
+    "show": "Show “{name}” in the bar at the top",
+    "hide": "Remove “{name}” from the bar at the top",
+    "themeNow": "Theme: {theme}",
+    "workspace": "Open the workspace {name}"
+  },
   "composer": {
     "label": "Message Bragnan",
     "placeholder": "Ask anything, or tell me what to do…",

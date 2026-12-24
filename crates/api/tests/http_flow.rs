@@ -157,7 +157,7 @@ async fn full_web_and_mobile_flow() {
     assert_eq!(b["user"]["theme"], "dark");
     assert_eq!(
         b["user"]["preferences"],
-        json!({ "steps_open": false, "cards_open": true, "cards_hours": 0, "cards_private": true, "hologram": true, "learning": "instance", "topics": "instance", "corrections": true, "corrections_topics": true, "corrections_files": true, "corrections_tasks": true, "corrections_approvals": true, "corrections_notifications": true, "corrections_drafts": true })
+        json!({ "steps_open": false, "cards_open": true, "cards_hours": 0, "cards_private": true, "hologram": true, "learning": "instance", "topics": "instance", "corrections": true, "corrections_topics": true, "corrections_files": true, "corrections_tasks": true, "corrections_approvals": true, "corrections_notifications": true, "corrections_drafts": true, "header": [] })
     );
 
     // The two names, and the whole one from a client that does not know them (ADR-0120).
@@ -237,6 +237,28 @@ async fn full_web_and_mobile_flow() {
         assert_eq!(b["user"]["preferences"]["steps_open"], open, "{patch}");
     }
 
+    // The shortcuts of the bar at the top are rows of the avatar's menu.
+    for (items, status) in [
+        (json!(["files", "theme"]), StatusCode::OK),
+        (json!(["somewhere"]), StatusCode::UNPROCESSABLE_ENTITY),
+        (json!([]), StatusCode::OK),
+    ] {
+        let patch = json!({ "preferences": { "header": items } });
+        let (s, _, b) = call(
+            &app,
+            json_req("PATCH", "/api/v1/me", patch.clone())
+                .header(header::COOKIE, &cookie)
+                .header("x-csrf-token", &csrf)
+                .body(Body::from(patch.to_string()))
+                .unwrap(),
+        )
+        .await;
+        assert_eq!(s, status, "{b}");
+        if status == StatusCode::OK {
+            assert_eq!(b["user"]["preferences"]["header"], items);
+        }
+    }
+
     // How long a card stays is one of the durations offered.
     for (hours, status) in [(72, StatusCode::OK), (5, StatusCode::UNPROCESSABLE_ENTITY)] {
         let patch = json!({ "preferences": { "cards_hours": hours, "cards_open": false } });
@@ -253,7 +275,7 @@ async fn full_web_and_mobile_flow() {
         if status == StatusCode::OK {
             assert_eq!(
                 b["user"]["preferences"],
-                json!({ "steps_open": false, "cards_open": false, "cards_hours": 72, "cards_private": true, "hologram": true, "learning": "instance", "topics": "instance", "corrections": true, "corrections_topics": true, "corrections_files": true, "corrections_tasks": true, "corrections_approvals": true, "corrections_notifications": true, "corrections_drafts": true })
+                json!({ "steps_open": false, "cards_open": false, "cards_hours": 72, "cards_private": true, "hologram": true, "learning": "instance", "topics": "instance", "corrections": true, "corrections_topics": true, "corrections_files": true, "corrections_tasks": true, "corrections_approvals": true, "corrections_notifications": true, "corrections_drafts": true, "header": [] })
             );
         } else {
             assert_eq!(b["fields"][0]["field"], "cards_hours", "{b}");

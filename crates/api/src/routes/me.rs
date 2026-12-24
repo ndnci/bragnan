@@ -84,6 +84,9 @@ pub struct PreferencesDto {
     pub corrections_notifications: bool,
     /// The email drafts they rewrite before sending them.
     pub corrections_drafts: bool,
+    /// The rows of the avatar's menu that also have a button in the bar at the top: a place of the menu
+    /// (`files`, `tasks`…), `theme`, `logout`, or `workspace:<id>`.
+    pub header: Vec<String>,
 }
 
 /// What shows a person: their picture, else a drawn avatar, else their initials (neither set).
@@ -171,6 +174,7 @@ impl From<Me> for MeDto {
                     corrections_approvals: m.user.preferences.corrections_approvals,
                     corrections_notifications: m.user.preferences.corrections_notifications,
                     corrections_drafts: m.user.preferences.corrections_drafts,
+                    header: m.user.preferences.header,
                 },
                 avatar,
             },
@@ -257,6 +261,8 @@ pub struct UpdatePreferencesRequest {
     pub corrections_approvals: Option<bool>,
     pub corrections_notifications: Option<bool>,
     pub corrections_drafts: Option<bool>,
+    /// The whole list, empty for none.
+    pub header: Option<Vec<String>>,
 }
 
 #[utoipa::path(patch, path = "/api/v1/me", tag = "profile", request_body = UpdateMeRequest,
@@ -292,6 +298,7 @@ pub async fn update_me(
                 corrections_approvals: p.corrections_approvals,
                 corrections_notifications: p.corrections_notifications,
                 corrections_drafts: p.corrections_drafts,
+                header: p.header,
             }),
         },
     )

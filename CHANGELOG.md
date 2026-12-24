@@ -10,6 +10,11 @@ its Conventional Commits.
 - **The right tool in your language.** Without a model for memory search (**Words only**), the assistant found its tools with
   English words alone. It now looks in your language too, in all 22, with the words you read in **Permissions**.
 
+### Shortcuts at the top
+- **Your own shortcuts.** In the menu of your avatar, an eye at the end of each row adds it to the bar at the top, between the
+  search and the notifications, or removes it: a screen, a workspace, the theme, signing out. Kept with your account, on every
+  device. Bragnan and the terminal can change them too.
+
 ### On a phone
 - **The answer has the screen.** As soon as there is something to read, the sphere goes to the top corner, small, with what it is doing
   beside it, and the top of the answer stays in sight while you scroll. In the browser of a phone and in the phone app.
@@ -84,6 +89,11 @@ its Conventional Commits.
 - Ready to be built for the App Store and Google Play. It is not there yet.
 - A build of the app for Android no longer stops when it opens, and asks for fewer permissions.
 - When your instance does not answer, the first screen says so, with a button to try again.
+
+### Shortcuts at the top
+- **Your own shortcuts.** In the menu of your avatar, an eye at the end of each row adds it to the bar at the top, between the
+  search and the notifications, or removes it: a screen, a workspace, the theme, signing out. Kept with your account, on every
+  device. Bragnan and the terminal can change them too.
 
 ### Demo
 - **An inbox and files to try**, on the web too: an action to allow or to refuse, reminders, and documents in folders, which open,

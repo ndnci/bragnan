@@ -126,6 +126,13 @@
     },
     "turn": "Sleep het of gebruik de pijltjestoetsen om het te draaien"
   },
+  "header": {
+    "shortcuts": "Snelkoppelingen bovenaan",
+    "show": "Toon “{name}” in de balk bovenaan",
+    "hide": "Verwijder “{name}” uit de balk bovenaan",
+    "themeNow": "Thema: {theme}",
+    "workspace": "Open de werkruimte {name}"
+  },
   "composer": {
     "label": "Bericht aan Bragnan",
     "placeholder": "Vraag alles, of vertel me wat ik moet doen…",

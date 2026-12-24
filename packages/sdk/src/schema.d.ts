@@ -14424,6 +14424,11 @@ export interface components {
             corrections_tasks: boolean;
             /** @description The requests they file under a topic themselves teach it. */
             corrections_topics: boolean;
+            /**
+             * @description The rows of the avatar's menu that also have a button in the bar at the top: a place of the menu
+             *     (`files`, `tasks`…), `theme`, `logout`, or `workspace:<id>`.
+             */
+            header: string[];
             /** @description The sphere projects what the assistant is doing, above it. */
             hologram: boolean;
             /**
@@ -17148,6 +17153,8 @@ export interface components {
             corrections_notifications?: boolean | null;
             corrections_tasks?: boolean | null;
             corrections_topics?: boolean | null;
+            /** @description The whole list, empty for none. */
+            header?: string[] | null;
             hologram?: boolean | null;
             /** @description `instance`, `propose` or `off`. */
             learning?: string | null;

@@ -126,6 +126,13 @@
     },
     "turn": "Ziehe sie oder drücke die Pfeiltasten, um sie zu drehen"
   },
+  "header": {
+    "shortcuts": "Verknüpfungen oben",
+    "show": "„{name}“ in der oberen Leiste anzeigen",
+    "hide": "„{name}“ aus der oberen Leiste entfernen",
+    "themeNow": "Design: {theme}",
+    "workspace": "Arbeitsbereich {name} öffnen"
+  },
   "composer": {
     "label": "Schreib Bragnan",
     "placeholder": "Frag mich alles oder sag mir, was zu tun ist…",
