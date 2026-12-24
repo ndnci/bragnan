@@ -6,6 +6,14 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Windows and QR codes
+- **Large windows open on the whole screen.** Administration, My Bragnan, Files, the details of an answer and the other large
+  windows have a bar of their own at the top, with two dots at its right: green for the whole screen and back, red to close. A
+  double click on the bar does the same as green. This browser remembers your choice. On a phone, these windows take the whole
+  screen.
+- **Link a chat app with your phone.** Beside **Open Telegram**, WhatsApp, Messenger and the others, a QR code opens the same
+  link on your phone. Administration → Chat apps also has one for BotFather.
+
 ### On your computer
 - **Bragnan works on your own computer, where you let it.** Turn it on under **This computer** in the app, or with
   `bragnan computer` on a server, then choose the folders and the programs: it lists, finds, reads, writes, moves files, puts
