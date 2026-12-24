@@ -21,6 +21,7 @@
     "./table": "./src/table.ts",
     "./stages": "./src/stages.ts",
     "./tools": "./src/tools.ts",
+    "./topic": "./src/topic.ts",
     "./asked": "./src/asked.ts",
     "./cards": "./src/cards.ts",
     "./map": "./src/map.ts",
@@ -34,7 +35,8 @@
     "./providers": "./src/providers.ts",
     "./listening": "./src/listening.ts",
     "./imports": "./src/imports.ts",
-    "./world.json": "./src/world.json"
+    "./world.json": "./src/world.json",
+    "./fonts/*": "./fonts/*"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

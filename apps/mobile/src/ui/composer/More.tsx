@@ -4,7 +4,7 @@
  * One sheet whose content changes: a phone does not open a second one over the first.
  */
 import { useRef, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useTranslations } from "use-intl";
 import { currentKey, groupModels, modelKey } from "@bragnan/client/modelChoice";
 import { fold } from "@bragnan/client/table";
@@ -15,6 +15,7 @@ import { Sheet } from "../Sheet";
 import { useTheme } from "../theme";
 import { LimitsForm } from "./LimitsForm";
 import { useMayResearch, useModels, type Change, type Message } from "./message";
+import { Text } from "@/ui/Text";
 
 export type Pane = "attach" | "more" | "model" | "budget";
 

@@ -18,6 +18,7 @@ describe("what a place shows", () => {
       "app",
       "app_draft",
       "skill",
+      "catalog_skill",
       "training",
       "teaching",
       "robot",

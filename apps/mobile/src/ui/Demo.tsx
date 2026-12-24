@@ -1,10 +1,11 @@
 /** What the demo adds to the screens (ADR-0129): what to ask it, and the way out, on every one of them. */
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { useRouter } from "expo-router";
 import { useTranslations } from "use-intl";
 import { useApp } from "@/state";
 import { Button } from "./kit";
 import { useTheme } from "./theme";
+import { Text } from "@/ui/Text";
 
 /** The room the way out takes above the sphere at rest. */
 export const LEAVE_HEIGHT = 40;

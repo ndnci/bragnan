@@ -9,7 +9,6 @@ import {
   findNodeHandle,
   Pressable,
   StyleSheet,
-  Text,
   View,
   type HostInstance,
 } from "react-native";
@@ -20,6 +19,7 @@ import { useStill } from "@/presence/still";
 import { goGuide, places, STEPS, useGuide } from "./guideSteps";
 import { Button, Note } from "./kit";
 import { useTheme } from "./theme";
+import { Text } from "@/ui/Text";
 
 /** The pace of the light between two places (the `t` of `e^(-dt/t)`, in milliseconds). */
 const PACE = 80;

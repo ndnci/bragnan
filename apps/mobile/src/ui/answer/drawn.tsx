@@ -1,5 +1,5 @@
 import { memo, useMemo, useState } from "react";
-import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Linking, Pressable, ScrollView, StyleSheet, View } from "react-native";
 import * as Clipboard from "expo-clipboard";
 import Svg, { Circle, Defs, G, Marker, Path, Rect, Text as Ink, TSpan } from "react-native-svg";
 import { useLocale, useTranslations } from "use-intl";
@@ -12,6 +12,7 @@ import { Carousel, Grid, type Shown, webPicture } from "../pictures";
 import { useTheme } from "../theme";
 import { useAnswer, useWrite } from "./context";
 import { Act, Frame, Line, Small, useWidth } from "./parts";
+import { Text } from "@/ui/Text";
 
 const world = shapes as unknown as World;
 

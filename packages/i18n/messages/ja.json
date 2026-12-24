@@ -32,6 +32,21 @@
     "currencies": {
       "common": "最もよく使われる",
       "others": "その他すべて"
+    },
+    "dates": {
+      "none": "日付なし",
+      "clear": "日付を削除",
+      "clearTime": "時刻を削除",
+      "time": "時刻",
+      "timeOptional": "時刻（任意）",
+      "months": "月を選択",
+      "years": "年を選択",
+      "nextMonth": "次の月",
+      "previousMonth": "前の月",
+      "nextYear": "次の年",
+      "previousYear": "前の年",
+      "nextYears": "将来の年",
+      "previousYears": "過去の年"
     }
   },
   "presence": {
@@ -1858,7 +1873,9 @@
       "gone": "{time}に削除",
       "show": "ここにプライベート会話を表示してください",
       "hide": "ここにプライベート会話を非表示にしてください"
-    }
+    },
+    "first": "このトピックの最初の質問",
+    "last": "このトピックの最後の質問"
   },
   "answer": {
     "title": "回答",
@@ -1876,7 +1893,19 @@
     "copied": "コピーしました",
     "table": "表",
     "ticked": "完了",
-    "notTicked": "未完了"
+    "notTicked": "未完了",
+    "asked": "あなたの質問：",
+    "none": "このリクエストには回答がありません。",
+    "copy": {
+      "label": "回答をコピー",
+      "text": "回答をコピー",
+      "more": "他のコピー方法",
+      "picture": "画像としてコピー",
+      "save": "画像として保存",
+      "copied": "コピーしました。",
+      "saved": "画像はダウンロードフォルダにあります。",
+      "failed": "コピーできませんでした。テキストを選択して、手動でコピーしてください。"
+    }
   },
   "views": {
     "drawing": "描画中…",
@@ -2405,7 +2434,7 @@
       "dismiss": "却下"
     },
     "lists": {
-      "manage": "リストとラベル",
+      "manage": "リストとラベルを管理",
       "title": "リスト、プロジェクト、ラベル",
       "intro": "リストを削除すると、そのタスクは受信トレイに戻ります。",
       "lists": "リストとプロジェクト",
@@ -2453,17 +2482,13 @@
       "notes": "メモ",
       "status": "ステータス",
       "priority": "優先度",
-      "dueDate": "期限日",
-      "dueTime": "時間（任意）",
       "list": "リスト",
       "assignee": "担当者",
       "nobody": "未割り当て",
       "labels": "ラベル",
       "progress": "進捗",
-      "agent": "Bragnan が作業中",
+      "agent": "Bragnanに任せる",
       "delete": "削除",
-      "confirmDelete": "完全に削除",
-      "confirmDeleteWithSubtasks": "{count, plural, one {タスクとそのサブタスクを削除} other {タスクとその#件のサブタスクを削除}}",
       "subtasks": "サブタスク",
       "noSubtasks": "サブタスクはありません。",
       "addSubtask": "サブタスクを追加",
@@ -2482,7 +2507,21 @@
       "removeReminder": "リマインダーを削除",
       "addReminder": "リマインダーを設定",
       "newReminder": "リマインダーを追加",
-      "needsDate": "最初に期限を選択してください。"
+      "needsDate": "最初に期限を選択してください。",
+      "due": "期限",
+      "repeat": "繰り返し",
+      "repeatHelp": "このタスクが完了すると、次のタスクが自動的に追加されます。",
+      "newList": "新しいリスト…",
+      "newLabel": "新しいラベル…",
+      "noLabels": "なし",
+      "addNamed": "“{name}”を追加",
+      "percent": "進捗（パーセント）",
+      "agentHelp": "タスクを「Bragnan用」とマークすると、あなたがBragnanに残っているタスクを尋ねたときに、それがそのタスクを見つけられるようになります。何も自動では始まりません。実行したいときにBragnanに依頼してください。",
+      "agentAsk": "今すぐ依頼する",
+      "agentAskHelp": "チャットでリクエストを作成します。内容を確認して送信してください。",
+      "agentRequest": "「{title}」というタスクを実行してください。",
+      "deleteAsk": "「{title}」を削除しますか？元に戻せません。",
+      "deleteWithSubtasks": "{count, plural, one {「{title}」とそのサブタスクを削除しますか？元に戻せません。} other {「{title}」とその#つのサブタスクを削除しますか？元に戻せません。}}"
     },
     "linkKinds": {
       "run": "会話",
@@ -2506,7 +2545,8 @@
         "dependency_removed": "待機を削除しました",
         "link_added": "リンクを追加しました",
         "link_removed": "リンクを削除しました",
-        "reminder_added": "リマインダーを設定しました"
+        "reminder_added": "リマインダーを設定しました",
+        "repeated": "次のタスクを追加しました"
       },
       "fields": {
         "title": "タイトル",
@@ -2520,7 +2560,8 @@
         "assignee_user_id": "担当者",
         "assignee_agent": "Bragnan",
         "label_ids": "ラベル",
-        "accepted": "承認済み"
+        "accepted": "承認済み",
+        "repeat": "繰り返し"
       }
     },
     "calendar": {
@@ -2541,6 +2582,15 @@
       "in_progress": "誰かがこのタスクに取り組んでいます。",
       "done": "このタスクは完了しました。何も妨げていません。",
       "cancelled": "このタスクは断念されました。"
+    },
+    "repeats": {
+      "never": "繰り返さない",
+      "daily": "毎日",
+      "weekdays": "月曜日から金曜日",
+      "weekly": "毎週",
+      "biweekly": "隔週",
+      "monthly": "毎月",
+      "yearly": "毎年"
     }
   },
   "inbox": {
@@ -2603,7 +2653,8 @@
       "apps": {
         "request": "リクエストされたアプリまたはスキル",
         "request_settled": "あなたのアプリまたはスキルのリクエスト",
-        "publication_settled": "カタログの決定"
+        "publication_settled": "カタログの決定",
+        "new_version": "アプリまたはスキルの新バージョン"
       },
       "app": {
         "notification": "アプリからのメッセージ"
@@ -4579,6 +4630,7 @@
           "embed": "誰かのメモリのインデックス作成",
           "python_runtime": "アプリ用のPythonの準備",
           "kit": "サイエンスキットのインストール",
+          "app_updates": "使用中のアプリとスキルの新しいバージョンをカタログに問い合わせる",
           "publications": "カタログに送信したアプリやスキルが受け入れられたかどうかを確認中",
           "other": "その他"
         }
@@ -4839,6 +4891,9 @@
       "intro": "このアプリは以下が可能です：",
       "listLabel": "権限",
       "nothing": "自身のツール以外は何もありません：ネットワークなし、ストレージなし、シークレットなし。",
+      "nothingNew": "承認済みの内容以外は何も要求しません。",
+      "changes": "変更点",
+      "renamed": "公開元がこのアプリに新しい識別子を付けました。データ、キー、設定はそのまま引き継がれます。",
       "always": "マイBragnanのツールルール <arrow></arrow> 権限は引き続き適用され、いつでもアンインストールできます。",
       "install": "インストール",
       "update": "更新",
@@ -7948,9 +8003,6 @@
       "calendarFixed": "イベントは作成されたカレンダーに残ります。",
       "allDay": "終日",
       "startDate": "開始日",
-      "startTime": "開始時間",
-      "endDate": "終了日",
-      "endTime": "終了時間",
       "lastDay": "最終日",
       "series": "このイベントは繰り返します：変更するとすべての発生が変わります。",
       "seriesOutlook": "このイベントは繰り返します：Outlookではこの発生のみが変わります。",
@@ -7969,7 +8021,9 @@
       "delete": "削除",
       "deleteConfirm": "このイベントを削除しますか？",
       "deleteSeriesConfirm": "このイベントとそのすべての繰り返しを削除しますか？",
-      "create": "作成"
+      "create": "作成",
+      "starts": "開始",
+      "ends": "終了"
     },
     "openDayWith": "{day}を表示（{count, plural, one {# 件} other {# 件}}）"
   },
@@ -10793,6 +10847,7 @@
       "agent_research": "深層調査",
       "agent_run": "リクエスト",
       "agent_import_digest": "インポートを読み取り中",
+      "apps_new_versions": "アプリとスキルの新しいバージョンの確認",
       "agent_import_run": "別のアシスタントからのインポート",
       "apps_publications_check": "カタログに問い合わせて、その判断を確認中",
       "apps_python_runtime": "アプリ用にPythonを準備中",

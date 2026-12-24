@@ -14,8 +14,8 @@ use bragnan_db::{Tx, db_err};
 use bragnan_notify::{self as notify, InboxFilter, Notification};
 use bragnan_tasks::{
     self as tasks, Actor, Assignable, AssigneeFilter, Due, Fields, Filter, Label, LabelFields, Link,
-    LinkKind, ListFields, NewLink, NewTask, Place, Reminder, Sort, Status, TaskDetail, TaskEvent, TaskList,
-    TaskRow, reminders,
+    LinkKind, ListFields, NewLink, NewTask, Place, Reminder, Repeat, Sort, Status, TaskDetail, TaskEvent,
+    TaskList, TaskRow, reminders,
 };
 use serde::{Deserialize, Serialize};
 use utoipa::{IntoParams, ToSchema};
@@ -152,6 +152,11 @@ pub struct TaskRequest {
     #[serde(default, deserialize_with = "present")]
     #[schema(value_type = Option<String>)]
     pub due: Option<Option<String>>,
+    /// Marked done, the task comes back this often; `null` for no more. Needs a due date, and a subtask
+    /// comes back with its task.
+    #[serde(default, deserialize_with = "present")]
+    #[schema(value_type = Option<Repeat>)]
+    pub repeat: Option<Option<Repeat>>,
     pub progress: Option<i16>,
     #[serde(default, deserialize_with = "present")]
     #[schema(value_type = Option<Uuid>)]
@@ -191,6 +196,7 @@ impl TaskRequest {
             status: self.status,
             priority: self.priority,
             due,
+            repeat: self.repeat,
             progress: self.progress,
             list_id: self.list_id,
             parent_id: self.parent_id,

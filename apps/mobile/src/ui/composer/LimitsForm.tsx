@@ -1,12 +1,13 @@
 /** What one request may spend and how long it may work (ADR-0098), before or after it is sent. */
 import { useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useFormatter, useTranslations } from "use-intl";
 import { MICROS, toMicros } from "@bragnan/client/money";
 import { DURATIONS, formatMinutes, type RequestOptions } from "@bragnan/client/requestLimits";
 import { Button, Field, Label, Note } from "../kit";
 import { useTheme } from "../theme";
 import { useCurrency } from "./message";
+import { Text } from "@/ui/Text";
 
 export type Limits = Pick<RequestOptions, "budgetMicros" | "minutes">;
 

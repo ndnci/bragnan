@@ -1,8 +1,9 @@
 /** Messages, as in a messenger: what was asked with its tail on the person's side, what the sphere says on its own. */
 import { type ReactNode, useState } from "react";
-import { I18nManager, StyleSheet, Text, View } from "react-native";
+import { I18nManager, StyleSheet, View } from "react-native";
 import Svg, { Path } from "react-native-svg";
 import { mix, useTheme } from "../theme";
+import { Text } from "@/ui/Text";
 
 /** How far the tail goes out of the bubble. */
 const OUT = 7;

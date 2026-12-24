@@ -1,9 +1,10 @@
 {
   "schema": 2,
-  "id": "org.bragnan.examples.habits",
-  "version": "1.0.0",
+  "id": "com.bragnan.examples.habits",
+  "replaces": "org.bragnan.examples.habits",
+  "version": "1.1.0",
   "api": "^1",
-  "bragnan": ">=0.2",
+  "bragnan": ">=0.9.1",
   "categories": ["health", "productivity"],
   "name": {
     "en": "Habits",
@@ -97,5 +98,6 @@
     "entry": "ui/index.html"
   },
   "migrations": ["migrations/0001_habits.sql"],
-  "screenshots": ["screenshots/habits.png"]
+  "screenshots": ["screenshots/habits.png"],
+  "changelog": "CHANGELOG.md"
 }

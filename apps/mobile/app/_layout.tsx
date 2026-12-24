@@ -4,6 +4,7 @@ import { View } from "react-native";
 import { Stack, useRouter } from "expo-router";
 import { NavigationBar } from "expo-navigation-bar";
 import { StatusBar } from "expo-status-bar";
+import { useFonts } from "expo-font";
 import * as Notifications from "expo-notifications";
 import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { useTranslations } from "use-intl";
@@ -11,6 +12,7 @@ import { unwrap } from "@bragnan/sdk";
 import { AppProvider, useApp } from "@/state";
 import { I18n } from "@/i18n";
 import { LeaveDemo } from "@/ui/Demo";
+import { INTER } from "@/ui/fonts";
 import { useTheme } from "@/ui/theme";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -73,8 +75,10 @@ function Navigation() {
     return () => sub.remove();
   }, [instances, use, router]);
 
+  // They are in the app: read in a moment. Without them, the phone's own font does.
+  const [fonts, noFonts] = useFonts(INTER);
   // A link can open any screen: none is shown before the phone knows its instances.
-  if (!ready) {
+  if (!ready || !(fonts || noFonts)) {
     return <View style={{ flex: 1, backgroundColor: theme.bg }} />;
   }
   return (
@@ -86,6 +90,7 @@ function Navigation() {
           headerStyle: { backgroundColor: theme.bg },
           headerShadowVisible: false,
           headerTintColor: theme.text,
+          headerTitleStyle: { fontFamily: "Inter-SemiBold" },
           contentStyle: { backgroundColor: theme.bg },
           // On every screen, at the same place.
           headerRight: demo ? () => <LeaveDemo /> : undefined,
@@ -100,6 +105,7 @@ function Navigation() {
           <Stack.Screen name="settings" options={{ title: t("settings.title") }} />
           <Stack.Screen name="import" options={{ title: t("shared.imports.title") }} />
           <Stack.Screen name="file/[id]" options={{ title: "" }} />
+          <Stack.Screen name="answer/[id]" options={{ title: "" }} />
           <Stack.Screen name="subject/[id]" options={{ title: t("inbox.notifications") }} />
         </Stack.Protected>
       </Stack>

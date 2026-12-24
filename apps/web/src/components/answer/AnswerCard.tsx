@@ -1,6 +1,7 @@
 "use client";
 
 import { ActionIcon, Modal, Tooltip } from "@mantine/core";
+import { useMediaQuery } from "@mantine/hooks";
 import {
   IconArrowsMaximize,
   IconArrowsMinimize,
@@ -10,12 +11,22 @@ import {
   IconListDetails,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import { useId, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useId, useRef, useState, type ReactNode } from "react";
+import type { Schemas } from "@bragnan/sdk";
 import { useFollowEnd } from "@/lib/followEnd";
 import { useStepsOpen } from "@/lib/preferences";
 import type { Stage } from "@/lib/runSteps";
+import { wayOfKey } from "@/lib/topicWays";
+import { topicWays, type Way } from "@bragnan/client/topic";
 import { useFormOpen } from "../FormModal";
+import { TopicNav, TopicStep } from "../requests/TopicNav";
 import { RunSteps } from "../run/RunSteps";
+import { CopyAnswer } from "./CopyAnswer";
+
+type Topic = Schemas["TopicRequests"];
+
+/** The arrow the person just used: the next answer opens under it, at once. */
+let used: Way | null = null;
 
 /**
  * The answer of a request (ADR-0092): a card in the page, or the whole window. Once the request is
@@ -24,6 +35,7 @@ import { RunSteps } from "../run/RunSteps";
  * last words in view.
  */
 export function AnswerCard({
+  runId,
   stages,
   done,
   writing,
@@ -31,8 +43,14 @@ export function AnswerCard({
   onFull,
   onDetails,
   question,
+  answered,
+  text,
+  topic,
+  onTopicRequest,
+  sent,
   children,
 }: {
+  runId: string;
   stages: readonly Stage[];
   done: boolean;
   /** The answer is being written on this screen. */
@@ -42,6 +60,15 @@ export function AnswerCard({
   /** Opens everything the request did. */
   onDetails: () => void;
   question: string;
+  /** Something of it is written, or made. */
+  answered: boolean;
+  /** Its words as they were written; none when it only shows what was made. */
+  text: string;
+  /** The topic it is in, to go from one answer to the next in the whole window. */
+  topic?: Topic;
+  onTopicRequest: (request: Topic["requests"][number], full: boolean) => void;
+  /** The files sent with it, under what was asked in the whole window. */
+  sent: ReactNode;
   children: ReactNode;
 }) {
   const t = useTranslations("answer");
@@ -51,9 +78,35 @@ export function AnswerCard({
   const formOpen = useFormOpen();
   const hasSteps = done && stages.length > 0;
   const { ref, ends, goTo } = useFollowEnd(writing);
+  const sheet = useRef<HTMLDivElement>(null);
+  const [arrivedBy] = useState(() => (full ? used : null));
+  useEffect(() => {
+    used = null;
+  }, []);
+  const several = !!topic && topic.requests.length > 1 && topicWays(topic.requests, runId) !== null;
+  // Room for an arrow on each side of the page.
+  const sides = useMediaQuery("(min-width: 760px)", true, { getInitialValueInEffect: false }) && several;
+  const travel = (request: Topic["requests"][number], way: Way) => {
+    used = way;
+    onTopicRequest(request, true);
+  };
+  const onKey = useEffectEvent((e: KeyboardEvent) => {
+    if (!full || !topic || formOpen) return;
+    const way = wayOfKey(e, document.documentElement.dir === "rtl");
+    const request = way && topicWays(topic.requests, runId)?.[way];
+    if (!request) return;
+    e.preventDefault();
+    travel(request, way);
+  });
+  useEffect(() => {
+    const listen = (e: KeyboardEvent) => onKey(e);
+    window.addEventListener("keydown", listen);
+    return () => window.removeEventListener("keydown", listen);
+  }, []);
 
   const actions = (
     <div className="flex shrink-0 items-center gap-0.5">
+      {done && text && <CopyAnswer runId={runId} text={text} name={question} sheet={sheet} />}
       {hasSteps && (
         <Tooltip label={t(stepsOpen ? "hideSteps" : "showSteps")}>
           <ActionIcon
@@ -120,7 +173,21 @@ export function AnswerCard({
         data-scrolls={scrolls || undefined}
         className="run-answer"
       >
-        {children}
+        <div ref={sheet} className="answer-sheet">
+          {full && (
+            <>
+              <div className="answer-asked">
+                <span className="sr-only">{t("asked")} </span>
+                <p className="m-0" dir="auto">
+                  {question}
+                </p>
+              </div>
+              {sent}
+            </>
+          )}
+          {children}
+          {done && !answered && <p className="m-0 text-sm text-muted">{t("none")}</p>}
+        </div>
       </div>
       {scrolls && (
         <div className="answer-ends">
@@ -163,19 +230,46 @@ export function AnswerCard({
         fullScreen
         withCloseButton={false}
         closeOnEscape={!formOpen}
+        // From one answer to the next, the window stays.
+        transitionProps={arrivedBy ? { duration: 0 } : undefined}
         aria-label={t("title")}
         className="answer-full"
       >
-        <div className="answer-page" data-testid="answer-full">
+        <div
+          className="answer-page"
+          data-testid="answer-full"
+          // Reading starts at the top, with no button marked before anyone used the keyboard.
+          tabIndex={-1}
+          data-autofocus={arrivedBy ? undefined : true}
+        >
           <div className="answer-head">
-            <p className="m-0 min-w-0 flex-1 text-[15px] font-semibold [overflow-wrap:anywhere]" dir="auto">
-              {question}
-            </p>
+            <div className="min-w-0 flex-1">
+              {topic && several ? (
+                <TopicNav topic={topic} runId={runId} onOpen={travel} sides={sides} arrivedBy={arrivedBy} />
+              ) : (
+                <span className="text-xs font-medium text-muted">{t("title")}</span>
+              )}
+            </div>
             {actions}
           </div>
           {steps}
+          {!done && !answered && <RunSteps stages={stages} onOpen={onDetails} />}
           {body}
         </div>
+        {topic &&
+          sides &&
+          (["previous", "next"] as const).map((way) => (
+            <div key={way} className="answer-side" data-way={way}>
+              <TopicStep
+                topic={topic}
+                runId={runId}
+                way={way}
+                onOpen={travel}
+                size={44}
+                autoFocus={arrivedBy === way}
+              />
+            </div>
+          ))}
       </Modal>
     );
   return (

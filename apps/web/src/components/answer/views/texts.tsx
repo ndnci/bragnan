@@ -30,7 +30,7 @@ import {
   IconUrgent,
 } from "@tabler/icons-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
-import { addDays, utc, weeksOf } from "@bragnan/client/calendar";
+import { addDays, utc, weeksOf, weekStartOf } from "@bragnan/client/calendar";
 import { Frame, Line, Prose, Tag, toneInk } from "./parts";
 
 /** A way to follow: what is done, where one is, what is left. */
@@ -245,7 +245,7 @@ export function CalendarOf({ title, month, events }: CalendarView) {
   const locale = useLocale();
   const first = events.map((e) => e.date).toSorted()[0]!;
   const of = month ?? first.slice(0, 7);
-  const weeks = weeksOf(of, locale === "en" ? 0 : 1);
+  const weeks = weeksOf(of, weekStartOf(locale));
   const on = (day: string) => events.filter((e) => e.date <= day && day <= (e.until ?? e.date));
   const name = format.dateTime(utc(`${of}-01`), { month: "long", year: "numeric", timeZone: "UTC" });
   // What the month does not show is said under it.

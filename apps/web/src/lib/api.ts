@@ -357,6 +357,15 @@ export function useRequest(id: string | undefined) {
   return useQuery({ ...requestQuery(id ?? ""), enabled: !!id });
 }
 
+/** A list of requests cuts the longest questions there. */
+const QUESTION_CUT = 300;
+
+/** What was asked, whole: a request opened from a list only came with the start of it. */
+export function useWholeQuestion(id: string, question: string, needed: boolean): string {
+  const cut = [...question].length >= QUESTION_CUT;
+  return useRequest(needed && cut ? id : undefined).data?.question ?? question;
+}
+
 /** Moves an exchange to another topic, or to a new one (corrects an automatic attachment). */
 export function useMoveRunToTopic() {
   const qc = useQueryClient();
@@ -2266,6 +2275,8 @@ export type TaskInput = {
   status?: "todo" | "in_progress" | "done" | "cancelled";
   priority?: number;
   due?: string | null;
+  /** How often it comes back once done; nothing: it does not. */
+  repeat?: Schemas["TaskRepeat"] | null;
   progress?: number;
   list_id?: string | null;
   parent_id?: string | null;
@@ -2363,7 +2374,7 @@ export function useDeleteTaskList() {
 }
 
 export function useCreateTaskLabel() {
-  return useTaskMutation((body: { name: string; color?: string }) =>
+  return useTaskMutation((body: { name: string; color?: string; workspace_id?: string }) =>
     unwrap(api.POST("/api/v1/task-labels", { body })),
   );
 }
@@ -3834,6 +3845,7 @@ export function appFileUrl(checksum: string, path: string) {
 export type AppStore = Schemas["AppStore"];
 export type AppStoreItem = Schemas["AppStoreItem"];
 export type AppStorePage = Schemas["AppStorePage"];
+export type AppStoreVersion = Schemas["AppStoreVersion"];
 export type AppInstallPolicy = Schemas["AppInstallPolicy"];
 export type AppPublication = Schemas["AppPublication"];
 export type AppStoreFilter = "all" | "installed" | "updates";

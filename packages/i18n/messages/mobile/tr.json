@@ -298,7 +298,15 @@
     "complete": "{title} tamamlandı olarak işaretle",
     "reopen": "{title} tamamlanmadı olarak işaretle",
     "showDone": "Tamamlanan görevleri göster",
-    "hideDone": "Tamamlanan görevleri gizle"
+    "hideDone": "Tamamlanan görevleri gizle",
+    "repeats": {
+      "daily": "Her gün",
+      "weekdays": "Pazartesiden Cumaya",
+      "weekly": "Her hafta",
+      "biweekly": "İki haftada bir",
+      "monthly": "Her ay",
+      "yearly": "Her yıl"
+    }
   },
   "files": {
     "upload": "Yükle",

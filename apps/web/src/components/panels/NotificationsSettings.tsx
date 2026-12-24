@@ -1,6 +1,6 @@
 "use client";
 
-import { Alert, Button, Switch, Table, TextInput, Tooltip } from "@mantine/core";
+import { Alert, Button, Switch, Table, Tooltip } from "@mantine/core";
 import {
   IconAlertTriangle,
   IconBell,
@@ -42,6 +42,7 @@ import { useRelativeTime } from "@/lib/time";
 import { DeviceIcon } from "../DeviceIcon";
 import { OutgoingForm } from "./OutgoingSettings";
 import { Card, Empty, PanelSkeleton, useNotify } from "./ui";
+import { TimeField } from "../DateField";
 import { Select } from "../Select";
 
 /** The kinds people can tune per channel, in the order shown. */
@@ -453,19 +454,17 @@ function ChannelsForm({
           {quiet && (
             <>
               <div className="grid grid-cols-2 gap-3">
-                <TextInput
-                  type="time"
+                <TimeField
                   size="xs"
                   label={t("quiet.from")}
                   value={toTime(s.quiet_start)}
-                  onChange={(e) => set({ quiet_start: fromTime(e.currentTarget.value) ?? s.quiet_start })}
+                  onChange={(v) => set({ quiet_start: fromTime(v) ?? s.quiet_start })}
                 />
-                <TextInput
-                  type="time"
+                <TimeField
                   size="xs"
                   label={t("quiet.to")}
                   value={toTime(s.quiet_end)}
-                  onChange={(e) => set({ quiet_end: fromTime(e.currentTarget.value) ?? s.quiet_end })}
+                  onChange={(v) => set({ quiet_end: fromTime(v) ?? s.quiet_end })}
                 />
               </div>
               <Switch

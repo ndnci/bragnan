@@ -51,6 +51,18 @@ export function describePermission(
   }
 }
 
+/** What an update goes through, newest first: the version it brings and those skipped since `from`. */
+export function versionsBetween<V extends { version: string }>(
+  versions: V[],
+  from: string | null | undefined,
+  to: string,
+): V[] {
+  const start = versions.findIndex((v) => v.version === to);
+  if (start < 0) return [];
+  const end = versions.findIndex((v) => v.version === from);
+  return versions.slice(start, end > start ? end : start + 1);
+}
+
 export function appName(app: App, locale: string) {
   return localized(app.name, locale);
 }

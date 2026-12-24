@@ -3,7 +3,7 @@
  * beside its result and the versions are on the web.
  */
 import { useState } from "react";
-import { Alert, StyleSheet, TextInput, View } from "react-native";
+import { Alert, StyleSheet, View } from "react-native";
 import { Stack, useLocalSearchParams, usePreventRemove } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -18,6 +18,7 @@ import { MONO } from "@/ui/fonts";
 import { AboveKeyboard, Button, Note } from "@/ui/kit";
 import { SkeletonText } from "@/ui/Skeleton";
 import { useTheme } from "@/ui/theme";
+import { TextInput } from "@/ui/Text";
 
 export default function FileScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();

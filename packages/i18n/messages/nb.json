@@ -32,6 +32,21 @@
     "currencies": {
       "common": "Mest brukt",
       "others": "Alle de andre"
+    },
+    "dates": {
+      "none": "Ingen dato",
+      "clear": "Fjern datoen",
+      "clearTime": "Fjern klokkeslettet",
+      "time": "Klokkeslett",
+      "timeOptional": "Klokkeslett (valgfritt)",
+      "months": "Velg en måned",
+      "years": "Velg et år",
+      "nextMonth": "Neste måned",
+      "previousMonth": "Forrige måned",
+      "nextYear": "Neste år",
+      "previousYear": "Forrige år",
+      "nextYears": "Senere år",
+      "previousYears": "Tidligere år"
     }
   },
   "presence": {
@@ -1858,7 +1873,9 @@
       "gone": "Slettes {time}",
       "show": "Vis de private samtalene her",
       "hide": "Skjul de private samtalene her"
-    }
+    },
+    "first": "Første spørsmål om dette emnet",
+    "last": "Siste spørsmål om dette emnet"
   },
   "answer": {
     "title": "Svar",
@@ -1876,7 +1893,19 @@
     "copied": "Kopiert",
     "table": "Tabell",
     "ticked": "Fullført",
-    "notTicked": "Ikke fullført"
+    "notTicked": "Ikke fullført",
+    "asked": "Du spurte:",
+    "none": "Denne forespørselen har ikke noe svar.",
+    "copy": {
+      "label": "Kopier svaret",
+      "text": "Kopier svaret",
+      "more": "Andre måter å kopiere på",
+      "picture": "Kopier som bilde",
+      "save": "Lagre som bilde",
+      "copied": "Kopiert.",
+      "saved": "Bildet er i nedlastingene dine.",
+      "failed": "Kunne ikke kopiere. Merk teksten og kopier den selv."
+    }
   },
   "views": {
     "drawing": "Tegning…",
@@ -2405,7 +2434,7 @@
       "dismiss": "Avvis"
     },
     "lists": {
-      "manage": "Lister og etiketter",
+      "manage": "Administrer lister og etiketter",
       "title": "Lister, prosjekter og etiketter",
       "intro": "Sletting av en liste flytter oppgavene tilbake til innboksen.",
       "lists": "Lister og prosjekter",
@@ -2453,17 +2482,13 @@
       "notes": "Notater",
       "status": "Status",
       "priority": "Prioritet",
-      "dueDate": "Frist",
-      "dueTime": "Tid (valgfritt)",
       "list": "Liste",
       "assignee": "Tildelt til",
       "nobody": "Ingen",
       "labels": "Merkelapper",
       "progress": "Fremgang",
-      "agent": "Bragnan jobber med den",
+      "agent": "Overlat det til Bragnan",
       "delete": "Slett",
-      "confirmDelete": "Slett permanent",
-      "confirmDeleteWithSubtasks": "{count, plural, one {Slett den og dens underoppgave} other {Slett den og dens # underoppgaver}}",
       "subtasks": "Underoppgaver",
       "noSubtasks": "Ingen underoppgaver.",
       "addSubtask": "Legg til en underoppgave",
@@ -2482,7 +2507,21 @@
       "removeReminder": "Fjern påminnelsen",
       "addReminder": "Påminn meg kl.",
       "newReminder": "Legg til en påminnelse",
-      "needsDate": "Velg en forfallsdato først."
+      "needsDate": "Velg en forfallsdato først.",
+      "due": "Frist",
+      "repeat": "Gjentas",
+      "repeatHelp": "Når denne oppgaven er fullført, legges den neste til av seg selv.",
+      "newList": "Ny liste…",
+      "newLabel": "Ny etikett…",
+      "noLabels": "Ingen",
+      "addNamed": "Legg til “{name}”",
+      "percent": "Fremdrift i prosent",
+      "agentHelp": "Marker oppgaven “For Bragnan”, slik at den finner den når du spør hva som er igjen. Ingenting starter av seg selv: spør den når du vil ha den utført.",
+      "agentAsk": "Be den gjøre det nå",
+      "agentAskHelp": "Forbereder forespørselen i chatten. Du leser den og sender den.",
+      "agentRequest": "Arbeid med oppgaven min “{title}”.",
+      "deleteAsk": "Slett “{title}”? Den kan ikke hentes tilbake.",
+      "deleteWithSubtasks": "{count, plural, one {Slett “{title}” og dens underoppgave? De kan ikke hentes tilbake.} other {Slett “{title}” og dens # underoppgaver? De kan ikke hentes tilbake.}}"
     },
     "linkKinds": {
       "run": "samtale",
@@ -2506,7 +2545,8 @@
         "dependency_removed": "fjernet en avhengighet",
         "link_added": "la til en lenke",
         "link_removed": "fjernet en lenke",
-        "reminder_added": "satte en påminnelse"
+        "reminder_added": "satte en påminnelse",
+        "repeated": "la til den neste"
       },
       "fields": {
         "title": "tittel",
@@ -2520,7 +2560,8 @@
         "assignee_user_id": "tildelt",
         "assignee_agent": "Bragnan",
         "label_ids": "etiketter",
-        "accepted": "akseptert"
+        "accepted": "akseptert",
+        "repeat": "gjentakelse"
       }
     },
     "calendar": {
@@ -2541,6 +2582,15 @@
       "in_progress": "Noen jobber med denne oppgaven.",
       "done": "Denne oppgaven er fullført: den holder ingenting tilbake.",
       "cancelled": "Denne oppgaven ble gitt opp."
+    },
+    "repeats": {
+      "never": "Gjentas ikke",
+      "daily": "Hver dag",
+      "weekdays": "Mandag til fredag",
+      "weekly": "Hver uke",
+      "biweekly": "Hver annen uke",
+      "monthly": "Hver måned",
+      "yearly": "Hvert år"
     }
   },
   "inbox": {
@@ -2603,7 +2653,8 @@
       "apps": {
         "request": "App eller ferdighet etterspurt",
         "request_settled": "Din forespørsel om en app eller en ferdighet",
-        "publication_settled": "Avgjørelse fra katalogen"
+        "publication_settled": "Avgjørelse fra katalogen",
+        "new_version": "Ny versjon av en app eller en ferdighet"
       },
       "app": {
         "notification": "Melding fra en app"
@@ -4579,6 +4630,7 @@
           "embed": "Indeksere noens minne",
           "python_runtime": "Forberede Python for appene",
           "kit": "Installere et vitenskapskit",
+          "app_updates": "Spør katalogen etter nye versjoner av appene og ferdighetene folk bruker",
           "publications": "Forespørsel til katalogen om hvorvidt appene og ferdighetene som ble sendt til den ble akseptert",
           "other": "Noe annet"
         }
@@ -4839,6 +4891,9 @@
       "intro": "Denne appen vil kunne:",
       "listLabel": "Tillatelser",
       "nothing": "Ingenting utover egne verktøy: intet nettverk, ingen lagring, ingen hemmeligheter.",
+      "nothingNew": "Den ber ikke om mer enn det du har godtatt.",
+      "changes": "Hva som endres",
+      "renamed": "Utgiveren ga denne appen en ny identifikator. Dataene dine, nøklene dine og innstillingene dine følger med.",
       "always": "Dine verktøyregler i Min Bragnan <arrow></arrow> Tillatelser gjelder fortsatt, og du kan avinstallere den når som helst.",
       "install": "Installer",
       "update": "Oppdater",
@@ -7948,9 +8003,6 @@
       "calendarFixed": "Et arrangement forblir i kalenderen det ble laget i.",
       "allDay": "Hele dagen",
       "startDate": "Startdato",
-      "startTime": "Starttid",
-      "endDate": "Sluttdato",
-      "endTime": "Sluttid",
       "lastDay": "Siste dag",
       "series": "Dette arrangementet gjentas: å endre det endrer hver forekomst.",
       "seriesOutlook": "Dette arrangementet gjentas: i Outlook endres bare denne forekomsten.",
@@ -7969,7 +8021,9 @@
       "delete": "Slett",
       "deleteConfirm": "Slett dette arrangementet?",
       "deleteSeriesConfirm": "Slett dette arrangementet og hver gang det gjentas?",
-      "create": "Opprett"
+      "create": "Opprett",
+      "starts": "Starter",
+      "ends": "Slutter"
     },
     "openDayWith": "Vis {day} ({count, plural, one {# oppføring} other {# oppføringer}})"
   },
@@ -10793,6 +10847,7 @@
       "agent_research": "Dyp forskning",
       "agent_run": "Forespørsel",
       "agent_import_digest": "Leser en import",
+      "apps_new_versions": "Leter etter nye versjoner av apper og ferdigheter",
       "agent_import_run": "Importerer fra en annen assistent",
       "apps_publications_check": "Forespørsel til katalogen om hva den bestemte",
       "apps_python_runtime": "Forbereder Python for apper",
