@@ -33,6 +33,7 @@ bragnan-vault = { path = "crates/vault" }
 bragnan-settings = { path = "crates/settings" }
 bragnan-agent = { path = "crates/agent" }
 bragnan-net = { path = "crates/net" }
+bragnan-paired = { path = "crates/paired" }
 bragnan-storage = { path = "crates/storage" }
 bragnan-files = { path = "crates/files" }
 bragnan-drives = { path = "crates/drives" }

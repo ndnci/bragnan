@@ -5,8 +5,8 @@ use anyhow::Result;
 use serde_json::{Value, json};
 
 use crate::ask;
-use crate::http::{Client, Refused, part};
 use crate::show::{Ink, clean};
+use bragnan_paired::http::{Client, Refused, part};
 
 pub const ASKED: &str = "/api/v1/proposals";
 

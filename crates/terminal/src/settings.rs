@@ -5,9 +5,9 @@ use reqwest::Method;
 use serde_json::{Map, Value, json};
 
 use crate::ask;
-use crate::http::{Client, part};
 use crate::show::clean;
 use crate::things::{Out, rows, text};
+use bragnan_paired::http::{Client, part};
 
 /// The person's settings: how it is called here, where it is in `/api/v1/me`, what it is.
 const MINE: &[(&str, &str, &str)] = &[

@@ -9,10 +9,11 @@ use futures_util::StreamExt as _;
 use reqwest::Method;
 use serde_json::{Value, json};
 
-use crate::http::{Client, Refused, checked, part};
 use crate::run::{decide_all, listed};
 use crate::show::{Ink, clean, columns, short, size};
-use crate::{ask, proposals, store};
+use crate::{ask, proposals};
+use bragnan_paired::http::{Client, Refused, part};
+use bragnan_paired::store;
 
 /// How commands print.
 #[derive(Clone, Copy)]
@@ -588,7 +589,7 @@ pub async fn send(client: &mut Client, from: &Path, name: Option<&str>, query: &
         .send()
         .await
         .context("the file could not be sent")?;
-    Ok(checked(answer).await?.json().await?)
+    Ok(client.checked(answer).await?.json().await?)
 }
 
 pub async fn put(client: &mut Client, from: &[PathBuf], to: Option<&str>, out: Out) -> Result<()> {
@@ -609,7 +610,8 @@ pub async fn put(client: &mut Client, from: &[PathBuf], to: Option<&str>, out: O
 /// Writes a file of the instance here, piece by piece.
 async fn fetch(client: &mut Client, file: &Value, to: &mut dyn std::io::Write) -> Result<()> {
     let path = format!("/api/v1/files/{}/content?download=true", part(text(file, "id")));
-    let answer = checked(client.request(Method::GET, &path).await?.send().await?).await?;
+    let answer = client.request(Method::GET, &path).await?.send().await?;
+    let answer = client.checked(answer).await?;
     let mut body = answer.bytes_stream();
     while let Some(piece) = body.next().await {
         to.write_all(&piece.context("the file stopped coming")?)?;

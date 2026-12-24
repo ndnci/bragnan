@@ -1179,6 +1179,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "bragnan-paired"
+version = "0.9.1"
+dependencies = [
+ "anyhow",
+ "aws-lc-rs",
+ "base64 0.23.1",
+ "futures-util",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "time",
+ "tokio",
+ "url",
+]
+
+[[package]]
 name = "bragnan-platforms"
 version = "0.9.1"
 dependencies = [
@@ -1346,6 +1362,7 @@ dependencies = [
  "axum",
  "base64 0.23.1",
  "bragnan-core",
+ "bragnan-paired",
  "bragnan-views",
  "clap",
  "futures-util",
@@ -1356,7 +1373,6 @@ dependencies = [
  "serde_json",
  "time",
  "tokio",
- "url",
 ]
 
 [[package]]
