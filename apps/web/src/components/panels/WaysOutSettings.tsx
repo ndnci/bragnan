@@ -285,6 +285,9 @@ const COLORS = {
   failed: "red",
 } as const;
 
+/** Something is still to be chosen, or it does not work. */
+const alertOf = (w: WayOut) => (stateOf(w) === "device" ? "yellow" : "red");
+
 /** "Sites see 203.0.113.7 (France)". */
 function useSeen() {
   const t = useTranslations("waysOut");
@@ -311,21 +314,14 @@ function WayRow({ way: w, onEdit, onCheck }: { way: WayOut; onEdit?: () => void;
   const wrong = state === "failed" || state === "same_address" || state === "device";
   return (
     <li className="flex flex-col gap-3 rounded-xl border border-line bg-surface px-3 py-3">
-      {/* Its state is at the top, at the end of the line, above the buttons: next to a long name it would go under it. */}
-      <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-3 gap-y-2">
+      {/*
+        Its state is at the top, at the end of the line, above the buttons. On a phone, the name has the next line for
+        itself: beside a long state, it would have no room.
+      */}
+      <div className="flex flex-wrap items-start gap-x-3 gap-y-2 sm:flex-nowrap">
         <WayMark service={w.service} size={22} />
-        <b className="text-[13px] font-medium [overflow-wrap:anywhere]">{w.label}</b>
-        <InfoBadge
-          info={why(w.status)}
-          size="sm"
-          variant="dot"
-          color={COLORS[state]}
-          className="justify-self-end"
-          data-testid="way-out-status"
-        >
-          {t(`status.${state}`)}
-        </InfoBadge>
-        <div className="col-span-2 col-start-2 sm:col-span-1">
+        <div className="order-1 min-w-0 basis-full sm:order-none sm:flex-1 sm:basis-0">
+          <b className="text-[13px] font-medium [overflow-wrap:anywhere]">{w.label}</b>
           {w.status === "ok" && w.seen_address && (
             <small className="block text-[11px] text-muted [overflow-wrap:anywhere]">
               {seen(w)}
@@ -338,62 +334,75 @@ function WayRow({ way: w, onEdit, onCheck }: { way: WayOut; onEdit?: () => void;
             {w.rule === "sites" ? t("sitesShort", { count: w.sites.length }) : t(`rules.${w.rule}`)}
           </small>
         </div>
-        {onEdit && (
-          <div className="col-span-3 flex flex-wrap items-center gap-2 sm:col-span-1 sm:justify-end">
-            <Switch
-              color="accent"
-              aria-label={t("enabled", { name: w.label })}
-              checked={w.enabled}
-              disabled={update.isPending}
-              onChange={(e) =>
-                update.mutate(
-                  { id: w.id, body: { enabled: e.currentTarget.checked } },
-                  { onError: notify.error },
-                )
-              }
-            />
-            <Button
-              size="compact-sm"
-              variant="default"
-              leftSection={<IconPencil size={14} aria-hidden="true" />}
-              aria-label={t("editOf", { name: w.label })}
-              onClick={onEdit}
-            >
-              {t("edit")}
-            </Button>
-            <Button
-              size="compact-sm"
-              variant="default"
-              leftSection={<IconRefresh size={14} aria-hidden="true" />}
-              aria-label={t("checkOf", { name: w.label })}
-              onClick={onCheck}
-            >
-              {t("check")}
-            </Button>
-            <Tooltip label={t("remove", { name: w.label })}>
+        <div className="contents shrink-0 flex-col items-end gap-2 sm:flex">
+          <InfoBadge
+            info={why(w.status)}
+            size="sm"
+            variant="dot"
+            color={COLORS[state]}
+            className="ms-auto shrink-0"
+            data-testid="way-out-status"
+          >
+            {t(`status.${state}`)}
+          </InfoBadge>
+          {onEdit && (
+            <div className="order-2 flex basis-full flex-wrap items-center gap-2 sm:order-none sm:basis-auto">
+              <Switch
+                color="accent"
+                aria-label={t("enabled", { name: w.label })}
+                checked={w.enabled}
+                disabled={update.isPending}
+                onChange={(e) =>
+                  update.mutate(
+                    { id: w.id, body: { enabled: e.currentTarget.checked } },
+                    { onError: notify.error },
+                  )
+                }
+              />
               <Button
                 size="compact-sm"
-                variant="subtle"
-                color="red"
-                aria-label={t("remove", { name: w.label })}
-                loading={remove.isPending}
-                onClick={async () => {
-                  const asked = {
-                    message: t("removeConfirm", { name: w.label }),
-                    confirmLabel: t("remove", { name: w.label }),
-                  };
-                  if (await confirmAction(asked)) remove.mutate(w.id, { onError: notify.error });
-                }}
+                variant="default"
+                leftSection={<IconPencil size={14} aria-hidden="true" />}
+                aria-label={t("editOf", { name: w.label })}
+                onClick={onEdit}
               >
-                <IconTrash size={14} aria-hidden="true" />
+                {t("edit")}
               </Button>
-            </Tooltip>
-          </div>
-        )}
+              <Button
+                size="compact-sm"
+                variant="default"
+                leftSection={<IconRefresh size={14} aria-hidden="true" />}
+                aria-label={t("checkOf", { name: w.label })}
+                onClick={onCheck}
+              >
+                {t("check")}
+              </Button>
+              <Tooltip label={t("remove", { name: w.label })}>
+                <Button
+                  size="compact-sm"
+                  variant="subtle"
+                  color="red"
+                  px={6}
+                  aria-label={t("remove", { name: w.label })}
+                  loading={remove.isPending}
+                  onClick={async () => {
+                    const asked = {
+                      message: t("removeConfirm", { name: w.label }),
+                      confirmLabel: t("remove", { name: w.label }),
+                    };
+                    if (await confirmAction(asked)) remove.mutate(w.id, { onError: notify.error });
+                  }}
+                >
+                  <IconTrash size={14} aria-hidden="true" />
+                </Button>
+              </Tooltip>
+            </div>
+          )}
+        </div>
       </div>
       {wrong && w.enabled && (
         <Alert
-          color={COLORS[state]}
+          color={alertOf(w)}
           variant="light"
           role="note"
           p="xs"
@@ -445,7 +454,7 @@ function CheckResult({
       <Alert
         role="status"
         variant="light"
-        color={works ? "teal" : way ? COLORS[stateOf(way)] : "red"}
+        color={works ? "teal" : way ? alertOf(way) : "red"}
         icon={
           works ? (
             <IconCircleCheck size={18} aria-hidden="true" />
