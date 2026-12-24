@@ -2040,6 +2040,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/apps/{app_id}/connections/{name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Chooses which of the person's connections an API of the page goes through. */
+        put: operations["chooseAppConnection"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/apps/{app_id}/data": {
         parameters: {
             query?: never;
@@ -2050,6 +2067,60 @@ export interface paths {
         get: operations["exportAppData"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apps/{app_id}/live": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** How long a live view of an app's page keeps what it read, and how often it is read again. */
+        put: operations["settleAppLiveView"];
+        /** What a view of the page of an installed app shows of an API, through the connection its person chose. */
+        post: operations["readAppLiveView"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apps/{app_id}/page": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getAppPage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/apps/{app_id}/press": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * The person presses a button of the page of an app that sends to an API. What it sends was accepted
+         *     when the app was installed; deleting is asked every time.
+         */
+        post: operations["pressAppButton"];
         delete?: never;
         options?: never;
         head?: never;
@@ -6783,6 +6854,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/runs/{id}/app": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Makes a draft of an app from an answer that does something once it is written (settings, quantities,
+         *     an API), and builds it. Nothing is installed: the person reads what it may do first.
+         */
+        post: operations["createAppFromAnswer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/runs/{id}/browser": {
         parameters: {
             query?: never;
@@ -9758,6 +9849,13 @@ export interface components {
             /** @description Newest first. */
             versions: components["schemas"]["AppVersion"][];
         };
+        /** @description An API the page of an app needs, as its permissions name it. */
+        AppApiNeed: {
+            name: string;
+            title: {
+                [key: string]: string;
+            };
+        };
         AppBlock: {
             app_id?: string | null;
             checksum?: string | null;
@@ -9790,7 +9888,20 @@ export interface components {
             /** @description Why it could not be read just now: `unreachable`, `too_large`, `invalid_response`... */
             error?: string | null;
         };
+        /** @description The connection chosen for an API of the page. */
+        AppChosenConnection: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            /**
+             * @description Why nothing goes through it now: `off`, `waiting` (never approved) or `read_only` (the page sends,
+             *     and the connection only lets one read).
+             */
+            problem?: string | null;
+        };
         AppDraft: {
+            /** @description The APIs its page needs, as its permissions name them. */
+            apis: components["schemas"]["AppApiNeed"][];
             app_id?: string | null;
             build?: components["schemas"]["AppDraftBuild"] | null;
             /** @description The current revision built and passed: it can be installed or submitted. */
@@ -9847,16 +9958,19 @@ export interface components {
             path: string;
         };
         AppDraftFinding: {
-            /** @description What Bragnan found by itself: `hidden_characters`, `packed_code` or `unused_host`. */
+            /**
+             * @description What Bragnan found by itself: `hidden_characters`, `packed_code`, `unused_host`,
+             *     `personal_email`, `personal_phone`, `personal_iban`, `personal_name` or `personal_link`.
+             */
             code?: string | null;
-            /** @description The explanation; for `unused_host`, the address. */
+            /** @description The explanation; for `unused_host`, the address; for something personal, what it is. */
             detail: string;
             /** Format: int32 */
             line?: number | null;
             path?: string | null;
             /** @description `critical`, `high`, `medium` or `low`. */
             severity: string;
-            /** @description `permissions`, `network`, `secrets`, `hidden`, `instructions`, `injection` or `other`. */
+            /** @description `permissions`, `network`, `secrets`, `hidden`, `instructions`, `injection`, `personal` or `other`. */
             topic: string;
         };
         AppDraftInstall: {
@@ -9873,6 +9987,8 @@ export interface components {
             files: number;
             /** @description The most serious first. */
             findings: components["schemas"]["AppDraftFinding"][];
+            /** @description Something personal was found: it is published as it is only when the person says so. */
+            personal: boolean;
             /**
              * @description Why it failed: `no_model`, `model_without_tools`, `budget`, `cancelled`, `no_answer`,
              *     `interrupted` or `failed`.
@@ -9884,6 +10000,8 @@ export interface components {
         AppDraftSubmit: {
             /** @description The person confirmed they reviewed the app and want it published. */
             confirm: boolean;
+            /** @description The review found something personal in it, and the person wants it sent as it is. */
+            keep_personal?: boolean;
             /** @description Another license than the manifest's (SPDX): the draft takes it before it is sent. */
             license?: string | null;
             /** @description For the reviewers (up to 4000 characters). */
@@ -9902,6 +10020,10 @@ export interface components {
             enabled?: boolean | null;
             pinned?: boolean | null;
         };
+        AppFromAnswer: {
+            /** @description What to call it; without one, the title of the answer. */
+            title?: string | null;
+        };
         AppInstall: {
             /** @description Set when this version may not run. */
             blocked?: string | null;
@@ -9918,6 +10040,8 @@ export interface components {
             pinned: boolean;
             rollback?: components["schemas"]["AppUpdate"] | null;
             secrets: components["schemas"]["AppSecret"][];
+            /** @description APIs of its page without a connection yet, by their names. */
+            to_connect: string[];
             update?: components["schemas"]["AppUpdate"] | null;
             version: string;
         };
@@ -9952,6 +10076,30 @@ export interface components {
             /** @description Who may send apps to the catalog: `admins`, `everyone` or `nobody`. Unchanged when absent. */
             publishers?: string | null;
         };
+        AppPage: {
+            checksum: string;
+            connections: components["schemas"]["AppPageConnection"][];
+            /** @description The answer, with its views as they were written. */
+            markdown: string;
+        };
+        /** @description An API the page needs. */
+        AppPageConnection: {
+            chosen?: components["schemas"]["AppChosenConnection"] | null;
+            /** @description The person's own connections to the same API. */
+            fitting: string[];
+            /** @description How the page names it. */
+            name: string;
+            /** @description What its views read: `GET /orders`. */
+            reads: string[];
+            /** @description What its buttons send: `POST /orders/{id}/sent`. */
+            sends: string[];
+            /** @description The ready-made service, when it is one. */
+            service?: string | null;
+            setup?: components["schemas"]["ApiSetup"] | null;
+            title: {
+                [key: string]: string;
+            };
+        };
         AppPublication: {
             app_id: string;
             /** Format: date-time */
@@ -9969,6 +10117,8 @@ export interface components {
         AppPublishBody: {
             /** @description The person read the draft's files and wants it public once reviewed. */
             confirm: boolean;
+            /** @description The review found something personal in it, and the person wants it sent as it is. */
+            keep_personal?: boolean;
             /** @description Another license than the manifest's (SPDX): the draft takes it before it is sent. */
             license?: string | null;
             /** @description For the catalog's reviewers: what the app does and how to try it. */
@@ -10124,8 +10274,12 @@ export interface components {
         AppVersion: {
             /** Format: date-time */
             added_at: string;
+            /** @description The APIs its page needs; each person connects their own. */
+            apis: components["schemas"]["AppApiNeed"][];
             blocked?: string | null;
             checksum: string;
+            /** @description It is a page made from an answer, read with `getAppPage` once installed (ADR-0139). */
+            has_page: boolean;
             has_ui: boolean;
             /**
              * Format: int64
@@ -11265,6 +11419,13 @@ export interface components {
             provider_label: string;
             /** @description Lent to everyone by an administrator. */
             shared: boolean;
+        };
+        ChooseAppConnection: {
+            /**
+             * Format: uuid
+             * @description One of the person's own connections; null: none any more.
+             */
+            connection_id: string | null;
         };
         ChosenModelRequest: {
             model: string;
@@ -23579,6 +23740,54 @@ export interface operations {
             };
         };
     };
+    chooseAppConnection: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                app_id: string;
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChooseAppConnection"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     exportAppData: {
         parameters: {
             query?: never;
@@ -23600,6 +23809,188 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    settleAppLiveView: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                app_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SettleLiveView"];
+            };
+        };
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    readAppLiveView: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                app_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReadLiveView"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LiveView"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    getAppPage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                app_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppPage"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    pressAppButton: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                app_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PressAnswerButton"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnswerButtonPressed"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -35159,6 +35550,55 @@ export interface operations {
                 };
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    createAppFromAnswer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AppFromAnswer"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AppDraft"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };

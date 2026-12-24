@@ -6602,6 +6602,73 @@
         }
       }
     },
+    "/api/v1/apps/{app_id}/connections/{name}": {
+      "put": {
+        "tags": [
+          "apps"
+        ],
+        "summary": "Chooses which of the person's connections an API of the page goes through.",
+        "operationId": "chooseAppConnection",
+        "parameters": [
+          {
+            "name": "app_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChooseAppConnection"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/apps/{app_id}/data": {
       "get": {
         "tags": [
@@ -6626,6 +6693,244 @@
             }
           },
           "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/apps/{app_id}/live": {
+      "put": {
+        "tags": [
+          "apps"
+        ],
+        "summary": "How long a live view of an app's page keeps what it read, and how often it is read again.",
+        "operationId": "settleAppLiveView",
+        "parameters": [
+          {
+            "name": "app_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SettleLiveView"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "apps"
+        ],
+        "summary": "What a view of the page of an installed app shows of an API, through the connection its person chose.",
+        "operationId": "readAppLiveView",
+        "parameters": [
+          {
+            "name": "app_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReadLiveView"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LiveView"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/apps/{app_id}/page": {
+      "get": {
+        "tags": [
+          "apps"
+        ],
+        "operationId": "getAppPage",
+        "parameters": [
+          {
+            "name": "app_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppPage"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/apps/{app_id}/press": {
+      "post": {
+        "tags": [
+          "apps"
+        ],
+        "summary": "The person presses a button of the page of an app that sends to an API. What it sends was accepted\nwhen the app was installed; deleting is asked every time.",
+        "operationId": "pressAppButton",
+        "parameters": [
+          {
+            "name": "app_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PressAnswerButton"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnswerButtonPressed"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
             "content": {
               "application/json": {
                 "schema": {
@@ -22087,6 +22392,74 @@
         }
       }
     },
+    "/api/v1/runs/{id}/app": {
+      "post": {
+        "tags": [
+          "apps"
+        ],
+        "summary": "Makes a draft of an app from an answer that does something once it is written (settings, quantities,\nan API), and builds it. Nothing is installed: the person reads what it may do first.",
+        "operationId": "createAppFromAnswer",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppFromAnswer"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppDraft"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/runs/{id}/browser": {
       "get": {
         "tags": [
@@ -32060,6 +32433,28 @@
           }
         }
       },
+      "AppApiNeed": {
+        "type": "object",
+        "description": "An API the page of an app needs, as its permissions name it.",
+        "required": [
+          "name",
+          "title"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "title": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          }
+        }
+      },
       "AppBlock": {
         "type": "object",
         "required": [
@@ -32167,6 +32562,30 @@
           }
         }
       },
+      "AppChosenConnection": {
+        "type": "object",
+        "description": "The connection chosen for an API of the page.",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "problem": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why nothing goes through it now: `off`, `waiting` (never approved) or `read_only` (the page sends,\nand the connection only lets one read)."
+          }
+        }
+      },
       "AppDraft": {
         "type": "object",
         "required": [
@@ -32174,12 +32593,20 @@
           "revision",
           "files",
           "permissions",
+          "apis",
           "built",
           "secret_lines",
           "created_at",
           "updated_at"
         ],
         "properties": {
+          "apis": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppApiNeed"
+            },
+            "description": "The APIs its page needs, as its permissions name them."
+          },
           "app_id": {
             "type": [
               "string",
@@ -32410,11 +32837,11 @@
               "string",
               "null"
             ],
-            "description": "What Bragnan found by itself: `hidden_characters`, `packed_code` or `unused_host`."
+            "description": "What Bragnan found by itself: `hidden_characters`, `packed_code`, `unused_host`,\n`personal_email`, `personal_phone`, `personal_iban`, `personal_name` or `personal_link`."
           },
           "detail": {
             "type": "string",
-            "description": "The explanation; for `unused_host`, the address."
+            "description": "The explanation; for `unused_host`, the address; for something personal, what it is."
           },
           "line": {
             "type": [
@@ -32436,7 +32863,7 @@
           },
           "topic": {
             "type": "string",
-            "description": "`permissions`, `network`, `secrets`, `hidden`, `instructions`, `injection` or `other`."
+            "description": "`permissions`, `network`, `secrets`, `hidden`, `instructions`, `injection`, `personal` or `other`."
           }
         }
       },
@@ -32463,6 +32890,7 @@
           "findings",
           "files",
           "blocks",
+          "personal",
           "at"
         ],
         "properties": {
@@ -32486,6 +32914,10 @@
             },
             "description": "The most serious first."
           },
+          "personal": {
+            "type": "boolean",
+            "description": "Something personal was found: it is published as it is only when the person says so."
+          },
           "problem": {
             "type": [
               "string",
@@ -32508,6 +32940,10 @@
           "confirm": {
             "type": "boolean",
             "description": "The person confirmed they reviewed the app and want it published."
+          },
+          "keep_personal": {
+            "type": "boolean",
+            "description": "The review found something personal in it, and the person wants it sent as it is."
           },
           "license": {
             "type": [
@@ -32570,6 +33006,18 @@
           }
         }
       },
+      "AppFromAnswer": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What to call it; without one, the title of the answer."
+          }
+        }
+      },
       "AppInstall": {
         "type": "object",
         "required": [
@@ -32579,6 +33027,7 @@
           "pinned",
           "permissions",
           "secrets",
+          "to_connect",
           "installed_at"
         ],
         "properties": {
@@ -32633,6 +33082,13 @@
             "items": {
               "$ref": "#/components/schemas/AppSecret"
             }
+          },
+          "to_connect": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "APIs of its page without a connection yet, by their names."
           },
           "update": {
             "oneOf": [
@@ -32717,6 +33173,105 @@
           }
         }
       },
+      "AppPage": {
+        "type": "object",
+        "required": [
+          "checksum",
+          "markdown",
+          "connections"
+        ],
+        "properties": {
+          "checksum": {
+            "type": "string"
+          },
+          "connections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppPageConnection"
+            }
+          },
+          "markdown": {
+            "type": "string",
+            "description": "The answer, with its views as they were written."
+          }
+        }
+      },
+      "AppPageConnection": {
+        "type": "object",
+        "description": "An API the page needs.",
+        "required": [
+          "name",
+          "title",
+          "reads",
+          "sends",
+          "fitting"
+        ],
+        "properties": {
+          "chosen": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AppChosenConnection"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fitting": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "The person's own connections to the same API."
+          },
+          "name": {
+            "type": "string",
+            "description": "How the page names it."
+          },
+          "reads": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What its views read: `GET /orders`."
+          },
+          "sends": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What its buttons send: `POST /orders/{id}/sent`."
+          },
+          "service": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The ready-made service, when it is one."
+          },
+          "setup": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ApiSetup",
+                "description": "Where another API is and how it is signed in to, to prepare a connection to it."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          }
+        }
+      },
       "AppPublication": {
         "type": "object",
         "required": [
@@ -32770,6 +33325,10 @@
           "confirm": {
             "type": "boolean",
             "description": "The person read the draft's files and wants it public once reviewed."
+          },
+          "keep_personal": {
+            "type": "boolean",
+            "description": "The review found something personal in it, and the person wants it sent as it is."
           },
           "license": {
             "type": [
@@ -33263,12 +33822,21 @@
           "permissions",
           "tools",
           "has_ui",
+          "has_page",
+          "apis",
           "screenshots"
         ],
         "properties": {
           "added_at": {
             "type": "string",
             "format": "date-time"
+          },
+          "apis": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppApiNeed"
+            },
+            "description": "The APIs its page needs; each person connects their own."
           },
           "blocked": {
             "type": [
@@ -33278,6 +33846,10 @@
           },
           "checksum": {
             "type": "string"
+          },
+          "has_page": {
+            "type": "boolean",
+            "description": "It is a page made from an answer, read with `getAppPage` once installed (ADR-0139)."
           },
           "has_ui": {
             "type": "boolean"
@@ -36456,6 +37028,22 @@
           "shared": {
             "type": "boolean",
             "description": "Lent to everyone by an administrator."
+          }
+        }
+      },
+      "ChooseAppConnection": {
+        "type": "object",
+        "required": [
+          "connection_id"
+        ],
+        "properties": {
+          "connection_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "One of the person's own connections; null: none any more."
           }
         }
       },
