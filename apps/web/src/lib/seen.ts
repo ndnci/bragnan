@@ -56,9 +56,10 @@ export async function tellSeen(subject: Subject): Promise<boolean> {
  */
 export function useSeen() {
   const qc = useQueryClient();
-  const subject = useUi((s) => subjectOf(s.route));
+  // The route is read, not what it is about: a new object at each reading would draw the page without end.
+  const route = useUi((s) => s.route);
   const unread = useInboxCount().data?.unread ?? 0;
-  const { kind, id } = subject ?? {};
+  const { kind, id } = subjectOf(route) ?? {};
   useEffect(() => {
     if (!kind || unread === 0) return;
     const tell = () => {
