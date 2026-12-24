@@ -163,6 +163,7 @@
       "startAsk": "I don’t know where to start. Get to know me, so that you can help me.",
       "state": {
         "idle": "Ready",
+        "watching": "Listening for its phrase",
         "listening": "Listening",
         "transcribing": "Transcribing",
         "thinking": "Thinking",
@@ -800,6 +801,7 @@
       "startAsk": "Je ne sais pas par où commencer. Faisons connaissance, pour que Bragnan puisse m’aider.",
       "state": {
         "idle": "Prêt",
+        "watching": "À l’écoute de sa phrase",
         "listening": "J’écoute",
         "transcribing": "Transcription",
         "thinking": "Réflexion",
@@ -1437,6 +1439,7 @@
       "startAsk": "No sé por dónde empezar. Conóceme un poco para poder ayudarme.",
       "state": {
         "idle": "Listo",
+        "watching": "Escuchando su frase",
         "listening": "Escuchando",
         "transcribing": "Transcribiendo",
         "thinking": "Pensando",
@@ -2074,6 +2077,7 @@
       "startAsk": "Non so da dove iniziare. Conosciamoci, così potrai aiutarmi.",
       "state": {
         "idle": "Pronto",
+        "watching": "In ascolto della sua frase",
         "listening": "In ascolto",
         "transcribing": "Trascrizione",
         "thinking": "Sto riflettendo",
@@ -2711,6 +2715,7 @@
       "startAsk": "Ich weiß nicht, wo ich anfangen soll. Lern mich kennen, damit du mir helfen kannst.",
       "state": {
         "idle": "Bereit",
+        "watching": "Horcht auf seinen Satz",
         "listening": "Ich höre zu",
         "transcribing": "Transkription",
         "thinking": "Ich denke nach",
@@ -3348,6 +3353,7 @@
       "startAsk": "Ik weet niet waar ik moet beginnen. Leer mij kennen, zodat je me kunt helpen.",
       "state": {
         "idle": "Gereed",
+        "watching": "Luistert naar zijn zin",
         "listening": "Luisteren",
         "transcribing": "Transcriberen",
         "thinking": "Denken",
@@ -3985,6 +3991,7 @@
       "startAsk": "Não sei por onde começar. Conheça-me, para que me possa ajudar.",
       "state": {
         "idle": "Pronto",
+        "watching": "Ouvindo a sua frase",
         "listening": "A ouvir",
         "transcribing": "A transcrever",
         "thinking": "A pensar",
@@ -4622,6 +4629,7 @@
       "startAsk": "Jag vet inte var jag ska börja. Lär känna mig så att du kan hjälpa mig.",
       "state": {
         "idle": "Redo",
+        "watching": "Lyssnar efter sin fras",
         "listening": "Lyssnar",
         "transcribing": "Transkriberar",
         "thinking": "Tänker",
@@ -5259,6 +5267,7 @@
       "startAsk": "Jeg ved ikke, hvor jeg skal starte. Lær mig at kende, så du kan hjælpe mig.",
       "state": {
         "idle": "Klar",
+        "watching": "Lytter efter sin frase",
         "listening": "Lytter",
         "transcribing": "Transskriberer",
         "thinking": "Tænker",
@@ -5896,6 +5905,7 @@
       "startAsk": "Jeg vet ikke hvor jeg skal begynne. Bli kjent med meg, slik at du kan hjelpe meg.",
       "state": {
         "idle": "Klar",
+        "watching": "Lytter etter frasen sin",
         "listening": "Lytter",
         "transcribing": "Transkriberer",
         "thinking": "Tenker",
@@ -6533,6 +6543,7 @@
       "startAsk": "En tiedä mistä aloittaa. Tutustu minuun, jotta voit auttaa minua.",
       "state": {
         "idle": "Valmiina",
+        "watching": "Kuuntelee herätelausetta",
         "listening": "Kuuntelee",
         "transcribing": "Kirjoittaa puhetta",
         "thinking": "Ajattelee",
@@ -7170,6 +7181,7 @@
       "startAsk": "我不知道从哪里开始。先了解一下我，这样你才能帮助我。",
       "state": {
         "idle": "就绪",
+        "watching": "正在监听其唤醒词",
         "listening": "正在聆听",
         "transcribing": "正在转录",
         "thinking": "正在思考",
@@ -7807,6 +7819,7 @@
       "startAsk": "何から始めればいいか分かりません。私を手伝えるように、まず私のことを知ってください。",
       "state": {
         "idle": "準備完了",
+        "watching": "フレーズを待機中です",
         "listening": "聴取中",
         "transcribing": "文字起こし中",
         "thinking": "思考中",
@@ -8444,6 +8457,7 @@
       "startAsk": "어디서부터 시작할지 모르겠어요. 저를 도울 수 있도록 먼저 저에 대해 알아봐 주세요.",
       "state": {
         "idle": "대기 중",
+        "watching": "구문을 듣는 중입니다",
         "listening": "듣는 중",
         "transcribing": "변환 중",
         "thinking": "생각 중",
@@ -9081,6 +9095,7 @@
       "startAsk": "لا أعرف من أين أبدأ. تعرّف عليّ حتى تستطيع مساعدتي.",
       "state": {
         "idle": "جاهز",
+        "watching": "الاستماع إلى عبارته",
         "listening": "يستمع",
         "transcribing": "يكتب",
         "thinking": "يفكر",
@@ -9718,6 +9733,7 @@
       "startAsk": "समझ नहीं आ रहा कि कहाँ से शुरू करूँ। पहले मुझे जान लीजिए, ताकि आप मेरी मदद कर सकें।",
       "state": {
         "idle": "तैयार",
+        "watching": "इसके वाक्यांश को सुन रहा है",
         "listening": "सुन रहा है",
         "transcribing": "लिप्यंतरण कर रहा है",
         "thinking": "सोच रहा है",
@@ -10355,6 +10371,7 @@
       "startAsk": "Haradan başlayacağımı bilmirəm. Mənə kömək etmək üçün məni tanı.",
       "state": {
         "idle": "Hazır",
+        "watching": "Sözünü dinləyir",
         "listening": "Dinləyir",
         "transcribing": "Transkripsiya edir",
         "thinking": "Düşünür",
@@ -10992,6 +11009,7 @@
       "startAsk": "Չգիտեմ՝ որտեղից սկսել։ Ծանոթացիր ինձ հետ, որ կարողանաս օգնել ինձ։",
       "state": {
         "idle": "Պատրաստ է",
+        "watching": "Լսում է իր արտահայտությունը",
         "listening": "Լսում է",
         "transcribing": "Տառադարձում է",
         "thinking": "Մտածում է",
@@ -11629,6 +11647,7 @@
       "startAsk": "არ ვიცი, საიდან დავიწყო. გამიცანი, რომ დახმარება შეძლო.",
       "state": {
         "idle": "მზადაა",
+        "watching": "უსმენს თავის ფრაზას",
         "listening": "უსმენს",
         "transcribing": "ტრანსკრიბირებს",
         "thinking": "ფიქრობს",
@@ -12266,6 +12285,7 @@
       "startAsk": "Nereden başlayacağımı bilmiyorum. Bana yardım edebilmek için beni tanı.",
       "state": {
         "idle": "Hazır",
+        "watching": "İfadesini dinliyor",
         "listening": "Dinliyor",
         "transcribing": "Yazıya döküyor",
         "thinking": "Düşünüyor",
@@ -12903,6 +12923,7 @@
       "startAsk": "Не знаю, с чего начать. Познакомься со мной, чтобы помогать мне.",
       "state": {
         "idle": "Готов",
+        "watching": "Ожидание фразы",
         "listening": "Слушаю",
         "transcribing": "Расшифровываю",
         "thinking": "Думаю",
@@ -13540,6 +13561,7 @@
       "startAsk": "Не знаю, з чого почати. Познайомся зі мною, щоб допомагати мені.",
       "state": {
         "idle": "Готовий",
+        "watching": "Слухає свою фразу",
         "listening": "Слухаю",
         "transcribing": "Розпізнаю",
         "thinking": "Думаю",
