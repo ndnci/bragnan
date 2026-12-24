@@ -120,13 +120,14 @@ for (const locale of LOCALES) {
   });
 }
 
-test("the kinds of the vault stay on one line in every language, whichever is chosen", async ({ page }) => {
-  test.slow();
-  for (const locale of LOCALES) {
+for (const locale of LOCALES) {
+  test(`the kinds of the vault stay on one line in ${locale}, whichever is chosen`, async ({ page }) => {
     await visit(page, locale);
     await openPlace(page, "vault");
     const kinds = page.getByTestId("vault-kinds");
+    await expect(kinds).toBeVisible();
     const names = await kinds.getByRole("radio").count();
+    expect(names).toBeGreaterThan(1);
     for (let i = 0; i < names; i += 1) {
       await kinds.locator("label").nth(i).click();
       const sizes = await kinds.evaluate((row) => ({
@@ -135,11 +136,11 @@ test("the kinds of the vault stay on one line in every language, whichever is ch
           [...row.querySelectorAll("label")].map((l) => Math.round(l.getBoundingClientRect().top)),
         ).size,
       }));
-      expect(sizes.lines, `${locale}, kind ${i}`).toBe(1);
-      expect(sizes.beyond, `${locale}, kind ${i}`).toBeLessThanOrEqual(1);
+      expect(sizes.lines, `kind ${i}`).toBe(1);
+      expect(sizes.beyond, `kind ${i}`).toBeLessThanOrEqual(1);
     }
-  }
-});
+  });
+}
 
 test("Arabic reads from right to left, on a wide screen and on a phone", async ({ page }) => {
   for (const width of [1440, 375]) {

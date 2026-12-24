@@ -16,6 +16,7 @@ import {
 import { fieldErrors } from "@/lib/errors";
 import { useUi } from "@/lib/store";
 import { Command } from "../Copy";
+import { SubmitButton } from "../Explain";
 import { OptionForm } from "../panels/options/OptionForm";
 import { useNotify } from "../panels/ui";
 
@@ -174,14 +175,13 @@ export function ProposalCard({ proposal: p }: { proposal: Proposal }) {
         )}
         <div className="flex flex-wrap items-center gap-2">
           {does && !signInAgain && (
-            <Button
-              type="submit"
+            <SubmitButton
               size="compact-sm"
               loading={accept.isPending}
               disabled={(busy && !accept.isPending) || (asks && !password)}
             >
               {t(p.kind === "part" ? "acceptInstall" : "accept")}
-            </Button>
+            </SubmitButton>
           )}
           {step === "done" && !p.mine && (
             <Button type="submit" size="compact-sm" loading={accept.isPending}>

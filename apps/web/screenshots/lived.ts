@@ -185,7 +185,11 @@ export function withInbox(
     .flatMap(([, , notices]) => notices)
     .sort((a, b) => b.created_at.localeCompare(a.created_at));
   const unread = all.filter((n) => !n.read_at).length;
-  const count: Schemas["InboxCount"] = { unread, pending_approvals: approvals.length };
+  const count: Schemas["InboxCount"] = {
+    unread,
+    pending_approvals: approvals.length,
+    pending_proposals: 0,
+  };
   const inbox = (items: Schemas["Notification"][]): Schemas["Inbox"] => ({ items, ...count });
   return {
     responses: {

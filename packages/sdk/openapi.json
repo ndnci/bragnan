@@ -45825,8 +45825,14 @@
             "type": "string"
           },
           "wanted": {
-            "$ref": "#/components/schemas/BTreeMap",
-            "description": "The values, by field, to fill in its form."
+            "type": "object",
+            "description": "The values, by field, to fill in its form.",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
           }
         }
       },

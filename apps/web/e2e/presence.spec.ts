@@ -1562,6 +1562,7 @@ test("settings proposed: accepted under the answer, filled in for a key, or left
   );
   await expect(card).toContainText("To send your film", { timeout: 30_000 });
   await expect(card).toContainText("2048");
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeVisible({ timeout: 30_000 });
   await page.screenshot({ path: "e2e/.results/proposal-setting.png" });
   await card.getByRole("button", { name: "Accept", exact: true }).click();
   await expect(card).toContainText("Accepted: Largest file");
@@ -1577,7 +1578,7 @@ test("settings proposed: accepted under the answer, filled in for a key, or left
   );
   await card.getByRole("button", { name: "Open the form" }).click();
   const form = page.getByRole("dialog", { name: "Search on the web" });
-  await expect(form.getByRole("combobox")).toHaveValue("Tavily");
+  await expect(form.getByRole("combobox")).toContainText("Tavily");
   await page.screenshot({ path: "e2e/.results/proposal-form.png" });
   await form.getByRole("button", { name: "Cancel" }).click();
   await card.getByRole("button", { name: "No, thanks" }).click();
@@ -3415,6 +3416,52 @@ test("roles: one written from a provided one, given to somebody, who sees what i
   expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`)).toEqual([]);
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("settings asked for: a member sends one to the administrators, who accept it, and hears about it", async ({
+  browser,
+}) => {
+  // Lord Byron, on a phone, in the dark.
+  const byron = await (
+    await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: "dark" })
+  ).newPage();
+  await byron.goto("/login");
+  await byron.getByRole("textbox", { name: "Email", exact: true }).fill("byron@example.test");
+  await byron.getByRole("textbox", { name: "Password", exact: true }).fill("a long passphrase for the poet");
+  await byron.getByRole("button", { name: "Sign in", exact: true }).click();
+  await byron
+    .getByRole("textbox", { name: "Message Bragnan" })
+    .fill(
+      'My poems are too large. [[tool:propose_setting {"id":"max_upload","values":{"value":3000},"reason":"To send the poems"}]]',
+    );
+  await byron.getByRole("button", { name: "Send", exact: true }).click();
+  // It is not his to change, nor to know what it is now.
+  const card = byron.getByTestId("proposal");
+  await expect(card).toContainText("To send the poems", { timeout: 30_000 });
+  await expect(card).toContainText("3000");
+  await expect(card).not.toContainText("→");
+  await expect(card.getByRole("button", { name: "Accept", exact: true })).toHaveCount(0);
+  await byron.screenshot({ path: "e2e/.results/proposal-ask-phone.png" });
+  await card.getByRole("button", { name: "Ask an administrator" }).click();
+  await expect(card).toContainText("Sent to your administrators");
+
+  // Ada finds it in her inbox, with who asks, what it is now and what it would be.
+  await page.goto("/inbox");
+  const asked = page.getByRole("list", { name: "Asked by people" });
+  await expect(asked).toContainText("Lord Byron asks for this");
+  await expect(asked).toContainText("To send the poems");
+  await expect(asked).toContainText("→ 3000");
+  await page.screenshot({ path: "e2e/.results/proposal-inbox.png" });
+  await asked.getByRole("button", { name: "Accept", exact: true }).click();
+  await expect(asked).toHaveCount(0);
+
+  // He is told, and his request can go on.
+  await byron.reload();
+  await expect(card).toContainText("Accepted: Largest file", { timeout: 30_000 });
+  await byron.goto("/inbox");
+  await expect(byron.getByText("Accepted: Largest file")).toBeVisible();
+  await byron.context().close();
+  await page.goto("/");
 });
 
 test("autonomy: a mode says what it changes, then applies; what always asks is taken off with its warning", async () => {

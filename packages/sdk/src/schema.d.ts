@@ -14472,7 +14472,9 @@ export interface components {
             target: string;
             user_name: string;
             /** @description The values, by field, to fill in its form. */
-            wanted: components["schemas"]["BTreeMap"];
+            wanted: {
+                [key: string]: string;
+            };
         };
         ProposalAcceptance: {
             /** @description The password, when `needs_password`. */

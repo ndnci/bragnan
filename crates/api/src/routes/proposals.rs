@@ -69,6 +69,7 @@ pub struct ProposalDto {
     pub about: Option<String>,
     pub changes: Vec<Change>,
     /// The values, by field, to fill in its form.
+    #[schema(value_type = HashMap<String, String>)]
     pub wanted: Wanted,
     /// What it is for, in the assistant's words.
     pub note: String,
