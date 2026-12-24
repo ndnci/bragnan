@@ -52,6 +52,7 @@ apps/mobile        Expo app            apps/extension  WXT browser extension
 apps/website       marketing site      apps/docs       VitePress documentation
 services/browser   Node + Playwright browser service
 packages/presence  the sphere, its sky and its hologram, drawn by the web and the phone (ADR-0128)
+packages/wake      the phrase that wakes Bragnan: its rules and the engine that listens for it on the device (ADR-0146)
 packages/*         other shared TS packages (sdk generated from OpenAPI, client rules, i18n, reference lists, ui, plugin-sdk)
 deploy/            compose files, installer, PaaS templates
 evals/             reproducible retrieval/memory/cost evaluations

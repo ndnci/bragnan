@@ -1,0 +1,19 @@
+{
+  "version": "2.0.4-1",
+  "package": "sherpa-onnx",
+  "files": {
+    "sherpa-onnx-wasm-nodejs.js": "677afa67e4d3e7ef32bf11af62b62a73fd966b977bf0a25bf52106f87e1a1d3f",
+    "sherpa-onnx-wasm-nodejs.wasm": "9c3a0caf3091c02b0027c5dfae4253bf9acecee3cd239008a46c0d6afe700b6a",
+    "sherpa-onnx-kws.js": "1f136505992ae7b2ae758866869a740670eb0b15fe68ad98e880d24ea6c9f857",
+    "sherpa-onnx-asr.js": "191ee3602b62191c8d19a9cfa66d5f3a10f454365fafada3b56ed728d70b1302"
+  },
+  "model": {
+    "id": "zh-en-3m-2025-12-20",
+    "files": {
+      "encoder.onnx": "408bbd740838c42d5bf6d1c5b80b3c88b616c7860b92d980328b5b068c76ae48",
+      "decoder.onnx": "63a22dd60f40fff082ac3e09afa507f6787da36df76ded2fbe145fa233e22c21",
+      "joiner.onnx": "190d4067b4cc20b72a42a1916e69d92052000fb7051a427ebb1bc72a69207dc1",
+      "tokens.txt": "2d3f32311f9b692b964da3c90e830258d3e78e013cb0c992dbfb15cd5a1a71b0"
+    }
+  }
+}

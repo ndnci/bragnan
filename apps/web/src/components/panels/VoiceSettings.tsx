@@ -31,6 +31,8 @@ import { GuideLink, InfoBadge } from "../Explain";
 import { Card, ListSkeleton, useNotify } from "./ui";
 import { Select } from "../Select";
 import { ModelSelect } from "../ModelSelect";
+import { WakeSettings } from "../wake/WakeSettings";
+import { OptionCard } from "./OptionsSettings";
 
 type Mode = VoiceSettingsDto["mode"];
 type LocalModel = NonNullable<LocalVoice["status"]>["models"][number];
@@ -44,10 +46,13 @@ export function VoiceSettings() {
   const { data } = useVoiceSettings();
   if (!data) return <ListSkeleton rows={2} />;
   return (
-    <VoiceForm
-      key={`${data.mode}-${data.provider_id}-${data.voice}-${data.rate}-${data.speak_replies}-${data.conversation}`}
-      initial={data}
-    />
+    <>
+      <VoiceForm
+        key={`${data.mode}-${data.provider_id}-${data.voice}-${data.rate}-${data.speak_replies}-${data.conversation}`}
+        initial={data}
+      />
+      <WakeSettings />
+    </>
   );
 }
 
@@ -351,7 +356,14 @@ function VoiceForm({ initial }: { initial: VoiceSettingsDto }) {
 }
 
 /** Administration → Voice models: the instance's voice service, its machine and what is installed. */
-export function VoiceModelsSettings() {
+export const VoiceModelsSettings = () => (
+  <>
+    <InstanceVoice />
+    <OptionCard id="wake" />
+  </>
+);
+
+function InstanceVoice() {
   const t = useTranslations("voice.local");
   const ts = useTranslations("server");
   const openSettings = useUi((s) => s.openSettings);

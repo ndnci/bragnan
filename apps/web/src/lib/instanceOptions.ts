@@ -56,6 +56,7 @@ export const OPTION_CARDS = {
   updates: ["update_channel", "auto_updates"],
   installCount: ["install_count"],
   backups: ["backups"],
+  wake: ["wake_phrase"],
   models: [
     "model_retries",
     "model_failover",

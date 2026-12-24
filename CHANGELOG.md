@@ -6,6 +6,12 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Voice
+- **“Ok Bragnan”.** Say a phrase and Bragnan listens, with your hands busy or away from the screen. Choose yours in **My Bragnan →
+  Voice** by saying it a few times: it is kept only once it is recognized three times in a row and nothing else wakes it. It is
+  off until you turn it on, on each device, while Bragnan is open there. Your device listens by itself: nothing you say leaves it
+  before the phrase. One press at the top of the screen pauses it.
+
 ### Notifications
 - **Your inbox keeps up with you.** A notification is read by itself once you answered it, or opened what it is about, wherever
   you did it. When several administrators were asked, one answer is enough. What waits for your decision stays unread until you

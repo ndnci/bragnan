@@ -354,7 +354,12 @@ export function Composer({
   const heard = (said: string) => {
     const before = latest.current.text.trimEnd();
     const value = before ? `${before} ${said}` : said;
-    if (!latest.current.conversation || !submitText(value)) setText(value);
+    // Woken by the phrase: nobody has a hand on the keyboard, and the answer is read to them.
+    const { byPhrase, setReadNext } = useUi.getState();
+    setReadNext(byPhrase);
+    if ((latest.current.conversation || byPhrase) && submitText(value)) return;
+    setReadNext(false);
+    setText(value);
   };
   const voice = useVoice(locale, heard);
   const { start: startVoice } = voice;

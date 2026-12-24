@@ -76,6 +76,7 @@ pub mod turns;
 pub mod usage;
 pub mod voice;
 pub mod voice_local;
+pub mod wake;
 pub mod workshops;
 
 /// Queue and job kind used to execute runs.

@@ -41,6 +41,8 @@ import { useNoTopic } from "@/lib/requests";
 import { useUi, type ShownRequest } from "@/lib/store";
 import { useSpeaking } from "@/lib/speaker";
 import { shownPresence, speechTopics } from "@/lib/speech";
+import { useWake } from "@/lib/wake";
+import { WakeWatcher } from "./wake/WakeWatcher";
 import { OrbSpin } from "@bragnan/presence/orbSpin";
 import { signalUniverse } from "@bragnan/presence/universe";
 import { Composer, type OutgoingFile } from "./Composer";
@@ -436,7 +438,8 @@ export function Presence({ opening }: { opening?: string }) {
   const name = me.data.user.first_name;
   // Without a model it cannot answer: said at rest, in red, never over what it is doing.
   const unconfigured = !agent.ready && !agent.loading;
-  const shown = shownPresence(presence, unconfigured);
+  const watching = useWake((s) => s.state === "watching");
+  const shown = shownPresence(presence, unconfigured, watching);
   const stateColor = stateColors[theme][sphereTargets[shown].state];
   const role = me.data.role;
   const lends = can(role, "models");
@@ -627,6 +630,7 @@ export function Presence({ opening }: { opening?: string }) {
           )
         }
       />
+      <WakeWatcher />
       <PointerLight color={stateColor} />
       <PanelHost />
       <ServerState />

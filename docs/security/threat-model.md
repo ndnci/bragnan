@@ -912,11 +912,18 @@ address was checked by nobody. Install this part only if you need it.
 - The browser mode warns that the browser's recognition may send audio to its vendor; a provider
   mode sends recordings to the provider the person chose. Recordings are never stored by
   Bragnan, in any mode.
-- The microphone is opened only by a press of the button, or after an answer in a conversation
-  the person turned on, and released as soon as the recording ends.
+- The microphone is opened by a press of the button, or after an answer in a conversation the
+  person turned on, and released as soon as the recording ends. It stays open only on a device
+  that its person asked to listen for their phrase (ADR-0146): the sound then goes to a worker of
+  the page and nowhere else. That worker has a security policy of its own, which lets it run its
+  engine and read its files; the server receives the phrase and its sounds, never a recording. The
+  bar at the top shows it on every screen, and stops it.
+- The engine and its model are files of the instance, checked against their SHA-256 when the web
+  app is built. The sounds of a phrase are given to it as text with a syntax of its own: the page
+  and the server refuse the characters that would give it an order.
 
-**Residual:** anyone who can talk near an open microphone in conversation mode can send a
-message as the person; the usual approvals still apply to what the assistant does with it.
+**Residual:** anyone who can talk near an open microphone in conversation mode, or who says the
+phrase near a device that listens for it, can send a message as the person; the usual approvals still apply to what the assistant does with it.
 
 ## Known gaps
 

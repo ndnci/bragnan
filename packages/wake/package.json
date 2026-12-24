@@ -1,0 +1,25 @@
+{
+  "name": "@bragnan/wake",
+  "version": "0.9.1",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "The phrase that wakes Bragnan (ADR-0146): its rules, how it is learned, and the engine that listens for it on the device.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./messages": "./src/messages.ts",
+    "./engine.json": "./engine.json"
+  },
+  "scripts": {
+    "files": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "sherpa-onnx": "2.0.4",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

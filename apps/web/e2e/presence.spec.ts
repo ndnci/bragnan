@@ -1,9 +1,11 @@
 // Sample text in other languages, on purpose. cspell:ignore Ouvrir appareil déconnecter Fermer Français Paramètres pensez quoi votre vous Écrire
 import AxeBuilder from "@axe-core/playwright";
 import { createHmac } from "node:crypto";
+import { readFileSync, writeFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
+import { join } from "node:path";
 import { chromium, expect, test, type Locator, type Page } from "@playwright/test";
 
 // One sequential story on a fresh instance: setup → presence → menu → settings → logout → login.
@@ -52,6 +54,24 @@ test.afterAll(() => {
 
 // Any uncaught client error fails the story, even when the UI happens to recover.
 const pageErrors: string[] = [];
+
+/** The phrase six times, then the same sounds backwards: speech that is not the phrase. */
+function phraseThenTalk(path: string): string {
+  const said = readFileSync(join(__dirname, "sounds/ok-bragnan.wav")).subarray(44);
+  const samples = new Int16Array(said.buffer.slice(said.byteOffset, said.byteOffset + said.byteLength));
+  const other = Buffer.from(samples.toReversed().buffer);
+  const silence = (seconds: number) => Buffer.alloc(Math.round(seconds * 16_000) * 2);
+  const sound = Buffer.concat([
+    silence(4),
+    ...Array.from({ length: 6 }, () => [said, silence(1.9)]).flat(),
+    ...Array.from({ length: 12 }, () => [other, silence(0.9)]).flat(),
+  ]);
+  const head = readFileSync(join(__dirname, "sounds/ok-bragnan.wav")).subarray(0, 44);
+  head.writeUInt32LE(36 + sound.length, 4);
+  head.writeUInt32LE(sound.length, 40);
+  writeFileSync(path, Buffer.concat([head, sound]));
+  return path;
+}
 
 /** Searches a long list and takes the first option that has `text`. */
 async function pick(field: Locator, text: string) {
@@ -5525,6 +5545,96 @@ test("voice: the browser by default, a provider on purpose, a recording becomes 
   await expect(page.getByText("Saved").first()).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("voice: a phrase chosen by saying it wakes Bragnan, on the device that listens for it", async () => {
+  test.setTimeout(240_000);
+  const headers = { "x-csrf-token": await csrfToken() };
+  const before = await (await page.request.get("/api/v1/voice/settings")).json();
+  const providers = await (await page.request.get("/api/v1/providers")).json();
+  const offline = providers.find((p: { name: string }) => p.name === "Offline test model");
+  const settings = { ...before, mode: "provider", provider_id: offline.id, stt_model: null, tts_model: null };
+  const set = (data: object) => page.request.put("/api/v1/voice/settings", { headers, data });
+  expect((await set(settings)).ok()).toBe(true);
+  // A browser of its own: its microphone says the phrase six times, then something else, and again.
+  const own = await chromium.launch({
+    args: [
+      "--use-fake-device-for-media-stream",
+      "--use-fake-ui-for-media-stream",
+      `--use-file-for-fake-audio-capture=${phraseThenTalk(test.info().outputPath("microphone.wav"))}`,
+    ],
+  });
+  try {
+    const context = await own.newContext({
+      baseURL: test.info().project.use.baseURL,
+      storageState: await page.context().storageState(),
+      permissions: ["microphone"],
+    });
+    const device = await context.newPage();
+    device.on("pageerror", (e) => pageErrors.push(e.stack ?? e.message));
+    device.on("console", (m) => {
+      if (m.type() === "error" && /Content Security Policy/i.test(m.text())) pageErrors.push(m.text());
+    });
+    await device.goto("/account/voice");
+    const card = device.getByRole("region", { name: "Wake Bragnan by voice" });
+    await card.getByRole("button", { name: "Choose my phrase" }).click();
+    const trial = device.getByRole("dialog", { name: "Your phrase" });
+    const phrase = trial.getByRole("textbox", { name: "The phrase that wakes Bragnan" });
+    await expect(phrase).toHaveValue("Ok Bragnan");
+    await phrase.fill("Ok");
+    await trial.getByRole("button", { name: "Start" }).click();
+    await expect(trial.getByText("everyday words would wake it")).toBeVisible();
+    await phrase.fill("Ok Bragnan");
+    const engine = device.waitForResponse((r) => /\/wake\/[^/]+\/worker\.js$/.test(r.url()));
+    await trial.getByRole("button", { name: "Start" }).click();
+    // Only the program that listens may run WebAssembly, and it reaches nothing but its files.
+    expect((await engine).headers()["content-security-policy"]).toBe(
+      "default-src 'none'; script-src 'wasm-unsafe-eval'; connect-src 'self'; frame-ancestors 'none'",
+    );
+    await expect(trial.getByText("without a miss")).toBeVisible({ timeout: 60_000 });
+    await expect(trial.getByText("Now say anything else")).toBeVisible({ timeout: 60_000 });
+    await device.screenshot({ path: "e2e/.results/wake-trial.png" });
+    await expect(trial.getByText("this device now listens for “Ok Bragnan”")).toBeVisible({ timeout: 60_000 });
+    await trial.getByRole("button", { name: "Close" }).last().click();
+    const ear = device.locator("[data-wake]");
+    await expect(ear).toHaveAttribute("data-wake", "watching", { timeout: 30_000 });
+    await device.screenshot({ path: "e2e/.results/wake-watching.png" });
+
+    // It hears the phrase: it listens, sends what is said after it, and reads the answer aloud.
+    const spoken = device.waitForResponse(
+      (r) => r.url().includes("/api/v1/voice/speak") && r.status() === 200,
+      { timeout: 90_000 },
+    );
+    await expect(device.getByTestId("voice-pill")).toHaveAttribute("data-phase", "listening", {
+      timeout: 60_000,
+    });
+    await expect(device.getByTestId("agent-reply")).toContainText("Offline test transcript", {
+      timeout: 60_000,
+    });
+    await spoken;
+
+    // One press closes the microphone, on every screen; it stays the choice of this device.
+    await ear.click();
+    await device.getByRole("button", { name: "Stop listening for now" }).click();
+    await expect(ear).toHaveAttribute("data-wake", "paused");
+    await device.goto("/account/voice");
+    await expect(card.getByRole("switch", { name: "Listen on this device" })).toBeChecked();
+    await expect(card.getByTestId("wake-phrase")).toHaveText("“Ok Bragnan”");
+    await device.screenshot({ path: "e2e/.results/settings-wake.png" });
+    // Another device knows the phrase, and does not listen by itself.
+    await page.goto("/account/voice");
+    const there = page.getByRole("region", { name: "Wake Bragnan by voice" });
+    await expect(there.getByRole("switch", { name: "Listen on this device" })).not.toBeChecked();
+    await expect(page.locator("[data-wake]")).toHaveCount(0);
+    await there.getByRole("button", { name: "Forget my phrase" }).click();
+    await confirmWith("Forget my phrase");
+    await expect(there.getByRole("button", { name: "Choose my phrase" })).toBeVisible();
+  } finally {
+    await own.close();
+    await set(before);
+  }
+  await page.goto("/");
+  await expect(page.getByRole("textbox", { name: "Message Bragnan" })).toBeVisible();
 });
 
 test("the agent shows where something is, once, then on demand", async () => {

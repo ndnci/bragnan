@@ -56,6 +56,7 @@
     "startAsk": "Ich weiß nicht, wo ich anfangen soll. Lern mich kennen, damit du mir helfen kannst.",
     "state": {
       "idle": "Bereit",
+      "watching": "Horcht auf seinen Satz",
       "listening": "Ich höre zu",
       "transcribing": "Transkription",
       "thinking": "Ich denke nach",
@@ -7100,6 +7101,77 @@
     "manageModels": "Sprachmodelle dieses Servers",
     "voicesNone": "Dieser Anbieter gibt keine Liste seiner Stimmen an: Gib den Namen der gewünschten Stimme ein."
   },
+  "wake": {
+    "title": "Bragnan per Sprache wecken",
+    "intro": "Sag „{phrase}“, während Bragnan auf diesem Gerät geöffnet ist: Es hört zu, tut, was du verlangst, und liest dir die Antwort vor – ganz ohne Berührung.",
+    "quoted": "„{phrase}“",
+    "choose": "Meinen Satz wählen",
+    "another": "Einen anderen Satz wählen",
+    "forget": "Meinen Satz vergessen",
+    "forgetConfirm": "Deinen Satz vergessen? Keines deiner Geräte horcht mehr darauf.",
+    "here": "Auf diesem Gerät horchen",
+    "hereHint": "Das Mikrofon bleibt geöffnet, solange Bragnan hier geöffnet ist. Jedes Gerät hat seinen eigenen Schalter.",
+    "onDevice": "Das Mikrofon wird nur auf diesem Gerät abgehört: Nichts, was du sagst, wird gesendet oder gespeichert, bis der Satz gehört wird.",
+    "privacy": "Bragnan speichert deinen Satz und die darin enthaltenen Laute für deine anderen Geräte; niemals eine Aufnahme. Es versteht die Laute des Englischen am besten: In einer anderen Sprache funktioniert ein Satz mit mehreren deutlichen Silben besser.",
+    "notAllowed": "Nicht verfügbar: Ein Administrator hat das Horchen auf einen Satz in dieser Instanz deaktiviert.",
+    "settings": "Einstellungen",
+    "pause": "Horchen vorerst beenden",
+    "resume": "Wieder horchen",
+    "tryAgain": "Erneut versuchen",
+    "sensitivity": {
+      "label": "Wie leicht es aufwacht",
+      "low": "Selten versehentlich",
+      "normal": "Ausgewogen",
+      "high": "Beim leisesten Ruf",
+      "lowHint": "Fast nichts anderes weckt es. Möglicherweise musst du den Satz zweimal sagen oder näher sprechen.",
+      "normalHint": "Geeignet für die meisten Räume.",
+      "highHint": "Wird aus größerer Entfernung und bei Lärm gehört. Gelegentlich kann etwas anderes es wecken."
+    },
+    "state": {
+      "starting": "Bereite das Horchen vor",
+      "watching": "Horche auf „{phrase}“",
+      "resting": "Horche gleich wieder auf „{phrase}“",
+      "paused": "Horche nicht auf „{phrase}“",
+      "elsewhere": "Ein anderer Tab dieses Browsers horcht auf „{phrase}“",
+      "trouble": "Kann nicht auf „{phrase}“ horchen"
+    },
+    "trouble": {
+      "denied": "Das Mikrofon ist für diese Seite blockiert. Erlaube es in den Site-Einstellungen deines Browsers und versuche es erneut.",
+      "unavailable": "Kein Mikrofon antwortet. Schließe eines an oder beende das Programm, das es verwendet, und versuche es erneut.",
+      "unsupported": "Dieser Browser kann nicht auf einen Satz horchen. Verwende eine aktuelle Version von Chrome, Edge, Firefox oder Safari.",
+      "failed": "Die Horchfunktion für den Satz wurde nicht gestartet. Lade die Seite neu und versuche es erneut."
+    },
+    "setup": {
+      "title": "Dein Satz",
+      "phrase": "Der Satz, der Bragnan weckt",
+      "phraseHint": "Zwei oder drei Wörter, die du sonst nicht sagst, mit deutlichen Silben.",
+      "problem": {
+        "short": "Zu kurz: Alltagswörter würden es wecken. Füge ein Wort hinzu.",
+        "long": "Zu lang, um in einem Zug gesagt zu werden.",
+        "characters": "Verwende nur Buchstaben, Zahlen und einfache Satzzeichen."
+      },
+      "plan": "Du sagst es ein paar Mal, damit Bragnan lernt, wie du es sagst, dann beweist es, dass es es hört und sonst nichts.",
+      "start": "Starten",
+      "steps": {
+        "learn": "Sag deinen Satz mit deiner normalen Stimme und warte dann auf die nächste Markierung.",
+        "try": "Sag es erneut. Es muss jedes Mal erkannt werden, ohne Fehlversuch.",
+        "other": "Sag jetzt etwas anderes oder lies dies laut vor. Nichts davon darf Bragnan wecken."
+      },
+      "other": "Heute Morgen habe ich Kaffee gemacht, dann habe ich nach dem Wetter gesehen. Der Laden öffnet um neun, also bleibt noch Zeit, durch den Garten zu gehen, einen Freund anzurufen und den langen Weg am Fluss entlang zu nehmen.",
+      "count": "{count} von {times}",
+      "waiting": "Warte auf deine Stimme",
+      "hearing": "Jemand spricht",
+      "change": "Den Satz ändern",
+      "note": {
+        "unclear": "Das war zu kurz oder zu leise. Sprich etwas lauter und nah am Mikrofon.",
+        "missed": "Nicht erkannt. Auch diese Aussprache wird gelernt: sag es noch einmal.",
+        "hard": "Dieser Satz ist schwer zu erkennen. Ein anderer, längerer oder mit deutlicheren Silben, funktioniert besser.",
+        "confused": "Etwas anderes wurde für deinen Satz gehalten, daher wurde das, was ähnlich klang, beiseitegelegt. Sag deinen Satz erneut. Wenn dies wiederholt auftritt, wähle einen längeren.",
+        "silent": "Es wurde nichts gehört. Lies den Text laut vor oder sprich über irgendetwas."
+      },
+      "done": "Fertig: Dieses Gerät hört jetzt auf „{phrase}“. Sag es, warte auf die zwei Töne und sprich dann."
+    }
+  },
   "drafts": {
     "untitled": "App ohne Titel",
     "detailLine": "{id} {version} · Revision {revision}",
@@ -9977,6 +10049,12 @@
         "about": "Ob eine private Unterhaltung in der Liste der Anfragen neben der Sphäre angezeigt wird, bis sie gelöscht wird, mit der verbleibenden Zeit. Jede Person kann ihre eigenen ausblenden.",
         "value_on": "Angezeigt, es sei denn, die Person blendet sie aus",
         "value_off": "Für alle ausgeblendet; sie bleiben im Speicher, bis sie gelöscht werden"
+      },
+      "wake_phrase": {
+        "name": "Bragnan per Sprache wecken",
+        "about": "Ob Personen ihre Geräte auf einen Satz wie „Ok Bragnan“ hören lassen dürfen, während die App geöffnet ist. Jede Person wählt ihn für jedes Gerät. Was vor dem Satz gehört wird, verlässt das Gerät nie.",
+        "value_on": "Erlaubt, für diejenigen, die es einschalten",
+        "value_off": "Aus: Kein Gerät hört zu"
       },
       "learning": {
         "name": "Lernen aus Anfragen",

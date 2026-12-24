@@ -56,6 +56,7 @@
     "startAsk": "Jag vet inte var jag ska börja. Lär känna mig så att du kan hjälpa mig.",
     "state": {
       "idle": "Redo",
+      "watching": "Lyssnar efter sin fras",
       "listening": "Lyssnar",
       "transcribing": "Transkriberar",
       "thinking": "Tänker",
@@ -7100,6 +7101,77 @@
     "manageModels": "Röstmodeller på denna server",
     "voicesNone": "Denna leverantör tillhandahåller ingen lista över sina röster: skriv namnet på den du vill ha."
   },
+  "wake": {
+    "title": "Väck Bragnan med rösten",
+    "intro": "Säg “{phrase}” medan Bragnan är öppen på den här enheten: den lyssnar, gör vad du ber om och läser upp sitt svar för dig, utan att du rör något.",
+    "quoted": "“{phrase}”",
+    "choose": "Välj min fras",
+    "another": "Välj en annan fras",
+    "forget": "Glöm min fras",
+    "forgetConfirm": "Glöm din fras? Ingen av dina enheter lyssnar efter den längre.",
+    "here": "Lyssna på den här enheten",
+    "hereHint": "Mikrofonen är öppen medan Bragnan är öppen här. Varje enhet har sin egen strömbrytare.",
+    "onDevice": "Mikrofonen lyssnas på endast på den här enheten: inget du säger skickas eller sparas förrän frasen hörs.",
+    "privacy": "Bragnan sparar din fras och ljuden den består av, för dina andra enheter; aldrig en inspelning. Den kan engelska ljud bäst: på ett annat språk fungerar en fras med flera tydliga stavelser bättre.",
+    "notAllowed": "Inte tillgängligt: en administratör har stängt av lyssning efter en fras på denna instans.",
+    "settings": "Inställningar",
+    "pause": "Sluta lyssna för nu",
+    "resume": "Lyssna igen",
+    "tryAgain": "Försök igen",
+    "sensitivity": {
+      "label": "Hur lätt den vaknar",
+      "low": "Sällan av misstag",
+      "normal": "Balanserad",
+      "high": "Vid minsta anrop",
+      "lowHint": "Nästan inget annat väcker den. Du kan behöva säga frasen två gånger, eller tala närmare.",
+      "normalHint": "Passar de flesta rum.",
+      "highHint": "Hörs från längre håll och i buller. Något annat kan väcka den då och då."
+    },
+    "state": {
+      "starting": "Förbereder att lyssna",
+      "watching": "Lyssnar efter “{phrase}”",
+      "resting": "Lyssnar efter “{phrase}” igen om en stund",
+      "paused": "Lyssnar inte efter “{phrase}”",
+      "elsewhere": "En annan flik i denna webbläsare lyssnar efter “{phrase}”",
+      "trouble": "Kan inte lyssna efter “{phrase}”"
+    },
+    "trouble": {
+      "denied": "Mikrofonen är blockerad för denna webbplats. Tillåt den i webbläsarens webbplatsinställningar och försök sedan igen.",
+      "unavailable": "Ingen mikrofon svarar. Anslut en, eller stäng programmet som använder den, och försök sedan igen.",
+      "unsupported": "Denna webbläsare kan inte lyssna efter en fras. Använd en ny version av Chrome, Edge, Firefox eller Safari.",
+      "failed": "Det som lyssnar efter frasen startade inte. Ladda om sidan och försök sedan igen."
+    },
+    "setup": {
+      "title": "Din fras",
+      "phrase": "Frasen som väcker Bragnan",
+      "phraseHint": "Två eller tre ord som du inte säger annars, med tydliga stavelser.",
+      "problem": {
+        "short": "För kort: vardagliga ord skulle väcka den. Lägg till ett ord.",
+        "long": "För lång för att sägas i ett svep.",
+        "characters": "Använd endast bokstäver, siffror och enkel interpunktion."
+      },
+      "plan": "Du säger den några gånger så att Bragnan lär sig hur du säger den, sedan bevisar den att den hör den, och inget annat.",
+      "start": "Starta",
+      "steps": {
+        "learn": "Säg din fras med din vanliga röst, vänta sedan på nästa markering.",
+        "try": "Säg den igen. Den måste kännas igen varje gång, utan miss.",
+        "other": "Säg nu något annat, eller läs detta högt. Inget av det får väcka Bragnan."
+      },
+      "other": "I morse gjorde jag kaffe, sedan tittade jag på vädret. Butiken öppnar klockan nio, så det finns fortfarande tid att gå genom trädgården, ringa en vän och ta den långa vägen runt floden.",
+      "count": "{count} av {times}",
+      "waiting": "Väntar på din röst",
+      "hearing": "Någon talar",
+      "change": "Ändra frasen",
+      "note": {
+        "unclear": "Det var för kort eller för svagt. Tala lite högre, nära mikrofonen.",
+        "missed": "Inte igenkänd. Det sättet att säga det lärs också in: säg det igen.",
+        "hard": "Den här frasen är svår att känna igen. En annan, längre eller med tydligare stavelser, fungerar bättre.",
+        "confused": "Något annat togs för din fras, så det som lät som den lades åt sidan. Säg din fras igen. Om detta kommer tillbaka, välj en längre.",
+        "silent": "Inget hördes. Läs texten högt, eller prata om vad som helst."
+      },
+      "done": "Klart: den här enheten lyssnar nu efter “{phrase}”. Säg det, vänta på de två tonerna, tala sedan."
+    }
+  },
   "drafts": {
     "untitled": "App utan titel",
     "detailLine": "{id} {version} · revision {revision}",
@@ -9977,6 +10049,12 @@
         "about": "Om en privat konversation finns i listan över förfrågningar bredvid sfären tills den raderas, med den tid som återstår. Varje person kan dölja sin.",
         "value_on": "Visas, om inte personen döljer dem",
         "value_off": "Dold för alla; de finns kvar i minnet tills de raderas"
+      },
+      "wake_phrase": {
+        "name": "Väck Bragnan med rösten",
+        "about": "Huruvida personer kan låta sina enheter lyssna efter en fras, som “Ok Bragnan”, medan appen är öppen. Varje person väljer det för varje enhet. Det som hörs före frasen lämnar aldrig enheten.",
+        "value_on": "Tillåtet, för dem som slår på det",
+        "value_off": "Av: ingen enhet lyssnar"
       },
       "learning": {
         "name": "Lärande från förfrågningar",

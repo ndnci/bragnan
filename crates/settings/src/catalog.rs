@@ -143,8 +143,8 @@ impl Unit {
             | "private_ssh" | "update_channel" | "auto_updates" => Accept::Password,
             "max_upload" | "storage_quota" | "trash" | "usage_detail" | "session" | "device" | "api_rate"
             | "push_contact" | "backups" | "model_retries" | "model_failover" | "learning" | "topics"
-            | "private_hours" | "private_listed" | "request_limits" | "research" | "papers"
-            | "mobile_push" => Accept::Apply,
+            | "private_hours" | "private_listed" | "wake_phrase" | "request_limits" | "research"
+            | "papers" | "mobile_push" => Accept::Apply,
             _ => Accept::Screen,
         }
     }
@@ -802,6 +802,12 @@ pub const UNITS: &[Unit] = &[
         "private_listed",
         Group::Models,
         &[field("value", "BRAGNAN_PRIVATE_LISTED", Kind::Choice(&["on", "off"])).or("on")],
+    ),
+    // Whether people may have their devices listen for a phrase (ADR-0146).
+    alone(
+        "wake_phrase",
+        Group::Models,
+        &[field("value", "BRAGNAN_WAKE_PHRASE", Kind::Choice(&["on", "off"])).or("on")],
     ),
     // What one request may use before it waits for the person (ADR-0098).
     alone(

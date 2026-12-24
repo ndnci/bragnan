@@ -24,6 +24,7 @@ import { chooseWorkspace } from "@/lib/workspaces";
 import { Avatar } from "./Avatar";
 import { Inbox } from "./Inbox";
 import { Search } from "./Search";
+import { WakeButton } from "./wake/WakeButton";
 import { WorkspaceIcon, useCurrentWorkspace, useWorkspaceLabel } from "./WorkspaceIcon";
 
 /**
@@ -97,6 +98,7 @@ export function Header() {
           <Search />
         </div>
         <Shortcuts rows={buttons} />
+        <WakeButton />
         <Inbox />
         <Menu
           opened={avatarOpen}
