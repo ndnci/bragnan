@@ -162,6 +162,7 @@ pub const PLACES: &[(&str, Way)] = &[
     ),
     ("/invite", Screen("an invitation opens in a browser")),
     ("/import", Screen("it shows the text another app shares")),
+    ("/connect", Command("pair")),
 ];
 
 /// Said for a screen, on one line.

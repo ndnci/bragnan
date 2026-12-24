@@ -10,6 +10,7 @@ on:
         required: true
   pull_request:
     paths:
+      - "crates/paired/**"
       - "crates/terminal/**"
       - "scripts/terminal-binary.sh"
       - ".github/workflows/terminal.yml"

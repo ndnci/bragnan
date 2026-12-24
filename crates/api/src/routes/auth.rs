@@ -222,8 +222,25 @@ pub async fn logout(
     Authed(ctx): Authed,
     jar: CookieJar,
 ) -> ApiResult<(StatusCode, CookieJar)> {
-    session::revoke(&state.db, ctx.scope(), ctx.session_id).await?;
+    session::sign_out(&state.db, ctx.scope(), ctx.session_id).await?;
     Ok((StatusCode::NO_CONTENT, clear_cookies(jar)))
+}
+
+/// The desktop app opens its window (ADR-0143): a web session for it, in cookies, that ends with this device's.
+#[utoipa::path(post, operation_id = "openDesktopWindow", path = "/api/v1/auth/window", tag = "auth",
+    responses((status = 204), (status = 403, body = Problem)))]
+pub async fn window(
+    State(state): State<AppState>,
+    Authed(ctx): Authed,
+    ClientMeta(meta): ClientMeta,
+    jar: CookieJar,
+) -> ApiResult<(StatusCode, CookieJar)> {
+    let ttl = ttls(&state).for_kind(SessionKind::Web);
+    let s = session::for_window(&state.db, ctx.scope(), ctx.session_id, ttl, &meta).await?;
+    Ok((
+        StatusCode::NO_CONTENT,
+        session_cookies(jar, &s, state.cfg.secure_cookies()),
+    ))
 }
 
 #[derive(Serialize, ToSchema)]
@@ -238,7 +255,7 @@ pub struct SessionDto {
     pub last_seen_at: String,
     #[schema(value_type = String, format = DateTime)]
     pub expires_at: String,
-    /// `true` for the session making this request.
+    /// `true` for the session making this request; from the window of the desktop app, for that app.
     pub current: bool,
 }
 
@@ -251,11 +268,11 @@ pub async fn list_sessions(
         t.format(&time::format_description::well_known::Rfc3339)
             .unwrap_or_default()
     };
-    let rows = session::list(&state.db, ctx.scope()).await?;
+    let rows = session::list(&state.db, ctx.scope(), ctx.session_id).await?;
     Ok(Json(
         rows.into_iter()
             .map(|s| SessionDto {
-                current: s.id == ctx.session_id,
+                current: s.current,
                 id: s.id,
                 kind: s.kind,
                 device_name: s.device_name,

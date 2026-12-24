@@ -1,0 +1,69 @@
+{
+  "home": {
+    "title": "Il tuo Bragnan su questo computer",
+    "intro": "Digita l'indirizzo del tuo Bragnan. Il tuo browser si aprirà su di esso, dove confermerai che questo computer può connettersi.",
+    "address": "Indirizzo del tuo Bragnan",
+    "addressHelp": "Quello che digiti nel browser, ad esempio bragnan.example.org.",
+    "connect": "Continua nel mio browser",
+    "waiting": "Il tuo browser è aperto su {host}. Premi \"Connetti questo computer\" lì, e questa finestra proseguirà da sola.",
+    "again": "Apri di nuovo il mio browser",
+    "code": "Oppure digita il codice mostrato nella pagina",
+    "useCode": "Usa questo codice",
+    "cancel": "Annulla",
+    "offered": "Un collegamento chiede di connettere questo computer a {host}.",
+    "offeredCareful": "Accetta solo se hai creato tu stesso questo collegamento, in 'Il mio Bragnan', Dispositivi. Verifica che entrambi mostrino la stessa chiave:",
+    "accept": "Connetti a {host}",
+    "yours": "Connesso",
+    "open": "Apri",
+    "disconnect": "Disconnetti",
+    "disconnectSure": "Disconnettere questo computer da {host}? Niente viene cancellato sul tuo Bragnan. Puoi riconnetterti in qualsiasi momento.",
+    "another": "Connetti un altro Bragnan"
+  },
+  "options": {
+    "title": "Su questo computer",
+    "notifications": "Mostra notifiche",
+    "notificationsHelp": "Le stesse del tuo telefono, come scelto in 'Il mio Bragnan', Notifiche.",
+    "autostart": "Avvia con il computer",
+    "autostartHelp": "Senza finestra, solo l'icona vicino all'orologio.",
+    "keep": "Rimani vicino all'orologio quando la finestra è chiusa",
+    "keepHelp": "Le notifiche e il collegamento continueranno a funzionare.",
+    "shortcut": "Scorciatoia per parlare con Bragnan",
+    "shortcutHelp": "Funziona da qualsiasi programma.",
+    "shortcutSystem": "Il tuo sistema decide i tasti: ti chiederà una volta, e potrai modificarli nelle sue impostazioni.",
+    "shortcutOff": "Nessuna",
+    "shortcutTaken": "Un altro programma utilizza già questi tasti. Scegline altri.",
+    "shortcutMissing": "Il tuo sistema non consente ai programmi di avere una scorciatoia. Le sue impostazioni possono assegnarne una a Bragnan.",
+    "version": "Versione {version}",
+    "newer": "La versione {version} di questa app è disponibile.",
+    "update": "Scopri come aggiornare"
+  },
+  "tray": {
+    "open": "Apri Bragnan",
+    "talk": "Parla con Bragnan",
+    "unread": "Notifiche non lette: {count}",
+    "settings": "Connessioni e opzioni…",
+    "quit": "Esci da Bragnan"
+  },
+  "notes": {
+    "stays": "Bragnan è ancora qui",
+    "staysBody": "Rimane vicino all'orologio. Per fermarlo, scegli \"Esci da Bragnan\" lì.",
+    "more": "Altre nuove notifiche: {count}",
+    "signedOut": "Questo computer è stato disconnesso",
+    "signedOutBody": "{host} ha chiuso la sessione di questo computer. Riconnettilo per continuare.",
+    "saved": "File salvato",
+    "notSaved": "Il file non è stato salvato"
+  },
+  "errors": {
+    "address": "Questo non è un indirizzo. Digita quello del tuo Bragnan, ad esempio bragnan.example.org.",
+    "insecure": "L'indirizzo deve iniziare con https://, altrimenti questo computer invierebbe le sue chiavi in chiaro.",
+    "unreachable": "Questo Bragnan non risponde. Controlla l'indirizzo e la tua connessione.",
+    "not_bragnan": "Questo indirizzo non risponde come un Bragnan.",
+    "impostor": "Questo server non ha potuto dimostrare di essere il tuo Bragnan. Non è stato inviato nulla.",
+    "code": "Questo codice non è accettato. Funziona una volta, per dieci minuti: premi di nuovo \"Continua nel mio browser\".",
+    "too_many": "Troppi tentativi. Attendi qualche minuto e riprova.",
+    "other_kind": "Questo codice è per un altro tipo di dispositivo. In My Bragnan, Dispositivi, scegli “Computer”.",
+    "browser": "Impossibile aprire il browser. Apri manualmente questo indirizzo:",
+    "signed_out": "Questo Bragnan ha chiuso la sessione di questo computer. Ricollegalo.",
+    "unknown": "Qualcosa è andato storto. Riprova."
+  }
+}

@@ -43,7 +43,7 @@ pub const JOB_KIND: &str = "notify.deliver";
 const VAPID_KEY: &str = "vapid";
 const KEY_PURPOSE: &str = "instance.key";
 /// A notification older than this when dispatched (e.g. the worker was down) does not interrupt.
-const STALE_AFTER: Duration = Duration::hours(12);
+pub(crate) const STALE_AFTER: Duration = Duration::hours(12);
 /// Do not repeat a notification of the same group on the same channel within this window.
 const GROUP_WINDOW: Duration = Duration::minutes(15);
 const MAX_PER_HOUR_EMAIL: i64 = 10;
@@ -263,12 +263,12 @@ const SETTINGS_SQL: &str = "COALESCE(s.email_enabled, false) AS email_enabled,
     COALESCE(s.chat_enabled, true) AS chat_enabled";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum Plan {
+pub(crate) enum Plan {
     Now(OffsetDateTime),
     Digest,
 }
 
-fn plan(
+pub(crate) fn plan(
     channel: Channel,
     s: &Settings,
     priority: Priority,

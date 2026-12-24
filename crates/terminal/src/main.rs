@@ -2,14 +2,11 @@
 
 mod api;
 mod ask;
-mod http;
-mod pair;
 mod places;
 mod proposals;
 mod run;
 mod settings;
 mod show;
-mod store;
 mod talk;
 mod things;
 
@@ -17,12 +14,21 @@ use std::path::PathBuf;
 use std::process::ExitCode;
 
 use anyhow::{Context as _, Result, bail};
+use bragnan_paired::http::{self, Client};
+use bragnan_paired::store::Store;
+use bragnan_paired::{Program, pair};
 use clap::{Args, Parser, Subcommand};
 
-use crate::http::Client;
 use crate::show::{Ink, clean};
-use crate::store::Store;
 use crate::things::Out;
+
+static TERMINAL: Program = Program {
+    agent: concat!("bragnan-terminal/", env!("CARGO_PKG_VERSION")),
+    kind: "cli",
+    other_kind: "this code is for another kind of device: choose “Terminal” when you create it",
+    pair_first: "run `bragnan pair`",
+    pair_again: "pair it again with `bragnan pair`",
+};
 
 /// Your Bragnan, in a terminal. Without a command, a conversation.
 #[derive(Parser)]
@@ -352,8 +358,23 @@ fn with(args: WithArgs) -> talk::With {
     }
 }
 
+/// `$BRAGNAN_TERMINAL_HOME`, else the usual folder for a program's settings.
+fn store() -> Result<Store> {
+    let folder = |name: &str| {
+        std::env::var_os(name)
+            .filter(|v| !v.is_empty())
+            .map(PathBuf::from)
+    };
+    let folder = folder("BRAGNAN_TERMINAL_HOME")
+        .or_else(|| folder("XDG_CONFIG_HOME").map(|d| d.join("bragnan")))
+        .or_else(|| folder("APPDATA").map(|d| d.join("Bragnan")))
+        .or_else(|| folder("HOME").map(|d| d.join(".config/bragnan")))
+        .context("no home folder: set BRAGNAN_TERMINAL_HOME")?;
+    Ok(Store::new(folder, &TERMINAL))
+}
+
 async fn run(cli: Cli) -> Result<u8> {
-    let store = Store::of_this_person()?;
+    let store = store()?;
     let out = Out {
         json: cli.json,
         ink: Ink::here(),
@@ -538,7 +559,7 @@ async fn pair_here(store: &Store, link: Option<&str>, name: Option<&str>, out: O
     };
     let read = pair::read_link(&said);
     let url = pair::address(read.as_ref().map_or(said.as_str(), |l| &l.url))?;
-    let http = http::plain_client()?;
+    let http = http::plain_client(&TERMINAL)?;
     let who = pair::inspect(&http, &url, read.as_ref().and_then(|l| l.fingerprint.as_deref())).await?;
     let code = match read {
         Some(link) => link.code,
@@ -557,7 +578,7 @@ async fn pair_here(store: &Store, link: Option<&str>, name: Option<&str>, out: O
         let here = here.as_deref().map(str::trim).filter(|h| !h.is_empty());
         here.map_or_else(|| "Terminal".to_owned(), |h| format!("Terminal, {h}"))
     });
-    let session = pair::redeem(&http, &url, &code, &device, &who).await?;
+    let session = pair::redeem(&http, &url, &code, None, &device, &who, &TERMINAL).await?;
     // The session it had is not left open behind.
     if let Ok(mut old) = Client::open(store.clone()) {
         old.call(reqwest::Method::POST, "/api/v1/auth/logout", None)

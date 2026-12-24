@@ -1,0 +1,20 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "home",
+  "description": "The app's own page, and nothing else: the window of an instance is in no capability (ADR-0143).",
+  "local": true,
+  "windows": ["home"],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "allow-look",
+    "allow-connect",
+    "allow-use-code",
+    "allow-accept",
+    "allow-cancel",
+    "allow-open",
+    "allow-forget",
+    "allow-set-option",
+    "allow-update"
+  ]
+}

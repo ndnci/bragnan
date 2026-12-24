@@ -187,17 +187,18 @@ flowchart LR
 
 安装程序会在 `compose.yml` 旁写入 `.env` 文件，其中包含随机生成的密钥和您提供的地址。其余配置均为可选，可后续添加：用于单点登录的 OpenID Connect、代码沙箱、语音功能、ClamAV、Telegram。每项设置均在 [`.env.example`](.env.example) 中有详细说明；密钥也可通过文件形式提供（`*_FILE`）。模型提供商、外发邮件、预算、存储、人员及权限，需由管理员在应用内进行设置。
 
-<!-- from 844b96714c27 -->
+<!-- from 5fc3ab3cda36 -->
 ## API 与命令行
 
-应用的所有功能都通过 `/api/v1` 下文档完善的 HTTP API 实现；每个实例都提供
-其 OpenAPI 文档，位于 `/api/openapi.json`。个人 API 令牌可让脚本以您的身份操作：
+应用的所有功能均通过 `/api/v1` 下文档化的 HTTP API 实现；每个实例都在 `/api/openapi.json` 提供其 OpenAPI 文档。个人 API 令牌让脚本能以您的身份执行操作：
 
 ```sh
 curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
 ```
 
-在您的计算机终端中，`bragnan` 与您的助手通信，将管道输出发送给助手，回答助手的问题，并访问您的文件、任务和设置：
+在您的电脑上，[一款适用于 Linux、Windows 和 macOS 的应用](docs/guide/desktop.md) 可将您的 Bragnan 打开在独立窗口中，附带其通知以及可从任何程序调用的快捷方式。
+
+在您电脑的终端中，`bragnan` 可与您的助手对话，将管道输入的内容发送给它，回答它的提问，并访问您的文件、任务与设置：
 
 ```sh
 journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
@@ -205,10 +206,7 @@ journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
 
 参见 [终端中的 Bragnan](docs/guide/terminal.md)。
 
-类型化的 TypeScript 客户端位于 [`packages/sdk`](packages/sdk)。API 容器中的 `bragnan` 命令是另一个，
-它涵盖了操作员所需的功能：`doctor`、迁移、设置链接、账户、
-后台作业、密钥轮换。参见 [API](docs/reference/api.md) 和
-[bragnan 命令](docs/operations/cli.md)。
+类型化的 TypeScript 客户端位于 [`packages/sdk`](packages/sdk)。API 容器内的 `bragnan` 命令则是另一套，涵盖了运维人员所需的功能：`doctor`、迁移、设置链接、账户、后台作业、密钥轮换。请参见 [API 文档](docs/reference/api.md) 与 [bragnan 命令说明](docs/operations/cli.md)。
 
 <!-- from a399e0c7781b -->
 ## 故障排除

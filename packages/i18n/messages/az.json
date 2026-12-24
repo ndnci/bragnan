@@ -4277,7 +4277,9 @@
     "kinds": {
       "mobile": "Telefon",
       "extension": "Brauzer genişləndirməsi",
-      "cli": "Terminal"
+      "cli": "Terminal",
+      "desktop": "Kompüter",
+      "web": "Brauzer"
     },
     "label": "Ad (istəyə bağlı)",
     "labelHelp": "Cihaz özünü adlandırana qədər cihazlarınızda göstərilir.",
@@ -4285,7 +4287,8 @@
     "steps": {
       "mobile": "Bragnan tətbiqində “Kodu skan et” seçin və bu QR kodu skan edin, sonra tətbiqin eyni nüsxə açarını göstərdiyini yoxlayın.",
       "extension": "Bragnan genişləndirməsində bu ünvanı və kodu daxil edin, sonra eyni nüsxə açarını göstərdiyini yoxlayın.",
-      "cli": "Kompüterinizdə bu əmri işə salın. Kod göndərilməzdən əvvəl bu serverin açarını yoxlayır."
+      "cli": "Kompüterinizdə bu əmri işə salın. Kod göndərilməzdən əvvəl bu serverin açarını yoxlayır.",
+      "desktop": "Brauzeriniz Bragnan-ı açmağa icazə verib-vermədiyini soruşur: qəbul edin və proqram özü qoşulur. Heç nə baş verməzsə, düyməni basın və ya bu kodu proqrama daxil edin."
     },
     "qrAlt": "Bu Bragnan ilə cihazı qoşmaq üçün QR kodu",
     "install": "Bragnan proqramı hələ o kompüterdə deyil? Təlimat Linux və macOS-da necə quraşdırılacağını izah edir.",
@@ -4300,7 +4303,20 @@
     "paired": "Cihaz qoşuldu. Aşağıdakı siyahıda görünür.",
     "cancel": "Ləğv et",
     "close": "Bağla",
-    "devices": "Daxil olmuş cihazlar"
+    "devices": "Daxil olmuş cihazlar",
+    "openApp": "Bragnan proqramını açın",
+    "connect": {
+      "title": "Bu kompüteri qoşun",
+      "asks": "“{name}” üzərindəki Bragnan proqramı hesabınıza qoşulmağı xahiş edir.",
+      "asksUnnamed": "Bu kompüterdəki Bragnan proqramı hesabınıza qoşulmağı xahiş edir.",
+      "account": "Hesab: {email}",
+      "gives": "O, Bragnan-ınızı öz pəncərəsində, sizin kimi daxil olaraq açacaq və bildirişlərinizi göstərəcək. İstənilən vaxt Mənim Bragnan, Cihazlar bölməsində onu ayıra bilərsiniz.",
+      "careful": "Yalnız bu kompüterdəki proqramda bunu yenicə tələb etmisinizsə davam edin. Bir səhifə və ya mesaj sizi bura yönləndiribsə, bu səhifəni bağlayın.",
+      "connect": "Bu kompüteri qoşun",
+      "done": "Bu kompüter qoşuldu. Səhifəni bağlayıb proqrama qayıda bilərsiniz.",
+      "invalid": "Bu ünvan tam deyil. Kompüterinizdə Bragnan proqramını açın, Bragnan ünvanınızı yazın və o, bu səhifəni özü yenidən açacaq."
+    },
+    "desktopHelp": "Linux, Windows və macOS üçün Bragnan tətbiqi Bragnanınızı öz pəncərəsində, bildirişlər və qısayol ilə açır. Onu quraşdırın, sonra Bragnanınızın ünvanını daxil edin: bu kifayətdir. Artıq quraşdırılıb? Bir kod onu buradan birləşdirir."
   },
   "people": {
     "forMe": "Sizin üçün dəvətlər",

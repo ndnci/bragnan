@@ -1,0 +1,69 @@
+{
+  "home": {
+    "title": "Dein Bragnan auf diesem Computer",
+    "intro": "Gib die Adresse deines Bragnan ein. Dein Browser öffnet sich darauf, wo du bestätigst, dass dieser Computer eine Verbindung herstellen darf.",
+    "address": "Adresse deines Bragnan",
+    "addressHelp": "Die Adresse, die du in deinen Browser eingibst, z. B. bragnan.example.org.",
+    "connect": "Im Browser fortfahren",
+    "waiting": "Dein Browser ist auf {host} geöffnet. Drücke dort „Diesen Computer verbinden“, und dieses Fenster schließt sich von selbst.",
+    "again": "Browser erneut öffnen",
+    "code": "Oder gib den Code ein, den die Seite anzeigt",
+    "useCode": "Diesen Code verwenden",
+    "cancel": "Abbrechen",
+    "offered": "Ein Link fordert auf, diesen Computer mit {host} zu verbinden.",
+    "offeredCareful": "Nur akzeptieren, wenn du diesen Link selbst erstellt hast, in Mein Bragnan, Geräte. Überprüfe, dass beide denselben Schlüssel anzeigen:",
+    "accept": "Mit {host} verbinden",
+    "yours": "Verbunden",
+    "open": "Öffnen",
+    "disconnect": "Trennen",
+    "disconnectSure": "Diesen Computer von {host} trennen? Auf deinem Bragnan wird nichts gelöscht. Du kannst jederzeit erneut eine Verbindung herstellen.",
+    "another": "Ein weiteres Bragnan verbinden"
+  },
+  "options": {
+    "title": "Auf diesem Computer",
+    "notifications": "Benachrichtigungen anzeigen",
+    "notificationsHelp": "Dieselben wie auf deinem Telefon, wie in Mein Bragnan, Benachrichtigungen ausgewählt.",
+    "autostart": "Mit dem Computer starten",
+    "autostartHelp": "Ohne Fenster, nur das Symbol neben der Uhr.",
+    "keep": "Bei Schließen des Fensters in der Taskleiste bleiben",
+    "keepHelp": "Benachrichtigungen und die Verknüpfung funktionieren weiter.",
+    "shortcut": "Tastenkombination für Bragnan",
+    "shortcutHelp": "Funktioniert aus jedem Programm.",
+    "shortcutSystem": "Dein System bestimmt die Tasten: du wirst einmal gefragt und kannst sie in den Systemeinstellungen ändern.",
+    "shortcutOff": "Keine",
+    "shortcutTaken": "Ein anderes Programm verwendet diese Tasten bereits. Wähle andere.",
+    "shortcutMissing": "Dein System erlaubt keine Tastenkombinationen für Programme. In den eigenen Einstellungen kann eine für Bragnan vergeben werden.",
+    "version": "Version {version}",
+    "newer": "Version {version} dieser App ist verfügbar.",
+    "update": "Sieh, wie man aktualisiert"
+  },
+  "tray": {
+    "open": "Bragnan öffnen",
+    "talk": "Mit Bragnan sprechen",
+    "unread": "Ungelesene Benachrichtigungen: {count}",
+    "settings": "Verbindungen und Optionen…",
+    "quit": "Bragnan beenden"
+  },
+  "notes": {
+    "stays": "Bragnan ist noch da",
+    "staysBody": "Es bleibt in der Taskleiste. Um es zu beenden, wähle dort „Bragnan beenden“.",
+    "more": "Weitere neue Benachrichtigungen: {count}",
+    "signedOut": "Dieser Computer wurde getrennt",
+    "signedOutBody": "{host} hat die Sitzung dieses Computers beendet. Verbinde ihn erneut, um fortzufahren.",
+    "saved": "Datei gespeichert",
+    "notSaved": "Die Datei konnte nicht gespeichert werden"
+  },
+  "errors": {
+    "address": "Dies ist keine Adresse. Gib die Adresse deines Bragnan ein, z. B. bragnan.example.org.",
+    "insecure": "Die Adresse muss mit https:// beginnen, sonst würde dieser Computer seine Schlüssel im Klartext senden.",
+    "unreachable": "Dieses Bragnan antwortet nicht. Überprüfe die Adresse und deine Verbindung.",
+    "not_bragnan": "Diese Adresse antwortet nicht als Bragnan.",
+    "impostor": "Dieser Server konnte nicht nachweisen, dass es dein Bragnan ist. Es wurde nichts an ihn gesendet.",
+    "code": "Dieser Code wird nicht akzeptiert. Er gilt einmalig für zehn Minuten: Drücke erneut „Im Browser fortfahren“.",
+    "too_many": "Zu viele Versuche. Warte ein paar Minuten und versuche es dann erneut.",
+    "other_kind": "Dieser Code ist für eine andere Art von Gerät. Wähle in My Bragnan unter Geräte „Computer“ aus.",
+    "browser": "Dein Browser konnte nicht geöffnet werden. Öffne diese Adresse selbst:",
+    "signed_out": "Dieses Bragnan hat die Sitzung dieses Computers beendet. Verbinde den Computer erneut.",
+    "unknown": "Etwas ist schiefgelaufen. Versuche es erneut."
+  }
+}

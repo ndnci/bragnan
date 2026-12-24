@@ -4277,7 +4277,9 @@
     "kinds": {
       "mobile": "Puhelin",
       "extension": "Selainlaajennus",
-      "cli": "Pääte"
+      "cli": "Pääte",
+      "desktop": "Tietokone",
+      "web": "Selain"
     },
     "label": "Nimi (valinnainen)",
     "labelHelp": "Näkyy laitteissasi, kunnes laite nimeää itsensä.",
@@ -4285,7 +4287,8 @@
     "steps": {
       "mobile": "Valitse Bragnan-sovelluksessa \"Skannaa koodi\" ja skannaa tämä QR-koodi, tarkista sitten, että sovellus näyttää saman instanssiaavaimen.",
       "extension": "Syötä Bragnan-laajennukseen tämä osoite ja koodi, tarkista sitten, että se näyttää saman instanssiaavaimen.",
-      "cli": "Suorita tämä komento tietokoneellasi. Se tarkistaa tämän palvelimen avaimen ennen koodin lähettämistä."
+      "cli": "Suorita tämä komento tietokoneellasi. Se tarkistaa tämän palvelimen avaimen ennen koodin lähettämistä.",
+      "desktop": "Selaimesi kysyy, saako se avata Bragnanin: hyväksy, niin sovellus yhdistyy itsestään. Jos mitään ei tapahdu, paina painiketta tai kirjoita tämä koodi sovellukseen."
     },
     "qrAlt": "QR-koodi laitteen yhdistämiseksi tähän Bragnaniin",
     "install": "bragnan-ohjelmaa ei ole vielä sillä tietokoneella? Oppaassa kerrotaan, miten se asennetaan Linuxissa ja macOS:ssä.",
@@ -4300,7 +4303,20 @@
     "paired": "Laite on yhdistetty. Se näkyy alla olevassa luettelossa.",
     "cancel": "Peruuta",
     "close": "Sulje",
-    "devices": "Kirjautuneet laitteet"
+    "devices": "Kirjautuneet laitteet",
+    "openApp": "Avaa Bragnan-sovellus",
+    "connect": {
+      "title": "Yhdistä tämä tietokone",
+      "asks": "Bragnan-sovellus kohteessa “{name}” pyytää yhdistämistä tiliisi.",
+      "asksUnnamed": "Bragnan-sovellus tällä tietokoneella pyytää yhdistämistä tiliisi.",
+      "account": "Tili: {email}",
+      "gives": "Se avaa Bragnanisi omassa ikkunassaan, kirjautuneena sinuna, ja näyttää ilmoituksesi. Voit katkaista yhteyden milloin tahansa kohdassa Oma Bragnan, Laitteet.",
+      "careful": "Jatka vain, jos olet juuri pyytänyt tätä tämän tietokoneen sovelluksessa. Jos sivu tai viesti ohjasi sinut tänne, sulje tämä sivu.",
+      "connect": "Yhdistä tämä tietokone",
+      "done": "Tämä tietokone on yhdistetty. Voit sulkea tämän sivun ja palata sovellukseen.",
+      "invalid": "Tämä osoite ei ole täydellinen. Avaa Bragnan-sovellus tietokoneellasi, kirjoita Bragnanisi osoite, niin se avaa tämän sivun uudelleen itsestään."
+    },
+    "desktopHelp": "Bragnan-sovellus Linuxille, Windowsille ja macOS:lle avaa Bragnanisi omassa ikkunassaan, ilmoituksilla ja pikakuvakkeella. Asenna se, kirjoita sitten Bragnanisi osoite siihen: se riittää. Jo asennettu? Koodi yhdistää sen täältä."
   },
   "people": {
     "forMe": "Kutsut sinulle",
