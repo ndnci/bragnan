@@ -283,7 +283,7 @@ function Duplicates() {
       <ul className="m-0 flex list-none flex-col gap-2 p-0">
         {dups.data.map((d) => (
           <li key={`${d.a}-${d.b}`} className="flex flex-wrap items-center gap-2 text-sm">
-            <span className="min-w-0 flex-1">
+            <span className="words">
               {d.a_name} ↔ {d.b_name}
             </span>
             <Button

@@ -98,6 +98,7 @@
     "README.*.md",
     "apps/extension/public/_locales/!(en)/**",
     "crates/evals/src/corpus.rs",
+    "crates/agent/src/toolset/*.rs",
     "crates/providers/src/media/models.json",
     "crates/local-models/catalog.json",
     "crates/notify/messages/!(en).json",

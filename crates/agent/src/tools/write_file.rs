@@ -215,12 +215,14 @@ impl Tool for WriteFile {
                     format!("Changed “{}” in Files.", f.name),
                 )
             } else {
+                let folder = crate::habits::file_made(&ctx.db, ctx.scope, &f).await;
                 (
                     format!(
-                        "Saved “{}” in Files ({}), file id {}.",
+                        "Saved “{}” in Files ({}), file id {}.{}",
                         f.name,
                         size_text(f.size),
-                        f.id
+                        f.id,
+                        crate::habits::filed(folder.as_deref())
                     ),
                     format!("Wrote “{}” in Files.", f.name),
                 )

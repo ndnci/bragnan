@@ -36,7 +36,7 @@ export function RenameCard({
         }}
       >
         <TextInput
-          className="min-w-0 flex-1"
+          className="words"
           maxLength={120}
           aria-label={t("form.name")}
           value={name}

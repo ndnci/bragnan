@@ -25,6 +25,8 @@
     "nothingChanged": "尚未有任何更改。",
     "noMatch": "没有匹配项。",
     "searchList": "搜索此列表",
+    "showMore": "显示更多",
+    "showLess": "显示更少",
     "useTyped": "使用“{text}”",
     "regionHelp": "Amazon S3 的区域。若使用其他服务，请输入其提供的区域。",
     "currencies": {
@@ -891,7 +893,7 @@
           "server": "此处模型不需要占用内存。提供商可能会对其计算收费。"
         },
         "off": {
-          "found": "仅取决于书面的词语：用其他语言记忆或用其他词语表达的内容会被遗漏。助手也通过词语选择技能，这在非英语环境中效果较差。",
+          "found": "仅取决于书面的词语：用其他语言记忆或用其他词语表达的内容会被遗漏。助手也通过词语选择工具，使用英语和您的语言：如果请求只是暗示了某个工具，可能会被漏掉。",
           "texts": "在此服务器上读取，不会发送给任何人。",
           "server": "没有模型驻留在内存中：{name} 将占用 {memory}。"
         }
@@ -2288,15 +2290,56 @@
       "help": "您将请求移至其他话题，或在 Bragnan 建议其他话题时将其留在原处：下次类似的请求会归入正确的话题。",
       "filingOff": "目前这不会改变任何内容：您已选择从不自动移动请求。"
     },
+    "files": {
+      "label": "它生成的文件",
+      "help": "您将 Bragnan 生成的一个文件放入另一个文件夹：当您对另一个类似的文件也这样做时，Bragnan 会自行把后续文件放到那里，并告诉您。"
+    },
+    "tasks": {
+      "label": "它创建的任务",
+      "help": "您修改了 Bragnan 创建的任务的列表、标签或优先级：当您对另一个类似的任务也这样做时，后续任务将按此方式创建。"
+    },
+    "drafts": {
+      "label": "它撰写的邮件草稿",
+      "help": "您在发送前重写了草稿：Bragnan 将其与您发送的邮件进行比较，并在撰写下一封前读取差异。它会用几天时间寻找那封邮件，之后不再寻找。"
+    },
+    "approvals": {
+      "label": "我始终批准的操作",
+      "help": "您每次都批准相同的操作：Bragnan 会建议不再询问。它绝不会自行停止询问。"
+    },
+    "notifications": {
+      "label": "我从不打开的消息",
+      "help": "您未打开就删除了同类消息：Bragnan 会建议停止向您的设备、邮箱和聊天发送这些消息。它们会保留在应用内，在您同意前一切不变。"
+    },
+    "proposals": {
+      "title": "Bragnan 可以为您省去这些",
+      "approval": "{count, plural, other {您最近在 {count} 个请求中批准了“{name}”，且从未拒绝。是否允许它不再询问？}}",
+      "allow": "从现在起允许",
+      "ask": "继续询问我",
+      "allowed": "Bragnan 将不再询问。如需撤销：{place}。",
+      "notification": "{count, plural, other {您连续删除了 {count} 条未打开的“{name}”消息。是否不再向应用之外发送？}}",
+      "stop": "停止发送",
+      "send": "继续发送",
+      "stopped": "这些消息现在仅保留在应用内。如需撤销：{place}。"
+    },
     "learned": {
       "title": "Bragnan 已学到的内容",
-      "none": "暂无内容。当您将请求移至其他话题时，您将在此处看到它。",
+      "none": "暂无内容。当您纠正上述某项内容时，会在此显示。",
       "goes": "归入“{title}”",
       "not": "不归入“{title}”",
       "notNew": "不单独成为话题",
+      "top": "放在“文件”的最上层",
+      "list": "列表：“{title}”",
+      "noList": "无列表",
+      "labels": "标签：{names}",
+      "noLabels": "无标签",
+      "priority": "优先级：{name}",
+      "draft": "发送前已重写",
+      "both": "比较两段文本",
+      "written": "Bragnan 撰写的内容",
+      "sent": "您发送的内容",
       "forget": "忘记此纠正",
       "forgetAll": "忘记所有内容",
-      "forgetAllConfirm": "{count, plural, one {Bragnan 将忘记此纠正。您的请求将保留在其话题下。} other {Bragnan 将忘记这 {count} 条纠正。您的请求将保留在其话题下。}}",
+      "forgetAllConfirm": "{count, plural, other {Bragnan 将忘记这 {count} 项纠正。您纠正过的内容保持不变。}}",
       "more": "显示全部（{count}）"
     }
   },
@@ -10533,6 +10576,7 @@
       "files_purge": "清空回收站",
       "files_scan": "文件病毒检查",
       "github_push_drafts": "在 GitHub 上准备回答",
+      "habits_draft": "比较邮件草稿与已发送内容",
       "installs_count": "安装统计",
       "learning_reflect": "从请求中学习",
       "learning_review": "选择要审查的内容",

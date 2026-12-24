@@ -258,7 +258,9 @@ pub async fn update_task(
     let fields = req.fields()?;
     let scope = ctx.scope();
     let mut tx = state.db.scoped(scope).await?;
+    let before = tasks::get(&mut tx, id).await?;
     let task = tasks::update(&mut tx, Actor::user(scope.user_id), id, fields).await?;
+    bragnan_agent::habits::task_changed(&mut tx, scope, &before, &task).await?;
     commit(tx).await?;
     Ok(Json(task))
 }
@@ -645,6 +647,10 @@ pub async fn mark_read(
         return Err(Error::field("ids", "too_many").into());
     }
     let mut tx = state.db.scoped(ctx.scope()).await?;
+    // One at a time is opening it; several at once is putting the list in order.
+    if let Some([one]) = req.ids.as_deref() {
+        bragnan_agent::habits::message_seen(&mut tx, ctx.scope(), *one, true).await?;
+    }
     let updated = notify::mark_read(&mut tx, req.ids.as_deref()).await?;
     commit(tx).await?;
     Ok(Json(MarkedRead { updated }))
@@ -658,6 +664,7 @@ pub async fn delete_notification(
     Path(id): Path<Uuid>,
 ) -> ApiResult<StatusCode> {
     let mut tx = state.db.scoped(ctx.scope()).await?;
+    bragnan_agent::habits::message_seen(&mut tx, ctx.scope(), id, false).await?;
     notify::delete(&mut tx, id).await?;
     commit(tx).await?;
     Ok(StatusCode::NO_CONTENT)

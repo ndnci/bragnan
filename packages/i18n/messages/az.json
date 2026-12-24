@@ -25,6 +25,8 @@
     "nothingChanged": "Hələ heç nə dəyişməyib.",
     "noMatch": "Heç nə uyğun gəlmir.",
     "searchList": "Bu siyahını axtar",
+    "showMore": "Daha çox göstər",
+    "showLess": "Daha az göstər",
     "useTyped": "“{text}” istifadə et",
     "regionHelp": "Amazon S3 regionları. Başqa xidmətdə onun sizə verdiyi regionu yazın.",
     "currencies": {
@@ -891,7 +893,7 @@
           "server": "Burada model üçün yaddaş tələb olunmur. Təchizatçı hesabladığı işə görə ödəniş tələb edə bilər."
         },
         "off": {
-          "found": "Yalnız yazılan sözlər: başqa dildəki xatirə və ya fərqli sözlərlə ifadə edilən qaçırılır. Köməkçi də alətlərini sözlərə görə seçir, bu da ingilis dilindən kənarda daha az işləyir.",
+          "found": "Yalnız yazılan sözlər: başqa dildəki xatirə və ya fərqli sözlərlə ifadə edilən qaçırılır. Köməkçi də alətlərini sözlərə görə seçir, ingilis dilində və sizin dilinizdə: sorğunun yalnız işarə etdiyi aləti gözdən qaçıra bilər.",
           "texts": "Bu serverdə oxunur və heç kimə göndərilmir.",
           "server": "Heç bir model yaddaşda qalmır: {name} {memory} tələb edərdi."
         }
@@ -2288,15 +2290,56 @@
       "help": "Bir sorğunu başqa mövzuya köçürürsünüz və ya Bragnan başqa bir mövzu təklif etdikdə onu olduğu yerdə buraxırsınız: növbəti dəfə oxşar sorğu düzgün mövzuya gedir.",
       "filingOff": "Hələlik bu heç nəyi dəyişmir: sorğuların heç vaxt özbaşına köçürülməməsini seçdiniz."
     },
+    "files": {
+      "label": "Yaratdığı fayllar",
+      "help": "Bragnanın yaratdığı bir faylı başqa qovluğa qoyursunuz: buna bənzər başqa bir faylla da eyni şeyi etdikdə, Bragnan növbətiləri özü ora qoyur və bunu sizə deyir."
+    },
+    "tasks": {
+      "label": "Yaratdığı tapşırıqlar",
+      "help": "Bragnanın yaratdığı bir tapşırığın siyahısını, etiketlərini və ya prioritetini dəyişirsiniz: buna bənzər başqa bir tapşırıqla da eyni şeyi etdikdə, növbəti tapşırıqlar həmin qaydada yaradılır."
+    },
+    "drafts": {
+      "label": "Yazdığı e-poçt qaralamaları",
+      "help": "Göndərməzdən əvvəl qaralamanı yenidən yazırsınız: Bragnan onu göndərdiyiniz e-poçtla müqayisə edir və növbəti qaralamanı yazmazdan əvvəl fərqi oxuyur. Bir neçə gün həmin e-poçtu axtarır, sonra əl çəkir."
+    },
+    "approvals": {
+      "label": "Həmişə təsdiqlədiklərim",
+      "help": "Hər dəfə eyni hərəkəti təsdiqləyirsiniz: Bragnan soruşmağı dayandırmağı təklif edir. Özbaşına soruşmağı heç vaxt dayandırmır."
+    },
+    "notifications": {
+      "label": "Heç açmadığım mesajlar",
+      "help": "Eyni növ mesajları açmadan silirsiniz: Bragnan onları cihazlarınıza, e-poçtunuza və söhbətlərinizə göndərməyi dayandırmağı təklif edir. Onlar tətbiqdə qalır və siz razılaşana qədər heç nə dəyişmir."
+    },
+    "proposals": {
+      "title": "Bragnan sizi bu zəhmətdən qurtara bilər",
+      "approval": "{count, plural, one {Son vaxtlar “{name}” əməliyyatını {count} sorğuda təsdiqlədiniz və heç vaxt rədd etmədiniz. Sizdən soruşulmadan icazə verilsin?} other {Son vaxtlar “{name}” əməliyyatını {count} sorğuda təsdiqlədiniz və heç vaxt rədd etmədiniz. Sizdən soruşulmadan icazə verilsin?}}",
+      "allow": "Bundan sonra icazə ver",
+      "ask": "Məndən soruşmağa davam et",
+      "allowed": "Bragnan artıq bunu soruşmayacaq. Geri qaytarmaq üçün: {place}.",
+      "notification": "{count, plural, one {Açmadan {count} “{name}” mesajını silmisiniz. Onları tətbiqdən kənara göndərmək dayandırılsın?} other {Açmadan ard-arda {count} “{name}” mesajını silmisiniz. Onları tətbiqdən kənara göndərmək dayandırılsın?}}",
+      "stop": "Göndərməyi dayandır",
+      "send": "Göndərməyə davam et",
+      "stopped": "Bu mesajlar indi tətbiqdə qalır. Geri qaytarmaq üçün: {place}."
+    },
     "learned": {
       "title": "Bragnan nə öyrənib",
-      "none": "Hələ heç nə yoxdur. Bir sorğunu başqa mövzuya köçürdükdə, onu burada görəcəksiniz.",
+      "none": "Hələ heç nə yoxdur. Yuxarıda sadalanan bir şeyi düzəltdikdə, onu burada görəcəksiniz.",
       "goes": "“{title}” mövzusuna gedir",
       "not": "“{title}” mövzusuna getmir",
       "notNew": "ayrıca mövzuya getmir",
+      "top": "Fayllar bölməsinin ən üst səviyyəsinə gedir",
+      "list": "Siyahı: “{title}”",
+      "noList": "Siyahısız",
+      "labels": "Etiketlər: {names}",
+      "noLabels": "Etiketsiz",
+      "priority": "Prioritet: {name}",
+      "draft": "Göndərilməzdən əvvəl yenidən yazıldı",
+      "both": "İki mətni müqayisə et",
+      "written": "Bragnanın yazdığı",
+      "sent": "Sizin göndərdiyiniz",
       "forget": "Bu düzəlişi unut",
       "forgetAll": "Hər şeyi unut",
-      "forgetAllConfirm": "{count, plural, one {Bragnan bu düzəlişi unudur. Sorğunuz mövzusu altında qalır.} other {Bragnan bu {count} düzəlişi unudur. Sorğularınız mövzuları altında qalır.}}",
+      "forgetAllConfirm": "{count, plural, one {Bragnan bu düzəlişi unudur. Düzəltdiyiniz şey olduğu kimi qalır.} other {Bragnan bu {count} düzəlişi unudur. Düzəltdiyiniz şey olduğu kimi qalır.}}",
       "more": "Hamısını göstər ({count})"
     }
   },
@@ -10533,6 +10576,7 @@
       "files_purge": "Zibil qutusunun boşaldılması",
       "files_scan": "Faylın virus yoxlaması",
       "github_push_drafts": "GitHub-da cavabların hazırlanması",
+      "habits_draft": "E-poçt qaralamasını göndərilənlə müqayisə etmək",
       "installs_count": "Quraşdırmaların sayı",
       "learning_reflect": "Sorğudan öyrənmə",
       "learning_review": "Nəyi nəzərdən keçirəcəyini seçmə",

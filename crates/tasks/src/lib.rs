@@ -160,7 +160,7 @@ pub async fn personal_workspace(tx: &mut Tx) -> Result<Uuid, Error> {
     .ok_or_else(|| Error::new(ErrorKind::Internal, "The personal workspace is missing."))
 }
 
-async fn workspace_or_personal(tx: &mut Tx, ws: Option<Uuid>) -> Result<Uuid, Error> {
+pub async fn workspace_or_personal(tx: &mut Tx, ws: Option<Uuid>) -> Result<Uuid, Error> {
     match ws {
         Some(w) => {
             let member: bool = sqlx::query_scalar("SELECT $1 = ANY (app_workspaces())")

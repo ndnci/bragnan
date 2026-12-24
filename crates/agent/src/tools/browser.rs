@@ -621,7 +621,9 @@ impl Shared {
         )
         .await;
         staged.discard().await;
-        stored.map_err(|e| ToolError::Failed(e.message))
+        let file = stored.map_err(|e| ToolError::Failed(e.message))?;
+        crate::habits::file_made(&ctx.db, ctx.scope, &file).await;
+        Ok(file)
     }
 
     /// When the person records their browser steps (BR-003), keeps a picture of the page after

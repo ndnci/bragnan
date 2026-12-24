@@ -62,13 +62,18 @@ export function useFollowEnd(writing: boolean) {
   const [body, setBody] = useState<HTMLElement | null>(null);
   const [ends, setEnds] = useState<Ends>({ above: false, below: false });
   const isWriting = useRef(false);
+  /** What is above it may need less room once it is over: looked at once more. */
+  const settled = useRef(() => {});
   useEffect(() => {
     if (writing) {
       isWriting.current = true;
       return;
     }
     // Its last form, and the steps that join it, still move the end.
-    const over = setTimeout(() => (isWriting.current = false), SETTLING);
+    const over = setTimeout(() => {
+      if (isWriting.current) settled.current();
+      isWriting.current = false;
+    }, SETTLING);
     return () => clearTimeout(over);
   }, [writing]);
   const box = useRef<HTMLElement | null>(null);
@@ -99,8 +104,26 @@ export function useFollowEnd(writing: boolean) {
       last = found.scrollTop;
       look();
     };
-    const pointed = () => matchMedia("(hover: hover)").matches && body.matches(":hover");
+    // A mouse that rests where the text appeared points at nothing yet: it has to move there.
+    let moved = false;
+    const onMove = (e: PointerEvent) => {
+      if (e.movementX || e.movementY) moved = true;
+    };
+    const pointed = () => moved && matchMedia("(hover: hover)").matches && body.matches(":hover");
+    // The page around it: once there is not enough room for both, what is written takes all of it at once
+    // (`data-filled`, globals.css) instead of pushing what is above out line by line.
+    const fill = () => {
+      if (found === body || !found.clientHeight) return;
+      found.style.setProperty("--filled", `${found.clientHeight}px`);
+      if (found.scrollHeight > found.clientHeight + 1) found.setAttribute("data-filled", "");
+    };
+    settled.current = () => {
+      found.removeAttribute("data-filled");
+      fill();
+      onGrowth();
+    };
     const onGrowth = () => {
+      if (isWriting.current || found.hasAttribute("data-filled")) fill();
       if (isWriting.current && following.current && !pointed() && !selected(body)) {
         found.scrollTop = found.scrollHeight;
         last = found.scrollTop;
@@ -120,13 +143,21 @@ export function useFollowEnd(writing: boolean) {
     found.addEventListener("scroll", onScroll, { passive: true });
     const gestures = ["wheel", "touchmove", "pointerdown", "keydown"] as const;
     for (const kind of gestures) found.addEventListener(kind, onGesture, { passive: true });
-    body.addEventListener("pointerleave", onGrowth);
+    const onLeave = () => {
+      moved = false;
+      onGrowth();
+    };
+    body.addEventListener("pointermove", onMove, { passive: true });
+    body.addEventListener("pointerleave", onLeave);
     return () => {
       growth.disconnect();
       parts.disconnect();
       found.removeEventListener("scroll", onScroll);
       for (const kind of gestures) found.removeEventListener(kind, onGesture);
-      body.removeEventListener("pointerleave", onGrowth);
+      body.removeEventListener("pointermove", onMove);
+      body.removeEventListener("pointerleave", onLeave);
+      found.removeAttribute("data-filled");
+      settled.current = () => {};
       box.current = null;
     };
   }, [body]);

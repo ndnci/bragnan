@@ -89,7 +89,7 @@ function Row({
   const disabled = !!a.disabled_at;
   return (
     <li className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2">
-      <div className="min-w-0 flex-1">
+      <div className="words">
         <p className="m-0 truncate text-sm font-medium">
           {a.display_name}
           {self && <span className="text-muted"> · {t("you")}</span>}

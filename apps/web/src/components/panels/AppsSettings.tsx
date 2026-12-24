@@ -54,7 +54,7 @@ function InstallPolicyCard() {
           />
           {p.members_install && (
             <div className="flex flex-wrap items-center gap-3">
-              <span className="min-w-0 flex-1 text-sm">
+              <span className="words text-sm">
                 {t("used", { used: p.member_apps, limit: p.member_limit })}
               </span>
               <Button variant="default" size="compact-sm" onClick={() => setEditing(true)}>

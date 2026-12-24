@@ -28,7 +28,26 @@ say which button creates a topic and which one lists those there are.
 - **Private requests teach nothing**: they have no topic, and cannot be moved.
 - Merging two topics removes what drew a line between them; the rest follows.
 
+### Files, tasks, drafts, approvals and messages
+- **`habits` keeps the other corrections**: the folder a person chose for a file the assistant made, the list, labels and priority they
+  gave a task it created, and what they made of an email draft before sending it. Only what the assistant did itself, in the days that
+  follow, counts: a later change says what happened since. Deleting the file, the task or the request deletes this too.
+- **The same rule in code, without a model**: the latest two that are about something close and agree are a habit. Close means half of
+  the words of the names in common, in the person's language and without the numbers. Pictures, videos and sounds also go by what they
+  are, and then it takes three.
+- **A habit fills what nobody asked for.** A new file goes to that folder, unless a rule of the person's own (S-005) had something to
+  say; a task gets that list when the request named none, and the assistant is told when it chose the list they always leave. The
+  answer says so.
+- **A draft is compared with the email that was sent**: a job looks for it among the sent emails three times in a week, then forgets it.
+  The first draft of a request then waits for one more turn, in which the model reads the last two pairs, as data.
+- **Approvals and messages are only proposed.** A tool approved in five requests over two days without a refusal, or five messages of a
+  kind removed in a row without being opened: Bragnan asks once whether to stop. The answer is a click of the person, on the screen of
+  the setting or above the messages; the assistant cannot give it. A no is for good. What is critical, what asks because of outside
+  content, and what waits for an answer are never proposed.
+
 ## Alternatives considered
+- **Applying the last two as well**: fewer clicks, but the assistant would widen its own rights from what it saw.
+- **Telling the model all of it in every request**: tokens each time, for something that code decides better.
 - **A rule written by a model from the corrections** ("questions about Felix go to…"): readable, but one more thing that can be wrong,
   that costs a call, and that nobody asked to write.
 - **Moving the thresholds of the person's router**: it changes every request to repair a few, and cannot be explained.
@@ -36,4 +55,4 @@ say which button creates a topic and which one lists those there are.
 
 ## Consequences
 - The question to the light model grows by a few dozen tokens, only when a close correction exists.
-- Other corrections can teach the same way, each with its table, its choice under the switch and its lines in the list.
+- Something else to learn from needs its choice under the switch, its lines in the list, and a kind in `habits`.

@@ -108,7 +108,7 @@ export function ItemDetail({
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0 flex-1">
+        <div className="words">
           <h3 className="m-0 break-words text-[15px] font-semibold">{item.name}</h3>
           <p className="m-0 mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
             <span>{t(`kinds.${item.managed ? "managed" : item.kind}`)}</span>

@@ -25,6 +25,8 @@
     "nothingChanged": "Ingenting er endret ennå.",
     "noMatch": "Ingenting samsvarer.",
     "searchList": "Søk i denne listen",
+    "showMore": "Vis mer",
+    "showLess": "Vis mindre",
     "useTyped": "Bruk “{text}”",
     "regionHelp": "Regionene til Amazon S3. Med en annen tjeneste skriver du inn den den gir deg.",
     "currencies": {
@@ -891,7 +893,7 @@
           "server": "Ingen modell trenger minne her. Leverandøren kan kreve betaling for det den beregner."
         },
         "off": {
-          "found": "Bare ordene som er skrevet: et minne på et annet språk, eller sagt med andre ord, blir oversett. Assistenten velger også verktøyene sine etter ord, noe som fungerer dårligere utenfor engelsk.",
+          "found": "Bare ordene som er skrevet: et minne på et annet språk, eller sagt med andre ord, blir oversett. Assistenten velger også verktøyene sine etter ord, på engelsk og på språket ditt: den kan overse et som en forespørsel bare antyder.",
           "texts": "Leses på denne serveren, og sendes til ingen.",
           "server": "Ingen modell forblir i minnet: {name} ville ta {memory}."
         }
@@ -2288,15 +2290,56 @@
       "help": "Du flytter en forespørsel til et annet emne, eller lar den være der den er når Bragnan foreslår et annet: neste gang går en lignende forespørsel til riktig emne.",
       "filingOff": "Foreløpig endrer dette ingenting: du har valgt at forespørsler aldri flyttes av seg selv."
     },
+    "files": {
+      "label": "Filene den lager",
+      "help": "Du legger en fil som Bragnan laget i en annen mappe: når du gjør det samme med en annen lignende fil, legger Bragnan de neste der selv, og sier ifra."
+    },
+    "tasks": {
+      "label": "Oppgavene den lager",
+      "help": "Du endrer listen, merkelappene eller prioriteten til en oppgave som Bragnan opprettet: når du gjør det samme med en annen lignende oppgave, blir de neste opprettet på den måten."
+    },
+    "drafts": {
+      "label": "E-postutkastene den skriver",
+      "help": "Du omskriver et utkast før du sender det: Bragnan sammenligner det med e-posten du sendte, og leser forskjellen før den skriver det neste. Den leter etter den e-posten i noen dager, og gir så opp."
+    },
+    "approvals": {
+      "label": "Det jeg alltid godkjenner",
+      "help": "Du godkjenner den samme handlingen hver gang: Bragnan foreslår å slutte å spørre. Den stopper aldri av seg selv."
+    },
+    "notifications": {
+      "label": "Meldingene jeg aldri åpner",
+      "help": "Du fjerner meldinger av samme type uten å åpne dem: Bragnan foreslår at de ikke lenger sendes til enhetene dine, via e-post og i chattene dine. De blir værende i appen, og ingenting endres før du sier ja."
+    },
+    "proposals": {
+      "title": "Bragnan kan spare deg for dette",
+      "approval": "{count, plural, one {Du godkjente “{name}” i {count} forespørsel i det siste, og avslo den aldri. Tillate det uten å spørre deg?} other {Du godkjente “{name}” i {count} forespørsler i det siste, og avslo den aldri. Tillate det uten å spørre deg?}}",
+      "allow": "Tillat fra nå av",
+      "ask": "Fortsett å spørre meg",
+      "allowed": "Bragnan spør ikke om det lenger. For å angre: {place}.",
+      "notification": "{count, plural, one {Du fjernet {count} melding “{name}” uten å åpne den. Slutte å sende dem utenfor appen?} other {Du fjernet {count} meldinger “{name}” på rad uten å åpne dem. Slutte å sende dem utenfor appen?}}",
+      "stop": "Slutt å sende dem",
+      "send": "Fortsett å sende dem",
+      "stopped": "Disse meldingene blir nå værende i appen. For å angre: {place}."
+    },
     "learned": {
       "title": "Hva Bragnan har lært",
-      "none": "Ingenting ennå. Når du flytter en forespørsel til et annet emne, vil du se det her.",
+      "none": "Ingenting ennå. Når du retter noe som er oppført ovenfor, vil du se det her.",
       "goes": "Går til «{title}»",
       "not": "ikke til «{title}»",
       "notNew": "ikke til et eget emne",
+      "top": "Går til toppnivået i Filer",
+      "list": "Liste: “{title}”",
+      "noList": "Uten liste",
+      "labels": "Merkelapper: {names}",
+      "noLabels": "Uten merkelapper",
+      "priority": "Prioritet: {name}",
+      "draft": "Omskrevet før den ble sendt",
+      "both": "Sammenlign de to tekstene",
+      "written": "Det Bragnan skrev",
+      "sent": "Det du sendte",
       "forget": "Glem denne korrigeringen",
       "forgetAll": "Glem alt",
-      "forgetAllConfirm": "{count, plural, one {Bragnan glemmer denne korrigeringen. Forespørselen din blir værende i emnet sitt.} other {Bragnan glemmer disse {count} korrigeringene. Forespørslene dine blir værende i emnene sine.}}",
+      "forgetAllConfirm": "{count, plural, one {Bragnan glemmer denne rettelsen. Det du rettet forblir som det er.} other {Bragnan glemmer disse {count} rettelsene. Det du rettet forblir som det er.}}",
       "more": "Vis alle {count}"
     }
   },
@@ -10533,6 +10576,7 @@
       "files_purge": "Tømmer papirkurven",
       "files_scan": "Viruskontroll av en fil",
       "github_push_drafts": "Forbereder svar på GitHub",
+      "habits_draft": "Sammenligne et e-postutkast med det som ble sendt",
       "installs_count": "Antall installasjoner",
       "learning_reflect": "Lærer fra en forespørsel",
       "learning_review": "Velger hva som skal gjennomgås",

@@ -6,6 +6,10 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Assistant
+- **The right tool in your language.** Without a model for memory search (**Words only**), the assistant found its tools with
+  English words alone. It now looks in your language too, in all 22, with the words you read in **Permissions**.
+
 ### On a phone
 - **The answer has the screen.** As soon as there is something to read, the sphere goes to the top corner, small, with what it is doing
   beside it, and the top of the answer stays in sight while you scroll. In the browser of a phone and in the phone app.
@@ -14,6 +18,14 @@ its Conventional Commits.
 - What speech recognition does with your voice is said once, in a window, the first time you dictate, and no longer under the
   message box each time. **My Bragnan → Voice** says it too.
 - What Bragnan says after an action starts a new paragraph while you watch it being written.
+- **The full screen of an answer can always be left.** On a phone, its buttons went away with the first lines of a long answer, and
+  the two arrows to its start and its end stopped in the middle of the text. The buttons stay at the top, below the
+  clock, and the arrows have a line of their own under the text.
+- **On a phone held on its side**, the message box is one line and the sphere goes to its corner: there is room for the answer.
+- **Nothing goes under the clock of a phone** when Bragnan is on its home screen: the buttons, the sphere and the windows start below it.
+- **While an answer is written**, the steps are shown whole or not at all, never cut in two.
+- **Long texts have room.** In about thirty places, a question, a name or an explanation was squeezed into a narrow column beside its
+  buttons: the buttons go under it when both do not fit. A very long question is folded in the window of its request, with **Show more**.
 
 ### Topics
 - **Bragnan learns from the topics you choose.** Move a request to another topic, or leave it where it is when another one is
@@ -21,6 +33,9 @@ its Conventional Commits.
   a line, or turn it off.
 - **A note about a topic that you close stays closed**, after an approval, the menu or a new visit. A request that goes on in
   the topic it was in, such as a button of an answer, says nothing any more. The phone app can close these notes too.
+- **It learns from the rest too**: the folder you choose for its files, the list, the labels and the priority of its tasks, what
+  you change in an email before you send it. When you approve the same tool each time, or never open a kind of message, it
+  asks once whether to stop. In the same place, tick what it may learn from.
 - The buttons under an answer say what they do: put it back, move it to a topic by its name, **Choose an existing
   topic…** or **Create a new topic…**. The phone app has them all too.
 

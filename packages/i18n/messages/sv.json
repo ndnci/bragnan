@@ -25,6 +25,8 @@
     "nothingChanged": "Inget har ändrats ännu.",
     "noMatch": "Inget matchar.",
     "searchList": "Sök i denna lista",
+    "showMore": "Visa mer",
+    "showLess": "Visa mindre",
     "useTyped": "Använd ”{text}”",
     "regionHelp": "Regionerna för Amazon S3. För en annan tjänst, skriv den som tjänsten ger dig.",
     "currencies": {
@@ -891,7 +893,7 @@
           "server": "Inget minne behövs här för en modell. Leverantören kan ta betalt för vad den beräknar."
         },
         "off": {
-          "found": "Endast orden som skrivs: ett minne på ett annat språk, eller sagt med andra ord, missas. Assistenten väljer också sina verktyg efter ord, vilket fungerar sämre utanför engelskan.",
+          "found": "Endast orden som skrivs: ett minne på ett annat språk, eller sagt med andra ord, missas. Assistenten väljer också sina verktyg efter ord, på engelska och på ditt språk: den kan missa ett som en begäran bara antyder.",
           "texts": "Läses på denna server och skickas inte till någon.",
           "server": "Ingen modell stannar i minnet: {name} skulle ta {memory}."
         }
@@ -2288,15 +2290,56 @@
       "help": "Du flyttar en begäran till ett annat ämne, eller lämnar den där den är när Bragnan föreslår ett annat: nästa gång hamnar en liknande begäran i rätt ämne.",
       "filingOff": "Just nu ändrar detta ingenting: du har valt att begäranden aldrig flyttas av sig själva."
     },
+    "files": {
+      "label": "Filerna den skapar",
+      "help": "Du lägger en fil som Bragnan skapade i en annan mapp: när du gör samma sak med en annan liknande fil, lägger Bragnan själv dit nästa filer och meddelar det."
+    },
+    "tasks": {
+      "label": "Uppgifterna den skapar",
+      "help": "Du ändrar listan, etiketterna eller prioriteten för en uppgift som Bragnan skapade: när du gör samma sak med en annan liknande uppgift, skapas nästa uppgifter på det sättet."
+    },
+    "drafts": {
+      "label": "E-postutkasten den skriver",
+      "help": "Du skriver om ett utkast innan du skickar det: Bragnan jämför det med e-postmeddelandet du skickade och läser skillnaden innan den skriver nästa. Den letar efter det meddelandet i några dagar, sedan ger den upp."
+    },
+    "approvals": {
+      "label": "Det jag alltid godkänner",
+      "help": "Du godkänner samma åtgärd varje gång: Bragnan föreslår att den slutar fråga. Den slutar aldrig av sig själv."
+    },
+    "notifications": {
+      "label": "Meddelandena jag aldrig öppnar",
+      "help": "Du tar bort meddelanden av samma typ utan att öppna dem: Bragnan föreslår att de inte längre skickas till dina enheter, via e-post och i dina chattar. De finns kvar i appen, och inget ändras förrän du säger ja."
+    },
+    "proposals": {
+      "title": "Bragnan kan bespara dig detta",
+      "approval": "{count, plural, one {Du har godkänt “{name}” i {count} begäran på sistone och aldrig avvisat den. Tillåta utan att fråga dig?} other {Du har godkänt “{name}” i {count} begäranden på sistone och aldrig avvisat den. Tillåta utan att fråga dig?}}",
+      "allow": "Tillåt det från och med nu",
+      "ask": "Fortsätt fråga mig",
+      "allowed": "Bragnan frågar inte om det längre. För att ångra: {place}.",
+      "notification": "{count, plural, one {Du tog bort {count} meddelande “{name}” utan att öppna det. Sluta skicka dem utanför appen?} other {Du tog bort {count} meddelanden “{name}” i rad utan att öppna dem. Sluta skicka dem utanför appen?}}",
+      "stop": "Sluta skicka dem",
+      "send": "Fortsätt skicka dem",
+      "stopped": "Dessa meddelanden stannar nu i appen. För att ångra: {place}."
+    },
     "learned": {
       "title": "Vad Bragnan har lärt sig",
-      "none": "Inget än. När du flyttar en begäran till ett annat ämne kommer du att se det här.",
+      "none": "Inget än. När du rättar något av det som står ovan ser du det här.",
       "goes": "Går till “{title}”",
       "not": "inte till “{title}”",
       "notNew": "inte till ett eget ämne",
+      "top": "Går till toppnivån i Filer",
+      "list": "Lista: “{title}”",
+      "noList": "Utan lista",
+      "labels": "Etiketter: {names}",
+      "noLabels": "Utan etiketter",
+      "priority": "Prioritet: {name}",
+      "draft": "Omskrivet innan det skickades",
+      "both": "Jämför de två texterna",
+      "written": "Vad Bragnan skrev",
+      "sent": "Vad du skickade",
       "forget": "Glöm denna rättelse",
       "forgetAll": "Glöm allt",
-      "forgetAllConfirm": "{count, plural, one {Bragnan glömmer denna rättelse. Din begäran stannar i sitt ämne.} other {Bragnan glömmer dessa {count} rättelser. Dina begäranden stannar i sina ämnen.}}",
+      "forgetAllConfirm": "{count, plural, one {Bragnan glömmer den här rättelsen. Det du rättade förblir som det är.} other {Bragnan glömmer de här {count} rättelserna. Det du rättade förblir som det är.}}",
       "more": "Visa alla {count}"
     }
   },
@@ -10533,6 +10576,7 @@
       "files_purge": "Tömmer papperskorgen",
       "files_scan": "Viruskontroll av en fil",
       "github_push_drafts": "Förbereder svar på GitHub",
+      "habits_draft": "Jämföra ett e-postutkast med det som skickades",
       "installs_count": "Antal installationer",
       "learning_reflect": "Lär sig från en begäran",
       "learning_review": "Väljer vad som ska granskas",

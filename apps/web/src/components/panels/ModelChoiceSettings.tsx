@@ -174,7 +174,7 @@ export function WorkspaceModelChoice({ workspace }: { workspace: WorkspaceLook }
   const name = label(workspace);
   return (
     <div className="flex flex-wrap items-center gap-2 border-t border-line pt-2 text-sm">
-      <span className="min-w-0 flex-1">
+      <span className="words">
         <span className="font-medium">{t("title")}</span>
         <span className="text-muted"> · {summary}</span>
         <span className="block text-xs text-muted">{t("info")}</span>

@@ -660,8 +660,14 @@ impl Copy {
         .await;
         staged.discard().await;
         let f = stored.map_err(explain)?;
+        let folder = crate::habits::file_made(&ctx.db, ctx.scope, &f).await;
         Ok(ToolOutput {
-            content: format!("Saved {path} in Files as “{}” (file_id: {}).", f.name, f.id),
+            content: format!(
+                "Saved {path} in Files as “{}” (file_id: {}).{}",
+                f.name,
+                f.id,
+                crate::habits::filed(folder.as_deref())
+            ),
             summary: format!("Saved “{}” from the workshop.", f.name),
             subject: Subject::new("file", f.id),
         })
