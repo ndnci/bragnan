@@ -1,12 +1,13 @@
 // @ts-check
-// The browser driver (ADR-0028), started by the sandbox controller as a session: one Chromium,
-// one ephemeral context, driven with JSON-RPC 2.0, one message per line on standard input and
-// output. It runs as `nobody` in a read-only container without capabilities; its only way out is
+// The browser driver (ADR-0028, ADR-0151), started by the sandbox controller as a session: one Chromium
+// with its window on a virtual screen, driven with JSON-RPC 2.0, one message per line on standard input
+// and output. It runs as `nobody` in a read-only container without capabilities; its only way out is
 // the session's egress proxy, when the session has network at all. Nothing is kept: the profile
 // lives in /tmp and goes with the container.
 //
-// It does not hide that it is automated, and it does not try to get past CAPTCHAs or other
-// protections: a page that blocks it is reported as it is.
+// It is what it says it is: a real Chromium on Linux, in the language and at the time of the person, that
+// does not hide that it is driven. It does not solve CAPTCHAs: a page that asks for a person is reported,
+// and the person can take over (ADR-0151).
 
 import { createInterface } from "node:readline";
 import { chromium } from "playwright-core";
@@ -30,14 +31,18 @@ import {
   fileName,
   KEY_TEXT,
   maskKeys,
+  personCheck,
   PREVIEW_ORIGIN,
   previewHost,
   redact,
+  showsKey,
   refusal,
+  restOf,
   twoFactorKeys,
   UploadParts,
 } from "./rules.mjs";
 import { decodeQr, isKeyCode } from "./qr.mjs";
+import { SCREEN, startScreen } from "./screen.mjs";
 
 const ACTION_TIMEOUT = 10_000;
 const VIEWPORT = { width: 1280, height: 800 };
@@ -47,10 +52,23 @@ const NAVIGATION_TIMEOUT = 30_000;
 /** @typedef {{ name: string, size: number, data?: string, refused?: string }} Download */
 
 const proxy = process.env.HTTPS_PROXY || process.env.HTTP_PROXY;
+const locale = process.env.BROWSER_LOCALE || "en-US";
 const browser = await chromium.launch({
+  // A window, as people have: many sites refuse a browser without one, and draw their pages differently.
+  headless: false,
+  // The time zone is the one of the whole browser, rather than one put on each page.
+  env: { ...process.env, DISPLAY: await startScreen(), TZ: process.env.BROWSER_TIMEZONE || "UTC" },
   // The container is the sandbox: no capabilities, so Chromium's own sandbox cannot start.
   chromiumSandbox: false,
-  args: ["--disable-gpu", "--no-first-run", "--disable-background-networking", "--disable-sync"],
+  args: [
+    "--no-first-run",
+    "--disable-background-networking",
+    "--disable-sync",
+    `--lang=${locale}`,
+    // What the page does not have of the window: the tabs and the address.
+    `--window-size=${VIEWPORT.width},${VIEWPORT.height + 88}`,
+    "--window-position=40,40",
+  ],
   // Every destination goes through the proxy, the loopback too (Chromium skips the proxy for it
   // otherwise, and the container's own loopback has nothing to offer).
   ...(proxy ? { proxy: { server: proxy, bypass: "<-loopback>" } } : {}),
@@ -58,8 +76,10 @@ const browser = await chromium.launch({
 const context = await browser.newContext({
   acceptDownloads: true,
   viewport: VIEWPORT,
+  // The one there is: else a page is told that the screen is as small as the page.
+  screen: SCREEN,
   serviceWorkers: "block",
-  locale: process.env.BROWSER_LOCALE || "en-US",
+  locale,
 });
 context.setDefaultTimeout(ACTION_TIMEOUT);
 context.setDefaultNavigationTimeout(NAVIGATION_TIMEOUT);
@@ -80,6 +100,17 @@ const cardGate = new Set();
 /** A payment was clicked: until the page shows no bank confirmation, the assistant waits. */
 let payPending = false;
 
+/** The last answer to the address of each page, for what only it says. */
+const answers = /** @type {WeakMap<Page, { status: number, headers: Record<string, string> }>} */ (
+  new WeakMap()
+);
+/** Sites that asked to be left alone, and until when. @type {Map<string, number>} */
+const resting = new Map();
+/** How many times each site asked for a person, whoever was asked to answer. @type {Map<string, number>} */
+const asked = new Map();
+/** A site that asks for a person this many times is not opened again in this browser. */
+const MAX_ASKED = 3;
+
 /** @param {Page} page */
 function track(page) {
   if (tabs.length >= MAX_TABS) {
@@ -88,6 +119,11 @@ function track(page) {
   }
   tabs.push(page);
   current = page;
+  page.on("response", (r) => {
+    const q = r.request();
+    if (q.isNavigationRequest() && r.frame() === page.mainFrame() && (r.status() < 300 || r.status() >= 400))
+      answers.set(page, { status: r.status(), headers: r.headers() });
+  });
   page.on("close", () => {
     const i = tabs.indexOf(page);
     if (i >= 0) tabs.splice(i, 1);
@@ -152,6 +188,45 @@ async function settle(p) {
   }
 }
 
+/** Whether the page asks for a person (rules.mjs). @param {Page} p */
+async function check(p) {
+  const { status, headers } = answers.get(p) ?? { status: null, headers: {} };
+  const frames = [];
+  for (const f of p.frames().filter((x) => x !== p.mainFrame() && /captcha|challenges/.test(x.url()))) {
+    const box = await f
+      .frameElement()
+      .then((e) => e.boundingBox())
+      .catch(() => null);
+    if (box && box.width > 40 && box.height > 40 && box.y > -1000) frames.push(f.url());
+  }
+  const answered = await p
+    .$$eval("[name=cf-turnstile-response], [name=g-recaptcha-response], [name=h-captcha-response]", (els) =>
+      els.some((e) => /** @type {HTMLInputElement} */ (e).value.length > 0),
+    )
+    .catch(() => false);
+  const page = status !== null && status >= 400 ? (await p.content().catch(() => "")).slice(0, 20_000) : "";
+  return personCheck({ status, headers, url: p.url(), page, frames, answered });
+}
+
+/**
+ * The same, once the page had the time to be sure by itself: with a real browser, many of these pages leave
+ * after a few seconds without asking anything.
+ * @param {Page} p
+ */
+async function checkAfterAWhile(p) {
+  let found = await check(p);
+  for (let i = 0; i < 10 && found?.whole; i += 1) {
+    await p.waitForTimeout(1_000);
+    found = await check(p);
+  }
+  return found;
+}
+
+/** Nobody does two things in the same instant, and a site is not hurried. @param {Page} p */
+async function pause(p) {
+  await p.waitForTimeout(150 + Math.random() * 350);
+}
+
 /**
  * The elements a target names in one frame.
  * @param {import("playwright-core").Frame} f @param {ReturnType<typeof checkTarget>} t
@@ -212,6 +287,27 @@ async function qrKeys(p) {
 }
 
 const COVER = "data-bragnan-cover";
+const KEY = "data-bragnan-key";
+
+/**
+ * Marks the elements that hold a written two-step key; returns how many were not marked yet. The pattern
+ * finds what may be one, and `showsKey` says whether it is: ordinary sentences look like keys too.
+ * @param {Page} p
+ */
+async function markKeys(p) {
+  let marked = 0;
+  for (const e of /** @type {import("playwright-core").ElementHandle<HTMLElement>[]} */ (
+    await p.getByText(KEY_TEXT).elementHandles()
+  )) {
+    const texts = await e
+      .evaluate((x, key) => (x.hasAttribute(key) ? [] : [x.innerText ?? "", x.textContent ?? ""]), KEY)
+      .catch(() => /** @type {string[]} */ ([]));
+    if (!texts.some(showsKey)) continue;
+    await e.evaluate((x, key) => x.setAttribute(key, ""), KEY).catch(() => undefined);
+    marked += 1;
+  }
+  return marked;
+}
 
 /**
  * A screenshot with two-step keys covered: the written ones by Playwright's mask, the QR codes by
@@ -219,15 +315,19 @@ const COVER = "data-bragnan-cover";
  * @param {Page} p @param {{ fullPage: boolean, type: "png" | "jpeg", quality?: number }} o
  */
 async function coveredScreenshot(p, o) {
-  const mask = [p.getByText(KEY_TEXT)];
+  const mask = [p.locator(`[${KEY}]`)];
   try {
+    await markKeys(p);
     for (let pass = 0; ; pass += 1) {
       const png = await p.screenshot({ fullPage: o.fullPage, type: "png", mask });
       const code = decodeQr(png);
-      if (!code || !isKeyCode(code.text)) {
+      // A key that appeared while the picture was taken: it is taken again.
+      const late = await markKeys(p);
+      if (late === 0 && (!code || !isKeyCode(code.text))) {
         return o.type === "png" ? png : await p.screenshot({ ...o, mask });
       }
       if (pass >= 4) throw refusal("The page shows two-step keys that could not be covered.", "secret");
+      if (!code || !isKeyCode(code.text)) continue;
       // Viewport pictures start at the scroll position, full-page ones at the document's corner.
       await p.evaluate(([box, attribute, full]) => {
         const d = document.createElement("div");
@@ -240,9 +340,10 @@ async function coveredScreenshot(p, o) {
     }
   } finally {
     await p
-      .evaluate((attribute) => {
-        for (const e of document.querySelectorAll(`[${attribute}]`)) e.remove();
-      }, COVER)
+      .evaluate(([cover, key]) => {
+        for (const e of document.querySelectorAll(`[${cover}]`)) e.remove();
+        for (const e of document.querySelectorAll(`[${key}]`)) e.removeAttribute(key);
+      }, /** @type {const} */ ([COVER, KEY]))
       .catch(() => undefined);
   }
 }
@@ -359,6 +460,16 @@ async function refuseWhileBankAsks(p) {
 const methods = {
   async open(params) {
     const url = checkUrl(params.url);
+    const site = hostOf(url);
+    const rest = Math.ceil(((resting.get(site) ?? 0) - Date.now()) / 1000);
+    if (rest > 0)
+      throw refusal(`This site asked to be left alone: ${rest} seconds more.`, "too_many_requests");
+    if ((asked.get(site) ?? 0) >= MAX_ASKED) {
+      throw refusal(
+        `This site asked ${MAX_ASKED} times for a person: it is not opened again in this browser.`,
+        "asks_person",
+      );
+    }
     const p = params.new_tab === true ? await context.newPage() : await page();
     const response = await p.goto(url, { waitUntil: "domcontentloaded" });
     const status = response?.status() ?? null;
@@ -375,7 +486,18 @@ const methods = {
             page: (await response.text().catch(() => "")).slice(0, 20_000),
           }
         : undefined;
-    return { ...(await where(p)), status, refused };
+    const asks = await checkAfterAWhile(p);
+    if (asks?.whole) asked.set(site, (asked.get(site) ?? 0) + 1);
+    const now = answers.get(p)?.status ?? status;
+    if (now === 429 && !asks)
+      resting.set(site, Date.now() + restOf(response?.headers()["retry-after"], Date.now()) * 1000);
+    return {
+      ...(await where(p)),
+      status: now,
+      refused,
+      asks,
+      rest: now === 429 && !asks ? Math.ceil(((resting.get(site) ?? 0) - Date.now()) / 1000) : undefined,
+    };
   },
   async read(params) {
     const p = await page();
@@ -385,12 +507,13 @@ const methods = {
     const frames = await framesContent(p, mode);
     const raw = frames ? `${own}\n${frames}` : own;
     const { text, truncated } = bounded(hideCardValues(maskKeys(redact(raw, await secrets(p))), cardValues));
-    return { ...(await where(p)), mode, content: text, truncated };
+    return { ...(await where(p)), mode, content: text, truncated, asks: await check(p) };
   },
   async click(params) {
     const p = await page();
     await refuseWhileBankAsks(p);
     await refuseWithCard(p);
+    await pause(p);
     await (await one(p, params)).click();
     await settle(p);
     return where(/** @type {Page} */ (current ?? p));
@@ -409,6 +532,7 @@ const methods = {
     await refuseWhileBankAsks(p);
     if (params.submit === true) await refuseWithCard(p);
     const field = await one(p, params);
+    await pause(p);
     await field.fill(value);
     // A card value (ADR-0054): hidden from reads from now on; the number, code and expiry mean
     // the page is ready to pay.
@@ -563,6 +687,7 @@ const methods = {
     }
     await refuseWhileBankAsks(p);
     await refuseWithCard(p);
+    await pause(p);
     await (await one(p, params)).selectOption({ label: value });
     return where(p);
   },
@@ -571,6 +696,7 @@ const methods = {
     const key = checkKey(params.key);
     await refuseWhileBankAsks(p);
     await refuseWithCard(p);
+    await pause(p);
     await p.keyboard.press(key);
     await settle(p);
     return where(/** @type {Page} */ (current ?? p));
@@ -694,6 +820,8 @@ const methods = {
   async input(params) {
     const p = await page();
     const input = checkInput(params);
+    // The person is there: what the site asked for is being answered.
+    asked.delete(hostOf(p.url()));
     switch (input.kind) {
       case "click":
         await p.mouse.click(input.x, input.y, { clickCount: input.count });

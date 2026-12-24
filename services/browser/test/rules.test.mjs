@@ -1,4 +1,4 @@
-// Sample text in other languages, on purpose. cspell:ignore héllo jbsw ehpk pxpjbswy
+// Sample text in other languages, on purpose. cspell:ignore héllo jbsw ehpk pxpjbswy jbswyadpehpkapxp jbswy3dpehpk3pxp
 // @ts-check
 import { describe, expect, it } from "vitest";
 import {
@@ -13,6 +13,7 @@ import {
   maskKeys,
   previewHost,
   redact,
+  showsKey,
   twoFactorKeys,
 } from "../src/rules.mjs";
 
@@ -149,4 +150,20 @@ describe("previews", () => {
       expect(maskKeys(text)).toBe(text);
     }
   });
+});
+
+it("a picture covers keys, not sentences whose words have four letters", () => {
+  for (const key of [
+    "JBSW Y3DP EHPK 3PXP",
+    "jbswy3dpehpk3pxp",
+    "Key: JBSWYADPEHPKAPXP",
+    "otpauth://totp/a?secret=x",
+  ])
+    expect(showsKey(key), key).toBe(true);
+  for (const text of [
+    "We know that this will take some time",
+    "that this will take more time",
+    "INTERNATIONAL",
+  ])
+    expect(showsKey(text), text).toBe(false);
 });

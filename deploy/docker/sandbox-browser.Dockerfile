@@ -1,21 +1,34 @@
 # syntax=docker/dockerfile:1
-# Bragnan sandbox browser (ADR-0028): Chromium driven by Playwright, started by the sandbox
-# controller as a session, as `nobody`, read-only, without capabilities, and with no way out but
-# the session's egress proxy. Multi-arch like its base (amd64, arm64).
+# Bragnan sandbox browser (ADR-0028, ADR-0151): Chromium with a real window on a virtual screen, driven
+# by Playwright, started by the sandbox controller as a session, as `nobody`, read-only, without
+# capabilities, and with no way out but the session's egress proxy. Multi-arch (amd64, arm64).
 #   docker build -f deploy/docker/sandbox-browser.Dockerfile -t bragnan-sandbox-browser .
 
-ARG PLAYWRIGHT_IMAGE=mcr.microsoft.com/playwright:v1.65.2-noble
-FROM ${PLAYWRIGHT_IMAGE}
+ARG NODE_IMAGE=node:24-trixie-slim
+FROM ${NODE_IMAGE}
 WORKDIR /opt/bragnan-browser
-# The driver's dependencies: Playwright at the exact version of the browsers in the base image,
-# and the QR code reader for two-step keys (ADR-0042), at the versions of services/browser.
-RUN npm install --omit=dev --no-audit --no-fund --ignore-scripts \
-        playwright-core@1.65.2 jsqr@1.4.0 pngjs@7.0.0 \
+ENV PLAYWRIGHT_BROWSERS_PATH=/opt/browsers
+# The driver's dependencies, at the versions of its package.json: Playwright, which chooses the version of
+# Chromium, and the QR code reader for two-step keys (ADR-0042).
+COPY services/browser/package.json ./
+RUN npm install --omit=dev --no-audit --no-fund --no-package-lock --ignore-scripts \
     && rm -rf /root/.npm
+# upgrade: the Debian security fixes published since the base image was built.
+# The date is part of the layer, so that a build cache never keeps yesterday's packages.
+ARG UPDATES_OF=""
+# Chromium only, with its libraries, and the letters of the languages pages are written in: a page read by
+# somebody through the live view shows no empty squares.
+RUN apt-get update \
+    && apt-get upgrade -y \
+    && apt-get install -y --no-install-recommends \
+        fonts-dejavu-core fonts-liberation fonts-noto-cjk fonts-noto-color-emoji fonts-noto-core \
+        tini tzdata xvfb \
+    && node node_modules/playwright-core/cli.js install --with-deps --no-shell chromium \
+    && rm -rf /var/lib/apt/lists/*
 COPY services/browser/src/ ./src/
 COPY deploy/docker/sandbox-node-proxy.cjs /usr/local/lib/bragnan/node-proxy.cjs
-RUN chmod -R a+rX /opt/bragnan-browser /usr/local/lib/bragnan
-ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+RUN chmod -R a+rX /opt/bragnan-browser /opt/browsers /usr/local/lib/bragnan
 USER 65534:65534
 WORKDIR /tmp
-ENTRYPOINT ["node", "/opt/bragnan-browser/src/driver.mjs"]
+# tini: the screen and the many processes of Chromium leave nothing behind.
+ENTRYPOINT ["tini", "--", "node", "/opt/bragnan-browser/src/driver.mjs"]

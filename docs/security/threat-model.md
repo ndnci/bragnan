@@ -247,13 +247,14 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
 - The browser (BR-001, ADR-0028) is a sandbox session of the browser image: Chromium with one
   ephemeral profile, as `nobody`, read-only, without capabilities, with more memory, processes
   and shared memory than a run but the same isolation, closed after five idle minutes or thirty
-  minutes. The controller starts its own driver and takes no command or variables for it. Every
+  minutes. The controller starts its own driver and takes no command for it, and no
+  variable but a language and a time zone. Every
   page and resource goes through the session's egress proxy (the loopback too), so the
   allowlist and the SSRF guard apply to every request a page makes. Only http and https
   addresses open; what password fields hold never comes back to the model; page content reaches
   the model framed as data; opening a page and acting on it are external, sensitive tools;
-  downloads go to Files through the malware scan and are not opened. The driver does not hide
-  automation or get past CAPTCHAs and access restrictions.
+  downloads go to Files through the malware scan and are not opened. The driver says what it is, and
+  never answers a CAPTCHA or gets past an access restriction: the person can (ADR-0151).
 - The live view (BR-002, ADR-0029) shows the run's browser to its owner only (row-level security
   on `browser_sessions`; API tokens refused). The person's input reaches the driver only while
   they hold the control lock (audited, ten minutes from their last input); it is checked again by

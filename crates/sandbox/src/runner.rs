@@ -206,7 +206,7 @@ impl Settings {
 
     /// A browser session: the browser image and its driver, hardened like a run, with room for
     /// Chromium (memory, processes, open files, shared memory, a larger `/tmp` for its profile).
-    pub(crate) fn browser_spec(&self, net: Option<&RunNet>) -> Value {
+    pub(crate) fn browser_spec(&self, net: Option<&RunNet>, env: &[(String, String)]) -> Value {
         let mut spec = self.spec_for(net);
         let Some(b) = &self.browser else {
             return spec;
@@ -216,6 +216,9 @@ impl Settings {
         spec["Cmd"] = Value::Null;
         spec["WorkingDir"] = json!("/tmp");
         spec["Labels"] = json!({ "bragnan.sandbox": "run", "bragnan.sandbox.kind": "browser" });
+        if let Some(list) = spec["Env"].as_array_mut() {
+            list.extend(env.iter().map(|(k, v)| json!(format!("{k}={v}"))));
+        }
         let host = &mut spec["HostConfig"];
         host["Memory"] = json!(b.memory_bytes);
         host["MemorySwap"] = json!(b.memory_bytes);
@@ -768,7 +771,7 @@ mod tests {
             }),
             ..plain
         };
-        let spec = with_browser.browser_spec(None);
+        let spec = with_browser.browser_spec(None, &[]);
         let h = &spec["HostConfig"];
         assert_eq!(spec["Image"], "browser:test");
         assert_eq!(spec["Entrypoint"], Value::Null);

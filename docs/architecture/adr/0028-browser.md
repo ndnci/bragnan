@@ -1,6 +1,6 @@
 # ADR-0028: A browser in the code sandbox
 
-Status: Accepted, amended by ADR-0054 (`pay` and card values) · Date: 2026-12-10
+Status: Accepted, amended by ADR-0054 (`pay` and card values) and ADR-0151 (a complete Chromium with a window) · Date: 2026-12-10
 
 ## Context
 Many requests need a web page that has no API: look something up on a site, fill a form, fetch a
