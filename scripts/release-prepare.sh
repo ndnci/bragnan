@@ -38,10 +38,10 @@ if [ "$new" != "$current" ]; then
   # Offline when the dependencies are already downloaded, as on a development machine.
   cargo_run() { if [ -n "$(host_cargo)" ]; then "$(host_cargo)" "$@"; else scripts/cargo-docker.sh "$@"; fi; }
   cargo_run update --workspace --offline -q 2>/dev/null || cargo_run update --workspace -q
-  # The desktop app is a workspace of its own, and has two of ours in its lock file.
+  # The desktop app is a workspace of its own, and has some of ours in its lock file.
   desktop=apps/desktop/src-tauri/Cargo.toml
   sed -i "0,/^version = \"$current\"/ s//version = \"$new\"/" "$desktop"
-  for crate in bragnan-desktop bragnan-paired bragnan-computer; do
+  for crate in $(sed -n 's/^name = "\(bragnan-[a-z-]*\)"$/\1/p' "${desktop%.toml}.lock"); do
     cargo_run update --manifest-path "$desktop" -p "$crate" --offline -q 2>/dev/null ||
       cargo_run update --manifest-path "$desktop" -p "$crate" -q
   done
