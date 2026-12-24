@@ -236,12 +236,12 @@ pub(super) async fn start(
     } = req.action
     {
         if !service.accepts(mb) {
-            return Err(Error::field("mb", "out_of_range"));
+            return Err(Error::field("mb", "out_of_range").into());
         }
         // The installer checks it too: here it is said before anything starts.
         let machine = manager.status().await.map_or(u64::MAX, |s| s.memory_bytes);
         if u64::from(mb) << 20 > machine {
-            return Err(Error::field("mb", "memory_low"));
+            return Err(Error::field("mb", "memory_low").into());
         }
     }
     if let Action::Update { version } = &req.action {
