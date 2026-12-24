@@ -11478,6 +11478,12 @@ export interface components {
              *     is about.
              */
             conversation_id?: string | null;
+            /**
+             * @description The first conversation, for a person who does not know where to begin: the assistant asks a few short
+             *     questions, says what it understood, and saves it once they agree. What follows in the conversation is
+             *     part of it. Without effect on a private request or a deep research.
+             */
+            introduction?: boolean;
             model?: components["schemas"]["ChosenModelRequest"] | null;
             /**
              * Format: uuid
@@ -11953,6 +11959,8 @@ export interface components {
             /** Format: uuid */
             entity_id: string;
             first_name?: string | null;
+            /** @description Their own card. Exports made before there was one do not say it. */
+            is_self?: boolean;
             last_name?: string | null;
             nickname?: string | null;
             notes?: string | null;
@@ -14614,6 +14622,8 @@ export interface components {
         PersonRequest: {
             birthday?: components["schemas"]["BirthdayDto"] | null;
             first_name?: string | null;
+            /** @description The person's own card. They have one: another card stops being it. */
+            is_self?: boolean | null;
             last_name?: string | null;
             /** @description Required when creating. */
             name?: string | null;
@@ -14635,6 +14645,8 @@ export interface components {
             entity_id: string;
             field_status: Record<string, never>;
             first_name?: string | null;
+            /** @description The card of the person who reads it, among those of the people they know. */
+            is_self: boolean;
             /** Format: date-time */
             last_contact_at?: string | null;
             last_name?: string | null;

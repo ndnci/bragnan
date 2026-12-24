@@ -249,6 +249,8 @@ struct PromptContext {
     private: Option<Private>,
     /// It only looks for past requests (ADR-0119).
     finding: bool,
+    /// The first conversation: it gets to know the person.
+    introducing: bool,
 }
 
 /// Messages always kept from the conversation, whatever their topic (the immediate exchange).
@@ -372,6 +374,7 @@ async fn load_context(
         skills,
         private,
         finding: run.purpose.as_deref() == Some(crate::requests::FIND),
+        introducing: run.purpose.as_deref() == Some(crate::introduction::INTRODUCTION),
     })
 }
 
@@ -544,6 +547,9 @@ fn system_prompt(c: &PromptContext, tools: bool, catalog: bool, off: &[Feature])
     }
     if c.finding {
         context.push_str(crate::requests::FINDING);
+    }
+    if c.introducing {
+        context.push_str(crate::introduction::GUIDE);
     }
     if !c.recall.ask_between.is_empty() {
         context.push_str(&format!(
@@ -1028,6 +1034,14 @@ async fn work(
     }
     let private = run.private.as_deref().and_then(Private::parse);
     let finding = run.purpose.as_deref() == Some(crate::requests::FIND);
+    let introducing = run.purpose.as_deref() == Some(crate::introduction::INTRODUCTION);
+    // Nothing about the person is saved before the assistant said a word to them.
+    let answered = introducing && {
+        let mut tx = db.scoped(scope).await.map_err(retry)?;
+        let answered = runs::answered_before(&mut tx, &run).await.map_err(retry)?;
+        tx.commit().await.map_err(retry_db)?;
+        answered
+    };
     let kept_private = match private {
         Some(p) => {
             let mut tx = db.scoped(scope).await.map_err(retry)?;
@@ -1038,6 +1052,7 @@ async fn work(
             let kept = tools.for_private(p, attached);
             Some(if finding { kept.for_finding() } else { kept })
         }
+        None if introducing && !answered => Some(tools.without_saving()),
         None => None,
     };
     // The tools of sandbox features that are off are not offered (ADR-0045); the assistant may
@@ -1129,6 +1144,12 @@ async fn work(
     } else {
         BTreeSet::new()
     };
+    if introducing && main_tools {
+        let known = crate::introduction::TOOLS
+            .into_iter()
+            .filter(|name| tools.get(name).is_some());
+        offered.extend(known.map(str::to_owned));
+    }
     // Attachments of this message or an earlier one say to read them with this tool.
     if can_read && ctx.history.iter().any(|m| m.text_content().contains(READ_FILE)) {
         offered.insert(READ_FILE.to_owned());
@@ -4146,6 +4167,7 @@ mod tests {
                     skills: crate::skills::Index::default(),
                     private,
                     finding: false,
+                    introducing: false,
                 },
                 true,
                 false,

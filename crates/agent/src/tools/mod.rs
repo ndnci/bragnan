@@ -461,6 +461,15 @@ impl Registry {
         r
     }
 
+    /// This registry without what saves something about the person: the first request of a first
+    /// conversation (`crate::introduction`).
+    pub fn without_saving(&self) -> Self {
+        let mut r = self.clone();
+        r.tools
+            .retain(|name, _| !crate::introduction::SAVING.contains(name));
+        r
+    }
+
     /// This registry without the tools the person's role does not allow (ADR-0096).
     pub fn for_role(&self, has: Capabilities) -> Self {
         let mut r = self.clone();

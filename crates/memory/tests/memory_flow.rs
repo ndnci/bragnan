@@ -689,6 +689,41 @@ async fn people_graph_and_export_import() {
         .unwrap();
     assert!(merged.row.aliases.contains(&"Anna Moreaux".to_string()));
 
+    // Her own card is one of them, one at most, and what is merged into another card keeps saying it.
+    let own = |is_self| people::PersonFields {
+        is_self: Some(is_self),
+        ..Default::default()
+    };
+    let (me, made) = people::myself(&mut tx, ada, people::PersonFields::default(), "agent")
+        .await
+        .unwrap();
+    assert!(made && me.row.is_self);
+    let (again, made) = people::myself(&mut tx, ada, people::PersonFields::default(), "agent")
+        .await
+        .unwrap();
+    assert!(!made && again.row.entity_id == me.row.entity_id);
+    // Another card that is not hers changes nothing to it; the assistant cannot say whose a card is.
+    people::apply(&mut tx, anna.row.entity_id, own(false), "user")
+        .await
+        .unwrap();
+    people::apply(&mut tx, anna.row.entity_id, own(true), "agent")
+        .await
+        .unwrap();
+    assert!(people::get(&mut tx, me.row.entity_id).await.unwrap().row.is_self);
+    let ada_b = people::create(&mut tx, ada, "Ada B.", own(true), "user")
+        .await
+        .unwrap();
+    assert!(ada_b.row.is_self);
+    assert!(!people::get(&mut tx, me.row.entity_id).await.unwrap().row.is_self);
+    let kept = people::merge(&mut tx, me.row.entity_id, ada_b.row.entity_id)
+        .await
+        .unwrap();
+    assert!(kept.row.is_self);
+    assert_eq!(
+        people::list(&mut tx, None, 10).await.unwrap()[0].row.entity_id,
+        me.row.entity_id
+    );
+
     let g = graph::graph(
         &mut tx,
         &GraphQuery {
@@ -703,7 +738,8 @@ async fn people_graph_and_export_import() {
     assert!(g.edges.iter().any(|e| e.kind == "mentioned_with"));
 
     let dump = export::export(&mut tx).await.unwrap();
-    assert_eq!(dump.people.len(), 1);
+    assert_eq!(dump.people.len(), 2);
+    assert_eq!(dump.people.iter().filter(|p| p.is_self).count(), 1);
     tx.commit().await.unwrap();
 
     let json = serde_json::to_string(&dump).unwrap();

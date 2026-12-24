@@ -36996,6 +36996,10 @@
             "format": "uuid",
             "description": "Continue this conversation. Without it the request stands alone, and the agent finds the topic it\nis about."
           },
+          "introduction": {
+            "type": "boolean",
+            "description": "The first conversation, for a person who does not know where to begin: the assistant asks a few short\nquestions, says what it understood, and saves it once they agree. What follows in the conversation is\npart of it. Without effect on a private request or a deep research."
+          },
           "model": {
             "oneOf": [
               {
@@ -38345,6 +38349,10 @@
               "string",
               "null"
             ]
+          },
+          "is_self": {
+            "type": "boolean",
+            "description": "Their own card. Exports made before there was one do not say it."
           },
           "last_name": {
             "type": [
@@ -46219,6 +46227,13 @@
               "null"
             ]
           },
+          "is_self": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "The person's own card. They have one: another card stops being it."
+          },
           "last_name": {
             "type": [
               "string",
@@ -46269,6 +46284,7 @@
           "remind_birthday",
           "mentions",
           "owned",
+          "is_self",
           "updated_at"
         ],
         "properties": {
@@ -46311,6 +46327,10 @@
               "string",
               "null"
             ]
+          },
+          "is_self": {
+            "type": "boolean",
+            "description": "The card of the person who reads it, among those of the people they know."
           },
           "last_contact_at": {
             "type": [

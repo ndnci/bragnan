@@ -52,6 +52,8 @@
   "presence": {
     "greeting": "A cosa stai pensando?",
     "greetingNamed": "A cosa stai pensando, {name}?",
+    "start": "Non so da dove iniziare",
+    "startAsk": "Non so da dove iniziare. Conosciamoci, così potrai aiutarmi.",
     "state": {
       "idle": "Pronto",
       "listening": "In ascolto",
@@ -2245,6 +2247,10 @@
       "age": "{age} anni",
       "mentions": "{count, plural, one {menzionato una volta} other {menzionato # volte}}",
       "fromAgent": "In parte appreso",
+      "self": "Tu",
+      "selfInfo": "La tua scheda: Bragnan sa che parla di te. La compila quando gli dici chi sei.",
+      "isSelf": "Sono io",
+      "isSelfHelp": "Solo una scheda è la tua. Se un’altra aveva questo segno, lo perde e resta nell’elenco.",
       "name": "Nome",
       "relationship": "Relazione",
       "nickname": "Soprannome",
