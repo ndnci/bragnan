@@ -84,7 +84,7 @@ pub const CATALOG: &[Setting] = &[
     setting("corrections_topics", "agent", "corrections.topics.label", "The topics the person chooses for their requests teach Bragnan where the next ones go (needs corrections). The list of what was learned, where each line can be removed, is on the same screen.", TOGGLE),
     setting("corrections_files", "agent", "corrections.files.label", "Where the person puts the files Bragnan made teaches it where the next ones like them go (needs corrections).", TOGGLE),
     setting("corrections_tasks", "agent", "corrections.tasks.label", "What the person changes in the tasks Bragnan created (list, labels, priority) teaches it how to create the next ones like them (needs corrections).", TOGGLE),
-    setting("corrections_approvals", "agent", "corrections.approvals.label", "When the person approves the same tool each time, Bragnan proposes once to stop asking for it; it never stops by itself (needs corrections).", TOGGLE),
+    setting("corrections_approvals", "agent", "corrections.approvals.label", "When the person approves the same tool each time, Bragnan proposes once to stop asking for it; it never stops by itself (needs corrections).", SCREEN),
     setting("corrections_notifications", "agent", "corrections.notifications.label", "When the person removes the messages of a kind without opening them, Bragnan proposes once to stop sending them by push, email and chat; it never stops by itself (needs corrections).", TOGGLE),
     setting("corrections_drafts", "agent", "corrections.drafts.label", "How the person rewrites an email draft before sending it teaches Bragnan how to write the next ones: it compares the draft with the sent email (needs corrections).", TOGGLE),
     setting("timezone", "general", "settings.timezone", "Time zone for dates, reminders and quiet hours.", Kind::TimeZone),
@@ -391,7 +391,6 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
         | "corrections_topics"
         | "corrections_files"
         | "corrections_tasks"
-        | "corrections_approvals"
         | "corrections_notifications"
         | "corrections_drafts"
         | "timezone" => {
@@ -428,12 +427,6 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
                 "corrections_tasks" => {
                     u.preferences = Some(PreferencesUpdate {
                         corrections_tasks: Some(on),
-                        ..PreferencesUpdate::default()
-                    });
-                }
-                "corrections_approvals" => {
-                    u.preferences = Some(PreferencesUpdate {
-                        corrections_approvals: Some(on),
                         ..PreferencesUpdate::default()
                     });
                 }
