@@ -2632,7 +2632,9 @@
         "slow_request": "Langsom forespørgsel",
         "feature_request": "Funktion forespurgt",
         "feature_settled": "Din forespørgsel om en funktion",
-        "domain_failing": "Problem med et domæne"
+        "domain_failing": "Problem med et domæne",
+        "setting_request": "Indstilling anmodet om",
+        "setting_settled": "Din anmodning om en indstilling"
       },
       "apps": {
         "request": "App eller færdighed forespurgt",
@@ -2717,7 +2719,8 @@
       "delete": "Annuller denne påmindelse",
       "deleteNamed": "Annuller påmindelsen {text}",
       "deleteConfirm": "Annuller påmindelsen “{text}”?"
-    }
+    },
+    "proposalsTitle": "Spurgt af folk"
   },
   "notificationSettings": {
     "test": "Send en test",
@@ -6130,6 +6133,37 @@
       "zendesk": "Billetter, brugere og artikler."
     }
   },
+  "proposals": {
+    "title": "Indstilling foreslået af din assistent",
+    "askedBy": "{name} beder om dette",
+    "everyone": "For alle på denne Bragnan",
+    "onlyYou": "Kun for dig",
+    "install": "En del af serveren, der skal installeres",
+    "empty": "ikke indstillet",
+    "change": "Fra {before} til {after}",
+    "on": "til",
+    "off": "fra",
+    "outside": "Din assistent har læst indhold udefra (en webside, en e-mail, en anden tjeneste), som kunne forsøge at påvirke den. Kontrollér værdierne, før du accepterer.",
+    "accept": "Accepter",
+    "acceptInstall": "Installer",
+    "fillIn": "Åbn formularen",
+    "fillInInfo": "Det foreslåede er allerede udfyldt. Du indtaster nøglen selv.",
+    "open": "Åbn skærmen",
+    "ask": "Spørg en administrator",
+    "askInfo": "Dette gælder for alle: en administrator beslutter. De ser årsagen ovenfor, og du får besked om deres svar.",
+    "decline": "Nej tak",
+    "refuse": "Afvis",
+    "waiting": "Sendt til dine administratorer. Du får besked om deres svar.",
+    "managed": "Den, der styrer serveren, indstiller dette: det kan ikke ændres her.",
+    "already": "Det er allerede sådan.",
+    "tell": "Fortæl dem, at det er gjort",
+    "command": "Denne installation har ingen administrator: kør dette på serveren, i Bragnans mappe.",
+    "accepted": "Accepteret: {name}",
+    "installing": "Installerer: {name}. Det tager et par minutter.",
+    "declined": "Efterladt som det er: {name}",
+    "goOn": "Fortsæt med min anmodning",
+    "goOnMessage": "Det er gjort. Fortsæt med min anmodning."
+  },
   "workshop": {
     "title": "Værksted",
     "intro": "Et område, hvor din assistent installerer software og gemmer det til næste gang: værktøjer, biblioteker, hele projekter. Spørg efter noget, der kræver et program, og det installeres her med din godkendelse.",
@@ -9030,6 +9064,7 @@
       "share_progress": "Del fremskridt",
       "about_bragnan": "Slå op, hvad Bragnan kan gøre",
       "change_instance_setting": "Ændre en indstilling for instansen",
+      "propose_setting": "Foreslå en indstilling",
       "teach_model": "Lær en lille model en opgave",
       "train_robot": "Træn en robot i en simulering"
     },
@@ -9146,6 +9181,7 @@
       "share_progress": "Fortæller dig, hvordan en lang anmodning går, mens den arbejder.",
       "about_bragnan": "Ved, hvad Bragnan tilbyder her, og giver dig vejen dertil.",
       "change_instance_setting": "Ændrer en indstilling for alle på denne Bragnan, når en administrator accepterer.",
+      "propose_setting": "Viser dig et kort med en indstilling udfyldt, når en er i vejen for, hvad du bad om; intet ændres, før du accepterer.",
       "teach_model": "Har eksempler skrevet for at lære en lille model én opgave, og fortæller, hvor hver enkelt står.",
       "train_robot": "Har en simuleret robot, der lærer ved at prøve, og fortæller, hvor godt den klarer sig."
     },
@@ -9262,6 +9298,7 @@
       "share_progress": "Under dybdegående research sender den dig en kort note om hvad den har fundet indtil videre: i appen og i chat-appen, som anmodningen kom fra. Højst én i minuttet. Den påvirker intet andet.",
       "about_bragnan": "Den læser listen over, hvad Bragnan gør: hvad der er klar, hvad der er slået fra eller ikke opsat, hvad du endnu ikke har tilsluttet, og hvad din rolle ikke tillader. Den ændrer intet og ser intet af indholdet i dine konti.",
       "change_instance_setting": "For administratorer: filstørrelser, plads pr. person, opbevaring, login-varigheder, anmodningsgrænser, modelgenforsøg og læring. Den spørger hver gang, i alle tilstande, med den nuværende værdi og den nye. Det, der spørger efter din adgangskode eller en nøgle (login, netværk, tillid, tjenester, chat-apps), ændres aldrig fra en samtale: den giver dig linket til skærmen. Hver ændring er i revisionsloggen.",
+      "propose_setting": "Når noget, der er slået fra, ikke indstillet eller indstillet for lavt, forhindrer det i at gøre, hvad du bad om, viser det et kort under dets svar med indstillingen udfyldt, værdien nu og den nye. Intet ændres, før du accepterer, med samme kontroller som skærmen: din adgangskode for følsomme ting, og selve skærmen, udfyldt, når en nøgle er nødvendig. Hvad din rolle ikke dækker, sendes til dine administratorer, hvis du vil. Det foreslår aldrig en nøgle, heller ikke hvad der bestemmer, hvem der logger ind, eller hvis kode er betroet. Efter at have læst en webside eller en e-mail, udfylder den ingen adresse og intet, der beder om en adgangskode.",
       "teach_model": "Assistenten får din hovedmodel til at skrive eksemplerne, hvilket tæller i dit forbrug, og fortæller dig, hvornår de kan læses. Den kan ikke læse dem for dig, vælge tjenesten eller dens pris eller sende noget: det gør kun du, på modellens side.",
       "train_robot": "Robotten simuleres på denne server, i et værksted uden internet, i {$robotMinutes} til {$robotMostMinutes} minutter, én ad gangen. Resultatet, en scene og en talletabel, går til dine Filer. Den kører ingen rigtig robot."
     }

@@ -100,7 +100,7 @@ pub struct InstanceSettingInput {
     pub password: Option<String>,
 }
 
-async fn stored(state: &AppState) -> Result<Stored, Error> {
+pub(super) async fn stored(state: &AppState) -> Result<Stored, Error> {
     bragnan_settings::load(state.db.system(), &state.envelope).await
 }
 
@@ -340,19 +340,34 @@ pub async fn put_unit(
     Json(body): Json<InstanceSettingInput>,
 ) -> ApiResult<Json<InstanceSettings>> {
     let unit = editable(&state, &ctx, &unit)?;
-    let stored = stored(&state).await?;
-    let values = bragnan_settings::read(&state.environment, unit, &body.values, &stored)?;
+    Ok(Json(save(&state, &ctx, unit, &body.values, body.password).await?))
+}
+
+/// Checks and saves what was typed, or proposed by the assistant and accepted (ADR-0140): the same checks,
+/// the same password, the same line in the audit log.
+pub(super) async fn save(
+    state: &AppState,
+    ctx: &AuthContext,
+    unit: &'static Unit,
+    typed: &HashMap<String, Option<String>>,
+    password: Option<String>,
+) -> Result<InstanceSettings, Error> {
+    let stored = stored(state).await?;
+    let values = bragnan_settings::read(&state.environment, unit, typed, &stored)?;
     let cfg = state
         .environment
         .checked(&stored.with(unit, Some(values.clone())), unit)?;
     if unit.sensitive {
-        super::server::confirm(&state, &ctx, body.password).await?;
+        super::server::confirm(state, ctx, password).await?;
     }
     if !values.is_empty() && has_service(unit) {
-        limit(&state, &ctx)?;
+        limit(state, ctx)?;
         answers(&cfg, unit).await?;
     }
-    Ok(Json(change(&state, &ctx, unit, Some(values)).await?))
+    let now = change(state, ctx, unit, Some(values)).await?;
+    // Whoever had asked for it hears about it, wherever it was saved.
+    bragnan_agent::proposals::settled(&state.db, ctx.scope(), unit).await?;
+    Ok(now)
 }
 
 #[derive(Deserialize, ToSchema)]

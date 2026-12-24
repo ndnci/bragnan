@@ -42,6 +42,7 @@ pub mod outgoing;
 pub mod pairing;
 pub mod passkeys;
 pub mod platform;
+pub mod proposals;
 pub mod providers;
 pub mod purchases;
 pub mod python_apps;

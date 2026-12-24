@@ -5,6 +5,7 @@
     "save": "Spara",
     "back": "Tillbaka",
     "error": "Något gick fel.",
+    "wrongPassword": "Detta lösenord är inte korrekt.",
     "role": "Din roll på denna instans tillåter inte detta. Fråga någon som hanterar personer där.",
     "offline": "Kan inte nå {host}. Kontrollera din anslutning.",
     "done": "Klar",
@@ -258,6 +259,7 @@
   },
   "inbox": {
     "approvals": "Väntar på ditt svar",
+    "proposals": "Frågad av personer",
     "notifications": "Notiser",
     "empty": "Inget nytt.",
     "markAll": "Markera alla som lästa",

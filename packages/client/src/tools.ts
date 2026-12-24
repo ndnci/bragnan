@@ -16,6 +16,7 @@ export const TOOL_GROUPS = {
     "find_settings",
     "change_setting",
     "change_instance_setting",
+    "propose_setting",
     "show_in_app",
     "view_help",
     "request_feature",

@@ -2632,7 +2632,9 @@
         "slow_request": "Solicitud lenta",
         "feature_request": "Función solicitada",
         "feature_settled": "Tu solicitud de una función",
-        "domain_failing": "Problema con un dominio"
+        "domain_failing": "Problema con un dominio",
+        "setting_request": "Configuración solicitada",
+        "setting_settled": "Tu solicitud de configuración"
       },
       "apps": {
         "request": "Aplicación o skill solicitada",
@@ -2717,7 +2719,8 @@
       "delete": "Cancelar este recordatorio",
       "deleteNamed": "Cancelar el recordatorio {text}",
       "deleteConfirm": "¿Cancelar el recordatorio «{text}»?"
-    }
+    },
+    "proposalsTitle": "Solicitado por personas"
   },
   "notificationSettings": {
     "test": "Enviar una prueba",
@@ -6130,6 +6133,37 @@
       "zendesk": "Tickets, usuarios y artículos."
     }
   },
+  "proposals": {
+    "title": "Configuración propuesta por tu asistente",
+    "askedBy": "{name} solicita esto",
+    "everyone": "Para todos en este Bragnan",
+    "onlyYou": "Solo para ti",
+    "install": "Una parte del servidor para instalar",
+    "empty": "no establecido",
+    "change": "De {before} a {after}",
+    "on": "activado",
+    "off": "desactivado",
+    "outside": "Tu asistente ha leído contenido externo (una página web, un correo electrónico, otro servicio), que podría intentar influir en él. Revisa los valores antes de aceptar.",
+    "accept": "Aceptar",
+    "acceptInstall": "Instalar",
+    "fillIn": "Abrir el formulario",
+    "fillInInfo": "Lo propuesto ya está rellenado. Tú mismo escribes la clave.",
+    "open": "Abrir la pantalla",
+    "ask": "Preguntar a un administrador",
+    "askInfo": "Esto se aplica a todos: decide un administrador. Verá el motivo de arriba y se te informará de su respuesta.",
+    "decline": "No, gracias",
+    "refuse": "Rechazar",
+    "waiting": "Enviado a tus administradores. Se te informará de su respuesta.",
+    "managed": "Quien administra el servidor establece esto: no se puede cambiar aquí.",
+    "already": "Ya es así.",
+    "tell": "Avisar de que está hecho",
+    "command": "Esta instalación no tiene gestor: ejecuta esto en el servidor, en la carpeta de Bragnan.",
+    "accepted": "Aceptado: {name}",
+    "installing": "Instalándose: {name}. Tarda unos minutos.",
+    "declined": "Se deja como está: {name}",
+    "goOn": "Continuar con mi solicitud",
+    "goOnMessage": "Está hecho. Continúa con mi solicitud."
+  },
   "workshop": {
     "title": "Taller",
     "intro": "Un espacio donde tu asistente instala software y lo guarda para la próxima vez: herramientas, bibliotecas, proyectos completos. Pide algo que necesite un programa, y lo instala aquí, con tu acuerdo.",
@@ -9030,6 +9064,7 @@
       "share_progress": "Compartir progreso",
       "about_bragnan": "Consultar qué puede hacer Bragnan",
       "change_instance_setting": "Cambiar una configuración de la instancia",
+      "propose_setting": "Proponer una configuración",
       "teach_model": "Enseñar una tarea a un modelo pequeño",
       "train_robot": "Entrenar un robot en una simulación"
     },
@@ -9146,6 +9181,7 @@
       "share_progress": "Te informa cómo va una solicitud larga, mientras trabaja.",
       "about_bragnan": "Sabe lo que Bragnan ofrece aquí y te da el camino hacia ello.",
       "change_instance_setting": "Cambia una configuración para todos en este Bragnan, una vez que un administrador esté de acuerdo.",
+      "propose_setting": "Te muestra una tarjeta con una configuración rellenada cuando algo interfiere con lo que solicitaste; nada cambia hasta que aceptes.",
       "teach_model": "Tiene ejemplos escritos para enseñar una tarea a un modelo pequeño, e indica en qué punto se encuentra cada uno.",
       "train_robot": "Hace que un robot simulado aprenda mediante prueba y error, e indica qué tan bien lo hace."
     },
@@ -9262,6 +9298,7 @@
       "share_progress": "Durante la investigación profunda, te envía una nota breve de lo que encontró hasta ahora: en la aplicación y en la aplicación de chat de donde provino la solicitud. Como máximo una por minuto. No actúa sobre nada más.",
       "about_bragnan": "Lee la lista de lo que Bragnan hace: qué está listo, qué está desactivado o no configurado, qué no has conectado aún, y qué tu rol no permite. No cambia nada y no ve ningún contenido de tus cuentas.",
       "change_instance_setting": "Para administradores: tamaños de archivo, espacio por persona, retención, duraciones de inicio de sesión, límites de peticiones, reintentos de modelo y aprendizaje. Pregunta cada vez, en cada modo, con el valor actual y el nuevo. Lo que solicita tu contraseña o una clave (inicio de sesión, red, confianza, servicios, aplicaciones de chat) nunca se cambia desde una conversación: te da el enlace a la pantalla. Cada cambio queda en el registro de auditoría.",
+      "propose_setting": "Cuando algo está desactivado, no configurado o configurado demasiado bajo impide que haga lo que solicitaste, muestra una tarjeta debajo de su respuesta con la configuración rellenada, el valor actual y el nuevo. Nada cambia hasta que aceptes, con las mismas comprobaciones que en la pantalla: tu contraseña para lo sensible, y la pantalla misma, rellenada, cuando se necesita una clave. Lo que tu rol no cubre se envía a tus administradores, si lo deseas. Nunca propone una clave, ni lo que decide quién inicia sesión o cuyo código es de confianza. Después de leer una página web o un correo electrónico, no rellena ninguna dirección ni nada que solicite una contraseña.",
       "teach_model": "El asistente hace que tu modelo principal escriba los ejemplos, lo que cuenta en tu uso, y te avisa cuando se pueden leer. No puede leerlos por ti, elegir el servicio o su precio, ni enviar nada: solo tú lo haces, en la página del modelo.",
       "train_robot": "El robot se simula en este servidor, en un taller sin internet, durante {$robotMinutes} a {$robotMostMinutes} minutos, uno a la vez. El resultado, una escena y una tabla de números, va a tus Archivos. No conduce ningún robot real."
     }

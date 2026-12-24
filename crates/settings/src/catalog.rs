@@ -86,6 +86,19 @@ pub struct When {
     pub is: &'static [&'static str],
 }
 
+/// What accepting a change the assistant proposes does (ADR-0140).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Accept {
+    /// It is applied at once.
+    Apply,
+    /// The same, after a recent sign-in or the password.
+    Password,
+    /// Its screen opens with what was proposed filled in: a key is typed there, by the person.
+    Screen,
+    /// It is never proposed: the assistant gives the way to its screen and nothing else.
+    Never,
+}
+
 #[derive(Debug, Clone, Copy)]
 pub struct Unit {
     pub id: &'static str,
@@ -115,6 +128,25 @@ impl Unit {
         !self.sensitive
             && matches!(self.group, Group::Limits | Group::Models)
             && self.fields.iter().all(|f| f.kind != Kind::Secret)
+    }
+
+    /// What accepting a proposal to change it does (ADR-0140). A setting that is not named here opens its
+    /// screen: applying one at once is a choice, made here.
+    pub fn accept(&self) -> Accept {
+        match self.id {
+            // Who signs in, whose code is trusted, who is believed about where a visitor comes from, and
+            // whether anyone may have the server call an address: a page the assistant read must not even
+            // be able to have it filled in.
+            "oidc" | "app_registries" | "app_publishers" | "trusted_proxies" | "webhooks" => Accept::Never,
+            // What Bragnan may reach on the private network, and when its own version changes.
+            "private_mail" | "private_calendars" | "private_apis" | "private_mcp" | "private_vaults"
+            | "private_ssh" | "update_channel" | "auto_updates" => Accept::Password,
+            "max_upload" | "storage_quota" | "trash" | "usage_detail" | "session" | "device" | "api_rate"
+            | "push_contact" | "backups" | "model_retries" | "model_failover" | "learning" | "topics"
+            | "private_hours" | "private_listed" | "request_limits" | "research" | "papers"
+            | "mobile_push" => Accept::Apply,
+            _ => Accept::Screen,
+        }
     }
 
     pub fn field(&self, name: &str) -> Option<&'static Field> {
@@ -1022,6 +1054,54 @@ mod tests {
         let chat = |id: &str| unit(id).is_some_and(Unit::from_chat);
         assert!(chat("max_upload") && chat("request_limits") && chat("learning"));
         assert!(!chat("trusted_proxies") && !chat("app_publishers") && !chat("oidc") && !chat("web_search"));
+    }
+
+    /// Every setting with what accepting a proposal does: a new one opens its screen until somebody writes
+    /// here why it may do more, or less.
+    #[test]
+    fn what_accepting_a_proposal_does_was_decided_for_each_setting() {
+        let of = |accept: Accept| -> Vec<&str> {
+            UNITS
+                .iter()
+                .filter(|u| u.accept() == accept)
+                .map(|u| u.id)
+                .collect()
+        };
+        for u in UNITS {
+            let secret = u.fields.iter().any(|f| f.kind == Kind::Secret);
+            match u.accept() {
+                // Applied by a click: nothing its screen asks the password for, and no key it cannot do without.
+                Accept::Apply => {
+                    assert!(!u.sensitive, "{}", u.id);
+                    assert!(
+                        !u.fields.iter().any(|f| f.kind == Kind::Secret && f.required),
+                        "{}",
+                        u.id
+                    );
+                }
+                Accept::Password => assert!(u.sensitive && !secret, "{}", u.id),
+                // Its screen asks for the password by itself when it must.
+                // Without a key: Signal, whose phone is linked there with a code to scan; Gotify, whose
+                // address is where people's notifications go; and whether this installation is counted,
+                // which is answered where it is explained.
+                Accept::Screen => assert!(
+                    secret || ["signal", "gotify", "install_count"].contains(&u.id),
+                    "{} could be applied: say so in accept()",
+                    u.id
+                ),
+                Accept::Never => assert!(u.sensitive, "{}", u.id),
+            }
+        }
+        assert_eq!(
+            of(Accept::Never),
+            [
+                "oidc",
+                "webhooks",
+                "trusted_proxies",
+                "app_registries",
+                "app_publishers"
+            ]
+        );
     }
 
     #[test]

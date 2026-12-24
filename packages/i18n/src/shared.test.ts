@@ -19,6 +19,8 @@ interface Web {
   };
   composer: Texts & { attachments: Texts; voice: Texts; recent: Texts };
   requestLimits: Texts;
+  proposals: Texts;
+  options: Texts;
   modelChoice: Texts;
   voice: Texts & { modes: Texts };
   presence: { greeting: string; state: Record<string, string>; speech: { approvals: string } };
@@ -91,6 +93,7 @@ function shared() {
             web.requestLimits,
             "title help amount amountIn amountHelp noBudget invalidAmount time timeHelp noTime save chip",
           ),
+          proposals: { ...web.proposals, ...only(web.options, "password passwordWhy signInAgain") },
           models: only(
             web.modelChoice,
             "title intro introFailover none currentInfo pickFirst forNext forAll useSettings chip",

@@ -35,6 +35,7 @@ pub mod media;
 pub mod memory;
 pub mod needs;
 pub mod papers;
+pub mod propose;
 pub mod reminders;
 pub mod research;
 pub mod robots;

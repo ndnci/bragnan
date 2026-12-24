@@ -23,7 +23,7 @@ export default function TabsLayout() {
   const { bottom } = useSafeAreaInsets();
   const { demo } = useApp();
   const inbox = useInboxCount().data;
-  const waiting = (inbox?.pending_approvals ?? 0) + (inbox?.unread ?? 0);
+  const waiting = (inbox?.pending_approvals ?? 0) + (inbox?.pending_proposals ?? 0) + (inbox?.unread ?? 0);
   // Icons alone, unless the person wants their names (Settings). A screen reader says them anyway.
   const named = useChoices()?.tabNames ?? false;
   // With names, high enough for two lines: some languages have no short word for a tab.

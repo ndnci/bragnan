@@ -5,6 +5,7 @@
     "save": "Guardar",
     "back": "Voltar",
     "error": "Algo correu mal.",
+    "wrongPassword": "Esta palavra-passe não está correta.",
     "role": "A sua função nesta instância não permite isso. Pergunte a alguém que gere pessoas lá.",
     "offline": "Não é possível contactar {host}. Verifique a sua ligação.",
     "done": "Concluído",
@@ -258,6 +259,7 @@
   },
   "inbox": {
     "approvals": "A aguardar a sua resposta",
+    "proposals": "Solicitado por pessoas",
     "notifications": "Notificações",
     "empty": "Nada de novo.",
     "markAll": "Marcar tudo como lido",

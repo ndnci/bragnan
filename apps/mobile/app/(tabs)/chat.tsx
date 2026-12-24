@@ -53,6 +53,7 @@ import { useApi, useApp } from "@/state";
 import { AnswerCard, AnswerHead } from "@/ui/AnswerCard";
 import { ApprovalCard } from "@/ui/ApprovalCard";
 import { ApiProposal } from "@/ui/ApiProposal";
+import { Proposal } from "@/ui/Proposal";
 import { Composer } from "@/ui/composer/Composer";
 import { LimitsForm } from "@/ui/composer/LimitsForm";
 import { emptyMessage, uploadAll, type Message } from "@/ui/composer/message";
@@ -621,6 +622,16 @@ export default function Chat() {
                     .filter((s) => s.tool === "api_connect" && s.status === "succeeded" && s.subject)
                     .map((s) => (
                       <ApiProposal key={s.id} id={s.subject?.id ?? ""} />
+                    ))}
+                  {turn.view.steps
+                    .filter((s) => s.subject?.kind === "proposal" && s.status === "succeeded")
+                    .map((s) => (
+                      <Proposal
+                        key={s.id}
+                        id={s.subject?.id ?? ""}
+                        ask={(text) => void send(asking(text), true)}
+                        asking={sending || busy}
+                      />
                     ))}
                   {turn.view.phase === "paused" && turn.view.limit && (
                     <AtLimit runId={turn.runId} limit={turn.view.limit} />

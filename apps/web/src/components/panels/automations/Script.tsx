@@ -143,6 +143,7 @@ export function ScriptReview({ automationId, inChat = false }: { automationId: s
       className="flex shrink-0 flex-col gap-3 rounded-2xl border border-accent/40 bg-bg p-4"
       aria-labelledby={`script-${pending.id}`}
       data-testid="script-review"
+      data-decide=""
     >
       <div className="flex flex-wrap items-center gap-2">
         <h3 id={`script-${pending.id}`} className="m-0 flex-1 text-sm font-medium">

@@ -6032,6 +6032,94 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/proposals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** What people asked for and nobody answered, that the role of the person covers. Oldest first. */
+        get: operations["listProposals"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/proposals/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One's own, or one that was sent to those whose role covers it. */
+        get: operations["getProposal"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/proposals/{id}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Does what is proposed, with the checks of its screen. Refused for what is only done on its screen, or by
+         *     whoever runs the server.
+         */
+        post: operations["acceptProposal"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/proposals/{id}/ask": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sends it to those whose role covers it: they are notified, and the person is told of the answer. */
+        post: operations["askForProposal"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/proposals/{id}/decline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Leaves it as it is, and tells whoever asked. */
+        post: operations["declineProposal"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/providers": {
         parameters: {
             query?: never;
@@ -12502,12 +12590,22 @@ export interface components {
              * @description Approvals waiting for the user (shown with notifications).
              */
             pending_approvals: number;
+            /**
+             * Format: int64
+             * @description What people asked for and the role of the user covers (ADR-0140).
+             */
+            pending_proposals: number;
             /** Format: int64 */
             unread: number;
         };
         InboxCount: {
             /** Format: int64 */
             pending_approvals: number;
+            /**
+             * Format: int64
+             * @description What people asked for and the role of the user covers (ADR-0140).
+             */
+            pending_proposals: number;
             /** Format: int64 */
             unread: number;
         };
@@ -14783,6 +14881,68 @@ export interface components {
         ProblemField: {
             code: string;
             field: string;
+        };
+        Proposal: {
+            /** @description What it is for, and in which unit it counts. */
+            about?: string | null;
+            changes: components["schemas"]["ProposedChange"][];
+            /** @description The command to run, for `command`. */
+            command?: string | null;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            decided_at?: string | null;
+            has_password: boolean;
+            /** Format: uuid */
+            id: string;
+            /** @description `feature`, `instance`, `personal` or `part`. */
+            kind: string;
+            /** @description It was proposed to the person who reads this. */
+            mine: boolean;
+            /** @description Its name, in the person's language. */
+            name: string;
+            needs_password: boolean;
+            /** @description What it is for, in the assistant's words. */
+            note: string;
+            /** @description The request had read content from outside before it was proposed. */
+            outside: boolean;
+            /** @description The address of that section, for what is not the web app. */
+            path?: string | null;
+            /**
+             * Format: uuid
+             * @description The request it was proposed in, for its owner.
+             */
+            run_id?: string | null;
+            /** @description The section of the app that shows it. */
+            section: string;
+            /** @description `open`, `asked`, `accepted`, `declined` or `replaced`. */
+            status: string;
+            step: components["schemas"]["ProposalStep"];
+            target: string;
+            user_name: string;
+            /** @description The values, by field, to fill in its form. */
+            wanted: {
+                [key: string]: string;
+            };
+        };
+        ProposalAcceptance: {
+            /** @description The password, when `needs_password`. */
+            password?: string | null;
+        };
+        /**
+         * @description What the person can do with a proposal.
+         * @enum {string}
+         */
+        ProposalStep: "apply" | "password" | "screen" | "open" | "command" | "ask" | "wait" | "managed" | "done" | "answered";
+        /** @description One field a proposal changes. */
+        ProposedChange: {
+            after?: string | null;
+            /** @description What it is now; `null` when it is empty, or not the person's to know. */
+            before?: string | null;
+            /** @description The field, when the setting has several. */
+            name?: string | null;
+            /** @description The values are `true` and `false`, for the app to say in its own words. */
+            toggle: boolean;
         };
         /** @description "Why does the agent know this?" */
         Provenance: {
@@ -33099,6 +33259,193 @@ export interface operations {
                 content?: never;
             };
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    listProposals: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Proposal"][];
+                };
+            };
+        };
+    };
+    getProposal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Proposal"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    acceptProposal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProposalAcceptance"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Proposal"];
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    askForProposal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Proposal"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    declineProposal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Proposal"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };

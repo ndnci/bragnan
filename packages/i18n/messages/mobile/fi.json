@@ -5,6 +5,7 @@
     "save": "Tallenna",
     "back": "Takaisin",
     "error": "Jotain meni pieleen.",
+    "wrongPassword": "Tämä salasana ei ole oikein.",
     "role": "Roolisi tässä instanssissa ei salli tätä. Kysy joltakulta, joka hallinnoi ihmisiä siellä.",
     "offline": "Ei yhteyttä kohteeseen {host}. Tarkista verkkoyhteys.",
     "done": "Valmis",
@@ -258,6 +259,7 @@
   },
   "inbox": {
     "approvals": "Odottaa vastaustasi",
+    "proposals": "Ihmisten kysytyt",
     "notifications": "Ilmoitukset",
     "empty": "Ei mitään uutta.",
     "markAll": "Merkitse kaikki luetuiksi",

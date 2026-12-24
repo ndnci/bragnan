@@ -169,7 +169,11 @@ describe("the inbox", () => {
     const decided = await ask("POST", `/approvals/${asked[0]!.id}/decide`, { approve: true, all: true });
     expect(decided).toMatchObject({ status: "approved", remember: "once" });
     expect(await waiting(ask)).toEqual([]);
-    expect(await ask("GET", "/notifications/count")).toEqual({ unread: 2, pending_approvals: 0 });
+    expect(await ask("GET", "/notifications/count")).toEqual({
+      unread: 2,
+      pending_approvals: 0,
+      pending_proposals: 0,
+    });
     const left = await ask<{ status: string }[]>("GET", "/tasks?place=all");
     expect(left.some((t) => t.status === "done")).toBe(false);
   });

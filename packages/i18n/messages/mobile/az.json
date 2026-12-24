@@ -5,6 +5,7 @@
     "save": "Yadda saxla",
     "back": "Geri",
     "error": "Nəsə səhv getdi.",
+    "wrongPassword": "Bu şifrə düzgün deyil.",
     "role": "Bu instansiyadakı rolunuz buna icazə vermir. Orada insanları idarə edən birindən soruşun.",
     "offline": "{host} ilə əlaqə qurmaq mümkün deyil. Bağlantınızı yoxlayın.",
     "done": "Hazır",
@@ -258,6 +259,7 @@
   },
   "inbox": {
     "approvals": "Cavabınızı gözləyir",
+    "proposals": "İnsanlar tərəfindən soruşulub",
     "notifications": "Bildirişlər",
     "empty": "Yeni heç nə yoxdur.",
     "markAll": "Hamısını oxunmuş kimi qeyd et",

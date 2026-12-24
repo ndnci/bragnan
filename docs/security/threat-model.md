@@ -263,6 +263,13 @@ A user, a webhook URL or the model makes the server call `169.254.169.254` or a 
   critical tool, approved every time, which turns the feature on with the rights of the administrator
   who approves and otherwise sends the administrators a request. Injected content can make it ask, never
   turn one on. A request is not offered the tools of a feature that is off.
+- A setting the assistant proposes (`propose_setting`, ADR-0140) changes nothing until a person accepts it, through
+  the code of its screen: the same role, password and audit line. No tool reaches that acceptance. Injected content
+  could make it propose something harmful, for a click too fast to accept. So a key, single sign-on, trusted
+  publishers and proxies are never proposed; once the request has read outside content, neither is an address, a list
+  or anything that asks for a password, and the card says that such content was read. Values shown on a card do not
+  change: others are another card. The database refuses that anyone accepts what their role does not cover, and a
+  member never reads the value a setting of the instance has.
 - The containers of the sandbox follow the size of the server and give way first when memory or
   processors run short (ADR-0091), so that a program cannot take Bragnan or its database down with it.
 - Runs with internet access (`run_code_online`, ADR-0026) are an external, sensitive tool: the

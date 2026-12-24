@@ -53,6 +53,16 @@ its Conventional Commits.
 - **Long texts have room.** In about thirty places, a question, a name or an explanation was squeezed into a narrow column beside its
   buttons: the buttons go under it when both do not fit. A very long question is folded in the window of its request, with **Show more**.
 
+### Settings
+- **Bragnan proposes the setting that is in its way.** When something is off, not set up or set too low for what you asked, a
+  card under the answer shows the value now, the new one and why. **Accept** does it at once; a key is typed in the form, already
+  filled in; what is sensitive asks for your password. Nothing changes before you accept.
+- **Not an administrator? Ask one in one click.** They get the same card in their inbox, and you are told of the answer, with a
+  button to go on with your request. In the web app, on the phone and in the terminal (`bragnan inbox --answer`).
+- Requests for a feature that is off now reach the people who may set it up, and wait in their inbox.
+- A card that waits for your decision under an answer is shown from its top: you see what you accept, also in a small window.
+- The inbox of the phone app reads what is new each time you open it.
+
 ### Pictures
 - **The pictures you send are seen**, small under what you asked, and as large as the screen with a press. A video or a sound opens in
   Files. In the browser and in the phone app.

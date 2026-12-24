@@ -102,15 +102,19 @@ pub(crate) async fn sign_in(
     state: &AppState,
     ctx: &bragnan_identity::session::AuthContext,
 ) -> Result<(bool, bool), Error> {
-    let (created, has_password): (OffsetDateTime, bool) = sqlx::query_as(
-        "SELECT s.created_at, u.password_hash IS NOT NULL FROM sessions s JOIN users u ON u.id = s.user_id
-          WHERE s.id = $1",
+    // An API token has no session: nobody just signed in.
+    let (created, has_password): (Option<OffsetDateTime>, bool) = sqlx::query_as(
+        "SELECT s.created_at, u.password_hash IS NOT NULL
+           FROM users u LEFT JOIN sessions s ON s.id = $1 AND s.user_id = u.id
+          WHERE u.id = $2",
     )
     .bind(ctx.session_id)
+    .bind(ctx.user_id)
     .fetch_one(state.db.system())
     .await
     .map_err(db_err)?;
-    Ok((OffsetDateTime::now_utc() - created < RECENT_SIGN_IN, has_password))
+    let recent = created.is_some_and(|at| OffsetDateTime::now_utc() - at < RECENT_SIGN_IN);
+    Ok((recent, has_password))
 }
 
 /// Before something that changes what Bragnan runs or trusts: a recent sign-in, or the password.
@@ -199,6 +203,16 @@ pub async fn start_job(
     Authed(ctx): Authed,
     Json(req): Json<JobRequest>,
 ) -> ApiResult<(axum::http::StatusCode, Json<Job>)> {
+    let job = start(&state, &ctx, req).await?;
+    Ok((axum::http::StatusCode::ACCEPTED, Json(job)))
+}
+
+/// Has the manager do it, once the person confirmed who they are.
+pub(super) async fn start(
+    state: &AppState,
+    ctx: &bragnan_identity::session::AuthContext,
+    req: JobRequest,
+) -> Result<Job, Error> {
     let manager = state.manager.as_ref().ok_or_else(|| {
         Error::new(
             ErrorKind::Conflict,
@@ -207,22 +221,22 @@ pub async fn start_job(
     })?;
     // A main domain is chosen among verified domains, in Administration → Domains (ADR-0075).
     if matches!(req.action, Action::MainDomain { .. }) {
-        return Err(Error::field("action", "use_domains").into());
+        return Err(Error::field("action", "use_domains"));
     }
     // A backup changes nothing that runs; everything else needs a recent sign-in or the password.
     match req.action {
         Action::Backup => {}
         // The machine may do more than run Bragnan: signing in ten minutes ago is not enough.
-        Action::Reboot => with_password(&state, &ctx, req.password).await?,
-        _ => confirm(&state, &ctx, req.password).await?,
+        Action::Reboot => with_password(state, ctx, req.password).await?,
+        _ => confirm(state, ctx, req.password).await?,
     }
     if let Action::Update { version } = &req.action {
-        let offered = super::updates::offered(&state).await?;
+        let offered = super::updates::offered(state).await?;
         if !offered
             .iter()
             .any(|r| r.version == *version && r.bundle.is_some())
         {
-            return Err(Error::field("version", "not_offered").into());
+            return Err(Error::field("version", "not_offered"));
         }
     }
     let job = manager.start(&req.action, Keep::from_config(&state.cfg)).await?;
@@ -238,7 +252,7 @@ pub async fn start_job(
     };
     audit(&mut tx, entry).await?;
     tx.commit().await.map_err(db_err)?;
-    Ok((axum::http::StatusCode::ACCEPTED, Json(job)))
+    Ok(job)
 }
 
 #[utoipa::path(get, operation_id = "getServerJobLog", path = "/api/v1/admin/server/jobs/log", tag = "health",

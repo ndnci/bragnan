@@ -2632,7 +2632,9 @@
         "slow_request": "Slow request",
         "feature_request": "Feature asked for",
         "feature_settled": "Your request for a feature",
-        "domain_failing": "Problem with a domain"
+        "domain_failing": "Problem with a domain",
+        "setting_request": "Setting asked for",
+        "setting_settled": "Your request for a setting"
       },
       "apps": {
         "request": "App or skill asked for",
@@ -2717,7 +2719,8 @@
       "delete": "Cancel this reminder",
       "deleteNamed": "Cancel the reminder {text}",
       "deleteConfirm": "Cancel the reminder “{text}”?"
-    }
+    },
+    "proposalsTitle": "Asked by people"
   },
   "notificationSettings": {
     "test": "Send a test",
@@ -6130,6 +6133,37 @@
       "zendesk": "Tickets, users and articles."
     }
   },
+  "proposals": {
+    "title": "Setting proposed by your assistant",
+    "askedBy": "{name} asks for this",
+    "everyone": "For everyone on this Bragnan",
+    "onlyYou": "For you only",
+    "install": "A part of the server to install",
+    "empty": "not set",
+    "change": "From {before} to {after}",
+    "on": "on",
+    "off": "off",
+    "outside": "Your assistant had read content from outside (a web page, an email, another service), which could try to steer it. Check the values before you accept.",
+    "accept": "Accept",
+    "acceptInstall": "Install",
+    "fillIn": "Open the form",
+    "fillInInfo": "What is proposed is already filled in. You type the key yourself.",
+    "open": "Open the screen",
+    "ask": "Ask an administrator",
+    "askInfo": "This applies to everyone: an administrator decides. They see the reason above, and you are told of their answer.",
+    "decline": "No, thanks",
+    "refuse": "Decline",
+    "waiting": "Sent to your administrators. You will be told of their answer.",
+    "managed": "Whoever runs the server sets this: it cannot be changed here.",
+    "already": "It is already so.",
+    "tell": "Tell them it is done",
+    "command": "This installation has no manager: run this on the server, in the folder of Bragnan.",
+    "accepted": "Accepted: {name}",
+    "installing": "Being installed: {name}. It takes a few minutes.",
+    "declined": "Left as it is: {name}",
+    "goOn": "Go on with my request",
+    "goOnMessage": "It is done. Go on with my request."
+  },
   "workshop": {
     "title": "Workshop",
     "intro": "A space where your assistant installs software and keeps it for next time: tools, libraries, whole projects. Ask for something that needs a program, and it installs it here, with your agreement.",
@@ -9030,6 +9064,7 @@
       "share_progress": "Share progress",
       "about_bragnan": "Look up what Bragnan can do",
       "change_instance_setting": "Change a setting of the instance",
+      "propose_setting": "Propose a setting",
       "teach_model": "Teach a small model a task",
       "train_robot": "Train a robot in a simulation"
     },
@@ -9146,6 +9181,7 @@
       "share_progress": "Tells you how a long request is going, while it works.",
       "about_bragnan": "Knows what Bragnan offers here and gives you the way to it.",
       "change_instance_setting": "Changes a setting for everyone on this Bragnan, once an administrator agrees.",
+      "propose_setting": "Shows you a card with a setting filled in when one is in the way of what you asked; nothing changes before you accept.",
       "teach_model": "Has examples written to teach a small model one task, and says where each one stands.",
       "train_robot": "Has a simulated robot learn by trying, and says how well it does."
     },
@@ -9262,6 +9298,7 @@
       "share_progress": "During deep research, sends you a short note of what it found so far: in the app, and in the chat app the request came from. At most one a minute. It acts on nothing else.",
       "about_bragnan": "It reads the list of what Bragnan does: what is ready, what is off or not set up, what you have not connected yet, and what your role does not allow. It changes nothing, and sees none of the content of your accounts.",
       "change_instance_setting": "For administrators: file sizes, space per person, retention, sign-in durations, limits of requests, model retries and learning. It asks every time, in every mode, with the value now and the new one. What asks for your password or a key (sign-in, network, trust, services, chat apps) is never changed from a conversation: it gives you the link to the screen. Every change is in the audit log.",
+      "propose_setting": "When something off, not set up or set too low keeps it from doing what you asked, it shows a card under its answer with the setting filled in, the value now and the new one. Nothing changes until you accept, with the same checks as the screen: your password for what is sensitive, and the screen itself, filled in, when a key is needed. What your role does not cover is sent to your administrators, if you want. It never proposes a key, nor what decides who signs in or whose code is trusted. After reading a web page or an email, it fills in no address and nothing that asks for a password.",
       "teach_model": "The assistant has your main model write the examples, which counts in your usage, and tells you when they can be read. It cannot read them for you, choose the service or its price, or send anything: only you do, on the page of the model.",
       "train_robot": "The robot is simulated on this server, in a workshop without internet, for {$robotMinutes} to {$robotMostMinutes} minutes, one at a time. The result, a scene and a table of numbers, goes to your Files. It drives no real robot."
     }

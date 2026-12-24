@@ -569,6 +569,8 @@ pub struct Inbox {
     pub unread: i64,
     /// Approvals waiting for the user (shown with notifications).
     pub pending_approvals: i64,
+    /// What people asked for and the role of the user covers (ADR-0140).
+    pub pending_proposals: i64,
 }
 
 async fn pending_approvals(tx: &mut Tx) -> Result<i64, Error> {
@@ -601,11 +603,13 @@ pub async fn list_notifications(
     .await?;
     let unread = notify::unread_count(&mut tx).await?;
     let pending_approvals = pending_approvals(&mut tx).await?;
+    let pending_proposals = bragnan_agent::proposals::count(&mut tx).await?;
     commit(tx).await?;
     Ok(Json(Inbox {
         items,
         unread,
         pending_approvals,
+        pending_proposals,
     }))
 }
 
@@ -613,6 +617,8 @@ pub async fn list_notifications(
 pub struct InboxCount {
     pub unread: i64,
     pub pending_approvals: i64,
+    /// What people asked for and the role of the user covers (ADR-0140).
+    pub pending_proposals: i64,
 }
 
 #[utoipa::path(get, operation_id = "countNotifications", path = "/api/v1/notifications/count", tag = "notifications",
@@ -624,10 +630,12 @@ pub async fn count_notifications(
     let mut tx = state.db.scoped(ctx.scope()).await?;
     let unread = notify::unread_count(&mut tx).await?;
     let pending_approvals = pending_approvals(&mut tx).await?;
+    let pending_proposals = bragnan_agent::proposals::count(&mut tx).await?;
     commit(tx).await?;
     Ok(Json(InboxCount {
         unread,
         pending_approvals,
+        pending_proposals,
     }))
 }
 

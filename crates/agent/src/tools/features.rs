@@ -16,6 +16,7 @@ use bragnan_sandbox::client::SandboxClient;
 use bragnan_sandbox::images::ImageState;
 use serde_json::{Value, json};
 
+use super::propose::PROPOSE;
 use super::{Effect, Refusal, Risk, Subject, Tool, ToolCtx, ToolDef, ToolError, ToolOutput};
 use crate::feature_requests::{self as requests, Feature, Here, Setup};
 use crate::sandbox_features::{self as features, Features};
@@ -137,14 +138,18 @@ impl RequestFeature {
             );
         }
         // Set up in Administration, where the service is chosen and the server may ask for a recent
-        // sign-in: an administrator goes there, anyone else asks them to.
+        // sign-in: an administrator gets a card with it filled in or goes there, anyone else asks them to.
         if let Some((_, path)) = feature.set_up_in() {
+            let card = match feature.proposed_as() {
+                Some(ids) => format!("Propose it with {PROPOSE} ({ids}), or give"),
+                None => "Give".to_owned(),
+            };
             return asked.admin.then(|| Refusal {
                 summary: "An administrator sets this up in Administration.",
                 told: format!(
-                    "This is set up in Administration, and the person is an administrator: tell them in \
-                     a sentence what it brings, with this link to the screen: [words]({path}). Do what you \
-                     can without it."
+                    "The person is an administrator and sets this up themselves. {card} them this link to \
+                     the screen: [words]({path}). Tell them in a sentence what it brings, and do what you can \
+                     without it."
                 ),
             });
         }

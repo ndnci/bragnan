@@ -129,6 +129,14 @@ notification channels, quiet hours, daily digest, browser recording). The answer
 Permissions, sign-in, keys and spending limits are never changed from the chat: Bragnan tells you
 where they are. ([ADR-0040](../architecture/adr/0040-settings-from-the-chat.md))
 
+**When a setting is in its way, it proposes it.** A file is too large, no search service is set up, the voice is not
+installed: a card under the answer shows the setting, the value now, the new one and why. **Accept** does it with the
+checks of its screen: your password for what is sensitive, and the form already filled in when a key is needed, which you
+type yourself. Nothing changes before that. If your role does not cover it, **Ask an administrator** sends them the same
+card: it waits in their inbox, and you are told of the answer, with a button to go on with your request. In a terminal, the
+card follows the answer, and `bragnan inbox --answer` shows what people asked you.
+([ADR-0140](../architecture/adr/0140-the-assistant-proposes-settings.md))
+
 ## Showing the way
 
 Ask "where do I add a model?" or "I can't find my tasks": Bragnan opens the right screen, darkens

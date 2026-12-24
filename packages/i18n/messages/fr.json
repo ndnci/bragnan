@@ -2632,7 +2632,9 @@
         "slow_request": "Requête lente",
         "feature_request": "Fonctionnalité demandée",
         "feature_settled": "Votre demande de fonctionnalité",
-        "domain_failing": "Problème avec un domaine"
+        "domain_failing": "Problème avec un domaine",
+        "setting_request": "Réglage demandé",
+        "setting_settled": "Votre demande de réglage"
       },
       "apps": {
         "request": "Application ou skill demandé",
@@ -2717,7 +2719,8 @@
       "delete": "Annuler ce rappel",
       "deleteNamed": "Annuler le rappel {text}",
       "deleteConfirm": "Annuler le rappel « {text} » ?"
-    }
+    },
+    "proposalsTitle": "Demandé par des personnes"
   },
   "notificationSettings": {
     "test": "Envoyer un test",
@@ -6130,6 +6133,37 @@
       "zendesk": "Tickets, utilisateurs et articles."
     }
   },
+  "proposals": {
+    "title": "Réglage proposé par votre assistant",
+    "askedBy": "{name} demande ceci",
+    "everyone": "Pour tout le monde sur ce Bragnan",
+    "onlyYou": "Pour vous uniquement",
+    "install": "Une partie du serveur à installer",
+    "empty": "non défini",
+    "change": "De {before} à {after}",
+    "on": "activé",
+    "off": "désactivé",
+    "outside": "Votre assistant a lu du contenu provenant de l'extérieur (une page web, un e-mail, un autre service), ce qui pourrait tenter de l'influencer. Vérifiez les valeurs avant d'accepter.",
+    "accept": "Accepter",
+    "acceptInstall": "Installer",
+    "fillIn": "Ouvrir le formulaire",
+    "fillInInfo": "Ce qui est proposé est déjà rempli. Vous saisissez vous-même la clé.",
+    "open": "Ouvrir l'écran",
+    "ask": "Demander à un administrateur",
+    "askInfo": "Ceci s'applique à tout le monde : un administrateur décide. Il voit la raison ci-dessus, et vous serez informé de sa réponse.",
+    "decline": "Non, merci",
+    "refuse": "Refuser",
+    "waiting": "Envoyé à vos administrateurs. Vous serez informé de leur réponse.",
+    "managed": "Celui qui gère le serveur définit ceci : cela ne peut pas être modifié ici.",
+    "already": "C'est déjà le cas.",
+    "tell": "Leur dire que c'est fait",
+    "command": "Cette installation n'a pas de gestionnaire : exécutez ceci sur le serveur, dans le dossier de Bragnan.",
+    "accepted": "Accepté : {name}",
+    "installing": "En cours d'installation : {name}. Cela prend quelques minutes.",
+    "declined": "Laissé tel quel : {name}",
+    "goOn": "Continuer ma demande",
+    "goOnMessage": "C'est fait. Continuez ma demande."
+  },
   "workshop": {
     "title": "Atelier",
     "intro": "Un espace où votre assistant installe des logiciels et les conserve pour la prochaine fois : outils, bibliothèques, projets entiers. Demandez quelque chose qui nécessite un programme, et il l’installe ici, avec votre accord.",
@@ -9030,6 +9064,7 @@
       "share_progress": "Partager la progression",
       "about_bragnan": "Rechercher ce que Bragnan peut faire",
       "change_instance_setting": "Modifier un paramètre de l'instance",
+      "propose_setting": "Proposer un réglage",
       "teach_model": "Enseigner une tâche à un petit modèle",
       "train_robot": "Entraîner un robot dans une simulation"
     },
@@ -9146,6 +9181,7 @@
       "share_progress": "Vous dit où en est une longue demande, pendant qu’elle travaille.",
       "about_bragnan": "Sait ce que Bragnan propose ici et vous donne le moyen d'y accéder.",
       "change_instance_setting": "Modifie un paramètre pour tous les utilisateurs de ce Bragnan, une fois qu'un administrateur est d'accord.",
+      "propose_setting": "Affiche une carte avec un réglage prérempli lorsque celui-ci bloque votre demande ; rien ne change avant que vous n'acceptiez.",
       "teach_model": "Contient des exemples rédigés pour enseigner une tâche à un petit modèle, et indique où en est chacun.",
       "train_robot": "Fait apprendre un robot simulé par essais, et indique ses performances."
     },
@@ -9262,6 +9298,7 @@
       "share_progress": "Pendant une recherche approfondie, vous envoie une courte note de ce qu’elle a trouvé jusqu’ici : dans l’application, et dans la messagerie d’où vient la demande. Au plus une par minute. N’agit sur rien d’autre.",
       "about_bragnan": "Il lit la liste de ce que Bragnan fait : ce qui est prêt, ce qui est désactivé ou non configuré, ce que vous n'avez pas encore connecté, et ce que votre rôle ne permet pas. Il ne change rien et ne voit aucun contenu de vos comptes.",
       "change_instance_setting": "Pour les administrateurs : tailles de fichiers, espace par personne, rétention, durées de connexion, limites de requêtes, tentatives de modèle et apprentissage. Il demande à chaque fois, dans tous les modes, avec la valeur actuelle et la nouvelle. Ce qui nécessite votre mot de passe ou une clé (connexion, réseau, confiance, services, applications de chat) n'est jamais modifié depuis une conversation : il vous donne le lien vers l'écran. Chaque modification est consignée dans le journal d'audit.",
+      "propose_setting": "Lorsque quelque chose est désactivé, non configuré ou réglé trop bas et empêche l'exécution de votre demande, une carte s'affiche sous sa réponse avec le réglage prérempli, la valeur actuelle et la nouvelle. Rien ne change tant que vous n'acceptez pas, avec les mêmes vérifications que l'écran : votre mot de passe pour ce qui est sensible, et l'écran lui-même, prérempli, lorsqu'une clé est nécessaire. Ce qui dépasse votre rôle est envoyé à vos administrateurs, si vous le souhaitez. Il ne propose jamais de clé, ni ce qui décide qui se connecte ou dont le code est approuvé. Après avoir lu une page web ou un e-mail, il ne remplit aucune adresse et rien qui demande un mot de passe.",
       "teach_model": "L’assistant fait rédiger les exemples par votre modèle principal, ce qui compte dans votre utilisation, et vous prévient quand ils peuvent être lus. Il ne peut pas les lire pour vous, choisir le service ou son prix, ni envoyer quoi que ce soit : vous seul le faites, sur la page du modèle.",
       "train_robot": "Le robot est simulé sur ce serveur, dans un atelier sans accès Internet, pendant {$robotMinutes} à {$robotMostMinutes} minutes, un à la fois. Le résultat, une scène et un tableau de nombres, va dans vos Fichiers. Il ne conduit aucun robot réel."
     }

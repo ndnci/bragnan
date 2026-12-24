@@ -79,7 +79,7 @@ script nobody can answer: the approval waits, and `bragnan inbox --answer` asks 
 | `bragnan requests search` | those with all these words; `requests find` lets your assistant look, from what you remember |
 | `bragnan requests helpers` | the helpers of a request and what each does; `--stop 3` stops the third alone |
 | `bragnan private` | your private conversations that are still there; `--delete <id>`, `--delete-all` |
-| `bragnan inbox` | what waits for your answer, and what you did not read; `--answer` answers it |
+| `bragnan inbox` | what waits for your answer, settings people asked for, and what you did not read; `--answer` answers them |
 | `bragnan memory` | what is remembered; `memory search`, `add`, `forget` |
 | `bragnan topics` | your topics |
 | `bragnan files` | your files; `files get`, `put`, `edit`, `trash` |

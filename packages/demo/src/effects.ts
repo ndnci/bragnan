@@ -307,6 +307,7 @@ function countInbox(s: State) {
   const count = {
     unread: unread(all),
     pending_approvals: items(s.entries.get(`GET ${V1}/approvals`)?.body).length,
+    pending_proposals: 0,
   };
   for (const k of [`GET ${V1}/notifications/count`, ...s.keysOf(`${V1}/notifications`)]) {
     const body = s.entries.get(k)?.body;

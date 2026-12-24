@@ -2632,7 +2632,9 @@
         "slow_request": "Långsam begäran",
         "feature_request": "Funktion efterfrågad",
         "feature_settled": "Din begäran om en funktion",
-        "domain_failing": "Problem med en domän"
+        "domain_failing": "Problem med en domän",
+        "setting_request": "Inställning efterfrågad",
+        "setting_settled": "Din begäran om en inställning"
       },
       "apps": {
         "request": "App eller färdighet efterfrågad",
@@ -2717,7 +2719,8 @@
       "delete": "Avbryt denna påminnelse",
       "deleteNamed": "Avbryt påminnelsen {text}",
       "deleteConfirm": "Avbryt påminnelsen “{text}”?"
-    }
+    },
+    "proposalsTitle": "Efterfrågat av personer"
   },
   "notificationSettings": {
     "test": "Skicka ett test",
@@ -6130,6 +6133,37 @@
       "zendesk": "Ärenden, användare och artiklar."
     }
   },
+  "proposals": {
+    "title": "Inställning föreslagen av din assistent",
+    "askedBy": "{name} efterfrågar detta",
+    "everyone": "För alla på denna Bragnan",
+    "onlyYou": "Endast för dig",
+    "install": "En del av servern att installera",
+    "empty": "inte inställt",
+    "change": "Från {before} till {after}",
+    "on": "på",
+    "off": "av",
+    "outside": "Din assistent har läst innehåll utifrån (en webbsida, ett e-postmeddelande, en annan tjänst), vilket kan försöka påverka den. Kontrollera värdena innan du accepterar.",
+    "accept": "Acceptera",
+    "acceptInstall": "Installera",
+    "fillIn": "Öppna formuläret",
+    "fillInInfo": "Det som föreslås är redan ifyllt. Du skriver nyckeln själv.",
+    "open": "Öppna skärmen",
+    "ask": "Fråga en administratör",
+    "askInfo": "Detta gäller alla: en administratör bestämmer. De ser orsaken ovan, och du får veta deras svar.",
+    "decline": "Nej tack",
+    "refuse": "Avböj",
+    "waiting": "Skickat till dina administratörer. Du får veta deras svar.",
+    "managed": "Den som kör servern ställer in detta: det kan inte ändras här.",
+    "already": "Det är redan så.",
+    "tell": "Berätta för dem att det är klart",
+    "command": "Denna installation har ingen chef: kör detta på servern, i mappen för Bragnan.",
+    "accepted": "Accepterad: {name}",
+    "installing": "Installeras: {name}. Det tar några minuter.",
+    "declined": "Lämnat som det är: {name}",
+    "goOn": "Fortsätt med min begäran",
+    "goOnMessage": "Det är klart. Fortsätt med min begäran."
+  },
   "workshop": {
     "title": "Verkstad",
     "intro": "Ett utrymme där din assistent installerar programvara och behåller den till nästa gång: verktyg, bibliotek, hela projekt. Be om något som behöver ett program, så installerar den det här, med ditt godkännande.",
@@ -9030,6 +9064,7 @@
       "share_progress": "Dela framsteg",
       "about_bragnan": "Slå upp vad Bragnan kan göra",
       "change_instance_setting": "Ändra en inställning för instansen",
+      "propose_setting": "Föreslå en inställning",
       "teach_model": "Lär en liten modell en uppgift",
       "train_robot": "Träna en robot i en simulering"
     },
@@ -9146,6 +9181,7 @@
       "share_progress": "Berättar hur en lång förfrågan går, medan den arbetar.",
       "about_bragnan": "Vet vad Bragnan erbjuder här och ger dig vägen till det.",
       "change_instance_setting": "Ändrar en inställning för alla på denna Bragnan, när en administratör godkänner.",
+      "propose_setting": "Visar dig ett kort med en ifylld inställning när en är i vägen för det du bad om; inget ändras innan du accepterar.",
       "teach_model": "Har exempel skrivna för att lära en liten modell en uppgift, och anger var var och en står.",
       "train_robot": "Har en simulerad robot som lär sig genom att försöka, och anger hur bra den klarar sig."
     },
@@ -9262,6 +9298,7 @@
       "share_progress": "Under djupforskning skickar den en kort anteckning om vad den hittat hittills: i appen och i chattappen som förfrågan kom från. Högst en per minut. Den påverkar inget annat.",
       "about_bragnan": "Den läser listan över vad Bragnan gör: vad som är redo, vad som är avstängt eller inte inställt, vad du inte har anslutit än och vad din roll inte tillåter. Den ändrar inget och ser inget av innehållet i dina konton.",
       "change_instance_setting": "För administratörer: filstorlekar, utrymme per person, lagringstid, inloggningstider, begränsningar av förfrågningar, modellförsök och inlärning. Den frågar varje gång, i varje läge, med nuvarande värde och det nya. Det som ber om ditt lösenord eller en nyckel (inloggning, nätverk, förtroende, tjänster, chattappar) ändras aldrig från en konversation: den ger dig länken till skärmen. Varje ändring finns i granskningsloggen.",
+      "propose_setting": "När något som är avstängt, inte inställt eller inställt för lågt hindrar den från att göra det du bad om, visar den ett kort under sitt svar med inställningen ifylld, värdet nu och det nya. Inget ändras förrän du accepterar, med samma kontroller som skärmen: ditt lösenord för känsliga saker, och själva skärmen, ifylld, när en nyckel behövs. Det som din roll inte täcker skickas till dina administratörer, om du vill. Den föreslår aldrig en nyckel, inte heller det som bestämmer vem som loggar in eller vems kod som är betrodd. Efter att ha läst en webbsida eller ett e-postmeddelande fyller den inte i någon adress och inget som ber om ett lösenord.",
       "teach_model": "Assistenten låter din huvudmodell skriva exemplen, vilket räknas i din användning, och meddelar dig när de kan läsas. Den kan inte läsa dem åt dig, välja tjänsten eller dess pris, eller skicka något: bara du gör det, på modellens sida.",
       "train_robot": "Roboten simuleras på denna server, i en verkstad utan internet, i {$robotMinutes} till {$robotMostMinutes} minuter, en i taget. Resultatet, en scen och en tabell med siffror, går till dina Filer. Den styr ingen riktig robot."
     }

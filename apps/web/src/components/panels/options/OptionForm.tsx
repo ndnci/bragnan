@@ -76,22 +76,39 @@ function usePasswordCheck(setting: InstanceSetting) {
 }
 
 /** Changes a setting. A service comes with the steps to register Bragnan there. */
-export function OptionForm({ setting, onClose }: { setting: InstanceSetting | null; onClose: () => void }) {
+export function OptionForm({
+  setting,
+  proposed,
+  onClose,
+}: {
+  setting: InstanceSetting | null;
+  /** Values the assistant proposes, by field (ADR-0140): filled in, for the person to check. */
+  proposed?: Record<string, string>;
+  onClose: () => void;
+}) {
   const t = useTranslations("options");
   return (
     <FormModal opened={!!setting} onClose={onClose} title={setting ? t(`units.${setting.id}.name`) : ""}>
-      {setting && <Fields setting={setting} onClose={onClose} />}
+      {setting && <Fields setting={setting} proposed={proposed} onClose={onClose} />}
     </FormModal>
   );
 }
 
-function Fields({ setting, onClose }: { setting: InstanceSetting; onClose: () => void }) {
+function Fields({
+  setting,
+  proposed,
+  onClose,
+}: {
+  setting: InstanceSetting;
+  proposed?: Record<string, string>;
+  onClose: () => void;
+}) {
   const t = useTranslations("options");
   const save = useSaveInstanceSetting();
   const notify = useNotify();
   const check = usePasswordCheck(setting);
   const errors = useOptionErrors(save.error);
-  const [draft, setDraft] = useState(() => draftOf(setting));
+  const [draft, setDraft] = useState(() => draftOf(setting, proposed));
   const [removed, setRemoved] = useState<ReadonlySet<string>>(new Set());
   const set = (name: string, value: string) => setDraft((d) => ({ ...d, [name]: value }));
 

@@ -36,6 +36,19 @@ What asks for a key or for your password on its screen is never changed from a c
 services, single sign-on, chat apps, network and trust. The assistant gives the link instead. Design:
 [ADR-0111](../architecture/adr/0111-the-assistant-knows-bragnan.md).
 
+It can also **propose** a setting that is in the way of a request, on a card that the person accepts, or sends to the
+administrators whose role covers it:
+
+| What is proposed | What accepting does |
+|---|---|
+| Sizes, durations, limits of requests, models that do not answer, learning, research papers, notifications on phones | Applies at once |
+| Hosts of the private network Bragnan may reach, updates, counting this installation, a part of the server | Asks for the password, unless you signed in a moment ago |
+| A service with a key: web search, chat apps, Google, Microsoft, Dropbox… | Opens its form, filled in, for you to type the key |
+| Single sign-on, app catalogs and publishers, trusted proxies, calls from the chat to any address | Never proposed: the assistant gives the link |
+
+Once a request has read a web page or an email, no address and nothing that asks for a password is filled in any more.
+Design: [ADR-0140](../architecture/adr/0140-the-assistant-proposes-settings.md).
+
 ## Setting them on the server instead
 
 Each of these settings can also be a variable of the environment, for an install that is described

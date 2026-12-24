@@ -5,6 +5,7 @@
     "save": "Lagre",
     "back": "Tilbake",
     "error": "Noe gikk galt.",
+    "wrongPassword": "Dette passordet er ikke riktig.",
     "role": "Rollen din på denne instansen tillater ikke dette. Spør noen som administrerer personer der.",
     "offline": "Kan ikke nå {host}. Sjekk tilkoblingen din.",
     "done": "Ferdig",
@@ -258,6 +259,7 @@
   },
   "inbox": {
     "approvals": "Venter på svar",
+    "proposals": "Spurt av folk",
     "notifications": "Varsler",
     "empty": "Ingenting nytt.",
     "markAll": "Merk alle som lest",

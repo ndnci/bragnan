@@ -20,6 +20,7 @@ import { ApiReview } from "./panels/ApisSettings";
 import { ScriptReview } from "./panels/automations/Script";
 import { Attached } from "./run/Attached";
 import { Created } from "./run/Created";
+import { ProposalReview } from "./run/Proposal";
 import { AtLimit, Reports } from "./run/RequestLimits";
 import { RunSpeech } from "./run/RunSpeech";
 import { RunSteps } from "./run/RunSteps";
@@ -175,6 +176,14 @@ export function RunResult({
     if (s.tool === "api_connect") apis.set(s.subject.id, true);
     else if (s.tool === "api_update" && !apis.has(s.subject.id)) apis.set(s.subject.id, false);
   }
+  // The settings it proposed to change (ADR-0140).
+  const proposals = [
+    ...new Set(
+      steps
+        .filter((s) => s.status === "succeeded" && s.subject?.kind === "proposal")
+        .map((s) => s.subject?.id ?? ""),
+    ),
+  ].filter(Boolean);
   // The live view of the run's browser, when it used one (BR-002).
   const [live, setLive] = useState<{ reason?: string } | null>(null);
   const details = useUi((s) => s.route.panel === null && s.route.request === runId && !!s.route.details);
@@ -202,7 +211,8 @@ export function RunResult({
     />
   );
   const stopped = phase === "succeeded" ? view.stopped : null;
-  const answered = text !== "" || scripts.length > 0 || apis.size > 0 || view.created.length > 0;
+  const answered =
+    text !== "" || scripts.length > 0 || apis.size > 0 || proposals.length > 0 || view.created.length > 0;
   useLayoutEffect(() => {
     onReading(answered);
     return () => onReading(false);
@@ -281,6 +291,9 @@ export function RunResult({
             ))}
             {[...apis].map(([id, proposed]) => (
               <ApiReview key={id} id={id} proposed={proposed} />
+            ))}
+            {proposals.map((id) => (
+              <ProposalReview key={id} id={id} onAsk={onAsk} asking={asking} />
             ))}
             {stopped && <GoOn stopped={stopped} onAsk={onAsk} asking={asking} />}
           </AnswerCard>

@@ -19695,6 +19695,253 @@
         }
       }
     },
+    "/api/v1/proposals": {
+      "get": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "What people asked for and nobody answered, that the role of the person covers. Oldest first.",
+        "operationId": "listProposals",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Proposal"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/proposals/{id}": {
+      "get": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "One's own, or one that was sent to those whose role covers it.",
+        "operationId": "getProposal",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Proposal"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/proposals/{id}/accept": {
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "Does what is proposed, with the checks of its screen. Refused for what is only done on its screen, or by\nwhoever runs the server.",
+        "operationId": "acceptProposal",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProposalAcceptance"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Proposal"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/proposals/{id}/ask": {
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "Sends it to those whose role covers it: they are notified, and the person is told of the answer.",
+        "operationId": "askForProposal",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Proposal"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/proposals/{id}/decline": {
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "Leaves it as it is, and tells whoever asked.",
+        "operationId": "declineProposal",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Proposal"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/providers": {
       "get": {
         "tags": [
@@ -40085,7 +40332,8 @@
         "required": [
           "items",
           "unread",
-          "pending_approvals"
+          "pending_approvals",
+          "pending_proposals"
         ],
         "properties": {
           "items": {
@@ -40099,6 +40347,11 @@
             "format": "int64",
             "description": "Approvals waiting for the user (shown with notifications)."
           },
+          "pending_proposals": {
+            "type": "integer",
+            "format": "int64",
+            "description": "What people asked for and the role of the user covers (ADR-0140)."
+          },
           "unread": {
             "type": "integer",
             "format": "int64"
@@ -40109,12 +40362,18 @@
         "type": "object",
         "required": [
           "unread",
-          "pending_approvals"
+          "pending_approvals",
+          "pending_proposals"
         ],
         "properties": {
           "pending_approvals": {
             "type": "integer",
             "format": "int64"
+          },
+          "pending_proposals": {
+            "type": "integer",
+            "format": "int64",
+            "description": "What people asked for and the role of the user covers (ADR-0140)."
           },
           "unread": {
             "type": "integer",
@@ -46661,6 +46920,193 @@
           },
           "field": {
             "type": "string"
+          }
+        }
+      },
+      "Proposal": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "target",
+          "section",
+          "name",
+          "changes",
+          "wanted",
+          "note",
+          "outside",
+          "step",
+          "needs_password",
+          "has_password",
+          "status",
+          "mine",
+          "user_name",
+          "created_at"
+        ],
+        "properties": {
+          "about": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What it is for, and in which unit it counts."
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProposedChange"
+            }
+          },
+          "command": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The command to run, for `command`."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "decided_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "has_password": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "description": "`feature`, `instance`, `personal` or `part`."
+          },
+          "mine": {
+            "type": "boolean",
+            "description": "It was proposed to the person who reads this."
+          },
+          "name": {
+            "type": "string",
+            "description": "Its name, in the person's language."
+          },
+          "needs_password": {
+            "type": "boolean"
+          },
+          "note": {
+            "type": "string",
+            "description": "What it is for, in the assistant's words."
+          },
+          "outside": {
+            "type": "boolean",
+            "description": "The request had read content from outside before it was proposed."
+          },
+          "path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The address of that section, for what is not the web app."
+          },
+          "run_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The request it was proposed in, for its owner."
+          },
+          "section": {
+            "type": "string",
+            "description": "The section of the app that shows it."
+          },
+          "status": {
+            "type": "string",
+            "description": "`open`, `asked`, `accepted`, `declined` or `replaced`."
+          },
+          "step": {
+            "$ref": "#/components/schemas/ProposalStep"
+          },
+          "target": {
+            "type": "string"
+          },
+          "user_name": {
+            "type": "string"
+          },
+          "wanted": {
+            "type": "object",
+            "description": "The values, by field, to fill in its form.",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "ProposalAcceptance": {
+        "type": "object",
+        "properties": {
+          "password": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The password, when `needs_password`."
+          }
+        }
+      },
+      "ProposalStep": {
+        "type": "string",
+        "description": "What the person can do with a proposal.",
+        "enum": [
+          "apply",
+          "password",
+          "screen",
+          "open",
+          "command",
+          "ask",
+          "wait",
+          "managed",
+          "done",
+          "answered"
+        ]
+      },
+      "ProposedChange": {
+        "type": "object",
+        "description": "One field a proposal changes.",
+        "required": [
+          "toggle"
+        ],
+        "properties": {
+          "after": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "before": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What it is now; `null` when it is empty, or not the person's to know."
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The field, when the setting has several."
+          },
+          "toggle": {
+            "type": "boolean",
+            "description": "The values are `true` and `false`, for the app to say in its own words."
           }
         }
       },

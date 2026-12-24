@@ -2632,7 +2632,9 @@
         "slow_request": "Yavaş istek",
         "feature_request": "Özellik talebi",
         "feature_settled": "Özellik talebiniz",
-        "domain_failing": "Alan adı sorunu"
+        "domain_failing": "Alan adı sorunu",
+        "setting_request": "Ayar talep edildi",
+        "setting_settled": "Ayar talebiniz"
       },
       "apps": {
         "request": "Uygulama veya beceri talebi",
@@ -2717,7 +2719,8 @@
       "delete": "Bu hatırlatıcıyı iptal et",
       "deleteNamed": "{text} hatırlatıcısını iptal et",
       "deleteConfirm": "“{text}” hatırlatıcısı iptal edilsin mi?"
-    }
+    },
+    "proposalsTitle": "İnsanların talepleri"
   },
   "notificationSettings": {
     "test": "Test gönder",
@@ -6130,6 +6133,37 @@
       "zendesk": "Biletler, kullanıcılar ve makaleler."
     }
   },
+  "proposals": {
+    "title": "Asistanınız tarafından önerilen ayar",
+    "askedBy": "{name} bunu istiyor",
+    "everyone": "Bu Bragnan'daki herkes için",
+    "onlyYou": "Sadece sizin için",
+    "install": "Sunucuya yüklenecek bir parça",
+    "empty": "ayarlanmamış",
+    "change": "{before} değerinden {after} değerine",
+    "on": "açık",
+    "off": "kapalı",
+    "outside": "Asistanınız dışarıdan (bir web sayfası, e-posta, başka bir hizmet) içerik okudu, bu içerik onu yönlendirmeye çalışabilir. Kabul etmeden önce değerleri kontrol edin.",
+    "accept": "Kabul edin",
+    "acceptInstall": "Yükleyin",
+    "fillIn": "Formu açın",
+    "fillInInfo": "Önerilen zaten doldurulmuş. Anahtarı kendiniz yazıyorsunuz.",
+    "open": "Ekranı açın",
+    "ask": "Bir yöneticiye sorun",
+    "askInfo": "Bu herkes için geçerlidir: bir yönetici karar verir. Yukarıdaki nedeni görürler ve size cevapları bildirilir.",
+    "decline": "Hayır, teşekkürler",
+    "refuse": "Reddedin",
+    "waiting": "Yöneticilerinize gönderildi. Cevapları size bildirilecek.",
+    "managed": "Sunucuyu kim yönetiyorsa bunu ayarlar: burada değiştirilemez.",
+    "already": "Zaten böyle.",
+    "tell": "Onlara tamamlandığını söyleyin",
+    "command": "Bu kurulumun yöneticisi yok: bunu sunucuda, Bragnan klasöründe çalıştırın.",
+    "accepted": "Kabul edildi: {name}",
+    "installing": "Yükleniyor: {name}. Birkaç dakika sürer.",
+    "declined": "Olduğu gibi bırakıldı: {name}",
+    "goOn": "İsteğimle devam edin",
+    "goOnMessage": "Tamamlandı. İsteğimle devam edin."
+  },
   "workshop": {
     "title": "Atölye",
     "intro": "Asistanınızın yazılımları yüklediği ve bir sonraki sefere kadar sakladığı bir alan: araçlar, kütüphaneler, tüm projeler. Bir program gerektiren bir şey isteyin, o da sizin onayınızla buraya yükler.",
@@ -9030,6 +9064,7 @@
       "share_progress": "İlerlemeyi paylaş",
       "about_bragnan": "Bragnan'ın neler yapabileceğine bakın",
       "change_instance_setting": "Örnek ayarını değiştirin",
+      "propose_setting": "Ayar önerin",
       "teach_model": "Küçük bir modele bir görev öğret",
       "train_robot": "Bir simülasyonda robot eğit"
     },
@@ -9146,6 +9181,7 @@
       "share_progress": "Uzun bir isteğin nasıl gittiğini, çalışırken size bildirir.",
       "about_bragnan": "Bragnan'ın burada sunduklarını bilir ve size yolunu gösterir.",
       "change_instance_setting": "Bir yönetici onayladığında bu Bragnan'daki herkes için bir ayarı değiştirir.",
+      "propose_setting": "İstediğiniz şeyin önünde bir ayar olduğunda, size doldurulmuş bir ayar kartı gösterir; kabul etmeden önce hiçbir şey değişmez.",
       "teach_model": "Küçük bir modele bir görev öğretmek için yazılmış örnekler içerir ve her birinin durumunu belirtir.",
       "train_robot": "Simüle edilmiş bir robotun deneyerek öğrenmesini sağlar ve ne kadar iyi yaptığını belirtir."
     },
@@ -9262,6 +9298,7 @@
       "share_progress": "Derin araştırma sırasında, şu ana kadar bulduklarının kısa bir notunu size gönderir: uygulamada ve isteğin geldiği sohbet uygulamasında. En fazla dakikada bir. Başka hiçbir şey üzerinde etkili olmaz.",
       "about_bragnan": "Bragnan'ın yaptıklarının listesini okur: hazır olanlar, kapalı veya ayarlanmamış olanlar, henüz bağlamadıklarınız ve rolünüzün izin vermedikleri. Hiçbir şeyi değiştirmez ve hesaplarınızın içeriğini görmez.",
       "change_instance_setting": "Yöneticiler için: dosya boyutları, kişi başına alan, saklama süresi, oturum açma süreleri, istek limitleri, model yeniden denemeleri ve öğrenme. Her seferinde, her modda, şimdiki ve yeni değerle sorar. Şifrenizi veya anahtarınızı (oturum açma, ağ, güven, hizmetler, sohbet uygulamaları) isteyen şeyler asla bir konuşmadan değiştirilmez: size ekranın bağlantısını verir. Her değişiklik denetim günlüğündedir.",
+      "propose_setting": "Bir şey kapalıyken, ayarlanmamışken veya çok düşük ayarlanmışken istediğiniz şeyi yapmasını engelliyorsa, cevabının altında ayarın doldurulduğu, mevcut değer ve yeni değerin olduğu bir kart gösterir. Kabul edene kadar hiçbir şey değişmez, ekranla aynı kontrollerle: hassas olanlar için şifreniz ve bir anahtar gerektiğinde doldurulmuş ekranın kendisi. Rolünüzün kapsamadığı şeyler, isterseniz yöneticilerinize gönderilir. Asla bir anahtar, kimin oturum açacağını veya kimin koduna güvenileceğini belirleyen bir şey önermez. Bir web sayfası veya e-posta okuduktan sonra, hiçbir adres ve şifre isteyen hiçbir şey doldurmaz.",
       "teach_model": "Asistan, ana modelinizin örnekleri yazmasını sağlar, bu kullanımınıza dahildir ve ne zaman okunabilir olduklarını size söyler. Örnekleri sizin için okuyamaz, hizmeti veya ücretini seçemez veya bir şey gönderemez: bunları yalnızca siz, model sayfasında yaparsınız.",
       "train_robot": "Robot, internet bağlantısı olmayan bir atölyede, bu sunucuda simüle edilir, {$robotMinutes} ila {$robotMostMinutes} dakika arası, bir seferde bir robot. Sonuç (bir sahne ve bir sayı tablosu) Dosyalarınıza gider. Gerçek bir robotu sürmez."
     }

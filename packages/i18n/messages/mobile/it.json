@@ -5,6 +5,7 @@
     "save": "Salva",
     "back": "Indietro",
     "error": "Qualcosa è andato storto.",
+    "wrongPassword": "Questa password non è corretta.",
     "role": "Il tuo ruolo su questa istanza non lo consente. Chiedi a qualcuno che gestisce le persone lì.",
     "offline": "Impossibile raggiungere {host}. Controlla la connessione.",
     "done": "Fatto",
@@ -258,6 +259,7 @@
   },
   "inbox": {
     "approvals": "In attesa della tua risposta",
+    "proposals": "Chiesto da persone",
     "notifications": "Notifiche",
     "empty": "Niente di nuovo.",
     "markAll": "Segna tutto come letto",

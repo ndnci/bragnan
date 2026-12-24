@@ -90,7 +90,7 @@ export function Presence({ opening }: { opening?: string }) {
   const onboardingOpen = useUi((s) => s.onboardingOpen);
   const offered = useRef(false);
   const inboxCount = useInboxCount();
-  const waiting = inboxCount.data?.pending_approvals ?? 0;
+  const waiting = (inboxCount.data?.pending_approvals ?? 0) + (inboxCount.data?.pending_proposals ?? 0);
   const { setColorScheme } = useMantineColorScheme();
   const scheme = useComputedColorScheme("dark");
   // The size of the sphere's area with the menu open, measured on a stand-in that always has it:

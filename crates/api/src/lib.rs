@@ -545,6 +545,11 @@ pub fn router(state: AppState) -> Router {
             "/feature-requests",
             get(routes::sandbox::list_requests).post(routes::sandbox::ask),
         )
+        .route("/proposals", get(routes::proposals::list))
+        .route("/proposals/{id}", get(routes::proposals::get))
+        .route("/proposals/{id}/accept", post(routes::proposals::accept))
+        .route("/proposals/{id}/decline", post(routes::proposals::decline))
+        .route("/proposals/{id}/ask", post(routes::proposals::ask))
         .route(
             "/trainings",
             get(routes::training::list).post(routes::training::start),
