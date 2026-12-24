@@ -18,6 +18,7 @@ import { CLOSED, useUi } from "./store";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { inboxKeys, keys, providerKeys } from "./queryKeys";
+import { underWay } from "@bragnan/client/backups";
 import { providerName } from "@bragnan/client/providers";
 import { finished } from "./testDelivery";
 import { pollEvery } from "./embeddingModels";
@@ -3413,6 +3414,7 @@ export type ServerInfo = Schemas["ServerInfo"];
 export type ServerStatus = Schemas["ServerStatus"];
 export type ServerJob = Schemas["ServerJob"];
 export type ServerAction = Schemas["ServerAction"];
+export type InstanceBackup = Schemas["InstanceBackup"];
 export type ServerComponent = Schemas["ServerComponent"];
 export type ServerServiceMemory = Schemas["ServerServiceMemory"];
 
@@ -4295,7 +4297,7 @@ export function useAgentImports() {
     queryFn: () => unwrap(api.GET("/api/v1/imports")),
     // While the worker imports (ADR-0135) or Bragnan reads it (ADR-0056), it moves.
     refetchInterval: (q) =>
-      q.state.data?.some((i) => i.status === "running")
+      q.state.data?.some((i) => i.status === "running" || i.status === "undoing")
         ? 1000
         : q.state.data?.some((i) => i.digest.status === "running")
           ? 4000
@@ -4358,6 +4360,15 @@ export function useRunAgentImport() {
   });
 }
 
+/** Takes away everything an import brought; the worker does it, then what every screen shows has changed. */
+export function useUndoAgentImport() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => unwrap(api.POST("/api/v1/imports/{id}/undo", { params: { path: { id } } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: importsKey }),
+  });
+}
+
 /** Deletes the archive kept of an import; what it brought stays. */
 export function useDeleteAgentImportArchive() {
   const qc = useQueryClient();
@@ -4387,6 +4398,50 @@ export function useAgentImportDigest() {
       return unwrap(api.POST("/api/v1/imports/{id}/digest/cancel", params));
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: importsKey }),
+  });
+}
+
+export type MemberBackup = Schemas["MemberBackup"];
+export type MemberRestore = Schemas["MemberRestore"];
+
+const backupsKey = ["member-backups"] as const;
+/** The person's own backups, and the last times they went back to one (ADR-0136). */
+export function useMemberBackups() {
+  return useQuery({
+    queryKey: backupsKey,
+    queryFn: () => unwrap(api.GET("/api/v1/backups")),
+    refetchInterval: (q) =>
+      q.state.data?.backups.some(underWay) || q.state.data?.restores.some(underWay) ? 1000 : false,
+  });
+}
+
+export function useMakeMemberBackup() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => unwrap(api.POST("/api/v1/backups")),
+    onSuccess: () => qc.invalidateQueries({ queryKey: backupsKey }),
+  });
+}
+
+export function useDeleteMemberBackup() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => unwrap(api.DELETE("/api/v1/backups/{id}", { params: { path: { id } } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: backupsKey }),
+  });
+}
+
+export function useRestoreMemberBackup() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (b: { id: string; password: string | null }) =>
+      unwrap(
+        api.POST("/api/v1/backups/{id}/restore", {
+          params: { path: { id: b.id } },
+          body: { password: b.password },
+        }),
+      ),
+    onSuccess: () => qc.invalidateQueries({ queryKey: backupsKey }),
   });
 }
 

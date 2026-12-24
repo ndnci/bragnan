@@ -127,6 +127,7 @@ pub const PLACES: &[(&str, Way)] = &[
         "/account/import/conversations/{id}",
         Api("GET /imports/conversations/{id}/messages"),
     ),
+    ("/account/backups", Api("GET /backups")),
     ("/admin/members", Api("GET /admin/users")),
     ("/admin/roles", Api("GET /admin/roles")),
     ("/admin/autonomy", Api("GET /admin/autonomy")),

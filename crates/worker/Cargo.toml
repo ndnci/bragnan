@@ -19,6 +19,7 @@ local-embeddings = ["bragnan-agent/local-embeddings"]
 
 [dependencies]
 bragnan-apps.workspace = true
+bragnan-backups.workspace = true
 bragnan-core.workspace = true
 bragnan-db.workspace = true
 bragnan-identity.workspace = true

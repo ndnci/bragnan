@@ -8186,6 +8186,171 @@
         }
       }
     },
+    "/api/v1/backups": {
+      "get": {
+        "tags": [
+          "backups"
+        ],
+        "summary": "Your backups: everything you have in Bragnan at one moment.",
+        "operationId": "listMemberBackups",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemberBackups"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "backups"
+        ],
+        "summary": "Backs up everything you have, now. It is made by the worker: read the list again to follow it.",
+        "operationId": "createMemberBackup",
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemberBackup"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/backups/{id}": {
+      "delete": {
+        "tags": [
+          "backups"
+        ],
+        "summary": "Deletes a backup. What you have does not change.",
+        "operationId": "deleteMemberBackup",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/backups/{id}/restore": {
+      "post": {
+        "tags": [
+          "backups"
+        ],
+        "summary": "Goes back to a backup: everything you have becomes what it was then. The present is backed up first, to\ncome back from it.",
+        "operationId": "restoreMemberBackup",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RestoreMemberBackup"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemberRestore"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/browser/recordings": {
       "delete": {
         "tags": [
@@ -14051,7 +14216,7 @@
         "tags": [
           "imports"
         ],
-        "summary": "Starts a previewed import, one that failed, or one that left something aside: the worker does it, step by step (`steps`), then Bragnan\nstarts reading what was chosen.",
+        "summary": "Starts a previewed import, one that failed, one that was undone, or one that left something aside: the worker does it, step by step (`steps`), then Bragnan\nstarts reading what was chosen.",
         "operationId": "runAgentImport",
         "parameters": [
           {
@@ -14076,6 +14241,55 @@
         },
         "responses": {
           "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentImport"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/imports/{id}/undo": {
+      "post": {
+        "tags": [
+          "imports"
+        ],
+        "summary": "Takes away everything an import brought, and nothing else: its files go to the trash. The present is backed\nup first, and the archive stays, to import it again. The worker does it.",
+        "operationId": "undoAgentImport",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
             "content": {
               "application/json": {
                 "schema": {
@@ -29690,6 +29904,14 @@
               }
             ]
           },
+          "backup_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The backup made by itself just before it."
+          },
           "created_at": {
             "type": "string",
             "format": "date-time"
@@ -29744,7 +29966,7 @@
           },
           "status": {
             "type": "string",
-            "description": "`previewed`, `running`, `done`, `failed` or `cancelled`."
+            "description": "`previewed`, `running`, `done`, `failed`, `cancelled`, `undoing` or `undone`."
           },
           "steps": {
             "type": "array",
@@ -29752,6 +29974,21 @@
               "$ref": "#/components/schemas/AgentImportStep"
             },
             "description": "Where it is, once started."
+          },
+          "undo_backup_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The one made just before it was undone."
+          },
+          "undo_error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why it could not be undone: nothing was taken away."
           }
         }
       },
@@ -30223,6 +30460,10 @@
           "openclaw",
           "hermes",
           "claude_code",
+          "nanobot",
+          "zeroclaw",
+          "nullclaw",
+          "picoclaw",
           "path"
         ]
       },
@@ -30869,7 +31110,7 @@
           },
           "id": {
             "type": "string",
-            "description": "`memory`, `skills`, `secrets`, `files`, `conversations`, `projects` or `check`."
+            "description": "`backup`, `memory`, `skills`, `secrets`, `files`, `conversations`, `projects` or `check`."
           },
           "state": {
             "type": "string",
@@ -34280,6 +34521,15 @@
           "type": "string"
         }
       },
+      "BackupBlock": {
+        "type": "string",
+        "description": "Why a backup of the list cannot be restored from the app.",
+        "enum": [
+          "encrypted",
+          "no_checksum",
+          "no_room"
+        ]
+      },
       "BackupSettings": {
         "type": "object",
         "required": [
@@ -36768,7 +37018,7 @@
               "string",
               "null"
             ],
-            "description": "The agent it was imported from (`openclaw`, `hermes`, `claude_code`, `chatgpt`); an\nimported conversation is read only."
+            "description": "The agent it was imported from (`openclaw`, `chatgpt`…, and the others an import reads);\nan imported conversation is read only."
           },
           "title": {
             "type": [
@@ -40679,6 +40929,39 @@
           }
         }
       },
+      "InstanceBackup": {
+        "type": "object",
+        "description": "One backup of the instance.",
+        "required": [
+          "file",
+          "made_at",
+          "bytes"
+        ],
+        "properties": {
+          "blocked": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/BackupBlock"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "bytes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "file": {
+            "type": "string"
+          },
+          "made_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
       "InstanceDiscovery": {
         "type": "object",
         "required": [
@@ -43692,6 +43975,259 @@
           }
         }
       },
+      "MemberBackup": {
+        "type": "object",
+        "required": [
+          "id",
+          "reason",
+          "status",
+          "counts",
+          "bytes",
+          "held_bytes",
+          "created_at"
+        ],
+        "properties": {
+          "bytes": {
+            "type": "integer",
+            "format": "int64",
+            "description": "What it takes on the server, without the files it shares with yours."
+          },
+          "counts": {
+            "$ref": "#/components/schemas/MemberBackupCounts"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "finished_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "held_bytes": {
+            "type": "integer",
+            "format": "int64",
+            "description": "What it alone keeps on the server: files deleted since."
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/MemberBackupReason"
+          },
+          "status": {
+            "type": "string",
+            "description": "`waiting`, `running`, `ready` or `failed`."
+          }
+        }
+      },
+      "MemberBackupCounts": {
+        "type": "object",
+        "description": "What a backup holds, for its card.",
+        "properties": {
+          "apps": {
+            "type": "integer",
+            "format": "int64",
+            "default": 0
+          },
+          "automations": {
+            "type": "integer",
+            "format": "int64",
+            "default": 0
+          },
+          "conversations": {
+            "type": "integer",
+            "format": "int64",
+            "default": 0
+          },
+          "documents": {
+            "type": "integer",
+            "format": "int64",
+            "default": 0
+          },
+          "events": {
+            "type": "integer",
+            "format": "int64",
+            "default": 0
+          },
+          "files": {
+            "type": "integer",
+            "format": "int64",
+            "default": 0
+          },
+          "memory": {
+            "type": "integer",
+            "format": "int64",
+            "default": 0
+          },
+          "people": {
+            "type": "integer",
+            "format": "int64",
+            "default": 0
+          },
+          "skills": {
+            "type": "integer",
+            "format": "int64",
+            "default": 0
+          },
+          "tasks": {
+            "type": "integer",
+            "format": "int64",
+            "default": 0
+          },
+          "vault": {
+            "type": "integer",
+            "format": "int64",
+            "default": 0
+          }
+        }
+      },
+      "MemberBackupReason": {
+        "type": "string",
+        "description": "Why a backup was made.",
+        "enum": [
+          "asked",
+          "before_import",
+          "before_undo",
+          "before_restore"
+        ]
+      },
+      "MemberBackups": {
+        "type": "object",
+        "required": [
+          "backups",
+          "restores",
+          "at_most",
+          "needs_password",
+          "has_password"
+        ],
+        "properties": {
+          "at_most": {
+            "type": "integer",
+            "format": "int64",
+            "description": "How many of those you ask for are kept at once."
+          },
+          "backups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MemberBackup"
+            },
+            "description": "Newest first."
+          },
+          "has_password": {
+            "type": "boolean"
+          },
+          "needs_password": {
+            "type": "boolean",
+            "description": "Going back needs the password typed again (the sign-in is not recent). Accounts without a password\nsign in again instead."
+          },
+          "restores": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MemberRestore"
+            },
+            "description": "The last times you went back to one, newest first."
+          }
+        }
+      },
+      "MemberRestore": {
+        "type": "object",
+        "description": "Going back to a backup.",
+        "required": [
+          "id",
+          "backup_at",
+          "status",
+          "report",
+          "created_at"
+        ],
+        "properties": {
+          "backup_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When what it goes back to was made."
+          },
+          "backup_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "before_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The backup of the present made just before, to come back from it."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why it failed, as a code. Nothing was changed."
+          },
+          "finished_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "report": {
+            "type": "object",
+            "description": "What it did, by table of the database.",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/MemberRestoreChange"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string",
+            "description": "`waiting`, `saving` (the present is being backed up), `running`, `done` or `failed`."
+          }
+        }
+      },
+      "MemberRestoreChange": {
+        "type": "object",
+        "description": "What going back did, by table.",
+        "required": [
+          "back",
+          "changed",
+          "removed"
+        ],
+        "properties": {
+          "back": {
+            "type": "integer",
+            "format": "int64",
+            "description": "What was no longer there and came back."
+          },
+          "changed": {
+            "type": "integer",
+            "format": "int64",
+            "description": "What had changed and became again what it was."
+          },
+          "removed": {
+            "type": "integer",
+            "format": "int64",
+            "description": "What came since the backup, and is only in the one made just before."
+          }
+        }
+      },
       "MemoryItem": {
         "type": "object",
         "required": [
@@ -46488,7 +47024,27 @@
           "openclaw",
           "hermes",
           "claude_code",
-          "chatgpt"
+          "chatgpt",
+          "claude",
+          "gemini",
+          "grok",
+          "deepseek",
+          "mistral",
+          "perplexity",
+          "openbot",
+          "nanobot",
+          "zeroclaw",
+          "nullclaw",
+          "picoclaw",
+          "nanoclaw",
+          "open_webui",
+          "librechat",
+          "lobehub",
+          "anythingllm",
+          "khoj",
+          "goose",
+          "jan",
+          "chatbox"
         ]
       },
       "PlatformChange": {
@@ -49164,6 +49720,18 @@
           }
         }
       },
+      "RestoreMemberBackup": {
+        "type": "object",
+        "properties": {
+          "password": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Your password, when the sign-in is not recent (`needs_password`)."
+          }
+        }
+      },
       "Robot": {
         "type": "object",
         "required": [
@@ -50681,6 +51249,26 @@
           },
           {
             "type": "object",
+            "description": "Puts one of the backups of [`Status::backups`] in place of what is there, which is backed up\nfirst (ADR-0136).",
+            "required": [
+              "file",
+              "kind"
+            ],
+            "properties": {
+              "file": {
+                "type": "string",
+                "description": "The name of its file, as the list gives it: never a path."
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "restore"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
             "required": [
               "component",
               "kind"
@@ -50980,6 +51568,7 @@
           "finishing",
           "backing_up",
           "downloading",
+          "restoring",
           "starting",
           "going_back"
         ]
@@ -51092,6 +51681,13 @@
           "backups_encrypted"
         ],
         "properties": {
+          "backups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InstanceBackup"
+            },
+            "description": "The backups in the install's `backups` folder, newest first. Empty from older managers."
+          },
           "backups_encrypted": {
             "type": "boolean",
             "description": "Backups are encrypted, with the vault key inside."
@@ -56752,6 +57348,10 @@
     {
       "name": "skills",
       "description": "Procedures the agent follows: written, proposed by the agent or imported, reviewed"
+    },
+    {
+      "name": "backups",
+      "description": "A member's own backups: everything they have at one moment, and going back to it"
     },
     {
       "name": "imports",

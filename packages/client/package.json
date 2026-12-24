@@ -24,6 +24,7 @@
     "./tools": "./src/tools.ts",
     "./topic": "./src/topic.ts",
     "./asked": "./src/asked.ts",
+    "./backups": "./src/backups.ts",
     "./cards": "./src/cards.ts",
     "./map": "./src/map.ts",
     "./money": "./src/money.ts",

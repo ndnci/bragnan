@@ -54,7 +54,9 @@ import { DisabledReason, InfoBadge } from "../Explain";
 import { ImportCards, useFileSize } from "./agentImport/ImportCards";
 import { ImportedConversations } from "./agentImport/ImportedConversations";
 import { Counted, ImportProgress, ProgressLine } from "./agentImport/ImportProgress";
+import { NotUndone, UndoButton, UndoneImport } from "./agentImport/UndoImport";
 import { SshImport } from "./ImportSsh";
+import { Select } from "../Select";
 import { Card, Empty, ListSkeleton, useNotify } from "./ui";
 
 const STATUS_COLOR: Record<string, string> = {
@@ -63,6 +65,8 @@ const STATUS_COLOR: Record<string, string> = {
   done: "green",
   failed: "red",
   cancelled: "gray",
+  undoing: "yellow",
+  undone: "gray",
 };
 
 const NOT_READ: AgentImportDigestChoice = { documents: false, files: false, conversations: 0 };
@@ -135,7 +139,10 @@ export function ImportSettings() {
           retrying={run.isPending}
         />
       )}
-      {current && current.steps.length > 0 && (
+      {current && (current.status === "undoing" || current.status === "undone") && (
+        <UndoneImport item={current} onAgain={() => again(current)} starting={run.isPending} />
+      )}
+      {current && current.steps.length > 0 && !["undoing", "undone"].includes(current.status) && (
         <ImportProgress
           item={current}
           opened={steps}
@@ -144,7 +151,9 @@ export function ImportSettings() {
           retrying={run.isPending}
         />
       )}
-      {current && current.digest.status !== "none" && <DigestCard item={current} />}
+      {current && current.digest.status !== "none" && !["undoing", "undone"].includes(current.status) && (
+        <DigestCard item={current} />
+      )}
       {imports.data && imports.data.length > 0 && (
         <Card id="agent-import-history" title={t("history")}>
           <ul className="m-0 flex list-none flex-col gap-2 p-0">
@@ -238,10 +247,11 @@ function Upload({ onUploaded }: { onUploaded: (id: string) => void }) {
       ) : (
         <>
           <p className="m-0 text-xs text-muted">{t("sources")}</p>
+          <WhereItIs />
           <div className="flex flex-wrap items-center gap-3">
             <FileButton
               onChange={choose}
-              accept=".zip,.tar.gz,.tgz,.tar,application/zip,application/gzip,application/x-tar"
+              accept=".zip,.tar.gz,.tgz,.tar,.json,.jsonl,.db,.sqlite,.sqlite3,application/zip,application/gzip,application/x-tar,application/json"
             >
               {(props) => (
                 <Button {...props} leftSection={<IconFileImport size={16} />} loading={upload.isPending}>
@@ -266,6 +276,34 @@ function Upload({ onUploaded }: { onUploaded: (id: string) => void }) {
         </>
       )}
     </Card>
+  );
+}
+
+/** Where the assistant one comes from keeps its data, or gives it. Only to help: an archive says itself what it is. */
+function WhereItIs() {
+  const t = useTranslations("agentImports");
+  const [from, setFrom] = useState<string | null>(null);
+  const platforms = Object.entries(assistantBrands);
+  return (
+    <div className="flex max-w-xl flex-col gap-2">
+      <Select
+        label={t("from")}
+        description={t("fromHint")}
+        value={from}
+        onChange={setFrom}
+        clearable
+        data={platforms.map(([id, brand]) => ({
+          value: id,
+          label: t(`platforms.${id}`),
+          icon: <ServiceMark brand={brand} name={t(`platforms.${id}`)} size={18} />,
+        }))}
+      />
+      {from && (
+        <p className="m-0 rounded-xl border border-line bg-surface px-3 py-2 text-[13px]" aria-live="polite">
+          {t(`how.${from}`)}
+        </p>
+      )}
+    </div>
   );
 }
 
@@ -678,7 +716,12 @@ function ReportCard({
   const r = item.report;
   const platform = t(`platforms.${item.platform}`);
   if (!r) return null;
-  const actions = item.steps.length > 0 ? <StepsButton onClick={onSteps} /> : undefined;
+  const actions = (
+    <>
+      {item.steps.length > 0 && <StepsButton onClick={onSteps} />}
+      <UndoButton item={item} />
+    </>
+  );
   if (r.error)
     return (
       <Card id="agent-import-report" title={t("steps.titleFailed", { platform })} actions={actions}>
@@ -690,6 +733,7 @@ function ReportCard({
             {tc("retry")}
           </Button>
         )}
+        <NotUndone item={item} />
         <KeptArchive item={item} />
       </Card>
     );
@@ -703,6 +747,7 @@ function ReportCard({
       intro={t("report.intro")}
       actions={actions}
     >
+      <NotUndone item={item} />
       {r.check && <Counted check={r.check} some={r.left_out.length > 0} />}
       <ImportCards
         done

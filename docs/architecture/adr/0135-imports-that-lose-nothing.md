@@ -45,6 +45,12 @@ People move to Bragnan once. What is lost on that day is lost for good, often wi
   the archive holds, and the result says so in one line, or says what is missing.
 - **The limits are the server's room**: 8 GB an archive, 500,000 entries, 50 GB unpacked, never more than what leaves 3 GB
   free on the disk, and still at most a hundred times what the archive weighs.
+- **An assistant is told by what its files hold**, never by the name of the archive (`imports/others.rs`): twenty-four
+  of them, self-hosted or not. Few document their export; each reader is written from the assistant's own code when it
+  is public, and otherwise from the notes of those who read many exports. A field that is not there never stops a
+  reader, and a file that nothing reads is copied and named.
+- **What an export does not say is not invented.** Google does not say which conversation a question to Gemini was in:
+  questions asked within thirty minutes of each other are put together, and the page says so.
 
 ## Considered
 

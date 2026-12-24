@@ -2566,6 +2566,61 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/backups": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Your backups: everything you have in Bragnan at one moment. */
+        get: operations["listMemberBackups"];
+        put?: never;
+        /** Backs up everything you have, now. It is made by the worker: read the list again to follow it. */
+        post: operations["createMemberBackup"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backups/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Deletes a backup. What you have does not change. */
+        delete: operations["deleteMemberBackup"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backups/{id}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Goes back to a backup: everything you have becomes what it was then. The present is backed up first, to
+         *     come back from it.
+         */
+        post: operations["restoreMemberBackup"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/browser/recordings": {
         parameters: {
             query?: never;
@@ -4215,10 +4270,30 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Starts a previewed import, one that failed, or one that left something aside: the worker does it, step by step (`steps`), then Bragnan
+         * Starts a previewed import, one that failed, one that was undone, or one that left something aside: the worker does it, step by step (`steps`), then Bragnan
          *     starts reading what was chosen.
          */
         post: operations["runAgentImport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/imports/{id}/undo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Takes away everything an import brought, and nothing else: its files go to the trash. The present is backed
+         *     up first, and the archive stays, to import it again. The worker does it.
+         */
+        post: operations["undoAgentImport"];
         delete?: never;
         options?: never;
         head?: never;
@@ -9009,6 +9084,11 @@ export interface components {
              */
             archive_bytes?: number | null;
             asked?: components["schemas"]["AgentImportAsked"] | null;
+            /**
+             * Format: uuid
+             * @description The backup made by itself just before it.
+             */
+            backup_id?: string | null;
             /** Format: date-time */
             created_at: string;
             /** @description The reading of what was imported (ADR-0056). */
@@ -9022,10 +9102,17 @@ export interface components {
             preview: components["schemas"]["AgentImportPreview"];
             price?: components["schemas"]["AgentImportPrice"] | null;
             report?: components["schemas"]["AgentImportReport"] | null;
-            /** @description `previewed`, `running`, `done`, `failed` or `cancelled`. */
+            /** @description `previewed`, `running`, `done`, `failed`, `cancelled`, `undoing` or `undone`. */
             status: string;
             /** @description Where it is, once started. */
             steps: components["schemas"]["AgentImportStep"][];
+            /**
+             * Format: uuid
+             * @description The one made just before it was undone.
+             */
+            undo_backup_id?: string | null;
+            /** @description Why it could not be undone: nothing was taken away. */
+            undo_error?: string | null;
         };
         /** @description What was asked of an import: which secrets, what to leave aside, and what to read afterwards. */
         AgentImportAsked: {
@@ -9225,7 +9312,7 @@ export interface components {
          * @description The folder read on the old server.
          * @enum {string}
          */
-        AgentImportFolder: "openclaw" | "hermes" | "claude_code" | "path";
+        AgentImportFolder: "openclaw" | "hermes" | "claude_code" | "nanobot" | "zeroclaw" | "nullclaw" | "picoclaw" | "path";
         /** @description The key the server presents, for the person to compare with the old server's. */
         AgentImportHostKey: {
             /** @description `ssh-ed25519`, `ecdsa-sha2-nistp256`, … */
@@ -9418,7 +9505,7 @@ export interface components {
         /** @description One step of an import, as its window shows it. */
         AgentImportStep: {
             done: number;
-            /** @description `memory`, `skills`, `secrets`, `files`, `conversations`, `projects` or `check`. */
+            /** @description `backup`, `memory`, `skills`, `secrets`, `files`, `conversations`, `projects` or `check`. */
             id: string;
             /** @description `waiting`, `running`, `done` or `failed`. */
             state: string;
@@ -10504,6 +10591,11 @@ export interface components {
         BTreeMap: {
             [key: string]: null | number;
         };
+        /**
+         * @description Why a backup of the list cannot be restored from the app.
+         * @enum {string}
+         */
+        BackupBlock: "encrypted" | "no_checksum" | "no_room";
         BackupSettings: {
             by_host: boolean;
             nightly: boolean;
@@ -11390,8 +11482,8 @@ export interface components {
             /** Format: uuid */
             id: string;
             /**
-             * @description The agent it was imported from (`openclaw`, `hermes`, `claude_code`, `chatgpt`); an
-             *     imported conversation is read only.
+             * @description The agent it was imported from (`openclaw`, `chatgpt`…, and the others an import reads);
+             *     an imported conversation is read only.
              */
             imported_from?: string | null;
             title?: string | null;
@@ -12732,6 +12824,15 @@ export interface components {
             modes: components["schemas"]["AutonomyPreset"][];
             settings: components["schemas"]["AutonomySettings"];
         };
+        /** @description One backup of the instance. */
+        InstanceBackup: {
+            blocked?: components["schemas"]["BackupBlock"] | null;
+            /** Format: int64 */
+            bytes: number;
+            file: string;
+            /** Format: date-time */
+            made_at: string;
+        };
         InstanceDiscovery: {
             /**
              * @description The signed JSON document, exactly as signed: `protocol`, `instance_id`, `url`, `api`,
@@ -13752,6 +13853,155 @@ export interface components {
             user: components["schemas"]["UserDto"];
             workspaces: components["schemas"]["WorkspaceDto"][];
         };
+        MemberBackup: {
+            /**
+             * Format: int64
+             * @description What it takes on the server, without the files it shares with yours.
+             */
+            bytes: number;
+            counts: components["schemas"]["MemberBackupCounts"];
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            finished_at?: string | null;
+            /**
+             * Format: int64
+             * @description What it alone keeps on the server: files deleted since.
+             */
+            held_bytes: number;
+            /** Format: uuid */
+            id: string;
+            reason: components["schemas"]["MemberBackupReason"];
+            /** @description `waiting`, `running`, `ready` or `failed`. */
+            status: string;
+        };
+        /** @description What a backup holds, for its card. */
+        MemberBackupCounts: {
+            /**
+             * Format: int64
+             * @default 0
+             */
+            apps: number;
+            /**
+             * Format: int64
+             * @default 0
+             */
+            automations: number;
+            /**
+             * Format: int64
+             * @default 0
+             */
+            conversations: number;
+            /**
+             * Format: int64
+             * @default 0
+             */
+            documents: number;
+            /**
+             * Format: int64
+             * @default 0
+             */
+            events: number;
+            /**
+             * Format: int64
+             * @default 0
+             */
+            files: number;
+            /**
+             * Format: int64
+             * @default 0
+             */
+            memory: number;
+            /**
+             * Format: int64
+             * @default 0
+             */
+            people: number;
+            /**
+             * Format: int64
+             * @default 0
+             */
+            skills: number;
+            /**
+             * Format: int64
+             * @default 0
+             */
+            tasks: number;
+            /**
+             * Format: int64
+             * @default 0
+             */
+            vault: number;
+        };
+        /**
+         * @description Why a backup was made.
+         * @enum {string}
+         */
+        MemberBackupReason: "asked" | "before_import" | "before_undo" | "before_restore";
+        MemberBackups: {
+            /**
+             * Format: int64
+             * @description How many of those you ask for are kept at once.
+             */
+            at_most: number;
+            /** @description Newest first. */
+            backups: components["schemas"]["MemberBackup"][];
+            has_password: boolean;
+            /**
+             * @description Going back needs the password typed again (the sign-in is not recent). Accounts without a password
+             *     sign in again instead.
+             */
+            needs_password: boolean;
+            /** @description The last times you went back to one, newest first. */
+            restores: components["schemas"]["MemberRestore"][];
+        };
+        /** @description Going back to a backup. */
+        MemberRestore: {
+            /**
+             * Format: date-time
+             * @description When what it goes back to was made.
+             */
+            backup_at: string;
+            /** Format: uuid */
+            backup_id?: string | null;
+            /**
+             * Format: uuid
+             * @description The backup of the present made just before, to come back from it.
+             */
+            before_id?: string | null;
+            /** Format: date-time */
+            created_at: string;
+            /** @description Why it failed, as a code. Nothing was changed. */
+            error?: string | null;
+            /** Format: date-time */
+            finished_at?: string | null;
+            /** Format: uuid */
+            id: string;
+            /** @description What it did, by table of the database. */
+            report: {
+                [key: string]: components["schemas"]["MemberRestoreChange"];
+            };
+            /** @description `waiting`, `saving` (the present is being backed up), `running`, `done` or `failed`. */
+            status: string;
+        };
+        /** @description What going back did, by table. */
+        MemberRestoreChange: {
+            /**
+             * Format: int64
+             * @description What was no longer there and came back.
+             */
+            back: number;
+            /**
+             * Format: int64
+             * @description What had changed and became again what it was.
+             */
+            changed: number;
+            /**
+             * Format: int64
+             * @description What came since the backup, and is only in the one made just before.
+             */
+            removed: number;
+        };
         MemoryItem: {
             /** @description `user`, `agent`, `document` or `import`. */
             author: string;
@@ -14701,7 +14951,7 @@ export interface components {
             token: string;
         };
         /** @enum {string} */
-        Platform: "openclaw" | "hermes" | "claude_code" | "chatgpt";
+        Platform: "openclaw" | "hermes" | "claude_code" | "chatgpt" | "claude" | "gemini" | "grok" | "deepseek" | "mistral" | "perplexity" | "openbot" | "nanobot" | "zeroclaw" | "nullclaw" | "picoclaw" | "nanoclaw" | "open_webui" | "librechat" | "lobehub" | "anythingllm" | "khoj" | "goose" | "jan" | "chatbox";
         /** @description The last change Bragnan asked the platform for. */
         PlatformChange: {
             /**
@@ -15645,6 +15895,10 @@ export interface components {
             /** @description Keep this (newer) statement and drop the one it contradicts; `false` drops this one. */
             keep_new: boolean;
         };
+        RestoreMemberBackup: {
+            /** @description Your password, when the sign-in is not recent (`needs_password`). */
+            password?: string | null;
+        };
         Robot: {
             /** Format: date-time */
             created_at: string;
@@ -16241,6 +16495,11 @@ export interface components {
             /** @enum {string} */
             kind: "backup";
         } | {
+            /** @description The name of its file, as the list gives it: never a path. */
+            file: string;
+            /** @enum {string} */
+            kind: "restore";
+        } | {
             component: components["schemas"]["ServerComponent"];
             /** @enum {string} */
             kind: "install";
@@ -16329,7 +16588,7 @@ export interface components {
          * @description What a job is doing, or was doing when it stopped.
          * @enum {string}
          */
-        ServerJobStep: "preparing" | "verifying" | "finishing" | "backing_up" | "downloading" | "starting" | "going_back";
+        ServerJobStep: "preparing" | "verifying" | "finishing" | "backing_up" | "downloading" | "restoring" | "starting" | "going_back";
         /** @enum {string} */
         ServerPartOf: "bragnan" | "sandbox" | "other";
         /** @description One container. */
@@ -16370,6 +16629,8 @@ export interface components {
         };
         /** @description What the manager sees of the machine and the install. */
         ServerStatus: {
+            /** @description The backups in the install's `backups` folder, newest first. Empty from older managers. */
+            backups?: components["schemas"]["InstanceBackup"][];
             /** @description Backups are encrypted, with the vault key inside. */
             backups_encrypted: boolean;
             /**
@@ -24748,6 +25009,144 @@ export interface operations {
             };
         };
     };
+    listMemberBackups: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemberBackups"];
+                };
+            };
+        };
+    };
+    createMemberBackup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemberBackup"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    deleteMemberBackup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    restoreMemberBackup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RestoreMemberBackup"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemberRestore"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     deleteBrowserRecordings: {
         parameters: {
             query?: never;
@@ -29026,6 +29425,43 @@ export interface operations {
         };
         responses: {
             200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgentImport"];
+                };
+            };
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    undoAgentImport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            202: {
                 headers: {
                     [name: string]: unknown;
                 };

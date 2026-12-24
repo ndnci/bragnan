@@ -201,6 +201,29 @@ impl Turns {
         }
     }
 
+    /// The answer just written is over: what the agent did after its last words is still of that answer.
+    pub fn answer_over(&mut self) {
+        let last = self.messages.len().saturating_sub(1);
+        let Some(m) = self.messages.last_mut().filter(|m| m.role == Role::Agent) else {
+            return;
+        };
+        let more = std::mem::take(&mut self.waiting);
+        self.since = None;
+        let before = m.extra.steps.len();
+        m.extra.steps.extend(more.steps);
+        m.extra.attachments.extend(more.attachments);
+        m.extra.model = m.extra.model.take().or(more.model);
+        m.extra.thinking = match (m.extra.thinking.take(), more.thinking) {
+            (Some(a), Some(b)) => Some(format!("{a}\n\n{b}")),
+            (a, b) => a.or(b),
+        };
+        for at in self.calls.values_mut() {
+            if let At::Waiting(i) = *at {
+                *at = At::Message(last, before + i);
+            }
+        }
+    }
+
     /// The conversation, unless nothing was said in it.
     pub fn finish(mut self, mut c: Conversation) -> Option<Conversation> {
         self.settle();

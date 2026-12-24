@@ -2,7 +2,7 @@
 
 Bragnan can take over what another assistant knows about you: the instructions you gave it, its
 memory, its skills, your past conversations, its automations and tasks, your files and the keys it used.
-It reads **OpenClaw**, **Hermes Agent** and **Claude Code** folders, and the **ChatGPT** data export. You
+It reads twenty-four assistants, listed below, and sees by itself which one an archive comes from. You
 see everything before anything is imported, you choose the secrets one by one, and the original archive is
 kept, encrypted, until you delete it.
 ([ADR-0055](../architecture/adr/0055-imports-from-other-agents.md),
@@ -13,12 +13,35 @@ kept, encrypted, until you delete it.
 If the other assistant runs on a server you reach with SSH, you do not need an archive: see
 [From a server over SSH](#from-a-server-over-ssh) below. Otherwise:
 
-| From | What to archive |
+| From | What to import |
 |---|---|
-| OpenClaw | the `~/.openclaw` folder (or only its `workspace`) |
-| Hermes Agent | the `~/.hermes` folder |
-| Claude Code | the `~/.claude` folder |
-| ChatGPT | the zip that ChatGPT emails you from **Settings → Data controls → Export data** |
+| OpenClaw | Stop it, then make a zip or tar.gz of the whole `~/.openclaw` folder. Its own backup command leaves out older conversations. Bragnan can also fetch the folder from its server (SSH). |
+| Hermes Agent | Stop it, then make a zip or tar.gz of the whole `~/.hermes` folder. Exporting a profile leaves out the conversations. Bragnan can also fetch the folder from its server (SSH). |
+| Claude Code | Make a zip or tar.gz of the `~/.claude` folder, or let Bragnan fetch it from its server (SSH). |
+| ChatGPT | In ChatGPT: Settings, Data controls, Export data. A link to a zip comes by email. If there are several zips, import them one after the other. |
+| Claude | In Claude: Settings, Privacy, Export data. If there are several zips (conversations, projects, memory), import them one after the other. The files you had sent are not in it. |
+| Gemini | On `takeout.google.com`: choose My Activity, only Gemini Apps, and JSON as its format. Google does not say which conversation a question was in: those asked close together are put together. |
+| Grok | In Grok: Settings, Data controls, Download your data. Import the zip as it comes. |
+| DeepSeek | In DeepSeek: Settings, Data, Export data. Import the zip as it comes. |
+| Mistral | On `admin.mistral.ai`, Account: export your data. Import the zip as it comes. |
+| Perplexity | In Perplexity: Settings, export your data. It has the questions and answers, not their sources. |
+| OpenBot | In OpenBot: make a transfer file, with the history and the files ticked. Passwords and keys are never in it. |
+| nanobot | Stop it, then make a zip or tar.gz of the whole `~/.nanobot` folder, or let Bragnan fetch it from its server (SSH). |
+| ZeroClaw | Stop it, then make a zip or tar.gz of the whole `~/.zeroclaw` folder, or let Bragnan fetch it from its server (SSH). |
+| NullClaw | Stop it, then make a zip or tar.gz of the whole `~/.nullclaw` folder, or let Bragnan fetch it from its server (SSH). |
+| PicoClaw | Stop it, then make a zip or tar.gz of the whole `~/.picoclaw` folder, or let Bragnan fetch it from its server (SSH). |
+| NanoClaw | Stop it, then make a zip or tar.gz of its data and groups folders together, or let Bragnan fetch them from its server (SSH). |
+| Open WebUI | The best is its data folder, with `webui.db` and the uploads. Without it, the export of all chats in its settings has the conversations only. |
+| LibreChat | It exports one conversation at a time, as JSON: put several in a zip to import them together. |
+| LobeHub | In its settings, export all your data: a JSON file. Your files and knowledge bases are not in it. |
+| AnythingLLM | Its storage folder, with `anythingllm.db`, in a zip. Its chat export leaves out most of it. |
+| Khoj | In its settings, export your chats: a JSON file. |
+| Goose | The `~/.local/share/goose` folder in a zip, with `sessions/sessions.db`. |
+| Jan | Its data folder in a zip: the settings say where it is. The threads folder is in it. |
+| Chatbox | In its settings, Data backup: export everything, conversations included. |
+
+A file that an assistant exports (`.json`, `.jsonl`, or its database) can be chosen as it is, without a zip.
+What an assistant does not put in its export cannot come: the table says it where that is known.
 
 **Stop the other assistant first**, so that its last messages are written and its databases are whole. A
 zip or a tar.gz is fine, for example `tar czf openclaw.tar.gz -C ~ .openclaw`. The archive may weigh up to
@@ -81,8 +104,9 @@ what you told Bragnan: a contradiction is kept aside for you in **Memory**.
 
 ## 4. Import
 
-Tick the secrets to keep and press **Import**. A window shows the steps: instructions and memory, skills,
-passwords and keys, files, conversations, automations and tasks, then a check. You can close it or leave
+Tick the secrets to keep and press **Import**. A window shows the steps: a backup of everything you have
+now, instructions and memory, skills, passwords and keys, files, conversations, automations and tasks, then
+a check. Nothing is imported if the backup cannot be made. You can close it or leave
 the page, the import goes on by itself; **See the steps** on the Import page opens it again. If the server
 stops meanwhile, the import goes on from where it was.
 
@@ -99,11 +123,22 @@ topics, the tokens and cost) and what it could not read. It uses your spending l
 when one is reached, when you turn on private mode, or when no model can read; resume it from the
 same place.
 
+## Undo an import
+
+**Undo this import**, on its result, takes away everything it brought: conversations, memory and what Bragnan
+learned from it, automations, tasks, skills, passwords and keys. What you had before and what you did since
+stays. The files it brought go to the trash. What you have now is backed up first, and the original archive is
+kept, to import it again.
+
+A document of your memory that the import had replaced by a newer version of itself does not become the older
+one again: that one is in the backup made just before the import. To go back to it, with everything else of that
+moment, see [Your backups](backups.md).
+
 ## From a server over SSH
 
 In **My Bragnan → Import**, choose **From a server (SSH)**, then give the server, its SSH port, the
-account the other assistant runs as and the folder (`~/.openclaw`, `~/.hermes`, `~/.claude`, or
-another folder). ([ADR-0057](../architecture/adr/0057-imports-over-ssh.md))
+account the other assistant runs as and the folder (`~/.openclaw`, `~/.hermes`, `~/.claude`,
+`~/.nanobot`, `~/.zeroclaw`, or another folder). ([ADR-0057](../architecture/adr/0057-imports-over-ssh.md))
 
 1. **Allow the key.** Bragnan makes a key for this import only and shows one line. Add it, as one
    line, to `~/.ssh/authorized_keys` of that account on the server. The line lets the key do one
