@@ -8,12 +8,12 @@ use reqwest::Method;
 use rustyline::error::ReadlineError;
 use serde_json::{Value, json};
 
-use crate::http::{Client, Refused, part};
 use crate::run::{End, Filed, Look, Run, follow};
 use crate::show::{Ink, choices, clean, short};
-use crate::store::{Store, private};
 use crate::things::{self, Out, json_text, pick, rows, text};
 use crate::{ask, places};
+use bragnan_paired::http::{Client, Refused, part};
+use bragnan_paired::store::{Store, private};
 
 /// What goes with a message.
 #[derive(Debug, Default, Clone)]
@@ -469,7 +469,7 @@ pub async fn chat(client: &mut Client, store: &Store, with: With, ink: Ink) -> R
         ))
     );
     let mut editor = rustyline::DefaultEditor::new()?;
-    let history = store.history();
+    let history = store.beside("history");
     if !history.exists() {
         private().open(&history).ok();
     }

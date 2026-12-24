@@ -1,0 +1,109 @@
+# The desktop app (ADR-0143) for Linux, Windows and macOS. A pull request that changes it builds it on the
+# three systems: only one of them is on the maintainer's desk.
+name: Desktop app
+
+on:
+  workflow_call:
+    inputs:
+      ref:
+        type: string
+        required: true
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "apps/desktop/**"
+      - "crates/paired/**"
+      - "packages/i18n/messages/desktop/**"
+      - ".github/workflows/desktop.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-${{ inputs.ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: Desktop app (${{ matrix.name }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The oldest Ubuntu with the libraries: the program then starts on the later ones too.
+          - { name: Linux, runner: ubuntu-22.04, bundles: "appimage,deb,rpm", files: 3 }
+          - { name: Windows, runner: windows-2025, bundles: nsis, files: 1 }
+          - { name: macOS, runner: macos-15, bundles: "app,dmg", target: universal-apple-darwin, files: 1 }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+        working-directory: apps/desktop/src-tauri
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+          persist-credentials: false
+      - name: The window libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq --no-install-recommends libwebkit2gtk-4.1-dev libgtk-3-dev \
+            libayatana-appindicator3-dev librsvg2-dev patchelf
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --filter @bragnan/desktop
+      - name: Toolchain from rust-toolchain.toml
+        run: rustup toolchain install
+      - name: Both processors of a Mac
+        if: runner.os == 'macOS'
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - name: The app's own page
+        run: pnpm --dir .. run typecheck && pnpm --dir .. test && pnpm --dir .. run page:build
+      - run: cargo fmt --check
+        if: runner.os == 'Linux'
+      - run: cargo clippy --all-targets --locked -- -D warnings
+      - run: cargo test --locked
+      - name: Build
+        run: >-
+          pnpm --dir .. tauri build --ci --bundles ${{ matrix.bundles }}
+          ${{ matrix.target && format('--target {0}', matrix.target) || '' }} -- --locked
+      - name: The files
+        run: |
+          # Names without the version: the guide links to those of the latest release.
+          out="$GITHUB_WORKSPACE/out"
+          mkdir -p "$out"
+          # Counted with -eq: on macOS, wc puts spaces before the number.
+          # One file for each, and no other: the tools that make an AppImage are some themselves, in the same folder.
+          one() {
+            local found
+            found=$(find "$GITHUB_WORKSPACE/target/desktop" -path "*/bundle/$1" -type f)
+            [ -n "$found" ] || return 0
+            [ "$(wc -l <<< "$found")" -eq 1 ] || { echo "Several files for $2: $found"; exit 1; }
+            cp "$found" "$out/$2"
+          }
+          one 'appimage/Bragnan_*.AppImage' bragnan-desktop-linux.AppImage
+          one 'deb/Bragnan_*.deb' bragnan-desktop-linux.deb
+          one 'rpm/Bragnan-*.rpm' bragnan-desktop-linux.rpm
+          one 'nsis/Bragnan_*-setup.exe' bragnan-desktop-windows-setup.exe
+          one 'dmg/Bragnan_*.dmg' bragnan-desktop-macos.dmg
+          [ "$(find "$out" -type f | wc -l)" -eq ${{ matrix.files }} ] || { ls -l "$out"; exit 1; }
+          ls -l "$out"
+      - name: The AppImage starts, and stays
+        if: runner.os == 'Linux'
+        run: |
+          status=0
+          dbus-run-session -- xvfb-run -a timeout 20 "$GITHUB_WORKSPACE/out/bragnan-desktop-linux.AppImage" \
+            --appimage-extract-and-run || status=$?
+          # Stopped by us, not by itself.
+          [ "$status" = 124 ]
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: desktop-${{ matrix.name }}
+          path: out/*
+          if-no-files-found: error
+          retention-days: 3

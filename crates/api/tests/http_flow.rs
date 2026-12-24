@@ -2695,6 +2695,148 @@ async fn pairing_with_signed_discovery_and_one_time_codes() {
     );
 }
 
+/// The value of a cookie set by an answer.
+fn set_cookie(headers: &axum::http::HeaderMap, name: &str) -> String {
+    headers
+        .get_all(header::SET_COOKIE)
+        .iter()
+        .filter_map(|c| c.to_str().ok()?.split(';').next()?.split_once('='))
+        .find(|(n, _)| *n == name)
+        .map(|(_, v)| v.to_owned())
+        .unwrap()
+}
+
+/// The desktop app (ADR-0143): paired from the browser with a secret of its own, and a window that lives and
+/// ends with it.
+#[tokio::test]
+async fn the_desktop_app_is_paired_and_opens_a_window() {
+    let (app, db) = app().await;
+    let (cookie, csrf) = signed_in(&app, &db).await;
+    let send = |method: &str, uri: &str, auth: Vec<(&str, String)>, body: Value| {
+        let mut req = json_req(method, uri, body.clone());
+        for (name, value) in auth {
+            req = req.header(name, value);
+        }
+        let app = app.clone();
+        async move { call(&app, req.body(Body::from(body.to_string())).unwrap()).await }
+    };
+    let browser = || vec![("cookie", cookie.clone()), ("x-csrf-token", csrf.clone())];
+    let bearer = |token: &str| vec![("authorization", format!("Bearer {token}"))];
+    let pair = |kind: &'static str| {
+        let (send, browser) = (&send, browser());
+        async move {
+            // SHA-256 of "a secret of the app", in base64url.
+            let challenge = "JjkUET1n8myv0QpSYoZKiry9CCgpEKYHGV8F7vnz00Y";
+            let (s, _, made) = send(
+                "POST",
+                "/api/v1/me/pairings",
+                browser,
+                json!({ "kind": kind, "challenge": challenge }),
+            )
+            .await;
+            assert_eq!(s, StatusCode::CREATED, "{made}");
+            for wrong in [json!({}), json!({ "verifier": "another" })] {
+                let mut body = wrong;
+                body["code"] = made["code"].clone();
+                let (s, _, _) = send("POST", "/api/v1/auth/pair", vec![], body).await;
+                assert_eq!(s, StatusCode::UNAUTHORIZED);
+            }
+            let body = json!({ "code": made["code"], "verifier": "a secret of the app" });
+            let (s, _, paired) = send("POST", "/api/v1/auth/pair", vec![], body).await;
+            assert_eq!((s, paired["kind"].as_str()), (StatusCode::OK, Some(kind)));
+            paired["token"].as_str().unwrap().to_owned()
+        }
+    };
+
+    let (s, _, _) = send(
+        "POST",
+        "/api/v1/me/pairings",
+        browser(),
+        json!({ "kind": "desktop", "challenge": "short" }),
+    )
+    .await;
+    assert_eq!(s, StatusCode::UNPROCESSABLE_ENTITY);
+
+    // Only the desktop app has a window: neither a phone nor a browser gets a session from another.
+    let phone = pair("mobile").await;
+    let (s, _, _) = send("POST", "/api/v1/auth/window", bearer(&phone), json!({})).await;
+    assert_eq!(s, StatusCode::FORBIDDEN);
+    let (s, _, _) = send("POST", "/api/v1/auth/window", browser(), json!({})).await;
+    assert_eq!(s, StatusCode::FORBIDDEN);
+
+    let device = pair("desktop").await;
+    let open = |device: String| {
+        let send = &send;
+        async move {
+            let auth = vec![("authorization", format!("Bearer {device}"))];
+            let (s, headers, _) = send("POST", "/api/v1/auth/window", auth, json!({})).await;
+            assert_eq!(s, StatusCode::NO_CONTENT);
+            let (session, csrf) = (
+                set_cookie(&headers, "bragnan_session"),
+                set_cookie(&headers, "bragnan_csrf"),
+            );
+            vec![
+                (
+                    "cookie",
+                    format!("bragnan_session={session}; bragnan_csrf={csrf}"),
+                ),
+                ("x-csrf-token", csrf),
+            ]
+        }
+    };
+    let first = open(device.clone()).await;
+    let window = open(device.clone()).await;
+    let (s, _, _) = send("GET", "/api/v1/auth/sessions", first, Value::Null).await;
+    assert_eq!(s, StatusCode::UNAUTHORIZED, "one window at a time");
+
+    // Seen from the window, the device is the one in use, and the window is not one more.
+    let (s, _, list) = send("GET", "/api/v1/auth/sessions", window.clone(), Value::Null).await;
+    assert_eq!(s, StatusCode::OK);
+    let current: Vec<_> = list
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|d| d["current"] == true)
+        .collect();
+    assert_eq!((current.len(), current[0]["kind"].as_str()), (1, Some("desktop")));
+    assert_eq!(
+        list.as_array().unwrap().len(),
+        3,
+        "the browser, the phone, the app: {list}"
+    );
+
+    // Signing out in the window signs the app out.
+    let (s, _, _) = send("POST", "/api/v1/auth/logout", window.clone(), json!({})).await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+    for gone in [window, bearer(&device)] {
+        let (s, _, _) = send("GET", "/api/v1/auth/sessions", gone, Value::Null).await;
+        assert_eq!(s, StatusCode::UNAUTHORIZED);
+    }
+
+    // Closed from another browser, the window closes too.
+    let device = pair("desktop").await;
+    let window = open(device).await;
+    let (_, _, list) = send("GET", "/api/v1/auth/sessions", window.clone(), Value::Null).await;
+    let id = list
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|d| d["current"] == true)
+        .and_then(|d| d["id"].as_str())
+        .unwrap()
+        .to_owned();
+    let (s, _, _) = send(
+        "DELETE",
+        &format!("/api/v1/auth/sessions/{id}"),
+        browser(),
+        Value::Null,
+    )
+    .await;
+    assert_eq!(s, StatusCode::NO_CONTENT);
+    let (s, _, _) = send("GET", "/api/v1/auth/sessions", window, Value::Null).await;
+    assert_eq!(s, StatusCode::UNAUTHORIZED);
+}
+
 #[tokio::test]
 async fn invitations_accounts_roles_and_leaving() {
     let (app, db) = app().await;

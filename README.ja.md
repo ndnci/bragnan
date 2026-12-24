@@ -189,22 +189,24 @@ flowchart LR
 [`.env.example`](.env.example) に記載されています。シークレットはファイル（`*_FILE`）として指定することもできます。モデル
 プロバイダー、送信メール、予算、ストレージ、ユーザーと権限は、アプリ内で管理者が設定します。
 
-<!-- from 844b96714c27 -->
+<!-- from 5fc3ab3cda36 -->
 ## API とコマンドライン
 
-アプリケーションのすべての機能は、`/api/v1` 配下の文書化された HTTP API を通じて実行されます。各インスタンスは `/api/openapi.json` で OpenAPI ドキュメントを提供しています。個人用 API トークンを使用すると、スクリプトがあなたの代わりに動作できます：
+アプリのすべての機能は、`/api/v1` 配下の文書化された HTTP API を通じて行われます。すべてのインスタンスは、`/api/openapi.json` で OpenAPI ドキュメントを提供します。個人用 API トークンを使用すると、スクリプトがあなたの代わりに動作できます。
 
 ```sh
 curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
 ```
 
-お使いのコンピュータのターミナルから、`bragnan` がアシスタントと通信し、パイプで渡された内容を送信し、その質問に回答し、ファイル、タスク、設定にアクセスします：
+お使いのコンピュータでは、Linux、Windows、macOS 向けの[アプリ](docs/guide/desktop.md)が、Bragnan を専用のウィンドウで開き、通知と任意のプログラムからのショートカットを提供します。
+
+お使いのコンピュータのターミナルから、`bragnan` がアシスタントと対話し、パイプで渡された内容を送信し、質問に答え、ファイル、タスク、設定にアクセスします。
 
 ```sh
 journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
 ```
 
-[ターミナルでの Bragnan](docs/guide/terminal.md) をご覧ください。
+[Bragnan のターミナル利用](docs/guide/terminal.md) をご覧ください。
 
 型付けされた TypeScript クライアントは [`packages/sdk`](packages/sdk) にあります。API コンテナ内の `bragnan` コマンドは別のもので、オペレーターが必要とする機能（`doctor`、マイグレーション、セットアップリンク、アカウント、バックグラウンドジョブ、キーローテーション）をカバーしています。[API](docs/reference/api.md) と [bragnan コマンド](docs/operations/cli.md) をご覧ください。
 

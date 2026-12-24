@@ -190,16 +190,21 @@ Installationsprogrammet skriver `.env` ved siden af `compose.yml` med tilfældig
 Alt andet er valgfrit og kan tilføjes senere: OpenID Connect til single sign-on, kodesandkassen, stemme, ClamAV, Telegram. Hver indstilling er
 beskrevet i [`.env.example`](.env.example); hemmeligheder kan også angives som filer (`*_FILE`). Modeludbydere, udgående e-mail, budgetter, lagerplads, personer og tilladelser indstilles i appen af en administrator.
 
-<!-- from 844b96714c27 -->
+<!-- from 5fc3ab3cda36 -->
 ## API og kommandolinje
 
-Alt, hvad appen gør, går gennem en dokumenteret HTTP API under `/api/v1`; hver instans serverer sit OpenAPI-dokument på `/api/openapi.json`. Personlige API-tokens lader scripts handle som dig:
+Alt, hvad appen gør, går gennem en dokumenteret HTTP-API under `/api/v1`; hver instans serverer
+sit OpenAPI-dokument på `/api/openapi.json`. Personlige API-tokens lader scripts handle som dig:
 
 ```sh
 curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
 ```
 
-Fra en terminal på din computer taler `bragnan` med din assistent, sender den, hvad en pipe giver, svarer på dens spørgsmål og får adgang til dine filer, opgaver og indstillinger:
+På din computer åbner [en app](docs/guide/desktop.md) til Linux, Windows og macOS din Bragnan i sit eget vindue, med
+dine notifikationer og en genvej fra ethvert program.
+
+Fra en terminal på din computer taler `bragnan` med din assistent, sender den hvad en pipe giver, besvarer dens
+spørgsmål og tilgår dine filer, opgaver og indstillinger:
 
 ```sh
 journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
@@ -207,7 +212,9 @@ journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
 
 Se [Bragnan i en terminal](docs/guide/terminal.md).
 
-Den typede TypeScript-klient findes i [`packages/sdk`](packages/sdk). Kommandoen `bragnan` inde i API-containeren er en anden, og dækker, hvad en operatør har brug for: `doctor`, migrationer, opsætningslinks, konti, baggrundsjob, nøglerotation. Se [API'en](docs/reference/api.md) og
+Den typede TypeScript-klient er i [`packages/sdk`](packages/sdk). `bragnan`-kommandoen inde i
+API-containeren er en anden og dækker hvad en operatør har brug for: `doctor`, migrationer, opsætningslinks, konti,
+baggrundsjob og nøglerotation. Se [API'en](docs/reference/api.md) og
 [bragnan-kommandoen](docs/operations/cli.md).
 
 <!-- from a399e0c7781b -->

@@ -42,10 +42,24 @@ export function useAddress() {
       const route = routeAt(data.url);
       if (route) useUi.getState().go(route);
     };
+    // What the desktop app says to its window (ADR-0143): a notification clicked, the shortcut pressed. It
+    // only speaks: this page has no way to ask it anything.
+    const onDesktop = (e: Event) => {
+      const said = (e as CustomEvent<{ open?: unknown; talk?: unknown } | null>).detail;
+      const route = typeof said?.open === "string" ? routeAt(said.open) : null;
+      if (route) useUi.getState().go(route);
+      if (said?.talk === true) {
+        useUi.getState().go(HOME);
+        // Once the message box is on the screen again.
+        setTimeout(() => document.querySelector<HTMLElement>("[data-composer]")?.focus());
+      }
+    };
+    window.addEventListener("bragnan:desktop", onDesktop);
     const workers = "serviceWorker" in navigator ? navigator.serviceWorker : null;
     workers?.addEventListener("message", onMessage);
     return () => {
       window.removeEventListener("popstate", follow);
+      window.removeEventListener("bragnan:desktop", onDesktop);
       workers?.removeEventListener("message", onMessage);
     };
   }, []);

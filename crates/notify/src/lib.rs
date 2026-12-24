@@ -8,6 +8,7 @@
 pub mod birthdays;
 pub mod blocks;
 pub mod deliver;
+pub mod desktop;
 pub mod email;
 pub mod expo;
 pub mod follow;

@@ -1,0 +1,69 @@
+{
+  "home": {
+    "title": "Tu Bragnan en este ordenador",
+    "intro": "Escribe la dirección de tu Bragnan. Tu navegador se abrirá en ella, donde confirmas que este ordenador puede conectarse.",
+    "address": "Dirección de tu Bragnan",
+    "addressHelp": "La que escribes en tu navegador, como bragnan.example.org.",
+    "connect": "Continuar en mi navegador",
+    "waiting": "Tu navegador está abierto en {host}. Presiona \"Conectar este ordenador\" allí, y esta ventana continuará sola.",
+    "again": "Abrir mi navegador de nuevo",
+    "code": "O escribe el código que muestra la página",
+    "useCode": "Usar este código",
+    "cancel": "Cancelar",
+    "offered": "Un enlace solicita conectar este ordenador a {host}.",
+    "offeredCareful": "Solo acepta si tú mismo creaste este enlace, en Mi Bragnan, Dispositivos. Verifica que ambos muestren la misma clave:",
+    "accept": "Conectar a {host}",
+    "yours": "Conectado",
+    "open": "Abrir",
+    "disconnect": "Desconectar",
+    "disconnectSure": "¿Desconectar este ordenador de {host}? No se elimina nada en tu Bragnan. Puedes volver a conectarte en cualquier momento.",
+    "another": "Conectar otro Bragnan"
+  },
+  "options": {
+    "title": "En este ordenador",
+    "notifications": "Mostrar notificaciones",
+    "notificationsHelp": "Las mismas que en tu teléfono, según lo elegido en Mi Bragnan, Notificaciones.",
+    "autostart": "Iniciar con el ordenador",
+    "autostartHelp": "Sin ventana, solo el icono junto al reloj.",
+    "keep": "Permanecer junto al reloj al cerrar la ventana",
+    "keepHelp": "Las notificaciones y el acceso directo seguirán funcionando.",
+    "shortcut": "Acceso directo para hablar con Bragnan",
+    "shortcutHelp": "Funciona desde cualquier programa.",
+    "shortcutSystem": "Tu sistema decide las teclas: te lo preguntará una vez, y podrás cambiarlas en su configuración.",
+    "shortcutOff": "Ninguno",
+    "shortcutTaken": "Otro programa ya usa estas teclas. Elige otras.",
+    "shortcutMissing": "Tu sistema no permite que los programas tengan un acceso directo. Su propia configuración puede asignarle uno a Bragnan.",
+    "version": "Versión {version}",
+    "newer": "La versión {version} de esta aplicación ya está disponible.",
+    "update": "Ver cómo actualizar"
+  },
+  "tray": {
+    "open": "Abrir Bragnan",
+    "talk": "Hablar con Bragnan",
+    "unread": "Notificaciones no leídas: {count}",
+    "settings": "Conexiones y opciones…",
+    "quit": "Salir de Bragnan"
+  },
+  "notes": {
+    "stays": "Bragnan sigue aquí",
+    "staysBody": "Permanece junto al reloj. Para detenerlo, elige \"Salir de Bragnan\" allí.",
+    "more": "Otras notificaciones nuevas: {count}",
+    "signedOut": "Este ordenador fue desconectado",
+    "signedOutBody": "{host} cerró la sesión de este ordenador. Conéctalo de nuevo para continuar.",
+    "saved": "Archivo guardado",
+    "notSaved": "No se pudo guardar el archivo"
+  },
+  "errors": {
+    "address": "Esto no es una dirección. Escribe la de tu Bragnan, como bragnan.example.org.",
+    "insecure": "La dirección debe comenzar con https://, o este ordenador enviaría sus claves en texto claro.",
+    "unreachable": "Este Bragnan no responde. Verifica la dirección y tu conexión.",
+    "not_bragnan": "Esta dirección no responde como un Bragnan.",
+    "impostor": "Este servidor no pudo demostrar que es tu Bragnan. No se le envió nada.",
+    "code": "Este código no es aceptado. Funciona una vez, durante diez minutos: presiona \"Continuar en mi navegador\" de nuevo.",
+    "too_many": "Demasiados intentos. Espera unos minutos y vuelve a intentarlo.",
+    "other_kind": "Este código es para otro tipo de dispositivo. En Mi Bragnan, Dispositivos, elige “Ordenador”.",
+    "browser": "No se pudo abrir tu navegador. Abre esta dirección tú mismo:",
+    "signed_out": "Este Bragnan cerró la sesión de este ordenador. Conéctalo de nuevo.",
+    "unknown": "Algo salió mal. Inténtalo de nuevo."
+  }
+}

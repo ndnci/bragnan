@@ -235,8 +235,8 @@ const ENTRIES: Entry[] = [
   ]),
 ];
 
-/** The pages outside the presence screen: signing in, a new instance, an invitation, importing. */
-export const PAGES = ["/login", "/setup", "/invite", "/import"] as const;
+/** The pages outside the presence screen: signing in, a new instance, an invitation, importing, a desktop app. */
+export const PAGES = ["/login", "/setup", "/invite", "/import", "/connect"] as const;
 
 /** Every path of the app, as `contracts/app-routes.json` lists them. */
 export const PATHS: readonly string[] = ENTRIES.map((e) => e.path);
@@ -354,11 +354,28 @@ export function routeOfPanel(panel: PanelId): PanelRoute {
     : ({ panel } as PanelRoute);
 }
 
+/** What the desktop app asks when it opens the browser: the hash of its secret, and its computer (ADR-0143). */
+export type Connecting = { challenge: string; name: string };
+
+/** Reads the address the desktop app opened, or null when it is not one of its own. */
+export function connectingOf(address: string): Connecting | null {
+  const [path, query = ""] = address.split("#")[0]!.split("?");
+  if (path !== "/connect") return null;
+  const asked = new URLSearchParams(query);
+  const challenge = asked.get("challenge") ?? "";
+  // A SHA-256 in base64url, without padding.
+  if (!/^[\w-]{43}$/.test(challenge)) return null;
+  const name = (asked.get("name") ?? "").replace(/\p{C}/gu, "").trim();
+  return { challenge, name: [...name].slice(0, 80).join("") };
+}
+
 /**
  * Where to go after signing in: the address that was asked for, when it is one of the app's. What
  * comes back is written from the route, so a made-up `next` cannot send anybody elsewhere.
  */
 export function afterSignIn(next: string | null | undefined): string {
+  const connecting = next ? connectingOf(next) : null;
+  if (connecting) return `/connect?${new URLSearchParams(connecting)}`;
   const route = next ? routeOf(next) : null;
   return route ? pathOf(route) : "/";
 }

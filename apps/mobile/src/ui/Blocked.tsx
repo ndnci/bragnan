@@ -1,12 +1,13 @@
 /** What is full, since when, and the ways out of it (ADR-0142): the web's `BlockedNote`. */
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import { Linking, StyleSheet, Text, View } from "react-native";
+import { Linking, StyleSheet, View } from "react-native";
 import { useFormatter, useTranslations } from "use-intl";
 import { blockWays, type Blocked } from "@bragnan/client/blocks";
 import { unwrap } from "@bragnan/sdk";
 import { useApi, useApp } from "@/state";
 import { Button } from "./kit";
+import { Text } from "./Text";
 import { useTheme } from "./theme";
 
 /** Whether the person runs the server; the instance decides, this only chooses what is proposed. */
