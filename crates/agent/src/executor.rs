@@ -2538,10 +2538,10 @@ impl AgentLoop<'_> {
             .get_or_init(|| async {
                 let mut known = HashMap::new();
                 for id in self.candidates.iter().filter_map(|c| c.provider_id) {
-                    if !known.contains_key(&id) {
-                        let models =
-                            sight::known(self.db, self.envelope, self.sight.mode, self.scope, id).await;
-                        known.insert(id, models);
+                    if let std::collections::hash_map::Entry::Vacant(place) = known.entry(id) {
+                        place.insert(
+                            sight::known(self.db, self.envelope, self.sight.mode, self.scope, id).await,
+                        );
                     }
                 }
                 known
