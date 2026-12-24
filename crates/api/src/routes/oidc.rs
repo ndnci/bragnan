@@ -47,6 +47,9 @@ pub struct StatusDto {
     /// Nobody has set this instance up, and it expects its owner to arrive through the provider:
     /// the setup page offers the button instead of asking for a setup link.
     pub owner_sign_in: bool,
+    /// The provider is the account of who hosts this instance (ADR-0148): most people here have no
+    /// password of their own, so the sign-in page offers it first.
+    pub first: bool,
 }
 
 #[utoipa::path(get, operation_id = "oidcStatus", path = "/api/v1/auth/oidc", tag = "auth",
@@ -60,6 +63,7 @@ pub async fn status(State(state): State<AppState>) -> Json<StatusDto> {
         enabled: state.oidc.is_some(),
         name: state.oidc.as_ref().map(|p| p.name().to_owned()),
         owner_sign_in,
+        first: state.oidc.is_some() && state.cfg.cloud_account_url.is_some(),
     })
 }
 

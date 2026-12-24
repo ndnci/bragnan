@@ -216,8 +216,29 @@ export default function LoginPage() {
     );
   }
 
+  // The account of who hosts this instance comes first: most people here have no password of their own.
+  const hosted = oidc.data?.first ?? false;
+  const provider = oidc.data?.enabled ? (
+    // A full navigation: the provider's page, then back through the API.
+    <Button
+      component="a"
+      href="/api/v1/auth/oidc/start"
+      variant={hosted ? "filled" : "default"}
+      fullWidth
+      onClick={() => keepNext(asked())}
+    >
+      {t("login.continueWith", { name: oidc.data.name ?? "" })}
+    </Button>
+  ) : null;
+
   return (
     <AuthShell title={t("login.title")} subtitle={t("login.subtitle")}>
+      {hosted && provider && (
+        <>
+          {provider}
+          <Divider my="md" label={t("login.or")} labelPosition="center" />
+        </>
+      )}
       <form onSubmit={submit} className="flex flex-col gap-3">
         {shownMessage && (
           <Alert color="red" variant="light" role="alert">
@@ -239,11 +260,11 @@ export default function LoginPage() {
           required
           autoComplete="current-password"
         />
-        <Button type="submit" loading={pending} mt="xs">
+        <Button type="submit" variant={hosted ? "default" : "filled"} loading={pending} mt="xs">
           {t("login.submit")}
         </Button>
       </form>
-      {(passkeys || oidc.data?.enabled) && (
+      {(passkeys || (provider && !hosted)) && (
         <>
           <Divider my="md" label={t("login.or")} labelPosition="center" />
           <div className="flex flex-col gap-2">
@@ -258,18 +279,7 @@ export default function LoginPage() {
                 {t("login.withPasskey")}
               </Button>
             )}
-            {oidc.data?.enabled && (
-              // A full navigation: the provider's page, then back through the API.
-              <Button
-                component="a"
-                href="/api/v1/auth/oidc/start"
-                variant="default"
-                fullWidth
-                onClick={() => keepNext(asked())}
-              >
-                {t("login.continueWith", { name: oidc.data.name ?? "" })}
-              </Button>
-            )}
+            {!hosted && provider}
           </div>
         </>
       )}

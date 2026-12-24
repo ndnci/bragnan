@@ -338,7 +338,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-computer"
-version = "0.9.1"
+version = "0.10.0"
 dependencies = [
  "anyhow",
  "aws-lc-rs",
@@ -358,7 +358,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-core"
-version = "0.9.1"
+version = "0.10.0"
 dependencies = [
  "base64 0.23.1",
  "getrandom 0.4.4",
@@ -377,7 +377,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-desktop"
-version = "0.9.1"
+version = "0.10.0"
 dependencies = [
  "anyhow",
  "ashpd",
@@ -407,7 +407,7 @@ dependencies = [
 
 [[package]]
 name = "bragnan-paired"
-version = "0.9.1"
+version = "0.10.0"
 dependencies = [
  "anyhow",
  "aws-lc-rs",
@@ -4524,7 +4524,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.4.4",
+ "getrandom 0.3.4",
  "once_cell",
  "rustix",
  "windows-sys 0.61.2",

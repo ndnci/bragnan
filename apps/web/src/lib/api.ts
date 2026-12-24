@@ -5834,6 +5834,19 @@ export type InstanceDomain = Schemas["InstanceDomain"];
 export type DomainRecord = Schemas["DomainRecord"];
 export type DomainRecordCheck = Schemas["DomainRecordCheck"];
 
+export type InstanceSubscription = Schemas["InstanceSubscription"];
+export type HostedSubscription = Schemas["HostedSubscription"];
+
+/** The subscription of a hosted instance (ADR-0148), read at the service that hosts it. */
+export function useInstanceSubscription() {
+  return useQuery({
+    queryKey: ["hosting", "subscription"],
+    queryFn: () => unwrap(api.GET("/api/v1/admin/subscription")),
+    // A change of plan is followed until it is done; nothing is asked again otherwise.
+    refetchInterval: ({ state }) => (state.data?.subscription?.changing_to ? 30_000 : false),
+  });
+}
+
 const domainsKey = ["domains"] as const;
 
 export function useInstanceDomains() {

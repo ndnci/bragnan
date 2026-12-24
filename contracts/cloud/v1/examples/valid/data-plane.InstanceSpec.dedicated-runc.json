@@ -24,6 +24,7 @@
   "settings": {
     "BRAGNAN_PUBLIC_URL": "https://ada.hosted.example.org",
     "BRAGNAN_CLOUD_DOMAINS_URL": "https://www.bragnan.example/account/instances/ada/domains",
+    "BRAGNAN_CLOUD_ACCOUNT_URL": "https://www.bragnan.example/account",
     "BRAGNAN_STORAGE_QUOTA_MB": "20480",
     "BRAGNAN_SMTP_HOST": "smtp.example.org",
     "BRAGNAN_SMTP_PORT": "587",

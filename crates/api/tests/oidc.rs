@@ -258,7 +258,7 @@ async fn link_then_sign_in_with_the_provider() {
     .await;
     assert_eq!(
         st,
-        json!({ "enabled": true, "name": "Example ID", "owner_sign_in": false })
+        json!({ "enabled": true, "name": "Example ID", "owner_sign_in": false, "first": false })
     );
     let (ada_cookie, csrf) = ada(&app, &db).await;
     let authed = |method: &str, uri: &str, body: Value| {
@@ -659,6 +659,126 @@ async fn the_expected_subject_becomes_the_first_administrator() {
     let (to, _) = sign_in(&app, &idp, stranger).await;
     assert_eq!(to, "http://localhost:3000/login#oidc=no_account");
     assert_eq!(count(&db, "SELECT count(*) FROM users").await, 1);
+}
+
+/// Only the owner of a hosted instance is told where its subscription is (ADR-0148).
+#[tokio::test]
+async fn the_owner_of_a_hosted_instance_finds_the_hosting_account() {
+    const ACCOUNT: &str = "https://hosting.example.test/account";
+    let idp = idp().await;
+    let hosted = [
+        OWNER,
+        ("BRAGNAN_OIDC_CREATE_ACCOUNTS", "true"),
+        ("BRAGNAN_CLOUD_ACCOUNT_URL", ACCOUNT),
+    ];
+    let (app, _db) = app_with(&idp, &hosted).await;
+    let status = Request::get("/api/v1/auth/oidc").body(Body::empty()).unwrap();
+    assert_eq!(call(&app, status).await.2["first"], true);
+    let person = |sub: &str| {
+        let email = format!("{sub}@example.test");
+        json!({ "sub": sub, "email": email, "email_verified": true, "name": "Ada Lovelace" })
+    };
+    let (_, h) = sign_in(&app, &idp, person("owner-at-idp")).await;
+    let owner = me(&app, &session_of(&h).0).await;
+    assert_eq!(owner["role"]["key"], "owner");
+    assert_eq!(owner["hosting_account_url"], ACCOUNT);
+    let (_, h) = sign_in(&app, &idp, person("a-colleague")).await;
+    let other = me(&app, &session_of(&h).0).await;
+    assert_ne!(other["role"]["key"], "owner");
+    assert!(other["hosting_account_url"].is_null());
+
+    // An instance people host themselves has no such page, and its own sign-in comes first.
+    let (app, _db) = app_with(&idp, &[OWNER]).await;
+    let status = Request::get("/api/v1/auth/oidc").body(Body::empty()).unwrap();
+    assert_eq!(call(&app, status).await.2["first"], false);
+    let (_, h) = sign_in(&app, &idp, person("owner-at-idp")).await;
+    assert!(me(&app, &session_of(&h).0).await["hosting_account_url"].is_null());
+}
+
+/// The owner of a hosted instance reads their subscription, told by the hosting service (ADR-0148).
+#[tokio::test]
+async fn the_owner_of_a_hosted_instance_reads_the_subscription() {
+    const KEY: &str = "brs_0123456789abcdefghij0123456789abcdefghij";
+    const PATH: &str = "/api/v1/admin/subscription";
+    // The hosting service: it answers what `told` holds, to whoever shows the key, and counts the calls.
+    type Told = Arc<Mutex<(StatusCode, Value, u32)>>;
+    let example: Value = serde_json::from_str(include_str!(
+        "../../../contracts/cloud/v1/examples/valid/subscription.Subscription.solo.json"
+    ))
+    .unwrap();
+    let told: Told = Arc::new(Mutex::new((StatusCode::SERVICE_UNAVAILABLE, Value::Null, 0)));
+    let service = Router::new()
+        .route(
+            "/v1/subscription",
+            get(|State(told): State<Told>, headers: HeaderMap| async move {
+                let mut told = told.lock().unwrap();
+                told.2 += 1;
+                let shown = headers.get(header::AUTHORIZATION).and_then(|v| v.to_str().ok());
+                if shown != Some(&format!("Bearer {KEY}")) {
+                    return (StatusCode::UNAUTHORIZED, axum::Json(Value::Null));
+                }
+                (told.0, axum::Json(told.1.clone()))
+            }),
+        )
+        .with_state(told.clone());
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let url = format!("http://{}/v1/subscription", listener.local_addr().unwrap());
+    tokio::spawn(async move { axum::serve(listener, service).await.unwrap() });
+
+    let idp = idp().await;
+    let hosted = [
+        OWNER,
+        ("BRAGNAN_OIDC_CREATE_ACCOUNTS", "true"),
+        ("BRAGNAN_CLOUD_ACCOUNT_URL", "https://hosting.example.com/account"),
+        ("BRAGNAN_CLOUD_SUBSCRIPTION_URL", url.as_str()),
+        ("BRAGNAN_CLOUD_SUBSCRIPTION_KEY", KEY),
+    ];
+    let person = |sub: &str| {
+        let email = format!("{sub}@example.test");
+        json!({ "sub": sub, "email": email, "email_verified": true, "name": "Ada Lovelace" })
+    };
+    let ask = async |app: &Router, cookies: &str| {
+        let req = Request::get(PATH).header(header::COOKIE, cookies);
+        let (status, _, body) = call(app, req.body(Body::empty()).unwrap()).await;
+        (status, body)
+    };
+
+    let (app, _db) = app_with(&idp, &hosted).await;
+    let (_, h) = sign_in(&app, &idp, person("owner-at-idp")).await;
+    let owner = session_of(&h).0;
+    assert_eq!(me(&app, &owner).await["hosting_subscription"], true);
+
+    // The service does not answer: the page of the account is still there, and the next look asks again.
+    let (status, view) = ask(&app, &owner).await;
+    assert_eq!(status, StatusCode::OK);
+    assert!(view["subscription"].is_null() && view["disk"].is_null());
+    assert_eq!(view["account_url"], "https://hosting.example.com/account");
+    assert_eq!(view["people"], 1);
+
+    (told.lock().unwrap().0, told.lock().unwrap().1) = (StatusCode::OK, example.clone());
+    let (_, view) = ask(&app, &owner).await;
+    assert_eq!(view["subscription"], example);
+    assert!(
+        view["disk"]["total_bytes"].as_u64().unwrap() > 0,
+        "its server is its own"
+    );
+    // Looked at twice, asked once.
+    ask(&app, &owner).await;
+    assert_eq!(told.lock().unwrap().2, 2);
+    assert!(!view.to_string().contains(KEY), "the key stays on the server");
+
+    // Nobody else, whatever they run.
+    let (_, h) = sign_in(&app, &idp, person("a-colleague")).await;
+    let other = session_of(&h).0;
+    assert_eq!(me(&app, &other).await["hosting_subscription"], false);
+    assert_eq!(ask(&app, &other).await.0, StatusCode::FORBIDDEN);
+
+    // An instance people host themselves has nothing of the kind.
+    let (app, _db) = app_with(&idp, &[OWNER]).await;
+    let (_, h) = sign_in(&app, &idp, person("owner-at-idp")).await;
+    let owner = session_of(&h).0;
+    assert_eq!(me(&app, &owner).await["hosting_subscription"], false);
+    assert_eq!(ask(&app, &owner).await.0, StatusCode::NOT_FOUND);
 }
 
 #[tokio::test]

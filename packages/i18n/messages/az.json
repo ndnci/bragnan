@@ -326,6 +326,7 @@
       "calendars": "Təqvimlər",
       "drives": "Bulud yaddaşları",
       "members": "Üzvlər",
+      "subscription": "Abunəlik",
       "roles": "Rollar",
       "autonomy": "Muxtariyyət",
       "audit": "Audit jurnalı",
@@ -1269,6 +1270,69 @@
       "pick": "Model seçin",
       "providerFirst": "Əvvəlcə bir provayder seçin",
       "none": "Bu provayder modellərinin siyahısını vermir: istədiyinizin adını yazın."
+    }
+  },
+  "subscription": {
+    "title": "Planınız",
+    "intro": "Bu Bragnan üçün nə ödəyirsiniz və ondan nə istifadə edirsiniz. Yalnız siz, onun sahibi, bu səhifəni görürsünüz.",
+    "price": {
+      "month": "{price} ayda",
+      "year": "{price} illik"
+    },
+    "status": {
+      "active": {
+        "name": "Aktiv",
+        "about": "Abunəlik ödənilib."
+      },
+      "payment_failed": {
+        "name": "Ödəniş uğursuz oldu",
+        "about": "Son ödəniş keçmədi."
+      },
+      "ending": {
+        "name": "Ləğv edildi",
+        "about": "Abunəlik yenilənmir. Bu Bragnan ödədiyiniz dövrün sonuna qədər işləyir."
+      }
+    },
+    "renews": "Növbəti ödəniş {date} tarixində.",
+    "ends": {
+      "title": "Ləğv edildi: bu Bragnan {date} tarixində dayanır",
+      "text": "Onu saxlamaq üçün, həmin gündən əvvəl {site} saytında ləğvi geri götürün."
+    },
+    "unpaid": {
+      "title": "Son ödəniş keçmədi",
+      "text": "Kartınızı yoxlayın ki, bu Bragnan əlçatan qalsın."
+    },
+    "changing": {
+      "title": "{plan} planına keçid",
+      "text": "Bragnanız daha böyük bir serverə köçürülür. Məlumatları kopyalanarkən bir neçə dəqiqə ərzində əlçatan deyil; sahib olduğunuz hər şey qalır, ünvanı da qalır."
+    },
+    "used": {
+      "people": "İnsanlar",
+      "peopleOf": "{count} / {most}",
+      "peopleAll": "{count}",
+      "disk": "Disk",
+      "diskOf": "{used} / {total}"
+    },
+    "payments": "Fakturalar və kart",
+    "manage": "{site} saytında idarə edin",
+    "credit": {
+      "title": "AI krediti",
+      "intro": "Hostinginizlə gələn modellər üçün qalan məbləğ.",
+      "empty": "Boş",
+      "emptyAbout": "Heç nə qalmayıb: bu modellər kredit olduqda yenidən cavab verir.",
+      "add": "Kredit əlavə edin"
+    },
+    "larger": {
+      "title": "Daha böyük plana keçin",
+      "intro": "Dəyişiklikləri görürsünüz və {site} saytında təsdiqləyirsiniz. Məlumatlarınız və ünvanınız eyni qalır.",
+      "people": "{count, plural, one {# nəfər} other {# nəfər}}",
+      "disk": "{size} disk",
+      "switch": "{plan} planına keçin"
+    },
+    "unread": {
+      "title": "{site} cavab vermədi",
+      "text": "Abunəliyiniz hazırda göstərilə bilmir. Heç nə dəyişməyib, oradakı hesabınız da bunu göstərir.",
+      "again": "Yenidən cəhd edin"
     }
   },
   "guide": {
@@ -4649,7 +4713,8 @@
     "failed": "Bağlantı işləmədi. Yenidən cəhd edin."
   },
   "account": {
-    "menu": "{name} üçün hesab menyusu"
+    "menu": "{name} üçün hesab menyusu",
+    "subscription": "Abunəlik və hesab"
   },
   "admin": {
     "onlyAdmins": "Rolunuz Administrasiyanın heç bir hissəsini açmır. Bu nümunədə insanları idarə edən birindən xahiş edin."
