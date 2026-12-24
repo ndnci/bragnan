@@ -96,7 +96,7 @@ pub const PLACES: &[(&str, Way)] = &[
     (
         "/account/support",
         Screen(
-            "it only has two links: https://discord.gg/mxJagshw8j and https://github.com/ndnci/bragnan/issues",
+            "it only has three links: https://discord.gg/mxJagshw8j, https://github.com/ndnci/bragnan/issues and, to give to the project, https://github.com/sponsors/ndnci",
         ),
     ),
     ("/account/agent", Api("GET /skills/learning")),

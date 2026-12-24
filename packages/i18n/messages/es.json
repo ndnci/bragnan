@@ -54,6 +54,7 @@
     "greetingNamed": "¿Qué tienes en mente, {name}?",
     "start": "No sé por dónde empezar",
     "startAsk": "No sé por dónde empezar. Conóceme un poco para poder ayudarme.",
+    "fromAnother": "Vengo de otro asistente",
     "state": {
       "idle": "Listo",
       "listening": "Escuchando",
@@ -11571,6 +11572,11 @@
       "about": "Informa de un error o propón una idea. Indica qué versión usas y qué hiciste justo antes.",
       "open": "Abrir GitHub"
     },
-    "careful": "Ambos son públicos: nunca publiques allí una contraseña, una clave o una conversación privada. ¿Has encontrado un problema de seguridad? <private>Infórmanos en privado</private>."
+    "careful": "Ambos son públicos: nunca publiques allí una contraseña, una clave o una conversación privada. ¿Has encontrado un problema de seguridad? <private>Infórmanos en privado</private>.",
+    "sponsor": {
+      "title": "Apoyar Bragnan",
+      "intro": "Bragnan es gratuito y de código abierto. Si te resulta útil, puedes donar una vez o cada mes en GitHub Sponsors, a NDNCI, la organización que lo desarrolla.",
+      "open": "Apoyar en GitHub"
+    }
   }
 }

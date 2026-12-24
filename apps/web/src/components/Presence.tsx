@@ -1,8 +1,7 @@
 "use client";
 
-import { Button, Loader, Tooltip, useMantineColorScheme, useComputedColorScheme } from "@mantine/core";
+import { Loader, Tooltip, useMantineColorScheme, useComputedColorScheme } from "@mantine/core";
 import { useElementSize, useMediaQuery } from "@mantine/hooks";
-import { IconCompass } from "@tabler/icons-react";
 import { ApiError } from "@bragnan/sdk";
 import { useLocale, useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
@@ -37,7 +36,6 @@ import { HOME, routeOf, signInPath } from "@/lib/routes";
 import { NO_OPTIONS, type RequestOptions } from "@bragnan/client/requestLimits";
 import type { Private } from "@/lib/requestLimits";
 import { PHONE } from "@/lib/screen";
-import { useNoTopic } from "@/lib/requests";
 import { useUi, type ShownRequest } from "@/lib/store";
 import { useSpeaking } from "@/lib/speaker";
 import { shownPresence, speechTopics } from "@/lib/speech";
@@ -47,6 +45,7 @@ import { Composer, type OutgoingFile } from "./Composer";
 import { confirmAction } from "./Confirm";
 import { choicePlace } from "./composer/ModelPicker";
 import { useCurrentWorkspace } from "./WorkspaceIcon";
+import { FirstWays } from "./FirstWays";
 import { Guide } from "./Guide";
 import { Header } from "./Header";
 import { PanelHost } from "./panels/PanelHost";
@@ -130,8 +129,6 @@ export function Presence({ opening }: { opening?: string }) {
         }
       : null;
   const setRun = useUi((s) => s.openRequest);
-  // Someone who never asked anything is offered a way to begin.
-  const lost = useNoTopic(agent.ready && !requestId && can(me.data?.role, "ask"));
   // The cards of the requests (ADR-0094), and the topic of the one on screen.
   const wide = useMediaQuery("(min-width: 1240px)", true, { getInitialValueInEffect: false });
   const news = useLiveCards(!!me.data);
@@ -559,17 +556,12 @@ export function Presence({ opening }: { opening?: string }) {
             >
               {name ? t("presence.greetingNamed", { name }) : t("presence.greeting")}
             </h1>
-            {lost && (
-              <Button
-                variant="default"
-                radius="xl"
-                className="first-talk mt-4"
-                leftSection={<IconCompass size={17} stroke={1.6} aria-hidden="true" />}
-                loading={startRun.isPending}
-                onClick={() => void send(t("presence.startAsk"), [], true, NO_OPTIONS, undefined, true)}
-              >
-                {t("presence.start")}
-              </Button>
+            {!requestId && (
+              <FirstWays
+                ready={agent.ready}
+                busy={startRun.isPending}
+                onStart={() => void send(t("presence.startAsk"), [], true, NO_OPTIONS, undefined, true)}
+              />
             )}
           </>
         )}

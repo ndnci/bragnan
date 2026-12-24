@@ -54,6 +54,7 @@
     "greetingNamed": "Mitä mielessäsi on, {name}?",
     "start": "En tiedä mistä aloittaa",
     "startAsk": "En tiedä mistä aloittaa. Tutustu minuun, jotta voit auttaa minua.",
+    "fromAnother": "Siirryn toisesta avustajasta",
     "state": {
       "idle": "Valmiina",
       "listening": "Kuuntelee",
@@ -11571,6 +11572,11 @@
       "about": "Ilmoita virheestä tai ehdota ideaa. Kerro, mitä versiota käytät ja mitä teit juuri sitä ennen.",
       "open": "Avaa GitHub"
     },
-    "careful": "Molemmat ovat julkisia: älä koskaan julkaise siellä salasanaa, avainta tai yksityistä keskustelua. Löysitkö tietoturvaongelman? <private>Ilmoita siitä yksityisesti</private>."
+    "careful": "Molemmat ovat julkisia: älä koskaan julkaise siellä salasanaa, avainta tai yksityistä keskustelua. Löysitkö tietoturvaongelman? <private>Ilmoita siitä yksityisesti</private>.",
+    "sponsor": {
+      "title": "Tue Bragnania",
+      "intro": "Bragnan on ilmainen ja avointa lähdekoodia. Jos siitä on sinulle hyötyä, voit lahjoittaa kerran tai joka kuukausi GitHub Sponsorsissa NDNCI:lle, organisaatiolle, joka tekee sitä.",
+      "open": "Tue GitHubissa"
+    }
   }
 }

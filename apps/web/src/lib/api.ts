@@ -4333,9 +4333,10 @@ export type ImportedMessage = Schemas["ImportedMessage"];
 
 const importsKey = ["agent-imports"] as const;
 
-export function useAgentImports() {
+export function useAgentImports(enabled = true) {
   return useQuery({
     queryKey: importsKey,
+    enabled,
     queryFn: () => unwrap(api.GET("/api/v1/imports")),
     // While the worker imports (ADR-0135) or Bragnan reads it (ADR-0056), it moves.
     refetchInterval: (q) =>
