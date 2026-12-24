@@ -137,7 +137,8 @@ function JobFlow({
           disabled={Boolean(blocked) || (asks && !password)}
           reason={blocked ?? undefined}
         >
-          {t("start")}
+          {/* A value is saved; anything else is something that runs. */}
+          {action.kind === "memory" ? tc("common.save") : t("start")}
         </SubmitButton>
       </FormActions>
     </form>
