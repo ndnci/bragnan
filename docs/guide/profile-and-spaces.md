@@ -48,6 +48,13 @@ When you are in more than one space, the menu of the avatar lists them under **S
 you choose is the one **Files** opens, and new secrets go there when you can write in it. The
 choice is kept on the device, so a phone and a computer can each have their own.
 
+## Shortcuts at the top
+
+Each row of the menu of the avatar has an eye at its end, which shows when you point at it (always on a touch
+screen). It puts that row in the bar at the top, between the search and the notifications: a screen, a space, the
+theme or signing out. The same eye, closed, takes it away. They are yours, on every device, and none is there at
+first. In the terminal: `bragnan settings set shortcuts files,tasks,theme`, or `none`; or ask Bragnan.
+
 ## For developers
 
 The API is in the `profile` and `workspaces` groups of the [endpoints](/reference/api-endpoints):

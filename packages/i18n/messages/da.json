@@ -126,6 +126,13 @@
     },
     "turn": "Træk den eller brug piletasterne til at dreje den"
   },
+  "header": {
+    "shortcuts": "Genveje øverst",
+    "show": "Vis “{name}” i linjen øverst",
+    "hide": "Fjern “{name}” fra linjen øverst",
+    "themeNow": "Tema: {theme}",
+    "workspace": "Åbn værkstedet {name}"
+  },
   "composer": {
     "label": "Besked til Bragnan",
     "placeholder": "Spørg om hvad som helst, eller fortæl mig hvad jeg skal gøre…",

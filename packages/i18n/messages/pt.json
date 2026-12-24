@@ -126,6 +126,13 @@
     },
     "turn": "Arraste ou use as teclas de seta para girar"
   },
+  "header": {
+    "shortcuts": "Atalhos no topo",
+    "show": "Mostrar “{name}” na barra no topo",
+    "hide": "Remover “{name}” da barra no topo",
+    "themeNow": "Tema: {theme}",
+    "workspace": "Abrir o espaço de trabalho {name}"
+  },
   "composer": {
     "label": "Mensagem Bragnan",
     "placeholder": "Pergunte qualquer coisa, ou diga o que fazer…",

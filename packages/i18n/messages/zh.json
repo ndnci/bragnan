@@ -126,6 +126,13 @@
     },
     "turn": "拖动或按方向键旋转"
   },
+  "header": {
+    "shortcuts": "顶部的快捷方式",
+    "show": "在顶部栏中显示“{name}”",
+    "hide": "从顶部栏中移除“{name}”",
+    "themeNow": "主题: {theme}",
+    "workspace": "打开工坊 {name}"
+  },
   "composer": {
     "label": "给Bragnan发消息",
     "placeholder": "询问任何问题，或告诉我该做什么……",

@@ -60,6 +60,10 @@ export function useCardsPrivate(): [boolean, (shown: boolean) => void] {
 /** Whether the sphere projects what the assistant is doing (ADR-0126). */
 export const useHologram = () => usePreference("hologram", true);
 
+/** The rows of the avatar's menu that also have a button in the bar at the top (`lib/shortcuts.ts`). */
+export const useShortcuts = () => usePreference("header", NONE);
+const NONE: string[] = [];
+
 /** How long the card of a request that ended stays once read, in hours: what the server takes. 0: for good. */
 export const CARD_HOURS = [1, 6, 24, 72, 168, 720, 2160, 0] as const;
 export const useCardHours = () => usePreference("cards_hours", 0);

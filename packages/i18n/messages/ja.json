@@ -126,6 +126,13 @@
     },
     "turn": "ドラッグまたは矢印キーで回転させる"
   },
+  "header": {
+    "shortcuts": "上部のショートカット",
+    "show": "上部のバーに「{name}」を表示します",
+    "hide": "上部のバーから「{name}」を削除します",
+    "themeNow": "テーマ: {theme}",
+    "workspace": "ワークスペース {name} を開きます"
+  },
   "composer": {
     "label": "Bragnanにメッセージ",
     "placeholder": "何でも質問してください、または指示をください…",

@@ -1,12 +1,24 @@
 "use client";
 
 import { ActionIcon, Menu, SegmentedControl, Tooltip, useMantineColorScheme } from "@mantine/core";
-import { IconCheck, IconDeviceDesktop, IconLogout, IconMoon, IconSun } from "@tabler/icons-react";
+import {
+  IconCheck,
+  IconDeviceDesktop,
+  IconEye,
+  IconEyeClosed,
+  IconLogout,
+  IconMoon,
+  IconSun,
+} from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
+import type { ReactNode } from "react";
 import { useLogout, useMe, useUpdateMe } from "@/lib/api";
 import { initials, showsInitials } from "@/lib/avatars";
 import { useCssSize } from "@/lib/cssSize";
 import { menuFor } from "@/lib/menu";
+import { useFades } from "@/lib/fades";
+import { useShortcuts } from "@/lib/preferences";
+import { inBar, toggled, workspaceRow } from "@/lib/shortcuts";
 import { useUi } from "@/lib/store";
 import { chooseWorkspace } from "@/lib/workspaces";
 import { Avatar } from "./Avatar";
@@ -16,7 +28,8 @@ import { WorkspaceIcon, useCurrentWorkspace, useWorkspaceLabel } from "./Workspa
 
 /**
  * The few things always at hand: search, notifications, and the menu of the avatar. That menu holds
- * every place of the app, like the menu around the sphere, for those who did not find that one.
+ * every place of the app, like the menu around the sphere, for those who did not find that one. The
+ * eye of a row puts it in the bar too, between the search and the notifications.
  */
 export function Header() {
   const t = useTranslations();
@@ -40,17 +53,56 @@ export function Header() {
     ? `${account}, ${initials(me.user.display_name)}`
     : account;
 
+  // The switcher: only when there is more than one workspace to open.
+  const workspaces = me.workspaces.length > 1 ? me.workspaces : [];
+
+  // Every row of the menu, in its order, as a button of the bar.
+  const buttons = [
+    ...workspaces.map((w) => ({
+      id: workspaceRow(w.id),
+      button: (
+        <BarButton
+          label={t("header.workspace", { name: label(w) })}
+          pressed={w.id === current?.id}
+          onClick={() => chooseWorkspace(w.id)}
+        >
+          <WorkspaceIcon workspace={w} size={22} />
+        </BarButton>
+      ),
+    })),
+    ...places.map(({ id, icon: Icon }) => ({
+      id: id as string,
+      button: (
+        <BarButton label={t(`menu.items.${id}.label`)} onClick={() => openPanel(id)}>
+          <Icon size={20} stroke={1.6} aria-hidden="true" />
+        </BarButton>
+      ),
+    })),
+    { id: "theme", button: <ThemeButton /> },
+    {
+      id: "logout",
+      button: (
+        <BarButton label={t("settings.logout")} onClick={() => logout.mutate()}>
+          <IconLogout size={20} stroke={1.6} className="text-[var(--mantine-color-red-text)]" aria-hidden />
+        </BarButton>
+      ),
+    },
+  ];
+
   return (
     // The bar spans the width but only its contents take clicks: the orbital menu can reach under it.
     <header className="pointer-events-none fixed inset-x-0 top-0 z-10 flex items-center justify-end px-[max(32px,var(--safe-side))] pt-[var(--bar-top)] max-sm:px-4 low:px-[max(16px,var(--safe-side))]">
-      <div ref={actions} className="pointer-events-auto flex items-center gap-2">
-        <Search />
+      <div ref={actions} className="pointer-events-auto flex min-w-0 items-center gap-2">
+        <div className="shrink-0">
+          <Search />
+        </div>
+        <Shortcuts rows={buttons} />
         <Inbox />
         <Menu
           opened={avatarOpen}
           onChange={setAvatarOpen}
           position="bottom-end"
-          width={264}
+          width={288}
           radius="lg"
           shadow="md"
           offset={10}
@@ -66,7 +118,7 @@ export function Header() {
                 radius="xl"
                 aria-label={accountName}
                 data-guide="avatar"
-                className="overflow-hidden"
+                className="shrink-0 overflow-hidden"
               >
                 <Avatar name={me.user.display_name} avatar={me.user.avatar} size={38} />
               </ActionIcon>
@@ -81,26 +133,27 @@ export function Header() {
               </div>
             </div>
             <Menu.Divider />
-            {/* The switcher: only when there is more than one workspace to open. */}
-            {me.workspaces.length > 1 && (
+            {workspaces.length > 0 && (
               <>
                 <Menu.Label>{t("workspaces.switch")}</Menu.Label>
-                {me.workspaces.map((w) => (
-                  <Menu.Item
-                    key={w.id}
-                    // Choosing one changes what Files shows: the screenshot tour leaves it alone.
-                    data-tour="skip"
-                    leftSection={<WorkspaceIcon workspace={w} size={20} />}
-                    rightSection={
-                      w.id === current?.id ? (
-                        <IconCheck size={15} className="text-accent" aria-label={t("workspaces.open")} />
-                      ) : null
-                    }
-                    aria-current={w.id === current?.id ? "true" : undefined}
-                    onClick={() => chooseWorkspace(w.id)}
-                  >
-                    <span className="block truncate">{label(w)}</span>
-                  </Menu.Item>
+                {workspaces.map((w) => (
+                  <Row key={w.id} id={workspaceRow(w.id)} name={label(w)}>
+                    <Menu.Item
+                      // Choosing one changes what Files shows: the screenshot tour leaves it alone.
+                      data-tour="skip"
+                      pe={40}
+                      leftSection={<WorkspaceIcon workspace={w} size={20} />}
+                      rightSection={
+                        w.id === current?.id ? (
+                          <IconCheck size={15} className="text-accent" aria-label={t("workspaces.open")} />
+                        ) : null
+                      }
+                      aria-current={w.id === current?.id ? "true" : undefined}
+                      onClick={() => chooseWorkspace(w.id)}
+                    >
+                      <span className="block truncate">{label(w)}</span>
+                    </Menu.Item>
+                  </Row>
                 ))}
                 <Menu.Divider />
               </>
@@ -108,30 +161,141 @@ export function Header() {
             {places.map(({ id, icon: Icon }) => (
               <div key={id}>
                 {id === "account" && <Menu.Divider />}
-                <Menu.Item
-                  leftSection={<Icon size={17} stroke={1.6} className="text-muted" aria-hidden="true" />}
-                  onClick={() => openPanel(id)}
-                >
-                  {t(`menu.items.${id}.label`)}
-                </Menu.Item>
+                <Row id={id} name={t(`menu.items.${id}.label`)}>
+                  <Menu.Item
+                    pe={40}
+                    leftSection={<Icon size={17} stroke={1.6} className="text-muted" aria-hidden="true" />}
+                    onClick={() => openPanel(id)}
+                  >
+                    {t(`menu.items.${id}.label`)}
+                  </Menu.Item>
+                </Row>
               </div>
             ))}
             <Menu.Divider />
             <ThemeSwitch />
             <Menu.Divider />
-            {/* Never opened by the screenshot tour (apps/web/screenshots/record.ts). */}
-            <Menu.Item
-              color="red"
-              data-tour="skip"
-              leftSection={<IconLogout size={17} stroke={1.6} aria-hidden="true" />}
-              onClick={() => logout.mutate()}
-            >
-              {t("settings.logout")}
-            </Menu.Item>
+            <Row id="logout" name={t("settings.logout")}>
+              {/* Never opened by the screenshot tour (apps/web/screenshots/record.ts). */}
+              <Menu.Item
+                color="red"
+                data-tour="skip"
+                pe={40}
+                leftSection={<IconLogout size={17} stroke={1.6} aria-hidden="true" />}
+                onClick={() => logout.mutate()}
+              >
+                {t("settings.logout")}
+              </Menu.Item>
+            </Row>
           </Menu.Dropdown>
         </Menu>
       </div>
     </header>
+  );
+}
+
+/**
+ * A row of the menu with its eye, at the far end. Shown under the pointer or the focus, always where
+ * there is no pointer to hover with.
+ */
+function Row({ id, name, children }: { id: string; name: string; children: ReactNode }) {
+  return (
+    <div className="group relative" data-menu-row={id}>
+      {children}
+      <RowEye id={id} name={name} className="!absolute end-1.5 top-1/2 -translate-y-1/2" />
+    </div>
+  );
+}
+
+/** Open, it adds the row to the bar at the top; closed, it takes it away. */
+function RowEye({
+  id,
+  name,
+  className = "",
+  tooltip = "left",
+}: {
+  id: string;
+  name: string;
+  className?: string;
+  tooltip?: "left" | "top";
+}) {
+  const t = useTranslations("header");
+  const [chosen, choose] = useShortcuts();
+  const shown = chosen.includes(id);
+  const Eye = shown ? IconEyeClosed : IconEye;
+  const label = t(shown ? "hide" : "show", { name });
+  return (
+    <Tooltip label={label} position={tooltip}>
+      <ActionIcon
+        variant="subtle"
+        color="gray"
+        size={28}
+        radius="md"
+        aria-label={label}
+        // It changes the bar, it opens nothing: the screenshot tour leaves it alone.
+        data-tour="skip"
+        onClick={() => choose(toggled(chosen, id))}
+        className={`${className} opacity-0 focus-visible:opacity-100 group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100`}
+      >
+        <Eye size={16} stroke={1.7} aria-hidden="true" />
+      </ActionIcon>
+    </Tooltip>
+  );
+}
+
+/**
+ * The chosen rows, between the search and the notifications, which never move. Where there is not
+ * enough room for all of them, they scroll in the room there is.
+ */
+function Shortcuts({ rows }: { rows: { id: string; button: ReactNode }[] }) {
+  const t = useTranslations("header");
+  const [chosen] = useShortcuts();
+  const fades = useFades<HTMLDivElement>(true);
+  const shown = inBar(rows, chosen);
+  if (shown.length === 0) return null;
+  return (
+    <div
+      ref={fades}
+      role="group"
+      aria-label={t("shortcuts")}
+      data-tour="skip"
+      // The margin leaves room for the ring of the focus, which a box that scrolls would cut.
+      className="bar-shortcuts fades-across -m-1 flex min-w-0 max-w-[50vw] items-center gap-2 overflow-x-auto p-1 [scrollbar-width:none]"
+    >
+      {shown.map((r) => (
+        <div key={r.id} className="shrink-0" data-shortcut={r.id}>
+          {r.button}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function BarButton({
+  label,
+  pressed,
+  onClick,
+  children,
+}: {
+  label: string;
+  pressed?: boolean;
+  onClick: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <Tooltip label={label}>
+      <ActionIcon
+        variant="default"
+        size={40}
+        radius={13}
+        aria-label={label}
+        aria-pressed={pressed}
+        onClick={onClick}
+        className={pressed ? "!border-accent" : undefined}
+      >
+        {children}
+      </ActionIcon>
+    </Tooltip>
   );
 }
 
@@ -141,26 +305,42 @@ const THEMES = [
   { value: "system", icon: IconDeviceDesktop },
 ] as const;
 
-/** Light, dark, or as the device: three icons in a row, applied at once. */
-function ThemeSwitch() {
-  const t = useTranslations("settings");
+type Theme = (typeof THEMES)[number]["value"];
+
+/** The theme of this person, and how to change it: applied at once. */
+function useTheme(): [Theme, (theme: Theme) => void] {
   const { data: me } = useMe();
   const update = useUpdateMe();
   const { setColorScheme } = useMantineColorScheme();
+  return [
+    (me?.user.theme ?? "system") as Theme,
+    (theme) => {
+      setColorScheme(theme === "system" ? "auto" : theme);
+      update.mutate({ theme });
+    },
+  ];
+}
+
+/**
+ * Light, dark, or as the device: three icons in a row, which end where the menu ends. The eye of this
+ * row is before them: after them, it would leave a hole when it is not shown.
+ */
+function ThemeSwitch() {
+  const t = useTranslations("settings");
+  const [theme, setTheme] = useTheme();
   return (
-    <div className="flex items-center justify-between gap-3 px-3 py-1.5">
-      <span className="text-sm">{t("theme")}</span>
+    <div className="group flex items-center gap-1.5 py-1.5 pe-1.5 ps-3" data-menu-row="theme">
+      <span className="min-w-0 flex-1 text-sm">{t("theme")}</span>
+      {/* Beside it, the tooltip would hide the name of the row. */}
+      <RowEye id="theme" name={t("theme")} className="shrink-0" tooltip="top" />
       <SegmentedControl
         size="xs"
         radius="xl"
         aria-label={t("theme")}
         // A setting, not a screen: the screenshot tour leaves it alone.
         data-tour="skip"
-        value={me?.user.theme ?? "system"}
-        onChange={(v) => {
-          setColorScheme(v === "system" ? "auto" : (v as "light" | "dark"));
-          update.mutate({ theme: v });
-        }}
+        value={theme}
+        onChange={(v) => setTheme(v as Theme)}
         data={THEMES.map(({ value, icon: Icon }) => ({
           value,
           label: (
@@ -174,5 +354,39 @@ function ThemeSwitch() {
         }))}
       />
     </div>
+  );
+}
+
+/** The same choice in the bar: the icon of the theme in use, and the three in a menu. */
+function ThemeButton() {
+  const t = useTranslations();
+  const [theme, setTheme] = useTheme();
+  const Now = THEMES.find((o) => o.value === theme)?.icon ?? IconDeviceDesktop;
+  const label = t("header.themeNow", { theme: t(`settings.themes.${theme}`) });
+  return (
+    <Menu position="bottom-end" radius="lg" shadow="md" offset={10} floatingStrategy="fixed">
+      <Tooltip label={label}>
+        <Menu.Target>
+          <ActionIcon variant="default" size={40} radius={13} aria-label={label}>
+            <Now size={20} stroke={1.6} aria-hidden="true" />
+          </ActionIcon>
+        </Menu.Target>
+      </Tooltip>
+      <Menu.Dropdown p={6}>
+        {THEMES.map(({ value, icon: Icon }) => (
+          <Menu.Item
+            key={value}
+            leftSection={<Icon size={17} stroke={1.6} className="text-muted" aria-hidden="true" />}
+            rightSection={
+              value === theme ? <IconCheck size={15} className="text-accent" aria-hidden /> : null
+            }
+            aria-current={value === theme ? "true" : undefined}
+            onClick={() => setTheme(value)}
+          >
+            {t(`settings.themes.${value}`)}
+          </Menu.Item>
+        ))}
+      </Menu.Dropdown>
+    </Menu>
   );
 }

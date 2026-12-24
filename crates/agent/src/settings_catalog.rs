@@ -12,7 +12,7 @@
 use bragnan_core::access::Capability;
 use bragnan_core::error::{Error, ErrorKind};
 use bragnan_db::{Db, Scope, db_err};
-use bragnan_identity::preferences::PreferencesUpdate;
+use bragnan_identity::preferences::{HEADER_ITEMS, HEADER_WORKSPACE, PreferencesUpdate, header_item};
 use bragnan_identity::profile::{self, ProfileUpdate};
 use bragnan_identity::validate;
 use serde::Serialize;
@@ -37,6 +37,8 @@ pub enum Kind {
     TimeZone,
     /// A daily span `HH:MM-HH:MM` in the person's time zone, or `off`.
     Hours,
+    /// Rows of the avatar's menu, separated by commas, or `none`.
+    Shortcuts,
     /// Changed on its screen by the person, never from the chat.
     ScreenOnly,
 }
@@ -87,6 +89,7 @@ pub const CATALOG: &[Setting] = &[
     setting("corrections_approvals", "agent", "corrections.approvals.label", "When the person approves the same tool each time, Bragnan proposes once to stop asking for it; it never stops by itself (needs corrections).", SCREEN),
     setting("corrections_notifications", "agent", "corrections.notifications.label", "When the person removes the messages of a kind without opening them, Bragnan proposes once to stop sending them by push, email and chat; it never stops by itself (needs corrections).", TOGGLE),
     setting("corrections_drafts", "agent", "corrections.drafts.label", "How the person rewrites an email draft before sending it teaches Bragnan how to write the next ones: it compares the draft with the sent email (needs corrections).", TOGGLE),
+    setting("shortcuts", "general", "header.shortcuts", "Buttons in the bar at the top, between the search and the notifications, for rows of the avatar's menu. The person adds or removes one with the eye of its row in that menu, not on the Profile screen.", Kind::Shortcuts),
     setting("timezone", "general", "settings.timezone", "Time zone for dates, reminders and quiet hours.", Kind::TimeZone),
     // Voice.
     setting("voice.read_aloud", "voice", "voice.speakReplies", "Read Bragnan's answers aloud.", TOGGLE),
@@ -259,6 +262,8 @@ impl Snapshot {
             "corrections_approvals" => json!(u.preferences.corrections_approvals),
             "corrections_notifications" => json!(u.preferences.corrections_notifications),
             "corrections_drafts" => json!(u.preferences.corrections_drafts),
+            "shortcuts" if u.preferences.header.is_empty() => json!("none"),
+            "shortcuts" => json!(u.preferences.header.join(", ")),
             "timezone" => json!(u.timezone),
             "voice.read_aloud" => json!(self.voice.speak_replies),
             "voice.conversation" => json!(self.voice.conversation),
@@ -349,6 +354,24 @@ pub fn parse(s: &Setting, value: &Value) -> Result<Value, Error> {
             let t = text.ok_or_else(bad)?;
             validate::timezone(t).map(Value::String).map_err(|_| bad())
         }
+        Kind::Shortcuts => {
+            let t = text.ok_or_else(bad)?;
+            if t.is_empty() || t.eq_ignore_ascii_case("none") {
+                return Ok(json!("none"));
+            }
+            let items: Vec<&str> = t.split(',').map(str::trim).collect();
+            // A workspace is named here; `change` finds which one it is.
+            match items
+                .iter()
+                .find(|i| !header_item(i) && !i.starts_with(HEADER_WORKSPACE))
+            {
+                Some(unknown) => Err(invalid(format!(
+                    "There is no row “{unknown}”. The rows are: {}, {HEADER_WORKSPACE}<name>.",
+                    HEADER_ITEMS.join(", ")
+                ))),
+                None => Ok(json!(items.join(", "))),
+            }
+        }
         Kind::Hours => {
             let t = text.ok_or_else(bad)?;
             if t.eq_ignore_ascii_case("off") {
@@ -368,6 +391,25 @@ pub struct Changed {
     pub setting: &'static Setting,
     pub before: Value,
     pub after: Value,
+}
+
+/// The shortcuts of a value [`parse`] accepted, with the ids of the workspaces it names.
+fn shortcuts(me: &profile::Me, value: &str) -> Result<Vec<String>, Error> {
+    if value == "none" {
+        return Ok(Vec::new());
+    }
+    value
+        .split(", ")
+        .map(|item| match item.strip_prefix(HEADER_WORKSPACE) {
+            Some(name) if !header_item(item) => me
+                .workspaces
+                .iter()
+                .find(|w| w.name.eq_ignore_ascii_case(name.trim()))
+                .map(|w| format!("{HEADER_WORKSPACE}{}", w.id))
+                .ok_or_else(|| invalid(format!("There is no workspace “{name}”."))),
+            _ => Ok(item.to_owned()),
+        })
+        .collect()
 }
 
 /// Changes setting `id` for the person, through the same functions as the app.
@@ -393,6 +435,7 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
         | "corrections_tasks"
         | "corrections_notifications"
         | "corrections_drafts"
+        | "shortcuts"
         | "timezone" => {
             let mut u = ProfileUpdate::default();
             match id {
@@ -439,6 +482,12 @@ pub async fn change(db: &Db, scope: Scope, id: &str, value: &Value) -> Result<Ch
                 "corrections_drafts" => {
                     u.preferences = Some(PreferencesUpdate {
                         corrections_drafts: Some(on),
+                        ..PreferencesUpdate::default()
+                    });
+                }
+                "shortcuts" => {
+                    u.preferences = Some(PreferencesUpdate {
+                        header: Some(shortcuts(&before.me, &text)?),
                         ..PreferencesUpdate::default()
                     });
                 }
@@ -534,6 +583,13 @@ mod tests {
         );
         assert!(p("notifications.quiet_hours", json!("25:00-07:00")).is_err());
         assert!(p("timezone", json!("Europe/Paris")).is_ok());
+        assert_eq!(
+            p("shortcuts", json!("files,theme")).unwrap(),
+            json!("files, theme")
+        );
+        assert_eq!(p("shortcuts", json!("")).unwrap(), json!("none"));
+        assert!(p("shortcuts", json!("workspace:Family")).is_ok());
+        assert!(p("shortcuts", json!("files, somewhere")).is_err());
     }
 
     /// Words of what guards the account and the permissions.

@@ -126,6 +126,13 @@
     },
     "turn": "Trascinala o usa le frecce per girarla"
   },
+  "header": {
+    "shortcuts": "Scorciatoie in alto",
+    "show": "Mostra “{name}” nella barra in alto",
+    "hide": "Rimuovi “{name}” dalla barra in alto",
+    "themeNow": "Tema: {theme}",
+    "workspace": "Apri l'officina {name}"
+  },
   "composer": {
     "label": "Scrivi a Bragnan",
     "placeholder": "Chiedi qualsiasi cosa, o dimmi cosa fare…",
