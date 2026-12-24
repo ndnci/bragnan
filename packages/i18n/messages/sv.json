@@ -326,6 +326,7 @@
       "calendars": "Kalendrar",
       "drives": "Onlinelagring",
       "members": "Medlemmar",
+      "subscription": "Prenumeration",
       "roles": "Roller",
       "autonomy": "Autonomi",
       "audit": "Revisionslogg",
@@ -1269,6 +1270,69 @@
       "pick": "Välj en modell",
       "providerFirst": "Välj en leverantör först",
       "none": "Denna leverantör tillhandahåller ingen lista över sina modeller: skriv namnet på den du vill ha."
+    }
+  },
+  "subscription": {
+    "title": "Din plan",
+    "intro": "Vad du betalar för denna Bragnan, och vad du använder av den. Bara du, dess ägare, ser denna sida.",
+    "price": {
+      "month": "{price} per månad",
+      "year": "{price} per år"
+    },
+    "status": {
+      "active": {
+        "name": "Aktiv",
+        "about": "Prenumerationen är betald."
+      },
+      "payment_failed": {
+        "name": "Betalning misslyckades",
+        "about": "Den senaste betalningen gick inte igenom."
+      },
+      "ending": {
+        "name": "Uppsagd",
+        "about": "Prenumerationen förnyas inte. Denna Bragnan fungerar till slutet av den period du betalade för."
+      }
+    },
+    "renews": "Nästa betalning den {date}.",
+    "ends": {
+      "title": "Uppsagd: denna Bragnan upphör den {date}",
+      "text": "För att behålla den, återkalla uppsägningen på {site} före den dagen."
+    },
+    "unpaid": {
+      "title": "Den senaste betalningen gick inte igenom",
+      "text": "Kontrollera ditt kort så att denna Bragnan förblir tillgänglig."
+    },
+    "changing": {
+      "title": "Flyttar till {plan}",
+      "text": "Din Bragnan flyttas till en större server. Den är otillgänglig i några minuter medan dess data kopieras; allt du har finns kvar, och detsamma gäller dess adress."
+    },
+    "used": {
+      "people": "Personer",
+      "peopleOf": "{count} av {most}",
+      "peopleAll": "{count}",
+      "disk": "Lagring",
+      "diskOf": "{used} av {total}"
+    },
+    "payments": "Fakturor och kort",
+    "manage": "Hantera på {site}",
+    "credit": {
+      "title": "AI-kredit",
+      "intro": "Vad som finns kvar för modellerna som ingår i din värdtjänst.",
+      "empty": "Tom",
+      "emptyAbout": "Inget finns kvar: dessa modeller svarar igen när det finns kredit.",
+      "add": "Lägg till kredit"
+    },
+    "larger": {
+      "title": "Flytta till en större plan",
+      "intro": "Du ser vad som ändras och bekräftar på {site}. Din data och din adress förblir desamma.",
+      "people": "{count, plural, one {# person} other {# personer}}",
+      "disk": "{size} lagring",
+      "switch": "Flytta till {plan}"
+    },
+    "unread": {
+      "title": "{site} svarade inte",
+      "text": "Din prenumeration kan inte visas just nu. Ingenting har ändrats, och ditt konto där visar det också.",
+      "again": "Försök igen"
     }
   },
   "guide": {
@@ -4644,7 +4708,8 @@
     "failed": "Länkningen fungerade inte. Försök igen."
   },
   "account": {
-    "menu": "Kontomeny för {name}"
+    "menu": "Kontomeny för {name}",
+    "subscription": "Prenumeration och konto"
   },
   "admin": {
     "onlyAdmins": "Din roll öppnar inget i Administration. Fråga någon som hanterar personer på denna instans."

@@ -14,6 +14,12 @@ its Conventional Commits.
 - **My Bragnan → My computers**, also on the phone: which ones are connected, what each one allows, what was done there, and
   **Disconnect**.
 
+### Hosted instances
+- **Your subscription, in Bragnan.** When a service hosts your Bragnan, **Administration → Subscription** shows your plan, its
+  price, the next payment, the people and the disk you use, and the credit left for the models. Move to a larger plan, add
+  credit or open your invoices from there: you confirm on the pages of the service. Only the owner sees it, and an instance
+  you host yourself has none. The sign-in page of a hosted instance also offers your account at that service first.
+
 ## 0.10.0 — 2026-12-24
 
 ### On your computer

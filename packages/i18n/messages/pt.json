@@ -326,6 +326,7 @@
       "calendars": "Calendários",
       "drives": "Armazenamento online",
       "members": "Membros",
+      "subscription": "Assinatura",
       "roles": "Funções",
       "autonomy": "Autonomia",
       "audit": "Registo de auditoria",
@@ -1269,6 +1270,69 @@
       "pick": "Escolha um modelo",
       "providerFirst": "Escolha um fornecedor primeiro",
       "none": "Este fornecedor não fornece uma lista dos seus modelos: digite o nome do que deseja."
+    }
+  },
+  "subscription": {
+    "title": "O seu plano",
+    "intro": "O que paga por este Bragnan e o que usa dele. Só o seu proprietário vê esta página.",
+    "price": {
+      "month": "{price} por mês",
+      "year": "{price} por ano"
+    },
+    "status": {
+      "active": {
+        "name": "Ativo",
+        "about": "A assinatura está paga."
+      },
+      "payment_failed": {
+        "name": "Falha no pagamento",
+        "about": "O último pagamento não foi concluído."
+      },
+      "ending": {
+        "name": "Cancelada",
+        "about": "A assinatura não será renovada. Este Bragnan funciona até ao final do período que pagou."
+      }
+    },
+    "renews": "Próximo pagamento em {date}.",
+    "ends": {
+      "title": "Cancelada: este Bragnan para em {date}",
+      "text": "Para o manter, desfaça o cancelamento em {site} antes desse dia."
+    },
+    "unpaid": {
+      "title": "O último pagamento não foi concluído",
+      "text": "Verifique o seu cartão para que este Bragnan continue disponível."
+    },
+    "changing": {
+      "title": "A migrar para {plan}",
+      "text": "O seu Bragnan está a ser migrado para um servidor maior. Ficará indisponível por alguns minutos enquanto os seus dados são copiados; tudo o que tem permanece, assim como o seu endereço."
+    },
+    "used": {
+      "people": "Pessoas",
+      "peopleOf": "{count} de {most}",
+      "peopleAll": "{count}",
+      "disk": "Disco",
+      "diskOf": "{used} de {total}"
+    },
+    "payments": "Faturas e cartão",
+    "manage": "Gerir em {site}",
+    "credit": {
+      "title": "Crédito de IA",
+      "intro": "O que resta para os modelos que acompanham a sua hospedagem.",
+      "empty": "Vazio",
+      "emptyAbout": "Não sobrou nada: estes modelos respondem novamente assim que houver crédito.",
+      "add": "Adicionar crédito"
+    },
+    "larger": {
+      "title": "Migrar para um plano maior",
+      "intro": "Vê o que muda e confirma em {site}. Os seus dados e o seu endereço permanecem os mesmos.",
+      "people": "{count, plural, one {# pessoa} other {# pessoas}}",
+      "disk": "{size} de disco",
+      "switch": "Migrar para {plan}"
+    },
+    "unread": {
+      "title": "{site} não respondeu",
+      "text": "A sua assinatura não pode ser exibida agora. Nada mudou, e a sua conta lá também mostra isso.",
+      "again": "Tentar novamente"
     }
   },
   "guide": {
@@ -4644,7 +4708,8 @@
     "failed": "A ligação não funcionou. Tente novamente."
   },
   "account": {
-    "menu": "Menu da conta de {name}"
+    "menu": "Menu da conta de {name}",
+    "subscription": "Assinatura e conta"
   },
   "admin": {
     "onlyAdmins": "O seu cargo não abre nada da Administração. Peça a alguém que gere pessoas nesta instância."

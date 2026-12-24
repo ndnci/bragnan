@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bragnan:cloud:v1:subscription",
+  "title": "Subscription of a hosted instance, v1",
+  "description": "What the service that hosts an instance tells it about the subscription of its owner, for the screen Administration, Subscription (ADR-0148). The instance asks with GET at BRAGNAN_CLOUD_SUBSCRIPTION_URL and a bearer key of its own (BRAGNAN_CLOUD_SUBSCRIPTION_KEY_FILE), which only reads this document: it pays nothing and changes nothing. These are data that Bragnan draws itself, never interface. Fields may be added within v1; an instance of an earlier version ignores those it does not know.",
+  "$defs": {
+    "Money": {
+      "type": "object",
+      "required": ["cents", "currency"],
+      "properties": {
+        "cents": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "currency": {
+          "description": "ISO 4217.",
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Price": {
+      "description": "What is paid for each period, as the service shows it to its customers.",
+      "type": "object",
+      "required": ["cents", "currency", "interval"],
+      "properties": {
+        "cents": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "interval": {
+          "enum": ["month", "year"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "Limits": {
+      "description": "What a plan gives; null or left out when it has no such limit.",
+      "type": "object",
+      "properties": {
+        "people": {
+          "description": "People on the instance, its owner included.",
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "disk_gb": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "maximum": 1000000
+        }
+      },
+      "additionalProperties": false
+    },
+    "Name": {
+      "description": "A product name, the same in every language.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+    },
+    "Link": {
+      "description": "A page of the service. The instance only follows it when it has the origin of BRAGNAN_CLOUD_ACCOUNT_URL. The page asks for its own sign-in.",
+      "type": "string",
+      "pattern": "^https://[^#@\\s]+$",
+      "maxLength": 500
+    },
+    "Upgrade": {
+      "description": "A larger plan the owner may take now. Its page says what changes and asks to confirm: opening it changes nothing.",
+      "type": "object",
+      "required": ["plan", "price", "url"],
+      "properties": {
+        "plan": {
+          "$ref": "#/$defs/Name"
+        },
+        "price": {
+          "$ref": "#/$defs/Price"
+        },
+        "limits": {
+          "$ref": "#/$defs/Limits"
+        },
+        "url": {
+          "$ref": "#/$defs/Link"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Subscription": {
+      "type": "object",
+      "required": ["plan", "price", "status"],
+      "properties": {
+        "plan": {
+          "$ref": "#/$defs/Name"
+        },
+        "price": {
+          "$ref": "#/$defs/Price"
+        },
+        "status": {
+          "description": "active: paid. payment_failed: the last payment did not go through. ending: cancelled, and used until ends_at.",
+          "enum": ["active", "payment_failed", "ending"]
+        },
+        "renews_at": {
+          "description": "The next payment; null when there is none.",
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "ends_at": {
+          "description": "When a cancelled subscription stops.",
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "changing_to": {
+          "description": "The plan the instance is being moved to at this moment.",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Name"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "limits": {
+          "$ref": "#/$defs/Limits"
+        },
+        "own_server": {
+          "description": "The instance has its server to itself: the space it reads on its disk is its own.",
+          "type": "boolean"
+        },
+        "credit": {
+          "description": "What is left to pay for the models supplied with the hosting; null without any.",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Money"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "upgrades": {
+          "description": "The larger plans, the nearest first. Empty when a change is not possible now.",
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "$ref": "#/$defs/Upgrade"
+          }
+        },
+        "links": {
+          "type": "object",
+          "properties": {
+            "credit": {
+              "$ref": "#/$defs/Link"
+            },
+            "payments": {
+              "description": "The invoices and the card.",
+              "$ref": "#/$defs/Link"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -13,9 +13,9 @@ import { setLocaleCookie } from "@/lib/locale";
 import { setPointerLight, usePointerLight } from "@/lib/pointerLight";
 import { tour, useGuide } from "@/lib/guide";
 import { CARD_HOURS, useCardHours, useHologram } from "@/lib/preferences";
-import { opens } from "@/lib/access";
+import { sectionsFor } from "@/lib/access";
 import { firstSection } from "@/lib/routes";
-import { settingsTabs, type SectionsPanelId } from "@/lib/settingsTabs";
+import type { SectionsPanelId } from "@/lib/settingsTabs";
 import { useFades } from "@/lib/fades";
 import { usePanelPage, usePanelPlace, useScrollMemoryAround } from "@/lib/scrollMemory";
 import { useUi, usePanelRoute } from "@/lib/store";
@@ -78,6 +78,7 @@ import { OutgoingSettings } from "./OutgoingSettings";
 import { StorageLocations, StorageSettings } from "./StorageSettings";
 import { ServerSettings } from "./ServerSettings";
 import { ServerWorkSettings } from "./ServerWorkSettings";
+import { SubscriptionSettings } from "./SubscriptionSettings";
 import { SupportSettings } from "./SupportSettings";
 import { UpdatesSettings } from "./UpdatesSettings";
 import { GithubAppSettings, GithubSettings } from "./GithubSettings";
@@ -143,6 +144,7 @@ export const sections: Record<string, React.ComponentType> = {
   sharedWaysOut: SharedWaysOutSettings,
   updates: UpdatesSettings,
   members: AccountsSettings,
+  subscription: SubscriptionSettings,
   roles: RolesSettings,
   autonomy: AutonomySettings,
   signOn: SignOnSettings,
@@ -154,8 +156,8 @@ export function SectionsPanel({ panel }: { panel: SectionsPanelId }) {
   const t = useTranslations("settings");
   const tr = useTranslations("roles");
   const narrow = useMediaQuery("(max-width: 640px)") ?? false;
-  const role = useMe().data?.role;
-  const tabs = settingsTabs.filter((tab) => tab.panel === panel && opens(role, tab.id));
+  const { data: me } = useMe();
+  const tabs = sectionsFor(me).filter((tab) => tab.panel === panel);
   const { section } = usePanelRoute(panel);
   const go = useUi((s) => s.go);
   usePanelPage(1, section);

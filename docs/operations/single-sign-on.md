@@ -52,3 +52,32 @@ BRAGNAN_OIDC_CREATE_ACCOUNTS=false
 One setting exists only there: `BRAGNAN_OIDC_OWNER_SUBJECT`, the provider's subject (`sub`) of the
 person a new instance is for. While nobody is set up, their first sign-in creates the first
 administrator, without a setup link.
+
+## When you host Bragnan for others
+
+A service that runs instances for its customers signs them in with its own accounts, and sets the page of
+those accounts where a customer finds their subscription (ADR-0148):
+
+```env
+BRAGNAN_CLOUD_ACCOUNT_URL=https://hosting.example.com/account
+```
+
+- The owner of the instance has the line **Subscription and account** in the menu of their picture, which leads
+  to that page. Nobody else sees it.
+- Add the two settings below, and that line opens **Administration → Subscription** instead: the plan, its price, the
+  next payment, the people and the disk used, the credit left for the models you supply, and the larger plans.
+- The sign-in page offers **Continue with** your service first, above the email address and the password.
+
+```env
+BRAGNAN_CLOUD_SUBSCRIPTION_URL=https://hosting.example.com/v1/subscription
+BRAGNAN_CLOUD_SUBSCRIPTION_KEY_FILE=/run/secrets/bragnan/subscription.key
+```
+
+Your service answers a `GET` at that address with the JSON of
+`contracts/cloud/v1/subscription.schema.json`. The key, at least 32 characters, arrives as `Authorization: Bearer …`: give
+each instance its own, and let it do nothing but read. Every link in the answer must have the same origin as the page of
+the account, or Bragnan drops it. A payment or a change of plan is always confirmed on your pages, never in Bragnan.
+
+The page of the account is an `https://` address, without anything after `?` or `#`. Without it nothing shows, which is the case of every
+instance people host themselves. The phone app does not show the line: the stores do not allow an app to lead to a
+subscription sold elsewhere.
