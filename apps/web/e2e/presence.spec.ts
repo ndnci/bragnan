@@ -5847,6 +5847,7 @@ test("settings: sections, theme and language", async () => {
     "Drives",
     "GitHub",
     "Import",
+    "Backups",
   ]);
   // The panel keeps its size and its place whatever the tab shows: nothing jumps.
   const frame = page.locator(".mantine-Modal-content").first();
