@@ -324,12 +324,16 @@ async fn a_graphql_api_reads_with_queries_and_changes_with_mutations() {
     let rules = setup(Kind::Graphql, format!("{}/graphql", api.origin), Auth::Bearer);
     let c = connected(&db, ada, "Graph", &rules, key).await;
     let target = rules.target(&private).unwrap();
+    let net = bragnan_apis::http::Net {
+        private: &private,
+        out: None,
+    };
     let opened = || Some(bragnan_apis::http::Key::new(None, KEY));
     assert_eq!(
-        connect::check(&target, opened(), None, &private).await,
+        connect::check(&target, opened(), None, net).await,
         connect::Checked::Works
     );
-    let found = connect::discover(&target, None, opened(), None, &private)
+    let found = connect::discover(&target, None, opened(), None, net)
         .await
         .unwrap();
     let mut tx = db.scoped(ada).await.unwrap();

@@ -207,7 +207,18 @@ pub async fn download(
     timeout: Duration,
     max: usize,
 ) -> Result<Vec<u8>, DownloadError> {
-    let mut res = download::follow(url, policy, timeout, None)
+    download_by(url, policy, timeout, max, None).await
+}
+
+/// [`download`], by a way out.
+pub async fn download_by(
+    url: &str,
+    policy: Policy,
+    timeout: Duration,
+    max: usize,
+    out: Option<&way_out::Out>,
+) -> Result<Vec<u8>, DownloadError> {
+    let mut res = download::follow(url, policy, timeout, out)
         .await
         .map_err(|e| match e {
             download::FollowError::Address(e) | download::FollowError::Net(e) => DownloadError::Net(e),

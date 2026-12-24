@@ -9,9 +9,10 @@ use std::time::Duration;
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD;
 use bragnan_net::reqwest::header::{AUTHORIZATION, HeaderMap, HeaderName, HeaderValue};
-use bragnan_net::{Policy, Url, reqwest};
+use bragnan_net::{Policy, Url, reqwest, way_out};
 use bragnan_vault::broker;
 use bragnan_vault::store::SecretKind;
+use bragnan_ways_out::Refused;
 use serde_json::Value;
 use zeroize::Zeroizing;
 
@@ -39,6 +40,16 @@ pub enum Failure {
     Timeout,
     /// The token exchange was refused.
     SignIn,
+    /// The way out the person chose let nothing through (ADR-0137).
+    WayOut(way_out::Failure),
+}
+
+/// Where calls may go besides the public internet, and by which way out.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct Net<'a> {
+    /// Origins an administrator allowed on private networks. They are always reached directly.
+    pub private: &'a [String],
+    pub out: Option<&'a way_out::Out>,
 }
 
 impl Failure {
@@ -51,6 +62,7 @@ impl Failure {
             Failure::Unreachable => "unreachable",
             Failure::Timeout => "timeout",
             Failure::SignIn => "unauthorized",
+            Failure::WayOut(_) => "way_out",
         }
     }
 
@@ -66,6 +78,9 @@ impl Failure {
             Failure::Unreachable => format!("{host} could not be reached."),
             Failure::Timeout => format!("{host} did not answer in time."),
             Failure::SignIn => format!("{host} refused the saved key."),
+            Failure::WayOut(_) => {
+                "The way out chosen for APIs let nothing through. Nothing was sent directly instead.".into()
+            }
         }
     }
 }
@@ -75,6 +90,7 @@ impl From<bragnan_net::NetError> for Failure {
         match e {
             bragnan_net::NetError::Forbidden | bragnan_net::NetError::HttpsRequired => Failure::NotAllowed,
             bragnan_net::NetError::Unresolvable | bragnan_net::NetError::Client => Failure::Unreachable,
+            bragnan_net::NetError::WayOut(why) => Failure::WayOut(why),
             other => Failure::Invalid(other.to_string()),
         }
     }
@@ -284,6 +300,7 @@ pub fn address(base: &str, path: &str, query: Option<&Value>, auth: &Auth) -> Re
 }
 
 /// A request ready to leave.
+#[derive(Clone)]
 pub struct Call {
     pub method: reqwest::Method,
     pub url: Url,
@@ -305,6 +322,8 @@ pub struct Answer {
     pub retry_after: Option<u64>,
     pub body: String,
     pub truncated: bool,
+    /// The site refused the address the call came from: it was never read there.
+    pub refused: Option<Refused>,
 }
 
 impl Answer {
@@ -313,17 +332,28 @@ impl Answer {
     }
 }
 
-/// Sends `call`, signed with `key`.
-pub async fn send(mut call: Call, auth: &Auth, mut key: Option<&mut Key>) -> Result<Answer, Failure> {
+/// Sends `call`, signed with `key`, by the way out when there is one.
+pub async fn send(
+    mut call: Call,
+    auth: &Auth,
+    mut key: Option<&mut Key>,
+    out: Option<&way_out::Out>,
+) -> Result<Answer, Failure> {
     if let Some(key) = key.as_deref_mut() {
         key.apply(auth, &mut call.url, &mut call.headers)?;
     }
-    let client = bragnan_net::client_for(&call.url, call.policy, call.timeout).await?;
+    let client = way_out::client_by(&call.url, call.policy, call.timeout, out).await?;
     let mut request = client.request(call.method, call.url).headers(call.headers);
     if !call.body.is_empty() {
         request = request.body(call.body);
     }
-    let mut res = request.send().await.map_err(|e| send_failure(&e))?;
+    let mut res = request
+        .send()
+        .await
+        .map_err(|e| match out.and_then(|o| o.why()) {
+            Some(why) => Failure::WayOut(why),
+            None => send_failure(&e),
+        })?;
     let header = |name: &str| {
         res.headers()
             .get(name)
@@ -349,6 +379,7 @@ pub async fn send(mut call: Call, auth: &Auth, mut key: Option<&mut Key>) -> Res
         }
     }
     let body = String::from_utf8_lossy(&bytes).into_owned();
+    let refused = bragnan_ways_out::by_address(status, header, &body);
     Ok(Answer {
         status,
         content_type,
@@ -359,6 +390,7 @@ pub async fn send(mut call: Call, auth: &Auth, mut key: Option<&mut Key>) -> Res
             None => body,
         },
         truncated,
+        refused,
     })
 }
 

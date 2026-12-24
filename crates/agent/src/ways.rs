@@ -33,6 +33,21 @@ pub async fn open(p: &Picked, tunnels: Option<&Tunnels>) -> Result<Taken, ToolEr
     }
 }
 
+/// For one site: the way out to take from the start, open, and the one kept for when the site refuses the
+/// address of the server.
+pub async fn for_site(
+    ctx: &ToolCtx,
+    what: Use,
+    host: &str,
+    tunnels: Option<&Tunnels>,
+) -> Result<(Option<Taken>, Option<Picked>), ToolError> {
+    match of(ctx, what).await?.filter(|p| p.sites.hold(host)) {
+        Some(p) if p.only_when_refused => Ok((None, Some(p))),
+        Some(p) => Ok((Some(open(&p, tunnels).await?), None)),
+        None => Ok((None, None)),
+    }
+}
+
 /// The way out of a program that runs in the sandbox. A program does not say that a site refused it: only one
 /// taken from the start serves it.
 pub async fn of_program(ctx: &ToolCtx, tunnels: Option<&Tunnels>) -> Result<Option<Written>, ToolError> {

@@ -713,16 +713,7 @@ async fn refusal_of(res: &mut bragnan_net::reqwest::Response) -> Option<Refused>
 /// Fetches `url` and extracts its text, with the links of a page.
 async fn read(ctx: &ToolCtx, tool: &WebRead, url: &str) -> Result<Extracted, ToolError> {
     let documents = &tool.documents;
-    let picked = ways::of(ctx, Use::Pages).await?;
-    let picked = picked.filter(|p| p.sites.hold(&host_of(url)));
-    let (always, spare) = match picked {
-        Some(p) if p.only_when_refused => (None, Some(p)),
-        other => (other, None),
-    };
-    let by = match &always {
-        Some(p) => Some(ways::open(p, tool.tunnels.as_ref()).await?),
-        None => None,
-    };
+    let (by, spare) = ways::for_site(ctx, Use::Pages, &host_of(url), tool.tunnels.as_ref()).await?;
     let mut res = fetch(url, by.as_ref()).await?;
     if let Some(refusal) = refusal_of(&mut res).await {
         // Once more, by the way out kept for this; never twice by the same one.

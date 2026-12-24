@@ -6072,6 +6072,8 @@
       "refused": "The API answered with an error.",
       "https_required": "Enter an address that starts with https://.",
       "not_graphql": "This address does not answer like a GraphQL API.",
+      "way_out": "The way out chosen for APIs let nothing through. Check it, or turn it off, in Ways out.",
+      "address_refused": "This API refuses the address of the server. A way out can help: choose one for APIs in Ways out.",
       "not_openapi": "This is not an OpenAPI document (version 2 or 3, JSON or YAML).",
       "no_operations": "This document lists nothing the API can do.",
       "no_schema": "The API does not show its schema.",

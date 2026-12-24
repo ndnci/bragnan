@@ -551,7 +551,7 @@ impl Registry {
     /// Adds the tools for the web APIs people connect (ADR-0089). `private`: the addresses on
     /// private networks an administrator allowed.
     pub fn with_apis(mut self, private: Arc<Vec<String>>) -> Self {
-        for t in apis::all(private) {
+        for t in apis::all(private, self.tunnels.clone()) {
             if let Err(e) = self.register(t) {
                 tracing::error!(error = %e, "API tool rejected");
             }
@@ -768,6 +768,11 @@ impl Registry {
 
     /// The service that keeps the tunnels of the ways out open (ADR-0137): given before the tools that go out.
     pub fn with_tunnels(mut self, tunnels: Option<bragnan_ways_out::Tunnels>) -> Self {
+        // Registered with the built-in tools, before the tunnels are known.
+        let call = credentials::CallApi {
+            tunnels: tunnels.clone(),
+        };
+        self.tools.insert(credentials::CALL_API, Arc::new(call));
         self.tunnels = tunnels;
         self
     }
