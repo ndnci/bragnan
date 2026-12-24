@@ -244,7 +244,7 @@ pub async fn stream(State(state): State<AppState>, Authed(ctx): Authed) -> ApiRe
                         changed = true;
                         until = (Instant::now() + TOGETHER).min(end);
                     }
-                    Ok(Ok(HubMessage::Delta { .. })) => {}
+                    Ok(Ok(HubMessage::Delta { .. } | HubMessage::Computer(_))) => {}
                     Ok(Err(RecvError::Closed)) => break 'outer,
                     Err(_) => break,
                 }

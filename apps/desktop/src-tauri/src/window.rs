@@ -56,7 +56,11 @@ pub fn home(app: &AppHandle) -> Result<()> {
 
 /// The app's own page reads everything again.
 pub fn changed(app: &AppHandle) {
-    app.emit_to(HOME, "changed", ()).ok();
+    tell_page(app, HOME);
+}
+
+pub fn tell_page(app: &AppHandle, label: &str) {
+    app.emit_to(label, "changed", ()).ok();
 }
 
 /// Shows what went wrong in the app's own window.
@@ -100,26 +104,16 @@ fn cookie(header: &str, base: &Url) -> Option<Cookie<'static>> {
 /// The session of the window: what the instance would have given to a browser that signs in.
 async fn session(desk: &Desk, id: &str, base: &Url) -> Result<Vec<Cookie<'static>>, Failed> {
     let mut client = Client::open(desk.store(id)?)?;
-    let answer = async {
-        let answer = client
-            .request(reqwest::Method::POST, "/api/v1/auth/window")
-            .await?
-            .timeout(Duration::from_secs(30))
-            .send()
-            .await?;
-        let gone = answer.status() == reqwest::StatusCode::UNAUTHORIZED;
-        Ok::<_, anyhow::Error>((client.checked(answer).await, gone))
-    }
-    .await;
+    let answer = client
+        .send(reqwest::Method::POST, "/api/v1/auth/window", None)
+        .await;
     match answer {
-        Ok((Ok(answer), _)) => Ok(answer
+        Ok(answer) => Ok(answer
             .headers()
             .get_all(reqwest::header::SET_COOKIE)
             .iter()
             .filter_map(|h| cookie(h.to_str().ok()?, base))
             .collect()),
-        Ok((Err(_), true)) => Err(Failed::Gone),
-        Ok((Err(e), false)) => Err(Failed::Other(e)),
         Err(_) if client.gone() => Err(Failed::Gone),
         Err(e) => Err(Failed::Other(e)),
     }
@@ -321,6 +315,7 @@ pub fn signed_out(app: &AppHandle, id: &str) {
 
 /// Closes the window of an instance and forgets it.
 pub fn leave(app: &AppHandle, id: &str) {
+    crate::work::end(app, id);
     if let Some(window) = of_instance(app, id) {
         window.clear_all_browsing_data().ok();
         window.destroy().ok();

@@ -153,6 +153,11 @@ export const SCENE_OF_TOOL = {
   train_robot: "robot",
   teach_model: "training",
 
+  computer_list: "find",
+  computer_files: "find",
+  computer_change: "write",
+  computer_run: "code",
+
   github_repos: "github",
   github_read: "github",
   github_search: "github",

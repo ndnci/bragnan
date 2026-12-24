@@ -6,6 +6,14 @@ its Conventional Commits.
 
 ## Unreleased
 
+### On your computer
+- **Bragnan works on your own computer, where you let it.** Turn it on under **This computer** in the app, or with
+  `bragnan computer` on a server, then choose the folders and the programs: it lists, finds, reads, writes, moves files, puts
+  them in the bin, and starts a program. For each one, you choose who asks you: the computer, Bragnan, or not each time. Nothing
+  is allowed at first, and nothing in Bragnan can change what you chose. **Stop everything** is by the clock.
+- **My Bragnan → My computers**, also on the phone: which ones are connected, what each one allows, what was done there, and
+  **Disconnect**.
+
 ### Hosted instances
 - **Your subscription, in Bragnan.** When a service hosts your Bragnan, **Administration → Subscription** shows your plan, its
   price, the next payment, the people and the disk you use, and the credit left for the models. Move to a larger plan, add

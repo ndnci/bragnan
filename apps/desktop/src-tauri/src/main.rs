@@ -10,6 +10,7 @@ mod texts;
 mod tray;
 mod update;
 mod window;
+mod work;
 
 use std::sync::atomic::Ordering;
 
@@ -34,11 +35,13 @@ fn start(app: &AppHandle) -> anyhow::Result<()> {
     let desk = Desk::new(app.path().app_data_dir()?)?;
     let ids: Vec<String> = desk.sessions().into_iter().map(|s| s.instance_id).collect();
     app.manage(desk);
+    app.manage(work::Works::default());
     let icon = tray::build(app).is_ok();
     app.state::<Desk>().icon.store(icon, Ordering::Relaxed);
     shortcut::apply(app);
     for id in &ids {
         notes::watch(app, id);
+        work::start(app, id);
     }
     // The link of a program that was not installed by a package has to be declared by itself.
     #[cfg(any(target_os = "linux", all(debug_assertions, windows)))]
@@ -66,6 +69,7 @@ fn main() {
             }
         }))
         .plugin(tauri_plugin_deep_link::init())
+        .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(
             tauri_plugin_opener::Builder::new()
@@ -75,7 +79,7 @@ fn main() {
         .plugin(tauri_plugin_autostart::Builder::new().args([HIDDEN]).build())
         .plugin(
             tauri_plugin_window_state::Builder::new()
-                .with_denylist(&[window::HOME])
+                .with_denylist(&[window::HOME, work::QUESTIONS])
                 .build(),
         )
         .plugin(
@@ -98,6 +102,17 @@ fn main() {
             home::set_option,
             home::update,
             update::update_now,
+            work::work,
+            work::work_on,
+            work::work_off,
+            work::work_folder,
+            work::work_program,
+            work::work_sure,
+            work::work_change,
+            work::work_remove,
+            work::work_pause,
+            work::question,
+            work::answer,
         ])
         .setup(|app| Ok(start(app.handle())?))
         .build(tauri::generate_context!());

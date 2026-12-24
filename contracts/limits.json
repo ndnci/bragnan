@@ -148,6 +148,17 @@
     "file": "crates/db/migrations/20270103000001_mcp_stdio.sql",
     "find": "CHECK (cardinality(env_names) <= "
   },
+  "computerRunMinutes": {
+    "value": 5,
+    "per": 60,
+    "file": "crates/computer/src/run.rs",
+    "find": "TIME: Duration = Duration::from_secs("
+  },
+  "computerHistoryDays": {
+    "value": 90,
+    "file": "crates/agent/src/computers.rs",
+    "find": "KEPT_DAYS: i32 = "
+  },
   "calendarDays": {
     "value": 7,
     "file": "crates/agent/src/tools/calendar.rs",

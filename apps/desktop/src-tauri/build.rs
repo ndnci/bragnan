@@ -11,6 +11,17 @@ fn main() {
         "set_option",
         "update",
         "update_now",
+        "work",
+        "work_on",
+        "work_off",
+        "work_folder",
+        "work_program",
+        "work_sure",
+        "work_change",
+        "work_remove",
+        "work_pause",
+        "question",
+        "answer",
     ]);
     if let Err(e) = tauri_build::try_build(tauri_build::Attributes::new().app_manifest(commands)) {
         panic!("{e:#}");

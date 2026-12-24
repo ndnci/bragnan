@@ -168,6 +168,9 @@ pub const LEFT_OUT: &[(&str, &str)] = &[
     ("session_refresh_tokens", ACCOUNT),
     ("api_tokens", ACCOUNT),
     ("device_pairings", ACCOUNT),
+    // Each is a session of its own, and what was asked of it goes with it.
+    ("computers", ACCOUNT),
+    ("computer_orders", ACCOUNT),
     ("mobile_push_tokens", ACCOUNT),
     ("push_subscriptions", ACCOUNT),
     ("login_challenges", ACCOUNT),

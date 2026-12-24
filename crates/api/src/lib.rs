@@ -375,6 +375,16 @@ pub fn router(state: AppState) -> Router {
             "/me/pairings/{id}",
             get(routes::pairing::get).delete(routes::pairing::cancel),
         )
+        .route(
+            "/computers",
+            get(routes::computers::list).post(routes::computers::connect),
+        )
+        .route("/computers/{id}/orders", get(routes::computers::told))
+        .route(
+            "/computer",
+            put(routes::computers::tell).delete(routes::computers::leave),
+        )
+        .route("/computer/orders", get(routes::computers::orders))
         .route("/auth/logout", post(routes::auth::logout))
         .route("/auth/window", post(routes::auth::window))
         .route("/auth/sessions", get(routes::auth::list_sessions))
@@ -1141,6 +1151,8 @@ pub fn router(state: AppState) -> Router {
         .route("/vault/import/preview", post(routes::vault::import_preview))
         .route("/vault/import", post(routes::vault::import))
         .route("/voice/transcribe", post(routes::voice::transcribe))
+        // A file of a computer, in base64 (ADR-0144).
+        .route("/computer/answers", post(routes::computers::answer))
         // Incoming mail for Relaynest (ADR-0074), as large as Relaynest accepts.
         .route(
             "/relaynest/api/webhooks/{*rest}",

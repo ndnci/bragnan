@@ -2,6 +2,7 @@
 
 mod api;
 mod ask;
+mod computer;
 mod places;
 mod proposals;
 mod run;
@@ -175,6 +176,11 @@ enum Cmd {
     Open {
         /// Its name, such as `files` or `local models`, or its address
         screen: Vec<String>,
+    },
+    /// Bragnan on this computer: the folders and the programs you allow, what it did here
+    Computer {
+        #[command(subcommand)]
+        action: Option<computer::ComputerCmd>,
     },
     /// Each screen of the app, and what does the same here
     Places,
@@ -384,6 +390,10 @@ async fn run(cli: Cli) -> Result<u8> {
         with: WithArgs::default(),
     });
     // What needs no pairing.
+    let command = match command {
+        Cmd::Computer { action } => return computer::run(&store, action, out).await,
+        other => other,
+    };
     match &command {
         Cmd::Pair { link, name } => {
             pair_here(&store, link.as_deref(), name.as_deref(), out).await?;
@@ -399,7 +409,7 @@ async fn run(cli: Cli) -> Result<u8> {
     }
     let c = &mut Client::open(store.clone())?;
     match command {
-        Cmd::Pair { .. } | Cmd::Places => {}
+        Cmd::Pair { .. } | Cmd::Places | Cmd::Computer { .. } => {}
         Cmd::Logout => {
             // Signed out here whatever the server says; it is told when it answers.
             let told = c.call(reqwest::Method::POST, "/api/v1/auth/logout", None).await;
@@ -549,18 +559,22 @@ async fn act(c: &mut Client, request: &str, what: &str, out: Out) -> Result<()> 
     things::act(c, &id, what, out).await
 }
 
-async fn pair_here(store: &Store, link: Option<&str>, name: Option<&str>, out: Out) -> Result<()> {
-    let said = match link {
-        Some(link) => link.to_owned(),
-        None => {
-            eprintln!("In the app: My Bragnan, Devices, Pair a device, Terminal.");
-            ask::line("The link it shows, or the address of your Bragnan: ")?
-                .context("nothing was written")?
-        }
-    };
-    let read = pair::read_link(&said);
-    let url = pair::address(read.as_ref().map_or(said.as_str(), |l| &l.url))?;
-    let http = http::plain_client(&TERMINAL)?;
+/// How this computer calls itself.
+fn this_computer() -> String {
+    std::env::var("HOSTNAME")
+        .ok()
+        .or_else(|| std::env::var("COMPUTERNAME").ok())
+        .or_else(|| std::fs::read_to_string("/etc/hostname").ok())
+        .map(|h| h.trim().to_owned())
+        .filter(|h| !h.is_empty())
+        .unwrap_or_else(|| "My computer".to_owned())
+}
+
+/// Trades what the app shows, a link or the address and a code, for a session in `store`.
+async fn redeem(store: &Store, said: &str, device: &str, program: &'static Program) -> Result<()> {
+    let read = pair::read_link(said);
+    let url = pair::address(read.as_ref().map_or(said, |l| &l.url))?;
+    let http = http::plain_client(program)?;
     let who = pair::inspect(&http, &url, read.as_ref().and_then(|l| l.fingerprint.as_deref())).await?;
     let code = match read {
         Some(link) => link.code,
@@ -572,23 +586,31 @@ async fn pair_here(store: &Store, link: Option<&str>, name: Option<&str>, out: O
             ask::line("The code: ")?.context("nothing was written")?
         }
     };
-    let here = std::env::var("HOSTNAME")
-        .ok()
-        .or_else(|| std::fs::read_to_string("/etc/hostname").ok());
-    let device = name.map(str::to_owned).unwrap_or_else(|| {
-        let here = here.as_deref().map(str::trim).filter(|h| !h.is_empty());
-        here.map_or_else(|| "Terminal".to_owned(), |h| format!("Terminal, {h}"))
-    });
-    let session = pair::redeem(&http, &url, &code, None, &device, &who, &TERMINAL).await?;
+    let session = pair::redeem(&http, &url, &code, None, device, &who, program).await?;
     // The session it had is not left open behind.
     if let Ok(mut old) = Client::open(store.clone()) {
-        old.call(reqwest::Method::POST, "/api/v1/auth/logout", None)
-            .await
-            .ok();
+        let end = match program.kind {
+            "computer" => (reqwest::Method::DELETE, "/api/v1/computer"),
+            _ => (reqwest::Method::POST, "/api/v1/auth/logout"),
+        };
+        old.call(end.0, end.1, None).await.ok();
     }
-    store.save(&session)?;
+    store.save(&session)
+}
+
+async fn pair_here(store: &Store, link: Option<&str>, name: Option<&str>, out: Out) -> Result<()> {
+    let said = match link {
+        Some(link) => link.to_owned(),
+        None => {
+            eprintln!("In the app: My Bragnan, Devices, Pair a device, Terminal.");
+            ask::line("The link it shows, or the address of your Bragnan: ")?
+                .context("nothing was written")?
+        }
+    };
+    let device = name.map_or_else(|| format!("Terminal, {}", this_computer()), str::to_owned);
+    redeem(store, &said, &device, &TERMINAL).await?;
     out.done(
-        &serde_json::json!({ "url": session.url }),
+        &serde_json::json!({ "url": store.load()?.url }),
         "Paired. Say something: bragnan",
     );
     Ok(())

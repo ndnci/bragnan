@@ -46,6 +46,9 @@ pub enum SessionKind {
     Cli,
     /// The desktop app (ADR-0143): only by pairing, its window signs in as a browser does.
     Desktop,
+    /// What follows the orders given to a person's computer (ADR-0144): it reaches those, and nothing of
+    /// the person.
+    Computer,
 }
 
 impl SessionKind {
@@ -56,6 +59,7 @@ impl SessionKind {
             SessionKind::Extension => "extension",
             SessionKind::Cli => "cli",
             SessionKind::Desktop => "desktop",
+            SessionKind::Computer => "computer",
         }
     }
 }
@@ -273,7 +277,19 @@ pub async fn refresh(
 
 /// Resolves a bearer/cookie token. System path: runs before any identity exists.
 /// Also refreshes `last_seen_at` at most once per minute.
+///
+/// Never the session of a computer that follows orders (ADR-0144): what asks who the person is does not know
+/// it, so that nothing is open to it by default. See [`authenticate_computer`].
 pub async fn authenticate(db: &Db, token_plain: &str) -> Result<Option<AuthContext>, Error> {
+    look_up(db, token_plain, false).await
+}
+
+/// The session of a computer that follows orders, and no other.
+pub async fn authenticate_computer(db: &Db, token_plain: &str) -> Result<Option<AuthContext>, Error> {
+    look_up(db, token_plain, true).await
+}
+
+async fn look_up(db: &Db, token_plain: &str, computer: bool) -> Result<Option<AuthContext>, Error> {
     if !token_plain.starts_with(SESSION_PREFIX) || token_plain.len() > 200 {
         return Ok(None);
     }
@@ -282,7 +298,8 @@ pub async fn authenticate(db: &Db, token_plain: &str) -> Result<Option<AuthConte
         "UPDATE sessions s SET last_seen_at = CASE WHEN s.last_seen_at < now() - interval '1 minute'
                                                    THEN now() ELSE s.last_seen_at END
          FROM users u JOIN roles r ON r.id = u.role_id
-         WHERE s.token_hash = $1 AND s.revoked_at IS NULL AND s.expires_at > now()
+         WHERE s.token_hash = $1 AND (s.kind::text = 'computer') = $2
+           AND s.revoked_at IS NULL AND s.expires_at > now()
            AND (s.access_expires_at IS NULL OR s.access_expires_at > now())
            AND u.id = s.user_id AND u.disabled_at IS NULL
            AND (s.device_session_id IS NULL OR EXISTS (
@@ -291,6 +308,7 @@ pub async fn authenticate(db: &Db, token_plain: &str) -> Result<Option<AuthConte
          RETURNING s.id, s.tenant_id, s.user_id, r.capabilities",
     )
     .bind(hash)
+    .bind(computer)
     .fetch_optional(db.system())
     .await
     .map_err(db_err)?;
@@ -415,16 +433,74 @@ pub async fn for_window(
             "Only the desktop app opens a window this way.",
         ));
     }
-    sqlx::query("UPDATE sessions SET revoked_at = now() WHERE device_session_id = $1 AND revoked_at IS NULL")
-        .bind(device)
-        .execute(&mut *tx)
-        .await
-        .map_err(db_err)?;
+    // Not the one that follows orders on the same computer (ADR-0144).
+    sqlx::query(
+        "UPDATE sessions SET revoked_at = now()
+          WHERE device_session_id = $1 AND kind::text = 'web' AND revoked_at IS NULL",
+    )
+    .bind(device)
+    .execute(&mut *tx)
+    .await
+    .map_err(db_err)?;
     let issued = issue_in(
         &mut tx,
         scope.tenant_id,
         scope.user_id,
         SessionKind::Web,
+        ttl,
+        meta,
+    )
+    .await?;
+    sqlx::query("UPDATE sessions SET device_session_id = $2 WHERE id = $1")
+        .bind(issued.id)
+        .bind(device)
+        .execute(&mut *tx)
+        .await
+        .map_err(db_err)?;
+    tx.commit().await.map_err(db_err)?;
+    Ok(issued)
+}
+
+/// The session of a computer that follows orders (ADR-0144), asked for by the program of that computer that
+/// is signed in with `device`: it ends with it, and is not one more device.
+pub async fn for_computer(
+    db: &Db,
+    scope: Scope,
+    device: Uuid,
+    ttl: time::Duration,
+    meta: &SessionMeta,
+) -> Result<IssuedSession, Error> {
+    let mut tx = db.system().begin().await.map_err(db_err)?;
+    // Held until the end: a program signed out meanwhile leaves no computer behind.
+    let program: Option<bool> = sqlx::query_scalar(
+        "SELECT kind::text IN ('desktop', 'cli') FROM sessions
+          WHERE id = $1 AND user_id = $2 AND revoked_at IS NULL FOR UPDATE",
+    )
+    .bind(device)
+    .bind(scope.user_id)
+    .fetch_optional(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    if program != Some(true) {
+        return Err(Error::new(
+            bragnan_core::ErrorKind::Forbidden,
+            "Only the desktop app and the terminal connect their computer this way.",
+        ));
+    }
+    // Connected again: the session it had is lost to it, and must not go on elsewhere.
+    sqlx::query(
+        "UPDATE sessions SET revoked_at = now()
+          WHERE device_session_id = $1 AND kind::text = 'computer' AND revoked_at IS NULL",
+    )
+    .bind(device)
+    .execute(&mut *tx)
+    .await
+    .map_err(db_err)?;
+    let issued = issue_in(
+        &mut tx,
+        scope.tenant_id,
+        scope.user_id,
+        SessionKind::Computer,
         ttl,
         meta,
     )

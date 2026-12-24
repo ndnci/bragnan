@@ -845,7 +845,10 @@ export function usePairing(id: string | null) {
     enabled: id !== null,
     queryFn: async () => {
       const p = await unwrap(api.GET("/api/v1/me/pairings/{id}", { params: { path: { id: id ?? "" } } }));
-      if (p.consumed_at) void qc.invalidateQueries({ queryKey: keys.sessions });
+      if (p.consumed_at) {
+        void qc.invalidateQueries({ queryKey: keys.sessions });
+        void qc.invalidateQueries({ queryKey: ["computers"] });
+      }
       return p;
     },
     refetchInterval: (q) =>
@@ -858,6 +861,48 @@ export function usePairing(id: string | null) {
 export function useCancelPairing() {
   return useMutation({
     mutationFn: (id: string) => unwrap(api.DELETE("/api/v1/me/pairings/{id}", { params: { path: { id } } })),
+  });
+}
+
+// ── The person's own computers (ADR-0144) ────────────────────────────────────
+
+export type Computer = Schemas["Computer"];
+export type ComputerOrder = Schemas["ComputerOrder"];
+
+const computerKeys = {
+  all: ["computers"] as const,
+  list: ["computers", "list"] as const,
+  orders: (id: string) => ["computers", "orders", id] as const,
+};
+
+/** Read again while it is on the screen: a computer comes and goes by itself. */
+export function useComputers() {
+  return useQuery({
+    queryKey: computerKeys.list,
+    queryFn: () => unwrap(api.GET("/api/v1/computers")),
+    refetchInterval: 5000,
+  });
+}
+
+/** What was asked of a computer in the last 90 days, the last first. */
+export function useComputerOrders(id: string) {
+  return useQuery({
+    queryKey: computerKeys.orders(id),
+    queryFn: () => unwrap(api.GET("/api/v1/computers/{id}/orders", { params: { path: { id } } })),
+    refetchInterval: 5000,
+  });
+}
+
+/** Ends the session of a computer: it can neither receive an order nor answer one any more. */
+export function useDisconnectComputer() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      unwrap(api.DELETE("/api/v1/auth/sessions/{id}", { params: { path: { id } } })),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: computerKeys.all });
+      void qc.invalidateQueries({ queryKey: keys.sessions });
+    },
   });
 }
 

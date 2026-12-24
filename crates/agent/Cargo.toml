@@ -42,6 +42,7 @@ bragnan-net.workspace = true
 bragnan-files.workspace = true
 bragnan-drives.workspace = true
 bragnan-identity.workspace = true
+bragnan-computer.workspace = true
 bragnan-storage.workspace = true
 bragnan-settings.workspace = true
 url.workspace = true

@@ -46,7 +46,12 @@
     "unread": "Notifications non lues : {count}",
     "settings": "Connexions et options…",
     "update": "Mettre à jour vers la version {version}…",
-    "quit": "Quitter Bragnan"
+    "quit": "Quitter Bragnan",
+    "ready": "Bragnan peut travailler sur cet ordinateur",
+    "now": "Sur cet ordinateur maintenant : {what}",
+    "paused": "Bragnan est arrêté sur cet ordinateur",
+    "stop": "Tout arrêter",
+    "start": "Laissez Bragnan travailler à nouveau"
   },
   "notes": {
     "stays": "Bragnan est toujours là",
@@ -55,7 +60,11 @@
     "signedOut": "Cet ordinateur a été déconnecté",
     "signedOutBody": "{host} a fermé la session de cet ordinateur. Reconnectez-le pour continuer.",
     "saved": "Fichier enregistré",
-    "notSaved": "Le fichier n’a pas pu être enregistré"
+    "notSaved": "Le fichier n’a pas pu être enregistré",
+    "works": "Bragnan travaille sur cet ordinateur",
+    "worksBody": "{host} a demandé quelque chose que vous autorisez. « Tout arrêter » se trouve dans le menu près de l’horloge.",
+    "workClosed": "Bragnan ne travaille plus sur cet ordinateur",
+    "workClosedBody": "Il a été déconnecté de {host}. Réactivez-le dans l’app si vous le souhaitez."
   },
   "errors": {
     "address": "Ce n’est pas une adresse. Tapez celle de votre Bragnan, comme bragnan.example.org.",
@@ -73,6 +82,99 @@
     "update_unreachable": "La page des versions du projet ne répond pas. Vérifiez votre connexion, puis réessayez.",
     "update_not_yet": "Cette version est encore en cours de publication. Réessayez dans une heure.",
     "update_not_ours": "Ce fichier n’est pas signé par le projet. Il n’a pas été installé.",
-    "update_declined": "Rien n’a été installé : votre système n’a pas obtenu votre accord."
+    "update_working": "Bragnan est en train de faire quelque chose sur cet ordinateur. Laissez-le terminer, ou arrêtez tout, puis mettez à jour.",
+    "update_declined": "Rien n’a été installé : votre système n’a pas obtenu votre accord.",
+    "administrator": "Bragnan ne travaille jamais sur un ordinateur en tant qu’administrateur. Lancez l’app en tant que vous-même.",
+    "busy": "Un autre programme de cet ordinateur travaille déjà pour ce Bragnan.",
+    "rights": "Ce que vous avez autorisé ne peut pas être lu. Rien n’est autorisé tant que vous ne choisissez pas à nouveau.",
+    "not_allowed": "Cela ne peut pas être autorisé : tout l’ordinateur, un dossier de clés ou de mots de passe, Bragnan lui-même, ou quelque chose qui n’est pas un programme.",
+    "left_there": "Éteint ici. Votre Bragnan n’a pas pu être informé : déconnectez cet ordinateur dans Mon Bragnan, Mes ordinateurs."
+  },
+  "work": {
+    "open": "Cet ordinateur",
+    "title": "Ce que Bragnan peut faire sur cet ordinateur",
+    "back": "Retour",
+    "intro": "Votre assistant chez {host} peut ouvrir des fichiers et lancer des programmes ici, uniquement ceux que vous choisissez ci-dessous. Personne ne peut modifier ce choix depuis votre Bragnan.",
+    "careful": "Quiconque prend le contrôle de ce Bragnan pourrait faire ici ce que vous autorisez sans être demandé. Autorisez uniquement ce dont vous avez besoin.",
+    "on": "Laissez-le travailler sur cet ordinateur",
+    "off": "Désactiver",
+    "stop": "Tout arrêter",
+    "start": "Laissez-le travailler à nouveau",
+    "state": {
+      "connecting": "Activé. Connexion à votre Bragnan…",
+      "ready": "Activé. Votre assistant peut demander ce que vous autorisez ci-dessous.",
+      "paused": "Arrêté par vous. Tout est refusé jusqu’à ce que vous le laissiez travailler à nouveau."
+    },
+    "folders": "Dossiers",
+    "foldersHelp": "Il ouvre ce qui se trouve dans ces dossiers, et rien d’autre. Les dossiers de clés et de mots de passe restent toujours fermés.",
+    "noFolder": "Aucun dossier pour l’instant.",
+    "addFolder": "Ajouter un dossier…",
+    "programs": "Programmes",
+    "programsHelp": "Il lance ces programmes comme vous le faites, et lit ce qu’ils répondent. Un programme n’est pas contenu dans vos dossiers : il peut ouvrir tout ce que vous pouvez ouvrir.",
+    "noProgram": "Aucun programme pour l’instant.",
+    "addProgram": "Ajouter un programme…",
+    "may": "Ce qu’il peut faire",
+    "read": "Lecture seule",
+    "write": "Lecture et modification",
+    "who": "Qui vous demande",
+    "asks": {
+      "here": "Demander sur cet ordinateur",
+      "app": "Demander dans Bragnan",
+      "never": "Pas à chaque fois"
+    },
+    "neverHelp": "Avec « Pas à chaque fois », une modification est encore demandée dans Bragnan une fois que la demande a lu quelque chose de l’extérieur, comme une page web ou un e-mail.",
+    "remove": "Supprimer",
+    "doubt": "Ce programme exécute tout ce qu’on lui donne : avec lui, votre assistant peut faire tout ce que vous pouvez faire sur cet ordinateur.",
+    "sure": "Autoriser quand même",
+    "journal": "Ce qui a été fait ici",
+    "journalHelp": "Conservé sur cet ordinateur. Votre Bragnan ne peut ni le lire ni le modifier.",
+    "changed": "Attention : ce journal a été modifié par autre chose que Bragnan.",
+    "gone": "Les lignes plus anciennes ont été supprimées car il y en avait trop : {count}",
+    "nothing": "Rien pour l’instant.",
+    "did": {
+      "list": "Lister un dossier",
+      "find": "Trouver des fichiers",
+      "read": "Lire un fichier",
+      "write": "Écrire un fichier",
+      "replace": "Remplacer un fichier",
+      "make_folder": "Créer un dossier",
+      "move": "Déplacer ou renommer",
+      "delete": "Mettre à la corbeille",
+      "run": "Lancer un programme",
+      "rights": "Dire ce qui est autorisé",
+      "stop": "Vous avez tout arrêté",
+      "start": "Vous avez laissé Bragnan travailler à nouveau",
+      "other": "Une commande"
+    },
+    "outcomes": {
+      "done": "fait",
+      "begins": "commencé",
+      "failed": "n’a pas fonctionné",
+      "refused": "refusé",
+      "stopped": "arrêté"
+    }
+  },
+  "ask": {
+    "title": "{host} demande à faire quelque chose sur cet ordinateur",
+    "list": "Voir ce qu’il y a dans ce dossier",
+    "find": "Trouver des fichiers dans ce dossier",
+    "read": "Lire ce fichier",
+    "write": "Écrire ce fichier",
+    "replace": "Remplacer ce fichier",
+    "make_folder": "Créer ce dossier",
+    "move": "Déplacer ou renommer",
+    "delete": "Mettre à la corbeille",
+    "run": "Lancer ce programme",
+    "count": "Combien : {count}",
+    "words": "Mots dans le nom",
+    "args": "Avec",
+    "startsIn": "Dans le dossier",
+    "text": "Ce qui sera écrit",
+    "lines": "Nombre de lignes : {lines}",
+    "size": "Taille de ce qui sera écrit, en octets : {size}",
+    "outside": "Cette demande a lu quelque chose de l’extérieur, comme une page web ou un e-mail. Assurez-vous d’avoir demandé cela vous-même.",
+    "no": "Refuser",
+    "yes": "Autoriser",
+    "ends": "Sans réponse, c’est refusé après {minutes} minutes."
   }
 }

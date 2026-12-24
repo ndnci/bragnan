@@ -26,7 +26,8 @@ pub enum Stake {
     /// It deletes for good.
     Erase,
     /// The answer has to be the person's: it changes what the assistant may do (ADR-0091) or a setting
-    /// for everyone (ADR-0111), or asking them is all it does. No setting answers for them.
+    /// for everyone (ADR-0111), it reaches their own computer (ADR-0144), or asking them is all it does. No
+    /// setting answers for them.
     Person,
 }
 
@@ -37,6 +38,10 @@ pub fn stake(def: &ToolDef, args: Option<&Value>) -> Option<Stake> {
         "request_feature" | crate::tools::instance_settings::CHANGE | crate::tools::browser::HANDOVER => {
             Some(Stake::Person)
         }
+        // Their own computer: what they chose there answers, never a setting of the instance (ADR-0144).
+        crate::tools::computer::COMPUTER_FILES
+        | crate::tools::computer::COMPUTER_CHANGE
+        | crate::tools::computer::COMPUTER_RUN => Some(Stake::Person),
         "card_issue" => Some(Stake::Pay),
         "browser_act" if arg("action") == Some("pay") => Some(Stake::Pay),
         "find_credentials" if arg("for") == Some("payment") => Some(Stake::Pay),

@@ -2,33 +2,20 @@
 // Everything else is the instance itself, in a window of its own (ADR-0143).
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
+import { make } from "./dom";
 import "./style.css";
 import { keysOf, say, shortcutNote, type Look } from "./view";
+import { work } from "./work";
 
 // Nothing changes what every object has. Here and not with `freezePrototype` of Tauri: that one also reaches the
 // windows of the instances, whose page then does not start.
 Object.freeze(Object.prototype);
 
-type Child = Node | string | null | false;
 const page = document.querySelector("main")!;
 const mac = navigator.userAgent.includes("Mac");
 
 /** What the person is doing here, kept while the page is drawn again. */
-const mine = { address: "", code: "", another: false, leaving: "", busy: "", trouble: "" };
-
-function make<K extends keyof HTMLElementTagNameMap>(
-  tag: K,
-  props: Partial<HTMLElementTagNameMap[K]> & { class?: string } = {},
-  ...children: Child[]
-): HTMLElementTagNameMap[K] {
-  const el = document.createElement(tag);
-  const { class: name, ...rest } = props;
-  if (name) el.className = name;
-  Object.assign(el, rest);
-  // Texts are given as text: nothing from outside is ever read as HTML.
-  el.append(...children.filter((c): c is Node | string => c !== null && c !== false));
-  return el;
-}
+const mine = { address: "", code: "", another: false, leaving: "", working: "", busy: "", trouble: "" };
 
 async function run(name: string, args?: Record<string, unknown>, busy = name) {
   mine.busy = busy;
@@ -158,6 +145,7 @@ async function draw() {
                 {},
                 make("b", {}, host),
                 button(t("home.disconnect"), () => ((mine.leaving = id), void draw()), "quiet"),
+                button(t("work.open"), () => ((mine.working = id), void draw())),
                 button(t("home.open"), () => void run("open", { id }, `open ${id}`), "main", `open ${id}`),
               ),
         ),
@@ -204,6 +192,16 @@ async function draw() {
         make("small", {}, t(shortcutNote(look.shortcut))),
       ),
     );
+
+  if (look.instances.every(({ id }) => id !== mine.working) || look.offered || look.waiting)
+    mine.working = "";
+  if (mine.working) {
+    const back = () => ((mine.working = ""), (mine.trouble = ""), void draw());
+    page.replaceChildren(
+      ...(await work({ id: mine.working, trouble: mine.trouble, busy: mine.busy, t, button, run, back })),
+    );
+    return;
+  }
 
   const typing = document.activeElement?.id;
   const caret =

@@ -42,6 +42,7 @@ export const SUBJECTS: Record<Subject, IconName> = {
   vault: "key",
   code: "code",
   github: "github",
+  computers: "computer",
   apps: "apps",
   apis: "api",
   workshop: "tool",

@@ -63,3 +63,20 @@ for (const app of ["", "mobile", "extension", "desktop", "demo"]) {
     }
   });
 }
+
+// The desktop app tells people which button to press in the web app: the words have to be the same.
+describe("what the desktop app says of the web app", () => {
+  const said = [
+    ["home.waiting", "pairing.connect.connect"],
+    ["errors.other_kind", "settings.tabs.sessions"],
+    ["errors.other_kind", "pairing.kinds.desktop"],
+    ["errors.left_there", "settings.tabs.computers"],
+  ] as const;
+  for (const locale of locales) {
+    it(`${locale}: names it as it is written there`, () => {
+      const [web, desktop] = [new Map(load("", locale)), new Map(load("desktop", locale))];
+      const other = said.filter(([text, name]) => !desktop.get(text)?.includes(web.get(name) ?? "?"));
+      expect(other).toEqual([]);
+    });
+  }
+});

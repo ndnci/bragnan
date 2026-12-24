@@ -25,6 +25,7 @@ interface Web {
   modelChoice: Texts;
   modelTrouble: Texts;
   voice: Texts & { modes: Texts };
+  computers: Texts & { state: Texts };
   presence: Texts & { state: Record<string, string>; speech: { approvals: string } };
   hologram: { label: string };
   cards: Texts;
@@ -122,6 +123,13 @@ function shared() {
             voice: {
               ...only(web.voice, "conversation conversationHint conversationNeeds provider"),
               ...only(web.voice.modes, "localHint providerHint providerMissing"),
+            },
+            computers: {
+              ...only(
+                web.computers,
+                "title unnamed nothingAllowed allows chosenThere disconnect disconnectAsk",
+              ),
+              state: only(web.computers.state, "there paused away"),
             },
             imports: {
               tab: web.settings.tabs.import,

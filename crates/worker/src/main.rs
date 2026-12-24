@@ -505,6 +505,13 @@ impl Process {
                     stores.clone(),
                 ))
                 .with_drives(drives, stores.clone())
+                .with_computers(&bragnan_agent::tools::computer::ComputerAccess {
+                    stores: stores.clone(),
+                    limits: bragnan_files::Limits {
+                        default_quota: cfg.files.default_quota_bytes,
+                        scanning: cfg.files.clamav_addr.is_some(),
+                    },
+                })
                 .with_mail(mail_settings.clone())
                 .with_calendar(calendar_settings.clone())
                 .with_apis(std::sync::Arc::new(cfg.api_private.clone()))

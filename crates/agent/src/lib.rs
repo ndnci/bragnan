@@ -25,6 +25,7 @@ pub mod browser_sessions;
 pub mod budgets;
 pub mod card_limits;
 pub mod chat;
+pub mod computers;
 pub mod embedding_models;
 pub mod events;
 pub mod executor;

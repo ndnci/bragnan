@@ -9,6 +9,7 @@ use std::sync::{Mutex, MutexGuard, PoisonError};
 use std::time::Instant;
 
 use anyhow::{Context as _, Result};
+use bragnan_computer::journal;
 use bragnan_paired::pair::{Discovery, Link};
 use bragnan_paired::store::{Session, Store, private};
 use bragnan_paired::{Program, http};
@@ -130,6 +131,23 @@ pub fn host(url: &str) -> String {
     }
 }
 
+/// Removes the folder of an instance, but for the journal of what it asked of this computer (ADR-0144): an
+/// instance that closes the session does not take the trace away.
+fn forgotten(place: &Path) {
+    let work = place.join("computer");
+    if journal::read(&work).is_ok_and(|j| j.lines.is_empty()) {
+        fs::remove_dir_all(place).ok();
+        return;
+    }
+    journal::keep_only(&work).ok();
+    for entry in fs::read_dir(place).into_iter().flatten().flatten() {
+        let path = entry.path();
+        if path != work {
+            fs::remove_dir_all(&path).or_else(|_| fs::remove_file(&path)).ok();
+        }
+    }
+}
+
 /// What the window of a forgotten instance wrote while it closed: nothing of it stays.
 fn clear(folder: &Path) {
     for entry in fs::read_dir(folder.join("instances"))
@@ -139,7 +157,7 @@ fn clear(folder: &Path) {
     {
         let place = entry.path();
         if entry.file_name().to_str().is_some_and(is_id) && !place.join("session.json").exists() {
-            fs::remove_dir_all(place).ok();
+            forgotten(&place);
         }
     }
 }
@@ -231,7 +249,7 @@ impl Desk {
         self.store(id)?.forget()?;
         held(&self.unread).remove(id);
         held(&self.entered).remove(id);
-        fs::remove_dir_all(self.place(id)?).ok();
+        forgotten(&self.place(id)?);
         Ok(())
     }
 }
@@ -254,6 +272,7 @@ mod tests {
             url: url.to_owned(),
             instance_id: id.to_owned(),
             fingerprint: "SHA256:x".to_owned(),
+            id: None,
             token: "t".to_owned(),
             expires_at: "2027-01-01T00:00:00Z".to_owned(),
             refresh_token: "r".to_owned(),
@@ -298,6 +317,16 @@ mod tests {
         let again = Desk::new(desk.folder.clone()).unwrap();
         assert!(!again.place(ID).unwrap().exists());
         assert_eq!(again.sessions().len(), 1);
+        // What was asked of this computer stays, and nothing else.
+        let work = again.place(&other).unwrap().join("computer");
+        journal::Journal::new(&work)
+            .add(1, "read /home/ada/a", "done")
+            .unwrap();
+        fs::write(work.join("rights.json"), "{}").unwrap();
+        again.forget(&other).unwrap();
+        assert!(again.sessions().is_empty());
+        assert!(!work.join("rights.json").exists());
+        assert_eq!(journal::read(&work).unwrap().lines.len(), 1);
         fs::remove_dir_all(&desk.folder).unwrap();
     }
 

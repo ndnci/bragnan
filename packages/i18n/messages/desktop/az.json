@@ -46,7 +46,12 @@
     "unread": "Oxunmamış bildirişlər: {count}",
     "settings": "Qoşulmalar və seçimlər…",
     "update": "{version} versiyasına yenilə…",
-    "quit": "Bragnanı bağla"
+    "quit": "Bragnanı bağla",
+    "ready": "Bragnan bu kompüterdə işləyə bilər",
+    "now": "İndi bu kompüterdə: {what}",
+    "paused": "Bragnan bu kompüterdə dayandırılıb",
+    "stop": "Hər şeyi dayandırın",
+    "start": "Bragnanın yenidən işləməsinə icazə verin"
   },
   "notes": {
     "stays": "Bragnan hələ də buradadır",
@@ -55,7 +60,11 @@
     "signedOut": "Bu kompüterin bağlantısı kəsildi",
     "signedOutBody": "{host} bu kompüterin sessiyasını bağladı. Davam etmək üçün onu yenidən qoşun.",
     "saved": "Fayl saxlanıldı",
-    "notSaved": "Fayl saxlanıla bilmədi"
+    "notSaved": "Fayl saxlanıla bilmədi",
+    "works": "Bragnan bu kompüterdə işləyir",
+    "worksBody": "{host} icazə verdiyiniz bir şey istədi. “Hər şeyi dayandırın” saatın yanındakı menyudadır.",
+    "workClosed": "Bragnan artıq bu kompüterdə işləmir",
+    "workClosedBody": "{host} ilə əlaqəsi kəsildi. İstəyirsinizsə, proqramda yenidən yandırın."
   },
   "errors": {
     "address": "Bu ünvan deyil. Bragnanınızın ünvanını yazın, məsələn bragnan.example.org.",
@@ -73,6 +82,99 @@
     "update_unreachable": "Layihənin buraxılışlar səhifəsi cavab vermir. Bağlantınızı yoxlayın, sonra yenidən cəhd edin.",
     "update_not_yet": "Bu versiya hələ dərc olunur. Bir saat sonra yenidən cəhd edin.",
     "update_not_ours": "Bu fayl layihə tərəfindən imzalanmayıb. Quraşdırılmadı.",
-    "update_declined": "Heç nə quraşdırılmadı: sistem razılığınızı ala bilmədi."
+    "update_working": "Bragnan bu kompüterdə bir şey edir. Qoy bitsin, ya da hər şeyi dayandırın, sonra yeniləyin.",
+    "update_declined": "Heç nə quraşdırılmadı: sistem razılığınızı ala bilmədi.",
+    "administrator": "Bragnan heç vaxt administrator olaraq kompüterdə işləmir. Tətbiqi özünüz kimi işə salın.",
+    "busy": "Bu kompüterin başqa bir proqramı artıq bu Bragnan üçün işləyir.",
+    "rights": "İcazə verdiyiniz şey oxuna bilmir. Yenidən seçənə qədər heç nəyə icazə verilmir.",
+    "not_allowed": "Buna icazə verilə bilməz: bütün kompüter, açarlar və ya şifrələr qovluğu, Bragnanın özü və ya proqram olmayan bir şey.",
+    "left_there": "Burada söndürüldü. Bragnanınıza xəbər verilə bilmədi: bu kompüteri Mənim Bragnan, Kompüterlərim bölməsində ayırın."
+  },
+  "work": {
+    "open": "Bu kompüter",
+    "title": "Bragnanın bu kompüterdə nə edə biləcəyi",
+    "back": "Geri",
+    "intro": "{host} ünvanındakı köməkçiniz faylları aça və proqramları işə sala bilər, yalnız aşağıda seçdikləriniz. Heç kim bu seçimi Bragnanınızdan dəyişə bilməz.",
+    "careful": "Həmin Bragnanı idarə edən hər kəs soruşulmadan burada icazə verdiklərinizi edə bilər. Yalnız ehtiyacınız olana icazə verin.",
+    "on": "Bu kompüterdə işləməsinə icazə verin",
+    "off": "Söndürün",
+    "stop": "Hər şeyi dayandırın",
+    "start": "Yenidən işləməsinə icazə verin",
+    "state": {
+      "connecting": "Açıq. Bragnanınıza qoşulur…",
+      "ready": "Açıq. Köməkçiniz aşağıda icazə verdiklərinizi istəyə bilər.",
+      "paused": "Sizin tərəfinizdən dayandırıldı. Yenidən işləməsinə icazə verənə qədər hər şey rədd edilir."
+    },
+    "folders": "Qovluqlar",
+    "foldersHelp": "Bu qovluqlardakıları açır, başqa heç nəyi. Açarlar və parollar qovluqları həmişə bağlı qalır.",
+    "noFolder": "Hələ qovluq yoxdur.",
+    "addFolder": "Qovluq əlavə edin…",
+    "programs": "Proqramlar",
+    "programsHelp": "Sizin etdiyiniz kimi bu proqramları işə salır və onların cavablarını oxuyur. Proqram qovluqlarınızın içərisində saxlanılmır: sizin aça bildiyiniz hər şeyi aça bilər.",
+    "noProgram": "Hələ proqram yoxdur.",
+    "addProgram": "Proqram əlavə edin…",
+    "may": "Nə edə bilər",
+    "read": "Yalnız oxu",
+    "write": "Oxu və dəyiş",
+    "who": "Sizdən kim soruşur",
+    "asks": {
+      "here": "Bu kompüterdə soruşun",
+      "app": "Bragnanda soruşun",
+      "never": "Hər dəfə yox"
+    },
+    "neverHelp": "“Hər dəfə yox” ilə, sorğu kənardan, məsələn, veb səhifə və ya e-poçt kimi bir şey oxuduqdan sonra dəyişiklik yenə də Bragnanda soruşulur.",
+    "remove": "Sil",
+    "doubt": "Bu proqram nə verilirsə onu işlədir: onunla köməkçiniz bu kompüterdə edə biləcəyiniz hər şeyi edə bilər.",
+    "sure": "Yenə də icazə ver",
+    "journal": "Burada nə edildi",
+    "journalHelp": "Bu kompüterdə saxlanılır. Bragnanınız onu nə oxuya, nə də dəyişə bilər.",
+    "changed": "Diqqət: bu jurnal Bragnandan başqa bir şey tərəfindən dəyişdirilib.",
+    "gone": "Köhnə sətirlər çox olduğu üçün silindi: {count}",
+    "nothing": "Hələ heç nə yoxdur.",
+    "did": {
+      "list": "Qovluğu siyahıla",
+      "find": "Faylları tap",
+      "read": "Faylı oxu",
+      "write": "Faylı yaz",
+      "replace": "Faylı əvəz et",
+      "make_folder": "Qovluq yarat",
+      "move": "Köçür və ya adını dəyiş",
+      "delete": "Zibil qutusuna at",
+      "run": "Proqramı başlat",
+      "rights": "İcazə verilənləri söylə",
+      "stop": "Hər şeyi dayandırdınız",
+      "start": "Bragnanın yenidən işləməsinə icazə verdiniz",
+      "other": "Bir əmr"
+    },
+    "outcomes": {
+      "done": "tamamlandı",
+      "begins": "başladı",
+      "failed": "işləmədi",
+      "refused": "rədd edildi",
+      "stopped": "dayandırıldı"
+    }
+  },
+  "ask": {
+    "title": "{host} bu kompüterdə bir şey etməyi soruşur",
+    "list": "Bu qovluqda nə olduğuna bax",
+    "find": "Bu qovluqda faylları tap",
+    "read": "Bu faylı oxu",
+    "write": "Bu faylı yaz",
+    "replace": "Bu faylı əvəz et",
+    "make_folder": "Bu qovluğu yarat",
+    "move": "Köçür və ya adını dəyiş",
+    "delete": "Zibil qutusuna at",
+    "run": "Bu proqramı başlat",
+    "count": "Neçə: {count}",
+    "words": "Adındakı sözlər",
+    "args": "İlə",
+    "startsIn": "Qovluqda",
+    "text": "Nə yazılacaq",
+    "lines": "Sətirlərin sayı: {lines}",
+    "size": "Yazılacaq şeyin ölçüsü, baytla: {size}",
+    "outside": "Bu sorğu kənardan bir şey oxudu, məsələn veb səhifə və ya e-poçt. Bunu özünüzün istədiyinizə əmin olun.",
+    "no": "Rədd edin",
+    "yes": "İcazə verin",
+    "ends": "Cavab olmadan, {minutes} dəqiqədən sonra rədd edilir."
   }
 }

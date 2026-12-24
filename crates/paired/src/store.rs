@@ -17,6 +17,9 @@ pub struct Session {
     pub instance_id: String,
     /// The key it proved when pairing.
     pub fingerprint: String,
+    /// What the instance calls this device; unknown to those paired before it said so.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
     pub token: String,
     /// RFC 3339.
     pub expires_at: String,
