@@ -922,6 +922,9 @@ address was checked by nobody. Install this part only if you need it.
   app is built. The sounds of a phrase are given to it as text with a syntax of its own: the page
   and the server refuse the characters that would give it an order.
 
+- In the app for computers, the page listens in a hidden window, and the icon by the clock says so and pauses it. The page
+  says four words to the app and nothing else, with a secret its frames do not have (`apps/desktop/src-tauri/src/phrase.rs`).
+
 **Residual:** anyone who can talk near an open microphone in conversation mode, or who says the
 phrase near a device that listens for it, can send a message as the person; the usual approvals still apply to what the assistant does with it.
 

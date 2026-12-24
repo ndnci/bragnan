@@ -1,0 +1,71 @@
+{
+  "home": {
+    "title": "Your Bragnan on this computer",
+    "intro": "Type the address of your Bragnan. Your browser opens on it, where you confirm that this computer may connect.",
+    "address": "Address of your Bragnan",
+    "addressHelp": "The one you type in your browser, such as bragnan.example.org.",
+    "connect": "Continue in my browser",
+    "waiting": "Your browser is open on {host}. Press “Connect this computer” there, and this window goes on by itself.",
+    "again": "Open my browser again",
+    "code": "Or type the code the page shows",
+    "useCode": "Use this code",
+    "cancel": "Cancel",
+    "offered": "A link asks to connect this computer to {host}.",
+    "offeredCareful": "Only accept if you made this link yourself, in My Bragnan, Devices. Check that both show the same key:",
+    "accept": "Connect to {host}",
+    "yours": "Connected",
+    "open": "Open",
+    "disconnect": "Disconnect",
+    "disconnectSure": "Disconnect this computer from {host}? Nothing is deleted on your Bragnan. You can connect again at any time.",
+    "another": "Connect another Bragnan"
+  },
+  "options": {
+    "title": "On this computer",
+    "notifications": "Show notifications",
+    "notificationsHelp": "The same ones as your phone, as chosen in My Bragnan, Notifications.",
+    "autostart": "Start with the computer",
+    "autostartHelp": "Without a window, only the icon by the clock.",
+    "keep": "Stay by the clock when the window is closed",
+    "keepHelp": "Notifications and the shortcut go on working.",
+    "shortcut": "Shortcut to talk to Bragnan",
+    "shortcutHelp": "Works from any program.",
+    "shortcutSystem": "Your system decides the keys: it asks you once, and you can change them in its settings.",
+    "shortcutOff": "None",
+    "shortcutTaken": "Another program already uses these keys. Choose others.",
+    "shortcutMissing": "Your system does not let programs have a shortcut. Its own settings can give one to Bragnan.",
+    "version": "Version {version}",
+    "newer": "Version {version} of this app is out.",
+    "update": "See how to update"
+  },
+  "tray": {
+    "open": "Open Bragnan",
+    "talk": "Talk to Bragnan",
+    "unread": "Unread notifications: {count}",
+    "settings": "Connections and options…",
+    "quit": "Quit Bragnan",
+    "pauseListening": "Stop listening for my phrase",
+    "listenAgain": "Listen for my phrase again"
+  },
+  "notes": {
+    "stays": "Bragnan is still here",
+    "staysBody": "It stays by the clock. To stop it, choose “Quit Bragnan” there.",
+    "more": "Other new notifications: {count}",
+    "signedOut": "This computer was disconnected",
+    "signedOutBody": "{host} closed the session of this computer. Connect it again to go on.",
+    "saved": "File saved",
+    "notSaved": "The file could not be saved"
+  },
+  "errors": {
+    "address": "This is not an address. Type the one of your Bragnan, such as bragnan.example.org.",
+    "insecure": "The address must start with https://, or this computer would send its keys in clear.",
+    "unreachable": "This Bragnan does not answer. Check the address and your connection.",
+    "not_bragnan": "This address does not answer as a Bragnan.",
+    "impostor": "This server could not prove that it is your Bragnan. Nothing was sent to it.",
+    "code": "This code is not accepted. It works once, for ten minutes: press “Continue in my browser” again.",
+    "too_many": "Too many attempts. Wait a few minutes, then try again.",
+    "other_kind": "This code is for another kind of device. In My Bragnan, Devices, choose “Computer”.",
+    "browser": "Your browser could not be opened. Open this address yourself:",
+    "signed_out": "This Bragnan closed the session of this computer. Connect it again.",
+    "unknown": "Something went wrong. Try again."
+  }
+}

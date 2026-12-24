@@ -32,7 +32,8 @@ best; in some languages a phrase may never be recognized, and the trial says so.
   made of, for your other devices, and never a recording. After the phrase, what you say goes where the choice above says.
 - **Each device has its own switch**, off at first. The ear in the bar at the top says whether the microphone is open; it also
   stops it.
-- **One tab listens**, and only while the app is open. A phone stops when its browser goes to the background.
+- **One tab listens**, and only while the app is open. [The app for computers](../guide/desktop.md) listens with its window closed
+  too, as long as it stays by the clock: the menu of its icon pauses it. A phone stops when its browser goes to the background.
 - **It knows a phrase, not a voice**: somebody else can say it. Actions that ask first still do.
 - An administrator can turn it off for everyone in **Administration → Voice models** (`BRAGNAN_WAKE_PHRASE=off`).
 

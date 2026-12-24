@@ -17,6 +17,6 @@ The web app contains the engine and the model that listen for the phrase that wa
 Corporation, MIT License), and the model sherpa-onnx-kws-zipformer-zh-en-3M-2025-12-20 (Copyright its
 authors), both under the Apache License 2.0 (packages/wake/model/README.md).
 
-The web app, the browser extension and the phone app contain the Inter font (Copyright The Inter Project
-Authors), cut to the letters they use and with its zero slashed (scripts/inter-font.py), under the SIL
+The web app, the browser extension, the phone app and the app for computers contain the Inter font (Copyright The
+Inter Project Authors), cut to the letters they use and with its zero slashed (scripts/inter-font.py), under the SIL
 Open Font License 1.1 (packages/client/fonts/LICENSE.txt).

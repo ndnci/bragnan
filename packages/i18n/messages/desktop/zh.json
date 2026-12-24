@@ -1,0 +1,69 @@
+{
+  "home": {
+    "title": "此电脑上的 Bragnan",
+    "intro": "输入您的 Bragnan 地址。您的浏览器将打开该地址，您在其中确认此电脑可以连接。",
+    "address": "您的 Bragnan 地址",
+    "addressHelp": "您在浏览器中输入的地址，例如 bragnan.example.org。",
+    "connect": "在浏览器中继续",
+    "waiting": "您的浏览器已打开 {host}。请在那里点击“连接此电脑”，此窗口将自动继续。",
+    "again": "再次打开我的浏览器",
+    "code": "或输入页面显示的代码",
+    "useCode": "使用此代码",
+    "cancel": "取消",
+    "offered": "一个链接请求将此电脑连接到 {host}。",
+    "offeredCareful": "仅当您自己在“我的 Bragnan”的“设备”中创建此链接时才接受。请检查两者是否显示相同的密钥：",
+    "accept": "连接到 {host}",
+    "yours": "已连接",
+    "open": "打开",
+    "disconnect": "断开连接",
+    "disconnectSure": "断开此电脑与 {host} 的连接？您的 Bragnan 上不会删除任何内容。您可以随时重新连接。",
+    "another": "连接另一个 Bragnan"
+  },
+  "options": {
+    "title": "在此电脑上",
+    "notifications": "显示通知",
+    "notificationsHelp": "与手机上的通知相同，在“我的 Bragnan”的“通知”中选择。",
+    "autostart": "随电脑启动",
+    "autostartHelp": "无窗口，仅显示时钟旁的图标。",
+    "keep": "关闭窗口后保留在时钟旁",
+    "keepHelp": "通知和快捷方式将继续工作。",
+    "shortcut": "与 Bragnan 对话的快捷键",
+    "shortcutHelp": "适用于任何程序。",
+    "shortcutSystem": "您的系统决定按键：它会询问您一次，您可以在其设置中更改。",
+    "shortcutOff": "无",
+    "shortcutTaken": "另一个程序已使用这些按键。请选择其他按键。",
+    "shortcutMissing": "您的系统不允许程序使用快捷键。其自身设置可以为 Bragnan 提供一个快捷键。",
+    "version": "版本 {version}",
+    "newer": "此应用的 {version} 版本已发布。",
+    "update": "查看如何更新"
+  },
+  "tray": {
+    "open": "打开 Bragnan",
+    "talk": "与 Bragnan 对话",
+    "unread": "未读通知：{count}",
+    "settings": "连接和选项…",
+    "quit": "退出 Bragnan"
+  },
+  "notes": {
+    "stays": "Bragnan 仍在运行",
+    "staysBody": "它保留在时钟旁。要停止它，请在那里选择“退出 Bragnan”。",
+    "more": "其他新通知：{count}",
+    "signedOut": "此电脑已断开连接",
+    "signedOutBody": "{host} 已关闭此电脑的会话。请重新连接以继续。",
+    "saved": "文件已保存",
+    "notSaved": "文件无法保存"
+  },
+  "errors": {
+    "address": "这不是一个地址。请输入您的 Bragnan 地址，例如 bragnan.example.org。",
+    "insecure": "地址必须以 https:// 开头，否则此电脑会以明文形式发送其密钥。",
+    "unreachable": "此 Bragnan 无响应。请检查地址和您的连接。",
+    "not_bragnan": "此地址未以 Bragnan 身份响应。",
+    "impostor": "此服务器无法证明它是您的 Bragnan。未向其发送任何内容。",
+    "code": "此代码不被接受。它仅有效一次，持续十分钟：请再次点击“在浏览器中继续”。",
+    "too_many": "尝试次数过多。请等待几分钟，然后重试。",
+    "other_kind": "此代码适用于另一种设备。在“我的Bragnan”的“设备”中，选择“计算机”。",
+    "browser": "无法打开您的浏览器。请自行打开此地址：",
+    "signed_out": "此Bragnan已关闭此计算机的会话。请重新连接。",
+    "unknown": "出了点问题。请重试。"
+  }
+}

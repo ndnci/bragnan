@@ -4240,7 +4240,9 @@
     "kinds": {
       "mobile": "Telefon",
       "extension": "Webbläsartillägg",
-      "cli": "Terminal"
+      "cli": "Terminal",
+      "desktop": "Dator",
+      "web": "Webbläsare"
     },
     "label": "Namn (valfritt)",
     "labelHelp": "Visas i dina enheter tills enheten namnger sig själv.",
@@ -4248,7 +4250,8 @@
     "steps": {
       "mobile": "I Bragnan-appen, välj “Skanna koden” och skanna denna QR-kod, kontrollera sedan att appen visar samma instansnyckel.",
       "extension": "I Bragnan-tillägget, ange denna adress och koden, kontrollera sedan att den visar samma instansnyckel.",
-      "cli": "På din dator, kör detta kommando. Det kontrollerar nyckeln för denna server innan det skickar koden."
+      "cli": "På din dator, kör detta kommando. Det kontrollerar nyckeln för denna server innan det skickar koden.",
+      "desktop": "Din webbläsare frågar om den får öppna Bragnan: acceptera, så ansluter appen av sig själv. Om inget händer, tryck på knappen eller skriv in denna kod i appen."
     },
     "qrAlt": "QR-kod för att para en enhet med denna Bragnan",
     "install": "Bragnan-programmet finns inte på den datorn än? Guiden förklarar hur man installerar det på Linux och macOS.",
@@ -4263,7 +4266,20 @@
     "paired": "Enheten är parad. Den visas i listan nedan.",
     "cancel": "Avbryt",
     "close": "Stäng",
-    "devices": "Inloggade enheter"
+    "devices": "Inloggade enheter",
+    "openApp": "Öppna Bragnan-appen",
+    "connect": {
+      "title": "Anslut den här datorn",
+      "asks": "Bragnan-appen på \"{name}\" begär att få anslutas till ditt konto.",
+      "asksUnnamed": "Bragnan-appen på den här datorn begär att få anslutas till ditt konto.",
+      "account": "Konto: {email}",
+      "gives": "Den öppnar din Bragnan i ett eget fönster, inloggad som du, och visar dina aviseringar. Du kan koppla bort den när som helst under Min Bragnan, Enheter.",
+      "careful": "Fortsätt endast om du precis har begärt detta i appen på den här datorn. Om en sida eller ett meddelande skickade dig hit, stäng den här sidan.",
+      "connect": "Anslut den här datorn",
+      "done": "Den här datorn är ansluten. Du kan stänga den här sidan och gå tillbaka till appen.",
+      "invalid": "Den här adressen är inte fullständig. Öppna Bragnan-appen på din dator, skriv in adressen till din Bragnan, så öppnas den här sidan igen av sig själv."
+    },
+    "desktopHelp": "Bragnan-appen för Linux, Windows och macOS öppnar din Bragnan i ett eget fönster, med aviseringar och en genväg. Installera den, skriv sedan in adressen till din Bragnan i den: det räcker. Redan installerad? En kod ansluter den härifrån."
   },
   "people": {
     "forMe": "Inbjudningar till dig",

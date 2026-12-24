@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useMe, useWakePhrase } from "@/lib/api";
+import { tellDesktop } from "@/lib/desktopApp";
 import { canMeterRecognition, MicrophoneError } from "@/lib/microphone";
 import { useUi } from "@/lib/store";
 import { choose, nextTry, readChosen, useWake } from "@/lib/wake";
@@ -84,6 +85,7 @@ export function WakeWatcher() {
           } else if (news.kind === "spotted") {
             mine?.order({ kind: "rest" });
             mine?.chime();
+            tellDesktop("heard");
             setHeard(true);
             const ui = useUi.getState();
             ui.closePanel();
@@ -139,6 +141,21 @@ export function WakeWatcher() {
   useEffect(() => {
     if (!wanted) set({ state: chosen && phrase && paused ? "paused" : "off" });
   }, [wanted, chosen, phrase, paused, set]);
+
+  // The app for computers keeps its window alive for this, and has its own button to pause it by the clock.
+  const known = !!user && !!data;
+  useEffect(() => {
+    if (known) tellDesktop(!phrase || !chosen ? "off" : paused ? "paused" : "listens");
+  }, [known, phrase, chosen, paused]);
+  useEffect(() => {
+    const onDesktop = (e: Event) => {
+      const said = (e as CustomEvent<{ listen?: unknown } | null>).detail?.listen;
+      if (said === true) useWake.getState().again();
+      if (said === false) set({ paused: true });
+    };
+    window.addEventListener("bragnan:desktop", onDesktop);
+    return () => window.removeEventListener("bragnan:desktop", onDesktop);
+  }, [set]);
 
   return null;
 }

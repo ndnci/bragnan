@@ -1,6 +1,16 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { afterSignIn, PAGES, PANELS, PATHS, pathOf, routeOf, routeOfPanel, signInPath } from "./routes";
+import {
+  afterSignIn,
+  connectingOf,
+  PAGES,
+  PANELS,
+  PATHS,
+  pathOf,
+  routeOf,
+  routeOfPanel,
+  signInPath,
+} from "./routes";
 import { settingsTabs } from "./settingsTabs";
 
 const ID = "018f3a1e-7c2b-7a10-9c3e-5d1f0a2b3c4d";
@@ -87,5 +97,18 @@ describe("signing in", () => {
     expect(afterSignIn("/tasks?list=inbox")).toBe("/tasks?list=inbox");
     for (const bad of [null, "", "//evil.example", "https://evil.example/tasks", "javascript:alert(1)", "/x"])
       expect(afterSignIn(bad), String(bad)).toBe("/");
+  });
+
+  it("comes back to the computer that waits, with nothing but what the desktop app gives", () => {
+    const challenge = "aB3-_".repeat(8) + "xyz";
+    const address = `/connect?challenge=${challenge}&name=Ada%27s+laptop`;
+    expect(connectingOf(address)).toEqual({ challenge, name: "Ada's laptop" });
+    expect(connectingOf(afterSignIn(`${address}&other=1#x`))).toEqual({ challenge, name: "Ada's laptop" });
+    expect(afterSignIn(`${address}&other=1`)).not.toContain("other");
+    const long = `/connect?challenge=${challenge}&name=%E2%80%AEa%00b${"c".repeat(200)}`;
+    expect(connectingOf(long)?.name).toBe(`ab${"c".repeat(78)}`);
+    for (const bad of ["/connect", "/connect?challenge=short", `//connect?challenge=${challenge}`])
+      expect(connectingOf(bad), bad).toBeNull();
+    expect(afterSignIn("/connect")).toBe("/");
   });
 });

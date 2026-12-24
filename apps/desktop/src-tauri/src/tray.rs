@@ -1,0 +1,98 @@
+//! The icon by the clock.
+
+use anyhow::{Context as _, Result};
+use tauri::menu::{Menu, MenuBuilder, MenuItemBuilder};
+use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
+use tauri::{AppHandle, Manager as _, Wry};
+
+use crate::desk::{Desk, held, host};
+use crate::texts::{filled, text};
+use crate::{phrase, shortcut, window};
+
+const ID: &str = "bragnan";
+const OPEN: &str = "open:";
+
+pub fn build(app: &AppHandle) -> Result<()> {
+    TrayIconBuilder::with_id(ID)
+        .icon(app.default_window_icon().context("the app has no icon")?.clone())
+        .tooltip("Bragnan")
+        .menu(&menu(app)?)
+        .show_menu_on_left_click(false)
+        .on_menu_event(|app, event| match event.id().as_ref() {
+            "talk" => shortcut::talk(app),
+            "pause" => phrase::set(app, false),
+            "listen" => phrase::set(app, true),
+            "settings" => drop(window::home(app)),
+            "quit" => app.exit(0),
+            id => {
+                if let Some(id) = id.strip_prefix(OPEN) {
+                    open(app, Some(id.to_owned()));
+                }
+            }
+        })
+        .on_tray_icon_event(|tray, event| {
+            if let TrayIconEvent::Click {
+                button: MouseButton::Left,
+                button_state: MouseButtonState::Up,
+                ..
+            } = event
+            {
+                open(tray.app_handle(), None);
+            }
+        })
+        .build(app)?;
+    Ok(())
+}
+
+/// Opens an instance, the favorite one when none is said, or the app's own window when there is none.
+pub fn open(app: &AppHandle, id: Option<String>) {
+    let Some(id) = id.or_else(|| app.state::<Desk>().favorite()) else {
+        window::home(app).ok();
+        return;
+    };
+    let app = app.clone();
+    tauri::async_runtime::spawn(async move {
+        if window::open(&app, &id, None).await.is_err() {
+            window::trouble(&app, "unreachable");
+        }
+    });
+}
+
+fn menu(app: &AppHandle) -> Result<Menu<Wry>> {
+    let desk = app.state::<Desk>();
+    let sessions = desk.sessions();
+    let mut menu = MenuBuilder::new(app);
+    for s in &sessions {
+        let name = match sessions.len() {
+            1 => text("tray.open"),
+            _ => host(&s.url),
+        };
+        menu = menu.text(format!("{OPEN}{}", s.instance_id), name);
+    }
+    if !sessions.is_empty() {
+        let unread: i64 = held(&desk.unread).values().sum();
+        let count = MenuItemBuilder::new(filled("tray.unread", "count", &unread.to_string()))
+            .enabled(false)
+            .build(app)?;
+        menu = menu.text("talk", text("tray.talk")).item(&count).separator();
+    }
+    if let Some(on) = phrase::state(app) {
+        let (id, name) = match on {
+            true => ("pause", "tray.pauseListening"),
+            false => ("listen", "tray.listenAgain"),
+        };
+        menu = menu.text(id, text(name)).separator();
+    }
+    Ok(menu
+        .text("settings", text("tray.settings"))
+        .text("quit", text("tray.quit"))
+        .build()?)
+}
+
+/// After a change of the instances or of what is unread.
+pub fn refresh(app: &AppHandle) {
+    let Some(tray) = app.tray_by_id(ID) else { return };
+    if let Ok(menu) = menu(app) {
+        tray.set_menu(Some(menu)).ok();
+    }
+}

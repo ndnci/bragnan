@@ -201,16 +201,18 @@ Tudo o resto é opcional e pode ser adicionado lá posteriormente: OpenID Connec
 descrita em [`.env.example`](.env.example); os segredos também podem ser fornecidos como ficheiros (`*_FILE`). Os fornecedores
 de modelos, o correio eletrónico de saída, os orçamentos, o armazenamento, as pessoas e as permissões são definidos na aplicação, por um administrador.
 
-<!-- from 844b96714c27 -->
+<!-- from 5fc3ab3cda36 -->
 ## API e linha de comandos
 
-Tudo o que a aplicação faz passa por uma API HTTP documentada em `/api/v1`; cada instância serve o seu documento OpenAPI em `/api/openapi.json`. Os tokens de API pessoais permitem que os scripts ajam como o utilizador:
+Tudo o que a aplicação faz passa por uma API HTTP documentada em `/api/v1`; cada instância serve o seu documento OpenAPI em `/api/openapi.json`. Os tokens de API pessoais permitem que os scripts ajam em seu nome:
 
 ```sh
 curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
 ```
 
-A partir de um terminal do seu computador, o `bragnan` comunica com o assistente, envia-lhe o que um pipe fornece, responde às suas perguntas e acede aos seus ficheiros, tarefas e definições:
+No seu computador, [uma aplicação](docs/guide/desktop.md) para Linux, Windows e macOS abre o seu Bragnan numa janela própria, com as suas notificações e um atalho a partir de qualquer programa.
+
+A partir de um terminal do seu computador, o `bragnan` fala com o seu assistente, envia-lhe o que um pipe fornece, responde às suas perguntas e acede aos seus ficheiros, tarefas e definições:
 
 ```sh
 journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
@@ -218,7 +220,7 @@ journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
 
 Consulte [Bragnan num terminal](docs/guide/terminal.md).
 
-O cliente TypeScript com tipos está em [`packages/sdk`](packages/sdk). O comando `bragnan` dentro do contentor da API é outro, e cobre o que um operador precisa: `doctor`, migrações, links de configuração, contas, tarefas em segundo plano e rotação de chaves. Consulte [A API](docs/reference/api.md) e [O comando bragnan](docs/operations/cli.md).
+O cliente TypeScript tipificado está em [`packages/sdk`](packages/sdk). O comando `bragnan` dentro do contentor da API é outro, e cobre o que um operador precisa: `doctor`, migrações, links de configuração, contas, tarefas em segundo plano, rotação de chaves. Consulte [A API](docs/reference/api.md) e [O comando bragnan](docs/operations/cli.md).
 
 <!-- from a399e0c7781b -->
 ## Resolução de Problemas

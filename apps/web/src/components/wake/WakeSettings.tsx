@@ -5,6 +5,7 @@ import { SENSITIVITIES, USUAL_PHRASE, type Sensitivity } from "@bragnan/wake";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useForgetWakePhrase, useMe, useSetWakePhrase, useWakePhrase } from "@/lib/api";
+import { inDesktopApp } from "@/lib/desktopApp";
 import { choose, useWake } from "@/lib/wake";
 import { canWake } from "@/lib/wakeEar";
 import { confirmAction } from "../Confirm";
@@ -23,6 +24,7 @@ export function WakeSettings() {
   const { chosen, state, trouble, again } = useWake();
   const [open, setOpen] = useState(false);
   const [can] = useState(canWake);
+  const [app] = useState(inDesktopApp);
   if (!data) return <ListSkeleton rows={1} />;
   const kept = data.phrase ?? null;
 
@@ -49,7 +51,7 @@ export function WakeSettings() {
           <DisabledReason reason={user ? null : t("trouble.failed")}>
             <Switch
               label={t("here")}
-              description={t("hereHint")}
+              description={t(app ? "hereHintApp" : "hereHint")}
               checked={chosen}
               disabled={!user}
               onChange={(e) => user && choose(user, e.currentTarget.checked)}

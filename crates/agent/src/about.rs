@@ -244,6 +244,7 @@ pub const THINGS: &[Thing] = &[
     thing("Chat apps", "/account/chats", "Talk to Bragnan from Telegram, WhatsApp, Discord, Slack, Signal, Matrix, Teams, SMS and others, and get notifications there.").needs(Needs::ChatApp),
     // Other ways in.
     thing("Phone app and browser extension", "/account/sessions", "Paired with a code: the phone for messages, files and approvals, the extension for the page being read."),
+    thing("Desktop app", "/account/sessions", "Bragnan in a window of its own on Linux, Windows and macOS: an icon by the clock, the notifications of the computer, a shortcut from any program. It is installed from the guide (Bragnan on your computer), then given the address of this Bragnan. It gives no access to the computer's files."),
     thing("Voice", "/account/voice", "Speak instead of typing, answers read aloud, a hands-free conversation, a phrase of the person's own that wakes Bragnan (\"Ok Bragnan\"), device by device. The voice service runs on this server.").needs(Needs::Feature(Feature::Voice)),
     thing("Terminal", "/account/sessions", "`bragnan` on the person's own computer (Linux, macOS), paired with a code: talk, `bragnan ask` with what a pipe gives, approvals, files (`bragnan files edit` opens their editor), tasks, memory, their settings and, for administrators, those of the instance (`bragnan admin set`). `bragnan places` says what does the same as each screen, `bragnan api` reaches all the rest. Guide: Bragnan in a terminal."),
     thing("API and server commands", "/account/security", "API tokens let a program use Bragnan as the person; another `bragnan`, inside the server's container, administers the server."),
@@ -572,7 +573,7 @@ mod tests {
                 _ => continue,
             };
             // Where the account's sections start, and the pages before signing in.
-            if ["/account", "/login", "/setup", "/invite", "/import"].contains(&first) {
+            if ["/account", "/login", "/setup", "/invite", "/import", "/connect"].contains(&first) {
                 continue;
             }
             if !known(first) {

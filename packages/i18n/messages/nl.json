@@ -4240,7 +4240,9 @@
     "kinds": {
       "mobile": "Telefoon",
       "extension": "Browser extensie",
-      "cli": "Terminal"
+      "cli": "Terminal",
+      "desktop": "Computer",
+      "web": "Browser"
     },
     "label": "Naam (optioneel)",
     "labelHelp": "Wordt getoond in uw apparaten totdat het apparaat zichzelf een naam geeft.",
@@ -4248,7 +4250,8 @@
     "steps": {
       "mobile": "Kies in de Bragnan-app 'Scan de code' en scan deze QR-code. Controleer vervolgens of de app dezelfde instantie-sleutel toont.",
       "extension": "Voer in de Bragnan-extensie dit adres en de code in. Controleer vervolgens of dezelfde instantie-sleutel wordt getoond.",
-      "cli": "Voer dit commando uit op je computer. Het controleert de sleutel van deze server voordat het de code verzendt."
+      "cli": "Voer dit commando uit op je computer. Het controleert de sleutel van deze server voordat het de code verzendt.",
+      "desktop": "Je browser vraagt of hij Bragnan mag openen: accepteer, en de app verbindt zichzelf. Als er niets gebeurt, druk dan op de knop of typ deze code in de app."
     },
     "qrAlt": "QR-code om een apparaat te koppelen aan deze Bragnan",
     "install": "Het bragnan-programma staat nog niet op die computer? De handleiding legt uit hoe je het installeert, op Linux en macOS.",
@@ -4263,7 +4266,20 @@
     "paired": "Het apparaat is gekoppeld. Het verschijnt in de lijst hieronder.",
     "cancel": "Annuleren",
     "close": "Sluiten",
-    "devices": "Aangemelde apparaten"
+    "devices": "Aangemelde apparaten",
+    "openApp": "Open de Bragnan-app",
+    "connect": {
+      "title": "Deze computer verbinden",
+      "asks": "De Bragnan-app op “{name}” vraagt om verbinding te maken met jouw account.",
+      "asksUnnamed": "De Bragnan-app op deze computer vraagt om verbinding te maken met jouw account.",
+      "account": "Account: {email}",
+      "gives": "Het opent jouw Bragnan in een eigen venster, ingelogd als jij, en toont jouw meldingen. Je kunt de verbinding op elk moment verbreken in Mijn Bragnan, Apparaten.",
+      "careful": "Ga alleen verder als je er net om hebt gevraagd in de app op deze computer. Als een pagina of een bericht je hierheen heeft gestuurd, sluit dan deze pagina.",
+      "connect": "Deze computer verbinden",
+      "done": "Deze computer is verbonden. Je kunt deze pagina sluiten en teruggaan naar de app.",
+      "invalid": "Dit adres is niet volledig. Open de Bragnan-app op je computer, typ het adres van jouw Bragnan, en het opent deze pagina vanzelf opnieuw."
+    },
+    "desktopHelp": "De Bragnan-app voor Linux, Windows en macOS opent jouw Bragnan in een eigen venster, met meldingen en een snelkoppeling. Installeer het en typ het adres van jouw Bragnan erin: dat is voldoende. Al geïnstalleerd? Een code verbindt het vanaf hier."
   },
   "people": {
     "forMe": "Uitnodigingen voor u",

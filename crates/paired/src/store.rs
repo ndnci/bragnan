@@ -8,6 +8,8 @@ use std::path::PathBuf;
 use anyhow::{Context as _, Result, bail};
 use serde::{Deserialize, Serialize};
 
+use crate::Program;
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Session {
     /// Where the instance is.
@@ -26,31 +28,25 @@ pub struct Session {
 #[derive(Debug, Clone)]
 pub struct Store {
     folder: PathBuf,
+    program: &'static Program,
 }
 
 impl Store {
-    /// `$BRAGNAN_TERMINAL_HOME`, else the usual folder for a program's settings.
-    pub fn of_this_person() -> Result<Self> {
-        let folder = |name: &str| {
-            std::env::var_os(name)
-                .filter(|v| !v.is_empty())
-                .map(PathBuf::from)
-        };
-        let folder = folder("BRAGNAN_TERMINAL_HOME")
-            .or_else(|| folder("XDG_CONFIG_HOME").map(|d| d.join("bragnan")))
-            .or_else(|| folder("APPDATA").map(|d| d.join("Bragnan")))
-            .or_else(|| folder("HOME").map(|d| d.join(".config/bragnan")))
-            .context("no home folder: set BRAGNAN_TERMINAL_HOME")?;
-        Ok(Self { folder })
+    pub fn new(folder: PathBuf, program: &'static Program) -> Self {
+        Self { folder, program }
+    }
+
+    pub fn program(&self) -> &'static Program {
+        self.program
     }
 
     fn file(&self) -> PathBuf {
         self.folder.join("session.json")
     }
 
-    /// What was written in earlier conversations, for the arrow keys.
-    pub fn history(&self) -> PathBuf {
-        self.folder.join("history")
+    /// Another file of the program, beside the session.
+    pub fn beside(&self, name: &str) -> PathBuf {
+        self.folder.join(name)
     }
 
     pub fn load(&self) -> Result<Session> {
@@ -62,13 +58,16 @@ impl Store {
                 )
             }),
             Err(e) if e.kind() == ErrorKind::NotFound => {
-                bail!("this computer is not paired with a Bragnan yet: run `bragnan pair`")
+                bail!(
+                    "this computer is not paired with a Bragnan yet: {}",
+                    self.program.pair_first
+                )
             }
             Err(e) => Err(e).with_context(|| self.file().display().to_string()),
         }
     }
 
-    /// Written beside, then put in place: another terminal never reads half of it.
+    /// Written beside, then put in place: another program never reads half of it.
     pub fn save(&self, session: &Session) -> Result<()> {
         self.create()?;
         let beside = self.folder.join(format!("session.{}.tmp", std::process::id()));

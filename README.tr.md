@@ -192,24 +192,32 @@ Tek bir Rust kod tabanı, tek veritabanı olan PostgreSQL etrafında birkaç sü
 
 Yükleyici, `compose.yml` dosyasının yanına, rastgele sırlar ve verdiğiniz adresle birlikte `.env` dosyasını yazar. Diğer her şey isteğe bağlıdır ve daha sonra oraya eklenebilir: Tek oturum açma için OpenID Connect, kod atölyesi, ses, ClamAV, Telegram. Her ayar [`.env.example`](.env.example) dosyasında açıklanmıştır; sırlar ayrıca dosya olarak da verilebilir (`*_FILE`). Model sağlayıcıları, giden e-posta, bütçeler, depolama, kişiler ve izinler uygulama içinde bir yönetici tarafından ayarlanır.
 
-<!-- from 844b96714c27 -->
+<!-- from 5fc3ab3cda36 -->
 ## API ve komut satırı
 
-Uygulamanın yaptığı her şey, `/api/v1` altında belgelenmiş bir HTTP API üzerinden gerçekleşir; her örnek, OpenAPI belgesini `/api/openapi.json` adresinde sunar. Kişisel API belirteçleri, betiklerin sizin adınıza hareket etmesini sağlar:
+Uygulamanın yaptığı her şey, `/api/v1` altında belgelenmiş bir HTTP API'si üzerinden gerçekleşir; her bir örnek
+OpenAPI belgesini `/api/openapi.json` adresinde sunar. Kişisel API belirteçleri, betiklerin sizin adınıza işlem yapmasını sağlar:
 
 ```sh
 curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
 ```
 
-Bilgisayarınızın bir terminalinden `bragnan`, asistanınızla konuşur, bir pipe'ın çıktısını ona gönderir, asistanınızın sorularını yanıtlar ve dosyalarınıza, görevlerinize ve ayarlarınıza erişir:
+Bilgisayarınızda, Linux, Windows ve macOS için [bir uygulama](docs/guide/desktop.md), Bragnan'ınızı kendi penceresinde açar,
+bildirimleri ve herhangi bir programdan kısayolu ile birlikte.
+
+Bilgisayarınızın bir terminalinden `bragnan`, asistanınızla konuşur, bir borunun (pipe) verdiğini ona gönderir, sorularını
+yanıtlar ve dosyalarınıza, görevlerinize ve ayarlarınıza erişir:
 
 ```sh
 journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
 ```
 
-Bkz. [Bir terminalde Bragnan](docs/guide/terminal.md).
+Bkz. [Terminalde Bragnan](docs/guide/terminal.md).
 
-Tür belirtilmiş TypeScript istemcisi [`packages/sdk`](packages/sdk) içindedir. API konteyneri içindeki `bragnan` komutu ise başka bir komuttur ve bir operatörün ihtiyaç duyduğu şeyleri kapsar: `doctor`, migrasyonlar, kurulum bağlantıları, hesaplar, arka plan işleri, anahtar döndürme. Bkz. [API](docs/reference/api.md) ve [bragnan komutu](docs/operations/cli.md).
+Tür güvenli TypeScript istemcisi [`packages/sdk`](packages/sdk) dizininde bulunur. `bragnan` komutu
+API konteynırı içinde başka bir komuttur ve bir operatörün ihtiyaç duyduğu şeyleri kapsar: `doctor`, geçişler, kurulum bağlantıları, hesaplar,
+arka plan işleri, anahtar döndürme. Bkz. [API](docs/reference/api.md) ve
+[bragnan komutu](docs/operations/cli.md).
 
 <!-- from a399e0c7781b -->
 ## Sorun Giderme

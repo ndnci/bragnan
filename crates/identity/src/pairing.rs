@@ -233,6 +233,7 @@ pub async fn create(
     public_url: &str,
     kind: SessionKind,
     label: Option<&str>,
+    challenge: Option<&str>,
 ) -> Result<NewPairing, Error> {
     if kind == SessionKind::Web {
         return Err(Error::field("kind", "invalid"));
@@ -241,6 +242,7 @@ pub async fn create(
     if label.is_some_and(|l| l.chars().count() > 120) {
         return Err(Error::field("label", "too_long"));
     }
+    let challenge = challenge.map(read_challenge).transpose()?;
     // Pending codes are few: a person cannot pile them up.
     let pending: i64 = sqlx::query_scalar(
         "SELECT count(*) FROM device_pairings WHERE user_id = $1 AND consumed_at IS NULL AND expires_at > now()",
@@ -257,8 +259,8 @@ pub async fn create(
     }
     let issued = token::issue(CODE_PREFIX);
     let pairing: Pairing = sqlx::query_as(
-        "INSERT INTO device_pairings (id, tenant_id, user_id, code_hash, kind, label, expires_at)
-         VALUES ($1, $2, $3, $4, $5::session_kind, $6, $7)
+        "INSERT INTO device_pairings (id, tenant_id, user_id, code_hash, kind, label, expires_at, challenge)
+         VALUES ($1, $2, $3, $4, $5::session_kind, $6, $7, $8)
          RETURNING id, kind::text AS kind, label, expires_at, consumed_at, session_id, created_at",
     )
     .bind(bragnan_core::ids::new_id())
@@ -268,6 +270,7 @@ pub async fn create(
     .bind(kind.as_str())
     .bind(label)
     .bind(OffsetDateTime::now_utc() + PAIRING_TTL)
+    .bind(challenge)
     .fetch_one(&mut **tx)
     .await
     .map_err(db_err)?;
@@ -347,10 +350,21 @@ fn code_refused() -> Error {
     )
 }
 
-/// The device side: trades a pairing code, once, for a device session (system path).
+/// The SHA-256 of the secret of the program that asks for the pairing, in base64url: its code is then of no
+/// use to a program that only saw the link go by.
+fn read_challenge(text: &str) -> Result<Vec<u8>, Error> {
+    B64.decode(text)
+        .ok()
+        .filter(|hash| hash.len() == 32)
+        .ok_or_else(|| Error::field("challenge", "invalid"))
+}
+
+/// The device side: trades a pairing code, once, for a device session (system path). `verifier`: the secret
+/// of the program that asked for it, when it gave its hash.
 pub async fn redeem(
     db: &Db,
     code: &str,
+    verifier: Option<&str>,
     device_name: Option<&str>,
     device_ttl: Duration,
     meta: &SessionMeta,
@@ -364,10 +378,12 @@ pub async fn redeem(
         "UPDATE device_pairings p SET consumed_at = now()
          FROM users u
          WHERE p.code_hash = $1 AND p.consumed_at IS NULL AND p.expires_at > now()
+           AND (p.challenge IS NULL OR p.challenge = $2)
            AND u.id = p.user_id AND u.disabled_at IS NULL
          RETURNING p.id, p.tenant_id, p.user_id, p.kind::text, p.label",
     )
     .bind(token::hash_token(code))
+    .bind(verifier.filter(|v| v.len() <= 200).map(token::hash_token))
     .fetch_optional(&mut *tx)
     .await
     .map_err(db_err)?;
@@ -377,6 +393,7 @@ pub async fn redeem(
     let kind = match kind.as_str() {
         "mobile" => SessionKind::Mobile,
         "extension" => SessionKind::Extension,
+        "desktop" => SessionKind::Desktop,
         _ => SessionKind::Cli,
     };
     let name = device_name

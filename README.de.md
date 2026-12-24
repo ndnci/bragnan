@@ -199,29 +199,26 @@ Das Installationsprogramm schreibt `.env` neben `compose.yml` mit zufälligen Ge
 Alles andere ist optional und kann später dort hinzugefügt werden: OpenID Connect für Single Sign-On, die Code-Sandbox, Sprachfunktionen, ClamAV, Telegram. Jede Einstellung ist
 in [`.env.example`](.env.example) beschrieben; Geheimnisse können auch als Dateien angegeben werden (`*_FILE`). Modellanbieter, ausgehende E-Mails, Budgets, Speicher, Personen und Berechtigungen werden in der App von einem Administrator festgelegt.
 
-<!-- from 844b96714c27 -->
+<!-- from 5fc3ab3cda36 -->
 ## API und Kommandozeile
 
-Alles, was die App macht, läuft über eine dokumentierte HTTP-API unter `/api/v1`; jede Instanz stellt
-ihr OpenAPI-Dokument unter `/api/openapi.json` bereit. Persönliche API-Tokens erlauben Skripten, in deinem Namen zu handeln:
+Alles, was die App macht, läuft über eine dokumentierte HTTP-API unter `/api/v1`; jede Instanz stellt ihr OpenAPI-Dokument unter `/api/openapi.json` bereit. Persönliche API-Tokens erlauben Skripten, in deinem Namen zu handeln:
 
 ```sh
 curl -fsS -H "Authorization: Bearer $BRAGNAN_TOKEN" https://bragnan.example.org/api/v1/me
 ```
 
-Von einem Terminal deines Computers aus spricht `bragnan` mit deinem Assistenten, sendet ihm, was eine Pipe liefert, beantwortet seine
-Fragen und greift auf deine Dateien, Aufgaben und Einstellungen zu:
+Auf deinem Computer öffnet [eine App](docs/guide/desktop.md) für Linux, Windows und macOS dein Bragnan in einem eigenen Fenster, mit seinen Benachrichtigungen und einer Verknüpfung aus jedem Programm.
+
+Von einem Terminal deines Computers aus spricht `bragnan` mit deinem Assistenten, sendet ihm, was eine Pipe liefert, beantwortet seine Fragen und greift auf deine Dateien, Aufgaben und Einstellungen zu:
 
 ```sh
 journalctl -u nginx -n 100 | bragnan ask "What is wrong here?"
 ```
 
-Sieh dir [Bragnan in einem Terminal](docs/guide/terminal.md) an.
+Sieh [Bragnan in einem Terminal](docs/guide/terminal.md).
 
-Der typisierte TypeScript-Client ist in [`packages/sdk`](packages/sdk). Der `bragnan`-Befehl im
-API-Container ist ein anderer und deckt ab, was ein Operator braucht: `doctor`, Migrationen, Setup-Links, Konten,
-Hintergrundjobs, Schlüsselrotation. Sieh dir [Die API](docs/reference/api.md) und
-[Den bragnan-Befehl](docs/operations/cli.md) an.
+Der typisierte TypeScript-Client befindet sich in [`packages/sdk`](packages/sdk). Der `bragnan`-Befehl im API-Container ist ein anderer und deckt ab, was ein Operator benötigt: `doctor`, Migrationen, Setup-Links, Konten, Hintergrundjobs, Schlüsselrotation. Sieh [Die API](docs/reference/api.md) und [Der bragnan-Befehl](docs/operations/cli.md).
 
 <!-- from a399e0c7781b -->
 ## Fehlerbehebung

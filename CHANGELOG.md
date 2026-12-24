@@ -10,7 +10,15 @@ its Conventional Commits.
 - **“Ok Bragnan”.** Say a phrase and Bragnan listens, with your hands busy or away from the screen. Choose yours in **My Bragnan →
   Voice** by saying it a few times: it is kept only once it is recognized three times in a row and nothing else wakes it. It is
   off until you turn it on, on each device, while Bragnan is open there. Your device listens by itself: nothing you say leaves it
-  before the phrase. One press at the top of the screen pauses it.
+  before the phrase. One press at the top of the screen pauses it. The app for computers
+  listens with its window closed too, and comes to the front when you call it.
+
+### On your computer
+- **An app for Linux, Windows and macOS.** Your Bragnan in a window of its own, with an icon by the clock, the notifications of
+  your computer and a shortcut from any program. Type the address of your Bragnan, press **Connect this computer** in your
+  browser, and it is ready. Several Bragnan fit in the same app. The page has no access to your computer.
+- The files for Windows and macOS are not signed by Microsoft or Apple yet: the guide says what the system shows, and what to do.
+- **Devices** names what each device is, in your language.
 
 ### Notifications
 - **Your inbox keeps up with you.** A notification is read by itself once you answered it, or opened what it is about, wherever

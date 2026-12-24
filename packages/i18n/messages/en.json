@@ -4240,7 +4240,9 @@
     "kinds": {
       "mobile": "Phone",
       "extension": "Browser extension",
-      "cli": "Terminal"
+      "cli": "Terminal",
+      "desktop": "Computer",
+      "web": "Browser"
     },
     "label": "Name (optional)",
     "labelHelp": "Shown in your devices until the device names itself.",
@@ -4248,7 +4250,8 @@
     "steps": {
       "mobile": "In the Bragnan app, choose “Scan the code” and scan this QR code, then check that the app shows the same instance key.",
       "extension": "In the Bragnan extension, enter this address and the code, then check that it shows the same instance key.",
-      "cli": "On your computer, run this command. It checks the key of this server before it sends the code."
+      "cli": "On your computer, run this command. It checks the key of this server before it sends the code.",
+      "desktop": "Your browser asks whether it may open Bragnan: accept, and the app connects by itself. If nothing happens, press the button, or type this code in the app."
     },
     "qrAlt": "QR code to pair a device with this Bragnan",
     "install": "The bragnan program is not on that computer yet? The guide says how to install it, on Linux and macOS.",
@@ -4263,7 +4266,20 @@
     "paired": "The device is paired. It appears in the list below.",
     "cancel": "Cancel",
     "close": "Close",
-    "devices": "Signed-in devices"
+    "devices": "Signed-in devices",
+    "openApp": "Open the Bragnan app",
+    "connect": {
+      "title": "Connect this computer",
+      "asks": "The Bragnan app on “{name}” asks to be connected to your account.",
+      "asksUnnamed": "The Bragnan app on this computer asks to be connected to your account.",
+      "account": "Account: {email}",
+      "gives": "It will open your Bragnan in its own window, signed in as you, and show your notifications. You can disconnect it at any time in My Bragnan, Devices.",
+      "careful": "Only continue if you have just asked for it in the app on this computer. If a page or a message sent you here, close this page.",
+      "connect": "Connect this computer",
+      "done": "This computer is connected. You can close this page and go back to the app.",
+      "invalid": "This address is not complete. Open the Bragnan app on your computer, type the address of your Bragnan, and it opens this page again by itself."
+    },
+    "desktopHelp": "The Bragnan app for Linux, Windows and macOS opens your Bragnan in its own window, with notifications and a shortcut. Install it, then type the address of your Bragnan in it: that is enough. Already installed? A code connects it from here."
   },
   "people": {
     "forMe": "Invitations for you",
@@ -7111,6 +7127,7 @@
     "forgetConfirm": "Forget your phrase? None of your devices listens for it any more.",
     "here": "Listen on this device",
     "hereHint": "The microphone stays open while Bragnan is open here. Each device has its own switch.",
+    "hereHintApp": "The microphone stays open, also when this window is closed, as long as Bragnan stays by the clock. The icon there pauses it. Each device has its own switch.",
     "onDevice": "The microphone is listened to on this device only: nothing you say is sent or kept until the phrase is heard.",
     "privacy": "Bragnan keeps your phrase and the sounds it is made of, for your other devices; never a recording. It knows the sounds of English best: in another language, a phrase of several clear syllables works better.",
     "notAllowed": "Not available: an administrator turned off listening for a phrase on this instance.",

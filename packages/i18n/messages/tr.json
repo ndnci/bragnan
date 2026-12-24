@@ -4240,7 +4240,9 @@
     "kinds": {
       "mobile": "Telefon",
       "extension": "Tarayıcı eklentisi",
-      "cli": "Terminal"
+      "cli": "Terminal",
+      "desktop": "Bilgisayar",
+      "web": "Tarayıcı"
     },
     "label": "Ad (isteğe bağlı)",
     "labelHelp": "Cihaz kendini adlandırana kadar cihazlarınızda gösterilir.",
@@ -4248,7 +4250,8 @@
     "steps": {
       "mobile": "Bragnan uygulamasında 'Kodu tara' seçeneğini seçin ve bu QR kodunu tarayın, ardından uygulamanın aynı örnek anahtarını gösterdiğini kontrol edin.",
       "extension": "Bragnan eklentisinde bu adresi ve kodu girin, ardından aynı örnek anahtarını gösterdiğini kontrol edin.",
-      "cli": "Bilgisayarınızda şu komutu çalıştırın. Kod göndermeden önce bu sunucunun anahtarını kontrol eder."
+      "cli": "Bilgisayarınızda şu komutu çalıştırın. Kod göndermeden önce bu sunucunun anahtarını kontrol eder.",
+      "desktop": "Tarayıcınız Bragnan'ı açmasına izin isteyecek: kabul edin, uygulama kendiliğinden bağlanır. Hiçbir şey olmazsa, düğmeye basın veya bu kodu uygulamaya yazın."
     },
     "qrAlt": "Bu Bragnan ile bir cihaz eşleştirmek için QR kodu",
     "install": "Bragnan programı o bilgisayarda henüz yok mu? Kılavuz, Linux ve macOS'ta nasıl kurulacağını anlatıyor.",
@@ -4263,7 +4266,20 @@
     "paired": "Cihaz eşleştirildi. Aşağıdaki listede görünür.",
     "cancel": "İptal",
     "close": "Kapat",
-    "devices": "Oturum açılmış cihazlar"
+    "devices": "Oturum açılmış cihazlar",
+    "openApp": "Bragnan uygulamasını açın",
+    "connect": {
+      "title": "Bu bilgisayarı bağlayın",
+      "asks": "“{name}” üzerindeki Bragnan uygulaması hesabınıza bağlanmak istiyor.",
+      "asksUnnamed": "Bu bilgisayardaki Bragnan uygulaması hesabınıza bağlanmak istiyor.",
+      "account": "Hesap: {email}",
+      "gives": "Bragnan'ınızı kendi penceresinde, siz olarak oturum açmış şekilde açar ve bildirimlerinizi gösterir. İstediğiniz zaman Bragnan'ım, Cihazlar bölümünden bağlantıyı kesebilirsiniz.",
+      "careful": "Yalnızca bu bilgisayardaki uygulamada az önce bunu istediyseniz devam edin. Bir sayfa veya mesaj sizi buraya yönlendirdiyse bu sayfayı kapatın.",
+      "connect": "Bu bilgisayarı bağlayın",
+      "done": "Bu bilgisayar bağlandı. Bu sayfayı kapatıp uygulamaya dönebilirsiniz.",
+      "invalid": "Bu adres tam değil. Bilgisayarınızda Bragnan uygulamasını açın, Bragnan adresinizi yazın, uygulama bu sayfayı kendiliğinden tekrar açar."
+    },
+    "desktopHelp": "Linux, Windows ve macOS için Bragnan uygulaması, Bragnan'ınızı bildirimler ve bir kısayol ile kendi penceresinde açar. Kurun, ardından içine Bragnan adresinizi yazın: bu yeterlidir. Zaten kurulu mu? Bir kod buradan bağlanmasını sağlar."
   },
   "people": {
     "forMe": "Sizin için davetler",

@@ -42,6 +42,7 @@ crates/
   api/             Axum HTTP server, OpenAPI, SSE, middleware
   worker/          job runner + scheduler binary
   cli/             `bragnan` admin CLI, inside the server image
+  paired/          what the programs of people's computers share: pairing, tokens, calls (ADR-0143)
   terminal/        `bragnan` for people's computers: a client of the HTTP API (ADR-0113)
   storage/         object stores: local disk and S3-compatible (SigV4), staging, probes
   views/           what an answer shows besides text (contracts/answer-views.json), as text and pictures

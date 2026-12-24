@@ -46,7 +46,11 @@ Bragnan". A microphone that stays open is a matter of trust before it is one of 
 
 ## Consequences
 
-- The app has to be open: a page that is closed hears nothing. The desktop app will listen by itself.
+- The app has to be open: a page that is closed hears nothing. **The app for computers goes on with its window closed**: the
+  window is only hidden, and its page listens at full speed there (measured with WebKitGTK: the sound and the worker do not
+  slow down, only the timers do). It opens hidden with the computer when the phrase was turned on, comes to the front when it
+  hears it, and the icon by the clock pauses it. A second engine in Rust would be lighter in memory, for the same model to
+  carry, learn and keep up to date twice.
 - It uses about 4 % of one core of a laptop while it listens.
 - Someone else who says the phrase wakes it too: it knows a phrase, not a voice. What is sensitive still asks.
 - In languages far from English, some phrases are never recognized: the trial says so before anything is kept.
