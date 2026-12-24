@@ -39,10 +39,17 @@ export function useSend() {
   const notify = useNotify();
   const [outcome, setOutcome] = useState<Outcome | null>(null);
 
-  const send = async ({ label, api, ...button }: Button_) => {
+  const send = async ({ label, api, values = {}, ...button }: Button_) => {
     if (!view) return false;
     setOutcome(null);
-    const body = { name: view.name, body: view.body, read_at: view.readAt, values: {}, ...button };
+    const body = {
+      name: view.name,
+      body: view.body,
+      read_at: view.readAt,
+      // What the generator writes for an object of any fields.
+      values: values as Record<string, never>,
+      ...button,
+    };
     try {
       let pressed = await press.mutateAsync({ ...body, approve: false });
       const name = pressed.api?.name ?? api;
