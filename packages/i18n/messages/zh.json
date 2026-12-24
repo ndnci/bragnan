@@ -4679,7 +4679,7 @@
         "title": "经常达到的限制",
         "ok": "过去七天内没有：没有人需要等待位置。",
         "warning": "{count, plural, one {过去七天内，人们经常因为这个限制而等待。} other {过去七天内，人们经常因为这些限制而等待。}}",
-        "unknown": "Bragnan 无法检查此项。它不被视为正常。",
+        "unknown": "Bragnan 无法检查此项。不计为正常。",
         "item": "{what}：自 {since} 以来达到 {times, plural, one {# 次} other {# 次}}。"
       },
       "web_search": {

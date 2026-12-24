@@ -4679,7 +4679,7 @@
         "title": "Sıkça ulaşılan sınırlar",
         "ok": "Son yedi günde hiçbiri: kimse bir yer için beklemek zorunda kalmadı.",
         "warning": "{count, plural, one {Son yedi günde insanlar bu sınır nedeniyle sık sık bekledi.} other {Son yedi günde insanlar bu sınırlar nedeniyle sık sık bekledi.}}",
-        "unknown": "Bragnan bunu kontrol edemedi. Bu, OK olarak sayılmaz.",
+        "unknown": "Bragnan bunu kontrol edemedi. Tamam olarak sayılmaz.",
         "item": "{what}: {since} tarihinden beri {times, plural, one {# kez} other {# kez}} ulaşıldı."
       },
       "web_search": {

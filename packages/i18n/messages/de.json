@@ -4679,7 +4679,7 @@
         "title": "Häufig erreichte Limits",
         "ok": "Keine in den letzten sieben Tagen: niemand musste auf einen Platz warten.",
         "warning": "{count, plural, one {In den letzten sieben Tagen mussten Leute oft wegen dieses Limits warten.} other {In den letzten sieben Tagen mussten Leute oft wegen dieser Limits warten.}}",
-        "unknown": "Bragnan konnte dies nicht überprüfen. Es wird nicht als OK gezählt.",
+        "unknown": "Bragnan konnte das nicht prüfen. Es zählt nicht als OK.",
         "item": "{what}: erreicht {times, plural, one {# Mal} other {# Mal}} seit {since}."
       },
       "web_search": {

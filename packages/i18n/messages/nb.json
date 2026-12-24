@@ -4679,7 +4679,7 @@
         "title": "Grenser som ofte nås",
         "ok": "Ingen de siste syv dagene: ingen måtte vente på en plass.",
         "warning": "{count, plural, one {Folk ventet ofte på grunn av denne grensen de siste syv dagene.} other {Folk ventet ofte på grunn av disse grensene de siste syv dagene.}}",
-        "unknown": "Bragnan kunne ikke sjekke dette. Det regnes ikke som OK.",
+        "unknown": "Bragnan kunne ikke sjekke dette. Det telles ikke som OK.",
         "item": "{what}: nådd {times, plural, one {# gang} other {# ganger}} siden {since}."
       },
       "web_search": {

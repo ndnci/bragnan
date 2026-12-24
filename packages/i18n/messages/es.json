@@ -4679,7 +4679,7 @@
         "title": "Límites alcanzados con frecuencia",
         "ok": "Ninguno en los últimos siete días: nadie tuvo que esperar por un lugar.",
         "warning": "{count, plural, one {En los últimos siete días hubo que esperar a menudo por este límite.} other {En los últimos siete días hubo que esperar a menudo por estos límites.}}",
-        "unknown": "Bragnan no pudo verificar esto. No se cuenta como correcto.",
+        "unknown": "Bragnan no pudo comprobarlo. No cuenta como OK.",
         "item": "{what}: alcanzado {times, plural, one {# vez} other {# veces}} desde {since}."
       },
       "web_search": {

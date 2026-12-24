@@ -4679,7 +4679,7 @@
         "title": "자주 도달하는 한도",
         "ok": "지난 7일 동안 없음: 아무도 장소를 기다릴 필요가 없었습니다.",
         "warning": "{count, plural, one {지난 7일 동안 사람들이 이 한도 때문에 자주 기다렸습니다.} other {지난 7일 동안 사람들이 이러한 한도 때문에 자주 기다렸습니다.}}",
-        "unknown": "Bragnan이 이를 확인할 수 없습니다. OK로 간주되지 않습니다.",
+        "unknown": "Bragnan이 이를 확인할 수 없습니다. 정상으로 간주되지 않습니다.",
         "item": "{what}: {since} 이후 {times, plural, one {#회} other {#회}} 도달했습니다."
       },
       "web_search": {
