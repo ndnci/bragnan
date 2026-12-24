@@ -346,6 +346,7 @@ function WayRow({ way: w, onEdit, onCheck }: { way: WayOut; onEdit?: () => void;
             {t(`status.${state}`)}
           </InfoBadge>
           {onEdit && (
+            // On a phone, without their icons, they stay on one line in every language.
             <div className="order-2 flex basis-full flex-wrap items-center gap-2 sm:order-none sm:basis-auto">
               <Switch
                 color="accent"
@@ -362,6 +363,7 @@ function WayRow({ way: w, onEdit, onCheck }: { way: WayOut; onEdit?: () => void;
               <Button
                 size="compact-sm"
                 variant="default"
+                classNames={{ section: "max-sm:hidden" }}
                 leftSection={<IconPencil size={14} aria-hidden="true" />}
                 aria-label={t("editOf", { name: w.label })}
                 onClick={onEdit}
@@ -371,6 +373,7 @@ function WayRow({ way: w, onEdit, onCheck }: { way: WayOut; onEdit?: () => void;
               <Button
                 size="compact-sm"
                 variant="default"
+                classNames={{ section: "max-sm:hidden" }}
                 leftSection={<IconRefresh size={14} aria-hidden="true" />}
                 aria-label={t("checkOf", { name: w.label })}
                 onClick={onCheck}
