@@ -44,6 +44,7 @@ export function AnswerCard({
   onDetails,
   question,
   answered,
+  text,
   topic,
   onTopicRequest,
   sent,
@@ -59,8 +60,10 @@ export function AnswerCard({
   /** Opens everything the request did. */
   onDetails: () => void;
   question: string;
-  /** Something of it is written. */
+  /** Something of it is written, or made. */
   answered: boolean;
+  /** Its words as they were written; none when it only shows what was made. */
+  text: string;
   /** The topic it is in, to go from one answer to the next in the whole window. */
   topic?: Topic;
   onTopicRequest: (request: Topic["requests"][number], full: boolean) => void;
@@ -103,7 +106,7 @@ export function AnswerCard({
 
   const actions = (
     <div className="flex shrink-0 items-center gap-0.5">
-      {done && answered && <CopyAnswer runId={runId} name={question} sheet={sheet} />}
+      {done && text && <CopyAnswer runId={runId} text={text} name={question} sheet={sheet} />}
       {hasSteps && (
         <Tooltip label={t(stepsOpen ? "hideSteps" : "showSteps")}>
           <ActionIcon

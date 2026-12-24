@@ -272,6 +272,7 @@ export function RunResult({
             onDetails={() => showDetails(true)}
             question={whole}
             answered={answered}
+            text={text}
             topic={topic}
             onTopicRequest={onTopicRequest}
             sent={<Attached runId={runId} names={files} />}

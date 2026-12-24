@@ -13,16 +13,19 @@ import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { api } from "@/lib/api";
 import { unwrap } from "@bragnan/sdk";
-import { copyPicture, copyText, pictureOf, savePicture } from "@/lib/copyAnswer";
+import { asWritten, copyPicture, copyText, pictureOf, savePicture } from "@/lib/copyAnswer";
 import { useNotify } from "../panels/ui";
 
 /** Copies the answer: its text with its form at once, or a picture of it, to choose beside. */
 export function CopyAnswer({
   runId,
+  text: written,
   name,
   sheet,
 }: {
   runId: string;
+  /** The answer as it was written. */
+  text: string;
   /** What a saved picture is called. */
   name: string;
   /** What a picture shows. */
@@ -50,7 +53,11 @@ export function CopyAnswer({
   };
   const text = () =>
     run(async () => {
-      await copyText(unwrap(api.GET("/api/v1/runs/{id}/answer", { params: { path: { id: runId } } })));
+      await copyText(
+        unwrap(api.GET("/api/v1/runs/{id}/answer", { params: { path: { id: runId } } })).catch(() =>
+          asWritten(written),
+        ),
+      );
       return "copied";
     });
   const picture = (save: boolean) =>

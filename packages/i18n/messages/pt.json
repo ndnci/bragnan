@@ -1889,7 +1889,7 @@
       "save": "Guardar como imagem",
       "copied": "Copiado.",
       "saved": "A imagem está nas suas transferências.",
-      "failed": "O seu navegador não permitiu que o Bragnan copiasse isto. Selecione o texto e copie-o manualmente."
+      "failed": "Não foi possível copiar. Selecione o texto e copie-o manualmente."
     }
   },
   "views": {

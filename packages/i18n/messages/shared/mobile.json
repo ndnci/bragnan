@@ -273,7 +273,7 @@
       "text": "Copy the answer",
       "picture": "Copy as a picture",
       "copied": "Copied.",
-      "failed": "Your browser did not let Bragnan copy this. Select the text and copy it yourself.",
+      "failed": "Could not copy. Select the text and copy it by hand.",
       "none": "This request has no answer.",
       "full": "Full screen"
     },
@@ -870,7 +870,7 @@
       "text": "Copier la réponse",
       "picture": "Copier en image",
       "copied": "Copié.",
-      "failed": "Votre navigateur n’a pas laissé Bragnan copier. Sélectionnez le texte et copiez-le vous-même.",
+      "failed": "Impossible de copier. Sélectionnez le texte et copiez-le vous-même.",
       "none": "Cette demande n’a pas de réponse.",
       "full": "Plein écran"
     },
@@ -1467,7 +1467,7 @@
       "text": "Copiar la respuesta",
       "picture": "Copiar como imagen",
       "copied": "Copiado.",
-      "failed": "Tu navegador no permitió que Bragnan copiara esto. Selecciona el texto y cópialo tú mismo.",
+      "failed": "No se ha podido copiar. Selecciona el texto y cópialo a mano.",
       "none": "Esta solicitud no tiene respuesta.",
       "full": "Pantalla completa"
     },
@@ -2064,7 +2064,7 @@
       "text": "Copia la risposta",
       "picture": "Copia come immagine",
       "copied": "Copiato.",
-      "failed": "Il tuo browser non ha permesso a Bragnan di copiarlo. Seleziona il testo e copialo tu stesso.",
+      "failed": "Impossibile copiare. Seleziona il testo e copialo a mano.",
       "none": "Questa richiesta non ha risposta.",
       "full": "Schermo intero"
     },
@@ -2661,7 +2661,7 @@
       "text": "Antwort kopieren",
       "picture": "Als Bild kopieren",
       "copied": "Kopiert.",
-      "failed": "Dein Browser hat Bragnan nicht erlaubt, dies zu kopieren. Wähle den Text aus und kopiere ihn selbst.",
+      "failed": "Kopieren nicht möglich. Markiere den Text und kopiere ihn von Hand.",
       "none": "Diese Anfrage hat keine Antwort.",
       "full": "Vollbild"
     },
@@ -3258,7 +3258,7 @@
       "text": "Kopieer het antwoord",
       "picture": "Kopiëren als afbeelding",
       "copied": "Gekopieerd.",
-      "failed": "Je browser liet Bragnan dit niet kopiëren. Selecteer de tekst en kopieer het zelf.",
+      "failed": "Kopiëren is niet gelukt. Selecteer de tekst en kopieer die zelf.",
       "none": "Dit verzoek heeft geen antwoord.",
       "full": "Volledig scherm"
     },
@@ -3855,7 +3855,7 @@
       "text": "Copiar a resposta",
       "picture": "Copiar como imagem",
       "copied": "Copiado.",
-      "failed": "O seu navegador não permitiu que o Bragnan copiasse isto. Selecione o texto e copie-o manualmente.",
+      "failed": "Não foi possível copiar. Selecione o texto e copie-o manualmente.",
       "none": "Esta solicitação não tem resposta.",
       "full": "Ecrã inteiro"
     },
@@ -4452,7 +4452,7 @@
       "text": "Kopiera svaret",
       "picture": "Kopiera som bild",
       "copied": "Kopierat.",
-      "failed": "Din webbläsare tillät inte Bragnan att kopiera detta. Markera texten och kopiera den själv.",
+      "failed": "Det gick inte att kopiera. Markera texten och kopiera den själv.",
       "none": "Denna begäran har inget svar.",
       "full": "Fullskärm"
     },
@@ -5049,7 +5049,7 @@
       "text": "Kopier svaret",
       "picture": "Kopier som billede",
       "copied": "Kopieret.",
-      "failed": "Din browser tillod ikke Bragnan at kopiere dette. Marker teksten og kopier den selv.",
+      "failed": "Kunne ikke kopiere. Markér teksten, og kopiér den selv.",
       "none": "Denne anmodning har intet svar.",
       "full": "Fuld skærm"
     },
@@ -5646,7 +5646,7 @@
       "text": "Kopier svaret",
       "picture": "Kopier som bilde",
       "copied": "Kopiert.",
-      "failed": "Nettleseren din lot ikke Bragnan kopiere dette. Marker teksten og kopier den selv.",
+      "failed": "Kunne ikke kopiere. Merk teksten og kopier den selv.",
       "none": "Denne forespørselen har ikke noe svar.",
       "full": "Fullskjerm"
     },
@@ -6243,7 +6243,7 @@
       "text": "Kopioi vastaus",
       "picture": "Kopioi kuvana",
       "copied": "Kopioitu.",
-      "failed": "Selaimesi ei antanut Bragnanin kopioida tätä. Valitse teksti ja kopioi se itse.",
+      "failed": "Kopiointi ei onnistunut. Valitse teksti ja kopioi se itse.",
       "none": "Tähän pyyntöön ei ole vastausta.",
       "full": "Koko näyttö"
     },
@@ -6840,7 +6840,7 @@
       "text": "复制答案",
       "picture": "以图片形式复制",
       "copied": "已复制。",
-      "failed": "您的浏览器不允许Bragnan复制此内容。请选择文本并自行复制。",
+      "failed": "无法复制。请选中文字并手动复制。",
       "none": "此请求没有答案。",
       "full": "全屏"
     },
@@ -7437,7 +7437,7 @@
       "text": "回答をコピー",
       "picture": "画像としてコピー",
       "copied": "コピーしました。",
-      "failed": "お使いのブラウザではBragnanがこれをコピーできませんでした。テキストを選択して自分でコピーしてください。",
+      "failed": "コピーできませんでした。テキストを選択して、手動でコピーしてください。",
       "none": "このリクエストには回答がありません。",
       "full": "全画面"
     },
@@ -8034,7 +8034,7 @@
       "text": "답변 복사",
       "picture": "이미지로 복사",
       "copied": "복사됨.",
-      "failed": "브라우저에서 Bragnan이 이를 복사하지 못하도록 했습니다. 텍스트를 선택하여 직접 복사하세요.",
+      "failed": "복사하지 못했습니다. 텍스트를 선택해 직접 복사하세요.",
       "none": "이 요청에 대한 답변이 없습니다.",
       "full": "전체 화면"
     },
@@ -8631,7 +8631,7 @@
       "text": "نسخ الإجابة",
       "picture": "النسخ كصورة",
       "copied": "تم النسخ.",
-      "failed": "لم يسمح متصفحك لـ Bragnan بنسخ هذا. حدد النص وانسخه بنفسك.",
+      "failed": "تعذّر النسخ. حدّد النص وانسخه بنفسك.",
       "none": "هذا الطلب ليس له إجابة.",
       "full": "ملء الشاشة"
     },
@@ -9228,7 +9228,7 @@
       "text": "उत्तर कॉपी करें",
       "picture": "चित्र के रूप में कॉपी करें",
       "copied": "कॉपी हो गया।",
-      "failed": "आपके ब्राउज़र ने Bragnan को इसे कॉपी नहीं करने दिया। टेक्स्ट चुनें और खुद कॉपी करें।",
+      "failed": "कॉपी नहीं हो सका। टेक्स्ट चुनें और खुद कॉपी करें।",
       "none": "इस अनुरोध का कोई उत्तर नहीं है।",
       "full": "पूर्ण स्क्रीन"
     },
@@ -9825,7 +9825,7 @@
       "text": "Cavabı kopyala",
       "picture": "Şəkil kimi kopyala",
       "copied": "Kopyalandı.",
-      "failed": "Brauzeriniz Bragnan-a bunu kopyalamağa icazə vermədi. Mətni seçin və özünüz kopyalayın.",
+      "failed": "Kopyalamaq alınmadı. Mətni seçib özünüz kopyalayın.",
       "none": "Bu sorğunun cavabı yoxdur.",
       "full": "Tam ekran"
     },
@@ -10422,7 +10422,7 @@
       "text": "Պատճենել պատասխանը",
       "picture": "Պատճենել որպես նկար",
       "copied": "Պատճենված է։",
-      "failed": "Ձեր զննարկիչը թույլ չտվեց Bragnan-ին պատճենել սա։ Ընտրեք տեքստը և ինքներդ պատճենեք այն։",
+      "failed": "Չհաջողվեց պատճենել։ Ընտրեք տեքստը և պատճենեք ինքներդ։",
       "none": "Այս հարցումը պատասխան չունի։",
       "full": "Լիաէկրան"
     },
@@ -11019,7 +11019,7 @@
       "text": "პასუხის კოპირება",
       "picture": "სურათად კოპირება",
       "copied": "დაკოპირებულია.",
-      "failed": "თქვენმა ბრაუზერმა არ მისცა Bragnan-ს ამის კოპირების საშუალება. მონიშნეთ ტექსტი და თავად დააკოპირეთ.",
+      "failed": "კოპირება ვერ მოხერხდა. მონიშნეთ ტექსტი და დააკოპირეთ თავად.",
       "none": "ამ მოთხოვნას პასუხი არ აქვს.",
       "full": "სრული ეკრანი"
     },
@@ -11616,7 +11616,7 @@
       "text": "Cevabı kopyala",
       "picture": "Resim olarak kopyala",
       "copied": "Kopyalandı.",
-      "failed": "Tarayıcınız Bragnan'ın bunu kopyalamasına izin vermedi. Metni seçip kendiniz kopyalayın.",
+      "failed": "Kopyalanamadı. Metni seçip kendiniz kopyalayın.",
       "none": "Bu isteğin cevabı yok.",
       "full": "Tam ekran"
     },
@@ -12213,7 +12213,7 @@
       "text": "Скопировать ответ",
       "picture": "Скопировать как изображение",
       "copied": "Скопировано.",
-      "failed": "Ваш браузер не позволил Bragnan скопировать это. Выделите текст и скопируйте его самостоятельно.",
+      "failed": "Не удалось скопировать. Выделите текст и скопируйте его вручную.",
       "none": "У этого запроса нет ответа.",
       "full": "Полный экран"
     },
@@ -12810,7 +12810,7 @@
       "text": "Скопіювати відповідь",
       "picture": "Скопіювати як зображення",
       "copied": "Скопійовано.",
-      "failed": "Ваш браузер не дозволив Bragnan це скопіювати. Виділіть текст і скопіюйте його самостійно.",
+      "failed": "Не вдалося скопіювати. Виділіть текст і скопіюйте його вручну.",
       "none": "Цей запит не має відповіді.",
       "full": "Повний екран"
     },

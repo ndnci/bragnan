@@ -55,7 +55,7 @@ export function AnswerHead({ id, view }: { id: string; view: RunView }) {
       )}
       {over(view) && (
         <View style={styles.actions}>
-          <CopyAnswer id={id} sheet={() => sheets.get(id)} />
+          <CopyAnswer id={id} text={view.text} sheet={() => sheets.get(id)} />
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={tr("full")}

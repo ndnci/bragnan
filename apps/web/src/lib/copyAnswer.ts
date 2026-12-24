@@ -18,6 +18,13 @@ export function pictureScale(width: number, height: number): number {
   return Math.min(2, SIDE / Math.max(w, h), Math.sqrt(PIXELS / (w * h)));
 }
 
+/** The answer as it was written, when the instance cannot give its form: it is still on screen. */
+export function asWritten(markdown: string): Copied {
+  const safe = markdown.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+  const paragraphs = safe.split(/\n{2,}/).map((p) => `<p>${p.replaceAll("\n", "<br>")}</p>`);
+  return { markdown, html: paragraphs.join("") };
+}
+
 /** Without a secure address (an instance at http://…), a browser has only its old way to copy. */
 function copyTheOldWay({ markdown, html }: Copied): boolean {
   const onCopy = (e: ClipboardEvent) => {

@@ -1889,7 +1889,7 @@
       "save": "Als Bild speichern",
       "copied": "Kopiert.",
       "saved": "Das Bild ist in deinen Downloads.",
-      "failed": "Dein Browser hat Bragnan nicht erlaubt, dies zu kopieren. Wähle den Text aus und kopiere ihn selbst."
+      "failed": "Kopieren nicht möglich. Markiere den Text und kopiere ihn von Hand."
     }
   },
   "views": {

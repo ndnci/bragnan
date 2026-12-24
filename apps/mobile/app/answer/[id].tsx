@@ -95,7 +95,7 @@ export default function AnswerScreen() {
           </View>
         )}
         <View style={styles.copy}>
-          {view?.text ? <CopyAnswer id={id} sheet={() => sheet.current} /> : null}
+          {view?.text ? <CopyAnswer id={id} text={view.text} sheet={() => sheet.current} /> : null}
         </View>
       </View>
     </SafeAreaView>

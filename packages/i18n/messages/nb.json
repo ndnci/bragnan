@@ -1889,7 +1889,7 @@
       "save": "Lagre som bilde",
       "copied": "Kopiert.",
       "saved": "Bildet er i nedlastingene dine.",
-      "failed": "Nettleseren din lot ikke Bragnan kopiere dette. Marker teksten og kopier den selv."
+      "failed": "Kunne ikke kopiere. Merk teksten og kopier den selv."
     }
   },
   "views": {

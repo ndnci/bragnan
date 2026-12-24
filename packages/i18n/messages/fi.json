@@ -1889,7 +1889,7 @@
       "save": "Tallenna kuvana",
       "copied": "Kopioitu.",
       "saved": "Kuva on latauksissasi.",
-      "failed": "Selaimesi ei antanut Bragnanin kopioida tätä. Valitse teksti ja kopioi se itse."
+      "failed": "Kopiointi ei onnistunut. Valitse teksti ja kopioi se itse."
     }
   },
   "views": {
