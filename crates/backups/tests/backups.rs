@@ -288,12 +288,13 @@ async fn no_table_is_forgotten() {
         "chunks",
         "conversations",
         "file_versions",
+        "habits",
         "relations",
         "secrets",
         "subjects",
         "task_links",
         "task_lists",
-        "tasks",
+        "topic_corrections",
     ];
     let named: Vec<String> = sqlx::query_scalar(
         "SELECT DISTINCT c.relname::text FROM pg_index i JOIN pg_class c ON c.oid = i.indrelid
