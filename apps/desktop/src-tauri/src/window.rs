@@ -215,7 +215,13 @@ fn build(app: &AppHandle, id: &str, base: &Url) -> Result<WebviewWindow> {
         .on_download(|webview, event| {
             match event {
                 DownloadEvent::Requested { destination, .. } => {
-                    if let Ok(folder) = webview.path().download_dir() {
+                    // A desktop that names no folder for downloads: never where the app was started from.
+                    let folder = webview
+                        .path()
+                        .download_dir()
+                        .or_else(|_| webview.path().home_dir().map(|home| home.join("Downloads")));
+                    if let Ok(folder) = folder {
+                        std::fs::create_dir_all(&folder).ok();
                         *destination = free(&folder, destination);
                     }
                 }
@@ -304,12 +310,10 @@ fn free(folder: &Path, wanted: &Path) -> PathBuf {
 
 /// The instance closed the session of this computer: nothing of it stays here.
 pub fn signed_out(app: &AppHandle, id: &str) {
-    let name = app
-        .state::<Desk>()
-        .store(id)
-        .and_then(|s| s.load())
-        .map(|s| host(&s.url))
-        .unwrap_or_default();
+    let desk = app.state::<Desk>();
+    let url = desk.store(id).and_then(|s| s.load()).map(|s| s.url).ok();
+    let name = url.as_deref().map(host).unwrap_or_default();
+    *held(&desk.closed) = url;
     leave(app, id);
     notes::signed_out(app, &name);
     trouble(app, "signed_out");
@@ -352,6 +356,12 @@ mod tests {
 
     fn url(text: &str) -> Url {
         Url::parse(text).unwrap()
+    }
+
+    /// It reaches every window, and the page of an instance does not start with it.
+    #[test]
+    fn the_page_of_an_instance_is_not_frozen() {
+        assert!(!include_str!("../tauri.conf.json").contains("freezePrototype"));
     }
 
     #[test]

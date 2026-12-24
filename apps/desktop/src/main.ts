@@ -5,6 +5,10 @@ import { listen } from "@tauri-apps/api/event";
 import "./style.css";
 import { keysOf, say, shortcutNote, type Look } from "./view";
 
+// Nothing changes what every object has. Here and not with `freezePrototype` of Tauri: that one also reaches the
+// windows of the instances, whose page then does not start.
+Object.freeze(Object.prototype);
+
 type Child = Node | string | null | false;
 const page = document.querySelector("main")!;
 const mac = navigator.userAgent.includes("Mac");
@@ -41,6 +45,7 @@ async function run(name: string, args?: Record<string, unknown>, busy = name) {
 
 async function draw() {
   const look = await invoke<Look>("look");
+  mine.address ||= look.closed ?? "";
   const t = (path: string, values?: Record<string, string>) => say(look.texts, path, values);
   document.documentElement.lang = look.locale;
   document.documentElement.dir = look.locale === "ar" ? "rtl" : "ltr";
