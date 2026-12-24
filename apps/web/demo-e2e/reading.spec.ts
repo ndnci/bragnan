@@ -91,6 +91,8 @@ for (const [screen, use] of Object.entries(SCREENS)) {
     test.use(use);
 
     test("a long answer is read to its end over the whole window, and left", async ({ page }) => {
+      // Every view is drawn, and looked at three times over the whole window.
+      test.setTimeout(150_000);
       await ask(page, [...started, answer(FULL), succeeded]);
       const card = page.getByTestId("answer-card");
       await expect(card.getByRole("button", { name: "Steps of this request" })).toBeVisible({
@@ -150,13 +152,15 @@ test.describe("the window of a request", () => {
     page,
   }) => {
     const question = Array.from({ length: 12 }, () => "Rename the channels, keep what is pinned.").join(" ");
-    await ask(page, [...started, answer(WORDS.join("\n\n")), succeeded], undefined, question);
+    // Never over: the window has the buttons that pause and stop it.
+    await ask(page, [...started, answer("Here is what I do first.")], undefined, question);
     await page
       .getByTestId("answer-card")
       .getByRole("button", { name: "See everything about this request" })
       .click();
     const details = page.getByTestId("run-details");
     const words = details.getByRole("heading", { name: question });
+    await reached(details.getByRole("button", { name: "Stop", exact: true }));
     const all = (await details.boundingBox())!;
     await expect.poll(async () => (await words.boundingBox())!.width / all.width).toBeGreaterThan(0.9);
     const folded = (await details.boundingBox())!.height;
