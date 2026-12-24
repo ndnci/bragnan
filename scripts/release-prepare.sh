@@ -41,9 +41,9 @@ if [ "$new" != "$current" ]; then
   # The desktop app is a workspace of its own, and has some of ours in its lock file.
   desktop=apps/desktop/src-tauri/Cargo.toml
   sed -i "0,/^version = \"$current\"/ s//version = \"$new\"/" "$desktop"
-  for crate in $(sed -n 's/^name = "\(bragnan-[a-z-]*\)"$/\1/p' "${desktop%.toml}.lock"); do
-    cargo_run update --manifest-path "$desktop" -p "$crate" --offline -q 2>/dev/null ||
-      cargo_run update --manifest-path "$desktop" -p "$crate" -q
+  sed -n 's/^name = "\(bragnan-[a-z-]*\)"$/\1/p' "${desktop%.toml}.lock" | while IFS= read -r crate; do
+    cargo_run update --manifest-path "$desktop" -p "$crate" --offline -q 2>/dev/null </dev/null ||
+      cargo_run update --manifest-path "$desktop" -p "$crate" -q </dev/null
   done
 
   # JavaScript packages of the product, and the phone app's own version.
