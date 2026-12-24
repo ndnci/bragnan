@@ -326,6 +326,7 @@
       "calendars": "Kalendere",
       "drives": "Onlinelagring",
       "members": "Medlemmer",
+      "subscription": "Abonnement",
       "roles": "Roller",
       "autonomy": "Autonomi",
       "audit": "Revisionslog",
@@ -1269,6 +1270,69 @@
       "pick": "Vælg en model",
       "providerFirst": "Vælg først en udbyder",
       "none": "Denne udbyder giver ingen liste over sine modeller: skriv navnet på den, du ønsker."
+    }
+  },
+  "subscription": {
+    "title": "Din plan",
+    "intro": "Hvad du betaler for denne Bragnan, og hvad du bruger af den. Kun du, dens ejer, ser denne side.",
+    "price": {
+      "month": "{price} pr. måned",
+      "year": "{price} pr. år"
+    },
+    "status": {
+      "active": {
+        "name": "Aktiv",
+        "about": "Abonnementet er betalt."
+      },
+      "payment_failed": {
+        "name": "Betaling mislykkedes",
+        "about": "Den sidste betaling gik ikke igennem."
+      },
+      "ending": {
+        "name": "Annulleret",
+        "about": "Abonnementet fornyes ikke. Denne Bragnan fungerer indtil slutningen af den periode, du har betalt for."
+      }
+    },
+    "renews": "Næste betaling den {date}.",
+    "ends": {
+      "title": "Annulleret: denne Bragnan stopper den {date}",
+      "text": "For at beholde den, annuller annulleringen på {site} inden den dag."
+    },
+    "unpaid": {
+      "title": "Den sidste betaling gik ikke igennem",
+      "text": "Tjek dit kort, så denne Bragnan forbliver tilgængelig."
+    },
+    "changing": {
+      "title": "Flytter til {plan}",
+      "text": "Din Bragnan flyttes til en større server. Den er utilgængelig i et par minutter, mens dens data kopieres; alt hvad du har, forbliver, og det samme gør dens adresse."
+    },
+    "used": {
+      "people": "Personer",
+      "peopleOf": "{count} af {most}",
+      "peopleAll": "{count}",
+      "disk": "Disk",
+      "diskOf": "{used} af {total}"
+    },
+    "payments": "Fakturaer og kort",
+    "manage": "Administrer på {site}",
+    "credit": {
+      "title": "AI-kredit",
+      "intro": "Hvad der er tilbage til de modeller, der følger med din hosting.",
+      "empty": "Tom",
+      "emptyAbout": "Intet er tilbage: disse modeller svarer igen, når der er kredit.",
+      "add": "Tilføj kredit"
+    },
+    "larger": {
+      "title": "Flyt til en større plan",
+      "intro": "Du ser, hvad der ændrer sig, og bekræfter på {site}. Dine data og din adresse forbliver de samme.",
+      "people": "{count, plural, one {# person} other {# personer}}",
+      "disk": "{size} diskplads",
+      "switch": "Flyt til {plan}"
+    },
+    "unread": {
+      "title": "{site} svarede ikke",
+      "text": "Dit abonnement kan ikke vises lige nu. Intet er ændret, og din konto der viser det også.",
+      "again": "Prøv igen"
     }
   },
   "guide": {
@@ -4536,7 +4600,8 @@
     "failed": "Tilknytningen virkede ikke. Prøv igen."
   },
   "account": {
-    "menu": "Kontomenu for {name}"
+    "menu": "Kontomenu for {name}",
+    "subscription": "Abonnement og konto"
   },
   "admin": {
     "onlyAdmins": "Din rolle åbner intet i Administration. Spørg en, der administrerer personer på denne instans."

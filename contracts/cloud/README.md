@@ -2,8 +2,9 @@
 
 Contracts between this repository and a hosted service. The hosted service,
 [Bragnan Cloud](https://www.bragnan.com), is a control plane kept in a private repository, plus the
-agents that run instances. Nothing in Bragnan calls these
-APIs, and self-hosting never needs them. [ADR-0035](../../docs/architecture/adr/0035-cloud-contracts.md)
+agents that run instances. Bragnan calls none of these
+APIs by itself: a hosted instance reads its subscription when its host gave it the address and a key
+(ADR-0148), and self-hosting never needs them. [ADR-0035](../../docs/architecture/adr/0035-cloud-contracts.md)
 explains the decisions; ADR-0008 the boundary.
 
 | Contract | Files (`v1/`) | Implemented by | Called by |
@@ -11,6 +12,7 @@ explains the decisions; ADR-0008 the boundary.
 | Instance directory: where a person's instances are, and the key that proves each | `directory.schema.json`, `directory.openapi.json` | the optional official account | the phone and browser apps |
 | Data plane: run one customer's instance with the requested isolation | `data-plane.schema.json`, `data-plane.openapi.json` | the agent on each host | the control plane |
 | Usage reports: model usage per day and model, without names | `metering.schema.json` | the data plane, from the instance's statistics export | read by the control plane |
+| Subscription: the plan, the price and the state of the payment, for the owner of an instance | `subscription.schema.json` | the control plane | the instance, with a key that only reads it |
 
 Payloads are JSON Schema 2020-12 (`$defs`). Calls are OpenAPI 3.1 and reference the schemas.
 `v1/examples/valid` and `v1/examples/invalid` hold examples named

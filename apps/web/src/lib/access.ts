@@ -2,7 +2,7 @@ import type { Schemas } from "@bragnan/sdk";
 import { useTranslations } from "next-intl";
 import { useMe } from "./api";
 import { ADMINISTRATION, CAPABILITIES, type Capability } from "./capabilities";
-import { settingsTabs } from "./settingsTabs";
+import { settingsTabs, type SettingsTab } from "./settingsTabs";
 
 export { ADMINISTRATION, CAPABILITIES, type Capability };
 
@@ -22,6 +22,13 @@ export function administers(role: Role | null | undefined): boolean {
 export function opens(role: Role | null | undefined, section: string): boolean {
   const needs = settingsTabs.find((t) => t.id === section)?.needs;
   return !needs || can(role, needs);
+}
+
+type Someone = { role: Role; hosting_subscription: boolean };
+
+/** The sections there are for somebody: those of their role, and of an instance hosted like this one. */
+export function sectionsFor(me: Someone | null | undefined): SettingsTab[] {
+  return settingsTabs.filter((t) => opens(me?.role, t.id) && (!t.hosted || me?.hosting_subscription));
 }
 
 /** Whether the person signed in may do `capability`. The server decides; this only shows it. */

@@ -326,6 +326,7 @@
       "calendars": "캘린더",
       "drives": "온라인 저장소",
       "members": "멤버",
+      "subscription": "구독",
       "roles": "역할",
       "autonomy": "자율성",
       "audit": "감사 로그",
@@ -1269,6 +1270,69 @@
       "pick": "모델을 선택하세요",
       "providerFirst": "먼저 제공업체를 선택하세요.",
       "none": "이 제공업체는 모델 목록을 제공하지 않습니다. 원하는 모델 이름을 입력하세요."
+    }
+  },
+  "subscription": {
+    "title": "내 요금제",
+    "intro": "이 Bragnan에 대해 지불하는 금액과 사용 내역입니다. 소유자 본인만 이 페이지를 볼 수 있습니다.",
+    "price": {
+      "month": "월 {price}",
+      "year": "연 {price}"
+    },
+    "status": {
+      "active": {
+        "name": "활성",
+        "about": "구독이 결제되었습니다."
+      },
+      "payment_failed": {
+        "name": "결제 실패",
+        "about": "마지막 결제가 처리되지 않았습니다."
+      },
+      "ending": {
+        "name": "취소됨",
+        "about": "구독이 갱신되지 않습니다. 이 Bragnan은 결제한 기간이 끝날 때까지 작동합니다."
+      }
+    },
+    "renews": "다음 결제일: {date}.",
+    "ends": {
+      "title": "취소됨: 이 Bragnan은 {date}에 중단됩니다.",
+      "text": "계속 사용하려면 그 날짜 이전에 {site}에서 취소를 되돌리세요."
+    },
+    "unpaid": {
+      "title": "마지막 결제가 처리되지 않았습니다.",
+      "text": "카드를 확인하여 이 Bragnan을 계속 사용할 수 있도록 하세요."
+    },
+    "changing": {
+      "title": "{plan}(으)로 이동 중",
+      "text": "Bragnan이 더 큰 서버로 이동 중입니다. 데이터가 복사되는 동안 몇 분 동안 사용할 수 없습니다. 모든 데이터와 주소는 그대로 유지됩니다."
+    },
+    "used": {
+      "people": "사용자",
+      "peopleOf": "{count}명 / {most}명",
+      "peopleAll": "{count}명",
+      "disk": "디스크",
+      "diskOf": "{used} / {total}"
+    },
+    "payments": "청구서 및 카드",
+    "manage": "{site}에서 관리",
+    "credit": {
+      "title": "AI 크레딧",
+      "intro": "호스팅에 포함된 모델에 사용할 수 있는 남은 크레딧입니다.",
+      "empty": "없음",
+      "emptyAbout": "남은 것이 없습니다: 크레딧이 생기면 이 모델들이 다시 답변합니다.",
+      "add": "크레딧 추가"
+    },
+    "larger": {
+      "title": "더 큰 요금제로 이동",
+      "intro": "{site}에서 변경 사항을 확인하고 승인하세요. 데이터와 주소는 그대로 유지됩니다.",
+      "people": "{count, plural, other {#명}}",
+      "disk": "{size} 디스크",
+      "switch": "{plan}(으)로 이동"
+    },
+    "unread": {
+      "title": "{site}에서 응답하지 않음",
+      "text": "현재 구독 정보를 표시할 수 없습니다. 변경된 사항은 없으며, 해당 사이트의 계정에도 동일하게 표시됩니다.",
+      "again": "다시 시도"
     }
   },
   "guide": {
@@ -4536,7 +4600,8 @@
     "failed": "연결에 실패했습니다. 다시 시도하세요."
   },
   "account": {
-    "menu": "{name}님의 계정 메뉴"
+    "menu": "{name}님의 계정 메뉴",
+    "subscription": "구독 및 계정"
   },
   "admin": {
     "onlyAdmins": "당신의 역할로는 관리 기능을 열 수 없습니다. 이 인스턴스에서 사람을 관리하는 사람에게 문의하세요."

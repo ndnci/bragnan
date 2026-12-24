@@ -6,6 +6,20 @@ its Conventional Commits.
 
 ## Unreleased
 
+### Hosted instances
+- **Your subscription, in Bragnan.** When a service hosts your Bragnan, **Administration → Subscription** shows your plan, its
+  price, the next payment, the people and the disk you use, and the credit left for the models. Move to a larger plan, add
+  credit or open your invoices from there: you confirm on the pages of the service. Only the owner sees it, and an instance
+  you host yourself has none. The sign-in page of a hosted instance also offers your account at that service first.
+
+### Voice
+- **“Ok Bragnan”.** Say a phrase and Bragnan listens, with your hands busy or away from the screen. Choose yours in **My Bragnan →
+  Voice** by saying it a few times: it is kept only once it is recognized three times in a row and nothing else wakes it. It is
+  off until you turn it on, on each device, while Bragnan is open there. Your device listens by itself: nothing you say leaves it
+  before the phrase. One press at the top of the screen pauses it.
+
+## 0.10.0 — 2026-12-24
+
 ### On your computer
 - **An app for Linux, Windows and macOS.** Your Bragnan in a window of its own, with an icon by the clock, the notifications of
   your computer and a shortcut from any program. Type the address of your Bragnan, press **Connect this computer** in your
@@ -14,12 +28,6 @@ its Conventional Commits.
   releases of the project, checks its signature, and starts again.
 - The files for Windows and macOS are not signed by Microsoft or Apple yet: the guide says what the system shows, and what to do.
 - **Devices** names what each device is, in your language.
-
-### Voice
-- **“Ok Bragnan”.** Say a phrase and Bragnan listens, with your hands busy or away from the screen. Choose yours in **My Bragnan →
-  Voice** by saying it a few times: it is kept only once it is recognized three times in a row and nothing else wakes it. It is
-  off until you turn it on, on each device, while Bragnan is open there. Your device listens by itself: nothing you say leaves it
-  before the phrase. One press at the top of the screen pauses it.
 
 ### Notifications
 - **Your inbox keeps up with you.** A notification is read by itself once you answered it, or opened what it is about, wherever

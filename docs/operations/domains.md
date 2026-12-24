@@ -79,7 +79,8 @@ With Caddy of your own, the [Caddyfile](../../deploy/compose/Caddyfile) of the i
 
 Your account manages the domains of a hosted instance. The section shows the main domain and a link
 to the domains of your account (`BRAGNAN_CLOUD_DOMAINS_URL`, set by the hosting); adding a domain
-or changing the main one is refused on the instance itself.
+or changing the main one is refused on the instance itself. The menu of the owner also leads to their subscription
+([When you host Bragnan for others](single-sign-on.md#when-you-host-bragnan-for-others)).
 
 ## Making a domain the main one
 

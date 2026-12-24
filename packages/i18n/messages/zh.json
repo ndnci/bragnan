@@ -326,6 +326,7 @@
       "calendars": "日历",
       "drives": "云盘",
       "members": "成员",
+      "subscription": "订阅",
       "roles": "角色",
       "autonomy": "自主性",
       "audit": "审计日志",
@@ -1269,6 +1270,69 @@
       "pick": "选择一个模型",
       "providerFirst": "请先选择提供商",
       "none": "该提供商未提供模型列表：请直接输入您想要的模型名称。"
+    }
+  },
+  "subscription": {
+    "title": "您的套餐",
+    "intro": "您为这个 Bragnan 支付的费用，以及您使用的情况。只有您，它的所有者，才能看到此页面。",
+    "price": {
+      "month": "每月 {price}",
+      "year": "每年 {price}"
+    },
+    "status": {
+      "active": {
+        "name": "有效",
+        "about": "订阅已付费。"
+      },
+      "payment_failed": {
+        "name": "支付失败",
+        "about": "上次支付未成功。"
+      },
+      "ending": {
+        "name": "已取消",
+        "about": "订阅不会续订。此 Bragnan 将持续到您付费的期限结束。"
+      }
+    },
+    "renews": "下次付款日期：{date}。",
+    "ends": {
+      "title": "已取消：此 Bragnan 将于 {date} 停止",
+      "text": "如需保留，请在此之前在 {site} 上撤销取消。"
+    },
+    "unpaid": {
+      "title": "上次支付未成功",
+      "text": "请检查您的卡片，以确保此 Bragnan 保持可用。"
+    },
+    "changing": {
+      "title": "正在迁移至 {plan}",
+      "text": "您的 Bragnan 正在迁移至更大的服务器。在数据复制期间，它将有几分钟不可用；您的一切数据都会保留，地址也不会改变。"
+    },
+    "used": {
+      "people": "人数",
+      "peopleOf": "{count} / {most}",
+      "peopleAll": "{count}",
+      "disk": "磁盘",
+      "diskOf": "{used} / {total}"
+    },
+    "payments": "发票与卡片",
+    "manage": "在 {site} 上管理",
+    "credit": {
+      "title": "AI 额度",
+      "intro": "托管服务附带的模型剩余额度。",
+      "empty": "已用完",
+      "emptyAbout": "额度已用完：有了新的额度后，这些模型会重新回答。",
+      "add": "增加额度"
+    },
+    "larger": {
+      "title": "迁移至更大套餐",
+      "intro": "您可以在 {site} 上查看变更并确认。您的数据和地址保持不变。",
+      "people": "{count} 人",
+      "disk": "磁盘 {size}",
+      "switch": "迁移至 {plan}"
+    },
+    "unread": {
+      "title": "{site} 未响应",
+      "text": "目前无法显示您的订阅。一切未变，您在该网站上的账户也会显示相同信息。",
+      "again": "重试"
     }
   },
   "guide": {
@@ -4536,7 +4600,8 @@
     "failed": "关联失败。请重试。"
   },
   "account": {
-    "menu": "{name} 的账户菜单"
+    "menu": "{name} 的账户菜单",
+    "subscription": "订阅与账户"
   },
   "admin": {
     "onlyAdmins": "您的角色无法访问任何管理功能。请向管理此实例人员的人请求。"
